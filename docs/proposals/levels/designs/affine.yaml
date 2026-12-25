@@ -38,13 +38,14 @@ readings:
   - id: flats
     question: When do two flat pieces of a space meet?
     role: spine
+    exists: dev.geo.affine.meet.when-flats-meet
     answer: >-
       A flat is one point moved along a subspace. Two flats meet when the shift from a point of the first to a point of the second, whichever points one takes, can be made of a shift
       inside the first and a shift inside the second. If the two directions together fill the space, this is always so. If not, the flats may miss each other without being
       parallel. And every flat of $K^n$ is the set of solutions of linear equations, one for each dimension that is lost.
     opening: >-
-      Two different planes in space that have one point in common have a whole line in common. Can two planes ever have exactly one common point? In space
-      they cannot. In four dimensions they can.
+      Two different planes in space that have one point in common have a whole line in common. The places of two ships on the sea are four numbers. The states in which the
+      first is in the harbour form a plane, and so do those in which the second is at the lighthouse. These planes have exactly one common point.
     able:
       - find the direction of a flat, and see whether two flats meet and in what
       - compute the dimension of the smallest flat around two others, whether they meet or not
@@ -54,6 +55,7 @@ readings:
       affine/averages-need-no-origin: Points, shifts and averages.
     helps:
       elimination/how-many-solutions: Systems of linear equations are where most flats are met.
+      fibres/equal-cosets: A flat can be named by any of its points, and for the same reason a coset by any of its elements.
     atoms: [geo.affine.flat-averages, geo.affine.meet, geo.affine.equations]
     shows:
       terms: [geo.affine.flat, lin.systems.rank]
@@ -61,6 +63,7 @@ readings:
       examples: [geo.affine.false-disjoint-parallel.witness, geo.affine.false-two-elements.witness]
       refutes: [geo.affine.false-disjoint-parallel, geo.affine.false-two-elements]
     leads:
+      split-ring/which-remainders-occur: The same test, with multiples of numbers in place of subspaces, tells which remainders occur together.
       projective/what-point-at-infinity: The formula for the dimension has two cases. When points at infinity are added, one is left.
       positive-weights/what-lies-between: Only the averages with weights from 0 to 1 are kept, and the sets become much richer.
     note: >-
@@ -72,6 +75,7 @@ readings:
   - id: three-points
     question: How much of a map must one know to know all of it?
     role: spine
+    exists: dev.geo.affine.determined.three-points
     answer: >-
       In the plane, the images of three points that are not on one line. They may be chosen freely, because every point has exactly one name made of three
       weights, and the map must send it to the point with the same name. So exactly one invertible affine map sends the corners of one triangle, in a given order, to those of
@@ -104,6 +108,7 @@ readings:
   - id: ratios
     question: What can be measured without a ruler?
     role: spine
+    exists: dev.geo.affine.thales.without-a-ruler
     answer: >-
       Shifts in one direction can be compared, and shifts in different directions cannot. Parallel lines carry such a comparison from one line to
       another. This is the theorem of Thales, and its proof forgets everything that happens along the parallels.
@@ -138,6 +143,7 @@ readings:
   - id: lines-that-meet
     question: When do three lines meet, and what if they are parallel?
     role: spine
+    exists: dev.geo.affine.ceva.masses-and-water
     answer: >-
       Put masses in the corners of a triangle. Two of them balance on a side, and the whole balances on the line from there to the third corner. So three lines from the corners meet
       exactly when the ratios on the three sides come from one choice of masses, and then the product of the ratios is 1. If the masses add up to 0, there is no balance point, and
@@ -160,6 +166,7 @@ readings:
   - id: numbers-from-parallels
     question: Where do the numbers of a plane come from?
     role: spine
+    exists: dev.geo.affine.coordinates.nine-players
     answer: >-
       From its shifts. Suppose only that two points lie on one line, that there is one parallel through each point, and that Desargues's theorem holds. Then the shifts form a commutative
       group that carries any point to any other in one way, and the maps of this group that keep every direction form a division ring. With it the plane has coordinates. The numbers commute
@@ -180,6 +187,7 @@ readings:
   - id: maps-that-keep-lines
     question: Must a map that keeps straight lines be linear?
     role: spine
+    exists: dev.geo.affine.lines.where-did-it-go
     answer: >-
       For a bijection in dimension at least 2 over a field with more than two elements: up to a shift and an automorphism of the numbers, yes. A bijection that sends lines to lines keeps parallels, so it keeps parallelograms, so it keeps sums. Then it
       treats the multiples of every vector by one and the same rule, and this rule is an automorphism of the field. The real numbers have no automorphism except the identity. The complex

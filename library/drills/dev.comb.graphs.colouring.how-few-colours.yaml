@@ -1,0 +1,187 @@
+owner: dev.comb.graphs.colouring.how-few-colours
+piles:
+- name: two
+  title: Are two colours enough?
+  show: 2
+  place: after the proof on odd cycles
+  note: '*Begin somewhere and follow.* The colour of one point decides those of its neighbours, and so on. Do you ever meet
+    a point that should have both colours?'
+  items:
+  - id: dev.comb.graphs.colouring.how-few-colours/which-with-two
+    marks: {purpose: two-colours-or-odd-cycle, capability: apply, about: [comb.graphs.bipartite], needs: [], world: cube
+        and hexagon, load: 2, belief: Every line inside a ring makes one more colour necessary.}
+    form: choice
+    many: true
+    question: In a colouring of a graph neighbours have different colours. For which of these graphs are two colours enough?
+    options:
+    - The corners and edges of a cube
+    - The hexagon $1, 2, 3, 4, 5, 6$ with the additional line $14$
+    - The hexagon $1, 2, 3, 4, 5, 6$ with the additional line $13$
+    - A ring with the seven points $1, \dots, 7$ and the additional line $13$
+    notes:
+    - ''
+    - ''
+    - Which three points are neighbours of each other?
+    - Walk once around the ring.
+    answer:
+    - 0
+    - 1
+    explanation: On the cube colour a corner by whether its three coordinates, each $0$ or $1$, have an even or an odd sum.
+      An edge changes one coordinate. In the hexagon opposite corners have different colours, so the line $14$ does no harm.
+      The line $13$ closes the triangle $1, 2, 3$. And the chord $13$ in the ring of seven closes a triangle as well, but
+      already the ring itself is odd.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/HowFewColours.lean
+      declaration: Arche.Drills.Items.HowFewColours.which_with_two
+      scope: 'For each of the four graphs it is proved whether two colours are enough. Proved besides: the parity of the
+        sum of the coordinates colours the cube, opposite corners of the hexagon differ in every colouring with two colours,
+        1, 2, 3 is a triangle in the last two graphs, and the ring of seven alone needs more than two colours.'
+  - id: dev.comb.graphs.colouring.how-few-colours/how-many-with-two
+    marks: {purpose: first-choice-decides, capability: apply, about: [comb.graphs.bipartite], needs: [], world: a graph
+        without odd cycles, load: 2, belief: More vertices leave more choices.}
+    form: numbers
+    question: A graph has no cycle of odd length. In how many ways can its vertices be coloured with the colours $1$ and
+      $2$, such that neighbours have different colours, if the graph
+    rows:
+    - is connected and has $10$ vertices?
+    - has $10$ vertices and exactly $3$ components?
+    answer:
+    - 2
+    - 8
+    explanation: In a connected graph the colour of one vertex decides all others. So there are two colourings, one for
+      each colour of this vertex. With three components one chooses freely for each, and there are $2 \cdot 2 \cdot 2 =
+      8$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/HowFewColours.lean
+      declaration: Arche.Drills.Items.HowFewColours.how_many_with_two
+      scope: Both numbers, for every graph with ten vertices and without cycles of odd length, connected or with three components,
+        and 2 to the power k for every finite graph without odd cycles that has k components. In a connected one each colour
+        of one vertex belongs to exactly one colouring. Graphs of both kinds are given.
+- name: maps
+  title: Colourings as maps
+  show: 2
+  place: after the paragraph on cliques
+  note: '*Do one map after the other.* A homomorphism sends neighbours to neighbours. What happens if you follow it by a
+    colouring of the graph where it arrives?'
+  items:
+  - id: dev.comb.graphs.colouring.how-few-colours/mapped-to-a-pentagon
+    marks: {purpose: colour-along-a-map, capability: apply, about: [comb.walks.colour-map], needs: [], world: maps to a
+        ring of five, load: 2, belief: A map to a graph with chromatic number three makes three colours necessary.}
+    form: choice
+    many: true
+    question: A homomorphism of graphs sends neighbours to neighbours. Let $G$ be a finite graph with at least one vertex
+      that has a homomorphism to the ring with five points. Which numbers can be the least number of colours for $G$, if
+      neighbours must have different colours?
+    options:
+    - $1$
+    - $2$
+    - $3$
+    - $4$
+    notes:
+    - ''
+    - ''
+    - ''
+    - Colour the ring with three colours. What does $G$ get from it?
+    answer:
+    - 0
+    - 1
+    - 2
+    explanation: 'The ring with five points can be coloured with three colours, and $G$ takes over this colouring. So three
+      colours are always enough. All smaller numbers occur: a single point needs one colour, two points with a line need
+      two, and the ring itself needs three.'
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/HowFewColours.lean
+      declaration: Arche.Drills.Items.HowFewColours.mapped_to_a_pentagon
+      scope: The least numbers of colours of the finite graphs with at least one vertex and with a homomorphism to the ring
+        of five are exactly 1, 2 and 3. The three examples of the explanation are computed.
+  - id: dev.comb.graphs.colouring.how-few-colours/count-the-maps
+    marks: {purpose: maps-are-colourings, capability: recognise, about: [comb.walks.colour-map], needs: [], world: a path
+        and a triangle, load: 2, belief: A homomorphism must be injective.}
+    form: numbers
+    question: 'Let $K_3$ be the triangle: three vertices, any two of them neighbours. A homomorphism sends vertices to vertices
+      and neighbours to neighbours. How many homomorphisms are there to $K_3$ from'
+    rows:
+    - a path with four vertices?
+    - $K_3$ itself?
+    answer:
+    - 24
+    - 6
+    explanation: These are the colourings with three colours. On the path there are $3$ choices for the first point and
+      $2$ for each further one, which makes $3 \cdot 2 \cdot 2 \cdot 2 = 24$. In the triangle all three points get different
+      colours, in $3! = 6$ ways.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/HowFewColours.lean
+      declaration: Arche.Drills.Items.HowFewColours.count_the_maps
+      scope: 'Both numbers of homomorphisms are counted. Proved besides: homomorphisms to the triangle are the colourings
+        with three colours, those from the triangle are injective, and none from the path is.'
+- name: bounds
+  title: How many are needed?
+  show: 3
+  place: after the paragraph on the order
+  note: '*Two different tasks.* One colouring shows that a number is enough. That fewer are not enough needs a reason of
+    its own.'
+  items:
+  - id: dev.comb.graphs.colouring.how-few-colours/sudoku
+    marks: {purpose: clique-from-below, capability: apply, about: [comb.graphs.colouring, comb.walks.colour-map], needs: [],
+      world: Sudoku, load: 2, belief: The degree decides the number of colours.}
+    form: numbers
+    question: In a finished Sudoku with $9 \times 9$ cells the same digit never stands twice in a row, in a column, or in
+      one of the nine blocks with $3 \times 3$ cells. Take the cells as points, and join two of them if they lie in the
+      same row, column or block. Neighbours have to get different colours.
+    rows:
+    - How many neighbours does each cell have?
+    - What is the least number of colours for this graph?
+    answer:
+    - 20
+    - 9
+    explanation: A cell has $8$ others in its row, $8$ in its column, and $4$ more in its block that are not yet counted.
+      The nine cells of a row are neighbours of each other, so at least nine colours are needed. A finished Sudoku is a
+      colouring with nine colours, so nine are enough. The number of neighbours alone would only give the bound $21$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/HowFewColours.lean
+      declaration: Arche.Drills.Items.HowFewColours.sudoku
+      scope: Every cell has 20 neighbours, counted also as 8, 8 and 4, and the least number of colours is 9. The nine cells
+        of a row are neighbours of each other, one finished Sudoku is written out, and the finished Sudokus are exactly
+        the colourings with nine colours. The remark on the bound 21 is not part of it.
+  - id: dev.comb.graphs.colouring.how-few-colours/many-neighbours
+    marks: {purpose: degree-is-no-lower-bound, capability: explain, about: [comb.graphs.colouring], needs: [], world: left
+        and right points, load: 2, belief: Many neighbours need many colours.}
+    form: yesno
+    question: In a graph every vertex has exactly $100$ neighbours. Are at least three colours certainly needed, if neighbours
+      must have different colours?
+    answer: false
+    explanation: Take $100$ left and $100$ right points, and join each left one with each right one. Every point has $100$
+      neighbours, and two colours are enough. The degree gives a bound from above and none like this from below.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/HowFewColours.lean
+      declaration: Arche.Drills.Items.HowFewColours.many_neighbours
+      scope: 'The answer no: with 100 left and 100 right points, each left one joined to each right one, every point has
+        exactly 100 neighbours and the least number of colours is two.'
+  - id: dev.comb.graphs.colouring.how-few-colours/few-places
+    marks: {purpose: places-from-below, capability: apply, about: [comb.graphs.colouring], needs: [], world: guests and
+        tables, load: 2, belief: 'Among any four guests two do not like each other, so at most two can sit at one table.'}
+    form: numbers
+    question: $20$ guests are to sit at tables. Two guests who do not like each other must not sit at the same table. Among
+      any four guests there are always two who do not like each other.
+    rows:
+    - What is the largest number of guests at one table that this allows?
+    - At least how many tables are needed, even in the most favourable case?
+    answer:
+    - 3
+    - 7
+    explanation: Four guests at one table would contain two who do not like each other. So at most three sit at a table.
+      Since $6 \cdot 3 = 18 < 20$, at least seven tables are needed. With seven groups of at most three friends, where everybody
+      dislikes everybody outside the group, seven are enough.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/HowFewColours.lean
+      declaration: Arche.Drills.Items.HowFewColours.few_places
+      scope: For any 20 guests as described and any allowed seating, at most 3 guests sit at each table and at least 7 tables
+        are used. One case is given in which three guests sit at a table and exactly seven tables are used, so neither number
+        can be improved. To like or not to like is taken to hold for both guests or for neither.

@@ -1,0 +1,670 @@
+"""Draw the figures of the readings on analysis. Positions that state something are computed.
+
+    python3 tools/reading_figures_analysis.py
+"""
+import math
+
+import drill_figures as df
+
+READINGS = df.HERE.parents[2] / "library/developments"
+Fig, n1 = df.Fig, df.n1
+
+
+def reading(name):
+    df.HERE = READINGS / name / "figures"
+    df.HERE.mkdir(parents=True, exist_ok=True)
+
+
+def disc(f, x, y, r, k="wash"):
+    f.raw(f'<circle class="{k}" cx="{n1(x)}" cy="{n1(y)}" r="{n1(r)}"/>')
+
+
+def curve(f, g, X, Y, a, b, k="l", n=80):
+    f.path("M" + "L".join(f"{n1(X(a + (b - a) * i / n))} {n1(Y(g(a + (b - a) * i / n)))}" for i in range(n + 1)), k)
+
+
+def halvings(n):
+    v = 0
+    while n % 2 == 0:
+        n, v = n // 2, v + 1
+    return v
+
+
+# ---------------------------------------------------------------- What can be said with distances alone?
+reading("dev.ana.near.limits.distances-alone")
+
+# The sums 1, 3, 7, ..., their difference from -1, and a bar of the length 1/2^v.
+with Fig("sums", 158) as f:
+    f.text(30, 16, "sum", size=12); f.text(92, 16, "from −1", size=12); f.text(128, 16, "halvings", "start", 12)
+    for i in range(5):
+        s = 2 ** (i + 1) - 1
+        y = 42 + 26 * i
+        f.text(30, y, str(s)); f.text(92, y, str(s + 1))
+        f.box(128, y - 11, 224 * 2.0 ** -halvings(s + 1), 13, "wash", r=3)
+        f.text(128 + 224 * 2.0 ** -halvings(s + 1) + 6, y, str(halvings(s + 1)), "start", 12)
+
+with Fig("third", 104) as f:
+    p, q = (84, 52), (172, 52)
+    disc(f, *p, 49); disc(f, *q, 49)
+    f.line(*p, 128, 40); f.line(128, 40, *q); f.line(*p, *q, "h")
+    f.dot(*p); f.dot(*q); f.dot(128, 40, "c")
+    f.text(p[0] - 14, 57, "_p_"); f.text(q[0] + 14, 57, "_q_"); f.text(128, 30, "_x_")
+
+# 0 to 15, sorted by the last binary digit first. The path of 15 = 1111 is drawn strongly.
+with Fig("tree", 150) as f:
+    pos = lambda n, k: sum((n >> i & 1) * 2 ** (k - 1 - i) for i in range(k))
+    P = lambda n, k: (128 + ((pos(n, k) + .5) / 2 ** k - .5) * 240, 10 + 28 * k)
+    for k in range(4):
+        for n in range(2 ** k):
+            for m in (n, n + 2 ** k):
+                f.line(*P(n, k), *P(m, k + 1), "l" if m == 2 ** (k + 1) - 1 else "h")
+    for n in range(16):
+        x, y = P(n, 4)
+        f.dot(x, y, "a" if n in (1, 3, 7, 15) else "c", 3.4)
+        f.text(x, y + 19, str(n), size=11.5)
+
+with Fig("ball", 128) as f:
+    at = lambda n: 128 + (n - 5) * 6.6
+    for y, near in ((26, lambda n: n == 5 or halvings(n - 5) >= 3), (84, lambda n: abs(n - 5) < 4)):
+        for n in range(-13, 24):
+            f.dot(at(n), y, "a" if near(n) else "c", 3.4 if near(n) else 1.6)
+            if near(n) and (y < 50 or n in (2, 5, 8)):
+                f.text(at(n), y + 21, str(n).replace("-", "−"), size=12)
+
+# Strips of equal height around 1/p for p = 0.8 and p = 0.25, and what 1/x sends into them.
+with Fig("reciprocal", 190) as f:
+    X, Y = (lambda x: 24 + 214 * x), (lambda y: 168 - 26 * y)
+    e = .5
+    for p in (.8, .25):
+        lo, hi = 1 / p - e, 1 / p + e
+        f.box(X(0), Y(hi), 214, Y(lo) - Y(hi), "wash", r=0)
+        for x in (1 / hi, min(1, 1 / lo)):
+            f.line(X(x), Y(1 / x), X(x), Y(0), "h")
+        f.line(X(1 / hi), Y(0), X(min(1, 1 / lo)), Y(0), "x")
+    f.line(X(0), Y(0), X(1), Y(0), "h"); f.line(X(0), Y(0), X(0), Y(6), "h")
+    curve(f, lambda x: 1 / x, X, Y, 1 / 6, 1)
+    f.text(X(0), 185, "0"); f.text(X(1), 185, "1"); f.text(X(.25), 185, "_p_", size=13); f.text(X(.8), 185, "_q_", size=13)
+
+with Fig("root", 142) as f:
+    X, Y = (lambda x: 22 + 212 * x), (lambda y: 118 - 100 * y)
+    f.line(X(0), Y(0), X(1), Y(0), "h")
+    for x in (1, 1 / 4, 1 / 16, 1 / 64):
+        f.line(X(0), Y(0), X(x), Y(math.sqrt(x)), "h"); f.dot(X(x), Y(math.sqrt(x)), "a", 3.4)
+    f.path("M" + "L".join(f"{n1(X((i / 60) ** 2))} {n1(Y(i / 60))}" for i in range(61)))
+    f.text(X(0), 136, "0"); f.text(X(1), 136, "1"); f.text(X(1 / 4), 136, "¼")
+
+# Witnesses at distances just below 1, 1/2, 1/3, ... from p, and images outside the ball around f(p).
+with Fig("witnesses", 134) as f:
+    R = 54
+    for n in (1, 2, 3, 4):
+        disc(f, 62, 60, R / n, "h")
+    for n in range(1, 8):
+        t = 2.4 * n
+        f.dot(62 + .84 * R / n * math.cos(t), 60 + .84 * R / n * math.sin(t), "b", 3)
+    f.dot(62, 60, "a", 3)
+    disc(f, 196, 60, 32); f.dot(196, 60, "a", 3)
+    for n in range(1, 8):
+        t = 2.4 * n + 1
+        r = 38 + 3 * (n * 5 % 4)
+        f.dot(196 + r * math.cos(t), 60 + r * math.sin(t), "b", 3)
+    f.arrow(114, 14, 160, 14, bend=-6, cut=(0, 0)); f.text(137, 30, "_f_")
+    f.text(62, 126, "_p_"); f.text(196, 126, "_f_(_p_)")
+
+# ---------------------------------------------------------------- What do fixed points know about the space?
+reading("dev.ana.contract.converse.what-fixed-points-know")
+
+chairs = {7: 3, 3: 1, 1: 0, 0: 0}
+assert all(abs(chairs[a] - chairs[b]) < abs(a - b) for a in chairs for b in chairs if a != b)
+with Fig("chairs", 96) as f:
+    at = lambda n: 24 + n * 30
+    f.line(at(0) - 8, 62, at(7) + 8, 62, "h")
+    for a, b in chairs.items():
+        if a != b:
+            f.arrow(at(a), 62, at(b), 62, bend=9 * (a - b) + 8, cut=(8, 8))
+        f.dot(at(a), 62, "a" if a == b else "b"); f.text(at(a), 84, str(a))
+
+with Fig("moves", 150) as f:
+    X, Y = (lambda x: 26 + (x - 1) * 21), (lambda y: 122 - 100 * y)
+    f.line(X(1), Y(0), 246, Y(0), "h"); f.path(f"M241 {n1(Y(0) - 4)}L246 {n1(Y(0))}L241 {n1(Y(0) + 4)}", "h")
+    curve(f, lambda x: 1 / x, X, Y, 1, 11.2)
+    for x in (1, 2, 4, 8):
+        f.line(X(x), Y(0), X(x), Y(1 / x)); f.dot(X(x), Y(1 / x), "a", 3.4); f.text(X(x), 142, str(x))
+    f.text(X(4) + 10, Y(1 / 4) - 14, "1/_x_", "start")
+
+# The terms 1/2^n and the jump x_n -> x_(n+2): all terms from the place n+2 on are within half the distance from
+# x_n to its nearest neighbour x_(n+1).
+with Fig("jump", 104) as f:
+    at = lambda v: 16 + v * 436
+    f.line(at(0), 62, at(.5) + 8, 62, "h")
+    f.dot(at(0), 62, "c", 4.6)
+    for n in range(1, 9):
+        if n <= 3:
+            f.arrow(at(2.0 ** -n), 62, at(2.0 ** -(n + 2)), 62, bend=[0, 44, 26, 15][n], cut=(6, 6))
+        f.dot(at(2.0 ** -n), 62, "a", 4.2 if n < 5 else 2.4)
+        if n <= 3:
+            f.text(at(2.0 ** -n), 84, "_x_" + "₁₂₃"[n - 1])
+
+with Fig("waves", 96) as f:
+    X, Y = (lambda x: 20 + 216 * x), (lambda y: 48 - 34 * y)
+    u = [1 + (58 - 1) * i / 1600 for i in range(1601)]
+    f.path("M" + "L".join(f"{n1(X(1 / t))} {n1(Y(math.sin(t)))}" for t in u), "l")
+
+# The walk of (x, y) -> (10 y, x / 20) from (0, 1). One unit upwards is drawn as long as ten to the right.
+with Fig("tilt", 156) as f:
+    X, Y = (lambda x: 28 + x * 20), (lambda y: 130 - y * 104)
+    f.line(X(0), Y(0), X(10) + 14, Y(0), "h"); f.line(X(0), Y(0), X(0), Y(1) - 14, "h")
+    w = [(0.0, 1.0)]
+    for _ in range(7):
+        x, y = w[-1]; w.append((10 * y, x / 20))
+    for i, (a, b) in enumerate(zip(w, w[1:])):
+        if i < 5:
+            f.arrow(X(a[0]), Y(a[1]), X(b[0]), Y(b[1]), bend=0, cut=(6, 6), k="l" if i < 2 else "h")
+    for i, p in enumerate(w):
+        f.dot(X(p[0]), Y(p[1]), "a" if i % 2 == 0 else "b", 4.2 if i < 5 else 2.6)
+    f.dot(X(0), Y(0), "c", 4)
+    f.text(X(10), 150, "10"); f.text(X(5), 150, "5"); f.text(14, Y(1) + 5, "1"); f.text(12, Y(.5) + 5, "½")
+
+# The step z -> A z with A = diag(1/2, -1/3) + a point on the mirror: it commutes with the reflection in the line y = 0.
+with Fig("mirror", 132) as f:
+    S = lambda p: (.5 * p[0], -.45 * p[1])
+    P = lambda p: (52 + 160 * p[0], 66 - 50 * p[1])
+    f.line(14, 66, 242, 66, "h")
+    for s, k in ((1, "a"), (-1, "b")):
+        w = [(1.1, s * 1.0)]
+        for _ in range(3):
+            w.append(S(w[-1]))
+        for a, b in zip(w, w[1:]):
+            f.arrow(*P(a), *P(b), cut=(6, 6), k="l" if s == 1 else "h")
+        for p in w:
+            f.dot(*P(p), k, 3.6)
+    f.dot(*P((0, 0)), "c", 5); f.text(P((0, 0))[0] - 14, 62, "_p_")
+
+# x, Tx, TTx and TTTx with shrinking moves.
+with Fig("less", 52) as f:
+    xs, step = [26.0], 88.0
+    for _ in range(4):
+        xs.append(xs[-1] + step); step *= .55
+    for a, b in zip(xs, xs[1:]):
+        f.arrow(a, 30, b, 30, bend=-13, cut=(6, 6), head=3.4)
+    for x, s in zip(xs, ("_x_", "_Tx_", "", "", "")):
+        f.dot(x, 30, "a", 3.8); f.text(x, 48, s, size=13)
+
+
+# ---------------------------------------------------------------- How does Newton's method find a root?
+reading("dev.ana.deriv.newton.what-was-dropped")
+
+# A square of side 1, two strips of width 1/2, and the corner: together a square of side 3/2.
+with Fig("corner", 190) as f:
+    s, x, y = 104, 40, 176
+    f.box(x, y - s, s, s, "wash", r=0)
+    for u, v, w, h in ((x + s, y - s, s / 2, s), (x, y - 1.5 * s, s, s / 2)):
+        f.box(u, v, w, h, "l", r=0)
+    f.path(f"M{x + s} {n1(y - 1.5 * s)}h{n1(s / 2)}v{n1(s / 2)}", "h")
+    f.text(x + s / 2, y - s / 2 + 5, "1"); f.text(x + 1.25 * s, y - s / 2 + 5, "½"); f.text(x + s / 2, y - 1.25 * s + 5, "½")
+    f.text(x + 1.25 * s, y - 1.25 * s + 5, "¼")
+    f.text(x - 14, y - .75 * s + 5, "3/2")
+
+# A square from which two strips are cut that overlap in a corner.
+with Fig("cut", 172) as f:
+    s, h, x, y = 140, 30, 50, 162
+    f.box(x, y - s + h, s - h, s - h, "wash", r=0)
+    f.box(x, y - s, s, s, "l", r=0)
+    f.line(x + s - h, y - s, x + s - h, y); f.line(x, y - s + h, x + s, y - s + h)
+    f.path(f"M{x + s - h} {y - s + h}L{x + s} {y - s}M{x + s - h} {y - s + h / 2}L{x + s - h / 2} {y - s}M{x + s - h / 2} {y - s + h}L{x + s} {y - s + h / 2}", "h")
+    f.text(x + (s - h) / 2, y - (s - h) / 2 + 5, "17/12")
+    f.text(x + s + 24, y - s + h / 2 + 5, "twice", size=12); f.text(x + s / 2, y - s - 6 + 0, "3/2", size=12)
+
+# y = x^2 - 2 near its zero, with one step of the method from x = 2.6.
+with Fig("tangent", 176) as f:
+    X, Y = (lambda x: 20 + (x - .9) * 112), (lambda y: 134 - 23 * y)
+    g, x = (lambda x: x * x - 2), 2.6
+    u = x - g(x) / (2 * x)
+    f.line(12, Y(0), 246, Y(0), "h")
+    curve(f, g, X, Y, .95, 2.72)
+    f.line(X(u - .2), Y(-.2 * 2 * x), X(2.7), Y(g(x) + .1 * 2 * x), "h")
+    f.line(X(x), Y(0), X(x), Y(g(x)), "h"); f.line(X(u), Y(0), X(u), Y(g(u)))
+    f.dot(X(x), Y(0), "a", 3.8); f.dot(X(u), Y(0), "a", 3.8); f.dot(X(x), Y(g(x)), "a", 3.8); f.dot(X(2 ** .5), Y(0), "c", 4.4)
+    f.text(X(x), Y(0) + 20, "_x_"); f.text(X(u) + 4, Y(0) + 20, "_x_′"); f.text(X(2 ** .5) - 2, Y(0) + 20, "_z_")
+
+# The remainders modulo 7, the seven that continue 3 modulo 49, the seven that continue 10 modulo 343.
+with Fig("nest", 150) as f:
+    rows = [list(range(7)), [3 + 7 * t for t in range(7)], [10 + 49 * t for t in range(7)]]
+    X = lambda i: 24 + 34.5 * i
+    good = [[c for c in r if (c * c - 2) % 7 ** (k + 1) == 0] for k, r in enumerate(rows)]
+    assert good == [[3, 4], [10], [108]]
+    for k, r in enumerate(rows):
+        y = 20 + 52 * k
+        for i, c in enumerate(r):
+            if c == (3, 10, 108)[k]:
+                f.box(X(i) - 16, y - 13, 32, 24, "wash", r=8)
+                if k < 2:
+                    f.line(X(i), y + 11, X(0) - 12, y + 37, "h"); f.line(X(i), y + 11, X(6) + 12, y + 37, "h")
+            f.text(X(i), y + 5, str(c), size=12)
+
+# Newton's method for (z - a)(z - b) in the plane, with the line in the middle and two walks.
+with Fig("halves", 170) as f:
+    a, b = complex(-1, -.35), complex(1, .35)
+    P = lambda z: (128 + 62 * z.real, 85 - 62 * z.imag)
+    m, d = (a + b) / 2, (b - a) * 1j / abs(b - a)
+    e = 1.45
+    q = [P(m + d * e), P(m - d * e)]
+    f.line(*q[0], *q[1], "h")
+    for z in (complex(-.75, 1.1), complex(1.5, -1.1)):
+        k = 0
+        while min(abs(z - a), abs(z - b)) > .03 and k < 6:
+            w = z - (z - a) * (z - b) / (2 * z - a - b)
+            if abs(w - z) > .16:
+                f.arrow(*P(z), *P(w), cut=(5, 6), head=3.6)
+            f.dot(*P(z), "c" if k == 0 else "b", 4.2 if k == 0 else 3); z = w; k += 1
+    for z, s, t in ((a, "_a_", -14), (b, "_b_", 14)):
+        f.dot(*P(z), "a", 5); f.text(P(z)[0] + t, P(z)[1] + 5, s)
+
+# z^3 = 1: every start on a grid, in the tone of the root that the walk has reached.
+with Fig("three", 256) as f:
+    roots = [complex(1, 0), complex(-.5, 3 ** .5 / 2), complex(-.5, -3 ** .5 / 2)]
+    N, R = 128, 1.6
+
+    def basin(z):
+        for _ in range(60):
+            if z == 0:
+                return None
+            z = z - (z ** 3 - 1) / (3 * z * z)
+        k = min(range(3), key=lambda i: abs(z - roots[i]))
+        return k if abs(z - roots[k]) < 1e-6 else None
+    tone, d = {0: .06, 1: .2, 2: .5}, ["", "", ""]
+    for j in range(N):
+        row = [basin(complex(-R + (i + .5) * 2 * R / N, R - (j + .5) * 2 * R / N)) for i in range(N)]
+        i = 0
+        while i < N:
+            k = i
+            while k < N and row[k] == row[i]:
+                k += 1
+            if row[i] is not None:
+                d[row[i]] += f"M{2 * i} {2 * j}h{2 * (k - i)}v2h{-2 * (k - i)}z"
+            i = k
+    for r in (0, 1, 2):
+        f.raw(f'<path class="wash" style="fill:currentColor;fill-opacity:{tone[r]};stroke:none" d="{d[r]}"/>')
+    for z in roots:
+        f.dot(128 + 80 * z.real, 128 - 80 * z.imag, "a", 4)
+
+
+# ---------------------------------------------------------------- When does a law of change fix the future?
+reading("dev.ana.contract.picard.one-future")
+
+# Solutions of x' = -x and of h' = -2 sqrt(h).
+with Fig("kitchen", 236) as f:
+    X = lambda t: 26 + 62 * t
+    for base, start, g in ((104, (.25, .5, .75, 1.0), lambda a, t: a * math.exp(-t)),
+                           (214, (.16, .36, .64, 1.0), lambda a, t: max(a ** .5 - t / 1.6, 0) ** 2)):
+        Y = lambda v, b=base: b - 84 * v
+        f.line(X(0), base, 244, base, "h"); f.line(X(0), base, X(0), base - 92, "h")
+        for a in start:
+            curve(f, lambda t, a=a: g(a, t), X, Y, 0, 3.4)
+            f.dot(X(0), Y(a), "a", 3.2)
+    f.text(238, 30, "tea", "end", 13); f.text(238, 142, "bucket", "end", 13)
+
+# h = 0 up to the time c, then (t - c)^2.
+with Fig("wait", 132) as f:
+    X, Y = (lambda t: 24 + 60 * t), (lambda v: 106 - 84 * v)
+    f.line(X(0), Y(0), 246, Y(0), "l")
+    for c in (0, .8, 1.6, 2.4):
+        curve(f, lambda t, c=c: (t - c) ** 2, X, Y, c, c + 1.08)
+        f.dot(X(c), Y(0), "a", 3.4)
+    f.text(X(1.6), 126, "_c_"); f.text(X(0), 126, "0")
+
+with Fig("hump", 128) as f:
+    v = [10.0 ** k / math.factorial(k) for k in range(31)]
+    assert max(v) < 2800 and v[24] > 1 > v[25]
+    for k, w in enumerate(v):
+        f.box(18 + 7.4 * k, 104 - 92 * w / max(v), 5, max(92 * w / max(v), .5), "wash", r=0)
+    f.line(14, 104, 250, 104, "h")
+    for k in (0, 10, 20, 30):
+        f.text(20.5 + 7.4 * k, 122, str(k), size=12)
+
+# A film with speed at most M in the box of radius r.
+with Fig("cone", 160) as f:
+    x0, y0, r, h = 34, 78, 58, 150
+    f.box(x0, y0 - r, h + 44, 2 * r, "h", r=0)
+    f.line(x0, y0, x0 + h, y0 - r); f.line(x0, y0, x0 + h, y0 + r); f.line(x0 + h, y0 - r, x0 + h, y0 + r, "h")
+    M = r / h
+    g = lambda t: 26 * math.sin(t / 42) * .55 + .04 * t
+    assert all(abs(g(t + 1) - g(t)) <= M for t in range(h))
+    curve(f, lambda t: g(t), lambda t: x0 + t, lambda v: y0 - v, 0, h)
+    f.dot(x0, y0, "a", 4); f.text(x0 - 14, y0 + 5, "_p_"); f.text(x0 + h, y0 + r + 19, "_r_/_M_")
+    f.line(x0 + h + 52, y0 - r, x0 + h + 52, y0, "h"); f.line(x0 + h + 48, y0, x0 + h + 56, y0, "h"); f.line(x0 + h + 48, y0 - r, x0 + h + 56, y0 - r, "h"); f.text(x0 + h + 64, y0 - r / 2 + 5, "_r_")
+
+with Fig("swing", 236) as f:
+    X, Y = (lambda t: 24 + 33 * t), (lambda v: 48 - 34 * v)
+    f.line(X(0), Y(0), 246, Y(0), "h")
+    curve(f, math.sin, X, Y, 0, 6.6); curve(f, lambda t: -math.sin(t), X, Y, 0, 6.6, "h"); f.dot(X(.6), Y(math.sin(.6)), "a", 4); f.dot(X(.6), Y(-math.sin(.6)), "b", 4)
+    for t in (0, math.pi, 2 * math.pi):
+        f.dot(X(t), Y(0), "c", 3.6)
+    cx, cy, R = 128, 164, 52
+    f.raw(f'<circle class="l" cx="{cx}" cy="{cy}" r="{R}"/>')
+    f.line(cx - R - 22, cy, cx + R + 22, cy, "h"); f.line(cx, cy - R - 14, cx, cy + R + 14, "h")
+    for s, k in ((1, "a"), (-1, "b")):
+        P = lambda t: (cx + R * s * math.sin(t), cy - R * s * math.cos(t))
+        f.dot(*P(.6), k, 4.6)
+        a, b = P(.75), P(1.25)
+        f.arrow(*a, *b, bend=-7 , cut=(1, 1))
+    f.text(cx + R + 32, cy + 5, "_x_"); f.text(cx + 12, cy - R - 8, "_v_"); f.text(248, 62, "_t_", "end")
+
+
+# ---------------------------------------------------------------- How many theorems is one contraction?
+reading("dev.ana.contract.banach.one-proof-many-spaces")
+
+LENSES = ((0, 0), (.5, 0), (.25, .5))  # three copies at half size: two below, one above in the middle
+
+
+def frames(n):
+    """The lower left corners of the 3^n squares of side 2^-n."""
+    P = [(0.0, 0.0)]
+    for _ in range(n):
+        P = [(x / 2 + a, y / 2 + b) for a, b in LENSES for x, y in P]
+    return P
+
+
+SHAPES = {
+    "cat": [[(.2, .1), (.8, .1), (.92, .45), (.88, .95), (.66, .72), (.34, .72), (.12, .95), (.08, .45)]],
+    "letter": [[(.1, .05), (.27, .05), (.36, .3), (.64, .3), (.73, .05), (.9, .05), (.58, .95), (.42, .95)]],
+    "dot": [[(.7 + .13 * math.cos(t * math.pi / 5), .3 + .13 * math.sin(t * math.pi / 5)) for t in range(10)]],
+}
+
+
+def print_sheet(f, shape, n, x0, y0, side):
+    d = []
+    for a, b in frames(n):
+        for poly in shape:
+            pts = [(x0 + side * (a + u / 2 ** n), y0 + side - side * (b + v / 2 ** n)) for u, v in poly]
+            d.append("M" + "L".join(f"{x:.1f} {y:.1f}" for x, y in pts) + "Z")
+    f.raw(f'<path class="a" stroke="none" d="{"".join(d)}"/>')
+
+
+with Fig("copies", 206) as f:
+    for i, shape in enumerate(SHAPES.values()):
+        for j, n in enumerate((0, 1, 2, 5)):
+            x0, y0 = 4 + 64 * j, 6 + 68 * i
+            f.box(x0, y0, 56, 56, "h", r=0)
+            print_sheet(f, shape, n, x0, y0, 56)
+
+with Fig("sheets", 72) as f:
+    for n in range(4):
+        x0, y0, s = 4 + 64 * n, 8, 56
+        f.box(x0, y0, s, s, "h", r=0)
+        for a, b in frames(n):
+            f.box(x0 + s * a, y0 + s - s * (b + 2.0 ** -n), s * 2.0 ** -n, s * 2.0 ** -n, "wash", r=0)
+            f.box(x0 + s * a, y0 + s - s * (b + 2.0 ** -n), s * 2.0 ** -n, s * 2.0 ** -n, "h", r=0)
+
+# Barnsley's fern: x -> A x + b, with A = ((p, q), (r, s)).
+FERN = ((.85, .04, -.04, .85, 0, 1.6), (.2, -.26, .23, .22, 0, 1.6), (-.15, .28, .26, .24, 0, .44), (0, 0, 0, .16, 0, 0))
+
+
+def apply(m, x, y):
+    return m[0] * x + m[1] * y + m[4], m[2] * x + m[3] * y + m[5]
+
+
+for p, q, r, s, *_ in FERN:  # the largest factor of a map: the root of the larger eigenvalue of A^T A
+    t, d = p * p + q * q + r * r + s * s, p * s - q * r
+    assert math.sqrt((t + math.sqrt(t * t - 4 * d * d)) / 2) < .86
+with Fig("fern", 250) as f:
+    import random
+    R, z, pts = random.Random(7), (0.0, 0.0), []
+    for i in range(5200):
+        z = apply(R.choices(FERN, (.82, .08, .08, .02))[0], *z)
+        if i > 60:
+            pts.append(z)
+    X, Y = (lambda x: 124 + 23.4 * x), (lambda y: 242 - 23.4 * y)
+    f.path("".join(f"M{X(x):.1f} {Y(y):.1f}h.8" for x, y in pts), "l")
+    x0, x1, y0, y1 = min(p[0] for p in pts), max(p[0] for p in pts), 0, max(p[1] for p in pts)
+    for m in ((1, 0, 0, 1, 0, 0),) + FERN[:3]:
+        c = [apply(m, *p) for p in ((x0, y0), (x1, y0), (x1, y1), (x0, y1))]
+        f.path("M" + "L".join(f"{X(x):.1f} {Y(y):.1f}" for x, y in c) + "Z", "h")
+
+# p -> p - |p|^2 p / 9 on the net of straight lines inside the unit disc.
+with Fig("lens", 128) as f:
+    def net(cx, g):
+        for i in range(-4, 5):
+            c = .24 * i
+            h = math.sqrt(1 - c * c)
+            for turn in (0, 1):
+                P = []
+                for k in range(41):
+                    t = h * (k / 20 - 1)
+                    u, v = g(*((c, t) if turn else (t, c)))
+                    P.append(f"{cx + 56 * u:.1f} {64 - 56 * v:.1f}")
+                f.path("M" + "L".join(P), "l" if i % 2 == 0 else "h")
+    net(62, lambda x, y: (x, y))
+    # Drawn larger than on the page: with 1/3 in the place of 1/9, so that it can be seen.
+    net(194, lambda x, y: (x * (1 - (x * x + y * y) / 3), y * (1 - (x * x + y * y) / 3)))
+
+with Fig("room", 190) as f:
+    cx, cy, r, q = 122, 95, 88, .45
+    tx, ty = cx + (1 - q) * r * math.cos(.5), cy - (1 - q) * r * math.sin(.5)
+    f.raw(f'<circle class="l" cx="{cx}" cy="{cy}" r="{r}"/>')
+    disc(f, tx, ty, q * r)
+    f.dot(cx, cy); f.dot(tx, ty, "b")
+    f.arrow(cx, cy, tx, ty, bend=-10)
+    f.text(cx - 12, cy + 16, "_a_"); f.text(tx + 6, ty + 20, "_T_(_a_)", "middle", 13); f.text(cx - 58, cy - 42, "_B_")
+
+# Solving f(p) = y with the slope at a kept.
+with Fig("slope", 176) as f:
+    g = lambda p: p + .42 * p * p
+    X, Y = (lambda p: 30 + 190 * p), (lambda v: 150 - 88 * v)
+    f.line(20, Y(0), 246, Y(0), "h"); f.line(20, Y(1.05), 246, Y(1.05), "h")
+    curve(f, g, X, Y, -.05, 1.1)
+    p = 0.0
+    f.dot(X(0), Y(0)); f.text(X(0), 170, "_a_")
+    for i in range(4):
+        n = p + 1.05 - g(p)
+        if i:
+            f.line(X(p), Y(1.05), X(p), Y(g(p)), "h"); f.dot(X(p), Y(g(p)), "b", 3.4)
+        f.line(X(p), Y(g(p)), X(n), Y(1.05), "l" if i == 0 else "h")
+        p = n
+    f.text(24, Y(1.05) - 7, "_y_")
+    root = (-1 + math.sqrt(1 + 4 * .42 * 1.05)) / .84
+    f.dot(X(root), Y(1.05), "c", 4)
+
+with Fig("mountain", 250) as f:
+    tent = lambda x: abs(x - math.floor(x + .5))
+    part = lambda n: lambda x: sum(tent(2 ** k * x) / 2 ** k for k in range(n))
+    for i, n in enumerate((1, 2, 3, 12)):
+        base = 62 + 60 * i
+        X, Y = (lambda x: 14 + 228 * x), (lambda v, b=base: b - 74 * v)
+        f.line(X(0), base, X(1), base, "h")
+        curve(f, part(n), X, Y, 0, 1, n=256)
+
+
+# ---------------------------------------------------------------- When does a distance come from a length?
+reading("dev.ana.near.unit-ball.no-dents")
+
+
+def reach(steps, n):
+    """All places within n steps from (0, 0)."""
+    seen = {(0, 0)}
+    for _ in range(n):
+        seen |= {(x + a, y + b) for x, y in seen for a, b in steps}
+    return seen
+
+
+STREETS = [(1, 0), (-1, 0), (0, 1), (0, -1)]
+with Fig("cities", 92) as f:
+    for i, more in enumerate(([], [(1, 1), (-1, -1)], [(1, 1), (-1, -1), (1, -1), (-1, 1)])):
+        cx, cy = 43 + 85 * i, 46
+        f.raw('<path class="a" stroke="none" d="' + "".join(
+            f"M{cx + 3.7 * x - 1:.1f} {cy - 3.7 * y - 1:.1f}h2v2h-2z" for x, y in sorted(reach(STREETS + more, 10))) + '"/>')
+
+STAR = [(3, 0), (-3, 0), (0, 3), (0, -3), (1, 1), (1, -1), (-1, 1), (-1, -1)]
+with Fig("fills", 92) as f:
+    for i, n in enumerate((1, 2, 6)):
+        cx, cy = 43 + 85 * i, 46
+        u, r = 34 / (3 * n), (3.4, 2.2, 1.0)[i]
+        for x, y in sorted(reach(STAR, n)):
+            f.dot(cx + u * x, cy - u * y, "a", r)
+
+with Fig("star", 190) as f:
+    P, v, w = (56, 142), (168, 22), (30, -116)
+    at = lambda a, b: (P[0] + a * v[0] + b * w[0], P[1] + a * v[1] + b * w[1])
+    f.line(*P, *at(1, 0), "h"); f.line(*P, *at(0, 1), "h"); f.line(*at(1, 0), *at(0, 1), "h")
+    for s in (.25, .75):
+        f.line(*at(1 - s, 0), *at(1 - s, s), "h"); f.dot(*at(1 - s, s), "c", 3.6)
+    f.arrow(*P, *at(.5, 0), cut=(6, 2)); f.arrow(*at(.5, 0), *at(.5, .5), cut=(2, 6))
+    f.dot(*P); f.dot(*at(1, 0), "b"); f.dot(*at(0, 1), "b"); f.dot(*at(.5, .5))
+    f.text(P[0] - 14, P[1] + 8, "_P_"); f.text(at(1, 0)[0] - 6, at(1, 0)[1] + 20, "_P_ + _v_"); f.text(at(0, 1)[0] - 6, at(0, 1)[1] - 10, "_P_ + _w_")
+
+with Fig("balls", 210) as f:
+    cx, cy, R = 128, 105, 88
+    pol = lambda N, k: f.path("M" + "L".join(
+        f"{cx + R * math.cos(t) / N(math.cos(t), math.sin(t)):.1f} {cy - R * math.sin(t) / N(math.cos(t), math.sin(t)):.1f}"
+        for t in (2 * math.pi * i / 240 for i in range(240))) + "Z", k)
+    pol(lambda x, y: (math.sqrt(abs(x)) + math.sqrt(abs(y))) ** 2, "wash")
+    pol(lambda x, y: abs(x) + abs(y), "l"); pol(lambda x, y: math.hypot(x, y), "l"); pol(lambda x, y: max(abs(x), abs(y)), "l")
+    f.line(cx - R - 14, cy, cx + R + 14, cy, "h"); f.line(cx, cy - R - 12, cx, cy + R + 12, "h")
+    f.dot(cx + R, cy, "a", 3.6); f.dot(cx, cy - R, "a", 3.6)
+
+with Fig("inside", 180) as f:
+    cx, cy, r = 128, 90, 41
+    for s, k in ((2, "h"), (1, "l")):
+        f.path(f"M{cx + s * r} {cy}L{cx} {cy - s * r}L{cx - s * r} {cy}L{cx} {cy + s * r}Z", k)
+    f.raw(f'<circle class="l" cx="{cx}" cy="{cy}" r="{r}"/>')
+    f.box(cx - r, cy - r, 2 * r, 2 * r, "l", r=0)
+
+with Fig("thin", 150) as f:
+    X, Y = (lambda x: 28 + 200 * x), (lambda v: 132 - 112 * v)
+    f.line(X(0), Y(0), X(1), Y(0), "h"); f.line(X(1), Y(0), X(1), Y(1), "h"); f.line(X(0), Y(1), X(1), Y(1), "h")
+    for n in (1, 3, 9, 27):
+        curve(f, lambda x, n=n: x ** n, X, Y, 0, 1, "l", 120)
+    f.dot(X(1), Y(1)); f.text(X(0) - 12, Y(1) + 5, "1"); f.text(X(0) - 12, Y(0) + 5, "0")
+
+
+# ---------------------------------------------------------------- What is missing between the fractions?
+reading("dev.ana.line.supremum.the-missing-border")
+
+# 3 by 2 and its half 2 by 3/2, both drawn with the short side 80.
+with Fig("half", 158) as f:
+    u = 80
+    f.box(24, 18, u, u * 3 / 2, "wash", r=0); f.box(24, 18, u, u * 3 / 2, "l", r=0); f.line(24, 18 + u * 3 / 4, 24 + u, 18 + u * 3 / 4, "h")
+    f.box(150, 18, u, u * 4 / 3, "wash", r=0); f.box(150, 18, u, u * 4 / 3, "l", r=0)
+    y = 18 + u * math.sqrt(2)
+    f.line(8, y, 246, y, "h")
+    f.text(64, 154, "3 : 2"); f.text(190, 154, "4 : 3")
+
+with Fig("cut", 176) as f:
+    q = 150; p = q * math.sqrt(2); x, y = 22, 12
+    f.box(x + q, y + p - q, p - q, 2 * q - p, "wash", r=0)
+    f.box(x, y, p, q, "l", r=0)
+    f.line(x + q, y, x + q, y + q); f.line(x + q, y + p - q, x + p, y + p - q)
+    f.box(x + q, y + p - q, p - q, 2 * q - p, "l", r=0)
+    f.text(x + q / 2, y + q / 2 + 5, "_Q_ by _Q_"); f.text(x + (p + q) / 2, y + (p - q) / 2 + 5, "_P_ − _Q_", size=12)
+
+# Each sheet with its two new squares; the old sheet is washed.
+with Fig("grow", 136) as f:
+    u, y0 = 16.5, 116
+    x = 12
+    for (p, q), up in (((1, 1), False), ((3, 2), True), ((7, 5), False)):
+        w, h = (q, p) if up else (p, q)
+        f.box(x, y0 - u * h, u * w, u * h, "l", r=0)
+        if p > 1:
+            a, b = 2 * q - p, p - q                      # the sheet before: a by b
+            aw, ah = (a, b) if up else (b, a)
+            # the old sheet lies at the bottom left; the first square stands on its short side
+            f.box(x, y0 - u * ah, u * aw, u * ah, "wash", r=0)
+            if up:
+                f.line(x, y0 - u * ah, x + u * w, y0 - u * ah); f.line(x + u * aw, y0 - u * ah, x + u * aw, y0)
+            else:
+                f.line(x + u * aw, y0, x + u * aw, y0 - u * h); f.line(x, y0 - u * ah, x + u * aw, y0 - u * ah)
+        else:
+            f.box(x, y0 - u, u, u, "wash", r=0)
+        f.text(x + u * w / 2, y0 + 16, f"{p} by {q}", size=12)
+        x += u * w + 27
+
+with Fig("crowds", 178) as f:
+    low, r = [], 1.0
+    for _ in range(4):
+        low.append(r); r = (2 * r + 2) / (r + 2)
+    X, y = (lambda r: 16 + 224 * (r - 1)), 72
+    f.line(X(1), y, X(2), y, "h"); f.line(X(math.sqrt(2)), y - 9, X(math.sqrt(2)), y + 9, "h")
+    for i, r in enumerate(low[:2]):
+        f.arrow(X(r), y, X(2 / r), y, bend=-(X(2 / r) - X(r)) * .55, k="h", cut=(5, 6), head=3)
+        f.dot(X(r), y, "a", 4.2); f.dot(X(2 / r), y, "b", 4.2)
+    for r, t in ((1, "1"), (4 / 3, "4/3"), (3 / 2, "3/2"), (2, "2")):
+        f.text(X(r) - (4 if t == "4/3" else -4 if t == "3/2" else 0), y + 24, t, size=13)
+    # the piece from 4/3 to 3/2, enlarged
+    Z, z = (lambda r: 16 + 224 * (r - 4 / 3) * 6), 136
+    f.line(X(4 / 3), y + 30, Z(4 / 3), z - 8, "h"); f.line(X(3 / 2), y + 30, Z(3 / 2), z - 8, "h")
+    f.line(Z(4 / 3), z, Z(3 / 2), z, "h"); f.line(Z(math.sqrt(2)), z - 12, Z(math.sqrt(2)), z + 12, "h")
+    for r in low[1:]:
+        f.dot(Z(r), z, "a", 3.6); f.dot(Z(2 / r), z, "b", 3.6)
+    for r, t in ((4 / 3, "4/3"), (7 / 5, "7/5"), (10 / 7, "10/7"), (3 / 2, "3/2")):
+        f.text(Z(r) + (6 if t == "10/7" else -6 if t == "7/5" else 0), z + 26, t, size=13)
+
+with Fig("ruler", 74) as f:
+    f.line(8, 40, 248, 40)
+    for i in range(11):
+        f.line(16 + 22.4 * i, 40, 16 + 22.4 * i, 30, "h")
+    a, b = 16 + 22.4 * 4 + 14, 16 + 22.4 * 5 + 19
+    f.dot(a, 40, "a", 4); f.dot(b, 40, "a", 4); f.dot(16 + 22.4 * 5, 30, "c", 4)
+    f.text(a, 62, "_x_"); f.text(b, 62, "_y_")
+
+with Fig("nest", 128) as f:
+    X = lambda r: 16 + 224 * (r - 1)
+    f.line(X(math.sqrt(2)), 8, X(math.sqrt(2)), 120, "h")
+    r = 1.0
+    for i in range(4):
+        y = 24 + 26 * i
+        f.line(X(r), y, X(2 / r), y); f.dot(X(r), y, "a", 3.6); f.dot(X(2 / r), y, "b", 3.6)
+        r = (2 * r + 2) / (r + 2)
+
+
+# ---------------------------------------------------------------- In how many ways can one say that the line has no gaps?
+reading("dev.ana.line.equivalent-forms.six-promises")
+
+with Fig("rays", 172) as f:
+    X = lambda r: 128 + 300 * (r - math.sqrt(2))
+    lo = [1.0]
+    for _ in range(3):
+        lo.append((2 * lo[-1] + 2) / (lo[-1] + 2))
+    f.line(X(math.sqrt(2)), 8, X(math.sqrt(2)), 140, "h")
+    for i, r in enumerate(lo[1:]):
+        y = 20 + 22 * i
+        f.line(4, y, X(r) - 4, y); f.raw(f'<circle class="c" cx="{n1(X(r))}" cy="{y}" r="3.6"/>')
+        f.line(X(2 / r) + 4, y + 66, 252, y + 66); f.raw(f'<circle class="c" cx="{n1(X(2 / r))}" cy="{y + 66}" r="3.6"/>')
+    f.text(66, 166, "below 4/3, 7/5, …", size=12); f.text(196, 166, "above 3/2, 10/7, …", size=12)
+
+with Fig("halving", 138) as f:
+    pts = [.03, .1, .2, .31, .39, .44, .52, .545, .566, .578, .585, .59, .594, .597, .6, .603, .607, .613, .623, .64, .68, .77, .93]
+    a, b = 0.0, 1.0
+    for i in range(5):
+        y = 16 + 25 * i
+        X = lambda t: 12 + 232 * t
+        f.box(X(a), y - 8, X(b) - X(a), 16, "wash", r=3)
+        for t in pts:
+            if a <= t <= b:
+                f.dot(X(t), y, "a", 1.9)
+        m = (a + b) / 2
+        a, b = (a, m) if .6 < m else (m, b)
+
+with Fig("creep", 92) as f:
+    f.line(14, 58, 244, 58)
+    for a, b, k in ((6, 62, "l"), (48, 104, "l"), (92, 148, "l"), (132, 206, "l")):
+        f.path(f"M{a} 58C{a} {58 - 30} {b} {58 - 30} {b} 58", k)
+    f.dot(14, 58, "a", 4); f.dot(140, 58, "a", 4); f.dot(168, 58, "b", 4.6); f.dot(190, 58, "c", 4)
+    f.text(14, 82, "_a_"); f.text(168, 82, "_s_"); f.text(244, 82, "_b_")
+
+with Fig("umbrellas", 74) as f:
+    X = lambda t: 18 + 220 * t
+    f.line(8, 56, 248, 56)
+    w = 34.0
+    for p, q in ((0, 1), (1, 1), (1, 2), (1, 3), (2, 3), (1, 4), (3, 4), (1, 5), (2, 5), (3, 5), (4, 5)):
+        x, h = X(p / q), 9 + w * .55
+        f.path(f"M{n1(x - w / 2)} {n1(56 - h)}Q{n1(x)} {n1(56 - h - w * .75)} {n1(x + w / 2)} {n1(56 - h)}Z", "wash")
+        f.path(f"M{n1(x - w / 2)} {n1(56 - h)}Q{n1(x)} {n1(56 - h - w * .75)} {n1(x + w / 2)} {n1(56 - h)}Z", "l")
+        f.line(x, 56, x, 56 - h, "h")
+        w *= .74
+
+with Fig("last", 92) as f:
+    f.line(14, 56, 244, 56)
+    for a, b in ((4, 74), (58, 128), (112, 176)):
+        f.path(f"M{a} 56C{a} 26 {b} 26 {b} 56", "h")
+    f.path("M158 56C158 18 252 18 252 56", "l")
+    f.dot(20, 56, "a", 4); f.dot(238, 56, "a", 4); f.dot(158, 56, "c", 4)
+    f.text(20, 80, "_a_"); f.text(158, 80, "_u_"); f.text(236, 80, "_b_"); f.text(252, 80, "_v_")

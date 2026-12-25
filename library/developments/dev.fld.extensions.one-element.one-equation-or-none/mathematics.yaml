@@ -1,0 +1,105 @@
+# The mathematics that the reading states in its own prose and that no atom holds, with its certificates (R16).
+- id: m1
+  place: The opening
+  claim: Let a be a complex number with a³ = 2. Then a⁴ = 2a, a⁵ = 2a², (a-1)(a²+a+1) = 1, and a²+a ≠ 3. There are exactly three such numbers, one of them
+    real. A polynomial with rational coefficients vanishes at a exactly if it is a multiple of X³-2. So it vanishes at all three numbers or at none.
+  lean:
+    path: lean/Arche/Developments/OneEquationOrNone/Claim1.lean
+    declaration: Arche.Developments.OneEquationOrNone.Claim1.certificate
+    scope: All parts of the claim, for complex numbers. That X³-2 is irreducible over Q is proved from the fact that no rational number has the cube 2.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m2
+  place: The margin note "You have seen this proof"
+  claim: For an element g of a group, if g^k = e for some k > 0, the integers k with g^k = e are the multiples of the smallest positive one.
+  lean:
+    path: lean/Arche/Developments/OneEquationOrNone/Claim2.lean
+    declaration: Arche.Developments.OneEquationOrNone.Claim2.certificate
+    scope: The whole claim, for every element of every group and integer exponents, with the division argument of the note.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m3
+  place: '"What does it generate?", on inverses'
+  claim: Let a ≠ 0 be algebraic over K with the minimal polynomial m = X^n + ... + c₁X + c₀. Then c₀ ≠ 0, and a·b = 1 for b = -(c₁ + c₂a + ... + a^{n-1})/c₀.
+    For a³ = 2, a·(a²/2) = 1.
+  lean:
+    path: lean/Arche/Developments/OneEquationOrNone/Claim3.lean
+    declaration: Arche.Developments.OneEquationOrNone.Claim3.certificate
+    scope: All parts of the claim, for every extension of fields and every element other than 0 that has a minimal polynomial; degree 1 is included. The
+      minimal polynomial is taken as in the reading, as a monic polynomial of least degree that vanishes at a. The example is proved for complex numbers.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m4
+  place: '"What does it generate?", the quotient'
+  claim: For a algebraic over K with the minimal polynomial m, two polynomials over K have the same value at a exactly when they differ by a multiple of
+    m, and K[a] is isomorphic to K[X]/(m).
+  lean:
+    path: lean/Arche/Developments/OneEquationOrNone/Claim4.lean
+    declaration: Arche.Developments.OneEquationOrNone.Claim4.certificate
+    scope: The whole claim, for every extension of fields and every algebraic element. The minimal polynomial is taken as in the reading, as a monic polynomial
+      of least degree that vanishes at a, and it is shown that there is exactly one. The isomorphism sends the class of f to f(a).
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m5
+  place: '"Four ways to be the shortest"'
+  claim: 'For s = √2+√3: s² = 5+2√6, (s²-5)² = 24, s⁴-10s²+1 = 0, s³ = 11√2+9√3, √2 = (s³-9s)/2, Q(s) consists of the numbers w+x√2+y√3+z√6 with rational
+    coefficients, and X⁴-10X²+1 is irreducible over Q. (X²-2)(X²-3) has no rational root. A polynomial of degree 2 or 3 over a field K without a root in
+    K is irreducible.'
+  lean:
+    path: lean/Arche/Developments/OneEquationOrNone/Claim5.lean
+    declaration: Arche.Developments.OneEquationOrNone.Claim5.certificate
+    scope: All parts of the claim. The irreducibility of X⁴-10X²+1 is proved by the degree of Q(s), as in the reading. The statement on degree 2 and 3 is
+      proved for every field.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m6
+  place: '"It depends on who is looking"'
+  claim: Let c be the real cube root of 2 and b another complex cube root of 2. X³-2 = (X-c)(X²+cX+c²). X²+cX+c² is the minimal polynomial of b over Q(c),
+    where b does not lie, and [Q(c,b):Q] = 6. Q(b) ≠ Q(c), and there is an isomorphism Q(c) -> Q(b) that sends f(c) to f(b). The minimal polynomial of √2
+    over R is X-√2.
+  lean:
+    path: lean/Arche/Developments/OneEquationOrNone/Claim6.lean
+    declaration: Arche.Developments.OneEquationOrNone.Claim6.certificate
+    scope: All parts of the claim, inside the complex numbers and for each of the two cube roots b that are not real. It is also shown that every element
+      of Q(c) has the form f(c).
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m7
+  place: The problem "The shortest equation of a matrix"
+  claim: For a square matrix T over a field K some polynomial f ≠ 0 has f(T) = 0, and the polynomials with f(T) = 0 are the multiples of exactly one monic
+    polynomial. For T = diag(0,1) over any field K it is X²-X, which is not irreducible, and T(T-I) = 0 with T ≠ 0 and T ≠ I.
+  lean:
+    path: lean/Arche/Developments/OneEquationOrNone/Claim7.lean
+    declaration: Arche.Developments.OneEquationOrNone.Claim7.certificate
+    scope: All parts of the claim, for every field and square matrices of every size. That some f ≠ 0 vanishes at T is taken from the finite dimension of
+      the space of matrices through a general theorem, not by writing down the dependent powers.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer

@@ -1,0 +1,289 @@
+owner: dev.geo.infinity.height.two-rails
+piles:
+- name: glass
+  title: On the glass
+  show: 2
+  place: after the direction of the rails has been found
+  note: '*Follow the line through the eye.* Nothing happens on the glass that does not happen on this line. For a point,
+    ask which multiple of a vector has the right last coordinate. For the horizon, only the direction of a line counts.'
+  items:
+  - id: dev.geo.infinity.height.two-rails/draw-a-point
+    marks: {purpose: lines-through-the-eye, capability: apply, about: [geo.infinity.height], needs: [], world: drawing,
+      load: 1, belief: What is twice as far away is drawn twice as high up.}
+    form: numbers
+    question: Your eye is $160$ centimetres above a flat ground. An upright pane of glass stands $1$ metre in front of you.
+      A stone lies on the ground, $4$ metres ahead and $2$ metres to the right. You mark on the glass where you see it.
+    rows:
+    - How many centimetres below the height of your eye is the mark?
+    - How many centimetres to the right of the point straight ahead of you is it?
+    answer:
+    - 40
+    - 50
+    explanation: The line from the eye to the stone goes $4$ metres ahead, $200$ centimetres to the right and $160$ centimetres
+      down. The glass is at a quarter of the way ahead. So the mark is $\frac{160}4 = 40$ centimetres below the height of
+      the eye and $\frac{200}4 = 50$ centimetres to the right.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/TwoRails.lean
+      declaration: Arche.Drills.Items.TwoRails.draw_a_point
+      scope: With the eye 160 above the ground, the line from the eye to the stone has exactly one point on the glass. It
+        lies a quarter of the way ahead, 40 below the height of the eye and 50 to the right.
+  - id: dev.geo.infinity.height.two-rails/which-meet-there
+    marks: {purpose: infinity-is-direction, capability: recognise, about: [geo.infinity.height], needs: [], world: drawing,
+      load: 1, belief: 'Only lines on the ground have a point on the horizon, or all lines run to the same point.'}
+    form: choice
+    many: true
+    question: You draw a landscape on an upright pane of glass, as you see it with one eye. A straight railway line runs
+      away from you over flat ground. Its two rails are drawn as lines that meet in a point $H$ of the horizon. Follow each
+      of these other straight lines without end. For which of them does the drawing come as near as we like to $H$?
+    options:
+    - A fence on the ground, parallel to the rails and far to the left
+    - A telephone wire high above your head, parallel to the rails
+    - A straight lane on the ground that crosses the rails and runs away from you to the right
+    - An upright post beside the rails
+    notes:
+    - ''
+    - ''
+    - Has it the direction of the rails?
+    - In which direction does it run?
+    answer:
+    - 0
+    - 1
+    explanation: If one follows a line without end, its drawing comes as near as we like to $H$ exactly when the line has
+      the direction of the rails and does not go through the eye. Where it lies does not matter, on the ground or above
+      it. The lane across the rails has another direction, and so another point of the horizon. The post has a direction
+      that is not on the horizon at all.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/TwoRails.lean
+      declaration: Arche.Drills.Items.TwoRails.which_meet_there
+      scope: The glass is an upright plane in front of the eye, and a line runs into H if the pictures of its points come
+        as near to H as one likes, far away along the line. A line that runs away from the eye runs into H exactly if it
+        has the direction of the rails, wherever it lies; if it does not go through the eye, it is really drawn as a line
+        and H is on that line. The lane runs into another point of the horizon, and its drawing misses H even when lengthened.
+        The post runs into no point; its drawing, lengthened if need be, passes through H exactly if the post stands in
+        the direction of the rails as seen from the eye.
+- name: coordinates
+  title: Points with a height
+  show: 3
+  place: after the common point of two parallel lines has been calculated
+  note: '*Look at the height first.* It says whether a point is on the ground or at infinity. Then a factor may be chosen
+    freely, and a sensible choice makes the rest short.'
+  items:
+  - id: dev.geo.infinity.height.two-rails/same-point
+    marks: {purpose: homogeneous-coordinates, capability: recognise, about: [geo.infinity.space], needs: [], world: coordinates,
+      load: 1, belief: 'A change of sign in some coordinates, or adding the same number, does not change the point.'}
+    form: choice
+    many: true
+    question: 'Which of these are the same point of the projective plane as $[2 : 4 : -6]$? (The points of $\mathbb P^2(\mathbb
+      R)$ are the lines through zero in $\mathbb R^3$, and $[h : x : y]$ is the line through zero and $(h, x, y) \neq 0$.)'
+    options:
+    - '$[1 : 2 : -3]$'
+    - '$[2 : -4 : 6]$'
+    - '$[-3 : -6 : 9]$'
+    - '$[3 : 5 : -5]$'
+    notes:
+    - ''
+    - Compare the factors for the first and the second coordinate.
+    - ''
+    - Is $(3, 5, -5)$ a multiple of $(2, 4, -6)$?
+    answer:
+    - 0
+    - 2
+    explanation: Two vectors give the same point exactly when one is a multiple of the other. $(1, 2, -3)$ is one half of
+      $(2, 4, -6)$, and $(-3, -6, 9)$ is $-\frac32$ times it. For $(2, -4, 6)$ the first coordinate would need the factor
+      $1$ and the second $-1$. For $(3, 5, -5)$, where $1$ was added everywhere, the factors would be $\frac32$ and $\frac54$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/TwoRails.lean
+      declaration: Arche.Drills.Items.TwoRails.same_point
+      scope: Two vectors that are not zero give the same point exactly if one is a multiple of the other. The first and
+        the third point are the given one, with the factors 1/2 and -3/2, and the other two are not, with the factors that
+        the explanation names.
+  - id: dev.geo.infinity.height.two-rails/point-at-infinity
+    marks: {purpose: homogeneous-coordinates, capability: apply, about: [geo.infinity.height], needs: [], world: coordinates,
+      load: 1, belief: The point at infinity of a line can be read from the coefficients as they stand.}
+    form: numbers
+    question: 'The point $(x, y)$ of the real plane is written $[1 : x : y]$, and a point at infinity has the form $[0 :
+      x : y]$. (The points of $\mathbb P^2(\mathbb R)$ are the lines through zero in $\mathbb R^3$, and $[h : x : y]$ is
+      the line through zero and $(h, x, y) \neq 0$.) Which point at infinity belongs to the line $5x - 2y = 4$? Write it
+      as $[0 : 2 : a]$. And in which point $[1 : b : c]$ does the line $5x - 2y = 4h$ meet the line $x = 2h$?'
+    rows:
+    - $a$
+    - $b$
+    - $c$
+    answer:
+    - 5
+    - 2
+    - 3
+    explanation: With $h = 0$ the equation becomes $5x - 2y = 0$. For $x = 2$ this gives $y = 5$. And with $h = 1$ and $x
+      = 2$ we get $10 - 2y = 4$, so $y = 3$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/TwoRails.lean
+      declaration: Arche.Drills.Items.TwoRails.point_at_infinity
+      scope: 'The only point at infinity on the line 5x - 2y = 4h is [0 : 2 : 5], which has the form [0 : 2 : a] only for
+        a = 5. The lines 5x - 2y = 4h and x = 2h have exactly one common point, and it is [1 : 2 : 3]. The points [1 : x
+        : y] on the first line are the points (x, y) with 5x - 2y = 4.'
+  - id: dev.geo.infinity.height.two-rails/count-the-directions
+    marks: {purpose: infinity-is-direction, capability: apply, about: [geo.infinity.height], needs: [], world: coordinates,
+      load: 1, belief: Lines on different sides of the origin have different points at infinity.}
+    form: numbers
+    question: 'Every line of the real plane gets one point at infinity, and two lines get the same one exactly when they
+      are parallel. Here are seven lines:
+
+
+      $$\begin{aligned} &x + y = 1 , \quad 2x + 2y = 5 , \quad x - y = 0 , \\ &y = x + 3 , \quad y = 4 , \quad y = -4 ,
+      \quad x = 0 . \end{aligned}$$'
+    rows:
+    - How many different points at infinity do these lines have together?
+    - How many of these points lie on at least two of the seven lines?
+    answer:
+    - 4
+    - 3
+    explanation: The directions are those of $(1, -1)$, twice, of $(1, 1)$, twice, of $(1, 0)$, twice, and of $(0, 1)$ for
+      the last line. So there are four points at infinity. The first three of them lie on two of the lines each. The signs
+      of $4$ and $-4$, or the ways in which one runs along a line, do not matter.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/TwoRails.lean
+      declaration: Arche.Drills.Items.TwoRails.count_the_directions
+      scope: In the real plane completed by its points at infinity, each of the seven lines has exactly one such point.
+        Together they have 4, and 3 of these lie on at least two of the lines. Any two lines have the same point at infinity
+        exactly if they are parallel, and a direction and its opposite give the same point.
+- name: dimension
+  title: How large must the meeting be?
+  show: 2
+  place: after the formula for the dimension
+  note: '*Add the dimensions, then subtract the space.* This is how small the intersection can be, but never less than $-1$.
+    The flat around both cannot be larger than the whole space. And $-1$ is the empty flat.'
+  items:
+  - id: dev.geo.infinity.height.two-rails/smallest-meeting
+    marks: {purpose: dimension-without-exceptions, capability: apply, about: [geo.infinity.dimension], needs: [], world: space,
+      load: 1, belief: Two planes always share a line.}
+    form: numbers
+    question: In a projective space let $s$ be the dimension of the intersection of two flats with the dimensions $d$ and
+      $d'$, and $j$ the dimension of the smallest flat that contains both. Then $s + j = d + d'$, and the empty flat has
+      the dimension $-1$. How small can $s$ be?
+    rows:
+    - Two planes in a space of dimension $3$
+    - Two planes in a space of dimension $4$
+    - Two planes in a space of dimension $5$
+    answer:
+    - 1
+    - 0
+    - -1
+    explanation: '$j$ is at most the dimension $n$ of the whole space, so $s \geq d + d'' - n$. This gives $2 + 2 - 3 =
+      1$, $2 + 2 - 4 = 0$ and $2 + 2 - 5 = -1$. All three happen: choose the two planes so that together they span the whole
+      space.'
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/TwoRails.lean
+      declaration: Arche.Drills.Items.TwoRails.smallest_meeting
+      scope: 'For projective spaces of the dimensions 3, 4 and 5 over any field: the smallest dimension of the intersection
+        of two planes is 1, 0 and -1, and it is reached. It is reached exactly when the two planes together span the whole
+        space.'
+  - id: dev.geo.infinity.height.two-rails/three-pairs-of-lines
+    marks: {purpose: dimension-without-exceptions, capability: recognise, about: [geo.infinity.dimension], needs: [], world: space,
+      load: 2, belief: With points at infinity any two lines meet.}
+    form: choice
+    many: true
+    question: Take two different lines in the usual space of dimension $3$, together with its points at infinity. What is
+      true?
+    options:
+    - They always have a common point.
+    - They have a common point exactly when they lie in one plane.
+    - If they have no common point in the usual space, they have one at infinity.
+    - If they are parallel, they have exactly one common point.
+    notes:
+    - Try lines that pass each other.
+    - ''
+    - Can two lines miss each other without being parallel?
+    - ''
+    answer:
+    - 1
+    - 3
+    explanation: 'If $s$ is the dimension of the intersection and $j$ that of the smallest flat around both, then $s + j
+      = 2$. Lines in one plane have $j = 2$ and $s = 0$: they have a common point, near or at infinity. Lines that pass
+      each other have $j = 3$ and $s = -1$: they have no common point, not even at infinity, for they have different directions.'
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/TwoRails.lean
+      declaration: Arche.Drills.Items.TwoRails.three_pairs_of_lines
+      scope: For every affine space of dimension 3 over any field, with its points at infinity. Two different lines have
+        a common point exactly if one plane contains both, and parallel ones have exactly one, at infinity. There are two
+        lines without a common point anywhere, which refutes the other two options. The numbers s and j of the explanation
+        are proved in both cases.
+- name: thirteen
+  title: Hosts and tables
+  show: 3
+  place: after the pause on sending home one table
+  note: '*Count what each line gains or loses.* Going to infinity adds one point to each old line. Taking a line away removes
+    one point from each other line. What happens to the number of lines?'
+  items:
+  - id: dev.geo.infinity.height.two-rails/add-the-hosts
+    marks: {purpose: closing-a-plane, capability: apply, about: [geo.projective.completion], needs: [], world: timetable,
+      load: 1, belief: The new table has a different size from the others.}
+    form: numbers
+    question: Sixteen people play cards on five evenings, each evening at four tables for four. Any two of them meet at
+      a table exactly once. Now every evening gets a host of its own, who sits at all tables of the evening. And the hosts
+      have one more table for themselves.
+    rows:
+    - Number of people
+    - Number of tables
+    - Number of people at each table
+    answer:
+    - 21
+    - 21
+    - 5
+    explanation: There are $16 + 5 = 21$ people. There were $5 \cdot 4 = 20$ tables, and one is added. Each old table has
+      $4 + 1$ people, and the new one has the $5$ hosts.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/TwoRails.lean
+      declaration: Arche.Drills.Items.TwoRails.add_the_hosts
+      scope: 'For every timetable with 16 people, 5 evenings and 4 tables for four, where any two people meet at a table
+        exactly once: with the hosts there are 21 people and 21 different tables with 5 people each. Such a timetable exists.'
+  - id: dev.geo.infinity.height.two-rails/take-a-line-away
+    marks: {purpose: closing-a-plane, capability: apply, about: [geo.projective.completion], needs: [], world: timetable,
+      load: 1, belief: The other groups keep their size.}
+    form: numbers
+    question: A club has $31$ members and $31$ groups with $6$ members each. Any two members are together in exactly one
+      group, and any two groups have exactly one member in common. One group leaves the club, with all its members.
+    rows:
+    - Members that are left
+    - Groups that are left
+    - Members in each of these groups
+    answer:
+    - 25
+    - 30
+    - 5
+    explanation: $31 - 6 = 25$ members and $30$ groups are left. Each of these groups had exactly one member in common with
+      the group that left. So it now has $5$ members. The $30$ groups fall into $6$ classes of $5$ groups, one class for
+      each member who left, and groups of one class have nobody in common.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/TwoRails.lean
+      declaration: Arche.Drills.Items.TwoRails.take_a_line_away
+      scope: 'For every club with these numbers and every group that leaves: 25 members and 30 groups are left, with 5 members
+        each. Each of the 6 members who left was in exactly 5 of the groups that are left, each of these groups had exactly
+        one of them, and two groups of one such class have nobody in common who is left. Such a club exists.'
+  - id: dev.geo.infinity.height.two-rails/which-is-infinity
+    marks: {purpose: closing-a-plane, capability: recognise, about: [geo.infinity.height, geo.projective.completion], needs: [],
+      world: coordinates, load: 2, belief: The line at infinity is a special line of the projective plane.}
+    form: yesno
+    question: 'The projective plane over a field $K$ consists of the points $[h : x : y]$, which are the lines through zero
+      in $K^3$. The line $h = 0$ is called the line at infinity. Can one take the line $x = 0$ as the line at infinity instead,
+      so that the remaining points form an affine plane again, with the remaining lines?'
+    answer: true
+    explanation: 'Every line of the projective plane is given by a subspace of dimension $2$ of $K^3$. A change of basis
+      carries any such subspace to any other, and it carries lines to lines. With $x = 1$ in place of $h = 1$, the points
+      off the line are $[h : 1 : y]$ with the two coordinates $h$ and $y$.'
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/TwoRails.lean
+      declaration: Arche.Drills.Items.TwoRails.which_is_infinity
+      scope: 'For every field: the points off the line x = 0 form an affine plane with the remaining lines. They are the
+        points [h : 1 : y], and in the coordinates h and y the remaining lines are the lines ah + by = c. A bijective linear
+        map carries any line of the projective plane to any other and lines to lines, and an affine plane is left whichever
+        line is taken away.'

@@ -1,0 +1,145 @@
+# The mathematics that the reading states in its own prose and that no atom holds, with its certificates (R16).
+- id: m1
+  place: The opening and "Masses in the corners"
+  claim: >-
+    Let A, B, C be the corners of a triangle in a real plane, D, E, F one third of the way from B to C, from C to A, from A to B. A point aA + bB + cC with a + b
+    + c = 1 lies on AD iff b = 2c, on BE iff c = 2a, on CF iff a = 2b. No point lies on all three lines, and no two of them are parallel. If F is replaced by F' on
+    the line AB, F' different from B, then the three lines AD, BE, CF' have a common point iff F' = 1/5 A + 4/5 B.
+  lean:
+    path: lean/Arche/Developments/MassesAndWater/Claim1.lean
+    declaration: Arche.Developments.MassesAndWater.Claim1.certificate
+    scope: All parts of the claim, for every real affine plane. For F' = B neither side of the last statement holds, so the theorem does not need to exclude this
+      case. That no two of the lines are parallel means that no two have a common direction.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m2
+  place: '"Once round the triangle"'
+  claim: >-
+    In any affine plane over a field: for D on the line BC, not a corner, there are b, c nonzero with b + c nonzero and (b + c)D = bB + cC (that is, D = b/(b+c) B
+    + c/(b+c) C), and then D - B = (c/b)(C - D). Three nonzero numbers p, q, r are of the form p = c/b, q = a/c, r = b/a with nonzero a, b, c iff pqr = 1.
+  lean:
+    path: lean/Arche/Developments/MassesAndWater/Claim2.lean
+    declaration: Arche.Developments.MassesAndWater.Claim2.certificate
+    scope: All parts of the claim, over every field and in every dimension. The equation for D holds seen from any origin.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m3
+  place: '"When the masses add up to zero", with the pause before it'
+  claim: >-
+    Let a, b, c be numbers in a field, A, B, C corners of a triangle. If a + b + c = 0, not all 0, the vector a(A - O) + b(B - O) + c(C - O) does not depend on O
+    and is not 0; if moreover b + c is not 0 and D is the balance point of b in B and c in C, it equals (b + c)(D - A). So if a, b, c are nonzero with sum 0, the
+    lines AD, BE, CF (with E, F the balance points of c, a and a, b) all have the direction of this vector, and they have no common point. For a = -2, b = c = 1:
+    D is the midpoint of B and C (if 2 is not 0 in the field), E = 2A - C, F = 2A - B.
+  lean:
+    path: lean/Arche/Developments/MassesAndWater/Claim3.lean
+    declaration: Arche.Developments.MassesAndWater.Claim3.certificate
+    scope: All parts of the claim, over every field and in every dimension. No two of the three lines have a common point. That D is the midpoint for the masses 1
+      and 1 is stated for a balance point D, which exists only if 1 + 1 is not 0 in the field; the formulas for E and F hold over every field.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m4
+  place: '"How large is the triangle in the middle?"'
+  claim: >-
+    Let area(X, Y, Z) be the absolute value of half the determinant in the real plane. For P = aA + bB + cC with weights of sum 1 and nonnegative, area(A,B,P) = c
+    area(A,B,C), and likewise for the other corners. In the first picture the common points are P = (1,4,2)/7, Q = (2,1,4)/7, T = (4,2,1)/7 (AD and BE, BE and CF,
+    CF and AD). The segments from A to D pass T, then P; from B to E pass P, then Q; from C to F pass Q, then T. The triangles ABP, BCQ, CAT have each 2/7 of the
+    area and PQT has 1/7, and the four triangles cover the triangle ABC and have pairwise disjoint interiors. An affine map of the plane multiplies all areas by one
+    and the same number.
+  lean:
+    path: lean/Arche/Developments/MassesAndWater/Claim4.lean
+    declaration: Arche.Developments.MassesAndWater.Claim4.certificate
+    scope: All parts of the claim, for every triangle in the plane of pairs of real numbers. The area is defined as the absolute value of half the determinant; that
+      this is the measure of the triangle is not proved here. A triangle with its inside is the convex hull of its corners, and the interiors are those of the topology
+      of the plane.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m5
+  place: '"Dip the triangle into water", with the pause'
+  claim: >-
+    Let A, B, C be a triangle in an affine plane over a field K, h: plane to K an affine function. If h is nonzero at B and C and D is on the line BC with h(D) =
+    0, then (D - B) = -(h(B)/h(C)) (C - D), D not a corner. If D, E, F on the lines BC, CA, AB (not corners) lie on one line, there is an affine function that is
+    0 exactly on this line, and it is nonzero at A, B, C. For any three values there is exactly one affine function with these values at A, B, C, and the zeros of
+    a non-constant affine function form a line. If the product of the three ratios is -1, there is an affine function, not constant, that is 0 at D, E, F. Over the
+    real numbers: a line cannot meet all three sides strictly between the corners.
+  lean:
+    path: lean/Arche/Developments/MassesAndWater/Claim5.lean
+    declaration: Arche.Developments.MassesAndWater.Claim5.certificate
+    scope: All parts of the claim. Everything except the last sentence is proved over every field; the line through D, E, F is shown to be the line DE, with D and
+      E different. The last sentence is proved for every real affine plane.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m6
+  place: '"Points and lines change places"'
+  claim: >-
+    For an affine function h and masses a, b, c with sum s nonzero, h of the balance point is (a h(A) + b h(B) + c h(C))/s; so the balance point lies on the line
+    h = 0 iff a h(A) + b h(B) + c h(C) = 0. Multiplying all masses by a nonzero number does not change the balance point, and multiplying h by a nonzero number does
+    not change the line. The affine function with three equal nonzero values has no zeros. With the values 1, 1, 1 the equation is a + b + c = 0.
+  lean:
+    path: lean/Arche/Developments/MassesAndWater/Claim6.lean
+    declaration: Arche.Developments.MassesAndWater.Claim6.certificate
+    scope: All parts of the claim, in every plane over any field. The masses may be 0 or negative, only their sum must not be 0. The certificate also shows that the
+      zeros of an affine function form a line when its three heights are not all equal, and that three equal heights make it constant. That the masses with the sum
+      0 give directions belongs to m3, and the projective plane is not treated.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m7
+  place: Problem "Out of the plane" (Desargues by lifting)
+  claim: >-
+    The theorem of Desargues as stated on the page, in a plane of a three-dimensional affine space over any field, proved by the lifting of the page: C1 = C + n,
+    C1' = O + t(C1 - O) for C' = O + t(C - O), n not in the direction of the plane; the planes ABC1 and A'B'C1' are different and meet in a line; P and points Q1,
+    R1 above Q and R lie in both; so P, Q, R lie on one line.
+  lean:
+    path: lean/Arche/Developments/MassesAndWater/Claim7.lean
+    declaration: Arche.Developments.MassesAndWater.Claim7.certificate
+    scope: 'The theorem of Desargues as stated on the page, over any field, for a figure in a plane of a space of dimension 3, with every step of the lifting: for
+      each shift n outside the plane the two lifted planes are different and meet in a line, P lies in both, the points above Q and R exist and lie in both, and the
+      shadow of a line is a line or a point. A second part gives the theorem in every space of dimension 2, as the plane X x 0 of X x K. The certificate also shows
+      that the pairs of sides are on different lines, and it does not use that the corners of each triangle are not on one line.'
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m8
+  place: Problem "Rates and prices", and the market in "Once round the triangle"
+  claim: >-
+    For a finite set of goods and rates r(i,j) > 0 with r(j,i) = 1/r(i,j) for i different from j there are prices p(i) > 0 with r(i,j) = p(i)/p(j) for all pairs iff
+    r(i,j) r(j,k) r(k,i) = 1 for any three different goods. Two price lists for the same rates differ by one positive factor, and every positive factor is allowed.
+    If rates are given only for the edges of a finite tree, with r(j,i) = 1/r(i,j), there are always prices that give them.
+  lean:
+    path: lean/Arche/Developments/MassesAndWater/Claim8.lean
+    declaration: Arche.Developments.MassesAndWater.Claim8.certificate
+    scope: 'All parts of the claim, for any set of goods, finite or not. The trees are those of Mathlib, and they are shown to be the drawings of the page: exactly
+      one way between any two different dots without using a line twice. The prices on a tree are the products of the rates along the way. The three rates of the
+      market and the price of twelve loaves are included.'
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer

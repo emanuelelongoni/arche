@@ -1,0 +1,45 @@
+# The mathematics that the reading states in its own prose and that no atom holds, with its certificates (R16).
+- id: m1
+  place: '"The graph of all positions" and the pause in it'
+  claim: >-
+    There are 420 ways to put two white and two black knights on the eight outer cells of the board with 3 x 3 cells. In the graph of these positions, where two are neighbours if one move of a knight to an empty cell leads from one to the other, there are exactly two components. The beginning, white on 1 and 3 and black on 7 and 9, is connected with white on 7 and 9 and black on 1 and 3, and not with white on 1 and 9 and black on 3 and 7.
+  lean:
+    path: lean/Arche/Developments/EveryPoint/Claim1.lean
+    declaration: Arche.Developments.EveryPoint.Claim1.certificate
+    scope: "All parts of the claim. A position is the pair of the set of the two white cells and the set of the two black ones, all different and none of them the cell 5, so knights of one colour are not told apart. The moves are the knight's jumps on the board with 3 x 3 cells, to an empty cell. It is proved besides that no move changes whether the colours alternate around the ring, and that two positions are connected exactly if the colours alternate in both or in neither."
+    status: certified
+    axioms: [propext, Classical.choice, Quot.sound]
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m2
+  place: '"Why the same word is used for spaces"'
+  claim: >-
+    A topological space that is not empty is connected if and only if every continuous map from it to the discrete space with two points is constant. Every continuous map from the interval [0, 1] to the set {0, 1} of real numbers is constant.
+  lean:
+    path: lean/Arche/Developments/EveryPoint/Claim2.lean
+    declaration: Arche.Developments.EveryPoint.Claim2.certificate
+    scope: "Both parts of the claim, for every space that is not empty and every discrete space with exactly two points. Connected means what the reading says: not empty, and not the union of two disjoint non-empty open sets; this is shown to agree with Mathlib's definition."
+    status: certified
+    axioms: [propext, Classical.choice, Quot.sound]
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m3
+  place: 'The problem "Jumps on a clock"'
+  claim: >-
+    Let n and k be positive whole numbers with the greatest common divisor g. On the remainders modulo n, two points can be reached from each other by steps of k and -k if and only if they have the same remainder on division by g. There are exactly g classes, and from 0 one reaches exactly the multiples of g.
+  lean:
+    path: lean/Arche/Developments/EveryPoint/Claim3.lean
+    declaration: Arche.Developments.EveryPoint.Claim3.certificate
+    scope: "All parts of the claim, for all positive n and k. The points are the remainders modulo n, and g is the greatest common divisor of n and k. Reaching is defined by finitely many jumps, and it is shown to be the same as being connected in the graph whose components are counted."
+    status: certified
+    axioms: [propext, Classical.choice, Quot.sound]
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m4
+  place: 'The problem "So many lines that it must hold together"'
+  claim: >-
+    A graph with n >= 1 vertices and more than binom(n-1, 2) edges is connected. For every n >= 2 there is a graph with n vertices and binom(n-1, 2) edges that is not connected.
+  lean:
+    path: lean/Arche/Developments/EveryPoint/Claim4.lean
+    declaration: Arche.Developments.EveryPoint.Claim4.certificate
+    scope: "Both parts of the claim. The first holds for every graph with n >= 1 points, on any finite set; the second is shown by the complete graph on n - 1 points with one separate point. A graph has no loops and no double lines."
+    status: certified
+    axioms: [propext, Classical.choice, Quot.sound]
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer

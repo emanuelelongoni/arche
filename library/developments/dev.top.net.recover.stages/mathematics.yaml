@@ -1,0 +1,115 @@
+# The mathematics that the reading states in its own prose and that no atom holds, with its certificates (R16).
+- id: m1
+  place: The opening, its pause, "Stages" and the margin note on length
+  claim: 'For a finite non-empty set F of points of the unit circle let l(F) be the length of the closed polygon that joins
+    the points in the order in which they stand on the circle (0 for one point, twice the distance for two). If F is contained
+    in G, then l(F) <= l(G). The least number that is not smaller than any l(F) is 2 pi. The finite non-empty sets with
+    F <= G for F contained in G are a directed set, and l converges to 2 pi along it: for each e > 0 there is F with |l(G)
+    - 2 pi| < e for all finite G that contain F. If all points of F lie on one closed half of the circle, then l(F) <= pi
+    + 2, and this is less than 2 pi; so there is a strictly increasing sequence of finite sets F_1, F_2, ... for which l(F_n)
+    does not converge to 2 pi.'
+  lean:
+    path: lean/Arche/Developments/Stages/Claim1.lean
+    declaration: Arche.Developments.Stages.Claim1.certificate
+    scope: The whole claim. The points of a finite set are listed by their angles from 0 to 2 pi, and the length is the
+      sum of the distances of neighbours in this list and of the last point from the first; with which point one begins
+      is shown not to matter. A closed half is the set of points whose scalar product with a given point of the circle is
+      not negative. The number 2 pi is obtained as the least upper bound of the lengths, and not compared with another definition
+      of the length of the circle. In the example with one half, each set has exactly one point more than the one before.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m2
+  place: '"Stages": two sequences side by side, uniqueness of the limit'
+  claim: Let the stages be a_1, a_2, ... and b_1, b_2, ..., with a_m <= a_n and b_m <= b_n for m <= n and no relation between
+    an a and a b. The relation is reflexive and transitive and not directed. With the value 0 at each a_n and 1 at each
+    b_n, for each open set U of real numbers around 0 there is a stage from which on all values lie in U, and the same holds
+    for 1. In a Hausdorff space a net (over a directed set) converges to at most one point.
+  lean:
+    path: lean/Arche/Developments/Stages/Claim2.lean
+    declaration: Arche.Developments.Stages.Claim2.certificate
+    scope: The whole claim. The net in the Hausdorff space may have any directed set of stages.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m3
+  place: '"Stages made to measure"'
+  claim: On the real numbers call a set open if it is empty or its complement is countable. This is a topology. Every open
+    set around 0 contains a number different from 0, and no sequence of numbers different from 0 converges to 0. In any
+    space X, let p be a point and A a set that meets every open set around p. The open sets around p, with U <= V for V
+    contained in U, form a directed set; for any choice of points x_U in A and in U the net (x_U) converges to p. So some
+    net in A converges to p.
+  lean:
+    path: lean/Arche/Developments/Stages/Claim3.lean
+    declaration: Arche.Developments.Stages.Claim3.certificate
+    scope: The whole claim. The points x_U are chosen with the axiom of choice, as in the text.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m4
+  place: '"What does a net remember?"'
+  claim: 'A net converges to x if and only if every open set around x belongs to its record. The record of a net is a proper
+    filter. The sequences 1, 1/2, 1/3, 1/4, ... and 1/2, 1, 1/4, 1/3, ... (neighbours exchanged in pairs) have the same
+    record: the sets that contain 1/n for all but finitely many n.'
+  lean:
+    path: lean/Arche/Developments/Stages/Claim4.lean
+    declaration: Arche.Developments.Stages.Claim4.certificate
+    scope: The whole claim, for nets over any directed set and in any space. The second sequence is given by a formula for
+      its places, and its first four terms are checked too.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m5
+  place: '"And back again"'
+  claim: Let F be a proper filter on X, let the members of F be the stages, S <= T if T is contained in S, and let a point
+    x_S in S be chosen for each S. This is a directed set, and the net (x_S) is finally in each member of F. For X = {1,2}
+    and F = {X} the record of this net contains a set with one element, which is not in F. The net of the pairs (S,a) with
+    a in S in F, (S,a) <= (T,b) if T is contained in S, with the value a, has the record F, as in the proof given. For different
+    a, c in S the stages (S,a) and (S,c) are different and each is later than the other. A proper filter converges to x
+    (every open set around x belongs to it) if and only if its net does. If X is not countable, the filter {X} is not the
+    record of any sequence in X.
+  lean:
+    path: lean/Arche/Developments/Stages/Claim5.lean
+    declaration: Arche.Developments.Stages.Claim5.certificate
+    scope: The whole claim. For X = {1, 2} the set with one element is found for either choice of the point. In the last
+      part the set of the values of the sequence is shown to be countable, to belong to the record and to be different from
+      X.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m6
+  place: The three problems
+  claim: '(1) Let G be a group and let a non-empty family of subgroups be given, any two of which are contained in a member
+    of the family. Then the union is a subgroup. The union of the even integers and the multiples of 3 contains 2 and 3
+    and not 5. For finite subsets F of G the subgroups H_F generated by F form such a family with the union G. (2) If (x_i)
+    is a net of real numbers with x_i <= x_j for i <= j, bounded above, it converges to the supremum c of its values; this
+    holds for every non-empty set with a reflexive and transitive relation, directed or not. (3) Subnets as defined in the
+    problem: a subnet of a net that converges to x converges to x. The sequence 1, 1, 1/2, 1/2, 1/3, 1/3, ... is a subnet
+    of 1, 1/2, 1/3, ..., with J = {1, 2, 3, ...} and the map 1, 1, 2, 2, 3, 3, ..., and it is not of the form x_{n(1)},
+    x_{n(2)}, ... with n(1) < n(2) < ...'
+  lean:
+    path: lean/Arche/Developments/Stages/Claim6.lean
+    declaration: Arche.Developments.Stages.Claim6.certificate
+    scope: The whole claim. In (2) the relation is only asked to be reflexive and transitive on a non-empty set. In (1)
+      it is also shown that the union of the even integers and the multiples of 3 is not a subgroup.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer

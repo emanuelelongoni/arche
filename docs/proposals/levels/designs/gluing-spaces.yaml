@@ -10,6 +10,7 @@ readings:
   - id: what-a-part-inherits
     question: What does a part of a space inherit?
     role: spine
+    exists: dev.top.built.patching.cut-and-join
     answer: >-
       The sets $U\cap A$ with $U$ open in the whole, called the traces of the open sets. With them a map into the part is continuous exactly if it is continuous as a map into the whole. Closed sets and closures are traces too. Whether a set is open depends on the space in which one asks. Continuous maps on pieces
       that agree wherever two pieces overlap make up one continuous map, if all pieces are open, or if they are closed and finite in number.
@@ -38,6 +39,7 @@ readings:
   - id: how-many-coordinates-at-once
     question: How many coordinates may an open set restrict?
     role: spine
+    exists: dev.top.built.product-map.all-coordinates
     answer: >-
       A set of the base restricts finitely many, and every open set is a union of such sets. This is the only topology for which a map into a product is continuous exactly if all its coordinates are. A map out of a product is a different matter, because it can be continuous in each variable and still jump. Projections carry open sets to open sets, but closed sets not always to closed sets.
     opening: >-
@@ -70,6 +72,7 @@ readings:
   - id: how-points-are-glued
     question: How are points glued?
     role: spine
+    exists: dev.top.built.quotient-map.the-superfluous-point
     answer: >-
       First the spaces are put side by side. A set is open if its part in each piece is open. Then points are set equal by an equivalence relation. A set of classes is open if the points behind it form an open set. Then a continuous map out of the glued space is a continuous map out of the old one that takes the same value at glued points. To recognise the result one looks for a continuous surjection that identifies the right points. From a compact space to a Hausdorff space nothing more has to be checked.
     opening: >-
@@ -104,6 +107,7 @@ readings:
   - id: what-orbits-form
     question: When do the orbits of a group form a good space?
     role: tangent
+    exists: dev.top.built.orbit-space.when-orbits-stay-apart
     answer: >-
       The map to the space of orbits is always open. The orbits can be separated by open sets exactly if the pairs of points in one orbit form a closed set. For a finite group acting on a Hausdorff space this is always so. For an infinite group it can fail completely.
     opening: >-
@@ -133,6 +137,7 @@ readings:
   - id: what-topology-construction-deserve
     question: What topology does a construction deserve?
     role: spine
+    exists: dev.top.built.initial.every-open-set-has-a-price
     answer: >-
       The one that makes the test for maps true. If the new set comes with maps out of it, as a part or a product does, take the coarsest topology that makes these maps continuous. If it comes with maps into it, as a disjoint union or a quotient does, take the finest. In both cases no other topology on the set has the test. All topologies on a set form an order in which every family has a least upper and a greatest lower bound.
     opening: >-
@@ -165,6 +170,7 @@ readings:
   - id: how-gluing-matching-work-with
     question: How do gluing and matching work with spaces?
     role: spine
+    exists: dev.top.limits.pushout.factor.two-climbers
     answer: >-
       Two spaces are glued along a third by a disjoint union followed by a quotient. Two maps into one space are matched by a product followed by a part. So all four constructions are used, and each of the two results has the property one expects, that maps which agree where they must are one map.
     opening: >-

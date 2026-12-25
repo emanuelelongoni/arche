@@ -1,0 +1,223 @@
+owner: dev.nt.division.exponents.one-factorisation
+piles:
+- name: worlds
+  title: In smaller worlds
+  show: 2
+  place: after "Guess in one line"
+  note: '*Forget what you know.* In a smaller world you must not use numbers that are missing there. Try to see only what
+    the inhabitants see, and write down which numbers cannot be split.'
+  items:
+  - id: dev.nt.division.exponents.one-factorisation/cannot-be-split
+    marks: {purpose: split-in-a-smaller-world, capability: recognise, about: [nt.division.false-factorisation], needs: [],
+      world: integers, load: 1, belief: Only prime numbers cannot be split.}
+    form: choice
+    many: true
+    question: In a world of numbers there are only the positive integers with the remainder $1$ on division by $4$. Which
+      of these numbers cannot be written there as a product of two numbers other than $1$, equal or not?
+    options:
+    - $25$
+    - $33$
+    - $45$
+    - $77$
+    notes:
+    - Is $5$ in this world?
+    - ''
+    - Is $9$ in this world?
+    - ''
+    answer:
+    - 1
+    - 3
+    explanation: $25 = 5 \cdot 5$ and $45 = 5 \cdot 9$, and $5$ and $9$ are in this world. The ordinary divisors of $33$
+      other than $1$ and $33$ are $3$ and $11$, and those of $77$ are $7$ and $11$. None of these has the remainder $1$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/OneFactorisation.lean
+      declaration: Arche.Drills.Items.OneFactorisation.cannot_be_split
+      scope: In the world of the positive integers with the remainder 1 on division by 4, 33 and 77 cannot be written as
+        a product of two numbers other than 1, and 25 = 5 * 5 and 45 = 5 * 9 can. The positive divisors of 33 are 1, 3,
+        11, 33 and those of 77 are 1, 7, 11, 77, and 3, 7 and 11 are not in this world.
+  - id: dev.nt.division.exponents.one-factorisation/even-world
+    marks: {purpose: split-in-a-smaller-world, capability: apply, about: [nt.division.false-factorisation], needs: [], world: integers,
+      load: 2, belief: In a world closed under multiplication splittings are unique.}
+    form: numbers
+    question: In a world of numbers there are only $1$ and the positive even integers. In how many ways can each number
+      be written there as a product of numbers that cannot be split? The order does not count.
+    rows:
+    - $12$
+    - $60$
+    - $180$
+    answer:
+    - 1
+    - 2
+    - 3
+    explanation: An even number cannot be split there if and only if it is twice an odd number. So $12 = 2 \cdot 6$ is the
+      only way for $12$. For $60$ there are $2 \cdot 30$ and $6 \cdot 10$, and for $180$ there are $2 \cdot 90$, $6 \cdot
+      30$ and $10 \cdot 18$. Each of these three numbers has exactly two factors $2$, so there are always two parts.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/OneFactorisation.lean
+      declaration: Arche.Drills.Items.OneFactorisation.even_world
+      scope: In the world of 1 and the positive even integers, a number cannot be split if and only if it is twice an odd
+        number. Up to order, 12 can be written as a product of such numbers in exactly one way, 60 in exactly two and 180
+        in exactly three, and these are the ways listed. Every number that is 4 times an odd number has exactly two parts
+        in each of its ways.
+- name: proofs
+  title: Where a proof stops
+  show: 2
+  place: after "division with a small remainder"
+  note: '*Follow the lines, not the result.* In these smaller worlds the conclusion is false, so some line must fail. Go
+    down line by line, and ask of every division whether the quotient exists there.'
+  items:
+  - id: dev.nt.division.exponents.one-factorisation/lemma-in-small-world
+    marks: {purpose: where-euclids-lemma-is-used, capability: explain, about: [nt.division.false-factorisation, nt.division.coprime-divisor],
+      needs: [], world: integers, load: 2, belief: A number that cannot be split divides one of the factors by definition.}
+    form: fault
+    question: In the world of $1, 5, 9, 13, 17, \dots$, the positive integers with the remainder $1$ on division by $4$,
+      somebody argues about $9 \cdot 49 = 21 \cdot 21$. "Divides" means that the quotient is in this world. Which is the
+      first false line?
+    lines:
+    - $9$ divides $21 \cdot 21$, with the quotient $49$.
+    - $9$ cannot be split in this world.
+    - So $9$ divides $21$.
+    - $21$ cannot be split either, so $9 = 21$, which is absurd.
+    answer: 2
+    explanation: $441 = 9 \cdot 49$, so $9$ divides $441$, and the quotient is in this world. And $9$ cannot be split, because
+      $3$ is missing. But $9$ does not divide $21$. That a number which cannot be split divides a factor whenever it divides
+      a product is exactly what has to be proved, and here it is false.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/OneFactorisation.lean
+      declaration: Arche.Drills.Items.OneFactorisation.lemma_in_small_world
+      scope: 'The first two lines are true and the third is false, so the third is the first line that does not follow:
+        9 divides 21 * 21 with the quotient 49 in this world, 9 cannot be split there, and 9 does not divide 21. The fourth
+        line would follow from the third, because in this world a number that cannot be split and divides another one that
+        cannot be split is equal to it.'
+  - id: dev.nt.division.exponents.one-factorisation/subtract-in-even-world
+    marks: {purpose: where-subtraction-is-used, capability: explain, about: [grp.series.arithmetic-from-jordan-holder, nt.division.false-factorisation],
+      needs: [], world: integers, load: 3, belief: The proof by subtraction works in every world in which one can subtract.}
+    form: fault
+    question: In the world of $1$ and the positive even integers, $36 = 2 \cdot 18 = 6 \cdot 6$, and $2$, $6$ and $18$ cannot
+      be split. Here one can always take a smaller even number away from a larger one. So somebody tries to show by subtraction
+      that this is impossible. "Divides" means that the quotient is in this world. Which is the first line that does not
+      follow?
+    lines:
+    - Take away $2 \cdot 6$ from both products. This leaves $24 = 2 \cdot 12 = (6 - 2) \cdot 6$.
+    - In this world the only way to write $24$ with numbers that cannot be split is $2 \cdot 2 \cdot 6$.
+    - So $2$ occurs in the only way to write $6 - 2 = 4$, which is $2 \cdot 2$. So $2$ divides $6 - 2$.
+    - $2$ divides $2$ and $6 - 2$, so it divides their sum $6$.
+    - $6$ cannot be split, so $2 = 6$, which is absurd.
+    answer: 3
+    explanation: From $4 = 2 \cdot 2$ and $6 = 2 + 4 = 2 \cdot (1 + 2)$ one gets the quotient $3$, which is missing in this
+      world. In the ordinary integers the sum of two multiples of $p$ is a multiple of $p$, because one can add the quotients.
+      The first three lines are right, and the last would follow from the fourth.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/OneFactorisation.lean
+      declaration: Arche.Drills.Items.OneFactorisation.subtract_in_even_world
+      scope: 'The first three lines are true: the differences are right, 24 = 2 * 2 * 6 and 4 = 2 * 2 are the only ways
+        up to order, and 2 divides 4 in this world. The fourth is the first that does not follow: 2 divides 2 and 4 there
+        but not 6, because the quotient 3 is missing. The fifth would follow from the fourth, and in the ordinary integers
+        the sum of two multiples of p is a multiple of p.'
+- name: exponents
+  title: Lists of exponents
+  show: 2
+  place: after "or that $m + n = 0$"
+  note: '*Prime by prime.* For products, divisors and common multiples each prime can be looked at alone, as if the others
+    did not exist. For a sum, first take out what the two terms have in common.'
+  items:
+  - id: dev.nt.division.exponents.one-factorisation/gcd-by-exponents
+    marks: {purpose: calculate-with-exponents, capability: apply, about: [nt.division.exponents], needs: [], world: integers,
+      load: 1, belief: The greatest common divisor takes the larger exponents.}
+    form: numbers
+    question: Let $m = 2^4 \cdot 3 \cdot 7^2$ and $n = 2^2 \cdot 3^3 \cdot 5$. Write $v_p$ for the exponent of the prime
+      $p$.
+    rows:
+    - $v_2(\gcd(m, n))$
+    - $v_5(\gcd(m, n))$
+    - $v_7(\operatorname{lcm}(m, n))$
+    - The number of positive divisors of $m$
+    answer:
+    - 2
+    - 0
+    - 2
+    - 30
+    explanation: 'The greatest common divisor takes the smaller exponent of each prime: $2^2 \cdot 3$. The least common
+      multiple takes the larger one: $2^4 \cdot 3^3 \cdot 5 \cdot 7^2$. The exponents of the positive divisors of $m$ can
+      be chosen from $0$ to $4$, from $0$ to $1$ and from $0$ to $2$. This gives $5 \cdot 2 \cdot 3 = 30$.'
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/OneFactorisation.lean
+      declaration: Arche.Drills.Items.OneFactorisation.gcd_by_exponents
+      scope: For m = 2^4 * 3 * 7^2 and n = 2^2 * 3^3 * 5 the four numbers are 2, 0, 2 and 30, the greatest common divisor
+        is 2^2 * 3 and the least common multiple is 2^4 * 3^3 * 5 * 7^2. The positive divisors of m are exactly the products
+        2^a * 3^b * 7^c with a from 0 to 4, b from 0 to 1 and c from 0 to 2. For all positive integers and every prime,
+        the greatest common divisor has the smaller exponent and the least common multiple the larger one.
+  - id: dev.nt.division.exponents.one-factorisation/exponent-of-a-sum
+    marks: {purpose: exponent-of-a-sum, capability: explain, about: [nt.division.exponents], needs: [], world: integers,
+      load: 2, belief: 'The exponent of a sum is the smaller of the two exponents, also when they are equal.'}
+    form: choice
+    many: true
+    question: Let $m$ and $n$ be positive integers that are divisible by $8$ and not by $16$. So the exponent of $2$ is
+      $3$ in both. Which numbers can be the exponent of $2$ in $m + n$?
+    options:
+    - $2$
+    - $3$
+    - $4$
+    - $7$
+    notes:
+    - Both numbers are divisible by $8$.
+    - What is the sum of two odd numbers?
+    - ''
+    - ''
+    answer:
+    - 2
+    - 3
+    explanation: 'Write $m = 8a$ and $n = 8b$ with odd $a$ and $b$. Then $a + b$ is even, so $m + n = 8(a + b)$ is divisible
+      by $16$. The exponent is at least $4$, and it can be any number from $4$ on: for $m = 8$ and $n = 8(2^k - 1)$ with
+      $k \ge 1$ the sum is $2^{3 + k}$. For the prime $3$ it is different. The numbers $1$ and $1$ have the exponent $0$,
+      and so has their sum.'
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/OneFactorisation.lean
+      declaration: Arche.Drills.Items.OneFactorisation.exponent_of_a_sum
+      scope: For positive integers m and n that are divisible by 8 and not by 16, the exponents of 2 that m + n can have
+        are exactly the integers from 4 on, so 4 and 7 are possible and 2 and 3 are not. For m = 8 and n = 8(2^k - 1) with
+        k >= 1 the exponent is 3 + k. The numbers 1 and 1 + 1 both have the exponent 0 at the prime 3.
+- name: roots
+  title: Fractions or not?
+  show: 1
+  place: after "and $r$ is an integer"
+  note: '*Do not calculate the root.* Write the number under the root as a product of prime powers, with negative exponents
+    if it is a fraction, and look at the exponents only.'
+  items:
+  - id: dev.nt.division.exponents.one-factorisation/which-roots
+    marks: {purpose: roots-by-exponents, capability: apply, about: [nt.approx.root-n, nt.division.exponents], needs: [],
+      world: rational numbers, load: 2, belief: A root of a product is rational only if the roots of the factors are.}
+    form: choice
+    many: true
+    question: Which of these numbers are *not* rational? An integer is rational too.
+    options:
+    - $\sqrt{12 \cdot 27}$
+    - $\sqrt[3]{4 \cdot 6 \cdot 9}$
+    - $\sqrt{6 \cdot 10}$
+    - $\sqrt{\tfrac94}$
+    - $\sqrt{\tfrac43}$
+    notes:
+    - Look at the exponents of the product, not of the factors.
+    - Which exponents does a cube have?
+    - ''
+    - Look at $9$ and $4$ separately.
+    - ''
+    answer:
+    - 2
+    - 4
+    explanation: $12 \cdot 27 = 2^2 \cdot 3^4$, so the first root is $18$. $4 \cdot 6 \cdot 9 = 2^3 \cdot 3^3$, so the second
+      is $6$. The square of $\tfrac32$ is $\tfrac94$, so the fourth is $\tfrac32$. But $6 \cdot 10 = 2^2 \cdot 3 \cdot 5$
+      has the odd exponent $1$ at $3$. And $\tfrac43 = 2^2 \cdot 3^{-1}$ has the odd exponent $-1$ at $3$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/OneFactorisation.lean
+      declaration: Arche.Drills.Items.OneFactorisation.which_roots
+      scope: The square roots of 6 * 10 and of 1 + 1/3 are not fractions of integers, and the other three numbers are 18,
+        6 and 3/2. The exponent of 3 is 1 in 6 * 10 and -1 in 1 + 1/3, and for every positive rational number whose square
+        root is a fraction of integers all exponents are even.

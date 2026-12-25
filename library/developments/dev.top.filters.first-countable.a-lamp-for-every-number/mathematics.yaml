@@ -1,0 +1,96 @@
+# The mathematics that the reading states in its own prose and that no atom holds, with its certificates (R16).
+- id: m1
+  place: The opening, "The space of all pictures" and its pause
+  claim: Let X be the set of functions from the real numbers to {0,1} with the product topology ({0,1} discrete), A the
+    set of those with countably many values 1, and u the constant function 1. A set U is open if and only if for each x
+    in U there are finitely many t_1,...,t_k such that every y that agrees with x at them is in U. u lies in the closure
+    of A. For every sequence in A there is a real number t at which all its members are 0; no sequence in A converges to
+    u; if a sequence in A converges to x, then x is in A; A is not closed. A sequence converges to x if and only if for
+    each t the values at t are finally equal to x(t). In the functions from {1,2,3,...} to {0,1} the functions that are
+    1 exactly at 1,...,n converge to the constant function 1.
+  lean:
+    path: lean/Arche/Developments/SequencesSee/Claim1.lean
+    declaration: Arche.Developments.SequencesSee.Claim1.certificate
+    scope: The whole claim. The pictures are the functions from the real numbers to a discrete space with two values, with
+      Mathlib's product topology, and the description of its open sets by finitely many lamps is proved. For lamps for 1,
+      2, 3, ... the pictures with exactly the lamps 1, ..., n on converge to the picture with all lamps on.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m2
+  place: '"Where a sequence is enough" and its pause; the proof "One point from each set"'
+  claim: 'Let B_1, B_2, ... be a local base at x and V_n = B_1 n ... n B_n. If x_n is in V_n for each n, then x_n -> x.
+    If every point of X has a countable local base: x lies in the closure of A if and only if a sequence in A converges
+    to x; f: X -> Z is continuous at x if and only if f(x_n) -> f(x) for every sequence x_n -> x (for this a countable local
+    base at x is enough); a set is closed if and only if it contains every limit of every sequence of its points. In every
+    space continuity at x implies f(x_n) -> f(x) for x_n -> x, and the limit of a sequence in A lies in the closure of A.
+    In the functions from {1,2,...} to {0,1} the sets of the functions that agree with x at 1,...,n form a local base at
+    x.'
+  lean:
+    path: lean/Arche/Developments/SequencesSee/Claim2.lean
+    declaration: Arche.Developments.SequencesSee.Claim2.certificate
+    scope: The whole claim. The sets B_n and V_n are counted from 0, and a countable local base, finite or infinite, is
+      shown to be the same as one that can be listed. Closure and continuity are proved at each single point with a countable
+      local base, closed sets for spaces in which every point has one. The other halves hold for every space.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m3
+  place: '"A function that deceives every sequence"'
+  claim: The point u has no countable local base in X. On the part Y = A u {u} of X let f = 0 on A and f(u) = 1. Whenever
+    x_n -> x in Y, f(x_n) -> f(x), and in fact f(x_n) = f(x) for all large n. f is not continuous at u.
+  lean:
+    path: lean/Arche/Developments/SequencesSee/Claim3.lean
+    declaration: Arche.Developments.SequencesSee.Claim3.certificate
+    scope: The whole claim, for the subspace Y of the space of pictures. For any countable family of open sets around u
+      there is a lamp t such that the pictures with t on form an open set around u that contains none of them. Along a convergent
+      sequence f finally has the value at the limit, and every open set around u in Y contains a point of A.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m4
+  place: The problems on the star and on finitely many lamps
+  claim: (1) Take a copy of S = {0,1,1/2,1/3,...} for each k = 1,2,3,... side by side and glue all zeros to one point p.
+    A set that contains p is open if and only if in each copy it misses only finitely many of the 1/n; every set without
+    p is open. p has no countable local base, and each point in the closure of a set A is the limit of a sequence in A.
+    (2) In X let F be the set of the functions with finitely many values 1. The closure of F is X; the limits of sequences
+    in F are exactly the members of A; the limits of sequences in A are exactly the members of A.
+  lean:
+    path: lean/Arche/Developments/SequencesSee/Claim4.lean
+    declaration: Arche.Developments.SequencesSee.Claim4.certificate
+    scope: The whole claim. The star is the quotient of the disjoint union of the copies of S by the relation that glues
+      all zeros, and it is proved that nothing else is glued. Its open sets are determined, p has no countable local base,
+      and the closure of every set consists of the limits of its sequences. The three statements on finitely many lamps
+      are proved as equalities of sets.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m5
+  place: The problem "Limits of limits"
+  claim: In the set of all functions from R to R with the product topology the closure of the continuous functions is everything.
+    For each m and t the sequence cos(m! pi t)^(2n) converges for n -> oo to g_m(t), which is 1 if m! t is an integer and
+    0 if not; and g_m(t) converges for m -> oo to g(t), which is 1 if t is rational and 0 if not.
+  lean:
+    path: lean/Arche/Developments/SequencesSee/Claim5.lean
+    declaration: Arche.Developments.SequencesSee.Claim5.certificate
+    scope: The whole claim, for the numbers at each t and also as convergence in the space of all functions from R to R.
+      The closure is computed by polynomials with given values at finitely many places. That no single sequence of continuous
+      functions converges to g is only quoted in the text and is not covered.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer

@@ -1,0 +1,271 @@
+owner: dev.fld.embeddings.perfect.roots-coincide
+piles:
+- name: double
+  title: Which root was taken twice?
+  show: 2
+  place: after the trick of the opening
+  note: '*Let the derivative choose.* It has a smaller degree, so its roots are easier to find. Only they can be roots that
+    were taken twice. Then test each of them in the polynomial itself.'
+  items:
+  - id: dev.fld.embeddings.perfect.roots-coincide/find-the-double-root
+    marks: {purpose: find-multiple-roots, capability: apply, about: [ring.multiple.derivative], needs: [], world: real numbers,
+      load: 1, belief: One must solve the equation first.}
+    form: numbers
+    question: Each polynomial is $(X-r)^2(X-s)$ with two different integers $r$ and $s$, multiplied out. Find $r$.
+    rows:
+    - $X^3-3X+2$
+    - $X^3+X^2-8X-12$
+    - $X^3-12X+16$
+    answer:
+    - 1
+    - -2
+    - 2
+    explanation: 'The derivatives are $3(X^2-1)$, $(3X-4)(X+2)$ and $3(X^2-4)$. In each line only one root of the derivative
+      is also a root of the polynomial: $1$, $-2$ and $2$. The factorisations are $(X-1)^2(X+2)$, $(X+2)^2(X-3)$ and $(X-2)^2(X+4)$.'
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/RootsCoincide.lean
+      declaration: Arche.Drills.Items.RootsCoincide.find_the_double_root
+      scope: 'In each line the integers r and s with (X − r)²(X − s) equal to the polynomial are determined, with r = 1,
+        −2 and 2 and s = −2, 3 and −4. The explanation is proved too: the three derivatives, and that 1, −2 and 2 are the
+        only real numbers at which the polynomial of that line and its derivative both vanish.'
+  - id: dev.fld.embeddings.perfect.roots-coincide/multiple-root-somewhere
+    marks: {purpose: test-with-the-derivative, capability: apply, about: [ring.multiple.derivative], needs: [], world: complex
+        numbers, load: 2, belief: A polynomial without real roots has no multiple root.}
+    form: choice
+    many: true
+    question: Which of these polynomials have a multiple root among the complex numbers?
+    options:
+    - $X^3-X+1$
+    - $X^4+4X^2+4$
+    - $X^5-5X+4$
+    - $X^7-1$
+    notes:
+    - Where does its derivative vanish?
+    - ''
+    - ''
+    - Where does its derivative vanish?
+    answer:
+    - 1
+    - 2
+    explanation: $X^4+4X^2+4=(X^2+2)^2$, although it has no real root. For $X^5-5X+4$ the derivative $5(X^4-1)$ vanishes
+      at $1$, and so does the polynomial. The derivative of $X^3-X+1$ vanishes at $\pm\frac1{\sqrt3}$, where the polynomial
+      has the values $1\mp\frac2{3\sqrt3}\ne0$. The derivative of $X^7-1$ vanishes only at $0$, and there the polynomial
+      is $-1$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/RootsCoincide.lean
+      declaration: Arche.Drills.Items.RootsCoincide.multiple_root_somewhere
+      scope: 'The second and the third polynomial have a multiple complex root, the first and the fourth have none. The
+        explanation is proved too: X⁴ + 4X² + 4 = (X² + 2)² has no real root, X⁵ − 5X + 4 and its derivative 5(X⁴ − 1) vanish
+        at 1, the derivative of X³ − X + 1 vanishes exactly at ±1/√3, where the values are 1 ∓ 2/(3√3) ≠ 0, and that of
+        X⁷ − 1 only at 0, where the polynomial is −1. Over every field the multiple roots are the common roots of f and
+        f′.'
+- name: irreducible
+  title: When the derivative vanishes
+  show: 2
+  place: after the suspects have been found
+  note: '*Look at the exponents.* In characteristic $p$ a term $cX^k$ with $c\ne0$ disappears under the derivative exactly
+    if $p$ divides $k$. The size of the exponent plays no role.'
+  items:
+  - id: dev.fld.embeddings.perfect.roots-coincide/derivative-zero-modulo-three
+    marks: {purpose: recognise-derivative-zero, capability: recognise, about: [ring.multiple.support], needs: [], world: characteristic
+        p, load: 1, belief: Only constants have the derivative zero.}
+    form: choice
+    many: true
+    question: The coefficients are integers modulo $3$. Which of these polynomials have the derivative $0$?
+    options:
+    - $X^3+X^2$
+    - $X^6+2X^3+1$
+    - $X^9+X$
+    - $X^3-1$
+    notes:
+    - What is the derivative of $X^2$?
+    - ''
+    - What is the derivative of $X$?
+    - ''
+    answer:
+    - 1
+    - 3
+    explanation: The derivative is $0$ exactly if all exponents that occur are multiples of $3$. In the first there is the
+      exponent $2$, and in the third the exponent $1$. Their derivatives are $2X$ and $1$. Note that $X^3-1=(X-1)^3$ and
+      $X^6+2X^3+1=(X^2+2X+1)^3$, so neither of the two is irreducible.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/RootsCoincide.lean
+      declaration: Arche.Drills.Items.RootsCoincide.derivative_zero_modulo_three
+      scope: 'The second and the fourth polynomial have the derivative 0, the first and the third have the derivatives 2X
+        and 1. For every field of characteristic p the derivative is 0 exactly if p divides all exponents that occur, and
+        a term cXᵏ with c ≠ 0 disappears exactly if p divides k. Also proved: X³ − 1 = (X − 1)³ and X⁶ + 2X³ + 1 = (X² +
+        2X + 1)³, and neither is irreducible.'
+  - id: dev.fld.embeddings.perfect.roots-coincide/where-the-proof-fails
+    marks: {purpose: why-the-characteristic-matters, capability: explain, about: [ring.multiple.irreducible], needs: [],
+      world: any fields, load: 2, belief: The derivative of a polynomial is zero only for constants.}
+    form: fault
+    question: 'Let $f$ be an irreducible polynomial over a field $K$, and let $r$ be an element of an extension of $K$.
+      Someone claims: *$r$ is not a multiple root of $f$.* Which is the first line that does not follow?'
+    lines:
+    - Suppose that $r$ is a multiple root of $f$. Then $f(r)=0$ and $f'(r)=0$.
+    - Up to a constant $f$ is the minimal polynomial of $r$ over $K$, so $f$ divides $f'$.
+    - The degree of $f'$ is smaller than that of $f$, or $f'=0$. So $f'=0$.
+    - But $f$ is not constant, so $f'\ne0$. This is a contradiction.
+    answer: 3
+    explanation: In characteristic $p$ the derivative of $X^p-c$ is $pX^{p-1}=0$. If $c$ has no $p$th root in $K$, this
+      polynomial is irreducible, and it has a multiple root in an extension. The other lines are correct for every field.
+      So a multiple root forces $f'=0$, and this can happen only in characteristic $p$. If $K$ has characteristic $0$, the
+      last line is correct too.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/RootsCoincide.lean
+      declaration: Arche.Drills.Items.RootsCoincide.where_the_proof_fails
+      scope: 'For every irreducible f over any field and every multiple root r in an extension the lines 1, 2 and 3 are
+        true. Line 4 does not follow and the claim is false: for every prime p there is an irreducible polynomial of degree
+        p with the derivative 0 and a multiple root. Also proved: in characteristic p the derivative of Xᵖ − c is pXᵖ⁻¹
+        = 0, a multiple root of an irreducible polynomial occurs only in prime characteristic, and in characteristic 0 line
+        4 and the claim are true.'
+- name: perfect
+  title: Is every element a power?
+  show: 3
+  place: after the count in a finite field
+  note: '*First ask for the characteristic.* If it is $0$, there is nothing to test. If it is $p$, ask for $p$th roots.
+    In a finite field they exist, and you need no formula for that.'
+  items:
+  - id: dev.fld.embeddings.perfect.roots-coincide/which-fields-are-perfect
+    marks: {purpose: decide-perfect, capability: recognise, about: [fld.embeddings.perfect], needs: [], world: any fields,
+      load: 2, belief: A field with a variable is not perfect.}
+    form: choice
+    many: true
+    question: Which of these fields are perfect, that is, no irreducible polynomial over the field has a multiple root in
+      any extension?
+    options:
+    - $\mathbb{Q}$
+    - the field with four elements
+    - the field of fractions of polynomials in $t$ with coefficients modulo $3$
+    - the field of fractions of polynomials in $t$ with complex coefficients
+    notes:
+    - ''
+    - ''
+    - Has $t$ a cube root?
+    - ''
+    answer:
+    - 0
+    - 1
+    - 3
+    explanation: The rational numbers and the fractions of polynomials with complex coefficients have characteristic $0$.
+      The field with four elements is finite. In the third field, of characteristic $3$, the element $t$ has no cube root,
+      and $X^3-t$ is irreducible with a root taken three times.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/RootsCoincide.lean
+      declaration: Arche.Drills.Items.RootsCoincide.which_fields_are_perfect
+      scope: 'ℚ, every field with four elements and the fractions of polynomials in t with complex coefficients are perfect,
+        and the fractions with coefficients modulo 3 are not. The explanation is proved too: every field of characteristic
+        0 and every finite field is perfect, and in the third field t has no cube root, and X³ − t is irreducible and is
+        (X − b)³ in an extension. Also proved: a field of characteristic p is perfect exactly if every element has a pth
+        root.'
+  - id: dev.fld.embeddings.perfect.roots-coincide/roots-modulo-a-prime
+    marks: {purpose: find-a-pth-root, capability: apply, about: [fld.embeddings.perfect], needs: [remainders], world: remainders,
+      load: 2, belief: One has to try all remainders.}
+    form: numbers
+    question: In each line find the integer $d$ from the given range.
+    rows:
+    - $0\le d\le4$ and $d^5$ leaves the remainder $3$ on division by $5$
+    - $0\le d\le6$ and $d^7$ leaves the remainder $4$ on division by $7$
+    - $0\le d\le2$ and $d^9$ leaves the remainder $2$ on division by $3$
+    answer:
+    - 3
+    - 4
+    - 2
+    explanation: Modulo a prime number $p$ one has $d^p\equiv d$ for every integer $d$. So each remainder is its own $p$th
+      root, and in the last line $d^9=(d^3)^3\equiv d^3\equiv d$. For example $3^5=243=48\cdot5+3$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/RootsCoincide.lean
+      declaration: Arche.Drills.Items.RootsCoincide.roots_modulo_a_prime
+      scope: 'In each line there is exactly one such integer, namely 3, 4 and 2. The explanation is proved too: dᵖ ≡ d modulo
+        every prime p for every integer d, each remainder is its own and its only pth root, d⁹ = (d³)³ ≡ d³ ≡ d modulo 3,
+        and 3⁵ = 243 = 48·5 + 3.'
+  - id: dev.fld.embeddings.perfect.roots-coincide/square-root-with-eight-elements
+    marks: {purpose: find-a-pth-root, capability: apply, about: [fld.embeddings.perfect], needs: [], world: finite fields,
+      load: 1, belief: An element without an obvious root has none.}
+    form: choice
+    question: A field with eight elements consists of $0$ and the sums of different ones among $1$, $x$, $x^2$, with $1+1=0$
+      and $x^3=x+1$. What is the square root of $x$?
+    options:
+    - $x+1$
+    - There is none.
+    - $x^2+x$
+    - $x^2$
+    notes:
+    - Square it.
+    - Can two different elements have the same square?
+    - ''
+    - Square it, and use $x^3=x+1$.
+    answer: 2
+    explanation: '$(x^2+x)^2=x^4+x^2$, since $2x^3=0$. And $x^4=x\cdot x^3=x^2+x$, so the sum is $x$. One can also find
+      it without trying: $a^7=1$ for each $a\ne0$, so $x=x^8=(x^4)^2$. In every finite field of characteristic $p$ such
+      a power is the $p$th root.'
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/RootsCoincide.lean
+      declaration: Arche.Drills.Items.RootsCoincide.square_root_with_eight_elements
+      scope: 'In every field that consists of the eight sums of 1, x and x², where 1 + 1 = 0 and x³ = x + 1, the element
+        x² + x is the only square root of x, and so the three other options are wrong. The explanation and the notes are
+        proved too: the steps of the calculation, that different elements have different squares, that a⁷ = 1 for each a
+        ≠ 0, that x = x⁸ = (x⁴)², and that in a finite field with pⁿ⁺¹ elements the power of a with the exponent pⁿ is the
+        only p-th root of a. Every field with eight elements contains such an x, and there is a field with eight elements.'
+- name: separable
+  title: Up and down
+  show: 2
+  place: after the statement on separable elements
+  note: '*Think of a finite extension that contains everything.* If its generators are separable, all its elements are.
+    And for a sum, ask which elements you can get back from it.'
+  items:
+  - id: dev.fld.embeddings.perfect.roots-coincide/separable-in-steps
+    marks: {purpose: separable-steps, capability: apply, about: [fld.embeddings.separable-tower], needs: [], world: any
+        fields, load: 2, belief: Separable over a larger field means separable over a smaller one.}
+    form: choice
+    many: true
+    question: Let $K\subseteq M\subseteq L$ be fields, and let $a,b$ be elements of $L$, $b\ne0$. What is always true?
+    options:
+    - If $a$ is separable over $K$, it is separable over $M$.
+    - If $a$ is separable over $M$, it is separable over $K$.
+    - If $M/K$ and $L/M$ are separable, then $L/K$ is.
+    - If $a$ and $b$ are separable over $K$, then $\frac ab$ is.
+    notes:
+    - ''
+    - Take $M=K(a)$.
+    - ''
+    - ''
+    answer:
+    - 0
+    - 2
+    - 3
+    explanation: The minimal polynomial over $M$ divides the one over $K$, so it has no multiple root if the other has none.
+      The third line is the statement on steps, and the last says that the separable elements form a field. For the second
+      take an $a$ that is not separable over $K$, for example a transcendental one, and $M=K(a)$. Over $M$ it has the minimal
+      polynomial $X-a$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/RootsCoincide.lean
+      declaration: Arche.Drills.Items.RootsCoincide.separable_in_steps
+      scope: 'For all fields K ⊆ M ⊆ L the first, the third and the fourth statement are true. The second fails for M =
+        K(a) with an a that is algebraic but not separable over K; such an a exists. The explanation is proved too: the
+        minimal polynomial over M divides the one over K, the separable elements form a field, and every a is separable
+        over K(a) with the minimal polynomial X − a.'
+  - id: dev.fld.embeddings.perfect.roots-coincide/good-plus-bad
+    marks: {purpose: argue-backwards-in-a-field, capability: apply, about: [fld.embeddings.separable-tower], needs: [],
+      world: any fields, load: 1, belief: Two elements may compensate each other.}
+    form: yesno
+    question: Let $a$ and $b$ be elements of an extension of $K$. Let $a$ be separable over $K$, and let $b$ be algebraic
+      but not separable over $K$. Can $a+b$ be separable over $K$?
+    answer: false
+    explanation: The separable elements form a field. If $a+b$ were separable, then so would be the difference $(a+b)-a=b$.
+      The same argument shows that an algebraic number plus a transcendental one is transcendental.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/RootsCoincide.lean
+      declaration: Arche.Drills.Items.RootsCoincide.good_plus_bad
+      scope: 'For all fields: if a is separable and b algebraic but not separable over K, then a + b is not separable over
+        K. Such a and b exist. The explanation is proved too: the separable elements form a field, (a + b) − a = b, and
+        an algebraic element plus a transcendental one is transcendental.'

@@ -1,0 +1,52 @@
+# What the reader works on alone at the end of the inquiry. The format is in README.md.
+- id: chords
+  title: The space of all chords
+  question: |-
+    In much of music a note counts as the same after twelve half steps, an octave. Let pitch be a real number, measured in half steps, so that also the tones between the keys are there. Then the notes form a circle. A chord of two notes is a pair of points of this circle without an order, and both may be the same note.
+
+    1. Describe the space of all such chords as a glued space. Begin with a square, name the points that are glued, and cut and paste until you recognise the result. Which chords form its edge?
+    2. A piece for two voices is a walk in this space. Choose a passage of a few chords from a piece that you like, and draw it. What do you see in the drawing that you did not see in the notes?
+    3. Two voices move at the same speed in the same direction, or in opposite directions. What do these motions look like in your picture? Can two voices exchange their notes without ever sounding the same note? Try the circle, and then the line of pitches without octaves.
+    4. What is the space of all chords of two notes up to transposition, that is, when both notes may be moved by the same amount?
+  good:
+    - "Each gluing is given by a map or by a list of pairs, and it is said why the result is the space that is claimed."
+    - "The drawing comes with a rule by which somebody else can place a chord in it."
+    - "It is said which facts about music the space keeps, and which it forgets."
+  note: |-
+    Put the first note to the right and the second one upwards. The exchange of the two notes folds the square along its diagonal. A triangle is left, and two of its sides still have to be glued. Watch their arrows.
+  why: |-
+    *A space that nobody had looked for.* Here the points are not places. The question what is near to what still makes sense, and the answer has a shape that you know.
+- id: arm
+  title: An arm with two joints
+  question: |-
+    A robot arm lies on a table. It has two straight parts, the first one longer than the second. The first turns freely around a fixed point, and the second turns freely around the end of the first. At the end of the second there is a hand.
+
+    1. What is the space of all positions of the arm? Which map sends a position to the place of the hand? Which places does it reach, and how many positions belong to each of them?
+    2. If the hand moves along a walk on the table, can the arm always follow? Can you choose for each place that the hand reaches a position of the arm, so that the choice is continuous?
+    3. Two such arms with different fixed points hold the same object with their hands. Describe the space of all positions of the two together. Which construction is it?
+    4. Put an obstacle on the table, for example a small coin that no part of the arm may touch. Draw the positions that are left in a square whose sides are glued. Find an obstacle for which two allowed positions cannot be joined by a walk.
+  good:
+    - "The spaces are named together with the maps, and not only drawn."
+    - "The places with an unusual number of positions are found, and it is said what happens near them."
+    - "At least one drawing in the last part is computed and not guessed."
+  note: |-
+    Two angles are enough to describe a position, and an angle is a point of a circle. In the second part look at the places that the hand reaches only with a straight or a folded arm.
+  why: |-
+    *Plan a motion by finding a walk.* Whoever builds robots replaces a machine with many parts by one point in a space with many coordinates. The two climbers were a first example.
+- id: polynomials
+  title: When are two polynomials near to each other?
+  question: |-
+    Let $P$ be the set of all polynomials in one variable $x$ with real coefficients, of any degree. You are to give it a topology, and there is more than one candidate.
+
+    1. One can know a polynomial by its values: for each real number $a$ there is the instrument $p \mapsto p(a)$. One can know it by its coefficients: for each $n$ there is the instrument that shows the coefficient of $x^n$. What do these two topologies say about the sequence $x, x^2, x^3, \dots$ and about the sequence $\frac 1n x^n$? Is one of the topologies finer than the other?
+    2. One can also know $P$ by roads: the polynomials of degree at most $n$ form a space with $n + 1$ coordinates, for each $n$, and each of these spaces leads into $P$. Compare the topology for maps out with the two others. Which sequences converge now?
+    3. For which of the topologies are these maps continuous: the sum and the product of two polynomials, the derivative, the integral from $0$ to $1$, the degree, the evaluation of $p$ at $a$ as a function of $p$ and $a$ together?
+    4. Which topology would you choose, and for what purpose? Is there a purpose for which each of them is the wrong one?
+  good:
+    - "Each no comes with a sequence or an open set that shows it."
+    - "What is not decided is said openly, with the case in which the attempt fails."
+    - "The choice in the last part is defended with maps that one wants to be continuous."
+  note: |-
+    An open set of the first kind sees only finitely many numbers $a$. Given finitely many places and finitely many coefficients, how much freedom does a polynomial of large degree still have?
+  why: |-
+    *There is no topology that a set has by nature.* You choose it, and you answer for the choice. This is how the large spaces of analysis are made.

@@ -16,7 +16,7 @@ It means that a distance is small, and a distance is any function of two points 
 
 *What belongs here.* A reading belongs if it speaks about distances and norms and uses neither derivatives nor integrals in its theorems. What remains when only the open sets are kept is asked in *Open sets*, and what complete spaces do for equations in *Repeating a step*.
 
-1. **What can be said with distances alone?** 3 atoms.
+1. **What can be said with distances alone?** **Exists:** `dev.ana.near.limits.distances-alone`. 3 atoms.
    - *Answer:* Where a sequence settles, whether its members settle among themselves, and how a map treats points that are close together. A map can promise this at each point, everywhere at once, or in proportion. These are three different promises, and each is what one kind of argument needs.
    - *Opening:* Call two integers close if their difference can be halved many times without leaving the integers. Then $2,4,8,16,\ldots$ comes closer and closer to $0$, and the sums $1,\ 1+2,\ 1+2+4,\ldots$ come closer and closer to $-1$. The three laws of a distance hold here too.
    - *Afterwards the reader can* check that a given function of two points is a distance
@@ -24,12 +24,15 @@ It means that a distance is small, and a distance is any function of two points 
    - *Afterwards the reader can* tell a continuous, a uniformly continuous and a Lipschitz map apart, and test the first two with sequences
    - *Afterwards the reader can* decide whether two distances on a set have the same limits
    - *Leads to* [When does a distance come from a length?](#nearness): Some distances come from a length of vectors.
-   - *Leads to* [What is left of distance when only the open sets are kept?](topology.md#opens): Two distances with the same limits have the same open sets. This is a theorem, [[ana.near.same-limits]], and there one keeps the open sets and forgets the distance.
-   - *Leads to* [What is a $p$-adic number?](numbers.md#hasse): The distance of the opening, for any prime in the place of 2, leads to new numbers.
+   - *Leads to* [What is left of distance when only the open sets are kept?](topology.md#opens): Two distances with the same limits have the same open sets. What remains if one keeps the open sets and forgets the distance?
+   - *Leads to* [What is a $p$-adic number?](numbers.md#hasse): The halving distance, with any prime in the place of 2, leads to new numbers.
+   - *Leads to* [Why do all the cosets of a subgroup have the same size?](groups.md#fibres): The balls of the halving distance are cosets. Why can each element of a coset name it?
+   - *Leads to* [When does repeating a step lead to a solution?](#contraction): A step that shortens all distances by one factor leads to a solution, if the space is complete.
+   - *Leads to* [What inside a ring shows that it is a product?](rings.md#split-ring): The last problem finds, beyond the integers, a number that equals its own square.
    - *For the writer:* What the definitions are for: for limits continuity is enough, uniform continuity is enough to keep Cauchy sequences although the points move, and a Lipschitz constant bounds errors in proportion. Say this when the three are defined. The word complete is explained here, because a witness uses it, and has its own reading later. Say what an open set is: around each of its points it contains a ball. In the example the definition uses the largest power $2^v$ that divides an integer; say that $v$ is the number of halvings. Recall for the reader what a least upper bound is, and that a bounded set of real numbers has one. The square root breaks the bound in proportion at $0$, where the graph starts vertically. Picture: the integers from 0 to 15 as the leaves of a binary tree, in which two leaves are close if their paths from the root stay together for long. The paths read the binary digits from the last one on.
-2. **When does a distance come from a length?** 3 atoms.
+2. **When does a distance come from a length?** **Exists:** `dev.ana.near.unit-ball.no-dents`. 3 atoms.
    - *Answer:* When every shift moves all points equally far, and $t$ times a shift moves them $|t|$ times as far. The triangle inequality then says that the vectors of length at most one form a convex set. In finite dimension all lengths give the same limits, and in the space of continuous functions they do not.
-   - *Opening:* Walk on a grid of streets. The corners within ten steps of home fill a diamond. If there are also diagonal streets in one direction, they fill a hexagon, and with both diagonal directions a square. None of these has a dent. Why can a star not occur as "everything within distance one"?
+   - *Opening:* Ask the map on your telephone what you can reach in fifteen minutes. It colours a star, with arms along the fast roads. In a city on squared paper, where every place is like every other, the corners within ten steps fill a diamond, a hexagon or a square. Why can a star not occur there?
    - *Afterwards the reader can* recognise the distances that come from a norm
    - *Afterwards the reader can* draw the unit ball of a norm in the plane, and decide from a drawing whether a formula that grows in proportion is a norm
    - *Afterwards the reader can* compare two norms by constants, and prove that constants exist in finite dimension
@@ -52,7 +55,7 @@ It means that a distance is small, and a distance is any function of two points 
    - *Afterwards the reader can* explain why completeness is not decided by the limits alone
    - *Needs* [What can be said with distances alone?](#nearness): Cauchy sequences.
    - *Needs* [When does a distance come from a length?](#nearness): Norms, and the space of continuous functions.
-   - *Needs* [In how many ways can one say it?](#line-gaps): The line is complete, said in several ways.
+   - *Needs* [In how many ways can one say that the line has no gaps?](#line-gaps): The line is complete, said in several ways.
    - *Leads to* [Can what is missing be added?](#nearness): If something is missing, one can try to add it.
    - *Leads to* [When does repeating a step lead to a solution?](#contraction): Completeness gives an equation its solution.
    - *Leads to* [Why can small sets not fill a complete space?](topology.md#baire): A nonempty complete space is not a union of countably many sets that are small in a certain sense. The proof builds shrinking balls and takes their common point.
@@ -289,8 +292,41 @@ The source.
 
 ### What does it mean that the line has no gaps?
 
-1. **What is missing between the fractions?** 6 atoms.
-2. **In how many ways can one say it?** 6 atoms.
+Sort the positive fractions into those whose square is less than 2 and the others. There is no last one on one side and no first one on the other, and nothing in between. The real numbers are what one gets if every such border is a number. This one demand gives roots, limits of rising sequences and points in nested intervals, and it can be said in several ways that amount to the same. Two ordered fields that meet it can be matched in exactly one way.
+
+*What belongs here.* A reading belongs if it speaks about the order and the numbers themselves and uses neither series, except for the total length of a list of intervals, nor continuous functions, nor distances between points of other spaces in its theorems. What survives of the demand when only a distance is left is asked in *Near and complete*, and what continuous functions make of it in *What must a continuous function on an interval do?*
+
+1. **What is missing between the fractions?** **Exists:** `dev.ana.line.supremum.the-missing-border`. 6 atoms.
+   - *Answer:* Borders. The fractions with a square less than 2 have upper bounds among the fractions, but no least one. The gap has no width, and still something is missing. In the real numbers every set that is not empty and has an upper bound has a least one. From this alone it follows that there are square roots, that no number is infinitely large, that the fractions lie everywhere, that a rising sequence under a ceiling settles, and that closed intervals inside each other have a common point.
+   - *Opening:* Halve a sheet of A4 paper, and you get a sheet of the same shape. So one is told. But 297 by 210 has the ratio $\frac{99}{70}$, and the half has $\frac{140}{99}$. The first is a little too long, and the second a little too short. Take any sheet with sides in whole millimetres that is less than twice as long as it is wide. Of the sheet and its half one is too long and the other too short. Halving throws it over a border at which no sheet stands.
+   - *Afterwards the reader can* find a better fraction on the same side of the border, for the number 2 and for others
+   - *Afterwards the reader can* find the least upper bound of a set, or show that there is none in a given system of numbers
+   - *Afterwards the reader can* use a least upper bound in a proof, by showing that otherwise one could move it
+   - *Afterwards the reader can* prove that a sequence has a limit before calculating it, and say why the calculation alone is not enough
+   - *Afterwards the reader can* tell which nests of intervals must have a common point
+   - *Helped by* [What can be said with distances alone?](#nearness): Limits. The page recalls what it needs.
+   - *Helped by* [What do the quotients in Euclid's algorithm know?](numbers.md#approximations): The same sheet of paper, cut into squares.
+   - *Leads to* [In how many ways can one say that the line has no gaps?](#line-gaps): Least upper bounds, rising sequences, nested intervals. Do they all say the same?
+   - *Leads to* [Can what is missing be added?](#nearness): If only a distance is left, missing points can still be added, in essentially one way.
+   - *Leads to* [What do fixed points know about the space?](#contraction): A problem finds a fixed point for a map that need not be continuous, with a least upper bound in the place of a contraction.
+   - *Leads to* [How can every number be given a name in whole numbers?](numbers.md#approximations): The fractions on both sides of the border, found by cutting squares.
+   - *For the writer:* One movement carries the page. Let $r=\frac pq>0$. Halving gives $\frac2r$, which is long side over short side only for $1\le r\le2$. *Growing* gives $\frac{p+2q}{p+q}=\frac{r+2}{r+1}$, and in whole numbers $(p+2q)^2-2(p+q)^2=-(p^2-2q^2)$. Both change the side. Growing and then halving gives $r'=\frac{2r+2}{r+2}$, which is the formula of [[ana.line.false-rational-supremum]]: it stays on its side and comes closer to the border, and since $r'^2-2=\frac{2(r^2-2)}{(r+2)^2}$ is less than half of $r^2-2$ in size, repeating it comes as close as one likes. From 1 by 1, growing gives 3/2, 7/5, 17/12, 41/29, 99/70, so A4 is the fifth. Backwards, growing means to cut off two squares, one of each size, and if a sheet had exactly the ratio $\sqrt2$, this would give smaller and smaller sheets in whole millimetres without end. So one movement shows, backwards, that the border is empty, and forwards, that nobody stands next to it. This proof is not among those of [[nt.approx.root-two]], and the page gives it in full. In the real numbers the same $r'$ shows that the least upper bound has the square 2. For $a>1$ take $r'=\frac{a(r+1)}{r+a}$; then $r'-r=\frac{a-r^2}{r+a}$ and $r'^2-a=\frac{a(a-1)(r^2-a)}{(r+a)^2}$. For $0<a<1$ take the root of $\frac1a$, and $0$ and $1$ are their own roots. The existence of the real numbers is assumed and the page says so. Define an ordered field in words: one can calculate and compare as usual. Say what convergence means in a margin note. The square of a fraction below 2 is meant for positive fractions. Problem: x.ana.line.monotone-map. Pictures: the sheet and its half laid over each other; the two heaps on the line, with the sheets jumping; a nest of intervals between a sheet and its half.
+2. **In how many ways can one say that the line has no gaps?** **Exists:** `dev.ana.line.equivalent-forms.six-promises`. 7 atoms.
+   - *Answer:* In at least six, and for ordered fields they amount to the same: least upper bounds, limits of rising sequences, common points of nested intervals, limits of Cauchy sequences, convergent subsequences of bounded sequences, and finitely many out of any covering of a closed interval by open sets. Two of them need the addition that no number is infinitely large. Each uses only a part of the structure: an order, a distance, or only open sets. So they can be carried to other spaces, and there not all of them agree. There is at most one ordered field that has these properties. That there is one is assumed here.
+   - *Opening:* Take the sheets that begin with a square and come closer and closer to the right shape, and their halves on the other side. Among the fractions this one family breaks six promises at once. The ratios have no least upper bound. They rise under a ceiling and do not settle, although they settle among themselves. No selection of them settles. The intervals between a sheet and its half have no common point. And the rays that end at the sheets and at the halves cover everything from 1 to 2, but no finite number of them does. Is that six faults, or one?
+   - *Afterwards the reader can* go from any one of the six forms to any other along a map of proofs
+   - *Afterwards the reader can* prove a statement about an interval by halving, and by creeping from the left
+   - *Afterwards the reader can* say which form still makes sense in a space with a distance only, or with open sets only
+   - *Afterwards the reader can* show that intervals of small total length cannot cover a longer interval, and that the fractions can be covered so
+   - *Afterwards the reader can* explain why it does not matter how the real numbers were made
+   - *Needs* [What is missing between the fractions?](#line-gaps): Least upper bounds, and what follows from them.
+   - *Helped by* [What can be said with distances alone?](#nearness): Cauchy sequences, for any distance.
+   - *Helped by* [What does a product know of its factors?](categories.md#uniqueness): Another thing that is known up to exactly one matching.
+   - *Leads to* [What if points come closer and closer, and there is nothing where they should meet?](#nearness): Cauchy sequences need a distance only. What does the property say in a space without an order?
+   - *Leads to* [When are there enough opens to tell points apart?](topology.md#opens): Finitely many out of every covering. This form needs open sets only.
+   - *Leads to* [What is always larger?](logic.md#sizes): No list contains all real numbers. The umbrellas give one proof, and the diagonal gives another that knows nothing about the line.
+   - *Leads to* [What does every closed family of sets share?](logic.md#order-laws): Least upper bounds need an order only. There they give fixed points of maps that keep the order.
+   - *For the writer:* The sheets of the page before are the thread: $r_n=1,\frac43,\frac75,\frac{24}{17},\ldots$ with the halves $\frac2{r_n}$. The length of coverings is a second scene. Open an umbrella over every fraction between 0 and 1 metre, the first 1 millimetre wide and each next one half as wide. No fraction gets wet, but every stretch longer than 2 millimetres contains a point that does. Do not call [[ana.line.length-cover]] a seventh form. It follows from the property, and the fractions violate it, but there are fields with gaps in which it holds. The atom [[ana.line.equivalent-forms]] has four forms. That the two others are equivalent to them in every ordered field is argued on the page and needs its own certificates: from nested intervals to subsequences by halving; from subsequences to Cauchy sequences, since a convergent subsequence draws all the terms along; from least upper bounds to coverings by creeping; and from coverings to least upper bounds: if a set $S$ with $a\in S$ and an upper bound $b$ has no least one, the rays below the elements of $S$ and the rays above the upper bounds of $S$ cover $[a,b]$. Of finitely many of them take the ends that lie in $S$, and $a$; the largest of these lies in none of them. Neither of the two needs the addition about infinitely large numbers. The proof map has one room for each form and one strut for each step. Say that in other spaces the forms part, and only name the place where it is shown. The remark that Cauchy sequences alone do not suffice is quoted from the atom. Uniqueness: a number is known by the fractions below it. That there is a complete ordered field is assumed; no atom makes one. Pictures: the sheets and halves with their rays; umbrellas; the map of the six forms.
 
 <a id="series"></a>
 
@@ -311,7 +347,7 @@ The source.
 
 1. **Why is no value skipped?** 4 atoms.
 2. **What does a closed interval give?** 2 atoms.
-   - *Needs, traced:* [In how many ways can one say it?](#line-gaps)
+   - *Needs, traced:* [In how many ways can one say that the line has no gaps?](#line-gaps)
 3. **How bad can a function be?** *(tangent)* 6 atoms.
    - *Needs, traced:* [What is missing between the fractions?](#line-gaps)
 
@@ -340,14 +376,17 @@ When the step brings any two points closer by one common factor below 1, and not
    - *Afterwards the reader can* build a step for a given equation
    - *Leads to* [When does a law of change fix the future?](#contraction): The points become functions, and the step becomes an integral.
    - *Leads to* [What do fixed points know about the space?](#contraction): One asks whether the hypotheses can be weakened, and what the theorem says about the space.
-2. **What do fixed points know about the space?** 3 atoms.
+2. **What do fixed points know about the space?** **Exists:** `dev.ana.contract.converse.what-fixed-points-know`. 3 atoms.
    - *Answer:* Whether something is missing from it. If every contraction of every nonempty closed subset has a fixed point, the space is complete. On a compact space it is enough that any two points come closer, because then some point moves least. And it is enough that some power of the map is a contraction.
    - *Opening:* The map $x + \frac1x$ on the numbers from 1 on brings any two points closer and has no fixed point. On a bounded closed interval no such map can be found. What does the interval have that the half-line lacks?
    - *Afterwards the reader can* find the point that moves least, and prove that it does not move
    - *Afterwards the reader can* build a contraction without a fixed point from a Cauchy sequence without a limit
    - *Afterwards the reader can* pass from a fixed point of a power to one of the map
    - *Needs* [When does repeating a step lead to a solution?](#contraction): The theorem whose hypotheses are examined.
-3. **How does Newton's method find a root?** 3 atoms.
+   - *Leads to* [What if points come closer and closer, and there is nothing where they should meet?](#nearness): Fixed points can tell whether a space is complete. What else does completeness say, and how does one decide it?
+   - *Leads to* [When does a law of change fix the future?](#contraction): A map of functions may need many steps before it brings them closer, and then a power of it is a contraction.
+   - *Leads to* [Why has a real symmetric matrix an orthonormal basis of eigenvectors?](linear.md#spectral): There too one looks at an extreme point, which exists because a set is compact, and shows that it is special.
+3. **How does Newton's method find a root?** **Exists:** `dev.ana.deriv.newton.what-was-dropped`. 3 atoms.
    - *Answer:* It replaces the curve by its tangent and solves that instead. Near a zero with nonzero derivative the new error is at most a constant times the square of the old one, so the number of correct digits roughly doubles. A start that is not near may lead elsewhere or nowhere. For a quadratic polynomial over the complex numbers one can say which start leads where.
    - *Opening:* To find $\sqrt2$, take the mean of $x$ and $\frac2x$, and repeat. From 1 you get $\frac32$, then $\frac{17}{12}$, then $\frac{577}{408}$, whose square is off by less than 0.00001.
    - *Afterwards the reader can* carry out the method and bound its error
@@ -355,8 +394,11 @@ When the step brings any two points closer by one common factor below 1, and not
    - *Afterwards the reader can* find a coordinate in which the method for a quadratic polynomial is squaring
    - *Afterwards the reader can* lift a simple root from one modulus $p$ to all powers of $p$
    - *Needs* [When does repeating a step lead to a solution?](#contraction): What a fixed factor gives, so that one sees what squaring the error adds.
+   - *Leads to* [What is a $p$-adic number?](numbers.md#hasse): The walk from 3 closes in on a square root of 2 modulo all powers of 7. What kind of number is that?
+   - *Leads to* [How many theorems is one contraction?](#contraction): If one keeps the slope of the starting point, the step becomes a contraction.
+   - *Leads to* [What inside a ring shows that it is a product?](rings.md#split-ring): The last problem finds numbers that equal their own square, modulo powers of 10.
    - *For the writer:* The last statement measures nearness by powers of a prime. Say so before using it, and give one worked case, such as a square root of 2 modulo powers of 7.
-4. **When does a law of change fix the future?** 6 atoms.
+4. **When does a law of change fix the future?** **Exists:** `dev.ana.contract.picard.one-future`. 6 atoms.
    - *Answer:* When the speed is continuous and depends on the place at most in proportion: $|F(t,x) - F(t,y)| \le L|x - y|$. Then a start has one future, for a time that one can name, and two futures part at most exponentially. If the speed is only continuous, there is a future, but there may be many.
    - *Opening:* Let the speed at the place $x$ be $3x^{2/3}$, and start at 0. One may stay at 0 for ever. One may also stay for a while, for as long as one likes, and then leave.
    - *Afterwards the reader can* turn a differential equation with a starting value into a fixed point problem
@@ -364,14 +406,20 @@ When the step brings any two points closer by one common factor below 1, and not
    - *Afterwards the reader can* bound how far two solutions can part
    - *Needs* [When does repeating a step lead to a solution?](#contraction): The theorem, used for a space of functions.
    - *Helped by* [What do fixed points know about the space?](#contraction): A power that contracts is what works for Volterra's equation.
-5. **How many theorems is one contraction?** *(bridge)* 5 atoms.
+   - *Leads to* [What can one do in a space whose points are maps?](#operators): For a linear law the corrections add up to one series, the exponential of a map.
+   - *Leads to* [What is an arbitrary action made of?](groups.md#coset-actions): Time acts on the states, and the solutions run along the orbits.
+   - *Leads to* [What if points come closer and closer, and there is nothing where they should meet?](#nearness): The space of functions had no holes, with the largest distance. With other distances it has.
+5. **How many theorems is one contraction?** *(bridge)* **Exists:** `dev.ana.contract.banach.one-proof-many-spaces`. 5 atoms.
    - *Answer:* Many. Choose the space and the step, and the same proof gives the inverse of a matrix near the identity, the local inverse of a differentiable map, a root in the $p$-adic integers, and a set made of smaller copies of itself. What changes is what a point is and what near means.
-   - *Opening:* To invert a number near 1 one can use $1 + a + a^2 + \cdots$ in place of $\frac1{1-a}$. Read $a$ as a matrix, and nothing in the proof changes.
+   - *Opening:* Copy a drawing at half size, paste three copies on one sheet, and do it again and again. A cat, a letter and a dot all turn into the same picture. The machine forgets what it was given.
    - *Afterwards the reader can* name the space, the distance, the step and the factor in each of the theorems
    - *Afterwards the reader can* judge whether a new equation can be brought into this form
    - *Needs* [When does repeating a step lead to a solution?](#contraction): The one theorem that is used each time.
    - *Helped by* [How does Newton's method find a root?](#contraction): The step is a simplified form of Newton's.
    - *Helped by* [When does a law of change fix the future?](#contraction): The first case in which the points are functions.
+   - *Leads to* [What is a $p$-adic number?](numbers.md#hasse): The roots modulo all powers of $p$ fit together to one new number.
+   - *Leads to* [What can one do in a space whose points are maps?](#operators): Matrices were points here. Linear maps of any normed space can be.
+   - *Leads to* [What if points come closer and closer, and there is nothing where they should meet?](#nearness): Why nothing was missing had a different reason each time.
    - Joins: [When can an equation be solved for some of its variables?](#implicit) · [What can be solved in power series that could not be solved before?](rings.md#completion) · [What dimension has a set that repeats itself?](dynamics.md#fractals) · [What does rounding do to an answer?](linear.md#numerics)
    - *For the writer:* Of the statement on self-similar sets only the existence and uniqueness of the set belong here, not its dimension.
 
@@ -422,7 +470,7 @@ The second channel.
 1. **Why are area and slope inverse to each other?** 6 atoms.
    - *Needs, traced:* [What does a closed interval give?](#continuity)
 2. **What can be calculated?** 4 atoms.
-   - *Needs, traced:* [What are the rules?](#derivative-first) · [In how many ways can one say it?](#line-gaps) · [What is missing between the fractions?](#line-gaps) · [Why are area and slope inverse to each other?](#riemann-integral)
+   - *Needs, traced:* [What are the rules?](#derivative-first) · [In how many ways can one say that the line has no gaps?](#line-gaps) · [What is missing between the fractions?](#line-gaps) · [Why are area and slope inverse to each other?](#riemann-integral)
 3. **How is a sum compared with an integral?** 5 atoms.
    - *Needs, traced:* [What can be calculated?](#riemann-integral)
 
@@ -637,7 +685,7 @@ Linear algebra with limits.
 ### What goes wrong in infinitely many dimensions?
 
 1. **What is no longer compact?** 4 atoms.
-   - *Needs, traced:* [Are there enough continuous linear measurements?](#banach) · [What does compactness mean for a distance?](topology.md#compact) · [Why are products of compact spaces compact?](topology.md#compact) · [In how many ways can one say it?](#line-gaps)
+   - *Needs, traced:* [Are there enough continuous linear measurements?](#banach) · [What does compactness mean for a distance?](topology.md#compact) · [Why are products of compact spaces compact?](topology.md#compact) · [In how many ways can one say that the line has no gaps?](#line-gaps)
 2. **What does completeness force on a family of operators?** 3 atoms.
    - *Needs, traced:* [What exists because most things are like it?](topology.md#baire)
 3. **Are there enough continuous linear measurements?** 8 atoms.

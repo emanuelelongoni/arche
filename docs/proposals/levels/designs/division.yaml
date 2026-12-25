@@ -44,6 +44,7 @@ readings:
   - id: why-one-factorisation
     question: Why can a number not be factored in two ways?
     role: spine
+    exists: dev.nt.division.exponents.one-factorisation
     answer: >-
       Because a prime that divides a product divides one of the factors. This is not contained in the definition of a prime, and there are systems of numbers in which it fails. For the integers it follows from
       the equation $dx + ay = 1$. It can also be avoided: the least number with two factorisations would yield a smaller one by subtraction. Once the primes of a number are fixed, divisibility
@@ -80,6 +81,7 @@ readings:
   - id: what-remainders-keep
     question: What can one still do when only remainders are kept?
     role: spine
+    exists: dev.nt.division.linear-congruence.what-remainders-keep
     answer: >-
       Add, subtract and multiply, because the remainder of a result depends only on the remainders of what went in. One can divide by $c$ exactly when $c$ and the modulus are coprime. Otherwise a
       factor can be cancelled only at the price of a smaller modulus. Two remainders for coprime moduli can be prescribed at will. Exponents follow another rule, which the next page finds.
@@ -116,6 +118,7 @@ readings:
   - id: what-powers-do
     question: When does a power return to 1?
     role: spine
+    exists: dev.grp.cosets.fermat-euler.what-powers-do
     answer: >-
       If the base is coprime to the modulus $m$, at the latest after $\varphi(m)$ steps, where $\varphi(m)$ is the number of classes that have an inverse. For a prime modulus this number is $p - 1$, and the
       product of all those classes is $-1$. The number $\varphi(m)$ follows from the prime factors of $m$. If the base shares a prime with the modulus, no power with a positive exponent is 1.
@@ -140,9 +143,9 @@ readings:
       grp.foundations.totient-sum: Its natural place is the count of elements by their order in a cyclic group.
       nt.modular.korselt: Which composite numbers pass Fermat's test for every base. The unit on remainders treats it.
     leads:
-      order-of-element/divides: The least exponent that works divides every other one. For groups this is the theorem of Lagrange, and it contains Euler's theorem.
-      cyclic/units-prime: For a prime modulus one class has all others as its powers.
-      reciprocity/which-numbers-squares: Halfway to $p - 1$ the power is 1 or $-1$, and this tells squares from nonsquares.
+      order-of-element/divides: The least exponent that works divides every other one. In a finite group it also divides the number of elements, and this contains Euler's theorem.
+      cyclic/units-prime: For a prime modulus there is a class that has all classes except 0 as its powers.
+      reciprocity/which-numbers-squares: For an odd prime $p$ the power halfway to $p - 1$ is 1 or $-1$, if $p$ does not divide the base. This tells squares from nonsquares.
     note: >-
       The ideas need no groups, but the older atoms are written in that language, so the page tells them again. Products of invertible classes are invertible, with the product of the inverses. If $a^k \equiv 1$ with $k \ge 1$, then $a^{k-1}$ is an inverse of $a$, so $a$ is coprime to the modulus.
       For Fermat's theorem multiply by $a$ to include the multiples of $p$. For Wilson's theorem every class except 1 and $-1$ differs from its inverse, the pairs multiply to 1, and $1 \cdot (-1)$ remains. The method for a base that shares a prime with the modulus: split the modulus, and note that one part gives 0 for large exponents. The picture is the clock modulo 7 with the arrows $x \mapsto 3x$: one cycle through all six classes, and three cycles of length two for $x \mapsto 6x$.

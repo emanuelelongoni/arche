@@ -1,0 +1,259 @@
+owner: dev.comb.tally.multinomial.how-many-choices
+piles:
+- name: four-questions
+  title: Make the four lists
+  show: 1
+  place: after the definition of the four ways to choose
+  note: '*Write the lists.* With three letters they are still short. Whoever has once written all four next to each other
+    will not mix them up so easily.'
+  items:
+  - id: dev.comb.tally.multinomial.how-many-choices/three-letters
+    marks: {purpose: which-way-to-choose, capability: apply, about: [comb.tally.words], needs: [], world: words, load: 1,
+      belief: The four kinds of choice are two.}
+    form: numbers
+    question: Let $X = \lbrace a, b, c \rbrace$, and choose two letters. How many are there?
+    rows:
+    - 'Words of length $2$: the order matters, and a letter may be used twice'
+    - 'Arrangements: the order matters, and no letter is used twice'
+    - 'Selections: the order does not matter, and no letter is used twice'
+    - 'Selections with repetition: the order does not matter, and a letter may be used twice'
+    answer:
+    - 9
+    - 6
+    - 3
+    - 6
+    explanation: The words are $aa, ab, ac, ba, bb, bc, ca, cb, cc$. Without $aa, bb, cc$ the six arrangements are left.
+      Each selection $\lbrace a, b \rbrace$, $\lbrace a, c \rbrace$, $\lbrace b, c \rbrace$ belongs to two of them. With
+      repetition there are also "$a$ twice", "$b$ twice" and "$c$ twice". That two of the numbers agree is an accident.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/HowManyChoices.lean
+      declaration: Arche.Drills.Items.HowManyChoices.three_letters
+      scope: The four numbers, for the letters 0, 1, 2. The words that are not arrangements are aa, bb, cc; the three selections
+        are listed, and each belongs to two arrangements; three selections with repetition take a letter twice and three
+        do not.
+- name: step-by-step
+  title: May one multiply?
+  show: 2
+  place: after the pause on pairs
+  note: '*Imagine that the first choice has been made.* Then make it differently, and see whether the number of possibilities
+    for the second one has changed. If it has, there may still be another order in which to choose.'
+  items:
+  - id: dev.comb.tally.multinomial.how-many-choices/number-of-continuations
+    marks: {purpose: may-one-multiply, capability: recognise, about: [comb.tally.maps, tech.count-by-successive-choices],
+      needs: [], world: pairs, load: 2, belief: One may multiply as soon as there are two steps.}
+    form: choice
+    many: true
+    question: A pair $(i, j)$ of numbers from $1, 2, 3, 4, 5$ is chosen, first $i$ and then $j$. For which conditions is
+      the *number* of possibilities for $j$ the same for every $i$?
+    options:
+    - $i$ and $j$ are different
+    - $i + j$ is at most $6$
+    - $i + j$ is even
+    - $i - j$ can be divided by $5$
+    notes:
+    - ''
+    - Compare $i = 1$ with $i = 5$.
+    - Compare $i = 1$ with $i = 2$.
+    - ''
+    answer:
+    - 0
+    - 3
+    explanation: In the first case there are always four, and in the last case always one, namely $j = i$. If $i + j \le
+      6$, there are $5, 4, 3, 2, 1$ possibilities. If $i + j$ is even, $j$ is odd for odd $i$, which gives three, and even
+      for even $i$, which gives two.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/HowManyChoices.lean
+      declaration: Arche.Drills.Items.HowManyChoices.number_of_continuations
+      scope: The number of possibilities for j is the same for every i in the cases 0 and 3, and not in the cases 1 and
+        2. All the numbers in the explanation are proved, and that in the last case j = i.
+  - id: dev.comb.tally.multinomial.how-many-choices/two-subsets
+    marks: {purpose: see-the-word, capability: select, about: [comb.tally.maps], needs: [], world: subsets, load: 3, belief: One
+        has to add over the sizes of the sets.}
+    form: numbers
+    question: Let $X$ be a set with $4$ elements. How many pairs $(A, B)$ of subsets of $X$ are there with
+    rows:
+    - $A \subseteq B$?
+    - no element in both $A$ and $B$?
+    - every element of $X$ in $A$ or in $B$, or in both?
+    answer:
+    - 81
+    - 81
+    - 81
+    explanation: 'Ask each element where it lies. If $A \subseteq B$, there are three possibilities: in both sets, only
+      in $B$, or in neither. So such a pair is a word of length $4$ with three letters, and there are $3^4 = 81$. In each
+      of the other two cases one of the four possibilities is forbidden too, and three are left.'
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/HowManyChoices.lean
+      declaration: Arche.Drills.Items.HowManyChoices.two_subsets
+      scope: For every set with 4 elements there are 81 pairs of each kind, and for every finite set with n elements 3^n.
+        Such pairs are matched with the words in which each element has one of the three possibilities that are left.
+- name: may-one-divide
+  title: What is forgotten?
+  show: 2
+  place: after the guess is shown again
+  note: '*How often is each result reached?* Take one result, and list all the outcomes that lead to it. Then take another
+    result that looks as different as possible.'
+  items:
+  - id: dev.comb.tally.multinomial.how-many-choices/when-to-divide
+    marks: {purpose: when-to-divide, capability: explain, about: [comb.tally.false-divide, tech.count-by-fibres], needs: [],
+      world: several, load: 2, belief: One may always divide by the number of exchanges.}
+    form: choice
+    many: true
+    question: In each case one first counts outcomes that tell more, and then forgets something. In which cases does every
+      result come from the *same* number of outcomes?
+    options:
+    - Eight people sit on eight numbered chairs around a table. One forgets the numbers, so that seatings which differ by
+      a turn count as one.
+    - One throws a red and a blue die. One forgets the colours.
+    - Four beads, each black or white, lie on the numbered places of a ring. One forgets the numbers, so that rings which
+      differ by a turn count as one.
+    - Ten people are divided into a red and a blue team of five. One forgets the colours of the teams.
+    notes:
+    - ''
+    - How often does one get two sixes?
+    - Take four white beads.
+    - ''
+    answer:
+    - 0
+    - 3
+    explanation: Eight different people can be turned into eight different positions, so every round comes from $8$ seatings.
+      The throw "two sixes" comes from one outcome, "a five and a six" from two. The ring with four white beads comes from
+      one colouring, the ring with one black bead from four. Two teams of five come from two outcomes, since the teams are
+      never the same.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/HowManyChoices.lean
+      declaration: Arche.Drills.Items.HowManyChoices.when_to_divide
+      scope: Every result comes from the same number of outcomes in the cases 0 and 3, and not in the cases 1 and 2, for
+        any eight and any ten people. Each round comes from 8 seatings, two sixes from 1 throw, a five and a six from 2,
+        the white ring from 1 colouring, the ring with one black bead from 4, and two teams of five from 2 outcomes.
+  - id: dev.comb.tally.multinomial.how-many-choices/divide-into-teams
+    marks: {purpose: when-to-divide, capability: apply, about: [comb.count.binomial], needs: [], world: teams, load: 2,
+      belief: 'If there are two teams without names, one always divides by two.'}
+    form: numbers
+    question: Ten people are divided into two teams without names. In how many ways can this be done, if the teams have
+    rows:
+    - $4$ and $6$ members?
+    - $5$ members each?
+    answer:
+    - 210
+    - 126
+    explanation: Choose the smaller team in $\binom{10}4 = 210$ ways, and the other one is what is left. Nothing has been
+      counted twice. For two teams of five, choose one of them in $\binom{10}5 = 252$ ways. Now each division has been found
+      twice, once from each of its teams.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/HowManyChoices.lean
+      declaration: Arche.Drills.Items.HowManyChoices.divide_into_teams
+      scope: For every set of ten people there are 210 divisions into teams of 4 and 6, and 126 into two teams of 5, where
+        a division is an unordered pair of sets. Choosing the team of 4 gives every division once; choosing one of the 252
+        teams of 5 gives every division twice.
+- name: letters
+  title: Equal letters
+  show: 1
+  place: after the tower of maps
+  note: '*Which things are different?* Before you calculate, say what the places are and what the letters are. If a condition
+    is added, ask what it leaves you free to choose.'
+  items:
+  - id: dev.comb.tally.multinomial.how-many-choices/coffee
+    marks: {purpose: equal-letters, capability: apply, about: [comb.tally.multinomial], needs: [], world: words, load: 2,
+      belief: Six letters can be arranged in $6!$ ways.}
+    form: numbers
+    question: How many different words can one write with exactly the letters of COFFEE, that is, with C, O, F, F, E, E?
+    rows:
+    - All of them
+    - Those in which the two F are neighbours
+    - Those in which the two F are neighbours and the two E are neighbours
+    answer:
+    - 180
+    - 60
+    - 24
+    explanation: There are $\frac{6!}{2!\,2!} = 180$ words. If the two F stand together, take FF as one letter. Then there
+      are five letters, two of them equal, and $\frac{5!}{2!} = 60$ words. If the two E stand together as well, there are
+      four different letters, and $4! = 24$ words.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/HowManyChoices.lean
+      declaration: Arche.Drills.Items.HowManyChoices.coffee
+      scope: There are 180 words with these letters, 60 with the two F next to each other, and 24 with the two F and the
+        two E next to each other. The first number comes from the formula, the other two from a complete list checked by
+        Lean; that FF may be taken as one letter is not proved as a separate step.
+- name: which-kind
+  title: Which kind is it?
+  show: 3
+  place: after the note on repairing the division
+  note: '*Two questions before every number.* None of these texts uses the words order or repetition. Find out for yourself
+    what is counted as the same.'
+  items:
+  - id: dev.comb.tally.multinomial.how-many-choices/ten-things
+    marks: {purpose: which-way-to-choose, capability: select, about: [comb.tally.words, comb.tally.maps, comb.count.binomial,
+        comb.count.stars-and-bars], needs: [], world: several, load: 2, belief: Choosing three from ten is always the same
+        number.}
+    form: numbers
+    question: How many possibilities are there in each case?
+    rows:
+    - A lock has a code of three digits, each from $0$ to $9$.
+    - Ten people run a race, and the first three get gold, silver and bronze.
+    - Ten people run a race, and the first three may start in the final.
+    - A shop has ten kinds of roses, many of each. Somebody buys a bunch of three.
+    answer:
+    - 1000
+    - 720
+    - 120
+    - 220
+    explanation: 'The code is a word: $10^3$. The medals are an arrangement: $10 \cdot 9 \cdot 8$. The runners who go on
+      are a selection: $\binom{10}3 = \frac{720}6$. The bunch is a selection with repetition. It is a row of three stars
+      and nine bars, so there are $\binom{12}3 = 220$.'
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/HowManyChoices.lean
+      declaration: Arche.Drills.Items.HowManyChoices.ten_things
+      scope: For every set of ten things there are 1000 words of length three, 720 arrangements, 120 subsets with three
+        elements and 220 selections with repetition, and 220 rows of three stars and nine bars. That the four texts describe
+        these four kinds of choice is left to judgement.
+  - id: dev.comb.tally.multinomial.how-many-choices/coins-for-children
+    marks: {purpose: stars-and-bars, capability: apply, about: [comb.count.stars-and-bars], needs: [], world: coins, load: 2,
+      belief: 'Each of five coins goes to one of three children, so there are $3^5$ ways.'}
+    form: numbers
+    question: Five equal coins are shared out among three children. In how many ways can this be done?
+    rows:
+    - If a child may go away with nothing
+    - If every child gets at least one coin
+    answer:
+    - 21
+    - 6
+    explanation: One only asks how many coins each child gets. In the first case this is a row of five stars and two bars,
+      and there are $\binom72 = 21$. In the second case give each child a coin at once. Then two coins are left to be shared
+      out freely, and there are $\binom42 = 6$ ways.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/HowManyChoices.lean
+      declaration: Arche.Drills.Items.HowManyChoices.coins_for_children
+      scope: The number of coins of each child is a list of three whole numbers with sum 5. There are 21 such lists, and
+        6 with every number at least 1, as many as lists with sum 2. There are 21 rows of five stars and two bars.
+  - id: dev.comb.tally.multinomial.how-many-choices/power-of-a-sum
+    marks: {purpose: power-of-a-sum, capability: apply, about: [comb.tally.multinomial-theorem, comb.count.stars-and-bars],
+      needs: [], world: polynomials, load: 2, belief: The number of terms after collecting is the number of words.}
+    form: numbers
+    question: Let $x, y, z$ be unknown numbers. Multiply out $(x + y + z)^4$, and collect equal products.
+    rows:
+    - What is the coefficient of $x^2yz$?
+    - What is the sum of all coefficients?
+    - How many different products $x^iy^jz^k$ occur?
+    answer:
+    - 12
+    - 81
+    - 15
+    explanation: 'The coefficient of $x^2yz$ is the number of words with the letters $x, x, y, z$, which is $\frac{4!}{2!}
+      = 12$. All coefficients together count all words of length $4$ with three letters: $3^4 = 81$. A product $x^iy^jz^k$
+      with $i + j + k = 4$ is a selection with repetition of four from three, and there are $\binom62 = 15$.'
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/HowManyChoices.lean
+      declaration: Arche.Drills.Items.HowManyChoices.power_of_a_sum
+      scope: For unknowns x, y, z over the integers, the coefficient of x^2yz in (x + y + z)^4 is 12, the number of words
+        with the letters x, x, y, z; the sum of all coefficients is 81; and exactly the 15 products with exponents of sum
+        4 occur.

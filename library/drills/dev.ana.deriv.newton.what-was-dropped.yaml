@@ -1,0 +1,296 @@
+owner: dev.ana.deriv.newton.what-was-dropped
+piles:
+- name: corner
+  title: Strips and corners
+  show: 3
+  place: after "each step about doubles the number of places that are right"
+  note: '*By hand first.* Draw the square, the strips and the corner. You need the formula only when the drawing has become
+    too small.'
+  items:
+  - id: dev.ana.deriv.newton.what-was-dropped/area-ten
+    marks: {purpose: drop-and-solve, capability: apply, about: [ana.deriv.newton], needs: [], world: square roots, load: 1,
+      belief: The error left by a step is half of the correction.}
+    form: numbers
+    question: Look for the side of a square of area $10$, and begin with $x = 3$. Cut the missing area into two strips of
+      length $3$, lay them along two sides, and fill the corner. How wide are the strips, and by how much is the area then
+      too large? Write each number as $\tfrac1\square$, and give what stands in the box.
+    rows:
+    - 'width of a strip: $1$ over'
+    - 'area too large by: $1$ over'
+    answer:
+    - 6
+    - 36
+    explanation: The missing area is $1$, and it is cut into two strips of length $3$. So $6h = 1$ and $h = \tfrac16$. The
+      corner has the area $h^2 = \tfrac1{36}$, and the new side is $\tfrac{19}6$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/WhatWasDropped.lean
+      declaration: Arche.Drills.Items.WhatWasDropped.area_ten
+      scope: From the side 3 the missing area is 1, strips that hold it have the width 1/6, the new side is 19/6, and its
+        area is too large by the corner, 1/36. No other real numbers than 6 and 36 can stand in the boxes. That a step means
+        two strips of equal width along two sides is left to the words.
+  - id: dev.ana.deriv.newton.what-was-dropped/never-too-small
+    marks: {purpose: the-dropped-term-remains, capability: explain, about: [ana.deriv.newton], needs: [], world: square
+        roots, load: 2, belief: The walk comes to the root from both sides in turn.}
+    form: yesno
+    question: A step takes the side $x > 0$ of a square to $\tfrac12\left(x + \tfrac2x\right)$. Can the area of the new
+      square be less than $2$?
+    answer: false
+    explanation: The step adds $h = \frac{2 - x^2}{2x}$ to the side. After it the area is $2 + h^2$, and a square is never
+      negative. So from the first step on, the area is never too small. It is exactly $2$ only if $h = 0$, and then $x$
+      was right already.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/WhatWasDropped.lean
+      declaration: Arche.Drills.Items.WhatWasDropped.never_too_small
+      scope: For every positive real number x the area after one step is 2 + h², so it is never less than 2, and it is 2
+        only if h = 0, that is, if x² = 2 already. The same holds after every later step.
+  - id: dev.ana.deriv.newton.what-was-dropped/halving-or-squaring
+    marks: {purpose: halved-or-squared, capability: apply, about: [ana.deriv.newton], needs: [], world: errors, load: 2,
+      belief: Squaring an error is only a little better than halving it.}
+    form: numbers
+    question: An error is at most $\tfrac1{1000}$. After how many steps can you be sure that it is less than $\tfrac1{10^{20}}$,
+      if you know only the following? (Use that $2^{56} < 10^{17} < 2^{57}$.)
+    rows:
+    - each error is at most half of the one before
+    - each error is at most the square of the one before
+    answer:
+    - 57
+    - 3
+    explanation: 'Halving: $\tfrac1{1000} \cdot \tfrac1{2^k} < \tfrac1{10^{20}}$ means $2^k > 10^{17}$, so $k = 57$. Squaring:
+      the bounds are $\tfrac1{10^3}, \tfrac1{10^6}, \tfrac1{10^{12}}, \tfrac1{10^{24}}$, so three steps.'
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/WhatWasDropped.lean
+      declaration: Arche.Drills.Items.WhatWasDropped.halving_or_squaring
+      scope: 'For all sequences of errors that begin with at most 1/1000: if each error is at most half of the one before,
+        one can be sure after k steps exactly if k ≥ 57, and if it is at most the square of the one before, exactly if k
+        ≥ 3. The hint and the bounds of the explanation are proved too.'
+- name: seven
+  title: Near in another sense
+  show: 2
+  place: after "among the real numbers and modulo powers of $7$"
+  note: '*Watch one number.* For the side $\frac ab$ look only at $a^2 - 2b^2$. A step squares it, if nothing is cancelled.'
+  items:
+  - id: dev.ana.deriv.newton.what-was-dropped/from-five
+    marks: {purpose: one-walk-two-senses, capability: apply, about: [ana.deriv.newton, nt.padic.simple-root], needs: [],
+      world: square roots, load: 2, belief: The prime is the number at which the walk starts.}
+    form: choice
+    question: Begin with $x = 5$, and repeat the step $x \mapsto \tfrac12\left(x + \tfrac2x\right)$. For which prime $p$
+      do the numerators of $x^2 - 2$ become divisible by higher and higher powers of $p$?
+    options:
+    - $2$
+    - $5$
+    - $7$
+    - $23$
+    notes:
+    - Which primes divide $5^2 - 2$?
+    - Which primes divide $5^2 - 2$?
+    - Which primes divide $5^2 - 2$?
+    - ''
+    answer: 3
+    explanation: $5^2 - 2 = 23$. For $x = \frac ab$ the numerator of $x^2 - 2$ is $a^2 - 2b^2$. A step squares it, so it
+      becomes $23, 23^2, 23^4, \dots$ No other prime divides these numbers.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/WhatWasDropped.lean
+      declaration: Arche.Drills.Items.WhatWasDropped.from_five
+      scope: From 5 the numerator, in lowest terms, of the area minus 2 after n steps is 23^(2^n). So among all primes 23
+        is the only one of which every power divides the numerators from some step on, and no other prime divides any of
+        them, in particular not 2, 5 or 7.
+  - id: dev.ana.deriv.newton.what-was-dropped/third-digit
+    marks: {purpose: solve-for-the-next-digit, capability: apply, about: [nt.padic.simple-root], needs: [], world: modulo
+        powers of 7, load: 2, belief: The next digit needs a quadratic equation.}
+    form: numbers
+    question: $10^2 = 100$ leaves the remainder $2$ modulo $49$. Which $t$ from $0$ to $6$ makes $(10 + 49t)^2 - 2$ divisible
+      by $7^3 = 343$?
+    rows:
+    - $t =$
+    answer:
+    - 2
+    explanation: '$(10 + 49t)^2 - 2 = 98 + 980t + 49^2t^2$, and $49^2$ is divisible by $343$. Divide the rest by $49$: $2
+      + 20t$ must be divisible by $7$. Since $20$ leaves the remainder $6$, this means $2 - t \equiv 0$, so $t = 2$. Indeed
+      $108^2 - 2 = 11662 = 34 \cdot 343$.'
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/WhatWasDropped.lean
+      declaration: Arche.Drills.Items.WhatWasDropped.third_digit
+      scope: Among 0, …, 6 only t = 2 makes (10 + 49t)² - 2 divisible by 343. The expansion, the condition that 7 divides
+        2 + 20t, which is the same as 7 dividing 2 - t, and 108² - 2 = 34 · 343 are proved for the explanation.
+- name: tangent
+  title: Good and bad starts
+  show: 3
+  place: after "at some point between"
+  note: '*Ask for the factor.* What multiplies the square of the distance? If you know it, you know how near is near enough.'
+  items:
+  - id: dev.ana.deriv.newton.what-was-dropped/a-cubic
+    marks: {purpose: drop-and-solve, capability: apply, about: [ana.deriv.newton], needs: [], world: polynomials, load: 2,
+      belief: 'After the step the value is exactly the square of the correction, for every polynomial.'}
+    form: numbers
+    question: Let $f(x) = x^3 + x - 3$. One step of Newton's method leads from $x = 1$ to $x + h$. Here $h = \tfrac1\square$,
+      and then $f(x + h) = \tfrac\square{64}$. What stands in the boxes?
+    rows:
+    - $h$ is $1$ over
+    - the value is, over $64$,
+    answer:
+    - 4
+    - 13
+    explanation: '$f(1) = -1$ and $f''(1) = 3 + 1 = 4$, so $h = \tfrac14$. Here $f(1 + h) = -1 + 4h + 3h^2 + h^3$, and the
+      first two terms cancel. What was dropped remains: $\tfrac3{16} + \tfrac1{64} = \tfrac{13}{64}$.'
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/WhatWasDropped.lean
+      declaration: Arche.Drills.Items.WhatWasDropped.a_cubic
+      scope: f(1) = -1, f'(1) = 4, the correction is 1/4, and the value after the step is 13/64, which is 3h² + h³. No other
+        real numbers than 4 and 13 can stand in the boxes.
+  - id: dev.ana.deriv.newton.what-was-dropped/double-zero
+    marks: {purpose: why-a-simple-zero, capability: apply, about: [ana.deriv.newton], needs: [], world: polynomials, load: 2,
+      belief: Newton's method always squares the distance.}
+    form: choice
+    question: Let $f(x) = (x - 1)^2$. What does a step of Newton's method from $x \ne 1$ do to the distance from $1$?
+    options:
+    - It is squared.
+    - It is halved.
+    - It does not change.
+    notes:
+    - Is $f'$ different from $0$ at the zero?
+    - ''
+    - Calculate one step from $x = 2$.
+    answer: 1
+    explanation: $x - \frac{(x - 1)^2}{2(x - 1)} = x - \tfrac12(x - 1)$, so the distance is halved. Near a zero where the
+      slope is not $0$ the new distance is at most a constant times the square of the old one. But here $f'(1) = 0$. In
+      $f(x + h) = f(x) + f'(x)h + r\,h^2$ we have $r = 1$, and $\frac r{f'(x)} = \frac1{2(x - 1)}$ is not bounded near $1$.
+      So one power of the distance is lost.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/WhatWasDropped.lean
+      declaration: Arche.Drills.Items.WhatWasDropped.double_zero
+      scope: From every real x ≠ 1 a step halves the distance from 1. It never leaves it unchanged, it squares it only if
+        it is 1/2, and near 1 there is no bound by a constant times the square. f'(1) = 0, r = 1, and r/f'(x) is not bounded
+        near 1.
+  - id: dev.ana.deriv.newton.what-was-dropped/squares-are-smaller
+    marks: {purpose: near-enough, capability: explain, about: [ana.deriv.newton], needs: [], world: errors, load: 2, belief: An
+        error that is less than one always shrinks if its square appears in the bound.}
+    form: fault
+    question: A rule sends each number $x$ to a number $x'$, and a walk repeats it. Suppose that $|x' - z| \le K\,|x - z|^2$
+      for every $x$ with $|x - z| \le \tfrac12$, with one number $K$. Someone "proves" that every walk that begins at a
+      distance of at most $\tfrac12$ goes on for ever inside this interval. Which is the first line that does not follow?
+    lines:
+    - Let $0 < |x - z| \le \tfrac12$. Then $|x - z|^2 \le \tfrac12\,|x - z|$.
+    - So $|x' - z| \le \tfrac12K\,|x - z|$.
+    - So $|x' - z| < |x - z|$.
+    - So $x'$ is again at a distance of at most $\tfrac12$ from $z$.
+    answer: 2
+    explanation: 'The square of the distance is smaller than the distance, but it is multiplied by $K$, which may be large.
+      You can be sure that the new distance is smaller only if $K\,|x - z| < 1$. So begin closer than $\tfrac1K$ (and at
+      most $\tfrac12$ away): then the walk stays inside. From the third line the fourth would follow.'
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/WhatWasDropped.lean
+      declaration: Arche.Drills.Items.WhatWasDropped.squares_are_smaller
+      scope: 'The first two lines follow from the assumption, and the fourth would follow from the third. The third does
+        not: x'' = 4x² with z = 0 and K = 4 fulfils the assumption, but takes 1/2 to 1. The assumption makes sure that the
+        new distance is smaller exactly if K|x - z| < 1, and then the walk stays inside; a single walk may stay inside without
+        this condition.'
+- name: lift
+  title: One test
+  show: 2
+  place: after "the test does not decide"
+  note: '*Two things to check.* A root modulo $p$, and the slope at this root modulo $p$. If the slope is not $0$, this
+    root continues in exactly one way modulo every power.'
+  items:
+  - id: dev.ana.deriv.newton.what-was-dropped/how-many-roots
+    marks: {purpose: one-test-for-all-powers, capability: apply, about: [nt.padic.simple-root], needs: [], world: modulo
+        powers of a prime, load: 2, belief: The number of roots grows with the power of the prime.}
+    form: numbers
+    question: How many solutions are there, modulo the given number?
+    rows:
+    - $x^2 \equiv 2$ modulo $7^3$
+    - $x^2 \equiv 2$ modulo $5^3$
+    - $x^3 \equiv x$ modulo $5^3$
+    answer:
+    - 2
+    - 0
+    - 3
+    explanation: Modulo $7$ the squares are $0, 1, 2, 4$, and $3$ and $4$ have the square $2$. The slopes $2x$ there are
+      $6$ and $1$, so each continues in exactly one way. Modulo $5$ the squares are $0, 1, 4$, so there is nothing to continue.
+      $x^3 - x$ has the roots $0$, $1$ and $4$ modulo $5$, with the slopes $3x^2 - 1$, which are $4$, $2$ and $2$ modulo
+      $5$. None of the slopes is $0$, so each of these roots continues in exactly one way.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/WhatWasDropped.lean
+      declaration: Arche.Drills.Items.WhatWasDropped.how_many_roots
+      scope: The numbers of solutions modulo 7³, 5³ and 5³ are 2, 0 and 3, counted among all remainders. The squares, roots
+        and slopes modulo 7 and 5 of the explanation are proved too, and that each root continues in exactly one way modulo
+        the third power.
+  - id: dev.ana.deriv.newton.what-was-dropped/two-is-different
+    marks: {purpose: why-a-simple-zero, capability: apply, about: [nt.padic.simple-root], needs: [], world: modulo powers
+        of 2, load: 1, belief: A root modulo a prime always continues modulo its powers.}
+    form: yesno
+    question: $x^2 - 2$ has the root $0$ modulo $2$. Does it have a root modulo $4$?
+    answer: false
+    explanation: The squares leave the remainders $0$ and $1$ modulo $4$, and never $2$. A root modulo $p$ is sure to continue
+      if $p$ does not divide the slope there. Here the slope $2x$ is divisible by $2$ for every $x$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/WhatWasDropped.lean
+      declaration: Arche.Drills.Items.WhatWasDropped.two_is_different
+      scope: 0 is a root of x² - 2 modulo 2, and no integer is a root modulo 4, because squares leave the remainders 0 and
+        1 only. The slope is 2x and divisible by 2 for every integer x.
+- name: which
+  title: Follow the coordinate
+  show: 2
+  place: after "the walk goes to $1$"
+  note: '*Do not make the steps.* Find $w$, or only its size, and square it. The walk itself is much harder to follow.'
+  items:
+  - id: dev.ana.deriv.newton.what-was-dropped/goes-to-one
+    marks: {purpose: the-nearer-zero-wins, capability: apply, about: [ana.complex-dynamics.newton], needs: [], world: complex
+        plane, load: 2, belief: A start that is far from both zeros does not arrive.}
+    form: choice
+    many: true
+    question: Newton's method for $(z - 1)(z - 5)$, with complex starts. From which of them does the walk go to $1$?
+    options:
+    - $2$
+    - $4$
+    - $2 + 100i$
+    - $3 - i$
+    notes:
+    - ''
+    - Which zero is nearer?
+    - ''
+    - Is one of the zeros nearer?
+    answer:
+    - 0
+    - 2
+    explanation: The nearer zero wins, and the points with real part $3$ are equally far from both. $2$ and $2 + 100i$ are
+      nearer to $1$, and $4$ is nearer to $5$. From $3 - i$ the walk stays on the line of these points and has no limit.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/WhatWasDropped.lean
+      declaration: Arche.Drills.Items.WhatWasDropped.goes_to_one
+      scope: For every complex start the walk goes to 1 exactly if the start is nearer to 1 than to 5. So 2 and 2 + 100i
+        go to 1, and 4 goes to 5. From 3 - i, which is equally far from both, the walk never breaks off and has no limit;
+        from any start with real part 3 it has no limit or breaks off.
+  - id: dev.ana.deriv.newton.what-was-dropped/double-the-angle
+    marks: {purpose: a-step-is-squaring, capability: apply, about: [ana.complex-dynamics.newton], needs: [], world: complex
+        plane, load: 1, belief: On the line in the middle the walk stands still.}
+    form: numbers
+    question: Let $a \ne b$. Each step of Newton's method for $(z - a)(z - b)$ squares $w = \frac{z - a}{z - b}$. A walk
+      begins equally far from $a$ and $b$, so $|w| = 1$, and $w$ has the angle $40°$. What is the angle of $w$ after $1$,
+      $3$ and $4$ steps? Give numbers from $0$ to $359$.
+    rows:
+    - after $1$ step
+    - after $3$ steps
+    - after $4$ steps
+    answer:
+    - 80
+    - 320
+    - 280
+    explanation: 'Squaring doubles the angle: $40, 80, 160, 320, 640$. And $640° = 360° + 280°$.'
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/WhatWasDropped.lean
+      declaration: Arche.Drills.Items.WhatWasDropped.double_the_angle
+      scope: For any two different zeros a and b and every start where w = (z - a)/(z - b) has the absolute value 1 and
+        the angle 40°, the walk never breaks off and w has the angle 40 · 2^n degrees after n steps. From 0 to 359 only
+        80, 320 and 280 are the angles after 1, 3 and 4 steps. Such a start exists.

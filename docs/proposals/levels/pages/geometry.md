@@ -28,19 +28,21 @@ The study of what everybody finds, wherever they put zero. Differences of points
    - *Leads to* [How much of a map must one know to know all of it?](#affine): Averages as names of points, and a map known from three images.
    - *Leads to* [Where do the numbers of a plane come from?](#affine): One begins with points and lines and asks where the numbers come from.
    - *Leads to* [When does repeating a step lead to a solution?](analysis.md#contraction): Halving the distance to a point is an average with that point.
-2. **When do two flat pieces of a space meet?** 3 atoms.
+2. **When do two flat pieces of a space meet?** **Exists:** `dev.geo.affine.meet.when-flats-meet`. 3 atoms.
    - *Answer:* A flat is one point moved along a subspace. Two flats meet when the shift from a point of the first to a point of the second, whichever points one takes, can be made of a shift inside the first and a shift inside the second. If the two directions together fill the space, this is always so. If not, the flats may miss each other without being parallel. And every flat of $K^n$ is the set of solutions of linear equations, one for each dimension that is lost.
-   - *Opening:* Two different planes in space that have one point in common have a whole line in common. Can two planes ever have exactly one common point? In space they cannot. In four dimensions they can.
+   - *Opening:* Two different planes in space that have one point in common have a whole line in common. The places of two ships on the sea are four numbers. The states in which the first is in the harbour form a plane, and so do those in which the second is at the lighthouse. These planes have exactly one common point.
    - *Afterwards the reader can* find the direction of a flat, and see whether two flats meet and in what
    - *Afterwards the reader can* compute the dimension of the smallest flat around two others, whether they meet or not
    - *Afterwards the reader can* write a flat with equations, and count how many are needed
    - *Afterwards the reader can* decide whether a set of points is a flat by looking at averages
    - *Needs* [What can one do with points when none of them is zero?](#affine): Points, shifts and averages.
    - *Helped by* [How many solutions does a system of linear equations have?](linear.md#elimination): Systems of linear equations are where most flats are met.
+   - *Helped by* [Why do all the cosets of a subgroup have the same size?](groups.md#fibres): A flat can be named by any of its points, and for the same reason a coset by any of its elements.
+   - *Leads to* [Which pairs of remainders occur?](rings.md#split-ring): The same test, with multiples of numbers in place of subspaces, tells which remainders occur together.
    - *Leads to* [What is a point at infinity?](#projective): The formula for the dimension has two cases. When points at infinity are added, one is left.
    - *Leads to* [What lies between two points, and between many?](#positive-weights): Only the averages with weights from 0 to 1 are kept, and the sets become much richer.
    - *For the writer:* Picture: a line and a plane in space, and two skew lines drawn at two heights. For the argument that is refuted: in the plane "no common point" gives "parallel" because the two directions would fill the plane; the witness shows the place where this fails. Tools from elsewhere: subspaces, their sum, dimension, rank and nullity. Say that the field with two elements needs averages of three points, and do not dwell on it. The first part of geo.affine.flat-averages is a solved problem of the first reading: recall it, and spend the time on the test by lines. Problem: x.geo.affine.planes-in-four.
-3. **How much of a map must one know to know all of it?** 4 atoms.
+3. **How much of a map must one know to know all of it?** **Exists:** `dev.geo.affine.determined.three-points`. 4 atoms.
    - *Answer:* In the plane, the images of three points that are not on one line. They may be chosen freely, because every point has exactly one name made of three weights, and the map must send it to the point with the same name. So exactly one invertible affine map sends the corners of one triangle, in a given order, to those of another: the triangles with ordered corners are a torsor under the affine group. After a point has been chosen, but not before, such a map splits into a linear map and a shift.
    - *Opening:* A photograph of a flat floor, taken from far above and at an angle, shows three corners of a room and a coin that lies on the floor. On the plan the three corners are marked, and the coin is not. Can you mark it?
    - *Afterwards the reader can* find the barycentric coordinates of a point, and the image of a point from them
@@ -53,7 +55,7 @@ The study of what everybody finds, wherever they put zero. Differences of points
    - *Leads to* [What does the twist of a semidirect product do?](groups.md#complements): The affine group is the first group that is put together from two others with a twist.
    - *Leads to* [When does repeating a step lead to a solution?](analysis.md#contraction): A fixed point found by repetition instead of by an equation.
    - *For the writer:* Picture: two triangles with the same net of parallels drawn into them, and one point marked in both. The torsor is met here for the second time in this inquiry: first the points under the shifts, now the frames under the affine group. Tools from elsewhere: bases, and a linear map given on a basis. The opening needs a sentence on why the photograph respects averages: from far away the rays are nearly parallel, and a projection along parallels is an affine map; from near by the map is projective, and that is the subject of `projective`. Problem: x.geo.affine.midpoints.
-4. **What can be measured without a ruler?** 1 atoms.
+4. **What can be measured without a ruler?** **Exists:** `dev.geo.affine.thales.without-a-ruler`. 1 atoms.
    - *Answer:* Shifts in one direction can be compared, and shifts in different directions cannot. Parallel lines carry such a comparison from one line to another. This is the theorem of Thales, and its proof forgets everything that happens along the parallels.
    - *Opening:* Is this street longer than that tower is high? Without a ruler, and without turning anything, the question has no answer. Is the tree five times as high as the stick? That question has one, and the two shadows on the ground tell it.
    - *Afterwards the reader can* say which ratios have a meaning in an affine space
@@ -67,7 +69,7 @@ The study of what everybody finds, wherever they put zero. Differences of points
    - *Leads to* [Where do the numbers of a plane come from?](#affine): Read backwards, the theorem of Thales defines the multiplication of numbers.
    - *Leads to* [What does a photograph of a plane keep?](#projective): If the lines of light come from a lamp, ratios change, and a ratio of ratios is kept.
    - *For the writer:* Picture: three parallels across two lines, and beside it what is left when the direction of the parallels is forgotten, a single line with three points. "To disregard a direction" is a quotient, met here in its simplest case; name it. The tempting converse breaks where one passes from "the same ratio" to "the same unit": equal ratios on two lines do not say that parallels carry the unit of one line to the unit of the other. Define a homothety here. For the opening, move the stick until the tips of the two shadows are one point. Problem: x.geo.affine.trapezium.
-5. **When do three lines meet, and what if they are parallel?** 4 atoms.
+5. **When do three lines meet, and what if they are parallel?** **Exists:** `dev.geo.affine.ceva.masses-and-water`. 4 atoms.
    - *Answer:* Put masses in the corners of a triangle. Two of them balance on a side, and the whole balances on the line from there to the third corner. So three lines from the corners meet exactly when the ratios on the three sides come from one choice of masses, and then the product of the ratios is 1. If the masses add up to 0, there is no balance point, and the lines are parallel.
    - *Opening:* Divide each side of a triangle in the ratio 1 to 2, going round, and join the corners to these points. The three lines do not meet. How large is the triangle between them?
    - *Afterwards the reader can* find masses for given ratios, or show that there are none
@@ -75,14 +77,14 @@ The study of what everybody finds, wherever they put zero. Differences of points
    - *Afterwards the reader can* say what happens when a sum of masses is 0
    - *Needs* [What can one do with points when none of them is zero?](#affine): Averages step by step.
    - *Helped by* [What can be measured without a ruler?](#affine): What the ratios on the sides mean.
-6. **Where do the numbers of a plane come from?** 5 atoms.
+6. **Where do the numbers of a plane come from?** **Exists:** `dev.geo.affine.coordinates.nine-players`. 5 atoms.
    - *Answer:* From its shifts. Suppose only that two points lie on one line, that there is one parallel through each point, and that Desargues's theorem holds. Then the shifts form a commutative group that carries any point to any other in one way, and the maps of this group that keep every direction form a division ring. With it the plane has coordinates. The numbers commute exactly when Pappus's theorem holds.
    - *Opening:* Four points, and all six pairs of them as lines. Each line has exactly one parallel through each point outside it. Which numbers does this plane have?
    - *Afterwards the reader can* construct shifts by parallelograms
    - *Afterwards the reader can* find the numbers of a small plane
    - *Afterwards the reader can* say what the theorems of Desargues and Pappus mean for calculation
    - *Needs* [What can one do with points when none of them is zero?](#affine): Shifts, and a space on which they act without a preferred point.
-7. **Must a map that keeps straight lines be linear?** 1 atoms.
+7. **Must a map that keeps straight lines be linear?** **Exists:** `dev.geo.affine.lines.where-did-it-go`. 1 atoms.
    - *Answer:* For a bijection in dimension at least 2 over a field with more than two elements: up to a shift and an automorphism of the numbers, yes. A bijection that sends lines to lines keeps parallels, so it keeps parallelograms, so it keeps sums. Then it treats the multiples of every vector by one and the same rule, and this rule is an automorphism of the field. The real numbers have no automorphism except the identity. The complex numbers have others, and conjugation keeps all complex lines.
    - *Opening:* Someone rearranges the points of the plane. No point is lost or used twice, and the points of every straight line form a straight line again. Nothing is said about distances, and not even that neighbouring points stay near each other. Yet the new places are given by two formulas of the first degree. Why?
    - *Afterwards the reader can* prove that parallels go to parallels, and find where a third number is needed
@@ -192,7 +194,7 @@ Neither lengths nor midpoints nor parallels. Under projective maps the cross rat
 
 *What belongs here.* A reading belongs if its statements are about points, lines and flats and stay true under every projective map. Curves of degree two have an inquiry of their own.
 
-1. **What is a point at infinity?** 4 atoms.
+1. **What is a point at infinity?** **Exists:** `dev.geo.infinity.height.two-rails`. 4 atoms.
    - *Answer:* A direction. Put a plane at the height 1 above the zero of a space. Every point of the plane is a line through zero, and the lines through zero that never reach the plane are its directions. So all lines through zero together are the plane with its points at infinity, one for each class of parallel lines. With them the formula for the dimension of an intersection has no exceptions.
    - *Opening:* Two parallel rails run straight towards the horizon. On a drawing they meet there. On the ground they never do. So of what is that point the picture?
    - *Afterwards the reader can* find the points at infinity of a flat
@@ -205,7 +207,7 @@ Neither lengths nor midpoints nor parallels. Under projective maps the cross rat
    - *Leads to* [Why do distances, cones and equations give the same curves?](#conics): Circle, parabola and hyperbola differ only in their points at infinity.
    - *Leads to* [How does one count a meeting point?](#bezout): With points at infinity the number of common points of curves can be counted.
    - *For the writer:* Picture: a plane at the height 1 over a point, with one line through the point that meets the plane and one that does not; beside it two parallel lines of the plane and the two planes through the point that contain them, which meet in a line of height 0. The height is the sum of the weights from the reading on averages: height 1 is a point, height 0 a shift. This is the place to see why. A projective space is a quotient, namely of the vectors different from 0 by the factors; name it. The axioms of a projective plane come second here, as what remains true if one forgets the numbers. Tools from elsewhere: the dimension formula for subspaces. The height is written first in the new atoms and last in geo.projective.plane. Choose one order for the reading and say so.
-2. **What does a photograph of a plane keep?** 4 atoms.
+2. **What does a photograph of a plane keep?** **Exists:** `dev.geo.infinity.cross-ratio.the-car`. 4 atoms.
    - *Answer:* Straight lines, and on each line the cross ratio of four points. Taking a picture is a linear map between spaces of three dimensions, seen on the lines through zero. If it sends infinity to infinity, it is an affine map, and then it also keeps ratios. The ratio of an affine line is itself a cross ratio, with the point at infinity as one of the four points.
    - *Opening:* On a photograph of a straight railway line the first three sleepers are at 0, 10 and 15 millimetres. Where is the fourth? And where does the line end?
    - *Afterwards the reader can* compute the picture of a point under a central projection
@@ -219,7 +221,7 @@ Neither lengths nor midpoints nor parallels. Under projective maps the cross rat
    - *Leads to* [Which maps of the sphere are these?](#circles): On the line of complex numbers these maps send circles to circles.
    - *Leads to* [What lies between two points, and between many?](#positive-weights): What a photograph does to the points between two others.
    - *For the writer:* Picture: an eye, two planes and the ray through both; and a quadrilateral with its two diagonal points and the four harmonic points on the line through them. Say why the ratio is not kept: the point at infinity moves, and it is one of the four points of the cross ratio. The refuted claim breaks at exactly this step. The quadrilateral also constructs midpoints with a ruler if a parallel to the segment is given; the remark after the proof says how, and the reader should do it. In the cross ratio the letters A to D are points of one line, in the quadrilateral they are its corners: use other letters in one of the two. Problems: x.geo.infinity.sleepers, x.geo.infinity.conics, and for readers of `positive-weights` x.geo.infinity.convex.
-3. **How much of a projective map must one know to know all of it?** 2 atoms.
+3. **How much of a projective map must one know to know all of it?** **Exists:** `dev.geo.infinity.frames.boat-in-the-painting`. 2 atoms.
    - *Answer:* In a plane, the images of four points of which no three lie on one line, and they may be chosen freely. So the lists of such points are a torsor under the group of projective maps. And from dimension 2 on one need not even know that the map is projective: over the real numbers every bijection that sends lines to lines is.
    - *Opening:* A painting hangs in a hall, and a photograph shows it from the side. One wants to compute how it looks from the front, and nobody knows where the camera stood. Is it enough to know the width of the frame? Is the height needed, too?
    - *Afterwards the reader can* find the projective map with given images of four points
@@ -339,7 +341,7 @@ Lines shrink to segments, and flats become convex sets, of which there are very 
 
 *What belongs here.* A reading belongs if its statements use the order of the numbers and averages, and need neither the theorem of Helly nor extreme points. These have an inquiry of their own, for which this one is the preparation.
 
-1. **What lies between two points, and between many?** 5 atoms.
+1. **What lies between two points, and between many?** **Exists:** `dev.geo.between.hull.the-dog-is-home`. 5 atoms.
    - *Answer:* The averages with weights that are not negative. Together they form the smallest convex set around the given points, the hull. Shadows of hulls are hulls of shadows. A hyperplane cuts the space into two convex sides, and a closed path with no corner on it crosses it an even number of times. The three lines through the sides of a triangle cut the plane into seven parts and not into eight, because three negative numbers cannot have the sum 1, and all other patterns of signs occur.
    - *Opening:* Draw a closed path with twenty corners, as tangled as you like, and a straight line that avoids the corners. Count how often the path crosses the line. The number is even. Why?
    - *Afterwards the reader can* find the convex hull of a few points, and write each of its points as an average

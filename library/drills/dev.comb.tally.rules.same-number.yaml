@@ -1,0 +1,266 @@
+owner: dev.comb.tally.rules.same-number
+piles:
+- name: other-things
+  title: Count something else
+  show: 1
+  place: after "every such tournament has $999$ games"
+  note: '*Do not count what you are asked for.* Look for something that each step changes in the same way, whatever the
+    step is. It may be easier to count.'
+  items:
+  - id: dev.comb.tally.rules.same-number/break-the-bar
+    marks: {purpose: replace-a-count-by-a-matching, capability: apply, about: [comb.tally.number], needs: [], world: puzzle,
+      load: 2, belief: The number of breaks depends on how clever one is.}
+    form: numbers
+    question: A bar of chocolate has $4$ rows of $6$ squares. A *break* takes one piece and divides it into two along a
+      line between squares. How many breaks are needed until all squares are apart?
+    rows:
+    - Beginning with one bar
+    - Beginning with three such bars, when only one piece is broken at a time
+    answer:
+    - 23
+    - 69
+    explanation: Every break takes one piece away and gives back two, so afterwards there is one piece more. With one bar
+      we go from $1$ piece to $24$, and with three bars from $3$ pieces to $72$. The order of the breaks makes no difference.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/SameNumber.lean
+      declaration: Arche.Drills.Items.SameNumber.break_the_bar
+      scope: Every sequence of breaks from one bar of 4 rows of 6 squares to all squares apart has 23 breaks, from three
+        such bars 69, and such sequences exist. A break divides a piece along a full line between two rows or two columns.
+        Every break makes one piece more, and at the end there are 24 or 72 pieces.
+- name: which-match
+  title: Twice or never?
+  show: 1
+  place: after the definition of a count
+  note: '*Try to spoil it.* For each rule look for two elements that go to the same place, and for a place where nothing
+    arrives. If you find neither, look for the way back.'
+  items:
+  - id: dev.comb.tally.rules.same-number/is-it-a-matching
+    marks: {purpose: is-it-a-matching, capability: recognise, about: [comb.tally.number], needs: [], world: subsets, load: 2,
+      belief: A rule that gives every element of the second set is a matching.}
+    form: choice
+    many: true
+    question: Let $S = \lbrace 1, 2, 3, 4, 5 \rbrace$. Which rules give a bijective map from the first set to the second?
+    options:
+    - 'From the subsets of $S$ with $2$ elements to those with $3$: send $A$ to the set of all elements of $S$ that are
+      not in $A$'
+    - 'From the subsets of $S$ that do not contain $5$ to those that contain $5$: put $5$ into $A$'
+    - 'From the subsets of $S$ with $2$ elements to $\lbrace 2, 3, 4, 5 \rbrace$: send $A$ to its largest element'
+    - 'From all subsets of $S$ to those that contain $5$: put $5$ into $A$, if it is not there'
+    notes:
+    - ''
+    - ''
+    - Which sets go to $3$?
+    - Where does a set go that has $5$ already?
+    answer:
+    - 0
+    - 1
+    explanation: 'The first rule is undone by the same rule: take again what is left. The second is undone by taking $5$
+      away. The third sends $\lbrace 1, 3 \rbrace$ and $\lbrace 2, 3 \rbrace$ to $3$. The fourth sends $\lbrace 1 \rbrace$
+      and $\lbrace 1, 5 \rbrace$ to $\lbrace 1, 5 \rbrace$.'
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/SameNumber.lean
+      declaration: Arche.Drills.Items.SameNumber.is_it_a_matching
+      scope: Rules 0 and 1 are bijective, with the way back that the explanation names; rules 2 and 3 are not. Exactly the
+        sets {1, 3} and {2, 3} go to 3, every number from 2 to 5 is reached by rule 2, and a set that has 5 already stays
+        as it is under rule 3.
+- name: exchange
+  title: One step of the proof
+  show: 1
+  place: after the pause on where the proof refuses
+  note: '*Do it with your hands.* A proof by induction is a machine that is used again and again. Turn it once, and look
+    at what goes in and what comes out.'
+  items:
+  - id: dev.comb.tally.rules.same-number/one-step-down
+    marks: {purpose: exchange-then-remove, capability: apply, about: [comb.tally.well-defined], needs: [], world: small
+        sets, load: 1, belief: The exchange moves only the last thing.}
+    form: numbers
+    question: 'Four things lie in six places, each in a place of its own: the things $1, 2, 3, 4$ in the places $5, 2, 6,
+      3$. Exchange the contents of the places $3$ and $6$. Then take away the thing $4$ and the place $6$. In which places
+      are the other things now?'
+    rows:
+    - Thing $1$
+    - Thing $2$
+    - Thing $3$
+    answer:
+    - 5
+    - 2
+    - 3
+    explanation: After the exchange the thing $4$ lies in the last place, and the thing $3$ has moved to the place $3$.
+      The things $1$ and $2$ have not been touched. So three things lie in the places from $1$ to $5$, each in its own.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/SameNumber.lean
+      declaration: Arche.Drills.Items.SameNumber.one_step_down
+      scope: After the exchange of the contents of the places 3 and 6 the things 1, 2, 3 lie in the places 5, 2, 3, and
+        the thing 4 in the place 6. Only the things 3 and 4 have moved, and the things 1, 2, 3 lie in the places from 1
+        to 5, each in its own.
+- name: by-fibres
+  title: Sort, then add
+  show: 2
+  place: after "the theorem of Lagrange"
+  note: '*A map that sorts.* Say first where each thing is sent. Then ask of each place how many things arrive there. Do
+    not forget the places that receive less than the others do, or nothing at all.'
+  items:
+  - id: dev.comb.tally.rules.same-number/second-loss
+    marks: {purpose: replace-a-count-by-a-matching, capability: apply, about: [comb.tally.rules], needs: [], world: puzzle,
+      load: 2, belief: Every player has lost two games.}
+    form: numbers
+    question: A thousand players enter a tournament. In each game two of them play, and there is no draw. Whoever has lost
+      two games goes home. The tournament is over when only one player is left. How many games can there be?
+    rows:
+    - At least
+    - At most
+    answer:
+    - 1998
+    - 1999
+    explanation: Send each game to its loser. Each of the $999$ players who went home has lost exactly two games. The winner
+      has lost no game or one. So there are $2 \cdot 999 = 1998$ games, or one more. If the winner beats each of the others
+      twice, there are $1998$. If the winner loses one game first, there are $1999$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/SameNumber.lean
+      declaration: Arche.Drills.Items.SameNumber.second_loss
+      scope: For every sequence of games between a thousand players, two different players who are still in at each game,
+        until only one is left, there are at least 1998 and at most 1999 games, and both numbers occur. Every player but
+        the winner has lost exactly two games, and the winner none or one. For every n >= 2 players the possible numbers
+        are 2(n - 1) and 2(n - 1) + 1.
+  - id: dev.comb.tally.rules.same-number/twelve-over-six
+    marks: {purpose: sizes-of-fibres, capability: apply, about: [comb.tally.rules], needs: [], world: finite sets, load: 2,
+      belief: 'If the numbers divide, the fibres have equal size.'}
+    form: choice
+    many: true
+    question: 'Let $f : A \to B$ be a map, where $A$ has $12$ elements and $B$ has $6$. What is true for every such map?'
+    options:
+    - Every fibre has two elements
+    - The sizes of the fibres add up to $12$
+    - If no fibre has more than two elements, then every fibre has exactly two
+    - If no fibre is empty, then every fibre has exactly two elements
+    notes:
+    - What if $f$ sends everything to one element?
+    - ''
+    - ''
+    - Can one fibre have $7$ elements?
+    answer:
+    - 1
+    - 2
+    explanation: The sizes of the six fibres add up to $12$. If none is larger than $2$, then none can be smaller either,
+      for the sum would be less than $12$. Without this the sizes may be $7, 1, 1, 1, 1, 1$, or $12, 0, 0, 0, 0, 0$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/SameNumber.lean
+      declaration: Arche.Drills.Items.SameNumber.twelve_over_six
+      scope: For every map from a set with 12 to a set with 6 elements the sizes of the fibres add up to 12, and if none
+        is larger than 2, all are 2. The other two options fail for maps with fibres of the sizes 12, 0, 0, 0, 0, 0 and
+        7, 1, 1, 1, 1, 1.
+- name: one-half
+  title: Which half is free?
+  show: 2
+  place: after the numbers with two remainders
+  note: '*What was used?* Two things had to be known before one half of a matching could be left out. Watch in each question
+    whether both are there.'
+  items:
+  - id: dev.comb.tally.rules.same-number/injective-so-surjective
+    marks: {purpose: one-half-is-enough, capability: recognise, about: [grp.order.finite-injective-iff-surjective], needs: [],
+      world: several, load: 2, belief: An injective map from a set to itself is always surjective.}
+    form: choice
+    many: true
+    question: For which sets $X$ is every injective map from $X$ to $X$ also surjective?
+    options:
+    - The remainders $0, 1, \dots, 99$ on division by $100$
+    - All integers
+    - All words of at most ten letters, written with the letters $a$ and $b$
+    - All words of any finite length, written with the letters $a$ and $b$
+    notes:
+    - ''
+    - Think of $n \mapsto 2n$.
+    - ''
+    - Put a letter in front.
+    answer:
+    - 0
+    - 2
+    explanation: 'The first and the third set are finite. On the integers $n \mapsto 2n$ is injective, and $1$ is not a
+      value. On all words, put the letter $a$ in front: different words stay different, and no value begins with $b$.'
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/SameNumber.lean
+      declaration: Arche.Drills.Items.SameNumber.injective_so_surjective
+      scope: Every injective map from the set to itself is surjective for the numbers from 0 to 99 and for the words of
+        at most ten letters a and b, which are finite sets. It is false for the integers, by n -> 2n, which misses 1, and
+        for all words, by putting a in front, which gives no word that begins with b.
+  - id: dev.comb.tally.rules.same-number/there-and-back
+    marks: {purpose: one-half-is-enough, capability: apply, about: [comb.tally.well-defined, grp.order.finite-injective-iff-surjective],
+      needs: [], world: finite sets, load: 2, belief: Two maps that were chosen without regard to each other say nothing
+        about each other.}
+    form: yesno
+    question: 'Let $A$ and $B$ be finite sets, and let $f : A \to B$ and $g : B \to A$ both be surjective. Must $f$ be bijective?'
+    answer: true
+    explanation: Because $f$ is surjective, $|A| \ge |B|$, and because $g$ is, $|B| \ge |A|$. So the two sets have the same
+      number of elements, and then the surjective map $f$ is also injective. The maps $f$ and $g$ need not undo each other.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/SameNumber.lean
+      declaration: Arche.Drills.Items.SameNumber.there_and_back
+      scope: 'For all finite sets A and B and surjective maps f : A -> B, g : B -> A the numbers of elements are equal and
+        f is bijective. Two such maps of a set with two elements that do not undo each other are given.'
+- name: without-end
+  title: No last one
+  show: 2
+  place: after the note on infinite sets
+  note: '*Leave the numbers behind.* For infinite sets only the matchings are left. A matching, or the proof that there
+    is none, is all that one may use. Where a proof speaks of more or fewer, ask what it means by these words.'
+  items:
+  - id: dev.comb.tally.rules.same-number/larger-by-a-part
+    marks: {purpose: find-the-fault, capability: explain, about: [grp.order.finite-injective-iff-surjective, grp.order.false-injective-self-map-is-onto],
+      needs: [], world: infinite sets, load: 2, belief: What has something left over is larger.}
+    form: fault
+    question: 'Someone claims: *if a map $f : X \to Y$ is injective but not surjective, then there is no bijective map from
+      $X$ to $Y$.* Which is the first line that does not follow?'
+    lines:
+    - Let $Z$ be the set of the values of $f$. Then $f$ matches $X$ with $Z$.
+    - Since $f$ is not surjective, $Z$ is a part of $Y$ but not all of $Y$.
+    - So $X$ has the same size as a part of $Y$ that is not all of $Y$.
+    - So $X$ and $Y$ do not have the same size.
+    - This means that there is no bijective map from $X$ to $Y$.
+    answer: 3
+    explanation: Let $X$ and $Y$ both be the set $0, 1, 2, \dots$ and let $f(n) = 2n$. Then $Y$ has the same size as the
+      set of even numbers, and the first three lines are true. But $n \mapsto n$ is a bijective map from $X$ to $Y$. For
+      finite sets the claim is right, because there a part that is not everything has fewer elements.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/SameNumber.lean
+      declaration: Arche.Drills.Items.SameNumber.larger_by_a_part
+      scope: 'The first three lines hold for every map that is injective and not surjective. The fourth does not follow:
+        for the numbers 0, 1, 2, ... and n -> 2n the first three hold, and n -> n is bijective. The last line is the meaning
+        of the fourth. For finite sets the claim is true.'
+  - id: dev.comb.tally.rules.same-number/as-large-as-the-whole
+    marks: {purpose: matched-with-a-part, capability: recognise, about: [set.size.countable-subset], needs: [], world: whole
+        numbers, load: 2, belief: Rare numbers are fewer.}
+    form: choice
+    many: true
+    question: Which of these sets can be matched, by a bijective map, with the set of all whole numbers $0, 1, 2, \dots$?
+    options:
+    - The squares $0, 1, 4, 9, \dots$
+    - The prime numbers
+    - The whole numbers with at most a million digits
+    - The whole numbers that leave the remainder $3$ on division by $7$
+    notes:
+    - ''
+    - ''
+    - Does counting them come to an end?
+    - ''
+    answer:
+    - 0
+    - 1
+    - 3
+    explanation: Send $0$ to the smallest number of the set, $1$ to the next one, and so on. If the set is not empty and
+      has no largest number, this goes on for ever, and every number of the set has its turn. The squares, the primes and
+      the numbers $3, 10, 17, \dots$ never end. The third set is finite, however large it is.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/SameNumber.lean
+      declaration: Arche.Drills.Items.SameNumber.as_large_as_the_whole
+      scope: The squares, the primes and the numbers with remainder 3 on division by 7 can be matched with 0, 1, 2, ...;
+        the numbers with at most a million decimal digits cannot, for they are finitely many. Every non-empty set of whole
+        numbers without a largest number is matched with 0, 1, 2, ... in its order.

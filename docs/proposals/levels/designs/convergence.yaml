@@ -9,6 +9,7 @@ readings:
   - id: what-can-sequences-see
     question: What can sequences see?
     role: spine
+    exists: dev.top.filters.first-countable.a-lamp-for-every-number
     answer: >-
       The whole topology, if each point has a countable local base. Then sequences find the closure of a set and test the continuity of a map. In other spaces they can miss a point that lies in the closure, and a function can respect the limits of all sequences without being continuous.
     opening: >-
@@ -37,6 +38,7 @@ readings:
   - id: what-a-filter-remembers
     question: What does a limit remember of a family?
     role: spine
+    exists: dev.top.filters.filters-suffice.close-enough
     answer: >-
       Only which sets contain all values from some moment on, or all values close enough to a point. These sets form a filter, and all limits of calculus with a finite value are limits along suitable filters. Filters see the whole topology. A point lies in the closure of a set exactly if a proper filter that contains the set converges to it, a map is continuous exactly if it carries convergent filters to convergent ones with the right limits, and every proper filter has at most one limit exactly if the space is a Hausdorff space.
     opening: >-
@@ -69,6 +71,7 @@ readings:
   - id: how-does-one-converge-without-counting
     question: How does one converge without counting?
     role: spine
+    exists: dev.top.filters.nets-suffice.many-early-stages
     answer: >-
       By stages of which any two have a common later one. The open sets around a point are such stages, and with them the proofs on closure, continuity and unique limits become proofs with nets. A net comes back near a point again and again exactly if a subnet converges to it. But a net can have infinitely many early stages, so a convergent net of numbers need not be bounded.
     opening: >-
@@ -95,6 +98,7 @@ readings:
   - id: what-is-a-sum-without-order
     question: What is a sum without an order?
     role: tangent
+    exists: dev.top.filters.unordered-sums.no-first-term
     answer: >-
       The limit of the net of all finite sums. It exists for real numbers exactly if the absolute values have bounded finite sums, and then at most countably many terms are different from zero. The integral is a limit of the same kind, with tagged partitions as stages.
     opening: >-
@@ -105,7 +109,8 @@ readings:
       - describe the integral as a limit, with its set of stages
     needs:
       convergence/how-does-one-converge-without-counting: Nets.
-      riemann-integral/what-can-calculated: Lower and upper sums and the integral.
+    helps:
+      riemann-integral/what-can-calculated: 'Lower and upper sums and the integral. The page recalls them in the margin and shows what it uses.'
     atoms: [top.filters.unordered-sums, top.filters.riemann-sums]
     shows:
       terms: [ana.integral.riemann]

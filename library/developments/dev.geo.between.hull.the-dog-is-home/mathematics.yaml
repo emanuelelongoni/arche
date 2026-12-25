@@ -1,0 +1,145 @@
+# The mathematics that the reading states in its own prose and that no atom holds, with its certificates (R16).
+- id: m1
+  place: '"Between two points", prose after the box'
+  claim: >-
+    In an ordered field every square is at least 0, 1 > 0 and -1 < 0; the field of complex numbers has no order that makes it an ordered field. In an affine space
+    over an ordered field every flat, the empty set and every intersection of any collection of convex sets is convex. A ring {1 <= |x| <= 2} in the real plane is
+    not convex.
+  lean:
+    path: lean/Arche/Developments/TheDogIsHome/Claim1.lean
+    declaration: Arche.Developments.TheDogIsHome.Claim1.certificate
+    scope: All parts of the claim. An ordered field is a field with a total order and the two laws of the box; it is also shown that this is the same as Mathlib's
+      notion of a strictly ordered ring on a field. The ring is the set of the points x with 1 <= |x| <= 2 in the Euclidean plane.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m2
+  place: '"A river has two sides", the example'
+  claim: >-
+    For f(x,y) = x + 2y - 6, P = (0,1), Q = (6,6): f(P) = -4, f(Q) = 12, f((1-t)P + tQ) = -4 + 16t for all t, and the segment [P,Q] meets the line f = 0 exactly in
+    the point with t = 1/4, that is (3/2, 9/4).
+  lean:
+    path: lean/Arche/Developments/TheDogIsHome/Claim2.lean
+    declaration: Arche.Developments.TheDogIsHome.Claim2.certificate
+    scope: All parts of the claim, in the plane K x K over every ordered field K, so in particular over the real numbers. It is also proved that f keeps averages
+      for any two points P and Q.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m3
+  place: '"The broken collar": the pause and the paragraph after it'
+  claim: >-
+    Let e_1, ..., e_n (n >= 1) be signs, read cyclically. The number of changes from + to - is equal to the number of changes from - to +, so the number of all changes
+    is even; and (-1)^m is the product of the e_i e_(i+1), which is 1. With the atom geo.between.polygon: a closed path with n >= 2 corners not on a hyperplane crosses
+    it as often in the one direction as in the other. In particular it does not cross 7 times. For every even number m with 0 <= m <= n there is such a path with
+    n corners and m crossings in the real plane.
+  lean:
+    path: lean/Arche/Developments/TheDogIsHome/Claim3.lean
+    declaration: Arche.Developments.TheDogIsHome.Claim3.certificate
+    scope: All parts of the claim. The signs and the path are lists read cyclically. The statement on closed paths holds in every affine space over an ordered field,
+      for every hyperplane given by an affine function that is not constant, and it needs that no corner lies on the hyperplane. The path with n corners and m crossings
+      in the real plane is given for n >= 2, and its corners are different.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m4
+  place: '"Between many": the pause on the three trees'
+  claim: >-
+    Let A, B, C be points not on one line in an affine plane over an ordered field. Let R_0 = {A, B, C} and R_(k+1) the union of all segments between points of R_k.
+    Then R_1 is the union of the three sides, and R_2 is the hull of A, B, C, and R_k = R_2 for k >= 2.
+  lean:
+    path: lean/Arche/Developments/TheDogIsHome/Claim4.lean
+    declaration: Arche.Developments.TheDogIsHome.Claim4.certificate
+    scope: 'All parts of the claim, and more generally for any three points of any affine space over an ordered field, so also for points on one line. The hull is
+      the set of the averages with weights at least 0. The reason of the page is included: every point of the hull is between A and a point of the side BC.'
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m5
+  place: '"Between many": the table'
+  claim: >-
+    For a non-empty set S in an affine space over an ordered field: the intersection of all flats that contain S is the set of all averages of points of S (weights
+    with sum 1, any sign); the intersection of all convex sets that contain S is the set of averages with weights >= 0. For a subset S of a group, the intersection
+    of all subgroups that contain S is the set of finite products of elements of S and their inverses (the empty product is 1).
+  lean:
+    path: lean/Arche/Developments/TheDogIsHome/Claim5.lean
+    declaration: Arche.Developments.TheDogIsHome.Claim5.certificate
+    scope: 'All parts of the claim. For every affine space over every linearly ordered field: the intersection of all flats that contain a non-empty set S is the
+      set of all averages of points of S with weights of any sign, and it is itself a flat; the intersection of all convex sets that contain S is the set of averages
+      with weights at least 0, also for the empty set S. For every subset S of every group, the intersection of all subgroups that contain S is the set of finite
+      products of elements of S and their inverses, and the empty product 1 is one of them. As in the library, the empty set is not counted as a flat.'
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m6
+  place: The exercise "The hull from below and from above"
+  claim: >-
+    The statement of the exercise as solved on the page: over an ordered field the averages with weights >= 0 of points of S form a convex set that contains S and
+    lies in every convex set that contains S. (Reuse the certificate of geo.between.hull.)
+  lean:
+    path: lean/Arche/Developments/TheDogIsHome/Claim6.lean
+    declaration: Arche.Developments.TheDogIsHome.Claim6.certificate
+    scope: 'All parts of the claim, for every set S in every affine space over every linearly ordered field: the averages of points of S with weights at least 0 form
+      a convex set that contains S and lies in every convex set that contains S. The proofs are taken from the certificate of geo.between.hull, which uses the same
+      steps as the solution on the page.'
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m7
+  place: '"Between many", last paragraph: photographs'
+  claim: >-
+    Let a projective map of a real affine space with its points at infinity be given by a linear bijection of R x V, height first, and let h' be the height of the
+    image of (1, P), an affine function of P. If h' has no zero on [P, Q], then the image of [P, Q] is the segment between the images of P and Q. Example that it
+    fails otherwise: x -> 1/x on the real line with infinity sends [-1, 1] to the set of all y with |y| >= 1 together with infinity.
+  lean:
+    path: lean/Arche/Developments/TheDogIsHome/Claim7.lean
+    declaration: Arche.Developments.TheDogIsHome.Claim7.certificate
+    scope: 'All parts of the claim, for affine spaces of any dimension over every linearly ordered field, so in particular over the real numbers: the height h'' is
+      an affine function whose zeros are the points sent to infinity, and if it has no zero on [P, Q], then the image of [P, Q] is the segment between the images
+      of P and Q. In addition, if h'' has a zero on [P, Q], the image is not a segment of the affine space. The example of 1/x on the real line with its one point
+      at infinity is proved as stated. Only bijective projective maps are treated, so a photograph of a plane but not the projection of the whole space onto a picture.'
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m8
+  place: Problem "How many lamps does a screen need?"
+  claim: >-
+    As in the solution. Part 2: if (1-s)D + sR = uG + vB with 0 < s < 1, u, v > 0, u + v = 1 and R, G, B affinely independent in a real plane, then the barycentric
+    coordinates of D are -s/(1-s), u/(1-s), v/(1-s), so D is on the other side of the line GB than R and not in the hull of R, G, B. Part 3: in a real inner product
+    space, a point of the unit sphere that is an average with positive weights of points of the closed unit ball is equal to each of them; so no finite set of points
+    of the closed unit disc in the plane has the disc as its hull.
+  lean:
+    path: lean/Arche/Developments/TheDogIsHome/Claim8.lean
+    declaration: Arche.Developments.TheDogIsHome.Claim8.certificate
+    scope: 'All three parts, for the mathematics of the solution. Part 1: the averages of R, G, B with weights at least 0 are exactly the points whose barycentric
+      coordinates are all at least 0. Part 2: the coordinates of D and their signs, also when u or v is 0; D is not in the hull, D and R are on different open sides
+      of the line GB, and the segment from D to R meets this line only in the mixture, a point of the side [G, B]. Part 3: the statement on the unit sphere in every
+      real inner product space; and no finite set of points of the real plane has a disc as its hull, for every centre and every radius greater than 0. The law of
+      mixing colours is the assumption of the problem and is not part of the theorem.'
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer

@@ -1,0 +1,184 @@
+owner: dev.top.filters.filters-suffice.close-enough
+piles:
+- name: families
+  title: Can they say "close enough"?
+  show: 2
+  place: after the neighbourhood filter
+  note: '*Test two members.* Pick any two sets of the family and look at what they have in common. A set of the family must
+    lie inside. And see whether the empty set is among them.'
+  items:
+  - id: dev.top.filters.filters-suffice.close-enough/which-are-bases
+    marks: {purpose: filter-base, capability: recognise, about: [top.filters.base], needs: [], world: several, load: 2,
+      belief: The sets of a filter base must shrink to a point.}
+    form: choice
+    many: true
+    question: A *filter base* is a non-empty family of non-empty sets such that inside the common part of any two members
+      there lies a member. Which of these families are filter bases?
+    options:
+    - all intervals $(r, \infty)$ with $r$ a real number
+    - the one set $\lbrace 1, 2, 3 \rbrace$
+    - all open intervals of length $1$ on the line
+    - for each $k \ge 1$ the set of all positive multiples of $k$
+    - all infinite sets of natural numbers
+    notes:
+    - ''
+    - ''
+    - Find two members without a common point.
+    - ''
+    - Find two members without a common element.
+    answer:
+    - 0
+    - 1
+    - 3
+    explanation: For the first two, one of any two members lies in the other, or they are equal. For the fourth, the numbers
+      divisible by $k$ and by $l$ contain all that are divisible by $kl$. In the third family $(0, 1)$ and $(1, 2)$ have
+      no common point. In the last one the even and the odd numbers have no common element.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/CloseEnough.lean
+      declaration: Arche.Drills.Items.CloseEnough.which_are_bases
+      scope: 'For each of the five families it is proved whether it is a filter base: the first, the second and the fourth
+        are, the others are not. The reasons of the explanation are proved as well.'
+  - id: dev.top.filters.filters-suffice.close-enough/same-meaning
+    marks: {purpose: filter-bases-that-agree, capability: apply, about: [top.filters.base], needs: [], world: real line,
+      load: 2, belief: A family with fewer sets says less.}
+    form: choice
+    many: true
+    question: Two filter bases say the same if every member of one contains a member of the other, and the other way round.
+      Which families say the same as "$t \to \infty$", that is, as all intervals $(r, \infty)$?
+    options:
+    - all $(n, \infty)$ with $n = 1, 2, 3, \dots$
+    - all $[2^n, \infty)$ with $n = 1, 2, 3, \dots$
+    - all sets $\lbrace n, n + 1, n + 2, \dots \rbrace$ with $n = 1, 2, 3, \dots$
+    - all $(n, \infty)$ without the point $n^2$, with $n = 2, 3, 4, \dots$
+    - all sets of the $t$ with $|t| > r$, with $r > 0$
+    notes:
+    - ''
+    - ''
+    - Does such a set contain an interval?
+    - ''
+    - Does one of these sets lie in $(0, \infty)$?
+    answer:
+    - 0
+    - 1
+    - 3
+    explanation: Every $(r, \infty)$ contains some $(n, \infty)$, some $[2^n, \infty)$, and some $(n, \infty)$ without the
+      point $n^2$. And each of these sets contains some $(r, \infty)$. The sets of whole numbers contain no interval. Each
+      set of the last family contains negative numbers, so none of them lies in $(0, \infty)$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/CloseEnough.lean
+      declaration: Arche.Drills.Items.CloseEnough.same_meaning
+      scope: 'For each of the five families it is proved whether it says the same as all intervals (r, oo): the first, the
+        second and the fourth do, the others do not, for the reasons of the explanation. Proved as well: all of them are
+        filter bases, and two filter bases say the same exactly if they generate the same filter.'
+- name: limits
+  title: Along which family?
+  show: 1
+  place: after the pause on images
+  note: '*One function, many limits.* Look at the values on a very small member of the family. Everything outside it does
+    not count, not even the value at the point itself if it is left out.'
+  items:
+  - id: dev.top.filters.filters-suffice.close-enough/one-function-many-limits
+    marks: {purpose: limit-along-a-family, capability: apply, about: [top.net.limits], needs: [], world: real line, load: 2,
+      belief: The limit at a point is the value at this point.}
+    form: numbers
+    question: Let $f(t)$ be the largest whole number that is not greater than $t$. A number $y$ is the limit of $f$ along
+      a family of sets if for every open interval around $y$ there is a member of the family that $f$ sends into it. Find
+      the limit along the family named.
+    rows:
+    - all $(2 - r, 2)$ with $0 < r < 1$
+    - all $(2, 2 + r)$ with $0 < r < 1$
+    - all $(5.5 - r, 5.5 + r)$ with $r > 0$
+    - the one set of all $t$ with $0 < t < 1$
+    answer:
+    - 1
+    - 2
+    - 5
+    - 0
+    explanation: On the intervals just below $2$ the value is $1$, on those just above it is $2$. On a small interval around
+      $5.5$ the value is $5$. The last family has a single member, and there the only value is $0$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/CloseEnough.lean
+      declaration: Arche.Drills.Items.CloseEnough.one_function_many_limits
+      scope: For each of the four families it is proved that the function has exactly one limit along it, namely 1, 2, 5
+        and 0, and that this is its only value on a member of the family.
+- name: count
+  title: Count the filters
+  show: 1
+  place: after the limits by coordinates
+  note: '*A finite set makes it easy.* The common part of all members of a filter on a finite set is itself a member, the
+    smallest. So look for the possible smallest sets.'
+  items:
+  - id: dev.top.filters.filters-suffice.close-enough/converging-filters
+    marks: {purpose: convergence-of-filters, capability: apply, about: [top.net.limits], needs: [], world: finite space,
+      load: 3, belief: A proper filter has only one limit.}
+    form: numbers
+    question: On the set $\lbrace 1, 2, 3 \rbrace$ let $\varnothing$, $\lbrace 3 \rbrace$, $\lbrace 2, 3 \rbrace$ and the
+      whole be open. A *filter* is a non-empty family of subsets that contains with each set every larger one, and with
+      any two sets their common part. It converges to $x$ if every open set around $x$ belongs to it. It is proper if $\varnothing$
+      does not belong to it.
+    rows:
+    - How many proper filters are there on this set?
+    - How many of them converge to $1$?
+    - How many of them converge to $2$?
+    - How many of them converge to $3$?
+    answer:
+    - 7
+    - 7
+    - 3
+    - 1
+    explanation: A filter on a finite set consists of all sets that contain its smallest member. For a proper filter this
+      can be any of the $7$ non-empty subsets. The only open set around $1$ is the whole, so all of them converge to $1$.
+      To converge to $2$, a filter must contain $\lbrace 2, 3 \rbrace$, so its smallest member is $\lbrace 2 \rbrace$, $\lbrace
+      3 \rbrace$ or $\lbrace 2, 3 \rbrace$. To converge to $3$, it must contain $\lbrace 3 \rbrace$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/CloseEnough.lean
+      declaration: Arche.Drills.Items.CloseEnough.converging_filters
+      scope: 'The four numbers 7, 7, 3 and 1 are proved, for the space of the drill with its points written 0, 1, 2. Proved
+        as well: a proper filter on any finite set consists of all sets that contain a non-empty smallest member, and the
+        conditions for convergence that the explanation names.'
+- name: wishes
+  title: Do they contradict each other?
+  show: 1
+  place: after the note on ideals
+  note: '*Any finitely many.* It does not matter whether all sets together have a common point. Take finitely many of them,
+    as unpleasant as you can, and look for a point.'
+  items:
+  - id: dev.top.filters.filters-suffice.close-enough/which-can-be-granted
+    marks: {purpose: finite-intersections, capability: recognise, about: [top.filters.bases], needs: [], world: real line,
+      load: 3, belief: All sets together must have a common point.}
+    form: choice
+    many: true
+    question: A *filter* on the real numbers is a non-empty family of sets of real numbers that contains with each set every
+      larger one, and with any two sets their common part. For which of these families is there a filter that contains all
+      of its sets and does not contain $\varnothing$?
+    options:
+    - all $(r, \infty)$
+    - for each number $a$ the set of all numbers except $a$
+    - $(0, 1)$, $(1, 2)$ and $(2, 3)$
+    - all $(0, \tfrac1n)$ with $n = 1, 2, 3, \dots$
+    - $\lbrace 1, 2 \rbrace$, $\lbrace 2, 3 \rbrace$ and $\lbrace 1, 3 \rbrace$
+    notes:
+    - ''
+    - ''
+    - Take two of them.
+    - ''
+    - Take all three.
+    answer:
+    - 0
+    - 1
+    - 3
+    explanation: The test is whether any finitely many of the sets have a common point. Finitely many sets $(r, \infty)$
+      have one, and so have finitely many sets that miss one point each. Finitely many intervals $(0, \tfrac1n)$ have the
+      shortest of them in common. But $(0, 1)$ and $(2, 3)$ have no common point. In the last family the first two sets
+      have a common point, and so has each other pair, but the three together have none.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/CloseEnough.lean
+      declaration: Arche.Drills.Items.CloseEnough.which_can_be_granted
+      scope: 'For each of the five families it is proved whether some filter without the empty set contains it: this holds
+        for the first, the second and the fourth, and not for the others. The test with finitely many sets is proved for
+        all families of sets of real numbers, and so are the reasons for the two families that fail.'

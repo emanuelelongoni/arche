@@ -9,6 +9,7 @@ readings:
   - id: what-euclid-writes-down
     question: What do the quotients in Euclid's algorithm know?
     role: spine
+    exists: dev.nt.digits.euclid.what-euclid-writes-down
     answer: >-
       Everything about the fraction except a common factor of its two terms. They are the digits of a finite continued fraction. Every fraction has exactly two such expansions, and they differ only at the end. Each digit is a small matrix, and the product of the matrices holds the
       fraction in lowest terms and, beside it, the solution of a linear equation. If the first digit is positive too, the digits can be read backwards, and this gives a fraction with the same numerator.
@@ -38,6 +39,7 @@ readings:
   - id: name-for-every-number
     question: How can every number be given a name in whole numbers?
     role: spine
+    exists: dev.nt.approx.convergents.name-for-every-number
     answer: >-
       Split off the integer part, turn the rest upside down, and repeat. The process stops exactly for the fractions. For an irrational number it gives an endless list of digits, every list with positive digits after the first occurs, and no two numbers share one. If one stops, one gets a fraction that no fraction with a smaller
       denominator can beat, if the denominator is taken into account. The names can be compared like words, but at every second place the order is reversed.
@@ -63,7 +65,7 @@ readings:
       nt.continued-fractions.best: The two meanings of best, with all intermediate fractions. The page gives one of them and names the other.
     leads:
       approximations/digits-to-the-left: Another way to come closer and closer, by remainders.
-      continued/which-numbers-resist: The digits decide how well a number can be approximated. The golden number, with ones only, is the worst.
+      continued/which-numbers-resist: The digits decide how well a number can be approximated. The golden number, with ones only, is among the worst.
       continued/when-repeat: The digits of $\sqrt2$ repeat. Lagrange's theorem says for which numbers this happens.
       spread/they-come-near-every-place: The fractions close to $\alpha$ tell when a point that jumps round a circle comes back near its start.
     note: >-
@@ -73,6 +75,7 @@ readings:
   - id: digits-to-the-left
     question: What happens if the digits go on to the left?
     role: spine
+    exists: dev.nt.digits.expansion.digits-to-the-left
     answer: >-
       One gets numbers that are known by their remainders modulo $g$, $g^2$, $g^3$ and so on. They can be added and multiplied, and the integers are among them, the negative ones too. For a prime base $p$ one can divide by every number whose last digit is not 0, no product of two numbers other than 0 is 0, and some equations without a rational solution can be solved.
       For base ten the first two statements are false.

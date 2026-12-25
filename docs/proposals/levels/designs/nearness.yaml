@@ -10,6 +10,7 @@ readings:
   - id: what-distances-say
     question: What can be said with distances alone?
     role: spine
+    exists: dev.ana.near.limits.distances-alone
     answer: >-
       Where a sequence settles, whether its members settle among themselves, and how a map treats points that are close together. A map can promise this at each point, everywhere at once, or in proportion. These are three different
       promises, and each is what one kind of argument needs.
@@ -29,8 +30,11 @@ readings:
       refutes: [ana.near.false-cauchy-kept, ana.near.false-lipschitz]
     leads:
       nearness/what-lengths-say: Some distances come from a length of vectors.
-      opens/what-open-sets-keep: Two distances with the same limits have the same open sets. This is a theorem, [[ana.near.same-limits]], and there one keeps the open sets and forgets the distance.
-      hasse/what-p-adic-number: The distance of the opening, for any prime in the place of 2, leads to new numbers.
+      opens/what-open-sets-keep: Two distances with the same limits have the same open sets. What remains if one keeps the open sets and forgets the distance?
+      hasse/what-p-adic-number: The halving distance, with any prime in the place of 2, leads to new numbers.
+      fibres/equal-cosets: The balls of the halving distance are cosets. Why can each element of a coset name it?
+      contraction/why-has-contraction-fixed-point: A step that shortens all distances by one factor leads to a solution, if the space is complete.
+      split-ring/idempotent: The last problem finds, beyond the integers, a number that equals its own square.
     note: >-
       What the definitions are for: for limits continuity is enough, uniform continuity is enough to keep Cauchy sequences although the points move, and a Lipschitz constant bounds errors in proportion. Say this when the three are defined. The word complete is explained here, because a witness uses it, and has its own reading later. Say what an open set is: around each of its points it contains a ball. In the example the definition uses the
       largest power $2^v$ that divides an integer; say that $v$ is the number of halvings. Recall for the reader what a least upper bound is, and that a bounded set of real numbers has one. The square root breaks the bound in proportion at $0$, where the graph starts vertically. Picture: the integers
@@ -39,12 +43,13 @@ readings:
   - id: what-lengths-say
     question: When does a distance come from a length?
     role: spine
+    exists: dev.ana.near.unit-ball.no-dents
     answer: >-
       When every shift moves all points equally far, and $t$ times a shift moves them $|t|$ times as far. The triangle inequality then says that the vectors of length at most one form a convex set. In finite dimension
       all lengths give the same limits, and in the space of continuous functions they do not.
     opening: >-
-      Walk on a grid of streets. The corners within ten steps of home fill a diamond. If there are also diagonal streets in one direction, they fill a hexagon, and with both diagonal directions a square. None of these has a dent.
-      Why can a star not occur as "everything within distance one"?
+      Ask the map on your telephone what you can reach in fifteen minutes. It colours a star, with arms along the fast roads. In a city on squared paper, where every place is like every other, the corners within ten steps fill a diamond, a hexagon or a square.
+      Why can a star not occur there?
     able:
       - recognise the distances that come from a norm
       - draw the unit ball of a norm in the plane, and decide from a drawing whether a formula that grows in proportion is a norm

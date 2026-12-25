@@ -124,6 +124,7 @@ readings:
   - id: what-becomes-of-a-prime
     question: What becomes of a prime number when i is admitted?
     role: spine
+    exists: dev.nt.whole.gaussian-table.when-i-is-admitted
     answer: >-
       It stays prime, or it splits into two different factors, or it is a unit times a square. The remainder modulo 4 decides, and 2 is the only prime of the third kind. A prime does not stay prime exactly if it is a sum of two squares. The Gaussian integers still factor in one way
       only, up to units, and so a question on sums of two squares becomes a question of choosing factors.
@@ -150,7 +151,7 @@ readings:
     leads:
       whole-numbers/when-factors-are-ideals: In other fields a prime can split although no number is a factor.
       gaussian/which-primes-stay-prime: The proof with residue rings, and the other quadratic rings that allow division.
-      sums-squares/how-many-ways: The count of 1105 for every number.
+      sums-squares/how-many-ways: The count that is made here for 1105, for every number.
       sums-squares/when-prime-sum-two-squares: Six proofs that a prime of the form $4k+1$ is a sum of two squares.
     note: >-
       Unique factorisation comes from division with remainder, as for the integers: the nearest Gaussian integer to a quotient is at a distance less than 1. Say this in a paragraph, and draw it. As in the integers, the equation $\alpha x+\pi y=1$ shows that an element which cannot be split divides one factor of a product as soon as it divides the product. So the page uses only the word prime, and says that two numbers are associated if they differ by a factor $1,-1,i,-i$. The definition of Gaussian primes comes directly after the norm. The proof that a prime $4k+1$ is a sum of two squares rests on a small theorem (nt.squares.thue): for every $a$ there are $x,y$, not both 0, with $x\equiv ay$ and $x^2,y^2\le p$. Prove it on the page: there are more than $p$ pairs $(x,y)$ with $0\le x,y\le\sqrt p$, so two of them give the same class $x-ay$, and one subtracts. A square root of $-1$ modulo $p$ for $p=4k+1$ is

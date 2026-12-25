@@ -951,3 +951,9 @@ import Arche.Developments.HaveWeFoundAll.Claim3
 import Arche.Developments.HaveWeFoundAll.Claim4
 import Arche.Developments.HaveWeFoundAll.Claim5
 import Arche.Developments.HaveWeFoundAll.Claim6
+import Arche.Developments.WhenIIsAdmitted.Claim1
+import Arche.Developments.WhenIIsAdmitted.Claim2
+import Arche.Developments.WhenIIsAdmitted.Claim3
+import Arche.Developments.WhenIIsAdmitted.Claim4
+import Arche.Developments.WhenIIsAdmitted.Claim5
+import Arche.Developments.WhenIIsAdmitted.Claim6

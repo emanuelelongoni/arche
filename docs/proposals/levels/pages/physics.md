@@ -119,7 +119,7 @@ Hilbert space as a place where things happen.
 
 1. **What do quaternions know about rotation?** *(bridge)* 6 atoms.
    - *Needs, traced:* [How does a sign rule make rotations?](algebra.md#clifford)
-   - Joins: [Which groups can be the symmetries of a pattern or a solid?](groups.md#rotations) · [What algebra does a quadratic form generate?](algebra.md#clifford)
+   - Joins: [Which groups can turn a sphere or a pattern into itself?](groups.md#rotations) · [What algebra does a quadratic form generate?](algebra.md#clifford)
 
 ## Large numbers of things
 
@@ -143,7 +143,7 @@ Statistics and fields.
    - *Needs, traced:* [What can be done with slides alone?](groups.md#gl) · [Which matrices turn a sphere, and why two for each turn?](groups.md#rotations)
 2. **What do four-vectors, circles and spinors share?** *(bridge)* 4 atoms.
    - *Needs, traced:* [Why does an operator satisfy its own polynomial?](linear.md#annihilate) · [Which maps of the sphere are these?](geometry.md#circles) · [How does a sign rule make rotations?](algebra.md#clifford) · [Where do coverings come from?](topology.md#coverings) · [How much must two subspaces share?](linear.md#dimension) · [How many mirrors does a symmetry need?](linear.md#form-symmetries) · [What does dividing out the kernel leave?](groups.md#homs) · [Which finite groups turn a sphere?](groups.md#rotations)
-   - Joins: [What survives when circles may become lines?](geometry.md#circles) · [What algebra does a quadratic form generate?](algebra.md#clifford) · [Which groups can be the symmetries of a pattern or a solid?](groups.md#rotations) · [When are two quadratic forms the same?](linear.md#quadratic)
+   - Joins: [What survives when circles may become lines?](geometry.md#circles) · [What algebra does a quadratic form generate?](algebra.md#clifford) · [Which groups can turn a sphere or a pattern into itself?](groups.md#rotations) · [When are two quadratic forms the same?](linear.md#quadratic)
 
 <a id="gauge"></a>
 

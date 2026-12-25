@@ -2,8 +2,12 @@ id: lin.turn.spectrum.proof
 kind: proof
 cluster: quarter-turn
 status: draft
-body: The first slot forces y = λx and x ≠ 0. Substituting in −x = λy gives λ² + 1 = 0, impossible
-  over ℝ. The complex column test allows only ±i and choosing x = 1 gives each.
+title: A square that would have to be negative
+gist: A real eigenvalue would be a real number whose square is minus one.
+body: |-
+  *Step 1.* On $\mathbb R^2$ there is no eigenvalue. If $(x,y)\ne(0,0)$ and $J(x,y)=\lambda(x,y)$ with real numbers, then $y=\lambda x$ and $-x=\lambda y$. So $x\ne0$ and $\lambda^2=-1$. A real square is not negative.
+
+  *Step 2.* On $\mathbb C^2$ the eigenvalues are $i$ and $-i$. By [[lin.turn.families]] no other number is possible, and $(1,i)$ and $(1,-i)$ are eigenvectors for these two. $\blacksquare$
 source:
   path: library/sources/L.p175-178.turn.json
   part: spectrum.proof
@@ -24,24 +28,12 @@ requires:
   capability: apply
   reason: Classify the complex eigenpairs and choose x = 1.
 steps:
-- id: slots
-  output: Eliminate y before cancelling x.
-- id: noReal
-  output: Use nonnegativity of the real square.
-  after:
-  - slots
-- id: allComplex
-  output: Read off the complex multipliers.
-  after:
-  - noReal
-- id: both
-  output: Take x = 1 for each root.
-  after:
-  - allComplex
-- id: fieldSpectra
-  output: Characterise both spectra.
-  after:
-  - both
+- id: s1
+  title: No real eigenvalue
+  output: On $\mathbb R^2$ there is no eigenvalue.
+- id: s2
+  title: Two complex eigenvalues
+  output: On $\mathbb C^2$ the eigenvalues are $i$ and $-i$.
 lean:
   path: lean/Arche/Lessons/Linear/QuarterTurn.lean
   declaration: Arche.QuarterTurn.fieldSpectra

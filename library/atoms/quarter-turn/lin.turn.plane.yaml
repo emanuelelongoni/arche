@@ -2,8 +2,12 @@ id: lin.turn.plane
 kind: statement
 cluster: quarter-turn
 status: draft
-body: Write (1, i) = u + iw in real parts. Then u = (1, 0), w = (0, 1), Ju = −w and Jw = u. Their
-  real span is the whole invariant plane.
+title: A complex eigenvector gives a real invariant plane
+gist: The real and the imaginary part of a complex eigenvector span a subspace that the real map keeps.
+body: |-
+  Let $J(x,y)=(y,-x)$. The complex eigenvector $(1,i)$ with the eigenvalue $i$ is $u+iw$ with the real vectors $u=(1,0)$ and $w=(0,1)$. They satisfy
+  $$Ju=-w,\qquad Jw=u.$$
+  So $J$ maps the real span of $u$ and $w$ into itself. Here this span is all of $\mathbb R^2$.
 source:
   path: library/sources/L.p175-178.turn.json
   part: plane

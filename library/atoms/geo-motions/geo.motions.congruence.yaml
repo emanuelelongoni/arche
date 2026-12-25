@@ -1,0 +1,37 @@
+id: geo.motions.congruence
+kind: statement
+cluster: geo-motions
+status: draft
+title: Equal distances mean congruent figures
+gist: If two lists of points have the same distances, one of them can be laid on the other, and a few mirrors are
+  enough for it.
+body: |-
+  Let $X$ be a Euclidean space and let $P_1,\ldots,P_m$ and $Q_1,\ldots,Q_m$ be points of $X$, with $m\ge1$ and
+  $$|P_iP_j|=|Q_iQ_j|\qquad\text{for all }i,j.$$
+
+  (a) There is an isometry $f:X\to X$ with $f(P_i)=Q_i$ for all $i$. One can find it as a composite of at most $m$ reflections, where the identity counts as the composite of $0$ reflections.
+
+  (b) If $X$ has the finite dimension $n$ and $P_1,\ldots,P_m$ contain a frame of $X$, there is only one such isometry.
+
+  (c) If $X$ has the finite dimension $n$, every isometry of $X$ to itself is a composite of at most $n+1$ reflections.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+requires:
+- atom: geo.motions.isometry
+  capability: read
+  reason: It says what an isometry is.
+- atom: geo.motions.bisector
+  capability: read
+  reason: It says what a reflection is.
+- atom: geo.affine.independent
+  capability: read
+  reason: A frame is a list of independent points that is as long as possible.
+relations:
+- relation: generalises
+  target: grp.linear.isometry-determined-by-three-points
+  reason: There the plane is considered, and only the uniqueness is claimed.
+- relation: contrasts-with
+  target: geo.affine.determined
+  reason: Affine maps can send a frame to any other. Isometries can do so only if the distances agree.

@@ -1,0 +1,24 @@
+id: comb.tally.multinomial-theorem
+kind: statement
+cluster: comb-tally
+status: draft
+title: The multinomial theorem
+gist: The coefficients in a power of a sum count the words that give the same product.
+body: |-
+  Let $r\ge1$ and $n\ge0$, and let $x_1,\ldots,x_r$ be elements of a ring with $x_ix_j=x_jx_i$ for all $i,j$. Then
+  $$(x_1+\cdots+x_r)^n=\sum\binom n{k_1,\ldots,k_r}x_1^{k_1}\cdots x_r^{k_r},$$
+  where the sum runs over all $(k_1,\ldots,k_r)$ of whole numbers $k_i\ge0$ with $k_1+\cdots+k_r=n$.
+
+  In particular all multinomial coefficients with fixed $r$ and $n$ add up to $r^n$.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+requires:
+- atom: comb.tally.multinomial-coefficient
+  capability: read
+  reason: These numbers are the coefficients.
+relations:
+- relation: generalises
+  target: comb.count.binomial-theorem
+  reason: The sum may have more than two terms.

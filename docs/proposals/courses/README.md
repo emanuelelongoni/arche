@@ -37,7 +37,7 @@ A bridge is written where a theorem carries something across. Where two things a
 |---|---|---|
 | 1 | First words of every subject: the atoms that are missing and the designs | can start now, since neither depends on how a page looks |
 | 2 | A sample of four readings outside group theory, for the owner | can start now |
-| 3 | The readings of all first words | the owner has studied the sample; the designs have been reviewed independently |
+| 3 | The readings of all first words, [lane by lane](../../commissions/first-readings/README.md) | allowed by the owner on 25 December 2026, once the first words are designed. The independent review follows in batches |
 | 4 | The inquiries that rest directly on them, with the bridges between them | step 3 went well |
 | 5 | Onwards, the next ring each time | as before |
 

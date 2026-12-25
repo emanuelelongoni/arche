@@ -1,0 +1,42 @@
+id: mod.first.false-sides.witness
+kind: witness
+cluster: mod-first
+status: draft
+title: Two matrices with a single entry 1
+gist: Two matrices act on a column in one order without loss, and in the other order they destroy it.
+body: |-
+  Let $K$ be a field, $R=M_2(K)$, and let $M=K^2$ be the module of columns, with the product of a matrix and a column. Take
+  $$r=\begin{pmatrix}0&1\\0&0\end{pmatrix},\qquad s=\begin{pmatrix}0&0\\1&0\end{pmatrix},\qquad m=\binom10.$$
+  Then $rs=\begin{pmatrix}1&0\\0&0\end{pmatrix}$, so $m\cdot(rs)=(rs)m=m$. On the other hand $(m\cdot r)\cdot s=s(rm)=0$, because $rm=0$.
+
+  *Where the argument breaks*
+
+  For the new rule $(m\cdot r)\cdot s=s(rm)=(sr)m$, while $m\cdot(rs)=(rs)m$. The two factors have changed places. All other laws of a right module do hold.
+
+  *What is true*
+
+  If $R$ is commutative, the rule makes $M$ a right module, and one may write scalars on either side. For any ring $R$ let $R^{\mathrm{op}}$ be the *opposite ring*, with the same elements and sums and with the product $r*s=sr$. Then the left $R$-modules are the right $R^{\mathrm{op}}$-modules, by the rule $m\cdot r=rm$.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+refutes: mod.first.false-sides
+requires:
+- atom: mod.first.false-sides
+  capability: read
+  reason: Test the associative law, which is the only one in danger.
+- atom: ring.divisors.matrices
+  capability: apply
+  reason: Multiply two by two matrices.
+parts:
+- id: where-the-argument-breaks
+  title: Where the argument breaks
+- id: what-is-true
+  title: What is true
+lean:
+  path: lean/Arche/Lessons/First/W6Modules/Action.lean
+  declaration: Arche.Lessons.First.W6Modules.Action.falseSides
+  scope: 'For every field the two matrix units and the column of the prose, with the computed products, show that
+    the rule gives no right module. Also proved: the other three laws hold and the factors change places for every
+    left module, the rule works over commutative rings, and left R-modules correspond one to one to right modules
+    over the opposite ring by m·r = rm.'

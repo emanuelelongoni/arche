@@ -1,0 +1,96 @@
+id: lin.pivot.lu-minors.proof
+kind: proof
+cluster: pivots
+status: draft
+title: The next pivot is a quotient of two minors
+gist: Subtracting higher rows from lower ones never changes a leading principal minor.
+body: |-
+  *The idea*
+
+  Subtracting multiples of a row from lower rows does not change the determinant of any upper left block. When the first columns are cleared, this block is triangular, so the minors show the pivots, and in particular whether the next one is zero.
+
+  *The argument*
+
+  *Step 1.* If $B=MC$ with $M$ unit lower triangular, then $\det B_k=\det C_k$ for every $k$. For $i,j\le k$ the entry $b_{ij}=\sum_l m_{il}c_{lj}$ only has terms with $l\le i\le k$, because $m_{il}=0$ for $l>i$. So $B_k=M_kC_k$. The block $M_k$ is lower triangular with ones on the diagonal. Its determinant is $1$, and determinants multiply.
+
+  *Step 2.* If $A=LU$ is such a factorisation, then all $\Delta_k$ are nonzero and $u_{kk}=\Delta_k/\Delta_{k-1}$. By the first step $\Delta_k=\det U_k=u_{11}u_{22}\cdots u_{kk}$. Since $A$ is invertible, $\Delta_n=\det A\ne0$, so no $u_{ii}$ is $0$. Hence no $\Delta_k$ is $0$, and dividing $\Delta_k$ by $\Delta_{k-1}$ leaves $u_{kk}$.
+
+  *Step 3.* If all $\Delta_k$ are nonzero, then for every $j$ with $0\le j\le n-1$ there is a unit lower triangular $M$ such that $B=MA$ has only zeros below the diagonal in its first $j$ columns. For $j=0$ take $M=I$. Suppose this holds for some $j<n-1$. The block $B_{j+1}$ is upper triangular, because its first $j$ columns are cleared. By the first step its determinant is $\Delta_{j+1}\ne0$, so its last diagonal entry $p=b_{j+1,j+1}$ is not $0$. From each row $i>j+1$ subtract $b_{i,j+1}/p$ times row $j+1$. This clears column $j+1$ below the diagonal. It leaves the first $j$ columns as they are, since row $j+1$ has zeros there. The operation multiplies $B$ from the left by a unit lower triangular matrix $M'$, and $M'M$ is again unit lower triangular [[lin.pivot.unit-triangular]].
+
+  *Step 4.* If all $\Delta_k$ are nonzero, then $A=LU$ with $L$ unit lower triangular and $U$ upper triangular. Take $M$ from the third step for $j=n-1$. Then $U=MA$ is upper triangular. The matrix $L=M^{-1}$ exists and is unit lower triangular, and $A=LU$.
+
+  *Step 5.* The factors $L$ and $U$ of an invertible $A$ are determined by $A$. By the second step the diagonal matrix $D$ with entries $u_{11},\ldots,u_{nn}$ is invertible. So $U=DU'$, where $U'=D^{-1}U$ is unit upper triangular, and $A=LDU'$. There is only one factorisation of this kind [[lin.pivot.ldu-unique]]. So $L$, $D$ and $U'$ are determined, and with them $U$. $\blacksquare$
+source:
+  path: docs/proposals/levels/designs/elimination.yaml
+  original: true
+references: []
+proves: lin.pivot.lu-minors
+requires:
+- atom: lin.pivot.product
+  capability: apply
+  reason: Compute the upper left block of a product, and write row operations as a matrix on the left.
+- atom: lin.exterior.multiplicative
+  capability: apply
+  reason: Compare the determinants of the blocks $B_k=M_kC_k$.
+- atom: lin.pivot.triangle
+  capability: apply
+  reason: Compute the determinant of a triangular block from its diagonal.
+- atom: lin.pivot.unit-triangular
+  capability: apply
+  reason: Multiply and invert the matrices that collect the row operations.
+- atom: lin.pivot.ldu-unique
+  capability: apply
+  reason: Conclude that the factors are unique once the diagonal has been taken out of $U$.
+- atom: lin.pivot.invertible
+  capability: apply
+  reason: Pass from $A$ and $L$ to $U$.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: If $B=MC$ with $M$ unit lower triangular, then $\det B_k=\det C_k$ for every $k$.
+  title: Read the minors from a factorisation
+- id: s2
+  output: If $A=LU$ is such a factorisation, then all $\Delta_k$ are nonzero and $u_{kk}=\Delta_k/\Delta_{k-1}$.
+  title: A factorisation forces nonzero minors
+  after:
+  - s1
+- id: s3
+  output: If all $\Delta_k$ are nonzero, then for every $j$ with $0\le j\le n-1$ there is a unit lower triangular
+    $M$ such that $B=MA$ has only zeros below the diagonal in its first $j$ columns.
+  title: Clear one column after another
+  after:
+  - s1
+- id: s4
+  output: If all $\Delta_k$ are nonzero, then $A=LU$ with $L$ unit lower triangular and $U$ upper triangular.
+  title: Collect the operations
+  after:
+  - s3
+- id: s5
+  output: The factors $L$ and $U$ of an invertible $A$ are determined by $A$.
+  title: The factors are unique
+  after:
+  - s2
+hypotheses:
+- hypothesis: $A$ is invertible.
+  used_in:
+  - s2
+  - s5
+- hypothesis: $K$ is a field.
+  used_in:
+  - s2
+  - s3
+- hypothesis: All leading principal minors are nonzero, for the existence of the factors.
+  used_in:
+  - s3
+lean:
+  path: lean/Arche/Lessons/Linear/LUMinors.lean
+  declaration: Arche.Lessons.Linear.LUMinors.lu_minors
+  scope: Both parts for every field and every n ≥ 1, with the shape of LU from Pivots.lean; the pivot u_kk is indexed
+    from zero, and Δ_0 = 1 is the companion theorem minor_zero. The lemmas block_mul and minor_mul, minor_prod and
+    forced, clearColumn and clear, factors, toLDU and unique are steps 1 to 5 in this order. The inverse and the
+    products of unit triangular matrices and the uniqueness of LDU are imported from the certificates of the two
+    atoms that the proof cites.

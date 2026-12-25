@@ -1,0 +1,32 @@
+id: x.ana.near.one-point
+kind: problem
+cluster: ana-near
+status: draft
+title: The positive integers with shrinking gaps
+gist: Find the Cauchy sequences and the completion of the positive integers for an unusual distance.
+body: |-
+  Let $X=\{1,2,3,\ldots\}$ with the distance $d(m,n)=\bigl|\frac1m-\frac1n\bigr|$.
+
+  (a) Show that a sequence in $X$ converges to a point $m\in X$ if and only if it is equal to $m$ from some index on.
+
+  (b) Which sequences are Cauchy sequences without a limit?
+
+  (c) Describe a completion of $X$. How many points does it add?
+
+  (d) Let $f:X\to\mathbb R$ be a function. When is there a continuous function on the completion that extends $f$?
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+requires:
+- atom: top.compact.completion
+  capability: read
+  reason: Know what a completion is.
+exercises:
+- atom: top.compact.completion
+  capability: apply
+- atom: top.baire.sequences
+  capability: apply
+cue: unnamed
+difficulty:
+- idea

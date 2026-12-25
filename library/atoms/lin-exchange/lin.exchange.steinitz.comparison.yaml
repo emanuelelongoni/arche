@@ -1,0 +1,26 @@
+id: lin.exchange.steinitz.comparison
+kind: comparison
+cluster: lin-exchange
+status: draft
+title: Exchange or elimination
+gist: One proof changes a list of vectors, and the other solves equations for the coefficients.
+body: |-
+  The proof by exchange never writes down a system of equations. Besides the general rules of a span, that more vectors reach at least as much and that adding vectors already reached gives nothing new, it uses one property only: if $v$ is reached with the help of $u$ and not without it, then $u$ is reached with the help of $v$. Where something else than sums and multiples decides what is reached from given elements, and these rules hold, the same proof gives a number that plays the part of the dimension.
+
+  The proof by equations gives a useful result on the way, that a homogeneous system with more unknowns than equations has a solution other than zero. It also finds a relation: whoever has more vectors than coordinates can compute one. It needs coefficients, so it does not carry over in this way.
+
+  Both proofs, as given, divide by a coefficient that is not zero. This is where they use that the scalars form a field.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+compares:
+- lin.exchange.steinitz.proof-by-exchange
+- lin.exchange.steinitz.proof-by-equations
+requires:
+- atom: lin.exchange.steinitz.proof-by-exchange
+  capability: read
+  reason: See which vectors are replaced.
+- atom: lin.exchange.steinitz.proof-by-equations
+  capability: read
+  reason: See which equations are solved.

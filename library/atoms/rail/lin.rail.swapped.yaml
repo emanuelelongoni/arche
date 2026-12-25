@@ -2,7 +2,12 @@ id: lin.rail.swapped
 kind: statement
 cluster: rail
 status: draft
-body: For x = (0,2) and u = (1,i) in ℂ², ⟨u,x⟩ / ⟨u,u⟩ = i.
+title: The conjugate coefficient
+gist: An example of what goes wrong when the two arguments are exchanged.
+body: |-
+  In $\mathbb C^2$ let $x=(0,2)$ and $u=(1,i)$. Then
+  $$\frac{\langle u,x\rangle}{\langle u,u\rangle}=\frac{2i}{2}=i.$$
+  The coefficient of the projection of $x$ onto the line of $u$ is $\frac{\langle x,u\rangle}{\langle u,u\rangle}=-i$, its conjugate.
 source:
   path: library/sources/L.p222-225.rail.json
   part: swapped

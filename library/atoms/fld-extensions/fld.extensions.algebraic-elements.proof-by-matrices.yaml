@@ -1,0 +1,82 @@
+id: fld.extensions.algebraic-elements.proof-by-matrices
+kind: proof
+cluster: fld-extensions
+status: draft
+title: The sum is an eigenvalue
+gist: Multiplication by each element permutes and recombines finitely many products, so sums and products of the
+  elements are eigenvalues of matrices over the small field.
+body: |-
+  *The idea*
+
+  If $a^2=2$ and $b^2=3$, then multiplication by $a+b$ sends each of $1,a,b,ab$ to a combination of the same four elements with coefficients in $K$. So it is described by a matrix $R$ over $K$, and $a+b$ is one of its *eigenvalues*: there is a column $v\ne0$ with $Rv=(a+b)v$.
+
+  *The argument*
+
+  Dividing by the leading coefficients, we may assume $a^m=-(f_0+f_1a+\cdots+f_{m-1}a^{m-1})$ and $b^n=-(g_0+g_1b+\cdots+g_{n-1}b^{n-1})$ with $f_i,g_j\in K$. Let $v\in L^{mn}$ be the column with the $mn$ entries $a^ib^j$, where $0\le i<m$ and $0\le j<n$.
+
+  *Step 1.* There are $mn$ by $mn$ matrices $P$ and $Q$ with entries in $K$ such that $av=Pv$ and $bv=Qv$. The entry $a\cdot a^ib^j$ of $av$ is the entry $a^{i+1}b^j$ of $v$ if $i<m-1$. For $i=m-1$ it is $-\sum_kf_ka^kb^j$, a combination of entries of $v$ with coefficients in $K$. The coefficients form the rows of $P$. (In the matrix of a linear map the images of the basis are the columns. So $P$ is the transpose of the matrix that multiplication by $a$ would have there.) For $b$ the argument is the same.
+
+  *Step 2.* Each of $a+b$, $a-b$ and $ab$ is a root of a monic polynomial of degree $mn$ over $K$. We have $(a+b)v=(P+Q)v$, $(a-b)v=(P-Q)v$, and $abv=a(Qv)=Q(av)=QPv$, since $a$ is a scalar. Let $c$ be one of the three elements and $R$ the matrix that belongs to it. Then $Nv=0$ for $N=cI-R$. Every square matrix $N$ has an adjugate matrix, for which $\operatorname{adj}(N)N=\det(N)I$ [[lin.exterior.adjugate]]. So $\det(N)\,v=\operatorname{adj}(N)Nv=0$. The entry of $v$ for $i=j=0$ is $1$. So $\det(cI-R)=0$. This says that $c$ is a root of the characteristic polynomial $\chi_R$, which is monic of degree $mn$ and has coefficients in $K$.
+
+  *Step 3.* If $b\ne0$, then $b^{-1}$ is a root of a nonzero polynomial of degree at least $1$ and at most $n$ over $K$, and $\frac ab$ is a root of a nonzero polynomial of degree at most $mn$. Divide the equation $g_0+g_1b+\cdots+g_{n-1}b^{n-1}+b^n=0$ by $b^n$. The result is
+  $$g_0(b^{-1})^n+g_1(b^{-1})^{n-1}+\cdots+g_{n-1}b^{-1}+1=0.$$
+  The polynomial $g_0X^n+\cdots+g_{n-1}X+1$ is not $0$, and it is not constant, because it has a root and its constant term is $1$. Now apply the second step to $a$ and $b^{-1}$.
+
+  *Step 4.* Part (b) holds. An element $c\in K$ is a root of $X-c$. So the set of the algebraic elements contains $K$, and by the second and third step it is closed under sums, differences, products and quotients. $\blacksquare$
+
+  *Remarks*
+
+  The proof does not need the powers $a^ib^j$ to be independent. In the second step only sums and products of the coefficients occur. So if the coefficients of two monic polynomials are integers, the equations for $a+b$ and $ab$ have integer coefficients too.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+proves: fld.extensions.algebraic-elements
+requires:
+- atom: lin.charpoly.polynomials
+  capability: apply
+  reason: The characteristic polynomial of a matrix over $K$ is monic with coefficients in $K$.
+- atom: lin.exterior.adjugate
+  capability: apply
+  reason: Conclude from $Nv=0$ that $\det(N)v=0$.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: There are $mn$ by $mn$ matrices $P$ and $Q$ with entries in $K$ such that $av=Pv$ and $bv=Qv$.
+  title: Two matrices that describe multiplication
+- id: s2
+  output: Each of $a+b$, $a-b$ and $ab$ is a root of a monic polynomial of degree $mn$ over $K$.
+  title: The sum, the difference and the product are eigenvalues
+  after:
+  - s1
+- id: s3
+  output: If $b\ne0$, then $b^{-1}$ is a root of a nonzero polynomial of degree at least $1$ and at most $n$ over
+    $K$, and $\frac ab$ is a root of a nonzero polynomial of degree at most $mn$.
+  title: Inverses satisfy the reversed equation
+- id: s4
+  output: Part (b) holds.
+  title: The algebraic elements form a field
+  after:
+  - s2
+  - s3
+hypotheses:
+- hypothesis: $a$ and $b$ are roots of nonconstant polynomials of the degrees $m$ and $n$ over $K$.
+  used_in:
+  - s1
+  - s3
+- hypothesis: $L$ is a field.
+  used_in:
+  - s3
+lean:
+  path: lean/Arche/Lessons/First/W7Extensions/AlgebraicMatrices.lean
+  declaration: Arche.Lessons.First.W7Extensions.AlgebraicMatrices.byMatrices
+  scope: Both parts, and the remark on integer coefficients (for sum, difference and product). The matrices P and
+    Q are written out with rows and columns indexed by the pairs (i,j), the adjugate gives det(cI-R)=0, and inverses
+    are treated by the reversed polynomial. No theorem on sums or products of algebraic or integral elements is
+    used.

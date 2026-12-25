@@ -1,0 +1,42 @@
+id: geo.infinity.false-two-ends.witness
+kind: witness
+cluster: geo-infinity
+status: draft
+title: Two parallel lines share both ends
+gist: With two ends for every line, parallel lines would meet twice and other lines once.
+body: |-
+  The lines $y=0$ and $y=1$ have no common point in $\mathbb R^2$. Both can be run along in the direction $(1,0)$ and in the direction $(-1,0)$. So they share both new points, and they have two common points.
+
+  *Where the argument breaks*
+
+  One wants that two points determine a line and that two lines determine a point. If parallel lines have two common points, these two points do not determine a line.
+
+  *What is true*
+
+  If the two ends of each line are taken as one point, any two different lines have exactly one common point. This is the projective completion of the plane, described in [[geo.infinity.height]]. There a direction is a subspace $Kv$, and it contains $v$ and $-v$. The plane with two ends for each line is also of use. One finds it on a sphere, where a line becomes half of a great circle. The two ends of a line are opposite points of the equator.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+refutes: geo.infinity.false-two-ends
+requires:
+- atom: geo.affine.flat
+  capability: apply
+  reason: Compare the directions of two parallel lines.
+relations:
+- relation: illuminates
+  target: geo.infinity.height
+  reason: It explains why the opposite directions $v$ and $-v$ give the same point at infinity.
+parts:
+- id: where-the-argument-breaks
+  title: Where the argument breaks
+- id: what-is-true
+  title: What is true
+lean:
+  path: lean/Arche/Lessons/First/G1Infinity/TwoEnds.lean
+  declaration: Arche.Lessons.First.G1Infinity.TwoEnds.two_ends
+  scope: The new points are the non-zero vectors of the real plane up to positive factors, and a line gets those
+    along which one can run on it. The lines y=0 and y=1 have no common point in the plane and exactly two common
+    new points, so the claim is false. Separate theorems in the same file show that parallel lines always meet twice
+    and other lines once, and that in the projective completion of a plane over any field two different lines have
+    exactly one common point. The closing remark on the sphere is not formalised.

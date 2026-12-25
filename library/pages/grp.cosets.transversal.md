@@ -1,7 +1,9 @@
 ---
 id: grp.cosets.transversal
 status: draft
-reading: dev.grp.cosets.lagrange.equal-cosets
+reading:
+  - id: dev.grp.cosets.transversals.coordinates
+    says: What a good choice brings, and what no choice can avoid.
 says: |-
   Let $H$ be a subgroup of a group $G$. A *left transversal* of $H$ in $G$ is a subset $T$ of $G$ that contains exactly one
   element of each left coset of $H$. A *right transversal* contains exactly one element of each right coset.
@@ -67,9 +69,15 @@ neighbours:
 ## One from each
 
 :::note
-![transversal]
-*You do this all the time.* Whoever writes “remainder $2$” has chosen a number in place of a coset. Here a less usual choice for $3\mathbb{Z}$.
+![weekdays]
+*Two choices.* The next seven days, in the first row, are one transversal. The ringed days are another. Each column has one of each.
 :::
+
+What day of the week is it in a hundred days? Nobody counts to a hundred. A hundred is $98 + 2$, and $98$ days are fourteen weeks. So it is the same day as the day after tomorrow.
+
+The days from today on, counted $0, 1, 2, \dots$, and the days before it fall into seven classes, one for each day of the week. They are the cosets of $7\mathbb{Z}$. To speak of a class we took one day from it, and took the nearest: $0, 1, \dots, 6$. That is a transversal. Is it the right one? The question has no answer. The days $0, 8, 16, 24, 32, 40, 48$ would do as well, since they too fall on seven different days of the week. A transversal is always a choice, and one has to ask what depends on it.
+
+Many familiar rules are such choices.
 
 | $G$ | $H$ | A transversal | How a $g$ is written |
 | --- | --- | --- | --- |

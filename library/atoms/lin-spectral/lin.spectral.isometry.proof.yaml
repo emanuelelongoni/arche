@@ -1,0 +1,62 @@
+id: lin.spectral.isometry.proof
+kind: proof
+cluster: lin-spectral
+status: draft
+title: Once around the five conditions
+gist: Lengths determine the inner product, and a basis is enough to test lengths.
+body: |-
+  *The argument*
+
+  *Step 1.* The first condition implies the second. By [[lin.nearest.polarisation]] the inner product of two vectors is a combination of squares of lengths of combinations of the two, with coefficients that do not depend on the vectors. Since $T$ is linear and keeps lengths, $\langle Tv,Tw\rangle$ and $\langle v,w\rangle$ are the same combination of the same numbers.
+
+  *Step 2.* The second condition implies the third. For all $v,w$ we have $\langle v,T^*Tw\rangle=\langle Tv,Tw\rangle=\langle v,w\rangle$. So $T^*Tw-w$ is orthogonal to every $v$, and it is $0$.
+
+  *Step 3.* The third condition implies the fourth, and the fourth implies the fifth. If $e_1,\ldots,e_n$ is an orthonormal basis, then $\langle Te_i,Te_j\rangle=\langle e_i,T^*Te_j\rangle=\langle e_i,e_j\rangle$. So the images are orthonormal. Orthonormal vectors are independent, and there are $n$ of them, so they form a basis. The space $V$ has an orthonormal basis, so the fifth condition follows.
+
+  *Step 4.* The fifth condition implies the first. Let $e_1,\ldots,e_n$ be an orthonormal basis with orthonormal images. For $v=\sum_ix_ie_i$ we have $Tv=\sum_ix_iTe_i$. By orthonormality both $\|v\|^2$ and $\|Tv\|^2$ are equal to $\sum_i|x_i|^2$.
+
+  *Step 5.* Eigenvalues and determinant have absolute value $1$. If $Tv=\lambda v$ with $v\ne0$, then $\|v\|=\|Tv\|=|\lambda|\,\|v\|$, so $|\lambda|=1$. Let $A$ be the matrix of $T$ in an orthonormal basis. Then $A^*A=I$, and $\det A^*=\overline{\det A}$. So $|\det A|^2=1$. $\blacksquare$
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+proves: lin.spectral.isometry
+requires:
+- atom: lin.nearest.polarisation
+  capability: apply
+  reason: Compute an inner product from lengths.
+- atom: lin.spectral.adjoint
+  capability: apply
+  reason: Move an operator across the inner product, and write the matrix of the adjoint.
+- atom: lin.spectral.orthonormal-basis
+  capability: apply
+  reason: Know that an orthonormal basis exists.
+- atom: grp.linear.determinant-laws
+  capability: apply
+  reason: Compute the determinant of a product.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The first condition implies the second.
+  title: From lengths to inner products
+- id: s2
+  output: The second condition implies the third.
+  title: From inner products to the adjoint
+- id: s3
+  output: The third condition implies the fourth, and the fourth implies the fifth.
+  title: Orthonormal bases
+- id: s4
+  output: The fifth condition implies the first.
+  title: Back to lengths
+- id: s5
+  output: Eigenvalues and determinant have absolute value $1$.
+  title: Eigenvalues and determinant
+lean:
+  path: lean/Arche/Lessons/First/L2Spectral/Isometry.lean
+  declaration: Arche.Lessons.First.L2Spectral.Isometry.isometry
+  scope: The equivalence of (a) to (e) over ℝ and ℂ in finite dimension, proved in the circle (a), (b), (c), (d),
+    (e), (a) of the text, and |λ| = 1 for every eigenvalue and |det T| = 1. An orthonormal basis is an orthonormal
+    list that spans V. The polarisation identity, the adjoint with its conjugate transposed matrix, and the existence
+    of an orthonormal basis are taken from Mathlib.

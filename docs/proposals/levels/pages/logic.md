@@ -376,7 +376,7 @@ How large, in what order, and at what price.
 2. **What does choice make that nobody can show?** 6 atoms.
    - *Needs, traced:* [In how many forms does choice appear?](#choice)
 3. **Which theorems of other fields are choice in disguise?** *(bridge)* 4 atoms.
-   - *Needs, traced:* [Why is there always a basis?](linear.md#basis) · [How do local facts become finite ones?](topology.md#compact) · [What does a choice function give?](#maps) · [Which functions vanish everywhere?](rings.md#spectrum)
+   - *Needs, traced:* [Why is there always a basis?](linear.md#basis) · [How do local facts become finite ones?](topology.md#compact) · [Can a space be found again in its ring of functions?](rings.md#ideal-points) · [What does a choice function give?](#maps)
    - Joins: [What does compactness let one do?](topology.md#compact) · [What shape do the prime ideals of a ring make?](rings.md#spectrum) · [What does a choice of basis let one say, and what does it hide?](linear.md#basis)
 
 <a id="order-laws"></a>

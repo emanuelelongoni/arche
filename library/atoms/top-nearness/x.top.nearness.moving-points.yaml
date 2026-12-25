@@ -1,0 +1,32 @@
+id: x.top.nearness.moving-points
+kind: problem
+cluster: top-nearness
+status: draft
+title: Which points of a space look alike?
+gist: Let the homeomorphisms of a space move its points, and find the orbits for the line and for an interval with
+  its ends.
+body: |-
+  The group $\operatorname{Homeo}(X)$ of the homeomorphisms of a space $X$ to itself acts on the points of $X$ by $f\cdot x=f(x)$.
+
+  (a) Show that for $X=\mathbb R$ there is only one orbit.
+
+  (b) Find the orbits for $X=[0,1]$.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+requires:
+- atom: top.nearness.homeomorphism-tests
+  capability: read
+  reason: The homeomorphisms of a space form a group.
+- atom: grp.actions.orbits-partition
+  capability: read
+  reason: Know the orbits of an action.
+exercises:
+- atom: top.nearness.homeomorphism-tests
+  capability: apply
+- atom: grp.actions.orbits-partition
+  capability: recognise
+cue: unnamed
+difficulty:
+- idea

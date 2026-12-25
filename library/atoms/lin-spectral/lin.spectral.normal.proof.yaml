@@ -1,0 +1,63 @@
+id: lin.spectral.normal.proof
+kind: proof
+cluster: lin-spectral
+status: draft
+title: A normal triangular matrix is diagonal
+gist: The length of a column and the length of the row with the same number agree, and this empties the matrix row
+  by row.
+body: |-
+  *The idea*
+
+  In an upper triangular matrix the first column is $0$ outside the diagonal, and the first row need not be. For a normal operator both have the same length. So the first row is $0$ outside the diagonal as well. Then go on with the second row.
+
+  *The argument*
+
+  *Step 1.* The first condition implies the third. Let $T$ be normal, and let $e_1,\ldots,e_n$ be an orthonormal basis in which $T$ has an upper triangular matrix with the entries $a_{ij}$. We show by induction on $k$ that $a_{kj}=0$ for all $j>k$. Suppose that this holds for all rows with a smaller number than $k$. Then column $k$ has the entry $0$ at every place above the diagonal, and below the diagonal as well. So $Te_k=a_{kk}e_k$ and $\|Te_k\|^2=|a_{kk}|^2$. The matrix of $T^*$ is the conjugate transpose, so $T^*e_k=\sum_{j\ge k}\overline{a_{kj}}\,e_j$ and $\|T^*e_k\|^2=\sum_{j\ge k}|a_{kj}|^2$. The two lengths are equal [[lin.channels.equal-norms]]. Hence $\sum_{j>k}|a_{kj}|^2=0$.
+
+  *Step 2.* The third condition implies the second. By [[lin.spectral.schur]] there is an orthonormal basis in which the matrix of $T$ is upper triangular. By the third condition it is diagonal, which says that the vectors of the basis are eigenvectors.
+
+  *Step 3.* The second condition implies the first. In an orthonormal basis of eigenvectors the matrix of $T$ is diagonal, and so is its conjugate transpose, the matrix of $T^*$. Diagonal matrices commute.
+
+  *Step 4.* Self-adjoint operators and operators with $T^*T=1$ are normal. If $T^*=T$, both products are $T^2$. If $T^*T=1$, then $T$ is injective, so it is invertible because $V$ has finite dimension, and $T^*=T^{-1}$. So $TT^*=1$ too. $\blacksquare$
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+proves: lin.spectral.normal
+requires:
+- atom: lin.spectral.schur
+  capability: apply
+  reason: Find an orthonormal basis in which the matrix is upper triangular.
+- atom: lin.channels.equal-norms
+  capability: apply
+  reason: Compare the lengths of the images of a vector under the operator and its adjoint.
+- atom: lin.spectral.adjoint
+  capability: apply
+  reason: Write the matrix of the adjoint as the conjugate transpose.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The first condition implies the third.
+  title: A normal operator has no triangular matrix except diagonal ones
+- id: s2
+  output: The third condition implies the second.
+  title: From triangular matrices to a basis
+- id: s3
+  output: The second condition implies the first.
+  title: Diagonal matrices commute
+- id: s4
+  output: Self-adjoint operators and operators with $T^*T=1$ are normal.
+  title: The two special cases
+lean:
+  path: lean/Arche/Lessons/First/L2Spectral/Normal.lean
+  declaration: Arche.Lessons.First.L2Spectral.Normal.normal
+  scope: 'All three equivalences and the two special cases T* = T and T*T = 1, for a complex inner product space
+    of finite dimension n ≥ 0; (c) speaks of all orthonormal bases indexed by 1,…,n in their order. The four steps
+    follow the prose: induction on the row with the equal lengths of Teₖ and T*eₖ, Schur''s triangular form, commuting
+    diagonal matrices, and injective implies invertible. Schur''s form and the equal lengths are imported from the
+    certificates of lin.spectral.schur.proof and lin.channels.equal-norms.proof; Mathlib''s spectral theorems are
+    not used.'

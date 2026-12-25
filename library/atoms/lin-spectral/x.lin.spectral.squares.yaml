@@ -1,0 +1,25 @@
+id: x.lin.spectral.squares
+kind: problem
+cluster: lin-spectral
+status: draft
+title: Eigenvalues and entries
+gist: The squares of the eigenvalues add up to at most the squares of the entries, and equality has a meaning.
+body: |-
+  Let $A$ be a complex $n$ by $n$ matrix with the entries $a_{ij}$, and let $\lambda_1,\ldots,\lambda_n$ be the roots of its characteristic polynomial, each listed as often as its multiplicity.
+
+  (a) Show that $|\lambda_1|^2+\cdots+|\lambda_n|^2\le\sum_{i,j}|a_{ij}|^2$.
+
+  (b) Show that equality holds if and only if $A^*A=AA^*$.
+
+  (c) Let $N$ be normal with $N^k=0$ for some $k\ge1$. What is $N$?
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+requires:
+- atom: lin.spectral.schur
+  capability: apply
+  reason: Make a matrix upper triangular in an orthonormal basis.
+- atom: lin.spectral.normal
+  capability: apply
+  reason: Recognise normal operators by a diagonal matrix.

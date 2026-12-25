@@ -1,0 +1,58 @@
+id: comb.walks.eg-knights
+kind: example
+cluster: comb-walks
+status: draft
+title: Four knights on a small board
+gist: Drawn as a graph, the board becomes a ring on which nobody can overtake.
+body: |-
+  *The question*
+
+  On a board with $3\times3$ cells two white knights stand in the upper corners and two black ones in the lower corners. A knight moves two cells in one direction and one cell sideways, and only to an empty cell. Can the knights reach a position with the white ones in the lower corners and the black ones in the upper ones? Can they reach one in which equal colours stand in opposite corners?
+
+  *The graph*
+
+  Number the cells row by row, $1,2,3$, then $4,5,6$, then $7,8,9$. Join two cells if a knight can move from one to the other. The cell $5$ has no neighbour. The other eight form one cycle
+  $$1,\ 6,\ 7,\ 2,\ 9,\ 4,\ 3,\ 8,\ 1.$$
+  The knights move along this ring to neighbouring empty places. None can pass another one. So the order of the four knights around the ring never changes.
+
+  *The answers*
+
+  At the beginning the corners $1,7,9,3$ are met in this order around the ring, with the colours white, black, black, white. If each knight moves four places forward, white stands on $9$ and $7$ and black on $3$ and $1$. This is the first of the two positions in question. It can be reached in $16$ moves: let all knights in turn move by one place, and do this four times. It cannot be done in fewer moves. At the beginning the two white knights follow each other on the ring, from $3$ to $1$, with no black one between them, and the black ones from $7$ to $9$. At the end the white corners follow each other in the order $7,9$ and the black ones in the order $3,1$. So the knight on $3$ goes to $7$, the one on $1$ to $9$, the one on $7$ to $3$ and the one on $9$ to $1$. Each one ends at the opposite place of the ring, which is four moves away.
+
+  If equal colours stand in opposite corners, the colours around the ring alternate, white, black, white, black. The order never changes, so such a position cannot be reached.
+
+  *A second graph*
+
+  Take all positions of the four knights on the ring as vertices, and join two positions if one move leads from one to the other. The order of the colours around the ring is a function on this graph that has the same value at neighbours. It is not constant. So by part (c) of [[comb.walks.connected]] the graph of positions is not connected.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+requires:
+- atom: comb.graphs.graph
+  capability: read
+  reason: The cells are vertices, and the moves of a knight are edges.
+- atom: comb.walks.connected
+  capability: apply
+  reason: A function that no move changes shows that some positions cannot be reached.
+parts:
+- id: the-question
+  title: The question
+- id: the-graph
+  title: The graph
+- id: the-answers
+  title: The answers
+- id: a-second-graph
+  title: A second graph
+lean:
+  path: lean/Arche/Lessons/First/W9Graphs/Knights.lean
+  declaration: Arche.Lessons.First.W9Graphs.Knights.knights
+  scope: Positions are injective placements of four named knights on the nine cells. The ring of eight cells and
+    the isolated cell 5 are checked cell by cell, in the separate lemmas ring_numbers, ring_jump and middle. That
+    nobody passes is the invariant x₀<x₁<x₂<x₃<x₀+8 for the numbers of places gone along the ring, proved for each
+    single move; it gives the 16 moves as a lower bound, the final corner of each knight, and that equal colours
+    never stand in opposite corners. The 16 moves of the text are given explicitly. White below is read as white
+    on 7 and 9. For the last section, the graph has the positions with all four knights on the ring as vertices
+    and single moves as edges. The order of the colours is the list of colours met on a round of the ring, up to
+    rotation; it is proved equal at neighbours, it differs between the first position and one with alternating colours,
+    and part (c) of comb.walks.connected then gives that the graph is not connected.

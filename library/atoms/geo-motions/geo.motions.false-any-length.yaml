@@ -1,0 +1,17 @@
+id: geo.motions.false-any-length
+kind: refuted-claim
+cluster: geo-motions
+status: draft
+title: Are maps that keep distances affine for every kind of distance?
+gist: If distances are measured by the larger of the two coordinates, there are more shortest ways, and one may
+  ask whether the theorem survives.
+body: On $\mathbb R^2$ let the length of a vector be $\|(x,y)\|=\max(|x|,|y|)$. Every map $f:\mathbb R\to\mathbb
+  R^2$ with $\|f(s)-f(t)\|=|s-t|$ for all $s,t\in\mathbb R$ is affine.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+requires:
+- atom: geo.affine.map
+  capability: read
+  reason: Know what an affine map is.

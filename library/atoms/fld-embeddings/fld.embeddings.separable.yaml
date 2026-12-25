@@ -1,0 +1,34 @@
+id: fld.embeddings.separable
+kind: definition
+cluster: fld-embeddings
+status: draft
+title: Separable extensions and perfect fields
+gist: An element is separable if its minimal polynomial has no multiple root, and a field is perfect if this is
+  always so.
+body: |-
+  Let $L/K$ be an extension of fields. An element $a\in L$ is *separable* over $K$ if it is algebraic over $K$ and its minimal polynomial over $K$ has only simple roots, in every extension of $K$ [[ring.multiple.simple]]. The extension $L/K$ is *separable* if every element of $L$ is separable over $K$. A field $K$ is *perfect* if every algebraic extension of $K$ is separable.
+
+  The definition is made for counting. A polynomial of degree $n$ has $n$ roots in a field over which it splits, but some of them may coincide. For a separable element they do not, so the number of roots that an embedding into a large field can choose for the element is the degree.
+
+  For example, $\sqrt2$ is separable over $\mathbb Q$, because $X^2-2$ has the two different roots $\sqrt2$ and $-\sqrt2$. Every field of characteristic $0$ is perfect [[fld.embeddings.perfect]]. So a multiple root of a minimal polynomial occurs only in characteristic $p>0$, and the standard case is the $p$th root of a variable [[fld.embeddings.false-count.witness]].
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+requires:
+- atom: ring.multiple.simple
+  capability: read
+  reason: The definition uses polynomials all of whose roots are simple.
+- atom: fld.extensions.one-element
+  capability: read
+  reason: It is applied to the minimal polynomial of an element.
+- atom: fld.indets.algebraic
+  capability: read
+  reason: Only algebraic elements can be separable.
+relations:
+- relation: illuminates
+  target: fld.embeddings.perfect
+  reason: It decides over which fields the definition is needed at all.
+- relation: illuminates
+  target: fld.embeddings.false-count.witness
+  reason: The standard element that is not separable.

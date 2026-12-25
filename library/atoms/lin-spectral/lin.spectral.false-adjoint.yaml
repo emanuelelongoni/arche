@@ -1,0 +1,20 @@
+id: lin.spectral.false-adjoint
+kind: refuted-claim
+cluster: lin-spectral
+status: draft
+title: Has every operator an adjoint?
+gist: In a space of infinite dimension an operator can fail to have an adjoint.
+body: Let $V$ be an inner product space over $\mathbb R$, and let $T$ be an operator on $V$. Then there is an operator
+  $A$ on $V$ with $\langle Tx,y\rangle=\langle x,Ay\rangle$ for all $x,y\in V$.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+requires:
+- atom: lin.rail.adjoint
+  capability: read
+  reason: Know what an adjoint of an operator is.
+relations:
+- relation: contrasts-with
+  target: lin.spectral.adjoint
+  reason: There the space has finite dimension.

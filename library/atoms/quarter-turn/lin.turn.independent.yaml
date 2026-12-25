@@ -2,6 +2,8 @@ id: lin.turn.independent
 kind: statement
 cluster: quarter-turn
 status: draft
+title: Eigenvectors for different eigenvalues are independent
+gist: No eigenvector is a combination of eigenvectors that belong to other eigenvalues.
 body: |-
   Let $V$ be a vector space over a field $K$, of any dimension, and let $T \colon V \to V$ be a linear operator. Let $\lambda_1, \dots, \lambda_m \in K$ be pairwise distinct, and let $(\lambda_i, v_i)$ be an eigenpair of $T$ for each $i$. So $v_i \ne 0$ and $T(v_i) = \lambda_i v_i$.
 
@@ -19,5 +21,5 @@ requires:
   reason: Read an eigenpair as a scalar and a nonzero vector that T multiplies by it.
 - atom: lin.coords.basis
   capability: read
-  reason: Read independence of an indexed family, the empty one included, as the statement that only the
-    zero coefficients give the zero vector.
+  reason: Read independence of an indexed family, the empty one included, as the statement that only the zero coefficients
+    give the zero vector.

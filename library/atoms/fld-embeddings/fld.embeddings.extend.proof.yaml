@@ -1,0 +1,61 @@
+id: fld.embeddings.extend.proof
+kind: proof
+cluster: fld-embeddings
+status: draft
+title: One generator after the other
+gist: At each step the minimal polynomial over the field reached so far divides the given polynomial, so it has
+  a root in the target.
+body: |-
+  *The argument*
+
+  Put $K_i=K(a_1,\ldots,a_i)$, so $K_0=K$ and $K_r=L$.
+
+  *Step 1.* If $E$ is a field with $K\subseteq E\subseteq L$, and $\tau:E\to\Omega$ extends $\sigma$, then $\tau$ extends to $E(a_i)$ for every $i$. Let $m$ be the minimal polynomial of $a_i$ over $E$. It divides $f_i$ in $E[X]$, say $f_i=mh$. So $f_i^\sigma=f_i^\tau=m^\tau h^\tau$. The left side is a product of factors of degree $1$. A root of $m^\tau$ is needed. The polynomial $m^\tau$ is a divisor of positive degree of a product of polynomials of degree $1$ over the field $\Omega$, so by unique factorisation in $\Omega[X]$ it is itself such a product, and it has a root in $\Omega$. By [[fld.embeddings.one-root]] $\tau$ extends to $E(a_i)$.
+
+  *Step 2.* The embedding $\sigma$ extends to $L$. Start with $K_0=K$ and apply the first step to $E=K_0,K_1,\ldots,K_{r-1}$ in turn.
+
+  *Step 3.* If $K\subseteq M\subseteq L$, then every embedding $\tau:M\to\Omega$ that extends $\sigma$ extends to $L$. We have $L=M(a_1,\ldots,a_r)$. Start with $E=M$ and apply the first step $r$ times. $\blacksquare$
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+proves: fld.embeddings.extend
+requires:
+- atom: fld.embeddings.one-root
+  capability: apply
+  reason: An embedding extends to one more element if the carried minimal polynomial has a root.
+- atom: fld.extensions.minimal-polynomial
+  capability: apply
+  reason: The minimal polynomial over a middle field divides $f_i$.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: If $E$ is a field with $K\subseteq E\subseteq L$, and $\tau:E\to\Omega$ extends $\sigma$, then $\tau$
+    extends to $E(a_i)$ for every $i$.
+  title: One generator can be added
+- id: s2
+  output: The embedding $\sigma$ extends to $L$.
+  title: All generators can be added
+  after:
+  - s1
+- id: s3
+  output: If $K\subseteq M\subseteq L$, then every embedding $\tau:M\to\Omega$ that extends $\sigma$ extends to
+    $L$.
+  title: The same with a middle field
+  after:
+  - s1
+  - s2
+hypotheses:
+- hypothesis: Every $f_i^\sigma$ is a product of polynomials of degree $1$ over $\Omega$.
+  used_in:
+  - s1
+lean:
+  path: lean/Arche/Lessons/First/W7Embeddings/Extend.lean
+  declaration: Arche.Lessons.First.W7Embeddings.Extend.extend
+  scope: 'For L = K(a_1, …, a_r) with roots a_i of nonconstant f_i whose carried polynomials split over Ω: σ extends
+    to L, and every embedding of a middle field M that extends σ extends to L. As in the prose, one generator is
+    added at a time by one-root, since the minimal polynomial over the field reached divides f_i; step 2 is the
+    induction of step 3 with M = K. The example (a finite extension of ℚ embeds into ℂ) is included, with the fundamental
+    theorem of algebra from Mathlib.'

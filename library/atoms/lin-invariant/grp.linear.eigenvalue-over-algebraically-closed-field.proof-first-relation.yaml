@@ -1,0 +1,70 @@
+id: grp.linear.eigenvalue-over-algebraically-closed-field.proof-first-relation
+kind: proof
+cluster: lin-invariant
+status: draft
+title: The first relation between the images of one vector
+gist: Follow one vector until its images become dependent, factor the relation, and take the factors off one at
+  a time.
+body: |-
+  *The idea*
+
+  No determinant is needed. In finite dimension the images of one vector satisfy some relation, and a relation is a polynomial in $T$. Over an algebraically closed field it is a product of factors $T-\lambda$, and one of these factors must send a nonzero vector to $0$.
+
+  *The argument*
+
+  Let $n$ be the dimension of $V$ and let $v\in V$ with $v\ne0$.
+
+  *Step 1.* There is a polynomial $f$ of degree at least $1$ over $K$ with $f(T)v=0$. The $n+1$ vectors $v,Tv,\ldots,T^nv$ are dependent, so $a_0v+a_1Tv+\cdots+a_nT^nv=0$ with coefficients that are not all $0$. Put $f=a_0+a_1t+\cdots+a_nt^n$. If $f$ were a constant $a_0\ne0$, we would have $a_0v=0$ and $v=0$.
+
+  *Step 2.* We have $f(T)=c\,(T-\lambda_1)(T-\lambda_2)\cdots(T-\lambda_m)$ with $c\ne0$ and $m\ge1$. Since $K$ is algebraically closed, $f=c(t-\lambda_1)\cdots(t-\lambda_m)$. Putting $T$ for $t$ respects products, because powers of $T$ commute with each other.
+
+  *Step 3.* $T$ has an eigenvector. Put $w_m=v$ and $w_{i-1}=(T-\lambda_i)w_i$ for $i=m,m-1,\ldots,1$. Then $c\,w_0=f(T)v=0$, so $w_0=0$, while $w_m\ne0$. So there is an index $i$ with $w_i\ne0$ and $w_{i-1}=0$. This says $Tw_i=\lambda_iw_i$. $\blacksquare$
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+proves: grp.linear.eigenvalue-over-algebraically-closed-field
+requires:
+- atom: grp.linear.linear-independence
+  capability: apply
+  reason: Find a relation between more vectors than the dimension allows.
+- atom: lin.cyclic.evaluation
+  capability: read
+  reason: Know what it means to put an operator into a polynomial.
+relations:
+- relation: contrasts-with
+  target: grp.linear.eigenvalue-over-algebraically-closed-field.proof-root-of-the-characteristic-polynomial
+  reason: That proof needs a determinant, and this one only the dimension.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: There is a polynomial $f$ of degree at least $1$ over $K$ with $f(T)v=0$.
+  title: A polynomial kills the vector
+- id: s2
+  output: We have $f(T)=c\,(T-\lambda_1)(T-\lambda_2)\cdots(T-\lambda_m)$ with $c\ne0$ and $m\ge1$.
+  title: The polynomial factors
+  after:
+  - s1
+- id: s3
+  output: $T$ has an eigenvector.
+  title: The last factor before zero
+  after:
+  - s2
+hypotheses:
+- hypothesis: $V$ is not $\{0\}$ and has finite dimension.
+  used_in:
+  - s1
+- hypothesis: $K$ is algebraically closed.
+  used_in:
+  - s2
+lean:
+  path: lean/Arche/Lessons/First/L2Invariant/Existence.lean
+  declaration: Arche.Lessons.First.L2Invariant.Existence.first_relation
+  scope: The full statement, for a nonzero space of finite dimension over an algebraically closed field. The proof
+    takes a relation between v, Tv, …, Tⁿv, factors the polynomial into linear factors, and takes them off one at
+    a time; the choice of the index i in step 3 is an induction on the list of factors. No determinant or minimal
+    polynomial is used.

@@ -16,7 +16,7 @@ body: |-
 
   *Step 2.* Part (a) holds. In the space $D$ every subset is closed, so every subset is open, and the function $x_n\mapsto c_n$ on $D$ is continuous. The space $X$ is normal by [[top.compact.urysohn-metric]], which gives a function for two nonempty closed sets, and if one of them is empty a constant will do. The set $D$ is closed. By [[top.functions.normal-tests]] (d) the function extends to $X$.
 
-  *Step 3.* Part (b) holds. If $X$ is not compact, take $c_n=n$ in (a). The function is not bounded. If $X$ is compact and not empty and $f:X\to\mathbb R$ is continuous, then the open sets where $|f|<n$, for $n=1,2,\dots$, cover $X$. Finitely many of them cover $X$, and the largest of these $n$ is a bound. $\blacksquare$
+  *Step 3.* Part (b) holds. If $X$ is not compact, take $c_n=n$ in (a). The function is not bounded. On the empty space every function is bounded. If $X$ is compact and not empty and $f:X\to\mathbb R$ is continuous, then the open sets where $|f|<n$, for $n=1,2,\dots$, cover $X$. Finitely many of them cover $X$, and the largest of these $n$ is a bound. $\blacksquare$
 source:
   path: docs/commissions/next-designs/README.md
   original: true
@@ -52,3 +52,10 @@ steps:
   title: Bounded functions
   after:
   - s2
+lean:
+  path: lean/Arche/Lessons/Next/N4Functions/BoundedCompact.lean
+  declaration: Arche.Lessons.Next.N4Functions.BoundedCompact.boundedCompact
+  scope: 'Both parts for every metric space, in the steps of the prose: a sequence without a convergent subsequence,
+    repetitions left out, every set of its points closed, extension by part (d) of the four tests, and a finite
+    subcover for the bound. Taken from Mathlib are that compact and sequentially compact agree and that metric spaces
+    are normal, which the prose cites.'

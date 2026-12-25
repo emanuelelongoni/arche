@@ -147,32 +147,103 @@ theorem outside {a b : ℝ} (h : a < b) : ∃ y ∈ Ioo a b, y ∉ K := by
   by_contra! all
   exact (Cardinal.Real.Ioo_countable_iff.not.mpr (not_le.mpr h)) ((countable_range _).mono all)
 
-/-- No function sees this: a continuous `f` has `f(1/n) → f(0)`. -/
-theorem function_limit {f : Line → ℝ} (hf : Continuous f) :
-    Tendsto (fun n => f (seq n)) atTop (𝓝 (f (pt 0))) := by
-  refine Metric.tendsto_atTop.mpr fun r hr => ?_
+/-- The estimate at `0`: for a continuous `f` and `r > 0` there is `ε > 0` with
+`|f(y) - f(0)| < r` whenever `|y| < ε`, whether `y` is in `K` or not. -/
+theorem near_zero {f : Line → ℝ} (hf : Continuous f) {r : ℝ} (hr : 0 < r) :
+    ∃ ε > 0, ∀ y : ℝ, |y| < ε → |f (pt y) - f (pt 0)| < r := by
   have near (p : Line) : IsOpen {y | |f y - f p| < r / 2} :=
     isOpen_lt (hf.sub continuous_const).abs continuous_const
   have self (p : Line) : p ∈ {y | |f y - f p| < r / 2} := by
     change |f p - f p| < r / 2
     rw [sub_self, abs_zero]; exact half_pos hr
   obtain ⟨ε, hε, h0⟩ := around_zero (near (pt 0)) (self _)
-  obtain ⟨N, hN⟩ := exists_nat_one_div_lt hε
-  refine ⟨N, fun n hn => ?_⟩
-  have hpos : (0 : ℝ) < 1 / ((n : ℝ) + 1) := Nat.one_div_pos_of_nat
-  have hlt : 1 / ((n : ℝ) + 1) < ε := (Nat.one_div_le_one_div hn).trans_lt hN
-  obtain ⟨a, b, ha, hb, h1⟩ := around_K (near (seq n)) ⟨n, rfl⟩ (self _)
+  refine ⟨ε, hε, fun k hk => ?_⟩
+  by_cases hkK : k ∈ K
+  swap
+  · exact (h0 k hk hkK).trans (half_lt_self hr)
+  have hpos : 0 < k := by
+    obtain ⟨n, rfl⟩ := hkK
+    exact Nat.one_div_pos_of_nat
+  have hlt : k < ε := (le_abs_self k).trans_lt hk
+  obtain ⟨a, b, ha, hb, h1⟩ := around_K (near (pt k)) hkK (self _)
   obtain ⟨y, hy, hyK⟩ := outside (max_lt (lt_min hb hlt |>.trans_le' ha.le) (lt_min
     (hpos.trans hb) hε) : max a 0 < min b ε)
   have y0 : 0 < y := (le_max_right a 0).trans_lt hy.1
   have e0 : |f (pt y) - f (pt 0)| < r / 2 :=
     h0 y (by rw [abs_of_pos y0]; exact hy.2.trans_le (min_le_right _ _)) hyK
-  have e1 : |f (pt y) - f (seq n)| < r / 2 :=
+  have e1 : |f (pt y) - f (pt k)| < r / 2 :=
     h1 y ⟨(le_max_left a 0).trans_lt hy.1, hy.2.trans_le (min_le_left _ _)⟩
-  rw [Real.dist_eq]
-  have := abs_sub_le (f (seq n)) (f (pt y)) (f (pt 0))
-  rw [abs_sub_comm (f (seq n)) (f (pt y))] at this
+  have := abs_sub_le (f (pt k)) (f (pt y)) (f (pt 0))
+  rw [abs_sub_comm (f (pt k)) (f (pt y))] at this
   linarith
+
+/-- No function sees this: a continuous `f` has `f(1/n) → f(0)`. -/
+theorem function_limit {f : Line → ℝ} (hf : Continuous f) :
+    Tendsto (fun n => f (seq n)) atTop (𝓝 (f (pt 0))) := by
+  refine Metric.tendsto_atTop.mpr fun r hr => ?_
+  obtain ⟨ε, hε, h⟩ := near_zero hf hr
+  obtain ⟨N, hN⟩ := exists_nat_one_div_lt hε
+  refine ⟨N, fun n hn => ?_⟩
+  have hpos : (0 : ℝ) < 1 / ((n : ℝ) + 1) := Nat.one_div_pos_of_nat
+  rw [Real.dist_eq]
+  exact h _ (by rw [abs_of_pos hpos]; exact (Nat.one_div_le_one_div hn).trans_lt hN)
+
+/-- Some interval around `p ≠ 0` contains no point of `K` except perhaps `p` itself. -/
+theorem isolated {p : ℝ} (hp : p ≠ 0) :
+    ∃ a b, a < p ∧ p < b ∧ ∀ y ∈ Ioo a b, y ∈ K → y = p := by
+  rcases hp.lt_or_gt with neg | pos
+  · refine ⟨p - 1, 0, by linarith, neg, fun y hy hK => ?_⟩
+    obtain ⟨n, rfl⟩ := hK
+    exact absurd hy.2 (not_lt.mpr Nat.one_div_pos_of_nat.le)
+  · -- only finitely many fractions are larger than `p / 2`
+    obtain ⟨N, hN⟩ := exists_nat_one_div_lt (half_pos pos)
+    let F : Set ℝ := (fun n : ℕ => 1 / ((n : ℝ) + 1)) '' Iio N \ {p}
+    have fin : F.Finite := ((finite_Iio N).image _).sdiff
+    have nhds : Fᶜ ∩ Ioi (p / 2) ∈ 𝓝 p :=
+      inter_mem (fin.isClosed.isOpen_compl.mem_nhds fun h => h.2 rfl)
+        (Ioi_mem_nhds (half_lt_self pos))
+    obtain ⟨a, b, hab, sub⟩ := mem_nhds_iff_exists_Ioo_subset.mp nhds
+    refine ⟨a, b, hab.1, hab.2, fun y hy hK => ?_⟩
+    obtain ⟨n, rfl⟩ := hK
+    by_contra ne
+    refine (sub hy).1 ⟨⟨n, ?_, rfl⟩, ne⟩
+    by_contra hn
+    have h1 : 1 / ((n : ℝ) + 1) ≤ 1 / ((N : ℝ) + 1) := Nat.one_div_le_one_div (not_lt.mp hn)
+    have h2 : p / 2 < 1 / ((n : ℝ) + 1) := (sub hy).2
+    linarith
+
+/-- An open set that contains `p ≠ 0` contains an interval around `p`. -/
+theorem around_other {U : Set Line} (hU : IsOpen U) {p : ℝ} (hp : p ≠ 0) (h : pt p ∈ U) :
+    ∃ a b, a < p ∧ p < b ∧ ∀ y ∈ Ioo a b, pt y ∈ U := by
+  obtain ⟨S, ⟨a, b, hS⟩, hx, sub⟩ := isOpen_iff.mp hU _ h
+  rcases hS with rfl | rfl
+  · exact ⟨a, b, hx.1, hx.2, fun y hy => sub hy⟩
+  · obtain ⟨c, e, hc, he, only⟩ := isolated hp
+    refine ⟨max a c, min b e, max_lt hx.1.1 hc, lt_min hx.1.2 he, fun y hy => sub ⟨?_, ?_⟩⟩
+    · exact ⟨(le_max_left a c).trans_lt hy.1, hy.2.trans_le (min_le_left b e)⟩
+    · intro hK
+      have eq : y = p :=
+        only y ⟨(le_max_right a c).trans_lt hy.1, hy.2.trans_le (min_le_right b e)⟩ hK
+      exact hx.2 (eq ▸ hK)
+
+/-- The functions are the old ones: a real function is continuous for the new topology if and only
+if it is continuous in the usual sense. -/
+theorem old_functions (f : Line → ℝ) : Continuous f ↔ Continuous fun x : ℝ => f (pt x) := by
+  constructor
+  · intro hf
+    refine continuous_iff_continuousAt.mpr fun p => Metric.tendsto_nhds.mpr fun r hr => ?_
+    by_cases hp : p = 0
+    · subst hp
+      obtain ⟨ε, hε, h⟩ := near_zero hf hr
+      filter_upwards [Metric.ball_mem_nhds (0 : ℝ) hε] with y hy
+      rw [Real.dist_eq]
+      exact h y (by rwa [Metric.mem_ball, Real.dist_eq, sub_zero] at hy)
+    · obtain ⟨a, b, ha, hb, h⟩ := around_other (Metric.isOpen_ball.preimage hf) hp
+        (Metric.mem_ball_self hr : f (pt p) ∈ Metric.ball (f (pt p)) r)
+      filter_upwards [Ioo_mem_nhds ha hb] with y hy
+      exact h y hy
+  · intro hf
+    exact hf.comp val_continuous
 
 /-- No cube contains the space: the sequence would converge in each coordinate, hence in the cube,
 hence in the space. -/
@@ -206,7 +277,8 @@ theorem not_regular : ¬CR Line := by
 
 /-- Certifies `top.functions.false-points-enough.witness`. In the space `Line` functions to `[0,1]`
 tell any two points apart, and it embeds in no cube. The sequence `1/n` does not converge to `0`,
-although `f(1/n) → f(0)` for every continuous real function `f`. The set `K` is closed, but a
+although `f(1/n) → f(0)` for every continuous real function `f`. A real function is continuous for
+the new topology if and only if it is continuous in the usual sense. The set `K` is closed, but a
 continuous function that is `0` on `K` is `0` at `0`; the space is a Hausdorff space that is not
 completely regular. So the claim is false. -/
 theorem false_points_enough :
@@ -214,14 +286,15 @@ theorem false_points_enough :
       ∀ (I : Type u) (e : Line → I → unitInterval), ¬IsEmbedding e) ∧
     (¬Tendsto seq atTop (𝓝 (pt 0)) ∧
       ∀ f : Line → ℝ, Continuous f → Tendsto (fun n => f (seq n)) atTop (𝓝 (f (pt 0)))) ∧
+    (∀ f : Line → ℝ, Continuous f ↔ Continuous fun x : ℝ => f (pt x)) ∧
     (IsClosed (val ⁻¹' K) ∧
       ∀ f : Line → ℝ, Continuous f → (∀ k ∈ K, f (pt k) = 0) → f (pt 0) = 0) ∧
     (T2Space Line ∧ ¬CR Line) ∧
     ¬∀ (X : Type) [TopologicalSpace X],
       (∀ x y : X, x ≠ y → ∃ f : C(X, unitInterval), f x ≠ f y) →
         ∃ (I : Type u) (e : X → I → unitInterval), IsEmbedding e :=
-  ⟨⟨tells_apart, no_cube⟩, ⟨seq_not, fun _ => function_limit⟩, ⟨K_closed, fun _ => zero_at_zero⟩,
-    ⟨hausdorff, not_regular⟩, fun claim => by
+  ⟨⟨tells_apart, no_cube⟩, ⟨seq_not, fun _ => function_limit⟩, old_functions,
+    ⟨K_closed, fun _ => zero_at_zero⟩, ⟨hausdorff, not_regular⟩, fun claim => by
       obtain ⟨I, e, he⟩ := claim Line tells_apart
       exact no_cube I e he⟩
 

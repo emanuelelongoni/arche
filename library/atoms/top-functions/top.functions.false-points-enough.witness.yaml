@@ -2,7 +2,7 @@ id: top.functions.false-points-enough.witness
 kind: witness
 cluster: top-functions
 status: draft
-title: The line without the fractions one over n
+title: A line on which the fractions one over n do not tend to zero
 gist: More open sets are added around zero, and the continuous functions remain the same.
 body: |-
   *The space*
@@ -50,3 +50,13 @@ parts:
   title: No cube contains it
 - id: what-fails
   title: What fails
+lean:
+  path: lean/Arche/Lessons/Next/N4Functions/FalsePoints.lean
+  declaration: Arche.Lessons.Next.N4Functions.FalsePoints.false_points_enough
+  scope: 'The refutation in full, with the topology defined as the unions of intervals (a,b) and of sets (a,b) minus
+    K: functions min(1,|x-p|) tell points apart, 1/n does not converge to 0, f(1/n) tends to f(0) for every continuous
+    real f by the two estimates of the prose, so no map to a cube is an embedding. A real function is continuous
+    for the new topology if and only if it is continuous in the usual sense: at 0 by the same two estimates, at
+    p other than 0 by an interval around p that contains no point of K except perhaps p. The last paragraph is included:
+    K is closed, a continuous function that is 0 on K is 0 at 0, and the space is Hausdorff and not completely regular.
+    That an interval contains points outside K is proved, as in the prose, by countability of K.'

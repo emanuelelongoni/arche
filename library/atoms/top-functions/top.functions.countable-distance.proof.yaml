@@ -39,3 +39,11 @@ steps:
 - id: s2
   output: If (a) holds, then (b) holds.
   title: The distances from countably many points
+lean:
+  path: lean/Arche/Lessons/Next/N4Functions/CountableDistance.lean
+  declaration: Arche.Lessons.Next.N4Functions.CountableDistance.countable_distance
+  scope: 'The equivalence of (a) and (b) and the last sentence in full: the sum converges, and d is a distance that
+    gives the topology. The functions are numbered from 0, with the weights 1/2^(n+1). Same route: uniform convergence
+    makes y -> d(x,y) continuous, so balls are open and the identity is a homeomorphism (the cited lemma, from Mathlib);
+    conversely the functions min(1,d(x,q)) for the centres q of finitely many balls of radius 1/k, with the empty
+    space treated apart.'

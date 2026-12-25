@@ -242,6 +242,7 @@ import Arche.Drills.Items.TwoRails
 import Arche.Drills.Items.SameGraph
 import Arche.Drills.Items.EveryPoint
 import Arche.Drills.Items.DigitsToTheLeft
+import Arche.Drills.Items.NoDents
 import Arche.Drills.Items.WhichNumbersAreWhole
 import Arche.Drills.Items.DeservedTopology
 import Arche.Drills.Items.TwoClimbers

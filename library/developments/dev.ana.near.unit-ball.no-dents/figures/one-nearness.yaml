@@ -1,0 +1,38 @@
+# Why all norms on R^n have the same limits. Every strut is a true dependence: what stands lower is used by what stands
+# higher.
+alt: >-
+  The proof that all lengths on R^n agree about limits, drawn as a tree. Root: finitely many coordinates. From it on the left: a length is at most C times the sum of the absolute values of the coordinates. On the right: vectors with
+  bounded coordinates pile up somewhere. Both carry the next result: a length is at least c times this sum. This and the bound on the left carry the top: all lengths agree about limits.
+caption: 'Read it from the bottom: what stands lower is used by what stands higher. For functions the ground is missing, and nothing need pile up.'
+height: {wide: 560, narrow: 640}
+ground: {wide: 400, narrow: 470}
+rooms:
+  same:
+    text: 'All lengths on $\mathbb R^n$<br>agree about limits'
+    wide: [50, 60, 40, 90]
+    narrow: [50, 62, 66, 100]
+    tone: goal
+  below:
+    text: '$\|v\| \ge c\,|v|_1$<br>*only $0$ has<br>the length $0$*'
+    wide: [72, 200, 28, 116]
+    narrow: [74, 220, 42, 126]
+  above:
+    text: '$\|v\| \le C\,|v|_1$<br>*triangle inequality*'
+    wide: [24, 310, 32, 100]
+    narrow: [24, 350, 43, 110]
+  pile:
+    text: 'Bounded vectors<br>pile up somewhere'
+    wide: [78, 330, 32, 94]
+    narrow: [78, 372, 40, 104]
+  root:
+    text: 'Finitely many coordinates'
+    wide: [50, 484, 50, 96]
+    narrow: [50, 566, 80, 100]
+    tone: ground
+struts:
+  - [below, same, 14, 20]
+  - [above, same, 14, -30]
+  - [above, below, 12, 0]
+  - [pile, below, 14, 0]
+  - [root, above, 16, -40]
+  - [root, pile, 16, 40]

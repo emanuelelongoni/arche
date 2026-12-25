@@ -1,0 +1,186 @@
+# The mathematics that the reading states in its own prose and that no atom holds, with its certificates (R16).
+- id: m1
+  place: 'The opening: three cities'
+  claim: >
+    On Z^2 let a place be reachable within n steps from (0,0). With the steps +-(1,0), +-(0,1) these are exactly the (x,y)
+    with |x| + |y| <= n; with +-(1,1) in addition those with max(|x|,|y|,|x-y|) <= n; with +-(1,-1) in addition those with
+    max(|x|,|y|) <= n.
+  lean:
+    path: lean/Arche/Developments/NoDents/Claim1.lean
+    declaration: Arche.Developments.NoDents.Claim1.certificate
+    scope: All parts of the claim, for every n. A place is reachable within n steps if it is the sum of a list of at most
+      n allowed steps.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m2
+  place: 'The opening: the star that fills itself'
+  claim: >
+    With the steps +-(3,0), +-(0,3), +-(1,1), +-(1,-1) on Z^2, every place reached within n steps has |x| + |y| <= 3n. And
+    for every real point (a,b) with |a| + |b| <= 3 and every e > 0 there is N such that for all n >= N some place (x,y)
+    reached within n steps has |x/n - a| <= e and |y/n - b| <= e.
+  lean:
+    path: lean/Arche/Developments/NoDents/Claim2.lean
+    declaration: Arche.Developments.NoDents.Claim2.certificate
+    scope: All parts of the claim, for every real e > 0. The places near a given point are found with the long steps alone.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m3
+  place: '''A share of each arm'''
+  claim: >
+    Let d be a distance on a set X moved by a real vector space V (an affine space) with d(P+v,Q+v) = d(P,Q) and d(P,P+tv)
+    = |t| d(P,P+v). If d(P,P+v) <= 1 and d(P,P+w) <= 1 and 0 <= s <= 1 then d(P, P+(1-s)v+sw) <= 1.
+  lean:
+    path: lean/Arche/Developments/NoDents/Claim3.lean
+    declaration: Arche.Developments.NoDents.Claim3.certificate
+    scope: All parts of the claim, by the argument of the text, for the points of any affine space over a real vector space
+      of any dimension.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m4
+  place: '''Lengths belong to shifts'': three distances'
+  claim: >
+    (a) sqrt|x-y| is a distance on R, unchanged by shifts, and sqrt|4x| = 2 sqrt|x|. (b) On the plane let d(P,Q) = |P-Q|
+    if P and Q lie on one line through 0 and |P|+|Q| otherwise. This is a distance with d(0,tP) = |t| d(0,P), and there
+    are P, Q, v with d(P+v,Q+v) != d(P,Q). (c) The halving distance on Z (1/2^k if the difference is divisible by 2^k and
+    not by 2^(k+1), 0 if equal) is a distance unchanged by shifts, and d(0,2x) = d(0,x)/2.
+  lean:
+    path: lean/Arche/Developments/NoDents/Claim4.lean
+    declaration: Arche.Developments.NoDents.Claim4.certificate
+    scope: All parts of the claim, with |P| the usual length in the plane. Two points lie on one line through 0 if both
+      are multiples of one vector that is not 0. It is also proved that the distance along the rails is not in proportion
+      from every point, so it fails both demands of the text.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m5
+  place: '''A length is a shape'': the star and the table'
+  claim: >
+    N(x,y) = (sqrt|x| + sqrt|y|)^2 is 0 only at (0,0), N(tv) = |t|N(v), N(1,0) = N(0,1) = 1, N(1,1) = 4. For N : V -> [0,inf)
+    with N(tv) = |t|N(v) on a real vector space and B = {N <= 1}: v in B iff -v in B; and N(v) = 0 only for v = 0 if and
+    only if B contains no line {tv : t real} with v != 0.
+  lean:
+    path: lean/Arche/Developments/NoDents/Claim5.lean
+    declaration: Arche.Developments.NoDents.Claim5.certificate
+    scope: All parts of the claim, the two rows of the table for every real vector space. The row on the triangle inequality
+      is certified with the atom ana.near.unit-ball.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m6
+  place: '''How long is a circle?'''
+  claim: >
+    For |x|+|y|: the four shifts between neighbouring corners (1,0),(0,1),(-1,0),(0,-1) have the length 2 each. For the
+    norm max(|x|,|y|,|x-y|), whose unit ball is the convex hull of +-(1,0), +-(0,1), +-(1,1): the six shifts between neighbouring
+    corners (1,0),(1,1),(0,1),(-1,0),(-1,-1),(0,-1) have the length 1 each.
+  lean:
+    path: lean/Arche/Developments/NoDents/Claim6.lean
+    declaration: Arche.Developments.NoDents.Claim6.certificate
+    scope: All parts of the claim, and that both diameters are 2, so that the numbers in the place of pi are 4 and 3. The
+      length of an edge is taken as the sum of the lengths of its sides. The theorem of Golab, which the text quotes, is
+      not part of the certificate.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m7
+  place: '''Can two lengths disagree about a limit?'''
+  claim: >
+    For norms with |v|_a <= C |v|_b for all v, convergence for b implies convergence for a to the same limit. On R^2: max(|x|,|y|)
+    <= sqrt(x^2+y^2) <= |x|+|y| <= 2 max(|x|,|y|). For every norm on R^n (n >= 1) there are C, c > 0 with c |v|_1 <= ||v||
+    <= C |v|_1, where |v|_1 is the sum of the absolute values of the coordinates and C may be the largest of the lengths
+    of the usual basis vectors.
+  lean:
+    path: lean/Arche/Developments/NoDents/Claim7.lean
+    declaration: Arche.Developments.NoDents.Claim7.certificate
+    scope: All parts of the claim, the first for every real vector space. The lower bound is proved by the argument of the
+      text, with a subsequence along which all coordinates converge. That bounded sequences of real numbers have convergent
+      subsequences is taken from Mathlib.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m8
+  place: '''Where they disagree'''
+  claim: >
+    On the continuous functions on [0,1], max|f| and the integral of |f| are norms and the second is at most the first.
+    x^n has height 1 and area 1/(n+1). No subsequence of (x^n) converges for the height to a continuous function.
+  lean:
+    path: lean/Arche/Developments/NoDents/Claim8.lean
+    declaration: Arche.Developments.NoDents.Claim8.certificate
+    scope: 'All parts of the claim, for every n from 0 on. That no subsequence converges is proved by the argument of the
+      text: a limit would have the area 0 and the height 1.'
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m9
+  place: Problem 'Six kinds of steps'
+  claim: >
+    h(x,y) = max(|x|,|y|,|x-y|) is a norm on R^2; for integers x, y it is the least number of steps +-(1,0), +-(0,1), +-(1,1)
+    from (0,0) to (x,y); there are 331 integer points with h <= 10.
+  lean:
+    path: lean/Arche/Developments/NoDents/Claim9.lean
+    declaration: Arche.Developments.NoDents.Claim9.certificate
+    scope: All parts of the claim, with the count of the text (441 corners in the square, two triangles of 55), and that
+      the 331 points are the places within ten steps. The numbers are counted by computation in Lean's kernel.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m10
+  place: Problem 'A length from your own shape'
+  claim: >
+    Let B in R^2 be convex, closed, bounded, with -B = B, and containing a disc of positive radius round 0. There is exactly
+    one norm on R^2 with {N <= 1} = B, and for v != 0 its value is the least r > 0 with v/r in B.
+  lean:
+    path: lean/Arche/Developments/NoDents/Claim10.lean
+    declaration: Arche.Developments.NoDents.Claim10.certificate
+    scope: All parts of the claim, by the argument of the text.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m11
+  place: Problem 'One demand was too many'
+  claim: >
+    Let d be a distance on R^n (or any real vector space) with d(P,P+tv) = |t| d(P,P+v) for all P, v and real t. Then d(P+v,Q+v)
+    = d(P,Q) for all P, Q, v.
+  lean:
+    path: lean/Arche/Developments/NoDents/Claim11.lean
+    declaration: Arche.Developments.NoDents.Claim11.certificate
+    scope: All parts of the claim, by the argument of the text, for every space of points moved by the vectors of a real
+      vector space, of any dimension.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer

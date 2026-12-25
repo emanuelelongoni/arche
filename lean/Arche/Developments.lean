@@ -1169,3 +1169,15 @@ import Arche.Developments.OnePicture.Claim3
 import Arche.Developments.OnePicture.Claim4
 import Arche.Developments.OnePicture.Claim5
 import Arche.Developments.OnePicture.Claim6
+import Arche.Developments.TheWayBack.Claim1
+import Arche.Developments.TheWayBack.Claim2
+import Arche.Developments.TheWayBack.Claim3
+import Arche.Developments.TheWayBack.Claim4
+import Arche.Developments.TheWayBack.Claim5
+import Arche.Developments.TheWayBack.Claim6
+import Arche.Developments.QuestionsAtADistance.Claim1
+import Arche.Developments.QuestionsAtADistance.Claim2
+import Arche.Developments.QuestionsAtADistance.Claim3
+import Arche.Developments.QuestionsAtADistance.Claim4
+import Arche.Developments.QuestionsAtADistance.Claim5
+import Arche.Developments.QuestionsAtADistance.Claim6

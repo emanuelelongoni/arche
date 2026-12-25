@@ -1,0 +1,52 @@
+id: x.top.functions.distance-or-not.solution
+kind: solution
+cluster: top-functions
+status: draft
+title: Yes, no, yes
+gist: Countably many functions are found in the first case, no countable family is enough in the second, and in
+  the third a countable base is carried over by images of complements.
+body: |-
+  *The answer*
+
+  In (a) and (c) it does, in (b) it does not.
+
+  *The argument*
+
+  *Step 1.* The product in (a) has a distance. It is compact by [[top.compact.tychonoff]], and it is a Hausdorff space. By [[top.functions.countable-distance]] each $X_k$ has countably many continuous functions to $[0,1]$ that tell its points apart. Apply them to the coordinate with the number $k$. For all $k$ together these are countably many continuous functions on the product. Two different points of the product differ in some coordinate, so some function tells them apart. By the same statement the product has a distance.
+
+  *Step 2.* The space in (b) has no distance. It is compact, since an open set that contains $\infty$ leaves only finitely many points to be covered. It is a Hausdorff space, since for $x\in D$ the sets $\{x\}$ and $X\setminus\{x\}$ are open. Let $f:X\to[0,1]$ be continuous. For each $n$ the set where $|f(x)-f(\infty)|<\frac1n$ is open and contains $\infty$. So its complement is finite. Hence $f(x)=f(\infty)$ for all but countably many $x$. For countably many functions $f_1,f_2,\dots$ all of them have the same value at $x$ as at $\infty$, for all but countably many $x\in D$. As $D$ is uncountable, there is such an $x$, and it is not told apart from $\infty$. By [[top.functions.countable-distance]] there is no distance.
+
+  *Step 3.* The space $Y$ in (c) has a distance. It is compact as the image of a compact space, and so regular by [[top.sep.zones-result]]. By [[top.compact.metrisation]] it is enough to find a countable base. For each $n\ge1$ finitely many balls of radius $\frac1n$ cover $X$. All these balls together form a countable base of $X$. Let $\mathcal B$ be the family of all unions of finitely many of them. It is countable. For $B\in\mathcal B$ let $W_B=Y\setminus p(X\setminus B)$. The set $X\setminus B$ is compact, so its image is compact, hence closed in $Y$, and $W_B$ is open. If $y\in W_B$, then $y=p(x)$ for some $x$, and $x\in B$. So $W_B\subseteq p(B)$. Now let $V\subseteq Y$ be open and $y\in V$. The set $p^{-1}(y)$ is closed in $X$, hence compact, and lies in the open set $p^{-1}(V)$. So finitely many sets of the base that lie in $p^{-1}(V)$ cover it. Let $B$ be their union. Then $y\in W_B$, because $p^{-1}(y)\subseteq B$, and $W_B\subseteq p(B)\subseteq V$. So the sets $W_B$ form a countable base of $Y$. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+solves: x.top.functions.distance-or-not
+requires:
+- atom: top.functions.countable-distance
+  capability: apply
+  reason: It decides the first two cases.
+- atom: top.compact.tychonoff
+  capability: apply
+  reason: The product is compact.
+- atom: top.compact.metrisation
+  capability: apply
+  reason: A regular Hausdorff space with a countable base has a distance.
+- atom: top.sep.zones-result
+  capability: apply
+  reason: Compact Hausdorff spaces are normal, hence regular.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The product in (a) has a distance.
+  title: Countable products
+- id: s2
+  output: The space in (b) has no distance.
+  title: One new point
+- id: s3
+  output: The space $Y$ in (c) has a distance.
+  title: Images of compact metric spaces

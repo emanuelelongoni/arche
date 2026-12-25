@@ -1,0 +1,193 @@
+title: Enough functions
+question: When are there enough continuous functions to tell points apart?
+answer: >-
+  A continuous function that separates two sets needs a whole scale of open sets between them, and it exists whenever there is always room for one more set. If functions tell points from closed sets, their values are coordinates, and the space is a part of a cube. If countably many functions are enough on a compact space, they add up to a distance. A distance gives in return weights with which local choices are averaged. For compact Hausdorff spaces the ring of all functions knows the whole space.
+belongs: >-
+  Function means here a continuous map to the real numbers. A reading belongs if it makes such functions, or asks what they know about their space. When the functions form a space themselves, and which of them converge, is asked in *When do the maps between two spaces form a space?* Which open sets are needed to tell points apart was asked in *When are there enough opens to tell points apart?*
+readings:
+  - id: how-function-made-from-open
+    question: How is a function made from open sets only?
+    role: spine
+    answer: >-
+      Like a mountain from its contour lines. If between a closed set and an open set around it there is always room for one more open set together with its closure, one inserts sets again and again. The height of a point is read off from the sets that contain it, and this height is continuous. Spaces with such room are called normal. All metric spaces and all compact Hausdorff spaces are normal.
+    opening: >-
+      A map shows only the coast, at height $0$, and the line around the summit, at height $1$. Draw one contour line between them, then one more in each gap, and go on. After ten rounds there are $1023$ lines between the two, and each point knows its height up to $\frac1{1024}$. Nobody has measured a distance. What did we need in each round? Only that there was room for one more line. Is the height that arises in the end a continuous function?
+    able:
+      - build a function from a scale of open sets, and say whether it is continuous
+      - pass between disjoint neighbourhoods, room for one more set, and functions
+      - decide whether a closed set in a normal space is exactly the set of zeros of some function
+    needs:
+      opens/when-there-enough-opens-tell: Hausdorff spaces, and that disjoint closed sets in a compact Hausdorff space have disjoint open neighbourhoods.
+      without-distance/what-a-set-touches: The closure of a set.
+      line-gaps/what-missing-between-fractions: Greatest lower bounds.
+    helps:
+      connected/countably-many-points: A space in which any two points have disjoint neighbourhoods and every function is constant.
+    atoms: [top.compact.urysohn-metric, top.functions.normal-tests]
+    shows:
+      terms: [top.sep.closed-set]
+      proofs: [top.compact.urysohn-metric.proof, top.functions.normal-tests.proof]
+      refutes: [top.functions.false-nested]
+    leaves:
+      top.dyadic.separator: The theorem of the page, called Urysohn's lemma. Its older proof is spread over several statements about rooms with marks.
+      top.dyadic.build: The scale of sets. Step 2 of the proof on the page.
+      top.dyadic.low: The points below a given height. Part of Step 3.
+      top.dyadic.high: The points above a given height. Part of Step 3.
+      top.dyadic.ends: The heights of the two given sets. Part of Step 3.
+      top.dyadic.continuous: That the height is continuous. Part of Step 3.
+      top.sep.normal: Room for one more set is the same as disjoint neighbourhoods. Part of the theorem.
+    leads:
+      functions-enough/when-function-extend: Part (d) of the theorem says that functions extend from closed subsets. The next page proves it.
+      recognise/what-interval-line-rationals: There too one inserts one more element between any two, again and again. The two constructions are only alike.
+    note: >-
+      Begin with a distance, where a formula does everything. Then take the distance away. The wrong turn is that nested open sets are enough. On the line let all lines but the last run along $0$. The heights jump there. This is top.functions.false-nested, and it shows that the closures have to be nested too. The heart of the page are the two equations of Step 3. The first is the definition of the height, and only the second needs the closures. Part (d) is only announced here, so leave Step 5 to the next page. The function need not be $0$ only on the first set. When that can be reached is the problem x.top.functions.zero-set, which closes the page. If the reader has seen the page about countably many points, recall that there the closures of any two nonempty open sets meet, so that no scale can begin. Picture, a map with contour lines that never touch, and below it the staircases with one, three and seven steps between the lowest and the highest. The older problem x.top.dyadic.line, a scale of half-lines, is a drill.
+
+  - id: when-function-extend
+    question: When does a function extend?
+    role: spine
+    answer: >-
+      From a closed subset of a normal space every continuous real function extends, and only normal spaces have this property. One extends a rough guess that is right up to two thirds of the largest value, and then corrects the error again and again. So a metric space on which every continuous function is bounded is compact.
+    opening: >-
+      Take all sequences of real numbers with $x_1^2+x_2^2+\cdots\le1$. This is a ball, closed and bounded. Is there a continuous function on it that is not bounded? No formula comes to mind. But the points $(1,0,0,\dots)$, $(0,1,0,\dots)$, $(0,0,1,\dots)$ and so on are at distance $\sqrt2$ from each other. Prescribe the value $n$ at the point with the $1$ at the place $n$. If this can be extended to a continuous function on the ball, we are done. Can it?
+    able:
+      - decide whether a function extends, by looking at the subset and at the target
+      - carry out a step of the correction, and say how large the error still is
+      - give an unbounded continuous function on a metric space that is not compact
+    needs:
+      functions-enough/how-function-made-from-open: A function that is $0$ on one closed set and $1$ on another.
+      compact/what-compactness-mean-for-distance: A metric space that is not compact has a sequence without a convergent subsequence.
+      nearness/what-lengths-say: The space of sequences with a finite sum of squares.
+    helps:
+      nearness/how-gaps-are-filled: Extension from a dense subset, for uniformly continuous maps.
+      connected/what-map-two-colours-detect: An interval is in one piece.
+    atoms: [top.compact.tietze, top.functions.normal-tests, top.functions.bounded-compact]
+    shows:
+      proofs: [top.compact.tietze.proof, top.functions.bounded-compact.proof]
+    leaves:
+      top.compact.extension: Extension from a dense subset. It has another reason, completeness of the target, and is told in *When can what is missing be added?*
+    leads:
+      functions-enough/what-do-all-functions-know: One function was extended from a part. What do all functions know together?
+      dimension-top/all-definitions-agree: If one asks for values on a sphere of dimension $n$, extension from every closed subset is possible exactly in the separable metric spaces of dimension at most $n$. That is a theorem, top.dimension.maps.
+      compact/what-compactness-mean-for-distance: Compactness said by functions, one more form beside coverings, sequences and nets.
+    note: >-
+      Two wrong turns. The function $\sin\frac1x$ for $0<x\le1$ is continuous and bounded and does not extend to $0$. The subset is not closed. The second is about the target. The function on the two points $0$ and $1$ with the values $0$ and $1$ extends to the interval, but not with values in the set $\{0,1\}$, since the interval is in one piece. The proof that teaches most is Step 2 of the correction. The errors are at most $\frac23$, $\frac49$, $\frac8{27}$ of the first bound, and after twelve corrections less than one hundredth. For functions that are not bounded one goes through an open interval and needs a second separating function, so say why. That a uniformly convergent series of continuous functions has a continuous sum is quoted. The second proof, by the sets where the function is below a number, is a line in the margin. Then answer the opening for every metric space that is not compact. From a dense subset there is at most one extension, and from a closed subset of a normal space at least one. The problem x.top.functions.targets closes the page.
+
+  - id: what-do-all-functions-know
+    question: What do all functions together know about a space?
+    role: spine
+    answer: >-
+      The list of all their values maps the space into a cube with one direction for each function. If functions tell each point from each closed set that does not contain it, the space is a part of the cube, and these are the only spaces that are parts of a cube. To tell points from points is not enough, unless the space is compact. The closure of the image in the cube is the largest compact Hausdorff space around the given one.
+    opening: >-
+      Three distances fix a place in the plane if the three centres are not on one line. Now take as coordinates of a point the values of all continuous functions with values between $0$ and $1$. On the line surely nothing is lost. Now change the line a little. Allow in addition that the points $1,\frac12,\frac13,\dots$ are taken out of an open interval, and call the rest open. In this space the sequence $\frac1n$ no longer converges to $0$, for the rest of an interval around $0$ is a neighbourhood that contains none of these points. What do the functions say about it?
+    able:
+      - prove that a space is a part of a cube by choosing a family of functions
+      - tell points from points, points from closed sets and closed sets from closed sets, and give a space for each step
+      - separate a compact set from a closed one in a space that has enough functions
+    needs:
+      functions-enough/how-function-made-from-open: Normal spaces have functions that tell points from closed sets, if points are closed.
+      compact/why-products-compact-spaces-compact: Cubes are compact, for any number of directions.
+      compact/what-can-added-space-make: A continuous bijection from a compact space to a Hausdorff space is a homeomorphism, and what an embedding is.
+      gluing-spaces/how-many-coordinates-at-once: Maps into a product are given by their coordinates.
+    helps:
+      compact/what-if-every-function-extends: The largest compact space around a discrete one, made of ultrafilters.
+    atoms: [top.metrisation.completely-regular, top.functions.compact-coordinates, top.metrisation.stone-cech]
+    shows:
+      terms: [top.infinity.embedding]
+      proofs: [top.metrisation.completely-regular.proof, top.functions.compact-coordinates.proof, top.metrisation.stone-cech.proof-by-cubes]
+      refutes: [top.functions.false-points-enough]
+    leads:
+      functions-enough/when-topology-come-from-distance: What if countably many functions are enough?
+      function-spaces/when-must-sequence-functions-have: On a compact space functions that tell points apart come close to every continuous function, if one may add and multiply them and all constants belong to them. That is a theorem, top.compact.stone-weierstrass.
+    note: >-
+      The answer to the opening is that every function $f$ on the changed line still has $f(\frac1n)\to f(0)$. The functions tell all points apart, and yet they claim a convergence that does not take place. This is top.functions.false-points-enough and the wrong turn of the page. Then say exactly where the condition on closed sets is used, in Step 3 of the proof for completely regular spaces. It makes the inverse of the map continuous. In a compact space the inverse is continuous for free. From the statement on completely regular spaces take the definition, part (a) and part (c), and of part (b) only that subspaces keep the property. For the largest compact space take the closure of the image. Prove only that every continuous function to an interval extends to it, which is one coordinate, and leave maps to other compact spaces to the fold. For the positive integers this is the space of ultrafilters again. Products of normal spaces need not be normal, top.metrisation.false-product, while enough functions pass to products. Tell this in one sentence. Picture, a ladder with four rungs. On the lowest all functions are constant, as in the space of *Can countably many points hold together?* The problem x.top.functions.many-points closes the page.
+
+  - id: when-topology-come-from-distance
+    question: When does a topology come from a distance?
+    role: spine
+    answer: >-
+      For a compact Hausdorff space exactly if countably many functions tell its points apart. Their differences, added with the weights $\frac12$, $\frac14$, $\frac18$ and so on, are a distance. For uncountably many coordinates there is none. In general a regular Hausdorff space with a countable base has a distance, and a full answer for all spaces exists too.
+    opening: >-
+      Two endless lists of the digits $0$ and $1$ have a distance. Add $\frac1{2^n}$ for every place $n$ where they differ. Lists that agree at the first three places and differ at all later ones have the distance $\frac18$. Now take a digit for every real number instead of every place $n$. The space of these lists is compact and Hausdorff, and there are enough functions on it. Can you give it a distance?
+    able:
+      - write down a distance from countably many functions
+      - show for a given compact space that it has no distance
+      - decide for products and for images of compact metric spaces whether they have one
+    needs:
+      functions-enough/what-do-all-functions-know: On a compact space functions that tell points apart determine the topology.
+      functions-enough/how-function-made-from-open: Separating functions, for the theorem with a countable base.
+      compact/what-compactness-mean-for-distance: A compact metric space is covered by finitely many balls of any given radius.
+    helps:
+      opens/what-countable-lists-buy: Countable bases.
+    atoms: [top.functions.countable-distance, top.functions.big-cube, top.compact.metrisation, top.metrisation.nagata-smirnov]
+    shows:
+      proofs: [top.functions.countable-distance.proof, top.functions.big-cube.proof, top.compact.metrisation.proof]
+    leaves:
+      top.metrisation.polish: Which subspaces of a complete metric space have a complete distance. It needs the theorem on complete spaces of another inquiry.
+    leads:
+      function-spaces/what-mean-for-family-maps: Every metric space lies, with all its distances, in a space of bounded functions, by a theorem, top.metrisation.kuratowski. How does one measure the distance of two functions?
+      recognise/how-strange-can-continuum: All separable metric spaces are parts of one cube with countably many directions, by a theorem, top.characterisations.universal.
+      functions-enough/how-local-functions-added-up: The full answer speaks of families of open sets of which only finitely many come near a point. The next page shows what they are good for.
+    note: >-
+      The wrong turn is to add up the differences of all functions. For uncountably many functions no weights are left that would make the sum finite and keep each function in it. This excludes one formula and not every distance. The proof that no distance exists has one idea. A continuous function on the big space that is $0$ at one point is $0$ at many others, while a distance from a point is $0$ only there. Say what a list with a digit for every real number is, a set of real numbers. The proof for countably many functions is short and uses everything that came before. Give it in full. In the theorem with a countable base give Steps 2 and 3, and let Step 1, that such a space is normal, be a fold. State the theorem of Nagata and Smirnov without a proof, as the full answer, and explain there what locally finite means. A countable dense subset is not enough for a distance. The line with the intervals that contain their left end has one and is normal, and it has no distance, top.characterisations.sorgenfrey. Picture, a row of dials, one for each function, each half as large as the one before. The problem x.top.functions.distance-or-not closes the page.
+
+  - id: how-local-functions-added-up
+    question: When do local choices give one choice for the whole space?
+    role: spine
+    answer: >-
+      In a metric space they do if a mean of allowed values is always allowed. For every covering by open sets there are continuous weights with sum one, each at work only inside one of the sets, and near each point only finitely many of them at work. With these weights one averages the local choices. Square roots cannot be averaged, and on the circle they have no continuous choice.
+    opening: >-
+      For each point $z$ of the circle $|z|=1$ in the complex numbers choose a number $w$ with $w^2=z$, so that $w$ depends continuously on $z$. Near each point this can be done, in two ways. Now start at $z=1$ with $w=1$ and go round once. You come back with $w=-1$. Another task is to choose for each $z$ a real number strictly between two numbers $g(z)<h(z)$, which also change continuously. This can always be done on the whole circle. What is the difference?
+    able:
+      - write down weights with sum one for a covering of the line by two or three intervals
+      - decide which local choices can be averaged
+      - find a continuous function above or between functions that are not continuous
+    needs:
+      functions-enough/how-function-made-from-open: The distance from a closed set as a continuous function.
+      connected/what-map-two-colours-detect: A continuous map from a connected space to two points is constant.
+    helps:
+      functions-enough/when-topology-come-from-distance: Families of sets of which only finitely many come near a point.
+      functions-enough/when-function-extend: A metric space that is not compact has an unbounded continuous function.
+    atoms: [top.functions.partition, top.functions.convex-choice, top.metrisation.paracompact]
+    shows:
+      terms: [top.weights.partition, top.weights.support]
+      proofs: [top.functions.partition.proof, top.functions.convex-choice.proof]
+      refutes: [top.functions.false-local-choice]
+    leaves:
+      top.weights.sum: A sum of functions of which only finitely many are at work near a point is continuous. A line.
+      top.weights.normalise: Dividing by the sum. The last step of the proof.
+      top.weights.cores: The same weights on a normal space, for a covering that is already finite near each point.
+      top.weights.blend: An example with two intervals. The page computes one of its own.
+      top.weights.positive: A step in the older proof.
+      geo.manifolds.partition: Smooth weights on manifolds. They belong to the inquiry on smooth spaces.
+    leads:
+      sheaves/when-there-nothing-obstruct: For a finite covering of a metric space the same averaging shows that nothing obstructs the step from local to global, for functions with values in the numbers. That is a theorem, top.sheaves.partition.
+      coverings/what-can-lifted: The square root on the circle again. What decides whether a choice can be continued along a path and back?
+      manifolds/what-charts-for: On a manifold the weights can be smooth, by a theorem, geo.manifolds.partition.
+    note: >-
+      The wrong turn is to average the two square roots as well. The mean of $w$ and $-w$ is $0$, and $0^2$ is not $z$. The condition is convexity, and the theorem on convex choices is one line once the weights are there. Prove that the square root has no continuous choice with the quotient of the values at opposite points, as in top.functions.false-local-choice, since angles come later. Prove the existence of the weights for finite coverings in full. There no covering has to be made smaller first, and the trick is to keep only what exceeds half of the greatest weight, which leaves some room to the border. For infinite coverings quote top.metrisation.paracompact in a fold. The set on which a weight is at work means the closure of the set where it is not $0$. Say why one needs finitely many weights near each point and not only at each point, with bumps that shrink towards a point. Picture, three overlapping hats on a line and the three weights that arise from them. The problem x.top.functions.between closes the page.
+
+  - id: can-ring-give-space-back
+    question: Can every compact space be found again in its ring of functions?
+    role: tangent
+    answer: >-
+      Yes, if it is a Hausdorff space. Its points are the maximal ideals of the ring, and which points a set touches can be read off from inclusions of ideals. So two compact Hausdorff spaces are homeomorphic exactly if their rings of functions are isomorphic, and every homomorphism between such rings comes from exactly one continuous map in the other direction.
+    opening: >-
+      Someone hides a compact Hausdorff space and gives you only its continuous real functions, with sums and products. Ask how many solutions the equation $f^2=f$ has. The answer is eight. So the space consists of exactly three pieces. What else can you find out?
+    able:
+      - read off from the ring how many pieces a space has, if there are finitely many, and which points are open
+      - find a maximal ideal that belongs to no point, for a space that is not compact
+      - turn a homomorphism of rings of functions into a map of spaces
+    needs:
+      functions-enough/how-function-made-from-open: On a compact Hausdorff space there is a function that is $0$ on a closed set and $1$ at a point outside.
+      functions-enough/what-do-all-functions-know: On a compact space functions that tell points apart determine the topology.
+      ideal-points/when-are-ideals-points: The same for a closed bounded interval, where the points were found.
+    helps:
+      connected/what-pieces-space: The pieces of a space.
+    atoms: [top.functions.ring-knows-space]
+    shows:
+      proofs: [top.functions.ring-knows-space.proof]
+    leads:
+      spectrum/what-open-sets-mean: For any commutative ring a set of prime ideals gets its closed sets from ideals in the same way.
+      operator-algebras/when-algebra-come-from-functions: Which algebras are rings of functions at all? For complex functions and with a norm a theorem of Gelfand answers this.
+      first-rings/square-one: The solutions of $f^2=f$ and of $f^2=1$ correspond to each other, by $f\mapsto2f-1$.
+    note: >-
+      The reader knows from the interval that a proper ideal has a common zero, by a sum of squares. Repeat this in two sentences and give the room to what is new, that the topology can be found too. A solution of $f^2=f$ is $0$ on one part and $1$ on the rest, both open. So eight solutions mean eight sets that are open and closed. The wrong turn is to do the same for a space that is not compact. For the functions on the positive integers those that are $0$ from some place on form a proper ideal without a common zero. A maximal ideal that contains it belongs to no point. Among spaces that are not compact there are different ones with the same ring. The space of *Can countably many points hold together?* has only constant functions, like a space with one point. The proof that teaches most is part (b), where touching becomes an inclusion. Picture, the points on the left, the ideals on the right, and a closed set joined to its ideal. The problem x.top.functions.maps-from-rings closes the page. Say with it that sums and products are enough, and no norm is given.

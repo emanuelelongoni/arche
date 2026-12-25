@@ -1,0 +1,17 @@
+id: top.functions.false-nested
+kind: refuted-claim
+cluster: top-functions
+status: draft
+title: Are nested open sets enough for a continuous height?
+gist: If the closures are not nested too, the height can jump.
+body: Let $X$ be a topological space and let $U(r)$ be an open set for each fraction $r=\frac k{2^n}$ with $0\le
+  r\le1$, such that $U(r)\subseteq U(s)$ whenever $r<s$. Let $f(x)$ be the greatest lower bound of the set that
+  consists of $1$ and of all $r$ with $x\in U(r)$. Then $f$ is continuous.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: top.functions.normal-tests
+  capability: read
+  reason: In the proof the closure of each set lies in the next one.

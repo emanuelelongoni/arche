@@ -1,0 +1,43 @@
+id: top.functions.big-cube.proof
+kind: proof
+cluster: top-functions
+status: draft
+title: A union of countably many finite sets
+gist: To know the value up to one over n finitely many coordinates suffice, so to know it exactly countably many
+  do.
+body: |-
+  *The idea*
+
+  An open set of a product restricts only finitely many coordinates. The value of a continuous function is a countable matter: up to $1$, up to $\frac12$, up to $\frac13$, and so on.
+
+  *The argument*
+
+  *Step 1.* Part (a) holds. For $n\ge1$ the set of all $y$ with $|f(y)-f(x)|<\frac1n$ is open and contains $x$. By [[top.built.product-map]] (a) there is a finite set $S_n\subseteq J$ such that it contains every $y$ that agrees with $x$ on $S_n$. The union $S$ of the sets $S_n$ is countable. If $y$ agrees with $x$ on $S$, then $|f(y)-f(x)|<\frac1n$ for all $n$, so $f(y)=f(x)$.
+
+  *Step 2.* Part (b) holds. The space $C$ is compact by [[top.compact.tychonoff]], and it is a Hausdorff space, since two different points have different values in some coordinate. Suppose that a distance $d$ gives its topology, and let $x\in C$. The function $f(y)=d(x,y)$ is continuous. Let $S$ be a countable set as in (a). As $J$ is uncountable, there is $j\in J\setminus S$. Change the coordinate $j$ of $x$, and call the result $y$. Then $y\ne x$, but $d(x,y)=f(y)=f(x)=0$. This is impossible for a distance. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: top.functions.big-cube
+requires:
+- atom: top.compact.tychonoff
+  capability: apply
+  reason: Products of compact spaces are compact.
+- atom: top.built.product-map
+  capability: apply
+  reason: Basic open sets restrict finitely many coordinates.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: Countably many coordinates decide
+- id: s2
+  output: Part (b) holds.
+  title: No distance
+  after:
+  - s1

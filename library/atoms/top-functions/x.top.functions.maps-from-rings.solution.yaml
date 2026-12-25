@@ -1,0 +1,53 @@
+id: x.top.functions.maps-from-rings.solution
+kind: solution
+cluster: top-functions
+status: draft
+title: Values are remainders modulo a maximal ideal
+gist: The kernel of a homomorphism to the real numbers is the ideal of a point, and the points for all x together
+  form a continuous map.
+body: |-
+  *The answer*
+
+  (a) to (c) hold as stated. A homomorphism $C(Y)\to C(X)$ is the same as a continuous map $X\to Y$.
+
+  *The argument*
+
+  *Step 1.* Part (a) holds. On the constants $\varphi$ is a homomorphism from the ring $\mathbb R$ to itself with $1\mapsto1$. So $\varphi(q)=q$ for each fraction $q$. A number $c\ge0$ is a square, so $\varphi(c)$ is a square, and $\varphi(c)\ge0$. Hence $c\le c'$ gives $\varphi(c)\le\varphi(c')$. If $\varphi(c)<c$ held, there would be a fraction $q$ with $\varphi(c)<q<c$, and $q=\varphi(q)\le\varphi(c)$, a contradiction. In the same way $\varphi(c)>c$ is impossible.
+
+  *Step 2.* Part (b) holds. By (a) $\varphi$ is onto. So its kernel $M$ is a maximal ideal, and by [[top.functions.ring-knows-space]] (a) $M=M_y$ for exactly one $y\in Y$. For $f\in C(Y)$ the function $f-\varphi(f)$ lies in $M$ by (a). So it is $0$ at $y$, which means $f(y)=\varphi(f)$. If another point $z$ had the same property, $M$ would be $M_z$ too.
+
+  *Step 3.* Part (c) holds. For $x\in X$ the map $f\mapsto\Phi(f)(x)$ is a homomorphism $C(Y)\to\mathbb R$. By (b) there is exactly one point $h(x)\in Y$ with $\Phi(f)(x)=f(h(x))$ for all $f$. So there is exactly one map $h$ with $\Phi(f)=f\circ h$. It is continuous: for each continuous $f:Y\to[0,1]$ the function $f\circ h=\Phi(f)$ is continuous on $X$. By [[top.functions.normal-tests]] these functions tell the points of $Y$ apart. So by [[top.functions.compact-coordinates]] every open set of $Y$ is a union of finite intersections of sets $f^{-1}(W)$, and the inverse images of these under $h$ are open. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+solves: x.top.functions.maps-from-rings
+requires:
+- atom: top.functions.ring-knows-space
+  capability: apply
+  reason: Every maximal ideal belongs to exactly one point.
+- atom: top.functions.compact-coordinates
+  capability: apply
+  reason: The topology of Y is the coarsest one for which all functions are continuous.
+- atom: top.functions.normal-tests
+  capability: apply
+  reason: Functions tell the points of Y apart.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: Constants go to themselves
+- id: s2
+  output: Part (b) holds.
+  title: A homomorphism to the numbers is a point
+  after:
+  - s1
+- id: s3
+  output: Part (c) holds.
+  title: One point for each x
+  after:
+  - s2

@@ -1,0 +1,54 @@
+id: top.functions.bounded-compact.proof
+kind: proof
+cluster: top-functions
+status: draft
+title: Prescribe values on a sequence that goes nowhere
+gist: The points of a sequence without convergent subsequence form a closed set on which every function is continuous,
+  and Tietze extends it.
+body: |-
+  *The idea*
+
+  A space with a distance that is not compact contains a sequence that comes close to nothing. On its points one may prescribe what one likes.
+
+  *The argument*
+
+  *Step 1.* If $X$ is not compact, there are different points $x_1,x_2,\dots$ such that each subset of $D=\{x_1,x_2,\dots\}$ is closed in $X$. By [[top.compact.three-forms]] there is a sequence in $X$ without a convergent subsequence. No point occurs in it infinitely often, since that would give a constant subsequence. So we can leave out repetitions and still have an infinite sequence, of different points. Let $E\subseteq D$ and let $p$ be a point of the closure of $E$ that is not in $E$. Every ball around $p$ contains infinitely many points of $E$, since a smaller ball excludes any finitely many. So one can choose $n_1<n_2<\cdots$ with $x_{n_k}\in E$ at a distance less than $\frac1k$ from $p$. This is a convergent subsequence, which does not exist. So $E$ is closed.
+
+  *Step 2.* Part (a) holds. In the space $D$ every subset is closed, so every subset is open, and the function $x_n\mapsto c_n$ on $D$ is continuous. The space $X$ is normal by [[top.compact.urysohn-metric]], and $D$ is closed. By [[top.functions.normal-tests]] (d) the function extends to $X$.
+
+  *Step 3.* Part (b) holds. If $X$ is not compact, take $c_n=n$ in (a). The function is not bounded. If $X$ is compact and $f:X\to\mathbb R$ is continuous, then the open sets where $|f|<n$, for $n=1,2,\dots$, cover $X$. Finitely many of them cover $X$, and the largest of these $n$ is a bound. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: top.functions.bounded-compact
+requires:
+- atom: top.compact.three-forms
+  capability: apply
+  reason: A metric space that is not compact has a sequence without a convergent subsequence.
+- atom: top.functions.normal-tests
+  capability: apply
+  reason: Functions extend from closed subsets of a normal space.
+- atom: top.compact.urysohn-metric
+  capability: apply
+  reason: Metric spaces are normal.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: If $X$ is not compact, there are different points $x_1,x_2,\dots$ such that each subset of $D=\{x_1,x_2,\dots\}$
+    is closed in $X$.
+  title: A closed set on which all functions are continuous
+- id: s2
+  output: Part (a) holds.
+  title: Any values can be prescribed
+  after:
+  - s1
+- id: s3
+  output: Part (b) holds.
+  title: Bounded functions
+  after:
+  - s2

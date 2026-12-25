@@ -1,0 +1,42 @@
+id: top.functions.false-local-choice.witness
+kind: witness
+cluster: top-functions
+status: draft
+title: Square roots around the circle
+gist: The quotient of the roots at opposite points would be a constant square root of minus one, and the inverse
+  of itself.
+body: |-
+  Let $X$ be the circle of all complex numbers $z$ with $|z|=1$. Regard complex numbers as points of $\mathbb R^2$, and let $C_z$ be the set of the two numbers $w$ with $w^2=z$.
+
+  *Near each point a choice is possible*
+
+  Let $z_0\in X$ and $w_0^2=z_0$. For $z\in X$ with $z\ne-z_0$ put $u=\frac z{z_0}$ and
+  $$s(z)=w_0\,\frac{1+u}{|1+u|}.$$
+  This is continuous. Since $u\bar u=1$, we have $1+u=u(1+\bar u)$. So $(1+u)^2=u(1+u)(1+\bar u)=u\,|1+u|^2$, and $s(z)^2=z_0u=z$.
+
+  *On the whole circle none is possible*
+
+  Suppose that $w:X\to\mathbb C$ is continuous and $w(z)^2=z$ for all $z\in X$. Then $w(z)\ne0$. The function $q(z)=\frac{w(-z)}{w(z)}$ is continuous, and $q(z)^2=\frac{-z}z=-1$. So $q$ has only the values $i$ and $-i$. The circle is the image of an interval under the continuous map $t\mapsto(\cos t,\sin t)$, so it is connected. Hence $q$ is constant. But $q(-z)=\frac{w(z)}{w(-z)}=\frac1{q(z)}$. So $q^2=1$, which contradicts $q^2=-1$.
+
+  *What fails*
+
+  The set $C_z$ is not convex. The mean of the two roots $w$ and $-w$ is $0$, and $0^2\ne z$.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+refutes: top.functions.false-local-choice
+requires:
+- atom: top.connected.in-one-piece
+  capability: apply
+  reason: A continuous map from a connected space to two points is constant.
+- atom: top.trace.image
+  capability: apply
+  reason: The circle is the image of an interval, so it is connected.
+parts:
+- id: near-each-point-a-choice-is-possible
+  title: Near each point a choice is possible
+- id: on-the-whole-circle-none-is-possible
+  title: On the whole circle none is possible
+- id: what-fails
+  title: What fails

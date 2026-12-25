@@ -1,0 +1,51 @@
+id: top.functions.partition.proof
+kind: proof
+cluster: top-functions
+status: draft
+title: Take the distance to the outside, cut off below half of the largest, divide
+gist: The distance from the outside is positive exactly in the open set, and keeping only what exceeds half the
+  greatest of these numbers brings the closure inside.
+body: |-
+  *The idea*
+
+  A point that lies deep in an open set has a large distance from its outside. This distance is the natural weight. To keep some space to the border one uses only what exceeds half of the greatest weight.
+
+  *The argument*
+
+  *Step 1.* There are open sets $V_j$, $j\in J$, that cover $X$, and indices $i(j)\in I$ with $V_j\subseteq U_{i(j)}$, such that each point has a neighbourhood that meets only finitely many $V_j$. If $I$ is finite, take $V_i=U_i$. In general this is [[top.metrisation.paracompact]].
+
+  *Step 2.* For $j\in J$ let $a_j(x)$ be the smaller of $1$ and the distance from $x$ to $X\setminus V_j$, and $a_j(x)=1$ for all $x$ if $V_j=X$. Then $a(x)=\max_ja_j(x)$ is a continuous positive function. The function $a_j$ is continuous, and it is positive exactly on $V_j$. In a neighbourhood of a given point all but finitely many $a_j$ are $0$. So there $a$ is the greatest of finitely many continuous functions. It is positive, because the $V_j$ cover $X$.
+
+  *Step 3.* The functions $b_j=\max(0,a_j-\frac12a)$ lead to the $\rho_i$. The set where $b_j\ne0$ lies in the closed set $E_j$ where $a_j\ge\frac12a$, and $E_j\subseteq V_j$ because $a$ is positive. At each point $x$ some $a_j(x)$ is equal to $a(x)$, and so $b_j(x)>0$. The sum $b=\sum_jb_j$ is finite near each point, continuous and positive. Let
+  $$\rho_i=\frac1b\sum_{i(j)=i}b_j .$$
+  These functions are continuous with values in $[0,1]$, and their sum is $1$. Near a point only finitely many $b_j$ are different from $0$, hence only finitely many $\rho_i$. The set where $\rho_i\ne0$ lies in the union of the sets $E_j$ with $i(j)=i$. This union lies in $U_i$. It is closed, since a point has a neighbourhood that meets only finitely many of the closed sets $E_j$. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: top.functions.partition
+requires:
+- atom: top.metrisation.paracompact
+  capability: apply
+  reason: Every covering of a metric space has a locally finite covering inside it.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: There are open sets $V_j$, $j\in J$, that cover $X$, and indices $i(j)\in I$ with $V_j\subseteq U_{i(j)}$,
+    such that each point has a neighbourhood that meets only finitely many $V_j$.
+  title: A covering that is finite near each point
+- id: s2
+  output: For $j\in J$ let $a_j(x)$ be the smaller of $1$ and the distance from $x$ to $X\setminus V_j$, and $a_j(x)=1$
+    for all $x$ if $V_j=X$.
+  title: The greatest distance from the outside is continuous
+  after:
+  - s1
+- id: s3
+  output: The functions $b_j=\max(0,a_j-\frac12a)$ lead to the $\rho_i$.
+  title: Cut off and divide
+  after:
+  - s2

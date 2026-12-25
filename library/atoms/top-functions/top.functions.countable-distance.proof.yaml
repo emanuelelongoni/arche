@@ -1,0 +1,41 @@
+id: top.functions.countable-distance.proof
+kind: proof
+cluster: top-functions
+status: draft
+title: Weights one half, one quarter, one eighth
+gist: The weighted sum is a continuous distance, and in a compact space its topology cannot be smaller than the
+  given one.
+body: |-
+  *The idea*
+
+  Every function measures one kind of difference. Add up all differences with weights that have a finite sum.
+
+  *The argument*
+
+  *Step 1.* If (b) holds, then $d$ is a distance that gives the topology of $X$. The sum converges, since its terms are at most $2^{-n}$. It is $0$ only if all $f_n$ agree at $x$ and $y$, that is, for $x=y$. It is symmetric, and the triangle inequality holds for every term. For fixed $x$ the function $y\mapsto d(x,y)$ is the limit of a uniformly convergent series of continuous functions, so it is continuous on $X$. So every ball is open in $X$, and the identity map from $X$ to the metric space $(X,d)$ is continuous. It is a bijection from a compact space to a Hausdorff space. By [[top.infinity.bijection]] it is a homeomorphism.
+
+  *Step 2.* If (a) holds, then (b) holds. Let $d$ be a distance that gives the topology. We may assume that $X$ is not empty. By [[top.compact.three-forms]] there are for each $k\ge1$ finitely many balls of radius $\frac1k$ that cover $X$. Let $q_1,q_2,\dots$ be a list of all their centres, with repetitions if there are only finitely many. Let $f_n(x)=\min(1,d(x,q_n))$. These functions are continuous. If $x\ne y$, there is a centre $q_n$ with $d(x,q_n)<1$ and $d(x,q_n)<\frac12d(x,y)$. Then $d(y,q_n)\ge d(x,y)-d(x,q_n)>d(x,q_n)$. So $f_n(x)=d(x,q_n)<f_n(y)$. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: top.functions.countable-distance
+requires:
+- atom: top.infinity.bijection
+  capability: apply
+  reason: A continuous bijection from a compact space to a Hausdorff space is a homeomorphism.
+- atom: top.compact.three-forms
+  capability: apply
+  reason: A compact metric space is covered by finitely many balls of any given radius.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: If (b) holds, then $d$ is a distance that gives the topology of $X$.
+  title: The sum is a distance with the right topology
+- id: s2
+  output: If (a) holds, then (b) holds.
+  title: The distances from countably many points

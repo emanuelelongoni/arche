@@ -1,0 +1,46 @@
+id: top.functions.false-points-enough.witness
+kind: witness
+cluster: top-functions
+status: draft
+title: The line without the fractions one over n
+gist: One more open set is added around zero, and no continuous function notices it.
+body: |-
+  *The space*
+
+  Let $K=\{1,\frac12,\frac13,\dots\}$. On $\mathbb R$ call a set open if it is a union of open intervals $(a,b)$ and of sets $(a,b)\setminus K$. Intersections of two such sets are of the same kind, so this is a topology. It contains all usual open sets. So each function that is continuous in the usual sense is continuous here, and functions such as $x\mapsto\min(1,|x-p|)$ tell any two points apart.
+
+  *Zero and the sequence*
+
+  The set $\mathbb R\setminus K$ is open: it is the union of the sets $(-n,n)\setminus K$. It contains $0$ and no $\frac1n$. So the sequence $\frac1n$ does not converge to $0$ in $X$.
+
+  *No function sees this*
+
+  Let $f:X\to\mathbb R$ be continuous. Then $f(\frac1n)\to f(0)$. Let $\delta>0$. An open set that contains $0$ contains some $(-\varepsilon,\varepsilon)\setminus K$. So there is $\varepsilon>0$ with $|f(y)-f(0)|<\delta$ for all $y\in(-\varepsilon,\varepsilon)\setminus K$. Let $\frac1n<\varepsilon$. An open set that contains $\frac1n\in K$ contains a whole interval around $\frac1n$. So $|f(y)-f(\frac1n)|<\delta$ for all $y$ in such an interval. This interval contains points $y\in(-\varepsilon,\varepsilon)\setminus K$. For such a $y$ both inequalities hold, and $|f(\frac1n)-f(0)|<2\delta$.
+
+  *No cube contains it*
+
+  Suppose that $e:X\to[0,1]^I$ is an embedding. Each coordinate of $e$ is a continuous function on $X$. So $e(\frac1n)$ converges to $e(0)$ in each coordinate, hence in the cube by [[top.built.product-map]] (e). As $e$ is an embedding, $\frac1n$ would converge to $0$ in $X$. This is false.
+
+  *What fails*
+
+  The closed set $K$ and the point $0$ cannot be told apart. A continuous function that is $0$ on $K$ is $0$ at $0$ too. The space is a Hausdorff space that is not completely regular.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+refutes: top.functions.false-points-enough
+requires:
+- atom: top.built.product-map
+  capability: apply
+  reason: A sequence in a cube converges if each coordinate does.
+parts:
+- id: the-space
+  title: The space
+- id: zero-and-the-sequence
+  title: Zero and the sequence
+- id: no-function-sees-this
+  title: No function sees this
+- id: no-cube-contains-it
+  title: No cube contains it
+- id: what-fails
+  title: What fails

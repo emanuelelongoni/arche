@@ -1,0 +1,53 @@
+id: x.top.functions.targets.solution
+kind: solution
+cluster: top-functions
+status: draft
+title: One coordinate after the other, then push back
+gist: Extend into the larger space first, and use the map that keeps the smaller one fixed.
+body: |-
+  *The answer*
+
+  (a) to (d) hold as stated. For the cross one pushes each point of the plane along the direction of the shorter coordinate and shortens the longer one by the same amount.
+
+  *The argument*
+
+  *Step 1.* Part (a) holds. A map $f:A\to\mathbb R^n$ has $n$ coordinates, which are continuous functions. By [[top.functions.normal-tests]] (d) each extends to $X$, and together they give a map $X\to\mathbb R^n$. If the values of $f$ lie in $[0,1]^n$, replace each extended coordinate $g$ by $\max(0,\min(1,g))$.
+
+  *Step 2.* Part (b) holds. A continuous map $A\to Y$ is also a map to $Z$. Extend it to $g:X\to Z$. Then $r\circ g:X\to Y$ is continuous, and on $A$ nothing has changed.
+
+  *Step 3.* Part (c) holds. For $(x,y)\in\mathbb R^2$ let $m=\min(|x|,|y|)$, and let $r(x,y)$ arise by moving both coordinates towards $0$ by $m$. That is, $r(x,y)=(\varphi(x,m),\varphi(y,m))$ with $\varphi(x,m)=\max(x-m,0)+\min(x+m,0)$ for $m\ge0$. This is continuous. The coordinate with the smaller absolute value becomes $0$, so $r(x,y)$ lies in the cross. If $(x,y)$ is in the cross, then $m=0$ and $r(x,y)=(x,y)$. By (a) and (b) the cross is a good target.
+
+  *Step 4.* Part (d) holds. Let $y_0$ and $y_1$ be points of a good target $Y$. Take $X=[0,1]$ and $A=\{0,1\}$. The map with $0\mapsto y_0$ and $1\mapsto y_1$ is continuous on $A$. An extension to $[0,1]$ is a path from $y_0$ to $y_1$. A discrete space with two points has no path from one to the other, since $[0,1]$ is connected. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+solves: x.top.functions.targets
+requires:
+- atom: top.functions.normal-tests
+  capability: apply
+  reason: Real functions extend from closed subsets.
+- atom: top.built.product-map
+  capability: apply
+  reason: A map to a product is continuous if its coordinates are.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: Coordinates
+- id: s2
+  output: Part (b) holds.
+  title: Retracts
+- id: s3
+  output: Part (c) holds.
+  title: The cross
+  after:
+  - s1
+  - s2
+- id: s4
+  output: Part (d) holds.
+  title: Paths

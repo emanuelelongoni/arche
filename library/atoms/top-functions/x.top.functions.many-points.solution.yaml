@@ -1,0 +1,50 @@
+id: x.top.functions.many-points.solution
+kind: solution
+cluster: top-functions
+status: draft
+title: One function skips nothing, finitely many separate a compact set
+gist: The image of a connected space under a function with the values zero and one is the whole interval.
+body: |-
+  *The answer*
+
+  (a) and (c) hold as stated. The space in (b) is not completely regular, so it is no subspace of a cube.
+
+  *The argument*
+
+  *Step 1.* Part (a) holds. Let $x\ne y$. The set $\{y\}$ is closed. So there is a continuous $f:X\to[0,1]$ with $f(x)=1$ and $f(y)=0$. By [[top.trace.image]] its image is connected, and by [[top.connected.intervals]] it contains all numbers between $0$ and $1$. If $X$ were countable, $[0,1]$ would be countable.
+
+  *Step 2.* The space in (b) is countable and connected and has more than one point. So by (a) it is not completely regular. By [[top.metrisation.completely-regular]] (c) it is not homeomorphic to a subspace of a cube.
+
+  *Step 3.* Part (c) holds. If $K=\varnothing$, take $f=0$. For each $x\in K$ there is a continuous $f_x:X\to[0,1]$ with $f_x(x)=1$ and $f_x=0$ on $A$. The open sets where $f_x>\frac12$ cover $K$. Finitely many of them cover $K$, say for $x_1,\dots,x_n$. Let $g=f_{x_1}+\dots+f_{x_n}$. Then $g=0$ on $A$ and $g>\frac12$ on $K$. So $f=\min(1,2g)$ is as required. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+solves: x.top.functions.many-points
+requires:
+- atom: top.trace.image
+  capability: apply
+  reason: The image of a connected space is connected.
+- atom: top.connected.intervals
+  capability: apply
+  reason: A connected set of numbers contains everything between two of its numbers.
+- atom: top.connected.golomb
+  capability: apply
+  reason: It is the space of part (b).
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: All values occur
+- id: s2
+  output: The space in (b) is countable and connected and has more than one point.
+  title: A space with too few functions
+  after:
+  - s1
+- id: s3
+  output: Part (c) holds.
+  title: A compact set and a closed set

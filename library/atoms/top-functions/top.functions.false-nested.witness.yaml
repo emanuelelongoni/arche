@@ -1,0 +1,20 @@
+id: top.functions.false-nested.witness
+kind: witness
+cluster: top-functions
+status: draft
+title: One cliff on the line
+gist: All contour lines but the last run along the same place.
+body: |-
+  Let $X=\mathbb R$, let $U(r)$ be the set of all $x<0$ for $0\le r<1$, and let $U(1)=\mathbb R$. These sets are open and nested. For $x<0$ the height is $f(x)=0$, and for $x\ge0$ it is $1$. So $f$ is not continuous at $0$.
+
+  *What fails*
+
+  The set where $f<t$ is open for each $t$, as always. But the set where $f>\frac12$ consists of all $x\ge0$ and is not open. The closure of $U(\frac14)$ contains $0$, and $U(\frac12)$ does not.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+refutes: top.functions.false-nested
+parts:
+- id: what-fails
+  title: What fails

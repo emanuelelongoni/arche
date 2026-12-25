@@ -163,7 +163,7 @@ A number can be given by a list of whole numbers that describe it better and bet
 
 *What belongs here.* A reading belongs if it says what a list of digits determines, for one of the two kinds of approximation. How small the error can be made in general, which numbers resist, periods, and equations over the $p$-adic numbers have inquiries of their own.
 
-1. **What do the quotients in Euclid's algorithm know?** 2 atoms.
+1. **What do the quotients in Euclid's algorithm know?** **Exists:** `dev.nt.digits.euclid.what-euclid-writes-down`. 2 atoms.
    - *Answer:* Everything about the fraction except a common factor of its two terms. They are the digits of a finite continued fraction. Every fraction has exactly two such expansions, and they differ only at the end. Each digit is a small matrix, and the product of the matrices holds the fraction in lowest terms and, beside it, the solution of a linear equation. If the first digit is positive too, the digits can be read backwards, and this gives a fraction with the same numerator.
    - *Opening:* Cut squares from a rectangle of 1071 by 462, always the largest possible: 2, then 3, then 7. A rectangle of 51 by 22 gives the same three numbers. Do the numbers 2, 3, 7 determine the shape? And what is the shape for 7, 3, 2?
    - *Afterwards the reader can* write a fraction as a continued fraction, and calculate its value from either end

@@ -4,19 +4,19 @@ cluster: nt-spread
 status: draft
 title: A prime avoids all smaller primes
 gist: Apart from finitely many exceptions the primes avoid any given finite set of primes, and the share that avoids
-  it can be made small because the reciprocals have no finite sum.
+  it can be made small because only the number one avoids all primes.
 body: |-
   *The argument*
 
   Let $\varepsilon>0$.
 
-  *Step 1.* There is a finite set $T$ of primes with $\prod_{p\in T}\bigl(1-\frac1p\bigr)<\frac\varepsilon3$. By [[nt.primes.reciprocals]] the sums of $\frac1p$ over finite sets of primes are not bounded. So for the set $S$ of all primes $\delta_S=0$ by part (b) of [[nt.spread.avoiding]]. This number is the greatest lower bound of the finite products.
+  *Step 1.* There is a finite set $T$ of primes with $\prod_{p\in T}\bigl(1-\frac1p\bigr)<\frac\varepsilon3$. Let $S$ be the set of all primes. By [[nt.primes.prime-divisor]] only the number $1$ avoids $S$, so $A_S(x)=1$ for every $x\ge1$. By part (a) of [[nt.spread.avoiding]] $\delta_S=0$. This number is the greatest lower bound of the finite products.
 
   *Step 2.* We have $\pi(x)\le\varepsilon x$ for all large $x$. A prime outside $T$ is not divisible by any prime of $T$. So $\pi(x)\le|T|+A_T(x)$. By part (a) of [[nt.spread.avoiding]], applied to the finite set $T$, we have $A_T(x)\le\frac{2\varepsilon}3x$ for all large $x$. If also $x\ge\frac{3|T|}\varepsilon$, then $\pi(x)\le\varepsilon x$. $\blacksquare$
 
   *Remarks*
 
-  The set $S$ of all primes itself is of no use in the second step, since only the number $1$ avoids it. One has to stop after finitely many primes.
+  The set of all primes gives the first step, and a finite part of it the second. In the second step the whole set would be of no use, since a prime does not avoid it.
 source:
   path: docs/commissions/next-designs/README.md
   original: true
@@ -25,11 +25,11 @@ proves: nt.spread.rare
 requires:
 - atom: nt.spread.avoiding
   capability: apply
-  reason: It gives the share of the numbers that avoid a finite set of primes, and says when these shares come near
-    zero.
-- atom: nt.primes.reciprocals
+  reason: It gives the share of the numbers that avoid a finite set of primes, and for the set of all primes it
+    says that these shares come near zero.
+- atom: nt.primes.prime-divisor
   capability: apply
-  reason: The reciprocals of all primes have no bounded sum.
+  reason: Only the number one avoids all primes.
 parts:
 - id: argument
   title: The argument
@@ -44,3 +44,10 @@ steps:
   title: Only finitely many primes are not counted
   after:
   - s1
+lean:
+  path: lean/Arche/Lessons/Next/N5Primes/Shares.lean
+  declaration: Arche.Lessons.Next.N5Primes.Shares.rare
+  scope: π(x)/x tends to 0 over real x. As in the prose, only the number 1 avoids all primes, so by part (a) of
+    nt.spread.avoiding, for the set of all primes, the greatest lower bound of the products is 0 and some finite
+    set T of primes has a product below ε/3; then π(x) ≤ |T| + A_T(x), with part (a) for T. The divergence of the
+    sum of the reciprocals is not used. The remark on the use of the two sets is not formalised.

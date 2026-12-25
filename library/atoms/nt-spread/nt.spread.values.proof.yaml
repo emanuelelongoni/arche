@@ -10,7 +10,7 @@ body: |-
 
   Let $c=f(0)$ be the constant term.
 
-  *Step 1.* If $c=0$, every prime $p$ divides a value $f(n)\ne0$. In this case $n$ divides $f(n)$ for every integer $n$. So $p$ divides $f(p^k)$ for all $k\ge1$. The polynomial $f$ has only finitely many roots [[ring.poly.root-bound]], so $f(p^k)\ne0$ for some $k$. There are infinitely many primes, so the claim holds.
+  *Step 1.* If $c=0$, every prime $p$ divides a value $f(n)\ne0$. In this case $n$ divides $f(n)$ for every integer $n$. So $p$ divides $f(p^k)$ for all $k\ge1$. The polynomial $f$ has only finitely many roots [[ring.poly.root-bound]], so $f(p^k)\ne0$ for some $k$. There are infinitely many primes [[nt.primes.infinite]], so the claim holds.
 
   *Step 2.* Let $c\ne0$, and let $Q\ge1$ be the product of a finite list of primes. There is a polynomial $h$ with integer coefficients, not constant, such that $f(cQt)=c\,\bigl(1+Q\,h(t)\bigr)$ for every integer $t$. Write $f=c+a_1X+\cdots+a_dX^d$ with $d\ge1$ and $a_d\ne0$. Then
   $$f(cQt)=c+\sum_{i=1}^da_ic^iQ^it^i=c\Bigl(1+Q\sum_{i=1}^da_ic^{i-1}Q^{i-1}t^i\Bigr).$$
@@ -26,6 +26,9 @@ requires:
 - atom: nt.primes.prime-divisor
   capability: apply
   reason: A number with absolute value at least two has a prime divisor.
+- atom: nt.primes.infinite
+  capability: apply
+  reason: If the constant term is zero, every prime divides a value, and there are infinitely many primes.
 - atom: ring.poly.root-bound
   capability: apply
   reason: A polynomial that is not constant takes each value only finitely often.
@@ -44,3 +47,9 @@ steps:
   title: A new prime
   after:
   - s2
+lean:
+  path: lean/Arche/Lessons/Next/N5Primes/Values.lean
+  declaration: Arche.Lessons.Next.N5Primes.Values.primes_of_values
+  scope: The full statement for every polynomial in ℤ[X] that is not constant, with the case c = 0 through the powers
+    of p, the identity f(cQt) = c(1 + Q h(t)) with the explicit h, and the prime divisor of w = 1 + Q h(t). The
+    product Q of an empty list is 1.

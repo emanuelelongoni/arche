@@ -2,7 +2,7 @@ id: x.nt.spread.eight.solution
 kind: solution
 cluster: nt-spread
 status: draft
-title: Three subgroups of order two
+title: Three proper subgroups
 gist: In a group in which every square is one, a single element generates at most two elements, so one class is
   not enough.
 body: |-
@@ -16,7 +16,7 @@ body: |-
 
   *Step 2.* For $m\ge3$ infinitely many primes are not $1$ modulo $m$. The class of $-1$ is a unit different from $1$, so $H=\{1\}$ is a proper subgroup of the units, and part (a) of [[nt.spread.outside]] applies.
 
-  *Step 3.* For an odd prime $q$ infinitely many primes are not congruent to a square modulo $q$. The squares of units form a subgroup $H$ of the units modulo $q$, since a product of squares is a square. By [[nt.reciprocity.half]] it contains only half of the units. So $H$ is proper, and part (a) of [[nt.spread.outside]] gives infinitely many primes whose class is a unit and not a square. $\blacksquare$
+  *Step 3.* For an odd prime $q$ infinitely many primes are not congruent to a square modulo $q$. The squares of units form a subgroup $H$ of the units modulo $q$, since a product of squares is a square. The units $1$ and $-1$ are different and have the same square. So squaring is not injective on the finite set of units, and therefore not surjective. So $H$ is proper, and part (a) of [[nt.spread.outside]] gives infinitely many primes whose class is a unit and not a square. $\blacksquare$
 source:
   path: docs/commissions/next-designs/README.md
   original: true
@@ -27,9 +27,6 @@ requires:
   capability: apply
   reason: The classes with infinitely many primes generate the group, and there are infinitely many primes outside
     each proper subgroup.
-- atom: nt.reciprocity.half
-  capability: apply
-  reason: Only half of the classes that are not zero are squares.
 parts:
 - id: answer
   title: The answer
@@ -45,3 +42,10 @@ steps:
 - id: s3
   output: For an odd prime $q$ infinitely many primes are not congruent to a square modulo $q$.
   title: Part (c)
+lean:
+  path: lean/Arche/Lessons/Next/N5Primes/ClassExamples.lean
+  declaration: Arche.Lessons.Next.N5Primes.ClassExamples.remainders_eight
+  scope: 'All three parts, from nt.spread.outside alone: (a) by part (b) and the subgroup {1, g} with at most two
+    elements, (b) with H = {1} and the class of -1, (c) with the subgroup of the squares of units, which is proper
+    because 1 and -1 are different and have the same square, so that squaring is not injective and hence not surjective
+    on the finite set of units. "Congruent to a square" means congruent to x² for an integer x.'

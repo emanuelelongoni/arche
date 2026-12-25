@@ -2,12 +2,13 @@ id: x.nt.spread.thin.solution
 kind: solution
 cluster: nt-spread
 status: draft
-title: Compare with the squares
-gist: In the first two cases the reciprocals have a bounded sum, and in the third they have none.
+title: Compare with the squares, or count
+gist: In the first two cases the reciprocals have a bounded sum, and in the third the numbers that remain are counted
+  as squares times few products.
 body: |-
   *The answer*
 
-  In (a) and (b) yes, in (c) no.
+  In (a) and (b) yes, in (c) no. From (c) it follows that the reciprocals of the primes have no bounded sum, even if finitely many primes are left out.
 
   *The argument*
 
@@ -15,11 +16,11 @@ body: |-
 
   *Step 2.* In (b) the sums of the reciprocals are bounded by [[nt.additive.brun]]. So the share is positive by [[nt.spread.avoiding]]. It does not matter that nobody has proved whether $S$ is infinite.
 
-  *Step 3.* In (c) the sums of the reciprocals are not bounded, so the share is $0$. By [[nt.primes.reciprocals]] the finite sums over all primes are not bounded. Leaving out finitely many primes lowers each sum by at most a fixed number. $\blacksquare$
+  *Step 3.* In (c) at most $2^k\sqrt x$ of the numbers up to $x$ avoid $S$, where $k$ is the number of primes outside $S$. So their share is $0$. A number $n$ that avoids $S$ is built from the $k$ other primes only. By the first step of [[nt.primes.infinite.proof-squares-times-squarefree]] it is $n=m^2s$ with a product $s$ of different primes among these $k$. There are at most $2^k$ such products, and at most $\sqrt x$ possible values of $m$ because $m^2\le x$. Finally $\frac{2^k\sqrt x}x$ tends to $0$. By part (b) of [[nt.spread.avoiding]] the sums of the reciprocals of the primes in $S$ are not bounded. $\blacksquare$
 
   *Remarks*
 
-  In (c) the numbers that remain are those that are built from finitely many given primes.
+  The third part is a proof that the reciprocals of the primes have no finite sum. It is the idea of Erdős.
 source:
   path: docs/commissions/next-designs/README.md
   original: true
@@ -35,9 +36,9 @@ requires:
 - atom: nt.additive.brun
   capability: apply
   reason: The reciprocals of the primes with a prime two steps later have a bounded sum.
-- atom: nt.primes.reciprocals
+- atom: nt.primes.infinite.proof-squares-times-squarefree
   capability: apply
-  reason: The reciprocals of all primes have no bounded sum.
+  reason: Every number is a square times a product of different primes, which are among its prime divisors.
 parts:
 - id: answer
   title: The answer
@@ -53,5 +54,17 @@ steps:
   output: In (b) the sums of the reciprocals are bounded by [[nt.additive.brun]].
   title: Part (b)
 - id: s3
-  output: In (c) the sums of the reciprocals are not bounded, so the share is $0$.
+  output: In (c) at most $2^k\sqrt x$ of the numbers up to $x$ avoid $S$, where $k$ is the number of primes outside
+    $S$.
   title: Part (c)
+lean:
+  path: lean/Arche/Lessons/Next/N5Primes/Thin.lean
+  declaration: Arche.Lessons.Next.N5Primes.Thin.thin
+  scope: (a) For a set S of primes with at most C√x elements up to every real x ≥ 1, every finite sum of reciprocals
+    is at most 2C², by comparing the k-th element with k², and the share left is a positive limit; the hypothesis
+    that S is infinite is stated but not needed. (b) For the primes p with p+2 prime the share is positive, by the
+    imported certificate of nt.additive.brun. (c) For all primes outside a finite set of k primes at most 2^k √x
+    numbers up to x avoid them, by n = m²s with s a product of different primes among the k; so the share is 0,
+    and by part (b) of nt.spread.avoiding the finite sums of reciprocals are unbounded, without any earlier theorem
+    on this sum. The factorisation n = m²s is Mathlib's. That it is unknown whether the set in (b) is infinite is
+    not a formal statement.

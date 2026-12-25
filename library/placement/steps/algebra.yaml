@@ -1,0 +1,25 @@
+# Steps that go deeper into a reading the reader has, or from it into another subject. The form is in ../README.md.
+# `ask` never gives away the answer, and `why` says what the reader has already that leads there.
+deepen:
+  two-orders/fits-all-of-these:
+    - to: alg.closure.eg-answers
+      ask: 'Take the elements of a set with "is kept by", for permutations of the set, and points with "is a zero of", for polynomials. Which sets are closed in each case?'
+      why: 'You have two sets and a relation between them, and to each part of one set the part of the other that fits all of it. Here the same is done with several relations.'
+      needs: [permutations]
+expand:
+  structures/smallest-pieces:
+    - to: comb.order.birkhoff
+      in: Combinatorics
+      ask: 'A finite distributive lattice can be written with subsets of some set. Can one find such a set inside the lattice, and say exactly which of its subsets occur?'
+      why: 'You know that the elements of a distributive lattice can be told apart by windows with only $0$ and $1$. This gives some set and some of its subsets, but it does not say which ones.'
+  two-orders/best-answer:
+    - to: cat.adjunction.freyd
+      in: Categories
+      ask: 'A map $f$ between complete lattices has a smallest $x$ with $y \leq f(x)$ for every $y$ exactly if it respects all greatest lower bounds. What becomes of this if arrows take the place of $\leq$?'
+      why: 'You know this with both orders turned round: there the greatest $x$ with $f(x) \leq y$ was the supremum of all that is allowed. Now the smallest one is the infimum of all that is allowed. Between two objects there can be many arrows, and all answers together may be too many to form their limit.'
+  sequences/a-way-back:
+    - to: complements/section
+      why: 'You have asked when a linear map leads back from the quotient. Now ask it in a group that need not be commutative, where one chooses an element from each coset.'
+  sequences/what-is-left-over:
+    - to: graph-means/when-every-line-once
+      why: 'You have seen that a closed walk that uses no wire twice gives a current that piles up nowhere. Now ask for a single walk that uses every wire exactly once.'

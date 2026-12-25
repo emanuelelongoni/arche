@@ -679,3 +679,177 @@ with Fig("rows", 126) as f:
     f.text(50, 63, "∧")
     for j in range(4):
         f.box(X(j) - 12, 8, 24, 56, "h", 8)
+
+
+# ---------------------------------------------------------------- What does it mean that an arrow kills exactly what arrives?
+folder("dev.mod.sequences.ends.twice-on-four-hours")
+
+with Fig("four", 128) as f:
+    X, Y = (lambda i: 40 + 88 * i), (lambda h: 20 + 28 * h)
+    hit = {2 * h % 4 for h in range(4)}
+    assert hit == {h for h in range(4) if 2 * h % 4 == 0} == {0, 2}
+    for i in range(3):
+        for h in range(4):
+            if i < 2:
+                f.arrow(X(i), Y(h), X(i + 1), Y(2 * h % 4), cut=(9, 9))
+        for h in range(4):
+            f.dot(X(i), Y(h), "a" if i == 0 else "b" if h in hit else "c")
+            f.text(X(i) - 14 if i == 0 else X(i) + 14, Y(h) + 5, str(h), size=13) if i != 1 else f.text(X(i), Y(h) - 8, str(h), size=12)
+
+with Fig("ovals", 150) as f:
+    # Four modules, drawn as columns: height, height of the part that arrives.
+    K, A, I, B = 34, 92, 58, 104
+    cols = [(24, K, 0), (88, A, K), (152, B, I), (216, B - I, B - I)]
+    assert A - K == I
+    base = 122
+    for x, h, s in cols:
+        if s:
+            f.raw(f'<rect class="wash" x="{x - 17}" y="{base - s}" width="34" height="{s}" rx="7"/>')
+        f.box(x - 17, base - h, 34, h, "l", 7)
+    for (x, h, s), (u, k, t) in zip(cols, cols[1:]):
+        f.line(x + 18, base - s, u - 18, base, "h"); f.line(x + 18, base - h, u - 18, base - t, "h")
+    for (x, _, _), t in zip(cols, ("kernel", "_A_", "_B_", "cokernel")):
+        f.text(x, 142, t, size=13)
+
+# ---------------------------------------------------------------- How much do the two ends of a short sequence tell about the middle?
+folder("dev.mod.sequences.short.lock-and-counter")
+
+with Fig("cover", 132) as f:
+    def device(x, rows):
+        for i, (p, q) in enumerate(rows):
+            y = 26 + 34 * i + (10 if i == 2 else 0)
+            f.box(x - 25, y - 17, 24, 25, "h", 4); f.box(x + 1, y - 17, 24, 25, "h", 4)
+            f.text(x - 13, y + 1, str(p)); f.text(x + 13, y + 1, str(q))
+        f.text(x - 38, 61, "+"); f.line(x - 30, 79, x + 30, 79)
+    lock = (0, (7 + 5) % 10)
+    count = divmod((7 + 5) % 100, 10)
+    assert lock == (0, 2) and count == (1, 2)
+    device(68, [(0, 7), (0, 5), lock]); device(196, [(0, 7), (0, 5), count])
+
+with Fig("carry", 124) as f:
+    P = lambda h: (84 + 88 * (h % 2), 88 - 52 * (h // 2))
+    for h in range(4):
+        f.arrow(*P(h), *P((h + 1) % 4), k="x" if h % 2 else "l")
+    for h in range(4):
+        x, y = P(h); f.dot(x, y); f.text(x + (14 if h % 2 else -14), y + 5, str(h))
+    f.text(84, 118, "even", size=13); f.text(172, 118, "odd", size=13)
+
+with Fig("cut", 106) as f:
+    top = [(28, "ℤ/4"), (96, "ℤ/12"), (166, "ℤ/12"), (234, "ℤ/4")]
+    for (x, s), (u, t) in zip(top, top[1:]):
+        f.arrow(x, 26, u, 26, cut=(22, 22))
+    for x, s in top:
+        f.text(x, 31, s, size=14)
+    f.arrow(100, 34, 128, 84, cut=(4, 12)); f.arrow(134, 84, 162, 34, cut=(12, 4))
+    f.text(131, 94, "_Z_")
+    f.path("M131 8V70", "x")
+
+# ---------------------------------------------------------------- When does the middle fall apart into the two ends?
+folder("dev.mod.sequences.sections.two-small-clocks")
+
+with Fig("table", 136) as f:
+    X, Y = (lambda i: 92 + 40 * i), (lambda j: 50 + 32 * j)
+    place = {(h % 4, h % 3): h for h in range(12)}
+    assert len(place) == 12 and place[3, 2] == 11
+    for i in range(4):
+        f.text(X(i), 18, str(i), size=13)
+    for j in range(3):
+        f.text(56, Y(j) + 5, str(j), size=13)
+    for i in range(5):
+        f.line(X(i) - 20, Y(0) - 16, X(i) - 20, Y(2) + 16, "h")
+    for j in range(4):
+        f.line(X(0) - 20, Y(j) - 16, X(3) + 20, Y(j) - 16, "h")
+    for (i, j), h in place.items():
+        f.text(X(i), Y(j) + 5, str(h))
+
+with Fig("lines", 176) as f:
+    O, s = (128, 90), 26
+    for k in range(-3, 4):
+        f.line(O[0] + s * k, 12, O[0] + s * k, 168, "h")
+    t = (.3, .9)
+    for m in t:
+        f.line(O[0] - 3.2 * s, O[1] + 3.2 * s * m, O[0] + 3.2 * s, O[1] - 3.2 * s * m)
+    for k in (-3, -2, -1, 1, 2, 3):
+        x = O[0] + s * k
+        f.line(x, O[1] - s * k * t[0], x, O[1] - s * k * t[1], "x")
+    for k in range(-3, 4):
+        for m in t:
+            f.dot(O[0] + s * k, O[1] - s * k * m, "a" if m == t[0] else "b", 3.6)
+
+# ---------------------------------------------------------------- How does one follow an element through a diagram?
+folder("dev.mod.sequences.short-five.not-yet-right")
+
+with Fig("plane", 112) as f:
+    s = 15
+    beta = lambda x, y: (3 * x + 5 * y, 2 * y)
+    P, Q = (lambda x, y: (22 + s * x, 84 - s * y)), (lambda x, y: (106 + s * x, 84 - s * y))
+    sq = [(0, 0), (1, 0), (1, 1), (0, 1)]
+    for R, pts in ((P, sq), (Q, [beta(*p) for p in sq])):
+        f.raw('<path class="wash" d="M' + "L".join(f"{u} {v}" for u, v in (R(*p) for p in pts)) + 'Z"/>')
+    for y in range(3):
+        f.line(8, P(0, y)[1], 66, P(0, y)[1], "l" if y == 0 else "h")
+        f.line(94, Q(0, y)[1], 250, Q(0, y)[1], "l" if y == 0 else "h")
+    for p in sq:
+        k = "a" if p[1] == 0 else "b"
+        f.dot(*P(*p), k); f.dot(*Q(*beta(*p)), k)
+    f.arrow(66, 100, 100, 100, cut=(2, 2)); f.text(83, 94, "_β_", size=13)
+
+
+def ladder(f, steps):
+    """The diagram with its two rows; the steps are drawn red and numbered. A step is a pair of places."""
+    P = {n: (44 + 84 * i, 34 + 74 * j) for j, r in enumerate((("A", "B", "C"), ("A′", "B′", "C′"))) for i, n in enumerate(r)}
+    taken = {frozenset(s) for s in steps}
+    arrows = [("A", "B"), ("B", "C"), ("A′", "B′"), ("B′", "C′"), ("A", "A′"), ("B", "B′"), ("C", "C′")]
+    for p, q in arrows:
+        if frozenset((p, q)) not in taken:
+            f.arrow(*P[p], *P[q], cut=(15, 15), k="h")
+    for i, (p, q) in enumerate(steps):
+        assert (p, q) in arrows or (q, p) in arrows
+        f.arrow(*P[p], *P[q], cut=(15, 15), k="x")
+        x, y = (P[p][0] + P[q][0]) / 2, (P[p][1] + P[q][1]) / 2
+        f.text(x if P[p][1] == P[q][1] else x + 11, y - 7 if P[p][1] == P[q][1] else y + 5, str(i + 1), size=13)
+    for n, (x, y) in P.items():
+        f.text(x, y + 5, f"_{n[0]}_" + n[1:])
+
+
+with Fig("first", 130) as f:
+    ladder(f, [("B", "C"), ("B", "A"), ("A", "A′")])
+
+with Fig("second", 130) as f:
+    ladder(f, [("B′", "C′"), ("C", "C′")[::-1], ("C", "B"), ("B′", "A′"), ("A′", "A")])
+
+# ---------------------------------------------------------------- What is left over if a sequence is not exact?
+folder("dev.mod.sequences.graph.nine-junctions")
+
+
+def window(f):
+    """The nine junctions with their twelve wires; gives back the places."""
+    P = {(i, j): (72 + 56 * i, 20 + 56 * j) for i in range(3) for j in range(3)}
+    wires = [(p, q) for p in P for q in P if q in ((p[0] + 1, p[1]), (p[0], p[1] + 1))]
+    assert len(P) == 9 and len(wires) == 12
+    for p, q in wires:
+        f.line(*P[p], *P[q])
+    for x, y in P.values():
+        f.dot(x, y)
+    return P
+
+
+with Fig("grid", 152) as f:
+    window(f)
+
+with Fig("round", 152) as f:
+    P = window(f)
+    for i in range(2):
+        for j in range(2):
+            x, y, r = P[i, j][0] + 28, P[i, j][1] + 28, 13
+            f.raw(f'<path class="x" fill="none" d="M{x + r} {y}A{r} {r} 0 1 0 {x} {y + r}"/>')
+            f.path(f"M{x - 6} {y + r - 5}L{x} {y + r}L{x - 6} {y + r + 5}", "x")
+
+with Fig("triangle", 134) as f:
+    P = {1: (76, 108), 2: (128, 24), 3: (180, 108)}
+    for a, b in ((1, 2), (2, 3), (1, 3)):
+        f.arrow(*P[a], *P[b], cut=(8, 8))
+    for k, (x, y) in P.items():
+        f.dot(x, y)
+        f.text(x + {1: -14, 2: 14, 3: 14}[k], y + 5, str(k))
+    f.text(90, 62, "_a_"); f.text(166, 62, "_b_"); f.text(128, 128, "_c_")

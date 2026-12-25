@@ -1,0 +1,64 @@
+# The mathematics that the reading states in its own prose and that no atom holds, with its certificates (R16).
+- id: m1
+  place: The opening and "A world for the marks"
+  claim: >-
+    The sentence "there is y with y*y = 1+1" is false in Q, true in R (for exactly two y), true in Z/7 (exactly for 3 and 4), false in Z/5, true in Z/2; the squares
+    in Z/7 are 0,1,4,2,2,4,1 and in Z/5 0,1,4,4,1. Use a formal language with 0, 1, +, * (Mathlib FirstOrder.Language.ring or an own syntax), one fixed sentence,
+    and its truth in the five structures.
+  lean:
+    path: lean/Arche/Developments/SquareIsTwo/Claim1.lean
+    declaration: Arche.Developments.SquareIsTwo.Claim1.certificate
+    scope: To be written.
+    status: open
+- id: m2
+  place: '"Has this said anything at all?"'
+  claim: >-
+    For every first-order language, structure and formula: if two assignments agree at the free variables of the formula, it is true for both or for neither; so the
+    truth of a sentence does not depend on the assignment. With named variables, where quantifiers overwrite (own syntax or the certificate of the atom logic.sentences.free-variables).
+    Also: in x = y and (exists y, y*y = x) exactly x and y are free.
+  lean:
+    path: lean/Arche/Developments/SquareIsTwo/Claim2.lean
+    declaration: Arche.Developments.SquareIsTwo.Claim2.certificate
+    scope: To be written.
+    status: open
+- id: m3
+  place: '"What may be put in place of a letter?"'
+  claim: >-
+    The false claim: M = {0,1}, phi = exists y, not y = x: forall x phi is true and phi[y/x] is false. The theorem on substitution with the stated condition, for
+    every structure and assignment. Sums: S(n) = sum over k = 1..3 of (n+k) = 3n+6 for every number n, sum of (k+k) = 12, S(k) = sum over j of (k+j).
+  lean:
+    path: lean/Arche/Developments/SquareIsTwo/Claim3.lean
+    declaration: Arche.Developments.SquareIsTwo.Claim3.certificate
+    scope: To be written.
+    status: open
+- id: m4
+  place: '"A better question"'
+  claim: >-
+    The three sentences of a group are true in (Z, 0, +) and in the permutations of three things with composition, and the commutative law is false in the latter.
+    So the commutative law is not true in all structures in which the three sentences are true. Q and R both satisfy the axioms of ordered fields, and the sentence
+    "exists y, y*y = 1+1" is false in the first and true in the second.
+  lean:
+    path: lean/Arche/Developments/SquareIsTwo/Claim4.lean
+    declaration: Arche.Developments.SquareIsTwo.Claim4.certificate
+    scope: To be written.
+    status: open
+- id: m5
+  place: The problem "Which laws hold where?"
+  claim: >-
+    The truth of the four sentences (associative, neutral, inverse, commutative) in: (N, 0, +): true, true, false, true; (Z, 0, -): false, false, true, false; maps
+    of {1,2} to itself with composition: true, true, false, false; {0,1} with exclusive or and 0: all true.
+  lean:
+    path: lean/Arche/Developments/SquareIsTwo/Claim5.lean
+    declaration: Arche.Developments.SquareIsTwo.Claim5.certificate
+    scope: To be written.
+    status: open
+- id: m6
+  place: The problem "Sentences that can count"
+  claim: >-
+    For finite non-empty sets: there is f with f(f x) = x and f x != x for all x iff the number of elements is even; there is f with f(f(f x)) = x and f x != x iff
+    it is divisible by 3. The sentence "f injective and misses an element" is true in N with n+1 and false in every finite set. All for n >= 1 elements.
+  lean:
+    path: lean/Arche/Developments/SquareIsTwo/Claim6.lean
+    declaration: Arche.Developments.SquareIsTwo.Claim6.certificate
+    scope: To be written.
+    status: open

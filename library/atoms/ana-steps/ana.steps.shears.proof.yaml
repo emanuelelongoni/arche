@@ -1,0 +1,53 @@
+id: ana.steps.shears.proof
+kind: proof
+cluster: ana-steps
+status: draft
+title: Two shears
+gist: Each half of the step changes one coordinate by a function of the other one.
+body: |-
+  *The idea*
+
+  In $(q,p)\mapsto(q,p+hb(q))$ the first coordinate stays. So one can always subtract again what was added.
+
+  *The argument*
+
+  The step is $\Psi\circ\Phi$ with $\Phi(q,p)=(q,p+hb(q))$ and $\Psi(q,p)=(q+ha(p),p)$.
+
+  *Step 1.* Part (a) holds. The map $(q,p)\mapsto(q,p-hb(q))$ is inverse to $\Phi$, and $(q,p)\mapsto(q-ha(p),p)$ is inverse to $\Psi$.
+
+  *Step 2.* Part (b) holds. The derivatives are
+  $$D\Phi=\begin{pmatrix}1&0\\h\,Db&1\end{pmatrix},\qquad D\Psi=\begin{pmatrix}1&h\,Da\\0&1\end{pmatrix},$$
+  with blocks of $n$ rows. Both have the determinant $1$, and so has their product. By the change of variables a bijection of this kind keeps volumes.
+
+  *Step 3.* Part (c) holds. Now $Da$ and $Db$ are symmetric. For a symmetric $S$ and $J=\begin{pmatrix}0&1\\-1&0\end{pmatrix}$
+  $$\begin{pmatrix}1&S\\0&1\end{pmatrix}J\begin{pmatrix}1&0\\S&1\end{pmatrix}=\begin{pmatrix}-S&1\\-1&0\end{pmatrix}\begin{pmatrix}1&0\\S&1\end{pmatrix}=\begin{pmatrix}0&1\\-1&0\end{pmatrix}=J.$$
+  So $\begin{pmatrix}1&0\\S&1\end{pmatrix}$ is symplectic, and in the same way $\begin{pmatrix}1&S\\0&1\end{pmatrix}$ is. Products of symplectic matrices are symplectic. $\blacksquare$
+source:
+  path: docs/proposals/levels/units/15-computation.yaml
+  original: true
+references: []
+proves: ana.steps.shears
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: The inverse
+- id: s2
+  output: Part (b) holds.
+  title: The volume
+  after:
+  - s1
+- id: s3
+  output: Part (c) holds.
+  title: The symplectic form
+hypotheses:
+- hypothesis: a and b are continuously differentiable
+  used_in:
+  - s2
+- hypothesis: a and b are gradients
+  used_in:
+  - s3

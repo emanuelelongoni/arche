@@ -1,0 +1,37 @@
+id: ana.steps.eg-growth
+kind: example
+cluster: ana-steps
+status: draft
+title: Halve the step, and see what it brings
+gist: For the equation of growth the errors of three methods fall by the factors two, four and sixteen.
+body: |-
+  Let $y'=y$ and $y(0)=1$, so $y(1)=e$. With $n$ steps up to the time $1$ the methods give $R\bigl(\frac1n\bigr)^n$ with
+  $$1+z,\qquad1+z+\tfrac{z^2}2,\qquad1+z+\tfrac{z^2}2+\tfrac{z^3}6+\tfrac{z^4}{24}$$
+  in place of $R(z)$. The first is Euler's method, the second the midpoint method, and the third the classical method with four stages:
+  $$k_1=f(x),\ k_2=f\bigl(x+\tfrac h2k_1\bigr),\ k_3=f\bigl(x+\tfrac h2k_2\bigr),\ k_4=f(x+hk_3),$$
+  and the step leads to $x+\frac h6(k_1+2k_2+2k_3+k_4)$.
+
+  *The errors*
+
+  - With $10$ steps they are about $0.125$, $0.0042$ and $0.0000021$.
+  - With $20$ steps they are about $0.065$, $0.0011$ and $0.00000014$.
+
+  *What one sees*
+
+  If the step is halved, the errors are divided by about $2$, $4$ and $16$. Euler's method would need more than half a million steps to be as good as the third method with ten.
+source:
+  path: docs/proposals/levels/units/15-computation.yaml
+  original: true
+references: []
+requires:
+- atom: ana.steps.midpoint
+  capability: read
+  reason: One of the three methods.
+- atom: ana.steps.stages
+  capability: read
+  reason: The method with four stages has the order four for this equation.
+parts:
+- id: the-errors
+  title: The errors
+- id: what-one-sees
+  title: What one sees

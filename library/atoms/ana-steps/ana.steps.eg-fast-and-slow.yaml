@@ -1,0 +1,43 @@
+id: ana.steps.eg-fast-and-slow
+kind: example
+cluster: ana-steps
+status: draft
+title: A slow motion with a fast one behind it
+gist: The solution moves slowly, but a deviation from it would vanish a thousand times faster, and this forces an
+  explicit method to take tiny steps.
+body: |-
+  Let
+  $$y'=-1000\,(y-\cos t),\qquad y(0)=0.$$
+
+  *The solution*
+
+  It is $a\cos t+b\sin t-ae^{-1000t}$ with $a=\frac{10^6}{10^6+1}$ and $b=\frac{1000}{10^6+1}$. For $t\ge0.01$ the last term is less than $0.0001$, and what remains is hardly different from $\cos t$.
+
+  *Two deviations*
+
+  If two calculations with Euler's method differ by $d$, then after one step they differ by $(1-1000h)d$. For $h=0.01$ this factor is $-9$. It is at most $1$ in absolute value only for $h\le0.002$, for all times, although the solution is slow. With the implicit method the factor is $\frac1{1+1000h}$, which is less than $1$ for every $h>0$.
+
+  *An experiment*
+
+  We calculate up to $t=1$ in double precision.
+
+  - With $100$ steps the error of Euler's method is about $10^{95}$, with $499$ steps about $7$, and with $1000$ steps about $3\cdot10^{-7}$.
+  - The error of the implicit method is with $10$ steps already less than $0.00003$.
+source:
+  path: docs/proposals/levels/units/15-computation.yaml
+  original: true
+references: []
+requires:
+- atom: ana.steps.no-explicit
+  capability: read
+  reason: The step has to be small although the solution is smooth.
+- atom: ana.steps.implicit
+  capability: read
+  reason: The method that has no such trouble.
+parts:
+- id: the-solution
+  title: The solution
+- id: two-deviations
+  title: Two deviations
+- id: an-experiment
+  title: An experiment

@@ -9,8 +9,8 @@ How to read the columns is explained in [README.md](README.md).
 | Topic | Stage | Taught in | Atoms | Designed | Outline only | Readings written | State | Missing as mathematics |
 |---|---|---|---:|---|---|---:|---|---|
 | Sets, maps, relations, induction | BSc | C-IA Numbers and Sets; O-Prelims | 33 | maps, numbers | – | 11 of 11 | written |  |
-| Countable and uncountable sets | BSc | C-IA Numbers and Sets | 15 | – | sizes | 0 of 3 | outline |  |
-| Ordinals, cardinals and their arithmetic | BSc | C-II Logic; O-B1.2 | 35 | – | ordinals, sizes | 0 of 6 | outline | ordinal and cardinal arithmetic is thin |
+| Countable and uncountable sets | BSc | C-IA Numbers and Sets | 15 | sizes | – | 0 of 7 | in part |  |
+| Ordinals, cardinals and their arithmetic | BSc | C-II Logic; O-B1.2 | 35 | sizes | ordinals | 0 of 11 | in part | ordinal and cardinal arithmetic is thin |
 | Axiom of choice, Zorn's lemma | BSc | C-II Logic; O-B1.2 | 23 | – | choice, order-laws | 0 of 5 | outline |  |
 | Completeness and compactness of first-order logic | BSc | C-II Logic; O-B1.1 | 31 | sentences | truth, compactness | 5 of 13 | in part |  |
 | Model theory: types, categoricity, definability | MSc | P3 Model Theory; O-C1.1 | 44 | – | categorical, definable, real-algebra | 0 of 11 | outline | stability theory |
@@ -49,10 +49,10 @@ How to read the columns is explained in [README.md](README.md).
 | Composition series, soluble and nilpotent groups | BSc | O-ASO Group Theory; O-C2.4 | 316 | – | jordan-holder, solvable, nilpotent | 0 of 22 | outline |  |
 | Free groups, presentations, amalgams, trees | MSc | O-B3.5; O-C2.4; O-C3.2 | 198 | free | presentations, trees | 0 of 20 | in part |  |
 | Geometric group theory: growth, hyperbolic, amenable | MSc | O-C3.2 | 46 | – | shape, negative, amenable | 0 of 12 | outline |  |
-| Representations and characters of finite groups | BSc | C-II Representation Theory; O-B2.1 | 22 | – | complete-reducibility, characters, induction | 0 of 12 | outline |  |
+| Representations and characters of finite groups | BSc | C-II Representation Theory; O-B2.1 | 22 | complete-reducibility | characters, induction | 0 of 12 | in part |  |
 | Representations of symmetric groups | MSc | P3 Representation Theory of the Symmetric Group | 17 | – | symmetric-reps, tableaux | 0 of 6 | outline |  |
 | Modular representations | MSc | M-18.758 | 14 | – | modular-reps | 0 of 5 | outline |  |
-| Group cohomology | MSc | P3 Group Cohomology | 14 | cocycle | higher-cohomology | 0 of 11 | in part |  |
+| Group cohomology | MSc | P3 Group Cohomology | 14 | cocycle | higher-cohomology | 1 of 11 | in part |  |
 | Compact groups and their representations | BSc | C-II Representation Theory; O-C3.5 | 9 | – | compact-groups | 0 of 3 | outline |  |
 | Lie groups: exponential map, Lie algebra of a group, coverings, maximal tori | MSc | O-C3.5; M-18.745, 18.755 | 7 | – | at-the-identity, maximal-tori | 0 of 5 | outline | one-parameter subgroups, the correspondence of subgroups and subalgebras, covering groups, maximal tori, Weyl's integration formula |
 | Linear algebraic groups | MSc | M-18.737 | 0 | – | polynomial-groups | 0 of 2 | outline without atoms | everything: Jordan decomposition, Borel subgroups, reductive groups |
@@ -64,7 +64,7 @@ How to read the columns is explained in [README.md](README.md).
 |---|---|---|---:|---|---|---:|---|---|
 | Rings, ideals, quotients, fields of fractions | BSc | C-IB Groups, Rings and Modules; O-A3 | 88 | ring-actions, ideal-points, kill, first-rings, split-ring | – | 26 of 26 | written |  |
 | Factorisation, polynomial rings, Gaussian integers | BSc | C-IB Groups, Rings and Modules; O-A3 | 120 | unique-factorisation, polynomials, gaussian, polynomial-choices | – | 13 of 33 | in part |  |
-| Modules over a principal ideal domain | BSc | C-IB Groups, Rings and Modules; O-A3 | 18 | – | modules-first, pid-modules | 0 of 5 | outline |  |
+| Modules over a principal ideal domain | BSc | C-IB Groups, Rings and Modules; O-A3 | 18 | modules-first | pid-modules | 0 of 8 | in part |  |
 | Commutative algebra: localisation, Noetherian rings, integral extensions | MSc | O-B2.2; P3 Commutative Algebra | 75 | local, spectrum | noetherian, integral, nullstellensatz | 4 of 24 | in part |  |
 | Dimension, completion, depth, regular rings | MSc | P3 Commutative Algebra; M-18.705 | 30 | – | dimension-ring, completion, depth | 0 of 12 | outline |  |
 | Noncommutative rings, semisimple algebras | MSc | O-C2.5; P3 Topics in Non-commutative Algebra | 31 | – | semisimple, radical, weyl, ore, brauer | 0 of 11 | outline |  |
@@ -87,7 +87,7 @@ How to read the columns is explained in [README.md](README.md).
 | Number fields, class group, units | BSc | C-II Number Fields; O-B3.4 | 23 | – | ideals, cyclotomic | 0 of 7 | outline |  |
 | Local fields | MSc | P3 Local Fields | 34 | – | padic-analysis, local-global | 0 of 6 | outline |  |
 | Class field theory | MSc | M-18.786 | 23 | – | local-global, adeles | 0 of 6 | outline | the global reciprocity law |
-| Analytic number theory: zeta, prime number theorem | MSc | O-C3.8; P3 Analytic Number Theory | 25 | – | pnt, progressions, primes-first, zeta-fields | 0 of 13 | outline |  |
+| Analytic number theory: zeta, prime number theorem | MSc | O-C3.8; P3 Analytic Number Theory | 25 | primes-first | pnt, progressions, zeta-fields | 0 of 15 | in part |  |
 | Sieves and additive combinatorics | MSc | O-C3.10; P3 Additive Combinatorics | 25 | – | sieves, additive | 0 of 7 | outline | Szemerédi's theorem for longer progressions |
 | Elliptic curves | MSc | O-C3.7; P3 Elliptic Curves | 15 | – | elliptic-curves, cubic-group | 0 of 7 | outline | Selmer groups, the Weil pairing |
 | Modular forms | MSc | M-18.787 | 16 | – | modular-forms | 0 of 4 | outline |  |
@@ -148,10 +148,10 @@ How to read the columns is explained in [README.md](README.md).
 | Topic | Stage | Taught in | Atoms | Designed | Outline only | Readings written | State | Missing as mathematics |
 |---|---|---|---:|---|---|---:|---|---|
 | Interpolation, quadrature, orthogonal polynomials | BSc | C-IB Numerical Analysis; O-A7; M-18.330 | 17 | – | orthogonal-polys | 0 of 3 | outline | the error of quadrature rules (Peano's kernel) |
-| Solving linear systems by machine: LU, QR, rounding errors | BSc | C-IB Numerical Analysis; O-A7; M-18.335 | 1 | numerics | – | 0 of 6 | in part | backward stability, QR by reflections, pivoting |
-| Iterative methods, Krylov spaces | BSc | C-II Numerical Analysis; O-C6.1 | 1 | numerics | optimise | 0 of 8 | in part | Jacobi and Gauss–Seidel, GMRES, preconditioning |
-| Computing eigenvalues | BSc | O-A7; O-C6.1 | 1 | numerics | – | 0 of 6 | in part | the QR algorithm |
-| Numerical solution of ordinary differential equations | BSc | C-IB Numerical Analysis; O-A7 | 1 | – | small-steps | 0 of 3 | outline | Runge–Kutta and multistep methods, Dahlquist's theorem, stiff equations |
+| Solving linear systems by machine: LU, QR, rounding errors | BSc | C-IB Numerical Analysis; O-A7; M-18.335 | 1 | numerics | – | 6 of 6 | written | backward stability, QR by reflections, pivoting |
+| Iterative methods, Krylov spaces | BSc | C-II Numerical Analysis; O-C6.1 | 1 | numerics | optimise | 6 of 8 | in part | Jacobi and Gauss–Seidel, GMRES, preconditioning |
+| Computing eigenvalues | BSc | O-A7; O-C6.1 | 1 | numerics | – | 6 of 6 | written | the QR algorithm |
+| Numerical solution of ordinary differential equations | BSc | C-IB Numerical Analysis; O-A7 | 1 | small-steps | – | 0 of 5 | in part | Runge–Kutta and multistep methods, Dahlquist's theorem, stiff equations |
 | Finite differences and spectral methods | BSc | C-II Numerical Analysis; O-B6.1; M-18.303 | 1 | – | grid | 0 of 3 | outline | everything: consistency, stability and convergence, the condition of Courant, Friedrichs and Lewy |
 | Finite elements | MSc | O-C6.4 | 1 | – | finite-pieces | 0 of 2 | outline | everything built on Lax–Milgram: Céa's lemma, error estimates |
 | Linear programming, duality, games | BSc | C-IB Optimisation; O-B6.3 | 23 | – | inequalities, network | 0 of 6 | outline |  |
@@ -186,7 +186,7 @@ How to read the columns is explained in [README.md](README.md).
 
 | Topic | Stage | Taught in | Atoms | Designed | Outline only | Readings written | State | Missing as mathematics |
 |---|---|---|---:|---|---|---:|---|---|
-| Topological spaces, compactness, connectedness | BSc | C-IB Topological Spaces; O-A5 | 73 | opens, without-distance, gluing-spaces, compact, convergence | connected | 22 of 34 | in part |  |
+| Topological spaces, compactness, connectedness | BSc | C-IB Topological Spaces; O-A5 | 73 | opens, without-distance, gluing-spaces, compact, connected, convergence | – | 22 of 36 | in part |  |
 | Separation, metrisation, compactification | MSc | O-C1.3 | 28 | – | functions-enough, function-spaces, recognise | 0 of 9 | outline |  |
 | Fundamental group and covering spaces | BSc | C-II Algebraic Topology; O-B3.5 | 48 | – | loops-first, van-kampen, coverings | 0 of 10 | outline |  |
 | Classification of surfaces | BSc | C-IB Topological Spaces; O-B3.2 | 8 | – | surfaces, euler | 0 of 5 | outline |  |
@@ -214,7 +214,7 @@ How to read the columns is explained in [README.md](README.md).
 | Complex manifolds, Hodge theory | MSc | P3 Complex Manifolds | 0 | – | harmonic-forms | 0 of 2 | outline without atoms | everything: Kähler metrics, the decomposition of Hodge |
 | Riemann surfaces | BSc | C-II Riemann Surfaces; M-18.116 | 21 | – | riemann-surfaces | 0 of 4 | outline |  |
 | Affine and projective varieties, algebraic curves | BSc | C-II Algebraic Geometry; O-B3.3; O-C3.4 | 25 | – | varieties-dict, bezout, cubic-group | 0 of 11 | outline | maps to projective space given by divisors |
-| Schemes, coherent sheaves, their cohomology | MSc | O-C2.6; P3 Algebraic Geometry; M-18.725, 18.726 | 23 | – | schemes, sheaves, coherent | 0 of 9 | outline | projective schemes, coherent sheaves, separated and proper maps, cohomology of projective space |
+| Schemes, coherent sheaves, their cohomology | MSc | O-C2.6; P3 Algebraic Geometry; M-18.725, 18.726 | 23 | sheaves | schemes, coherent | 5 of 12 | in part | projective schemes, coherent sheaves, separated and proper maps, cohomology of projective space |
 | Algebraic surfaces, intersection theory, toric varieties | MSc | P3 Algebraic Geometry II; P3 Intersection Theory | 4 | – | curves-on-surface | 0 of 2 | outline | intersection on surfaces, Chow groups, toric varieties |
 | Étale cohomology, arithmetic geometry | MSc | M-18.782, 18.787 | 11 | – | points-and-holes | 0 of 1 | outline | everything after the local theory of étale maps |
 | Convex geometry and polytopes | MSc | M-18.218 | 29 | – | helly, polytopes, lattice-points, high-dim, isoperimetric | 0 of 15 | outline |  |
@@ -234,7 +234,7 @@ How to read the columns is explained in [README.md](README.md).
 
 | Topic | Stage | Taught in | Atoms | Designed | Outline only | Readings written | State | Missing as mathematics |
 |---|---|---|---:|---|---|---:|---|---|
-| Categories, functors, limits, adjunctions, monads | MSc | O-C2.7 | 642 | through-maps, same-everywhere, best-solution, uniqueness | matching, free-forget, monads | 17 of 28 | in part |  |
+| Categories, functors, limits, adjunctions, monads | MSc | O-C2.7 | 654 | through-maps, same-everywhere, best-solution, uniqueness | matching, free-forget, monads | 17 of 28 | in part |  |
 | Toposes, sheaves on a site | MSc | P3 (older years) | 23 | – | toposes, functions-objects | 0 of 8 | outline | sites and Grothendieck toposes |
 | Simplicial methods, model categories, higher categories | MSc | M-18.917 | 9 | – | simplicial-cats | 0 of 4 | outline | quasi-categories |
 
@@ -254,5 +254,5 @@ How to read the columns is explained in [README.md](README.md).
 
 | Stage | Topics | written | in part | outline | outline without atoms | atoms without a place | nothing |
 |---|---:|---:|---:|---:|---:|---:|---:|
-| BSc | 97 | 16 | 24 | 52 | 3 | 1 | 1 |
-| MSc | 79 | 0 | 6 | 61 | 8 | 0 | 4 |
+| BSc | 97 | 18 | 27 | 47 | 3 | 1 | 1 |
+| MSc | 79 | 0 | 8 | 59 | 8 | 0 | 4 |

@@ -1,0 +1,37 @@
+id: ana.steps.multistep
+kind: definition
+cluster: ana-steps
+status: draft
+title: Methods that remember
+gist: A multistep method calculates the next value from several old values and their directions.
+body: |-
+  Let $m\ge1$. An *explicit linear method with $m$ steps* is given by real numbers $a_0,\ldots,a_{m-1}$, $a_m=1$ and $b_0,\ldots,b_{m-1}$. For $y'=f(t,y)$, a step size $h$ and $t_k=kh$ it calculates from $m$ starting values $z_0,\ldots,z_{m-1}$
+  $$\sum_{j=0}^ma_jz_{k+j}=h\sum_{j=0}^{m-1}b_jf(t_{k+j},z_{k+j})\qquad(k\ge0).$$
+  This is solved for $z_{k+m}$. In each step only one new value of $f$ is needed.
+
+  *Two conditions*
+
+  Let $\varrho(w)=\sum_{j=0}^ma_jw^j$.
+
+  (a) The method is *consistent* if $\sum_ja_j=0$ and $\sum_jja_j=\sum_jb_j$.
+
+  (b) It satisfies the *root condition* if every complex zero $w$ of $\varrho$ satisfies $|w|\le1$, and those with $|w|=1$ are simple.
+
+  *Convergence*
+
+  The method is *convergent* if the following holds for all $T>0$, all $d\ge1$, all continuous $f:[0,T]\times\mathbb R^d\to\mathbb R^d$ for which there is an $L$ with $|f(t,x)-f(t,w)|\le L|x-w|$, and all solutions $y$ of $y'=f(t,y)$ on $[0,T]$. Let $h=\frac TN$, and let $z^{(N)}_0,\ldots,z^{(N)}_N$ be calculated from starting values with $\max_{j<m}|z^{(N)}_j-y(jh)|\to0$ for $N\to\infty$. Then $\max_{k\le N}|z^{(N)}_k-y(kh)|\to0$.
+
+  *Example*
+
+  For $m=1$, $a_0=-1$ and $b_0=1$ this is Euler's method.
+source:
+  path: docs/proposals/levels/units/15-computation.yaml
+  original: true
+references: []
+parts:
+- id: two-conditions
+  title: Two conditions
+- id: convergence
+  title: Convergence
+- id: example
+  title: Example

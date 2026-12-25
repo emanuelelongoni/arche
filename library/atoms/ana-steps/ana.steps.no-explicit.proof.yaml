@@ -1,0 +1,43 @@
+id: ana.steps.no-explicit.proof
+kind: proof
+cluster: ana-steps
+status: draft
+title: Far away the highest term wins
+gist: A polynomial of degree at least one tends to infinity.
+body: |-
+  *The idea*
+
+  A step should multiply by something near $e^{h\lambda}$. For a large negative $h\lambda$ a polynomial cannot do this.
+
+  *The argument*
+
+  *Step 1.* The set $S$ is bounded. By [[ana.steps.stages]] $R(z)-1-z$ is divisible by $z^2$. So $R$ is not constant, and $|R(z)|\to\infty$ for $|z|\to\infty$.
+
+  *Step 2.* Let $S$ lie in the disc $|z|\le r$. If $h|\lambda|>r$, then $|R(h\lambda)|>1$, and after $k$ steps one has $R(h\lambda)^k$, whose absolute value tends to $\infty$. $\blacksquare$
+source:
+  path: docs/proposals/levels/units/15-computation.yaml
+  original: true
+references: []
+proves: ana.steps.no-explicit
+requires:
+- atom: ana.steps.stages
+  capability: read
+  reason: One step multiplies by a polynomial that begins with 1 + z.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The set $S$ is bounded.
+  title: The set is bounded
+- id: s2
+  output: Let $S$ lie in the disc $|z|\le r$.
+  title: What this means for the steps
+  after:
+  - s1
+hypotheses:
+- hypothesis: The method has at least the order 1
+  used_in:
+  - s1

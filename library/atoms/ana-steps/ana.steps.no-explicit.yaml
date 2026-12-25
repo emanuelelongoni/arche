@@ -1,0 +1,18 @@
+id: ana.steps.no-explicit
+kind: statement
+cluster: ana-steps
+status: draft
+title: No explicit method is safe for all sizes
+gist: A polynomial that is not constant becomes large far away, so a fast decay forces small steps.
+body: |-
+  Let $R$ be the polynomial of an explicit Runge–Kutta method that has at least the order $1$ for the solution $e^t$ of $y'=y$ on $[0,1]$. The set
+  $$S=\{z\in\mathbb C:|R(z)|\le1\}$$
+  is bounded. So there is a number $r$ such that for every real $\lambda<0$ and every step size $h>\frac r{|\lambda|}$ the calculated values for $y'=\lambda y$, $y(0)=1$ tend to $\infty$ in absolute value, while $y(t)\to0$.
+source:
+  path: docs/proposals/levels/units/15-computation.yaml
+  original: true
+references: []
+requires:
+- atom: ana.steps.stages
+  capability: read
+  reason: One step for the equation y' = λy multiplies by a polynomial.

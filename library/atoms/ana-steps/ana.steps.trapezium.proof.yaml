@@ -1,0 +1,46 @@
+id: ana.steps.trapezium.proof
+kind: proof
+cluster: ana-steps
+status: draft
+title: Which of two points is nearer?
+gist: The factor compares the distances of a point from minus two and from two.
+body: |-
+  *The idea*
+
+  $|2+z|<|2-z|$ says that $z$ is nearer to $-2$ than to $2$.
+
+  *The argument*
+
+  *Step 1.* The factor is $R(h\lambda)$. For $f=\lambda y$ the equation is $x\bigl(1-\frac{h\lambda}2\bigr)=z\bigl(1+\frac{h\lambda}2\bigr)$.
+
+  *Step 2.* Parts (a) and (b) hold. We have $|R(z)|=\frac{|2+z|}{|2-z|}$. The points with the same distance from $2$ and $-2$ are those on the imaginary axis, and the points nearer to $-2$ are those with $\operatorname{Re}z<0$. After $k$ steps one has multiplied by $R(h\lambda)^k$, which tends to $0$ if and only if $|R(h\lambda)|<1$. And $e^{\lambda t}\to0$ for $t\to\infty$ if and only if $\operatorname{Re}\lambda<0$.
+
+  *Step 3.* Part (c) holds, since $R(z)=\frac{2/z+1}{2/z-1}$ for $z\ne0$. For the implicit method $x=z+h\lambda x$ gives $x=\frac z{1-h\lambda}$. $\blacksquare$
+source:
+  path: docs/proposals/levels/units/15-computation.yaml
+  original: true
+references: []
+proves: ana.steps.trapezium
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The factor is $R(h\lambda)$.
+  title: The factor
+- id: s2
+  output: Parts (a) and (b) hold.
+  title: The half-plane
+  after:
+  - s1
+- id: s3
+  output: Part (c) holds, since $R(z)=\frac{2/z+1}{2/z-1}$ for $z\ne0$.
+  title: Far away
+  after:
+  - s1
+hypotheses:
+- hypothesis: hλ is not 2
+  used_in:
+  - s1

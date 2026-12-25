@@ -1,0 +1,58 @@
+id: ana.steps.midpoint.proof
+kind: proof
+cluster: ana-steps
+status: draft
+title: Two expansions that agree up to the square
+gist: Both the true step and the step of the method begin with the same three terms.
+body: |-
+  *The idea*
+
+  From $y'=f(y)$ follows $y''=Df(y)f(y)$. The value of $f$ in the middle contains just this derivative.
+
+  *The argument*
+
+  Let $x=y(t)$, and write $f$, $Df$, $D^2f$ for the values at $x$.
+
+  *Step 1.* We have $y(t+h)=x+hf+\frac{h^2}2Df\,f+R_1$ with $|R_1|\le\frac{h^3}6(M_2M_0^2+L^2M_0)$. Indeed $y''=Df(y)f(y)$ and $y'''=D^2f(y)(f(y),f(y))+Df(y)Df(y)f(y)$. So $|y'''|\le M_2M_0^2+L^2M_0$, and this is Taylor's formula.
+
+  *Step 2.* We have $f\bigl(x+\frac h2f\bigr)=f+\frac h2Df\,f+R_2$ with $|R_2|\le\frac12M_2\bigl(\frac h2M_0\bigr)^2$. This is Taylor's formula for $f$ on the segment from $x$ to $x+\frac h2f$. So one step of the method leads from $x$ to $x+hf+\frac{h^2}2Df\,f+hR_2$, and $|hR_2|\le\frac{h^3}8M_2M_0^2$.
+
+  *Step 3.* The two differ by at most $|R_1|+|hR_2|$, which is the given bound, as $\frac16+\frac18=\frac7{24}$. The increment $\varphi(x)=f(x+\frac h2f(x))$ satisfies
+  $$|\varphi(x)-\varphi(w)|\le L\bigl(|x-w|+\tfrac h2L|x-w|\bigr)=L\bigl(1+\tfrac{hL}2\bigr)|x-w|.$$
+  For $h\le1$ this is at most $L(1+\frac L2)|x-w|$. Now [[ana.steps.one-step]] with $p=2$ gives the claim. $\blacksquare$
+source:
+  path: docs/proposals/levels/units/15-computation.yaml
+  original: true
+references: []
+proves: ana.steps.midpoint
+requires:
+- atom: ana.steps.one-step
+  capability: read
+  reason: From the error of one step to the error of the whole way.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: We have $y(t+h)=x+hf+\frac{h^2}2Df\,f+R_1$ with $|R_1|\le\frac{h^3}6(M_2M_0^2+L^2M_0)$.
+  title: The true step
+- id: s2
+  output: We have $f\bigl(x+\frac h2f\bigr)=f+\frac h2Df\,f+R_2$ with $|R_2|\le\frac12M_2\bigl(\frac h2M_0\bigr)^2$.
+  title: The step of the method
+- id: s3
+  output: The two differ by at most $|R_1|+|hR_2|$, which is the given bound, as $\frac16+\frac18=\frac7{24}$.
+  title: The order
+  after:
+  - s1
+  - s2
+hypotheses:
+- hypothesis: f has continuous second derivatives with bounds
+  used_in:
+  - s1
+  - s2
+- hypothesis: The first derivative is bounded by L
+  used_in:
+  - s1
+  - s3

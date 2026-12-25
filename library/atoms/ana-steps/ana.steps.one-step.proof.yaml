@@ -1,0 +1,52 @@
+id: ana.steps.one-step.proof
+kind: proof
+cluster: ana-steps
+status: draft
+title: One more step, and all steps together
+gist: The distance is multiplied by at most one plus hL in each step, and something small is added.
+body: |-
+  *The idea*
+
+  Follow the distance of the two sequences through one step. Then it is a sum of a geometric series.
+
+  *The argument*
+
+  Let $E_k=|y_k-z_k|$ and $\varepsilon=Ch^{p+1}+\rho$.
+
+  *Step 1.* We have $E_{k+1}\le(1+hL)E_k+\varepsilon$. For $y_{k+1}-z_{k+1}=y_k-z_k+h\bigl(\varphi_k(y_k)-\varphi_k(z_k)\bigr)+d_k-r_k$.
+
+  *Step 2.* The bound holds. By induction the first step gives
+  $$E_k\le(1+hL)^kE_0+\varepsilon\sum_{j<k}(1+hL)^j=(1+hL)^kE_0+\varepsilon\,\frac{(1+hL)^k-1}{hL}.$$
+  As $1+hL\le e^{hL}$, we have $(1+hL)^k\le e^{Lt_k}$, and $\frac\varepsilon h=Ch^p+\frac\rho h$. $\blacksquare$
+
+  *Remarks*
+
+  The number of steps is $\frac{t_k}h$, and so one power of $h$ is lost between the error of one step and the error at the end. The term $\frac\rho h$ grows if $h$ becomes smaller. So with rounding there is a best size of the step.
+source:
+  path: docs/proposals/levels/units/15-computation.yaml
+  original: true
+references: []
+proves: ana.steps.one-step
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: We have $E_{k+1}\le(1+hL)E_k+\varepsilon$.
+  title: One step
+- id: s2
+  output: The bound holds.
+  title: All steps
+  after:
+  - s1
+hypotheses:
+- hypothesis: The increments are Lipschitz with the constant L
+  used_in:
+  - s1
+- hypothesis: L is positive
+  used_in:
+  - s2

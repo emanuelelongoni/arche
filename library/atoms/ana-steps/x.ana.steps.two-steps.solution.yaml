@@ -1,0 +1,45 @@
+id: x.ana.steps.two-steps.solution
+kind: solution
+cluster: ana-steps
+status: draft
+title: Three halves and minus one half
+gist: The equations for t and for its square determine the weights, and the recursion has the harmless zeros nought
+  and one.
+body: |-
+  *The idea*
+
+  Put the three functions into the rule. For the convergence only the part without $h$ and the sum of the weights count.
+
+  *The argument*
+
+  *Step 1.* The weights are $b_1=\frac32$ and $b_0=-\frac12$. For $y=1$ both sides are $1$. By a shift let $t_k=0$. For $y=t$ the rule says $2h=h+h(b_1+b_0)$, so $b_1+b_0=1$. For $y=t^2$ it says $4h^2=h^2+2h^2b_1$, so $b_1=\frac32$. A shift of time changes $t^2$ into $t^2$ plus a combination of $t$ and $1$, for which the rule is exact already.
+
+  *Step 2.* The method converges. Here $\varrho(w)=w^2-w$, with the simple zeros $0$ and $1$. So the root condition holds. And $\sum_ja_j=0$, $\sum_jja_j=2-1=1=b_0+b_1$. Now apply [[ana.steps.dahlquist]].
+
+  *Step 3.* It converges if and only if $b_0+b_1=1$. The polynomial $\varrho$ does not depend on the weights, and consistency is this equation. $\blacksquare$
+source:
+  path: docs/proposals/levels/units/15-computation.yaml
+  original: true
+references: []
+solves: x.ana.steps.two-steps
+requires:
+- atom: ana.steps.dahlquist
+  capability: read
+  reason: Consistency and the root condition together give convergence.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The weights are $b_1=\frac32$ and $b_0=-\frac12$.
+  title: The weights
+- id: s2
+  output: The method converges.
+  title: Convergence
+  after:
+  - s1
+- id: s3
+  output: It converges if and only if $b_0+b_1=1$.
+  title: All of them

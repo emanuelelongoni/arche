@@ -1,0 +1,26 @@
+id: ana.steps.oscillator
+kind: statement
+cluster: ana-steps
+status: draft
+title: A step that keeps an ellipse
+gist: If the new speed is used at once, the calculated swing stays on an ellipse for ever, and otherwise it spirals
+  out or in.
+body: |-
+  For $q'=p$, $p'=-q$ the length of $(q,p)$ is constant. Let $h>0$, and let $(q,p)$ go in one step to $(q_1,p_1)$.
+
+  (a) In Euler's method $q_1=q+hp$, $p_1=p-hq$, and $q_1^2+p_1^2=(1+h^2)(q^2+p^2)$. In the implicit method $q_1=q+hp_1$, $p_1=p-hq_1$, and the sum of the squares is divided by $1+h^2$.
+
+  (b) Let $p_1=p-hq$ and then $q_1=q+hp_1$. Then
+  $$q_1^2+p_1^2-hq_1p_1=q^2+p^2-hqp.$$
+  For $h<2$ it follows that after any number of steps
+  $$\frac{2-h}{2+h}\,(q_0^2+p_0^2)\le q_k^2+p_k^2\le\frac{2+h}{2-h}\,(q_0^2+p_0^2).$$
+
+  (c) For $h\ge2$ there are starts from which the values calculated in (b) are unbounded.
+source:
+  path: docs/proposals/levels/units/15-computation.yaml
+  original: true
+references: []
+requires:
+- atom: ana.steps.one-step
+  capability: read
+  reason: The bound for the error grows with the time.

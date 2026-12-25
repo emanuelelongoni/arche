@@ -1,0 +1,24 @@
+id: ana.steps.implicit
+kind: statement
+cluster: ana-steps
+status: draft
+title: Asking for the direction at the end of the step
+gist: If two solutions never move apart, the implicit method never moves two calculated ones apart, however large
+  the step is.
+body: |-
+  Let $V$ be a real vector space with an inner product, and let $f:[0,T]\times V\to V$ satisfy
+  $$\langle f(t,x)-f(t,w),\,x-w\rangle\le0\qquad\text{for all }t,x,w.$$
+  The *implicit method of Euler* goes from $z$ at the time $t$ to a point $x$ with $x=z+hf(t+h,x)$, where $h>0$.
+
+  (a) If $x=z+hf(t+h,x)$ and $x'=z'+hf(t+h,x')$, then $|x-x'|\le|z-z'|$. In particular there is at most one such $x$ for each $z$.
+
+  (b) Let $V$ have finite dimension, let $y:[0,T]\to V$ be twice continuously differentiable with $y'(t)=f(t,y(t))$ and $|y''|\le M$. Let $h=\frac TN$, $z_0=y(0)$, and let $z_{k+1}=z_k+hf(t_{k+1},z_{k+1})$ for $k<N$. Then
+  $$|y(t_k)-z_k|\le\frac{t_kM}2\,h\qquad\text{for all }k\le N.$$
+source:
+  path: docs/proposals/levels/units/15-computation.yaml
+  original: true
+references: []
+requires:
+- atom: ana.steps.one-step
+  capability: read
+  reason: There the bound contains an exponential of the Lipschitz constant, and here it does not.

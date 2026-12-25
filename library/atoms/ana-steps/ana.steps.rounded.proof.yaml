@@ -1,0 +1,45 @@
+id: ana.steps.rounded.proof
+kind: proof
+cluster: ana-steps
+status: draft
+title: Subtract what was added
+gist: The amounts that were added can be calculated again from the new values.
+body: |-
+  *The idea*
+
+  What was added to $p$ depends only on $q$, and $q$ is still there.
+
+  *The argument*
+
+  *Step 1.* The step is a bijection. From $(q_1,p_1)$ one gets $q=q_1-\alpha(p_1)$ and then $p=p_1-\beta(q)$. These are in $G$, and the two maps are inverse to each other.
+
+  *Step 2.* The calculation returns to its start. Let $x_0,x_1,\ldots$ be the calculated points, all in a finite set. Then $x_i=x_j$ for some $i<j$. Going back $i$ steps, which is possible in only one way, we get $x_0=x_{j-i}$. After that everything repeats, because each point determines the next one. $\blacksquare$
+
+  *Remarks*
+
+  This is the reason why a permutation of a finite set consists of cycles. For the swing with $h=\frac1{10}$, rounded to whole numbers, the start $(1000,0)$ returns after $1068$ steps.
+source:
+  path: docs/proposals/levels/units/15-computation.yaml
+  original: true
+references: []
+proves: ana.steps.rounded
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: The step is a bijection.
+  title: The inverse
+- id: s2
+  output: The calculation returns to its start.
+  title: The return
+  after:
+  - s1
+hypotheses:
+- hypothesis: The values stay in a finite set
+  used_in:
+  - s2

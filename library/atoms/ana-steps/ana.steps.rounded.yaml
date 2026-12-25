@@ -1,0 +1,28 @@
+id: ana.steps.rounded
+kind: statement
+cluster: ana-steps
+status: draft
+title: Rounding that forgets nothing
+gist: If only what is added is rounded to a grid, each step permutes the points of the grid, so one can go back
+  exactly.
+body: |-
+  Let $G$ be a subgroup of the additive group $\mathbb R^n$, for example the points whose coordinates are whole multiples of $10^{-6}$. Let $\alpha,\beta:G\to G$ be any maps. The step
+  $$p_1=p+\beta(q),\qquad q_1=q+\alpha(p_1)$$
+  is a bijection of $G\times G$. So from the last values one can calculate all earlier ones without any error.
+
+  If the values calculated from a start stay in a finite subset of $G\times G$, the calculation returns to the start, and from then on it repeats itself.
+
+  *How it is used*
+
+  For $q'=a(p)$, $p'=b(q)$ take as $\beta(q)$ a point of the grid near $h\,b(q)$ and as $\alpha(p)$ a point near $h\,a(p)$. How one rounds does not matter, if only one does it always in the same way.
+source:
+  path: docs/proposals/levels/units/15-computation.yaml
+  original: true
+references: []
+requires:
+- atom: ana.steps.shears
+  capability: read
+  reason: The step without rounding.
+parts:
+- id: how-it-is-used
+  title: How it is used

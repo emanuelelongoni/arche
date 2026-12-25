@@ -1,0 +1,47 @@
+id: ana.steps.symmetric.proof
+kind: proof
+cluster: ana-steps
+status: draft
+title: There and back
+gist: Go along the solution for the time h and then back by the method, and the first error must cancel itself.
+body: |-
+  *The idea*
+
+  The solution can be run backwards without error. If the method can too, its first error has to be the same in both directions.
+
+  *The argument*
+
+  Fix $x$ and let $w=\phi_h(x)$.
+
+  *Step 1.* We have $\Phi_{-h}(w)=x+c(x)h^{p+1}+O(h^{p+2})$. For $w=\Phi_h(x)+c(x)h^{p+1}+O(h^{p+2})$, and the derivative of $\Phi_{-h}$ differs from the identity by $O(h)$ near $x$. So $\Phi_{-h}(w)=\Phi_{-h}(\Phi_h(x))+c(x)h^{p+1}+O(h^{p+2})$.
+
+  *Step 2.* The number $p$ is even if $c(x)\ne0$. As $\phi_{-h}(w)=x$, the assumption at the point $w$ with the step $-h$ gives
+  $$x-\Phi_{-h}(w)=c(w)(-h)^{p+1}+O(h^{p+2}).$$
+  As $c$ is continuous, $c(w)=c(x)+o(1)$. Compare with the first step and divide by $h^{p+1}$. For $h\to0$ this gives $-c(x)=(-1)^{p+1}c(x)$. So $p+1$ is odd. $\blacksquare$
+source:
+  path: docs/proposals/levels/units/15-computation.yaml
+  original: true
+references: []
+proves: ana.steps.symmetric
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: We have $\Phi_{-h}(w)=x+c(x)h^{p+1}+O(h^{p+2})$.
+  title: There by the solution, back by the method
+- id: s2
+  output: The number $p$ is even if $c(x)\ne0$.
+  title: There and back by the solution
+  after:
+  - s1
+hypotheses:
+- hypothesis: A step with the opposite sign undoes a step
+  used_in:
+  - s1
+- hypothesis: The first error is c(x)h^{p+1}
+  used_in:
+  - s1
+  - s2

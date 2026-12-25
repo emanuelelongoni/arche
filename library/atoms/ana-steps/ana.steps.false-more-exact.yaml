@@ -1,0 +1,17 @@
+id: ana.steps.false-more-exact
+kind: refuted-claim
+cluster: ana-steps
+status: draft
+title: Is a more exact rule always a better one?
+gist: The rule uses all the information it has and makes a tiny error in a single step.
+body: If an explicit linear method with two steps makes in a single step from two exact values of each four times
+  continuously differentiable solution $y$ an error of at most $Ch^4$, with $C$ independent of $h$ and of the time,
+  then it converges.
+source:
+  path: docs/proposals/levels/units/15-computation.yaml
+  original: true
+references: []
+requires:
+- atom: ana.steps.multistep
+  capability: read
+  reason: The next value is calculated from two old ones.

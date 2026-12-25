@@ -1,0 +1,45 @@
+id: ana.steps.stages.proof
+kind: proof
+cluster: ana-steps
+status: draft
+title: A polynomial cannot follow the exponential for long
+gist: Each stage raises the degree by at most one, and the coefficient of degree p would have to be one over p factorial.
+body: |-
+  *The idea*
+
+  Try the method on the simplest equation. There everything it does is a polynomial in $h$.
+
+  *The argument*
+
+  *Step 1.* Part (a) holds. We show that $hk_i=P_i(h\lambda)x$ with a polynomial $P_i$ of degree at most $i$ without constant term. For $hk_i=h\lambda\bigl(x+\sum_{j<i}a_{ij}hk_j\bigr)$, so $P_i(z)=z\bigl(1+\sum_{j<i}a_{ij}P_j(z)\bigr)$, and the degree of $P_j$ is at most $i-1$ for $j<i$. Then $R=1+\sum_ib_iP_i$.
+
+  *Step 2.* Part (b) holds. The first step begins on the solution at $1$ and misses $e^h$ by $|e^h-R(h)|$. So $|e^h-R(h)|\le Ch^{p+1}$ for all $h=\frac1N$. The difference $D(h)=R(h)-\sum_{j\le p}\frac{h^j}{j!}$ is then also at most $C'h^{p+1}$ for these $h$. A polynomial $D$ whose lowest term is $dh^m$ with $d\ne0$ satisfies $\frac{D(h)}{h^m}\to d$ for $h\to0$. So $m\ge p+1$, or $D=0$. Hence the coefficient of $z^p$ in $R$ is $\frac1{p!}\ne0$, and $p\le s$. $\blacksquare$
+
+  *Remarks*
+
+  For $s\le4$ there are methods with $s$ stages and the order $s$, for equations with a smooth $f$. For larger $s$ one always needs more stages than the order. This is a theorem of Butcher, and it is not proved here.
+source:
+  path: docs/proposals/levels/units/15-computation.yaml
+  original: true
+references: []
+proves: ana.steps.stages
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: The polynomial
+- id: s2
+  output: Part (b) holds.
+  title: Compare with the exponential
+  after:
+  - s1
+hypotheses:
+- hypothesis: The method is explicit
+  used_in:
+  - s1

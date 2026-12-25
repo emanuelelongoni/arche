@@ -488,12 +488,75 @@ Yes, if two questions are kept apart. How much does the problem itself enlarge a
 
 ### How can a motion be calculated in steps?
 
-1. **Do many small errors stay small?** 1 atoms.
-   - *Missing, statement:* A one-step method that is consistent of order p, with an increment that is Lipschitz in the state, converges with order p on a bounded time interval. Euler, Runge and Kutta in one theorem.
-2. **Why can a more exact rule give nonsense?** 0 atoms.
-   - *Missing, statement:* Dahlquist's equivalence: a linear multistep method converges for all Lipschitz equations and all starting values that converge exactly if it is consistent and satisfies the root condition. The first place where accuracy and stability part.
-3. **Why must some steps be tiny although nothing happens?** 0 atoms.
-   - *Missing, statement:* No explicit Runge–Kutta method is stable in the whole left half-plane. Stiff equations force implicit methods.
+One follows the direction for a short time, asks again, and goes on. This leads near to the true motion if the errors of single steps are small and if the method does not enlarge them by itself. Both can fail in their own way. A rule that remembers old values may be very exact in one step and explode in many. A fast part of the law that is long over may still force tiny steps. And even a small error may destroy what the motion keeps for ever, such as an area or the way back. The best methods for long times are made of simple exact motions that take turns.
+
+*What belongs here.* A reading belongs if it asks what becomes of a law of change when time runs in steps, and what the steps must keep. That there is exactly one motion for each start is asked in *When does repeating a step lead to a solution?* Rounding in a single system of equations is asked in *What is a calculated answer worth?* Steps in space as well as in time belong to *When may a grid replace the space?*
+
+1. **Do many small errors stay small?** 4 atoms.
+   - *Answer:* In a bounded time, yes. Each step makes a new error, and the law of change can enlarge an old one only by a bounded factor. There are as many steps as one over the step size, so one power of the step size is lost between a single step and the whole way. If the direction is taken in the middle of the step, the error of the whole way has the square of the step size. With rounding, steps that are too small do harm again.
+   - *Opening:* Money grows continuously at the rate of one hundred percent. Whoever adds the interest once a year has 2 after a year, twice a year 2.25, ten times 2.594. The true value is 2.718. With ten steps and a better rule one gets 2.71828 at once. What does the better rule do?
+   - *Afterwards the reader can* carry out a few steps of Euler's method and of the midpoint method
+   - *Afterwards the reader can* derive the error of a whole calculation from the error of one step
+   - *Afterwards the reader can* find the order of a method from its errors for two step sizes
+   - *Afterwards the reader can* explain why there is a best step size when one rounds
+   - *Needs* [When does a law of change fix the future?](analysis.md#contraction): A law of change has one solution for each start, and near starts stay near for a while.
+   - *Needs* [Why are area and slope inverse to each other?](analysis.md#riemann-integral): The change over a step is an integral of the speed.
+   - *Leads to* [Why can a more exact rule give nonsense?](#small-steps): Instead of asking twice in a step one could remember the last answer.
+   - *Leads to* [What must a step not lose?](#small-steps): The bound grows like an exponential of the time. For a planet that turns for millions of years it says nothing.
+   - *Leads to* [Can a good problem be spoiled by the way it is solved?](#numerics): What one rounding does.
+   - *For the writer:* Begin with the table of errors for 10, 20, 40 and 80 steps, and let the reader find the factors 2, 4 and 16. The proof is one line for one step and a geometric series. The wrong turn is that smaller steps are always better. With six digits the error of Euler's method falls until about a thousand steps and rises again, up to 0.2 with a hundred thousand steps (script). Do not prove more than the midpoint method. Pictures: a field of directions with a polygon that leaves the curve, and the fan of true solutions through the corners of the polygon, which shows that old errors are carried along by the law itself. Problem: [[x.ana.steps.half-step]].
+2. **Why can a more exact rule give nonsense?** 2 atoms.
+   - *Answer:* Because a rule that uses old values is also a recursion of its own. It has solutions that have nothing to do with the law of change. If one of them grows from step to step, it swallows everything, and smaller steps only give it more time. The equation in which nothing changes shows this. A method of this kind leads to the true motion exactly if it is right for constant and for uniform motion and if its own recursion cannot grow.
+   - *Opening:* A rule calculates the next value from the last two, and its error in one step is of the fourth power of the step size. No other rule of this form with two steps is so exact. For the growth of money in a year it is wrong by 0.016 with five steps, by 2.9 with ten, and by more than a million with twenty.
+   - *Afterwards the reader can* find the recursion that remains when nothing changes, and its zeros
+   - *Afterwards the reader can* decide whether a method with memory converges
+   - *Afterwards the reader can* find the weights of such a method from the functions for which it should be exact
+   - *Afterwards the reader can* give a method that is very exact in one step and useless in many
+   - *Needs* [Do many small errors stay small?](#small-steps): The error of one step, and how errors are added up.
+   - *Needs* [When is there a basis of eigenvectors?](linear.md#invariant): Powers of a number, and what a double zero adds.
+   - *Leads to* [What is a recursion as a function?](combinatorics.md#generating): The proof that a recursion stays bounded writes the sequence as one function.
+   - *Leads to* [Can a poor guess repair itself?](#numerics): There too the powers of something decide whether errors die out.
+   - *Leads to* [What must be proved besides exactness?](#grid): The same sentence holds for steps in space and time. Exactness and stability together are convergence.
+   - *For the writer:* The numbers of the opening come first, without the reason. Then let the reader try the rule on the equation y' = 0 with the starting values 0 and a tiny number. The sequence 1, -4, 21, -104 says it all. Explain why the claim about the smallest error is true: two conditions more than the rule needs. The proof that the condition is enough is the longest of the inquiry. Give its idea, an error made now has only bounded consequences later, and do the sum with one step in place of several. Picture: the zeros in the plane of complex numbers with the unit circle, for the good and the bad rule. Problem: [[x.ana.steps.two-steps]].
+3. **Why must some steps be tiny although nothing happens?** 3 atoms.
+   - *Answer:* Because the method feels a fast motion that is not there any more. If a deviation from the solution would vanish quickly, one explicit step overshoots, and the deviation becomes larger with the other sign. One step of an explicit method multiplies by a polynomial, and no polynomial can stay small far away. If one asks for the direction at the end of the step, an equation has to be solved, but two calculated motions then never move apart when two true ones do not.
+   - *Opening:* A cup of tea takes the temperature of the room within a second, and the temperature of the room changes in the course of a day. To follow the tea through a day one should need a few steps an hour. An explicit method needs tens of thousands of steps, or its numbers grow without any bound.
+   - *Afterwards the reader can* find the largest step size for which an explicit method does not explode
+   - *Afterwards the reader can* carry out an implicit step for a linear equation
+   - *Afterwards the reader can* prove the error bound of the implicit method, in which no exponential occurs
+   - *Afterwards the reader can* compare how three methods treat a very fast decay
+   - *Needs* [Do many small errors stay small?](#small-steps): The method of Euler and its bound.
+   - *Needs* [How is a linear law of change solved?](linear.md#exponential): Solutions of y' = λy with complex λ, and what the real part means.
+   - *Leads to* [How does one walk downhill without zigzagging?](#numerics): Each implicit step for many unknowns is a large system of equations.
+   - *Leads to* [How fast must a grid pass on the news?](#grid): Heat on a fine grid is a law of change with very fast parts, and so an explicit method needs tiny steps in time.
+   - *For the writer:* The equation of the page is $y'=-1000(y-\cos t)$, and the tea is only the picture for it. Give the numbers of the script: with 499 steps the error is 7, with 1000 steps it is $3\cdot10^{-7}$, and the implicit method has $3\cdot10^{-5}$ with ten steps. The proof for the implicit method is the heart. One multiplies by the new difference, and the term with the law drops out because it is not positive. The wrong turn is that a method of higher order would help. Then compare the trapezium rule, which keeps the decay, but only barely for a very fast one. Pictures: the solution with the fan of steep directions around it, and the sets of $z$ with $|R(z)|\le1$ for three methods.
+4. **What must a step not lose?** 4 atoms.
+   - *Answer:* Whatever the motion keeps for ever. A swing calculated by Euler's method spirals outwards, and by the implicit one inwards. If one changes the speed first and uses the new speed at once for the place, each step is made of two shears. It keeps areas, it can be undone, and the calculated swing stays on an ellipse for all times. If only what is added is rounded, each step even permutes the points of a grid, and one can go back exactly.
+   - *Opening:* Two programs calculate the same planet, and both ask for the force four hundred times in each turn. One of them has the order four and the other the order two. After one turn the first is more than ten times as wrong in the energy as the second. After a thousand turns the first has lost a fifth of the energy. The second is as good as after a hundred turns.
+   - *Afterwards the reader can* calculate what one step of a method does to the energy of a swing
+   - *Afterwards the reader can* show that a step made of shears keeps areas and can be undone
+   - *Afterwards the reader can* explain why rounding need not forget anything
+   - *Afterwards the reader can* prove from the symmetry in time that an order is even
+   - *Afterwards the reader can* prove that a calculated planet sweeps equal areas
+   - *Needs* [Do many small errors stay small?](#small-steps): The order of a method, and why the usual bound says nothing for long times.
+   - *Needs* [What does a linear map do to every volume?](linear.md#determinant): Shears keep areas, and the determinant tells it.
+   - *Needs* [How is a permutation cut into cycles?](groups.md#cycles): A permutation of a finite set runs in cycles.
+   - *Leads to* [What is phase space?](physics.md#action): The true motions keep more than the volume. The derivative of each step made of shears is symplectic, as that of the true motion is.
+   - *Leads to* [Why do planets move on ellipses?](physics.md#conserved): The law of areas, of which the calculated planet obeys an exact copy.
+   - *Leads to* [When does a repeated step come back to where it began?](dynamics.md#first-orbits): A step that is not a bijection has tails that run into a cycle. A rounded step made of shears has cycles only.
+   - *For the writer:* The swing carries the page, and the planet opens and closes it. The numbers come from the script: eccentricity 0.6, leapfrog with 400 steps for each turn, the method with four stages with 100 steps. Let the reader find the form $q^2+p^2-hqp$ from a drawing of calculated points on an ellipse. The part on rounding surprises most: a rounded calculation is a permutation. Show the start $(1000,0)$, which returns after 1068 steps. Say that for the planet nothing proves that the energy stays near for ever, and that only a statement for very long times is known. Close with [[x.ana.steps.areas]], which is Newton's own proof of Kepler's second law, read as an algorithm. Pictures: a spiral out, a spiral in and an ellipse, and the triangles of equal area.
+5. **What is lost when two motions take turns?** *(tangent)* 1 atoms.
+   - *Answer:* Only what lies in the order. If two linear motions are done one after the other for a short time, the result differs from their common motion by half of their commutator times the square of the time. In many short turns this error goes to zero. If the turns are arranged like a palindrome, it goes to zero faster. And if there is no error at all, the two motions commute.
+   - *Opening:* Drive a car forward while you turn the wheel, or do both in turn, a little of each. The two ways end at different places. How different, and what does the difference have to do with parking?
+   - *Afterwards the reader can* expand the product of two exponentials up to the second order
+   - *Afterwards the reader can* bound the error of many short turns by the commutator
+   - *Afterwards the reader can* say why a palindrome of motions is better
+   - *Afterwards the reader can* split a law of change into two parts that can be solved exactly
+   - *Needs* [How is a linear law of change solved?](linear.md#exponential): The exponential of a matrix solves a linear law of change.
+   - *Needs* [What must a step not lose?](#small-steps): Shears that take turns, and the symmetry in time.
+   - *Leads to* [When are two groups the same near the identity and yet different?](groups.md#at-the-identity): The whole series behind the first term, in which only commutators occur.
+   - *Leads to* [How does a group come out of its velocities?](groups.md#at-the-identity): If a closed group of matrices contains two motions, it contains their common motion, because it is a limit of turns.
+   - *For the writer:* Do the example with the two shears $\begin{pmatrix}1&h\\0&1\end{pmatrix}$ and $\begin{pmatrix}1&0\\-h&1\end{pmatrix}$ first. Their common motion is a rotation. With 10, 20, 40 turns the error is 0.042, 0.021, 0.011, and in the arrangement of a palindrome 0.0013, 0.0003, 0.00008. So this is the swing of the last page in another language. The proof of the bound uses one derivative and moves one matrix through the other. The car is only the opening: the commutator of driving and turning is a motion sideways, and that is why one can park. Do not claim more than for matrices.
 
 <a id="grid"></a>
 

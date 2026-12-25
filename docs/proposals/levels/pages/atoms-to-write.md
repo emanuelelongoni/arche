@@ -2,7 +2,7 @@
 
 # Atoms still to be written
 
-122 atoms that the proposed readings need and the library does not hold: 104 statement, 8 definition, 1 example, 6 proof, 1 construction, 2 comparison.
+119 atoms that the proposed readings need and the library does not hold: 101 statement, 8 definition, 1 example, 6 proof, 1 construction, 2 comparison.
 
 They are grouped by the iteration that needs them first. Nobody has checked the wording but its author: check each statement before an atom is written from it.
 
@@ -48,7 +48,7 @@ They are grouped by the iteration that needs them first. Nobody has checked the 
 
 ## Later
 
-114 atoms.
+111 atoms.
 
 ### Groups
 
@@ -198,9 +198,6 @@ They are grouped by the iteration that needs them first. Nobody has checked the 
 | definition | An interactive proof and a zero-knowledge proof, with the protocols for graph non-isomorphism and three-colouring | What does an interactive proof add? | No atom on the inquiry. |
 | statement | The sum-check protocol | What does an interactive proof add? | The one algebraic idea behind the strong theorems. |
 | statement | Shor's algorithm: period finding by the Fourier transform on $\mathbb{Z}/N$ and the reduction from factoring | What does one question instead of many mean? | The finite Fourier transform and continued fractions are held; the algorithm everyone asks for is absent. |
-| statement | A one-step method that is consistent of order p, with an increment that is Lipschitz in the state, converges with order p on a bounded time interval | Do many small errors stay small? | Euler, Runge and Kutta in one theorem. |
-| statement | Dahlquist's equivalence: a linear multistep method converges for all Lipschitz equations and all starting values that converge exactly if it is consistent and satisfies the root condition | Why can a more exact rule give nonsense? | The first place where accuracy and stability part. |
-| statement | No explicit Runge–Kutta method is stable in the whole left half-plane | Why must some steps be tiny although nothing happens? | Stiff equations force implicit methods. |
 | statement | Lax's equivalence theorem: for a well-posed linear initial value problem and a consistent scheme, stability is the same as convergence | What must be proved besides exactness? | The principle of uniform boundedness at work. |
 | statement | An explicit scheme for the transport equation can converge for all smooth initial values only if its domain of dependence contains that of the equation in the limit | How fast must a grid pass on the news? | The condition of Courant, Friedrichs and Lewy. |
 | statement | Céa's lemma: the Galerkin solution is, up to the quotient of the two constants of the form, as near to the solution as anything in the chosen subspace | Why is the calculated answer nearly the best one? | It turns an equation into a question of approximation. |

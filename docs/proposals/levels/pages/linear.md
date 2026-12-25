@@ -848,7 +848,7 @@ A linear map on a new space, the tensor product, whose elements are sums of prod
    - *Leads to* [Why are characters orthogonal?](groups.md#characters): Over the complex numbers the dimension of a space of fixed vectors is the trace of a projection.
    - *Leads to* [What does a form say without lengths?](#nearest): A bilinear form is a map from a space to its dual, and it is nondegenerate in finite dimension if this map is an isomorphism.
    - *For the writer:* The picture shows a map as two boxes, a functional that takes a vector in and a vector that comes out, joined by a number. For the trace the output is led back to the input. The page says that in infinite dimension a map comes from a tensor, and has a trace in this sense, only if its image has finite dimension. The idea of duality is met again.
-4. **What does a tensor product do to maps?** 2 atoms.
+4. **What does a tensor product do to maps?** **Exists:** `dev.lin.tensors.side.roots-that-add`. 2 atoms.
    - *Answer:* Two maps act side by side, one on each factor. Ranks and traces are multiplied. A product of an eigenvalue of $f$ and one of $g$ is an eigenvalue of $f\otimes g$, and their sum is one of $f\otimes1+1\otimes g$. If one factor is a larger field, a space becomes a space over that field with the same bases, and a matrix stays the same matrix.
    - *Opening:* The number $\sqrt2$ is a root of $t^2-2$, and $\sqrt3$ is a root of $t^2-3$. Find a polynomial with integer coefficients that has the root $\sqrt2+\sqrt3$, without guessing.
    - *Afterwards the reader can* write down the matrix of a tensor product of two maps, and compute its rank, trace and determinant

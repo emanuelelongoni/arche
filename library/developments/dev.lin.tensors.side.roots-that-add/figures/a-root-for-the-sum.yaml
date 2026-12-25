@@ -1,0 +1,43 @@
+# Why a sum of algebraic numbers is algebraic. Every strut is a true dependence of the proof on the page.
+alt: >-
+  The ground has three rooms: rational matrices A and B with the eigenvalues alpha and beta; two maps act side by side on a tensor product; the product of two vectors other than 0 is not 0. From the first two rises the matrix M, A tensor 1 plus 1 tensor B. It is rational, and it multiplies x tensor y by alpha plus beta, if x and y are eigenvectors of A and B. From this and from the third room rises: alpha plus beta is an eigenvalue of M. From M, whose characteristic polynomial has rational coefficients, and from the eigenvalue rises the result: alpha plus beta is a root of a rational polynomial that is not 0.
+caption: 'Read from the bottom upwards. The vectors $x$ and $y$ are eigenvectors of $A$ and $B$. The matrix $M$ is used twice: it is rational, so its characteristic polynomial is too, and it has the eigenvalue that we want. For the product $\alpha\beta$ take $M = A \otimes B$.'
+height: {wide: 580, narrow: 680}
+ground: {wide: 440, narrow: 520}
+rooms:
+  root:
+    text: '$\alpha + \beta$ is a root of a<br>rational polynomial'
+    wide: [38, 46, 46, 80]
+    narrow: [40, 50, 66, 88]
+    tone: goal
+  eigen:
+    text: '$\alpha + \beta$ is an<br>eigenvalue of $M$'
+    wide: [76, 180, 34, 84]
+    narrow: [75, 206, 44, 100]
+  matrix:
+    text: '$M = A \otimes 1 + 1 \otimes B$ is rational,<br>$M(x \otimes y) = (\alpha + \beta)\,x \otimes y$'
+    wide: [33, 316, 54, 92]
+    narrow: [35, 364, 68, 112]
+  numbers:
+    text: '$A$, $B$ rational with<br>eigenvalues $\alpha$, $\beta$'
+    wide: [18, 512, 34, 76]
+    narrow: [17, 600, 33, 96]
+    tone: ground
+  side:
+    text: 'maps act<br>side by side'
+    wide: [52, 512, 28, 76]
+    narrow: [51, 600, 31, 96]
+    tone: ground
+  nonzero:
+    text: '$x \otimes y \ne 0$<br>if $x, y \ne 0$'
+    wide: [84, 512, 30, 76]
+    narrow: [84, 600, 31, 96]
+    tone: ground
+struts:
+  - [matrix, root, 14, -14]
+  - [eigen, root, 14, 24]
+  - [matrix, eigen, 14, -14]
+  - [nonzero, eigen, 14, 10]
+  - [numbers, matrix, 14, -10]
+  - [side, matrix, 14, 10]
+routes: []

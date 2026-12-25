@@ -1,0 +1,320 @@
+title: What a group remembers
+question: What can one group show?
+answer: >-
+  It shows what in a figure belongs to its motions alone. If a transitive group of permutations is known only by its
+  table, its automorphisms are what can be confused. Such an automorphism is a new naming of the points exactly if it
+  carries the stabiliser of a point to the stabiliser of a point. The triangle comes back whole. The square comes back
+  without the difference between corners and sides, and the pentagon without the difference between a side and a
+  diagonal. The quaternion group comes from no figure in space at all.
+belongs: >-
+  A reading belongs if it takes one small group, or one family with a cyclic half, and asks what the table of the group
+  knows about something that the group moves. Lists of all groups of an order belong to small groups. The solids and the
+  groups of their turns belong to rotations and to the larger specimens. The groups of automorphisms for their own sake
+  belong to the symmetries of a group.
+readings:
+  - id: what-triangle-show
+    question: Can the triangle be found again in the table of its six motions?
+    role: spine
+    answer: >-
+      Yes. The three elements of order two are the corners. Conjugation moves them just as the motions move the corners.
+      Every automorphism of the group is a conjugation, so there is only one way to put the triangle back, up to the six
+      motions themselves.
+    opening: >-
+      Someone writes down the multiplication table of the six motions of a triangle, calls the motions $p,q,r,u,v,w$ in
+      an order of their own, and throws the triangle away. You get only the table. Where are the corners?
+    able:
+      - find the corners of a triangle, and the motion each element makes, from a table of its group
+      - prove that every automorphism of $S_3$ is a conjugation
+      - explain why three elements of order two are not enough for this, with the group of a rectangle
+    needs:
+      homs/isomorphism: A table with other names is an isomorphic group.
+      fixed-points/conjugating-itself: Conjugation is an action of a group on its own elements.
+      cycles/how-permutation-cut-into-cycles: Permutations of three things are written as cycles.
+    helps:
+      coset-actions/kernel: Why the action on three things gives a homomorphism to $S_3$.
+    atoms: [grp.zoo.s3-realisations, grp.portrait.corners-inside, grp.zoo.s3-automorphisms, grp.zoo.s3-classes-and-centre]
+    shows:
+      proofs: [grp.zoo.s3-automorphisms.proof-act-on-the-three-involutions]
+      examples: [grp.portrait.eg-rectangle-and-box]
+    leaves:
+      grp.zoo.triangle-symmetries-as-permutations: The first part of the theorem on three models.
+      grp.zoo.s3-classes-and-trivial-centre: Part of the fuller statement on classes.
+      grp.zoo.s3-exponent: A question about orders, not about the figure.
+      grp.zoo.s3-subgroup-lattice: The six subgroups. One line, since the subgroups of order two are again the corners.
+      grp.zoo.s3-product-of-reflection-subgroups: It opens the page on the size of a product.
+      grp.zoo.smallest-nonabelian-group: Proved among the small groups.
+    leads:
+      small-specimens/what-square-show: Is every figure found again so easily?
+      group-of-equation/what-cubic-show: The three roots of $x^3-2$ are permuted in all six ways by the symmetries of the field they generate. There the three subgroups of order two belong to the three fields $\mathbb Q(\alpha)$, one for each root $\alpha$. The main theorem of Galois theory carries this over.
+    note: >-
+      The page shows the proposition on corners only for $n=3$, where the mirror through a corner is $s_c$. The wrong turn
+      is "three elements of order two, so they are the corners, so any exchange of the three is a motion". The rectangle has
+      three elements of order two as well, and all six exchanges are automorphisms, but conjugation does nothing there. The
+      argument breaks where one says that the inner automorphisms already give every exchange. Picture: a triangle in which
+      each corner carries the name of the mirror through it.
+
+  - id: what-symmetries-polygon
+    question: What do two mirrors make?
+    role: spine
+    answer: >-
+      Always the group of a polygon. Two different elements of order two, in any group whatever, generate a copy of $D_n$, where
+      $n$ is the order of their product. If the product has infinite order, they generate the group of the maps
+      $x\mapsto\pm x+b$ of the whole numbers, an endless row of corners. Nothing else about the two elements matters.
+    opening: >-
+      Five cards lie in a row. One shuffle exchanges the first two and the next two. The other exchanges the second with the
+      third and the fourth with the fifth. Do the two in turn. After five shuffles the row is reversed, and after ten it is as at the
+      beginning. Of the $120$ orders you will never see more than ten. Where does a pentagon come in?
+    able:
+      - find the group generated by two elements of order two from the order of their product
+      - calculate in $D_n$ with a turn and a mirror, and say which reflections are conjugate
+      - decide which two mirrors of a regular $n$-gon generate the whole group
+    needs:
+      order-of-element/come-back: The order of an element, and that powers depend only on the exponent modulo the order.
+      subgroups/generate: What two elements generate.
+      fibres/equal-cosets: The turns are half of the group, and the reflections are the other coset.
+      fixed-points/conjugating-itself: Conjugate elements, and how large a class is.
+    helps:
+      small-specimens/what-triangle-show: The case $n=3$.
+      complements/twist: The same group as a product with a twist.
+    atoms: [grp.zoo.dn-order, grp.zoo.dn-normal-form, grp.zoo.dn-two-involutions, grp.zoo.dn-conjugacy-classes, grp.zoo.dn-minimal-generating-sets,
+      grp.zoo.infinite-dihedral-models]
+    shows:
+      terms: [grp.zoo.dn, grp.zoo.infinite-dihedral]
+      proofs: [grp.zoo.dn-two-involutions.proof-product-plays-the-rotation, grp.zoo.dn-conjugacy-classes.proof-conjugate-the-normal-form]
+      examples: [grp.zoo.eg-hexagon-two-reflections]
+      refutes: [grp.zoo.false-two-reflections-always-generate-dn]
+    leaves:
+      grp.zoo.dn-vertex-labelling: The motions as maps $x\mapsto\pm x+b$ on the corners. A line here, and the tool of the next pages.
+      grp.zoo.dn-axis-convention: Mirrors through corners and through sides. The table of classes says what is needed.
+      grp.zoo.polygon-symmetry-count: The count again.
+      grp.zoo.dihedral-generator-recognition: The case of a turn and a mirror instead of two mirrors.
+      grp.zoo.dn-involutions: Read off from the normal form.
+      grp.zoo.dn-centre: Read off from the classes with one element.
+      grp.zoo.dihedral-centre-polygon-case: The same again.
+      grp.zoo.dn-subgroups: An exercise. A subgroup consists of turns or contains a mirror.
+      grp.zoo.dn-subgroup-count: Follows from the list of subgroups.
+      grp.zoo.dn-normal-subgroups: An exercise on the classes.
+      grp.zoo.dn-derived-subgroup-and-quotients: An exercise. Forgetting some of the turns gives a smaller polygon.
+      grp.zoo.dn-presentation-rotation-reflection: The same group by relations. It belongs to presentations.
+      grp.zoo.dn-presentation-w-z: Belongs to presentations.
+      grp.zoo.dihedral-presentation-and-images: Belongs to presentations.
+      grp.products.dihedral-as-semidirect: Belongs to the page on the twist.
+      grp.products.generalised-dihedral: Any abelian group can be reversed by one more element. It belongs to the page on the twist.
+    leads:
+      small-specimens/what-dicyclic-groups: Here the reversing element had order two. Must it?
+      circle/where-irrational-rotation-send-point: Two mirrors of the plane through one point, at the angle $\theta$, give a turn by $2\theta$. By the theorem of this page their group is finite exactly if $\theta$ is a rational part of a half turn. There one sees where a point goes under a turn that never closes.
+    note: >-
+      The step that a reader accepts too quickly is that the second mirror is no power of the turn. For two different mirrors
+      it could still be the half turn, and then the product of the two mirrors is again worked out by hand, which gives $n=2$.
+      The wrong turn is "any two mirrors of the hexagon give its whole group". It breaks where the product of the
+      two is taken for the smallest turn. Close with x.grp.portrait.two-shuffles. Picture: a kaleidoscope whose
+      sectors are named by words in the two mirrors.
+
+  - id: what-square-show
+    question: Which symmetry has the group of the square that the square itself has not?
+    role: spine
+    answer: >-
+      One that exchanges corners and sides. The group of the square has eight automorphisms, and conjugation gives only four of them.
+      The others exchange the mirrors through corners with the mirrors through the middles of sides. An eighth of a turn does this. It
+      does not carry the square to itself, but it carries the group of the square to itself.
+    opening: >-
+      A square has two mirrors through corners and two through the middles of its sides. Nobody would confuse them. Now you
+      get only the table of the eight motions. Which two of the four reflections are the diagonals?
+    able:
+      - find all automorphisms of the group of the square, and say which are conjugations
+      - produce an automorphism by a motion from outside the group
+      - explain why $\mathrm{Aut}(G)\cong G$ does not make every automorphism inner
+    needs:
+      small-specimens/what-triangle-show: The same question for the triangle, with the answer that nothing is lost.
+      small-specimens/what-symmetries-polygon: The normal form of the elements, their classes, and the group of the octagon.
+      index/index-two: The group of the square has index two in the group of the octagon and is normal in it.
+      homs/dividing-out-the-kernel: The automorphisms are the group of the octagon without the half turn.
+    helps:
+      aut/what-conjugations-contribute: Inner automorphisms in general.
+    atoms: [grp.zoo.d4-elements-and-classes, grp.zoo.d4-recognition, grp.zoo.d4-automorphisms]
+    shows:
+      proofs: [grp.zoo.d4-automorphisms.proof-conjugate-inside-the-octagon-group]
+      refutes: [grp.zoo.false-aut-isomorphic-to-g-means-all-inner]
+    leaves:
+      grp.zoo.square-conjugacy-classes-and-centre: Part of the statement on elements and classes.
+      grp.zoo.square-automorphism-group-dihedral: Part of the statement on automorphisms.
+      grp.zoo.d4-fixes-the-centre-of-the-square: The square has no more than these eight motions. The case $n=4$ of the count on the page before.
+      grp.zoo.d4-subgroup-lattice: The ten subgroups. The automorphisms exchange the two halves of the diagram, a good exercise.
+      grp.zoo.d4-quotient-by-centre: An exercise.
+      grp.zoo.square-central-quotient-klein: The same.
+      grp.zoo.d4-normality-not-transitive: A remark on normal subgroups, and the diagram of subgroups shows it.
+      grp.zoo.d4-realisations: Other groups with this table. An exercise in recognising the group.
+      grp.zoo.v4-characterisation: Used on the page about the triangle, for the rectangle.
+      grp.zoo.v4-realisations: The rectangle is one of these models.
+    leads:
+      small-specimens/which-automorphisms-are-relabellings: The four corners cannot show the eighth of a turn. Which automorphisms can be seen on the points?
+      graph-means/when-differences-come-from-heights: Go once round the square. The four corners and the four sides alternate, like two colours. There one asks in general when what is written on the steps of a round trip comes from something written on the places.
+    note: >-
+      The wrong turn is a count. The group of automorphisms is again a copy of $D_4$, as for the triangle, so one
+      concludes that conjugation gives all. It breaks at the half turn. Conjugation by the half turn is the identity, so the eight elements give
+      only four automorphisms. Show first the bound of eight, from the possible images of a quarter turn and a reflection, since the proof
+      with the octagon uses it. Picture: the square inside the octagon with the two kinds of mirrors in two colours, before and after the eighth of a turn.
+
+  - id: which-automorphisms-are-relabellings
+    question: Which symmetries of a group are only new names for the points?
+    role: spine
+    answer: >-
+      For a transitive group of permutations, exactly those that carry the stabiliser of a point to the stabiliser of a point. The new names are
+      forced as soon as one point has its name. So whether a symmetry of the group can be seen depends on the points
+      that the group moves. On the group itself every one can be seen.
+    opening: >-
+      Four people sit at the corners of a square table. Give them new names in any of the $24$ ways, and rewrite the eight motions of the table with the new
+      names. For which of the $24$ ways do you get the same eight permutations again? For eight, and those are the
+      motions themselves. So the eighth of a turn of the page before cannot be seen here. Whom would you have to invite?
+    able:
+      - decide whether an automorphism is a relabelling by looking at one stabiliser
+      - find all relabellings that give the same automorphism
+      - find a set of points on which a given automorphism can be seen
+    needs:
+      small-specimens/what-square-show: The automorphism that exchanges the two kinds of mirrors.
+      coset-actions/every-transitive-action: A transitive action is known from one stabiliser. The proof here is that proof with an automorphism built in.
+      coset-actions/conjugate-subgroups: The stabilisers of the points of a transitive action are the conjugates of one of them.
+    helps:
+      coset-actions/translations: The action of a group on itself, on which everything can be seen.
+    atoms: [grp.portrait.visible-automorphisms]
+    shows:
+      terms: [grp.portrait.relabelling]
+      proofs: [grp.portrait.visible-automorphisms.proof]
+      refutes: [grp.portrait.false-every-automorphism-visible]
+    leads:
+      small-specimens/what-pentagon-forgets: What do the relabellings of a pentagon look like?
+      outer-six/when-automorphism-conjugation-by-permutation: For the group of all permutations of $n$ points the theorem says that an automorphism is a conjugation exactly if it carries the stabiliser of a point to such a stabiliser. Only for $n=6$ is there one that does not.
+      places-for-a-field/what-do-we-choose: The roots of an irreducible polynomial that has no double root are points on which the Galois group acts transitively, and there too the choice of one image decides which maps exist. This is alike and not the same theorem, since here a symmetry of the group is given first.
+    note: >-
+      This is the page with the theorem, and it has one statement. Let the reader find the condition on the square. The mirror through the corner $0$ keeps a corner
+      in its place, and its image does not. The wrong turn is "an isomorphism
+      keeps everything". It keeps everything that can be said with products, and having a fixed point cannot be said so. The proof is worth
+      doing slowly, since well defined and one to one are the same chain of equivalences read in two directions. Then
+      count relabellings by the points with the right stabiliser. For the square there are two for each visible automorphism, and $8=4\cdot2$.
+      Close with x.grp.portrait.enough-points, and x.grp.portrait.left-and-right as a second problem.
+
+  - id: what-pentagon-forgets
+    question: Can the group of the pentagon tell the pentagon from the star?
+    role: spine
+    answer: >-
+      No. The five-pointed star on the same corners has the same ten motions, and multiplying the names of the corners by two carries
+      one figure to the other. On $n$ corners the relabellings are the maps $x\mapsto ax+b$ with a unit $a$, and
+      $\frac{\varphi(n)}2$ closed polygons share the group. Only for $n=3,4,6$ is there a single one. An endless row of corners keeps its
+      neighbours, because among the whole numbers only $1$ and $-1$ are units.
+    opening: >-
+      Draw a pentagon and, on the same five corners, the star that one draws without lifting the pen. Write down which permutations of the corners
+      preserve the one figure and which preserve the other. Both lists have ten entries. Compare them.
+    able:
+      - find all relabellings of a regular polygon, with proof
+      - count the stars with $n$ points that can be drawn in one line
+      - name what a group of permutations of points can say about pairs of points, and what not
+    needs:
+      small-specimens/which-automorphisms-are-relabellings: What a relabelling is, and when an automorphism is one.
+      small-specimens/what-symmetries-polygon: The group of a polygon, and that a reflection has order two.
+      division/what-powers-do: The units modulo $n$ and their number $\varphi(n)$.
+    atoms: [grp.zoo.dn-vertex-labelling, grp.portrait.polygon-relabellings, grp.portrait.star-polygons, grp.zoo.dn-automorphisms, grp.portrait.line-keeps-neighbours]
+    shows:
+      proofs: [grp.portrait.polygon-relabellings.proof, grp.portrait.star-polygons.proof, grp.portrait.line-keeps-neighbours.proof]
+      refutes: [grp.portrait.false-same-group-same-figure]
+    leads:
+      definable/what-can-theory-define-without: The group does not only fail to name the neighbours at first sight. A relabelling keeps everything that can be said about corners with the group and changes the neighbours, so no sentence about the group can define them. There this becomes a general method for showing that something cannot be defined.
+      whole-numbers/which-numbers-are-whole: The same numbers $3,4,6$ return there. The cosine of the $n$-th part of a turn is a rational number only for $n=1,2,3,4,6$. Both follow from $\varphi(n)\le2$.
+      cyclic/units-general: The multipliers modulo $n$ form a group of their own. What does it look like?
+    note: >-
+      The wrong turn is "whoever knows all symmetries of a figure knows the figure". It breaks at the word figure. The group knows which pairs of corners can be
+      carried to one another. For the pentagon these are two orbits of five pairs, and it cannot say which of them was drawn. The proof that teaches
+      most is the one for relabellings. It looks at one element, the turn by one step, and asks where it can go. For
+      the endless row the same proof has only two possible answers. Show the count of $\mathrm{Aut}(D_n)$
+      without proof and refer to the atom. Say that the relabellings of the pentagon give all its automorphisms and those of the square only half. Of the theorem
+      on the endless row prove (a), and tell (b) with a picture of the whole and half numbers on a line. Picture: pentagon and star, and the three figures for
+      seven points. Close with x.grp.portrait.how-many-stars.
+
+  - id: what-quaternion-group-show
+    question: Is there a figure whose motions form the quaternion group?
+    role: spine
+    answer: >-
+      Not in the plane and not in space. A vector that $-1$ reverses is carried by the group to four directions at right angles, so four dimensions are needed,
+      and four are enough. Nor is there a small set of points. If no element other than $1$ leaves every point in its place, there
+      are at least eight points, because every subgroup except the trivial one contains $-1$.
+    opening: >-
+      The group of the square has eight elements and lives on four points. The quaternion group has eight elements too, and its classes have the same sizes. Try to let it
+      act on six points, as on its three subgroups of order four with their cosets. What does $-1$ do?
+    able:
+      - prove that the quaternion group moves at least eight points if every element except $1$ moves something
+      - prove that no body in space has exactly this group as its group of motions, reflections included
+      - tell the quaternion group from the group of the square by a count
+    needs:
+      coset-actions/kernel: An action on cosets, and which elements do nothing in it.
+      fibres/orbit-map: The size of an orbit from the stabiliser.
+      small-specimens/what-symmetries-polygon: The group of the square, for comparison.
+      nearest/what-does-positivity-add: Lengths and right angles. That perpendicular vectors different from $0$ are independent is one line, which the page proves.
+    helps:
+      complements/no-copy: The quaternion group is not put together from two smaller subgroups.
+      small-specimens/which-automorphisms-are-relabellings: The question of how many points are needed was met there for automorphisms.
+    atoms: [grp.zoo.q8-multiplication, grp.zoo.q8-subgroup-lattice, grp.zoo.q8-versus-d4, grp.zoo.q8-minimal-permutation-degree, grp.portrait.quaternion-four-dimensions]
+    shows:
+      terms: [grp.zoo.q8]
+      proofs: [grp.zoo.q8-minimal-permutation-degree.proof-every-nontrivial-stabiliser-contains-minus-one, grp.portrait.quaternion-four-dimensions.proof]
+    leaves:
+      grp.zoo.q8-classes-and-centre: Read off from the table. Only the sizes are used, for the comparison.
+      grp.zoo.q8-generators: Any two of the three letters generate the group. A line.
+      grp.zoo.q8-hamiltonian: Every subgroup is normal. An exercise with the list of subgroups.
+      grp.zoo.smallest-hamiltonian-group: Belongs to the exercise on normal subgroups.
+      grp.zoo.quaternion-eight-automorphism-group-s4: The automorphisms are the turns of a cube with faces $\pm i$, $\pm j$, $\pm k$. It belongs to the page on automorphisms of the smallest groups.
+      grp.products.q8-is-no-product: Shown on the page about missing complements.
+      grp.products.d4-d4-is-q8-q8: Shown on the page about central products.
+    leads:
+      small-specimens/what-dicyclic-groups: Is the quaternion group alone, or the first of a row?
+      spin/what-quaternions-know-about-rotation: The group cannot turn a body in space, but each of its elements gives a turn if one allows that $1$ and $-1$ give the same one. This is a theorem about all quaternions of length one.
+    note: >-
+      Two questions with one answer, eight. The bridge is the orbit of the vector $e_1$ in four dimensions, which has eight points $\pm e_1,\dots,\pm e_4$. It is
+      a figure on which the group acts without fixed points, although the figure has many more motions. Say this clearly, since the page does not show that some figure in four
+      dimensions has exactly this group. The wrong turn is the action on six points in the opening. It breaks because $-1$ lies in all
+      three subgroups, so it does nothing, and only four elements are left to see. The first half needs only points, the second only
+      lengths. The proof with right angles uses one line of calculation four times. Let the reader do two of them. That a
+      finite group of motions has a common fixed point is an average. Recall it in the margin. Write $1,i,j,k$ and say once which matrices they are.
+
+  - id: what-dicyclic-groups
+    question: Must something that reverses every turn undo itself?
+    role: spine
+    answer: >-
+      No, but almost. If the powers of $a$ are half of a group and $b$ reverses $a$, then $b^2$ is $1$ or the half turn, the power of $a$ of order two. In the first case
+      the group is that of a polygon or of an endless row, in the second it is dicyclic, and the quaternion group is an
+      example. One question about one element decides, and nothing else is left open.
+    opening: >-
+      By telephone someone describes a group. It has twelve elements. One of them, $a$, has order six, and another, $b$, turns every
+      calculation with $a$ round, so $bab^{-1}=a^{-1}$. You say that it is the group of the hexagon. Are you sure? What would you ask?
+    able:
+      - name a group with a reversed cyclic half from the order of one element
+      - find where the proof that $b^2=1$ breaks, and what remains of it
+      - decide between $D_6$, $\mathrm{Dic}_3$, $C_{12}$ and $C_6\times C_2$ from few data
+    needs:
+      small-specimens/what-symmetries-polygon: Two elements of order two generate the group of a polygon.
+      small-specimens/what-quaternion-group-show: The first group in which the answer is the half turn.
+      index/index-two: A subgroup that is half of the group is normal, and squares lie in it.
+      order-of-element/come-back: What $a^{2k}=1$ says about $k$.
+    helps:
+      small-groups/up-to-fifteen: The dicyclic group of order twelve among all groups of that order.
+    atoms: [grp.portrait.reversed-half, grp.zoo.dicn-uniqueness, grp.zoo.dicn-matrix-model, grp.zoo.generalised-quaternion-groups]
+    shows:
+      terms: [grp.zoo.dicn]
+      proofs: [grp.portrait.reversed-half.proof, grp.zoo.dicn-uniqueness.proof-normal-form-and-forced-products, grp.zoo.dicn-matrix-model.proof-check-the-relations-on-matrices]
+      refutes: [grp.zoo.false-inverting-element-outside-cyclic-index-two-means-dihedral]
+    leaves:
+      grp.zoo.dicn-existence: Another proof that these groups exist. The page uses matrices.
+      grp.zoo.dicn-element-orders: Read off from the rule that all elements outside the half have the same square.
+      grp.zoo.dicn-classes: An exercise.
+      grp.zoo.dic3-data-sheet: The example of the opening, as a table.
+      grp.zoo.dic3-power-formula: A calculation in it.
+      grp.zoo.dicn-small-and-odd-cases: When the group is a product with a twist. It belongs to complements.
+      grp.zoo.dicyclic-small-and-odd-models: The same.
+      grp.zoo.dicyclic-even-subgroups-intersect: Subgroups of even order all contain the half turn. An exercise that repeats the argument for eight points.
+    leads:
+      cocycle/cyclic-quotient: The one open question, what $b^2$ is, returns for every normal subgroup with a cyclic quotient. There the possible answers form a group.
+      spin/what-quaternions-know-about-rotation: The turns of space that carry a regular polygon with $n$ corners to itself form the group $D_n$. Above them lie the $4n$ unit quaternions of $\mathrm{Dic}_n$. A half turn done twice is $-1$ there, and this is exactly the second answer.
+    note: >-
+      The wrong turn is "reversing twice changes nothing, so $b^2=1$". It breaks between doing nothing to $a$ and being $1$. The element $b^2$ is a power of $a$, so $b$ reverses it. But
+      $b$ also commutes with its own square. So $b^2$ is its own inverse, and no more can be concluded. That is the whole
+      proof, and the reader should find it. Show with the matrices that the second case occurs for every $n$. The
+      powers of two, the generalised quaternion groups, get two sentences. Picture: two rings of points, $a^k$ and $a^kb$. The arrows of
+      $b$ close after two steps in the one group and after four in the other. Close with x.grp.portrait.by-telephone.

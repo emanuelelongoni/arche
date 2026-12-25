@@ -1,0 +1,64 @@
+# The mathematics that the reading states in its own prose and that no atom holds, with its certificates (R16).
+- id: m1
+  place: The opening
+  claim: Two real numbers are equivalent if their difference is rational. The set of classes is uncountable. In the quotient
+    topology the only open sets are the empty set and the whole.
+  lean:
+    path: lean/Arche/Developments/OrbitsApart/Claim1.lean
+    declaration: Arche.Developments.OrbitsApart.Claim1.certificate
+    scope: To be written.
+    status: open
+- id: m2
+  place: '"Orbits" and its pause'
+  claim: Let a group G act on a space X so that each x -> gx is continuous. If U is open in X, the set of all gu is open
+    for each g, and q(U) is open in X/G. In [0,1] with 0 and 1 glued, the classes of the t with 0 <= t < 1/2 are not an
+    open set, so the map to the glued space is not open.
+  lean:
+    path: lean/Arche/Developments/OrbitsApart/Claim2.lean
+    declaration: Arche.Developments.OrbitsApart.Claim2.certificate
+    scope: To be written.
+    status: open
+- id: m3
+  place: '"Pairs without an order"'
+  claim: The space of orbits of the plane under the exchange (x,y) -> (y,x) is homeomorphic to the half plane of all (x,y)
+    with x <= y, by {x,y} -> (min, max). It is also homeomorphic to the region of all (s,p) with s^2 >= 4p, by {x,y} ->
+    (x+y, xy). A pair (s,p) of real numbers is of the form (x+y,xy) with real x, y if and only if s^2 >= 4p. |x-y| = sqrt(s^2-4p)
+    and x^2+y^2 = s^2-2p.
+  lean:
+    path: lean/Arche/Developments/OrbitsApart/Claim3.lean
+    declaration: Arche.Developments.OrbitsApart.Claim3.certificate
+    scope: To be written.
+    status: open
+- id: m4
+  place: '"When are orbits kept apart?" and its pause'
+  claim: Let G act on X so that each x -> gx is continuous. X/G is a Hausdorff space if and only if E = {(x,gx)} is closed
+    in X x X. If G is finite and X is a Hausdorff space, E is closed and X/G is a Hausdorff space. For the shifts of the
+    line by integers E is closed, and for the shifts by rational numbers E is dense in the plane and not closed.
+  lean:
+    path: lean/Arche/Developments/OrbitsApart/Claim4.lean
+    declaration: Arche.Developments.OrbitsApart.Claim4.certificate
+    scope: To be written.
+    status: open
+- id: m5
+  place: '"What a bad space still says" and the proof on shifts by fractions'
+  claim: A continuous real function f on the line with f(x+r) = f(x) for all x and all rational r is constant. Every continuous
+    real function on the plane with F(x,y) = F(y,x) is h(x+y,xy) for exactly one continuous function h on the region s^2
+    >= 4p.
+  lean:
+    path: lean/Arche/Developments/OrbitsApart/Claim5.lean
+    declaration: Arche.Developments.OrbitsApart.Claim5.certificate
+    scope: To be written.
+    status: open
+- id: m6
+  place: The three problems
+  claim: '(1) The positive real numbers act on the line by multiplication. There are three orbits, m (negative), o = {0},
+    p (positive); the open sets of orbits are {}, {m}, {p}, {m,p} and the whole; for different orbits a, b every open set
+    that contains a contains b exactly for a = o. A continuous f with f(gx) = f(x) for all g > 0 is constant. (2) G = all
+    m + n sqrt 2 with integers m, n: every open interval contains an element of G, the space of orbits of the shifts by
+    G has only two open sets, and a continuous real function that repeats after 1 and after sqrt 2 is constant. (3) The
+    space of orbits of the plane under (x,y) -> (-x,-y) is homeomorphic to the plane by z -> z^2.'
+  lean:
+    path: lean/Arche/Developments/OrbitsApart/Claim6.lean
+    declaration: Arche.Developments.OrbitsApart.Claim6.certificate
+    scope: To be written.
+    status: open

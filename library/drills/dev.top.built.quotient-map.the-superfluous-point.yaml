@@ -1,0 +1,202 @@
+owner: dev.top.built.quotient-map.the-superfluous-point
+piles:
+- name: glued-sets
+  title: What lies behind it?
+  show: 2
+  place: after the pause on an open set of classes
+  note: '*Write down the set behind the set.* Collect all old points that lie in the given classes, also the partners that
+    were glued to them. Then forget the gluing and look at this set alone.'
+  items:
+  - id: dev.top.built.quotient-map.the-superfluous-point/open-on-the-circle
+    marks: {purpose: open-in-a-quotient, capability: recognise, about: [top.built.quotient], needs: [], world: glued interval,
+      load: 3, belief: The image of an open set in a quotient is open.}
+    form: choice
+    many: true
+    question: In $[0, 1]$ glue $0$ to $1$, and nothing else. A set of classes is open if the numbers that lie in these classes
+      form an open set of the space $[0, 1]$. For which of these sets $A$ do the classes of its elements form an open set?
+    options:
+    - all $t$ with $\tfrac14 < t < \tfrac12$
+    - all $t$ with $0 \le t < \tfrac12$
+    - all $t$ with $0 < t < 1$
+    - all $t$ with $t < \tfrac14$ or $t > \tfrac34$
+    - the number $0$ alone
+    notes:
+    - ''
+    - Which number is glued to $0$?
+    - ''
+    - ''
+    - Which number is glued to $0$?
+    answer:
+    - 0
+    - 2
+    - 3
+    explanation: Behind the classes of the first set lies this set itself, and the same is true for the third and the fourth,
+      which contains both ends. The three sets are open in $[0, 1]$. Behind the second lies also the number $1$, and no
+      number just below it. Behind the last lies the set with the two elements $0$ and $1$, which is not open.
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/SuperfluousPoint.lean
+      declaration: Arche.Drills.Items.SuperfluousPoint.open_on_the_circle
+      scope: To be written.
+  - id: dev.top.built.quotient-map.the-superfluous-point/glue-three-points
+    marks: {purpose: count-in-a-quotient, capability: apply, about: [top.built.quotient], needs: [], world: finite space,
+      load: 2, belief: Gluing two points takes away exactly one open set.}
+    form: numbers
+    question: A space has the points $1, 2, 3$ and the open sets $\varnothing$, $\lbrace 3 \rbrace$, $\lbrace 2, 3 \rbrace$
+      and the whole. Glue two of its points. A set of classes is open if the points in these classes form an open set. How
+      many open sets has the glued space, with the empty set and the whole?
+    rows:
+    - $1$ and $2$ are glued
+    - $2$ and $3$ are glued
+    - $1$ and $3$ are glued
+    answer:
+    - 3
+    - 3
+    - 2
+    explanation: We count the open sets that contain both glued points or neither. If $1$ and $2$ are glued, these are $\varnothing$,
+      $\lbrace 3 \rbrace$ and the whole. If $2$ and $3$ are glued, they are $\varnothing$, $\lbrace 2, 3 \rbrace$ and the
+      whole. If $1$ and $3$ are glued, only $\varnothing$ and the whole remain.
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/SuperfluousPoint.lean
+      declaration: Arche.Drills.Items.SuperfluousPoint.glue_three_points
+      scope: To be written.
+- name: maps-out
+  title: Does it live on the circle?
+  show: 1
+  place: after the note on in and out
+  note: '*Compare the partners.* The function has to be continuous on the old space, and it has to give glued points the
+    same value. Test both, and nothing else.'
+  items:
+  - id: dev.top.built.quotient-map.the-superfluous-point/functions-on-the-circle
+    marks: {purpose: map-out-of-a-quotient, capability: recognise, about: [top.built.quotient-map], needs: [], world: glued
+        interval, load: 2, belief: A function on a glued space must be smooth where the points are glued.}
+    form: choice
+    many: true
+    question: In $[0, 1]$ glue $0$ to $1$, and nothing else. Which functions of $t$ on $[0, 1]$ give a continuous real function
+      on the glued space?
+    options:
+    - $\sin 2 \pi t$
+    - $t$
+    - $t(1 - t)$
+    - $|t - \tfrac12|$
+    - $\cos \pi t$
+    notes:
+    - ''
+    - What are the values at $0$ and at $1$?
+    - ''
+    - ''
+    - What are the values at $0$ and at $1$?
+    answer:
+    - 0
+    - 2
+    - 3
+    explanation: All of these functions are continuous on $[0, 1]$. So only the values at $0$ and $1$ count. They are $0$
+      and $0$ for the first, $0$ and $1$ for the second, $0$ and $0$ for the third, $\tfrac12$ and $\tfrac12$ for the fourth,
+      and $1$ and $-1$ for the last.
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/SuperfluousPoint.lean
+      declaration: Arche.Drills.Items.SuperfluousPoint.functions_on_the_circle
+      scope: To be written.
+- name: recognise
+  title: Is it a quotient map?
+  show: 1
+  place: after the ladder of moments
+  note: '*Look for a set that is too good.* Search for a set in the target that is not open although the set behind it is
+    open. If there is one, the map does not tell the whole truth about the target.'
+  items:
+  - id: dev.top.built.quotient-map.the-superfluous-point/which-are-quotient-maps
+    marks: {purpose: recognise-a-quotient-map, capability: recognise, about: [top.built.recognise], needs: [], world: several,
+      load: 3, belief: Every continuous surjective map is a quotient map.}
+    form: choice
+    many: true
+    question: 'A continuous surjective map $f : X \to Z$ is a *quotient map* if a set $V$ in $Z$ is open whenever the set
+      of all $x$ with $f(x)$ in $V$ is open in $X$. Which of these maps are quotient maps? Subsets of the line and the plane
+      carry their usual open sets, except where something else is said.'
+    options:
+    - $t \mapsto (\cos 2\pi t, \sin 2 \pi t)$, from $[0, 1]$ to the circle
+    - the same formula, from $[0, 1)$ to the circle
+    - the same formula, from the line to the circle
+    - $(x, y) \mapsto x$, from the plane to the line
+    - $x \mapsto x$, from the real numbers with every set open to the line
+    notes:
+    - ''
+    - What becomes of the numbers $t < \tfrac12$?
+    - ''
+    - ''
+    - Is $\lbrace 0 \rbrace$ open in the source? And in the target?
+    answer:
+    - 0
+    - 2
+    - 3
+    explanation: For the first, $[0, 1]$ is compact and any two points of the circle can be kept apart by open sets. In
+      the second the numbers $t < \tfrac12$ form an open set of $[0, 1)$, and their image is a half circle with one of its
+      ends, which is not open. For the third one restricts to $0 \le t \le 1$ and uses the first. In the fourth, if all
+      $(x, y)$ with $x$ in $V$ form an open set, then so does $V$, as one sees along the line $y = 0$. In the last every
+      set of the source is open, but not every set of the target.
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/SuperfluousPoint.lean
+      declaration: Arche.Drills.Items.SuperfluousPoint.which_are_quotient_maps
+      scope: To be written.
+- name: square
+  title: Follow the arrows
+  show: 2
+  place: after the Möbius band is named
+  note: '*Go from partner to partner.* A corner lies on two sides, so it may have partners through both. Go on until no
+    new point appears.'
+  items:
+  - id: dev.top.built.quotient-map.the-superfluous-point/who-is-glued
+    marks: {purpose: classes-of-a-gluing, capability: apply, about: [top.built.eg-torus], needs: [], world: square, load: 2,
+      belief: A point is glued to at most one other point.}
+    form: numbers
+    question: In the square of all $(x, y)$ with $0 \le x \le 1$ and $0 \le y \le 1$ glue each $(0, y)$ to $(1, y)$ and
+      each $(x, 0)$ to $(x, 1)$. How many points of the square lie in the same class as the point named, with this point
+      itself?
+    rows:
+    - $(0, 0)$
+    - $(0, \tfrac13)$
+    - $(\tfrac12, \tfrac13)$
+    answer:
+    - 4
+    - 2
+    - 1
+    explanation: The corner $(0, 0)$ is glued to $(1, 0)$ and to $(0, 1)$, and both are glued to $(1, 1)$. The point $(0,
+      \tfrac13)$ is glued to $(1, \tfrac13)$ and to nothing else. A point inside the square lies on no side.
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/SuperfluousPoint.lean
+      declaration: Arche.Drills.Items.SuperfluousPoint.who_is_glued
+      scope: To be written.
+  - id: dev.top.built.quotient-map.the-superfluous-point/functions-on-the-torus
+    marks: {purpose: map-out-of-a-torus, capability: apply, about: [top.built.quotient-map, top.built.eg-torus], needs: [],
+      world: square, load: 2, belief: It is enough to compare the values at the corners.}
+    form: choice
+    many: true
+    question: In the square of all $(x, y)$ with $0 \le x \le 1$ and $0 \le y \le 1$ glue each $(0, y)$ to $(1, y)$ and
+      each $(x, 0)$ to $(x, 1)$. Which functions on the square give a continuous real function on the glued space?
+    options:
+    - $\sin (2 \pi x) \cos (2 \pi y)$
+    - $xy$
+    - $x(1 - x) + y(1 - y)$
+    - $\cos (2 \pi (x + y))$
+    - $\sin (2 \pi x) + y$
+    notes:
+    - ''
+    - Compare $(0, 1)$ and $(1, 1)$.
+    - ''
+    - ''
+    - Compare $(0, 0)$ and $(0, 1)$.
+    answer:
+    - 0
+    - 2
+    - 3
+    explanation: All of them are continuous on the square. The first and the third have the same values for $x = 0$ and
+      $x = 1$, and for $y = 0$ and $y = 1$. So has the fourth, because $\cos 2 \pi (y + 1) = \cos 2 \pi y$. The second is
+      $0$ at $(0, 1)$ and $1$ at $(1, 1)$. The last is $0$ at $(0, 0)$ and $1$ at $(0, 1)$.
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/SuperfluousPoint.lean
+      declaration: Arche.Drills.Items.SuperfluousPoint.functions_on_the_torus
+      scope: To be written.

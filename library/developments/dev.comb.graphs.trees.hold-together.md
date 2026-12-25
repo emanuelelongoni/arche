@@ -82,6 +82,10 @@ And one of them alone? Is a graph with $n$ vertices and $n - 1$ edges a tree?
 *If you know linear algebra.* Give each vertex its own basis vector, and each edge $xy$ the vector $e_x - e_y$. A set of edges contains no cycle exactly if its vectors are linearly independent, and the spanning trees of a connected graph are the [bases](/read/dev.lin.bases.existence.always-a-basis), chosen among these vectors, of the space that they span. That all spanning trees have the same number of edges is then a case of the theorem that all bases of a space have the same number of elements.
 :::
 
+:::note
+*If you know groups.* Let each edge $xy$ stand for the exchange of $x$ and $y$. Doing such exchanges one after another gives every permutation of the vertices [exactly if the graph is connected](/read/dev.grp.permutations.transposition-graph.five-chairs). So a set of exchanges that is just enough for this, and of which none can be spared, is a tree.
+:::
+
 ::drills count
 
 ## Only one way
@@ -174,7 +178,7 @@ Add up the notes along a closed walk.
 
 *In a tree* every choice of notes fits. For there is exactly one path from $o$ to $x$, and one may take the sum along it as $p(x)$. If $x$ and $y$ are neighbours, then the path from $o$ to one of them goes through the other. For if the path to $x$ does not visit $y$, then with the edge $xy$ it becomes the path to $y$. So the equation for $xy$ holds.
 
-In general take a spanning tree. Its $n - 1$ notes may be chosen freely, and they determine all differences. Each of the $m - n + 1$ other edges then gives one condition. So the number of holes is the number of [tests that the notes have to pass](/read/dev.lin.systems.obstruction.no-solution).
+In general take a spanning tree. Its $n - 1$ notes may be chosen freely, and they determine all differences. Each of the $m - n + 1$ other edges then gives one condition. So the number of holes is the number of [tests that the notes have to pass](/read/dev.lin.systems.obstruction.no-solution). Can they also tell [which note is wrong](/read/dev.comb.heights.loops.which-sign-is-wrong)?
 :::
 
 :::write rings proof | Which bottles are possible?

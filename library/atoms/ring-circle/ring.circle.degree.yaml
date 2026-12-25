@@ -1,0 +1,29 @@
+id: ring.circle.degree
+kind: statement
+cluster: ring-circle
+status: draft
+title: Degrees add up
+gist: Among the trigonometric polynomials with real coefficients degrees add, so the units are the constants and
+  an element of degree one cannot be split.
+body: |-
+  Let $T$ be the ring of real trigonometric polynomials and $A\supseteq T$ the ring of the complex ones [[ring.circle.ring]].
+
+  (a) If $\sum_{k=-n}^nc_ku^k$ is the zero function, then all $c_k$ are $0$. So the coefficients of an element of $A$ are determined by the function.
+
+  (b) For $f,g\ne0$ in $T$ also $fg\ne0$, and $\deg(fg)=\deg f+\deg g$. In particular $T$ is an integral domain.
+
+  (c) The units of $T$ are the constants other than $0$. Each element of degree $1$ is irreducible, and every element of $T$ that is neither $0$ nor a unit is a product of irreducible elements.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: ring.circle.ring
+  capability: read
+  reason: The rings $T$ and $A$ and the degree are defined there.
+- atom: ring.content.criteria
+  capability: read
+  reason: Units and irreducible elements are meant as there.
+- atom: ring.factors.decomposition
+  capability: read
+  reason: Part (c) is about factorisations into irreducible elements.

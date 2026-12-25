@@ -776,8 +776,29 @@
 }
 
 /* ── The special reading, in the colours of its day ── */
+.told {
+  min-height: 100vh;
+  scroll-margin-top: 56px;
+  outline: none;
+}
+.told > p {
+  margin: 0;
+  padding: 0 20px 72px;
+  background: var(--ground);
+  text-align: center;
+}
+.told > p button {
+  min-height: 44px;
+  padding: 6px 22px;
+  border: 1px solid var(--ink);
+  border-radius: 99px;
+  background: none;
+  color: var(--ink);
+  font: inherit;
+  cursor: pointer;
+}
 /* A post without colours of its own takes these. */
-:where(.story) {
+:where(.story, .told > p) {
   --ground: var(--air);
   --quiet: var(--ink-3);
   --line: var(--rule-strong);

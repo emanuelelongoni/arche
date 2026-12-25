@@ -1,0 +1,23 @@
+id: ring.factoring.prime-values
+kind: statement
+cluster: ring-factoring
+status: draft
+title: Many prime values allow no factorisation
+gist: A polynomial of degree n with whole coefficients that takes prime values at more than 2n whole numbers is
+  irreducible.
+body: |-
+  Let $f\in\mathbb Z[X]$ have degree $n\ge1$. If $|f(m)|$ is a prime number for more than $2n$ whole numbers $m$, then $f$ is irreducible in $\mathbb Z[X]$.
+
+  For $n=1$ and $n=2$ the number $2n$ cannot be made smaller. The polynomial $2X$ has the values $\pm2$ at $\pm1$, and $(X-1)(X-5)$ has the values $5,-3,-3,5$ at $0,2,4,6$.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: ring.content.criteria
+  capability: read
+  reason: Irreducible is meant in the ring of polynomials with whole coefficients.
+relations:
+- relation: contrasts-with
+  target: ring.factoring.false-one-prime
+  reason: One prime value is not enough.

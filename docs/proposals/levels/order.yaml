@@ -39,21 +39,21 @@ wreath/what-largest-group-which-group:
   coset-actions/kernel: grp.products.holomorph-as-normaliser uses grp.permutations.cayley, and 1 more
   coset-actions/translations: grp.products.holomorph-as-normaliser uses grp.permutations.regular-representations-centralise, and 2 more
   homs/isomorphism: grp.products.holomorph-as-normaliser uses grp.homs.hom-preserves-structure, and 1 more
-cocycle/what-section-fail-by:
-  homs/isomorphism: grp.extensions.equivalence-is-isomorphism uses grp.homs.inverse-of-isomorphism, and 3 more
-cocycle/why-coprime-orders-always-split:
-  aut/which-subgroups-every-symmetry-keep: grp.solvable.schur-zassenhaus uses grp.homs.centre-characteristic, and 1 more
-  fibres/equal-cosets: grp.extensions.schur-zassenhaus-abelian-kernel uses grp.cosets.lagrange, and 1 more
-  fibres/product-size: grp.extensions.schur-zassenhaus-abelian-kernel uses grp.cosets.product-formula, and 1 more
-  homs/diamond: grp.solvable.schur-zassenhaus uses grp.homs.second-isomorphism, and 1 more
-  homs/subgroups-of-a-quotient: grp.solvable.schur-zassenhaus uses grp.homs.correspondence, and 1 more
-cocycle/which-groups-cover-given-group:
-  cocycle/what-section-fail-by: grp.extensions.c2-by-v4-quadratic-forms-classify-central-extensions uses grp.extensions.factor-set, and 3 more
-  cocycle/why-coprime-orders-always-split: grp.cohomology.multiplier uses grp.cohomology.order, and 1 more
+higher-cohomology/what-short-sequence-give:
+  cocycle/cyclic-quotient: grp.cohomology.cyclic uses grp.extensions.h1-of-cyclic
+  higher-cohomology/what-subgroup-know: grp.cohomology.cyclic uses grp.cohomology.shapiro
+higher-cohomology/what-subgroup-know:
+  fusion/what-transfer-map-compute: grp.cohomology.corestriction uses grp.extensions.transfer
+centre-commutators/when-few-commutators:
   complete-reducibility/what-can-commute-with-irreducible: grp.extensions.schur-centre-finite-index uses grp.extensions.commutators-depend-on-cosets, and 1 more
-  fibres/equal-cosets: grp.extensions.central-coprime-is-direct uses grp.cosets.lagrange, and 1 more
-  homs/dividing-out-the-kernel: grp.extensions.central-extensions-of-c2-by-v4 uses grp.homs.first-isomorphism, and 2 more
-  solvable/what-commutators-measure: grp.extensions.c2-by-v4-quadratic-forms-classify-central-extensions uses grp.solvable.commutator-identities, and 1 more
+  fibres/equal-cosets: grp.extensions.schur-finite-derived-order-and-exponent uses grp.cosets.lagrange
+  fixed-points/congruence: grp.extensions.finite-derived-finitely-generated uses grp.actions.orbit-stabiliser-index
+  free/what-subgroups-look-like-as: grp.extensions.schur-finite-derived-order-and-exponent uses grp.free.schreier-lemma
+  fusion/what-transfer-map-compute: grp.extensions.schur-finite-derived-order-and-exponent uses grp.extensions.transfer-into-central-subgroup
+  homs/dividing-out-the-kernel: grp.extensions.schur-finite-derived-order-and-exponent uses grp.homs.first-isomorphism
+  index/multiply-and-meet: grp.extensions.finite-derived-finitely-generated uses grp.cosets.poincare
+  quotient-group/centralisers-and-normalisers: grp.extensions.finite-derived-finitely-generated uses grp.cosets.centraliser-is-subgroup
+  solvable/what-commutators-measure: grp.extensions.schur-centre-finite-index uses grp.solvable.commutator-identities
 jordan-holder/how-two-series-refined-until:
   fibres/product-size: grp.series.butterfly-grid uses grp.cosets.product-is-subgroup, and 1 more
 jordan-holder/what-pieces-count:
@@ -148,11 +148,11 @@ solvable/for-which-sets-primes-group:
   cocycle/why-coprime-orders-always-split: grp.solvable.hall-existence uses grp.solvable.schur-zassenhaus-abelian-case, and 1 more
   fibres/equal-cosets: grp.solvable.hall-converse uses grp.cosets.index-multiplicative, and 1 more
   fibres/permute: grp.solvable.hall-containment uses grp.cosets.dedekind-law, and 1 more
-  fibres/product-size: grp.solvable.hall-containment uses grp.cosets.product-formula, and 5 more
-  homs/subgroups-of-a-quotient: grp.solvable.hall-containment uses grp.homs.correspondence, and 3 more
+  fibres/product-size: grp.solvable.hall-containment uses grp.cosets.product-formula, and 4 more
+  homs/subgroups-of-a-quotient: grp.solvable.hall-containment uses grp.homs.correspondence, and 2 more
   index/multiply-and-meet: grp.solvable.hall-converse uses grp.cosets.coprime-indices, and 1 more
   solvable/what-chief-factors-maximal-subgroups: grp.solvable.hall-containment uses grp.solvable.minimal-normal-elementary-abelian, and 3 more
-  solvable/which-groups-built-from-abelian: grp.solvable.hall-containment uses grp.solvable.closure-properties, and 3 more
+  solvable/which-groups-built-from-abelian: grp.solvable.hall-containment uses grp.solvable.closure-properties, and 2 more
   sylow/subgroups-and-quotients: grp.solvable.hall-converse uses grp.sylow.p-core, and 1 more
 solvable/what-mean-every-chief-factor:
   cyclic/every-divisor: grp.solvable.supersolvable-chief-factors uses grp.foundations.subgroups-of-cyclic, and 2 more
@@ -388,7 +388,7 @@ outer-six/when-automorphism-conjugation-by-permutation:
   cycles/when-two-permutations-conjugate: grp.permutations.automorphisms-preserving-point-stabilisers uses grp.permutations.conjugation-relabels, and 4 more
   homs/isomorphism: grp.permutations.automorphisms-preserving-three-cycles uses grp.homs.isomorphism-preserves-element-orders, and 1 more
 outer-six/how-six-points-give-six:
-  alternating/which-normal-subgroups-has-symmetric: grp.linear.s5-isomorphism-via-six-sylow-subgroups uses grp.permutations.unique-subgroup-of-index-two, and 4 more
+  alternating/which-normal-subgroups-has-symmetric: grp.linear.s5-isomorphism-via-six-sylow-subgroups uses grp.permutations.unique-subgroup-of-index-two, and 3 more
   aut/what-automorphism-without-fixed-points: grp.permutations.aut-of-a6 uses grp.homs.automorphisms-permute-classes, and 1 more
   coset-actions/every-transitive-action: grp.linear.s6-outer-automorphism-moves-stabiliser uses grp.actions.coset-action, and 1 more
   cycles/how-permutation-cut-into-cycles: grp.permutations.outer-automorphism-of-s6 uses grp.permutations.order-from-cycle-type, and 1 more
@@ -810,44 +810,10 @@ numerics/how-can-eigenvalues-found-at:
 numerics/how-large-system-solved-by:
   optimise/what-slope-promise: ana.optimisation.gradient uses ana.optimisation.bounds
   orthogonal-polys/where-should-one-sample-function: ana.optimisation.conjugate uses ana.approx.chebyshev
-first-rings/how-subring-identity-recognised:
-  first-rings/which-laws-survive-matrices-functions: ring.maps.corner uses ring.divisors.matrices, and 1 more
-first-rings/what-one-sided-inverse-allow:
-  first-rings/which-laws-survive-matrices-functions: ring.divisors.singular uses ring.divisors.matrices, and 2 more
-  group-laws/doing-and-undoing: ring.units.commutative uses grp.foundations.units-of-a-monoid, and 2 more
-first-rings/what-can-said-from-one:
-  first-rings/what-finite-ring-know-by: ring.divisors.mixed uses ring.residues.classes, and 1 more
-unique-factorisation/there-principal-ideal-domain-without:
-  division/reached-from-two: ring.euclid.nineteen-principal uses ring.divisibility.combinations, and 1 more
-unique-factorisation/what-greatest-common-divisors-ideals:
-  unique-factorisation/when-greatest-common-divisor-exist: ring.gcd.classes uses ring.gcd.bounds, and 3 more
-unique-factorisation/which-domains-have-elements-never:
-  unique-factorisation/what-prime-what-only-irreducible: ring.factors.no-atoms uses ring.factors.prime-is-irreducible, and 1 more
-polynomials/why-unique-factorisation-pass-polynomials:
-  polynomials/what-content-polynomial-carry: ring.content.fraction-degree uses ring.content.class, and 2 more
-  unique-factorisation/why-principal-ideal-domains-factorial: ring.content.inheritance uses ring.factors.matching, and 1 more
-polynomials/when-two-polynomials-share-root:
-  kill/polynomial-ring: ring.poly.field-independent uses ring.poly.induced, and 2 more
-polynomials/which-values-determine-polynomial:
-  first-rings/what-can-said-from-one: ring.interpolation.lagrange uses ring.divisors.field, and 1 more
-  polynomial-choices/when-do-values-decide: ring.interpolation.value uses ring.poly.evaluation, and 2 more
-  polynomials/what-can-divided-when-coefficients: ring.interpolation.lagrange uses ring.poly.product-degree, and 2 more
-polynomials/what-can-divided-when-coefficients:
-  unique-factorisation/how-division-with-remainder-make: ring.poly.field-failure uses ring.euclid.generator, and 1 more
-polynomials/how-integer-polynomial-factored-by:
-  polynomial-choices/when-do-values-decide: ring.content.cubic-test uses ring.poly.evaluation, and 3 more
-  polynomials/what-can-divided-when-coefficients: ring.reduction.divisor-values uses ring.poly.remainder, and 1 more
-  polynomials/why-unique-factorisation-pass-polynomials: ring.content.cubic-test uses ring.content.criterion, and 1 more
-  unique-factorisation/how-division-with-remainder-make: ring.content.cubic-test uses ring.chains.integers, and 1 more
-  unique-factorisation/why-principal-ideal-domains-factorial: ring.content.cubic-test uses ring.factors.pid-unique, and 1 more
-polynomials/how-repeated-factors-removed:
-  first-rings/what-characteristic: ring.multiple.order uses ring.characteristic.prime-power, and 1 more
-  places-for-a-field/when-do-roots-coincide: ring.multiple.descent uses ring.multiple.support, and 1 more
-  polynomials/when-two-polynomials-share-root: ring.multiple.remove uses ring.poly.field-independent, and 1 more
 gaussian/which-primes-stay-prime:
   unique-factorisation/what-prime-what-only-irreducible: ring.gauss.alternative uses ring.divisibility.positive-factors, and 5 more
 gaussian/which-quadratic-rings-allow-division:
-  first-rings/what-can-said-from-one: ring.quadratic.halves uses ring.divisors.field, and 1 more
+  first-rings/square-one: ring.quadratic.halves uses ring.divisors.field, and 1 more
 spectrum/which-functions-vanish-everywhere:
   spectrum/what-seen-at-prime: ring.nilradical.jacobson uses ring.spec.maximal, and 2 more
 spectrum/what-open-sets-mean:
@@ -919,7 +885,7 @@ completion/when-factorisation-lift:
   approximations/digits-to-the-left: nt.padic.hensel uses nt.padic.ultrametric, and 1 more
 completion/what-power-series-look-like:
   completion/what-completion: ring.completion.factorial uses ring.completion.noetherian
-  first-rings/what-rings-sequences-form: ring.completion.division uses ring.seq.series.unit, and 1 more
+  first-rings/sum-without-end: ring.completion.division uses ring.seq.series.unit, and 1 more
   holomorphic/what-circle-know-about-inside: ana.several-complex.preparation uses ana.complex.cauchy-formula
   polynomials/what-content-polynomial-carry: ring.completion.factorial uses ring.content.ufd
   polynomials/why-unique-factorisation-pass-polynomials: ring.completion.factorial uses ring.content.inheritance
@@ -994,7 +960,7 @@ syzygies/how-long-must-resolution:
 invariants/why-there-finitely-many-generators:
   noetherian/why-one-more-variable-no: ring.invariants.hilbert uses ring.chains.hilbert
 invariants/how-invariants-counted:
-  cocycle/what-section-fail-by: ring.invariants.molien uses grp.extensions.fixed-space-dimension
+  characters/how-character-table-filled: ring.invariants.molien uses grp.extensions.fixed-space-dimension
   dimension-ring/what-one-equation: ring.invariants.chevalley uses ring.comm.dimension
   invariant/when-there-basis-eigenvectors: ring.invariants.chevalley uses lin.operator.finite-order, and 1 more
   invariants/why-there-finitely-many-generators: ring.invariants.chevalley uses ring.invariants.hilbert
@@ -1032,6 +998,7 @@ adjoin/how-degrees-multiply:
   basis/when-family-give-every-vector: fld.tower.count uses lin.coords.test, and 1 more
 adjoin/what-one-algebraic-number-generate:
   polynomial-choices/when-do-values-decide: ring.splitting.root uses ring.poly.product-degree
+  polynomials/x-itself: ring.splitting.root uses ring.content.units
   ring-actions/how-many-basis-elements: ring.splitting.quotient uses ring.maximal.field
 adjoin/when-two-ways-adding-roots:
   adjoin/what-one-algebraic-number-generate: fld.choices.count uses fld.choices.powers, and 3 more
@@ -1042,8 +1009,8 @@ adjoin/there-field-where-nothing-missing:
   choice/how-many-forms-choice-appear: fld.galois.closure uses grp.order.zorn
   polynomial-choices/when-do-values-decide: ring.splitting.all-polynomials uses ring.poly.product-degree
   polynomials/when-two-polynomials-share-root: ring.splitting.all-polynomials uses ring.splitting.irreducible
-  unique-factorisation/what-prime-what-only-irreducible: ring.splitting.all-polynomials uses ring.factors.pid-prime
-  unique-factorisation/why-principal-ideal-domains-factorial: ring.splitting.all-polynomials uses ring.factors.pid-unique
+  polynomials/x-itself: ring.splitting.all-polynomials uses ring.content.units, and 1 more
+  unique-factorisation/why-principal-ideal-domains-factorial: ring.splitting.all-polynomials uses ring.factors.pid-prime
 constructible/which-lengths-out-reach:
   seen-from-below/why-sums-stay-algebraic: fld.draw.block uses fld.tower.obstruction, and 1 more
 constructible/which-polygons-can-drawn:
@@ -1056,8 +1023,10 @@ constructible/which-polygons-can-drawn:
 constructible/what-can-one-tool-alone:
   constructible/what-each-stroke-pencil-solve: geo.constructions.poncelet-steiner uses fld.draw.circles, and 1 more
 separable/what-derivative-detect:
-  first-rings/what-characteristic: ring.multiple.characteristic-zero uses ring.characteristic.divisibility, and 3 more
-  polynomials/how-repeated-factors-removed: ring.multiple.finite uses ring.multiple.descent, and 1 more
+  first-rings/what-characteristic: ring.multiple.characteristic-zero uses ring.characteristic.divisibility, and 2 more
+  first-rings/wrong-formula: ring.multiple.finite uses ring.characteristic.prime-power, and 1 more
+  polynomials/how-repeated-factors-removed: ring.multiple.finite uses ring.multiple.descent, and 3 more
+  polynomials/x-itself: ring.multiple.characteristic-zero uses ring.content.units, and 3 more
 separable/what-replaces-symmetry-when-there:
   dimension-ring/what-kahler-s-differential-measure: ring.differentials.separable uses ring.differentials.kaehler
   seen-from-below/one-equation-or-none: fld.inseparable.derivations uses fld.choices.powers
@@ -1091,6 +1060,7 @@ radicals/why-fifth-degree-fail:
   continuity/why-no-value-skipped: fld.galois.quintic uses ana.cont.intermediate
   derivative-first/what-rules: fld.galois.quintic uses ana.deriv.rolle
   galois/why-nothing-lost-either-direction: fld.galois.radicals uses fld.galois.normal-subgroups
+  polynomials/slopes: fld.galois.quintic uses ring.reduction.eisenstein
   primitive/how-small-must-primitive-group: fld.galois.quintic uses grp.permutations.prime-degree-with-a-transposition
   radicals/what-radical-step-look-like: fld.galois.radicals uses fld.galois.kummer
   solvable/what-commutators-measure: grp.solvable.sn-and-an-nonsolvable-for-degree-at-least-five uses grp.solvable.abelian-quotient-criterion
@@ -1109,7 +1079,7 @@ radicals/which-equations-prime-degree-can:
 radicals/what-roots-do-round-loop:
   coverings/what-can-lifted: fld.parameter.loops uses top.coverings.homotopy-lifting, and 1 more
   implicit/what-invertible-derivative-give: fld.parameter.loops uses ana.contract.implicit-function
-  polynomials/when-two-polynomials-share-root: fld.parameter.loops uses ring.roots.discriminant
+  polynomials/how-repeated-factors-removed: fld.parameter.loops uses ring.roots.discriminant
   radicals/why-fifth-degree-fail: fld.parameter.abel-ruffini uses fld.galois.quintic
 kummer/which-extensions-made-nth-roots:
   infinite-galois/what-profinite-group: fld.infinite-galois.artin-schreier uses fld.infinite-galois.duality, and 1 more
@@ -1161,7 +1131,7 @@ transcendence/what-all-algebraically-closed-fields:
   transcendence/what-algebraic-independence: fld.transcendental.steinitz uses fld.transcendental.basis
   truth/why-consistent-theory-have-model: logic.models.closed-fields uses logic.models.vaught
 transcendence/every-field-between-k-kt:
-  polynomials/what-content-polynomial-carry: fld.transcendental.function-degree uses ring.content.gauss-ufd
+  polynomials/what-content-polynomial-carry: fld.transcendental.function-degree uses ring.content.descend, and 1 more
   seen-from-below/a-space-with-a-product: fld.transcendental.lueroth uses fld.tower.degree
 transcendence/what-derivations-see:
   adjoin/when-two-ways-adding-roots: fld.transcendental.derivations uses fld.choices.count
@@ -1209,7 +1179,7 @@ extensions-modules/what-pair-extensions-add-up:
 extensions-modules/what-tor-ext-continue:
   exact/what-chasing-diagram-really-prove: mod.exact.long uses mod.exact.snake, and 2 more
 extensions-modules/what-common-extensions-modules-groups:
-  cocycle/what-section-fail-by: grp.cohomology.baer-sum uses grp.extensions.factor-set, and 1 more
+  cocycle/which-errors-build-group: grp.cohomology.baer-sum uses grp.extensions.factor-set, and 1 more
 resolutions/why-may-one-choose-any:
   k0/which-projective-modules-not-free: mod.exact.schanuel uses mod.exact.projective, and 1 more
   ring-actions/what-one-element-generates: mod.resolution.start uses mod.kernel.quotient
@@ -1870,6 +1840,7 @@ cubic-group/why-addition-associative:
 cubic-group/what-doubly-periodic-functions-have:
   holomorphic/what-circle-know-about-inside: ana.elliptic.liouville uses ana.complex.liouville, and 1 more
 cubic-group/which-curves-can-drawn-by:
+  polynomials/what-content-polynomial-carry: fld.transcendental.lueroth uses ring.content.descend
   seen-from-below/a-space-with-a-product: fld.transcendental.lueroth uses fld.tower.degree
   transcendence/every-field-between-k-kt: fld.transcendental.lueroth uses fld.transcendental.function-degree
 riemann-surfaces/what-one-complex-coordinate-force:
@@ -2106,6 +2077,7 @@ uncertainty/what-cost-narrow:
   wavelets/where-scaling-function-come-from: ana.wavelets.balian-low uses ana.wavelets.derivative, and 1 more
 uncertainty/what-happens-on-finite-group:
   determinant/how-determinant-computed-cleverly: ana.finfourier.prime-minors uses lin.exterior.vandermonde
+  polynomials/slopes: ana.finfourier.prime-minors uses ring.reduction.prime-sum
 wavelets/what-wavelet:
   compact-operators/which-operators-almost-finite: ana.wavelets.filter uses ana.hilbert.orthonormal, and 2 more
   wavelets/where-scaling-function-come-from: ana.wavelets.haar uses ana.wavelets.compact
@@ -2489,7 +2461,7 @@ padic-analysis/what-bernoulli-numbers-know:
   cyclic/units-prime: nt.padic-analysis.von-staudt uses grp.foundations.units-mod-prime-cyclic
 local-global/what-all-local-fields:
   cyclic/units-prime: nt.local-fields.hensel uses grp.abelian.finite-subgroup-of-field-cyclic, and 1 more
-  first-rings/what-characteristic: nt.local-fields.hensel uses ring.characteristic.additive-power, and 1 more
+  first-rings/wrong-formula: nt.local-fields.hensel uses ring.characteristic.additive-power, and 1 more
 local-global/which-extensions-tame:
   local-global/what-all-local-fields: nt.local-fields.finitely-many uses nt.local-fields.expansion, and 5 more
   separable/what-derivative-detect: nt.local-fields.different uses ring.multiple.finite, and 1 more
@@ -2868,7 +2840,7 @@ lower/what-almost-all-functions-need:
 coins-help/how-can-one-test-with:
   cyclic/units-general: logic.complexity.miller-rabin uses grp.homs.units-mod-odd-prime-power
   division/what-powers-do: nt.computation.aks-exponents uses grp.cosets.fermat-euler
-  first-rings/what-characteristic: nt.computation.aks-exponents uses ring.characteristic.additive-power
+  first-rings/wrong-formula: nt.computation.aks-exponents uses ring.characteristic.additive-power
   order-of-element/come-back: nt.computation.aks-counting uses grp.foundations.distinct-powers
   polynomial-choices/when-do-values-decide: nt.computation.aks-counting uses ring.poly.root-bound
 coins-help/what-function-with-yes-no:
@@ -2890,7 +2862,7 @@ share-secret/why-decryption-give-message-back:
 share-secret/how-large-prime-found-certified:
   cyclic/units-prime: nt.computation.aks uses grp.abelian.finite-subgroup-of-field-cyclic, and 1 more
   division/what-powers-do: nt.computation.aks-exponents uses grp.cosets.fermat-euler, and 1 more
-  first-rings/what-characteristic: nt.computation.aks-exponents uses ring.characteristic.additive-power, and 1 more
+  first-rings/wrong-formula: nt.computation.aks-exponents uses ring.characteristic.additive-power, and 1 more
 convince/what-interactive-proof-add:
   polynomial-choices/when-do-values-decide: logic.lower-bounds.equality uses ring.poly.root-bound
   primes-first/what-binomial-coefficient-know-about: logic.lower-bounds.equality uses nt.primes.bertrand

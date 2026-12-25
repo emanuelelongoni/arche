@@ -28,7 +28,7 @@ When do we? If two colours suffice, then a closed walk returns to its first colo
 This was your guess. Who is to blame?
 :::
 
-No single committee is. If any one of the five is cancelled, the other four can meet in two hours. Every *smaller part* of the ring is fine, and the whole is not. Along a chain everything can be arranged, and once around it does not close. The heights of the [mountain huts](/read/dev.comb.graphs.trees.hold-together) have the same kind of defect.
+No single committee is. If any one of the five is cancelled, the other four can meet in two hours. Every *smaller part* of the ring is fine, and the whole is not. Along a chain everything can be arranged, and once around it does not close. The heights of the [mountain huts](/read/dev.comb.graphs.trees.hold-together) have the same kind of defect, and [one theorem](/read/dev.comb.heights.loops.which-sign-is-wrong) covers both.
 
 And there is no other defect:
 

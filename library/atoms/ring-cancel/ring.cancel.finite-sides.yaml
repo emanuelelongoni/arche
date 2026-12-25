@@ -1,0 +1,30 @@
+id: ring.cancel.finite-sides
+kind: statement
+cluster: ring-cancel
+status: draft
+title: In a finite ring there is no third kind of element
+gist: Finiteness makes cancelling and dividing the same thing, on both sides at once, even if the ring does not
+  commute.
+body: |-
+  Let $R$ be a finite ring with identity, commutative or not, and let $a\in R$ with $a\ne0$. Then exactly one of the following holds.
+
+  (a) $a$ is a unit.
+
+  (b) $a$ is a left zero divisor and also a right zero divisor. So there are $x\ne0$ and $y\ne0$ in $R$ with $ax=0$ and $ya=0$.
+
+  In particular, if $ab=1$ in a finite ring, then $ba=1$.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: ring.divisors.roman
+  capability: read
+  reason: Left and right zero divisors, both different from zero.
+- atom: grp.foundations.invertible-element
+  capability: read
+  reason: A unit has an inverse on both sides.
+relations:
+- relation: generalises
+  target: ring.residues.dichotomy
+  reason: That statement is the commutative case.

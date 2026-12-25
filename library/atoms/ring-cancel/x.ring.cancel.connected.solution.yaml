@@ -1,0 +1,66 @@
+id: x.ring.cancel.connected.solution
+kind: solution
+cluster: ring-cancel
+status: draft
+title: One sign for each piece
+gist: A continuous function with the values one and minus one is a way to cut the space into two open parts.
+body: |-
+  *Answer*
+
+  (a) $U$ is the inverse image of an open and of a closed set, and $f$ is $1$ on $U$ and $-1$ outside. (b) The two solutions are $1$ and $-1$, which belong to $U=X$ and $U=\varnothing$. (c) There are $2^k$.
+
+  *The argument*
+
+  *Step 1.* The map that sends $f$ to $U=\{x:f(x)=1\}$ is a bijection from the solutions of $f^2=1$ to the open and closed subsets of $X$. For each $x$ we have $f(x)^2=1$ in the field $\mathbb R$, so $f(x)$ is $1$ or $-1$. Hence $U$ is the inverse image of the open set $\{t:t>0\}$ and also of the closed set $\{1\}$, and $f$ is known once $U$ is known. Conversely let $U$ be open and closed, and let $f$ be $1$ on $U$ and $-1$ outside. The inverse image of any subset of $\mathbb R$ is one of $\varnothing$, $U$, $X\setminus U$ and $X$, and all of these are open. So $f$ is continuous.
+
+  *Step 2.* The space $X$ is connected if and only if $f^2=1$ has exactly two solutions. By the first step there are exactly two solutions if and only if $X$ has exactly two subsets that are open and closed. If $X$ is empty, there is only one such subset. If $X$ is not empty, then $\varnothing$ and $X$ are two, and a third one, $U$, exists exactly if $X$ is the union of the disjoint nonempty open sets $U$ and $X\setminus U$.
+
+  *Step 3.* If $X$ is the union of $k$ disjoint open connected subsets $X_1,\dots,X_k$, there are $2^k$ solutions. A subset $U$ that is open and closed meets each $X_i$ in a subset that is open and closed in $X_i$, so in $\varnothing$ or in $X_i$. Hence $U$ is a union of some of the $X_i$. Each such union is open, and so is its complement, the union of the others. The $X_i$ are not empty and disjoint, so different choices give different unions. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+solves: x.ring.cancel.connected
+requires:
+- atom: top.trace.connected
+  capability: apply
+  reason: Read a cut into two open parts as disconnectedness.
+- atom: ring.cancel.square-roots
+  capability: apply
+  reason: The values lie in a domain, where one has at most two square roots.
+parts:
+- id: answer
+  title: Answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The map that sends $f$ to $U=\{x:f(x)=1\}$ is a bijection from the solutions of $f^2=1$ to the open and
+    closed subsets of $X$.
+  title: Solutions are open and closed sets
+- id: s2
+  output: The space $X$ is connected if and only if $f^2=1$ has exactly two solutions.
+  title: Two solutions mean connected
+  after:
+  - s1
+- id: s3
+  output: If $X$ is the union of $k$ disjoint open connected subsets $X_1,\dots,X_k$, there are $2^k$ solutions.
+  title: Counting
+  after:
+  - s1
+hypotheses:
+- hypothesis: The functions are continuous.
+  used_in:
+  - s1
+  note: Otherwise every subset of $X$ would give a solution.
+- hypothesis: The $k$ pieces are open and connected.
+  used_in:
+  - s3
+  note: Only in (c).
+lean:
+  path: lean/Arche/Lessons/Next/N1Cancel/Functions.lean
+  declaration: Arche.Lessons.Next.N1Cancel.Functions.connectedPieces
+  scope: 'All three parts for an arbitrary topological space, along the three steps: solutions correspond to open
+    and closed sets, exactly two of these mean connected, and k disjoint open connected pieces give 2^k solutions.
+    Connected is defined in the file as in the problem: not empty, and not the union of two disjoint nonempty open
+    subsets; a piece is a space of its own. That this agrees with Mathlib''s definition is proved.'

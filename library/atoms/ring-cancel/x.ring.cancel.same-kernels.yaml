@@ -1,0 +1,26 @@
+id: x.ring.cancel.same-kernels
+kind: problem
+cluster: ring-cancel
+status: draft
+title: Eigenvalues of a product in both orders
+gist: Two maps that go there and back between two spaces have a product on each side.
+body: |-
+  Let $K$ be a field, let $V$ and $W$ be vector spaces over $K$, and let $a:V\to W$ and $b:W\to V$ be linear maps. So $ba$ is a map from $V$ to $V$, and $ab$ one from $W$ to $W$. Let $\lambda\in K$ with $\lambda\ne0$.
+
+  (a) Show that $x\mapsto ax$ is a bijection from $\{x\in V:bax=\lambda x\}$ to $\{y\in W:aby=\lambda y\}$.
+
+  (b) Deduce that $ab$ and $ba$ have the same eigenvalues other than $0$, and that the eigenvectors for each of them, together with $0$, form spaces that are isomorphic.
+
+  (c) Show by an example with a row and a column that $0$ may be an eigenvalue of $ab$ and not of $ba$. Show by differentiation and integration that this can happen even if $V=W$.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+exercises:
+- atom: ring.noncomm.unit-one-minus
+  capability: explain
+- atom: ring.cancel.eg-calculus
+  capability: apply
+cue: hinted
+difficulty:
+- idea

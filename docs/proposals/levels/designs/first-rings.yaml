@@ -1,0 +1,304 @@
+title: Cancelling and dividing
+question: What may go wrong when one adds and multiplies?
+answer: >-
+  Multiplying by an element $a$ is an additive map of the ring to itself. That $a$ can be cancelled says that this map is injective, and that one can divide by $a$ says that it is
+  onto. Nothing in the laws of a ring gives either. In a finite ring the two come to the same thing, and even a few zero divisors keep the ring small. In an infinite ring they can come apart: $2$ can be cancelled among the integers, and one
+  cannot divide by it. An element can even have an inverse on one side only, and over a field this happens in essentially one way. The element $1$ is watched in the same manner: how often it must be added to itself to give $0$ says much about the whole addition, and a part of the ring may have a one of its own.
+belongs: >-
+  A reading belongs if it asks what a single element of a ring does when one multiplies or adds with it: whether it can be cancelled, undone, or used up. That a ring falls into pieces belongs with products, primes and factors belong with
+  factorisation, and what all ideals together say belongs with spectra and radicals.
+readings:
+  - id: square-one
+    question: How many numbers have the square one?
+    role: spine
+    answer: >-
+      In an integral domain only $1$ and $-1$, because there everything except $0$ can be cancelled. In other rings there may be four or infinitely many. The step that fails is always the same, a product that is zero although neither factor is.
+      If $2$ can be inverted, each solution $x$ gives the element $e=\frac12(1+x)$ with $e^2=e$, and each such $e$ comes from one solution.
+    opening: >-
+      On a clock with eight hours $1$, $3$, $5$ and $7$ all have the square $1$, since $9$, $25$ and $49$ leave the remainder $1$. Among the $2\times2$ matrices there is one for every real $t$, with the rows $(t,\,1-t^2)$ and $(1,\,-t)$. At school there
+      were two.
+    able:
+      - find all square roots of one modulo a small number, and say when a list of two is complete
+      - decide for an element of $\mathbb Z/n$, of a product or of a ring of functions whether it can be cancelled, inverted, both or neither
+      - name the step in the solution of an equation that needs a domain
+      - turn a square root of one into an idempotent and back, and say what the inverse of two is needed for
+    needs:
+      ring-actions/what-is-a-ring: What a ring is, that it need not commute, and that each element acts on the ring by multiplication.
+    helps:
+      polynomial-choices/when-do-values-decide: A polynomial over a field, other than $0$, has at most as many roots as its degree. Here one sees which law of a field this uses.
+      maps/undo: Injective and surjective maps, and which of them can be undone.
+    atoms: [ring.divisors.left, ring.cancel.square-roots, ring.cancel.function-divisors, ring.divisors.field, ring.divisors.functions]
+    shows:
+      terms: [ring.divisors.roman, ring.forced.domain, grp.foundations.invertible-element]
+      proofs: [ring.divisors.left.proof, ring.cancel.square-roots.proof, ring.cancel.function-divisors.proof]
+      examples: [ring.cancel.eg-square-roots]
+    leaves:
+      ring.divisors.right: The mirror image of the rule for the left side, said in a line.
+      ring.divisors.commutative-test: In a commutative ring there is no left and right. A line.
+      ring.divisors.regular-test: Both sides at once. A drill.
+      ring.divisors.collapse: That $1=0$ only in the ring with one element is said when domains are defined.
+      ring.divisors.axes: The two axes of a product are the first zero divisors one meets. A drill.
+      ring.divisors.repair: Other books count $0$ as a zero divisor. A note says so, and this atom compares the two conventions.
+    leads:
+      connected/what-map-two-colours-detect: The equation $f^2=1$, asked for the continuous real functions on a space with at least one point, has exactly two solutions if and only if the space is connected. This is a theorem, proved in the problem on pieces of a space.
+      split-ring/idempotent: An element with $e^2=e$ that commutes with everything cuts the ring into two factors, by [[ring.split.product]]. So in a commutative ring in which $2$ has an inverse, square roots of one are ways to cut the ring in two.
+      first-rings/what-finite-ring-know-by: Among the continuous functions some can be cancelled and not inverted. Can this happen among finitely many elements?
+    note: >-
+      Zero is not called a zero divisor in this inquiry. Say it once, here. The wrong turn is the school solution $(x-1)(x+1)=0$, "so one factor is zero". Let the reader write it, test it with $x=3$ modulo $8$, where $2\cdot4=0$, and find the word "so". Then
+      say cancelling with maps: $x\mapsto ax$ is injective exactly if $a$ kills only $0$. The table to build has the columns "can be cancelled" and "can be inverted": $2$ in $\mathbb Z$ (yes, no), $3$ modulo $8$ (yes, yes), $2$ modulo $8$ (no, no). In a commutative ring the fourth
+      line, inverted and not cancelled, stays empty. It returns on the page about one-sided inverses. The proof that teaches most is the one for continuous functions: a single zero only prevents inverting, an interval of zeros also prevents cancelling. The picture shows two
+      bumps over disjoint intervals, whose product is zero, beside the function $x-m$ that crosses zero once. For the hard direction one needs only that a continuous function which is not zero at a point is not zero nearby. The problem x.ring.cancel.connected closes the page, for readers who know what an
+      open set is. Matrices satisfy the same factorisation $(x-1)(x+1)=0$, so say what lets them have more solutions: again two factors that are not zero. The formula $e=\frac12(1+x)$ comes last, for functions first, where $e$ is $1$ where $x$ is $1$ and $0$ where $x$ is $-1$.
+
+  - id: how-subring-identity-recognised
+    question: Can a part of a ring have a one of its own?
+    role: tangent
+    answer: >-
+      Yes. The elements that can serve as a one for some part are exactly those with $e^2=e$, and the largest part that $e$ serves is $eRe$. In a domain only $0$ and $1$ are left. A part may also have no one at all, and one can be added from outside.
+    opening: >-
+      Multiply an even number by $6$ and look at the last digit: $6\cdot2=12$, $6\cdot4=24$, $6\cdot8=48$. The last digit does not change. So among the even remainders modulo ten $6$ does what $1$ does among all numbers. Among the even remainders modulo eight no number does this.
+    able:
+      - test whether a subset is a subring, with the same one or with another
+      - find the one of the multiples of $d$ modulo $n$, or show that there is none
+      - recognise $eRe$ among matrices and among functions
+      - add a one to a system that has none
+    needs:
+      first-rings/square-one: Elements with $e^2=e$, and why none but $1$ can be cancelled.
+    helps:
+      division/what-remainders-keep: Dividing by a number modulo another number.
+    atoms: [ring.maps.subring-test, ring.cancel.corner, ring.cancel.multiples, ring.seq.fades-identity]
+    shows:
+      terms: [ring.seq.roman]
+      proofs: [ring.cancel.corner.proof, ring.cancel.multiples.proof, ring.seq.fades-identity.proof]
+      refutes: [ring.cancel.false-part-one]
+    leaves:
+      ring.maps.corner: Matrices with one entry in the upper left corner, the case of $eRe$ to draw.
+      ring.maps.corner-map: The same as a map that respects products and does not send $1$ to $1$. A drill.
+      ring.maps.identity: What a map that respects sums and products can do to $1$. A problem.
+      ring.maps.quotient-identities: The same question for ideals in a quotient. A drill.
+      ring.maps.image-subring: Images of subrings, a drill.
+      ring.maps.preimage-subring: Inverse images of subrings, a drill.
+      ring.maps.subring-lattice: Belongs with closed sets and lattices.
+      ring.seq.limited-identity: Bounded sequences contain the constant one, a line.
+      ring.seq.sparse-identity: The sequences that are zero from some place on have no one either, by the same proof.
+    leads:
+      split-ring/idempotent: If $e$ commutes with everything, then $eRe=Re$ is not only a part but a factor of the ring, by [[ring.split.product]].
+      compact/what-can-added-space-make: The sequences with limit zero, together with all multiples of the constant sequence $1$ added to them, are the convergent ones. If the natural numbers get one more point at infinity, to which they converge, then these are the continuous functions on the larger space. Here this is checked for one space, and the page there says what adding a point does in general.
+      semisimple/when-group-algebra-fall-apart: In the ring of a finite group over a field whose characteristic does not divide the order of the group, idempotents cut out the pieces. Over the complex numbers they are found with characters.
+    note: >-
+      It starts from the first page, from the elements with $e^2=e$, and the spine does not need it. But who has read it will recognise $1-ba$ on the page about one-sided inverses. The wrong turn is "$e\cdot e=e=e\cdot1$, cancel $e$, so $e=1$". The reader has learnt on the first page to stop at the word cancel: $6\cdot5=0$ modulo ten. The proof that teaches most shows that the sequences with limit zero have no one: test the candidate on the sequence that is $1$ at
+      one place and $0$ elsewhere, for every place, and it is forced to be $1,1,1,\dots$. The picture is a ladder of the sequences $1$, then $1,1$, then $1,1,1$, continued by zeros. Each is a one for more sequences, and none is a one for all. Matrices with equal columns (ring.equal-columns.right-identities) make a good problem: a system with infinitely many ones on the right and none on the left. The problem x.ring.cancel.adjoin-one closes the page.
+
+  - id: what-finite-ring-know-by
+    question: What does a finite ring know by counting?
+    role: spine
+    answer: >-
+      That whatever can be cancelled can be inverted, on both sides, even if the ring does not commute. So each element other than $0$ is a unit or a zero divisor. Zero divisors, in turn, cannot be few in a large ring: if there are exactly $n\ge1$ of them on one side, the ring
+      is finite and has at most $(n+1)^2$ elements.
+    opening: >-
+      Someone tells you only this about a ring: exactly two of its elements are zero divisors, where $0$ itself is not counted. Then it has at most nine elements. Nobody said that the ring was finite.
+    able:
+      - prove that an element of a finite ring which can be cancelled on one side is a unit
+      - bound the size of a ring by its zero divisors, and find rings that reach the bound, such as $\mathbb Z/9$
+      - list the units and the zero divisors of $\mathbb Z/n$ and say when it is a field
+      - say what finiteness is used for, and what replaces it for matrices over a field
+    needs:
+      first-rings/square-one: Zero divisors, units, and the map $x\mapsto ax$ that is injective when $a$ can be cancelled.
+    helps:
+      homs/kernels: All nonempty fibres of an additive map have the size of its kernel. The page can prove this in a line.
+      fibres/equal-cosets: The same count for the cosets of a subgroup.
+    atoms: [ring.cancel.finite-sides, ring.residues.annihilator, ring.residues.finite-domain, ring.residues.prime-field, ring.cancel.few-divisors]
+    shows:
+      proofs: [ring.cancel.finite-sides.proof, ring.cancel.few-divisors.proof]
+    leaves:
+      ring.residues.dichotomy: The commutative case of the first theorem. Its proof is the first half of the proof shown.
+      ring.maximal.partition: The case of $\mathbb Z/n$, which the reader puts together from two statements.
+      ring.residues.field-test: The same for fields, a drill.
+      ring.maximal.prime: Belongs with ideals.
+    leads:
+      dimension/what-equal-dimension-buy: For a linear map from a space of finite dimension to itself, injective and surjective are again the same, now by counting a basis. So in a ring that is a space of finite dimension over a field and whose multiplication is linear in each factor, each element other than $0$ is a unit or a zero divisor on both sides. The proof is the same, with [[lin.dimension.injective-iff-surjective]] in place of the count.
+      finite-fields/why-finite-division-ring-commutative: Counting knows more than this page shows. If every element other than $0$ of a finite ring with $1\ne0$ has an inverse, then the ring commutes, by [[ring.witt.wedderburn]].
+      first-rings/what-one-sided-inverse-allow: Without finiteness $ab=1$ need not give $ba=1$.
+    note: >-
+      Begin with the bound, which needs only that $R$ is a ring, and pass to finite rings after it. The integers show that at least one zero divisor is needed. The wrong turn is to look for a counterexample to the bound: take a large ring and add one small accident, as in $\mathbb Z\times\mathbb Z/2$, where $(0,1)(2,0)=(0,0)$. It fails at once, because $(0,1)$ also kills $(4,0)$, $(6,0)$ and so on. Let the reader discover that this failure is the proof: from $ab=0$ follows
+      $(ya)b=0$ for every $y$. Then count. The elements $y$ with $ya=0$ are few, and the products $ya$ are few, and the ring is as large as the product of the two numbers. The proof uses left zero divisors only, and the order of the factors matters, so do not write it for commutative rings and add "similarly". The picture is $\mathbb Z/9$ in three
+      columns over $0$, $3$ and $6$, for the map $x\mapsto3x$: kernel and image are the same three numbers, and the bound is reached. The proof that $\mathbb Z/n$ is a field exactly for primes uses that $\gcd(a,n)=1$ gives $ax+ny=1$. The problem x.ring.cancel.four-elements belongs to the next page.
+
+  - id: what-one-sided-inverse-allow
+    question: What if $ab=1$, but $ba$ is not $1$?
+    role: spine
+    answer: >-
+      Then $a$ has infinitely many right inverses, and $e=1-ba$ measures what is lost: the right inverses are the elements $b+ex$. Over a field all such pairs look alike: $a$ and $b$ generate a ring in which one calculates as with the two shifts of a sequence, whatever they were. So it cannot happen among square matrices over a field. In a finite ring it cannot happen either, since there is no room for infinitely many right inverses.
+    opening: >-
+      Take $3x^2+5$. Integrate from $0$, and then differentiate: nothing has happened. Differentiate first and then integrate from $0$, and the $5$ is gone. Differentiation $D$ and integration from $0$, call it $J$, are elements of the ring of linear maps on the polynomials. There $DJ=1$, and $JD\ne1$. The constant of integration is hidden in the ring element $1-JD$.
+    able:
+      - calculate with words in $a$ and $b$ when $ab=1$
+      - describe all right inverses of an element from one of them, and see that there are infinitely many if there are two
+      - prove that $ab=1$ gives $ba=1$ in finite rings and for square matrices over a field
+      - read a coefficient off a combination of the $b^ia^j$ by multiplying with $ea^i$ on the left and $b^je$ on the right, beginning with the least $j$
+    needs:
+      first-rings/square-one: Cancelling and zero divisors, now with a left and a right side.
+      ring-actions/what-is-a-ring: The linear maps of a space form a ring, and in a product the right factor acts first.
+      basis/when-family-give-every-vector: Linear independence, for the theorem on all such pairs.
+      dimension/how-one-basis-exchanged-for: In a space of finite dimension only finitely many vectors can be independent.
+    helps:
+      first-rings/what-finite-ring-know-by: There the two sides cannot come apart, and one sees what finiteness did.
+      maps/undo: For maps of sets, having a one-sided inverse means to be injective or to be onto, apart from one case with an empty set.
+      basis/what-may-map-on-basis: A linear map may be given on a basis, used in the last step of the theorem.
+      riemann-integral/why-area-slope-inverse-each: Why integrating and then differentiating gives the function back.
+    atoms: [ring.units.left-divisor, ring.cancel.many-inverses, ring.cancel.one-shift, ring.units.superdiagonal]
+    shows:
+      proofs: [ring.cancel.many-inverses.proof, ring.cancel.one-shift.proof]
+      examples: [ring.cancel.eg-calculus]
+    leaves:
+      ring.units.columns: The ring in which the infinite matrix with ones beside the diagonal lives, said in a line.
+      ring.seq.shifts: The two shifts as linear maps, in the text.
+      ring.divisors.shift: An operator that is a zero divisor on one side only. A drill, since $eb=0$ shows the same for every pair.
+      ring.units.product: If $ab$ is a unit then $a$ has a right inverse and $b$ a left one. A drill.
+      ring.units.commutative: In a commutative ring this page is empty. A line.
+      ring.divisors.singular: For square matrices over the reals being a zero divisor on the left, on the right, and having determinant zero are the same. It follows from the theorem on injective and surjective maps used on the page about finite rings.
+      ring.divisors.mixed-sides: Zero divisors on one side in a ring in which $ab=1$ gives $ba=1$. A problem.
+      ring.equal-columns.right-identities: Many right identities, in a system without a one. A problem on the page about parts with a one of their own.
+    leads:
+      operator-algebras/what-one-isometry-generate: Coburn's theorem [[ana.cstar.coburn]] says the same of an isometry that is not onto, for algebras closed under limits. The two statements have one form, and the algebra here does not prove the analysis there.
+      rank/when-map-computed-from-another: A linear map that is onto has a right inverse, and one that is injective has a left inverse. In finite dimension the two kinds of map differ in the shape of their matrices, and for square matrices they are the same.
+      noetherian/what-finite-generation-give: In a ring in which every increasing chain of right ideals stops, $ab=1$ gives $ba=1$. This is the last part of the problem that closes the page. Right ideals are meant here. For two-sided ideals, of which that page speaks, it is false.
+    note: >-
+      Begin with a calculation: $(ba)(ba)=b(ab)a=ba$, "so $ba=1$". The reader has learnt to stop at the word cancel, so this takes two lines. Then let them find what stands in the way, $e=1-ba$, and collect what one knows of it: $e\ne0$, $e^2=e$, $ae=0$, $eb=0$. With $ab=1$ this does all the work of the page.
+      The wrong turn on purpose comes at the count. Since $ae=0$, $b+e$ is a second right inverse, "and so are $b+2e$, $b+3e$ and so on, infinitely many". All are right inverses, but over the field with two elements $b+2e=b$. The new ones must be made with powers of $a$: $b+ea^n$. Write products of maps with the right factor first, as before, and
+      say so again, since $ab$ and $ba$ are the subject. The finished pages treat additive maps, and $D$ and $J$ are additive, so the first half can stay with these. An algebra over a field $K$ is a ring that is also a vector space over $K$ such that scalars may be moved through a product; define it in two lines before the theorem. The picture is a ladder: $b$ climbs one rung, $a$ descends one, and on the lowest rung $a$ falls off to $0$. With the rungs $x^k/k!$ these are literally $J$ and $D$, and
+      written as infinite matrices they are the two in ring.units.superdiagonal, which takes one sentence. To show "not among square matrices" first, quickly: $e,ea,ea^2,\dots$ are independent, for if $N$ is the greatest exponent in a vanishing sum, multiplying by $b^N$ on the right leaves $c_Ne$. For the theorem show the reading of coefficients on $x=2+3ba+7b^2a$. Here $exe=2e$, $eaxbe=(2+3)e$ and
+      $ea^2xbe=7e$. The second one is polluted by a term with a lower $j$, and this is why the proof begins with the least $j$. Parts (b) and (c) of the theorem go into a fold. The number of right inverses comes in three cases, none, one, or infinitely many, and the reader should guess before they are told. For calculus all right inverses of $D$ are $f\mapsto\int_0^xf+\ell(f)$ with a linear map $\ell$ to the numbers. The problem x.ring.cancel.matrix-units closes the page. Define a right ideal in its last part, or leave
+      this part to readers who know ideals.
+
+  - id: sum-without-end
+    question: When does $1+a+a^2+\cdots$ have a meaning?
+    role: spine
+    answer: >-
+      When it stops, because some power of $a$ is zero, or when $a$ is a power series without constant term, so that each coefficient of the sum is a finite sum. In both cases the sum is the inverse of $1-a$. If $a$ describes the arrows of a network without closed paths, then the sum counts all paths.
+    opening: >-
+      Four points, with arrows from $1$ to $2$ and $3$, from $2$ to $3$ and $4$, and from $3$ to $4$. There are three ways from $1$ to $4$. Write a $4\times4$ table with a $1$ for each arrow, call it $A$, and find the inverse of the matrix $1-A$. In its upper right corner stands $3$. How does a matrix know how to count paths?
+    able:
+      - invert $1-a$ when a power of $a$ is zero, also in a ring that does not commute
+      - count the paths in a network without closed paths by inverting a matrix
+      - decide which power series have an inverse, and find its coefficients one after another
+      - turn a recursion into a quotient of polynomials
+    needs:
+      ring-actions/what-is-a-ring: Matrices over a ring and their products.
+    helps:
+      first-rings/what-one-sided-inverse-allow: An inverse on one side may fail on the other. Here both sides are checked.
+      series-memory/when-series-multiply: What the product of two power series is.
+      graph-means/when-can-one-go: Paths in a graph, here with a direction on each edge.
+    atoms: [ring.divisors.geometric-inverse, ring.cancel.paths, ring.seq.series.unit]
+    shows:
+      terms: [ring.seq.series]
+      proofs: [ring.divisors.geometric-inverse.proof, ring.cancel.paths.proof, ring.seq.series.unit.geometric]
+    leaves:
+      ring.seq.series.ring: That the power series form a ring is shown where they are used to count.
+    leads:
+      generating/what-recursion-as-function: A recursion with constant coefficients says that a series times a polynomial with the constant term $1$ is a polynomial. Dividing solves it, as for the ways to climb a staircase.
+      operators/maps-as-points: For bounded linear maps of a complete normed space the sum converges if the norm of $a$ is less than one, and then it is the inverse of $1-a$. Here no size is needed, only that the sum stops, or stops in each coefficient.
+      approximations/digits-to-the-left: Modulo $2^k$ a power of $2$ is zero, so $1+2+4+\cdots+2^{k-1}$ is the inverse of $1-2$, that is, $-1$. In the $2$-adic numbers the endless sum is $-1$.
+      first-rings/two-orders: What if the sum has no meaning at all?
+    note: >-
+      The order is: the sum that stops, tried on $1+2+4+8+16=31=-1$ modulo $32$; the network; then series. The wrong turn is to conclude that $1-a$ has no inverse when the powers of $a$ do not end. Modulo $5$ no power of $2$ is zero, and $1-2$ has an inverse all the same. The method finds inverses and does not find that there is none. Among the polynomials over a field $1-x$ has no inverse, since degrees add, and among
+      the power series it has one: enlarging the ring gave the sum a meaning. The proof that teaches most is the one on paths, where a long walk would have to come back. The picture is the network with its three paths, beside $A$, $A^2$, $A^3$ with the entries that count them by length. The problem x.ring.cancel.stairs closes the page and joins matrix and series.
+
+  - id: two-orders
+    question: What does $1-ab$ know about $1-ba$?
+    role: spine
+    answer: >-
+      Whether it has an inverse, and what the inverse is. If $u$ is the inverse of $1-ab$, then $1+bua$ is the inverse of $1-ba$. One finds this formula with a series that need not mean anything, and proves it in two lines by multiplying out. The factors need not even lie in one ring: a column times a row is a large matrix, and the row times the column is a number.
+    opening: >-
+      A matrix with a hundred rows and columns has $2$ on the diagonal and $1$ everywhere else. Its inverse is the identity matrix with $\frac1{101}$ subtracted from every entry. One can check this in a line. But how does one find it, and where does the $101$ come from?
+    able:
+      - find the inverse of one plus a column times a row
+      - guess a formula with a series that has no meaning, and prove it without the series
+      - show that $ab$ and $ba$ have the same eigenvalues other than $0$, for linear maps $a:V\to W$ and $b:W\to V$
+      - show with differentiation and integration that $0$ is an exception
+    needs:
+      first-rings/sum-without-end: The inverse of $1-a$ as a sum.
+      first-rings/what-one-sided-inverse-allow: The products $ab$ and $ba$ can differ, and $ab$ may be a unit when $ba$ is not.
+    helps:
+      invariant/which-lines-map-keep: Eigenvalues and eigenvectors, for the problem that closes the page.
+    atoms: [ring.noncomm.unit-one-minus, ring.cancel.rectangular]
+    shows:
+      proofs: [ring.noncomm.unit-one-minus.proof, ring.cancel.rectangular.proof]
+      examples: [ring.cancel.eg-hundred]
+      refutes: [ring.cancel.false-product-units]
+    leads:
+      invariant/what-eigenvalue-depend-on: For square matrices $AB$ and $BA$ even have the same characteristic polynomial, by [[lin.charpoly.ab-ba]]. The argument here gives only the eigenvalues other than $0$, but it needs no determinant, so it holds also for matrices of different sizes and in infinite dimension.
+      radical/what-jacobson-radical: In a ring that does not commute the elements that lie in every maximal left ideal are the same as for right ideals. The exchange of $1-ab$ and $1-ba$ is the step of the proof that crosses from one side to the other.
+    note: >-
+      The matrix of the opening is $1+J$, where $J$ has all entries $1$. The wrong turn is to believe the series $1-J+J^2-J^3+\cdots$. Since $J^2=100J$, its partial sums swing without end. Regroup it all the same. $J$ is a column times a row, and in the other order the product is the number $100$. So the series is $1$ minus the column times $1-100+100^2-\cdots$ times the row, and the bracket "is" $\frac1{101}$. As a statement on sums this
+      is wrong. As a formula it is right, and two lines prove it. Keep this sentence visible: guess with the series, prove by multiplying out. The statement ring.cancel.rectangular is the same computation with matrices whose sizes match. Prove one of the two in full and let the reader see that nothing changes. At the end ask whether the same exchange works for $ab$ and $ba$ themselves. It does not, and the refuted claim shows where the $1$ was used. The picture is a tall thin and a wide flat
+      rectangle, multiplied in both orders: a large square and a small one. The statement ring.noncomm.unit-one-minus is borrowed from the inquiry on radicals. The problem x.ring.cancel.same-kernels closes the page. It explains the eigenvalues by maps that go there and back.
+
+  - id: what-characteristic
+    question: What does the number one know about addition?
+    role: spine
+    answer: >-
+      A good deal. If $1$ added to itself $c$ times gives $0$, then so does every element, since $c\,r=(c1)r$. The least such $c\ge1$, or $0$ if there is none, is the characteristic. In a domain it is $0$ or a prime. The same rule shows that some additions belong to no ring with a one, and if the number $n$ of elements is not
+      divisible by the square of a prime, it leaves no choice: the ring is $\mathbb Z/n$.
+    opening: >-
+      Two angles can be added: a third of a turn and three quarters of a turn make a twelfth, since full turns do not count. Nobody ever multiplies two angles. Has nobody thought of it, or is it impossible? Two lines show that no multiplication with a one can follow the usual rules, and one culprit is the half turn.
+    able:
+      - find the characteristic of a ring, also of a product, and say what it says about each element
+      - prove that some groups are not the addition of any ring with a one
+      - show that a ring with $6$, $10$ or $30$ elements is a ring of residues, and find the four rings with $4$ elements
+      - explain why a finite field has a prime characteristic
+    needs:
+      ring-actions/what-is-a-ring: The integers act on every abelian group, and the distributive laws.
+      first-rings/square-one: Integral domains, for the characteristic of a domain.
+    helps:
+      order-of-element/come-back: The characteristic is the order of the element $1$ for the addition, if this order is finite.
+      first-rings/what-finite-ring-know-by: The bound by zero divisors is used in the last part of the problem on rings with four elements.
+    atoms: [ring.characteristic.multiples, ring.characteristic.divisibility, ring.characteristic.domain, ring.cancel.divisible, ring.cancel.squarefree]
+    shows:
+      terms: [ring.characteristic]
+      proofs: [ring.characteristic.divisibility.proof, ring.characteristic.domain.proof, ring.cancel.divisible.proof, ring.cancel.squarefree.proof]
+      refutes: [ring.cancel.false-addition-decides]
+    leaves:
+      ring.characteristic.unique: That the number exists is clear from its definition as a least one. The text says it in a line.
+      ring.characteristic.values: The first examples, a drill.
+      ring.characteristic.finite: A line in the text.
+      ring.product-of-multiples: The rule $(ma)(nb)=(mn)(ab)$, used in the calculation with angles and shown there.
+    leads:
+      best-solution/one-object-answers: There is exactly one ring homomorphism from the integers to any ring, $k\mapsto k1$, and the characteristic says what it sends to zero. The integers are an initial object among the rings.
+      seen-from-below/a-space-with-a-product: A finite field contains the $p$ multiples of $1$ and is a vector space over them. So the number of its elements is a power of $p$, by [[ring.multiple.field-size]].
+      first-rings/wrong-formula: In characteristic $3$ a formula is right that costs a mark at school.
+    note: >-
+      Begin with the angles, measured as parts of a turn: $\frac13+\frac34=\frac{13}{12}$, which is $\frac1{12}$. Suppose there were a multiplication with a one. The one is an angle, so it can be halved, $1=u+u$. Let $t$ be the half turn. Then $t=t\cdot1=t(u+u)=tu+tu=(t+t)u=0u=0$. Which demand can be dropped? Without a one, the product that is always zero
+      satisfies all other laws. This is the wrong turn to take on purpose: "one could at least define some product". Say rings have a one here. The half turn is not the only culprit: any angle other than $0$ that comes back to $0$ does it, because every angle can be divided by any number. From here ask the question of the page, how often $1$ must be added to itself to give $0$. For the one of a ring on the angles there is no good answer. The proof that teaches most is the one for squarefree $n$: each prime factor of $n$ is the order of some element (Cauchy's theorem for abelian groups, quoted), and whatever multiple of the one is zero has to kill this element too. The picture is the circle
+      of angles with the half turn marked, and beside it the additive group of pairs of bits, which carries three rings. The problem x.ring.cancel.four-elements closes the page. Its answer to (b) counts $\mathbb Z/4$ and three rings on the pairs of bits, one of which is a field. Lagrange's theorem is quoted in the form that $n$ times any element of a group with
+      $n$ elements is zero.
+
+  - id: wrong-formula
+    question: When is the power of a sum the sum of the powers?
+    role: spine
+    answer: >-
+      Fix the characteristic $m\ge2$ and an exponent $n\ge2$. The formula $(a+b)^n=a^n+b^n$ holds for all elements of all commutative rings of this characteristic exactly when $m$ is a prime and $n$ is a power of it. In characteristic $0$ it never holds for $n\ge2$. In a single ring it may hold by accident.
+    opening: >-
+      Everybody has once written $(a+b)^3=a^3+b^3$ and lost a mark. On a clock with three hours it is right. On a clock with six hours it is right too, although $6$ is not a prime: $1+4=5$, and $5^3=125$ leaves $5$, just as $1+64=65$ does. Try other numbers.
+    able:
+      - prove that taking $p$-th powers respects sums in every commutative ring of prime characteristic $p$
+      - derive Fermat's little theorem from it
+      - tell a law from an accident by putting a letter in place of a number
+      - find the greatest common divisor of the inner numbers in the rows of Pascal's triangle, from the second on
+    needs:
+      first-rings/what-characteristic: The characteristic, and the multiples of $1$.
+      polynomial-choices/when-do-values-decide: A polynomial is more than the function it defines, and two polynomials are equal if their coefficients are.
+    helps:
+      counting-means/how-many-choices: The binomial coefficients as numbers of subsets.
+    atoms: [ring.characteristic.middle, ring.characteristic.additive-power, ring.characteristic.prime-power, ring.cancel.power-additive]
+    shows:
+      proofs: [ring.characteristic.middle.proof, ring.characteristic.additive-power.proof, ring.cancel.power-additive.proof]
+      refutes: [ring.cancel.false-one-ring]
+    leads:
+      share-secret/how-large-prime-found-certified: By [[nt.computation.aks-identity]] a number $n\ge2$ is a prime exactly if $(X+1)^n=X^n+1$ holds for polynomials with coefficients modulo $n$. A test for large primes begins with this sentence, and has to avoid calculating all the coefficients.
+      finite-fields/what-orbits-frobenius-count: In a finite field of characteristic $p$ taking $p$-th powers respects sums and products and can be undone. So it is a symmetry of the field, and it leaves exactly the $p$ multiples of $1$ alone.
+      places-for-a-field/when-do-roots-coincide: In an infinite field of characteristic $p$ taking $p$-th powers respects sums too, but it need not be onto. The elements that it misses make the difference between perfect fields and others.
+    note: >-
+      Two guesses to make and to break. "It holds when $n$ is the characteristic": modulo $4$, $(1+1)^4=0$ and $1+1=2$. "It needs a prime": modulo $6$ the exponent $3$ works. The second is an accident, since every number has the same remainder modulo $6$ as its cube. That is so modulo $3$ too, and the reader may take it for the reason there. The field with four elements separates the two for the exponent $2$: there $1+1=0$ and squares respect sums, though squaring moves elements. The page turns when a letter takes the place of the number:
+      $(X+1)^3=X^3+3X^2+3X+1$, and $3$ is not zero modulo $6$. The proof of the theorem has three uses of coefficients. Show the first two in the text, and the last one, that $p^2$ never divides the whole row, in a fold. The picture is Pascal's triangle with the numbers marked that are not divisible by $3$: the rows $3$ and $9$ are empty except for their ends. Close with x.ring.cancel.binomial-gcd and
+      x.ring.cancel.fermat. Its last part shows where commuting is used.

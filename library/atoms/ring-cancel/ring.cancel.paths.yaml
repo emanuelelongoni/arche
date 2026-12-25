@@ -1,0 +1,31 @@
+id: ring.cancel.paths
+kind: statement
+cluster: ring-cancel
+status: draft
+title: An inverse matrix that counts paths
+gist: Without closed walks the geometric series of an adjacency matrix ends, and it counts all paths by their length.
+body: |-
+  Let $V$ be a finite set with $n$ elements, called points, and let some ordered pairs $(i,j)$ of points be called arrows from $i$ to $j$. A *path* of length $k\ge0$ from $i$ to $j$ is a sequence $i=v_0,v_1,\dots,v_k=j$ of points such that there is an arrow from $v_{r-1}$ to $v_r$ for each $r=1,\dots,k$. Suppose that there is no path of length $k\ge1$ from a point to itself.
+
+  Let $A$ be the matrix with rows and columns indexed by $V$ that has the integer $1$ at $(i,j)$ if there is an arrow from $i$ to $j$, and $0$ otherwise.
+
+  (a) $A^n=0$.
+
+  (b) $1-A$ has an inverse with integer entries, and the entry of $(1-A)^{-1}$ at $(i,j)$ is the number of all paths from $i$ to $j$.
+
+  For example, let the points be $1,2,3,4$ with the arrows $1\to2$, $1\to3$, $2\to3$, $2\to4$, $3\to4$. The entry at $(1,4)$ is $3$, for the paths $1,2,4$ and $1,3,4$ and $1,2,3,4$.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: ring.divisors.geometric-inverse
+  capability: read
+  reason: A nilpotent element gives an inverse by a finite geometric series.
+- atom: ring.divisors.matrices
+  capability: read
+  reason: The entries of a product of matrices are sums over a middle index.
+relations:
+- relation: same-idea-as
+  target: comb.spectra.walks
+  reason: There the powers of the matrix of an undirected graph count walks.

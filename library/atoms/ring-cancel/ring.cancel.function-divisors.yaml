@@ -1,0 +1,34 @@
+id: ring.cancel.function-divisors
+kind: statement
+cluster: ring-cancel
+status: draft
+title: Which functions can be cancelled?
+gist: Among all functions a single zero makes a zero divisor, among the continuous ones it takes an interval of
+  zeros.
+body: |-
+  (a) Let $X$ be a set, $F$ a field and $f\ne0$ an element of the ring $F^X$ of all functions $X\to F$. If $f$ has no zero, then $f$ is a unit. If $f$ has a zero, then $f$ is a zero divisor.
+
+  (b) Let $a<b$ be real numbers and $f\ne0$ an element of the ring $C([a,b])$ of continuous functions $[a,b]\to\mathbb R$. Then $f$ is a unit if and only if it has no zero. And $f$ is a zero divisor if and only if there are $c<d$ in $[a,b]$ such that $f(x)=0$ for all $x$ with $c<x<d$.
+
+  So for $a\le m\le b$ the function $x\mapsto x-m$ is neither a unit nor a zero divisor in $C([a,b])$.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: ring.divisors.functions
+  capability: read
+  reason: Functions are multiplied value by value.
+- atom: ring.divisors.regular
+  capability: read
+  reason: A zero divisor is itself not zero.
+- atom: grp.foundations.invertible-element
+  capability: read
+  reason: A unit is an element with an inverse.
+- atom: ring.seq.interval
+  capability: read
+  reason: The continuous functions on an interval form a ring.
+relations:
+- relation: contrasts-with
+  target: ring.residues.dichotomy
+  reason: In a finite commutative ring there is no third kind of element.

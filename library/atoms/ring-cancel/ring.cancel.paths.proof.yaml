@@ -1,0 +1,60 @@
+id: ring.cancel.paths.proof
+kind: proof
+cluster: ring-cancel
+status: draft
+title: A long walk would come back
+gist: The powers of the matrix count paths of a given length, and with as many steps as points a path meets itself.
+body: |-
+  *The argument*
+
+  *Step 1.* The entry of $A^k$ at $(i,j)$ is the number of paths of length $k$ from $i$ to $j$. For $k=0$ the matrix is the identity, and the only path of length $0$ from $i$ is the sequence $i$. If the claim holds for $k$, then the entry of $A^kA$ at $(i,j)$ is the sum over all points $v$ of the number of paths of length $k$ from $i$ to $v$, taken only for those $v$ with an arrow from $v$ to $j$. Each path of length $k+1$ from $i$ to $j$ has exactly one last point $v$ before $j$, so this sum counts them all once.
+
+  *Step 2.* We have $A^n=0$. A path of length $n$ would be a sequence of $n+1$ points out of $n$, so $v_r=v_s$ for some $r<s$. Then $v_r,v_{r+1},\dots,v_s$ would be a path of length $s-r\ge1$ from a point to itself, and there is none. So all entries of $A^n$ are $0$ by the first step.
+
+  *Step 3.* The inverse of $1-A$ is $1+A+\dots+A^{n-1}$, and its entry at $(i,j)$ is the number of all paths from $i$ to $j$. If $n=0$ there are no entries and nothing to show. For $n\ge1$ the formula for the inverse is [[ring.divisors.geometric-inverse]] with $A^n=0$. By the first step the entry is the number of paths of length less than $n$, and by the second step there are no longer ones, because a path of length greater than $n$ would contain one of length $n$. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: ring.cancel.paths
+requires:
+- atom: ring.divisors.geometric-inverse
+  capability: apply
+  reason: Turn $A^n=0$ into the inverse of $1-A$.
+- atom: comb.ramsey.pigeonhole
+  capability: apply
+  reason: Among $n+1$ entries of a path two are the same point.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The entry of $A^k$ at $(i,j)$ is the number of paths of length $k$ from $i$ to $j$.
+  title: Powers count paths
+- id: s2
+  output: We have $A^n=0$.
+  title: The powers end
+  after:
+  - s1
+- id: s3
+  output: The inverse of $1-A$ is $1+A+\dots+A^{n-1}$, and its entry at $(i,j)$ is the number of all paths from
+    $i$ to $j$.
+  title: The inverse
+  after:
+  - s1
+  - s2
+hypotheses:
+- hypothesis: $V$ is finite with $n$ elements.
+  used_in:
+  - s2
+- hypothesis: No path of positive length returns to its start.
+  used_in:
+  - s2
+  note: Without this the series need not end.
+lean:
+  path: lean/Arche/Lessons/Next/N1Cancel/Paths.lean
+  declaration: Arche.Lessons.Next.N1Cancel.Paths.paths
+  scope: 'Parts (a) and (b) for every finite set of points and every relation of arrows without a path of positive
+    length from a point to itself, over the integers; the numbers of paths are shown to be finite and the inverse
+    is two-sided. The proof counts paths by their last point, finds a repeated point in a path of length n, and
+    sums the powers. The example is included: the count is 3 and the three named sequences are paths.'

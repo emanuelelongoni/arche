@@ -169,6 +169,10 @@ For $n = 0$ both sides are $1$. When one more person comes, the left side is mul
 *If you know linear algebra.* Put $-x$ for $x$ in the second formula and multiply by $(-1)^n$. Now it expresses the falling products by the powers, as the first formula expresses the powers by the falling products. Both are bases of the space of polynomials. So the matrices of the numbers $S(n, k)$ and $(-1)^{n-k}c(n, k)$ are [inverse to each other](/atom/comb.genfun.cycles).
 :::
 
+:::note
+*How many cycles on average?* Let $n \ge 1$. Differentiate both sides, put $x = 1$, and divide by $n!$. On the right stands the average number of cycles of a permutation of $n$ points, and on the left $1 + \frac12 + \cdots + \frac1n$. [Counting in two ways](/read/dev.grp.permutations.average-number-of-cycles.hundred-boxes) gives the same, and says how often each length occurs.
+:::
+
 ::drills blocks
 
 :::write whole-proof proof | The new guest, from memory

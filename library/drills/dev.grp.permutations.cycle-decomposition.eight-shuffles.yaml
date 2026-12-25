@@ -1,0 +1,242 @@
+owner: dev.grp.permutations.cycle-decomposition.eight-shuffles
+piles:
+- name: cutting
+  title: Cut it into circles
+  show: 3
+  place: before "When is everything back?"
+  note: '*One point at a time.* Send a point through the whole product, from the right to the left, before you write down
+    where it lands. Then go on from there. Ask what the picture looks like when every arrow is turned round.'
+  items:
+  - id: dev.grp.permutations.cycle-decomposition.eight-shuffles/overlapping-product
+    marks: {purpose: product-to-cycles, capability: apply, about: [grp.permutations.cycle-decomposition], needs: [], world: S4,
+      load: 2, belief: 'A product of cycles can be joined where they share a point, without following the points.'}
+    form: choice
+    question: Which permutation is $(1\,2\,3)(3\,4)$? (The factor on the right acts first.)
+    options:
+    - $(1\,2\,4\,3)$
+    - $(1\,2\,3\,4)$
+    - $(1\,2)(3\,4)$
+    - $(1\,2\,4)$
+    notes:
+    - This is what one gets if the factor on the left acts first.
+    - ''
+    - Follow $2$. It goes to $3$.
+    - Follow $3$. It does not stay where it is.
+    answer: 1
+    explanation: $1$ goes to $2$, and $2$ goes to $3$. The point $3$ goes first to $4$, which $(1\,2\,3)$ leaves alone.
+      The point $4$ goes first to $3$ and then to $1$. So the journey is $1, 2, 3, 4$, and then $1$ again.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/EightShuffles.lean
+      declaration: Arche.Drills.Items.EightShuffles.overlapping_product
+      scope: The product of the drill is $(1\,2\,3\,4)$, and the other three options are different permutations. The product
+        in the other order, $(3\,4)(1\,2\,3)$ with the right factor first, is $(1\,2\,4\,3)$.
+  - id: dev.grp.permutations.cycle-decomposition.eight-shuffles/three-factors
+    marks: {purpose: product-to-cycles, capability: apply, about: [grp.permutations.cycle-decomposition], needs: [], world: S5,
+      load: 2}
+    form: numbers
+    question: Let $\sigma = (1\,4)(2\,4\,5)(1\,3\,2)$ be a permutation of the points $1$ to $5$. (The factor on the right
+      acts first.)
+    rows:
+    - $\sigma(1)$
+    - $\sigma(2)$
+    - $\sigma(3)$
+    - $\sigma(4)$
+    - $\sigma(5)$
+    answer:
+    - 3
+    - 4
+    - 1
+    - 5
+    - 2
+    explanation: The point $2$ goes to $1$, stays there, and goes to $4$. The point $3$ goes to $2$, then to $4$, then to
+      $1$. Following all five points one finds $\sigma = (1\,3)(2\,4\,5)$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/EightShuffles.lean
+      declaration: Arche.Drills.Items.EightShuffles.three_factors
+      scope: The images of all five points under the product, and its form as a product of two disjoint cycles.
+  - id: dev.grp.permutations.cycle-decomposition.eight-shuffles/names-of-the-inverse
+    marks: {purpose: names-of-a-cycle, capability: recognise, about: [grp.permutations.cycle], needs: [], world: S6, load: 1,
+      belief: The inverse of a product of disjoint cycles is found by changing the order of the cycles.}
+    form: choice
+    many: true
+    question: Which of these are the inverse of $(1\,2\,4)(3\,6\,5)$?
+    options:
+    - $(4\,2\,1)(5\,6\,3)$
+    - $(3\,6\,5)(1\,2\,4)$
+    - $(1\,4\,2)(3\,5\,6)$
+    - $(6\,3\,5)(2\,1\,4)$
+    - $(1\,4\,2)(3\,6\,5)$
+    notes:
+    - ''
+    - This is the permutation itself, with its two cycles in the other order.
+    - ''
+    - ''
+    - Here only one of the two circles has been turned round.
+    answer:
+    - 0
+    - 2
+    - 3
+    explanation: To undo a permutation, run through every circle in the opposite direction. This gives $(1\,4\,2)(3\,5\,6)$.
+      A cycle may be written from any of its points, and disjoint cycles in any order, so $(4\,2\,1)(5\,6\,3)$ and $(6\,3\,5)(2\,1\,4)$
+      are the same permutation.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/EightShuffles.lean
+      declaration: Arche.Drills.Items.EightShuffles.names_of_the_inverse
+      scope: The three keyed options are the inverse, and the other two are not; the second option is the permutation itself.
+        For every list of points, the cycle of the reversed list is the inverse of the cycle, and for any two disjoint permutations
+        the inverse of the product is the product of the inverses in either order.
+- name: orders
+  title: When is it back?
+  show: 3
+  place: before "Taking longer steps"
+  note: '*Which numbers count?* Before you calculate with the lengths, ask whether you may. And when the number of points
+    is given, ask how many points the lengths need together.'
+  items:
+  - id: dev.grp.permutations.cycle-decomposition.eight-shuffles/read-off-orders
+    marks: {purpose: order-from-shape, capability: apply, about: [grp.permutations.order-from-cycle-type, grp.permutations.false-lcm-for-overlapping-cycles],
+      needs: [], world: permutations, load: 2, belief: The order of any product of cycles is the least common multiple of
+        their lengths.}
+    form: numbers
+    question: What is the order of each permutation? (The factor on the right acts first.)
+    rows:
+    - $(1\,2\,3\,4)(5\,6\,7)$
+    - $(1\,2\,3\,4)(5\,6)$
+    - $(1\,2\,3\,4)(4\,5\,6)$
+    answer:
+    - 12
+    - 4
+    - 6
+    explanation: The cycles of the first are disjoint, and the least common multiple of $4$ and $3$ is $12$. In the second
+      it is the least common multiple of $4$ and $2$, which is $4$. In the third the cycles share the point $4$. As one
+      permutation it is $(1\,2\,3\,4\,5\,6)$, so the order is $6$ and not $12$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/EightShuffles.lean
+      declaration: Arche.Drills.Items.EightShuffles.read_off_orders
+      scope: The orders of the three permutations, taken as permutations of seven points, are 12, 4 and 6. The cycles are
+        disjoint in the first two and not in the third, and the third product is the cycle through six points.
+  - id: dev.grp.permutations.cycle-decomposition.eight-shuffles/orders-on-five-points
+    marks: {purpose: orders-on-few-points, capability: explain, about: [grp.permutations.false-order-at-most-n], needs: [],
+      world: S5, load: 2, belief: The order of a permutation is at most the number of points.}
+    form: choice
+    many: true
+    question: Which numbers are the order of some permutation of five points?
+    options:
+    - $2$
+    - $3$
+    - $4$
+    - $5$
+    - $6$
+    - $8$
+    - $10$
+    answer:
+    - 0
+    - 1
+    - 2
+    - 3
+    - 4
+    explanation: The lengths of the cycles add up to $5$, fixed points counted. A single cycle of length $k \le 5$ gives
+      the order $k$, and $k = 1$ is the identity. The lengths $3$ and $2$ give $6$. For the order $8$ a length must be divisible
+      by $8$, and for $10$ one needs a length divisible by $5$ and an even one. Both need more than five points.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/EightShuffles.lean
+      declaration: Arche.Drills.Items.EightShuffles.orders_on_five_points
+      scope: For every set of five points the orders that occur are exactly 1 to 6, so each option is decided. For every
+        finite set, if 8 divides an order it divides the length of a cycle, if 10 divides it then 5 and 2 divide lengths
+        of cycles, and in both cases there are more than five points.
+  - id: dev.grp.permutations.cycle-decomposition.eight-shuffles/order-six-on-four-points
+    marks: {purpose: orders-on-few-points, capability: apply, about: [grp.permutations.eg-order-no-element-of-order-6-in-s4],
+      needs: [], world: S4, load: 2, belief: Every divisor of the order of a group is the order of an element.}
+    form: yesno
+    question: There are $24$ permutations of four points, and $6$ divides $24$. Is there one of order $6$ among them?
+    answer: false
+    explanation: The lengths of the cycles add up to $4$. For the order $6$ some length would have to be divisible by $3$
+      and some length by $2$. One length that is divisible by both is at least $6$, and two lengths need at least $3 + 2
+      = 5$ points. The orders that occur are $1$, $2$, $3$ and $4$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/EightShuffles.lean
+      declaration: Arche.Drills.Items.EightShuffles.order_six_on_four_points
+      scope: For every set of four points there are 24 permutations, none has order 6, and the orders that occur are exactly
+        1 to 4. For every finite set, if 6 divides an order then 3 and 2 divide lengths of cycles, and there are at least
+        five points.
+- name: longer-steps
+  title: Several steps at once
+  show: 3
+  place: before "Fifty-two and fifty-four"
+  note: '*How many circles?* Walk on a circle in long steps and see where you land. Then ask which points you have missed,
+    and what became of them.'
+  items:
+  - id: dev.grp.permutations.cycle-decomposition.eight-shuffles/eighth-power
+    marks: {purpose: powers-fall-apart, capability: apply, about: [grp.permutations.power-of-a-cycle], needs: [], world: one
+        long cycle, load: 1, belief: A power of a cycle is a cycle.}
+    form: numbers
+    question: Let $c$ be a cycle of length $12$. Then $c^8$ is a product of disjoint cycles that together contain all $12$
+      points.
+    rows:
+    - How many cycles are there?
+    - How long is each of them?
+    answer:
+    - 4
+    - 3
+    explanation: In steps of $8$ on a circle with $12$ places one is back after $3$ steps, because $24$ is the least positive
+      multiple of $8$ that $12$ divides. So each cycle has length $3$, and there are $12/3 = 4$ of them. The number of cycles
+      is the greatest common divisor of $12$ and $8$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/EightShuffles.lean
+      declaration: Arche.Drills.Items.EightShuffles.eighth_power
+      scope: For every cycle of length 12 on any finite set, its eighth power has exactly 4 disjoint cycles, each of length
+        3, and they contain the same 12 points. Also 24 is the least positive multiple of 8 that 12 divides, and the greatest
+        common divisor of 12 and 8 is 4.
+  - id: dev.grp.permutations.cycle-decomposition.eight-shuffles/which-powers-stay-whole
+    marks: {purpose: powers-fall-apart, capability: apply, about: [grp.permutations.power-of-a-cycle], needs: [], world: one
+        long cycle, load: 1}
+    form: choice
+    many: true
+    question: Let $c$ be a cycle of length $10$. Which of these powers are again a single cycle of length $10$?
+    options:
+    - $c^2$
+    - $c^3$
+    - $c^5$
+    - $c^7$
+    - $c^9$
+    answer:
+    - 1
+    - 3
+    - 4
+    explanation: In steps of $m$ one visits all ten places exactly when $m$ and $10$ have no common divisor except $1$.
+      This is so for $3$, $7$ and $9$, and $c^9$ is $c$ run backwards. The power $c^2$ consists of two cycles of length
+      $5$, and $c^5$ of five cycles of length $2$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/EightShuffles.lean
+      declaration: Arche.Drills.Items.EightShuffles.which_powers_stay_whole
+      scope: For every cycle of length 10 on any finite set, its m-th power is a cycle of length 10 exactly when m and 10
+        have no common divisor except 1, which decides each option. The ninth power is the inverse, the second has two cycles
+        of length 5 and the fifth has five of length 2.
+  - id: dev.grp.permutations.cycle-decomposition.eight-shuffles/one-step-from-seven
+    marks: {purpose: which-steps-fix-a-point, capability: explain, about: [grp.permutations.orbits-of-a-permutation], needs: [],
+      world: permutations, load: 1, belief: 'If a power of a permutation fixes a point, so does the permutation.'}
+    form: fault
+    question: Let $\sigma$ be a permutation of a finite set, and suppose that $\sigma^7$ fixes the point $x$. Somebody concludes
+      that $\sigma$ fixes $x$. Which is the first line that does not follow?
+    lines:
+    - Let $m$ be the length of the cycle of $\sigma$ that contains $x$, with $m = 1$ if $\sigma$ fixes $x$.
+    - Since $\sigma^7$ fixes $x$, the number $m$ divides $7$.
+    - Since $7$ is prime, $m = 1$.
+    - So $\sigma$ fixes $x$.
+    answer: 2
+    explanation: 'The length $m$ of the cycle through $x$ divides $7$. So $m$ is $1$ or $7$, and nothing rules out $7$:
+      a cycle of length $7$ moves all its points, and its seventh power fixes them.'
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/EightShuffles.lean
+      declaration: Arche.Drills.Items.EightShuffles.one_step_from_seven
+      scope: For every permutation of a finite set whose seventh power fixes x, the length of the cycle through x divides
+        7, so it is 1 or 7, and it is 1 exactly when x is fixed. So the second and the last line follow, and a cycle of
+        length 7 shows that the third does not. That the third is the first faulty line is read off from this.

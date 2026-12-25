@@ -1,0 +1,27 @@
+id: ring.factoring.x-itself
+kind: statement
+cluster: ring-factoring
+status: draft
+title: Can X itself be a product?
+gist: Over a commutative ring other than zero the polynomial X is irreducible exactly if the ring does not split
+  into two, and prime exactly if the ring is a domain.
+body: |-
+  Let $R$ be a commutative ring with $1\ne0$. In $R[X]$ call a nonunit *irreducible* if in every factorisation into two factors one factor is a unit, and *prime* if it divides a factor whenever it divides a product.
+
+  (a) $X$ is irreducible in $R[X]$ if and only if $0$ and $1$ are the only elements $e\in R$ with $e^2=e$.
+
+  (b) $X$ is prime in $R[X]$ if and only if $R$ is an integral domain.
+
+  For example $X=(3X+4)(4X+3)$ modulo $6$, and neither factor is a unit. Modulo $4$ the polynomial $X$ is irreducible, but not prime. There $X\cdot X=(X+2)(X+2)$, and $X+2$ is irreducible too and is not $X$ times a unit.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: ring.content.criteria
+  capability: read
+  reason: Irreducible and prime elements are meant in the same words, though the ring may have zero divisors.
+relations:
+- relation: contrasts-with
+  target: ring.poly.product-degree
+  reason: Over a domain degrees add, and X cannot split.

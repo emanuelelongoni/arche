@@ -1,0 +1,25 @@
+id: ring.cancel.few-divisors
+kind: statement
+cluster: ring-cancel
+status: draft
+title: Few zero divisors, small ring
+gist: A ring with finitely many zero divisors, but at least one, is finite, and its size is at most the square of
+  their number plus one.
+body: |-
+  Let $R$ be a ring with identity, commutative or not, that has exactly $n$ left zero divisors, where $n$ is a whole number and $n\ge1$. Then $R$ is finite and
+  $$|R|\le(n+1)^2.$$
+  The same holds for right zero divisors.
+
+  So an infinite ring has no left zero divisors at all, or infinitely many. The bound is reached: for a prime $p$ the ring $\mathbb Z/p^2$ has $p^2$ elements, and its zero divisors are the $p-1$ classes of $p,2p,\dots,(p-1)p$.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: ring.divisors.roman
+  capability: read
+  reason: Zero itself is not counted as a zero divisor.
+relations:
+- relation: illuminates
+  target: ring.residues.dichotomy
+  reason: In a finite ring the zero divisors are all that is neither zero nor a unit.

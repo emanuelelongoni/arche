@@ -1,0 +1,100 @@
+# The mathematics that the reading states in its own prose and that no atom holds, with its certificates (R16).
+- id: m1
+  place: The opening
+  claim: No product of an odd number of exchanges of two points of a finite set is the identity; so 25 exchanges of eight books never lead back. But (1
+    2)(2 3)(1 2)(1 3) = 1, and (1 3) and (2 3) occur only once in it. The numbers of factors of (1 3) = (1 2)(2 3)(1 2) differ.
+  lean:
+    path: lean/Arche/Developments/TwentyFiveExchanges/Claim1.lean
+    declaration: Arche.Developments.TwentyFiveExchanges.Claim1.certificate
+    scope: For every finite set, a product of an odd number of exchanges of two different points is not the identity; in particular this holds for 25 exchanges
+      of eight books. With three points (written 0, 1, 2 in place of 1, 2, 3) (1 2)(2 3)(1 2)(1 3) is the identity, and (1 3) and (2 3) each occur exactly
+      once in it. (1 3) = (1 2)(2 3)(1 2), with one factor on the left and three on the right. Nothing is left out.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m2
+  place: '"Something about exchanges must be used"'
+  claim: (1 2 3) done three times is the identity. For a permutation s of a finite set and points a, b, s(a b) sends a to s(b), b to s(a) and every other
+    point x to s(x).
+  lean:
+    path: lean/Arche/Developments/TwentyFiveExchanges/Claim2.lean
+    declaration: Arche.Developments.TwentyFiveExchanges.Claim2.certificate
+    scope: The cycle (1 2 3), written with the points 0, 1, 2, has the identity as its third power. For every permutation s of any set, finite or not, and
+      all points a, b, the product s(a b), in which (a b) acts first, sends a to s(b), b to s(a) and every other point x to s(x). Nothing is left out.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m3
+  place: '"A puzzle that cannot be solved"'
+  claim: On a board of 4 by 4 cells place 16 things, one of them the empty cell. A move exchanges the empty cell with the thing in a cell that shares a
+    side with it. If after some moves the empty cell is where it was at the beginning, the number of moves is even and the permutation of the places is
+    even. So no sequence of moves exchanges two tiles and leaves everything else, the empty cell included, in its place.
+  lean:
+    path: lean/Arche/Developments/TwentyFiveExchanges/Claim3.lean
+    declaration: Arche.Developments.TwentyFiveExchanges.Claim3.certificate
+    scope: An arrangement is a bijection from the things to the 16 cells, and a move exchanges the empty cell with the thing in a cell that shares a side
+      with it. From any arrangement, if after m moves the empty cell is where it was, then m is even and the permutation of the places is even. So no sequence
+      of moves, of any length, exchanges two tiles and leaves all else, the empty cell included, in its place. That every even rearrangement can be reached
+      is not part of the claim and is not proved.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m4
+  place: The problem "The sign of a perfect shuffle"
+  claim: Let k >= 1. The permutation of the places 0, ..., 2k-1 that sends i < k to 2i and k + j to 2j + 1 for j < k has the sign (-1)^(k(k-1)/2). It is
+    even exactly when 4 divides k or k - 1. For k = 26 and k = 27 it is odd; for k = 27 it has one cycle of length 52 and two fixed points.
+  lean:
+    path: lean/Arche/Developments/TwentyFiveExchanges/Claim4.lean
+    declaration: Arche.Developments.TwentyFiveExchanges.Claim4.certificate
+    scope: For every k >= 1 the rule of the claim is a permutation of the places 0, ..., 2k-1, its sign is (-1)^(k(k-1)/2), and it is even exactly when
+      4 divides k or k-1. For k = 26 and k = 27 it is odd. For k = 27 it is one cycle on the 52 places that move, and exactly two places are fixed. Nothing
+      is left out.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m5
+  place: The problem "Turns and mirrors"
+  claim: Let v_1, ..., v_4 be the corners of a regular tetrahedron with centre 0 in Euclidean space of dimension 3. For each permutation s of 1, ..., 4
+    there is exactly one linear map f with f(v_i) = v_(s(i)) for all i. It keeps lengths, its determinant is the sign of s, and s -> f respects products.
+    For the exchange of two corners f is the reflection in the plane through the other two corners and the middle of the edge between the two. Exactly 12
+    of the 24 maps have the determinant 1.
+  lean:
+    path: lean/Arche/Developments/TwentyFiveExchanges/Claim5.lean
+    declaration: Arche.Developments.TwentyFiveExchanges.Claim5.certificate
+    scope: For every regular tetrahedron with centre 0 in Euclidean space of dimension 3 (and there is one), each permutation s of the corners comes from
+      exactly one linear map. It keeps lengths, its determinant is the sign of s, and products belong to products. For the exchange of two corners it is
+      the reflection in the plane through the other two corners and the middle of the edge. There are 24 such maps and exactly 12 have the determinant 1.
+      That the turns made by hand are the maps with determinant 1 is the usual meaning of the word and is not proved.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m6
+  place: '"Another thing to watch", the third way'
+  claim: Let R be the ring of polynomials in x_1, ..., x_n over the integers, and D the product of x_j - x_i over i < j. For every permutation s of 1, ...,
+    n, replacing each x_i by x_(s(i)) turns D into sgn(s) D.
+  lean:
+    path: lean/Arche/Developments/TwentyFiveExchanges/Claim6.lean
+    declaration: Arche.Developments.TwentyFiveExchanges.Claim6.certificate
+    scope: For every n and every permutation s of the n variables, the ring homomorphism that replaces each x_i by x_(s(i)) in the integer polynomials sends
+      the product of all x_j - x_i with i < j to sgn(s) times this product. The variables are numbered from 0. Nothing is left out.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer

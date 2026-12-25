@@ -9,6 +9,7 @@ import { codeOf, pairOf } from "../../lib/days/pair.ts";
 import { fold } from "../../lib/days/solid.ts";
 import { BREAKS, cell, flight, project, RISE, ROUND, STEPS, TRUE_VIEW } from "../../lib/days/stairs.ts";
 import { quarrels } from "../../lib/days/clocks.ts";
+import { culprit, odd, withChecks } from "../../lib/days/seven.ts";
 import { card, OUT } from "../../lib/days/cards.ts";
 
 const LIBRARY = path.join(import.meta.dirname, "..", "..", "..", "library", "developments");
@@ -86,5 +87,16 @@ test("no setting of the clocks changes the sum of the disagreements", () => {
   for (let k = 0; k < 200; k++) {
     const hours = Array.from({ length: 8 }, () => ((x = (x * 75 + 74) % 65537) % 60) * 3 - 90);
     assert.equal(quarrels(hours).reduce((a, b) => a + b), 24);
+  }
+});
+
+test("the three circles name whichever of the seven lamps was switched, for each of the sixteen messages", () => {
+  for (let m = 0; m < 16; m++) {
+    const sent = withChecks([0, 1, 2, 3].map((k) => (m >> k) & 1));
+    assert.deepEqual(odd(sent), [false, false, false]);
+    assert.equal(culprit(sent), null);
+    for (let i = 0; i < 7; i++) assert.equal(culprit(sent.map((on, j) => (i === j ? 1 - on : on))), i);
+    // Two at once, and an innocent lamp is accused, as the story says.
+    for (let i = 0; i < 7; i++) for (let j = 0; j < i; j++) assert.ok(![i, j, null].includes(culprit(sent.map((on, k) => (k === i || k === j ? 1 - on : on)))));
   }
 });

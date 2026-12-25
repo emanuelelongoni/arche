@@ -140,6 +140,11 @@ import Arche.Developments.OneName.Claim4
 import Arche.Developments.OneName.Claim5
 import Arche.Developments.OneName.Claim6
 import Arche.Developments.OneName.Claim7
+import Arche.Developments.ParabolaAndLines.Claim1
+import Arche.Developments.ParabolaAndLines.Claim2
+import Arche.Developments.ParabolaAndLines.Claim3
+import Arche.Developments.ParabolaAndLines.Claim4
+import Arche.Developments.ParabolaAndLines.Claim5
 import Arche.Developments.PerpToItself.Claim1
 import Arche.Developments.PerpToItself.Claim2
 import Arche.Developments.PerpToItself.Claim3

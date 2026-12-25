@@ -50,6 +50,7 @@ import Arche.Drills.Items.OneInFive
 import Arche.Drills.Items.OneMoreThanItself
 import Arche.Drills.Items.OneName
 import Arche.Drills.Items.OrbitStabiliser
+import Arche.Drills.Items.ParabolaAndLines
 import Arche.Drills.Items.Partition
 import Arche.Drills.Items.PerpToItself
 import Arche.Drills.Items.PlaceForPairs

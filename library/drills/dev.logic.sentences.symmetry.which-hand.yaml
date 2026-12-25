@@ -1,0 +1,196 @@
+owner: dev.logic.sentences.symmetry.which-hand
+piles:
+- name: apart
+  title: The same or not?
+  show: 2
+  place: after "respects the order"
+  note: '*A map or a sentence.* To show that two structures are the same, one gives a bijection that respects every sign.
+    To show that they differ, one gives a sentence that only one of them satisfies.'
+  items:
+  - id: dev.logic.sentences.symmetry.which-hand/which-shifts-respect
+    marks: {purpose: isomorphism, capability: recognise, about: [logic.sentences.isomorphism], needs: [], world: the ordered
+        integers, load: 1, belief: Whatever respects the order is an automorphism.}
+    form: choice
+    many: true
+    question: An automorphism of the integers with the relation $<$ is a bijection $h$ from $\mathbb{Z}$ to $\mathbb{Z}$
+      such that $x < y$ holds exactly if $h(x) < h(y)$. Which of these maps are automorphisms?
+    options:
+    - $h(x) = x + 3$
+    - $h(x) = -x$
+    - $h(x) = 2x$
+    - $h(x) = x - 5$
+    - $h(x) = x$
+    notes:
+    - ''
+    - Compare the images of $0$ and $1$.
+    - Which numbers does it reach?
+    - ''
+    - ''
+    answer:
+    - 0
+    - 3
+    - 4
+    explanation: The first, the fourth and the fifth move everything by the same amount, by $3$, by $-5$ and by $0$. The
+      second turns the order round. The third respects the order, but it does not reach $1$.
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/WhichHand.lean
+      declaration: Arche.Drills.Items.WhichHand.which_shifts_respect
+      scope: To be written.
+  - id: dev.logic.sentences.symmetry.which-hand/sentences-that-tell
+    marks: {purpose: tell-apart, capability: apply, about: [logic.sentences.isomorphism], needs: [], world: two orders,
+      load: 2, belief: Two structures that differ are told apart by every sentence.}
+    form: choice
+    many: true
+    question: Take $\mathbb{Z}$ and $\mathbb{Q}$ with their usual order. Which sentences are true in exactly one of the
+      two?
+    options:
+    - $\exists x \, \forall y \; (x = y \lor x < y)$
+    - $\forall x \, \forall y \; (x < y \to \exists z \, (x < z \land z < y))$
+    - $\forall x \, \exists y \; x < y$
+    - $\exists x \, \exists y \; (x < y \land \neg \, \exists z \, (x < z \land z < y))$
+    notes:
+    - Is there a least integer? A least fraction?
+    - ''
+    - Is there a largest integer? A largest fraction?
+    - ''
+    answer:
+    - 1
+    - 3
+    explanation: Between two different fractions there is a third, and between $0$ and $1$ there is no integer. So the second
+      is true only in $\mathbb{Q}$, and the fourth, which is its denial, only in $\mathbb{Z}$. Neither has a least element,
+      and in both there is something larger than each element.
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/WhichHand.lean
+      declaration: Arche.Drills.Items.WhichHand.sentences_that_tell
+      scope: To be written.
+- name: naming
+  title: Say it with signs
+  show: 1
+  place: after "but not at one of the two"
+  note: '*Read the formula as a question.* Go through the elements and ask each of them. Those that answer yes are the set
+    that the formula defines.'
+  items:
+  - id: dev.logic.sentences.symmetry.which-hand/not-negative
+    marks: {purpose: define, capability: apply, about: [logic.sentences.definable], needs: [], world: the real numbers,
+      load: 2, belief: An order has to have a sign of its own.}
+    form: choice
+    many: true
+    question: Take the real numbers with $0$, $1$, $+$ and $\cdot$. Which formulas define the set of all $x \ge 0$?
+    options:
+    - $\exists y \; y \cdot y = x$
+    - $\exists y \; x \cdot y = 1$
+    - $\exists y \; (y \cdot y) \cdot y = x$
+    - $\exists y \, \exists z \; x = y \cdot y + z \cdot z$
+    - $\exists y \; x + y \cdot y = 0$
+    notes:
+    - ''
+    - Try $x = -2$.
+    - Try $x = -8$.
+    - ''
+    - Try $x = -1$.
+    answer:
+    - 0
+    - 3
+    explanation: Squares are $\ge 0$, and each number $\ge 0$ is the square of its root. A sum of two squares is $\ge 0$,
+      and one may take $z = 0$. The second formula is true for each $x$ except $0$, and the third for all $x$, since each
+      real number has a third root. The last is true for $x \le 0$.
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/WhichHand.lean
+      declaration: Arche.Drills.Items.WhichHand.not_negative
+      scope: To be written.
+- name: symmetry
+  title: Who can be named?
+  show: 2
+  place: after the pause on the red house
+  note: '*Formula or symmetry.* If you believe that it can be defined, look for a formula. If you do not find one, look
+    for a symmetry that moves it. One of the two is often quickly found.'
+  items:
+  - id: dev.logic.sentences.symmetry.which-hand/has-zero-a-name
+    marks: {purpose: symmetry, capability: apply, about: [logic.sentences.invariant, logic.sentences.eg-symmetries, logic.sentences.definable],
+      needs: [], world: numbers with few signs, load: 2, belief: Zero is special in every structure in which it occurs.}
+    form: choice
+    many: true
+    question: In which of these structures is the number $0$ definable, without any other signs than those given?
+    options:
+    - $\mathbb{Z}$ with $<$
+    - $\mathbb{N}$ with $<$
+    - $\mathbb{Z}$ with $+$
+    - $\mathbb{Z}$ with the relation "$x$ and $y$ differ by $1$"
+    - $\mathbb{Q}$ with $\cdot$
+    notes:
+    - What does a shift do?
+    - ''
+    - ''
+    - What does a shift do?
+    - ''
+    answer:
+    - 1
+    - 2
+    - 4
+    explanation: In $\mathbb{N}$ the number $0$ is the only one without a smaller one. In $\mathbb{Z}$ with $+$ it is the
+      only $x$ with $x + x = x$. In $\mathbb{Q}$ with $\cdot$ it is the only $x$ with $x \cdot y = x$ for every $y$. In
+      the first and the fourth structure $x \mapsto x + 1$ is a symmetry that moves $0$.
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/WhichHand.lean
+      declaration: Arche.Drills.Items.WhichHand.has_zero_a_name
+      scope: To be written.
+  - id: dev.logic.sentences.symmetry.which-hand/how-many-definable
+    marks: {purpose: symmetry, capability: apply, about: [logic.sentences.invariant, logic.sentences.eg-symmetries, logic.sentences.definable],
+      needs: [], world: the ordered fractions, load: 3, belief: With more constants only finitely many single elements are
+        added.}
+    form: numbers
+    question: Take the fractions $\mathbb{Q}$ with the relation $<$. How many subsets of $\mathbb{Q}$ are definable, if
+      the language has besides $<$ …
+    rows:
+    - no other sign?
+    - a constant for $0$?
+    - constants for $0$ and $1$?
+    answer:
+    - 2
+    - 8
+    - 32
+    explanation: 'Without a constant each shift is a symmetry, so only $\varnothing$ and $\mathbb{Q}$ are definable. With
+      a sign for $0$ a definable set contains all positive numbers or none, since $x \mapsto c x$ with $c > 0$ is a symmetry
+      that fixes $0$, and likewise for the negative ones. So there are three pieces and $2^3$ sets. With $0$ and $1$ there
+      are five pieces: $x < 0$, $0$, between, $1$, $x > 1$. A symmetry can stretch each of the three intervals alone. This
+      gives $2^5$ sets.'
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/WhichHand.lean
+      declaration: Arche.Drills.Items.WhichHand.how_many_definable
+      scope: To be written.
+- name: too-many
+  title: Two reasons
+  show: 1
+  place: after the pause on the set D
+  note: '*Move it or count it.* Something can fail to be definable because a symmetry moves it, or because there are more
+    sets than formulas. Ask first which symmetries there are.'
+  items:
+  - id: dev.logic.sentences.symmetry.which-hand/why-some-set-has-no-name
+    marks: {purpose: two-reasons, capability: explain, about: [logic.sentences.false-invariant, logic.sentences.definable],
+      needs: [], world: the ordered natural numbers, load: 2, belief: What no symmetry moves can be defined.}
+    form: choice
+    question: The natural numbers with $<$ have no symmetry except the identity. Which conclusion is right?
+    options:
+    - Every set of natural numbers is definable.
+    - No infinite set of natural numbers is definable.
+    - Every number is definable, and some set of numbers is not.
+    - Some number is not definable.
+    notes:
+    - How many formulas are there, and how many sets?
+    - What about the set of all numbers?
+    - ''
+    - How would you name $0$, and then $1$?
+    answer: 2
+    explanation: Each number can be defined, one after the other, beginning with $0$, and so can each finite set. But all
+      formulas can be written in one list, and the sets of natural numbers cannot. So some set, necessarily an infinite
+      one, is not definable, though no symmetry moves it.
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/WhichHand.lean
+      declaration: Arche.Drills.Items.WhichHand.why_some_set_has_no_name
+      scope: To be written.

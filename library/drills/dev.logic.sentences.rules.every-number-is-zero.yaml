@@ -1,0 +1,182 @@
+owner: dev.logic.sentences.rules.every-number-is-zero
+piles:
+- name: books
+  title: Which assumptions are open?
+  show: 2
+  place: after "no idea of what it is about"
+  note: '*Look at the left half.* An assumption is opened by "assume" or by "call it $x$". It is closed when the proof has
+    used it up: at the "so, if …, then", at the end of a case, or at the contradiction.'
+  items:
+  - id: dev.logic.sentences.rules.every-number-is-zero/what-is-still-assumed
+    marks: {purpose: open-assumptions, capability: recognise, about: [logic.sentences.rules], needs: [], world: a proof
+        about even numbers, load: 1, belief: What was once assumed stays assumed.}
+    form: choice
+    many: true
+    question: 'A proof for integers: "(1) Let $n$ be even. (2) Then $n = 2k$ for some $k$. (3) So $n^2 = 2 \cdot 2k^2$.
+      (4) So $n^2$ is even. (5) Hence: if $n$ is even, then $n^2$ is even. (6) Hence for every integer $n$: if $n$ is even,
+      then $n^2$ is even." In which of these lines is it still assumed that $n$ is even?'
+    options:
+    - Line 6
+    - Line 4
+    - Line 3
+    - Line 5
+    notes:
+    - Which line has closed the assumption?
+    - ''
+    - ''
+    - What stands before "then" in this line?
+    answer:
+    - 1
+    - 2
+    explanation: 'The assumption is opened in line 1 and is still open in lines 3 and 4. Line 5 closes it: what was assumed
+      now stands before the "then". So in line 6 nothing is assumed about $n$, and the step to "every" is allowed.'
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/EveryNumberIsZero.lean
+      declaration: Arche.Drills.Items.EveryNumberIsZero.what_is_still_assumed
+      scope: To be written.
+  - id: dev.logic.sentences.rules.every-number-is-zero/which-rule-is-it
+    marks: {purpose: name-rule, capability: explain, about: [logic.sentences.rules], needs: [], world: existence without
+        an example, load: 2, belief: Whoever proves that something exists has given an example.}
+    form: choice
+    question: '"Suppose that no number has the property $P$. … This is impossible. So there is a number with the property
+      $P$." By which rule has the last sentence been reached?'
+    options:
+    - 'To prove "some": give an example'
+    - By contradiction
+    - 'To use "some": there is one, call it $x$'
+    - 'To use "or": distinguish two cases'
+    notes:
+    - Which example was given?
+    - ''
+    - Was it already known that there is one?
+    - Which are the two cases?
+    answer: 1
+    explanation: The denial of the claim was assumed and led to something impossible. So the claim holds, by contradiction.
+      No example has been given, so it is not the rule that proves "some" by an example. Nothing was used of an $x$ that
+      was known to exist, and no two cases were distinguished.
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/EveryNumberIsZero.lean
+      declaration: Arche.Drills.Items.EveryNumberIsZero.which_rule_is_it
+      scope: To be written.
+- name: arbitrary
+  title: Is it still arbitrary?
+  show: 2
+  place: after "every number is zero"
+  note: '*Read the open assumptions.* Before a step to "every $x$" ask which assumptions are open at this moment, and whether
+    the letter $x$ occurs free in one of them.'
+  items:
+  - id: dev.logic.sentences.rules.every-number-is-zero/may-one-generalise
+    marks: {purpose: side-condition, capability: apply, about: [logic.sentences.rules, logic.sentences.false-generalise],
+      needs: [], world: lines with assumptions, load: 2, belief: Whether a variable is arbitrary depends on what is claimed
+        about it.}
+    form: choice
+    many: true
+    question: In each case the line on the left has been derived. For which is the step on the right allowed by the rule
+      for proving "every"?
+    options:
+    - $x < 1 \vdash x < 2$, so $x < 1 \vdash \forall x \; x < 2$
+    - $y = 0 \vdash x + y = x$, so $y = 0 \vdash \forall x \; x + y = x$
+    - $R(x, y) \vdash R(x, y)$, so $R(x, y) \vdash \forall x \; R(x, y)$
+    - $\forall x \; R(x, x) \vdash R(x, x)$, so $\forall x \; R(x, x) \vdash \forall x \; R(x, x)$
+    notes:
+    - What is assumed about $x$?
+    - ''
+    - What is assumed about $x$?
+    - ''
+    answer:
+    - 1
+    - 3
+    explanation: In the second line $x$ is not free on the left. In the fourth $x$ occurs there only under $\forall x$,
+      so it is bound. In the first and in the third $x$ is free in an assumption.
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/EveryNumberIsZero.lean
+      declaration: Arche.Drills.Items.EveryNumberIsZero.may_one_generalise
+      scope: To be written.
+  - id: dev.logic.sentences.rules.every-number-is-zero/where-is-the-fault
+    marks: {purpose: side-condition, capability: apply, about: [logic.sentences.rules, logic.sentences.false-generalise],
+      needs: [], world: a wrong proof, load: 1, belief: A letter that was chosen freely is arbitrary.}
+    form: choice
+    question: 'Claim: all integers are even. "(1) There is an even integer. (2) Call it $x$. (3) So $x$ is even. (4) As
+      $x$ was arbitrary, every integer is even." Which is the first line that is not allowed?'
+    options:
+    - Line 1
+    - Line 2
+    - Line 3
+    - Line 4
+    notes:
+    - Is $2$ an integer?
+    - May one give a name to something that exists?
+    - What was $x$ the name of?
+    - ''
+    answer: 3
+    explanation: 'Lines 1 to 3 are correct: there is an even integer, one may give it a name, and it is even. By this very
+      name something has been assumed about $x$. So in line 4 it is not arbitrary.'
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/EveryNumberIsZero.lean
+      declaration: Arche.Drills.Items.EveryNumberIsZero.where_is_the_fault
+      scope: To be written.
+- name: one-world
+  title: A derivation or a world
+  show: 2
+  place: after "nobody has written yet"
+  note: '*Try both sides.* Look for a small structure in which the sentence is false. Two elements are often enough. If
+    you do not find one, ask what stops you: that is the beginning of a proof.'
+  items:
+  - id: dev.logic.sentences.rules.every-number-is-zero/which-can-be-derived
+    marks: {purpose: derivable-or-world, capability: apply, about: [logic.sentences.soundness, logic.sentences.rules], needs: [],
+      world: two properties, load: 2, belief: What sounds plausible can be derived.}
+    form: choice
+    many: true
+    question: Which of these sentences are derivable without assumptions? ($P$ and $Q$ are relation symbols with one place.)
+    options:
+    - $\bigl( \exists x \, P(x) \land \exists x \, Q(x) \bigr) \to \exists x \, (P(x) \land Q(x))$
+    - $\exists x \, (P(x) \land Q(x)) \to \bigl( \exists x \, P(x) \land \exists x \, Q(x) \bigr)$
+    - $\forall x \, (P(x) \lor Q(x)) \to \bigl( \forall x \, P(x) \lor \forall x \, Q(x) \bigr)$
+    - $\forall x \, (P(x) \land Q(x)) \to \bigl( \forall x \, P(x) \land \forall x \, Q(x) \bigr)$
+    notes:
+    - Must it be the same element?
+    - ''
+    - Think of "even" and "odd".
+    - ''
+    answer:
+    - 1
+    - 3
+    explanation: 'Take the elements $0$ and $1$, let $P$ be true only for $0$ and $Q$ only for $1$. Then the first and the
+      third are false, so there is no derivation. For the second: let $x$ have both properties, then there is one with $P$
+      and one with $Q$. For the fourth: let $x$ be arbitrary. By the first part it has both, so it has $P$, and it has $Q$.'
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/EveryNumberIsZero.lean
+      declaration: Arche.Drills.Items.EveryNumberIsZero.which_can_be_derived
+      scope: To be written.
+  - id: dev.logic.sentences.rules.every-number-is-zero/what-a-world-shows
+    marks: {purpose: derivable-or-world, capability: explain, about: [logic.sentences.soundness], needs: [], world: two
+        structures, load: 2, belief: A sentence or its denial can always be derived.}
+    form: choice
+    many: true
+    question: A sentence $\varphi$ is true in the integers and false in the clock with five hours. What follows?
+    options:
+    - $\varphi$ is not derivable without assumptions.
+    - $\neg \, \varphi$ is not derivable without assumptions.
+    - $\varphi$ or $\neg \, \varphi$ is derivable without assumptions.
+    - $\varphi$ is false in every finite structure.
+    notes:
+    - ''
+    - ''
+    - In which structures would it have to be true?
+    - Has anything been said about other clocks?
+    answer:
+    - 0
+    - 1
+    explanation: What is derivable without assumptions is true in every structure. $\varphi$ is false in one, and $\neg
+      \, \varphi$ is false in the other. So neither has a derivation. That it is true in the integers does not help it to
+      one, and nothing at all is said about other structures.
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/EveryNumberIsZero.lean
+      declaration: Arche.Drills.Items.EveryNumberIsZero.what_a_world_shows
+      scope: To be written.

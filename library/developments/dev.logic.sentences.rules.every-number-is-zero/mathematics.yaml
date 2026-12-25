@@ -1,0 +1,59 @@
+# The mathematics that the reading states in its own prose and that no atom holds, with its certificates (R16).
+- id: m1
+  place: '"Every line has two halves" and "A proof, checked line by line"'
+  claim: >-
+    The derivation of forall y exists x R(x,y) from exists x forall y R(x,y) in six lines is a derivation by the rules of the atom logic.sentences.rules (each line
+    by the named rule, with its side conditions).
+  lean:
+    path: lean/Arche/Developments/EveryNumberIsZero/Claim1.lean
+    declaration: Arche.Developments.EveryNumberIsZero.Claim1.certificate
+    scope: To be written.
+    status: open
+- id: m2
+  place: '"Which word is wrong?"'
+  claim: >-
+    The step from x = 0 |- x = 0 to x = 0 |- forall x, x = 0 leads from a correct line to one that is not correct in the integers; with such a rule added, forall
+    x, x = 0 would be derivable without assumptions.
+  lean:
+    path: lean/Arche/Developments/EveryNumberIsZero/Claim2.lean
+    declaration: Arche.Developments.EveryNumberIsZero.Claim2.certificate
+    scope: To be written.
+    status: open
+- id: m3
+  place: '"What the rules respect"'
+  claim: >-
+    Soundness for every language: each rule leads from correct lines to correct lines, hence every derivable line is correct in every structure. So forall x, x =
+    0 is not derivable without assumptions, and falsum is not.
+  lean:
+    path: lean/Arche/Developments/EveryNumberIsZero/Claim3.lean
+    declaration: Arche.Developments.EveryNumberIsZero.Claim3.certificate
+    scope: To be written.
+    status: open
+- id: m4
+  place: The whole proof
+  claim: >-
+    The two rules "prove every" and "use some" are correct in a fixed structure; falsum is not derivable without assumptions.
+  lean:
+    path: lean/Arche/Developments/EveryNumberIsZero/Claim4.lean
+    declaration: Arche.Developments.EveryNumberIsZero.Claim4.certificate
+    scope: To be written.
+    status: open
+- id: m5
+  place: The problem "The barber"
+  claim: >-
+    The sentence of part 1 is false in every structure, and its denial is derivable by the rules (or at least true in every structure; prefer the derivation). For
+    every sequence of subsets A_k of the natural numbers the set of n with n not in A_n is none of the A_k.
+  lean:
+    path: lean/Arche/Developments/EveryNumberIsZero/Claim5.lean
+    declaration: Arche.Developments.EveryNumberIsZero.Claim5.certificate
+    scope: To be written.
+    status: open
+- id: m6
+  place: The problem "Four rules for three letters"
+  claim: >-
+    The system MIU on words: MUI can be obtained from MI; MU cannot; in every obtainable word the number of I is not divisible by 3.
+  lean:
+    path: lean/Arche/Developments/EveryNumberIsZero/Claim6.lean
+    declaration: Arche.Developments.EveryNumberIsZero.Claim6.certificate
+    scope: To be written.
+    status: open

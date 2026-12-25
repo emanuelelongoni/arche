@@ -174,7 +174,7 @@ Let $b_1 \ge b_2 \ge b_3 \ge \cdots$ go to $0$. Until now the signs were $+ - + 
 
 1. Check that $+ + - - + + - - \cdots$ is such a rhythm, and that $+ + - + + - \cdots$ is not.
 2. Show that
-$$s_1b_1 + s_2b_2 + \cdots + s_nb_n = T_nb_n + T_1(b_1 - b_2) + T_2(b_2 - b_3) + \cdots + T_{n - 1}(b_{n - 1} - b_n) .$$
+$$\begin{aligned}&s_1b_1 + s_2b_2 + \cdots + s_nb_n \\ &\quad = T_nb_n + T_1(b_1 - b_2) + \cdots + T_{n - 1}(b_{n - 1} - b_n) .\end{aligned}$$
 3. Conclude that $s_1b_1 + s_2b_2 + s_3b_3 + \cdots$ has a value.
 4. In which step did you use that the $s_n$ are signs?
 +++ hint

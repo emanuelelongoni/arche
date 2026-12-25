@@ -391,3 +391,10 @@ import Arche.Drills.Items.UnderTheBell
 import Arche.Drills.Items.AskOneGroup
 import Arche.Drills.Items.WriteItOnce
 import Arche.Drills.Items.NoBestClock
+import Arche.Drills.Claims.ProofObjects
+import Arche.Drills.Items.NameTheNumbers
+import Arche.Drills.Items.EachItsOwn
+import Arche.Drills.Items.FingerOnTheCorner
+import Arche.Drills.Items.AWorldOfPoints
+import Arche.Drills.Items.BoundIntoItself
+import Arche.Drills.Items.StrokesAndDigits

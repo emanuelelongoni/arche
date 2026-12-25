@@ -1,0 +1,191 @@
+owner: dev.logic.objects.univalence.strokes-and-digits
+piles:
+- name: carry
+  title: Carrying over
+  show: 3
+  place: after "a theorem on adding in columns"
+  note: '*There, do it, and back.* To use an operation that was carried over, translate the arguments back, use the old
+    operation, and translate the result. An element that is named in a law has to be translated as well.'
+  items:
+  - id: dev.logic.objects.univalence.strokes-and-digits/carried-addition
+    marks: {purpose: calculate, capability: apply, about: [logic.typed.univalence], needs: [], world: numbers from 0 and
+        from 1, load: 1, belief: The addition carried over is the usual addition.}
+    form: numbers
+    question: Let $f(a) = a + 1$. It is a bijection from $0, 1, 2, 3, \dots$ to $1, 2, 3, 4, \dots$ Along $f$ the addition
+      is carried to an operation $m'$ on $1, 2, 3, \dots$ with $m'(f(a), f(b)) = f(a + b)$. Calculate.
+    rows:
+    - $m'(3, 4)$
+    - $m'(1, 5)$
+    - The $e$ with $m'(e, y) = y$ for all $y$
+    answer:
+    - 6
+    - 5
+    - 1
+    explanation: $3 = f(2)$ and $4 = f(3)$, so $m'(3, 4) = f(5) = 6$. And $1 = f(0)$, $5 = f(4)$, so $m'(1, 5) = f(4) =
+      5$. In general $m'(x, y) = x + y - 1$. Zero changed nothing in the addition, so $f(0) = 1$ changes nothing now.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/StrokesAndDigits.lean
+      declaration: Arche.Drills.Items.StrokesAndDigits.carried_addition
+      scope: The function f is a bijection, there is exactly one operation m' with m'(f(a), f(b)) = f(a + b), and for it
+        the three numbers are 6, 5 and 1. In general m'(x, y) = x + y - 1, so it never gives the usual sum, and e = 1 =
+        f(0) is the only element with m'(e, y) = y for all y.
+  - id: dev.logic.objects.univalence.strokes-and-digits/what-is-carried
+    marks: {purpose: which-laws, capability: recognise, about: [logic.typed.univalence], needs: [], world: laws for operations,
+      load: 2, belief: Names of elements stay as they are.}
+    form: choice
+    many: true
+    question: 'Let $f : A \to B$ be a bijection, $m$ an operation on $A$, and $m''$ the operation on $B$ with $m''(f(a),
+      f(a'')) = f(m(a, a''))$. The set $A$ contains the number $0$, and $B$ contains it too. What holds for $m''$ whenever
+      it holds for $m$?'
+    options:
+    - The order of the two arguments does not matter.
+    - There is an $e$ with $m(e, x) = x$ for all $x$.
+    - $m(0, x) = x$ for all $x$.
+    - $m(x, x) = x$ for all $x$.
+    notes:
+    - ''
+    - ''
+    - Where does $f$ send $0$?
+    - ''
+    answer:
+    - 0
+    - 1
+    - 3
+    explanation: What speaks only of the operation and of "for all" and "there is" is carried over. But $0$ is the name
+      of a certain element of $A$, and it is carried to $f(0)$, which need not be $0$. So $f(0)$ is neutral for $m'$, and
+      not necessarily $0$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/StrokesAndDigits.lean
+      declaration: Arche.Drills.Items.StrokesAndDigits.what_is_carried
+      scope: For sets of natural numbers that contain 0, exactly the first, second and fourth sentence are carried over
+        along every bijection; the third fails on {0, 1} for the larger of two numbers and the exchange of 0 and 1. The
+        three are carried over between any two types, and f(0) is neutral for m' if 0 is for m. That every sentence which
+        speaks only of the operation is carried over is not proved in general.
+  - id: dev.logic.objects.univalence.strokes-and-digits/what-is-left
+    marks: {purpose: separate-tasks, capability: explain, about: [logic.typed.univalence, logic.typed.equivalence], needs: [],
+      world: numbers in strokes and digits, load: 2, belief: The dictionary alone carries the law to every operation.}
+    form: choice
+    question: You have proved for numbers written with strokes that $m(a, b) = m(b, a)$ for the addition $m$. $f$ translates
+      strokes into digits and can be undone. A friend adds two numbers in digits by a procedure $s$ of their own. What is
+      enough for your friend to know that $s(x, y) = s(y, x)$?
+    options:
+    - 'Nothing more: $f$ can be undone, so the numbers are the same.'
+    - That $s(f(a), f(a)) = f(m(a, a))$ for all $a$.
+    - That $s$ gives the right result for all numbers up to a million.
+    - That $s(f(a), f(b)) = f(m(a, b))$ for all $a$ and $b$.
+    notes:
+    - Could $s$ be "take away as many as you can"?
+    - Is this enough for two different numbers?
+    - What about the next number?
+    - ''
+    answer: 3
+    explanation: If $s(f(a), f(b)) = f(m(a, b))$ for all $a$ and $b$, then $s$ is the operation that was carried over, and
+      the law for $m$ holds for it. That $f$ can be undone says nothing about $s$. And examples, however many, say nothing
+      about the others.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/StrokesAndDigits.lean
+      declaration: Arche.Drills.Items.StrokesAndDigits.what_is_left
+      scope: 'If s(f(a), f(b)) = f(m(a, b)) for all a and b, then the commutative and the associative law pass from m to
+        s, and s is the only such operation; this holds for any two types and any f that can be undone. For rows of strokes
+        and every way of writing numbers, each of the other three options allows an s that is not commutative: taking away,
+        an s that is right for all a + a, and an s that is right for all numbers up to a million. That all laws hold for
+        s is proved only for these two.'
+- name: ways
+  title: Equal in this way
+  show: 3
+  place: after "has no place in it. We only quote this."
+  note: '*Ask for the way.* Where proofs of an equation between types are the functions that can be undone, count these
+    functions, and look at where they send the elements. "Equal" alone does not tell you what becomes of an element.'
+  items:
+  - id: dev.logic.objects.univalence.strokes-and-digits/count-proofs
+    marks: {purpose: count, capability: apply, about: [logic.typed.univalence, logic.typed.equivalence], needs: [], world: finite
+        types, load: 1, belief: A true equation has one proof.}
+    form: numbers
+    question: In a *univalent* universe the proofs of $A = B$ correspond exactly to the equivalences from $A$ to $B$, the
+      functions that can be undone, and carrying along such a proof is applying the function. How many proofs has the equation,
+      if the types have finitely many elements as given? (Two proofs count as the same if they carry each element to the
+      same place.)
+    rows:
+    - $A = A$, where $A$ has $4$ elements
+    - $A = B$, where $A$ has $2$ and $B$ has $3$ elements
+    - $A = B$, where both have $1$ element
+    answer:
+    - 24
+    - 0
+    - 1
+    explanation: Four elements can be sent to four places in $4 \cdot 3 \cdot 2 \cdot 1 = 24$ ways that can be undone. Between
+      types with $2$ and with $3$ elements there is no such function. And between two types with one element each there
+      is exactly one function, and it can be undone.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/StrokesAndDigits.lean
+      declaration: Arche.Drills.Items.StrokesAndDigits.count_proofs
+      scope: For every universe that is univalent, which is a hypothesis on a type of proofs of A = B with the rule J and
+        not an axiom, the three numbers are 24, 0 and 1, and two proofs are the same exactly if they carry every element
+        to the same. The sets of natural numbers with the bijections as proofs are such a universe and contain types with
+        every finite number of elements.
+  - id: dev.logic.objects.univalence.strokes-and-digits/what-kind
+    marks: {purpose: keep-apart, capability: explain, about: [logic.typed.equivalence, logic.typed.false-sets-univalent],
+      needs: [], world: status of the axiom, load: 2, belief: What is defined exists.}
+    form: choice
+    many: true
+    question: A universe is called *univalent* if for all its types $A$ and $B$ the function that makes an equivalence from
+      each proof of $A = B$ is itself an equivalence. Which sentences are right?
+    options:
+    - It follows from the definition that universes are univalent.
+    - If each equation has at most one proof, a universe with a type of exactly two elements is not univalent.
+    - That equal types are equivalent holds in every universe.
+    - In every universe two types with exactly one element are equal.
+    notes:
+    - Does a name make something exist?
+    - ''
+    - ''
+    - Is the set of the numbers equal to $0$ the same as the set of the numbers equal to $1$?
+    answer:
+    - 1
+    - 2
+    explanation: The word is explained by a definition, and this needs no belief. That the universes are univalent is an
+      axiom. If one reads types as sets, equations have at most one proof, and then it fails for a set with two elements.
+      So it does not follow from the other rules, which all hold there.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/StrokesAndDigits.lean
+      declaration: Arche.Drills.Items.StrokesAndDigits.what_kind
+      scope: Exactly the second and third sentence hold for all universes, where a universe is a type of proofs of A = B
+        with the rule J, and univalent is a property of it and not an axiom. The first and fourth fail for the sets of natural
+        numbers with the equality of sets. They also fail if types are read as sets of set theory, for every set of sets
+        closed under the ways to form types. That the definition needs no belief is left to judgement, and that all other
+        rules hold in the reading by sets is certified with the atom logic.lambda.set-model.
+  - id: dev.logic.objects.univalence.strokes-and-digits/carried-twice
+    marks: {purpose: join-proofs, capability: apply, about: [logic.typed.univalence], needs: [], world: a type with two
+        elements, load: 2, belief: What is not trivial stays so when repeated.}
+    form: choice
+    question: In a *univalent* universe the proofs of $A = B$ correspond exactly to the equivalences from $A$ to $B$, the
+      functions that can be undone, and carrying along such a proof is applying the function. Let $\mathbf{2}$ be a type
+      with exactly two elements in it, and let $p$ be the proof of $\mathbf{2} = \mathbf{2}$ that belongs to the function
+      which exchanges them. What is $p \cdot p$, the proof that one gets by joining $p$ to itself?
+    options:
+    - It is $p$ again.
+    - It is a third proof, different from $p$ and from the trivial one.
+    - It is the trivial proof.
+    - It does not exist, since $p$ goes from $\mathbf{2}$ to $\mathbf{2}$ already.
+    notes:
+    - What does it do to one of the two elements?
+    - How many functions on two elements can be undone?
+    - ''
+    - Does $p$ end where it begins?
+    answer: 2
+    explanation: Carrying along $p \cdot p$ means to exchange twice, and then everything is where it was. The function that
+      does nothing belongs to the trivial proof. So $p \cdot p$ is trivial, though $p$ is not. The two proofs of $\mathbf{2}
+      = \mathbf{2}$ form a group with two elements.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/StrokesAndDigits.lean
+      declaration: Arche.Drills.Items.StrokesAndDigits.carried_twice
+      scope: 'For every universe that is univalent, which is a hypothesis on a type of proofs of A = B with the rule J and
+        not an axiom, and every type in it with exactly two elements: exactly one proof p exchanges them, p joined to itself
+        is the trivial proof, p is not trivial, and there is no third proof. Joining is made with the rule J, and the proofs
+        form a group with two elements. The sets of natural numbers with the bijections as proofs are such a universe.'

@@ -1,0 +1,44 @@
+id: x.top.connected.few-zeros.solution
+kind: solution
+cluster: top-connected
+status: draft
+title: A zero that is alone is a lowest or a highest point
+gist: Where the sign does not change, a zero is an extreme value, and there the derivatives vanish.
+body: |-
+  *The answer*
+
+  (a) and (b) hold as stated, and the polynomial in (c) has uncountably many real zeros.
+
+  *The argument*
+
+  *Step 1.* Part (a) holds. If $f$ had a negative and a positive value, then $0$ would lie strictly between two values. By [[top.connected.countable-holes]] (b) $f$ would have uncountably many zeros.
+
+  *Step 2.* Part (b) holds. By (a) the value $0$ at $(x_0,y_0)$ is the least or the greatest value of $f$. Let it be the least value. Then $\frac{f(x_0+h,y_0)-f(x_0,y_0)}h$ is at least $0$ for $h>0$ and at most $0$ for $h<0$. So its limit for $h\to0$, the partial derivative with respect to $x$, is $0$. If $0$ is the greatest value, look at $-f$. The same holds for $y$ in place of $x$.
+
+  *Step 3.* The polynomial $x^3-2y^3$ has uncountably many real zeros. It has the value $1$ at $(1,0)$ and the value $-1$ at $(-1,0)$. So (a) shows that its zeros are not countably many. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+solves: x.top.connected.few-zeros
+requires:
+- atom: top.connected.countable-holes
+  capability: apply
+  reason: Part (b) forbids that zero lies strictly between two values.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: The sign
+- id: s2
+  output: Part (b) holds.
+  title: The derivatives
+  after:
+  - s1
+- id: s3
+  output: The polynomial $x^3-2y^3$ has uncountably many real zeros.
+  title: The third polynomial

@@ -1,0 +1,30 @@
+id: x.top.connected.cubics
+kind: problem
+cluster: top-connected
+status: draft
+title: How many kinds of cubic polynomials are there?
+gist: The real cubic polynomials without a multiple root form two pieces, told apart by the number of real roots.
+body: |-
+  To the point $(a,b,c)\in\mathbb R^3$ belongs the polynomial $x^3+ax^2+bx+c$. Let $X\subseteq\mathbb R^3$ be the set of all points whose polynomial has three different roots in the complex numbers.
+
+  (a) Show that the polynomials in $X$ with three real roots form a path connected set, and that those with only one real root do too.
+
+  (b) For a polynomial with the complex roots $r_1,r_2,r_3$ let $\Delta=(r_1-r_2)^2(r_1-r_3)^2(r_2-r_3)^2$. It is known that $\Delta$ is a polynomial in $a,b,c$. Conclude that $X$ is open and has exactly two components.
+
+  (c) A real cubic polynomial with three different real roots is changed gradually into one with a single real root, through real polynomials of the form $x^3+ax^2+bx+c$. Show that on the way there is one with a multiple root.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: top.connected.components
+  capability: read
+  reason: The question asks for the components of an open set in space.
+exercises:
+- atom: top.connected.components
+  capability: apply
+- atom: top.trace.image
+  capability: apply
+cue: hinted
+difficulty:
+- idea

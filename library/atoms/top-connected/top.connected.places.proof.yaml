@@ -1,0 +1,68 @@
+id: top.connected.places.proof
+kind: proof
+cluster: top-connected
+status: draft
+title: Convex pieces, a turned circle, and one walker at a time
+gist: An order on the line gives a convex set, the circle is reduced to the line by turning the first point to one,
+  and in the plane one point moves around the others.
+body: |-
+  *The idea*
+
+  On the line nobody can overtake, and two arrangements with the same order can be moved straight into each other. On the circle the first person can be kept at one place by turning the circle, and the others then stand on an interval. In the plane one person after the other goes to a new place while the others wait.
+
+  *The argument*
+
+  *Step 1.* If a space is the union of disjoint nonempty open sets $V_1,\dots,V_m$, each of which is path connected, then these are its components. By [[top.trace.forward]] $V_i$ is connected. The complement of $V_i$ is a union of open sets, so $V_i$ is open and closed. A connected set that contains a point of $V_i$ is divided by $V_i$ and the complement into two disjoint open parts, so it lies in $V_i$.
+
+  *Step 2.* Let $J$ be $\mathbb R$ or the interval $(0,1)$. Then $F_n(J)$ has $n!$ components, one for each order, and each of them is convex. For a permutation $\sigma$ of $1,\dots,n$ let $V_\sigma$ be the set of all $y\in J^n$ with $y_{\sigma(1)}<y_{\sigma(2)}<\dots<y_{\sigma(n)}$. The numbers of an $n$-tuple of different numbers can be put in order in exactly one way. So the $n!$ sets $V_\sigma$ are disjoint, and their union is $F_n(J)$. Each is open, since it is given by strict inequalities between coordinates, and not empty. If $y,z\in V_\sigma$ and $0\le t\le1$, then $(1-t)y+tz\in V_\sigma$, because inequalities can be multiplied by numbers that are not negative and added, and one of $t$ and $1-t$ is positive. So $V_\sigma$ is convex, hence path connected, and Step 1 applies. For $J=\mathbb R$ this is (a).
+
+  *Step 3.* Part (b) holds. For $n=1$ the space is $S$, which is path connected, and $(n-1)!=1$. Let $n\ge2$. The map
+  $$(z_1,z_2,\dots,z_n)\longmapsto\Bigl(z_1,\frac{z_2}{z_1},\dots,\frac{z_n}{z_1}\Bigr)$$
+  is a homeomorphism from $F_n(S)$ to $S\times F_{n-1}(S\setminus\{1\})$, with the inverse $(w_1,w_2,\dots,w_n)\mapsto(w_1,w_1w_2,\dots,w_1w_n)$. The map $t\mapsto e^{2\pi it}$ is a homeomorphism from $(0,1)$ to $S\setminus\{1\}$. So $F_n(S)$ is homeomorphic to $S\times F_{n-1}((0,1))$. By Step 2 this is the union of the $(n-1)!$ disjoint nonempty open sets $S\times V_\sigma$. Each is path connected, since both factors are. So Step 1 applies. The order of the numbers in $(0,1)$ is the order in which one meets the points $z_2,\dots,z_n$ if one starts at $z_1$ and goes round once.
+
+  *Step 4.* Part (c) holds. Let $x$ and $y$ be two arrangements. Since the plane is infinite, there are $n$ different points $z_1,\dots,z_n$ that are different from all $x_i$ and all $y_j$. Move the first point from $x_1$ to $z_1$ while the others stay, then the second from $x_2$ to $z_2$, and so on. When the point with the number $i$ moves, the others stand at $z_1,\dots,z_{i-1},x_{i+1},\dots,x_n$. These are at most finitely many points, and neither $x_i$ nor $z_i$ is among them. So by [[top.connected.countable-holes]] (a) there is a path from $x_i$ to $z_i$ that avoids them. In the same way one gets from $z$ to $y$. So $F_n(\mathbb R^2)$ is path connected, and it is the only component. $\blacksquare$
+
+  *Remarks*
+
+  Only the finiteness of the set of occupied places was used in Step 4. In $\mathbb R^m$ with $m\ge3$ the same proof works.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: top.connected.places
+requires:
+- atom: top.connected.components
+  capability: apply
+  reason: Disjoint open path connected sets that cover the space are its components.
+- atom: top.connected.building
+  capability: apply
+  reason: The product of connected spaces is connected.
+- atom: top.connected.countable-holes
+  capability: apply
+  reason: In the plane one can walk around finitely many points.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: If a space is the union of disjoint nonempty open sets $V_1,\dots,V_m$, each of which is path connected,
+    then these are its components.
+  title: Pieces are recognised by being open, disjoint and path connected
+- id: s2
+  output: Let $J$ be $\mathbb R$ or the interval $(0,1)$.
+  title: On an open interval
+  after:
+  - s1
+- id: s3
+  output: Part (b) holds.
+  title: On the circle
+  after:
+  - s1
+  - s2
+- id: s4
+  output: Part (c) holds.
+  title: In the plane

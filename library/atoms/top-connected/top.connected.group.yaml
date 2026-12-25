@@ -1,0 +1,30 @@
+id: top.connected.group
+kind: statement
+cluster: top-connected
+status: draft
+title: A group in one piece
+gist: Small steps generate a connected topological group, and a normal subgroup whose points stand apart commutes
+  with everything.
+body: |-
+  Let $G$ be a topological group with the neutral element $1$.
+
+  (a) Suppose that $G$ is connected. Then $G$ has no open subgroup except $G$ itself. If $V$ is a neighbourhood of $1$, then every element of $G$ is a product of finitely many elements of $V$ and inverses of elements of $V$.
+
+  (b) Suppose that $G$ is connected, and let $N$ be a normal subgroup that is discrete with the subspace topology. Then $gn=ng$ for all $g\in G$ and $n\in N$.
+
+  (c) In any topological group the component of $1$ is a closed normal subgroup.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: top.groups.definition
+  capability: read
+  reason: The statement is about topological groups.
+- atom: top.trace.connected
+  capability: read
+  reason: The group is assumed to be connected in the first two parts.
+relations:
+- relation: illuminates
+  target: grp.lie.false-surjective
+  reason: Small steps lead to every element, but one exponential need not be enough.

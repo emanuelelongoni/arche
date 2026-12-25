@@ -1,0 +1,28 @@
+id: x.top.connected.count-holes
+kind: problem
+cluster: top-connected
+status: draft
+title: Six figures told apart by single points
+gist: The number of points that can be removed without cutting a figure is the same for homeomorphic figures.
+body: |-
+  A point $x$ of a space $X$ is *harmless* if $X\setminus\{x\}$ is connected.
+
+  (a) Show that a homeomorphism from $X$ to $Y$ sends harmless points to harmless points and all others to the others.
+
+  (b) Count the harmless points of the intervals $(0,1)$, $[0,1)$ and $[0,1]$, of the letter Y, of the letter X and of a circle. Here Y consists of three segments and X of four, with one common end and no other common points, and all ends belong to the figures. Conclude that no two of the six figures are homeomorphic.
+
+  (c) Show that the circle is not homeomorphic to the plane $\mathbb R^2$ by removing points, although every point of both is harmless.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: top.connected.intervals
+  capability: read
+  reason: It decides what remains of an interval when a point is removed.
+exercises:
+- atom: top.connected.intervals
+  capability: apply
+- atom: top.trace.image
+  capability: apply
+cue: hinted

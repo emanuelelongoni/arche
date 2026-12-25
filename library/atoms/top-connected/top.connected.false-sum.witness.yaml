@@ -1,0 +1,36 @@
+id: top.connected.false-sum.witness
+kind: witness
+cluster: top-connected
+status: draft
+title: The number zero and the fractions that shrink to it
+gist: Every point is a piece of its own, and still zero cannot have a colour that none of the others has.
+body: |-
+  Let $X=\{0,1,\tfrac12,\tfrac13,\dots\}\subseteq\mathbb R$.
+
+  *The pieces are single points*
+
+  Let $a<b$ be two points of $X$. Between them lies a real number that is not in $X$. So by [[top.connected.intervals]] no subset of $X$ that contains $a$ and $b$ is connected. The components of $X$ are the sets with one element, and every function on $X$ is constant on each component.
+
+  *A function that is not continuous*
+
+  Let $f(0)=1$ and $f(\frac1n)=0$ for all $n\ge1$. The sequence $\frac1n$ converges to $0$ in $X$, but the values $f(\frac1n)=0$ do not converge to $f(0)=1$.
+
+  *What fails*
+
+  The component $\{0\}$ is closed but not open. All other components are open. The point $0$ has no path connected neighbourhood, so part (c) of [[top.connected.components]] does not apply. In the space of rational numbers the components are single points too, and not one of them is open.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+refutes: top.connected.false-sum
+requires:
+- atom: top.connected.intervals
+  capability: apply
+  reason: It shows that the components are single points.
+parts:
+- id: the-pieces-are-single-points
+  title: The pieces are single points
+- id: a-function-that-is-not-continuous
+  title: A function that is not continuous
+- id: what-fails
+  title: What fails

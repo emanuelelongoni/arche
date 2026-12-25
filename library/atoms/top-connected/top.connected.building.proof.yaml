@@ -1,0 +1,45 @@
+id: top.connected.building.proof
+kind: proof
+cluster: top-connected
+status: draft
+title: A colour spreads
+gist: In each case a colour is forced on all points, through a common point, by nearness, and along two slices.
+body: |-
+  *The idea*
+
+  A nonempty space is connected exactly if it cannot be painted in two colours, both of them used, so that every point has a neighbourhood in its own colour. So take a colouring, a continuous map $k$ to the discrete space $\{0,1\}$, and show that one colour is forced on everything ([[top.trace.test]]).
+
+  *The argument*
+
+  *Step 1.* Part (a) holds. Let $k$ be a colouring of the union. Its restriction to $A_i$ is a colouring of $A_i$, so $k$ has the value $k(p)$ on all of $A_i$. This holds for each $i$. The union contains $p$ and is not empty.
+
+  *Step 2.* Part (b) holds. Let $k$ be a colouring of $B$. It is constant on $A$, say with the value $0$. Let $b\in B$. There is an open set $U$ of $X$ with $b\in U$ such that $k(x)=k(b)$ for all $x\in U\cap B$. Since $b\in\overline A$, the set $U$ contains a point $a\in A$. So $k(b)=k(a)=0$.
+
+  *Step 3.* Part (c) holds. Let $k$ be a colouring of $X\times Y$, and let $(x,y)$ and $(x',y')$ be two points. The set $X\times\{y\}$ is the image of $X$ under the continuous map $t\mapsto(t,y)$, so by [[top.trace.image]] it is connected. Hence $k(x,y)=k(x',y)$. In the same way $\{x'\}\times Y$ is connected, and $k(x',y)=k(x',y')$. The product is not empty, since neither factor is. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: top.connected.building
+requires:
+- atom: top.trace.test
+  capability: apply
+  reason: A nonempty space is connected exactly if every continuous map to two colours is constant.
+- atom: top.trace.image
+  capability: apply
+  reason: A slice of the product is the continuous image of a factor.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: Through a common point
+- id: s2
+  output: Part (b) holds.
+  title: By nearness
+- id: s3
+  output: Part (c) holds.
+  title: Along two slices

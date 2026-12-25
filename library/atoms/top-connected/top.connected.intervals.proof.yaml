@@ -1,0 +1,48 @@
+id: top.connected.intervals.proof
+kind: proof
+cluster: top-connected
+status: draft
+title: Carry the colour as far as it goes
+gist: The least upper bound of the points up to which the colour has not changed has a colour itself, and its own
+  stretch pushes the bound on.
+body: |-
+  *The idea*
+
+  Paint the set with two colours so that around each point there is a stretch of its own colour. Start at a point $a$ and carry its colour to the right as far as it goes. The least upper bound marks the first place where something could go wrong. But this place has a colour and a stretch of its own.
+
+  *The argument*
+
+  *Step 1.* If $a<c<b$ with $a,b\in E$ and $c\notin E$, then $E$ is not connected. The sets $\{x\in E:x<c\}$ and $\{x\in E:x>c\}$ are open in $E$ and disjoint. The first contains $a$ and the second contains $b$. Their union is $E$, because $c\notin E$.
+
+  *Step 2.* If $E$ has the property, then every continuous map $k:E\to\{0,1\}$ is constant, and so $E$ is connected. Here $\{0,1\}$ has the discrete topology, and $k$ is continuous exactly if each point $x\in E$ has some $\delta>0$ such that $k(y)=k(x)$ for all $y\in E$ with $|y-x|<\delta$.
+
+  Let $a<b$ be points of $E$. By the property $[a,b]\subseteq E$. Let $T$ be the set of all $t\in[a,b]$ such that $k$ is constant on $[a,t]$. It contains $a$ and is bounded by $b$. Let $s$ be its least upper bound. Then $s\in[a,b]\subseteq E$, so there is $\delta>0$ with $k(y)=k(s)$ for all $y\in E$ with $|y-s|<\delta$. By the choice of $s$ there is $t\in T$ with $s-\delta<t\le s$. On $[a,t]$ the map $k$ has the value $k(a)$. Since $|t-s|<\delta$, we get $k(s)=k(t)=k(a)$. So $k$ has the value $k(a)$ on $[a,t]$ and at all points of $[a,b]$ closer to $s$ than $\delta$, and these together contain all points of $[a,b]$ that are less than $s+\delta$. If $s<b$, there would be a point of $T$ greater than $s$. So $s=b$ and $k(b)=k(a)$.
+
+  Two points of $E$ thus always have the same colour. By [[top.trace.test]] the nonempty set $E$ is not the union of two disjoint nonempty open subsets. $\blacksquare$
+
+  *Remarks*
+
+  For a colouring of the fractions between $1$ and $2$ that changes at $\sqrt2$ the same steps can be made. Only the point $s$ is not there.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: top.connected.intervals
+requires:
+- atom: top.trace.test
+  capability: apply
+  reason: Instead of two open pieces one looks at a continuous map to two colours.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: If $a<c<b$ with $a,b\in E$ and $c\notin E$, then $E$ is not connected.
+  title: A missing number divides the set
+- id: s2
+  output: If $E$ has the property, then every continuous map $k:E\to\{0,1\}$ is constant, and so $E$ is connected.
+  title: The colour of the left end reaches the right end

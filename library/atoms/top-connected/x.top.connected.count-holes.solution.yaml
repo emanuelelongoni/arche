@@ -1,0 +1,48 @@
+id: x.top.connected.count-holes.solution
+kind: solution
+cluster: top-connected
+status: draft
+title: None, one, two, three, four, all
+gist: Interior points of a segment cut it, the free ends do not, and in the circle one needs two cuts.
+body: |-
+  *The answer*
+
+  There are $0$, $1$, $2$, $3$ and $4$ harmless points in $(0,1)$, $[0,1)$, $[0,1]$, Y and X, and in the circle all points are harmless. For (c) one removes two points.
+
+  *The argument*
+
+  *Step 1.* Part (a) holds. If $h:X\to Y$ is a homeomorphism, then its restriction to $X\setminus\{x\}$ is a homeomorphism to $Y\setminus\{h(x)\}$. So one of these spaces is connected exactly if the other is.
+
+  *Step 2.* The numbers are as stated. By [[top.connected.intervals]] an interval stays connected without an end, and not without an inner point. This gives $0$, $1$ and $2$. Let $x$ be a point of Y or X that is not a free end. If it is the common end, then the segments without this end are disjoint nonempty sets, and each is open in the rest of the figure, since the other segments are closed. If $x$ is an inner point of a segment, then the part of this segment beyond $x$ and the rest of the figure without $x$ are two disjoint nonempty open parts. So $x$ is not harmless. Without a free end the figure is still the union of segments with a common point, one of them without its free end. By [[top.connected.building]] (a) it is connected. So Y has $3$ harmless points and X has $4$. A circle without one point is the image of the interval $(0,1)$ under $t\mapsto c+r(\cos(\alpha+2\pi t),\sin(\alpha+2\pi t))$, where $c$ is the centre, $r$ the radius and $\alpha$ the direction of the removed point. So all its points are harmless, and they are infinitely many. By (a) two homeomorphic figures have equally many harmless points. So no two of the six figures are homeomorphic.
+
+  *Step 3.* Part (c) holds. By [[top.connected.countable-holes]] (a) the plane without one or two points is path connected, hence connected. So all its points are harmless. The circle without two points is the union of two disjoint nonempty open arcs, so it is not connected. A homeomorphism from the circle to the plane would give one from the circle without two points to the plane without two points. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+solves: x.top.connected.count-holes
+requires:
+- atom: top.connected.intervals
+  capability: apply
+  reason: An interval without an inner point is not connected.
+- atom: top.connected.building
+  capability: apply
+  reason: Segments with a common point have a connected union.
+- atom: top.connected.countable-holes
+  capability: apply
+  reason: The plane is not cut by finitely many points.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: Homeomorphisms respect harmless points
+- id: s2
+  output: The numbers are as stated.
+  title: The six numbers
+- id: s3
+  output: Part (c) holds.
+  title: Two points cut the circle but not the plane

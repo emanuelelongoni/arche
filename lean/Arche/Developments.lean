@@ -317,3 +317,8 @@ import Arche.Developments.PointsWithoutOrigin.Claim4
 import Arche.Developments.PointsWithoutOrigin.Claim5
 import Arche.Developments.PointsWithoutOrigin.Claim6
 import Arche.Developments.PointsWithoutOrigin.Claim7
+import Arche.Developments.CountableLists.Claim1
+import Arche.Developments.CountableLists.Claim2
+import Arche.Developments.CountableLists.Claim3
+import Arche.Developments.CountableLists.Claim4
+import Arche.Developments.CountableLists.Claim5

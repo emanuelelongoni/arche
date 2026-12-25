@@ -1,0 +1,127 @@
+owner: dev.lin.spectral.infinite.one-entry-for-each-number
+piles:
+- name: gaps
+  title: Vectors that measure
+  show: 2
+  place: before "Almost finite"
+  note: '*Which vector could it be?* Read off the values on the lists with a single $1$, one after the other. They are the
+    entries of a list $u$. Then ask whether $u$ lies in the space.'
+  items:
+  - id: dev.lin.spectral.infinite.one-entry-for-each-number/largest-on-unit-lists
+    marks: {purpose: using-products-in-infinite-dimension, capability: apply, about: [ana.measure.riesz], needs: [], world: lists,
+      load: 1}
+    form: numbers
+    question: Let $\ell^2$ consist of the lists $x = (x_0, x_1, \dots)$ of real numbers with a finite sum $\sum x_i^2$,
+      and let $\langle x, y \rangle = \sum x_iy_i$. The largest value of $\sum_i \frac{x_i}{2^i}$ (from $i = 0$) for lists
+      with $\sum x_i^2 = 1$ is the square root of a fraction $\frac ab$ in lowest terms. Find $a$ and $b$.
+    rows:
+    - $a$
+    - $b$
+    answer:
+    - 4
+    - 3
+    explanation: Let $\|x\| = \sqrt{\langle x, x \rangle}$. The sum is $\langle x, u \rangle$ with $u = (1, \frac12, \frac14,
+      \dots)$. It is at most $\|x\|\,\|u\| = \|u\|$, and this is reached for $x = \frac{u}{\|u\|}$. And $\|u\|^2 = 1 + \frac14
+      + \frac1{16} + \dots = \frac43$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/OneEntryForEach.lean
+      declaration: Arche.Drills.Items.OneEntryForEach.largest_on_unit_lists
+      scope: For every list in ℓ² the sum of the x_i/2^i converges. Its largest value for the lists with ∑ x_i² = 1 is √(4/3),
+        it is reached at u/‖u‖ with u = (1, 1/2, 1/4, …), and 4/3 is the only fraction in lowest terms (of natural numbers)
+        with this root. The bound ⟨x, u⟩ ≤ ‖x‖‖u‖ and ‖u‖² = 4/3 are proved too.
+  - id: dev.lin.spectral.infinite.one-entry-for-each-number/which-lists-measure
+    marks: {purpose: using-products-in-infinite-dimension, capability: explain, about: [ana.measure.riesz], needs: [], world: lists,
+      load: 2, belief: 'If the numbers $u_i$ tend to $0$, the sum converges.'}
+    form: choice
+    many: true
+    question: Let $\ell^2$ consist of the lists $x = (x_0, x_1, \dots)$ of real numbers with a finite sum $\sum x_i^2$,
+      and let $\langle x, y \rangle = \sum x_iy_i$. For which of these lists $u$ does the sum $\sum u_ix_i$ converge for
+      every $x$ in $\ell^2$?
+    options:
+    - $u_i = \frac{1}{i+1}$
+    - $u_i = 1$
+    - $u_i = \frac{(-1)^i}{2^i}$
+    - $u_5 = 1$ and all other $u_i = 0$
+    - $u_i = \frac{1}{\sqrt{i+1}}$
+    answer:
+    - 0
+    - 2
+    - 3
+    explanation: If $u$ lies in $\ell^2$, the sum converges, because $|u_ix_i| \le \frac12(u_i^2 + x_i^2)$. This holds for
+      the first, the third and the fourth. The second fails for $x_i = \frac{1}{i+1}$. The last is not in $\ell^2$, because
+      $\sum\frac{1}{i+1}$ is infinite. For $x_i = \frac{1}{\sqrt{i+1}\,\log(i+2)}$, which is in $\ell^2$, the sum is infinite.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/OneEntryForEach.lean
+      declaration: Arche.Drills.Items.OneEntryForEach.which_lists_measure
+      scope: For options 0, 2 and 3 the sum converges for every x in ℓ², and for options 1 and 4 it does not; convergence
+        means that the sums of the first n members have a limit. It converges for every u in ℓ². For u_i = 1 the list 1/(i
+        + 1), and for u_i = 1/√(i + 1) the list 1/(√(i + 1) log(i + 2)), are shown to lie in ℓ² and to give an infinite
+        sum.
+- name: compact
+  title: Eigenvectors or not?
+  show: 2
+  place: before "What takes the place of an eigenvector?"
+  note: '*Look for places that are treated alike.* If an operator multiplies by a function, try a function $f$ that is $0$
+    outside such places. If it multiplies the entries of a list, watch what it does to the lists with a single $1$.'
+  items:
+  - id: dev.lin.spectral.infinite.one-entry-for-each-number/which-have-an-eigenvector
+    marks: {purpose: eigenvectors-in-infinite-dimension, capability: explain, about: [ana.hilbert.false-eigenvalue], needs: [],
+      world: functions, load: 2, belief: In infinite dimension operators that are their own adjoints have no eigenvectors.}
+    form: choice
+    many: true
+    question: Let $V$ consist of the continuous real functions on the interval from $0$ to $1$. Which of these operators
+      on $V$ have an eigenvector, that is, a function $f \ne 0$ with $Tf = \lambda f$ for some real $\lambda$?
+    options:
+    - $(Tf)(t) = t\,f(t)$
+    - $(Tf)(t) = f(1 - t)$
+    - $(Tf)(t) = \int_0^1 f(s)\,ds$
+    - $(Tf)(t) = t^2f(t)$
+    - $(Tf)(t) = \max(t, \tfrac12)\,f(t)$
+    answer:
+    - 1
+    - 2
+    - 4
+    explanation: For the first and the fourth $(t - \lambda)f(t) = 0$ or $(t^2 - \lambda)f(t) = 0$ for all $t$, so $f$ is
+      $0$ except perhaps at one point, and by continuity there too. The constant function $1$ is an eigenvector of the second
+      and of the third. In the last take a function that is $0$ for $t \ge \frac12$ but not everywhere, such as $\max(0,
+      \frac12 - t)$. It is multiplied by $\frac12$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/OneEntryForEach.lean
+      declaration: Arche.Drills.Items.OneEntryForEach.which_have_an_eigenvector
+      scope: 'On the continuous real functions on the interval from 0 to 1 the operators f(1 - t), ∫ f and max(t, 1/2) f(t)
+        have an eigenvector, and t f(t) and t² f(t) have none. The reasons in the explanation are proved. So is the note
+        for this space: multiplication by a continuous function has an eigenvector exactly if the function is constant on
+        some interval of positive length.'
+  - id: dev.lin.spectral.infinite.one-entry-for-each-number/which-are-compact
+    marks: {purpose: eigenvectors-in-infinite-dimension, capability: apply, about: [ana.hilbert.spectral], needs: [], world: lists,
+      load: 1, belief: 'If all entries are bounded, the operator is compact.'}
+    form: choice
+    many: true
+    question: Let $\ell^2$ consist of the lists $x = (x_0, x_1, \dots)$ of real numbers with a finite sum $\sum x_i^2$,
+      and let $\langle x, y \rangle = \sum x_iy_i$. Distances are measured with $\|x\| = \sqrt{\langle x, x \rangle}$. An
+      operator on $\ell^2$ is called compact if it sends each bounded sequence of vectors to a sequence with a convergent
+      subsequence. The operator $T$ multiplies $x_i$ by $a_i$, for all $i$. For which $a$ is $T$ compact?
+    options:
+    - $a_i = \frac{1}{i+1}$
+    - $a_i = 1$ for even $i$ and $0$ for odd $i$
+    - $a_0 = a_1 = a_2 = 5$, and all others $0$
+    - $a_i = 1 + \frac{1}{i+1}$
+    - $a_i = \frac{1}{\log(i+2)}$
+    answer:
+    - 0
+    - 2
+    - 4
+    explanation: $T$ is compact exactly if the numbers $a_i$ tend to $0$. In the second and the fourth case infinitely many
+      of them are at least $1$. The lists with a single $1$ at these places are sent to vectors any two of which have at
+      least the distance $\sqrt2$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/OneEntryForEach.lean
+      declaration: Arche.Drills.Items.OneEntryForEach.which_are_compact
+      scope: With the definition of the drill, by bounded sequences and convergent parts, the operator is compact for options
+        0, 2 and 4 and not for options 1 and 3, and for each option there is such an operator. In general a diagonal operator
+        on ℓ² is compact exactly if its entries tend to 0. The distance of at least √2 between the images of two lists with
+        a single 1 is proved for all places with a_i ≥ 1.

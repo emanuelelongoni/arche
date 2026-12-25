@@ -1,0 +1,25 @@
+id: x.set.maps.constant-on-pieces
+kind: problem
+cluster: set-maps
+status: draft
+title: Constant on every piece
+gist: Being constant can be checked on pieces if the pieces hang together.
+body: |-
+  Let $X=\bigcup_{i\in I}X_i$ with $X_i\ne\varnothing$ for every $i$, and let $f:X\to Y$ be a map that is constant on each piece $X_i$.
+
+  (a) Let $I=\{1,2\}$. Show that $f$ is constant if $X_1\cap X_2\ne\varnothing$, and give an example in which $X_1\cap X_2=\varnothing$ and $f$ is not constant.
+
+  (b) Call two pieces $X_i$ and $X_j$ *neighbours* if $X_i\cap X_j\ne\varnothing$. Suppose that from any piece one can reach any other by going from neighbour to neighbour in finitely many steps. Show that $f$ is constant.
+
+  (c) Suppose that this is not possible for some two pieces $X_k$ and $X_l$. Show that there is a map $f:X\to\{0,1\}$ that is constant on each piece and not constant.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+requires:
+- atom: set.maps.gluing
+  capability: apply
+  reason: Maps on pieces are glued to one map.
+- atom: grp.order.generated-equivalence
+  capability: apply
+  reason: Pieces that hang together are joined by a chain.

@@ -1,0 +1,147 @@
+owner: dev.lin.dual.transpose.all-lamps-on
+piles:
+- name: pull
+  title: Measure afterwards
+  show: 2
+  place: before "What the dual map loses"
+  note: '*Insert and read off.* To measure after a map, write the output of the map with letters and put it into the functional.
+    The numbers in front of the letters are the new functional.'
+  items:
+  - id: dev.lin.dual.transpose.all-lamps-on/pull-a-functional
+    marks: {purpose: dual-map, capability: apply, about: [cat.bidual.pull], needs: [], world: two and three dimensions,
+      load: 1}
+    form: numbers
+    question: 'Let $T : \mathbb{Q}^2 \to \mathbb{Q}^3$ be the map $T(x, y) = (x + 2y,\ 3y,\ x)$, and let $g(a, b, c) = 2a
+      + b - c$. Then $g(T(x, y)) = rx + sy$ for all rational $x$ and $y$.'
+    rows:
+    - What is $r$?
+    - What is $s$?
+    answer:
+    - 1
+    - 7
+    explanation: 'Put it in: $2(x + 2y) + 3y - x = x + 7y$. The row $(2, 1, -1)$ times the matrix of $T$ gives $(1, 7)$.'
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/AllLampsOn.lean
+      declaration: Arche.Drills.Items.AllLampsOn.pull_a_functional
+      scope: g(T(x, y)) = rx + sy holds for all rational x and y exactly when r = 1 and s = 7. It is proved too that the
+        row (2, 1, -1) times the matrix of T is (1, 7).
+  - id: dev.lin.dual.transpose.all-lamps-on/which-direction
+    marks: {purpose: dual-map, capability: explain, about: [cat.bidual.pull], needs: [], world: any vector space, load: 2,
+      belief: Passing to the dual keeps the order of a composition.}
+    form: choice
+    question: 'Let $S : U \to V$ and $T : V \to Y$ be linear maps, and let the star denote the dual map, $T^*(g) = g \circ
+      T$. What is $(T \circ S)^*$?'
+    options:
+    - $T^* \circ S^*$
+    - $S^* \circ T^*$
+    - $T \circ S$
+    - It depends on the bases.
+    answer: 1
+    explanation: For a functional $g$ on $Y$ we have $g \circ (T \circ S) = (g \circ T) \circ S = S^*(T^*(g))$. So $T^*$
+      acts first. The composition $T^* \circ S^*$ makes sense only if functionals on $U$ are functionals on $Y$. Even for
+      $U = V = Y$ it is $(S \circ T)^*$, in general another map. And $T \circ S$ goes from $U$ to $Y$, but its dual map
+      goes from $Y^*$ to $U^*$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/AllLampsOn.lean
+      declaration: Arche.Drills.Items.AllLampsOn.which_direction
+      scope: For all linear maps S and T that can be composed, over every field and without any basis, the dual of T ∘ S
+        is S* ∘ T*. Over every field there are S and T from K² to itself for which it is not T* ∘ S*, and there are S and
+        T for which T ∘ S is injective and its dual is not. That T* ∘ S* cannot be written down for different spaces U and
+        Y is left to the reader.
+- name: solvable
+  title: Is there an obstruction?
+  show: 2
+  place: before "The lamps"
+  note: '*Combine the left sides.* Look for multiples of the equations whose left sides add up to zero. Then the right sides,
+    with the same multiples, must add up to zero too. Ask what each such combination demands of the right side.'
+  items:
+  - id: dev.lin.dual.transpose.all-lamps-on/for-which-c
+    marks: {purpose: solvable-or-obstructed, capability: apply, about: [lin.maps.dual-kernel], needs: [], world: three dimensions,
+      load: 1}
+    form: numbers
+    question: The equations $x + y = 1$, $y + z = 5$ and $x - z = c$ have a solution in rational numbers for exactly one
+      number $c$.
+    rows:
+    - What is $c$?
+    answer:
+    - -4
+    explanation: The first left side minus the second is $x - z$. So $c = 1 - 5 = -4$. For this $c$ there are solutions,
+      for example $x = 1$, $y = 0$, $z = 5$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/AllLampsOn.lean
+      declaration: Arche.Drills.Items.AllLampsOn.for_which_c
+      scope: The three equations have a rational solution exactly when c = -4. The combination of the left sides and the
+        solution (1, 0, 5) are proved too.
+  - id: dev.lin.dual.transpose.all-lamps-on/no-row-no-obstruction
+    marks: {purpose: solvable-or-obstructed, capability: explain, about: [lin.maps.dual-kernel, lin.dual.image], needs: [],
+      world: any matrix, load: 2, belief: Whether a system can be solved is seen only by solving it.}
+    form: yesno
+    question: Let $A$ be a matrix over a field $K$ with $m$ rows. The only row $y$ in $K^m$ with $yA = 0$ is $y = 0$. Must
+      $Ax = b$ have a solution for every column $b$ in $K^m$?
+    answer: true
+    explanation: If $b$ were not reached, some functional would be zero at all $Ax$ and not at $b$. It is given by a row
+      $y$ with $yA = 0$ and $yb \ne 0$. So $y \ne 0$, which was excluded.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/AllLampsOn.lean
+      declaration: Arche.Drills.Items.AllLampsOn.no_row_no_obstruction
+      scope: 'For every matrix A over every field: if only y = 0 has yA = 0, then Ax = b has a solution for every b, and
+        the converse holds too. If b is not reached, there is a row y, not 0, with yA = 0 and yb not 0. A solution exists
+        exactly when yb = 0 for all y with yA = 0.'
+- name: image
+  title: Turned round
+  show: 2
+  place: before "Measuring a part, and measuring a quotient"
+  note: '*Count with annihilators.* In finite dimension an annihilator has as many dimensions as the subspace lacks. Decide
+    first which of the two spaces the subspace lies in.'
+  items:
+  - id: dev.lin.dual.transpose.all-lamps-on/dimensions-of-the-dual
+    marks: {purpose: kernel-and-image-of-dual, capability: apply, about: [lin.maps.dual-kernel, lin.dual.image], needs: [],
+      world: any vector space, load: 2, belief: The kernel of the dual map is as large as the kernel of the map.}
+    form: numbers
+    question: 'Let $T : V \to Y$ be linear with $\dim V = 5$, $\dim Y = 3$ and $\dim \ker T = 3$. Let $T^* : Y^* \to V^*$
+      be its dual map.'
+    rows:
+    - What is $\dim \operatorname{im} T$?
+    - What is $\dim \ker T^*$?
+    - What is $\dim \operatorname{im} T^*$?
+    answer:
+    - 2
+    - 1
+    - 2
+    explanation: The image of $T$ has dimension $5 - 3 = 2$. The kernel of $T^*$ consists of the functionals on $Y$ that
+      vanish on the image of $T$. So this kernel has dimension $3 - 2 = 1$. The image of $T^*$ consists of the functionals
+      on $V$ that vanish on $\ker T$, so it has dimension $5 - 3 = 2$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/AllLampsOn.lean
+      declaration: Arche.Drills.Items.AllLampsOn.dimensions_of_the_dual
+      scope: For every linear map over every field with these three dimensions, the numbers are 2, 1 and 2, and over every
+        field there is such a map. The descriptions of the kernel and the image of the dual map, and the count of the dimension
+        of an annihilator in finite dimension, are proved too.
+  - id: dev.lin.dual.transpose.all-lamps-on/injective-dual
+    marks: {purpose: kernel-and-image-of-dual, capability: apply, about: [lin.dual.image], needs: [], world: polynomials,
+      load: 2, belief: The dual of a surjective map is surjective.}
+    form: choice
+    question: Let $D$ be the derivative, from the space of all polynomials with real coefficients to itself, and $D^*$ its
+      dual map, $D^*(g) = g \circ D$. What is true of $D^*$?
+    options:
+    - It is injective and not surjective.
+    - It is surjective and not injective.
+    - It is both.
+    - It is neither.
+    answer: 0
+    explanation: 'Every polynomial is a derivative, so $D$ is surjective, and $D^*$ is injective. The constants are lost
+      by $D$, so $D$ is not injective, and $D^*$ is not surjective. For example $p \mapsto p(0)$ is not $p \mapsto g(p^\prime)$
+      for any $g$: at the constant $1$ the first is $1$ and the second $0$.'
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/AllLampsOn.lean
+      declaration: Arche.Drills.Items.AllLampsOn.injective_dual
+      scope: For the derivative on all real polynomials the dual map is injective and not surjective, so the other three
+        options are wrong. The derivative is surjective and not injective, and p(0) is not g(p′) for any functional g. For
+        every linear map over a field, the dual map is injective exactly when the map is surjective, and surjective exactly
+        when the map is injective.

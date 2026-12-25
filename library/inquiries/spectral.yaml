@@ -1,0 +1,56 @@
+# What the reader works on alone at the end of the inquiry. The format is in README.md.
+- id: one-row-less
+  title: One row less
+  question: |-
+    Let $A$ be a real symmetric matrix of size $n \ge 2$. Leave out its last row and its last column. What do the eigenvalues of the smaller matrix $B$ know about those of $A$?
+
+    1. For $n = 2$ let $B$ be the number $a$ at the upper left. Where can $a$ lie, if the eigenvalues of $A$ are given?
+    2. Calculate examples for $n = 3$ and $n = 4$, with a computer if you like. Order the eigenvalues of both matrices by size, and write them on one line. Guess a statement for all $n$.
+    3. Prove it. (Take the span $U$ of some eigenvectors of $A$ and the span $W$ of some eigenvectors of $B$, with a $0$ added at the end of each. When must $U$ and $W$ have more than $0$ in common? What do you know there about $\langle Av, v \rangle$?)
+    4. Suppose that somebody gives you two lists of numbers that satisfy your statement. Is there always a matrix $A$ that has them? Begin with a diagonal $B$ and an unknown last column.
+    5. What remains if one leaves out two rows and the same two columns? Or any $k$ of them?
+  good:
+    - "The statement of part 2 also covers eigenvalues that occur more than once."
+    - "The proof counts dimensions, and says for which spans they are enough."
+    - "The answer to part 4 is proved, at least for $n = 2$ and $n = 3$."
+  note: |-
+    Two checks. The matrix with $2, 2, 2$ on the diagonal, $1$ beside it and $0$ in the two corners has the eigenvalues $2 + \sqrt2$, $2$ and $2 - \sqrt2$, and its $B$ has $3$ and $1$. If $A$ has the eigenvalues $1, 0, 0$, then $B$ has the eigenvalue $0$.
+  why: |-
+    *What a part knows about the whole.* An eigenvalue is found by looking at the whole matrix, and still a part of the matrix limits where it can lie. The same argument with spans gives many other bounds for eigenvalues that one has not calculated.
+- id: two-subspaces
+  title: How do two subspaces lie to each other?
+  question: |-
+    Two lines through $0$ have an angle. What do two planes in $\mathbb{R}^4$ have? Let $U$ and $W$ be subspaces of a real inner product space of finite dimension, and let $P$ and $Q$ be the orthogonal projections onto them.
+
+    1. Let $U$ and $W$ be lines in the plane. What does $PQP$ do on $U$?
+    2. When is $PQ = QP$? Describe what this says about $U$ and $W$.
+    3. $PQP$ is self-adjoint and takes $U$ into itself. So $U$ has an orthonormal basis of eigenvectors of $PQP$. Take two different vectors of this basis, and project them onto $W$. What do you notice?
+    4. For two planes in $\mathbb{R}^4$ find an orthonormal basis $u_1, u_2$ of $U$ and an orthonormal basis $w_1, w_2$ of $W$ so that $u_1 \perp w_2$ and $u_2 \perp w_1$. What takes the place of the angle?
+    5. Show that the whole space is a sum of perpendicular lines and planes, each of which is kept by $P$ and by $Q$.
+    6. Two pairs $(U, W)$ and $(U', W')$ are given in the same space. How can you find out whether an orthogonal map takes one to the other?
+  good:
+    - "Part 4 also covers planes that have a line in common, and planes with perpendicular vectors."
+    - "Part 5 says how the lines and planes are found from the eigenvectors."
+    - "What is compared in part 6 is shown to be enough, not only to be necessary."
+  note: |-
+    Two checks. In $\mathbb{R}^4$ let $U$ be spanned by $e_1, e_2$, and $W$ by $e_1 + e_3$ and $e_2 + \sqrt3\,e_4$. Then $PQP$ has on $U$ the eigenvalues $\frac12$ and $\frac14$. For two different lines in the plane that are not perpendicular, $PQ \ne QP$.
+  why: |-
+    *Turn a figure into an operator, and read its eigenvectors.* Camille Jordan studied such angles in 1875. Today one uses them to compare two sets of data, and to say how fast one comes to $U \cap W$ if one projects onto $U$ and onto $W$ in turn.
+- id: eigenvalues-of-a-sum
+  title: The eigenvalues of a sum
+  question: |-
+    Of two real symmetric matrices $A$ and $B$ of size $n$ you know only the eigenvalues. What can you say about the eigenvalues of $A + B$?
+
+    1. What do you know about the sum of all of them? Show that the largest eigenvalue of $A + B$ is at most the largest eigenvalue of $A$ plus the largest eigenvalue of $B$.
+    2. Solve the problem for $n = 2$: which pairs of numbers occur? (Every symmetric matrix of size two is a multiple of $I$ plus a matrix $\begin{pmatrix} x & y \\ y & -x \end{pmatrix}$. What are the eigenvalues of the second one?)
+    3. For $n = 3$ choose two lists of eigenvalues, and let a computer turn the axes of $B$ at random. Draw the two largest eigenvalues of $A + B$ as a point in the plane. What kind of figure appears?
+    4. Look for inequalities that bound the *second* largest eigenvalue of $A + B$. Prove one.
+    5. Order the eigenvalues of $A$ and of $A + B$ by size. How far can each of them move at most, if all eigenvalues of $B$ lie between $-\varepsilon$ and $\varepsilon$?
+  good:
+    - "Part 2 shows that every pair in the answer does occur."
+    - "In part 4 it is said which spans are used, and why they have more than $0$ in common."
+    - "What the pictures suggest is kept apart from what is proved."
+  note: |-
+    Two checks. If $A$ has the eigenvalues $4, 0$ and $B$ has $2, 0$, then $A + B$ has $3 + s$ and $3 - s$, and $s$ can be any number from $1$ to $3$. For $n = 3$, if $A$ and $B$ both have the eigenvalues $1, 0, 0$, then $A + B$ has the eigenvalue $0$.
+  why: |-
+    *Ask for all answers at once.* Hermann Weyl proved the first inequalities of this kind in 1912. Alfred Horn guessed the complete list in 1962. It was proved at the end of the 1990s, by the work of Klyachko and of Knutson and Tao. The proof goes through representations of groups and figures called honeycombs.

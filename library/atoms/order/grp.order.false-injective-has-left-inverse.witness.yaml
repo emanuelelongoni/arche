@@ -2,13 +2,21 @@ id: grp.order.false-injective-has-left-inverse.witness
 kind: witness
 cluster: order
 status: draft
+title: The empty map
+gist: There is no map at all from a set with one element to the empty set.
 body: |-
-  The empty map $\varnothing \to \lbrace 1 \rbrace$ is injective (there are no two points to compare). A left inverse would be a map $\lbrace 1 \rbrace \to \varnothing$, and there is none, since $1$ would need a value.
+  Let $X=\varnothing$ and $Y=\{1\}$. There is exactly one map $f:\varnothing\to\{1\}$, the empty one. It is injective, because there are no two elements to compare. A left inverse would be a map $\{1\}\to\varnothing$. There is none, since $1$ would need a value.
 
-  *Where the argument fails.* At the choice of a point $x_0 \in X$ to which the values outside the image are sent. Here there is a value outside the image and nowhere to send it.
+  *Where the argument fails.* The elements of $Y$ that are not values of $f$ must also be sent somewhere, and the proof sends them all to one element $x_0$ of $X$. Here $1$ is not a value of $f$, and $X$ has no element $x_0$.
 source:
   path: lessons/groups/order/01-sets-families-multisets.md
   first: 407
   last: 415
-refutes: grp.order.false-injective-has-left-inverse
 references: []
+refutes: grp.order.false-injective-has-left-inverse
+lean:
+  path: lean/Arche/Lessons/First/W1Maps/InheritedMore.lean
+  declaration: Arche.Lessons.First.W1Maps.InheritedMore.injective_without_left_inverse
+  scope: There is exactly one map from the empty set to {1}; it is injective, 1 is not a value of it, and there
+    is no map back at all, so no left inverse. The general claim, for all sets X and Y in Lean's lowest universe,
+    is false.

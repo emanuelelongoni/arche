@@ -1,0 +1,21 @@
+id: alg.laws.boolean-operations
+kind: statement
+cluster: alg-laws
+status: draft
+title: What can be computed with zero and one
+gist: One operation on two values is enough to express all others, while minimum and maximum express exactly those
+  that respect the order.
+body: |-
+  Let $n\ge1$.
+
+  (a) Let $x\mid y=1-xy$ on the set $\{0,1\}$. Every map $\{0,1\}^n\to\{0,1\}$ is a term operation of the algebra $\{0,1\}$ with the one operation $\mid$.
+
+  (b) The term operations with $n$ places of the lattice $\{0,1\}$, with the minimum $\wedge$ and the maximum $\vee$, are exactly the maps $f:\{0,1\}^n\to\{0,1\}$ that are not constant and preserve the order: if $u_i\le v_i$ for all $i$, then $f(u)\le f(v)$.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+requires:
+- atom: alg.laws.clone
+  capability: read
+  reason: Know what the term operations of an algebra are.

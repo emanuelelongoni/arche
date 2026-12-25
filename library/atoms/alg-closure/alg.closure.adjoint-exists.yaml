@@ -1,0 +1,31 @@
+id: alg.closure.adjoint-exists
+kind: statement
+cluster: alg-closure
+status: draft
+title: When every question has a best answer
+gist: A map out of a complete lattice can be undone as well as possible exactly if it turns suprema into suprema.
+body: |-
+  Let $L$ be a complete lattice, $Q$ a partially ordered set and $f:L\to Q$ a map. The following are equivalent.
+
+  (a) There is a map $g:Q\to L$ with $f(x)\le y\iff x\le g(y)$ for all $x\in L$ and $y\in Q$.
+
+  (b) $f$ preserves suprema: for each subset $S$ of $L$ the element $f(\sup S)$ is the supremum of $f(S)$ in $Q$.
+
+  If they hold, $g$ is determined by $f$, namely
+  $$g(y)=\sup\{x\in L:f(x)\le y\}.$$
+  This is the greatest $x$ with $f(x)\le y$.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+requires:
+- atom: grp.order.galois-connection
+  capability: read
+  reason: Use the order-preserving form of a Galois connection.
+- atom: grp.order.complete-lattice
+  capability: read
+  reason: Use suprema of arbitrary subsets.
+relations:
+- relation: same-idea-as
+  target: cat.adjunction.freyd
+  reason: There categories take the place of ordered sets, and a condition on size is needed.

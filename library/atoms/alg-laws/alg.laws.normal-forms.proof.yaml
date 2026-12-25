@@ -1,0 +1,61 @@
+id: alg.laws.normal-forms.proof
+kind: proof
+cluster: alg-laws
+status: draft
+title: Multiply out the images
+gist: A word, a function or a finite set tells which product of the images to form, and the laws say what does not
+  matter.
+body: |-
+  *The argument*
+
+  In each case the set belongs to the class: the operations have the required laws. Let $a:X\to M$ be a map to a member of the class.
+
+  *Step 1.* For a monoid $M$ the only homomorphism from the words to $M$ with $x\mapsto a(x)$ is $f(x_1x_2\cdots x_k)=a(x_1)a(x_2)\cdots a(x_k)$, where the empty word goes to $1$. A word is the product of its letters, so a homomorphism must have these values. The map $f$ is a homomorphism, because the operation of $M$ is associative and the products for two words written one after the other are multiplied.
+
+  *Step 2.* For a commutative monoid $M$ the only homomorphism from the functions $m$ to $M$ with $x\mapsto a(x)$ is $f(m)=\prod_{x}a(x)^{m(x)}$. Only finitely many factors differ from $1$, and their order does not matter. The function $m$ is a sum with $m(x)$ summands for each generator $x$, so a homomorphism must have these values. As $M$ is commutative, $\prod a(x)^{m(x)+m'(x)}=\prod a(x)^{m(x)}\cdot\prod a(x)^{m'(x)}$, and the empty product is $1$.
+
+  *Step 3.* For a semilattice $M$ the only homomorphism from the nonempty finite subsets to $M$ with $\{x\}\mapsto a(x)$ is $f(S)=\prod_{x\in S}a(x)$. The set $S$ is the union of the sets $\{x\}$ for $x\in S$, so a homomorphism must have these values. The product does not depend on the order. For $f(S\cup S')=f(S)f(S')$ note that on the right the factors $a(x)$ with $x\in S\cap S'$ occur twice. They can be put next to each other, and $a(x)a(x)=a(x)$. A set with $n$ elements has $2^n-1$ nonempty subsets. $\blacksquare$
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+proves: alg.laws.normal-forms
+requires:
+- atom: alg.laws.free-algebra
+  capability: apply
+  reason: Show for each target that there is exactly one homomorphism with given values at the generators.
+- atom: grp.foundations.generalised-associativity
+  capability: apply
+  reason: In an associative operation a product of several factors needs no brackets.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: For a monoid $M$ the only homomorphism from the words to $M$ with $x\mapsto a(x)$ is $f(x_1x_2\cdots x_k)=a(x_1)a(x_2)\cdots
+    a(x_k)$, where the empty word goes to $1$.
+  title: Words
+- id: s2
+  output: For a commutative monoid $M$ the only homomorphism from the functions $m$ to $M$ with $x\mapsto a(x)$
+    is $f(m)=\prod_{x}a(x)^{m(x)}$.
+  title: Multiplicities
+- id: s3
+  output: For a semilattice $M$ the only homomorphism from the nonempty finite subsets to $M$ with $\{x\}\mapsto
+    a(x)$ is $f(S)=\prod_{x\in S}a(x)$.
+  title: Finite sets
+hypotheses:
+- hypothesis: the target is commutative, in (b) and (c)
+  used_in:
+  - s2
+  - s3
+- hypothesis: the target satisfies xx = x, in (c)
+  used_in:
+  - s3
+lean:
+  path: lean/Arche/Lessons/First/W2Laws/NormalForms.lean
+  declaration: Arche.Lessons.First.W2Laws.NormalForms.normal_forms
+  scope: All three parts, with existence, the formula for the homomorphism and its uniqueness as in the three steps,
+    and the number 2^n − 1. Classes are given by Mathlib's structures for monoids and commutative monoids, and a
+    semilattice is a commutative semigroup with xx = x; the functions X → ℕ, whose operation is addition, are written
+    multiplicatively as a monoid. The product over a nonempty finite set is formed in the semilattice with a neutral
+    element added and shown to lie in the semilattice.

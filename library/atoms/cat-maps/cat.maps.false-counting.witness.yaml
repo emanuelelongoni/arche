@@ -1,0 +1,57 @@
+id: cat.maps.false-counting.witness
+kind: witness
+cluster: cat-maps
+status: draft
+title: Two objects with four arrows each way
+gist: Constant maps, two identities and two maps that are not injective give equal counts without an isomorphism.
+body: |-
+  *The category*
+
+  Take two objects $A$ and $B$, both with the underlying set $\{0,1,2\}$. Let $f$ be the function on this set with
+  $$f(0)=0,\quad f(1)=0,\quad f(2)=1.$$
+  As arrows allow the following functions, and no others:
+
+  - from $A$ to $A$ and from $B$ to $B$ the identity function and the three constant functions,
+  - from $A$ to $B$ and from $B$ to $A$ the function $f$ and the three constant functions.
+
+  Composites stay in the list. If one of two functions is constant, so is the composite. And $f\circ f$ is constant with the value $0$, since $f(f(2))=f(1)=0$. So this is a category [[cat.examples.concrete-laws]].
+
+  *The count*
+
+  There are two objects, and between any two of them, equal or not, there are four arrows. So for $X=A$ and for $X=B$ there are as many arrows $X\to A$ as arrows $X\to B$. But no arrow from $A$ to $B$ is injective, so none has an inverse. Hence $A$ and $B$ are not isomorphic.
+
+  *Where the argument breaks*
+
+  Equal numbers give a bijection from the arrows $X\to A$ to the arrows $X\to B$ for each $X$ separately. The isomorphism in [[cat.maps.known-by-maps]] is the image of the identity of $A$, and it has an inverse because the bijections respect composition. Here they cannot respect it. For finite groups the claim is true all the same [[grp.products.hom-counts-determine-group]]: every homomorphism is a quotient map followed by an injective one, and this allows one to count the injective homomorphisms alone.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+refutes: cat.maps.false-counting
+requires:
+- atom: cat.examples.concrete-laws
+  capability: apply
+  reason: Check that a list of functions with identities and composites is a category.
+- atom: cat.iso.isomorphic
+  capability: read
+  reason: Show that no arrow from A to B has an inverse.
+relations:
+- relation: contrasts-with
+  target: cat.maps.known-by-maps
+  reason: There the bijections respect composition, and here they cannot.
+- relation: contrasts-with
+  target: grp.products.hom-counts-determine-group
+  reason: For finite groups equal counts are enough.
+parts:
+- id: the-category
+  title: The category
+- id: the-count
+  title: The count
+- id: where-the-argument-breaks
+  title: Where the argument breaks
+lean:
+  path: lean/Arche/Lessons/First/W3Maps/KnownByMaps.lean
+  declaration: Arche.Lessons.First.W3Maps.KnownByMaps.falseCounting
+  scope: The category on two objects with the allowed functions of the prose, exactly four arrows between any two
+    objects, no injective arrow from A to B, no isomorphism, no family of bijections that respects composition,
+    and the negation of the refuted claim for small categories. The closing remark on finite groups is not formalised.

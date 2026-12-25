@@ -1,0 +1,98 @@
+# The mathematics that the reading states in its own prose and that no atom holds, with its certificates (R16).
+- id: m1
+  place: The opening and its pause
+  claim: >-
+    Let N = {0,1,2,...} and d(n) = 2n. For every map k : N -> N with k(2n) = n for all n (whatever its values at the odd numbers) k o d = id. For no map k : N ->
+    N at all is d o k = id. With halving h (rounded down) d(h(7)) = 6, and d(h(m)) = m exactly if m is even. (Compare the certificate of set.maps.eg-doubling.)
+  lean:
+    path: lean/Arche/Developments/TheWayBack/Claim1.lean
+    declaration: Arche.Developments.TheWayBack.Claim1.certificate
+    scope: 'All parts of the claim, for doubling and halving (rounded down) on the natural numbers. Also proved: the values of a left inverse of doubling at the odd
+      numbers may be prescribed at will, and there are infinitely many left inverses.'
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m2
+  place: '"Beforehand", the paragraph after the picture'
+  claim: >-
+    Let h : N -> N be halving, rounded down. A map s : N -> N satisfies h o s = id exactly if for every n the value s(n) is 2n or 2n+1. So n -> 2n and n -> 2n+1 are
+    two right inverses, and for every set A of numbers there is one that takes the even number for n in A and the odd one for n not in A.
+  lean:
+    path: lean/Arche/Developments/TheWayBack/Claim2.lean
+    declaration: Arche.Developments.TheWayBack.Claim2.certificate
+    scope: 'All parts of the claim, for every map s from N to N and every set A of natural numbers. Also proved: the two named right inverses are different.'
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m3
+  place: '"Both", the sentence before the note'
+  claim: >-
+    For all sets X, Y and maps f : X -> Y: if f has a left inverse g and a right inverse h, then g = h, by g = g o (f o h) = (g o f) o h = h; every left inverse of
+    f and every right inverse of f is equal to g. So there is exactly one left inverse and exactly one right inverse.
+  lean:
+    path: lean/Arche/Developments/TheWayBack/Claim3.lean
+    declaration: Arche.Developments.TheWayBack.Claim3.certificate
+    scope: All parts of the claim, for all sets X and Y and every map f that has a left inverse g and a right inverse h, with each equation of the line stated separately.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m4
+  place: The figure at "send it back to where it came from" and the two pictures beside it
+  claim: >-
+    Every injective map from a set with 2 elements to a set with 4 elements has exactly 4 left inverses. The four maps drawn in the picture of arrows, with the values
+    (0,0,2) in three places, (0,2,3) in four places, (0,0,1) in two places and (1,0,2) in three places, are in this order neither injective nor surjective, injective
+    only, surjective only, bijective.
+  lean:
+    path: lean/Arche/Developments/TheWayBack/Claim4.lean
+    declaration: Arche.Developments.TheWayBack.Claim4.certificate
+    scope: The count 4 is proved for every injective map from any set with 2 elements to any set with 4 elements, and the map drawn, with the values 0 and 2, is shown
+      to be injective. For the four maps in the picture of arrows, with the listed values, injectivity and surjectivity are each proved or refuted as stated.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m5
+  place: The problem "A secret code"
+  claim: >-
+    For a digit k (0 to 9) let c_k(d) be the last digit of k d. c_3 turns 2, 0, 2, 6 into 6, 0, 6, 8. c_k is injective on the ten digits exactly for k = 1, 3, 7,
+    9, with the lists of codes given in the solution; for even k the digits 0 and 5 both have the code 0, for k = 5 the digits 0 and 2. If c_k is injective, it is
+    surjective because the set of digits is finite, so some digit m has c_k(m) = 1, and then c_m(c_k(d)) = d for all digits d, by m(kd) = (km)d. For k = 3 this m
+    is 7.
+  lean:
+    path: lean/Arche/Developments/TheWayBack/Claim5.lean
+    declaration: Arche.Developments.TheWayBack.Claim5.certificate
+    scope: All parts of the claim, with the digits as the elements of Fin 10 and the code as the remainder of the product k d on division by 10. That an injective
+      code is surjective is derived from the finiteness of the set of digits, and the decoding from m(kd) = (km)d. That a message can be read exactly if the code
+      is injective is not part of the theorem.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m6
+  place: The problem "Injective, without naming an element"
+  claim: >-
+    For every map f : X -> Y of sets, f is injective if and only if for every set S and all maps u, v : S -> X with f o u = f o v one has u = v. It is enough to demand
+    this for a set S with one element.
+  lean:
+    path: lean/Arche/Developments/TheWayBack/Claim6.lean
+    declaration: Arche.Developments.TheWayBack.Claim6.certificate
+    scope: All parts of the claim, for all sets X and Y and every map f, with S in any universe. The second part is proved for every set S with exactly one element.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer

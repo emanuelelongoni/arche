@@ -1,0 +1,56 @@
+id: x.set.numbers.wrong-sum.solution
+kind: solution
+cluster: set-numbers
+status: draft
+title: A mean with weights
+gist: The result is a weighted mean of the two numbers, and the denominators are the weights.
+body: |-
+  *The answer*
+
+  (a) $\frac12$ and $\frac11$ would give $\frac23$, and $\frac24$ and $\frac11$ would give $\frac35$.
+
+  *The argument*
+
+  *Step 1.* The class of $(a,b)\oplus(c,d)$ depends on the pairs and not only on their classes. We have $(1,2)\oplus(1,1)=(2,3)$ and $(2,4)\oplus(1,1)=(3,5)$. Here $\frac12=\frac24$, but $\frac23\ne\frac35$, since $10\ne9$.
+
+  *Step 2.* If $\frac ab<\frac cd$, then $\frac ab<\frac{a+c}{b+d}<\frac cd$. The assumption says $ad<cb$. So $a(b+d)=ab+ad<ab+cb=(a+c)b$, which is the first inequality. And $(a+c)d=ad+cd<cb+cd=c(b+d)$, which is the second.
+
+  *Step 3.* Every $z$ with $x<z<y$ occurs. The number $\frac{z-x}{y-z}$ is positive. Write it as $\frac vu$ with integers $u,v>0$. Then $u(z-x)=v(y-z)$, so $ux+vy=(u+v)z$. Let $q>0$ be an integer such that $qx$ and $qy$ are integers. Write $x=\frac{uqx}{uq}$ and $y=\frac{vqy}{vq}$. Then $\oplus$ gives $\frac{q(ux+vy)}{q(u+v)}=z$. $\blacksquare$
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+solves: x.set.numbers.wrong-sum
+requires:
+- atom: set.numbers.rationals
+  capability: apply
+  reason: The order of two fractions with positive denominators is tested by multiplying crosswise.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The class of $(a,b)\oplus(c,d)$ depends on the pairs and not only on their classes.
+  title: It depends on the fraction
+- id: s2
+  output: If $\frac ab<\frac cd$, then $\frac ab<\frac{a+c}{b+d}<\frac cd$.
+  title: Between the two
+- id: s3
+  output: Every $z$ with $x<z<y$ occurs.
+  title: Every number between
+hypotheses:
+- hypothesis: the denominators are positive
+  used_in:
+  - s1
+  - s2
+  - s3
+- hypothesis: $x<z<y$
+  used_in:
+  - s3
+lean:
+  path: lean/Arche/Lessons/First/W1Numbers/Rationals.lean
+  declaration: Arche.Lessons.First.W1Numbers.Rationals.wrong_sum_solution
+  scope: Parts (a), (b) and (c), with the numbers and the weights v/u = (z-x)/(y-z) of the text. The rational numbers
+    here are Lean's own, not the classes built for set.numbers.rationals-work. Nothing is left out.

@@ -1,0 +1,60 @@
+id: logic.typed.univalence.proof
+kind: proof
+cluster: logic-typed
+status: draft
+title: Turn the equivalence into an equality
+gist: The inverse of eqv gives the equality, and then the rule J reduces everything to the identity.
+body: |-
+  *Step 1.* Statement (a) holds. Let $e:A\simeq B$ be an equivalence with the function $f$. Since $\operatorname{eqv}$ is an equivalence, there is $p:A=_{\mathsf U}B$ with $\operatorname{eqv}(p)=e$. Equal equivalences have equal functions, with equal values. The function of $\operatorname{eqv}(p)$ is $p_*$, and so $p_*a=f\,a$ for all $a:A$.
+
+  *Step 2.* Statement (b) holds. We show for every $p:A=_{\mathsf U}B$ that the operation $m'$ obtained by transport satisfies $m'(p_*a,p_*a')=p_*(m(a,a'))$. By the rule J it is enough to treat $\operatorname{refl}_A$. Then every transport computes to the identity, and both sides are $m(a,a')$. With $p_*a=f\,a$ the equation follows. Every $b:B$ is equal to $f\,a$ for some $a:A$, since $f$ is an equivalence. So if $m$ is commutative, then $m'(f\,a,f\,a')=f(m(a,a'))=f(m(a',a))=m'(f\,a',f\,a)$, and this is the claim for all elements of $B$. For the associative law one argues in the same way with three elements.
+
+  *Step 3.* Statement (c) holds. Let $f:\mathbf 2\to\mathbf 2$ be the function that exchanges $\mathsf{tt}$ and $\mathsf{ff}$. It is an equivalence, because $f(f\,b)=b$ for both elements $b$. By (a) there is $p:\mathbf 2=_{\mathsf U}\mathbf 2$ with $p_*\mathsf{tt}=\mathsf{ff}$. If there were an element of $p=\operatorname{refl}_{\mathbf 2}$, then $p_*\mathsf{tt}=(\operatorname{refl}_{\mathbf 2})_*\mathsf{tt}$, and the right side computes to $\mathsf{tt}$. So $\mathsf{ff}=\mathsf{tt}$, and by [[logic.typed.disjoint]] this gives an element of $\bot$. $\blacksquare$
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+proves: logic.typed.univalence
+requires:
+- atom: logic.typed.paths
+  capability: apply
+  reason: Transport, and the rule that equal proofs carry in the same way.
+- atom: logic.typed.disjoint
+  capability: apply
+  reason: The two truth values are different.
+- atom: logic.typed.equivalence
+  capability: apply
+  reason: The function of eqv(p) is the transport along p.
+steps:
+- id: s1
+  output: Statement (a) holds.
+  title: An equality for each equivalence
+- id: s2
+  output: Statement (b) holds.
+  title: Operations are carried over
+  after:
+  - s1
+- id: s3
+  output: Statement (c) holds.
+  title: The exchange of the two truth values
+  after:
+  - s1
+lean:
+  path: lean/Arche/Lessons/First/W1Types/Univalence.lean
+  declaration: Arche.Lessons.First.W1Types.Univalence.univalence
+  scope: 'Parts (a), (b) and (c), by the three steps of the prose, for every univalent universe in the following
+    sense, together with an instance. A universe is a Lean type of names, with a type for each name and a type of
+    equations A = B with refl. The rule J with its computation is assumed only for a class of admissible families
+    and statements over the triples (A, B, p); assumed admissible are the families used in the proof: the transport
+    for the types themselves and for the operations X×X→X, the equivalences, and the two statements that J reduces
+    to refl (the function of eqv(p) is the transport; the operation carried over fits the transport). J for all
+    Lean families would make the equations Lean''s equality and univalence impossible. The theorem is thus about
+    readings, not about derivations in the formal system: equality by computation, and equations between elements,
+    between equivalences and between proofs of A = B, are equality in Lean, so small types behave as sets, and closure
+    of the universe under the type formers is neither assumed nor shown. In (b) the operation m'' is the transported
+    one, and the associative and the commutative law are carried over as in the prose: every element of B is f(a)
+    for some a. In (c) the type 2 is any type of the universe with exactly two elements. The last part of the theorem
+    proves that the hypotheses can hold: the subsets of ℕ with the bijections as equations and the functorial families
+    as admissible ones, where J is moving along an arrow as in logic.typed.groupoids (a), form a univalent universe
+    that contains {0,1}. The example on strokes and binary numbers is not formalised; the two laws it uses are those
+    in (b).'

@@ -2,9 +2,13 @@ id: cat.cancel.epi
 kind: definition
 cluster: cat-cancel
 status: draft
+title: Epimorphisms
+gist: An arrow is epic if it can be cancelled when it is applied first.
 body: |-
-  An arrow f : A → B is epic (an epimorphism) if, for every object Y and g, h :
-  B → Y, the equation g ∘ f = h ∘ f implies g = h.
+  An arrow $f:A\to B$ of a category is *epic*, or an *epimorphism*, if for every object $Y$ and all arrows $g,h:B\to Y$
+  $$g\circ f=h\circ f\quad\text{implies}\quad g=h.$$
+
+  So an arrow out of $B$ is known as soon as its composite with $f$ is known. The definition is that of a monic arrow with all arrows reversed.
 source:
   path: library/sources/S.p084-087.cancel.json
   part: epi

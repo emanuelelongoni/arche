@@ -1,0 +1,53 @@
+# Two theorems, one idea: difference quotients that settle at one pace. Every strut is a true dependence.
+alt: >-
+  At the top stand two theorems, the slope of a limit and the slope of an integral with a parameter. Under each stands a room that says that the difference quotients settle at one pace, on the left for all steps, on the right for all x. Both of these rest on the ground room that a bound for the slopes bounds the change. The right one rests also on closeness at one pace on a closed rectangle. The slope of a limit rests also on the theorem that two limits may be exchanged. The slope of an integral rests also on the fact that areas pass to a uniform limit.
+caption: 'Both proofs use difference quotients that settle at one pace: on the left for all steps, on the right for all $x$. Under both stands the bound for the change. On the right the map shows a second way: we took the mean value theorem, but the bound for the function $f(s, x) - s\,\partial_tf(t, x)$ of $s$ does it as well, and it holds for vectors, too.'
+height: {wide: 520, narrow: 590}
+ground: {wide: 375, narrow: 420}
+rooms:
+  limit:
+    text: 'The slope<br>of a limit'
+    wide: [25, 80, 26, 96]
+    narrow: [24, 84, 40, 108]
+    tone: goal
+  parameter:
+    text: 'The slope of<br>an integral'
+    wide: [75, 80, 28, 96]
+    narrow: [76, 84, 42, 108]
+    tone: goal
+  steps:
+    text: 'One pace<br>for all steps'
+    wide: [33, 258, 26, 92]
+    narrow: [32, 285, 34, 104]
+  points:
+    text: 'One pace<br>for all $x$'
+    wide: [64, 258, 24, 92]
+    narrow: [67, 285, 30, 104]
+  late:
+    text: 'Two limits<br>may be<br>exchanged'
+    wide: [11, 460, 20, 116]
+    narrow: [12, 520, 23, 140]
+    tone: ground
+  bound:
+    text: 'Slopes<br>bound the<br>change'
+    wide: [37, 460, 20, 116]
+    narrow: [38, 520, 23, 140]
+    tone: ground
+  rectangle:
+    text: 'Closeness on<br>a closed<br>rectangle'
+    wide: [63, 460, 21, 116]
+    narrow: [63.5, 520, 23, 140]
+    tone: ground
+  areas:
+    text: 'Areas pass<br>to a limit'
+    wide: [89, 460, 20, 116]
+    narrow: [88, 520, 22, 140]
+    tone: ground
+struts:
+  - [late, limit, 12, 0]
+  - [bound, steps, 12, 0]
+  - [steps, limit, 13, 0]
+  - [bound, points, 12, 0]
+  - [rectangle, points, 12, 0]
+  - [points, parameter, 13, 0]
+  - [areas, parameter, 12, 0]

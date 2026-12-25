@@ -1,0 +1,65 @@
+id: x.alg.structures.cycle.solution
+kind: solution
+cluster: alg-structures
+status: draft
+title: One step reaches everything
+gist: The orbit of a single element is the whole algebra, so a homomorphism is known from one value.
+body: |-
+  *Answer*
+
+  (a) $\varnothing$ and $C_n$. (b) As stated. (c) There is one exactly if $m$ divides $n$, and then there are $m$ of them.
+
+  *The argument*
+
+  *Step 1.* The subalgebras of $C_n$ are $\varnothing$ and $C_n$. The empty set is closed under $f$, and there is no symbol with $0$ places. If a subalgebra contains $x$, it contains $x+1,x+2,\ldots$, and these are all elements of $\mathbb Z/n$.
+
+  *Step 2.* A relation $\alpha$ on $C_n$ is a congruence exactly if there is a positive divisor $d$ of $n$ such that $x\mathrel\alpha y$ means $x\equiv y\pmod d$. For such $d$ the relation is well defined on $\mathbb Z/n$, it is an equivalence relation, and adding $1$ on both sides respects it. Conversely let $\alpha$ be a congruence. Applying $f$ several times gives: if $x\mathrel\alpha y$, then $x+k\mathrel\alpha y+k$ for all $k\ge0$, and so for all $k$, since $k$ counts only modulo $n$. So $x\mathrel\alpha y$ if and only if $x-y\in H$, where $H$ is the class of $0$. The set $H$ is a subgroup of $\mathbb Z/n$: it contains $0$, and if $x,y\in H$, then $x\mathrel\alpha0\mathrel\alpha y$ gives $x-y\in H$. The subgroups of $\mathbb Z/n$ are the sets $d\mathbb Z/n\mathbb Z$ for the positive divisors $d$ of $n$.
+
+  *Step 3.* There are homomorphisms $C_n\to C_m$ exactly if $m$ divides $n$, and then there are $m$ of them. Let $g$ be one. From $g(x+1)=g(x)+1$ we get $g(k)=g(0)+k$ for $k\ge0$. For $k=n$ this says $g(0)=g(0)+n$ in $\mathbb Z/m$, so $m$ divides $n$. Conversely, if $m$ divides $n$, then for each $c\in\mathbb Z/m$ the rule $x\mapsto c+x$ is well defined on $\mathbb Z/n$ and respects $f$. Different $c$ give different values at $0$. $\blacksquare$
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+solves: x.alg.structures.cycle
+requires:
+- atom: alg.universal.variety
+  capability: apply
+  reason: Apply the definitions of subalgebra, congruence and homomorphism to one operation with one place.
+- atom: alg.structures.homomorphisms
+  capability: apply
+  reason: Two homomorphisms that agree at one point agree on a subalgebra, which is everything.
+parts:
+- id: answer
+  title: Answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The subalgebras of $C_n$ are $\varnothing$ and $C_n$.
+  title: Subalgebras
+- id: s2
+  output: A relation $\alpha$ on $C_n$ is a congruence exactly if there is a positive divisor $d$ of $n$ such that
+    $x\mathrel\alpha y$ means $x\equiv y\pmod d$.
+  title: Congruences
+  after:
+  - s1
+- id: s3
+  output: There are homomorphisms $C_n\to C_m$ exactly if $m$ divides $n$, and then there are $m$ of them.
+  title: Homomorphisms
+  after:
+  - s1
+hypotheses:
+- hypothesis: n and m are at least 1
+  used_in:
+  - s1
+  - s2
+  - s3
+  note: For n = 0 one would get the integers, where the empty set, the up-sets and more congruences appear.
+lean:
+  path: lean/Arche/Lessons/First/W2Structures/Cycle.lean
+  declaration: Arche.Lessons.First.W2Structures.Cycle.cycle
+  scope: 'For n ≥ 1 all three parts: the subalgebras of C_n are the empty set and C_n; a relation is a congruence
+    exactly if it is congruence modulo a positive divisor d of n, and each such d gives one (stated on integer representatives);
+    for m ≥ 1 a homomorphism C_n → C_m exists exactly if m divides n, and then there are m. The three steps of the
+    prose are followed, with the class of 0 as a subgroup and g(k) = g(0) + k; that the subgroups of ℤ are cyclic
+    is taken from Mathlib.'

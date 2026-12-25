@@ -1,0 +1,33 @@
+id: logic.typed.heyting
+kind: definition
+cluster: logic-typed
+status: draft
+title: Heyting algebras
+gist: An order in which one can say and, or, false and if, where a implies b is the largest element that together
+  with a lies below b.
+body: |-
+  A *Heyting algebra* is a set $H$ with a partial order $\le$ such that
+
+  - there are a least element $0$ and a greatest element $1$;
+  - any two elements $a,b$ have a greatest lower bound $a\land b$ and a least upper bound $a\lor b$;
+  - for all $a,b\in H$ there is an element $a\to b$ such that for every $c\in H$
+  $$c\le a\to b\quad\text{if and only if}\quad c\land a\le b.$$
+
+  So $a\to b$ is the largest element whose greatest lower bound with $a$ lies below $b$. One writes $\neg a$ for $a\to0$.
+
+  *Two values.* The set $\{0,1\}$ with $0<1$ is a Heyting algebra, and $a\to b$ is given by the table of truth values.
+
+  *Three values.* On $\{0,\frac12,1\}$ with the usual order $a\land b$ is the smaller and $a\lor b$ the larger of the two. If $a\le b$, then $a\to b=1$, and otherwise $a\to b=b$. So $\neg\frac12=0$, and
+  $$\tfrac12\lor\neg\tfrac12=\tfrac12\ne1.$$
+
+  *Open sets.* Call a set $U\subseteq\mathbb R$ *open* if with each of its points $x$ it contains an interval $(x-r,x+r)$ with $r>0$. The open sets, ordered by $\subseteq$, form a Heyting algebra. The operations $\land$ and $\lor$ are intersection and union, and $U\to V$ is the union of all open sets $W$ with $W\cap U\subseteq V$. So $\neg U$ is the largest open set that does not meet $U$. For $U=\{x:x>0\}$ it is $\{x:x<0\}$, and the point $0$ lies neither in $U$ nor in $\neg U$.
+
+  *What it is for.* A classical statement has one of two values. In a Heyting algebra a statement may have other values, and the rules of proof without the law of the excluded middle still hold. So such an algebra can show that something has no proof by these rules.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+requires:
+- atom: logic.sentences.values
+  capability: recognise
+  reason: The two truth values are the smallest example.

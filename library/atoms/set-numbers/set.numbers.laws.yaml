@@ -1,0 +1,25 @@
+id: set.numbers.laws
+kind: statement
+cluster: set-numbers
+status: draft
+title: The laws of calculation follow from counting
+gist: Every rule for sums, products and order of natural numbers is proved by induction from the two lines that
+  define them.
+body: |-
+  For all $k,m,n\in\mathbb N$ the following hold.
+
+  (a) $(k+m)+n=k+(m+n)$ and $m+n=n+m$ and $m+0=m$. If $m+k=n+k$, then $m=n$. If $m+n=0$, then $m=n=0$.
+
+  (b) $(k\cdot m)\cdot n=k\cdot(m\cdot n)$ and $m\cdot n=n\cdot m$ and $m\cdot1=m$ and $k\cdot(m+n)=k\cdot m+k\cdot n$. If $m\cdot n=0$, then $m=0$ or $n=0$.
+
+  (c) The relation $\le$ is a total order. That is, $m\le m$. If $m\le n$ and $n\le m$, then $m=n$. If $k\le m$ and $m\le n$, then $k\le n$. And $m\le n$ or $n\le m$.
+
+  (d) If $m<n$, then $m+k<n+k$. If moreover $k\ne0$, then $m\cdot k<n\cdot k$. And $m<n$ holds exactly if $m+1\le n$.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+requires:
+- atom: set.numbers.arithmetic
+  capability: read
+  reason: The laws are about the sum, the product and the order defined there.

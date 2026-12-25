@@ -1,0 +1,23 @@
+id: set.numbers.false-powers
+kind: refuted-claim
+cluster: set-numbers
+status: draft
+title: What is defined by the same pattern obeys the same laws
+gist: Powers are repeated products as products are repeated sums, but the order of the two numbers matters.
+body: |-
+  Sums are repeated steps, products are repeated sums, and powers are repeated products: $m^0=1$ and $m^{s(n)}=m^n\cdot m$. Sums and products satisfy $m+n=n+m$ and $m\cdot n=n\cdot m$. So $m^n=n^m$ and $(k^m)^n=k^{(m^n)}$ for all natural numbers $k,m,n$.
+
+  *Why it is tempting*
+
+  The recursion for powers looks like the recursion for products with the sign $+$ replaced by the sign $\cdot$, and the proofs for products seem to go through with the same replacement.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+requires:
+- atom: set.numbers.laws
+  capability: recognise
+  reason: The laws of sums and products suggest a law for powers.
+parts:
+- id: why-it-is-tempting
+  title: Why it is tempting

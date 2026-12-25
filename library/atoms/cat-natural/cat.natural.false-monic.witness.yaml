@@ -1,0 +1,36 @@
+id: cat.natural.false-monic.witness
+kind: witness
+cluster: cat-natural
+status: draft
+title: The rotations of a triangle disappear
+gist: The group with three elements lies in the symmetric group on three letters, and becomes trivial when that
+  group is made abelian.
+body: |-
+  Let $F$ be the functor $G\mapsto G^{\mathrm{ab}}$ from groups to abelian groups [[cat.natural.abelianisation]], and let $i:A_3\to S_3$ be the inclusion. It is injective, and so it is monic: if $i\circ g=i\circ h$, then $g(x)=h(x)$ for every $x$.
+
+  The group $A_3$ is abelian, so $A_3^{\mathrm{ab}}$ has three elements. The derived subgroup of $S_3$ is $A_3$. So every element $i(x)$ lies in the derived subgroup, and $F(i)$ sends every element to the neutral element.
+
+  Let $u$ be the identity of $A_3^{\mathrm{ab}}$ and let $v$ be the homomorphism from $A_3^{\mathrm{ab}}$ to itself that sends everything to the neutral element. Then $u\ne v$ and $F(i)\circ u=F(i)\circ v$. So $F(i)$ is not monic.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+refutes: cat.natural.false-monic
+requires:
+- atom: cat.natural.abelianisation
+  capability: apply
+  reason: The functor that makes groups abelian, and its effect on a homomorphism.
+- atom: grp.solvable.eg-derived-subgroup-of-symmetric-groups
+  capability: apply
+  reason: The derived subgroup of $S_3$ is $A_3$.
+- atom: cat.cancel.mono
+  capability: apply
+  reason: Test cancelling with two homomorphisms.
+lean:
+  path: lean/Arche/Lessons/First/W3Natural/Groups.lean
+  declaration: Arche.Lessons.First.W3Natural.Groups.falseMonic
+  scope: 'Every sentence of the witness, with the functor constructed for the abelianisation: i is injective and
+    monic, the abelianisation of A₃ has three elements, the derived subgroup of S₃ is A₃, F(i) is constant, u and
+    v differ and F(i) does not distinguish them, so F(i) is not monic. The last part is the negation of the claim
+    for all functors. The derived subgroup and the commutativity of A₃ are settled by going through the permutations.
+    The counterexample is formalised for groups in the lowest universe.'

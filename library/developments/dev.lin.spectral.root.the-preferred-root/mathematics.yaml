@@ -1,0 +1,90 @@
+# The mathematics that the reading states in its own prose and that no atom holds, with its certificates (R16).
+- id: m1
+  place: The opening, the guess and "The root"
+  claim: For every real t the matrix with the rows (cos t, sin t), (sin t, -cos t) has the square I, and there are infinitely many such matrices. The real
+    2 by 2 matrices R whose square is T = ((5,4),(4,5)) are exactly ((2,1),(1,2)), ((1,2),(2,1)) and the negatives of these two. The first is (T + 3I)/4
+    and is the only one of the four that is positive.
+  lean:
+    path: lean/Arche/Developments/PreferredRoot/Claim1.lean
+    declaration: Arche.Developments.PreferredRoot.Claim1.certificate
+    scope: All parts of the claim. The four roots are also shown to be different, and among them exactly the first is positive. That the matrices with cos
+      t and sin t are the reflections in the lines through 0 is left to the reader.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m2
+  place: '"Operators that are not negative" and the margin note on the zero'
+  claim: Let T be a positive operator on a real or complex inner product space of finite dimension (self-adjoint with <Tv,v> >= 0 for all v). If <Tv,v>
+    = 0 for a vector v, then Tv = 0.
+  lean:
+    path: lean/Arche/Developments/PreferredRoot/Claim2.lean
+    declaration: Arche.Developments.PreferredRoot.Claim2.certificate
+    scope: The whole claim, for every inner product space of finite dimension over the real or the complex numbers, the zero space included.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m3
+  place: '"Products and order", the product'
+  claim: Let S and T be positive operators on a real or complex inner product space of finite dimension. ST is positive if and only if ST = TS.
+  lean:
+    path: lean/Arche/Developments/PreferredRoot/Claim3.lean
+    declaration: Arche.Developments.PreferredRoot.Claim3.certificate
+    scope: The whole claim, both directions, for every inner product space of finite dimension over the real or the complex numbers.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m4
+  place: '"Products and order", the examples'
+  claim: 'For A = ((1,0),(0,0)) and B = ((2,1),(1,1)): 0 <= A <= B, and B^2 - A^2 = ((4,3),(3,2)) has determinant -1 and is not positive. For A = ((1,0),(0,0))
+    and B = ((0,0),(0,1)) neither A <= B nor B <= A. The matrix ((1,2),(2,1)) is not positive.'
+  lean:
+    path: lean/Arche/Developments/PreferredRoot/Claim4.lean
+    declaration: Arche.Developments.PreferredRoot.Claim4.certificate
+    scope: All parts of the claim. A real matrix is called positive if it is symmetric and its form has no negative value, and A <= B says that B - A is
+      positive.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m5
+  place: The problem "A cloud of points and its shape"
+  claim: Let x_1,...,x_m be vectors of R^n, m at least 1, and Cv = (1/m) sum <v,x_i> x_i. Then <Cv,v> = (1/m) sum <x_i,v>^2, C is positive, and C is invertible
+    if and only if the x_i span R^n. If C is invertible and W is the inverse of its positive root, then (1/m) sum <v, W x_i> W x_i = v for all v.
+  lean:
+    path: lean/Arche/Developments/PreferredRoot/Claim5.lean
+    declaration: Arche.Developments.PreferredRoot.Claim5.certificate
+    scope: All parts of the claim, for every n and every m at least 1. It is also proved that C has exactly one positive root and that this root is invertible
+      when C is. The average of the points need not be 0. Part (b) of the problem, the direction in which the cloud is widest, is not part of this claim.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m6
+  place: The problem "A stretch and a turn"
+  claim: Let A be an invertible real n by n matrix. There is exactly one pair of an orthogonal matrix Q and a positive (symmetric, no negative eigenvalue)
+    matrix P with A = QP. P is the positive root of A^T A. QP = PQ if and only if A^T A = A A^T. For A = ((1,-2),(2,1)), P is sqrt(5) I. For A = ((0,2),(1,0)),
+    P = ((1,0),(0,2)) and Q = ((0,1),(1,0)).
+  lean:
+    path: lean/Arche/Developments/PreferredRoot/Claim6.lean
+    declaration: Arche.Developments.PreferredRoot.Claim6.certificate
+    scope: All parts of the claim, for every n. It is also proved that the positive matrices are exactly the symmetric ones without a negative eigenvalue.
+      For the first example only P is stated, as in the claim; that Q is then a turn is left to the reader.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer

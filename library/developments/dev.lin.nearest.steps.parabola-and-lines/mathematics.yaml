@@ -1,0 +1,79 @@
+# The mathematics that the reading states in its own prose and that no atom holds, with its certificates (R16).
+- id: m1
+  place: The opening
+  claim: Among all real numbers a, b the integral of (x^2 - a - bx)^2 from -1 to 1 is least exactly for a = 1/3, b = 0, and half of this least integral
+    is 4/45.
+  lean:
+    path: lean/Arche/Developments/ParabolaAndLines/Claim1.lean
+    declaration: Arche.Developments.ParabolaAndLines.Claim1.certificate
+    scope: The whole claim. The integral, as a function of a and b, is not larger than any other value exactly if a = 1/3 and b = 0, and half of the least
+      integral is 4/45.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m2
+  place: '"The lengths of what is left"'
+  claim: Vectors v_1,...,v_k of a real or complex inner product space are independent if and only if the determinant of the k by k table with the entries
+    <v_j,v_i> is not 0.
+  lean:
+    path: lean/Arche/Developments/ParabolaAndLines/Claim2.lean
+    declaration: Arche.Developments.ParabolaAndLines.Claim2.certificate
+    scope: The whole claim, for real and complex inner product spaces of any dimension and every k, also k = 0.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m3
+  place: The problem "Determinants of plus and minus one"
+  claim: For an n by n matrix A, n at least 1, with all entries 1 or -1, |det A| is at most n^(n/2), with equality if and only if the columns are perpendicular
+    to each other. There are such matrices with equality for n = 2 and n = 4. For n = 3 the determinant is 0, 4 or -4, and 4 occurs. If n is at least 3
+    and equality holds, n is divisible by 4.
+  lean:
+    path: lean/Arche/Developments/ParabolaAndLines/Claim3.lean
+    declaration: Arche.Developments.ParabolaAndLines.Claim3.certificate
+    scope: The whole claim. That the columns are perpendicular means that any two different columns have the product 0. The bound and the case of equality
+      are proved for every n at least 1, the examples are given for n = 2, 3 and 4, and the last part says only that 4 divides n, not that such matrices
+      exist for these n.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m4
+  place: The problem "Where are the roots?"
+  claim: Let p be a real polynomial of degree n at least 1 with integral of p q from -1 to 1 equal to 0 for all real polynomials q of smaller degree. Then
+    p has n different real roots, all strictly between -1 and 1. For n = 3 and highest coefficient 1 it is x^3 - (3/5) x.
+  lean:
+    path: lean/Arche/Developments/ParabolaAndLines/Claim4.lean
+    declaration: Arche.Developments.ParabolaAndLines.Claim4.certificate
+    scope: 'The whole claim. The set of the real roots has n elements, and each of them lies strictly between -1 and 1. For n = 3 and highest coefficient
+      1 it is proved in both directions: x^3 - (3/5) x has the property, and no other polynomial has it. That such polynomials exist for every n is not
+      stated.'
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m5
+  place: The problem "A distance made of determinants"
+  claim: Let v_1,...,v_k be independent in a real or complex inner product space, let v be a vector and d its distance from their span. With G the determinant
+    of the table of all products, G(v_1,...,v_k,v) = G(v_1,...,v_k) d^2. The distance of (1,0,0) from the plane spanned by (1,1,0) and (0,1,1) in real space
+    is 1/sqrt(3).
+  lean:
+    path: lean/Arche/Developments/ParabolaAndLines/Claim5.lean
+    declaration: Arche.Developments.ParabolaAndLines.Claim5.certificate
+    scope: The whole claim. The distance is the greatest lower bound of the distances from the points of the span. It is also proved that G(v_1,...,v_k)
+      is not 0 for independent vectors, so that one may divide by it.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer

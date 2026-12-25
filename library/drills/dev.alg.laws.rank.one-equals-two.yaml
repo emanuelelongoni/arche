@@ -1,0 +1,128 @@
+owner: dev.alg.laws.rank.one-equals-two
+piles:
+- name: count
+  title: Count the homomorphisms
+  show: 2
+  place: after the pause on the field with two elements
+  note: '*One free value for each generator.* If the target belongs to the class and has $c$ elements, there are $c$ choices
+    for each of them, and the choices do not disturb each other.'
+  items:
+  - id: dev.alg.laws.rank.one-equals-two/from-two-to-three
+    marks: {purpose: count-homomorphisms, capability: apply, about: [alg.laws.rank], needs: [], world: groups, load: 1,
+      belief: The number of homomorphisms is the product of the two numbers.}
+    form: numbers
+    question: A group is *free* on some of its elements if each choice of values for these, in any group, comes from exactly
+      one homomorphism. A free group on $n$ elements has $64$ homomorphisms to the group with two elements. Find $n$, and
+      the number of its homomorphisms to the group with three elements.
+    rows:
+    - $n$
+    - homomorphisms to the group with three elements
+    answer:
+    - 6
+    - 729
+    explanation: For each of the $n$ elements one chooses one of two values, so there are $2^n$ homomorphisms, and $2^6
+      = 64$. To the group with three elements there are $3^6 = 729$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/OneEqualsTwo.lean
+      declaration: Arche.Drills.Items.OneEqualsTwo.from_two_to_three
+      scope: 'For every group that is free on n different elements: 64 homomorphisms to a group with two elements force
+        n = 6, and then there are 729 to each group with three elements. In general there are 2^n and 3^n. A free group
+        on 6 elements exists and has these numbers.'
+  - id: dev.alg.laws.rank.one-equals-two/is-there-a-finite-one
+    marks: {purpose: count-homomorphisms, capability: recognise, about: [alg.laws.rank], needs: [], world: any, load: 2,
+      belief: Every class contains small finite examples.}
+    form: choice
+    many: true
+    question: In which of these classes is there a *finite* algebra with at least two elements?
+    options:
+    - the commutative rings with $1$
+    - the vector spaces over the rational numbers
+    - the sets with an operation for which $xy = yx$ and $xx = x$
+    - the sets with a map $f$ to themselves for which $f(f(x)) = x$
+    - the sets $A$ with a bijection from the pairs of elements of $A$ to $A$
+    notes:
+    - ''
+    - Look at the multiples of an element.
+    - ''
+    - ''
+    - Count the pairs.
+    answer:
+    - 0
+    - 2
+    - 3
+    explanation: Take the remainders modulo $2$, then the set $\{0, 1\}$ with the smaller of two numbers, and then two elements
+      with the identity as $f$. A vector space over the rational numbers with an element $v \neq 0$ contains the infinitely
+      many multiples $v, 2v, 3v, \dots$. In the last class a finite set with $c$ elements has $c \cdot c$ pairs, and $c
+      \cdot c = c$ gives $c \le 1$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/OneEqualsTwo.lean
+      declaration: Arche.Drills.Items.OneEqualsTwo.is_there_a_finite_one
+      scope: 'The first, third and fourth classes contain a finite algebra with at least two elements, by the examples in
+        the explanation. The other two contain none: the multiples of a vector v ≠ 0 over the rational numbers are all different,
+        and c · c = c gives c ≤ 1.'
+- name: parcels
+  title: Packing and unpacking
+  show: 2
+  place: after the remark on modules
+  note: '*Everything is a parcel.* Whoever knows both halves of a parcel knows the parcel, and whoever knows the parcel
+    knows both halves. One half alone is not enough.'
+  items:
+  - id: dev.alg.laws.rank.one-equals-two/another-way-to-pack
+    marks: {purpose: pack-and-unpack, capability: apply, about: [alg.laws.false-rank], needs: [], world: whole numbers,
+      load: 1, belief: Two numbers cannot be packed into one without loss.}
+    form: numbers
+    question: 'Each number $1, 2, 3, \dots$ is in exactly one way a power of $2$ times an odd number. So $m(x, y) = 2^x
+      (2y + 1) - 1$ packs two numbers from $0, 1, 2, \dots$ into one. Let $l$ and $r$ unpack: $l(m(x, y)) = x$ and $r(m(x,
+      y)) = y$. Find these numbers.'
+    rows:
+    - $m(1, 4)$
+    - $l(23)$
+    - $r(23)$
+    answer:
+    - 17
+    - 3
+    - 1
+    explanation: $m(1, 4) = 2 \cdot 9 - 1 = 17$. For the other two write $23 + 1 = 24 = 2^3 \cdot 3$. So $x = 3$, and $2y
+      + 1 = 3$ gives $y = 1$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/OneEqualsTwo.lean
+      declaration: Arche.Drills.Items.OneEqualsTwo.another_way_to_pack
+      scope: The three numbers, for all l and r that unpack. Every number 1, 2, 3, … is in exactly one way a power of 2
+        times an odd number, so m is a bijection from the pairs to 0, 1, 2, …, and such l and r exist.
+  - id: dev.alg.laws.rank.one-equals-two/on-which-elements
+    marks: {purpose: pack-and-unpack, capability: recognise, about: [alg.laws.false-rank], needs: [], world: parcels, load: 2,
+      belief: The number of free generators is always determined.}
+    form: choice
+    many: true
+    question: 'Let $m$ have two places and $l$ and $r$ one, with the laws $l(m(x, y)) = x$, $r(m(x, y)) = y$ and $m(l(x),
+      r(x)) = x$. In the class of all algebras with these laws let $F$ be free on the one element $z$: to each value for
+      $z$ in such an algebra there is exactly one homomorphism. On which of these lists of elements is $F$ free as well,
+      so that their values may be chosen freely and determine the homomorphism?'
+    options:
+    - $l(z)$
+    - $l(l(z)),\ r(l(z)),\ r(z)$
+    - $z,\ l(z)$
+    - $m(z, z)$
+    - $m(r(z), l(z))$
+    notes:
+    - Does this determine the value of $z$?
+    - ''
+    - Is the second value still free?
+    - Compare $l$ and $r$ of this element.
+    - ''
+    answer:
+    - 1
+    - 4
+    explanation: In the second, send $z$ to $m(m(a, b), c)$, where $a, b, c$ are the values that are wanted. In the last,
+      $m(r(z), l(z))$ goes to $d$ exactly when $z$ goes to $m(r(d), l(d))$. The value of $l(z)$ alone leaves $r(z)$ open.
+      The values of $z$ and $l(z)$ cannot be chosen independently. And $u = m(z, z)$ satisfies $l(u) = r(u)$, which not
+      every element does.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/OneEqualsTwo.lean
+      declaration: Arche.Drills.Items.OneEqualsTwo.on_which_elements
+      scope: For every algebra F that is free on z in this class, F is free on the second and the last list, and not on
+        the first, third and fourth. The reasons in the explanation are proved for all algebras of the class.

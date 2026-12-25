@@ -1,0 +1,73 @@
+# The mathematics that the reading states in its own prose and that no atom holds, with its certificates (R16).
+- id: m1
+  place: '"One way to make, one way to use" and "Paths"'
+  claim: >-
+    With an identity type given only by refl and the rule J (an inductive family with values in Type, used only through its recursor): symmetry, f x = f y, 0 + n
+    = n, joining, the four laws, transport and its two properties. Reuse the certificate of logic.typed.paths. Also (p q)^-1 = q^-1 p^-1 and (p^-1)^-1 = p.
+  lean:
+    path: lean/Arche/Developments/FingerOnTheCorner/Claim1.lean
+    declaration: Arche.Developments.FingerOnTheCorner.Claim1.certificate
+    scope: All parts of the claim, for all types and families, with the types C and the elements d that the page names. The type of an equation is the inductive type
+      of logic.typed.paths with values in Type, used only through its recursor J. The certificate depends on no axioms at all. That the same terms have their types
+      in the calculus of the library is not covered, and the picture of a landscape is not formalised.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m2
+  place: '"The sheet"'
+  claim: >-
+    Rule J in groupoids for families of sets, with uniqueness; the arrow (refl_x, q) from (x, x, refl_x) to (x, y, q); one object with a group as arrows; the four
+    turns of a square acting on corners: transport along a quarter moves every corner; the number of turns that fix a corner, a diagonal, the centre is 1, 2, 4. Reuse
+    the certificates of logic.typed.groupoids and logic.typed.false-one-proof.
+  lean:
+    path: lean/Arche/Developments/FingerOnTheCorner/Claim2.lean
+    declaration: Arche.Developments.FingerOnTheCorner.Claim2.certificate
+    scope: 'All parts of the claim. The value at (x, y, q) is shown to be the image of d(x) under the map of the arrow (refl_x, q). That this choice fits with all
+      arrows is proved by the argument of the page: (refl_x, q) and then (u, v) is the same as (u, u) and then (refl_x'', q''). The sheet is the square with the corners
+      (±1, ±1), its turns act on the real plane, and the diagonals are taken as lines. That these four are all the turns of the plane that bring the square back to
+      its place is not proved, nor is anything said about turning the sheet over.'
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m3
+  place: '"And the number 3?"'
+  claim: >-
+    Hedberg's theorem, by the argument of the page, for an identity type used only through its recursor J: from a function giving (x = y) + not (x = y) for all x,
+    y, any two elements of a = a' are equal. In the reading by groupoids: in a groupoid with an element k(x, y) of Hom(x, y) for all x, y with an arrow between them
+    that is respected by all arrows (k is an element of the family Hom, i.e. v k(x,y) = k(x',y') u for all arrows u, v), all Hom sets have at most one element.
+  lean:
+    path: lean/Arche/Developments/FingerOnTheCorner/Claim3.lean
+    declaration: Arche.Developments.FingerOnTheCorner.Claim3.certificate
+    scope: All parts of the claim. Hedberg's theorem is proved by the argument of the page, with q = k(x, x)⁻¹ · k(x, y), for a type of equations used only through
+      J; it is applied to the natural numbers and to 3 = 3. For groupoids it is proved from k and also from a function that decides and is respected by all arrows,
+      so that the place of the sheet has no such function. The part about equations is the theorem equations of the file, which depends on no axioms.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m4
+  place: The problem "Two ways of joining"
+  claim: >-
+    Eckmann and Hilton: two operations with the same neutral element that satisfy the exchange law are equal and commutative. There is a group in which x y is not
+    y x. (That refl = refl has the second operation: state and prove it for an identity type used through J, if cheap, otherwise say in the scope that it is quoted.)
+  lean:
+    path: lean/Arche/Developments/FingerOnTheCorner/Claim4.lean
+    declaration: Arche.Developments.FingerOnTheCorner.Claim4.certificate
+    scope: 'All parts of the claim, by the two substitutions of the page. Also proved, for the type of equations used only through J: the elements of refl_a = refl_a
+      have a second way of joining, side by side, with the same neutral element and the exchange law, so any two of them can be exchanged; here the laws are elements
+      of types of equations. The group in which x y is not y x is that of the permutations of three things, and each such group gives a world with one thing in which
+      the order of the arrows matters. The remark on loops and spheres in a space is not covered.'
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer

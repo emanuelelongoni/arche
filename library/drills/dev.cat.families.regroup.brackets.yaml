@@ -1,0 +1,185 @@
+owner: dev.cat.families.regroup.brackets
+piles:
+- name: components
+  title: What do the components decide?
+  show: 1
+  place: after "can lie above each other"
+  note: '*Ask for the first component and for the second.* If one answer is missing, look for a reason why it does not matter
+    in this case.'
+  items:
+  - id: dev.cat.families.regroup.brackets/when-one-is-enough
+    marks: {purpose: compare-components, capability: apply, about: [cat.pairing.components], needs: [], world: sets, load: 2,
+      belief: One component is enough as soon as something is small.}
+    form: choice
+    many: true
+    question: 'For two maps $u, v : S \to X \times Y$ of sets it is known that they have the same first component. Which
+      further fact makes sure that $u = v$?'
+    options:
+    - $X$ has exactly one element
+    - $Y$ has exactly one element
+    - $S$ has exactly one element
+    - $S$ is empty
+    - $u$ and $v$ have the same second component
+    notes:
+    - What does the first component tell then?
+    - ''
+    - Take two points with the same first entry.
+    - ''
+    - ''
+    answer:
+    - 1
+    - 3
+    - 4
+    explanation: If $u$ and $v$ differ, they differ in the second component at some element of $S$, and then $Y$ has at
+      least two elements. So it is enough that $Y$ has one element, or that $S$ has none. If the second components agree
+      as well, then $u = v$. If $X$ has one element, the first component says nothing at all. And if $S$ has one element,
+      $u$ and $v$ are two points, which can have the same first entry.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/Brackets.lean
+      declaration: Arche.Drills.Items.Brackets.when_one_is_enough
+      scope: 'The whole key, with sets of any size: the three right options force u = v, and each of the two wrong ones
+        has a counterexample. Also, for given sets the first component is enough exactly if S is empty, X is empty or Y
+        has at most one element.'
+- name: side-by-side
+  title: Which work is done where?
+  show: 2
+  place: after "leaves the component of the other alone"
+  note: '*Draw the wires.* Follow what happens to the first entry from the beginning to the end, and then do the same for
+    the second.'
+  items:
+  - id: dev.cat.families.regroup.brackets/follow-the-wires
+    marks: {purpose: pair-or-product-of-maps, capability: apply, about: [cat.pairing.times-after-pair], needs: [], world: integers,
+      load: 2, belief: 'The maps $\langle f, g \rangle$ and $f \times g$ are the same thing.'}
+    form: numbers
+    question: Let $f(x) = x + 1$, $g(x) = x^2$ and $h(x) = 2x$ be maps of the integers. Here $\langle f, g \rangle(x) =
+      (f(x), g(x))$ and $(f \times g)(x, y) = (f(x), g(y))$. Compute.
+    rows:
+    - The first entry of $\langle f, g \rangle(h(3))$
+    - The second entry of $(f \times g)(3, 4)$
+    - The second entry of $(f \times g)(\langle h, f \rangle(5))$
+    - The sum of the entries of $(f \times 1)((h \times f)(2, 3))$, where $1$ changes nothing
+    answer:
+    - 7
+    - 16
+    - 36
+    - 9
+    explanation: $h(3) = 6$, and $f(6) = 7$. In $(f \times g)(3, 4) = (4, 16)$ each map has its own entry. $\langle h, f
+      \rangle(5) = (10, 6)$, and $g(6) = 36$. In the last line $h \times f$ makes $(4, 4)$ out of $(2, 3)$, and $f \times
+      1$ makes $(5, 4)$ out of this. The sum is $9$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/Brackets.lean
+      declaration: Arche.Drills.Items.Brackets.follow_the_wires
+      scope: The four numbers, and the intermediate values of the explanation.
+  - id: dev.cat.families.regroup.brackets/same-arrow
+    marks: {purpose: pair-or-product-of-maps, capability: apply, about: [cat.pairing.interchange], needs: [], world: functions,
+      load: 2, belief: 'If the same letters occur, the composite is the same.'}
+    form: choice
+    many: true
+    question: Let $f$, $g$ and $h$ be functions from the real numbers to the real numbers, and let $1$ be the function that
+      changes nothing. Here $\langle a, b \rangle(x) = (a(x), b(x))$ and $(a \times b)(x, y) = (a(x), b(y))$. Which are
+      equal to $\langle h \circ f, g \rangle$ for all $f$, $g$ and $h$?
+    options:
+    - $(h \times 1) \circ \langle f, g \rangle$
+    - $(h \times g) \circ \langle f, 1 \rangle$
+    - $\langle f, g \rangle \circ h$
+    - $(h \times h) \circ \langle f, g \rangle$
+    - $((h \circ f) \times g) \circ \langle 1, 1 \rangle$
+    notes:
+    - ''
+    - ''
+    - Which function is done first here?
+    - What happens to $g(x)$?
+    - ''
+    answer:
+    - 0
+    - 1
+    - 4
+    explanation: Compare the two components at $x$. In the first, second and fifth case they are $h(f(x))$ and $g(x)$. In
+      the third they are $f(h(x))$ and $g(h(x))$, and in the fourth $h(f(x))$ and $h(g(x))$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/Brackets.lean
+      declaration: Arche.Drills.Items.Brackets.same_arrow
+      scope: 'The whole key: the three right composites are equal to <h o f, g> for all functions, and for each of the two
+        others there are functions for which it is not. Also the components of these two, as in the explanation.'
+- name: brackets
+  title: How many respect the questions?
+  show: 2
+  place: after "forget the projections"
+  note: '*Ask what the bijection has to keep.* Sometimes it is every entry, sometimes one, sometimes none. Then count, and
+    try the smallest sets too.'
+  items:
+  - id: dev.cat.families.regroup.brackets/keep-the-entries
+    marks: {purpose: one-translation, capability: apply, about: [cat.families.comparison], needs: [], world: pairs, load: 2,
+      belief: Every bijection between two products is as good as every other.}
+    form: numbers
+    question: Let $X$ have two elements. There are $24$ bijections from the set of pairs $X \times X$ to itself. How many
+      of them satisfy the condition in the line, for all pairs?
+    rows:
+    - Both entries stay the same
+    - The new first entry is the old second one, and the new second entry the old first one
+    - The first entry stays the same
+    answer:
+    - 1
+    - 1
+    - 4
+    explanation: If both entries stay, every pair stays. If both are exchanged, each pair goes to its mirror image. If only
+      the first entry must stay, the two pairs with a given first entry may change places or not, for each of the two first
+      entries, and $2 \cdot 2 = 4$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/Brackets.lean
+      declaration: Arche.Drills.Items.Brackets.keep_the_entries
+      scope: The three numbers and the 24, for every set with two elements. The one bijection of the first line is the identity,
+        and that of the second sends each pair to its mirror image.
+  - id: dev.cat.families.regroup.brackets/cancel-a-factor
+    marks: {purpose: products-like-numbers, capability: apply, about: [cat.families.regroup], needs: [], world: finite sets,
+      load: 2, belief: What multiplies like numbers can be divided like numbers.}
+    form: yesno
+    question: Let $X$, $Y$ and $Z$ be finite sets, and suppose that there is a bijection between $X \times Y$ and $X \times
+      Z$. Must $Y$ and $Z$ have equally many elements?
+    answer: false
+    explanation: 'If $X$ is empty, both products are empty, whatever $Y$ and $Z$ are. If $X$ has $n \ge 1$ elements, the
+      answer is yes: from $n \cdot |Y| = n \cdot |Z|$ it follows that $|Y| = |Z|$.'
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/Brackets.lean
+      declaration: Arche.Drills.Items.Brackets.cancel_a_factor
+      scope: The answer no, with a counterexample whose X is empty. Also, if X is empty both products are empty, whatever
+        Y and Z are, and if X is a finite set that is not empty, Y and Z have equally many elements.
+- name: nothing
+  title: What is the product of nothing?
+  show: 1
+  place: after "respects all projections"
+  note: '*Look for the end.* A product of no factors has exactly one arrow from every object. In an order this means that
+    everything lies below it.'
+  items:
+  - id: dev.cat.families.regroup.brackets/empty-products
+    marks: {purpose: empty-product, capability: apply, about: [cat.products.empty-terminal], needs: [], world: orders, load: 2,
+      belief: The product of no factors is always $1$.}
+    form: numbers
+    question: In each line one arrow goes from $a$ to $b$ if the relation holds between them, and none otherwise. Which
+      object has exactly one arrow from every object, and so is the product of no factors?
+    rows:
+    - The positive divisors of $12$, $a$ divides $b$
+    - The integers $0, 1, 2, \dots$, with $b = ac$ for some integer $c$
+    - The integers from $1$ to $10$, $a \le b$
+    - The subsets of $\{1, 2, 3\}$, $a \subseteq b$. (Give the number of elements of the subset.)
+    answer:
+    - 12
+    - 0
+    - 10
+    - 3
+    explanation: All divisors of $12$ divide $12$. Every integer divides $0$, since $0 = a \cdot 0$. All numbers from $1$
+      to $10$ are at most $10$. Every subset of $\{1, 2, 3\}$ is contained in $\{1, 2, 3\}$. The products of two objects
+      are here the greatest common divisor, the smaller number and the intersection, and in each case the object that was
+      found changes nothing if it is multiplied with another one.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/Brackets.lean
+      declaration: Arche.Drills.Items.Brackets.empty_products
+      scope: In each line the object named is the only one with exactly one arrow from every object, and in every category
+        this is the same as being a product of no factors. Also the products of two objects that the explanation names,
+        and that a product of a with the object that was found is a.

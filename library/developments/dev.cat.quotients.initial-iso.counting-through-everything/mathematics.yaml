@@ -1,0 +1,125 @@
+# The mathematics that the reading states in its own prose and that no atom holds, with its certificates (R16).
+- id: m1
+  place: The opening and "Two ends"
+  claim: 'Call a set X with an element x and a map s : X -> X a system, and call a map f with f(x) = y and f(s(z)) = t(f(z))
+    for all z an arrow from (X,x,s) to (Y,y,t). The systems with these arrows form a category in which the natural numbers
+    with 0 and n -> n+1 are initial. The arrow to (X,x,s) sends n to s^n(x). There is no arrow from the seven weekdays,
+    with the start Monday and the next day as step, to the numbers with start 1 and doubling as step.'
+  lean:
+    path: lean/Arche/Developments/CountingThrough/Claim1.lean
+    declaration: Arche.Developments.CountingThrough.Claim1.certificate
+    scope: The whole claim. The arrow from the numbers is found for systems in any universe. Also, after seven steps Monday
+      comes again, doubling never comes back to its start, and the week is not initial.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m2
+  place: The first pause of "Two ends"
+  claim: A set is initial among all sets with all maps if and only if it is empty, and terminal if and only if it has exactly
+    one element.
+  lean:
+    path: lean/Arche/Developments/CountingThrough/Claim2.lean
+    declaration: Arche.Developments.CountingThrough.Claim2.certificate
+    scope: The whole claim, for every set.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m3
+  place: '"An end among the rings"'
+  claim: For every ring R the integers n with n.1_R = 0 are the multiples of one of them. If 1 = 0 in R and there is a homomorphism
+    from R to S, then 1 = 0 in S.
+  lean:
+    path: lean/Arche/Developments/CountingThrough/Claim3.lean
+    declaration: Arche.Developments.CountingThrough.Claim3.certificate
+    scope: The whole claim, for every ring, commutative or not. Also, if the one integer d >= 0 is not 0, it is the least
+      positive number of ones with the sum 0, and if it is 0, no positive number of ones has the sum 0.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m4
+  place: '"Every good thing is an end"'
+  claim: Among the rings R (not necessarily commutative) with a marked element r, with the homomorphisms that send the mark
+    to the mark, Z[x] with the mark x is initial. For sets X and Y the set of pairs with its two projections is terminal
+    among the sets with a map to X and a map to Y, with the maps that respect these. For n >= 1 the ring Z/n is initial
+    among the rings in which n.1 = 0.
+  lean:
+    path: lean/Arche/Developments/CountingThrough/Claim4.lean
+    declaration: Arche.Developments.CountingThrough.Claim4.certificate
+    scope: The whole claim. The arrow from Z[x] is the evaluation at the marked element, also for rings that are not commutative,
+      and the arrow to the set of pairs sends s to the pair of its two images.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m5
+  place: The answer to "What a beginning of counting must look like"
+  claim: 'Let X be a set with an element x and a map s : X -> X. The system (X,x,s) is initial among all systems if and
+    only if s is one-to-one, x is not a value of s, and every subset of X that contains x and with each z also s(z) is X.
+    In this case n -> s^n(x) is a bijection from the natural numbers to X.'
+  lean:
+    path: lean/Arche/Developments/CountingThrough/Claim5.lean
+    declaration: Arche.Developments.CountingThrough.Claim5.certificate
+    scope: The whole claim, for every system, by the argument of the text for the bijection.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m6
+  place: The answer to "Against the stream"
+  claim: There is no ring homomorphism from Z/6 to Z, there are exactly two from Z x Z to Z, namely (m,n) -> m and (m,n)
+    -> n, and those from Z[x] to Z match the integers k by p -> p(k). All homomorphisms send 1 to 1.
+  lean:
+    path: lean/Arche/Developments/CountingThrough/Claim6.lean
+    declaration: Arche.Developments.CountingThrough.Claim6.certificate
+    scope: The whole claim. The two homomorphisms from Z x Z are different and there are exactly two, and k -> (p -> p(k))
+      is a bijection from the integers to the homomorphisms from Z[x] to Z.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m7
+  place: '"When the two ends meet"'
+  claim: Sets with a marked element, with the maps that send the mark to the mark, have a null object, the set with only
+    the marked element. Between any two groups G and H the composite of the only homomorphism from G to a group with one
+    element and the only one from there to H sends every element of G to the neutral element of H.
+  lean:
+    path: lean/Arche/Developments/CountingThrough/Claim7.lean
+    declaration: Arche.Developments.CountingThrough.Claim7.certificate
+    scope: The whole claim, for all groups, infinite ones included, and for every group with one element between them. Also
+      every null object among the sets with a marked element has only its mark.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m8
+  place: The answer to "The two ends of the graphs"
+  claim: Among directed graphs, with several arrows between two points and loops allowed, a graph is initial if and only
+    if it has no points, and terminal if and only if it has exactly one point and exactly one arrow. A graph with one point
+    and no arrow is not terminal.
+  lean:
+    path: lean/Arche/Developments/CountingThrough/Claim8.lean
+    declaration: Arche.Developments.CountingThrough.Claim8.certificate
+    scope: The whole claim. Also, no graph with an arrow has a map to a graph without arrows.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer

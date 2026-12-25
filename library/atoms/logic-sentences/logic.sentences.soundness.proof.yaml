@@ -1,0 +1,77 @@
+id: logic.sentences.soundness.proof
+kind: proof
+cluster: logic-sentences
+status: draft
+title: Check one rule after the other
+gist: The conditions on variables in the rules for every and some are exactly what the theorems on free variables
+  and on insertion need.
+body: |-
+  Let us say that $\Gamma\vdash\varphi$ is *correct* if $\varphi$ is true for every $M$ and $a$ for which all formulas of $\Gamma$ are true. We show that each rule leads from correct lines to a correct line. Fix $M$ and $a$ such that all formulas of $\Gamma$ are true.
+
+  *Step 1.* The rules for assumptions, $\land$, $\lor$ and $\to$ lead from correct lines to correct lines. For assumptions, for $\land$ and for the first rule on $\lor$ this is read off from the definition of truth. If $\varphi\lor\psi$ is true, one of the two is true, say $\varphi$. Then all of $\Gamma,\varphi$ is true, and so $\chi$ is true. For the first rule on $\to$, either $\varphi$ is not true, and then $\varphi\to\psi$ is true, or all of $\Gamma,\varphi$ is true, and then $\psi$ is true. For the second, if $\varphi\to\psi$ and $\varphi$ are true, then $\psi$ is true.
+
+  *Step 2.* The rule of contradiction is correct. If $\varphi$ were not true, then $\neg\varphi$ would be true, and so all of $\Gamma,\neg\varphi$. Then $\bot$ would be true, which it never is.
+
+  *Step 3.* The rules for $\forall$ are correct. Let $\Gamma\vdash\varphi$ be correct, and let $x$ be free in no formula of $\Gamma$. For every $m\in M$ the formulas of $\Gamma$ are also true for $a[x\mapsto m]$, by [[logic.sentences.free-variables]]. So $\varphi$ is true for $a[x\mapsto m]$, for every $m$, and this means that $\forall x\,\varphi$ is true for $a$. Now let $\forall x\,\varphi$ be true for $a$. Then $\varphi$ is true for $a[x\mapsto t^M[a]]$. By [[logic.sentences.substitution]] the formula $\varphi[t/x]$ is true for $a$.
+
+  *Step 4.* The rules for $\exists$ are correct. If $\varphi[t/x]$ is true for $a$, then $\varphi$ is true for $a[x\mapsto t^M[a]]$, so $\exists x\,\varphi$ is true. Now let $\exists x\,\varphi$ be true for $a$, and let $\Gamma,\varphi\vdash\chi$ be correct. There is $m\in M$ such that $\varphi$ is true for $b=a[x\mapsto m]$. Since $x$ is free in no formula of $\Gamma$, these are true for $b$ as well. So $\chi$ is true for $b$. Since $x$ is not free in $\chi$, it is true for $a$.
+
+  *Step 5.* The rules for equality are correct. The formula $t=t$ is true. If $s=t$ is true for $a$, then $s^M[a]=t^M[a]$. So $\varphi[s/x]$ and $\varphi[t/x]$ are both true for $a$ exactly if $\varphi$ is true for the same assignment $a[x\mapsto s^M[a]]$.
+
+  *Step 6.* Every derivable line is correct. A derivation has finitely many steps, and by strong induction on their number each line is correct, since the lines from which it follows are. The sentence $\bot$ is not true in any structure, and there is a structure, for example one with a single element. So $\bot$ is not derivable without assumptions. $\blacksquare$
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+proves: logic.sentences.soundness
+requires:
+- atom: logic.sentences.free-variables
+  capability: apply
+  reason: Assumptions in which x is not free stay true when the value of x is changed.
+- atom: logic.sentences.substitution
+  capability: apply
+  reason: It translates between inserting a term and changing the assignment.
+steps:
+- id: s1
+  output: The rules for assumptions, $\land$, $\lor$ and $\to$ lead from correct lines to correct lines.
+  title: Assumptions, and, or, if
+- id: s2
+  output: The rule of contradiction is correct.
+  title: Contradiction
+- id: s3
+  output: The rules for $\forall$ are correct.
+  title: Every
+- id: s4
+  output: The rules for $\exists$ are correct.
+  title: Some
+- id: s5
+  output: The rules for equality are correct.
+  title: Equal
+- id: s6
+  output: Every derivable line is correct.
+  title: All derivations
+  after:
+  - s1
+  - s2
+  - s3
+  - s4
+  - s5
+hypotheses:
+- hypothesis: the variable of the rule is not free in the assumptions
+  used_in:
+  - s3
+  - s4
+- hypothesis: inserted terms are free for the variable
+  used_in:
+  - s3
+  - s4
+  - s5
+lean:
+  path: lean/Arche/Lessons/First/W1Sentences/Rules.lean
+  declaration: Arche.Lessons.First.W1Sentences.Rules.soundness
+  scope: 'The whole theorem for every language, with exactly the rules of logic.sentences.rules, finite sets of
+    assumptions and structures on nonempty sets: what is derived from Γ is true wherever Γ is, a sentence derived
+    without assumptions is true in every structure, ⊥ is not derivable, and one structure with Γ true and φ false
+    shows that φ is not derivable. Each rule is a lemma on correct lines, in the order of Steps 1 to 5, and Step
+    6 is the induction on the derivation (on its structure, not on the number of steps). The remark on the converse,
+    Gödel''s completeness theorem, is not formalised.'

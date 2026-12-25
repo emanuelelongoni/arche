@@ -1,0 +1,25 @@
+id: logic.sentences.soundness
+kind: statement
+cluster: logic-sentences
+status: draft
+title: What is derived is true
+gist: Each rule leads from true statements to true statements, in every structure at once.
+body: |-
+  Let $\Gamma\vdash\varphi$. Then for every structure $M$ and every assignment $a$ for which all formulas of $\Gamma$ are true, $\varphi$ is true as well.
+
+  In particular a sentence that is derivable without assumptions is true in every structure, and $\bot$ is not derivable without assumptions.
+
+  *What it is for.* To show that $\varphi$ is not derivable from $\Gamma$, one would have to survey all derivations. By the theorem one structure is enough in which $\Gamma$ is true and $\varphi$ is false.
+
+  *The converse.* What is true in all structures in which $\Gamma$ is true is derivable from $\Gamma$. This is Gödel's completeness theorem. It is not proved here. For formulas without quantifiers it is [[logic.models.completeness]], and for a calculus of another form and a language without the equality sign it is part (a) of [[logic.proof-theory.calculus]].
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+requires:
+- atom: logic.sentences.rules
+  capability: read
+  reason: Derivations are defined there.
+- atom: logic.sentences.truth
+  capability: read
+  reason: Truth in a structure is defined there.

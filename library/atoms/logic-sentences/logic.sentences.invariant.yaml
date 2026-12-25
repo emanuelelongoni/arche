@@ -1,0 +1,22 @@
+id: logic.sentences.invariant
+kind: statement
+cluster: logic-sentences
+status: draft
+title: What a symmetry moves cannot be defined
+gist: A definable set is carried to itself by every isomorphism of the structure with itself.
+body: |-
+  An *automorphism* of a structure $M$ is an isomorphism from $M$ to $M$. Let $D\subseteq M^k$ be definable with parameters from $A\subseteq M$, and let $h$ be an automorphism of $M$ with $h(b)=b$ for all $b\in A$. Then for all $m_1,\ldots,m_k\in M$
+  $$(m_1,\ldots,m_k)\in D\quad\text{if and only if}\quad(h(m_1),\ldots,h(m_k))\in D.$$
+
+  *What it is for.* To show that something cannot be defined one would have to go through all formulas. A single symmetry that moves it does this at once.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+requires:
+- atom: logic.sentences.definable
+  capability: read
+  reason: Definable sets, with and without parameters, are defined there.
+- atom: logic.sentences.isomorphism
+  capability: read
+  reason: Isomorphisms respect the truth of formulas.

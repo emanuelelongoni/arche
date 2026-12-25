@@ -45,7 +45,7 @@ It means that a distance is small, and a distance is any function of two points 
    - *Leads to* [How is the shadow of a vector computed?](linear.md#nearest): If the length comes from an inner product, the nearest point can be calculated.
    - *Leads to* [What do few points decide?](geometry.md#helly): Convex sets in their own right.
    - *For the writer:* Name the torsor here. Points have no length, and their differences do, so a norm on the shifts is what a distance amounts to if it respects the shifts and grows in proportion. The page may say "affine space" and need not speak of groups; for readers who know groups the word torsor is explained in [[grp.actions.torsor]]. The proof by compactness uses that a bounded sequence of numbers has a convergent subsequence, [[ana.line.bolzano-weierstrass]]; say it in words before the proof. The second proof needs that complete subsets are closed, so it belongs to the next reading. Convexity is defined in the statement itself. The inequality of Cauchy and Schwarz gives the triangle inequality for the usual length and may be quoted ([[ana.ineq.cauchy-schwarz]]). The integral in the refuted claim is the area under a continuous curve. The page uses that it respects sums and multiples, that a larger function has a larger integral, that $\int_0^1x^n\,dx=\frac1{n+1}$, and that a continuous function $f\ge0$ which is not $0$ everywhere has a positive integral. Problem: x.ana.near.hexagon. Picture: the four sets of points at length at most one, drawn into each other.
-3. **What if points come closer and closer, and there is nothing where they should meet?** 4 atoms.
+3. **What if points come closer and closer, and there is nothing where they should meet?** **Exists:** `dev.ana.near.nested.nowhere-to-meet`. 4 atoms.
    - *Answer:* Then the space is not complete. Completeness can be said in three ways. Every Cauchy sequence has a limit. Nonempty closed sets that shrink to size zero, one inside the other, have a common point. In a normed space, every sum of vectors whose lengths have a finite sum converges. Inside a complete space the complete subsets are the closed ones.
    - *Opening:* Take ramps that rise from 0 to 1, always beginning at the middle of an interval, and make them steeper and steeper. The areas between any two late ramps are as small as one likes. The ramps ought to have a limit, and it has a jump. Among the continuous functions there is nothing where they should meet.
    - *Afterwards the reader can* decide for familiar spaces whether they are complete
@@ -60,7 +60,7 @@ It means that a distance is small, and a distance is any function of two points 
    - *Leads to* [When does repeating a step lead to a solution?](#contraction): Completeness gives an equation its solution.
    - *Leads to* [Why can small sets not fill a complete space?](topology.md#baire): A nonempty complete space is not a union of countably many sets that are small in a certain sense. The proof builds shrinking balls and takes their common point.
    - *For the writer:* Completeness is what one needs in order to define a point by approximation without knowing it beforehand. The attempt that fails without it is to take the limit of a Cauchy sequence, and the ramps show the failure. The proof by hyperplanes uses only that the scalars are complete. It is the reason to show the theorem on finite dimension a second time, and the comparison says what each proof would need over other fields. Say what a closed set is by balls and by sequences, as [[ana.near.closed]] does. Problem: x.ana.near.nested-balls, where the radii need not tend to $0$. Picture: a nest of closed sets with the points of a sequence, and beside it the ramps with the jump.
-4. **Can what is missing be added?** 5 atoms.
+4. **Can what is missing be added?** **Exists:** `dev.ana.near.completion.the-horizon`. 5 atoms.
    - *Answer:* Yes. Every metric space lies densely in a complete one, and any two such spaces correspond in exactly one way that fixes the given points. The completion is known by its maps. A uniformly continuous map into a complete space passes through it in one way. Sums and multiples extend too, so a normed space becomes a Banach space.
    - *Opening:* Put the numbers $1,2,3,\ldots$ at the places $1,\frac12,\frac13,\ldots$ and measure distances there. The large numbers crowd together at a place where no number stands. Add one point there, and the space is complete. In what sense is this point forced?
    - *Afterwards the reader can* build the completion from Cauchy sequences, and from functions
@@ -84,7 +84,7 @@ When one of them is reached at one pace, in a complete space. Many statements of
 
 *What belongs here.* A reading belongs if its theorems exchange two limits by means of uniform convergence, or of one finite part that serves for all, for functions with values in a metric space or a Banach space. How rich the uniform limits of polynomials are, and how bad a limit can be, is asked in *What survives when functions converge, and what is lost?* What can be done with much less than uniform convergence, for the integral of Lebesgue, is asked in *When may a limit pass through an integral?*
 
-1. **Does it matter which limit is taken first?** 4 atoms.
+1. **Does it matter which limit is taken first?** **Exists:** `dev.ana.exchange.limits.syrup-and-water`. 4 atoms.
    - *Answer:* In general it does. It does not if one of the two limits is uniform, the other exists for each member of the sequence, and the values lie in a complete space. Then one member of the sequence, chosen late enough, stands for all later ones at all points together, and the other limit can be taken for this one member. So a uniform limit of continuous maps is continuous, and the bounded maps into a complete space form a complete space.
    - *Opening:* Take a glass with one part of syrup and three parts of water. Pour in more and more water, and the share of syrup tends to 0. Pour in more and more syrup, and the share tends to 1. What is the share of syrup if there is infinitely much of both? With $m$ parts of syrup and $n$ parts of water the share is $\frac m{m+n}$, and this has no answer until one says which quantity grows first.
    - *Afterwards the reader can* find both iterated limits of a table of numbers, and give a table where they differ
@@ -99,7 +99,7 @@ When one of them is reached at one pace, in a complete space. Many statements of
    - *Leads to* [Can polynomials imitate every function?](#function-limits): Uniform limits of polynomials are continuous. On a closed bounded interval the converse is a theorem of Weierstrass.
    - *Leads to* [Can what is missing be added?](#nearness): The space of bounded functions is complete, and there every metric space finds room for its missing points.
    - *For the writer:* Begin with the table and only then define the two kinds of convergence, as the condition that the attempt to compare the two orders asks for. The heart is the order of the choices in [[ana.exchange.limits.proof]], first the late index, then the nearness of the point. Say that continuity of a uniform limit is an instance. The direct proof is shown because it does not need a complete target. The laws of the supremum should be recalled. Say in words that a point $a$ may be approached from $D$ if every ball around it meets $D$. The theorem of Dini is only quoted, for the reader who asks when pointwise convergence is enough. Problem: x.ana.exchange.table. Pictures: the strip around the graph of the limit, with a late graph inside it and the tent that always leaves it, and the table $\frac m{m+n}$ as a shaded square with the two edges in different colours.
-2. **May one add infinitely many numbers in any order?** 3 atoms.
+2. **May one add infinitely many numbers in any order?** **Exists:** `dev.ana.exchange.double-sum.coins-and-debts`. 3 atoms.
    - *Answer:* Yes, if all finite parts have a bounded sum of absolute values. Then rows first, columns first and every other order give one total. And if one series with a finite sum bounds all rows of a table term by term, a limit of the rows may be taken in each term. Without a bound something can move away along the rows and be missing in the end.
    - *Opening:* Lay a coin in row 1, column 1, another in row 2, column 2, and so on, and write a debt of one coin to the right of each. In every row stand one coin and one debt, so every row is worth nothing. In every column but the first stand one debt and one coin, so these are worth nothing too. But the first column holds a coin and no debt. Is the whole table worth nothing, or one coin?
    - *Afterwards the reader can* find a table whose rows and columns have different totals
@@ -109,14 +109,14 @@ When one of them is reached at one pace, in a complete space. Many statements of
    - *Afterwards the reader can* evaluate a double series by adding it in the other order
    - *Needs* [Does it matter which limit is taken first?](#exchange): The exchange of two limits, one of them uniform.
    - *Needs* [What if points come closer and closer, and there is nothing where they should meet?](#nearness): Absolutely convergent series of vectors in a complete space.
-   - *Needs* [Which tests decide?](#series): A series of positive numbers under a convergent one converges.
-   - *Helped by* [May the terms be moved?](#series): One series and its rearrangements, for numbers.
+   - *Needs* [How can one see whether an infinite sum has a value?](#series): A series of positive numbers under a convergent one converges.
+   - *Helped by* [May the terms of an infinite sum be moved?](#series): One series and its rearrangements, for numbers.
    - *Leads to* [May one differentiate a limit?](#exchange): Series of functions are differentiated term by term.
    - *Leads to* [What are the three theorems?](#limit-integral): One function with a finite integral bounds all others. This is the bound of this reading for integrals in the place of sums.
    - *Leads to* [May one integrate in either order?](#limit-integral): The same question for integrals over a rectangle.
    - *Leads to* [What does the zeta function know?](numbers.md#pnt): A sum over all whole numbers is added in another order, by their factorisations.
    - *For the writer:* The three theorems have one idea. A finite part carries nearly everything, for all orders or for all rows at once. The proof of [[ana.exchange.termwise-limit]] reads the row number as the point $\frac1n$ that approaches $0$, and so it is the theorem of the first reading. The remark with the direct proof is the shorter way, and the page should let the reader see that both choose the same things in the same order. The example uses the binomial theorem and that $\sum\frac{r^k}{k!}$ converges. Do not call its sum $e^x$ before this has been said to be the definition or a known fact. Problem: x.ana.exchange.all-powers. Picture: the table of coins and debts, with squares of growing size drawn into it, each cutting off one debt.
-3. **May one differentiate a limit?** 3 atoms.
+3. **May one differentiate a limit?** **Exists:** `dev.ana.exchange.derivative.stairs-and-diagonal`. 3 atoms.
    - *Answer:* Not because the functions converge, however well. It is enough that the slopes converge at one pace. Then the functions do so too, if they converge at one point of a bounded interval. A bound for the slopes is a bound for all difference quotients, whatever the step is, and this makes one of the two limits uniform. An integral may be differentiated with respect to a parameter if the function and its slopes in the direction of the parameter are continuous on a closed rectangle.
    - *Opening:* Fold a strip of paper to a sharp corner. A smooth curve can follow the corner so closely that the eye sees no difference, and another curve more closely still. Take curves that are symmetric, like the corner. Then all have slope 0 at the tip, and the corner has no slope there. The heights agree in the limit, and the slopes do not.
    - *Afterwards the reader can* give smooth functions that converge uniformly to a function with a corner
@@ -125,11 +125,11 @@ When one of them is reached at one pace, in a complete space. Many statements of
    - *Afterwards the reader can* differentiate an integral with respect to a parameter, and use it to find an integral
    - *Needs* [Does it matter which limit is taken first?](#exchange): The exchange of two limits, one of them uniform.
    - *Needs* [May one add infinitely many numbers in any order?](#exchange): A series of numbers that bounds a series of functions.
-   - *Needs* [What are the rules?](#derivative-first): Derivatives, their rules and the mean value theorem.
-   - *Needs* [What does its sign say?](#derivative-first): A bound for the derivative bounds the growth, also for vectors as values.
+   - *Needs* [How does one calculate with slopes, and what do they force?](#derivative-first): Derivatives, their rules and the mean value theorem.
+   - *Needs* [What does the sign of a slope say?](#derivative-first): A bound for the derivative bounds the growth, also for vectors as values.
    - *Needs* [Why are area and slope inverse to each other?](#riemann-integral): The integral, and how it undoes the derivative.
    - *Leads to* [What does a power series do at its border?](#series): Inside the circle a series of numbers bounds the terms. At the border this bound can fail, and other arguments are needed.
-   - *Leads to* [What can be calculated?](#riemann-integral): The integral of $e^{-x^2}$ can be found by differentiating with respect to a parameter.
+   - *Leads to* [Which areas can be calculated?](#riemann-integral): The integral of $e^{-x^2}$ can be found by differentiating with respect to a parameter.
    - *Leads to* [What is a distribution?](#distributions): One can also change what a function, a limit and a derivative mean, so that every limit in the new sense may be differentiated.
    - *Leads to* [How bad can a function be?](#continuity): Most continuous functions have a slope at no point, although each of them is a uniform limit of polynomials on a closed bounded interval.
    - *For the writer:* Integrals come first here, with [[ana.integral.uniform-limit]], because they are easy. For continuous functions the integral of a difference is at most its largest value times the length. Then ask the same for slopes and show the corner. In the proof the mean value inequality is used for the difference $f_m-f_n$, and the reader should see why two members are compared and not one member with the limit, whose derivative is not known to exist. Say what the derivative of a function with vectors as values is, one component at a time for the complex numbers. Uniform continuity on a closed bounded rectangle is quoted from [[ana.contract.compact]] and said in words. Problem: x.ana.exchange.logarithm. Pictures: the hyperbolas above the corner with their slopes below in a second picture, and a rectangle over which the slopes $\partial_tf$ form a surface.
@@ -142,7 +142,7 @@ It is a normed space like any other, if one measures a linear map by the least f
 
 *What belongs here.* A reading belongs if its theorems speak about bounded linear maps between normed spaces and need only the definition of completeness and Hahn and Banach's theorem, which is quoted. What completeness forces on a family of such maps, and which unit balls are compact, is asked in *What goes wrong in infinitely many dimensions?* What an operator is made of is asked in the inquiries on spectra.
 
-1. **When is a linear map continuous?** 3 atoms.
+1. **When is a linear map continuous?** **Exists:** `dev.ana.operators.bounded.hairs-breadth`. 3 atoms.
    - *Answer:* Exactly when it stretches all vectors by at most a fixed factor. For this it is enough that it is continuous at one point. In finite dimension every linear map is of this kind, and on every space without a finite basis some linear map is not. For one linear equation the difference can be seen in the solutions. They form a closed set, or they come near every point.
    - *Opening:* Draw a curve over the interval from 0 to 1 that never rises higher than a hair's breadth. How steep can it be at its right end? As steep as one likes. So a tiny change of a function may change its slope at a point by a huge amount, although the slope depends linearly on the function.
    - *Afterwards the reader can* decide whether a given linear map is bounded, and compute its norm in simple cases
@@ -159,7 +159,7 @@ It is a normed space like any other, if one measures a linear map by the least f
    - *Leads to* [What does completeness force on a family of operators?](#banach): Between complete spaces a linear map is continuous as soon as its graph is closed.
    - *Leads to* [What does positivity add?](linear.md#nearest): With an inner product every vector gives a bounded functional, by the inequality of Cauchy and Schwarz.
    - *For the writer:* The word bounded is unfortunate and should be explained when it is defined, since no linear map except $0$ is bounded on the whole space. The example with the value at a point shows that boundedness belongs to the norms and not to the formula. That every space has a basis is quoted from [[lin.coords.between]], with the axiom of choice named. In the last theorem let the reader find the correction $x-\frac{f(x)}{f(y)}y$. Pictures: the unit square and its image under the matrix of the example, inside the smallest square that contains it, and the curves $x^n$ with their tangents at 1.
-2. **What can one do in a space whose points are maps?** 2 atoms.
+2. **What can one do in a space whose points are maps?** **Exists:** `dev.ana.operators.exponential.carousel`. 2 atoms.
    - *Answer:* One can take limits. If the target is complete, so is the space of maps, because a limit of linear maps on the unit ball is again linear. And as the norm of a composition is at most the product of the norms, a power series can be formed from a map. The exponential series solves the equation $x'=Ax$ for every bounded linear map $A$ of a complete space.
    - *Opening:* The equation $x'=ax$ says that something grows in proportion to itself, and $x=e^{ta}x_0$ solves it. Now let two quantities act on each other, each changing at a rate that depends linearly on both. Then $x$ is a vector and $a$ is a matrix. Can one still write $e^{ta}$?
    - *Afterwards the reader can* prove that the bounded maps into a complete space form a complete space
@@ -174,7 +174,7 @@ It is a normed space like any other, if one measures a linear map by the least f
    - *Leads to* [Why is a spectrum never empty?](#spectral-ana): The numbers for which a map minus a multiple of the identity has no inverse.
    - *Leads to* [What takes the place of the slope?](#best-linear): The derivative of a map is a point of this space.
    - *For the writer:* The completeness proof should look at a linear map as a function on the unit ball. It then follows from the theorem on bounded functions, and only linearity of the limit is new. In the exponential the reader has met all three exchanges before and should be asked to name each. State that the product rule for differentiable functions holds for $\exp(-tA)y(t)$. Problem: x.ana.operators.volterra, in which $\|T^n\|=\frac1{n!}$ although $\|T\|^n=1$. Picture: the arrows of the equation $x'=Ax$ in the plane for the matrix of a quarter turn, with circles as solutions.
-3. **What is the length of a vector if a subspace counts as zero?** 1 atoms.
+3. **What is the length of a vector if a subspace counts as zero?** **Exists:** `dev.ana.operators.quotient.free-rides`. 1 atoms.
    - *Answer:* It is the distance from the subspace. If the subspace is closed, this is a norm on the quotient, and a bounded map that kills the subspace passes through the quotient with the same norm. A quotient of a complete space is complete. If the subspace is not closed, all its limits are counted as zero too.
    - *Opening:* Two people compare endless lists of measurements and agree that errors which fade away do not matter. When are two lists far apart for them? The beginning of a list says nothing, and a single large entry says nothing. What remains is the largest size to which the differences come as close as one likes, again and again.
    - *Afterwards the reader can* compute the length of a class as a distance from a closed subspace
@@ -190,7 +190,7 @@ It is a normed space like any other, if one measures a linear map by the least f
    - *Leads to* [How do the cosets form a group?](groups.md#quotient-group): Cosets of a subgroup, without lengths.
    - *Leads to* [Do measurements see all of a vector?](#operators): The norm of a functional, and whether it is reached.
    - *For the writer:* The reader knows the algebraic quotient, so recall it in one sentence. New is the length, and the proof lives from representatives that are nearly as short as the class allows. The shortest one need not exist. An example can be made from the next reading: for the functional $f$ of [[ana.operators.false-attained]] the distance of $x$ from the kernel of $f$ is $|f(x)|$, and it is not reached if $f(x)\ne0$. Say that the statement on maps is the universal property, with the norms added. Problem: x.ana.operators.far-from-zero, which is also the opening. Picture: parallel lines in the plane, the classes, with the distances between them for two different norms.
-4. **Do measurements see all of a vector?** 2 atoms.
+4. **Do measurements see all of a vector?** **Exists:** `dev.ana.operators.dual-norm.stick-in-the-dark`. 2 atoms.
    - *Answer:* Yes. For every vector except zero there is a linear measurement of norm one that shows its full length, and so two vectors with the same measurements are equal. This follows from the theorem of Hahn and Banach, by beginning on the line through the vector. Hence a space sits inside the space of measurements of its measurements. A map between spaces carries measurements backwards, and has the same norm there.
    - *Opening:* Let light fall at a right angle on a line, and look at the shadow of a stick on it. The shadow may be short although the stick is long. Turn the line, and when it is parallel to the stick the shadow has the full length. Is there always such a line, also in a space of functions or of sequences?
    - *Afterwards the reader can* prove that every vector except zero has a functional of norm one that shows its length
@@ -223,7 +223,7 @@ It is the linear map that a map follows near a point, with an error that is smal
    - *Afterwards the reader can* differentiate powers and inverses of matrices
    - *Needs* [When is a linear map continuous?](#operators): Bounded linear maps and their norm.
    - *Needs* [What can one do in a space whose points are maps?](#operators): Bounded linear maps can be composed, and they form a normed space.
-   - *Needs* [What are the rules?](#derivative-first): The derivative in one variable.
+   - *Needs* [How does one calculate with slopes, and what do they force?](#derivative-first): The derivative in one variable.
    - *Helped by* [What can one do with points when none of them is zero?](geometry.md#affine): Points and shifts. A map takes points to points, and its derivative takes shifts to shifts.
    - *Leads to* [How far apart can two maps with the same derivative be?](#best-linear): What a derivative on a whole set says about the map.
    - *Leads to* [Is it enough to know how a map changes along the axes?](#best-linear): How one recognises a differentiable map from formulas.
@@ -239,7 +239,7 @@ It is the linear map that a map follows near a point, with an error that is smal
    - *Afterwards the reader can* describe all antiderivatives when one is known, and explain the constant of integration as a choice of origin
    - *Afterwards the reader can* find the mistake in "all antiderivatives of $\frac1x$ are $\ln|x|+c$"
    - *Needs* [What takes the place of the slope?](#best-linear): The derivative between normed spaces and the chain rule.
-   - *Needs* [What does its sign say?](#derivative-first): A bound for the speed bounds the distance, also for vector values.
+   - *Needs* [What does the sign of a slope say?](#derivative-first): A bound for the speed bounds the distance, also for vector values.
    - *Needs* [Why are area and slope inverse to each other?](#riemann-integral): The integral gives an antiderivative.
    - *Needs* [What can one do with points when none of them is zero?](geometry.md#affine): Affine spaces, where points have differences and no zero.
    - *Helped by* [What does one solution of a linear equation tell about all the others?](linear.md#adding-scaling): The solutions of a linear equation are one solution plus the solutions for zero.
@@ -332,14 +332,80 @@ Sort the positive fractions into those whose square is less than 2 and the other
 
 ### When does an infinite sum have a value, and may its terms be moved?
 
-1. **Which tests decide?** 7 atoms.
-2. **May the terms be moved?** 4 atoms.
-   - *Needs, traced:* [When can a wall be put between?](geometry.md#helly) · [Which tests decide?](#series)
-3. **What does a power series do at its border?** 5 atoms.
-4. **What is $e$?** 4 atoms.
-   - *Needs, traced:* [What is missing between the fractions?](#line-gaps)
-5. **How far can a divergent series be summed?** *(tangent)* 7 atoms.
-   - *Needs, traced:* [Can polynomials imitate every function?](#function-limits)
+An infinite sum is the limit of its finite beginnings. If no term is negative, there are only two cases: the beginnings stay below a bound, and then there is a value, or they pass every bound. Which of the two it is can be found by comparing blocks of terms. If the sum of the sizes is finite, the terms may be moved and multiplied as in a finite sum. If it is not, a value can still exist, but it belongs to the order in which one adds, and another order gives another value.
+
+*What belongs here.* A reading belongs if it asks for the value of one series of numbers, or whether there is one, by means of its partial sums. Tables of numbers and series of functions are added in *Two limits, one after the other*. Series that are only calculated with, without asking for a value, stand with the counting of choices and in *Series as a memory*. The comparison of a sum with an area needs the integral and is made in *Adding up what changes*
+
+1. **How can one see whether an infinite sum has a value?** **Exists:** `dev.ana.series.blocks.over-the-edge`. 6 atoms.
+   - *Answer:* Cut it into blocks. If no term is negative, the series has a value exactly if its partial sums stay below a bound, and for falling terms it is enough to look at the terms number 1, 2, 4, 8 and so on, each counted as often as its block is long. So $\sum\frac1n$ passes every bound, and $\sum\frac1{n^s}$ does not for $s>1$. A series whose terms shrink by a fixed factor lies under a geometric one. There is no slowest divergent series, so comparing with one of them does not find all the others.
+   - *Opening:* Lay a book on the edge of a table and push it out until it is about to fall, half a book. Put another below it and push both. With enough books, can the top one lie wholly beyond the edge? Four are enough. And two whole books beyond? Three? How far can it go? With $n$ books, one on another, it is $\frac12\bigl(1+\frac12+\frac13+\cdots+\frac1n\bigr)$.
+   - *Afterwards the reader can* say what the value of an infinite sum is, and find it for sums that collapse and for geometric ones
+   - *Afterwards the reader can* show with blocks that a sum passes every bound, and say about how many terms are needed
+   - *Afterwards the reader can* decide by comparison, by doubling blocks or by ratios whether a series of positive numbers has a value
+   - *Afterwards the reader can* give a divergent series whose terms tend to 0, and a slower one for any that is given
+   - *Afterwards the reader can* use a series with a finite sum of sizes although its signs are not known
+   - *Needs* [What is missing between the fractions?](#line-gaps): A rising sequence under a ceiling has a limit.
+   - *Helped by* [In how many ways can one say that the line has no gaps?](#line-gaps): Cauchy sequences of numbers. The page recalls what it needs.
+   - *Helped by* [What if points come closer and closer, and there is nothing where they should meet?](#nearness): The same statement on short steps, for any complete space.
+   - *Leads to* [May the terms of an infinite sum be moved?](#series): Terms with different signs can help each other to a value. Then the order matters.
+   - *Leads to* [What is $e$?](#series): One series that a geometric one bounds, and the number it defines.
+   - *Leads to* [May one add infinitely many numbers in any order?](#exchange): All the numbers in an endless table are added.
+   - *Leads to* [Which areas can be calculated?](#riemann-integral): The blocks become areas under a curve.
+   - *Leads to* [Why do they never end?](numbers.md#primes-first): The sum of the reciprocals of all primes passes every bound, and so there are infinitely many primes.
+   - *Leads to* [Does it depend on the dimension?](probability.md#walks): Whether a random walk comes back again and again is decided by the sum of the chances to be back after $n$ steps.
+   - *For the writer:* The books are the thread of the page. The centre of gravity is the only physics that is used, and it should be said in one sentence: a pile falls if its common centre lies beyond the edge that holds it. The $k$-th book from the top gives $\frac1{2k}$. Four books give $\frac{25}{24}$ of a book. For two whole books one needs 31, for three 227, and for ten 272,400,600. All this holds for one book in each layer. With counterweights fewer are enough, three for one length, and the page must say so. Ask before the answer whether the reach has a bound. The blocks of Oresme and the test of Cauchy are one proof, and the test should be found from the sum and not announced. The comparison test for terms of any sign uses Cauchy's criterion, or the splitting into positive and negative parts. The test with ratios must say *by a factor that stays below 1*, since the ratios of $\frac1n$ are less than 1 too. The proof by odd and even terms is the second proof, and the map of the page joins the two with the tests. Problem: x.ana.series.missing-digit (without the digit 9 the sum of the reciprocals is at most 80). Pictures: the pile of books; the blocks as rectangles of area one half.
+2. **May the terms of an infinite sum be moved?** **Exists:** `dev.ana.series.rearrangement.the-head-start`. 5 atoms.
+   - *Answer:* Yes, if the sizes of the terms have a finite sum. Then every order gives the same value, and two such series can be multiplied by taking every term of the one with every term of the other. If a series of real numbers has a value but its sizes do not have a finite sum, then for every real number there is an order that gives this number. The positive terms alone pass every bound, and so do the negative ones, and one can steer between them.
+   - *Opening:* Take 1 and give back a half, take a third and give back a quarter, and so on. In the end you hold a certain amount, between a half and one. Now do the same with the same numbers, but take twice before you give back once: 1 and a third, then minus a half, a fifth and a seventh, then minus a quarter. Every number comes once, as before. In the end you hold exactly one and a half times as much.
+   - *Afterwards the reader can* show that a series with alternating signs and terms that fall to 0 has a value, and bound the error of a partial sum
+   - *Afterwards the reader can* prove that a series with a finite sum of sizes may be rearranged
+   - *Afterwards the reader can* steer a series that converges only by its signs to any given number
+   - *Afterwards the reader can* multiply two series, and say which of them must have a finite sum of sizes
+   - *Afterwards the reader can* tell which step fails if a statement about finite sums is carried over to infinite ones
+   - *Needs* [How can one see whether an infinite sum has a value?](#series): Series with positive terms, and comparison.
+   - *Leads to* [May one add infinitely many numbers in any order?](#exchange): A table has many orders, by rows, by columns or by growing squares. The same condition makes all of them agree.
+   - *Leads to* [What does a power series do at its border?](#series): Series that have a value only by their signs stand at the border of the circle.
+   - *Leads to* [How does one converge without counting?](topology.md#convergence): A sum that needs no order can be described by its finite parts alone, and these are not numbered.
+   - *Leads to* [What happens to objects when their series are multiplied?](combinatorics.md#series-memory): The same product of two series, where nobody asks for a value.
+   - *For the writer:* The opening is the witness of [[ana.series.false-rearrangement]]. Let the reader add the first terms before any proof. The value of the first order is $\ln2$, which is not needed and is named only in the margin. The theorem of Lévy and Steinitz is stated for the plane, with one example, and is not proved: in the plane the possible sums form a point, a line or the whole plane. Say that *absolutely convergent* means a finite sum of the sizes. Problem: x.ana.second-proofs.p-and-q-signs, whose solution compares with a logarithm; give the comparison. Picture: the walk of the partial sums that is steered to a given number, with its steps getting shorter.
+3. **What does a power series do at its border?** **Exists:** `dev.ana.series.abel.fading-weights`. 5 atoms.
+   - *Answer:* Inside its circle a power series converges with a finite sum of sizes, and outside its terms are not bounded. (The circle may be a point or the whole plane.) On the circle it may converge at every point, at none, or at some. If the series has a value at a point of the border, then the function tends to this value along the radius. The reverse is false, as $1-1+1-1+\cdots$ shows, where the function tends to one half. It is true again if the terms are small enough.
+   - *Opening:* Switch a lamp on, after half a minute off, after another quarter on, after an eighth off, and so on. Is it on or off after one minute? Grandi asked in 1703 for the value of $1-1+1-1+\cdots$ and found 0, and 1, and one half. The partial sums know no answer. But $1-x+x^2-x^3+\cdots$ has the value $\frac1{1+x}$ for every $x$ just below 1, and this tends to one half.
+   - *Afterwards the reader can* find the circle of convergence of a power series, and test single points of its border
+   - *Afterwards the reader can* show that averages of a convergent sequence converge, and that the reverse is false
+   - *Afterwards the reader can* prove Abel's theorem with a weighted average of the partial sums
+   - *Afterwards the reader can* find the value of a series at the border from a function inside
+   - *Afterwards the reader can* say which extra condition leads from a value of the function back to a value of the series
+   - *Needs* [How can one see whether an infinite sum has a value?](#series): Comparison with a geometric series.
+   - *Needs* [May the terms of an infinite sum be moved?](#series): Series that converge only by their signs.
+   - *Helped by* [Does it matter which limit is taken first?](#exchange): The limit along the radius and the limit of the partial sums are taken in two orders.
+   - *Leads to* [How far can a divergent series be summed?](#series): If averages are allowed, more series have a value. How many, and is it always the same value?
+   - *Leads to* [May one differentiate a limit?](#exchange): Inside the circle a power series may be differentiated term by term.
+   - *For the writer:* One idea carries the page: a weighted average of the partial sums in which every single one loses its weight. For Cesàro the weights are $\frac1n$, for Abel $(1-x)x^n$. Say this before the second proof and draw both rows of weights. The lamp is a picture and has no answer in mathematics; do not claim that it is half on. The circle is meant in the plane of the complex numbers, and the page recalls that $|z|$ is the distance from 0. Pictures: the weights for three values of $x$; the border circle with points where the series converges.
+4. **What is $e$?** **Exists:** `dev.ana.series.e.the-generous-bank`. 4 atoms.
+   - *Answer:* The number that one coin becomes in a year at an interest of one hundred per cent, if the interest is paid at every moment. It is the limit of $\bigl(1+\frac1n\bigr)^n$, which rises, and of $\bigl(1+\frac1n\bigr)^{n+1}$, which falls. It is also $1+1+\frac12+\frac16+\frac1{24}+\cdots$, and after the term $\frac1{n!}$ so little is missing that $e$ cannot be a fraction.
+   - *Opening:* A bank pays one hundred per cent a year. One coin becomes two. If it pays fifty per cent twice a year, the coin becomes two and a quarter. With a twelfth every month it is 2.61, and every day 2.71. Every second, how much? The bank pays more and more often, and still the coin never becomes three.
+   - *Afterwards the reader can* show with the inequality of the means that the two sequences rise and fall
+   - *Afterwards the reader can* pass from the power to the series, and say where a limit is taken term by term
+   - *Afterwards the reader can* calculate $e$ to a given number of places and bound the error
+   - *Afterwards the reader can* prove that $e$ is not a fraction, and find other sums for which the same proof works
+   - *Afterwards the reader can* use $1+x\le e^x$
+   - *Needs* [What is missing between the fractions?](#line-gaps): A rising sequence under a ceiling has a limit.
+   - *Needs* [How can one see whether an infinite sum has a value?](#series): Comparison with a geometric series.
+   - *Helped by* [May one add infinitely many numbers in any order?](#exchange): The limit of the powers is a limit taken in every term of a series.
+   - *Leads to* [What can one do in a space whose points are maps?](#operators): The same series with a matrix in the place of the number.
+   - *Leads to* [When does a law of change fix the future?](#contraction): The function that grows as fast as it is large.
+   - *For the writer:* The proof with the means is the one to discover: the bank adds one more day on which it pays nothing, and spreading the interest evenly gives more. The inequality of the means is recalled and linked. The sum is bounded by $1+1+\frac12+\frac14+\cdots=3$. Do not use a logarithm or a derivative before the last section. Check what [[ana.ineq.exponential-tangent]] takes as the definition of $e^x$, and say it. Picture: the staircase of a coin that is paid interest $n$ times, for several $n$, under the curve.
+5. **How far can a divergent series be summed?** *(tangent)* **Exists:** `dev.ana.tauberian.methods.doubling-for-ever`. 7 atoms.
+   - *Answer:* As far as one gives up something else. A method of averages gives every convergent series its old value, if its weights are bounded in total, each single weight fades, and they add up to 1 in the limit. Averages of the partial sums reach fewer series than power series do. Whether one can go back, from a value by averages to a value of the series, depends on how small the terms are, or how far apart those that are not 0.
+   - *Opening:* What is $1+2+4+8+\cdots$? Call it $s$. Then $2s$ is the same without the first term, so $2s=s-1$, and $s=-1$. Everybody sees that this is nonsense. But $\frac1{1-x}$ has the value $-1$ at $x=2$. Which part of the calculation can be saved, and for which series?
+   - *Afterwards the reader can* decide whether a table of weights keeps all limits
+   - *Afterwards the reader can* sum a series by averages, and by powers, and compare
+   - *Afterwards the reader can* give a series that powers can sum and averages cannot
+   - *Afterwards the reader can* quote a theorem that leads back to convergence, and say what its condition on the terms prevents
+   - *Needs* [What does a power series do at its border?](#series): Averages of partial sums, and Abel's theorem.
+   - *Leads to* [How does analysis return to counting?](numbers.md#pnt): From the behaviour of a function at its border back to an average. This step gives the number of primes.
+   - *For the writer:* The page proves the easy direction of [[ana.tauberian.toeplitz]] and Frobenius' theorem, and quotes the ways back. Borel's method uses an integral over a ray, so this page waits for the integral if it shows more than the geometric series. The theorem on Dirichlet series is only named, as the step that leads to the prime numbers.
 
 <a id="continuity"></a>
 
@@ -431,18 +497,67 @@ The first channel.
 
 ### What does the derivative know about the function?
 
-1. **What are the rules?** 5 atoms.
-2. **What does its sign say?** 5 atoms.
-   - *Needs, traced:* [What are the rules?](#derivative-first)
-3. **How well does a polynomial follow a function?** 3 atoms.
-   - *Needs, traced:* [What are the rules?](#derivative-first) · [What can be calculated?](#riemann-integral) · [Why are area and slope inverse to each other?](#riemann-integral)
+At one point it knows the best straight line. Knowing the slope at every point of an interval, one knows the function up to a constant. The step from the points to the interval is the mean value theorem: every average slope is a slope somewhere. From it one reads where a function rises, how it bends and how far it can get. Several derivatives at one point give a polynomial that stays close to the function near this point, with an error that has a formula. All derivatives at one point together need not know the function.
+
+*What belongs here.* A reading belongs if it draws a conclusion about a function of one real variable from its derivatives, or finds derivatives by rules. Derivatives between spaces with a length stand in *The best linear map*. Equations that contain the derivative stand in *Repeating a step*, and areas in *Adding up what changes*
+
+1. **How does one calculate with slopes, and what do they force?** **Exists:** `dev.ana.deriv.mean-value.two-cameras`. 5 atoms.
+   - *Answer:* A function has the slope $c$ at a point if its change is $c$ times the step, up to an error that is small compared with the step. If one calculates with such errors, the rules for products and composites come out in one line each. That is why the slope of a composite is a product: two enlargements, one after the other. The rule that leads from single points to a whole interval is of another kind. A smooth path that returns to its height is level somewhere on the way, and so on every way the average slope is the slope at some moment.
+   - *Opening:* Two cameras hang over a motorway, ten kilometres apart. A car passes the first at noon and the second four minutes later. Nobody has measured its speed at any moment. The driver is fined for 150 kilometres an hour all the same. Must the needle have stood at 150 at some moment, exactly? And would the same proof work for two hikers, or for a train of thought?
+   - *Afterwards the reader can* find the slope of a function at a point by writing down the error
+   - *Afterwards the reader can* derive the rules for products, composites and inverses from calculations with small errors
+   - *Afterwards the reader can* tell where the usual short proof of the chain rule divides by zero, and repair it
+   - *Afterwards the reader can* prove that at a highest point inside an interval the slope is 0, and Rolle's theorem from it
+   - *Afterwards the reader can* use the mean value theorem to bound a difference or to count the solutions of an equation
+   - *Needs* [What is missing between the fractions?](#line-gaps): Least upper bounds. The page recalls that a continuous function on a closed interval has a highest point.
+   - *Helped by* [How does Newton's method find a root?](#contraction): There the tangent is used before the rules are known.
+   - *Leads to* [What does the sign of a slope say?](#derivative-first): If the slope is known everywhere, what is known about the function?
+   - *Leads to* [What takes the place of the slope?](#best-linear): A step in a space has many directions. Then the slope is no longer a number but a linear map.
+   - *Leads to* [Why are area and slope inverse to each other?](#riemann-integral): The average speed becomes the height of a rectangle.
+   - *Leads to* [May one differentiate a limit?](#exchange): May one take the slope of an infinite sum term by term?
+   - *Leads to* [What does the derivative detect?](fields.md#separable): The formula for the slope of a polynomial makes sense over any field, without a limit.
+   - *For the writer:* Two halves: calculating at a point, and passing from points to an interval. Say at the turn that the rules alone do not give the second half. The error is written $r(h)$ with $\frac{r(h)}h\to0$, and *small compared with the step* is the phrase of the page. The chain rule is found by putting one approximation into the other. Then show the short proof with its zero in the denominator, with $h^2\sin\frac\pi h$. Leibniz' rule for higher derivatives is an exercise: the same rule of counting as for $(a+b)^n$. The mean value theorem for two functions is the first exercise after the theorem, a path in the plane whose velocity is somewhere parallel to its chord, or zero. Problem: x.ana.deriv.exponential-and-polynomial. Pictures: magnified pieces of a graph that become straight; the road with its chord and the parallel tangent. Map: rules on the left, highest point, Rolle and mean value on the right, the rules resting on the approximation, the others on it and on the highest point.
+2. **What does the sign of a slope say?** **Exists:** `dev.ana.deriv.sign.under-your-feet`. 5 atoms.
+   - *Answer:* If the slope is nowhere negative on an interval, the function never falls, and if it is 0 everywhere, the function is constant. At a single point the sign says much less: a function can have the slope 1 at a point and still go up and down as near to it as one likes. The slope of the slope says how the graph bends. A slope need not change continuously, but it cannot skip a value. If the values are vectors, there may be no moment with the average velocity, but a bound for the speed still bounds the distance.
+   - *Opening:* You walk on a hilly path and at every moment you know only whether it goes up or down under your feet. In the end, do you know whether you are higher or lower than at the start? If it never went down, you are surely not lower. But why? At each single moment you know something only about this moment.
+   - *Afterwards the reader can* prove that a function whose slope is 0 on an interval is constant, and say why the word interval is needed
+   - *Afterwards the reader can* find the functions that are their own slope
+   - *Afterwards the reader can* prove inequalities by comparing slopes, and recognise a convex function in four ways
+   - *Afterwards the reader can* give a function with a positive slope at a point that does not rise around this point
+   - *Afterwards the reader can* bound the way by the speed, also for a motion in the plane
+   - *Needs* [How does one calculate with slopes, and what do they force?](#derivative-first): The rules and the mean value theorem.
+   - *Helped by* [What lies between two points, and between many?](geometry.md#positive-weights): Averages with weights that are not negative.
+   - *Helped by* [In how many ways can one say that the line has no gaps?](#line-gaps): A proof that creeps from the left end of an interval to the right.
+   - *Leads to* [How well does a polynomial follow a function?](#derivative-first): The bound for the error of a straight line, repeated.
+   - *Leads to* [How far apart can two maps with the same derivative be?](#best-linear): On an interval two functions with the same slope differ by a constant. On a set with holes this is another question.
+   - *Leads to* [May one differentiate a limit?](#exchange): The bound for the growth is what makes the exchange possible.
+   - *Leads to* [When does a law of change fix the future?](#contraction): The function that is its own slope is the first example.
+   - *For the writer:* Begin with why. The theorem needs a line without gaps: on the fractions a function can have the slope 0 at every point and still jump, 0 below the square root of 2 and 1 above. This example is not an atom and is a claim of the page with a certificate. Then the four uses. The motion on a circle returns to its start with constant speed, so there is no moment with average velocity 0. For vectors give the proof of [[ana.deriv.mean-inequality]] that creeps along with a little extra speed, and say that it is another proof, which needs no order among the values. Problem: x.ana.deriv.own-derivative. Pictures: the function $x+2x^2\sin\frac1x$ between two parabolas; the chord that turns from one tangent into the other.
+3. **How well does a polynomial follow a function?** **Exists:** `dev.ana.deriv.taylor.wandering-centre`. 3 atoms.
+   - *Answer:* The polynomial of degree at most $n$ that has the same value and the same first $n$ derivatives at a point is the best one near this point. Its error is small compared with the $n$-th power of the distance, and it has the form of the next term, taken at a point in between, or of an integral over all points in between. For a fixed point and growing $n$ the error need not go to 0. There is a function that is not 0 and whose derivatives at a point are all 0. If on an open interval no derivative is negative at any point, the series at each of its points gives the function near this point.
+   - *Opening:* Take a calculator that can only add, subtract, multiply and divide. How does it find the sine of one tenth? It writes $0.1-\frac{0.001}6$ and has nine correct digits after one more term. What must one know about the sine at the single point 0 to calculate it elsewhere, and how does one know which digits are right?
+   - *Afterwards the reader can* find the polynomial of a function at a point, and explain why it has to have these coefficients
+   - *Afterwards the reader can* give a bound for its error, and so calculate values with a guarantee
+   - *Afterwards the reader can* prove the formula for the error with the mean value theorem, and with an integral
+   - *Afterwards the reader can* give a function that differs from the sum of its Taylor series
+   - *Afterwards the reader can* say which condition on the derivatives makes the series equal to the function
+   - *Needs* [How does one calculate with slopes, and what do they force?](#derivative-first): The mean value theorem for two functions.
+   - *Needs* [What does the sign of a slope say?](#derivative-first): A bound for the slope bounds the growth.
+   - *Needs* [Why are area and slope inverse to each other?](#riemann-integral): The change of a function is the integral of its slope.
+   - *Needs* [Which areas can be calculated?](#riemann-integral): Integration by parts.
+   - *Needs* [How can one see whether an infinite sum has a value?](#series): A geometric series and series under it.
+   - *Helped by* [What does a power series do at its border?](#series): The circle in which a power series has a value.
+   - *Leads to* [How is a sum compared with an integral?](#riemann-integral): The same integration by parts, done with sums.
+   - *Leads to* [What does a circle know about its inside?](#holomorphic): For functions of a complex variable that have a slope at every point near by, the series always gives back the function near the point.
+   - *Leads to* [What changes when the objects have names?](combinatorics.md#series-memory): The derivatives at one point can also be the answers to a question of counting.
+   - *For the writer:* Move the centre: keep $x$ and let the centre $t$ walk from $a$ to $x$. The error as a function of $t$ has a derivative that collapses to one term. This one observation gives both forms of the error, by the mean value theorem and by the integral, and the map shows them side by side. Do not present them as two theorems. Then the function $e^{-1/x^2}$. Bernstein's theorem is the surprise at the end: signs alone decide. Pictures: the sine with its first four polynomials; the centre that walks and the error that shrinks.
 
 <a id="implicit"></a>
 
 ### When can an equation be solved for some of its variables?
 
 1. **What does an invertible derivative give?** 4 atoms.
-   - *Needs, traced:* [Why is no value skipped?](#continuity) · [When does repeating a step lead to a solution?](#contraction) · [What are the rules?](#derivative-first)
+   - *Needs, traced:* [Why is no value skipped?](#continuity) · [When does repeating a step lead to a solution?](#contraction) · [How does one calculate with slopes, and what do they force?](#derivative-first)
 2. **What is a best point on a surface?** 2 atoms.
    - *Needs, traced:* [When can a wall be put between?](geometry.md#helly) · [What does an invertible derivative give?](#implicit) · [What does the slope promise?](#optimise)
 
@@ -451,7 +566,7 @@ The first channel.
 ### Which inequalities are worth knowing by heart?
 
 1. **What does convexity give for nothing?** 7 atoms.
-   - *Needs, traced:* [What does its sign say?](#derivative-first) · [What is $e$?](#series)
+   - *Needs, traced:* [What does the sign of a slope say?](#derivative-first) · [What is $e$?](#series)
 2. **How is a product of sums bounded?** 8 atoms.
    - *Needs, traced:* [What does convexity give for nothing?](#inequalities-ana)
 3. **What does a derivative control?** *(tangent)* 8 atoms.
@@ -467,12 +582,59 @@ The second channel.
 
 ### What does an integral add up?
 
-1. **Why are area and slope inverse to each other?** 6 atoms.
-   - *Needs, traced:* [What does a closed interval give?](#continuity)
-2. **What can be calculated?** 4 atoms.
-   - *Needs, traced:* [What are the rules?](#derivative-first) · [In how many ways can one say that the line has no gaps?](#line-gaps) · [What is missing between the fractions?](#line-gaps) · [Why are area and slope inverse to each other?](#riemann-integral)
-3. **How is a sum compared with an integral?** 5 atoms.
-   - *Needs, traced:* [What can be calculated?](#riemann-integral)
+Values, each counted as long as it lasts. If a quantity changes all the time, one cuts the time into pieces and encloses the total between a sum that is too small and one that is too large. If the two can be brought as close as one likes, the number between them is the integral. The total, seen as a function of its end, has as its slope the quantity itself, wherever this is continuous. So an area can be found by guessing a function with a given slope. The rules for slopes, read backwards, become rules for areas, and a sum over whole numbers can be compared with an integral, with corrections that come only from the two ends, and a small rest.
+
+*What belongs here.* A reading belongs if it encloses, calculates or uses the integral of a function on a closed interval of real numbers, or a limit of such integrals. Sets that are no intervals, and limits under the integral in general, belong to *What can be measured, and what cannot?* and the inquiry after it. Integrals along paths in the plane belong to the functions of a complex variable.
+
+1. **Why are area and slope inverse to each other?** **Exists:** `dev.ana.integral.fundamental-one.broken-milometer`. 6 atoms.
+   - *Answer:* Let the right end of a region under a graph move. In a short step the area grows by a strip, and this strip is about as high as the graph at this place. So the slope of the area is the height. The other direction adds up small changes: the change of a function on a short piece is its slope somewhere on the piece, times the length of the piece. The first needs a graph without a jump at this place, the second a slope that can be integrated. So every continuous function is the slope of another one, and two such functions differ by a constant.
+   - *Opening:* The milometer of a car is broken, but the needle for the speed works. A passenger writes down the lowest and the highest speed of every minute. At the end of the trip, do they know how far they have come? Not exactly. But they can say a number that is surely not too large, and one that is surely not too small. Now they do it for every second.
+   - *Afterwards the reader can* enclose an area between lower and upper sums and make the difference small
+   - *Afterwards the reader can* give a bounded function that has no integral, and one with infinitely many jumps that has one
+   - *Afterwards the reader can* prove both halves of the theorem that joins area and slope, and say what each of them assumes
+   - *Afterwards the reader can* find an antiderivative of any continuous function, and say which of them has a given value at a given point
+   - *Afterwards the reader can* estimate an integral without calculating it
+   - *Needs* [How does one calculate with slopes, and what do they force?](#derivative-first): The derivative as a best line, and the mean value theorem.
+   - *Needs* [What does the sign of a slope say?](#derivative-first): A function with the slope 0 on an interval is constant.
+   - *Needs* [What is missing between the fractions?](#line-gaps): Least upper and greatest lower bounds.
+   - *Helped by* [In how many ways can one say that the line has no gaps?](#line-gaps): On a closed interval a continuous function varies little on all short pieces at once.
+   - *Leads to* [Which areas can be calculated?](#riemann-integral): The rules for slopes, read backwards.
+   - *Leads to* [How well does a polynomial follow a function?](#derivative-first): Repeat the theorem on the slope of the slope, and so on.
+   - *Leads to* [May one differentiate a limit?](#exchange): May a limit be taken under the integral?
+   - *Leads to* [How far apart can two maps with the same derivative be?](#best-linear): All functions with one slope form a set without a preferred member.
+   - *Leads to* [When does a law of change fix the future?](#contraction): A law of change is written as an integral, and then it is a contraction on a short time, if the law is tame enough.
+   - *Leads to* [What is length for a complicated set?](#measure): The function that is 1 on the fractions has no integral here. With another idea of length it has one.
+   - *For the writer:* Lower and upper sums are the two numbers of the passenger. Show that a further point in the partition never makes the lower sum smaller, because any lower sum lies below any upper sum for this reason only. For a rising function the gap is one stack of boxes, height of the whole rise times one width: the picture that carries the proof, and it needs no theorem on continuity. The two halves of the main theorem are two readings of one picture, the strip. The map shows which of the two needs the mean value theorem and which does not. Say that a function that grows by its slope needs an integrable slope, and that slopes exist that are not. Pictures: the stack of boxes; the strip. The meeting of area, slope and border in higher dimensions is only named.
+2. **Which areas can be calculated?** **Exists:** `dev.ana.integral.gaussian.under-the-bell`. 4 atoms.
+   - *Answer:* Everything whose antiderivative one can guess, and more. The product rule and the chain rule, read backwards, turn one integral into another. An area that is symmetric can be known without an antiderivative. A volume can be cut in two directions, and the two results agree. In this way even the area under the bell curve is found, which is the square root of $\pi$, although its antiderivative has no formula. Often a comparison is enough: a sum of falling terms that are not negative has a value exactly if the area under the curve has a bound.
+   - *Opening:* Archimedes was proud of a bound: the number $\pi$ is a little less than twenty-two sevenths. He needed polygons with ninety-six sides. Here is a proof in one line. The function $\frac{x^4(1-x)^4}{1+x^2}$ is positive between 0 and 1. Its area is exactly $\frac{22}7-\pi$.
+   - *Afterwards the reader can* turn an integral into a simpler one by parts or by a change of the variable
+   - *Afterwards the reader can* find an integral from a symmetry
+   - *Afterwards the reader can* change the order of two integrations, and say why this is allowed for continuous functions
+   - *Afterwards the reader can* find the area under the bell curve in two ways and compare the ideas
+   - *Afterwards the reader can* decide with an area whether a sum has a value
+   - *Needs* [Why are area and slope inverse to each other?](#riemann-integral): The integral, and how it is found from an antiderivative.
+   - *Needs* [How does one calculate with slopes, and what do they force?](#derivative-first): The product rule and the chain rule.
+   - *Needs* [How can one see whether an infinite sum has a value?](#series): Sums and blocks.
+   - *Helped by* [Does it matter which limit is taken first?](#exchange): Two limits may change places if one of them is uniform.
+   - *Leads to* [How is a sum compared with an integral?](#riemann-integral): The sum and the area differ by a number that settles down. How can the difference be calculated?
+   - *Leads to* [May one integrate in either order?](#limit-integral): The same exchange for functions that are not continuous, and where it fails.
+   - *Leads to* [Which definite integrals fall to residues?](#residues): Some areas on the line are found by a walk through the complex plane.
+   - *For the writer:* The bell curve is the centre. Give the proof by a parameter in full, because it stays on the line and uses only what the reader has. The proof by polar coordinates uses areas in the plane that are not yet founded; show its picture, say what is missing, and let the map show that both come from the same triangle. Integrals over the whole line are limits, and the page defines them in a sentence. The change of the order needs only that a continuous function on a rectangle varies little on all small boxes. Problem: x.ana.integral.mirror. Pictures: the staircase of a falling function; the hill over the plane, cut in slices and in rings.
+3. **How is a sum compared with an integral?** **Exists:** `dev.ana.series.stirling.pack-of-cards`. 5 atoms.
+   - *Answer:* Between two whole numbers the difference is an integral of the slope, with a weight that is a saw. Integrating by parts again and again, one finds corrections that depend only on the two ends, and a rest that can be bounded. The corrections contain one sequence of fractions, the numbers of Bernoulli, and the same numbers give the formulas for the sums of powers. With $\ln$ in the place of the function one finds how large $n!$ is: about $\bigl(\frac ne\bigr)^n\sqrt{2\pi n}$. The number under the root comes from a product that Wallis found.
+   - *Opening:* How many digits has the number of orders of a pack of 52 cards? Multiplying takes time. A little formula gives 68 at once, and gives the number itself with an error of less than two in a thousand. In it stand $e$ and $\pi$. What have cards to do with a circle?
+   - *Afterwards the reader can* compare a sum with an integral and bound the difference
+   - *Afterwards the reader can* find formulas for sums of powers with the Bernoulli numbers
+   - *Afterwards the reader can* calculate a slowly converging sum to many digits from its first few terms
+   - *Afterwards the reader can* derive the growth of $n!$ and say where $\pi$ enters
+   - *Needs* [Which areas can be calculated?](#riemann-integral): Integration by parts, and the integral test.
+   - *Needs* [How well does a polynomial follow a function?](#derivative-first): Errors that have the form of an integral.
+   - *Needs* [What is $e$?](#series): The number $e$ as a limit.
+   - *Leads to* [What is the Gamma function?](#continuation): A function that has the value $n!$ at $n+1$.
+   - *Leads to* [How does analysis return to counting?](numbers.md#pnt): Sums over primes are compared with integrals in the same way.
+   - *Leads to* [Does it depend on the dimension?](probability.md#walks): How often is a random walk back at its start? The formula for $n!$ decides it.
+   - *For the writer:* Begin with the saw: $\{x\}-\frac12$ is an antiderivative of 1 on each piece, chosen with mean 0. Choose the next antiderivative again with mean 0, and so on. So the polynomials of Bernoulli are found and not defined first. The series of corrections does not converge in general: say that one stops where the terms are smallest. The proof of Stirling's formula by the falling quotients uses no Bernoulli number and finds the constant with Wallis. The proof in the cluster of the Gamma function ends with the bell curve. The map has both ways. Check that the page asks for the constant before it gives it. Problem: x.ana.gamma.raabe. Pictures: the saw and its smooth relatives; the gap between the staircase and the curve, pushed together into one box.
 
 <a id="measure"></a>
 
@@ -514,7 +676,7 @@ The third channel.
 ### Why does one complex derivative on an open set give all the others?
 
 1. **What does complex differentiability say about directions?** 4 atoms.
-   - *Needs, traced:* [What does a power series do at its border?](#series) · [Which tests decide?](#series)
+   - *Needs, traced:* [What does a power series do at its border?](#series) · [How can one see whether an infinite sum has a value?](#series)
 2. **What does a circle know about its inside?** 5 atoms.
    - *Needs, traced:* [Why is uniform convergence the right notion?](#function-limits) · [What does complex differentiability say about directions?](#holomorphic)
 3. **How rigid is such a function?** 5 atoms.
@@ -542,7 +704,7 @@ The third channel.
    - *Needs, traced:* [What does a circle know about its inside?](#holomorphic)
 2. **What is the Gamma function?** 5 atoms.
 3. **Why has the zeta function a symmetry?** 3 atoms.
-   - *Needs, traced:* [What does smoothness do to coefficients?](#fourier-series) · [What are the three theorems?](#limit-integral) · [How is a sum compared with an integral?](#riemann-integral) · [What can be calculated?](#riemann-integral)
+   - *Needs, traced:* [What does smoothness do to coefficients?](#fourier-series) · [What are the three theorems?](#limit-integral) · [How is a sum compared with an integral?](#riemann-integral) · [Which areas can be calculated?](#riemann-integral)
 4. **Can a holomorphic function be imitated by polynomials?** *(tangent)* 1 atoms.
    - *Needs, traced:* [What does complex differentiability say about directions?](#holomorphic) · [What happens near a hole?](#residues)
 5. **When do two paths continue a function to the same value?** 1 atoms.
@@ -605,7 +767,7 @@ Taking a function apart into frequencies.
 1. **Why do the coefficients determine the function?** 5 atoms.
    - *Needs, traced:* [What does a closed interval give?](#continuity)
 2. **What does smoothness do to coefficients?** 4 atoms.
-   - *Needs, traced:* [Why do the coefficients determine the function?](#fourier-series) · [Why is uniform convergence the right notion?](#function-limits) · [What can be calculated?](#riemann-integral)
+   - *Needs, traced:* [Why do the coefficients determine the function?](#fourier-series) · [Why is uniform convergence the right notion?](#function-limits) · [Which areas can be calculated?](#riemann-integral)
 3. **What can be built from waves?** 4 atoms.
    - *Needs, traced:* [What does a closed interval give?](#continuity) · [What does smoothness do to coefficients?](#fourier-series) · [Why do the coefficients determine the function?](#fourier-series) · [Why is uniform convergence the right notion?](#function-limits)
 
@@ -670,9 +832,9 @@ Taking a function apart into frequencies.
 ### What does curvature do to a wave?
 
 1. **What remains when everything else cancels?** 5 atoms.
-   - *Needs, traced:* [What are the three theorems?](#limit-integral) · [What can be calculated?](#riemann-integral)
+   - *Needs, traced:* [What are the three theorems?](#limit-integral) · [Which areas can be calculated?](#riemann-integral)
 2. **How large are the coefficients of a large power?** *(tangent)* 3 atoms.
-   - *Needs, traced:* [What are the three theorems?](#limit-integral) · [What can be calculated?](#riemann-integral)
+   - *Needs, traced:* [What are the three theorems?](#limit-integral) · [Which areas can be calculated?](#riemann-integral)
 3. **Can a Fourier transform be restricted to a sphere?** 3 atoms.
    - *Needs, traced:* [How is a function recovered from its transform?](#fourier-transform) · [How does one operator bound follow from two others?](#multipliers) · [What remains when everything else cancels?](#oscillation)
 
@@ -740,7 +902,7 @@ The delta: differential equations and best functions.
 
 1. **What does the boundary know about the inside?** 6 atoms.
 2. **How does heat spread?** 3 atoms.
-   - *Needs, traced:* [Does such a motion exist?](probability.md#brownian) · [Why do the coefficients determine the function?](#fourier-series) · [Why is uniform convergence the right notion?](#function-limits) · [What are the three theorems?](#limit-integral) · [What can be calculated?](#riemann-integral)
+   - *Needs, traced:* [Does such a motion exist?](probability.md#brownian) · [Why do the coefficients determine the function?](#fourier-series) · [Why is uniform convergence the right notion?](#function-limits) · [What are the three theorems?](#limit-integral) · [Which areas can be calculated?](#riemann-integral)
 3. **How does a string sound?** 3 atoms.
    - *Needs, traced:* [Why do the coefficients determine the function?](#fourier-series) · [Why are area and slope inverse to each other?](#riemann-integral)
 4. **When does a smooth solution stop being smooth?** 6 atoms.

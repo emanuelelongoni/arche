@@ -1,0 +1,47 @@
+id: alg.laws.eg-derivation
+kind: example
+cluster: alg-laws
+status: draft
+title: From absorption to idempotence
+gist: Two absorption laws of a lattice give the law that the join of an element with itself is this element, in
+  two replacements.
+body: |-
+  *Given*
+
+  Let $E$ consist of the two identities
+  $$x\wedge(x\vee y)\approx x,\qquad x\vee(x\wedge y)\approx x.$$
+
+  *A chain*
+
+  We derive $x\vee x\approx x$:
+  $$x\vee x,\qquad x\vee\bigl(x\wedge(x\vee x)\bigr),\qquad x.$$
+  In the first step the second $x$ is replaced by $x\wedge(x\vee x)$. This is the first identity, read from right to left, with $y$ replaced by $x$. In the second step the whole term is replaced by $x$. This is the second identity with $y$ replaced by $x\vee x$.
+
+  *What does not follow*
+
+  From the same two identities one cannot derive $x\vee y\approx y\vee x$. Let $A$ be a set with two elements and let $x\wedge y=x$ and $x\vee y=x$ for all $x,y$. Both identities of $E$ hold, and $x\vee y=y\vee x$ says $x=y$. Both operations are associative here as well. So commutativity must be asked for in the definition of a lattice.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+requires:
+- atom: alg.laws.deduction
+  capability: apply
+  reason: Name the rule and the inserted terms at each step.
+- atom: grp.order.lattice
+  capability: recognise
+  reason: The derived law is one of the first facts on lattices.
+parts:
+- id: given
+  title: Given
+- id: a-chain
+  title: A chain
+- id: what-does-not-follow
+  title: What does not follow
+lean:
+  path: lean/Arche/Lessons/First/W2Laws/Follows.lean
+  declaration: Arche.Lessons.First.W2Laws.Follows.Absorption.eg_derivation
+  scope: The two replacements of the chain with the substitutions named in the prose, the derivability of x ∨ x
+    ≈ x, and the algebra with two elements and x ∧ y = x ∨ y = x, in which both absorption laws hold and x ∨ y =
+    y ∨ x says x = y. That commutativity is therefore not derivable uses the soundness of the rules from the file
+    for alg.laws.derivation. The set of variables is {x, y}.

@@ -1,0 +1,55 @@
+# What the reader works on alone at the end of the inquiry. The format is in README.md.
+- id: which-lengths-come-from-a-product
+  title: Which lengths come from a product?
+  question: |-
+    A *length* on a real vector space gives each vector a number $\|v\| \ge 0$, with $\|v\| = 0$ only for $v = 0$, with $\|cv\| = |c| \cdot \|v\|$ and $\|v + w\| \le \|v\| + \|w\|$. Each inner product gives a length. Somebody shows you a length and does not say where it comes from. How can you find out whether there is an inner product behind it?
+
+    1. If there is one, how can you calculate $\langle v, w \rangle$ from lengths only?
+    2. For $v, w$ in the plane look at $\|v + w\|^2 + \|v - w\|^2$ and at $2\|v\|^2 + 2\|w\|^2$. What do you find for the lengths $|x| + |y|$, $\max(|x|, |y|)$ and $\sqrt{x^2 + xy + y^2}$?
+    3. Suppose that the two numbers in part 2 are equal for all $v$ and $w$. Define $\langle v, w \rangle$ by your formula from part 1. Which properties of an inner product are easy? Show that $\langle v + v', w \rangle = \langle v, w \rangle + \langle v', w \rangle$.
+    4. And $\langle cv, w \rangle = c\langle v, w \rangle$? Begin with whole numbers $c$, then take fractions. What do you need for the other real numbers?
+    5. Is it enough to know that each *plane* in the space has a length that comes from a product?
+  good:
+    - "Part 3 is a proof that uses the equation several times, and says for which vectors."
+    - "The step from fractions to all real numbers has a reason."
+    - "For each length in part 2 there is either a product or two vectors that exclude one."
+  note: |-
+    Two checks. For $|x| + |y|$ the vectors $(1, 0)$ and $(0, 1)$ give $8$ and $4$. The length $\sqrt{x^2 + xy + y^2}$ comes from a product.
+  why: |-
+    *Recognising a structure from its traces.* One asks whether something that was given in one language, lengths, could have been said in a richer one, products. The answer, found by Jordan and von Neumann in 1935, is one of the first theorems of this kind on spaces with a length. It tells in which spaces one can work with right angles.
+- id: lines-with-equal-angles
+  title: Lines with equal angles
+  question: |-
+    Three lines through one point of the plane can be drawn so that any two of them form the same angle. How many different lines through $0$ in $\mathbb{R}^n$ can have this property? (The angle of two lines is the one that is at most a right angle. For unit vectors $u, v$ on the lines its cosine is $|\langle u, v \rangle|$.)
+
+    1. Show that four lines in the plane are impossible.
+    2. Take the four long diagonals of a cube. Do any two of them form the same angle? Find it from an inner product.
+    3. In space there are even six such lines. Look for them in a regular solid with twelve corners, and calculate the angle.
+    4. Now look for an upper bound. Let $P_1, \dots, P_m$ be the orthogonal projections onto the lines. They are symmetric matrices. For two matrices let $\langle A, B \rangle$ be the sum of all $a_{ij}b_{ij}$. What is $\langle P_i, P_j \rangle$? Are the $P_i$ independent? What does this say about $m$?
+    5. Compare your bound with the numbers from the plane and from space. Try to find many lines in $\mathbb{R}^4$ and $\mathbb{R}^5$, with a computer if you like.
+  good:
+    - "The six lines in part 3 are given by coordinates, and all angles are checked."
+    - "The bound holds for every $n$, and its proof says where it uses that the lines are different."
+    - "For $\\mathbb{R}^4$ it is said which numbers were reached, and that this proves nothing about larger ones."
+  note: |-
+    Two checks. The diagonals of the cube have $|\langle u, v \rangle| = \frac13$ for unit vectors $u, v$ on two of them. For the six lines in space the square of this number is $\frac15$.
+  why: |-
+    *Carry a question into another space.* A line becomes a matrix, and an angle becomes a product of matrices. No formula is known that gives the largest number of such lines for every $n$. The same question over the complex numbers appears in the theory of measurements in quantum physics.
+- id: powers-that-may-be-missing
+  title: Which powers may be missing?
+  question: |-
+    On the real functions $x^a$ with whole numbers $a \ge 0$, and their combinations, take $\langle f, g \rangle = \int_0^1 f(x)g(x)\,dx$. How near can one come to a power $x^m$ by combinations of other powers?
+
+    1. Calculate $\langle x^a, x^b \rangle$. How far is $x$ from the multiples of $x^2$? How far is $x^2$ from the space of all $a + bx$?
+    2. Find the distance of $x^m$ from the multiples of $x^a$, for any $m$ and $a$. Write the result as a product.
+    3. Guess a formula for the distance of $x^m$ from the space spanned by $x^{a_1}, \dots, x^{a_k}$, with different $a_i$. Test it in examples. Can you prove it? (The square of a distance is a quotient of two determinants. The determinant of the numbers $\frac{1}{p_i + q_j}$ is known, and you can find it from its zeros.)
+    4. Use only the even powers $1, x^2, x^4, \dots$ Can one come to $x$ as near as one likes? And with the powers $1, x^2, x^4, x^8, x^{16}, \dots$?
+    5. For which sequences of powers can one come to every other power as near as one likes?
+  good:
+    - "The formula of part 3 is tested in a case that was not used to find it."
+    - "In part 4 it is said how the distance behaves when more powers are used, and why."
+    - "What was proved is kept apart from what was only calculated."
+  note: |-
+    Two checks. The square of the distance of $x$ from the multiples of $x^2$ is $\frac{1}{48}$. The square of the distance of $x^2$ from the space of all $a + bx$ is $\frac{1}{180}$.
+  why: |-
+    *One right angle, and then infinitely many.* A question on functions becomes one on numbers. The answer to part 5 is a theorem of Müntz from 1914.

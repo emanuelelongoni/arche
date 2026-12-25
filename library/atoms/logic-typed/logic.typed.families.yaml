@@ -1,0 +1,31 @@
+id: logic.typed.families
+kind: definition
+cluster: logic-typed
+status: draft
+title: Types that depend on elements
+gist: A function may have values in types that change with the argument, and a pair may have a second member whose
+  type depends on the first.
+body: |-
+  *A family.* Let $A$ be a type. A type $B(x)$ may contain a variable $x:A$, and then $B(a)$ is a type for every $a:A$. If $a\equiv a'$, then $B(a)\equiv B(a')$. Types that are equal by computation have the same elements: if $t:A$ and $A\equiv A'$, then $t:A'$. For example, let $L(n)$ be the type of lists of exactly $n$ names, for a natural number $n$. In a context $x_1:A_1,\ldots,x_n:A_n$ each type $A_i$ may now contain the variables before it. From now on $\bot$ is written for the empty type $\mathbf 0$.
+
+  *Functions.* $\displaystyle\prod_{x:A}B(x)$ is the type of functions $f$ with $f\,a:B(a)$ for every $a:A$. An element is made as before: $\lambda x.b(x)$, if $x:A\vdash b(x):B(x)$. And $(\lambda x.b(x))\,a\equiv b(a)$. If $B$ does not depend on $x$, this is $A\to B$. A function in $\prod_{n:\mathsf N}L(n)$ gives for each number $n$ a list of exactly $n$ names.
+
+  *Pairs.* $\displaystyle\sum_{x:A}B(x)$ is the type of pairs $(a,b)$ with $a:A$ and $b:B(a)$. For $p:\sum_{x:A}B(x)$ we have $\pi_1p:A$ and $\pi_2p:B(\pi_1p)$, with $\pi_1(a,b)\equiv a$ and $\pi_2(a,b)\equiv b$. If $B$ does not depend on $x$, this is $A\times B$. An element of $\sum_{n:\mathsf N}L(n)$ is a number $n$ together with a list of $n$ names. So this is the type in which all these lists lie together.
+
+  *Numbers.* The type $\mathsf N$ has the elements $0$ and $s\,n$ for $n:\mathsf N$. Let $C(n)$ be a type for $n:\mathsf N$. If there are $c:C(0)$ and, for $n:\mathsf N$ and $u:C(n)$, an element $e(n,u):C(s\,n)$, then there is a function $r$ in $\prod_{n:\mathsf N}C(n)$ with $r(0)\equiv c$ and $r(s\,n)\equiv e(n,r(n))$. One writes $\operatorname{rec}(c,e,n)$ for $r(n)$.
+
+  *How this is read.* If $B(x)$ is a statement about $x$, then an element of $\prod_{x:A}B(x)$ is a proof that $B(x)$ holds for every $x$: a function that gives a proof for each. An element of $\sum_{x:A}B(x)$ is an example together with a proof that it is one. The rule for $\mathsf N$ is recursion if $C(n)$ is a type of data, and induction if it is a statement.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+requires:
+- atom: logic.typed.types
+  capability: read
+  reason: The rules for functions and pairs with fixed types are extended here.
+- atom: set.maps.families-are-maps
+  capability: recognise
+  reason: A family of sets is the same idea without rules for terms.
+- atom: logic.lambda.dependent-types
+  capability: recognise
+  reason: The complete list of rules is given there.

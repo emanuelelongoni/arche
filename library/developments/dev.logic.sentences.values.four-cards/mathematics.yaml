@@ -1,0 +1,106 @@
+# The mathematics that the reading states in its own prose and that no atom holds, with its certificates (R16).
+- id: m1
+  place: '"Only one way to break a promise": the cards'
+  claim: >-
+    A card is a pair (p, q) of truth values: p "the letter is a vowel", q "the number is even". For a claim C(p, q) and a visible side (p = 1 for E, p = 0 for K,
+    q = 1 for the card 4, q = 0 for the card 7) the card must be turned (if no visible side has already refuted the claim) exactly if C takes both values when the
+    visible value is fixed and the other varies. For "p -> q" exactly E and 7 must be turned, for the converse "q -> p" exactly 4 and K, for "not (p and q)" exactly
+    E and 4; and what is left of p -> q is q for E, true for K and 4, not p for 7.
+  lean:
+    path: lean/Arche/Developments/FourCards/Claim1.lean
+    declaration: Arche.Developments.FourCards.Claim1.certificate
+    scope: 'All parts of the claim. A claim about a card is a map C(p, q) of two truth values. Also proved: the rule is the right one, that is, for every C that no
+      visible side already refutes, a set of cards settles the question for all four cards exactly if it contains every card for which C takes both values; the three
+      sentences satisfy this assumption.'
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m2
+  place: '"Turned round, and turned inside out": sets'
+  claim: >-
+    For predicates A, B on any set with P = {n | A n}, Q = {n | B n}: (for all n, A n -> B n) iff P is a subset of Q; the converse iff Q is a subset of P; the contrapositive
+    says that the complement of Q is a subset of the complement of P, and it is equivalent to P subset of Q. Divisible by 4 implies even for all whole numbers, and
+    the converse fails for 6. The laws of De Morgan hold for statements and for subsets.
+  lean:
+    path: lean/Arche/Developments/FourCards/Claim2.lean
+    declaration: Arche.Developments.FourCards.Claim2.certificate
+    scope: All parts of the claim, for predicates on any type; the whole numbers are the integers. The laws of De Morgan are proved for propositions, for truth values
+      and for subsets of any set.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m3
+  place: '"Can every table be said?": both proofs'
+  claim: >-
+    Define formulas in variables p_1, ..., p_n with not, and, or, and their values. For every n >= 1 and every table F : ({1..n} -> Bool) -> Bool there is such a
+    formula with the values F. Certify both constructions: the join over the lines e with F(e) = 1 of the formulas B_e, each true in the line e only; and the recursion
+    (p_n and A_1) or (not p_n and A_0), where A_1, A_0 have the values of F with p_n = 1 and p_n = 0.
+  lean:
+    path: lean/Arche/Developments/FourCards/Claim3.lean
+    declaration: Arche.Developments.FourCards.Claim3.certificate
+    scope: All parts of the claim, with the variables numbered from 0 and n = k + 1 where n >= 1 is needed. The formulas are those of the certificate of logic.sentences.normal-form,
+      where "not A" abbreviates "if A, then false"; the formulas found are built with not, and, or only. The join is proved for every order of the lines, and p_1
+      and not p_1 is used if the table has no 1.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m4
+  place: '"How few signs are enough?"'
+  claim: >-
+    Every table for n >= 1 variables is the table of a formula built with "not" and "and" only, and also of a formula built with the single sign "not both". No formula
+    in two variables built with "and", "or", "if ... then" only has the table of "not p"; more precisely each such formula is true if all variables are true.
+  lean:
+    path: lean/Arche/Developments/FourCards/Claim4.lean
+    declaration: Arche.Developments.FourCards.Claim4.certificate
+    scope: 'All parts of the claim, with the variables numbered from 0. The last part is proved for formulas in any variables: each formula with and, or, if ... then
+      only is true if all its variables are true, so none is equivalent to the negation of a variable. Also proved: p or q is equivalent to not (not p and not q),
+      and "not both p and p" to not p.'
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m5
+  place: The problem "Which signs can do it alone?"
+  claim: >-
+    Among the sixteen maps * : Bool x Bool -> Bool exactly two, "not both" and "neither", have the property that for every n >= 1 every table in n variables is the
+    table of a formula built from the variables with * alone. For the two signs "not p" and "not q" every such formula is equivalent to a variable or the negation
+    of a variable.
+  lean:
+    path: lean/Arche/Developments/FourCards/Claim5.lean
+    declaration: Arche.Developments.FourCards.Claim5.certificate
+    scope: 'All parts of the claim, with the variables numbered from 0. For the signs "not p" and "not q" the variable found is one of the first n if the formula
+      is in the first n variables. Also proved: there are sixteen signs.'
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m6
+  place: The problem "Logic as arithmetic"
+  claim: >-
+    Over the field with two elements: p or q = p + q + pq, (p -> q) = 1 + p + pq, exclusive or = p + q. For every n the map that sends a set S of subsets of {1..n}
+    to the table x -> sum over A in S of the product of x_i, i in A, is a bijection from the 2^(2^n) sets S onto the 2^(2^n) tables. If S is not empty and A in S
+    has as few elements as possible, the value at the indicator of A is 1.
+  lean:
+    path: lean/Arche/Developments/FourCards/Claim6.lean
+    declaration: Arche.Developments.FourCards.Claim6.certificate
+    scope: 'All parts of the claim, for every n including 0, with the integers modulo 2 as the field with two elements and tables as maps from n-tuples of its elements
+      to it. Also proved: and is pq, not is 1 + p, every element is its own square, and a non-empty S has an element with as few members as possible.'
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer

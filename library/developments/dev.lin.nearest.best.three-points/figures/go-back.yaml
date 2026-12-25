@@ -1,0 +1,43 @@
+# How the matrix that goes back is found, and why it has all its properties. Every strut is a true dependence.
+alt: >-
+  One ground with three stems and two goals. The ground: Xb is the vector of N-perp that A sends to the shadow Pb of b. Left stem: XA = Q, the projection onto N-perp, and QX = X, because each Xb lies in N-perp. Middle stem: AX = P, the projection onto the image W. Right stem: Xb is perpendicular to the kernel N.
+  The left stem and AX = P together give the four equations: AXA = PA = A, XAX = QX = X, and projections are equal to their adjoints. AX = P and Xb perpendicular to N together give that Xb is the shortest of the best solutions.
+caption: 'Read from the roots upwards. On the left $AXA = PA = A$ and $XAX = QX = X$, and projections satisfy $P^* = P$ and $Q^* = Q$. On the right, that $AX = P$ makes $Xb$ one of the best, and the right angle to $N$ makes it the shortest.'
+height: {wide: 640, narrow: 740}
+ground: {wide: 484, narrow: 570}
+rooms:
+  equations:
+    text: 'The four<br>equations hold'
+    wide: [27, 52, 42, 84]
+    narrow: [26, 56, 46, 100]
+    tone: goal
+  shortest:
+    text: '$Xb$ is the shortest<br>best solution'
+    wide: [74, 52, 44, 84]
+    narrow: [75, 56, 47, 100]
+    tone: goal
+  left:
+    text: '$XA = Q$<br>$QX = X$'
+    wide: [16, 296, 28, 80]
+    narrow: [16, 328, 30, 90]
+  middle:
+    text: '$AX = P$'
+    wide: [50, 296, 28, 80]
+    narrow: [50, 328, 30, 90]
+  angle:
+    text: '$Xb$ is perpen-<br>dicular to $N$'
+    wide: [84, 296, 28, 84]
+    narrow: [84, 328, 30, 104]
+  definition:
+    text: '$Xb$ is the vector of $N^\perp$<br>that $A$ sends to $Pb$'
+    wide: [50, 566, 56, 84]
+    narrow: [50, 656, 88, 88]
+    tone: ground
+struts:
+  - [left, equations, 14, -20]
+  - [middle, equations, 14, 20]
+  - [middle, shortest, 14, -20]
+  - [angle, shortest, 14, 20]
+  - [definition, left, 14, -30]
+  - [definition, middle, 14, 0]
+  - [definition, angle, 14, 30]

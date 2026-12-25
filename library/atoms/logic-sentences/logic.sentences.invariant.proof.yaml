@@ -1,0 +1,36 @@
+id: logic.sentences.invariant.proof
+kind: proof
+cluster: logic-sentences
+status: draft
+title: The defining formula does not see the symmetry
+gist: The formula has the same truth value before and after the automorphism, and the parameters stay where they
+  are.
+body: '*Step 1.* The defining formula is true for a list exactly if it is true for its image. Let $D$ be defined
+  by $\varphi$ with the parameters $b_1,\ldots,b_l\in A$. By [[logic.sentences.isomorphism]] we have $M\models\varphi(m_1,\ldots,m_k,b_1,\ldots,b_l)$
+  if and only if $M\models\varphi(h(m_1),\ldots,h(m_k),h(b_1),\ldots,h(b_l))$. Since $h(b_j)=b_j$, the first says
+  that $(m_1,\ldots,m_k)\in D$ and the second that $(h(m_1),\ldots,h(m_k))\in D$. $\blacksquare$'
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+proves: logic.sentences.invariant
+requires:
+- atom: logic.sentences.isomorphism
+  capability: apply
+  reason: It is applied to the automorphism and the defining formula.
+steps:
+- id: s1
+  output: The defining formula is true for a list exactly if it is true for its image.
+  title: Apply the theorem on isomorphisms
+hypotheses:
+- hypothesis: $h$ is an automorphism
+  used_in:
+  - s1
+- hypothesis: $h$ fixes the parameters
+  used_in:
+  - s1
+lean:
+  path: lean/Arche/Lessons/First/W1Sentences/Symmetry.lean
+  declaration: Arche.Lessons.First.W1Sentences.Symmetry.invariant
+  scope: The whole statement, for subsets of M^k (k = 0 included) definable with finitely many parameters from A,
+    by applying the certified theorem on isomorphisms to the defining formula as in the prose. Nothing is left out.

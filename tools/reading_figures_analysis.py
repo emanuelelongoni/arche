@@ -668,3 +668,793 @@ with Fig("last", 92) as f:
     f.path("M158 56C158 18 252 18 252 56", "l")
     f.dot(20, 56, "a", 4); f.dot(238, 56, "a", 4); f.dot(158, 56, "c", 4)
     f.text(20, 80, "_a_"); f.text(158, 80, "_u_"); f.text(236, 80, "_b_"); f.text(252, 80, "_v_")
+
+
+# ---------------------------------------------------------------- What if points come closer and closer, and there is nothing where they should meet?
+reading("dev.ana.near.nested.nowhere-to-meet")
+
+with Fig("ramps", 150) as f:
+    X, Y = lambda t: 16 + 228 * t, lambda v: 120 - 96 * v
+    ramp = lambda n: [(0, 0), (.5, 0), (.5 + 1 / (n + 1), 1), (1, 1)]
+    way = lambda P: "L".join(f"{n1(X(x))} {n1(Y(y))}" for x, y in P)
+    f.path("M" + way([(.5, 0), (1, 1), (5 / 6, 1)]) + "Z", "wash")
+    f.line(X(0), Y(0), X(1), Y(0), "h")
+    for n in (1, 2, 4, 11):
+        f.path("M" + way(ramp(n)), "l")
+    f.text(X(.5), 142, "8:00", size=12); f.text(X(0) + 8, 142, "7:30", size=12); f.text(X(1) - 8, 142, "8:30", size=12)
+
+with Fig("tails", 150) as f:
+    P = [(128 + 104 * .66 ** k * math.cos(2.1 * k + 2.6), 76 + 74 * .66 ** k * math.sin(2.1 * k + 2.6)) for k in range(9)]
+    for n in (1, 3, 5):
+        q, m = P[n:], 14 - 1.6 * n
+        x0, x1, y0, y1 = min(x for x, _ in q), max(x for x, _ in q), min(y for _, y in q), max(y for _, y in q)
+        f.box(x0 - m, y0 - m, x1 - x0 + 2 * m, y1 - y0 + 2 * m, "wash", r=8)
+        f.box(x0 - m, y0 - m, x1 - x0 + 2 * m, y1 - y0 + 2 * m, "l", r=8)
+    for x, y in P:
+        f.dot(x, y, "a", 3)
+    f.dot(128, 76, "b", 3)
+
+with Fig("hesitate", 128) as f:
+    X = lambda t: 16 + 224 * t
+    s, y = 0.0, 14
+    f.line(X(math.log(2)), 4, X(math.log(2)), 124, "h")
+    f.dot(X(0), y, "a", 3)
+    for n in range(1, 11):
+        t = s + (1 if n % 2 else -1) / n
+        f.line(X(s), y, X(t), y); f.line(X(t), y, X(t), y + 11, "h"); f.dot(X(t), y, "a", 2.4)
+        s, y = t, y + 11
+
+with Fig("wall", 150) as f:
+    O, b1, b2 = (40, 122), (62, 0), (24, -32)
+    for k in range(4):
+        x, y = O[0] + k * b2[0], O[1] + k * b2[1]
+        f.line(6, y, 250, y, "l" if k == 0 else "h")
+    f.line(*O, O[0] + b1[0], O[1]); f.line(*O, O[0] + 3 * b2[0], O[1] + 3 * b2[1])
+    for k in (1, 2, 3):
+        f.dot(O[0] + k * b2[0], O[1] + k * b2[1], "a", 3.4)
+    f.dot(O[0] + b1[0], O[1], "a", 3.4); f.dot(*O, "c", 3.4)
+    f.line(208, O[1], 208, O[1] - 32); f.line(204, O[1] - 32, 212, O[1] - 32)
+    f.text(222, O[1] - 12, "_δ_"); f.text(O[0] + b1[0], O[1] + 20, "_b_₁"); f.text(O[0] + b2[0] - 14, O[1] - 38, "_b_₂")
+
+with Fig("squeeze", 74) as f:
+    X = lambda u: 128 + 112 * u
+    f.line(X(-1), 34, X(1), 34)
+    for x in range(-14, 15):
+        f.line(X(x / (1 + abs(x))), 27, X(x / (1 + abs(x))), 41, "l" if abs(x) < 6 else "h")
+    for x in (-2, -1, 0, 1, 2):
+        f.text(X(x / (1 + abs(x))), 60, str(x).replace("-", "−"), size=12)
+    for u in (-1, 1):
+        f.raw(f'<circle class="c" cx="{n1(X(u))}" cy="34" r="3.6"/>')
+
+
+# ---------------------------------------------------------------- Can what is missing be added?
+reading("dev.ana.near.completion.the-horizon")
+
+with Fig("road", 176) as f:
+    H, U = 52, 104
+    N = (232, H)
+    f.line(6, H, 250, H, "h")
+    f.line(20, H + U, *N)
+    for n in range(1, 25):
+        x, y = N[0] - 212 / n, H + U / n
+        f.line(x, y, x, y - 1.35 * U / n)
+        if n < 9:
+            f.dot(x, y - 1.35 * U / n, "a", max(1, 4.2 / n ** .7))
+    f.raw(f'<circle class="c" cx="{N[0]}" cy="{H}" r="3.6"/>')
+    for n in (1, 2, 3):
+        f.text(N[0] - 212 / n + 10, H + U / n + 12, str(n), size=12)
+
+with Fig("same", 120) as f:
+    f.raw('<circle class="c" cx="128" cy="60" r="4"/>')
+    for k in range(9):
+        r = .7 ** k
+        f.dot(128 - 112 * r, 60 - 40 * r, "a", 3); f.dot(128 + 108 * r, 60 + 44 * r, "b", 3)
+
+with Fig("beside", 120) as f:
+    P = [(128 + 108 * .68 ** k * math.cos(1.9 * k + 2.9), 60 + 50 * .68 ** k * math.sin(1.9 * k + 2.9)) for k in range(7)]
+    for k, (x, y) in enumerate(P):
+        r = 17 / (k + 1)
+        f.dot(x, y, "b", 4.4 if k < 4 else 3)
+        a, b = x + r * math.cos(k), y + r * math.sin(k)
+        f.line(x, y, a, b, "h"); f.dot(a, b, "a", 2)
+        if k < 4:
+            f.text(x + (11 if k != 3 else 9), y + (13 if y > 60 else -7), str(k + 1), size=11)
+    f.raw('<circle class="c" cx="128" cy="60" r="3.6"/>')
+
+with Fig("tents", 130) as f:
+    X, Y = lambda t: 128 + 22 * t, lambda v: 106 - 22 * v
+    f.line(6, Y(0), 250, Y(0), "h")
+    for c, k in ((-1.2, "l"), (.8, "l")):
+        f.path(f"M{n1(X(c - 4.3))} {n1(Y(4.3))}L{n1(X(c))} {n1(Y(0))}L{n1(X(c + 4.3))} {n1(Y(4.3))}", k)
+    f.line(X(.8), Y(0), X(.8), Y(2), "h"); f.dot(X(.8), Y(2), "b", 3); f.dot(X(-1.2), Y(0), "a", 3.4); f.dot(X(.8), Y(0), "a", 3.4)
+    f.text(X(-1.2), 126, "_x_"); f.text(X(.8), 126, "_x_′")
+
+with Fig("ends", 190) as f:
+    X = lambda u: 128 + 112 * u
+    f.line(X(-1), 18, X(1), 18)
+    for x in range(-12, 13):
+        f.line(X(x / (1 + abs(x))), 13, X(x / (1 + abs(x))), 23)
+    for u in (-1, 1):
+        f.raw(f'<circle class="c" cx="{n1(X(u))}" cy="18" r="3.6"/>')
+    S = 92.0
+    C = lambda u, v: (128 + S * u, 164 - S * v)
+    f.line(4, 164, 252, 164)
+    f.raw(f'<circle class="l" cx="128" cy="{n1(164 - S / 2)}" r="{n1(S / 2)}"/>')
+    for x in (-1, 0, 1, 2, 3, 5, 8, -2, -3, -5, -8):
+        f.dot(*C(x / (1 + x * x), x * x / (1 + x * x)), "a", 2.2)
+    f.line(*C(0, 1), *C(1.2, 0), "h"); f.dot(*C(1.2, 0), "b", 3); f.dot(*C(1.2 / 2.44, 1.44 / 2.44), "b", 3)
+    f.raw(f'<circle class="c" cx="128" cy="{n1(164 - S)}" r="3.6"/>')
+    f.text(128, 60, "_N_"); f.text(C(1.2, 0)[0], 182, "_x_")
+
+
+# ---------------------------------------------------------------- Does it matter which limit is taken first?
+reading("dev.ana.exchange.limits.syrup-and-water")
+
+# The table m/(m + n), row m at the height 1/m above the lower edge, column n at 1/n from the right edge.
+with Fig("square", 236) as f:
+    x0, y0, s = 22, 6, 210
+    X, Y = lambda n: x0 + s * (1 - .9 / n), lambda m: y0 + s * (1 - .9 / m)
+    cell = lambda k, P: (P(k) - s * .9 / (k * (k + 1)) * .5, s * .9 / (k * (k + 1)) * .92)
+    N = 14
+    for m in range(1, N):
+        for n in range(1, N):
+            u, v = (P(k) + s * .9 / k * 0 for k, P in ((n, X), (m, Y)))
+            w, h = (s * .9 / (k * (k + 1)) for k in (n, m))
+            f.raw(f'<rect class="a" style="stroke:none;fill-opacity:{m / (m + n):.2f}" x="{n1(u)}" y="{n1(v)}" width="{n1(w * .94)}" height="{n1(h * .94)}"/>')
+    f.line(x0 + s, y0 + s * .1, x0 + s, y0 + s - 5, "h")
+    f.line(x0 + s * .1, y0 + s, x0 + s - 5, y0 + s)
+    f.raw(f'<circle class="c" cx="{x0 + s}" cy="{y0 + s}" r="4"/>')
+    f.text(x0 + s + 12, y0 + s * .45, "0"); f.text(x0 + s * .45, y0 + s + 17, "1"); f.text(x0 + s + 13, y0 + s + 15, "?")
+
+with Fig("powers", 200) as f:
+    X, Y = lambda x: 26 + 200 * x, lambda y: 176 - 160 * y
+    f.line(X(0), Y(0), X(1.06), Y(0), "h"); f.line(X(0), Y(0), X(0), Y(1.06), "h")
+    for k in range(7):
+        curve(f, lambda x: x ** 2 ** k, X, Y, 0, 1, "h" if k < 6 else "l", 200)
+    f.dot(X(1), Y(1), "b", 4); f.raw(f'<circle class="c" cx="{X(1)}" cy="{Y(0)}" r="3.6"/>')
+    f.text(X(1), Y(0) + 18, "1"); f.text(X(0), Y(0) + 18, "0"); f.text(X(0) - 12, Y(1) + 5, "1")
+
+# The square of the three steps.
+with Fig("round", 178) as f:
+    A, B, C, D_ = (52, 34), (204, 34), (52, 130), (204, 130)
+    f.path(f"M{A[0] + 10} {A[1]}L{B[0] - 10} {B[1]}", "h")
+    for p, q in ((A, C), (C, D_), (D_, B)):
+        f.line(*p, *q)
+    for p, k in ((A, "b"), (C, "a"), (D_, "a"), (B, "b")):
+        f.dot(*p, k, 4)
+    f.text(A[0], 20, "_f_(_x_)"); f.text(B[0], 20, "_L_"); f.text(C[0], 156, "_f_ₙ(_x_)"); f.text(D_[0], 156, "_L_ₙ"); f.text(128, 28, "?")
+
+with Fig("strip", 112) as f:
+    X, Y = lambda x: 14 + 228 * x, lambda y: 62 - 34 * y
+    g = lambda x: math.sin(4.6 * x + .3)
+    P = [i / 60 for i in range(61)]
+    f.path("M" + "L".join(f"{n1(X(x))} {n1(Y(g(x) + .42))}" for x in P) + "L" + "L".join(f"{n1(X(x))} {n1(Y(g(x) - .42))}" for x in reversed(P)) + "Z", "wash")
+    curve(f, g, X, Y, 0, 1, "h", 60)
+    curve(f, lambda x: g(x) + .3 * math.sin(19 * x + 1), X, Y, 0, 1, "l", 120)
+
+with Fig("tents-pass", 92) as f:
+    X, Y2 = lambda x: 14 + 228 * x, lambda y: 82 - 70 * y
+    f.box(X(0), Y2(.42), 228, Y2(-.0) - Y2(.42), "wash", r=0)
+    f.line(X(0), Y2(0), X(1), Y2(0), "h")
+    for n in (2, 4, 8, 16):
+        f.path(f"M{n1(X(0))} {n1(Y2(0))}L{n1(X(1 / n))} {n1(Y2(1))}L{n1(X(2 / n))} {n1(Y2(0))}", "l" if n == 16 else "h")
+
+with Fig("waves", 150) as f:
+    for i, n in enumerate((1, 2, 4)):
+        X, Y = lambda x: 10 + 236 * x / 6.2832, lambda y: 32 + 48 * i - 22 * y
+        f.line(X(0), Y(0), X(6.2832), Y(0), "h")
+        curve(f, lambda x: math.sin(n * n * x) / n, X, Y, 0, 6.2832, "l", 320)
+
+
+# ---------------------------------------------------------------- When is a linear map continuous?
+reading("dev.ana.operators.bounded.hairs-breadth")
+
+hill = lambda x: .55 + .4 * math.sin(3.6 * x - .4)
+ending = lambda s, n: lambda x: hill(x) + s * x ** n / n
+hill_slope = .4 * 3.6 * math.cos(3.2)
+
+# The curve, made flat at the end, and the same with the slope 4.5 there.
+with Fig("hair", 160) as f:
+    X, Y = lambda x: 14 + 228 * x, lambda y: 150 - 130 * y
+    f.line(X(0), Y(0), X(1), Y(0), "h")
+    curve(f, ending(-hill_slope, 26), X, Y, 0, 1, "h", 200)
+    curve(f, ending(4.5 - hill_slope, 26), X, Y, 0, 1, "l", 200)
+
+with Fig("flat", 160) as f:
+    X, Y = lambda x: 14 + 228 * x, lambda y: 150 - 130 * y
+    g = lambda x: .25 + .55 * x ** 2
+    f.line(X(0), Y(0), X(1), Y(0), "h")
+    curve(f, g, X, Y, 0, 1, "h", 200)
+    curve(f, lambda x: g(x) - 1.1 * x ** 14 / 14, X, Y, 0, 1, "l", 200)
+    f.line(X(.93), Y(g(1) - 1.1 / 14), X(1.04), Y(g(1) - 1.1 / 14), "h")
+
+# x = (2.4, 1.2) and a quarter of it; their images under the matrix (0.4 1.1; 0.9 -0.5), drawn at the same scale.
+with Fig("shrink", 150) as f:
+    u = 30
+    for ox, (a, b), name in ((40, (2.4, 1.2), "_x_"), (150, (.4 * 2.4 + 1.1 * 1.2, .9 * 2.4 - .5 * 1.2), "_Tx_")):
+        oy = 120
+        f.line(ox - 16, oy, ox + 92, oy, "h"); f.line(ox, oy + 16, ox, oy - 78, "h")
+        f.line(ox, oy, ox + u * a, oy - u * b); f.dot(ox + u * a, oy - u * b, "a", 3.6)
+        f.dot(ox + u * a / 4, oy - u * b / 4, "b", 3.6)
+        f.text(ox + u * a + 4, oy - u * b - 9, name)
+    f.raw(f'<circle class="h" cx="40" cy="120" r="{n1(30 * math.hypot(2.4, 1.2) / 4)}"/>')
+
+with Fig("image", 236) as f:
+    u = 15
+    P = lambda x, y: f"{n1(128 + u * x)} {n1(118 - u * y)}"
+    A = lambda s, t: (s + 2 * t, 3 * s - 4 * t)
+    C = [(1, 1), (1, -1), (-1, -1), (-1, 1)]
+    f.path("M" + "L".join(P(7 * a, 7 * b) for a, b in C) + "Z", "h")
+    f.path("M" + "L".join(P(*A(a, b)) for a, b in C) + "Z", "wash")
+    f.path("M" + "L".join(P(*A(a, b)) for a, b in C) + "Z", "l")
+    f.path("M" + "L".join(P(a, b) for a, b in C) + "Z", "l")
+    x, y = A(1, -1)
+    f.dot(128 + u, 118 + u, "b", 3.6); f.dot(128 + u * x, 118 - u * y, "b", 3.6)
+
+with Fig("spikes", 150) as f:
+    X, Y = lambda x: 14 + 228 * x, lambda y: 140 - 126 * y
+    f.line(X(0), Y(0), X(1), Y(0), "h"); f.line(X(1), Y(0), X(1), Y(1), "h")
+    for n in (2, 6, 18, 54):
+        curve(f, lambda x: x ** n, X, Y, 0, 1, "l" if n == 54 else "h", 200)
+    f.dot(X(1), Y(1), "b", 3.6)
+
+
+# ---------------------------------------------------------------- What is the length of a vector if a subspace counts as zero?
+reading("dev.ana.operators.quotient.free-rides")
+
+# The house at (1, 3), the line through (0, 0) and (2, 1), and the balls that touch the line: radius sqrt 5, and 5/2 for |a| + |b|.
+with Fig("walk", 336) as f:
+    u = 24
+    for oy, r in ((142, 5 ** .5), (312, 2.5)):
+        X, Y = (lambda a: 84 + u * a), (lambda b, oy=oy: oy - u * b)
+        for c in (0, 1.25, 2.5):
+            f.line(X(-3), Y(-1.5 + c), X(6.5), Y(3.25 + c), "h" if c else "l")
+        if r < 2.4:
+            f.raw(f'<circle class="h" cx="{X(1)}" cy="{Y(3)}" r="{n1(u * r)}"/>'); foot = (2, 1)
+        else:
+            f.path(f"M{n1(X(1 - r))} {Y(3)}L{X(1)} {n1(Y(3 + r))}L{n1(X(1 + r))} {Y(3)}L{X(1)} {n1(Y(3 - r))}Z", "h"); foot = (1, .5)
+        f.line(X(1), Y(3), X(foot[0]), Y(foot[1]))
+        f.dot(X(0), Y(0), "a", 3.8); f.dot(X(1), Y(3), "b", 4.2); f.dot(X(foot[0]), Y(foot[1]), "c", 3.8)
+
+# A list whose size comes back to 1 again and again.
+with Fig("fade", 130) as f:
+    X, Y = lambda n: 12 + 232 * (n / 47) , lambda v: 66 - 22 * v
+    f.box(X(0) - 6, Y(1), 244, Y(-1) - Y(1), "wash", r=0)
+    f.line(X(0) - 6, Y(0), X(47) + 6, Y(0), "h")
+    for n in range(48):
+        size = [1, .3, .8, .1][n % 4] * (1 + 1.9 * math.exp(-n / 9)) * (1 if n % 3 else -1)
+        f.dot(X(n), Y(max(-2.6, min(2.6, size))), "a", 2)
+
+
+# ---------------------------------------------------------------- How can one see whether an infinite sum has a value?
+reading("dev.ana.series.blocks.over-the-edge")
+
+# Four books of length 1. The right end of the k-th from the top is 1/(2k) farther out than that of the next.
+with Fig("pile", 150) as f:
+    unit, edge, top, thick = 104, 132, 24, 17
+    end = [sum(1 / (2 * j) for j in range(k, 5)) for k in range(1, 5)]
+    for k, e in enumerate(end):
+        f.box(edge + unit * (e - 1), top + thick * k, unit, thick, "wash" if k == 0 else "l", r=2)
+        if k == 0:
+            f.box(edge + unit * (e - 1), top, unit, thick, "l", r=2)
+    y = top + 4 * thick
+    f.path(f"M4 {y}H{edge}V{y + 46}", "l")
+    f.line(edge, top - 14, edge, y, "h")
+
+# The terms 1/n as columns, and in each block of doubled length a rectangle of area 1/2.
+with Fig("blocks", 150) as f:
+    wide, high, x0, y0 = 15, 118, 8, 138
+    for k in range(4):
+        f.box(x0 + wide * 2 ** k, y0 - high / 2 ** (k + 1), wide * 2 ** k, high / 2 ** (k + 1), "wash", r=0)
+    for n in range(1, 17):
+        f.box(x0 + wide * (n - 1), y0 - high / n, wide, high / n, "l", r=0)
+
+
+# ---------------------------------------------------------------- May the terms of an infinite sum be moved?
+reading("dev.ana.series.rearrangement.the-head-start")
+
+# The partial sums of 1 - 1/2 + 1/3 - ... from top to bottom, with the value ln 2 as a pale line.
+with Fig("zigzag", 176) as f:
+    X, Y = lambda s: 18 + 220 * s, lambda k: 14 + 17 * k
+    f.line(X(math.log(2)), 4, X(math.log(2)), 172, "h")
+    s, old = 0, (X(0), Y(0))
+    for k in range(1, 10):
+        s += (-1) ** (k + 1) / k
+        new = (X(s), Y(k)); f.line(*old, *new); f.dot(*new, "a" if k % 2 else "b", 3); old = new
+    f.dot(X(0), Y(0), "c", 3.4); f.text(X(0), 34, "0", size=12); f.text(X(1), 18, "1", size=12)
+
+# Steering to 2: the partial sums, step by step.
+with Fig("steer", 150) as f:
+    plus, minus, s, sums = 1, 2, 0, [0]
+    for _ in range(40):
+        if s <= 2:
+            s += 1 / plus; plus += 2
+        else:
+            s -= 1 / minus; minus += 2
+        sums.append(s)
+    X, Y = lambda k: 10 + 236 * k / 40, lambda s: 142 - 57 * s
+    f.line(X(0), Y(2), X(40), Y(2), "h")
+    f.path("M" + "L".join(f"{n1(X(k))} {n1(Y(v))}" for k, v in enumerate(sums)), "l")
+    for k, v in enumerate(sums):
+        f.dot(X(k), Y(v), "a" if v <= 2 else "b", 2)
+
+# The table of products: a square, and in it the triangle of the diagonals.
+with Fig("table", 172) as f:
+    n, u, x0, y0 = 6, 24, 56, 14
+    for i in range(n):
+        for k in range(n):
+            f.box(x0 + u * i, y0 + u * k, u, u, "wash" if i + k < n else "h", r=0)
+    for m in range(n):
+        f.line(x0 + u * (m + .5), y0 + u * .5, x0 + u * .5, y0 + u * (m + .5), "h")
+        for i in range(m + 1):
+            f.dot(x0 + u * (i + .5), y0 + u * (m - i + .5), "a", 2)
+    f.box(x0, y0, u * n, u * n, "l", r=0)
+
+
+# ---------------------------------------------------------------- What is e?
+reading("dev.ana.series.e.the-generous-bank")
+
+# The heaps 1, 1, 1/2, 1/6, ... on top of each other, with their sizes.
+with Fig("heap", 236) as f:
+    u, y0, y = 80, 230, 230
+    for k in range(6):
+        h = u / math.factorial(k)
+        f.box(70, y - h, 74, h, "wash" if k % 2 else "l", r=0)
+        if k % 2:
+            f.box(70, y - h, 74, h, "l", r=0)
+        if k < 4:
+            f.text(156, y - h / 2 + 4, ["1", "1", "1/2", "1/6"][k], "start", 12)
+        y -= h
+    f.line(56, y0, 158, y0)
+
+
+# ---------------------------------------------------------------- May one add infinitely many numbers in any order?
+reading("dev.ana.exchange.double-sum.coins-and-debts")
+
+# Coins on the diagonal, debts directly to the right of them.
+with Fig("table", 200) as f:
+    c = 31
+    for i in range(6):
+        f.line(8, 8 + i * c, 8 + 6 * c, 8 + i * c, "h")
+        f.line(8 + i * c, 8, 8 + i * c, 8 + 6 * c, "h")
+    for i in range(6):
+        disc(f, 8 + (i + 0.5) * c, 8 + (i + 0.5) * c, 10, "wash")
+        disc(f, 8 + (i + 0.5) * c, 8 + (i + 0.5) * c, 10, "l")
+        if i < 5:
+            f.line(8 + (i + 1.25) * c, 8 + (i + 0.5) * c, 8 + (i + 1.75) * c, 8 + (i + 0.5) * c, "x")
+
+# The staircase: the number 1/2^n stands n times in row n.
+with Fig("stairs", 176) as f:
+    c = 34
+    for n in range(1, 6):
+        for k in range(n):
+            f.box(12 + k * c, 6 + (n - 1) * 30, c, 30, "wash" if k == 0 else "l", r=0)
+            f.box(12 + k * c, 6 + (n - 1) * 30, c, 30, "l", r=0)
+            f.text(12 + (k + 0.5) * c, 6 + (n - 1) * 30 + 19, f"1/{2 ** n}", "middle", 11)
+
+# The curve of corners: first sums, and the sum of ten.
+with Fig("takagi", 176) as f:
+    def takagi(m):
+        def s(x):
+            return abs(x - round(x))
+        return lambda x: sum(s(2**k * x) / 2**k for k in range(m))
+    X, Y = (lambda x: 8 + 204 * x), (lambda y: 160 - 210 * y)
+    f.line(8, 160, 212, 160)
+    for m in (1, 2, 3):
+        curve(f, takagi(m), X, Y, 0, 1, "h", n=64)
+    curve(f, takagi(10), X, Y, 0, 1, "l", n=1024)
+
+
+# ---------------------------------------------------------------- What does a power series do at its border?
+reading("dev.ana.series.abel.fading-weights")
+
+# The borders of the sums of z^n, z^n/n, z^n/n^2.
+with Fig("circles", 100) as f:
+    for i, s in enumerate(["1", "1/_n_", "1/_n_²"]):
+        x, y, r = 44 + 84 * i, 42, 32
+        disc(f, x, y, r, "wash")
+        if i == 0:
+            disc(f, x, y, r, "h")
+        else:
+            f.raw(f'<circle class="l" cx="{x}" cy="{y}" r="{r}" style="stroke-width:3"/>')
+        if i == 1:
+            f.dot(x + r, y, "c")
+        f.text(x, 94, s, size=12)
+
+# Equal weights for ten terms, and the weights (1-x)x^n for x = 0.7, 0.8, 0.9.
+with Fig("weights", 150) as f:
+    X, Y = (lambda k: 54 + 6.7 * k), (lambda w: 138 - 420 * w)
+    f.box(X(-0.5), Y(0.1), 67, 42, "wash", r=0)
+    f.line(48, 138, 250, 138, "h")
+    for x in (0.7, 0.8, 0.9):
+        curve(f, lambda k: (1 - x) * x ** k, X, Y, 0, 29, "l", n=29)
+        f.text(X(0) - 7, Y(1 - x) + 4, f"_x_ = {x}", "end", 11)
+
+
+# ---------------------------------------------------------------- How far can a divergent series be summed?
+reading("dev.ana.tauberian.methods.doubling-for-ever")
+
+# Three methods inside each other, with one series for each ring.
+with Fig("reach", 176) as f:
+    f.raw('<ellipse class="wash" cx="128" cy="88" rx="122" ry="84" style="opacity:.45"/>')
+    f.raw('<ellipse class="wash" cx="128" cy="104" rx="94" ry="60" style="opacity:.6"/>')
+    f.raw('<ellipse class="wash" cx="128" cy="124" rx="66" ry="36"/>')
+    for cy, rx, ry in ((88, 122, 84), (104, 94, 60), (124, 66, 36)):
+        f.raw(f'<ellipse class="l" cx="128" cy="{cy}" rx="{rx}" ry="{ry}"/>')
+    f.text(128, 30, "1 − 2 + 3 − 4 + …", size=12)
+    f.text(128, 72, "1 − 1 + 1 − 1 + …", size=12)
+    f.text(128, 128, "1 + ½ + ¼ + …", size=12)
+
+# The weights e^-t t^n / n! for three values of t.
+with Fig("hump", 140) as f:
+    X, Y = (lambda n: 12 + 5.9 * n), (lambda w: 126 - 540 * w)
+    f.line(8, 126, 250, 126, "h")
+    for t in (4, 12, 24):
+        g = lambda n: math.exp(-t + n * math.log(t) - math.lgamma(n + 1))
+        curve(f, g, X, Y, 0, 40, "l", n=40)
+        f.text(X(t) + 2, Y(g(t)) - 7, f"_t_ = {t}", "middle", 11)
+
+
+# ---------------------------------------------------------------- How does one calculate with slopes, and what do they force?
+reading("dev.ana.deriv.mean-value.two-cameras")
+
+# One graph around the point 1/2, magnified by 4 and by 16.
+with Fig("zoom", 96) as f:
+    g, p = lambda x: 0.9 * math.sin(1.5 * x), 0.5
+    for i in range(3):
+        w, x0 = 1.9 / 4 ** i, 5 + 85 * i
+        X, Y = (lambda x: x0 + 38 + 38 * (x - p) / w), (lambda y: 48 - 38 * (y - g(p)) / w)
+        f.box(x0, 10, 76, 76, "wash", r=0)
+        # only the part inside the window
+        run = [p + w * k / 200 for k in range(-200, 201) if abs(g(p + w * k / 200) - g(p)) <= w]
+        curve(f, g, X, Y, run[0], run[-1], "l", n=60)
+        f.dot(x0 + 38, 48, "c")
+
+# The rectangle f times g grows by two strips and a corner.
+with Fig("strips", 150) as f:
+    x, y, a, b, p, q = 44, 34, 132, 86, 26, 18
+    f.box(x, y, a, b, "wash", r=0)
+    f.box(x + a, y, p, b, "wash", r=0); f.box(x, y - q, a, q, "wash", r=0)
+    f.box(x, y - q, a + p, b + q, "l", r=0)
+    f.line(x + a, y - q, x + a, y + b); f.line(x, y, x + a + p, y)
+    f.text(x + a / 2, y + b + 18, "_f_"); f.text(x - 14, y + b / 2 + 5, "_g_")
+    f.text(x + a + p / 2, y + b + 18, "_f_ ′_h_", size=12); f.text(x - 6, y - q / 2 + 4, "_g_′_h_", "end", 12)
+
+# h^2 sin(pi/h) between the parabolas.
+with Fig("wiggle", 150) as f:
+    X, Y = (lambda x: 128 + 200 * x), (lambda y: 75 - 190 * y)
+    f.line(8, 75, 248, 75, "h")
+    curve(f, lambda x: x * x, X, Y, -0.6, 0.6, "h")
+    curve(f, lambda x: -x * x, X, Y, -0.6, 0.6, "h")
+    # equal steps in 1/h, so that no swing is lost
+    for s in (1, -1):
+        us = [1 / 0.6 + (24 - 1 / 0.6) * i / 700 for i in range(701)]
+        f.path("M" + "L".join(f"{n1(X(s / u))} {n1(Y(math.sin(math.pi * s * u) / u ** 2))}" for u in us), "l")
+
+# The way of the car against the time, its chord, and the two parallel tangents.
+with Fig("road", 176) as f:
+    s = lambda t: t + 1.5 * t * (1 - t) * (t - 0.4)
+    X, Y = (lambda t: 20 + 216 * t), (lambda w: 160 - 146 * w)
+    f.line(X(0), Y(0), X(1), Y(1), "h")
+    curve(f, s, X, Y, 0, 1)
+    f.dot(X(0), Y(0)); f.dot(X(1), Y(1))
+    for e in (-1, 1):
+        t = (2.8 + e * math.sqrt(2.8 ** 2 - 4.8)) / 6
+        f.line(X(t - 0.13), Y(s(t) - 0.13), X(t + 0.13), Y(s(t) + 0.13), "x")
+        f.dot(X(t), Y(s(t)), "c")
+
+
+# ---------------------------------------------------------------- What does the sign of a slope say?
+reading("dev.ana.deriv.sign.under-your-feet")
+
+# The path among the fractions: 0 where x^2 < 2, and 1 where x^2 > 2. Dots at the fractions k/24.
+with Fig("step", 110) as f:
+    X = lambda x: 14 + 114 * x
+    for k in range(0, 49):
+        x = k / 24
+        f.raw(f'<circle class="i" cx="{n1(X(x))}" cy="{86 if x * x < 2 else 26}" r="1.9"/>')
+    f.text(X(0), 106, "0", size=12); f.text(X(1), 106, "1", size=12); f.text(X(2), 106, "2", size=12)
+
+# A convex curve with a chord and a tangent.
+with Fig("bend", 150) as f:
+    g = lambda x: math.exp(x)
+    X, Y = (lambda x: 128 + 78 * x), (lambda y: 142 - 28 * y)
+    curve(f, g, X, Y, -1.45, 1.5)
+    f.line(X(-1.1), Y(g(-1.1)), X(1.3), Y(g(1.3)), "h")
+    f.line(X(-0.95), Y(1 - 0.95), X(1.4), Y(1 + 1.4), "x")
+    f.dot(X(-1.1), Y(g(-1.1))); f.dot(X(1.3), Y(g(1.3))); f.dot(X(0), Y(1), "c")
+
+# x + 2x^2 sin(1/x) near 0, between x - 2x^2 and x + 2x^2; heights are measured from the line y = x/2.
+with Fig("wobble", 170) as f:
+    X, Y = (lambda x: 128 + 700 * x), (lambda y: 85 - 420 * y)
+    for s in (1, -1):
+        curve(f, lambda x: x + 2 * s * x * x, X, Y, -0.17, 0.17, "h")
+    for s in (1, -1):
+        us = [1 / 0.17 + (110 - 1 / 0.17) * i / 900 for i in range(901)]
+        f.path("M" + "L".join(f"{n1(X(s / u))} {n1(Y(s / u + 2 * math.sin(s * u) / u ** 2))}" for u in us), "l")
+    f.dot(X(0), Y(0), "c")
+
+# From the tangent at the left end to the tangent at the right end, by chords.
+with Fig("chord", 160) as f:
+    g = lambda x: 0.85 * x ** 3 + 0.05 * x
+    d = lambda x: 2.55 * x * x + 0.05
+    X, Y = (lambda x: 26 + 190 * x), (lambda y: 144 - 118 * y)
+    a, b = 0.0, 1.0
+    for x in (0.35, 0.6, 0.8):
+        f.line(X(a), Y(g(a)), X(x), Y(g(x)), "h")
+    for x in (0.0, 0.3, 0.6):
+        f.line(X(x), Y(g(x)), X(b), Y(g(b)), "h")
+    curve(f, g, X, Y, a, b)
+    for p in (a, b):
+        f.line(X(p - 0.1), Y(g(p) - 0.1 * d(p)), X(p + 0.1), Y(g(p) + 0.1 * d(p)), "x")
+        f.dot(X(p), Y(g(p)))
+
+
+# ---------------------------------------------------------------- Why are area and slope inverse to each other?
+reading("dev.ana.integral.fundamental-one.broken-milometer")
+
+# A rising speed, lower and upper boxes, and the differences pushed into one column.
+with Fig("stack", 160) as f:
+    g = lambda x: 0.5 * x + 0.5 * x * x * (3 - 2 * x)
+    n, w = 7, 26
+    X, Y = (lambda x: 10 + n * w * x), (lambda y: 146 - 126 * y)
+    for i in range(n):
+        lo, hi = g(i / n), g((i + 1) / n)
+        if lo > 0:
+            f.box(X(i / n), Y(lo), w, 126 * lo, "wash", r=0); f.box(X(i / n), Y(lo), w, 126 * lo, "h", r=0)
+        for x in (X(i / n), 218):
+            f.box(x, Y(hi), w, 126 * (hi - lo), "l", r=0)
+    curve(f, g, X, Y, 0, 1, "x")
+    f.line(6, 146, 250, 146, "h")
+
+# The area up to x, and the strip from x to x + h with the box over it.
+with Fig("strip", 160) as f:
+    g = lambda x: 0.42 + 0.55 * x * x * (1.9 - x)
+    X, Y = (lambda x: 14 + 220 * x), (lambda y: 134 - 118 * y)
+    p, h = 0.58, 0.16
+    area = lambda a, b: "M" + f"{n1(X(a))} 134L" + "L".join(f"{n1(X(a + (b - a) * i / 40))} {n1(Y(g(a + (b - a) * i / 40)))}" for i in range(41)) + f"L{n1(X(b))} 134Z"
+    f.path(area(0, p + h), "wash")
+    f.box(X(p), Y(g(p)), 220 * h, 118 * g(p), "l", r=0)
+    curve(f, g, X, Y, 0, 1)
+    f.line(8, 134, 250, 134, "h")
+    f.text(X(p), 152, "_x_"); f.text(X(p + h) + 6, 152, "_x_ + _h_")
+    f.text(X(0.33), 104, "_F_(_x_)")
+
+
+# ---------------------------------------------------------------- Which areas can be calculated?
+reading("dev.ana.integral.gaussian.under-the-bell")
+
+# Integration by parts: a rising path of the point (u, v) between two corners.
+with Fig("parts", 176) as f:
+    X, Y = (lambda u: 40 + 190 * u), (lambda v: 150 - 134 * v)
+    v = lambda u: 0.3 + 0.7 * ((u - 0.25) / 0.75) ** 1.8
+    us = [0.25 + 0.75 * i / 60 for i in range(61)]
+    path = "L".join(f"{n1(X(u))} {n1(Y(v(u)))}" for u in us)
+    f.path(f"M{n1(X(0.25))} 150L{path}L{n1(X(1))} 150Z", "wash")
+    f.path(f"M{n1(X(0))} {n1(Y(0.3))}L{path}L{n1(X(0))} {n1(Y(1))}Z", "h")
+    f.box(X(0), Y(1), 190, 134, "l", r=0)
+    f.box(X(0), Y(0.3), 190 * 0.25, 134 * 0.3, "l", r=0)
+    f.path("M" + path, "x")
+    f.text(X(0.68), Y(0.18), "∫ _v_ d_u_"); f.text(X(0.34), Y(0.74), "∫ _u_ d_v_")
+    f.text(X(0.25), 168, "_u_(_a_)", size=12); f.text(X(1), 168, "_u_(_b_)", size=12)
+    f.text(34, Y(0.3) + 4, "_v_(_a_)", "end", 12); f.text(34, Y(1) + 4, "_v_(_b_)", "end", 12)
+
+# The round hill from above: slices on the left, rings on the right.
+with Fig("hill", 124) as f:
+    for x in (66, 190):
+        for k in range(9):
+            r = 56 * (1 - k / 9)
+            f.raw(f'<circle class="wash" cx="{x}" cy="62" r="{n1(r)}" style="opacity:.28"/>')
+    for i in range(-4, 5):
+        d = 12 * i
+        s = math.sqrt(56 ** 2 - d ** 2)
+        f.line(66 + d, 62 - s, 66 + d, 62 + s)
+    for k in range(1, 6):
+        disc(f, 190, 62, 56 * k / 5, "l")
+
+# The square with side X, a strip at its edge, and rays from the corner.
+with Fig("rays", 176) as f:
+    x0, y0, a, d = 50, 158, 120, 20
+    f.box(x0, y0 - a, a, a, "wash", r=0)
+    f.box(x0, y0 - a - d, a + d, a + d, "l", r=0)
+    f.line(x0 + a, y0, x0 + a, y0 - a); f.line(x0, y0 - a, x0 + a, y0 - a)
+    f.line(x0, y0, x0 + a + d, y0 - a - d)
+    for s in (0.25, 0.5, 0.75):
+        f.line(x0, y0, x0 + a + d, y0 - s * (a + d), "h")
+    f.dot(x0 + a, y0 - 0.5 * a, "c")
+    f.text(x0 + a, 174, "_X_", size=12); f.text(x0 + a + d + 6, y0 - 0.5 * (a + d) + 4, "slope _s_", "start", 12)
+
+# The staircase over 1/x, with the pieces above the curve pushed into the first box.
+with Fig("staircase", 160) as f:
+    w, H, n = 32, 132, 7
+    X, Y = (lambda x: 8 + w * x), (lambda y: 148 - H * y)
+    def piece(k, at):
+        pts = [(at + i / 20, 1 / (k + i / 20)) for i in range(21)]
+        return "M" + "L".join(f"{n1(X(x))} {n1(Y(y))}" for x, y in pts) + f"L{n1(X(at + 1))} {n1(Y(1 / k))}Z"
+    for k in range(1, n):
+        f.path(piece(k, k), "wash"); f.path(piece(k, 0), "wash")
+        f.path(piece(k, 0), "h")
+        f.box(X(k), Y(1 / k), w, H / k, "l", r=0)
+    f.box(X(0), Y(1), w, H, "h", r=0)
+    curve(f, lambda x: 1 / x, X, Y, 1, n, "x")
+    f.line(4, 148, 250, 148, "h")
+    for k in range(1, n + 1):
+        f.text(X(k), 160, str(k), size=11)
+
+
+# ---------------------------------------------------------------- How well does a polynomial follow a function?
+reading("dev.ana.deriv.taylor.wandering-centre")
+
+# The sine and its first four polynomials at 0; each is drawn until it leaves the frame.
+with Fig("sine", 150) as f:
+    X, Y = (lambda x: 14 + 33 * x), (lambda y: 76 - 40 * y)
+    f.line(8, 76, 254, 76, "h"); f.line(X(0), 8, X(0), 144, "h")
+    def poly(n):
+        return lambda x: sum((-1) ** (k // 2) * x ** k / math.factorial(k) for k in range(1, n + 1, 2))
+    for n in (1, 3, 5, 7):
+        p, e = poly(n), 0.0
+        while e < 7.1 and abs(p(e + 0.02)) < 1.6:
+            e += 0.02
+        curve(f, p, X, Y, 0, e, "l")
+        f.text(X(e) + (4 if n % 4 == 1 else 3), Y(p(e)) + (2 if p(e) > 0 else 4), str(n), "start", 12)
+    curve(f, math.sin, X, Y, 0, 7.1, "x")
+
+# One curve, three centres that walk to x, and what their tangents say about the height over x.
+with Fig("walk", 172) as f:
+    g = lambda x: 0.12 + 0.88 * x ** 2.2
+    d = lambda x: 0.88 * 2.2 * x ** 1.2
+    X, Y = (lambda x: 24 + 196 * x), (lambda y: 150 - 132 * y)
+    x = 1.0
+    f.line(12, 150, 250, 150, "h"); f.line(X(x), 150, X(x), Y(g(x)), "h")
+    for i, t in enumerate((0.3, 0.55, 0.78)):
+        guess = g(t) + d(t) * (x - t)
+        f.line(X(t), Y(g(t)), X(x), Y(guess))
+        f.line(X(t), Y(g(t)), X(t), 150, "h")
+        xx = X(x) + 5 + 8 * i
+        f.line(xx, Y(guess), xx, Y(g(x)), "x")
+        f.line(X(x), Y(guess), xx, Y(guess), "h")
+        f.dot(X(t), Y(g(t)))
+    curve(f, g, X, Y, 0.0, x)
+    f.dot(X(x), Y(g(x)))
+    f.text(X(0.3), 166, "_a_"); f.text(X(0.55), 166, "_t_"); f.text(X(x), 166, "_x_")
+
+# The function that is flat at 0 in every order.
+with Fig("flat", 116) as f:
+    X, Y = (lambda x: 130 + 40 * x), (lambda y: 96 - 84 * y)
+    f.line(X(-3), Y(0), X(3), Y(0), "h"); f.line(X(-3), Y(1), X(3), Y(1), "h")
+    curve(f, lambda x: math.exp(-1 / (x * x)) if abs(x) > 0.05 else 0.0, X, Y, -3, 3, "x")
+    f.dot(X(0), Y(0)); f.text(X(0), 112, "0"); f.text(X(3) + 6, Y(1) + 4, "1", "start")
+
+
+# ---------------------------------------------------------------- How is a sum compared with an integral?
+reading("dev.ana.series.stirling.pack-of-cards")
+
+# The logarithm with its chords between whole numbers; the slivers are filled.
+with Fig("chords", 158) as f:
+    X, Y = (lambda x: -86 + 104 * x), (lambda y: 142 - 116 * y)
+    n = 3
+    f.path(f"M{n1(X(1))} {n1(Y(0))}" + "".join(f"L{n1(X(k))} {n1(Y(math.log(k)))}" for k in range(1, n + 1)) + f"L{n1(X(n))} {n1(Y(0))}Z", "wash")
+    for k in range(1, n):
+        f.line(X(k), Y(math.log(k)), X(k + 1), Y(math.log(k + 1)))
+        f.line(X(k + 1), Y(0), X(k + 1), Y(math.log(k + 1)), "h")
+    curve(f, math.log, X, Y, 1, n + 0.05, "x")
+    f.line(X(1) - 8, Y(0), X(n) + 12, Y(0), "h")
+    for k in range(1, n + 1):
+        f.dot(X(k), Y(math.log(k))); f.text(X(k), 156, str(k), size=12)
+
+# The saw, the function q with this slope and 0 at whole numbers, and the one with average 0 after it.
+with Fig("saw", 190) as f:
+    X = lambda x: 40 + 68 * x
+    rows = ((34, 48, lambda u: u - 0.5, "_s_"), (92, 200, lambda u: u * (u - 1) / 2, "_q_"), (156, 200, lambda u: u * (u - 1) / 2 + 1 / 12, "_b_₂"))
+    for y0, k, g, name in rows:
+        f.line(X(0) - 6, y0, X(3) + 6, y0, "h")
+        for i in range(3):
+            curve(f, lambda x: g(x - i), X, lambda v: y0 - k * v, i, i + 1, "x")
+        if name:
+            f.text(22, y0 + 4, name)
+    for i in range(4):
+        f.line(X(i), 8, X(i), 176, "h"); f.text(X(i), 189, str(i), size=12)
+
+# Twenty throws of a coin: the chance of each number of heads.
+with Fig("throws", 136) as f:
+    N = 20
+    for k in range(3, 18):
+        p = math.comb(N, k) / 2 ** N
+        h = 108 * p / 0.1762
+        f.box(12 + 16 * (k - 3), 118 - h, 14, h, "m" if k == 10 else "wash", r=0)
+    f.line(6, 118, 256, 118, "h")
+    for k in (5, 10, 15):
+        f.text(19 + 16 * (k - 3), 133, str(k), size=12)
+
+
+# ---------------------------------------------------------------- May one differentiate a limit?
+reading("dev.ana.exchange.derivative.stairs-and-diagonal")
+
+# Stairs with two, four and sixteen steps along the diagonal of a square.
+with Fig("stairs", 92) as f:
+    for i, n in enumerate((2, 4, 16)):
+        x0, y0, a = 10 + 85 * i, 84, 72
+        f.box(x0, y0 - a, a, a, "l", r=0)
+        f.line(x0, y0, x0 + a, y0 - a, "h")
+        d = "M" + f"{n1(x0)} {n1(y0)}"
+        for k in range(n):
+            d += f"L{n1(x0 + a * (k + 1) / n)} {n1(y0 - a * k / n)}L{n1(x0 + a * (k + 1) / n)} {n1(y0 - a * (k + 1) / n)}"
+        f.path(d, "x")
+
+# The hyperbolas above the corner, and their slopes below.
+with Fig("corner", 200) as f:
+    X, Y = (lambda x: 130 + 70 * x), (lambda y: 100 - 48 * y)
+    f.line(X(-1.7), Y(0), X(1.7), Y(0), "h")
+    Z = lambda y: 154 - 32 * y
+    f.line(X(-1.7), Z(0), X(1.7), Z(0), "h")
+    for n in (1, 2, 4, 8):
+        curve(f, lambda x: math.sqrt(x * x + 1 / n ** 2), X, Y, -1.7, 1.7, "l")
+        curve(f, lambda x: x / math.sqrt(x * x + 1 / n ** 2), X, Z, -1.7, 1.7, "l")
+    f.path(f"M{n1(X(-1.7))} {n1(Y(1.7))}L{n1(X(0))} {n1(Y(0))}L{n1(X(1.7))} {n1(Y(1.7))}", "x")
+    f.line(X(-1.7), Z(-1), X(0), Z(-1), "x"); f.line(X(0), Z(1), X(1.7), Z(1), "x")
+    f.text(X(1.7) + 4, Z(1) + 4, "1", "start", 12); f.text(X(-1.7) - 4, Z(-1) + 4, "−1", "end", 12)
+
+
+# ---------------------------------------------------------------- What can one do in a space whose points are maps?
+reading("dev.ana.operators.exponential.carousel")
+
+# The velocity on a carousel: the place itself, turned by a quarter, drawn at three tenths of its length.
+with Fig("ride", 196) as f:
+    cx, cy = 128, 98
+    for r in (30, 60, 90):
+        f.raw(f'<circle cx="{cx}" cy="{cy}" r="{r}" class="h" fill="none"/>')
+    f.dot(cx, cy, "a", 2.6)
+    for r, m in ((30, 4), (60, 8), (90, 12)):
+        for i in range(m):
+            w = 2 * math.pi * i / m + 0.2
+            x, y = r * math.cos(w), r * math.sin(w)
+            f.arrow(cx + x, cy - y, cx + x - 0.42 * y, cy - y - 0.42 * x, cut=(0, 0), k="x" if (r, i) == (90, 1) else "l")
+    w = 2 * math.pi / 12 + 0.2
+    f.line(cx, cy, cx + 90 * math.cos(w), cy - 90 * math.sin(w), "x")
+
+# The exponential series of a quarter turn as a way with right angles.
+with Fig("steps", 190) as f:
+    t, R, ox, oy = 1.2, 125, 50, 172
+    f.path(f"M{n1(ox + R)} {n1(oy)}A{R} {R} 0 0 0 {n1(ox)} {n1(oy - R)}", "h")
+    p, d, l = [0, 0], [1, 0], 1.0
+    pts = [(0, 0)]
+    for k in range(9):
+        p = [p[0] + l * d[0], p[1] + l * d[1]]
+        pts.append(tuple(p)); d = [-d[1], d[0]]; l = l * t / (k + 1)
+    f.path("M" + "L".join(f"{n1(ox + R * x)} {n1(oy - R * y)}" for x, y in pts), "l")
+    f.line(ox, oy, ox + R * math.cos(t), oy - R * math.sin(t), "x")
+    f.dot(ox, oy, "a", 2.6); f.dot(ox + R * math.cos(t), oy - R * math.sin(t), "x", 3.2)
+    f.text(ox + R / 2, oy + 14, "1", "middle", 12); f.text(ox + R + 6, oy - R * t / 2, "_t_", "start", 12)
+
+
+# ---------------------------------------------------------------- Do measurements see all of a vector?
+reading("dev.ana.operators.dual-norm.stick-in-the-dark")
+
+# One stick and its shadows on three rails.
+with Fig("shadow", 118) as f:
+    a = math.radians(35); L = 46
+    for i, w in enumerate((90, 0, 35)):
+        w = math.radians(w)
+        cx, cy = 44 + 84 * i, 46
+        u = (math.cos(w), math.sin(w)); m = (-u[1], u[0])
+        if m[1] > 0 or (m[1] == 0 and m[0] < 0): m = (-m[0], -m[1])
+        if i == 0: m = (1, 0)
+        wall = (cx + 30 * m[0], cy - 38 * m[1])
+        P = lambda s: (cx + s * math.cos(a), cy - s * math.sin(a))
+        Q = lambda s: (wall[0] + s * u[0], wall[1] - s * u[1])
+        c = math.cos(w - a) * L / 2
+        f.line(*Q(-34), *Q(34), "h")
+        for s in (-1, 1):
+            f.line(*P(s * L / 2), *Q(s * c), "h")
+        f.line(*Q(-c), *Q(c), "x")
+        f.line(*P(-L / 2), *P(L / 2), "l")
+
+# The ball for the largest entry, a vector, and the line where an honest measurement shows 1.
+with Fig("touch", 170) as f:
+    cx, cy, r = 112, 100, 52
+    f.box(cx - r, cy - r, 2 * r, 2 * r, "l", r=0)
+    f.line(cx - 92, cy - r, cx + 116, cy - r, "x")
+    k = 1.7
+    f.arrow(cx, cy, cx + 0.45 * r * k, cy - r * k, cut=(0, 0))
+    f.dot(cx + 0.45 * r, cy - r, "x", 3.2); f.dot(cx, cy, "a", 2.6)
+    f.text(cx + 0.45 * r * k + 8, cy - r * k + 6, "_x_", "start"); f.text(cx + 118, cy - r + 16, "_f_ = 1", "end", 12)

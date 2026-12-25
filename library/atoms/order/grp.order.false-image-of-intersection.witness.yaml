@@ -2,14 +2,22 @@ id: grp.order.false-image-of-intersection.witness
 kind: witness
 cluster: order
 status: draft
+title: Two elements with one value
+gist: A map that joins two elements makes disjoint sets have a common value.
 body: |-
-  The constant map $f \colon \lbrace 1, 2 \rbrace \to \lbrace 0 \rbrace$ with $A = \lbrace 1 \rbrace$ and $A' = \lbrace 2 \rbrace$: $f(A \cap A') = f(\varnothing) = \varnothing$ while $f(A) \cap f(A') = \lbrace 0 \rbrace$. No witness has a smaller domain or a smaller codomain. The law fails only for a map that is not injective ([[grp.order.image-and-preimage]], statement 3), a map whose domain has at most one point (the empty domain included) is injective, and a map from a non-empty domain needs a non-empty codomain.
+  Let $f:\{1,2\}\to\{0\}$ be the only map there is, and let $A=\{1\}$ and $A'=\{2\}$. Then $f(A\cap A')=f(\varnothing)=\varnothing$, while $f(A)\cap f(A')=\{0\}$.
 
-  *Where the argument fails.* From $y \in f(A)$ and $y \in f(A')$ one gets $y = f(a)$ and $y = f(a')$ with two possibly different points $a \in A$ and $a' \in A'$. To conclude $y \in f(A \cap A')$ one needs $a = a'$, which is injectivity ([[grp.order.image-and-preimage]], statement 3).
+  *Where the argument fails.* From $y\in f(A)$ and $y\in f(A')$ one gets $y=f(a)$ and $y=f(a')$ with $a\in A$ and $a'\in A'$. These may be two different elements. To conclude that $y\in f(A\cap A')$ one needs $a=a'$. This is why the law holds for all subsets exactly when $f$ is injective ([[grp.order.image-and-preimage]]).
 source:
   path: lessons/groups/order/01-sets-families-multisets.md
   first: 389
   last: 397
-refutes: grp.order.false-image-of-intersection
 references:
 - grp.order.image-and-preimage
+refutes: grp.order.false-image-of-intersection
+lean:
+  path: lean/Arche/Lessons/First/W1Maps/InheritedImages.lean
+  declaration: Arche.Lessons.First.W1Maps.InheritedImages.image_of_intersection_fails
+  scope: 'The constant map {1, 2} → {0} with the two singletons. Also proved: any map that breaks the law has at
+    least two points in its domain and a point in its codomain; and a point of f(A) ∩ f(A′) comes from a in A and
+    a′ in A′, and lies in f(A ∩ A′) once a = a′.'

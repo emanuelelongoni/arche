@@ -1,0 +1,43 @@
+id: cat.universal.element
+kind: definition
+cluster: cat-universal
+status: draft
+title: Universal elements
+gist: A universal element is one element from which every element of every value of a functor is obtained by exactly
+  one arrow.
+body: |-
+  *The definition*
+
+  Let $F:\mathcal D\to\mathbf{Set}$ be a functor. A *universal element* of $F$ is a pair $(X,x)$ of an object $X$ of $\mathcal D$ and an element $x\in F(X)$ with the following property: for every object $B$ of $\mathcal D$ and every $b\in F(B)$ there is exactly one arrow $h:X\to B$ with $F(h)(x)=b$.
+
+  For a functor $F:\mathcal D^{\mathrm{op}}\to\mathbf{Set}$ the arrow $h$ goes the other way: for every $b\in F(B)$ there is exactly one arrow $h:B\to X$ of $\mathcal D$ with $F(h)(x)=b$.
+
+  *What it is for*
+
+  A functor to sets can be read as a question that is asked about every object $B$, and the elements of $F(B)$ as the answers. A universal element answers the question for all objects at once: the answers for $B$ are the arrows from $X$ to $B$.
+
+  *The connection with universal arrows*
+
+  An element of $F(B)$ is the same as a map from a set $\{\ast\}$ with one element to $F(B)$. So a universal element of $F$ is a universal arrow from $\{\ast\}$ to $F$.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+requires:
+- atom: cat.forget.functor
+  capability: read
+  reason: The definition is about a functor to sets.
+- atom: cat.square.opposite
+  capability: read
+  reason: For contravariant functors use the opposite category.
+relations:
+- relation: same-idea-as
+  target: cat.universal.arrow
+  reason: A universal element of a functor is a universal arrow from a set with one element.
+parts:
+- id: the-definition
+  title: The definition
+- id: what-it-is-for
+  title: What it is for
+- id: the-connection-with-universal-arrows
+  title: The connection with universal arrows

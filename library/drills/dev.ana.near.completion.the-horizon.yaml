@@ -1,0 +1,216 @@
+owner: dev.ana.near.completion.the-horizon
+piles:
+- name: added
+  title: Which points are added?
+  show: 3
+  place: after "with fractions ε only"
+  note: '*Do not ask what a new point is.* Ask which sequences lead to it, and how far it is from the points that you have.'
+  items:
+  - id: dev.ana.near.completion.the-horizon/how-many-are-added
+    marks: {purpose: find-the-new-points, capability: recognise, about: [top.compact.completion, top.compact.completion-unique],
+      needs: [], world: real line, load: 1, belief: A hole with two sides needs two points.}
+    form: numbers
+    question: How many points does the completion add to each of these sets of real numbers, with the usual distance?
+    rows:
+    - the whole numbers
+    - the numbers with $0 < x < 1$
+    - the numbers $1, \tfrac12, \tfrac13, \tfrac14, \dots$
+    - the numbers $x \ne 0$
+    answer:
+    - 0
+    - 2
+    - 1
+    - 1
+    explanation: Whole numbers settle only by standing still, so nothing is missing. The numbers between $0$ and $1$ lack
+      $0$ and $1$. The set $1, \tfrac12, \tfrac13, \dots$ lacks $0$. If one takes $0$ away from the line, sequences from
+      the left and from the right that go to $0$ come close to each other. So they give the same new point.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/TheHorizon.lean
+      declaration: Arche.Drills.Items.TheHorizon.how_many_are_added
+      scope: Every completion of the four sets, however it is made, has exactly 0, 2, 1 and 1 points besides the old ones;
+        for the whole numbers this is proved with and without the negative ones. A sequence of whole numbers that settles
+        is constant from some place on. The sets lack exactly 0 and 1, 0, and 0 on the line, and all sequences of numbers
+        x ≠ 0 that go to 0, from either side, give the same new point.
+  - id: dev.ana.near.completion.the-horizon/same-place
+    marks: {purpose: same-wish, capability: recognise, about: [top.compact.completion.proof-by-cauchy-sequences], needs: [],
+      world: fractions, load: 1, belief: Different sequences give different points.}
+    form: choice
+    many: true
+    question: Complete the fractions. The sequence $1,\ 1.4,\ 1.41,\ 1.414,\ \dots$ of the decimals of $\sqrt2$ gives a
+      new point. Which of these sequences give the same new point?
+    options:
+    - $2,\ 1.5,\ 1.42,\ 1.415,\ \dots$ (always rounded up)
+    - $-1,\ -1.4,\ -1.41,\ -1.414,\ \dots$
+    - $1.4,\ 1.414,\ 1.41421,\ \dots$ (every second of the terms)
+    - $1.414,\ 1.414,\ 1.414,\ \dots$
+    notes:
+    - ''
+    - How far are the $n$th terms from each other?
+    - ''
+    - To what does this sequence converge?
+    answer:
+    - 0
+    - 2
+    explanation: Two sequences give the same point if the distance between their $n$th terms goes to $0$. Rounded up and
+      rounded down to $n$ digits after the point, the decimals differ by $\tfrac1{10^n}$. In the third sequence the terms
+      are only taken later. The negative numbers stay away. And the last sequence stands still at a fraction, so it gives
+      the old point $1.414$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/TheHorizon.lean
+      declaration: Arche.Drills.Items.TheHorizon.same_place
+      scope: In every completion of the fractions the decimals of √2 lead to a new point. The decimals rounded up and every
+        second of the terms lead to the same point, the negative numbers to another new point, and the constant sequence
+        to the old point 1.414. In general, two sequences that settle give the same point exactly if the distance between
+        their nth terms goes to 0. That the dots mean rounding √2 down or up to n digits is left to judgement; the terms
+        shown are proved.
+  - id: dev.ana.near.completion.the-horizon/from-the-limit
+    marks: {purpose: distances-of-a-missing-point, capability: apply, about: [top.compact.completion, top.base.metric],
+      needs: [], world: metric spaces, load: 2, belief: About a point that is not there one can say nothing.}
+    form: choice
+    many: true
+    question: In a metric space a sequence $x_1, x_2, x_3, \dots$ settles (it is a Cauchy sequence). The distances $d(x_n,
+      a)$ from a point $a$ go to $3$, and the distances $d(x_n, b)$ from a point $b$ go to $5$. Which values of $d(a, b)$
+      are possible?
+    options:
+    - $1$
+    - $2$
+    - $8$
+    - $9$
+    notes:
+    - Then one could go from $b$ to the limit by way of $a$ too quickly.
+    - ''
+    - ''
+    - Go from $a$ to $b$ by way of the limit.
+    answer:
+    - 1
+    - 2
+    explanation: 'Whether or not the sequence has a limit in the space, there is one in the completion. It has the distance
+      $3$ from $a$ and $5$ from $b$. So by the triangle inequality $d(a, b)$ lies between $2$ and $8$. Both ends are possible:
+      on the line let the sequence go to $0$, let $a = 3$, and $b = 5$ or $b = -5$.'
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/TheHorizon.lean
+      declaration: Arche.Drills.Items.TheHorizon.from_the_limit
+      scope: In every metric space d(a, b) lies between 2 and 8, so 1 and 9 are impossible. On the line with a = 3 and b
+        = 5 or b = -5, and a sequence that goes to 0, the distances 2 and 8 occur. In every completion the sequence has
+        a limit with the distance 3 from a and 5 from b.
+- name: extend
+  title: To the missing points
+  show: 2
+  place: after the proof of the theorem on dense parts
+  note: '*Walk there by two ways.* If the values along two ways to the same place have different limits, there is no value
+    that fits.'
+  items:
+  - id: dev.ana.near.completion.the-horizon/which-extend
+    marks: {purpose: one-delta-for-all, capability: recognise, about: [top.compact.extension, ana.near.false-extends], needs: [],
+      world: functions, load: 1, belief: A bounded continuous function can always be continued.}
+    form: choice
+    many: true
+    question: Each formula gives a continuous function for $0 < x < 1$. Which can be continued to a continuous function
+      for $0 \le x \le 1$?
+    options:
+    - $x^2$
+    - $\sqrt x$
+    - $\tfrac1x$
+    - $\sin\tfrac1x$
+    notes:
+    - ''
+    - ''
+    - What happens close to $0$?
+    - Which values does it take close to $0$?
+    answer:
+    - 0
+    - 1
+    explanation: For $x^2$ and $\sqrt x$ the values at $0$ and $1$ are given by the same formulas. The values of $\tfrac1x$
+      grow beyond every bound near $0$. The function $\sin\tfrac1x$ is bounded, but near $0$ it takes the values $1$ and
+      $-1$ again and again, so no value at $0$ fits.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/TheHorizon.lean
+      declaration: Arche.Drills.Items.TheHorizon.which_extend
+      scope: All four formulas are continuous for 0 < x < 1. x² and √x can be continued to 0 ≤ x ≤ 1, by the same formulas,
+        and 1/x and sin(1/x) cannot. Near 0 the values of 1/x exceed every bound, and sin(1/x) stays between -1 and 1 and
+        takes both values as near to 0 as one likes.
+  - id: dev.ana.near.completion.the-horizon/decided-by-fractions
+    marks: {purpose: dense-part-decides, capability: apply, about: [top.compact.extension], needs: [], world: real line,
+      load: 1, belief: What a function does at the fractions says nothing about its value at $\sqrt2$.}
+    form: numbers
+    question: A continuous function $f$ on the real numbers satisfies $f(r) = r^4 + 1$ for every fraction $r$. What is $f\left(\sqrt2\right)$?
+    rows:
+    - $f\left(\sqrt2\right)$
+    answer:
+    - 5
+    explanation: Fractions $r_n$ can come as close to $\sqrt2$ as we like. Then $f(r_n) = r_n^4 + 1$ converges to $f\left(\sqrt2\right)$,
+      because $f$ is continuous, and also to $\left(\sqrt2\right)^4 + 1 = 5$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/TheHorizon.lean
+      declaration: Arche.Drills.Items.TheHorizon.decided_by_fractions
+      scope: Every continuous function on the real numbers with f(r) = r⁴ + 1 for all fractions r has f(√2) = 5, and there
+        is such a function. Some sequence of fractions goes to √2, and along each such sequence the values converge both
+        to f(√2) and to (√2)⁴ + 1.
+- name: arrows
+  title: At least one, at most one
+  show: 1
+  place: after "what the points of Y are"
+  note: '*Two halves.* That there is a map and that there is only one are two statements. Ask of each what it says about
+    $Y$, and try it with a very small space $X$.'
+  items:
+  - id: dev.ana.near.completion.the-horizon/too-much-room
+    marks: {purpose: exactly-one, capability: explain, about: [ana.near.completion-arrows], needs: [], world: real line,
+      load: 2, belief: 'If all maps can be continued, it is the completion.'}
+    form: yesno
+    question: 'Let $X$ consist of the one point $0$, let $Y$ be the real line, and let $i$ send $0$ to $0$. For every map
+      $f$ from $X$ to a complete space $Z$ there is then a continuous $F : Y \to Z$ with $F(i(0)) = f(0)$. Is $Y$, with
+      the map $i$, a completion of $X$?'
+    answer: false
+    explanation: 'Such an $F$ exists: send all of $Y$ to $f(0)$. But for some $Z$ there are many. For $Z = Y$ and $f = i$
+      the identity will do, and the map that is $0$ everywhere will do too. The line is complete, but it is much larger
+      than necessary: the one point is not dense in it. The space $X$ is complete, and it is its own completion.'
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/TheHorizon.lean
+      declaration: Arche.Drills.Items.TheHorizon.too_much_room
+      scope: Every map from the one point to a complete metric space continues to a continuous map on the line, by a constant
+        map. The line is not a completion of the one point, with i or with any other map, because the image is not dense.
+        For f = i the identity and the map 0 are two different continuations, and the one point is complete and its own
+        completion.
+- name: laws
+  title: What passes to the limit?
+  show: 1
+  place: after "Other statements need not pass"
+  note: '*Closed conditions.* A statement holds for all terms of a sequence. Does it hold for the limit? Try the statement
+    on a sequence whose limit lies just at the border of what is allowed.'
+  items:
+  - id: dev.ana.near.completion.the-horizon/what-survives
+    marks: {purpose: what-passes-to-the-limit, capability: recognise, about: [top.compact.completion, ana.near.completion-normed],
+      needs: [], world: metric spaces, load: 2, belief: Whatever is true in a space is true in its completion.}
+    form: choice
+    many: true
+    question: Which of these statements, whenever they are true in a metric space, are also true in its completion?
+    options:
+    - $d(x, y) \le 1$ for all $x$ and $y$
+    - $d(x, y) < 1$ for all $x$ and $y$
+    - $d(x, z)$ is at most the larger of $d(x, y)$ and $d(y, z)$, for all $x$, $y$ and $z$
+    - All distances are fractions.
+    notes:
+    - ''
+    - What about $0 < x < 1$ on the line?
+    - ''
+    - What about the fractions?
+    answer:
+    - 0
+    - 2
+    explanation: 'If $d(x_n, y_n) \le 1$ for all $n$, the limit is at most $1$. The third statement is an inequality of
+      this kind too. For the second take the numbers with $0 < x < 1$: all distances are less than $1$, but the new points
+      $0$ and $1$ have the distance $1$. For the last take the fractions.'
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/TheHorizon.lean
+      declaration: Arche.Drills.Items.TheHorizon.what_survives
+      scope: For every metric space and each of its completions, the first and the third statement remain true. For the
+        numbers 0 < x < 1 every completion has two new points with the distance 1, although all old distances are less than
+        1. For the fractions every completion has a distance that is not a fraction. So the second and the fourth statement
+        need not remain true.

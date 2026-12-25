@@ -1,0 +1,34 @@
+id: cat.natural.preserves
+kind: statement
+cluster: cat-natural
+status: draft
+title: What every functor keeps
+gist: A functor keeps isomorphisms and one-sided inverses, because these are equations between composites.
+body: |-
+  Let $F:\mathcal C\to\mathcal D$ be a functor.
+
+  (a) If $f:A\to B$ is an isomorphism, then so is $F(f):F(A)\to F(B)$, and $F(f)^{-1}=F(f^{-1})$. So $A\cong B$ implies $F(A)\cong F(B)$.
+
+  (b) If $s:A\to B$ and $r:B\to A$ are arrows with $r\circ s=1_A$, then $F(r)\circ F(s)=1_{F(A)}$. So $F$ sends arrows with a left inverse to arrows with a left inverse, and arrows with a right inverse to arrows with a right inverse.
+
+  (c) Let $F$ be faithful, that is, let $F(u)\ne F(v)$ for any two different arrows $u,v:X\to Y$. If $F(f)$ is monic, then $f$ is monic. If $F(f)$ is epic, then $f$ is epic.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+requires:
+- atom: cat.forget.functor
+  capability: read
+  reason: A functor keeps identities and composites.
+- atom: cat.iso.isomorphic
+  capability: read
+  reason: Isomorphisms are arrows that can be undone on both sides.
+- atom: cat.cancel.mono
+  capability: read
+  reason: Part (c) speaks of monic arrows.
+- atom: cat.cancel.epi
+  capability: read
+  reason: Part (c) speaks of epic arrows.
+- atom: cat.forget.tests
+  capability: read
+  reason: Know what a faithful functor is.

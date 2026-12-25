@@ -1,0 +1,101 @@
+# The mathematics that the reading states in its own prose and that no atom holds, with its certificates (R16).
+- id: m1
+  place: '"A question without an answer" and "Calculating with questions"'
+  claim: >-
+    On pairs of natural numbers the relation m+n' = m'+n is an equivalence relation; its classes are the diagonals; sum and product of classes do not depend on the
+    pairs; the quotient is a commutative ring (isomorphic to Mathlib's integers); -[m,n] = [n,m]; n -> [n,0] injective and respects sum and product; every integer
+    is [n,0] or [0,n]. [0,1]*[0,1] = [1,0], and [2,3]*[4,5] = [23,22] = [1,0].
+  lean:
+    path: lean/Arche/Developments/MinusTimesMinus/Claim1.lean
+    declaration: Arche.Developments.MinusTimesMinus.Claim1.certificate
+    scope: All parts of the claim, for Lean's natural numbers and the set of classes built from them. The classes are exactly the diagonals that begin at (a, 0) or
+      at (0, a). Transitivity and the independence of the product are proved as on the page. The isomorphism to Mathlib's integers sends [m, n] to m - n.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m2
+  place: '"Could it have been decreed differently?"'
+  claim: >-
+    In every commutative ring x*0 = 0 and (-x)(-y) = xy, by the argument of the page; if (-1)(-1) = -1 in a commutative ring, then 2 = 0; in Z/2 this holds.
+  lean:
+    path: lean/Arche/Developments/MinusTimesMinus/Claim2.lean
+    declaration: Arche.Developments.MinusTimesMinus.Claim2.certificate
+    scope: All parts of the claim, for every set with the laws of a commutative ring listed on the page and every choice of negatives, by the arguments of the page
+      and with no other fact about rings. "2 = 0" is 1 + 1 = 0. On the clock with two hours the laws hold, 0 is not 1, and (-1)(-1) = -1.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m3
+  place: '"The same once more"'
+  claim: >-
+    The relation ab' = a'b on pairs of integers with second entry not 0 is an equivalence relation, with the rules for sum and product well defined; on all pairs
+    it is not transitive: (1,1) ~ (0,0) ~ (2,1) but not (1,1) ~ (2,1); every pair is related to (0,0). The rule (a+c, b+d) does not respect classes: 2/3 and 3/5.
+  lean:
+    path: lean/Arche/Developments/MinusTimesMinus/Claim3.lean
+    declaration: Arche.Developments.MinusTimesMinus.Claim3.certificate
+    scope: 'All parts of the claim, for Lean''s integers. Transitivity is proved as on the page, by cancelling the middle denominator. Also proved: no operation on
+      the classes is given by the rule (a+c, b+d), even if it is asked only where b+d is not 0.'
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m4
+  place: '"It does not matter what they are"'
+  claim: >-
+    Q is an ordered field, and for every ordered field K there is exactly one map Q -> K with j(1) = 1 that respects sums and products (no further condition assumed);
+    it is injective and strictly increasing.
+  lean:
+    path: lean/Arche/Developments/MinusTimesMinus/Claim4.lean
+    declaration: Arche.Developments.MinusTimesMinus.Claim4.certificate
+    scope: 'All parts of the claim, where Q is the set of classes of pairs of integers and K is any ordered field in the sense of Mathlib (a field with a total order
+      that fits sums and products). Also proved: 1 + ... + 1 is never 0 in K, and j(x) <= j(y) holds only if x <= y. The remark that any two constructions of the
+      rational numbers translate into each other in one way is not stated.'
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m5
+  place: The problem "When nothing can be cancelled"
+  claim: >-
+    On {0,1} with max: the relation of part 1 is not transitive (the given pairs); the relation of part 2 relates all pairs; every map f from {0,1} to an abelian
+    group with f(max x y) = f x + f y is 0. In an abelian group x + x = x implies x = 0.
+  lean:
+    path: lean/Arche/Developments/MinusTimesMinus/Claim5.lean
+    declaration: Arche.Developments.MinusTimesMinus.Claim5.certificate
+    scope: 'All parts of the claim, for the maximum on a set of two numbers and for all abelian groups. Also proved: the three laws of the operation, and that 1 cannot
+      be cancelled. Part 3 of the problem is a comparison and is not stated.'
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m6
+  place: Added sentences and margin notes in "The same once more" and "It does not matter what they are"
+  claim: >-
+    On pairs of integers without (0,0), ad = cb is an equivalence relation, and all (a,0) with a not 0 form one class; the rule for sums gives (1,0)+(1,0) = (0,0).
+    In every ordered field 0 < 1, by the argument of the page (if 1 < 0 then 0 < (-1)(-1)). If two ordered fields A and B both have the property of Q (exactly one
+    map to every ordered field that respects sums, products and 1), the maps there and back are inverse to each other (state it for fields in one universe). Pairs
+    of rationals with (a,b)(c,d) = (ac+2bd, ad+bc) and entrywise sum form a field in which (0,1)(0,1) = (2,0).
+  lean:
+    path: lean/Arche/Developments/MinusTimesMinus/Claim6.lean
+    declaration: Arche.Developments.MinusTimesMinus.Claim6.certificate
+    scope: All parts of the claim. That 0 < 1 is proved from a total order and the two laws for sums and products alone, by the argument of the page. The two ordered
+      fields with the property of the rational numbers, and the fields to which the property refers, lie in one universe of Lean; that the maps between the two respect
+      the order is not stated. In the last part it is also proved that (2, 0) is 1 + 1.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer

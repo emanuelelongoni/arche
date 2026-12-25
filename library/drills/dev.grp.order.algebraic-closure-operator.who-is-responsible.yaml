@@ -1,0 +1,173 @@
+owner: dev.grp.order.algebraic-closure-operator.who-is-responsible
+piles:
+- name: finite
+  title: Who has brought it in?
+  show: 2
+  place: after the example with the even numbers
+  note: '*Ask a new element.* Which old ones are enough to bring it in? If it can always name finitely many, the closure
+    is algebraic.'
+  items:
+  - id: dev.grp.order.algebraic-closure-operator.who-is-responsible/which-are-algebraic
+    marks: {purpose: test-algebraic, capability: apply, about: [grp.order.algebraic-closure-operator], needs: [], world: numbers,
+      load: 2, belief: A closure in which numbers are compared is algebraic.}
+    form: choice
+    many: true
+    question: A closure operator $c$ on a set is *algebraic* if each element of $c(A)$ lies already in $c(F)$ for some finite
+      subset $F$ of $A$. Which of these are algebraic?
+    options:
+    - 'on $\mathbb{Z}$: all sums of finitely many elements of $A$, in which an element may occur several times, the empty
+      sum $0$ included'
+    - 'on $\mathbb{N}$: all numbers that are at most as large as some element of $A$'
+    - 'on $\mathbb{R}$: all numbers that lie between two elements of $A$, these included'
+    - 'on $\mathbb{R}$: all numbers that are at most as large as every upper bound of $A$'
+    - 'on $\mathbb{N}$: $c(A) = A$ if $A$ is finite, and $c(A) = A \cup \{0\}$ otherwise'
+    notes:
+    - ''
+    - ''
+    - ''
+    - Take $\frac12, \frac23, \frac34, \dots$
+    - Take all numbers but $0$.
+    answer:
+    - 0
+    - 1
+    - 2
+    explanation: In the first, a sum mentions finitely many elements. In the second one element of $A$ is enough, and in
+      the third two. In the fourth let $A$ consist of $\frac12, \frac23, \frac34, \dots$ Then $1$ belongs to $c(A)$, since
+      each upper bound is at least $1$. For a finite subset that is not empty the largest element is an upper bound, and
+      it is smaller than $1$. And $c(\varnothing)$ is empty. In the last one $0$ belongs to $c(\{1, 2, 3, \dots\})$, and
+      no finite set of these numbers brings it in.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/WhoIsResponsible.lean
+      declaration: Arche.Drills.Items.WhoIsResponsible.which_are_algebraic
+      scope: 'All five are closure operators; the first three are algebraic and the last two are not. In the sums of the
+        first option an element of A may be used more than once. Also proved: one element is enough in the second and two
+        in the third; 1 lies in the closure of {1/2, 2/3, 3/4, ...} but of no finite subset, whose largest element, if it
+        is not empty, is an upper bound smaller than 1; and 0 lies in the closure of {1, 2, 3, ...} but of no finite subset.'
+  - id: dev.grp.order.algebraic-closure-operator.who-is-responsible/how-many-are-enough
+    marks: {purpose: test-algebraic, capability: apply, about: [grp.order.algebraic-closure-operator], needs: [], world: geometry,
+      load: 2, belief: Two points are always enough.}
+    form: numbers
+    question: Let $A$ be a set of points, and let $x$ lie in the smallest convex set that contains $A$. Then $x$ lies already
+      in the smallest convex set around at most $k$ points of $A$, for a number $k$ that is always enough. What is the smallest
+      such $k$?
+    rows:
+    - for points on a line
+    - for points in the plane
+    - for points in space
+    answer:
+    - 2
+    - 3
+    - 4
+    explanation: 'On a line, $x$ is a point of $A$ or lies between two of them. In the plane, a convex polygon can be cut
+      into triangles, and $x$ lies in one of them. In space one needs a tetrahedron. Fewer are not enough: the middle of
+      a segment, of a triangle and of a tetrahedron needs all the corners. This is the theorem of Carathéodory: in dimension
+      $d$ one needs $d + 1$ points.'
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/WhoIsResponsible.lean
+      declaration: Arche.Drills.Items.WhoIsResponsible.how_many_are_enough
+      scope: 'The smallest number of points that is always enough is 2, 3 and 4 in the real spaces of dimension 1, 2 and
+        3, and d + 1 in every real vector space of dimension d. Also proved: on a line x lies between two points of A, and
+        the middle of d + 1 corners in general position in dimension d needs all of them. The cutting of a polygon into
+        triangles is not formalised; Carathéodory''s theorem is used in its place.'
+- name: keys
+  title: Operations for a closure
+  show: 2
+  place: after the check of the keys
+  note: '*One reason, one key.* A key that says "from these make that", and otherwise returns its first argument, forbids
+    exactly the sets that have the reasons and not the result.'
+  items:
+  - id: dev.grp.order.algebraic-closure-operator.who-is-responsible/count-the-closed-sets
+    marks: {purpose: operations-for-closure, capability: apply, about: [alg.closure.subalgebras], needs: [], world: small
+        sets, load: 1, belief: An operation allows only few closed sets.}
+    form: numbers
+    question: On $X = \{1, 2, 3, 4\}$ an operation $s$ satisfies $s(x, y) = x$, except at the pairs that are named. How
+      many of the $16$ subsets of $X$ are closed under $s$?
+    rows:
+    - $s(1, 2) = 3$
+    - $s(1, 2) = 3$ and $s(3, 4) = 1$
+    answer:
+    - 14
+    - 12
+    explanation: 'In the first case only the sets that contain $1$ and $2$ and not $3$ are not closed. These are $\{1, 2\}$
+      and $\{1, 2, 4\}$. In the second case those that contain $3$ and $4$ and not $1$ are lost as well: $\{3, 4\}$ and
+      $\{2, 3, 4\}$.'
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/WhoIsResponsible.lean
+      declaration: Arche.Drills.Items.WhoIsResponsible.count_the_closed_sets
+      scope: 'Of the 16 subsets 14 are closed in the first case and 12 in the second, for every operation that satisfies
+        the description. Also proved: which subsets are not closed, by the rule of the explanation and by name.'
+  - id: dev.grp.order.algebraic-closure-operator.who-is-responsible/something-out-of-nothing
+    marks: {purpose: operations-for-closure, capability: recognise, about: [alg.closure.subalgebras], needs: [], world: small
+        sets, load: 2, belief: Every closed family comes from operations with places.}
+    form: yesno
+    question: The *closed* subsets of $\{1, 2, 3\}$ shall be those that contain $1$. Can one find operations on $\{1, 2,
+      3\}$, each with at least one place, such that exactly these subsets are closed under all of them?
+    answer: false
+    explanation: The empty set is closed under every operation with at least one place, for there are no elements that one
+      could put in. But it does not contain $1$. One needs an operation without places, that is, a fixed element $1$ which
+      every closed set must contain. Then no other operation is needed.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/WhoIsResponsible.lean
+      declaration: Arche.Drills.Items.WhoIsResponsible.something_out_of_nothing
+      scope: 'The answer is no, for every family of operations, finite or infinite, in which each has finitely many places
+        and at least one. Also proved: the empty set is closed under all such operations, and with the single operation
+        without places whose value is 1 the closed sets are exactly those that contain 1.'
+- name: joins
+  title: Follow the chain
+  show: 2
+  place: after the key for transitivity
+  note: '*From one to the next.* Two elements are related by the supremum if one can walk from one to the other, and each
+    step belongs to one of the given relations.'
+  items:
+  - id: dev.grp.order.algebraic-closure-operator.who-is-responsible/two-moduli
+    marks: {purpose: join-congruences, capability: apply, about: [alg.closure.congruences], needs: [], world: whole numbers,
+      load: 1, belief: The least common multiple decides.}
+    form: numbers
+    question: You may change a whole number by adding or subtracting $m$, and by adding or subtracting $n$, as often as
+      you like. Two numbers can be changed into each other exactly if they have the same remainder modulo $d$. Find $d \ge
+      1$.
+    rows:
+    - $m = 12$, $n = 18$
+    - $m = 10$, $n = 15$
+    - $m = 8$, $n = 9$
+    answer:
+    - 6
+    - 5
+    - 1
+    explanation: 'The number $d$ is the greatest common divisor of $m$ and $n$. Each step changes the number by a multiple
+      of $d$. And $d$ itself can be reached: $18 - 12 = 6$, then $15 - 10 = 5$, and $9 - 8 = 1$.'
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/WhoIsResponsible.lean
+      declaration: Arche.Drills.Items.WhoIsResponsible.two_moduli
+      scope: 'The numbers are 6, 5 and 1, and no other d ≥ 1 is right. Also proved, for all whole numbers m and n: two numbers
+        can be changed into each other exactly if they have the same remainder modulo the greatest common divisor of m and
+        n, which divides both; and the three differences of the explanation.'
+  - id: dev.grp.order.algebraic-closure-operator.who-is-responsible/how-long-is-the-chain
+    marks: {purpose: join-congruences, capability: apply, about: [alg.closure.congruences], needs: [], world: small sets,
+      load: 2, belief: Two steps are always enough.}
+    form: numbers
+    question: On $\{1, 2, 3, 4, 5, 6\}$ one equivalence relation has the classes $\{1, 2\}$, $\{3, 4\}$, $\{5, 6\}$. Another
+      one has the classes $\{1\}$, $\{2, 3\}$, $\{4, 5\}$, $\{6\}$. In a chain each step goes to an element that is related
+      to the last one by one of the two. How many steps has the shortest chain?
+    rows:
+    - from $1$ to $6$
+    - from $2$ to $5$
+    answer:
+    - 5
+    - 3
+    explanation: 'From $1$ one can only go to $2$, from there to $3$, and so on: $1, 2, 3, 4, 5, 6$. No step can be left
+      out, since each element is related only to itself and its neighbours. From $2$ to $5$ one walks $2, 3, 4, 5$. So the
+      smallest equivalence relation that contains both relates all six elements, though no class of the two has more than
+      two elements.'
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/WhoIsResponsible.lean
+      declaration: Arche.Drills.Items.WhoIsResponsible.how_long_is_the_chain
+      scope: 'The shortest chain from 1 to 6 has 5 steps and the shortest from 2 to 5 has 3. Also proved: the two relations
+        are equivalence relations with the named classes; two different elements are related by one of them exactly if they
+        are neighbours; and every equivalence relation that contains both relates all six elements.'

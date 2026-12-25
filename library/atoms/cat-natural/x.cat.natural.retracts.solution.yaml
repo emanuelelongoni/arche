@@ -1,0 +1,45 @@
+id: x.cat.natural.retracts.solution
+kind: solution
+cluster: cat-natural
+status: draft
+title: Two maps and one injective homomorphism
+gist: A constant map and a division give the retractions, and the third part uses only that one homomorphism is
+  injective.
+body: |-
+  *Step 1.* If $A=\{a\}$, the constant map $r:X\to A$ is a retraction. It is continuous, and $r(a)=a$.
+
+  *Step 2.* The map $r(z)=z/|z|$ is a retraction of the plane without $0$ onto the circle. It is continuous because $|z|$ is continuous and not $0$ there. Its values have absolute value $1$, and $|z|=1$ gives $r(z)=z$.
+
+  *Step 3.* If $\pi_1(X,b)$ is abelian, then so is $\pi_1(A,b)$. By part (c) of [[cat.natural.fundamental-group]] the homomorphism $i_*:\pi_1(A,b)\to\pi_1(X,b)$ is injective. For $x,y\in\pi_1(A,b)$ we have $i_*(xy)=i_*(x)i_*(y)=i_*(y)i_*(x)=i_*(yx)$, so $xy=yx$. $\blacksquare$
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+solves: x.cat.natural.retracts
+requires:
+- atom: cat.natural.fundamental-group
+  capability: apply
+  reason: For a retract the inclusion gives an injective homomorphism.
+steps:
+- id: s1
+  output: If $A=\{a\}$, the constant map $r:X\to A$ is a retraction.
+  title: One point
+- id: s2
+  output: The map $r(z)=z/|z|$ is a retraction of the plane without $0$ onto the circle.
+  title: The circle
+- id: s3
+  output: If $\pi_1(X,b)$ is abelian, then so is $\pi_1(A,b)$.
+  title: Abelian groups
+hypotheses:
+- hypothesis: $A$ is a retract of $X$.
+  used_in:
+  - s3
+lean:
+  path: lean/Arche/Lessons/First/W3Natural/Retracts.lean
+  declaration: Arche.Lessons.First.W3Natural.Retracts.retracts
+  scope: 'All three parts, by the three steps of the prose: (a) for every topological space and every subspace with
+    exactly one point, by the constant map; (b) for the plane without 0 as a subspace of ℂ, with the formula r(z)
+    = z/|z| in the statement; (c) for every space X, every retract A (a subset with the subspace topology) and every
+    b in A. The injectivity of i_* is taken from part (c) of cat.natural.fundamental-group, certified in FundamentalGroup.lean,
+    whose group π₁ (the opposite of Mathlib''s, so that loops multiply as in the prose) is used here. Nothing in
+    the prose is left out.'

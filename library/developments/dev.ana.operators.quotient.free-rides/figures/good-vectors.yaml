@@ -1,0 +1,39 @@
+# Three statements on the length of a quotient, and what they rest on. Every strut is a true dependence: what stands lower is
+# used by what stands higher.
+alt: >-
+  Three statements drawn as one body. There are two grounds. The first is wide: in every class there is a vector nearly as short as the class. On it rest all three statements: the triangle inequality, the statement that a map on the classes needs no larger factor, and the statement that the quotient is complete.
+  The last rests on the second ground as well: V is complete, and a normed space is complete exactly if every series converges whose lengths have a finite sum.
+caption: 'Each part rests on those from which a neck leads up to it. All three use vectors that are nearly the shortest, and only the last needs that $V$ is complete.'
+height: {wide: 400, narrow: 450}
+ground: {wide: 255, narrow: 290}
+rooms:
+  triangle:
+    text: 'The triangle<br>inequality'
+    wide: [15, 80, 24, 100]
+    narrow: [17, 84, 31, 108]
+    tone: goal
+  factor:
+    text: 'On the classes the<br>same factor will do'
+    wide: [46, 80, 30, 104]
+    narrow: [50, 84, 31, 124]
+    tone: goal
+  complete:
+    text: 'The quotient<br>is complete'
+    wide: [80, 80, 26, 100]
+    narrow: [83, 84, 31, 108]
+    tone: goal
+  root:
+    text: 'In every class a vector<br>is nearly as short as the class'
+    wide: [32, 335, 46, 108]
+    narrow: [28, 380, 52, 124]
+    tone: ground
+  series:
+    text: '$V$ is complete<br>*complete: every series with a<br>finite sum of lengths converges*'
+    wide: [80, 335, 38, 112]
+    narrow: [78, 380, 42, 128]
+    tone: ground
+struts:
+  - [root, triangle, 14, -20]
+  - [root, factor, 14, 0]
+  - [root, complete, 14, 10]
+  - [series, complete, 14, 0]

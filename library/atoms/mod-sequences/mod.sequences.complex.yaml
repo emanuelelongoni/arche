@@ -1,0 +1,45 @@
+id: mod.sequences.complex
+kind: definition
+cluster: mod-sequences
+status: draft
+title: Complexes and homology
+gist: If two arrows in a row always give zero, each kernel contains the image before it, and homology is what the
+  kernel has in excess.
+body: |-
+  A *complex* of left $R$-modules is a sequence of modules and linear maps
+  $$\cdots\to C_{n+1}\xrightarrow{d_{n+1}}C_n\xrightarrow{d_n}C_{n-1}\to\cdots$$
+  in which the composite of any two maps in a row is zero: $d_nd_{n+1}=0$. The indices may run over all integers. If the sequence has a first or a last module, it is continued by zeros.
+
+  The elements of $Z_n=\ker d_n$ are called *cycles* and those of $B_n=d_{n+1}(C_{n+1})$ *boundaries*. The condition $d_nd_{n+1}=0$ says $B_n\subseteq Z_n$. The *homology* of the complex at $C_n$ is the quotient
+  $$H_n(C)=Z_n/B_n.$$
+  Two cycles are in the same class if their difference is a boundary.
+
+  The complex is exact at $C_n$ if and only if $H_n(C)=0$. So homology says how far a complex is from being exact, and it says so by a module and not by a number.
+
+  *Two examples*
+
+  On $\mathbb Z/8$ let every map be multiplication by $4$. As $4\cdot4=16$ is $0$, this is a complex. The cycles are $0,2,4,6$, the boundaries are $0,4$, and each $H_n$ has two elements.
+
+  For one linear map $d:C_1\to C_0$, continued by zeros on both sides, $H_1=\ker d$ and $H_0=\operatorname{coker}d$.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+requires:
+- atom: mod.exact.sequence
+  capability: read
+  reason: Know when a sequence is exact.
+- atom: mod.kernel.quotient
+  capability: read
+  reason: Form the quotient of a module by a submodule.
+parts:
+- id: two-examples
+  title: Two examples
+lean:
+  path: lean/Arche/Lessons/First/W2Sequences/Networks.lean
+  declaration: Arche.Lessons.First.W2Sequences.Networks.complex_and_homology
+  scope: 'For complexes of left modules over any ring, indexed by all integers: boundaries are cycles, two cycles
+    have the same class if and only if their difference is a boundary, and the complex is exact at a place if and
+    only if the homology there is 0. Both examples: multiplication by 4 on Z/8, with cycles 0, 2, 4, 6, boundaries
+    0, 4 and homology of two elements at every place; and one linear map continued by zeros, with H_1 = ker d and
+    H_0 = coker d given by the evident maps.'

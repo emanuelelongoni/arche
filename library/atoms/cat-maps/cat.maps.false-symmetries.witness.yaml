@@ -1,0 +1,41 @@
+id: cat.maps.false-symmetries.witness
+kind: witness
+cluster: cat-maps
+status: draft
+title: Groups of order three and four
+gist: The groups Z/3 and Z/4 have two automorphisms each.
+body: |-
+  *The two objects*
+
+  In the category of groups let $A=\mathbb Z/3$ and $B=\mathbb Z/4$. An automorphism of a cyclic group is determined by the image of the generator $1$, and this image is again a generator. The generators of $\mathbb Z/3$ are $1$ and $2=-1$. The generators of $\mathbb Z/4$ are $1$ and $3=-1$. The maps $x\mapsto x$ and $x\mapsto-x$ are automorphisms of both groups. So $\operatorname{Aut}(A)$ and $\operatorname{Aut}(B)$ both have two elements, and two groups of order two are isomorphic. But $A$ has three elements and $B$ has four, so there is no isomorphism from $A$ to $B$.
+
+  *Where the argument breaks*
+
+  From an isomorphism $j:A\to B$ one gets the isomorphism $a\mapsto j\circ a\circ j^{-1}$ between the automorphism groups. An isomorphism between the automorphism groups is a map between sets of arrows $A\to A$ and $B\to B$. It contains no arrow from $A$ to $B$, and nothing makes one from it.
+
+  *In the category of sets*
+
+  The empty set and a set with one element have the same automorphism group, with one element. For finite sets that are not empty the claim is true: a set with $n\ge1$ elements has $n!$ permutations, and for $n\ge1$ different numbers $n$ give different numbers $n!$.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+refutes: cat.maps.false-symmetries
+requires:
+- atom: cat.maps.groupoid
+  capability: read
+  reason: Compute two automorphism groups in the category of groups.
+parts:
+- id: the-two-objects
+  title: The two objects
+- id: where-the-argument-breaks
+  title: Where the argument breaks
+- id: in-the-category-of-sets
+  title: In the category of sets
+lean:
+  path: lean/Arche/Lessons/First/W3Maps/Groupoids.lean
+  declaration: Arche.Lessons.First.W3Maps.Groupoids.false_symmetries
+  scope: 'The generators and the two automorphisms of Z/3 and of Z/4 in the category of groups, the isomorphism
+    of the automorphism groups, the absence of an isomorphism of the groups, and the negation of the claim for all
+    categories. The groups are written multiplicatively in Lean. The paragraph on sets is included: the empty set
+    and a point, and the claim for non-empty finite sets. The paragraph on where the argument breaks is not formalised.'

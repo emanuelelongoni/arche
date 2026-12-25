@@ -1,0 +1,55 @@
+id: x.cat.natural.orders.solution
+kind: solution
+cluster: cat-natural
+status: draft
+title: A list is an order
+gist: Reading a linear order from below gives a list, and only very small sets have an order that no exchange can
+  change.
+body: |-
+  *Answer*
+
+  (a) Send a list to the order in which its entries appear. (b) Exactly for $n=0$ and $n=1$.
+
+  *The argument*
+
+  *Step 1.* The maps $\beta_X:N(X)\to L(X)$ that send $q$ to the order with $q(1)<q(2)<\dots<q(n)$ form a natural isomorphism. Every linear order on a set with $n$ elements lists the elements from the smallest to the largest in exactly one way, so $\beta_X$ is bijective. For $f:X\to Y$ the order $L(f)(\beta_X(q))$ is the one with $f(q(1))<\dots<f(q(n))$. This is $\beta_Y(f\circ q)$.
+
+  *Step 2.* For $n\ge2$ there is no natural isomorphism from $S$ to $L$. Let $\alpha$ be one, let $X$ have $n$ elements and let $f$ exchange two elements $x\ne y$ of $X$ and fix the others. Since $f\circ1_X\circ f^{-1}=1_X$, naturality shows that the order $\alpha_X(1_X)$ is not changed by $f$. But if $x<y$ in it, then $f(x)<f(y)$, that is, $y<x$. This is a contradiction, and $y<x$ leads to one in the same way.
+
+  *Step 3.* For $n\le1$ there is one. All sets $L(X)$ and $S(X)$ have exactly one element. So there is exactly one map $S(X)\to L(X)$. It is bijective, and every equation between maps into a set with one element holds. $\blacksquare$
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+solves: x.cat.natural.orders
+requires:
+- atom: cat.bidual.iso
+  capability: apply
+  reason: Check naturality and bijective components.
+- atom: cat.natural.false-pointwise
+  capability: read
+  reason: Part (b) extends the argument given there.
+parts:
+- id: answer
+  title: Answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The maps $\beta_X:N(X)\to L(X)$ that send $q$ to the order with $q(1)<q(2)<\dots<q(n)$ form a natural
+    isomorphism.
+  title: From lists to orders
+- id: s2
+  output: For $n\ge2$ there is no natural isomorphism from $S$ to $L$.
+  title: At least two elements
+- id: s3
+  output: For $n\le1$ there is one.
+  title: At most one element
+lean:
+  path: lean/Arche/Lessons/First/W3Natural/Orders.lean
+  declaration: Arche.Lessons.First.W3Natural.Orders.orders
+  scope: 'Both parts by the three steps of the prose: the maps β_X form a natural isomorphism N ≅ L, and on the
+    full subcategory of the sets with exactly n elements S and L are naturally isomorphic exactly for n = 0 and
+    n = 1. The set {1,…,n} is written {0,…,n−1}, and the order of a list is stated as q(i) ≤ q(j) exactly if i ≤
+    j. That a finite linear order is listed from below is taken from Mathlib, and so is the uniqueness of an order
+    isomorphism between finite chains.'

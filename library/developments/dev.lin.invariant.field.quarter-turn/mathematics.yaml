@@ -1,0 +1,107 @@
+# The mathematics that the reading states in its own prose and that no atom holds, with its certificates (R16).
+- id: m1
+  place: '"One matrix, many fields"'
+  claim: Over the field with five elements the map J(x,y) = (y,-x) has exactly the eigenvalues 2 and 3, and it sends (1,2) to (2,4), (2,4) to (4,3), (4,3)
+    to (3,1) and (3,1) to (1,2).
+  lean:
+    path: lean/Arche/Developments/QuarterTurn/Claim1.lean
+    declaration: Arche.Developments.QuarterTurn.Claim1.certificate
+    scope: The whole claim, on the pairs with entries in the remainders on division by 5. An eigenvalue is a number with an eigenvector other than 0.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m2
+  place: '"What a real operator keeps", the complex eigenvector'
+  claim: Let A be a real square matrix, u and w real columns, a and b real numbers. Then A(u+iw) = (a+bi)(u+iw) exactly if Au = au - bw and Aw = bu + aw.
+    If this holds, b is not 0 and u + iw is not 0, then u and w are linearly independent.
+  lean:
+    path: lean/Arche/Developments/QuarterTurn/Claim2.lean
+    declaration: Arche.Developments.QuarterTurn.Claim2.certificate
+    scope: The whole claim, for real square matrices of every finite size. The independence is that over the real numbers.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m3
+  place: '"What a real operator keeps", the example'
+  claim: Let P(x,y,z) = (z,x,y) on the real space of dimension 3. P fixes (1,1,1), its only real eigenvalue is 1, it maps the plane x+y+z = 0 to itself
+    and keeps lengths, and for v in this plane the inner product of v and Pv is -|v|^2/2 (the cosine of a third of a full turn). Over the complex numbers
+    its eigenvalues are exactly the solutions of t^3 = 1, and the eigenvectors for those other than 1 satisfy x+y+z = 0.
+  lean:
+    path: lean/Arche/Developments/QuarterTurn/Claim3.lean
+    declaration: Arche.Developments.QuarterTurn.Claim3.certificate
+    scope: The whole claim, with the usual length and inner product of the real space of dimension 3. That all lengths are kept is shown for every vector,
+      not only in the plane. It is also shown that the cosine of a third of a full turn is -1/2 and that the inner product of v and Pv is |v||Pv| times
+      this cosine. In which sense the plane is turned is not part of this.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m4
+  place: '"Two products"'
+  claim: 'For operators A, B on any vector space over a field and c not 0: if ABv = cv and v is not 0, then Bv is not 0 and BA(Bv) = c Bv. For square matrices
+    AB and BA have the same eigenvalues. For A = (1 0; 0 0) and B = (0 1; 0 0), AB = B is not 0 and BA = 0, so AB and BA are not similar, and both have
+    the characteristic polynomial t^2. If A is invertible, BA = A^(-1)(AB)A. On the real polynomials let I(f) be the polynomial F with F'' = f and F(0)
+    = 0, and D the derivative: DI is the identity, so 0 is not an eigenvalue of it, but 0 is an eigenvalue of ID.'
+  lean:
+    path: lean/Arche/Developments/QuarterTurn/Claim4.lean
+    declaration: Arche.Developments.QuarterTurn.Claim4.certificate
+    scope: The whole claim. The first part is for every vector space over every field, the matrix parts for every field and every finite size, the last
+      part for the real polynomials. It is also shown that I(f) is the only polynomial F with F' = f and F(0) = 0.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m5
+  place: The problem "The ball in the middle"
+  claim: If n is odd and A is a real n by n matrix with A^T A = I and det A = 1, then Av = v for some v not 0. For n = 2 the quarter turn has both properties
+    and fixes only 0.
+  lean:
+    path: lean/Arche/Developments/QuarterTurn/Claim5.lean
+    declaration: Arche.Developments.QuarterTurn.Claim5.certificate
+    scope: The whole claim, for every odd n. That the change of the ball is a linear map with these two properties is assumed on the page and not proved.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m6
+  place: The problem "Numbers in three dimensions"
+  claim: 'Let a product on the real vector space R^n be linear in each factor, with x.y = 0 only if x = 0 or y = 0. If n is odd, then n = 1. For C in place
+    of R: n is at most 1. For R^2 the multiplication of complex numbers is such a product.'
+  lean:
+    path: lean/Arche/Developments/QuarterTurn/Claim6.lean
+    declaration: Arche.Developments.QuarterTurn.Claim6.certificate
+    scope: The whole claim. A product is a map that is linear in each factor; it need not be associative or have a unit. The multiplication on the real
+      plane is shown to be that of the complex numbers. Nothing is said about even n greater than 2 over the real numbers.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m7
+  place: The problem "Operators that commute"
+  claim: On a complex vector space of finite dimension at least 1, each finite list of operators that commute with each other has a common eigenvector.
+    The operators with the matrices (1 0; 0 2) and (0 1; 1 0) on the complex plane have no common eigenvector.
+  lean:
+    path: lean/Arche/Developments/QuarterTurn/Claim7.lean
+    declaration: Arche.Developments.QuarterTurn.Claim7.certificate
+    scope: The whole claim, for every finite list, the empty one included. A common eigenvector is a vector other than 0 that each operator sends to a multiple
+      of itself.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer

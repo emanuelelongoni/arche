@@ -1,0 +1,42 @@
+# Stirling's formula from two sides. Every strut is a true dependence.
+alt: >-
+  At the top stands Stirling's formula. It rests on two rooms. The left one says that the factorial is known up to one number C. The right one says how the numbers p_n behave for large n, the quotients of factorials that give the chance of equally many heads and tails. On the ground stand the saw with the average 0, integration by parts, and the fact that higher powers of the sine have smaller integrals. The left room rests on the saw and on parts, the right one on parts and on the powers of the sine.
+caption: 'The left side knows how factorials grow, and does not know the number $C$. The right side knows one quotient of factorials, $p_n$, well enough to find $C$. Integration by parts carries both.'
+height: {wide: 520, narrow: 580}
+ground: {wide: 375, narrow: 415}
+rooms:
+  stirling:
+    text: 'Stirling''s formula'
+    wide: [50, 80, 36, 92]
+    narrow: [50, 84, 54, 104]
+    tone: goal
+  constant:
+    text: '$n!$ up to one<br>number $C$'
+    wide: [25, 258, 30, 96]
+    narrow: [25, 285, 42, 108]
+  coins:
+    text: 'The numbers $p_n$<br>for large $n$'
+    wide: [75, 258, 31, 96]
+    narrow: [75, 285, 43, 108]
+  saw:
+    text: 'A saw with<br>average 0'
+    wide: [15, 460, 26, 106]
+    narrow: [16, 514, 29, 126]
+    tone: ground
+  parts:
+    text: 'Integration<br>by parts'
+    wide: [50, 460, 26, 106]
+    narrow: [50, 514, 32, 126]
+    tone: ground
+  sine:
+    text: 'Higher powers<br>of the sine<br>are smaller'
+    wide: [84, 460, 28, 116]
+    narrow: [84, 514, 31, 136]
+    tone: ground
+struts:
+  - [saw, constant, 13, 0]
+  - [parts, constant, 13, 0]
+  - [parts, coins, 13, 0]
+  - [sine, coins, 13, 0]
+  - [constant, stirling, 14, 0]
+  - [coins, stirling, 14, 0]

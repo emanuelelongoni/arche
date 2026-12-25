@@ -1,0 +1,34 @@
+id: logic.sentences.truth
+kind: definition
+cluster: logic-sentences
+status: draft
+title: When is a sentence true?
+gist: A structure says what the symbols mean, and the truth of a formula is then computed from the truth of its
+  parts.
+body: |-
+  A *structure* $M$ for a language is a nonempty set, also called $M$, together with a map $f^M:M^k\to M$ for each function symbol $f$ with $k$ places, an element $c^M\in M$ for each constant $c$, and a set $R^M\subseteq M^k$ for each relation symbol $R$ with $k$ places.
+
+  An *assignment* $a$ gives every variable $x$ an element $a(x)\in M$. For $m\in M$ let $a[x\mapsto m]$ be the assignment that gives $x$ the element $m$ and agrees with $a$ at all other variables.
+
+  *The value of a term.* The value $t^M[a]$ is $a(x)$ if $t$ is the variable $x$, it is $c^M$ if $t$ is the constant $c$, and it is $f^M(t_1^M[a],\ldots,t_k^M[a])$ if $t$ is $f(t_1,\ldots,t_k)$.
+
+  *The truth of a formula.* $M\models\varphi[a]$ is read "$\varphi$ is true in $M$ for the assignment $a$". It is defined along the way in which $\varphi$ is built.
+
+  - $\bot$ is never true. $s=t$ is true if $s^M[a]$ and $t^M[a]$ are the same element. $R(t_1,\ldots,t_k)$ is true if $(t_1^M[a],\ldots,t_k^M[a])\in R^M$.
+  - $\varphi\land\psi$ is true if both are true, $\varphi\lor\psi$ if at least one is true, and $\varphi\to\psi$ if $\varphi$ is not true or $\psi$ is true.
+  - $\forall x\,\varphi$ is true if $M\models\varphi[a[x\mapsto m]]$ for every $m\in M$, and $\exists x\,\varphi$ if this holds for at least one $m\in M$.
+
+  *Example.* The sentence $\exists y\;y\cdot y=1+1$ is true in $\mathbb R$ and false in $\mathbb Q$. The formula is the same. The set over which $y$ runs is different.
+
+  *What it is for.* One can now ask which sentences are true in one structure, in all structures, or in all structures of a kind. For this a sentence has to be an object, like a number or a map.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+requires:
+- atom: logic.sentences.language
+  capability: read
+  reason: Terms and formulas are defined there.
+- atom: logic.sentences.values
+  capability: apply
+  reason: And, or and if are computed with truth values.

@@ -1,0 +1,52 @@
+# What rests on what in this reading. Every strut is a true dependence: what stands lower is used by what stands higher.
+alt: >-
+  Two stems rise to one goal, and one branch leaves the left stem. Left stem, from the rules linear in each place and 0 for equal vectors: after multiplying out only terms with
+  different basis vectors are left, and the values of the volume in them differ only by signs, so a volume is known from one value. Right stem, from the theorem that a permutation is even or odd and
+  not both: the terms of the determinant cancel in pairs for two equal columns, so the determinant is a volume. Both together
+  give that all volumes are multiples of the determinant. Above the goal: blocks of zeros. Beside it, from multiplying out alone and the determinant: no surjective map from R^n to R^m for m greater than n.
+caption: 'Read it from the bottom: along each line, what stands lower is used by what stands higher. The left side says that there is at most one volume up to a factor, and the right side that there is one other than $0$, if $1 \ne 0$. The two results at the top follow. The one on the right also uses that one can multiply out.'
+height: {wide: 640, narrow: 720}
+ground: {wide: 484, narrow: 552}
+rooms:
+  blocks:
+    text: 'Blocks of zeros:<br>$\det A \cdot \det D$'
+    wide: [22, 50, 40, 78]
+    narrow: [25, 54, 48, 92]
+    tone: goal
+  size:
+    text: 'No surjective linear map<br>$R^n \to R^m$ for $m > n$'
+    wide: [78, 50, 40, 78]
+    narrow: [75, 54, 48, 92]
+    tone: goal
+  one:
+    text: 'Every volume is a multiple<br>of the determinant'
+    wide: [50, 200, 44, 78]
+    narrow: [50, 212, 70, 84]
+  value:
+    text: 'One value at a basis<br>decides a volume'
+    wide: [22, 350, 40, 78]
+    narrow: [25, 380, 48, 104]
+  exists:
+    text: 'The determinant<br>is a volume'
+    wide: [78, 350, 40, 78]
+    narrow: [75, 380, 48, 104]
+  rules:
+    text: 'Multiply out: equal<br>vectors give $0$'
+    wide: [22, 566, 40, 78]
+    narrow: [25, 636, 48, 104]
+    tone: ground
+  parity:
+    text: 'A permutation is even<br>or odd, not both'
+    wide: [78, 566, 40, 78]
+    narrow: [75, 636, 48, 104]
+    tone: ground
+struts:
+  - [one, blocks, 15, 20]
+  - [value, one, 15, -20]
+  - [exists, one, 15, 20]
+  - [exists, size, 13, 0]
+  - [rules, value, 14, 0]
+  - [parity, exists, 14, 0]
+routes:
+  - {text: at most one, wide: [8, 458], narrow: [14, 480]}
+  - {text: at least one, wide: [92, 458], narrow: [85, 480]}

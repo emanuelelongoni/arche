@@ -1,0 +1,168 @@
+owner: dev.lin.spectral.symmetric.tilted-ellipse
+piles:
+- name: eigen
+  title: Real numbers and right angles
+  show: 2
+  place: before "One is enough"
+  note: '*First look whether the operator is its own adjoint.* For a real matrix and the usual product this means that it
+    is symmetric. Over the complex numbers one has to conjugate too. In the plane a right angle leaves only one line.'
+  items:
+  - id: dev.lin.spectral.symmetric.tilted-ellipse/second-eigenvector
+    marks: {purpose: using-right-angles-of-eigenvectors, capability: apply, about: [lin.spectral.self-adjoint-real], needs: [],
+      world: size two, load: 1}
+    form: numbers
+    question: The matrix $\begin{pmatrix} 3 & 2 \\ 2 & 0 \end{pmatrix}$ has the eigenvector $(2, 1)$ with the eigenvalue
+      $4$. It has one more eigenvalue $b$, with the eigenvector $(1, a)$. Find $a$ and $b$.
+    rows:
+    - $a$
+    - $b$
+    answer:
+    - -2
+    - -1
+    explanation: The matrix is symmetric, and $b$ is not $4$. So the second eigenvector is perpendicular to $(2, 1)$. This
+      gives $(1, -2)$. It goes to $(3 - 4, 2) = (-1, 2)$, so $b = -1$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/TiltedEllipse.lean
+      declaration: Arche.Drills.Items.TiltedEllipse.second_eigenvector
+      scope: 'For real a and b, (1, a) is an eigenvector with the eigenvalue b that is not a multiple of (2, 1) exactly
+        if a = -2 and b = -1. Without that condition there is exactly one more pair, a = 1/2 and b = 4. Also proved: every
+        eigenvector with an eigenvalue other than 4 is perpendicular to (2, 1), and (1, -2) goes to (-1, 2).'
+  - id: dev.lin.spectral.symmetric.tilted-ellipse/real-eigenvalues-at-sight
+    marks: {purpose: recognising-self-adjoint-matrices, capability: apply, about: [lin.spectral.self-adjoint-real], needs: [],
+      world: size two, load: 1, belief: 'Every symmetric matrix has real eigenvalues, also over the complex numbers.'}
+    form: choice
+    many: true
+    question: Which of these complex matrices are equal to their conjugate transpose, so that all their eigenvalues are
+      real?
+    options:
+    - $\begin{pmatrix} 2 & i \\ -i & 3 \end{pmatrix}$
+    - $\begin{pmatrix} 2 & i \\ i & 3 \end{pmatrix}$
+    - $\begin{pmatrix} 1 & 5 \\ 5 & 1 \end{pmatrix}$
+    - $\begin{pmatrix} 0 & -1 \\ 1 & 0 \end{pmatrix}$
+    - $\begin{pmatrix} i & 0 \\ 0 & 1 \end{pmatrix}$
+    answer:
+    - 0
+    - 2
+    explanation: Transpose, and conjugate each entry. In the first matrix $i$ and $-i$ change places twice. The second is
+      symmetric, but conjugation changes $i$, and its eigenvalues are not real. In the third all entries are real, and it
+      is symmetric. The fourth has the eigenvalues $i$ and $-i$. In the last $i$ stands on the diagonal, and it would have
+      to be real.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/TiltedEllipse.lean
+      declaration: Arche.Drills.Items.TiltedEllipse.real_eigenvalues_at_sight
+      scope: The first and the third matrix are equal to their conjugate transpose, and the other three are not; each of
+        these three has an eigenvalue that is not real. For complex matrices of every size that are equal to their conjugate
+        transpose, all eigenvalues and all entries on the diagonal are real.
+- name: axes
+  title: Find the axes
+  show: 2
+  place: before "A sum of shadows"
+  note: '*Half of the middle number.* In $ax^2 + 2bxy + cy^2$ the number $b$ stands twice in the matrix. If this is set
+    equal to $1$, the signs of the two eigenvalues tell which kind of curve appears. The product of the eigenvalues is the
+    determinant of the matrix.'
+  items:
+  - id: dev.lin.spectral.symmetric.tilted-ellipse/largest-on-the-circle
+    marks: {purpose: finding-axes, capability: apply, about: [lin.spectral.real-spectral], needs: [], world: size two, load: 1}
+    form: numbers
+    question: Find the largest and the smallest value of $6x^2 + 4xy + 3y^2$ for real $x, y$ with $x^2 + y^2 = 1$.
+    rows:
+    - largest value
+    - smallest value
+    answer:
+    - 7
+    - 2
+    explanation: The matrix is $\begin{pmatrix} 6 & 2 \\ 2 & 3 \end{pmatrix}$. Its eigenvalues have the sum $9$ and the
+      product $18 - 4 = 14$. So they are $7$ and $2$. For a symmetric matrix the largest and the smallest eigenvalue are
+      the largest and the smallest value on unit vectors.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/TiltedEllipse.lean
+      declaration: Arche.Drills.Items.TiltedEllipse.largest_on_the_circle
+      scope: On the real points with x² + y² = 1 the largest value of the form is 7 and the smallest is 2, and both are
+        reached. The matrix of the form has exactly the eigenvalues 7 and 2, the trace 9 and the determinant 14. The general
+        theorem that the largest and the smallest value are eigenvalues is not part of the certificate.
+  - id: dev.lin.spectral.symmetric.tilted-ellipse/which-are-ellipses
+    marks: {purpose: finding-axes, capability: apply, about: [lin.spectral.real-spectral], needs: [], world: curves in the
+        plane, load: 2, belief: 'If all coefficients are positive, the curve is an ellipse.'}
+    form: choice
+    many: true
+    question: For which of these equations do the real points $(x, y)$ form an ellipse? (A circle counts as an ellipse.)
+    options:
+    - $2x^2 + 2xy + 2y^2 = 1$
+    - $x^2 + 4xy + y^2 = 1$
+    - $x^2 + 2xy + y^2 = 1$
+    - $5x^2 - 4xy + 2y^2 = 1$
+    - $-x^2 + xy - y^2 = 1$
+    answer:
+    - 0
+    - 3
+    explanation: 'Write the left side as $ax^2 + 2bxy + cy^2$, and take the matrix with the rows $(a, b)$ and $(b, c)$.
+      With $1$ on the right an ellipse appears exactly if both eigenvalues are positive. They are $3, 1$ in the first case
+      and $6, 1$ in the fourth. In the second they are $3, -1$, and the curve is a hyperbola. The third says $(x + y)^2
+      = 1$: two parallel lines. In the last both are negative, and there is no point at all.'
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/TiltedEllipse.lean
+      declaration: Arche.Drills.Items.TiltedEllipse.which_are_ellipses
+      scope: The real points form an ellipse, circles included, for the first and the fourth equation and not for the other
+        three. For all real a, b, d the points with ax² + 2bxy + dy² = 1 form an ellipse exactly if both eigenvalues of
+        the matrix are positive. The eigenvalues of all five matrices are certified, and that the second curve is a hyperbola,
+        the third two parallel lines and the last empty.
+- name: sums
+  title: Calculate with the eigenvalues
+  show: 2
+  place: before "Symmetric is not enough over the complex numbers"
+  note: '*Only the numbers change.* A power of a symmetric matrix is the sum of the same projections, multiplied by the
+    powers of the eigenvalues. A polynomial equation holds for the matrix exactly if it holds for each eigenvalue.'
+  items:
+  - id: dev.lin.spectral.symmetric.tilted-ellipse/fifth-power
+    marks: {purpose: calculating-with-projections, capability: apply, about: [lin.spectral.decomposition], needs: [], world: size
+        two, load: 1}
+    form: numbers
+    question: Let $A = \begin{pmatrix} 3 & 1 \\ 1 & 3 \end{pmatrix}$. The matrix $A^5$ has the form $\begin{pmatrix} a &
+      b \\ b & a \end{pmatrix}$. Find $a$ and $b$.
+    rows:
+    - $a$
+    - $b$
+    answer:
+    - 528
+    - 496
+    explanation: $(1, 1)$ has the eigenvalue $4$ and $(1, -1)$ the eigenvalue $2$. So $A^5$ multiplies them by $4^5 = 1024$
+      and $2^5 = 32$. That is, $a + b = 1024$ and $a - b = 32$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/TiltedEllipse.lean
+      declaration: Arche.Drills.Items.TiltedEllipse.fifth_power
+      scope: The fifth power has the form with a and b exactly for a = 528 and b = 496, and it multiplies (1, 1) by 1024
+        and (1, -1) by 32. For every k the k-th power is 4ᵏ and 2ᵏ times the same two projections, added.
+  - id: dev.lin.spectral.symmetric.tilted-ellipse/equations-for-symmetric-matrices
+    marks: {purpose: calculating-with-projections, capability: explain, about: [lin.spectral.decomposition, lin.spectral.real-spectral],
+      needs: [], world: all sizes, load: 2, belief: 'What holds for numbers, such as $x = 1$ or $x = -1$ if $x^2 = 1$, holds
+        for symmetric matrices.'}
+    form: choice
+    many: true
+    question: Which statements hold for every real symmetric matrix $A$, of any size?
+    options:
+    - If $A^2 = 0$, then $A = 0$.
+    - If $A^3 = I$, then $A = I$.
+    - If $A^2 = I$, then $A = I$ or $A = -I$.
+    - If all entries of $A$ are positive, then all eigenvalues of $A$ are positive.
+    - If $c$ is the only eigenvalue of $A$, then $A = cI$.
+    answer:
+    - 0
+    - 1
+    - 4
+    explanation: In a basis of eigenvectors $A$ is a list of real numbers $\lambda$. From $\lambda^2 = 0$ follows $\lambda
+      = 0$, and from $\lambda^3 = 1$ follows $\lambda = 1$. But $\lambda^2 = 1$ allows $1$ and $-1$ in one matrix, as for
+      a reflection. The matrix with the rows $(1, 2)$ and $(2, 1)$ has the eigenvalue $-1$. If all eigenvalues are $c$,
+      then $A$ multiplies each vector of a basis by $c$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/TiltedEllipse.lean
+      declaration: Arche.Drills.Items.TiltedEllipse.equations_for_symmetric_matrices
+      scope: 'The first, second and fifth statement are proved for real symmetric matrices of every size, and the third
+        and fourth are refuted in size two, by a reflection and by the matrix with the rows (1, 2) and (2, 1). Also proved
+        for every size: there is an orthonormal basis of eigenvectors, and a polynomial equation holds for the matrix exactly
+        if it holds for each of its eigenvalues.'

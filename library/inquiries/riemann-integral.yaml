@@ -1,0 +1,70 @@
+# What the reader works on alone at the end of the inquiry. The format is in README.md.
+- id: multiplying-integral
+  title: An integral that multiplies
+  question: |-
+    An integral adds up what changes. But some things are not added, they are multiplied: interest on a bank account, the part of the light that passes through a layer of glass, the growth of a population. Build an integral for them.
+
+    1. Let $f$ be continuous from $a$ to $b$. Cut the interval into short pieces with the widths $w_1, \dots, w_n$, choose a place $x_i$ in the piece number $i$, and form the product of all $1 + f(x_i)\,w_i$. What happens as the pieces get shorter? Begin with a constant $f$.
+    2. Give a definition. Is there a product that is too small and one that is too large, as for sums? Which condition on $f$ do you need?
+    3. Find the rules: for two intervals side by side, for $f + g$, for a factor in front of $f$. What takes the place of "the slope of the area is the height"?
+    4. Now let the $f(x)$ be square matrices, so that the order of the factors matters. Now $1$ is the unit matrix, and you must decide on which side a later factor stands. Which of your rules remain? Find an example in which the rule for $f + g$ fails.
+    5. Is the new integral something new, or can one get it from the old one? Answer for numbers and for matrices.
+  good:
+    - "The limit for a constant function is found with a proof."
+    - "If a product is called too small or too large, it is proved that it is."
+    - "The definition says which cuttings are allowed and in which sense the products have a limit."
+    - "The equation that takes the place of the main theorem is stated and at least made plausible."
+    - "The example with matrices is calculated completely."
+    - "The last question has an answer for numbers, with a proof, and one for matrices, with a proof or an example."
+  note: |-
+    Take logarithms, as long as all factors are positive. How far is $\ln(1 + u)$ from $u$?
+
+    Test a product that you believe to be too large on $f = 1$ and a single piece.
+
+    For matrices begin with functions that are constant, and then with functions that have one value on the first half of the interval and another on the second half.
+  why: |-
+    *Take a definition apart.* Which part of the integral comes from adding, and which from cutting into pieces? One finds out by changing one part and keeping the other.
+- id: few-looks
+  title: Few looks
+  question: |-
+    You want to know $\int_0^1 f(x)\,dx$. But every value of $f$ is expensive: somebody must drill a hole, or a machine must run for a day. You may ask for only a few values. Where do you look, and how do you weigh what you see?
+
+    1. With one look: where, and why there? With two looks at places of your choice: which places and weights give the right result for as many powers $1, x, x^2, x^3, \dots$ as possible?
+    2. Compare your rule with two looks with the one that looks at both ends. Test both on functions of your own, smooth ones, one with a kink, one with a jump.
+    3. Cut the interval into $n$ pieces and use a rule on each. By which factor does the error shrink if $n$ is doubled? Take smooth functions first, then one with a kink. Measure first, then explain. The saw of the last reading can help.
+    4. Can somebody who knows your rule choose a function for which it goes completely wrong? What would you have to know about $f$ to give a guarantee?
+    5. Suppose that you look at places drawn by lot. What is better about this, and what is worse?
+  good:
+    - "The rule with two looks is found by calculation, and it is right for all polynomials up to a degree that is proved."
+    - "There is a table with errors for several $n$, and the factor in it is explained."
+    - "A guarantee is stated with its hypothesis."
+    - "The fourth part is answered with a function, or with a proof that there is none."
+    - "For places drawn by lot it is said what is sure and what is only likely."
+  note: |-
+    Put the middle of the interval at $0$. Then the odd powers are easy if the places and weights are the same on both sides.
+
+    For the fourth part: what does your rule say about a function that is $0$ at all your places?
+  why: |-
+    *What is the price of knowing?* A theorem says that the sums come as close as one likes. A person who calculates asks how much this costs, and what must be known beforehand.
+- id: how-far-apart
+  title: How far apart are two functions?
+  question: |-
+    Two continuous functions on the numbers from $0$ to $1$ are given. How far apart are they? One can take the largest difference of their values, or the area between their graphs, $\int_0^1|f(x) - g(x)|\,dx$.
+
+    1. Show that both are distances: never negative, $0$ only for equal functions, the same in both directions, and a way round is never shorter. Where do you use that the functions are continuous?
+    2. If one distance is small, is the other? Give a proof or a sequence of examples for each direction.
+    3. Take the area as the distance. Find a sequence of continuous functions in which from some place on all members are as close to each other as you like, and which has no continuous limit. What would you like the limit to be? Could it be an integrable function? Always?
+    4. Which functions can one add so that nothing is missing any more, and when should two of them count as the same? Look at how the real numbers are made from the fractions.
+    5. Invent a third distance and say for which purpose it is the right one: for two recordings of the same song, two roads, two forecasts of the weather.
+  good:
+    - "The four properties are proved for both distances."
+    - "Each direction in the second part is decided by a proof or by examples."
+    - "In the third part it is proved that no continuous function is the limit."
+    - "In the fourth part it is said clearly what is constructed and what is still open."
+    - "The third distance is tested on the four properties, and it is said which of them it perhaps does not need."
+  note: |-
+    A high and narrow peak has little area. A steep climb from $0$ to $1$ that becomes steeper and steeper is a good candidate for the third part.
+
+    For the last question of the third part one can put more and more narrow pieces around the fractions, with a small total width.
+  why: |-
+    *The question behind the next chapter.* The integral makes the functions into a space with distances. This space has gaps, as the fractions have, and one can fill them in the same way. To see the new points as functions, one needs a better integral.

@@ -1844,7 +1844,7 @@ A group as a space: trees, growth, negative curvature, averages.
 1. **Why are all triangles thin?** 4 atoms.
    - *Needs, traced:* [Do the generators matter?](#shape)
 2. **How is the word problem solved at a glance?** 3 atoms.
-   - *Needs, traced:* [What is out of reach for a finite memory?](computation.md#finite-memory)
+   - *Needs, traced:* [What do the numbers of words of each length know about a language?](computation.md#finite-memory)
 3. **What do single elements do?** 4 atoms.
    - *Needs, traced:* [When do two free generators appear unasked?](#free) · [How is the word problem solved at a glance?](#negative) · [Why are all triangles thin?](#negative)
 4. **What is at infinity?** 2 atoms.

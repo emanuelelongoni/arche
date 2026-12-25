@@ -20,6 +20,9 @@ requires:
   capability: apply
   reason: Acceptance asks for one path only.
 relations:
+- relation: uses
+  target: logic.automata.determinise
+  reason: The guessing has to be removed before the exchange.
 - relation: contrasts-with
   target: logic.automata.closure
   reason: There the exchange is made in a deterministic automaton.

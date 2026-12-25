@@ -1,7 +1,7 @@
 title: What makes an extension symmetric
 question: What makes an extension symmetric?
 answer: >-
-  That it has as many automorphisms as its degree. The automorphisms permute the roots of polynomials over the small field, and they act freely on the embeddings into a large field. For some extensions this action reaches every embedding, and there are as many of them as the degree. These are the
+  For an extension of finite degree: that it has as many automorphisms as its degree. The automorphisms permute the roots of polynomials over the small field, and they act freely on the embeddings into a large field. For some extensions this action reaches every embedding, and there are as many of them as the degree. These are the
   Galois extensions. The embeddings are then a torsor, and if the extension is used as its own new base, it falls apart into equal copies, one for each automorphism.
 belongs: >-
   A reading belongs if a group of automorphisms acts in it, on roots, on embeddings or on a tensor product. Which fields lie between the two, and how they match the subgroups, is the inquiry on the correspondence. Finding the group of a given equation is the inquiry on the group of an equation.
@@ -10,13 +10,13 @@ readings:
     question: Which permutations of the roots are symmetries?
     role: spine
     answer: >-
-      Those that keep every equation between the roots true, as long as its coefficients lie in the small field. Roots of one irreducible factor can be exchanged with each other, and never with a root of another factor. But where one root goes may decide where the others go.
+      Those that keep every equation between the roots true, as long as its coefficients lie in the small field. Each root of an irreducible factor can be sent to every other root of this factor, and never to a root of another factor. But where one root goes may decide where the others go.
     opening: >-
-      Write down the four complex roots of $X^4=2$: $c$, $ic$, $-c$, $-ic$. Four things can be permuted in 24 ways. How many of these permutations respect the fact that two of the roots add up to zero?
+      Write down the four complex roots of $X^4=2$: $c$, $ic$, $-c$, $-ic$. Four things can be permuted in 24 ways. The roots $c$ and $-c$ add up to zero, and so do $ic$ and $-ic$. How many of the 24 permutations keep these two pairs together?
     able:
       - find the orbits of the automorphisms on the roots by factoring the polynomial
       - find an equation that forbids a given permutation
-      - describe the group of a polynomial of degree 4 as a group of permutations
+      - say what the group of $X^4-2$ does to the square of its roots
     needs:
       places-for-a-field/every-or-none: A splitting field contains all roots, and embeddings of a middle field extend to automorphisms.
       places-for-a-field/how-many-places: The number of automorphisms of the examples.
@@ -39,13 +39,12 @@ readings:
     question: When are there as many symmetries as the degree?
     role: spine
     answer: >-
-      When nothing is missing and nothing coincides, that is, when the extension is normal and separable. Then any two embeddings into a large field differ by exactly one automorphism, and only the elements of the small field stay fixed under all automorphisms. Each of these properties characterises Galois extensions.
+      When nothing is missing and nothing coincides, that is, when the extension is normal and separable. Then there are as many embeddings into a large field as the degree, any two of them differ by exactly one automorphism, and only the elements of the small field stay fixed under all automorphisms. The last property is the definition of a Galois extension, and for finite extensions the others are equivalent to it.
     opening: >-
       $\mathbb Q(\sqrt[3]2)$ and $\mathbb Q(2\cos40^\circ)$ both have degree 3 over the rational numbers. The first has no symmetry except the trivial one. The second has three. What does the second one have that the first has not?
     able:
       - say in four ways when a finite extension is Galois, and use the one that fits
       - find the number of automorphisms and of embeddings of a given extension
-      - explain why the number of automorphisms divides the degree
     needs:
       places-for-a-field/every-or-none: Normal means that all embeddings have the same image.
       places-for-a-field/how-many-places: Separable means that the full number of embeddings occurs.
@@ -58,22 +57,22 @@ readings:
       proofs: [fld.symmetry.torsor.proof]
       refutes: [fld.galois.false-tower]
     leaves:
-      fld.galois.equivalent: Four ways to say Galois. The statement here contains them and adds the action on the embeddings.
+      fld.galois.equivalent: Four ways to say Galois. The statement here has three of them and adds the action on the embeddings. The fourth, a splitting field of a polynomial without multiple roots, follows from the inquiry before, and the page says so in a line.
     leads:
       galois/what-group-automorphisms-fix: Start from a group of automorphisms instead of from a small field.
       fibres/origin: An origin in the torsor is an embedding, and choosing one identifies the group with the set of embeddings.
       coverings/what-coverings-field-extensions-actions: A covering space has a group that acts freely on the points over a base point, and it is called normal if this action is transitive. That reading asks what the two theories share.
     note: >-
       The picture is a row of dots for the embeddings, with an arrow for each automorphism: for $\mathbb Q(\sqrt[3]2)$ three dots and no arrow between different ones, for $\mathbb Q(\sqrt2,\sqrt3)$ four dots that are all joined. The number $2\cos40^\circ$ is a root of $X^3-3X+1$ (fld.galois.eg-cubics); with a root $a$ also
-      $a^2-2$ is one. Say only here what Galois means. The first part of x.fld.symmetry.how-many uses the theorem of Artin (fld.galois.artin), which the page quotes with a pointer to the inquiry on the correspondence.
+      $a^2-2$ is one. For the page only this is needed, not the discriminant used in that atom. Define Galois by the fixed field, as the definition does, and give the rest as the theorem. Number the parts of the statement as separate results. From the torsor atom only "exactly one group element" is used.
 
   - id: seen-from-itself
     question: What does an extension look like from inside itself?
     role: spine
     answer: >-
-      Extend the scalars from the small field to a larger one. The equation of a generator stays the same, but it may now have factors, and the field falls apart as the equation does. If a Galois extension is used as its own new base, all factors have degree one, and there is one coordinate for each automorphism.
+      Extend the scalars from the small field to a larger one. The equation of a generator stays the same, but it may now have factors, and the field falls apart as the equation does. If a Galois extension is used as its own new base, it falls apart completely: there is one coordinate for each automorphism.
     opening: >-
-      Take two copies of $\mathbb Q(\sqrt2)$ and multiply numbers of one with numbers of the other, treating as equal only what is rational. Now there are two square roots of 2, one from each copy, and nobody has said that they are the same. Then $(s-s')(s+s')=0$, and neither factor is zero.
+      Take two copies of $\mathbb Q(\sqrt2)$ and multiply numbers of one with numbers of the other. A rational factor may be moved from one side to the other, and nothing else may. Now there are two square roots of 2, one from each copy, and nobody has said that they are the same. Then $(s-s')(s+s')=0$, and neither factor is zero.
     able:
       - find the factors of a tensor product of two fields by factoring a polynomial
       - give a tensor product of fields that is a field, one that is a product, and one with an element whose square is zero
@@ -85,7 +84,7 @@ readings:
       tensors/what-tensor: Bilinear maps, and the basis of a tensor product.
     atoms: [fld.symmetry.base-change, fld.symmetry.tensor]
     shows:
-      terms: [lin.tensor.universal]
+      terms: [lin.tensor.universal, lin.tensor.quotient]
       proofs: [fld.symmetry.base-change.proof, fld.symmetry.tensor.proof]
       examples: [fld.symmetry.eg-three-products]
       refutes: [fld.symmetry.false-tensor]
@@ -98,7 +97,8 @@ readings:
       split-ring/idempotent: The element that is one in one factor and zero in the others can be written down in the tensor product.
     note: >-
       This is the reading in which an extension is a torsor in the sense of geometry: $L\otimes_KL\cong\prod_GL$ is the statement that pairs of points are the same as pairs of a point and a group element, written for rings of functions. Say it at the end, beside the bijection $G\times X\to X\times X$. The picture is this pair of squares: a square array of points with the
-      graphs of the group elements as its diagonals. The three examples are the Galois, the not normal and the inseparable case, in this order. The refuted claim is the opening. The tensor product is met here over a field only: a space with a basis of the pairs of basis elements. Say how pairs multiply.
+      graphs of the group elements as its diagonals. The three examples are the Galois, the not normal and the inseparable case, in this order. The refuted claim is the opening. The tensor product is met here over a field only: a space with a basis of the pairs of basis elements. Say how pairs multiply. Begin with the refuted claim, then $\mathbb C\otimes\mathbb C$, then the two statements. A family $(c_g)$ is a function on the group, which is what "rings of functions" means here. A reader may stop after the examples; the last part is for those who know torsors.
+      The basis of a tensor product (lin.multilinear.tensor-basis) is quoted. The independence of automorphisms is stated for automorphisms only.
 
   - id: what-remains
     question: What remains of the symmetry when the base grows?
@@ -106,10 +106,11 @@ readings:
     answer: >-
       The automorphisms that fix what the new base already contains. A Galois extension stays Galois over every larger base, and its group becomes this subgroup. Two Galois extensions together have as symmetries the pairs that agree on the common part.
     opening: >-
-      The square of the roots of $X^4-2$ has eight symmetries over the rational numbers. Now allow all real numbers as coefficients. Only two symmetries are left. Which ones, and could one have known the number without a calculation?
+      The four roots of $X^4-2$ form a square, and all eight symmetries of the square come from automorphisms over the rational numbers. Now allow all real numbers as coefficients. Only two symmetries are left. Which ones, and what do the real numbers contain that forbids the other six?
     able:
       - find the group over a larger base from the intersection
       - find the group of two Galois extensions together
+      - explain why the number of automorphisms of a finite extension divides its degree
       - say where the argument uses that the extension is Galois, and give an example without this
     needs:
       symmetric-extension/when-many-enough: The equivalent ways to say Galois.
@@ -122,4 +123,4 @@ readings:
       homs/diamond: The two theorems have the shape of the second isomorphism theorem. The correspondence turns one into the other.
       radicals/what-radical-step-look-like: Before one takes roots one adjoins roots of unity. This theorem says what that does to the group.
     note: >-
-      The picture is the parallelogram of the fields $L$, $E$, $LE$ and $L\cap E$, with equal marks on the two opposite sides that have the same group. The theorem of Artin is quoted, with its proof in the inquiry on the correspondence. The problem on the factors of a polynomial (x.fld.symmetry.equal-degrees) belongs here.
+      The picture is the parallelogram of the fields $L$, $E$, $LE$ and $L\cap E$, with equal marks on the two opposite sides that have the same group. The theorem of Artin is quoted, with its proof in the inquiry on the correspondence. The group of two extensions together is a second section with its own question: which pairs of symmetries fit together? Say that $LE$ consists of the quotients of sums of products of elements of $L$ and $E$. The problem x.fld.symmetry.how-many belongs here, because its first part uses the theorem of Artin, and x.fld.symmetry.equal-degrees continues the last remark of the refuted claim.

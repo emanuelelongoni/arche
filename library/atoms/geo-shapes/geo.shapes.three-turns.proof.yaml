@@ -8,7 +8,7 @@ gist: Each turn is made of the mirrors in two sides of the triangle, and in the 
 body: |-
   *The argument*
 
-  Let $s_\ell$ be the reflection in the line $\ell$. If a line $\ell'$ arises from $\ell$ by a counterclockwise turn by $\theta$ about a common point, then $s_{\ell'}\circ s_\ell$ is the counterclockwise turn by $2\theta$ about this point.
+  Let $s_\ell$ be the reflection in the line $\ell$. If a line $\ell'$ arises from $\ell$ by a counterclockwise turn by $\theta$ about a common point, then $s_{\ell'}\circ s_\ell$ is the counterclockwise turn by $2\theta$ about this point. This is rule (R2) of [[grp.linear.rotation-reflection-rules]], with the common point as the origin.
 
   *Step 1.* If $p,q,r$ are in counterclockwise order the corners of a triangle with the angles $\alpha,\beta,\gamma$, then $\rho_p\circ\rho_q\circ\rho_r=\mathrm{id}$. The line $rp$ arises from the line $pq$ by the turn by $\alpha$ about $p$. So $\rho_p=s_{rp}\circ s_{pq}$. In the same way $\rho_q=s_{pq}\circ s_{qr}$ and $\rho_r=s_{qr}\circ s_{rp}$. In the product
   $$s_{rp}\circ s_{pq}\circ s_{pq}\circ s_{qr}\circ s_{qr}\circ s_{rp}$$
@@ -27,7 +27,7 @@ source:
 references: []
 proves: geo.shapes.three-turns
 requires:
-- atom: x.geo.motions.two-mirrors
+- atom: grp.linear.rotation-reflection-rules
   capability: apply
   reason: Two reflections in lines through a point give the turn by twice the angle between the lines.
 parts:
@@ -55,7 +55,8 @@ hypotheses:
   - s1
   - s2
   - s3
-  note: Otherwise the product is a turn by an angle that is not a multiple of a full turn, and it is not the identity.
+  note: Otherwise the product need not be a shift. For other multiples of $\pi$ the order can change, as for three
+    turns by $240^\circ$ about the corners of an equilateral triangle in clockwise order, whose product is the identity.
 lean:
   path: lean/Arche/Lessons/Next/N10Shapes/Turns.lean
   declaration: Arche.Lessons.Next.N10Shapes.Turns.three_turns

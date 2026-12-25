@@ -21,6 +21,10 @@ body: |-
   Now define $Z(f(T))=f(p)$ for each similarity $f$. This is well defined: if $f(T)=f'(T)$, then $f^{-1}f'$ carries $T$ to itself, so $f=f'$. For each triangle that is not similar to $T$ let $Z$ be the centroid. If $S$ is similar to $T$, say $S=f(T)$, and $h$ is a similarity, then $Z(h(S))=Z(hf(T))=h(f(p))=h(Z(S))$. If $S$ is not similar to $T$, then $h(S)$ is not either, and the centroid goes to the centroid. So $Z$ is a centre, and $Z(T)=p$.
 
   *Step 4.* Part (c) holds. The centroid is $\frac13(A+B+C)$, and affine maps respect averages by [[geo.affine.map-averages]]. So it is an affine centre. Let $Z$ be any affine centre and $T=\{A,B,C\}$. Write $Z(T)=uA+vB+wC$ with $u+v+w=1$. By [[geo.affine.determined]] there is an affine bijection $f$ that exchanges $A$ and $B$ and fixes $C$. By the first step $f$ fixes $Z(T)$, so $uA+vB+wC=uB+vA+wC$. By [[geo.affine.coordinates]] the weights of a point are unique, so $u=v$. In the same way $v=w$. So all weights are $\frac13$. $\blacksquare$
+
+  *Remarks*
+
+  If $T$ is isosceles and not equilateral, then every point $p$ of its axis occurs as $Z(T)$ for a centre $Z$. The third step works again. The only similarities that carry $T$ to itself are the identity and the reflection in the axis, and both fix $p$.
 source:
   path: docs/commissions/next-designs/README.md
   original: true
@@ -41,6 +45,8 @@ parts:
   title: The idea
 - id: argument
   title: The argument
+- id: remarks
+  title: Remarks
 steps:
 - id: s1
   output: If $Z$ is a centre and $f$ a similarity with $f(T)=T$, then $f(Z(T))=Z(T)$.

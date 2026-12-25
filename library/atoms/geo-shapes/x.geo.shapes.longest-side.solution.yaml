@@ -1,0 +1,55 @@
+id: x.geo.shapes.longest-side.solution
+kind: solution
+cluster: geo-shapes
+status: draft
+title: A disc in a lens
+gist: The obtuse triangles fill the disc over the longest side, and one compares two areas.
+body: |-
+  *The answer*
+
+  $$\frac{\pi/4}{\frac{2\pi}3-\frac{\sqrt3}2}=\frac{3\pi}{8\pi-6\sqrt3}\approx0.64 .$$
+
+  *The argument*
+
+  *Step 1.* The triangle has an obtuse angle if and only if $C$ is inside the circle with the diameter $AB$, apart from points $C$ on the line $AB$, which have the probability $0$. The side opposite to an obtuse angle is longer than both other sides, and no side is longer than $AB$. So the obtuse angle is at $C$. The angle at $C$ is obtuse exactly if $C$ is inside the circle over $AB$. This whole disc is in the region of the allowed points: a point at the distance at most $\frac12$ from the midpoint of $AB$ has a distance of at most $1$ from $A$ and from $B$.
+
+  *Step 2.* The probability is the quotient of the two areas. The disc has the area $\frac\pi4$. The region is the common part of two discs of radius $1$ whose centres have the distance $1$. The two circles meet in two points, which form equilateral triangles with $A$ and $B$. So the region is made of two sectors of $120^\circ$, and what they have in common are these two triangles. Its area is $2\cdot\frac\pi3-2\cdot\frac{\sqrt3}4=\frac{2\pi}3-\frac{\sqrt3}2$. $\blacksquare$
+
+  *Remarks*
+
+  For three independent points with a round normal law the probability is $\frac34$, by [[geo.shapes.obtuse]]. Both triangles are called random. Without the law of chance the question has no answer.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+solves: x.geo.shapes.longest-side
+requires:
+- atom: x.geo.motions.right-angle
+  capability: apply
+  reason: A point inside the circle over a segment sees it at an obtuse angle, and a point outside at an acute one.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: The triangle has an obtuse angle if and only if $C$ is inside the circle with the diameter $AB$, apart
+    from points $C$ on the line $AB$, which have the probability $0$.
+  title: Only one corner can have the obtuse angle
+- id: s2
+  output: The probability is the quotient of the two areas.
+  title: Two areas
+  after:
+  - s1
+lean:
+  path: lean/Arche/Lessons/Next/N10Shapes/LongestSide.lean
+  declaration: Arche.Lessons.Next.N10Shapes.LongestSide.longest_side
+  scope: 'For any two points at the distance 1 and a random point with the uniform law on the region, that is, the
+    quotient of Lebesgue measures: the area of the region, the area of its obtuse part, the probability, its second
+    form, and that it differs from 0.64 by less than 0.001. Step 1 is proved for all points of the region off the
+    line AB, and the line has the area 0. In step 2 the area of a sector is computed in polar coordinates, and the
+    region is the union of two sectors whose common part is the two equilateral triangles. The remark on the normal
+    law is not part of this theorem; its value 3/4 is certified under geo.shapes.obtuse.proof.'

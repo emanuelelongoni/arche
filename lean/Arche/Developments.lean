@@ -1770,11 +1770,13 @@ import Arche.Developments.LockAndCounter.Claim2
 import Arche.Developments.LockAndCounter.Claim3
 import Arche.Developments.LockAndCounter.Claim4
 import Arche.Developments.LockAndCounter.Claim5
+import Arche.Developments.LockAndCounter.Claim6
 import Arche.Developments.TwoSmallClocks.Claim1
 import Arche.Developments.TwoSmallClocks.Claim2
 import Arche.Developments.TwoSmallClocks.Claim3
 import Arche.Developments.TwoSmallClocks.Claim4
 import Arche.Developments.TwoSmallClocks.Claim5
+import Arche.Developments.TwoSmallClocks.Claim6
 import Arche.Developments.NotYetRight.Claim1
 import Arche.Developments.NotYetRight.Claim2
 import Arche.Developments.NotYetRight.Claim3

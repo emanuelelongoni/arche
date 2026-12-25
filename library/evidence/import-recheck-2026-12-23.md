@@ -51,3 +51,5 @@ with its declaration.
   TauCeti. Exit code 0 for each, and the axioms are among the three standard ones. Fourteen records renewed.
 
 Run by Opus 5.6.
+- `tests/channels.lean` and `tests/rail.lean`: compiled in the same way when seven statements on normal operators and on
+  orthogonal projections were written out in full sentences. Exit code 0. Seven records renewed.

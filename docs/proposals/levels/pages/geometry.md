@@ -291,7 +291,7 @@ Curvature, seen from outside and from inside.
 ### How can someone inside a surface know that it is curved?
 
 1. **How is bending measured?** 3 atoms.
-   - *Needs, traced:* [Why has a symmetric matrix an orthonormal basis of eigenvectors?](linear.md#spectral)
+   - *Needs, traced:* [Why has a real symmetric matrix an orthonormal basis of eigenvectors?](linear.md#spectral)
 2. **What does not change when a surface is bent?** 2 atoms.
    - *Needs, traced:* [How is bending measured?](#inside-surface)
 3. **What is a straight path, and when is it shortest?** 4 atoms.

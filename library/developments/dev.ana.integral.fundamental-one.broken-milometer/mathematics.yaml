@@ -7,19 +7,32 @@
   lean:
     path: lean/Arche/Developments/BrokenMilometer/Claim1.lean
     declaration: Arche.Developments.BrokenMilometer.Claim1.certificate
-    scope: To be written.
-    status: open
+    scope: 'All parts of the claim, for every function that never falls and every cutting into n equal pieces. Included:
+      on each piece the small box between the sums reaches from the height at the left end to the height at the right end,
+      and these boxes are added up as one column.'
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
 - id: m2
   place: '''Too little and too much'', two cuttings'
   claim: >
-    If a cutting gets one more point, the lower sum does not fall and the upper sum does not rise. Every lower sum is at
-    most every upper sum. If for every eps > 0 some cutting has upper - lower < eps, exactly one number lies between all
-    lower and all upper sums.
+    Let f be bounded on [a, b], a < b. If a cutting gets one more point, the lower sum does not fall and the upper sum does
+    not rise. Every lower sum is at most every upper sum. If for every eps > 0 some cutting has upper - lower < eps, exactly
+    one number lies between all lower and all upper sums.
   lean:
     path: lean/Arche/Developments/BrokenMilometer/Claim2.lean
     declaration: Arche.Developments.BrokenMilometer.Claim2.certificate
-    scope: To be written.
-    status: open
+    scope: All parts of the claim, for every bounded function. The cutting at all points of two cuttings is constructed,
+      with the chain of four sums in the text. Every finite set of points between a and b is shown to be a cutting.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
 - id: m3
   place: '''Too little and too much'', the function without an integral'
   claim: >
@@ -28,8 +41,13 @@
   lean:
     path: lean/Arche/Developments/BrokenMilometer/Claim3.lean
     declaration: Arche.Developments.BrokenMilometer.Claim3.certificate
-    scope: To be written.
-    status: open
+    scope: 'All parts of the claim, for every cutting of [0, 1]. Included: the function is bounded and not integrable.'
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
 - id: m4
   place: '''The milometer runs'''
   claim: >
@@ -38,37 +56,60 @@
   lean:
     path: lean/Arche/Developments/BrokenMilometer/Claim4.lean
     declaration: Arche.Developments.BrokenMilometer.Claim4.certificate
-    scope: To be written.
-    status: open
+    scope: 'All parts of the claim, for steps to both sides. At the ends a and b continuity and slope are one-sided. Included:
+      the strip is what the area gains.'
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
 - id: m5
-  place: Exercise 'Both directions'
+  place: Exercise 'Two proofs'
   claim: >
     (1) If F' = f on [a, b] with f continuous, then F(x) - F(a) is the integral of f from a to x. (2) If F' = f on [a, b]
     and f is bounded, then for every cutting F(b) - F(a) lies between the lower and the upper sum of f.
   lean:
     path: lean/Arche/Developments/BrokenMilometer/Claim5.lean
     declaration: Arche.Developments.BrokenMilometer.Claim5.certificate
-    scope: To be written.
-    status: open
+    scope: 'Both parts of the claim, by the arguments of the solution. At the ends the slope is one-sided. Included: if
+      the slope is integrable, the change of F is its integral.'
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
 - id: m6
-  place: '''From the slope back to the way'', two areas'
+  place: '''From the slope back to the distance'', two areas'
   claim: >
     The integral of x^2 from 0 to 1 is 1/3; the integral of sin from 0 to pi is 2.
   lean:
     path: lean/Arche/Developments/BrokenMilometer/Claim6.lean
     declaration: Arche.Developments.BrokenMilometer.Claim6.certificate
-    scope: To be written.
-    status: open
+    scope: Both integrals, found from functions with the slopes x^2 and sin x. Both functions are shown to be integrable.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
 - id: m7
-  place: '''From the slope back to the way'', the wild slope'
+  place: '''From the slope back to the distance'', the wild slope'
   claim: >
     F(x) = x^2 sin(1/x^2), F(0) = 0, has a slope at every point; for x != 0 it is 2x sin(1/x^2) - (2/x) cos(1/x^2), at 0
     it is 0; on (0, 1] the slope is bounded neither from above nor from below.
   lean:
     path: lean/Arche/Developments/BrokenMilometer/Claim7.lean
     declaration: Arche.Developments.BrokenMilometer.Claim7.certificate
-    scope: To be written.
-    status: open
+    scope: 'All parts of the claim. Included: the slope passes every bound, upwards and downwards, as near to 0 as one likes,
+      and so it is not integrable from 0 to 1.'
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
 - id: m8
   place: Problem 'The average is reached'
   claim: >
@@ -78,8 +119,14 @@
   lean:
     path: lean/Arche/Developments/BrokenMilometer/Claim8.lean
     declaration: Arche.Developments.BrokenMilometer.Claim8.certificate
-    scope: To be written.
-    status: open
+    scope: All parts of the claim. The average is reached by the mean value theorem for the area, and ln b < b - 1 follows
+      from it, as in the text. The area under 1/x from 1 to b is shown to be Mathlib's logarithm.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
 - id: m9
   place: Problem 'Jumps at all fractions'
   claim: >
@@ -89,5 +136,12 @@
   lean:
     path: lean/Arche/Developments/BrokenMilometer/Claim9.lean
     declaration: Arche.Developments.BrokenMilometer.Claim9.certificate
-    scope: To be written.
-    status: open
+    scope: 'All parts of the claim, for every function with these values on [0, 1]. Included: every lower sum is 0, the
+      area has the slope 0 everywhere, and the function is continuous at every irrational number. At 0 and 1 continuity
+      and slope are one-sided.'
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer

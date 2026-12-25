@@ -26,16 +26,16 @@ open Arche.Lessons.Derivatives
 def LevelIsConstant (S : Set ℝ) : Prop :=
   ∀ f : ℝ → ℝ, (∀ x ∈ S, HasDerivWithinAt f 0 S x) → ∀ x ∈ S, ∀ y ∈ S, f x = f y
 
-/-- The fractions between 0 and 2, as a set of real numbers. -/
-def fractions : Set ℝ := {x | 0 < x ∧ x < 2 ∧ ∃ q : ℚ, (q : ℝ) = x}
+/-- The fractions between 5 and 6, as a set of real numbers. -/
+def fractions : Set ℝ := {x | 5 < x ∧ x < 6 ∧ ∃ q : ℚ, (q : ℝ) = x}
 
 open Classical in
 /-- The function that is 0 on the left of 0 and 1 on the right. -/
 noncomputable def twoSides (x : ℝ) : ℝ := if x < 0 then 0 else 1
 
 open Classical in
-/-- The function that is 0 if `x² < 2`, and 1 if not. -/
-noncomputable def step (x : ℝ) : ℝ := if x ^ 2 < 2 then 0 else 1
+/-- The function that is 0 if `x² < 30`, and 1 if not. -/
+noncomputable def step (x : ℝ) : ℝ := if x ^ 2 < 30 then 0 else 1
 
 /-- On every interval, with or without its ends, bounded or not, the slope 0 means constant. -/
 theorem level_interval (S : Set ℝ) (hS : S.OrdConnected) : LevelIsConstant S := by
@@ -45,8 +45,8 @@ theorem level_interval (S : Set ℝ) (hS : S.OrdConnected) : LevelIsConstant S :
   · exact ((hf t (interior_subset ht)).hasDerivAt (mem_interior_iff_mem_nhds.1 ht)).deriv
 
 /-- `must-be-constant`: it follows for the whole line and for `5 < x < 6`, and not for the numbers
-different from 0, nor for the fractions between 0 and 2. The functions of the explanation show
-this. -/
+different from 0, nor for the fractions between 5 and 6. The functions of the explanation show
+this, and no fraction has the square 30. -/
 theorem must_be_constant :
     ¬ LevelIsConstant {x | x ≠ 0} ∧
     LevelIsConstant univ ∧
@@ -59,8 +59,9 @@ theorem must_be_constant :
       (∀ x < 0, twoSides x = 0) ∧ ∀ x > 0, twoSides x = 1) ∧
     -- the example on the fractions
     ((∀ x ∈ fractions, HasDerivWithinAt step 0 fractions x) ∧
-      (∀ x ∈ fractions, x ^ 2 < 2 ∧ step x = 0 ∨ x ^ 2 > 2 ∧ step x = 1) ∧
-      1 ∈ fractions ∧ step 1 = 0 ∧ 3 / 2 ∈ fractions ∧ step (3 / 2) = 1) := by
+      (∀ q : ℚ, (q : ℝ) ^ 2 ≠ 30) ∧
+      (∀ x ∈ fractions, x ^ 2 < 30 ∧ step x = 0 ∨ x ^ 2 > 30 ∧ step x = 1) ∧
+      26 / 5 ∈ fractions ∧ step (26 / 5) = 0 ∧ 29 / 5 ∈ fractions ∧ step (29 / 5) = 1) := by
   have two : (∀ x ∈ {x : ℝ | x ≠ 0}, HasDerivWithinAt twoSides 0 {x | x ≠ 0} x) ∧
       (∀ x < 0, twoSides x = 0) ∧ ∀ x > 0, twoSides x = 1 := by
     have l : ∀ x < 0, twoSides x = 0 := fun x hx => by simp [twoSides, hx]
@@ -71,12 +72,15 @@ theorem must_be_constant :
         ((gt_mem_nhds h).mono fun y hy => l y hy)
     · exact (hasDerivAt_const x (1 : ℝ)).congr_of_eventuallyEq
         ((lt_mem_nhds h).mono fun y hy => r y hy)
-  have cases : ∀ x ∈ fractions, x ^ 2 < 2 ∧ step x = 0 ∨ x ^ 2 > 2 ∧ step x = 1 := by
-    rintro x ⟨h0, -, q, rfl⟩
-    rcases lt_trichotomy ((q : ℝ) ^ 2) 2 with h | h | h
+  have no : ∀ q : ℚ, (q : ℝ) ^ 2 ≠ 30 := by
+    intro q h
+    have irr : Irrational √(30 : ℝ) := by norm_num
+    refine irr ⟨|q|, ?_⟩
+    rw [← h, Real.sqrt_sq_eq_abs, Rat.cast_abs]
+  have cases : ∀ x ∈ fractions, x ^ 2 < 30 ∧ step x = 0 ∨ x ^ 2 > 30 ∧ step x = 1 := by
+    rintro x ⟨-, -, q, rfl⟩
+    rcases (no q).lt_or_gt with h | h
     · exact .inl ⟨h, by simp [step, h]⟩
-    · refine absurd ?_ (irrational_sqrt_two.ne_rat q)
-      rw [← h, Real.sqrt_sq h0.le]
     · exact .inr ⟨h, by simp [step, h.not_gt]⟩
   have level : ∀ x ∈ fractions, HasDerivWithinAt step 0 fractions x := by
     intro x hx
@@ -89,16 +93,16 @@ theorem must_be_constant :
     · refine (hasDerivAt_const x (1 : ℝ)).congr_of_eventuallyEq ?_
       filter_upwards [c.eventually (lt_mem_nhds h)] with y hy
       simp [step, hy.not_gt]
-  have one : (1 : ℝ) ∈ fractions := ⟨by norm_num, by norm_num, 1, by norm_num⟩
-  have more : (3 / 2 : ℝ) ∈ fractions := ⟨by norm_num, by norm_num, 3 / 2, by norm_num⟩
-  have s1 : step 1 = 0 := by norm_num [step]
-  have s2 : step (3 / 2) = 1 := by norm_num [step]
+  have low : (26 / 5 : ℝ) ∈ fractions := ⟨by norm_num, by norm_num, 26 / 5, by norm_num⟩
+  have high : (29 / 5 : ℝ) ∈ fractions := ⟨by norm_num, by norm_num, 29 / 5, by norm_num⟩
+  have s1 : step (26 / 5) = 0 := by norm_num [step]
+  have s2 : step (29 / 5) = 1 := by norm_num [step]
   refine ⟨fun H => ?_, level_interval _ ordConnected_univ, fun H => ?_,
-    level_interval _ ordConnected_Ioo, level_interval, two, level, cases, one, s1, more, s2⟩
+    level_interval _ ordConnected_Ioo, level_interval, two, level, no, cases, low, s1, high, s2⟩
   · have := H twoSides two.1 (-1) (by norm_num) 1 (by norm_num)
     rw [two.2.1 _ (by norm_num), two.2.2 _ (by norm_num)] at this
     norm_num at this
-  · have := H step level 1 one (3 / 2) more
+  · have := H step level (26 / 5) low (29 / 5) high
     rw [s1, s2] at this
     norm_num at this
 
@@ -217,7 +221,8 @@ theorem falls_near (δ : ℝ) (hδ : 0 < δ) : ∃ x ∈ Ioo 0 δ, deriv Sign.ri
 
 /-- `positive-at-zero`: the first and the last are certain for every such function, the second and
 the third are not. The function `x + 2x² sin(1/x)` refutes both: it rises on no interval
-`0 < x < δ`, not even weakly, and has the slope -1 at points of each. -/
+`0 < x < δ`, not even weakly, and so on no interval `0 ≤ x < δ`, and it has the slope -1 at points of
+each. -/
 theorem positive_at_zero :
     (∀ f : ℝ → ℝ, Differentiable ℝ f → f 0 = 0 → deriv f 0 = 1 →
       ∃ δ > 0, ∀ x, 0 < x → x < δ → 0 < f x) ∧
@@ -462,110 +467,129 @@ noncomputable def ahead : Space := EuclideanSpace.single 0 1
 
 theorem norm_ahead : ‖ahead‖ = 1 := by simp [ahead]
 
-/-- The way in the time `t` of a start from rest whose speed `1 - 1/(1 + Kt)²` comes near to 1. -/
-noncomputable def start (K t : ℝ) : ℝ := max t 0 - max t 0 / (1 + K * max t 0)
+/-- The speed at the time `t` of a start from rest: it grows evenly from 0 to 1 in the time `η`, and
+then stays 1. -/
+noncomputable def speed (η t : ℝ) : ℝ := (max t 0 - max (t - η) 0) / η
 
-theorem start_slope {K : ℝ} (hK : 0 < K) (t : ℝ) :
-    HasDerivAt (start K) (1 - 1 / (1 + K * max t 0) ^ 2) t := by
-  have pos : ∀ t : ℝ, 0 < 1 + K * max t 0 := fun t => by
-    have : 0 ≤ max t 0 := le_max_right _ _
-    positivity
-  refine hasDerivAt_of_hasDerivAt_of_ne' (x := 0)
-    (g := fun t => 1 - 1 / (1 + K * max t 0) ^ 2) (fun y hy => ?_) ?_ ?_ t
-  · rcases hy.lt_or_gt with h | h
-    · have : HasDerivAt (start K) 0 y := (hasDerivAt_const y (0 : ℝ)).congr_of_eventuallyEq
-        ((gt_mem_nhds h).mono fun z hz => by simp [start, max_eq_right (le_of_lt hz)])
-      simpa [max_eq_right h.le] using this
-    · have p := pos y
-      rw [max_eq_left h.le] at p
-      have d := (hasDerivAt_id' y).sub
-        ((hasDerivAt_id' y).div (((hasDerivAt_id' y).const_mul K).const_add 1) p.ne')
-      rw [max_eq_left h.le]
-      convert d.congr_of_eventuallyEq
-        ((lt_mem_nhds h).mono fun z hz =>
-          show start K z = z - z / (1 + K * z) by rw [start, max_eq_left (le_of_lt hz)]) using 1
-      field_simp
-      ring
-  · have : ∀ t : ℝ, 1 + K * max t 0 ≠ 0 := fun t => (pos t).ne'
-    exact Continuous.continuousAt (by unfold start; fun_prop (disch := assumption))
-  · have : ∀ t : ℝ, (1 + K * max t 0) ^ 2 ≠ 0 := fun t => (pow_pos (pos t) 2).ne'
-    exact Continuous.continuousAt (by fun_prop (disch := assumption))
+/-- The way made in such a start up to the time `t`. -/
+noncomputable def way (η t : ℝ) : ℝ := (max t 0 ^ 2 - max (t - η) 0 ^ 2) / (2 * η)
 
-/-- The speed of a start is between 0 and 1. -/
-theorem start_speed {K : ℝ} (hK : 0 < K) (t : ℝ) :
-    0 ≤ 1 - 1 / (1 + K * max t 0) ^ 2 ∧ 1 - 1 / (1 + K * max t 0) ^ 2 ≤ 1 := by
-  have m : 0 ≤ K * max t 0 := mul_nonneg hK.le (le_max_right _ _)
+theorem square_slope (t : ℝ) : HasDerivAt (fun t => max t 0 ^ 2) (2 * max t 0) t := by
+  refine hasDerivAt_of_hasDerivAt_of_ne' (x := 0) (g := fun t => 2 * max t 0) (fun y hy => ?_)
+    (by fun_prop) (by fun_prop) t
+  rcases hy.lt_or_gt with h | h
+  · rw [max_eq_right h.le, mul_zero]
+    exact (hasDerivAt_const y (0 : ℝ)).congr_of_eventuallyEq
+      ((gt_mem_nhds h).mono fun z hz => by simp [max_eq_right (le_of_lt hz)])
+  · rw [max_eq_left h.le]
+    have := hasDerivAt_pow 2 y
+    simp only [Nat.cast_ofNat, Nat.add_one_sub_one, pow_one] at this
+    exact this.congr_of_eventuallyEq
+      ((lt_mem_nhds h).mono fun z hz => by simp [max_eq_left (le_of_lt hz)])
+
+theorem way_slope {η : ℝ} (hη : 0 < η) (t : ℝ) : HasDerivAt (way η) (speed η t) t := by
+  convert ((square_slope t).sub ((square_slope (t - η)).comp_sub_const t η)).div_const (2 * η) using 1
+  · rfl
+  · rw [speed]
+    field_simp
+
+theorem speed_early {η t : ℝ} (hη : 0 < η) (ht : t ≤ 0) : speed η t = 0 := by
+  simp [speed, max_eq_right ht, max_eq_right (show t - η ≤ 0 by linarith)]
+
+theorem speed_late {η t : ℝ} (hη : 0 < η) (ht : η ≤ t) : speed η t = 1 := by
+  rw [speed, max_eq_left (hη.le.trans ht), max_eq_left (sub_nonneg.2 ht), sub_sub_cancel,
+    div_self hη.ne']
+
+theorem speed_bounds {η : ℝ} (hη : 0 < η) (t : ℝ) : 0 ≤ speed η t ∧ speed η t ≤ 1 := by
   constructor
-  · rw [sub_nonneg, div_le_one (by positivity)]
-    nlinarith
-  · have : 0 ≤ 1 / (1 + K * max t 0) ^ 2 := by positivity
+  · exact div_nonneg (sub_nonneg.2 (max_le_max (by linarith) le_rfl)) hη.le
+  · rw [speed, div_le_one hη]
+    have : max t 0 ≤ max (t - η) 0 + η :=
+      max_le (by linarith [le_max_left (t - η) 0]) (by linarith [le_max_right (t - η) 0])
     linarith
 
-/-- In a start at most `1/K` is lost. -/
-theorem start_far {K t : ℝ} (hK : 0 < K) (ht : 0 ≤ t) : t - 1 / K ≤ start K t := by
-  rw [start, max_eq_left ht]
-  have : t / (1 + K * t) ≤ 1 / K := by
-    rw [div_le_div_iff₀ (by positivity) hK]
-    linarith
-  linarith
+theorem way_early {η t : ℝ} (hη : 0 < η) (ht : t ≤ 0) : way η t = 0 := by
+  simp [way, max_eq_right ht, max_eq_right (show t - η ≤ 0 by linarith)]
 
-/-- A smooth flight straight on that nearly has the largest speed allowed. -/
+/-- In a start only the way `η/2` is lost. -/
+theorem way_late {η t : ℝ} (hη : 0 < η) (ht : η ≤ t) : way η t = t - η / 2 := by
+  rw [way, max_eq_left (hη.le.trans ht), max_eq_left (sub_nonneg.2 ht)]
+  field_simp
+  ring
+
+/-- A smooth flight straight on that has the largest speed allowed, except for a time shorter than
+`ε` at the beginning and after 10 seconds. It misses the numbers 30 and 50 by less than `ε`. -/
 theorem nearly (ε : ℝ) (hε : 0 < ε) :
-    ∃ x, SmoothFlight x ∧ 30 - ε < ‖x 10 - x 0‖ ∧ 50 - ε < ‖x 14 - x 0‖ := by
-  let K := 6 / ε
-  have hK : 0 < K := by positivity
-  have e : 1 / K = ε / 6 := by simp [K]
-  let p : ℝ → ℝ := fun t => 3 * start K t + 2 * start K (t - 10)
-  let s : ℝ → ℝ := fun t => 1 - 1 / (1 + K * max t 0) ^ 2
-  have hs : Continuous s := by
-    have : ∀ t : ℝ, (1 + K * max t 0) ^ 2 ≠ 0 := fun t => by
-      have : 0 ≤ K * max t 0 := mul_nonneg hK.le (le_max_right _ _)
-      positivity
-    unfold s
-    fun_prop (disch := assumption)
-  have s0 : ∀ t ≤ 0, s t = 0 := fun t ht => by simp [s, max_eq_right ht]
-  have z : ∀ t ≤ 0, start K t = 0 := fun t ht => by simp [start, max_eq_right ht]
-  have dp : ∀ t, HasDerivAt p (3 * s t + 2 * s (t - 10)) t := fun t =>
-    ((start_slope hK t).const_mul 3).add
-      (((start_slope hK (t - 10)).comp_sub_const t 10).const_mul 2)
-  have b := fun t => start_speed hK t
-  have p0 : p 0 = 0 := by simp only [p, z 0 le_rfl, z (0 - 10) (by norm_num)]; norm_num
+    ∃ (x : ℝ → Space) (s : ℝ → ℝ), SmoothFlight x ∧
+      (∀ t, HasDerivAt x (s t • ahead) t ∧ 0 ≤ s t) ∧
+      (∀ t ∈ Icc ε 10, s t = 3) ∧ (∀ t ∈ Icc (10 + ε) 14, s t = 5) ∧
+      30 - ε < ‖x 10 - x 0‖ ∧ 50 - ε < ‖x 14 - x 0‖ := by
+  obtain ⟨η, hη, h1, h3⟩ : ∃ η : ℝ, 0 < η ∧ η ≤ 1 ∧ 3 * η ≤ ε :=
+    ⟨min 1 (ε / 3), by positivity, min_le_left _ _, by linarith [min_le_right 1 (ε / 3)]⟩
+  let p : ℝ → ℝ := fun t => 3 * way η t + 2 * way η (t - 10)
+  let s : ℝ → ℝ := fun t => 3 * speed η t + 2 * speed η (t - 10)
+  have hs : Continuous s := by unfold s speed; fun_prop
+  have dp : ∀ t, HasDerivAt p (s t) t := fun t =>
+    ((way_slope hη t).const_mul 3).add
+      (((way_slope hη (t - 10)).comp_sub_const t 10).const_mul 2)
+  have dx : ∀ t, HasDerivAt (fun t => p t • ahead) (s t • ahead) t := fun t =>
+    (dp t).smul_const ahead
+  have b := speed_bounds hη
+  have pos : ∀ t, 0 ≤ s t := fun t => by
+    have := (b t).1
+    have := (b (t - 10)).1
+    positivity
+  have p0 : p 0 = 0 := by
+    simp only [p, way_early hη le_rfl, way_early hη (show (0 : ℝ) - 10 ≤ 0 by norm_num)]
+    norm_num
   have nrm : ∀ r : ℝ, ‖r • ahead‖ = |r| := fun r => by
     rw [norm_smul, norm_ahead, mul_one, Real.norm_eq_abs]
-  refine ⟨fun t => p t • ahead, ⟨fun t => (3 * s t + 2 * s (t - 10)) • ahead, by fun_prop,
-    fun t => (dp t).smul_const ahead, ?_, fun t ht => ?_, fun t ht => ?_⟩, ?_, ?_⟩
-  · simp only [s0 0 le_rfl, s0 (0 - 10) (by norm_num), mul_zero, add_zero, zero_smul]
-  · rw [nrm, s0 (t - 10) (by linarith [ht.2]), abs_le]
-    have := b t
-    constructor <;> simp only [s] <;> linarith
-  · rw [nrm, abs_le]
-    have := b t
-    have := b (t - 10)
-    constructor <;> simp only [s] <;> linarith
+  refine ⟨fun t => p t • ahead, s, ⟨fun t => s t • ahead, by fun_prop, dx, ?_, fun t ht => ?_,
+    fun t _ => ?_⟩, fun t => ⟨dx t, pos t⟩, fun t ht => ?_, fun t ht => ?_, ?_, ?_⟩
+  · simp only [s, speed_early hη le_rfl, speed_early hη (show (0 : ℝ) - 10 ≤ 0 by norm_num),
+      mul_zero, add_zero, zero_smul]
+  · rw [nrm, abs_of_nonneg (pos t)]
+    simp only [s, speed_early hη (show t - 10 ≤ 0 by linarith [ht.2])]
+    linarith [(b t).2]
+  · rw [nrm, abs_of_nonneg (pos t)]
+    simp only [s]
+    linarith [(b t).2, (b (t - 10)).2]
+  · simp only [s, speed_early hη (show t - 10 ≤ 0 by linarith [ht.2]),
+      speed_late hη (show η ≤ t by linarith [ht.1])]
+    norm_num
+  · simp only [s, speed_late hη (show η ≤ t by linarith [ht.1]),
+      speed_late hη (show η ≤ t - 10 by linarith [ht.1])]
+    norm_num
   · simp only [p0, zero_smul, sub_zero, nrm]
     refine lt_of_lt_of_le ?_ (le_abs_self _)
-    have := start_far hK (show (0 : ℝ) ≤ 10 by norm_num)
-    simp only [p, z (10 - 10) (by norm_num)]
+    simp only [p, way_early hη (show (10 : ℝ) - 10 ≤ 0 by norm_num),
+      way_late hη (show η ≤ 10 by linarith)]
     linarith
   · simp only [p0, zero_smul, sub_zero, nrm]
     refine lt_of_lt_of_le ?_ (le_abs_self _)
-    have := start_far hK (show (0 : ℝ) ≤ 14 by norm_num)
-    have := start_far hK (show (0 : ℝ) ≤ 4 by norm_num)
-    simp only [p, show (14 : ℝ) - 10 = 4 by norm_num]
+    simp only [p, way_late hη (show η ≤ 14 by linarith),
+      way_late hη (show η ≤ 14 - 10 by linarith)]
     linarith
 
-/-- `how-far-from-home`: the largest possible distances from the start are 30 and 50 metres. One
-flight, straight on with the largest speed allowed, reaches both. A drone that starts at rest and
-changes its velocity continuously comes as close to these numbers as one likes. -/
+/-- `how-far-from-home`: 30 is the smallest `d` such that no flight is farther than `d` metres from
+its start after 10 seconds, and 50 is the smallest such `d` after 14 seconds. The same two numbers
+are the smallest if only drones count that start at rest and change their velocity continuously. In
+the last 4 seconds at most 20 metres are added. A drone that flies straight on, with the largest speed
+allowed except for a time as short as one likes, comes as close to 30 and 50 as one likes. If the
+speed may change at once, one straight flight reaches both. -/
 theorem how_far_from_home :
-    IsGreatest {r | ∃ x, Flight x ∧ ‖x 10 - x 0‖ = r} 30 ∧
-    IsGreatest {r | ∃ x, Flight x ∧ ‖x 14 - x 0‖ = r} 50 ∧
+    IsLeast {d | ∀ x, Flight x → ‖x 10 - x 0‖ ≤ d} 30 ∧
+    IsLeast {d | ∀ x, Flight x → ‖x 14 - x 0‖ ≤ d} 50 ∧
+    IsLeast {d | ∀ x, SmoothFlight x → ‖x 10 - x 0‖ ≤ d} 30 ∧
+    IsLeast {d | ∀ x, SmoothFlight x → ‖x 14 - x 0‖ ≤ d} 50 ∧
     (∀ x, Flight x → ‖x 14 - x 10‖ ≤ 20) ∧
-    (∃ x, Flight x ∧ (∀ t ∈ Icc (0 : ℝ) 10, x t = (3 * t) • ahead) ∧
+    (∀ ε > 0, ∃ (x : ℝ → Space) (s : ℝ → ℝ), SmoothFlight x ∧
+      (∀ t, HasDerivAt x (s t • ahead) t ∧ 0 ≤ s t) ∧
+      (∀ t ∈ Icc ε 10, s t = 3) ∧ (∀ t ∈ Icc (10 + ε) 14, s t = 5) ∧
+      30 - ε < ‖x 10 - x 0‖ ∧ 50 - ε < ‖x 14 - x 0‖) ∧
+    ∃ x, Flight x ∧ (∀ t ∈ Icc (0 : ℝ) 10, x t = (3 * t) • ahead) ∧
       (∀ t ∈ Icc (10 : ℝ) 14, x t = (30 + 5 * (t - 10)) • ahead) ∧
-      ‖x 10 - x 0‖ = 30 ∧ ‖x 14 - x 0‖ = 50) ∧
-    IsLUB {r | ∃ x, SmoothFlight x ∧ ‖x 10 - x 0‖ = r} 30 ∧
-    IsLUB {r | ∃ x, SmoothFlight x ∧ ‖x 14 - x 0‖ = r} 50 := by
+      ‖x 10 - x 0‖ = 30 ∧ ‖x 14 - x 0‖ = 50 := by
   have straight : ∃ x, Flight x ∧ (∀ t ∈ Icc (0 : ℝ) 10, x t = (3 * t) • ahead) ∧
       (∀ t ∈ Icc (10 : ℝ) 14, x t = (30 + 5 * (t - 10)) • ahead) ∧
       ‖x 10 - x 0‖ = 30 ∧ ‖x 14 - x 0‖ = 50 := by
@@ -592,42 +616,56 @@ theorem how_far_from_home :
       rw [← sub_smul, norm_smul, norm_ahead]; norm_num
     · simp only [r 14 (by norm_num), l 0 (by norm_num)]
       rw [← sub_smul, norm_smul, norm_ahead]; norm_num
-  obtain ⟨x, hx, -, -, h30, h50⟩ := id straight
-  refine ⟨⟨⟨x, hx, h30⟩, ?_⟩, ⟨⟨x, hx, h50⟩, ?_⟩, fun x hx => (flight_bounds hx).2.1, straight,
-    ⟨?_, fun u hu => ?_⟩, ?_, fun u hu => ?_⟩
-  · rintro r ⟨x, hx, rfl⟩
-    exact (flight_bounds hx).1
-  · rintro r ⟨x, hx, rfl⟩
-    exact (flight_bounds hx).2.2
-  · rintro r ⟨x, hx, rfl⟩
-    exact (flight_bounds hx.flight).1
-  · refine le_of_forall_pos_lt_add fun ε hε => ?_
-    obtain ⟨x, hx, h, -⟩ := nearly ε hε
-    linarith [hu ⟨x, hx, rfl⟩]
-  · rintro r ⟨x, hx, rfl⟩
-    exact (flight_bounds hx.flight).2.2
-  · refine le_of_forall_pos_lt_add fun ε hε => ?_
-    obtain ⟨x, hx, -, h⟩ := nearly ε hε
-    linarith [hu ⟨x, hx, rfl⟩]
+  have least10 : ∀ d, (∀ x, SmoothFlight x → ‖x 10 - x 0‖ ≤ d) → 30 ≤ d := fun d hd =>
+    le_of_forall_pos_lt_add fun ε hε => by
+      obtain ⟨x, -, hx, -, -, -, h, -⟩ := nearly ε hε
+      linarith [hd x hx]
+  have least14 : ∀ d, (∀ x, SmoothFlight x → ‖x 14 - x 0‖ ≤ d) → 50 ≤ d := fun d hd =>
+    le_of_forall_pos_lt_add fun ε hε => by
+      obtain ⟨x, -, hx, -, -, -, -, h⟩ := nearly ε hε
+      linarith [hd x hx]
+  exact ⟨⟨fun x hx => (flight_bounds hx).1, fun d hd => least10 d fun x hx => hd x hx.flight⟩,
+    ⟨fun x hx => (flight_bounds hx).2.2, fun d hd => least14 d fun x hx => hd x hx.flight⟩,
+    ⟨fun x hx => (flight_bounds hx.flight).1, fun d hd => least10 d hd⟩,
+    ⟨fun x hx => (flight_bounds hx.flight).2.2, fun d hd => least14 d hd⟩,
+    fun x hx => (flight_bounds hx).2.1, nearly, straight⟩
 
 /-- Once round the circle, in the plane `ℂ`. -/
 noncomputable def round (t : ℝ) : ℂ := Complex.exp (t * Complex.I)
 
-/-- `back-home`: no. The plane is `ℂ`. Once round the circle from the time 0 to `2π` the speed is
-always 1. The two coordinates `cos t` and `sin t` each have a moment between at which their slope is
-0, and there is no moment at which both slopes are 0. On a line the answer is yes. -/
+/-- For every direction `u` a motion in the plane that comes back to its start has a moment between
+at which its velocity is a multiple of `u`. The velocity is asked for only between `a` and `b`. -/
+theorem some_moment (a b : ℝ) (x v : ℝ → ℂ) (ab : a < b) (hc : ContinuousOn x (Icc a b))
+    (hx : ∀ t ∈ Ioo a b, HasDerivAt x (v t) t) (e : x b = x a) (u : ℂ) (hu : u ≠ 0) :
+    ∃ t ∈ Ioo a b, ∃ c : ℝ, v t = c • u := by
+  -- the coordinate across the direction `u`
+  have d : ∀ t ∈ Ioo a b, HasDerivAt (fun t => (x t / u).im) (v t / u).im t := fun t ht =>
+    Complex.imCLM.hasFDerivAt.comp_hasDerivAt t ((hx t ht).div_const u)
+  obtain ⟨t, ht, h⟩ := MeanValue.rolle (f := fun t => (x t / u).im) ab
+    (Complex.continuous_im.comp_continuousOn (hc.div_const u))
+    (fun t ht => (d t ht).differentiableAt) (by simp only [e])
+  rw [(d t ht).deriv] at h
+  refine ⟨t, ht, (v t / u).re, ?_⟩
+  have r : (((v t / u).re : ℝ) : ℂ) = v t / u := Complex.ext (by simp) (by simp [h])
+  rw [Complex.real_smul, r, div_mul_cancel₀ _ hu]
+
+/-- `back-home`: yes. The plane is `ℂ`, with the coordinates `re` and `im`. Between the start and the
+return the second coordinate of the velocity is 0 at some moment, that is, the velocity is a multiple
+of the first axis: horizontal, or 0. The same holds for every direction `u`. But once round the
+circle the speed is always 1: the two coordinates `cos t` and `sin t` each have a moment between at
+which their slope is 0, and at no moment both slopes are 0. -/
 theorem back_home :
-    (¬ ∀ (a b : ℝ) (x v : ℝ → ℂ), a < b → (∀ t, HasDerivAt x (v t) t) → x b = x a →
-      ∃ t ∈ Ioo a b, v t = 0) ∧
+    (∀ (a b : ℝ) (x v : ℝ → ℂ), a < b → ContinuousOn x (Icc a b) →
+      (∀ t ∈ Ioo a b, HasDerivAt x (v t) t) → x b = x a →
+      (∃ t ∈ Ioo a b, (v t).im = 0 ∧ HasDerivAt (fun t => (x t).im) 0 t ∧ ∃ c : ℝ, v t = c • 1) ∧
+      ∀ u : ℂ, u ≠ 0 → ∃ t ∈ Ioo a b, ∃ c : ℝ, v t = c • u) ∧
     (round (2 * Real.pi) = round 0 ∧
       ∀ t, HasDerivAt round (Complex.I * round t) t ∧ ‖Complex.I * round t‖ = 1 ∧ ‖round t‖ = 1) ∧
-    ((∀ t, (round t).re = Real.cos t ∧ (round t).im = Real.sin t) ∧
-      (∃ t ∈ Ioo 0 (2 * Real.pi), HasDerivAt (fun t => (round t).re) 0 t) ∧
-      (∃ t ∈ Ioo 0 (2 * Real.pi), HasDerivAt (fun t => (round t).im) 0 t) ∧
-      ¬ ∃ t, HasDerivAt (fun t => (round t).re) 0 t ∧ HasDerivAt (fun t => (round t).im) 0 t) ∧
-    ∀ (a b : ℝ) (x v : ℝ → ℝ), a < b → ContinuousOn x (Icc a b) →
-      (∀ t ∈ Ioo a b, HasDerivAt x (v t) t) → x b = x a → ∃ t ∈ Ioo a b, v t = 0 := by
-  obtain ⟨pos, ends, C, -⟩ := MeanValue.circle
+    (∀ t, (round t).re = Real.cos t ∧ (round t).im = Real.sin t) ∧
+    (∃ t ∈ Ioo 0 (2 * Real.pi), HasDerivAt (fun t => (round t).re) 0 t) ∧
+    (∃ t ∈ Ioo 0 (2 * Real.pi), HasDerivAt (fun t => (round t).im) 0 t) ∧
+    ¬ ∃ t, HasDerivAt (fun t => (round t).re) 0 t ∧ HasDerivAt (fun t => (round t).im) 0 t := by
+  obtain ⟨-, ends, C, -⟩ := MeanValue.circle
   have ends : round (2 * Real.pi) = round 0 := sub_eq_zero.1 ends
   have d : ∀ t, HasDerivAt round (Complex.I * round t) t := fun t => (C t).1
   have n1 : ∀ t, ‖round t‖ = 1 := Complex.norm_exp_ofReal_mul_I
@@ -636,11 +674,13 @@ theorem back_home :
   have im : ∀ t, (round t).im = Real.sin t := Complex.exp_ofReal_mul_I_im
   have fre : (fun t => (round t).re) = Real.cos := funext re
   have fim : (fun t => (round t).im) = Real.sin := funext im
-  refine ⟨fun H => ?_, ⟨ends, fun t => ⟨d t, n t, n1 t⟩⟩, ⟨fun t => ⟨re t, im t⟩, ?_, ?_, ?_⟩, ?_⟩
-  · obtain ⟨t, -, e⟩ := H 0 (2 * Real.pi) round _ pos d ends
-    have := n t
-    rw [e, norm_zero] at this
-    exact zero_ne_one this
+  refine ⟨fun a b x v ab hc hx e => ⟨?_, some_moment a b x v ab hc hx e⟩,
+    ⟨ends, fun t => ⟨d t, n t, n1 t⟩⟩, fun t => ⟨re t, im t⟩, ?_, ?_, ?_⟩
+  · obtain ⟨t, ht, c, h⟩ := some_moment a b x v ab hc hx e 1 one_ne_zero
+    have i : (v t).im = 0 := by rw [h]; simp
+    have dt : HasDerivAt (fun t => (x t).im) (v t).im t :=
+      Complex.imCLM.hasFDerivAt.comp_hasDerivAt t (hx t ht)
+    exact ⟨t, ht, i, i ▸ dt, c, h⟩
   · refine ⟨Real.pi, ⟨Real.pi_pos, by linarith [Real.pi_pos]⟩, ?_⟩
     rw [fre]
     simpa using Real.hasDerivAt_cos Real.pi
@@ -655,8 +695,5 @@ theorem back_home :
     have := Real.sin_sq_add_cos_sq t
     rw [← b, neg_eq_zero.1 a.symm] at this
     norm_num at this
-  · intro a b x v ab hc hx e
-    obtain ⟨t, ht, h⟩ := MeanValue.rolle ab hc (fun t ht => (hx t ht).differentiableAt) e.symm
-    exact ⟨t, ht, (hx t ht).deriv.symm.trans h⟩
 
 end Arche.Drills.Items.UnderYourFeet

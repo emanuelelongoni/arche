@@ -1178,7 +1178,7 @@ with Fig("wobble", 170) as f:
 with Fig("chord", 160) as f:
     g = lambda x: 0.85 * x ** 3 + 0.05 * x
     d = lambda x: 2.55 * x * x + 0.05
-    X, Y = (lambda x: 26 + 190 * x), (lambda y: 140 - 150 * y)
+    X, Y = (lambda x: 26 + 190 * x), (lambda y: 144 - 118 * y)
     a, b = 0.0, 1.0
     for x in (0.35, 0.6, 0.8):
         f.line(X(a), Y(g(a)), X(x), Y(g(x)), "h")
@@ -1186,7 +1186,7 @@ with Fig("chord", 160) as f:
         f.line(X(x), Y(g(x)), X(b), Y(g(b)), "h")
     curve(f, g, X, Y, a, b)
     for p in (a, b):
-        f.line(X(p - 0.1), Y(g(p) - 0.1 * d(p)), X(p + 0.12), Y(g(p) + 0.12 * d(p)), "x")
+        f.line(X(p - 0.1), Y(g(p) - 0.1 * d(p)), X(p + 0.1), Y(g(p) + 0.1 * d(p)), "x")
         f.dot(X(p), Y(g(p)))
 
 

@@ -221,7 +221,7 @@ What would you take with you? Say it to yourself in a few words, and then compar
 - If a function with a slope everywhere bends upwards, its slope never falls. The graph lies nowhere below its tangents and nowhere above its chords.
 - A positive slope at one point compares the values near this point only with the value at it. The function need not rise around it.
 - A slope need not be continuous, but on an interval it skips no value.
-- For arrows there is no mean value theorem. What remains is a bound: the speed bounds the way.
+- For arrows the mean value theorem fails: it holds for each coordinate, but perhaps at different moments. For the whole arrow a bound remains: the speed bounds the way.
 :::
 
 ## Problems

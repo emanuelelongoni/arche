@@ -8,8 +8,14 @@
   lean:
     path: lean/Arche/Developments/UnderYourFeet/Claim1.lean
     declaration: Arche.Developments.UnderYourFeet.Claim1.certificate
-    scope: To be written.
-    status: open
+    scope: All parts of the claim, for the fractions from 0 to 2 with both ends. All limits are limits over fractions, one-sided
+      at the ends 0 and 2.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
 - id: m2
   place: '''A path with a hole that nobody sees'', two pieces and x^3'
   claim: >
@@ -18,8 +24,15 @@
   lean:
     path: lean/Arche/Developments/UnderYourFeet/Claim2.lean
     declaration: Arche.Developments.UnderYourFeet.Claim2.certificate
-    scope: To be written.
-    status: open
+    scope: 'All parts of the claim. The first is proved for any two intervals that have a number between them which is in
+      neither. Also proved: if two disjoint intervals together are one interval, as 0 < x ≤ 1 and 1 < x < 2 are, such a
+      function is constant.'
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
 - id: m3
   place: '''Three things for nothing'''
   claim: >
@@ -28,8 +41,14 @@
   lean:
     path: lean/Arche/Developments/UnderYourFeet/Claim3.lean
     declaration: Arche.Developments.UnderYourFeet.Claim3.certificate
-    scope: To be written.
-    status: open
+    scope: 'All parts of the claim, with the argument of the reading: the quotient f(x)e^(-x) has the slope 0. Also proved:
+      each c e^x is its own slope, and e^x - 1 - x falls until 0, rises from there and has the smallest value 0.'
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
 - id: m4
   place: '''One point alone'', the wobble'
   claim: >
@@ -39,8 +58,16 @@
   lean:
     path: lean/Arche/Developments/UnderYourFeet/Claim4.lean
     declaration: Arche.Developments.UnderYourFeet.Claim4.certificate
-    scope: To be written.
-    status: open
+    scope: All parts of the claim, for the function of ana.deriv.false-local-increase.witness, whose certificate gives the
+      slopes. The function is not even weakly rising on any interval around 0, and as close to 0 as one likes, on the right,
+      there are two points between which it goes down. The slope takes the values -1 and 3 themselves as close to 0 as one
+      likes, and near 0 it stays between -1 - eps and 3 + eps.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
 - id: m5
   place: '''One point alone'', a positive slope at one point'
   claim: >
@@ -48,8 +75,14 @@
   lean:
     path: lean/Arche/Developments/UnderYourFeet/Claim5.lean
     declaration: Arche.Developments.UnderYourFeet.Claim5.certificate
-    scope: To be written.
-    status: open
+    scope: The whole claim, for every real function with a positive slope at 0. Nothing is assumed about the function at
+      the other points.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
 - id: m6
   place: '''One point alone'', turn the chord'
   claim: >
@@ -60,8 +93,15 @@
   lean:
     path: lean/Arche/Developments/UnderYourFeet/Claim6.lean
     declaration: Arche.Developments.UnderYourFeet.Claim6.certificate
-    scope: To be written.
-    status: open
+    scope: All parts of the claim, for a < b and with the slopes at a and b taken from inside. The case that c is one of
+      the two slopes at the ends is included, and both orders of f'(a) and f'(b). The slope of a chord with two different
+      ends is shown to be a slope of f strictly between these ends.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
 - id: m7
   place: '''One point alone'', tilt the ground'
   claim: >
@@ -70,8 +110,14 @@
   lean:
     path: lean/Arche/Developments/UnderYourFeet/Claim7.lean
     declaration: Arche.Developments.UnderYourFeet.Claim7.certificate
-    scope: To be written.
-    status: open
+    scope: 'All parts of the claim, for a < b and with the slopes at a and b taken from inside: a least value exists, and
+      wherever it is taken, this is inside and f'' = c there. As in the text only the case f''(a) < c < f''(b) is treated.'
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
 - id: m8
   place: '''Without up and down'', creeping'
   claim: >
@@ -81,18 +127,34 @@
   lean:
     path: lean/Arche/Developments/UnderYourFeet/Claim8.lean
     declaration: Arche.Developments.UnderYourFeet.Claim8.certificate
-    scope: To be written.
-    status: open
+    scope: All parts of the claim, in every real normed space, with velocities only between a and b. As in the text, the
+      times just after a are good by the continuity at a and the head start, and the step from a good time t to later ones
+      uses the velocity at t and is made only for a < t < b. The case a = b is included, and so is the bound with eps at
+      the time b; that eps can then be left out is the atom ana.deriv.mean-inequality.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
 - id: m9
-  place: Exercise 'Zero by zero'
+  place: Exercise 'Zero over zero'
   claim: >
     With the hypotheses of the exercise g(x) != 0 for 0 < x <= b and f(x)/g(x) tends to L. (e^x - 1 - x)/x^2 tends to 1/2
     for x to 0 from the right. For f = x^2 sin(1/x), g = x: f/g tends to 0 and f'/g' has no limit.
   lean:
     path: lean/Arche/Developments/UnderYourFeet/Claim9.lean
     declaration: Arche.Developments.UnderYourFeet.Claim9.certificate
-    scope: To be written.
-    status: open
+    scope: All parts of the claim, for a real number L as the limit. Parts 1 and 2 follow the solution, with a point t between
+      0 and x at which f(x)/g(x) = f'(t)/g'(t). The limit 1/2 comes from using the rule twice. For x^2 sin(1/x), with the
+      value 0 at 0, and x the other hypotheses are shown to hold, and the quotient of the slopes takes the values -1 and
+      1 as close to 0 as one likes.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
 - id: m10
   place: Problem 'Two laws'
   claim: >
@@ -101,8 +163,15 @@
   lean:
     path: lean/Arche/Developments/UnderYourFeet/Claim10.lean
     declaration: Arche.Developments.UnderYourFeet.Claim10.certificate
-    scope: To be written.
-    status: open
+    scope: All parts of the claim, for functions with a slope at every real number, by the quotient and the sums of squares
+      of the solution. It is included that the functions c e^(x^2) are solutions and that sine and cosine are a solution
+      of the second law.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
 - id: m11
   place: Problem 'The shortest time'
   claim: >
@@ -112,5 +181,13 @@
   lean:
     path: lean/Arche/Developments/UnderYourFeet/Claim11.lean
     declaration: Arche.Developments.UnderYourFeet.Claim11.certificate
-    scope: To be written.
-    status: open
+    scope: 'All parts of the claim. The slope of the way at the start and at the end is taken from inside, and the car may
+      also drive backwards. T = 2 is excluded as in the text: both bounds would be exact at the time 1, and the slope of
+      the speed there would be 1 and -1. For every T > 2 a speed with a round top is given that makes the way 1. That such
+      functions describe a car is left to judgement.'
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer

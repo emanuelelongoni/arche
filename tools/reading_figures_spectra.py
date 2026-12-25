@@ -177,3 +177,53 @@ with Fig("pieces", 128) as f:
             f.text(a - 2, 110, "+", size=14)
     f.text(126, 18, "1")
     f.text(126, 126, "_s_", size=14)
+
+
+# ---------------------------------------------------------------- Does one ever look in the first direction again?
+folder("dev.ring.gauss.directions.never-again")
+
+with Fig("step", 176) as f:
+    s, z, d = 25, complex(20, 150), complex(1, 0)
+    f.line(20, 150, 240, 150, "h")
+    for k in range(3):
+        a = z + 2 * s * complex(d.real, -d.imag)
+        left = d * 1j
+        b = a + s * complex(left.real, -left.imag)
+        f.line(z.real, z.imag, a.real, a.imag, "h"); f.line(a.real, a.imag, b.real, b.imag, "h")
+        f.arrow(z.real, z.imag, b.real, b.imag)
+        z, d = b, d * (2 + 1j) / abs(2 + 1j)
+
+with Fig("angles", 176) as f:
+    s = 32
+    X, Y = (lambda x: 60 + s * x), (lambda y: 152 - s * y)
+    for x in range(-1, 6):
+        for y in range(0, 5):
+            f.dot(X(x), Y(y), "c", 1.6)
+    f.line(X(-1.3), Y(0), X(5.4), Y(0), "h")
+    f.arrow(X(0), Y(0), X(2), Y(1), cut=(0, 3)); f.arrow(X(0), Y(0), X(3), Y(4), cut=(0, 3))
+    f.dot(X(2), Y(1), "a", 3.4); f.dot(X(3), Y(4), "a", 3.4)
+    f.text(X(2) + 10, Y(1) + 16, "2 + _i_", "start", 13); f.text(X(3) + 10, Y(4) + 5, "3 + 4_i_", "start", 13)
+
+with Fig("euler", 150) as f:
+    s = 22
+    X, Y = (lambda x: 60 + s * x), (lambda y: 130 - s * y)
+    f.line(X(-.5), Y(0), X(7), Y(0), "h")
+    f.arrow(X(0), Y(0), X(4), Y(2), cut=(0, 3)); f.arrow(X(0), Y(0), X(5), Y(5), cut=(0, 3))
+    f.dot(X(4), Y(2), "a", 3.2); f.dot(X(5), Y(5), "a", 3.2)
+    t1, t2 = math.atan2(1, 2), math.pi / 4
+    r = 58
+    f.path(f"M{X(0) + r} {Y(0)}A{r} {r} 0 0 0 {X(0) + r * math.cos(t1):.1f} {Y(0) - r * math.sin(t1):.1f}", "x")
+    q = 66
+    f.path(f"M{X(0) + q * math.cos(t1):.1f} {Y(0) - q * math.sin(t1):.1f}A{q} {q} 0 0 0 {X(0) + q * math.cos(t2):.1f} {Y(0) - q * math.sin(t2):.1f}", "x")
+    f.text(X(4) + 10, Y(2) + 5, "the angle of 2 + _i_", "start", 12)
+    f.text(X(0) + 34, Y(3.9), "of 3 + _i_", "end", 12)
+    f.text(X(5) + 10, Y(5) + 6, "5 + 5_i_", "start", 13)
+
+with Fig("rays", 150) as f:
+    for k in range(8):
+        t = k * math.pi / 4
+        f.line(66, 70, 66 + 54 * math.cos(t), 70 - 54 * math.sin(t), "l")
+    for k in range(1, 41):
+        t = k * math.atan2(1, 2)
+        f.line(190, 70, 190 + 54 * math.cos(t), 70 - 54 * math.sin(t), "l")
+    f.text(66, 144, "of 1 + _i_", size=13); f.text(190, 144, "of 2 + _i_", size=13)

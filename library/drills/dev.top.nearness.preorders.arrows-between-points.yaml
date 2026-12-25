@@ -1,0 +1,174 @@
+owner: dev.top.nearness.preorders.arrows-between-points
+piles:
+- name: arrows
+  title: From arrows to open sets
+  show: 1
+  place: after the two round trips
+  note: '*Take the points from the top.* A set may stop only where no arrow leads out of it. Begin with the points that
+    have nothing above them, and add the lower ones step by step.'
+  items:
+  - id: dev.top.nearness.preorders.arrows-between-points/count-open-sets
+    marks: {purpose: open-sets-from-arrows, capability: apply, about: [top.nearness.preorders], needs: [], world: finite
+        space, load: 2, belief: More arrows give more open sets.}
+    form: numbers
+    question: On $\lbrace 1, 2, 3 \rbrace$ let $\le$ be a relation with $x \le x$ for all $x$ and with the further pairs
+      named below, and no others. Call a set open if with each $x$ it contains all $y$ with $x \le y$. How many open sets
+      are there, with the empty set and the whole included?
+    rows:
+    - $1 \le 2$ and $1 \le 3$
+    - $1 \le 2$, $2 \le 3$ and $1 \le 3$
+    - $1 \le 2$
+    answer:
+    - 5
+    - 4
+    - 6
+    explanation: In the first case the open sets are $\varnothing$, $\lbrace 2 \rbrace$, $\lbrace 3 \rbrace$, $\lbrace 2,
+      3 \rbrace$ and the whole. In the second they are $\varnothing$, $\lbrace 3 \rbrace$, $\lbrace 2, 3 \rbrace$ and the
+      whole. In the third one chooses one of the three sets $\varnothing$, $\lbrace 2 \rbrace$, $\lbrace 1, 2 \rbrace$,
+      and then says whether $3$ is in or not. That makes $3 \cdot 2$.
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/ArrowsBetween.lean
+      declaration: Arche.Drills.Items.ArrowsBetween.count_open_sets
+      scope: To be written.
+- name: monotone
+  title: Maps and limits, read from arrows
+  show: 2
+  place: after the remark on limits
+  note: '*Never go back to open sets.* Each question here can be settled by looking at pairs $x \le y$. For a map, list
+    where the lower point can go, and then where the upper one can.'
+  items:
+  - id: dev.top.nearness.preorders.arrows-between-points/count-continuous-maps
+    marks: {purpose: continuous-is-monotone, capability: apply, about: [top.nearness.preorders], needs: [], world: finite
+        space, load: 2, belief: On finite spaces every map is continuous.}
+    form: numbers
+    question: Let $P$ be the space with the points $1, 2$ and the open sets $\varnothing$, $\lbrace 2 \rbrace$, $\lbrace
+      1, 2 \rbrace$. Let $Q$ be the space with the points $1, 2, 3$ and the open sets $\varnothing$, $\lbrace 3 \rbrace$,
+      $\lbrace 2, 3 \rbrace$, $\lbrace 1, 2, 3 \rbrace$. How many continuous maps are there?
+    rows:
+    - from $P$ to $P$
+    - from $P$ to $Q$
+    - from $Q$ to $P$
+    answer:
+    - 3
+    - 6
+    - 4
+    explanation: 'Every open set of $P$ that contains $1$ contains $2$, so $1 \le 2$ in $P$. In $Q$ we have $1 \le 2 \le
+      3$. So the continuous maps are those that keep the order of the numbers. From $P$ to $P$ only the exchange of the
+      two points is excluded. A map from $P$ to $Q$ is a pair $a \le b$ of numbers from $1$ to $3$, and there are $6$. A
+      map from $Q$ to $P$ is given by the place where the values change from $1$ to $2$: after none, one, two or three of
+      the points.'
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/ArrowsBetween.lean
+      declaration: Arche.Drills.Items.ArrowsBetween.count_continuous_maps
+      scope: To be written.
+  - id: dev.top.nearness.preorders.arrows-between-points/many-limits
+    marks: {purpose: limits-in-a-finite-space, capability: apply, about: [top.nearness.preorders], needs: [], world: finite
+        space, load: 2, belief: A sequence that jumps between two points has no limit.}
+    form: choice
+    many: true
+    question: A space has the points $1, 2, 3, 4$. Its open sets are the sets that contain with each point $x$ all greater
+      numbers from $1$ to $4$. To which points does the sequence $2, 4, 2, 4, 2, 4, \dots$ converge?
+    options:
+    - $1$
+    - $2$
+    - $3$
+    - $4$
+    notes:
+    - ''
+    - ''
+    - What is the smallest open set around $3$?
+    - Is $2$ in every open set around $4$?
+    answer:
+    - 0
+    - 1
+    explanation: The smallest open set around $1$ is the whole, and around $2$ it is $\lbrace 2, 3, 4 \rbrace$. Both contain
+      all terms. The smallest open sets around $3$ and $4$ are $\lbrace 3, 4 \rbrace$ and $\lbrace 4 \rbrace$, and they
+      miss every second term.
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/ArrowsBetween.lean
+      declaration: Arche.Drills.Items.ArrowsBetween.many_limits
+      scope: To be written.
+- name: count
+  title: Count smaller, and sharper
+  show: 1
+  place: after the count of twenty-nine
+  note: '*Sort before you count.* Decide first which points cannot be told apart by any open set. Then put the resulting
+    classes in order.'
+  items:
+  - id: dev.top.nearness.preorders.arrows-between-points/smaller-counts
+    marks: {purpose: count-topologies, capability: apply, about: [top.nearness.eg-three-points], needs: [], world: finite
+        space, load: 2, belief: Different topologies must have different numbers of open sets.}
+    form: numbers
+    question: Two points are told apart by a topology if some open set contains exactly one of them.
+    rows:
+    - How many topologies are there on $\lbrace 1, 2 \rbrace$?
+    - How many of these tell $1$ and $2$ apart?
+    - For how many topologies on $\lbrace 1, 2, 3 \rbrace$ is there exactly one pair of points that are not told apart?
+    answer:
+    - 4
+    - 3
+    - 9
+    explanation: 'On two points there are the preorders with no arrow, with one arrow in one of $2$ directions, and with
+      both arrows: together $4$. Without the last one $3$ remain. On three points choose the two that are not told apart,
+      in $3$ ways. The remaining point is below them, above them, or not comparable. That makes $9$.'
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/ArrowsBetween.lean
+      declaration: Arche.Drills.Items.ArrowsBetween.smaller_counts
+      scope: To be written.
+- name: silent
+  title: Do the arrows know it all?
+  show: 2
+  place: after the example of divisibility
+  note: '*Intersect without end.* Take all open sets around one point and intersect them. If the result is open for every
+    point, the arrows know the space. If not, they do not.'
+  items:
+  - id: dev.top.nearness.preorders.arrows-between-points/intersections-open
+    marks: {purpose: when-arrows-suffice, capability: recognise, about: [top.nearness.preorders, top.nearness.false-specialisation],
+      needs: [], world: several, load: 3, belief: The relation determines the topology.}
+    form: choice
+    many: true
+    question: For a topology let $x \le y$ mean that every open set that contains $x$ contains $y$. In which cases are the
+      open sets exactly the sets that contain with each $x$ all $y$ with $x \le y$?
+    options:
+    - a set with five points and any topology
+    - the real line with its usual open sets
+    - the integers with every set open
+    - the integers, where the open sets are $\varnothing$, the whole, and for each integer $n$ the set of all integers $\ge
+      n$
+    - the integers, where the open sets are $\varnothing$ and the sets with finite complement
+    notes:
+    - ''
+    - What is the intersection of all open sets around $0$?
+    - ''
+    - ''
+    - What is the intersection of all open sets around $0$?
+    answer:
+    - 0
+    - 2
+    - 3
+    explanation: This holds exactly if every intersection of open sets is open. In the first, third and fourth cases it
+      is so. In the second and in the last the relation is only equality, so every set would have to be open. But on the
+      line $\lbrace 0 \rbrace$ is not open, and in the last case neither, since its complement is infinite.
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/ArrowsBetween.lean
+      declaration: Arche.Drills.Items.ArrowsBetween.intersections_open
+      scope: To be written.
+  - id: dev.top.nearness.preorders.arrows-between-points/closed-points
+    marks: {purpose: separated-means-discrete, capability: explain, about: [top.nearness.preorders], needs: [], world: finite
+        space, load: 1, belief: 'Points can be closed without being open, also in finite spaces.'}
+    form: yesno
+    question: In a space with finitely many points every set with one point is closed. Is every set open?
+    answer: true
+    explanation: 'The complement of any set is a union of finitely many sets with one point, so it is closed. Hence every
+      set is open. In terms of arrows: if $\lbrace y \rbrace$ is closed, its complement is open, and so there is no $x \ne
+      y$ with $x \le y$. On the real line all sets with one point are closed too, but not every set is open.'
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/ArrowsBetween.lean
+      declaration: Arche.Drills.Items.ArrowsBetween.closed_points
+      scope: To be written.

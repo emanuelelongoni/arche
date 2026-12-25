@@ -1,0 +1,63 @@
+# The mathematics that the reading states in its own prose and that no atom holds, with its certificates (R16).
+- id: m1
+  place: '"Each point has a smallest open set" and "And back again"'
+  claim: In a finite space X the intersection U_x of all open sets that contain x is open, and every open U is the union
+    of the U_x with x in U. If y is in U_x, then U_y is contained in U_x. In every space the relation "every open set that
+    contains x contains y" is a preorder. For a preorder on any set X the sets that contain with each x all y with x <=
+    y are the open sets of a topology in which every intersection of open sets is open. For a finite X the two steps, from
+    a topology to its relation and from a preorder to its sets, are inverse to each other. There is no topology on {1,2,3}
+    in which U_1 = {1,2}, U_2 = {2,3} and U_3 = {3} are the smallest open sets around 1, 2, 3.
+  lean:
+    path: lean/Arche/Developments/ArrowsBetween/Claim1.lean
+    declaration: Arche.Developments.ArrowsBetween.Claim1.certificate
+    scope: To be written.
+    status: open
+- id: m2
+  place: '"Continuous means monotone" and its margin note'
+  claim: A continuous map between any spaces is monotone for the relations above. Between finite spaces, and more generally
+    from a space in which every intersection of open sets is open to any space, a monotone map is continuous. In every space
+    the constant sequence y converges to x if and only if x <= y, and if and only if x is in the closure of {y}. In a finite
+    space the open sets are the sets that go up and the closed sets are those that go down.
+  lean:
+    path: lean/Arche/Developments/ArrowsBetween/Claim2.lean
+    declaration: Arche.Developments.ArrowsBetween.Claim2.certificate
+    scope: To be written.
+    status: open
+- id: m3
+  place: '"Twenty-nine"'
+  claim: There are 29 topologies on a set with three points. In 19 of them any two points are told apart by an open set
+    (the relation is a partial order), of these 1, 6, 6 and 6 have exactly 0, 1, 2 and 3 pairs x != y with x <= y; of those
+    with two pairs, 3 have a point below both others and 3 a point above both others. In 9 there are exactly two classes,
+    3 for each of the choices below, above and incomparable. In 1 there is one class. (The numbers 355, 6942, 209527 for
+    4, 5, 6 points are quoted and not certified.)
+  lean:
+    path: lean/Arche/Developments/ArrowsBetween/Claim3.lean
+    declaration: Arche.Developments.ArrowsBetween.Claim3.certificate
+    scope: To be written.
+    status: open
+- id: m4
+  place: '"Where the arrows fall silent"'
+  claim: On the real line the relation of the usual topology is equality, as for the topology in which every set is open,
+    and {0} is open only in the second. For any set X, topologies in which every intersection of open sets is open correspond
+    one to one to preorders. On the positive integers let a set be open if with each number it contains all its multiples.
+    This is a topology in which all intersections of open sets are open, its relation is divisibility, the smallest open
+    set around 6 is the set of multiples of 6, a map is continuous if and only if m | n implies f(m) | f(n), m is in the
+    closure of {n} if and only if m | n, and the constant sequence 12 converges exactly to 1, 2, 3, 4, 6, 12.
+  lean:
+    path: lean/Arche/Developments/ArrowsBetween/Claim4.lean
+    declaration: Arche.Developments.ArrowsBetween.Claim4.certificate
+    scope: To be written.
+    status: open
+- id: m5
+  place: The three problems
+  claim: (1) On C = {a,b,c,d} let a <= c, a <= d, b <= c, b <= d and x <= x be the only relations. The map from the unit
+    circle to C that sends (-1,0) to a, (1,0) to b, the points with positive second coordinate to c and those with negative
+    second coordinate to d is continuous. Every continuous real function on C is constant. (2) On the positive integers
+    with the topology of multiples n -> n^2 and n -> 2^n - 1 are continuous, n -> n + 1 is not, and 1!, 2!, 3!, ... converges
+    to every m. (3) In a finite metric space every set is open. Exactly one of the 29 topologies on three points comes from
+    a distance.
+  lean:
+    path: lean/Arche/Developments/ArrowsBetween/Claim5.lean
+    declaration: Arche.Developments.ArrowsBetween.Claim5.certificate
+    scope: To be written.
+    status: open

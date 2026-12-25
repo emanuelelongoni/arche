@@ -796,3 +796,19 @@ with Fig("fiveroots", 176) as f:
         a = 2 * math.pi * i / 5
         f.dot(ox + R * math.cos(a), oy - R * math.sin(a), "b" if i == 0 else "a")
     f.text(ox + R + 10, oy - 8, "1", "start", 13)
+
+# Three copies, each halfway to a corner, put together again and again: after one step and after five, beginning with a
+# square and with a disc.
+with Fig("threecopies", 216) as f:
+    for i, form in enumerate(("square", "disc")):
+        for j, n in enumerate((1, 5)):
+            dx, dy = 8 + 128 * i, 6 + 108 * j
+            T = [(dx + 56, dy), (dx, dy + 97), (dx + 112, dy + 97)]
+            at = [(dx + 56, dy + 62)]
+            for _ in range(n):
+                at = [((x + a) / 2, (y + b) / 2) for x, y in at for a, b in T]
+            s = 30 / 2 ** n
+            f.path("".join(f"M{n1(x - s)} {n1(y - s)}h{2 * s:.3g}v{2 * s:.3g}h{-2 * s:.3g}z" if form == "square" else
+                           f"M{n1(x - s)} {n1(y)}a{s:.3g} {s:.3g} 0 1 0 {2 * s:.3g} 0a{s:.3g} {s:.3g} 0 1 0 {-2 * s:.3g} 0z" for x, y in at), "a")
+            for x, y in T:
+                f.dot(x, y, "c", 2)

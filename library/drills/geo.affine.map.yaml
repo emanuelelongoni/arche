@@ -1,0 +1,216 @@
+owner: geo.affine.map
+piles:
+- name: sense
+  title: What happens to a shift?
+  show: 3
+  place: ::drills sense
+  note: '*Follow a shift.* Let the same shift begin at two different places. An affine map does the same to it in both.'
+  items:
+  - id: geo.affine.map/which-are-affine
+    marks: {purpose: recognise-affine, capability: recognise, about: [geo.affine.map], needs: [], world: plane, load: 1,
+      belief: An affine map can be undone.}
+    form: choice
+    many: true
+    question: A map $f$ is *affine* if there is a linear map $L$ with $f(P + v) = f(P) + L(v)$ for all points $P$ and all
+      shifts $v$. Which of these maps of the real plane to itself are affine?
+    options:
+    - $(x, y) \mapsto (x + 2y - 1,\ 3)$
+    - $(x, y) \mapsto (xy,\ y)$
+    - $(x, y) \mapsto (x,\ x)$
+    - $(x, y) \mapsto (|x|,\ y)$
+    notes:
+    - ''
+    - Apply it to the shift $(1, 0)$ at two different heights.
+    - ''
+    - Apply it to the shift $(1, 0)$ far to the right and far to the left.
+    answer:
+    - 0
+    - 2
+    explanation: The first is $x \mapsto Ax + b$ with $b = (-1, 3)$, the third is linear. In the second the shift $(1, 0)$
+      becomes $(y, 0)$, and this depends on the place. In the fourth it becomes $(1, 0)$ on the right side and $(-1, 0)$
+      on the left.
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/AffineMapPage.lean
+      declaration: Arche.Drills.Items.AffineMapPage.which_are_affine
+      scope: To be written.
+  - id: geo.affine.map/from-three-images
+    marks: {purpose: use-the-linear-part, capability: apply, about: [geo.affine.map, geo.affine.determined], needs: [],
+      world: plane, load: 2, belief: One may multiply the point by a number.}
+    form: numbers
+    question: A map $f$ is *affine* if there is a linear map $L$ with $f(P + v) = f(P) + L(v)$ for all points $P$ and all
+      shifts $v$. Such a map of the real plane has $f(1, 1) = (4, 0)$, $f(2, 1) = (6, 1)$ and $f(1, 2) = (3, 5)$. Find $f(3,
+      3)$.
+    rows:
+    - First coordinate
+    - Second coordinate
+    answer:
+    - 6
+    - 12
+    explanation: The shift $(1, 0)$ becomes $(2, 1)$, and $(0, 1)$ becomes $(-1, 5)$. From $(1, 1)$ to $(3, 3)$ the shift
+      is $(2, 2)$. So $f(3, 3) = (4, 0) + 2(2, 1) + 2(-1, 5) = (6, 12)$.
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/AffineMapPage.lean
+      declaration: Arche.Drills.Items.AffineMapPage.from_three_images
+      scope: To be written.
+  - id: geo.affine.map/straight-graph
+    marks: {purpose: affine-or-linear, capability: explain, about: [geo.affine.map], needs: [], world: line, load: 1, belief: A
+        straight graph means linear.}
+    form: yesno
+    question: 'The graph of a function $f : \mathbb{R} \to \mathbb{R}$ is a straight line. Is then always $f(x + y) = f(x)
+      + f(y)$?'
+    answer: false
+    explanation: 'For $f(x) = 3x + 2$ we get $f(0 + 0) = 2$ and $f(0) + f(0) = 4$. The equation holds only if the line goes
+      through $(0, 0)$. The function is affine: differences are respected, sums of points are not.'
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/AffineMapPage.lean
+      declaration: Arche.Drills.Items.AffineMapPage.straight_graph
+      scope: To be written.
+- name: use
+  title: First the linear part
+  show: 3
+  place: ::drills use
+  note: '*Two questions.* What happens to the shifts? And where does one well chosen point go? Together the two answers
+    are the whole map.'
+  items:
+  - id: geo.affine.map/two-half-turns
+    marks: {purpose: one-after-the-other, capability: apply, about: [geo.affine.map], needs: [], world: plane, load: 1}
+    form: numbers
+    question: In the plane, make a half turn about $(1, 0)$, and then a half turn about $(4, 2)$. The half turn about $C$
+      sends $P$ to $C - (P - C)$. Together this is a shift. By which vector?
+    rows:
+    - First coordinate
+    - Second coordinate
+    answer:
+    - 6
+    - 4
+    explanation: The point $(1, 0)$ stays in the first half turn. The second sends it to $(4, 2) - (-3, -2) = (7, 4)$. So
+      the shift is $(6, 4)$, twice the way from the first centre to the second.
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/AffineMapPage.lean
+      declaration: Arche.Drills.Items.AffineMapPage.two_half_turns
+      scope: To be written.
+  - id: geo.affine.map/who-has-a-fixed-point
+    marks: {purpose: fixed-points, capability: recognise, about: [geo.affine.map, geo.affine.fixed], needs: [], world: plane,
+      load: 2, belief: Every map that is not a shift has a fixed point.}
+    form: choice
+    many: true
+    question: A map $f$ is *affine* if there is a linear map $L$ with $f(P + v) = f(P) + L(v)$ for all points $P$ and all
+      shifts $v$. Of an affine map of the real plane to itself one knows only $L$. In which cases can one be sure that exactly
+      one point stays where it is?
+    options:
+    - $L(v) = \tfrac12 v$
+    - $L(v) = -v$
+    - $L(v) = v$
+    - $L$ is the mirror $(x, y) \mapsto (x, -y)$
+    notes:
+    - ''
+    - ''
+    - A translation has this linear part.
+    - After the mirror there may still be a shift along the $x$-axis.
+    answer:
+    - 0
+    - 1
+    explanation: If $O$ is a point, $O + v$ stays exactly when $v - L(v) = f(O) - O$. This has exactly one solution $v$,
+      whatever the right side is, if $v \mapsto v - L(v)$ can be inverted. Here it is multiplication by $\tfrac12$ and by
+      $2$. In the last two cases $L$ leaves some shift other than $0$ unchanged.
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/AffineMapPage.lean
+      declaration: Arche.Drills.Items.AffineMapPage.who_has_a_fixed_point
+      scope: To be written.
+  - id: geo.affine.map/zigzag
+    marks: {purpose: fixed-points, capability: apply, about: [geo.affine.map, geo.affine.fixed], needs: [], world: line,
+      load: 2, belief: It ends in the middle.}
+    form: numbers
+    question: A frog sits on a line of numbers. In each round it jumps halfway to $0$, and from there halfway to $9$.
+    rows:
+    - From which number does one round lead back to the same number?
+    - Two frogs begin at the distance $8$. How far apart are they after one round?
+    answer:
+    - 6
+    - 2
+    explanation: One round is $x \mapsto \tfrac12\left(\tfrac12 x + 9\right) = \tfrac14 x + \tfrac92$. It leaves $x = 6$
+      where it is. All differences become a quarter, so $8$ becomes $2$. After many rounds every frog is near $6$ at the
+      end of a round.
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/AffineMapPage.lean
+      declaration: Arche.Drills.Items.AffineMapPage.zigzag
+      scope: To be written.
+- name: rules
+  title: How much is enough?
+  show: 3
+  place: ::drills rules
+  note: '*Which maps are allowed?* When a condition is weaker than the definition, try it on a line first, and with maps
+    that you would not draw.'
+  items:
+  - id: geo.affine.map/twice-the-same
+    marks: {purpose: one-after-the-other, capability: apply, about: [geo.affine.map], needs: [], world: matrices, load: 2,
+      belief: The shifts are simply added.}
+    form: numbers
+    question: 'The map $f(x, y) = (2x + 3,\ 2y + 1)$ belongs to the matrix $M = \begin{pmatrix} 2 & 0 & 3 \\ 0 & 2 & 1 \\
+      0 & 0 & 1 \end{pmatrix}$: this sends the column $(x, y, 1)$ to $(2x + 3,\ 2y + 1,\ 1)$. Write $f(f(x, y)) = (ax +
+      b,\ ay + c)$.'
+    rows:
+    - $a$
+    - $b$
+    - $c$
+    answer:
+    - 4
+    - 9
+    - 3
+    explanation: '$M^2$ has the first row $4, 0, 9$ and the second $0, 4, 3$. Without matrices: $2(2x + 3) + 3 = 4x + 9$
+      and $2(2y + 1) + 1 = 4y + 3$. The shift $(3, 1)$ is doubled before it is added once more.'
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/AffineMapPage.lean
+      declaration: Arche.Drills.Items.AffineMapPage.twice_the_same
+      scope: To be written.
+  - id: geo.affine.map/lines-on-a-line
+    marks: {purpose: recognise-affine, capability: explain, about: [geo.affine.map, geo.affine.lines], needs: [], world: line,
+      load: 2, belief: A map that keeps lines is affine.}
+    form: yesno
+    question: A map $f$ is *affine* if there is a linear map $L$ with $f(P + v) = f(P) + L(v)$ for all points $P$ and all
+      shifts $v$. A bijection of the real *line* to itself carries every line to a line. (There is only one line in it.)
+      Must it be affine?
+    answer: false
+    explanation: $x \mapsto x^3$ is a bijection, and the only line there is goes to itself. But the shift $1$ from $0$ becomes
+      $1$, and the shift $1$ from $1$ becomes $7$. In the real plane the answer would be yes.
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/AffineMapPage.lean
+      declaration: Arche.Drills.Items.AffineMapPage.lines_on_a_line
+      scope: To be written.
+  - id: geo.affine.map/where-they-agree
+    marks: {purpose: use-the-linear-part, capability: explain, about: [geo.affine.map, geo.affine.determined], needs: [],
+      world: plane, load: 2, belief: Two maps can agree at any set of points.}
+    form: choice
+    many: true
+    question: Let $f$ and $g$ be two *different* maps of the real plane of the form $x \mapsto Ax + b$, with $2$ by $2$
+      matrices $A$. Look at the set of all points $P$ with $f(P) = g(P)$. Which of these can it be?
+    options:
+    - Empty
+    - One point
+    - Exactly two points
+    - A line
+    notes:
+    - ''
+    - ''
+    - Take the midpoint of the two points. What do $f$ and $g$ do with it?
+    - ''
+    answer:
+    - 0
+    - 1
+    - 3
+    explanation: If $f = Ax + b$ and $g = A^\prime x + b^\prime$, the points are the solutions of $(A - A^\prime)x = b^\prime
+      - b$. If two points agree, so does the whole line through them. If three points agree that are not on one line, the
+      maps are equal.
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/AffineMapPage.lean
+      declaration: Arche.Drills.Items.AffineMapPage.where_they_agree
+      scope: To be written.

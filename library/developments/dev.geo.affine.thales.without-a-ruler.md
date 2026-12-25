@@ -87,7 +87,7 @@ The shadow is one point, so $s = 0$. For a second stick with the same direction,
 Here is another proof, for those who like to move things. Carry the stick into the shadow of the tree, and stop when [the tips of the two shadows are one point][^tips] $O$. The ray that ends in $O$ now passes both the top of the tree and the top of the stick.
 
 [^tips]: ![tips]
-  $A$, $A'$ are the foot and the top of the stick, $B$, $B'$ those of the tree.
+  $A$, $A'$ are the foot and the top of the stick, $B$, $B'$ those of the tree. The tree is drawn smaller than in the story.
 
 Forget the old $t$, and look at everything from $O$. Let $t$ now be the number that compares the ways to the two feet: $B = O + t(A - O)$. Consider the map that does this with every point,
 

@@ -69,7 +69,7 @@ Missing is the one with the blocks $\lbrace 1, 3 \rbrace$ and $\lbrace 2, 4 \rbr
 For the cut look at the last number $n + 1$ and at the largest number $j$ besides it in its block. (If it is alone, let $j = 0$.) The block of $j$ and $n + 1$ contains nothing between them, because $j$ was the largest. Any other block with a number up to $j$ and one of $j + 1, \dots, n$ would cross it. So $j + 1, \dots, n$ have a partition of their own, and so have $1, \dots, j$, where $n + 1$ is only added to the block of $j$. Conversely any two such partitions that do not cross fit together. For each $j$ from $0$ to $n$ there are $C_jC_{n-j}$ of them.
 :::
 
-In each of these families there is one empty object, and every other object is cut into a pair of smaller ones, which may be any pair. Then one can translate from one family into another: cut the object, translate the two parts, and put them together again. So one gets not only equal numbers but a bijection.
+In each of these families there is one empty object, and every other object is cut into a pair of smaller ones. Any pair may occur, and it comes from exactly one object. Then one can translate from one family into another: cut the object, translate the two parts, and put them together again. So one gets not only equal numbers but a bijection.
 
 :::recall guess
 This was your guess. Were the letters and the multiplications where you had put them? Now turn the pentagon. What becomes of the letters?
@@ -172,7 +172,7 @@ Conversely this equation says that $P_0 = 1$ and that $P_{n+1}$ is computed from
 What would you take with you? Say it to yourself in a few words, and then compare.
 +++
 - To count objects, look for a last step and ask what remains without it.
-- If in two families every object is empty or cut into any pair of smaller ones, then they have the same numbers, and a bijection.
+- Suppose that in two families there is one empty object, and every other object is cut into a pair of smaller ones, with one step taken away. If every pair comes from exactly one object, then the two families have the same numbers, and there is a bijection.
 - Draw the same thing in several ways. One picture may show a symmetry that the others hide.
 - A cut into a pair becomes a square in an equation between series.
 - If good objects are hard to count, look at the first place where a bad one goes wrong.

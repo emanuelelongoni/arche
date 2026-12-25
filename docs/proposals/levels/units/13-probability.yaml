@@ -512,3 +512,115 @@ treatises:
               - ana.sparse.restricted-isometry
               - ana.sparse.welch
               - prob.concentration.johnson-lindenstrauss
+  - id: models-from-data
+    title: Models drawn from data
+    about: A line, a chance, a price and a noisy motion, each with the question how far it can be trusted.
+    inquiries:
+      - id: straight-line
+        question: How sure is a line through a cloud of points?
+        readings:
+          - id: why-least-squares
+            question: Why squares?
+            role: spine
+            atoms:
+              - lin.svd.least-squares
+            missing:
+              - kind: statement
+                what: 'The theorem of Gauss and Markov: among the linear unbiased estimators, least squares has the least
+                  variance if the errors are uncorrelated with mean zero and equal variance'
+                why: It says what the method of least squares is best at.
+          - id: how-noise-is-measured
+            question: How does one measure the noise with the same data?
+            role: spine
+            atoms:
+              - prob.brownian.gaussian
+            missing:
+              - kind: statement
+                what: For independent normal errors, the fitted values and the residual sum of squares are independent, and
+                  the latter divided by the variance has a chi-squared law
+                why: The theorem behind Student's t and Fisher's F.
+          - id: which-terms-needed
+            question: Which terms of the model are needed?
+            role: spine
+            atoms: []
+            missing:
+              - kind: statement
+                what: Under the smaller of two nested normal linear models the quotient of mean squares has an F law
+                why: Analysis of variance as the theorem of Pythagoras.
+      - id: chance-as-answer
+        question: What if the answer is a chance and not a number?
+        readings:
+          - id: which-laws-one-family
+            question: What have the common laws in common?
+            role: spine
+            atoms:
+              - prob.statistics.maximum
+              - prob.statistics.sufficient
+            missing:
+              - kind: statement
+                what: In a regular exponential family the derivatives of the logarithm of the normalising sum are the mean
+                  and the variance of the statistic, and the equation of maximum likelihood says that the observed mean equals
+                  the expected one
+                why: Exponential families unite the binomial, Poisson and normal laws.
+          - id: from-line-to-chance
+            question: How can a line predict a chance?
+            role: spine
+            atoms:
+              - ana.optimisation.convex
+            missing:
+              - kind: statement
+                what: The logarithm of the likelihood of logistic regression is concave, and it has a maximum exactly if no
+                  linear predictor puts all the answers weakly on the right side and one of them strictly
+                why: It says when the most used model of all has an answer.
+      - id: fair-price
+        question: What is a promise worth today?
+        readings:
+          - id: no-free-lunch
+            question: What does it force that nobody wins for nothing?
+            role: spine
+            atoms:
+              - geo.convex.farkas
+            missing:
+              - kind: statement
+                what: In a one-period market with finitely many states there is no arbitrage exactly if there is a law with
+                  positive weights under which discounted prices are fair
+                why: The separation of convex sets, read as a statement about prices.
+          - id: price-of-option
+            question: Why does the growth of the share not matter?
+            role: spine
+            atoms:
+              - prob.processes.girsanov
+            missing:
+              - kind: statement
+                what: The price of a European call in the model of Black and Scholes, as the expectation under the fair law
+                  and as the solution of a heat equation
+                why: It needs the change of measure and shows what it is for.
+      - id: driven-by-noise
+        question: What does a law of motion mean if noise pushes at every moment?
+        readings:
+          - id: how-to-add-up-noise
+            question: How can one add up along a path without a slope?
+            role: spine
+            atoms:
+              - prob.brownian.quadratic
+              - prob.processes.ito
+              - prob.processes.ito-formula
+          - id: one-future-despite-noise
+            question: Does the noise fix the path?
+            role: spine
+            atoms:
+              - prob.processes.ito
+            missing:
+              - kind: statement
+                what: A stochastic differential equation with Lipschitz coefficients of at most linear growth has one strong
+                  solution, up to events of probability zero
+                why: The contraction theorem on a space of processes.
+          - id: heat-as-average
+            question: Why is a solution of an equation an average over paths?
+            role: spine
+            atoms:
+              - prob.brownian.dirichlet
+            missing:
+              - kind: statement
+                what: The formula of Feynman and Kac for the heat equation with a bounded continuous potential
+                why: It lets chance solve equations and equations find chances.

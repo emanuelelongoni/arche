@@ -1,0 +1,238 @@
+owner: ring.quotient.ring
+piles:
+- name: left
+  title: What is left?
+  show: 3
+  place: after the table of quotients
+  note: '*Setting to zero has consequences.* Sums and multiples of what is zero are zero as well. First find out what follows
+    from the wish, and only then look at what is left.'
+  items:
+  - id: ring.quotient.ring/how-many-left
+    marks: {purpose: what-becomes-zero, capability: apply, about: [ring.quotient.ring], needs: [], world: several, load: 2,
+      belief: Only the elements that were named become zero.}
+    form: numbers
+    question: Some elements of a ring are set equal to zero, and with them everything that must then be zero. How many elements
+      has the quotient ring?
+    rows:
+    - in $\mathbb{Z}$, the numbers $12$ and $18$
+    - in $\mathbb{Z}$, the numbers $8$ and $15$
+    - in the polynomials with whole coefficients, $X$ and $3$
+    - in $\mathbb{Q}$, the number $5$
+    answer:
+    - 6
+    - 1
+    - 3
+    - 1
+    explanation: With $12$ and $18$ also $18 - 12 = 6$ is zero, and the multiples of $6$ are an ideal that contains both.
+      With $8$ and $15$ also $2 \cdot 8 - 15 = 1$ is zero, and then everything. In the third ring every polynomial becomes
+      equal to its constant coefficient, and that is reduced modulo $3$. In the last, $1 = \tfrac15 \cdot 5$ is zero.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/QuotientRings.lean
+      declaration: Arche.Drills.Items.QuotientRings.how_many_left
+      scope: 'The four quotients by the ideals that the named elements generate have 6, 1, 3 and 1 elements. The reasons
+        of the explanation are proved too: the multiples of 6, the 1 that becomes zero, and the constant coefficient modulo
+        3.'
+  - id: ring.quotient.ring/which-lists
+    marks: {purpose: recognise-an-ideal, capability: recognise, about: [ring.split.ideals, ring.quotient.ring], needs: [
+        derivatives], world: polynomials, load: 2, belief: Every set that is closed under sums will do.}
+    form: choice
+    many: true
+    question: Which of these sets of polynomials with real coefficients can be the set of *all* elements that become zero
+      in a quotient ring?
+    options:
+    - those with constant coefficient $0$
+    - those in which only even powers of $X$ occur, with $0$
+    - those $f$ with $f(1) = f(2) = 0$
+    - those of degree at most $1$, with $0$
+    - those $f$ with $f'(0) = 0$
+    notes:
+    - ''
+    - Is $1$ in it? And $X$?
+    - ''
+    - Multiply $X$ by $X$.
+    - Is $1$ in it? And $X$?
+    answer:
+    - 0
+    - 2
+    explanation: 'It must be an ideal. The first and the third are: if $f$ vanishes at a point, so does every multiple of
+      $f$. The others contain $1$, but not every polynomial. If $1$ is zero, then every $f = f \cdot 1$ is.'
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/QuotientRings.lean
+      declaration: Arche.Drills.Items.QuotientRings.which_lists
+      scope: The first and the third set are the set of all elements that become zero in some quotient ring of the real
+        polynomials, and the other three are not. Each of those three contains 1 but not every polynomial, as the notes
+        say.
+  - id: ring.quotient.ring/triangular
+    marks: {purpose: recognise-an-ideal, capability: apply, about: [ring.split.ideals], needs: [], world: matrices, load: 2,
+      belief: A part of a ring that is itself a ring is an ideal.}
+    form: choice
+    many: true
+    question: Which of these sets are two-sided ideals of the ring of real matrices $\begin{pmatrix} a & b \\ 0 & d \end{pmatrix}$?
+    options:
+    - $a = d = 0$
+    - $a = 0$
+    - $b = 0$
+    - $d = 0$
+    - $a = d$
+    notes:
+    - ''
+    - ''
+    - The identity matrix has $b = 0$.
+    - ''
+    - The identity matrix has $a = d$.
+    answer:
+    - 0
+    - 1
+    - 3
+    explanation: In a product the entries on the diagonal are the products of the entries on the diagonal. So a condition
+      $a = 0$ or $d = 0$, or both, survives multiplication from either side. The other two sets contain the identity matrix,
+      but not all matrices.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/QuotientRings.lean
+      declaration: Arche.Drills.Items.QuotientRings.triangular
+      scope: The first, second and fourth set are two-sided ideals of the ring of the real matrices (a b; 0 d), the third
+        and the fifth are not. The rule for the diagonal of a product is proved, and that the two other sets contain the
+        identity matrix but not all matrices.
+- name: compute
+  title: Calculate with classes
+  show: 3
+  place: after the pause on the product rule
+  note: '*Reduce early.* Replace a large power by something small as soon as you can. Every member of a class may speak
+    for it, so choose the one that is easiest to calculate with.'
+  items:
+  - id: ring.quotient.ring/golden
+    marks: {purpose: calculate-with-classes, capability: apply, about: [ring.quotient.ring], needs: [], world: polynomials,
+      load: 2, belief: One has to divide by the polynomial with remainder at once.}
+    form: numbers
+    question: In the polynomials with rational coefficients set $X^2 - X - 1$ equal to zero, and let $x$ be the class of
+      $X$. Then $x^5 = a + bx$ with rational numbers $a$, $b$.
+    rows:
+    - $a$
+    - $b$
+    - the rational number $x(x - 1)$
+    answer:
+    - 3
+    - 5
+    - 1
+    explanation: From $x^2 = x + 1$ follows $x^3 = x^2 + x = 2x + 1$, then $x^4 = 2x^2 + x = 3x + 2$ and $x^5 = 3x^2 + 2x
+      = 5x + 3$. The coefficients are the numbers of Fibonacci. And $x(x - 1) = x^2 - x = 1$, so $x$ has an inverse.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/QuotientRings.lean
+      declaration: Arche.Drills.Items.QuotientRings.golden
+      scope: In the rational polynomials modulo the multiples of X² − X − 1, x⁵ = a + bx holds for a = 3, b = 5 and no other
+        rational numbers, and x(x − 1) equals the rational number 1 and no other. The steps for x², x³, x⁴ and x⁵ are proved,
+        and that x has an inverse.
+  - id: ring.quotient.ring/one-plus-epsilon
+    marks: {purpose: calculate-with-classes, capability: apply, about: [ring.quotient.ring], needs: [], world: any, load: 1,
+      belief: 'If something is as good as zero, one cannot divide exactly.'}
+    form: yesno
+    question: In a ring let $\varepsilon$ be an element with $\varepsilon^2 = 0$. Must $1 + \varepsilon$ have an inverse?
+    answer: true
+    explanation: $(1 + \varepsilon)(1 - \varepsilon) = 1 - \varepsilon^2 = 1$, and in the other order as well. It does not
+      matter whether $\varepsilon$ is zero. An engineer would say that $\tfrac{1}{1 + \varepsilon}$ is about $1 - \varepsilon$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/QuotientRings.lean
+      declaration: Arche.Drills.Items.QuotientRings.one_plus_epsilon
+      scope: In every ring with 1, commutative or not, ε² = 0 implies that 1 − ε is a two-sided inverse of 1 + ε. What an
+        engineer would say is not covered.
+  - id: ring.quotient.ring/which-modulus
+    marks: {purpose: impossible-below, capability: apply, about: [ring.quotient.ring], needs: [], world: integers, load: 2,
+      belief: 'Every modulus shows an impossibility, or none does.'}
+    form: choice
+    question: You want to show that $x^2 - 3y^2 = 2$ has no solution in whole numbers. In which of these rings does it have
+      none already?
+    options:
+    - $\mathbb{Z}/2$
+    - $\mathbb{Z}/3$
+    - $\mathbb{Z}/4$
+    - $\mathbb{Z}/5$
+    notes:
+    - Try $x = y = 1$.
+    - ''
+    - Try $x = y = 1$.
+    - Try $x = 0$, $y = 1$.
+    answer: 1
+    explanation: Modulo $3$ the equation says $x^2 = 2$, and the squares there are $0$ and $1$. Modulo $2$ and modulo $4$
+      one has the solution $x = y = 1$, since $1 - 3 = -2$. Modulo $5$ take $x = 0$ and $y = 1$, since $-3 = 2$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/QuotientRings.lean
+      declaration: Arche.Drills.Items.QuotientRings.which_modulus
+      scope: The equation has no solution modulo 3, and the named values solve it modulo 2, 4 and 5. The squares modulo
+        3 are 0 and 1, and the equation has no solution in whole numbers.
+- name: why
+  title: Is it well defined?
+  show: 3
+  place: after the proof about congruences
+  note: '*Two names for one class.* Give the class a second name and follow it through the calculation. The question is
+    always where the difference ends up, and what puts it there.'
+  items:
+  - id: ring.quotient.ring/only-a-subgroup
+    marks: {purpose: where-absorption-is-used, capability: explain, about: [ring.quotient.ring, ring.split.ideals], needs: [],
+      world: any, load: 2, belief: To calculate with classes it is enough that they can be added.}
+    form: fault
+    question: 'Someone claims: *let $I$ be a subset of a ring $R$ that contains $0$ and is closed under sums and negatives.
+      Then $(a + I)(b + I) = ab + I$ is a sensible rule for multiplying the sets $a + I$.* Which is the first line that
+      does not follow?'
+    lines:
+    - Let $a + I = a' + I$ and $b + I = b' + I$. Then $a' = a + i$ and $b' = b + j$ with $i, j \in I$.
+    - Multiplying out, $a'b' = ab + aj + ib + ij$.
+    - The last three terms lie in $I$, and so does their sum.
+    - So $a'b' + I = ab + I$, and the rule does not depend on the names.
+    answer: 2
+    explanation: That $aj$ and $ib$ lie in $I$ was never assumed. For $I = \mathbb{Z}$ in $R = \mathbb{Q}$, $a = \tfrac12$
+      and $j = 1$ it is false. The three products lie in $I$ for all $a$ and $b$ exactly when $I$ is a two-sided ideal.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/QuotientRings.lean
+      declaration: Arche.Drills.Items.QuotientRings.only_a_subgroup
+      scope: 'For every ring and every such subset I the first two lines follow, and the fourth follows from the third.
+        The third does not: for ℤ in ℚ, a = 1/2 and j = 1 the product aj is not in ℤ, nor is the sum of the three terms,
+        and the claim itself fails there. The three products lie in I for all a and b exactly when I is a two-sided ideal.'
+  - id: ring.quotient.ring/how-many-congruences
+    marks: {purpose: congruences-are-ideals, capability: apply, about: [ring.quotient.congruence, ring.ideals.simple-matrices],
+      needs: [], world: several, load: 2, belief: There are as many ways as there are ways to form subgroups.}
+    form: numbers
+    question: In how many ways can the elements of the ring be put into classes, so that the classes of $a + b$ and of $ab$
+      depend only on the classes of $a$ and of $b$?
+    rows:
+    - $\mathbb{Z}/12$
+    - $\mathbb{Q}$
+    - the real $2 \times 2$ matrices
+    answer:
+    - 6
+    - 2
+    - 2
+    explanation: 'There is one way for each two-sided ideal. In $\mathbb{Z}/12$ these are the multiples of a divisor of
+      $12$, and $1, 2, 3, 4, 6, 12$ are its divisors. $\mathbb{Q}$ and the ring of real $2 \times 2$ matrices have only
+      the two ideals that every ring with $1 \ne 0$ has: zero and everything. (From a matrix with an entry $c \ne 0$ one
+      gets, by multiplying on both sides with matrices that have a single entry $1$, and by $1/c$, the two matrices with
+      a single $1$ on the diagonal. Their sum is the identity.) So one can forget nothing there, or all.'
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/QuotientRings.lean
+      declaration: Arche.Drills.Items.QuotientRings.how_many_congruences
+      scope: The rings ℤ/12, ℚ and the real 2 × 2 matrices have exactly 6, 2 and 2 congruences. On every ring there are
+        as many congruences as two-sided ideals; in ℤ/12 these are the multiples of the divisors of 12, and in the other
+        two rings only zero and everything.
+  - id: ring.quotient.ring/set-of-products
+    marks: {purpose: class-of-the-product, capability: explain, about: [ring.quotient.ring], needs: [], world: integers,
+      load: 2, belief: The product of two classes consists of the products of their members.}
+    form: yesno
+    question: In $\mathbb{Z}$ let $A$ be the class of $2$ modulo $6$ and $B$ the class of $3$ modulo $6$. Is every multiple
+      of $6$ a product of a number from $A$ and a number from $B$?
+    answer: false
+    explanation: All these products are multiples of $6$, for $[2][3] = [6] = [0]$. But $0$ is not one of them, since neither
+      $A$ nor $B$ contains $0$. The product of two classes is the class in which the products of their members *lie*. They
+      need not fill it.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/QuotientRings.lean
+      declaration: Arche.Drills.Items.QuotientRings.set_of_products
+      scope: Not every multiple of 6 is such a product, because 0 is not one and neither class contains 0. All these products
+        are multiples of 6.

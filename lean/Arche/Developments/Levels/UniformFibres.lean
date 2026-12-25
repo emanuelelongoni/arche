@@ -1,4 +1,5 @@
 import Mathlib
+import Arche.Developments.Levels.Fibres
 
 /-!
 Certificates for the claims of the essay `docs/proposals/narrative/pages/uniform-fibres.md`
@@ -169,8 +170,42 @@ theorem m3 (G X : Type*) [Group G] [MulAction G X] (hG : Nat.card G = 9) (hX : N
   change 20 % 3 = Nat.card {x : X // ∀ g : G, g • x = x} % 3 at h
   omega
 
+open Fibres in
+/-- The passage "The figure of the cube, at the opening", for the rotation group `R` of the cube and the
+faces, corners and `about d` (the rotations that leave the point `d` where it is) of the module
+`Fibres`. Of the 24 rotations 1, 9 and 14 leave exactly 6, 2 and 0 faces where they are, and the
+numbers of faces left add up to 24. Each face is left where it is by 4 rotations. For each long
+diagonal (through a corner `d`) there are 3 rotations about it, no face is left where it is by all
+three, and the corners left where they are by all three are exactly the two ends `d` and `-d`. -/
+theorem m4 :
+    Nat.card R = 24 ∧ faces.card = 6 ∧
+    Nat.card {A : R // (faces.filter fun f => turn A f = f).card = 6} = 1 ∧
+    Nat.card {A : R // (faces.filter fun f => turn A f = f).card = 2} = 9 ∧
+    Nat.card {A : R // (faces.filter fun f => turn A f = f).card = 0} = 14 ∧
+    ∑ A : R, (faces.filter fun f => turn A f = f).card = 24 ∧
+    (∀ f ∈ faces, Nat.card {A : R // turn A f = f} = 4) ∧
+    ∀ d ∈ corners, Nat.card (about d) = 3 ∧
+      (¬ ∃ f ∈ faces, ∀ A ∈ about d, turn A f = f) ∧
+      d ≠ -d ∧ ∀ v, (v ∈ corners ∧ ∀ A ∈ about d, turn A v = v) ↔ v = d ∨ v = -d := by
+  obtain ⟨-, hR, hF, -, -, -, h4, h3, -⟩ := Fibres.m1
+  refine ⟨hR, hF, ?_, ?_, ?_, by decide +kernel, fun f hf => h4 f hf f hf, fun d hd =>
+    ⟨h3 d hd d hd, ?_, ?_, fun v => ⟨fun ⟨hv, h⟩ => ?_, ?_⟩⟩⟩
+  · rw [Nat.card_eq_fintype_card, Fintype.card_subtype]; decide +kernel
+  · rw [Nat.card_eq_fintype_card, Fintype.card_subtype]; decide +kernel
+  · rw [Nat.card_eq_fintype_card, Fintype.card_subtype]; decide +kernel
+  · revert d; decide +kernel
+  · revert d; decide +kernel
+  · have key : ∀ d ∈ corners, ∀ v ∈ corners, (∀ A ∈ about d, turn A v = v) → v = d ∨ v = -d := by
+      decide +kernel
+    exact key d hd v hv h
+  · have hn : ∀ d ∈ corners, -d ∈ corners := by decide +kernel
+    rintro (rfl | rfl)
+    · exact ⟨hd, fun A hA => hA⟩
+    · exact ⟨hn d hd, fun A hA => by rw [turn_neg, show turn A d = d from hA]⟩
+
 end Arche.Developments.Levels.UniformFibres
 
 #print axioms Arche.Developments.Levels.UniformFibres.m1
 #print axioms Arche.Developments.Levels.UniformFibres.m2
 #print axioms Arche.Developments.Levels.UniformFibres.m3
+#print axioms Arche.Developments.Levels.UniformFibres.m4

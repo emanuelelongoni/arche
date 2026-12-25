@@ -6,9 +6,11 @@ question: How little need one know of a group that moves things about?
 ---
 Everything, one would think. In fact one can give away almost all of it, a little at a time, and something can be proved with what is left at every stage. There are five stages, and each is an inquiry.
 
-Think of a cube that is turned, and of the colour on top. The turns that bring up one colour are the *fibre* over it. The colours are points that the group moves, and all that follows is about such points.
-
 ::ladder
+
+Think of a cube that is turned, and of the colour on top. The turns that bring up one colour are the *fibre* over it. The colours are points that the group moves, and all that follows is about such points. Turn the cube, and let it give up what we know, one thing after another.
+
+::fading
 
 ## Fibres: we know who does it
 

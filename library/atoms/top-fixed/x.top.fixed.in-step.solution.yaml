@@ -1,0 +1,55 @@
+id: x.top.fixed.in-step.solution
+kind: solution
+cluster: top-fixed
+status: draft
+title: Compare the squares along one line
+gist: Along the first axis both sides contain the same multiple of the square, and what is left over is the entry
+  that has to vanish.
+body: |-
+  *Answer*
+
+  (c) No change of coordinates that is twice continuously differentiable near $(0,0)$ and has an invertible derivative there turns $F$ into $A$.
+
+  *The argument*
+
+  *Step 1.* The map $h$ in (a) satisfies $h\circ F=A\circ h$. The first components are $2x$ on both sides. For $x\ne0$ the second component of $h(F(x,y))$ is
+  $$4y+x^2-\frac{4x^2(\ln|x|+\ln2)}{4\ln2}=4y-\frac{4x^2\ln|x|}{4\ln2},$$
+  and this is four times the second component of $h(x,y)$. For $x=0$ both sides are $4y$.
+
+  *Step 2.* The map $h$ in (a) is continuously differentiable, with the identity as its derivative at $(0,0)$. The function $x^2\ln|x|$ has the derivative $2x\ln|x|+x$ for $x\ne0$. At $0$ it has the derivative $0$, because $x\ln|x|\to0$. For the same reason the derivative is continuous at $0$, and it vanishes there.
+
+  *Step 3.* In (b) the second row of $H$ is zero, so $H$ is not invertible. Let $ax+by$ be the second component of $Hz$ and let $\alpha$ be the coefficient of $x^2$ in the second component of $Q$. Compare the second components of $h(F(x,0))=A\,h(x,0)$ for $x\to0$. As $F(x,0)=(2x,x^2)$, the left side is $2ax+bx^2+4\alpha x^2$ and the right side is $4ax+4\alpha x^2$, both up to an error that is small compared with $x^2$. Dividing by $x$ gives $2a=4a$, so $a=0$. Then dividing by $x^2$ gives $b+4\alpha=4\alpha$, so $b=0$.
+
+  *Step 4.* This answers (c). By Taylor's theorem, used along the segments from $(0,0)$, a map that is twice continuously differentiable near $(0,0)$ has an expansion as in (b), and $H$ is its derivative at $(0,0)$. $\blacksquare$
+
+  *Remarks*
+
+  The reason is that $4=2^2$. The square of the first coordinate is multiplied by the same number as the second one, so the term $x^2$ keeps step with $y$ and cannot be absorbed by a quadratic term.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+solves: x.top.fixed.in-step
+requires:
+- atom: ana.linearise.derivative
+  capability: apply
+  reason: The derivative describes a map up to a small error.
+- atom: ana.deriv.taylor
+  capability: apply
+  reason: Second derivatives give an expansion of the second order.
+parts:
+- id: answer
+  title: Answer
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: The map $h$ in (a) satisfies $h\circ F=A\circ h$.
+- id: s2
+  output: The map $h$ in (a) is continuously differentiable, with the identity as its derivative at $(0,0)$.
+- id: s3
+  output: In (b) the second row of $H$ is zero, so $H$ is not invertible.
+- id: s4
+  output: This answers (c).

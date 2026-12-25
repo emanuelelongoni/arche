@@ -33,7 +33,7 @@ requires:
   reason: A continuous function takes all values between two of its values.
 - atom: ana.cont.extreme
   capability: apply
-  reason: A continuous function has a least value on a closed interval.
+  reason: A continuous function has a least value on a closed bounded interval.
 parts:
 - id: argument
   title: The argument
@@ -62,6 +62,7 @@ hypotheses:
 - hypothesis: $f$ is continuous on the whole line
   used_in:
   - s1
+  - s2
   - s3
 - hypothesis: $p$ is attracting
   used_in:

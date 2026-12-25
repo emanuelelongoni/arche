@@ -1,0 +1,34 @@
+id: x.top.fixed.in-step
+kind: problem
+cluster: top-fixed
+status: draft
+title: A term that keeps step
+gist: For a simple polynomial map a change of coordinates with one continuous derivative makes it linear, and none
+  with two derivatives does.
+body: |-
+  Let $F(x,y)=(2x,\ 4y+x^2)$ and let $A(x,y)=(2x,4y)$ be its linear part at $(0,0)$.
+
+  (a) Let $h(x,y)=\bigl(x,\ y-\frac{x^2\ln|x|}{4\ln2}\bigr)$, where $x^2\ln|x|$ stands for $0$ if $x=0$. Show that $h(F(z))=A\,h(z)$ for all $z$ in the plane, and that $h$ is continuously differentiable with the identity as its derivative at $(0,0)$.
+
+  (b) Let $h$ be a map from a ball around $(0,0)$ to the plane with $h(0,0)=(0,0)$ and $h(F(z))=A\,h(z)$ for all $z$ near $(0,0)$. Suppose that near $(0,0)$
+  $$h(z)=Hz+Q(z)+R(z)$$
+  with a linear map $H$, a map $Q$ whose two components are quadratic forms, and $\frac{|R(z)|}{|z|^2}\to0$ for $z\to0$. Show that $H$ is not invertible.
+
+  (c) What does (b) say about changes of coordinates that are twice continuously differentiable?
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: top.hyperbolic-dynamics.hartman
+  capability: read
+  reason: A continuous change of coordinates exists.
+- atom: ana.linearise.derivative
+  capability: read
+  reason: Know the derivative of a map.
+exercises:
+- atom: top.hyperbolic-dynamics.hartman
+  capability: analyse
+cue: named
+difficulty:
+- idea

@@ -1,9 +1,9 @@
 title: Near a point that stays put
 question: What happens near a point that stays put?
 answer: >-
-  If the derivative has no eigenvalue of absolute value one, the linear part tells which points come in, which leave, and what the motion
-  looks like up to a continuous change of names. If all eigenvalues are smaller, everything near comes in at a geometric rate. If one is
-  larger, some points as near as you like go away. On the unit circle the derivative says nothing. There one has to look at the next term,
+  If the derivative is invertible and has no eigenvalue of absolute value one, the linear part tells how many directions come in, how many go out, and what the motion
+  looks like near the point up to a continuous change of names. If all eigenvalues are smaller than one in absolute value, everything near comes in at a geometric rate. If one is
+  larger, some points as near as you like go away. If none is larger but one lies on the unit circle, the derivative alone need not decide. There one has to look at the next term,
   or find a height that cannot rise.
 belongs: >-
   A reading belongs if it asks what a map or a flow does near one resting point or one cycle. That a resting point exists has inquiries of its own, on contractions
@@ -11,24 +11,27 @@ belongs: >-
   regions of saddles belong to hyperbolic dynamics.
 readings:
   - id: one-number
-    question: What does one number say about a point at rest?
+    question: Which number tells whether a resting point pulls its neighbours in or pushes them away?
     role: spine
     answer: >-
-      It says whether the point pulls or pushes. If the derivative at the resting point is smaller than one in absolute value, near points come in,
-      each step multiplying the distance by about this number. If it is larger, they are pushed away. A whole cycle has one such number too, the product
+      The derivative at the point. If it is smaller than one in absolute value, near points come in,
+      each step multiplying the distance by about this absolute value. If it is larger, they are pushed away at first. If it is one, more has to be known. A whole cycle has one such number too, the product
       of the derivatives along it.
     opening: >-
-      Type any number and press the cosine key again and again. After some fifty presses the display stands still at $0.7390851$. Now press cosine and double,
+      Set a calculator to radians, type any number and press the cosine key again and again. After some fifty presses the display stands still at $0.7390851$. Now press cosine and double,
       again and again. Here too there is a number that stays put, near $1.0299$. Start with $1.03$ and watch: $1.0300$, $1.0296$, $1.0303$, $1.0292$, $1.0310$, and a dozen rounds later
       the display is far away. What is the difference between the two resting points?
     able:
-      - decide from the derivative whether a fixed point of a function attracts or repels, and prove it
-      - tell how many steps one more correct digit costs
+      - decide from the derivative whether a fixed point of a function attracts or repels, if its absolute value is not one, and prove it
+      - tell how many steps one more correct digit costs if the derivative is not zero
       - compute the multiplier of a cycle and explain why every point of the cycle gives the same number
       - give functions with the derivative one that attract, that repel, and that do one on each side
     needs:
       first-orbits/tail-and-cycle: Orbits, fixed points and cycles.
+      first-orbits/where-to: If an orbit of a continuous map converges, its limit is a fixed point.
       derivative-first/what-rules: The derivative, the chain rule and the mean value theorem.
+      continuity/why-no-value-skipped: The intermediate value theorem, for the fixed point of the cosine.
+      line-gaps/what-missing-between-fractions: A bounded monotone sequence converges.
     helps:
       contraction/why-has-contraction-fixed-point: There a contraction is shown to have a fixed point. Here the point is given, and one asks only what is near it.
     atoms: [top.fixed.multiplier, top.fixed.cycle-multiplier]
@@ -39,7 +42,7 @@ readings:
     leads:
       fixed/how-slow: With the derivative one the function $x-x^3$ still attracts. How fast?
       fixed/attract-or-hold: Here the points that come in never go far on the way. Must that be so?
-      contraction/how-newton-s-method-find: Newton's method is made so that the multiplier at the root is $0$. That is why the number of correct digits doubles.
+      contraction/how-newton-s-method-find: Newton's method is made so that the multiplier at a root with $f'\ne0$ is $0$. If $f$ has a continuous second derivative, the error is even squared up to a factor, and the number of correct digits about doubles.
       interval/what-period-three-imply: When a multiplier passes through $-1$, a cycle of length two can branch off. What other cycles does an interval map have?
     note: >-
       The wrong turn is that a resting point which exists will also be found by repeating the step. The doubled cosine breaks it. Its multiplier at $1.0299$ is about $-1.71$.
@@ -51,110 +54,142 @@ readings:
     question: How slowly does an orbit arrive when the derivative is one?
     role: spine
     answer: >-
-      Like a negative power of the time. If the step takes away about $cx^{q+1}$, then $x_n$ is about $(qcn)^{-1/q}$, whatever the start was.
-      One more digit then costs a fixed factor in the number of steps and not a fixed number of them.
+      If the step takes from a small $x>0$ about $cx^{q+1}$ with $c,q>0$, then like a negative power of the time. Every orbit that tends to $0$ from the right satisfies
+      $n^{1/q}x_n\to(qc)^{-1/q}$, whatever its start was. One more digit then costs a fixed factor in the number of steps and not a fixed number of them.
     opening: >-
-      Press the sine key instead of the cosine key. After three hundred presses the display is still near $0.1$. Begin with $0.5$, with $1.5$ or with $3$: after a thousand presses
-      you see $0.0544$, $0.0546$ and $0.0511$. After a hundred thousand presses all three show $0.00548$. Where did the start go, and what is this number?
+      Stay in radians and press the sine key instead. From $0.5$, after three hundred presses, the display is still at $0.098$. Begin with $0.5$, with $1.5$ or with $3$: after a thousand presses
+      you see $0.0544$, $0.0546$ and $0.0511$, and after a hundred thousand presses $0.005477$, $0.005477$ and $0.005473$. Where did the start go, and why do a hundred times as many presses make the number only ten times smaller?
     able:
       - find how fast an orbit tends to zero from the first term that the step loses
-      - explain why the start is forgotten
+      - explain in which sense the start is forgotten
       - estimate how many steps are needed for a given accuracy
     needs:
       fixed/one-number: The multiplier, and that the number one decides nothing.
       derivative-first/how-well-polynomial-follow-function: The first terms of a function near a point.
+      series/what-power-series-at-border: The theorem of Stolz and Cesàro. If the increases of a sequence tend to a number, so does the sequence divided by $n$.
     atoms: [top.fixed.slow]
     shows:
       proofs: [top.fixed.slow.proof]
     leads:
-      fixed/when-map-same-as-linear: Halving is fast and the sine is slow. Are they still the same motion under other names?
-      exponential/how-linear-law-change-solved: The proof watches $x^{-q}$ because this is what grows evenly under the law $x'=-cx^{q+1}$. For a linear law it is the logarithm that changes evenly.
+      fixed/names-on-the-line: Halving is fast and the sine is slow. Are they still the same motion under other names?
+      exponential/how-linear-law-change-solved: The proof watches $x^{-q}$ because this is what grows evenly under the law $x'=-cx^{q+1}$. For the linear law $x'=-cx$ it is the logarithm that changes evenly.
     note: >-
-      The wrong turn is that a convergent process gains its digits at a steady rate. Let the reader guess from a table of $n$ and $x_n$ that $nx_n^2$ settles near $3$. The proof is short and rests on one
-      idea, the change of units $u=x^{-q}$: each step adds nearly the same amount to $u$, and a sequence with nearly equal increases grows like the time. Tell where the
-      idea comes from, namely from the differential equation. Do $x-x^2$ by hand first, where $u=\frac1x$ and $nx_n\to1$. Say that the theorem is about one side of the point. Close with
+      The wrong turn is that a convergent process gains its digits at a steady rate. Let the reader guess from a table of $n$ and $x_n$ that $nx_n^2$ settles near $3$. The proof rests on one
+      idea, the change of units $u=x^{-q}$: each step adds nearly the same amount to $u$, and by the theorem of Stolz and Cesàro a sequence whose increases tend to a number grows like this number times $n$. Tell where the
+      idea comes from, namely from the differential equation. Do $x-x^2$ by hand first, where $u=\frac1x$ and $nx_n\to1$. Say that the theorem is about one side of the point, and that the start is forgotten only in the limit of
+      $n^{1/q}x_n$. For the fixed bound $\frac1{1000}$ a start very near a multiple of $\pi$ needs far fewer presses. Close with
       x.top.fixed.sine-key.
 
   - id: attract-or-hold
-    question: Can a point attract everything and still let near points run away?
+    question: If everything near a point ends up there, does it stay near on the way?
     role: spine
     answer: >-
-      On a circle, yes. All points can move round in one direction to the only resting point, and those that start just behind it have to go all the way round. On the line, no. The way back
+      On a circle it need not. All points can move round in one direction to the only resting point, and those that start just past it have to go all the way round. On the line, for a continuous step, it does. The way back
       would lead past another resting point, and by the intermediate value theorem some near point would be caught there.
     opening: >-
-      On a round track there is one gate. All runners run in the same direction, and the nearer to the gate, the slower. Only at the gate itself nobody moves. Every
-      runner arrives at the gate in the end. Would you say that the gate holds those who are near it?
+      Measure the place on a round track by $x$ from $0$ to $1$, where $0$ and $1$ are the same gate. In each step a runner goes from $x$ to $x+\frac12x(1-x)$. Start one runner at $0.99$ and another at $0.01$, both one hundredth of the
+      track away from the gate. Where are they after five steps, and after twenty?
     able:
       - keep apart that near points stay near and that near points arrive in the end
-      - prove that on the line the second implies the first
+      - prove that on the line, for a continuous map, the second implies the first
       - say what a common time of arrival has to do with it
     needs:
       fixed/one-number: The words stable, attracting and repelling, and maps with the multiplier one.
       continuity/why-no-value-skipped: The intermediate value theorem.
-      first-orbits/where-to: If an orbit of a continuous map converges, its limit is a fixed point. Compact spaces.
+      first-orbits/where-to: If an orbit of a continuous map converges, its limit is a fixed point.
+      compact/what-compactness-mean-for-distance: A compact metric space, in which a cover by open sets has a finite part that covers.
     atoms: [top.fixed.line-attracts, top.fixed.common-time]
     shows:
       proofs: [top.fixed.line-attracts.proof, top.fixed.common-time.proof]
       refutes: [top.fixed.false-attracts, ana.plane-flows.false-attracting]
     leads:
       fixed/what-eigenvalues-promise: In the plane one number is not enough. What takes its place?
-      circle/what-rotation-number: The map of the track is a homeomorphism of the circle with a fixed point. What if a homeomorphism of the circle has none?
+      circle/what-rotation-number: The step on the track is a homeomorphism of the circle with a fixed point. What if a homeomorphism of the circle has none?
     note: >-
-      The wrong turn is to define a stable point as one to which the near points tend. The track breaks it. Write the map down as $x\mapsto x+\frac1{10}(1-\cos2\pi x)$ and draw its graph under the diagonal of the
-      unit square, where it touches the diagonal only in the corners. The theorem on the line surprises, because nothing is asked of the map but continuity, and it may jump over $p$ in every step.
+      The wrong turn is to define a stable point as one to which the near points tend. The track breaks it. The runner from $0.01$ is at $0.073$ after five steps, far away in between, and beyond $0.99$ after twenty. The map of the opening has a corner at the
+      gate. The witness top.fixed.false-attracts has a smooth map, $x\mapsto x+\frac1{10}(1-\cos2\pi x)$. Draw its graph above the diagonal of the
+      unit square, which it touches only in the corners. The theorem on the line surprises, because nothing is asked of the map but continuity, and it may jump over $p$ in every step.
       The proof has two halves. First no near point moves away, because the orbit would have to come back. Then an interval is built that the map does not leave, with the square $f\circ f$ controlling
-      what lies on the other side. Draw the second half. The common time is Dini's idea in another dress. The example in the plane, ana.plane-flows.false-attracting, has the same picture with a circle in it
+      what lies on the other side. Draw the second half. The example in the plane, ana.plane-flows.false-attracting, has the same picture with a circle in it
       that attracts from both sides. Close with x.top.fixed.every-second-step.
 
   - id: what-eigenvalues-promise
-    question: What do the eigenvalues promise?
+    question: What do the eigenvalues promise for a map?
     role: spine
     answer: >-
-      For a map: if all eigenvalues of the derivative have an absolute value less than one, every near point comes in at a geometric rate, though perhaps not from the first step on. One eigenvalue
-      outside the unit circle is enough to send some points away that start as near as you like. For a differential equation the real parts take the place of the absolute values, with zero in the place of one,
-      since the map after one unit of time has the eigenvalues $e^\mu$.
+      If all eigenvalues of the derivative at a fixed point have an absolute value less than one, every near point comes in at a geometric rate, though perhaps not from the first step on. One eigenvalue
+      outside the unit circle is enough to send some points away that start as near as you like.
     opening: >-
-      Repeat the step $(x,y)\mapsto(\frac x2+100y,\frac y2)$. From $(0,1)$ it leads to $(100,\frac12)$, then to $(100,\frac14)$, and then to $(75,\frac18)$. The start had the length $1$. Can one still
-      say, without computing on, that everything will die out?
+      Repeat the step $(x,y)\mapsto(\frac x2+100y,\frac y2)$. From $(0,1)$ it leads to $(100,\frac12)$, then to $(100,\frac14)$, then to $(75,\frac18)$. Both eigenvalues are $\frac12$, so in the end everything dies out. Now add a small term and repeat
+      $(x,y)\mapsto(\frac x2+100y,\frac y2+x^2)$. From $(0,1)$ the third step is already beyond a million. From $(0,0.00001)$ the orbit dies out. What do the eigenvalues still promise?
     able:
-      - decide the fate of the points near a fixed point of a map or an equilibrium of a differential equation from the eigenvalues
+      - decide from the eigenvalues whether a fixed point of a map is stable, and say when they do not decide
       - choose a norm in which a linear map with small eigenvalues shrinks every vector
       - prove that one eigenvalue outside the unit circle spoils stability
       - multiply the derivatives along a cycle before asking for eigenvalues
     needs:
       fixed/one-number: The case of one variable.
       fixed/attract-or-hold: What it means to hold and to attract.
-      best-linear/slope-becomes-map: The derivative as a linear map.
+      best-linear/slope-becomes-map: The derivative as a linear map, and the chain rule.
       exponential/what-powers-matrix-long-run: The powers of a matrix tend to zero exactly if all eigenvalues have an absolute value less than one.
-      first-orbits/flow: A flow, and the step that belongs to a fixed time.
-    helps:
-      nearness/what-lengths-say: In a space of finite dimension any two norms agree about what is near.
-    atoms: [top.fixed.eigenvalues, top.fixed.fitting-norm, top.fixed.flow-by-steps, top.fixed.equilibrium, ana.ode.linearise, ana.plane-flows.linear]
+      annihilate/why-operator-satisfy-own-polynomial: The theorem of Cayley and Hamilton.
+      annihilate/what-one-equation-tell: Two polynomials without a common factor split the space on which their product vanishes.
+      nearness/what-lengths-say: Norms. In a space of finite dimension any two bound each other.
+    atoms: [top.fixed.fitting-norm, top.fixed.eigenvalues]
     shows:
-      proofs: [top.fixed.fitting-norm.proof, top.fixed.eigenvalues.proof, top.fixed.flow-by-steps.proof, top.fixed.equilibrium.proof]
+      proofs: [top.fixed.fitting-norm.proof, top.fixed.eigenvalues.proof]
       refutes: [top.fixed.false-cycle-eigenvalues]
     leads:
-      fixed/height-that-cannot-rise: On the unit circle the eigenvalues promise nothing. Is there another way to see that a motion dies out?
+      fixed/what-law-says-at-rest: For a differential equation there are no steps. What do the eigenvalues say then?
+      fixed/height-that-cannot-rise: If no eigenvalue lies outside the unit circle but one lies on it, the derivative alone need not decide. Is there another way to see that a motion dies out?
       fixed/which-points-come-in: One eigenvalue outside spoils stability, but perhaps some points still come in. Which?
-      control/what-can-reached-what-can: Can one choose a force so that all eigenvalues get negative real parts?
-      positive-matrices/when-chain-settle: The matrix of a chance process has the eigenvalue one, and the others decide how fast it settles.
+      positive-matrices/when-chain-settle: The matrix of a chance process has the eigenvalue one. If all others are smaller in absolute value, the chain settles, and they decide how fast.
     note: >-
-      The wrong turn is that small eigenvalues shrink every vector in every step. The opening breaks it. After the third step the lengths decrease. Then the idea: choose the norm that fits the map. It adds up the lengths of the whole
-      future, and one step takes away the first term. The second theorem has one picture, the double cone around the directions that grow: a point in it stays in it and moves outwards. Do both for maps and do not repeat them for
-      flows. top.fixed.flow-by-steps explains why the real part replaces the absolute value. top.fixed.equilibrium uses this once in full: the map after one unit of time has the derivative $e^A$. For
-      ana.ode.linearise, the case in which all real parts are negative, the library has another proof, by a quadratic form. Quote it. ana.plane-flows.instability does the plane by hand and can be linked. The refuted claim on cycles is the
-      place where matrices do not commute: on the line the product decides as well, but there small factors make a small product. The portraits of ana.plane-flows.linear belong in one figure. Close with
-      x.top.fixed.last-years-food.
+      The wrong turn is that small eigenvalues shrink every vector in every step. The first step of the opening breaks it. After it the lengths decrease, at first hardly at all. Then the idea: choose the norm that fits the map. It adds up the lengths of the whole
+      future under the map divided by $s$, and one step takes away the first term. The second theorem has one picture, the double cone around the directions that grow: a point in it stays in it and moves outwards, as long as it is near.
+      The refuted claim on cycles is the place where matrices do not commute: on the line the product decides as well, but there small factors make a small product. Close with x.top.fixed.last-years-food.
+
+  - id: what-law-says-at-rest
+    question: How does a differential equation show at a resting point whether the motion dies out?
+    role: spine
+    answer: >-
+      In the real parts of the eigenvalues of its derivative there. If all are negative, every near solution comes in at an exponential rate, and if one is positive, the point is not stable. The reason is that the map after one unit of time
+      has the eigenvalues $e^\mu$, and $|e^\mu|<1$ says that the real part of $\mu$ is negative.
+    opening: >-
+      A pendulum with friction obeys the law $\theta''=-\sin\theta-\frac12\theta'$. Let it hang and push it a little: the swings die out. Stand it upright and push it a little: it falls. The same law holds in both places, and it says nothing of dying out or of
+      falling. Where can one read it off, without solving the equation?
+    able:
+      - pass from a flow to its picture after a fixed time and back
+      - decide the stability of an equilibrium from the eigenvalues, and say when they do not decide
+      - tell a saddle, a node, a focus and a centre of a linear law in the plane from the trace and the determinant
+    needs:
+      fixed/what-eigenvalues-promise: The theorem for maps.
+      first-orbits/flow: A flow, and the step that belongs to a fixed time.
+      exponential/how-linear-law-change-solved: The exponential of a matrix solves the linear law.
+      invariant/which-triangles-can-reached: Over the complex numbers a matrix has a triangular form.
+      contraction/when-law-change-fix-future: A law with a continuous derivative has exactly one solution for each start.
+    atoms: [top.fixed.flow-by-steps, top.fixed.equilibrium, ana.ode.linearise, ana.plane-flows.linear]
+    shows:
+      proofs: [top.fixed.flow-by-steps.proof, top.fixed.equilibrium.proof]
+    leads:
+      fixed/height-that-cannot-rise: Without friction the real parts at the hanging pendulum are zero, and the eigenvalues do not decide. The energy does.
+      control/what-can-reached-what-can: Can one choose a force so that all eigenvalues get negative real parts?
+      plane-flow/where-bounded-solution-end-up: Where does a solution in the plane go if it does not come to rest?
+    note: >-
+      The wrong turn is that eigenvalues smaller than one in absolute value are what counts here too. The law $x'=\frac x2$ breaks it. For the opening write the law as $x'=y$, $y'=-\sin x-\frac12y$. Below, the matrix has the trace $-\frac12$ and the determinant $1$,
+      and above, the trace $-\frac12$ and the determinant $-1$. The idea of the page is to look once a second. Do top.fixed.flow-by-steps in full. The proof of top.fixed.equilibrium takes one fact from elsewhere, geo.mechanics.flow-derivative: the solutions depend differentiably on the start,
+      and the derivative solves a linear equation. Quote it. Quote ana.ode.linearise as well, whose proof in the library goes by a quadratic form. The outlined reading exponential/what-powers-matrix-long-run lists it too, and it may prove it.
+      The portraits of ana.plane-flows.linear are one figure, with the trace and the determinant as axes. Their proof is folded in or left out. ana.plane-flows.instability proves the case of the plane by hand and can be linked. Close with x.top.fixed.more-friction.
 
   - id: height-that-cannot-rise
     question: How does one see that a motion dies out without solving it?
     role: spine
     answer: >-
-      One finds a height with its only low point at the resting point that never rises along the motion. Then the point holds what is near. If the height falls at every step, the point also attracts.
-      This works where the eigenvalues are silent, and no orbit has to be computed.
+      For a continuous step one finds a continuous height on a compact neighbourhood of the resting point whose only lowest point is this point, and which no step raises. Then the point holds what is near. If every step from another point lowers it, the
+      point also attracts. This can work where the eigenvalues are silent, and no orbit has to be computed.
     opening: >-
-      Each step turns the plane by a quarter and multiplies the distance $r$ from the origin by $1-r^2$. Another map turns in the same way and multiplies the distance by $1+r^2$. At the origin both have the same derivative,
-      a quarter turn. Will a point near the origin come in, and what would you look at to find out?
+      Repeat the step $(x,y)\mapsto(-y+ys,\ x-xs)$ with $s=x^2+y^2$, and then the same step with the two signs before $s$ exchanged. At the origin both have the same derivative, a quarter turn. Start each at $(0.1,0)$. Does the point tend
+      to the origin, and what would you watch to be sure without computing every step?
     able:
       - prove stability by a height, for maps and for differential equations
       - say where the proof uses compactness and that a step is continuous
@@ -162,62 +197,92 @@ readings:
     needs:
       fixed/what-eigenvalues-promise: What the eigenvalues decide, and what they leave open.
       first-orbits/what-is-kept: A quantity that never grows along the orbits finds the limit set.
-      first-orbits/where-to: The limit set of an orbit in a compact space.
+      first-orbits/where-to: The limit set of an orbit in a compact space, and that a finite one is a cycle.
+      compact/what-compactness-mean-for-distance: A continuous function on a compact set that is not empty has a least value.
+      contraction/when-law-change-fix-future: For the case of a differential equation, that solutions exist and are determined by their start.
     atoms: [top.fixed.watching, ana.plane-flows.lyapunov]
     shows:
       proofs: [top.fixed.watching.proof]
       examples: [top.fixed.eg-turning]
     leads:
       conserved/why-symmetry-conserve-something: Sometimes a height does not fall at all, but is kept for ever. Where do such quantities come from?
-      plane-flow/where-bounded-solution-end-up: Without a height a bounded solution in the plane still cannot end up just anywhere.
     note: >-
       The wrong turn is that a height which never rises must bring the point to rest. The quarter turn with a constant distance breaks it, and so does the closing problem, where whole axes consist of cycles.
-      Picture: a bowl, with the water line drawn at a height below the lowest point of its rim. For a map there is one trap that a flow does not have. A single step could jump over the rim, and continuity at the resting point
-      forbids it. For the opening let the reader try the eigenvalues first, find $i$ and $-i$ for both maps, and then be asked for a quantity. Lyapunov's theorem for differential equations is from 1892. The proof for
-      differential equations is the same, with the derivative of the height along a solution in place of its change in one step, so quote ana.plane-flows.lyapunov. Do not give a method
-      for finding heights, because there is no general one. Close with x.top.fixed.two-that-swap.
+      In the opening the square of the distance is multiplied by $(1-s)^2$ or by $(1+s)^2$. Picture: a bowl, with the water line drawn at a height below the lowest point of its rim. For a map there is one trap that a flow does not have. A single step could jump over the rim, and continuity at the resting point
+      forbids it. For the opening let the reader try the eigenvalues first and find $i$ and $-i$ for both maps. Lyapunov's theorem for differential equations is from 1892. The proof for
+      differential equations is the same, with the derivative of the height along a solution in place of its change in one step, so quote ana.plane-flows.lyapunov. The energy of the pendulum with friction never rises, but it stands still at the turning points, so
+      only part (a) applies to it. Do not give a method
+      for finding heights, because no general one is known. Close with x.top.fixed.two-that-swap.
 
-  - id: when-map-same-as-linear
-    question: When is a map the same as its linear part?
+  - id: names-on-the-line
+    question: What can one still see of a motion if the points may be renamed at will, but continuously?
     role: spine
     answer: >-
-      If no eigenvalue of the invertible derivative lies on the unit circle, there is a continuous change of names near the point that turns the map into its linear part. Such a change of names may distort every speed. If it is to have an
-      invertible derivative at the point, the eigenvalues can be read off again, and the change of names need no longer be possible to that quality.
+      On the line hardly more than on which side a point is, and whether it comes in or goes out. Any two continuous increasing functions on intervals $[0,a]$ and $[0,b]$ that keep $0$ and move every other point nearer to it are the same up to such a change of names. If the change of names has an invertible derivative at the
+      resting point, the eigenvalues can be read off again.
     opening: >-
-      Halve a number again and again, and it falls to zero like $2^{-n}$. Press the sine key again and again, and it falls like $\sqrt{3/n}$. After a hundred steps the first is smaller than the size of an atom, and the second is about $0.17$.
+      Halve a number again and again, and it falls to zero like $2^{-n}$. Press the sine key again and again, and it falls like $\sqrt{3/n}$. After a hundred steps from $1$ the first is below $10^{-30}$, and the second is still about $0.17$.
       Can the two be one and the same motion, with the points only named differently?
     able:
       - build a conjugacy by prescribing it on one step and carrying it on
       - sort the maps that multiply by a number up to continuous changes of names
-      - say what a hyperbolic matrix is, split the space into its two parts and state the theorem of Hartman and Grobman with its hypotheses
-      - explain why a differentiable change of names keeps the eigenvalues
+      - explain why a change of names with an invertible derivative keeps the eigenvalues
     needs:
       first-orbits/same-motion: What it means that two systems are conjugate.
       fixed/how-slow: How the orbits of the sine arrive.
+      line-gaps/what-missing-between-fractions: A bounded monotone sequence converges.
+      best-linear/slope-becomes-map: The derivative as a linear map, and the chain rule.
+    atoms: [top.fixed.one-step-decides, top.fixed.derivative-kept]
+    shows:
+      proofs: [top.fixed.one-step-decides.proof, top.fixed.derivative-kept.proof]
+      refutes: [top.fixed.false-sees-number]
+    leads:
+      fixed/when-map-same-as-linear: The sine is not the same as its own linear part $x\mapsto x$, which moves nothing. When is a map the same as its linear part?
+      circle/when-there-change-coordinates: On the circle one asks in the same way when a map is a rotation under other names.
+    note: >-
+      The wrong turn is that a continuous change of names keeps speeds. The opening breaks it. Let the reader build the conjugacy: choose any increasing bijection from $[\sin1,1]$ to $[\frac12,1]$, and the rest is forced. Draw the two staircases side by side.
+      Then the seven kinds of multiplication show what a homeomorphism can see. Say why the conjugacy of the opening cannot have an invertible derivative at $0$: the multipliers are $\frac12$ and $1$. Close with x.top.fixed.seven-kinds.
+
+  - id: when-map-same-as-linear
+    question: When is a map, up to new names for the points, the same as its linear part?
+    role: spine
+    answer: >-
+      Near a fixed point, if the map is continuously differentiable there, its derivative at the point is invertible and no eigenvalue lies on the unit circle. Then there is a continuous change of names that turns the map into its linear part. A change of names that is continuously differentiable near the point,
+      with an invertible derivative there, need not exist, even for a polynomial map.
+    opening: >-
+      Take $F(x,y)=(2x,4y+x^2)$ and its linear part $A(x,y)=(2x,4y)$. Can one get rid of the term $x^2$ by new coordinates? Try $v=y+cx^2$ and compute what one step does with $v$. Now do the same with $5y$ in place of $4y$.
+    able:
+      - say what a hyperbolic matrix is and split the space into its two parts
+      - state the theorem of Hartman and Grobman with its hypotheses, and give for each one a map that shows why it is there
+      - follow the proof that a small change of a hyperbolic linear map changes only the names
+      - find a term that no twice differentiable change of coordinates removes
+    needs:
+      fixed/names-on-the-line: How a change of names is carried on, and what it keeps.
       fixed/what-eigenvalues-promise: Norms that fit a linear map, and the splitting of the space by the eigenvalues.
       contraction/why-has-contraction-fixed-point: A contraction of a complete space has exactly one fixed point.
-    atoms: [top.fixed.one-step-decides, top.fixed.derivative-kept, top.hyperbolic-dynamics.splitting, top.hyperbolic-dynamics.global, top.hyperbolic-dynamics.hartman]
+      best-linear/slope-becomes-map: The derivative as a linear map, and the bound that it gives for differences.
+    atoms: [top.hyperbolic-dynamics.splitting, top.hyperbolic-dynamics.global, top.hyperbolic-dynamics.hartman]
     shows:
-      proofs: [top.fixed.one-step-decides.proof, top.fixed.derivative-kept.proof, top.hyperbolic-dynamics.global.proof, top.hyperbolic-dynamics.hartman.proof]
-      refutes: [top.fixed.false-sees-number, top.hyperbolic-dynamics.false-smooth]
+      proofs: [top.hyperbolic-dynamics.global.proof, top.hyperbolic-dynamics.hartman.proof]
+      refutes: [top.hyperbolic-dynamics.false-smooth]
     leads:
       fixed/which-points-come-in: The change of names carries the stable space to a set of points that come in. Is this set a smooth curve?
       fixed/perfect-coordinates: What if the map has a complex derivative? Then the change of names can be much better than continuous.
-      hyperbolic-dyn/why-chaos-survive-small-changes: The global theorem says that small changes of a hyperbolic linear map do not matter. The same is true of whole chaotic sets.
+      hyperbolic-dyn/why-chaos-survive-small-changes: The global theorem says that small changes of a hyperbolic linear map do not matter. The same is proved there for hyperbolic maps of a torus, if the change is small together with its derivative.
     note: >-
-      The wrong turn is that a continuous change of names keeps speeds. The opening breaks it. First let the reader build the conjugacy of the opening: choose any names on the interval from $\sin1$ to $1$, and the rest is forced.
-      Then the seven kinds of multiplication show what a homeomorphism can see. Only then come the matrices. In the proof of the global theorem the conjugacy is the fixed point of a contraction, and it is found with the two parts of the space treated in
-      opposite directions of time. Say clearly that $F$ is continuously differentiable near the point, that the derivative is invertible and that everything is local. top.hyperbolic-dynamics.false-smooth needs dimension three for its example.
-      What it reports about dimensions one and two is quoted there and not proved. Close with x.top.fixed.seven-kinds.
+      The wrong turn is that one more term can always be calculated away. With $5y$ one finds $c=1$, and with $4y$ there is no $c$, because $4=2^2$. Yet the theorem says that a continuous change of names exists. In the closing problem the reader checks one with a logarithm.
+      The splitting is the one of fixed/what-eigenvalues-promise with nothing on the unit circle. Say this and do not prove it again. In the proof of the global theorem the conjugacy is the fixed point of a contraction, and it is found with the two parts of the space treated in
+      opposite directions of time. That is the one proof to do in full. An example for each hypothesis: for an eigenvalue on the circle $x-x^3$, whose linear part moves nothing, and for a derivative that is not invertible $x^2$. Say that everything is local. The example of top.hyperbolic-dynamics.false-smooth needs dimension three.
+      What it reports about dimensions one and two is quoted there and not proved. Close with x.top.fixed.in-step.
 
   - id: which-points-come-in
-    question: Which points still come in at a saddle?
+    question: Which points still come in when one direction pulls and another pushes?
     role: spine
     answer: >-
-      Those whose whole orbit stays near the point. They form a smooth piece of a surface that touches the directions in which the linear part shrinks and has the same dimension. All other points near it leave the
+      Near such a point, a saddle, those whose whole orbit stays near. If the map is continuously differentiable with a hyperbolic derivative, they form a smooth piece of a surface that touches the directions in which the linear part shrinks and has the same dimension. All other points near it leave the
       neighbourhood at some time.
     opening: >-
-      Repeat the step $(x,y)\mapsto(\frac x2,2y+x^2)$. Its linear part halves $x$ and doubles $y$, so one expects the points with $y=0$ to come in. Start at $(1,0)$: you get $(\frac12,1)$, then $(\frac14,\frac94)$, and you are thrown out.
+      Repeat the step $(x,y)\mapsto(\frac x2,2y+x^2)$. Its linear part halves $x$ and doubles $y$, so one expects the points with $y=0$ to come in to $(0,0)$ and all others to be thrown out. Start at $(1,0)$: you get $(\frac12,1)$, then $(\frac14,\frac94)$, and you are thrown out.
       Is there any point with $x=1$ that comes in?
     able:
       - find the curve of the points that come in for a simple map
@@ -234,33 +299,36 @@ readings:
       hyperbolic-dyn/what-horseshoe-contain: The points that come in and the points that go out can meet again far from the saddle. What follows?
       implicit/what-invertible-derivative-give: The smoothness of the curve comes from the implicit function theorem, used for whole sequences. What does an invertible derivative give in general?
     note: >-
-      The wrong turn is that the stable set is the line of the eigenvector. The opening breaks it. Let the reader try $y=cx^2$ and find $c=-\frac47$. The proof by Perron asks not for a point but for a whole orbit: the part that shrinks is
-      computed forwards from the start, and the part that grows is computed backwards from the future. Do parts (a) and (b) in full. Part (c), that the graph is smooth, uses the implicit function theorem in a space of sequences and may be folded in.
-      Say that a point which leaves the small ball may come back later and tend to the saddle. It is not in the local set. Close with x.top.fixed.find-the-curve, whose part (d) shows a term that no polynomial change of coordinates of the form $y+cx^2$ removes.
+      The wrong turn is that the stable set is the line of the eigenvector. The opening breaks it. Let the reader start at $(1,-1)$ too, be thrown down, and look in between. Then try $y=cx^2$ and find $c=-\frac47$. The proof by Perron asks not for a point but for a whole orbit: the part that shrinks is
+      computed forwards from the start, and the part that grows is computed backwards from the future. Do parts (a) and (b) in full. Part (c), that the graph is smooth, uses the implicit function theorem in a space of sequences. Quote it.
+      Say that a point which leaves the small ball may come back later and tend to the saddle. It is not in the local set. Close with x.top.fixed.find-the-curve. Its part (d) is not a saddle. It looks back to the term that keeps step on the page before.
 
   - id: perfect-coordinates
-    question: Can the change of coordinates be perfect?
+    question: Can new coordinates turn a map exactly into multiplication by one number?
     role: spine
     answer: >-
-      For a map with a complex derivative, yes, if the multiplier is neither zero nor of absolute value one. There is exactly one holomorphic coordinate with derivative one in which the map is a multiplication, and it is a limit that one can
-      write down. If the multiplier is zero, there is a coordinate in which the map is a pure power.
+      Near a fixed point of a map with a complex derivative, yes, if the multiplier is neither zero nor of absolute value one. Near the point there is exactly one holomorphic coordinate with the value zero and the derivative one there in which the map is a multiplication, and it is a limit that one can
+      write down. If the multiplier is zero and the map is not constant near the point, there is a coordinate in which the map is a pure power.
     opening: >-
-      Begin with $t=0$ and repeat $t\mapsto\sqrt{\frac{1+t}2}$. The numbers tend to $1$. Multiply the distance from $1$ by $2$, and in each later step by four times as much as before: $2$, $2.343$, $2.436$, $2.459$, $2.465$. The numbers settle near $2.4674$, and this is $\frac{\pi^2}4$. Where does a circle
+      Begin with $t=0$ and repeat $t\mapsto\sqrt{\frac{1+t}2}$. The numbers tend to $1$. Multiply their distances from $1$ by $2$, $8$, $32$, $128$, $512$ in turn. You get $2$, $2.343$, $2.436$, $2.459$, $2.465$. The products settle near $2.4674$, and this is $\frac{\pi^2}4$. Why does the factor four fit so exactly, and where does a circle
       come from in this calculation?
     able:
       - find the coordinate in which a holomorphic map is a multiplication, as a limit and in simple cases by a formula
       - prove that there is only one
-      - explain why the same limit can fail for multipliers of absolute value one
+      - give a map with the multiplier one for which there is no such coordinate
     needs:
-      fixed/when-map-same-as-linear: Changes of coordinates, and that differentiable ones keep the multiplier.
+      fixed/names-on-the-line: Changes of coordinates, and that those with an invertible derivative keep the multiplier.
       holomorphic/what-complex-differentiability-say-about: What a complex derivative is.
+      holomorphic/what-circle-know-about-inside: A holomorphic function is a power series, and a uniform limit of holomorphic functions is holomorphic.
     atoms: [ana.complex-dynamics.koenigs, ana.complex-dynamics.boettcher]
     shows:
       proofs: [ana.complex-dynamics.koenigs.proof, ana.complex-dynamics.boettcher.proof]
     leads:
-      circle/when-there-change-coordinates: If the multiplier lies on the unit circle, the answer depends on how well its angle can be approximated by fractions.
+      circle/when-there-change-coordinates: On the unit circle the coordinate can fail to exist. For homeomorphisms of the circle there is a similar question, when such a map is a rotation in other coordinates.
       complex-dyn/what-julia-set: The coordinates live near one point. What does the map do with the rest of the plane?
     note: >-
-      The wrong turn is that the coordinate must be guessed. It is the limit of $\lambda^{-n}f^n$, and the opening is this limit for the map $2t^2-1$ at its fixed point $1$ with the multiplier $4$, read backwards. There the coordinate is $(\arccos t)^2$ up to the
-      sign, because the map doubles an angle and so multiplies its square by four. Ask the reader to find this before the theorem. The proof of convergence needs that $s^2<|\lambda|$, and this is where the quadratic error is used. State the result of Morera's theorem that a uniform
-      limit of holomorphic functions is holomorphic. Link the uniqueness to the comparison of coefficients. Close with x.top.fixed.guess-the-coordinate, whose last part returns to the opening.
+      The wrong turn is that the coordinate must be guessed. For $0<|\lambda|<1$ it is the limit of $\lambda^{-n}f^n$. For $|\lambda|>1$ one uses the same limit for the local inverse $g$, which is $\lambda^ng^n$. The opening is this second case, with $f(t)=2t^2-1$, the fixed point $1$, $\lambda=4$ and $g(t)=\sqrt{\frac{1+t}2}$. There the coordinate with derivative one is
+      $-\frac12(\arccos t)^2$, because the map doubles an angle and so multiplies its square by four. The factor $2$ in the opening and the change of sign turn it into $(\arccos t)^2$, and $\arccos0=\frac\pi2$.
+      Ask the reader to find this before the theorem. For the convergence with $|\lambda|<1$ choose $s$ with $|\lambda|<s<1$ and $s^2<|\lambda|$. This is where the quadratic error is used. Facts to name: a holomorphic function with a derivative that is not zero has a holomorphic inverse near the point (ana.conformal.injective), and
+      a zero of order $m$ is the $m$-th power of a coordinate (ana.complex.local-form). For $\lambda=1$ the map $z+z^2$ has no such coordinate. For an irrational angle the answer can depend on how well the angle is approximated by fractions.
+      This is Siegel's theorem, which the library does not have yet. Close with x.top.fixed.guess-the-coordinate, whose last part returns to the map $2t^2-1$, now at its fixed point $\infty$, where the multiplier is $0$ and Böttcher's theorem applies.

@@ -1,0 +1,49 @@
+id: x.top.fixed.more-friction.solution
+kind: solution
+cluster: top-fixed
+status: draft
+title: The determinant changes its sign
+gist: The trace stays negative, and the determinant falls to zero and below as the friction grows.
+body: |-
+  *Answer*
+
+  (b) It is asymptotically stable for $0\le d<1$ and not stable for $d>1$. For $d=1$ the eigenvalues are $0$ and $-3$, and they decide nothing.
+
+  (c) The quantity $x$ grows by itself, and only $y$ holds it back. If $y$ is slowed down too much, it cannot do so any more.
+
+  *The argument*
+
+  *Step 1.* The derivative at $(0,0)$ is $A=\begin{pmatrix}1&-2\\2&-3-d\end{pmatrix}$, with the trace $-2-d$ and the determinant $1-d$. The term $x^2$ has the derivative $0$ there. The determinant is $-3-d+4$.
+
+  *Step 2.* For $0\le d<1$ both eigenvalues have a negative real part. Their sum is negative and their product is positive. If they are real, both are negative. If not, they are conjugate, and the real part is half the sum. By [[ana.ode.linearise]] $(0,0)$ is asymptotically stable. This includes $d=0$, where both eigenvalues are $-1$, and proves (a).
+
+  *Step 3.* For $d>1$ the product of the eigenvalues is negative. So they are real, and one of them is positive. By [[top.fixed.equilibrium]] $(0,0)$ is not stable.
+
+  *Step 4.* For $d=1$ the eigenvalues are the zeros of $t^2+3t$. One of them is $0$ and none has a positive real part, so neither theorem applies. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+solves: x.top.fixed.more-friction
+requires:
+- atom: ana.ode.linearise
+  capability: apply
+  reason: All real parts are negative.
+- atom: top.fixed.equilibrium
+  capability: apply
+  reason: One real part is positive.
+parts:
+- id: answer
+  title: Answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The derivative at $(0,0)$ is $A=\begin{pmatrix}1&-2\\2&-3-d\end{pmatrix}$, with the trace $-2-d$ and the
+    determinant $1-d$.
+- id: s2
+  output: For $0\le d<1$ both eigenvalues have a negative real part.
+- id: s3
+  output: For $d>1$ the product of the eigenvalues is negative.
+- id: s4
+  output: For $d=1$ the eigenvalues are the zeros of $t^2+3t$.

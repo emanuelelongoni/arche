@@ -1,0 +1,33 @@
+id: x.top.fixed.more-friction
+kind: problem
+cluster: top-fixed
+status: draft
+title: More friction, less rest
+gist: Two quantities come to rest together, and slowing down one of them more strongly can make both run away.
+body: |-
+  Let $d\ge0$ be a constant. Two quantities follow the law
+  $$x'=x-2y+x^2,\qquad y'=2x-3y-d\,y.$$
+  The term $-dy$ is an additional friction for $y$. By itself, in $y'=-dy$ with $d>0$, it would only bring $y$ to rest.
+
+  (a) Show that $(0,0)$ is asymptotically stable for $d=0$.
+
+  (b) For which $d\ge0$ is $(0,0)$ asymptotically stable by the eigenvalues, and for which do they show that it is not stable? Which value is left open?
+
+  (c) Explain in words how a friction can do harm here.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: ana.ode.linearise
+  capability: apply
+  reason: Decide stability from the real parts of the eigenvalues.
+- atom: top.fixed.equilibrium
+  capability: apply
+  reason: One eigenvalue with a positive real part spoils stability.
+exercises:
+- atom: top.fixed.equilibrium
+  capability: apply
+cue: named
+difficulty:
+- length

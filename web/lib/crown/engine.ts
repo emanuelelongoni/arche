@@ -1024,7 +1024,9 @@ export class CrownEngine {
       const size = clamp(k * (this.tall ? 0.062 : 0.064), 13.5, 46);
       const chosen = this.picked?.type === "subject" && this.picked.index === i;
       const dim = this.picked && !chosen ? (this.picked.type === "subject" ? 0.4 : 0.32) : 1;
-      say(`s${i}`, { text: s.title, x: this.sx(p.x), y: this.sy(p.y) + size * 0.3, size, colour: mix(c.ink, c.ink5, near), pick: { type: "subject", index: i }, want: ready ? dim * (1 - near * 0.35) : 0, force: false });
+      const [x, y] = [this.sx(p.x), this.sy(p.y) + size * 0.3];
+      // Every subject keeps its name: where it would touch another one, it moves up or down by a line.
+      say(`s${i}`, { text: s.title, x, y, others: [{ x, y: y - size * 1.15 }, { x, y: y + size * 1.15 }], size, colour: mix(c.ink, c.ink5, near), pick: { type: "subject", index: i }, want: ready ? dim * (1 - near * 0.35) : 0, force: false });
     });
     if (ready && room > READINGS * 0.86) {
       const { hover } = this;

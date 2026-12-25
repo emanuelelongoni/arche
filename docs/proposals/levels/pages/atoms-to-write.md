@@ -2,8 +2,7 @@
 
 # Atoms still to be written
 
-117 atoms that the proposed readings need and the library does not hold: 99 statement, 8 definition, 1 example, 6 proof, 1 construction, 2 comparison.
-120 atoms that the proposed readings need and the library does not hold: 103 statement, 7 definition, 1 example, 6 proof, 1 construction, 2 comparison.
+115 atoms that the proposed readings need and the library does not hold: 98 statement, 7 definition, 1 example, 6 proof, 1 construction, 2 comparison.
 
 They are grouped by the iteration that needs them first. Nobody has checked the wording but its author: check each statement before an atom is written from it.
 

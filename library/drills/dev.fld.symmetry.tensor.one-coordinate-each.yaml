@@ -1,0 +1,223 @@
+owner: dev.fld.symmetry.tensor.one-coordinate-each
+piles:
+- name: moving
+  title: Who may change sides?
+  show: 2
+  place: after the ring in which nobody has decided
+  note: '*Only the base may move.* In $E\otimes_KL$ an element of $K$ can go from one side of $\otimes$ to the other. No
+    other factor can. To compare two elements, write both in the basis of the products of basis elements.'
+  items:
+  - id: dev.fld.symmetry.tensor.one-coordinate-each/which-are-equal
+    marks: {purpose: move-a-factor, capability: apply, about: [fld.symmetry.false-tensor], needs: [], world: real numbers,
+      load: 1, belief: Any factor may be moved from one side to the other.}
+    form: choice
+    many: true
+    question: Which of these elements of $\mathbb{Q}(\sqrt2)\otimes_{\mathbb{Q}}\mathbb{Q}(\sqrt2)$ are equal to $6\otimes\sqrt2$?
+    options:
+    - $2\otimes3\sqrt2$
+    - $1\otimes6\sqrt2$
+    - $\sqrt2\otimes6$
+    - $3\sqrt2\otimes2$
+    - $3\otimes\sqrt8$
+    notes:
+    - ''
+    - ''
+    - On which side does $\sqrt2$ stand?
+    - On which side does $\sqrt2$ stand?
+    - ''
+    answer:
+    - 0
+    - 1
+    - 4
+    explanation: Rational factors may be moved, so $2\otimes3\sqrt2$, $1\otimes6\sqrt2$ and $3\otimes\sqrt8=3\otimes2\sqrt2$
+      are all equal to $6\otimes\sqrt2$. The elements $1\otimes1$, $\sqrt2\otimes1$, $1\otimes\sqrt2$ and $\sqrt2\otimes\sqrt2$
+      are a basis over $\mathbb{Q}$. The third and the fourth element are $6(\sqrt2\otimes1)$, which is different.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/OneCoordinateEach.lean
+      declaration: Arche.Drills.Items.OneCoordinateEach.which_are_equal
+      scope: 'In ℚ(√2) ⊗ ℚ(√2) over ℚ, with the real number √2, the first, second and fifth element are equal to 6 ⊗ √2,
+        and the third and fourth are not. The explanation is proved too: √8 = 2√2, the four products are a basis, and the
+        third and fourth element are 6(√2 ⊗ 1). Also proved: for a, b ≠ 0 in any extension L of K, xa ⊗ b = a ⊗ xb holds
+        only for x in K.'
+  - id: dev.fld.symmetry.tensor.one-coordinate-each/calculate-without-deciding
+    marks: {purpose: calculate-in-the-product, capability: apply, about: [fld.symmetry.false-tensor], needs: [], world: real
+        numbers, load: 2, belief: One must know whether s and t are equal.}
+    form: numbers
+    question: In the ring $\mathbb{Q}(\sqrt2)\otimes_{\mathbb{Q}}\mathbb{Q}(\sqrt2)$ let $s=\sqrt2\otimes1$ and $t=1\otimes\sqrt2$.
+      The product in the ring is $(a\otimes b)(a'\otimes b')=aa'\otimes bb'$. Find the rational numbers $x$ and $y$ with
+      $(s+t)^4=x+y\,st$.
+    rows:
+    - $x$
+    - $y$
+    answer:
+    - 32
+    - 16
+    explanation: $s^2=2$ and $t^2=2$, so $(s+t)^2=4+2st$. The square of this is $16+16st+4s^2t^2=16+16st+16=32+16st$. The
+      numbers are unique, since $1,s,t,st$ are a basis over $\mathbb{Q}$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/OneCoordinateEach.lean
+      declaration: Arche.Drills.Items.OneCoordinateEach.calculate_without_deciding
+      scope: 'The only rational numbers x and y with (s + t)⁴ = x + y st are 32 and 16. The explanation is proved too: the
+        rule of the product, s² = t² = 2, the two squares, and that 1, s, t, st are a basis over ℚ.'
+- name: factors
+  title: Into what does it fall apart?
+  show: 3
+  place: after the examples of rings that fall apart
+  note: '*Take the equation of a generator and change the base.* For $E\otimes_KK(a)$ find the minimal polynomial of $a$
+    over $K$, and factor it over $E$. Each irreducible factor that occurs once gives a field. A factor that occurs more
+    often gives an element that is not $0$ and has a power that is $0$.'
+  items:
+  - id: dev.fld.symmetry.tensor.one-coordinate-each/which-are-fields
+    marks: {purpose: decide-if-field, capability: select, about: [fld.symmetry.base-change], needs: [], world: complex numbers,
+      load: 2, belief: 'If two fields share only the rational numbers, the product is a field.'}
+    form: choice
+    many: true
+    question: Which of these rings are fields? The roots $\sqrt2,\sqrt3,\sqrt8,\sqrt[3]2$ are real, and $\omega=e^{2\pi
+      i/3}$.
+    options:
+    - $\mathbb{Q}(\sqrt2)\otimes_{\mathbb{Q}}\mathbb{Q}(\sqrt3)$
+    - $\mathbb{Q}(\sqrt2)\otimes_{\mathbb{Q}}\mathbb{Q}(\sqrt8)$
+    - $\mathbb{Q}(\sqrt[3]2)\otimes_{\mathbb{Q}}\mathbb{Q}(i)$
+    - $\mathbb{Q}(\sqrt[3]2)\otimes_{\mathbb{Q}}\mathbb{Q}(\omega\sqrt[3]2)$
+    notes:
+    - ''
+    - Is $\sqrt8$ in the first field?
+    - ''
+    - Of which polynomial over $\mathbb{Q}$ is $\omega\sqrt[3]2$ a root?
+    answer:
+    - 0
+    - 2
+    explanation: $X^2-3$ has no root in $\mathbb{Q}(\sqrt2)$, and $X^2+1$ has none in a field of real numbers. Both have
+      degree $2$, so they stay irreducible. But $\sqrt8=2\sqrt2$, so $X^2-8$ has a root in $\mathbb{Q}(\sqrt2)$. And $\omega\sqrt[3]2$
+      is a root of $X^3-2$, which has a root in $\mathbb{Q}(\sqrt[3]2)$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/OneCoordinateEach.lean
+      declaration: Arche.Drills.Items.OneCoordinateEach.which_are_fields
+      scope: 'Inside ℂ, with ∛2 as the real number c with c³ = 2, the first and the third ring are fields, and the second
+        and the fourth are not. The explanation is proved too: the four minimal polynomials, that X² − 3 has no root in
+        ℚ(√2) and X² + 1 none in ℚ(∛2), a field of real numbers, that √8 = 2√2 is in ℚ(√2), and that X³ − 2 has a root in
+        ℚ(∛2).'
+  - id: dev.fld.symmetry.tensor.one-coordinate-each/how-it-falls-apart
+    marks: {purpose: count-the-factors, capability: apply, about: [fld.symmetry.base-change], needs: [], world: complex
+        numbers, load: 2, belief: The number of factors is the degree.}
+    form: numbers
+    question: Let $c=\sqrt[4]2$ be the positive real root. The ring $E\otimes_{\mathbb{Q}}\mathbb{Q}(c)$ is a product of
+      fields. How many?
+    rows:
+    - $E=\mathbb{Q}(\sqrt2)$
+    - $E=\mathbb{R}$
+    - $E=\mathbb{C}$
+    answer:
+    - 2
+    - 3
+    - 4
+    explanation: Factor $X^4-2$. Over $\mathbb{Q}(\sqrt2)$ it is $(X^2-\sqrt2)(X^2+\sqrt2)$, and neither factor has a root
+      there, so both are irreducible. Over $\mathbb{R}$ the first one splits into $(X-c)(X+c)$, and the second has no root.
+      Over $\mathbb{C}$ there are four different factors of degree $1$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/OneCoordinateEach.lean
+      declaration: Arche.Drills.Items.OneCoordinateEach.how_it_falls_apart
+      scope: 'For the positive real c with c⁴ = 2 the ring is a product of 2, 3 and 4 fields, and it is not a product of
+        any other number of fields. The explanation is proved too: the factorisations of X⁴ − 2 over ℚ(√2), ℝ and ℂ, that
+        the factors X² ± √2 have no root in ℚ(√2), that X² + √2 has none in ℝ, and that the four complex roots are different.'
+  - id: dev.fld.symmetry.tensor.one-coordinate-each/no-square-zero
+    marks: {purpose: recognise-nilpotents, capability: explain, about: [fld.symmetry.base-change], needs: [], world: any
+        fields, load: 2, belief: 'Where a product can be zero, a square can be zero.'}
+    form: yesno
+    question: Let $K$ have characteristic $0$, let $E$ be an extension of $K$, and $a$ algebraic over $K$. Can $E\otimes_KK(a)$
+      contain an element $z\ne0$ with $z^2=0$?
+    answer: false
+    explanation: In characteristic $0$ the minimal polynomial of $a$ has no multiple root in any extension. So over $E$
+      it is a product of different irreducible factors, and the ring is a product of fields. In a product of fields $z^2=0$
+      means that each coordinate is $0$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/OneCoordinateEach.lean
+      declaration: Arche.Drills.Items.OneCoordinateEach.no_square_zero
+      scope: 'For every field K of characteristic 0, every extension E and every a algebraic over K, only z = 0 in E ⊗ K(a)
+        has z² = 0. The explanation is proved too: the minimal polynomial has no multiple root in any extension, over E
+        it is a product of different irreducible factors with leading coefficient 1, the ring is a product of fields, and
+        in a product of fields z² = 0 means that each coordinate is 0.'
+- name: coordinates
+  title: Read the coordinates
+  show: 3
+  place: after the two proofs
+  note: '*One coordinate for each automorphism.* At the automorphism $g$ the element $a\otimes b$ has the coordinate $a\,g(b)$.
+    To show that two elements are equal over a Galois extension, compare all their coordinates.'
+  items:
+  - id: dev.fld.symmetry.tensor.one-coordinate-each/find-the-element
+    marks: {purpose: read-coordinates, capability: apply, about: [fld.symmetry.tensor], needs: [], world: complex numbers,
+      load: 1, belief: The element i ⊗ i is −1.}
+    form: numbers
+    question: The map $a\otimes b\mapsto(ab,a\overline b)$ gives an isomorphism from $\mathbb{C}\otimes_{\mathbb{R}}\mathbb{C}$
+      to $\mathbb{C}\times\mathbb{C}$. Which real numbers $x$ and $y$ give the element $x\,(1\otimes1)+y\,(i\otimes i)$
+      the coordinates $(3,5)$?
+    rows:
+    - $x$
+    - $y$
+    answer:
+    - 4
+    - 1
+    explanation: $1\otimes1$ has the coordinates $(1,1)$, and $i\otimes i$ has $(i\cdot i,\ i\cdot(-i))=(-1,1)$. So $x-y=3$
+      and $x+y=5$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/OneCoordinateEach.lean
+      declaration: Arche.Drills.Items.OneCoordinateEach.find_the_element
+      scope: 'The map with a ⊗ b ↦ (ab, ab̄) is an isomorphism of rings, and the element has the coordinates (3, 5) exactly
+        for x = 4 and y = 1. The explanation is proved too: the coordinates of 1 ⊗ 1 and i ⊗ i, and that the condition is
+        x − y = 3 and x + y = 5.'
+  - id: dev.fld.symmetry.tensor.one-coordinate-each/not-galois-counts
+    marks: {purpose: compare-factors-and-automorphisms, capability: apply, about: [fld.symmetry.tensor, fld.symmetry.base-change],
+      needs: [], world: real numbers, load: 2, belief: 'There is one factor for each automorphism, always.'}
+    form: numbers
+    question: Let $L=\mathbb{Q}(c)$ with $c=\sqrt[4]2$, the positive real root. Over $L$ one has $X^4-2=(X-c)(X+c)(X^2+c^2)$.
+      Find three numbers.
+    rows:
+    - the dimension of $L\otimes_{\mathbb{Q}}L$ over $\mathbb{Q}$
+    - the number of automorphisms of $L$
+    - the number of fields of which $L\otimes_{\mathbb{Q}}L$ is the product
+    answer:
+    - 16
+    - 2
+    - 3
+    explanation: The dimension is $4\cdot4=16$. An automorphism sends $c$ to a root of $X^4-2$ in $L$, so to $c$ or $-c$,
+      and both occur. The factor $X^2+c^2$ has degree $2$ and no real root, so it is irreducible over $L$. The ring is $L\times
+      L\times L[X]/(X^2+c^2)$. The two automorphisms see only the two copies of $L$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/OneCoordinateEach.lean
+      declaration: Arche.Drills.Items.OneCoordinateEach.not_galois_counts
+      scope: 'For the positive real c with c⁴ = 2 the three numbers are 16, 2 and 3, and L ⊗ L is not a product of any other
+        number of fields. The explanation is proved too: the factorisation over L, that c goes to c or −c and each happens
+        for exactly one automorphism, that X² + c² is irreducible over L, and that the coordinates at the two automorphisms
+        are the two components L of L × L × L[X]/(X² + c²).'
+  - id: dev.fld.symmetry.tensor.one-coordinate-each/bijective-fault
+    marks: {purpose: where-galois-is-used, capability: explain, about: [fld.symmetry.tensor], needs: [], world: any fields,
+      load: 2, belief: A field has as many automorphisms as its degree.}
+    form: fault
+    question: 'Let $L/K$ be a finite extension of fields and $G$ the group of its automorphisms over $K$. Someone claims:
+      *the map $L\otimes_KL\to\prod_{g\in G}L$ with $a\otimes b\mapsto(a\,g(b))_g$ is always bijective.* Which is the first
+      line that does not follow?'
+    lines:
+    - For each $g$ the expression $a\,g(b)$ is linear over $K$ in $a$ and in $b$, so the map is well defined.
+    - Different automorphisms are linearly independent over $L$, so the map is surjective.
+    - Over $L$ the left side has the dimension $[L:K]$, and the right side has $|G|$.
+    - As an automorphism is known from what it does to a basis, $|G|=[L:K]$.
+    - A surjective linear map between spaces of the same finite dimension is bijective.
+    answer: 3
+    explanation: There can be fewer automorphisms than the degree. For $L=\mathbb{Q}(\sqrt[3]2)$ over $\mathbb{Q}$ the only
+      one is the identity. The left side has dimension $3$ over $L$, the right side $1$, and the map is surjective but not
+      injective.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/OneCoordinateEach.lean
+      declaration: Arche.Drills.Items.OneCoordinateEach.bijective_fault
+      scope: 'For every finite extension lines 1, 2 and 3 are true, and line 5 is true for all linear maps between spaces
+        of the same finite dimension. Line 4 does not follow and is false: for L = ℚ(∛2), with the real root, the identity
+        is the only automorphism, the dimensions over L are 3 and 1, and the map is surjective but not injective. Also proved:
+        the map is bijective exactly if |G| = [L : K].'

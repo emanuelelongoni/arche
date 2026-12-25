@@ -38,13 +38,14 @@ readings:
   - id: flats
     question: When do two flat pieces of a space meet?
     role: spine
+    exists: dev.geo.affine.meet.when-flats-meet
     answer: >-
       A flat is one point moved along a subspace. Two flats meet when the shift from a point of the first to a point of the second, whichever points one takes, can be made of a shift
       inside the first and a shift inside the second. If the two directions together fill the space, this is always so. If not, the flats may miss each other without being
       parallel. And every flat of $K^n$ is the set of solutions of linear equations, one for each dimension that is lost.
     opening: >-
-      Two different planes in space that have one point in common have a whole line in common. Can two planes ever have exactly one common point? In space
-      they cannot. In four dimensions they can.
+      Two different planes in space that have one point in common have a whole line in common. The places of two ships on the sea are four numbers. The states in which the
+      first is in the harbour form a plane, and so do those in which the second is at the lighthouse. These planes have exactly one common point.
     able:
       - find the direction of a flat, and see whether two flats meet and in what
       - compute the dimension of the smallest flat around two others, whether they meet or not
@@ -54,6 +55,7 @@ readings:
       affine/averages-need-no-origin: Points, shifts and averages.
     helps:
       elimination/how-many-solutions: Systems of linear equations are where most flats are met.
+      fibres/equal-cosets: A flat can be named by any of its points, and for the same reason a coset by any of its elements.
     atoms: [geo.affine.flat-averages, geo.affine.meet, geo.affine.equations]
     shows:
       terms: [geo.affine.flat, lin.systems.rank]
@@ -61,6 +63,7 @@ readings:
       examples: [geo.affine.false-disjoint-parallel.witness, geo.affine.false-two-elements.witness]
       refutes: [geo.affine.false-disjoint-parallel, geo.affine.false-two-elements]
     leads:
+      split-ring/which-remainders-occur: The same test, with multiples of numbers in place of subspaces, tells which remainders occur together.
       projective/what-point-at-infinity: The formula for the dimension has two cases. When points at infinity are added, one is left.
       positive-weights/what-lies-between: Only the averages with weights from 0 to 1 are kept, and the sets become much richer.
     note: >-

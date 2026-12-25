@@ -1,0 +1,44 @@
+family: euclid
+title: From the divisions to a solution
+marks:
+  purpose: gcd-as-a-combination
+  capability: apply
+  about:
+  - nt.division.euclid
+  - nt.division.linear-equation
+  needs_by_world:
+    integers: []
+  load: 3
+  belief: Euclid's algorithm gives the greatest common divisor only.
+form: numbers
+cases: 'a runs over 30 to 70 and b over 10 to a - 1, such that Euclid''s algorithm for a and b takes three or four divisions
+  and the greatest common divisor is from 3 to 9.'
+slots:
+  a: a
+  b: b
+  d: the greatest common divisor
+  lines: the divisions with a remainder that is not 0, as equations, separated by commas
+  xs: the coefficient of a that the ledger gives
+  ys: the coefficient of b that the ledger gives, in brackets if it is negative
+  bb: b / d
+  aa: a / d
+variants: 'direct: xs is not negative; shifted: xs is negative'
+rows:
+- '$\gcd(a, b)$'
+- '$x$'
+- '$y$'
+answer: '[d, x, y] with ax + by = d and 0 <= x < b / d'
+question: 'Let $a = {a}$ and $b = {b}$. Find $\gcd(a, b)$, and the solution of $ax + by = \gcd(a, b)$ in integers with the smallest $x \ge 0$.'
+explanation:
+  direct: 'The divisions are ${lines}$, and the next one leaves $0$. So the greatest common divisor is ${d}$. Going through the lines, one finds
+    ${d} = {xs} \cdot {a} + {ys} \cdot {b}$. The next smaller $x$ would be smaller by ${bb}$, and so negative.'
+  shifted: 'The divisions are ${lines}$, and the next one leaves $0$. So the greatest common divisor is ${d}$. Going through the lines, one finds
+    ${d} = {xs} \cdot {a} + {ys} \cdot {b}$. Here $x$ is negative. The shortest way back to $0$ is $({bb}, -{aa})$, and adding it
+    once gives the smallest $x \ge 0$.'
+draw: variant
+correct: 'For all integers a, b >= 1 with greatest common divisor d there is exactly one solution of ax + by = d in integers with 0 <= x < b / d, and it is the solution with the smallest x >= 0.'
+lean:
+  status: certified
+  path: lean/Arche/Drills/Euclid.lean
+  declaration: Arche.Drills.Euclid.certificate
+  scope: "For all integers a, b >= 1 with greatest common divisor d there is exactly one solution of ax + by = d in integers with 0 <= x < b / d, and it is the solution with the smallest x >= 0. For each row the key is d and this solution, the printed divisions are those of Euclid's algorithm with a remainder other than 0, the printed coefficients are those of the ledger and solve the equation, and one shift by (b / d, -a / d) is needed exactly when x0 is negative. The rows are exactly the described cases. The printing as text is not proved; tools/drills.py reads it again."

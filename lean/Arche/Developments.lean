@@ -2024,3 +2024,9 @@ import Arche.Developments.Treatises.Table5
 import Arche.Developments.Treatises.Waves
 import Arche.Developments.Treatises.Waves2
 import Arche.Developments.Treatises.Waves3
+import Arche.Developments.Treatises.Planes
+import Arche.Developments.Treatises.Planes2
+import Arche.Developments.Treatises.Planes3
+import Arche.Developments.Treatises.Planes4
+import Arche.Developments.Treatises.Planes5
+import Arche.Developments.Treatises.Planes6

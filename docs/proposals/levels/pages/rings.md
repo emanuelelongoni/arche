@@ -140,6 +140,7 @@ The prime ideals. An element of a commutative ring has a value at a prime ideal 
    - *Needs* [What can one element generate?](#ring-actions): Ideals, quotient rings and kernels.
    - *Needs* [What can be put in place of X?](#polynomial-choices): Evaluation as a homomorphism.
    - *Helped by* [Do its values determine a polynomial?](#polynomial-choices): Values of polynomials, and linear factors.
+   - *Leads to* [What can one still do when only remainders are kept?](numbers.md#division): The value of an integer at a prime is its remainder. There one calculates with the remainders alone and solves equations in them.
    - *Leads to* [Why are maximal ideals points?](#nullstellensatz): For polynomials over the complex numbers the maximal ideals are the points of the space, by a theorem.
    - *Leads to* [What is a prime, and what is only irreducible?](#unique-factorisation): The prime elements are the generators of those nonzero prime ideals that have a single generator.
    - *Leads to* [Which primes stay prime?](#gaussian): The ring of all $a+bi$ with integers $a$ and $b$, and its maps to fields in which a given prime number is $0$.
@@ -293,6 +294,7 @@ When it has a central element $e$ with $e^2 = e$ besides $0$ and $1$. From outsi
    - *Afterwards the reader can* say where finiteness is used, and what replaces it
    - *Needs* [What inside a ring shows that it is a product?](#split-ring): One step of the splitting.
    - *Helped by* [What do many coprime ideals give?](#split-ring): The pieces found from the maximal ideals.
+   - *Leads to* [Which group is the direct product of its Sylow subgroups?](groups.md#sylow): A finite abelian group is the product of its Sylow subgroups. For the remainders on division by $n \ge 2$ these are also the local pieces of the ring.
 5. **How many theorems is the theorem on remainders?** *(bridge)* **Exists:** `dev.ring.interpolation.crt.three-theorems`. 3 atoms.
    - *Answer:* At least three. For integers it solves congruences. For polynomials in one variable it is interpolation. For the polynomials in one operator $T$ on a space of finite dimension, take a polynomial $c\,p_1^{e_1} \cdots p_r^{e_r}$ that kills $T$, with $c \ne 0$ and different monic irreducible $p_i$. The space splits into the kernels of $p_i(T)^{e_i}$. If the factors are linear, these are the generalised eigenspaces.
    - *Opening:* Find a number that leaves $2$ modulo $5$ and $3$ modulo $7$. Find a polynomial with the value $2$ at one point and $3$ at another. The two solutions are the same line of algebra.

@@ -589,3 +589,7 @@ import Arche.Developments.NamesChange.Claim1
 import Arche.Developments.NamesChange.Claim2
 import Arche.Developments.NamesChange.Claim3
 import Arche.Developments.NamesChange.Claim4
+import Arche.Developments.SameCut.Claim1
+import Arche.Developments.SameCut.Claim2
+import Arche.Developments.SameCut.Claim3
+import Arche.Developments.SameCut.Claim4

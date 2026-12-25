@@ -202,3 +202,4 @@ import Arche.Drills.Items.WhatWasDropped
 import Arche.Drills.Items.RecurrenceKnows
 import Arche.Drills.Items.SeriesMultiply
 import Arche.Drills.Items.NamesChange
+import Arche.Drills.Items.SameCut

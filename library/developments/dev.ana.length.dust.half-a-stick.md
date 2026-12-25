@@ -15,7 +15,7 @@ Take a stick of length $1$ and cut a piece of length $\frac14$ out of its middle
 
 All pieces cut out have together the length
 
-$$\frac14 + \frac2{16} + \frac4{64} + \cdots = \frac14 + \frac18 + \frac1{16} + \cdots = \frac12 .$$
+$$\begin{aligned}&\frac14 + \frac2{16} + \frac4{64} + \cdots \\ &\quad= \frac14 + \frac18 + \frac1{16} + \cdots = \frac12 .\end{aligned}$$
 
 What is left at the very end is a kind of dust. No two grains of it hang together: after $n$ steps each stick is shorter than $\frac1{2^n}$, so between any two grains there is a cut at some time. Not the smallest interval has survived. And still, half of the stick was never cut out.
 
@@ -70,7 +70,7 @@ It is $0$. Write the fractions in a list. Cover the first with an interval of le
 
 The fractions lie everywhere, and they cost nothing. With finitely many intervals they cost as much as the whole stick. The same trick makes *every* set free that can be written in a list. More than that: if $A_1, A_2, \dots$ are any sets, one can cover $A_n$ at a price of at most $\lambda^*(A_n) + \frac\varepsilon{2^n}$ and put all covers together. So
 
-$$\lambda^*(A_1 \cup A_2 \cup \cdots) \le \lambda^*(A_1) + \lambda^*(A_2) + \cdots . \tag{1}$$
+$$\begin{aligned}&\lambda^*(A_1 \cup A_2 \cup \cdots) \\ &\quad\le \lambda^*(A_1) + \lambda^*(A_2) + \cdots\end{aligned} \tag{1}$$
 
 The whole never costs more than its parts. This was easy. But now one has to worry about the stick itself. Could somebody cover $[0, 1]$ with a very clever sequence that costs only one half? Then everything would fall apart.
 
@@ -108,7 +108,7 @@ $$\lambda^*(T) = \lambda^*(T \cap A) + \lambda^*(T \setminus A) .$$
 
 If $A$ is measurable, so is its complement. If $A_1, A_2, A_3, \dots$ are measurable, so is their union, and if no two of them have a common point,
 
-$$\lambda^*(A_1 \cup A_2 \cup \cdots) = \lambda^*(A_1) + \lambda^*(A_2) + \cdots .$$
+$$\begin{aligned}&\lambda^*(A_1 \cup A_2 \cup \cdots) \\ &\quad= \lambda^*(A_1) + \lambda^*(A_2) + \cdots .\end{aligned}$$
 
 Every set of outer length $0$ is measurable.
 :::
@@ -122,11 +122,11 @@ Every set of outer length $0$ is measurable.
 
 *A sequence without common points.* Cut $T$ by $A_1$, the rest by $A_2$, the new rest by $A_3$, and so on. After $n$ cuts
 
-$$\lambda^*(T) = \lambda^*(T \cap A_1) + \cdots + \lambda^*(T \cap A_n) + \lambda^*(\text{the rest}) .$$
+$$\begin{aligned}\lambda^*(T) = {}&\lambda^*(T \cap A_1) + \cdots \\ &+ \lambda^*(T \cap A_n) + \lambda^*(\text{the rest}) .\end{aligned}$$
 
 The rest still contains everything of $T$ that lies in none of the sets. So it costs at least $\lambda^*(T \setminus A)$, where $A$ is the union of all. This is true for every $n$, and this bound does not depend on $n$. Hence
 
-$$\lambda^*(T) \ge \lambda^*(T \cap A_1) + \lambda^*(T \cap A_2) + \cdots + \lambda^*(T \setminus A) .$$
+$$\begin{aligned}\lambda^*(T) \ge {}&\lambda^*(T \cap A_1) + \lambda^*(T \cap A_2) \\ &+ \cdots + \lambda^*(T \setminus A) .\end{aligned}$$
 
 By (1) the endless sum is at least $\lambda^*(T \cap A)$. So $A$ cuts well. Now choose $T = A$. Nothing lies outside, and we read that the parts of $A$ add up to at most $\lambda^*(A)$. With (1) they add up to it exactly.
 

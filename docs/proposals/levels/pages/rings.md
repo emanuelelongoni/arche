@@ -252,6 +252,7 @@ The quotient by the ideal that the equation generates. More becomes zero than wa
    - *Afterwards the reader can* use units to show that an ideal is the whole ring
    - *Afterwards the reader can* tell a map that can be cancelled from one that is onto
    - *Needs* [What else becomes zero?](#kill): An ideal that contains a unit is everything.
+   - *Leads to* [What does a small field see in a larger one?](fields.md#seen-from-below): A field that is mapped to a ring other than zero therefore stands unchanged inside it, and if the ring is commutative, it becomes a vector space over the field with a product that respects the scalars.
 
 <a id="split-ring"></a>
 

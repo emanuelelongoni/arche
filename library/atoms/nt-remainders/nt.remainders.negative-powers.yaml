@@ -1,0 +1,25 @@
+id: nt.remainders.negative-powers
+kind: statement
+cluster: nt-remainders
+status: draft
+title: When a sum of reciprocal powers has a second factor p
+gist: The numerator of a sum of odd reciprocal powers is always divisible by the prime, and a simple condition decides
+  whether its square divides it too.
+body: |-
+  Let $p$ be an odd prime, let $k\ge1$ be odd, and write
+  $$1+\frac1{2^k}+\frac1{3^k}+\cdots+\frac1{(p-1)^k}=\frac ND$$
+  with positive integers $N$ and $D$ without a common factor. Then $p$ divides $N$, and $p^2$ divides $N$ if and only if $p-1$ does not divide $k+1$ or $p$ divides $k$.
+
+  For $k=1$ the number $p-1$ divides $2$ only for $p=3$. So $p^2$ divides $N$ for every $p\ge5$, as for $\frac{25}{12}$, $\frac{49}{20}$ and $\frac{7381}{2520}$ with $p=5,7,11$. For $p=3$ the sum is $\frac32$. For $k=3$ and $p=5$ the number $4$ divides $k+1$, and the sum is $\frac{2035}{1728}$ with $2035=5\cdot11\cdot37$.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: nt.division.congruence
+  capability: read
+  reason: The numerator is examined modulo a prime and its square.
+relations:
+- relation: generalises
+  target: x.nt.modular.harmonic-numerator
+  reason: The harmonic sum there is the case with exponent one.

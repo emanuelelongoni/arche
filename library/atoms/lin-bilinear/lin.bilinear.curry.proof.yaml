@@ -1,0 +1,49 @@
+id: lin.bilinear.curry.proof
+kind: proof
+cluster: lin-bilinear
+status: draft
+title: The bilinear map in between
+gist: Both sides are descriptions of a bilinear map.
+body: |-
+  *The argument*
+
+  *Step 1.* For a linear $\sigma$ each $\Psi(\sigma)(u)$ is a linear map $V\to W$, $\Psi(\sigma)$ is linear in $u$, and $\Psi$ is linear. The first two statements say that $\sigma(u\otimes v)$ is linear in $v$ and in $u$, which holds because $u\otimes v$ is. The third holds because sums and multiples of maps are formed value by value.
+
+  *Step 2.* The map $\Psi$ is surjective. Let $\theta\colon U\to\operatorname{Hom}(V,W)$ be linear. Then $(u,v)\mapsto\theta(u)(v)$ is bilinear. So there is a linear $\sigma$ with $\sigma(u\otimes v)=\theta(u)(v)$, that is, $\Psi(\sigma)=\theta$.
+
+  *Step 3.* The map $\Psi$ is injective. If $\Psi(\sigma)=0$, then $\sigma(u\otimes v)=0$ for all $u,v$. The map $0$ has the same values on all products, and there is only one linear map with these values. So $\sigma=0$. $\blacksquare$
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+proves: lin.bilinear.curry
+requires:
+- atom: lin.bilinear.exists
+  capability: apply
+  reason: Turn a bilinear map into a linear map on the tensor product.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: For a linear $\sigma$ each $\Psi(\sigma)(u)$ is a linear map $V\to W$, $\Psi(\sigma)$ is linear in $u$,
+    and $\Psi$ is linear.
+  title: The map is well defined
+- id: s2
+  output: The map $\Psi$ is surjective.
+  title: Every value is reached
+  after:
+  - s1
+- id: s3
+  output: The map $\Psi$ is injective.
+  title: Only zero goes to zero
+  after:
+  - s1
+lean:
+  path: lean/Arche/Lessons/First/L2Tensors/Curry.lean
+  declaration: Arche.Lessons.First.L2Tensors.Curry.curry
+  scope: 'For arbitrary vector spaces and the tensor product of lin.tensor.quotient: Ψ(σ)(u)(v) = σ(u ⊗ v) is an
+    isomorphism of vector spaces; for W = K also isomorphisms from the linear maps U ⊗ V → K to the space of bilinear
+    maps U × V → K and from there to Hom(U, V*), which keep the values. The proof follows the three steps, with
+    surjectivity and injectivity from the existence and the uniqueness in lin.bilinear.exists; the case W = K, which
+    the proof in prose does not treat separately, is proved in addition.'

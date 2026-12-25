@@ -728,6 +728,18 @@ In finite dimension over the complex numbers, exactly those that commute with th
    - *Leads to* [Which axes does a map prefer?](#svd): The root of $T^*T$ measures how much a map stretches, and every map is this root followed by a map that keeps lengths.
    - *Leads to* [What do the signs of a real form mean?](#quadratic): The signs of the eigenvalues of a symmetric matrix belong to its quadratic form and do not depend on the basis.
    - *For the writer:* The picture shows the unit circle and its images under an invertible positive matrix and under its square root, both ellipses with the same axes. The second proof about the root, lin.spectral.square-root.proof-by-eigenspaces, is named in the margin. Problem x.lin.spectral.product belongs here. The page asks which of the functions $t\mapsto t^2$ and $t\mapsto\sqrt t$ keeps the order of operators. For the square the answer is no: $A=\begin{pmatrix}1&0\\0&0\end{pmatrix}$ and $B=\begin{pmatrix}2&1\\1&1\end{pmatrix}$ have a positive difference $B-A$, and $B^2-A^2=\begin{pmatrix}4&3\\3&2\end{pmatrix}$ has the determinant $-1$. The page writes positive for what other authors call positive semidefinite.
+6. **What remains of all this when the dimension is infinite?** *(bridge)* 3 atoms.
+   - *Answer:* Everything for which a limit can take the place of a finite sum. If the space has no gaps, a closed subspace has a nearest point to every vector, and each continuous linear map to the numbers is the product with one vector. A self-adjoint operator need not have any eigenvector. If it is compact, that is, if it is almost of finite rank, it has perpendicular eigenvectors and nothing is left over.
+   - *Opening:* The matrix with $1,\frac12,\frac13,\ldots$ on an endless diagonal has an eigenvector for each entry. Multiply the functions on the interval from 0 to 1 by the variable $t$. This looks like a diagonal matrix with one entry for each $t$. Which function is an eigenvector?
+   - *Afterwards the reader can* say which step of a proof in finite dimension uses the dimension, and what replaces it
+   - *Afterwards the reader can* give a self-adjoint operator without an eigenvector
+   - *Afterwards the reader can* recognise a compact operator among diagonal operators
+   - *Needs* [Why has a real symmetric matrix an orthonormal basis of eigenvectors?](#spectral): The proof that looks for a largest value.
+   - *Needs* [How is the shadow of a vector computed?](#nearest): A subspace without a nearest point.
+   - *Leads to* [Which operators are almost finite?](analysis.md#compact-operators): Integral operators are compact, and this is how the theorem is used for functions.
+   - *Leads to* [What does the spectral theorem say for all of them?](analysis.md#spectral-ana): What takes the place of eigenvectors for all self-adjoint operators.
+   - Joins: [What is the nearest point of a subspace?](#nearest) · [Which operators on a Hilbert space have enough eigenvectors?](analysis.md#compact-operators) · [What goes wrong in infinitely many dimensions?](analysis.md#banach)
+   - *For the writer:* An outline for the bridge between linear algebra and analysis. A lane of analysis may change it. The picture shows two columns: on the left the steps of the proof in finite dimension, on the right what replaces each of them. A closed subspace replaces a subspace, a Cauchy sequence replaces a finite basis, and compactness of the operator replaces compactness of the sphere. The page recalls complete spaces and functions with a square that can be integrated in the margin. It needs analysis that the inquiry itself does not need, so it stands at the end and nothing here depends on it.
 
 <a id="svd"></a>
 
@@ -795,8 +807,66 @@ Tensors, exterior powers and the space of subspaces.
 
 ### What does a bilinear map become when it is made linear?
 
-1. **What is a tensor?** 7 atoms.
-   - *Needs, traced:* [How well can a matrix be compressed?](#svd)
+A linear map on a new space, the tensor product, whose elements are sums of products of vectors. Every bilinear map passes through this space in exactly one way, and this property determines the space. Over a field its dimension is the product of the two dimensions. Linear maps between spaces of finite dimension, bilinear forms, traces and spaces over a larger field can all be described by tensors.
+
+*What belongs here.* A reading belongs if it is about the tensor product of two spaces, or of two modules, and about the maps on it. Alternating products belong with grassmann, and permutations of many factors with tensor-symmetry. Which exact sequences survive a tensor product belongs with modules-first.
+
+1. **What is a tensor?** 4 atoms.
+   - *Answer:* An element of a space made for one purpose: every bilinear map on two spaces becomes a linear map on it, in exactly one way. The space is built from formal sums of pairs by setting equal what bilinearity requires to be equal. How it is built can then be forgotten, because any two spaces that serve the purpose are matched by exactly one isomorphism that sends the product of $u$ and $v$ in one to their product in the other.
+   - *Opening:* The area of a rectangle is its length times its width. Double the length and the area doubles. Double both and it is four times as large. So the area is not a linear function of the pair. Is there a space in which the pair has a place and the area is linear?
+   - *Afterwards the reader can* decide whether a map of two arguments is linear, bilinear or neither
+   - *Afterwards the reader can* define a linear map on a tensor product by its values on products, and check that this is allowed
+   - *Afterwards the reader can* prove that two spaces are isomorphic by comparing what they are for
+   - *Needs* [What may a linear map do on a basis?](#basis): Linear maps can be given on a basis.
+   - *Leads to* [How does one calculate with products that nobody has built?](categories.md#uniqueness): Products are also determined by the maps they are for. The argument for uniqueness is the same, and a theorem covers both.
+   - *For the writer:* The picture shows a triangle of three maps: from the pairs to the tensors, from the tensors to a space, and the bilinear map as the way around. The idea of a universal property is met here in linear algebra. The construction comes right after the definition, before the statement that products span. The page says once that $1$ stands for the identity map. It says that the sign $\otimes$ and the word product do not mean that two tensors are multiplied.
+2. **How many products does a tensor need?** 2 atoms.
+   - *Answer:* As many as the rank of its matrix. In bases of the two spaces a tensor is a table of numbers, and products of two vectors are the tables of rank at most one. If both spaces have dimension at least two, some tensors are not products. A shortest sum is recognised by independent vectors on both sides.
+   - *Opening:* A table with two rows and two columns holds the numbers $3,6$ and $5,10$. It is enough to write down $3,5$ and $1,2$ and to multiply. For which tables is this possible, and what is to be done with the others?
+   - *Afterwards the reader can* compute the dimension of a tensor product and find a basis
+   - *Afterwards the reader can* decide whether a tensor is a product of two vectors
+   - *Afterwards the reader can* write a tensor as a shortest sum of products
+   - *Afterwards the reader can* count the products over a finite field
+   - *Needs* [What is a tensor?](#tensors): The tensor product and maps on it.
+   - *Needs* [Why is the row rank the column rank?](#rank): The rank is the least width of a factorisation.
+   - *Leads to* [How well can a matrix be compressed?](#svd): Which sum of $k$ products is nearest to a given table?
+   - *Leads to* [What is entanglement?](physics.md#entangled): States of two systems that are not products. That they exist refutes the claim on this page.
+   - *For the writer:* The picture shows a table as the product of a column and a row, and beside it a table as a sum of two such products. The page shows parts (a) of the theorem on bases. Parts (b) and (c) are read on the next page. In the example on tensors that are not products only the first half is needed here. The part on matrix multiplication is a view ahead and is read as a formula with seven products: for three factors no method is known that always finds the least number quickly. Problem x.lin.bilinear.products belongs here.
+3. **How does a linear map become a tensor?** 3 atoms.
+   - *Answer:* A functional and a vector together give a map: measure with the functional, and multiply the vector by the result. In finite dimension every linear map is a sum of such maps, so the maps are the tensors of the dual space with the target. For a map from a space to itself, letting each functional act on its own vector gives the trace, without a basis. A map of two arguments can also take them one after the other.
+   - *Opening:* Add the diagonal entries of a matrix. In another basis the entries usually change, and this sum never does. Why?
+   - *Afterwards the reader can* write a linear map as a sum of functionals times vectors
+   - *Afterwards the reader can* compute a trace without choosing a basis, and find with it the dimension of the image of a projection in characteristic zero
+   - *Afterwards the reader can* pass between a bilinear form and a map to the dual space
+   - *Afterwards the reader can* say which linear maps are tensors in infinite dimension
+   - *Needs* [How many products does a tensor need?](#tensors): Bases of tensor products.
+   - *Needs* [Which measurements read off the coordinates?](#dual): Functionals and coordinates.
+   - *Leads to* [What does it mean to be free on something?](categories.md#free-forget): The tensor product with a fixed space and the linear maps from it belong together as an adjunction. A theorem there covers this case.
+   - *Leads to* [Why are characters orthogonal?](groups.md#characters): Over the complex numbers the dimension of a space of fixed vectors is the trace of a projection.
+   - *Leads to* [What does a form say without lengths?](#nearest): A bilinear form is a map from a space to its dual, and it is nondegenerate in finite dimension if this map is an isomorphism.
+   - *For the writer:* The picture shows a map as two boxes, a functional that takes a vector in and a vector that comes out, joined by a number. For the trace the output is led back to the input. The page says that in infinite dimension a map comes from a tensor, and has a trace in this sense, only if its image has finite dimension. The idea of duality is met again.
+4. **What does a tensor product do to maps?** 2 atoms.
+   - *Answer:* Two maps act side by side, one on each factor. Ranks and traces are multiplied. A product of an eigenvalue of $f$ and one of $g$ is an eigenvalue of $f\otimes g$, and their sum is one of $f\otimes1+1\otimes g$. If one factor is a larger field, a space becomes a space over that field with the same bases, and a matrix stays the same matrix.
+   - *Opening:* The number $\sqrt2$ is a root of $t^2-2$, and $\sqrt3$ is a root of $t^2-3$. Find a polynomial with integer coefficients that has the root $\sqrt2+\sqrt3$, without guessing.
+   - *Afterwards the reader can* write down the matrix of a tensor product of two maps, and compute its rank, trace and determinant
+   - *Afterwards the reader can* find a polynomial with rational coefficients for a sum or a product of two algebraic numbers
+   - *Afterwards the reader can* extend a real space and its operators to the complex numbers
+   - *Afterwards the reader can* decide when a matrix equation $AX-XB=C$ has exactly one solution
+   - *Needs* [How does a linear map become a tensor?](#tensors): Maps as tensors, and the trace.
+   - *Needs* [Which lines does a map keep?](#invariant): Eigenvectors and eigenvalues.
+   - *Leads to* [How is a character table filled in?](groups.md#characters): The trace of a tensor product of two representations is the product of their characters.
+   - *Leads to* [How do degrees multiply?](fields.md#adjoin): The same matrices show that sums and products of algebraic numbers are algebraic.
+   - *For the writer:* The picture shows the four by four matrix of the opening as a table of blocks. The page explains that $\otimes_K$ names the field over which the product is formed, and that a number stands for that multiple of the identity. It checks the polynomial of the opening by squaring twice. Problem x.lin.bilinear.equation belongs here.
+5. **What changes over a ring?** 2 atoms.
+   - *Answer:* The construction and the universal property stay, and the bases go. Without a basis a tensor product of two groups can be zero although neither group is. If the ring is not commutative, the scalar crosses from the right of one factor to the left of the other. The rule for taking two arguments one after the other holds in this generality.
+   - *Opening:* Find a map from pairs, a class modulo 2 and a class modulo 3, to some abelian group, that is additive in each argument. The map that is always zero is one. Is there another?
+   - *Afterwards the reader can* compute the tensor product of two finite cyclic groups
+   - *Afterwards the reader can* define maps on a tensor product of modules by balanced maps
+   - *Afterwards the reader can* keep left and right apart over a ring that is not commutative
+   - *Needs* [What is a tensor?](#tensors): The construction and its universal property over a field.
+   - *Needs* [How does a linear map become a tensor?](#tensors): One argument after the other.
+   - *Leads to* [What does a tensor product keep, and what does it destroy?](rings.md#modules-first): Which maps stay injective when a factor is added.
+   - *For the writer:* The picture shows a scalar that crosses the sign $\otimes$ from right to left. The construction comes right after the definition of balanced maps. The page begins with abelian groups: such a group is a module over the integers by repeated addition, and a map that is additive in each argument is balanced over them. There no left and right is needed, and the example with 2 and 3 comes first. The general case follows with the same words. The letter $K$ is not used for a subgroup on the page, because it was the field before. The remarks on a printed book are left out. Problem x.mod.exact.cyclic-hom belongs here and gives the product of any two finite cyclic groups.
 
 <a id="grassmann"></a>
 

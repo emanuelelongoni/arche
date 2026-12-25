@@ -2,6 +2,8 @@ id: lin.tensor.quotient
 kind: construction
 cluster: tensor
 status: draft
+title: The tensor product as a quotient
+gist: Take formal combinations of pairs, and set equal what bilinearity requires to be equal.
 body: |-
   *Idea.* Start from a space in which the pairs $(u, v)$ satisfy no relation at all, and impose exactly the relations that bilinearity asks for.
 
@@ -40,26 +42,25 @@ requires:
   reason: S is the span of the two families of vectors.
 - atom: grp.cosets.quotient-group
   capability: read
-  reason: Read the cosets z + S, the test for equal cosets by a difference, and the addition of cosets. The
-    scaling of cosets is checked in the text.
+  reason: Read the cosets z + S, the test for equal cosets by a difference, and the addition of cosets. The scaling
+    of cosets is checked in the text.
 - atom: lin.tensor.universal
   capability: read
   reason: Recognise the two identities for elementary tensors as bilinearity.
 relations:
 - relation: illuminates
   target: lin.singular.simple
-  reason: That definition uses a canonical bilinear map into E ⊗ F for real spaces and takes it as given. This
-    construction supplies such a map over any field.
+  reason: That definition uses a canonical bilinear map into E ⊗ F for real spaces and takes it as given. This construction
+    supplies such a map over any field.
 - relation: same-idea-as
   target: mod.tor.tensor
-  reason: That tensor product over ℤ is also given by generators a ⊗ x and the bilinearity relations. Here the
-    scalars form a field and act on both factors from the same side.
+  reason: That tensor product over ℤ is also given by generators a ⊗ x and the bilinearity relations. Here the scalars
+    form a field and act on both factors from the same side.
 lean:
   path: lean/Arche/Lessons/Linear/Tensor.lean
   declaration: Arche.Lessons.Linear.Tensor.construction
-  scope: >-
-    The check that scaling of cosets does not depend on the representative, for the subspace S of the
-    construction, and the last paragraph, that (u, v) ↦ u ⊗ v is bilinear, because each vector that spans S is
-    zero in the quotient. The first is scaling_well_defined, for any subspace of any vector space, and the
-    second is tmul_bilinear. The same file defines relations, Tensor and tmul, which are the two families of
-    vectors, the quotient and the elementary tensor. Mathlib's TensorProduct is not used.
+  scope: The check that scaling of cosets does not depend on the representative, for the subspace S of the construction,
+    and the last paragraph, that (u, v) ↦ u ⊗ v is bilinear, because each vector that spans S is zero in the quotient.
+    The first is scaling_well_defined, for any subspace of any vector space, and the second is tmul_bilinear. The
+    same file defines relations, Tensor and tmul, which are the two families of vectors, the quotient and the elementary
+    tensor. Mathlib's TensorProduct is not used.

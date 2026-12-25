@@ -317,3 +317,11 @@ import Arche.Developments.PointsWithoutOrigin.Claim4
 import Arche.Developments.PointsWithoutOrigin.Claim5
 import Arche.Developments.PointsWithoutOrigin.Claim6
 import Arche.Developments.PointsWithoutOrigin.Claim7
+import Arche.Developments.AddingAndScaling.Claim1
+import Arche.Developments.AddingAndScaling.Claim2
+import Arche.Developments.AddingAndScaling.Claim3
+import Arche.Developments.AddingAndScaling.Claim4
+import Arche.Developments.AddingAndScaling.Claim5
+import Arche.Developments.AddingAndScaling.Claim6
+import Arche.Developments.AddingAndScaling.Claim7
+import Arche.Developments.AddingAndScaling.Claim8

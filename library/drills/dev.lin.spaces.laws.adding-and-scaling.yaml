@@ -1,0 +1,299 @@
+owner: dev.lin.spaces.laws.adding-and-scaling
+piles:
+- name: two-lists
+  title: Two lists instead of all
+  show: 2
+  place: after "It works for all."
+  note: '*What goes along?* If a claim is an equation, and both sides respect sums and multiples, two lists speak for all
+    others. If not, they may be bad witnesses. Look at the claim first, and only then at the numbers.'
+  items:
+  - id: dev.lin.spaces.laws.adding-and-scaling/first-six
+    marks: {purpose: check-on-two-lists, capability: apply, about: [lin.spaces.eg-recurrence], needs: [], world: sequences,
+      load: 2, belief: One must try many lists to be sure.}
+    form: numbers
+    question: In a list of numbers each term, from the third on, is the sum of the two before it. The sum of the first six
+      terms is always the same multiple of one of the terms.
+    rows:
+    - Which multiple?
+    - Of which term? Give its place, counted from $1$.
+    answer:
+    - 4
+    - 5
+    explanation: 'Test the list $1, 0, 1, 1, 2, 3$ with the sum $8$, and the list $0, 1, 1, 2, 3, 5$ with the sum $12$.
+      The fifth terms are $2$ and $3$, and $8 = 4 \cdot 2$, $12 = 4 \cdot 3$. Every other list of this kind is $x$ times
+      the first plus $y$ times the second, and both "the sum of the first six" and "four times the fifth" go along with
+      that. No other place and factor will do: the quotient of the two sums is $2 : 3$, and only the fifth terms have it.'
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/AddingAndScaling.lean
+      declaration: Arche.Drills.Items.AddingAndScaling.first_six
+      scope: For every list of real numbers of this kind the sum of the first six terms is 4 times the fifth term, and for
+        no other real factor and no other place, however late, is this always so. The sum is also 4 times the fifth term
+        in every commutative group. The two test lists with the sums 8 and 12, the way every list is made of them, and the
+        claim that only the fifth terms stand in their ratio are proved too.
+  - id: dev.lin.spaces.laws.adding-and-scaling/goes-along
+    marks: {purpose: check-on-two-lists, capability: recognise, about: [lin.maps.linear], needs: [], world: sequences, load: 2,
+      belief: What holds for the two basic lists holds for all.}
+    form: choice
+    many: true
+    question: Let $a_1, a_2, a_3, \dots$ be a list of real numbers with $a_{n+2} = a_{n+1} + a_n$ for all $n \ge 1$. Each
+      of these four claims is true for the list $1, 0, 1, 1, 2, \dots$ and for the list $0, 1, 1, 2, 3, \dots$. Which of
+      them are true for every list of this kind?
+    options:
+    - $a_1 + a_4 = 2a_3$
+    - $a_1a_2 = 0$
+    - $|a_3| = |a_1| + |a_2|$
+    - $a_1 + a_2 + a_3 + a_4 + a_5 = a_7 - a_2$
+    notes:
+    - ''
+    - Try the list that starts with $1, 1$.
+    - Try a list that starts with $1, -1$.
+    - ''
+    answer:
+    - 0
+    - 3
+    explanation: The first and the last say that two linear maps agree. They agree on two lists of which all others are
+      made, so they agree everywhere. The other two claims contain a product and absolute values, which do not go along
+      with sums. For the list $1, -1, 0, -1, \dots$ we have $a_1a_2 = -1$, and $|a_3| = 0$ while $|a_1| + |a_2| = 2$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/AddingAndScaling.lean
+      declaration: Arche.Drills.Items.AddingAndScaling.goes_along
+      scope: All four claims are true for the two basic lists. The first and the last are proved for every list of real
+        numbers of this kind, and the other two are refuted by the lists that start with 1, 1 and with 1, -1. That products
+        and absolute values do not go along with sums is the reason given in the prose, and is not a statement of its own.
+- name: places
+  title: One place at a time
+  show: 1
+  place: before "Parts that are closed"
+  note: '*An old friend.* Sets can be added too, if one writes them as functions. Forget for a moment what a union is, and
+    look at one place after the other.'
+  items:
+  - id: dev.lin.spaces.laws.adding-and-scaling/sets-as-functions
+    marks: {purpose: add-subsets, capability: apply, about: [lin.spaces.functions], needs: [], world: subsets of a finite
+        set, load: 2, belief: The sum of two sets is their union.}
+    form: numbers
+    question: Write a subset of $\{1, 2, 3, 4, 5\}$ as a function on these five numbers, with the value $1$ on the subset
+      and $0$ elsewhere. The values are taken in the field with two elements, where $1 + 1 = 0$. So two subsets have a sum.
+      Let $A = \{1, 2, 3\}$, $B = \{2, 3, 4\}$ and $C = \{1, 4, 5\}$. How many elements has
+    rows:
+    - $A + B$?
+    - $A + A$?
+    - $A + B + C$?
+    answer:
+    - 2
+    - 0
+    - 1
+    explanation: 'At each place one counts how many of the sets contain it, and keeps only whether this number is odd. $A
+      + B = \{1, 4\}$: the elements that lie in exactly one of the two. $A + A$ is empty, so every set is its own negative.
+      And $A + B + C = \{1, 4\} + \{1, 4, 5\} = \{5\}$.'
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/AddingAndScaling.lean
+      declaration: Arche.Drills.Items.AddingAndScaling.sets_as_functions
+      scope: The three sums have 2, 0 and 1 elements; they are {1, 4}, the empty set and {5}. For subsets of any set, a
+        sum of finitely many has the value 1 exactly at the elements that lie in an odd number of them, and every subset
+        is its own negative.
+- name: closed
+  title: Closed or not
+  show: 2
+  place: after "it contains every sum"
+  note: '*Find the way out.* To show that a set is not a subspace, one sum or one multiple that leaves it is enough. Zero
+    is often the quickest thing to look at.'
+  items:
+  - id: dev.lin.spaces.laws.adding-and-scaling/which-subspaces
+    marks: {purpose: recognise-a-subspace, capability: recognise, about: [lin.spaces.subspace-test], needs: [], world: functions,
+      load: 2, belief: Every natural class of functions is a subspace.}
+    form: choice
+    many: true
+    question: 'Which of these sets of functions $f : \mathbb{R} \to \mathbb{R}$ are subspaces of the space of all functions
+      $\mathbb{R} \to \mathbb{R}$ over the real numbers?'
+    options:
+    - Those with $f(0) = 0$
+    - Those with $f(0) = 1$
+    - Those with $f(-x) = f(x)$ for all $x$
+    - Those with $f(x) \le f(y)$ whenever $x \le y$
+    - Those with values between two bounds, which may depend on $f$
+    notes:
+    - ''
+    - Is the zero function among them?
+    - ''
+    - Multiply by $-1$.
+    - ''
+    answer:
+    - 0
+    - 2
+    - 4
+    explanation: 'The three subspaces are not empty, and with $f$ and $g$ they contain every $f + rg$: if $|f| \le c$ and
+      $|g| \le d$, then $|f + rg| \le c + |r|d$. The functions with $f(0) = 1$ do not contain the zero function. The increasing
+      functions contain $f(x) = x$, but not its multiple $-x$.'
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/AddingAndScaling.lean
+      declaration: Arche.Drills.Items.AddingAndScaling.which_subspaces
+      scope: 'For the functions from the real numbers to the real numbers it is proved that the first, third and fifth set
+        are subspaces and that the second and fourth are not, with the reasons of the explanation: the zero function, the
+        functions x and -x, and the bound c + |r|d.'
+  - id: dev.lin.spaces.laws.adding-and-scaling/only-sums
+    marks: {purpose: recognise-a-subspace, capability: explain, about: [lin.spaces.subspace-test], needs: [], world: field
+        with p elements, load: 2, belief: Multiples must always be checked separately.}
+    form: yesno
+    question: Let $p$ be a prime number, and let $K$ be the field of the remainders $0, 1, \dots, p - 1$ on division by
+      $p$. Let $S$ be a non-empty subset of a vector space over $K$ that contains $v + w$ for all $v$ and $w$ in $S$. Must
+      $S$ be a subspace?
+    answer: true
+    explanation: 'Over this field a multiple is a repeated sum: $rv = v + \dots + v$ with $r$ summands, for $r = 1, \dots,
+      p - 1$. So $S$ contains these multiples. It also contains $v + (p - 1)v = pv = 0v = 0$. Over the rational numbers
+      the answer would be no: the numbers $1, 2, 3, \dots$ are closed under sums.'
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/AddingAndScaling.lean
+      declaration: Arche.Drills.Items.AddingAndScaling.only_sums
+      scope: For every prime number p and every vector space over the field with p elements, each non-empty subset that
+        is closed under sums is a subspace. That multiples are repeated sums, that v + (p - 1)v = 0, and the counterexample
+        1, 2, 3, ... over the rational numbers are proved too.
+- name: zero
+  title: Divide with care
+  show: 1
+  place: before "Can every group be scaled?"
+  note: '*Look for the hidden division.* A proof that uses only adding and multiplying works in many places. One that divides
+    asks for more, and does not always say so.'
+  items:
+  - id: dev.lin.spaces.laws.adding-and-scaling/cancel-the-vector
+    marks: {purpose: zero-times-something, capability: explain, about: [lin.spaces.zero-laws], needs: [], world: any vector
+        space, load: 2, belief: A common factor can always be cancelled.}
+    form: fault
+    question: 'Someone claims: *if $r$ and $s$ are scalars and $v$ is a vector of a vector space with $rv = sv$, then $r
+      = s$.* Which is the first line that does not follow?'
+    lines:
+    - 'Subtract $sv$ on both sides: $rv - sv = 0$.'
+    - So $(r - s)v = 0$.
+    - So $r - s = 0$.
+    - Hence $r = s$.
+    answer: 2
+    explanation: From $(r - s)v = 0$ it follows that $r - s = 0$ or $v = 0$. If $v = 0$, then $rv = sv$ for all $r$ and
+      $s$. For $v \neq 0$ the claim is true.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/AddingAndScaling.lean
+      declaration: Arche.Drills.Items.AddingAndScaling.cancel_the_vector
+      scope: 'For every vector space over every field the first, second and fourth line follow from what stands before them,
+        and the third does not: the zero vector gives a counterexample in each space. For a vector that is not zero the
+        claim is proved.'
+- name: groups
+  title: What the addition allows
+  show: 2
+  place: before "Fewer scalars"
+  note: '*Nobody can choose this.* However a field may scale the elements, twice $v$ is $v + v$ and three times $v$ is $v
+    + v + v$. See what that demands.'
+  items:
+  - id: dev.lin.spaces.laws.adding-and-scaling/which-can-be-scaled
+    marks: {purpose: scale-a-group, capability: explain, about: [lin.spaces.false-every-group], needs: [], world: finite
+        commutative groups, load: 3, belief: With a clever definition every commutative group becomes a vector space.}
+    form: choice
+    many: true
+    question: These commutative groups are written with addition. For which of them are there a field $K$ and a scaling
+      that make the group, with this addition, a vector space over $K$?
+    options:
+    - The remainders on division by $5$
+    - The remainders on division by $6$
+    - The remainders on division by $9$
+    - The pairs of remainders on division by $3$, added place by place
+    notes:
+    - ''
+    - What is $2$ times the remainder $3$?
+    - What is $3$ times the remainder $3$?
+    - ''
+    answer:
+    - 0
+    - 3
+    explanation: 'The remainders by $5$ are a field, and so a space over themselves. The pairs are the columns with two
+      entries over the field with three elements. In any field let $2 = 1 + 1$ and $3 = 1 + 1 + 1$, so that $2v = v + v$
+      and $3v = v + v + v$. Now let $v$ be the remainder $1$ in one of the other two groups. By $6$: $2(3v) = 6v = 0$ and
+      $3v \neq 0$, so $2 = 0$ in the field. But then $2v = 0$, which is false. By $9$: $3(3v) = 0$ and $3v \neq 0$, so $3
+      = 0$ in the field, and then $3v = 0$, which is false.'
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/AddingAndScaling.lean
+      declaration: Arche.Drills.Items.AddingAndScaling.which_can_be_scaled
+      scope: A field and a scaling exist for the remainders by 5 and for the pairs of remainders by 3. For the remainders
+        by 6 and by 9 no field and no scaling exist, whatever the field, by the steps of the explanation.
+  - id: dev.lin.spaces.laws.adding-and-scaling/scale-the-integers
+    marks: {purpose: scale-a-group, capability: explain, about: [lin.spaces.false-every-group], needs: [], world: integers,
+      load: 2, belief: The whole numbers are the simplest vector space.}
+    form: yesno
+    question: Take the whole numbers $\dots, -1, 0, 1, 2, \dots$ with their usual addition. Is there any field that can
+      scale them, so that they become a vector space?
+    answer: false
+    explanation: Let $2$ be the element $1 + 1$ of the field. If $2 \neq 0$, then $w = 2^{-1} \cdot 1$ would be a whole
+      number with $w + w = 1$. If $2 = 0$, then $1 + 1 = 0$ among the whole numbers. Both are false.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/AddingAndScaling.lean
+      declaration: Arche.Drills.Items.AddingAndScaling.scale_the_integers
+      scope: No field and no scaling make the whole numbers with their usual addition a vector space, whatever the field.
+        Both cases of the explanation, 2 = 0 and 2 not 0 in the field, are proved.
+- name: fewer
+  title: Real or complex
+  show: 2
+  place: before "Why eleven?"
+  note: '*Which scalars?* A map is never linear by itself, but over a field. Try a scalar that only the larger field has,
+    on both sides of the equation.'
+  items:
+  - id: dev.lin.spaces.laws.adding-and-scaling/conjugate-and-others
+    marks: {purpose: linear-over-which-field, capability: recognise, about: [lin.spaces.larger-field], needs: [complex-numbers],
+      world: complex numbers, load: 2, belief: Whatever is linear over the real numbers is linear over the complex numbers.}
+    form: choice
+    many: true
+    question: Which of these maps $\mathbb{C} \to \mathbb{C}$ are linear over the real numbers, but not over the complex
+      numbers?
+    options:
+    - The conjugate, $x + iy \mapsto x - iy$, for real $x$ and $y$
+    - $z \mapsto (2 + i)z$
+    - The real part, $x + iy \mapsto x$
+    - $z \mapsto z + 1$
+    notes:
+    - ''
+    - Is it linear over $\mathbb{C}$?
+    - ''
+    - Where does it send $0$?
+    answer:
+    - 0
+    - 2
+    explanation: The first three respect sums and real multiples. For a map $T$ that is linear over $\mathbb{C}$, $T(i)
+      = iT(1)$. The conjugate of $i$ is $-i$, while $i$ times the conjugate of $1$ is $i$. The real part of $i$ is $0$,
+      while $i$ times the real part of $1$ is $i$. Multiplication by $2 + i$ is linear over both. And $z \mapsto z + 1$
+      is linear over neither, since it sends $0$ to $1$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/AddingAndScaling.lean
+      declaration: Arche.Drills.Items.AddingAndScaling.conjugate_and_others
+      scope: For each of the four maps it is proved whether it is linear over the real numbers and whether it is linear
+        over the complex numbers. The values at 1 and i that the explanation uses are proved too.
+  - id: dev.lin.spaces.laws.adding-and-scaling/root-two
+    marks: {purpose: linear-over-which-field, capability: recognise, about: [lin.spaces.larger-field], needs: [], world: a
+        field between, load: 2, belief: Whatever is linear over the smaller field is linear over the larger one.}
+    form: choice
+    question: The numbers $a + b\sqrt2$ with rational $a$ and $b$ form a field $L$. Which map $L \to L$ is linear over the
+      rational numbers, but not over $L$?
+    options:
+    - $z \mapsto \sqrt2\,z$
+    - $a + b\sqrt2 \mapsto a - b\sqrt2$ for rational $a$ and $b$
+    - $z \mapsto z^2$
+    - $z \mapsto z + 1$
+    notes:
+    - Is it linear over $L$?
+    - ''
+    - Compare the values at $1$ and at $1 + 1$.
+    - Where does it send $0$?
+    answer: 1
+    explanation: The map $a + b\sqrt2 \mapsto a - b\sqrt2$ respects sums and rational multiples. But it sends $\sqrt2 \cdot
+      1$ to $-\sqrt2$, and $\sqrt2$ times the value at $1$ is $\sqrt2$. Multiplication by a fixed element is linear over
+      $L$. Squaring does not respect sums, and adding $1$ does not send $0$ to $0$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/AddingAndScaling.lean
+      declaration: Arche.Drills.Items.AddingAndScaling.root_two
+      scope: The numbers a + b√2 with rational a and b are proved to be a field L, and the map that sends a + b√2 to a -
+        b√2 is proved to be well defined. It is linear over the rational numbers and not over L; multiplication by √2 is
+        linear over both, squaring and adding 1 over neither.

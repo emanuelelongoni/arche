@@ -1,0 +1,127 @@
+# The mathematics that the reading states in its own prose and that no atom holds, with its certificates (R16).
+- id: m1
+  place: The opening and "Two lists speak for all"
+  claim: Let K be a commutative ring (the integers, or any field). Call a sequence a_1, a_2, ... in K good if a_{n+2} = a_{n+1} + a_n for all n >= 1. Sums
+    and multiples of good sequences are good. Let E and F be the good sequences that start with 1, 0 and with 0, 1. For all x, y the sequence xE + yF is
+    the only good sequence that starts with x, y. The first ten terms of E have the sum 55 and its seventh term is 5; for F these are 88 and 8. In every
+    good sequence the sum of the first ten terms is 11 times the seventh.
+  lean:
+    path: lean/Arche/Developments/AddingAndScaling/Claim1.lean
+    declaration: Arche.Developments.AddingAndScaling.Claim1.certificate
+    scope: All parts of the claim, for every commutative ring K. A sequence is a function on 0, 1, 2, ..., so its term number k + 1 is the value at k.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m2
+  place: '"What was used", last paragraph'
+  claim: If two linear maps on the space of good sequences over a field agree on E and on F, they are equal. The sum of the first ten terms, and 11 times
+    the seventh term, are linear maps on that space.
+  lean:
+    path: lean/Arche/Developments/AddingAndScaling/Claim2.lean
+    declaration: Arche.Developments.AddingAndScaling.Claim2.certificate
+    scope: 'For every field K: two linear maps from the space of good sequences into any vector space over K that agree on E and on F are equal, and the
+      sum of the first ten terms and 11 times the seventh term are linear maps from that space to K. A sequence is a function on 0, 1, 2, ..., so its term
+      number k + 1 is the value at k.'
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m3
+  place: The picture of four parts of the plane, and "Two subspaces have a part in common"
+  claim: 'In the plane R^2: a line through 0 is a subspace. A line that does not pass through 0 is not, since it lacks 0. The quarter with x >= 0 and y
+    >= 0 contains 0 and is closed under sums, but not under multiples. The union of the two axes contains 0 and is closed under multiples, but not under
+    sums. In any space the intersection of any family of subspaces is a subspace, and the triples with x + y + z = 0 and x = 2y form one.'
+  lean:
+    path: lean/Arche/Developments/AddingAndScaling/Claim3.lean
+    declaration: Arche.Developments.AddingAndScaling.Claim3.certificate
+    scope: All parts of the claim. A line is given by a point and a direction that is not 0; it is a subspace if it contains 0 and not a subspace otherwise.
+      The statements on intersections (of any family, also an empty or infinite one) and on the triples are proved over every field.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m4
+  place: '"What the rules say about zero", the pause'
+  claim: Let whole numbers multiply the remainders on division by 6. Then 1v = v, (rs)v = r(sv), (r + s)v = rv + sv and r(v + w) = rv + rw hold for all
+    whole numbers r, s and all remainders v, w, and 2 times the remainder 3 is 0, although neither 2 nor the remainder 3 is 0.
+  lean:
+    path: lean/Arche/Developments/AddingAndScaling/Claim4.lean
+    declaration: Arche.Developments.AddingAndScaling.Claim4.certificate
+    scope: All parts of the claim, where whole numbers are all integers, negative ones included. The multiple of a remainder is the remainder of the product.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m5
+  place: '"Fewer scalars", with its picture'
+  claim: Over the complex numbers every complex number is a multiple of 1, and every one is a multiple of 1 + i/2. Over the real numbers the multiples of
+    1 are exactly the real numbers, and these are a subspace of C over R but not over C. Over the real numbers i(1 + i/2) is not a multiple of 1 + i/2.
+  lean:
+    path: lean/Arche/Developments/AddingAndScaling/Claim5.lean
+    declaration: Arche.Developments.AddingAndScaling.Claim5.certificate
+    scope: All parts of the claim. The real numbers are treated as the part of the complex numbers that is the image of the usual inclusion.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m6
+  place: '"Why eleven?"'
+  claim: Let K be the field with eleven elements. The sequence 1, l, l^2, ... with l in K satisfies the rule a_{n+2} = a_{n+1} + a_n exactly when l^2 =
+    l + 1; this holds for l = 4 and l = 8 and for no other l in K. No rational number satisfies it. Every sequence in K with the rule is p 4^n + q 8^n for
+    exactly one pair p, q. We have 4^10 = 8^10 = 1; the powers 8^0, ..., 8^9 are ten different elements; the ten powers of 4 and the ten powers of 8 each
+    have the sum 0. So any ten consecutive terms of a sequence in K with the rule have the sum 0, and any ten consecutive terms of a sequence of integers
+    with the rule have a sum divisible by 11. Among the remainders by 14, 7 times 2 is 0.
+  lean:
+    path: lean/Arche/Developments/AddingAndScaling/Claim6.lean
+    declaration: Arche.Developments.AddingAndScaling.Claim6.certificate
+    scope: All parts of the claim, where the field with eleven elements is the set of remainders on division by 11. That every other field with eleven elements
+      is a copy of it is not proved. Sequences start with the term number 0.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m7
+  place: The problem "Why the seventh?"
+  claim: Let a_1, a_2, ... be a sequence in a commutative ring with a_{n+2} = a_{n+1} + a_n. Then a_1 + ... + a_10 = a_12 - a_2 = 11 a_7. Let l be an element
+    of a field with l^2 = l + 1. Then l is not 0, l^5 = 5l + 3, l^(-1) = l - 1, l^(-2) = 2 - l, l^(-3) = 2l - 3, l^(-4) = 5 - 3l, l^(-5) = 5l - 8, and l^5
+    - l^(-5) = 11. In the real numbers the solutions are exactly (1 + sqrt 5)/2 and (1 - sqrt 5)/2, they are different, and every sequence of real numbers
+    with the rule is p times the powers of the first plus q times the powers of the second.
+  lean:
+    path: lean/Arche/Developments/AddingAndScaling/Claim7.lean
+    declaration: Arche.Developments.AddingAndScaling.Claim7.certificate
+    scope: 'All parts of the claim: the sums over every commutative ring, the powers of l in every field, and the two solutions and the sequences in the
+      real numbers. A sequence is a function on 0, 1, 2, ..., so its term number k + 1 is the value at k.'
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m8
+  place: The problem "The hundredth Fibonacci number"
+  claim: Let F_0 = 0, F_1 = 1 and F_{n+2} = F_{n+1} + F_n. Then F_{n+10} and F_n have the same remainder on division by 11, F_100 is divisible by 11, F_101
+    and F_102 are not, and F_n has the same remainder as 8 * 4^n + 3 * 8^n for every n; 8 and 3 are the only such numbers from 0 to 10. F_100 has 21 digits.
+  lean:
+    path: lean/Arche/Developments/AddingAndScaling/Claim8.lean
+    declaration: Arche.Developments.AddingAndScaling.Claim8.certificate
+    scope: All parts of the claim, for the sequence of natural numbers that is given by F_0 = 0, F_1 = 1 and the rule. The number of digits is the number
+      of decimal digits.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer

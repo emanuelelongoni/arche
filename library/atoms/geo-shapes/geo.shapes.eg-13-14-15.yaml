@@ -35,6 +35,9 @@ requires:
 - atom: geo.plane.euler-line
   capability: apply
   reason: Three of the centres are tied by one equation.
+- atom: geo.triangles.euler-distance
+  capability: compare
+  reason: The distance of the two centres is checked with the formula of Euler.
 relations:
 - relation: illuminates
   target: geo.plane.euler-line

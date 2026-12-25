@@ -40,6 +40,12 @@ requires:
 - atom: x.geo.motions.right-angle
   capability: apply
   reason: The points that see a segment at a right angle lie on the sphere around its midpoint.
+- atom: geo.shapes.sphere
+  capability: compare
+  reason: On the sphere of shapes the same probabilities are areas of caps.
+- atom: geo.shapes.parts
+  capability: compare
+  reason: The two arrows used here are the two parts in other coordinates.
 parts:
 - id: argument
   title: The argument

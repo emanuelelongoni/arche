@@ -1,0 +1,164 @@
+owner: dev.lin.numeric.orthogonal.error-carried-back
+piles:
+- name: turn
+  title: Turn two rows
+  show: 2
+  place: after "all vectors and all angles"
+  note: '*Let the first column fix the angle.* All other columns, and the right side too, must then follow. Afterwards look
+    which rows are touched by a rotation, and what happens to zeros that stand there already.'
+  items:
+  - id: dev.lin.numeric.orthogonal.error-carried-back/turn-a-vector
+    marks: {purpose: make-a-zero, capability: apply, about: [lin.numeric.rotation], needs: [], world: the plane, load: 1,
+      belief: Only the first column changes.}
+    form: numbers
+    question: A rotation of the plane sends $(3, 4)$ to $(r, 0)$ with $r > 0$, and $(5, 10)$ to $(p, q)$. Find the three
+      numbers.
+    rows:
+    - $r$
+    - $p$
+    - $q$
+    answer:
+    - 5
+    - 11
+    - 2
+    explanation: 'The length of $(3, 4)$ is $5$, so $c = \frac35$ and $s = \frac45$. The rotation sends $(x, y)$ to $(cx
+      + sy,\ cy - sx)$. For $(5, 10)$ this is $(3 + 8,\ 6 - 4)$. Check: $25 + 100 = 121 + 4$.'
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/ErrorCarriedBack.lean
+      declaration: Arche.Drills.Items.ErrorCarriedBack.turn_a_vector
+      scope: To be written.
+  - id: dev.lin.numeric.orthogonal.error-carried-back/how-many-rotations
+    marks: {purpose: make-a-zero, capability: apply, about: [lin.numeric.qr-solve], needs: [], world: 6 by 6 matrices, load: 2,
+      belief: Rotations destroy the zeros that are already there.}
+    form: numbers
+    question: One wants to make a matrix with six rows and six columns upper triangular, by rotations of two rows at a time.
+      Each rotation makes one entry below the diagonal $0$, in an order in which no such zero is lost again. How many rotations
+      are enough for every matrix of the given kind?
+    rows:
+    - Any matrix
+    - A matrix whose entries $a_{ij}$ with $i > j + 1$ are all $0$
+    answer:
+    - 15
+    - 5
+    explanation: There are $\frac{6 \cdot 5}{2} = 15$ places below the diagonal. In the second case only the five places
+      directly below the diagonal have to be cleared. The rotation of the rows $p$ and $p + 1$ makes a zero in column $p$.
+      In the columns before, both rows have zeros already, and the rows further down are not touched.
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/ErrorCarriedBack.lean
+      declaration: Arche.Drills.Items.ErrorCarriedBack.how_many_rotations
+      scope: To be written.
+- name: home
+  title: Sent back to the start
+  show: 2
+  place: after "that was asked"
+  note: '*Undo the last step first.* An error that came in late has to pass back through every step before it. What it looks
+    like at the beginning depends on these steps, and its size may depend on them too.'
+  items:
+  - id: dev.lin.numeric.orthogonal.error-carried-back/which-error-at-start
+    marks: {purpose: send-error-back, capability: apply, about: [lin.numeric.qr-solve], needs: [], world: square matrices,
+      load: 2, belief: The error itself can be added at the beginning.}
+    form: choice
+    question: Let $G$, $H$ be invertible matrices. Somebody calculates $B = H(GA) + F$, where $F$ is an error. Which matrix
+      $E$ satisfies $HG(A + E) = B$?
+    options:
+    - $F$
+    - $HGF$
+    - $G^{-1}H^{-1}F$
+    - $H^{-1}G^{-1}F$
+    notes:
+    - Then $B$ would contain $HGF$.
+    - Undo the steps. Do not repeat them.
+    - ''
+    - Which step stands next to $F$?
+    answer: 2
+    explanation: $HGE = F$, so $E = (HG)^{-1}F = G^{-1}H^{-1}F$. The step made last is undone first.
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/ErrorCarriedBack.lean
+      declaration: Arche.Drills.Items.ErrorCarriedBack.which_error_at_start
+      scope: To be written.
+  - id: dev.lin.numeric.orthogonal.error-carried-back/who-does-not-enlarge
+    marks: {purpose: send-error-back, capability: recognise, about: [lin.numeric.qr-solve], needs: [], world: 2 by 2 matrices,
+      load: 2, belief: A matrix with determinant one keeps lengths.}
+    form: choice
+    many: true
+    question: For which matrices $M$ does $\|M^{-1}f\| \le \|f\|$ hold for all vectors $f$ in the plane?
+    options:
+    - The rotation by $40$ degrees
+    - The reflection in the line $x = y$
+    - $\begin{pmatrix} 1 & 0 \\ 10 & 1 \end{pmatrix}$
+    - $2$ times the identity
+    notes:
+    - ''
+    - ''
+    - Find $M^{-1}$ and try $(1, 0)$.
+    - ''
+    answer:
+    - 0
+    - 1
+    - 3
+    explanation: Rotations and reflections keep all lengths, and so do their inverses. Twice the identity has the inverse
+      $\frac12 I$, which halves all lengths. For the third matrix $M^{-1} = \begin{pmatrix} 1 & 0 \\ -10 & 1 \end{pmatrix}$
+      sends $(1, 0)$ to $(1, -10)$, although all entries on its diagonal are $1$.
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/ErrorCarriedBack.lean
+      declaration: Arche.Drills.Items.ErrorCarriedBack.who_does_not_enlarge
+      scope: To be written.
+- name: squares
+  title: The price of a detour
+  show: 2
+  place: after "are what remains"
+  note: '*Look at the two extreme directions.* The matrix is multiplied by its transpose, and one wants to know what happens
+    to the largest and to the smallest stretching. A diagonal matrix shows it.'
+  items:
+  - id: dev.lin.numeric.orthogonal.error-carried-back/condition-of-product
+    marks: {purpose: squared-condition, capability: apply, about: [ana.approx.condition], needs: [], world: diagonal matrices,
+      load: 1, belief: Multiplying by the transpose is harmless.}
+    form: numbers
+    question: Let $A$ be the diagonal matrix with the entries $300$ and $3$. The condition number is the greatest factor
+      by which a matrix changes a length, divided by the smallest one. Find the condition numbers.
+    rows:
+    - Of $A$
+    - Of $A^{\mathsf T}A$
+    - Of $A^{-1}$
+    answer:
+    - 100
+    - 10000
+    - 100
+    explanation: $\frac{300}{3} = 100$. The matrix $A^{\mathsf T}A$ is diagonal with the entries $90\,000$ and $9$. For
+      $A^{-1}$ the factors are $\frac13$ and $\frac{1}{300}$, with the same quotient as for $A$.
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/ErrorCarriedBack.lean
+      declaration: Arche.Drills.Items.ErrorCarriedBack.condition_of_product
+      scope: To be written.
+  - id: dev.lin.numeric.orthogonal.error-carried-back/what-is-promised
+    marks: {purpose: promise-of-method, capability: apply, about: [lin.numeric.nearby, lin.numeric.qr-solve], needs: [],
+      world: any matrix, load: 2, belief: A good method gives a good answer.}
+    form: choice
+    question: 'A system $Ax = b$ with three unknowns, $b \ne 0$ and an invertible matrix $A$ is solved by a method that
+      promises: the calculated $y$ is the exact solution of $(A + E)y = b + e$, where $\|E\|$ is at most $10^{-14}\|A\|$
+      and $\|e\|$ at most $10^{-14}\|b\|$. The condition number of $A$ is $10^{20}$. What follows?'
+    options:
+    - $y$ is right to at least ten digits.
+    - $\|b - Ay\| \le 10^{-14}(\|A\|\,\|y\| + \|b\|)$
+    - $y$ is wrong in the first digit.
+    - Nothing at all
+    notes:
+    - Multiply the relative change by the condition number.
+    - ''
+    - It may be wrong. Must it be?
+    - Put $y$ into the equations.
+    answer: 1
+    explanation: Take norms in $b - Ay = Ey - e$. This gives the bound for the residual, whatever the condition number is.
+      The bound for the error of the answer needs the product $10^{-14} \cdot 10^{20}$ to be less than $1$. It says nothing
+      here. That does not mean that the answer must be wrong. The errors may lie in a harmless direction, and they may even
+      be $0$.
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/ErrorCarriedBack.lean
+      declaration: Arche.Drills.Items.ErrorCarriedBack.what_is_promised
+      scope: To be written.

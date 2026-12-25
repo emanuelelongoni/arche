@@ -1,0 +1,73 @@
+# The mathematics that the reading states in its own prose and that no atom holds, with its certificates (R16).
+- id: m1
+  place: Table at the beginning
+  claim: Let y_0 = 0, x_k = (9 - y_(k-1))/4, y_k = (5 - x_k)/3. Then x_k = 2 + (1/4)(1/12)^(k-1) and y_k = 1 - (1/12)^k.
+  lean:
+    path: lean/Arche/Developments/TwoPeople/Claim1.lean
+    declaration: Arche.Developments.TwoPeople.Claim1.certificate
+    scope: To be written.
+    status: open
+- id: m2
+  place: '"A slow pair"'
+  claim: For x+0.99y=1.98, 0.99x+y=2 the only solution is (0,2). From (0,0) 757 rounds of Jacobi and 379 rounds of Gauss
+    and Seidel are the first with both unknowns within 0.001 of the solution.
+  lean:
+    path: lean/Arche/Developments/TwoPeople/Claim2.lean
+    declaration: Arche.Developments.TwoPeople.Claim2.certificate
+    scope: To be written.
+    status: open
+- id: m3
+  place: Pause on exchanged roles
+  claim: If Clara solves x+0.99y=1.98 for y and Hugo 0.99x+y=2 for x, an error d of x becomes d/0.9801 after one round.
+  lean:
+    path: lean/Arche/Developments/TwoPeople/Claim3.lean
+    declaration: Arche.Developments.TwoPeople.Claim3.certificate
+    scope: To be written.
+    status: open
+- id: m4
+  place: '"For the slow pair G has the eigenvalues"'
+  claim: For the matrix with rows (1, 0.99), (0.99, 1) the matrix of Jacobi has the eigenvalues 0.99 and -0.99, and that
+    of Gauss and Seidel has 0.9801 and 0.
+  lean:
+    path: lean/Arche/Developments/TwoPeople/Claim4.lean
+    declaration: Arche.Developments.TwoPeople.Claim4.certificate
+    scope: To be written.
+    status: open
+- id: m5
+  place: '"Take G = ..."'
+  claim: For G with rows (1/2, 100), (0, 1/2) the images of (0,1) under G, G^2, G^3 are (100,1/2), (100,1/4), (75,1/8),
+    and |G^20 (0,1)| < 0.004.
+  lean:
+    path: lean/Arche/Developments/TwoPeople/Claim5.lean
+    declaration: Arche.Developments.TwoPeople.Claim5.certificate
+    scope: To be written.
+    status: open
+- id: m6
+  place: '"A walk between two doors"'
+  claim: The system x1=x2/2, x2=(x1+x3)/2, x3=(x2+8)/2 has exactly the solution (2,4,6). For G with rows (0,1/2,0), (1/2,0,1/2),
+    (0,1/2,0) each row of G^2 has the sum 1/2, and so the largest absolute value of an entry of G^2 z is at most half of
+    that of z.
+  lean:
+    path: lean/Arche/Developments/TwoPeople/Claim6.lean
+    declaration: Arche.Developments.TwoPeople.Claim6.certificate
+    scope: To be written.
+    status: open
+- id: m7
+  place: '"The entries of G^k are the chances for k steps"'
+  claim: Let a finite set of inner places and nonnegative step chances g_ij with row sums at most 1 be given. The entry
+    (i,j) of G^k is the probability that the walk that starts at i is after k steps at j without having left the inner places
+    before.
+  lean:
+    path: lean/Arche/Developments/TwoPeople/Claim7.lean
+    declaration: Arche.Developments.TwoPeople.Claim7.certificate
+    scope: To be written.
+    status: open
+- id: m8
+  place: Problem "How often does a round halve the error?"
+  claim: For n >= 1 let G be the n by n matrix with 1/2 next to the diagonal and 0 elsewhere. The vector with entries sin(i
+    pi/(n+1)) is an eigenvector for cos(pi/(n+1)).
+  lean:
+    path: lean/Arche/Developments/TwoPeople/Claim8.lean
+    declaration: Arche.Developments.TwoPeople.Claim8.certificate
+    scope: To be written.
+    status: open

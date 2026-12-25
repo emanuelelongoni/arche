@@ -1,0 +1,168 @@
+owner: dev.lin.numeric.eigenvalues.where-the-error-points
+piles:
+- name: repeat
+  title: One direction wins
+  show: 2
+  place: after "along it does no harm"
+  note: '*Write the vector in eigenvectors.* Then every step only multiplies its parts by numbers. Which part wins, and
+    how fast, depends on the quotients of these numbers.'
+  items:
+  - id: dev.lin.numeric.eigenvalues.where-the-error-points/three-steps
+    marks: {purpose: multiply-again, capability: apply, about: [ana.approx.power-iteration], needs: [], world: a 2 by 2
+        matrix, load: 1, belief: The entries converge.}
+    form: numbers
+    question: Let $A = \begin{pmatrix} 2 & 1 \\ 1 & 2 \end{pmatrix}$ and $x = (1, 0)$. What is the second entry of $Ax$,
+      $A^2x$ and $A^3x$?
+    rows:
+    - $Ax$
+    - $A^2x$
+    - $A^3x$
+    answer:
+    - 1
+    - 4
+    - 13
+    explanation: $Ax = (2, 1)$, $A^2x = (5, 4)$, $A^3x = (14, 13)$. The eigenvectors are $(1, 1)$ for $3$ and $(1, -1)$
+      for $1$, and $(1, 0) = \frac12(1, 1) + \frac12(1, -1)$. So the entries are $\frac{3^k + 1}{2}$ and $\frac{3^k - 1}{2}$,
+      and their quotient tends to $1$.
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/WhereTheErrorPoints.lean
+      declaration: Arche.Drills.Items.WhereTheErrorPoints.three_steps
+      scope: To be written.
+  - id: dev.lin.numeric.eigenvalues.where-the-error-points/fastest-choice
+    marks: {purpose: choose-a-shift, capability: select, about: [lin.numeric.inverse-iteration, ana.approx.power-iteration],
+      needs: [], world: 3 by 3 matrices, load: 2, belief: A matrix that nearly has no inverse must be avoided.}
+    form: choice
+    question: A symmetric matrix $A$ has the eigenvalues $10$, $9$ and $1$. One multiplies a vector, which has a part along
+      each eigenvector, again and again by one of these matrices. With which one does the line through the vector settle
+      fastest in the long run?
+    options:
+    - $A$
+    - $A^{-1}$
+    - $(A - 9.95\,I)^{-1}$
+    - $(A - 8\,I)^{-1}$
+    notes:
+    - The two largest eigenvalues are close together.
+    - This is good. Is there something better?
+    - ''
+    - How far are $9$ and $10$ from $8$?
+    answer: 2
+    explanation: In each step the wrong parts shrink by the quotient of the second largest absolute value of an eigenvalue
+      and the largest one. For $A$ this is $\frac{9}{10}$. For $A^{-1}$ the eigenvalues are $\frac{1}{10}, \frac19, 1$,
+      so it is $\frac19$. For the third matrix they are $20$, $-\frac{1}{0.95}$ and $-\frac{1}{8.95}$, so it is $\frac{0.05}{0.95}
+      = \frac{1}{19}$. For the last one the distances from $8$ are $2, 1, 7$, so it is $\frac12$.
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/WhereTheErrorPoints.lean
+      declaration: Arche.Drills.Items.WhereTheErrorPoints.fastest_choice
+      scope: To be written.
+- name: chain
+  title: Factorise and turn round
+  show: 2
+  place: after "do not prove that here"
+  note: '*Two things to hold on to.* The eigenvalues do not change from one step to the next, and so neither does the trace.
+    And the first columns always tell what happened to the first axes.'
+  items:
+  - id: dev.lin.numeric.eigenvalues.where-the-error-points/one-factorisation
+    marks: {purpose: factorise-and-turn, capability: apply, about: [lin.further.qr], needs: [], world: a 2 by 2 matrix,
+      load: 2, belief: The matrix with the factors exchanged has nothing to do with the first one.}
+    form: numbers
+    question: Write $A = \begin{pmatrix} 3 & 4 \\ 4 & 12 \end{pmatrix}$ as $QR$ with a rotation $Q$ and $R = \begin{pmatrix}
+      r & s \\ 0 & t \end{pmatrix}$, where $r, t > 0$.
+    rows:
+    - $r$
+    - $s$
+    - $t$
+    - The trace of $RQ$
+    answer:
+    - 5
+    - 12
+    - 4
+    - 15
+    explanation: 'The first column has the length $5$, so $Q = \frac15\begin{pmatrix} 3 & -4 \\ 4 & 3 \end{pmatrix}$. Then
+      $R = Q^{\mathsf T}A$ has $s = \frac{12 + 48}{5} = 12$ and $t = \frac{-16 + 36}{5} = 4$. Check: $5 \cdot 4 = 20 = 36
+      - 16$, the determinant of $A$. As $RQ = Q^{-1}AQ$, it has the trace of $A$, which is $3 + 12$.'
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/WhereTheErrorPoints.lean
+      declaration: Arche.Drills.Items.WhereTheErrorPoints.one_factorisation
+      scope: To be written.
+  - id: dev.lin.numeric.eigenvalues.where-the-error-points/first-column
+    marks: {purpose: chain-of-spaces, capability: explain, about: [lin.further.qr], needs: [], world: any invertible matrix,
+      load: 2, belief: The first column of Q is an eigenvector.}
+    form: choice
+    question: Let $A$ be invertible, and $A^k = \hat{Q}\hat{R}$ with orthonormal columns in $\hat{Q}$ and an upper triangular
+      $\hat{R}$. What is the line of the first column of $\hat{Q}$?
+    options:
+    - The line of $A^ke_1$, where $e_1 = (1, 0, \dots, 0)$
+    - The line of an eigenvector of $A$
+    - The line of the first row of $A^k$
+    - The line of $A^{-k}e_1$
+    notes:
+    - ''
+    - Perhaps in the limit. And for this $k$?
+    - Multiply out the first column of $\hat{Q}\hat{R}$.
+    - Which side does $\hat{R}$ stand on?
+    answer: 0
+    explanation: As $\hat{R}$ is upper triangular, the first column of $\hat{Q}\hat{R}$ is a multiple of the first column
+      of $\hat{Q}$. And it is the first column of $A^k$, that is, $A^ke_1$. For large $k$ this line is often close to that
+      of an eigenvector. That needs a condition, and it is in general not an equality.
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/WhereTheErrorPoints.lean
+      declaration: Arche.Drills.Items.WhereTheErrorPoints.first_column
+      scope: To be written.
+- name: trust
+  title: How far can they move?
+  show: 2
+  place: after "is not small"
+  note: '*Small compared with what?* For a symmetric matrix a small change stays small. If there is no basis of eigenvectors,
+    calculate the new eigenvalues from their equation instead of guessing.'
+  items:
+  - id: dev.lin.numeric.eigenvalues.where-the-error-points/small-residual
+    marks: {purpose: test-an-eigenvalue, capability: apply, about: [lin.numeric.bauer-fike], needs: [], world: symmetric
+        matrices, load: 2, belief: A small residual means that the vector is nearly an eigenvector.}
+    form: choice
+    question: Let $A$ be a real symmetric matrix, $\mu$ a real number and $y$ a vector of length $1$ with $\|Ay - \mu y\|
+      \le 0.01$. What follows?
+    options:
+    - There is an eigenvector $v$ with $\|v - y\| \le 0.01$.
+    - $\mu$ is at most $0.01$ away from the largest eigenvalue.
+    - $\mu$ is at most $0.01$ away from some eigenvalue.
+    - None of the other three sentences follows.
+    notes:
+    - Two eigenvalues may lie close together.
+    - Take an eigenvector for another eigenvalue.
+    - ''
+    - Write $y$ in a basis of eigenvectors.
+    answer: 2
+    explanation: In an orthonormal basis of eigenvectors $\|Ay - \mu y\|^2 = \sum(\lambda_i - \mu)^2c_i^2$ with $\sum c_i^2
+      = 1$. So some $|\lambda_i - \mu|$ is at most $0.01$. If two eigenvalues are close together, such as $1$ and $1.01$,
+      a vector in the middle between their eigenvectors passes the test with $\mu = 1$. And nothing says that $\mu$ is near
+      the largest eigenvalue.
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/WhereTheErrorPoints.lean
+      declaration: Arche.Drills.Items.WhereTheErrorPoints.small_residual
+      scope: To be written.
+  - id: dev.lin.numeric.eigenvalues.where-the-error-points/corner
+    marks: {purpose: root-of-a-change, capability: apply, about: [lin.numeric.false-eigenvalues], needs: [], world: matrices
+        with a chain, load: 1, belief: Eigenvalues move by about the size of the change.}
+    form: numbers
+    question: Let $B$ have $n$ rows, with $1$ directly above the diagonal, $\varepsilon$ in the lower left corner and $0$
+      elsewhere. For its eigenvalues $\lambda$ one has $\lambda^n = \varepsilon$. What is $\frac{1}{|\lambda|}$?
+    rows:
+    - $n = 2$, $\varepsilon = \frac{1}{10\,000}$
+    - $n = 3$, $\varepsilon = \frac{1}{1000}$
+    - $n = 4$, $\varepsilon = \frac{1}{10\,000}$
+    answer:
+    - 100
+    - 10
+    - 10
+    explanation: $|\lambda|$ is the $n$th root of $\varepsilon$. For $n = 2$ it is $\frac{1}{100}$, a hundred times the
+      change. For $n = 3$ and $n = 4$ it is $\frac{1}{10}$.
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/WhereTheErrorPoints.lean
+      declaration: Arche.Drills.Items.WhereTheErrorPoints.corner
+      scope: To be written.

@@ -1,0 +1,82 @@
+# The mathematics that the reading states in its own prose and that no atom holds, with its certificates (R16).
+- id: m1
+  place: The opening
+  claim: For A with rows (1, 0.99), (0.99, 1) the solution of Av=(1,0) is (100/1.99, -99/1.99). The quotient of the second
+    and the first entry of A^(-k)(1,0) is for k = 1, 2, 3 within 10^(-8) of -0.99, -0.99994950, -0.99999975.
+  lean:
+    path: lean/Arche/Developments/WhereTheErrorPoints/Claim1.lean
+    declaration: Arche.Developments.WhereTheErrorPoints.Claim1.certificate
+    scope: To be written.
+    status: open
+- id: m2
+  place: '"But is it not foolish"'
+  claim: Let A be real symmetric and mu a real number that is not an eigenvalue. The greatest stretching of (A - mu I)^(-1)
+    is 1/|lambda - mu| for an eigenvalue lambda nearest to mu, and it is reached on the eigenvectors for lambda.
+  lean:
+    path: lean/Arche/Developments/WhereTheErrorPoints/Claim2.lean
+    declaration: Arche.Developments.WhereTheErrorPoints.Claim2.certificate
+    scope: To be written.
+    status: open
+- id: m3
+  place: '"And where are the powers of A?"'
+  claim: Let A be an invertible complex matrix, A_1 = A, A_k = Q_k R_k with unitary Q_k and upper triangular R_k, A_(k+1)
+    = R_k Q_k. Then A^k = (Q_1...Q_k)(R_k...R_1), A_(k+1) = (Q_1...Q_k)^(-1) A (Q_1...Q_k), and the first j columns of Q_1...Q_k
+    span the image of the first j axes under A^k.
+  lean:
+    path: lean/Arche/Developments/WhereTheErrorPoints/Claim3.lean
+    declaration: Arche.Developments.WhereTheErrorPoints.Claim3.certificate
+    scope: To be written.
+    status: open
+- id: m4
+  place: The example with three matrices
+  claim: For A with rows (2,1),(1,2) the next matrices are (1/5)(14,3;3,6), (1/41)(122,9;9,42), and the entry beside the
+    diagonal of the one after that is 27/365.
+  lean:
+    path: lean/Arche/Developments/WhereTheErrorPoints/Claim4.lean
+    declaration: Arche.Developments.WhereTheErrorPoints.Claim4.certificate
+    scope: To be written.
+    status: open
+- id: m5
+  place: Margin note on the order
+  claim: For the diagonal matrix with the entries 1 and 2 every A_k is equal to A.
+  lean:
+    path: lean/Arche/Developments/WhereTheErrorPoints/Claim5.lean
+    declaration: Arche.Developments.WhereTheErrorPoints.Claim5.certificate
+    scope: To be written.
+    status: open
+- id: m6
+  place: Margin note on companion matrices
+  claim: The matrix with rows (0,-q), (1,-p) has the characteristic polynomial t^2+pt+q. The matrix with rows (0,0,-c),
+    (1,0,-b), (0,1,-a) has t^3+at^2+bt+c.
+  lean:
+    path: lean/Arche/Developments/WhereTheErrorPoints/Claim6.lean
+    declaration: Arche.Developments.WhereTheErrorPoints.Claim6.certificate
+    scope: To be written.
+    status: open
+- id: m7
+  place: '"the zero 16 moves by about"'
+  claim: Let P(t) = (t-1)(t-2)...(t-20). Its coefficient of t^19 is -210. There is a differentiable function z near e=0
+    with z(0)=16 and P(z(e)) + e z(e)^19 = 0, and |z'(0)| = 16^19/(15! 4!), which lies between 2.40*10^9 and 2.41*10^9.
+  lean:
+    path: lean/Arche/Developments/WhereTheErrorPoints/Claim7.lean
+    declaration: Arche.Developments.WhereTheErrorPoints.Claim7.certificate
+    scope: To be written.
+    status: open
+- id: m8
+  place: Solution of "A test for a calculated eigenvalue"
+  claim: For e > 0 let A be diagonal with entries 1 and 1+e, y=(1,1). Then |Ay-y| = e <= e|y|, and y is at the angle of
+    45 degrees to every eigenvector of A.
+  lean:
+    path: lean/Arche/Developments/WhereTheErrorPoints/Claim8.lean
+    declaration: Arche.Developments.WhereTheErrorPoints.Claim8.certificate
+    scope: To be written.
+    status: open
+- id: m9
+  place: Problem "Two eigenvalues from two steps"
+  claim: Let a real symmetric matrix with rows (a,c),(c,d), a >= d, have the eigenvalues l1 > l2. Then a > l2 and l1-a =
+    d-l2 = c^2/(a-l2).
+  lean:
+    path: lean/Arche/Developments/WhereTheErrorPoints/Claim9.lean
+    declaration: Arche.Developments.WhereTheErrorPoints.Claim9.certificate
+    scope: To be written.
+    status: open

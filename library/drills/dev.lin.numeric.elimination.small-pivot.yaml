@@ -1,0 +1,180 @@
+owner: dev.lin.numeric.elimination.small-pivot
+piles:
+- name: round
+  title: What rounding does
+  show: 2
+  place: after "a long calculation"
+  note: '*Round after every step.* The order of the steps belongs to the calculation, and two ways that are equal on paper
+    may end at different numbers. Then ask which operation can make a small relative error large.'
+  items:
+  - id: dev.lin.numeric.elimination.small-pivot/three-digits
+    marks: {purpose: calculate-with-digits, capability: apply, about: [lin.numeric.rounding], needs: [], world: decimal
+        numbers, load: 1, belief: The laws of arithmetic hold for rounded sums.}
+    form: numbers
+    question: A machine keeps three decimal digits, counted from the first digit that is not $0$. After each operation it
+      replaces the result by the nearest number of this kind. What does it get?
+    rows:
+    - $(1000 + 4) + 4$
+    - $1000 + (4 + 4)$
+    - $37 \cdot 37$
+    - $(1000 + 1) - 1000$
+    answer:
+    - 1000
+    - 1010
+    - 1370
+    - 0
+    explanation: (1) $1000 + 4 = 1004$ is rounded to $1000$, and the same happens again. (2) $4 + 4 = 8$, and $1008$ is
+      rounded to $1010$. (3) $37 \cdot 37 = 1369$. (4) $1000 + 1 = 1001$ is rounded to $1000$, and the difference is $0$
+      and not $1$.
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/SmallPivot.lean
+      declaration: Arche.Drills.Items.SmallPivot.three_digits
+      scope: To be written.
+  - id: dev.lin.numeric.elimination.small-pivot/which-operations
+    marks: {purpose: losing-digits, capability: recognise, about: [lin.numeric.rounding, lin.numeric.many-roundings], needs: [],
+      world: real numbers, load: 2, belief: Every operation loses about the same number of digits.}
+    form: choice
+    many: true
+    question: 'Two numbers $a > b > 0$ are known up to a relative error of one thousandth each: one has $a(1 + \delta)$
+      and $b(1 + \delta^\prime)$ with $|\delta|, |\delta^\prime| \le \frac1{1000}$. One calculates with these, without further
+      rounding. In which cases is the relative error of the result always at most one hundredth?'
+    options:
+    - $a \cdot b$
+    - $a + b$
+    - $a - b$
+    - $\frac ab$
+    notes:
+    - ''
+    - ''
+    - What if $a$ and $b$ are nearly equal?
+    - ''
+    answer:
+    - 0
+    - 1
+    - 3
+    explanation: In a product or a quotient the factors $1 + \delta$ are multiplied or divided, and the result stays between
+      $0.99$ and $1.01$ times the true one. In a sum of positive numbers the errors are at most $\frac{a}{1000}$ and $\frac{b}{1000}$,
+      together at most $\frac{a + b}{1000}$. In a difference the errors may be as large, but $a - b$ may be tiny. For $a
+      = 1.001$ and $b = 1$ an error of $\frac{1}{1000}$ in $b$ alone is as large as the result.
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/SmallPivot.lean
+      declaration: Arche.Drills.Items.SmallPivot.which_operations
+      scope: To be written.
+- name: backward
+  title: For which question is it right?
+  show: 2
+  place: after "what spoiled our example"
+  note: '*A wrong answer to one question is the right answer to another.* Do not calculate how far the result is from the
+    truth. Put it into the equation, and see which number would have to be there.'
+  items:
+  - id: dev.lin.numeric.elimination.small-pivot/one-third
+    marks: {purpose: move-error-to-data, capability: apply, about: [lin.numeric.triangular], needs: [], world: one equation,
+      load: 1, belief: A wrong answer is wrong for every question.}
+    form: choice
+    many: true
+    question: A machine with three digits solves $3y = 1$ and returns $y = 0.333$. Of which of these equations is $0.333$
+      the exact solution?
+    options:
+    - $3y = 0.999$
+    - $3y = 1$
+    - $\frac{1000}{333}\,y = 1$
+    - $3.33\,y = 1$
+    notes:
+    - ''
+    - Then $y$ would be $\frac13$.
+    - ''
+    - Multiply it out.
+    answer:
+    - 0
+    - 2
+    explanation: $3 \cdot 0.333 = 0.999$. If the right side is kept, the coefficient must be $\frac{1}{0.333} = \frac{1000}{333}$,
+      which is $3.003003\ldots$ But $3.33 \cdot 0.333 = 1.10889$.
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/SmallPivot.lean
+      declaration: Arche.Drills.Items.SmallPivot.one_third
+      scope: To be written.
+  - id: dev.lin.numeric.elimination.small-pivot/count-factors
+    marks: {purpose: move-error-to-data, capability: apply, about: [lin.numeric.triangular, lin.numeric.many-roundings],
+      needs: [], world: one equation, load: 2, belief: The errors belong to the result.}
+    form: numbers
+    question: A machine calculates $x = \frac{p - cy}{a}$, and each of its operations gives the exact result times some
+      $1 + \delta$. One wants to read this as an exact equation $a^\prime x + c^\prime y = p$ with the same $p$. How many
+      of the factors $1 + \delta$, or inverses of such factors, does one put into each coefficient?
+    rows:
+    - In $a^\prime$
+    - In $c^\prime$
+    answer:
+    - 2
+    - 1
+    explanation: 'The three operations are a product, a difference and a quotient: $x = \frac{(p - cy(1 + \delta_1))(1 +
+      \delta_2)}{a}(1 + \delta_3)$. Divide by the factors that belong to the whole bracket. Then $c^\prime = c(1 + \delta_1)$,
+      and $a^\prime = \frac{a}{(1 + \delta_2)(1 + \delta_3)}$.'
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/SmallPivot.lean
+      declaration: Arche.Drills.Items.SmallPivot.count_factors
+      scope: To be written.
+- name: pivots
+  title: Danger on the way
+  show: 2
+  place: after "larger than"
+  note: '*Watch the numbers in between.* It is not the size of the matrix that counts here. It is the size of the multipliers,
+    and of what they leave behind in the lower rows.'
+  items:
+  - id: dev.lin.numeric.elimination.small-pivot/large-multipliers
+    marks: {purpose: dangerous-pivot, capability: recognise, about: [lin.numeric.elimination], needs: [], world: 2 by 2
+        matrices, load: 2, belief: A small entry in the upper left corner is always dangerous.}
+    form: choice
+    many: true
+    question: In each of these systems one subtracts a multiple of the first equation from the second to remove $x$, without
+      exchanging anything first. In which matrix of coefficients does a number come up whose absolute value is more than
+      a hundred times that of the largest entry?
+    options:
+    - $\begin{pmatrix} 0.001 & 1 \\ 1 & 1 \end{pmatrix}$
+    - $\begin{pmatrix} 1 & 1 \\ 0.001 & 1 \end{pmatrix}$
+    - $\begin{pmatrix} 0.002 & 1 \\ 0.001 & 1 \end{pmatrix}$
+    - $\begin{pmatrix} 0.002 & -1 \\ 1 & 3 \end{pmatrix}$
+    notes:
+    - ''
+    - Which number is divided by which?
+    - The pivot is small. And the multiplier?
+    - ''
+    answer:
+    - 0
+    - 3
+    explanation: The multiplier is the lower left entry, divided by the upper left one. It is $1000$, $\frac{1}{1000}$,
+      $\frac12$ and $500$. In the first matrix the last entry becomes $1 - 1000$, and in the fourth $3 + 500 = 503$, where
+      the largest entry was $3$. A small pivot does no harm if the entry below it is small too.
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/SmallPivot.lean
+      declaration: Arche.Drills.Items.SmallPivot.large_multipliers
+      scope: To be written.
+  - id: dev.lin.numeric.elimination.small-pivot/grow-by-half
+    marks: {purpose: growth-of-entries, capability: apply, about: [lin.numeric.false-pivoting], needs: [], world: 4 by 4
+        matrices, load: 2, belief: 'If all multipliers are less than one, the entries do not grow.'}
+    form: numbers
+    question: Let $\begin{pmatrix} 1 & 0 & 0 & 8 \\ -\frac12 & 1 & 0 & 8 \\ -\frac12 & -\frac12 & 1 & 8 \\ -\frac12 & -\frac12
+      & -\frac12 & 8 \end{pmatrix}$ be brought into upper triangular form by adding multiples of upper rows to lower ones,
+      without exchange. What are the four entries of the last column at the end?
+    rows:
+    - First row
+    - Second row
+    - Third row
+    - Fourth row
+    answer:
+    - 8
+    - 12
+    - 18
+    - 27
+    explanation: Half of the first row is added to each lower row. The last column becomes $8, 12, 12, 12$. Then half of
+      the second row is added to the two below, which gives $8, 12, 18, 18$, and at last $18 + 9 = 27$. Each step multiplies
+      by $\frac32$. The other columns below the diagonal become $0$, and nothing else changes.
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/SmallPivot.lean
+      declaration: Arche.Drills.Items.SmallPivot.grow_by_half
+      scope: To be written.

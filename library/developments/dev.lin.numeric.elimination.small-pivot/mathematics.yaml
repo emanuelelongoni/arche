@@ -1,0 +1,56 @@
+# The mathematics that the reading states in its own prose and that no atom holds, with its certificates (R16).
+- id: m1
+  place: The two calculations at the beginning
+  claim: Let F be the numbers with three decimal digits, and let each operation be followed by rounding to a nearest number
+    of F. Elimination for 0.0001x+y=1, x+y=2 in this order gives (0,1), and with the two equations exchanged it gives (1,1).
+    The exact solution is (10000/9999, 9998/9999). The rounded results that occur have no ties.
+  lean:
+    path: lean/Arche/Developments/SmallPivot/Claim1.lean
+    declaration: Arche.Developments.SmallPivot.Claim1.certificate
+    scope: To be written.
+    status: open
+- id: m2
+  place: '"The laws of arithmetic are gone"'
+  claim: With three decimal digits and rounding to a nearest number, (1000+4)+4 gives 1000 and 1000+(4+4) gives 1010.
+  lean:
+    path: lean/Arche/Developments/SmallPivot/Claim2.lean
+    declaration: Arche.Developments.SmallPivot.Claim2.certificate
+    scope: To be written.
+    status: open
+- id: m3
+  place: '"Between 1 and 10 these numbers are 0.01 apart"'
+  claim: The numbers with three decimal digits in [1,10] are the multiples of 0.01, and those in [1000,10000] are the multiples
+    of 10.
+  lean:
+    path: lean/Arche/Developments/SmallPivot/Claim3.lean
+    declaration: Arche.Developments.SmallPivot.Claim3.certificate
+    scope: To be written.
+    status: open
+- id: m4
+  place: '"In double precision the neighbours of this number"'
+  claim: Among the numbers with 53 binary digits the next one above 2^59 is 2^59+128 and the next one below is 2^59-64.
+  lean:
+    path: lean/Arche/Developments/SmallPivot/Claim4.lean
+    declaration: Arche.Developments.SmallPivot.Claim4.certificate
+    scope: To be written.
+    status: open
+- id: m5
+  place: '"No exchange is needed"'
+  claim: For n >= 1 let A have 1 on the diagonal and in the last column, -1 below the diagonal and 0 elsewhere. Elimination
+    without exchange gives an upper triangular matrix whose last column is 1, 2, 4, ..., 2^(n-1), with 1 on the diagonal
+    otherwise, and in each step the pivot has the largest absolute value in its column among the remaining rows. The entries
+    outside the last column never exceed 1 in absolute value.
+  lean:
+    path: lean/Arche/Developments/SmallPivot/Claim5.lean
+    declaration: Arche.Developments.SmallPivot.Claim5.certificate
+    scope: To be written.
+    status: open
+- id: m6
+  place: Solution of "Read it backwards"
+  claim: Let a, d be nonzero, |d_i| <= u < 1, y = (q/d)(1+d1), x = (p-cy(1+d2))(1+d3)/a*(1+d4). Then d/(1+d1)*y = q and
+    a/((1+d3)(1+d4))*x + c(1+d2)y = p. The coefficients differ from d, a, c by at most u/(1-u)|d|, (1/(1-u)^2-1)|a|, u|c|.
+  lean:
+    path: lean/Arche/Developments/SmallPivot/Claim6.lean
+    declaration: Arche.Developments.SmallPivot.Claim6.certificate
+    scope: To be written.
+    status: open

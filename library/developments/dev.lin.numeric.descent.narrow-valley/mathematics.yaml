@@ -1,0 +1,64 @@
+# The mathematics that the reading states in its own prose and that no atom holds, with its certificates (R16).
+- id: m1
+  place: Numbers at the beginning
+  claim: Let f(x,y) = (x^2/100 + 199 y^2/100)/2. Steepest descent with exact line search from (100, 100/199) needs 688 steps
+    until |z|_A = sqrt(<z,Az>) has fallen to a thousandth, and conjugate gradients from there reach the lowest point in
+    two steps.
+  lean:
+    path: lean/Arche/Developments/NarrowValley/Claim1.lean
+    declaration: Arche.Developments.NarrowValley.Claim1.certificate
+    scope: To be written.
+    status: open
+- id: m2
+  place: '"If x_* is the solution"'
+  claim: For a real symmetric A with Ax* = b and f(x) = <x,Ax>/2 - <b,x> one has f(x) = f(x*) + <x-x*, A(x-x*)>/2 for all
+    x. If all eigenvalues of A are positive, x* is the only lowest point.
+  lean:
+    path: lean/Arche/Developments/NarrowValley/Claim2.lean
+    declaration: Arche.Developments.NarrowValley.Claim2.certificate
+    scope: To be written.
+    status: open
+- id: m3
+  place: '"if and only if <p, Aq> = 0"'
+  claim: Let <p, b-Ax> = 0. Then <p, b-A(x+tq)> = 0 for all real t if and only if <p,Aq> = 0.
+  lean:
+    path: lean/Arche/Developments/NarrowValley/Claim3.lean
+    declaration: Arche.Developments.NarrowValley.Claim3.certificate
+    scope: To be written.
+    status: open
+- id: m4
+  place: '"Why is one correction enough?"'
+  claim: In the method of conjugate gradients with r_k != 0 the residual r_k satisfies <r_k, A p_i> = 0 for all i <= k-2.
+  lean:
+    path: lean/Arche/Developments/NarrowValley/Claim4.lean
+    declaration: Arche.Developments.NarrowValley.Claim4.certificate
+    scope: To be written.
+    status: open
+- id: m5
+  place: The example by hand
+  claim: For A with rows (2,1),(1,2) and b=(3,0) the method gives x1=(3/2,0), r1=(0,-3/2), p1=(3/4,-3/2), x2=(2,-1), and
+    A x2 = b.
+  lean:
+    path: lean/Arche/Developments/NarrowValley/Claim5.lean
+    declaration: Arche.Developments.NarrowValley.Claim5.certificate
+    scope: To be written.
+    status: open
+- id: m6
+  place: '"in the worst case"'
+  claim: For a symmetric A with eigenvalues in [m,L], 0<m<L, one step of steepest descent with exact line search multiplies
+    |x-x*|_A by at most (kappa-1)/(kappa+1), kappa = L/m. If m and L are eigenvalues, there is a start for which equality
+    holds in every step.
+  lean:
+    path: lean/Arche/Developments/NarrowValley/Claim6.lean
+    declaration: Arche.Developments.NarrowValley.Claim6.certificate
+    scope: To be written.
+    status: open
+- id: m7
+  place: Solution of "The lowest point stays the lowest"
+  claim: Let A be symmetric with positive eigenvalues, p_i nonzero with <p_i,Ap_j>=0 for i != j. Walking from x_0 along
+    p_0,...,p_(k-1), each time to the lowest point, ends at the only lowest point of f in x_0 + span(p_0,...,p_(k-1)).
+  lean:
+    path: lean/Arche/Developments/NarrowValley/Claim7.lean
+    declaration: Arche.Developments.NarrowValley.Claim7.certificate
+    scope: To be written.
+    status: open

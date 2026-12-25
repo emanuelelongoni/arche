@@ -1,0 +1,75 @@
+# The mathematics that the reading states in its own prose and that no atom holds, with its certificates (R16).
+- id: m1
+  place: '"its length changes by a factor between these two"'
+  claim: Let A have the rows (1, 0.99) and (0.99, 1). For every vector v in the plane 0.01 |v| <= |Av| <= 1.99 |v|, with
+    equality on the left exactly on the line of (1,-1) and on the right exactly on the line of (1,1). The systems with the
+    right sides (1.99,1.99), (1.98,2.00), (2.00,1.98) have exactly the solutions (1,1), (0,2), (2,0).
+  lean:
+    path: lean/Arche/Developments/WhoseFault/Claim1.lean
+    declaration: Arche.Developments.WhoseFault.Claim1.certificate
+    scope: To be written.
+    status: open
+- id: m2
+  place: Note on the condition number
+  claim: For an invertible real n by n matrix A with n >= 1 the smallest value of |Av| for |v| = 1 is 1/|A^{-1}|, so the
+    condition number is |A| |A^{-1}|, and it is at least 1.
+  lean:
+    path: lean/Arche/Developments/WhoseFault/Claim2.lean
+    declaration: Arche.Developments.WhoseFault.Claim2.certificate
+    scope: To be written.
+    status: open
+- id: m3
+  place: The note "A promise for the worst case"
+  claim: For each invertible real n by n matrix A with n >= 1 there are b != 0 and e != 0 for which the relative change
+    of the solution is the relative change of the right side divided by the condition number of A. No right side and change
+    give less.
+  lean:
+    path: lean/Arche/Developments/WhoseFault/Claim3.lean
+    declaration: Arche.Developments.WhoseFault.Claim3.certificate
+    scope: To be written.
+    status: open
+- id: m4
+  place: '"Two answers are handed in"'
+  claim: For the system 0.780x + 0.563y = 0.217, 0.913x + 0.659y = 0.254 the only solution is (1,-1). For (0.999,-1.001)
+    the right sides minus the left sides are 0.001343 and 0.001572, for (0.341,-0.087) they are 0.000001 and 0, and the
+    determinant is 0.000001. So (0.341,-0.087) satisfies exactly the system whose first right side is 0.216999.
+  lean:
+    path: lean/Arche/Developments/WhoseFault/Claim4.lean
+    declaration: Arche.Developments.WhoseFault.Claim4.certificate
+    scope: To be written.
+    status: open
+- id: m5
+  place: '"The nearest matrix without an inverse is"'
+  claim: Let A have the rows (1, 0.99) and (0.99, 1), and B all four entries 0.995. B has no inverse, and the norm of A
+    - B is 0.01, which is the smallest possible value for a matrix without inverse.
+  lean:
+    path: lean/Arche/Developments/WhoseFault/Claim5.lean
+    declaration: Arche.Developments.WhoseFault.Claim5.certificate
+    scope: To be written.
+    status: open
+- id: m6
+  place: '"The condition number does not change"'
+  claim: For an invertible real matrix A and a number c != 0 the matrices A and cA have the same condition number.
+  lean:
+    path: lean/Arche/Developments/WhoseFault/Claim6.lean
+    declaration: Arche.Developments.WhoseFault.Claim6.certificate
+    scope: To be written.
+    status: open
+- id: m7
+  place: Problem "Closer to parallel"
+  claim: For 0 < h < 1 the matrix with the rows (1, 1-h) and (1-h, 1) has the condition number (2-h)/h. And (2-h)/h * 10^{-6}
+    <= 10^{-2} if and only if h >= 2/10001.
+  lean:
+    path: lean/Arche/Developments/WhoseFault/Claim7.lean
+    declaration: Arche.Developments.WhoseFault.Claim7.certificate
+    scope: To be written.
+    status: open
+- id: m8
+  place: Problem "A cure for a difficult system?"
+  claim: The diagonal matrix with the entries 1000 and 1 has the condition number 1000, and the identity with two rows has
+    the condition number 1.
+  lean:
+    path: lean/Arche/Developments/WhoseFault/Claim8.lean
+    declaration: Arche.Developments.WhoseFault.Claim8.certificate
+    scope: To be written.
+    status: open

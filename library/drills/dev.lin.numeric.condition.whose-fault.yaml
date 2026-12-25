@@ -1,0 +1,177 @@
+owner: dev.lin.numeric.condition.whose-fault
+piles:
+- name: stretch
+  title: The two factors
+  show: 2
+  place: after "The bound was reached"
+  note: '*First the greatest, then the smallest.* For a diagonal matrix both can be seen at once. For others look for perpendicular
+    directions that are only stretched. The order in which they come does not matter.'
+  items:
+  - id: dev.lin.numeric.condition.whose-fault/three-matrices
+    marks: {purpose: read-off-condition, capability: apply, about: [ana.approx.condition], needs: [], world: 2 by 2 matrices,
+      load: 2, belief: The condition number is the greatest factor alone.}
+    form: numbers
+    question: The condition number of an invertible matrix is the greatest factor by which it changes the length of a vector,
+      divided by the smallest one. What is the condition number of each of these matrices with two rows?
+    rows:
+    - Diagonal, with the entries $2$ and $50$
+    - The rotation by $30$ degrees
+    - $7$ times the identity
+    - Rows $(2, 1)$ and $(1, 2)$
+    answer:
+    - 25
+    - 1
+    - 1
+    - 3
+    explanation: The first matrix stretches by $50$ along one axis and by $2$ along the other. A rotation keeps all lengths,
+      so both factors are $1$. Seven times the identity multiplies all lengths by $7$, and $\frac77 = 1$. The last matrix
+      sends $(1, 1)$ to $3\,(1, 1)$ and $(1, -1)$ to $1 \cdot (1, -1)$, and these directions are perpendicular.
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/WhoseFault.lean
+      declaration: Arche.Drills.Items.WhoseFault.three_matrices
+      scope: To be written.
+  - id: dev.lin.numeric.condition.whose-fault/worst-change
+    marks: {purpose: where-errors-grow, capability: select, about: [ana.approx.condition], needs: [], world: 2 by 2 matrices,
+      load: 2, belief: Only the direction of the error matters.}
+    form: choice
+    question: The matrix $A$ sends $(1, 1)$ to $10\,(1, 1)$ and $(1, -1)$ to $0.1\,(1, -1)$. One solves $Ax = b$ for a right
+      side $b \ne 0$ and then for the changed right side $b + e$, where $e$ has one hundredth of the length of $b$. For
+      which choice is the relative change of the solution greatest?
+    options:
+    - $b$ and $e$ both along $(1, -1)$
+    - $b$ along $(1, 1)$ and $e$ along $(1, -1)$
+    - $b$ along $(1, -1)$ and $e$ along $(1, 1)$
+    - $b$ and $e$ both along $(1, 1)$
+    notes:
+    - Both are enlarged by the same factor.
+    - ''
+    - Here the solution is long and its change is short.
+    - Both are made smaller by the same factor.
+    answer: 1
+    explanation: Going back, the direction of $(1, 1)$ is divided by $10$ and that of $(1, -1)$ is multiplied by $10$. The
+      relative change is greatest if the solution itself is as short as possible and its change as long as possible. So
+      $b$ lies along $(1, 1)$ and $e$ along $(1, -1)$. The relative change is then $100 \cdot \frac1{100} = 1$. If both
+      lie on the same line, it is $\frac1{100}$.
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/WhoseFault.lean
+      declaration: Arche.Drills.Items.WhoseFault.worst_change
+      scope: To be written.
+- name: residual
+  title: What does the residual know?
+  show: 2
+  place: after "and not on the side of the answer"
+  note: '*Which side are you on?* One number belongs to the data and can be calculated. The other one belongs to the answer
+    and cannot be seen without knowing the truth.'
+  items:
+  - id: dev.lin.numeric.condition.whose-fault/what-follows
+    marks: {purpose: residual-or-error, capability: apply, about: [lin.numeric.residual, lin.numeric.false-residual], needs: [],
+      world: any matrix, load: 2, belief: A small residual means that the answer is nearly right.}
+    form: choice
+    many: true
+    question: You have an invertible real matrix $A$, a vector $b \ne 0$ and a vector $y$. You find that $\|b - Ay\|$ is
+      one millionth of $\|b\|$. Let $x$ be the exact solution of $Ax = b$. What follows?
+    options:
+    - $\|y - x\|$ is at most one millionth of $\|x\|$.
+    - $y$ is the exact solution of a system with the same matrix and a right side that differs from $b$ by one millionth
+      of its length.
+    - $\|y - x\|$ is more than one millionth of $\|x\|$, unless $\kappa(A) = 1$.
+    - If $\kappa(A) \le 100$, then $\|y - x\|$ is at most $\frac1{10000}$ of $\|x\|$.
+    notes:
+    - Two lines that are nearly parallel show that this can fail.
+    - ''
+    - The error may be enlarged, but must it be?
+    - ''
+    answer:
+    - 1
+    - 3
+    explanation: With $e = Ay - b$ we have $Ay = b + e$, and $e$ is one millionth as long as $b$. So $y$ solves such a system
+      exactly. The bound with the condition number then gives at most $100 \cdot 10^{-6}$ for $\kappa(A) = 100$. Without
+      a bound for the condition number nothing follows for the distance of $y$ from $x$, since going back can enlarge the
+      relative error by any factor. And $\kappa(A) \ge 1$ says that an error may be enlarged. It need not be.
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/WhoseFault.lean
+      declaration: Arche.Drills.Items.WhoseFault.what_follows
+      scope: To be written.
+  - id: dev.lin.numeric.condition.whose-fault/calculate-backward
+    marks: {purpose: residual-or-error, capability: apply, about: [lin.numeric.residual], needs: [], world: a diagonal matrix,
+      load: 2, belief: One divides by the length of b alone.}
+    form: numbers
+    question: For a vector $y$ the smallest relative change $\varepsilon$ of the data $A$ and $b$ that makes $y$ an exact
+      solution is the length of $b - Ay$, divided by $\|A\|\,\|y\| + \|b\|$. Let $A$ be diagonal with the entries $1$ and
+      $2$, let $b = (3, 4)$ and $y = (4, 3)$.
+    rows:
+    - The absolute value of the first entry of $b - Ay$
+    - The absolute value of the second entry of $b - Ay$
+    - $\|A\|$
+    - $\|A\|\,\|y\| + \|b\|$
+    answer:
+    - 1
+    - 2
+    - 2
+    - 15
+    explanation: The residual is $(3 - 4,\ 4 - 6) = (-1, -2)$, so its length is $\sqrt5$. The greatest stretching is $\|A\|
+      = 2$. The lengths of $b$ and $y$ are $5$, so the denominator is $2 \cdot 5 + 5 = 15$ and $\varepsilon = \frac{\sqrt5}{15}$,
+      about $0.15$.
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/WhoseFault.lean
+      declaration: Arche.Drills.Items.WhoseFault.calculate_backward
+      scope: To be written.
+- name: nearest
+  title: Nearly impossible
+  show: 2
+  place: after "is the case"
+  note: '*Compare with the size of the matrix.* A change of one hundredth is large for a matrix with entries of this size
+    and tiny for one with entries in the thousands.'
+  items:
+  - id: dev.lin.numeric.condition.whose-fault/smallest-change
+    marks: {purpose: distance-to-singular, capability: apply, about: [lin.numeric.distance], needs: [], world: a diagonal
+        matrix, load: 1, belief: One must change the matrix by something like its determinant.}
+    form: choice
+    question: Let $A$ be the diagonal matrix with the entries $100$ and $4$. One adds a matrix $E$ so that $A + E$ has no
+      inverse. How small can $\|E\|$, the greatest factor by which $E$ stretches, be?
+    options:
+    - $400$
+    - $100$
+    - $4$
+    - As small as one likes, but not $0$
+    notes:
+    - This is the determinant.
+    - One can do with less.
+    - ''
+    - A vector of length $1$ is never made shorter than $4$ by $A$.
+    answer: 2
+    explanation: If $(A + E)z = 0$ for a vector $z$ of length $1$, then $\|Ez\| = \|Az\| \ge 4$. And changing the entry
+      $4$ to $0$ is a change with $\|E\| = 4$. The determinant $400$ plays no role. Relative to $\|A\| = 100$ the change
+      is $\frac1{25}$, and $25$ is the condition number.
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/WhoseFault.lean
+      declaration: Arche.Drills.Items.WhoseFault.smallest_change
+      scope: To be written.
+  - id: dev.lin.numeric.condition.whose-fault/which-is-hardest
+    marks: {purpose: units-do-not-count, capability: select, about: [lin.numeric.false-determinant, ana.approx.condition],
+      needs: [], world: 2 by 2 matrices, load: 2, belief: A small determinant means a difficult system.}
+    form: choice
+    question: Which of these systems with two unknowns enlarges relative errors of the right side most, in the worst case?
+    options:
+    - $\frac{1}{1\,000\,000}$ times the identity
+    - Diagonal, with the entries $1000$ and $\frac1{1000}$
+    - Diagonal, with the entries $\frac1{10}$ and $\frac1{100}$
+    - A rotation by one degree
+    notes:
+    - All directions are treated alike.
+    - ''
+    - The quotient of the entries is $10$.
+    - A rotation keeps all lengths.
+    answer: 1
+    explanation: The condition numbers are $1$, $10^6$, $10$ and $1$. The first matrix has the smallest determinant, $10^{-12}$,
+      and it only changes the unit. The second has the determinant $1$.
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/WhoseFault.lean
+      declaration: Arche.Drills.Items.WhoseFault.which_is_hardest
+      scope: To be written.

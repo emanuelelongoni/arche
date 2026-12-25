@@ -1,0 +1,204 @@
+owner: dev.ana.near.unit-ball.no-dents
+piles:
+- name: shifts
+  title: Does it come from a length?
+  show: 3
+  place: after "only whole multiples can be tested"
+  note: '*Two questions for a distance.* Does it change if both points are moved by the same shift? And if a shift is made
+    three times as large, does it carry a point three times as far?'
+  items:
+  - id: dev.ana.near.unit-ball.no-dents/which-come-from-a-length
+    marks: {purpose: two-demands, capability: recognise, about: [ana.near.norm-metric, ana.near.norm], needs: [], world: plane,
+      load: 2, belief: A distance that is the same everywhere comes from a length.}
+    form: choice
+    many: true
+    question: For points $(x, y)$ and $(x', y')$ of the plane let $a = x - x'$ and $b = y - y'$. Which of these distances
+      come from a norm, that is, are the length of $(a, b)$?
+    options:
+    - $|a| + 2|b|$
+    - $\sqrt{|a| + |b|}$
+    - $1$ if the points differ, and $0$ if not
+    - The larger of $|a|$ and $|a + b|$
+    notes:
+    - ''
+    - Multiply $a$ and $b$ by $4$.
+    - What happens if the points move apart?
+    - ''
+    answer:
+    - 0
+    - 3
+    explanation: All four depend only on the difference, so they are the same everywhere. If $(a, b)$ is multiplied by $4$,
+      the first and the last are multiplied by $4$ too. The second is only multiplied by $2$, and the third does not change.
+      The first and the last also obey the triangle inequality, because $|a|$, $|b|$ and $|a + b|$ do.
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/NoDents.lean
+      declaration: Arche.Drills.Items.NoDents.which_come_from_a_length
+      scope: To be written.
+  - id: dev.ana.near.unit-ball.no-dents/carry-over
+    marks: {purpose: length-of-a-shift, capability: apply, about: [ana.near.norm-metric], needs: [], world: plane, load: 1,
+      belief: One must know the whole distance to know one value.}
+    form: numbers
+    question: A distance $d$ in the plane comes from a norm. You know that $d\bigl((0, 0), (1, 0)\bigr) = 2$ and $d\bigl((0,
+      0), (0, 1)\bigr) = 3$. Find $d\bigl((5, 1), (5, 7)\bigr)$. And what is the largest value that $d\bigl((0, 0), (1,
+      1)\bigr)$ can have?
+    rows:
+    - the distance is
+    - at most
+    answer:
+    - 18
+    - 5
+    explanation: From $(5, 1)$ to $(5, 7)$ goes the shift $(0, 6)$, which is $6$ times $(0, 1)$. So its length is $18$.
+      The shift $(1, 1)$ is $(1, 0) + (0, 1)$, so its length is at most $2 + 3$. For the norm $2|x| + 3|y|$ it is $5$.
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/NoDents.lean
+      declaration: Arche.Drills.Items.NoDents.carry_over
+      scope: To be written.
+  - id: dev.ana.near.unit-ball.no-dents/half-the-way
+    marks: {purpose: two-demands, capability: explain, about: [ana.near.norm-metric], needs: [], world: real line, load: 1,
+      belief: 'If all places are equal, half the way has half the length.'}
+    form: yesno
+    question: A distance $d$ on the real line satisfies $d(x + z, y + z) = d(x, y)$ for all $x$, $y$ and $z$. Must $d(0,
+      \tfrac12)$ be half of $d(0, 1)$?
+    answer: false
+    explanation: Take $d(x, y) = \sqrt{|x - y|}$. This is a distance, because $\sqrt{a + b} \le \sqrt a + \sqrt b$, and
+      it does not change if both points are shifted. But $d(0, 1) = 1$ and $d(0, \tfrac12) = \tfrac1{\sqrt2}$, which is
+      more than $\tfrac12$.
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/NoDents.lean
+      declaration: Arche.Drills.Items.NoDents.half_the_way
+      scope: To be written.
+- name: ball
+  title: Read the shape
+  show: 3
+  place: after "We only quote this"
+  note: '*Blow it up.* To find the length of a vector, ask how many times the ball must be enlarged from $0$ until its edge
+    passes through the tip of the vector.'
+  items:
+  - id: dev.ana.near.unit-ball.no-dents/read-the-length
+    marks: {purpose: shape-gives-length, capability: apply, about: [ana.near.unit-ball], needs: [], world: plane, load: 1,
+      belief: 'If the ball is larger, the lengths are larger.'}
+    form: numbers
+    question: The unit ball of a norm in the plane is the diamond with the corners $(\pm2, 0)$ and $(0, \pm1)$. How long
+      are $(2, 1)$ and $(0, 3)$?
+    rows:
+    - $(2, 1)$ has the length
+    - $(0, 3)$ has the length
+    answer:
+    - 2
+    - 3
+    explanation: In the diamond $\tfrac{|x|}2 + |y| \le 1$, and this is the norm. For $(2, 1)$ it is $1 + 1 = 2$. Indeed
+      the diamond of twice the size has the corners $(4, 0)$ and $(0, 2)$, and $(2, 1)$ is the middle between them.
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/NoDents.lean
+      declaration: Arche.Drills.Items.NoDents.read_the_length
+      scope: To be written.
+  - id: dev.ana.near.unit-ball.no-dents/which-is-a-ball
+    marks: {purpose: shape-of-a-length, capability: recognise, about: [ana.near.unit-ball], needs: [], world: plane, load: 2,
+      belief: Every convex set is the unit ball of a norm.}
+    form: choice
+    many: true
+    question: Which of these sets of the plane are the unit ball of a norm, that is, all vectors with length at most $1$?
+    options:
+    - All $(x, y)$ with $x^2 + 4y^2 \le 4$
+    - The disc with the radius $1$ round $(\tfrac12, 0)$
+    - The strip of all $(x, y)$ with $|y| \le 1$
+    - All $(x, y)$ with $|x| \le 1$, $|y| \le 1$ and $|x - y| \le 1$
+    notes:
+    - ''
+    - How long are $v$ and $-v$?
+    - How long is $(1, 0)$?
+    - ''
+    answer:
+    - 0
+    - 3
+    explanation: The first belongs to the norm $\sqrt{\tfrac{x^2}4 + y^2}$, and the last to the larger of $|x|$, $|y|$ and
+      $|x - y|$. The moved disc contains $(\tfrac32, 0)$ and not $(-\tfrac32, 0)$, but both would have the same length.
+      The strip contains all $(t, 0)$. So $(1, 0)$ would have at most the length $\tfrac1t$ for each $t > 0$, that is, the
+      length $0$.
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/NoDents.lean
+      declaration: Arche.Drills.Items.NoDents.which_is_a_ball
+      scope: To be written.
+  - id: dev.ana.near.unit-ball.no-dents/larger-ball
+    marks: {purpose: compare-by-balls, capability: explain, about: [ana.near.unit-ball, ana.near.norm], needs: [], world: plane,
+      load: 1, belief: The larger ball belongs to the larger length.}
+    form: yesno
+    question: Two norms on the plane are given. Every vector whose first length is at most $1$ has a second length of at
+      most $1$. Can there be a vector whose second length is greater than its first?
+    answer: false
+    explanation: Let $v \ne 0$ have the first length $a$. Then $\tfrac va$ has the first length $1$, so its second length
+      is at most $1$. So the second length of $v$ is at most $a$. The larger ball belongs to the smaller length.
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/NoDents.lean
+      declaration: Arche.Drills.Items.NoDents.larger_ball
+      scope: To be written.
+- name: compare
+  title: Do they agree?
+  show: 3
+  place: after "for which length?"
+  note: '*Finite or not.* With finitely many coordinates two lengths agree about every limit, though one may be much larger
+    than the other. For functions, look for something high and thin.'
+  items:
+  - id: dev.ana.near.unit-ball.no-dents/best-constants
+    marks: {purpose: compare-by-balls, capability: apply, about: [ana.near.finite-dimension, ana.near.eg-three-lengths],
+      needs: [], world: three coordinates, load: 1, belief: 'If two lengths agree about limits, they are nearly equal.'}
+    form: numbers
+    question: For $v = (x, y, z)$ let $|v|_1 = |x| + |y| + |z|$, and let $|v|_\infty$ be the largest of $|x|$, $|y|$ and
+      $|z|$. Find the smallest $C$ with $|v|_1 \le C\,|v|_\infty$ for all $v$, and the largest $c$ with $c\,|v|_\infty \le
+      |v|_1$ for all $v$.
+    rows:
+    - $C$ is
+    - $c$ is
+    answer:
+    - 3
+    - 1
+    explanation: Each of the three numbers is at most $|v|_\infty$, so $|v|_1 \le 3|v|_\infty$, and for $(1, 1, 1)$ both
+      sides are $3$. The largest of the three is at most their sum, and for $(1, 0, 0)$ both are $1$.
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/NoDents.lean
+      declaration: Arche.Drills.Items.NoDents.best_constants
+      scope: To be written.
+  - id: dev.ana.near.unit-ball.no-dents/hundred-coordinates
+    marks: {purpose: finite-means-one-nearness, capability: apply, about: [ana.near.finite-dimension], needs: [], world: many
+        coordinates, load: 2, belief: In many dimensions two lengths can disagree about limits.}
+    form: yesno
+    question: There are two norms on $\mathbb R^{100}$. For each $k \ge 1$ the vector $v_k$ has the first length $\tfrac1k$.
+      Can all $v_k$ have a second length of at least $1000$?
+    answer: false
+    explanation: There is a number $C$ such that the second length is at most $C$ times the first. So the second length
+      of $v_k$ is at most $\tfrac Ck$, and for $k > C$ it is less than $1$. But $C$ may be very large, so the first many
+      $v_k$ may well be that long.
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/NoDents.lean
+      declaration: Arche.Drills.Items.NoDents.hundred_coordinates
+      scope: To be written.
+  - id: dev.ana.near.unit-ball.no-dents/high-and-thin
+    marks: {purpose: for-which-length, capability: apply, about: [ana.near.false-one-nearness], needs: [], world: functions,
+      load: 2, belief: What is large in one sense cannot be small in the other.}
+    form: choice
+    question: Let $f_n(x) = \sqrt n\,x^n$ for $0 \le x \le 1$. What happens to the largest value of $f_n$ and to the area
+      under its graph as $n$ grows?
+    options:
+    - Both go to $0$.
+    - The largest value grows beyond every bound, and the area goes to $0$.
+    - Both grow beyond every bound.
+    notes:
+    - What is $f_n(1)$?
+    - ''
+    - The area under $x^n$ is $\tfrac1{n + 1}$.
+    answer: 1
+    explanation: The largest value is $f_n(1) = \sqrt n$. The area is $\frac{\sqrt n}{n + 1}$, which is less than $\frac1{\sqrt
+      n}$. So for the area the functions go to $0$, while for the height they are not even bounded.
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/NoDents.lean
+      declaration: Arche.Drills.Items.NoDents.high_and_thin
+      scope: To be written.

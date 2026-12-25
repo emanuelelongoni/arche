@@ -18,7 +18,7 @@ The first equality adds up a geometric series for each prime. Multiplied out, th
 ## From a thousand
 @ How are the primes spread among the numbers?
 
-Near a thousand the steps are about $7$ apart, near ten million about $16$. That is the natural logarithm of the place where one stands. Where does a logarithm come from, among whole numbers?
+Near a thousand the steps are about $7$ apart, near ten million about $16$. That is the natural logarithm of the place where one stands. {T0:The steps were counted with a machine.} Where does a logarithm come from, among whole numbers?
 
 From one number that knows many primes. The middle number of a row in Pascal's triangle,
 
@@ -56,7 +56,7 @@ It is not mere noise. {T:This section and the next tell what Riemann saw. The pr
 
 The zeros lie in pairs with $\beta$ and $1-\beta$ at the same height, so no wave can grow more slowly than $\sqrt x$ unless its partner grows faster. **The Riemann hypothesis says that all $\beta$ are $\tfrac12$:** all waves grow at the same rate, and the primes are as orderly as they can be. From $x=2$ on, the error would then be at most a multiple of $\sqrt x\log x$, and the converse is true as well. {riemann} Nobody knows whether it is so.
 
-From $2$ up to ten million the white line stays below the gold one, and it does so as far as anyone has counted. The drift is why. Yet it crosses infinitely often. {T:Proved by Littlewood in 1914.} No table would have told him.
+From $2$ up to ten million the white line stays below the gold one, and it does so as far as anyone has counted. {T0:This was found by counting, with a machine.} The drift is why. Yet it crosses infinitely often. {T:Proved by Littlewood in 1914.} No table would have told him.
 
 ## Riemann's waves
 @ What does the zeta function know?

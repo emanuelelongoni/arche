@@ -838,8 +838,7 @@ Because a complex derivative forbids every distortion, and this makes walks roun
 3. **Which definite integrals fall to residues?** *(tangent)* 6 atoms.
    - *Needs, traced:* [What do functions with given zeros and poles look like?](#continuation) · [What is the Gamma function?](#continuation) · [What does a circle know about its inside?](#holomorphic) · [What happens near a hole?](#residues)
 4. **How can an integral take only whole numbers as values?** *(bridge)* 6 atoms.
-   - *Needs, traced:* [What can integrals of differential forms detect?](topology.md#cohomology) · [What can be known about an operator by counting solutions?](#compact-operators) · [What does the index count?](#compact-operators) · [Why is no value skipped?](#continuity) · [When does the work depend on the way?](#flux) · [How rigid is such a function?](#holomorphic) · [How does one measure the angle along a path?](topology.md#loops-first) · [What happens near a hole?](#residues)
-   - *Needs, traced:* [What can integrals of differential forms detect?](topology.md#cohomology) · [What can be known about an operator by counting solutions?](#compact-operators) · [What does the index count?](#compact-operators) · [Why is no value skipped?](#continuity) · [How much of such a function decides all of it?](#holomorphic) · [How does one measure the angle along a path?](topology.md#loops-first) · [What happens near a hole?](#residues)
+   - *Needs, traced:* [What can integrals of differential forms detect?](topology.md#cohomology) · [What can be known about an operator by counting solutions?](#compact-operators) · [What does the index count?](#compact-operators) · [Why is no value skipped?](#continuity) · [When does the work depend on the way?](#flux) · [How much of such a function decides all of it?](#holomorphic) · [How does one measure the angle along a path?](topology.md#loops-first) · [What happens near a hole?](#residues)
    - Joins: [What does a loop remember after it is deformed?](topology.md#loops-first) · [What is gained by measuring cycles instead of counting them?](topology.md#cohomology) · [Which operators on a Hilbert space have enough eigenvectors?](#compact-operators)
 
 <a id="continuation"></a>
@@ -1183,7 +1182,7 @@ Often without a formula. If the rate depends on the state alone, one asks *when*
    - *Afterwards the reader can* find the friction from the width of a resonance
    - *Needs* [Why does nearly everything swing in the same way?](#first-equations): The motion that is pushed.
    - *Needs* [How much of the past does a thing remember?](#first-equations): Friction makes a thing forget its beginning.
-   - *Leads to* [What can be built from waves?](#fourier-series): Any push is a sum of waves, and each has its own answer.
+   - *Leads to* [What happens if each wave fades at its own rate?](#fourier-series): Any push is a sum of waves, and each has its own answer.
    - *Leads to* [How does a system answer a sudden push?](#to-algebra): The answer to one tap knows the answer to everything.
    - *For the writer:* Galileo speaks in the *Two New Sciences* of setting a heavy pendulum in motion by breath. Read the passage before it is quoted. Do not tell the collapse of the bridge at Tacoma as an example of resonance - the usual story is disputed by engineers. The experiment has not been done by us. Problem x.ana.rates.taps.
 

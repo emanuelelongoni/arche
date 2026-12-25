@@ -12,7 +12,7 @@ piles:
       load: 2, belief: Rows first and columns first give the same.}
     form: numbers
     question: A table has the entry $1$ in every place $(j, j)$, the entry $-1$ in every place $(j, j + 2)$, and $0$ everywhere
-      else. (The row comes first, then the column.) What is the total?
+      else. (The row comes first, then the column, and both are numbered $1, 2, 3, \dots$) What is the total?
     rows:
     - if the rows are added first
     - if the columns are added first
@@ -23,10 +23,12 @@ piles:
       $1$, because a $-1$ would need a row with the number $-1$ or $0$. In every later column a $1$ and a $-1$ cancel. So
       the column sums are $1, 1, 0, 0, \dots$
     lean:
-      status: open
+      status: certified
       path: lean/Arche/Drills/Items/CoinsAndDebts.lean
       declaration: Arche.Drills.Items.CoinsAndDebts.two_totals
-      scope: To be written.
+      scope: 'For the table of the question, with rows and columns numbered from 1: rows first gives 0 and no other number,
+        columns first gives 2 and no other number. It is also proved that every row sum is 0, that in the columns 1 and
+        2 the only entry that is not 0 is a 1, and that the column sums are 1, 1, 0, 0, ...'
   - id: dev.ana.exchange.double-sum.coins-and-debts/one-total-or-not
     marks: {purpose: is-there-one-total, capability: recognise, about: [ana.exchange.double-sum], needs: [], world: numbers,
       load: 3, belief: 'If the entries go to 0, the order does not matter.'}
@@ -53,10 +55,15 @@ piles:
       the sizes in the first row alone are $\frac12, \frac13, \frac14, \dots$, and their sum passes every bound. Some orders
       then have no value.
     lean:
-      status: open
+      status: certified
       path: lean/Arche/Drills/Items/CoinsAndDebts.lean
       declaration: Arche.Drills.Items.CoinsAndDebts.one_total_or_not
-      scope: To be written.
+      scope: 'For the first and the third table all orders give one and the same value, for the second and the fourth they
+        do not. An order is a bijection from 0, 1, 2, ... to all the places; for the first and the third table rows first
+        and columns first give the same value too. The reasons are proved: the row sums 1/2^j with the total 1; the row
+        sums C/j^2 of the sizes with the total C^2; the entry 1 in infinitely many places, where no order at all has a value;
+        the sizes 1/2, 1/3, 1/4, ... in the first row, whose sum passes every bound, and an order without a value for the
+        last table.'
 - name: turn
   title: The other way round
   show: 2
@@ -76,13 +83,16 @@ piles:
     - 6
     - 4
     explanation: Write the term number $n$ as a row of $n$ equal numbers, and add by columns. With $q = \frac23$ the column
-      $k$ is $q^k + q^{k + 1} + \cdots = 3q^k$, and all columns give $3 \cdot 2 = 6$. In the second sum the row $n$ begins
-      with $n = 0$ and has $n + 1$ numbers $\frac1{2^n}$. The columns give $2, 1, \frac12, \dots$, together $4$.
+      $k$ is $q^k + q^{k + 1} + \cdots = 3q^k$, and all columns give $3 \cdot 2 = 6$. In the second sum number the rows
+      and the columns from $0$. Then row $n$ has $n + 1$ numbers $\frac1{2^n}$. The columns give $2, 1, \frac12, \dots$,
+      together $4$.
     lean:
-      status: open
+      status: certified
       path: lean/Arche/Drills/Items/CoinsAndDebts.lean
       declaration: Arche.Drills.Items.CoinsAndDebts.turn_it
-      scope: To be written.
+      scope: 'The first sum has the value 6 and the second the value 4, and no other. The staircases of the explanation
+        are proved as well: the rows, the column sums 3(2/3)^k with the total 6, and, with rows and columns numbered from
+        0, the column sums 2, 1, 1/2, ... with the total 4.'
   - id: dev.ana.exchange.double-sum.coins-and-debts/no-entry-negative
     marks: {purpose: is-the-turn-allowed, capability: explain, about: [ana.exchange.double-sum], needs: [], world: numbers,
       load: 2, belief: The order always matters in infinite sums.}
@@ -91,19 +101,23 @@ piles:
       row sums add up to $5$. Must every column have a finite sum, and must the column sums add up to $5$ as well?
     answer: true
     explanation: Finitely many entries lie in finitely many rows, so together they are at most $5$. This is a bound for
-      all finite parts. So every column has a finite sum, and columns first gives the same total as rows first.
+      all finite parts. So every column has a finite sum, and the column sums add up to at most $5$. The same argument with
+      rows and columns exchanged shows that they cannot add up to less.
     lean:
-      status: open
+      status: certified
       path: lean/Arche/Drills/Items/CoinsAndDebts.lean
       declaration: Arche.Drills.Items.CoinsAndDebts.no_entry_negative
-      scope: To be written.
+      scope: 'Yes, for every table of real numbers without negative entries: every column has a finite sum, and the column
+        sums add up to 5. The same is proved for every total R in the place of 5, with the bound of the explanation (finitely
+        many entries are together at most R) and for every order of all the places. Such tables exist, even with all entries
+        positive.'
 - name: ceiling
   title: One ceiling
   show: 2
   place: after "For the slopes"
-  note: '*Take the largest over all rows.* For each place $k$ ask how large the entry can become, whatever the row or the
-    point is. These largest sizes must have a finite sum. If they do not, the theorem says nothing, and you must look for
-    yourself.'
+  note: '*Look for a ceiling.* For each place $k$ find a number that no size there passes, whatever the row or the point
+    is. These numbers must have a finite sum. If there are none like this, a value can still get lost, and you must look
+    for yourself.'
   items:
   - id: dev.ana.exchange.double-sum.coins-and-debts/limit-inside
     marks: {purpose: limit-in-a-sum, capability: recognise, about: [ana.exchange.termwise-limit, ana.exchange.false-termwise-limit],
@@ -118,20 +132,24 @@ piles:
     - $a_{nk} = \frac1n$ for $k \le n$, and $0$ otherwise
     - $a_{nk} = \frac n{n + k} \cdot \frac1{3^k}$
     notes:
-    - What is the sum over $k$?
+    - Where does the $1$ go?
     - ''
     - What is the sum over $k$?
     - ''
     answer:
     - 1
     - 3
-    explanation: In the first and in the third every term goes to $0$, but each sum over $k$ is $1$. In the second $\frac2{2^k}$
-      is a ceiling for all $n$, and in the last $\frac1{3^k}$ is one. Both ceilings have a finite sum.
+    explanation: In the first and in the third every term goes to $0$, so the sum of the limits is $0$, but each sum over
+      $k$ is $1$. In the second no entry is larger than $\frac2{2^k}$, whatever $n$ is, and in the last none is larger than
+      $\frac1{3^k}$. These bounds do not depend on $n$ and have a finite sum, and then the limit may be taken in every term.
     lean:
-      status: open
+      status: certified
       path: lean/Arche/Drills/Items/CoinsAndDebts.lean
       declaration: Arche.Drills.Items.CoinsAndDebts.limit_inside
-      scope: To be written.
+      scope: For the second and the fourth table the row sums go to the sum of the limits of the terms, for the first and
+        the third they do not. For the first and the third it is proved that every term goes to 0 and every sum over k is
+        1; for the other two that 2/2^k and 1/3^k are ceilings with a finite sum. That such a ceiling is always enough is
+        proved for every table of real numbers.
   - id: dev.ana.exchange.double-sum.coins-and-debts/ceiling-for-functions
     marks: {purpose: find-a-ceiling, capability: recognise, about: [ana.exchange.majorant], needs: [], world: numbers, load: 2,
       belief: It is enough if the sum converges for each x.}
@@ -156,7 +174,10 @@ piles:
       \frac1k$, and these have no finite sum. In the third $f_k(x)$ grows with $x$ past every bound, so there is no $M_k$
       at all. For $0 \le x \le 1$ there would be one.
     lean:
-      status: open
+      status: certified
       path: lean/Arche/Drills/Items/CoinsAndDebts.lean
       declaration: Arche.Drills.Items.CoinsAndDebts.ceiling_for_functions
-      scope: To be written.
+      scope: 'The first and the last sequence of functions have numbers M_k with a finite sum, the second and the third
+        have none. The reasons are proved: 1/k^2 will do in the first and in the last; in the second f_k(0) = 1/k, and numbers
+        M_k that are at least 1/k have no finite sum; in the third f_k passes every bound as x grows, so for no k is there
+        an M_k, while for x from 0 to 1 the numbers 1/2^k will do.'

@@ -1376,3 +1376,13 @@ import Arche.Developments.HatsInALine.Claim3
 import Arche.Developments.HatsInALine.Claim4
 import Arche.Developments.HatsInALine.Claim5
 import Arche.Developments.HatsInALine.Claim6
+import Arche.Developments.CoinsAndDebts.Claim1
+import Arche.Developments.CoinsAndDebts.Claim2
+import Arche.Developments.CoinsAndDebts.Claim3
+import Arche.Developments.CoinsAndDebts.Claim4
+import Arche.Developments.CoinsAndDebts.Claim5
+import Arche.Developments.CoinsAndDebts.Claim6
+import Arche.Developments.CoinsAndDebts.Claim7
+import Arche.Developments.CoinsAndDebts.Claim8
+import Arche.Developments.CoinsAndDebts.Claim9
+import Arche.Developments.CoinsAndDebts.Claim10

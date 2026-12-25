@@ -1042,4 +1042,4 @@ with Fig("takagi", 176) as f:
     f.line(8, 160, 212, 160)
     for m in (1, 2, 3):
         curve(f, takagi(m), X, Y, 0, 1, "h", n=64)
-    curve(f, takagi(10), X, Y, 0, 1, "l", n=512)
+    curve(f, takagi(10), X, Y, 0, 1, "l", n=1024)

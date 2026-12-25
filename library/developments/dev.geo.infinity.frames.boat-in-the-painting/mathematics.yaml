@@ -1,0 +1,90 @@
+# The mathematics that the reading states in its own prose and that no atom holds, with its certificates (R16).
+- id: m1
+  place: '"Three corners say too little" and "The fourth corner ties them together", with both pauses'
+  claim: >-
+    Let W be a real vector space with a basis a, b, d and c = b + d - a, and a' = (1,0,0), b' = (1,40,10), c' = (1,40,40), d' = (1,0,60) in R^3. a', b', d' are a
+    basis and 2c' = -a' + 2b' + d'. For all alpha, beta, delta not 0 there is a linear bijection T with T a = alpha a', T b = beta b', T d = delta d', and two such
+    triples give the same map of points iff they are proportional. T sends the point of c to the point of c' iff (alpha, beta, delta) is a multiple of (1, 2, 1).
+    For this T the vector a + u(b-a) + v(d-a) goes to (1+u, 80u, 20u+60v), for all real u, v. The image is the point (20, 20) iff u = v = 1/3. The diagonals: u =
+    v = 1/2 is seen at (80/3, 80/3).
+  lean:
+    path: lean/Arche/Developments/BoatInThePainting/Claim1.lean
+    declaration: Arche.Developments.BoatInThePainting.Claim1.certificate
+    scope: To be written.
+    status: open
+- id: m2
+  place: '"The fourth corner ties them together", last paragraph'
+  claim: >-
+    For every rectangle (0,0), (r,0), (r,h), (0,h) with r, h > 0 there is exactly one projective map of the completed real planes that sends its corners, in this
+    order, to A', B', C', D'.
+  lean:
+    path: lean/Arche/Developments/BoatInThePainting/Claim2.lean
+    declaration: Arche.Developments.BoatInThePainting.Claim2.certificate
+    scope: To be written.
+    status: open
+- id: m3
+  place: The pause on the square and the kite
+  claim: >-
+    No affine map of R^2 sends (0,0),(1,0),(0,1),(1,1) to (0,0),(1,0),(0,1),(2,2); the map (2x/(3-x-y), 2y/(3-x-y)) comes from a linear bijection and does it, and
+    it is the only projective map that does.
+  lean:
+    path: lean/Arche/Developments/BoatInThePainting/Claim3.lean
+    declaration: Arche.Developments.BoatInThePainting.Claim3.certificate
+    scope: To be written.
+    status: open
+- id: m4
+  place: The exercise "Why a frame is enough"
+  claim: >-
+    The theorem on frames as on the page, for any field, W and W' of dimension n+1 with n >= 1, following the solution: normalised vectors with w = w_0 + ... + w_n
+    exist (no coefficient is 0), existence of T, uniqueness up to a factor.
+  lean:
+    path: lean/Arche/Developments/BoatInThePainting/Claim4.lean
+    declaration: Arche.Developments.BoatInThePainting.Claim4.certificate
+    scope: To be written.
+    status: open
+- id: m5
+  place: '"An old friend", the table and the pause'
+  claim: >-
+    For an affine space of dimension n over a field: for two points exactly one shift; for two lists of n+1 affinely independent points exactly one affine map, and
+    it is bijective; for two frames exactly one projective map. In the projective plane over the field with 3 elements there are 13*12*9*4 = 5616 frames, and so 5616
+    projective maps (count the frames, or the order of the group: elements of GL_3 modulo scalars); the counts 13, 12, 9, 4 at each step.
+  lean:
+    path: lean/Arche/Developments/BoatInThePainting/Claim5.lean
+    declaration: Arche.Developments.BoatInThePainting.Claim5.certificate
+    scope: To be written.
+    status: open
+- id: m6
+  place: '"What if nobody says that it is a projective map?", the argument with the line called infinity'
+  claim: >-
+    For the real projective plane P(W), dim W = 3, and a bijection f: P(W) -> P(W') that sends lines to lines: for any line l the image l' is a line, the complements
+    are affine planes, the restriction of f is a bijection that sends lines to lines, hence affine, and f is projective. (Reuse the certificate of geo.infinity.lines.
+    If the intermediate steps are not separately available, state the ones that are and say so in the scope.) Over C the coordinatewise conjugation is a bijection
+    of the projective plane that sends lines to lines and is not a projective map.
+  lean:
+    path: lean/Arche/Developments/BoatInThePainting/Claim6.lean
+    declaration: Arche.Developments.BoatInThePainting.Claim6.certificate
+    scope: To be written.
+    status: open
+- id: m7
+  place: The pause on the projective line
+  claim: >-
+    On the real projective line the exchange of two different points is a bijection that sends the only line to itself, has more than three fixed points and is not
+    projective; a projective map of a projective line with three different fixed points is the identity (any field).
+  lean:
+    path: lean/Arche/Developments/BoatInThePainting/Claim7.lean
+    declaration: Arche.Developments.BoatInThePainting.Claim7.certificate
+    scope: To be written.
+    status: open
+- id: m8
+  place: Problem "Is there a place for the camera?"
+  claim: >-
+    As in the solution. Part 1: let f be given by a real invertible 3x3 matrix, height first, and not affine; there are orthonormal coordinate changes (rigid motions,
+    reflections allowed) in both planes after which f is (s, t) -> (p s/t, q/t) with p, q > 0. Part 2: e, m, m' in Euclidean R^3 of length 1, m and m' orthogonal
+    to e, linearly independent; the maps (s,t) -> s e + t m + (q/p) m' and (s',t') -> s' e + t' m' + p m are isometries onto planes that do not contain 0, and for
+    t not 0 the image of (s', t') = (ps/t, q/t) is p/t times the image of (s,t); no other point of the second plane lies on this line through 0. Part 3: for each
+    angle strictly between 0 and pi there are such m, m' with this angle, so infinitely many positions.
+  lean:
+    path: lean/Arche/Developments/BoatInThePainting/Claim8.lean
+    declaration: Arche.Developments.BoatInThePainting.Claim8.certificate
+    scope: To be written.
+    status: open

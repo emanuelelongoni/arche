@@ -54,6 +54,7 @@ import Arche.Drills.Items.ThreeHeights
 import Arche.Drills.Items.Torsor
 import Arche.Drills.Items.Tower
 import Arche.Drills.Items.Transversal
+import Arche.Drills.Items.TwentySevenTerms
 import Arche.Drills.Items.TwoForOne
 import Arche.Drills.Items.TwoSquares
 import Arche.Drills.Items.TwoTables

@@ -828,3 +828,25 @@ if reading("dev.lin.det.sign.two-squares"):
             p, q = Q((m[0] + a * v[0], m[1] + a * v[1])), Q((m[0] + b * v[0], m[1] + b * v[1]))
             f.line(*p, *q, "l" if c == 0 else "h"); f.text(q[0] + 13, q[1] + 3, ("\u22121", "0", "1", "2")[c + 1], size=13)
         f.arrow(*Q((0, 0)), *Q(v), cut=(0, 0)); f.dot(*Q((0, 0)), "a", 4); f.text(Q(v)[0] - 6, Q(v)[1] + 17, "_v_")
+
+if reading("dev.lin.det.unique.twenty-seven-terms"):
+    # The 27 triples (i, j, k) as three squares; the six with different entries carry the sign of the permutation.
+    with Fig("cube", 128) as f:
+        s, left = 19, 0
+        for i in (1, 2, 3):
+            x0 = 25 + (i - 1) * 78
+            f.text(x0 + 1.5 * s, 22, f"_i_ = {i}", size=13)
+            for j, k in it.product((1, 2, 3), repeat=2):
+                on = len({i, j, k}) == 3
+                x, y = x0 + (k - 1) * s, 38 + (j - 1) * s
+                f.box(x, y, s, s, "wash" if on else "h", r=0)
+                if on:
+                    p = (i, j, k)
+                    sign = (-1) ** sum(p[a] > p[b] for a, b in ((0, 1), (0, 2), (1, 2)))
+                    f.text(x + s / 2, y + s / 2 + 5, "+" if sign > 0 else "\u2212", size=15)
+                    left += 1
+            for a in (1, 2, 3):
+                f.text(x0 + (a - .5) * s, 38 + 3 * s + 15, str(a), size=11)
+                if i == 1:
+                    f.text(x0 - 9, 38 + (a - .5) * s + 4, str(a), size=11)
+        assert left == 6

@@ -1050,6 +1050,14 @@ import Arche.Developments.WhenIIsAdmitted.Claim3
 import Arche.Developments.WhenIIsAdmitted.Claim4
 import Arche.Developments.WhenIIsAdmitted.Claim5
 import Arche.Developments.WhenIIsAdmitted.Claim6
+import Arche.Developments.SeaAndGarden.Claim1
+import Arche.Developments.SeaAndGarden.Claim2
+import Arche.Developments.SeaAndGarden.Claim3
+import Arche.Developments.SeaAndGarden.Claim4
+import Arche.Developments.SeaAndGarden.Claim5
+import Arche.Developments.SeaAndGarden.Claim6
+import Arche.Developments.SeaAndGarden.Claim7
+import Arche.Developments.SeaAndGarden.Claim8
 import Arche.Developments.NoNumberToDivide.Claim1
 import Arche.Developments.NoNumberToDivide.Claim2
 import Arche.Developments.NoNumberToDivide.Claim3

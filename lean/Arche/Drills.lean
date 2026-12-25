@@ -79,6 +79,7 @@ import Arche.Drills.Items.ProofsAsObjects
 import Arche.Drills.Claims.ProductDefinition
 import Arche.Drills.Claims.ProofsAsObjects
 import Arche.Drills.Claims.EverydayChoices
+import Arche.Drills.Claims.PositiveWeights
 import Arche.Drills.Items.ManyIdeals
 import Arche.Drills.Items.LocalPieces
 import Arche.Drills.Items.ThreeTheorems
@@ -271,4 +272,5 @@ import Arche.Drills.Items.EverySetDecided
 import Arche.Drills.Items.SettlingDown
 import Arche.Drills.Items.TheDogIsHome
 import Arche.Drills.Items.WhenIIsAdmitted
+import Arche.Drills.Items.SeaAndGarden
 import Arche.Drills.Items.NoNumberToDivide

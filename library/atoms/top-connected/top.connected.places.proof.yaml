@@ -18,7 +18,7 @@ body: |-
 
   *Step 3.* Part (b) holds. For $n=1$ the space is $S$, which is path connected, and $(n-1)!=1$. Let $n\ge2$. The map
   $$(z_1,z_2,\dots,z_n)\longmapsto\Bigl(z_1,\frac{z_2}{z_1},\dots,\frac{z_n}{z_1}\Bigr)$$
-  is a homeomorphism from $F_n(S)$ to $S\times F_{n-1}(S\setminus\{1\})$, with the inverse $(w_1,w_2,\dots,w_n)\mapsto(w_1,w_1w_2,\dots,w_1w_n)$. The map $t\mapsto e^{2\pi it}$ is a homeomorphism from $(0,1)$ to $S\setminus\{1\}$. So $F_n(S)$ is homeomorphic to $S\times F_{n-1}((0,1))$. By Step 2 this is the union of the $(n-1)!$ disjoint nonempty open sets $S\times V_\sigma$. Each is path connected, since both factors are. So Step 1 applies. The order of the numbers in $(0,1)$ is the order in which one meets the points $z_2,\dots,z_n$ if one starts at $z_1$ and goes round once.
+  is a homeomorphism from $F_n(S)$ to $S\times F_{n-1}(S\setminus\{1\})$, with the inverse $(w_1,w_2,\dots,w_n)\mapsto(w_1,w_1w_2,\dots,w_1w_n)$. The map $t\mapsto e^{2\pi it}$ is a homeomorphism from $(0,1)$ to $S\setminus\{1\}$. So $F_n(S)$ is homeomorphic to $S\times F_{n-1}((0,1))$. By Step 2 this is the union of the $(n-1)!$ disjoint nonempty open sets $S\times V_\sigma$. Each is path connected, since one can run a path in $S$ and a path in $V_\sigma$ at the same time. So Step 1 applies. The order of the numbers in $(0,1)$ is the order in which one meets the points $z_2,\dots,z_n$ if one starts at $z_1$ and goes round once.
 
   *Step 4.* Part (c) holds. Let $x$ and $y$ be two arrangements. Since the plane is infinite, there are $n$ different points $z_1,\dots,z_n$ that are different from all $x_i$ and all $y_j$. Move the first point from $x_1$ to $z_1$ while the others stay, then the second from $x_2$ to $z_2$, and so on. When the point with the number $i$ moves, the others stand at $z_1,\dots,z_{i-1},x_{i+1},\dots,x_n$. These are at most finitely many points, and neither $x_i$ nor $z_i$ is among them. So by [[top.connected.countable-holes]] (a) there is a path from $x_i$ to $z_i$ that avoids them. In the same way one gets from $z$ to $y$. So $F_n(\mathbb R^2)$ is path connected, and it is the only component. $\blacksquare$
 
@@ -32,11 +32,11 @@ references: []
 proves: top.connected.places
 requires:
 - atom: top.connected.components
+  capability: recognise
+  reason: The components are the largest connected subsets, and Step 1 finds them.
+- atom: top.trace.forward
   capability: apply
-  reason: Disjoint open path connected sets that cover the space are its components.
-- atom: top.connected.building
-  capability: apply
-  reason: The product of connected spaces is connected.
+  reason: The convex pieces are path connected, hence connected.
 - atom: top.connected.countable-holes
   capability: apply
   reason: In the plane one can walk around finitely many points.

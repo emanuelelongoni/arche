@@ -1,0 +1,29 @@
+id: top.connected.in-one-piece
+kind: definition
+cluster: top-connected
+status: draft
+title: A space in one piece
+gist: A space is connected if it has a point and does not fall into two disjoint nonempty open parts.
+body: |-
+  A topological space is *connected*, or in one piece, if it is not empty and is not the union of two disjoint nonempty open subsets. A subset of a space is connected if it is connected with the subspace topology.
+
+  *Two colours*
+
+  Let $\{0,1\}$ have the discrete topology, in which every subset is open. A map $k:X\to\{0,1\}$ is continuous exactly if each point of $X$ has a neighbourhood on which $k$ is constant. By [[top.trace.test]] a nonempty space is connected exactly if every such map is constant.
+
+  *The empty space*
+
+  Some authors call the empty space connected. We do not. With our convention every space is divided into its pieces in one way, and a space in one piece has exactly one of them.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: top.built.subspace
+  capability: read
+  reason: A part of a space is connected if it is connected as a space of its own.
+parts:
+- id: two-colours
+  title: Two colours
+- id: the-empty-space
+  title: The empty space

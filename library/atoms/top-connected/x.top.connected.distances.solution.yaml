@@ -1,0 +1,51 @@
+id: x.top.connected.distances.solution
+kind: solution
+cluster: top-connected
+status: draft
+title: The distances from one point form an interval
+gist: The distance from a point is a continuous function, so its image is connected, and where a distance is missing
+  the space falls apart.
+body: |-
+  *The answer*
+
+  (a) and (b) hold as stated. In (c) one paints by the distance from $x$, with the border at a distance that does not occur.
+
+  *The argument*
+
+  *Step 1.* Part (a) holds. The function $g(z)=d(x,z)$ is continuous, because $|g(z)-g(w)|\le d(z,w)$ by the triangle inequality. By [[top.trace.image]] the set $g(X)$ is connected. It contains $g(x)=0$ and $g(y)=d(x,y)$. By [[top.connected.intervals]] it contains all numbers between them.
+
+  *Step 2.* Part (b) holds. If $X$ were countable, its image $g(X)$ would be countable too. But by Step 1 it contains the interval from $0$ to $d(x,y)$, and $d(x,y)>0$. By [[top.trace.interval-uncountable]] this interval is not countable.
+
+  *Step 3.* If $X$ is countable, it can be painted. The set $g(X)$ is countable, so there is a number $c$ with $0<c<d(x,y)$ that is not in $g(X)$. Paint $z$ blue if $d(x,z)<c$ and red if $d(x,z)>c$. No point is left over. The point $x$ is blue and $y$ is red. Since $g$ is continuous, the blue points and the red points form open sets. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+solves: x.top.connected.distances
+requires:
+- atom: top.trace.image
+  capability: apply
+  reason: The set of the distances from x is a connected set of numbers.
+- atom: top.connected.intervals
+  capability: apply
+  reason: It contains with two numbers all numbers between them.
+- atom: top.trace.interval-uncountable
+  capability: apply
+  reason: An interval with more than one point is not countable.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: All distances occur
+- id: s2
+  output: Part (b) holds.
+  title: The space is not countable
+  after:
+  - s1
+- id: s3
+  output: If $X$ is countable, it can be painted.
+  title: A missing distance is a border

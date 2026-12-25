@@ -1,0 +1,54 @@
+id: x.top.connected.one-wall-point.solution
+kind: solution
+cluster: top-connected
+status: draft
+title: One point is enough to hold together, and none lets a walker pass
+gist: Each branch may be enlarged by points that it touches, and a walker who leaves the wall would have to be near
+  two heights at once.
+body: |-
+  *The answer*
+
+  $X_S$ is connected exactly if $S$ is not empty, and it is path connected for no $S$. The space in (c) is path connected, because there the heights tend to $0$.
+
+  *The argument*
+
+  *Step 1.* If $S$ is empty, $X_S$ is not connected. The points with $x<0$ and the points with $x>0$ are two disjoint nonempty open parts of $G$.
+
+  *Step 2.* If $S$ is not empty, $X_S$ is connected. The right branch $G^+$, the points of $G$ with $x>0$, is the image of the interval $x>0$ under the continuous map $x\mapsto(x,\sin\frac1x)$, so it is connected. By [[top.trace.aim]] every neighbourhood of a point $(0,y)\in W$ contains a point of $G^+$ with the height $y$. So by [[top.connected.building]] (b) $G^+\cup S$ is connected. The left branch $G^-$ is connected in the same way. Since $\sin\frac1{-x}=-\sin\frac1x$, it has the height $y$ at $-x$ if $G^+$ has the height $-y$ at $x$. So it touches every point of $W$ too, and $G^-\cup S$ is connected. Both sets contain $S$, which is not empty. By part (a) of the same statement their union $X_S$ is connected.
+
+  *Step 3.* No path in $X_S$ leads from $(-1,-\sin1)$ to $(1,\sin1)$. Suppose that $(x(t),y(t))$ with $0\le t\le1$ is such a path. By [[ana.cont.intermediate]] $x(t)=0$ for some $t$. Let $s$ be the least upper bound of these times. Since $x$ is continuous, $x(s)=0$, so $s<1$, and $x(t)>0$ for all $t>s$. There is $b>s$ with $|y(t)-y(s)|<1$ for all $t$ from $s$ to $b$. The number $x(b)$ is positive. By [[top.trace.aim]] there are $u$ and $v$ between $0$ and $x(b)$ with $\sin\frac1u=1$ and $\sin\frac1v=-1$. Between $s$ and $b$ the function $x(t)$ takes the values $u$ and $v$. At these times the height is $1$ and $-1$. So both $1$ and $-1$ are at a distance less than $1$ from $y(s)$, which is impossible, since their distance is $2$.
+
+  *Step 4.* The space in (c) is path connected. The map $x\mapsto(x,x\sin\frac1x)$ for $x\ne0$ and $0\mapsto(0,0)$ is continuous on $\mathbb R$. At $0$ this holds because $|x\sin\frac1x|\le|x|$. Its image is the whole space, and $\mathbb R$ is path connected. What fails in Step 3 is that the heights $1$ and $-1$ are not reached at small $x$. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+solves: x.top.connected.one-wall-point
+requires:
+- atom: top.connected.building
+  capability: apply
+  reason: Points that a connected set touches may be added, and sets with a common point united.
+- atom: top.trace.aim
+  capability: apply
+  reason: Every height between minus one and one is reached at arbitrarily small positive x.
+- atom: ana.cont.intermediate
+  capability: apply
+  reason: The first coordinate of a path takes all values in between.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: If $S$ is empty, $X_S$ is not connected.
+  title: Without the wall
+- id: s2
+  output: If $S$ is not empty, $X_S$ is connected.
+  title: One point is enough
+- id: s3
+  output: No path in $X_S$ leads from $(-1,-\sin1)$ to $(1,\sin1)$.
+  title: No path crosses
+- id: s4
+  output: The space in (c) is path connected.
+  title: A curve that settles down

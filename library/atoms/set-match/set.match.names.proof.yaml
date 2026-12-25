@@ -11,7 +11,11 @@ body: |-
 
   *Step 2.* Part (b) holds. If there is an injective map from $X$ to the words, then $X$ has the size of a subset of a countable set by Step 1, so it is countable. Conversely let $X$ be countable. Then there is an injective map from $X$ to the numbers $1,2,3,\ldots$, and Step 1 turns numbers into words.
 
-  *Step 3.* Part (c) holds. Let the alphabet have $m\ge2$ letters. Two of its letters can play the roles of $0$ and $1$, so every countable set has names in it. Conversely choose $k$ with $2^k\ge m$, and replace each letter by a word of length $k$ in $0$ and $1$, different letters by different words. A word of length $n$ becomes a word of length $kn$. Cutting it into blocks of length $k$ gives the letters back. So different words stay different, and names in this alphabet become names in $0$ and $1$. $\blacksquare$
+  *Step 3.* Part (c) holds. Let the alphabet have $m\ge2$ letters. Two of its letters can play the roles of $0$ and $1$, so every countable set has names in it. Conversely choose $k$ with $2^k\ge m$, and replace each letter by a word of length $k$ in $0$ and $1$, different letters by different words. A word of length $n$ becomes a word of length $kn$. Cutting it into blocks of length $k$ gives the letters back. So different words stay different, and names in this alphabet become names in $0$ and $1$. In particular the words in this alphabet form a countable set, and there are infinitely many of them. $\blacksquare$
+
+  *Remarks*
+
+  One letter would do as well, since its words $a,aa,aaa,\ldots$ are infinitely many, but the names would be long. If the alphabet is countably infinite, the finite words still form a countable set, by [[set.size.countable-union]]. If it is uncountable, there are uncountably many words with one letter.
 source:
   path: docs/commissions/next-designs/README.md
   original: true
@@ -21,9 +25,14 @@ requires:
 - atom: set.size.same-size
   capability: apply
   reason: A subset of a countable set is countable.
+- atom: set.size.countable-union
+  capability: read
+  reason: Finite words in a countably infinite alphabet, in a remark.
 parts:
 - id: argument
   title: The argument
+- id: remarks
+  title: Remarks
 steps:
 - id: s1
   output: The words in the letters $0$ and $1$ correspond to the numbers $1,2,3,\ldots$, so part (a) holds.
@@ -34,3 +43,12 @@ steps:
 - id: s3
   output: Part (c) holds.
   title: Names in other alphabets
+lean:
+  path: lean/Arche/Lessons/Next/N8Sizes/Names.lean
+  declaration: Arche.Lessons.Next.N8Sizes.Names.names
+  scope: 'All three parts, by the route of the prose: a word w goes to the number with the binary expansion 1w (a
+    bijection onto the numbers 1, 2, 3, …, with the four values given in the prose), and the letters of a larger
+    alphabet are replaced by different binary blocks of length k ≥ 1 with 2^k ≥ m. Existence and uniqueness of binary
+    expansions are taken from Mathlib. "Countable" means that there is an injective map to the natural numbers,
+    so finite sets are included; for (c) both (a) and (b) are proved for every finite alphabet with at least two
+    letters.'

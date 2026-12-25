@@ -19,9 +19,9 @@ body: |-
 
   By [[set.match.missing-set]] we have $|X_n|<|X_{n+1}|$ for each $n$. By [[set.size.konig-sum]], used for the parts $X_n$ and the partners $X_{n+1}$, the disjoint union $X$ is smaller than the product $X_1\times X_2\times X_3\times\cdots$ An element of this product is a sequence of elements of $X$. So the product has at most the size of $X^{\mathbb N}$.
 
-  *What decides*
+  *What was used*
 
-  The set $X$ is a union of countably many sets that are smaller than $X$. A set with this property always has more sequences than elements, by the same proof with $X$ itself as the partner of every part. The set $\mathbb R$ has as many sequences as elements, so it is not such a union.
+  The set $X$ is a union of countably many sets that are smaller than $X$. A set with this property always has more sequences than elements, by the same proof with $X$ itself as the partner of every part. The set $\mathbb N$ has this property too, as a union of sets with one element. The set $\mathbb R$ has as many sequences as elements, so it is not such a union. It is not claimed that every set with more sequences than elements has this property.
 source:
   path: docs/commissions/next-designs/README.md
   original: true
@@ -44,5 +44,13 @@ parts:
   title: The tower
 - id: the-reason
   title: The reason
-- id: what-decides
-  title: What decides
+- id: what-was-used
+  title: What was used
+lean:
+  path: lean/Arche/Lessons/Next/N8Sizes/Tower.lean
+  declaration: Arche.Lessons.Next.N8Sizes.Tower.tower
+  scope: The tower, the disjoint union of the whole numbers and the repeated sets of subsets, is larger than the
+    line and has more sequences than elements, by König's inequality (imported from Archē) with the next floor as
+    partner and by the injective map from the product to the sequences. Every set that is a union of countably many
+    smaller sets has more sequences than elements; the tower is such a union and the line is not. The two opening
+    facts, on the sequences of real numbers and of whole numbers, are taken from Mathlib's cardinal arithmetic.

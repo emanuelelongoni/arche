@@ -31,7 +31,7 @@ requires:
   reason: The new club shows that a system without room for another one, if infinite, is uncountable.
 - atom: grp.order.zorn
   capability: apply
-  reason: There is a largest system that contains a given one.
+  reason: There is a maximal system that contains a given one.
 parts:
 - id: answer
   title: The answer
@@ -49,3 +49,10 @@ steps:
 - id: s3
   output: In (c) there is such a set, and it is uncountable.
   title: No room
+lean:
+  path: lean/Arche/Lessons/Next/N8Sizes/Clubs.lean
+  declaration: Arche.Lessons.Next.N8Sizes.Clubs.one_more_club
+  scope: 'All three parts: the even and the odd numbers; the club of the smallest possible b_0 < b_1 < ... for a
+    countably infinite system; and, by Zorn''s lemma from the powers of the primes, an infinite system without room
+    for another club, where every such system is uncountable. The remark that its size cannot be decided by the
+    usual axioms is quoted in the prose and is not formalised.'

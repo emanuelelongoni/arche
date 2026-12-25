@@ -24,9 +24,6 @@ requires:
 - atom: set.match.two-parts
   capability: apply
   reason: It cuts both figures along the two maps.
-- atom: top.trace.interval-uncountable
-  capability: apply
-  reason: An interval has uncountably many points, so finitely many lines do not cover a disc.
 parts:
 - id: answer
   title: The answer
@@ -39,3 +36,11 @@ steps:
 - id: s2
   output: In (b) no such parts exist, whatever their number.
   title: The second part
+lean:
+  path: lean/Arche/Lessons/Next/N8Sizes/TwoBodies.lean
+  declaration: Arche.Lessons.Next.N8Sizes.TwoBodies.two_bodies
+  scope: Both parts, in the Euclidean plane, for maps that multiply all distances by one positive factor. Part (a)
+    applies the certified theorem on two parts to the restrictions of the two shrinking maps (with the centre p
+    = 0 for the disc around the bounded set); part (b) holds for an open or a closed disc and any finite number
+    of parts, which need not be disjoint, by a chord whose direction belongs to none of the lines. That similarities
+    are affine is taken from Mathlib's theorem on isometries of strictly convex spaces.

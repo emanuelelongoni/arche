@@ -154,7 +154,7 @@ That every solution comes from it, and in exactly one way. The closure of a set,
 
 *What belongs here.* A reading belongs if it finds, compares or excludes a best solution of one task. That products leave nothing to choose is the subject of its own inquiry, which follows this one. Best solutions for every object at once are adjoint functors and belong to the inquiry on freedom.
 
-1. **What makes a solution the best one?** 2 atoms.
+1. **What makes a solution the best one?** **Exists:** `dev.cat.universal.unique.whole-euros`. 2 atoms.
    - *Answer:* Each other solution comes from it by exactly one map. In an ordered set this is the smallest element of a chosen kind above a given one, such as the closure of a set. In general the word is universal arrow. Two universal arrows for one task are joined by exactly one isomorphism that carries one arrow to the other. The object alone may still have symmetries: the integers can be turned round.
    - *Opening:* The largest abelian quotient of a group, the closure of a set of points, and the free group on two letters: one is a quotient, one is a set, one consists of words. In which sentence do all three have the same definition?
    - *Afterwards the reader can* write a construction as a universal arrow, naming the functor, the starting object and the arrow

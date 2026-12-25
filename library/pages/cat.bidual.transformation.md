@@ -89,7 +89,7 @@ Now sort the list by the alphabet instead (each language has its own words, and 
 
 One would like to say: turning round looks only at the places, and sorting looks at the words. But what does that mean, that a rule *does not look at the words*? One cannot see it in the result. The sorted list is a list like any other, and here it is even the same as the list turned round.
 
-The definition says what it means, and the picture is its square: the lists in English above, in Italian below or beside them, the rule one way and the translation the other. Let $L(X)$ be the set of finite lists of elements of $X$, and let $\alpha_X : L(X) \to L(X)$ be the rule. *Whoever replaces the words, by any map $f$ whatever, may do so before or after the rule.* A rule that looks at the words is found out by some $f$.
+The definition says what it means, and the picture is its square: on the left the lists in English, on the right in Italian; the rule goes down, the translation across. Let $L(X)$ be the set of finite lists of elements of $X$, and let $\alpha_X : L(X) \to L(X)$ be the rule. *Whoever replaces the words, by any map $f$ whatever, may do so before or after the rule.* A rule that looks at the words is found out by some $f$.
 
 And “any map” includes those that give two words one name. Take the rule *strike out repetitions*. It seems to look at nothing but whether two items are equal. For *sofa, couch* it has nothing to do. But in Italian both are *divano*, and *divano, divano* loses an item. So this rule is not natural either.
 

@@ -32,7 +32,7 @@ If $f$ [is differentiable][^derivative] at $(a, b)$, the two walks tell everythi
 
 $$Df(a, b)(h, k) = h\,\partial_xf(a, b) + k\,\partial_yf(a, b) .$$
 
-[^derivative]: There is a bounded linear map $Df(a, b)$ that gives the change of $f$ for small steps, with an error that is small in comparison with the step. [What takes the place of the slope?](/read/dev.ana.linearise.derivative.step-that-vanished)
+[^derivative]: There is a bounded linear map $Df(a, b)$ that gives the change of $f$ for small steps, with an error that is small in comparison with the step. (*Bounded* means $\|Ah\| \le C\,\|h\|$ for all $h$, with one number $C$. On the plane every linear map is bounded.) [What takes the place of the slope?](/read/dev.ana.linearise.derivative.step-that-vanished)
 
 [^basis]: [What may a linear map do on a basis?](/read/dev.lin.bases.maps.any-values) If $f$ has $m$ numbers as its value, one writes the two partial derivatives as the two columns of a matrix.
 
@@ -99,7 +99,7 @@ Let $U$ be an open part of $\mathbb R^n$, and let $f$ be a map from $U$ to a rea
 - The derivative $Df(x)$ exists for every $x$ in $U$ and depends continuously on $x$ if and only if all partial derivatives exist on $U$ and are continuous on $U$.
 :::
 
-The second point follows from the first. The partial derivatives are the values of $Df(x)$ on the basis, and if these change little, [so does the linear map][^norm].
+Why the second point? The partial derivatives are the values of $Df(x)$ on the basis. If $Df(x)$ changes little, so do they. And if they change little, [so does the linear map][^norm]. That $Df(x)$ exists is the first point.
 
 [^norm]: $\partial_if(x) = Df(x)e_i$ for the vector $e_i$ of the basis. If $|h_i| \le \|h\|$ for all $i$, as for the usual length, then $\|Df(x) - Df(y)\| \le \sum_i\|\partial_if(x) - \partial_if(y)\|$.
 
@@ -111,14 +111,14 @@ The tent stood at a place where both partial derivatives exist, and they exist a
 $\frac{f(t, y) - f(0, y)}t = \frac{y}{t^2 + y^2} \to \frac1y$. So $\partial_xf(0, y) = \frac1y$, and this becomes as large as one likes near the tent, while $\partial_xf(0, 0) = 0$. So $\partial_xf$ is not continuous there, and by symmetry $\partial_yf$ is not, either. Just to the north of the tent a walk to the east would have been steep, and the nearer to the tent, the steeper.
 :::
 
-The test is enough, but [it is not necessary][^sine]. If the partial derivatives exist but are not continuous, nothing is decided yet, and one may have to go back to the definition.
+The test is enough, but [it is not necessary][^sine]. If the partial derivatives exist at the point, but the test fails, it decides nothing, and one may have to go back to the definition.
 
 [^sine]: Already on the line: $x^2\sin\frac1x$, with the value $0$ at $0$, has the slope $0$ at $0$ and the slope $2x\sin\frac1x - \cos\frac1x$ at every $x \ne 0$. This has no limit for $x \to 0$.
 
 ::drills edges
 
 :::note
-*One thing at a time.* To compare two states that differ in several respects, change one respect after the other, and add up. So one compares the powers $A^m$ and $B^m$ of two square matrices by exchanging one factor at a time, and [two bases](/read/dev.lin.dimension.size.changing-places) by exchanging one vector at a time.
+*One thing at a time.* To compare two states that differ in several respects, change one respect after the other, and add up. So one compares the powers $A^m$ and $B^m$ of two square matrices of the same size by exchanging one factor at a time, and [two bases](/read/dev.lin.dimension.size.changing-places) by exchanging one vector at a time.
 :::
 
 ## What to take with you
@@ -148,7 +148,7 @@ What does "$\partial_xf(a, b)$ exists" say about $f(a + h, b) - f(a, b)$?
 3. No. For the ground under the tent both partial derivatives exist everywhere, and the function is not even continuous.
 :::
 
-:::write cones proof | Linear on every line
+:::write cones proof | Linear on every line through $0$
 Let $V$ and $W$ be real normed spaces, and let $f : V \to W$ satisfy $f(tx) = t\,f(x)$ for all $x$ in $V$ and all real numbers $t$.
 
 1. Show that $f$ has at $0$ a slope in every direction $v$, and find it.

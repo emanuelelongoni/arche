@@ -1553,4 +1553,5 @@ with Fig("corners", 122) as f:
             f.line(*P[a], *P[b], "x" if along == i else "h")
         for (x, y), s, dy in zip(P, "+−−+", (18, 18, -10, -10)):
             f.dot(x, y, "a", 3); f.text(x, y + dy, s, "middle", 15)
-    f.text(20, 95, "_a_", "end", 12); f.text(146, 95, "_a_", "end", 12)
+    for ox in (26, 152):
+        f.text(ox - 6, 95, "_a_", "end", 12); f.text(ox + 29, 102, "_h_", "middle", 12); f.text(ox + 5, 58, "_k_", "end", 12)

@@ -80,9 +80,9 @@ piles:
 - name: test
   title: When the order does not matter
   show: 3
-  place: after "So $-yh + xk$ is no derivative, not even in the smallest disc."
-  note: '*Which assumption do you have?* The two mixed slopes agree at a point if the first derivative is itself differentiable
-    there. For a prescribed rule this gives a quick test, which can only say no.'
+  place: after "So $-yh + xk$ [is no derivative][^stairs], not even in the smallest disc."
+  note: '*Which assumption do you have?* That both mixed slopes exist is not yet enough for them to agree. Ask what is known
+    about the derivative as a map. For a prescribed rule compare two slopes before you look for a function.'
   items:
   - id: dev.ana.linearise.symmetric.four-corners/second-of-square
     marks: {purpose: second-derivative-of-a-square, capability: apply, about: [ana.linearise.symmetric, ana.linearise.eg-square],
@@ -122,8 +122,9 @@ piles:
     answer:
     - 4
     - 6
-    explanation: The slope of $3x^2 + cy$ along $y$ is $c$, and the slope of $4x + 2y$ along $x$ is $4$. They must agree,
-      so $c = 4$. The function $x^3 + 4xy + y^2$ has this derivative, and it grows by $1 + 4 + 1 = 6$.
+    explanation: The slope of $3x^2 + cy$ along $y$ is $c$, and the slope of $4x + 2y$ along $x$ is $4$. These are the two
+      mixed slopes of $f$, and the derivative of $f$ is itself differentiable. So they agree, and $c = 4$. The function
+      $x^3 + 4xy + y^2$ has this derivative, and it grows by $1 + 4 + 1 = 6$. Every other one differs from it by a constant.
     lean:
       status: open
       path: lean/Arche/Drills/Items/FourCorners.lean
@@ -133,9 +134,10 @@ piles:
     marks: {purpose: conclude-from-different-mixed-slopes, capability: explain, about: [ana.linearise.symmetric, ana.linearise.false-mixed],
       needs: [], world: numbers, load: 2, belief: 'If all second partial derivatives exist, the first derivative is differentiable.'}
     form: yesno
-    question: A function $f$ on the plane, with numbers as values, is differentiable at every point. At $(0, 0)$ the slope
-      of $\partial_xf$ in the direction of $y$ is $-1$, and the slope of $\partial_yf$ in the direction of $x$ is $1$. Can
-      the map $Df$, which takes each point to the derivative there, be differentiable at $(0, 0)$?
+    question: A function $f$ on the plane, with numbers as values, is differentiable at every point. Write $\partial_xf$
+      for its slope with $y$ fixed, and $\partial_yf$ for its slope with $x$ fixed. At $(0, 0)$ the slope of $\partial_xf$
+      in the direction of $y$ is $-1$, and the slope of $\partial_yf$ in the direction of $x$ is $1$. Can the map $Df$,
+      which takes each point to the derivative there, be differentiable at $(0, 0)$?
     answer: false
     explanation: If it were, the second derivative at $(0, 0)$ would be symmetric, and the two numbers would be equal. Such
       functions exist, for example $xy\,\frac{x^2 - y^2}{x^2 + y^2}$ with the value $0$ at $(0, 0)$.

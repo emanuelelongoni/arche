@@ -6,7 +6,7 @@ set_option autoImplicit false
 
 /-!
 Certificate for the claim `m7` of `dev.ana.linearise.partials.fog-on-the-mountain`, stated in the
-problem "Which tents are smooth at the tip?".
+problem "Linear on every line through 0".
 -/
 
 namespace Arche.Developments.FogOnTheMountain.Claim7

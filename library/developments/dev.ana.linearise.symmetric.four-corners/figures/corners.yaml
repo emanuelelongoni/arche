@@ -1,7 +1,7 @@
 # The symmetry of the second derivative. Every strut is a true dependence.
 alt: >-
-  At the top stands the room that the second derivative is symmetric. It rests on the room that the sum over four corners, divided by t squared, goes to the second derivative, and on the ground room that the sum over the corners does not mind the order. The limit rests on two ground rooms, the bound along a segment and that the derivative is differentiable at a.
-caption: 'The symmetry comes up on the right, from four numbers and their signs. On the left stands all the analysis. It only shows that the four corners know the second derivative.'
+  At the top stands the room that the second derivative is symmetric. It rests on the room that the sum over four corners, divided by t squared, goes to the second derivative, and on the ground room that the sum over the corners does not mind the order. The limit rests on three ground rooms, the chain rule, the bound along a segment, and that the derivative is differentiable at a.
+caption: 'The symmetry comes up on the right, from four numbers and their signs. On the left stands all the analysis. It only shows that the four corners determine the second derivative.'
 height: {wide: 560, narrow: 620}
 ground: {wide: 410, narrow: 450}
 rooms:
@@ -11,25 +11,31 @@ rooms:
     narrow: [54, 82, 56, 104]
     tone: goal
   limit:
-    text: 'Four corners,<br>divided by _t_²,<br>give it in the limit'
+    text: '$\Delta(th, tk)$ divided<br>by $t^2$ goes to<br>$D^2f(a)(h, k)$'
     wide: [36, 268, 34, 112]
     narrow: [34, 288, 50, 126]
   bound:
     text: 'The bound<br>along a segment'
-    wide: [18, 496, 27, 110]
-    narrow: [17, 548, 31, 130]
+    wide: [36, 496, 23, 110]
+    narrow: [36, 548, 24, 130]
     tone: ground
   pace:
-    text: '_Df_ has a<br>derivative at _a_'
-    wide: [51, 496, 27, 110]
-    narrow: [51, 548, 31, 130]
+    text: '$Df$ has a<br>derivative at $a$'
+    wide: [60, 496, 22, 110]
+    narrow: [60, 548, 22, 130]
     tone: ground
   order:
-    text: 'Four corners do not<br>mind the order'
-    wide: [84, 496, 28, 110]
-    narrow: [85, 548, 29, 130]
+    text: 'Four corners<br>do not mind<br>the order'
+    wide: [86, 496, 26, 110]
+    narrow: [86, 548, 26, 130]
+    tone: ground
+  chain:
+    text: 'The chain<br>rule'
+    wide: [12, 496, 21, 110]
+    narrow: [12, 548, 22, 130]
     tone: ground
 struts:
+  - [chain, limit, 12, 0]
   - [limit, top, 14, 0]
   - [order, top, 13, 0]
   - [bound, limit, 12, 0]

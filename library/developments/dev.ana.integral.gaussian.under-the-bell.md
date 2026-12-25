@@ -208,7 +208,7 @@ What would you take with you? Say it to yourself in a few words, and then compar
 - For a continuous function on a closed rectangle the order of two integrations does not matter.
 - The bell $e^{-x^2}$ has no simple formula for its area up to $x$. But the product of two bells is round, and so the whole area is $\sqrt\pi$.
 - If the terms never rise and are not negative, their sum is at least the area under the curve, and larger by at most the first term. So the infinite sum has a value exactly if the area is bounded.
-- So one can calculate many more areas than one can find formulas for: by turning, by cutting in another direction, by a mirror, or by enclosing.
+- An area can be known exactly even if no formula gives a function with that slope. For the bell it helped to cut in another direction.
 :::
 
 ## Problems
@@ -222,7 +222,7 @@ $$\int_0^{\pi/2}\frac{(\sin x)^s}{(\sin x)^s + (\cos x)^s}\,dx .$$
 +++ hint
 What becomes of the area if one looks at it in a mirror, that is, with $\frac\pi2 - x$ in the place of $x$?
 +++
-It is $\frac\pi4$ for every $s$. In the mirror the sine and the cosine change places, and the area stays the same. So the integral is also $\int_0^{\pi/2}\frac{(\cos x)^s}{(\sin x)^s + (\cos x)^s}dx$. Add the two. The sum of the functions is $1$, and so the sum of the two equal areas is $\frac\pi2$. ([The problem on its own](/atom/x.ana.integral.mirror.solution).)
+It is $\frac\pi4$ for every $s$. In the mirror the sine and the cosine change places, and the area stays the same. So the integral is also $\int_0^{\pi/2}\frac{(\cos x)^s}{(\sin x)^s + (\cos x)^s}dx$. Add the two. The sum of the functions is $1$, and so the sum of the two equal areas is $\frac\pi2$. ([The problem on its own](/atom/x.ana.integral.mirror).)
 :::
 
 :::write logs proof | On the edge

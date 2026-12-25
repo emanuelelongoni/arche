@@ -301,3 +301,8 @@ import Arche.Drills.Items.WhichKeys
 import Arche.Drills.Items.FreeRides
 import Arche.Drills.Items.ImpossibleBrooch
 import Arche.Drills.Items.ThreePentagons
+import Arche.Drills.Claims.StraightWays
+import Arche.Drills.Claims.ExactlyTwo
+import Arche.Drills.Claims.OnlyARuler
+import Arche.Drills.Claims.WholeDistances
+import Arche.Drills.Claims.MirrorsAndStrips

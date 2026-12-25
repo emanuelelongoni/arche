@@ -1,0 +1,61 @@
+# What the reader works on alone at the end of the inquiry. The format is in README.md.
+# The certificates for what the questions assert are in lean/Arche/Drills/Claims/:
+# StraightWays.lean, ExactlyTwo.lean and OnlyARuler.lean.
+- id: straight-ways
+  title: A map on which the shortest way is straight
+  question: |-
+    A pilot wants a flat map of one half of the globe, without the edge of this half, on which the shortest way between any two places is a straight segment. On a ball the shortest ways are the arcs of circles around the middle of the ball that are not longer than half of the circle. You may use this.
+
+    1. Put a lamp in the middle of the globe and a flat sheet against it, so that it touches the globe in one point. Show that the shadow of the half around this point is such a map.
+    2. What does this map do badly? Compare lengths and angles near the point of contact with those far away from it.
+    3. Measure distances on the globe along the shortest ways. Can a map of the half keep the proportions of all distances?
+    4. A second pilot lets the sheet touch the globe in another place, but not in the opposite one. Take the part that both maps show. How does one get one map from the other? Suppose that nobody marked on the maps where the sheets touched the globe. How many places must one look up on both maps to know the rest?
+    5. Which other maps have straight shortest ways? Say what you assume of a map, and how much you can prove.
+  good:
+    - "The first part says why every shortest way becomes a whole segment, and not only a part of a line."
+    - "The second part says how much a short way is stretched, once if it leads away from the point of contact and once if it runs across."
+    - "The answer to the third part names places on the globe that make it impossible, or gives a map."
+    - "The two maps of the fourth part are written with coordinates in space."
+    - "In the last part it is clear what is proved, what is quoted and what is a guess."
+  note: |-
+    A place on the globe and the lamp give a line through the middle. Which lines belong to the places of one shortest way? For the third part look at three places that are pairwise a quarter of the way around the globe apart. What would the ways between them look like on the map?
+  why: |-
+    *The points at infinity are on the globe.* A line through the middle meets the globe in two opposite places. So the plane with its points at infinity is a globe on which opposite places count as one.
+- id: exactly-two
+  title: A line with exactly two
+  question: |-
+    Finitely many points of the real plane are given, and they are not all on one line. Join any two of them by a line.
+
+    1. Draw seven points, not all on one line, for which as few of these lines as you can manage contain exactly two of the points. Try other numbers of points, too.
+    2. Can it happen that *no* line contains exactly two of them? Decide it and prove your answer.
+    3. Let points and lines change places. What does your answer say about finitely many lines? Which condition on the lines takes the place of "not all on one line"?
+    4. Now take the plane whose coordinates are the three remainders modulo $3$, and all of its nine points. What is the answer here? Find the step of your proof that is lost.
+    5. Can one find nine points in the plane with *complex* coordinates that lie on lines in the same way as these nine?
+  good:
+    - "The drawings of the first part are kept, with the number of lines for each."
+    - "The proof says where it uses that there are only finitely many points."
+    - "The theorem on lines is stated with the points at infinity, or it says what happens to parallels."
+    - "The lost step is one sentence and not the whole proof."
+  note: |-
+    For the second part look at all pairs of one of the points and one of the joining lines that does not contain it. There are finitely many. Which pair is special? For the last part, give simple coordinates to four of the nine points, no three of them on one line. Then find the others, one after the other.
+  why: |-
+    *A question without lengths, and an answer with lengths.* The question speaks only of points and lines. So one can ask it in every plane, and see how much the answer knows about the real numbers.
+- id: only-a-ruler
+  title: What a ruler cannot do
+  question: |-
+    You have a pencil and a ruler without marks. You may choose points, on a line that is drawn or outside of it. You may join two points by a line as long as you like, and mark the point where two lines meet.
+
+    1. A segment is drawn, and a second line parallel to it, which does not contain the segment. You may know how to find the middle of the segment. Can one also cut it into three equal parts?
+    2. Now a segment is drawn, and its middle is marked. Draw the parallel to the segment through a given point outside of its line.
+    3. Only a segment is drawn. Show that no instruction leads to its middle for certain. Say first what an instruction is.
+    4. A parallelogram is drawn somewhere on the sheet, and nothing else. You know nothing more about it. Which of these can you now do for certain: halve any segment, draw the parallel to a line through any point outside of it, draw a right angle in a given point?
+    5. What if a circle with its centre is drawn? Find out as much as you can.
+  good:
+    - "Each construction comes with a reason, and it is said which lines might not meet."
+    - "The definition of an instruction allows points that are chosen freely, and it says what happens if two lines do not meet."
+    - "The proof that something is impossible names a map, and says what this map keeps and what it moves."
+    - "The fourth part says for each of the three tasks yes or no, with a construction or a proof."
+  note: |-
+    Somebody follows your instruction, and somebody else takes a photograph of the sheet from the side, on which one sees all marked points. On the photograph the instruction was followed, too. Was it also a success there?
+  why: |-
+    *How to prove that nobody can.* One looks for a map that keeps every tool and moves the goal. What one knows about the drawing decides which maps are allowed. A new figure on the sheet can make them fewer, but never more.

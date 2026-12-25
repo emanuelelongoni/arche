@@ -1,0 +1,221 @@
+owner: dev.grp.products.product-universal-property.in-and-out
+piles:
+- name: entries
+  title: Look at the entries
+  show: 2
+  place: after the count of the elements with square e
+  note: '*Entry by entry.* A map into a product is a homomorphism exactly when each entry is one. So look at the entries
+    alone. An element of a product is studied in the same way.'
+  items:
+  - id: dev.grp.products.product-universal-property.in-and-out/orders-in-a-square
+    marks: {purpose: orders-in-a-product, capability: apply, about: [grp.products.product-universal-property], needs: [],
+      world: S3, load: 2, belief: The number of elements of order two is squared.}
+    form: numbers
+    question: The group $S_3$ of the permutations of three things has $3$ elements of order $2$ and $2$ of order $3$. How
+      many elements of the group of pairs $S_3 \times S_3$ have the order given?
+    rows:
+    - order $2$
+    - order $3$
+    - order $6$
+    - order $4$
+    answer:
+    - 15
+    - 8
+    - 12
+    - 0
+    explanation: The pairs $(x, y)$ with $x^2 = y^2 = e$ are $4 \cdot 4 = 16$, and one of them is the identity. The pairs
+      with $x^3 = y^3 = e$ are $3 \cdot 3 = 9$, again with the identity. Order $6$ needs one entry of order $2$ and the
+      other of order $3$, so there are $3 \cdot 2 + 2 \cdot 3 = 12$. Together with the identity these are $15 + 8 + 12 +
+      1 = 36$, all pairs. So no pair has order $4$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/InAndOut.lean
+      declaration: Arche.Drills.Items.InAndOut.orders_in_a_square
+      scope: Proves the four numbers for pairs of permutations of three things, S3 being Equiv.Perm (Fin 3), and the numbers
+        3 and 2 that the question gives. It also proves the counts 16 and 9 of the explanation, that order 6 means one entry
+        of order 2 and the other of order 3, and that there are 36 pairs.
+  - id: dev.grp.products.product-universal-property.in-and-out/which-pairs-of-maps
+    marks: {purpose: entries-decide, capability: recognise, about: [grp.products.product-universal-property], needs: [],
+      world: any, load: 1, belief: Any rule that is natural enough is a homomorphism.}
+    form: choice
+    many: true
+    question: Which of these maps from $G$ to the group of pairs $G \times G$ are homomorphisms for every group $G$? The
+      letter $a$ stands for any fixed element of $G$.
+    options:
+    - $g \mapsto (g, g)$
+    - $g \mapsto (g, e)$
+    - $g \mapsto (g, g^{-1})$
+    - $g \mapsto (g, aga^{-1})$
+    - $g \mapsto (g, g^2)$
+    notes:
+    - ''
+    - ''
+    - What is the inverse of $gh$?
+    - ''
+    - Is $(gh)^2 = g^2h^2$?
+    answer:
+    - 0
+    - 1
+    - 3
+    explanation: Each entry must be a homomorphism from $G$ to $G$. The identity and the constant map to $e$ are homomorphisms,
+      and so is $g \mapsto aga^{-1}$, because $aga^{-1} \cdot aha^{-1} = agha^{-1}$. The maps $g \mapsto g^{-1}$ and $g
+      \mapsto g^2$ are homomorphisms only if $G$ is abelian.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/InAndOut.lean
+      declaration: Arche.Drills.Items.InAndOut.which_pairs_of_maps
+      scope: Proves for every group G, and every a in it, that the three keyed maps are homomorphisms, and that the maps
+        to (g, g^-1) and (g, g^2) are homomorphisms exactly when G is abelian, so both fail for S3, which is Equiv.Perm
+        (Fin 3). In general a map into a group of pairs is a homomorphism exactly when both entries are.
+- name: known-by-maps
+  title: A product without pairs
+  show: 1
+  place: after the comparison of two products
+  note: '*There is one, and only one.* The property has two halves. If $x \mapsto (q_1(x), q_2(x))$ misses a pair, some
+    two homomorphisms do not come from one into $P$. If it takes a value twice, some two come from several. If it is bijective,
+    all is well.'
+  items:
+  - id: dev.grp.products.product-universal-property.in-and-out/known-by-its-maps
+    marks: {purpose: known-by-its-maps, capability: recognise, about: [grp.products.product-universal-property], needs: [],
+      world: Z/n, load: 3, belief: The product must consist of pairs.}
+    form: choice
+    many: true
+    question: 'Write $C_n$ for the residues modulo $n$ under addition. Let $P$ be a group with homomorphisms $q_1$ to $C_2$
+      and $q_2$ to $C_3$. We ask: for every group $K$ and all homomorphisms $\alpha$ from $K$ to $C_2$ and $\beta$ from
+      $K$ to $C_3$, is there exactly one homomorphism $\psi$ from $K$ to $P$ with $q_1 \circ \psi = \alpha$ and $q_2 \circ
+      \psi = \beta$? For which of these is it so?'
+    options:
+    - $P = C_6$, with $q_1(x) = x$ modulo $2$ and $q_2(x) = x$ modulo $3$
+    - $P = C_6$, with $q_1(x) = x$ modulo $2$ and $q_2(x) = 2x$ modulo $3$
+    - $P = C_{12}$, with $q_1(x) = x$ modulo $2$ and $q_2(x) = x$ modulo $3$
+    - $P = C_2$, with $q_1(x) = x$ and $q_2(x) = 0$
+    - $P = S_3$, with $q_1(x) = 0$ for even and $1$ for odd permutations, and $q_2(x) = 0$
+    notes:
+    - ''
+    - ''
+    - Where does $6$ go?
+    - Is there an element that goes to $0$ in $C_2$ and to $1$ in $C_3$?
+    - Is there an element that goes to $0$ in $C_2$ and to $1$ in $C_3$?
+    answer:
+    - 0
+    - 1
+    explanation: 'The property holds exactly when $x \mapsto (q_1(x), q_2(x))$ is an isomorphism from $P$ to $C_2 \times
+      C_3$. In both lines with $C_6$ this is so: $x$ is determined by its residues modulo $2$ and $3$, and $2x$ modulo $3$
+      says as much as $x$ modulo $3$. In $C_{12}$ the element $6$ goes to $0$ under both maps. So for $K = C_2$ and the
+      two maps that send everything to $0$ there are two choices of $\psi$. The other two groups send no element to $(0,
+      1)$, so with $K = C_3$ and $\beta$ the identity there is no $\psi$.'
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/InAndOut.lean
+      declaration: Arche.Drills.Items.InAndOut.known_by_its_maps
+      scope: 'Proves the property for the first two lines, with K any group in any universe, and refutes it for the other
+        three with groups K. For all groups P, G, H it holds exactly when x -> (q1(x), q2(x)) is bijective, and this map
+        is a homomorphism. The reasons of the explanation are proved too: 6 goes to 0 under both maps modulo 12, there are
+        exactly two choices of psi for K = C_2 and two constant maps, and none in the last two lines for K = C_3 and the
+        identity. S3 is Equiv.Perm (Fin 3).'
+- name: sending
+  title: Maps out of a product
+  show: 2
+  place: after the example that fails
+  note: '*Two maps and one condition.* Choose the first homomorphism. Then ask which second ones go with it, that is, which
+    have images that commute with the image of the first. Add up over all choices of the first.'
+  items:
+  - id: dev.grp.products.product-universal-property.in-and-out/count-the-maps-out
+    marks: {purpose: count-maps-out, capability: apply, about: [grp.products.homs-out-of-product], needs: [], world: S3,
+      load: 2, belief: The numbers of homomorphisms out of the factors are multiplied.}
+    form: numbers
+    question: How many homomorphisms are there from each group to the group $S_3$ of the permutations of three things? $C_n$
+      are the residues modulo $n$, and $\mathbb{Z}$ are the integers, both under addition.
+    rows:
+    - $C_2 \times C_3$
+    - $C_3 \times C_3$
+    - $\mathbb{Z} \times \mathbb{Z}$
+    answer:
+    - 6
+    - 9
+    - 18
+    explanation: One must choose the images $x$ and $y$ of the two generators, with $xy = yx$. For $C_2 \times C_3$ we need
+      $x^2 = e$ and $y^3 = e$. If $x = e$, there are $3$ choices of $y$. If $x$ exchanges two things, then of the three
+      elements $y$ with $y^3 = e$ only $y = e$ commutes with it. This gives $3 + 3 = 6$. For $C_3 \times C_3$ both $x$ and
+      $y$ are among the three even permutations, and these commute, so there are $3 \cdot 3 = 9$. For $\mathbb{Z} \times
+      \mathbb{Z}$ every pair that commutes is allowed. The identity commutes with $6$ elements, each of the $3$ exchanges
+      with $2$, and each of the $2$ cycles of length three with $3$. This gives $6 + 6 + 6 = 18$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/InAndOut.lean
+      declaration: Arche.Drills.Items.InAndOut.count_the_maps_out
+      scope: Proves the numbers 6, 9 and 18, with S3 as Equiv.Perm (Fin 3). For every group and all m and n it proves that
+        a homomorphism from C_m x C_n is known by the images x and y of the two generators, and that exactly the pairs with
+        x^m = e, y^n = e and xy = yx occur, where m = 0 stands for the integers. The counts of commuting elements in the
+        explanation are computed.
+  - id: dev.grp.products.product-universal-property.in-and-out/when-two-maps-join
+    marks: {purpose: images-that-commute, capability: recognise, about: [grp.products.homs-out-of-product], needs: [], world: any,
+      load: 2, belief: It is enough that the two groups at the start are abelian.}
+    form: choice
+    many: true
+    question: 'Let $\alpha : G \to K$ and $\beta : H \to K$ be homomorphisms of groups. Which of these conditions make sure
+      that $(g, h) \mapsto \alpha(g)\beta(h)$ is a homomorphism from $G \times H$ to $K$?'
+    options:
+    - $K$ is abelian.
+    - $G$ and $H$ are abelian.
+    - Every $\alpha(g)$ commutes with all elements of $K$.
+    - $\alpha(G)$ and $\beta(H)$ are normal in $K$ and have only $e$ in common.
+    - $\alpha(G)$ and $\beta(H)$ have only $e$ in common.
+    notes:
+    - ''
+    - Send the generators of two groups with two elements to two different exchanges in $S_3$.
+    - ''
+    - ''
+    - Send the generators of two groups with two elements to two different exchanges in $S_3$.
+    answer:
+    - 0
+    - 2
+    - 3
+    explanation: What matters is that every $\alpha(g)$ commutes with every $\beta(h)$. This holds if $K$ is abelian, and
+      also if one image lies in the centre of $K$. It holds if the images are normal and meet only in $e$, because then
+      $\alpha(g)\beta(h)\alpha(g)^{-1}\beta(h)^{-1}$ lies in both. Send the generators of two groups with two elements to
+      $(1\,2)$ and $(1\,3)$ among the permutations of three things. Then $G$ and $H$ are abelian and the images meet only
+      in $e$, but $(1\,2)$ and $(1\,3)$ do not commute.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/InAndOut.lean
+      declaration: Arche.Drills.Items.InAndOut.when_two_maps_join
+      scope: Proves for all groups and homomorphisms that each of the three keyed conditions is enough, and that the map
+        is a homomorphism exactly when every alpha(g) commutes with every beta(h). The two other conditions are refuted
+        together by the maps from two groups with two elements to S3, Equiv.Perm (Fin 3), that send the generators to two
+        different exchanges.
+- name: one-entry
+  title: Move one entry alone
+  show: 1
+  place: after the centre of a product
+  note: '*Choose the elements freely.* A condition for all pairs $(g, h)$ holds also for the pairs in which one entry is
+    $e$. Such a pair moves one entry and leaves the other unchanged. Try it before you calculate with all pairs.'
+  items:
+  - id: dev.grp.products.product-universal-property.in-and-out/diagonal-normal
+    marks: {purpose: when-the-diagonal-is-normal, capability: apply, about: [grp.products.direct-product], needs: [], world: any,
+      load: 2, belief: A subgroup that treats both entries alike is normal.}
+    form: choice
+    question: Let $G$ be a group. The pairs $(g, g)$ form a subgroup of the group of pairs $G \times G$. Which condition
+      is necessary and sufficient for this subgroup to be normal?
+    options:
+    - None, for it is always normal.
+    - $G$ is abelian.
+    - Only $e$ commutes with all elements of $G$.
+    - $G$ is finite.
+    notes:
+    - Conjugate with $(a, e)$.
+    - ''
+    - Try the permutations of three things.
+    - Try the permutations of three things.
+    answer: 1
+    explanation: Conjugate $(g, g)$ with $(a, e)$. The result is $(aga^{-1}, g)$, and this is of the form $(x, x)$ only
+      if $aga^{-1} = g$. So if the subgroup is normal, all $a$ and $g$ commute. If $G$ is abelian, then $G \times G$ is
+      abelian too, and every subgroup is normal.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/InAndOut.lean
+      declaration: Arche.Drills.Items.InAndOut.diagonal_normal
+      scope: Proves for every group G that the subgroup of the pairs (g, g) is normal in G x G exactly when G is abelian.
+        S3, which is Equiv.Perm (Fin 3), shows that the subgroup is not always normal and that neither finiteness nor having
+        only e commute with everything is sufficient; the integers and the residues modulo 2 show that neither is necessary.
+        The conjugation with (a, e) is computed.

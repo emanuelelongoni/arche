@@ -88,3 +88,7 @@ import Arche.Drills.Items.DividingOut
 import Arche.Drills.Items.ComplementTransversal
 import Arche.Drills.Items.HomomorphicSection
 import Arche.Drills.Items.ConjugationTwist
+import Arche.Drills.Items.NormalComplement
+import Arche.Drills.Items.InAndOut
+import Arche.Drills.Items.Switches
+import Arche.Drills.Items.TwoWheels

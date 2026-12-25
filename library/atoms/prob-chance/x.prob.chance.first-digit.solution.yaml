@@ -3,8 +3,8 @@ kind: solution
 cluster: prob-chance
 status: draft
 title: The share swings for ever
-gist: Among the first numbers the part swings between a ninth and five ninths, and a clever choice hides this swing
-  in one half of a set.
+gist: Among the first numbers the part swings between a ninth and about five ninths, and a clever choice hides this
+  swing in one half of a set.
 body: |-
   *The answer*
 
@@ -44,3 +44,10 @@ steps:
 - id: s3
   output: If $A$ and $B$ are events, one also wants to ask for the chance that both happen.
   title: Events
+lean:
+  path: lean/Arche/Lessons/Next/N12Chance/FirstDigit.lean
+  declaration: Arche.Lessons.Next.N12Chance.FirstDigit.first_digit
+  scope: 'The first digit is read from the decimal digits. Part (a) gives the part 1/9 at 10^k - 1 for k ≥ 1 and
+    the formula at 2·10^k - 1 with the limit 5/9; part (b) uses the set B of the answer, with share 1/2, and the
+    limits 1/18 and 5/18 for the intersection; the share 1/2 of the even numbers is proved as well. Of part (c)
+    only the mathematical content is formalised: the sets with a share are not closed under intersection.'

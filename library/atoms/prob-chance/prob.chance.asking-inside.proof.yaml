@@ -13,7 +13,7 @@ body: |-
 
   *Step 3.* Equality holds exactly if $N$ has one value on the outcomes of positive weight. Equality means that $\operatorname{Var}(N)=\sum_\omega(N(\omega)-E(N))^2P(\omega)=0$. A sum of numbers $\ge0$ is $0$ only if each is $0$. So $N(\omega)=E(N)$ whenever $P(\omega)>0$. Conversely, if $N$ has the value $c$ for all these outcomes, then $E(N)=c$ and the variance is $0$.
 
-  *Step 4.* For $r$ groups with $M=\sum_\omega N(\omega)>0$ members together, $P'(\omega)$ is the share of the group $\omega$ among all members. Here $P(\omega)=\frac1r$ and $E(N)=\frac Mr$, so $P'(\omega)=\frac{N(\omega)}M$. $\blacksquare$
+  *Step 4.* For $r$ groups without common members and with $M=\sum_\omega N(\omega)>0$ members together, $P'(\omega)$ is the share of the group $\omega$ among all members. Here $P(\omega)=\frac1r$ and $E(N)=\frac Mr$, so $P'(\omega)=\frac{N(\omega)}M$. $\blacksquare$
 source:
   path: docs/commissions/next-designs/README.md
   original: true
@@ -41,8 +41,15 @@ steps:
   after:
   - s2
 - id: s4
-  output: For $r$ groups with $M=\sum_\omega N(\omega)>0$ members together, $P'(\omega)$ is the share of the group
-    $\omega$ among all members.
+  output: For $r$ groups without common members and with $M=\sum_\omega N(\omega)>0$ members together, $P'(\omega)$
+    is the share of the group $\omega$ among all members.
   title: Choosing a member
   after:
   - s1
+lean:
+  path: lean/Arche/Lessons/Next/N12Chance/Averages.lean
+  declaration: Arche.Lessons.Next.N12Chance.Averages.asking_inside
+  scope: The new weights form a probability; the two formulas for the new mean, the inequality and the case of equality
+    on the outcomes of positive weight, by the vanishing of a sum of squares. The last paragraph is proved for groups
+    given by a map from a finite nonempty set of members to the groups, so that each member belongs to exactly one
+    group.

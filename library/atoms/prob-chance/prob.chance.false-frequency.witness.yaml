@@ -9,7 +9,7 @@ body: |-
 
   *What is true*
 
-  For finitely many disjoint sets that have shares, the union has the sum of the shares, since the limit of a finite sum is the sum of the limits. The tempting argument exchanges the limit over $n$ with an infinite sum. For each $n$ the numbers $a_n(A_1),a_n(A_2),\ldots$ have the sum $1$, but this $1$ is spread over $n$ places, and as $n$ grows less and less of it remains at each of them. By [[prob.chance.no-equal-weights]] no rule at all treats the positive integers alike and adds up over sequences.
+  For finitely many disjoint sets that have shares, the union has the sum of the shares, since the limit of a finite sum is the sum of the limits. The tempting argument exchanges the limit over $n$ with an infinite sum. For each $n$ the numbers $a_n(A_1),a_n(A_2),\ldots$ have the sum $1$, but this $1$ is spread over $n$ places, and as $n$ grows less and less of it remains at each of them. By [[prob.chance.no-equal-weights]] no rule that gives the whole set a one, and no set less than zero, treats all positive integers alike and adds up over sequences.
 source:
   path: docs/commissions/next-designs/README.md
   original: true
@@ -25,3 +25,10 @@ requires:
 parts:
 - id: what-is-true
   title: What is true
+lean:
+  path: lean/Arche/Lessons/Next/N12Chance/NoEqualWeights.lean
+  declaration: Arche.Lessons.Next.N12Chance.NoEqualWeights.false_frequency
+  scope: The sets {k} have the share 0, their union has the share 1, and this refutes the claim. Also proved are
+    the rule for finitely many disjoint sets, that the parts of the sets {k} for a fixed n are 1/n at n places with
+    the sum 1, and that no nonnegative countably additive function on the sets of positive integers with total 1
+    gives all points the same weight.

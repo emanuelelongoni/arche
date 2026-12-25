@@ -3,8 +3,8 @@ kind: example
 cluster: prob-chance
 status: draft
 title: The price of a game with a bank of limited wealth
-gist: A game with infinite expectation is worth twenty-one if the bank can pay a million, and forty-one if it can
-  pay a million times a million.
+gist: A game with infinite expectation is worth about twenty-one if the bank can pay a million, and about forty-one
+  if it can pay a million times a million.
 body: |-
   A fair coin is tossed until the first head. If it comes at toss $n$, you win $2^n$ coins. What is a fair price for this game?
 
@@ -34,3 +34,10 @@ parts:
   title: An infinite expectation
 - id: a-bank-with-an-end
   title: A bank with an end
+lean:
+  path: lean/Arche/Lessons/Next/N12Chance/Waiting.lean
+  declaration: Arche.Lessons.Next.N12Chance.Waiting.petersburg
+  scope: The outcome k of the space is a first head at toss k+1, with the weight 2^-(k+1) taken from prob.chance.discrete
+    and not derived from words of tosses. The infinite mean, the probability 15/16 of a win of at most 16, the mean
+    k+1 for a bank with 2^k coins, and the values 21 and 41 follow the prose. What a fair price is, and the closing
+    remark on banks, are not formalised.

@@ -13,7 +13,7 @@ body: |-
 
   *Step 1.* The largest of the first $n$ numbers stands in the first place with the chance $\frac1n$. For $1\le i\le n$ exchange the numbers in the places $1$ and $i$. This is a bijection of the set of all orders to itself, and it does not change which numbers stand in the first $n$ places. So it carries the orders in which the largest of the first $n$ is in place $i$ to those in which it is in place $1$. The $n$ places have the same chance, and their sum is $1$.
 
-  *Step 2.* The weights have the sum $1$, and $P(N\ge n)=\frac1n$ for each $n\ge1$. Since $\frac1{k(k+1)}=\frac1k-\frac1{k+1}$, the sum over all $k\ge n$ is $\frac1n$ by [[ana.series.telescoping]]. For $n=1$ this is the sum of all weights. The wait is at least $n$ if none of the first $n-1$ friends waited longer than you. Then you have the largest number among the first $n$, and by (a) this has the chance $\frac1n$.
+  *Step 2.* The weights have the sum $1$, and $P(N\ge n)=\frac1n$ for each $n\ge1$. Since $\frac1{k(k+1)}=\frac1k-\frac1{k+1}$, the sum over all $k\ge n$ is $\frac1n$ by [[ana.series.telescoping]]. For $n=1$ this is the sum of all weights. Let all waiting times be different. You have to ask at least $n$ friends exactly if none of the first $n-1$ friends waited longer than you. This means that yours is the largest of the first $n$ numbers, and by (a) this has the chance $\frac1n$.
 
   *Step 3.* The expectation of $N$ is $\infty$. By [[prob.chance.tail-sum]] it is $\sum_{n\ge1}\frac1n$, and this series diverges by [[ana.series.harmonic]].
 
@@ -58,3 +58,10 @@ steps:
   title: A last friend
   after:
   - s2
+lean:
+  path: lean/Arche/Lessons/Next/N12Chance/BadLuck.lean
+  declaration: Arche.Lessons.Next.N12Chance.BadLuck.bad_luck
+  scope: All four parts. (a) counts permutations of m places filled with different real numbers and exchanges the
+    places 1 and i; (b) telescopes and gives P(N>=n) = 1/n, equal to the chance in (a) for every m>=n; (c) and (d)
+    use the tail sum and the divergence of the harmonic series. The remark that the wait is at least n exactly if
+    the first n-1 friends waited less is not formalised, only the equality of the two chances.

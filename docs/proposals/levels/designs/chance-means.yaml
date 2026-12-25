@@ -1,0 +1,227 @@
+title: One unit of weight
+question: What is a chance?
+answer: >-
+  A chance is a share of one unit of weight that lies on the possible outcomes. Symmetries can force how it lies there, and they do so completely exactly when they carry each outcome to every other. A random variable carries the weight from the outcomes to its values,
+  and an expectation is the point where the weight on the line balances. As long as the outcomes can be listed, the weights of single outcomes say everything. A coin that is tossed for ever has no such weights. There every single
+  result has the chance zero, and still the same symmetry determines the chances of all events that finitely many tosses can describe, and of all events made from these.
+belongs: >-
+  A reading belongs if it asks where a chance comes from, what a map does to it, or what may be calculated from it for one random variable. What one event says about another, and what is gained by adding many variables, belongs to
+  independence. How far a value lies from its expectation belongs to averages that settle.
+readings:
+  - id: when-equally-likely
+    question: When are cases equally likely?
+    role: spine
+    answer: >-
+      When symmetries that change no chance carry each case to every other. If the cases fall into several orbits, the symmetries only say that the chance of an orbit is shared equally among its members. How much each orbit gets
+      is left open.
+    opening: >-
+      Three dice are thrown. The sum $9$ can be written in six ways, from $1+2+6$ to $3+3+3$. The sum $10$ can be written in six ways too. Whoever bets on $10$ wins a little more often in the long run. Which of the two lists of six
+      is dishonest?
+    able:
+      - list the symmetries of an experiment, find their orbits on the outcomes, and write down all chances that they allow
+      - find the outcomes behind a list of results, and calculate the chance of a sum of dice
+      - say in a dispute about chances which symmetry each side assumes
+    needs:
+      orbit-counting/average: Actions of a group on a finite set, and its orbits, which may have different sizes.
+    helps:
+      counting-means/how-many-choices: How often a list with repetitions occurs among all ordered lists.
+    atoms: [prob.chance.symmetry]
+    shows:
+      terms: [prob.finite.space]
+      proofs: [prob.chance.symmetry.proof]
+      examples: [prob.chance.eg-three-dice, prob.chance.false-equal-cases.witness]
+      refutes: [prob.chance.false-equal-cases]
+    leads:
+      chance-means/can-any-number-be-drawn: The proof divides $1$ by the number of outcomes. The shifts of the integers carry each integer to every other, and there this step has nothing to divide by.
+      fibres/orbit-map: In a finite group chosen uniformly, the images $gx$ of a point $x$ are uniform on its orbit, because all fibres of the orbit map have the same size. So a random symmetry makes outcomes equally likely, which is a theorem about cosets.
+    note: >-
+      Of the definition in prob.finite.space only outcomes, weights and events belong here. The wrong turn is to give the $56$ unordered lists of three numbers equal weight. It breaks when a die is turned, since one cannot say what this does to the list $1,4,4$ if nobody knows which number is on that die. The picture is the unit of weight as sand, first on
+      $216$ places and then swept together into $56$ heaps of $6$, $3$ or $1$ grains. It returns on every page of the inquiry. Say plainly that a symmetry is an assumption about the world, and the theorem says what follows from it. Close with x.prob.chance.box. Its last part, a box that is fair without a symmetry, is the point of the page.
+
+  - id: what-does-variable-forget
+    question: What does a random variable forget?
+    role: spine
+    answer: >-
+      Which outcome has happened. It carries the weight of each outcome to its value, and where weights meet they are added. What arrives is its law. The law determines every average of a function of this one variable. It does not
+      say how the variable moves together with another one.
+    opening: >-
+      Three dice carry $2,2,4,4,9,9$ and $1,1,6,6,8,8$ and $3,3,5,5,7,7$. You may choose one, then I choose another one, both are thrown, and the higher number wins. Which die do you take?
+    able:
+      - calculate the law of a function of a random variable from the law of the variable, without going back to the outcomes
+      - find two variables with the same law that are never equal
+      - decide whether a question about two variables can be answered from their two laws alone
+    needs:
+      chance-means/when-equally-likely: Outcomes, weights and events.
+      maps/there-and-back: The inverse image of a set, and that inverse images are taken step by step along a composite.
+    helps:
+      maps/forget: What a map forgets is told by its fibres. Here the fibres also have weights.
+    atoms: [prob.chance.transport]
+    shows:
+      terms: [prob.chance.law]
+      proofs: [prob.chance.transport.proof]
+      examples: [prob.chance.false-same-law.witness]
+      refutes: [prob.chance.false-same-law]
+    leads:
+      series-memory/when-series-multiply: There are two dice with other numbers whose sum has the same law as the sum of two ordinary dice. This is a theorem, [[comb.genfun.sicherman]], and it is proved by factoring a polynomial that contains the law as its coefficients.
+      chance-means/whose-average: The law of a variable is enough to calculate its average. But is it clear which law is meant when somebody says "on average"?
+    note: >-
+      Settle the opening with x.prob.chance.three-dice-in-a-circle as a worked example at the end of the page, and use there that all $36$ pairs of sides are equally likely, which is a symmetry of the first page. The wrong turn is that two variables with one law may replace each other. Let the reader do so with the top and the bottom of a die, and add the top. The numbers
+      $2X$ and $7$ show the mistake. The proof that teaches most collects a sum by fibres. It is the only idea of the page, and it returns with every expectation. The picture is the sand of the first page, sliding along arrows from the outcomes to the values.
+
+  - id: whose-average
+    question: Whose average is it?
+    role: spine
+    answer: >-
+      An average belongs to a choice of weights. Each choice gives an averaging rule that respects sums, multiples, order and the constant one, and conversely each rule with these properties comes from exactly one choice of weights. If
+      groups are asked through their members, the weights change, and the average grows by the variance divided by the old average.
+    opening: >-
+      One bus carries $10$ children, another one $90$. The company reports $50$ children in a bus on average. We ask all the children how many are on their bus and take the average of the answers. It is $82$. Who has made a mistake?
+    able:
+      - name the weights behind a given average, and calculate the average for other weights
+      - recover the weights from an averaging rule
+      - calculate from the two averages of the opening how unequal the groups are
+      - explain why an average of friends of friends is larger, and why this says nothing about most people
+    needs:
+      chance-means/what-does-variable-forget: Random variables, and an average calculated from the law.
+      basis/what-may-map-on-basis: A linear map is known from its values on a basis, here on the functions that are one at a single outcome.
+    helps:
+      positive-weights/what-lies-between: Points with weights and their centre. An expectation is such a centre on the line.
+    atoms: [prob.chance.functional, prob.chance.asking-inside]
+    shows:
+      terms: [prob.finite.space]
+      proofs: [prob.chance.functional.proof, prob.chance.asking-inside.proof]
+      examples: [prob.chance.eg-two-buses]
+    leads:
+      operator-algebras/what-positivity: A state of a commutative or noncommutative algebra is defined by two of the properties found here, positive and one at $1$. On the algebra of functions on a finite set the states are exactly the expectations. So a state is a chance for which there need not be any outcomes.
+      banach/there-enough-continuous-linear-measurements: For continuous functions on a compact metric space the theorem of Riesz, [[ana.measure.riesz]], says the same, with a measure in place of the weights. The proof here does not carry over, since the function that is one at a single point is in general not continuous.
+      independence/why-may-expectations-always-added: That expectations can be added is half a line here. There it solves problems that look hopeless.
+    note: >-
+      Do not define the variance before it appears as the difference of the two averages. Then it has a purpose. The wrong turn is that one of the two parties must have calculated badly. It breaks when the reader writes both averages as sums over the same two buses. The proof that teaches most is step 2 of
+      prob.chance.functional.proof, where the rule is asked about one outcome at a time. The picture is a beam with the buses at $10$ and $90$. With the weights $\frac12,\frac12$ it balances at $50$, and with $\frac1{10},\frac9{10}$ at $82$. Close with x.prob.chance.friends. Its first part is the two buses again, and its last part keeps the reader from
+      concluding too much. It uses that the numbers of friends add up to twice the number of friendships, [[comb.count.handshake]], which the page says in a line.
+
+  - id: can-any-number-be-drawn
+    question: Can one draw a whole number, all with the same chance?
+    role: spine
+    answer: >-
+      No, if chances may be added along a sequence of events that exclude one another. Equal weights on infinitely many outcomes are all zero, and then they have the sum zero, or positive, and then finitely many of them exceed one.
+      Unequal weights are possible. The number of tosses until the first head has the weights $\frac12,\frac14,\frac18,\dots$
+    opening: >-
+      You and I each write down a positive whole number, drawn so that all numbers have the same chance. I look at mine. Only finitely many numbers are smaller, and infinitely many are larger, so I am sure that yours is larger. You look at yours. Who
+      is right?
+    able:
+      - decide whether given numbers can be the weights of infinitely many outcomes
+      - show that a group with infinite orbits leaves no chances unchanged on a countable set
+      - calculate with the share of a set of whole numbers, and say which rule of chances it breaks
+    needs:
+      chance-means/when-equally-likely: A transitive group forces equal weights.
+      series/which-tests-decide: What it means that an infinite sum has a value, and the geometric series.
+    helps:
+      exchange/any-order-of-adding: Sums of numbers from zero upwards may be taken in groups and in any order.
+      sizes/how-two-injections-turned-into: Countable sets, to say in general what is meant by outcomes that can be listed.
+    atoms: [prob.chance.no-equal-weights]
+    shows:
+      terms: [prob.chance.discrete]
+      proofs: [prob.chance.no-equal-weights.proof]
+      examples: [prob.chance.false-frequency.witness]
+      refutes: [prob.chance.false-frequency]
+    leads:
+      banach/there-enough-continuous-linear-measurements: If one asks only for sums of finitely many events, there is a chance on the positive integers that shifts do not change. It comes from a limit in the sense of Banach, [[ana.duality.banach-limit]], applied to sequences of zeros and ones, and it cannot be written down explicitly by that proof.
+      chance-means/what-is-endless-game-worth: With infinitely many outcomes an expectation is an infinite sum. Does it have a value?
+    note: >-
+      The wrong turn is the share of a set among the first $n$ numbers. It gives the even numbers one half, as everybody expects, and it is right for finitely many sets. It breaks at the sets with one element, all of share zero, whose union has the share one. Show where the limit passes through an infinite sum. Of prob.chance.discrete only the space
+      and the first head belong here, and the expectation waits for the next page. The proof is three lines long and is best found by the reader. The picture shows two ways to lay out the sand along the numbers: heaps that halve, and an equal layer that grows thinner without end and leaves nothing. Close with x.prob.chance.first-digit, where even the intersection of two sets loses its share.
+      The opening has to be taken up at the end: neither is right, because the draw that it describes does not exist.
+
+  - id: what-is-endless-game-worth
+    question: What is a game worth that may go on for ever?
+    role: spine
+    answer: >-
+      The mean of a waiting time is the sum of the chances that one still waits. This sum may be infinite although the wait is always finite. And while finitely many fair bets always make a fair game, infinitely many need not.
+      One may exchange the two sums only if the average total of all wins and losses, counted without sign, is finite.
+    opening: >-
+      Bet one coin on heads. If you lose, bet two, then four, and stop when you win. Each single bet is fair. Heads will come. When it comes, you have won back all you lost, and one coin more. So have you found a way to earn money with fair bets?
+    able:
+      - calculate the mean of a waiting time from the chances of a long wait
+      - recognise an infinite mean, and find what it becomes if the bank has an end
+      - find the exchange of two sums in an argument about infinitely many bets, and test whether it is allowed
+    needs:
+      chance-means/can-any-number-be-drawn: Weights on countably many outcomes, and the first head.
+      chance-means/whose-average: The expectation for finitely many outcomes, with its rules.
+      series/may-terms-moved: Why a sum over outcomes must converge absolutely if the outcomes have no order.
+      exchange/any-order-of-adding: Two infinite sums may be exchanged if the absolute values have a finite sum, or if no term is negative.
+    atoms: [prob.chance.tail-sum]
+    shows:
+      terms: [prob.chance.discrete]
+      proofs: [prob.chance.tail-sum.proof]
+      examples: [prob.chance.eg-petersburg, prob.chance.false-infinite-sum.witness]
+      refutes: [prob.chance.false-infinite-sum]
+    leads:
+      fair-games/what-martingale: The player who doubles the stake needs an unlimited loan. With a last round fixed in advance, no rule for stopping beats a fair game, by [[prob.finite.optional-stopping]]. What lies between these two cases is the subject there.
+      exchange/which-limit-first: The doubling player is a table of numbers in which the rows and the columns have different sums. Nothing in it is special to chance.
+      walks/depend-on-dimension: A walk that surely comes back may have an infinite mean time until it does so. The mean of a waiting time is again a sum of chances.
+    note: >-
+      Begin with the staircase, whose columns are the outcomes and whose rows are the chances $P(N\ge n)$, since it gives the first head the mean $2$ in one look. The sum is right also if it is infinite, because no term is negative. Then the game that pays $2^n$ has an infinite mean, and with a bank of $2^{20}$ coins it is worth $21$. Only then return to the
+      opening. The wrong turn is $E(S)=0+0+0+\cdots=0$, and yet $S=1$ always. The reader is to write the table with a row for each bet and a column for each outcome, and to add it in both ways. The loss before the win has an infinite mean, and this is what the player pays. Close with x.prob.chance.bad-luck. Part (a) there is the symmetry of the first page once more.
+
+  - id: what-can-one-coin-imitate
+    question: Can one fair coin imitate every chance?
+    role: tangent
+    answer: >-
+      Yes, and two tosses are enough on average, whatever the chance is. Compare the tosses with the binary digits of the wanted number and stop at the first difference. With a number of tosses that is bounded in advance one gets only
+      fractions whose denominator is a power of two. Even a coin of unknown bias can be made fair.
+    opening: >-
+      Three friends have one coin and want to choose one of them, each with the same chance. How many tosses must they agree on in advance?
+    able:
+      - make an event of any given chance with a fair coin, and calculate the mean number of tosses
+      - prove that a given chance cannot be reached with a bounded number of tosses
+      - make fair tosses from a coin whose bias nobody knows, and say what is assumed about its tosses
+    needs:
+      chance-means/can-any-number-be-drawn: Countably many ways to end, with weights whose sum is one.
+      chance-means/what-is-endless-game-worth: The mean of a waiting time as a sum of chances.
+    helps:
+      line-gaps/what-missing-between-fractions: Every number from $0$ to $1$ has a binary expansion.
+    atoms: [prob.chance.one-coin, prob.chance.fair-from-unfair]
+    shows:
+      proofs: [prob.chance.one-coin.proof, prob.chance.fair-from-unfair.proof]
+    leads:
+      chance-exists/what-average-guarantee: The words of tosses at which a procedure stops form a code in which no word begins another one. For such codes [[prob.finite.source-coding]] compares the average length with the entropy. This gives a lower bound for the mean number of tosses.
+      chance-means/how-can-chance-zero-happen: The procedure always stops, except for one endless sequence of tosses. What is the chance of this sequence?
+    note: >-
+      The answer to the opening is that no number of tosses is enough, because $3$ does not divide a power of $2$. The wrong turn is to go on from there to "so one coin cannot do it". The word that breaks is "in advance". Let the reader first find the clumsy way for three friends, two tosses with a repetition if both are tails, and then the comparison with
+      $\frac13=0.010101\dots$ in binary form. The proof that teaches most is the count of the words at which the procedure stops, one for each length. The picture is the line from $0$ to $1$ with the point $p$. Each toss halves the interval that is left, and one stops when $p$ is outside. For the unfair coin the page has to say what is assumed, that a word with $h$ heads and $t$ tails has the weight $p^hq^t$.
+      Independence is the name for this and comes in the next inquiry. Close with x.prob.chance.die-from-coin.
+
+  - id: how-can-chance-zero-happen
+    question: How can something happen that has the chance zero?
+    role: spine
+    answer: >-
+      If a coin is tossed for ever, each single sequence has the chance zero, and one of them is the result. This is no contradiction, since chances are added along sequences of events, and the endless sequences of tosses cannot be
+      listed. So the weights of single outcomes say nothing here. The chances of events are given instead. The symmetry that turns over a single toss still determines them all.
+    opening: >-
+      Toss a fair coin for ever and write down what you see. The chance of seeing the first ten results was less than one in a thousand, for the first twenty it was less than one in a million, and for the whole sequence it was zero. But you did see it. What has gone wrong?
+    able:
+      - calculate the chance of an event that concerns all tosses by estimating it with beginnings
+      - explain why infinitely many outcomes of chance zero can have the chance one together, and when they cannot
+      - show that a set of sequences has the chance zero, also if the set is not countable
+      - say what a probability space is in general, and why its events are given with it
+    needs:
+      chance-means/when-equally-likely: A transitive group forces equal chances, here for the words of one length.
+      chance-means/can-any-number-be-drawn: Chances that add along sequences of events, and why weights suffice for countably many outcomes.
+      measure/what-length-for-complicated-set: The length of Borel sets on the line, and that two finite measures are equal if they agree on a system of sets that is closed under intersections and generates all others.
+    helps:
+      line-gaps/what-missing-between-fractions: Binary digits of a number.
+    atoms: [prob.chance.endless]
+    shows:
+      terms: [ana.measure.probability]
+      proofs: [prob.chance.endless.proof]
+      examples: [prob.chance.false-zero.witness]
+      refutes: [prob.chance.false-zero]
+    leads:
+      measure/which-sets-have-no-length: Why are the events not simply all sets of sequences? With the axiom of choice there are sets of numbers without a length. The same argument, with the finitely many flips in place of the rational shifts, shows that no probability on all sets of sequences is unchanged by every flip.
+      degrees/what-makes-single-sequence-random: Each sequence has the chance zero, and still one would like to call some of them random and others not. This is possible with tests that a machine can carry out. It is a second notion, built on the same chances.
+      averages-settle/why-average-coins-converge: Now one can ask about the whole sequence of tosses at once, for example whether the share of heads has a limit.
+      ergodic/which-digits-typical: Endless tosses and the binary digits of a random point of the line are the same thing up to a set of chance zero. This is how the proof here finds its probability.
+    note: >-
+      The page first shows what symmetry forces, then what follows from it, and only at the end that such chances exist. This last part may be folded, and it is the only one that needs the length of Borel sets. The wrong turn is "all outcomes have the chance zero, so together they have it too". It is a correct proof for a countable set, so the reader finds that endless sequences cannot be listed. The picture is the sand running down a binary tree. At each fork it divides equally, and no single branch
+      keeps any. From ana.measure.probability only the space, events and "almost surely" are needed. Independence comes in the next inquiry. Close with x.prob.chance.every-word, where the sequences without two heads in a row have the chance zero and cannot be listed.

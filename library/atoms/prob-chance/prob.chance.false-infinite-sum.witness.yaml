@@ -20,7 +20,7 @@ body: |-
 
   *What is true*
 
-  For finitely many variables with expectations the expectation of the sum is the sum of the expectations [[prob.finite.expectation]]. For infinitely many this holds if $\sum_nE(|X_n|)<\infty$, by [[ana.exchange.double-sum]]. Here $E(|X_n|)=1$ for each $n$, and the sum is $\infty$. The step that breaks is the exchange of the sum over the bets with the sum over the outcomes. The player pays for it with the loss before the win, $2^{N-1}-1$ coins, whose expectation is $\infty$.
+  For finitely many variables with expectations the expectation of the sum is the sum of the expectations [[prob.finite.expectation]]. In the setting of the claim it also holds for infinitely many if $\sum_nE(|X_n|)<\infty$, by [[ana.exchange.double-sum]]. Here $E(|X_n|)=1$ for each $n$, and the sum is $\infty$. The step that breaks is the exchange of the sum over the bets with the sum over the outcomes. The player pays for it with the loss before the win, $2^{N-1}-1$ coins, whose expectation is $\infty$.
 source:
   path: docs/commissions/next-designs/README.md
   original: true
@@ -40,3 +40,11 @@ parts:
   title: The sum is not
 - id: what-is-true
   title: What is true
+lean:
+  path: lean/Arche/Lessons/Next/N12Chance/Doubling.lean
+  declaration: Arche.Lessons.Next.N12Chance.Doubling.doubling
+  scope: 'The claim is refuted by the bets of the prose on the space of the first head: every hypothesis is checked,
+    S = 1 for every outcome, E(S) = 1, E|X_n| = 1 with infinite sum, and the loss 2^(N-1)-1 has infinite mean. The
+    weights 2^-n are taken from prob.chance.discrete. The two true rules of the last part, for finitely many bets
+    and for a finite sum of the mean sizes, are proved beside it as finite_sum and infinite_sum; at outcomes where
+    the series of bets diverges, which then have weight 0, its sum is read as 0.'

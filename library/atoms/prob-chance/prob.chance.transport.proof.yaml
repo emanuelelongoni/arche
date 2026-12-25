@@ -47,8 +47,16 @@ steps:
 - id: s3
   output: Part (b) holds.
   title: One map after another
+  after:
+  - s2
 - id: s4
   output: Part (c) holds.
   title: The average
   after:
   - s1
+lean:
+  path: lean/Arche/Lessons/Next/N12Chance/Laws.lean
+  declaration: Arche.Lessons.Next.N12Chance.Laws.transport
+  scope: Parts (a), (b), (c) for a random variable with values in a finite set S and a map into any set T. The sum
+    is first collected by the values (lemma pieces), and all parts are taken from this as in the prose. That the
+    law of g(X) depends only on g and the law of X is stated for two variables on possibly different spaces.

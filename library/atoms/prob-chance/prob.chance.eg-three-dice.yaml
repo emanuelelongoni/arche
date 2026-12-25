@@ -20,7 +20,7 @@ body: |-
 
   *What the symmetries do not do*
 
-  Without colours one only sees a list such as $1,4,4$, and one could call these lists the outcomes. But turning the red die alone does nothing definite to such a list, since the list does not say which number is on the red die. So no symmetry shows that the lists $1,4,4$ and $3,3,3$ are equally likely, and in fact the first has three times the chance of the second. Whether the dice really have colours does not matter: they are three things, and each one can be turned.
+  Without colours one only sees a list such as $1,4,4$, and one could call these lists the outcomes. But turning the red die alone does in general nothing definite to such a list, since the list does not say which number is on the red die. So no symmetry shows that the lists $1,4,4$ and $3,3,3$ are equally likely, and in fact the first has three times the chance of the second. Whether the dice really have colours does not matter: they are three things, and each one can be turned.
 source:
   path: docs/commissions/next-designs/README.md
   original: true
@@ -43,3 +43,12 @@ parts:
   title: The count
 - id: what-the-symmetries-do-not-do
   title: What the symmetries do not do
+lean:
+  path: lean/Arche/Lessons/Next/N12Chance/Dice.lean
+  declaration: Arche.Lessons.Next.N12Chance.Dice.three_dice
+  scope: The two lists of six sums, the weight 1/216 from the symmetry theorem, the chances 25/216 and 27/216, and
+    the comparison of 1,4,4 with 3,3,3. The turns of a die are any group acting transitively on its six sides, applied
+    to each die separately. The counts 6, 3, 1 (arrange) and 25, 27 (sums) are checked by evaluation in the kernel.
+    That a turn of the red die does not act on lists is shown by one turn and two triples with the list 1,4,4 whose
+    images have different lists; the remark that no symmetry shows equal chances is represented by the unequal chances
+    only.

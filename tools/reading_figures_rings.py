@@ -427,3 +427,105 @@ with Fig("four", 150) as f:
     for k in range(4):
         f.dot(*at[k], "a" if k % 2 == 0 else "b", 5)
         x, y = on(128, 74, 66, k, 4); f.text(x, y + 5, str(k))
+
+
+# ---------------------------------------------------------------- What can take the place of the exponents?
+folder("dev.ring.free.monoid.instead-of-exponents")
+
+with Fig("dice", 134) as f:
+    for k in range(2, 13):
+        x, ways = 18 + 22 * (k - 2), sum(1 for i in range(1, 7) for j in range(1, 7) if i + j == k)
+        for w in range(ways):
+            f.dot(x, 102 - 17 * w, "a" if k == 7 else "b", 4.6 if k == 7 else 4)
+        f.text(x, 128, str(k), size=13)
+
+
+def corner(f, ox, oy, s, m, n):
+    """The quarter plane, with the points up to (m, n)."""
+    f.path(f"M{ox} {oy - s * (n + .4)}V{oy}H{ox + s * (m + .4)}", "h")
+    for i in range(m + 1):
+        for j in range(n + 1):
+            f.dot(ox + s * i, oy - s * j, "c", 2.4)
+
+
+def times(u, v):
+    w = {}
+    for (i, j), a in u.items():
+        for (k, l), b in v.items():
+            w[i + k, j + l] = w.get((i + k, j + l), 0) + a * b
+    return w
+
+
+with Fig("plane", 158) as f:
+    u = {(0, 0): 1, (1, 0): 1, (0, 1): 1}
+    ox, oy, s = 70, 128, 46
+    corner(f, ox, oy, s, 3, 2)
+    for (i, j), c in times(u, u).items():
+        x, y = ox + s * i, oy - s * j
+        f.dot(x, y, "a", 5); f.text(x + 9, y - 7, str(c), "start", 13)
+    f.text(ox + s, oy + 21, "_X_"); f.text(ox + 2 * s, oy + 21, "_X_²"); f.text(ox - 12, oy - s + 5, "_Y_", "end"); f.text(ox - 12, oy - 2 * s + 5, "_Y_²", "end")
+
+with Fig("lex", 100) as f:
+    u, v = {(0, 0): 1, (0, 1): 1, (1, 0): 1}, {(0, 1): 1, (1, 0): 1}
+    w, s, oy = times(u, v), 25, 68
+    assert max(w) == (2, 0) and w[2, 0] == 1 and w[1, 1] == 2
+    for ox, p, m, n, t in ((16, u, 1, 1, "_u_"), (92, v, 1, 1, "_v_"), (172, w, 2, 2, "_uv_")):
+        corner(f, ox, oy, s, m, n)
+        for q in p:
+            f.dot(ox + s * q[0], oy - s * q[1], "a" if q == max(p) else "b", 5)
+            if p is w:
+                f.text(ox + s * q[0] + 9, oy - s * q[1] - 5, str(p[q]), "start", 12)
+        f.text(ox + s * m / 2, oy + 25, t)
+
+with Fig("hide", 168) as f:
+    mine = (2, 4, 1, 3, 5, 5)
+    s, ox, oy = 24, 62, 8
+    for i, a in enumerate(mine):
+        assert sum((a + b) % 2 == 0 for b in range(1, 7)) == 3
+        for b in range(1, 7):
+            if (a + b) % 2 == 0:
+                f.box(ox + s * i, oy + s * (b - 1), s - 3, s - 3, "wash", 4)
+            else:
+                f.dot(ox + s * i + (s - 3) / 2, oy + s * (b - 1) + (s - 3) / 2, "c", 1.6)
+    for b in range(1, 7):
+        f.text(ox - 12, oy + s * (b - 1) + 15, str(b), "end", 13)
+    for i, a in enumerate(mine):
+        f.text(ox + s * i + 10, oy + 6 * s + 13, str(a), size=13)
+
+
+# ---------------------------------------------------------------- What is the value of a ring element at a point?
+folder("dev.ring.points.first.what-is-a-value")
+
+PRIMES = (2, 3, 5, 7, 11, 13)
+
+with Fig("sixty", 184) as f:
+    for i, p in enumerate(PRIMES):
+        x = 20 + 34 * i
+        for v in range(p):
+            f.dot(x, 152 - 11 * v, "a" if v == 60 % p else "c", 4.6 if v == 60 % p else 2)
+        f.text(x, 174, str(p), size=13)
+    f.path("M234 152V12", "h")
+    f.dot(234, 24, "a", 4.6)
+    f.text(242, 29, "60", "start", 13)
+    f.text(234, 174, "{0}", size=13)
+
+with Fig("surface", 184) as f:
+    for i, p in enumerate(PRIMES):
+        x = 24 + 40 * i
+        for v in range(p):
+            zero = (v * v + 1) % p == 0
+            f.dot(x, 152 - 11 * v, "a" if zero else "c", 4.6 if zero else 2)
+            if zero:
+                f.text(x + 9, 156 - 11 * v, str(v), "start", 12)
+        f.text(x, 174, str(p), size=13)
+
+with Fig("fold", 150) as f:
+    f.path("M20 75H240", "l")
+    f.path("M70 12V138", "h")
+    for x, y, t in ((70, 38, "_i_"), (170, 50, "_z_")):
+        f.path(f"M{x} {y + 7}V{150 - y - 7}", "h")
+        f.dot(x, y, "a", 4.6)
+        f.dot(x, 150 - y, "b", 4.6)
+        f.text(x + 10, y + 2, t, "start")
+    f.text(80, 118, "−_i_", "start")
+    f.text(180, 106, "_z̄_", "start")

@@ -27,9 +27,13 @@ $64/24$ is not even a whole number. A painted cube can look the same after a tur
 
 So we have to look at what each turn leaves unchanged.
 
+:::write guess short | A guess
+How many kinds of cubes with black and white faces are there? Try to list some of them, by the number of black faces. And which turns, apart from the identity, do you expect to leave the most colourings unchanged?
+:::
+
 ## What a symmetry leaves unchanged
 
-Let a finite group $G$ act on a finite set $X$, for instance on the faces of a cube. A *colouring* of $X$ gives each point one of $k$ colours. If $g$ moves the points, it takes the colours with it: the new colour of the point $g \cdot x$ is the old colour of $x$. So $G$ acts on the colourings too. Two colourings are the same up to symmetry if they lie in one orbit.
+Let a finite group $G$ act on a finite set $X$, for instance on the faces of a cube. A *colouring* of $X$ gives each point one of $k$ colours. Not every colour has to be used. If $g$ moves the points, it takes the colours with it: the new colour of the point $g \cdot x$ is the old colour of $x$. So $G$ acts on the colourings too. Two colourings are the same up to symmetry if they lie in one orbit.
 
 The number of orbits is the average, over all $g$ in $G$, of the number of colourings that $g$ leaves unchanged. So we need this number for each $g$.
 
@@ -58,9 +62,11 @@ So one chooses a colour for each cycle, and the choices do not depend on each ot
 So for the total number it matters only [how many cycles][^cycles] each symmetry has.
 
 [^cycles]: ![cycles]
-  A ring of six beads, turned by one, two and three places. In each ring, dots of one kind form a cycle.
+  A ring of six beads, turned by one, two and three places. In each ring, dots of one kind form a cycle. A line without arrows joins two beads that change places.
 
-The number of colourings up to symmetry is a polynomial in $k$. Its highest term comes from the elements that move no point.
+::drills cycles
+
+The number of colourings up to symmetry is a polynomial in $k$. Its highest power is $k^n$, if $X$ has $n$ points, and it comes from the elements that move no point.
 
 ## Necklaces
 
@@ -69,7 +75,7 @@ A *necklace* is a ring of $n$ beads, where we count two as the same if one can b
 :::pause
 There are twelve beads. How many cycles has the turn by $8$ places, and how long are they?
 +++
-From $0$ one goes to $8$, to $16 = 4$, and then to $12 = 0$. So this cycle has three beads. From every other bead it is the same, only shifted. So there are $12/3 = 4$ cycles.
+From $0$ one goes to $8$, to $16$, which is $4$ modulo $12$, and then to $12$, which is $0$. So this cycle has three beads. From every other bead it is the same, only shifted. So there are $12/3 = 4$ cycles.
 :::
 
 In general all cycles of a turn are equally long, and the length is the order $d$ of the turn. So there are $n/d$ cycles. And how many of the $n$ turns have the order $d$? The turns form a cyclic group. For each divisor $d$ of $n$ it has $\varphi(d)$ elements of order $d$: the turns by $\frac nd \cdot a$ places, where $1 \le a \le d$ and $a$ has no common divisor with $d$ except $1$. Here $\varphi(d)$ is Euler's function, the number of integers from $1$ to $d$ that have no common divisor with $d$ except $1$.
@@ -92,21 +98,23 @@ For six beads in two colours one gets
 
 $$\frac{1}{6}\left(1 \cdot 2^6 + 1 \cdot 2^3 + 2 \cdot 2^2 + 2 \cdot 2^1\right) = \frac{84}{6} = 14 .$$
 
+::drills necklaces
+
 The formula for a prime says something else on the side. The number of necklaces is a whole number. So $p$ divides $k^p - k$ for every prime $p$ and every positive integer $k$. This is Fermat's little theorem, and we have proved it with beads.
 
 ## Bracelets
 
-A *bracelet* may be turned over as well. Let $n \ge 3$. The group now consists of the $n$ turns and $n$ reflections.
+A *bracelet* may be turned over as well. If one turns the ring over about a line in its plane, the beads move as under the reflection in this line. Let $n \ge 3$. The group now consists of the $n$ turns and $n$ reflections.
 
 A reflection exchanges beads in pairs and may leave some where they are. So its cycles have length $2$ or $1$, and we only have to know how many beads stay.
 
 :::pause
 How many beads can lie on the axis of a reflection? Distinguish whether $n$ is odd or even.
 +++
-If $n$ is odd, each axis goes through one bead and through the middle between the two beads opposite to it. So one bead stays. If $n$ is even, half of the axes go through two opposite beads, and the other half go between the beads. So two beads stay, or none.
+If $n$ is odd, each axis goes through one bead and passes between two beads on the other side. So one bead stays. If $n$ is even, half of the axes go through two opposite beads, and the other half go between the beads. So two beads stay, or none.
 :::
 
-So for odd $n$ each reflection has $1 + \frac{n - 1}{2} = \frac{n + 1}{2}$ cycles. For even $n$ half of them have $2 + \frac{n - 2}{2} = \frac{n}{2} + 1$ cycles, and the others have $\frac{n}{2}$. The turns leave $n \cdot N(n, k)$ colourings unchanged, all together. Add what the reflections leave unchanged, and divide by $2n$.
+So [the parity of $n$ decides][^mirrors]. For odd $n$ each reflection has $1 + \frac{n - 1}{2} = \frac{n + 1}{2}$ cycles. For even $n$ half of them have $2 + \frac{n - 2}{2} = \frac{n}{2} + 1$ cycles, and the others have $\frac{n}{2}$. The turns leave $n \cdot N(n, k)$ colourings unchanged, all together. Add what the reflections leave unchanged, and divide by $2n$.
 
 :::atom grp.actions.bracelet-count | The number of bracelets
 Let $n \ge 3$. The number of bracelets with $n$ beads in $k$ colours is
@@ -121,16 +129,21 @@ Here is what this gives for two colours:
 | necklaces | $4$ | $6$ | $8$ | $14$ |
 | bracelets | $4$ | $6$ | $8$ | $13$ |
 
-With two colours and up to five beads it changes nothing that one may turn the ring over. Every necklace can then be turned into its mirror image. With six beads in two colours there is one pair of necklaces that are [mirror images of each other][^mirror], and no turn carries one to the other.
+With two colours and three, four or five beads the two numbers agree. So there each necklace can be carried to its mirror image by a turn. With six beads in two colours there is one pair of necklaces that are [mirror images of each other][^mirror], and no turn carries one to the other.
 
 [^mirror]: ![mirror]
   Two necklaces with six beads that make only one bracelet.
+
+[^mirrors]: ![mirrors]
+  Rings with five and six beads and an axis for each kind of reflection. The light beads stay, and the number below counts them. The thin lines join beads that are exchanged.
 
 :::pause
 How can one see in the picture that no turn carries the left ring to the right one?
 +++
 Go round clockwise, and count the white beads between one black bead and the next. On the left one meets the numbers $0$, $1$, $2$ in this order, again and again. On the right one meets $0$, $2$, $1$. A turn changes where one begins. It does not change the order round the ring.
 :::
+
+::drills bracelets
 
 ## Cubes
 
@@ -147,7 +160,7 @@ How many cycles has each kind of turn on the six faces? Take a box in your hand.
 A quarter turn leaves two faces where they are and carries the other four round: $3$ cycles. The half turn about the same axis leaves two faces and exchanges the others in pairs: $4$ cycles. A turn about an axis through corners carries the three faces at each of the two corners round: $2$ cycles. A half turn about an axis through edges leaves no face where it is. It exchanges them in pairs: $3$ cycles.
 :::
 
-In the same way one finds the cycles on the corners and on the edges. The last three columns of the table give the number of cycles.
+In the same way one finds the cycles on the corners and on the edges. A quarter turn carries the corners round in two cycles of four, and the edges in three. A third turn leaves two corners where they are and carries the others round in two cycles of three. A half turn leaves no corner where it is, whatever its axis, so it exchanges the eight corners in four pairs. The last three columns of the table give the number of cycles.
 
 | turns | how many | faces | corners | edges |
 |---|---|---|---|---|
@@ -175,7 +188,22 @@ The entries for the edges, for instance, are found like this. A half turn about 
 With two colours there are $(64 + 48 + 96 + 32)/24 = 10$ ways to paint the faces, $23$ ways to paint the corners, and $218$ ways to paint the edges. With three colours there are $57$ ways to paint the faces.
 :::
 
-Can you find the ten by hand? It is a good test for the formula, and for you.
+:::pause
+Can you find the ten by hand? Sort them by the number of black faces.
++++
+For $0, 1, 2, 3, 4, 5, 6$ black faces there are $1, 1, 2, 2, 2, 1, 1$ kinds. Two black faces are next to each other or opposite. Three either meet at a corner, or two of them are opposite and the third lies between. For four, look at the two white faces.
+:::
+
+:::recall guess
+How many of the ten did you find? The number of faces that move does not decide. A quarter turn and a half turn about the same axis both move four faces. But the quarter turn has three cycles, and the half turn has four, so it leaves more colourings unchanged.
+:::
+
+:::note
+![nets]
+The ten cubes, unfolded. The number counts the black faces.
+:::
+
+::drills solids
 
 And the dice? They fit in as well.
 
@@ -187,7 +215,9 @@ $$\frac{k(k - 1) \cdots (k - n + 1)}{|G|}$$
 orbits.
 :::
 
-For if all colours are different, a symmetry that moves some point changes the colouring. So only the identity leaves such a colouring unchanged, each orbit has $|G|$ members, and one may simply divide. For the die this gives $720/24 = 30$.
+For the first point there are $k$ colours to choose from, for the next $k - 1$, and so on. This gives the numerator. If all colours are different, a symmetry that moves some point changes the colouring. So only the identity leaves such a colouring unchanged, each orbit has $|G|$ members, and one may simply divide. For the die this gives $720/24 = 30$.
+
+::drills plain-division
 
 ## How many with two black beads?
 
@@ -201,7 +231,7 @@ Now let $g$ be a symmetry. A cycle of length $i$ that has a single colour contri
 Let a finite group $G$ act on a finite set $X$, and let there be the colours $1, \ldots, k$ with the variables $y_1, \ldots, y_k$. For each $g$ in $G$ take the product of the factors $y_1^i + \cdots + y_k^i$, one for each cycle of $g$, where $i$ is its length. The average of these products over $G$ is a polynomial. The coefficient of $y_1^{m_1} \cdots y_k^{m_k}$ in it is the number of colourings up to symmetry that use colour $j$ exactly $m_j$ times, for each $j$.
 :::
 
-The reason is the same as before. A symmetry does not change how often each colour is used. So one may take the average only over the colourings with the given numbers $m_1, \ldots, m_k$. And how many of these does $g$ leave unchanged? One chooses a colour for each cycle. So this is the coefficient of $y_1^{m_1} \cdots y_k^{m_k}$ in the product for $g$.
+The reason is the same as before. A symmetry does not change how often each colour is used. So one may take the average only over the colourings with the given numbers $m_1, \ldots, m_k$. And how many of these does $g$ leave unchanged? One chooses a colour for each cycle. To expand the product for $g$, one also chooses from each factor one term $y_j^i$, which stands for the colour $j$ on this cycle of length $i$. The choices that use each colour $j$ exactly $m_j$ times give the term $y_1^{m_1} \cdots y_k^{m_k}$. So their number is its coefficient.
 
 If one puts $1$ for every variable, each factor becomes $k$, and we are back at the first count.
 
@@ -216,15 +246,29 @@ The term $b^2w^4$ occurs $15$ times in the first power and $3$ times in the seco
 :::pause
 Check the number $4$ for three black beads with the polynomial. Then describe the four necklaces.
 +++
-The term $b^3w^3$ occurs $20$ times in $(b + w)^6$. It does not occur in the second power, for there all exponents are even. In $(b^3 + w^3)^2$ it occurs twice, and this is counted two times. So there are $(20 + 4)/6 = 4$. The white beads between the black ones are $0, 0, 3$ or $1, 1, 1$ or $0, 1, 2$ or $0, 2, 1$ in number, going round clockwise. The last two are the mirror images that we have met.
+The term $b^3w^3$ occurs $20$ times in $(b + w)^6$. It does not occur in the second power, for there all exponents are even. Nor does it occur in $b^6 + w^6$. In $(b^3 + w^3)^2$ it occurs $2$ times, and this square has the factor $2$. So there are $(20 + 4)/6 = 4$. The white beads between the black ones are $0, 0, 3$ or $1, 1, 1$ or $0, 1, 2$ or $0, 2, 1$ in number, going round clockwise. The last two are the mirror images that we have met.
 :::
+
+::drills inventory
 
 ## What to take with you
 
 - To count things up to symmetry, ask of each symmetry what it leaves unchanged.
 - A symmetry leaves a colouring unchanged exactly when each of its cycles has a single colour. So count its cycles, and do not forget the points that stay.
-- One may divide by the number of symmetries if only the identity leaves any of the things unchanged.
-- If you want to know more than the total number, put variables in the place of numbers.
+- One may simply divide by the number of symmetries exactly when only the identity leaves any of the things unchanged that are counted.
+- If you want to know more than the total number, replace the number $k$ by a sum of powers of variables, with one variable for each colour.
+
+:::write whole-proof proof | Colourings, with nothing in front of you
+Let a finite group $G$ act on a finite set $X$, and let there be $k$ colours. Prove that the number of colourings up to symmetry is $\frac{1}{|G|} \sum_{g \in G} k^{c(g)}$, where $c(g)$ is the number of cycles of $g$ on $X$. You may use that the number of orbits is the average number of things that stay unchanged.
++++ hint
+Let $g$ leave a colouring unchanged. What do you know about the colours of $x$, $g \cdot x$, $g^2 \cdot x$ and so on?
++++
+The group acts on the colourings, and we want the number of orbits. So it is enough to show that $g$ leaves exactly $k^{c(g)}$ colourings unchanged.
+
+The element $g$ gives the point $g \cdot x$ the old colour of $x$. So the colouring is unchanged exactly when $g \cdot x$ and $x$ have the same colour, for every $x$. Then all points $x, g \cdot x, g^2 \cdot x, \ldots$ of a cycle have one colour. Conversely, if each cycle has one colour, then $x$ and $g \cdot x$ have the same colour, since they lie in one cycle.
+
+So the unchanged colourings arise by choosing one of $k$ colours for each of the $c(g)$ cycles, where a point that does not move is also a cycle. That makes $k^{c(g)}$.
+:::
 
 ## Problems
 

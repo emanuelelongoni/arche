@@ -1,0 +1,180 @@
+owner: dev.grp.foundations.primary-factorisation-of-element.one-prime-each
+piles:
+- name: two-pieces
+  title: Find two pieces
+  show: 1
+  place: after the theorem on two pieces
+  note: '*Zero for one, one for the other.* The exponent for a piece must make the other piece disappear and must leave
+    this piece as it is. Write down both conditions, and go through the multiples that satisfy the first.'
+  items:
+  - id: dev.grp.foundations.primary-factorisation-of-element.one-prime-each/exponents-of-two-pieces
+    marks: {purpose: exponents-of-the-pieces, capability: apply, about: [grp.foundations.coprime-factorisation], needs: [],
+      world: any, load: 2, belief: The piece of order m is the power with exponent n.}
+    form: numbers
+    question: An element $g$ of a group has the order given. Write $g = g^ig^j$, where $g^i$ has the first and $g^j$ the
+      second of the two orders named, and $i$ and $j$ are positive and less than the order of $g$. What are $i$ and $j$?
+    rows:
+    - $i$ for order $20$, pieces of orders $4$ and $5$
+    - $j$ for order $20$, pieces of orders $4$ and $5$
+    - $i$ for order $21$, pieces of orders $3$ and $7$
+    - $j$ for order $21$, pieces of orders $3$ and $7$
+    answer:
+    - 5
+    - 16
+    - 7
+    - 15
+    explanation: 'For order $20$ the exponent $i$ must be a multiple of $5$ and leave the remainder $1$ on division by $4$:
+      this is $5$. And $j$ is a multiple of $4$ with remainder $1$ on division by $5$: this is $16$. For order $21$ in the
+      same way $7 = 2 \cdot 3 + 1$ and $15 = 2 \cdot 7 + 1$. As a check, $5 + 16 = 20 + 1$ and $7 + 15 = 21 + 1$.'
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/OnePrimeEach.lean
+      declaration: Arche.Drills.Items.OnePrimeEach.exponents_of_two_pieces
+      scope: In every group with such a g, the exponents given are the only ones in the range, for order 20 and for order
+        21. Also, for all exponents from 0 on, which divisibility and which remainder decide this. Elements of both orders
+        exist.
+- name: two-remainders
+  title: One number from two remainders
+  show: 1
+  place: after the pieces in the table
+  note: '*A row and a column.* Two remainders name one place in a table. First find the number with remainders $1$ and $0$,
+    and the one with remainders $0$ and $1$. All others are made from these two.'
+  items:
+  - id: dev.grp.foundations.primary-factorisation-of-element.one-prime-each/number-from-remainders
+    marks: {purpose: number-from-two-remainders, capability: apply, about: [grp.foundations.coprime-factorisation], needs: [],
+      world: integers, load: 2, belief: One has to try all numbers.}
+    form: numbers
+    question: Which number from $0$ to $34$ leaves the remainder $r$ on division by $5$ and the remainder $s$ on division
+      by $7$?
+    rows:
+    - $r = 1$, $s = 0$
+    - $r = 0$, $s = 1$
+    - $r = 2$, $s = 3$
+    answer:
+    - 21
+    - 15
+    - 17
+    explanation: $21$ is a multiple of $7$ and $21 = 4 \cdot 5 + 1$. And $15$ is a multiple of $5$ and $15 = 2 \cdot 7 +
+      1$. So $2 \cdot 21 + 3 \cdot 15 = 87$ has the remainders $2$ and $3$, and so has $87 - 2 \cdot 35 = 17$. There is
+      only one such number each time, because the difference of two of them would be divisible by $5$ and by $7$, and so
+      by $35$. But two different numbers from $0$ to $34$ differ by less than $35$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/OnePrimeEach.lean
+      declaration: Arche.Drills.Items.OnePrimeEach.number_from_remainders
+      scope: Each of the three numbers is the only one from 0 to 34 with its two remainders. For every r from 0 to 4 and
+        s from 0 to 6 there is exactly one such number, the remainder of 21r + 15s modulo 35.
+- name: what-can-be-cut
+  title: Which elements can be cut?
+  show: 1
+  place: after an element that cannot be cut
+  note: '*Look at the primes in the order.* If an element is a product of two commuting elements of finite order, its order
+    divides the least common multiple of their orders. Ask when both pieces can have a smaller order than the element.'
+  items:
+  - id: dev.grp.foundations.primary-factorisation-of-element.one-prime-each/product-of-smaller-orders
+    marks: {purpose: which-orders-can-be-cut, capability: recognise, about: [grp.foundations.coprime-factorisation, grp.foundations.false-factorisation-without-coprimality],
+      needs: [], world: any, load: 2, belief: An element can be cut as soon as its order is a product.}
+    form: choice
+    many: true
+    question: An element of a group has the order given. For which orders is it a product of two elements that commute and
+      that both have a smaller order than it has?
+    options:
+    - $6$
+    - $8$
+    - $12$
+    - $27$
+    - $45$
+    notes:
+    - ''
+    - Which power of $2$ must divide the order of one of the pieces?
+    - ''
+    - Which power of $3$ must divide the order of one of the pieces?
+    - ''
+    answer:
+    - 0
+    - 2
+    - 4
+    explanation: If the order is $mn$ with $m, n > 1$ and $\gcd(m, n) = 1$, there are commuting pieces of orders $m$ and
+      $n$. This works for $6 = 2 \cdot 3$, $12 = 4 \cdot 3$ and $45 = 9 \cdot 5$. Now let the order be $8$ or $27$, and
+      let the element be $xy$ with $xy = yx$. If $x$ or $y$ has infinite order, that order is not smaller. If both orders
+      are finite, $8$ or $27$ divides their least common multiple. As it is a power of a prime, it divides one of the two
+      orders. So this order is not smaller.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/OnePrimeEach.lean
+      declaration: Arche.Drills.Items.OnePrimeEach.product_of_smaller_orders
+      scope: In every group each element of order 6, 12 or 45 is a product of two commuting elements of smaller order, and
+        no element of order 8 or 27 is; an infinite order does not count as smaller. Also the two general facts of the explanation,
+        for coprime factors and for powers of a prime. Elements of all these orders exist.
+- name: three-pieces
+  title: Three pieces
+  show: 1
+  place: after an element of order thirty
+  note: '*Each piece by itself.* One need not cut twice. The exponent for a piece is $1$ modulo the order of this piece,
+    and $0$ modulo the other two orders. The sum of the exponents gives a check at the end.'
+  items:
+  - id: dev.grp.foundations.primary-factorisation-of-element.one-prime-each/pieces-of-order-sixty
+    marks: {purpose: exponents-of-the-pieces, capability: apply, about: [grp.foundations.primary-factorisation-of-element],
+      needs: [], world: any, load: 3, belief: The sum of the exponents must be 1.}
+    form: numbers
+    question: An element $g$ of a group has order $60$. Write $g = g^ig^jg^k$, where the factors have the orders $4$, $3$
+      and $5$ in this sequence, and all exponents are positive and less than $60$. What are they?
+    rows:
+    - $i$
+    - $j$
+    - $k$
+    answer:
+    - 45
+    - 40
+    - 36
+    explanation: 'The exponent $i$ is a multiple of $15$ with remainder $1$ on division by $4$: $45 = 11 \cdot 4 + 1$. The
+      exponent $j$ is a multiple of $20$ with remainder $1$ on division by $3$: $40 = 13 \cdot 3 + 1$. And $k$ is a multiple
+      of $12$ with remainder $1$ on division by $5$: $36 = 7 \cdot 5 + 1$. As a check, $45 + 40 + 36 = 121 = 2 \cdot 60
+      + 1$.'
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/OnePrimeEach.lean
+      declaration: Arche.Drills.Items.OnePrimeEach.pieces_of_order_sixty
+      scope: In every group with such a g, the exponents given are the only ones in the range. Also, for all exponents from
+        0 on, which divisibility and which remainder decide this. Elements of order 60 exist.
+- name: ask-the-pieces
+  title: Ask the pieces
+  show: 1
+  place: after the questions that pass to the pieces
+  note: '*Go back and forth.* The element is the product of its pieces, and each piece is a power of the element. Use one
+    or the other, as it suits the question.'
+  items:
+  - id: dev.grp.foundations.primary-factorisation-of-element.one-prime-each/element-of-order-six
+    marks: {purpose: what-the-pieces-tell, capability: apply, about: [grp.foundations.coprime-factorisation], needs: [],
+      world: any, load: 2, belief: The orders alone determine the pieces.}
+    form: choice
+    many: true
+    question: Let $g = xy = yx$ in a group with identity $e$, where $x$ has order $2$ and $y$ has order $3$. What holds,
+      whatever the group and the elements are?
+    options:
+    - $x$ is a power of $g$.
+    - $g^2 = y^2$
+    - $g^3 = e$
+    - $xy^{-1} = g^{-1}$
+    - If $g = x'y'$, where $x'$ has order $2$ and $y'$ has order $3$, then $x' = x$.
+    notes:
+    - ''
+    - ''
+    - Which of the two factors survives the third power?
+    - ''
+    - Must $x'$ and $y'$ commute?
+    answer:
+    - 0
+    - 1
+    - 3
+    explanation: $g^3 = x^3y^3 = x$ and $g^4 = x^4y^4 = y$. So both are powers of $g$. As $x^2 = e$, we have $g^2 = y^2$.
+      And $xy^{-1} = x^{-1}y^{-1} = g^{-1}$. But $g^3 = x$ is not $e$. The last claim can fail, because $x'$ and $y'$ need
+      not commute. Take permutations of $1, \dots, 6$, and in a product let the right factor act first. Let $x$ exchange
+      $1$ and $2$, and let $y$ move $4 \to 5 \to 6 \to 4$. Let $x'$ exchange $1$ and $3$, and let $y'$ do both $1 \to 2
+      \to 3 \to 1$ and $4 \to 5 \to 6 \to 4$. Then $x'y' = xy = g$, but $x' \neq x$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/OnePrimeEach.lean
+      declaration: Arche.Drills.Items.OnePrimeEach.element_of_order_six
+      scope: In every group with such x and y, the three keyed statements hold and g^3 is x, so it is never e. The last
+        statement fails for the permutations of the explanation. It holds if x' and y' also commute.

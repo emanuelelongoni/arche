@@ -12,6 +12,7 @@ readings:
   - id: test
     question: How does one recognise a subgroup?
     role: spine
+    exists: dev.grp.foundations.subgroup-tests.what-to-check
     answer: >-
       It is not empty, and with $a$ and $b$ it contains $ab^{-1}$. Then it contains the identity, all inverses and all
       products, and is a group with the same operation. If the subset is finite and not empty, being closed under
@@ -48,6 +49,7 @@ readings:
   - id: generate
     question: What does a set of elements generate?
     role: spine
+    exists: dev.grp.foundations.generated-subgroup.what-you-can-reach
     answer: >-
       All finite products of its elements and their inverses, in any order, the empty product included. This is also
       the smallest subgroup that contains the set. To show that a subgroup contains everything generated it is enough
@@ -88,6 +90,7 @@ readings:
   - id: maximal
     question: What makes sure that a proper subgroup lies in a maximal one?
     role: spine
+    exists: dev.grp.foundations.finitely-generated-has-maximal.just-before-everything
     answer: >-
       It is enough that finitely many further elements suffice to generate the whole group. This covers all finite
       groups and all finitely generated ones. It is not necessary. The rationals under addition have no maximal
@@ -127,6 +130,7 @@ readings:
   - id: lattice
     question: What does the pattern of subgroups remember of the group?
     role: tangent
+    exists: dev.grp.order.subgroup-lattice.hidden-names
     answer: >-
       Much, but not everything. A finite group is trivial or cyclic of prime power order exactly when its subgroups
       form a chain, and cyclic of an order without square factors exactly when they are arranged like the subsets of a
@@ -165,6 +169,7 @@ readings:
   - id: distributive
     question: When do intersection and join of subgroups distribute over each other?
     role: tangent
+    exists: dev.grp.order.ore-locally-cyclic.two-sides
     answer: >-
       Exactly when any finitely many elements lie in one cyclic subgroup. For a finite group this says that it is
       cyclic. One inequality holds in every group. The other fails as soon as the group has a section that is a
@@ -193,7 +198,7 @@ readings:
       grp.order.distributive-implies-locally-cyclic: One direction of Ore's theorem.
       grp.order.locally-cyclic-implies-distributive: The other direction.
     leads:
-      lattices/which-pictures-forbidden: In every lattice such laws can be read from small pictures that must not occur.
+      lattices/which-pictures-forbidden: Whether a lattice obeys this law can be read from two small pictures that must not occur in it.
     note: >-
       The proof first puts two intersections into the centraliser of $a$. Say there that the elements which commute
       with $a$ form a subgroup.
@@ -201,6 +206,7 @@ readings:
   - id: families
     question: Which families of subgroups are closed under intersection and join?
     role: tangent
+    exists: dev.grp.order.normal-subgroup-lattice.which-survive
     answer: >-
       The normal subgroups are, for any number of them, and so are the subgroups that a given set of automorphisms
       carries onto themselves. The subgroups of finite index are for finitely many at a time, at least one. Finite

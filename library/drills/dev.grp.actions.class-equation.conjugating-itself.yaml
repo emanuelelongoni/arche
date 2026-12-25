@@ -1,0 +1,231 @@
+owner: dev.grp.actions.class-equation.conjugating-itself
+piles:
+- name: rename
+  title: Say it in other numbers
+  show: 2
+  place: after what conjugation means
+  note: '*Rename the entries.* To find $gxg^{-1}$, write $x$ in cycles and replace each entry $i$ by $g(i)$. A cycle may
+    be written from any of its entries.'
+  items:
+  - check: dev.grp.actions.class-equation.conjugating-itself.check-01
+    marks: {purpose: conjugate-a-cycle, needs: [], world: S3, load: 1}
+  - id: dev.grp.actions.class-equation.conjugating-itself/find-the-translator
+    marks: {purpose: find-the-translator, capability: apply, about: [grp.actions.conjugation-action], needs: [], world: S4,
+      load: 3, belief: Only one permutation carries one element to another by conjugation.}
+    form: choice
+    many: true
+    question: A cycle $(a\,b\,c)$ sends $a$ to $b$, $b$ to $c$ and $c$ to $a$, and in a product the right factor is applied
+      first. For which permutations $g$ in $S_4$ is $g(1\,2\,3)g^{-1} = (1\,4\,2)$?
+    options:
+    - $(2\,4\,3)$
+    - $(2\,3\,4)$
+    - $(1\,2)(3\,4)$
+    - $(3\,4)$
+    - $(1\,4\,3)$
+    notes:
+    - ''
+    - Where does it send $2$ and $3$?
+    - ''
+    - Is $(1\,2\,4)$ the same cycle as $(1\,4\,2)$?
+    - ''
+    answer:
+    - 0
+    - 2
+    - 4
+    explanation: The conjugate is the cycle $(g(1)\,g(2)\,g(3))$. It is to be $(1\,4\,2) = (4\,2\,1) = (2\,1\,4)$. The cycle
+      $(2\,4\,3)$ gives the first form, $(1\,4\,3)$ the second and $(1\,2)(3\,4)$ the third. But $(2\,3\,4)$ gives $(1\,3\,4)$,
+      and $(3\,4)$ gives $(1\,2\,4)$, the inverse of what we want. In all, there are three such $g$, as many as there are
+      ways to write the cycle.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/ConjugatingItself.lean
+      declaration: Arche.Drills.Items.ConjugatingItself.find_the_translator
+      scope: 'For exactly three g in S₄ is g(1 2 3)g⁻¹ = (1 4 2), namely (2 4 3), (1 4 3) and (1 2)(3 4); for (2 3 4) the
+        conjugate is (1 3 4), and for (3 4) it is (1 2 4), the inverse of (1 4 2). Also proved: which of the three ways
+        to write the cycle each of the three g gives, and the rule g(a b c)g⁻¹ = (g(a) g(b) g(c)) for permutations of any
+        set. Points are numbered from 0.'
+- name: commuting
+  title: Few relatives, many friends
+  show: 2
+  place: after the class equation
+  note: '*Count the easier one.* In a finite group the number of conjugates times the number of elements that commute with
+    $x$ is the order of the group. In a symmetric group the conjugates of $x$ are the permutations with the same cycle lengths.'
+  items:
+  - check: dev.grp.actions.class-equation.conjugating-itself.check-02
+    marks: {purpose: class-size-and-centraliser, needs: [], world: any, load: 1}
+  - id: dev.grp.actions.class-equation.conjugating-itself/how-many-commute
+    marks: {purpose: how-many-commute, capability: apply, about: [grp.actions.class-equation], needs: [], world: S4, load: 2,
+      belief: Only its own powers commute with an element.}
+    form: numbers
+    question: How many of the $24$ permutations in $S_4$ commute with the given one?
+    rows:
+    - $(1\,2)$
+    - $(1\,2)(3\,4)$
+    - $(1\,2\,3)$
+    - $(1\,2\,3\,4)$
+    answer:
+    - 4
+    - 8
+    - 3
+    - 4
+    explanation: In $S_4$ the conjugates of a permutation are those with the same cycle lengths. There are $6$ swaps, $3$
+      products of two swaps without a common point, $8$ cycles of length three and $6$ of length four. Divide $24$ by these
+      numbers. For $(1\,2\,3)$ and for $(1\,2\,3\,4)$ only the powers commute with it.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/ConjugatingItself.lean
+      declaration: Arche.Drills.Items.ConjugatingItself.how_many_commute
+      scope: The four numbers 4, 8, 3 and 4, and the numbers of conjugates 6, 3, 8 and 6 in S₄. In every finite symmetric
+        group two permutations are conjugate exactly when they have the same cycle lengths, and in every group the number
+        of conjugates of x times the number of elements that commute with x is the order (0 for an infinite group). What
+        commutes with (1 2 3) or with (1 2 3 4) is a power of it; for (1 2) and (1 2)(3 4) this is false.
+- name: whole-classes
+  title: Whole classes
+  show: 2
+  place: after the simple group with sixty elements
+  note: '*Two tests.* A normal subgroup of a finite group consists of whole classes, and its order divides that of the group.
+    A number that passes both is only a candidate. A number that fails one is excluded.'
+  items:
+  - id: dev.grp.actions.class-equation.conjugating-itself/orders-of-normal-subgroups
+    marks: {purpose: orders-of-normal-subgroups, capability: apply, about: [grp.actions.normal-subgroup-is-union-of-classes],
+      needs: [], world: any, load: 2, belief: A single class can be a normal subgroup.}
+    form: choice
+    many: true
+    question: A group with $24$ elements has five conjugacy classes, with $1$, $3$, $6$, $6$ and $8$ elements. Which of
+      these numbers are not excluded as the order of a normal subgroup by the sizes of the classes and by Lagrange's theorem?
+    options:
+    - $2$
+    - $4$
+    - $6$
+    - $8$
+    - $12$
+    notes:
+    - Which class has one more element?
+    - ''
+    - Is $e$ in it?
+    - Is $7$ a sum of the other sizes?
+    - ''
+    answer:
+    - 1
+    - 4
+    explanation: The class of $e$ has one element and must be there. The sums with it that divide $24$ are $1$, $1 + 3 =
+      4$, $1 + 3 + 8 = 12$ and $24$. In $S_4$, which has these classes, both $4$ and $12$ occur. The number $6$ is the size
+      of a class, but a subgroup also contains $e$, and the other five elements cannot be put together from the sizes $3$,
+      $6$, $6$ and $8$. In the same way $2$ would need $1$, and $8$ would need $7$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/ConjugatingItself.lean
+      declaration: Arche.Drills.Items.ConjugatingItself.orders_of_normal_subgroups
+      scope: For every group with 24 elements and class sizes 1, 3, 6, 6, 8, the order of a normal subgroup divides 24 and
+        is 1 plus a sum of some of 3, 6, 6, 8. The numbers that pass both tests are exactly 1, 4, 12 and 24, so 2, 6 and
+        8 fail. S₄ has these class sizes and normal subgroups of orders 4 and 12. That “not excluded” means passing these
+        two tests, with the 1 of the identity always counted, is a reading of the question.
+  - check: dev.grp.actions.class-equation.conjugating-itself.check-03
+    marks: {purpose: is-it-normal, needs: [], world: square, load: 2}
+- name: the-second-one
+  title: More than the identity
+  show: 2
+  place: after what the second one excludes
+  note: '*Which sizes are possible?* A class with more than one element has a size that is greater than $1$ and divides
+    the order of the group. Could such classes, together with a single $1$, fill the whole group?'
+  items:
+  - id: dev.grp.actions.class-equation.conjugating-itself/order-forces-a-centre
+    marks: {purpose: order-forces-a-centre, capability: recognise, about: [grp.pgroups.centre-nontrivial], needs: [], world: any,
+      load: 1, belief: Every group has a centre that is larger than the identity.}
+    form: choice
+    many: true
+    question: For which of these numbers is it true that in every group with so many elements some element besides $e$ commutes
+      with everything?
+    options:
+    - $6$
+    - $9$
+    - $12$
+    - $16$
+    - $81$
+    notes:
+    - Think of $S_3$.
+    - ''
+    - Think of $A_4$.
+    - ''
+    - ''
+    answer:
+    - 1
+    - 3
+    - 4
+    explanation: $9 = 3^2$, $16 = 2^4$ and $81 = 3^4$ are powers of a prime. In such a group every class with more than
+      one element has a size divisible by this prime. So the number of elements that commute with everything is divisible
+      by it too, and it is not zero, because of $e$. In $S_3$ only $e$ commutes with everything, and so it is in $A_4$,
+      where the classes have $1$, $3$, $4$ and $4$ elements.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/ConjugatingItself.lean
+      declaration: Arche.Drills.Items.ConjugatingItself.order_forces_a_centre
+      scope: In every group with pⁿ elements, p a prime and n ≥ 1, some element besides e commutes with everything; this
+        gives 9, 16 and 81. For 6 and 12 it is refuted by S₃ and A₄, in which only e commutes with everything, and the classes
+        of A₄ have 1, 3, 4 and 4 elements.
+  - check: dev.grp.actions.class-equation.conjugating-itself.check-04
+    marks: {purpose: is-it-a-class-equation, needs: [], world: any, load: 3}
+- name: in-a-normal-subgroup
+  title: Inside a normal subgroup
+  show: 2
+  place: after a normal subgroup meets the centre
+  note: '*Who acts, and on what?* The whole group conjugates, but only the elements of $N$ are moved. Ask first whether
+    they can leave $N$, and then how large a class inside $N$ can be.'
+  items:
+  - id: dev.grp.actions.class-equation.conjugating-itself/normal-of-order-p
+    marks: {purpose: normal-of-order-p, capability: apply, about: [grp.pgroups.normal-meets-centre], needs: [], world: any,
+      load: 1, belief: Only some element of $N$ besides $e$ commutes with everything.}
+    form: yesno
+    question: A group $G$ has $p^n$ elements, where $p$ is a prime, and $N$ is a normal subgroup with exactly $p$ elements.
+      Is it certain that every element of $N$ commutes with every element of $G$?
+    answer: true
+    explanation: $N$ consists of whole classes. A class with more than one element has a size that is a multiple of $p$,
+      and so has $N$. So the number of elements of $N$ that commute with all of $G$ is a multiple of $p$, and it is not
+      zero, because $e$ is one of them. So it is $p$, and these are all the elements of $N$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/ConjugatingItself.lean
+      declaration: Arche.Drills.Items.ConjugatingItself.normal_of_order_p
+      scope: For every prime p, every group with pⁿ elements and every normal subgroup N with exactly p elements, each element
+        of N commutes with the whole group. For every normal N ≠ {e} the number of elements of N that commute with the whole
+        group is a multiple of p and not zero. The symmetries of a square have a normal subgroup with two elements, so the
+        hypotheses can be met for p = 2.
+  - check: dev.grp.actions.class-equation.conjugating-itself.check-05
+    marks: {purpose: inside-a-subgroup, needs: [], world: square, load: 2}
+- name: no-room
+  title: Is there room?
+  show: 1
+  place: after groups of order p squared
+  note: '*Squeeze it.* Suppose that some $x$ in a finite group does not commute with everything. What commutes with $x$
+    is larger than the centre and smaller than the group, and its order divides that of the group.'
+  items:
+  - id: dev.grp.actions.class-equation.conjugating-itself/centre-of-twenty-seven
+    marks: {purpose: centre-of-twenty-seven, capability: apply, about: [grp.pgroups.order-p-squared, grp.pgroups.centre-nontrivial],
+      needs: [], world: any, load: 3, belief: The centre can have any order that is a power of $p$.}
+    form: choice
+    question: A group with $27$ elements is not abelian. How many of its elements commute with everything?
+    options:
+    - $1$
+    - $3$
+    - $9$
+    - $27$
+    - This depends on the group.
+    notes:
+    - $27$ is a power of $3$.
+    - ''
+    - Take $x$ outside the centre. How many elements commute with $x$?
+    - Then the group would be abelian.
+    - Go through the divisors of $27$.
+    answer: 1
+    explanation: The number divides $27$, is not $1$, because $27 = 3^3$, and is not $27$. Suppose that it is $9$, and take
+      $x$ outside the centre. The elements that commute with $x$ form a subgroup that contains the centre and $x$. So its
+      order is more than $9$ and divides $27$, and it is the whole group. But then $x$ is in the centre. So the number is
+      $3$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/ConjugatingItself.lean
+      declaration: Arche.Drills.Items.ConjugatingItself.centre_of_twenty_seven
+      scope: In every group with 27 elements that is not abelian exactly 3 elements commute with everything, and such a
+        group exists. The same is proved for p³ and p for every prime p. For every x outside the centre of a finite group,
+        what commutes with x contains the centre and x, is larger than the centre and smaller than the group, and its order
+        divides that of the group.

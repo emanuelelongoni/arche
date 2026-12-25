@@ -120,7 +120,7 @@ const connect = (name: string, kept: boolean) =>
       yes(r.result);
     };
     r.onerror = () => no(r.error);
-  });
+  }).then((db) => found(db, name, kept));
 let opened: IDBDatabase | null = null;
 let opening: Promise<IDBDatabase> | null = null;
 const open = () => (opening ??= connect(nameFor(reader), !!reader).then((db) => (opened = db)));
@@ -156,6 +156,70 @@ const put = (t: IDBTransaction, ...papers: Paper[]) => {
   for (const p of papers) t.objectStore("papers").put(p);
   owe(t, ...papers.map((p) => p.id));
 };
+
+// ── What was written just before a page went ───────────────────────────────────────────────────
+
+/**
+ * A browser may end a page before the database has stored what was asked of it last. So what is
+ * written and not yet known to be stored is also laid in localStorage as the page goes, which is
+ * done at once, and taken up when the database is next opened.
+ */
+interface Left {
+  paper: Paper;
+  /** When the forms it was written on were changed. Any other form in the database is someone else's. */
+  on: (number | undefined)[];
+}
+const leftAt = (name: string, id = "") => `${name}:left:${id}`;
+const leftIn = (name: string) => Object.keys(localStorage).filter((k) => k.startsWith(leftAt(name)));
+function lay(paper: Paper, on: Left["on"]) {
+  try {
+    localStorage.setItem(leftAt(nameFor(reader), paper.id), JSON.stringify({ paper, on } satisfies Left));
+  } catch {
+    // No room, or not allowed: the database alone has to do.
+  }
+}
+/** That record is stored now, or a later form of it. */
+function unlay(paper: Paper) {
+  try {
+    const key = leftAt(nameFor(reader), paper.id);
+    const left = JSON.parse(localStorage.getItem(key) ?? "null") as Left | null;
+    if (left && left.paper.changed <= paper.changed) localStorage.removeItem(key);
+  } catch {}
+}
+function forgetLeft(r: Reader | null) {
+  try {
+    for (const key of leftIn(nameFor(r))) localStorage.removeItem(key);
+  } catch {}
+}
+/** Puts what was laid aside into the database, and only then takes it away. */
+async function found(db: IDBDatabase, name: string, kept: boolean): Promise<IDBDatabase> {
+  try {
+    for (const key of leftIn(name)) {
+      const text = localStorage.getItem(key);
+      if (!text) continue;
+      const { paper, on } = JSON.parse(text) as Left;
+      const mine = upgrade(paper);
+      const t = db.transaction(kept ? ["papers", "todo"] : ["papers"], "readwrite");
+      const done = new Promise<void>((yes, no) => ((t.oncomplete = () => yes()), (t.onabort = () => no(t.error))));
+      done.catch(() => {});
+      const there = await ask<Paper | undefined>(t.objectStore("papers").get(mine.id));
+      if (there?.changed !== mine.changed) {
+        const all = !there || on.includes(there.changed) ? [mine] : merge(undefined, mine, upgrade(there));
+        // Another form than either, so that every window sees that it has changed.
+        if (all[0] !== mine) all[0] = { ...all[0], changed: Date.now() };
+        for (const p of all) {
+          t.objectStore("papers").put(p);
+          if (kept) t.objectStore("todo").put({ id: p.id });
+        }
+      }
+      await done;
+      if (localStorage.getItem(key) === text) localStorage.removeItem(key);
+    }
+  } catch {
+    // It stays where it is, for the next time.
+  }
+  return db;
+}
 
 // ── Telling whoever shows it ──────────────────────────────────────────────────────────────────
 
@@ -252,6 +316,8 @@ interface Shared {
 }
 type Outside = (before: Paper, after: Paper) => void;
 const shared = new Map<string, Shared>();
+/** On their way into the database, by id: each with the time of the form it was written on. */
+const going = new Map<string, { paper: Paper; on: number | undefined }>();
 const show = (s: Shared, p: Paper) => ((s.now = p), s.users.forEach((f) => f(p)));
 
 /** Shows what came from another window or another device. */
@@ -271,6 +337,7 @@ async function flush(s: Shared) {
   const { last } = s;
   // Set at once: the next change may be stored before this one is done.
   const next = (s.last = s.now = stamped(mine));
+  going.set(next.id, { paper: next, on: last?.changed });
   const [out, ...others] = await work(async (t) => {
     const there = await ask<Paper | undefined>(t.objectStore("papers").get(mine.id));
     const all = there && there.changed !== last?.changed ? merge(last, next, upgrade(there)) : ([next] as const);
@@ -278,6 +345,8 @@ async function flush(s: Shared) {
     put(t, ...done);
     return done;
   });
+  if (going.get(next.id)?.paper === next) going.delete(next.id);
+  unlay(next);
   // Whatever was stored after this has found the other's writing there and put it together itself.
   if (out !== next && s.last === next) {
     s.last = out;
@@ -286,18 +355,24 @@ async function flush(s: Shared) {
   if (others.length || out !== next) refresh();
   saved();
 }
-/** As the page goes, nothing that waits for a promise is done any more: the request is made at once. */
-const leave = () =>
+/** As the page goes, nothing that waits for a promise is done any more: all is asked for at once, and laid aside until it is stored. */
+const leave = () => {
+  going.forEach(({ paper, on }) => lay(paper, [on]));
   shared.forEach((s) => {
-    if (!s.wait || !s.now || !opened) return void flush(s);
+    if (!s.wait || !s.now) return;
+    const on = [s.last?.changed, ...(going.has(s.now.id) ? [going.get(s.now.id)!.on] : [])];
     clearTimeout(s.wait);
     s.wait = 0;
-    s.last = s.now = stamped(s.now);
+    const p = (s.last = s.now = stamped(s.now));
+    lay(p, on);
+    // Not open yet: it is stored from where it was laid.
+    if (!opened) return;
     const t = opened.transaction(STORES, "readwrite");
-    put(t, s.now);
-    t.oncomplete = () => (tellAll(), wanted());
+    put(t, p);
+    t.oncomplete = () => (unlay(p), tellAll(), wanted());
     t.commit();
   });
+};
 /** A record in use here may have been written on in another window or on another device. */
 function refresh() {
   void joinUp();
@@ -494,6 +569,7 @@ export async function become(r: Reader | null, forget = false) {
   channel?.postMessage("reader");
   if (!forget || !reader) return;
   forgetDone(reader);
+  forgetLeft(reader);
   // What is safe in the account is not left behind for the next person at this computer.
   opened?.close();
   await new Promise<void>((yes) => {
@@ -508,6 +584,7 @@ export async function empty() {
   await work(async (t) => {
     STORES.forEach((s) => t.objectStore(s).clear());
     forgetDone(reader);
+    forgetLeft(reader);
   });
 }
 

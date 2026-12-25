@@ -1,0 +1,93 @@
+# The mathematics that the reading states in its own prose and that no atom holds, with its certificates (R16).
+- id: m1
+  place: The pause "In a commutative group answer with x"
+  claim: The rule that sends x to x in commutative groups and to the neutral element in all others does not agree with the
+    inclusion of the group of the three rotations of a triangle in the group of its six symmetries.
+  lean:
+    path: lean/Arche/Developments/RuleForEveryone/Claim1.lean
+    declaration: Arche.Developments.RuleForEveryone.Claim1.certificate
+    scope: The whole claim. The two groups are the rearrangements of three things and those among them with sign 1. The
+      rule breaks at every rotation that moves something.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m2
+  place: The pause about two elements
+  claim: 'Let U be the functor from groups to sets. The natural transformations from G -> U(G) x U(G) to U correspond to
+    the elements of the free group on a and b: to a word w belongs the rule (x,y) -> w(x,y), and each natural transformation
+    is of this form for exactly one w. The rule (x,y) -> x y x^-1 y^-1 is one of them.'
+  lean:
+    path: lean/Arche/Developments/RuleForEveryone/Claim2.lean
+    declaration: Arche.Developments.RuleForEveryone.Claim2.certificate
+    scope: The whole claim, for all groups. That exactly one homomorphism from the free group sends a to x and b to y is
+      proved too, and that the rules xy, yx and x y x^-1 y^-1 belong to the words ab, ba and a b a^-1 b^-1.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m3
+  place: '"Many old friends pass this test"'
+  claim: 'The projections G -> G^ab are natural. For a homomorphism f : R -> S of commutative rings and a square matrix
+    A over R one has f(det A) = det(f(A)), where f works on all entries.'
+  lean:
+    path: lean/Arche/Developments/RuleForEveryone/Claim3.lean
+    declaration: Arche.Developments.RuleForEveryone.Claim3.certificate
+    scope: The whole claim, for all groups, all commutative rings and square matrices of any finite size. That G^ab is the
+      largest commutative quotient of G and the case of the reduction modulo 7 are proved too.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m4
+  place: '"One can go from each row to each other one by exactly one rearrangement"'
+  claim: For a finite set X and two linear orders on X there is exactly one bijection X -> X that carries the first to the
+    second. For a set with n elements there are n! linear orders and n! bijections to itself.
+  lean:
+    path: lean/Arche/Developments/RuleForEveryone/Claim4.lean
+    declaration: Arche.Developments.RuleForEveryone.Claim4.certificate
+    scope: The whole claim, for all finite sets. A bijection f carries one order to another if f(x) stands before f(y) in
+      the second exactly when x stands before y in the first. That an order lists the elements in exactly one way is proved
+      too.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m5
+  place: The answer to "One element decides"
+  claim: 'For any functor F from groups to sets, alpha -> alpha_Z(1) is a bijection from the natural transformations U ->
+    F to F(Z), and alpha_G(x) = F(h_x)(u), where h_x : Z -> G is the homomorphism with h_x(1) = x and u = alpha_Z(1).'
+  lean:
+    path: lean/Arche/Developments/RuleForEveryone/Claim5.lean
+    declaration: Arche.Developments.RuleForEveryone.Claim5.certificate
+    scope: The whole claim, for all functors from groups to sets. The way back from an element u of F(Z) is x -> F(h_x)(u),
+      as in the text, and for F = U the rules are the powers.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m6
+  place: The answer to "The same for rings"
+  claim: The natural transformations from the functor commutative rings -> sets (the set of elements) to itself are the
+    maps x -> p(x), for exactly one polynomial p in Z[t] each.
+  lean:
+    path: lean/Arche/Developments/RuleForEveryone/Claim6.lean
+    declaration: Arche.Developments.RuleForEveryone.Claim6.certificate
+    scope: The whole claim, for all commutative rings with 1 and the homomorphisms that send 1 to 1. That exactly one homomorphism
+      from Z[t] sends t to x is proved too.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer

@@ -152,6 +152,13 @@ import Arche.Developments.MoveTheList.Claim2
 import Arche.Developments.MoveTheList.Claim3
 import Arche.Developments.MoveTheList.Claim4
 import Arche.Developments.MoveTheList.Claim5
+import Arche.Developments.NearEachPoint.Claim1
+import Arche.Developments.NearEachPoint.Claim2
+import Arche.Developments.NearEachPoint.Claim3
+import Arche.Developments.NearEachPoint.Claim4
+import Arche.Developments.NearEachPoint.Claim5
+import Arche.Developments.NearEachPoint.Claim6
+import Arche.Developments.NearEachPoint.Claim7
 import Arche.Developments.OneAndAll.Claim1
 import Arche.Developments.OneAndAll.Claim2
 import Arche.Developments.OneAndAll.Claim3

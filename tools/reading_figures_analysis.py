@@ -1219,3 +1219,64 @@ with Fig("strip", 160) as f:
     f.line(8, 134, 250, 134, "h")
     f.text(X(p), 152, "_x_"); f.text(X(p + h) + 6, 152, "_x_ + _h_")
     f.text(X(0.33), 104, "_F_(_x_)")
+
+
+# ---------------------------------------------------------------- Which areas can be calculated?
+reading("dev.ana.integral.gaussian.under-the-bell")
+
+# Integration by parts: a rising path of the point (u, v) between two corners.
+with Fig("parts", 176) as f:
+    X, Y = (lambda u: 40 + 190 * u), (lambda v: 150 - 134 * v)
+    v = lambda u: 0.3 + 0.7 * ((u - 0.25) / 0.75) ** 1.8
+    us = [0.25 + 0.75 * i / 60 for i in range(61)]
+    path = "L".join(f"{n1(X(u))} {n1(Y(v(u)))}" for u in us)
+    f.path(f"M{n1(X(0.25))} 150L{path}L{n1(X(1))} 150Z", "wash")
+    f.path(f"M{n1(X(0))} {n1(Y(0.3))}L{path}L{n1(X(0))} {n1(Y(1))}Z", "h")
+    f.box(X(0), Y(1), 190, 134, "l", r=0)
+    f.box(X(0), Y(0.3), 190 * 0.25, 134 * 0.3, "l", r=0)
+    f.path("M" + path, "x")
+    f.text(X(0.68), Y(0.18), "∫ _v_ d_u_"); f.text(X(0.34), Y(0.74), "∫ _u_ d_v_")
+    f.text(X(0.25), 168, "_u_(_a_)", size=12); f.text(X(1), 168, "_u_(_b_)", size=12)
+    f.text(34, Y(0.3) + 4, "_v_(_a_)", "end", 12); f.text(34, Y(1) + 4, "_v_(_b_)", "end", 12)
+
+# The round hill from above: slices on the left, rings on the right.
+with Fig("hill", 124) as f:
+    for x in (66, 190):
+        for k in range(9):
+            r = 56 * (1 - k / 9)
+            f.raw(f'<circle class="wash" cx="{x}" cy="62" r="{n1(r)}" style="opacity:.28"/>')
+    for i in range(-4, 5):
+        d = 12 * i
+        s = math.sqrt(56 ** 2 - d ** 2)
+        f.line(66 + d, 62 - s, 66 + d, 62 + s)
+    for k in range(1, 6):
+        disc(f, 190, 62, 56 * k / 5, "l")
+
+# The square with side X, a strip at its edge, and rays from the corner.
+with Fig("rays", 176) as f:
+    x0, y0, a, d = 50, 158, 120, 20
+    f.box(x0, y0 - a, a, a, "wash", r=0)
+    f.box(x0, y0 - a - d, a + d, a + d, "l", r=0)
+    f.line(x0 + a, y0, x0 + a, y0 - a); f.line(x0, y0 - a, x0 + a, y0 - a)
+    f.line(x0, y0, x0 + a + d, y0 - a - d)
+    for s in (0.25, 0.5, 0.75):
+        f.line(x0, y0, x0 + a + d, y0 - s * (a + d), "h")
+    f.dot(x0 + a, y0 - 0.5 * a, "c")
+    f.text(x0 + a, 174, "_X_", size=12); f.text(x0 + a + d + 6, y0 - 0.5 * (a + d) + 4, "slope _s_", "start", 12)
+
+# The staircase over 1/x, with the pieces above the curve pushed into the first box.
+with Fig("staircase", 160) as f:
+    w, H, n = 32, 132, 7
+    X, Y = (lambda x: 8 + w * x), (lambda y: 148 - H * y)
+    def piece(k, at):
+        pts = [(at + i / 20, 1 / (k + i / 20)) for i in range(21)]
+        return "M" + "L".join(f"{n1(X(x))} {n1(Y(y))}" for x, y in pts) + f"L{n1(X(at + 1))} {n1(Y(1 / k))}Z"
+    for k in range(1, n):
+        f.path(piece(k, k), "wash"); f.path(piece(k, 0), "wash")
+        f.path(piece(k, 0), "h")
+        f.box(X(k), Y(1 / k), w, H / k, "l", r=0)
+    f.box(X(0), Y(1), w, H, "h", r=0)
+    curve(f, lambda x: 1 / x, X, Y, 1, n, "x")
+    f.line(4, 148, 250, 148, "h")
+    for k in range(1, n + 1):
+        f.text(X(k), 160, str(k), size=11)

@@ -1,0 +1,49 @@
+# Two proofs of the Cayley-Hamilton theorem. Every strut is a true dependence: what stands lower is used by what stands higher.
+alt: >-
+  Two stems that rise to one goal, the matrix A gives zero in its own polynomial. Left stem, by the adjugate: M times adj M is det M times I over every commutative ring, so (tI - A)B(t) is chi_A(t) times I,
+  and the sum of the equations between coefficients cancels. Right stem, by a triangle: over a field that is large enough chi_A is a product of factors of degree one, so A becomes a triangle, and the factors, taken in the right order, push what is left down one step at a time.
+caption: 'Read each proof from the bottom. The left one works over every commutative ring. The right one is for a matrix over a field.'
+height: {wide: 580, narrow: 660}
+ground: {wide: 424, narrow: 492}
+rooms:
+  goal:
+    text: '$\chi_A(A) = 0$'
+    wide: [50, 46, 40, 72]
+    narrow: [50, 44, 70, 72]
+    tone: goal
+  cancel:
+    text: 'Compare coefficients, add:<br>all terms cancel'
+    wide: [22, 196, 42, 84]
+    narrow: [25, 190, 48, 124]
+  down:
+    text: 'One factor after the other<br>pushes what is left down'
+    wide: [78, 196, 40, 84]
+    narrow: [75, 190, 48, 124]
+  product:
+    text: '$(tI - A)\,B(t) = \chi_A(t)\,I$'
+    wide: [22, 344, 40, 84]
+    narrow: [25, 364, 48, 104]
+  triangle:
+    text: '$A$ becomes a triangle<br>in a suitable basis'
+    wide: [78, 344, 40, 84]
+    narrow: [75, 364, 48, 104]
+  adj:
+    text: '$M\operatorname{adj}(M) = \det(M)\,I$'
+    wide: [22, 506, 40, 84]
+    narrow: [25, 578, 48, 104]
+    tone: ground
+  split:
+    text: 'In a field large enough<br>$\chi_A$ has all its roots'
+    wide: [78, 506, 40, 84]
+    narrow: [75, 578, 48, 104]
+    tone: ground
+struts:
+  - [cancel, goal, 15, -30]
+  - [down, goal, 15, 30]
+  - [product, cancel, 14, 0]
+  - [triangle, down, 14, 0]
+  - [adj, product, 14, 0]
+  - [split, triangle, 14, 0]
+routes:
+  - {text: a calculation, wide: [8, 270], narrow: [15, 278]}
+  - {text: a triangle, wide: [92, 270], narrow: [86, 278]}

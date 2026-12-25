@@ -1,0 +1,95 @@
+# The mathematics that the reading states in its own prose and that no atom holds, with its certificates (R16).
+- id: m1
+  place: Opening, the stairs
+  claim: >
+    For every n >= 1 the way from (0,0) to (1,1) in n steps, each 1/n to the right and then 1/n upwards, has the length
+    2, and each of its points has at most the distance 1/n from the diagonal.
+  lean:
+    path: lean/Arche/Developments/StairsAndDiagonal/Claim1.lean
+    declaration: Arche.Developments.StairsAndDiagonal.Claim1.certificate
+    scope: To be written.
+    status: open
+- id: m2
+  place: '''Areas are easy'', areas and the corner'
+  claim: >
+    If |f - g| <= r on [a, b], f and g integrable, their integrals differ by at most r (b - a). The functions sqrt(x^2 +
+    1/n^2) lie between |x| and |x| + 1/n, have the slope 0 at 0, and |x| has no slope at 0.
+  lean:
+    path: lean/Arche/Developments/StairsAndDiagonal/Claim2.lean
+    declaration: Arche.Developments.StairsAndDiagonal.Claim2.certificate
+    scope: To be written.
+    status: open
+- id: m3
+  place: '''Areas are easy'', the small wave'
+  claim: >
+    g_n(x) = x/(1 + n^2 x^2): |g_n| <= 1/(2n) on the line, g_n'(0) = 1 for all n, and g_n'(x) goes to 0 for every x != 0.
+    So the statement in the block is false (terms f_n = g_n - g_(n-1), g_0 = 0).
+  lean:
+    path: lean/Arche/Developments/StairsAndDiagonal/Claim3.lean
+    declaration: Arche.Developments.StairsAndDiagonal.Claim3.certificate
+    scope: To be written.
+    status: open
+- id: m4
+  place: Exercise 'All steps at once'
+  claim: >
+    For f_n with a slope at every point of a bounded interval, values in a complete normed space, f_n' uniformly convergent
+    to g, f_n(x_0) convergent: |q_m - q_n| <= sup |f_m' - f_n'| for all x != c; f_n converges uniformly to some f, and f
+    has at every point c of the interval the slope g(c). Follow the page: difference quotients, then the exchange of two
+    limits.
+  lean:
+    path: lean/Arche/Developments/StairsAndDiagonal/Claim4.lean
+    declaration: Arche.Developments.StairsAndDiagonal.Claim4.certificate
+    scope: To be written.
+    status: open
+- id: m5
+  place: '''Term by term'', the geometric series'
+  claim: >
+    For |x| < 1: the sum of k x^(k-1) over k >= 1 is 1/(1-x)^2; for 0 <= q < 1 and |x| <= q the terms are bounded by k q^(k-1),
+    whose sum converges. The sum of k/3^k is 3/4.
+  lean:
+    path: lean/Arche/Developments/StairsAndDiagonal/Claim5.lean
+    declaration: Arche.Developments.StairsAndDiagonal.Claim5.certificate
+    scope: To be written.
+    status: open
+- id: m6
+  place: '''Under the integral'''
+  claim: >
+    Let f(t, x) be continuous on J x [a, b], J an interval, with a slope in t that is continuous on J x [a, b]. For t in
+    J and eps > 0 there is delta > 0 such that for all x and all h != 0 with |h| < delta, t + h in J, the difference quotient
+    in t differs from the slope by at most eps; so F'(t) is the integral of the slope.
+  lean:
+    path: lean/Arche/Developments/StairsAndDiagonal/Claim6.lean
+    declaration: Arche.Developments.StairsAndDiagonal.Claim6.certificate
+    scope: To be written.
+    status: open
+- id: m7
+  place: Problem 'The length of a limit', 1 and 2
+  claim: >
+    If f_n, f have continuous slopes on [0, 1] and f_n' goes to f' uniformly, the integrals of sqrt(1 + f_n'^2) go to that
+    of sqrt(1 + f'^2). For f_n(x) = x + sin(n^2 x)/n: uniform limit x, and the lengths are not bounded (they go to infinity).
+  lean:
+    path: lean/Arche/Developments/StairsAndDiagonal/Claim7.lean
+    declaration: Arche.Developments.StairsAndDiagonal.Claim7.certificate
+    scope: To be written.
+    status: open
+- id: m8
+  place: Problem 'The length of a limit', 3
+  claim: >
+    If f_n goes to f at every point of [0, 1], all with continuous slopes, and every length L(f_n) <= K, then L(f) <= K.
+    (Prove also, if within reach, the two facts that the problem allows: a chord is at most as long as the curve, and L(f)
+    is the least upper bound of the chord ways.)
+  lean:
+    path: lean/Arche/Developments/StairsAndDiagonal/Claim8.lean
+    declaration: Arche.Developments.StairsAndDiagonal.Claim8.certificate
+    scope: To be written.
+    status: open
+- id: m9
+  place: Problem 'An integral that gives way'
+  claim: >
+    For t > 0 the integral F(t) from 0 to 1 of (x^t - 1)/ln x (0 at x = 0, t at x = 1) is ln(t + 1), with slope 1/(t+1)
+    and 0 <= F(t) <= t; for t = 1 it is ln 2.
+  lean:
+    path: lean/Arche/Developments/StairsAndDiagonal/Claim9.lean
+    declaration: Arche.Developments.StairsAndDiagonal.Claim9.certificate
+    scope: To be written.
+    status: open

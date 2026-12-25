@@ -20,7 +20,7 @@ Ask of each: is it true, is it false, or is it neither? Do not look for the clev
 Write down two answers, one for each sentence.
 :::
 
-Whatever you wrote, keep it. This page follows one answer to the end, the one that Bertrand Russell gave in 1905. It begins with a joke of his, it finds that your second question was two questions, and it ends with what the answer costs.
+Whatever you wrote, keep it. This page follows one answer to the end, the one that Bertrand Russell gave in 1905. It begins with a joke of his, it finds that the second sentence was two sentences, and it ends with what the answer costs.
 
 ## The wig
 
@@ -54,7 +54,7 @@ What does somebody claim who says "the king of France is bald"? Russell's answer
 
 > "one and only one term has the property *F*, and that one has the property phi".
 
-[^oneonly]: *Read.* "On Denoting", towards the end. What is called "phi" here will be $G$ for us. His main explanation uses "always true" and "not always false", his words for "for every" and "there is". He calls the short form less strict, but easier to follow.
+[^oneonly]: *Read.* "On Denoting", towards the end. "Term" is his word for a thing of any kind, and what is called "phi" here will be $G$ for us. His main explanation uses "always true" and "not always false", his words for "for every" and "there is". He calls the short form less strict, but easier to follow.
 
 :::atom logic.descriptions.the | The F is G
 Let $M$ be a set, possibly empty, and let $F$ and $G$ be properties that each element of $M$ has or does not have.
@@ -67,11 +67,11 @@ $$\begin{aligned} \exists x \, \bigl( \, & F(x) \land {} \\ & \forall y \, (F(y)
 It says three things: at least one element is $F$, at most one is, and one that is $F$ is also $G$.
 :::
 
-Here $M$ holds everything there is, $F$ says "is now king of France", and $G$ says "is bald". So the first of our two sentences, read in this way, has a simple answer. It claims among other things that there is a king. There is none. **It is false.**
+Here let $M$ be a set that contains all people, $F$ says "is now king of France", and $G$ says "is bald". So the first of our two sentences, read in this way, has a simple answer. It claims among other things that there is a king. There is none. **It is false.**
 
 [Russell counted this as a gain][^gain]. If the words "the king of France" had to stand for somebody, the sentence would have to be nonsense, he thought, since there is nobody for whom they could stand. Now it says something about the world, and the world is not like that.
 
-[^gain]: *Read.* "Thus e.g. every proposition of the form '*C*(the present King of France)' is false. This is a great advantage to the present theory." Later in the article he limits this "every" to the sentences in which the phrase belongs to the whole sentence, and not only to a part of it, for example one that is denied. The next section is about that.
+[^gain]: *Read.* "Thus e.g. every proposition of the form '*C*(the present King of France)' is false. This is a great advantage to the present theory." Here *C* is a property that is said of the king, and not a phrase as before. Later in the article he limits this "every" to the sentences in which the phrase belongs to the whole sentence, and not only to a part of it, for example one that is denied. The next section is about that.
 
 The second claim, that there is no other, is the one that is easily forgotten. Among the whole numbers $\dots, -2, -1, 0, 1, 2, \dots$ "the solution of $x \cdot x = 1$ is odd" is false in this reading. Both solutions are odd, but there are two.
 
@@ -107,13 +107,13 @@ Take the four worlds in turn. In which is "the king is bald" true? In which is t
 In the last world everybody who is king is bald. Still "the king is bald" is false, because it claims that there is only one.
 :::
 
-On this account the wig is gone. The law asks for a sentence and *its denial*, and for Russell this is the wide one. In each world exactly one of the two is true. The narrow denial is another claim. In our world it is false, just as the first sentence is, and no law is broken. What went wrong was a step that sounds like the law:
+On this account the wig is gone. The law asks for a sentence and *its denial*, and for Russell this is the wide one. In each world exactly one of the two is true. The narrow denial is another claim. In our world it is false, just as the first sentence is, and no law is broken. For Russell, what went wrong was a step that sounds like the law:
 
 :::atom logic.descriptions.false-middle | Is one of the two true?
 Let $F$ and $G$ be properties of the elements of a set. Then one of the following two sentences is true: exactly one element is $F$ and it is $G$, or exactly one element is $F$ and it is not $G$.
 :::
 
-Everything *there is* is bald or not bald. But "the king of France" does not hand us a thing that there is. It is refuted by our own world, and also by the square roots of $-1$ among the whole numbers.
+Everything *there is* is bald or not bald. But "the king of France" does not hand us a thing that there is. In Russell's reading the claim is refuted by our own world, and also by "the whole number whose square is $-1$".
 
 [This is Russell's own solution][^solution]: "the King of France is not bald" is false in one reading, and it is true in the other. "Thus we escape the conclusion that the King of France has a wig."
 
@@ -155,14 +155,14 @@ $S$ says that exactly one element is $F$ and that this one is $G$. $N$ says that
 
 ## The size of a yacht
 
-The place of "not" is one example of something more common. A phrase with "the" can be used up inside a part of the sentence, or in front of the whole. [Russell tells of a guest][^yacht] who says to the owner of a yacht: "I thought your yacht was larger than it is." The owner replies: "No, my yacht is not larger than it is."
+The place of "not" is one example of something more common. A phrase with "the" can belong to a part of the sentence, or to the whole. [Russell tells of a guest][^yacht] who says to the owner of a yacht: "I thought your yacht was larger than it is." The owner replies: "No, my yacht is not larger than it is."
 
 [^yacht]: *Read.* "On Denoting". Russell says that he has "heard of a touchy owner of a yacht". The guest's meaning in his words: "The size that I thought your yacht was is greater than the size your yacht is".
 
 :::pause
 What did the guest mean, and what does the owner pretend to have heard? Say both with "the size of the yacht", and look where it stands: inside the thought, or outside of it.
 +++
-The guest compares two sizes. There is the size of the yacht, and there is the size that the guest expected, and the second is larger. The real size stands *outside* the thought: *the real size is one of which the guest thought that the yacht was larger than that*.
+The guest compares two sizes. There is the size of the yacht, and there is the size that the guest expected, and the second is larger. The real size stands *outside* the thought: *there is a size, the real one, and the guest thought that the yacht was larger than that*.
 
 The owner puts it *inside*: *the guest thought that the size of the yacht is larger than the size of the yacht*. Nobody thinks this.
 :::
@@ -181,19 +181,19 @@ Two others had given answers, and Russell's article argues against both. Alexius
 
 [^meinong]: *Read, and translated here.* Meinong, "Über Gegenstandstheorie", in *Untersuchungen zur Gegenstandstheorie und Psychologie* (1904), page 8, [open here](https://archive.org/details/untersuchungenzu00mein). "Nicht nur der vielberufene goldene Berg ist von Gold, sondern auch das runde Viereck ist so gewiß rund als es viereckig ist."
 
-The mountain and the square are objects for him, though they do not exist, and Russell reports that the king of France is one too. He objects that such objects "are apt to infringe the law of contradiction", for the round square would be round and also not round, and he calls this "intolerable". In his own reading "the round square is round" is simply false.
+The mountain and the square are objects for him, though they do not exist, and Russell reports that the king of France is one too. He objects that such objects "are apt to infringe the law of contradiction", for what is square is not round, so the round square would be round and also not round, and he calls this "intolerable". In his own reading "the round square is round" is simply false.
 
 [Meinong answered in 1907][^reply]. He admits the consequence and does not find it intolerable. The law of contradiction, he says, "has after all been applied by nobody to anything but the real and the possible". So nothing changes for what is real or possible. Whether the law holds for the impossible too would have to be examined separately. And whoever admits a round square, he says, must not hesitate at something that is round and not round.
 
 [^reply]: *Read, and translated here.* For the objection he cites a review that Russell wrote in 1905. Meinong, *Über die Stellung der Gegenstandstheorie im System der Wissenschaften* (1907), page 16, [open here](https://archive.org/details/berdiestellungd00meingoog). "Natürlich kann ich dieser Konsequenz in keiner Weise ausweichen", and "der Satz des Widerspruches ist ja von niemandem auf anderes als auf Wirkliches und Mögliches bezogen worden".
 
-The other was Gottlob Frege. Of sentences in our everyday language [he said something else][^frege], and it is the rival of Russell's answer: whoever does not accept that a name stands for something can neither say of the thing named that it is so, nor that it is not so. The sentence still has a sense. For his symbolic language he preferred an agreement. There such a phrase gets an object also where nothing fits. Russell grants that this need not lead to an error in logic. [He calls it "plainly artificial"][^artificial]. Some programs that check proofs do it today, and it deserves a page of its own.
+The other was Gottlob Frege. Of sentences in our everyday language [he said something else][^frege], and it is the rival of Russell's answer. For him such a phrase is a name. Whoever does not accept that a name stands for something can neither say of the thing named that it is so, nor that it is not so. So the sentence is neither true nor false. It still has a sense, he says: we understand it. For his symbolic language he preferred an agreement. There such a phrase gets an object also where nothing fits. Russell grants that this need not lead to an error in logic. [He calls it "plainly artificial"][^artificial]. Some programs that check proofs do it today, and it deserves a page of its own.
 
 [^frege]: *Read, and translated here.* Frege, "Über Sinn und Bedeutung" (1892), pages 32 and 33, on the sentence that Odysseus was set ashore at Ithaca while sound asleep, [open here](https://archive.org/details/frege_sinn_und_bedeutung). "Wer eine Bedeutung nicht anerkennt, der kann ihr ein Prädikat weder zu- noch absprechen." The agreement for the symbolic language is in his [*Grundgesetze der Arithmetik*](https://archive.org/details/bub_gb_LZ5tAAAAMAAJ), volume I (1893), section 11.
 
 [^artificial]: *Read.* "But this procedure, though it may not lead to actual logical error, is plainly artificial, and does not give an exact analysis of the matter." Russell reports there which objects Frege chose.
 
-What did Russell's answer buy? He needs no objects that do not exist, he keeps the law, and nothing is settled by agreement. He paid with the grammar. In "the king of France is bald" the words "the king of France" look like the subject. In his account of 1905 they are no unit at all, and when the sentence is taken apart, nothing is left that corresponds to them. [One can keep his three claims][^neale] without paying this. One treats "the king" as a phrase like "every king" or "no king", which nobody takes for a name either.
+What did Russell's answer buy? He needs no objects that do not exist, he keeps both laws, that of a sentence and its denial one is true, and that they are not both true, and nothing is settled by agreement. He paid with the grammar. In "the king of France is bald" the words "the king of France" look like the subject. In his account of 1905 they are no unit at all, and when the sentence is taken apart, nothing is left that corresponds to them. [One can keep his three claims][^neale] without paying this. One treats "the king" as a phrase like "every king" or "no king", which nobody takes for a name either.
 
 [^neale]: *Read through* the article "Descriptions" in the *Stanford Encyclopedia of Philosophy*, [section 3.1](https://plato.stanford.edu/entries/descriptions/#MetMotForRusTheDes), which writes "the $F$" as one unit, in a notation taken from Stephen Neale's book *Descriptions* (1990). That this saves the grammar, and the comparison with "every king", are our explanation.
 
@@ -204,7 +204,7 @@ What did Russell's answer buy? He needs no objects that do not exist, he keeps t
 [This objection][^books] was first raised by Peter Strawson, in 1950, and it is still discussed.
 
 - *One reply* fills in what was left unsaid. We mean the table *over there*. Those who object ask which words exactly, and whether the speaker must have them in mind.
-- *Another reply* says that we speak only of the things around us. In our terms, $M$ is not everything there is, and the situation tells how large it is. And this happens with other words too. "Everyone came to the party" does not mean everyone in the world. So the trouble would not be a trouble with "the". There are sentences in which $M$ would have to change on the way: "I put the book on the book." Some who give this reply accept that. Their critics ask what would show that it really happens.
+- *Another reply* says that we speak only of the things around us. In our terms, $M$ is not everything there is, and the situation tells how large it is. And this happens with other words too. "Everyone came to the party" does not mean everyone in the world. So the trouble would not be a trouble with "the". There are sentences in which $M$ would have to change on the way: "I put the book on the book." With one $M$ for the whole sentence, both phrases would speak of the same single book. Some who give this reply accept that. Their critics ask what would show that it really happens.
 
 [^books]: *Read through* the article "Descriptions" by Peter Ludlow in the *Stanford Encyclopedia of Philosophy*, [section 5.3](https://plato.stanford.edu/entries/descriptions/#ArgInc), which names Strawson (1950) for the objection, and Jason Stanley and Zoltán Gendler Szabó (2000) for the second reply. The table, the party and the two books are its examples. Strawson's own article was not opened for this page. *Read through* means just that.
 
@@ -212,7 +212,7 @@ What did Russell's answer buy? He needs no objects that do not exist, he keeps t
 
 [^strict]: *Read.* "On Denoting", where phrases with "the" are first explained. The example there is "the father of Charles II was executed".
 
-There is a second doubt, and it goes to the heart. Russell says of "the King of France is bald" that ["it is plainly false"][^plainly]. Look at what you wrote at the beginning.
+Strawson had a second doubt, and it goes to the heart. Russell says of "the King of France is bald" that ["it is plainly false"][^plainly]. Look at what you wrote at the beginning.
 
 [^plainly]: *Read.* The whole sentence: "Hence one would suppose that 'the King of France is bald' ought to be nonsense; but it is not nonsense, since it is plainly false."
 
@@ -267,21 +267,21 @@ Put $F$ in the place of $G$. Which of the three claims has now nothing left to s
 
 2. It is false in both. For our world Russell says so himself. In a book of 1919 he writes that "it is false that the present King of France is the present King of France, or that the round square is the round square" ([*Introduction to Mathematical Philosophy*](https://archive.org/details/introductiontoma00russ), chapter 16).
 
-3. Not about the round square, if he keeps to what he wrote in 1904. There the round square is round, and it is square. Whether one finds it worse to deny that the round square is the round square, or to say that something is round and not round, shows well what separates the two.
+3. Probably not. In 1904 he says that the round square is round and that it is square. If one goes on in the same way, the king of France is king of France, and the round square is a round square. He does not say this about the king in the passage quoted. Whether one finds it worse to deny that the round square is the round square, or to say that something is round and not round, shows well what separates the two.
 :::
 
 :::write exist proof | He does not exist
 Most people would call "the present king of France does not exist" true. But the sentence is also built with "the".
 
-1. Read it as a denial of "the present king of France exists". Write down the narrow and the wide denial, with "exists" in the place of "is bald". Let $M$ hold everything that exists, so that $G$ is true of every element of $M$.
+1. Read it as a denial of "the present king of France exists". Write down the narrow and the wide denial, with "exists" in the place of "is bald". Let $M$ be a set of existing things that contains all people.
 2. Which of the two is true in our world? Is there any world in which the other one is true?
 3. Which of the two do people mean?
 +++ hint
-The narrow denial claims that there is exactly one king, and that he has the property of not existing.
+Which elements of $M$ have the property "exists"?
 +++
 1. Narrow: exactly one existing thing is king of France, and it does not exist. Wide: it is not so that exactly one existing thing is king of France and that it exists.
 
 2. The wide one is true in our world, since there is no king. The narrow one is true in no world, because every element of $M$ exists. It contradicts itself.
 
-3. The wide one, if they mean something true. This is one of the reasons that are given for Russell's theory. It explains how we can deny that something exists without first having to have it. (The wide denial says a little less than "there is no king". It would be true with two kings as well.) The two readings of this sentence are discussed in the article ["Descriptions"](https://plato.stanford.edu/entries/descriptions/#MetMotForRusTheDes) of the *Stanford Encyclopedia*. For Meinong the first reading would not be a contradiction. His objects need not exist.
+3. The wide one, if they mean something true. This is one of the reasons that are given for Russell's theory. It is said to explain how we can deny that something exists without first having to have it. (The wide denial says a little less than "there is no king". It would be true with two kings as well.) The two readings of this sentence are discussed in the article ["Descriptions"](https://plato.stanford.edu/entries/descriptions/#MetMotForRusTheDes) of the *Stanford Encyclopedia*. For Meinong the narrow reading would not be a contradiction. He would let $M$ contain objects that do not exist.
 :::

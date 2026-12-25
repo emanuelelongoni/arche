@@ -1,0 +1,33 @@
+id: x.cat.looks.three-points
+kind: problem
+cluster: cat-looks
+status: draft
+title: Two spaces with the same answers
+gist: Match the open sets and all subsets of one space with three points to those of another, without the two spaces
+  being homeomorphic.
+body: |-
+  Let $S$ and $I$ be the two spaces with two points of [[cat.looks.spaces]], (b). For a space $X$ the continuous maps $X\to I$ are given by all subsets of $X$, and the continuous maps $X\to S$ by the open subsets.
+
+  Let $X$ and $Y$ be the set $\{1,2,3\}$, where the open sets of $X$ are $\varnothing,\{1\},X$ and those of $Y$ are $\varnothing,\{1,2\},Y$.
+
+  (a) Show that $X$ and $Y$ are not homeomorphic.
+
+  (b) Find a bijection $\sigma$ from the subsets of $X$ to the subsets of $Y$ that sends the open sets of $X$ exactly to the open sets of $Y$, and complements to complements.
+
+  (c) For $T$ equal to $S$ or $I$ let $\sigma_T$ send a continuous map $X\to T$ to the continuous map $Y\to T$ that belongs to the image of its subset under $\sigma$. Show that $\sigma_{T'}(k\circ g)=k\circ\sigma_T(g)$ for all $T,T'$ among $S,I$, all continuous $k:T\to T'$ and all continuous $g:X\to T$.
+
+  (d) Why does this not contradict part (b) of [[cat.looks.spaces]]?
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: cat.looks.spaces
+  capability: compare
+  reason: There a continuous map is given, and the two test spaces decide whether it is a homeomorphism.
+- atom: top.limits.continuity
+  capability: apply
+  reason: Homeomorphisms carry open sets to open sets.
+cue: hinted
+difficulty:
+- idea

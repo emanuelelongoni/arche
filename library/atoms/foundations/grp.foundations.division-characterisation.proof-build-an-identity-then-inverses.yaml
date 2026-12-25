@@ -35,6 +35,12 @@ annotations:
   - Associativity and statement 3.
   packaging:
   - Direct.
+techniques:
+- atom: tech.evaluate-a-product-two-ways
+  citation: Let $e$ be a left identity and $f$ a right identity. The product $ef$ is $f$ because of $e$, and it
+    is $e$ because of $f$. The product $ybx$ shows in the same way that $y=x$.
+  distance: 1
+  span: whole
 requires:
 - atom: grp.foundations.cancellation-solve-left
   capability: apply
@@ -45,3 +51,10 @@ requires:
 - atom: grp.foundations.semigroup
   capability: apply
   reason: Reassociate products to extend the proposed identities from one chosen element to every element.
+lean:
+  path: lean/Arche/Lessons/GroupProofs/Foundations/PowersDivisionSquares.lean
+  declaration: Arche.Lessons.GroupProofs.Foundations.PowersDivisionSquares.division_by_two_identities
+  scope: The equivalence of the three statements for a non-empty semigroup, where being a group means having a two-sided
+    identity and two-sided inverses. As in the prose, a left and a right identity are built separately and shown
+    to agree, and the solutions of bx = e and yb = e are shown to agree. The remarks on the empty semigroup and
+    on one-sided division are left out.

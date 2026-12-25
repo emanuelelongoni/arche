@@ -13,6 +13,17 @@ source:
 references:
 - arche.bidual.unit.answer
 proves: cat.bidual.matching
+techniques:
+- atom: tech.check-on-generators
+  citation: The map that sends each $b_i^*$ back to $b_i$ is composed with the matching in both orders. The composites
+    fix every basis vector, so they are the identity maps.
+  distance: 1
+  span: whole
+- atom: tech.write-down-the-way-back
+  citation: The matching sends each basis vector $b_i$ to $b_i^*$. The linear map that sends each $b_i^*$ to $b_i$
+    leads back, and the two undo each other in both orders.
+  distance: 1
+  span: whole
 requires:
 - atom: cat.bidual.finite
   capability: apply

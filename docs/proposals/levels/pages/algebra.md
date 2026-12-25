@@ -318,7 +318,7 @@ What a construction loses, and how to keep account of it.
 
 1. **What does a pair of extensions add up to?** 3 atoms.
    - *Needs, traced:* [What does chasing a diagram really prove?](#exact) · [Are there enough objects that catch every map?](categories.md#factorise) · [What is needed to do linear algebra without vectors?](categories.md#factorise) · [What can a matrix with $E^2=E$ look like?](rings.md#local)
-2. **What do Tor and Ext continue?** 6 atoms.
+2. **What do Tor and Ext continue?** 12 atoms.
    - *Needs, traced:* [What does chasing a diagram really prove?](#exact)
 3. **What is common to extensions of modules and of groups?** *(bridge)* 5 atoms.
    - *Needs, traced:* [Which tables of errors come from a group?](groups.md#cocycle)
@@ -441,7 +441,7 @@ Clifford algebras, Hopf algebras and knots.
 1. **How does a sign rule make rotations?** 4 atoms.
    - *Needs, traced:* [Where do coverings come from?](topology.md#coverings) · [How many mirrors does a symmetry need?](linear.md#form-symmetries) · [Why does a rotation of space have two quaternions?](groups.md#rotations)
 2. **Why does the table repeat after eight steps?** 3 atoms.
-   - *Needs, traced:* [What is a central simple algebra?](fields.md#brauer) · [How does a sign rule make rotations?](#clifford) · [What is the group algebra?](groups.md#complete-reducibility)
+   - *Needs, traced:* [What is a central simple algebra?](fields.md#brauer) · [How does a sign rule make rotations?](#clifford) · [What does a group become if one may also add?](groups.md#complete-reducibility)
 3. **How many fields of directions has a sphere?** 3 atoms.
    - *Needs, traced:* [How does a sign rule make rotations?](#clifford) · [Why does the table repeat after eight steps?](#clifford) · [Why does a rotation of space have two quaternions?](groups.md#rotations)
 4. **What is the square root of the Laplace operator?** *(bridge)* 1 atoms.

@@ -1,0 +1,112 @@
+id: tech.more-things-than-places
+kind: technique
+cluster: techniques
+status: draft
+title: Sort many things into few places
+gist: If there are more things than places, two things share a place. Choose the places so that sharing one is useful.
+body: |-
+  *What one sees*
+
+  Two things are wanted that agree in some respect, and it does not matter which two. Or something is to repeat itself. There are many things, perhaps infinitely many, and the respect in which they should agree has few values. For example, among any five whole numbers there are two whose difference is divisible by $4$. One cannot say which two, but there are only four possible remainders.
+
+  *The move*
+
+  (a) Say what the things are, and count them.
+
+  (b) Give each thing exactly one place, and count the places.
+
+  (c) If there are more things than places, [[comb.ramsey.pigeonhole|two different things have the same place]]. If there are more than $mn$ things and $n$ places, some place holds more than $m$ things. If there are infinitely many things and finitely many places, some place holds infinitely many.
+
+  (d) Use what the two things have in common. Often one takes their difference or their quotient, or the piece between them.
+
+  The hard step is (b). Begin at the end: ask what two things would need to have in common so that the goal follows. That is the place. Then check that the places are few enough and that the two things are really different.
+
+  The count can also be read backwards. If no two things share a place, there are at least as many places as things.
+
+  *The same move in different places*
+
+  | | The things | The places | What a shared place gives |
+  |---|---|---|---|
+  | [[comb.ramsey.subset-sum.proof|A block with a sum divisible by $n$]] | the $n+1$ sums $0,\ a_1,\ a_1+a_2,\ \ldots$ | the $n$ remainders modulo $n$ | the terms between the two sums form the block |
+  | [[grp.foundations.finite-group-is-torsion.proof-two-powers-coincide|A power that returns to $e$]] | the powers $g^0,\ldots,g^N$ | the $N$ elements of the group | $g^i=g^j$ with $i>j$, so $g^{i-j}=e$ |
+  | [[logic.automata.pumping.proof|A long word with a part that can be repeated]] | the $n+1$ moments while $n$ letters are read | the $n$ states of the machine | the letters read between them can be repeated |
+  | [[comb.ramsey.monotone.proof|A long rise or a long fall]] | $ab+1$ different numbers in a row | longest rise and longest fall that end there | it never happens, so some rise is longer than $a$ or some fall longer than $b$ |
+  | [[ana.line.bolzano-weierstrass.proof-by-bisection|A subsequence that converges]] | infinitely many terms in an interval | its two halves | a half with infinitely many terms, which is halved again |
+  | [[nt.squares.minkowski.proof|A lattice point in a convex body]] | the points of half the body, measured by volume | the points of one cell of the lattice | two points whose difference is a lattice point other than $0$ |
+
+  "More" can mean a larger number, infinitely many against finitely many, or a larger volume. In the first three rows the things stand in an order, and the answer is what lies between the two. The fourth row reads the count backwards.
+
+  *Where it fails*
+
+  *As many things as places are not enough.* Step (c) needs one more. Take the three numbers $1,1,1$ and ask for a block whose sum is divisible by $4$. The four sums $0,1,2,3$ have four different remainders. The blocks have the sums $1$, $2$ and $3$.
+
+  *Infinitely many places can take infinitely many things.* From one root let paths begin with $1$, $2$, $3$ and so on vertices that share nothing but the root. Sort the infinitely many vertices other than the root by the path on which they lie. Every path holds only finitely many of them. See [[comb.ramsey.false-konig.witness]].
+
+  *One does not learn which two agree.* This limits step (d). Let $H$ be a subgroup of index $n$ in $G$, and let $g$ be in $G$. Two of the $n+1$ cosets $H,gH,\ldots,g^nH$ are equal, so $g^k$ lies in $H$ for some $k$ with $1\le k\le n$. It need not be $k=n$. In $S_3$ let $H$ consist of $e$ and $(1\,2)$, so $n=3$, and let $g=(1\,3)$. Then $g^2=e$ lies in $H$, but $g^3=g$ does not. See [[grp.cosets.false-index-power-lands.witness]].
+
+  *Not the same*
+
+  Do the things have values that can be added? Then an average may say more, see [[tech.average-forces-a-good-one]]. Is the number of things in each place known, and the total wanted? Then see [[tech.count-by-fibres]]. Are the things vectors, and is a relation between several of them enough? Then see [[tech.too-many-for-the-dimension]].
+
+  *Try it*
+
+  Name the things and the places.
+
+  - [[comb.ramsey.divides]]: among $n+1$ of the numbers from $1$ to $2n$, one divides another. What must two numbers have in common so that one of them divides the other?
+  - [[nt.approx.dirichlet]]: some multiple $q\alpha$ with $1\le q\le N$ is close to a whole number $p$. In one of the proofs the number $q\alpha-p$ is a difference of two things. Of which?
+  - [[nt.approx.pell]]: Pell's equation has a solution. Things are sorted twice in this proof. By what is the second sorting done?
+source:
+  path: library/techniques/README.md
+  original: true
+references:
+- ana.line.bolzano-weierstrass.proof-by-bisection
+- comb.ramsey.divides
+- comb.ramsey.false-konig.witness
+- comb.ramsey.monotone.proof
+- comb.ramsey.pigeonhole
+- comb.ramsey.subset-sum.proof
+- grp.cosets.false-index-power-lands.witness
+- grp.foundations.finite-group-is-torsion.proof-two-powers-coincide
+- logic.automata.pumping.proof
+- nt.approx.dirichlet
+- nt.approx.pell
+- nt.squares.minkowski.proof
+- tech.average-forces-a-good-one
+- tech.count-by-fibres
+- tech.too-many-for-the-dimension
+grain: strategy
+parts:
+- id: cue
+  title: What one sees
+- id: method
+  title: The move
+- id: places
+  title: The same move in different places
+- id: fails
+  title: Where it fails
+- id: near
+  title: Not the same
+- id: try
+  title: Try it
+details:
+  id: tech.more-things-than-places
+  name: Sort many things into few places
+  cue: Many things are sorted by something that has only few values, and two that agree are wanted.
+  move: If there are more things than places, two things share a place. Choose the places so that sharing one is useful.
+  near:
+  - tech.average-forces-a-good-one
+  - tech.count-by-fibres
+  - tech.too-many-for-the-dimension
+relations:
+- relation: confusable-with
+  target: tech.average-forces-a-good-one
+  reason: There each candidate has a value and the average is computed. Here it is enough to know how many things and
+    how many places there are.
+- relation: confusable-with
+  target: tech.count-by-fibres
+  reason: There one knows how many things lie over each place and wants the total. Here one knows the total and learns
+    that some place holds several.
+- relation: confusable-with
+  target: tech.too-many-for-the-dimension
+  reason: There the things are vectors, and too many of them satisfy a linear relation, although no two of them need
+    be equal or alike.

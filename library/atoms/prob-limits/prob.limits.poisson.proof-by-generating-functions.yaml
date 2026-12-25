@@ -35,6 +35,12 @@ steps:
   title: Convergence of the probabilities
   after:
   - s1
+techniques:
+- atom: tech.keep-a-sequence-in-one-function
+  citation: The probabilities $P(S_n=k)$ are the coefficients of one function, which is a product over the independent
+    summands. It tends to $e^{\lambda(z-1)}$, and each coefficient tends to that of the limit.
+  distance: 2
+  span: whole
 lean:
   path: lean/Arche/Lessons/LimitTheorems/PoissonGenerating.lean
   declaration: Arche.Lessons.LimitTheorems.PoissonGenerating.trials

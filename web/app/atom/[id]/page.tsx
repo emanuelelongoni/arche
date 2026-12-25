@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Fragment } from "react";
 import { AtomBlock, AtomRows, Lean } from "../../../components/Atom";
+import { AtWork } from "../../../components/AtWork";
 import { Compass } from "../../../components/Compass";
 import { Html } from "../../../components/Html";
 import { Reading } from "../../../components/Reading";
@@ -20,6 +21,7 @@ import { REACH, splitReach } from "../../../lib/reach";
 import { atomBody, bodyUnderTitle, inline, isUntitled, labelHtml, plainTitle } from "../../../lib/render";
 import { hasAtom, incoming, kindName, loadAtom } from "../../../lib/repo";
 import { familyTitle } from "../../../lib/subjects";
+import { elsewhere, isSentence, shared, situations } from "../../../lib/techniques";
 import { compassOf, problemsOf, proofView, said, usesOf, type ProofView } from "../../../lib/theorem";
 import { signsIn } from "../../../lib/study/words";
 
@@ -56,6 +58,7 @@ function List({ ids, first = 8, kinds, gist = gistOf }: { ids: string[]; first?:
 
 function Proof({ p, open, named }: { p: ProofView; open: boolean; named: boolean }) {
   const a = loadAtom(p.id)!;
+  const known = new Set(shared());
   return (
     <details className="route" id={p.id} open={open}>
       <summary>
@@ -110,6 +113,13 @@ function Proof({ p, open, named }: { p: ProofView; open: boolean; named: boolean
                   {p.techniques.map((t) => (
                     <li key={t.id}>
                       <Link href={`/atom/${t.id}`} prefetch={false} dangerouslySetInnerHTML={{ __html: t.title }} />
+                      {isSentence(t.reason) && <span className="route__how" dangerouslySetInnerHTML={{ __html: t.reason }} />}
+                      {known.has(t.id) &&
+                        elsewhere(t.id, a.proves ?? p.id, 1).map((o) => (
+                          <span className="route__how" key={o.proof}>
+                            The same in {o.subject.title.toLowerCase()}: <Link href={`/atom/${o.about}`} prefetch={false} dangerouslySetInnerHTML={{ __html: o.title }} />
+                          </span>
+                        ))}
                     </li>
                   ))}
                 </ul>
@@ -156,6 +166,11 @@ export default async function AtomPage({ params, searchParams }: Props) {
   // Without a title of its own it is not given its first words twice.
   const bare = isUntitled(id);
 
+  const technique = a.kind === "technique";
+  const situation = technique ? situations().find((s) => s.techniques.includes(id)) : undefined;
+  const smaller = (a.components ?? []).filter(hasAtom);
+  const larger = near.partOf;
+
   const certified = page
     ? [
         ...page.blocks.flatMap((b, i) => (b.type === "pile" ? b.pile.lean.map((l, j) => ({ key: `${i}.${j}`, name: b.pile.title, scope: l.scope, declaration: l.declaration })) : [])),
@@ -165,6 +180,8 @@ export default async function AtomPage({ params, searchParams }: Props) {
 
   const parts = [
     ...(page?.sections ?? []),
+    near.atWork.length && { id: "at-work", html: "At work" },
+    smaller.length + larger.length && { id: "made-of", html: "Smaller and larger" },
     proofs.length && { id: "proofs", html: page ? `The proof${proofs.length > 1 ? "s" : ""}, step by step` : proofs.length > 1 ? "Proofs" : "The proof" },
     reach.length && { id: "reach", html: REACH },
     ties.stronger.length + ties.weaker.length + ties.same.length + ties.apart.length + ties.light.length && { id: "neighbours", html: page ? "Other neighbours" : "Its neighbours" },
@@ -192,6 +209,11 @@ export default async function AtomPage({ params, searchParams }: Props) {
         <header className="folio__head">
           {!bare && <span className="atom__kind">{kindName(a.kind)}</span>}
           <h1 className="t-h1" data-plain={plainTitle(id)} data-kind={kindName(a.kind)} dangerouslySetInnerHTML={{ __html: bare ? kindName(a.kind) : title }} />
+          {situation && (
+            <p className="assumes">
+              For when <Link href={`/techniques#${situation.id}`}>{situation.title[0].toLowerCase() + situation.title.slice(1)}</Link>
+            </p>
+          )}
           {parent && hasAtom(parent) && (
             <p className="assumes">
               {a.proves ? "A proof of " : a.refutes ? "It shows to be false: " : "A solution of "}
@@ -238,6 +260,24 @@ export default async function AtomPage({ params, searchParams }: Props) {
         {near.witnesses.map((w) => (
           <AtomBlock key={w} id={w} kind="witness" html={bodyUnderTitle(w)} lean={loadAtom(w)?.lean} />
         ))}
+
+        {technique && <AtWork id={id} />}
+        {smaller.length + larger.length > 0 && (
+          <section className="folio__part folio__two" id="made-of">
+            {smaller.length > 0 && (
+              <div>
+                <h2>Made of</h2>
+                <List ids={smaller} />
+              </div>
+            )}
+            {larger.length > 0 && (
+              <div>
+                <h2>Part of</h2>
+                <List ids={larger} />
+              </div>
+            )}
+          </section>
+        )}
 
         {proofs.length > 0 && (
           <section className="folio__part" id="proofs">

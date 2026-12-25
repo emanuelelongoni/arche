@@ -737,3 +737,50 @@ if reading("dev.lin.rank.normal.sixteen-matrices"):
             h = 34 * ((len(ms) + 4) // 5)
             f.text(30, y + h / 2, f"rank {r}", size=13)
             y += h + 10
+
+if reading("dev.lin.rank.rows.thousand-rows"):
+    # A = B C with small width; in the second picture one row of each side is shaded.
+    def product(f, shade):
+        s, w, x, y, i = 90, 16, 10, 18, 34
+        if shade:
+            f.box(x, y + i, s, 9, "b", r=0)
+        f.box(x, y, s, s, "l", r=0); f.text(x + s / 2, y + 20, "_A_")
+        f.text(x + s + 13, y + s / 2 + 5, "=")
+        u = x + s + 26
+        if shade:
+            f.box(u, y + i, w, 9, "b", r=0)
+        f.box(u, y, w, s, "l", r=0); f.text(u + w / 2, y + s + 17, "_B_")
+        v = u + w + 8
+        if shade:
+            f.box(v, y, s, w, "b", r=0)
+        f.box(v, y, s, w, "l", r=0); f.text(v + 45, y + w + 18, "_C_")
+
+    for name in ("thin", "rows"):
+        with Fig(name, 132) as f:
+            product(f, name == "rows")
+
+    # Two rows and two columns of a table, and where they cross.
+    with Fig("cross", 168) as f:
+        rows, cols, n, c = (1, 4), (2, 5), 7, 20
+        x0, y0 = 58, 14
+        for a, b in it.product(range(n), repeat=2):
+            k = "b" if a in rows and b in cols else "wash" if a in rows or b in cols else None
+            if k:
+                f.box(x0 + c * b, y0 + c * a, c, c, k, r=0)
+        for a in range(n + 1):
+            f.line(x0, y0 + c * a, x0 + c * n, y0 + c * a, "h"); f.line(x0 + c * a, y0, x0 + c * a, y0 + c * n, "h")
+
+if reading("dev.lin.rank.products.falling-ranks"):
+    # The images of the powers as bars, and in each of them the part that is killed.
+    with Fig("drops", 158) as f:
+        ranks = (5, 3, 2, 1)
+        lost = [a - b for a, b in zip(ranks, ranks[1:])] + [1]
+        assert all(a >= b for a, b in zip(lost, lost[1:]))
+        base, u = 126, 21
+        for k, (r, d) in enumerate(zip(ranks, lost)):
+            x = 26 + 56 * k
+            f.box(x, base - u * r, 34, u * d, "wash", r=0); f.box(x, base - u * (r - d), 34, u * (r - d), "b", r=0)
+            f.box(x, base - u * r, 34, u * r, "l", r=0)
+            if k:
+                f.line(x - 22, base - u * r, x, base - u * r, "h"); f.line(x - 22, base, x, base, "h")
+            f.text(x + 17, base + 19, ("_I_", "_A_", "_A_\u00b2", "_A_\u00b3")[k])

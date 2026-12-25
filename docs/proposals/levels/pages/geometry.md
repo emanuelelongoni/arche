@@ -107,7 +107,7 @@ Only shifts, turns, reflections and glides. A map that keeps distances is affine
 
 *What belongs here.* A reading belongs if its statements use lengths and right angles, and follow from the inner product.
 
-1. **Which maps keep distances?** 5 atoms.
+1. **Which maps keep distances?** **Exists:** `dev.geo.motions.isometry.seven-trees`. 5 atoms.
    - *Answer:* Affine maps whose linear part keeps the inner product, and no others. For distances show which points lie between two others. Two lists of finitely many points with the same distances can be laid on each other, with at most one mirror for each point: the mirror between a point and its goal leaves alone everything that is already in place. So in the plane three mirrors are enough.
    - *Opening:* Two friends have the same list of all distances between seven trees, and each of them draws a plan from it. Can one plan always be laid on the other? And may one have to turn the paper over?
    - *Afterwards the reader can* prove that a map that keeps distances is affine, in two ways
@@ -233,7 +233,7 @@ Neither lengths nor midpoints nor parallels. Under projective maps the cross rat
    - *Leads to* [What do Pappus and Desargues know about numbers?](#projective): If a plane is given by its lines alone, the numbers must be found first.
    - *Leads to* [Which groups are sharply transitive on triples?](groups.md#multiply): A group that moves as many points as possible to as many places as possible, in one way only.
    - *For the writer:* Picture: the painting as a quadrilateral and as a rectangle, with the crossing of the diagonals in both. The torsor is met again: shifts and points, affine maps and frames, projective maps and projective frames. Put the three in one table with the number of points, n+1 and n+2. The atom on frames writes n for the dimension of the vector space, one more than that of our projective space, and its frames have n+1 points where we count one more than the dimension plus 1, and PGL is the group of projective maps; translate it. The computation for the kite in geo.infinity.false-four-points.witness is the example. The step from "every three span" to "one common factor" is the whole proof for frames. The proof on lines removes a hyperplane and uses the theorem for what is left; the field with two elements needs its own three lines.
-4. **What if points and equations change places?** *(bridge)* 4 atoms.
+4. **What if points and equations change places?** *(bridge)* **Exists:** `dev.geo.infinity.duality.off-the-paper`. 4 atoms.
    - *Answer:* A hyperplane is a linear equation up to a factor, and so it is a point of another projective space. Every relation between flats is turned round: contained becomes contains, and the join becomes the intersection. So each theorem on points and lines of the plane gives a second one. The theorem of Desargues gives its own converse. In linear algebra this is the passage from a space to its dual.
    - *Opening:* Two points determine a line, and two lines determine a point. The sentences differ only by an exchange of two words. Can one always do this?
    - *Afterwards the reader can* find the dual of a statement and of a figure

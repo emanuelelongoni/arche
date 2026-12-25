@@ -13,6 +13,7 @@ import Arche.Drills.Claims.Lagrange
 import Arche.Drills.Claims.OrbitStabiliser
 import Arche.Drills.Claims.ProductFormula
 import Arche.Drills.Claims.ProductSubgroup
+import Arche.Drills.Claims.Ranks
 import Arche.Drills.Claims.Remarks
 import Arche.Drills.Claims.Tiles
 import Arche.Drills.Claims.Torsor
@@ -29,6 +30,7 @@ import Arche.Drills.Items.Coset
 import Arche.Drills.Items.Dedekind
 import Arche.Drills.Items.Equality
 import Arche.Drills.Items.EquationsOfASubspace
+import Arche.Drills.Items.FallingRanks
 import Arche.Drills.Items.ForcedToShare
 import Arche.Drills.Items.FromWhatYouKnow
 import Arche.Drills.Items.IndexOfIntersection
@@ -47,6 +49,7 @@ import Arche.Drills.Items.Reading
 import Arche.Drills.Items.ReadingShare
 import Arche.Drills.Items.SameSize
 import Arche.Drills.Items.SixteenMatrices
+import Arche.Drills.Items.ThousandRows
 import Arche.Drills.Items.ThreeHeights
 import Arche.Drills.Items.Torsor
 import Arche.Drills.Items.Tower
@@ -277,3 +280,5 @@ import Arche.Drills.Items.NowhereToMeet
 import Arche.Drills.Items.SeaAndGarden
 import Arche.Drills.Items.NoNumberToDivide
 import Arche.Drills.Items.TheHorizon
+import Arche.Drills.Items.SevenTrees
+import Arche.Drills.Items.OffThePaper

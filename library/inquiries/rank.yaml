@@ -1,0 +1,55 @@
+# What the reader works on alone at the end of the inquiry. The format is in README.md.
+- id: clubs
+  title: Other rules for the clubs
+  question: |-
+    In a town with $n$ inhabitants there are clubs, and no two clubs have exactly the same members. A rule on the numbers of common members can force that there are few clubs, or it can leave room for very many.
+
+    1. Take this rule: there is a number $c \ge 1$ such that any two different clubs have *exactly* $c$ common members, and every club has more than $c$ members. How many clubs can there be? Try small towns first. Then prove a bound with the table of the clubs, this time over the rational numbers.
+    2. Find towns in which the bound is reached. Can you say what is special about them?
+    3. Invent rules with remainders. For example: the number of members of each club leaves the remainder $1$ on division by $3$, and the number of common members of two clubs is divisible by $3$. For which rules does the proof with the product $MM^{\mathsf T}$ work, and over which field?
+    4. What happens for remainders on division by $4$ or by $6$, where the remainders do not form a field? Take "no club has a number of members divisible by $4$, but any two have a common number that is". Can you still prove something, perhaps by going to a field in another way?
+    5. For which of your rules can you bound the number of clubs by $n$, or by a power of $n$? For which can you build very many, as with $2^{n/2}$? Is there anything in between? Which property of the rule does your proof or your construction use?
+  good:
+    - "The bound in part 1 is proved, and it is said whether and where the proof uses that every club has more than $c$ members."
+    - "For each invented rule it is said over which field the table is read, and why."
+    - "Part 4 says honestly what is proved and what is only seen in examples."
+  note: |-
+    A check for part 2: with $7$ inhabitants there can be $7$ clubs of $3$ members, any two with exactly one common member.
+  why: |-
+    *A number that bounds a count.* The question has nothing to do with vectors. One table brings it into a space of dimension $n$, and there more than $n$ independent rows have no room.
+- id: patterns
+  title: Which patterns are simple?
+  question: |-
+    Draw a pattern on squared paper, with $1$ for each black square and $0$ for each white one. The pattern is a matrix, and it has a rank.
+
+    1. Find the ranks of some patterns: a chessboard, a frame, a cross, a staircase, a diagonal line, stripes. First over the rational numbers. Which patterns look complicated and have a small rank? Which look simple and have a large one?
+    2. Describe all patterns of rank $1$, and then all of rank $2$. How many different rows can a pattern of rank $r$ have?
+    3. The same pattern can be read over the field with two elements. Can its rank become smaller? Larger? Find patterns in which the difference is large.
+    4. Patterns can be put together: side by side, one above the other, one inside each black square of another. What happens to the rank? For the last one test your rule on patterns with two or three rows.
+    5. A picture on a screen is a table of numbers too. Take one direction further: how many products are needed to come *close* to a pattern, if a few wrong squares are allowed? Or cover the black squares by blocks, each made of some rows crossed with some columns, and compare the least number of blocks with the rank.
+  good:
+    - "The patterns of rank 2 are described completely, with a proof."
+    - "The bound on the number of different rows is compared with patterns that reach it."
+    - "It is said over which field each rank is taken."
+  note: |-
+    Two checks: a chessboard with eight rows and columns has rank $2$ over the rational numbers. And the pattern with three rows and columns that is white only on the diagonal has rank $3$ over the rational numbers and rank $2$ over the field with two elements.
+  why: |-
+    *What is simple depends on what one may combine.* The rank calls a pattern simple if it is a sum of few products. Our eyes use other rules.
+- id: chains
+  title: Which lists of ranks occur?
+  question: |-
+    Let $A$ be a matrix with $n$ rows and $n$ columns. The ranks of $I, A, A^2, A^3, \dots$ form a list that begins with $n$, and its drops never grow. From some place on the list is constant, and we stop there.
+
+    1. Make a list of all such lists of numbers for $n = 1, 2, 3, 4$ that end with $0$, and find a matrix for each. How many are there? Go on to $n = 5$ and $6$.
+    2. Can every list with drops that never grow be the list of a matrix? Build one. Think of basis vectors that stand in chains, each sent to the next and the last to $0$. How does one read the lengths of the chains from the drops?
+    3. Now lists that do not end with $0$. What does the last number mean? Show that the space splits into two parts, on one of which $A$ can be undone.
+    4. Suppose that two matrices have the same list, and the list ends with $0$. Are they the same matrix in two bases? Try small cases, and find out what one would have to prove. If you see a way, prove it.
+    5. How do the lists for $A$ and for $A^2$ hang together, or for $AB$ and $BA$? Choose one question, and go as far as you can.
+  good:
+    - "It is proved that every list of the right kind occurs, with one construction for all."
+    - "The number of chains of each length is read from the list, and the rule has a proof."
+    - "In part 4 it is clear what is proved and what is still open."
+  note: |-
+    A check: for $n = 4$ there are $5$ lists that end with $0$.
+  why: |-
+    *Numbers first, structure later.* A list of numbers says which shapes are possible. Then one asks whether the numbers know everything.

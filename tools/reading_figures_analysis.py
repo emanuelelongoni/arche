@@ -989,3 +989,20 @@ with Fig("table", 172) as f:
         for i in range(m + 1):
             f.dot(x0 + u * (i + .5), y0 + u * (m - i + .5), "a", 2)
     f.box(x0, y0, u * n, u * n, "l", r=0)
+
+
+# ---------------------------------------------------------------- What is e?
+reading("dev.ana.series.e.the-generous-bank")
+
+# The heaps 1, 1, 1/2, 1/6, ... on top of each other, with their sizes.
+with Fig("heap", 236) as f:
+    u, y0, y = 80, 230, 230
+    for k in range(6):
+        h = u / math.factorial(k)
+        f.box(70, y - h, 74, h, "wash" if k % 2 else "l", r=0)
+        if k % 2:
+            f.box(70, y - h, 74, h, "l", r=0)
+        if k < 4:
+            f.text(156, y - h / 2 + 4, ["1", "1", "1/2", "1/6"][k], "start", 12)
+        y -= h
+    f.line(56, y0, 158, y0)

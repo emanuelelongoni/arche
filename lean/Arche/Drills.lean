@@ -29,6 +29,7 @@ import Arche.Drills.Items.AnyValues
 import Arche.Drills.Items.BasketsAndPrices
 import Arche.Drills.Items.ChangingPlaces
 import Arche.Drills.Items.Coset
+import Arche.Drills.Items.DeckOfCards
 import Arche.Drills.Items.Dedekind
 import Arche.Drills.Items.Equality
 import Arche.Drills.Items.EquationsOfASubspace
@@ -64,6 +65,7 @@ import Arche.Drills.Items.Torsor
 import Arche.Drills.Items.Tower
 import Arche.Drills.Items.Transversal
 import Arche.Drills.Items.TwentySevenTerms
+import Arche.Drills.Items.TwiceIsNothing
 import Arche.Drills.Items.TwoForOne
 import Arche.Drills.Items.TwoSquares
 import Arche.Drills.Items.TwoTables
@@ -325,3 +327,6 @@ import Arche.Drills.Claims.MirrorsAndStrips
 import Arche.Drills.Items.TheHeadStart
 import Arche.Drills.Items.CountingThrough
 import Arche.Drills.Items.Brackets
+import Arche.Drills.Items.TheGenerousBank
+import Arche.Drills.Items.HatsInALine
+import Arche.Drills.Claims.Maps

@@ -1,0 +1,254 @@
+owner: dev.cat.cancel.iso-criteria.what-decides
+piles:
+- name: decide
+  title: What follows from what you know?
+  show: 2
+  place: after "not allowed to look at elements"
+  note: '*Use the rule before you guess.* Write the thing you are asked about as something that, together with things you
+    know, gives something you know. What cannot be written so may be free.'
+  items:
+  - id: dev.cat.cancel.iso-criteria.what-decides/values-at-fractions
+    marks: {purpose: a-part-decides, capability: apply, about: [cat.cancel.epi], needs: [], world: fractions, load: 2, belief: A
+        function is known only where it has been told.}
+    form: numbers
+    question: To every positive fraction $x$ an integer $F(x)$ is given, with $F(xy) = F(x) + F(y)$ for all $x$ and $y$.
+      Moreover $F(2) = 3$ and $F(5) = 1$. Find the values.
+    rows:
+    - $F(1)$
+    - $F(\tfrac12)$
+    - $F(\tfrac45)$
+    - $F(1000)$
+    answer:
+    - 0
+    - -3
+    - 5
+    - 12
+    explanation: $F(1) + F(1) = F(1)$, so $F(1) = 0$. From $\tfrac12 \cdot 2 = 1$ one gets $F(\tfrac12) = -3$. From $4 =
+      \tfrac45 \cdot 5$ one gets $F(\tfrac45) = 6 - 1 = 5$. And $1000 = 2^3 \cdot 5^3$, so $F(1000) = 9 + 3 = 12$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/WhatDecides.lean
+      declaration: Arche.Drills.Items.WhatDecides.values_at_fractions
+      scope: For every function F from the positive rational numbers to the integers with F(xy) = F(x) + F(y), F(2) = 3
+        and F(5) = 1 the four values are 0, -3, 5 and 12, and the steps of the explanation hold. There is such a function.
+  - id: dev.cat.cancel.iso-criteria.what-decides/which-sets-decide
+    marks: {purpose: a-part-decides, capability: apply, about: [cat.cancel.epi], needs: [], world: integers, load: 2, belief: 'One
+        must be told the values at all numbers, or at least at $1$.'}
+    form: choice
+    many: true
+    question: A homomorphism $f$ goes from the integers with addition to some group, so $f(m + n) = f(m)f(n)$. You are told
+      its values only at the numbers named. In which cases do you know all its values, whatever the group and the homomorphism
+      are?
+    options:
+    - At $1$
+    - At $2$
+    - At $2$ and $3$
+    - At $4$ and $6$
+    - At $6$, $10$ and $15$
+    notes:
+    - ''
+    - Could $f(1)$ be $1$ or $-1$?
+    - ''
+    - What have $4$ and $6$ in common?
+    - ''
+    answer:
+    - 0
+    - 2
+    - 4
+    explanation: All values are known as soon as $f(1)$ is. And $f(1) = f(3)f(-2) = f(3)f(2)^{-1}$, and $f(1) = f(6)f(10)f(-15)$.
+      If only even numbers are named, one cannot tell the homomorphism that sends everything to $1$ from the one that sends
+      odd numbers to $-1$ and even ones to $1$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/WhatDecides.lean
+      declaration: Arche.Drills.Items.WhatDecides.which_sets_decide
+      scope: Two homomorphisms from the integers to the same group, any group, that agree at 1, or at 2 and 3, or at 6,
+        10 and 15, are equal. For 2 alone and for 4 and 6 this fails, and it fails for every set of even numbers, by the
+        two homomorphisms to {1,-1} of the explanation. The two formulas for f(1) are proved.
+- name: cancel
+  title: Two arrows, one test
+  show: 1
+  place: after "This was our game with the fractions"
+  note: '*Before or after?* A test for one-to-one stands before the map, a test for reaching everything stands after it.
+    Count the pairs of maps that the map cannot tell apart.'
+  items:
+  - id: dev.cat.cancel.iso-criteria.what-decides/count-pairs
+    marks: {purpose: test-by-two-arrows, capability: apply, about: [cat.cancel.mono], needs: [], world: finite sets, load: 2,
+      belief: A map that is not one-to-one confuses only two maps.}
+    form: numbers
+    question: Let $A$ have the elements $1, 2, 3$ and $B$ the elements $p, q$. Let $f(1) = f(2) = p$ and $f(3) = q$. The
+      set $X$ has two elements. Count the pairs $(u, v)$, where $(u, v)$ and $(v, u)$ count as different if $u \ne v$.
+    rows:
+    - 'How many pairs of maps $u, v : X \to A$ have $f \circ u = f \circ v$?'
+    - In how many of these is $u \ne v$?
+    - 'How many pairs of different maps $u, v : B \to X$ have $u \circ f = v \circ f$?'
+    answer:
+    - 25
+    - 16
+    - 0
+    explanation: For each of the two elements of $X$ the pair of its images under $u$ and $v$ must be sent to one place
+      by $f$. There are $4$ such pairs over $p$ and $1$ over $q$. So there are $5 \cdot 5 = 25$ pairs $(u, v)$. In $9$ of
+      them $u = v$, and $16$ are left. On the other side $f$ reaches $p$ and $q$, so $u \circ f = v \circ f$ forces $u =
+      v$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/WhatDecides.lean
+      declaration: Arche.Drills.Items.WhatDecides.count_pairs
+      scope: For every set X with two elements the numbers are 25, 16 and 0. Of the 25 pairs 9 have u = v, and of the pairs
+        of elements that f sends to one place 4 lie over p and 1 over q. For every such X, u∘f = v∘f implies u = v.
+- name: mirror
+  title: In the mirror
+  show: 2
+  place: after "with colours"
+  note: '*Turn every arrow, and only the arrows.* The words "for all", "there is" and "exactly one" stay. The order of a
+    composite is reversed. Then ask of which category the new sentence speaks.'
+  items:
+  - id: dev.cat.cancel.iso-criteria.what-decides/mirror-sentence
+    marks: {purpose: dual-statement, capability: apply, about: [cat.duality.notions], needs: [], world: any category, load: 2,
+      belief: 'In the mirror only left and right are exchanged, and the letters stay in their places.'}
+    form: choice
+    question: 'In every category this is true: *if $g \circ f$ has a left inverse, then $f$ has a left inverse.* A left
+      inverse of $f : A \to B$ is an $l$ with $l \circ f = 1_A$, a right inverse is an $r$ with $f \circ r = 1_B$. Which
+      sentence does one get by turning all arrows round?'
+    options:
+    - If $g \circ f$ has a right inverse, then $f$ has a right inverse
+    - If $g \circ f$ has a right inverse, then $g$ has a right inverse
+    - If $g \circ f$ has a left inverse, then $g$ has a left inverse
+    - If $f$ has a right inverse, then $g \circ f$ has a right inverse
+    notes:
+    - Which of the two arrows is done last in $g \circ f$?
+    - ''
+    - What becomes of a left inverse?
+    - Turning the arrows round does not exchange what is assumed and what is concluded.
+    answer: 1
+    explanation: 'A left inverse becomes a right inverse. In $g \circ f$ the arrow $f$ is done first. In the mirror the
+      composite is read the other way, so the arrow that is done first becomes the one that is done last. In $g \circ f$
+      this is $g$. The proof is turned round too: if $(g \circ f) \circ r = 1$, then $g \circ (f \circ r) = 1$.'
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/WhatDecides.lean
+      declaration: Arche.Drills.Items.WhatDecides.mirror_sentence
+      scope: The sentence holds in every category. For every category C, the sentence about the opposite of C is equivalent
+        to option 1 about C, so option 1 holds in every category. Options 0, 2 and 3 fail for sets, so none of them is equivalent
+        to the turned sentence there. That turning the arrows round means passing to the opposite category is the reading
+        of the question.
+  - id: dev.cat.cancel.iso-criteria.what-decides/from-the-empty-set
+    marks: {purpose: what-duality-proves, capability: explain, about: [cat.duality.notions], needs: [], world: sets, load: 1,
+      belief: What is true in a category is also true in it with all arrows reversed.}
+    form: yesno
+    question: From the empty set there is exactly one map to each set. Does it follow, by turning all arrows round, that
+      from each set there is exactly one map to the empty set?
+    answer: false
+    explanation: A set with an element has no map to the empty set at all, because its element would need an image. Turning
+      the arrows round gives a true sentence about another category, the opposite of the category of sets. Only from a theorem
+      about *all* categories does one get a theorem about all categories.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/WhatDecides.lean
+      declaration: Arche.Drills.Items.WhatDecides.from_the_empty_set
+      scope: 'From an empty set there is exactly one map to each set, and it is false that from each set there is exactly
+        one map to it: a set with an element has none. In the opposite of the category of sets each object has exactly one
+        arrow to the empty set. The last sentence of the explanation, on theorems about all categories, is left to judgement.'
+- name: paint
+  title: Does the paint hold?
+  show: 2
+  place: after "is worth a detour"
+  note: '*Test the test.* Ask what the elements that are reached force upon the others. If you think that they force nothing,
+    write down two arrows that show it.'
+  items:
+  - id: dev.cat.cancel.iso-criteria.what-decides/which-inclusions
+    marks: {purpose: epic-without-reaching, capability: apply, about: [cat.cancel.epic-not-surjective], needs: [], world: monoids
+        of numbers, load: 3, belief: An arrow between sets with structure is epic only if it reaches everything.}
+    form: choice
+    many: true
+    question: Take monoids, with the maps that respect products and send the neutral element to the neutral element. Which
+      of these inclusions are epic?
+    options:
+    - $0, 1, 2, 3, \dots$ in all integers, with addition
+    - The even integers in all integers, with addition
+    - $1, 2, 4, 8, \dots$ in all powers $2^k$ with an integer $k$, with multiplication
+    - $1, 2, 4, 8, \dots$ in the positive integers, with multiplication
+    notes:
+    - ''
+    - Must the value at $1$ be decided by the value at $2$?
+    - ''
+    - What do you know about the value at $3$?
+    answer:
+    - 0
+    - 2
+    explanation: 'In the first case the value at $-n$ must undo the value at $n$, in the third the value at $2^{-k}$ must
+      undo the value at $2^k$. So both are decided. In the second case one can send odd integers to $1$ or to $-1$, and
+      even ones to $1$. In the last case the values at $1, 2, 4, 8, \dots$ say nothing about the value at $3$: send each
+      number to $1$, or send $3^kn$ to $2^k$ if $3$ does not divide $n$.'
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/WhatDecides.lean
+      declaration: Arche.Drills.Items.WhatDecides.which_inclusions
+      scope: 'The inclusions of options 0 and 2 are epic and those of options 1 and 3 are not, in the category of monoids
+        and for test monoids in any universe. The two homomorphisms of the explanation are built: parity for the even integers,
+        and 3^k n to 2^k (3 not dividing n), which sends all powers of 2 to 1 and is not constant.'
+  - id: dev.cat.cancel.iso-criteria.what-decides/tempting-proof
+    marks: {purpose: epic-without-reaching, capability: explain, about: [cat.cancel.epic-not-surjective], needs: [], world: monoids,
+      load: 2, belief: A proof for sets holds for sets with structure too.}
+    form: fault
+    question: 'Someone claims: *if an arrow $f : M \to N$ between monoids is epic, then it reaches every element of $N$.*
+      Which is the first line that does not follow?'
+    lines:
+    - Suppose that $f$ does not reach the element $n$ of $N$.
+    - Let $u$ paint all of $N$ blue, and let $v$ paint blue what $f$ reaches and gold the rest. These are two different
+      maps with $u \circ f = v \circ f$.
+    - So there are two different arrows $u$ and $v$ out of $N$ with $u \circ f = v \circ f$.
+    - Hence $f$ is not epic.
+    answer: 2
+    explanation: A map between monoids is an arrow only if it respects products, and nobody has chosen a product on the
+      two colours. In the monoid of positive fractions paint the whole numbers blue and the others gold. Blue times gold
+      is then sometimes blue, as in $2 \cdot \tfrac12 = 1$, and sometimes gold, as in $2 \cdot \tfrac13$. So no product
+      of colours fits, and this painting is not an arrow.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/WhatDecides.lean
+      declaration: Arche.Drills.Items.WhatDecides.tempting_proof
+      scope: 'For all monoids line 1 holds for the two paintings as maps, and line 3 follows from line 2 with u and v homomorphisms.
+        Line 2 and the claim fail for the positive integers in the positive rational numbers: 1/2 is not reached, the inclusion
+        is epic, and no two different homomorphisms agree after it. No product on the two colours, associative or not, is
+        respected by the painting. Line 0 is only an assumption.'
+- name: criteria
+  title: What has to be added?
+  show: 1
+  place: after "the same proof in the mirror"
+  note: '*Look for the cheapest counterexample.* Bijections that respect an order and cannot be undone are monic and epic,
+    and so are the whole numbers among the fractions. A category with a single object is allowed too.'
+  items:
+  - id: dev.cat.cancel.iso-criteria.what-decides/enough-for-iso
+    marks: {purpose: cancel-and-undo, capability: apply, about: [cat.cancel.iso-criteria], needs: [], world: any category,
+      load: 3, belief: 'If $f$ can be cancelled on both sides and $A$ and $B$ are the same object, then $f$ can be undone.'}
+    form: choice
+    many: true
+    question: 'In some category let $f : A \to B$ be both monic and epic. Which further fact makes sure that $f$ is an isomorphism?'
+    options:
+    - There is an arrow $r$ with $r \circ f = 1_A$
+    - There is an arrow $s$ with $f \circ s = 1_B$
+    - $A$ and $B$ are the same object
+    - There is some isomorphism from $A$ to $B$
+    notes:
+    - ''
+    - ''
+    - Are there monic and epic arrows from an object to itself that cannot be undone?
+    - It need not have anything to do with $f$.
+    answer:
+    - 0
+    - 1
+    explanation: If $r \circ f = 1_A$, then $f \circ r \circ f = f$, and since $f$ is epic, $f \circ r = 1_B$. A right inverse
+      does the same with monic. The other two facts are not enough. Take ordered sets, with the maps that keep the order.
+      There a bijection is monic and epic. Let $A = B$ consist of infinitely many pairs of elements, one pair for each integer.
+      Elements of different pairs are never comparable. The two elements of a pair are comparable for the pairs $0, 1, 2,
+      \dots$ and not for the others. Moving each pair to the next keeps the order and is a bijection, but on the way back
+      a comparable pair becomes one that is not. So this bijection is no isomorphism, although the identity is one.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/WhatDecides.lean
+      declaration: Arche.Drills.Items.WhatDecides.enough_for_iso
+      scope: 'In every category a monic and epic f with an r such that r∘f = 1_A, or with an s such that f∘s = 1_B, is an
+        isomorphism. The other two facts are not enough: in the category of ordered sets, moving each pair to the next is
+        monic, epic and bijective from an object to itself and no isomorphism. In that order the pair with the number n
+        is comparable exactly when n ≥ 0, and elements of different pairs are never comparable.'

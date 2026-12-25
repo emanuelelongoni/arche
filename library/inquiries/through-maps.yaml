@@ -1,0 +1,60 @@
+# What the reader works on alone at the end of the inquiry. The format is in README.md.
+- id: sliding
+  title: One empty place
+  question: |-
+    Finitely many places are joined by lines, in any way you like. On each place lies a tile, and all tiles are different. Only one place is empty. In one move a tile slides along a line into the empty place.
+
+    1. Describe the groupoid of this game. What are its objects and its arrows? When does an arrow lead from each object to each other one?
+    2. Take a ring of $n \ge 3$ places, and then a row of $n$ places. Find the group of the rearrangements that bring the empty place back. In how many of the $(n - 1)!$ orders can the tiles be met then?
+    3. Now take $6$ places in two rows of three, joined like the squares of a board. Which rearrangements bring the empty place back? Find a reason why some orders can never be met, and then show that all remaining ones can.
+    4. Add one line to the board so that the reason breaks down. What can be reached now?
+    5. Make a conjecture about other networks, test it on new ones, and say for which networks you mean it.
+  good:
+    - "It says which moves can be composed, and why the moves alone are not a group."
+    - "It uses that the groups at two places that can be reached from each other are isomorphic, and calculates only one of them."
+    - "What cannot be reached is excluded by a reason, and not by trying."
+    - "The conjecture names the networks for which it is meant."
+  note: |-
+    For the third part: colour the places like a chessboard, and ask whether an odd number of moves can bring the empty place back. Each move exchanges a tile with the empty place. What does this say about even and odd permutations?
+
+    For networks that stay connected when any one place is taken away, Richard Wilson answered the last question in 1974, in *Graph puzzles, homotopy, and the alternating group*. We quote this and do not prove it. Read it after your own attempt.
+  why: |-
+    *A game, a network and permutations of even and odd kind.* The groupoid holds them together: the network gives the objects, the permutations give the symmetries at one of them.
+- id: rebuild
+  title: Rebuild a thing from its looks
+  question: |-
+    Someone knows a thing only by the maps into it, and by how these maps compose with others. We know that this decides the thing up to isomorphism. But how does one get it back in practice?
+
+    1. For a set $A$ take the maps from a set with one element. What do you get back?
+    2. For a group $G$ take the homomorphisms from the integers. They give the elements. How do you find the product of two of them? You may use one more group from which one looks, and homomorphisms between the two.
+    3. A directed graph has points and arrows, and a map of graphs sends points to points and arrows to arrows, so that ends go to ends. Find two graphs from which one sees everything, and say how to put a graph together from what is seen from them.
+    4. Try a kind of your own: ordered sets, vector spaces over a fixed field, metric spaces with the maps that make no distance larger. Say first what it means to see enough. Then ask from how few objects this is possible.
+  good:
+    - "It says for each kind which maps are allowed, and from which objects one looks."
+    - "The product in a group is found from maps alone, and the reason why this works is given."
+    - "For the graphs both the points and the ends of the arrows are found."
+    - "The word enough gets a definition that one can test."
+  note: |-
+    For the second part look for a group $F$ with two elements $a$ and $b$ such that for any two elements $x$ and $y$ of any group exactly one homomorphism sends $a$ to $x$ and $b$ to $y$. There is such a group, and you may use this. For metric spaces do not expect that a single object is enough.
+  why: |-
+    *The theorem says that the maps decide the thing. It does not say how to find it from a few of them.* To find a few good places to look from is a skill of its own, and it is used in many parts of algebra and geometry.
+- id: what-decides
+  title: How little is enough?
+  question: |-
+    An arrow $f$ is epic if $u \circ f = v \circ f$ always implies $u = v$: what it reaches decides the rest. For sets this means that it reaches everything, for monoids it does not.
+
+    Choose at least three of these kinds of things, with their usual maps, and decide for each whether epic arrows reach everything: ordered sets, directed graphs, commutative groups, commutative rings with maps that send $1$ to $1$, sets with a distance and continuous maps, finite monoids. Go on until you have met both answers. The last kind is the hardest.
+
+    1. Where the answer is yes, prove it. Which two arrows show that something was missed?
+    2. Where it is no, give the simplest example that you can find. Then try to describe all epic arrows, or at least a large family of them.
+    3. Does the answer change if you allow fewer objects, for example only the finite ones? Then $u$ and $v$ too may only go to these.
+  good:
+    - "In every proof the two arrows are allowed maps, and this is checked."
+    - "An example that misses something comes with a proof that it is epic."
+    - "It says where the argument for sets can be repeated and where it cannot."
+  note: |-
+    For graphs one has to reach the points and the arrows.
+
+    For finite monoids do not trust the first answer. Look among the matrices with two rows whose entries are $0$ and $1$ and that have at most one entry $1$, together with the unit matrix.
+  why: |-
+    *The same word means different things in different places.* You will see how much a definition by arrows depends on which arrows there are.

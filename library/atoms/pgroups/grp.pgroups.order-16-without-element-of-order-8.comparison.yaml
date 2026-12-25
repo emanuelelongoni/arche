@@ -1,0 +1,48 @@
+id: grp.pgroups.order-16-without-element-of-order-8.comparison
+kind: comparison
+cluster: pgroups
+status: draft
+title: Actions on a subgroup, or three squares
+gist: One proof goes through the actions on an abelian subgroup and meets some groups twice, and the other lists the
+  ways to write one element as a product of three.
+body: |-
+  *What each proof does*
+
+  [[grp.pgroups.order-16-without-element-of-order-8.proof-act-on-an-abelian-subgroup-of-index-2]] chooses an abelian subgroup $A$ of order $8$ and an element outside. It lists how the element acts on $A$ and what its square is. The group does not determine $A$, so $C_2\times D_4$, $C_4\rtimes C_4$ and $(C_4\times C_2)\rtimes C_2$ each appear twice, and one has to see that these are the same.
+
+  [[grp.pgroups.order-16-without-element-of-order-8.proof-by-three-squares]] chooses such a subgroup only to see that the centre has four elements. After that it uses things that the group itself determines: its centre, its one commutator $z\ne e$, and, if the centre is a Klein four-group, the squares of the three classes modulo the centre. So nothing appears twice.
+
+  *How they are related*
+
+  They are different ideas. The first proof needs no knowledge of the centre and also finds the groups with an element of order $8$, if one admits them. The second one explains the number five. It is $1+4$: one group with a cyclic centre, and four ways to write $z$ as a product of three elements of a Klein four-group, up to the order of the factors and the names of the other two elements.
+
+  *How far it reaches*
+
+  If all elements of the centre have the square $e$, the map $Q$ that sends a class to its square is a quadratic map, and the commutator is its bilinear form: $Q(xy)=Q(x)Q(y)\,[x,y]$. For order $8$ the centre has two elements and the equation is $pqr=z$ in $\{e,z\}$, with the solutions $z\cdot e\cdot e$ and $z\cdot z\cdot z$. These are $D_4$ and $Q_8$. If a group of order $2^{2k+1}$ has a centre of order $2$ and all squares and commutators lie in it, then $Q$ is a nondegenerate quadratic form on $\mathbb F_2^{2k}$. There are two such forms up to a change of coordinates, and so two such groups for every $k$. Such groups occur as large parts of centralisers of involutions in many of the sporadic simple groups.
+
+  *Where it stops*
+
+  It stops as soon as commutators need not be central. The dihedral group of order $16$ shows this already: its commutators form a cyclic group of order $4$.
+source:
+  path: docs/proposals/illuminating-proofs/records/2026-12-25-queue-one.md
+  original: true
+references: []
+compares:
+- grp.pgroups.order-16-without-element-of-order-8.proof-act-on-an-abelian-subgroup-of-index-2
+- grp.pgroups.order-16-without-element-of-order-8.proof-by-three-squares
+parts:
+- id: what-each-proof-does
+  title: What each proof does
+- id: how-they-are-related
+  title: How they are related
+- id: reach
+  title: How far it reaches
+- id: stops
+  title: Where it stops
+requires:
+- atom: grp.pgroups.order-16-without-element-of-order-8.proof-act-on-an-abelian-subgroup-of-index-2
+  capability: read
+  reason: One of the proofs compared.
+- atom: grp.pgroups.order-16-without-element-of-order-8.proof-by-three-squares
+  capability: read
+  reason: One of the proofs compared.

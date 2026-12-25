@@ -1,0 +1,28 @@
+id: grp.small-simple.order-formula
+kind: statement
+cluster: grp-small-simple
+status: draft
+title: The order of a group from its centralisers of involutions
+gist: If a finite group has two involutions that are not conjugate, its order can be computed inside the centralisers
+  of its involutions.
+body: |-
+  (Thompson) Let $G$ be a finite group, and let $x$ and $y$ be involutions of $G$ that are not conjugate. For an involution $z$ let $a(z)$ be the number of pairs $(u,v)$ such that $u$ is conjugate to $x$, $v$ is conjugate to $y$, and $z$ is a power of $uv$. Let $z_1,\ldots,z_k$ contain exactly one involution from each conjugacy class of involutions. Then
+  $$|G|=|C_G(x)|\,|C_G(y)|\,\sum_{i=1}^k\frac{a(z_i)}{|C_G(z_i)|}.$$
+
+  The pairs counted by $a(z)$ all lie in $C_G(z)$. So one can compute the order of $G$ if one knows the centralisers of the $z_i$ and which of their involutions are conjugate to $x$ and which to $y$ in $G$.
+
+  *An example*
+
+  In $S_4$ let $x=(1\,2)$ and $y=(1\,2)(3\,4)$. Their centralisers have the orders $4$ and $8$. For $z=x$ there is one pair, $u=(3\,4)$ and $v=y$. For $z=y$ there are four: $u$ is $(1\,2)$ or $(3\,4)$, and $v$ is $(1\,3)(2\,4)$ or $(1\,4)(2\,3)$. The formula gives $4\cdot8\cdot\bigl(\frac14+\frac48\bigr)=24$.
+source:
+  path: docs/proposals/illuminating-proofs/records/2026-12-25-queue-one.md
+  original: true
+references: []
+requires:
+- atom: grp.actions.class-size-is-centraliser-index
+  capability: read
+  reason: The size of a conjugacy class.
+relations:
+- relation: same-idea-as
+  target: grp.small-simple.brauer-fowler
+  reason: Both count products of two involutions; there the count gives a bound, and here an exact number.

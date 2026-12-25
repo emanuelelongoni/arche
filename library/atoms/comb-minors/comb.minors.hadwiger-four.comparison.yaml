@@ -1,0 +1,54 @@
+id: comb.minors.hadwiger-four.comparison
+kind: comparison
+cluster: comb-minors
+status: draft
+title: A vertex with few neighbours, or levels
+gist: One argument is exact for four vertices and stops there, and the other works for every number and gives too many
+  colours from four on.
+body: |-
+  *What each proof does*
+
+  [[comb.minors.hadwiger-four.proof]] finds a vertex with at most two neighbours. It is coloured last, and three colours are enough.
+
+  [[comb.minors.levels.proof]] proves less for four vertices, namely four colours. It sorts the vertices by their distance from one of them and uses the case with one vertex fewer for each distance.
+
+  *How they are related*
+
+  They are different ideas. The first one looks for one good vertex, and the way to it is long. It needs the theorem that a graph with at least four vertices which two vertices cannot cut contracts to $K_4$. The second one uses the missing minor directly and is half a page long. It pays by a factor $2$ at each step, because neighbouring distances get different colours even where this is not needed.
+
+  *How far it reaches*
+
+  The second argument works for every $m$. It proves at once that some finite number of colours is enough for all graphs without the minor $K_m$, and so for all planar graphs.
+
+  The first argument asks for a vertex with few neighbours. In a planar graph one can promise a vertex with at most $5$ neighbours and not one with at most $4$: in the icosahedron every vertex has $5$. Coloured last, it shows that $6$ colours are enough [[comb.chromatic.six]].
+
+  *Where it stops*
+
+  For the four colour theorem one vertex must be replaced by a larger piece. One needs a list of pieces such that every planar graph contains one of them, and such that for each piece a colouring of a smaller graph gives one of the whole graph, if necessary after some colours outside of the piece are changed. All proofs known so far need a list of at least several hundred pieces, and a computer checks them. The step *some small piece can be coloured last* survives. What is lost is that one sees why it is so. Neither of the two arguments here says anything about that.
+source:
+  path: docs/proposals/illuminating-proofs/records/2026-12-25-queue-one.md
+  original: true
+references: []
+compares:
+- comb.minors.hadwiger-four.proof
+- comb.minors.levels.proof
+parts:
+- id: what-each-proof-does
+  title: What each proof does
+- id: how-they-are-related
+  title: How they are related
+- id: reach
+  title: How far it reaches
+- id: stops
+  title: Where it stops
+requires:
+- atom: comb.minors.hadwiger-four.proof
+  capability: read
+  reason: One of the proofs compared.
+- atom: comb.minors.levels.proof
+  capability: read
+  reason: One of the proofs compared.
+relations:
+- relation: illuminates
+  target: comb.chromatic.six
+  reason: The step with a vertex coloured last, for planar graphs.

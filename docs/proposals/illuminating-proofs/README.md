@@ -32,18 +32,18 @@ A shorter proof is not by itself a better one. A run gives the length and the re
 
 ## One run
 
-A run takes one theorem from the queue and ends with a record, whether or not it found anything.
+A run is **about an hour of work by Opus 5.6**, the owner's measure of 25 December 2026. It takes as many theorems from the queue as fit into the hour, one after the other, and ends with a record, whether or not it found anything. A theorem that needs longer goes on in the next run. The steps below are for one theorem.
 
 1. **Read** every recorded proof. For each, write in one sentence what makes it work, and mark the step that a reader would accept without seeing why.
 2. **Look for a better proof** before searching the literature, and note what was tried.
 3. **Search the literature**, and give the finding one of two names. *Known*: a source has the idea; open it, link it, and say if only an excerpt could be read. In the trial, excerpts alone made two of the four look less known than they are. *Not found*: say where the search looked. A run never writes "new". Only a person who knows the field can say that, and even *not found* is a reason to ask one.
 4. **Write it down** in the form of the library: a proof, with its Lean certificate, and a comparison. If no certificate is possible yet, the proof stays in the record and does not become an atom.
 5. **Say how the proofs are related**, in the comparison. Which step do they share? What does each need that the others do not? How far does each one reach? Then one verdict: *the same proof in other words*, *the same plan with a different middle*, or *a different idea*.
-6. **Ask how far it reaches.** Which harder theorems in the library use the same reason, or could? Where does it stop? If the idea occurs in two proofs, make it a technique, so that the next proof can name it.
-7. **Close the entry**, add the entries that the work has suggested, and open a pull request.
+6. **Say how far it reaches.** Which harder theorems in the library use the same reason, or could? Where does it stop? The answer is for every reader of the theorem, so it is the last part of the comparison, with the heading "How far it reaches" and the id `reach`. "Where it stops" may follow it as a part of its own. The theorem's page on the site shows these parts openly as a section, while the rest of the comparison is folded under "How they differ". If the idea occurs in two proofs, make it a technique, so that the next proof can name it.
+7. **Close the entry** and name the comparison under `reach`, add the entries that the work has suggested, and open a pull request.
 8. **Say what the programme learned**, in the record. If a rule here turned out badly, change it in the same pull request and say why. This is how the process evolves.
 
-It uses one Opus 5.6 session. It starts a subagent only for a Lean certificate, as the repository's rules require.
+It runs in one Opus 5.6 session. It starts a subagent only for a Lean certificate, as the repository's rules require.
 
 ## The queue
 
@@ -59,7 +59,7 @@ The queue is [queue.yaml](queue.yaml). An entry is a theorem with one precise qu
 
 A new kind of unilluminating proof gets a new sign, here and in `tests/test_proof_queue.py`.
 
-`python3 tools/proof_queue.py` prints the queue in order. The weight of a theorem is the number of words in its shortest proof times the square root of one more than the number of atoms that require it. So a long proof that much rests on comes first. A run takes the first entry that has one of the signs the owner named, unless the last two runs had the same sign; then it takes the first with another one. The run says so if it chooses differently, and why. With `--candidates` the tool lists the heaviest theorems in the whole library, as a place to look for entries. Many of these are long because the statement has many parts, so the list needs a reader. The owner can put any theorem first by saying so.
+`python3 tools/proof_queue.py` prints the queue in order. The weight of a theorem is the number of words in its shortest proof times the square root of one more than the number of atoms that require it. So a long proof that much rests on comes first. A run begins with the first entry that has one of the signs the owner named, and does not take three theorems with the same sign in a row. The run says so if it chooses differently, and why. With `--candidates` the tool lists the heaviest theorems in the whole library, as a place to look for entries. Many of these are long because the statement has many parts, so the list needs a reader. The owner can put any theorem first by saying so.
 
 ## Who checks
 
@@ -73,8 +73,8 @@ A new kind of unilluminating proof gets a new sign, here and in `tests/test_proo
 
 Once a week, without an end. More frequent runs may come later, if the owner wants them and the usage allows it.
 
-- **When three runs in a row leave the theorem alone**, the next run does not take an entry. It reads the records, changes the signs or the method, and says what it changed.
-- **Every fourth run** looks back in the same way at its beginning, in an hour or less, and also names one kind of unilluminating proof that is not yet among the signs, with an example from the library.
+- **When three runs in a row find nothing**, the next run does not take an entry. It reads the records, changes the signs or the method, and says what it changed.
+- **Every fourth run** looks back in the same way at its beginning, and also names one kind of unilluminating proof that is not yet among the signs, with an example from the library.
 - **The owner's word goes first.** An entry the owner names is taken next. A proof that the owner does not find better stays as one more proof, and the record says so.
 - **When the queue has fewer than five entries**, a run adds some from `--candidates` and from the library's proofs by cases.
 

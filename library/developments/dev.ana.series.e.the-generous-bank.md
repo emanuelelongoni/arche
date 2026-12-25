@@ -1,0 +1,209 @@
+---
+id: dev.ana.series.e.the-generous-bank
+title: What is $e$?
+status: draft
+commission: the reading "what-e" of the inquiry "series" in docs/proposals/levels, written in the lane "analysis" of docs/commissions/first-readings/README.md
+checks: dev.ana.series.e.the-generous-bank/checks/
+mathematics: dev.ana.series.e.the-generous-bank/mathematics.yaml
+assumes: []
+---
+
+A very generous bank pays a hundred per cent interest a year. You bring one coin, and after a year you have two.
+
+Another bank pays the same hundred per cent, but in two halves: fifty per cent after six months, and fifty per cent at the end of the year. The second time you also get interest on the interest. So the coin becomes $1.5 \cdot 1.5 = 2.25$.
+
+A third bank pays a twelfth every month. That makes $\left(1 + \frac1{12}\right)^{12} = 2.61\dots$ A fourth pays every day, and there you have $2.71\dots$ in the end.
+
+:::write guess line
+And if a bank pays every second, or a thousand times in every second? Can one become as rich as one likes in this way? Guess in one line.
+:::
+
+## Paid one more time
+
+If the interest is paid $n$ times, the coin is multiplied $n$ times by $1 + \frac1n$. So we want to know what happens to
+
+$$x_n = \left(1 + \frac1n\right)^n .$$
+
+Two things pull against each other here. The factor comes closer and closer to $1$, and there are more and more factors.
+
+First: is it always better if the bank pays more often? Suppose that it pays $n$ times. Put one more day of payment in between, on which nothing is paid. Your coin is then multiplied by $n$ factors $1 + \frac1n$ and by one factor $1$. This changes nothing.
+
+$$\underbrace{\left(1 + \tfrac1n\right)\left(1 + \tfrac1n\right) \cdots \left(1 + \tfrac1n\right)}_{n} \cdot 1$$
+
+:::pause
+Now there are $n + 1$ factors. What is their mean? What happens to the product if you replace every factor by the mean?
++++
+The sum of the factors is $n + 1 + 1$, so the mean is $\frac{n + 2}{n + 1} = 1 + \frac1{n + 1}$. This is exactly what a bank pays that pays $n + 1$ times. And if one makes positive numbers equal that are not equal yet, without changing their sum, [their product grows][^means]. So $x_n < x_{n + 1}$.
+:::
+
+[^means]: [The inequality of the means.](/atom/ana.ineq.amgm) The product of $n$ numbers that are not negative is at most the $n$th power of their mean, and equal to it only if all the numbers are equal.
+
+So it is always better to pay the same interest more often and evenly. Is there a ceiling? Take one factor more,
+
+$$y_n = \left(1 + \frac1n\right)^{n + 1} .$$
+
+This is more than $x_n$. And here the same thought goes the other way. Look at $\frac1{y_n} = \left(\frac n{n + 1}\right)^{n + 1}$, a product of $n + 1$ equal factors. Put a factor $1$ to them. The sum of the $n + 2$ factors is $n + 1$, so the mean is $\frac{n + 1}{n + 2}$, and
+
+$$\frac1{y_n} < \left(\frac{n + 1}{n + 2}\right)^{n + 2} = \frac1{y_{n + 1}} .$$
+
+So the $y_n$ fall. The $x_n$ rise and stay below every $y_m$, for example below $y_1 = 4$. So [they have a limit][^rise]. And because $y_n - x_n = \frac{x_n}n < \frac4n$, the $y_n$ have the same one.
+
+[^rise]: [A rising sequence under a ceiling settles.](/read/dev.ana.line.supremum.the-missing-border)
+
+:::atom ana.series.compound-interest | The bank that pays at every moment
+The numbers $\left(1 + \frac1n\right)^n$ rise, the numbers $\left(1 + \frac1n\right)^{n + 1}$ fall, and both have the same limit. This limit is called $e$.
+:::
+
+So nobody becomes as rich as they like in this way. Whoever is paid at every moment has $e$ coins after a year. But how much is that? From the monthly bank we only know that $e$ lies between $\left(\frac{13}{12}\right)^{12} = 2.61\dots$ and $\left(\frac{13}{12}\right)^{13} = 2.83\dots$
+
+::drills bank
+
+## The interest and its interest
+
+Let us sort your money at the end of the year by where it comes from. There is the coin itself. There is the interest that *the coin* has brought. There is the interest that *this interest* has brought, and so on. [How much is in each heap][^heap]?
+
+[^heap]: ![heap]
+  Your money after a year in the bank that pays at every moment. At the bottom the coin, on it its interest, on this the interest on the interest, and so on.
+
+A part of the third heap has a story: it was born from the coin at one payment, and brought interest itself at a later one. So it belongs to two of the $n$ payments. There are $\binom n2$ ways to choose two, and each of them gives $\frac1n \cdot \frac1n$. In the same way for all heaps:
+
+$$x_n = \sum_{k = 0}^n \binom nk \frac1{n^k} .$$
+
+(This is the [binomial theorem][^binom], read by a bank.)
+
+[^binom]: In the product of $n$ brackets $\left(1 + \frac1n\right)$ one takes the $\frac1n$ out of $k$ brackets and the $1$ out of the others.
+
+:::pause
+How large is the heap $\binom nk \frac1{n^k}$ if $n$ is very large and $k$ stays the same? Begin with $k = 2$ and $k = 3$.
++++
+For $k = 2$ it is $\frac{n(n - 1)}{2n^2} = \frac12\left(1 - \frac1n\right)$, and this goes to $\frac12$. For $k = 3$ it is $\frac16\left(1 - \frac1n\right)\left(1 - \frac2n\right)$, and this goes to $\frac16$. In general
+$$\binom nk\frac1{n^k} = \frac1{k!}\left(1 - \frac1n\right)\left(1 - \frac2n\right) \cdots \left(1 - \frac{k - 1}n\right) .$$
+This is never more than $\frac1{k!}$, and it goes to $\frac1{k!}$.
+:::
+
+So it looks as if $e$ were the sum of all $\frac1{k!}$. But be careful. We have taken the limit in every heap, and the number of heaps grows with $n$. [This can go wrong][^wrong]. So let us be exact. Write $s_m = 1 + \frac1{1!} + \frac1{2!} + \cdots + \frac1{m!}$.
+
+[^wrong]: Divide one coin into $n$ equal parts. Every part goes to $0$ if $n$ grows. But together they are always one coin.
+
+*Not more.* No heap is larger than $\frac1{k!}$. So $x_n \le s_n$. And because $k! \ge 2^{k - 1}$, all $s_m$ stay below $1 + 1 + \frac12 + \frac14 + \frac18 + \cdots = 3$. So the sum of all $\frac1{k!}$ [has a value][^value] $s$, and $x_n \le s \le 3$.
+
+[^value]: [Below a bound there is a value](/read/dev.ana.series.blocks.over-the-edge), if no term is negative.
+
+*Not less.* Hold a number $m$ fixed and look only at the heaps up to $k = m$. They are finitely many, so together they go to $s_m$. The other heaps are not negative. So sooner or later $x_n$ is larger than every number below $s_m$. And this holds for every $m$.
+
+:::atom ana.series.e-limit | The same number
+$$e = 1 + \frac1{1!} + \frac1{2!} + \frac1{3!} + \frac1{4!} + \cdots$$
+:::
+
+This shows once more that the $x_n$ have a limit, and this time without the means. There is also a third way: to divide $x_{n + 1}$ by $x_n$ and to use the [inequality of Bernoulli][^bernoulli].
+
+[^bernoulli]: $(1 + x)^n \ge 1 + nx$ for $x \ge -1$. [This proof](/atom/ana.series.compound-interest.proof-by-bernoulli) needs no picture and no idea, only a calculation.
+
+::drills heaps
+
+## How little is missing
+
+The two descriptions of $e$ are not equally good if one wants to calculate. The bank that pays a thousand times comes to $2.7169\dots$ Only two digits after the point are right. And the sum? What is missing after the term $\frac1{m!}$ is
+
+$$\begin{aligned}\frac1{(m + 1)!} &+ \frac1{(m + 2)!} + \cdots \\ &< \frac1{m!}\left(\frac1{m + 1} + \frac1{(m + 1)^2} + \cdots\right) \\ &= \frac1{m!} \cdot \frac1m .\end{aligned}$$
+
+So after the term $\frac1{10!}$ less than $\frac1{36\,000\,000}$ is missing. Eleven terms give $2.7182818\dots$
+
+And here lies more than a comfort for people who calculate. Suppose that $e$ were a fraction, $e = \frac pq$. Multiply everything by $q!$. Then $q!\,e$ is a whole number. The first terms, up to $\frac{q!}{q!}$, are whole numbers as well.
+
+:::pause
+Finish the thought. What is left over?
++++
+What is left over is $q!$ times what is missing after the term $\frac1{q!}$. As a difference of two whole numbers it is a whole number. But it is larger than $0$ and smaller than $\frac1q \le 1$. There is no such whole number.
+:::
+
+:::atom nt.approx.e | Not a fraction
+The number $e$ is irrational.
+:::
+
+It is not the speed alone that decides. The denominators grow too, and the rest must become small *compared with them*. One could say: the sums come closer to $e$ than fractions with such denominators can come to a fraction.
+
+::proofs three-ways
+
+::drills missing
+
+:::write other proof | Other numbers, the same proof
+1. Take $1 - \frac1{1!} + \frac1{2!} - \frac1{3!} + \cdots$ Show that it is not a fraction.
+2. In the sum of all $\frac1{k!}$ strike out as many terms as you like, but let infinitely many stay. Is what is left ever a fraction?
+3. Try the proof on $\frac12 + \frac14 + \frac18 + \cdots$ The value is $1$, so something must fail. What?
+4. Let a clever person write the digits $0$ and $1$ after the point, with a $1$ at the places $1, 2, 6, 24, 120, \dots$ and a $0$ everywhere else. Why is [this number][^liouville] not a fraction?
++++ hint
+In the first part the rest lies between $0$ and its first term, in one direction or the other. In the last part multiply by a power of $10$.
++++
+1. Suppose that the value is $\frac pq$, and multiply by $q!$. The terms up to $\frac1{q!}$ become whole numbers. The rest is, except for the sign, $\frac1{q + 1} - \frac1{(q + 1)(q + 2)} + \cdots$ Here the signs change and the sizes fall, so it is more than $0$ and at most $\frac1{q + 1} < 1$.
+2. Never. The rest after the term number $q$ is now smaller or equal, so it is still less than $\frac1{q!} \cdot \frac1q$. And it is not $0$, because infinitely many terms stay.
+3. After $m$ terms the common denominator is $2^m$, and $\frac1{2^m}$ is missing. The product is exactly $1$, a whole number. The rest is not small enough compared with the denominator.
+4. Suppose that the number is $\frac pq$. Take a $k$ with $10^{k!} > q$, and multiply by $q \cdot 10^{k!}$. The number itself and the digits up to the place $k!$ give whole numbers. The rest begins at the place $(k + 1)!$ and is smaller than $\frac2{10^{(k + 1)!}}$. After the multiplication it is more than $0$ and less than $\frac{2q}{10^{(k + 1)! - k!}} = \frac{2q}{10^{k \cdot k!}}$. For $k \ge 2$ this is less than $1$, because $10^{k \cdot k!} \ge 10^{2 \cdot k!} > q \cdot 10^{k!} > 2q$.
+:::
+
+[^liouville]: Joseph Liouville wrote it down in the nineteenth century. It is not even a root of a polynomial with whole coefficients that are not all $0$, and was one of the first numbers of which this was known.
+
+## Other rates of interest
+
+Let the bank pay not $1$ but $x$ in a year, say $x = \frac12$ for fifty per cent. Paid $n$ times, the coin becomes $\left(1 + \frac xn\right)^n$. For a positive fraction $x = \frac pq$ we can choose the number of payments as $n = p\,m$. Then $\frac xn = \frac1{qm}$, and
+
+$$\left(1 + \frac xn\right)^n = \left(1 + \frac1{qm}\right)^{pm} = \left(\left(1 + \frac1{qm}\right)^{qm}\right)^{\frac pq} \longrightarrow\ e^{\frac pq} .$$
+
+So $e$ knows all other rates of interest. (The limit is $e^x$ [for every real number $x$][^all].) And as it is always better to be paid more often, one payment gives at most as much as payments at every moment. This is a small inequality, and one of the most useful of all.
+
+[^all]: Also for negative ones, where the bank takes. In the heaps every $\frac1{k!}$ gets a factor $x^k$, so that $e^x = 1 + x + \frac{x^2}{2!} + \frac{x^3}{3!} + \cdots$ [The proof](/atom/ana.exchange.eg-exponential) works for complex numbers, too.
+
+:::atom ana.ineq.exponential-tangent | One payment and all the payments
+For every real number $x$ we have $1 + x \le e^x$, with equality only for $x = 0$.
+:::
+
+::drills rates
+
+:::recall guess
+No. However often the bank pays, the coin never becomes more than $e = 2.71828\dots$ coins. The heaps from interest on interest on interest become small too quickly.
+:::
+
+## What to take with you
+
+:::pause
+What would you take with you? Say it to yourself in a few words, and then compare.
++++
+- $e$ is what becomes of $1$ in a year if it brings interest of a hundred per cent, paid at every moment.
+- Equal factors give the largest product. So paying more often is better.
+- Sorted by generations, $e$ is the sum of all $\frac1{k!}$.
+- Whoever takes a limit in every term must see to it that nothing gets lost in the many terms.
+- What is missing is small compared with the denominators. So $e$ is not a fraction.
+- $1 + x \le e^x$.
+:::
+
+## Problems
+
+:::write back proof | The way back
+We began with the inequality of the means and arrived at $1 + x \le e^x$. Now go back. Let $a_1, \dots, a_n$ be positive numbers with the mean $A$.
+
+1. Put $x = \frac{a_1}A - 1$ into $1 + x \le e^x$. Then do it for $a_2, \dots, a_n$ as well, and multiply all the inequalities. What do you get?
+2. When does equality hold?
+3. Have we proved anything, or have we only run in a circle?
++++ hint
+What is the sum of all exponents?
++++
+1. We get $\frac{a_1}A \le e^{a_1/A - 1}$, and the same for the others. The left sides are positive, so we may multiply. On the left stands $\frac{a_1a_2 \cdots a_n}{A^n}$. On the right the exponents add up to $\frac{nA}A - n = 0$, so there stands $e^0 = 1$. Hence $a_1a_2 \cdots a_n \le A^n$. This is the inequality of the means.
+2. Only if equality holds in each of the $n$ inequalities, so if all $\frac{a_i}A - 1$ are $0$. Then all the numbers are equal to $A$.
+3. If the only reason for $1 + x \le e^x$ were the inequality of the means, it would be a circle. But one can prove $1 + x \le e^x$ in another way, for example with the slope of $e^x$, or for $x \ge 0$ from the heaps: $1 + x$ are the first two of them, and the others are not negative. Then the way back is a real proof. The two statements are equally strong in the sense that each gives the other quickly.
+:::
+
+:::write lottery proof | One win in a million
+In a lottery one ticket in $n$ wins, with $n \ge 2$. Every week there is a new draw, and you buy one ticket. You play for $n$ weeks.
+
+1. How likely is it that you never win? To which number does this go if $n$ grows? Does it come from below or from above?
+2. How likely is it that you win exactly once? Compare it with the first answer.
+3. Let $k$ stay the same. To which number does the chance to win exactly $k$ times go? What do all these limits add up to?
++++ hint
+$1 - \frac1n = \frac{n - 1}n$. Turn the fraction over, and look for the $x_n$ and the $y_n$ of the first section.
++++
+1. The chance is $\left(1 - \frac1n\right)^n$. Turned over, this is $\left(\frac n{n - 1}\right)^n = \left(1 + \frac1{n - 1}\right)^n = y_{n - 1}$. The $y_n$ fall to $e$, so the chance rises to $\frac1e = 0.3678\dots$ It is always less than $\frac1e$.
+2. The win can come in any of the $n$ weeks. So the chance is $n \cdot \frac1n\left(1 - \frac1n\right)^{n - 1} = \left(\frac{n - 1}n\right)^{n - 1} = \frac1{x_{n - 1}}$. This falls to $\frac1e$. So to win exactly once is a little more likely than never to win, and in the limit it is a draw.
+3. The chance is $\binom nk\frac1{n^k}\left(1 - \frac1n\right)^{n - k}$. On the left we recognise a heap of the bank, which goes to $\frac1{k!}$. On the right stands $\left(1 - \frac1n\right)^n$, divided by $\left(1 - \frac1n\right)^k$, which goes to $1$. So the limit is $\frac1{k!} \cdot \frac1e$. Together, for $k = 0, 1, 2, \dots$, this gives $e \cdot \frac1e = 1$. [Nothing has been lost][^hats].
+:::
+
+[^hats]: The same $\frac1e$ is the limit of the chance that at a party [nobody gets their own hat back](/read/dev.comb.tally.exactly.what-overlaps).

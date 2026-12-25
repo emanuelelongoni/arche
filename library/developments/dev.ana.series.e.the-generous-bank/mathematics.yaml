@@ -1,0 +1,98 @@
+# The mathematics that the reading states in its own prose and that no atom holds, with its certificates (R16).
+- id: m1
+  place: '''Paid one more time'''
+  claim: >
+    For n >= 1, x_n = (1 + 1/n)^n and y_n = (1 + 1/n)^(n+1): x_n < x_(n+1) and y_(n+1) < y_n, both from the inequality of
+    the means (n factors 1 + 1/n and one factor 1; n + 1 factors n/(n+1) and one factor 1). x_n < y_m for all n, m; y_n
+    - x_n = x_n/n < 4/n; both tend to e (Real.exp 1).
+  lean:
+    path: lean/Arche/Developments/TheGenerousBank/Claim1.lean
+    declaration: Arche.Developments.TheGenerousBank.Claim1.certificate
+    scope: To be written.
+    status: open
+- id: m2
+  place: '''The interest and its interest'''
+  claim: >
+    x_n = sum over k = 0..n of C(n,k)/n^k; for 1 <= k <= n, C(n,k)/n^k = (1/k!)(1 - 1/n)...(1 - (k-1)/n); it is at most
+    1/k! and tends to 1/k! for fixed k. With s_m = sum over k = 0..m of 1/k!: x_n <= s_n <= 3. For every m the sum of the
+    first m + 1 heaps of x_n tends to s_m and is at most x_n (n >= m).
+  lean:
+    path: lean/Arche/Developments/TheGenerousBank/Claim2.lean
+    declaration: Arche.Developments.TheGenerousBank.Claim2.certificate
+    scope: To be written.
+    status: open
+- id: m3
+  place: '''The same number'''
+  claim: >
+    The limit of (1 + 1/n)^n is the value of the sum of all 1/k!, k >= 0, and both are e. The proof follows the two halves
+    'not more' and 'not less'.
+  lean:
+    path: lean/Arche/Developments/TheGenerousBank/Claim3.lean
+    declaration: Arche.Developments.TheGenerousBank.Claim3.certificate
+    scope: To be written.
+    status: open
+- id: m4
+  place: '''How little is missing'', and the numbers of the opening'
+  claim: >
+    For m >= 1, 0 < 1/(m+1)! + 1/(m+2)! + ... < 1/(m! m). 10! * 10 > 36000000, and s_10 = 2.7182818... (truncated digits).
+    (1+1/2)^2 = 2.25; (1+1/12)^12 = 2.61..., (1+1/12)^13 = 2.83..., (1+1/365)^365 = 2.71..., (1+1/1000)^1000 = 2.7169...
+    (truncated digits).
+  lean:
+    path: lean/Arche/Developments/TheGenerousBank/Claim4.lean
+    declaration: Arche.Developments.TheGenerousBank.Claim4.certificate
+    scope: To be written.
+    status: open
+- id: m5
+  place: '''Not a fraction'''
+  claim: >
+    e is irrational, by the argument of the page: if e = p/q with q >= 1, then q! e - q! s_q is an integer strictly between
+    0 and 1.
+  lean:
+    path: lean/Arche/Developments/TheGenerousBank/Claim5.lean
+    declaration: Arche.Developments.TheGenerousBank.Claim5.certificate
+    scope: To be written.
+    status: open
+- id: m6
+  place: Exercise 'Other numbers, the same proof'
+  claim: >
+    The sum of all (-1)^k/k! is irrational. For every infinite set A of non-negative integers the sum of 1/k! over k in
+    A is irrational. 1/2 + 1/4 + ... = 1, and 2^m times the rest after m terms is 1. The sum of 10^(-k!) over k >= 1 is
+    irrational, and (margin note) it is transcendental.
+  lean:
+    path: lean/Arche/Developments/TheGenerousBank/Claim6.lean
+    declaration: Arche.Developments.TheGenerousBank.Claim6.certificate
+    scope: To be written.
+    status: open
+- id: m7
+  place: '''Other rates of interest'''
+  claim: >
+    For p, q >= 1, x = p/q and n = p m: (1 + x/n)^n = ((1 + 1/(q m))^(q m))^(p/q), and it tends to e^(p/q) for m to infinity.
+    For every real x, (1 + x/n)^n tends to e^x, e^x is the sum of all x^k/k!, and 1 + x <= e^x with equality only for x
+    = 0. For x > 0 and n >= 1, (1 + x/n)^n < (1 + x/(n+1))^(n+1).
+  lean:
+    path: lean/Arche/Developments/TheGenerousBank/Claim7.lean
+    declaration: Arche.Developments.TheGenerousBank.Claim7.certificate
+    scope: To be written.
+    status: open
+- id: m8
+  place: Problem 'The way back'
+  claim: >
+    For positive a_1, ..., a_n with mean A, n >= 1: a_i/A <= exp(a_i/A - 1), the exponents add up to 0, so the product of
+    the a_i is at most A^n, with equality only if all a_i = A; derived from 1 + x <= e^x. For x >= 0, 1 + x <= e^x follows
+    from the series.
+  lean:
+    path: lean/Arche/Developments/TheGenerousBank/Claim8.lean
+    declaration: Arche.Developments.TheGenerousBank.Claim8.certificate
+    scope: To be written.
+    status: open
+- id: m9
+  place: Problem 'One win in a million'
+  claim: >
+    For n >= 2: 1/(1 - 1/n)^n = y_(n-1), so (1 - 1/n)^n rises strictly, is less than 1/e, and tends to 1/e. n (1/n)(1 -
+    1/n)^(n-1) = 1/x_(n-1), which falls to 1/e (strictly for n >= 2) and is more than 1/e. For fixed k, C(n,k) (1/n)^k (1
+    - 1/n)^(n-k) tends to 1/(k! e), and the sum of these limits over k >= 0 is 1. 1/e = 0.3678... (truncated).
+  lean:
+    path: lean/Arche/Developments/TheGenerousBank/Claim9.lean
+    declaration: Arche.Developments.TheGenerousBank.Claim9.certificate
+    scope: To be written.
+    status: open

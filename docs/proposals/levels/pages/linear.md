@@ -178,7 +178,7 @@ Enough to tell any two vectors apart, and any two subspaces. A measurement is a 
 
 *What belongs here.* A reading belongs if it learns something about vectors, subspaces or maps from linear functionals. Functionals that come from a length or an angle belong with inner products.
 
-1. **Which measurements read off the coordinates?** 1 atoms.
+1. **Which measurements read off the coordinates?** **Exists:** `dev.lin.dual.basis.three-heights`. 1 atoms.
    - *Answer:* The dual vectors of the basis, one for each coordinate. If the basis is finite, they are a basis of the space of all linear functionals. Other bases of measurements are possible: on polynomials of degree less than $n$ the values at $n$ different points are one, so every linear measurement of such a polynomial is a weighted sum of samples. A dual vector depends on the other basis vectors too.
    - *Opening:* You want the area under a parabola between $0$ and $1$, and you may measure its height at three places. Take the heights at $0$, at $\frac12$ and at $1$, count the middle one four times, and divide the sum by $6$. This is the exact area for every parabola. Three heights fix the parabola, so they know the area somehow. But why is it always the same weighted sum?
    - *Afterwards the reader can* find the dual basis of a given basis, and expand a functional in it
@@ -285,7 +285,7 @@ One number, the dimension of the image. With suitable bases the map sends the fi
 
 *What belongs here.* A reading belongs if it concerns linear maps up to a change of both bases, or the rank of a matrix. Procedures for finding the rank belong with elimination.
 
-1. **When can one map be computed from another?** 3 atoms.
+1. **When can one map be computed from another?** **Exists:** `dev.lin.rank.factor.from-what-you-know`. 3 atoms.
    - *Answer:* $S$ can be computed from $T$, as $S=R\circ T$, exactly if $S$ forgets all that $T$ forgets, that is, $\ker T\subseteq\ker S$. It can be produced through $T$, as $S=T\circ R$, exactly if $T$ reaches all that $S$ reaches. With the identity for $S$ this says that an injective linear map can be undone afterwards, and that a surjective one can be prepared beforehand.
    - *Opening:* Someone tells you $x+y$ and $y+z$ for three unknown numbers. Can you compute $x-z$? And $x+y+z$? The first is the difference of the two. For the second, $(0,0,0)$ and $(1,-1,1)$ give the same two sums and different totals, so nobody can. Is there always either a formula or such a pair?
    - *Afterwards the reader can* decide from kernels whether one map determines another, and find the formula

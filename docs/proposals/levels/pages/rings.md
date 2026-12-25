@@ -57,7 +57,7 @@ A ring is a collection of additive maps that is closed under sums, negatives and
    - *Leads to* [Which maps does a free group allow?](groups.md#free): A free group has the same universal property among groups. The two are alike, and the free abelian group carries one to the other.
    - *Leads to* [Which projective modules are not free?](#k0): Direct summands of free modules that have no basis.
    - *For the writer:* A free module has a universal property too, like the product and the direct sum. Say that a basis is a choice, and that a presentation is what remains when no choice is good enough. The problem x.mod.first.free-ideal closes the page. Submodules of free modules over $\mathbb Z$ and similar rings are mentioned in one witness only as an outlook. The proof that every vector space has a basis is quoted from lin.coords.between, which uses Zorn's lemma. The proof of mod.free.matrix may be left to the reader, with a word on the transposed order of factors if the ring does not commute. The picture is the plane lattice with the sublattice of an independent set that is no basis.
-4. **How many elements does a basis have?** 4 atoms.
+4. **How many elements does a basis have?** **Exists:** `dev.mod.free.rank.how-many`. 4 atoms.
    - *Answer:* Over a commutative ring in which $0\ne1$ always the same number, if there is a finite basis. One proof passes to a field, where dimension is known. The other stays in the ring and uses that a surjective linear map of $R^n$ to itself is injective. For rings that do not commute the statement can fail. The linear maps of a space with a basis $e_0,e_1,e_2,\dots$ form a ring that has, as a module over itself, a basis with $n$ elements for every $n\ge1$.
    - *Opening:* A hotel with the rooms $0,1,2,\dots$ can take in the guests of two full hotels of the same kind. The first group moves to the even rooms, the second to the odd ones. Turn this into linear maps, and one gets a ring $R$ for which $R$ and $R^2$ are isomorphic modules.
    - *Afterwards the reader can* prove in two ways that the rank is well defined
@@ -69,7 +69,7 @@ A ring is a collection of additive maps that is closed under sums, negatives and
    - *Needs* [How is one basis exchanged for another?](linear.md#dimension): The dimension of a vector space, and of a quotient of it.
    - *Helped by* [How do prime ideals treat products and unions?](#spectrum): Prime and maximal ideals of a commutative ring.
    - *Leads to* [What does one isometry generate?](analysis.md#operator-algebras): The even and odd halves return as isometries of a Hilbert space. The relations are of the same kind, and no theorem is shared here.
-   - *Leads to* [Why do matrices have the modules of their entries?](algebra.md#morita): What else a ring and its matrices share, and why the size of a basis is not among it.
+   - *Leads to* [Why do matrices have the modules of their entries?](algebra.md#morita): What else a ring and its matrices share, and why the size of a basis is not among these things.
    - *Leads to* [What measures the failure to be free?](#k0): Counting modules when there is no basis to count.
    - *For the writer:* The field $R/P$ shows one aspect of the ring at a time. Passing to such fields returns as the passage from local to global, and the page can say so. The two theorems on maximal ideals and the theorem on surjective maps are shown as statements, with links to their proofs. The first proof uses Zorn's lemma for a general ring, and the second does not. Say what the lemma does, namely choose a largest member of a family of ideals. The picture is a row of basis vectors, coloured by even and odd, folded onto itself twice.
 
@@ -140,21 +140,22 @@ The prime ideals. An element of a commutative ring has a value at a prime ideal 
    - *Needs* [What can one element generate?](#ring-actions): Ideals, quotient rings and kernels.
    - *Needs* [What can be put in place of X?](#polynomial-choices): Evaluation as a homomorphism.
    - *Helped by* [Do its values determine a polynomial?](#polynomial-choices): Values of polynomials, and linear factors.
+   - *Leads to* [What can one still do when only remainders are kept?](numbers.md#division): The value of an integer at a prime is its remainder. There one calculates with the remainders alone and solves equations in them.
    - *Leads to* [Why are maximal ideals points?](#nullstellensatz): For polynomials over the complex numbers the maximal ideals are the points of the space, by a theorem.
    - *Leads to* [What is a prime, and what is only irreducible?](#unique-factorisation): The prime elements are the generators of those nonzero prime ideals that have a single generator.
    - *Leads to* [Which primes stay prime?](#gaussian): The ring of all $a+bi$ with integers $a$ and $b$, and its maps to fields in which a given prime number is $0$.
    - *For the writer:* The fraction field is met here as the field to which a domain belongs, and it is constructed two readings later in greater generality, so show its two statements and their use only, and say that $\frac ab=\frac cd$ means $ad=bc$. Say in one line that every ideal of $\mathbb Z$ consists of the multiples of one number, so that the picture shows all prime ideals. The picture is the line of primes with the graph of $60$ above it, zero over $2$, $3$ and $5$, with one more point for the ideal $\{0\}$ whose field is $\mathbb Q$. The problem x.ring.points.real-polynomials closes the page. Its picture is the complex plane folded along the real axis.
-2. **Can a space be found again in its ring of functions?** 4 atoms.
+2. **Can a space be found again in its ring of functions?** **Exists:** `dev.ring.points.functions.a-space-from-its-ring`. 4 atoms.
    - *Answer:* In two cases its points are exactly the maximal ideals, for all functions from a finite set to a field, and for the continuous real functions on a closed bounded interval. In the first case an ideal is the set of functions that vanish on some set of points. In the second an ideal without a common zero contains a sum of squares that is positive everywhere, and compactness makes the sum finite. For all functions from an infinite set to a field there are maximal ideals that are not points.
    - *Opening:* Someone has the ring of continuous real functions on a closed bounded interval, only its elements, sums and products, and not the interval. Can they find the points again? They can, and an algebraic word, maximal, is all they need.
    - *Afterwards the reader can* find all ideals of the ring of functions from a finite set to a field
    - *Afterwards the reader can* use compactness to pass from no common zero to an equation $\sum g_if_i=1$
    - *Afterwards the reader can* find an ideal without a common zero when finiteness or compactness is missing
    - *Needs* [What is the value of a ring element at a point?](#ideal-points): Maximal ideals as kernels of maps onto fields.
-   - *Needs* [How do local facts become finite ones?](topology.md#compact): From a cover by open sets finitely many suffice.
+   - *Needs* [When are there enough opens to tell points apart?](topology.md#opens): Compact sets. From a cover by open sets finitely many suffice.
    - *Helped by* [What inside a ring shows that it is a product?](#split-ring): The functions that are $1$ at one point and $0$ elsewhere.
    - *Leads to* [When does an algebra come from functions?](analysis.md#operator-algebras): Gelfand's theorem finds a compact space in every commutative algebra of a certain kind. The case of the interval is the first instance.
-   - *Leads to* [How does an ultraproduct prove it again?](logic.md#compactness): The maximal ideals that are no points are the ultrafilters which are not given by one element.
+   - *Leads to* [How does an ultraproduct prove it again?](logic.md#compactness): In the ring of all sequences in a field, the maximal ideals that belong to no point correspond to the ultrafilters which are not given by one element.
    - *Leads to* [What do open sets mean?](#spectrum): The same idea for every commutative ring.
    - *For the writer:* Name the duality between spaces and rings of functions. Compactness is the statement of ana.line.heine-borel, that finitely many of the open sets that cover the interval suffice. A continuous map between spaces gives a ring homomorphism in the other direction, and this can be said in one sentence. Compactness is the passage from local to global, so say what is local here, one function for each point, and what is global, one equation. The existence of a maximal ideal above a given ideal is quoted (ring.maximal.above, by Zorn's lemma). The picture is three graphs over an interval without a common zero and the positive sum of their squares.
 3. **What may stand in a denominator?** **Exists:** `dev.ring.points.fractions.in-a-denominator`. 6 atoms.
@@ -293,6 +294,7 @@ When it has a central element $e$ with $e^2 = e$ besides $0$ and $1$. From outsi
    - *Afterwards the reader can* say where finiteness is used, and what replaces it
    - *Needs* [What inside a ring shows that it is a product?](#split-ring): One step of the splitting.
    - *Helped by* [What do many coprime ideals give?](#split-ring): The pieces found from the maximal ideals.
+   - *Leads to* [Which group is the direct product of its Sylow subgroups?](groups.md#sylow): A finite abelian group is the product of its Sylow subgroups. For the remainders on division by $n \ge 2$ these are also the local pieces of the ring.
 5. **How many theorems is the theorem on remainders?** *(bridge)* **Exists:** `dev.ring.interpolation.crt.three-theorems`. 3 atoms.
    - *Answer:* At least three. For integers it solves congruences. For polynomials in one variable it is interpolation. For the polynomials in one operator $T$ on a space of finite dimension, take a polynomial $c\,p_1^{e_1} \cdots p_r^{e_r}$ that kills $T$, with $c \ne 0$ and different monic irreducible $p_i$. The space splits into the kernels of $p_i(T)^{e_i}$. If the factors are linear, these are the generalised eigenspaces.
    - *Opening:* Find a number that leaves $2$ modulo $5$ and $3$ modulo $7$. Find a polynomial with the value $2$ at one point and $3$ at another. The two solutions are the same line of algebra.

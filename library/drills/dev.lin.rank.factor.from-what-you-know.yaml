@@ -1,0 +1,183 @@
+owner: dev.lin.rank.factor.from-what-you-know
+piles:
+- name: loss
+  title: Can it be computed?
+  show: 3
+  place: before "What can be reached"
+  note: '*Look for two cases.* Find the vectors for which everything that you are told is zero. Then put those other than
+    zero into the question. If nothing speaks against it, look for the formula.'
+  items:
+  - id: dev.lin.rank.factor.from-what-you-know/what-can-be-found
+    marks: {purpose: compute-from, capability: apply, about: [lin.factor.same-loss], needs: [], world: three dimensions,
+      load: 1}
+    form: choice
+    many: true
+    question: Of three unknown rational numbers $x, y, z$ you are told $x - y$ and $y - z$. Which of these can be computed
+      from them?
+    options:
+    - $x - z$
+    - $x + y + z$
+    - $x - 2y + z$
+    - $2x - y - z$
+    - $y$
+    answer:
+    - 0
+    - 2
+    - 3
+    explanation: If both differences are $0$, then $x = y = z$. So exactly those sums $ax + by + cz$ can be computed that
+      are $0$ for $x = y = z$, that is, with $a + b + c = 0$. The formulas are $x - z = (x - y) + (y - z)$, and $x - 2y
+      + z = (x - y) - (y - z)$, and $2x - y - z = 2(x - y) + (y - z)$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/FromWhatYouKnow.lean
+      declaration: Arche.Drills.Items.FromWhatYouKnow.what_can_be_found
+      scope: The first, the third and the fourth expression are found from the two differences by a linear map, and the
+        second and the last by no function whatever, linear or not. It is proved too that both differences are 0 exactly
+        for x = y = z, that a sum ax + by + cz can be computed exactly if a + b + c = 0, and the three formulas.
+  - id: dev.lin.rank.factor.from-what-you-know/the-weights
+    marks: {purpose: compute-from, capability: apply, about: [lin.factor.same-loss], needs: [], world: three dimensions,
+      load: 1}
+    form: numbers
+    question: For all rational numbers $x, y, z$ one has $x + 4y + 3z = r\,(x + y) + s\,(y + z)$ with fixed numbers $r$
+      and $s$.
+    rows:
+    - What is $r$?
+    - What is $s$?
+    answer:
+    - 1
+    - 3
+    explanation: Only $x + y$ contains $x$, so $r = 1$. Only $y + z$ contains $z$, so $s = 3$. The number in front of $y$
+      is then $1 + 3 = 4$, as it should be.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/FromWhatYouKnow.lean
+      declaration: Arche.Drills.Items.FromWhatYouKnow.the_weights
+      scope: For fixed rational numbers r and s the equation holds for all rational x, y, z exactly if r = 1 and s = 3.
+        The numbers in front of x, y and z on the right side are r, r + s and s.
+  - id: dev.lin.rank.factor.from-what-you-know/how-free-is-r
+    marks: {purpose: compute-from, capability: explain, about: [lin.factor.same-loss], needs: [], world: any vector space,
+      load: 2, belief: There are always several ways to compute one map from another.}
+    form: yesno
+    question: 'Let $T : V \to Y$ and $S : V \to Z$ be linear maps between vector spaces over a field, and let there be a
+      linear $R : Y \to Z$ with $S = R \circ T$. Suppose that $T$ is surjective. Is $R$ the only such map?'
+    answer: true
+    explanation: Every $y$ in $Y$ is $T(v)$ for some $v$, and then $R(y) = S(v)$ is forced. If $T$ is not surjective and
+      $Z \ne \{0\}$, then $R$ can be changed on a complement of the image.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/FromWhatYouKnow.lean
+      declaration: Arche.Drills.Items.FromWhatYouKnow.how_free_is_r
+      scope: 'For vector spaces of any dimension over any field: if T is surjective, then R is the only such map, even among
+        all functions. If T is not surjective and Z is not {0}, there is another linear one. On any complement of the image
+        of T the values can be prescribed by any linear map, and then there is exactly one such R.'
+- name: reach
+  title: Can it be made?
+  show: 2
+  place: before "Undoing"
+  note: '*What can be produced?* Here $T$ acts last, and $R$ prepares its input. Ask first which vectors are values of $T$
+    at all, and whether every vector that is wanted is among them. In how many ways one of them can be produced is a second
+    question.'
+  items:
+  - id: dev.lin.rank.factor.from-what-you-know/which-orders
+    marks: {purpose: reach-through, capability: apply, about: [lin.factor.same-reach], needs: [], world: three dimensions,
+      load: 1}
+    form: choice
+    many: true
+    question: 'Let $T : \mathbb{Q}^2 \to \mathbb{Q}^3$ be the map $T(a, b) = (a, b, a + b)$. For which linear maps $S :
+      \mathbb{Q} \to \mathbb{Q}^3$ is there a linear $R : \mathbb{Q} \to \mathbb{Q}^2$ with $S = T \circ R$?'
+    options:
+    - $S(z) = (z, z, 2z)$
+    - $S(z) = (z, z, z)$
+    - $S(z) = (z, -z, 0)$
+    - $S(z) = (0, 0, z)$
+    answer:
+    - 0
+    - 2
+    explanation: The image of $T$ consists of the vectors whose third entry is the sum of the other two. This is so for
+      $(z, z, 2z)$ and for $(z, -z, 0)$, for all $z$. It is false for $(1, 1, 1)$ and for $(0, 0, 1)$. All values of $T
+      \circ R$ are values of $T$, so these two are impossible. For the other two take $R(z) = (z, z)$ and $R(z) = (z, -z)$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/FromWhatYouKnow.lean
+      declaration: Arche.Drills.Items.FromWhatYouKnow.which_orders
+      scope: A linear R exists for the first and the third map S, and none exists for the second and the fourth. It is proved
+        too that the image of T consists of the vectors whose third entry is the sum of the other two, and which of the
+        vectors in the explanation are of this kind.
+  - id: dev.lin.rank.factor.from-what-you-know/number-of-plans
+    marks: {purpose: reach-through, capability: apply, about: [lin.factor.same-reach, lin.factor.one-sided], needs: [],
+      world: field with two elements, load: 3, belief: There is at most one such map.}
+    form: numbers
+    question: 'Let $T : V \to Y$ be a surjective linear map between spaces over the field with $2$ elements, with $\dim
+      V = 3$ and $\dim Y = 2$.'
+    rows:
+    - How many $v$ in $V$ satisfy $T(v) = y$, for a given $y$ in $Y$?
+    - 'How many linear maps $R : Y \to V$ are there with $T(R(y)) = y$ for all $y$ in $Y$?'
+    answer:
+    - 2
+    - 4
+    explanation: The kernel of $T$ has dimension $1$, so it has $2$ elements, and for every $y$ exactly $2$ vectors $v$
+      satisfy $T(v) = y$. For each of the two vectors of a basis of $Y$ one of them is chosen freely, and this fixes $R$.
+      So there are $2 \cdot 2 = 4$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/FromWhatYouKnow.lean
+      declaration: Arche.Drills.Items.FromWhatYouKnow.number_of_plans
+      scope: For every field with 2 elements, all spaces of dimension 3 and 2 and every surjective linear T, each y has
+        exactly 2 originals and there are exactly 4 such maps R. The kernel has dimension 1 and 2 elements, and for every
+        basis of Y each choice of one original for each basis vector belongs to exactly one R. It is proved too that there
+        is such a T.
+- name: undo
+  title: Undo it
+  show: 2
+  place: before "Where the field was needed"
+  note: '*Which comes first?* In a composition the map on the right acts first. Undoing afterwards needs that nothing was
+    lost. Preparing beforehand needs that everything can be reached.'
+  items:
+  - id: dev.lin.rank.factor.from-what-you-know/undo-afterwards
+    marks: {purpose: one-sided-inverse, capability: apply, about: [lin.factor.one-sided], needs: [], world: two dimensions,
+      load: 1}
+    form: numbers
+    question: 'Let $T : \mathbb{Q} \to \mathbb{Q}^2$ be the map $T(x) = (3x, 2x)$. A linear map $R(a, b) = a + \beta b$,
+      with a rational number $\beta$, satisfies $R(T(x)) = x$ for all $x$.'
+    rows:
+    - What is $\beta$?
+    - What is $R(5, 3)$?
+    answer:
+    - -1
+    - 2
+    explanation: The condition is $3x + 2\beta x = x$ for all $x$, so $\beta = -1$. Then $R(5, 3) = 5 - 3 = 2$. The vector
+      $(5, 3)$ is not a value of $T$, and $R$ says something there too.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/FromWhatYouKnow.lean
+      declaration: Arche.Drills.Items.FromWhatYouKnow.undo_afterwards
+      scope: R(T(x)) = x holds for all rational x exactly if β = -1, and then R(5, 3) = 2. It is proved too that R(T(x))
+        = 3x + 2βx and that (5, 3) is not a value of T.
+  - id: dev.lin.rank.factor.from-what-you-know/one-side-enough
+    marks: {purpose: one-sided-inverse, capability: explain, about: [lin.factor.one-sided], needs: [], world: any vector
+        space, load: 2, belief: A map that undoes $T$ on one side undoes it on the other side too.}
+    form: choice
+    many: true
+    question: 'Let $T : V \to Y$ and $R : Y \to V$ be linear maps between vector spaces over a field with $R(T(v)) = v$
+      for all $v$ in $V$. In which cases does it follow that $T(R(y)) = y$ for all $y$ in $Y$?'
+    options:
+    - whenever $T$ is surjective
+    - whenever $V$ and $Y$ have finite dimension
+    - whenever $\dim V = \dim Y = 4$
+    - whenever $V = Y$
+    answer:
+    - 0
+    - 2
+    explanation: 'From the equation $T$ is injective. If it is also surjective, then $R = T^{-1}$. This is the case if both
+      spaces have dimension $4$. The other two cases can fail. For finite dimension take $V = \mathbb{Q}$, $Y = \mathbb{Q}^2$,
+      $T(x) = (x, 0)$ and $R(a, b) = a$: then $T(R(0, 1)) = (0, 0)$. For $V = Y$ take all sequences $(a_0, a_1, a_2, \dots)$
+      of rational numbers. Let $T$ move every entry one place to the right and write $0$ in front, and let $R$ move every
+      entry one place to the left. Then $T(R(a))$ has $0$ in place of $a_0$.'
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/FromWhatYouKnow.lean
+      declaration: Arche.Drills.Items.FromWhatYouKnow.one_side_enough
+      scope: For vector spaces over any field, R(T(v)) = v for all v implies that T is injective. If T is surjective, or
+        if both dimensions are 4, then T(R(y)) = y for all y follows, and a surjective T has R as its inverse. Over every
+        field it does not follow for finite dimension in general, nor for V = Y in general, by the two examples of the explanation,
+        with T moving all sequences to the right and R moving them to the left.

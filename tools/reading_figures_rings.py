@@ -578,3 +578,82 @@ with Fig("plane", 150) as f:
     f.path("M82 80A28 28 0 1 0 138 80A28 28 0 1 0 82 80", "h")
     f.text(30, 72, "_Y_ = 0", "start", 13)
     f.text(184, 28, "_X_ = 1", "start", 13)
+
+
+# ---------------------------------------------------------------- How many elements does a basis have?
+folder("dev.mod.free.rank.how-many")
+
+with Fig("hotel", 150) as f:
+    room = lambda n: 18 + 31 * n
+    for n in range(4):
+        f.path(f"M{room(n)} 28L{room(2 * n)} 70", "l")
+        f.path(f"M{room(n)} 122L{room(2 * n + 1)} 80", "h")
+    for n in range(4):
+        f.dot(room(n), 22, "a", 5); f.dot(room(n), 128, "b", 5)
+        f.text(room(n), 13, str(n), size=11); f.text(room(n), 147, str(n), size=11)
+    for n in range(8):
+        f.dot(room(n), 75, "a" if n % 2 == 0 else "b", 5)
+        f.text(room(n), 66 if n % 2 else 91, str(n), size=11)
+    for y, n in ((22, 4), (128, 4)):
+        f.text(room(n), y + 3, "…")
+
+with Fig("back", 120) as f:
+    for n in range(4):
+        f.path(f"M{room(2 * n)} 30L{room(n)} 92", "l")
+    for n in range(8):
+        f.dot(room(n), 25, "a" if n % 2 == 0 else "c", 5 if n % 2 == 0 else 4)
+        f.text(room(n), 14, str(n), size=11)
+    for n in range(4):
+        f.dot(room(n), 97, "a", 5); f.text(room(n), 116, str(n), size=11)
+    f.text(room(4), 100, "…"); f.text(172, 80, "_p_", "start")
+
+
+# ---------------------------------------------------------------- Can a space be found again in its ring of functions?
+folder("dev.ring.points.functions.a-space-from-its-ring")
+
+# The subsets of {1, 2, 3}; the smaller the set of zeros, the higher the ideal.
+with Fig("cube", 176) as f:
+    subsets = [frozenset(n for n in (1, 2, 3) if m >> (n - 1) & 1) for m in range(8)]
+    rank = {k: sorted((s for s in subsets if len(s) == k), key=sorted) for k in range(4)}
+    at = {s: (128 + 76 * (i - (len(r) - 1) / 2), 18 + 46 * k) for k, r in rank.items() for i, s in enumerate(r)}
+    for s in subsets:
+        for t in subsets:
+            if s < t and len(t) == len(s) + 1:
+                (x, y), (z, w) = at[s], at[t]
+                f.path(f"M{x:g} {y + 9:g}L{z:g} {w - 12:g}", "h")
+    for s, (x, y) in at.items():
+        f.text(x, y + 5, "∅" if not s else "{" + ", ".join(map(str, sorted(s))) + "}", size=13)
+
+f1, f2, f3 = (lambda t: max(0, 1 - 2 * t)), (lambda t: max(0, 1 - abs(4 * t - 2))), (lambda t: max(0, 2 * t - 1))
+px = lambda t: 18 + 220 * t
+py = lambda v: 106 - 84 * v
+
+
+def unit(f):
+    f.path(f"M{px(0)} {py(0)}H{px(1)}", "h")
+    for t, s in ((0, "0"), (.5, "½"), (1, "1")):
+        f.text(px(t), 124, s, size=12)
+
+
+with Fig("tents", 132) as f:
+    unit(f)
+    for g, t, n in ((f1, 0, 1), (f2, .5, 2), (f3, 1, 3)):
+        f.path("M" + "L".join(f"{px(u):g} {py(g(u)):g}" for u in (0, .25, .5, .75, 1) if g(u) or abs(u - t) <= .5), "l")
+        f.text(px(t), 14, f"_f_{'₁₂₃'[n - 1]}", size=13)
+
+with Fig("squares", 132) as f:
+    unit(f)
+    ts = [i / 120 for i in range(121)]
+    h = [f1(t) ** 2 + f2(t) ** 2 + f3(t) ** 2 for t in ts]
+    assert min(h) > .19
+    f.path("M" + "L".join(f"{df.n1(px(t))} {df.n1(py(v))}" for t, v in zip(ts, h)), "l")
+    f.text(px(.5), 14, "_h_", size=13)
+
+with Fig("end", 116) as f:
+    for row, vals in enumerate(((1, 2, 0, 1), (0, 1, 1, 2, 0, 1), (2, 0, 1, 1, 2, 1, 0, 1))):
+        y = 30 + 34 * row
+        f.path(f"M12 {y}H236", "h")
+        for n in range(10):
+            v = vals[n] if n < len(vals) else 0
+            f.dot(18 + 22 * n, y - 9 * v, "a" if v else "c", 3.4 if v else 2.6)
+        f.text(238, y + 4, "…", "start")

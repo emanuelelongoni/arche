@@ -677,3 +677,45 @@ with Fig("harmonic", 200) as f:
         f.dot(*p); label(f, p, s, *d)
     for p, s in ((P, "_P_"), (Q, "_Q_"), (R, "_R_"), (S, "_S_")):
         f.dot(*p, "b"); label(f, p, s, 0, 20)
+
+
+# ---------------------------------------------------------------- how much of a projective map must one know?
+page("dev.geo.infinity.frames.boat-in-the-painting")
+shot = lambda u, v: (80 * u / (1 + u), (20 * u + 60 * v) / (1 + u))     # the photograph, from the fractions of width and height
+assert [shot(*p) for p in ((0, 0), (1, 0), (1, 1), (0, 1), (1 / 3, 1 / 3))][:4] == [(0, 0), (40, 10), (40, 40), (0, 60)] and math.dist(shot(1 / 3, 1 / 3), (20, 20)) < 1e-9
+
+
+def boat(f, p, k=1):
+    x, y = p
+    f.path("M" + "L".join(f"{x + k * a:.1f} {y + k * b:.1f}" for a, b in ((-9, 0), (9, 0), (5, 6), (-5, 6))) + "Z", "l")
+    f.line(x, y, x, y - 13 * k); f.path(f"M{x:.1f} {y - 13 * k:.1f}L{x + 8 * k:.1f} {y - 3 * k:.1f}H{x:.1f}", "l")
+
+
+def frame(f, T, names):
+    P = [T(*p) for p in ((0, 0), (1, 0), (1, 1), (0, 1))]
+    for i in range(4):
+        f.line(*P[i], *P[(i + 1) % 4])
+    dashed(f, P[0], P[2]); dashed(f, P[1], P[3])
+    for p, s, d in zip(P, names, ((-13, 12), (14, 12), (14, -4), (-13, -4))):
+        f.dot(*p); label(f, p, s, *d)
+    boat(f, T(1 / 3, 1 / 3))
+
+
+with Fig("photo", 206) as f:
+    frame(f, lambda u, v: (62 + 2.9 * shot(u, v)[0], 190 - 2.9 * shot(u, v)[1]), ("_A_′", "_B_′", "_C_′", "_D_′"))
+with Fig("front", 160) as f:
+    frame(f, lambda u, v: (36 + 178 * u, 140 - 118 * v), ("_A_", "_B_", "_C_", "_D_"))
+
+# The lens and the two planes, seen along their common direction; m and m' are free.
+with Fig("lens", 170) as f:
+    O, m, n = (28, 146), (math.cos(1.2), -math.sin(1.2)), (math.cos(.12), -math.sin(.12))
+    p, q_p = 56, 104
+    at = lambda x, y: (O[0] + x * m[0] + y * n[0], O[1] + x * m[1] + y * n[1])
+    f.line(*at(-14, q_p), *at(128, q_p)); f.line(*at(p, -18), *at(p, 178))
+    f.line(*O, *at(0, q_p), "h"); f.line(*O, *at(p, 0), "h")
+    t = 108                                  # the point t of E and its image q / t on E'
+    P, Q = at(t, q_p), at(p, p * q_p / t)
+    assert abs((P[0] - O[0]) * (Q[1] - O[1]) - (P[1] - O[1]) * (Q[0] - O[0])) < 1e-6
+    f.line(*O, *P, "h")
+    f.dot(*O, "c"); f.dot(*P); f.dot(*Q, "b")
+    label(f, O, "lens", 0, 20, size=13); label(f, at(128, q_p), "_E_", 14, 6); label(f, at(p, 178), "_E_′", 0, 20)

@@ -2,13 +2,13 @@
 
 By Opus 5.6. Four theorems, chosen by hand as promising, and three that were looked at and left alone. Subagents running Opus 5.6 wrote the Lean certificates. No independent review has happened.
 
-**About the literature.** The search saw excerpts of the sources through a search engine, not the papers. Where this record says that a source has an idea, it rests on such an excerpt.
+**About the literature.** Sources marked *read* were opened at the passage in question. For the others we saw only excerpts or reports by other authors.
 
 | Theorem | Gain | Literature | Relation to the recorded proof |
 |---|---|---|---|
 | Automorphisms of the symmetric groups | A reason in place of a check | known | same plan, different middle |
 | Subgroups of prime power order | More for the same work | known | same plan, different middle |
-| Steiner and Lehmus | Why it cannot be simpler | same question treated; not read | same plan, different middle |
+| Steiner and Lehmus | Why it cannot be simpler | known | same plan, different middle |
 | Pick, for every lattice polygon | Where the theorem ends | known | a different idea |
 
 ## 1. The automorphisms of the symmetric groups
@@ -23,7 +23,7 @@ By Opus 5.6. Four theorems, chosen by hand as promising, and three that were loo
 
 **Relation.** The two proofs have the same first and last step, and differ in how they recognise transpositions. The count needs only the size of a class. The drawing needs only products of two elements.
 
-**Literature: known.** A note by Jon McCammond, "The exceptional symmetry", recognises transpositions by "the order of $xy$ is either 1, 2, or 3".
+**Literature: known.** Lemma 2 of Jon McCammond's note ["The exceptional symmetry"](https://web.math.ucsb.edu/~jon.mccammond/papers/out-sym-6.pdf) (*read*) is this proof, with the same drawings. We found it after ours was written. The choice of drawings there is neater: two cycles through all $2k$ points give order $k$, and a path through $2k+1$ points gives order $2k+1$, so one sees at once that $k\le3$ and $n=2k$.
 
 **In the library:** `grp.permutations.products-of-two-conjugate-involutions` with its proof, `grp.permutations.aut-of-sn.proof-transpositions-by-orders-of-products` and its comparison. All with certificates. A computation for $n\le9$ agrees.
 
@@ -39,7 +39,7 @@ By Opus 5.6. Four theorems, chosen by hand as promising, and three that were loo
 
 **Relation.** The same action on the same set. Only the arithmetic in the middle is replaced, by a comparison.
 
-**Literature: known.** The theorem is due to Frobenius. "Excursions in Group Theory" ([arXiv 1210.7958](https://arxiv.org/abs/1210.7958)) and [an answer on Mathematics Stack Exchange](https://imathworks.com/math/math-wielandts-proof-of-sylows-theorem/) make the comparison with the cyclic group. Sambale's "Pseudo Sylow numbers" ([arXiv 1812.08988](https://arxiv.org/abs/1812.08988)) says that the theorem is usually proved by Wielandt's argument.
+**Literature: known.** The theorem is due to Frobenius. "Excursions in Group Theory" ([arXiv 1210.7958](https://arxiv.org/abs/1210.7958), Theorem 10.2, *read*) has the whole argument, the comparison with the cyclic group included, and so does [an answer on Mathematics Stack Exchange](https://imathworks.com/math/math-wielandts-proof-of-sylows-theorem/) (excerpt). G. R. Robinson's note "Cauchy's theorem and Sylow's theorem from the cyclic case", *American Mathematical Monthly* 118 (2011), 448–449, announces the same idea in its title; we could not read it. Sambale's "Pseudo Sylow numbers" ([arXiv 1812.08988](https://arxiv.org/abs/1812.08988)) says that the theorem is usually proved by Wielandt's argument.
 
 **In the library:** `grp.sylow.subgroups-of-prime-power-order-modulo-p` with its proof and certificate.
 
@@ -57,7 +57,7 @@ Everything except $b-a$ is positive. So the bisectors are equal exactly when the
 
 **Relation.** Both start from the length of a bisector. The recorded proof then compares two terms, and this one factors the difference. The factored form costs a longer calculation and gives the case of the exterior bisectors as well.
 
-**Literature: the same question is treated.** Conway and Ryba, "The Steiner–Lehmus angle-bisector theorem", *The Mathematical Gazette* 98 (2014), treat interior and exterior bisectors together and discuss what a direct proof could be. We could not read it, and our argument is probably close to theirs. Kellison ([arXiv 2112.11182](https://arxiv.org/abs/2112.11182)) has a direct proof checked by machine.
+**Literature: known.** The factorisation is Conway's, as quoted in [a discussion on MathOverflow](https://mathoverflow.net/questions/30702/) (*read*): with other letters it is our $(b-a)Q$. So is the conclusion. [Wikipedia](https://en.wikipedia.org/wiki/Steiner%E2%80%93Lehmus_theorem) (*read*) reports his argument that no proof can only chase equalities, because the theorem fails over other fields, and also when negative numbers are allowed as sides. The full account is Conway and Ryba, "The Steiner–Lehmus angle-bisector theorem", *The Mathematical Gazette* 98 (2014), which we could not read. We have not seen the triangle with sides $19+\sqrt{41}$, $50$, $40$ elsewhere, but that exterior bisectors can be equal in a scalene triangle is classical. Kellison ([arXiv 2112.11182](https://arxiv.org/abs/2112.11182)) has a direct proof checked by machine.
 
 **In the library:** `geo.triangles.steiner-lehmus.proof-by-factoring-the-difference`, its comparison, and the refuted claim `geo.triangles.false-exterior-bisectors` with its witness. All with certificates.
 
@@ -77,7 +77,7 @@ Everything except $b-a$ is positive. So the bisectors are equal exactly when the
 
 **Relation.** A different idea. The recorded proof uses a half turn too: it doubles the triangle into a parallelogram. That is the same symmetry, used on the whole figure instead of on each edge.
 
-**Literature: known.** Christian Blatter, "Another proof of Pick's area theorem", *Mathematics Magazine* 70 (1997), p. 200, uses the flow of heat. [arXiv 2603.23095](https://arxiv.org/abs/2603.23095) has a similar proof with water. That faces with a centre of symmetry are enough in higher dimension is credited to Barvinok in lectures of Robins; Gravin, Robins and Shiryaev (2012) go further.
+**Literature: known.** Christian Blatter, "Another proof of Pick's area theorem", *Mathematics Magazine* 70 (1997), p. 200, uses the flow of heat (excerpt). Appendix W of [arXiv 2603.23095](https://arxiv.org/abs/2603.23095) (*read*) gives the same proof with water, half turns about the middle of an edge included, and remarks that heat makes it exact. That faces with a centre of symmetry are enough in higher dimension is credited to Barvinok in lectures of Robins (excerpt); Gravin, Robins and Shiryaev (2012) go further.
 
 **Not in the library.** The certificate would need the divergence theorem for polygons, which we did not have in Lean. By the rule of the programme the proof stays here.
 

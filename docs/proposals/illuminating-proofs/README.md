@@ -27,7 +27,7 @@ A run takes one theorem from the queue and ends with a record, whether or not it
 
 1. **Read** every recorded proof. For each, write in one sentence what makes it work, and mark the step that a reader would accept without seeing why.
 2. **Look for a better proof** before searching the literature, and note what was tried.
-3. **Search the literature**, and give the finding one of two names. *Known*: a source has the idea; link it, and say if only an excerpt could be read. *Not found*: say where the search looked. A run never writes "new". Only a person who knows the field can say that, and even *not found* is a reason to ask one.
+3. **Search the literature**, and give the finding one of two names. *Known*: a source has the idea; open it, link it, and say if only an excerpt could be read. In the trial, excerpts alone made two of the four look less known than they are. *Not found*: say where the search looked. A run never writes "new". Only a person who knows the field can say that, and even *not found* is a reason to ask one.
 4. **Write it down** in the form of the library: a proof, with its Lean certificate, and a comparison. If no certificate is possible yet, the proof stays in the record and does not become an atom.
 5. **Say how the proofs are related**, in the comparison. Which step do they share? What does each need that the others do not? How far does each one reach? Then one verdict: *the same proof in other words*, *the same plan with a different middle*, or *a different idea*.
 6. **Close the entry** in the queue, add entries the work has suggested, and open a pull request.
@@ -63,9 +63,9 @@ It fits the weekly run proposed for permanent programmes ([pull request 1538](ht
 
 ## What the first trial says about the programme
 
-Four theorems gave four gains, but they were picked by hand as promising. Expect less from a queue. We claim nothing as new: for three of the four a source has the idea, and for the fourth a source treats the same question and could not be read. The gain was for the library, in one case a theorem it had proved without noticing.
+Four theorems gave four gains, but they were picked by hand as promising. Expect less from a queue. Nothing found was new: for each of the four a source has the idea, in two cases with nearly the same argument. The gain was for the library, in one case a theorem it had proved without noticing.
 
-Two open questions came out of it:
+Two questions came out of it:
 
-- Frobenius's theorem says that for a divisor $d$ of the order of a finite group, the number of solutions of $x^d=e$ is a multiple of $d$. For subgroups of prime power order, comparing with a cyclic group was enough. Is there a proof of Frobenius's theorem by such a comparison? The theorem is not in the library.
+- Frobenius's theorem says that for a divisor $d$ of the order of a finite group, the number of solutions of $x^d=e$ is a multiple of $d$. For subgroups of prime power order, comparing with a cyclic group was enough. Is there a proof of Frobenius's theorem in the same spirit? There is: [David Speyer](https://sbseminar.wordpress.com/2015/09/05/a-counting-argument-for-frobenius-theorem/) lets the group act on its subsets with $d$ elements, and the arithmetic that is left is a count of necklaces, that is, of subsets of cyclic groups. The post suspects that a shorter proof is hidden in it. The theorem is not in the library. Adding it with this proof is a natural first item.
 - Comparing with a case where the answer is known, when the unknown part depends only on size, may be a technique that deserves an atom of its own. One use is not enough to say.

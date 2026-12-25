@@ -46,6 +46,7 @@ import Arche.Drills.Items.ProductSubgroup
 import Arche.Drills.Items.Reading
 import Arche.Drills.Items.ReadingShare
 import Arche.Drills.Items.SameSize
+import Arche.Drills.Items.SixteenMatrices
 import Arche.Drills.Items.ThreeHeights
 import Arche.Drills.Items.Torsor
 import Arche.Drills.Items.Tower
@@ -272,6 +273,7 @@ import Arche.Drills.Items.EverySetDecided
 import Arche.Drills.Items.SettlingDown
 import Arche.Drills.Items.TheDogIsHome
 import Arche.Drills.Items.WhenIIsAdmitted
+import Arche.Drills.Items.NowhereToMeet
 import Arche.Drills.Items.SeaAndGarden
 import Arche.Drills.Items.NoNumberToDivide
 import Arche.Drills.Items.SevenTrees

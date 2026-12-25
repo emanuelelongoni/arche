@@ -188,6 +188,15 @@ function setWith(text: string, pieces: Piece[], words = esc): string {
   }
   return out + words(text.slice(at));
 }
+/** A part of a text whose pieces are known. It must not cut through one. */
+export function sliceToHtml(source: string, pieces: Piece[], from: number, to: number): string {
+  const inside = pieces.filter((p) => p.from >= from && p.to <= to).map((p) => {
+    // A displayed formula has a line of its own already.
+    const line = (at: number) => p.display && at >= from && at < to && source[at] === "\n";
+    return { ...p, from: p.from - from - (line(p.from - 1) ? 1 : 0), to: p.to - from + (line(p.to) ? 1 : 0) };
+  });
+  return setWith(source.slice(from, to), inside, (s) => esc(s).replace(/\n/g, "<br>"));
+}
 export const wordsToHtml = (source: string): string =>
   source
     .trim()

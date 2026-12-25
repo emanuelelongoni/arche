@@ -9,7 +9,7 @@ There is one file for each tree of the plan, `<tree>.yaml`, and one for its step
 - `drill: <id>`, a drill of [library/drills](../drills);
 - `check: <reading>.check-NN`, an older exercise of the reading. Only a choice, a table and a single number can be asked here.
 
-`say` puts a sentence before the question where the question leans on its own page. `needs` names what a question asks for beyond the readings before it, from [background.yaml](../drills/background.yaml). For a drill its own marks say so. A reader who has said that they lack it is not asked that question.
+`say` puts a sentence before the question where the question leans on its own page. `needs` names what a question asks for beyond the readings before it, from [background.yaml](../drills/background.yaml). A drill has marks of its own, which count too. But they leave out what its page assumes, and here nobody has opened the page: so `needs` adds that. A reader who has said that they lack it is not asked that question.
 
 What a reading needs is not repeated here. It comes from the plan, `docs/proposals/levels/designs`.
 

@@ -46,7 +46,7 @@ export function nextData(): NextData {
   const used = new Set<string>();
   const list = readings.map((r, i) => {
     const questions = r.questions.map((q) => {
-      const needs = q.drill ? drillNeeds(q.drill) : (q.needs ?? []);
+      const needs = [...new Set([...(q.drill ? drillNeeds(q.drill) : []), ...(q.needs ?? [])])];
       needs.forEach((n) => used.add(n));
       return { id: q.check ?? q.drill!, guess: guessOf(questionOf(q)), needs };
     });

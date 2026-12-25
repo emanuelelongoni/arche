@@ -1,77 +1,122 @@
-// Runs the reviewer on the answers with known faults in docs/proposals/ai-review/cases.yaml.
+// Runs the reviewer on the answers with known faults in docs/proposals/ai-review.
 //   node scripts/eval-review.mjs                      says what would be sent and what it may cost; asks no model
 //   node scripts/eval-review.mjs --go                 asks Claude, with ANTHROPIC_API_KEY or the sign-in of `ant auth login`
-//     --model claude-haiku-5-5  --effort low|medium|high  --repair  --runs 3
-//     --only <exercise or answer>  --most 5 (dollars: nothing new is asked once that is spent)
-// The report goes to .evals/, which git ignores.
+//     --set cases|harder|slips|all  --only <exercise or answer>  --runs 3
+//     --model claude-haiku-5-5  --effort low|medium|high  --repair  --context
+//     --most 5 (dollars: nothing new is asked once that is spent)
+//   node scripts/eval-review.mjs --compare --go       the ways of asking in WAYS, one after the other, two runs each, stops at $30
+// The reports go to .evals/, which git ignores.
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { parseArgs } from "node:util";
 import { parse } from "yaml";
 import { exercise } from "../lib/review/exercise.ts";
 import { askFor, judge, MODEL } from "../lib/review/judge.ts";
-import { countOf, foundBy, PRICES, report } from "../lib/review/measure.ts";
+import { compared, countOf, dollars, foundBy, PRICES, report, slipsIn } from "../lib/review/measure.ts";
 
 const web = path.join(import.meta.dirname, "..");
 process.chdir(web);
 const { values: o } = parseArgs({
   options: {
-    go: { type: "boolean" }, repair: { type: "boolean" }, model: { type: "string", default: MODEL }, effort: { type: "string", default: "medium" },
-    runs: { type: "string", default: "3" }, only: { type: "string" }, most: { type: "string", default: "5" },
+    go: { type: "boolean" }, compare: { type: "boolean" }, repair: { type: "boolean" }, context: { type: "boolean" },
+    model: { type: "string", default: MODEL }, effort: { type: "string", default: "medium" }, set: { type: "string", default: "all" },
+    runs: { type: "string" }, only: { type: "string" }, most: { type: "string" },
   },
 });
-const runs = Number(o.runs);
-const most = Number(o.most);
-if (!(Number.isInteger(runs) && runs > 0 && most > 0 && ["low", "medium", "high"].includes(o.effort))) throw new Error("--runs, --most or --effort makes no sense");
-const price = PRICES[o.model];
-if (!price) throw new Error(`No price is known for ${o.model}, so the limit on spending could not be kept. Add it to lib/review/measure.ts.`);
-const dollars = (input, output) => (input * price[0] + output * price[1]) / 1e6;
+const runs = Number(o.runs ?? (o.compare ? 2 : 3));
+const most = Number(o.most ?? (o.compare ? 30 : 5));
+if (!(Number.isInteger(runs) && runs > 0 && most > 0 && ["low", "medium", "high"].includes(o.effort) && ["cases", "harder", "slips", "all"].includes(o.set))) throw new Error("--runs, --most, --effort or --set makes no sense");
 
-const cases = parse(readFileSync("../docs/proposals/ai-review/cases.yaml", "utf8"))
-  .flatMap((c) => c.answers.map((a) => ({ ...a, exercise: c.exercise })))
-  .filter((a) => !o.only || [a.id, a.exercise].includes(o.only));
-if (!cases.length) throw new Error("There is no such answer.");
-const jobs = Array.from({ length: runs }, (_, run) => cases.map((a) => ({ ...a, run: run + 1, x: exercise(a.exercise) }))).flat();
-for (const j of jobs) if (!j.x) throw new Error(`${j.exercise} is not in the library`);
+/** What --compare tries, on the harder answers unless it says otherwise. The first is what the site does now. */
+const WAYS = [
+  { name: "as on the site now" },
+  { name: "as on the site now, the easier answers", set: "cases" },
+  { name: "as on the site now, slips of the pen", set: "slips" },
+  { name: "always with the text before the exercise", context: true },
+  { name: "asked to repair", repair: true },
+  { name: "effort low", effort: "low" },
+  { name: "Opus 5.6", model: "claude-opus-5-6" },
+];
+const ways = (o.compare ? WAYS.map((w) => ({ set: "harder", ...w })) : [{ name: "", set: o.set, repair: o.repair, context: o.context, model: o.model, effort: o.effort }]).map((w) => ({ model: MODEL, effort: "medium", ...w }));
 
-// Four characters to a token is rough, and 4,000 tokens for each reply is a guess until it has been measured.
-const guess = dollars(jobs.reduce((n, j) => n + askFor(j.x, j.text).length / 4 + 1500, 0), jobs.length * 4000);
-console.log(`${jobs.length} reviews of ${cases.length} answers by ${o.model}, effort ${o.effort}${o.repair ? ", asked to repair" : ""}: about $${guess.toFixed(2)}, and never much more than $${most}.`);
+const read = (set) => parse(readFileSync(`../docs/proposals/ai-review/${set}.yaml`, "utf8")).flatMap((c) => c.answers.map((a) => ({ ...a, exercise: c.exercise })));
+const sets = { cases: read("cases"), harder: read("harder"), slips: read("slips") };
+sets.all = [...sets.cases, ...sets.harder, ...sets.slips];
+const library = new Map(sets.all.map((a) => [a.exercise, exercise(a.exercise)]));
+for (const [id, x] of library) if (!x) throw new Error(`${id} is not in the library`);
+
+for (const w of ways) {
+  if (!PRICES[w.model]) throw new Error(`No price is known for ${w.model}, so the limit on spending could not be kept. Add it to lib/review/measure.ts.`);
+  const answers = sets[w.set].filter((a) => !o.only || [a.id, a.exercise].includes(o.only));
+  w.jobs = Array.from({ length: runs }, (_, run) => answers.map((a) => ({ ...a, run: run + 1, x: library.get(a.exercise) }))).flat();
+  // Four characters to a token is rough. The easy answers took about 500 tokens for each reply; harder ones and more effort take more.
+  const reply = w.effort === "high" ? 3000 : 1500;
+  w.guess = dollars(w.model, { input: w.jobs.reduce((n, j) => n + askFor(j.x, j.text, w.context).length / 4 + 2000, 0), output: w.jobs.length * reply });
+}
+const all = ways.flatMap((w) => w.jobs);
+if (!all.length) throw new Error("There is no such answer.");
+for (const w of ways) if (w.jobs.length) console.log(`${w.jobs.length} reviews by ${w.model}, effort ${w.effort}${w.name ? `, ${w.name}` : [w.repair && ", asked to repair", w.context && ", with the text before the exercise"].filter(Boolean).join("")}: about $${w.guess.toFixed(2)}`);
+console.log(`${all.length} reviews in all: about $${ways.reduce((n, w) => n + w.guess, 0).toFixed(2)}, and never much more than $${most}.`);
 if (!o.go) {
-  console.log(`\nThe first request, without the rules:\n\n${askFor(jobs[0].x, jobs[0].text)}\n\nNothing was sent. Add --go to ask the model.`);
+  if (!o.compare) console.log(`\nThe first request, without the rules:\n\n${askFor(all[0].x, all[0].text, ways[0].context)}`);
+  console.log("\nNothing was sent. Add --go to ask the model.");
   process.exit(0);
 }
 
 const { default: Anthropic } = await import("@anthropic-ai/sdk");
-const client = new Anthropic({ maxRetries: 4 });
-const results = [];
+const client = new Anthropic({ maxRetries: 8 });
 let spent = 0;
+let failures = 0;
 let stopped = "";
-const queue = [...jobs];
-const worker = async () => {
-  for (let j = queue.shift(); j && !stopped; j = queue.shift()) {
-    if (spent >= most) return void (stopped = `the limit of $${most} was reached`);
-    const from = Date.now();
-    try {
-      const said = await judge(client, j.x, j.text, { model: o.model, effort: o.effort, repair: o.repair });
-      spent += dollars(said.used.input, said.used.output);
-      results.push({ id: j.id, exercise: j.exercise, run: j.run, label: j.label, fault: j.fault, said, found: foundBy(j, said), seconds: (Date.now() - from) / 1000 });
-      console.log(`${j.id} ${j.run}: ${results.at(-1).found}`);
-    } catch (e) {
-      stopped = `${j.id}: ${e.message}`;
-    }
-  }
-};
-await Promise.all(Array.from({ length: 4 }, worker));
 
-if (results.length) {
-  const about = { model: o.model, effort: o.effort, repair: !!o.repair, asked: jobs.length, spent, stopped, when: new Date().toISOString() };
-  mkdirSync(".evals", { recursive: true });
-  const name = `.evals/${about.when.slice(0, 16).replace(":", "")}-${o.model.replaceAll("/", "-")}-${o.effort}${o.repair ? "-repair" : ""}`;
-  writeFileSync(`${name}.json`, JSON.stringify({ about, results }, null, 1));
-  writeFileSync(`${name}.md`, report(about, results));
-  console.log(`\n${countOf(results)}\nSpent: $${spent.toFixed(2)}. Report: web/${name}.md`);
+async function run(w) {
+  const results = [];
+  const before = spent;
+  const queue = [...w.jobs];
+  const worker = async () => {
+    for (let j = queue.shift(); j && !stopped; j = queue.shift()) {
+      if (spent >= most) return void (stopped = `the limit of $${most} was reached`);
+      const from = Date.now();
+      try {
+        const said = await judge(client, j.x, j.text, w);
+        spent += dollars(w.model, said.used);
+        results.push({ id: j.id, exercise: j.exercise, run: j.run, label: j.label, fault: j.fault, either: j.either, said, found: foundBy(j, said), slips: slipsIn(j, said), seconds: (Date.now() - from) / 1000 });
+        console.log(`${j.id} ${j.run}: ${results.at(-1).found}`);
+      } catch (e) {
+        // A wrong key or request will not get better. Anything else may pass, but not for ever.
+        console.error(`${j.id} ${j.run}: ${e.message}`);
+        if ([400, 401, 403, 404].includes(e.status) || ++failures >= 10) stopped = `${j.id}: ${e.message}`;
+      }
+    }
+  };
+  await Promise.all(Array.from({ length: 8 }, worker));
+  const about = { name: w.name, model: w.model, effort: w.effort, repair: !!w.repair, context: !!w.context, asked: w.jobs.length, spent: spent - before, stopped, when: new Date().toISOString() };
+  return { about, results };
 }
+
+const done = [];
+/** Written after each way of asking, so that nothing is lost if the program is stopped. */
+function save(name) {
+  mkdirSync(".evals", { recursive: true });
+  const kept = done.filter((d) => d.results.length);
+  if (!kept.length) return;
+  writeFileSync(`.evals/${name}.json`, JSON.stringify(o.compare ? kept : kept[0], null, 1));
+  const table = compared(kept.map((d) => ({ name: d.about.name || d.about.model, spent: d.about.spent, results: d.results })));
+  writeFileSync(`.evals/${name}.md`, `${o.compare ? `# Ways of asking compared, ${name.slice(0, 10)}\n\n${table}\n\n"By hand" means that the reviewer objected, but a program cannot tell whether it named our fault. Runs stand side by side.\n\n` : ""}${kept.map((d) => report(d.about, d.results)).join("\n\n")}`);
+  return table;
+}
+const at = new Date().toISOString().slice(0, 16).replace(":", "");
+const name = o.compare ? `${at}-compare` : `${at}-${o.model.replaceAll("/", "-")}-${o.effort}${o.repair ? "-repair" : ""}${o.context ? "-context" : ""}`;
+let table;
+for (const w of ways) {
+  if (!w.jobs.length || stopped) continue;
+  if (w.name) console.log(`\n${w.name}`);
+  const d = await run(w);
+  done.push(d);
+  table = save(name) ?? table;
+  if (d.results.length) console.log(countOf(d.results));
+}
+if (table) console.log(`\n${o.compare ? `${table}\n\n` : ""}Spent: $${spent.toFixed(2)}. Report: web/.evals/${name}.md and .json`);
 if (stopped) {
   console.error(`Stopped early: ${stopped}`);
   process.exit(1);

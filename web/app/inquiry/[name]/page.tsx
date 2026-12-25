@@ -43,12 +43,8 @@ export default async function InquiryPage({ params }: Props) {
   const work = assignments(q.name);
   return (
     <>
-      <Header home={`/?in=${q.name}`}>
+      <Header map={`/map?in=${q.name}`}>
         <nav className="crumbs" aria-label="Where you are">
-          <Link href={`/?in=${q.name}`} className="crumbs__last">
-            Back to the crown
-          </Link>
-          <i aria-hidden="true" className="crumbs__last" />
           <Link href={`/plan/${q.tree}#${q.name}`}>{tree.title}</Link>
         </nav>
       </Header>

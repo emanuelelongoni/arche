@@ -1,20 +1,7 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
+import { GoTo } from "./GoTo";
 import { Own } from "./study/Own";
-
-/** design/brand/mark.svg: two equal circles, each through the middle of the other, and the leaf they share. */
-export function Mark() {
-  return (
-    <svg viewBox="-77 -52 154 104" width="37" height="25" aria-hidden="true">
-      <g fill="none" stroke="var(--moss)" strokeWidth="3.6">
-        <circle cx="-25" r="50" />
-        <circle cx="25" r="50" />
-      </g>
-      <path d="M0 -43.3A50 50 0 0 0 0 43.3Z" fill="var(--moss)" />
-      <path d="M0 -43.3A50 50 0 0 1 0 43.3Z" fill="var(--canopy-deep)" />
-    </svg>
-  );
-}
 
 /** The name in outlines of Newsreader italic, with a leaf for its macron: design/brand/wordmark.svg. */
 function Name() {
@@ -26,14 +13,15 @@ function Name() {
   );
 }
 
-export function Header({ children, home = "/" }: { children?: ReactNode; home?: string }) {
+/** At the top of every page: the way home, where one is, the way to anywhere by name, and the map, opened at this place. */
+export function Header({ children, map = "/map" }: { children?: ReactNode; map?: string }) {
   return (
     <header className="top">
-      <Link href={home} prefetch={false} className="top__home" aria-label="Archē, to the crown">
-        <Mark />
+      <Link href="/" prefetch={false} className="top__home" aria-label="Archē, to the front page">
         <Name />
       </Link>
       {children}
+      <GoTo map={map} />
       <Own />
     </header>
   );

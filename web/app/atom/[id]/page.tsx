@@ -116,7 +116,7 @@ export default async function AtomPage({ params, searchParams }: Props) {
   const devs = shownIn(id);
   const plans = [...gathered().values()].filter((d) => d.has(id));
   const inCrown = devs[0]?.id ?? plans[0]?.id;
-  const crown = inCrown ? `/?at=${inCrown}` : "/";
+  const crown = inCrown ? `/map?at=${inCrown}` : "/map";
   const reading = from ? developments().get(from) : undefined;
   const places = entriesOf(id);
   const requires = [...new Map((a.requires ?? []).flatMap((r) => (r && hasAtom(r.atom) ? [[r.atom, r.reason] as const] : [])))];
@@ -161,9 +161,9 @@ export default async function AtomPage({ params, searchParams }: Props) {
 
   return (
     <>
-      <Header home={crown}>
+      <Header map={crown}>
         <nav className="crumbs" aria-label="Where you are">
-          <Link href={back}>{reading ? "Back to the reading" : "Back to the crown"}</Link>
+          <Link href={back}>{reading ? "Back to the reading" : "On the map"}</Link>
           {reading && (
             <>
               <i aria-hidden="true" className="crumbs__last" />

@@ -11,7 +11,7 @@ export function Search() {
   const [failed, setFailed] = useState(false);
   const box = useRef<HTMLInputElement>(null);
   useEffect(() => {
-    setQ(new URLSearchParams(location.search).get("q") ?? "");
+    setQ((location.pathname === "/find" && new URLSearchParams(location.search).get("q")) || "");
     box.current?.focus({ preventScroll: true });
   }, []);
   useEffect(() => {
@@ -19,7 +19,7 @@ export function Search() {
     const words = q.trim();
     const stop = new AbortController();
     const wait = setTimeout(() => {
-      window.history.replaceState(null, "", words ? `/find?${new URLSearchParams({ q: words })}` : "/find");
+      if (location.pathname === "/find") window.history.replaceState(null, "", words ? `/find?${new URLSearchParams({ q: words })}` : "/find");
       if (!words) return setFound(null);
       fetch(`/api/places?${new URLSearchParams({ q: words, n: "60" })}`, { signal: stop.signal })
         .then((r) => (r.ok ? r.json() : Promise.reject(new Error(String(r.status)))))

@@ -45,7 +45,7 @@ function address(data: CrownIn, panel: Panel, middle: number | null, at: string 
   }
   if (middle !== null && !(typeof panel === "object" && panel?.type === "question")) q.set("middle", data.inquiries[middle].id);
   if (at) q.set("view", at);
-  return q.size ? `/?${q}` : "/";
+  return q.size ? `/map?${q}` : "/map";
 }
 
 export function Crown({ data, children }: { data: CrownIn; children: ReactNode }) {
@@ -90,7 +90,7 @@ export function Crown({ data, children }: { data: CrownIn; children: ReactNode }
     const upright = window.matchMedia("(max-aspect-ratio: 4/5)");
     const start = () => {
       const first = !engine.current;
-      const search = first ? window.location.search : address(data, now.current, engine.current!.middle, engine.current!.where()).slice(1);
+      const search = first ? window.location.search : address(data, now.current, engine.current!.middle, engine.current!.where()).slice("/map".length);
       stop();
       const { panel: at, middle: root, at: view } = asked(data, search);
       const settle = () => window.history.replaceState(window.history.state, "", address(data, now.current, e.middle, e.where()));

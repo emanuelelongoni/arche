@@ -13,7 +13,7 @@ const said = (page: Page) => page.getByRole("complementary", { name: "What is ch
 test("every subject has its name on the first page, on a screen and on a phone", async ({ browser }) => {
   for (const viewport of [{ width: 1440, height: 900 }, { width: 390, height: 844 }]) {
     const page = await browser.newPage({ viewport });
-    await page.goto("/");
+    await page.goto("/map");
     await still(page);
     const names = await crown(page, (c) => c.told.filter((t) => t.alpha > 0.9).map((t) => t.text));
     expect(names).toHaveLength(16);
@@ -25,7 +25,7 @@ test("every subject has its name on the first page, on a screen and on a phone",
 });
 
 test("each level is one press away", async ({ page }) => {
-  await page.goto("/");
+  await page.goto("/map");
   for (const name of ["Treatises", "Inquiries", "Readings", "Subjects"]) {
     await level(page, name).click();
     await expect(level(page, name)).toHaveAttribute("aria-pressed", "true");
@@ -46,7 +46,7 @@ test("each level is one press away", async ({ page }) => {
 test("on a sharp screen an inquiry answers where it stands, and leads to its readings and its neighbours", async ({ browser }) => {
   const context = await browser.newContext({ viewport: { width: 1280, height: 800 }, deviceScaleFactor: 2 });
   const page = await context.newPage();
-  await page.goto("/?in=fibres");
+  await page.goto("/map?in=fibres");
   await still(page);
   await expect(said(page).getByRole("link", { name: "Why do all the cosets of a subgroup have the same size?" })).toHaveAttribute("href", /^\/read\//);
   await expect(said(page).getByText("Goes on to")).toBeVisible();
@@ -60,17 +60,17 @@ test("on a sharp screen an inquiry answers where it stands, and leads to its rea
 });
 
 test("the way back from a reading leads to where it stands", async ({ page }) => {
-  await page.goto("/?in=fibres");
+  await page.goto("/map?in=fibres");
   const link = said(page).locator('a[href^="/read/"]').first();
   const href = (await link.getAttribute("href"))!;
   await link.click();
   await expect(page).toHaveURL(new RegExp(href.replaceAll(".", "\\.")));
-  await page.getByRole("link", { name: "Back to the crown" }).click();
+  await page.getByRole("link", { name: "Map", exact: true }).click();
   await expect(said(page).getByRole("heading", { level: 2 })).toHaveText("Uniform fibres");
 });
 
 test("the arrow keys go from inquiry to inquiry", async ({ page }) => {
-  await page.goto("/");
+  await page.goto("/map");
   await still(page);
   await page.locator(".crown canvas").focus();
   await page.keyboard.press("ArrowRight");

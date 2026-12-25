@@ -1,0 +1,98 @@
+import { expect, test, type Page } from "@playwright/test";
+
+const heading = (page: Page) => page.locator("main h1");
+const at = async (page: Page, time: string) => page.clock.install({ time: new Date(time) });
+
+test.use({ timezoneId: "Europe/Rome", viewport: { width: 1280, height: 800 } });
+
+test("the page turns at midnight where the reader is, but not under their hands", async ({ page }) => {
+  await at(page, "2026-12-26T23:58:00+01:00");
+  await page.goto("/");
+  await expect(heading(page)).toHaveText(/Every window/);
+  await page.clock.fastForward("03:00");
+  await expect(heading(page)).toHaveText(/The black triangle/);
+  await page.getByRole("button", { name: "Cut it up" }).click();
+  await page.clock.fastForward("24:00:00");
+  await expect(page.getByText("A new day has begun.")).toBeVisible();
+  await expect(heading(page)).toHaveText(/The black triangle/);
+  await page.getByRole("button", { name: "Turn the page" }).click();
+  await expect(heading(page)).toHaveText(/You and your friend/);
+});
+
+test("a past day is found in the calendar, and a day to come is not shown", async ({ page }) => {
+  await at(page, "2026-12-29T12:00:00+01:00");
+  await page.goto("/");
+  await page.getByRole("button", { name: "Tuesday 29 December" }).click();
+  const sheet = page.getByRole("dialog", { name: "Choose a day" });
+  await expect(sheet.getByRole("link")).toHaveCount(5);
+  await sheet.getByRole("link", { name: /Friday 25 December/ }).click();
+  await expect(page).toHaveURL(/\/day\/2026-12-25$/);
+  await expect(heading(page)).toHaveText(/A map of the island/);
+  expect((await page.goto("/day/2199-01-01"))!.status()).toBe(404);
+  expect((await page.goto("/day/2026-12-24"))!.status()).toBe(404);
+});
+
+test("whoever wants their own work first gets it, where they were, and still finds the day", async ({ page }) => {
+  await page.goto("/read/dev.grp.cosets.lagrange.equal-cosets");
+  await page.waitForTimeout(300);
+  await page.goto("/");
+  await expect(page.getByText("You were reading")).toBeVisible();
+  await page.getByLabel("My own work first").check();
+  await expect(page.getByText("Go on where you were")).toBeVisible();
+  await expect(page.locator(".stage")).toHaveCount(0);
+  await page.reload();
+  await expect(page.getByText("Go on where you were")).toBeVisible();
+  await page.locator(".today").click();
+  await expect(page.locator(".stage")).toBeVisible();
+  await page.goto("/");
+  await page.getByLabel("Only my own work").check();
+  await expect(page.locator(".today")).toHaveCount(0);
+  await expect(page.getByRole("link", { name: "The page of the day" })).toBeVisible();
+});
+
+test("the choice goes with the account", async ({ browser }) => {
+  const device = async () => {
+    const page = await (await browser.newContext()).newPage();
+    await page.goto("/account");
+    await page.getByLabel("Your email address").fill("door@example.org");
+    await page.getByRole("button", { name: "Send me a code" }).click();
+    await page.getByLabel(/The code we sent/).fill("123456");
+    await page.getByRole("button", { name: "Sign in" }).click();
+    await expect(page.getByText("You are signed in as")).toBeVisible();
+    return page;
+  };
+  const mac = await device();
+  await mac.goto("/");
+  await mac.getByLabel("My own work first").check();
+  await mac.goto("/desk");
+  await expect(mac.locator(".standing")).toHaveAttribute("data-state", "same");
+  const pad = await device();
+  await pad.goto("/");
+  await expect(pad.getByLabel("My own work first")).toBeChecked();
+  await expect(pad.getByText("Nothing is begun yet")).toBeVisible();
+});
+
+test("an old address of the crown leads to the map", async ({ page }) => {
+  await page.goto("/?in=fibres");
+  await expect(page).toHaveURL(/\/map\?in=fibres/);
+});
+
+test("anything can be reached by its name from any page", async ({ page }) => {
+  await page.goto("/read/dev.grp.cosets.lagrange.equal-cosets");
+  await page.keyboard.press("Control+k");
+  const box = page.getByRole("dialog", { name: "Go to" });
+  await box.getByRole("searchbox").fill("Lagrange");
+  await box.getByRole("link", { name: /Lagrange/ }).first().click();
+  await expect(box).toHaveCount(0);
+  await expect(page).not.toHaveURL(/lagrange\.equal-cosets$/);
+});
+
+test("the days fit on a phone", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  for (const day of [25, 26, 27, 28, 29, 30, 31]) {
+    await page.clock.setFixedTime(new Date(`2026-12-${day}T12:00:00+01:00`));
+    await page.goto("/");
+    await expect(page.locator(".stage h1")).toBeVisible();
+    expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth), `${day}`).toBeLessThanOrEqual(0);
+  }
+});

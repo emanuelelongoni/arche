@@ -6,7 +6,9 @@ What `web/` looks like and why. Written before the code, and corrected where bui
 
 | Page | What it is for |
 |---|---|
-| `/` | The crown: all of mathematics in the plan as one plant seen from above, from the seven questions down to a single reading. |
+| `/` | The page of the day, or the reader's own work, as they like. |
+| `/day/<date>` | The page of a day that has been. |
+| `/map` | The crown: all of mathematics in the plan as one plant seen from above, from the seven questions down to a single reading. |
 | `/read/<development>` | One development, to be read like a chapter; or, while it is only gathered, its question and the atoms it will be built from. |
 | `/atom/<atom>` | One atom of the catalogue, with what belongs to it. |
 | `/inquiry/<name>` | One inquiry: its question, the answer it teaches, its spine and its side branches, what it takes from other inquiries. |
@@ -17,7 +19,21 @@ What `web/` looks like and why. Written before the code, and corrected where bui
 | `/library` | All subjects, each with its families, which are the clusters of the catalogue. |
 | `/family/<cluster>` | One family: its definitions and statements, each after what it needs, then its examples, false claims and exercises, folded. |
 
-The home page is for finding one's place and the others are for reading. The home page has one line of controls; the reading pages have no graph.
+The front page is for beginning, the map for finding one's place, and the others are for reading. The reading pages have no graph. Every page has the same line at the top: home, where one is, **Go to…** (Command or Control with K, or a slash), the map opened at this place, and the desk.
+
+## The page of the day
+
+One thing to do, large, that opens a reading. A new one comes at midnight where the reader is (`lib/days/days.ts`, `components/days/`).
+
+- **Families say what the reader does**, not what subject it is: something to move, a game, a proof to look at, a wager, a trick, something to build, a riddle, something from the world. Neighbouring days are of different families, and the subjects take turns. A family for each subject would ask of every idea to which subject it belongs, and would give each subject one kind of post for ever.
+- **The subject shows in the look.** A post sets the roles by its `data-style` (`--ground`, `--paper`, `--ink`, `--quiet`, `--line`, `--accent`, `--on-accent`, `--display`, `--text`), may add a few rules, and names the real things that its look comes from. What stays the same everywhere: the way home, the date line, where the words stand, how a button behaves, the way to the reading.
+- **It must work before it is explained.** One thing to do in the first five seconds, a true picture, a title that states or asks something, and then the reading. Every sentence in it is mathematics and is checked as such.
+- **Three ways on**, chosen by hand with a reason in words: one step further, what it stands on, alike somewhere else.
+- **Chosen in advance**: `PLAN` has one post for each day from `FIRST`. A day that is over is never changed. After the last planned day the posts come round again, and the page says when they were first shown. The coming days are in the page's program, so they are not a secret.
+- A new post needs an entry in `POSTS`, a component, its rules in `app/days.css`, its picture (`node scripts/day-posters.mjs <site> <id>`) and a line in `PLAN`. `tests/unit/days.test.ts` checks its links and titles.
+- **Midnight.** The server guesses the date from where a request comes from, and the browser puts it right. An open page turns by itself, unless somebody has touched it: then it offers to.
+
+**Focus.** A reader chooses what Archē opens with, at the foot of the front page: the page of the day, their own work first with the day's in one line below, or only their own work. The choice works without an account; with one it goes to all devices (`lib/study/door.ts`, the record `set:door`). With the first choice, one line under the picture leads back to where they were reading. The day never appears on a reading, nothing counts days seen or missed, and nobody is asked to sign in to see it. What was read last, and how far, is kept in this browser only (`lib/study/trail.ts`).
 
 ## The crown
 
@@ -58,7 +74,9 @@ An outline for which no need is traced gets the median height of its subject: in
 
 ## The mark
 
-Two equal circles, each through the middle of the other: the first figure of Euclid's *Elements*, from which the first proposition makes its triangle. What they share has the shape of a leaf. It stands for a beginning, and for what two subjects have in common. The same leaf, with the same proportion of 1 to √3 and the same shaded half, is every leaf of the crown and, lying down, the macron of the name.
+The owner ruled on 25 December 2026 that the two circles with a leaf go (they recall the signs of other firms), so the header has only the name. The new sign is being chosen. Until then the files below are the old ones.
+
+The leaf stays what it was in the crown: one reading, with the proportion of 1 to √3 and a shaded half.
 
 The files are in `design/brand/`: `mark.svg`, `mark-dark.svg` for a dark ground, and `wordmark.svg`. As small as a tab icon, the leaf stands alone. The name in the header is drawn in outlines of Newsreader italic.
 

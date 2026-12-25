@@ -9,7 +9,7 @@ import { MemberLink, TieRow } from "../../../components/Members";
 import { Sheet } from "../../../components/Sheet";
 import { Way } from "../../../components/Way";
 import { developments, readingOf } from "../../../lib/developments";
-import { gathered, nextOf, placeOf, type Member } from "../../../lib/inquiries";
+import { gathered, nextOf, placeOf, type Member, plan as plans } from "../../../lib/inquiries";
 import { inline, md, plainText } from "../../../lib/render";
 
 type Props = { params: Promise<{ id: string }> };
@@ -38,7 +38,7 @@ export default async function Read({ params }: Props) {
   if (!dev && !plan) notFound();
   const place = placeOf(id);
   const next = place && nextOf(place.inquiry, place.member.handle);
-  const back = `/?at=${id}`;
+  const back = `/map?at=${id}`;
   const reading = dev && readingOf(dev);
   const certified =
     reading?.blocks.flatMap((b, i) =>
@@ -46,15 +46,15 @@ export default async function Read({ params }: Props) {
     ) ?? [];
   return (
     <>
-      <Header home={back}>
+      <Header map={back}>
         <nav className="crumbs" aria-label="Where you are">
-          <Link href={back}>Back to the crown</Link>
           {place && (
             <>
-              <i aria-hidden="true" className="crumbs__last" />
-              <Link href={`/inquiry/${place.inquiry.name}`} className="crumbs__last">
-                {place.inquiry.title}
+              <Link href={`/plan/${place.inquiry.tree}#${place.inquiry.name}`} className="crumbs__wide">
+                {plans().trees.find((t) => t.id === place.inquiry.tree)!.title}
               </Link>
+              <i aria-hidden="true" className="crumbs__wide" />
+              <Link href={`/inquiry/${place.inquiry.name}`} dangerouslySetInnerHTML={{ __html: inline(place.inquiry.title) }} />
             </>
           )}
         </nav>

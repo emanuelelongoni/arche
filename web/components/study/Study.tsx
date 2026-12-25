@@ -4,6 +4,7 @@ import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { start } from "../../lib/account/sync";
 import { gardenSpace, pageSpace, titleOf, type Garden, type Space } from "../../lib/study/space";
+import { isRead, walked } from "../../lib/study/trail";
 import { Layer } from "./Layer";
 
 /** Puts the writing layer over whatever page is open. A whiteboard and the desk have their own. */
@@ -13,16 +14,23 @@ export function Study() {
   useEffect(start, []);
   useEffect(() => {
     set(null);
-    if (path.startsWith("/board/") || path === "/desk" || path === "/account") return;
+    // The page of the day is there to be moved about, not written on.
+    if (path === "/" || /^\/(board|day)(\/|$)/.test(path) || path === "/desk" || path === "/account") return;
+    let leave = () => {};
     // After the page has been put in place, and its title with it.
     const wait = setTimeout(() => {
       const stage = document.querySelector<HTMLElement>(".crown__stage");
-      const title = path === "/" ? "The crown" : titleOf(document.querySelector("main h1")) || document.title;
+      const title = path === "/map" ? "The crown" : titleOf(document.querySelector("main h1")) || document.title;
       if (stage) set({ path, title, host: stage, space: gardenSpace(stage, () => (window as unknown as { crown?: Garden }).crown) });
       else set({ path, title, host: document.body, space: pageSpace(document.body) });
+      if (isRead(path)) leave = walked(path, title);
     }, 80);
-    return () => clearTimeout(wait);
+    return () => {
+      clearTimeout(wait);
+      leave();
+    };
   }, [path]);
   if (!over || over.path !== path) return null;
-  return <Layer key={path} id={`page:${path}`} title={over.title} space={over.space} host={over.host} />;
+  // The crown stood on the first page once, and what is written on it is still kept under that name.
+  return <Layer key={path} id={path === "/map" ? "page:/" : `page:${path}`} title={over.title} space={over.space} host={over.host} />;
 }

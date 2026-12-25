@@ -6,14 +6,14 @@ import { boundsOf } from "../../lib/study/ink";
 import { boardSpace, type Matrix, type Space } from "../../lib/study/space";
 import { load, useAll, usePaper, type Paper } from "../../lib/study/store";
 import { tools } from "../../lib/study/tool";
-import { Mark } from "../Mark";
 import { Layer } from "./Layer";
 
 /** The places from which a whiteboard can be reached. */
 export function placesOf(id: string, papers: Paper[]) {
   return papers.flatMap((p) => p.things.filter((t) => t.type === "board" && t.board === id).map((t) => ({ paper: p, quote: t.quote })));
 }
-export const hrefOf = (id: string) => (id.startsWith("board:") ? `/board/${id.slice(6)}` : id.replace(/^(page|kept):/, ""));
+/** Where a record is seen. What is written on the crown is kept as "page:/", from the time when the crown was the first page. */
+export const hrefOf = (id: string) => (id.startsWith("board:") ? `/board/${id.slice(6)}` : id === "page:/" ? "/map" : id.replace(/^(page|kept):/, ""));
 
 /** An endless whiteboard. */
 export function Board({ id }: { id: string }) {
@@ -62,7 +62,6 @@ export function Board({ id }: { id: string }) {
     <main className="board">
       <header className="top">
         <Link href="/desk" className="top__home" aria-label="To your desk">
-          <Mark />
           <span>Your desk</span>
         </Link>
         <nav className="crumbs" aria-label="Where you are">

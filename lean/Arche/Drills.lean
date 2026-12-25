@@ -147,3 +147,7 @@ import Arche.Drills.Items.UnitsCarried
 import Arche.Drills.Items.OnePrimeEach
 import Arche.Drills.Items.LeftAlone
 import Arche.Drills.Items.WhichRules
+import Arche.Drills.Items.ModuloP
+import Arche.Drills.Items.RotatingTuples
+import Arche.Drills.Items.ConjugatingItself
+import Arche.Drills.Items.RingsOfBeads

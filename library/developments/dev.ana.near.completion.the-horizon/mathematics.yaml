@@ -143,3 +143,20 @@
     - Classical.choice
     - Quot.sound
     written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m9
+  place: '''The laws move in'': what passes from a dense part to the whole space'
+  claim: >-
+    Let D be a dense subset of a metric space X. If two continuous maps from X to a metric space are equal on D, they are equal everywhere. If two continuous
+    functions f and g from X to the real numbers satisfy f(x) <= g(x) for all x in D, then f(x) <= g(x) for all x in X. For < this fails: 0 < |x| holds
+    for all real x other than 0, which are dense on the line, and not for x = 0.
+  lean:
+    path: lean/Arche/Developments/TheHorizon/Claim9.lean
+    declaration: Arche.Developments.TheHorizon.Claim9.certificate
+    scope: 'All parts of the claim, for all metric spaces, by the argument of the text: take a sequence in D that converges to the point. Dense means, as
+      on the page, that every point is a limit of points of D. The application to the laws of a normed space in its completion is not part of the statement.'
+    status: certified
+    axioms:
+      - propext
+      - Classical.choice
+      - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer

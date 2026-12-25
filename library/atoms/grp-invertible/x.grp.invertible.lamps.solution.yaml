@@ -1,0 +1,41 @@
+id: x.grp.invertible.lamps.solution
+kind: solution
+cluster: grp-invertible
+status: draft
+title: Nothing but the ticks themselves
+gist: A commuting matrix sends one pattern to a pattern that some number of ticks also reaches, and so it is that
+  number of ticks.
+body: |-
+  *Part (a)*
+
+  $001$, $010$, $101$, $011$, $111$, $110$, $100$, and then $001$ again. All seven patterns other than $000$ appear.
+
+  *Parts (b) and (c)*
+
+  Exactly the powers $1,g,g^2,\dots,g^{2^n-2}$ commute with $g$ and are invertible, in (b) the seven powers $1,g,\dots,g^6$.
+
+  Let $v$ be the non-zero vector whose images $v,gv,g^2v,\dots,g^{2^n-2}v$ are all the non-zero vectors. They span the space, so $v$ is a cyclic vector. The next image of $v$ is $v$ again. So $g$ permutes the non-zero vectors and is invertible, and its powers are invertible and commute with $g$. The $2^n-1$ powers listed are different, because they send $v$ to different vectors.
+
+  Conversely, let $h$ be invertible with $hg=gh$. Then $hv\ne0$, so $hv=g^iv$ for one of the listed $i$. The matrices $h$ and $g^i$ commute with $g$ and agree on the cyclic vector $v$. By [[grp.invertible.commuting-matrices]](a) they are equal.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+solves: x.grp.invertible.lamps
+requires:
+- atom: grp.invertible.commuting-matrices
+  capability: apply
+  reason: Two commuting matrices that agree on a cyclic vector are equal.
+parts:
+- id: part-a
+  title: Part (a)
+- id: parts-b-and-c
+  title: Parts (b) and (c)
+lean:
+  path: lean/Arche/Lessons/Next/N11Invertible/Lamps.lean
+  declaration: Arche.Lessons.Next.N11Invertible.Lamps.solution
+  scope: Parts (a), (b) and (c). The list of (a) is computed. For (c) the hypothesis is that g returns to a non-zero
+    vector v for the first time after N steps and has then run through all non-zero vectors; that N = 2ⁿ − 1 is
+    derived. It is proved that v is cyclic, that g is invertible, that the 2ⁿ − 1 powers are different and that
+    nothing else invertible commutes with g, by the steps of the prose. Part (b) is the case of the lamps, by the
+    list of (a).

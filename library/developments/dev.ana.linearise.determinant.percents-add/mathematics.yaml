@@ -33,18 +33,20 @@
     written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
 - id: m3
   place: '''From one place to every place'''
-  claim: >
-    For invertible A: det(A + H) = det A det(1 + A^-1 H), and det is differentiable at A with derivative H -> det(A) tr(A^-1
-    H). Real or complex spaces of finite dimension.
+  claim: >-
+    For invertible A: det(A + H) = det A det(1 + A^-1 H), and det is differentiable at A with derivative H -> det(A) tr(A^-1 H). Real or complex spaces
+    of finite dimension. The rest det(A + H) - det A - det(A) tr(A^-1 H) is det(A) r(A^-1 H), where r is the sum of the terms with at least two changed
+    edges from the exercise before it, and there are numbers C and rho > 0 with |rest| <= C |H|^2 for |H| <= rho.
   lean:
     path: lean/Arche/Developments/PercentsAdd/Claim3.lean
     declaration: Arche.Developments.PercentsAdd.Claim3.certificate
-    scope: All parts of the claim, for linear maps of a real or complex space of finite dimension with any norm.
+    scope: All parts of the claim, for linear maps of a real or complex space of finite dimension with any norm. The formula for the rest holds for every
+      basis b and the volume f with f(b) = 1. The numbers C and rho may depend on A and on the norm, but not on H.
     status: certified
     axioms:
-    - propext
-    - Classical.choice
-    - Quot.sound
+      - propext
+      - Classical.choice
+      - Quot.sound
     written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
 - id: m4
   place: Exercise 'A law for one number'
@@ -80,21 +82,24 @@
     written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
 - id: m6
   place: Problem 'Where nothing begins to change'
-  claim: >
-    For a real n x n matrix A, n >= 1, the derivative of det at A takes H to the sum over j of the determinant of A with
-    the j-th column replaced by that of H. For n = 2 it is the zero map exactly for A = 0. In general it is the zero map
-    if and only if n >= 2 and the rank of A is at most n - 2.
+  claim: >-
+    For a real n x n matrix A, n >= 1, the derivative of det at A takes H to the sum over j of the determinant of A with the j-th column replaced by that
+    of H. For n = 2 it is the zero map exactly for A = 0. In general it is the zero map if and only if n >= 2 and the rank of A is at most n - 2. For n
+    = 3: if A has rank 2 (the edges lie in a plane, but not on one line), then for every H the volume det(A + tH) is c t + d t^2 + e t^3 for all real t,
+    and for some H the number c, which is the derivative at t = 0, is not 0. If A has rank 1 (the edges lie on one line and are not all 0), then for every
+    H the derivative of det(A + tH) at t = 0 is 0 and det(A + tH) = c t^2 + d t^3 for all real t, and for some H the number c is not 0. So the lowest power
+    that can appear is the first, and the second.
   lean:
     path: lean/Arche/Developments/PercentsAdd/Claim6.lean
     declaration: Arche.Developments.PercentsAdd.Claim6.certificate
-    scope: All parts of the claim, for every n >= 1. The formula for the derivative is Mathlib's derivative of a map that
-      is linear in each column; the bound of the text for the remaining terms is not stated separately. The answer to part
-      4, about boxes, is not covered.
+    scope: All parts of the claim, for every n >= 1, and part 4 for real 3 x 3 matrices. The formula for the derivative is Mathlib's derivative of a map
+      that is linear in each column; the bound of the text for the remaining terms is not stated separately. In part 4 the volume is the determinant, with
+      its sign, and the position of the edges is expressed by the rank of A.
     status: certified
     axioms:
-    - propext
-    - Classical.choice
-    - Quot.sound
+      - propext
+      - Classical.choice
+      - Quot.sound
     written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
 - id: m7
   place: Problem 'The logarithm of a volume'

@@ -1,0 +1,57 @@
+# What the reading on continued fractions uses for what. The body is grown from this list by web/lib/proofmap.ts.
+# Every strut is a true dependence: what stands lower is used by what stands higher.
+alt: >-
+  A map of the proofs. Ground: the rule, new number equals digit times last number plus the one before. On it stand two rooms: two neighbours
+  have the determinant 1 or -1, and the exact rest behind the last digit gives exactly alpha. From the determinant three branches rise: at the left
+  every point of the grid is a combination of two neighbours, in the middle every list of digits is the name of exactly one number,
+  at the right the exact error, whose sign alternates. The exact error uses the exact rest too, and it carries the uniqueness of the name.
+  At the top, on the grid and on the exact error, stands: nothing below the next denominator does better.
+caption: 'Read it from the bottom: what stands lower is used by what stands higher.'
+height: {wide: 790, narrow: 820}
+ground: {wide: 590, narrow: 614}
+rooms:
+  best:
+    text: 'Nothing below the next<br>denominator does better'
+    wide: [50, 50, 38, 84]
+    narrow: [50, 50, 52, 90]
+    tone: goal
+  grid:
+    text: 'Each point of the grid<br>is a combination<br>of two neighbours'
+    wide: [16, 250, 29, 104]
+    narrow: [17, 230, 33, 124]
+  names:
+    text: 'Every list of digits<br>is the name of<br>exactly one number'
+    wide: [50, 236, 27, 104]
+    narrow: [51, 236, 30, 124]
+    tone: goal
+  error:
+    text: 'The exact error<br>of a convergent.<br>Its sign alternates'
+    wide: [84, 290, 27, 104]
+    narrow: [84, 300, 31, 124]
+  one:
+    text: '$p_k q_{k-1} - p_{k-1} q_k$<br>is $1$ or $-1$'
+    wide: [36, 470, 34, 90]
+    narrow: [28, 480, 46, 96]
+    tone: shared
+  rest:
+    text: 'With the exact rest at<br>the end the value is $\alpha$'
+    wide: [81, 470, 33, 90]
+    narrow: [77, 480, 44, 100]
+  rule:
+    text: 'The rule: the new number is the digit times<br>the last number, plus the one before'
+    wide: [50, 680, 64, 100]
+    narrow: [50, 714, 97, 110]
+    tone: ground
+struts:
+  - [grid, best, 13, -20]
+  - [error, best, 13, 20]
+  - [error, names, 11, 0]
+  - [one, grid, 13, -10]
+  - [one, names, 13, 4]
+  - [one, error, 11, 10]
+  - [rest, error, 13, 6]
+  - [rule, one, 16, -40]
+  - [rule, rest, 16, 50]
+routes:
+  - {text: a grid<br> of points, wide: [6, 150], narrow: [10, 130]}
+  - {text: lengths<br> and limits, wide: [94, 180], narrow: [90, 180]}

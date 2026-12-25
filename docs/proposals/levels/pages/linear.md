@@ -131,7 +131,7 @@ Because an independent list is never longer than a spanning one. One proves it b
 
 *What belongs here.* A reading belongs if it draws a conclusion from the number of vectors in a basis. What a rank says about one map belongs with rank.
 
-1. **How is one basis exchanged for another?** 4 atoms.
+1. **How is one basis exchanged for another?** **Exists:** `dev.lin.dimension.size.changing-places`. 4 atoms.
    - *Answer:* One vector at a time. If a vector is reached only with the help of another, the two can change places. So independent vectors can be put into a spanning list, each in the place of one of its members, and there are never more of them than places. Hence all finite bases have the same number of vectors, and by another argument, which is linked, the same holds for infinite bases.
    - *Opening:* In the space of the polynomials of degree at most $2$ the three polynomials $1,x,x^2$ reach everything. Can you find four polynomials there of which none is a combination of the others? Try $1+x$, $x+x^2$, $1+x^2$ and a fourth of your own. If you fail a hundred times, is it you, or is it the space?
    - *Afterwards the reader can* exchange a vector of a basis, and see from its coordinates which places are possible
@@ -144,7 +144,7 @@ Because an independent list is never longer than a spanning one. One proves it b
    - *Leads to* [How many solutions does a system of linear equations have?](#elimination): The second proof solves equations by removing unknowns, and this can be made into a procedure.
    - *Leads to* [How do degrees multiply?](fields.md#adjoin): A larger field is a space over a smaller one, and its dimension has a name and a product rule.
    - *For the writer:* Dimension is defined after the theorem that makes the definition possible. The definition shown also defines the rank of a matrix, which is not needed here. The proof for infinite bases is linked and not shown. It counts how many finite sets there are. The two proofs of the main theorem should both be read, since they carry over to different places: the exchange to other kinds of closure, the equations to a procedure. The reader may be asked to exchange $(1,1,0)$ into the standard basis of $K^3$, and to say which vectors it can replace. Picture: a row of places, with vectors of one colour taking the places of another colour.
-2. **What does equal dimension buy?** 4 atoms.
+2. **What does equal dimension buy?** **Exists:** `dev.lin.dimension.equal.two-for-one`. 4 atoms.
    - *Answer:* An isomorphism, and in finite dimension a saving of work. Over a given field spaces with bases of the same size are isomorphic. The dimension of a space is shared between the kernel and the image of a map. So a linear map between spaces of the same finite dimension is injective exactly if it is surjective, and one proves existence by proving uniqueness. In infinite dimension this is false.
    - *Opening:* Is there a polynomial of degree at most $4$ with the values $3,1,4,1,5$ at $0,1,2,3,4$? Two such polynomials would have a difference with five roots and degree at most $4$, so there is at most one. Five coefficients face five values, and for this reason alone it now follows that there is one, for these five values and for any others.
    - *Afterwards the reader can* decide whether two spaces are isomorphic by comparing two numbers

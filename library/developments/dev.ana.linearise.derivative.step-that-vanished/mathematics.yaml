@@ -51,19 +51,20 @@
     written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
 - id: m4
   place: Exercise 'The rule in one line, and its reason'
-  claim: >
-    The chain rule for maps between open sets of normed spaces, by the page's two errors Br(h) and s(k), with |k| <= (|A|
-    + 1)|h| for small h.
+  claim: >-
+    The chain rule for maps between open sets of normed spaces, by the page's two errors Br(h) and s(k), with |k| <= (|A| + 1)|h| for small h. It is enough
+    that f is given on an open set U around a and g on an open set U' around f(a): for all short steps h the point a + h lies in U and f(a + h) in U'.
   lean:
     path: lean/Arche/Developments/StepThatVanished/Claim4.lean
     declaration: Arche.Developments.StepThatVanished.Claim4.certificate
-    scope: 'The chain rule by the argument of the text, for real or complex normed spaces: the sum with the two errors,
-      the bound for k, that each error is small in comparison with h, and the rule.'
+    scope: 'The chain rule by the argument of the text, for real or complex normed spaces: that g after f is defined at a + h for all short steps h, the
+      sum with the two errors, the bound for k, that each error is small in comparison with h, and the rule. It is not assumed that f takes all of U into
+      U''.'
     status: certified
     axioms:
-    - propext
-    - Classical.choice
-    - Quot.sound
+      - propext
+      - Classical.choice
+      - Quot.sound
     written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
 - id: m5
   place: '''Products keep their order'''
@@ -84,22 +85,22 @@
     written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
 - id: m6
   place: '''Products keep their order'', the inverse'
-  claim: >
-    On a Banach algebra of bounded linear maps of a Banach space not {0} (in particular square matrices): (A + H)^-1 - A^-1
-    + A^-1 H A^-1 = (A^-1 - (A + H)^-1) H A^-1 if A and A + H are invertible; so the inverse has at each invertible A the
-    derivative H -> -A^-1 H A^-1. If only differentiability is assumed, the product rule gives the same formula.
+  claim: >-
+    On a Banach algebra of bounded linear maps of a Banach space not {0} (in particular square matrices): (A + H)^-1 - A^-1 + A^-1 H A^-1 = (A^-1 - (A +
+    H)^-1) H A^-1 if A and A + H are invertible; so the inverse has at each invertible A the derivative H -> -A^-1 H A^-1. If only differentiability is
+    assumed, the product rule gives the same formula. This last statement holds for the bounded linear maps and for real or complex square matrices with
+    any norm: if the inverse has a derivative L at A, then H A^-1 + A L(H) = 0, so L(H) = -A^-1 H A^-1.
   lean:
     path: lean/Arche/Developments/StepThatVanished/Claim6.lean
     declaration: Arche.Developments.StepThatVanished.Claim6.certificate
-    scope: The identity in every ring, and the derivative for the bounded linear maps of every real or complex Banach space
-      and for real and complex square matrices with every norm. The formula by the product rule, if only differentiability
-      is assumed, is proved for the bounded linear maps. That the invertible maps form an open set on which the inverse
-      is continuous is taken from Mathlib, as the text takes it from ana.contract.perturbation.
+    scope: The identity in every ring, and the derivative for the bounded linear maps of every real or complex Banach space and for real and complex square
+      matrices with every norm. The formula by the product rule, if only differentiability is assumed, is proved for both as well. That the invertible maps
+      form an open set on which the inverse is continuous is taken from Mathlib, as the text takes it from ana.contract.perturbation.
     status: certified
     axioms:
-    - propext
-    - Classical.choice
-    - Quot.sound
+      - propext
+      - Classical.choice
+      - Quot.sound
     written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
 - id: m7
   place: Problem 'The slope of a length', 1 and 2

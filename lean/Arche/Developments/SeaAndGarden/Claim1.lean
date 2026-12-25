@@ -201,6 +201,42 @@ theorem lines_no_wall {P v Q w : Fin 2 → ℝ} (hv : v ≠ 0) (hw : w ≠ 0)
   rw [h, h, (mul_eq_zero.1 ha).resolve_right hd, (mul_eq_zero.1 hb).resolve_right hd]
   ring
 
+/-- A wall between the sea and the garden is the coast. Here `f = a x + b y + c`. As `f` does not become
+positive in the sea, `a = 0`, and `c ≤ 0`. The garden comes as near to the coast as one likes, so
+`c ≥ 0`. -/
+theorem wall_is_coast {f : (Fin 2 → ℝ) →ᵃ[ℝ] ℝ} (hf : ∃ P Q, f P ≠ f Q)
+    (h1 : ∀ p ∈ sea, f p ≤ 0) (h2 : ∀ p ∈ garden, 0 ≤ f p) :
+    {p | f p = 0} = {p : Fin 2 → ℝ | p 1 = 0} := by
+  obtain ⟨a, b, c, h⟩ := Separation.affine_plane f
+  have s : ∀ x y : ℝ, y ≤ 0 → a * x + b * y + c ≤ 0 := fun x y hy => by
+    simpa [h] using h1 ![x, y] (by simpa [sea] using hy)
+  have g : ∀ y : ℝ, 0 < y → 0 ≤ a * (1 / y) + b * y + c := fun y hy => by
+    simpa [h] using h2 _ (on_fence hy)
+  have hc : c ≤ 0 := by simpa using s 0 0 le_rfl
+  have ha : a = 0 := by
+    by_contra ha
+    have := s ((1 - c) / a) 0 le_rfl
+    rw [mul_div_cancel₀ _ ha] at this
+    linarith
+  subst ha
+  have hc' : 0 ≤ c := by
+    by_contra hn
+    have hb : 0 < b := by
+      have := g 1 one_pos
+      by_contra hb
+      linarith
+    have := g (-c / (2 * b)) (div_pos (by linarith) (by linarith))
+    have e : b * (-c / (2 * b)) = -c / 2 := by field_simp
+    rw [e] at this
+    linarith
+  obtain rfl : c = 0 := le_antisymm hc hc'
+  have hb : b ≠ 0 := by
+    rintro rfl
+    obtain ⟨P, Q, hPQ⟩ := hf
+    exact hPQ (by rw [h, h]; ring)
+  ext p
+  simp [h, hb]
+
 /-- The claim `m1`. -/
 theorem certificate :
     -- both sets are closed and convex, and they have no common point
@@ -220,6 +256,9 @@ theorem certificate :
       (∃ P v, v ≠ 0 ∧ line P v = {p | f p = 0}) ∧ ({p | f p = 0} ∩ (sea ∪ garden)).Nonempty) ∧
     -- the line `y = 0` is a wall
     (∃ f, IsWall f sea garden ∧ {p | f p = 0} = {p : Fin 2 → ℝ | p 1 = 0}) ∧
+    -- and it is the only one
+    (∀ f, IsWall f sea garden ∨ IsWall f garden sea →
+      {p | f p = 0} = {p : Fin 2 → ℝ | p 1 = 0}) ∧
     -- a point and a circle around it have no wall
     (∀ (P : Fin 2 → ℝ) (r : ℝ), 0 < r →
       ¬ ∃ f, IsWall f {P} (circle P r) ∨ IsWall f (circle P r) {P}) ∧
@@ -235,7 +274,7 @@ theorem certificate :
     garden_eq ▸ Gap.no_common⟩, fun P v hv => ?_, fun P v => line_horizontal, fun c hc p hp => ?_,
     fun c hc => ⟨⟨below_fence hc, half_lt_self hc⟩, on_fence hc, by simp⟩, meets, fun f hf => ?_,
     ⟨(LinearMap.proj 1 : (Fin 2 → ℝ) →ₗ[ℝ] ℝ).toAffineMap, ⟨⟨![0, 1], 0, by simp⟩,
-      fun p hp => hp, fun p hp => ?_⟩, rfl⟩, ?_,
+      fun p hp => hp, fun p hp => ?_⟩, rfl⟩, ?_, ?_,
     fun P v Q w X hv hw hne hX => ⟨line_convex P v, line_convex Q w, lines_common hv hw hne hX, ?_⟩⟩
   · obtain ⟨p, hp, h0⟩ := line_height (P := P) hv 0
     exact ⟨p, hp, h0.le⟩
@@ -244,6 +283,12 @@ theorem certificate :
     exact ⟨⟨P, v, hv, h⟩, h ▸ meets P v hv⟩
   · rw [garden_eq] at hp
     exact (Gap.B_pos hp).le
+  · rintro f (⟨hf, h1, h2⟩ | ⟨⟨P, Q, hPQ⟩, h1, h2⟩)
+    · exact wall_is_coast hf h1 h2
+    · rw [← wall_is_coast (f := -f) ⟨P, Q, by simpa using hPQ⟩ (fun p hp => by simpa using h2 p hp)
+        fun p hp => by simpa using h1 p hp]
+      ext p
+      simp
   · rintro P r hr ⟨f, ⟨⟨Q, R, hQR⟩, h1, h2⟩ | ⟨⟨Q, R, hQR⟩, h1, h2⟩⟩
     · exact hQR (circle_const f hr (h1 P rfl) h2 Q R)
     · refine hQR (neg_injective ?_)

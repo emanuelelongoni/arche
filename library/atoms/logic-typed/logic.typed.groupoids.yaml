@@ -6,7 +6,7 @@ title: A reading in which an equation has many proofs
 gist: If elements are read as the objects of a groupoid and proofs of equations as its arrows, the rule for equations
   holds, and a proof need not be refl.
 body: |-
-  A *groupoid* consists of *objects* and, for any two objects $a$ and $a'$, a set $\operatorname{Hom}(a,a')$ of *arrows* from $a$ to $a'$. Arrows $u$ from $a$ to $a'$ and $v$ from $a'$ to $a''$ can be composed to an arrow $v\circ u$ from $a$ to $a''$. The composition is associative, each object has an arrow $\operatorname{id}_a$ that changes nothing, and each arrow $u$ has an inverse, an arrow back whose compositions with $u$ are identities.
+  A *groupoid* ([[cat.maps.groupoid]]) consists of *objects* and, for any two objects $a$ and $a'$, a set $\operatorname{Hom}(a,a')$ of *arrows* from $a$ to $a'$. Arrows $u$ from $a$ to $a'$ and $v$ from $a'$ to $a''$ can be composed to an arrow $v\circ u$ from $a$ to $a''$. The composition is associative, each object has an arrow $\operatorname{id}_a$ that changes nothing, and each arrow $u$ has an inverse, an arrow back whose compositions with $u$ are identities.
 
   Read a type as a groupoid $A$, its elements as objects, and the type $a=a'$ as the set $\operatorname{Hom}(a,a')$, with $\operatorname{refl}_a=\operatorname{id}_a$. A *family* $B$ of sets over $A$ gives each object $x$ a set $B(x)$ and each arrow $u$ from $x$ to $y$ a map $B(u):B(x)\to B(y)$, with $B(\operatorname{id}_x)=\operatorname{id}$ and $B(v\circ u)=B(v)\circ B(u)$. An *element* of the family gives each $x$ some $b(x)\in B(x)$ with $B(u)(b(x))=b(y)$ for all arrows $u$ from $x$ to $y$.
 
@@ -30,3 +30,6 @@ requires:
 - atom: grp.foundations.group
   capability: recognise
   reason: A group is a groupoid with a single object.
+- atom: cat.maps.groupoid
+  capability: recognise
+  reason: There groupoids are defined among the categories, with more examples.

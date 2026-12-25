@@ -1,0 +1,43 @@
+id: fld.symmetry.tensor
+kind: statement
+cluster: fld-symmetry
+status: draft
+title: After a change of base a Galois extension is a product
+gist: Extending the scalars of a finite extension to the extension itself gives a ring with a coordinate for each
+  automorphism, and there is nothing more exactly if the extension is Galois.
+body: |-
+  Let $L/K$ be a finite extension of fields and $G=\operatorname{Aut}(L/K)$. The tensor product $L\otimes_KL$ is a commutative ring with $(a\otimes b)(a'\otimes b')=aa'\otimes bb'$, and a vector space over $L$ by $c\,(a\otimes b)=ca\otimes b$. Let $\prod_{g\in G}L$ be the ring of all families $(c_g)_{g\in G}$ with $c_g\in L$, with the operations in each coordinate. Consider
+  $$\Phi:L\otimes_KL\to\prod_{g\in G}L,\qquad a\otimes b\mapsto\bigl(a\,g(b)\bigr)_{g\in G}.$$
+
+  (a) $\Phi$ is a homomorphism of rings, it is linear over $L$, and it is surjective.
+
+  (b) $\Phi$ is an isomorphism if and only if $L/K$ is Galois.
+
+  For example, let $L=\mathbb C$ and $K=\mathbb R$. The group consists of the identity and the conjugation, and $a\otimes b\mapsto(ab,a\bar b)$ is an isomorphism $\mathbb C\otimes_{\mathbb R}\mathbb C\cong\mathbb C\times\mathbb C$.
+
+  If $L=K(a)$ is Galois, the minimal polynomial of $a$ is the product of the factors $X-g(a)$ with $g\in G$. So in [[fld.symmetry.base-change]] there is one factor for each automorphism, and its coordinate is the coordinate $g$ here.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+requires:
+- atom: lin.tensor.universal
+  capability: read
+  reason: The tensor product of vector spaces over $K$ is given by its universal property.
+- atom: fld.galois.group
+  capability: read
+  reason: $\operatorname{Aut}(L/K)$, and what Galois means.
+- atom: fld.tower.degree-notation
+  capability: read
+  reason: The dimensions are compared with the degree.
+relations:
+- relation: illuminates
+  target: fld.symmetry.base-change
+  reason: For $L=K(a)$ Galois the factors there are the coordinates here.
+- relation: illuminates
+  target: fld.symmetry.torsor
+  reason: 'The same statement for rings: a free and transitive action turns pairs of points into pairs of a point
+    and a group element.'
+- relation: illuminates
+  target: fld.descent.split-algebras
+  reason: Here one algebra is split, there all split algebras are described.

@@ -1,0 +1,27 @@
+id: x.lin.dual.lights
+kind: problem
+cluster: lin-dual
+status: draft
+title: Can all lamps be switched on?
+gist: Buttons that switch neighbouring lamps lead to a system over the field with two elements that can always be
+  solved.
+body: |-
+  There are $n$ lamps, each with a button. Some pairs of lamps are neighbours. Pressing a button switches its own lamp and all neighbours of this lamp: those that are on go off, and those that are off go on. At the beginning all lamps are off.
+
+  (a) Write the question whether all lamps can be on as a system $Ax=u$ over the field with two elements, where $u$ is the column of ones. Which two properties does the matrix $A$ have?
+
+  (b) Show that for every arrangement of neighbours all lamps can be switched on.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+requires:
+- atom: lin.systems.obstruction
+  capability: read
+  reason: Know when a linear system has a solution.
+exercises:
+- atom: lin.systems.obstruction
+  capability: apply
+cue: unnamed
+difficulty:
+- idea

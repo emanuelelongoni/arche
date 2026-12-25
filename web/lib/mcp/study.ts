@@ -1,4 +1,5 @@
 // What one reader has done, told to their assistant, and what they want to keep from a conversation.
+import { inWords, isRead } from "../handwriting/lines";
 import { nextData } from "../next";
 import { isWorth, VERSION } from "../study/backup";
 import { joinDone } from "../study/done";
@@ -34,8 +35,8 @@ export function told(papers: Paper[], now: number): string {
     .sort((x, y) => y.changed - x.changed)
     .slice(0, 12)
     .map((p) => {
-      const texts = [p.answer?.source, ...p.things.map((t) => (t.type === "text" ? t.source : ""))].filter((t) => t?.trim()) as string[];
-      const hand = p.strokes.length || p.answer?.hand?.strokes.length ? "There is handwriting, which cannot be read here." : "";
+      const texts = [p.answer && inWords(p.answer), ...p.things.map((t) => (t.type === "text" ? t.source : ""))].filter((t) => t?.trim()) as string[];
+      const hand = p.strokes.length || (p.answer?.hand?.strokes.length && !(p.answer.hand.read?.checked && isRead(p.answer.hand))) ? "There is handwriting, which cannot be read here." : "";
       return `## ${p.title} (${p.id}), ${day(p.changed)}\n${[...texts.map((t) => cut(t.trim(), 1500)), hand].filter(Boolean).join("\n\n")}`;
     });
   if (written.length) parts.push(`What they wrote last, in their own words:\n\n${written.join("\n\n")}`);

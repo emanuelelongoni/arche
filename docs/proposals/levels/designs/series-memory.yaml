@@ -1,0 +1,147 @@
+title: Sequences as power series
+question: What does a power series remember of a sequence?
+answer: >-
+  Everything, since the sequence is its list of coefficients. What one gains is an algebra. Adding series puts two families without common objects together,
+  multiplying them forms pairs, and $\frac1{1-A}$ belongs to sequences of any length. A recurrence becomes an equation that one can solve. If the objects
+  live on a set with names, one divides by factorials, and then the product shares out the names.
+belongs: >-
+  A reading belongs if it translates between a way of building objects, a recurrence and an operation with formal power series, and uses it to
+  count. How fast the coefficients grow, and series as functions of a number, belong to analysis. Partitions of numbers and the inversion of
+  series belong to the inquiries that follow.
+readings:
+  - id: when-series-multiply
+    question: What happens to objects when their series are multiplied?
+    role: spine
+    answer: >-
+      They are paired. The coefficient of $X^n$ in a product collects all ways to share the size $n$ between two parts. So putting disjoint families
+      together, forming pairs and stringing objects of positive size together become adding, multiplying and taking an inverse. And a question on objects may be
+      answered by factoring a polynomial.
+    opening: >-
+      Two dice carry the numbers 1, 2, 2, 3, 3, 4 and 1, 3, 4, 5, 6, 8. Throw both and add. Every sum from 2 to 12 is exactly as likely as with ordinary
+      dice. How does one find such dice, and are there others with whole numbers from 1 upwards?
+    able:
+      - write the series of a family of objects with sizes, and read numbers off a series
+      - translate union, pairs and finite sequences into sum, product and inverse, and check that no object has size zero
+      - invert a series coefficient by coefficient, and say when this fails
+      - turn a question on sums into a question on factors of a polynomial
+    needs:
+      counting-means/when-same-number: The rules of sum and product, applied to the objects of each size.
+      counting-means/how-many-choices: Words and selections, which are the first examples.
+    atoms: [comb.genfun.invertible, comb.genfun.operations, comb.genfun.sicherman]
+    shows:
+      terms: [ring.seq.series, comb.genfun.ordinary]
+      proofs: [comb.genfun.invertible.proof, comb.genfun.operations.proof, comb.genfun.sicherman.proof]
+      refutes: [comb.genfun.false-empty-piece]
+      examples: [comb.genfun.false-empty-piece.witness]
+    leaves:
+      ring.content.inheritance: Unique factorisation of polynomials with whole coefficients. It is stated and used once, for the dice, and belongs to the inquiries on rings.
+    leads:
+      series-memory/what-recurrence-knows: Rows of coins give a series with a denominator, and a denominator is a recurrence.
+      partitions/what-diagram-show: With coins of every value one pays with the parts of a partition, and the series is an infinite product.
+    note: >-
+      Used from elsewhere: a commutative ring, for which the whole numbers and the fractions are enough at a first reading, and polynomials with their factors.
+      Read "degree $n$" as "the coefficient of $X^n$". Say in one line what irreducible means and that a polynomial with whole coefficients has only one factorisation, up to order and signs. In the definition of series the letter is a small $x$; write $X$
+      throughout. Begin with two short polynomials, $(X+X^2)(X+X^3)$, multiplied term by term beside the table of the four pairs, before the general
+      rule. The words with two letters come twice, as $\sum2^nX^n$ and as sequences of two objects of size 1. The dice open the reading and close it. Problem:
+      x.comb.genfun.change, whose second part is counted by the Fibonacci numbers; the next reading finds a formula for them. The picture is the table of the 36 pairs for the strange dice, with
+      equal sums joined, beside bars of the heights 1, 2, 3, 4, 5, 6, 5, 4, 3, 2, 1. Without the condition that the numbers begin at 1, the numbers 0 to 5 and 2 to 7 would do as well; say so.
+
+  - id: what-recurrence-knows
+    question: What does a recurrence know about its solutions?
+    role: spine
+    answer: >-
+      How many there are and how two of them differ. The first $r$ terms may be chosen freely, and they determine the rest. Two solutions of a recurrence with an added term $d_n$
+      differ by a solution of the recurrence without it. If the characteristic polynomial has $r$ different roots, every solution of the latter is a sum of multiples of geometric
+      sequences. If a root other than $0$ is repeated, powers of $n$ come in, and the series shows why.
+    opening: >-
+      Take the golden ratio $\varphi=\frac{1+\sqrt5}2=1.618\ldots$ and divide $\varphi^{10}$ by $\sqrt5$. The result is $55.0036\ldots$ In the sequence 0, 1, 1, 2, 3, 5, 8, …, where each number is the sum of the two before, the place 10 has the number 55, counted from 0. Rounding gives the right number at every place. Why should whole numbers, made by
+      adding, come from powers of an irrational number?
+    able:
+      - say how many solutions a linear recurrence has, and name coordinates for them
+      - solve a recurrence with different roots from its initial values
+      - remove a constant right side by a well chosen solution
+      - recognise a repeated root, and say what the solutions are then
+    needs:
+      series-memory/when-series-multiply: The inverse of a series, for the fraction that belongs to a recurrence.
+    atoms: [comb.genfun.solutions, comb.partitions.recurrence]
+    shows:
+      terms: [comb.genfun.recurrence]
+      proofs: [comb.genfun.solutions.proof, comb.partitions.recurrence.proof]
+      refutes: [comb.genfun.false-geometric]
+      examples: [comb.genfun.eg-golden, comb.genfun.false-geometric.witness]
+    leaves:
+      lin.dimension.injective-iff-surjective: That $r$ linear equations with $r$ unknowns have exactly one solution for every right side as soon as zero has only one. It is quoted here.
+    leads:
+      fibres/origin: The solutions with a right side form a torsor. Choosing one of them as origin removes the right side.
+      invariant/what-eigenvalue-depend-on: Forgetting the first term is a linear map of the space of solutions to itself, and the geometric sequences are its eigenvectors. The roots are the eigenvalues.
+    note: >-
+      Used from elsewhere: a field, linear maps between spaces of finite dimension, and that an injective one between spaces of equal dimension is surjective. In small cases, $r=2$, one can solve the two equations by
+      hand; do so for the Fibonacci numbers first. Say "torsor" only after the sentence on differences, and explain it there: a set on which a group acts so that exactly one element carries any given point to any other.
+      In the theorem on fractions the polynomial $Q$ is the characteristic polynomial read backwards, so the $\lambda_i$ are its roots, provided that $c_r\ne0$. Take real or complex numbers for the field $K$. In the proof the rule of sums in Pascal's triangle is used once; say it. Putting a number for $X$ is allowed there after multiplying by the denominators, because then both sides are polynomials. Show it with $Q=(1-X)^2$ and the series $\sum(n+1)X^n$ before the general proof, whose third step
+      needs partial fractions and dimension and may be folded. Problem: x.comb.genfun.push. The picture shows the plane of the two initial values $(a_0,a_1)$ for the
+      recurrence of Fibonacci, with the two lines of geometric solutions in the directions $(1,\varphi)$ and $(1,\psi)$, and the point $(0,1)$ as $\frac1{\sqrt5}(1,\varphi)-\frac1{\sqrt5}(1,\psi)$.
+
+  - id: what-names-change
+    question: What changes when the objects have names?
+    role: spine
+    answer: >-
+      The size $n$ is now a set of $n$ different elements, and a pair of objects must also share out the elements. There are $\binom nk$ ways to do this, and
+      dividing the coefficients by $n!$ hides exactly these numbers in the product. The derivative adds one new element. In this way partitions into blocks and permutations are counted by short
+      equations.
+    opening: >-
+      Write 1. Begin each new row with the last number of the row before, and let each further number be its left neighbour plus the number above that neighbour. The rows are 1, then 1 2, then 2 3 5, then 5 7 10 15; each row is longer by one. The numbers
+      1, 1, 2, 5, 15 count something: in how many ways can 0, 1, 2, 3, 4 people sit down at tables, if only the company matters? What have the additions to do with it?
+    able:
+      - decide whether a question needs ordinary or exponential series
+      - translate sharing out a set, and adding one element, into product and derivative
+      - find the Bell numbers in three ways, by sorting, by the triangle and by the series
+      - pass between powers, rising products and falling products with the two kinds of Stirling numbers
+    needs:
+      series-memory/when-series-multiply: Product and inverse of series, and what they count without names.
+      counting-means/how-many-choices: Binomial coefficients count the ways to choose the first part.
+      counting-means/how-count-overlaps: The number of surjective maps, by inclusion and exclusion.
+    atoms: [comb.genfun.labelled, comb.genfun.bell-recursion, comb.count.stirling, comb.genfun.cycles]
+    shows:
+      terms: [comb.genfun.exponential, comb.genfun.stirling-bell]
+      proofs: [comb.genfun.labelled.proof, comb.genfun.bell-recursion.proof, comb.count.stirling.proof, comb.genfun.cycles.proof]
+      examples: [comb.genfun.eg-hats]
+    leaves:
+      comb.partitions.exp-log: Only the definition of the exponential of a series without constant term is needed, and it is given in one line.
+    leads:
+      generating/what-species: A kind of structure, together with the way it is carried along when names change, is a species. Sum, product and derivative are defined for the structures themselves.
+      generating/how-series-inverted: Cutting a set into connected pieces is the exponential of a series, whatever the pieces are.
+    note: >-
+      Used from elsewhere: partitions of a set, cycles of a permutation, and the derivative of a series, which is taken term by term. Say what each is in half a line. Give $\exp(A)=\sum\frac{A^n}{n!}$, for a series without constant term, before the definition. Before the theorem count the ways to divide three named elements into a first and a second part, either of which may be empty, and compare with the
+      product of two ordinary series, which gives 4 and not 8. In the statement on Stirling numbers part (a) uses inclusion and exclusion from the inquiry before this one; show parts (b) and (c) first. The series
+      of the Bell numbers uses $\exp(\exp X-1)$; write out its terms up to $X^3$. Problem: x.comb.genfun.bell-triangle, the triangle of the opening, so the reading ends on the second half of its first question; say so there, and recall Pascal's rule as a hint. The picture shows the fifteen partitions of four people, sorted by how many people do not sit with the last one, with the sums $1+3+3\cdot2+5$ of the recursion below.
+
+  - id: what-last-step-tells
+    question: Why do brackets, trees and polygons have the same numbers?
+    role: spine
+    answer: >-
+      Because each of them is cut in the same way into two smaller objects of its own kind. This gives one recursion with one beginning, and so one
+      sequence. For the series it is a quadratic equation $C=1+XC^2$. The solution is found by completing a square, $1-2XC=\sqrt{1-4X}$, and the coefficients are $\frac1{n+1}\binom{2n}n$.
+    opening: >-
+      A product of four factors is computed in three multiplications, and these can be done in $3!=6$ orders. But there are only five ways to set the brackets. Which two orders give the same
+      brackets? And what else is counted by 1, 2, 5, 14?
+    able:
+      - find the cut that divides an object into two smaller ones, and prove that every pair arises exactly once
+      - turn such a cut into a recursion and into an equation for the series
+      - recognise the Catalan numbers in a new family of objects
+      - compare a proof by an equation with one by a bijection
+    needs:
+      series-memory/when-series-multiply: A cut into a pair becomes a product of series.
+    atoms: [comb.count.catalan, comb.paths.objects]
+    shows:
+      proofs: [comb.count.catalan.proof-by-generating-functions, comb.count.catalan.proof-by-reflection, comb.paths.objects.proof]
+      refutes: [comb.genfun.false-orders]
+      examples: [comb.genfun.false-orders.witness]
+      compares: [comb.count.catalan.comparison]
+    leads:
+      count-first/what-words-never-go-below: The same numbers count paths that never go below zero, and the rotation argument answers finer questions.
+      generating/how-series-inverted: Trees with any number of branches satisfy an equation of higher degree, and Lagrange's formula reads off its coefficients.
+    note: >-
+      The comparison also speaks of a third proof, by rotation; it needs the ballot theorem and belongs to the reading on words that never go below zero. Used from elsewhere: a binary tree, which the statement on the four families defines by the cut itself, and the binomial coefficients $\binom{1/2}k$ with their rule of addition. For them say only that they are defined by the falling product and that the identity of Vandermonde, a
+      polynomial identity, still holds. A balanced sequence has $n$ pairs of brackets, while a bracketing of $n+1$ factors as usually written has fewer, since the outermost pair is left out; say this before the refuted claim. The letter $t$ in the proof is our $X$. Show the recursion first and compute 1, 1, 2, 5, 14 from it; then the equation; then the formula. Of the four families take trees and polygons, and name the
+      noncrossing partitions as the ones among all partitions that can be drawn on a circle without crossing. Problem: x.comb.genfun.handshakes. The picture
+      shows the five bracketings of four factors, with the five trees and the five triangulated pentagons, matched by the cut: four sides of the pentagon carry the letters $a$, $b$, $c$, $d$, and the triangle at the fifth side is the last multiplication.

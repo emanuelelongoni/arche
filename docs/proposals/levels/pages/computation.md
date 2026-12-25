@@ -16,7 +16,7 @@ From finite memory to all programs.
    - *Needs, traced:* [When is an automaton the smallest?](#finite-memory)
 2. **When is an automaton the smallest?** 3 atoms.
 3. **What is out of reach?** 4 atoms.
-   - *Needs, traced:* [How is a determinant computed cleverly?](linear.md#determinant) · [Why is guessing not necessary?](#finite-memory) · [Which orders have no infinite bad sequence?](logic.md#strength)
+   - *Needs, traced:* [What does a determinant say where one cannot divide?](linear.md#determinant) · [Why is guessing not necessary?](#finite-memory) · [Which orders have no infinite bad sequence?](logic.md#strength)
 
 <a id="no-procedure"></a>
 
@@ -59,7 +59,7 @@ Good methods and the proofs that there are no better ones.
 
 1. **What does a conversation cost?** 6 atoms.
 2. **Why can few layers not count?** 4 atoms.
-   - *Needs, traced:* [How do two counts of one thing prove something?](combinatorics.md#count-first) · [How is one basis exchanged for another?](linear.md#dimension)
+   - *Needs, traced:* [How do two counts of one thing prove something?](combinatorics.md#count-first) · [How much must two subspaces share?](linear.md#dimension)
 3. **What do almost all functions need?** 2 atoms.
    - *Needs, traced:* [Why can few layers not count?](#lower)
 
@@ -68,7 +68,7 @@ Good methods and the proofs that there are no better ones.
 ### Does tossing coins help a machine?
 
 1. **How can one test with chance?** 4 atoms.
-   - *Needs, traced:* [For which $n$ are the units modulo $n$ cyclic?](groups.md#cyclic) · [When does a power return to 1?](numbers.md#division) · [What is the characteristic?](rings.md#first-rings) · [When do the powers of an element come back?](groups.md#order-of-element) · [Which values determine a polynomial?](rings.md#polynomials)
+   - *Needs, traced:* [For which $n$ are the units modulo $n$ cyclic?](groups.md#cyclic) · [When does a power return to 1?](numbers.md#division) · [What is the characteristic?](rings.md#first-rings) · [When do the powers of an element come back?](groups.md#order-of-element) · [Do its values determine a polynomial?](rings.md#polynomial-choices)
 2. **What does a function with yes and no look like as waves?** 4 atoms.
    - *Needs, traced:* [How does entropy count?](probability.md#entropy) · [Why may expectations always be added?](probability.md#independence)
 3. **Which coordinates matter?** 4 atoms.
@@ -94,7 +94,7 @@ Number theory at work.
 ### How can two strangers share a secret?
 
 1. **Why does decryption give the message back?** 3 atoms.
-   - *Needs, traced:* [When is a product of cyclic groups cyclic?](groups.md#direct) · [When does a power return to 1?](numbers.md#division) · [How many solutions does a system of linear equations have?](linear.md#elimination) · [Why may brackets be forgotten?](groups.md#group-laws) · [Which values determine a polynomial?](rings.md#polynomials)
+   - *Needs, traced:* [When is a product of cyclic groups cyclic?](groups.md#direct) · [When does a power return to 1?](numbers.md#division) · [How many solutions does a system of linear equations have?](linear.md#elimination) · [Why may brackets be forgotten?](groups.md#group-laws) · [Do its values determine a polynomial?](rings.md#polynomial-choices)
 2. **How is a large prime found and certified?** 6 atoms.
    - *Needs, traced:* [Why are the units modulo a prime cyclic?](groups.md#cyclic) · [When does a power return to 1?](numbers.md#division) · [What is the characteristic?](rings.md#first-rings)
 3. **How hard is it to undo a power?** 5 atoms.
@@ -105,7 +105,7 @@ Number theory at work.
 ### How can one be convinced without being shown why?
 
 1. **What does an interactive proof add?** 1 atoms.
-   - *Needs, traced:* [Which values determine a polynomial?](rings.md#polynomials) · [What does a binomial coefficient know about primes?](numbers.md#primes-first)
+   - *Needs, traced:* [Do its values determine a polynomial?](rings.md#polynomial-choices) · [What does a binomial coefficient know about primes?](numbers.md#primes-first)
    - *Missing, definition:* An interactive proof and a zero-knowledge proof, with the protocols for graph non-isomorphism and three-colouring. No atom on the inquiry.
    - *Missing, statement:* The sum-check protocol. The one algebraic idea behind the strong theorems.
 

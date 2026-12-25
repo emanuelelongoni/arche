@@ -1,0 +1,29 @@
+id: comb.genfun.bell-recursion
+kind: statement
+cluster: comb-genfun
+status: draft
+title: How the Bell numbers grow
+gist: The block of one chosen element leads to a recursion, and the recursion is an equation between a series and
+  its derivative.
+body: |-
+  (a) For $n\ge0$ we have $\displaystyle B_{n+1}=\sum_{k=0}^n\binom nkB_k$.
+
+  (b) In $\mathbb Q[\![X]\!]$ we have
+  $$\sum_{n\ge0}B_n\frac{X^n}{n!}=\exp\bigl(\exp(X)-1\bigr).$$
+
+  The first values are $B_0,B_1,\ldots=1,1,2,5,15,52,203$.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+requires:
+- atom: comb.genfun.stirling-bell
+  capability: read
+  reason: It defines the Bell numbers.
+- atom: comb.genfun.exponential
+  capability: read
+  reason: The second formula gives their exponential generating function.
+relations:
+- relation: illuminates
+  target: comb.partitions.exponential
+  reason: The exponential formula gives the same series for the partitions, without a recursion.

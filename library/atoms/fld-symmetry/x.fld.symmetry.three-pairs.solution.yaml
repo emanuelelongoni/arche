@@ -1,0 +1,56 @@
+id: x.fld.symmetry.three-pairs.solution
+kind: solution
+cluster: fld-symmetry
+status: draft
+title: The product of two signs is the third
+gist: The third root is the product of the other two, so its sign is not free.
+body: |-
+  *Answer*
+
+  (a) Four elements, and the three orbits $\{\pm\sqrt2\}$, $\{\pm\sqrt3\}$, $\{\pm\sqrt6\}$.
+
+  (b) The triples $(\varepsilon,\delta,\varepsilon\delta)$. The equation is $\sqrt2\cdot\sqrt3-\sqrt6=0$.
+
+  *The argument*
+
+  *Step 1.* $\operatorname{Aut}(L/\mathbb Q)$ has four elements and three orbits on the roots. Since $\sqrt6=\sqrt2\sqrt3$, we have $L=\mathbb Q(\sqrt2,\sqrt3)$, which has four automorphisms, one for each choice of the signs of $\sqrt2$ and $\sqrt3$ [[fld.embeddings.eg-count]]. The polynomials $X^2-2$, $X^2-3$ and $X^2-6$ have no rational root, so they are irreducible. By [[fld.symmetry.roots]] their root sets are the orbits.
+
+  *Step 2.* The triples of signs that occur are $(\varepsilon,\delta,\varepsilon\delta)$ with $\varepsilon,\delta\in\{1,-1\}$. If $\sigma(\sqrt2)=\varepsilon\sqrt2$ and $\sigma(\sqrt3)=\delta\sqrt3$, then $\sigma(\sqrt6)=\sigma(\sqrt2)\sigma(\sqrt3)=\varepsilon\delta\sqrt6$. All four pairs $(\varepsilon,\delta)$ occur by the first step. The other four triples would violate $\sqrt2\cdot\sqrt3-\sqrt6=0$. $\blacksquare$
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+solves: x.fld.symmetry.three-pairs
+requires:
+- atom: fld.symmetry.roots
+  capability: apply
+  reason: The orbits are the root sets of the irreducible factors.
+- atom: fld.embeddings.eg-count
+  capability: apply
+  reason: $\mathbb Q(\sqrt2,\sqrt3)$ has four automorphisms, one for each pair of signs.
+parts:
+- id: answer
+  title: Answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: $\operatorname{Aut}(L/\mathbb Q)$ has four elements and three orbits on the roots.
+  title: The group and its orbits
+- id: s2
+  output: The triples of signs that occur are $(\varepsilon,\delta,\varepsilon\delta)$ with $\varepsilon,\delta\in\{1,-1\}$.
+  title: The triples of signs
+  after:
+  - s1
+hypotheses:
+- hypothesis: The coefficients are rational.
+  used_in:
+  - s1
+  - s2
+lean:
+  path: lean/Arche/Lessons/First/W7Symmetry/ThreePairs.lean
+  declaration: Arche.Lessons.First.W7Symmetry.ThreePairs.three_pairs
+  scope: 'Parts (a) and (b) for the splitting field in ℂ: it is ℚ(√2, √3), has four automorphisms, and has the three
+    orbits ±√2, ±√3, ±√6, by the certified theorem on orbits and the irreducibility of the three quadratic factors.
+    The triples of signs that occur are exactly (ε, δ, εδ), and the equation √2·√3 - √6 = 0 holds after a change
+    of signs exactly for these, so it forbids the other four.'

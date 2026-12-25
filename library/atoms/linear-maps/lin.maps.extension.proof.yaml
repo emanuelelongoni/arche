@@ -2,8 +2,11 @@ id: lin.maps.extension.proof
 kind: proof
 cluster: linear-maps
 status: draft
-body: Construct the map by the finite sum rule. Any other extension agrees with it on bᵢ because
-  both take the prescribed value wᵢ. Agreement on the basis gives equality on V.
+title: One map exists, and any two agree on the basis
+gist: The formula with coordinates gives a map, and the values on the basis leave no choice.
+body: By [[lin.maps.existence]] the rule $T(v)=\sum_ia_iw_i$, where the $a_i$ are the coordinates of $v$, defines
+  a linear map with $T(b_i)=w_i$ for all $i$. If $T'$ is another linear map with $T'(b_i)=w_i$ for all $i$, then
+  $T$ and $T'$ agree on the basis. So $T=T'$ by [[lin.maps.agreement]]. $\blacksquare$
 source:
   path: library/sources/L.p093-096.extension.json
   part: extension.proof

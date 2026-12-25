@@ -1,0 +1,28 @@
+id: geo.infinity.dimension
+kind: statement
+cluster: geo-infinity
+status: draft
+title: Flats that must meet
+gist: In a projective space the dimensions of the intersection and of the join of two flats always add up to the
+  dimensions of the two flats.
+body: |-
+  Let $\mathbb P(U)$ and $\mathbb P(U')$ be flats of a projective space $\mathbb P(W)$.
+
+  (a) Their intersection is the flat $\mathbb P(U\cap U')$. Among the flats that contain both there is a smallest one, $\mathbb P(U+U')$. It is called their *join*.
+
+  (b) If the two flats have finite dimensions $d$ and $d'$, their intersection has the dimension $s$ and their join has the dimension $j$, then
+  $$s+j=d+d'.$$
+
+  (c) If $\mathbb P(W)$ has the finite dimension $n$ and $d+d'\ge n$, the two flats have a common point. In particular any two lines of a projective plane meet, and a line and a hyperplane always meet.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+requires:
+- atom: geo.infinity.space
+  capability: read
+  reason: It says what flats and their dimensions are.
+relations:
+- relation: contrasts-with
+  target: geo.affine.meet
+  reason: In an affine space there are two cases, because flats can miss each other by being parallel.

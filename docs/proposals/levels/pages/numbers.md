@@ -149,7 +149,7 @@ Equations of degree two and what follows.
 4. **What do all places together know?** 3 atoms.
    - *Needs, traced:* [When does an approximate root become a root?](#hasse) · [How does one see the law of quadratic reciprocity?](#reciprocity) · [Which numbers are squares?](#reciprocity)
 5. **Where does the principle fail?** *(tangent)* 2 atoms.
-   - *Needs, traced:* [What can one still do when only remainders are kept?](#division) · [What does a group of automorphisms fix?](fields.md#galois) · [What is a $p$-adic number?](#hasse) · [When does an approximate root become a root?](#hasse) · [Which numbers are squares?](#reciprocity)
+   - *Needs, traced:* [What can one still do when only remainders are kept?](#division) · [What is a $p$-adic number?](#hasse) · [When does an approximate root become a root?](#hasse) · [Which numbers are squares?](#reciprocity) · [What does an extension look like from inside itself?](fields.md#symmetric-extension)
 
 <a id="sums-squares"></a>
 
@@ -232,7 +232,7 @@ How many, how far apart, and in which classes.
 4. **Which classes contain infinitely many?** 4 atoms.
    - *Needs, traced:* [What do adding, shuffling and turning have in common?](groups.md#group-laws) · [What do the pieces count?](groups.md#jordan-holder) · [When do the powers of an element come back?](groups.md#order-of-element) · [Why does the order of an element divide the order of a finite group?](groups.md#order-of-element) · [Why do they never end?](#primes-first) · [What does the derivative detect?](fields.md#separable)
 5. **How large can a gap be?** *(tangent)* 3 atoms.
-   - *Needs, traced:* [Which values determine a polynomial?](rings.md#polynomials) · [Why do they never end?](#primes-first)
+   - *Needs, traced:* [Do its values determine a polynomial?](rings.md#polynomial-choices) · [Why do they never end?](#primes-first)
 
 <a id="arithmetic-functions"></a>
 
@@ -357,7 +357,7 @@ Ideals, units and the way primes behave.
 1. **What are all local fields?** 7 atoms.
    - *Needs, traced:* [Why are the units modulo a prime cyclic?](groups.md#cyclic) · [What is the characteristic?](rings.md#first-rings)
 2. **Which extensions are tame?** 8 atoms.
-   - *Needs, traced:* [What does a group of automorphisms fix?](fields.md#galois) · [What are all local fields?](#local-global) · [What does the derivative detect?](fields.md#separable)
+   - *Needs, traced:* [What are all local fields?](#local-global) · [What does the derivative detect?](fields.md#separable) · [When are there as many symmetries as the degree?](fields.md#symmetric-extension)
 3. **What does a formal group generate?** 6 atoms.
    - *Needs, traced:* [What are all local fields?](#local-global) · [Which extensions are tame?](#local-global)
 

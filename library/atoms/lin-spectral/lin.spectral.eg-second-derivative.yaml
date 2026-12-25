@@ -1,0 +1,56 @@
+id: lin.spectral.eg-second-derivative
+kind: example
+cluster: lin-spectral
+status: draft
+title: Why the sine functions are perpendicular
+gist: They are eigenvectors of one self-adjoint operator with different eigenvalues, so no integral of a product
+  has to be computed.
+body: |-
+  Let $n\ge1$, and let $V$ be the space of all real functions $f(x)=b_1\sin x+b_2\sin2x+\cdots+b_n\sin nx$ on the interval $[0,\pi]$. Put
+  $$\langle f,g\rangle=\int_0^\pi f(x)g(x)\,dx.$$
+  This is an inner product, because the integral of the continuous function $f^2$ is $0$ only if $f$ is $0$ on the interval.
+
+  *A self-adjoint operator*
+
+  The operator $Tf=-f''$ maps $V$ into itself, since $T\sin kx=k^2\sin kx$. For $f,g\in V$ the derivative of $fg'-f'g$ is $fg''-f''g$. So
+  $$\langle Tf,g\rangle-\langle f,Tg\rangle=\int_0^\pi(fg''-f''g)\,dx=\bigl[fg'-f'g\bigr]_0^\pi=0,$$
+  because $f$ and $g$ are $0$ at both ends. Hence $T$ is self-adjoint.
+
+  *What follows*
+
+  The functions $\sin kx$ for $k=1,\ldots,n$ are eigenvectors with the different eigenvalues $k^2$. So any two of them are perpendicular:
+  $$\int_0^\pi\sin jx\,\sin kx\,dx=0\qquad\text{for }j\ne k.$$
+  In particular they are independent. Moreover $\int_0^\pi\sin^2kx\,dx=\frac\pi2$, because $\sin^2kx=\frac12(1-\cos2kx)$. Taking the inner product of $f$ with $\sin kx$ gives its coefficients,
+  $$b_k=\frac2\pi\int_0^\pi f(x)\sin kx\,dx.$$
+
+  *What it describes*
+
+  The functions $\sin kx$ are the shapes in which a string that is fixed at both ends can vibrate with a single frequency. Here the condition at the ends makes the boundary term $0$, and so $T$ is self-adjoint.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+requires:
+- atom: lin.spectral.self-adjoint-real
+  capability: apply
+  reason: Conclude that eigenvectors for different eigenvalues are perpendicular.
+- atom: lin.nearest.projection
+  capability: read
+  reason: Know how coordinates are computed from an orthonormal basis.
+parts:
+- id: a-self-adjoint-operator
+  title: A self-adjoint operator
+- id: what-follows
+  title: What follows
+- id: what-it-describes
+  title: What it describes
+lean:
+  path: lean/Arche/Lessons/First/L2Spectral/Sines.lean
+  declaration: Arche.Lessons.First.L2Spectral.Sines.second_derivative
+  scope: 'Every claim about V and T, for every n (n = 0 included): the inner product, T = -f'''' as a linear map
+    of V into itself, the derivative of fg'' - f''g, the boundary term and self-adjointness, the perpendicular sines,
+    their independence, the value π/2 and the formula for the coefficients. The sines are perpendicular because
+    they are eigenvectors of the self-adjoint T with the different eigenvalues k²; the one-line argument for this
+    is repeated, without a product formula. The functions of V are taken on the whole real line, where the derivatives
+    are formed, and it is shown that the values on [0,π] determine them. The last paragraph, on the vibrating string,
+    is not formalised.'

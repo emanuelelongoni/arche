@@ -1,0 +1,45 @@
+id: fld.symmetry.torsor
+kind: statement
+cluster: fld-symmetry
+status: draft
+title: Galois means a torsor with as many embeddings as the degree
+gist: The automorphisms act freely on the embeddings into a large field, and the extension is Galois exactly if
+  there are as many embeddings as the degree and any two differ by an automorphism.
+body: |-
+  Let $L/K$ be a finite extension of fields and $G=\operatorname{Aut}(L/K)$. Let $\Omega$ be an extension of $K$ such that $L=K(a_1,\ldots,a_r)$ for elements $a_i$ whose minimal polynomials over $K$ are products of factors of degree $1$ over $\Omega$. Let $X$ be the set of the embeddings $L\to\Omega$ that fix each element of $K$. The group $G$ acts on $X$ by $g\cdot x=x\circ g^{-1}$. (With $g$ in place of $g^{-1}$ the rule $(gh)\cdot x=g\cdot(h\cdot x)$ would fail when $G$ is not commutative.)
+
+  (a) The set $X$ is not empty, only the identity of $G$ fixes an element of $X$, and $|G|\le|X|\le[L:K]$.
+
+  (b) The action is transitive if and only if $L/K$ is normal.
+
+  (c) $|X|=[L:K]$ if and only if $L/K$ is separable.
+
+  (d) The following four conditions are equivalent.
+
+  1. $L/K$ is normal and separable.
+  2. The set $X$ is a torsor under $G$ and has $[L:K]$ elements.
+  3. $|G|=[L:K]$.
+  4. $L/K$ is Galois, that is, the elements of $K$ are the only ones that all $g\in G$ fix.
+
+  For example, for $\mathbb Q(\sqrt[3]2)/\mathbb Q$ and $\Omega=\mathbb C$ the set $X$ has three elements and $G$ has one. For $\mathbb Q(\sqrt2,\sqrt3)/\mathbb Q$ both have four. In condition 2 the number cannot be left out: for $K=\mathbb F_p(t)$ and $L=K(b)$ with $b^p=t$ there are one embedding and one automorphism, but the degree is $p$.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+requires:
+- atom: fld.embeddings.count
+  capability: read
+  reason: The number of embeddings is compared with the degree.
+- atom: fld.embeddings.normal
+  capability: read
+  reason: Part (b) compares the images of embeddings.
+- atom: grp.actions.torsor
+  capability: read
+  reason: The word of the last part.
+- atom: fld.galois.group
+  capability: read
+  reason: Galois means that only the elements of $K$ are fixed by all automorphisms.
+relations:
+- relation: illuminates
+  target: fld.galois.equivalent
+  reason: The conditions there are the parts of this picture.

@@ -1,0 +1,29 @@
+id: lin.invariant.multiplicity
+kind: statement
+cluster: lin-invariant
+status: draft
+title: How many independent eigenvectors there are
+gist: The dimension of an eigenspace is at most the multiplicity of the root, and equality everywhere means that
+  eigenvectors form a basis.
+body: |-
+  Let $T$ be an operator on a vector space $V$ of finite dimension $n$ over a field $K$. Let $\lambda_1,\ldots,\lambda_k$ be its different eigenvalues in $K$. For each $i$ let $E_i=\{v\in V:Tv=\lambda_iv\}$, the *eigenspace* of $\lambda_i$, let $d_i$ be its dimension, and let $m_i$ be the number of times that $t-\lambda_i$ divides $\chi_T$. These numbers are called the *geometric* and the *algebraic multiplicity* of $\lambda_i$.
+
+  (a) $1\le d_i\le m_i$ for every $i$.
+
+  (b) If $B_i$ is a basis of $E_i$ for each $i$, then all these vectors together are independent. So $d_1+\cdots+d_k\le n$.
+
+  (c) The following are equivalent: $V$ has a basis of eigenvectors of $T$; $d_1+\cdots+d_k=n$; $\chi_T$ is a product of factors $t-\lambda$ with $\lambda\in K$, and $d_i=m_i$ for every $i$.
+
+  (d) If $T$ has $n$ different eigenvalues in $K$, then $V$ has a basis of eigenvectors.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+requires:
+- atom: lin.invariant.roots
+  capability: read
+  reason: Know that eigenvalues are the roots of the characteristic polynomial.
+relations:
+- relation: illuminates
+  target: lin.operator.diagonalisable
+  reason: The same question is answered there by the minimal polynomial and here by counting dimensions.

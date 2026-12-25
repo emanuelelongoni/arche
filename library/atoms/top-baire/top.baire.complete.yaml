@@ -2,7 +2,12 @@ id: top.baire.complete
 kind: definition
 cluster: top-baire
 status: draft
-body: A metric space is complete if every Cauchy sequence has a limit in that space.
+title: Complete metric spaces
+gist: Nothing is missing from the space, since whatever ought to converge does converge.
+body: |-
+  A metric space $X$ is *complete* if every Cauchy sequence in $X$ converges to a point of $X$.
+
+  This is a property of the space together with its distance. The real numbers with the distance $|x-y|$ are complete. The rational numbers with the same distance are not. The decimal fractions $1,\ 1.4,\ 1.41,\ 1.414,\ldots$ of $\sqrt2$ form a Cauchy sequence of rational numbers, and its limit is not rational. The empty space is complete, because it has no sequences.
 source:
   path: library/sources/B.x3.10.json
   part: complete

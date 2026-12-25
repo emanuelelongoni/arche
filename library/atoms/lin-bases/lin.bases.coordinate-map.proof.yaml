@@ -1,0 +1,74 @@
+id: lin.bases.coordinate-map.proof
+kind: proof
+cluster: lin-bases
+status: draft
+title: Read the definitions as statements about one map
+gist: Spanning says that the map reaches everything, and independence says that its kernel is zero.
+body: |-
+  *The idea*
+
+  Both halves of the definition of a basis speak about the same map from coefficients to vectors.
+
+  *The argument*
+
+  *Step 1.* The family $(e_i)$ is a basis of $K^{(I)}$. For $c\in K^{(I)}$ the value of the finite sum $\sum_ic_ie_i$ at $j$ is $c_j$. So this sum is $c$. Hence the family spans, and $\sum_ic_ie_i=0$ holds only for $c=0$.
+
+  *Step 2.* The map $S$ is linear. The sum $\sum_i(c_i+rd_i)b_i$ is $\sum_ic_ib_i+r\sum_id_ib_i$, where all sums can be taken over one finite set that contains all indices with $c_i\ne0$ or $d_i\ne0$.
+
+  *Step 3.* The map $S$ is injective if and only if the family is independent, and surjective if and only if it spans. The kernel of $S$ consists of the $c$ with $\sum_ic_ib_i=0$. It is $\{0\}$ exactly if the family is independent. By [[lin.spaces.kernel-image]] this means that $S$ is injective. The image of $S$ is the span of the family.
+
+  *Step 4.* The family is a basis if and only if $S$ is an isomorphism, and then $S^{-1}(v)$ is the function of the coordinates of $v$. The first claim is the third step. If $S(c)=v$, then the $c_i$ are the coordinates of $v$, by definition. By [[lin.spaces.maps]] $S^{-1}$ is linear, which is the last sentence of (c). $\blacksquare$
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+proves: lin.bases.coordinate-map
+requires:
+- atom: lin.coords.basis
+  capability: apply
+  reason: Translate the two halves of the definition.
+- atom: lin.spaces.kernel-image
+  capability: apply
+  reason: Recognise an injective linear map by its kernel.
+- atom: lin.spaces.maps
+  capability: apply
+  reason: Know that the inverse of a bijective linear map is linear.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The family $(e_i)$ is a basis of $K^{(I)}$.
+  title: The standard family
+- id: s2
+  output: The map $S$ is linear.
+  title: The map of combinations
+- id: s3
+  output: The map $S$ is injective if and only if the family is independent, and surjective if and only if it spans.
+  title: Injective and surjective
+  after:
+  - s2
+- id: s4
+  output: The family is a basis if and only if $S$ is an isomorphism, and then $S^{-1}(v)$ is the function of the
+    coordinates of $v$.
+  title: Isomorphisms
+  after:
+  - s3
+hypotheses:
+- hypothesis: $V$ is a vector space over $K$.
+  used_in:
+  - s2
+  - s3
+  - s4
+- hypothesis: $I$ is finite.
+  used_in: []
+  note: Not assumed. Every sum has finitely many nonzero terms.
+lean:
+  path: lean/Arche/Lessons/First/L1Bases/Families.lean
+  declaration: Arche.Lessons.First.L1Bases.Families.coordinate_map
+  scope: Parts (a), (b) and (c) for an arbitrary index set, with K^(I) as the finitely supported functions and S
+    written as a finite sum; the standard basis of Kⁿ is included. As in the prose, linearity comes from summing
+    over one common finite set, and injectivity from the kernel; the kernel criterion and the linearity of the inverse
+    are taken from Mathlib.

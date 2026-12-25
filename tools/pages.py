@@ -38,9 +38,13 @@ def check(path, atoms, root=ROOT):
     bad += [f"unknown key {k}" for k in set(front) - FRONT]
     if not front.get("needs"):
         bad.append("does not say what it needs")
-    reading = front.get("reading")
-    if reading and not (root / f"library/developments/{reading}.md").is_file():
-        bad.append(f"no reading {reading}")
+    reading = front.get("reading") or []
+    around = reading if isinstance(reading, list) else []
+    readings = [r.get("id") for r in around] if around else [reading] if reading else []
+    bad += [f"no reading {r}" for r in readings if not (root / f"library/developments/{r}.md").is_file()]
+    bad += [f"the reading {r.get('id')} needs id and says" for r in around if set(r) != {"id", "says"}]
+    if atoms.get(path.stem) == "definition" and not around:
+        bad.append("is a definition: list under `reading` the readings built around it, and what each one answers")
 
     groups = front.get("neighbours") or {}
     bad += [f"no kind of neighbour is called {k}" for k in set(groups) - KINDS]
@@ -70,13 +74,17 @@ def check(path, atoms, root=ROOT):
             if (a[0] or a[1]) not in atoms:
                 bad.append(f"no atom {a[0] or a[1]}")
         for f in re.findall(r"!\[([\w-]+)\]", t):
-            places = [root / "library/drills/figures", root / f"library/developments/{reading}/figures"]
+            places = [root / "library/drills/figures", *(root / f"library/developments/{r}/figures" for r in readings)]
             if not any((d / f"{f}.svg").is_file() for d in places):
                 bad.append(f"no figure {f}")
         if t.count("$") % 2:
             bad.append(f"odd number of dollar signs: {t[:60]}")
     if len(re.findall(r"^:::\w", body, re.M)) != len(re.findall(r"^:::\s*$", body, re.M)):
         bad.append("a block is not closed")
+
+    maps = [root / "library/pages/figures", *(root / f"library/developments/{r}/figures" for r in readings)]
+    bad += [f"no map of proofs {m}" for m in re.findall(r"^::proofs\s+(\S+)", body, re.M)
+            if not any((d / f"{m}.yaml").is_file() for d in maps)]
 
     maths = path.with_name(f"{path.stem}.mathematics.yaml")
     claims = {c["id"]: c for c in yaml.safe_load(maths.read_text())} if maths.is_file() else {}
@@ -94,7 +102,7 @@ def check(path, atoms, root=ROOT):
 
 
 def main():
-    atoms = {p.stem for p in (ROOT / "library/atoms").glob("*/*.yaml")}
+    atoms = {p.stem: re.search(r"^kind: (\S+)", p.read_text(), re.M)[1] for p in (ROOT / "library/atoms").glob("*/*.yaml")}
     pages = sorted(p for p in (ROOT / "library/pages").glob("*.md") if p.name != "README.md")
     faults = [f"{p.stem}: {f}" for p in pages for f in check(p, atoms)]
     faults += [f"{p.name}: has no page" for p in (ROOT / "library/pages").glob("*.yaml")

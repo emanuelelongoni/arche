@@ -1,0 +1,62 @@
+id: comb.genfun.operations.proof
+kind: proof
+cluster: comb-genfun
+status: draft
+title: Sort the pairs by the size of the first part
+gist: The convolution of coefficients is the rule of sum and product for pairs of a given total size.
+body: |-
+  *The idea*
+
+  A pair of total size $n$ has a first part of some size $i$ and a second part of size $n-i$. The product of two power series adds up exactly these possibilities.
+
+  *The argument*
+
+  *Step 1.* Part (a) holds. Let $a_n$ and $b_n$ be the numbers of objects of size $n$ in $\mathcal A$ and in $\mathcal B$. The objects of size $n$ in the union are these $a_n$ and these $b_n$ objects, and none is counted twice.
+
+  *Step 2.* Part (b) holds. The pairs of size $n$ fall into $n+1$ sorts according to the size $i$ of the first part. There are $a_ib_{n-i}$ pairs of the $i$-th sort. So their number is $a_0b_n+a_1b_{n-1}+\cdots+a_nb_0$, the coefficient of $X^n$ in $AB$.
+
+  *Step 3.* Part (c) holds. By the second step, used again and again, the sequences of length $k$ have the generating function $A^k$; for $k=0$ there is only the empty sequence, of size $0$. A sequence of length $k$ has at least the size $k$. So a sequence of size $n$ has at most the length $n$, and there are finitely many. Sorted by their length, by the first step, they are counted by the coefficient of $X^n$ in $1+A+\cdots+A^n$. By [[comb.genfun.invertible]] this is the coefficient in $\frac1{1-A}$. $\blacksquare$
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+proves: comb.genfun.operations
+requires:
+- atom: comb.tally.rules
+  capability: apply
+  reason: Objects of a given size are counted by the rules of sum and product.
+- atom: comb.genfun.invertible
+  capability: apply
+  reason: The powers of the series add up to an inverse.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: Disjoint classes
+- id: s2
+  output: Part (b) holds.
+  title: Pairs
+- id: s3
+  output: Part (c) holds.
+  title: Sequences
+  after:
+  - s1
+  - s2
+hypotheses:
+- hypothesis: In (a) the classes have no common object.
+  used_in:
+  - s1
+- hypothesis: In (c) every object has a positive size.
+  used_in:
+  - s3
+lean:
+  path: lean/Arche/Lessons/First/W9Series/Operations.lean
+  declaration: Arche.Lessons.First.W9Series.Operations.operations
+  scope: A class is a type with a size function of which every value is taken finitely often; in (a) the classes
+    are disjoint subsets of one set. All three parts, each with the proof that the new objects form a class. Pairs
+    are sorted by the size of the first part, and sequences (lists) by their length k ≤ n, with the series Aᵏ by
+    induction. In (c) the result reads (1−A)·S = 1.

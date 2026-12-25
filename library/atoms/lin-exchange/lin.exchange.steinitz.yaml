@@ -1,0 +1,25 @@
+id: lin.exchange.steinitz
+kind: statement
+cluster: lin-exchange
+status: draft
+title: Independent lists are not longer than spanning lists
+gist: The number of vectors that are needed to reach everything bounds the number of independent directions.
+body: |-
+  Let $V$ be a vector space over a field $K$. Let $w_1,\ldots,w_n$ be vectors that span $V$, and let $u_1,\ldots,u_m$ be independent vectors in $V$. Then
+
+  (a) $m\le n$, and
+
+  (b) there are $n-m$ vectors among $w_1,\ldots,w_n$ that together with $u_1,\ldots,u_m$ span $V$.
+
+  So any two finite bases of $V$ have the same number of vectors, and a space that is spanned by $n$ vectors has no independent family with more than $n$ members.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+requires:
+- atom: grp.linear.linear-independence
+  capability: read
+  reason: Know what an independent list is.
+- atom: grp.linear.linear-span
+  capability: read
+  reason: Know what it means that a list spans the space.

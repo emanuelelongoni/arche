@@ -2,7 +2,7 @@
 
 # Atoms still to be written
 
-130 atoms that the proposed readings need and the library does not hold: 96 statement, 16 definition, 5 example, 7 proof, 2 construction, 1 refuted-claim, 2 comparison, 1 explanation.
+107 atoms that the proposed readings need and the library does not hold: 77 statement, 14 definition, 4 example, 7 proof, 1 construction, 1 refuted-claim, 2 comparison, 1 explanation.
 
 They are grouped by the iteration that needs them first. Nobody has checked the wording but its author: check each statement before an atom is written from it.
 
@@ -19,7 +19,7 @@ They are grouped by the iteration that needs them first. Nobody has checked the 
 
 ## Iteration 3: The first arc from end to end, with pieces and averages
 
-5 atoms.
+4 atoms.
 
 ### Groups in iteration 3
 
@@ -29,12 +29,6 @@ They are grouped by the iteration that needs them first. Nobody has checked the 
 | statement | The formula of Hopf for the second homology of a group given by a presentation | Which groups cover a given group centrally? | Joins extensions to presentations; the bridge is drawn in the atlas and nothing carries it. |
 | definition | The Hall polynomial: the number of subgroups of type $\mu$ with quotient of type $\nu$ in a finite abelian $p$-group of type $\lambda$ | How many subgroups does it have? | The bridge to symmetric functions; the library counts subgroups case by case. |
 | statement | Hall's algebra: the products of types under Hall polynomials are associative and commutative | How many subgroups does it have? | Carries the bridge from abelian groups to partitions and tableaux. |
-
-### Topology in iteration 3
-
-| Kind | What | For | Why |
-|---|---|---|---|
-| statement | The category of coverings of a connected, locally simply connected space is equivalent to the category of sets with an action of its fundamental group | What do coverings, field extensions and actions have in common? | The bridge's exact content, stated as an equivalence of categories. |
 
 ## Iteration 4: The first treatises
 
@@ -66,7 +60,7 @@ They are grouped by the iteration that needs them first. Nobody has checked the 
 
 ## Later
 
-114 atoms.
+92 atoms.
 
 ### Groups
 
@@ -155,25 +149,6 @@ They are grouped by the iteration that needs them first. Nobody has checked the 
 | statement | The forcing theorem over a countable transitive model, and the consistency of the failure of the continuum hypothesis | How does a condition decide a formula? | The library has forcing without models; the result everyone comes for is absent. |
 | statement | Gödel's constructible universe satisfies choice and the continuum hypothesis | Which universe holds nothing that it need not hold? | The atlas's "smallest universe". |
 
-### Topology
-
-| Kind | What | For | Why |
-|---|---|---|---|
-| statement | Homology is a homotopy invariant (chain homotopy from the prism), and simplicial and singular homology agree | Why does the count not depend on the triangles? | The library works with simplicial complexes and quotes invariance; every later use depends on it. |
-| statement | Singular homology of a pair, excision, and the long exact sequence | Why does the count not depend on the triangles? | The standard tools are held only in simplicial form. |
-| statement | Poincaré duality for closed triangulated manifolds of every dimension: with integer coefficients when the manifold is oriented, and with coefficients modulo 2 always | Why does a closed manifold look the same from both ends of its dimensions? | The library proves it for surfaces only. |
-| statement | De Rham's theorem | What can integrals of differential forms detect? | The joint between forms and cohomology; both sides are held. |
-| statement | For a Morse function on a compact manifold, passing a critical point of index $k$ attaches a cell of dimension $k$, up to homotopy equivalence, so the manifold has the homotopy type of a complex with one cell for each critical point | What happens to the shape when a critical height is passed? | The library has the discrete theorem and the inequalities; the smooth theorem is the picture. |
-| statement | The tangent bundle and cotangent bundle as manifolds, and the exterior derivative on a manifold | What can be integrated over a smooth space? | ana-forms works on cubes in space; geometry and mechanics need the global form. |
-| statement | Stokes's theorem on a compact oriented manifold with boundary | What can be integrated over a smooth space? | Same reason. |
-| construction | Stiefel–Whitney classes and the first Chern class, constructed (from the projective bundle or from the clutching map), with their axioms proved | How is a twist measured? | top.bundles.stiefel-whitney quotes the axioms and uses them once. |
-| statement | Bott periodicity for complex $K$-theory (statement, and the computation for spheres) | How is a twist measured? | Joins bundles, Clifford algebras and Fredholm operators, all held. |
-| statement | Whitehead's theorem: a map of connected CW complexes inducing isomorphisms on all homotopy groups is a homotopy equivalence (without connectedness, a bijection on components and isomorphisms at every base point) | What do all the homotopy groups together know about a space? | The atlas's "when are two spaces the same up to deformation?". |
-| definition | A CW complex, with cellular homology | What do all the homotopy groups together know about a space? | Used silently by half of this treatise. |
-| statement | Hurewicz's theorem | What do all the homotopy groups together know about a space? | Joins loops to holes. |
-| definition | The Alexander polynomial, from colourings or from the infinite cyclic covering | How many crossings must be changed? | What does the space around a knot know? |
-| statement | Seifert surfaces exist, and genus is additive | How many crossings must be changed? | Gives unique factorisation of knots. |
-
 ### Geometry
 
 | Kind | What | For | Why |
@@ -181,19 +156,6 @@ They are grouped by the iteration that needs them first. Nobody has checked the 
 | construction | The reduced basis of Lenstra, Lenstra and Lovász, with its bounds and running time | Can a set without lattice points be thick? | Ticket 1004 (X46, lattices and reduction) was set aside. This and the next two lines stand for it. |
 | statement | Minkowski's second theorem on successive minima | Can a set without lattice points be thick? | Part of ticket 1004. |
 | statement | Babai's nearest plane algorithm and its error; an integer relation or a small root found by reduction | Can a set without lattice points be thick? | Part of ticket 1004. |
-
-### Analysis
-
-| Kind | What | For | Why |
-|---|---|---|---|
-| example | Four integrals by residues: a rational function, a Fourier integral, a keyhole, a sum over integers | Which definite integrals fall to residues? | The reading exists to teach a method and has no worked cases. |
-| statement | The monodromy theorem for analytic continuation along paths | When do two paths continue a function to the same value? | The word "continued" in the question has no theorem. |
-| statement | Hadamard's factorisation of entire functions of finite order | How much of an entire function do its zeros and its growth decide? | Needed for the zeta function and for the sine; the library has Weierstrass products only. |
-| statement | Carleson's theorem (quoted), and the theorem of M. Riesz on convergence in $L^p$ (proved) | Does the series converge at almost every point? | The question's answer in the mean; the Hilbert transform is held. |
-| statement | The multiplier theorem of Mikhlin and Hörmander | How rough may a multiplier be? | The title question. The library has the Hilbert transform and Calderón–Zygmund's decomposition. |
-| statement | The restriction theorem of Stein and Tomas for the circle or sphere | Can a Fourier transform be restricted to a sphere? | The atlas's question about curvature; oscillating integrals prepare it. |
-| statement | Weak solutions of a scalar conservation law: the jump condition, and why an entropy condition is needed | When does a smooth solution stop being smooth? | The last reading ends at the breaking and cannot go on. |
-| statement | Interior regularity for weak solutions of the Laplace equation with a source in $H^k$ | Why are some solutions smoother than anyone asked? | The last reading has the harmonic case only. |
 
 ### Numbers
 

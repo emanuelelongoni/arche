@@ -1,0 +1,59 @@
+id: lin.nearest.projection.proof
+kind: proof
+cluster: lin-nearest
+status: draft
+title: Test the difference against the basis
+gist: The coefficients are chosen so that what remains is perpendicular to each basis vector, and then Pythagoras
+  does the rest.
+body: |-
+  *The argument*
+
+  *Step 1.* We have $Pv\in U$, $v-Pv\in U^\perp$, $V=U\oplus U^\perp$ and $(U^\perp)^\perp=U$. Since $\langle e_i,e_j\rangle$ is $1$ for $i=j$ and $0$ otherwise, $\langle v-Pv,e_j\rangle=\langle v,e_j\rangle-\langle v,e_j\rangle=0$ for every $j$. A vector perpendicular to a basis of $U$ is perpendicular to $U$. So $V=U+U^\perp$. A vector in both is perpendicular to itself and hence $0$. Clearly $U\subseteq(U^\perp)^\perp$. If $v\in(U^\perp)^\perp$, then $v-Pv$ lies in $(U^\perp)^\perp$ and in $U^\perp$, so it is perpendicular to itself. Hence $v=Pv\in U$.
+
+  *Step 2.* For $u\in U$ we have $\|v-u\|^2=\|v-Pv\|^2+\|Pv-u\|^2$, and $Pv$ is the only nearest point. The vector $v-Pv$ is perpendicular to $Pv-u$, which lies in $U$. So the equation is the theorem of Pythagoras for $v-u=(v-Pv)+(Pv-u)$. The right side is least exactly for $u=Pv$.
+
+  *Step 3.* $P$ is linear, $P^2=P$, and $\langle Pv,w\rangle=\langle v,Pw\rangle$. The inner product is linear in the first argument, so $P$ is linear. For $u\in U$ the nearest point is $u$ itself, so $Pu=u$, and $P(Pv)=Pv$. Since $w-Pw$ is perpendicular to $Pv$ and $v-Pv$ is perpendicular to $Pw$, both $\langle Pv,w\rangle$ and $\langle v,Pw\rangle$ are equal to $\langle Pv,Pw\rangle$.
+
+  *Step 4.* The formula in (d) holds. By step 2 with $u=0$, $\|v\|^2=\|v-Pv\|^2+\|Pv\|^2$. The vectors $\langle v,e_i\rangle e_i$ are perpendicular to each other, so $\|Pv\|^2$ is the sum of the squares $|\langle v,e_i\rangle|^2$. $\blacksquare$
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+proves: lin.nearest.projection
+requires:
+- atom: lin.rail.pythagoras
+  capability: apply
+  reason: Add the squares of the lengths of two perpendicular vectors.
+- atom: lin.rail.slots
+  capability: apply
+  reason: Move numbers out of the two places of the inner product.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: We have $Pv\in U$, $v-Pv\in U^\perp$, $V=U\oplus U^\perp$ and $(U^\perp)^\perp=U$.
+  title: The difference is perpendicular
+- id: s2
+  output: For $u\in U$ we have $\|v-u\|^2=\|v-Pv\|^2+\|Pv-u\|^2$, and $Pv$ is the only nearest point.
+  title: The nearest point
+  after:
+  - s1
+- id: s3
+  output: $P$ is linear, $P^2=P$, and $\langle Pv,w\rangle=\langle v,Pw\rangle$.
+  title: The projection is linear and may change places
+  after:
+  - s1
+- id: s4
+  output: The formula in (d) holds.
+  title: The lengths
+  after:
+  - s2
+lean:
+  path: lean/Arche/Lessons/First/L2Nearest/Projection.lean
+  declaration: Arche.Lessons.First.L2Nearest.Projection.projection
+  scope: 'Parts (a) to (d), over ℝ or ℂ, for a space V of any dimension and a subspace U with an orthonormal basis
+    of k ≥ 0 vectors; "least distance" is stated as: a point p of U is a nearest point if and only if p = Pv. The
+    bracket ⟨v, w⟩ is linear in the first argument, as in the prose, and is Mathlib''s inner w v. The proof follows
+    the four steps and does not use Mathlib''s orthogonal projection; the theorem of Pythagoras for two vectors
+    is taken from Mathlib, where the prose cites lin.rail.pythagoras.'

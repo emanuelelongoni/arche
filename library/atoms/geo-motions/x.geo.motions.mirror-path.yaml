@@ -1,0 +1,25 @@
+id: x.geo.motions.mirror-path
+kind: problem
+cluster: geo-motions
+status: draft
+title: The shortest way that touches a line
+gist: A walker must go to the river and then to the tent, and a mirror makes the way straight.
+body: Let $\ell$ be a line in a Euclidean plane, and let $A$ and $B$ be two points on the same side of $\ell$. For
+  which points $P$ of $\ell$ is $|AP|+|PB|$ as small as possible?
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+requires:
+- atom: geo.motions.bisector
+  capability: read
+  reason: Know the reflection in a line.
+- atom: geo.motions.space
+  capability: read
+  reason: A way through one more point is not shorter.
+exercises:
+- atom: geo.motions.bisector
+  capability: select
+cue: unnamed
+difficulty:
+- idea

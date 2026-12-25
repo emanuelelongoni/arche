@@ -1,0 +1,51 @@
+# What the reader works on alone at the end of the inquiry. The format is in README.md.
+- id: dice
+  title: Dice with the usual sums
+  question: |-
+    A die with positive whole numbers on its faces can be written as a polynomial: a face with $k$ points gives a term $X^k$. To throw two dice and add is to multiply their polynomials.
+
+    1. Two dice with four faces each show $1, 2, 3, 4$. Find all pairs of dice with four faces and positive whole numbers that give every sum as often as these two. You may use that a polynomial with integer coefficients can be split into factors that cannot be split any further in only one way, up to order and signs.
+    2. Now let the two dice have different numbers of faces, for example two and eight. Can they still give every sum as often as the two dice in the first part?
+    3. A die may be loaded, so that its faces come up with unequal probabilities. Can one load two dice with the faces $1$ to $6$ so that all sums from $2$ to $12$ have the same probability? Write down what this would mean for two polynomials with real coefficients, and look at their real zeros.
+    4. Choose a question of your own about sums, for instance with three dice, with coins of several values, or with numbers added on a clock. Turn it into a question about polynomials or about the ring of a monoid. Which of the two questions is easier, and why?
+  good:
+    - "In the first part there is a reason why the list is complete, and not only a list."
+    - "It says at each step which ring the polynomials are taken from, and what is used about it."
+    - "The answer to the third part is a proof, and the place where it uses real numbers is named."
+    - "The question in the last part is translated without loss: it is said how to go back."
+  why: |-
+    *Counting by multiplying.* A question of chance becomes a question about factors, and the factors were not visible in the dice.
+- id: functions-on-a-clock
+  title: Which functions have a formula?
+  question: |-
+    On the clock with $n$ hours there are $n^n$ functions from the hours to the hours. Some are given by polynomials whose coefficients are hours of the clock.
+
+    1. For which functions on the clock with six hours is there a polynomial? Compare what the function does at $a$ and at $b$ if $a - b$ is even, and if it is a multiple of $3$. How many such functions are there?
+    2. Do the same with eight hours and with nine. Is a condition of the kind that you found for six hours enough here?
+    3. Describe the polynomials that are zero at every hour of a clock. The products $X(X - 1)(X - 2) \cdots$ will help. How small can the degree of such a polynomial be, if its highest coefficient is $1$?
+    4. Find a way to count the functions with a formula for as many $n$ as you can. State what you prove, and what you only see in a table made by a program.
+  good:
+    - "A condition that every function with a formula satisfies is kept apart from a proof that it is enough."
+    - "The case of a prime number of hours comes out as a special case."
+    - "Where a program was used, it is said what it counted."
+  note: |-
+    The question is old, and the name to look for is Kempner, who wrote about it in 1921. We quote this and do not treat it here.
+  why: |-
+    *An exception, studied for itself.* On a finite field every function has a formula. On the other clocks this fails, and one can ask by how much.
+- id: remember
+  title: What does a group ring remember?
+  question: |-
+    From a group $G$ one makes the ring $\mathbb{Z}[G]$. Suppose that somebody gives you the ring, but not the group. What can you find out about $G$?
+
+    1. Count the ring homomorphisms from $\mathbb{Z}[G]$ to $\mathbb{Z}$ when $G$ has two elements, when it has three, and for both kinds of groups with four elements. What do they count in the group?
+    2. Is $\mathbb{Z}[G]$ isomorphic to $\mathbb{Z}[H]$ if $G$ and $H$ are the two kinds of groups with four elements? What happens if the coefficients are complex numbers? Look for elements $e$ with $e^2 = e$.
+    3. Which of these can be read off from the ring $\mathbb{Z}[G]$ of a finite group: the number of elements, whether the group is commutative, the largest commutative quotient? Give a proof or say where you are stuck.
+    4. Compare with another construction that you know, which makes one object from another. What does it forget?
+  good:
+    - "What is read off is described with the ring alone, without using that its elements were written with elements of $G$."
+    - "The role of the coefficients is clear: it is said which argument fails for complex numbers."
+    - "It says what is proved and what is conjecture."
+  note: |-
+    Whether the ring $\mathbb{Z}[G]$ determines a finite group $G$ was asked for a long time under the name *isomorphism problem*. In 2001 Hertweck published two finite groups that are not isomorphic and have isomorphic rings. We quote this and do not prove it.
+  why: |-
+    *What is forgotten?* One can ask this of every construction. It is asked again for spaces and their functions, and for modules and their rings.

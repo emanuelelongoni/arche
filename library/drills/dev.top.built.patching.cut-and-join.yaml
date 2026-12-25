@@ -4,8 +4,8 @@ piles:
   title: Open in what?
   show: 2
   place: after the two cases where one need not ask
-  note: '*Become an inhabitant of the part.* Forget all points outside. Then ask at each point of the set whether you can
-    move a little in every direction that you know.'
+  note: '*Become an inhabitant of the part.* Forget all points outside. Then ask at each point of the set whether all points
+    of the part that are near enough to it belong to the set too.'
   items:
   - id: dev.top.built.patching.cut-and-join/open-in-part
     marks: {purpose: open-in-a-part, capability: recognise, about: [top.built.subspace], needs: [], world: real line, load: 3,
@@ -35,12 +35,14 @@ piles:
     explanation: The first is the trace of the open interval from $-1$ to $1$, and the second that of the open interval
       from $1$ to $3$. The whole of $A$ is open in $A$. In the third every open interval around $1$ contains numbers of
       $A$ that are greater than $1$. In the fourth every open interval around $2$ contains other numbers of $A$. In the
-      last $0$ is missing nothing, but around $1$ there are missing numbers on both sides.
+      last set nothing is missing near $0$, but on both sides of $1$ there are numbers of $A$ that are missing.
     lean:
-      status: open
+      status: certified
       path: lean/Arche/Drills/Items/CutAndJoin.lean
       declaration: Arche.Drills.Items.CutAndJoin.open_in_part
-      scope: To be written.
+      scope: 'For each of the six sets it is proved whether it is open in [0, 2]: the first, the second and the fifth are,
+        the others are not. The two traces and the reasons about the open intervals around 1, 2 and 0 in the explanation
+        are proved as well.'
   - id: dev.top.built.patching.cut-and-join/points-open-by-themselves
     marks: {purpose: isolated-points, capability: apply, about: [top.built.subspace], needs: [], world: real line, load: 2,
       belief: Points of a countable set are open.}
@@ -59,20 +61,23 @@ piles:
     - ''
     - Look at $0$.
     - ''
-    - Is there a rational number nearest to $0$?
+    - Is there, apart from $0$ itself, a rational number nearest to $0$?
     answer:
     - 0
     - 1
     - 3
     explanation: For an integer $n$ the open interval from $n - 1$ to $n + 1$ contains no other integer. In the second set
-      each $\tfrac1n$ has a smallest distance to the others. In a finite set this is so too. If $0$ is added to the second
-      set, every open interval around $0$ contains some $\tfrac1n$. And every open interval around a rational number contains
-      other rational numbers.
+      each $\tfrac1n$ has a smallest distance to the others. In a finite set with more than one point this is so too, and
+      a single point is the whole set. If $0$ is added to the second set, every open interval around $0$ contains some $\tfrac1n$.
+      And every open interval around a rational number contains other rational numbers.
     lean:
-      status: open
+      status: certified
       path: lean/Arche/Drills/Items/CutAndJoin.lean
       declaration: Arche.Drills.Items.CutAndJoin.points_open_by_themselves
-      scope: To be written.
+      scope: 'All five options: every one-point set is open in the integers, in the set of the numbers 1/n and in every
+        finite set, and not in the other two. Proved as well: the nearest other number to 1/n is 1/(n+1), {0} is not open
+        once 0 is added, and no one-point set is open in the rational numbers. In a finite set the smallest distance to
+        the others is proved for a point that has others.'
 - name: patching
   title: Good cuts and bad cuts
   show: 2
@@ -102,14 +107,16 @@ piles:
     - 0
     - 2
     - 3
-    explanation: The first consists of two closed parts, the third of two open parts. In the fourth each point has an open
-      interval around it that meets at most two of the parts, so no jump can hide. In the second the function that is $0$
-      on the first part and $1$ on the second is continuous on both. In the last every function is continuous on each part.
+    explanation: The first consists of two closed parts, the third of two open parts. In the fourth all parts are closed,
+      and each point has an open interval around it that meets at most two of the parts, so no jump can hide. In the second
+      the function that is $0$ on the first part and $1$ on the second is continuous on both. In the last every function
+      is continuous on each part.
     lean:
-      status: open
+      status: certified
       path: lean/Arche/Drills/Items/CutAndJoin.lean
       declaration: Arche.Drills.Items.CutAndJoin.good_cuts
-      scope: To be written.
+      scope: All five families cover the line; the first, the third and the fourth are good, the second and the fifth are
+        not, for all real functions on the line. The reasons of the explanation are proved as well.
   - id: dev.top.built.patching.cut-and-join/make-it-fit
     marks: {purpose: match-the-formulas, capability: apply, about: [top.built.patching], needs: [], world: real line, load: 1,
       belief: Formulas that are continuous give a continuous function in any case.}
@@ -128,10 +135,11 @@ piles:
       3$ we need $4 = 3c$, so $c = \tfrac43$. Then the four formulas agree where the closed pieces overlap, so together
       they are one continuous function.
     lean:
-      status: open
+      status: certified
       path: lean/Arche/Drills/Items/CutAndJoin.lean
       declaration: Arche.Drills.Items.CutAndJoin.make_it_fit
-      scope: To be written.
+      scope: A continuous function on the line with the four formulas on the four overlapping pieces exists if and only
+        if a = 1, b = 1 and c = 4/3. The three equations of the explanation have this solution only.
 - name: joining
   title: The same with walks
   show: 1
@@ -163,7 +171,9 @@ piles:
       at $t = \tfrac12$ the first part has only come to $u(\tfrac12)$. In the third, the walk begins with $v$ and goes on
       with $u$: it begins at $v(0)$, and it need not end at $v(1)$.'
     lean:
-      status: open
+      status: certified
       path: lean/Arche/Drills/Items/CutAndJoin.lean
       declaration: Arche.Drills.Items.CutAndJoin.joined_walk
-      scope: To be written.
+      scope: 'The first and the last formula give a continuous map from u(0) to v(1) for all u and v in every space. For
+        the second and the third this fails for the walks t and 1 + t in the line: the second formula jumps there at 1/2,
+        the third begins at 1 and not at 0. In every space a map with the third formula begins at v(0) and ends at u(1).'

@@ -10,8 +10,16 @@
   lean:
     path: lean/Arche/Developments/CutAndJoin/Claim1.lean
     declaration: Arche.Developments.CutAndJoin.Claim1.certificate
-    scope: To be written.
-    status: open
+    scope: 'The whole claim, for all topological spaces and, for the distance, for every function with the axioms of a metric.
+      The topology of the traces is constructed and shown to be the one used for a part in the rest of the library. The
+      rational numbers are a subset of the line. Proved as well: a ball of the restricted distance is the trace of a ball,
+      and the set of the text and its complement are the traces of the open sets that the text names.'
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
 - id: m2
   place: '"Maps into a part"'
   claim: 'A map f: W -> A is continuous if and only if it is continuous as a map to X. The restriction of a continuous map
@@ -20,8 +28,14 @@
   lean:
     path: lean/Arche/Developments/CutAndJoin/Claim2.lean
     declaration: Arche.Developments.CutAndJoin.Claim2.certificate
-    scope: To be written.
-    status: open
+    scope: 'The whole claim: the first two sentences for all topological spaces, the last for the topology of the parts
+      x > 0 and x >= 0 of the line.'
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
 - id: m3
   place: The opening and "Which cuts are good?" with its margin note and its pause
   claim: A map is continuous if and only if the inverse image of each closed set is closed. Let X be the union of parts
@@ -33,8 +47,15 @@
   lean:
     path: lean/Arche/Developments/CutAndJoin/Claim3.lean
     declaration: Arche.Developments.CutAndJoin.Claim3.certificate
-    scope: To be written.
-    status: open
+    scope: 'The whole claim, for all topological spaces and families of parts of any size. That there are finitely many
+      parts is asked of the parts themselves, so the same part may occur several times. For |x| the two closed halves of
+      the line are used. Proved as well: the two parts of the pause cover the line and do not overlap.'
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
 - id: m4
   place: '"How close to the border?" and "Two walks make one"'
   claim: Every function that is continuous on each interval [n,n+1], n an integer, is continuous on the line. There is a
@@ -45,8 +66,16 @@
   lean:
     path: lean/Arche/Developments/CutAndJoin/Claim4.lean
     declaration: Arche.Developments.CutAndJoin.Claim4.certificate
-    scope: To be written.
-    status: open
+    scope: The whole claim. The cut at the integers is proved for maps into any space, with the first problem of the page.
+      The function on the pieces is given by a formula, and every function on [0,1] with the values 0 at each 1/n and 1
+      in the middle of each piece is proved to be not continuous at 0. The joined walk and the equivalence relation are
+      proved for every space. The figures are not covered.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
 - id: m5
   place: The three problems
   claim: '(1) If X is the union of closed parts A_j and each point lies in an open set that meets only finitely many A_j,
@@ -59,5 +88,14 @@
   lean:
     path: lean/Arche/Developments/CutAndJoin/Claim5.lean
     declaration: Arche.Developments.CutAndJoin.Claim5.certificate
-    scope: To be written.
-    status: open
+    scope: 'The whole claim. (1) holds for all spaces and maps into any space; proved as well that every open set of the
+      line that is not empty is infinite and that the part x < 0 is not closed. (2) as stated, with the rational numbers
+      as a part of the line. (3) for each space it is proved which points are connected by a walk and how many classes there
+      are; for the plane this is done without the first axis and without any line ax + by = c. Proved as well: in a part
+      of the line one can walk from q to r if and only if no number between them is missing.'
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer

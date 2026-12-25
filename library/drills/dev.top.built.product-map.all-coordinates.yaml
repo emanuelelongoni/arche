@@ -18,7 +18,7 @@ piles:
     options:
     - $x_1 > 0$ and $x_7 < 2$
     - $|x_n| < 1$ for all $n$
-    - $x_n > 0$ for at least one $n$
+    - $x_n > n$ for at least one $n$
     - $x_1 + x_2 < 1$
     - $x_n = 0$ for all $n > 5$
     notes:
@@ -31,15 +31,17 @@ piles:
     - 0
     - 2
     - 3
-    explanation: 'The first restricts two entries. The third is a union of the sets where $x_n > 0$, one for each $n$. In
+    explanation: 'The first restricts two entries. The third is a union of the sets where $x_n > n$, one for each $n$. In
       the fourth, if $x_1 + x_2 < 1$, then small changes of $x_1$ and $x_2$ keep the sum below $1$, and the other entries
       are free. The second and the last set restrict infinitely many entries: around the list of zeros every open set contains
       lists with a $5$ far out.'
     lean:
-      status: open
+      status: certified
       path: lean/Arche/Drills/Items/AllCoordinates.lean
       declaration: Arche.Drills.Items.AllCoordinates.open_sets_of_lists
-      scope: To be written.
+      scope: The first, third and fourth set are open, and the second and last are not. The rule of the question is taken
+        as the definition, with bounded open intervals, and is proved to give exactly the open sets of the product topology.
+        Every open set around the list of zeros contains lists with a 5 beyond any given place.
   - id: dev.top.built.product-map.all-coordinates/count-in-a-square
     marks: {purpose: count-in-a-product, capability: apply, about: [top.built.product], needs: [], world: finite space,
       load: 2, belief: All open sets of a product are products of open sets.}
@@ -58,10 +60,11 @@ piles:
       are these four, the empty set, and the set of all pairs that contain a $1$. This last one is not of the form $U \times
       V$.
     lean:
-      status: open
+      status: certified
       path: lean/Arche/Drills/Items/AllCoordinates.lean
       declaration: Arche.Drills.Items.AllCoordinates.count_in_a_square
-      scope: To be written.
+      scope: 'Four sets U × V are not empty, there are six open sets, and exactly one is not of the form U × V: the set
+        of all pairs that contain a 1. The open sets are defined as the unions of sets U × V, as in the question.'
 - name: entries
   title: Watch one entry
   show: 2
@@ -75,8 +78,8 @@ piles:
     form: choice
     many: true
     question: 'Let $L$ be the space of all endless lists $x = (x_1, x_2, x_3, \dots)$ of real numbers, with the product
-      topology: lists converge if each entry converges. Below, the list number $n$ is described, for $n = 1, 2, 3, \dots$
-      Which of these sequences of lists converge to $(0, 0, 0, \dots)$?'
+      topology: a sequence of lists converges if and only if each entry converges. Below, the list number $n$ is described,
+      for $n = 1, 2, 3, \dots$ Which of these sequences of lists converge to $(0, 0, 0, \dots)$?'
     options:
     - $n$ at the place $n$, and $0$ elsewhere
     - $0$ at the first $n - 1$ places, and $1$ from the place $n$ on
@@ -97,10 +100,12 @@ piles:
       $n > k$. In the fourth it is always $\tfrac1n$. In the third the entry number $k$ is $1$ for all $n \ge k$, so the
       lists converge to $(1, 1, 1, \dots)$. In the last the first entry jumps for ever.
     lean:
-      status: open
+      status: certified
       path: lean/Arche/Drills/Items/AllCoordinates.lean
       declaration: Arche.Drills.Items.AllCoordinates.which_lists_converge
-      scope: To be written.
+      scope: The first, second and fourth sequence converge to the list of zeros. The third converges to the list of ones
+        and not to the list of zeros, and the last converges to no list. That lists converge if and only if each entry converges
+        is proved for the product topology.
   - id: dev.top.built.product-map.all-coordinates/continuous-into-lists
     marks: {purpose: map-into-a-product, capability: recognise, about: [top.built.product-map], needs: [], world: endless
         lists, load: 2, belief: The entries of a continuous map must not become steeper and steeper.}
@@ -128,10 +133,12 @@ piles:
     explanation: For each $n$ the functions $nt$, $t^n$ and $\sin nt$ are continuous, however steep they become. In the
       third map already the first entry jumps, at $t = 1$. In the last map each entry number $n$ jumps at $t = n$.
     lean:
-      status: open
+      status: certified
       path: lean/Arche/Drills/Items/AllCoordinates.lean
       declaration: Arche.Drills.Items.AllCoordinates.continuous_into_lists
-      scope: To be written.
+      scope: The first, second and fourth map are continuous, and the third and the last are not. The rule of the question
+        is proved for the product topology. In the third map the entry number n jumps at 1/n, and in the last map at n,
+        for every n.
 - name: out
   title: Out of a product
   show: 2
@@ -159,10 +166,12 @@ piles:
       and $-1$ for $m = 1, 2, -1$. Since $(x - y)^2 \ge 0$, we have $2xy \le x^2 + y^2$. So $f$ is nowhere greater than
       $1$, and near the origin it takes the value $1$ on the line $y = x$.
     lean:
-      status: open
+      status: certified
       path: lean/Arche/Drills/Items/AllCoordinates.lean
       declaration: Arche.Drills.Items.AllCoordinates.values_on_lines
-      scope: To be written.
+      scope: The function has one value on each line through the origin without the origin, and 2m/(1+m^2) on y = mx. The
+        three values are 1, 4/5 and -1. The largest value at points other than the origin with a distance less than 1/100
+        from it is 1, and the function is nowhere greater than 1.
   - id: dev.top.built.product-map.all-coordinates/shadow-of-a-strip
     marks: {purpose: closed-shadows, capability: explain, about: [top.built.false-closed-projection.witness], needs: [],
       world: plane, load: 2, belief: 'The projection of a closed set is closed, or never closed.'}
@@ -175,7 +184,8 @@ piles:
       $(x_n, y_n)$ of this part converge to $(x, y)$. Since $C$ is closed, $(x, y)$ is in $C$, and $x$ is in the set. Without
       the bound this can fail: for the points with $xy = 1$ the set consists of all $x \ne 0$.'
     lean:
-      status: open
+      status: certified
       path: lean/Arche/Drills/Items/AllCoordinates.lean
       declaration: Arche.Drills.Items.AllCoordinates.shadow_of_a_strip
-      scope: To be written.
+      scope: For every closed subset of the plane on which |y| <= 1, the set of all x below or above its points is closed.
+        The set with xy = 1 is closed, and its shadow consists of all x other than 0 and is not closed.

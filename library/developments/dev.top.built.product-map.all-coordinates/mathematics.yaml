@@ -8,8 +8,14 @@
   lean:
     path: lean/Arche/Developments/AllCoordinates/Claim1.lean
     declaration: Arche.Developments.AllCoordinates.Claim1.certificate
-    scope: To be written.
-    status: open
+    scope: The whole claim. The usual topology of the plane is defined with the usual distance, by discs, and the open rectangles
+      are proved to be a base of it; it is also proved that the intersection of two of them is one. W is any space.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
 - id: m2
   place: '"Infinitely many" and its pause'
   claim: For a family of spaces X_i the sets prod U_i with U_i open and U_i = X_i for all but finitely many i are a base
@@ -20,8 +26,14 @@
   lean:
     path: lean/Arche/Developments/AllCoordinates/Claim2.lean
     declaration: Arche.Developments.AllCoordinates.Claim2.certificate
-    scope: To be written.
-    status: open
+    scope: The whole claim, for every family of spaces, finite or infinite. It is also proved that only one topology has
+      these sets as a base. The formula for the inverse image holds for all sets U_i, open or not.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
 - id: m3
   place: '"Known by its coordinates"'
   claim: A map f from a space W to a product with the product topology is continuous if and only if all p_i o f are continuous.
@@ -29,8 +41,15 @@
   lean:
     path: lean/Arche/Developments/AllCoordinates/Claim3.lean
     declaration: Arche.Developments.AllCoordinates.Claim3.certificate
-    scope: To be written.
-    status: open
+    scope: The whole claim, for every family of spaces. The product topology is the one that has the sets prod U_i, with
+      finitely many restricted coordinates, as a base. For the uniqueness it is enough that the topology passes the test
+      for spaces W in the universe of the product.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
 - id: m4
   place: '"Coming near, one entry at a time"'
   claim: A sequence in a product converges to x if and only if for each i the i-th coordinates converge to x_i. In the product
@@ -39,8 +58,14 @@
   lean:
     path: lean/Arche/Developments/AllCoordinates/Claim4.lean
     declaration: Arche.Developments.AllCoordinates.Claim4.certificate
-    scope: To be written.
-    status: open
+    scope: The whole claim. Convergence is defined with open sets, for sequences numbered 1, 2, 3, ... The lists with 1,
+      with n and with a million times n are stated as special cases.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
 - id: m5
   place: '"Maps out of a product" and "Shadows"'
   claim: Let f(x,y) = xy/(x^2+y^2) and f(0,0) = 0. For each fixed y the function x -> f(x,y) is continuous, and for each
@@ -51,8 +76,15 @@
   lean:
     path: lean/Arche/Developments/AllCoordinates/Claim5.lean
     declaration: Arche.Developments.AllCoordinates.Claim5.certificate
-    scope: To be written.
-    status: open
+    scope: The whole claim. The points of a line through the origin, without the origin, are written as (ta, tb) with t
+      not 0. That projections carry open sets to open sets is proved for every family of spaces, and also for products X
+      × Y.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
 - id: m6
   place: The three problems
   claim: '(1) For f: X -> Y let G be the graph as a subspace of X × Y. f is continuous if and only if x -> (x,f(x)) is a
@@ -63,5 +95,12 @@
   lean:
     path: lean/Arche/Developments/AllCoordinates/Claim6.lean
     declaration: Arche.Developments.AllCoordinates.Claim6.certificate
-    scope: To be written.
-    status: open
+    scope: The whole claim. The Hausdorff condition is written out with two open sets without a common point. The graph
+      carries the subspace topology of X × Y. The lists are numbered 1, 2, 3, ..., and the topology of the balls of d is
+      proved to be equal to the product topology.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer

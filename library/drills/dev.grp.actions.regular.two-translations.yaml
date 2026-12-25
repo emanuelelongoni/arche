@@ -1,0 +1,244 @@
+owner: dev.grp.actions.regular.two-translations
+piles:
+- name: rows
+  title: Rows with rows
+  show: 1
+  place: after the question what a row does
+  note: '*Not the same question.* A row and a column always commute, by the associative law. Here both are rows. Write down
+    what both do to an element $x$.'
+  items:
+  - id: dev.grp.actions.regular.two-translations/two-rows
+    marks: {purpose: two-rows, capability: apply, about: [grp.permutations.regular-representations-centralise], needs: [],
+      world: any, load: 1, belief: Rows commute because multiplication is associative.}
+    form: choice
+    question: In the multiplication table of a group $G$ the product $ab$ stands in the row of $a$ and the column of $b$.
+      So the row of $a$ is the permutation $x \mapsto ax$. Which condition is necessary and sufficient for the row of $a$
+      and the row of $b$ to commute as permutations?
+    options:
+    - 'None: any two rows commute.'
+    - $G$ is abelian.
+    - $ab = ba$
+    - $a = b$
+    notes:
+    - Apply both to $e$, in the two orders.
+    - This is sufficient. But only two elements are concerned.
+    - ''
+    - This is sufficient. What about $a = e$?
+    answer: 2
+    explanation: One after the other they send $x$ to $abx$, or to $bax$. For $x = e$ this gives $ab = ba$. And if $ab =
+      ba$, then $abx = bax$ for every $x$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/TwoTranslations.lean
+      declaration: Arche.Drills.Items.TwoTranslations.two_rows
+      scope: For every group G and all a and b, the rows x ↦ ax and x ↦ bx commute exactly when ab = ba. Examples show that
+        some rows do not commute and that the conditions 'G is abelian' and 'a = b', which are proved sufficient, are not
+        necessary; the row of e commutes with every row.
+- name: two-copies
+  title: Two copies
+  show: 2
+  place: after the second copy of the group
+  note: '*Put in the element $e$.* What a translation does to $e$ tells which translation it is. Often this one value settles
+    the question.'
+  items:
+  - id: dev.grp.actions.regular.two-translations/without-the-inverse
+    marks: {purpose: multiply-on-the-right, capability: apply, about: [grp.permutations.regular-representations-centralise],
+      needs: [], world: any, load: 2, belief: Multiplication on the right is as good as on the left.}
+    form: choice
+    question: For $g$ in a group $G$ let $\sigma(g)$ be the permutation $x \mapsto xg$ of the set $G$. Which condition is
+      necessary and sufficient for $\sigma(gh) = \sigma(g)\sigma(h)$ to hold for all $g$ and $h$, where $\sigma(h)$ is applied
+      first?
+    options:
+    - There is no condition.
+    - $G$ is abelian.
+    - $g^2 = e$ for every $g$ in $G$.
+    - $G$ is finite.
+    notes:
+    - Apply both sides to $e$.
+    - ''
+    - This is sufficient, since such a group is abelian. Is it necessary?
+    - Try $S_3$.
+    answer: 1
+    explanation: $\sigma(g)\sigma(h)$ sends $x$ to $xhg$, and $\sigma(gh)$ sends it to $xgh$. The two agree at $x = e$ exactly
+      when $hg = gh$, and then they agree everywhere. So the condition is that all elements commute.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/TwoTranslations.lean
+      declaration: Arche.Drills.Items.TwoTranslations.without_the_inverse
+      scope: For every group G, σ(gh) = σ(g)σ(h) holds for all g and h exactly when G is abelian. It fails for S₃, so some
+        condition is needed and finiteness is not sufficient; the integers show that finiteness is not necessary. That g²
+        = e for every g is proved sufficient and shown not to be necessary. For single g and h the two sides agree at e
+        exactly when hg = gh, and then everywhere.
+  - id: dev.grp.actions.regular.two-translations/left-and-right-at-once
+    marks: {purpose: left-and-right-at-once, capability: apply, about: [grp.permutations.regular-representations-centralise],
+      needs: [], world: several, load: 2, belief: Left and right translations have only the identity in common.}
+    form: numbers
+    question: Let $G$ be a group. How many permutations of the set $G$ are at the same time of the form $x \mapsto gx$ and
+      of the form $x \mapsto xh$, with $g$ and $h$ in $G$?
+    rows:
+    - $G = S_3$
+    - $G$ is the group of the eight symmetries of a square
+    - $G$ is an abelian group with $10$ elements
+    answer:
+    - 1
+    - 2
+    - 10
+    explanation: Suppose that $gx = xh$ for all $x$. For $x = e$ this gives $g = h$, and then $gx = xg$ for all $x$. So
+      $g$ commutes with every element, and each such $g$ gives one permutation. In $S_3$ only $e$ commutes with everything.
+      For the square these are the identity and the half turn. In an abelian group they are all elements.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/TwoTranslations.lean
+      declaration: Arche.Drills.Items.TwoTranslations.left_and_right_at_once
+      scope: The counts 1 for S₃, 2 for the symmetries of a square, and 10 for every abelian group with 10 elements. In
+        every group gx = xh for all x exactly when g = h and g commutes with every element, and the count is the number
+        of such g; for the square these are the identity and the half turn. The symmetries of the square are the permutations
+        of its four corners that keep neighbours neighbours, and that these are the eight geometric symmetries is left to
+        judgement.
+- name: regular
+  title: Regular or not?
+  show: 2
+  place: after the warning about counting
+  note: '*Two things to see.* Can any point be carried to any other? And does anything besides $e$ leave a point in its
+    place? For a finite group the count $|X| = |G|$ can replace one of the two, but not both.'
+  items:
+  - id: dev.grp.actions.regular.two-translations/which-are-regular
+    marks: {purpose: recognise-regular, capability: recognise, about: [grp.actions.regular-criteria], needs: [], world: several,
+      load: 2, belief: A transitive action of a nice group is regular.}
+    form: choice
+    many: true
+    question: An action on a non-empty set is *regular* if any point can be carried to any other, and only $e$ leaves any
+      point in its place. Which of these actions are regular?
+    options:
+    - the six rotations of a regular hexagon, on its sides
+    - the twelve symmetries of a regular hexagon, on its corners
+    - $\lbrace e, (1\,2)(3\,4), (1\,3)(2\,4), (1\,4)(2\,3) \rbrace$, on $1, 2, 3, 4$
+    - the integers, on the integers by addition
+    - the powers of $(1\,2\,3)$, on $1, 2, 3, 4$
+    notes:
+    - ''
+    - There are twelve symmetries and six corners.
+    - ''
+    - ''
+    - What can be carried to $4$?
+    answer:
+    - 0
+    - 2
+    - 3
+    explanation: Exactly one rotation carries a side of the hexagon to a given side. The third group carries $1$ to every
+      number, and each of its three elements other than $e$ moves all four numbers. From $m$ to $n$ one comes by adding
+      $n - m$, and by nothing else. The reflection in a line through two corners leaves both in their places. And the powers
+      of $(1\,2\,3)$ carry $4$ nowhere else.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/TwoTranslations.lean
+      declaration: Arche.Drills.Items.TwoTranslations.which_are_regular
+      scope: Proves that the first, third and fourth action are regular and the second and fifth are not, with the reasons
+        given in the notes and the explanation. The rotations of the hexagon are the maps i ↦ i + k on its corners 0, …,
+        5, its symmetries are the permutations of the corners that keep neighbours neighbours (there are 12), and a side
+        is the pair of its ends. That this describes the regular hexagon is left to judgement.
+  - id: dev.grp.actions.regular.two-translations/corner-with-an-edge
+    marks: {purpose: make-it-regular, capability: apply, about: [grp.actions.regular-criteria], needs: [], world: cube,
+      load: 2, belief: The rotations of a cube leave too many things in their places to act regularly on anything on it.}
+    form: yesno
+    question: The $24$ rotations of a cube move the pairs that consist of a corner and an edge ending there. Is this action
+      regular? That is, can any such pair be carried to any other, and does only the identity leave any pair in its place?
+    answer: true
+    explanation: A rotation that leaves a corner in its place is a turn about the diagonal through it. If it also carries
+      an edge at this corner to itself, it is the identity. So for a given pair the $24$ rotations give $24$ different pairs.
+      There are only $8 \cdot 3 = 24$ pairs, so every pair is reached. Each rotation can be named by the place to which
+      it carries one chosen pair.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/TwoTranslations.lean
+      declaration: Arche.Drills.Items.TwoTranslations.corner_with_an_edge
+      scope: The rotations are the linear maps of real space with determinant 1 that keep inner products and carry the cube
+        with corners (±1, ±1, ±1) to itself. Proves that their action on the 24 pairs of a corner and an edge ending there
+        is regular, that a rotation which leaves a corner in its place leaves every point of the diagonal through it in
+        its place, and that it is the identity if it also carries an edge at this corner to itself. Edges are given by their
+        two ends; that this describes the cube of the drill is left to judgement.
+- name: another-origin
+  title: Another point, other names
+  show: 1
+  place: after a regular action is the group itself
+  note: '*Two names for one point.* The point has not moved, only the place from which the names are given. Ask which element
+    carries the new chosen point to it.'
+  items:
+  - id: dev.grp.actions.regular.two-translations/new-names
+    marks: {purpose: names-from-another-point, capability: apply, about: [grp.actions.regular-is-the-group-itself], needs: [],
+      world: any, load: 2, belief: All names are multiplied by $a$.}
+    form: choice
+    question: A group $G$ acts on a set so that for any two points exactly one element carries the first to the second.
+      A point $x$ is chosen, and the point $g \cdot x$ gets the name $g$. Now $y = a \cdot x$ is chosen instead of $x$.
+      Which new name does the point get whose old name was $g$?
+    options:
+    - $ga$
+    - $ag$
+    - $ga^{-1}$
+    - $a^{-1}g$
+    notes:
+    - The new name must carry $y$ to the point. Where does $ga$ carry $y$?
+    - Where does $ag$ carry $y$?
+    - ''
+    - Where does $a^{-1}g$ carry $y$? First $g$ acts, and only then $a^{-1}$.
+    answer: 2
+    explanation: We have $x = a^{-1} \cdot y$, and so $g \cdot x = ga^{-1} \cdot y$. The new name is $ga^{-1}$. So the change
+      of names is a multiplication on the right, and the group acts on the left.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/TwoTranslations.lean
+      declaration: Arche.Drills.Items.TwoTranslations.new_names
+      scope: For every group and every action in which exactly one element carries any point to any other, the only element
+        that carries y = a · x to g · x is ga⁻¹. In one example, S₄ acting on itself, ga, ag and a⁻¹g all carry y to other
+        points. The last sentence of the explanation is certified only in the form that h carries the point named k to the
+        point named hk, from whichever point the names are given.
+- name: what-commutes
+  title: What commutes with it?
+  show: 2
+  place: after one value decides
+  note: '*Is one value enough?* The argument carries a value from one point to every point that can be reached from it.
+    Ask which points these are, and what is still open for the others.'
+  items:
+  - id: dev.grp.actions.regular.two-translations/count-what-commutes
+    marks: {purpose: count-what-commutes, capability: apply, about: [grp.permutations.regular-representations-centralise],
+      needs: [], world: several, load: 3, belief: One value always decides.}
+    form: numbers
+    question: How many permutations commute with every permutation in the group described?
+    rows:
+    - all $x \mapsto gx$ on a group with $12$ elements
+    - the powers of $(1\,2\,3\,4\,5)$, on $1, 2, 3, 4, 5$
+    - the powers of $(1\,2\,3)(4\,5\,6)$, on $1, \dots, 6$
+    answer:
+    - 12
+    - 5
+    - 18
+    explanation: The permutations that commute with all left translations are the right translations, and there are $12$.
+      The powers of $(1\,2\,3\,4\,5)$ act regularly on five points. So five permutations commute with them all, and these
+      are the powers themselves, since they commute with one another. In the last case there are two orbits. The number
+      $1$ may go to any of the six numbers, and this decides the images of $2$ and $3$. Then $4$ may go to any of the three
+      numbers that are left. So there are $6 \cdot 3 = 18$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/TwoTranslations.lean
+      declaration: Arche.Drills.Items.TwoTranslations.count_what_commutes
+      scope: The counts 12, for every group with 12 elements, 5 and 18. In every group the permutations that commute with
+        all x ↦ gx are the maps x ↦ xh. The powers of (1 2 3 4 5) act regularly and are exactly what commutes with all of
+        them. For (1 2 3)(4 5 6) the images of 1 and 4 decide the permutation, and the possible pairs of images are those
+        in which 4 goes to none of the three numbers to which 1, 2 and 3 go.
+  - id: dev.grp.actions.regular.two-translations/bijection-for-free
+    marks: {purpose: bijection-for-free, capability: apply, about: [grp.permutations.regular-representations-centralise],
+      needs: [], world: any, load: 2, belief: In an infinite group a map that respects the action need not be a bijection.}
+    form: yesno
+    question: Let $G$ be a group, possibly infinite, and let $f \colon G \to G$ be any map with $f(gx) = gf(x)$ for all
+      $g$ and $x$. We do not suppose that $f$ is a bijection. Must it be one?
+    answer: true
+    explanation: With $x = e$ and $c = f(e)$ we get $f(g) = gc$ for every $g$. This is undone by multiplication with $c^{-1}$
+      on the right. So $f$ is a bijection. Here it helps that only $e$ leaves any point in its place. On other coset spaces
+      of an infinite group such a map can fail to be injective.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/TwoTranslations.lean
+      declaration: Arche.Drills.Items.TwoTranslations.bijection_for_free
+      scope: For every group G, finite or not, every map f with f(gx) = gf(x) is x ↦ xc with c = f(e), and is a bijection
+        that x ↦ xc⁻¹ undoes. For the last sentence of the explanation it gives one infinite group, a subgroup H and a map
+        on the left cosets of H that respects the action and is not injective.

@@ -29,7 +29,7 @@ proves: top.fixed.one-step-decides
 requires:
 - atom: ana.line.monotone
   capability: apply
-  reason: The orbit rises and stays below a bound, so it converges.
+  reason: The orbit of $a$ decreases and stays above zero, so it converges.
 parts:
 - id: argument
   title: The argument
@@ -56,7 +56,18 @@ steps:
   after:
   - s2
 hypotheses:
+- hypothesis: $f$ and $g$ are continuous and strictly increasing
+  used_in:
+  - s1
+  - s2
 - hypothesis: $f(x)<x$ and $g(x)<x$
   used_in:
   - s1
   note: There must be no other fixed point.
+lean:
+  path: lean/Arche/Lessons/Next/N14Fixed/OneStep.lean
+  declaration: Arche.Lessons.Next.N14Fixed.OneStep.one_step_decides
+  scope: 'The whole statement for functions on ℝ with the hypotheses on [0,a] and [0,b]: h exists, is unique as
+    a function on [0,a], and is a homeomorphism of the closed intervals; f and g are conjugate, with an affine first
+    step as h₀. The lemmas follow Steps 1 to 4 with the same intervals and the same definition of h; the remark
+    on the sine is not formalised.'

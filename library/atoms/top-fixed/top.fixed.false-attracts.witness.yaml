@@ -36,7 +36,7 @@ requires:
   reason: If an orbit of a continuous map converges, its limit is a fixed point.
 - atom: ana.line.monotone
   capability: apply
-  reason: A decreasing sequence of positive numbers has a limit.
+  reason: An increasing sequence with an upper bound has a limit.
 relations:
 - relation: contrasts-with
   target: top.fixed.line-attracts
@@ -53,3 +53,10 @@ parts:
   title: Where the argument breaks
 - id: what-is-true
   title: What is true
+lean:
+  path: lean/Arche/Lessons/Next/N14Fixed/OnceAround.lean
+  declaration: Arche.Lessons.Next.N14Fixed.OnceAround.once_around
+  scope: 'The map x+(1-cos 2πx)/10 on the circle ℝ/ℤ (AddCircle 1) is a homeomorphism, 0 is its only fixed point,
+    every orbit tends to 0, and from arbitrarily near starts an orbit comes to the distance 1/4, so 0 is not stable;
+    the refuted claim is stated and negated. The route is that of the prose: F increasing by its derivative, monotone
+    orbits below 1, steps of at most 1/5. The closing remark that the times of arrival are unbounded is not formalised.'

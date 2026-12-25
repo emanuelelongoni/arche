@@ -3,8 +3,7 @@ kind: solution
 cluster: top-fixed
 status: draft
 title: The height above the curve is doubled
-gist: The distance from the right parabola is multiplied by two in each step, so only the parabola itself comes
-  in.
+gist: The height above the right parabola is multiplied by two in each step, so only the parabola itself comes in.
 body: |-
   *Answer*
 
@@ -20,7 +19,7 @@ body: |-
 
   *Step 4.* No point $(x,0)$ with $x\ne0$ tends to $(0,0)$. There $v=\frac47x^2\ne0$. This proves (a).
 
-  *Step 5.* For $G$ there is no number $c$ such that $v=y+cx^2$ satisfies $v\mapsto\frac v4$. The new value is $\frac y4+x^2+\frac c4x^2=\frac v4+x^2$, whatever $c$ is. The square of the first eigenvalue is the second one, and so the term $x^2$ changes in step with $y$ and cannot be absorbed. $\blacksquare$
+  *Step 5.* For $G$ there is no number $c$ such that $v=y+cx^2$ satisfies $v\mapsto\frac v4$. The new value is $\frac y4+x^2+\frac c4x^2=\frac v4+x^2$, whatever $c$ is. The square of the first eigenvalue is the second one, and so the term $x^2$ changes in step with $y$, and no multiple of $x^2$ can absorb it. $\blacksquare$
 
   *Remarks*
 
@@ -52,3 +51,9 @@ steps:
   output: No point $(x,0)$ with $x\ne0$ tends to $(0,0)$.
 - id: s5
   output: For $G$ there is no number $c$ such that $v=y+cx^2$ satisfies $v\mapsto\frac v4$.
+lean:
+  path: lean/Arche/Lessons/Next/N14Fixed/FindCurve.lean
+  declaration: Arche.Lessons.Next.N14Fixed.FindCurve.find_the_curve
+  scope: Parts (a) to (d) with c = -4/7, the coordinates (x, y + 4/7 x²) with their polynomial inverse, and for
+    G the value v/4 + x² for every c, so that no c gives v/4. The lemmas follow Steps 1 to 5; the remark on the
+    tangent line is not formalised.

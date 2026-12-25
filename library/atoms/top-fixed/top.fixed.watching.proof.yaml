@@ -22,6 +22,9 @@ requires:
 - atom: top.compact.three-forms
   capability: apply
   reason: A sequence in a compact set has a convergent subsequence.
+- atom: top.trace.extrema
+  capability: apply
+  reason: A continuous function on a compact set that is not empty has a least value.
 parts:
 - id: argument
   title: The argument
@@ -44,3 +47,8 @@ hypotheses:
   - s1
   - s2
   note: In one step the orbit must not jump over the rim.
+lean:
+  path: lean/Arche/Lessons/Next/N14Fixed/Watching.lean
+  declaration: Arche.Lessons.Next.N14Fixed.Watching.watching
+  scope: Both parts, for V continuous on K. The rim m and the radius ε' are chosen as in Step 1, and Step 2 takes
+    a convergent subsequence of points away from p and compares the heights of its limit y and of T(y).

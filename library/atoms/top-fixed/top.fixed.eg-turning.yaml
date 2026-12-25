@@ -20,7 +20,7 @@ body: |-
 
   *What one learns*
 
-  If eigenvalues lie on the unit circle, the terms of higher order decide, and no calculation with the derivative can replace them.
+  If no eigenvalue lies outside the unit circle but some lie on it, the derivative alone need not decide. Here the terms of higher order do.
 source:
   path: docs/commissions/next-designs/README.md
   original: true
@@ -37,3 +37,11 @@ parts:
   title: Watching the distance
 - id: what-one-learns
   title: What one learns
+lean:
+  path: lean/Arche/Lessons/Next/N14Fixed/Turning.lean
+  declaration: Arche.Lessons.Next.N14Fixed.Turning.turning
+  scope: 'The plane is the complex plane with x + iy for (x, y). The formula for the distance, the derivative at
+    the origin (the same quarter turn for every c) with the eigenvalues i and -i of its matrix, and the three cases:
+    asymptotically stable for c > 0 and stable for c = 0, both by top.fixed.watching with the height r², not attracting
+    for c = 0, and for c < 0 the growing factor, the escape of every other orbit from every bounded set, and repelling.
+    The general sentence under "What one learns" is not formalised beyond these three cases.'

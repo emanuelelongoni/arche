@@ -22,7 +22,7 @@ body: |-
 
   *Remarks*
 
-  Both cases occur for points that are not on the axes. For $x=y$ both coordinates stay equal and follow $x\mapsto\frac x{1+x^2}$, so they tend to $0$.
+  Both cases occur for points that are not on the axes. For $x=y$ both coordinates stay equal and follow $x\mapsto\frac x{1+x^2}$, so they tend to $0$. For the start $(2,\frac14)$ the points $(x,y)$ at the even times satisfy $0\le y\le\frac14$ and $\frac54+\frac52y\le x\le2$. This holds at the beginning, and a calculation shows that two steps keep it. So $x\ge\frac54$ at all even times, and the orbit approaches a cycle with two points.
 source:
   path: docs/commissions/next-designs/README.md
   original: true
@@ -52,3 +52,10 @@ steps:
   output: The limit set of $z$ lies in $\{(\pm\varrho,0),(0,\pm\varrho)\}$ for some $\varrho\ge0$.
 - id: s4
   output: The orbit approaches the origin or a cycle with two points.
+lean:
+  path: lean/Arche/Lessons/Next/N14Fixed/TwoThatSwap.lean
+  declaration: Arche.Lessons.Next.N14Fixed.TwoThatSwap.two_that_swap
+  scope: All of (a), (b), (c) in the Euclidean plane, and that q is the origin or F(q)≠q. Steps 2 to 4 follow the
+    prose, with the certified limit set theorems applied on the compact disc; Step 1 uses directly that the norm
+    does not increase, instead of citing top.fixed.watching. The remarks are the separate theorems remark_diagonal
+    and remark_cycle; the latter proves the second case, for which the prose gives no reason, with the start (2,1/4).

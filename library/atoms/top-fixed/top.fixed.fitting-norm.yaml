@@ -3,14 +3,14 @@ kind: statement
 cluster: top-fixed
 status: draft
 title: A length made for the map
-gist: If all eigenvalues of a linear map are smaller than s in absolute value, some norm shows it at once, because
-  in this norm every vector grows at most by the factor s.
+gist: In finite dimension, if all eigenvalues of a linear map are smaller than s in absolute value, some norm shows
+  it at once, because in this norm every vector grows at most by the factor s.
 body: |-
   Let $V$ be a real vector space of finite dimension with a norm $|\cdot|$, let $B:V\to V$ be linear, and let $s>0$ be larger than the absolute value of every complex eigenvalue of $B$. There are a norm $|\cdot|'$ on $V$ and a number $C\ge1$ with
   $$|Bx|'\le s\,|x|'\qquad\text{and}\qquad|x|\le|x|'\le C|x|\qquad\text{for all }x\in V.$$
   So $|B^kx|\le C\,s^k|x|$ for all $k\ge0$.
 
-  In the given norm a single step may enlarge a vector, however small the eigenvalues are.
+  In the given norm a single step may enlarge a vector, however small the eigenvalues are, if $V$ has at least the dimension $2$.
 source:
   path: docs/commissions/next-designs/README.md
   original: true

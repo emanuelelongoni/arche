@@ -52,3 +52,11 @@ steps:
   output: For $1<a\le\frac54$ both zeros are real and lie strictly between $0$ and $1$.
 - id: s5
   output: For $a>\frac54$ the zeros are conjugate complex numbers with the absolute value $\sqrt{a-1}$.
+lean:
+  path: lean/Arche/Lessons/Next/N14Fixed/LastYearsFood.lean
+  declaration: Arche.Lessons.Next.N14Fixed.LastYearsFood.last_years_food
+  scope: 'All three parts: the two fixed points, (0,0) is not stable, and at the other point all eigenvalues have
+    an absolute value less than 1 exactly for a < 2 and some eigenvalue has one greater than 1 exactly for a > 2,
+    with the conclusions on stability; for a = 2 all have the absolute value 1. Steps 3 to 5 are the lemmas eig_rest,
+    real_case and complex_case, and the remark on order six is order_six. That the eigenvalues decide nothing for
+    a = 2 is formalised only as this value 1.'

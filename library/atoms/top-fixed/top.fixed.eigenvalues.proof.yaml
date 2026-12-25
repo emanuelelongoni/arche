@@ -31,6 +31,9 @@ requires:
 - atom: lin.operator.coprime-kernels
   capability: apply
   reason: Split the space by a factorisation of the characteristic polynomial.
+- atom: lin.charpoly.cayley-hamilton
+  capability: apply
+  reason: The characteristic polynomial of the matrix kills the whole space.
 - atom: ana.linearise.derivative
   capability: apply
   reason: The error of the linear approximation is small compared with the distance.
@@ -61,6 +64,7 @@ steps:
   output: Part (c) holds.
   title: All eigenvalues outside
   after:
+  - s2
   - s3
   - s4
 hypotheses:
@@ -68,3 +72,12 @@ hypotheses:
   used_in:
   - s1
   - s3
+lean:
+  path: lean/Arche/Lessons/Next/N14Fixed/Eigenvalues.lean
+  declaration: Arche.Lessons.Next.N14Fixed.Eigenvalues.eigenvalues
+  scope: 'Parts (a), (b) and (c), for a map of any real normed space of finite dimension at least one, so for every
+    norm on R^n. The lemmas follow Steps 1 to 5: the fitting norm for A, the factors f and g of the characteristic
+    polynomial with their kernels V and W, fitting norms for A on W and for the inverse on V, the maximum norm,
+    and the growth of the part in V. That V is not {0} is shown by contradiction: otherwise g(A) = 0 and every eigenvalue
+    would be a zero of g. The remark that A decides nothing when the largest absolute value is 1 belongs to top.fixed.eg-turning
+    and is not formalised here.'

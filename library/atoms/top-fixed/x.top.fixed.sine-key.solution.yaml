@@ -8,7 +8,7 @@ gist: Near zero the sine is smaller than its argument by about a sixth of its cu
 body: |-
   *Answer*
 
-  (c) About three million, for every start that is not a multiple of $\pi$. For a multiple of $\pi$ one press is enough.
+  (c) About three million, unless the first press already leads close to $0$. For a fixed start that is not a multiple of $\pi$ the number of presses until $|x_n|<\eta$, divided by $\frac3{\eta^2}$, tends to $1$ for $\eta\to0$. For a multiple of $\pi$ at most one press is enough.
 
   *The argument*
 
@@ -18,7 +18,7 @@ body: |-
 
   *Step 3.* $\sqrt n\,x_n\to\sqrt3$. By Taylor's theorem $\frac{x-\sin x}{x^3}\to\frac16$ for $x\to0$. So [[top.fixed.slow]] (b) holds with $q=2$ and $c=\frac16$, and the limit is $\bigl(\frac13\bigr)^{-1/2}=\sqrt3$.
 
-  *Step 4.* For a small bound $\eta$ one needs about $\frac3{\eta^2}$ presses. By Step 3 $|x_n|\approx\sqrt{\frac3n}$, so $|x_n|<\eta$ begins near $n=\frac3{\eta^2}$, and the quotient of the true number of presses and $\frac3{\eta^2}$ tends to $1$ for $\eta\to0$. For $\eta=\frac1{1000}$ this is $3\,000\,000$. $\blacksquare$
+  *Step 4.* For a fixed start with $x_1\ne0$ and a small bound $\eta$ one needs about $\frac3{\eta^2}$ presses. By Step 3 $|x_n|\approx\sqrt{\frac3n}$, so $|x_n|<\eta$ begins near $n=\frac3{\eta^2}$, and the quotient of the true number of presses and $\frac3{\eta^2}$ tends to $1$ for $\eta\to0$. For $\eta=\frac1{1000}$ this is $3\,000\,000$. If $|x_1|$ is itself of the size of $\eta$, far fewer presses are needed. $\blacksquare$
 
   *Remarks*
 
@@ -50,4 +50,12 @@ steps:
 - id: s3
   output: $\sqrt n\,x_n\to\sqrt3$.
 - id: s4
-  output: For a small bound $\eta$ one needs about $\frac3{\eta^2}$ presses.
+  output: For a fixed start with $x_1\ne0$ and a small bound $\eta$ one needs about $\frac3{\eta^2}$ presses.
+lean:
+  path: lean/Arche/Lessons/Next/N14Fixed/SineKey.lean
+  declaration: Arche.Lessons.Next.N14Fixed.SineKey.sine_key
+  scope: 'Parts (a) and (b) by Steps 1 to 3, with top.fixed.slow (b) for q = 2 and c = 1/6. For (c), Step 4: for
+    each start that is no multiple of π the number of presses until |x_n| < η, divided by 3/η², tends to 1 for η
+    to 0, and 3/η² is 3000000 for η = 1/1000; for a multiple of π all numbers from the first press on are 0. No
+    error bound for the fixed η = 1/1000 is formalised, and small_start shows that the number depends on the start.
+    The remark on the cosine key is not formalised.'

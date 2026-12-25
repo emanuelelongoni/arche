@@ -3,7 +3,8 @@ kind: proof
 cluster: top-fixed
 status: draft
 title: Add up the whole future
-gist: The sum of the lengths of all later images is a norm, and one step takes away its first term.
+gist: After division by s, the sum of the lengths of a vector and all its later images is a norm, and one step takes
+  away its first term.
 body: |-
   *The argument*
 
@@ -11,7 +12,7 @@ body: |-
 
   *Step 1.* There is $C\ge1$ with $\sum_{k\ge0}|D^kx|\le C|x|$ for all $x$. By [[lin.positive.powers-vanish]] the entries of $D^k$ in a basis of $V$ tend to $0$. So there is $N\ge1$ with $|D^Nx|\le\frac12|x|$ for all $x$. Let $M\ge1$ be such that $|D^ix|\le M|x|$ for $0\le i<N$ and all $x$. Then $|D^{jN+i}x|\le M2^{-j}|x|$, and the sum over all $j\ge0$ and $0\le i<N$ is at most $2NM|x|$.
 
-  *Step 2.* $|x|'=\sum_{k\ge0}|D^kx|$ is a norm with the claimed properties. The rules for a norm hold for each partial sum except perhaps $|x|'=0\Rightarrow x=0$, and they pass to the limit. As the term for $k=0$ is $|x|$, we have $|x|\le|x|'\le C|x|$, and this gives the missing rule. Moreover
+  *Step 2.* $|x|'=\sum_{k\ge0}|D^kx|$ is a norm with the claimed properties. Each partial sum is a norm. The triangle inequality and the rule for multiples pass to the limit. As the term for $k=0$ is $|x|$, we have $|x|\le|x|'\le C|x|$, and so only $x=0$ has the length $0$. Moreover
   $$|Dx|'=\sum_{k\ge1}|D^kx|=|x|'-|x|\le|x|'.$$
   So $|Bx|'=s|Dx|'\le s|x|'$. By induction $|B^kx|\le|B^kx|'\le s^k|x|'\le Cs^k|x|$. $\blacksquare$
 
@@ -49,3 +50,12 @@ hypotheses:
   used_in:
   - s1
   note: The powers of $B/s$ have to tend to zero.
+lean:
+  path: lean/Arche/Lessons/Next/N14Fixed/FittingNorm.lean
+  declaration: Arche.Lessons.Next.N14Fixed.FittingNorm.fitting_norm
+  scope: The whole statement for a linear map of a real normed space of finite dimension; the new norm is a seminorm
+    that vanishes only at 0, and eigenvalues are the complex zeros of the characteristic polynomial. The proof follows
+    Steps 1 and 2 with the sum of the lengths of all later images of x under B/s, and takes the vanishing of the
+    powers from the certificate of lin.positive.powers-vanish. The last sentence of the statement is made precise
+    by a map of the plane whose only eigenvalue is 0 and that enlarges a vector by any given factor; the example
+    in the remarks is the separate theorem example_remark.

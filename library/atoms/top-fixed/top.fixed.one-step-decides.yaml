@@ -3,8 +3,9 @@ kind: statement
 cluster: top-fixed
 status: draft
 title: All slow and fast ways down are one
-gist: Two increasing functions that move every positive number closer to zero are the same up to a continuous change
-  of names, whatever their derivatives are.
+gist: Take two continuous, strictly increasing maps of closed intervals from zero into themselves that fix zero
+  and move every other point closer to it. They are the same up to a continuous change of names, whatever their
+  derivatives are.
 body: |-
   Let $a,b>0$, and let $f:[0,a]\to[0,a]$ and $g:[0,b]\to[0,b]$ be continuous and strictly increasing with $f(0)=0$, $g(0)=0$, and $f(x)<x$ for $0<x\le a$, $g(x)<x$ for $0<x\le b$.
 
@@ -22,7 +23,7 @@ requires:
 relations:
 - relation: contrasts-with
   target: top.fixed.derivative-kept
-  reason: With a differentiable change of names the derivative can be seen.
+  reason: With a change of names whose derivative at the fixed point is not zero the derivative can be seen.
 - relation: illuminates
   target: top.hyperbolic-dynamics.hartman
   reason: This is the simplest case in which the names are carried on from one step to all others.

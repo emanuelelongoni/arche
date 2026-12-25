@@ -1,0 +1,381 @@
+owner: dev.mod.first.action.what-a-ring-does
+piles:
+- name: brackets
+  title: Multiply out
+  show: 3
+  place: after "This is who allowed us to multiply out the bracket"
+  note: '*Calculate, do not turn.* No point has to be moved in the first question. In the next two, ask of each step which
+    law it needs, and whether this law is on the list.'
+  items:
+  - id: dev.mod.first.action.what-a-ring-does/turns-to-numbers
+    marks: {purpose: calculate-with-maps, capability: apply, about: [ring.seq.endomorphisms], needs: [], world: plane lattice,
+      load: 2, belief: 'To know what a combination of maps does, one has to follow a point.'}
+    form: numbers
+    question: Let $T$ be the quarter turn $T(x, y) = (-y, x)$ of the points of the plane with whole coordinates, so that
+      $T^2 = -1$. An integer $n$ stands for the map that multiplies all points by $n$. Sums of maps are taken point by point,
+      and a product means one map after the other. Each of these maps multiplies all points by one integer. Which one?
+    rows:
+    - $(2 + T)(2 - T)$
+    - $(1 + T)(1 - T)$
+    - $(1 + T)^{12}$
+    - $T^6$
+    answer:
+    - 5
+    - 2
+    - -64
+    - -1
+    explanation: $(2 + T)(2 - T) = 4 - 2T + 2T - T^2 = 5$. In the same way $(1 + T)(1 - T) = 1 - T^2 = 2$. Next, $(1 + T)^2
+      = 1 + 2T + T^2 = 2T$, and $T^6 = (T^2)^3 = (-1)^3 = -1$. So $(1 + T)^{12} = (2T)^6 = 64T^6 = -64$.
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/WhatARingDoes.lean
+      declaration: Arche.Drills.Items.WhatARingDoes.turns_to_numbers
+      scope: To be written.
+  - id: dev.mod.first.action.what-a-ring-does/laws-for-all-maps
+    marks: {purpose: which-law-needs-additive-maps, capability: recognise, about: [ring.seq.endomorphisms], needs: [], world: integers,
+      load: 2, belief: The two distributive laws are equally easy.}
+    form: choice
+    many: true
+    question: Let $f, g, h$ be *any* maps from the integers to the integers, additive or not. Let $f + g$ be the map $n
+      \mapsto f(n) + g(n)$, let $fg$ be the map $n \mapsto f(g(n))$, and let $0$ be the map that sends everything to $0$.
+      Which laws are sure to hold?
+    options:
+    - $(f + g)h = fh + gh$
+    - $(fg)h = f(gh)$
+    - $f(g + h) = fg + fh$
+    - $0f = 0$
+    - $f0 = 0$
+    notes:
+    - ''
+    - ''
+    - Let $f(n) = n + 1$, and let $g$ and $h$ send $n$ to $n$.
+    - ''
+    - Let $f(n) = n + 1$.
+    answer:
+    - 0
+    - 1
+    - 3
+    explanation: The sum and the composite are read off at each $n$. In the first law both sides are $f(h(n)) + g(h(n))$,
+      in the second both are $f(g(h(n)))$, and in the fourth both are $0$. The third law needs that $f$ respects sums. The
+      last needs $f(0) = 0$. For additive maps all five hold.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/WhatARingDoes.lean
+      declaration: Arche.Drills.Items.WhatARingDoes.laws_for_all_maps
+      scope: 'For arbitrary maps from ℤ to ℤ the first, second and fourth laws hold. The third and the fifth fail for f(n)
+        = n + 1, the third with g(n) = h(n) = n. Also proved: the third holds for all g and h exactly when f respects sums,
+        the fifth exactly when f(0) = 0, and for additive maps all five hold.'
+  - id: dev.mod.first.action.what-a-ring-does/square-of-a-sum
+    marks: {purpose: keep-the-order, capability: apply, about: [ring.divisors.ring], needs: [], world: any, load: 2, belief: Laws
+        known from numbers hold in every ring.}
+    form: choice
+    question: Let $a$ and $b$ be elements of a ring, which need not be commutative. Which condition is necessary and sufficient
+      for $(a + b)^2 = a^2 + 2ab + b^2$?
+    options:
+    - None is needed, it always holds
+    - The ring is commutative
+    - $ab = ba$
+    - $a = b$
+    notes:
+    - In which order do the two mixed products stand?
+    - That is more than is needed.
+    - ''
+    - That is sufficient. Is it necessary?
+    answer: 2
+    explanation: Multiplying out and keeping the order gives $(a + b)^2 = a^2 + ab + ba + b^2$. This is $a^2 + ab + ab +
+      b^2$ exactly when $ba = ab$, as one sees by subtracting. For the other elements of the ring nothing is required.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/WhatARingDoes.lean
+      declaration: Arche.Drills.Items.WhatARingDoes.square_of_a_sum
+      scope: For all a and b in every ring, (a + b)² = a² + ab + ba + b², and this equals a² + 2ab + b² if and only if ab
+        = ba. The formula fails for some integer 2 by 2 matrices, so option 0 is wrong. A commutative ring, and a = b, are
+        each sufficient, and an example shows for each that it is not necessary.
+- name: matrices
+  title: Two values say everything
+  show: 2
+  place: after "So $pw \ne wp$"
+  note: '*Follow $(1, 0)$ and $(0, 1)$.* An additive map of pairs is known when these two are. The second question asks
+    the same thing of smaller groups, where one can count all the maps.'
+  items:
+  - id: dev.mod.first.action.what-a-ring-does/columns-of-a-product
+    marks: {purpose: composition-is-the-matrix-product, capability: apply, about: [ring.divisors.matrices], needs: [], world: pairs
+        of integers, load: 2, belief: The product of matrices is a convention.}
+    form: numbers
+    question: Let $f$ and $g$ be additive maps from pairs of integers to pairs of integers with $f(1, 0) = (1, 2)$, $f(0,
+      1) = (0, 3)$, $g(1, 0) = (2, 1)$ and $g(0, 1) = (1, 1)$. Let $fg$ mean first $g$, then $f$, and write it as a matrix
+      whose columns are its values at $(1, 0)$ and at $(0, 1)$.
+    rows:
+    - first row, first column
+    - first row, second column
+    - second row, first column
+    - second row, second column
+    answer:
+    - 2
+    - 1
+    - 7
+    - 5
+    explanation: $f(g(1, 0)) = f(2, 1) = 2 \cdot (1, 2) + (0, 3) = (2, 7)$, and $f(g(0, 1)) = f(1, 1) = (1, 2) + (0, 3)
+      = (1, 5)$. These are the columns. So the rows are $2, 1$ and $7, 5$. The rule "row times column" gives the same.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/WhatARingDoes.lean
+      declaration: Arche.Drills.Items.WhatARingDoes.columns_of_a_product
+      scope: For all additive f and g of ℤ² with the four given values, fg has the values (2, 7) and (1, 5) at (1, 0) and
+        (0, 1). The product of the two matrices has the rows 2, 1 and 7, 5, and such f and g exist.
+  - id: dev.mod.first.action.what-a-ring-does/count-additive-maps
+    marks: {purpose: values-at-generators, capability: apply, about: [ring.seq.endomorphisms.examples], needs: [], world: small,
+      load: 2, belief: An additive map of a clock can only be the identity or zero.}
+    form: numbers
+    question: How many additive maps are there from each of these groups to itself? On the clock with $n$ hours one adds
+      the numbers $0, \dots, n - 1$ and keeps the remainder on division by $n$. Bits are $0$ and $1$ with $1 + 1 = 0$.
+    rows:
+    - the clock with $7$ hours
+    - the clock with $6$ hours
+    - the pairs of bits, added place by place
+    - the group with the one element $0$
+    answer:
+    - 7
+    - 6
+    - 16
+    - 1
+    explanation: On the clock with $n$ hours $f(k) = k f(1)$, and $f(1)$ may be any of the $n$ hours, since adding it to
+      itself $n$ times always gives $0$. For pairs of bits one may choose $f(1, 0)$ and $f(0, 1)$ freely among $4$ pairs,
+      which makes $4 \cdot 4 = 16$. These are the matrices with two rows and two columns of bits. On the group $\lbrace
+      0 \rbrace$ there is only one map.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/WhatARingDoes.lean
+      declaration: Arche.Drills.Items.WhatARingDoes.count_additive_maps
+      scope: The numbers of additive maps are 7, 6 and 16, and 1 for every group with the one element 0. For every n ≥ 1
+        the clock with n hours has n additive maps, f(k) = k f(1), and f(1) may be any hour. For pairs of bits the values
+        at (1, 0) and (0, 1) may be any two pairs, and the maps correspond one to one to the 2 by 2 matrices of bits with
+        these columns.
+- name: laws
+  title: Four laws
+  show: 2
+  place: after "sending everything to $0$"
+  note: '*Test the law that looks harmless.* Go through the four laws of a module in turn. If a rule fails, find the law
+    that it breaks, and a small example.'
+  items:
+  - id: dev.mod.first.action.what-a-ring-does/which-rule-is-an-action
+    marks: {purpose: laws-of-a-module, capability: recognise, about: [mod.balance.linear], needs: [], world: integers, load: 2,
+      belief: Whatever looks like a product obeys the laws.}
+    form: choice
+    question: For integers $r$ and $a$ define a new product $r * a$ by one of these rules. For which rule do all four laws
+      $r * (a + b) = r * a + r * b$, $(r + s) * a = r * a + s * a$, $(rs) * a = r * (s * a)$ and $1 * a = a$ hold?
+    options:
+    - $r * a = a$
+    - $r * a = ra$
+    - $r * a = r^2 a$
+    - $r * a = \lvert r \rvert a$
+    notes:
+    - What should $1 + 1$ do?
+    - ''
+    - What should $1 + 1$ do?
+    - What should $1 + (-1)$ do?
+    answer: 1
+    explanation: With $r * a = ra$ the laws are those of the integers. In the first rule $(r + s) * a = a$, but $r * a +
+      s * a = 2a$, and these differ for $a \ne 0$. In the third $(1 + 1) * a = 4a$, but $1 * a + 1 * a = 2a$, and again
+      these differ for $a \ne 0$. In the last $(1 + (-1)) * a = 0$, but $1 * a + (-1) * a = 2a$. In all three only the second
+      law fails.
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/WhatARingDoes.lean
+      declaration: Arche.Drills.Items.WhatARingDoes.which_rule_is_an_action
+      scope: To be written.
+  - id: dev.mod.first.action.what-a-ring-does/which-law-fails
+    marks: {purpose: laws-of-a-module, capability: explain, about: [mod.first.action], needs: [], world: Gaussian integers,
+      load: 2, belief: It is enough that sums are respected and that $1$ does nothing.}
+    form: choice
+    question: Somebody lets the Gaussian integers act on the group of integers by the rule $(a + bi) * n = an$. Exactly
+      one of the four laws of a module fails. Which one?
+    options:
+    - $r * (m + n) = r * m + r * n$
+    - $(r + s) * n = r * n + s * n$
+    - $(rs) * n = r * (s * n)$
+    - $1 * n = n$
+    notes:
+    - Only the real part of $r$ counts, and $a(m + n) = am + an$.
+    - What is the real part of a sum?
+    - ''
+    - What is the real part of $1$?
+    answer: 2
+    explanation: We have $i * n = 0$ for every $n$, so $i * (i * n) = 0$. But $i \cdot i = -1$, and $(-1) * n = -n$. The
+      other laws hold, because the rule respects sums in both places and $1 * n = n$. It is no accident that the attempt
+      fails. An action would need an integer $c$ with $c^2 = -1$ for the action of $i$.
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/WhatARingDoes.lean
+      declaration: Arche.Drills.Items.WhatARingDoes.which_law_fails
+      scope: To be written.
+- name: ways
+  title: Count the ways
+  show: 2
+  place: after "and $T$ is one of them"
+  note: '*What must the image of $i$ satisfy?* On a clock every additive map is multiplication by one of its numbers. So
+    the question about maps becomes a question about squares.'
+  items:
+  - id: dev.mod.first.action.what-a-ring-does/ways-for-gaussian-integers
+    marks: {purpose: actions-are-homomorphisms, capability: apply, about: [mod.first.action], needs: [], world: Z/n, load: 3,
+      belief: 'A ring acts on every abelian group, or on none.'}
+    form: numbers
+    question: On the clock with $n$ hours one calculates with $0, \dots, n - 1$ and keeps remainders on division by $n$.
+      In how many ways can the ring of Gaussian integers $a + bi$, with $i^2 = -1$, act on this abelian group, so that $1$
+      acts as the identity?
+    rows:
+    - $n = 2$
+    - $n = 7$
+    - $n = 10$
+    - $n = 13$
+    answer:
+    - 1
+    - 0
+    - 2
+    - 2
+    explanation: The element $i$ must act as multiplication by some $c$ with $c^2 = -1$ on the clock, and each such $c$
+      gives one action. For $n = 2$ there is $c = 1$, because $-1 = 1$ there. For $n = 7$ the squares are $0, 1, 2, 4$,
+      and $-1 = 6$ is not among them. For $n = 10$ one finds $3^2 = 9$ and $7^2 = 49$, which leaves $9$. For $n = 13$ one
+      finds $5^2 = 25$ and $8^2 = 64$, which leave $12$. In both cases no other hour works.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/WhatARingDoes.lean
+      declaration: Arche.Drills.Items.WhatARingDoes.ways_for_gaussian_integers
+      scope: The numbers of structures of a module over the Gaussian integers on the clocks with 2, 7, 10 and 13 hours are
+        1, 0, 2 and 2. For every n ≥ 1 these structures correspond one to one to the c with c² = -1, where i acts as multiplication
+        by c. The c for the four clocks, and the squares for 7 hours, are determined.
+  - id: dev.mod.first.action.what-a-ring-does/finite-group-and-fractions
+    marks: {purpose: can-the-fractions-act, capability: apply, about: [mod.first.numbers], needs: [], world: finite, load: 2,
+      belief: With a suitable rule any group can be made a vector space.}
+    form: yesno
+    question: Can a finite abelian group with more than one element be a vector space over the field $\mathbb{Q}$ of fractions?
+    answer: false
+    explanation: Let $a \ne 0$. The group is finite, so among $a, 2a, 3a, \dots$ two are equal, say $ka = la$ with $k <
+      l$. Then $na = 0$ for $n = l - k \ge 1$. In a vector space over $\mathbb{Q}$ one could multiply by $\tfrac1n$ and
+      find $a = \tfrac1n(na) = 0$, which is not so.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/WhatARingDoes.lean
+      declaration: Arche.Drills.Items.WhatARingDoes.finite_group_and_fractions
+      scope: 'No finite abelian group with more than one element has the structure of a vector space over ℚ. Also proved
+        are the two steps of the explanation: in a finite abelian group every a has na = 0 for some n ≥ 1, and in a vector
+        space over ℚ this gives a = (1/n)(na) = 0.'
+- name: sees
+  title: Closed under a turn
+  show: 2
+  place: after "commutes with the quarter turn"
+  note: '*Turn first, then look.* For a subset, take a typical element and see where the turn sends it. For a map, compare
+    "turn, then map" with "map, then turn".'
+  items:
+  - id: dev.mod.first.action.what-a-ring-does/kept-by-the-turn
+    marks: {purpose: closed-under-the-action, capability: recognise, about: [mod.first.eg-plane], needs: [], world: plane
+        lattice, load: 2, belief: Only subgroups that look symmetric are kept by a turn.}
+    form: choice
+    many: true
+    question: Each of these is a subgroup of the group of all pairs $(x, y)$ of integers. The quarter turn sends $(x, y)$
+      to $(-y, x)$. Which subgroups does it map into themselves?
+    options:
+    - all $(x, y)$ with $x$ and $y$ divisible by $3$
+    - all $(x, y)$ with $y$ even
+    - all $(x, y)$ with $x + 2y$ divisible by $5$
+    - all $(x, y)$ with $x - y$ divisible by $3$
+    notes:
+    - ''
+    - Where does $(1, 0)$ go?
+    - ''
+    - Where does $(1, 1)$ go?
+    answer:
+    - 0
+    - 2
+    explanation: If $3$ divides $x$ and $y$, it divides $-y$ and $x$. If $5$ divides $x + 2y$, then it divides $-y + 2x
+      = 2(x + 2y) - 5y$ too. But $(1, 0)$ lies in the second set and is turned to $(0, 1)$, which does not. And $(1, 1)$
+      lies in the fourth and is turned to $(-1, 1)$, which does not. The two that are kept are submodules when the Gaussian
+      integers act with $i$ as the quarter turn.
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/WhatARingDoes.lean
+      declaration: Arche.Drills.Items.WhatARingDoes.kept_by_the_turn
+      scope: To be written.
+  - id: dev.mod.first.action.what-a-ring-does/commutes-with-the-turn
+    marks: {purpose: linear-for-a-larger-ring, capability: recognise, about: [mod.balance.linear], needs: [], world: plane
+        lattice, load: 2, belief: An additive map is linear for every ring that acts.}
+    form: choice
+    many: true
+    question: The quarter turn sends $(x, y)$ to $(-y, x)$. Which of these additive maps from pairs of integers to pairs
+      of integers give the same result before the turn as after it?
+    options:
+    - $(x, y) \mapsto (y, x)$
+    - $(x, y) \mapsto (x - y,\ x + y)$
+    - $(x, y) \mapsto (3x, 3y)$
+    - $(x, y) \mapsto (x, 0)$
+    notes:
+    - 'Try $(1, 0)$: turn it and exchange, then exchange it and turn.'
+    - ''
+    - ''
+    - 'Try $(1, 0)$: erase after the turn, and before it.'
+    answer:
+    - 1
+    - 2
+    explanation: An additive map that commutes with the turn is known from $f(1, 0) = (a, b)$, because $f(0, 1)$ must be
+      the turn of it, $(-b, a)$. So it is $(x, y) \mapsto (ax - by,\ bx + ay)$, which is multiplication of $x + yi$ by $a
+      + bi$. The second map belongs to $1 + i$ and the third to $3$. In the first and the last map $f(0, 1)$ is not the
+      turn of $f(1, 0)$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/WhatARingDoes.lean
+      declaration: Arche.Drills.Items.WhatARingDoes.commutes_with_the_turn
+      scope: All four maps are additive. The second and the third commute with the quarter turn, and the first and the last
+        do not, as is shown at (1, 0). An additive f with f(1, 0) = (a, b) commutes with the turn if and only if f(0, 1)
+        is the turn of f(1, 0), and if and only if f(x, y) = (ax - by, bx + ay), which is multiplication of x + yi by a
+        + bi.
+- name: itself
+  title: Look at $1$
+  show: 2
+  place: after "consists, up to names, of such maps"
+  note: '*One element tells which it is.* In the first question evaluate each map at $1$ and then test your candidate. In
+    the second there is no $1$ to look at.'
+  items:
+  - id: dev.mod.first.action.what-a-ring-does/which-multiplication
+    marks: {purpose: found-by-the-value-at-one, capability: recognise, about: [mod.first.cayley], needs: [], world: Gaussian
+        integers, load: 2, belief: Every additive map of a ring is multiplication by an element.}
+    form: choice
+    many: true
+    question: Which of these maps from the Gaussian integers to themselves is $z \mapsto rz$ for some Gaussian integer $r$?
+    options:
+    - $x + yi \mapsto y + xi$
+    - $x + yi \mapsto -y + xi$
+    - $x + yi \mapsto x$
+    - $x + yi \mapsto (x - 2y) + (2x + y)i$
+    notes:
+    - It sends $1$ to $i$. Is it multiplication by $i$?
+    - ''
+    - It sends $1$ to $1$. Is it multiplication by $1$?
+    - ''
+    answer:
+    - 1
+    - 3
+    explanation: 'If $f(z) = rz$, then $r = f(1)$. So compute $f(1)$ and test it at $i$. The candidates are $i$, $i$, $1$
+      and $1 + 2i$. For the first, $f(i) = 1$, but $i \cdot i = -1$. For the third, $f(i) = 0$ and not $i$. The other two
+      pass: $i(x + yi) = -y + xi$ and $(1 + 2i)(x + yi) = (x - 2y) + (2x + y)i$.'
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/WhatARingDoes.lean
+      declaration: Arche.Drills.Items.WhatARingDoes.which_multiplication
+      scope: To be written.
+  - id: dev.mod.first.action.what-a-ring-does/without-an-identity
+    marks: {purpose: found-by-the-value-at-one, capability: explain, about: [mod.first.cayley], needs: [], world: Z/8, load: 2,
+      belief: The identity is only a convenience.}
+    form: yesno
+    question: Suppose that a system $R$ satisfies all laws of a ring, except that it need not have an identity $1$. Must
+      different elements $r$ and $s$ of $R$ give different maps $x \mapsto rx$ and $x \mapsto sx$ from $R$ to $R$?
+    answer: false
+    explanation: Take $0$ and $4$ on the clock with eight hours. Sums and products stay in this set, for $4 + 4 = 8$ leaves
+      $0$ and $4 \cdot 4 = 16$ leaves $0$, and $4$ is its own negative. So $4$ multiplies everything to $0$, exactly as
+      $0$ does. With an identity this cannot happen, because $r = r1$ and $s = s1$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/WhatARingDoes.lean
+      declaration: Arche.Drills.Items.WhatARingDoes.without_an_identity
+      scope: The set {0, 4} on the clock with eight hours satisfies all laws of a ring except that it has no identity, and
+        in it 0 and 4 give the same map, the one that sends everything to 0. If a system has an element e with re = r for
+        all r, then different elements give different maps.

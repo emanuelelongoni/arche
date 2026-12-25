@@ -1,0 +1,231 @@
+---
+id: dev.mod.free.basis.exactly-one-way
+title: When does a module have a basis?
+status: draft
+commission: the reading "what-ring-has-a-basis" of the inquiry "ring-actions" in docs/proposals/levels/designs/ring-actions.yaml (issue 1293)
+mathematics: dev.mod.free.basis.exactly-one-way/mathematics.yaml
+assumes: []
+---
+
+In a certain country there are only two coins, worth $2$ and $3$. Change is given, so one can pay every whole amount: $1$ is a $3$ minus a $2$. Neither coin can be spared, for with $2$ alone one never pays $1$, and with $3$ alone neither. But the bill does not tell how it was paid. [The amount $6$][^coins] is three coins of $2$, or two coins of $3$.
+
+[^coins]: ![coins]
+  The same amount, paid in two ways.
+
+The next country has only the coin worth $2$. There each amount that can be paid is paid in one way, if we count a coin given and the same coin returned as nothing. One cannot add another coin without losing this. But half of the amounts cannot be paid at all.
+
+If amounts were vectors and one could split coins as one likes, neither country could exist. A system that pays everything, and in which no coin can be spared, would pay everything in one way. A system in which bills are unique, and to which no coin can be added, would pay everything. What is it that whole numbers lack?
+
+:::write guess line
+Now let the amounts be pairs of integers, and let there be two coins, each worth a pair. Guess: which two coins pay every pair in exactly one way?
+:::
+
+## Exactly one way
+
+Let $R$ be a ring and $M$ an [$R$-module][^module]. Choose some elements $b_i$ of $M$, one for each $i$ in a set $I$, which may be infinite. We call this a *family*. A *combination* of it is a finite sum of multiples $c_ib_i$ with coefficients $c_i$ in $R$. If a $b_i$ does not occur in the sum, its coefficient is $0$. So all but finitely many coefficients are $0$.
+
+[^module]: An abelian group on which a ring acts. The elements of the ring are called *scalars*. If the ring is $\mathbb{Z}$, a module is just an abelian group. [More about modules](/read/dev.mod.first.action.what-a-ring-does).
+
+:::atom mod.free.basis | Bases
+A family $(b_i)$ in $M$ *generates* $M$ if every element of $M$ is a combination of it. It is *independent* if a combination is $0$ only when all coefficients are $0$. It is a *basis* if it does both. A module that has a basis is called *free*.
+:::
+
+The two demands together say what we wanted from the coins. That the family generates means that each $x$ is a combination in *at least one* way. That it is independent means *at most one* way. For if $x$ is the combination with the coefficients $c_i$ and also with the coefficients $d_i$, subtract. The differences $c_i - d_i$ give the combination $0$, so they are all $0$.
+
+:::atom mod.free.coordinates | A basis gives names
+A family $(b_i)$ is a basis of $M$ if and only if each $x$ in $M$ is a combination of it with exactly one family of coefficients. These coefficients are the *coordinates* of $x$. When elements are added or multiplied by a scalar, so are their coordinates.
+:::
+
+The best known example is $R^n$, the columns with $n$ entries from $R$, with the basis $e_1, \dots, e_n$, where $e_j$ has a $1$ in place $j$ and $0$ elsewhere. The Gaussian integers $a + bi$ have the basis $1, i$ as a module over $\mathbb{Z}$. The polynomials with coefficients in $R$ have the infinite basis $1, X, X^2, \dots$ And the module $\lbrace 0 \rbrace$ has a basis with no elements at all.
+
+A basis is a choice. The points of the plane with whole coordinates have the basis $(1, 0), (0, 1)$, but [other pairs do as well][^mesh].
+
+[^mesh]: ![mesh]
+  The combinations of two elements are the corners of a mesh. On the left the mesh passes through all points, on the right it misses some.
+
+::drills which-bases
+
+## The step that divides
+
+Why is there no country with the coins $2$ and $3$ among [vector spaces][^field]? Suppose that a family generates a vector space and that no member can be spared. If there were a combination
+
+$$c_1b_1 + \cdots + c_nb_n = 0 \qquad\text{with } c_1 \ne 0 ,$$
+
+we could divide by $c_1$ and write $b_1$ as a combination of the others. Then $b_1$ could be spared after all. So the family is independent.
+
+[^field]: Modules over a *field*, a commutative ring with $1 \ne 0$ in which every $c \ne 0$ has an inverse. The rational numbers, the real numbers and $\mathbb{Z}/p$ for a prime $p$ are fields.
+
+For the coins the combination is $3 \cdot 2 - 2 \cdot 3 = 0$. No coefficient has an inverse in $\mathbb{Z}$, and neither coin is a multiple of the other. The proof stops at the word *divide*, and only there. So we have found a use for this proof: it tells us [where the integers differ](/atom/mod.first.false-generating).
+
+::drills find-the-division
+
+## A basis leaves maps free
+
+What does one do with a basis? One of its uses is to describe linear maps. Let $(b_i)$ be a basis of $M$, and let $N$ be any other $R$-module. Choose any elements $w_i$ of $N$, one for each $i$. Is there a linear map $T$ from $M$ to $N$ with $T(b_i) = w_i$ for all $i$?
+
+If there is, it must send $x = c_1b_1 + \cdots + c_nb_n$ to $c_1w_1 + \cdots + c_nw_n$. So there is at most one. This uses only that the $b_i$ generate $M$. Can we take this as a definition of $T$? We can if the coefficients depend only on $x$, and for a basis they do. The map is linear, because when elements are added or multiplied by a scalar, so are their coordinates. [All combinations are carried along][^anywhere].
+
+[^anywhere]: ![anywhere]
+  The dark point is $2b_1 + b_2$, and it goes to $2w_1 + w_2$. The $w_i$ need not be a basis. The mesh may even be crushed to a line.
+
+:::atom mod.free.extension | Free to choose
+Let $(b_i)$ be a basis of $M$, and let $w_i$ be any elements of a module $N$, one for each $i$. There is exactly one linear map $T : M \to N$ with $T(b_i) = w_i$ for every $i$.
+:::
+
+This is why such modules are called free. We have met the case of one element before: a linear map out of $R$ is the choice of [where $1$ goes](/read/dev.mod.first.cyclic.one-element).
+
+Now let $M = R^n$ and $N = R^m$. A linear map is then the choice of $n$ columns with $m$ entries each, the images of $e_1, \dots, e_n$. Written side by side, they form a [matrix][^matrix] with $m$ rows and $n$ columns.
+
+[^matrix]: If $R$ is commutative, the map is "matrix times column". If not, one must [watch the order of the factors](/atom/mod.free.matrix): the scalars of $T(v) = v_1T(e_1) + \cdots + v_nT(e_n)$ stand on the left of the columns.
+
+There is another way to see this freedom. Give each index $i$ a module $M_i$ of its own, and put these side by side. All families $(m_i)$ with $m_i$ in $M_i$ form the *product* of the $M_i$, and those in which all but finitely many entries are $0$ form the *direct sum*. A module with a basis is, up to names, a direct sum of copies of $R$, one for each element of the basis.
+
+:::atom mod.first.sum | Maps into a product, maps out of a direct sum
+Let $M_i$ be $R$-modules, one for each $i$ in $I$, and let $N$ be an $R$-module.
+
+- To give a linear map from $N$ to the product of the $M_i$ is the same as to give a linear map from $N$ to each $M_i$.
+- To give a linear map from the direct sum of the $M_i$ to $N$ is the same as to give a linear map from each $M_i$ to $N$.
+:::
+
+For the first, one reads off the entries. For the second, one adds the images. This is why only finitely many entries may differ from $0$, for an infinite sum has no meaning in $N$.
+
+:::note
+*You know both.* [The product of two sets](/read/dev.cat.products.comparison.known-by-arrows) is made for maps into it, and the sum, a copy of each side by side, for maps out of it. A set with $2$ and one with $3$ elements have a product with $6$ elements and a sum with $5$. For two modules, the pairs do both jobs at once.
+:::
+
+::drills free-to-choose
+
+## When there are too many names
+
+The integers with the generators $2$ and $3$ are not beyond help. There are only too many names for each number. So let us study the names.
+
+A name is a pair $(a, b)$ of coefficients, and it belongs to the number $2a + 3b$. This is a linear map from $\mathbb{Z}^2$ to $\mathbb{Z}$, and it reaches every integer. Its [kernel][^kernel] consists of the names of $0$. If $2a + 3b = 0$, then $3$ divides $a$, say $a = 3k$, and then $b = -2k$. So [the names of $0$ are the multiples of $(3, -2)$][^names], and two names belong to the same number exactly when they differ by one of them.
+
+[^kernel]: The set of elements that a linear map sends to $0$. The values of the map correspond to the [cosets of its kernel](/read/dev.mod.first.cyclic.one-element), and the quotient by the kernel is isomorphic to the image.
+
+[^names]: ![names]
+  At each point $(a, b)$ stands $2a + 3b$. The dark points are the names of $0$. The names of $6$ lie on a parallel line.
+
+This works for every module $M$ and every family $(x_i)$ that generates it. Write $R^{(I)}$ for the direct sum of copies of $R$, one for each $i$ in $I$. It is free, with a basis of elements $e_i$. There is a linear map from it to $M$ that sends each $e_i$ to $x_i$, and its kernel $K$ consists of the coefficients of all combinations that are $0$. They are called the *relations* between the $x_i$.
+
+:::atom mod.first.presented | Generators and relations
+Let $(x_i)$ be a family that generates $M$, and let $K$ be the submodule of its relations in $R^{(I)}$.
+
+(a) $M$ is isomorphic to $R^{(I)}/K$. So every module is a quotient of a free module.
+
+(b) Let $y_i$ be elements of a module $N$. There is a linear map $f : M \to N$ with $f(x_i) = y_i$ for all $i$ if and only if the $y_i$ satisfy every relation between the $x_i$. Then there is only one. It is enough to test relations that generate $K$.
+:::
+
+Part (b) is what remains of the freedom. If $f$ exists, it sends each combination of the $x_i$ to the same combination of the $y_i$, and so $0$ to $0$. Conversely, suppose that the $y_i$ satisfy the relations. Then two names of the same $x$ lead to the same element of $N$, because their difference is a relation. So $f(x)$ may be computed from any name.
+
+For $2$ and $3$ there is one relation to test. A linear map from $\mathbb{Z}$ to $N$ with $f(2) = u$ and $f(3) = v$ exists if and only if $3u = 2v$.
+
+One can also begin with the relations. "The module with generators $x, y$ and the relation $2x = 3y$" means $\mathbb{Z}^2$ divided by the multiples of $(2, -3)$, with $x$ and $y$ for the cosets of $(1, 0)$ and $(0, 1)$. What does this module look like?
+
+:::pause
+Find one element that generates this module. *Hint:* two numbers that satisfy the relation are $x = 3$ and $y = 2$. How does one get $1$ from them?
++++
+Let $t = x - y$. Then $3t = 3x - 3y = 3x - 2x = x$, and $2t = 2x - 2y = 3y - 2y = y$. So $t$ generates the module.
+
+By (b) there is a linear map to $\mathbb{Z}$ with $x \mapsto 3$ and $y \mapsto 2$, and it sends $t$ to $1$. So the multiples of $t$ are all different, and the module is $\mathbb{Z}$ in disguise. It is free, though the generators that we were given are no basis.
+:::
+
+::drills relations
+
+## Which rings give every module a basis?
+
+A module may be hidden behind bad generators, as we have just seen. Others have no basis at all.
+
+Take $\mathbb{Z}/5$ as a module over $\mathbb{Z}$. Each of its elements is killed by $5$. But [an element $b$ of a basis is killed by no scalar except $0$][^killed], for $cb = 0$ is a combination that is $0$. So there is no basis with an element, and the empty one generates only $0$.
+
+[^killed]: A scalar $c$ *kills* $x$ if $cx = 0$. In the coins' language, an element of a basis is never paid back by itself.
+
+The same can be done with every commutative ring $R$ in which some $a \ne 0$ has no inverse. Let $Ra$ be the set of all multiples of $a$, which is an ideal, and look at the module $R/Ra$. It is not $\lbrace 0 \rbrace$, because $1$ is not a multiple of $a$. And $a$ kills all of it. So it has no basis.
+
+:::atom mod.first.all-free | Only over a field is every module free
+Let $R$ be a commutative ring with $1 \ne 0$. Every $R$-module has a basis if and only if $R$ is a field.
+:::
+
+One direction we have just proved. The other is a famous theorem of linear algebra: [every vector space has a basis](/atom/lin.coords.between). One adds vectors to an independent family as long as something is not reached. If finitely many vectors generate the space, this comes to an end. In general one needs a tool from set theory, Zorn's lemma.
+
+So "has a basis" is not a weakness of some strange modules. For every commutative ring with $1 \ne 0$ that is not a field, some modules have none, and this tells us something about the ring. Even [inside a free module][^inside] there may be submodules without a basis.
+
+[^inside]: Over $\mathbb{Z}/4$ the ring itself has the basis $1$. Its submodule $\lbrace 0, 2 \rbrace$ is killed by $2$, and [has no basis](/atom/mod.first.false-submodule). A subspace of a vector space always has one.
+
+::drills has-it-a-basis
+
+:::recall guess
+You guessed which two coins pay every pair in exactly one way. The second problem below has the answer.
+:::
+
+:::write whole-proof proof | Fields and bases, with nothing in front of you
+Let $R$ be a commutative ring with $1 \ne 0$, and suppose that every $R$-module generated by one element has a basis. Prove that every $a \ne 0$ in $R$ has an inverse.
++++ hint
+Which module does $a$ kill?
++++ hint
+If a module other than $\lbrace 0 \rbrace$ has a basis, then the basis has an element. Which scalars kill this element?
++++
+Let $a \ne 0$, and let $M = R/Ra$, where $Ra$ is the ideal of all multiples of $a$. The coset of $1$ generates $M$, so $M$ has a basis.
+
+The scalar $a$ kills $M$, since $a(r + Ra) = ar + Ra = 0$. If the basis had an element $b$, then $ab = 0$ would be a combination of the basis that is $0$, with the coefficient $a \ne 0$. This contradicts independence. So the basis is empty, and $M = \lbrace 0 \rbrace$.
+
+Hence $1$ lies in $Ra$. This means that $1 = ra$ for some $r$ in $R$.
+:::
+
+## What to take with you
+
+:::pause
+What would you take with you? Say it to yourself in a few words, and then compare.
++++
+- "Exactly one way" is two demands. Ask of each argument which of them it uses.
+- To find out where a theorem ends, take a case in which it is false, and follow the proof until a step cannot be done. For bases this step is a division.
+- A basis can be sent anywhere. Generators can be sent wherever their relations still hold.
+- If things have too many names, collect the names of $0$.
+- To show that a module has no basis, look for a scalar other than $0$ that kills one of its elements, or all of them. Over $\mathbb{Z}$ already one such element, other than $0$, is enough.
+:::
+
+## Problems
+
+::problem x.mod.first.free-ideal
+
+:::write two-coins proof | Which two coins?
+Let $u = (a, c)$ and $v = (b, d)$ be pairs of integers. Show that $u, v$ is a basis of $\mathbb{Z}^2$ as a module over $\mathbb{Z}$ if and only if $ad - bc$ is $1$ or $-1$. What does this say about the mesh of the parallelogram with the sides $u$ and $v$?
++++ hint
+If $ad - bc = \pm1$, solve $pu + qv = (x, y)$ for $p$ and $q$.
++++ hint
+Conversely, let $(1, 0) = pu + qv$ and $(0, 1) = ru + sv$. Multiply out $(ad - bc)(ps - qr)$.
++++
+Put $D = ad - bc$. The equation $pu + qv = (x, y)$ means $pa + qb = x$ and $pc + qd = y$. It follows that
+
+$$Dp = dx - by , \qquad Dq = ay - cx .$$
+
+Let $D = \pm1$. Then these equations leave one possibility for $p$ and $q$, namely $p = D(dx - by)$ and $q = D(ay - cx)$, which are integers. Putting them in shows that they solve the problem. So every pair is a combination in exactly one way.
+
+Conversely let $u, v$ be a basis, with $(1, 0) = pu + qv$ and $(0, 1) = ru + sv$. This says
+
+$$\begin{aligned} pa + qb &= 1 , & pc + qd &= 0 , \\ ra + sb &= 0 , & rc + sd &= 1 . \end{aligned}$$
+
+Multiplying out, one finds
+
+$$\begin{aligned} (ps - qr)(ad - bc) &= (pa + qb)(rc + sd) \\ &\quad - (pc + qd)(ra + sb) = 1 . \end{aligned}$$
+
+So $D$ is an integer that divides $1$. The number $\lvert D \rvert$ is the area of the parallelogram. So the mesh passes through all points with whole coordinates if and only if its parallelograms have the area $1$.
+:::
+
+:::write lists proof | A linear map is a list of numbers
+Let $P$ be the real vector space of all polynomials in $X$ with real coefficients. It has the basis $1, X, X^2, \dots$, so a linear map from $P$ to $\mathbb{R}$ is given by any list of real numbers, the images of $1, X, X^2, \dots$
+
+(a) Which map belongs to the list $1, \tfrac12, \tfrac13, \tfrac14, \dots$? You have met it in calculus.
+
+(b) Let $c$ be a real number. Find all linear maps $f : P \to \mathbb{R}$ with $f(Xp) = c f(p)$ for every polynomial $p$.
+
+(c) Show that there is exactly one linear map $D : P \to P$ with $D(1) = 0$ and $D(Xp) = p + XD(p)$ for every polynomial $p$. Which one is it?
++++ hint
+In (b) and (c), find the images of $1, X, X^2, \dots$ one after the other.
++++
+(a) It sends $p$ to the integral of $p$ from $0$ to $1$. This is a linear map, and it sends $X^n$ to $\tfrac1{n + 1}$. As there is only one linear map with these values on the basis, this is it.
+
+(b) Let $f(1) = s$. The condition gives $f(X^{n + 1}) = cf(X^n)$, so $f(X^n) = sc^n$, and $f(p) = s\,p(c)$ for every $p$. Conversely, for each $s$ the map $p \mapsto s\,p(c)$ is linear and has the property, since the value of $Xp$ at $c$ is $c\,p(c)$. So these are all: put $c$ into the polynomial, and multiply by a constant.
+
+(c) The condition for $p = X^n$ gives $D(X^{n + 1}) = X^n + XD(X^n)$. From $D(1) = 0$ we get $D(X) = 1$, $D(X^2) = 2X$, and in general $D(X^n) = nX^{n - 1}$. So there is at most one such map, and it can only be the derivative. The derivative is linear and satisfies the condition for every $p$, by the product rule. So we have found it without speaking of limits.
+:::

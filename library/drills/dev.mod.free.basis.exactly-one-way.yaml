@@ -1,0 +1,279 @@
+owner: dev.mod.free.basis.exactly-one-way
+piles:
+- name: which-bases
+  title: At least one, at most one
+  show: 2
+  place: after "on the right it misses some"
+  note: '*Two separate tests.* Can everything be reached? Is only the obvious combination equal to $0$? To reach all pairs
+    it is enough to reach $(1, 0)$ and $(0, 1)$.'
+  items:
+  - id: dev.mod.free.basis.exactly-one-way/bases-of-pairs
+    marks: {purpose: is-it-a-basis, capability: recognise, about: [mod.free.basis], needs: [], world: plane lattice, load: 2,
+      belief: Two pairs that point in different directions always form a basis.}
+    form: choice
+    many: true
+    question: Consider pairs of integers, with integer coefficients. Which of these families have the property that every
+      pair of integers is a combination of the family in exactly one way?
+    options:
+    - $(2, 1), (1, 1)$
+    - $(1, 0), (0, 2)$
+    - $(2, 3), (3, 5)$
+    - $(1, 0), (0, 1), (1, 1)$
+    notes:
+    - ''
+    - Can you reach $(0, 1)$?
+    - ''
+    - Find two ways to write $(1, 1)$.
+    answer:
+    - 0
+    - 2
+    explanation: From $(2, 1)$ and $(1, 1)$ one gets $(1, 0)$ as the difference, and then $(0, 1)$. From $(2, 3)$ and $(3,
+      5)$ one gets $(1, 0) = 5 \cdot (2, 3) - 3 \cdot (3, 5)$ and $(0, 1) = 2 \cdot (3, 5) - 3 \cdot (2, 3)$. In both families
+      neither pair is a rational multiple of the other, so only the zero coefficients give $(0, 0)$. The second family reaches
+      only pairs with an even second entry. In the last, $(1, 0) + (0, 1) - (1, 1) = (0, 0)$, so there are several ways.
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/ExactlyOneWay.lean
+      declaration: Arche.Drills.Items.ExactlyOneWay.bases_of_pairs
+      scope: To be written.
+  - id: dev.mod.free.basis.exactly-one-way/coordinates-in-a-new-basis
+    marks: {purpose: coordinates, capability: apply, about: [mod.free.coordinates], needs: [], world: plane lattice, load: 1,
+      belief: Coordinates are the entries.}
+    form: numbers
+    question: The pairs $u = (2, 1)$ and $v = (1, 1)$ are a basis of the group of pairs of integers. Find the integers $a,
+      b$ with $(5, 1) = au + bv$ and the integers $c, d$ with $(0, 1) = cu + dv$.
+    rows:
+    - $a$
+    - $b$
+    - $c$
+    - $d$
+    answer:
+    - 4
+    - -3
+    - -1
+    - 2
+    explanation: 'The first entries give $2a + b = 5$ and the second $a + b = 1$. Subtract: $a = 4$, and so $b = -3$. In
+      the same way $2c + d = 0$ and $c + d = 1$ give $c = -1$ and $d = 2$. A basis consists of simple elements, but coordinates
+      may be negative even for a pair of positive numbers.'
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/ExactlyOneWay.lean
+      declaration: Arche.Drills.Items.ExactlyOneWay.coordinates_in_a_new_basis
+      scope: To be written.
+- name: find-the-division
+  title: Where does the proof stop?
+  show: 1
+  place: after "where the integers differ"
+  note: '*Now the other country.* The proof below is a good proof for vector spaces. Here it speaks of integers. Go through
+    it line by line, and do not judge a line by the conclusion.'
+  items:
+  - id: dev.mod.free.basis.exactly-one-way/largest-independent
+    marks: {purpose: find-the-division-by-a-scalar, capability: explain, about: [mod.first.false-independent], needs: [],
+      world: integers, load: 2, belief: What cannot be enlarged reaches everything.}
+    form: fault
+    question: 'Someone claims about the integers, with integer coefficients: *the element $2$ generates everything, because
+      no element can be added to it without losing independence.* Which is the first line that does not follow?'
+    lines:
+    - Let $x \ne 2$ be an integer. The family $2, x$ is not independent, so there are integers $a$ and $b$, not both $0$,
+      with $a \cdot 2 + b \cdot x = 0$.
+    - Here $b \ne 0$. Otherwise $a \cdot 2 = 0$, and then $a = 0$ too.
+    - So $x$ is the multiple of $2$ with the integer coefficient $-a/b$.
+    - Since $2$ is also a multiple of itself, every integer is a multiple of $2$.
+    answer: 2
+    explanation: 'The first two lines are correct: for $x \ne 2$ one can take $a = x$ and $b = -2$. The third line divides
+      by $b$. The quotient $-a/b$ is a fraction, and it need not be an integer. For $x = 3$ one has $3 \cdot 2 - 2 \cdot
+      3 = 0$, and $3$ is not an integer multiple of $2$. In a vector space the coefficient $-a/b$ is allowed, and the proof
+      is complete.'
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/ExactlyOneWay.lean
+      declaration: Arche.Drills.Items.ExactlyOneWay.largest_independent
+      scope: To be written.
+- name: free-to-choose
+  title: Two values decide
+  show: 2
+  place: after "the pairs do both jobs at once"
+  note: '*First express, then map.* Whatever is known about the values at a basis carries over to every combination. In
+    the second question look for an element that cannot be written with finitely many terms.'
+  items:
+  - id: dev.mod.free.basis.exactly-one-way/known-on-a-basis
+    marks: {purpose: map-known-on-a-basis, capability: apply, about: [mod.free.extension], needs: [], world: plane lattice,
+      load: 2, belief: Two values do not say anything about the others.}
+    form: numbers
+    question: Let $f$ be a map from pairs of integers to integers with $f(p + q) = f(p) + f(q)$ for all pairs $p$ and $q$.
+      Let $f(2, 1) = 5$ and $f(1, 1) = 3$.
+    rows:
+    - $f(1, 0)$
+    - $f(0, 1)$
+    - $f(-1, 1)$
+    - $f(3, -6)$
+    answer:
+    - 2
+    - 1
+    - -1
+    - 0
+    explanation: $(1, 0) = (2, 1) - (1, 1)$, so $f(1, 0) = 2$. Then $f(0, 1) = f(1, 1) - f(1, 0) = 1$. So $f(x, y) = 2x
+      + y$. This gives $f(-1, 1) = -1$ and $f(3, -6) = 0$.
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/ExactlyOneWay.lean
+      declaration: Arche.Drills.Items.ExactlyOneWay.known_on_a_basis
+      scope: To be written.
+  - id: dev.mod.free.basis.exactly-one-way/all-sequences
+    marks: {purpose: finite-sums-only, capability: recognise, about: [mod.first.sum], needs: [], world: sequences, load: 2,
+      belief: An infinite basis allows infinite sums.}
+    form: choice
+    question: Let $M$ be the group of all sequences $(a_0, a_1, a_2, \dots)$ of integers, added place by place. Let $e_n$
+      be the sequence with $1$ in place $n$ and $0$ elsewhere. What is true of the family $e_0, e_1, e_2, \dots$, with integer
+      coefficients?
+    options:
+    - It is a basis of $M$
+    - It is independent, but it does not generate $M$
+    - It generates $M$, but it is not independent
+    - Neither
+    notes:
+    - How would you write $1, 1, 1, \dots$?
+    - ''
+    - How would you write $1, 1, 1, \dots$?
+    - Which combination could be $0$?
+    answer: 1
+    explanation: A combination has only finitely many terms, so it is a sequence that is $0$ from some place on. The sequence
+      $1, 1, 1, \dots$ is not one of these. If a combination is $0$, then all its coefficients are, for they are the entries.
+      So the family is independent. It is a basis of the smaller group of all sequences with only finitely many entries
+      different from $0$.
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/ExactlyOneWay.lean
+      declaration: Arche.Drills.Items.ExactlyOneWay.all_sequences
+      scope: To be written.
+- name: relations
+  title: What do the relations leave?
+  show: 2
+  place: after "the generators that we were given are no basis"
+  note: '*Use the relations as long as they give something new.* Try to express one generator by the other. Then find numbers
+    or remainders that satisfy the relations, to see that nothing more has become equal.'
+  items:
+  - id: dev.mod.free.basis.exactly-one-way/count-from-relations
+    marks: {purpose: module-from-relations, capability: apply, about: [mod.first.presented], needs: [], world: small, load: 2,
+      belief: Two generators and two relations give a group with one element.}
+    form: numbers
+    question: An abelian group is given by two generators $x, y$ and the stated relations, and no others hold except those
+      that follow from them. How many elements does it have?
+    rows:
+    - $2x = 0,\ 3y = 0$
+    - $x + y = 0,\ 3x = 0$
+    - $y = 2x,\ 2y = 0$
+    - $x = 2y,\ y = 2x$
+    answer:
+    - 6
+    - 3
+    - 4
+    - 3
+    explanation: In the first, each element is $ax + by$ with $a = 0, 1$ and $b = 0, 1, 2$, and these six are different,
+      as one sees in pairs of remainders. In the second $y = -x$, and what is left is $3x = 0$. In the third $y = 2x$, and
+      then $2y = 4x = 0$. In the last $x = 2y = 4x$, so $3x = 0$, and $y = 2x$. In the last three cases $x$ generates the
+      group. That $x$ is not killed by a smaller number is seen with remainders on division by $3$ or $4$, where $x = 1$
+      and $y = -1$, or $y = 2$, satisfy the relations.
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/ExactlyOneWay.lean
+      declaration: Arche.Drills.Items.ExactlyOneWay.count_from_relations
+      scope: To be written.
+  - id: dev.mod.free.basis.exactly-one-way/test-the-relation
+    marks: {purpose: test-the-relations, capability: apply, about: [mod.first.presented], needs: [], world: integers, load: 3,
+      belief: 'If the relations hold, there is a map, whether the elements generate or not.'}
+    form: choice
+    many: true
+    question: Let $\mathbb{Z}/n$ be the integers with remainders on division by $n$. For which of these choices is there
+      a map $f$ from the integers to the given group with $f(a + b) = f(a) + f(b)$ for all $a, b$, and with the given values
+      at $4$ and at $6$?
+    options:
+    - into $\mathbb{Z}$, with $f(4) = 20$ and $f(6) = 30$
+    - into $\mathbb{Z}$, with $f(4) = 4$ and $f(6) = 5$
+    - into $\mathbb{Z}$, with $f(4) = 2$ and $f(6) = 3$
+    - into $\mathbb{Z}/5$, with $f(4) = 4$ and $f(6) = 1$
+    notes:
+    - ''
+    - Compare $3f(4)$ and $2f(6)$.
+    - What would $f(1)$ be?
+    - ''
+    answer:
+    - 0
+    - 3
+    explanation: Such an $f$ is $f(a) = a f(1)$. The values must satisfy $3f(4) = 2f(6)$, because $3 \cdot 4 = 2 \cdot 6$.
+      That refutes the second. In the third, $3 \cdot 2 = 2 \cdot 3$ holds, but $f(4) = 4f(1)$ would have to be $2$ in the
+      integers. The numbers $4$ and $6$ do not generate $1$, and so the test of the relation is not enough. The first is
+      $f(a) = 5a$. The last is $f(a) = a$, since $6$ leaves $1$ on division by $5$.
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/ExactlyOneWay.lean
+      declaration: Arche.Drills.Items.ExactlyOneWay.test_the_relation
+      scope: To be written.
+- name: has-it-a-basis
+  title: Is there a basis?
+  show: 2
+  place: after "A subspace of a vector space always has one"
+  note: '*Two ways to say no.* An element that is killed by a scalar other than $0$ is one. In the first question there
+    is a group in which no such element exists, and still there is no basis.'
+  items:
+  - id: dev.mod.free.basis.exactly-one-way/groups-with-a-basis
+    marks: {purpose: has-it-a-basis, capability: recognise, about: [mod.first.all-free], needs: [], world: abelian groups,
+      load: 2, belief: 'If no element is killed, there is a basis.'}
+    form: choice
+    many: true
+    question: Which of these abelian groups have a basis, with integer coefficients? The empty family counts as a basis
+      of $\lbrace 0 \rbrace$.
+    options:
+    - the even integers
+    - the integers modulo $6$
+    - all fractions, under addition
+    - the pairs $(x, y)$ of integers with $x + y$ even
+    notes:
+    - ''
+    - What does $6$ do to every element?
+    - Can two fractions be independent? Can one generate all?
+    - ''
+    answer:
+    - 0
+    - 3
+    explanation: 'The even integers have the basis $2$. For the pairs with $x + y$ even take $(1, 1)$ and $(1, -1)$: then
+      $(x, y) = \tfrac{x + y}2 (1, 1) + \tfrac{x - y}2 (1, -1)$, and the two coefficients are integers. In $\mathbb{Z}/6$
+      everything is killed by $6$. Among the fractions any two are dependent, since $\tfrac ab$ and $\tfrac cd$ have a common
+      multiple or one of them is $0$. So a basis would have one element $b$, but $\tfrac b2$ is not an integer multiple
+      of it.'
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/ExactlyOneWay.lean
+      declaration: Arche.Drills.Items.ExactlyOneWay.groups_with_a_basis
+      scope: To be written.
+  - id: dev.mod.free.basis.exactly-one-way/sizes-of-free-modules
+    marks: {purpose: has-it-a-basis, capability: apply, about: [mod.free.coordinates], needs: [], world: Z/6, load: 2, belief: Every
+        module over a finite ring has a basis.}
+    form: choice
+    many: true
+    question: Let $R$ be the ring $\mathbb{Z}/6$ of the integers modulo $6$. A finite $R$-module has a basis. How many elements
+      can it have?
+    options:
+    - $1$
+    - $2$
+    - $6$
+    - $12$
+    - $36$
+    notes:
+    - ''
+    - How many coefficients are there for one element of a basis?
+    - ''
+    - How many coefficients are there for one element of a basis?
+    - ''
+    answer:
+    - 0
+    - 2
+    - 4
+    explanation: 'With a basis of $n$ elements each element of the module belongs to one list of $n$ coefficients from $R$.
+      So there are $6^n$ elements: $1$ for the empty basis, then $6$, $36$ and so on. A module with $2$ or $12$ elements
+      may exist, such as $\lbrace 0, 3 \rbrace$ inside $R$, but it has no basis.'
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/ExactlyOneWay.lean
+      declaration: Arche.Drills.Items.ExactlyOneWay.sizes_of_free_modules
+      scope: To be written.

@@ -1,0 +1,144 @@
+# The mathematics that the reading states in its own prose and that no atom holds, with its certificates (R16).
+- id: m1
+  place: 'The opening, and "What the walk forgets"'
+  claim: >-
+    In Z/12 the multiples of 8 are 0, 8, 4, and in Z/60 the multiples of 40 are 0, 40, 20. An integer r kills 8 in Z/12 if and only if 3 divides r, and the same for 40 in Z/60. So r8 = s8 in Z/12 if and only if r - s is a multiple of 3, if and only if
+    r40 = s40 in Z/60. In Z/12 the element 9 has 4 multiples and 5 has 12.
+  lean:
+    path: lean/Arche/Developments/OneGenerator/Claim1.lean
+    declaration: Arche.Developments.OneGenerator.Claim1.certificate
+    scope: "The multiples of 8 in ℤ/12 and of 40 in ℤ/60, the integers that kill them, and, for all integers r and s, when r and s steps lead to the same place, each time exactly when 3 divides r - s. The numbers of multiples of 9 and of 5 in ℤ/12 are 4 and 12."
+    status: certified
+    axioms: [propext, Classical.choice, Quot.sound]
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m2
+  place: '"Everything that must be there", the two pairs of clocks'
+  claim: The integer multiples of (1, 1) are all of Z/2 x Z/3. In Z/2 x Z/2 they are (0, 0) and (1, 1) only, and no element generates Z/2 x Z/2 as an abelian group.
+  lean:
+    path: lean/Arche/Developments/OneGenerator/Claim2.lean
+    declaration: Arche.Developments.OneGenerator.Claim2.certificate
+    scope: "The integer multiples of (1, 1) are all six elements of ℤ/2 × ℤ/3. In ℤ/2 × ℤ/2 they are (0, 0) and (1, 1), and no element generates this group."
+    status: certified
+    axioms: [propext, Classical.choice, Quot.sound]
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m3
+  place: '"The ring as a module", the ideals of Z'
+  claim: A subset of Z that contains 0 and is closed under sums and under multiplication by all integers is the set nZ of all multiples of some n >= 0.
+  lean:
+    path: lean/Arche/Developments/OneGenerator/Claim3.lean
+    declaration: Arche.Developments.OneGenerator.Claim3.certificate
+    scope: "Every subset of ℤ that contains 0 and is closed under sums and under multiplication by all integers is nℤ for exactly one n ≥ 0. Conversely every nℤ has these properties."
+    status: certified
+    axioms: [propext, Classical.choice, Quot.sound]
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m4
+  place: '"What the walk forgets"'
+  claim: >-
+    Let R be a ring, M a left R-module and x in M. Then rx = sx if and only if (r - s)x = 0, and the r in R with rx = s x form the coset s + ann(x).
+  lean:
+    path: lean/Arche/Developments/OneGenerator/Claim4.lean
+    declaration: Arche.Developments.OneGenerator.Claim4.certificate
+    scope: "For every left module over every ring: rx = sx if and only if (r - s)x = 0, the r with rx = sx are the coset s + ann(x), and ann(x) is a left ideal."
+    status: certified
+    axioms: [propext, Quot.sound]
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m5
+  place: '"Dividing by a submodule", the pause'
+  claim: >-
+    Let N be the subgroup of all (x, 0) in Z^2 and T(x, y) = (-y, x). Then (1, 0) - (0, 0) lies in N, but T(1, 0) - T(0, 0) does not.
+  lean:
+    path: lean/Arche/Developments/OneGenerator/Claim5.lean
+    declaration: Arche.Developments.OneGenerator.Claim5.certificate
+    scope: "The set N of all (x, 0) is a subgroup of ℤ², (1, 0) - (0, 0) lies in it, and T(1, 0) - T(0, 0) = (0, 1) does not."
+    status: certified
+    axioms: [propext, Classical.choice, Quot.sound]
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m6
+  place: '"The answer"'
+  claim: >-
+    Every cyclic abelian group is isomorphic to Z or to Z/n for some n >= 1. In a vector space over a field K, or in any module over a ring in which each r != 0 has an inverse, rx = 0 and r != 0 imply x = 0.
+  lean:
+    path: lean/Arche/Developments/OneGenerator/Claim6.lean
+    declaration: Arche.Developments.OneGenerator.Claim6.certificate
+    scope: "Every cyclic abelian group is isomorphic to ℤ or to ℤ/n for some n ≥ 1. In every vector space over a field, and in every module over a ring in which each r ≠ 0 has an inverse, commutative or not, rx = 0 and r ≠ 0 imply x = 0."
+    status: certified
+    axioms: [propext, Classical.choice, Quot.sound]
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m7
+  place: '"The answer", the Gaussian integers on the clock with five hours'
+  claim: >-
+    Z/5 is a Z[i]-module with (a + bi) c = (a + 2b)c. The annihilator I of 1 is the set of all a + bi for which 5 divides a + 2b, which are the multiples of 2 - i, and Z[i]/I is isomorphic to Z/5 as a Z[i]-module. With (a + bi) c = (a + 3b)c the group Z/5 is a Z[i]-module as well, 2 - i does not kill 1 in it, and the two Z[i]-modules are not isomorphic.
+  lean:
+    path: lean/Arche/Developments/OneGenerator/Claim7.lean
+    declaration: Arche.Developments.OneGenerator.Claim7.certificate
+    scope: "There is a ℤ[i]-module structure on ℤ/5 with (a + bi)c = (a + 2b)c. The annihilator I of 1 is the set of a + bi for which 5 divides a + 2b, and the set of multiples of 2 - i. The element 1 generates ℤ/5, and z + I ↦ z1 is an isomorphism from ℤ[i]/I to ℤ/5."
+    status: certified
+    axioms: [propext, Classical.choice, Quot.sound]
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m8
+  place: '"Any linear map", maps out of a quotient'
+  claim: >-
+    Let I be a left ideal of a ring R and M an R-module. The linear maps f from R/I to M correspond one to one to the x in M with rx = 0 for all r in I, by x = f(1 + I), and then f(r + I) = rx.
+  lean:
+    path: lean/Arche/Developments/OneGenerator/Claim8.lean
+    declaration: Arche.Developments.OneGenerator.Claim8.certificate
+    scope: "For every ring R, every left ideal I and every left module M, f ↦ f(1 + I) is a one to one correspondence between the linear maps from R/I to M and the x in M with rx = 0 for all r in I, and f(r + I) = rx."
+    status: certified
+    axioms: [propext, Classical.choice, Quot.sound]
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m9
+  place: '"Does the module know its ideal?"'
+  claim: >-
+    Let R be the ring of 2 x 2 matrices over Q acting on Q^2. Each of the columns (1, 0) and (0, 1) generates Q^2. The annihilator of (1, 0) is the set of matrices with first column 0, that of (0, 1) the set of matrices with second column 0, and they differ.
+  lean:
+    path: lean/Arche/Developments/OneGenerator/Claim9.lean
+    declaration: Arche.Developments.OneGenerator.Claim9.certificate
+    scope: "Each of the columns (1, 0) and (0, 1) generates ℚ², their annihilators are the matrices with first column 0 and with second column 0, and these two sets are different."
+    status: certified
+    axioms: [propext, Classical.choice, Quot.sound]
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m10
+  place: '"When is the quotient a ring?"'
+  claim: >-
+    Let I be a left ideal of R. The rule (r + I)(s + I) = rs + I is independent of the choice of r and s in their cosets if and only if as lies in I for all a in I and s in R.
+    If p is a prime number, every abelian group M with pa = 0 for all a is a vector space over Z/p in exactly one way, and for every abelian group M every element of M/pM is killed by p. For M = Q the quotient M/pM is 0.
+  lean:
+    path: lean/Arche/Developments/OneGenerator/Claim10.lean
+    declaration: Arche.Developments.OneGenerator.Claim10.certificate
+    scope: "For every ring and every left ideal I the coset of rs depends only on the cosets of r and s if and only if as lies in I for all a in I and s in R. For every prime p the ring ℤ/p is a field, every abelian group killed by p is a vector space over it in exactly one way, and p kills M/pM for every abelian group M."
+    status: certified
+    axioms: [propext, Classical.choice, Quot.sound]
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m11
+  place: 'Problem "The fractions, twice"'
+  claim: The Z-module Q is not finitely generated, every finitely generated Z-submodule of Q is cyclic, and Q is generated by 1 as a Q-module.
+  lean:
+    path: lean/Arche/Developments/OneGenerator/Claim11.lean
+    declaration: Arche.Developments.OneGenerator.Claim11.certificate
+    scope: "No finite set of fractions generates ℚ over ℤ, every finitely generated ℤ-submodule of ℚ consists of the integer multiples of one fraction, and 1 generates ℚ over ℚ."
+    status: certified
+    axioms: [propext, Classical.choice, Quot.sound]
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m12
+  place: 'Problem "When is one element enough for two?"'
+  claim: >-
+    Let I and J be ideals of a commutative ring R, and let R act on R/I x R/J. The annihilator of (1, 1) is the intersection of I and J. If 1 = a + b with a in I and b in J, then (1, 1) generates R/I x R/J, and R/(I intersected with J) is isomorphic to R/I x R/J as a module.
+    If any element generates R/I x R/J, then 1 = a + b for some a in I and b in J. For R = Z, I = mZ, J = nZ with m, n >= 1, this is possible if and only if m and n have no common divisor greater than 1.
+  lean:
+    path: lean/Arche/Developments/OneGenerator/Claim12.lean
+    declaration: Arche.Developments.OneGenerator.Claim12.certificate
+    scope: "For all ideals I and J of every commutative ring: the annihilator of (1, 1) is I ∩ J. If 1 = a + b with a in I and b in J, then (1, 1) generates R/I × R/J, and R/(I ∩ J) is isomorphic to it. If any element generates it, there are such a and b. For mℤ and nℤ with m, n ≥ 1, there are such a and b, and there is a generator, if and only if m and n have no common divisor greater than 1."
+    status: certified
+    axioms: [propext, Classical.choice, Quot.sound]
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m13
+  place: 'Problem "When every element generates everything"'
+  claim: >-
+    Let M be a module over a ring R, with more than one element, such that Rx = M for every x != 0. Then every linear map from M to M that is not 0 is bijective, and its inverse is linear. A Z-module has this property if and only if it is isomorphic to Z/p for a prime p.
+  lean:
+    path: lean/Arche/Developments/OneGenerator/Claim13.lean
+    declaration: Arche.Developments.OneGenerator.Claim13.certificate
+    scope: "For every module over every ring that has more than one element and is generated by each x ≠ 0, every linear map to itself other than 0 is bijective and has a linear inverse. An abelian group has this property as a ℤ-module if and only if it is isomorphic to ℤ/p for a prime p."
+    status: certified
+    axioms: [propext, Classical.choice, Quot.sound]
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer

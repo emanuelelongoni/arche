@@ -165,3 +165,5 @@ import Arche.Drills.Items.ModuloP
 import Arche.Drills.Items.RotatingTuples
 import Arche.Drills.Items.ConjugatingItself
 import Arche.Drills.Items.RingsOfBeads
+import Arche.Drills.Items.WhatARingDoes
+import Arche.Drills.Items.OneGenerator

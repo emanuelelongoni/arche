@@ -1,0 +1,130 @@
+# The mathematics that the reading states in its own prose and that no atom holds, with its certificates (R16).
+- id: m1
+  place: 'The opening'
+  claim: >-
+    Let T(x, y) = (-y, x) on Z^2. In the ring of additive maps of Z^2: T^2 = -1, (1 + T)^2 = 2T, (1 + T)^4 = -4 and (1 + T)^8 = 16. For P = (3, 1): (1 + T)P = (2, 4) and (1 + T)^2 P = (-2, 6).
+    The eight steps from (1, 0) end at (16, 0).
+  lean:
+    path: lean/Arche/Developments/WhatARingDoes/Claim1.lean
+    declaration: Arche.Developments.WhatARingDoes.Claim1.certificate
+    scope: "In the ring of additive maps of ℤ² the equations T² = -1, (1 + T)² = 2T, (1 + T)⁴ = -4 and (1 + T)⁸ = 16, the values at (3, 1), and the eight steps from (1, 0) to (16, 0). Also proved: after eight steps every point (x, y) has gone to (16x, 16y)."
+    status: certified
+    axioms: [propext, Quot.sound]
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m2
+  place: '"Adding maps, and doing one after the other"'
+  claim: >-
+    Let A be an abelian group and let sums of maps A -> A be taken value by value. For all maps, (f + g)h = fh + gh. A map f satisfies f(g + h) = fg + fh for all maps g, h from A to A if and only if f is additive.
+    The map (x, y) -> (x + 1, y) of Z^2 is not additive, and with g = h = 1 the rule fails for it at every point.
+  lean:
+    path: lean/Arche/Developments/WhatARingDoes/Claim2.lean
+    declaration: Arche.Developments.WhatARingDoes.Claim2.certificate
+    scope: "For every abelian group and all maps, additive or not: the first rule, and the equivalence of the second rule with additivity. The step to the right on ℤ² is not additive, and with g = h = 1 the rule fails for it at every point."
+    status: certified
+    axioms: [propext, Classical.choice, Quot.sound]
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m3
+  place: '"Adding maps", after the definition of a ring'
+  claim: If A has only the element 0, then there is exactly one map from A to A, and in End(A) one has 0 = 1. In any ring, if 1 = 0 then 0 is the only element.
+  lean:
+    path: lean/Arche/Developments/WhatARingDoes/Claim3.lean
+    declaration: Arche.Developments.WhatARingDoes.Claim3.certificate
+    scope: "For every abelian group with the one element 0 there is exactly one map to itself, and 0 = 1 in its ring of additive maps. In every ring 1 = 0 implies that every element is 0."
+    status: certified
+    axioms: [propext, Quot.sound]
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m4
+  place: '"What do these maps look like?"'
+  claim: >-
+    Every additive map f of Z to itself is n -> n f(1), and f -> f(1) is a ring isomorphism from End(Z) to Z. An additive map of Z^2 is determined by its values at (1, 0) and (0, 1), which may be any two elements. Writing them
+    as the columns of a matrix gives a ring isomorphism from End(Z^2) to M_2(Z), and the columns of the matrix of fg are f applied to the columns of the matrix of g. With p(x, y) = (x, 0) and w(x, y) = (y, x):
+    pw(1, 0) = (0, 0) and wp(1, 0) = (0, 1).
+  lean:
+    path: lean/Arche/Developments/WhatARingDoes/Claim4.lean
+    declaration: Arche.Developments.WhatARingDoes.Claim4.certificate
+    scope: "The formula f(n) = n f(1), the ring isomorphism from End(ℤ) to ℤ, the existence and uniqueness of an additive map of ℤ² with two given values, the ring isomorphism from End(ℤ²) to the 2 by 2 integer matrices with the values as columns, the columns of a product, and the two values that show pw ≠ wp."
+    status: certified
+    axioms: [propext, Classical.choice, Quot.sound]
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m5
+  place: '"Letting a ring act"'
+  claim: >-
+    On Z/5 the map J(a) = 2a is additive with J^2 = -1. If the scalars act by ra = 0 for all r and a, then all laws of a module hold except 1a = a, and that one fails if A has an element other than 0.
+  lean:
+    path: lean/Arche/Developments/WhatARingDoes/Claim5.lean
+    declaration: Arche.Developments.WhatARingDoes.Claim5.certificate
+    scope: "On ℤ/5 the map a ↦ 2a is additive with square -1. For every ring and every abelian group the action by 0 obeys the three other laws, and 1a = a fails if the group has an element other than 0."
+    status: certified
+    axioms: [propext, Classical.choice, Quot.sound]
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m6
+  place: '"In how many ways?", the Gaussian integers, and the first problem'
+  claim: >-
+    For every abelian group A, the Z[i]-module structures on A correspond one to one to the additive maps J with J^2 = -1, by letting i act as J. There is no such J on Z. On Z/5 there are exactly two, multiplication by 2 and by 3.
+    On Z^2 there are infinitely many: for each integer k the map (x, y) -> (kx - (k^2 + 1)y, x - ky) is one, and k = 0 gives T.
+  lean:
+    path: lean/Arche/Developments/WhatARingDoes/Claim6.lean
+    declaration: Arche.Developments.WhatARingDoes.Claim6.certificate
+    scope: "For every abelian group a one to one correspondence between the ℤ[i]-module structures and the additive J with J² = -1, in which J is the action of i and a + bi acts as a + bJ. There is no such J on ℤ, on ℤ/5 they are exactly multiplication by 2 and by 3, and on ℤ² there are infinitely many, the quarter turn among them."
+    status: certified
+    axioms: [propext, Classical.choice, Quot.sound]
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m7
+  place: '"What the ring sees", the table'
+  claim: >-
+    In Z^2 let L = {(x, 0)}, D = {(x, x)}, C = {(x, y) : x + y even}, E = {(x, y) : x and y even}. All four are subgroups. Under T, the sets C and E are mapped into themselves, and L and D are not.
+    Under the action (a, b)(x, y) = (ax, by) of Z x Z, the sets L and E are submodules, and D and C are not. Under M_2(Z) only E is one. In a module, a subset that contains 0 and is closed under sums and under all scalars contains
+    the negatives of its elements. If f is an additive map between two Z[i]-modules, then f is Z[i]-linear if and only if f(ia) = i f(a) for all a.
+  lean:
+    path: lean/Arche/Developments/WhatARingDoes/Claim7.lean
+    declaration: Arche.Developments.WhatARingDoes.Claim7.certificate
+    scope: "The four sets are subgroups of ℤ², T maps C and E into themselves and not L and D, and all sixteen entries of the table hold for the four stated actions. For every module over every ring, a subset that contains 0 and is closed under sums and scalars is a submodule and contains the negatives of its elements. An additive map between any two ℤ[i]-modules is linear if and only if it commutes with the action of i."
+    status: certified
+    axioms: [propext, Classical.choice, Quot.sound]
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m8
+  place: '"On which side do the scalars stand?"'
+  claim: >-
+    Let A be a left R-module and put a.r = ra. Then (a.r).s = (sr)a and a.(rs) = (rs)a. If R is commutative the two are equal. For R = End(Z^2) acting on Z^2, r = p, s = w and a = (1, 0) they are different.
+  lean:
+    path: lean/Arche/Developments/WhatARingDoes/Claim8.lean
+    declaration: Arche.Developments.WhatARingDoes.Claim8.certificate
+    scope: "For every left module over every ring the two formulas for a·r = ra, their equality if the ring is commutative, and the two different values (0, 1) and (0, 0) for End(ℤ²) with r = p, s = w and a = (1, 0)."
+    status: certified
+    axioms: [propext, Quot.sound]
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m9
+  place: '"Is every ring a ring of maps?", the mirror'
+  claim: >-
+    The map a + bi -> a - bi from Z[i] to Z[i] is additive, sends 1 to 1, and is not multiplication by any element.
+  lean:
+    path: lean/Arche/Developments/WhatARingDoes/Claim9.lean
+    declaration: Arche.Developments.WhatARingDoes.Claim9.certificate
+    scope: "The mirror a + bi ↦ a - bi of ℤ[i] is additive, sends 1 to 1, and is not multiplication by any element."
+    status: certified
+    axioms: [propext]
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m10
+  place: 'Problem "A map that knows the Fibonacci numbers"'
+  claim: >-
+    Let F(x, y) = (x + y, x) on Z^2, f_0 = 0, f_1 = 1, f_(n+1) = f_n + f_(n-1). Then F^2 = F + 1, F^n = f_n F + f_(n-1) for n >= 1, the map aF + b takes (0, 1) to (a, b), and
+    f_(m+n) = f_m f_n + f_m f_(n-1) + f_(m-1) f_n for all m, n >= 1.
+  lean:
+    path: lean/Arche/Developments/WhatARingDoes/Claim10.lean
+    declaration: Arche.Developments.WhatARingDoes.Claim10.certificate
+    scope: "F² = F + 1, the value (a, b) of aF + b at (0, 1), and, for every integer sequence with f_0 = 0, f_1 = 1 and the rule f_(n+1) = f_n + f_(n-1) for n ≥ 1, the formulas for F^n and for f_(m+n) for all m, n ≥ 1. The Fibonacci numbers are such a sequence."
+    status: certified
+    axioms: [propext, Classical.choice, Quot.sound]
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m11
+  place: 'Problem "Without the last law"'
+  claim: >-
+    Let R be a ring and A an abelian group with an action that satisfies all laws of a module except perhaps 1a = a. Let A_1 = {a : 1a = a} and A_0 = {a : 1a = 0}. Every a in A is b + c with b in A_1 and c in A_0 in exactly one way, with b = 1a, and
+    ra = 0 for all r in R and a in A_0. Moreover ra lies in A_1 for all r in R and a in A, so that A_1 is a module.
+  lean:
+    path: lean/Arche/Developments/WhatARingDoes/Claim11.lean
+    declaration: Arche.Developments.WhatARingDoes.Claim11.certificate
+    scope: "For every ring, every abelian group and every action with the three other laws: the decomposition exists and is unique, with b = 1a, all scalars send A_0 to 0, and every ra lies in A_1. A_1 is a subgroup and a module with this action, and A_0 is a subgroup."
+    status: certified
+    axioms: [propext]
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer

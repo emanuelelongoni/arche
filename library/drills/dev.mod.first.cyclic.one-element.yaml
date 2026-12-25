@@ -1,0 +1,283 @@
+owner: dev.mod.first.cyclic.one-element
+piles:
+- name: generate
+  title: What is reached?
+  show: 2
+  place: after "they always show the same"
+  note: '*Reach something small first.* If two elements are given, look for a combination of them that is as simple as possible,
+    and see what it generates.'
+  items:
+  - id: dev.mod.first.cyclic.one-element/how-many-are-reached
+    marks: {purpose: what-elements-generate, capability: apply, about: [mod.first.generated], needs: [], world: Z/n, load: 2,
+      belief: The number of multiples of $x$ is found by dividing $n$ by $x$.}
+    form: numbers
+    question: On a clock with $n$ hours one adds the numbers $0, \dots, n - 1$ and keeps the remainder on division by $n$.
+      On the clock with $24$ hours, how many hours can be written as sums of integer multiples of the given ones?
+    rows:
+    - $6$
+    - $10$
+    - $8$ and $9$ together
+    - $6$ and $9$ together
+    answer:
+    - 4
+    - 12
+    - 24
+    - 8
+    explanation: From $6$ one reaches $6, 12, 18, 0$. From $10$ one reaches $5 \cdot 10 = 50$, which leaves $2$, and so
+      all $12$ even hours, and no odd one. From $8$ and $9$ one reaches $9 - 8 = 1$ and so everything. From $6$ and $9$
+      one reaches $9 - 6 = 3$, and so the $8$ multiples of $3$. Both $6$ and $9$ are multiples of $3$, so nothing else is
+      reached.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/OneGenerator.lean
+      declaration: Arche.Drills.Items.OneGenerator.how_many_are_reached
+      scope: 'On the clock with 24 hours the numbers of hours reached are 4, 12, 24 and 8. Also proved is which hours they
+        are: 6, 12, 18, 0, then the even hours, all hours, and the multiples of 3. The combinations in the explanation are
+        computed.'
+  - id: dev.mod.first.cyclic.one-element/one-pair-for-all
+    marks: {purpose: one-generator-for-pairs, capability: recognise, about: [mod.first.generated], needs: [], world: Z/m
+        x Z/n, load: 2, belief: A module of pairs needs two generators.}
+    form: choice
+    many: true
+    question: On a clock with $n$ hours one adds the numbers $0, \dots, n - 1$ and keeps the remainder on division by $n$.
+      Consider pairs of hours, one from each of two clocks, added place by place. For which clocks is there one pair whose
+      integer multiples are all the pairs?
+    options:
+    - $4$ and $9$ hours
+    - $4$ and $6$ hours
+    - $3$ and $3$ hours
+    - $5$ and $6$ hours
+    notes:
+    - ''
+    - What happens to each pair after $12$ steps?
+    - What happens to each pair after $3$ steps?
+    - ''
+    answer:
+    - 0
+    - 3
+    explanation: With $4$ and $9$ hours, $k$ times $(1, 1)$ is $(0, 0)$ only if $4$ and $9$ divide $k$, so only if $36$
+      does. So there are $36$ different multiples, and this is all. The same holds for $5$ and $6$. With $4$ and $6$ hours
+      every pair becomes $(0, 0)$ after $12$ steps, but there are $24$ pairs. With $3$ and $3$ hours it does so after $3$
+      steps, and there are $9$ pairs.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/OneGenerator.lean
+      declaration: Arche.Drills.Items.OneGenerator.one_pair_for_all
+      scope: 'On clocks with 4 and 9, and with 5 and 6 hours, the integer multiples of (1, 1) are all pairs. With 4 and
+        6, and with 3 and 3 hours, no pair has this property. Also proved: which integers send (1, 1) to (0, 0), that 12
+        and 3 steps lead every pair back to (0, 0) on the other clocks, and the numbers of pairs 36, 30, 24 and 9.'
+- name: annihilators
+  title: What kills it?
+  show: 2
+  place: after "is this clock"
+  note: '*Ask each place separately.* An integer kills a pair, which means that it sends the pair to $0$, exactly when it
+    kills both entries. The last question is about a sum in one place.'
+  items:
+  - id: dev.mod.first.cyclic.one-element/least-that-kills
+    marks: {purpose: find-the-annihilator, capability: apply, about: [mod.first.cyclic], needs: [], world: Z/n, load: 2,
+      belief: The number that kills an element is the number of hours of its clock.}
+    form: numbers
+    question: On a clock with $n$ hours one adds the numbers $0, \dots, n - 1$ and keeps the remainder on division by $n$.
+      For each element, which is the least integer $r \ge 1$ such that $r$ times the element is $0$?
+    rows:
+    - $10$ on the clock with $12$ hours
+    - $(1, 1)$ on clocks with $4$ and $6$ hours
+    - $(2, 3)$ on clocks with $4$ and $6$ hours
+    - $(2, 2)$ on clocks with $4$ and $6$ hours
+    answer:
+    - 6
+    - 12
+    - 2
+    - 6
+    explanation: $12$ divides $10r$ exactly when $6$ divides $r$. For $(1, 1)$ both $4$ and $6$ must divide $r$. For $(2,
+      3)$, $4$ divides $2r$ exactly when $r$ is even, and $6$ divides $3r$ exactly when $r$ is even. For $(2, 2)$, $r$ must
+      be even and divisible by $3$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/OneGenerator.lean
+      declaration: Arche.Drills.Items.OneGenerator.least_that_kills
+      scope: The least integers r ≥ 1 that send the four elements to 0 are 6, 12, 2 and 6. The divisibilities in the explanation
+        are proved for every integer r.
+  - id: dev.mod.first.cyclic.one-element/annihilator-of-a-sum
+    marks: {purpose: find-the-annihilator, capability: explain, about: [mod.first.cyclic], needs: [], world: any, load: 2,
+      belief: What kills a sum kills both terms.}
+    form: choice
+    question: Let $x$ and $y$ be elements of a module over a ring $R$. Let $I$ be the set of all $r$ in $R$ with $rx = 0$,
+      and let $J$ be the set of all $r$ with $ry = 0$. What is sure to hold for the set $A$ of all $r$ with $r(x + y) =
+      0$?
+    options:
+    - $A = I \cap J$
+    - $A$ contains $I \cap J$, but $A$ may be larger
+    - $A$ contains $I$ and $J$
+    - $A$ is contained in $I \cap J$
+    notes:
+    - Try $y = -x$.
+    - ''
+    - On the clock with six hours take $x = 3$ and $y = 2$.
+    - Try $y = -x$.
+    answer: 1
+    explanation: 'If $rx = 0$ and $ry = 0$, then $r(x + y) = 0$. So $I \cap J$ lies in $A$. But $A$ may be larger: for $y
+      = -x$ the sum is $0$, and everything kills it. Then $A = R$, while $I \cap J = I$ is smaller than $R$ if $x \ne 0$.
+      And $r = 6$ kills the sum of $3$ and $2$ on the clock with six hours, and nothing between $1$ and $5$ does, though
+      $2$ kills $3$ and $3$ kills $2$. So $A$ need not contain $I$ or $J$.'
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/OneGenerator.lean
+      declaration: Arche.Drills.Items.OneGenerator.annihilator_of_a_sum
+      scope: For every module over every ring A contains I ∩ J. For y = -x with x ≠ 0, A is all of R and I ∩ J = I is not,
+        so options 0 and 3 are not sure. On the clock with six hours 2 kills 3 and 3 kills 2, and the least integer from
+        1 on that kills the sum is 6, so A contains neither I nor J.
+- name: maps
+  title: Maps out of a clock
+  show: 2
+  place: after "the elements of $M$ that $I$ kills"
+  note: '*Where may $1$ go?* One image decides the whole map. Before you count, say which condition this image has to satisfy.'
+  items:
+  - id: dev.mod.first.cyclic.one-element/count-the-maps
+    marks: {purpose: maps-out-of-a-cyclic-module, capability: apply, about: [mod.first.cyclic], needs: [], world: Z/n, load: 2,
+      belief: 'A map out of $\mathbb{Z}/n$ may send $1$ anywhere.'}
+    form: numbers
+    question: Let $\mathbb{Z}/n$ be the group of the numbers $0, \dots, n - 1$, added with remainders on division by $n$.
+      How many maps $f$ with $f(a + b) = f(a) + f(b)$ are there?
+    rows:
+    - from $\mathbb{Z}$ to $\mathbb{Z}/6$
+    - from $\mathbb{Z}/6$ to $\mathbb{Z}/4$
+    - from $\mathbb{Z}/4$ to $\mathbb{Z}/6$
+    - from $\mathbb{Z}/6$ to $\mathbb{Z}$
+    answer:
+    - 6
+    - 2
+    - 2
+    - 1
+    explanation: Such a map is known from $f(1) = x$. Out of $\mathbb{Z}$, any $x$ will do. Out of $\mathbb{Z}/n$ one needs
+      $nx = 0$, and this is enough. In $\mathbb{Z}/4$ the $x$ with $6x = 0$ are $0$ and $2$. In $\mathbb{Z}/6$ the $x$ with
+      $4x = 0$ are $0$ and $3$. In $\mathbb{Z}$ only $0$ satisfies $6x = 0$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/OneGenerator.lean
+      declaration: Arche.Drills.Items.OneGenerator.count_the_maps
+      scope: The numbers of additive maps are 6, 2, 2 and 1. For every abelian group A and every n, an additive map out
+        of ℤ or ℤ/n is known from f(1). Out of ℤ the value f(1) may be any element, and out of ℤ/n any x with nx = 0 and
+        no other. The x for the three cases are determined.
+  - id: dev.mod.first.cyclic.one-element/does-the-rule-make-sense
+    marks: {purpose: maps-out-of-a-cyclic-module, capability: recognise, about: [mod.kernel.quotient], needs: [], world: Z/n,
+      load: 2, belief: A rule given by a formula always defines a map.}
+    form: choice
+    many: true
+    question: Let $\mathbb{Z}/n$ be the group of the numbers $0, \dots, n - 1$, added with remainders on division by $n$.
+      Take the remainder of an integer $k$ on division by $12$, and send it to the remainder of $k$ on division by $m$.
+      For which $m$ does the result not depend on which $k$ was taken?
+    options:
+    - $m = 4$
+    - $m = 5$
+    - $m = 6$
+    - $m = 24$
+    notes:
+    - ''
+    - Compare $k = 0$ and $k = 12$.
+    - ''
+    - Compare $k = 0$ and $k = 12$.
+    answer:
+    - 0
+    - 2
+    explanation: The numbers $k$ and $k + 12$ have the same remainder on division by $12$. So they must have the same remainder
+      on division by $m$, which means that $m$ divides $12$. And this is enough, because then every multiple of $12$ is
+      a multiple of $m$. For $m = 5$ take $0$ and $12$, which leave $0$ and $2$. For $m = 24$ they leave $0$ and $12$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/OneGenerator.lean
+      declaration: Arche.Drills.Items.OneGenerator.does_the_rule_make_sense
+      scope: The result does not depend on k for m = 4 and m = 6, and it does for m = 5 and m = 24, as 0 and 12 show. For
+        every m ≥ 1 it does not depend on k if and only if m divides 12.
+- name: two-sides
+  title: Another generator
+  show: 1
+  place: after "and some of them may be equal"
+  note: '*A third column.* It generates all columns as well. Work out what kills it before you look at the options.'
+  items:
+  - id: dev.mod.first.cyclic.one-element/what-kills-one-one
+    marks: {purpose: different-generators, capability: apply, about: [mod.first.false-cyclic], needs: [], world: M2(Q),
+      load: 2, belief: Two generators of a module are killed by the same scalars.}
+    form: choice
+    question: Matrices with two rows and two columns of rational numbers act on columns with two entries. Which of them
+      send the column with the entries $1, 1$ to $0$?
+    options:
+    - those whose first column is $0$
+    - those whose rows are equal
+    - those whose second column is minus the first
+    - only the matrix $0$
+    notes:
+    - What does such a matrix do to the column with the entries $1, 1$?
+    - Take the matrix whose four entries are $1$.
+    - ''
+    - A matrix with the rows $1, -1$ and $0, 0$ is not $0$.
+    answer: 2
+    explanation: The product of a matrix with this column is the sum of the two columns of the matrix. It is $0$ exactly
+      when the second column is minus the first. These matrices form a left ideal. It is different from the set of matrices
+      with first column $0$, which kill the column with the entries $1, 0$, although both columns generate the same module.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/OneGenerator.lean
+      declaration: Arche.Drills.Items.OneGenerator.what_kills_one_one
+      scope: 'A rational 2 by 2 matrix sends the column 1, 1 to the sum of its columns, and so to 0 exactly when the second
+        column is minus the first. The sets of the other three options are different from this one. Also proved: these matrices
+        form a left ideal, those with first column 0 are the ones that kill the column 1, 0, and each of the two columns
+        generates all columns.'
+- name: over-the-quotient
+  title: Which scalars count?
+  show: 2
+  place: after "is killed by $p$"
+  note: '*Look for one element that is not killed.* It is enough to say no. To say yes, look at generators. In the second
+    question, ask which half of the definition of an ideal is used.'
+  items:
+  - id: dev.mod.first.cyclic.one-element/a-module-over-z-six
+    marks: {purpose: killed-so-a-module-over-the-quotient, capability: recognise, about: [mod.first.quotient-ring], needs: [],
+      world: Z/n, load: 2, belief: 'A module over $\mathbb{Z}/n$ must have $n$ elements.'}
+    form: choice
+    many: true
+    question: Let $\mathbb{Z}/n$ be the numbers $0, \dots, n - 1$, added and multiplied with remainders on division by $n$.
+      Which of these abelian groups can be made a module over the ring $\mathbb{Z}/6$?
+    options:
+    - $\mathbb{Z}/3$
+    - the pairs from $\mathbb{Z}/2$ and $\mathbb{Z}/3$, added place by place
+    - $\mathbb{Z}/4$
+    - $\mathbb{Z}/12$
+    - the even numbers in $\mathbb{Z}/12$
+    notes:
+    - ''
+    - ''
+    - What is $6 \cdot 1$?
+    - What is $6 \cdot 1$?
+    - ''
+    answer:
+    - 0
+    - 1
+    - 4
+    explanation: One needs $6a = 0$ for all $a$, and this is enough. It holds in $\mathbb{Z}/3$ and for the pairs. The even
+      hours of the clock with $12$ hours are multiples of $2$, and $6 \cdot 2 = 12$. But in $\mathbb{Z}/4$ we have $6 \cdot
+      1 = 2$, and in $\mathbb{Z}/12$ we have $6 \cdot 1 = 6$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/OneGenerator.lean
+      declaration: Arche.Drills.Items.OneGenerator.a_module_over_z_six
+      scope: The groups ℤ/3, ℤ/2 × ℤ/3 and the even numbers in ℤ/12 can be made modules over the ring ℤ/6, and ℤ/4 and ℤ/12
+        cannot. For every abelian group this is possible if and only if 6a = 0 for all a. The products in the explanation
+        are computed.
+  - id: dev.mod.first.cyclic.one-element/left-ideal-and-product
+    marks: {purpose: when-the-quotient-is-a-ring, capability: explain, about: [ring.quotient.ring], needs: [], world: M2(Q),
+      load: 3, belief: One can divide a ring by a left ideal and get a ring.}
+    form: yesno
+    question: Let $R$ be the ring of matrices with two rows and two columns of rational numbers, and let $I$ be the set
+      of those whose first column is $0$. Call two matrices equivalent if their difference lies in $I$. Is it true that
+      whenever $a$ is equivalent to $a'$ and $b$ to $b'$, then $ab$ is equivalent to $a'b'$?
+    answer: false
+    explanation: Let $w$ be the matrix that exchanges the two entries of a column, with the rows $0, 1$ and $1, 0$. Let
+      $a$ have the rows $0, 1$ and $0, 0$. It lies in $I$, so it is equivalent to $0$. But $aw$ has the rows $1, 0$ and
+      $0, 0$, which is not in $I$, while $0w = 0$. The set $I$ is closed under multiplication from the left, but not from
+      the right.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/OneGenerator.lean
+      declaration: Arche.Drills.Items.OneGenerator.left_ideal_and_product
+      scope: In the ring of rational 2 by 2 matrices the product does not respect the equivalence, as the matrices a and
+        w of the explanation show. The set I is closed under multiplication from the left, and not from the right.

@@ -2,11 +2,15 @@ id: grp.order.eg-fractions-sum
 kind: example
 cluster: order
 status: draft
-body: '**Non-example outside groups (adding the numerator and the denominator).** A fraction is a class
-  of pairs $(a, b)$ of integers with $b \ne 0$, under $(a, b) \sim (c, d)$ when $ad = bc$. The rule $a/b
-  \mapsto a + b$ is not a map from fractions to integers: $1/2 = 2/4$, but $1 + 2 = 3$ and $2 + 4 = 6$.
-  On one class the rule happens to be constant: the pairs representing $-1$ are the pairs $(-k, k)$, and
-  each gives $0$. Being constant on one class is not enough; the rule must be constant on every class.'
+title: Adding the numerator and the denominator
+gist: The rule is stated with one way of writing a fraction, and another way of writing the same fraction gives
+  another value.
+body: |-
+  A fraction is a class of pairs $(a,b)$ of integers with $b\ne0$, where $(a,b)\sim(c,d)$ when $ad=bc$. Consider the rule that sends the class of $(a,b)$ to $a+b$.
+
+  It is not a map from fractions to integers. We have $\frac12=\frac24$, but $1+2=3$ and $2+4=6$.
+
+  On one class the rule happens to be constant. The pairs that represent $-1$ are the pairs $(-k,k)$ with $k\ne0$, and each gives $0$. This is not enough. The rule must be constant on every class.
 source:
   path: lessons/groups/order/03-well-defined-map.md
   first: 342

@@ -1,0 +1,51 @@
+id: set.maps.eg-doubling
+kind: example
+cluster: set-maps
+status: draft
+title: Doubling can be undone on one side only
+gist: Doubling the natural numbers has a left inverse for every choice of values at the odd numbers, and no right
+  inverse.
+body: |-
+  Let $\mathbb N=\{0,1,2,\ldots\}$ and $d:\mathbb N\to\mathbb N$, $d(n)=2n$. Let $h:\mathbb N\to\mathbb N$ be halving, where $h(m)=\frac m2$ for even $m$ and $h(m)=\frac{m-1}2$ for odd $m$.
+
+  *One order works*
+
+  $h(d(n))=n$ for every $n$, so $h\circ d=\mathrm{id}$, and $h$ is a left inverse of $d$.
+
+  *The other order fails*
+
+  $d(h(1))=d(0)=0\ne1$, so $d\circ h\ne\mathrm{id}$. No other map can take the place of $h$ here. If $d\circ k=\mathrm{id}$ for a map $k:\mathbb N\to\mathbb N$, then $2k(1)=1$, which is impossible.
+
+  *There are many left inverses*
+
+  A map $k:\mathbb N\to\mathbb N$ is a left inverse of $d$ exactly when $k(2n)=n$ for all $n$. This fixes $k$ at the even numbers and says nothing about the odd ones. So for every sequence $c_0,c_1,c_2,\ldots$ of natural numbers there is exactly one left inverse of $d$ with $k(2n+1)=c_n$ for all $n$.
+
+  *Seen from halving*
+
+  $h$ is surjective and has the right inverses $n\mapsto2n$ and $n\mapsto2n+1$, among others. A right inverse of $h$ chooses, for each $n$, one of the two numbers $2n$ and $2n+1$ that $h$ sends to $n$.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+requires:
+- atom: cat.quotients.maps
+  capability: read
+  reason: The two composites of doubling and halving are compared with the identity.
+- atom: grp.order.one-sided-inverses
+  capability: recognise
+  reason: The example shows a map with a left inverse and none on the right.
+parts:
+- id: one-order-works
+  title: One order works
+- id: the-other-order-fails
+  title: The other order fails
+- id: there-are-many-left-inverses
+  title: There are many left inverses
+- id: seen-from-halving
+  title: Seen from halving
+lean:
+  path: lean/Arche/Lessons/First/W1Maps/Composite.lean
+  declaration: Arche.Lessons.First.W1Maps.Composite.doubling
+  scope: 'Every claim of the four parts: the two composites, the absence of a right inverse of d, the description
+    of its left inverses with exactly one for each choice of values at the odd numbers, and the right inverses of
+    h, with one that differs from the two named.'

@@ -1,0 +1,52 @@
+id: set.maps.families-are-maps.proof
+kind: proof
+cluster: set-maps
+status: draft
+title: Each element knows its index
+gist: An element of E lies in exactly one fibre, so the index can be added or dropped without loss.
+body: |-
+  *The argument*
+
+  *Step 1.* The map $q:\coprod_iE_i\to E$, $q(i,x)=x$, is a bijection, and $p(q(i,x))=i$. Let $(i,x)$ be an element of the disjoint union. Then $x\in E_i$, so $p(x)=i$. This is the second claim. If $q(i,x)=q(j,y)$, then $x=y$, and $i=p(x)=p(y)=j$. So $q$ is injective. For $x\in E$ the pair $(p(x),x)$ lies in the disjoint union, because $x\in E_{p(x)}$, and $q$ sends it to $x$. So $q$ is surjective.
+
+  *Step 2.* For $p(i,x)=i$ on $\coprod_iX_i$, the map $x\mapsto(i,x)$ is a bijection from $X_i$ to $p^{-1}(\{i\})$. The fibre over $i$ consists of the pairs with first entry $i$, and these are the pairs $(i,x)$ with $x\in X_i$. Different $x$ give different pairs.
+
+  *Step 3.* Sending a section $s$ to $(s(i))_{i\in I}$ is a bijection onto $\prod_iE_i$. The condition $p(s(i))=i$ says that $s(i)\in E_i$. So for a map $s:I\to E$ it is the same to be a section and to have $(s(i))_i$ in the product. Different maps have different families of values, and every family $(e_i)_i$ in the product is the family of values of the map $i\mapsto e_i$. $\blacksquare$
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+proves: set.maps.families-are-maps
+requires:
+- atom: set.maps.disjoint-union
+  capability: apply
+  reason: Elements are compared as pairs of an index and a member.
+- atom: grp.order.cartesian-product
+  capability: recognise
+  reason: A section, written as a family, has one entry in each fibre.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The map $q:\coprod_iE_i\to E$, $q(i,x)=x$, is a bijection, and $p(q(i,x))=i$.
+  title: Dropping the index ;
+- id: s2
+  output: For $p(i,x)=i$ on $\coprod_iX_i$, the map $x\mapsto(i,x)$ is a bijection from $X_i$ to $p^{-1}(\{i\})$.
+  title: The fibres of the disjoint union ;
+- id: s3
+  output: Sending a section $s$ to $(s(i))_{i\in I}$ is a bijection onto $\prod_iE_i$.
+  title: Sections and choice functions ;
+hypotheses:
+- hypothesis: $p:E\to I$ is a map
+  used_in:
+  - s1
+  - s3
+- hypothesis: $(X_i)_{i\in I}$ is a family of sets
+  used_in:
+  - s2
+lean:
+  path: lean/Arche/Lessons/First/W1Maps/Families.lean
+  declaration: Arche.Lessons.First.W1Maps.Families.families_are_maps
+  scope: Parts (a), (b) and (c) and the closing remark on sections, choice functions and surjectivity. The fibres
+    are subsets of E, and the disjoint union is the type of pairs (i,x); the three steps are those of the prose.

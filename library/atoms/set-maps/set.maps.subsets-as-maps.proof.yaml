@@ -1,0 +1,47 @@
+id: set.maps.subsets-as-maps.proof
+kind: proof
+cluster: set-maps
+status: draft
+title: Compare the values one point at a time
+gist: A map with two values is known as soon as one knows where it is 1.
+body: |-
+  *The argument*
+
+  *Step 1.* $\chi_A^{-1}(\{1\})=A$ for every $A\subseteq X$. By definition $\chi_A(x)=1$ exactly when $x\in A$.
+
+  *Step 2.* If $h:X\to\{0,1\}$ is a map and $A=h^{-1}(\{1\})$, then $\chi_A=h$. Let $x\in X$. If $h(x)=1$, then $x\in A$ and $\chi_A(x)=1$. If $h(x)\ne1$, then $h(x)=0$, since there are only two values, and $x\notin A$, so $\chi_A(x)=0$. With step 1 this shows that the two rules in (a) undo each other in both orders. So both are bijections.
+
+  *Step 3.* $\chi_{f^{-1}(B)}(x)=\chi_B(f(x))$ for every $x\in X$. The left side is $1$ exactly when $x\in f^{-1}(B)$, that is, when $f(x)\in B$. The right side is $1$ exactly when $f(x)\in B$. $\blacksquare$
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+proves: set.maps.subsets-as-maps
+requires:
+- atom: grp.homs.image-and-preimage
+  capability: apply
+  reason: The set where a map has the value 1 is the preimage of 1.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: $\chi_A^{-1}(\{1\})=A$ for every $A\subseteq X$.
+  title: From a subset to a map and back ;
+- id: s2
+  output: If $h:X\to\{0,1\}$ is a map and $A=h^{-1}(\{1\})$, then $\chi_A=h$.
+  title: From a map to a subset and back ;
+- id: s3
+  output: $\chi_{f^{-1}(B)}(x)=\chi_B(f(x))$ for every $x\in X$.
+  title: Composing ;
+hypotheses:
+- hypothesis: $X$ and $Y$ are sets and $f:X\to Y$ is a map
+  used_in:
+  - s1
+  - s2
+  - s3
+lean:
+  path: lean/Arche/Lessons/First/W1Maps/ThereAndBack.lean
+  declaration: Arche.Lessons.First.W1Maps.ThereAndBack.subsets_as_maps
+  scope: 'Parts (a) and (b), with {0,1} as Fin 2: the two rules undo each other in both orders, and values are compared
+    at each point. The closing remark that no composite can be formed for images is not formalised.'

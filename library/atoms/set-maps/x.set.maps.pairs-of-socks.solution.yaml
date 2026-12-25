@@ -1,0 +1,71 @@
+id: x.set.maps.pairs-of-socks.solution
+kind: solution
+cluster: set-maps
+status: draft
+title: A choice names both elements
+gist: Once one element of a pair is chosen the other is known too, and an order on the elements chooses for all
+  sets at once.
+body: |-
+  *The answer*
+
+  In (b) one takes the least preimage of each element, and in (c) the smaller of the two numbers.
+
+  *The argument*
+
+  *Step 1.* A choice function gives bijections. Let $(x_i)_{i\in I}$ be a choice function. Let $b_i:X_i\to\{0,1\}$ send $x_i$ to $0$ and the other element of $X_i$ to $1$. This is a rule for all $i$ at once, and each $b_i$ is a bijection.
+
+  *Step 2.* Bijections give a choice function. Let $(b_i)_{i\in I}$ be a family of bijections $X_i\to\{0,1\}$. Let $x_i$ be the only element of $X_i$ with $b_i(x_i)=0$. Then $(x_i)_{i\in I}$ is a choice function.
+
+  *Step 3.* A surjective map $f$ from a set $X$ of natural numbers has a right inverse. For $y\in Y$ the fibre $f^{-1}(\{y\})$ is a non-empty set of natural numbers. Let $h(y)$ be its least element. Then $f(h(y))=y$.
+
+  *Step 4.* If all $X_i$ are subsets of $\mathbb R$, the family has a choice function. A set of two real numbers has a smaller element. Let $x_i$ be the smaller element of $X_i$. $\blacksquare$
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+solves: x.set.maps.pairs-of-socks
+requires:
+- atom: grp.order.eg-choice-by-a-rule
+  capability: apply
+  reason: The least element of a non-empty set of natural numbers is a choice by a rule.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: A choice function gives bijections.
+  title: A choice gives labels ;
+- id: s2
+  output: Bijections give a choice function.
+  title: Labels give a choice ;
+- id: s3
+  output: A surjective map $f$ from a set $X$ of natural numbers has a right inverse.
+  title: The least preimage ;
+- id: s4
+  output: If all $X_i$ are subsets of $\mathbb R$, the family has a choice function.
+  title: The smaller number ;
+hypotheses:
+- hypothesis: every $X_i$ has exactly two elements
+  used_in:
+  - s1
+  - s2
+  - s4
+- hypothesis: $X\subseteq\mathbb N$ and $f$ is surjective
+  used_in:
+  - s3
+- hypothesis: every $X_i$ is a subset of $\mathbb R$
+  used_in:
+  - s4
+lean:
+  path: lean/Arche/Lessons/First/W1Maps/ProblemsMore.lean
+  declaration: Arche.Lessons.First.W1Maps.ProblemsMore.pairs_of_socks_solution
+  scope: 'Parts (a), (b) and (c) with actual functions, each together with the rule of the text: the chosen element
+    gets the label 0 and the other one 1, the element with label 0, the least preimage, the smaller number. Classical.choice
+    does appear in this theorem: through the real numbers of Lean''s library, through the excluded middle, and where
+    a function is read off from a rule that allows exactly one value. The companion theorem pairs_of_socks_by_rule
+    states the choice functions, bijections and right inverse as graphs, as in ZF, and does not depend on Classical.choice
+    (its only axiom is propext); there the excluded middle is an explicit hypothesis, used only in (b), and (c)
+    is proved for every linearly ordered set in place of the real line. It is a proof in Lean''s type theory, not
+    a formal derivation in ZF.'

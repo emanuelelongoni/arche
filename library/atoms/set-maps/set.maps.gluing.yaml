@@ -1,0 +1,26 @@
+id: set.maps.gluing
+kind: statement
+cluster: set-maps
+status: draft
+title: Gluing maps that agree on the overlaps
+gist: Pieces of a map fit together to one map exactly when they give the same value wherever two of them are defined.
+body: |-
+  Let $(X_i)_{i\in I}$ be a family of subsets of a set $X$ with $\bigcup_iX_i=X$, and for each $i$ let $f_i:X_i\to Y$ be a map. The following are equivalent.
+
+  (a) There is a map $f:X\to Y$ whose restriction to $X_i$ is $f_i$, for every $i\in I$.
+
+  (b) $f_i(x)=f_j(x)$ for all $i,j\in I$ and all $x\in X_i\cap X_j$.
+
+  If they hold, there is exactly one such map $f$.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+requires:
+- atom: cat.quotients.maps
+  capability: read
+  reason: A map has exactly one value at each point, and this is what the condition on overlaps protects.
+relations:
+- relation: illuminates
+  target: grp.order.well-defined-map
+  reason: Both make a map from data in which one point is named several times.

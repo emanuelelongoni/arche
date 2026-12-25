@@ -755,3 +755,13 @@ import Arche.Developments.DigitsToTheLeft.Claim5
 import Arche.Developments.DigitsToTheLeft.Claim6
 import Arche.Developments.DigitsToTheLeft.Claim7
 import Arche.Developments.DigitsToTheLeft.Claim8
+import Arche.Developments.WhichNumbersAreWhole.Claim1
+import Arche.Developments.WhichNumbersAreWhole.Claim10
+import Arche.Developments.WhichNumbersAreWhole.Claim2
+import Arche.Developments.WhichNumbersAreWhole.Claim3
+import Arche.Developments.WhichNumbersAreWhole.Claim4
+import Arche.Developments.WhichNumbersAreWhole.Claim5
+import Arche.Developments.WhichNumbersAreWhole.Claim6
+import Arche.Developments.WhichNumbersAreWhole.Claim7
+import Arche.Developments.WhichNumbersAreWhole.Claim8
+import Arche.Developments.WhichNumbersAreWhole.Claim9

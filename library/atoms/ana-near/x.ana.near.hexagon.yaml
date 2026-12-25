@@ -1,0 +1,33 @@
+id: x.ana.near.hexagon
+kind: problem
+cluster: ana-near
+status: draft
+title: A hexagon as a unit ball
+gist: Decide whether a given formula is a norm on the plane, draw its unit ball, and compare it with a familiar
+  norm.
+body: |-
+  For $v=(x,y)\in\mathbb R^2$ let $h(v)=\max(|x|,|y|,|x-y|)$ and $\|v\|_\infty=\max(|x|,|y|)$.
+
+  (a) Show that $h$ is a norm.
+
+  (b) Describe the unit ball of $h$ by its corners.
+
+  (c) Find the least number $C$ with $h(v)\le C\|v\|_\infty$ for all $v$, and the greatest number $c$ with $c\,\|v\|_\infty\le h(v)$ for all $v$.
+
+  (d) Walking in the plane one may use the six steps $\pm(1,0)$, $\pm(0,1)$, $\pm(1,1)$. For integers $x,y$ show that $h(x,y)$ is the least number of steps from $(0,0)$ to $(x,y)$.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+requires:
+- atom: ana.near.norm
+  capability: read
+  reason: The three laws that have to be checked.
+exercises:
+- atom: ana.near.norm
+  capability: apply
+- atom: ana.near.unit-ball
+  capability: apply
+cue: unnamed
+difficulty:
+- idea

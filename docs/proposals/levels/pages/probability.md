@@ -69,7 +69,7 @@ Chance in time.
 
 1. **What is a chain?** 7 atoms.
 2. **What does it look like backwards?** 4 atoms.
-   - *Needs, traced:* [What is a chain?](#chains) · [Why has a symmetric matrix an orthonormal basis of eigenvectors?](linear.md#spectral)
+   - *Needs, traced:* [What is a chain?](#chains) · [Why has a real symmetric matrix an orthonormal basis of eigenvectors?](linear.md#spectral)
 3. **How long does it take?** 7 atoms.
    - *Needs, traced:* [What does it look like backwards?](#chains) · [Why may expectations always be added?](#independence)
 4. **How can one sample from what one cannot count?** 6 atoms.
@@ -123,7 +123,7 @@ Order from large numbers.
 2. **How are two of them compared?** 2 atoms.
    - *Needs, traced:* [What characterises it?](#gaussian-vectors) · [What are the three theorems?](analysis.md#limit-integral)
 3. **What do its moments count?** *(tangent)* 2 atoms.
-   - *Needs, traced:* [What does a large random matrix look like?](#concentration) · [What do words that never go below zero count?](combinatorics.md#count-first) · [Why does the count not depend on the cutting?](topology.md#euler) · [What characterises it?](#gaussian-vectors)
+   - *Needs, traced:* [What does a large random matrix look like?](#concentration) · [Why does the count not depend on the cutting?](topology.md#euler) · [What characterises it?](#gaussian-vectors) · [Why do brackets, trees and polygons have the same numbers?](combinatorics.md#series-memory)
 
 <a id="concentration"></a>
 
@@ -134,7 +134,7 @@ Order from large numbers.
 2. **What is special about the Gaussian case?** 6 atoms.
    - *Needs, traced:* [What are the three theorems?](analysis.md#limit-integral)
 3. **What does a large random matrix look like?** 3 atoms.
-   - *Needs, traced:* [How are single changes bounded?](#concentration) · [What do words that never go below zero count?](combinatorics.md#count-first) · [When must a sequence of functions have a convergent subsequence?](topology.md#function-spaces) · [Why may expectations always be added?](#independence) · [How close is almost everywhere to everywhere?](analysis.md#limit-integral)
+   - *Needs, traced:* [How are single changes bounded?](#concentration) · [When must a sequence of functions have a convergent subsequence?](topology.md#function-spaces) · [Why may expectations always be added?](#independence) · [How close is almost everywhere to everywhere?](analysis.md#limit-integral) · [Why do brackets, trees and polygons have the same numbers?](combinatorics.md#series-memory)
 
 <a id="thresholds"></a>
 
@@ -152,7 +152,7 @@ Order from large numbers.
 ### Why does a small change of temperature change everything?
 
 1. **What does a spin model describe?** 4 atoms.
-   - *Needs, traced:* [What does a closed interval give?](analysis.md#continuity) · [What does an eigenvalue depend on?](linear.md#invariant) · [What is length for a complicated set?](analysis.md#measure) · [Which inequalities order the spins?](#spins) · [Why is there a transition in the plane?](#spins)
+   - *Needs, traced:* [What does a closed interval give?](analysis.md#continuity) · [Which triangles can be reached?](linear.md#invariant) · [What is length for a complicated set?](analysis.md#measure) · [Which inequalities order the spins?](#spins) · [Why is there a transition in the plane?](#spins)
 2. **Why is there a transition in the plane?** 6 atoms.
    - *Needs, traced:* [Which inequalities order the spins?](#spins) · [When does water get through?](#thresholds)
 3. **Which inequalities order the spins?** 3 atoms.
@@ -208,4 +208,4 @@ What data can say.
 
 1. **When is the sparse solution the only one?** 5 atoms.
 2. **Why do random measurements work?** 4 atoms.
-   - *Needs, traced:* [What does a large random matrix look like?](#concentration) · [What is special about the Gaussian case?](#concentration) · [How is a product of sums bounded?](analysis.md#inequalities-ana) · [When is the sparse solution the only one?](#sparse) · [Why has a symmetric matrix an orthonormal basis of eigenvectors?](linear.md#spectral)
+   - *Needs, traced:* [What does a large random matrix look like?](#concentration) · [What is special about the Gaussian case?](#concentration) · [How is a product of sums bounded?](analysis.md#inequalities-ana) · [When is the sparse solution the only one?](#sparse) · [Why has a real symmetric matrix an orthonormal basis of eigenvectors?](linear.md#spectral)

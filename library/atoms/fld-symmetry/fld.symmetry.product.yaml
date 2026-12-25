@@ -1,0 +1,29 @@
+id: fld.symmetry.product
+kind: statement
+cluster: fld-symmetry
+status: draft
+title: The group of two Galois extensions together
+gist: An automorphism of the field that two Galois extensions generate is a pair of automorphisms that agree on
+  the intersection.
+body: |-
+  Let $K\subseteq\Omega$ be fields, and let $L_1$ and $L_2$ be fields between them that are finite Galois extensions of $K$. Let $L_1L_2$ be the smallest field that contains both, and $D=L_1\cap L_2$.
+
+  (a) $L_1L_2/K$ is a finite Galois extension.
+
+  (b) The map $\sigma\mapsto(\sigma|_{L_1},\sigma|_{L_2})$ is an isomorphism from $\operatorname{Aut}(L_1L_2/K)$ to the group of all pairs $(\sigma_1,\sigma_2)$ in $\operatorname{Aut}(L_1/K)\times\operatorname{Aut}(L_2/K)$ with $\sigma_1|_D=\sigma_2|_D$.
+
+  (c) So $\operatorname{Aut}(L_1L_2/K)$ is the whole product $\operatorname{Aut}(L_1/K)\times\operatorname{Aut}(L_2/K)$ if and only if $L_1\cap L_2=K$.
+
+  For example, $\mathbb Q(\sqrt2)$ and $\mathbb Q(\sqrt3)$ have the intersection $\mathbb Q$. So the signs of $\sqrt2$ and $\sqrt3$ can be changed independently.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+requires:
+- atom: fld.galois.group
+  capability: read
+  reason: The statement describes a Galois group.
+relations:
+- relation: illuminates
+  target: fld.symmetry.larger-base
+  reason: The factor for which one automorphism is the identity is the group over a larger base.

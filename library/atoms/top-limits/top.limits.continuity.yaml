@@ -2,13 +2,20 @@ id: top.limits.continuity
 kind: definition
 cluster: top-limits
 status: draft
+title: Topologies and continuous maps
+gist: A space is a set with a list of its open sets, and a continuous map is one that pulls open sets back to open sets.
 body: |-
-  A topology is a family of open subsets containing the empty set and the whole
-  set, closed under arbitrary unions and finite intersections. More opens means
-  finer. In a discrete space every subset is open. In an indiscrete space only
-  the empty set and the whole space are open. A function is continuous when the
-  inverse image of each open set is open. The inverse image consists of all
-  inputs sent into that set.
+  A *topology* on a set $X$ is a family of subsets of $X$, called the *open* sets, such that
+
+  (a) the empty set and $X$ are open;
+
+  (b) the union of every family of open sets is open;
+
+  (c) the intersection of finitely many open sets is open.
+
+  A set with a topology is a *topological space*, or a *space* for short. If two topologies on one set are given and every open set of the first is open in the second, then the second is *finer* and the first is *coarser*. So more open sets means finer. In a *discrete* space every subset is open. In an *indiscrete* space only the empty set and the whole space are open.
+
+  For a function $f:X\to Y$ and $V\subseteq Y$ the *inverse image* $f^{-1}(V)$ consists of all $x\in X$ with $f(x)\in V$. A function between spaces is *continuous* if the inverse image of each open set is open.
 source:
   path: library/sources/B.p079-082.squares.json
   part: continuity

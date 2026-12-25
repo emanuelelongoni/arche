@@ -1,0 +1,29 @@
+id: x.lin.bases.choose
+kind: problem
+cluster: lin-bases
+status: draft
+title: Which vectors are kept?
+gist: A list of four columns is sorted into needed and superfluous ones over different fields.
+body: |-
+  Let $K$ be a field, and let $V$ be the span in $K^3$ of
+  $$v_1=(1,1,0),\quad v_2=(1,-1,0),\quad v_3=(0,1,1),\quad v_4=(1,0,1).$$
+
+  (a) Go through the list in this order and keep each vector that is not a combination of the earlier ones. Which vectors are kept? The answer depends on $K$.
+
+  (b) Write $v_4$ in the basis found.
+
+  (c) Go through the list in the order $v_4,v_3,v_2,v_1$ and compare.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+requires:
+- atom: lin.bases.finite-selection
+  capability: read
+  reason: Know the rule for keeping a vector.
+exercises:
+- atom: lin.bases.finite-selection
+  capability: apply
+cue: named
+difficulty:
+- notation

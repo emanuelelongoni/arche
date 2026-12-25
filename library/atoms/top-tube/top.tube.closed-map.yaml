@@ -2,8 +2,12 @@ id: top.tube.closed-map
 kind: definition
 cluster: top-tube
 status: draft
-body: A closed map sends each closed subset of its domain to a closed subset of its target. The
-  image of C under first projection is the set of x admitting some y with (x,y) in C.
+title: Open maps and closed maps
+gist: These maps carry open sets, or closed sets, forwards; continuity only carries them backwards.
+body: |-
+  A function $f:X\to Y$ between topological spaces is an *open map* if $f(U)$ is open in $Y$ for every open $U\subseteq X$. It is a *closed map* if $f(C)$ is closed in $Y$ for every closed $C\subseteq X$. Here $f(A)=\{f(a):a\in A\}$ is the image of $A$. A map need not be continuous to be open or closed, and a continuous map need be neither.
+
+  For a subset $C$ of a product $X\times Y$ the image of $C$ under the first projection is the set of all $x\in X$ for which there is $y\in Y$ with $(x,y)\in C$.
 source:
   path: library/sources/B.x2.17.json
   part: closed-map

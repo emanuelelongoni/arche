@@ -1,0 +1,33 @@
+id: lin.nearest.form
+kind: definition
+cluster: lin-nearest
+status: draft
+title: Bilinear forms
+gist: A number for every two vectors, linear in each, is all that is needed to speak of perpendicular.
+body: |-
+  Let $V$ be a vector space over a field $K$. A *bilinear form* on $V$ is a map $b\colon V\times V\to K$ that is linear in each of its two arguments when the other is kept fixed.
+
+  It is *symmetric* if $b(v,w)=b(w,v)$ for all $v,w$. It is *alternating* if $b(v,v)=0$ for all $v$. An alternating form satisfies $b(w,v)=-b(v,w)$, because $0=b(v+w,v+w)=b(v,w)+b(w,v)$.
+
+  *Perpendicular*
+
+  Let $b$ be symmetric or alternating. Vectors $v,w$ are *perpendicular*, or *orthogonal*, for $b$ if $b(v,w)=0$. Then also $b(w,v)=0$. For a subspace $U$ of $V$ put
+  $$U^\perp=\{v\in V:b(v,u)=0\text{ for every }u\in U\}.$$
+  This is a subspace. The form is *nondegenerate* if $V^\perp=\{0\}$, that is, if only the zero vector is perpendicular to everything. It is nondegenerate on a subspace $U$ if $U\cap U^\perp=\{0\}$.
+
+  *Examples*
+
+  On $K^n$ the form $b(x,y)=x_1y_1+\cdots+x_ny_n$ is symmetric and nondegenerate. On $K^2$ the form $b(x,y)=x_1y_2-x_2y_1$ is alternating and nondegenerate. For real numbers the first one also has $b(x,x)>0$ for $x\ne0$. Nothing of this kind is asked of a bilinear form, and over many fields the word positive has no meaning.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+requires:
+- atom: lin.maps.functional
+  capability: read
+  reason: Know linear maps from a space to its field.
+parts:
+- id: perpendicular
+  title: Perpendicular
+- id: examples
+  title: Examples

@@ -1,0 +1,45 @@
+id: lin.dual.eg-samples
+kind: example
+cluster: lin-dual
+status: draft
+title: On polynomials of bounded degree every linear measurement is a weighted sum of samples
+gist: The values at n points form a basis of the functionals on polynomials of low degree, and Simpson's rule is
+  an instance.
+body: |-
+  *Samples as a basis*
+
+  Let $K$ be a field, $P$ the space of the polynomials of degree less than $n$ over $K$, and $a_1,\ldots,a_n$ different elements of $K$. Let $s_i\in P^*$ be the functional $s_i(p)=p(a_i)$. For each $j$ there is $p_j\in P$ with $p_j(a_j)=1$ and $p_j(a_i)=0$ for $i\ne j$. If $\sum_ic_is_i=0$, then the value at $p_j$ is $c_j=0$. So $s_1,\ldots,s_n$ are independent. Since $\dim P^*=\dim P=n$, they form a basis of $P^*$. So for every functional $f$ on $P$ there are weights $w_1,\ldots,w_n$ with
+  $$f(p)=w_1p(a_1)+\cdots+w_np(a_n)\qquad\text{for all }p\in P,$$
+  and they are $w_j=f(p_j)$.
+
+  *An integral from three samples*
+
+  Let $K=\mathbb R$, $n=3$ and $f(p)=\int_0^1p(x)\,dx$, with samples at $0$, $\frac12$ and $1$. Testing with $1$, $x$ and $x^2$ gives
+  $$w_1+w_2+w_3=1,\qquad\tfrac12w_2+w_3=\tfrac12,\qquad\tfrac14w_2+w_3=\tfrac13.$$
+  So $w_2=\frac23$ and $w_3=\frac16$, and then $w_1=\frac16$. Hence
+  $$\int_0^1p(x)\,dx=\frac{p(0)+4p(\frac12)+p(1)}6$$
+  for every polynomial of degree at most $2$. This is Simpson's rule. For $x^3$ both sides are $\frac14$, so by linearity it even holds up to degree $3$.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+requires:
+- atom: lin.exchange.eg-interpolation
+  capability: apply
+  reason: Know that values at $n$ points determine a polynomial of degree less than $n$, and can be prescribed.
+- atom: cat.bidual.finite
+  capability: apply
+  reason: Know the dimension of the dual space.
+parts:
+- id: samples-as-a-basis
+  title: Samples as a basis
+- id: an-integral-from-three-samples
+  title: An integral from three samples
+lean:
+  path: lean/Arche/Lessons/First/L1Dual/Examples.lean
+  declaration: Arche.Lessons.First.L1Dual.Examples.eg_samples
+  scope: For any field and any n different points the samples are independent and span the dual of the polynomials
+    of degree less than n, which has dimension n; the weights exist, are unique and equal f(p_j). For the integral
+    of a real polynomial from 0 to 1 the three equations and their only solution are derived, and Simpson's rule
+    is proved for every real polynomial of degree at most 3. That values can be prescribed, which the prose cites,
+    is taken from Mathlib's Lagrange basis.

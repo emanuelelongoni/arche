@@ -1,0 +1,26 @@
+id: lin.volume.kernel
+kind: statement
+cluster: lin-volume
+status: draft
+title: When a square matrix sends a nonzero column to zero
+gist: Over a commutative ring this depends on whether some nonzero element kills the determinant.
+body: |-
+  Let $R$ be a commutative ring, $n\ge1$, and let $A$ be an $n$ by $n$ matrix over $R$. The following are equivalent.
+
+  (a) There is a column $x\ne0$ in $R^n$ with $Ax=0$.
+
+  (b) There is an element $r\ne0$ in $R$ with $r\det A=0$.
+
+  So if $1\ne0$ in $R$ and a product in $R$ is $0$ only when one of its factors is $0$, the map $x\mapsto Ax$ is injective exactly when $\det A\ne0$. If $R$ is a field, it is then also surjective.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+requires:
+- atom: lin.exterior.determinant
+  capability: read
+  reason: Know the determinant over a commutative ring.
+relations:
+- relation: contrasts-with
+  target: lin.volume.invertible
+  reason: There the question is whether everything is reached, and here whether something is lost.

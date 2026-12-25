@@ -47,7 +47,7 @@ Hilbert space as a place where things happen.
 ### What can two distant particles share?
 
 1. **What is entanglement?** 3 atoms.
-   - *Needs, traced:* [What is the square root of a positive operator?](linear.md#spectral) · [Why has a symmetric matrix an orthonormal basis of eigenvectors?](linear.md#spectral) · [Which axes does a map prefer?](linear.md#svd)
+   - *Needs, traced:* [What is the square root of a positive operator?](linear.md#spectral) · [Which complex operators have an orthonormal basis of eigenvectors?](linear.md#spectral) · [Which axes does a map prefer?](linear.md#svd)
 2. **What does Bell's inequality exclude?** 2 atoms.
 3. **What can be done with a shared pair?** *(tangent)* 2 atoms.
 
@@ -79,7 +79,7 @@ Statistics and fields.
 - *Missing, statement:* The Lorentz group as the isometries of the form $t^2 - x^2 - y^2 - z^2$, its components, and its double cover by $\mathrm{SL}_2(\mathbb{C})$. Forms, spinors and Möbius maps are held; the example that joins them is absent.
 - *Missing, statement:* Addition of velocities, time dilation and the reversed triangle inequality. The physical content.
 1. **What do four-vectors, circles and spinors share?** *(bridge)* 4 atoms.
-   - *Needs, traced:* [Why does an operator satisfy its own polynomial?](linear.md#annihilate) · [Which maps of the sphere are these?](geometry.md#circles) · [How does a sign rule make rotations?](algebra.md#clifford) · [Where do coverings come from?](topology.md#coverings) · [How is one basis exchanged for another?](linear.md#dimension) · [How many mirrors does a symmetry need?](linear.md#form-symmetries) · [What does dividing out the kernel leave?](groups.md#homs) · [Which finite groups turn a sphere?](groups.md#rotations)
+   - *Needs, traced:* [Why does an operator satisfy its own polynomial?](linear.md#annihilate) · [Which maps of the sphere are these?](geometry.md#circles) · [How does a sign rule make rotations?](algebra.md#clifford) · [Where do coverings come from?](topology.md#coverings) · [How much must two subspaces share?](linear.md#dimension) · [How many mirrors does a symmetry need?](linear.md#form-symmetries) · [What does dividing out the kernel leave?](groups.md#homs) · [Which finite groups turn a sphere?](groups.md#rotations)
    - Joins: [What survives when circles may become lines?](geometry.md#circles) · [What algebra does a quadratic form generate?](algebra.md#clifford) · [Which groups can be the symmetries of a pattern or a solid?](groups.md#rotations) · [When are two quadratic forms the same?](linear.md#quadratic)
 
 <a id="gauge"></a>

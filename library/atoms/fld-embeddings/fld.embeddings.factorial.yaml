@@ -1,0 +1,22 @@
+id: fld.embeddings.factorial
+kind: statement
+cluster: fld-embeddings
+status: draft
+title: The degree of a splitting field divides a factorial
+gist: The roots of a polynomial of degree n generate a field whose degree divides the number of permutations of
+  n things.
+body: |-
+  Let $K$ be a field, let $f\in K[X]$ have degree $n\ge1$, and let $L$ be a splitting field of $f$ over $K$. Then $[L:K]$ is finite and divides $n!=1\cdot2\cdots n$.
+
+  For example, the degree of a splitting field of a cubic polynomial over $\mathbb Q$ is $1$, $2$, $3$ or $6$. For $X^3-2$ it is $6$: the real root generates a field of degree $3$, and the two other roots are not real.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+requires:
+- atom: ring.splitting.field
+  capability: read
+  reason: The statement bounds the degree of a splitting field.
+- atom: fld.tower.degree-notation
+  capability: read
+  reason: $[L:K]$ is the degree.

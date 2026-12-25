@@ -2,8 +2,11 @@ id: lin.maps.directions
 kind: statement
 cluster: linear-maps
 status: draft
-body: Let T from V to Y be K-linear. For two K-bases (bᵢ) and (cⱼ) of V, let aᵢ and dⱼ be the
-  respective coordinates of any v. Then ∑ aᵢT(bᵢ) and ∑ dⱼT(cⱼ) both equal T(v).
+title: Two bases compute the same map
+gist: The value of a linear map does not depend on the basis that is used to compute it.
+body: |-
+  Let $T\colon V\to Y$ be a linear map between vector spaces over a field, and let $(b_i)_{i\in I}$ and $(c_j)_{j\in J}$ be two bases of $V$. If $v\in V$ has the coordinates $a_i$ in the first basis and $d_j$ in the second, then
+  $$\sum_ia_iT(b_i)=T(v)=\sum_jd_jT(c_j).$$
 source:
   path: library/sources/L.p113-116.directions.json
   part: directions

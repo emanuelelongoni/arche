@@ -1,0 +1,30 @@
+id: lin.factor.normal-form
+kind: statement
+cluster: lin-factor
+status: draft
+title: With two free bases only the rank remains
+gist: Every linear map between finite-dimensional spaces keeps some basis vectors, sends the others to zero, and
+  does nothing else.
+body: |-
+  Let $V$ and $Y$ be vector spaces of finite dimensions $n$ and $m$ over a field.
+
+  (a) If $T\colon V\to Y$ is linear of rank $r$, there are bases $b$ of $V$ and $c$ of $Y$ with $T(b_i)=c_i$ for $i\le r$ and $T(b_i)=0$ for $i>r$. The matrix $[T]_{c,b}$ has the entry $1$ at the places $(1,1),\ldots,(r,r)$ and $0$ elsewhere.
+
+  (b) For linear maps $S,T\colon V\to Y$ there are isomorphisms $P\colon V\to V$ and $Q\colon Y\to Y$ with $S=Q\circ T\circ P$ if and only if $S$ and $T$ have the same rank.
+
+  (c) For any bases $b$ and $c$ the rank of $T$ is the rank of the matrix $[T]_{c,b}$.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+requires:
+- atom: lin.systems.rank
+  capability: read
+  reason: Know the rank as the dimension of the image.
+- atom: lin.bases.matrix
+  capability: read
+  reason: Know the matrix of a map with respect to two bases.
+relations:
+- relation: same-idea-as
+  target: lin.rank.normal-form
+  reason: That statement says the same for matrices, where the two bases appear as two invertible matrices.

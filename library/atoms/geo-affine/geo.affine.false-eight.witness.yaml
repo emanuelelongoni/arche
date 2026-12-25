@@ -1,0 +1,40 @@
+id: geo.affine.false-eight.witness
+kind: witness
+cluster: geo-affine
+status: draft
+title: Exchange two of eight points
+gist: If every line has only two points, every bijection sends lines to lines.
+body: |-
+  Let $K$ be the field with two elements, whose only automorphism is the identity, and let $X=K^3$. It has eight points. A line consists of two points, and any two points form a line. So every bijection $X\to X$ sends lines onto lines.
+
+  Let $f$ exchange $0$ and $e_1$ and fix the other six points. Let $P=e_2$, $Q=e_3$ and $R=e_2+e_3$. The sum of the weights $1,1,1$ is $1$ in $K$, and the average $1\cdot P+1\cdot Q+1\cdot R$ is the point $0$. The three points are fixed by $f$, so the average of their images is also $0$. But $f(0)=e_1$. By [[geo.affine.map-averages]] $f$ is not affine.
+
+  *What is true*
+
+  The claim holds if $K$ has more than two elements [[geo.affine.lines]]. In the plane $K^2$ with four points it also holds: any three different points are a frame, so by [[geo.affine.group]] there are as many bijective affine maps as ordered frames. This number is $4\cdot3\cdot2=24$, and there are only $24$ bijections.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+refutes: geo.affine.false-eight
+requires:
+- atom: geo.affine.map-averages
+  capability: apply
+  reason: An affine map would have to respect an average of three points.
+- atom: geo.affine.group
+  capability: apply
+  reason: Count the affine maps of a plane with four points.
+- atom: geo.affine.lines
+  capability: read
+  reason: It gives the hypothesis under which the claim is true.
+parts:
+- id: what-is-true
+  title: What is true
+lean:
+  path: lean/Arche/Lessons/First/G1Affine/LinesWitnesses.lean
+  declaration: Arche.Lessons.First.G1Affine.LinesWitnesses.eight
+  scope: 'The field with two elements has only the identity as automorphism, its lines are the sets of two different
+    points, every bijection of the space with eight points keeps lines, and the exchange of 0 and e_1 is not affine
+    because of the average of e_2, e_3 and e_2 + e_3. Also the last part: the claim holds for more than two elements,
+    and in the plane with four points by the count of 24 frames, 24 affine bijections and 24 bijections. That three
+    different points of this plane are a frame is checked by going through all cases, not taken from geo.affine.group.'

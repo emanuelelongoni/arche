@@ -1,0 +1,29 @@
+id: mod.first.numbers
+kind: statement
+cluster: mod-first
+status: draft
+title: Abelian groups on which the integers, residues or fractions act
+gist: For these three rings a module is an abelian group with a property, since there is never more than one action.
+body: |-
+  Let $A$ be an abelian group, written additively. For $n\in\mathbb Z$ and $a\in A$ let $na$ be the usual multiple, so $3a=a+a+a$ and $(-1)a=-a$.
+
+  (a) $A$ is a $\mathbb Z$-module in exactly one way, namely by the usual multiples. Every additive map between abelian groups is $\mathbb Z$-linear, and the submodules are the subgroups.
+
+  (b) Let $n\ge1$. $A$ can be made a $\mathbb Z/n$-module if and only if $na=0$ for all $a\in A$. Then there is exactly one way, $[k]a=ka$.
+
+  (c) $A$ can be made a $\mathbb Q$-module, that is, a vector space over $\mathbb Q$, if and only if for every integer $q\ge1$ the map $a\mapsto qa$ is a bijection from $A$ to $A$. Then there is exactly one way: $\frac pq a$ is the element $b$ with $qb=pa$.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+requires:
+- atom: mod.first.action
+  capability: apply
+  reason: Look for ring maps into the additive maps of the group.
+- atom: ring.residues.classes
+  capability: read
+  reason: Compute in the ring of integers modulo n.
+relations:
+- relation: contrasts-with
+  target: mod.first.eg-plane
+  reason: For other rings the same abelian group may carry several actions.

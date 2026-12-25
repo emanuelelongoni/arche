@@ -1,0 +1,49 @@
+id: x.lin.volume.neighbours.solution
+kind: solution
+cluster: lin-volume
+status: draft
+title: Two terms out of many survive
+gist: In the expansion one must choose the first summand everywhere or the second summand everywhere.
+body: |-
+  *The answer*
+
+  They form a basis exactly when $n$ is odd and $1+1\ne0$ in $K$. For the volume $\omega$ with $\omega(v_1,\ldots,v_n)=1$ the value at the sums is $1+(-1)^{n-1}$.
+
+  *The argument*
+
+  *Step 1.* We have $\omega(v_1+v_2,v_2+v_3,\ldots,v_n+v_1)=1+(-1)^{n-1}$. Expand. A term arises by choosing at each place $i$ either $v_i$ or $v_{i+1}$, where $v_{n+1}=v_1$. Suppose that $v_{i+1}$ is chosen at a place $i$. If $v_{i+1}$ is also chosen at the place $i+1$, the term is $0$. So at the place $i+1$ the second summand is chosen too, and in this way at all places round the circle. Hence only two terms can be different from $0$. One is $\omega(v_1,\ldots,v_n)=1$. The other is $\omega(v_2,v_3,\ldots,v_n,v_1)$. Moving $v_1$ from the last place to the first takes $n-1$ exchanges of neighbours, so this value is $(-1)^{n-1}$.
+
+  *Step 2.* The vectors form a basis exactly when $n$ is odd and $1+1\ne0$ in $K$. By [[lin.volume.units]] they form a basis exactly when the value is not $0$. For even $n$ it is $0$, and for odd $n$ it is $1+1$. $\blacksquare$
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+solves: x.lin.volume.neighbours
+requires:
+- atom: lin.volume.exchange
+  capability: apply
+  reason: Find the sign of a shift by one place round the circle.
+- atom: lin.volume.units
+  capability: apply
+  reason: Decide from the value of a volume whether the vectors form a basis.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: We have $\omega(v_1+v_2,v_2+v_3,\ldots,v_n+v_1)=1+(-1)^{n-1}$.
+  title: Two terms survive
+- id: s2
+  output: The vectors form a basis exactly when $n$ is odd and $1+1\ne0$ in $K$.
+  title: Read off the answer
+  after:
+  - s1
+lean:
+  path: lean/Arche/Lessons/First/L2Volume/Examples.lean
+  declaration: Arche.Lessons.First.L2Volume.Examples.neighbours
+  scope: For n + 2 ≥ 2 vectors, the value of every alternating map with values in K at the sums, for any vectors;
+    the value 1 + (-1)^(n-1) (n the number of vectors) for the volume with value 1 at the basis; and the sums form
+    a basis exactly when their number is odd and 1 + 1 ≠ 0 in K. The expansion and the argument round the circle
+    follow the prose; the sign of the shift and the determinant test for a basis are taken from Mathlib.

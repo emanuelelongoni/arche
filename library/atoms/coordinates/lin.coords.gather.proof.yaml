@@ -2,17 +2,18 @@ id: lin.coords.gather.proof
 kind: proof
 cluster: coordinates
 status: draft
-body: |-
-  Test each finite subset of the union. Begin with a chain member.
-  For each vector of the finite subset take a member containing it.
-  Compare it with the one retained and keep the larger. This puts the
-  entire finite subset in one independent member. Every finite relation
-  is therefore trivial.
+title: Finitely many vectors lie in one set of the chain
+gist: A relation involves finitely many vectors, and the largest of the sets that contain them contains them all.
+body: Let $s_1,\ldots,s_n$ be distinct vectors in the union, and let $a_1s_1+\cdots+a_ns_n=0$. If $n=0$, there is
+  nothing to show. Otherwise choose for each $s_i$ a member of $C$ that contains it. Of any two members of $C$ one
+  contains the other. So among these finitely many members there is one that contains all the others, and it contains
+  $s_1,\ldots,s_n$. It is independent, so $a_1=\cdots=a_n=0$. $\blacksquare$
 source:
   path: library/sources/L.p073-076.existence.json
   part: gather.proof
 references:
 - arche.coords.chain
+proves: lin.coords.gather
 requires:
 - atom: grp.order.chains-and-antichains
   capability: apply
@@ -20,7 +21,6 @@ requires:
 - atom: grp.linear.linear-independence
   capability: apply
   reason: Test each possible finite relation inside one independent member.
-proves: lin.coords.gather
 steps:
 - id: collect
   output: Put any finite subset inside a single member.

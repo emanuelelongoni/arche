@@ -1,0 +1,53 @@
+id: top.nearness.generated.proof
+kind: proof
+cluster: top-nearness
+status: draft
+title: Finite intersections, then unions
+gist: What must be open is enough, and inverse images respect both operations.
+body: |-
+  *The argument*
+
+  *Step 1.* The family $\mathcal B$ is a base of a topology. The set $X$ is the empty intersection, so it belongs to $\mathcal B$ and contains every point. The intersection of two members of $\mathcal B$ is again an intersection of finitely many members of $\mathcal S$. Now use [[top.nearness.base-criterion]]. The open sets are the unions of members of $\mathcal B$.
+
+  *Step 2.* This topology contains $\mathcal S$, and every topology that contains $\mathcal S$ contains it. Each $S\in\mathcal S$ is the intersection of one member. If all members of $\mathcal S$ are open in some topology, then so are the finite intersections, and so are the unions of these.
+
+  *Step 3.* A function $f:Y\to X$ is continuous if and only if $f^{-1}(S)$ is open for every $S\in\mathcal S$. If $f$ is continuous, this holds because each $S$ is open. Conversely
+  $$f^{-1}\Bigl(\bigcap_jS_j\Bigr)=\bigcap_jf^{-1}(S_j)\quad\text{and}\quad f^{-1}\Bigl(\bigcup_mB_m\Bigr)=\bigcup_mf^{-1}(B_m).$$
+  So the inverse image of a union of finite intersections of members of $\mathcal S$ is a union of finite intersections of open sets. For the empty intersection, $f^{-1}(X)=Y$ is open. $\blacksquare$
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+proves: top.nearness.generated
+requires:
+- atom: top.nearness.base-criterion
+  capability: apply
+  reason: Check the two conditions for the finite intersections.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The family $\mathcal B$ is a base of a topology.
+  title: A base
+- id: s2
+  output: This topology contains $\mathcal S$, and every topology that contains $\mathcal S$ contains it.
+  title: The coarsest topology
+  after:
+  - s1
+- id: s3
+  output: A function $f:Y\to X$ is continuous if and only if $f^{-1}(S)$ is open for every $S\in\mathcal S$.
+  title: The test for maps
+  after:
+  - s1
+techniques:
+- atom: tech.define-the-smallest-such-object
+  citation: The topology is the smallest one that contains the given sets.
+  span:
+  - s2
+lean:
+  path: lean/Arche/Lessons/First/W4Topology/Bases.lean
+  declaration: Arche.Lessons.First.W4Topology.Bases.generated
+  scope: The finite intersections of members are a base of a topology, by the base criterion; it contains the family,
+    lies in every topology that does, and continuity of maps into it is tested on the family. All three steps follow
+    the prose; Mathlib's generated topology is not used.

@@ -1,0 +1,46 @@
+id: lin.nearest.polarisation.proof
+kind: proof
+cluster: lin-nearest
+status: draft
+title: Expand four squares
+gist: The squares of the lengths of a sum and of a difference contain the inner product with opposite signs.
+body: |-
+  *The argument*
+
+  *Step 1.* We have $\|v+w\|^2+\|v-w\|^2=2\|v\|^2+2\|w\|^2$. Expanding gives $\|v\pm w\|^2=\|v\|^2\pm2\operatorname{Re}\langle v,w\rangle+\|w\|^2$. Add the two equations.
+
+  *Step 2.* The formulas in (b) hold. Subtracting the two equations of step 1 gives $\|v+w\|^2-\|v-w\|^2=4\operatorname{Re}\langle v,w\rangle$. Over $\mathbb R$ this is the claim. Over $\mathbb C$ put $iw$ in the place of $w$. Since $\langle v,iw\rangle=-i\langle v,w\rangle$ has the real part $\operatorname{Im}\langle v,w\rangle$, we get $\|v+iw\|^2-\|v-iw\|^2=4\operatorname{Im}\langle v,w\rangle$. Multiply this by $i$ and add it to the first equation.
+
+  *Step 3.* If $T$ keeps lengths, it keeps inner products. The right side of the formula in (b) for $Tv$ and $Tw$ contains the lengths of $T(v+w)$ and $T(v-w)$, and over $\mathbb C$ also those of $T(v+iw)$ and $T(v-iw)$. They are the lengths of the same vectors without $T$. $\blacksquare$
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+proves: lin.nearest.polarisation
+requires:
+- atom: lin.rail.slots
+  capability: apply
+  reason: Move numbers out of the two places of the inner product.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: We have $\|v+w\|^2+\|v-w\|^2=2\|v\|^2+2\|w\|^2$.
+  title: The parallelogram
+- id: s2
+  output: The formulas in (b) hold.
+  title: The inner product from lengths
+  after:
+  - s1
+- id: s3
+  output: If $T$ keeps lengths, it keeps inner products.
+  title: Maps that keep lengths
+  after:
+  - s2
+lean:
+  path: lean/Arche/Lessons/First/L2Nearest/Lengths.lean
+  declaration: Arche.Lessons.First.L2Nearest.Lengths.polarisation
+  scope: Parts (a), (b) and (c), stated once over the real and once over the complex numbers, by expanding the squares,
+    putting iw in the place of w, and comparing the formulas for Tv, Tw and v, w. The bracket br v w is Mathlib's
+    inner w v, linear in the first argument; Mathlib's parallelogram law and polarisation identities are not used.

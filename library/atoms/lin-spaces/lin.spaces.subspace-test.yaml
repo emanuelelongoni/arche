@@ -1,0 +1,22 @@
+id: lin.spaces.subspace-test
+kind: statement
+cluster: lin-spaces
+status: draft
+title: How to recognise a subspace
+gist: One closure condition and one element are enough, and subspaces can be intersected.
+body: |-
+  Let $V$ be a vector space over a field $K$ and let $S\subseteq V$.
+
+  (a) $S$ is a subspace if and only if $S$ is not empty and $v+rw\in S$ for all $v,w\in S$ and all $r\in K$.
+
+  (b) If $S$ is a subspace, then $S$ is itself a vector space over $K$ with the addition and the scaling of $V$.
+
+  (c) The intersection of any nonempty family of subspaces of $V$ is a subspace of $V$.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+requires:
+- atom: lin.maps.vector-laws
+  capability: read
+  reason: Know what a subspace is.

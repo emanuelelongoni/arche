@@ -1,0 +1,27 @@
+id: lin.dual.quotient
+kind: statement
+cluster: lin-dual
+status: draft
+title: Measuring a subspace and measuring a quotient
+gist: Functionals on a quotient are special functionals on the space, and functionals on a subspace are functionals
+  on the space seen less precisely.
+body: |-
+  Let $W$ be a subspace of a vector space $V$ over a field, of any dimension.
+
+  (a) $g\mapsto g\circ\pi$, with the projection $\pi\colon V\to V/W$, is an isomorphism $(V/W)^*\to W^0$.
+
+  (b) Restricting functionals from $V$ to $W$ is a surjective linear map $V^*\to W^*$ with kernel $W^0$. So $V^*/W^0\cong W^*$.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+requires:
+- atom: lin.spaces.quotient
+  capability: read
+  reason: Know the quotient by a subspace.
+- atom: lin.maps.annihilator
+  capability: read
+  reason: Know the functionals that vanish on a subspace.
+- atom: cat.bidual.dual
+  capability: read
+  reason: Know the space of functionals.

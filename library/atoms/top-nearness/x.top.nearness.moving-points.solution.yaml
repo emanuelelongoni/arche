@@ -1,0 +1,54 @@
+id: x.top.nearness.moving-points.solution
+kind: solution
+cluster: top-nearness
+status: draft
+title: The ends of an interval are special
+gist: Shifts move every point of the line to every other, but a homeomorphism of a closed interval keeps or exchanges
+  its ends.
+body: |-
+  *The answer*
+
+  (a) The whole line is one orbit. (b) There are two orbits, $\{0,1\}$ and $(0,1)$.
+
+  *The argument*
+
+  *Step 1.* On $\mathbb R$ any point $p$ can be moved to any point $q$. The map $x\mapsto x+(q-p)$ is a homeomorphism, with the inverse $x\mapsto x-(q-p)$.
+
+  *Step 2.* A homeomorphism $f$ of $[0,1]$ maps $\{0,1\}$ to itself. It is continuous and injective, so it is strictly monotone by [[ana.cont.injective-monotone]]. It is also surjective. If it increases, its smallest value is $f(0)$, so $f(0)=0$, and in the same way $f(1)=1$. If it decreases, $f(0)=1$ and $f(1)=0$. Since $f$ is injective, it sends no point of $(0,1)$ to an end.
+
+  *Step 3.* The set $\{0,1\}$ is one orbit. The map $x\mapsto1-x$ is a homeomorphism that exchanges $0$ and $1$, and by Step 2 no other point is reached.
+
+  *Step 4.* The set $(0,1)$ is one orbit. Let $p,q\in(0,1)$. The numbers $p$ and $1-p$ are not $0$. Let $f(x)=\frac qp\,x$ for $x\le p$ and $f(x)=1-\frac{1-q}{1-p}(1-x)$ for $x\ge p$. Both formulas give $q$ at $x=p$, so $f$ is continuous. It maps $[0,p]$ onto $[0,q]$ and $[p,1]$ onto $[q,1]$, increasing on both. The inverse is given by the same formulas with $p$ and $q$ exchanged, so it is continuous. Hence $f$ is a homeomorphism with $f(p)=q$. By Step 2 no point of $(0,1)$ is moved to an end. $\blacksquare$
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+solves: x.top.nearness.moving-points
+requires:
+- atom: ana.cont.injective-monotone
+  capability: apply
+  reason: A continuous injective function on an interval is strictly monotone.
+- atom: top.nearness.homeomorphism-tests
+  capability: apply
+  reason: A continuous bijection with a continuous inverse belongs to the group.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: On $\mathbb R$ any point $p$ can be moved to any point $q$.
+- id: s2
+  output: A homeomorphism $f$ of $[0,1]$ maps $\{0,1\}$ to itself.
+- id: s3
+  output: The set $\{0,1\}$ is one orbit.
+- id: s4
+  output: The set $(0,1)$ is one orbit.
+lean:
+  path: lean/Arche/Lessons/First/W4Topology/MovingPoints.lean
+  declaration: Arche.Lessons.First.W4Topology.MovingPoints.moving_points
+  scope: 'Orbits of the group of self-homeomorphisms acting on points: the line is one orbit, and the set of orbits
+    of [0,1] is exactly {0,1} and (0,1), which are different. The proof uses the shift, the reflection and the two
+    linear pieces of the prose, with the inverse given by exchanging p and q. That a continuous injective function
+    on an interval is strictly monotone is taken from Mathlib, as the prose cites it.'

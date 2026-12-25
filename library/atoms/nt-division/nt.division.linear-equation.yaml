@@ -1,0 +1,32 @@
+id: nt.division.linear-equation
+kind: statement
+cluster: nt-division
+status: draft
+title: The integer solutions of ax + by = c
+gist: One solution exists exactly if the greatest common divisor divides the right side, and then all solutions
+  are equally spaced on a line.
+body: |-
+  Let $a,b,c$ be integers, where $a$ and $b$ are not both $0$, and let $d=\gcd(a,b)$. Consider the equation $ax+by=c$ for integers $x$ and $y$.
+
+  (a) There is a solution if and only if $d\mid c$.
+
+  (b) Let $(x_0,y_0)$ be a solution. Then the pairs
+  $$\Bigl(x_0+k\,\frac bd,\ y_0-k\,\frac ad\Bigr)\qquad(k\in\mathbb Z)$$
+  are all the solutions, and different $k$ give different pairs.
+
+  For $c=0$ the solutions form the group $\mathbb Z\cdot(\frac bd,-\frac ad)$, with the preferred solution $(0,0)$. For $c\ne0$ no solution is preferred, but any two differ by exactly one element of this group. So the solutions of $ax+by=c$, if there are any, form a torsor under the solutions of $ax+by=0$.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+requires:
+- atom: nt.division.divides
+  capability: read
+  reason: Read the greatest common divisor in the condition.
+- atom: grp.actions.torsor
+  capability: read
+  reason: The last sentence uses the name for a set on which a group acts by unique translations.
+relations:
+- relation: generalises
+  target: ring.divisibility.coefficients
+  reason: That statement is the case in which the right side is the greatest common divisor.

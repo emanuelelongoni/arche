@@ -1,0 +1,52 @@
+id: x.lin.nearest.self-perpendicular.solution
+kind: solution
+cluster: lin-nearest
+status: draft
+title: Pair the coordinates
+gist: Repeating every entry makes all inner products even.
+body: |-
+  *The answer*
+
+  (a) Those with an even number of ones. (c) Exactly for even $n$. Over the real numbers $U=U^\perp$ never happens for $n\ge1$.
+
+  *The argument*
+
+  *Step 1.* We have $b(x,x)=0$ exactly when $x$ has an even number of ones. Since $0^2=0$ and $1^2=1$, the sum $b(x,x)$ is the number of ones, read in $K$.
+
+  *Step 2.* If $U\subseteq U^\perp$, then $\dim U\le\frac n2$. The form is nondegenerate, because $b(x,e_i)=x_i$ for the unit vectors $e_i$. So $\dim U+\dim U^\perp=n$, and $\dim U\le\dim U^\perp$.
+
+  *Step 3.* A subspace with $U=U^\perp$ exists exactly when $n$ is even. If $U=U^\perp$, then $n=2\dim U$. Conversely let $n=2k$, and let $U$ consist of all vectors $(a_1,a_1,a_2,a_2,\ldots,a_k,a_k)$. For two of them $b$ is $2(a_1a_1'+\cdots+a_ka_k')=0$. So $U\subseteq U^\perp$. Both have the dimension $k$, so they are equal. Over $\mathbb R$ a vector with $b(x,x)=0$ is $0$. So $U=U^\perp$ forces $U=\{0\}$, but then $U^\perp$ is all of $\mathbb R^n$. $\blacksquare$
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+solves: x.lin.nearest.self-perpendicular
+requires:
+- atom: lin.nearest.perp
+  capability: apply
+  reason: Use that the two dimensions add up to the whole.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: We have $b(x,x)=0$ exactly when $x$ has an even number of ones.
+  title: Vectors perpendicular to themselves
+- id: s2
+  output: If $U\subseteq U^\perp$, then $\dim U\le\frac n2$.
+  title: Half the dimension
+- id: s3
+  output: A subspace with $U=U^\perp$ exists exactly when $n$ is even.
+  title: Even lengths
+  after:
+  - s2
+lean:
+  path: lean/Arche/Lessons/First/L2Nearest/SelfPerp.lean
+  declaration: Arche.Lessons.First.L2Nearest.SelfPerp.self_perpendicular
+  scope: 'Parts (a), (b) and (c) for n ≥ 1, with the integers modulo 2 as the field with two elements. The proof
+    follows the three steps: b(x,x) is the number of ones read in K, the form is nondegenerate and the dimensions
+    add up to n, and for n = 2k the vectors (a₁,a₁,…,a_k,a_k) form a subspace of dimension k that is its own perpendicular
+    space. That U = U^⊥ never happens over the real numbers is included. The formula for the dimensions comes from
+    the certificate of lin.nearest.perp.proof.'

@@ -1,0 +1,73 @@
+id: fld.symmetry.roots.proof
+kind: proof
+cluster: fld-symmetry
+status: draft
+title: An equation with fixed coefficients
+gist: An automorphism fixes the coefficients and so preserves the roots, and any root of an irreducible factor can
+  be sent to any other.
+body: |-
+  *The argument*
+
+  *Step 1.* If $g\in K[X]$ and $g(a)=0$, then $g(\sigma(a))=0$ for $\sigma\in G$. We have $g(\sigma(a))=\sigma(g(a))=\sigma(0)=0$, since $\sigma$ respects sums and products and fixes the coefficients. For $g=f$ this shows that $\sigma$ maps $R$ to $R$. This is an action, because $(\sigma\tau)(a)=\sigma(\tau(a))$.
+
+  *Step 2.* If $\sigma\in G$ fixes every root of $f$, then $\sigma$ is the identity. The elements that $\sigma$ fixes form a field. It contains $K$ and $R$, and these generate $L$. This proves (a).
+
+  *Step 3.* Two roots $a,b\in R$ lie in the same orbit if and only if they have the same minimal polynomial over $K$. If $b=\sigma(a)$ and $m$ is the minimal polynomial of $a$, then $m(b)=0$ by the first step. As $m$ is monic and irreducible, it is the minimal polynomial of $b$ [[fld.extensions.minimal-polynomial]]. Conversely let $a$ and $b$ have the same minimal polynomial. By [[fld.embeddings.one-root]] there is an embedding $K(a)\to L$ that fixes $K$ and sends $a$ to $b$. The extension $L/K$ is finite and normal by [[fld.embeddings.normal]], so by [[fld.embeddings.normal-between]] this embedding is the restriction of some $\sigma\in G$. The minimal polynomials of the roots of $f$ are the monic irreducible factors of $f$. This proves (b).
+
+  *Step 4.* If $f$ has no multiple root, then $G$ is transitive on $R$ exactly if $f$ is irreducible. By (b) $G$ is transitive exactly if $f$ has only one monic irreducible factor $m$. Then $f=c\,m^k$ with $c\in K$. As $f$ has no multiple root, $k=1$. $\blacksquare$
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+proves: fld.symmetry.roots
+requires:
+- atom: fld.embeddings.one-root
+  capability: apply
+  reason: An embedding of $K(a)$ can send $a$ to any root of its minimal polynomial.
+- atom: fld.embeddings.normal
+  capability: apply
+  reason: A splitting field is a normal extension.
+- atom: fld.embeddings.normal-between
+  capability: apply
+  reason: An embedding of a middle field into a normal extension is the restriction of an automorphism.
+- atom: fld.extensions.minimal-polynomial
+  capability: apply
+  reason: A monic irreducible polynomial is the minimal polynomial of each of its roots.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: If $g\in K[X]$ and $g(a)=0$, then $g(\sigma(a))=0$ for $\sigma\in G$.
+  title: The group acts on the roots
+- id: s2
+  output: If $\sigma\in G$ fixes every root of $f$, then $\sigma$ is the identity.
+  title: Only the identity fixes all roots
+- id: s3
+  output: Two roots $a,b\in R$ lie in the same orbit if and only if they have the same minimal polynomial over $K$.
+  title: The orbits
+  after:
+  - s1
+- id: s4
+  output: If $f$ has no multiple root, then $G$ is transitive on $R$ exactly if $f$ is irreducible.
+  title: Transitive and irreducible
+  after:
+  - s3
+hypotheses:
+- hypothesis: $f$ has its coefficients in $K$.
+  used_in:
+  - s1
+- hypothesis: $L$ is generated over $K$ by the roots of $f$.
+  used_in:
+  - s2
+  - s3
+- hypothesis: $f$ has no multiple root, in part (c).
+  used_in:
+  - s4
+lean:
+  path: lean/Arche/Lessons/First/W7Symmetry/Roots.lean
+  declaration: Arche.Lessons.First.W7Symmetry.Roots.roots
+  scope: 'Parts (a), (b) and (c) for a nonconstant f and any splitting field L, with the action given as an injective
+    homomorphism from Aut(L/K) to the permutations of the roots, and the orbits as the root sets of the irreducible
+    factors. The four steps follow the prose: the fixed field of σ, an embedding of K(a) extended by the certified
+    theorem on middle fields, and f = c·m^k with k = 1. The example (X²-2)(X²-3) in the statement atom is not formalised.'

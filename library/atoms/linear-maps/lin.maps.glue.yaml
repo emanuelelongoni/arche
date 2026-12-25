@@ -2,9 +2,12 @@ id: lin.maps.glue
 kind: statement
 cluster: linear-maps
 status: draft
-body: Let V = U ⊕ W over a field K with bases given on U and W. Given linear f from U to Y and
-  g from W to the same K-space Y, there is a unique linear F from V to Y restricting to f and
-  g. For every u in U and w in W it satisfies F(u + w) = f(u) + g(w).
+title: Linear maps on two complementary subspaces fit together
+gist: A linear map can be chosen separately on each summand.
+body: Let $V=U\oplus W$ for subspaces $U$ and $W$ of a vector space $V$ over a field $K$, with bases given for $U$
+  and $W$. Let $Y$ be a vector space over $K$, and let $f\colon U\to Y$ and $g\colon W\to Y$ be linear. Then there
+  is exactly one linear map $F\colon V\to Y$ that agrees with $f$ on $U$ and with $g$ on $W$. It is given by $F(u+w)=f(u)+g(w)$
+  for $u\in U$ and $w\in W$.
 source:
   path: library/sources/L.p105-108.direct.json
   part: glue

@@ -1,0 +1,41 @@
+id: ana.near.maps
+kind: definition
+cluster: ana-near
+status: draft
+title: Continuous, uniformly continuous and Lipschitz maps
+gist: Three promises that a map between metric spaces can make about points that are close together.
+body: |-
+  Let $X$ and $Y$ be metric spaces, both distances written $d$, and let $f:X\to Y$ be a map.
+
+  *Three promises*
+
+  - $f$ is *continuous at* $x\in X$ if for every $\varepsilon>0$ there is $\delta>0$ such that $d(f(x),f(x'))<\varepsilon$ for all $x'\in X$ with $d(x,x')<\delta$. It is *continuous* if this holds at every $x\in X$.
+  - $f$ is *uniformly continuous* if for every $\varepsilon>0$ there is one $\delta>0$ such that $d(f(x),f(x'))<\varepsilon$ for all $x,x'\in X$ with $d(x,x')<\delta$.
+  - $f$ is a *Lipschitz map* with the constant $L\ge0$ if $d(f(x),f(x'))\le L\,d(x,x')$ for all $x,x'\in X$.
+
+  *What each is for*
+
+  Continuity is a promise at one point, and $\delta$ may depend on the point. It is enough to pass to the limit in a convergent sequence. For uniform continuity the same $\delta$ serves everywhere. It is enough when the points move and no limit is known yet, as in a Cauchy sequence. A Lipschitz map bounds the change in proportion, so that errors can be calculated.
+
+  *Two special cases*
+
+  A Lipschitz map of $X$ to itself with a constant $L<1$ is a contraction. The map $f$ *preserves distances* if $d(f(x),f(x'))=d(x,x')$ for all $x,x'\in X$. Such a map is injective, because points at distance $0$ are equal. If it is also surjective, it is called an *isometry*.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+requires:
+- atom: top.base.metric
+  capability: read
+  reason: Both spaces carry a distance.
+relations:
+- relation: generalises
+  target: ana.cont.continuous
+  reason: That definition is the case of real functions on a set of real numbers.
+parts:
+- id: three-promises
+  title: Three promises
+- id: what-each-is-for
+  title: What each is for
+- id: two-special-cases
+  title: Two special cases

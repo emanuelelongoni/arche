@@ -1,0 +1,27 @@
+id: x.lin.spectral.cayley
+kind: problem
+cluster: lin-spectral
+status: draft
+title: Orthogonal matrices from antisymmetric ones
+gist: A fraction with a matrix in it turns antisymmetric matrices into rotations.
+body: |-
+  Let $n\ge1$, and let $A$ be a real $n$ by $n$ matrix with $A^{\mathsf T}=-A$. Let $I$ be the identity matrix.
+
+  (a) Show that $\langle Ax,x\rangle=0$ for all $x\in\mathbb R^n$, and that $I+A$ is invertible.
+
+  (b) Show that $Q=(I-A)(I+A)^{-1}$ is orthogonal, that $\det Q=1$, and that $-1$ is not an eigenvalue of $Q$.
+
+  (c) Show that every orthogonal matrix $Q$ without the eigenvalue $-1$ is obtained in this way from exactly one $A$.
+
+  (d) What do you get for $n=2$? Find an orthogonal matrix with rational entries none of which is $0$.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+requires:
+- atom: lin.spectral.unitary
+  capability: apply
+  reason: Recognise an orthogonal matrix.
+- atom: lin.spectral.adjoint
+  capability: apply
+  reason: Move a matrix to the other side of the inner product.

@@ -1,0 +1,61 @@
+id: x.lin.invariant.all-ones.solution
+kind: solution
+cluster: lin-invariant
+status: draft
+title: Adding up the entries
+gist: The matrix sends every column to a multiple of the column of ones, and the factor is the sum of the entries.
+body: |-
+  *The answer*
+
+  (a) The eigenvalue $0$ has an eigenspace of dimension $n-1$. If $n\ne0$ in $K$, there is one more eigenvalue, $n$, with an eigenspace of dimension $1$. If $n=0$ in $K$, there is no other.
+
+  (b) Exactly when $n\ne0$ in $K$, that is, when the characteristic of $K$ does not divide $n$.
+
+  (c) $\det(aI+bJ)=a^{n-1}(a+nb)$.
+
+  *The argument*
+
+  Let $u=(1,\ldots,1)$, and for $x\in K^n$ let $s(x)=x_1+\cdots+x_n$. Then $Jx=s(x)\,u$.
+
+  *Step 1.* The eigenvalues of $J$ are $0$ and, if $n\ne0$ in $K$, also $n$. The equation $Jx=0$ means $s(x)=0$, and the solutions form a space of dimension $n-1\ge1$. If $Jx=\lambda x$ with $\lambda\ne0$ and $x\ne0$, then $x=\lambda^{-1}s(x)u$ is a multiple of $u$. And $Ju=s(u)u=nu$. So $\lambda=n$, the eigenspace is the line of $u$, and this occurs exactly when $n\ne0$ in $K$.
+
+  *Step 2.* There is a basis of eigenvectors exactly when $n\ne0$ in $K$. The dimensions of the eigenspaces add up to $(n-1)+1=n$ if $n\ne0$ in $K$, and to $n-1$ otherwise.
+
+  *Step 3.* We have $\det(aI+bJ)=a^{n-1}(a+nb)$. The matrix $bJ$ is the column $bu$ times the row $u^{\mathsf T}$. By [[lin.exterior.rank-one-change]]
+  $$\det(aI+bJ)=\det(aI)+u^{\mathsf T}\operatorname{adj}(aI)\,bu=a^n+a^{n-1}b\,u^{\mathsf T}u=a^n+n\,a^{n-1}b,$$
+  because $\operatorname{adj}(aI)=a^{n-1}I$. $\blacksquare$
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+solves: x.lin.invariant.all-ones
+requires:
+- atom: lin.invariant.multiplicity
+  capability: apply
+  reason: Decide by the dimensions whether there is a basis of eigenvectors.
+- atom: lin.exterior.rank-one-change
+  capability: apply
+  reason: Compute the determinant of a scalar matrix plus a column times a row.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The eigenvalues of $J$ are $0$ and, if $n\ne0$ in $K$, also $n$.
+  title: The eigenvalues
+- id: s2
+  output: There is a basis of eigenvectors exactly when $n\ne0$ in $K$.
+  title: A basis of eigenvectors
+  after:
+  - s1
+- id: s3
+  output: We have $\det(aI+bJ)=a^{n-1}(a+nb)$.
+  title: The determinant
+lean:
+  path: lean/Arche/Lessons/First/L2Invariant/Matrices.lean
+  declaration: Arche.Lessons.First.L2Invariant.Matrices.allOnes
+  scope: 'Parts (a), (b) and (c) for every field and every n ≥ 2, where (b) is given both as n ≠ 0 in K and as:
+    the characteristic does not divide n. The proof uses Jx = s(x)u, the sum of the dimensions by the certificate
+    of lin.invariant.multiplicity, and the certified determinant of a change of rank one, as in the prose.'

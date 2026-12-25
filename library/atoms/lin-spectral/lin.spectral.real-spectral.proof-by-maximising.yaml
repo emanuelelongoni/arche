@@ -2,8 +2,8 @@ id: lin.spectral.real-spectral.proof-by-maximising
 kind: proof
 cluster: lin-spectral
 status: draft
-title: The direction of greatest stretching
-gist: Where the quadratic form is largest on the unit sphere, the operator can only stretch.
+title: Where the form is largest on the unit sphere
+gist: At a unit vector where the product of its image with itself is largest, the operator can only stretch.
 body: |-
   *The idea*
 
@@ -13,7 +13,7 @@ body: |-
 
   Use induction on $\dim V$. For $V=\{0\}$ the empty basis will do. Let $V\ne\{0\}$.
 
-  *Step 1.* There is a unit vector $u$ with $\langle Tv,v\rangle\le\lambda\langle v,v\rangle$ for all $v\in V$, where $\lambda=\langle Tu,u\rangle$. The unit sphere in a space of finite dimension is compact, and it is not empty. So the continuous function $v\mapsto\langle Tv,v\rangle$ has a largest value $\lambda$ on it, at some $u$. For any $v\ne0$ apply this to $v$ divided by its length.
+  *Step 1.* There is a unit vector $u$ with $\langle Tv,v\rangle\le\lambda\langle v,v\rangle$ for all $v\in V$, where $\lambda=\langle Tu,u\rangle$. The unit sphere in a space of finite dimension is closed and bounded, and it is not empty. By a theorem of analysis the continuous function $v\mapsto\langle Tv,v\rangle$ has a largest value $\lambda$ on it, at some $u$. For any $v\ne0$ apply this to $v$ divided by its length.
 
   *Step 2.* We have $Tu=\lambda u$. Let $w\in V$ and $s\in\mathbb R$. The first step for $v=u+sw$ says
   $$0\le\lambda\langle u+sw,u+sw\rangle-\langle T(u+sw),u+sw\rangle=2s\bigl(\lambda\langle u,w\rangle-\langle Tu,w\rangle\bigr)+s^2c$$

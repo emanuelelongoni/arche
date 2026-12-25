@@ -1,0 +1,67 @@
+id: lin.spaces.isomorphism.proof
+kind: proof
+cluster: lin-spaces
+status: draft
+title: Remove exactly what is lost
+gist: Dividing by the kernel makes a map injective, and restricting to the image makes it surjective.
+body: |-
+  *The idea*
+
+  For (a), take the map on the quotient that $T$ defines. For (b), restrict the projection to $C$. In both cases injectivity can be read off from the kernel.
+
+  *The argument*
+
+  *Step 1.* The map $\bar T\colon V/\ker T\to\operatorname{im}T$, $v+\ker T\mapsto T(v)$, is an isomorphism. The map $T$ is zero on $\ker T$. By [[lin.spaces.quotient-maps]] $\bar T$ is well defined and linear, its image is $\operatorname{im}T$, and its kernel consists of the cosets $v+\ker T$ with $v\in\ker T$. The only such coset is the zero of the quotient. By [[lin.spaces.kernel-image]] $\bar T$ is injective.
+
+  *Step 2.* If $V=W\oplus C$, then $c\mapsto c+W$ is an isomorphism from $C$ to $V/W$. It is the restriction to $C$ of the projection, whose kernel is $W$. So the kernel of the restriction is $C\cap W=\{0\}$. Every $v\in V$ is $w+c$ with $w\in W$ and $c\in C$, and then $v+W=c+W$. So the map is surjective.
+
+  *Step 3.* If $V=W\oplus C$ and $V=W\oplus C'$, then $C\cong C'$. By the second step both are isomorphic to $V/W$. Compose one isomorphism with the inverse of the other. $\blacksquare$
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+proves: lin.spaces.isomorphism
+requires:
+- atom: lin.spaces.quotient-maps
+  capability: apply
+  reason: Obtain a map on the quotient and its kernel and image.
+- atom: lin.spaces.kernel-image
+  capability: apply
+  reason: Recognise an injective map by its kernel.
+- atom: lin.spaces.quotient-operations
+  capability: apply
+  reason: Know the kernel of the projection onto $V/W$.
+- atom: lin.spaces.maps
+  capability: apply
+  reason: Invert and compose isomorphisms.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The map $\bar T\colon V/\ker T\to\operatorname{im}T$, $v+\ker T\mapsto T(v)$, is an isomorphism.
+  title: The quotient by the kernel
+- id: s2
+  output: If $V=W\oplus C$, then $c\mapsto c+W$ is an isomorphism from $C$ to $V/W$.
+  title: A complement
+- id: s3
+  output: If $V=W\oplus C$ and $V=W\oplus C'$, then $C\cong C'$.
+  title: Two complements
+  after:
+  - s2
+hypotheses:
+- hypothesis: $T$ is linear.
+  used_in:
+  - s1
+- hypothesis: $V=W\oplus C$.
+  used_in:
+  - s2
+  - s3
+lean:
+  path: lean/Arche/Lessons/First/L1Spaces/Quotients.lean
+  declaration: Arche.Lessons.First.L1Spaces.Quotients.isomorphism
+  scope: Both parts, with the stated formulas for the maps; V = W ⊕ C is written as W + C = V and W ∩ C = 0. The
+    proof uses the certified theorem on maps out of a quotient, the kernel, and for two complements the composite
+    through V/W, as the prose does.

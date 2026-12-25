@@ -1,0 +1,28 @@
+id: geo.infinity.projection
+kind: statement
+cluster: geo-infinity
+status: draft
+title: Taking a picture is a projective map
+gist: If one looks from one point at two planes, the points of the planes that cover each other correspond by a
+  projective map.
+body: |-
+  Let $\mathbb P(U)$ and $\mathbb P(U')$ be hyperplanes of a projective space $\mathbb P(W)$, and let $z$ be a point that lies on neither of them. For every point $p$ of $\mathbb P(U)$ the line through $z$ and $p$ meets $\mathbb P(U')$ in exactly one point $p'$. The map
+  $$\mathbb P(U)\to\mathbb P(U'),\qquad p\mapsto p'$$
+  is a projective map. It is called the *central projection* from $z$. It fixes the common points of the two hyperplanes.
+
+  If the hyperplanes are the completions of two hyperplanes of an affine space and $z$ is a point at infinity, the lines through $z$ are parallel, and the map is affine.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+requires:
+- atom: geo.infinity.map
+  capability: read
+  reason: It says what a projective map is.
+- atom: geo.infinity.space
+  capability: read
+  reason: The picture is described with lines and hyperplanes.
+relations:
+- relation: contrasts-with
+  target: geo.affine.thales
+  reason: There the rays are parallel, and the map is affine. Here they come from one point.

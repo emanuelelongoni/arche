@@ -1,0 +1,55 @@
+id: x.lin.annihilate.finite-field.solution
+kind: solution
+cluster: lin-annihilate
+status: draft
+title: The polynomials in a matrix are few
+gist: All powers lie in a space that has at most as many elements as the space of columns.
+body: |-
+  *The answer*
+
+  (a) and (b) are proved in the argument. (c) The matrix $\begin{pmatrix}0&1\\1&1\end{pmatrix}$ has the smallest $m=3=2^2-1$. There are $6$ invertible matrices of this size.
+
+  *The argument*
+
+  *Step 1.* There are at most $q^n-1$ different powers of $A$. The minimal polynomial of $A$ has a degree $d\le n$, since it divides the characteristic polynomial. By division with remainder every polynomial in $A$ is $c_0+c_1A+\cdots+c_{d-1}A^{d-1}$. So there are at most $q^d\le q^n$ of them. The zero matrix is one of them, but it is not a power of $A$, because $A$ is invertible and $n\ge1$.
+
+  *Step 2.* We have $A^m=1$ for some $m$ with $1\le m\le q^n-1$, and $A^{-1}=A^{m-1}$. Among the $q^n$ powers $1,A,\ldots,A^{q^n-1}$ two are equal by step 1, say $A^i=A^j$ with $0\le i<j\le q^n-1$. Multiply by $A^{-i}$ to get $A^{j-i}=1$, and put $m=j-i$. Then $A\cdot A^{m-1}=1$.
+
+  *Step 3.* For $A=\begin{pmatrix}0&1\\1&1\end{pmatrix}$ over the field with two elements the smallest $m$ is $3$. We have $A^2=\begin{pmatrix}1&1\\1&0\end{pmatrix}=A+1$, so $A^3=A^2+A=2A+1=1$, while $A\ne1$ and $A^2\ne1$. An invertible matrix of this size has one of $3$ nonzero first columns and then one of the $2$ columns that are not a multiple of it. So there are $6$, and $3$ divides $6$. $\blacksquare$
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+solves: x.lin.annihilate.finite-field
+requires:
+- atom: lin.annihilate.equation
+  capability: apply
+  reason: Replace a polynomial in the matrix by its remainder.
+- atom: lin.charpoly.minimal-divides
+  capability: apply
+  reason: Know that the smallest equation has at most the degree of the size.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: There are at most $q^n-1$ different powers of $A$.
+  title: Few powers
+- id: s2
+  output: We have $A^m=1$ for some $m$ with $1\le m\le q^n-1$, and $A^{-1}=A^{m-1}$.
+  title: A power is the identity
+  after:
+  - s1
+- id: s3
+  output: For $A=\begin{pmatrix}0&1\\1&1\end{pmatrix}$ over the field with two elements the smallest $m$ is $3$.
+  title: An example
+lean:
+  path: lean/Arche/Lessons/First/L2Annihilate/Examples.lean
+  declaration: Arche.Lessons.First.L2Annihilate.Examples.finite_field
+  scope: Parts (a), (b) and (c) of the problem, for every finite field and n ≥ 1. The count of the polynomials in
+    A by their remainders, the removal of 0, and the two equal powers among the first q^n follow the prose; that
+    the minimal polynomial divides the characteristic one is taken from Mathlib, as cited. In (c) the field is Z/2,
+    3 is the least m, and the 6 invertible matrices are counted by the first column (3 choices) and the second (2
+    choices), in the lemma count.

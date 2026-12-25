@@ -1,0 +1,77 @@
+id: comb.tally.rules.proof
+kind: proof
+cluster: comb-tally
+status: draft
+title: One count after another
+gist: Two counts are put one behind the other, and everything else follows by repeating this.
+body: |-
+  *The idea*
+
+  Count the first set, and go on with the second without beginning again at $1$. All other rules use this one as often as needed.
+
+  *The argument*
+
+  *Step 1.* Part (a) holds. Let $c$ be a count of $A$ up to $m$ and $d$ a count of $B$ up to $n$. Send $i\le m$ to $c(i)$, and $m+j$ with $1\le j\le n$ to $d(j)$. Every element of $A\cup B$ is reached. No element is reached twice, because $c$ and $d$ reach none twice and $A$ and $B$ have no common element. This is a count of $A\cup B$ up to $m+n$.
+
+  *Step 2.* Part (b) holds. By a count of $B$ we may assume $B=\{1,\ldots,n\}$. That $A$ is finite is shown by induction on $n$. For $n=0$ the set $A$ is empty. For $n\ge1$ the set $A\setminus\{n\}$ is a part of $\{1,\ldots,n-1\}$ and so finite. If $n\in A$, add the set $\{n\}$ by the first step. The set $B\setminus A$ is finite for the same reason, and the first step gives $|B|=|A|+|B\setminus A|\ge|A|$. If $|A|=|B|$, then $|B\setminus A|=0$, so $B\setminus A$ is empty.
+
+  *Step 3.* Part (c) holds. Use induction on $|B|$. If $B$ is empty, then $A$ is empty, because there is no map from a nonempty set to the empty set. Otherwise choose $b\in B$. By the first two steps $B\setminus\{b\}$ is finite and has one element fewer. The set $A$ consists of the fibre $f^{-1}(b)$ and of the set $A'$ of all $a$ with $f(a)\in B\setminus\{b\}$. These two have no common element. By induction $|A'|$ is the sum of the sizes of the other fibres, and the first step adds $|f^{-1}(b)|$. If all sizes are $k$, the sum is $k\,|B|$.
+
+  *Step 4.* Part (d) holds. The map $A\times B\to A$ that sends $(a,b)$ to $a$ has the fibre $\{a\}\times B$ over $a$. It has $|B|$ elements, because $b\mapsto(a,b)$ matches it with $B$. By the third step $|A\times B|=|A|\cdot|B|$. $\blacksquare$
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+proves: comb.tally.rules
+requires:
+- atom: comb.tally.number
+  capability: apply
+  reason: The proof builds counts of the new sets from counts of the old ones.
+- atom: comb.tally.well-defined
+  capability: apply
+  reason: The sum rule compares the new count with any other count of the same set.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: Disjoint sets
+- id: s2
+  output: Part (b) holds.
+  title: Parts of a finite set
+  after:
+  - s1
+- id: s3
+  output: Part (c) holds.
+  title: Fibres of a map
+  after:
+  - s1
+  - s2
+- id: s4
+  output: Part (d) holds.
+  title: Pairs
+  after:
+  - s3
+hypotheses:
+- hypothesis: The two sets in (a) have no common element.
+  used_in:
+  - s1
+- hypothesis: The set of values in (c) and all fibres are finite.
+  used_in:
+  - s3
+techniques:
+- atom: tech.count-by-fibres
+  citation: The source is counted by adding up the fibres
+  span:
+  - s3
+  - s4
+lean:
+  path: lean/Arche/Lessons/First/W9Counting/Number.lean
+  declaration: Arche.Lessons.First.W9Counting.Number.rules
+  scope: 'All four rules, proved from explicit counts in the order of the text: the joined count, induction on n
+    for parts of {1,…,n}, induction on |B| for fibres, and the fibres {a}×B for pairs. In (c) and (d) the sets are
+    types and the sum over B is a finitely supported sum; only the evaluation of a sum of equal numbers uses Mathlib''s
+    cardinality.'

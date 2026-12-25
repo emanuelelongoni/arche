@@ -1,0 +1,79 @@
+id: fld.extensions.quadratic.proof
+kind: proof
+cluster: fld-extensions
+status: draft
+title: Complete the square
+gist: The square of any new element is a combination of 1 and that element, and shifting the element by half a coefficient
+  removes the middle term.
+body: |-
+  *The idea*
+
+  This is the way in which quadratic equations are solved at school. The element $a$ satisfies $a^2=pa+q$, and $a-\frac p2$ satisfies an equation without a middle term.
+
+  *The argument*
+
+  *Step 1.* If $[L:K]=2$, then $L=K(s)$ for some $s\in L$ for which $d=s^2$ lies in $K$ and is not a square in $K$. Take $a\in L$ with $a\notin K$. Then $1,a$ are linearly independent over $K$, so they are a basis of $L$, and $a^2=pa+q$ with $p,q\in K$. Put $s=a-\frac p2$. Then
+  $$s^2=a^2-pa+\frac{p^2}4=q+\frac{p^2}4,$$
+  which is in $K$. Since $a\notin K$, also $s\notin K$, and $1,s$ is a basis of $L$. So $L=K(s)$. If $d=c^2$ with $c\in K$, then $(s-c)(s+c)=0$, and $s$ would be $c$ or $-c$, an element of $K$.
+
+  *Step 2.* If $d\in K$ is not a square in $K$ and $s^2=d$, then the elements $x+ys$ with $x,y\in K$ form the field $K(s)$, and $1,s$ is a basis of it over $K$. As $d$ is not a square in $K$, we have $s\notin K$. So $x+ys=0$ only for $x=y=0$. Sums and products of such elements are of the same form, because $s^2=d$. If $x$ and $y$ are not both $0$, then $x+ys\ne0$ and $x-ys\ne0$, so
+  $$(x+ys)(x-ys)=x^2-dy^2$$
+  is a nonzero element of $K$. Dividing by it shows that $x+ys$ has the inverse $\frac{x-ys}{x^2-dy^2}$, which is again of this form. So the elements $x+ys$ form a field. It contains $K$ and $s$, and every field that contains these contains it.
+
+  *Step 3.* If $\frac de=c^2$ with $c\in K$, then $K(s)=K(t)$. We have $s^2=c^2t^2=(ct)^2$, so $s=ct$ or $s=-ct$. Here $c\ne0$, because $d\ne0$: the element $0$ is a square. So each of $s,t$ is a multiple of the other by an element of $K$.
+
+  *Step 4.* If $K(s)=K(t)$, then $\frac de$ is a square in $K$. By the second step $s=x+yt$ with $x,y\in K$. Then
+  $$d=s^2=x^2+ey^2+2xy\,t.$$
+  Since $1,t$ are linearly independent, $2xy=0$, and since $2\ne0$ in $K$, one of $x,y$ is $0$. If $y=0$, then $s\in K$, and $d$ would be a square in $K$. So $x=0$ and $d=ey^2$. $\blacksquare$
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+proves: fld.extensions.quadratic
+requires:
+- atom: lin.coords.maximal
+  capability: apply
+  reason: In a space of dimension $2$ any two independent elements are a basis.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: If $[L:K]=2$, then $L=K(s)$ for some $s\in L$ for which $d=s^2$ lies in $K$ and is not a square in $K$.
+  title: A degree two extension contains a square root that generates it
+- id: s2
+  output: If $d\in K$ is not a square in $K$ and $s^2=d$, then the elements $x+ys$ with $x,y\in K$ form the field
+    $K(s)$, and $1,s$ is a basis of it over $K$.
+  title: A square root of a non-square has degree two
+- id: s3
+  output: If $\frac de=c^2$ with $c\in K$, then $K(s)=K(t)$.
+  title: A square factor does not change the field
+  after:
+  - s2
+- id: s4
+  output: If $K(s)=K(t)$, then $\frac de$ is a square in $K$.
+  title: Equal fields give a square factor
+  after:
+  - s2
+hypotheses:
+- hypothesis: The characteristic of $K$ is not $2$.
+  used_in:
+  - s1
+  - s4
+- hypothesis: $[L:K]=2$ in part (a).
+  used_in:
+  - s1
+- hypothesis: $d$ and $e$ are not squares in $K$.
+  used_in:
+  - s2
+  - s3
+  - s4
+lean:
+  path: lean/Arche/Lessons/First/W7Extensions/Quadratic.lean
+  declaration: Arche.Lessons.First.W7Extensions.Quadratic.quadratic
+  scope: 'Parts (a), (b) and (c) for a field K of characteristic not 2, with L and the extension that contains the
+    square roots arbitrary. The four steps follow the prose: complete the square, build the field of the elements
+    x + ys with the explicit inverse, and compare coordinates. The numerical examples in the statement atom are
+    not formalised.'

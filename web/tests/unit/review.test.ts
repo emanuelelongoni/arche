@@ -26,6 +26,7 @@ test("the text before an exercise can be sent with it, without marks, pictures a
   assert.doesNotMatch(x.before!, /^:::|^::|^\+\+\+|\[\[|!\[|Guess in one line|What does the sequence know/m);
   assert.ok(!x.before!.includes(x.question.slice(0, 60)));
   assert.doesNotMatch(askFor(x, "a"), /<reading>/);
+  assert.match(askFor({ ...x, answer: "" }, "a"), /<reading>/, "without an answer in the library it is sent");
   assert.match(askFor(x, "a", true), /<reading>[\s\S]+<\/reading>\n\nThe exercise:/);
 });
 

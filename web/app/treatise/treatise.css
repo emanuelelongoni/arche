@@ -1,5 +1,26 @@
 /* The treatises. Each has its own paper, ink and type; the frame is the same: a scene that stands, and a text that moves. */
 @font-face {
+  font-family: Zilla;
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(/treatise/zilla-slab-latin-400-normal.woff2) format("woff2");
+}
+@font-face {
+  font-family: Zilla;
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  src: url(/treatise/zilla-slab-latin-400-italic.woff2) format("woff2");
+}
+@font-face {
+  font-family: Zilla;
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url(/treatise/zilla-slab-latin-600-normal.woff2) format("woff2");
+}
+@font-face {
   font-family: Brygada;
   font-style: normal;
   font-weight: 400;
@@ -242,6 +263,12 @@
   --c: #1D1736;
   --k: #C4311E;
   --ff: Brygada,serif;
+}
+.treatise[data-style=game] {
+  --b: #F5C5B4;
+  --c: #26101C;
+  --k: #0B5A5E;
+  --ff: Zilla,serif;
 }
 .treatise[data-style=groups] {
   --b: #F0CB6B;

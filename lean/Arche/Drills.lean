@@ -9,6 +9,7 @@ import Arche.Drills.Claims.Determinants
 import Arche.Drills.Claims.Dedekind
 import Arche.Drills.Claims.Dimensions
 import Arche.Drills.Claims.Duals
+import Arche.Drills.Claims.Eigenvalues
 import Arche.Drills.Claims.IndexOfIntersection
 import Arche.Drills.Claims.Lagrange
 import Arche.Drills.Claims.OrbitStabiliser
@@ -29,6 +30,7 @@ import Arche.Drills.Items.AnyValues
 import Arche.Drills.Items.BasketsAndPrices
 import Arche.Drills.Items.ChangingPlaces
 import Arche.Drills.Items.Coset
+import Arche.Drills.Items.DeckOfCards
 import Arche.Drills.Items.Dedekind
 import Arche.Drills.Items.Equality
 import Arche.Drills.Items.EquationsOfASubspace
@@ -46,6 +48,7 @@ import Arche.Drills.Items.Partition
 import Arche.Drills.Items.PlaceForPairs
 import Arche.Drills.Items.PlacementLaws
 import Arche.Drills.Items.PlacementQuotients
+import Arche.Drills.Items.PointLinePlane
 import Arche.Drills.Items.Practise
 import Arche.Drills.Items.ProductFormula
 import Arche.Drills.Items.ProductSubgroup
@@ -64,6 +67,7 @@ import Arche.Drills.Items.Torsor
 import Arche.Drills.Items.Tower
 import Arche.Drills.Items.Transversal
 import Arche.Drills.Items.TwentySevenTerms
+import Arche.Drills.Items.TwiceIsNothing
 import Arche.Drills.Items.TwoForOne
 import Arche.Drills.Items.TwoSquares
 import Arche.Drills.Items.TwoTables
@@ -323,7 +327,11 @@ import Arche.Drills.Claims.OnlyARuler
 import Arche.Drills.Claims.WholeDistances
 import Arche.Drills.Claims.MirrorsAndStrips
 import Arche.Drills.Items.TheHeadStart
+import Arche.Drills.Items.CountingThrough
+import Arche.Drills.Items.Brackets
+import Arche.Drills.Items.TheGenerousBank
 import Arche.Drills.Items.HatsInALine
 import Arche.Drills.Claims.Maps
 import Arche.Drills.Items.FourCards
 import Arche.Drills.Items.Postman
+import Arche.Drills.Items.CoinsAndDebts

@@ -270,3 +270,48 @@ CORNERS = [(128 + 62 * math.cos(math.radians(t)), 88 - 62 * math.sin(math.radian
 parts = [dot("a", *p) for p in CORNERS] + [loop(*p, t, 26) for p, t in zip(CORNERS, (90, 210, 330))]
 parts += [bow(p, q, 13, 12) for p in CORNERS for q in CORNERS if p != q]
 write("eighteen", 160, parts)
+
+# ------------------------------------------------ What is an end of a category?
+reading("dev.cat.quotients.initial-iso.counting-through-everything")
+
+xs, parts = [22 + 52 * k for k in range(5)], []
+for k, x in enumerate(xs):
+    parts += [T(x, 26, k), arrow((x, 24), (x, 84), 12, "x" if k == 0 else "l"), T(x, 94, 2 ** k)]
+    if k:
+        parts += [arrow((xs[k - 1], 21), (x, 21), 13, "h"), arrow((xs[k - 1], 89), (x, 89), 13, "h")]
+parts += [T(48, 12, "+1", size=12), T(48, 110, "double", size=12)]
+write("count", 118, parts)
+
+ZL, ZR, MID = (26, 70), (230, 70), [(128, y) for y in (24, 70, 116)]
+write("far", 140, T(*ZL, "ℤ"), T(*ZR, "0"), [T(x, y + 5, s) for (x, y), s in zip(MID, ("ℤ[" + it("x") + "]", "ℚ", "ℤ/6"))],
+      [arrow((26, 65), (x, y), 14, end=20) for x, y in MID], [arrow((x, y), (230, 65 + 9 * k), 20, end=14) for k, (x, y) in zip((-1, 0, 1), MID)])
+
+GG, OO, HH = (36, 96), (128, 24), (220, 96)
+write("zero", 116, dot("a", *GG), dot("a", *OO), dot("a", *HH), arrow(GG, OO), arrow(OO, HH), arrow(GG, HH, c="x"), T(36, 116, it("G")), T(128, 14, it("O")), T(220, 116, it("H")))
+
+# ------------------------------------------------ How does one calculate with products that nobody has built?
+reading("dev.cat.families.regroup.brackets")
+
+
+def job(x, y, s):
+    return [box(x - 13, y - 13, 26, 26, "l", 3), T(x, y + 5, it(s))]
+
+
+write("wires", 112, arrow((8, 34), (43, 34), 2), job(58, 34, "f"), arrow((71, 34), (110, 34), 2), arrow((8, 80), (43, 80), 2), job(58, 80, "g"), arrow((71, 80), (110, 80), 2),
+      line("l", (140, 57), (164, 57)), dot("a", 166, 57, 4), line("l", (166, 57), (178, 34)), arrow((178, 34), (194, 34), 0), line("l", (166, 57), (178, 80)), arrow((178, 80), (194, 80), 0),
+      job(209, 34, "f"), job(209, 80, "g"), arrow((222, 34), (252, 34), 2), arrow((222, 80), (252, 80), 2))
+
+
+def tree(x0, y0, d, names):
+    """Three questions; the first two (d = 1) or the last two (d = -1) are asked together."""
+    leaves = [(x0 + 36 * k, y0 + 76) for k in (-1, 0, 1)]
+    inner, single = (x0 - 18 * d, y0 + 38), leaves[2] if d == 1 else leaves[0]
+    two = leaves[:2] if d == 1 else leaves[1:]
+    return [dot("a", x0, y0, 4), dot("c", *inner, 4), arrow((x0, y0), inner, 6), arrow((x0, y0), single, 6), [arrow(inner, p, 6) for p in two], [dot("b", *p, 4) for p in leaves],
+            [T(p[0], p[1] + 19, n, size=12) for p, n in zip(leaves, names)]]
+
+
+flat = []
+for part in tree(62, 14, 1, ("1987", "6", "13")) + tree(194, 14, -1, ("1987", "6", "13")):
+    flat.extend(part if isinstance(part, list) else [part])
+write("brackets", 118, flat)

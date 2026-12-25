@@ -1,0 +1,94 @@
+# The mathematics that the reading states in its own prose and that no atom holds, with its certificates (R16).
+- id: m1
+  place: The opening, "Look for a matrix" and "Powers without roots"
+  claim: The polynomial t^3 - t - 1 has three different complex roots, exactly one of them real, and none rational. The integer matrix A with the rows (0,0,1),
+    (1,0,1), (0,1,0) has this characteristic polynomial. For every k the sum s_k of the k-th powers of the three roots is the trace of A^k, so an integer.
+    s_0 = 3, s_1 = 0, s_2 = 2, s_(k+3) = s_(k+1) + s_k, and s_10 = 17.
+  lean:
+    path: lean/Arche/Developments/PointLinePlane/Claim1.lean
+    declaration: Arche.Developments.PointLinePlane.Claim1.certificate
+    scope: The whole claim, for every k = 0, 1, 2, .... It is also shown that the real solution lies between 1.3247 and 1.3248. The sums of powers are those
+      of the three different complex solutions, and no other complex number is a solution.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m2
+  place: '"One step at a time"'
+  claim: Let T be an operator on a vector space of finite dimension over a field. There is a basis in which the matrix of T is upper triangular if and only
+    if the characteristic polynomial of T is a product of factors t - c with c in the field. For the quarter turn (y,-x) of the real plane there is none.
+  lean:
+    path: lean/Arche/Developments/PointLinePlane/Claim2.lean
+    declaration: Arche.Developments.PointLinePlane.Claim2.certificate
+    scope: The whole claim, for every field and every space of finite dimension, dimension 0 included. The basis is indexed by 1, ..., n with n the dimension,
+      and triangular means that every entry below the diagonal is 0. For the quarter turn it is also shown that its polynomial is t^2 + 1 and is no product
+      of real factors t - c.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m3
+  place: '"One step at a time", the example'
+  claim: The real matrix (3 1; -1 1) has the characteristic polynomial (t-2)^2, and in the basis (1,-1), (0,1) its operator has the matrix (2 1; 0 2).
+  lean:
+    path: lean/Arche/Developments/PointLinePlane/Claim3.lean
+    declaration: Arche.Developments.PointLinePlane.Claim3.certificate
+    scope: The whole claim, for the operator that multiplies real columns by the matrix.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m4
+  place: The problem "Triangles with two numbers"
+  claim: Of the 16 matrices of size 2 over the field with two elements exactly two are not similar to an upper triangular one, (0 1; 1 1) and (1 1; 1 0).
+    Each of them permutes the three nonzero columns in a cycle of length 3, and they are inverse to each other. Over a field with four elements both have
+    a basis of eigenvectors.
+  lean:
+    path: lean/Arche/Developments/PointLinePlane/Claim4.lean
+    declaration: Arche.Developments.PointLinePlane.Claim4.certificate
+    scope: The whole claim. Similar to an upper triangular matrix means that for some invertible P over the field with two elements the lower left entry
+      of P^(-1)MP is 0. The last part is shown for every field with four elements, and it is shown that there is such a field.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m5
+  place: The problem "The primes in the list"
+  claim: For every prime p the number s_p of the first claim is divisible by p. For every square matrix A of integers and every prime p, the traces of A^p
+    and of A leave the same remainder modulo p. Modulo 23 the polynomial t^3 - t - 1 has a double root.
+  lean:
+    path: lean/Arche/Developments/PointLinePlane/Claim5.lean
+    declaration: Arche.Developments.PointLinePlane.Claim5.certificate
+    scope: The whole claim, for all primes and for matrices of every finite size. Modulo 23 the polynomial is (t - 3)(t - 10)^2, and 10 is a root exactly
+      twice. The proof for the traces uses the characteristic polynomial of A^p modulo p, not a larger field as on the page.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m6
+  place: The problem "Nearly always a basis"
+  claim: For every complex n by n matrix A and every e > 0 there is a complex matrix B with n different eigenvalues whose entries differ from those of A
+    by less than e. There is e > 0 such that no real 2 by 2 matrix whose entries differ from those of (0 1; -1 0) by less than e has a real eigenvalue.
+    If a polynomial in the entries of an n by n matrix, with complex coefficients, is 0 at all complex matrices with a basis of eigenvectors, it is 0 at
+    all complex matrices.
+  lean:
+    path: lean/Arche/Developments/PointLinePlane/Claim6.lean
+    declaration: Arche.Developments.PointLinePlane.Claim6.certificate
+    scope: The whole claim, for every n, 0 included. The distances are measured entry by entry with the absolute value. For the quarter turn the number
+      e = 1/2 is shown to be enough.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer

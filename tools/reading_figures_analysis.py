@@ -989,3 +989,57 @@ with Fig("table", 172) as f:
         for i in range(m + 1):
             f.dot(x0 + u * (i + .5), y0 + u * (m - i + .5), "a", 2)
     f.box(x0, y0, u * n, u * n, "l", r=0)
+
+
+# ---------------------------------------------------------------- What is e?
+reading("dev.ana.series.e.the-generous-bank")
+
+# The heaps 1, 1, 1/2, 1/6, ... on top of each other, with their sizes.
+with Fig("heap", 236) as f:
+    u, y0, y = 80, 230, 230
+    for k in range(6):
+        h = u / math.factorial(k)
+        f.box(70, y - h, 74, h, "wash" if k % 2 else "l", r=0)
+        if k % 2:
+            f.box(70, y - h, 74, h, "l", r=0)
+        if k < 4:
+            f.text(156, y - h / 2 + 4, ["1", "1", "1/2", "1/6"][k], "start", 12)
+        y -= h
+    f.line(56, y0, 158, y0)
+
+
+# ---------------------------------------------------------------- May one add infinitely many numbers in any order?
+reading("dev.ana.exchange.double-sum.coins-and-debts")
+
+# Coins on the diagonal, debts directly to the right of them.
+with Fig("table", 200) as f:
+    c = 31
+    for i in range(6):
+        f.line(8, 8 + i * c, 8 + 6 * c, 8 + i * c, "h")
+        f.line(8 + i * c, 8, 8 + i * c, 8 + 6 * c, "h")
+    for i in range(6):
+        disc(f, 8 + (i + 0.5) * c, 8 + (i + 0.5) * c, 10, "wash")
+        disc(f, 8 + (i + 0.5) * c, 8 + (i + 0.5) * c, 10, "l")
+        if i < 5:
+            f.line(8 + (i + 1.25) * c, 8 + (i + 0.5) * c, 8 + (i + 1.75) * c, 8 + (i + 0.5) * c, "x")
+
+# The staircase: the number 1/2^n stands n times in row n.
+with Fig("stairs", 176) as f:
+    c = 34
+    for n in range(1, 6):
+        for k in range(n):
+            f.box(12 + k * c, 6 + (n - 1) * 30, c, 30, "wash" if k == 0 else "l", r=0)
+            f.box(12 + k * c, 6 + (n - 1) * 30, c, 30, "l", r=0)
+            f.text(12 + (k + 0.5) * c, 6 + (n - 1) * 30 + 19, f"1/{2 ** n}", "middle", 11)
+
+# The curve of corners: first sums, and the sum of ten.
+with Fig("takagi", 176) as f:
+    def takagi(m):
+        def s(x):
+            return abs(x - round(x))
+        return lambda x: sum(s(2**k * x) / 2**k for k in range(m))
+    X, Y = (lambda x: 8 + 204 * x), (lambda y: 160 - 210 * y)
+    f.line(8, 160, 212, 160)
+    for m in (1, 2, 3):
+        curve(f, takagi(m), X, Y, 0, 1, "h", n=64)
+    curve(f, takagi(10), X, Y, 0, 1, "l", n=1024)

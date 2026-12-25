@@ -521,3 +521,46 @@ if reading("dev.lin.dimension.meeting.forced-to-share"):
             for i in range(12):
                 h = 18 * r[i % len(r)]
                 f.box(20 + 18.6 * i, y - h, 12, h, "wash", r=0); f.box(20 + 18.6 * i, y - h, 12, h, "l" if i < len(r) else "h", r=0)
+
+if reading("dev.lin.dual.basis.three-heights"):
+    def area(f, p, X, Y, n=48):
+        """The curve of p over 0..1, and the part between it and the axis."""
+        c = [(X(i / n), Y(p(i / n))) for i in range(n + 1)]
+        f.path("M" + "L".join(f"{x:.1f} {y:.1f}" for x, y in [(X(0), Y(0))] + c + [(X(1), Y(0))]) + "Z", "wash")
+        f.path("M" + "L".join(f"{x:.1f} {y:.1f}" for x, y in c), "l")
+
+    with Fig("heights", 164) as f:
+        p = lambda x: .5 + 1.5 * x - 1.55 * x * x
+        X, Y = (lambda x: 34 + 188 * x), (lambda y: 136 - 118 * y)
+        area(f, p, X, Y); f.line(18, Y(0), 240, Y(0), "h")
+        for x, n in ((0, "0"), (.5, "\u00bd"), (1, "1")):
+            f.line(X(x), Y(0), X(x), Y(p(x))); f.dot(X(x), Y(p(x)), "a", 4); f.text(X(x), Y(0) + 19, n)
+
+    with Fig("negative", 176) as f:
+        p = lambda x: 4 * (x - .25) * (x - 1)
+        assert p(0) == 1 and p(.25) == p(1) == 0
+        X, Y = (lambda x: 34 + 188 * x), (lambda y: 108 - 84 * y)
+        area(f, p, X, Y); f.line(18, Y(0), 240, Y(0), "h")
+        for x, n, dx, dy in ((0, "0", 0, 19), (.25, "\u00bc", 9, -9), (1, "1", 0, 19)):
+            f.dot(X(x), Y(p(x)), "a", 4); f.text(X(x) + dx, Y(0) + dy, n)
+
+    # b_1 = (1, 0) and b_2 = (t, 1) for t = 0 and t = 1: the lines x - t y = 0, 1, 2.
+    with Fig("tilted", 236) as f:
+        u = 40
+        for t, ox, oy in ((0, 84, 88), (1, 84, 204)):
+            Q = lambda x, y: (ox + u * x, oy - u * y)
+            for c in (0, 1, 2):
+                f.line(*Q(c - .4 * t, -.4), *Q(c + 1.6 * t, 1.6), "h"); f.text(*Q(c + 1.6 * t, 1.75), str(c), size=13)
+            f.arrow(*Q(0, 0), *Q(1, 0), cut=(0, 0)); f.arrow(*Q(0, 0), *Q(t, 1), cut=(0, 0)); f.dot(*Q(0, 0), "a", 3.6)
+            f.text(Q(.5, 0)[0] - 14 * t, Q(0, 0)[1] + 17, "_b_\u2081"); f.text(Q(t, 1)[0] - 13 - 12 * t, Q(t, 1)[1] + 10, "_b_\u2082")
+
+    with Fig("differences", 168) as f:
+        row = [x ** 2 for x in range(5)]
+        for k in range(4):
+            for i, v in enumerate(row):
+                f.text(40 + 44 * i + 22 * k, 28 + 38 * k, str(v), size=17 if i else 19)
+                if i and k < 3:
+                    x, y = 40 + 44 * i + 22 * k, 28 + 38 * k
+                    f.line(x - 7, y + 6, x - 16, y + 20, "h"); f.line(x - 37, y + 6, x - 28, y + 20, "h")
+            row = [b - a for a, b in zip(row, row[1:])]
+        assert row == [0]                                      # after the row of zeros

@@ -706,7 +706,7 @@ Cover a set with countably many intervals, as cheaply as possible, and take the 
 
 *What belongs here.* A reading belongs if it asks which size a set has, or whether it has one. Functions and their integrals belong to *When may a limit pass through an integral?*, and what small balls know about a set or a function belongs to *When is a function recovered from its averages?* Chances are measures too; where they come from is asked in *What is a chance?*
 
-1. **What is length for a complicated set?** 6 atoms.
+1. **What is length for a complicated set?** **Exists:** `dev.ana.length.dust.half-a-stick`. 6 atoms.
    - *Answer:* The cheapest price of covering it with a sequence of intervals. With finitely many intervals the prices of two parts do not add up to the price of the whole. With sequences they do, at least for all sets that cut each test set without loss, and these are closed under complements and countable unions. So a dust that contains no interval has the length that its gaps leave to it.
    - *Opening:* Take a stick of length 1 and cut a piece of length $\frac14$ out of its middle. From each of the two rests cut $\frac1{16}$ out of the middle, from each of the four rests $\frac1{64}$, and go on for ever. Together the pieces cut out have the length $\frac12$. What is left is a dust. Between any two of its grains there is a gap, so not the smallest interval has survived. And still half of the stick must be there. Where?
    - *Afterwards the reader can* find the outer length of a set by giving a cheap cover and by showing that no cover is cheaper

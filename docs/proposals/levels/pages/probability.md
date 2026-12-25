@@ -372,8 +372,7 @@ What data can say.
 2. **When does evidence count against a hypothesis?** 4 atoms.
    - *Needs, traced:* [Why does the average of coins converge?](#averages-settle) · [What if one cuts the values and not the domain?](analysis.md#limit-integral) · [What is length for a complicated set?](analysis.md#measure)
 3. **What should one believe after seeing the data?** 3 atoms.
-   - *Needs, traced:* [What is the Gamma function?](analysis.md#continuation) · [Why may expectations always be added?](#independence) · [May one integrate in either order?](analysis.md#limit-integral) · [What fills the gaps between functions?](analysis.md#limit-integral) · [What are the three theorems?](analysis.md#limit-integral) · [When does evidence count against a hypothesis?](#statistics)
-   - *Needs, traced:* [What does a variance promise?](#averages-settle) · [What is the Gamma function?](analysis.md#continuation) · [May one integrate in either order?](analysis.md#limit-integral) · [What are the three theorems?](analysis.md#limit-integral) · [When does evidence count against a hypothesis?](#statistics)
+   - *Needs, traced:* [What does a variance promise?](#averages-settle) · [What is the Gamma function?](analysis.md#continuation) · [May one integrate in either order?](analysis.md#limit-integral) · [What fills the gaps between functions?](analysis.md#limit-integral) · [What are the three theorems?](analysis.md#limit-integral) · [When does evidence count against a hypothesis?](#statistics)
 4. **Can three unrelated guesses help each other?** *(tangent)* 2 atoms.
    - *Needs, traced:* [May one integrate in either order?](analysis.md#limit-integral)
 

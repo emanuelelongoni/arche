@@ -1,0 +1,173 @@
+owner: dev.ana.length.dust.half-a-stick
+piles:
+- name: cheap
+  title: What does it cost?
+  show: 2
+  place: after the price of an interval
+  note: '*Buy cleverly.* A cheap cover shows that a set costs little. That it costs something can never be shown by one
+    cover. For this one has to say something about all of them.'
+  items:
+  - id: dev.ana.length.dust.half-a-stick/free-sets
+    marks: {purpose: find-the-price, capability: apply, about: [ana.lebesgue.existence], needs: [], world: several, load: 2,
+      belief: A set without any interval costs nothing.}
+    form: choice
+    many: true
+    question: Which of these sets of real numbers have the outer length $0$?
+    options:
+    - a set with a million points
+    - all fractions, positive and negative
+    - the interval from $0$ to $\frac1{1000000}$
+    - the numbers between $0$ and $1$ that can be written in base ten without the digit $7$
+    - the numbers between $0$ and $1$ that are not fractions
+    notes:
+    - ''
+    - ''
+    - What does an interval cost?
+    - Look at the first digit only. How much is left? Then at the first two.
+    - What would the whole interval cost?
+    answer:
+    - 0
+    - 1
+    - 3
+    explanation: Finitely many points and all fractions can be written in a list, and a budget $\frac\varepsilon2, \frac\varepsilon4,
+      \dots$ covers them. The numbers without a digit $7$ lie in $9$ of the $10$ intervals of length $\frac1{10}$, then
+      in $81$ of the $100$ of length $\frac1{100}$, and so on, and $\left(\frac9{10}\right)^n$ goes to $0$. An interval
+      costs its length, however short it is. And if the numbers in $[0, 1]$ that are not fractions were free, then with
+      the fractions the whole of $[0, 1]$ would be free.
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/HalfAStick.lean
+      declaration: Arche.Drills.Items.HalfAStick.free_sets
+      scope: To be written.
+  - id: dev.ana.length.dust.half-a-stick/finite-and-endless
+    marks: {purpose: finite-or-endless, capability: apply, about: [ana.length.false-finite-covers], needs: [], world: several,
+      load: 2, belief: 'Since fractions are few, one can cover them without covering the rest.'}
+    form: yesno
+    question: Finitely many closed intervals cover all fractions between $0$ and $1$. Do they cover every number between
+      $0$ and $1$?
+    answer: true
+    explanation: If a number $x$ were not covered, it would have a positive distance from each of the finitely many closed
+      intervals, so there would be some space around $x$ that none of them meets. But in this space there are fractions.
+      With a sequence of intervals the distances may go to $0$, and then the argument breaks.
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/HalfAStick.lean
+      declaration: Arche.Drills.Items.HalfAStick.finite_and_endless
+      scope: To be written.
+- name: cuts
+  title: Good cuts
+  show: 2
+  place: after the list of sets that cut well
+  note: '*Count the losses.* Prices of parts can never add up to less than the price of the whole. A loss would mean that
+    they add up to more. Ask for each step which of the two is used.'
+  items:
+  - id: dev.ana.length.dust.half-a-stick/where-is-the-gap
+    marks: {purpose: length-of-a-remainder, capability: apply, about: [ana.length.dust], needs: [], world: several, load: 2,
+      belief: Many short pieces are short together.}
+    form: fault
+    question: Somebody claims that the dust of the opening has the outer length $0$. Which is the first line that does not
+      follow? Here $F$ is the dust, and after $n$ steps there are $2^n$ sticks of the same length $\ell_n$.
+    lines:
+    - After step $n$ every stick is shorter than $\frac1{2^n}$.
+    - So $\ell_n$ goes to $0$.
+    - So the total length $2^n\ell_n$ goes to $0$.
+    - The dust lies in these sticks, so $\lambda^*(F) \le 2^n\ell_n$ for every $n$.
+    - So $\lambda^*(F) = 0$.
+    answer: 2
+    explanation: The length of one stick goes to $0$, but their number grows. Here $\ell_n = \frac12\left(\frac1{2^n} +
+      \frac1{4^n}\right)$, and $2^n\ell_n = \frac12 + \frac1{2^{n+1}}$ goes to $\frac12$. The next line is right as a bound,
+      and it gives $\lambda^*(F) \le \frac12$.
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/HalfAStick.lean
+      declaration: Arche.Drills.Items.HalfAStick.where_is_the_gap
+      scope: To be written.
+  - id: dev.ana.length.dust.half-a-stick/which-sets-cut-well
+    marks: {purpose: closed-under-steps, capability: recognise, about: [ana.lebesgue.caratheodory], needs: [], world: any,
+      load: 2, belief: All rules for finitely many sets hold for all families of sets.}
+    form: choice
+    many: true
+    question: What follows from the theorem on sets that cut well?
+    options:
+    - If $A$ and $B$ cut well, so does what they have in common.
+    - If $\lambda^*(A) = 0$, then the complement of $A$ cuts well.
+    - If $A$ and $B$ cut well, then $\lambda^*(A \cup B) = \lambda^*(A) + \lambda^*(B)$.
+    - If each of $A_1, A_2, A_3, \dots$ cuts well, so does the set of all points that lie in infinitely many of them.
+    - If every set of some family cuts well, so does their union.
+    notes:
+    - Go over to complements.
+    - ''
+    - Try $A = B$.
+    - For each $n$ take the union of $A_n, A_{n+1}, \dots$ What do these unions have in common?
+    - Every set is a union of single points.
+    answer:
+    - 0
+    - 1
+    - 3
+    explanation: 'What two sets have in common is the complement of the union of their complements. A set of outer length
+      $0$ cuts well, and so does its complement. If $A$ and $B$ have common points, these are counted twice on the right
+      side: for $A = B = [0, 1]$ the left side is $1$ and the right side $2$. A union over all points $x$ of the sets that
+      contain only $x$ can be any set at all, and the theorem speaks of sequences only.'
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/HalfAStick.lean
+      declaration: Arche.Drills.Items.HalfAStick.which_sets_cut_well
+      scope: To be written.
+- name: dust
+  title: Change the cuts
+  show: 2
+  place: after the Cantor set
+  note: '*Add up what goes away.* The total length of the cuts is easy to find, for the cuts do not overlap. What remains
+    is the rest, however strange the remaining set looks.'
+  items:
+  - id: dev.ana.length.dust.half-a-stick/one-over-k
+    marks: {purpose: length-of-a-remainder, capability: apply, about: [ana.length.dust], needs: [], world: several, load: 1,
+      belief: The dust has the length zero whatever one takes out.}
+    form: numbers
+    question: Cut the stick of length $1$ as in the opening, but take out pieces of length $\frac1k \cdot \frac1{4^n}$ in
+      step $n$. Which $k$ gives a dust of the length named?
+    rows:
+    - $\frac12$
+    - $\frac34$
+    - $\frac9{10}$
+    - $\frac{99}{100}$
+    answer:
+    - 1
+    - 2
+    - 5
+    - 50
+    explanation: In step $n$ there are $2^{n-1}$ cuts, together $\frac1k \cdot \frac1{2^{n+1}}$. All steps together take
+      away $\frac1{2k}$. So the dust has the length $1 - \frac1{2k}$.
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/HalfAStick.lean
+      declaration: Arche.Drills.Items.HalfAStick.one_over_k
+      scope: To be written.
+  - id: dev.ana.length.dust.half-a-stick/shrinking-to-nothing
+    marks: {purpose: limits-of-sets, capability: apply, about: [ana.measure.continuity], needs: [], world: any, load: 2,
+      belief: 'If sets shrink to nothing, their lengths go to zero.'}
+    form: choice
+    many: true
+    question: The measurable sets $A_1, A_2, A_3, \dots$ shrink, each contains the next one, and no point lies in all of
+      them. When can you be sure that $\lambda(A_n)$ goes to $0$?
+    options:
+    - if all sets lie in $[0, 1]$
+    - always
+    - if the hundredth set has finite length
+    - if all sets are closed
+    notes:
+    - ''
+    - Think of sets that go away to the right.
+    - Must one begin with the first set?
+    - Think of sets that go away to the right.
+    answer:
+    - 0
+    - 2
+    explanation: If one of the sets has finite length, begin the sequence there. The limit of the lengths is then the length
+      of what all have in common, and this is nothing. The first condition gives this at once. The half lines $[n, \infty)$
+      are closed, and they have nothing in common, but all of them have infinite length.
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/HalfAStick.lean
+      declaration: Arche.Drills.Items.HalfAStick.shrinking_to_nothing
+      scope: To be written.

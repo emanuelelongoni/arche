@@ -1,0 +1,97 @@
+# The mathematics that the reading states in its own prose and that no atom holds, with its certificates (R16).
+- id: m1
+  place: The opening and its pause
+  claim: >-
+    For s(n) = n^2 on the integers: the images of {-3,-2,-1} and of {1,2,3} are both {1,4,9}; the preimage of {1,4} is {-2,-1,1,2}, that of {9,16} is {-4,-3,3,4},
+    and that of {2,3} is empty. For every map f : X -> Y of sets and disjoint subsets B, B' of Y the preimages are disjoint.
+  lean:
+    path: lean/Arche/Developments/QuestionsAtADistance/Claim1.lean
+    declaration: Arche.Developments.QuestionsAtADistance.Claim1.certificate
+    scope: 'All parts of the claim: the two images and the three preimages for squaring on the integers, and the statement on disjoint subsets for all sets X and
+      Y and every map. Also proved: the two sets of the opening have no common element.'
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m2
+  place: '"Why backwards is better", the sentence "And this holds for everything that can be decided from the answers"'
+  claim: >-
+    For every map f : X -> Y, every index set I (also empty or infinite), every family (B_i) of subsets of Y, and every rule c that assigns to a family of truth values
+    (one for each i in I) a truth value: the preimage of the set of all y with c(i -> (y in B_i)) is the set of all x with c(i -> (x in f^{-1}(B_i))). Union, intersection,
+    complement and "in exactly one of B and B'" are cases.
+  lean:
+    path: lean/Arche/Developments/QuestionsAtADistance/Claim2.lean
+    declaration: Arche.Developments.QuestionsAtADistance.Claim2.certificate
+    scope: 'All parts of the claim, for every map, every index set in any universe (also empty or infinite), every family of subsets and every rule, with a truth
+      value as a proposition. Union and intersection of a family and of two sets, complement, and "in exactly one of B and B''" are each shown to be given by a rule
+      and to be respected by the preimage. Also proved: a set is given by some rule exactly if it never separates two points with the same answers.'
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m3
+  place: '"There and back", the two conclusions from the first sentence and the pause'
+  claim: >-
+    Let F from subsets of X to subsets of Y and G in the other direction be any two maps with F(A) subset B iff A subset G(B) for all A, B (nothing else is assumed).
+    Then A subset G(F(A)), F(G(B)) subset B, F and G respect inclusions, and F(G(F(A))) = F(A). Image and preimage of any map f are such a pair. For squares of integers
+    {3} -> {9} -> {-3,3} and {4,5} -> {-2,2} -> {4}.
+  lean:
+    path: lean/Arche/Developments/QuestionsAtADistance/Claim3.lean
+    declaration: Arche.Developments.QuestionsAtADistance.Claim3.certificate
+    scope: All parts of the claim, for any two maps F and G between the subsets of X and those of Y with the stated equivalence and no other assumption. That image
+      and preimage are such a pair is proved for every map, and the two journeys are computed for squaring on the integers.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m4
+  place: 'A margin note: "If it is both, it has an inverse"'
+  claim: >-
+    If f : X -> Y is bijective with inverse g, then for every B subset Y the preimage of B under f is the image of B under g.
+  lean:
+    path: lean/Arche/Developments/QuestionsAtADistance/Claim4.lean
+    declaration: Arche.Developments.QuestionsAtADistance.Claim4.certificate
+    scope: 'All parts of the claim, for all sets X and Y, every map f with an inverse g and every subset B of Y. Also proved: a map that is injective and surjective
+      has exactly one inverse.'
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m5
+  place: The problem "Between two complements"
+  claim: >-
+    For f : X -> Y: f(X \ A) subset Y \ f(A) for all A iff f is injective; Y \ f(A) subset f(X \ A) for all A iff f is surjective; equality for all A iff f is bijective.
+  lean:
+    path: lean/Arche/Developments/QuestionsAtADistance/Claim5.lean
+    declaration: Arche.Developments.QuestionsAtADistance.Claim5.certificate
+    scope: 'All parts of the claim, for all sets X and Y and every map f. Also proved: for every map the elements of f(X) that are not in f(A) lie in f(X \ A).'
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m6
+  place: The problem "What a remainder knows"
+  claim: >-
+    Let f send an integer to its remainder on division by 12 (0 to 11). For whole d >= 1 the set of the multiples of d is a preimage under f of some set of remainders
+    if and only if d divides 12, that is, d is one of 1, 2, 3, 4, 6, 12.
+  lean:
+    path: lean/Arche/Developments/QuestionsAtADistance/Claim6.lean
+    declaration: Arche.Developments.QuestionsAtADistance.Claim6.certificate
+    scope: 'All parts of the claim, with the remainder as an integer from 0 to 11 and d as any natural number from 1 on. Also proved: the same equivalence for a rule
+      that decides from the remainder whether d divides n.'
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer

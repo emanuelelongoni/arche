@@ -1,0 +1,156 @@
+owner: dev.lin.det.permanent.all-signs-plus
+piles:
+- name: count
+  title: Counting pairings
+  show: 2
+  place: before "What the signs were good for"
+  note: '*Follow the zeros.* Each zero forbids a pair of a row and a column. Begin with the row or the column that has the
+    most zeros, and go through the few cases that are left.'
+  items:
+  - id: dev.lin.det.permanent.all-signs-plus/three-permanents
+    marks: {purpose: computing-a-permanent, capability: apply, about: [lin.exterior.permanent], needs: [], world: integer
+        matrices, load: 1}
+    form: numbers
+    question: The permanent of a matrix is the sum for its determinant with all signs $+$. Find it for these matrices.
+    rows:
+    - $\begin{pmatrix} 2 & 1 \\ 1 & 3 \end{pmatrix}$
+    - $\begin{pmatrix} 1 & 1 & 1 \\ 1 & 1 & 0 \\ 1 & 0 & 1 \end{pmatrix}$
+    - size $4$, with $1$ everywhere
+    answer:
+    - 7
+    - 3
+    - 24
+    explanation: The first is $2 \cdot 3 + 1 \cdot 1 = 7$. In the second, the products that are not $0$ belong to the diagonal,
+      to the exchange of the first two columns and to the exchange of the first and the third. In the third each of the
+      $4! = 24$ permutations gives $1$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/AllSignsPlus.lean
+      declaration: Arche.Drills.Items.AllSignsPlus.three_permanents
+      scope: The three permanents are 7, 3 and 24. It is proved too that, for matrices of every size over every commutative
+        ring, the determinant and the permanent are the sums of the same products with and without the signs, that in the
+        second matrix exactly the three products named in the explanation are not 0, and that in the third each of the 24
+        permutations gives 1.
+  - id: dev.lin.det.permanent.all-signs-plus/own-present
+    marks: {purpose: counting-pairings, capability: apply, about: [lin.exterior.permanent], needs: [], world: presents,
+      load: 1}
+    form: numbers
+    question: Some guests have brought one present each. The presents are given out again, one to each guest, and nobody
+      gets their own present back. In how many ways can this be done?
+    rows:
+    - three guests
+    - four guests
+    answer:
+    - 2
+    - 9
+    explanation: 'With three guests, guest $1$ gets present $2$ or $3$, and then the rest is determined. With four guests,
+      let guest $1$ get present $2$. If guest $2$ gets present $1$, then $3$ and $4$ must exchange: one way. If guest $2$
+      gets present $3$ or $4$, the rest is determined: one way each. So there are three ways, and just as many for each
+      of the other two presents. Together $3 \cdot 3 = 9$. This is the permanent of the table with $0$ on the diagonal and
+      $1$ elsewhere.'
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/AllSignsPlus.lean
+      declaration: Arche.Drills.Items.AllSignsPlus.own_present
+      scope: 'For any three guests there are 2 ways to give the presents out again so that nobody gets their own present
+        back, and for any four guests 9. The cases of the explanation are proved too: how many ways are left once guest
+        1, or guests 1 and 2, have a present. For every finite set of guests the number of ways is the permanent of the
+        table with 0 on the diagonal and 1 elsewhere.'
+- name: lost
+  title: What survives without signs
+  show: 2
+  place: before "Signs put in by hand"
+  note: '*One column at a time.* Which rules look only at one column, and which need the zero for two equal columns? If
+    the entries are integers, ask what a change of sign leaves as it was.'
+  items:
+  - id: dev.lin.det.permanent.all-signs-plus/two-columns
+    marks: {purpose: rules-of-the-permanent, capability: apply, about: [lin.exterior.permanent, lin.exterior.false-permanent-product],
+      needs: [], world: two columns, load: 1, belief: The permanent obeys the same rules as the determinant.}
+    form: numbers
+    question: The permanent of a matrix is the sum for its determinant with all signs $+$. Let $a$ and $b$ be two columns
+      of length $2$, and write $\operatorname{per}(a, b)$ for the permanent of the matrix with these columns. Let $\operatorname{per}(a,
+      b) = 5$ and $\operatorname{per}(a, a) = 4$.
+    rows:
+    - $\operatorname{per}(b, a)$
+    - $\operatorname{per}(a, a + b)$
+    - $\operatorname{per}(2a, 3b)$
+    - $\operatorname{per}(a, b - a)$
+    answer:
+    - 5
+    - 9
+    - 30
+    - 1
+    explanation: An exchange of the columns changes nothing. And the permanent is linear in each column. So $\operatorname{per}(a,
+      a + b) = \operatorname{per}(a, a) + \operatorname{per}(a, b) = 4 + 5 = 9$, and $\operatorname{per}(2a, 3b) = 2 \cdot
+      3 \cdot 5 = 30$, and $\operatorname{per}(a, b - a) = 5 - 4 = 1$. There are such columns, for example $a = (1, 2)$
+      and $b = (2, 1)$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/AllSignsPlus.lean
+      declaration: Arche.Drills.Items.AllSignsPlus.two_columns
+      scope: For all columns a and b of length 2 over any commutative ring with per(a, b) = 5 and per(a, a) = 4, the four
+        values are 5, 9, 30 and 1, and a = (1, 2), b = (2, 1) are such columns. It is proved too, for matrices of every
+        size, that an exchange of two columns does not change the permanent and that the permanent is linear in each column.
+  - id: dev.lin.det.permanent.all-signs-plus/odd-determinant
+    marks: {purpose: even-and-odd, capability: explain, about: [lin.exterior.permanent], needs: [], world: integer matrices,
+      load: 1, belief: The determinant says nothing about the permanent.}
+    form: yesno
+    question: The permanent of a matrix is the sum for its determinant with all signs $+$. A square matrix with integer
+      entries has the determinant $7$. Can its permanent be $0$?
+    answer: false
+    explanation: The determinant and the permanent are sums of the same products, and at most the signs are different. A
+      sign does not change whether an integer is even or odd. So the permanent is odd like $7$, and it is not $0$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/AllSignsPlus.lean
+      declaration: Arche.Drills.Items.AllSignsPlus.odd_determinant
+      scope: If a square matrix of integers of any size has the determinant 7, its permanent is odd, so it is not 0. It
+        is proved too that for every square matrix of integers the permanent is even exactly if the determinant is even,
+        and that there is a matrix with the determinant 7.
+- name: domino
+  title: Dominoes
+  show: 2
+  place: before the proof from memory
+  note: '*Colours first.* Colour the squares like a chessboard. Then a domino always covers one square of each colour. If
+    the numbers fit, try short boards before long ones.'
+  items:
+  - id: dev.lin.det.permanent.all-signs-plus/two-rows-of-squares
+    marks: {purpose: counting-tilings, capability: apply, about: [comb.tilings.determinant], needs: [], world: boards, load: 1}
+    form: numbers
+    question: A domino covers two neighbouring squares. In how many ways can one cover a board with two rows completely
+      with dominoes that do not overlap? Coverings that differ by a turn or a reflection count as different.
+    rows:
+    - two rows and four columns
+    - two rows and six columns
+    answer:
+    - 5
+    - 13
+    explanation: The last column is covered by one upright domino, or by two lying ones that also cover the column before
+      it. So from three columns on each number is the sum of the two before it. For $1, 2, 3, 4, 5, 6$ columns one gets
+      $1, 2, 3, 5, 8, 13$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/AllSignsPlus.lean
+      declaration: Arche.Drills.Items.AllSignsPlus.two_rows_of_squares
+      scope: A covering is a set of pairs of neighbouring squares of the board such that each square lies in exactly one
+        pair. The board with two rows has 5 coverings for four columns and 13 for six; coverings that differ by a turn or
+        a reflection count as different. It is proved too, for every length, that the last column is covered in one of the
+        two ways of the explanation, that each number is the sum of the two before it, and that the first six numbers are
+        1, 2, 3, 5, 8, 13.
+  - id: dev.lin.det.permanent.all-signs-plus/two-corners-missing
+    marks: {purpose: colours, capability: explain, about: [comb.tilings.determinant], needs: [], world: boards, load: 1,
+      belief: 'If the number of squares is even, there is a covering.'}
+    form: yesno
+    question: From a board of $6$ by $6$ squares two opposite corners are cut out. Can the other $34$ squares be covered
+      with $17$ dominoes, each on two neighbouring squares?
+    answer: false
+    explanation: Colour the squares like a chessboard. Opposite corners of this board have the same colour. So $18$ squares
+      of one colour are left and only $16$ of the other. But $17$ dominoes cover $17$ squares of each colour.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/AllSignsPlus.lean
+      declaration: Arche.Drills.Items.AllSignsPlus.two_corners_missing
+      scope: If two opposite corners are cut out of the board of 6 by 6 squares, whichever pair it is, no set of pairs of
+        neighbouring squares covers each of the other 34 squares exactly once. It is proved too that 18 squares of one colour
+        and 16 of the other are left, and that in every covering of any finite set of squares there are as many squares
+        of each colour as dominoes.

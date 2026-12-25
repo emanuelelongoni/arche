@@ -16,7 +16,7 @@ Each is a set with named operations. This alone fixes what a part, a map, a quot
 
 *What belongs here.* A reading belongs if it treats an algebra through its operations alone, whatever laws they satisfy. What it means to satisfy a law is the next inquiry. Statements that need the neutral element of a group belong to the quotients of groups and rings.
 
-1. **What does one have to name before one can speak of a part?** 2 atoms.
+1. **What does one have to name before one can speak of a part?** **Exists:** `dev.alg.structures.homomorphisms.which-keys`. 2 atoms.
    - *Answer:* The operations. A signature lists them with their numbers of places. A part must be closed under them and a map must respect them, and then maps can be composed and undone, and carry parts to parts in both directions. The same set with other operations named has other parts.
    - *Opening:* Is $\mathbb N$ a part of $\mathbb Z$? If one may only add, yes. As soon as one may also take negatives, no. The set $\mathbb Z$ has not changed.
    - *Afterwards the reader can* write down a signature for a given structure, and say why a field has none that suits it

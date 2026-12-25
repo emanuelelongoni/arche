@@ -121,7 +121,7 @@ Only shifts, turns, reflections and glides. A map that keeps distances is affine
    - *Leads to* [How many mirrors does a symmetry need?](linear.md#form-symmetries): The least number of mirrors for a given map.
    - *Leads to* [When does repeating a step lead to a solution?](analysis.md#contraction): Maps that make all distances smaller by a factor.
    - *For the writer:* Picture: a triangle laid on a congruent one with three mirrors, one after the other. The two proofs differ in what they see: one computes the length of an error, the other asks when a detour is longer. Put the example with the corner beside the second. Tools from elsewhere: the inner product; do not assume more than its three laws. Say once what it adds to an affine space: lengths in different directions can be compared. The older atoms geo.plane.isometry and grp.linear.isometry-determined-by-three-points are the cases of coordinates and of the plane; say so. Problems: x.geo.motions.two-mirrors, x.geo.motions.mirror-path.
-2. **Which groups can a figure in the plane have?** 5 atoms.
+2. **Which groups can a figure in the plane have?** **Exists:** `dev.geo.motions.centre.impossible-brooch`. 5 atoms.
    - *Answer:* Every map of the plane that keeps distances is a shift, a turn, a reflection or a glide, or does nothing. The shifts form a normal subgroup, and what is left after they are forgotten is the part that fixes a point. If a figure has only finitely many symmetries, they have a common fixed point, and the group is cyclic or dihedral.
    - *Opening:* A figure in the plane can be turned into itself by a third of a full turn around one point and by a half turn around another point. Then it is not bounded. Why?
    - *Afterwards the reader can* find the kind of a map from its fixed points and from whether it turns the plane over
@@ -142,7 +142,7 @@ Only shifts, turns, reflections and glides. A map that keeps distances is affine
    - *Leads to* [How is the shadow of a vector computed?](linear.md#nearest): The foot of a perpendicular in any space with an inner product.
    - *Leads to* [When is a prime a sum of two squares?](numbers.md#sums-squares): Which lengths occur on squared paper.
    - *For the writer:* With an inner product the theorem of Pythagoras is one line. The proofs by triangles start from areas, congruence and similarity instead; say what each of them takes for granted. The area of a triangle with corners on squared paper needs a line of its own. The inequality of Ptolemy and the theorem of Varignon stand beside this as facts on four points; the second uses no length at all. Picture: the circle over a segment with one right angle in it, and its foot. Problem: x.geo.motions.right-angle.
-4. **Which regular solids are there, and why no others?** *(bridge)* 4 atoms.
+4. **Which regular solids are there, and why no others?** *(bridge)* **Exists:** `dev.geo.motions.solids.three-pentagons`. 4 atoms.
    - *Answer:* Five. Around each corner there must be room for at least three equal regular polygons, which leaves five cases. A count of corners, edges and faces leaves the same five without angles. The five solids exist, and their rotations form only three groups, which appear again in the list of all finite groups of rotations.
    - *Opening:* Six equal triangles around a point lie flat, and so do four squares and three hexagons. Three regular pentagons leave a gap. What can be folded up from such corners?
    - *Afterwards the reader can* find the five cases by a count of corners, edges and faces

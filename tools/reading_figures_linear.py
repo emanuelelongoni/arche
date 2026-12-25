@@ -905,3 +905,81 @@ if reading("dev.lin.det.maps.same-factor"):
         f.box(x0 + s, y0 - s, a, s, "h", r=0); f.box(x0, y0 - s - b, s, b, "h", r=0); f.box(x0 + s, y0 - s - b, a, b, "h", r=0)
         f.text(x0 + s / 2, y0 + 17, "_v_"); f.text(x0 - 12, y0 - s / 2 + 4, "_w_")
         f.text(x0 + s + a / 2, y0 + 17, "_tTv_", size=13); f.text(x0 - 19, y0 - s - b / 2 + 4, "_tTw_", size=13)
+
+if reading("dev.lin.det.division.one-in-five"):
+    # The integer points of the plane; dark are those that are x(3,1) + y(1,2) with integers x, y.
+    with Fig("grid", 196) as f:
+        u, ox, oy = 23, 64, 142
+        Q = lambda x, y: (ox + u * x, oy - u * y)
+        reached = {(3 * x + y, x + 2 * y) for x in range(-9, 10) for y in range(-9, 10)}
+        c = [Q(0, 0), Q(3, 1), Q(4, 3), Q(1, 2)]
+        f.path("M" + "L".join(f"{n1(x)} {n1(y)}" for x, y in c) + "Z", "wash")
+        for x in range(-2, 7):
+            for y in range(-2, 7):
+                assert ((x, y) in reached) == ((2 * x - y) % 5 == 0)
+                if y < 7 and (oy - u * y) > 4 and (oy - u * y) < 192:
+                    f.dot(*Q(x, y), "d" if (x, y) in reached else "o", r=3.6 if (x, y) in reached else 1.8)
+        f.arrow(*Q(0, 0), *Q(3, 1), cut=(4, 5)); f.arrow(*Q(0, 0), *Q(1, 2), cut=(4, 5))
+
+if reading("dev.lin.det.clever.seventy-seven-years"):
+    # The parabola through three points, computed from the three values.
+    with Fig("curve", 150) as f:
+        X, Y = (0.5, 2, 4.5), (1, 3, 1.5)
+        def p(x):
+            s = 0
+            for i in range(3):
+                q = Y[i]
+                for j in range(3):
+                    if j != i: q *= (x - X[j]) / (X[i] - X[j])
+                s += q
+            return s
+        Q = lambda x, y: (20 + 40 * x, 132 - 32 * y)
+        f.path("M" + "L".join(f"{n1(Q(x / 20, p(x / 20))[0])} {n1(Q(x / 20, p(x / 20))[1])}" for x in range(2, 101)), "l", ' fill="none"')
+        f.line(*Q(0, 0), *Q(5.2, 0), "h")
+        for i, x in enumerate(X):
+            f.line(*Q(x, 0), *Q(x, p(x)), "h"); f.dot(*Q(x, Y[i]))
+            f.text(Q(x, 0)[0], Q(x, 0)[1] + 15, "_x_" + "\u2081\u2082\u2083"[i])
+
+    # A has 2 rows and 5 columns, B 5 rows and 2 columns; the numbers 2 and 4 are chosen.
+    with Fig("choice", 142) as f:
+        u, x0, y0, x1, y1 = 21, 14, 50, 170, 18
+        for k in range(5):
+            on = k in (1, 3)
+            for i in range(2):
+                f.box(x0 + u * k, y0 + u * i, u - 3, u - 3, "wash" if on else "h", r=2)
+                f.box(x1 + u * i, y1 + u * k, u - 3, u - 3, "wash" if on else "h", r=2)
+            f.text(x0 + u * k + 9, y0 - 7, str(k + 1), size=12)
+            f.text(x1 - 11, y1 + u * k + 13, str(k + 1), size=12)
+        f.text(x0 + 2.5 * u - 2, y0 + 2 * u + 16, "_A_"); f.text(x1 + u - 2, y1 + 5 * u + 14, "_B_")
+
+if reading("dev.lin.det.permanent.all-signs-plus"):
+    # Three persons, three tasks, the seven allowed pairs; one matching drawn strongly.
+    with Fig("graph", 150) as f:
+        table = ((1, 1, 0), (1, 1, 1), (0, 1, 1)); way = {0: 1, 1: 0, 2: 2}
+        P = lambda i: (78, 28 + 46 * i)
+        Q = lambda j: (188, 28 + 46 * j)
+        assert sum(map(sum, table)) == 7 and all(table[i][j] for i, j in way.items())
+        for i in range(3):
+            for j in range(3):
+                if table[i][j]: f.line(*P(i), *Q(j), "l" if way[i] == j else "h")
+        for i, name in enumerate(("Ada", "Ben", "Cleo")):
+            f.dot(*P(i)); f.dot(*Q(i)); f.text(P(i)[0] - 34, P(i)[1] + 5, name, size=13); f.text(Q(i)[0] + 20, Q(i)[1] + 5, str(i + 1), size=13)
+
+    # All tilings of a board with two rows and three columns, found by trying.
+    with Fig("tilings", 78) as f:
+        def tile(free):
+            if not free: return [[]]
+            s = min(free); out = []
+            for t in ((s[0], s[1] + 1), (s[0] + 1, s[1])):
+                if t in free: out += [[(s, t)] + rest for rest in tile(free - {s, t})]
+            return out
+        ways = tile(frozenset((a, b) for a in range(2) for b in range(3)))
+        assert len(ways) == 3
+        u = 24
+        for k, w in enumerate(ways):
+            x, y = 4 + 83 * k, 14
+            for a in range(2):
+                for b in range(3):
+                    if (a + b) % 2 == 0: f.box(x + u * b, y + u * a, u, u, "wash", r=0)
+            for (a, b), (c, d) in w:
+                f.box(x + u * b + 2, y + u * a + 2, u * (d - b + 1) - 4, u * (c - a + 1) - 4, "l", r=5)

@@ -56,7 +56,7 @@ neighbours:
       - atom: alg.structures.first
         name: Rings, modules, lattices and others
         how: the same for all of them
-        says: 'In general one uses the relation “$f(a) = f(b)$” in place of a kernel. In groups, rings and modules the kernel already tells everything about this relation. In lattices it need not.'
+        says: 'In general one uses the relation “$f(a) = f(b)$” in place of a kernel. In groups, rings and modules the kernel already tells everything about this relation. In a lattice with a least element $0$, the elements sent to $0$ need not tell everything.'
   confused:
     items:
       - atom: grp.homs.false-quotient-is-codomain
@@ -67,7 +67,7 @@ neighbours:
         says: 'False: doubling the remainders modulo $4$ has two elements in the kernel and two values. But in a product of two groups with two elements every element is its own inverse, and $1$ modulo $4$ is not.'
       - atom: grp.homs.false-iso-subgroups-iso-quotients
         name: If $N \cong M$, then $G/N \cong G/M$
-        says: 'False: in $\mathbb{Z}$ all subgroups except $\lbrace 0 \rbrace$ are isomorphic, but there are quotients of every finite size.'
+        says: 'False: in $\mathbb{Z}$ all subgroups except $\lbrace 0 \rbrace$ are isomorphic, but the quotients by them have every finite size $n \ge 1$.'
   next:
     items:
       - atom: grp.homs.second-isomorphism
@@ -138,7 +138,7 @@ The first two begin with the same observation. The third finds its own way.
 :::claim same-value | What has the same value
 Let $f : G \to H$ be a homomorphism with kernel $K$. Then $f(a) = f(b)$ exactly when $aK = bK$.
 +++
-Multiply $f(a) = f(b)$ from the left by $f(b)^{-1} = f(b^{-1})$. It says the same as $f(b^{-1}a) = e$, that is, $b^{-1}a \in K$. This means that $a = bk$ with some $k \in K$, and so that $aK = bK$.
+Multiply $f(a) = f(b)$ from the left by $f(b)^{-1} = f(b^{-1})$. It says the same as $f(b^{-1}a) = e$, that is, $b^{-1}a \in K$. This means that $a = bk$ with some $k \in K$. Then $aK = bkK = bK$. And if $aK = bK$, then $a = ae$ lies in $bK$, so $a = bk$ with some $k \in K$.
 :::
 
 ### By checking

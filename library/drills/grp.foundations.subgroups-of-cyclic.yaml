@@ -7,8 +7,15 @@ piles:
     has to be counted by hand, and two subgroups are easy to compare.'
   items:
   - id: grp.foundations.subgroups-of-cyclic/order-thirty
-    marks: {purpose: step-and-subgroup, capability: apply, about: [grp.foundations.subgroups-of-cyclic], needs: [], world: C30,
-      load: 1, belief: $g^k$ has order $n/k$ or $k$.}
+    marks:
+      purpose: step-and-subgroup
+      capability: apply
+      about:
+      - grp.foundations.subgroups-of-cyclic
+      needs: []
+      world: C30
+      load: 1
+      belief: $g^k$ has order $n/k$ or $k$.
     form: choice
     question: The element $g$ has order $30$. How many different powers has $g^{12}$?
     options:
@@ -20,13 +27,21 @@ piles:
     explanation: The greatest common divisor of $30$ and $12$ is $6$. So the powers of $g^{12}$ are the powers of $g^6$,
       and there are $30/6 = 5$ of them.
     lean:
-      status: open
+      status: certified
       path: lean/Arche/Drills/Items/SubgroupsOfCyclic.lean
       declaration: Arche.Drills.Items.SubgroupsOfCyclic.order_thirty
-      scope: To be written.
+      scope: In every group, an element g of order 30 has exactly 5 different powers of g¹², so the other three options
+        are wrong. They are the powers of g⁶, with 6 = gcd(30, 12), and such elements exist. Nothing is left to judgement.
   - id: grp.foundations.subgroups-of-cyclic/same-powers
-    marks: {purpose: step-and-subgroup, capability: apply, about: [grp.foundations.subgroups-of-cyclic], needs: [], world: C20,
-      load: 2, belief: A larger exponent gives a smaller subgroup.}
+    marks:
+      purpose: step-and-subgroup
+      capability: apply
+      about:
+      - grp.foundations.subgroups-of-cyclic
+      needs: []
+      world: C20
+      load: 2
+      belief: A larger exponent gives a smaller subgroup.
     form: choice
     many: true
     question: The element $g$ has order $20$. Which of these have the same powers as $g^8$?
@@ -42,13 +57,22 @@ piles:
       is $2$, and for $10$ it is $10$. Elements with the same powers are those whose exponents have the same greatest common
       divisor with $20$.
     lean:
-      status: open
+      status: certified
       path: lean/Arche/Drills/Items/SubgroupsOfCyclic.lean
       declaration: Arche.Drills.Items.SubgroupsOfCyclic.same_powers
-      scope: To be written.
+      scope: In every group, for g of order 20, g⁴ and g¹⁶ have the same powers as g⁸, and g² and g¹⁰ do not. In general
+        gᵃ and gᵇ have the same powers exactly when gcd(20, a) = gcd(20, b), for whole numbers a, b ≥ 0. Nothing is left
+        to judgement.
   - id: grp.foundations.subgroups-of-cyclic/both-at-once
-    marks: {purpose: step-and-subgroup, capability: apply, about: [grp.foundations.subgroups-of-cyclic], needs: [], world: C24,
-      load: 2, belief: In both means the greatest common divisor of the exponents.}
+    marks:
+      purpose: step-and-subgroup
+      capability: apply
+      about:
+      - grp.foundations.subgroups-of-cyclic
+      needs: []
+      world: C24
+      load: 2
+      belief: In both means the greatest common divisor of the exponents.
     form: choice
     question: The element $g$ has order $24$. Which powers of $g$ are powers of $g^4$ and also of $g^6$?
     options:
@@ -57,17 +81,25 @@ piles:
     - the powers of $g^{12}$
     - the powers of $g^{10}$
     answer: 2
-    explanation: The number of different powers is $6$ for $g^4$ and $4$ for $g^6$. The powers of $g^4$ are the $g^k$ with
-      $k$ a multiple of $4$, for $4$ divides $24$. In the same way for $6$. So $k$ has to be a multiple of $4$ and of $6$,
-      that is, of $12$. These are $e$ and $g^{12}$.
+    explanation: The powers of $g^4$ are the $g^k$ with $k$ a multiple of $4$, for $4$ divides $24$. In the same way for
+      $6$. So $k$ has to be a multiple of $4$ and of $6$, that is, of $12$. These are $e$ and $g^{12}$.
     lean:
-      status: open
+      status: certified
       path: lean/Arche/Drills/Items/SubgroupsOfCyclic.lean
       declaration: Arche.Drills.Items.SubgroupsOfCyclic.both_at_once
-      scope: To be written.
+      scope: In every group, for g of order 24, the common powers of g⁴ and g⁶ are the powers of g¹², which are e and g¹²
+        ≠ e. They are not the powers of g², of g²⁴ or of g¹⁰. The sizes 6 and 4 and the steps with multiples of 4, 6 and
+        12 are proved too.
   - id: grp.foundations.subgroups-of-cyclic/how-many-generate
-    marks: {purpose: step-and-subgroup, capability: apply, about: [grp.foundations.subgroups-of-cyclic], needs: [], world: C9,
-      load: 2, belief: A cyclic group has one generator.}
+    marks:
+      purpose: step-and-subgroup
+      capability: apply
+      about:
+      - grp.foundations.subgroups-of-cyclic
+      needs: []
+      world: C9
+      load: 2
+      belief: A cyclic group has one generator.
     form: choice
     question: A cyclic group has $9$ elements. How many of them have all the others as powers?
     options:
@@ -76,35 +108,50 @@ piles:
     - $6$
     - $8$
     answer: 2
-    explanation: If $g$ is one of them, then $g^k$ is another exactly when $k$ and $9$ have no common divisor except $1$.
+    explanation: If $g$ is one of them, then $g^k$ is one too exactly when $k$ and $9$ have no common divisor except $1$.
       For $k$ from $1$ to $9$ these are $1, 2, 4, 5, 7, 8$.
     lean:
-      status: open
+      status: certified
       path: lean/Arche/Drills/Items/SubgroupsOfCyclic.lean
       declaration: Arche.Drills.Items.SubgroupsOfCyclic.how_many_generate
-      scope: To be written.
+      scope: In every cyclic group with 9 elements exactly 6 elements have all the others as powers, so the other three
+        options are wrong. If g is one of them, gᵏ is one exactly when gcd(k, 9) = 1, the k from 1 to 9 are those listed,
+        and each element is gᵏ for exactly one of the k from 1 to 9.
 - name: one-for-each
   title: Exactly one
   show: 5
   note: '*Which half do you need?* The theorem says that there is a subgroup for each divisor, and that there is no second
-    one. Each half alone can hold in groups that are not cyclic. Ask what is used.'
+    one. These are two different statements. Ask in each drill which of them is used.'
   items:
   - id: grp.foundations.subgroups-of-cyclic/two-elements-of-order-five
-    marks: {purpose: one-for-each-divisor, capability: apply, about: [grp.foundations.subgroups-of-cyclic], needs: [], world: C100,
-      load: 1}
+    marks:
+      purpose: one-for-each-divisor
+      capability: apply
+      about:
+      - grp.foundations.subgroups-of-cyclic
+      needs: []
+      world: C100
+      load: 1
     form: yesno
     question: In a cyclic group with $100$ elements, $a$ and $b$ both have order $5$. Must $b$ be a power of $a$?
     answer: true
     explanation: The powers of $a$ form a subgroup with $5$ elements, and so do the powers of $b$. There is only one such
       subgroup.
     lean:
-      status: open
+      status: certified
       path: lean/Arche/Drills/Items/SubgroupsOfCyclic.lean
       declaration: Arche.Drills.Items.SubgroupsOfCyclic.two_elements_of_order_five
-      scope: To be written.
+      scope: In every cyclic group with 100 elements, any b of order 5 is a power of any a of order 5. The powers of each
+        form a subgroup with 5 elements, there is exactly one such subgroup, and elements of order 5 exist.
   - id: grp.foundations.subgroups-of-cyclic/how-many-subgroups
-    marks: {purpose: one-for-each-divisor, capability: apply, about: [grp.foundations.subgroups-of-cyclic], needs: [], world: C16,
-      load: 1}
+    marks:
+      purpose: one-for-each-divisor
+      capability: apply
+      about:
+      - grp.foundations.subgroups-of-cyclic
+      needs: []
+      world: C16
+      load: 1
     form: choice
     question: A cyclic group has $16$ elements. How many subgroups has it, itself and $\lbrace e \rbrace$ included?
     options:
@@ -113,15 +160,25 @@ piles:
     - $8$
     - $16$
     answer: 1
-    explanation: 'As many as $16$ has divisors: $1, 2, 4, 8, 16$. They lie one in the next.'
+    explanation: 'As many as $16$ has divisors: $1, 2, 4, 8, 16$. The subgroups lie one in the next.'
     lean:
-      status: open
+      status: certified
       path: lean/Arche/Drills/Items/SubgroupsOfCyclic.lean
       declaration: Arche.Drills.Items.SubgroupsOfCyclic.how_many_subgroups
-      scope: To be written.
+      scope: Every cyclic group with 16 elements has exactly 5 subgroups, so the other three options are wrong. There is
+        exactly one for each divisor 1, 2, 4, 8, 16, and a subgroup lies in another exactly when it has at most as many
+        elements.
   - id: grp.foundations.subgroups-of-cyclic/product-of-two
-    marks: {purpose: one-for-each-divisor, capability: recognise, about: [grp.foundations.subgroups-of-cyclic], needs: [
-        remainders], world: Z6xZ6, load: 2, belief: A product of cyclic groups is cyclic.}
+    marks:
+      purpose: one-for-each-divisor
+      capability: recognise
+      about:
+      - grp.foundations.subgroups-of-cyclic
+      needs:
+      - remainders
+      world: Z6xZ6
+      load: 2
+      belief: A product of cyclic groups is cyclic.
     form: yesno
     question: A group with $36$ elements consists of the pairs $(x, y)$ of remainders modulo $6$, added in each place. Is
       it cyclic?
@@ -129,13 +186,22 @@ piles:
     explanation: The pairs $(3, 0)$ and $(0, 3)$ both have order $2$. So there are two different subgroups with two elements.
       In a cyclic group there is only one.
     lean:
-      status: open
+      status: certified
       path: lean/Arche/Drills/Items/SubgroupsOfCyclic.lean
       declaration: Arche.Drills.Items.SubgroupsOfCyclic.product_of_two
-      scope: To be written.
+      scope: The group of pairs of remainders modulo 6 has 36 elements and is not cyclic. (3, 0) and (0, 3) have order 2
+        and generate two different subgroups with two elements, while every cyclic group with 36 elements has exactly one
+        such subgroup.
   - id: grp.foundations.subgroups-of-cyclic/few-solutions
-    marks: {purpose: one-for-each-divisor, capability: apply, about: [grp.foundations.subgroups-of-cyclic], needs: [], world: C45,
-      load: 2, belief: $x^d = e$ always has $d$ solutions.}
+    marks:
+      purpose: one-for-each-divisor
+      capability: apply
+      about:
+      - grp.foundations.subgroups-of-cyclic
+      needs: []
+      world: C45
+      load: 2
+      belief: $x^d = e$ always has $d$ solutions.
     form: choice
     question: A cyclic group has $45$ elements. How many of them satisfy $x^{6} = e$?
     options:
@@ -147,13 +213,22 @@ piles:
     explanation: Such an $x$ has an order that divides $6$, and it also divides $45$. So it divides $3$, and $x^3 = e$.
       This has exactly $3$ solutions, since $3$ divides $45$.
     lean:
-      status: open
+      status: certified
       path: lean/Arche/Drills/Items/SubgroupsOfCyclic.lean
       declaration: Arche.Drills.Items.SubgroupsOfCyclic.few_solutions
-      scope: To be written.
+      scope: In every cyclic group with 45 elements exactly 3 elements satisfy x⁶ = e, so the other three options are wrong.
+        The order of such an x divides 6, 45 and 3, and the solutions are those of x³ = e, which are 3 in number.
   - id: grp.foundations.subgroups-of-cyclic/all-proper-cyclic
-    marks: {purpose: one-for-each-divisor, capability: explain, about: [grp.foundations.subgroups-of-cyclic], needs: [permutations],
-      world: S3, load: 2, belief: The converse of the theorem holds with one half of its conclusion.}
+    marks:
+      purpose: one-for-each-divisor
+      capability: explain
+      about:
+      - grp.foundations.subgroups-of-cyclic
+      needs:
+      - permutations
+      world: S3
+      load: 2
+      belief: The converse of the theorem holds with one half of its conclusion.
     form: fault
     question: 'Someone wants to show: if a finite group has a subgroup for each divisor of its size, it is cyclic. Find
       the first line that does not follow.'
@@ -168,7 +243,10 @@ piles:
       of two things has the order $2$, and a cycle of all three the order $3$. No element has order $6$. The subgroup with
       $n$ elements is $G$ itself, and nothing says that a subgroup consists of the powers of one element.
     lean:
-      status: open
+      status: certified
       path: lean/Arche/Drills/Items/SubgroupsOfCyclic.lean
       declaration: Arche.Drills.Items.SubgroupsOfCyclic.all_proper_cyclic
-      scope: To be written.
+      scope: Lines 1 to 3 are proved to follow in every finite group. The permutations of three things have a subgroup for
+        each divisor of 6, but no subgroup with 6 elements consists of the powers of one element, and the group is not cyclic,
+        so line 4 does not follow. Line 5 is proved to follow from line 4. The orders and sizes of the explanation are proved.
+        That a line of the text follows from those before it is read off from these statements.

@@ -237,25 +237,28 @@ theorem equiv_int (S : AddSubgroup ℤ) (hS : S ≠ ⊥) : Nonempty (ℤ ≃+ S)
     mul_right_cancel₀ (Subtype.coe_ne_coe.2 h0) (by simpa using congrArg Subtype.val h)
   exact ⟨intCyclicAddEquiv⟩
 
-/-- `grp.homs.first-isomorphism#neighbours`: doubling on `ℤ` has the kernel `{0}` and the even numbers
-as values. Doubling on `ℤ/4` has two elements in the kernel and two values, and `ℤ/4` is not
-isomorphic to a product of two groups with two elements. In `ℤ` any two subgroups except `{0}` are
-isomorphic, and for each `n ≥ 1` there is a quotient (by such a subgroup) with `n` elements. -/
+/-- `grp.homs.first-isomorphism#neighbours`: the homomorphism from `ℤ` to `ℤ` that sends everything to
+`0` has the kernel `ℤ`; the quotient by it has one element, and is not isomorphic to `ℤ`. Doubling on
+`ℤ/4` has two elements in the kernel and two values, and `ℤ/4` is not isomorphic to a product of two
+groups with two elements. In `ℤ` any two subgroups except `{0}` are isomorphic, and for each `n ≥ 1`
+there is a quotient (by such a subgroup) with `n` elements. -/
 theorem neighbours :
-    (∃ f : ℤ →+ ℤ, (∀ x, f x = 2 * x) ∧ f.ker = ⊥ ∧ (f.range : Set ℤ) = {y | Even y}) ∧
+    (∃ f : ℤ →+ ℤ, (∀ x, f x = 0) ∧ f.ker = ⊤ ∧ Nat.card (ℤ ⧸ f.ker) = 1 ∧
+      IsEmpty (ℤ ⧸ f.ker ≃+ ℤ)) ∧
     (∃ f : ZMod 4 →+ ZMod 4, (∀ x, f x = 2 * x) ∧ Nat.card f.ker = 2 ∧ Nat.card f.range = 2) ∧
     (∀ (A B : Type*) [AddGroup A] [AddGroup B], Nat.card A = 2 → Nat.card B = 2 →
       IsEmpty (ZMod 4 ≃+ A × B)) ∧
     (∀ S T : AddSubgroup ℤ, S ≠ ⊥ → T ≠ ⊥ → Nonempty (S ≃+ T)) ∧
     (∀ n : ℕ, 1 ≤ n → ∃ S : AddSubgroup ℤ, S ≠ ⊥ ∧ Nat.card (ℤ ⧸ S) = n) := by
-  refine ⟨⟨AddMonoidHom.mulLeft 2, fun _ => rfl, ?_, ?_⟩,
+  refine ⟨⟨0, fun _ => rfl, AddMonoidHom.ker_zero, ?_, ⟨fun e => ?_⟩⟩,
     ⟨AddMonoidHom.mulLeft 2, fun _ => rfl, ?_, ?_⟩, fun A B _ _ hA hB => ⟨fun e => ?_⟩,
     fun S T hS hT => ?_, fun n hn => ⟨AddSubgroup.zmultiples (n : ℤ), ?_, ?_⟩⟩
-  · ext x
-    simp [AddMonoidHom.mem_ker]
-  · ext y
-    simp only [SetLike.mem_coe, AddMonoidHom.mem_range, AddMonoidHom.coe_mulLeft,
-      Set.mem_ofPred_eq, even_iff_exists_two_mul, eq_comm]
+  · rw [AddMonoidHom.ker_zero]
+    simp
+  · have : Subsingleton (ℤ ⧸ (0 : ℤ →+ ℤ).ker) := by
+      rw [AddMonoidHom.ker_zero]
+      exact QuotientAddGroup.subsingleton_quotient_top
+    exact not_subsingleton ℤ e.symm.injective.subsingleton
   · have : ((AddMonoidHom.mulLeft (2 : ZMod 4)).ker : Set (ZMod 4)) = ({0, 2} : Finset (ZMod 4)) := by
       ext x
       revert x

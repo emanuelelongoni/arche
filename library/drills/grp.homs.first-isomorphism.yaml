@@ -57,10 +57,14 @@ piles:
       sends just the positive numbers to $1$, and its values are the circle. The circle contains $i$, whose fourth power
       is $1$ but whose square is not. Neither of the other groups has such an element.
     lean:
-      status: open
+      status: certified
       path: lean/Arche/Drills/Items/FirstIsomorphism.lean
       declaration: Arche.Drills.Items.FirstIsomorphism.directions_of_numbers
-      scope: To be written.
+      scope: The quotient by the positive real numbers is isomorphic to the circle, and neither to the positive real numbers
+        nor to the real numbers except 0. The map z ↦ z/|z| is a homomorphism with exactly the positive numbers as kernel
+        and the whole circle as values, and two numbers lie in the same coset exactly when it gives them the same value.
+        The number i lies in the circle and has fourth power 1 and square -1; in the other two groups every element with
+        fourth power 1 has square 1.
   - id: grp.homs.first-isomorphism/which-map-shows-it
     marks:
       purpose: name-the-quotient
@@ -97,8 +101,8 @@ piles:
 - name: sizes
   title: How large can it be?
   show: 3
-  note: '*Look from both sides.* The group of values is a copy of a quotient of $G$, and it is a subgroup of $H$. Each of
-    the two facts says something about its size.'
+  note: '*Look from both sides.* For a homomorphism from $G$ to $H$ the group of values is a copy of a quotient of $G$,
+    and it is a subgroup of $H$. Each of the two facts says something about its size.'
   items:
   - id: grp.homs.first-isomorphism/common-divisors
     marks:
@@ -249,7 +253,10 @@ piles:
       a group with two elements $e$, $a$ to its product with itself there are the maps that send $a$ to $(a, e)$ and to
       $(e, a)$. Both have the kernel $\lbrace e \rbrace$.
     lean:
-      status: open
+      status: certified
       path: lean/Arche/Drills/Items/FirstIsomorphism.lean
       declaration: Arche.Drills.Items.FirstIsomorphism.same_kernel
-      scope: To be written.
+      scope: For all groups, two homomorphisms from G to H with the same kernel have isomorphic groups of values, since
+        both are isomorphic to G divided by the kernel. For every group with two elements the two maps to its product with
+        itself are homomorphisms with trivial kernel and different values, so the groups of values need not be the same
+        subgroup of H.

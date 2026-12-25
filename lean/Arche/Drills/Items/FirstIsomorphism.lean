@@ -94,65 +94,123 @@ def positives : Subgroup ℝˣ where
   mul_mem' {a b} ha hb := by simpa using mul_pos ha hb
   inv_mem' {a} ha := by simpa using ha
 
-/-- The absolute value `z ↦ |z|`, a homomorphism from the complex numbers except `0` to the positive real
-numbers. -/
-noncomputable def length : ℂˣ →* positives where
-  toFun z := ⟨.mk0 ‖(z : ℂ)‖ (norm_ne_zero_iff.2 z.ne_zero), norm_pos_iff.2 z.ne_zero⟩
-  map_one' := by ext; simp
-  map_mul' x y := by ext; simp
+/-- The positive real numbers, as a subgroup of the complex numbers except `0` under multiplication. -/
+def positiveReals : Subgroup ℂˣ where
+  carrier := {z | ∃ r : ℝ, 0 < r ∧ (z : ℂ) = r}
+  one_mem' := ⟨1, one_pos, by simp⟩
+  mul_mem' := by
+    rintro a b ⟨r, hr, ha⟩ ⟨s, hs, hb⟩
+    exact ⟨r * s, mul_pos hr hs, by simp [ha, hb]⟩
+  inv_mem' := by
+    rintro a ⟨r, hr, ha⟩
+    exact ⟨r⁻¹, inv_pos.2 hr, by simp [ha]⟩
 
-/-- Among the positive real numbers only `1` has the square `1`. -/
-theorem positives_square (x : positives) (h : x ^ 2 = 1) : x = 1 := by
-  obtain ⟨x, hx⟩ := x
-  have h' : (x : ℝ) ^ 2 = 1 := congrArg (fun z : positives => ((z : ℝˣ) : ℝ)) h
-  have : (x : ℝ) = 1 := (pow_eq_one_iff_of_nonneg (le_of_lt hx) two_ne_zero).1 h'
-  ext; exact this
-
-/-- Drill `grp.homs.first-isomorphism/lengths-of-numbers`. The quotient of the complex numbers except `0` by
-the circle is isomorphic to the group of positive real numbers, and neither to the circle nor to the real
-numbers except `0`. The absolute value is a homomorphism, its kernel is the circle, and its values are all
-positive real numbers. In the circle and in the real numbers except `0`, the element `-1` is not `1` and has
-the square `1`; among the positive numbers only `1` has the square `1`. -/
-theorem lengths_of_numbers :
-    (¬ Nonempty (ℂˣ ⧸ circle ≃* circle) ∧ Nonempty (ℂˣ ⧸ circle ≃* positives) ∧
-      ¬ Nonempty (ℂˣ ⧸ circle ≃* ℝˣ)) ∧
-    ((∀ z : ℂˣ, ((length z : ℝˣ) : ℝ) = ‖(z : ℂ)‖) ∧ (∀ z w : ℂ, ‖z * w‖ = ‖z‖ * ‖w‖) ∧
-      length.ker = circle ∧ Function.Surjective length) ∧
-    ((∃ z : circle, ((z : ℂˣ) : ℂ) = -1 ∧ z ≠ 1 ∧ z ^ 2 = 1) ∧
-      ((-1 : ℝˣ) ≠ 1 ∧ (-1 : ℝˣ) ^ 2 = 1) ∧ ∀ x : positives, x ^ 2 = 1 → x = 1) := by
-  have surj : Function.Surjective length := by
-    rintro ⟨x, hx⟩
-    refine ⟨.mk0 ((x : ℝ) : ℂ) (by exact_mod_cast x.ne_zero), ?_⟩
+/-- The subgroup of the positive real numbers among the complex numbers except `0` is isomorphic to the
+subgroup of the positive real numbers among the real numbers except `0`: it is the same group. -/
+theorem positiveReals_equiv : Nonempty (positives ≃* positiveReals) := by
+  let f : positives →* ℂˣ := (Units.map (Complex.ofRealHom : ℝ →* ℂ)).comp positives.subtype
+  have hf : ∀ x : positives, (f x : ℂ) = (((x : ℝˣ) : ℝ) : ℂ) := fun _ => rfl
+  have inj : Function.Injective f := fun x y h => by
+    have : (((x : ℝˣ) : ℝ) : ℂ) = (((y : ℝˣ) : ℝ) : ℂ) := congrArg Units.val h
     ext
-    change ‖((x : ℝ) : ℂ)‖ = x
-    rw [Complex.norm_real]
-    exact abs_of_pos hx
-  have ker : length.ker = circle := by
+    exact_mod_cast this
+  have ran : f.range = positiveReals := by
     ext z
-    rw [MonoidHom.mem_ker, Subtype.ext_iff, Units.ext_iff]
-    rfl
-  have iso : ℂˣ ⧸ circle ≃* positives :=
+    constructor
+    · rintro ⟨x, rfl⟩
+      exact ⟨((x : ℝˣ) : ℝ), x.2, hf x⟩
+    · rintro ⟨r, hr, hz⟩
+      exact ⟨⟨.mk0 r hr.ne', hr⟩, Units.ext hz.symm⟩
+  exact ⟨(MonoidHom.ofInjective inj).trans (MulEquiv.subgroupCongr ran)⟩
+
+/-- The direction `z ↦ z / |z|`, a homomorphism from the complex numbers except `0` to the circle. -/
+noncomputable def direction : ℂˣ →* circle where
+  toFun z := ⟨.mk0 ((z : ℂ) / (‖(z : ℂ)‖ : ℝ))
+    (div_ne_zero z.ne_zero (by exact_mod_cast norm_ne_zero_iff.2 z.ne_zero)), by
+      change ‖(z : ℂ) / (‖(z : ℂ)‖ : ℝ)‖ = 1
+      rw [norm_div, Complex.norm_real, norm_norm, div_self (norm_ne_zero_iff.2 z.ne_zero)]⟩
+  map_one' := by ext; simp
+  map_mul' x y := by
+    ext
+    simp [mul_div_mul_comm]
+
+/-- The number `i`, as a member of the group of complex numbers except `0`. -/
+noncomputable def i : ℂˣ := .mk0 Complex.I Complex.I_ne_zero
+
+/-- The square of `i` is `-1`. -/
+theorem i_mul_i : i * i = -1 := by ext; simp [i]
+
+/-- A real number except `0` whose fourth power is `1` has the square `1`. -/
+theorem real_fourth_power (x : ℝˣ) (h : x ^ 4 = 1) : x ^ 2 = 1 := by
+  have h' : (x : ℝ) ^ 4 = 1 := by simpa using congrArg Units.val h
+  ext
+  rw [Units.val_pow_eq_pow_val, Units.val_one]
+  nlinarith [sq_nonneg (x : ℝ)]
+
+/-- Drill `grp.homs.first-isomorphism/directions-of-numbers`. The quotient of the complex numbers except `0`
+by the positive real numbers is isomorphic to the circle, and neither to the group of positive real numbers
+nor to the group of real numbers except `0`. The map `z ↦ z / |z|` is a homomorphism, two numbers lie in the
+same coset exactly when it sends them to the same value, it sends just the positive real numbers to `1`, and
+its values are the whole circle. The circle contains `i`, with `i⁴ = 1` and `i² ≠ 1`. In the other two groups
+every element with the fourth power `1` has the square `1`. -/
+theorem directions_of_numbers :
+    (Nonempty (ℂˣ ⧸ positiveReals ≃* circle) ∧ ¬ Nonempty (ℂˣ ⧸ positiveReals ≃* positiveReals) ∧
+      ¬ Nonempty (ℂˣ ⧸ positiveReals ≃* ℝˣ)) ∧
+    ((∀ z : ℂˣ, ((direction z : ℂˣ) : ℂ) = (z : ℂ) / (‖(z : ℂ)‖ : ℝ)) ∧
+      (∀ z w : ℂˣ, z • (positiveReals : Set ℂˣ) = w • (positiveReals : Set ℂˣ) ↔
+        direction z = direction w) ∧
+      direction.ker = positiveReals ∧ Function.Surjective direction) ∧
+    ((∃ z : circle, ((z : ℂˣ) : ℂ) = Complex.I ∧ z ^ 4 = 1 ∧ z ^ 2 ≠ 1) ∧
+      (∀ x : positiveReals, x ^ 4 = 1 → x ^ 2 = 1) ∧ ∀ x : ℝˣ, x ^ 4 = 1 → x ^ 2 = 1) := by
+  have hd : ∀ z : ℂˣ, ((direction z : ℂˣ) : ℂ) = (z : ℂ) / (‖(z : ℂ)‖ : ℝ) := fun _ => rfl
+  have surj : Function.Surjective direction := by
+    rintro ⟨z, hz⟩
+    have hz' : ‖(z : ℂ)‖ = 1 := hz
+    refine ⟨z, ?_⟩
+    ext
+    rw [hd, hz']
+    simp
+  have ker : direction.ker = positiveReals := by
+    ext z
+    have h0 : ((‖(z : ℂ)‖ : ℝ) : ℂ) ≠ 0 := by exact_mod_cast norm_ne_zero_iff.2 z.ne_zero
+    rw [MonoidHom.mem_ker, Subtype.ext_iff, Units.ext_iff, hd]
+    change (z : ℂ) / (‖(z : ℂ)‖ : ℝ) = 1 ↔ ∃ r : ℝ, 0 < r ∧ (z : ℂ) = r
+    rw [div_eq_one_iff_eq h0]
+    constructor
+    · exact fun h => ⟨_, norm_pos_iff.2 z.ne_zero, h⟩
+    · rintro ⟨r, hr, h⟩
+      rw [h, Complex.norm_real, Real.norm_of_nonneg hr.le]
+  have cosets : ∀ z w : ℂˣ, z • (positiveReals : Set ℂˣ) = w • (positiveReals : Set ℂˣ) ↔
+      direction z = direction w := by
+    intro z w
+    rw [← ker, leftCoset_eq_iff, MonoidHom.mem_ker, map_mul, map_inv, inv_mul_eq_one]
+  have iso : ℂˣ ⧸ positiveReals ≃* circle :=
     (QuotientGroup.quotientMulEquivOfEq ker.symm).trans
-      (QuotientGroup.quotientKerEquivOfSurjective length surj)
-  have circ : ∃ z : circle, ((z : ℂˣ) : ℂ) = -1 ∧ z ≠ 1 ∧ z ^ 2 = 1 := by
-    refine ⟨⟨-1, by change ‖((-1 : ℂˣ) : ℂ)‖ = 1; simp⟩, by simp, fun h => ?_, ?_⟩
-    · have : (-1 : ℂ) = 1 := congrArg (fun z : circle => ((z : ℂˣ) : ℂ)) h
+      (QuotientGroup.quotientKerEquivOfSurjective direction surj)
+  have circ : ∃ z : circle, ((z : ℂˣ) : ℂ) = Complex.I ∧ z ^ 4 = 1 ∧ z ^ 2 ≠ 1 := by
+    refine ⟨⟨i, by change ‖Complex.I‖ = 1; simp⟩, rfl, ?_, fun h => ?_⟩
+    · ext
+      change Complex.I ^ 4 = 1
+      exact Complex.I_pow_four
+    · have : Complex.I ^ 2 = 1 := congrArg (fun z : circle => ((z : ℂˣ) : ℂ)) h
+      rw [Complex.I_sq] at this
       norm_num at this
-    · ext; simp
-  have real : (-1 : ℝˣ) ≠ 1 ∧ (-1 : ℝˣ) ^ 2 = 1 := by
-    refine ⟨fun h => ?_, by simp⟩
-    have : (-1 : ℝ) = 1 := congrArg Units.val h
-    norm_num at this
-  refine ⟨⟨?_, ⟨iso⟩, ?_⟩, ⟨fun z => rfl, fun z w => norm_mul z w, ker, surj⟩, circ, real,
-    positives_square⟩
-  · rintro ⟨f⟩
-    obtain ⟨z, -, h1, h2⟩ := circ
-    let g := f.symm.trans iso
-    exact h1 ((map_eq_one_iff g g.injective).1 (positives_square _ (by rw [← map_pow, h2, map_one])))
-  · rintro ⟨f⟩
-    let g := f.symm.trans iso
-    exact real.1 ((map_eq_one_iff g g.injective).1
-      (positives_square _ (by rw [← map_pow, real.2, map_one])))
+  have pos : ∀ x : positiveReals, x ^ 4 = 1 → x ^ 2 = 1 := by
+    obtain ⟨e⟩ := positiveReals_equiv
+    intro x h
+    have h1 : (e.symm x) ^ 4 = 1 := by rw [← map_pow, h, map_one]
+    have h2 : (e.symm x) ^ 2 = 1 := Subtype.ext (real_fourth_power _ (congrArg Subtype.val h1))
+    exact e.symm.injective (by rw [map_pow, h2, map_one])
+  have no : ∀ (A : Type) [Group A], (∀ x : A, x ^ 4 = 1 → x ^ 2 = 1) →
+      ¬ Nonempty (ℂˣ ⧸ positiveReals ≃* A) := by
+    rintro A _ hA ⟨f⟩
+    obtain ⟨z, -, h4, h2⟩ := circ
+    let g := iso.symm.trans f
+    exact h2 (g.injective (by
+      rw [map_pow, map_one]
+      exact hA _ (by rw [← map_pow, h4, map_one])))
+  exact ⟨⟨⟨iso⟩, no _ pos, no _ real_fourth_power⟩, ⟨hd, cosets, ker, surj⟩, circ, pos,
+    real_fourth_power⟩
 
 /-- The subgroup `{1, -1}` of the real numbers except `0` under multiplication. -/
 def signs : Subgroup ℝˣ where
@@ -398,12 +456,6 @@ theorem too_small_a_subgroup :
     exact absurd (Subgroup.mem_bot.1 m) (by decide)
   · exact (trivial_kernel_example (Multiplicative ℤ) (Multiplicative ℤ)).2.2 inferInstance (h _ _ 1 ⊥ bot_le)
 
-/-- The number `i`, as a member of the group of complex numbers except `0`. -/
-noncomputable def i : ℂˣ := .mk0 Complex.I Complex.I_ne_zero
-
-/-- The square of `i` is `-1`. -/
-theorem i_mul_i : i * i = -1 := by ext; simp [i]
-
 /-- The numbers `1, -1, i, -i` under multiplication. -/
 noncomputable def fourth : Subgroup ℂˣ where
   carrier := {1, -1, i, -i}
@@ -485,24 +537,25 @@ theorem two_copies (C : Type*) [Group C] (hC : Nat.card C = 2) : ∃ f g : C →
   obtain ⟨a, ha⟩ := h.subset ⟨c, rfl⟩
   exact hc (congrArg Prod.fst ha).symm
 
-/-- Drill `grp.homs.first-isomorphism/one-value-group-two-kernels`. Two homomorphisms from `G` to `H` with the
-same kernel need not have the same values. Their groups of values are always isomorphic, since both are
-isomorphic to `G/K`. The example works for every group `C` with two elements: `a ↦ (a, e)` and `a ↦ (e, a)`
-are homomorphisms from `C` to `C × C`, both have the kernel `{e}`, and their values differ. -/
-theorem one_value_group_two_kernels :
-    (¬ ∀ (G H : Type) [Group G] [Group H] (f g : G →* H), f.ker = g.ker → Set.range f = Set.range g) ∧
+/-- Drill `grp.homs.first-isomorphism/same-kernel`. If two homomorphisms from `G` to `H` have the same
+kernel, then their groups of values are isomorphic, since both are isomorphic to `G` divided by this kernel.
+The values themselves need not be the same subgroup of `H`. The example works for every group `C` with two
+elements: `a ↦ (a, e)` and `a ↦ (e, a)` are homomorphisms from `C` to `C × C`, both have the kernel `{e}`, and
+their values differ. -/
+theorem same_kernel :
     (∀ (G H : Type*) [Group G] [Group H] (f g : G →* H), f.ker = g.ker →
-      Nonempty (G ⧸ f.ker ≃* f.range) ∧ Nonempty (G ⧸ f.ker ≃* g.range) ∧
-      Nonempty (f.range ≃* g.range)) ∧
+      Nonempty (f.range ≃* g.range) ∧
+      Nonempty (G ⧸ f.ker ≃* f.range) ∧ Nonempty (G ⧸ f.ker ≃* g.range)) ∧
+    (¬ ∀ (G H : Type) [Group G] [Group H] (f g : G →* H), f.ker = g.ker → f.range = g.range) ∧
     (∀ (C : Type*) [Group C], Nat.card C = 2 → ∃ f g : C →* C × C,
       (∀ a, f a = (a, 1)) ∧ (∀ a, g a = (1, a)) ∧ f.ker = ⊥ ∧ g.ker = ⊥ ∧
       Set.range f ≠ Set.range g) := by
-  refine ⟨fun h => ?_, fun G H _ _ f g h => ?_,
-    fun C _ hC => two_copies C hC⟩
-  · obtain ⟨f, g, -, -, hf, hg, hne⟩ := two_copies (Multiplicative (ZMod 2)) (by simp)
-    exact hne (h _ _ f g (hf.trans hg.symm))
+  refine ⟨fun G H _ _ f g h => ?_, fun h => ?_, fun C _ hC => two_copies C hC⟩
   · have e1 := QuotientGroup.quotientKerEquivRange f
     have e2 := (QuotientGroup.quotientMulEquivOfEq h).trans (QuotientGroup.quotientKerEquivRange g)
-    exact ⟨⟨e1⟩, ⟨e2⟩, ⟨e1.symm.trans e2⟩⟩
+    exact ⟨⟨e1.symm.trans e2⟩, ⟨e1⟩, ⟨e2⟩⟩
+  · obtain ⟨f, g, -, -, hf, hg, hne⟩ := two_copies (Multiplicative (ZMod 2)) (by simp)
+    refine hne ?_
+    rw [← MonoidHom.coe_range, ← MonoidHom.coe_range, h _ _ f g (hf.trans hg.symm)]
 
 end Arche.Drills.Items.FirstIsomorphism

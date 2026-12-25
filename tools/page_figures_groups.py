@@ -235,7 +235,7 @@ with Fig("leftover", 92) as f:
     for j in range(k + 1):
         f.dot(X + S * j, Y, "c", 1.8)
     for j in range(k, m - 1, -m):
-        f.arrow(X + S * j, Y - 5, X + S * (j - m), Y - 5, bend=-16, cut=(2, 2))
+        f.arrow(X + S * j, Y - 7, X + S * (j - m), Y - 7, bend=24, cut=(3, 3))
     for j, s in ((0, "0"), (k % m, "_r_"), (m, "_m_"), (k, "_k_")):
         f.dot(X + S * j, Y, "b" if s == "_r_" else "a", 4.6)
         f.text(X + S * j, Y + 24, s, size=13)

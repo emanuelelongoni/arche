@@ -90,7 +90,7 @@ export function Answer({ id, title, size = "proof", signs, question, name = "sol
             <span role="status">{told || (some ? "Kept as you write." : "")}</span>
           </p>
           {open && <p className="answer__note">For a review, your words are sent to Anthropic, whose model reads them. To have your handwriting read, a picture of it is sent there too. Your name is not sent.</p>}
-          {review && <Review key={review.id} review={review} now={words} hand={answer.hand} />}
+          {review && <Review key={review.id} review={review} now={words} answer={answer} />}
         </div>
       )}
     </details>

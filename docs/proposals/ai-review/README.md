@@ -16,6 +16,7 @@ The proposal: a signed-in reader asks for a review of a written answer, and a mo
 - `fault`: the passage, quoted exactly, or what is `missing`; and why.
 - `must_not_object`: for a sound answer by another route, the objection that a careless reviewer would make.
 - `either: true`: whether the fault is a gap or an error can be argued, so that is not counted.
+- `slips`: in `slips.yaml`, passages with a slip of the pen that a teacher would mend in passing. They do not make an answer faulty.
 - `by`: for an answer from real study, an invented name.
 - `by_hand: true`: the passage of the fault has another fault too, so an objection to it proves nothing and a person reads it.
 
@@ -30,6 +31,7 @@ None of this is shown to the reviewer. Besides the question and the good answer 
 | Fault placed rightly | Among the faults found, those whose quoted passage overlaps ours. |
 | Error or gap as we do | Among the faults placed rightly, those where the outcome is our label. Answers marked `either` are left out. |
 | Not alike in all runs | Answers that were not judged alike in all runs. |
+| Slips mended | Of the slips we put in, those that the reviewer mends. Whatever else it takes for a slip is listed, for a person to read. A fault that it takes for a slip counts as missed. |
 | Cost and time | From the usage that each reply reports. |
 
 A program counts what it can: no objection to a faulty answer is a miss, and an objection to the passage we quote is a find. Every other objection to a faulty answer is listed for a person to read, since it may name our fault in other words, or a fault we did not see.
@@ -43,7 +45,7 @@ In `web/`, after `npm ci`:
 ```sh
 node scripts/eval-review.mjs                        # sends nothing: shows a request and what the whole would cost
 node scripts/eval-review.mjs --go --set cases       # Claude Sonnet 5.6 as on the site, three runs, stops at $5
-node scripts/eval-review.mjs --compare --go         # six ways of asking, two runs each, stops at $30
+node scripts/eval-review.mjs --compare --go         # seven ways of asking, two runs each, stops at $30
 ```
 
 It uses the key in `ANTHROPIC_API_KEY`, or the sign-in of `ant auth login`. Run it on your own computer and not in a cloud session, where every session of the environment could read the key. The report is written to `web/.evals/`, which git ignores. Only Claude's models are connected so far.
@@ -80,6 +82,14 @@ Opus 5.6, which wrote the answers, read every objection that the program could n
 - **Not mended:** "C₂ is a group of order 4", in the answer from real study. With the new rules and the text, one run took it for a slip of the pen and mentioned it inside a gap, and the other did not mention it.
 - **Two objections can be argued.** The exercise on trees says "write the count of the pieces out in full", and a proof by another route was objected to because it does not.
 - **Not measured:** the new rules without the text on `cases.yaml`.
+
+## Changed since, and not measured yet
+
+Later on 25 December the rules were changed again. A review is now shown as red marks on the answer, so the notes are to be short, as in a margin, and slips of the pen are mended without being held against the answer. The risk is that an error is taken for a slip: `slips.yaml` has three errors that look like slips, and `cases.yaml` has "C₂ is a group of order 4". No model has been run on these rules. To measure them:
+
+```sh
+node scripts/eval-review.mjs --go --set all --runs 2
+```
 
 ## What such a set can and cannot show
 

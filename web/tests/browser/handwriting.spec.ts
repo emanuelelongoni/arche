@@ -120,7 +120,8 @@ test("handwriting is read, put right, confirmed and reviewed, and a remark shows
   await button("Ask for a review").click();
   const review = place(page).getByLabel("Review", { exact: true });
   await expect(review).toContainText("Something seems to be wrong.");
-  await expect(review.locator("blockquote svg.handview > path")).toHaveCount(2);
+  await expect(review.locator(".mark--error svg.handview > path")).toHaveCount(2);
+  await expect(review.locator(".paper svg.handview")).toHaveCount(2);;
   await expect(review).not.toContainText("changed your answer since");
 
   // A new line: the review is of what stood there, and what was put right by hand is not read anew.

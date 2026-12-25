@@ -36,6 +36,7 @@ const claude = (body) => {
   if (!fit) return [400, { type: "error", error: { type: "invalid_request_error", message: "not the request that was expected" } }];
   const remarks = ask.includes("4 elements every element") ? [
     { kind: "error", quote: "every element  has order $2$", text: 'What of $\\mathbb{Z}/4$? <img src=x onerror="window.broken=1"> $\\kern-9999em x$ [a](javascript:window.broken=1)' },
+    { kind: "slip", quote: "a group with 4 elements", text: "", fix: "a group with four elements" },
     { kind: "gap", quote: "words that are not in the answer", text: "This is not shown." },
   ] : [];
   return streamed(body, ask.includes("break the form") ? "{" : JSON.stringify({ remarks, judged: true }));

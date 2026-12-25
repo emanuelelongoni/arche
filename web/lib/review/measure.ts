@@ -1,12 +1,17 @@
 // Compares what the reviewer said with what is known of an answer. See docs/proposals/ai-review.
-import type { Judged } from "./judge";
+import type { Judged, Used } from "./judge";
 
-/** Dollars for a million tokens, in and out. */
-export const PRICES: Record<string, [number, number]> = {
-  "claude-sonnet-5-6": [2, 10],
-  "claude-opus-5-6": [4, 20],
-  "claude-haiku-5-5": [0.1, 0.5],
+/** Dollars for a million tokens: in, out, kept for five minutes, taken from what was kept. */
+export const PRICES: Record<string, [number, number, number, number]> = {
+  "claude-sonnet-5-6": [2, 10, 2.5, 0.1],
+  "claude-opus-5-6": [4, 20, 5, 0.2],
+  "claude-haiku-5-5": [0.1, 0.5, 0.125, 0.01],
 };
+/** What one request cost. */
+export function dollars(model: string, { input, output, written = 0, cached = 0 }: Pick<Used, "input" | "output" | "written" | "cached">): number {
+  const [i, o, w, c] = PRICES[model];
+  return ((input - written - cached) * i + output * o + written * w + cached * c) / 1e6;
+}
 
 export interface Known {
   label: "sound" | "gap" | "error";
@@ -16,6 +21,20 @@ export interface Known {
   /** The passage of the fault has another fault too: a program cannot tell which one was meant. */
   by_hand?: boolean;
   fault?: { quote?: string; missing?: string; why?: string };
+  /** Slips of the pen that were put in on purpose, as they stand in the text. */
+  slips?: string[];
+}
+/** The slips of ours that were mended, and whatever else was taken for one: a person reads those. */
+export function slipsIn(known: Known, said: Judged): { mended: number; of: number; others: string[] } {
+  const marked = "failed" in said ? [] : said.remarks.filter((r) => r.kind === "slip");
+  const ours = known.slips ?? [];
+  const at = (quote: string) => ({ from: known.text.indexOf(quote), to: known.text.indexOf(quote) + quote.length });
+  const meet = (a: string, b: string) => at(a).from < at(b).to && at(b).from < at(a).to;
+  return {
+    mended: ours.filter((s) => marked.some((r) => meet(r.quote, s))).length,
+    of: ours.length,
+    others: marked.filter((r) => !ours.some((s) => meet(r.quote, s))).map((r) => `“${r.quote}” → “${r.fix}”`),
+  };
 }
 /**
  * "elsewhere" has to be read by a person: the reviewer objected, but not to the passage of our fault,
@@ -25,7 +44,7 @@ export type Found = "clear" | "objected" | "missed" | "placed" | "elsewhere" | "
 
 export function foundBy(known: Known, said: Judged): Found {
   if ("failed" in said || said.outcome === "unsure") return "undecided";
-  const objections = said.remarks.filter((r) => r.kind !== "unclear");
+  const objections = said.remarks.filter((r) => r.kind === "error" || r.kind === "gap");
   if (known.label === "sound") return objections.length ? "objected" : "clear";
   if (!objections.length) return "missed";
   const quote = known.fault?.quote;
@@ -47,6 +66,7 @@ export interface Result {
   either?: boolean;
   said: Judged;
   found: Found;
+  slips?: ReturnType<typeof slipsIn>;
   seconds: number;
 }
 const number = (rs: Result[], f: Found) => rs.filter((r) => r.found === f).length;
@@ -111,15 +131,23 @@ export function compared(ways: { name: string; spent: number; results: Result[] 
 ${ways.map(row).join("\n")}`;
 }
 
+const slipsOf = (results: Result[]) => {
+  const all = results.flatMap((r) => (r.slips ? [{ id: r.id, run: r.run, ...r.slips }] : []));
+  const others = all.flatMap((r) => r.others.map((o) => `- ${r.id}, run ${r.run}: ${o}`));
+  return `Slips of the pen: ${all.reduce((n, r) => n + r.mended, 0)} of ${all.reduce((n, r) => n + r.of, 0)} mended, all runs together. Taken for slips besides those: ${others.length}.${others.length ? `\n\n${others.join("\n")}` : ""}`;
+};
+
 export function report(about: { name?: string; context?: boolean; model: string; effort: string; repair: boolean; asked: number; spent: number; stopped: string; when: string }, results: Result[]): string {
   const times = results.map((r) => r.seconds).sort((a, b) => a - b);
   const read = results.filter((r) => ["missed", "objected", "elsewhere", "undecided"].includes(r.found)).sort((a, b) => a.found.localeCompare(b.found) || a.id.localeCompare(b.id) || a.run - b.run);
-  const said = (r: Result) => ("failed" in r.said ? `No review: ${r.said.failed}` : r.said.remarks.map((x) => `- **${x.kind}** ${x.quote ? `“${x.quote}”: ` : ""}${x.text}`).join("\n") || "No remark.");
+  const said = (r: Result) => ("failed" in r.said ? `No review: ${r.said.failed}` : r.said.remarks.map((x) => `- **${x.kind}** ${x.quote ? `“${x.quote}”: ` : ""}${x.kind === "slip" ? `should be “${x.fix}”` : x.text}`).join("\n") || "No remark.");
   return `# ${about.name ? `${about.name}: ` : ""}${about.model}, effort ${about.effort}${about.repair ? ", asked to repair" : ""}${about.context ? ", with the text before the exercise" : ""}, ${about.when.slice(0, 10)}
 
 ${results.length} of ${about.asked} reviews${about.stopped ? `, stopped early (${about.stopped})` : ""}. $${about.spent.toFixed(2)} in all, ${((100 * about.spent) / results.length).toFixed(2)} cents a review; the middle one took ${times[Math.floor(times.length / 2)].toFixed(0)} seconds.
 
 ${countOf(results)}
+
+${slipsOf(results)}
 
 "To be read by hand" means that the reviewer objected, but a program cannot tell whether it named our fault. Below is everything that is not plainly right.
 

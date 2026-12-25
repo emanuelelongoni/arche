@@ -2,11 +2,14 @@
 // answer and what an answer must have are found on the server by the id (lib/review/exercise.ts).
 
 export interface Remark {
-  kind: "error" | "gap" | "unclear";
+  /** A slip of the pen is mended in passing and never counts against the answer. */
+  kind: "error" | "gap" | "unclear" | "slip";
   /** The passage it is about, exactly as in the answer; empty when something is missing altogether. */
   quote: string;
-  /** Words with LaTeX between dollar signs. */
+  /** Words with LaTeX between dollar signs; empty for a slip. */
   text: string;
+  /** For a slip only: the passage as it should be. */
+  fix?: string;
 }
 /** Never "correct": that no fault was found does not mean that there is none. */
 export type Outcome = "none" | "gap" | "error" | "unsure";

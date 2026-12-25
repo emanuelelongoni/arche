@@ -4,6 +4,7 @@ import { test } from "node:test";
 import { parse } from "yaml";
 import { exercise } from "../../lib/review/exercise.ts";
 import { askFor, checked, passage } from "../../lib/review/judge.ts";
+import { markedUp } from "../../lib/study/marked.ts";
 import { compared, countOf, foundBy, type Known } from "../../lib/review/measure.ts";
 
 const used = { model: "m", input: 1, output: 1 };
@@ -76,4 +77,41 @@ test("ways of asking are compared run by run, and an arguable label is not count
   const one = (id: string, run: number, outcome: "error" | "gap", either = false) => ({ id, exercise: "e", run, label: "error" as const, either, said: said(outcome), found: "placed" as const, seconds: 2 });
   const table = compared([{ name: "A", spent: 0.04, results: [one("a", 1, "error"), one("b", 1, "gap"), one("c", 1, "gap", true), { ...one("a", 2, "error"), found: "missed" as const }] }]);
   assert.match(table, /\| A \| 0, 1 \| 0, 0 \| 3 \| 0, 0 \| 0 \| 1\/2, 0\/0 \| 0, 0 \| 1 \| 1\.00 \| 2 \|/);
+});
+
+test("a slip is mended and has no weight, and one that rewrites the answer is dropped", () => {
+  const source = "By defintion $xy = yz$, so they commute.";
+  const slip = (quote: string, fix: string) => ({ kind: "slip" as const, quote, text: "Look here", fix });
+  assert.deepEqual(checked(source, { judged: true, remarks: [slip("By defintion", "By definition")] }), { outcome: "none", remarks: [{ kind: "slip", quote: "By defintion", text: "", fix: "By definition" }] });
+  for (const bad of [slip("not there", "x"), slip("By", ""), slip("By", "By"), slip("By", "x".repeat(60))]) assert.deepEqual(checked(source, { judged: true, remarks: [bad] }), { outcome: "none", remarks: [] });
+});
+
+const words = (html: string) => html.replace(/<span class="katex-html"[\s\S]*$/, "").replace(/<[^>]+>/g, "");
+const shape = (m: ReturnType<typeof markedUp>) => m.blocks.map((b) => (b.type === "ink" ? ["ink"] : b.parts.map((p) => (p.type === "note" ? `#${p.of}` : p.type === "slip" ? `~${words(p.was)}>${words(p.now)}~` : p.mark ? `[${p.mark} ${words(p.html)}]` : words(p.html)))));
+
+test("the marks stand in the answer where the passages are, and nothing of it is lost", () => {
+  const source = "Let us see the the first case. It is clear.\n\nNow a secnd one follows, and al is done.";
+  const m = markedUp(source, [
+    { kind: "gap", quote: "It is clear.", text: "Why?" },
+    { kind: "error", quote: "a secnd one follows", text: "No." },
+    { kind: "gap", quote: "", text: "The third case?" },
+    { kind: "slip", quote: "the the first", text: "", fix: "the first" },
+    { kind: "slip", quote: "a secnd one", text: "", fix: "a second one" },
+    { kind: "slip", quote: "and al is", text: "", fix: "and all is" },
+  ]);
+  assert.deepEqual(m.atEnd, [2]);
+  assert.deepEqual(shape(m), [
+    ["Let us see the ", "~the>~", " first case. ", "[gap It is clear.]", "#0"],
+    ["Now ", "[error a ]", "~secnd>second~", "[error  one follows]", "#1", ", and ", "~al>all~", " is done."],
+  ]);
+  assert.deepEqual(shape(markedUp("so x is y", [{ kind: "slip", quote: "so x is y", text: "", fix: "so x is not y" }]))[0].filter((p) => p.startsWith("~")), ["~>not~"]);
+});
+
+test("a formula is marked whole, and slips in one formula are mended together", () => {
+  const source = "Then $x^2 + y^2 + y^2 = n$ holds.";
+  const m = markedUp(source, [{ kind: "error", quote: "y^2 = n", text: "No." }, { kind: "slip", quote: "x^2 + y^2 + y^2", text: "", fix: "x^2 + y^2 + z^2" }]);
+  const slip = m.blocks[0].type === "words" ? m.blocks[0].parts.find((p) => p.type === "slip") : undefined;
+  assert.ok(slip?.type === "slip" && slip.now.includes("x^2 + y^2 + z^2 = n") && slip.was.includes("x^2 + y^2 + y^2 = n"));
+  const other = markedUp(source, [{ kind: "error", quote: "y^2 = n", text: "No." }]);
+  assert.ok(other.blocks[0].type === "words" && other.blocks[0].parts.some((p) => p.type === "words" && p.mark === "error" && p.html.includes("x^2 + y^2 + y^2 = n")));
 });

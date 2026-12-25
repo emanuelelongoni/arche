@@ -1,6 +1,6 @@
 # What next: finding the edge of what a reader knows, and building on it
 
-Proposal and first version, 24 December 2026, by Opus 5.6; all subjects, sessions, checks and new reviews since 25 December. What it rests on, with measurements, is in [evidence.md](evidence.md). It can be tried at `/next`. The content of the questions is in [library/placement](../../../library/placement/README.md).
+Proposal and first version, 24 December 2026, by Opus 5.6; all subjects, sessions, checks and new reviews since 25 December. What it rests on, with measurements, is in [evidence.md](evidence.md), and how it compares with the best that is known in [state-of-the-art.md](state-of-the-art.md). It can be tried at `/next`. The content of the questions is in [library/placement](../../../library/placement/README.md).
 
 The owner asked for the part of Math Academy they like, a proactive recommendation of what to do, "paired with a robust assessment system that finds the edge of my knowledge and builds up (while giving me the freedom to read everything)".
 
@@ -59,6 +59,8 @@ No study found here tested any of this with adults who learn mathematics by proo
 ## How the calculation goes
 
 `web/lib/study/known.ts` keeps 1200 possible states of knowledge, each a set of readings one may have. A state is likely when each reading in it stands on what it needs, and when it reaches in each subject about as far as the reader said. Each answer makes some states likelier: somebody who has a reading is taken to answer an easy question about it rightly in 93 of 100 cases and a hard one in 78, and somebody who has not, as often as guessing allows. An old answer says less than a new one, so doubt comes back by itself. The next question is the one after which, on average, least doubt is left about the edge.
+
+What you knew before and what you learned here are kept apart. An answer given after the first one on a reading's own page tells how that reading went, and nothing about the pages around it. Until the evening of 25 December the engine took it as a sign that you had come far in the whole subject, and passed over pages you had never seen.
 
 The proposal is the reading that is most probably on the edge, weighed by how much stands on it, by the inquiry begun last, and by the subjects worked on lately. If you named an aim or subjects to study now, it comes from there as long as anything is open there. It runs in the browser and nothing is sent.
 

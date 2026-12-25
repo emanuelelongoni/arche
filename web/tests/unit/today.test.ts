@@ -66,6 +66,14 @@ test("an old answer says less, and work on what stands on it keeps a reading ali
   assert.ok(used.due > alone.due);
 });
 
+test("answers count as learned here from the first one on the reading's own page", () => {
+  const l = [log("a0/0", 9, "wrong", "next"), log("a0/0", 8), log("a0/1", 2, "right", "next"), log("a1/0", 2, "right", "next")];
+  const e = evidence(d, l, said(), now);
+  assert.deepEqual(e.map((x) => [x.of, x.answer, x.after ?? false]), [[0, "wrong", false], [0, "right", true], [0, "right", true], [1, "right", false]]);
+  // The miss from before reading does not weigh on what is there now.
+  assert.ok(beliefOf(d, l, said({ far: { a: 0, b: 0 } }), now).held[0] > 0.85);
+});
+
 test("an hour holds more than a quarter of one, and begins with what is about to be lost", () => {
   const l = [0, 1, 2, 3].flatMap((i) => [log(`a${i}/0`, 40, "right", "next"), log(`a${i}/1`, 40, "right", "next")]);
   const s = said({ far: { a: 0.6 } });

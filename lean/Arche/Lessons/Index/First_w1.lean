@@ -11,5 +11,12 @@ import Arche.Lessons.First.W1Maps.Problems
 import Arche.Lessons.First.W1Maps.ProblemsMore
 import Arche.Lessons.First.W1Maps.ProblemsQuotients
 import Arche.Lessons.First.W1Maps.ThereAndBack
+import Arche.Lessons.First.W1Numbers.Decimals
+import Arche.Lessons.First.W1Numbers.Integers
+import Arche.Lessons.First.W1Numbers.Laws
+import Arche.Lessons.First.W1Numbers.Least
+import Arche.Lessons.First.W1Numbers.Rationals
+import Arche.Lessons.First.W1Numbers.Reals
+import Arche.Lessons.First.W1Numbers.Recursion
 
 -- Certificates of lane w1 of docs/commissions/first-words. `tools/lean_accept.py --attach First_w1` writes the imports.

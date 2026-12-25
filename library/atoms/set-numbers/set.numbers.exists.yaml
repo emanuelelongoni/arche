@@ -1,0 +1,21 @@
+id: set.numbers.exists
+kind: statement
+cluster: set-numbers
+status: draft
+title: Numbers inside any set that matches a part of itself
+gist: An injective map that misses an element makes it possible to count without end.
+body: |-
+  Let $X$ be a set, $t:X\to X$ an injective map, and $e\in X$ an element that is not a value of $t$. Let $N$ be the intersection of all subsets of $X$ that contain $e$ and contain with each $x$ also $t(x)$. Then $N$ with $e$ as $0$ and the restriction of $t$ as successor satisfies the Dedekind–Peano postulates.
+
+  So as soon as there is one set that can be mapped injectively to a proper part of itself, there are natural numbers. That there is such a set is an axiom, the *axiom of infinity*. It cannot be proved from sets that are finite.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+requires:
+- atom: cat.numbers.postulates
+  capability: read
+  reason: The claim is that the postulates hold.
+- atom: cat.quotients.bijection
+  capability: read
+  reason: The given map is injective and not surjective.

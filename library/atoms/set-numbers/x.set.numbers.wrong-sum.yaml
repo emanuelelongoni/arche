@@ -1,0 +1,22 @@
+id: x.set.numbers.wrong-sum
+kind: problem
+cluster: set-numbers
+status: draft
+title: Adding tops and bottoms
+gist: The wrong sum of two fractions lies between them, and where it lies depends on how they are written.
+body: |-
+  For pairs $(a,b)$ and $(c,d)$ of integers with $b,d>0$ let $(a,b)\oplus(c,d)=(a+c,b+d)$.
+
+  (a) Show that $\oplus$ does not give an operation on rational numbers.
+
+  (b) Let $\frac ab<\frac cd$. Show that $\frac ab<\frac{a+c}{b+d}<\frac cd$.
+
+  (c) Let $x<z<y$ be rational numbers. Show that $x$ and $y$ can be written as fractions $x=\frac ab$ and $y=\frac cd$ with $b,d>0$ such that $\frac{a+c}{b+d}=z$.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+requires:
+- atom: set.numbers.rationals
+  capability: apply
+  reason: The question is what depends on the pair and what only on the number.

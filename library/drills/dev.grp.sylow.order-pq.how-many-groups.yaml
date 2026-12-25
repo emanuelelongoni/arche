@@ -1,0 +1,180 @@
+owner: dev.grp.sylow.order-pq.how-many-groups
+piles:
+- name: left-over
+  title: What exactly is counted?
+  show: 1
+  place: after the count for two primes
+  note: '*Which subgroups?* A Sylow subgroup for the prime $p$ has as many elements as the highest power of $p$ that divides
+    the order of the group. This power need not be $p$ itself.'
+  items:
+  - id: dev.grp.sylow.order-pq.how-many-groups/nine-elements
+    marks: {purpose: which-subgroups-are-counted, capability: explain, about: [grp.sylow.counting], needs: [], world: any,
+      load: 2, belief: Sylow's theorem counts the subgroups of order $p$.}
+    form: fault
+    question: 'Someone claims: *every group $G$ with $9$ elements is cyclic.* Which is the first line that does not follow?'
+    lines:
+    - 'By Sylow''s theorem the number of Sylow $3$-subgroups of $G$ divides $9 : 9 = 1$. So there is one.'
+    - So $G$ has only one subgroup with $3$ elements.
+    - This subgroup contains all elements of order $3$. So there are two of them.
+    - With $e$ this makes three elements. The other six have order $9$, and each of them generates $G$.
+    answer: 1
+    explanation: With $9$ elements the only Sylow $3$-subgroup is $G$ itself. Its number is $1$, but this says nothing about
+      the subgroups with three elements. The pairs of residues modulo $3$ form a group with $9$ elements that has four subgroups
+      of order $3$. There all eight elements other than the identity have order $3$, and none has order $9$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/HowManyGroups.lean
+      declaration: Arche.Drills.Items.HowManyGroups.nine_elements
+      scope: 'In every group with 9 elements the number of Sylow 3-subgroups divides 1, and the only one is the whole group,
+        so the first line holds. The second line fails: the pairs of residues modulo 3 form a group with 9 elements that
+        has four subgroups with 3 elements, eight elements of order 3 and none of order 9. The third and fourth lines are
+        shown to follow from the second. That a line does not follow is read as: there is a group with 9 elements in which
+        it is false.'
+- name: multipliers
+  title: Numbers that come back to one
+  show: 2
+  place: after the group that uses the room
+  note: '*One question about numbers.* To have a map $x \mapsto cx$ of order $p$ one needs a residue $c \ne 1$ with $c^p
+    = 1$. Trying all residues works, but there is a quicker way.'
+  items:
+  - id: dev.grp.sylow.order-pq.how-many-groups/how-many-roots
+    marks: {purpose: roots-of-one, capability: apply, about: [grp.sylow.roots-of-one-mod-q], needs: [], world: Z/q, load: 1,
+      belief: An equation of degree $p$ has $p$ solutions.}
+    form: numbers
+    question: How many residues $c$ modulo the prime $q$ satisfy the equation?
+    rows:
+    - $c^3 = 1$, with $q = 13$
+    - $c^3 = 1$, with $q = 11$
+    - $c^5 = 1$, with $q = 31$
+    - $c^5 = 1$, with $q = 7$
+    answer:
+    - 3
+    - 1
+    - 5
+    - 1
+    explanation: The residues other than $0$ modulo $q$ form a cyclic group with $q - 1$ elements under multiplication.
+      For a prime $p$ there are $p$ solutions of $c^p = 1$ if $p$ divides $q - 1$, and otherwise only $c = 1$. Now $3$ divides
+      $12$ and does not divide $10$. And $5$ divides $30$ and does not divide $6$. The solutions modulo $13$ are $1, 3,
+      9$, and modulo $31$ they are $1, 2, 4, 8, 16$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/HowManyGroups.lean
+      declaration: Arche.Drills.Items.HowManyGroups.how_many_roots
+      scope: The four equations have 3, 1, 5 and 1 solutions, and the solutions modulo 13 and modulo 31 are the listed ones.
+        For every prime q the residues other than 0 form a cyclic group with q - 1 elements, and for all primes p and q
+        the equation c^p = 1 has p solutions if p divides q - 1 and otherwise only c = 1.
+  - check: dev.grp.sylow.order-pq.how-many-groups.check-02
+    marks: {purpose: read-an-affine-map, needs: [], world: Z/q, load: 1}
+- name: choices
+  title: Other choices, the same group
+  show: 2
+  place: after the theorem on the order
+  note: '*Change a generator.* The exponent $s$ in $bab^{-1} = a^s$ depends on the choice of $b$. Find out what becomes
+    of it, and what does not change however one chooses.'
+  items:
+  - id: dev.grp.sylow.order-pq.how-many-groups/new-generators
+    marks: {purpose: change-the-generator, capability: apply, about: [grp.sylow.order-pq-relation], needs: [], world: order
+        pq, load: 2, belief: The exponent belongs to the group and not to the choice of generators.}
+    form: numbers
+    question: In a group let $a$ have order $11$ and $b$ order $5$, and let $bab^{-1} = a^3$. In each row find the number
+      $k$ between $1$ and $10$.
+    rows:
+    - $b^2ab^{-2} = a^k$
+    - $b^3ab^{-3} = a^k$
+    - $b^4ab^{-4} = a^k$
+    - $bcb^{-1} = c^k$, where $c = a^2$
+    answer:
+    - 9
+    - 5
+    - 4
+    - 3
+    explanation: If one conjugates twice by $b$, the exponent becomes $3 \cdot 3 = 9$. Three times gives $27 = 5$ modulo
+      $11$, and four times gives $81 = 4$. So another generator of $\langle b \rangle$ gives another exponent. In the last
+      row $bcb^{-1} = (bab^{-1})^2 = a^6 = c^3$. Another generator of $\langle a \rangle$ changes nothing.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/HowManyGroups.lean
+      declaration: Arche.Drills.Items.HowManyGroups.new_generators
+      scope: In every group in which a has order 11, b has order 5 and bab^-1 = a^3, the only exponents k between 1 and
+        10 are 9, 5, 4 and 3. Conjugating j times by b gives the exponent 3^j, and bcb^-1 = c^3 for every power c of a.
+        Such a group exists.
+  - check: dev.grp.sylow.order-pq.how-many-groups.check-03
+    marks: {purpose: count-orders-in-a-known-group, needs: [], world: order pq, load: 2}
+- name: rules
+  title: Calculate with three rules
+  show: 2
+  place: after what the rules leave
+  note: '*Bring every $b$ to the right.* The third rule says how a letter $b$ passes a letter $a$. The other two make the
+    exponents small. For the second question ask what $b^p = e$ says about $a$.'
+  items:
+  - id: dev.grp.sylow.order-pq.how-many-groups/sort-the-product
+    marks: {purpose: multiply-with-a-rule, capability: apply, about: [grp.sylow.order-pq-presentation], needs: [], world: order
+        pq, load: 2, belief: One may add the exponents of $a$ and of $b$ separately.}
+    form: numbers
+    question: In a group let $a$ have order $7$ and $b$ order $3$, and let $ba = a^2b$. Each of these elements is $a^ib^j$
+      with $0 \le i \le 6$ and $0 \le j \le 2$. Which $i$ is it?
+    rows:
+    - $ba^3$
+    - $b^2a$
+    - $(ab)^2$
+    - $(ab)^3$
+    answer:
+    - 6
+    - 4
+    - 3
+    - 0
+    explanation: Each time a $b$ passes a power of $a$, the exponent of $a$ is doubled. So $ba^3 = a^6b$ and $b^2a = a^4b^2$.
+      Next $abab = a \cdot a^2b \cdot b = a^3b^2$. And so $(ab)^3 = a^3b^2 \cdot ab = a^3 \cdot a^4b^2 \cdot b = a^7b^3
+      = e$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/HowManyGroups.lean
+      declaration: Arche.Drills.Items.HowManyGroups.sort_the_product
+      scope: In every group in which a has order 7, b has order 3 and ba = a^2 b, each of the four elements is a^i b^j for
+        exactly one pair with i at most 6 and j at most 2, and i is 6, 4, 3 and 0. A letter b that passes a power of a doubles
+        its exponent. Such a group exists.
+  - id: dev.grp.sylow.order-pq.how-many-groups/which-rules-collapse
+    marks: {purpose: rules-that-collapse, capability: recognise, about: [grp.sylow.order-pq-presentation], needs: [], world: order
+        pq, load: 3, belief: Rules for generators with orders $q$ and $p$ always leave $pq$ elements.}
+    form: choice
+    many: true
+    question: Take the largest group that two elements $a$ and $b$ can generate if they obey the rules $a^7 = e$, $b^3 =
+      e$ and $bab^{-1} = a^s$. For which of these $s$ does it have $21$ elements?
+    options:
+    - $s = 1$
+    - $s = 2$
+    - $s = 3$
+    - $s = 4$
+    - $s = 6$
+    notes:
+    - ''
+    - ''
+    - What is $3^3$ modulo $7$?
+    - ''
+    - What is $6^3$ modulo $7$?
+    answer:
+    - 0
+    - 1
+    - 3
+    explanation: Conjugate $a$ three times by $b$. This changes nothing, as $b^3 = e$, and it gives $a^{s^3}$. So $a^{s^3
+      - 1} = e$. If $s^3 \ne 1$ modulo $7$, this and $a^7 = e$ force $a = e$, and only three elements are left. Modulo $7$
+      we have $1^3 = 1$, $2^3 = 8 = 1$ and $4^3 = 64 = 1$, but $3^3 = 27 = 6$ and $6^3 = 6$. For $s = 1, 2, 4$ the $21$
+      elements $a^ib^j$ are different. For $s = 1$ the group is cyclic. For $s = 2$ and $s = 4$ it is the group of the maps
+      $x \mapsto cx + d$ modulo $7$ with $c^3 = 1$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/HowManyGroups.lean
+      declaration: Arche.Drills.Items.HowManyGroups.which_rules_collapse
+      scope: The group presented by the three rules has 21 elements for s = 1, 2, 4 and 3 elements for s = 3, 6, and every
+        group generated by two elements that obey the rules is an image of it. The rules give a^(s^3) = a, and a = e unless
+        s^3 = 1 modulo 7. For s = 1, 2, 4 the 21 products a^i b^j are different; for s = 1 the group is cyclic, and for
+        s = 2, 4 it is isomorphic to the non-abelian group of the maps x -> cx + d modulo 7 with c^3 = 1.
+- name: one-group
+  title: Look at the primes in pairs
+  show: 1
+  place: after the proof on the orders with one group
+  note: '*Each pair in both directions.* Is a prime repeated? If not, take each prime factor less $1$, and ask whether one
+    of the others divides it.'
+  items:
+  - check: dev.grp.sylow.order-pq.how-many-groups.check-04
+    marks: {purpose: orders-with-one-group, needs: [], world: any, load: 2}

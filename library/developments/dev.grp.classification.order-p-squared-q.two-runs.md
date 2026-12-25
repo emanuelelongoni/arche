@@ -8,12 +8,17 @@ purpose: >-
   Sylow subgroups normal, the two groups whose order is the square of a prime, and a plan in two runs that lists every
   group of order p squared times q once.
 assumes:
+  - {atom: grp.sylow.existence, capability: apply}
   - {atom: grp.sylow.counting, capability: apply}
   - {atom: grp.sylow.conjugacy, capability: apply}
   - {atom: grp.products.internal-semidirect-product, capability: apply}
   - {atom: grp.products.semidirect-isomorphism-criterion, capability: read}
   - {atom: grp.pgroups.order-p-squared, capability: state}
 ---
+
+:::write guess short | A guess
+How many groups with twelve elements are there, if isomorphic ones count once? Name those that you know. Is one of them without a normal subgroup of order $3$, or without one of order $4$?
+:::
 
 A group with twelve elements has a subgroup of order $3$ and a subgroup of order $4$, by Sylow's theorem. Suppose that it has four subgroups of order $3$. [Two of them][^twelve] have only $e$ in common, and each contains two elements of order $3$. So there are eight elements of order $3$.
 
@@ -56,6 +61,10 @@ For which primes $p < q$ can $n_q = p^2$ happen at all?
 $q$ must divide $p^2 - 1 = (p - 1)(p + 1)$. As $q$ is a prime, it divides $p - 1$ or $p + 1$. It is larger than $p$, so $q = p + 1$. Two consecutive numbers are both prime only if they are $2$ and $3$. So it happens only for the order $12$.
 :::
 
+For the order $12$ there is another way. A group with twelve elements and four subgroups of order $3$ permutes these four by conjugation, and one can show that it is isomorphic to the group of all even permutations of them. The count is shorter and works for all $p$ and $q$ at once. The other way says more, for it [names the group](/atom/grp.classification.order-12-normal-sylow).
+
+::drills allowed-numbers
+
 ## The two groups with $p^2$ elements
 
 One of the two Sylow subgroups has order $q$, so it is cyclic. What can the other one be? We use that every group of order $p^2$ is abelian. Write $C_n$ for a cyclic group with $n$ elements.
@@ -67,10 +76,15 @@ A group of order $p^2$ is isomorphic to $C_{p^2}$ or to $C_p \times C_p$, and no
 :::atom grp.pgroups.order-p-squared-classification.proof-split-by-largest-element-order | Two lines that fill the group
 If there is an element of order $p^2$, it generates the group.
 
-If there is none, each element other than $e$ has order $p$. Choose $x \neq e$, and $y$ outside $\langle x \rangle$. The subgroups $\langle x \rangle$ and $\langle y \rangle$ have only $e$ in common, since both have a prime number of elements and they are different. So the $p^2$ products $x^iy^j$ are all different, and they fill the group. As it is abelian, one multiplies $x^iy^j$ by adding the exponents. This is $C_p \times C_p$.
+If there is none, each element other than $e$ has order $p$. [Choose][^grid] $x \neq e$, and $y$ outside $\langle x \rangle$. The subgroups $\langle x \rangle$ and $\langle y \rangle$ have only $e$ in common, since both have a prime number of elements and they are different. So the $p^2$ products $x^iy^j$ are all different, and they fill the group. As it is abelian, one multiplies $x^iy^j$ by adding the exponents. This is $C_p \times C_p$.
 
 In $C_p \times C_p$ no element has order $p^2$. So the two groups are not isomorphic.
 :::
+
+[^grid]: ![grid]
+  The group $C_3 \times C_3$ with $e$ in the middle. The dark dots are $\langle x \rangle$ and the light ones $\langle y \rangle$, both without $e$. Each hollow dot is the product of a dark one and a light one.
+
+::drills order-p-squared
 
 ## Putting the parts together
 
@@ -81,8 +95,16 @@ $$nh \cdot n'h' = n\,(hn'h^{-1}) \cdot hh'.$$
 
 So $G$ is known as soon as we know $N$, $H$ and what conjugation by $h$ does on $N$. This is a homomorphism $\varphi : H \to \operatorname{Aut}(N)$ into the group of the automorphisms of $N$, with $\varphi(h)(n) = hnh^{-1}$. One writes $G = N \rtimes_\varphi H$, a *semidirect product*. Any homomorphism $\varphi$ gives such a group.
 
-Different homomorphisms may give the same group. It does no harm to rename the elements of $N$ by an automorphism $\alpha$ of $N$, and those of $H$ by an automorphism $\beta$ of $H$. Call $\varphi$ and $\psi$ *equivalent* if they differ only by such a renaming, that is, if for all $h$ in $H$
+Different homomorphisms may give the same group. It does no harm to rename the elements of $N$ by an automorphism $\alpha$ of $N$, and those of $H$ by an automorphism $\beta$ of $H$. Call $\varphi$ and $\psi$ *equivalent* if they differ only by such a renaming, that is, if there are such $\alpha$ and $\beta$ with the following property: for all $h$ in $H$
 $$\psi(\beta(h)) = \alpha \circ \varphi(h) \circ \alpha^{-1}.$$
+
+:::pause yes
+Let $N$ and $H$ be Sylow subgroups of $G$ as before, and suppose that the only homomorphism from $H$ to $\operatorname{Aut}(N)$ is the trivial one. Must $G$ be abelian?
++++
+Conjugation by $h$ then changes no element of $N$. So the elements of $H$ commute with those of $N$. The orders of $N$ and $H$ are a prime and the square of a prime, so $N$ and $H$ are abelian. So all products $nh$ commute with each other.
+:::
+
+To be equivalent seems to ask for more than an isomorphism of the whole groups. Only the names inside $N$ and inside $H$ may be changed, while an isomorphism might mix the two parts. That the two mean the same here is what makes the following plan work.
 
 :::atom grp.classification.order-p-squared-q-scheme | The two runs
 Let $p$ and $q$ be different primes.
@@ -117,7 +139,7 @@ First run: $N$ is $C_4$ or $V_4$, and $H = C_3$. An automorphism of $C_4$ sends 
 +++
 $\operatorname{Aut}(C_4)$ has two elements. An element of order $3$ can only go to the identity. This gives $C_4 \times C_3$, which is $C_{12}$.
 
-For $V_4$ there is the trivial homomorphism, with the group $V_4 \times C_3$. This is also $C_6 \times C_2$. And a generator of $C_3$ can turn the three elements of order $2$ round, in one direction or in the other. The two are equivalent, by the automorphism $h \mapsto h^{-1}$ of $C_3$. So there is one more group. It must be $A_4$, which is not abelian and has a normal $V_4$.
+For $V_4$ there is the trivial homomorphism, with the group $V_4 \times C_3$. This is also $C_6 \times C_2$. And a generator of $C_3$ can [turn the three elements of order $2$ round][^turn], in one direction or in the other. The two are equivalent, by the automorphism $h \mapsto h^{-1}$ of $C_3$. So there is one more group. It must be $A_4$, which is not abelian and has a normal $V_4$.
 :::
 
 :::pause
@@ -128,10 +150,19 @@ For $H = C_4$ the generator does nothing to $N$, or it inverts the elements of $
 So there are four groups in this run. Two of them are the abelian ones.
 :::
 
-In all there are [five groups][^runs] of order $12$. In $D_6$, the group of the symmetries of a regular hexagon, the turns by a third of a circle form $N$, and no element has order $4$. The other new group has an element of order $4$ that inverts the elements of $N$. It is called the *dicyclic group* $\mathrm{Dic}_3$.
+[^turn]: ![turn]
+  Left: a generator of $C_3$ acts on $V_4$. Right: inversion on $C_3$. If the action is not trivial, two elements of $V_4$ act like this, or the generators of $C_4$. The light dot is $e$ each time.
+
+In all there are [five groups][^runs] of order $12$. In $D_6$, the group of the symmetries of a regular hexagon, the turns by multiples of a third of a circle form $N$, and no element has order $4$. The other new group has an element of order $4$ that inverts the elements of $N$. It is called the *dicyclic group* $\mathrm{Dic}_3$.
 
 [^runs]: ![runs]
   The groups of order $12$. In the left oval a subgroup of order $4$ is normal, in the right one a subgroup of order $3$.
+
+:::recall guess
+Which of the five did you name? And did you know that $A_4$ is the only one without a normal subgroup of order $3$?
+:::
+
+::drills the-plan
 
 ## Where the plan needs Sylow
 
@@ -149,11 +180,25 @@ So one group is a semidirect product of $D_4$ and $C_2$ in two ways, and the two
 
 Where does the proof fail here? The subgroups $H$ and $H'$ are not conjugate. The element $h$ commutes with everything, so its only conjugate is $h$ itself. When $|N|$ and $|H|$ are powers of different primes, Sylow's theorem excludes this.
 
+::drills two-complements
+
 ## What to take with you
 
 - Count the elements of one order. What is left over may be too small for two subgroups of another order.
 - To list the semidirect products of $N$ and $H$, find the homomorphisms $H \to \operatorname{Aut}(N)$. Count those as one that differ only by a renaming of $N$ and of $H$. If the orders of $N$ and $H$ are powers of different primes, no group then appears twice.
 - Show that a list is complete, and show that nothing appears in it twice. These are two different tasks.
+
+:::write whole-proof proof | One proof from memory
+Let $p$ and $q$ be different primes. Prove that a group with $p^2q$ elements has a normal subgroup of order $p^2$ or a normal subgroup of order $q$.
++++ hint
+If there are $p^2$ subgroups of order $q$, how many elements do not have order $q$?
++++
+Let $n_p$ and $n_q$ be the numbers of subgroups of order $p^2$ and of order $q$. By Sylow's theorem there is at least one of each. A conjugate of a subgroup has the same order, so a subgroup is normal if it is the only one of its order.
+
+Let $p > q$. Then $n_p$ divides $q$ and is $1$ modulo $p$. As $1 < q < p$, it is not $q$. So $n_p = 1$.
+
+Let $p < q$. Then $n_q$ divides $p^2$ and is $1$ modulo $q$. As $1 < p < q$, it is not $p$. If it is $1$, we are done. If it is $p^2$, the subgroups of order $q$ have only $e$ in common in pairs, since $q$ is a prime. So there are $p^2(q - 1)$ elements of order $q$, and $p^2$ others. A subgroup of order $p^2$ contains no element of order $q$. So it consists of these $p^2$ elements, and $n_p = 1$.
+:::
 
 ## Problems
 

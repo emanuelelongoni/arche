@@ -70,3 +70,6 @@ import Arche.Drills.Items.JustBeforeEverything
 import Arche.Drills.Items.HiddenNames
 import Arche.Drills.Items.TwoSides
 import Arche.Drills.Items.WhichSurvive
+import Arche.Drills.Items.HowManyGroups
+import Arche.Drills.Items.TwoRunsPSquaredQ
+import Arche.Drills.Items.TwentyAndTwentyEight

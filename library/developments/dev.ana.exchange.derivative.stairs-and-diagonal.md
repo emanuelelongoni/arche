@@ -125,12 +125,14 @@ $$\Bigl(\sum f_k\Bigr)' = \sum f_k' .$$
 :::pause
 We know $1 + x + x^2 + x^3 + \cdots = \frac1{1 - x}$ for $|x| < 1$. Differentiate both sides. Why is this allowed? What do you get for $\frac13 + \frac29 + \frac3{27} + \frac4{81} + \cdots$?
 +++
-On all of $-1 < x < 1$ the slopes $kx^{k - 1}$ have no good common bound. But a slope is a question about a point and its near neighbours. So take a $q$ with $0 < q < 1$ and look only at $-q \le x \le q$. There $|kx^{k - 1}| \le kq^{k - 1}$, and $\sum kq^{k - 1}$ has a value, because the ratio of neighbouring terms goes to $q$. Every $x$ with $|x| < 1$ lies inside such an interval. So
+On all of $-1 < x < 1$ the slopes $kx^{k - 1}$ have no good common bound. But a slope is a question about a point and its near neighbours. So take a $q$ with $0 < q < 1$ and look only at $-q \le x \le q$. There $|kx^{k - 1}| \le kq^{k - 1}$, and $\sum kq^{k - 1}$ has a value, because the ratio of neighbouring terms goes to $q$. Every $x$ with $|x| < 1$ lies inside such an interval. [So][^letter]
 
 $$1 + 2x + 3x^2 + 4x^3 + \cdots = \frac1{(1 - x)^2} .$$
 
 Multiply by $x$ and put $x = \frac13$: the sum is $\frac13 \cdot \frac94 = \frac34$.
 :::
+
+[^letter]: Another way is to multiply $1 + X + X^2 + \cdots$ by itself, with $X$ as a mere letter. The coefficient of $X^n$ is $n + 1$, and [nothing has to converge](/read/dev.comb.genfun.operations.series-multiply). Only when one puts a number in the place of $X$ does one need convergence again.
 
 The trick with the $q$ is worth keeping: *to know a slope one needs a promise only near the point*. In this way every power series in a real $x$ that converges at more points than $0$ may be differentiated term by term [between its border points][^circle], as often as one likes. (If it has no border, everywhere.)
 

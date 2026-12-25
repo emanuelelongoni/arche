@@ -1,0 +1,29 @@
+id: x.ring.spec.extra-point
+kind: problem
+cluster: ring-shape
+status: draft
+title: One more point for the integers
+gist: Add one ideal that is not prime to the points of the integers, and decide when touching still obeys the rules
+  of closure.
+body: |-
+  Let $m>1$ be an integer that is not a prime number. Let $X$ consist of the prime ideals of $\mathbb Z$ and of the ideal $(m)$. For $A\subseteq X$ and $P\in X$ say that $P$ touches $A$ if $\bigcap A\subseteq P$, and let $c(A)$ be the set of the points that touch $A$.
+
+  (a) Which points touch $\{(m)\}$?
+
+  (b) Show that $c(A\cup B)=c(A)\cup c(B)$ is false for some $A,B\subseteq X$ if $m$ is not divisible by the square of a prime number.
+
+  (c) Show that $c(A\cup B)=c(A)\cup c(B)$ holds for all $A,B\subseteq X$ if $m$ is divisible by the square of a prime number.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: ring.spec.touching
+  capability: apply
+  reason: Touching is defined by the elements that are zero on a set.
+- atom: ring.spec.eg-integers
+  capability: apply
+  reason: The points of the integers and the elements that are zero on a set of them are found there.
+cue: named
+difficulty:
+- idea

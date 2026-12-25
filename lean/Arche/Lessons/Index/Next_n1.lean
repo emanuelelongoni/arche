@@ -64,5 +64,23 @@ import Arche.Lessons.Next.N1Gaussian.Tiles
 import Arche.Lessons.Next.N1Gaussian.Two
 import Arche.Lessons.Next.N1Gaussian.Units
 import Arche.Lessons.Next.N1Gaussian.Worlds
+import Arche.Lessons.Next.N1Shape.Binomial
+import Arche.Lessons.Next.N1Shape.Cover
+import Arche.Lessons.Next.N1Shape.CurvesMeet
+import Arche.Lessons.Next.N1Shape.ExtraPoint
+import Arche.Lessons.Next.N1Shape.FalseBijection
+import Arche.Lessons.Next.N1Shape.Fibre
+import Arche.Lessons.Next.N1Shape.Glue
+import Arche.Lessons.Next.N1Shape.GlueRemainders
+import Arche.Lessons.Next.N1Shape.IdempotentsModulo
+import Arche.Lessons.Next.N1Shape.Integers
+import Arche.Lessons.Next.N1Shape.Map
+import Arche.Lessons.Next.N1Shape.Meeting
+import Arche.Lessons.Next.N1Shape.Minimal
+import Arche.Lessons.Next.N1Shape.Pieces
+import Arche.Lessons.Next.N1Shape.PointsOver
+import Arche.Lessons.Next.N1Shape.PolynomialUnits
+import Arche.Lessons.Next.N1Shape.Touching
+import Arche.Lessons.Next.N1Shape.TwoLines
 
 -- Certificates of lane n1 of docs/commissions/next-designs. `tools/lean_accept.py --attach Next_n1` writes the imports.

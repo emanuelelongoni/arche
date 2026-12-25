@@ -77,7 +77,7 @@ Each is a set with named operations. This alone fixes what a part, a map, a quot
    - *Needs* [When do two quotients of a thing make up the whole?](#structures): Maps into a product, and what makes them injective.
    - *Leads to* [Which pictures are forbidden?](#lattices): Which lattices are distributive can be seen in a picture.
    - *Leads to* [Which lattices come from Boolean spaces?](#lattices): For Boolean algebras the set can be made into a space, and the algebra is found again in it.
-   - *Leads to* [Which functions vanish everywhere?](rings.md#spectrum): A commutative ring whose only nilpotent element is 0 sits in a product of domains, one for each prime ideal.
+   - *Leads to* [Can a function be zero at every point and not be zero?](rings.md#spectrum): A commutative ring whose only nilpotent element is 0 sits in a product of domains, one for each prime ideal.
    - *For the writer:* Say what has changed since the last reading: a place in the product may now stay empty, so the chain of three points can be taken apart after all. Name absorption where the proof uses it. Problem: x.alg.structures.irreducible-groups. The page may use from elsewhere Zorn's lemma (grp.order.zorn; one line on what it says and why unions of chains must be checked), the distributive law and its dual (grp.order.distributive-lattice), and the structure of finite abelian groups for the problem. Picture: a distributive lattice drawn inside a cube, for instance the chain $0<1<2$ as three corners of a square. The heart of the page is the proof with $x\wedge a$ and $x\vee a$: say beforehand that both maps forget something and that together they forget nothing.
 
 <a id="laws"></a>

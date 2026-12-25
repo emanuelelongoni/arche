@@ -156,3 +156,33 @@ with Fig("roof-boxes", 158) as f:
     f.path(f"M14 {n1(up(2))}L206 {n1(up(2))}", "h", ' stroke-dasharray="3 4"')
     f.path(f"M14 {n1(up(2.5))}L206 {n1(up(2.5))}", "x")
     f.text(229, up(2) + 5, "2 m", size=13); f.text(229, up(2.5) + 5, "2.5 m", size=13)
+
+# Time across, position up: your way, and cars with a steady speed that are level with you now.
+with Fig("overtaking", 168) as f:
+    you = lambda t: .9 * t + .32 * t * t + .1 * t ** 3
+    at = lambda t, p: (112 + 74 * t, 82 - 40 * p)
+    for b in (0, .45, 1.65, 2.6):
+        t = min(1.25, 1.75 / b) if b else 1.25
+        f.line(*at(-t, -b * t), *at(t, b * t), "h")
+    curve(f, [at(-1.25 + i * 2.5 / 80, you(-1.25 + i * 2.5 / 80)) for i in range(81)], "x")
+    f.dot(112, 82)
+    f.line(14, 156, 218, 156, "h"); f.line(112, 152, 112, 160)
+    f.text(112, 146, "now", size=13); f.text(234, 160, "time", size=12)
+
+# A bent curve under a glass that enlarges five times, and again five times.
+with Fig("zoom", 104) as f:
+    g = lambda x: .75 * x + .5 * x * x - .28 * x ** 3
+    for i, z in enumerate((1, 5, 25)):
+        cx = 44 + 84 * i
+        f.raw(f'<circle class="h" cx="{cx}" cy="50" r="36"/>')
+        ps = [(u / 200, z * g(u / 200 / z)) for u in range(-200, 201)]
+        curve(f, [(cx + 36 * u, 50 - 36 * v) for u, v in ps if u * u + v * v <= 1])
+        f.dot(cx, 50, "a", 3)
+        f.text(cx, 101, ("", "5 ×", "25 ×")[i], size=12)
+
+# A disc, and the ring that is added when the radius grows.
+with Fig("ring", 124) as f:
+    f.raw('<circle class="wash" cx="66" cy="62" r="54"/><circle class="c" cx="66" cy="62" r="46"/>')
+    f.line(66, 62, 112, 62); f.text(88, 56, "_r_")
+    f.path("M138 58h108l-6 8h-96z", "wash"); f.path("M144 66h96", "l")
+    f.text(192, 86, "2π_r_"); f.text(192, 50, "2π(_r_ + _h_)")

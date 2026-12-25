@@ -74,8 +74,8 @@ neighbours:
         says: An equation has finitely many coefficients. They generate a finite extension, and two finite steps make a finite step.
       - atom: fld.embeddings.count
         name: Counting embeddings
-        says: Each embedding of the middle field extends in at most as many ways as the degree of the next step says. So there are at most
-          $[L:K]$ in all.
+        says: Let $[L:K]$ be finite. An embedding of $K$ into some field extends to $M$ in at most $[M:K]$ ways, and each of these to $L$
+          in at most $[L:M]$ ways. So it extends to $L$ in at most $[L:K]$ ways.
 ---
 
 ## A question that one does not want to calculate
@@ -147,10 +147,10 @@ These are one proof, told with less and less. If in the second proof one says wh
 ## What the proof did not need
 
 :::note
-*Ask what was used.* We never divided. And in every product that we formed, at least one factor lay in $M$: also in $x_i y_j$.
+*Ask what was used.* To show that the products are a basis we never divided. And in every product that we formed, at least one factor lay in $M$: also in $x_i y_j$.
 :::
 
-Go through the first proof once more. The elements of $L$ were added, and multiplied by elements of $M$. That $L$ is a field was not used. Nor was it used that one can divide in $K$ or $M$, or that $xy = yx$. What was used is only that there *are* bases.
+Go once more through the two parts of the first proof that show that the products are a basis. The elements of $L$ were added, and multiplied by elements of $M$. That $L$ is a field was not used. Nor was it used that one can divide in $K$ or $M$, or that $xy = yx$. What was used is only that there *are* bases. (The third part, on finiteness, is different. It uses that over a field a part of a space of finite dimension has finite dimension.)
 
 :::claim rings | For rings as well
 Let $A$ be a ring and $B$ a subring. Let $V$ be a left module over $A$. If $(x_i)$ is a basis of $A$ as a left module over $B$, and $(y_j)$ a basis of $V$ over $A$, then the $x_i y_j$ are a basis of $V$ over $B$. The two bases may be infinite.

@@ -403,3 +403,15 @@ import Arche.Developments.DistancesAlone.Claim10
 import Arche.Developments.DistancesAlone.Claim11
 import Arche.Developments.DistancesAlone.Claim12
 import Arche.Developments.DistancesAlone.Claim13
+import Arche.Developments.TwoWays.Claim1
+import Arche.Developments.TwoWays.Claim2
+import Arche.Developments.TwoWays.Claim3
+import Arche.Developments.TwoWays.Claim4
+import Arche.Developments.TwoWays.Claim5
+import Arche.Developments.TwoWays.Claim6
+import Arche.Developments.WhatOverlaps.Claim1
+import Arche.Developments.WhatOverlaps.Claim2
+import Arche.Developments.WhatOverlaps.Claim3
+import Arche.Developments.WhatOverlaps.Claim4
+import Arche.Developments.WhatOverlaps.Claim5
+import Arche.Developments.WhatOverlaps.Claim6

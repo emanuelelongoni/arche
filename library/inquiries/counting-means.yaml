@@ -1,0 +1,59 @@
+# What the reader works on alone at the end of the inquiry. The format is in README.md.
+- id: what-behaves-like-counting
+  title: What else behaves like counting?
+  question: |-
+    The number of elements obeys some laws. Disjoint sets are added. A part is not larger than the whole, and if it is as large, it is the whole. Pairs are multiplied. What overlaps is counted by inclusion and exclusion. If more things are put into boxes than there is room for, one box has too many.
+
+    Other measures of size obey some of these laws and not others. Here are four.
+
+    - The area of a region in the plane, made of finitely many rectangles.
+    - The dimension of a subspace, with $U + V$ in place of the union and $U \cap V$ for the common part. (If you do not know linear algebra, take points, lines and planes through one point of space.)
+    - The logarithm of a positive whole number, with the least common multiple in place of the union and the greatest common divisor for the common part.
+    - The largest number in a finite set of positive numbers, with $0$ for the empty set, and the union and the common part as usual.
+
+    1. For each of the four, find out which of the laws hold, and in which form. Prove what holds, and give the smallest counterexample that you can find for what does not.
+    2. One of them obeys inclusion and exclusion for two and fails for three. What does the proof for sets use that is missing there? Another one has no reason to obey it for three, and yet it does. Why?
+    3. Choose a fifth measure of size yourself, from any subject, and do the same.
+    4. Which laws would you demand of something before you call it a size? Say what follows from your choice, and what you give up.
+  good:
+    - "Each law is written out for each measure before it is judged, so that it is clear what would refute it."
+    - "Counterexamples are as small as possible, and it is said why."
+    - "The answer to the second part points to one step of the proof, not to the subject as a whole."
+    - "The fourth part draws consequences: a law that is demanded excludes something that somebody might want."
+  note: |-
+    For whole numbers $a, b, c \ge 1$ you can check that $\operatorname{lcm}(a,b,c) \cdot \gcd(a,b) \gcd(a,c) \gcd(b,c) = a\,b\,c \cdot \gcd(a,b,c)$. Try it with $6$, $10$ and $15$.
+- id: your-friends
+  title: Why do your friends have more friends than you?
+  question: |-
+    In a school some pairs of pupils are friends, and everybody has at least one friend. Compute two averages. For the first, ask every pupil how many friends they have. For the second, let every pupil write one slip for each of their friends, with the number of friends which *that friend* has, and take the average over all slips.
+
+    1. Try three small examples of your own. Which average is larger? State what you believe, and prove it by counting something twice. When are the two averages equal?
+    2. There is a third average: each pupil first takes the average over their own friends, and then the average over all pupils is formed. Does your theorem still hold for it?
+    3. The same thing happens to a passenger who finds that most buses are full, while the company says that they are half empty. Find two more situations in which the way of asking changes the average. In each, say what the rows and the columns are, and which marks are counted more than once.
+    4. Look for a published number in which you suspect this effect. Say what one would have to know to decide.
+  good:
+    - "The table is described in one sentence for each average, before any formula."
+    - "The proof says exactly when the two averages are equal."
+    - "In the third part it is said what is really averaged in each case, and neither average is called the true one without a reason."
+    - "A suspicion about a published number is called a suspicion."
+  note: |-
+    Test your theorem on a star: one pupil in the middle who is a friend of $n$ others, and these have no other friends. The first average is $\frac{2n}{n+1}$, and the second is $\frac{n+1}2$.
+- id: a-proof-without-letters
+  title: Find the set behind the formula
+  question: |-
+    Each of these is true for all whole numbers $n \ge 1$. Each can be proved by calculation or by induction, and after that one still does not know why it is true.
+
+    - $1 + 3 + 5 + \dots + (2n - 1) = n^2$.
+    - $\displaystyle \sum_{k=0}^n k \binom nk = n\,2^{n-1}$.
+    - $\displaystyle \sum_{k=1}^{n} k \cdot k! = (n+1)! - 1$.
+    - $\displaystyle \sum_{k=0}^n \binom nk 2^k = 3^n$.
+    - $1^3 + 2^3 + \dots + n^3 = \bigl(1 + 2 + \dots + n\bigr)^2$.
+
+    1. For at least three of them find a set that both sides count, and say what the terms of the sum are sorted by.
+    2. Read one of your proofs again and change it a little: other sizes, one more colour, a condition dropped. Which new formula do you get? You have understood the proof when it gives you a formula that nobody asked for.
+    3. For which of the five was it hardest to find the set, and why? Is a proof by counting better than a proof by induction? Give an example for each side.
+  good:
+    - "The set is described so clearly that somebody else could list its elements for $n = 2$."
+    - "It is shown that every element is counted exactly once on each side."
+    - "The new formula in the second part is tested with small numbers."
+    - "Failed attempts are reported together with what was wrong with them."

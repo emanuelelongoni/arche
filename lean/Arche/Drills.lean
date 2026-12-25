@@ -177,3 +177,5 @@ import Arche.Drills.Items.OneFactorisation
 import Arche.Drills.Items.ThreePoints
 import Arche.Drills.Items.WhatIsReached
 import Arche.Drills.Items.DistancesAlone
+import Arche.Drills.Items.TwoWays
+import Arche.Drills.Items.WhatOverlaps

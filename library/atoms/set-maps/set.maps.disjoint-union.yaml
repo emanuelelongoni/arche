@@ -1,0 +1,30 @@
+id: set.maps.disjoint-union
+kind: definition
+cluster: set-maps
+status: draft
+title: Disjoint union of a family of sets
+gist: Each element is kept together with the index of the set it comes from, so that nothing is identified.
+body: |-
+  Let $(X_i)_{i\in I}$ be a family of sets. Its *disjoint union* is the set of pairs
+  $$\coprod_{i\in I}X_i=\{(i,x):i\in I,\ x\in X_i\}.$$
+
+  It comes with the maps
+  $$\iota_i:X_i\to\coprod_{j\in I}X_j,\quad\iota_i(x)=(i,x),\qquad\text{and}\qquad p:\coprod_{i\in I}X_i\to I,\quad p(i,x)=i.$$
+  Each $\iota_i$ is injective, the images of $\iota_i$ and $\iota_j$ have no element in common when $i\ne j$, and every element lies in one of these images.
+
+  *Why the index is kept*
+
+  The union $\bigcup_iX_i$ forgets where an element came from. For $X_1=X_2=\{a\}$ the union has one element, and the disjoint union has two, $(1,a)$ and $(2,a)$. If no two of the sets $X_i$ have a common element, then $(i,x)\mapsto x$ is a bijection from the disjoint union to the union.
+
+  For two sets one writes $X\sqcup Y$. For $I=\varnothing$ the disjoint union is empty.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+requires:
+- atom: grp.order.family
+  capability: read
+  reason: The definition starts from a family of sets with any index set.
+parts:
+- id: why-the-index-is-kept
+  title: Why the index is kept

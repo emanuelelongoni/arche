@@ -1,0 +1,30 @@
+id: x.logic.typed.which
+kind: problem
+cluster: logic-typed
+status: draft
+title: Which of these have a proof without the excluded middle?
+gist: Five familiar laws, to be proved by a term or refuted by an algebra of values.
+body: |-
+  All five formulas are true for all truth values. Decide for each whether it can be deduced by the intuitionistic rules. Give a term of the corresponding type, or values in a Heyting algebra for which the formula does not have the value $1$.
+
+  (a) $(p\to q)\to(\neg q\to\neg p)$
+
+  (b) $(\neg q\to\neg p)\to(p\to q)$
+
+  (c) $\neg\neg\neg p\to\neg p$
+
+  (d) $\neg(p\land q)\to(\neg p\lor\neg q)$
+
+  (e) $\neg\neg(p\lor\neg p)$
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+requires:
+- atom: logic.typed.proofs
+  capability: apply
+  reason: A proof is written as a term.
+- atom: logic.typed.heyting-complete
+  capability: apply
+  reason: An algebra of values shows that there is no proof.
+cue: hinted

@@ -2,8 +2,16 @@ id: cat.forget.tests
 kind: definition
 cluster: cat-forget
 status: draft
-body: For a fixed pair G, H, test the function on arrows Grp(G, H) → Set(UG, UH). Faithfulness
-  asks for injectivity at every pair. Fullness asks for surjectivity at every pair.
+title: Full and faithful functors
+gist: A functor is faithful if it never identifies two arrows with the same ends, and full if it reaches every arrow between two images.
+body: |-
+  Let $F:\mathcal C\to\mathcal D$ be a functor. For any two objects $A$ and $B$ of $\mathcal C$ it gives a map from the arrows $A\to B$ to the arrows $F(A)\to F(B)$, namely $f\mapsto F(f)$.
+
+  The functor $F$ is *faithful* if this map is injective for all $A$ and $B$. It is *full* if this map is surjective for all $A$ and $B$.
+
+  For example, let $U$ be the functor from groups to sets. Faithful means that two homomorphisms $G\to H$ with the same values are equal. Full would mean that every function between the sets of elements of two groups is a homomorphism.
+
+  Both conditions compare arrows with fixed ends. A faithful functor may send different objects to the same object.
 source:
   path: library/sources/S.p270-273.tests.json
   part: tests

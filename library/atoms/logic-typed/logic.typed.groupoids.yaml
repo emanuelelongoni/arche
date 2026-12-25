@@ -1,0 +1,32 @@
+id: logic.typed.groupoids
+kind: statement
+cluster: logic-typed
+status: draft
+title: A reading in which an equation has many proofs
+gist: If elements are read as the objects of a groupoid and proofs of equations as its arrows, the rule for equations
+  holds, and a proof need not be refl.
+body: |-
+  A *groupoid* consists of *objects* and, for any two objects $a$ and $a'$, a set $\operatorname{Hom}(a,a')$ of *arrows* from $a$ to $a'$. Arrows $u$ from $a$ to $a'$ and $v$ from $a'$ to $a''$ can be composed to an arrow $v\circ u$ from $a$ to $a''$. The composition is associative, each object has an arrow $\operatorname{id}_a$ that changes nothing, and each arrow $u$ has an inverse, an arrow back whose compositions with $u$ are identities.
+
+  Read a type as a groupoid $A$, its elements as objects, and the type $a=a'$ as the set $\operatorname{Hom}(a,a')$, with $\operatorname{refl}_a=\operatorname{id}_a$. A *family* $B$ of sets over $A$ gives each object $x$ a set $B(x)$ and each arrow $u$ from $x$ to $y$ a map $B(u):B(x)\to B(y)$, with $B(\operatorname{id}_x)=\operatorname{id}$ and $B(v\circ u)=B(v)\circ B(u)$. An *element* of the family gives each $x$ some $b(x)\in B(x)$ with $B(u)(b(x))=b(y)$ for all arrows $u$ from $x$ to $y$.
+
+  Let $E$ be the groupoid of all triples $(x,y,q)$ with $q\in\operatorname{Hom}(x,y)$. Its arrows from $(x,y,q)$ to $(x',y',q')$ are the pairs $(u,v)$ of arrows $u$ from $x$ to $x'$ and $v$ from $y$ to $y'$ with $v\circ q=q'\circ u$.
+
+  (a) Let $C$ be a family over $E$, and let $d$ be an element of the family $x\mapsto C(x,x,\operatorname{id}_x)$ over $A$, on which an arrow $u$ acts by $C(u,u)$. Then there is exactly one element $c$ of $C$ with $c(x,x,\operatorname{id}_x)=d(x)$ for all $x$. So the rule J holds in this reading, for families of sets.
+
+  (b) Let $G$ be a group with more than one element, and let $A$ have a single object $*$ with $\operatorname{Hom}(*,*)=G$. Then $*=*$ has as many elements as $G$, and some of them are different from $\operatorname{refl}_*$.
+
+  *Example.* Let $G$ consist of the four turns that bring a square sheet of paper back to its place, by $0$, $1$, $2$ or $3$ quarters. Let $B(*)$ be the set of its four corners, and let each turn act on them. There are four proofs that the place of the sheet is equal to itself. The transport along such a proof is the turn. It may move a corner, and $\operatorname{refl}_*$, the turn by $0$ quarters, moves none.
+
+  *What is only quoted.* All rules of [[logic.lambda.dependent-types]] can be read in groupoids, not only the rule for equations (Hofmann and Streicher). So the system does not prove that every two proofs of an equation are equal.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+requires:
+- atom: logic.typed.equations
+  capability: read
+  reason: The rule J is given there.
+- atom: grp.foundations.group
+  capability: recognise
+  reason: A group is a groupoid with a single object.

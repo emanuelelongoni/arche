@@ -1,0 +1,68 @@
+id: alg.structures.one-class.proof
+kind: proof
+cluster: alg-structures
+status: draft
+title: Move the question to the neutral element
+gist: Multiplying by the inverse of one element turns a relation between two elements into a relation with the neutral
+  element.
+body: |-
+  *The argument*
+
+  *Step 1.* We have $a\mathrel\alpha b$ if and only if $a^{-1}b\in N$, and the class of $a$ is $aN$. If $a\mathrel\alpha b$, multiply on the left by $a^{-1}$, which is related to itself: $e=a^{-1}a\mathrel\alpha a^{-1}b$. If $a^{-1}b\mathrel\alpha e$, multiply on the left by $a$: $b\mathrel\alpha a$. So $b$ is in the class of $a$ exactly if $b=an$ with $n=a^{-1}b\in N$. The map $n\mapsto an$ is injective, since $n=a^{-1}(an)$.
+
+  *Step 2.* For a ring the sets $N$ are exactly the two-sided ideals. Let $\alpha$ be a congruence on $R$ and $N$ the class of $0$. If $x,y\in N$, then $x+y\mathrel\alpha0+0=0$ and $-x\mathrel\alpha-0=0$, and $0\in N$. If $x\in N$ and $r\in R$, then $rx\mathrel\alpha r0=0$ and $xr\mathrel\alpha0r=0$. So $N$ is a two-sided ideal. Conversely let $I$ be a two-sided ideal and let $a\mathrel\alpha b$ mean $b-a\in I$. As $I$ is a normal subgroup of the commutative group $(R,+)$, this is an equivalence relation that respects addition and negation. If $b-a\in I$, then $cb-ca=c(b-a)\in I$ and $bc-ac=(b-a)c\in I$ for all $c\in R$. By the test in one place at a time, $\alpha$ is a congruence. The class of $0$ is $I$.
+
+  *Step 3.* For a module the sets $N$ are exactly the submodules. The argument for sums, negatives and $0$ is the same. If $x\in N$ and $r\in R$, then $rx\mathrel\alpha r0=0$. Conversely, for a submodule $N$ let $a\mathrel\alpha b$ mean $b-a\in N$. Then $rb-ra=r(b-a)\in N$. $\blacksquare$
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+proves: alg.structures.one-class
+requires:
+- atom: alg.structures.quotient
+  capability: apply
+  reason: Test whether an equivalence relation is a congruence by changing one place at a time.
+- atom: grp.order.congruence-on-group
+  capability: apply
+  reason: A normal subgroup of the additive group gives an equivalence relation that respects addition and negation.
+- atom: grp.order.congruence-on-group.proof-class-of-the-identity
+  capability: read
+  reason: The case of a group alone, in full.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: We have $a\mathrel\alpha b$ if and only if $a^{-1}b\in N$, and the class of $a$ is $aN$.
+  title: One class determines the others
+- id: s2
+  output: For a ring the sets $N$ are exactly the two-sided ideals.
+  title: Rings
+  after:
+  - s1
+- id: s3
+  output: For a module the sets $N$ are exactly the submodules.
+  title: Modules
+  after:
+  - s1
+hypotheses:
+- hypothesis: the operations of A include those of a group
+  used_in:
+  - s1
+- hypothesis: α is a congruence
+  used_in:
+  - s1
+  - s2
+  - s3
+- hypothesis: R has a unit element
+  used_in: []
+  note: It is part of the signature, and no step uses it.
+lean:
+  path: lean/Arche/Lessons/First/W2Structures/OneClass.lean
+  declaration: Arche.Lessons.First.W2Structures.OneClass.one_class
+  scope: Part (a) is for an algebra of any signature whose carrier is a group, written multiplicatively, and whose
+    operations include product, inverse and neutral element, with arbitrary further operations. In (b) and (c) a
+    ring with 1 and a module are algebras with the symbols 0, 1, −, +, · and 0, −, +, and one symbol for each scalar;
+    a subset is the class of 0 of a congruence if and only if it is a two-sided ideal (conditions written out),
+    respectively a submodule. That the relation b − a ∈ I is an equivalence relation is checked directly instead
+    of being cited for normal subgroups.

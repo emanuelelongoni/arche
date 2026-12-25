@@ -1,0 +1,79 @@
+id: set.numbers.integers-work.proof
+kind: proof
+cluster: set-numbers
+status: draft
+title: Add the same number on both sides
+gist: Every claim about differences becomes a claim about sums of natural numbers, where equal terms can be cancelled.
+body: |-
+  *Step 1.* The relation is an equivalence relation. It is reflexive and symmetric by its form. Let $m+n'=m'+n$ and $m'+n''=m''+n'$. Adding the two equations gives $m+n''+(m'+n')=m''+n+(m'+n')$. Cancelling $m'+n'$ gives $m+n''=m''+n$.
+
+  *Step 2.* The sum and the product of classes are well defined. Let $m+n'=m'+n$. Adding $p+q$ on both sides shows that $(m+p,n+q)\sim(m'+p,n'+q)$. For the product, multiply the equation by $p$, multiply it by $q$ with the sides exchanged, and add:
+  $$(mp+nq)+(m'q+n'p)=(m+n')p+(m'+n)q=(m'+n)p+(m+n')q=(m'p+n'q)+(mq+np).$$
+  So $(mp+nq,mq+np)\sim(m'p+n'q,m'q+n'p)$. The rules are symmetric in the two factors, so the second pair may be changed as well.
+
+  *Step 3.* $\mathbb Z$ is a commutative ring. The laws for sums hold for both entries of the pairs, since they hold in $\mathbb N$. The sum $[m,n]+[n,m]=[m+n,m+n]$ is $[0,0]$. The product is commutative by its form, and $[m,n]\cdot[1,0]=[m,n]$. Both ways of multiplying $[m,n]$, $[p,q]$ and $[u,v]$ give the pair with the entries $mpu+nqu+mqv+npv$ and $mpv+nqv+mqu+npu$. Both sides of the distributive law $[m,n]([p,q]+[u,v])$ are the class of $(mp+mu+nq+nv,\,mq+mv+np+nu)$.
+
+  *Step 4.* Every integer is $[k,0]$ or $[0,k]$ for exactly one natural number $k$. Let $m,n\in\mathbb N$. If $n\le m$, write $m=n+k$. Then $(m,n)\sim(k,0)$. If $m\le n$, write $n=m+k$. Then $(m,n)\sim(0,k)$. If $[k,0]=[l,0]$ or $[0,k]=[0,l]$, then $k=l$. If $[k,0]=[0,l]$, then $k+l=0$, so $k=l=0$. The rules give $[k,0]+[l,0]=[k+l,0]$ and $[k,0]\cdot[l,0]=[kl,0]$. So $k\mapsto[k,0]$ is injective and respects sums and products.
+
+  *Step 5.* The order is well defined and makes $\mathbb Z$ an ordered ring, and it extends the order of $\mathbb N$. Let $m+n'=m'+n$ and $m+q\le p+n$. Adding $n'$ gives $m'+n+q\le p+n+n'$, so $m'+q\le p+n'$. For the second pair one argues in the same way. That $[m,n]\le[m,n]$, and that $x\le y$ or $y\le x$, holds because the order of $\mathbb N$ has these properties. If $x\le y$ and $y\le x$, both sums are equal, and this says that the pairs are equivalent. Let $m+q\le p+n$ and $p+v\le u+q$. Adding the two and cancelling $p+q$ gives $m+v\le u+n$, so the order is transitive. Adding the same pair to both sides adds the same number to both sums. If $[0,0]\le[m,n]$, then $n\le m$ and the integer is $[k,0]$ with $m=n+k$. So a product of two integers that are at least $0$ is $[k,0]\cdot[l,0]=[kl,0]$, which is at least $0$. Finally $[k,0]\le[l,0]$ says $k\le l$.
+
+  *Step 6.* If $xy=0$, then $x=0$ or $y=0$. By Step 4 $x$ is $k$ or $-k$ and $y$ is $l$ or $-l$ with $k,l\in\mathbb N$. So $xy$ is $kl$ or $-kl$. If this is $0$, then $kl=0$ in $\mathbb N$, so $k=0$ or $l=0$. $\blacksquare$
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+proves: set.numbers.integers-work
+requires:
+- atom: set.numbers.laws
+  capability: apply
+  reason: Cancelling and the order of natural numbers are used throughout.
+- atom: grp.order.well-defined-map
+  capability: apply
+  reason: A rule stated with representatives gives a map on classes if equivalent pairs give equivalent results.
+steps:
+- id: s1
+  output: The relation is an equivalence relation.
+  title: The relation
+- id: s2
+  output: The sum and the product of classes are well defined.
+  title: Sum and product
+  after:
+  - s1
+- id: s3
+  output: $\mathbb Z$ is a commutative ring.
+  title: The laws of a ring
+  after:
+  - s2
+- id: s4
+  output: Every integer is $[k,0]$ or $[0,k]$ for exactly one natural number $k$.
+  title: One entry can be made zero
+  after:
+  - s1
+- id: s5
+  output: The order is well defined and makes $\mathbb Z$ an ordered ring, and it extends the order of $\mathbb
+    N$.
+  title: The order
+  after:
+  - s1
+  - s2
+- id: s6
+  output: If $xy=0$, then $x=0$ or $y=0$.
+  title: Products that vanish
+  after:
+  - s4
+hypotheses:
+- hypothesis: in $\mathbb N$ equal terms can be cancelled
+  used_in:
+  - s1
+  - s2
+  - s5
+- hypothesis: the order of $\mathbb N$ is total
+  used_in:
+  - s4
+  - s5
+lean:
+  path: lean/Arche/Lessons/First/W1Numbers/Integers.lean
+  declaration: Arche.Lessons.First.W1Numbers.Integers.integers_work
+  scope: All parts, for the set of classes of pairs of natural numbers with the sum, product and order of set.numbers.integers;
+    Lean's own integers are not used. The laws are those listed in set.numbers.rings. The steps are those of the
+    prose. Nothing is left out.

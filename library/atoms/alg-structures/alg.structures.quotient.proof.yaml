@@ -1,0 +1,54 @@
+id: alg.structures.quotient.proof
+kind: proof
+cluster: alg-structures
+status: draft
+title: Change one entry after the other
+gist: The rule for classes is forced, it is independent of the representatives exactly for a congruence, and two
+  lists are joined by changing single entries.
+body: |-
+  *The argument*
+
+  *Step 1.* If $A/\alpha$ is an algebra and $\pi$ is a homomorphism, then $s([a_1],\ldots,[a_n])=[s(a_1,\ldots,a_n)]$ for all $a_i$, and $\alpha$ is a congruence. The equation says that $\pi$ is a homomorphism, and since every class has the form $[a]$, it determines the operations. If $a_i\mathrel\alpha b_i$ for all $i$, then $[a_i]=[b_i]$, so $[s(a_1,\ldots,a_n)]=[s(b_1,\ldots,b_n)]$. This means $s(a_1,\ldots,a_n)\mathrel\alpha s(b_1,\ldots,b_n)$.
+
+  *Step 2.* If $\alpha$ is a congruence, the rule $s([a_1],\ldots,[a_n])=[s(a_1,\ldots,a_n)]$ defines operations on $A/\alpha$, and $\pi$ is a homomorphism for them. If the classes are named by other elements $b_i$, then $a_i\mathrel\alpha b_i$, and the congruence gives the same class on the right. So the rule does not depend on the names. It says itself that $\pi$ is a homomorphism.
+
+  *Step 3.* An equivalence relation is a congruence exactly if it passes the test in (b). A congruence passes it, because each $c_j$ is related to itself. Conversely let $\alpha$ pass the test, and let $a_i\mathrel\alpha b_i$ for $i=1,\ldots,n$. Replace $a_1$ by $b_1$, then $a_2$ by $b_2$, and so on. This gives the chain
+  $$s(a_1,a_2,\ldots,a_n)\mathrel\alpha s(b_1,a_2,\ldots,a_n)\mathrel\alpha\cdots\mathrel\alpha s(b_1,b_2,\ldots,b_n),$$
+  and $\alpha$ is transitive. For $n=0$ the condition on a congruence is $s\mathrel\alpha s$, which holds. $\blacksquare$
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+proves: alg.structures.quotient
+requires:
+- atom: alg.universal.variety
+  capability: apply
+  reason: Use the definitions of homomorphism and congruence.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: If $A/\alpha$ is an algebra and $\pi$ is a homomorphism, then $s([a_1],\ldots,[a_n])=[s(a_1,\ldots,a_n)]$
+    for all $a_i$, and $\alpha$ is a congruence.
+  title: The projection forces the operations
+- id: s2
+  output: If $\alpha$ is a congruence, the rule $s([a_1],\ldots,[a_n])=[s(a_1,\ldots,a_n)]$ defines operations on
+    $A/\alpha$, and $\pi$ is a homomorphism for them.
+  title: A congruence gives operations
+- id: s3
+  output: An equivalence relation is a congruence exactly if it passes the test in (b).
+  title: One place at a time
+hypotheses:
+- hypothesis: α is an equivalence relation
+  used_in:
+  - s1
+  - s2
+  - s3
+  note: s3 uses transitivity to join the single changes and reflexivity to keep the other entries.
+lean:
+  path: lean/Arche/Lessons/First/W2Structures/Basic.lean
+  declaration: Arche.Lessons.First.W2Structures.Basic.quotient
+  scope: 'Both parts, for an arbitrary equivalence relation: arbitrary operations on the set of classes make the
+    projection a homomorphism only for a congruence and are then determined, a congruence gives such operations,
+    and the test in one place is proved with the chain that changes one entry after the other.'

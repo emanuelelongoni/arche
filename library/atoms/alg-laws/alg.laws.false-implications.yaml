@@ -1,0 +1,19 @@
+id: alg.laws.false-implications
+kind: refuted-claim
+cluster: alg-laws
+status: draft
+title: Do implications between equations survive as well?
+gist: If a rule of the form "when these are equal, those are equal" holds in an algebra, one might expect it in
+  every quotient.
+body: |-
+  Suppose that in an algebra $A$ certain values are equal whenever certain others are, for example $x=y$ whenever $x+z=y+z$. Then the same is true in each image of $A$.
+
+  In general, let $p,q,t,t'$ be terms over a set $X$, and let $A$ be an algebra such that for each map $a:X\to A$ with $p(a)=q(a)$ also $t(a)=t'(a)$. If $B$ is an algebra and $A\to B$ a surjective homomorphism, then $t(b)=t'(b)$ for each map $b:X\to B$ with $p(b)=q(b)$.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+requires:
+- atom: alg.laws.preserved
+  capability: recognise
+  reason: For single identities the corresponding claim is true.

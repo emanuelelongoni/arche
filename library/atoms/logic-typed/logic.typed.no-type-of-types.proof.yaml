@@ -1,0 +1,48 @@
+id: logic.typed.no-type-of-types.proof
+kind: proof
+cluster: logic-typed
+status: draft
+title: The tree of all trees
+gist: No tree is one of its own branches, by induction, and the tree whose branches are all trees would be.
+body: |-
+  *Step 1.* No tree is one of its own branches. For trees $x$ and $y$ let $x\in y$ be the type that is given for $y=\operatorname{node}(a,f)$ by
+  $$\bigl(x\in\operatorname{node}(a,f)\bigr)\equiv\sum_{e:\operatorname{El}(a)}f(e)=x.$$
+  Here a type is defined by recursion on trees. We show $\neg(y\in y)$ by induction. Let $y=\operatorname{node}(a,f)$, and suppose that $\neg(f(e)\in f(e))$ for all $e$. An element of $y\in y$ is an $e$ with a proof of $f(e)=y$. Transport along this proof carries the element of $\neg(f(e)\in f(e))$ to an element of $\neg(y\in y)$. Together with the given element of $y\in y$ this is an element of $\bot$.
+
+  *Step 2.* For $t$, $i$ and $j$ as in the statement every tree is a branch of $R=\operatorname{node}(t,i)$. For a tree $x$ take $e=j\,x$. Then $i(e)=x$.
+
+  *Step 3.* There is an element of $\bot$. By Step 2 the tree $R$ is a branch of $R$. By Step 1 it is not. $\blacksquare$
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+proves: logic.typed.no-type-of-types
+requires:
+- atom: logic.typed.inductive
+  capability: apply
+  reason: The induction over trees is the rule for the inductive type.
+- atom: logic.typed.paths
+  capability: apply
+  reason: Equal trees have the same branches.
+steps:
+- id: s1
+  output: No tree is one of its own branches.
+  title: No tree is its own branch
+- id: s2
+  output: For $t$, $i$ and $j$ as in the statement every tree is a branch of $R=\operatorname{node}(t,i)$.
+  title: The tree of all trees
+- id: s3
+  output: There is an element of $\bot$.
+  title: The contradiction
+  after:
+  - s1
+  - s2
+lean:
+  path: lean/Arche/Lessons/First/W1Types/Trees.lean
+  declaration: Arche.Lessons.First.W1Types.Trees.no_type_of_types
+  scope: 'The statement for any type U with types El(a), in two arbitrary universes of Lean, and the inductive type
+    of trees over it, with the type of equations that has the single constructor refl. The three steps are those
+    of the prose: the relation of being a branch is defined by the rule for trees, no tree is its own branch by
+    induction with a transport, and the tree of all trees would be one. The paragraph on what follows is also proved:
+    a universe closed under types of trees has no element that stands for the universe itself. No axiom is used.
+    Girard''s theorem is only quoted.'

@@ -1,0 +1,37 @@
+id: alg.structures.eg-divisors
+kind: example
+cluster: alg-structures
+status: draft
+title: Twelve residues and six divisors
+gist: The number 12 gives a ring and a lattice, and both come apart along the factors 4 and 3.
+body: |-
+  *A ring*
+
+  Let $A=\mathbb Z/12$. Congruence modulo $4$ and congruence modulo $3$ are congruences $\alpha$ and $\beta$ on this ring. If $a-b$ is divisible by $4$ and by $3$, it is divisible by $12$, so $\alpha\cap\beta$ is equality. Given $a$ and $c$, the element $b=9a+4c$ satisfies $b\equiv a\pmod4$ and $b\equiv c\pmod3$. So $\mathbb Z/12\cong\mathbb Z/4\times\mathbb Z/3$ as rings.
+
+  With $6$ and $2$ in the place of $4$ and $3$ both conditions fail. The elements $0$ and $6$ are related by both congruences. And no $b$ satisfies $b\equiv0\pmod6$ and $b\equiv1\pmod2$. The numbers $12=6\cdot2$ fit and the maps do not.
+
+  *A lattice*
+
+  Let $L=\{1,2,3,4,6,12\}$ be the divisors of $12$, with $\gcd$ as meet and $\operatorname{lcm}$ as join. A divisor is $2^i3^j$ with $0\le i\le2$ and $0\le j\le1$. Let $\alpha$ relate divisors with the same $i$, and $\beta$ those with the same $j$. For $\gcd$ and $\operatorname{lcm}$ one takes the minimum and the maximum of the exponents, so these are congruences. For each pair $(i,j)$ there is exactly one divisor. So $L\cong\{0,1,2\}\times\{0,1\}$, a product of two chains. Its picture is a ladder with three rungs: the rungs join $2^i$ to $2^i\cdot3$.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+requires:
+- atom: alg.structures.two-factors
+  capability: apply
+  reason: Check the two conditions for a pair of congruences.
+parts:
+- id: a-ring
+  title: A ring
+- id: a-lattice
+  title: A lattice
+lean:
+  path: lean/Arche/Lessons/First/W2Structures/Products.lean
+  declaration: Arche.Lessons.First.W2Structures.Products.eg_divisors
+  scope: 'The ring: both conditions modulo 4 and 3 with the element 9a+4c, the isomorphism of rings ℤ/12 ≅ ℤ/4 ×
+    ℤ/3, and the failure of both conditions modulo 6 and 2. The lattice: the six divisors with gcd and lcm, their
+    exponents, the two congruences, the isomorphism with the product of the chains with three and two elements,
+    and the covering relations that make up the ladder. Finite statements about exponents are checked by enumeration
+    in the kernel.'

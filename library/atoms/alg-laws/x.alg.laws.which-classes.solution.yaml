@@ -1,0 +1,55 @@
+id: x.alg.laws.which-classes.solution
+kind: solution
+cluster: alg-laws
+status: draft
+title: One product or one quotient decides
+gist: Two classes are given by identities, and for each of the others one construction leads out.
+body: |-
+  *Answer*
+
+  (a) and (f) are described by identities. (b), (d), (e) and (g) are not closed under products, and (c) is not closed under homomorphic images.
+
+  *The argument*
+
+  *Step 1.* The classes (a) and (f) are described by identities. For (a) take the identities of an abelian group and $x+x+x+x+x+x\approx0$. For (f) take those of a ring with $1$ and $x\cdot x\approx x$.
+
+  *Step 2.* The classes (b), (d), (e) and (g) are not closed under products, so no set of identities describes them.
+
+  - (b) In $\mathbb Z/2\times\mathbb Z/2$ we have $(1,0)\cdot(0,1)=0$, and neither factor is $0$. So this ring is not a field.
+  - (d) Let $C$ be the lattice $0<1$. The product of infinitely many copies of $C$ is an infinite lattice.
+  - (e) In $C\times C$ the elements $(1,0)$ and $(0,1)$ are not comparable.
+  - (g) In $\prod_{n\ge1}\mathbb Z/n$ the element all of whose components are $1$ has infinite order: its $k$-th multiple is not $0$ in the component $n=k+1$, for each $k\ge1$.
+
+  *Step 3.* The class (c) is not closed under homomorphic images. The monoid $(\mathbb N,+,0)$ belongs to it. The map $n\mapsto\min(n,1)$ is a homomorphism onto $\{0,1\}$ with the maximum, where $\max(0,1)=\max(1,1)$ and $0\ne1$. $\blacksquare$
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+solves: x.alg.laws.which-classes
+requires:
+- atom: alg.laws.preserved
+  capability: apply
+  reason: A class that is described by identities is closed under the three constructions.
+parts:
+- id: answer
+  title: Answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The classes (a) and (f) are described by identities.
+  title: Two classes given by identities
+- id: s2
+  output: The classes (b), (d), (e) and (g) are not closed under products, so no set of identities describes them.
+  title: Classes that lose a product
+- id: s3
+  output: The class (c) is not closed under homomorphic images.
+  title: A class that loses an image
+lean:
+  path: lean/Arche/Lessons/First/W2Laws/WhichClasses.lean
+  declaration: Arche.Lessons.First.W2Laws.WhichClasses.which_classes
+  scope: All seven classes as classes of algebras of the named signatures. For (a) and (f) explicit finite lists
+    of identities are given and proved to describe the class; (b), (d), (e), (g) are shown not to be closed under
+    products and (c) not under images, with the witnesses of the prose, and hence no set of identities over any
+    set of variables describes them. The class (a) is written additively, and the finite products of (b) and (e)
+    are products over an index set with two elements.

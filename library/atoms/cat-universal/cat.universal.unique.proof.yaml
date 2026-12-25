@@ -1,0 +1,57 @@
+id: cat.universal.unique.proof
+kind: proof
+cluster: cat-universal
+status: draft
+title: There and back is the only way to stay
+gist: Two universal arrows send each other one arrow, and each round trip has to be the identity.
+body: |-
+  *Step 1.* The only arrow $h:X\to X$ with $G(h)\circ u=u$ is $1_X$. The identity satisfies the equation, because $G(1_X)=1_{G(X)}$. By the property of $(X,u)$ for $f=u$ there is only one such arrow.
+
+  *Step 2.* The only arrow $k:X\to Y$ with $G(k)\circ u=v$ is an isomorphism. It exists and is unique because $(X,u)$ is universal. Since $(Y,v)$ is universal, there is an arrow $l:Y\to X$ with $G(l)\circ v=u$. Then $G(l\circ k)\circ u=G(l)\circ v=u$, so $l\circ k=1_X$ by the first step. In the same way $G(k\circ l)\circ v=v$, and the first step for $(Y,v)$ gives $k\circ l=1_Y$.
+
+  *Step 3.* If $k:X\to Y$ is an isomorphism, then $(Y,G(k)\circ u)$ is universal. Let $f:A\to G(B)$. An arrow $m:Y\to B$ satisfies $G(m)\circ G(k)\circ u=f$ if and only if $m\circ k$ is the one arrow $h:X\to B$ with $G(h)\circ u=f$. So $m=h\circ k^{-1}$ is the only solution. The last sentence of the theorem follows from (b) and (c). $\blacksquare$
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+proves: cat.universal.unique
+requires:
+- atom: cat.universal.arrow
+  capability: apply
+  reason: Use existence and uniqueness of the arrow $h$.
+- atom: cat.forget.functor
+  capability: apply
+  reason: A functor keeps composites and identities.
+steps:
+- id: s1
+  output: The only arrow $h:X\to X$ with $G(h)\circ u=u$ is $1_X$.
+  title: Only the identity keeps the universal arrow
+- id: s2
+  output: The only arrow $k:X\to Y$ with $G(k)\circ u=v$ is an isomorphism.
+  title: Two universal arrows
+  after:
+  - s1
+- id: s3
+  output: If $k:X\to Y$ is an isomorphism, then $(Y,G(k)\circ u)$ is universal.
+  title: An isomorphism carries universal arrows to universal arrows
+hypotheses:
+- hypothesis: $(X,u)$ is universal.
+  used_in:
+  - s1
+  - s2
+  - s3
+- hypothesis: $(Y,v)$ is universal.
+  used_in:
+  - s2
+  note: Only in (b).
+- hypothesis: $k$ is an isomorphism.
+  used_in:
+  - s3
+  note: Only in (c).
+lean:
+  path: lean/Arche/Lessons/First/W3Universal/Arrows.lean
+  declaration: Arche.Lessons.First.W3Universal.Arrows.unique
+  scope: 'Parts (a), (b), (c) and the last sentence for arbitrary categories and functors, by the three steps of
+    the prose: the identity by uniqueness for f = u, the two round trips, and the equivalence m ∘ k = h that gives
+    m = h ∘ k⁻¹. The last sentence is stated as: k ↦ G(k) ∘ u is a bijection from the isomorphisms X → Y to the
+    universal arrows (Y, v). In Lean f ≫ g is the prose g ∘ f.'

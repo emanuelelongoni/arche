@@ -1,0 +1,148 @@
+title: The same everywhere
+question: When is a construction the same everywhere?
+answer: >-
+  When it agrees with all maps. A construction that can be applied to maps as well as to things, and keeps composition and identities, is a functor. Two constructions are the same
+  if there are isomorphisms between their results that fit together with every map. A choice made for each thing separately usually fails this test. A finite set has
+  as many linear orders as rearrangements, and yet the two are not the same construction. Two categories are the same if one can go there and back up to such isomorphisms, even if one of them has
+  far fewer objects.
+belongs: >-
+  A reading belongs if it asks what a construction does to maps. How an object is found by a best map belongs to the next inquiry, and adjoint functors and functors represented by an object belong to later ones.
+readings:
+  - id: what-functor
+    question: What must a construction do to maps?
+    role: spine
+    answer: >-
+      It must send each map to a map between the results, composites to composites, and identities to identities. Then it keeps every equation between composites, so it keeps isomorphisms and round trips. Making a group abelian is a functor. Taking the centre is not, whatever one tries. A
+      functor may still lose what is not an equation: an injective homomorphism can become trivial.
+    opening: >-
+      Take a group with two elements, put it into the group of all rearrangements of three letters, and come back by the sign. Nothing has happened to it. Its centre has two elements. Where were they on the way?
+    able:
+      - check that a rule on objects and arrows is a functor, and name the law that fails if it is not
+      - prove that no functor has given values on objects, by one well chosen arrow or composite
+      - decide which properties of an arrow survive every functor, and which can be read back from the image under a faithful one
+      - read a homomorphism, an action and a monotone map as functors
+    needs:
+      through-maps/when-same: Isomorphisms and one-sided inverses, which functors keep.
+      through-maps/group-category: Groups as categories with one object.
+    helps:
+      through-maps/what-can-cancelled: Monic arrows, which functors may lose.
+    atoms: [cat.forget.laws, cat.forget.faithful, cat.natural.preserves, cat.natural.abelianisation, cat.group.functors, grp.actions.action-as-functor]
+    shows:
+      terms: [cat.forget.functor, cat.forget.tests, grp.solvable.abelianisation, grp.cosets.centre]
+      proofs: [cat.natural.preserves.proof, cat.natural.abelianisation.proof]
+      examples: [cat.forget.underlying, cat.forget.full.witness, cat.natural.false-monic.witness, cat.natural.false-centre.witness]
+      refutes: [cat.natural.false-centre, cat.natural.false-monic, cat.forget.full]
+    leaves:
+      cat.forget.post: All maps out of a fixed set, a functor. It returns with the functors represented by an object.
+      cat.forget.conservative: Said in other words where isomorphisms of groups are defined.
+      cat.forget.unit: That homomorphisms keep the neutral element, known from groups.
+      cat.forget.transport: A problem on groups with extra structure.
+      cat.forget.marked: A table for one small example.
+      cat.forget.paths: A table for one small example.
+      cat.forget.routes: A table for one small example.
+    leads:
+      same-everywhere/what-spaces-lose: A round trip of spaces becomes a round trip of groups. If the second is impossible, so is the first.
+      solvable/what-commutators-measure: The largest abelian quotient, with what it measures.
+    note: >-
+      Begin with the functor from groups to sets, cat.forget.underlying. Of the statement on abelian quotients show parts (a) and (b) here. Part (c) is about natural maps and waits for the next
+      reading. Say what a functor is good for: if $F(A)$ and $F(B)$ are not isomorphic, then $A$ and $B$ are not, and it says something about maps that are not isomorphisms as well. With isomorphisms as the only arrows, the centre is a functor. The picture: two rows, a triangle of arrows above and its image below. The tempting argument for the centre breaks where a homomorphism
+      is restricted to the centre: the image of a central element commutes with the image of the group, not with the whole target. For surjective homomorphisms the restriction works. Facts from elsewhere that the page may use: the sign of a permutation, the derived subgroup with the universal property of the quotient by it (grp.solvable.abelianisation-universal-property), and that $S_3$ has trivial centre and
+      derived subgroup $A_3$. Problem: x.cat.natural.which-are-functors.
+
+  - id: what-natural
+    question: What is a rule that works for all groups alike?
+    role: spine
+    answer: >-
+      One that agrees with all homomorphisms. Such a family of maps is a natural transformation. The condition is so strong that one can list all of them: only the powers $x\mapsto x^n$, one for each integer $n$. Two functors can give isomorphic results for every
+      object, and still no isomorphism is natural. Rearrangements and linear orders of a finite set show it.
+    opening: >-
+      Someone wants a rule that sends each element of each group to an element of the same group, and that agrees with every homomorphism. The rule may be as complicated as one likes, and may
+      look at the whole group. How many such rules are there?
+    able:
+      - write the condition of naturality for one arrow and test it
+      - find all natural maps out of a functor for which one object gives all elements
+      - show that two functors with isomorphic values are not isomorphic, by an arrow that fixes something on one side only
+      - say why the inverses of natural isomorphisms are natural without a new check
+    needs:
+      same-everywhere/what-functor: Functors, which are compared here.
+      homs/out-of-cyclic: A homomorphism from the integers is the choice of one element.
+    helps:
+      through-maps/group-category: Torsors, for the linear orders of a finite set.
+    atoms: [cat.natural.power-maps, cat.natural.equivariant, cat.bidual.undo]
+    shows:
+      terms: [cat.bidual.transformation, cat.bidual.iso, grp.actions.equivariant-map]
+      proofs: [cat.natural.power-maps.proof, cat.natural.equivariant.proof, cat.bidual.undo.proof]
+      examples: [cat.natural.false-pointwise.witness]
+      refutes: [cat.natural.false-pointwise]
+    leads:
+      dual/why-only-second-dual-come: The first example in history. A vector space of finite dimension is naturally isomorphic to its second dual, and not to its first.
+      arrows-first/why-knowing-all-maps-out: The integers give all elements of all groups. In place of the second functor any functor to sets may stand. This is Yoneda's lemma.
+      generating/what-species: Constructions on finite sets that agree with bijections, counted. Linear orders and rearrangements are the first pair with equal numbers.
+    note: >-
+      Say what naturality is and what it is not. It is a test that can be carried out: the family agrees with every arrow. A choice made separately for each object usually fails it, but not always, as the next reading shows with a connected groupoid. And a rule without any choice may fail it: send $x$ to $x$ in abelian groups and to $e$ in all others. Define linear order in the text: any two elements can be compared. The linear orders of a finite set are a torsor under its rearrangements, and a rearrangement of a set to itself has the origin that an order lacks. The Heisenberg group in the last step of the proof is given by its
+      multiplication and needs no knowledge. The definitions cat.bidual.in (isomorphic naturally in $X$) and cat.bidual.functors (the category of functors) may be mentioned in the text. The page may leave out that step and quote part (c). From grp.actions.equivariant-map only the first paragraph is needed. The picture: a square with the two ways round it. The tempting argument for the refuted claim breaks where one isomorphism is chosen for each set: the chosen ones do not have to
+      fit together. If the category has only identities as arrows the claim is true. Problems: x.cat.natural.square-roots and x.cat.natural.orders.
+
+  - id: when-categories-same
+    question: When are two categories the same?
+    role: spine
+    answer: >-
+      When there are functors both ways and each round trip is naturally isomorphic to doing nothing. It is not required that the round trip gives back the same object. So all real vector spaces of finite dimension are equivalent to the numbers $0,1,2,\ldots$ with
+      matrices as arrows, and a connected groupoid is equivalent to one group. What can be said with arrows, without asking whether two objects are equal, is the same on both sides, and this gives a way to prove that two categories differ.
+    opening: >-
+      There are more real vector spaces of finite dimension than fit into any set. The numbers $0,1,2,\ldots$ can be written in a list. A course in linear algebra passes from
+      one to the other and back all the time and loses nothing. In which sense?
+    able:
+      - test an equivalence by three properties of one functor
+      - find a smaller category equivalent to a given one, by keeping one object of each kind
+      - name the choice that is needed to go back
+      - show that two categories are not equivalent, by a sentence about arrows that does not mention equality of objects
+    needs:
+      same-everywhere/what-natural: Natural isomorphisms, which take the place of equality.
+      through-maps/group-category: Groupoids and automorphism groups.
+    helps:
+      through-maps/what-can-cancelled: Monic and epic arrows and the opposite category.
+      dual/which-basis-measures-basis: Vector spaces, linear maps and bases, for one example.
+    atoms: [cat.adjunction.equivalence, cat.adjunction.skeleton, cat.natural.connected-groupoid, cat.natural.equivalence-keeps]
+    shows:
+      terms: [cat.bidual.equivalence, cat.maps.groupoid, cat.square.opposite, cat.cancel.initial]
+      proofs: [cat.natural.connected-groupoid.proof, cat.natural.equivalence-keeps.proof]
+      examples: [cat.adjunction.eg-matrices, cat.adjunction.false-isomorphic.witness, cat.natural.false-opposite.witness]
+      refutes: [cat.natural.false-opposite, cat.adjunction.false-isomorphic]
+    leads:
+      forgetting/what-turning-all-arrows-round: Sets are not equivalent to their mirror image, although every theorem about all categories has a mirror image.
+      coverings/how-coverings-match-subgroups: For a connected space that is simple enough near each point, the coverings and the actions of the fundamental group are equivalent categories.
+      dual/which-basis-measures-basis: Vector spaces of finite dimension are equivalent to their own mirror image, by the dual.
+    note: >-
+      The proof that a full, faithful and essentially surjective functor is an equivalence uses adjoints in the library. The page shows only the first two conditions, says that they are the definition by two functors, and gives the short argument: choose for each object $B$ an object $G(B)$ and an isomorphism $F(G(B))\to B$. Fullness and faithfulness say
+      what $G$ must do to arrows. That a choice is needed for every object belongs in the text, with one sentence on collections too large to be a set. Define skeleton and full subcategory where they are used. Take real numbers as the field. The picture: islands of isomorphic objects, each drawn as a cloud, and beside it one dot for each cloud. The tempting argument for the mirror image breaks between two sentences: every theorem about all
+      categories has a dual, but a sentence true in one category need not have a true dual there. Problem: x.cat.natural.partial. State the composition of partial functions, from cat.examples.partial-functions, beside it.
+
+  - id: what-spaces-lose
+    question: What can a functor prove about spaces?
+    role: bridge
+    answer: >-
+      That something does not exist. The fundamental group turns a space with a chosen point into a group and a continuous map into a homomorphism. If a disc could be pulled onto its rim with the rim fixed, the integers would pass through the trivial group and come back unchanged.
+    opening: >-
+      Can a drum skin be pulled onto its rim, without a tear, so that the rim does not move? Everyone sees that it cannot. No finite number of failed attempts proves it. Two groups do: the integers, and a group with one element.
+    able:
+      - turn a question about continuous maps into one about homomorphisms, and say in which direction the conclusion goes
+      - prove that a subspace is no retract, by comparing two groups
+      - say what the functor forgets, so that equal groups prove nothing
+    needs:
+      same-everywhere/what-functor: Functors keep round trips.
+      loops-first/why-loops-form-group: Loops, their classes and the group they form.
+    atoms: [cat.natural.fundamental-group, cat.natural.preserves, top.loops.no-retraction, top.loops.base-point]
+    shows:
+      terms: [top.loops.group, cat.forget.functor]
+      proofs: [cat.natural.fundamental-group.proof]
+      examples: [top.loops.false-injective.witness]
+      refutes: [top.loops.false-injective]
+    leads:
+      same-everywhere/what-functor: The centre of a group failed by the same composite of two maps.
+      loops-first/what-can-turning-number-prove: Fixed points, antipodes and other consequences.
+      coverings/how-coverings-match-subgroups: What the group knows about the space beyond this.
+    note: >-
+      Quoted: the fundamental group of the circle is infinite cyclic, and that of the disc is trivial. Say that only the final place of each point counts, not a motion. A *retraction* of $X$ onto a subspace $A$ is a continuous map $r:X\to A$ with $r(x)=x$ on $A$, a left inverse of the inclusion as in the inquiry before this one. The two proofs of the statement on the disc in the library use degrees and a fixed point. Give the short one here from part (c) of the
+      theorem: $i_*$ would be an injective homomorphism from the integers to a group with one element. The picture: the disc with a loop on its rim that shrinks, and below it the homomorphisms $\mathbb Z\to1\to\mathbb Z$. The tempting argument for the refuted claim breaks where injective is carried from
+      maps to homomorphisms: the inclusion of the circle into the disc is injective. A retraction is the hypothesis that saves it. The change of the base point is the matching of two objects of a connected groupoid, and there is no first one, in a space where any two points are joined by a path. What the functor forgets: a disc and a point both have a group with one element. Problem: x.cat.natural.retracts.

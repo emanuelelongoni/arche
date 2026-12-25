@@ -1,0 +1,66 @@
+id: x.cat.maps.matchings.solution
+kind: solution
+cluster: cat-maps
+status: draft
+title: Look at the identity
+gist: In both cases the matching is decided by its value at the identity.
+body: |-
+  *Answer*
+
+  (a) The proof uses $x=a$ and $x=b$. (b) The element is $c=\tau(e)$. (c) There are $6$ bijections, and $3$ of them satisfy the condition.
+
+  *The argument*
+
+  *Step 1.* In (a) we have $a=b$. Take $x=a$. Since $a\le a$, also $a\le b$. Take $x=b$. Since $b\le b$, also $b\le a$. An order is antisymmetric, so $a=b$. The comparisons $a\le a$ and $b\le b$ are the identity arrows of the category made from $P$ [[cat.order.thin]].
+
+  *Step 2.* In (b) exactly the element $c=\tau(e)$ has the property. For every $g$ we have $\tau(g)=\tau(eg)=\tau(e)g=cg$. If also $\tau(g)=c'g$ for all $g$, then $g=e$ gives $c'=\tau(e)=c$. This is [[cat.maps.known-by-maps]] for the category with one object made from $G$ [[cat.group.one-object]]. That $\tau$ is a bijection was not needed.
+
+  *Step 3.* For a group with three elements there are $3!=6$ bijections $G\to G$, and $3$ of them satisfy the condition. For every $c\in G$ the map $g\mapsto cg$ is a bijection with inverse $g\mapsto c^{-1}g$, and $c(gh)=(cg)h$. By Step 2 there are no others, and different elements $c$ give different maps. $\blacksquare$
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+solves: x.cat.maps.matchings
+requires:
+- atom: cat.maps.known-by-maps
+  capability: read
+  reason: Both parts are cases of this theorem, proved here directly.
+- atom: cat.group.one-object
+  capability: read
+  reason: The elements of a group are the arrows of a category with one object.
+- atom: cat.order.thin
+  capability: read
+  reason: The comparisons in an ordered set are the arrows of a category.
+parts:
+- id: answer
+  title: Answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: In (a) we have $a=b$.
+  title: The ordered set
+- id: s2
+  output: In (b) exactly the element $c=\tau(e)$ has the property.
+  title: The group
+- id: s3
+  output: For a group with three elements there are $3!=6$ bijections $G\to G$, and $3$ of them satisfy the condition.
+  title: The count
+  after:
+  - s2
+hypotheses:
+- hypothesis: The order is antisymmetric.
+  used_in:
+  - s1
+- hypothesis: $\tau(gh)=\tau(g)h$ for all $g,h$.
+  used_in:
+  - s2
+  - s3
+lean:
+  path: lean/Arche/Lessons/First/W3Maps/Matchings.lean
+  declaration: Arche.Lessons.First.W3Maps.Matchings.matchings
+  scope: 'All three parts: (a) for an arbitrary partial order, with a second clause saying that the choices x =
+    a and x = b suffice; (b) for an arbitrary group, existence and uniqueness of c, and c = τ(e), the latter without
+    assuming that τ is a bijection; (c) for every group with three elements, 6 bijections and 3 with the condition.
+    The proof follows Steps 1 to 3 of the prose. Not formalised: the remarks that a ≤ a and b ≤ b are identity arrows
+    and that (b) is the theorem on known maps for the category with one object.'

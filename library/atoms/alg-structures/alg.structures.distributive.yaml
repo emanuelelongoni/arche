@@ -1,0 +1,26 @@
+id: alg.structures.distributive
+kind: statement
+cluster: alg-structures
+status: draft
+title: Distributive lattices are lattices of sets
+gist: The chain with two elements is the only distributive lattice that cannot be split, so in every distributive
+  lattice one may calculate as with sets.
+body: |-
+  (a) A distributive lattice is subdirectly irreducible if and only if it has exactly two elements.
+
+  (b) For every distributive lattice $L$ there are a set $S$ and an injective map $L\to\mathcal P(S)$ that sends $\wedge$ to $\cap$ and $\vee$ to $\cup$.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+requires:
+- atom: alg.structures.subdirect
+  capability: read
+  reason: Know when an algebra is subdirectly irreducible.
+- atom: grp.order.distributive-lattice
+  capability: read
+  reason: Use the distributive law and its dual.
+relations:
+- relation: generalises
+  target: comb.order.birkhoff
+  reason: 'For a finite lattice the set can be described: it consists of the irreducible elements.'

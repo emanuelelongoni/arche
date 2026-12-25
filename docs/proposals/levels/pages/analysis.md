@@ -142,7 +142,7 @@ It is a normed space like any other, if one measures a linear map by the least f
 
 *What belongs here.* A reading belongs if its theorems speak about bounded linear maps between normed spaces and need only the definition of completeness and Hahn and Banach's theorem, which is quoted. What completeness forces on a family of such maps, and which unit balls are compact, is asked in *What goes wrong in infinitely many dimensions?* What an operator is made of is asked in the inquiries on spectra.
 
-1. **When is a linear map continuous?** 3 atoms.
+1. **When is a linear map continuous?** **Exists:** `dev.ana.operators.bounded.hairs-breadth`. 3 atoms.
    - *Answer:* Exactly when it stretches all vectors by at most a fixed factor. For this it is enough that it is continuous at one point. In finite dimension every linear map is of this kind, and on every space without a finite basis some linear map is not. For one linear equation the difference can be seen in the solutions. They form a closed set, or they come near every point.
    - *Opening:* Draw a curve over the interval from 0 to 1 that never rises higher than a hair's breadth. How steep can it be at its right end? As steep as one likes. So a tiny change of a function may change its slope at a point by a huge amount, although the slope depends linearly on the function.
    - *Afterwards the reader can* decide whether a given linear map is bounded, and compute its norm in simple cases
@@ -337,7 +337,7 @@ Sort the positive fractions into those whose square is less than 2 and the other
    - *Needs, traced:* [When can a wall be put between?](geometry.md#helly) · [Which tests decide?](#series)
 3. **What does a power series do at its border?** 5 atoms.
 4. **What is $e$?** 4 atoms.
-   - *Needs, traced:* [What is missing between the fractions?](#line-gaps)
+   - *Needs, traced:* [What is missing between the fractions, and how is it added?](logic.md#numbers)
 5. **How far can a divergent series be summed?** *(tangent)* 7 atoms.
    - *Needs, traced:* [Can polynomials imitate every function?](#function-limits)
 
@@ -470,7 +470,7 @@ The second channel.
 1. **Why are area and slope inverse to each other?** 6 atoms.
    - *Needs, traced:* [What does a closed interval give?](#continuity)
 2. **What can be calculated?** 4 atoms.
-   - *Needs, traced:* [What are the rules?](#derivative-first) · [In how many ways can one say that the line has no gaps?](#line-gaps) · [What is missing between the fractions?](#line-gaps) · [Why are area and slope inverse to each other?](#riemann-integral)
+   - *Needs, traced:* [What are the rules?](#derivative-first) · [In how many ways can one say that the line has no gaps?](#line-gaps) · [What is missing between the fractions, and how is it added?](logic.md#numbers) · [Why are area and slope inverse to each other?](#riemann-integral)
 3. **How is a sum compared with an integral?** 5 atoms.
    - *Needs, traced:* [What can be calculated?](#riemann-integral)
 

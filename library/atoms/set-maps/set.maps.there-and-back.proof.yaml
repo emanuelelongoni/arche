@@ -1,0 +1,59 @@
+id: set.maps.there-and-back.proof
+kind: proof
+cluster: set-maps
+status: draft
+title: Test with one point
+gist: Both sides of the equivalence say the same about each point, and one-point sets detect the equalities.
+body: |-
+  *The argument*
+
+  *Step 1.* $f(A)\subseteq B$ if and only if $A\subseteq f^{-1}(B)$. Both say that $f(a)\in B$ for every $a\in A$. The first says it of the values, and the second says it of the points $a$, by the definition of the preimage.
+
+  *Step 2.* $A\subseteq f^{-1}(f(A))$ for every $A\subseteq X$, with equality for every $A$ if and only if $f$ is injective. The inclusion is step 1 for $B=f(A)$. Suppose that $f$ is injective, and let $x\in f^{-1}(f(A))$. Then $f(x)=f(a)$ for some $a\in A$, so $x=a\in A$. Conversely, suppose that equality holds for every $A$, and let $f(x)=f(x')$. For $A=\{x\}$ we have $x'\in f^{-1}(f(A))=\{x\}$, so $x'=x$.
+
+  *Step 3.* $f(f^{-1}(B))=B\cap f(X)$ for every $B\subseteq Y$, and this is $B$ for every $B$ if and only if $f$ is surjective. An element of the left side is $f(x)$ with $f(x)\in B$, so it lies in $B$ and in $f(X)$. Conversely an element of $B\cap f(X)$ is $f(x)$ for some $x\in X$, and $f(x)\in B$ says that $x\in f^{-1}(B)$. If $f$ is surjective, then $B\cap f(X)=B\cap Y=B$. If equality holds for every $B$, then $B=Y$ gives $Y=Y\cap f(X)=f(X)$. $\blacksquare$
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+proves: set.maps.there-and-back
+requires:
+- atom: grp.homs.image-and-preimage
+  capability: apply
+  reason: Membership in an image or a preimage is replaced by its definition.
+- atom: cat.quotients.bijection
+  capability: recognise
+  reason: The equality for one-point sets turns out to be injectivity.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: $f(A)\subseteq B$ if and only if $A\subseteq f^{-1}(B)$.
+  title: One condition, read twice
+- id: s2
+  output: $A\subseteq f^{-1}(f(A))$ for every $A\subseteq X$, with equality for every $A$ if and only if $f$ is
+    injective.
+  title: Forward and back
+  after:
+  - s1
+- id: s3
+  output: $f(f^{-1}(B))=B\cap f(X)$ for every $B\subseteq Y$, and this is $B$ for every $B$ if and only if $f$ is
+    surjective.
+  title: Back and forward
+hypotheses:
+- hypothesis: $f:X\to Y$ is a map
+  used_in:
+  - s1
+  - s2
+  - s3
+- hypothesis: $A\subseteq X$ and $B\subseteq Y$
+  used_in:
+  - s1
+  - s2
+  - s3
+lean:
+  path: lean/Arche/Lessons/First/W1Maps/ThereAndBack.lean
+  declaration: Arche.Lessons.First.W1Maps.ThereAndBack.there_and_back
+  scope: Parts (a), (b) and (c) for an arbitrary map and all subsets, with the one-point set in step 2 and the whole
+    target in step 3 as in the prose.

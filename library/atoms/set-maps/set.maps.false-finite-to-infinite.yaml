@@ -1,0 +1,27 @@
+id: set.maps.false-finite-to-infinite
+kind: refuted-claim
+cluster: set-maps
+status: draft
+title: True for finitely many factors, hence for infinitely many
+gist: Adding one factor at a time reaches every finite number of factors and never an infinite one.
+body: |-
+  Suppose that a statement about products of sets is true for the product $X_1\times\cdots\times X_n$ for every $n$. Then it is true for the product $\prod_{n\ge1}X_n$ of an infinite sequence of sets, because one may add one factor after the other.
+
+  *Why it is tempting*
+
+  Induction proves the statement for every natural number $n$, and there are infinitely many natural numbers. It looks as if the infinite case were included.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+requires:
+- atom: grp.order.cartesian-product
+  capability: read
+  reason: The claim is about products of finitely and of infinitely many sets.
+relations:
+- relation: contrasts-with
+  target: grp.order.finite-choice
+  reason: There the statement for finitely many factors is a theorem, and for infinitely many it is an axiom.
+parts:
+- id: why-it-is-tempting
+  title: Why it is tempting

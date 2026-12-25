@@ -1,0 +1,139 @@
+# The mathematics that the reading states in its own prose and that no atom holds, with its certificates (R16).
+- id: m1
+  place: The opening
+  claim: >
+    For polynomials (or functions on [0,1] that have a derivative at 1): for every eps > 0 and every real number s there
+    is a polynomial h with |h(x)| <= eps for 0 <= x <= 1 and h'(1) = s. If |f - g| <= eps on [0,1] (f, g continuous), then
+    |f(1) - g(1)| <= eps and the integrals over [0,1] differ by at most eps.
+  lean:
+    path: lean/Arche/Developments/HairsBreadth/Claim1.lean
+    declaration: Arche.Developments.HairsBreadth.Claim1.certificate
+    scope: 'All parts of the claim. Also proved: x^n/n is at most 1/n on [0,1] and has the slope 1 at the end; and within
+      every eps > 0 of any polynomial, and of any function with a derivative at 1, there is one with any given slope at
+      1.'
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m2
+  place: The pause 'no such factor'
+  claim: >
+    Let T : V -> W be linear between real normed spaces, and suppose that there is no C with ||Tx|| <= C ||x|| for all x.
+    Then for every n >= 1 there is y with ||y|| < 1/n and ||Ty|| = 1. If W = R, one can have T y = 1.
+  lean:
+    path: lean/Arche/Developments/HairsBreadth/Claim2.lean
+    declaration: Arche.Developments.HairsBreadth.Claim2.certificate
+    scope: All parts of the claim, for all real normed spaces V and W and every n >= 1. The number C may have any sign.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m3
+  place: The table of the three instruments
+  claim: >
+    On the continuous functions on [0,1] with the length max|f|: f -> f(1) and f -> integral of f have the norm 1. With
+    the length integral of |f|: f -> f(1) has no factor (x^n has the length 1/(n+1) and the value 1), and f -> integral
+    of f has the norm 1. On the polynomials f -> f'(1) has no factor for either length.
+  lean:
+    path: lean/Arche/Developments/HairsBreadth/Claim3.lean
+    declaration: Arche.Developments.HairsBreadth.Claim3.certificate
+    scope: 'All parts of the claim: for each entry ''factor 1'' that 1 is the least factor, and for each entry ''no factor''
+      that no real number is one. Both lengths are shown to be norms, on the continuous functions and on the polynomials.
+      The slope is treated on the polynomials only.'
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m4
+  place: '''Finitely many directions'', the pause'
+  claim: >
+    For n >= 1, |(x - x^2)^n| <= 1/4^n for 0 <= x <= 1, and the sum of the absolute values of the coefficients of (x - x^2)^n
+    is 2^n. In a real normed space V with an infinite basis, with different members b_1, b_2, ..., there is a linear f :
+    V -> R with f(b_n) = n ||b_n|| and f(b) = 0 for the other members, and it is not bounded.
+  lean:
+    path: lean/Arche/Developments/HairsBreadth/Claim4.lean
+    declaration: Arche.Developments.HairsBreadth.Claim4.certificate
+    scope: All parts of the claim, for every n and for any basis and any sequence of different members of it. In Lean the
+      members are numbered from 0, so the value at the member with the number n is (n + 1) times its length.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m5
+  place: Exercise 'Any value at almost no cost'
+  claim: >
+    Let f : V -> R be linear and not bounded. For every real c, every x in V and every r > 0 there is z with f(z) = c and
+    ||z - x|| < r. On the real polynomials with the length max over [0,1] of |p| let T(p) = (x p)'. T is linear, T(x^n)
+    = (n+1) x^n, T is not bounded, and T(p) = 0 only for p = 0.
+  lean:
+    path: lean/Arche/Developments/HairsBreadth/Claim5.lean
+    declaration: Arche.Developments.HairsBreadth.Claim5.certificate
+    scope: All parts of the claim, with the vector x + (c - f(x)) y of the text. That the argument for functionals fails
+      for T because the values of T lie in a larger space is an explanation and is not formalised.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m6
+  place: Problem 'Make the sum zero'
+  claim: >
+    On the finitely supported real sequences let f be the sum and e = (1,0,0,...). With the length max|x_i| there is u with
+    f(u) = 0 and ||e - u|| = 1/2000 (the row of the text), and f is not bounded. With the length sum|x_i| every u with f(u)
+    = 0 has ||e - u|| >= 1, with equality for u = 0, and f has the norm 1.
+  lean:
+    path: lean/Arche/Developments/HairsBreadth/Claim6.lean
+    declaration: Arche.Developments.HairsBreadth.Claim6.certificate
+    scope: All parts of the claim, with the row of the text (one entry 1999/2000 and 1999 entries -1/2000) and the rows
+      with n entries 1. Both lengths are shown to be norms. In Lean the places are numbered from 0.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m7
+  place: Problem 'When may one exchange a slope and a limit?'
+  claim: >
+    Let V be the functions on [0,1] with a continuous derivative (one-sided at the ends), ||f||_1 = max|f| + max|f'|. |f'(1)|
+    <= ||f||_1. If f_n in V, f_n -> f and f_n' -> g uniformly, then f has the derivative g. If the f_n' converge uniformly
+    to g and f_n(c) converges for one c in [0,1], then f_n converges uniformly to some f in V with f' = g. V with ||.||_1
+    is complete. The functions (1/n) sin(n^2 x) converge uniformly to 0 on [0,1] and their derivatives at 0 are n.
+  lean:
+    path: lean/Arche/Developments/HairsBreadth/Claim7.lean
+    declaration: Arche.Developments.HairsBreadth.Claim7.certificate
+    scope: 'All parts of the claim, with one-sided derivatives at the ends. As in the text, the proof uses f(x) = f(0) +
+      the integral of f'' from 0 to x. Also proved: the length is a norm, and the derivatives of (1/n) sin(n^2 x) do not
+      converge uniformly on [0,1].'
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m8
+  place: Problem 'Integrate again and again'
+  claim: >
+    On the continuous functions on [0,1] with the length max|f| let (Tf)(x) = integral of f from 0 to x. Then ||T|| = 1,
+    (T^n 1)(x) = x^n/n!, |(T^n f)(x)| <= ||f|| x^n/n!, and ||T^n|| = 1/n!. The sum of the T^n 1 is e^x, and f = e^x satisfies
+    f = 1 + Tf.
+  lean:
+    path: lean/Arche/Developments/HairsBreadth/Claim8.lean
+    declaration: Arche.Developments.HairsBreadth.Claim8.certificate
+    scope: 'All parts of the claim, for every n >= 0. As in the text, the bound comes from: if |f| <= g everywhere, then
+      |Tf| <= Tg. The sum of the T^n 1 is e^x at every place and also for the length max|f|.'
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer

@@ -1,0 +1,28 @@
+id: set.numbers.integers
+kind: definition
+cluster: set-numbers
+status: draft
+title: Integers as differences
+gist: An integer is a pair of natural numbers read as a difference, and pairs with the same difference count as
+  one.
+body: |-
+  On the set of pairs of natural numbers let
+  $$(m,n)\sim(m',n')\qquad\text{mean}\qquad m+n'=m'+n.$$
+  This is an equivalence relation ([[set.numbers.integers-work]]). An *integer* is a class of this relation. We write $[m,n]$ for the class of $(m,n)$ and think of it as the difference $m-n$. The set of integers is $\mathbb Z$. Sum, product and order are given by
+  $$[m,n]+[p,q]=[m+p,\,n+q],\qquad[m,n]\cdot[p,q]=[mp+nq,\,mq+np],$$
+  $$[m,n]\le[p,q]\quad\text{if}\quad m+q\le p+n.$$
+
+  *Where the rules come from.* They are what the laws of calculation require of differences: $(m-n)(p-q)=mp+nq-(mq+np)$, and $m-n\le p-q$ should mean $m+q\le p+n$. The definition itself uses only natural numbers, and nothing negative occurs in it.
+
+  *Example.* $[0,1]=[1,2]=[2,3]$ is the number $-1$. Its square is $[0,1]\cdot[0,1]=[0\cdot0+1\cdot1,\,0\cdot1+1\cdot0]=[1,0]$, which is $1$.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+requires:
+- atom: grp.order.quotient-set
+  capability: apply
+  reason: Integers are classes of pairs.
+- atom: set.numbers.laws
+  capability: read
+  reason: The rules use sums, products and the order of natural numbers.

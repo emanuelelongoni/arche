@@ -2,18 +2,20 @@ id: grp.order.eg-partitions-of-a-three-set
 kind: example
 cluster: order
 status: draft
+title: The five partitions of a set with three elements
+gist: One partition into single elements, three that join two elements, and one that joins all.
 body: |-
-  **Example (the five partitions of a three-element set).** The set with elements $1, 2, 3$ has five partitions. Ordered by refinement, from finest to coarsest:
+  The set $\{1,2,3\}$ has five partitions. Ordered by refinement, from finest to coarsest:
 
   | Level | Partitions |
   |---|---|
-  | finest | $\lbrace 1 \rbrace, \lbrace 2 \rbrace, \lbrace 3 \rbrace$ |
-  | middle | $\lbrace 1, 2 \rbrace, \lbrace 3 \rbrace$; $\ \lbrace 1, 3 \rbrace, \lbrace 2 \rbrace$; $\ \lbrace 2, 3 \rbrace, \lbrace 1 \rbrace$ |
-  | coarsest | $\lbrace 1, 2, 3 \rbrace$ |
+  | finest | $\{1\},\{2\},\{3\}$ |
+  | middle | $\{1,2\},\{3\}$, and $\{1,3\},\{2\}$, and $\{2,3\},\{1\}$ |
+  | coarsest | $\{1,2,3\}$ |
 
-  The finest refines every partition and every partition refines the coarsest; no two of the three middle partitions refine one another, since each has a two-element block that lies in no block of the others. By [[grp.order.equivalence-and-partition]], statement 4, this is also the set of the five equivalence relations ordered by inclusion: equality at the bottom and the full relation at the top.
+  The finest refines every partition and every partition refines the coarsest. No two of the three middle partitions refine one another, since each has a block with two elements that lies in no block of the others. By [[grp.order.equivalence-and-partition]] these are also the five equivalence relations on the set, ordered by inclusion. Equality corresponds to the finest partition, and the relation that holds for every pair to the coarsest.
 
-  Each partition is the set of orbits of a subgroup of $S_3$ acting on the three points: the trivial subgroup gives the finest; $\lbrace e, (1\,2) \rbrace$, $\lbrace e, (1\,3) \rbrace$ and $\lbrace e, (2\,3) \rbrace$ give the middle three; $A_3$ and $S_3$ both give the coarsest. So the rule "subgroup to its orbit partition" sends the six subgroups onto the five partitions, keeps inclusion (a larger subgroup has coarser orbits), and is not injective.
+  *Seen from groups.* Each partition consists of the orbits of a subgroup of $S_3$ acting on the three points. The trivial subgroup gives the finest. The subgroups $\{e,(1\,2)\}$, $\{e,(1\,3)\}$ and $\{e,(2\,3)\}$ give the middle three. Both $A_3$ and $S_3$ give the coarsest. So six subgroups are sent onto five partitions, and a larger subgroup gives a coarser partition.
 source:
   path: lessons/groups/order/02-equivalence-and-partition.md
   first: 348

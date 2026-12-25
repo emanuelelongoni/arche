@@ -1,0 +1,92 @@
+id: set.numbers.reals-work.proof
+kind: proof
+cluster: set-numbers
+status: draft
+title: Calculate member by member, and approximate a sequence of numbers by fractions
+gist: A Cauchy sequence that does not tend to zero stays away from it, and a sequence of real numbers can be followed
+  by a sequence of fractions.
+body: |-
+  *Step 1.* Sum and product of classes are well defined, and $\mathbb R$ is a commutative ring. A Cauchy sequence $x$ is bounded: from some $N$ on its members differ from $x_N$ by less than $1$, and there are only finitely many earlier ones. Let $|x_n|\le B$ and $|y_n|\le B$ for all $n$. From $|x_my_m-x_ny_n|\le B|y_m-y_n|+B|x_m-x_n|$ it follows that $(x_ny_n)$ is a Cauchy sequence, and for sums this is clear. Sums of null sequences are null sequences, and so are products of a null sequence with a bounded sequence. So the relation is an equivalence relation. If $x-x'$ is a null sequence, so are $(x+y)-(x'+y)$ and $xy-x'y=(x-x')y$. The laws of a commutative ring hold for each member, so they hold for the classes.
+
+  *Step 2.* If a Cauchy sequence $x$ is not a null sequence, there are a rational $\delta>0$ and an $N$ such that either $x_n\ge\delta$ for all $n\ge N$ or $x_n\le-\delta$ for all $n\ge N$. Since $x$ is not a null sequence, there is $\varepsilon>0$ such that $|x_n|\ge\varepsilon$ for arbitrarily large $n$. Choose $N$ with $|x_m-x_n|<\frac\varepsilon2$ for all $m,n\ge N$, and choose $k\ge N$ with $|x_k|\ge\varepsilon$. If $x_k\ge\varepsilon$, then $x_n>\frac\varepsilon2$ for all $n\ge N$. If $x_k\le-\varepsilon$, then $x_n<-\frac\varepsilon2$ for all $n\ge N$. So $\delta=\frac\varepsilon2$ will do.
+
+  *Step 3.* $\mathbb R$ is a field. The constant sequence $1$ is not a null sequence, so $0\ne1$. Let $[x]\ne0$, and take $\delta$ and $N$ from Step 2. Put $z_n=\frac1{x_n}$ for $n\ge N$ and $z_n=0$ for $n<N$. For $m,n\ge N$ we have $|z_m-z_n|=\frac{|x_n-x_m|}{|x_mx_n|}\le\frac{|x_n-x_m|}{\delta^2}$, so $z$ is a Cauchy sequence. Since $x_nz_n=1$ for $n\ge N$, we have $[x][z]=1$.
+
+  *Step 4.* $\mathbb R$ is an ordered field, and its order extends the order of $\mathbb Q$. Changing $x$ and $y$ by null sequences changes $y_n-x_n$ by less than $\frac\delta2$ from some place on, so the relation $<$ does not depend on the sequences. By Step 2, applied to $y-x$, exactly one of $[x]<[y]$, $[x]=[y]$ and $[y]<[x]$ holds. If $[x]<[y]$ and $[y]<[z]$, then $[x]<[z]$, by adding the two inequalities. Adding the same sequence on both sides changes nothing. If $0<[x]$ and $0<[y]$, then $x_ny_n\ge\delta\delta'$ from some place on, so $0<[x][y]$. For constant sequences $r$ and $t$ the relation says $r<t$, so the map from $\mathbb Q$ is injective and preserves the order.
+
+  *Step 5.* $\mathbb R$ is Archimedean. Let $x$ be a Cauchy sequence. It is bounded, and by [[set.numbers.rationals-work]] there is a natural number $n$ with $x_k\le n$ for all $k$. So $[x]<n+1$.
+
+  *Step 6.* Every Cauchy sequence $\xi_1,\xi_2,\ldots$ of real numbers converges. Such a sequence is defined like one of rational numbers, with real $\varepsilon>0$. For $k\ge1$ let $m_k$ be the largest integer with $m_k\le k\xi_k$. It exists, because by Step 5 some integers are larger and some are smaller than $k\xi_k$. Put $q_k=\frac{m_k}k$. Then $q_k\le\xi_k<q_k+\frac1k$. So
+  $$|q_k-q_l|\le|\xi_k-\xi_l|+\frac1k+\frac1l,$$
+  and the sequence $q$ of rational numbers is a Cauchy sequence. Let $\eta=[q]$. Let $\varepsilon>0$ be rational, and choose $N$ with $|q_k-q_l|<\varepsilon$ for all $k,l\ge N$. For a fixed $k\ge N$ the members of the sequence $q$ lie between $q_k-\varepsilon$ and $q_k+\varepsilon$ from the place $N$ on. So $|\eta-q_k|\le\varepsilon$, and $|\eta-\xi_k|\le\varepsilon+\frac1k$. By Step 5 below every positive real number there is a positive rational number. Hence $\xi_k$ converges to $\eta$.
+
+  *Step 7.* $\mathbb R$ is complete. By Step 5 and Step 6 it is Archimedean and every Cauchy sequence converges. By [[ana.line.equivalent-forms]] every nonempty subset with an upper bound has a least upper bound. $\blacksquare$
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+proves: set.numbers.reals-work
+requires:
+- atom: set.numbers.rationals-work
+  capability: apply
+  reason: The rational numbers are an ordered field, and each is less than some natural number.
+- atom: ana.line.equivalent-forms
+  capability: apply
+  reason: An Archimedean ordered field in which Cauchy sequences converge is complete.
+steps:
+- id: s1
+  output: Sum and product of classes are well defined, and $\mathbb R$ is a commutative ring.
+  title: Sums, products and classes
+- id: s2
+  output: If a Cauchy sequence $x$ is not a null sequence, there are a rational $\delta>0$ and an $N$ such that
+    either $x_n\ge\delta$ for all $n\ge N$ or $x_n\le-\delta$ for all $n\ge N$.
+  title: Away from zero
+- id: s3
+  output: $\mathbb R$ is a field.
+  title: A field
+  after:
+  - s1
+  - s2
+- id: s4
+  output: $\mathbb R$ is an ordered field, and its order extends the order of $\mathbb Q$.
+  title: The order
+  after:
+  - s1
+  - s2
+- id: s5
+  output: $\mathbb R$ is Archimedean.
+  title: No infinitely large numbers
+  after:
+  - s4
+- id: s6
+  output: Every Cauchy sequence $\xi_1,\xi_2,\ldots$ of real numbers converges.
+  title: Limits exist
+  after:
+  - s4
+  - s5
+- id: s7
+  output: $\mathbb R$ is complete.
+  title: Complete
+  after:
+  - s5
+  - s6
+hypotheses:
+- hypothesis: the members of the sequences are rational
+  used_in:
+  - s1
+  - s2
+  - s5
+- hypothesis: Cauchy sequences are used, not all sequences
+  used_in:
+  - s1
+  - s2
+lean:
+  path: lean/Arche/Lessons/First/W1Numbers/Reals.lean
+  declaration: Arche.Lessons.First.W1Numbers.Reals.reals_work
+  scope: 'The whole first paragraph of the statement, built from the definition in set.numbers.reals without Mathlib''s
+    CauSeq or its real numbers: the relation is an equivalence relation, sum, product and order do not depend on
+    the sequences, the classes form an ordered field in which every non-empty bounded set has a least upper bound,
+    and the constant sequences embed the rational numbers. The seven steps are those of the prose. Steps 5 and 6
+    are the theorems archimedean and cauchy_converges, and Step 7 uses the certified ana.line.equivalent-forms.
+    The second paragraph of the statement is the separate theorem only_one, by the certified ana.line.unique. Sequences
+    are indexed from 0.'

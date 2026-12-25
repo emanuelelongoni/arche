@@ -1,0 +1,48 @@
+id: mod.sequences.short.proof
+kind: proof
+cluster: mod-sequences
+status: draft
+title: Every fibre is a copy of the kernel
+gist: The elements over one point of the third module form a class of the kernel, and an element is known up to
+  the kernel from its image.
+body: |-
+  *The argument*
+
+  *Step 1.* The maps $\alpha$ and $\gamma$ exist and are isomorphisms. As $f$ is injective, $\alpha:A\to f(A)$ is bijective. As $g$ is surjective with the kernel $N$, there is an isomorphism $B/N\to C$ with $b+N\mapsto g(b)$. Let $\gamma$ be its inverse.
+
+  *Step 2.* If $B$ is finite, or if $A$ and $C$ are, then all are finite and $|B|=|A|\cdot|C|$. The module $B$ is the disjoint union of the classes of $N$. There are $|B/N|=|C|$ of them, and each has $|N|=|A|$ elements.
+
+  *Step 3.* The elements named in (c) generate $B$. Let $b\in B$. Write $g(b)=\sum r_jc_j$. Then $g(b-\sum r_jb_j)=0$, so $b-\sum r_jb_j=f(a)$ for some $a=\sum s_ia_i$ in $A$. Hence $b=\sum s_if(a_i)+\sum r_jb_j$. $\blacksquare$
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+proves: mod.sequences.short
+requires:
+- atom: mod.sequences.ends
+  capability: apply
+  reason: Zeros at the ends say injective and surjective.
+- atom: mod.kernel.image
+  capability: apply
+  reason: The quotient by the kernel is the image.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The maps $\alpha$ and $\gamma$ exist and are isomorphisms.
+  title: Other names
+- id: s2
+  output: If $B$ is finite, or if $A$ and $C$ are, then all are finite and $|B|=|A|\cdot|C|$.
+  title: Counting
+  after:
+  - s1
+- id: s3
+  output: The elements named in (c) generate $B$.
+  title: Generators
+lean:
+  path: lean/Arche/Lessons/First/W2Sequences/Short.lean
+  declaration: Arche.Lessons.First.W2Sequences.Short.short
+  scope: All parts (a), (b) and (c), for left modules over an arbitrary ring with 1, by the three steps of the prose;
+    in (a) it is also shown that 0 → N → B → B/N → 0 is exact. The isomorphism of B/ker g with C and the decomposition
+    of B into classes of N are taken from Mathlib.

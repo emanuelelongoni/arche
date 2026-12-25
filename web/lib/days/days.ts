@@ -64,10 +64,10 @@ export const POSTS: Record<PostId, Post> = {
     family: "move",
     title: "A map of the island lies on the island. One point is exactly over itself.",
     say: "Drag the small map wherever you like. There is always such a point, and never a second one.",
-    read: { href: "/read/dev.ana.contract.banach.repeating-a-step", text: "Read why" },
+    read: { href: "#story", text: "Read the story" },
     ways: [
       way(ON, "dev.ana.contract.picard.one-future", "cone", "When does a law of change fix the future?", "The same step, repeated on whole films instead of points."),
-      way(UNDER, "dev.ana.near.nested.nowhere-to-meet", "tails", "What if points come closer and closer, and there is nothing where they should meet?", "The maps in the map shrink towards a point. That there is one has to be said of the space."),
+      way(UNDER, "dev.ana.contract.banach.repeating-a-step", "steps", "When does repeating a step lead to a solution?", "The theorem of the bench, with its proof, and with all of its small print put to the test."),
       way(ALIKE, "dev.set.numbers.recursion.postman", "follow", "What are the natural numbers, if all we know is what comes next?", "One step, again and again, before there are any distances."),
     ],
     look: "A survey sheet: contour lines, layered tints for the height, a pale sea.",

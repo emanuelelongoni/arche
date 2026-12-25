@@ -341,7 +341,7 @@ Lines shrink to segments, and flats become convex sets, of which there are very 
 
 *What belongs here.* A reading belongs if its statements use the order of the numbers and averages, and need neither the theorem of Helly nor extreme points. These have an inquiry of their own, for which this one is the preparation.
 
-1. **What lies between two points, and between many?** 5 atoms.
+1. **What lies between two points, and between many?** **Exists:** `dev.geo.between.hull.the-dog-is-home`. 5 atoms.
    - *Answer:* The averages with weights that are not negative. Together they form the smallest convex set around the given points, the hull. Shadows of hulls are hulls of shadows. A hyperplane cuts the space into two convex sides, and a closed path with no corner on it crosses it an even number of times. The three lines through the sides of a triangle cut the plane into seven parts and not into eight, because three negative numbers cannot have the sum 1, and all other patterns of signs occur.
    - *Opening:* Draw a closed path with twenty corners, as tangled as you like, and a straight line that avoids the corners. Count how often the path crosses the line. The number is even. Why?
    - *Afterwards the reader can* find the convex hull of a few points, and write each of its points as an average

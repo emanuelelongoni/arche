@@ -1,0 +1,160 @@
+owner: dev.grp.foundations.one-sided-axioms.how-little
+piles:
+- name: one-half-each
+  title: In the mirror
+  show: 1
+  place: after the mixture of the two sides
+  note: '*Test each half for itself.* Which side does the identity work on? Which side do the inverses work on? Write out
+    the products of two elements, and do not trust the names left and right.'
+  items:
+  - id: dev.grp.foundations.one-sided-axioms.how-little/only-the-first-counts
+    marks: {purpose: halves-of-the-laws, capability: apply, about: [grp.foundations.false-left-identity-with-right-inverses],
+      needs: [], world: two elements, load: 2, belief: What holds on one side holds on the other.}
+    form: choice
+    many: true
+    question: On the set $\lbrace p, q \rbrace$ let $xy = x$ for all $x$ and $y$. What is true?
+    options:
+    - The operation is associative.
+    - There is an $l$ with $lx = x$ for all $x$.
+    - There is an $r$ with $xr = x$ for all $x$, and for each $a$ there is a $b$ with $ba = r$.
+    - If $xa = ya$, then $x = y$.
+    - If $ax = ay$, then $x = y$.
+    notes:
+    - ''
+    - What is $lx$ if $l$ and $x$ are different?
+    - ''
+    - ''
+    - Compute $pp$ and $pq$.
+    answer:
+    - 0
+    - 2
+    - 3
+    explanation: 'Both $(xy)z$ and $x(yz)$ are $x$. For every $r$ we have $xr = x$. If $r$ is $p$ or $q$, take $b = r$:
+      then $ba = ra = r$ for each $a$. And $xa = ya$ says $x = y$. But $lx = l$, so $lx = x$ fails if $x \neq l$. And $pp
+      = pq$, although $p \neq q$.'
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/HowLittle.lean
+      declaration: Arche.Drills.Items.HowLittle.only_the_first_counts
+      scope: 'Proved for the operation xy = x on a set with exactly two elements p and q: the first, third and fourth statements
+        hold, the second and the fifth fail. Also proved are the facts of the explanation: both bracketings give x, every
+        r serves with b = r, lx = x fails whenever x is not l, and pp = pq.'
+- name: which-lists
+  title: Which lists are enough?
+  show: 2
+  place: after the two kinds of equations
+  note: '*Prove or refute.* If you trust a list, derive from it a list that is known to suffice. If you do not trust it,
+    look for an operation on two elements that satisfies the list and is no group.'
+  items:
+  - id: dev.grp.foundations.one-sided-axioms.how-little/enough-for-a-group
+    marks: {purpose: lists-that-suffice, capability: recognise, about: [grp.foundations.one-sided-axioms], needs: [], world: any,
+      load: 2, belief: One half of each law is enough.}
+    form: choice
+    many: true
+    question: A set $S$ that is not empty has an associative operation. Which of these further conditions make sure that
+      $S$ is a group?
+    options:
+    - There is an $e$ with $xe = x$ for all $x$, and for each $a$ there is a $b$ with $ab = e$.
+    - There is an $e$ with $ex = x$ for all $x$, and for each $a$ there is a $b$ with $ab = e$.
+    - For each $a$ there is a $b$ with $aba = a$.
+    - There is an $e$ with $ex = x = xe$ for all $x$, and for each $a$ there is a $b$ with $ab = e$.
+    notes:
+    - ''
+    - On which sides do the two conditions work?
+    - Try the operation $xy = y$ on two elements.
+    - ''
+    answer:
+    - 0
+    - 3
+    explanation: 'The first list is taken from the right alone, and this suffices. For the second let $xy = y$ on two elements:
+      any element can be taken for $e$, and $b = e$. The third holds there too, with $b = a$. In the last one the identity
+      works on both sides, so together with the inverses from the right there is a complete list from the right.'
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/HowLittle.lean
+      declaration: Arche.Drills.Items.HowLittle.enough_for_a_group
+      scope: 'Proved for every non-empty set with an associative operation, finite or not: the first and the fourth list
+        each give a group, that is, an identity and inverses on both sides. The second and the third list hold for xy =
+        y on two elements, which is associative and not a group, with any element for e and b = e, and with b = a.'
+  - id: dev.grp.foundations.one-sided-axioms.how-little/an-identity-and-one-equation
+    marks: {purpose: complete-the-list, capability: apply, about: [grp.foundations.one-sided-axioms, grp.foundations.division-characterisation],
+      needs: [], world: any, load: 2, belief: 'Both kinds of equations are needed, whatever else is known.'}
+    form: yesno
+    question: A set $S$ has an associative operation. There is an $e$ in $S$ with $xe = x$ for all $x$, and each equation
+      $ax = b$ has a solution in $S$. Must $S$ be a group?
+    answer: true
+    explanation: 'For each $a$ the equation $ax = e$ has a solution, so $a$ has an inverse from the right. And $e$ is an
+      identity from the right. So everything is there from one side, and this suffices. If $e$ is only an identity from
+      the left, it does not: let $xy = y$ on a set with two elements.'
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/HowLittle.lean
+      declaration: Arche.Drills.Items.HowLittle.an_identity_and_one_equation
+      scope: 'Proved for every set with an associative operation, finite or not: if xe = x for all x and every equation
+        ax = b has a solution, each element has an inverse from the right and the set is a group. For xy = y on two elements
+        there is an identity from the left and all these equations have solutions, but it is not a group.'
+- name: where-finite-enters
+  title: Where does finiteness enter?
+  show: 2
+  place: after cancelling in a finite semigroup
+  note: '*Read as if it were yours.* Before you trust a proof, compare what is assumed with what is used. Then try each
+    line on an infinite example, such as the positive integers with addition.'
+  items:
+  - id: dev.grp.foundations.one-sided-axioms.how-little/cancel-and-conclude
+    marks: {purpose: injective-is-not-onto, capability: apply, about: [grp.foundations.false-cancellative-semigroup-is-group,
+        grp.foundations.finite-cancellative-semigroup], needs: [], world: any, load: 2, belief: A map that takes no value
+        twice reaches everything.}
+    form: fault
+    question: 'Someone claims: if a set that is not empty has an associative operation, and one can cancel on both sides,
+      it is a group. Which is the first line that does not follow?'
+    lines:
+    - Let $a$ be an element. The maps $x \mapsto ax$ and $x \mapsto xa$ take no value twice, since one can cancel.
+    - So both maps reach every element.
+    - So for all $a$ and $b$ the equations $ax = b$ and $ya = b$ have solutions.
+    - A non-empty set with an associative operation in which these equations have solutions is a group.
+    answer: 1
+    explanation: 'To take no value twice and to reach everything are the same for a map from a finite set to itself. But
+      add $1$ to the positive integers: no value is taken twice, and $1$ is not reached. The positive integers with addition
+      satisfy what is assumed, and are not a group. The other lines are correct.'
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/HowLittle.lean
+      declaration: Arche.Drills.Items.HowLittle.cancel_and_conclude
+      scope: 'Proved for every set with an operation: the first and the third line follow, and the fourth is true for a
+        non-empty set with an associative operation. The second line fails for the positive integers with addition, which
+        satisfy all that is assumed and are not a group: no value is taken twice, and 1 is not reached. For a map from a
+        finite set to itself, taking no value twice and reaching everything are proved to be the same.'
+  - id: dev.grp.foundations.one-sided-axioms.how-little/closed-and-perhaps-finite
+    marks: {purpose: finite-and-closed, capability: apply, about: [grp.foundations.finite-cancellative-semigroup], needs: [],
+      world: several, load: 2, belief: A set of permutations that contains all products is a group.}
+    form: choice
+    many: true
+    question: Which of these sets are groups with the operation named?
+    options:
+    - any finite set of non-zero rational numbers that is not empty and contains all products of two of its elements, with
+      multiplication
+    - the positive integers with multiplication
+    - any finite set of permutations of the integers that is not empty and contains all products of two of its elements,
+      with composition
+    - any set of permutations of the integers that is not empty and contains all products of two of its elements, with composition
+    notes:
+    - ''
+    - Which number is the inverse of $2$?
+    - ''
+    - Think of the shifts to the right.
+    answer:
+    - 0
+    - 2
+    explanation: 'A finite set that is not empty is a group if it is closed under an associative product in which one can
+      cancel. This settles the first and the third, for non-zero numbers and permutations can be cancelled. The positive
+      integers have no inverses: $2x = 1$ has no solution among them. The shifts $x \mapsto x + n$ with $n \ge 1$ are such
+      a set of permutations. No shift among them does nothing from the left, so there is no identity.'
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/HowLittle.lean
+      declaration: Arche.Drills.Items.HowLittle.closed_and_perhaps_finite
+      scope: 'Proved for every finite non-empty set of non-zero rational numbers, and of permutations of the integers, that
+        contains all products of two of its elements: it is a group. The positive integers with multiplication are not a
+        group, and 2x = 1 has no solution among them; the shifts by n, for n at least 1, are a non-empty set of permutations
+        that contains all products, does not contain the identity and is not a group. The general fact about finite sets
+        is proved with associativity assumed.'

@@ -2,6 +2,7 @@
 
     python3 tools/reading_figures_linear.py [name of a reading, or a part of it]
 """
+import itertools as it
 import math
 import sys
 
@@ -203,3 +204,95 @@ if reading("dev.lin.spaces.solutions.one-and-all"):
         for k in range(12):
             f.dot(*P(k, 62), "a" if 4 * k % 12 == 8 else "b" if 4 * k % 12 == 0 else "c", 5.2 if 4 * k % 12 in (0, 8) else 3)
             f.text(P(k, 78)[0], P(k, 78)[1] + 5, str(k), size=12.5)
+
+
+if reading("dev.lin.spaces.quotient.make-it-zero"):
+    # The cube seen along (1, 1, 1): the images of the unit vectors add up to zero.
+    with Fig("cube", 212) as f:
+        E3 = [(math.cos(math.radians(a)), -math.sin(math.radians(a))) for a in (90, 210, 330)]
+        P = lambda v: (128 + 74 * sum(c * e[0] for c, e in zip(v, E3)), 106 + 74 * sum(c * e[1] for c, e in zip(v, E3)))
+        V = list(it.product((0, 1), repeat=3))
+        assert len({tuple(round(c, 6) for c in P(v)) for v in V}) == 7
+        for v in V:
+            for i in range(3):
+                if not v[i]:
+                    f.line(*P(v), *P(tuple(c + (k == i) for k, c in enumerate(v))), "h")
+        for v in V:
+            x, y = P(v)
+            mid = len(set(v)) == 1
+            if v != (1, 1, 1):
+                f.dot(x, y, "a" if mid else "b", 5.6 if mid else 4.6)
+            if not mid:
+                up = y < 60
+                f.text(x + (0 if abs(x - 128) < 1 else 11 if x > 128 else -11), y + (5 if abs(x - 128) > 1 else -11 if up else 21), "".join(map(str, v)), "middle" if abs(x - 128) < 1 else "start" if x > 128 else "end", 12.5)
+        f.text(144, 110, "000, 111", "start", 11)
+
+    with Fig("factor", 158) as f:
+        A, B, C = (128, 24), (44, 128), (212, 128)
+        for (x, y), s in ((A, "_V_"), (B, "_V_ / _W_"), (C, "_Y_")):
+            f.text(x, y + 5, s)
+        f.arrow(*A, *B, cut=(16, 18)); f.arrow(*A, *C, cut=(16, 16)); f.arrow(*B, *C, cut=(30, 14))
+        f.text(74, 72, "_π_"); f.text(184, 72, "_T_"); f.text(130, 150, "_T_"); f.line(127, 136.5, 136, 136.5)
+
+    # The sets of solutions of a map from the plane to a line, and the right sides under them.
+    with Fig("fibres", 196) as f:
+        f.box(30, 14, 196, 108, "wash", r=14); f.line(30, 170, 226, 170, "h")
+        for k in range(-3, 4):
+            x = 128 + 27 * k
+            f.line(x, 22, x, 114, "l" if k == 0 else "h"); f.dot(x, 170, "a" if k == 0 else "b", 4)
+        f.dot(128, 68, "a", 3.6)
+        f.arrow(128, 122, 128, 166, cut=(4, 8)); f.text(142, 149, "_T_"); f.text(117, 73, "0"); f.text(128, 190, "0")
+        f.text(14, 72, "_V_"); f.text(14, 175, "_Y_")
+
+    # The push (x, y) -> (x + y, y): a line C and its image, levels 0, 1, 2.
+    with Fig("shear", 176) as f:
+        O, u = (62, 140), 52
+        P = lambda x, y: (O[0] + u * x, O[1] - u * y)
+        for y in range(3):
+            f.line(16, P(0, y)[1], 244, P(0, y)[1], "l" if y == 0 else "h")
+        C = .3
+        f.line(*P(-.25 * C, -.25), *P(2.35 * C, 2.35), "h"); f.line(*P(-.25 * (C + 1), -.25), *P(2.35 * (C + 1), 2.35), "h")
+        for y in (1, 2):
+            f.arrow(*P(C * y, y), *P(C * y + y, y), cut=(6, 7)); f.dot(*P(C * y, y), "b", 4); f.dot(*P(C * y + y, y), "a", 4)
+        f.dot(*O, "a", 3.6)
+        f.text(236, 158, "_W_"); f.text(P(2.35 * C, 2.35)[0] - 15, 26, "_C_"); f.text(P(2.35 * 1.3, 2.35)[0] + 4, 24, "_f_(_C_)", "start")
+
+
+if reading("dev.lin.bases.basis.one-name"):
+    # Pascal's triangle with straight columns: a column added from the top gives the number down and right.
+    with Fig("pascal", 212) as f:
+        P = lambda n, k: (34 + 34 * k, 24 + 28 * n)
+        col = [math.comb(n, 2) for n in range(2, 6)]
+        assert sum(col) == math.comb(6, 3) == 20
+        x, y = P(2, 2); u, v = P(5, 2); f.box(x - 12, y - 14, 24, v - y + 28, "wash", r=12)
+        a, b = P(6, 3); f.raw(f'<circle class="h" fill="none" cx="{a}" cy="{b}" r="13"/>')
+        for n in range(7):
+            for k in range(n + 1):
+                f.text(P(n, k)[0], P(n, k)[1] + 5, str(math.comb(n, k)), size=13.5)
+
+    # The point (3, 1) = 2 (1, 1) + 1 (1, -1), in both nets.
+    with Fig("lattices", 196) as f:
+        u = 40; P = lambda x, y: (64 + u * x, 112 - u * y)
+        for i in range(-1, 5):
+            f.line(*P(i, -1.7), *P(i, 2.4), "h")
+        for j in range(-1, 3):
+            f.line(*P(-1.3, j), *P(4.5, j), "h")
+        assert (2 * 1 + 1 * 1, 2 * 1 + 1 * -1) == (3, 1)
+        for i in range(4):
+            f.dot(*P(i, i) if i < 3 else P(3, 1), "a", 3.4)
+        f.arrow(*P(0, 0), *P(1, 1), cut=(0, 4)); f.arrow(*P(1, 1), *P(2, 2), cut=(4, 4)); f.arrow(*P(2, 2), *P(3, 1), cut=(4, 6))
+        f.arrow(*P(0, 0), *P(1, 0), cut=(0, 3)); f.arrow(*P(1, 0), *P(2, 0), cut=(3, 3)); f.arrow(*P(2, 0), *P(3, 0), cut=(3, 3)); f.arrow(*P(3, 0), *P(3, 1), cut=(3, 7))
+        f.dot(*P(3, 1), "b", 5.4)
+        f.text(P(3, 1)[0] + 10, P(3, 1)[1] - 8, "(3, 1)", "start", 13); f.text(P(0, 0)[0] - 11, P(0, 0)[1] + 17, "0")
+
+    # The squares, their differences, and the differences of these.
+    with Fig("table", 172) as f:
+        rows = [[n * n for n in range(6)]]
+        while any(rows[-1]):
+            rows.append([b - a for a, b in zip(rows[-1], rows[-1][1:])])
+        assert [r[0] for r in rows] == [0, 1, 2, 0]
+        X = lambda i, j: 34 + 38 * j + 19 * i
+        f.path(f"M{X(0, 0)} 26L{X(3, 0)} 146", "wash", ' stroke-width="24" stroke-linecap="round" style="stroke:var(--wash,#dfe8d5)"')
+        for i, r in enumerate(rows):
+            for j, c in enumerate(r):
+                f.text(X(i, j), 31 + 40 * i, str(c))

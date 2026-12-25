@@ -1,0 +1,27 @@
+id: alg.structures.first
+kind: statement
+cluster: alg-structures
+status: draft
+title: The homomorphism theorem for algebras
+gist: A homomorphism passes to a quotient as soon as it does not separate what the quotient identifies, and dividing
+  out its kernel leaves its image.
+body: |-
+  Let $f:A\to B$ be a homomorphism of algebras of one signature, and let $\ker f$ be the relation $f(a)=f(a')$ on $A$.
+
+  (a) $\ker f$ is a congruence on $A$, and every congruence is the kernel of a homomorphism, namely of the projection to its classes.
+
+  (b) Let $\alpha$ be a congruence on $A$ and $\pi:A\to A/\alpha$ the projection. There is a homomorphism $\bar f:A/\alpha\to B$ with $\bar f\pi=f$ if and only if $\alpha\subseteq\ker f$, that is, if $a\mathrel\alpha a'$ always implies $f(a)=f(a')$. It is then the only one, it is given by $\bar f([a])=f(a)$, and its image is $f(A)$. It is injective if and only if $\alpha=\ker f$.
+
+  (c) So $[a]\mapsto f(a)$ is an isomorphism $A/\ker f\cong f(A)$.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+requires:
+- atom: alg.universal.variety
+  capability: read
+  reason: Use kernels, images and the algebra of the classes of a congruence.
+relations:
+- relation: generalises
+  target: grp.homs.first-isomorphism
+  reason: For groups the congruence is replaced by the normal subgroup that is the class of the neutral element.

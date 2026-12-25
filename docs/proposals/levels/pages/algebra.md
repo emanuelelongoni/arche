@@ -4,6 +4,82 @@
 
 A row of young trees that share a root: linear algebra with extra structure.
 
+## First words
+
+Operations, laws, closures and exact sequences, from the beginning.
+
+<a id="structures"></a>
+
+### What have groups, rings and lattices in common?
+
+Each is a set with named operations. This alone fixes what a part, a map, a quotient and a product are, and it is enough to prove the isomorphism theorems once for all. What it does not give is the kernel as a single class. With a group among the operations one class is enough. In general one divides by a relation, and in a lattice the class of the least element may leave the others open.
+
+*What belongs here.* A reading belongs if it treats an algebra through its operations alone, whatever laws they satisfy. What it means to satisfy a law is the next inquiry. Statements that need the neutral element of a group belong to the quotients of groups and rings.
+
+1. **What does one have to name before one can speak of a part?** 2 atoms.
+   - *Answer:* The operations. A signature lists them with their numbers of places. A part must be closed under them and a map must respect them, and then maps can be composed and undone, and carry parts to parts in both directions. The same set with other operations named has other parts.
+   - *Opening:* Is $\mathbb N$ a part of $\mathbb Z$? If one may only add, yes. As soon as one may also take negatives, no. The set $\mathbb Z$ has not changed.
+   - *Afterwards the reader can* write down a signature for a given structure, and say why a field has none that suits it
+   - *Afterwards the reader can* decide whether a subset is a subalgebra and whether a map is a homomorphism
+   - *Afterwards the reader can* prove that a bijective homomorphism can be undone, and show where the same argument breaks for ordered sets
+   - *Afterwards the reader can* show that two homomorphisms are equal by comparing them on a few elements
+   - *Helped by* [How does one recognise a subgroup?](groups.md#subgroups): The first case in which one asks which subsets are parts.
+   - *Helped by* [How little must one assume to have a group?](groups.md#group-laws): How much of the structure of a group must be named.
+   - *Leads to* [What are arrows allowed to be?](categories.md#arrows-first): There the maps are given and nothing is said of elements. Composition is all that is kept.
+   - *Leads to* [Why does a consistent theory have a model?](logic.md#truth): Relations are named beside the operations, and sentences are built from both.
+   - *For the writer:* Show only the part "Algebras" of the definition, with $0\in\mathbb Z$ as the example of an operation with no place. Of the order and the lattice show the definition alone: the page needs them for its examples. Terms come in the next inquiry and congruences in the next reading. The page may use from elsewhere: sets, maps, injective, surjective, bijective, image and inverse image, the product of a family of sets (lane w1; the library has them as grp.order.cartesian-product and grp.order.family), and the axioms of a group and a ring. A subalgebra may be empty if no element is named. Say it, since it surprises. Picture: $\mathbb Z$ as a row of points, with the arrows of $+$ and of $-$. The points to the right of $0$ are closed under one kind of arrow and not under the other. The refuted claim is about orders: the tempting argument applies the inverse map to the output of an operation, and a comparison has no output.
+2. **Which equivalence relations let the classes calculate?** 3 atoms.
+   - *Answer:* The congruences: related inputs must give related outputs, and it is enough to change one input at a time. In a group, a ring or a module the class of the neutral element is a subset that tells the whole relation, and all classes have its size. In a lattice two different congruences can agree in the class of the least element.
+   - *Opening:* Put the twelve hours of a clock into heaps so that the heaps can still be added. Four heaps of three will do. Will the morning and the afternoon do as well?
+   - *Afterwards the reader can* test whether an equivalence relation is a congruence, one place at a time
+   - *Afterwards the reader can* pass between congruences and normal subgroups, two-sided ideals or submodules
+   - *Afterwards the reader can* find all congruences of a small lattice or of a set with one operation
+   - *Afterwards the reader can* say which feature of groups makes all classes equally large
+   - *Needs* [What does one have to name before one can speak of a part?](#structures): Operations and homomorphisms, since a quotient is a homomorphism that is onto.
+   - *Helped by* [When do blocks multiply?](groups.md#quotient-group): The case of one operation, with the normal subgroup as the block of $e$.
+   - *Helped by* [What else becomes zero?](rings.md#kill): The case of a ring, where an ideal is the class of $0$.
+   - *Leads to* [Why do all the cosets of a subgroup have the same size?](groups.md#fibres): Equal classes, counted. They are equal because a group moves one onto the other.
+   - *Leads to* [What topology does a construction deserve?](topology.md#gluing-spaces): Points are set equal in a space. Any equivalence relation is allowed there, and it is the open sets that must be chosen.
+   - *For the writer:* Show here the part "Congruences" of alg.universal.variety up to the kernel, and nothing of what it says on images and normal subgroups: this is proved here and in the next reading. Begin with the clock, before the theorem. Problems: x.alg.structures.cycle (one step round a circle; the congruences are the divisors) and x.alg.structures.diamond (chains and $M_3$). The page may use from elsewhere: equivalence relations, their classes and the map to the classes (lane w1; grp.order.equivalence-relation, grp.order.equivalence-and-partition). Name the idea of a quotient here: a map is determined, up to renaming its values, by which inputs it does not tell apart. Picture: the chain $0<1<2$ with a loop round $1,2$, and beside it $\mathbb Z/12$ on a circle with the classes modulo $4$ in four colours. In the refuted claim the tempting argument moves a class back to $0$ by an operation that can be undone, and a lattice has none. The lattice is given by its two operations, and grp.order.lattice shows that these are the same as an order.
+3. **Why need the isomorphism theorems be proved only once?** 3 atoms.
+   - *Answer:* Because they never use a law. A homomorphism is constant on the classes of its kernel, so it passes to them, and what is left is its image. The other two theorems are this one, applied to the projection restricted to a subalgebra and to the projection to a coarser quotient.
+   - *Opening:* Multiply the hours of a clock by three. The twelve hours take only four values, and each value is taken three times. How much of this is about the clock, and how much would be true of any map that respects operations?
+   - *Afterwards the reader can* define a homomorphism on a quotient, and say when this is allowed
+   - *Afterwards the reader can* identify a quotient by finding a surjective homomorphism with the right kernel
+   - *Afterwards the reader can* derive the theorems on $HN/N$ and on $(G/N)/(M/N)$ from the general ones
+   - *Afterwards the reader can* list the congruences of a quotient from those of the algebra
+   - *Needs* [Which equivalence relations let the classes calculate?](#structures): Congruences, and the algebra of their classes.
+   - *Helped by* [What does dividing out the kernel leave?](groups.md#homs): The same theorem with the kernel as a subgroup.
+   - *Leads to* [Why do the isomorphism theorems hold everywhere?](#varieties): What is special about groups after all. Any two of their congruences permute, and one term with three places says so.
+   - *Leads to* [How does one calculate with products that nobody has built?](categories.md#uniqueness): A thing described by the maps out of it. Here it is a quotient, there a product, by the maps into it.
+   - *For the writer:* Follow the clock beside each of the three theorems. A relation is treated as the set of its pairs from here on, so that one congruence can be contained in another. Say it. Name the universal property when it is met: a map out of $A/\alpha$ is a map out of $A$ that does not separate what $\alpha$ relates. Picture: the factorisation of $f$ through $A/\ker f$ as heaps of points over their values, drawn twice, once for a homomorphism of groups with heaps of one size and once for a map of chains with heaps of different sizes. The second theorem is seen in the same drawing: which heaps does the subset $B$ touch?
+4. **When do two quotients of a thing make up the whole?** 2 atoms.
+   - *Answer:* When the two congruences share no pair except the trivial ones, and one step of the first followed by one step of the second leads from any element to any other. It is not enough that many steps do. Then each pair of classes meets in exactly one element.
+   - *Opening:* Twelve is four times three and also six times two. The remainders by four and three tell you a number up to twelve. The remainders by six and two do not, although there are twelve pairs for twelve numbers.
+   - *Afterwards the reader can* map an algebra into a product by giving the components
+   - *Afterwards the reader can* decide whether two given congruences split an algebra, and which half fails if they do not
+   - *Afterwards the reader can* find an element with two prescribed classes, or show that there is none
+   - *Afterwards the reader can* explain why three elements cannot be split by two congruences, even if together they connect everything
+   - *Needs* [Which equivalence relations let the classes calculate?](#structures): Congruences and their classes.
+   - *Helped by* [Why need the isomorphism theorems be proved only once?](#structures): The homomorphism theorem says when the map to one quotient factors through another.
+   - *Leads to* [Which pairs of remainders occur?](rings.md#split-ring): The case of rings, where two ideals must add up to everything.
+   - *Leads to* [How does one recognise a direct product from inside?](groups.md#direct): The case of groups, where two normal subgroups take the place of the congruences.
+   - *Leads to* [How does one calculate with products that nobody has built?](categories.md#uniqueness): The property that decides what maps into a product are, taken as a definition.
+   - *For the writer:* Begin with the residues modulo $12$, before the theorem. Say that $\alpha\circ\beta$ means first $\alpha$ and then $\beta$, unlike the composite of maps, and that a projection now goes to a factor. Picture: a rectangle of points, whose rows are the classes of one congruence and whose columns are those of the other. The elements of $A$ sit in some of the cells: at most one in each cell, or none empty, or both. For the refuted claim draw the chain of three points in a square of four cells. The tempting argument goes from $a$ to $c$ in a zigzag and forgets that surjectivity asks for one corner. The condition holds for groups as soon as the weaker one does, because their congruences permute.
+5. **Which algebras cannot be taken apart any further?** 3 atoms.
+   - *Answer:* Those with a least identification: whatever one glues, one particular pair is glued too. Every algebra is made of such pieces, sitting inside their product with each component filled. For distributive lattices the only piece is the chain with two elements, and that is why one may calculate in them as with sets.
+   - *Opening:* The hours of a six-hour clock are known from their remainders modulo $3$ and modulo $2$. Is there a pair of smaller clocks that does the same for a four-hour clock?
+   - *Afterwards the reader can* represent an algebra inside a product by congruences that meet in equality
+   - *Afterwards the reader can* decide whether an algebra is subdirectly irreducible by looking for a least congruence
+   - *Afterwards the reader can* find the irreducible ones among finite abelian groups and among vector spaces
+   - *Afterwards the reader can* test an equation for distributive lattices by a table of zeros and ones
+   - *Needs* [Why need the isomorphism theorems be proved only once?](#structures): The congruences of a quotient are those above the one divided out.
+   - *Needs* [When do two quotients of a thing make up the whole?](#structures): Maps into a product, and what makes them injective.
+   - *Leads to* [Which pictures are forbidden?](#lattices): Which lattices are distributive can be seen in a picture.
+   - *Leads to* [Which lattices come from Boolean spaces?](#lattices): For Boolean algebras the set can be made into a space, and the algebra is found again in it.
+   - *Leads to* [Which functions vanish everywhere?](rings.md#spectrum): A commutative ring without nilpotent elements sits in a product of domains, one for each prime ideal.
+   - *For the writer:* Say what has changed since the last reading: a place in the product may now stay empty, so the chain of three points can be taken apart after all. Name absorption where the proof uses it. Problem: x.alg.structures.irreducible-groups. The page may use from elsewhere Zorn's lemma (grp.order.zorn; one line on what it says and why unions of chains must be checked), the distributive law and its dual (grp.order.distributive-lattice), and the structure of finite abelian groups for the problem. Picture: a distributive lattice drawn inside a cube, for instance the chain $0<1<2$ as three corners of a square. The heart of the page is the proof with $x\wedge a$ and $x\vee a$: say beforehand that both maps forget something and that together they forget nothing.
+
 ## Exactness and its failure
 
 What a construction loses, and how to keep account of it.

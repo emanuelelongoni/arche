@@ -455,6 +455,7 @@ import Arche.Drills.Items.FogOnTheMountain
 import Arche.Drills.Items.FourCorners
 import Arche.Drills.Items.NaturalRules
 import Arche.Drills.Items.PercentsAdd
+import Arche.Drills.Items.SquareEveryPoint
 import Arche.Drills.Items.KeysOnAString
 import Arche.Drills.Items.FilmWithoutAClock
 import Arche.Drills.Items.BelowDecks

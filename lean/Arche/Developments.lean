@@ -2153,6 +2153,12 @@ import Arche.Developments.PercentsAdd.Claim5
 import Arche.Developments.PercentsAdd.Claim6
 import Arche.Developments.PercentsAdd.Claim7
 import Arche.Developments.PercentsAdd.Claim8
+import Arche.Developments.SquareEveryPoint.Claim1
+import Arche.Developments.SquareEveryPoint.Claim2
+import Arche.Developments.SquareEveryPoint.Claim3
+import Arche.Developments.SquareEveryPoint.Claim4
+import Arche.Developments.SquareEveryPoint.Claim5
+import Arche.Developments.SquareEveryPoint.Claim6
 import Arche.Developments.KeysOnAString.Claim1
 import Arche.Developments.KeysOnAString.Claim2
 import Arche.Developments.KeysOnAString.Claim3

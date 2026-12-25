@@ -1,0 +1,14 @@
+# Mathematics that the reading argues in its own prose and that no atom states. One entry per claim (R16).
+claims:
+- id: m1
+  place: '"Two ways to get a second group", the question that begins "Every group with n elements is cyclic, and d divides n"'
+  claim: >-
+    Let n be positive, let every group with n elements be cyclic, and let d divide n. Then every group with d
+    elements is cyclic: if D has d elements, D x C_(n/d) has n elements and contains a copy of D.
+  lean:
+    path: lean/Arche/Drills/Items/OnlyOneGroup.lean
+    declaration: Arche.Drills.Items.OnlyOneGroup.claim_divisors
+    scope: "Every positive n and every d that divides n, by the argument of the prose."
+    status: certified
+    axioms: [propext, Classical.choice, Quot.sound]
+    written_by: an Opus 5.6 subagent in the writer's session, read against the text by the writer

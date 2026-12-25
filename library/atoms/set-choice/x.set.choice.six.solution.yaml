@@ -8,7 +8,7 @@ gist: A symmetry of order two exchanges the members of some pair, and one of ord
 body: |-
   *The answer*
 
-  (a) Two exchanges at once are a symmetry of some choices. (b) Only $1$ or $5$ symmetries are possible. (c) Choose once for every type.
+  (a) Two exchanges at once are a symmetry of some choices. (b) If there is a symmetry at all, it turns five elements in a circle, and the sixth has an extreme number of votes. (c) Choose once for every type.
 
   *The argument*
 
@@ -16,7 +16,7 @@ body: |-
 
   *Step 2.* A bijection $g\ne1$ that respects all choices from pairs and triples has neither order $2$ nor order $3$. If $g$ has order $2$, it exchanges two elements $a$ and $b$. The one that is chosen from $\{a,b\}$ would have to go to itself. If $g$ has order $3$, there are three elements that it turns in a circle, and the same holds for the choice from this triple.
 
-  *Step 3.* Part (b) holds. The bijections that respect all choices form a group $H$. Its size divides $6!=720=2^4\cdot3^2\cdot5$, by [[grp.cosets.lagrange]]. By Step 2 and [[grp.actions.cauchy]] neither $2$ nor $3$ divides it. So $H$ has $1$ or $5$ elements. In the second case $H$ consists of the powers of an element of order $5$. On six elements this is a circle of five, and it leaves the sixth element in place.
+  *Step 3.* Part (b) holds. If only the identity respects all choices, every element is fixed. Otherwise let $g\ne1$ respect them. Its order is not divisible by $2$ or $3$, because otherwise a power of $g$ would have order $2$ or $3$, against Step 2. So on six elements $g$ turns five of them in a circle and leaves the sixth, $z$, in place. Count for each element the pairs from which it is chosen. As $g$ respects the choices, $z$ is chosen from all five of its pairs or from none. The five others all have the same number of votes from the ten pairs among them, that is, $2$, and one more or none from the pair with $z$. So $z$ is the only element with $0$ or $5$ votes. Every bijection that respects the choices carries $z$ to an element with as many votes, so it leaves $z$ in place.
 
   *Step 4.* Part (c) holds. On the set $\{1,\ldots,6\}$ there are only finitely many systems of choices from all pairs and triples. Call two of them of the same type if a bijection carries one to the other. For each type take one system and an element that is fixed by all its symmetries. These are finitely many choices, so [[grp.order.finite-choice]] suffices. Now let $(X_i)_{i\in I}$ be a family of sets with six elements. By assumption there are choice functions for the pairs and for the triples in all $X_i$. So each $X_i$ carries a system of choices. A bijection from $\{1,\ldots,6\}$ to $X_i$ carries the system of the right type to it. It carries the fixed element to an element $x_i\in X_i$. Two such bijections differ by a symmetry of the system on $\{1,\ldots,6\}$, so they give the same $x_i$. So $x_i$ is given by a rule. $\blacksquare$
 
@@ -32,12 +32,6 @@ requires:
 - atom: set.choice.fair-rule
   capability: read
   reason: The obstacle in its proof is used in part (a).
-- atom: grp.actions.cauchy
-  capability: apply
-  reason: If a prime number divides the size of a finite group, the group has an element of this order.
-- atom: grp.cosets.lagrange
-  capability: apply
-  reason: The size of the group of symmetries divides 720.
 - atom: grp.order.finite-choice
   capability: apply
   reason: One choice for each of finitely many types.
@@ -64,9 +58,12 @@ steps:
 lean:
   path: lean/Arche/Lessons/Next/N8Choice/Six.lean
   declaration: Arche.Lessons.Next.N8Choice.Six.six
-  scope: All three parts, by the four steps of the prose; the set {1,2,3,4} is written {0,1,2,3}, and the theorems
-    of Lagrange and Cauchy are taken from Mathlib. In (c) the choices for pairs and for triples are explicit hypotheses
-    about all families of one universe; besides them only finitely many choices are made, one system and one fixed
-    element for each type, by the certified theorem on finite choice, and the element of each set is then determined
-    uniquely. Lean's logic contains the axiom of choice, so "without the axiom of choice" is not certified. The
-    general fact in the remarks is not formalised.
+  scope: 'All three parts, by the four steps of the prose; the set {1,2,3,4} is written {0,1,2,3}. In (b) a bijection
+    other than the identity that respects the choices has an order not divisible by 2 or 3, since a power would
+    have order 2 or 3; so it is a circle of five with one fixed element z, by Mathlib''s cycle type. Then the votes
+    are counted as in the prose: z has 0 or 5, each other element has 2 from the ten pairs without z and at most
+    one more, so every bijection that respects the choices fixes z. In (c) the choices for pairs and for triples
+    are explicit hypotheses about all families of one universe; besides them only finitely many choices are made,
+    one system and one fixed element for each type, by the certified theorem on finite choice, and the element of
+    each set is then determined uniquely. Lean''s logic contains the axiom of choice, so "without the axiom of choice"
+    is not certified. The general fact in the remarks is not formalised.'

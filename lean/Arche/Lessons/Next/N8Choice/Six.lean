@@ -1,4 +1,5 @@
 import Arche.Lessons.First.W1Maps.InheritedChoice
+import Arche.Lessons.Next.N8Choice.FairRule
 import Arche.Lessons.Next.N8Choice.SmallSets
 import Mathlib.GroupTheory.Perm.Cycle.Type
 
@@ -7,6 +8,7 @@ import Mathlib.GroupTheory.Perm.Cycle.Type
 namespace Arche.Lessons.Next.N8Choice.Six
 
 open SmallSets
+open PairsToFour (votes)
 
 universe u v
 
@@ -100,83 +102,192 @@ lemma order_ne_three {c : Choices 3 S} {g : S ≃ S} (hg : Carries g c c) : orde
 
 /-! ### Step 3: six elements -/
 
-/-- The bijections that respect all choices from pairs and triples form a group `H`. -/
+/-- The bijections that respect all choices from pairs and triples, with their products, inverses and
+powers. -/
 def symmetries (c : Choices 2 S) (d : Choices 3 S) : Subgroup (Equiv.Perm S) where
   carrier := {g | Carries g c c ∧ Carries g d d}
   one_mem' := ⟨Carries.refl c, Carries.refl d⟩
   mul_mem' := fun ha hb => ⟨hb.1.trans ha.1, hb.2.trans ha.2⟩
   inv_mem' := fun ha => ⟨ha.1.symm, ha.2.symm⟩
 
-/-- Step 3. `H` has `1` or `5` elements. -/
-lemma one_or_five (hS : Nat.card S = 6) (c : Choices 2 S) (d : Choices 3 S) :
-    Nat.card (symmetries c d) = 1 ∨ Nat.card (symmetries c d) = 5 := by
-  have : Finite S := Nat.finite_of_card_ne_zero (by omega)
-  have dvd : Nat.card (symmetries c d) ∣ 720 := by
-    have h := (symmetries c d).card_subgroup_dvd_card
-    rwa [Nat.card_perm, hS] at h
-  have two : ¬ 2 ∣ Nat.card (symmetries c d) := fun h => by
-    have : Fact (Nat.Prime 2) := ⟨Nat.prime_two⟩
-    obtain ⟨g, hg⟩ := exists_prime_orderOf_dvd_card' 2 h
-    exact order_ne_two g.2.1 ((Subgroup.orderOf_coe g).trans hg)
-  have three : ¬ 3 ∣ Nat.card (symmetries c d) := fun h => by
-    have : Fact (Nat.Prime 3) := ⟨Nat.prime_three⟩
-    obtain ⟨g, hg⟩ := exists_prime_orderOf_dvd_card' 3 h
-    exact order_ne_three g.2.2 ((Subgroup.orderOf_coe g).trans hg)
-  -- `720 = 2⁴ · 3² · 5`
-  have h5 : Nat.card (symmetries c d) ∣ 5 := by
-    have c2 : Nat.Coprime (Nat.card (symmetries c d)) (2 ^ 4) :=
-      (((Nat.Prime.coprime_iff_not_dvd Nat.prime_two).mpr two).symm).pow_right 4
-    have c3 : Nat.Coprime (Nat.card (symmetries c d)) (3 ^ 2) :=
-      (((Nat.Prime.coprime_iff_not_dvd Nat.prime_three).mpr three).symm).pow_right 2
-    have : Nat.card (symmetries c d) ∣ 2 ^ 4 * (3 ^ 2 * 5) := by simpa using dvd
-    exact c3.dvd_of_dvd_mul_left (c2.dvd_of_dvd_mul_left this)
-  exact (Nat.dvd_prime Nat.prime_five).mp h5
+/-- Step 3. The order of a bijection that respects the choices is not divisible by `2` or `3`:
+otherwise a power of it would have order `2` or `3`, against Step 2. -/
+lemma order_not_dvd [Finite S] {c : Choices 2 S} {d : Choices 3 S} {g : Equiv.Perm S}
+    (hg : g ∈ symmetries c d) : ¬ 2 ∣ orderOf g ∧ ¬ 3 ∣ orderOf g := by
+  have pos : orderOf g ≠ 0 := (orderOf_pos g).ne'
+  have power := fun k : ℕ => (symmetries c d).pow_mem hg k
+  exact ⟨fun h => order_ne_two (power _).1 (orderOf_pow_orderOf_div pos h),
+    fun h => order_ne_three (power _).2 (orderOf_pow_orderOf_div pos h)⟩
 
-/-- A bijection of order `5` of a set with six elements is a circle of five, and it leaves the sixth
-element in place. -/
-lemma order_five_fixes (hS : Nat.card S = 6) (g : Equiv.Perm S) (hg : orderOf g = 5) :
-    ∃ x, g x = x := by
+/-- Step 3. A bijection `g ≠ 1` of six elements whose order is not divisible by `2` or `3` leaves one
+element `z` in place and turns the five others in a circle. -/
+lemma circle_of_five (hS : Nat.card S = 6) {g : Equiv.Perm S} (ne : g ≠ 1)
+    (h2 : ¬ 2 ∣ orderOf g) (h3 : ¬ 3 ∣ orderOf g) :
+    ∃ z, g z = z ∧ ∀ x y, x ≠ z → y ≠ z → ∃ i : ℤ, (g ^ i) x = y := by
   classical
   have : Finite S := Nat.finite_of_card_ne_zero (by omega)
   have := Fintype.ofFinite S
-  have : Fact (Nat.Prime 5) := ⟨Nat.prime_five⟩
-  obtain ⟨m, hm⟩ := Equiv.Perm.cycleType_prime_order (σ := g) (by rw [hg]; exact Nat.prime_five)
-  have size : g.supportFinset.card = (m + 1) * 5 := by
-    rw [← Equiv.Perm.sum_cycleType, hm, Multiset.sum_replicate, hg, smul_eq_mul]
-  have le : g.supportFinset.card ≤ 6 := by
-    rw [← hS, Nat.card_eq_fintype_card]
-    exact Finset.card_le_univ _
-  have five : g.supportFinset.card = 5 := by omega
-  by_contra! all
-  have : g.supportFinset = Finset.univ :=
-    Finset.eq_univ_iff_forall.mpr fun x => Equiv.Perm.mem_supportFinset_iff.mpr (all x)
-  rw [this, Finset.card_univ, ← Nat.card_eq_fintype_card, hS] at five
+  have hF : Fintype.card S = 6 := by rw [← Nat.card_eq_fintype_card, hS]
+  have sum := g.sum_cycleType
+  have le : g.supportFinset.card ≤ 6 := hF ▸ Finset.card_le_univ _
+  -- every circle has five elements
+  have five : ∀ n ∈ g.cycleType, n = 5 := fun n hn => by
+    have two_le := Equiv.Perm.two_le_of_mem_cycleType hn
+    have le_sum := Multiset.le_sum_of_mem hn
+    have dvd := Equiv.Perm.dvd_of_mem_cycleType hn
+    have n2 : ¬ 2 ∣ n := fun h => h2 (h.trans dvd)
+    have n3 : ¬ 3 ∣ n := fun h => h3 (h.trans dvd)
+    omega
+  -- so there is only one
+  have rep := Multiset.eq_replicate_of_mem five
+  have pos : g.cycleType.card ≠ 0 := fun h => ne (Equiv.Perm.card_cycleType_eq_zero.mp h)
+  rw [rep, Multiset.sum_replicate, smul_eq_mul] at sum
+  have one : g.cycleType.card = 1 := by omega
+  have cyc : g.IsCycle := Equiv.Perm.card_cycleType_eq_one.mp one
+  have out : (g.supportFinsetᶜ).card = 1 := by rw [Finset.card_compl, hF]; omega
+  obtain ⟨z, hz⟩ := Finset.card_eq_one.mp out
+  have mem : ∀ x, g x = x ↔ x = z := fun x => by
+    have h := Finset.ext_iff.mp hz x
+    rwa [Finset.mem_compl, Equiv.Perm.mem_supportFinset_iff, not_not, Finset.mem_singleton] at h
+  exact ⟨z, (mem z).mpr rfl, fun x y hx hy =>
+    cyc.sameCycle (fun h => hx ((mem x).mp h)) (fun h => hy ((mem y).mp h))⟩
+
+/-- The number of pairs without `z` from which `x` is chosen. -/
+noncomputable def among (c : Choices 2 S) (z x : S) : ℕ := Nat.card {P // z ∉ P.1 ∧ (c P).1 = x}
+
+/-- A bijection that respects the choices and leaves `z` in place respects these numbers. -/
+lemma among_carried {c : Choices 2 S} {g : S ≃ S} (hg : Carries g c c) {z : S} (hz : g z = z)
+    (x : S) : among c z (g x) = among c z x := by
+  symm
+  refine Nat.card_congr (Equiv.subtypeEquiv
+    ⟨image g, image g.symm, fun P => by simpa using image_symm g.symm P, image_symm g⟩ fun P => ?_)
+  change _ ↔ z ∉ (image g P).1 ∧ (c (image g P)).1 = g x
+  rw [hg P, g.injective.eq_iff]
+  nth_rw 2 [← hz]
+  rw [mem_image]
+
+/-- A pair that contains `z` is `{z, y}` for some `y ≠ z`. -/
+lemma pair_with [DecidableEq S] {z : S} (P : {P : Finset S // P.card = 2}) (hz : z ∈ P.1) :
+    ∃ y, y ≠ z ∧ P.1 = {z, y} := by
+  obtain ⟨a, b, ne, e⟩ := Finset.card_eq_two.mp P.2
+  rw [e, Finset.mem_insert, Finset.mem_singleton] at hz
+  rcases hz with rfl | rfl
+  · exact ⟨b, ne.symm, e⟩
+  · exact ⟨a, ne, e.trans (Finset.pair_comm _ _)⟩
+
+/-- Six elements have ten pairs without `z` and five pairs with `z`. -/
+lemma count_pairs [Fintype S] [DecidableEq S] (hF : Fintype.card S = 6) (z : S) :
+    (Finset.univ.filter fun P : {P : Finset S // P.card = 2} => z ∉ P.1).card = 10 ∧
+    (Finset.univ.filter fun P : {P : Finset S // P.card = 2} => z ∈ P.1).card = 5 := by
+  have ten : (Finset.univ.filter fun P : {P : Finset S // P.card = 2} => z ∉ P.1).card = 10 := by
+    have e : (Finset.univ.filter fun P : {P : Finset S // P.card = 2} => z ∉ P.1).map
+        (Function.Embedding.subtype _) = Finset.powersetCard 2 {z}ᶜ := by
+      ext P
+      simp [Finset.mem_powersetCard, and_comm]
+    rw [← Finset.card_map (Function.Embedding.subtype _), e, Finset.card_powersetCard,
+      Finset.card_compl, hF, Finset.card_singleton]
+    rfl
+  have all : Fintype.card {P : Finset S // P.card = 2} = 15 := by
+    rw [Fintype.card_finset_len, hF]
+    rfl
+  have split := Finset.card_filter_add_card_filter_not
+    (s := (Finset.univ : Finset {P : Finset S // P.card = 2})) (fun P => z ∈ P.1)
+  rw [Finset.card_univ, all] at split
+  exact ⟨ten, by omega⟩
+
+/-- Step 3. If the bijections that respect the choices leave `z` in place and carry each of the five
+others to each other one, then `z` is chosen from all five of its pairs or from none. -/
+lemma votes_centre (hS : Nat.card S = 6) {c : Choices 2 S} {z : S}
+    (turn : ∀ x y, x ≠ z → y ≠ z → ∃ k : S ≃ S, Carries k c c ∧ k z = z ∧ k x = y) :
+    votes c z = 0 ∨ votes c z = 5 := by
+  classical
+  have : Finite S := Nat.finite_of_card_ne_zero (by omega)
+  have := Fintype.ofFinite S
+  have hF : Fintype.card S = 6 := by rw [← Nat.card_eq_fintype_card, hS]
+  rw [votes, Nat.card_eq_fintype_card, Fintype.card_subtype]
+  by_cases h : ∃ P, (c P).1 = z
+  · right
+    obtain ⟨P, hP⟩ := h
+    rw [← (count_pairs hF z).2]
+    congr 1
+    ext Q
+    simp only [Finset.mem_filter, Finset.mem_univ, true_and]
+    refine ⟨fun e => by simpa only [e] using (c Q).2, fun hQ => ?_⟩
+    obtain ⟨x, hx, eP⟩ := pair_with P (z := z) (by simpa only [hP] using (c P).2)
+    obtain ⟨y, hy, eQ⟩ := pair_with Q hQ
+    obtain ⟨k, hk, kz, kx⟩ := turn x y hx hy
+    have e : image k P = Q := Subtype.ext (by simp [image, eP, eQ, kz, kx])
+    rw [← e, hk P, hP, kz]
+  · left
+    rw [Finset.card_eq_zero, Finset.filter_eq_empty_iff]
+    exact fun P _ hP => h ⟨P, hP⟩
+
+/-- Step 3. In the same situation each of the five others has two votes from the ten pairs among them,
+and one more or none from the pair with `z`. -/
+lemma votes_circle (hS : Nat.card S = 6) {c : Choices 2 S} {z : S}
+    (turn : ∀ x y, x ≠ z → y ≠ z → ∃ k : S ≃ S, Carries k c c ∧ k z = z ∧ k x = y)
+    {x : S} (hx : x ≠ z) : votes c x = 2 ∨ votes c x = 3 := by
+  classical
+  have : Finite S := Nat.finite_of_card_ne_zero (by omega)
+  have := Fintype.ofFinite S
+  have hF : Fintype.card S = 6 := by rw [← Nat.card_eq_fintype_card, hS]
+  have among_eq : ∀ y, among c z y =
+      ((Finset.univ.filter fun P => z ∉ P.1).filter fun P => (c P).1 = y).card := fun y => by
+    rw [among, Nat.card_eq_fintype_card, Fintype.card_subtype, Finset.filter_filter]
+  -- the ten pairs among the five give each of them the same number of votes
+  have two : among c z x = 2 := by
+    have sum := Finset.card_eq_sum_card_fiberwise (f := fun P => (c P).1)
+      (s := Finset.univ.filter fun P => z ∉ P.1) (t := {z}ᶜ) (fun P hP => by
+        have hP : z ∉ P.1 := by simpa using hP
+        have : (c P).1 ≠ z := fun e => hP (by simpa only [e] using (c P).2)
+        simpa using this)
+    have same : ∀ y ∈ ({z}ᶜ : Finset S),
+        ((Finset.univ.filter fun P => z ∉ P.1).filter fun P => (c P).1 = y).card = among c z x :=
+      fun y hy => by
+        obtain ⟨k, hk, kz, kx⟩ := turn x y hx (by simpa using hy)
+        rw [← among_eq, ← kx, among_carried hk kz]
+    rw [(count_pairs hF z).1, Finset.sum_congr rfl same, Finset.sum_const, Finset.card_compl, hF,
+      Finset.card_singleton, smul_eq_mul] at sum
+    omega
+  -- the pair with `z`
+  have one : ((Finset.univ.filter fun P => (c P).1 = x).filter fun P => z ∈ P.1).card ≤ 1 := by
+    refine Finset.card_le_one.mpr fun P hP Q hQ => ?_
+    have is : ∀ R, R ∈ (Finset.univ.filter fun P => (c P).1 = x).filter (fun P => z ∈ P.1) →
+        R.1 = {z, x} := fun R hR => by
+      simp only [Finset.mem_filter, Finset.mem_univ, true_and] at hR
+      obtain ⟨y, -, e⟩ := pair_with R hR.2
+      have mem := (c R).2
+      rw [hR.1, e, Finset.mem_insert, Finset.mem_singleton] at mem
+      rw [e, mem.resolve_left hx]
+    exact Subtype.ext ((is P hP).trans (is Q hQ).symm)
+  have split := Finset.card_filter_add_card_filter_not
+    (s := Finset.univ.filter fun P => (c P).1 = x) (fun P => z ∈ P.1)
+  rw [among_eq, Finset.filter_comm] at two
+  rw [votes, Nat.card_eq_fintype_card, Fintype.card_subtype]
   omega
 
 /-- Step 3, part (b). The bijections that respect all choices have a common fixed element. -/
 theorem common_fixed (hS : Nat.card S = 6) (c : Choices 2 S) (d : Choices 3 S) :
     ∃ x, ∀ g : S ≃ S, Carries g c c → Carries g d d → g x = x := by
-  rcases one_or_five hS c d with h | h
-  · have : Nonempty S := (Nat.card_pos_iff.mp (by omega)).1
-    obtain ⟨x⟩ := this
-    refine ⟨x, fun g hc hd => ?_⟩
-    have := (Subgroup.card_eq_one.mp h).le (show g ∈ symmetries c d from ⟨hc, hd⟩)
-    rw [Subgroup.mem_bot.mp this]
-    rfl
-  · have : Fact (Nat.Prime 5) := ⟨Nat.prime_five⟩
-    have : Finite S := Nat.finite_of_card_ne_zero (by omega)
-    obtain ⟨g, hg⟩ := exists_prime_orderOf_dvd_card' (G := symmetries c d) 5 (by rw [h])
-    obtain ⟨x, hx⟩ := order_five_fixes hS g.1 ((Subgroup.orderOf_coe g).trans hg)
-    refine ⟨x, fun k hc hd => ?_⟩
-    -- `H` consists of the powers of `g`
-    have : (⟨k, hc, hd⟩ : symmetries c d) ∈ Subgroup.zpowers g :=
-      mem_zpowers_of_prime_card h (by
-        rintro rfl
-        simp at hg)
-    obtain ⟨m, hm⟩ := Subgroup.mem_zpowers_iff.mp this
-    have e : k = g.1 ^ m := by simpa using (congrArg Subtype.val hm).symm
-    rw [e]
-    exact Function.IsFixedPt.perm_zpow hx m
+  have : Finite S := Nat.finite_of_card_ne_zero (by omega)
+  by_cases only : ∀ g ∈ symmetries c d, g = 1
+  · -- only the identity respects all choices
+    obtain ⟨x⟩ : Nonempty S := (Nat.card_pos_iff.mp (by omega)).1
+    exact ⟨x, fun g hc hd => by rw [only g ⟨hc, hd⟩]; rfl⟩
+  · push Not at only
+    obtain ⟨g, hg, ne⟩ := only
+    obtain ⟨z, hz, circle⟩ := circle_of_five hS ne (order_not_dvd hg).1 (order_not_dvd hg).2
+    have turn : ∀ x y, x ≠ z → y ≠ z → ∃ k : S ≃ S, Carries k c c ∧ k z = z ∧ k x = y :=
+      fun x y hx hy => by
+        obtain ⟨i, hi⟩ := circle x y hx hy
+        exact ⟨g ^ i, ((symmetries c d).zpow_mem hg i).1, Function.IsFixedPt.perm_zpow hz i, hi⟩
+    -- `z` is the only element with `0` or `5` votes
+    refine ⟨z, fun k hc _ => ?_⟩
+    by_contra move
+    have same : votes c (k z) = votes c z := FairRule.votes_carried hc z
+    have centre := votes_centre hS turn
+    have others := votes_circle hS turn move
+    omega
 
 end Symmetries
 

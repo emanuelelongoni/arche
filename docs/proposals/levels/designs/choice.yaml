@@ -20,7 +20,7 @@ readings:
       maps/choose: Choice functions, pairs of shoes and pairs of socks, and that finitely many choices need no axiom.
     helps:
       sentences/what-is-seen: What a symmetry moves cannot be described. There this is said for sentences, here for rules.
-      fixed-points/cauchy: A symmetry of order two or three, for the closing problem, which also uses that the size of a group of symmetries of six things divides $720$.
+      fixed-points/cauchy: Symmetries whose order is a prime number, as in the closing problem.
     atoms: [set.choice.pairs-to-four, set.choice.fair-rule]
     shows:
       proofs: [set.choice.pairs-to-four.proof, set.choice.fair-rule.proof]
@@ -58,7 +58,7 @@ readings:
       choice/how-one-goes-on: An endless walk has infinitely many steps. What comes after all of them?
       numbers/least: No descending sequence of natural numbers is endless. That for all partial orders this is the same as a minimal element in every non-empty part needs dependent choice.
     note: >-
-      The wrong turn is to let the length of the walk go to infinity. Show the point with one branch of each finite length. Walks of every length begin there, and none is endless. The proof that teaches most is that of set.choice.list-inside. Usually one takes one element after another out of an infinite set. If one chooses whole lists instead, all choices are independent, and countable choice is enough. The picture is the tree of branches beside a street plan. That neither axiom gives the next stronger one is quoted. Close with x.set.choice.streets.
+      The wrong turn is to let the length of the walk go to infinity. Show the point with one branch of each finite length. Walks of every length begin there, and none is endless. This town has dead ends, so it only shows that the argument fails. Without dead ends no such example can be shown, since that there is an endless walk is just what the axiom says. The proof that teaches most is that of set.choice.list-inside. Usually one takes one element after another out of an infinite set. If one chooses whole lists instead, all choices are independent, and countable choice is enough. The picture is the tree of branches beside a street plan. That neither axiom gives the next stronger one is quoted. Close with x.set.choice.streets.
 
   - id: how-one-goes-on
     question: How does one go on after infinitely many steps?
@@ -141,11 +141,12 @@ readings:
     needs:
       choice/how-many-forms-choice-appear: Zorn's lemma.
       choice/one-step-after-another: Dependent choice.
+      choice/when-pairs-are-enough: Choices from pairs give choices from sets of four, for the closing problem.
       graph-means/what-holds-together: Spanning trees of finite graphs.
+      graph-means/how-few-colours: Which graphs can be coloured with two colours, for the closing problem.
       baire/why-can-small-sets-not: Baire's theorem. It is proved here once more in a few lines.
     helps:
       compact/why-products-compact-spaces-compact: The same for compact spaces, told in full.
-      graph-means/how-few-colours: Graphs that can be coloured with two colours, for the closing problem.
     atoms: [set.choice.spanning-tree, set.choice.baire, top.compact.tychonoff-choice]
     shows:
       proofs: [set.choice.spanning-tree.proof, set.choice.baire.proof]
@@ -178,7 +179,6 @@ readings:
       measure/what-length-for-complicated-set: Borel sets and their lengths.
       measure/which-sets-have-no-length: That a set of positive length almost fills some interval.
       sizes/what-fits-into-list: The rational numbers can be listed.
-    helps:
       chance-means/how-can-chance-zero-happen: The chances for an endless row of coins, for the closing problem.
     atoms: [set.size.vitali, set.choice.socks-of-numbers]
     shows:
@@ -192,7 +192,7 @@ readings:
     leads:
       amenable/how-can-ball-cut-into: Representatives of the orbits of a group of rotations cut a ball into finitely many pieces that form two balls.
     note: >-
-      For the pair of $\sqrt2$ alone there is an answer, the class that contains $\sqrt2$. The question is for a rule for all pairs. The wrong turn is to take the class of the positive one of $x$ and $-x$. Each class contains positive and negative numbers. With $\mathbb Z$ in place of $\mathbb Q$ there is a rule, the numbers from $0$ to $1$ without $1$, and the example shows why it does not carry over. Then Vitali's set. The proof that teaches most is that with the socks. A set and its mirror image cannot both have more than half of an interval. The picture shows an interval with the set dark in it, and its mirror image pushed over it. That the usual axioms with dependent choice do not give a set without a length is a quoted theorem of Solovay, and he assumes that a stronger list of axioms is consistent. Close with x.set.choice.infinite-switch.
+      For the pair of $\sqrt2$ alone there is an answer, the class that contains $\sqrt2$. The question is for a rule for all pairs. The wrong turn is to take the class of the positive one of $x$ and $-x$. Each class contains positive and negative numbers. With $\mathbb Z$ in place of $\mathbb Q$ there is a rule. Each class has one number from $0$ to $1$ without $1$, and of the two classes take the one whose number is smaller than $\frac12$. The example shows why this does not carry over, since every interval meets each class of $\mathbb Q$ again and again. Then Vitali's set, in short if the reader has met it where lengths are defined. The proof that teaches most is that with the socks. A set and its mirror image cannot both have more than half of an interval. The picture shows an interval with the set dark in it, and its mirror image pushed over it. That the usual axioms with dependent choice do not give a set without a length is a quoted theorem of Solovay, and he assumes that a stronger list of axioms is consistent. Close with x.set.choice.infinite-switch.
 
   - id: what-comes-next
     question: Can the past tell what happens now, if there is no law at all?
@@ -206,7 +206,7 @@ readings:
       - prove that a set of moments is well-ordered by mapping it upwards into a well-ordered set
       - keep apart what holds for each history at almost all moments and what holds at each moment for almost all histories
     needs:
-      choice/how-many-forms-choice-appear: Every set can be well-ordered.
+      choice/how-one-goes-on: Every set can be well-ordered, and what this means.
       sizes/what-fits-into-list: A set is countable if its elements get different rational numbers.
     helps:
       maps/choose: The hats in a line, where each sees all who stand ahead. The closing problem gives a second proof of this.

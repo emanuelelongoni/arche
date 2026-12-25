@@ -1,0 +1,290 @@
+owner: dev.ana.contract.converse.what-fixed-points-know
+piles:
+- name: chairs
+  title: Everybody gets a chair
+  show: 2
+  place: after "What do the chairs have that these numbers lack"
+  note: '*Play it.* Put yourself on one of the chairs. The proof looked at an extreme case: the shortest move. The first
+    question has an extreme case of its own.'
+  items:
+  - id: dev.ana.contract.converse.what-fixed-points-know/all-different
+    marks: {purpose: look-at-the-extreme, capability: explain, about: [ana.contract.compact-weak], needs: [], world: finite
+        metric space, load: 2, belief: A map that shortens distances can still be one to one on a finite set.}
+    form: yesno
+    question: In a hall there are finitely many chairs, at least two, with a person on each. Everybody goes to one of the
+      chairs, and any two people are then closer together than before. Can all of them be on different chairs?
+    answer: false
+    explanation: Suppose they are. Then every chair is taken again. Take two chairs that are as far apart as any two are.
+      Two people now stand there, and before the signal they were still farther apart. But no two chairs are farther apart.
+      So at least two people have ended on the same chair.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/WhatFixedPointsKnow.lean
+      declaration: Arche.Drills.Items.WhatFixedPointsKnow.all_different
+      scope: For every finite metric space with at least two points and every map that brings any two different points closer,
+        the map is not one to one, and two people end on the same chair. The steps of the explanation are proved too, and
+        in every such hall the hypothesis can be met, for instance if all go to one chair.
+  - id: dev.ana.contract.converse.what-fixed-points-know/who-moves-least
+    marks: {purpose: the-image-moves-less, capability: apply, about: [ana.contract.compact-weak], needs: [], world: finite
+        metric space, load: 1, belief: All people move equally far.}
+    form: numbers
+    question: Chairs stand at $0, 1, 3, 7, 15$ on a line. The person at $n$ goes to the largest chair that is not above
+      $\tfrac n2$. How far does each of these people move?
+    rows:
+    - from $15$
+    - from $7$
+    - from $1$
+    answer:
+    - 8
+    - 4
+    - 1
+    explanation: '$15$ goes to $7$, then $7$ goes to $3$, and $1$ goes to $0$. The person at $0$ does not move. Whoever
+      moves goes to a chair whose owner moves less: the moves along $15, 7, 3, 1, 0$ are $8, 4, 2, 1, 0$.'
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/WhatFixedPointsKnow.lean
+      declaration: Arche.Drills.Items.WhatFixedPointsKnow.who_moves_least
+      scope: The rule can be followed in exactly one way on the chairs 0, 1, 3, 7, 15. The moves from 15, 7 and 1 are 8,
+        4 and 1, those from 3 and 0 are 2 and 0, and whoever moves goes to a chair whose owner moves less.
+- name: least
+  title: Is there a least?
+  show: 4
+  place: after "two fixed points would keep their distance"
+  note: '*Try each hypothesis.* The proof has few steps, and each uses something. Take one thing away and see which step
+    falls. Two points, or an interval, are often space enough.'
+  items:
+  - id: dev.ana.contract.converse.what-fixed-points-know/which-compact
+    marks: {purpose: recognise-compact, capability: recognise, about: [ana.contract.compact], needs: [], world: real line,
+      load: 2, belief: A bounded set is compact.}
+    form: choice
+    many: true
+    question: Which of these sets of real numbers, with the usual distance, are compact?
+    options:
+    - the numbers with $x^2 \le 2$
+    - the numbers with $0 < x \le 1$
+    - the integers
+    - the numbers $1, \tfrac12, \tfrac13, \tfrac14, \dots$ together with $0$
+    notes:
+    - ''
+    - Where does $1, \tfrac12, \tfrac13, \dots$ go?
+    - Has $1, 2, 3, \dots$ a convergent subsequence?
+    - ''
+    answer:
+    - 0
+    - 3
+    explanation: The first set is the interval from $-\sqrt2$ to $\sqrt2$ with both ends. It is closed and bounded, so every
+      sequence in it has a subsequence that converges to one of its points. In the second set $1, \tfrac12, \tfrac13, \dots$
+      goes to $0$, and so does every subsequence, but $0$ is missing. No subsequence of $1, 2, 3, \dots$ converges. In the
+      last set a sequence either takes one value infinitely often, or some subsequence goes to $0$, and $0$ belongs to the
+      set.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/WhatFixedPointsKnow.lean
+      declaration: Arche.Drills.Items.WhatFixedPointsKnow.which_compact
+      scope: Compact means that every sequence in the set has a subsequence that converges to a point of the set. The numbers
+        with x² ≤ 2, which are the interval from -√2 to √2 with both ends, and the numbers 1, 1/2, 1/3, … together with
+        0 are compact. The other two sets are not, for the reasons in the explanation.
+  - id: dev.ana.contract.converse.what-fixed-points-know/no-least
+    marks: {purpose: the-image-moves-less, capability: explain, about: [ana.contract.compact-weak, ana.contract.false-weak],
+      needs: [], world: half-open interval, load: 2, belief: A continuous function that is not negative has a least value.}
+    form: fault
+    question: The map $T(x) = \tfrac12x$ on the real numbers with $0 < x \le 1$ brings any two different points closer.
+      Someone "proves" that it leaves some point alone. Which is the first line that does not follow?
+    lines:
+    - Let $f(x) = |x - Tx|$. This function is continuous.
+    - So $f$ has a least value, at some point $p$.
+    - If $Tp \ne p$, then $Tp$ and $T(Tp)$ are closer to each other than $p$ and $Tp$, so $f(Tp) < f(p)$.
+    - But $f(p)$ is the least value. So $Tp = p$.
+    answer: 1
+    explanation: 'The moves $\tfrac12x$ are continuous, but they have no least value: for each $x$ the point $\tfrac12x$
+      moves less. Their greatest lower bound is $0$, and no point has the move $0$. Everything after the second line would
+      be right.'
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/WhatFixedPointsKnow.lean
+      declaration: Arche.Drills.Items.WhatFixedPointsKnow.no_least
+      scope: The map x/2 on the numbers with 0 < x ≤ 1 brings any two different points closer and has no fixed point. Its
+        moves x/2 are continuous, so the first line is right, and they have no least value, so the second is wrong; their
+        greatest lower bound is 0. For every metric space and every map that brings any two different points closer, the
+        last two lines follow from the second.
+  - id: dev.ana.contract.converse.what-fixed-points-know/creeping
+    marks: {purpose: weaker-than-a-contraction, capability: recognise, about: [ana.contract.compact-weak, ana.contract.power],
+      needs: [], world: interval, load: 3, belief: 'If a map on a compact space brings any two points closer, it does so
+        by a common factor.'}
+    form: choice
+    many: true
+    question: Let $T(x) = x - \tfrac12x^2$ on the numbers with $0 \le x \le 1$. It maps this set into itself. What is true?
+    options:
+    - Any two different points come closer.
+    - $T$ is a contraction.
+    - $T$ has exactly one fixed point.
+    - Two steps of $T$ are a contraction.
+    notes:
+    - ''
+    - Compare $0$ with a small $y$.
+    - ''
+    - Compare $0$ with a small $y$ again.
+    answer:
+    - 0
+    - 2
+    explanation: '$Tx - Ty = (x - y)\left(1 - \tfrac{x + y}2\right)$, and for $x \ne y$ the bracket lies between $0$ and
+      $1$. Near $0$ it comes as close to $1$ as you like, so no single $q < 1$ serves. For two steps it is the same: the
+      factor for the points $0$ and $y$ is $\left(1 - \tfrac y2\right)\left(1 - \tfrac{Ty}2\right)$, which also tends to
+      $1$. The set is compact, so there is exactly one fixed point, and it is $0$.'
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/WhatFixedPointsKnow.lean
+      declaration: Arche.Drills.Items.WhatFixedPointsKnow.creeping
+      scope: Any two different points come closer, there is exactly one fixed point, which is 0, and neither T nor two steps
+        of T is a contraction. The factors of the explanation are computed, and they tend to 1 as y tends to 0. That there
+        is one fixed point is computed directly and not taken from the theorem on compact spaces.
+  - id: dev.ana.contract.converse.what-fixed-points-know/not-farther
+    marks: {purpose: weaker-than-a-contraction, capability: explain, about: [ana.contract.compact-weak], needs: [], world: two
+        points, load: 1, belief: In a compact space it is enough that no distance grows.}
+    form: yesno
+    question: 'Let $K$ be a compact metric space that is not empty, with the distance $d$, and let $T : K \to K$ satisfy
+      $d(Tx, Ty) \le d(x, y)$ for all $x$ and $y$. Must $T$ have a fixed point?'
+    answer: false
+    explanation: Let $K$ have two points, and let $T$ exchange them. The distance stays the same, and nobody stays. A circle
+      that is turned a little does the same without a jump. There is a point that moves least, but its image moves just
+      as far.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/WhatFixedPointsKnow.lean
+      declaration: Arche.Drills.Items.WhatFixedPointsKnow.not_farther
+      scope: The exchange of two points refutes the claim. Every turn of the circle except the identity is continuous, keeps
+        all distances and has no fixed point. In every compact metric space that is not empty, a map that makes no distance
+        larger has a point that moves least, and its image moves just as far.
+- name: holes
+  title: Finding a hole
+  show: 2
+  place: after "The equation $x = 1 + 4x$ even tells where"
+  note: '*Build the walker.* A hole cannot be seen from inside by looking at single points. A map that always jumps ahead
+    shows it. The first question asks for one rule for the jumps that works for every such sequence.'
+  items:
+  - id: dev.ana.contract.converse.what-fixed-points-know/how-far-to-jump
+    marks: {purpose: jump-ahead, capability: apply, about: [ana.contract.converse], needs: [], world: interval, load: 3,
+      belief: For every Cauchy sequence it is enough to jump to the next term.}
+    form: numbers
+    question: Let $x_n = \tfrac1{2^n}$, for $n = 1, 2, 3, \dots$ The nearest other term to $x_n$ is $x_{n+1}$, at the distance
+      $\rho_n = \tfrac1{2^{n+1}}$. What is the first $k$ such that any two of the terms $x_k, x_{k+1}, x_{k+2}, \dots$ are
+      at most $\tfrac12\rho_n$ apart?
+    rows:
+    - for $n = 1$
+    - for $n = 2$
+    - for $n = 5$
+    answer:
+    - 3
+    - 4
+    - 7
+    explanation: 'The terms from $x_k$ on lie between $0$ and $\tfrac1{2^k}$. Their distances come as close to $\tfrac1{2^k}$
+      as you like, and do not reach it. So the condition is $\tfrac1{2^k} \le \tfrac12\rho_n = \tfrac1{2^{n+2}}$, which
+      means $k \ge n + 2$. The jumps from $x_n$ to $x_{n+2}$ divide by $4$: this is the map $\tfrac14x$, seen on these points.
+      (Here a jump to the next term would do as well, by the map $\tfrac12x$. The rule does not always give the shortest
+      jump, but it is safe for every Cauchy sequence of different terms that has no limit in the space.)'
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/WhatFixedPointsKnow.lean
+      declaration: Arche.Drills.Items.WhatFixedPointsKnow.how_far_to_jump
+      scope: For every n ≥ 1 the nearest other term to x_n is x_{n+1}, and the first k with the property is n + 2, so 3,
+        4 and 7 for n = 1, 2, 5. The distances of the terms from x_k on have the least upper bound 1/2^k and do not reach
+        it; x_{n+2} is a quarter of x_n, and x_{n+1} is half of it. In every metric space the rule gives a jump ahead that
+        at least halves all distances, for each Cauchy sequence in which all other terms keep some positive distance from
+        x_n, for each n.
+  - id: dev.ana.contract.converse.what-fixed-points-know/which-have-holes
+    marks: {purpose: jump-ahead, capability: recognise, about: [ana.contract.converse, top.baire.complete], needs: [], world: several
+        spaces, load: 2, belief: A space in which the points stand apart has holes.}
+    form: choice
+    many: true
+    question: In which of these spaces is there a closed subset, not empty, with a contraction of this subset into itself
+      that leaves no point alone?
+    options:
+    - the quotients of integers, with the usual distance
+    - the integers, with the usual distance
+    - the real numbers with $0 \le x \le 1$, with the usual distance
+    - the real numbers other than $0$, with the usual distance
+    notes:
+    - ''
+    - Which sequences of integers are Cauchy sequences?
+    - Does it contain the limits of its Cauchy sequences?
+    - ''
+    answer:
+    - 0
+    - 3
+    explanation: Exactly in those that are not complete. Among the quotients of integers the decimal fractions $1, 1.4,
+      1.41, \dots$ of $\sqrt2$ settle and do not arrive. In the last space $1, \tfrac12, \tfrac13, \dots$ settles, and it
+      would have to arrive at $0$. The integers with the usual distance are complete, since different ones are at least
+      $1$ apart, and so is the interval with its ends.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/WhatFixedPointsKnow.lean
+      declaration: Arche.Drills.Items.WhatFixedPointsKnow.which_have_holes
+      scope: The quotients of integers and the real numbers other than 0 have such a subset and contraction; the integers
+        and the interval with its ends have none. These two are complete and the first two are not, by the two sequences
+        of the explanation. That a complete space never has such a subset is proved in general; the converse for every space
+        is not proved here, it is the theorem ana.contract.converse.
+- name: symmetry
+  title: Powers and mirrors
+  show: 3
+  place: after "that solution looks the same in the mirror too"
+  note: '*Example or argument?* Where you suspect a no, look for an example, as simple as possible: two values may be enough.
+    Where a mirror is given, do not solve. Ask what else must be a solution.'
+  items:
+  - id: dev.ana.contract.converse.what-fixed-points-know/need-not-be-continuous
+    marks: {purpose: power-is-enough, capability: explain, about: [ana.contract.power], needs: [], world: real line, load: 2,
+      belief: 'If a power of a map is a contraction, the map itself is continuous.'}
+    form: yesno
+    question: Let $T$ be a map of the real line to itself, and suppose that two steps, $T \circ T$, are a contraction. Must
+      $T$ be continuous?
+    answer: false
+    explanation: Let $T(x) = 0$ if $x$ is a quotient of two integers, and $T(x) = 1$ if it is not. All values are such quotients,
+      so $T(T(x)) = 0$ for every $x$, and $T \circ T$ is a contraction with $q = 0$. But $T$ jumps everywhere. All the same
+      it has exactly one fixed point, which is $0$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/WhatFixedPointsKnow.lean
+      declaration: Arche.Drills.Items.WhatFixedPointsKnow.need_not_be_continuous
+      scope: 'The map that is 0 at the fractions and 1 elsewhere refutes the claim: two steps of it are 0 everywhere, a
+        contraction with q = 0, and it is continuous at no point. Its only fixed point is 0.'
+  - id: dev.ana.contract.converse.what-fixed-points-know/on-the-mirror
+    marks: {purpose: symmetry-of-the-only-solution, capability: apply, about: [ana.contract.power], needs: [], world: plane,
+      load: 2, belief: Symmetry of the equation says nothing about a single solution.}
+    form: choice
+    question: Let $S$ be a contraction of the plane, and let $U$ be the reflection in a line $\ell$. Suppose that $S(Ux)
+      = U(Sx)$ for all points $x$. Where is the fixed point $p$ of $S$?
+    options:
+    - on $\ell$
+    - not on $\ell$
+    - It may be on $\ell$ or not, depending on $S$.
+    notes:
+    - ''
+    - Then $p$ and $Up$ are two different points. What does $S$ do with $Up$?
+    - What does $S$ do with $Up$?
+    answer: 0
+    explanation: $S(Up) = U(Sp) = Up$. So $Up$ is a fixed point of $S$ too, and since there is only one, $Up = p$. The points
+      that a reflection leaves alone are the points of its line.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/WhatFixedPointsKnow.lean
+      declaration: Arche.Drills.Items.WhatFixedPointsKnow.on_the_mirror
+      scope: For every line in the plane and every contraction that may be exchanged with the reflection in this line, there
+        is exactly one fixed point, and it is on the line. Such contractions exist for each line. The argument of the explanation
+        is proved for every set and every two maps that may be exchanged, and the points that the reflection leaves alone
+        are those of the line.
+  - id: dev.ana.contract.converse.what-fixed-points-know/several-solutions
+    marks: {purpose: symmetry-of-the-only-solution, capability: explain, about: [ana.contract.power], needs: [], world: real
+        line, load: 1, belief: Every solution of a symmetric equation is symmetric.}
+    form: yesno
+    question: On the real numbers other than $0$ let $S(x) = \tfrac4x$ and $U(x) = -x$. Then $S(Ux) = U(Sx)$ for all $x$.
+      Must $U$ leave each solution of the equation $x = S(x)$ alone?
+    answer: false
+    explanation: The equation says $x^2 = 4$. The solutions are $2$ and $-2$, and $U$ exchanges them. It leaves the *set*
+      of solutions alone. Only if there is exactly one solution does this say that the solution itself is left alone.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/WhatFixedPointsKnow.lean
+      declaration: Arche.Drills.Items.WhatFixedPointsKnow.several_solutions
+      scope: On the real numbers other than 0 the maps 4/x and -x may be exchanged. The solutions of x = 4/x are those of
+        x² = 4, namely 2 and -2; x ↦ -x exchanges them, keeps the set of solutions, and leaves neither alone. In general,
+        that a map takes a set that is not empty onto itself forces it to leave each member alone only if the set has exactly
+        one member.

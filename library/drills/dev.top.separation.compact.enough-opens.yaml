@@ -1,0 +1,196 @@
+owner: dev.top.separation.compact.enough-opens
+piles:
+- name: station
+  title: Where does it stop?
+  show: 1
+  place: after "and those of $P$ cannot?"
+  note: '*Go back to the definition.* For each possible destination ask whether every open set around it contains all terms
+    from some place on.'
+  items:
+  - id: dev.top.separation.compact.enough-opens/waiting-at-a
+    marks: {purpose: limits-without-disjoint-sets, capability: apply, about: [top.sep.pairs], needs: [], world: line with
+        two origins, load: 2, belief: Two points that cannot be separated have the same sequences.}
+    form: choice
+    question: Take all real numbers except $0$, and two more points $A$ and $B$. Call a set open if it contains, with each
+      number $x$, an open interval around $x$ without the number $0$ in it, and if with $A$, and likewise with $B$, it contains
+      all numbers $x \ne 0$ with $|x| < r$ for some $r > 0$. The sequence $1, A, \tfrac12, A, \tfrac13, A, \dots$ takes
+      the numbers $\tfrac1n$ and the point $A$ by turns. To which points does it converge?
+    options:
+    - only to $A$
+    - only to $B$
+    - to $A$ and to $B$
+    - to no point
+    notes:
+    - ''
+    - Does every open set around $B$ contain $A$?
+    - Does every open set around $B$ contain $A$?
+    - Which open sets contain $A$?
+    answer: 0
+    explanation: An open set around $A$ contains $A$, and it contains all $\tfrac1n$ from some $n$ on. So the sequence converges
+      to $A$. The set of all points except $A$ is open and contains $B$, but every second term is missing from it. So the
+      sequence does not converge to $B$. The same sequence without the terms $A$ would converge to both.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/EnoughOpens.lean
+      declaration: Arche.Drills.Items.EnoughOpens.waiting_at_a
+      scope: On the real numbers with two points A and B in the place of 0, with the open sets of the drill, the sequence
+        1, A, 1/2, A, ... converges to A and to no other point. The set of all points except A is open, contains B and misses
+        every second term. Without the terms A the sequence converges to A and to B.
+- name: ladder
+  title: How far up?
+  show: 2
+  place: after the three conditions
+  note: '*Take the worst pair.* Each condition speaks of every pair of points. To refute it, one pair is enough. To prove
+    it, make sure that you have thought of the pair that is hardest to tell apart.'
+  items:
+  - id: dev.top.separation.compact.enough-opens/one-set-for-each
+    marks: {purpose: place-on-the-ladder, capability: recognise, about: [top.sep.pairs], needs: [], world: several, load: 2,
+      belief: 'If two points cannot be put into disjoint open sets, then every open set around one contains the other.'}
+    form: choice
+    many: true
+    question: In which of these spaces is there, for any two different points $x$ and $y$, an open set that contains $x$
+      and not $y$?
+    options:
+    - the points $0$ and $1$, with the open sets $\varnothing$, $\lbrace 1 \rbrace$, $\lbrace 0, 1 \rbrace$
+    - the natural numbers, where a set is open if it is empty or leaves out only finitely many numbers
+    - 'the real numbers, where the open sets are $\varnothing$, the whole, and the sets $\lbrace x : x > a \rbrace$ for
+      real $a$'
+    - the real numbers with the usual open sets
+    - the real numbers with two points $A$ and $B$ in the place of $0$, where a set is open if it contains, with each number,
+      all numbers near it, and if with $A$, and likewise with $B$, it contains all numbers near $0$ except $0$
+    notes:
+    - Which open sets contain $0$?
+    - ''
+    - Which open sets contain $2$ and not $3$?
+    - ''
+    - ''
+    answer:
+    - 1
+    - 3
+    - 4
+    explanation: In the first space an open set that contains $0$ is the whole. In the third, an open set that contains
+      $2$ contains every larger number, also $3$. In the second, leave out only $y$. In the fourth, take the open interval
+      around $x$ whose ends are at the distance $|x - y|$. In the last space, too, one can take everything except $y$, although
+      $A$ and $B$ do not lie in disjoint open sets.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/EnoughOpens.lean
+      declaration: Arche.Drills.Items.EnoughOpens.one_set_for_each
+      scope: For any two different points x and y there is an open set that contains x and not y in the second, the fourth
+        and the fifth space, and not in the first and the third. The fifth space is the one in which every set with the
+        property named is open. The sets of the explanation are checked, and that the fifth space is not Hausdorff.
+  - id: dev.top.separation.compact.enough-opens/cut-away
+    marks: {purpose: overlap-cannot-be-cut-away, capability: explain, about: [top.sep.cofinite], needs: [], world: any space,
+      load: 2, belief: One can make two open sets disjoint by removing what they have in common.}
+    form: fault
+    question: Someone wants to prove that in every space in which, of any two different points, each lies in an open set
+      that does not contain the other, any two different points lie in disjoint open sets. Which is the first line that
+      does not follow?
+    lines:
+    - Let $x \ne y$. There are open sets $U$ and $V$ with $x \in U$, $y \notin U$ and $y \in V$, $x \notin V$.
+    - Let $U'$ be the set of the points of $U$ that are not in $V$, and $V'$ the set of the points of $V$ that are not in
+      $U$. Then $x \in U'$ and $y \in V'$.
+    - The sets $U'$ and $V'$ are open.
+    - The sets $U'$ and $V'$ have no common point. So they are disjoint open sets around $x$ and $y$.
+    answer: 2
+    explanation: The points of $U$ that are not in $V$ are the intersection of $U$ with the complement of $V$, and this
+      complement is closed. It need not be open. On the natural numbers, with the sets that leave out only finitely many
+      numbers and $\varnothing$ as the open sets, let $U$ leave out only $y$, and $V$ only $x$. Then the points of $U$ that
+      are not in $V$ are just $x$, and $\lbrace x \rbrace$ is not open.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/EnoughOpens.lean
+      declaration: Arche.Drills.Items.EnoughOpens.cut_away
+      scope: 'In every space the first, the second and the last line follow. The third does not: on the natural numbers
+        with the empty set and the sets that leave out only finitely many numbers as open sets, the example of the explanation
+        gives the set {x}, which is not open. There no two points lie in disjoint open sets, so the statement to be proved
+        is false.'
+- name: agree
+  title: Which space counts?
+  show: 1
+  place: after the two maps of the line into $P$
+  note: '*Follow the disjoint sets.* In the proof they lie in one of the two spaces and are pulled back to the other. Before
+    you answer, decide in which space each step takes place.'
+  items:
+  - id: dev.top.separation.compact.enough-opens/hausdorff-on-the-wrong-side
+    marks: {purpose: where-the-values-lie, capability: explain, about: [top.sep.pairs], needs: [], world: line with two
+        origins, load: 2, belief: It is the space on which the maps are defined that must separate points.}
+    form: yesno
+    question: 'Two continuous maps $f, g : X \to Y$ agree on a dense set of points of $X$. The space $X$ is Hausdorff. Must
+      $f$ and $g$ be equal?'
+    answer: false
+    explanation: What matters is $Y$. Let $X$ be the real line, which is Hausdorff, and let $Y$ be the real numbers with
+      two points $A$ and $B$ in the place of $0$. Two continuous maps send each $x \ne 0$ to itself, but one sends $0$ to
+      $A$ and the other sends $0$ to $B$. If $Y$ is Hausdorff, then $f = g$, whatever $X$ is.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/EnoughOpens.lean
+      declaration: Arche.Drills.Items.EnoughOpens.hausdorff_on_the_wrong_side
+      scope: 'The answer is no: two continuous maps from the real line, which is Hausdorff, to the real numbers with two
+        points in the place of 0 agree on the dense set of all numbers other than 0 and are different. If the space of values
+        is Hausdorff, two continuous maps that agree on a dense set are equal, whatever the first space is.'
+- name: room
+  title: Is there room?
+  show: 2
+  place: after the theorem on a point and a compact set
+  note: '*A theorem gives a reason, not the only one.* In a Hausdorff space compactness is enough for a separation. Where
+    it is missing, draw the set and look: how near does the set come to the point?'
+  items:
+  - id: dev.top.separation.compact.enough-opens/room-around-zero
+    marks: {purpose: separate-a-point-from-a-set, capability: recognise, about: [top.sep.compact], needs: [], world: real
+        line, load: 2, belief: Only compact sets can be separated from a point.}
+    form: choice
+    many: true
+    question: Let $K$ be one of these sets of real numbers, with the usual open sets. For which of them are there disjoint
+      open sets $U$ and $V$ of real numbers with $0 \in U$ and $K \subseteq V$?
+    options:
+    - all $x$ with $1 \le x \le 2$
+    - the numbers $1, \tfrac12, \tfrac13, \dots$
+    - all $x$ with $x \ge 1$
+    - all $x$ with $x > 0$
+    - the empty set
+    notes:
+    - ''
+    - How near do they come to $0$?
+    - ''
+    - Is there a smallest positive number?
+    - ''
+    answer:
+    - 0
+    - 2
+    - 4
+    explanation: An open set $U$ around $0$ contains all numbers between $-r$ and $r$ for some $r > 0$. If $K$ has points
+      in every such interval, then $K$ meets $U$, and there is no separation. This happens for the numbers $\tfrac1n$ and
+      for the positive numbers. In the other three cases no point of $K$ is nearer to $0$ than $1$, so all numbers with
+      $|x| < \tfrac12$ and all with $|x| > \tfrac12$ do it. Only the first and the last of these three are compact.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/EnoughOpens.lean
+      declaration: Arche.Drills.Items.EnoughOpens.room_around_zero
+      scope: Disjoint open sets around 0 and around K exist for the first, the third and the fifth set and not for the second
+        and the fourth. The two open sets of the explanation are checked, and that a set with points in every interval around
+        0 cannot be separated from 0. Of the five sets only the first and the last are compact.
+  - id: dev.top.separation.compact.enough-opens/intersection-that-survives
+    marks: {purpose: finitely-many-pairs, capability: apply, about: [top.sep.compact], needs: [], world: real line, load: 2,
+      belief: The intersection of the sets around the point becomes empty or a single point.}
+    form: numbers
+    question: On the real line, for $y > 0$ let $V_y$ be the open interval of all $t$ with $\tfrac y2 < t < \tfrac{3y}2$,
+      and $U_y$ that of all $t$ with $-\tfrac y2 < t < \tfrac y2$. The sets $V_y$ with $y = 1, 2, 3, \dots, n$ are to cover
+      all $x$ with $1 \le x \le 6$, and as few as possible are to be taken, always $1, 2, 3, \dots$ up to some $n$.
+    rows:
+    - Which is the smallest $n$ that is enough?
+    - How long is the interval in which $U_1, \dots, U_n$ meet, for this $n$?
+    answer:
+    - 5
+    - 1
+    explanation: $V_1$ goes from $\tfrac12$ to $\tfrac32$, $V_2$ from $1$ to $3$, $V_3$ from $\tfrac32$ to $\tfrac92$, $V_4$
+      from $2$ to $6$, without its ends. So $6$ is still missing, and $V_5$, from $\tfrac52$ to $\tfrac{15}2$, contains
+      it. The intersection of $U_1, \dots, U_5$ is the smallest of them, $U_1$, from $-\tfrac12$ to $\tfrac12$. Its length
+      is $1$. Finitely many of these intervals always leave one of positive length.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/EnoughOpens.lean
+      declaration: Arche.Drills.Items.EnoughOpens.intersection_that_survives
+      scope: The sets V_1, ..., V_n cover all x with 1 <= x <= 6 for n = 5 and for no smaller n; with four sets only 6 is
+        missing. U_1, ..., U_5 meet in the interval from -1/2 to 1/2, whose length is 1. Any finite number, at least one,
+        of the intervals U_y with y > 0 meet in an interval from -r to r with r > 0.

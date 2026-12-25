@@ -1,0 +1,240 @@
+owner: dev.lin.spaces.quotient.make-it-zero
+piles:
+- name: same-or-not
+  title: The same, or not?
+  show: 2
+  place: before "What can one still measure?"
+  note: '*Look at the difference.* You need not picture the whole coset. Take one minus the other, and ask whether what
+    remains has been made zero.'
+  items:
+  - id: dev.lin.spaces.quotient.make-it-zero/along-the-diagonal
+    marks: {purpose: compare-cosets, capability: recognise, about: [lin.spaces.quotient], needs: [], world: space, load: 1,
+      belief: A multiple of a vector lies in the same coset.}
+    form: choice
+    many: true
+    question: In space, two points count as one if their difference is a multiple of $(1, 1, 1)$. Which of these points
+      count as one with $(1, 2, 4)$?
+    options:
+    - $(0, 1, 3)$
+    - $(3, 4, 6)$
+    - $(2, 4, 8)$
+    - $(-3, -2, 0)$
+    - $(4, 2, 1)$
+    answer:
+    - 0
+    - 1
+    - 3
+    explanation: Subtract $(1, 2, 4)$. The differences are $(-1, -1, -1)$, $(2, 2, 2)$, $(1, 2, 4)$, $(-4, -4, -4)$ and
+      $(3, 0, -3)$. The first, the second and the fourth are multiples of $(1, 1, 1)$. The third point is a multiple of
+      $(1, 2, 4)$, but that is not what is asked.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/MakeItZero.lean
+      declaration: Arche.Drills.Items.MakeItZero.along_the_diagonal
+      scope: In real space, the first, the second and the fourth point differ from (1, 2, 4) by a multiple of (1, 1, 1),
+        and the third and the fifth do not. The five differences are proved too, that the third point is a multiple of (1,
+        2, 4), and that two points count as one exactly when they have the same coset.
+  - id: dev.lin.spaces.quotient.make-it-zero/up-to-whole-numbers
+    marks: {purpose: well-defined-on-classes, capability: apply, about: [lin.spaces.quotient-operations], needs: [], world: numbers,
+      load: 2, belief: What is done to a number can also be done to its class.}
+    form: choice
+    many: true
+    question: Two real numbers count as one if their difference is a whole number. Which of these rules always give results
+      that count as one, when they are used on two numbers that count as one?
+    options:
+    - Double the number
+    - Change its sign
+    - Halve the number
+    - Square the number
+    - Add $\tfrac13$ to the number
+    answer:
+    - 0
+    - 1
+    - 4
+    explanation: If $y = x + n$ with a whole number $n$, then $2y = 2x + 2n$ and $-y = -x - n$, and adding $\tfrac13$ to
+      both changes nothing in the difference. But $\tfrac12 y = \tfrac12 x + \tfrac12 n$, and for $x = 0$, $y = 1$ the results
+      $0$ and $\tfrac12$ do not count as one. For the squares take $\tfrac14$ and $\tfrac54$. The squares $\tfrac1{16}$
+      and $\tfrac{25}{16}$ differ by $\tfrac32$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/MakeItZero.lean
+      declaration: Arche.Drills.Items.MakeItZero.up_to_whole_numbers
+      scope: For all real numbers that differ by a whole number, the results of doubling, of changing the sign and of adding
+        1/3 differ by a whole number again. For halving, 0 and 1 are a counterexample, and for squaring 1/4 and 5/4, whose
+        squares differ by 3/2.
+- name: maps-out
+  title: Does it notice?
+  show: 2
+  place: before "Making the kernel zero"
+  note: '*Move everything, and watch.* Add a vector of the subspace to the input. If the value never changes, the map lives
+    on the quotient. For a linear map it is enough to check where the vectors of the subspace themselves go.'
+  items:
+  - id: dev.lin.spaces.quotient.make-it-zero/unknown-level
+    marks: {purpose: maps-on-a-quotient, capability: apply, about: [lin.spaces.quotient-maps], needs: [], world: heights,
+      load: 2, belief: Without a common zero nothing can be calculated.}
+    form: choice
+    many: true
+    question: Three summits have the heights $x$, $y$ and $z$ above the sea. They were measured, but from another level,
+      the same for all three, and nobody knows which. Which of these numbers can still be found from the measurements?
+    options:
+    - $x - y$
+    - $x + y + z$
+    - $x + y - 2z$
+    - The mean $\tfrac13(x + y + z)$
+    - $\tfrac12(x + y) - z$
+    notes:
+    - ''
+    - What happens to it if all three grow by $1$?
+    - ''
+    - What happens to it if all three grow by $1$?
+    - ''
+    answer:
+    - 0
+    - 2
+    - 4
+    explanation: If the level is changed, the same number $t$ is added to $x$, $y$ and $z$. Then $x - y$ does not change,
+      $x + y - 2z$ changes by $t + t - 2t = 0$, and $\tfrac12(x + y) - z$ by $t - t = 0$. But $x + y + z$ changes by $3t$,
+      and the mean by $t$. A combination $ax + by + cz$ can be found exactly when $a + b + c = 0$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/MakeItZero.lean
+      declaration: Arche.Drills.Items.MakeItZero.unknown_level
+      scope: The true heights are the three readings plus one unknown real number t, and a number can be calculated if some
+        rule finds its true value from the readings for every t. This holds for x - y, x + y - 2z and half of x + y minus
+        z, and not for the sum and the mean, which change by 3t and t. In general ax + by + cz can be calculated exactly
+        when a + b + c = 0. That the question means the true value, and not the number read off, is left to its wording.
+  - id: dev.lin.spaces.quotient.make-it-zero/zero-on-the-diagonal
+    marks: {purpose: maps-on-a-quotient, capability: apply, about: [lin.spaces.quotient-maps], needs: [], world: space,
+      load: 2}
+    form: numbers
+    question: A linear map $T$ from space to the numbers has $T(1, 1, 1) = 0$, $T(1, 0, 0) = 2$ and $T(0, 1, 0) = 3$.
+    rows:
+    - What is $T(0, 0, 1)$?
+    - What is $T(4, 5, 7)$?
+    answer:
+    - -5
+    - -12
+    explanation: 'Since $(1, 1, 1) = (1, 0, 0) + (0, 1, 0) + (0, 0, 1)$, we have $0 = 2 + 3 + T(0, 0, 1)$. For the second
+      value subtract $4 \cdot (1, 1, 1)$, which does not change it: $T(4, 5, 7) = T(0, 1, 3) = 3 - 15 = -12$.'
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/MakeItZero.lean
+      declaration: Arche.Drills.Items.MakeItZero.zero_on_the_diagonal
+      scope: Every linear map from real space to the real numbers with the three given values has T(0, 0, 1) = -5 and T(4,
+        5, 7) = T(0, 1, 3) = -12, and there is exactly one such map.
+- name: image
+  title: What is it a copy of?
+  show: 2
+  place: before "Which sets are sets of solutions?"
+  note: '*Find a map.* A quotient is hard to look at. Which linear map sends exactly these vectors to zero, and no others?
+    What it reaches is a copy of the quotient.'
+  items:
+  - id: dev.lin.spaces.quotient.make-it-zero/zero-at-two-places
+    marks: {purpose: identify-a-quotient, capability: apply, about: [lin.spaces.isomorphism], needs: [], world: polynomials,
+      load: 2, belief: 'If one makes a small part of an infinite space zero, or a large part, the rest is infinite.'}
+    form: choice
+    question: Let $P$ be the space of all polynomials with real coefficients, and let $W$ be the subspace of those $p$ with
+      $p(0) = p(1) = 0$. Of which space is $P/W$ a copy?
+    options:
+    - $\{0\}$
+    - $\mathbb{R}$
+    - $\mathbb{R}^2$
+    - $W$
+    notes:
+    - Then every polynomial would be in $W$.
+    - Can the two values be chosen independently?
+    - ''
+    - How much does one know about a polynomial, if one knows it up to $W$?
+    answer: 2
+    explanation: The map $p \mapsto (p(0), p(1))$ is linear, and its kernel is $W$. It reaches every pair $(a, b)$, for
+      example by $p = a + (b - a)x$. So $P/W$ is a copy of $\mathbb{R}^2$. To know a polynomial up to $W$ is to know its
+      values at $0$ and $1$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/MakeItZero.lean
+      declaration: Arche.Drills.Items.MakeItZero.zero_at_two_places
+      scope: For real polynomials, P/W is a copy of the plane, and not of {0}, of the real numbers or of W, where a copy
+        means that there is a bijective linear map. It is proved too that p goes to (p(0), p(1)) by a surjective linear
+        map with the kernel W, that a + (b - a)x goes to (a, b), and that two polynomials have the same coset exactly when
+        their values at 0 and at 1 agree.
+  - id: dev.lin.spaces.quotient.make-it-zero/count-classes
+    marks: {purpose: identify-a-quotient, capability: apply, about: [lin.spaces.isomorphism], needs: [], world: finite field,
+      load: 2}
+    form: numbers
+    question: 'Over the field with three elements, a linear map $T : V \to Y$ has a kernel with $9$ vectors. The space $V$
+      has $243$ vectors, and $Y$ has $81$.'
+    rows:
+    - How many vectors does the image of $T$ have?
+    - For how many $b$ in $Y$ has $T(v) = b$ no solution?
+    answer:
+    - 27
+    - 54
+    explanation: 'Each coset of the kernel has $9$ vectors, so there are $243 : 9 = 27$ cosets. The image is a copy of the
+      quotient, so it has $27$ vectors as well. The remaining $81 - 27 = 54$ vectors of $Y$ are not reached.'
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/MakeItZero.lean
+      declaration: Arche.Drills.Items.MakeItZero.count_classes
+      scope: For every linear map over a field with three elements with these three numbers of vectors, the image has 27
+        vectors, and T(v) = b has no solution for exactly 54 vectors b. It is proved too that each coset of the kernel has
+        9 vectors, that there are 27 cosets, that the image is a copy of the quotient, and that such a map exists.
+- name: equations
+  title: An equation for a line
+  show: 1
+  place: before "Why not choose one vector from each coset?"
+  note: '*First the direction, then the place.* Look for expressions that are zero on the direction of the line. They have
+    one value along the whole line, and one point is enough to find it.'
+  items:
+  - id: dev.lin.spaces.quotient.make-it-zero/line-in-space
+    marks: {purpose: equations-for-a-shifted-subspace, capability: apply, about: [lin.spaces.cosets-are-solutions], needs: [],
+      world: space, load: 1}
+    form: numbers
+    question: The line through $(1, 0, 2)$ in the direction $(1, 1, 1)$ is the set of all solutions of two equations, $x
+      - y = a$ and $y - z = b$.
+    rows:
+    - $a$
+    - $b$
+    - What is the value of $x - z$ on the line?
+    answer:
+    - 1
+    - -2
+    - -1
+    explanation: 'Both expressions are zero for $(1, 1, 1)$, so they do not change along the line. Put in the point: $a
+      = 1 - 0 = 1$ and $b = 0 - 2 = -2$. On the line $x - z = (x - y) + (y - z) = -1$.'
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/MakeItZero.lean
+      declaration: Arche.Drills.Items.MakeItZero.line_in_space
+      scope: In real space, the line is the set of all solutions of the two equations for a = 1 and b = -2 and for no other
+        pair of numbers, and x - z is -1 at every point of it. That both expressions do not change along the direction (1,
+        1, 1) is proved too.
+- name: choices
+  title: How many complements?
+  show: 1
+  place: before "What to take with you"
+  note: '*One quotient, several complements.* A complement of a line in a plane is another line. Count the lines first,
+    and remember that all of them share the zero.'
+  items:
+  - id: dev.lin.spaces.quotient.make-it-zero/nine-points
+    marks: {purpose: complements-are-chosen, capability: apply, about: [lin.maps.direct], needs: [], world: finite field,
+      load: 2, belief: A subspace has one complement.}
+    form: numbers
+    question: Let $V$ be the plane over the field with three elements, which has $9$ vectors, the pairs of elements of the
+      field. And let $W$ be a line through $0$ in it.
+    rows:
+    - How many vectors does $V/W$ have?
+    - How many complements does $W$ have in $V$?
+    answer:
+    - 3
+    - 3
+    explanation: A coset of $W$ has $3$ vectors, so there are $3$ cosets. The $8$ vectors other than $0$ lie on lines through
+      $0$ with $2$ of them each, so there are $4$ such lines. All of them except $W$ are complements. So there is one quotient,
+      and there are three complements to choose from. Each of them contains exactly one vector of every coset.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/MakeItZero.lean
+      declaration: Arche.Drills.Items.MakeItZero.nine_points
+      scope: For every plane over a field with three elements and every line W through 0 in it, V/W has 3 vectors and W
+        has exactly 3 complements. It is proved too that the plane has 9 vectors and 4 lines through 0, each with 2 vectors
+        other than 0, that the complements are the lines other than W, and that each complement is a copy of V/W. W itself
+        is a copy of V/W as well, but not a complement.

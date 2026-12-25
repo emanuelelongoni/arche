@@ -101,3 +101,376 @@ with Fig("bill", 196) as f:
     x, y, u, v = 38, 88, 92, 30
     dashed(f, x, y, u, v)
     f.arrow(x + (u - x) * .9, y + (v - y) * .9, u, v, 0, cut=(0, 0))
+
+
+# ---------------------------------------------------------------- When are there enough opens to tell points apart?
+reading("dev.top.separation.compact.enough-opens")
+
+
+def lens(f, x, y, rx, ry, k="wash"):
+    f.raw(f'<ellipse class="{k}" cx="{n1(x)}" cy="{n1(y)}" rx="{n1(rx)}" ry="{n1(ry)}"/>')
+
+
+# The rails to two platforms, and the train at 1, 1/2, 1/3, ...
+with Fig("platforms", 116) as f:
+    X = lambda t: 92 + 148 * t
+    f.path(f"M8 58L52 58Q{X(0) - 22} 58 {X(0)} 26", "h"); f.path(f"M8 58L52 58Q{X(0) - 22} 58 {X(0)} 90", "h")
+    f.path(f"M{X(0)} 26Q{X(0) + 14} 58 {X(0) + 36} 58L248 58", "h"); f.path(f"M{X(0)} 90Q{X(0) + 14} 58 {X(0) + 36} 58", "h")
+    for n in (1, 2, 3, 4):
+        f.dot(X(1 / n), 58, "b", 4)
+        if n < 4:
+            f.text(X(1 / n), 80, "1" if n == 1 else f"1/{n}", size=12)
+    f.dot(X(0), 26); f.dot(X(0), 90)
+    f.text(X(0) - 14, 22, "_A_"); f.text(X(0) - 14, 102, "_B_")
+
+# T0, T1, Hausdorff.
+with Fig("ladder", 196) as f:
+    for i, (name, y) in enumerate((("T0", 32), ("T1", 96), ("T2", 164))):
+        p, q = (96, y), (184, y)
+        if i == 0:
+            lens(f, *p, 34, 24)
+        if i == 1:
+            lens(f, 124, y, 48, 24, "wash"); lens(f, 156, y, 48, 24, "l")
+        if i == 2:
+            lens(f, *p, 32, 24); lens(f, *q, 32, 24, "l")
+        f.dot(*p); f.dot(*q)
+        f.raw(f'<text x="14" y="{y + 5}" text-anchor="start"><tspan class="i">T</tspan><tspan dy="4" font-size="10">{i}</tspan></text>')
+
+# f(x) and g(x) differ, and so do the values near x.
+with Fig("apart", 150) as f:
+    f.line(14, 132, 242, 132, "h")
+    f.box(88, 122, 80, 20, "wash", 10)
+    F = lambda x: 92 + 28 * math.sin((x - 128) / 90)
+    G = lambda x: 36 - 28 * math.sin((x - 128) / 90)
+    m = [abs(F(x) - F(128)) for x in range(88, 169)] + [abs(G(x) - G(128)) for x in range(88, 169)]
+    assert max(m) < 13
+    f.box(14, F(128) - 15, 228, 30, "wash", 8); f.box(14, G(128) - 15, 228, 30, "wash", 8)
+    for h in (F, G):
+        f.path("M" + "L".join(f"{x} {n1(h(x))}" for x in range(28, 229, 4)), "l")
+    f.dot(128, F(128)); f.dot(128, G(128)); f.dot(128, 132)
+    f.text(142, 119, "_x_"); f.text(24, F(128) + 5, "_V_"); f.text(24, G(128) + 5, "_U_")
+
+# 0 and the positive numbers: what is left around 0.
+with Fig("shrink", 168) as f:
+    X = lambda t: 72 + 170 * t
+    for i, y in enumerate((2 / 3, 1 / 3, 1 / 6, 1 / 12)):
+        h = 20 + 38 * i
+        f.line(4, h, 252, h, "h")
+        f.box(X(-y / 2), h - 8, X(y / 2) - X(-y / 2), 16, "wash", 8)
+        f.box(X(y / 2), h - 8, X(3 * y / 2) - X(y / 2), 16, "l", 8)
+        f.dot(X(0), h, "a", 3.6); f.dot(X(y), h, "a", 3.6)
+        f.text(X(0), h + 22, "0"); f.text(X(y), h + 22, "_y_")
+
+# A point x and a compact K, three pairs.
+with Fig("finitely", 176) as f:
+    x = (62, 92)
+    ys = [(192, 40), (192, 91), (192, 142)]
+    f.box(170, 22, 44, 138, "wash", 22)
+    assert all(min(math.hypot(u - a, v - b) for a, b in ys) < 34 for u in range(170, 215) for v in range(22, 161))
+    for y in ys:
+        d = math.hypot(y[0] - x[0], y[1] - x[1])
+        r = 34
+        assert d > r + 50
+        ring(f, *y, r)
+    # Around x the partner of a circle on the right may be large: it has to avoid only that one circle.
+    for y, c in zip(ys, ((84, 118), (56, 92), (84, 66))):
+        r = math.hypot(c[0] - y[0], c[1] - y[1]) - 34 - 3
+        r = min(r, 48)
+        assert math.hypot(c[0] - x[0], c[1] - x[1]) < r - 8
+        ring(f, *c, r)
+    for y in ys:
+        f.dot(*y, "b", 4)
+    f.dot(*x); f.text(x[0] - 11, x[1] + 5, "_x_"); f.text(240, 96, "_K_")
+
+# K and L.
+with Fig("teams", 150) as f:
+    f.box(22, 16, 64, 118, "wash", 30); f.box(170, 16, 64, 118, "wash", 30)
+    f.box(8, 5, 92, 140, "l", 40); f.box(156, 5, 92, 140, "l", 40)
+    f.text(54, 80, "_L_"); f.text(202, 80, "_K_")
+
+
+# ---------------------------------------------------------------- What replaces sequences when sequences are not enough?
+reading("dev.top.net.recover.stages")
+
+
+def on_circle(c, r, turns):
+    return [(c[0] + r * math.cos(2 * math.pi * t), c[1] - r * math.sin(2 * math.pi * t)) for t in sorted(turns)]
+
+
+def polygon(f, pts, k="l"):
+    f.path("M" + "L".join(f"{n1(x)} {n1(y)}" for x, y in pts) + "Z", k)
+
+
+with Fig("polygons", 196) as f:
+    r, yours, mine = 40, [.05, .3, .72], [.12, .42, .58, .9]
+    for c, s in (((60, 48), yours), ((196, 48), mine), ((128, 148), yours + mine)):
+        ring(f, *c, r)
+        polygon(f, on_circle(c, r, s))
+    for c, s, k in (((60, 48), yours, "a"), ((196, 48), mine, "b"), ((128, 148), yours, "a"), ((128, 148), mine, "b")):
+        for p in on_circle(c, r, s):
+            f.dot(*p, k, 4)
+    f.arrow(84, 88, 104, 114, 0, "h", cut=(0, 0)); f.arrow(172, 88, 152, 114, 0, "h", cut=(0, 0))
+
+with Fig("half", 124) as f:
+    c, r, s = (128, 62), 54, [i / 18 for i in range(10)]
+    ring(f, *c, r); polygon(f, on_circle(c, r, s))
+    for p in on_circle(c, r, s):
+        f.dot(*p, "a", 3.4)
+
+# Left: two sequences side by side. Right: the finite subsets of a set with three elements, not empty.
+with Fig("fork", 176) as f:
+    for x, k in ((28, "a"), (72, "b")):
+        for i in range(4):
+            y = 150 - 38 * i
+            f.dot(x, y, k)
+            if i < 3:
+                f.arrow(x, y, x, y - 38, 0, "h")
+        f.text(x, 174, "0" if k == "a" else "1")
+    P = {frozenset(s): p for s, p in (("1", (134, 140)), ("2", (182, 140)), ("3", (230, 140)), ("12", (146, 82)), ("13", (182, 82)), ("23", (218, 82)), ("123", (182, 24)))}
+    for s, p in P.items():
+        for t, q in P.items():
+            if s < t and len(t) == len(s) + 1:
+                f.arrow(*p, *q, 0, "h")
+    for p in P.values():
+        f.dot(*p)
+
+with Fig("nested", 124) as f:
+    a, b, c = 92, 54, 24
+    h = b * math.sqrt(1 - (c / a) ** 2)
+    lens(f, 128 - c, 62, a, b, "l"); lens(f, 128 + c, 62, a, b, "l")
+    f.path(f"M128 {n1(62 - h)}A{a} {b} 0 0 1 128 {n1(62 + h)}A{a} {b} 0 0 1 128 {n1(62 - h)}Z", "wash")
+    f.dot(128, 62); f.text(142, 67, "_p_"); f.text(30, 66, "_U_"); f.text(226, 66, "_V_")
+
+with Fig("stages", 118) as f:
+    for y, s in ((86, (1, 2, 3)), (30, (1, 2))):
+        f.box(70, y - 20, 170 if len(s) == 3 else 116, 40, "wash", 18)
+        for a in s:
+            f.dot(98 + 56 * (a - 1), y); f.text(112 + 56 * (a - 1), y + 5, str(a))
+    f.text(12, 91, "1, 2, 3", "start"); f.text(12, 35, "1, 2", "start")
+    f.arrow(28, 76, 28, 42, 0, "l", cut=(0, 0))
+
+
+# ---------------------------------------------------------------- What do maps to two points say?
+reading("dev.top.sierpinski.restore.two-point-maps")
+
+with Fig("measure", 190) as f:
+    X = lambda t: 92 + 150 * t
+    for h, x, first in ((22, .55, "_x_"), (120, 0, "")):
+        for i, r in enumerate((.8, .4, .2)):
+            y = h + 24 * i
+            f.line(8, y, 248, y, "h")
+            s = (0, .2, -.3)[i] * r
+            a, b = max(8, X(x - r + s)), min(248, X(x + r + s))
+            assert a < X(x) < b
+            f.line(a, y, b, y)
+            for q in (a, b):
+                f.line(q, y - 5, q, y + 5)
+            f.line(X(0), y - 8, X(0), y + 8, "x")
+            f.dot(X(x), y, "a", 3.4)
+        f.text(X(0), h + 70, "0")
+        if first:
+            f.text(X(x), h + 70, first)
+
+with Fig("rows", 128) as f:
+    for j, s in enumerate("abc"):
+        f.text(84 + 44 * j, 14, f"_{s}_")
+    for i, row in enumerate(("000", "010", "110", "011", "111")):
+        for j, v in enumerate(row):
+            f.dot(84 + 44 * j, 32 + 21 * i, "a" if v == "1" else "c", 5)
+
+with Fig("plane", 200) as f:
+    f.path("M24 180L244 180L244 14L228 14Z", "wash")
+    f.path("M24 180L228 14", "h", ' stroke-dasharray="3 4"')
+    f.line(14, 180, 248, 180, "h"); f.line(24, 190, 24, 8, "h")
+    X = lambda z: 24 + 204 * z
+    Y = lambda x: 180 - 166 * x
+    f.line(X(.42), 180, X(.42), Y(.42) + 4); f.dot(X(.42), Y(.42), "c", 3.6)
+    f.line(X(.68) + 4, Y(.68), 244, Y(.68)); f.dot(X(.68), Y(.68), "c", 3.6)
+    f.text(X(.42), 197, "_z_"); f.text(12, Y(.68) + 5, "_x_"); f.text(X(.42) + 18, Y(.2), "_A_"); f.text(X(.42) + 27, Y(.2) + 5, "_z_", size=10)
+
+
+# ---------------------------------------------------------------- Which sets lie all around a point?
+reading("dev.top.nearness.axioms.all-around")
+
+
+def pixels(f, y, marks, first, last, step, x0, side=20):
+    """A strip of pixels; the marked ones are filled."""
+    for i, n in enumerate(range(first, last + 1)):
+        x = x0 + step * i
+        if n in marks:
+            f.box(x - side / 2, y - side / 2, side, side, "wash", 3)
+        f.box(x - side / 2, y - side / 2, side, side, "h", 3)
+
+
+# A set of pixels, and the pixels around which it lies.
+with Fig("strip", 84) as f:
+    N = set(range(2, 7))
+    pixels(f, 26, N, 0, 8, 28, 16)
+    for i in range(9):
+        inside = {i - 1, i, i + 1} <= N
+        f.text(16 + 28 * i, 62, str(i))
+        if inside:
+            f.dot(16 + 28 * i, 26)
+
+# N, an open set U in it around x, and a point y on the rim of N.
+with Fig("blob", 168) as f:
+    N = lambda t: (122 + 94 * math.cos(t) + 9 * math.cos(3 * t), 84 + 62 * math.sin(t) + 8 * math.sin(2 * t))
+    pts = [N(2 * math.pi * i / 90) for i in range(90)]
+    f.path("M" + "L".join(f"{n1(x)} {n1(y)}" for x, y in pts) + "Z", "l")
+    disc(f, 102, 88, 34); ring(f, 102, 88, 34)
+    f.dot(102, 88); f.text(114, 85, "_x_"); f.text(102, 112, "_U_")
+    f.dot(*N(0)); f.text(N(0)[0] + 13, N(0)[1] + 5, "_y_"); f.text(178, 60, "_N_")
+
+# What is left of a set when only the points are kept that it lies around.
+with Fig("thin", 172) as f:
+    X = lambda n: 128 + 28 * n
+    for y, S in ((20, {-1, 0, 1}), (56, {0})):
+        pixels(f, y, S, -4, 4, 28, 16)
+    assert {n for n in range(-9, 9) if {n - 1, n, n + 1} <= {-1, 0, 1}} == {0}
+    for n in (-1, 0, 1):
+        f.text(X(n), 86, str(n).replace("-", "−"))
+    for y in (120, 150):
+        f.line(8, y, 248, y, "h"); f.box(76, y - 8, 104, 16, "wash", 8); f.line(82, y, 174, y)
+        f.dot(78, y, "c", 4); f.dot(178, y, "c", 4)
+
+# The set U of the points around which N lies, and the set M of the fourth rule.
+with Fig("core", 178) as f:
+    f.box(14, 12, 228, 152, "l", 60)
+    f.box(38, 34, 180, 108, "wash", 48)
+    f.dot(94, 74); f.text(94, 64, "_x_")
+    f.dot(162, 104); f.text(173, 101, "_y_")
+    ring(f, 162, 104, 27)
+    assert 162 + 27 < 218 and 104 + 27 < 142
+    f.text(128, 118, "_M_", size=13); f.text(66, 122, "_U_"); f.text(230, 78, "_N_", size=13)
+
+# The ball of radius r - d(x, y) around y lies in the ball of radius r around x.
+with Fig("room", 190) as f:
+    x, y, r = 122, 95, 84
+    u, v = x + 44, y - 30
+    s = r - math.hypot(44, 30)
+    disc(f, x, y, r); ring(f, x, y, r); ring(f, u, v, s)
+    f.line(x, y, u, v); f.dot(x, y); f.dot(u, v)
+    e = (44 / math.hypot(44, 30), -30 / math.hypot(44, 30))
+    dashed(f, u, v, u + s * e[0], v + s * e[1])
+    f.line(x, y, x - r, y, "h")
+    f.text(x, y + 20, "_x_"); f.text(u - 3, v - 9, "_y_"); f.text(x - r / 2, y - 7, "_r_"); f.text(u + s * .5 + 5, v - 1, "_s_")
+
+# Discs and squares, each inside the one before.
+with Fig("nested", 196) as f:
+    r = 90
+    for i in range(3):
+        if i % 2 == 0 and i == 0:
+            disc(f, 128, 98, r)
+        ring(f, 128, 98, r)
+        a = r / math.sqrt(2) - 1.5
+        f.box(128 - a, 98 - a, 2 * a, 2 * a, "l", 0)
+        r = a - 1.5
+    f.dot(128, 98, "a", 3.6)
+
+# The function that is x on the fractions and 0 elsewhere.
+with Fig("dust", 176) as f:
+    f.line(128, 8, 128, 168, "h")
+    for i in range(-24, 25):
+        t = i / 24
+        f.dot(128 + 116 * t, 88 - 72 * t, "a", 1.5)
+        f.dot(128 + 116 * (t + .02 if i < 24 else t), 88, "a", 1.5)
+    f.dot(128, 88, "a", 4)
+    f.text(140, 106, "0")
+
+
+# ---------------------------------------------------------------- Which points does a set touch?
+reading("dev.top.nearness.touching.from-outside")
+
+
+def bar(f, X, y, a, b, left, right):
+    """An interval from a to b; `left` and `right` say whether the ends belong to it (None: it goes on)."""
+    f.line(X(a), y, X(b), y, "l")
+    for t, e in ((a, left), (b, right)):
+        if e is not None:
+            f.dot(X(t), y, "a" if e else "c", 4)
+
+
+# The four sets of the game that begins with the open interval.
+with Fig("game", 172) as f:
+    X = lambda t: 128 + 88 * (t - .5)
+    lo, hi = -.8, 1.8
+    for i, (inside, e) in enumerate(((1, 0), (1, 1), (0, 0), (0, 1))):
+        y = 18 + 34 * i
+        f.line(X(lo), y, X(hi), y, "h")
+        if inside:
+            bar(f, X, y, 0, 1, bool(e), bool(e))
+        else:
+            bar(f, X, y, lo, 0, None, bool(e)); bar(f, X, y, 1, hi, bool(e), None)
+    f.text(X(0), 150, "0"); f.text(X(1), 150, "1")
+
+# A region with a part of its rim.
+with Fig("region", 168) as f:
+    x, y, r = 128, 84, 70
+    disc(f, x, y, r)
+    a, b = [(x + r * math.cos(t), y + r * math.sin(t)) for t in (3.5, .35)]
+    f.path(f"M{n1(a[0])} {n1(a[1])}A{r} {r} 0 0 1 {n1(b[0])} {n1(b[1])}", "l")
+    f.path(f"M{n1(b[0])} {n1(b[1])}A{r} {r} 0 0 1 {n1(a[0])} {n1(a[1])}", "h", ' stroke-dasharray="3 4"')
+    f.text(128, 90, "_A_")
+
+# Adding neighbours again and again, and adding touched points on the line.
+with Fig("spread", 188) as f:
+    S = {0}
+    for i in range(3):
+        pixels(f, 18 + 32 * i, S, -4, 4, 28, 16)
+        S = {n + e for n in S for e in (-1, 0, 1)}
+    X = lambda t: 128 + 60 * t
+    for i, e in enumerate((False, True, True)):
+        y = 122 + 24 * i
+        f.line(8, y, 248, y, "h"); bar(f, X, y, -1, 1, e, e)
+
+# A jump tears f(x) from f(A).
+with Fig("torn", 170) as f:
+    f.line(20, 146, 240, 146, "h"); f.line(20, 146, 20, 10, "h")
+    f.path("M44 116Q90 112 126 88", "l"); f.path("M130 40Q180 26 226 30", "l")
+    f.dot(130, 86, "c", 4); f.dot(130, 40, "a", 4)
+    dashed(f, 130, 82, 130, 44, "h")
+    f.line(44, 146, 126, 146, "l"); f.dot(130, 146, "a", 4); f.text(84, 165, "_A_"); f.text(130, 165, "_x_")
+    f.line(20, 116, 20, 88, "l"); f.dot(20, 40, "a", 4)
+    f.text(47, 104, "_f_(_A_)"); f.text(45, 45, "_f_(_x_)")
+
+# The row of the seven sets: two steps and then a circle of four, with a step into it.
+with Fig("orbit", 196) as f:
+    P = {"A": (24, 40), "kA": (84, 40), "U": (144, 40), "kU": (204, 40), "skU": (204, 100), "kskU": (204, 164), "skskU": (112, 132)}
+    way = ["A", "kA", "U", "kU", "skU", "kskU", "skskU", "kU"]
+    for i, (a, b) in enumerate(zip(way, way[1:])):
+        (x, y), (u, v) = P[a], P[b]
+        cut = (22, 24) if b == "skskU" else (20, 22) if a == "skskU" else (14, 14)
+        f.arrow(x, y, u, v, 0, "l", cut=cut)
+        d = math.hypot(u - x, v - y); nx, ny = (v - y) / d, -(u - x) / d
+        s = 11 if a != "kskU" else -11
+        if a == "skskU":
+            s = 11
+        f.text((x + u) / 2 + s * nx, (y + v) / 2 + s * ny + 4, "_k_" if i % 2 == 0 else "_s_", size=12)
+    for n, (x, y) in P.items():
+        f.text(x, y + 5, f"_{n}_")
+
+# The seven sets of the example with fourteen.
+with Fig("bars", 236) as f:
+    X = lambda t: 44 + 40 * t
+    I = lambda a, b, l, r: ("i", a, b, l, r)
+    rows = [("A", [I(0, 1, 0, 0), I(1, 2, 0, 0), ("p", 3), ("q", 4, 5)]),
+            ("kA", [I(0, 2, 1, 1), ("p", 3), I(4, 5, 1, 1)]),
+            ("iA", [I(0, 1, 0, 0), I(1, 2, 0, 0)]),
+            ("ikA", [I(0, 2, 0, 0), I(4, 5, 0, 0)]),
+            ("kiA", [I(0, 2, 1, 1)]),
+            ("kikA", [I(0, 2, 1, 1), I(4, 5, 1, 1)]),
+            ("ikiA", [I(0, 2, 0, 0)])]
+    for i, (name, parts) in enumerate(rows):
+        y = 16 + 29 * i
+        f.text(16, y + 5, f"_{name}_", size=13)
+        f.line(X(-.2), y, X(5.15), y, "h")
+        for q in parts:
+            if q[0] == "i":
+                bar(f, X, y, q[1], q[2], bool(q[3]), bool(q[4]))
+            elif q[0] == "p":
+                f.dot(X(q[1]), y, "a", 4)
+            else:
+                for j in range(11):
+                    f.dot(X(q[1] + j / 10), y, "a", 1.5)
+    for t in range(6):
+        f.text(X(t), 226, str(t), size=13)

@@ -152,3 +152,132 @@ with Fig("spiral", 196) as f:
         f.dot(x, y, "a" if k in (0, 12) else "b", 4.6 if k in (0, 12) else 3.6)
     assert 0 < 12 * fifth - 7 < .02
     f.text(cx - 9, cy - 40, "0", "end", 11.5); x, y = at(12 * fifth, R(12 * fifth)); f.text(x + 8, y + 2, "12", "start", 11.5)
+
+
+# ------------------------------------------------- what can one still do when only remainders are kept?
+into("dev.nt.division.linear-congruence.what-remainders-keep")
+
+ray = lambda cx, cy, i, m, r: (cx + r * math.sin(2 * math.pi * i / m), cy - r * math.cos(2 * math.pi * i / m))
+
+with Fig("wound", 232) as f:
+    cx, cy, R = 128, 122, lambda t: 34 + 4.6 * t
+    f.path("M" + "L".join(f"{n1(x)} {n1(y)}" for x, y in (ray(cx, cy, k / 12, 5, R(k / 12)) for k in range(14 * 12 + 1))), "h")
+    for c in range(5):
+        x, y = ray(cx, cy, c, 5, 22)
+        f.line(x, y, *ray(cx, cy, c, 5, R(c + 10) + 5), "h")
+    for n in range(15):
+        x, y = ray(cx, cy, n, 5, R(n))
+        f.dot(x, y, "a" if n % 5 == 3 else "c", 4.4)
+        u, v = ray(0, 0, n + 1.25, 5, 12)
+        f.text(x + u, y + v + 4, str(n), size=11.5)
+
+with Fig("six", 236) as f:
+    cx, cy = 128, 118
+    at = [ray(cx, cy, i, 15, 88) for i in range(15)]
+    for k in range(5):
+        tri = [x for x in range(15) if x % 5 == k]
+        to = {6 * x % 15 for x in tri}
+        assert len(to) == 1 and to <= set(tri)
+        t = to.pop()
+        for x in tri:
+            if x != t:
+                f.arrow(*at[x], *at[t], bend=0, k="l" if k == 1 else "h")
+    for x in range(15):
+        f.dot(*at[x], "a" if x in {6 * y % 15 for y in range(15)} else "c", 4.8)
+        u, v = ray(cx, cy, x, 15, 105)
+        f.text(u, v + 4, str(x), size=12)
+
+
+def places(f, X=54, Y=22, W=44, H=38):
+    """The numbers from 0 to 14 by their remainders modulo 3 (rows, 0 below) and modulo 5 (columns)."""
+    P = lambda n: (X + W * (n % 5) + W / 2, Y + H * (2 - n % 3) + H / 2)
+    assert len({P(n) for n in range(15)}) == 15
+    for c in range(5):
+        f.text(X + W * c + W / 2, Y + 3 * H + 17, str(c), size=11.5)
+    for r in range(3):
+        f.text(X - 14, Y + H * (2 - r) + H / 2 + 4, str(r), size=11.5)
+    f.text(X + 5 * W / 2, Y + 3 * H + 34, "modulo 5", size=11.5)
+    f.text(20, Y - 8, "modulo 3", "start", 11.5)
+    f.line(X - 5, Y, X - 5, Y + 3 * H + 3, "h")
+    f.line(X - 5, Y + 3 * H + 3, X + 5 * W, Y + 3 * H + 3, "h")
+    return P
+
+
+with Fig("grid", 176) as f:
+    f.box(54, 22, 220 - 24, 38, "wash", r=6)
+    f.box(54 + 3 * 39.2, 22, 39.2, 114, "wash", r=6)
+    P = places(f, W=39.2)
+    assert [n for n in range(15) if n % 3 == 2 and n % 5 == 3] == [8]
+    x, y = P(8)
+    f.raw(f'<circle class="l" fill="none" cx="{n1(x)}" cy="{n1(y)}" r="13"/>')
+    for n in range(15):
+        x, y = P(n)
+        f.text(x, y + 5, str(n))
+
+with Fig("drop", 176) as f:
+    P = places(f, W=39.2)
+    for n in range(15):
+        x, y = P(n)
+        t = 6 * n % 15
+        assert P(t)[0] == x and t % 3 == 0
+        f.text(x, y + 5, str(n))
+        if n % 3 == 1:
+            f.arrow(x, y, *P(t), cut=(11, 12))
+        if n % 3 == 2:
+            f.arrow(x, y, *P(t), bend=-30, k="h", cut=(11, 12))
+
+
+# ------------------------------------------------- when does a power return to 1?
+into("dev.grp.cosets.fermat-euler.what-powers-do")
+
+with Fig("shuffle", 200) as f:
+    X, Y = lambda i: 36 + 26.2 * i, lambda s: 26 + 50 * s
+    pack, goes = list(range(8)), lambda i: i if i == 7 else 2 * i % 7
+    for s in range(4):
+        for i, card in enumerate(pack):
+            if s < 3:
+                f.line(X(i), Y(s) + (7 if s else 8), X(goes(i)), Y(s + 1) - 7, "l" if card == 1 else "h")
+            f.dot(X(i), Y(s), "a" if card == 1 else "c", 4.6)
+            if s in (0, 3):
+                f.text(X(i), Y(s) + (-12 if s == 0 else 21), str(card), size=11.5)
+        new = [None] * 8
+        for i, card in enumerate(pack):
+            new[goes(i)] = card
+        assert new == [pack[j // 2 + 4 * (j % 2)] for j in range(8)]      # one from each half in turn
+        if s < 3:
+            pack = new
+    assert pack == list(range(8))
+
+with Fig("seven", 152) as f:
+    for cx, a in ((60, 3), (196, 6)):
+        at = {x: ray(cx, 70, x, 7, 44) for x in range(1, 7)}
+        rounds = {frozenset(x * a ** k % 7 for k in range(6)) for x in at}
+        assert sorted(map(len, rounds)) == ([6] if a == 3 else [2, 2, 2])
+        for x in at:
+            f.arrow(*at[x], *at[a * x % 7], bend=0 if a == 3 else 7, cut=(7, 7))
+        for x, p in at.items():
+            f.dot(*p, "a", 4.4)
+            u, v = ray(cx, 70, x, 7, 60)
+            f.text(u, v + 4, str(x), size=12)
+        f.text(cx, 148, f"_x_ → {a}_x_", size=12)
+
+with Fig("units", 176) as f:
+    P = places(f, W=39.2)
+    f.out.insert(0, '<rect class="wash" x="93.2" y="22" width="156.8" height="76" rx="6"/>')
+    for n in range(15):
+        x, y = P(n)
+        unit = math.gcd(n, 15) == 1
+        assert unit == (n % 3 != 0 and n % 5 != 0)
+        f.text(x, y + 5, str(n)) if unit else f.text(x, y + 5, str(n), size=11.5)
+
+with Fig("pairs", 200) as f:
+    at = {x: ray(128, 100, x, 11, 74) for x in range(1, 11)}
+    for x in at:
+        y = pow(x, -1, 11)
+        assert (x == y) == (x in (1, 10))
+        if x < y:
+            f.line(*at[x], *at[y], "l")
+    for x, p in at.items():
+        f.dot(*p, "a" if x in (1, 10) else "c", 4.8)
+        u, v = ray(128, 100, x, 11, 91)
+        f.text(u, v + 4, str(x), size=12)

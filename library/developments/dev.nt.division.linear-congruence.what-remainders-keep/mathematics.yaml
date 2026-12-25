@@ -1,0 +1,145 @@
+# The mathematics that the reading states in its own prose and that no atom holds, with its certificates (R16).
+- id: m1
+  place: The opening and the two pauses in "Keep the remainder"
+  claim: For a list of decimal digits c_0, c_1, ... (units first) with value N, N is congruent modulo 9 to the sum of the digits and modulo 11 to c_0 -
+    c_1 + c_2 - .... 4271*386 = 1648606. For 4271, 386, 1648660 the alternating sums are -8, 1, -9, the plain sums 14, 17, 31; -8*1 - (-9) = 1 is not a
+    multiple of 11, and 14*17 - 31 = 23*9. If two different neighbouring digits of a number are exchanged, the alternating sum changes by a number that
+    is not a multiple of 11, and the plain sum does not change. An integer congruent to an even one modulo 10 is even; 1 and 16 are congruent modulo 15.
+  lean:
+    path: lean/Arche/Developments/RemaindersKeep/Claim1.lean
+    declaration: Arche.Developments.RemaindersKeep.Claim1.certificate
+    scope: A number is given by any list of integers as digits, units first, and the digits of every natural number are shown to have it as their value.
+      Proved are the congruences modulo 9 to the sum and modulo 11 to the alternating sum, the product 4271*386 = 1648606 and all the numbers of the claim,
+      that an exchange of two different neighbouring digits changes the alternating sum by a number that is not a multiple of 11 and keeps the plain sum,
+      that an integer congruent to an even one modulo 10 is even, and that 1 and 16 are congruent modulo 15. Nothing of the claim is left out.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m2
+  place: '"Equations without a solution"'
+  claim: A square of an integer is 0 or 1 modulo 4. No integer congruent to 3 modulo 4 is a sum of two squares of integers; 2027 is congruent to 3. 21 is
+    congruent to 1 modulo 4 and is not a sum of two squares of integers. If a sum of two squares of integers is a multiple of 3, it is a multiple of 9.
+  lean:
+    path: lean/Arche/Developments/RemaindersKeep/Claim2.lean
+    declaration: Arche.Developments.RemaindersKeep.Claim2.certificate
+    scope: 'For all integers: a square is 0 or 1 modulo 4, no integer congruent to 3 modulo 4 is a sum of two squares, and a sum of two squares that is
+      a multiple of 3 is a multiple of 9. Also 2027 is congruent to 3 modulo 4, and 21 is congruent to 1 and is not a sum of two squares. Nothing of the
+      claim is left out.'
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m3
+  place: The pause on multiplying by 6 modulo 15 and the paragraph after it
+  claim: In Z/15 the values 6x are exactly the classes of 0, 3, 6, 9, 12, each for exactly three x. 6x = 6y holds if and only if 5 divides x - y. For every
+    x one has 6x = 6*(6x), and 6x is congruent to x modulo 5 and to 0 modulo 3.
+  lean:
+    path: lean/Arche/Developments/RemaindersKeep/Claim3.lean
+    declaration: Arche.Developments.RemaindersKeep.Claim3.certificate
+    scope: In Z/15 the values 6x are exactly the five classes of 0, 3, 6, 9, 12, each for exactly three x, and 6x = 6*(6x) for every x. For all integers
+      x and y the classes 6x and 6y are equal if and only if 5 divides x - y, and 6x is congruent to x modulo 5 and to 0 modulo 3. Nothing of the claim
+      is left out.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m4
+  place: '"Nobody twice, so everybody once"'
+  claim: Let m >= 1 and let c be an integer coprime to m. Then multiplication by c on Z/m is injective, hence bijective, and there are integers x, y with
+    cx + my = 1. On the integers multiplication by 2 is injective and does not reach 1. The class of c has an inverse in Z/m if and only if c and m are
+    coprime, and then only one; for a prime m every class other than 0 has one. 7*43 is 1 modulo 100, and 7x = 5 modulo 100 if and only if x = 15 modulo
+    100.
+  lean:
+    path: lean/Arche/Developments/RemaindersKeep/Claim4.lean
+    declaration: Arche.Developments.RemaindersKeep.Claim4.certificate
+    scope: For every m >= 1 and every integer c coprime to m, multiplication by c on Z/m is injective and bijective, and there are integers x, y with cx
+      + my = 1. The class of c has an inverse if and only if c and m are coprime, and then only one; for a prime modulus every class other than 0 has exactly
+      one. Multiplication by 2 on the integers is injective and does not reach 1, 7*43 is 1 modulo 100, and 7x = 5 modulo 100 if and only if x = 15 modulo
+      100. Nothing of the claim is left out.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m5
+  place: The puzzle of the three remainders
+  claim: An integer x satisfies x = 2 (mod 3), x = 3 (mod 5), x = 2 (mod 7) if and only if x = 23 (mod 105). No integer is 1 modulo 4 and 2 modulo 6.
+  lean:
+    path: lean/Arche/Developments/RemaindersKeep/Claim5.lean
+    declaration: Arche.Developments.RemaindersKeep.Claim5.certificate
+    scope: An integer satisfies the three conditions of the puzzle if and only if it is congruent to 23 modulo 105, and no integer is 1 modulo 4 and 2 modulo
+      6. Nothing of the claim is left out.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m6
+  place: '"One operation is missing"'
+  claim: 1 is congruent to 4 modulo 3, but 2^1 is not congruent to 2^4 modulo 3. If a is congruent to b modulo m, then a^k is congruent to b^k modulo m
+    for every k >= 0.
+  lean:
+    path: lean/Arche/Developments/RemaindersKeep/Claim6.lean
+    declaration: Arche.Developments.RemaindersKeep.Claim6.certificate
+    scope: 1 is congruent to 4 modulo 3, but 2^1 is not congruent to 2^4 modulo 3. For all integers a, b, m with a congruent to b modulo m and every k >=
+      0, a^k is congruent to b^k modulo m. Nothing of the claim is left out.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m7
+  place: The problem "Three tests in one"
+  claim: For a list B_0, B_1, ... of integers, the number B_0 + 1000 B_1 + 1000^2 B_2 + ... is congruent to B_0 - B_1 + B_2 - ... modulo 1001 = 7*11*13,
+    so modulo 7, 11 and 13. For 2027025 the blocks are 25, 27, 2 with alternating sum 0, and 2027025 is divisible by 7, 11 and 13.
+  lean:
+    path: lean/Arche/Developments/RemaindersKeep/Claim7.lean
+    declaration: Arche.Developments.RemaindersKeep.Claim7.certificate
+    scope: For every list of integers as blocks, the number B_0 + 1000 B_1 + 1000^2 B_2 + ... is congruent to the alternating sum of the blocks modulo 1001
+      = 7*11*13 and modulo 7, 11 and 13, and the blocks of every natural number have it as their value. The blocks of 2027025 are 25, 27, 2 with the alternating
+      sum 0, and it is divisible by 7, 11 and 13. Nothing of the claim is left out.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m8
+  place: The problem "When three squares are not enough"
+  claim: A square of an integer is 0, 1 or 4 modulo 8, and no integer congruent to 7 modulo 8 is a sum of three squares of integers. 7, 15, 23 and 2031
+    are congruent to 7 modulo 8.
+  lean:
+    path: lean/Arche/Developments/RemaindersKeep/Claim8.lean
+    declaration: Arche.Developments.RemaindersKeep.Claim8.certificate
+    scope: 'For all integers: a square is 0, 1 or 4 modulo 8, and no integer congruent to 7 modulo 8 is a sum of three squares. The numbers 7, 15, 23 and
+      2031 are congruent to 7 modulo 8. Nothing of the claim is left out.'
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m9
+  place: The note "Large numbers in small pieces"
+  claim: Let m_1, ..., m_r >= 1 be coprime in pairs with product M. Two integers between 0 and M - 1 that are congruent modulo every m_i are equal.
+  lean:
+    path: lean/Arche/Developments/RemaindersKeep/Claim9.lean
+    declaration: Arche.Developments.RemaindersKeep.Claim9.certificate
+    scope: For every finite list of positive integers that are coprime in pairs, with product M, two integers from 0 to M - 1 that are congruent modulo
+      each of them are equal. Nothing of the claim is left out.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer

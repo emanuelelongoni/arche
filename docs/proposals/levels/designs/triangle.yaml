@@ -1,0 +1,372 @@
+title: What a triangle is made of
+question: What does a triangle know?
+answer: >-
+  Three points of the plane are their mean plus the corners of two equilateral triangles that run round in opposite directions. These two parts know the shape. The area is a multiple of the difference of the squares of their sizes, and the sum of the squares of the sides a multiple of their sum. The larger part alone is the triangle of Napoleon, and three times its size is the shortest road between the corners, if no angle is too large. Symmetry decides the rest. A rule for a centre that must survive every affine map can only give the centroid. The circumcentre and the orthocentre need right angles, and the incentre needs square roots.
+belongs: >-
+  A reading belongs if it is about three points of the plane and uses lengths or angles. What holds for three points without lengths, such as the theorems of Ceva and Menelaus, stands with the points without an origin. Chains of tangents between two circles belong to conics, and circles that may become lines to the next inquiry.
+readings:
+  - id: three-sides
+    question: What do the three sides know?
+    role: spine
+    answer: >-
+      Everything that does not change when the triangle is moved or reflected, because triangles with the same sides are congruent. So the area must be a function of the three sides, and Heron's formula says which. The same formula decides which three positive numbers are the sides of a triangle. For a given perimeter the equilateral triangle has the largest area.
+    opening: >-
+      Two rods of length 5 are joined by a hinge. Open them until the free ends are 6 apart, and the triangle has the area 12. Open them further, until the ends are 8 apart. The area is 12 again.
+    able:
+      - compute an area, an altitude and the radius of the incircle from the three sides
+      - decide from one product whether three numbers are the sides of a triangle
+      - find two triangles with two equal sides and equal area
+    needs:
+      plane-motions/which-maps-keep-distances: Two triangles with the same sides can be laid on each other.
+    helps:
+      nearest/what-does-positivity-add: An inner product is computed from lengths alone, and this is the first step of the proof.
+    atoms: [geo.plane.heron, geo.shapes.from-sides]
+    shows:
+      proofs: [geo.plane.heron.proof, geo.shapes.from-sides.proof]
+    leads:
+      triangle/what-triangle-made-of: The squares of the sides fill a round cone. What is the direction around its axis?
+      inequalities/what-certifies-there-none: Three positive numbers are sides if three inequalities hold. Here one inequality for a product does the work of three.
+      isoperimetric/why-circle: The largest area for a given perimeter, now among all closed curves instead of all triangles.
+    note: >-
+      The wrong turn is that the area grows as the hinge opens. It grows only up to the right angle. The two factorisations in the proof of Heron's formula teach most, because they show why the answer is symmetric in the three sides although the calculation begins at one corner. In the second atom, let the reader find why two of the factors cannot be negative. The picture is the hinge in its positions 6 and 8, with the two altitudes. The cone in the remark of geo.shapes.from-sides.proof is for the readers who will go on to the sphere of shapes. State that the geometric mean is at most the arithmetic mean. Close with x.geo.shapes.twins.
+
+  - id: three-coins
+    question: Why do three centres lie on one line?
+    role: spine
+    answer: >-
+      Put the circumcentre at zero. Then the centroid is a third of the sum of the corners, the orthocentre is the whole sum, and half the sum is the centre of a circle through nine points of the triangle. So they lie on one line, in fixed ratios.
+    opening: >-
+      Draw three circles with the same coin, all through one point. They meet in three other points. Lay the coin on these three. It fits exactly.
+    able:
+      - find the orthocentre of three points on a circle around zero by adding them
+      - prove that nine points lie on one circle by shrinking the circumcircle in two ways
+      - see in the figure of a triangle and its orthocentre four triangles with one common nine-point circle
+    needs:
+      affine/averages-need-no-origin: The centroid, and the question which sums of points have a meaning.
+      plane-motions/what-right-angle-prove: An inner product that is zero, and the points that see a segment at a right angle.
+    atoms: [geo.shapes.three-coins, geo.plane.euler-line]
+    shows:
+      terms: [geo.triangles.centres]
+      proofs: [geo.shapes.three-coins.proof, geo.plane.euler-line.proof, geo.plane.euler-line.proof-by-homotheties]
+      examples: [geo.shapes.eg-13-14-15]
+      compares: [geo.plane.euler-line.comparison]
+    leads:
+      triangle/which-points-belong-triangle: Three centres are found by adding. What makes a point a centre at all?
+      triangle/how-circles-placed: The incentre of the example is not on the line, but it is very near the centre of the nine-point circle.
+      affine/ratios: A homothety is an affine map, so it carries the whole figure at once, and the ratio $1:2$ of centroid and corners becomes the ratio of the centres.
+    note: >-
+      The wrong turn is to add points without an origin. Three points have no sum. Here the circumcentre is the origin, and in weights the orthocentre is $A+B+C-2O$, with the sum of weights 1. Say this where the sum first appears. The proof that teaches most is that of the coins, a rhombus for each pair of circles. After it the orthocentre needs no further idea, since the point where all three circles meet is the orthocentre of the three other points. Of the two proofs for the nine points show the one with the two homotheties, and give the other as a check by calculation. Of geo.triangles.centres only the names circumcentre, orthocentre and nine-point circle are needed here. The picture is the three coins, and then the same drawing with the altitudes. Close with x.geo.shapes.four-orthocentres, and with the example of the triangle with the sides 13, 14 and 15, of which the reader computes the circumcentre, the orthocentre and the nine-point circle.
+
+  - id: which-points-belong-triangle
+    question: Which points belong to a triangle?
+    role: spine
+    answer: >-
+      Those that are given by a rule for all triangles at once, which does not ask for the names of the corners and moves with the triangle. If the rule goes along with every affine map, it gives the centroid. If it goes along with similarities only, it is tied down by the symmetries of each triangle. In an equilateral triangle it can give only one point, in an isosceles one only points of the axis, and in a triangle with three different sides it may give any point.
+    opening: >-
+      More than seventy thousand points of a triangle have been named and listed as its centres. In an equilateral triangle they are all the same point. Every triangle is an equilateral one that has been stretched. So why are they not always the same?
+    able:
+      - decide whether a rule gives a centre, and whether it survives an affine map
+      - use a symmetry of a figure to find a point without calculation
+      - find the hidden assumption in an argument that carries a property over by a map
+    needs:
+      affine/three-points: An affine map is known from three points, and a point has unique weights.
+      plane-motions/which-figures-have-which-groups: The symmetries of a figure, and points that they leave fixed.
+    helps:
+      triangle/three-coins: Three centres that are already known.
+    atoms: [geo.shapes.centre-symmetry]
+    shows:
+      terms: [geo.shapes.centre]
+      proofs: [geo.shapes.centre-symmetry.proof]
+      examples: [geo.shapes.false-stretch.witness]
+      refutes: [geo.shapes.false-stretch]
+    leads:
+      triangle/odd-one-out: Which centres can be written with fixed weights, and which not?
+      coset-actions/maps: Triangles without names form one orbit of the affine group. A rule that goes along with a group is known from one member of an orbit, and there the value must be a fixed point of the stabiliser. The theorem there is the same, for an orbit written as a set of cosets.
+      same-everywhere/what-natural: A centre is a choice that is made in the same way for all triangles, and here one can prove how many such choices there are.
+    note: >-
+      The opening is the wrong turn. Let the reader believe it for a moment and then test it with the triangle $(0,0)$, $(4,0)$, $(0,3)$. The stretching carries the common centre to a point with well-defined meaning, the centroid, and also the centre of an ellipse through the corners. It is no longer the centre of a circle, since the map does not respect distances. The proof that teaches most is Step 1 of geo.shapes.centre-symmetry.proof, one line that turns symmetry into a fixed point. Part (b) is the honest limit. A triangle without symmetry forbids nothing, and one may choose any point for one shape and carry it along. The number in the opening is taken from Kimberling's Encyclopedia of Triangle Centers, which grows; look it up again when the page is written. The picture is three triangles, equilateral, isosceles and neither, each with the set of points that a centre may give, one point, a line and the plane. Close with the question which of these are centres, namely the corner at the largest angle, the midpoint of the longest side, and the foot of the altitude from the largest angle, each tried on an isosceles and on an equilateral triangle.
+
+  - id: why-strange-triangles-come-out
+    question: Why do strange triangles come out equilateral?
+    role: spine
+    answer: >-
+      Because three turns cancel. Go once around a triangle by turns about three points outside it. If the angles of the turns add up to a full turn, one arrives where one began, and the product of the turns does nothing. Three turns that cancel know the angles between their centres. These are half the angles of the turns, whatever triangle was in the middle.
+    opening: >-
+      A letter says: walk from the gallows to the oak, turn right, walk as far again and drive in a stake. Do the same with the pine, but turn left there. The treasure lies in the middle between the stakes. The gallows are gone. Dig anyway.
+    able:
+      - find the product of two or three turns as a turn or a shift
+      - predict the angles of a triangle whose corners are centres of turns that cancel
+      - solve a problem in which an unknown starting point drops out
+    needs:
+      plane-motions/which-figures-have-which-groups: Turns and shifts, and that turns whose angles add up to a full turn give a shift.
+      plane-motions/which-maps-keep-distances: Reflections, and the turn that two of them give.
+    atoms: [geo.shapes.three-turns, geo.shapes.on-the-sides, geo.plane.napoleon]
+    shows:
+      proofs: [geo.shapes.three-turns.proof, geo.shapes.on-the-sides.proof, geo.plane.napoleon.proof-by-rotations]
+    leads:
+      triangle/what-triangle-made-of: The same theorem of Napoleon by calculation. One of two parts is deleted.
+      triangle/thirds-of-the-angles: Three turns by twice the angles of a triangle, and what their thirds do.
+      hyperbolic/what-angles-determine: The proof with six mirrors holds in the hyperbolic plane too. There the three angles have a sum smaller than two right angles, and they determine the triangle and not only its shape.
+    note: >-
+      The wrong turn is to put squares on all three sides and to hope for a beautiful triangle of their centres. Three quarter turns are not a full turn, so nothing cancels. With squares on two sides and the midpoint of the third side the angles are $90°$, $90°$ and $180°$, and this is the treasure map. The proof that teaches most is that of geo.shapes.three-turns. Each turn is written with two mirrors, and equal mirrors meet. Name the technique, to forget the figure and compose the moves. The order of the turns must be fixed once and kept. A right turn at the oak is seen from above, so drawing and formula have to agree on the orientation; the solution of x.geo.shapes.treasure does this. The picture is the gallows in three different places with the same treasure. Close with x.geo.motions.two-mirrors as a preparation and x.geo.shapes.treasure as the main problem.
+
+  - id: what-triangle-made-of
+    question: What is a triangle made of?
+    role: spine
+    answer: >-
+      Of two equilateral triangles that run round in opposite directions, added corner by corner around the centroid. The larger one decides the orientation. The sum of the squares of the two sizes gives the squares of the sides, and their difference gives the area. So a triangle with given sides has the area of at most a fixed multiple of the sum of their squares.
+    opening: >-
+      Take any triangle, as crooked as you like. There are two equilateral triangles, one with its corners named in one direction round and one in the other, such that adding equal letters gives your triangle, up to a shift.
+    able:
+      - find the two parts of a given triangle, and tell its orientation from their sizes
+      - compute the area and the sum of the squares of the sides from the two parts
+      - see at once what a construction on the sides does, by its effect on each part
+    needs:
+      affine/averages-need-no-origin: The mean of the corners, and arrows from it.
+      triangle/why-strange-triangles-come-out: Napoleon's theorem, which is explained here a second time.
+    helps:
+      triangle/three-sides: Heron's formula and the round cone of the squares of the sides.
+    atoms: [geo.shapes.parts]
+    shows:
+      proofs: [geo.shapes.parts.proof, geo.plane.napoleon.proof-by-numbers]
+      compares: [geo.plane.napoleon.comparison]
+    leads:
+      triangle/how-many-shapes: The two parts up to a common factor are a point of a sphere.
+      triangle/one-well: Three times the size of the larger part is a length of roads.
+      triangle/every-polygon-regular: The same for polygons with more corners.
+      fourier-transform/what-same-every-fourier-transform: The two parts and the mean are the Fourier transform of a function on three points, and part (b) is the theorem on the sum of squares there.
+      radicals/why-must-cubic-equations-with: The three solutions of a cubic equation are three points of the plane, and the known formula finds them as a sum of these two parts.
+    note: >-
+      The complex number $\omega$ enters here as the turn by a third of a full turn. State what is used, namely that multiplying by a number of absolute value 1 turns, that $1+\omega+\omega^2=0$, and that the conjugate is the mirror image. The wrong turn is to look for one equilateral triangle that is nearest and to expect the rest to have no form. The rest is the second triangle. Let the reader find the two parts by asking which combination of $a,b,c$ vanishes for an equilateral triangle. The proof that teaches most is Step 3 of geo.shapes.parts.proof, where the mixed terms cancel and only the two sizes are left. Then prove Napoleon's theorem again in one line, with the remark after that proof. The picture is a scalene triangle and its two parts, with the three pairs of arrows that are added. As a problem let the reader find the parts of the triangle $1,\ i,\ -1$, and check the area with them.
+
+  - id: how-many-shapes
+    question: How many shapes of triangles are there?
+    role: spine
+    answer: >-
+      As many as points of a sphere, if the corners have names. The poles are the two equilateral triangles, the equator consists of three points on one line, and the height above the equator is the area divided by the sum of the squares of the sides, up to a fixed factor. The shapes with an angle of at least a right angle fill three round caps that touch each other. Each of them takes a quarter of the area.
+    opening: >-
+      Throw three darts at a wall, each with the same normal law around the same point. How probable is it that the triangle has an obtuse angle? Exactly three quarters.
+    able:
+      - find the point of the sphere that belongs to a triangle, and a triangle for a point
+      - describe on the sphere the isosceles, the flat and the right-angled triangles
+      - compute the probability of an obtuse angle, and say which law of chance was assumed
+    needs:
+      triangle/what-triangle-made-of: The two parts, the area and the squares of the sides.
+      plane-motions/what-right-angle-prove: The circle over a segment decides whether an angle is obtuse.
+    helps:
+      chance-means/when-equally-likely: What must be said before one speaks of a random triangle.
+      projective/what-point-at-infinity: Pairs of numbers up to a common factor.
+    atoms: [geo.shapes.sphere, geo.shapes.obtuse]
+    shows:
+      proofs: [geo.shapes.sphere.proof, geo.shapes.obtuse.proof]
+    leads:
+      circles/which-maps-sphere-these: The ratio of the two parts is a complex number or infinity, and the sphere of these ratios is the one on which circles and lines are the same.
+      fibrations/what-hopf-map-show: The map from the two parts to the sphere is the Hopf map in other letters. Over each shape lie the triangles of one size, one for each direction.
+      chance-means/can-any-number-be-drawn: No whole number can be drawn so that all are equally likely, and for the same reason no point of the plane can be chosen so that all places are treated alike.
+    note: >-
+      The wrong turn is to answer the question of the opening without a law of chance, or to choose three points of the plane so that all places are equally likely, which is impossible. State the normal law and the one property that is used, that an orthogonal change of the coordinates changes nothing (prob.gaussian.maxwell). The proof for the probability needs no sphere. Give it first. It compares a median with half a side. Then draw the sphere and let the reader see the same quarter as a cap. That the shape of the three normal points has no preferred place on the sphere is said in a remark of the proof, and it is not proved there; say so. The theorem of Archimedes on the area between two parallel planes is quoted. The picture is the sphere with three touching caps, the great circles of the isosceles shapes through the poles, and a small triangle drawn at each of some ten points. Close with x.geo.shapes.circle-points, where the same number comes out for another law and by another proof.
+
+  - id: one-well
+    question: Where should three towns dig one well?
+    role: spine
+    answer: >-
+      Where the three roads make equal angles, if no angle of the triangle reaches $120°$, and otherwise in the town at the large angle. The proof does not search. It turns two of the three arrows, adds all three, and the place of the well drops out. What remains is a lower bound, three times the size of one equilateral part, and the best place is where nothing is lost.
+    opening: >-
+      Three towns lie 1, 2 and 3 kilometres from a well, on straight roads that make equal angles. It is the best place for one common well. Now the third town moves 27 kilometres further out along its road. Where is the best place now? Where it was.
+    able:
+      - prove that a place is the best one by a bound that does not depend on the place
+      - decide in which of the two cases a triangle is
+      - compute the shortest sum of the roads from the sides and the area
+    needs:
+      triangle/what-triangle-made-of: The size of the larger part, and what the sides and the area say about it.
+    helps:
+      plane-motions/which-maps-keep-distances: The shortest way between two points, by a reflection.
+    atoms: [geo.plane.fermat, geo.shapes.well]
+    shows:
+      proofs: [geo.plane.fermat.proof, geo.shapes.well.proof]
+      examples: [geo.shapes.eg-three-roads]
+    leads:
+      inequalities/what-certifies-there-none: The largest equilateral triangle around the three towns and the shortest roads have the same number, and each proves the other. For linear inequalities there is a general theorem of this kind. It does not cover this case, since distances are not linear.
+      optimise/what-slope-promise: Three unit vectors with the sum zero are the derivative of the sum of the distances, and it vanishes at the best place.
+      positive-weights/what-lies-between: The centroid is the best place for the sum of the squares, and there the far town counts more.
+    note: >-
+      The wrong turn is the centroid. It is the best place for the squares of the distances, and in the opening it runs 9 kilometres after the town. The proof that teaches most is Step 1 of geo.shapes.well.proof, two lines. Give it before the theorem of Fermat, and let the reader ask when the bound is reached. That there is a best place at all needs the argument from geo.plane.fermat.proof, a continuous function that grows far away. State what is used. The case of a large angle is a second surprise. Then the bound is not reached, and it is still true. The picture is the three arrows, turned and laid end to end, so that they form a straight line exactly for the best place. Close with x.geo.shapes.around, which gives the same number as a largest altitude.
+
+  - id: how-circles-placed
+    question: How are its circles placed?
+    role: spine
+    answer: >-
+      The bisectors of the angles are the altitudes of another triangle, whose corners are the midpoints of the three arcs. So the incentre is a sum of three points of the circumcircle, and since halving an arc is taking a square root, it is a sum of products of square roots of the corners. From this one formula follow the distance of the incentre from the circumcentre, and that the nine-point circle touches the incircle and the three excircles.
+    opening: >-
+      A ring has the radius 8, and a coin has the radius 3. A triangle with its corners on the ring is to fit closely around the coin. The coin must then lie exactly 4 from the centre of the ring. With a coin of radius 5 there is no place at all, although the coin lies easily in the ring.
+    able:
+      - find the incentre and the excentres of a triangle from the midpoints of its arcs
+      - decide whether there is a triangle with two given radii, and compute the distance of the centres
+      - prove that two circles touch by comparing one distance with two radii
+    needs:
+      triangle/three-coins: With the circumcentre at zero the orthocentre is the sum of the corners.
+      plane-motions/what-right-angle-prove: The circle over a segment.
+    helps:
+      triangle/what-triangle-made-of: Complex numbers as turns.
+    atoms: [geo.shapes.chords, geo.shapes.arcs, geo.triangles.square-roots, geo.triangles.euler-distance, geo.triangles.feuerbach]
+    shows:
+      terms: [geo.triangles.centres]
+      proofs: [geo.shapes.chords.proof, geo.shapes.arcs.proof, geo.triangles.euler-distance.proof, geo.triangles.feuerbach.proof]
+      examples: [geo.shapes.eg-13-14-15]
+    leads:
+      triangle/odd-one-out: Why do square roots appear for this centre and not for the others?
+      conics/when-chain-tangents-close: If the distance is right, every point of the ring is a corner of such a triangle around the coin. This is proved there.
+      places-for-a-field/what-do-we-choose: There is no preferred square root of a corner. Changing one sign turns the incentre into an excentre, and the four centres are four choices.
+    note: >-
+      The wrong turn is to add the corners again, as for the orthocentre, and to look for the incentre on the Euler line. The example with the sides 13, 14 and 15 shows that it misses the line by a sixteenth. The tool is that a point of the unit circle has its conjugate as inverse. Teach the rule for the direction of a chord first, in geo.shapes.chords. It contains the theorem on the angle on the circle. The proof that teaches most is that of geo.shapes.arcs, in which the difficult centre becomes the easy centre of another triangle. The proof of geo.triangles.square-roots is an older way to the same formula. Use only its second step, the identity that gives $|i|^2=1+q$ and the distance $\frac{|q|}2$ from the sides, and take the formula for $i$ from the arcs. For the excentre and its radius cite the statement. The picture is a triangle with the three midpoints of arcs and their triangle, whose altitudes meet in the incentre. Close with x.geo.triangles.two-radii.
+
+  - id: odd-one-out
+    question: Why is the incentre different from the other centres?
+    role: tangent
+    answer: >-
+      The circumcentre, the centroid and the orthocentre are found with weights that are the same numbers for all triangles, and all such points lie on the Euler line. The incentre lies on this line only in triangles with two equal sides, so no fixed weights give it. It is not even a polynomial in the corners. One needs square roots of them, and there is no way to choose these roots once for all.
+    opening: >-
+      Three points on a circle around zero have their orthocentre at $a+b+c$. Try to find such a formula for the incentre, with sums and products of the corners and their conjugates, as long as you like. There is none, and one can prove it with one triangle whose corner moves.
+    able:
+      - prove that a point is not on a line for a whole class of triangles
+      - show by odd and even powers that a quantity is not a polynomial in given numbers
+      - say which freedom of choice a formula with square roots hides
+    needs:
+      triangle/which-points-belong-triangle: Centres, and the line on which they lie in an isosceles triangle.
+      triangle/how-circles-placed: The incentre in terms of three square roots.
+    atoms: [geo.shapes.fixed-weights, geo.shapes.incentre-line, geo.shapes.no-formula]
+    shows:
+      proofs: [geo.shapes.fixed-weights.proof, geo.shapes.incentre-line.proof, geo.shapes.no-formula.proof]
+    leads:
+      symmetric-extension/what-may-roots-do: The incentre and the three excentres change places when the signs of the roots change. Quantities that such changes leave alone need no roots. This is the thought of Galois theory in its smallest case.
+      constructible/which-lengths-out-reach: The incentre can be drawn with ruler and compass although it is no polynomial, since the compass takes square roots.
+    note: >-
+      The wrong turn is to think that no polynomial means no construction. The compass takes square roots. In geo.shapes.no-formula the corner moves on half the circle, and the formula for the incentre there has one odd power of the root. Let the reader calculate it. In geo.shapes.incentre-line let them check the identity with three factors at one place, such as $u=2$, $v=w=1$, before it is expanded. The proof that teaches most is Step 2 of geo.shapes.no-formula.proof, a comparison of odd and even. The picture is the Euler line of a triangle that is slowly made isosceles, with the incentre moving onto it. As a problem ask whether $|i|^2$ is a polynomial in the corners and their conjugates. It is not, by the same moving corner.
+
+  - id: what-three-feet-see
+    question: What does a point see in the three sides?
+    role: tangent
+    answer: >-
+      Three feet. They form a triangle whose sides are the distances to the corners, each multiplied by a fixed weight. So the inequality of Ptolemy is the triangle inequality for the feet, and equality, the case in which the feet lie on one line, belongs to the points of the circumcircle. The inequality of Erdős and Mordell comes from the same small triangle, because a side is not shorter than its shadow.
+    opening: >-
+      Take an equilateral triangle and any point, inside or far away. Cut three sticks as long as its distances from the corners. They can always be laid together to a triangle, unless the point is on the circumcircle, and then the longest stick is exactly as long as the two others together.
+    able:
+      - find the three feet of a point and the sides and the area of their triangle
+      - decide from four distances whether a point is on the circumcircle
+      - prove the inequalities of Ptolemy and of Erdős and Mordell from one picture
+    needs:
+      triangle/how-circles-placed: Points of the unit circle as numbers, and a side as the diameter times a sine.
+      plane-motions/what-right-angle-prove: The inequality of Ptolemy, which is met there as a fact on four points.
+    atoms: [geo.shapes.feet, geo.triangles.pedal, geo.triangles.simson, geo.triangles.erdos-mordell]
+    shows:
+      proofs: [geo.shapes.feet.proof, geo.triangles.pedal.proof, geo.triangles.simson.proof]
+    leads:
+      circles/what-inversion-keep: The shape of the triangle of the feet is a cross ratio of the four points, up to a reflection. So it stays the same under every map of the sphere that keeps cross ratios.
+      projective/what-photograph-keeps: On a line the cross ratio is what a photograph keeps. Here it belongs to four points of the plane, read as complex numbers.
+    note: >-
+      The wrong turn is to call the opening the triangle inequality. For the points themselves it gives only $|PC|\le|PA|+|AC|$, with a side where $|PB|$ should stand. In an equilateral triangle with the side 7 a point at the distances 3 and 5 from two corners has at most the distance 8 from the third, and not only at most 10. The proof that teaches most is Step 1 of geo.shapes.feet.proof, in which the difference of two feet factors. For the inequality of Erdős and Mordell use part (d), divide by the sides and add, with $t+\frac1t\ge2$; the case of equality is in geo.triangles.erdos-mordell.proof. The second part of geo.triangles.simson, on the midpoint, may be left to the reader. The picture is four small drawings of one triangle, with the point at the circumcentre, inside, on the circumcircle and outside, and the triangle of the feet becoming flat and turning over. As a problem let the reader find the distances of a point from the corners of an equilateral triangle for which the feet are on one line.
+
+  - id: what-derivative-knows
+    question: What does the derivative know about the triangle?
+    role: bridge
+    joins: [conics, polynomials]
+    answer: >-
+      The foci of an ellipse. Take the polynomial of degree three whose zeros are the corners. The two zeros of its derivative are the foci of the ellipse that touches the three sides at their midpoints. The two equilateral parts of the triangle give the half axes, their product gives the foci, and the same two numbers solve the cubic equation.
+    opening: >-
+      The derivative of $z^3-6z-9$ vanishes at $\sqrt2$ and $-\sqrt2$. The three zeros of the polynomial itself are the corners of a triangle. Put two nails at $\pm\sqrt2$, tie a thread of length 3 to them and draw an ellipse. It touches all three sides, each at its midpoint.
+    able:
+      - find the ellipse of a triangle from the two parts, and the other way round
+      - prove that an affine image of a circle is an ellipse, and find its axes and foci
+      - solve a cubic equation by looking for two numbers with given product and given sum of cubes
+    needs:
+      triangle/what-triangle-made-of: The two parts of a triangle, and which is the larger.
+      affine/three-points: The affine map that carries one triangle to another.
+      conics/why-distances-cones-equations-give: An ellipse by its axes and by its foci.
+    helps:
+      derivative-first/what-rules: The derivative of a polynomial, here with complex numbers and only as a rule of calculation.
+    atoms: [geo.shapes.ellipse]
+    shows:
+      proofs: [geo.shapes.ellipse.proof]
+      examples: [geo.shapes.eg-cubic]
+    leads:
+      radicals/why-must-cubic-equations-with: If the three zeros are real, the triangle is flat and the two parts are complex and conjugate to each other. So the formula goes through complex numbers although the answer is real. That it must do so is a theorem there.
+      holomorphic/what-circle-know-about-inside: For every polynomial the zeros of the derivative lie in the convex hull of its zeros. For three zeros one knows the place.
+    note: >-
+      The wrong turn is that the ellipse needs calculus or a search for tangents. An affine map carries a circle in an equilateral triangle to it, and midpoints and tangents go along. The proof that teaches most is Step 3 of geo.shapes.ellipse.proof, where a sum of two turning arrows becomes a cosine and a sine. The two arrows turn in opposite directions, and this is a picture of its own, two wheels that draw an ellipse. A triangle with a double focus is equilateral. The statement says that this ellipse touches the sides at their midpoints. It does not say that it is the only one. The theorem on zeros of derivatives in general is ring.roots.gauss-lucas; quote it. As a problem let the reader solve $z^3-9z-28=0$ with $P=1$ and $Q=3$, and draw its triangle and its ellipse.
+
+  - id: every-polygon-regular
+    question: What becomes of a polygon if one builds on its sides again and again?
+    role: tangent
+    answer: >-
+      It becomes regular, after two rounds less than it has corners. In each round isosceles triangles with one fixed angle at the tips are put on all sides, and the tips are the new corners. Each round deletes one part of the polygon. The order of the rounds does not matter.
+    opening: >-
+      Draw any four points. Put squares outside on the four sides and mark their centres. Then take the midpoints between neighbouring centres. They are the corners of a square, whatever the four points were.
+    able:
+      - carry out the rounds for a given quadrilateral with complex numbers
+      - find which part of a polygon a round deletes
+      - say for which polygons only a single point is left
+    needs:
+      triangle/what-triangle-made-of: A triangle as a sum of its mean and two regular parts.
+    helps:
+      projective/what-point-at-infinity: The parts may be scaled by complex numbers, one for each.
+    atoms: [geo.shapes.polygons]
+    shows:
+      terms: [ana.finfourier.transform]
+      proofs: [geo.shapes.polygons.proof]
+      examples: [geo.shapes.eg-squares]
+    leads:
+      uncertainty/what-happens-on-finite-group: The parts of a polygon are the frequencies of a function on a finite group. How few parts can a polygon with few corners different from zero have?
+      spectral/which-complex-operators-have-orthonormal: The regular polygons are common eigenvectors of all the rounds. That is why the rounds may change places.
+    note: >-
+      The wrong turn is to try the rounds in one order only and to think that the order matters, or to expect that each round makes the polygon a little more regular. After the first round of the example nothing looks regular. The proof that teaches most is Step 2 of geo.shapes.polygons.proof, with a factor that is zero. State from ana.finfourier.transform only that every list of $n$ numbers is a sum of the $n$ lists of powers, in one way. For $n=3$ one round is enough, and it is the theorem of Napoleon. For $n=4$ the two rounds are a round of squares and a round of midpoints. If the round of midpoints comes first, one gets the squares on a parallelogram. The picture is a crooked pentagon and its three rounds. Close with x.geo.shapes.parallelogram.
+
+  - id: thirds-of-the-angles
+    question: What do the thirds of the angles make?
+    role: tangent
+    answer: >-
+      An equilateral triangle, for every triangle. One proof builds the figure from the inside, beginning with the equilateral triangle and fitting six others around it. Another one takes three turns whose cubes cancel, and calculates. The first proof can be checked at once and does not say how it was found.
+    opening: >-
+      Divide each angle of a triangle into three equal parts. Neighbouring lines meet in three points. Measure their distances. They are equal, for every triangle. The Greeks knew no such theorem, and it was found only around 1900.
+    able:
+      - prove Morley's theorem by building the figure around an equilateral triangle
+      - explain why it is allowed to begin with the end
+      - find the fixed point of a product of two turns
+    needs:
+      triangle/why-strange-triangles-come-out: Turns about the corners by twice the angles cancel.
+      triangle/three-sides: Triangles with the same angles, and with the same sides.
+    atoms: [geo.plane.morley]
+    shows:
+      proofs: [geo.plane.morley.proof-from-the-inside, geo.plane.morley.proof]
+      compares: [geo.plane.morley.comparison]
+    leads:
+      constructible/which-lengths-out-reach: An angle cannot in general be divided into three equal parts with ruler and compass. So in general this figure cannot be drawn with them, and yet the theorem on it has a proof in a few lines.
+    note: >-
+      The wrong turn is to calculate forwards from the angles. It leads to long formulas with sines. The proof from the inside begins with the answer, and one has to say why this is allowed. The figure that is built has the angles of the given triangle, so it is similar to it, and similarities carry thirds of angles to thirds. The step in which the angles around one point add up to a full turn is the one to do slowly. For the proof with turns show Steps 1 and 2, which use the product of two mirrors, and fold the calculation. The picture is the seven triangles, drawn apart and then together. As a problem let the reader find the seven triangles for the angles $90°$, $60°$ and $30°$.
+
+  - id: may-one-trust-a-drawing
+    question: May one trust a drawing?
+    role: tangent
+    answer: >-
+      Not about the order of points. The known proof that every triangle is isosceles uses only true congruences, and its one mistake is that a point is drawn on the wrong side of a corner. With numbers the mistake is found at once. The same care decides which converse is true. Two equal bisectors make a triangle isosceles, and two equal exterior bisectors need not.
+    opening: >-
+      Here is a proof that every triangle has two equal sides. Each congruence in it is correct. Find the mistake.
+    able:
+      - test a proof by a drawing on one triangle with numbers
+      - prove a converse by comparing the two unequal cases
+      - say where the sign of a quantity is used in a calculation
+    needs:
+      triangle/three-sides: The sides determine the triangle, and quantities can be computed from them.
+      positive-weights/what-lies-between: What it means that a point is between two others.
+    helps:
+      triangle/how-circles-placed: The point in which the two lines of the false proof meet is the midpoint of an arc.
+    atoms: [geo.triangles.steiner-lehmus]
+    shows:
+      proofs: [geo.triangles.steiner-lehmus.proof, geo.triangles.steiner-lehmus.proof-by-factoring-the-difference]
+      examples: [geo.triangles.false-isosceles.witness, geo.triangles.false-exterior-bisectors.witness]
+      refutes: [geo.triangles.false-isosceles, geo.triangles.false-exterior-bisectors]
+      compares: [geo.triangles.steiner-lehmus.comparison]
+    leads:
+      sentences/what-is-seen: A drawing is one structure, and a proof must hold in all. What a proof may take from a drawing has to be written down.
+      proof-objects/evidence: A proof checker would not accept the false proof, because the order of the points is nowhere proved.
+    note: >-
+      Give the false proof in full, with its drawing, and let the reader look for the mistake before the triangle with the sides 3, 4 and 5 is calculated. The wrong turn is to look for it among the congruences. For the theorem of Steiner and Lehmus the first attempt is to use the equality of the bisectors directly. The proof that teaches most compares instead. If one side is longer, its bisector is shorter, so equality is possible only for equal sides. The second proof shows why some inequality is needed. The same identities hold for exterior bisectors, where the theorem is false. The picture is the false drawing beside the true one. As a problem ask for the same question with medians and with altitudes, where the converse is easy.

@@ -18,6 +18,12 @@ import Arche.Developments.ChangingPlaces.Claim4
 import Arche.Developments.ChangingPlaces.Claim5
 import Arche.Developments.ChangingPlaces.Claim6
 import Arche.Developments.ChangingPlaces.Claim7
+import Arche.Developments.EquationsOfASubspace.Claim1
+import Arche.Developments.EquationsOfASubspace.Claim2
+import Arche.Developments.EquationsOfASubspace.Claim3
+import Arche.Developments.EquationsOfASubspace.Claim4
+import Arche.Developments.EquationsOfASubspace.Claim5
+import Arche.Developments.EquationsOfASubspace.Claim6
 import Arche.Developments.ForcedToShare.Claim1
 import Arche.Developments.ForcedToShare.Claim2
 import Arche.Developments.ForcedToShare.Claim3

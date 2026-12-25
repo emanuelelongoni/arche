@@ -25,6 +25,7 @@ import Arche.Drills.Items.ChangingPlaces
 import Arche.Drills.Items.Coset
 import Arche.Drills.Items.Dedekind
 import Arche.Drills.Items.Equality
+import Arche.Drills.Items.EquationsOfASubspace
 import Arche.Drills.Items.ForcedToShare
 import Arche.Drills.Items.FromWhatYouKnow
 import Arche.Drills.Items.IndexOfIntersection

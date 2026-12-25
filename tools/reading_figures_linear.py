@@ -256,3 +256,106 @@ if reading("dev.lin.spaces.quotient.make-it-zero"):
             f.arrow(*P(C * y, y), *P(C * y + y, y), cut=(6, 7)); f.dot(*P(C * y, y), "b", 4); f.dot(*P(C * y + y, y), "a", 4)
         f.dot(*O, "a", 3.6)
         f.text(236, 158, "_W_"); f.text(P(2.35 * C, 2.35)[0] - 15, 26, "_C_"); f.text(P(2.35 * 1.3, 2.35)[0] + 4, 24, "_f_(_C_)", "start")
+
+
+if reading("dev.lin.bases.basis.one-name"):
+    # Pascal's triangle with straight columns: a column added from the top gives the number down and right.
+    with Fig("pascal", 212) as f:
+        P = lambda n, k: (34 + 34 * k, 24 + 28 * n)
+        col = [math.comb(n, 2) for n in range(2, 6)]
+        assert sum(col) == math.comb(6, 3) == 20
+        x, y = P(2, 2); u, v = P(5, 2); f.box(x - 12, y - 14, 24, v - y + 28, "wash", r=12)
+        a, b = P(6, 3); f.raw(f'<circle class="h" fill="none" cx="{a}" cy="{b}" r="13"/>')
+        for n in range(7):
+            for k in range(n + 1):
+                f.text(P(n, k)[0], P(n, k)[1] + 5, str(math.comb(n, k)), size=13.5)
+
+    # The point (3, 1) = 2 (1, 1) + 1 (1, -1), in both nets.
+    with Fig("lattices", 196) as f:
+        u = 40; P = lambda x, y: (64 + u * x, 112 - u * y)
+        for i in range(-1, 5):
+            f.line(*P(i, -1.7), *P(i, 2.4), "h")
+        for j in range(-1, 3):
+            f.line(*P(-1.3, j), *P(4.5, j), "h")
+        assert (2 * 1 + 1 * 1, 2 * 1 + 1 * -1) == (3, 1)
+        for i in range(4):
+            f.dot(*P(i, i) if i < 3 else P(3, 1), "a", 3.4)
+        f.arrow(*P(0, 0), *P(1, 1), cut=(0, 4)); f.arrow(*P(1, 1), *P(2, 2), cut=(4, 4)); f.arrow(*P(2, 2), *P(3, 1), cut=(4, 6))
+        f.arrow(*P(0, 0), *P(1, 0), cut=(0, 3)); f.arrow(*P(1, 0), *P(2, 0), cut=(3, 3)); f.arrow(*P(2, 0), *P(3, 0), cut=(3, 3)); f.arrow(*P(3, 0), *P(3, 1), cut=(3, 7))
+        f.dot(*P(3, 1), "b", 5.4)
+        f.text(P(3, 1)[0] + 10, P(3, 1)[1] - 8, "(3, 1)", "start", 13); f.text(P(0, 0)[0] - 11, P(0, 0)[1] + 17, "0")
+
+    # The squares, their differences, and the differences of these.
+    with Fig("table", 172) as f:
+        rows = [[n * n for n in range(6)]]
+        while any(rows[-1]):
+            rows.append([b - a for a, b in zip(rows[-1], rows[-1][1:])])
+        assert [r[0] for r in rows] == [0, 1, 2, 0]
+        X = lambda i, j: 34 + 38 * j + 19 * i
+        f.path(f"M{X(0, 0)} 26L{X(3, 0)} 146", "wash", ' stroke-width="24" stroke-linecap="round" style="stroke:var(--wash,#dfe8d5)"')
+        for i, r in enumerate(rows):
+            for j, c in enumerate(r):
+                f.text(X(i, j), 31 + 40 * i, str(c))
+
+
+if reading("dev.lin.bases.existence.always-a-basis"):
+    # The list of the example, read from the left: a vector is kept if it is new over Q.
+    with Fig("kept", 150) as f:
+        from fractions import Fraction
+        def rank(rows):
+            rows, r = [[Fraction(c) for c in v] for v in rows], 0
+            for c in range(3):
+                p = next((i for i in range(r, len(rows)) if rows[i][c]), None)
+                if p is None:
+                    continue
+                rows[r], rows[p] = rows[p], rows[r]
+                for i in range(len(rows)):
+                    if i != r:
+                        q = rows[i][c] / rows[r][c]
+                        rows[i] = [a - q * b for a, b in zip(rows[i], rows[r])]
+                r += 1
+            return r
+        L = [(1, 0, 1), (2, 0, 2), (0, 1, 1), (1, 1, 2), (0, 0, 1)]
+        kept = [rank(L[:k + 1]) > rank(L[:k]) for k in range(5)]
+        assert kept == [True, False, True, False, True]
+        for k, v in enumerate(L):
+            x = 32 + 48 * k
+            f.dot(x, 30, "a" if kept[k] else "c", 6.5)
+            f.path(f"M{x - 11} 52L{x - 16} 52L{x - 16} 128L{x - 11} 128M{x + 11} 52L{x + 16} 52L{x + 16} 128L{x + 11} 128", "l" if kept[k] else "h")
+            for i, c in enumerate(v):
+                f.text(x, 71 + 24 * i, str(c), size=14)
+
+
+if reading("dev.lin.bases.maps.any-values"):
+    # Points (m + n sqrt 2, m) of an additive function with f(1) = 1 and f(sqrt 2) = 0.
+    with Fig("wild", 210) as f:
+        X, Y = (lambda x: 128 + 52 * x), (lambda y: 105 - 7.4 * y)
+        f.line(16, 105, 240, 105, "h"); f.line(128, 8, 128, 202, "h")
+        for m in range(-12, 13):
+            for n in range(-12, 13):
+                x = m + n * math.sqrt(2)
+                if abs(x) <= 2:
+                    f.dot(X(x), Y(m), "a" if (m, n) in ((0, 0), (1, 0), (0, 1)) else "b", 3)
+        for x in (-2, 2):
+            f.line(X(x), 8, X(x), 196, "h"); f.text(X(x), 208, str(x).replace("-", "\u2212"), size=12)
+
+    # A map of the plane given by the images of two basis vectors.
+    with Fig("grid", 150) as f:
+        def net(o, u, w, r=range(-1, 3)):
+            P = lambda x, y: (o[0] + x * u[0] + y * w[0], o[1] - x * u[1] - y * w[1])
+            for i in r:
+                f.line(*P(i, -1.2), *P(i, 2.2), "h"); f.line(*P(-1.2, i), *P(2.2, i), "h")
+            f.arrow(*P(0, 0), *P(1, 0), cut=(0, 1)); f.arrow(*P(0, 0), *P(0, 1), cut=(0, 1))
+            f.dot(*P(0, 0), "a", 3)
+            return P
+        P = net((42, 94), (26, 0), (0, 26)); Q = net((178, 92), (22, 4), (9, 21))
+        f.arrow(106, 128, 142, 128, cut=(0, 0)); f.text(124, 119, "_T_")
+        f.text(P(1, 0)[0] + 6, P(1, 0)[1] + 16, "_b_", size=13); f.text(P(0, 1)[0] - 9, P(0, 1)[1] - 2, "_c_", size=13)
+        f.text(Q(1, 0)[0] + 9, Q(1, 0)[1] + 16, "_T_(_b_)", size=13); f.text(Q(0, 1)[0] - 20, Q(0, 1)[1] - 2, "_T_(_c_)", size=13)
+
+    with Fig("cut", 144) as f:
+        u, (x0, y0) = 58, (41, 14)
+        f.box(x0, y0, 3 * u, 2 * u, "wash", r=0)
+        for x, y, w, h in ((0, 0, 3, 0), (0, 2, 3, 0), (0, 0, 0, 2), (3, 0, 0, 2), (2, 0, 0, 2), (2, 1, 1, 0)):
+            f.line(x0 + u * x, y0 + u * y, x0 + u * (x + w), y0 + u * (y + h))
+        f.path(f"M{x0} {y0 + u}L{x0 + 2 * u} {y0 + u}", "l", ' stroke-dasharray="2 5"')

@@ -65,6 +65,7 @@ readings:
   - id: how-newton-s-method-find
     question: How does Newton's method find a root?
     role: spine
+    exists: dev.ana.deriv.newton.what-was-dropped
     answer: >-
       It replaces the curve by its tangent and solves that instead. Near a zero with nonzero derivative the new error is at
       most a constant times the square of the old one, so the number of correct digits roughly doubles. A start
@@ -84,6 +85,10 @@ readings:
     shows:
       proofs: [ana.deriv.newton.proof, ana.complex-dynamics.newton.proof, nt.padic.simple-root.proof-one-digit-at-a-time]
       examples: [ana.contract.eg-square-root]
+    leads:
+      hasse/what-p-adic-number: The walk from 3 closes in on a square root of 2 modulo all powers of 7. What kind of number is that?
+      contraction/how-many-theorems-one-contraction: If one keeps the slope of the starting point, the step becomes a contraction.
+      split-ring/idempotent: The last problem finds numbers that equal their own square, modulo powers of 10.
     note: >-
       The last statement measures nearness by powers of a prime. Say so before using it, and give one worked case, such
       as a square root of 2 modulo powers of 7.
@@ -91,6 +96,7 @@ readings:
   - id: when-law-change-fix-future
     question: When does a law of change fix the future?
     role: spine
+    exists: dev.ana.contract.picard.one-future
     answer: >-
       When the speed is continuous and depends on the place at most in proportion: $|F(t,x) - F(t,y)| \le L|x - y|$. Then a start has one
       future, for a time that one can name, and two futures part at most exponentially. If the speed is only
@@ -110,6 +116,10 @@ readings:
     shows:
       proofs: [ana.contract.sup-norm.proof, ana.contract.picard.proof, ana.contract.gronwall.proof, ana.contract.dependence.proof]
       refutes: [ana.contract.false-unique]
+    leads:
+      operators/maps-as-points: For a linear law the corrections add up to one series, the exponential of a map.
+      coset-actions/pieces: Time acts on the states, and the solutions run along the orbits.
+      nearness/what-is-complete: The space of functions had no holes, with the largest distance. With other distances it has.
 
   - id: how-many-theorems-one-contraction
     question: How many theorems is one contraction?

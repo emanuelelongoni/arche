@@ -1,0 +1,232 @@
+# The mathematics that the reading states in its own prose and that no atom holds, with its certificates (R16).
+- id: m1
+  place: The opening and 'What was dropped is what remains'
+  claim: >
+    For a real x != 0, h = (2 - x^2)/(2x) solves x^2 + 2xh = 2, x + h = (x + 2/x)/2, and (x+h)^2 = 2 + h^2. From 1 the numbers
+    are 3/2, 17/12, 577/408, 665857/470832, with the strips h = 1/2, -1/12, -1/408; their squares exceed 2 by 1/4, 1/144,
+    1/408^2, 1/470832^2, where 1/408^2 lies between 0.0000060 and 0.0000061, and 0 < 665857/470832 - sqrt 2 < 0.000000000002.
+    2^10 > 1000.
+  lean:
+    path: lean/Arche/Developments/WhatWasDropped/Claim1.lean
+    declaration: Arche.Developments.WhatWasDropped.Claim1.certificate
+    scope: All parts of the claim, for real x other than 0. The strip is shown to be the only number that solves the equation
+      without h². The table of strips, sides and errors is computed exactly, and the bounds for the last side are proved
+      against the real number √2.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m2
+  place: '''A bad start'': the two walks'
+  claim: >
+    For whole numbers a, b: (a^2 + 2b^2)^2 - 2(2ab)^2 = (a^2 - 2b^2)^2, and for a, b != 0 the step (x + 2/x)/2 takes a/b
+    to (a^2 + 2b^2)/(2ab). From 3 the walk is 11/6, 193/132, 72097/50952, and the squares minus 2 are 49/6^2, 7^4/132^2,
+    7^8/50952^2 (5764801 = 7^8). From every positive real start the walk converges to sqrt 2.
+  lean:
+    path: lean/Arche/Developments/WhatWasDropped/Claim2.lean
+    declaration: Arche.Developments.WhatWasDropped.Claim2.certificate
+    scope: All parts of the claim. The identity holds for all integers, and the convergence to √2 is proved for the walk
+      from every positive real start.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m3
+  place: '''A bad start'': modulo powers of 7'
+  claim: >
+    If a_0 = 3, b_0 = 1, a_(k+1) = a_k^2 + 2 b_k^2, b_(k+1) = 2 a_k b_k, then a_k^2 - 2 b_k^2 = 7^(2^k), and 7 divides neither
+    a_k nor b_k. If 7 divides a^2 - 2b^2 but not b, then 7 does not divide 2ab. If one begins with a_0 = b_0 = 1 instead,
+    a_k^2 - 2b_k^2 = 1 for k >= 1, so it is not divisible by 7. 6*41 = 5*49 + 1, 11*41 leaves 10 modulo 49, 132*2166 leaves
+    193 modulo 7^4, 10^2 = 2 + 2*7^2, 2166^2 = 2 + 1954*7^4. For every n there is a whole number x with x^2 = 2 modulo 7^n;
+    there is none with x^2 = 2.
+  lean:
+    path: lean/Arche/Developments/WhatWasDropped/Claim3.lean
+    declaration: Arche.Developments.WhatWasDropped.Claim3.certificate
+    scope: 'All parts of the claim, for the walk on pairs (numerator, denominator), which are not reduced. As in the text,
+      the walk itself finds the solutions: if u does the work of 1/b_k modulo 7^(2^k), then the square of a_k u is 2 modulo
+      7^(2^k). From this follows the statement for every power of 7.'
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m4
+  place: '''Follow the tangent'': the line with r'
+  claim: >
+    For every polynomial f over a commutative ring there is a polynomial r in two variables over the same ring with f(x+h)
+    = f(x) + f'(x) h + r(x,h) h^2 for all x, h in the ring. For f = x^3 it is r = 3x + h. If f'(x) is invertible and h =
+    -f(x)/f'(x), then f(x+h) = r(x,h) h^2. If f(z) = 0, r = r(x, z - x) and x' = x - f(x)/f'(x), then x' - z = (r/f'(x))
+    (x - z)^2 (in a field with f'(x) != 0).
+  lean:
+    path: lean/Arche/Developments/WhatWasDropped/Claim4.lean
+    declaration: Arche.Developments.WhatWasDropped.Claim4.certificate
+    scope: All parts of the claim, for every commutative ring, with r a polynomial in two variables over the same ring.
+      The two formulas for Newton's step are proved in every field, wherever the slope is not 0. That f'(x) is the slope
+      of the curve is not part of the statement.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m5
+  place: The walk between 0 and 1
+  claim: >
+    For f(x) = x^3 - 2x + 2 Newton's step takes 0 to 1 and 1 to 0. f has exactly one real zero, and it lies between -1.78
+    and -1.76.
+  lean:
+    path: lean/Arche/Developments/WhatWasDropped/Claim5.lean
+    declaration: Arche.Developments.WhatWasDropped.Claim5.certificate
+    scope: All parts of the claim. The walk from 0 is shown to go to and fro for ever.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m6
+  place: '''Near enough'''
+  claim: >
+    For a real polynomial f with f(z) = 0 and f'(z) != 0 there are K > 0 and delta0 > 0 with f'(x) != 0 and |x' - z| <=
+    K |x - z|^2 for |x - z| <= delta0; if also |x - z| <= 1/(2K), then |x' - z| <= |x - z|/2. For a function with continuous
+    second derivative on an open interval: ana.deriv.newton.
+  lean:
+    path: lean/Arche/Developments/WhatWasDropped/Claim6.lean
+    declaration: Arche.Developments.WhatWasDropped.Claim6.certificate
+    scope: 'All parts of the claim for real polynomials, with the proof of the text. Also included: a start that satisfies
+      both conditions, |x - z| at most delta0 and at most 1/(2K), gives a walk that is defined for ever and converges to
+      z. The statement for functions with a continuous second derivative is not included; it is the atom ana.deriv.newton,
+      which has its own certificate.'
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m7
+  place: '''Twice as many digits'' and the whole proof'
+  claim: >
+    Let f be a polynomial with integer coefficients, p prime, n >= 1, p^n | f(c), p not dividing f'(c). There is h with
+    p^n | h and p^(2n) | f(c+h); h is unique modulo p^(2n); it is -u f(c) for every u with u f'(c) = 1 modulo p^(2n). For
+    every h divisible by p, f'(c+h) = f'(c) modulo p.
+  lean:
+    path: lean/Arche/Developments/WhatWasDropped/Claim7.lean
+    declaration: Arche.Developments.WhatWasDropped.Claim7.certificate
+    scope: All parts of the claim, for every polynomial with integer coefficients and every prime. That such a u exists
+      is included, and that p does not divide the new slope, so that the step can be repeated.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m8
+  place: Uniqueness modulo p^n
+  claim: >
+    Let f be a polynomial with integer coefficients, p prime, n >= 1, p | h, p not dividing f'(c), and let p^n divide f(c)
+    and f(c+h). Then p^n divides h. For x^2 = 2 the solutions that leave 3 modulo 7 are 3 modulo 7, 10 modulo 49 and 108
+    modulo 343.
+  lean:
+    path: lean/Arche/Developments/WhatWasDropped/Claim8.lean
+    declaration: Arche.Developments.WhatWasDropped.Claim8.certificate
+    scope: All parts of the claim, by the factorisation in the text. For x² = 2 it is proved for each of the moduli 7, 49
+      and 343 which integers are the solutions that leave 3 modulo 7.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m9
+  place: '''Which root?'': the coordinate'
+  claim: >
+    For complex a != b and f(z) = (z-a)(z-b), z not (a+b)/2, and z' = z - f(z)/f'(z): z' - a = (z-a)^2/f'(z), z' - b = (z-b)^2/f'(z),
+    and for z != b also (z'-a)/(z'-b) = ((z-a)/(z-b))^2. |z-a| < |z-b| if and only if |(z-a)/(z-b)| < 1 (z != b).
+  lean:
+    path: lean/Arche/Developments/WhatWasDropped/Claim9.lean
+    declaration: Arche.Developments.WhatWasDropped.Claim9.certificate
+    scope: 'All parts of the claim, for all complex a and b that differ. Also included: here r = 1, the slope is 0 only
+      halfway between the zeros, a step never leads from another point to b, and the coordinate is never 1. The convergence
+      of the walk is not included; it is the atom ana.complex-dynamics.newton.'
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m10
+  place: The real walk for x^2 + 1, and three roots
+  claim: >
+    For real x != 0 the step for x^2 + 1 is (x - 1/x)/2, it is real, and x is equally far from i and -i. For z^3 = 1 Newton's
+    walk from -0.1 is defined for ever and converges to 1, although -0.1 is nearer to each of the two other cube roots of
+    1 than to 1.
+  lean:
+    path: lean/Arche/Developments/WhatWasDropped/Claim10.lean
+    declaration: Arche.Developments.WhatWasDropped.Claim10.certificate
+    scope: All parts of the claim. The points equally far from i and -i are shown to be exactly the real numbers. The walk
+      from -0.1 is made in the complex numbers, and there are exactly two cube roots of 1 other than 1. That the walk on
+      the real line never settles is not included.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m11
+  place: Problem 'Dividing without dividing'
+  claim: >
+    In any ring let x' = x(2 - ax) and e = 1 - ax. Then 1 - ax' = e^2 (also without commutativity). For real a != 0 the
+    walk x -> x(2 - ax) converges to 1/a if and only if |1 - ax| < 1. For a = 3 from 5: -65 = 33 modulo 49, 3*33 = 1 modulo
+    49; next -12805 = 1601 modulo 2401, 3*1601 = 2*2401 + 1.
+  lean:
+    path: lean/Arche/Developments/WhatWasDropped/Claim11.lean
+    declaration: Arche.Developments.WhatWasDropped.Claim11.certificate
+    scope: All parts of the claim. The identity is proved in every ring, commutative or not. On the line the walk is shown
+      to converge to 1/a for exactly the starts with |1 - ax| < 1.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m12
+  place: Problem 'Round and round'
+  claim: >
+    For real t with sin t != 0 and cos t != 0, and x = cos t / sin t: (x - 1/x)/2 = cos 2t / sin 2t. The step takes 1/sqrt
+    3 to -1/sqrt 3 and back. It takes 1 + sqrt 2 to 1 and 1 to 0, where the slope of x^2 + 1 is 0. cos t/sin t = 1 + sqrt
+    2 for t = pi/8.
+  lean:
+    path: lean/Arche/Developments/WhatWasDropped/Claim12.lean
+    declaration: Arche.Developments.WhatWasDropped.Claim12.certificate
+    scope: 'All parts of the claim, with angles in radians. Also included: half a turn does not change the quotient, 1/√3
+      belongs to the angle π/3, and the walk is Newton''s method for x² + 1.'
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m13
+  place: Problem 'Numbers that end in themselves'
+  claim: >
+    For e' = 3e^2 - 2e^3 in a commutative ring: e' = e^2(3-2e), 1 - e' = (1-e)^2(1+2e), so e'(1-e') = (e(1-e))^2 (3-2e)(1+2e);
+    for integers m | e^2 - e implies m^2 | e'^2 - e'. From 5: -175 = 25 modulo 100; from 25: -29375 = 625 modulo 10^4; from
+    625 one gets 12890625 modulo 10^8, and 12890625^2 = 12890625 modulo 10^8. (2e-1)^2 = 1 + 4(e^2 - e), and e - (e^2-e)(2e-1)
+    = 3e^2 - 2e^3.
+  lean:
+    path: lean/Arche/Developments/WhatWasDropped/Claim13.lean
+    declaration: Arche.Developments.WhatWasDropped.Claim13.certificate
+    scope: All parts of the claim. The identities are proved in every commutative ring, the statement on divisibility for
+      all integers. The walk from 5 is computed, and 12890625 is shown to have eight digits. That the slope is nearly its
+      own inverse is stated only as the identity (2e - 1)² = 1 + 4(e² - e).
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer

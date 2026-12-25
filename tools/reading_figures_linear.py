@@ -564,3 +564,30 @@ if reading("dev.lin.dual.basis.three-heights"):
                     f.line(x - 7, y + 6, x - 16, y + 20, "h"); f.line(x - 37, y + 6, x - 28, y + 20, "h")
             row = [b - a for a, b in zip(row, row[1:])]
         assert row == [0]                                      # after the row of zeros
+
+if reading("dev.lin.rank.factor.from-what-you-know"):
+    # Three spaces and three maps. The map that is looked for is dashed.
+    def triangle(f, ox, oy, s, flip):
+        A, B, C = (ox, oy), (ox + s, oy), (ox + s, oy + .82 * s)
+        r = 13 if s > 110 else 11
+
+        def go(p, q, k="l"):
+            f.arrow(*(q + p if flip else p + q), k=k, cut=(r + 3, r + 3))
+        go(A, B); go(A, C)
+        # The third arrow, dashed: a line and its head.
+        (x, y), (u, v) = (C, B) if flip else (B, C)
+        d = 1 if v > y else -1
+        f.path(f"M{x} {y + d * (r + 3)}L{u} {v - d * (r + 3)}", "l", ' stroke-dasharray="5 4"')
+        f.path(f"M{u - 4} {v - d * (r + 8)}L{u} {v - d * (r + 3)}L{u + 4} {v - d * (r + 8)}", "l")
+        for (x, y), n in zip((A, B, C), "YVZ" if flip else "VYZ"):
+            f.text(x, y + 5, f"_{n}_")
+        return A, B, C
+
+    with Fig("triangle", 168) as f:
+        triangle(f, 58, 26, 140, False)
+        f.text(128, 17, "_T_", size=14); f.text(116, 98, "_S_", size=14); f.text(212, 88, "_R_", size=14)
+
+    with Fig("partners", 122) as f:
+        for ox, flip in ((20, False), (150, True)):
+            triangle(f, ox, 22, 84, flip)
+            f.text(ox + 42, 14, "_T_", size=13); f.text(ox + 33, 68, "_S_", size=13); f.text(ox + 96, 61, "_R_", size=13)

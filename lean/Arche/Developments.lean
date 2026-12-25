@@ -25,6 +25,13 @@ import Arche.Developments.ForcedToShare.Claim4
 import Arche.Developments.ForcedToShare.Claim5
 import Arche.Developments.ForcedToShare.Claim6
 import Arche.Developments.ForcedToShare.Claim7
+import Arche.Developments.FromWhatYouKnow.Claim1
+import Arche.Developments.FromWhatYouKnow.Claim2
+import Arche.Developments.FromWhatYouKnow.Claim3
+import Arche.Developments.FromWhatYouKnow.Claim4
+import Arche.Developments.FromWhatYouKnow.Claim5
+import Arche.Developments.FromWhatYouKnow.Claim6
+import Arche.Developments.FromWhatYouKnow.Claim7
 import Arche.Developments.LagrangeEqualCosets.Check01
 import Arche.Developments.LagrangeEqualCosets.Check02
 import Arche.Developments.LagrangeEqualCosets.Check03

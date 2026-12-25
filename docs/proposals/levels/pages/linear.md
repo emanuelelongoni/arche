@@ -285,7 +285,7 @@ One number, the dimension of the image. With suitable bases the map sends the fi
 
 *What belongs here.* A reading belongs if it concerns linear maps up to a change of both bases, or the rank of a matrix. Procedures for finding the rank belong with elimination.
 
-1. **When can one map be computed from another?** 3 atoms.
+1. **When can one map be computed from another?** **Exists:** `dev.lin.rank.factor.from-what-you-know`. 3 atoms.
    - *Answer:* $S$ can be computed from $T$, as $S=R\circ T$, exactly if $S$ forgets all that $T$ forgets, that is, $\ker T\subseteq\ker S$. It can be produced through $T$, as $S=T\circ R$, exactly if $T$ reaches all that $S$ reaches. With the identity for $S$ this says that an injective linear map can be undone afterwards, and that a surjective one can be prepared beforehand.
    - *Opening:* Someone tells you $x+y$ and $y+z$ for three unknown numbers. Can you compute $x-z$? And $x+y+z$? The first is the difference of the two. For the second, $(0,0,0)$ and $(1,-1,1)$ give the same two sums and different totals, so nobody can. Is there always either a formula or such a pair?
    - *Afterwards the reader can* decide from kernels whether one map determines another, and find the formula

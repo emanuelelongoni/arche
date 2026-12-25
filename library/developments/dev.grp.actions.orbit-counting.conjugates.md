@@ -18,11 +18,17 @@ Hold a ball by its centre, and consider all its rotations. They form a group $G$
 
 It is known that every rotation of a ball has an axis. So each element of $G$ lies in some conjugate of $H$. The conjugates of a rather small subgroup fill the whole group.
 
-Can this happen in a finite group? To answer this we have to know how many conjugates there are.
+Can this happen in a finite group?
+
+:::write guess short | A guess
+Let $H$ be a subgroup of a finite group $G$, but not all of $G$. Can the subgroups $gHg^{-1}$ together contain every element of $G$? Say what you expect, and what you would have to count to be sure.
+:::
+
+One way to answer this is to ask how many conjugates there can be.
 
 ## Conjugates of an element
 
-The conjugates of an element $x$ are the elements $gxg^{-1}$, with $g$ in $G$. Together they form the *conjugacy class* of $x$. Different $g$ can give the same conjugate. So the class is usually smaller than $G$. How much smaller?
+The conjugates of an element $x$ are the elements $gxg^{-1}$, with $g$ in $G$. Together they form the *conjugacy class* of $x$. Different $g$ can give the same conjugate. So the class may be much smaller than $G$. How large is it?
 
 Look at the symmetries of a square. There are [four reflections][^axes].
 
@@ -32,10 +38,15 @@ Look at the symmetries of a square. There are [four reflections][^axes].
 :::pause
 Is the reflection in a diagonal conjugate to the reflection in the other diagonal? And to the one in the vertical axis?
 +++
-If $s$ is the reflection in a line and $g$ is a symmetry, then $gsg^{-1}$ is the reflection in the line to which $g$ carries the first one. For it leaves each point of this line where it is, and it is not $e$. A quarter turn carries one diagonal to the other. So the first two are conjugate. No symmetry of the square carries a diagonal to the vertical axis, for a diagonal goes through corners and the axis does not. So the last one is not conjugate to them.
+If $s$ is the reflection in a line and $g$ is a symmetry, then $gsg^{-1}$ is the reflection in the line to which $g$ carries the first one. For it leaves each point of this line where it is, and only $e$ and the reflection in the line do that. It is not $e$, since $s$ is not. A quarter turn carries one diagonal to the other. So the first two are conjugate. No symmetry of the square carries a diagonal to the vertical axis, for a diagonal goes through corners and the axis does not. So the last one is not conjugate to them.
 :::
 
 So the class of $s$, the reflection in a diagonal, has two elements. The group has eight. Which $g$ satisfy $gsg^{-1} = s$? This says $gs = sg$. So these are the elements that commute with $s$. They form the *centraliser* $C_G(s)$. A symmetry $g$ does so exactly when it carries the diagonal to itself. There are four: $e$, the half turn, and the reflections in the two diagonals. And $8/4 = 2$.
+
+:::note
+![cosets]
+The eight symmetries, where $r$ is a quarter turn. The four in the left box commute with $s$. The four in the right box, a left coset of them, turn $s$ into the other reflection $r^2s$.
+:::
 
 :::atom grp.cosets.class-size-is-index | As many conjugates as cosets
 Let $x$ be an element of a group $G$. The map
@@ -51,7 +62,7 @@ Let $G$ act on itself by $g \cdot y = gyg^{-1}$. This is an action, since $g(hyh
 
 If $G$ is finite, the size of the class times the size of the centraliser is $|G|$. So each of the two numbers gives the other.
 
-Here is how one uses this. In $S_n$ the conjugate $g\,(a\ b \ldots)\,g^{-1}$ of a cycle is the cycle $(g(a)\ g(b) \ldots)$: one replaces each entry by its image under $g$. So two permutations are conjugate in $S_n$ exactly when their cycles have the same lengths.
+Here is how one uses this. In $S_n$, the group of all permutations of $1, \ldots, n$, the conjugate $g\,(a\ b \ldots)\,g^{-1}$ of a cycle is the cycle $(g(a)\ g(b) \ldots)$: one replaces each entry by its image under $g$. And the conjugate of a product is the product of the conjugates. So conjugate permutations have cycles of the same lengths. Conversely, if two permutations have cycles of the same lengths, write the cycles of the one under those of the other, together with the points that stay, and let $g$ carry each entry to the one below it. So two permutations are conjugate in $S_n$ exactly when their cycles have the same lengths.
 
 :::pause
 How many elements of $S_4$ commute with $(1\,2)(3\,4)$?
@@ -59,12 +70,14 @@ How many elements of $S_4$ commute with $(1\,2)(3\,4)$?
 The conjugates of $(1\,2)(3\,4)$ are the products of two disjoint transpositions. There are three. So $24/3 = 8$ elements commute with it.
 :::
 
+::drills class-and-centraliser
+
 The size of a class divides the order of a finite group. This is a strong condition. For instance, the group $A_4$ has twelve elements, and eight of them are three-cycles. In $S_4$ these eight form one class.
 
 :::pause
 Can the eight three-cycles be one class in $A_4$ too?
 +++
-No, since $8$ does not divide $12$. In fact they fall into two classes with four elements each. For in $A_4$ only $e$, $(1\,2\,3)$ and its inverse commute with $(1\,2\,3)$, and $12/3 = 4$.
+No, since $8$ does not divide $12$. In fact they fall into two classes with four elements each. For in $S_4$ only $24/8 = 3$ elements commute with $(1\,2\,3)$, namely $e$, itself and its inverse. All three lie in $A_4$, and $12/3 = 4$.
 :::
 
 Which classes have only one element?
@@ -90,7 +103,7 @@ The groups $D_4$ and $Q_8$ have the same sizes, and yet they are not isomorphic:
 
 ## Conjugates of a subgroup
 
-For a subgroup $H$ one asks which $g$ satisfy $gHg^{-1} = H$. These form a subgroup too, the *normaliser* $N_G(H)$. It contains $H$. Here $g$ need not commute with the elements of $H$. It may exchange them among themselves.
+The conjugates of a subgroup $H$ are the subgroups $gHg^{-1}$. Here one asks which $g$ satisfy $gHg^{-1} = H$. These form a subgroup too, the *normaliser* $N_G(H)$. It contains $H$. Here $g$ need not commute with the elements of $H$. It may exchange them among themselves.
 
 :::atom grp.cosets.conjugates-of-subgroup-count | The same count for subgroups
 Let $H$ be a subgroup of a group $G$. The map $g\,N_G(H) \mapsto gHg^{-1}$ is a bijection from the left cosets of the normaliser to the conjugates of $H$. So $H$ has $[G : N_G(H)]$ conjugates. If $[G : H]$ is finite, their number divides it.
@@ -98,7 +111,9 @@ Let $H$ be a subgroup of a group $G$. The map $g\,N_G(H) \mapsto gHg^{-1}$ is a 
 
 The reason is the same: $G$ acts on its subgroups by conjugation, and $N_G(H)$ is the stabiliser of $H$. As $H \le N_G(H) \le G$, the index of $H$ is the product $[G : N_G(H)]\,[N_G(H) : H]$.
 
-So $H$ has at most $[G : H]$ conjugates. A large subgroup has few of them.
+So $H$ has at most $[G : H]$ conjugates, if this index is finite. A large subgroup has few of them.
+
+::drills normaliser
 
 :::pause
 Let $G$ be finite with $|G| = 60$, and let $H$ be a subgroup with $12$ elements. Can the conjugates of $H$ together contain all $60$ elements?
@@ -114,21 +129,27 @@ Let $G$ be finite and $H$ a subgroup with $H \neq G$. All conjugates of $H$ toge
 There are at most $[G : H]$ conjugates. Each has $|H|$ elements, and one of them is $e$. So besides $e$ they have together at most $[G : H](|H| - 1) = |G| - [G : H]$ elements. With $e$ this is $|G| - [G : H] + 1$. As $H \neq G$, the index is at least $2$, so this number is smaller than $|G|$.
 :::
 
-So it is only [the one common element][^petals] that decides. If the conjugates had nothing in common, the count would not exclude that they fill the group.
+If there are as many as $[G : H]$ conjugates, it is [the one common element][^petals] that decides. If they had nothing in common, the count would not exclude that they fill the group.
 
 [^petals]: ![petals]
-  Conjugates of a subgroup $H$ of a finite group $G$. All of them contain $e$, and two of them may have even more in common.
+  Conjugates of a subgroup $H$ of a finite group $G$. Each petal is one of them. All of them contain $e$, and two of them may have even more in common.
+
+:::recall guess
+What did you expect, and what did you want to count?
+:::
+
+::drills union
 
 ## Without fixed points
 
 There is a second way to say this. It is about actions.
 
-Suppose that a finite group moves the points of a set, and that it can carry each point to each other one. We then say that it acts *transitively*. Is there one element that moves all points at once?
+Suppose that a finite group moves the points of a set, and that it can carry any point to any other. We then say that it acts *transitively*. Is there one element that moves all points at once?
 
 :::pause
 Take the rotations of a cube, acting on the four long diagonals. Find a rotation that carries no diagonal to itself.
 +++
-A quarter turn about the vertical axis does so. It carries each upper corner to the next one, and with it the diagonal that begins there.
+A quarter turn about the vertical axis does so. It carries each upper corner to the next one, and with it the diagonal that begins there. Each of the four diagonals has exactly one upper corner.
 :::
 
 :::atom grp.actions.derangement-exists | An element that moves every point
@@ -136,17 +157,19 @@ Let a finite group $G$ act transitively on a set $X$ with at least two points. T
 :::
 
 :::atom grp.actions.derangement-exists.proof-average-one-and-the-identity-fixes-more | Someone is below the average
-The number of orbits is [the average number of fixed points][^average]. There is one orbit, so the average is $1$. The identity fixes all points, and these are at least two. So it lies above the average. Then some other element must lie below it. The only number of points below $1$ is $0$.
+The set $X$ is one orbit of a finite group, so it is finite. The number of orbits is [the average number of fixed points][^average]. There is one orbit, so the average is $1$. The identity fixes all points, and these are at least two. So it lies above the average. Then some other element must lie below it. The only number of points below $1$ is $0$.
 :::
 
 [^average]: ![average]
   The $24$ elements of $S_4$, sorted by the number of points among $1, 2, 3, 4$ that they fix. The lighter dot is the identity. The average is $1$.
 
-What has this to do with conjugates? Let $H$ be the stabiliser of a point $x$. Then $gHg^{-1}$ is the stabiliser of $g \cdot x$, for $k$ fixes $g \cdot x$ exactly when $g^{-1}kg$ fixes $x$. As the action is transitive, the conjugates of $H$ are the stabilisers of all the points. So an element lies in some conjugate of $H$ exactly when it fixes some point. And $H \neq G$ says that there are at least two points. So the two theorems say the same.
+What has this to do with conjugates? Let $H$ be the stabiliser of a point $x$. Then $gHg^{-1}$ is the stabiliser of $g \cdot x$, for $k$ fixes $g \cdot x$ exactly when $g^{-1}kg$ fixes $x$. As the action is transitive, the conjugates of $H$ are the stabilisers of all the points. So an element lies in some conjugate of $H$ exactly when it fixes some point. And $H \neq G$ says that there are at least two points.
 
-And one can go back too: each subgroup $H$ is the stabiliser of a point in a transitive action, namely of the coset $H$ among the left cosets of $H$.
+One can go back too. Let $G$ act on the left cosets of any subgroup $H$ by $g \cdot aH = gaH$. This action is transitive, and $H$ is the stabiliser of the coset $H$. So the two theorems say the same.
 
 So we have two proofs of one fact. The first counts elements of subgroups and uses that $e$ is common to all. The second takes an average and uses that $e$ fixes too much. In both, the identity uses up more than its share: it is counted once for every conjugate, or for every point.
+
+::drills moves-everything
 
 ## Why the ball is different
 
@@ -158,12 +181,12 @@ The group of the rotations of a ball is filled by the conjugates of one subgroup
 Let $G$ be the group $GL_2(\mathbb{C})$ of the invertible $2 \times 2$ matrices with complex entries, and let $B$ be the subgroup of the upper triangular ones. This is not all of $G$, so it is a *proper* subgroup. Each matrix $M$ in $G$ has an eigenvector $v$. Choose a basis whose first vector is $v$. In this basis $M$ becomes an upper triangular matrix. So $M = PTP^{-1}$ with $T$ in $B$, where $P$ has the basis vectors as its columns. So $M$ lies in $PBP^{-1}$.
 :::
 
-The number $[G : B](|B| - 1) + 1$ has no meaning here, and so nothing can be concluded from it.
+For an infinite group the count does not give a number smaller than $|G|$, and so nothing can be concluded from it.
 
 :::atom grp.actions.false-derangement-in-infinite-groups | The same for actions
 *"If a group acts transitively on a set with at least two elements, some element of the group fixes no point."*
 
-The same group acts on the lines through $0$ in $\mathbb{C}^2$. It can carry each line to each other one. But each matrix has an eigenvector, and so it carries the line of this vector to itself.
+The same group acts on the lines through $0$ in $\mathbb{C}^2$. It can carry any line to any other. But each matrix has an eigenvector, and so it carries the line of this vector to itself.
 :::
 
 :::pause
@@ -172,18 +195,30 @@ Where do these examples break if one takes real numbers instead of complex ones?
 A real $2 \times 2$ matrix need not have a real eigenvector. A quarter turn of the plane carries no line through $0$ to itself. So it lies in no conjugate of the group of the upper triangular matrices.
 :::
 
-This can happen only if the index is infinite. It is not enough that the group is. If $H \neq G$ has a finite index $n$, some element still lies in no conjugate of $H$, however large $G$ is. For $G$ permutes the $n$ cosets of $H$, and only finitely many different permutations occur. They form a finite group that acts transitively on at least two points. So some $g$ moves every coset, and such a $g$ lies in no conjugate of $H$.
+The conjugates of a proper subgroup can fill a group only if the index of the subgroup is infinite. It is not enough that the group is infinite. If $H \neq G$ has a finite index $n$, some element still lies in no conjugate of $H$, however large $G$ is. For $G$ permutes the $n$ cosets of $H$, and only finitely many different permutations occur. They form a finite group that acts transitively on at least two points. So some $g$ moves every coset, and such a $g$ lies in no conjugate of $H$. For the ball the index is infinite, since the vertical axis can be carried to infinitely many others.
 
 ## What to take with you
 
-- If you want to know how many conjugates something has, ask what commutes with it, or what leaves it as a whole where it is. The index is the answer.
+- If you want to know how many conjugates something has, ask what commutes with it, or what leaves it as a whole where it is. These elements form a subgroup, and its index is the answer.
 - In a finite group, a small class means a large centraliser, and the other way round.
 - If several finite sets share an element, their union has fewer elements than their sizes add up to.
-- If the average of some of the numbers $0, 1, 2, \ldots$ is $1$ and one of them is larger, some other one is $0$.
+- If finitely many of the numbers $0, 1, 2, \ldots$, repeated or not, have the average $1$, and one of them is larger than $1$, then another one is $0$.
+
+:::write whole-proof proof | Too few, with nothing in front of you
+Let $H$ be a subgroup of a finite group $G$ with $H \neq G$. Prove that some element of $G$ lies in no conjugate $gHg^{-1}$. Say where you use that $G$ is finite.
++++ hint
+How many conjugates are there at most? Which element do they all contain?
++++
+If $g' = gh$ with $h$ in $H$, then $g'Hg'^{-1} = ghHh^{-1}g^{-1} = gHg^{-1}$. So the conjugate depends only on the left coset $gH$, and there are at most $[G : H]$ conjugates.
+
+Each has $|H|$ elements, and one of them is $e$. So together they have at most $[G : H](|H| - 1) + 1 = |G| - [G : H] + 1$ elements. As $H \neq G$, the index is at least $2$, and this number is smaller than $|G|$.
+
+That $G$ is finite was used in the counting. For an infinite group such a count does not come out smaller than $|G|$.
+:::
 
 ## Problems
 
-In the second problem $V$ is a subgroup with four elements, and to sort subgroups into classes means to put conjugate subgroups together. In the third one, $gHg^{-1} \subseteq H$ is not the same as $gHg^{-1} = H$ from the start.
+In the second problem, to sort the given subgroups into classes means to say which of them are conjugate to each other. Here $\langle a \rangle$ is the subgroup of the powers of $a$.
 
 ::problem x.grp.cosets.centre-and-centralisers.21
 

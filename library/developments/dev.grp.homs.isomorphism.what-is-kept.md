@@ -14,15 +14,22 @@ assumes:
 
 Here are three groups with six elements.
 
-The first consists of the symmetries of an equilateral triangle, three rotations and three reflections. The second consists of the permutations of $1$, $2$ and $3$. The third consists of all invertible $2 \times 2$ matrices whose entries are $0$ and $1$, where one calculates with $1 + 1 = 0$:
+The first consists of the symmetries of an equilateral triangle, three rotations and three reflections. The second is the group $S_3$ of the permutations of $1$, $2$ and $3$. The third consists of all invertible $2 \times 2$ matrices whose entries are $0$ and $1$, where one calculates with $1 + 1 = 0$:
 
 $$\begin{pmatrix} 1 & 0 \\ 0 & 1 \end{pmatrix}, \begin{pmatrix} 1 & 1 \\ 0 & 1 \end{pmatrix}, \begin{pmatrix} 1 & 0 \\ 1 & 1 \end{pmatrix}, \begin{pmatrix} 0 & 1 \\ 1 & 0 \end{pmatrix}, \begin{pmatrix} 1 & 1 \\ 1 & 0 \end{pmatrix}, \begin{pmatrix} 0 & 1 \\ 1 & 1 \end{pmatrix}.$$
 
-One is about motions, one about arrangements and one about matrices. As sets they have nothing in common. And yet one may suspect that they are one and the same group in three costumes. What would this mean, and how could one find out?
+One is about motions, one about arrangements and one about matrices. As sets they have nothing in common. Could they still be one and the same group in three costumes? What would this mean, and how could one find out?
+
+:::write guess short | A guess
+Are these three groups the same, up to the names of their elements? What would convince you that two of them are, and what would convince you that they are not?
+:::
 
 ## The same up to names
 
-Suppose that we write down the multiplication table of the triangle group, and then replace each symmetry by one of the six permutations, a different one for each. If the result is the multiplication table of the permutations, then the two groups differ only in the names of their elements.
+Suppose that we write down the multiplication table of the triangle group, and then replace each symmetry by one of the six permutations, a different one for each. If the result is the multiplication table of the permutations, perhaps with the rows and columns in another order, then the two groups [differ only in the names][^tables] of their elements.
+
+[^tables]: ![tables]
+  On the left $0, 1, 2, 3$ with addition modulo $4$. On the right $1, 2, 4, 3$ with multiplication modulo $5$. Each kind of mark stands for one element. The names differ, and the pattern is the same.
 
 Call the replacement $f$. In the first table the product of $a$ and $b$ is $ab$, and after the replacement $f(ab)$ stands there. In the second table the product of $f(a)$ and $f(b)$ should stand there. So what we want is $f(ab) = f(a)f(b)$.
 
@@ -34,7 +41,7 @@ Let $G$ and $H$ be groups. A map $f \colon G \to H$ is a *homomorphism* if $f(ab
 An *isomorphism* is a homomorphism that is a bijection. Two groups $G$ and $H$ are *isomorphic*, written $G \cong H$, if there is an isomorphism from $G$ to $H$.
 :::
 
-A group has more than products. It has a neutral element and inverses. Did we forget to ask that they are kept?
+A group has more than products. It has a neutral element, which we write $e$ in every group, and inverses. Did we forget to ask that they are kept?
 
 :::atom grp.homs.hom-preserves-structure | The rest comes by itself
 Let $f \colon G \to H$ be a homomorphism. Then $f(e) = e$, $f(a^{-1}) = f(a)^{-1}$, and $f(a^k) = f(a)^k$ for every integer $k$.
@@ -47,7 +54,7 @@ From $ee = e$ we get $f(e)f(e) = f(e)$. In the group $H$ one can cancel $f(e)$, 
 
 Then $f(a)f(a^{-1}) = f(aa^{-1}) = f(e) = e$. So $f(a^{-1})$ is the inverse of $f(a)$.
 
-For positive $k$ apply $f(ab) = f(a)f(b)$ again and again to $a \cdots a$. For negative $k$ do the same with $a^{-1}$.
+For positive $k$ apply $f(ab) = f(a)f(b)$ again and again to $a \cdots a$. For negative $k$ do the same with $a^{-1}$. For $k = 0$ it says $f(e) = e$.
 :::
 
 And if the names can be replaced in one direction, can they be replaced back?
@@ -62,7 +69,9 @@ What has to be checked? Write the two elements of $H$ as $f(a)$ and $f(b)$.
 We must check that $f^{-1}$ respects products. Let $x = f(a)$ and $y = f(b)$. Then $xy = f(a)f(b) = f(ab)$, and so $f^{-1}(xy) = ab = f^{-1}(x)f^{-1}(y)$.
 :::
 
-If one isomorphism follows another, the result is again one. So "isomorphic" behaves as "the same" should.
+If one isomorphism follows another, the result is again one, for $g(f(ab)) = g(f(a)f(b)) = g(f(a))\,g(f(b))$. So "isomorphic" behaves as "the same" should.
+
+::drills products
 
 ## Finding a map
 
@@ -73,24 +82,24 @@ A symmetry of the triangle moves the three corners. If we [number the corners][^
 [^triangle]: ![triangle]
   The dashed line is the axis of a reflection. It leaves the corner $1$ where it is and exchanges $2$ and $3$.
 
-Do different symmetries give different permutations? If two symmetries move the corners in the same way, then they move every point of the triangle in the same way. So different symmetries give different permutations. Six different permutations are all there are.
+Do different symmetries give different permutations? If two symmetries move the corners in the same way, then they move every point of the triangle in the same way, because a point is determined by its distances to the three corners. So different symmetries give different permutations. Six different permutations are all there are.
 
 :::atom grp.homs.d3-is-s3 | The triangle
 Sending each symmetry of an equilateral triangle to the permutation of its corners is an isomorphism from the group $D_3$ of these symmetries to $S_3$.
 
-For $n \ge 4$, the $2n$ symmetries of a regular $n$-gon still give different permutations of the $n$ corners, but not all permutations.
+For $n \ge 4$, the $2n$ symmetries of a regular $n$-gon still give different permutations of the $n$ corners, but not all permutations, since $2n < n!$.
 :::
 
 :::pause
 Now the matrices. Three things are needed that they permute. Which three?
 +++
-A matrix moves vectors. There are four vectors with entries $0$ and $1$. The zero vector always stays, and an invertible matrix sends no other vector to it. So it [permutes the three others][^vectors].
+A matrix moves vectors. There are four vectors with entries $0$ and $1$. The zero vector always stays, and an invertible matrix sends different vectors to different ones. So it [permutes the three others][^vectors].
 
 The product $AB$ moves a vector first by $B$ and then by $A$. So products of matrices go to products of permutations.
 :::
 
 [^vectors]: ![vectors]
-  The four vectors with entries $0$ and $1$. The three dark ones are permuted by each invertible matrix. If $1 + 1 = 0$, the sum of any two of them is the third.
+  The four vectors with entries $0$ and $1$. The three dark ones, joined by dark lines, are permuted by each invertible matrix. If $1 + 1 = 0$, the sum of any two of them is the third.
 
 :::atom grp.linear.eg-gl2-f2-is-s3 | The matrices
 Let $GL_2(\mathbb{F}_2)$ be the group of the invertible $2 \times 2$ matrices over the field $\mathbb{F}_2 = \lbrace 0, 1 \rbrace$. Sending each matrix to the permutation of the three non-zero vectors that it causes is an isomorphism to $S_3$.
@@ -99,6 +108,12 @@ Let $GL_2(\mathbb{F}_2)$ be the group of the invertible $2 \times 2$ matrices ov
 The two columns of a matrix are the vectors to which it sends $(1, 0)$ and $(0, 1)$. So if we know the permutation, we know the matrix, and different matrices give different permutations. Again there are six on both sides.
 
 So the three groups are isomorphic. Both times the plan was the same. Let the group move something, see that different elements move it differently, and count.
+
+:::recall guess
+This is what you wrote before you had a map. Did you think of one that is there for a reason?
+:::
+
+::drills moved
 
 ## One difference is enough
 
@@ -126,7 +141,7 @@ If $a^k = e$, then $f(a)^k = f(a^k) = f(e) = e$. For this $f$ need only be a hom
 
 If $f(a)^k = e$, then $f(a^k) = e = f(e)$. As $f$ sends different elements to different ones, $a^k = e$.
 
-So $a^k = e$ and $f(a)^k = e$ hold for the same numbers $k$. The smallest positive one is the order.
+So $a^k = e$ and $f(a)^k = e$ hold for the same numbers $k$. The smallest positive one is the order. If there is none, both orders are infinite.
 :::
 
 :::atom grp.homs.eg-telling-groups-apart | Told apart
@@ -138,7 +153,7 @@ In each row the two groups are [not isomorphic][^orders].
 | $\mathbb{Z}/6$ and $S_3$ | abelian | yes and no |
 | $\mathbb{Z}$ and $\mathbb{Q}$ | cyclic | yes and no |
 
-In $V$ we have $a^2 = b^2 = e$ and $ab = ba$.
+Here $\mathbb{Z}/n$ stands for the residues modulo $n$ under addition. In $V$ the four elements are different, $a^2 = b^2 = e$ and $ab = ba$.
 :::
 
 [^orders]: ![orders]
@@ -146,14 +161,16 @@ In $V$ we have $a^2 = b^2 = e$ and $ab = ba$.
 
 The groups $\mathbb{Z}$ and $\mathbb{Q}$, with addition, are both infinite and abelian, and in both only $0$ has finite order. But $\mathbb{Z}$ consists of the multiples of $1$, while $\mathbb{Q}$ does not consist of the multiples of any $q$. If $q \neq 0$, then $\frac{q}{2}$ is not among them, and $q = 0$ has no multiple but $0$.
 
-We have used that $f$ is a bijection. *A homomorphism sends the centre of $G$ into the centre of $H$.* This is false.
+::drills apart
+
+For the centre we need that $f$ reaches every element of $H$. Without this one might still believe: *A homomorphism sends the centre of $G$ into the centre of $H$.* This is false.
 
 :::atom grp.homs.false-hom-carries-centre.witness | Too few partners
 Let $G = \lbrace e, (1\,2) \rbrace$, and let $f$ send each element of $G$ to itself in $S_3$. In $G$ the element $(1\,2)$ commutes with everything. In $S_3$ it does not commute with $(1\,3)$.
 :::
 
 :::pause
-Let $z$ commute with all elements of $G$. With which elements of $H$ does $f(z)$ commute for certain? What must one ask of $f$ to get all of them?
+Let $z$ commute with all elements of $G$. With which elements of $H$ does $f(z)$ commute for certain? What is enough to ask of $f$ to get all of them?
 +++
 From $zg = gz$ we get $f(z)f(g) = f(g)f(z)$. So $f(z)$ commutes with every $f(g)$. If $f$ reaches every element of $H$, these are all.
 :::
@@ -168,7 +185,9 @@ One difference shows that two groups are not isomorphic. Does agreement show tha
 In $\mathbb{Z}/5$ the four elements other than $0$ all have order $5$. Let $f$ exchange $1$ and $2$ and leave the others. Then $f$ keeps all orders. But $f(1 + 1) = f(2) = 1$, and $f(1) + f(1) = 2 + 2 = 4$.
 :::
 
-The order is a property of one element. A homomorphism must fit for every two of them. In this example the two groups are of course isomorphic, only not by $f$. There are also groups that agree in the number of elements of each order, and are not isomorphic at all. You will find some in the last problem. So agreement in a list is not enough. A map settles it.
+The order is a property of one element. A homomorphism must fit for every two of them. Here both groups are $\mathbb{Z}/5$, so of course they are isomorphic, only not by this $f$. There are also groups that agree in the number of elements of each order, and are not isomorphic at all. You will find some in the last problem. So agreement in a list is not enough. A map settles it.
+
+::drills powers
 
 ## Carrying a group along
 
@@ -192,6 +211,8 @@ $$x * y = f\bigl(f^{-1}(x)\,f^{-1}(y)\bigr)$$
 makes $X$ a group, and $f$ an isomorphism from $G$ to it. It is the only operation on $X$ for which $f$ respects products.
 :::
 
+This way of making a group is called *transport of structure*. No law has to be checked, for each one holds in $G$ and is carried over.
+
 :::atom grp.foundations.eg-circle-operation | Rises in price
 The real numbers other than $-1$ form a group under $x * y = x + y + xy$. It is isomorphic to the group of the non-zero real numbers under multiplication.
 :::
@@ -204,23 +225,39 @@ The neutral factor is $1$, so the neutral element is $f(1) = 0$. The rise $x$ be
 For $x = \frac14$ this is $-\frac15$. The price must fall by one fifth.
 :::
 
+::drills carry
+
 The most famous example of this kind has been used for centuries. The [logarithm][^ruler] is a bijection from the positive real numbers to all real numbers, and $\log(xy) = \log x + \log y$. So multiplying positive numbers and adding real numbers are one group under two names, and to multiply one can look up, add and look back.
 
 [^ruler]: ![ruler]
-  Each number $x$ stands at the distance $\log x$ from $1$. To multiply by $2$, move the second scale until its $1$ lies under $2$. Then under $6$ lies $3$, for $6 = 2 \cdot 3$.
+  Each number $x$ stands at the distance $\log x$ from $1$. To multiply by $2$, move the second scale until its $1$ lies under $2$. Then under $6$ lies $3$, as the red line shows, for $6 = 2 \cdot 3$.
 
-:::pause
+:::pause no
 Is the group of all non-zero real numbers under multiplication isomorphic to that of all real numbers under addition?
 +++
-No. We have $(-1)^2 = 1$, so $-1$ has order $2$. In the additive group $x + x = 0$ only holds for $x = 0$, so there is no element of order $2$.
+We have $(-1)^2 = 1$, so $-1$ has order $2$. In the additive group $x + x = 0$ only holds for $x = 0$, so there is no element of order $2$.
 :::
 
 ## What to take with you
 
-- To show that two groups are the same, give a map. Look for something with the right number of parts that the group moves.
+- To show that two groups are the same, give a map. If one of them is a group of permutations of $n$ things, look for $n$ things that the other one permutes.
 - To show that they are not, find one difference that can be said with the multiplication alone.
-- A homomorphism keeps equations. To keep the order of elements it must also be injective, and to send the centre into the centre it must miss nothing in $H$. Ask each time which of these you use.
+- A homomorphism keeps equations. If it is also injective, it keeps the order of every element. If it reaches every element of $H$, it sends the centre into the centre. Ask each time which of these you use.
 - If an operation looks strange, look for a renaming that makes it familiar. Then all laws come for free.
+
+:::write whole-proof proof | Two proofs from memory
+Let $f \colon G \to H$ be an isomorphism.
+
+(a) Prove that $f^{-1}$ is a homomorphism.
+
+(b) Prove that $a$ and $f(a)$ have the same order, for each $a$ in $G$. The order may be infinite.
++++ hint
+In (a) write two elements of $H$ as $f(a)$ and $f(b)$. In (b) compare the integers $k$ with $a^k = e$ and those with $f(a)^k = e$.
++++
+(a) Let $x$ and $y$ be in $H$. Since $f$ reaches everything, $x = f(a)$ and $y = f(b)$ for some $a$ and $b$ in $G$. Then $xy = f(a)f(b) = f(ab)$. So $f^{-1}(xy) = ab = f^{-1}(x)f^{-1}(y)$.
+
+(b) From $f(e)f(e) = f(e)$ we get $f(e) = e$. And $f(a^k) = f(a)^k$ for every positive integer $k$. If $a^k = e$, then $f(a)^k = f(e) = e$. If $f(a)^k = e$, then $f(a^k) = f(e)$, and so $a^k = e$, because $f$ is injective. So the same positive integers $k$ satisfy $a^k = e$ and $f(a)^k = e$. If there are any, the smallest one is the order of both. If there are none, both orders are infinite.
+:::
 
 ## Problems
 

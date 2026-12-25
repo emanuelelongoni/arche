@@ -39,3 +39,9 @@ steps:
 - id: s3
   output: The polynomial $1-(X-c)^{q-1}$ has the value $1$ at $c$ and $0$ elsewhere.
   title: The bound is reached
+lean:
+  path: lean/Arche/Lessons/Next/N5Remainders/Values.lean
+  declaration: Arche.Lessons.Next.N5Remainders.Values.valueSum
+  scope: For a polynomial f over a field with q elements the sum of all values is -(a_(q-1) + a_(2(q-1)) + ⋯), written
+    with the terms j = 1, …, N for any N ≥ deg f, since the later coefficients are 0; the sum is 0 for deg f < q
+    - 1; and (b) with the polynomial 1 - (X - c)^(q-1). The proof adds the certified power sums as in the prose.

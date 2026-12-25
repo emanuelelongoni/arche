@@ -29,6 +29,13 @@ import Arche.Developments.OneAndAll.Claim4
 import Arche.Developments.OneAndAll.Claim5
 import Arche.Developments.OneAndAll.Claim6
 import Arche.Developments.OneAndAll.Claim7
+import Arche.Developments.OneName.Claim1
+import Arche.Developments.OneName.Claim2
+import Arche.Developments.OneName.Claim3
+import Arche.Developments.OneName.Claim4
+import Arche.Developments.OneName.Claim5
+import Arche.Developments.OneName.Claim6
+import Arche.Developments.OneName.Claim7
 import Arche.Developments.ProductFormulaAmbiguity.Check01
 import Arche.Developments.ProductFormulaAmbiguity.Check02
 import Arche.Developments.ProductFormulaAmbiguity.Check03

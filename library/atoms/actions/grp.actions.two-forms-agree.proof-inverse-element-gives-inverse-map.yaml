@@ -42,12 +42,16 @@ annotations:
 requires:
 - atom: grp.actions.action
   capability: apply
-  reason: Use the elementwise action laws to verify multiplication of the bijections and recover the same
-    action.
+  reason: Use the elementwise action laws to verify multiplication of the bijections and recover the same action.
 - atom: grp.permutations.symmetric-group
   capability: apply
-  reason: Use composition of bijections as the group multiplication and the identity map as the neutral
-    element.
+  reason: Use composition of bijections as the group multiplication and the identity map as the neutral element.
 - atom: grp.homs.hom-preserves-structure
   capability: apply
   reason: Use that the permutation-valued homomorphism sends the identity to the identity permutation.
+lean:
+  path: lean/Arche/Lessons/Catalogue/Actions/TwoFormsOfAnAction.lean
+  declaration: Arche.Lessons.Catalogue.Actions.TwoFormsOfAnAction.certificate
+  scope: All three parts, for any group and any set. Form 1 is a map satisfying the laws (A1) and (A2), form 2 a
+    homomorphism to the group of permutations; the two passages are written out as in the prose and shown to be
+    inverse to each other.

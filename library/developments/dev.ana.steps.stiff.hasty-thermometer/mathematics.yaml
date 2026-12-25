@@ -1,0 +1,62 @@
+# The mathematics that the reading states in its own prose and that no atom holds, with its certificates (R16).
+- id: m1
+  place: Note on the solution
+  claim: y(t) = a cos t + b sin t - a e^(-1000t) with a = 10^6/(10^6+1), b = 1000/(10^6+1) satisfies y' = -1000(y - cos
+    t), y(0) = 0. For t >= 0.01 one has a e^(-1000t) < 0.0001 and |y(t) - cos t| < 0.002.
+  lean:
+    path: lean/Arche/Developments/HastyThermometer/Claim1.lean
+    declaration: Arche.Developments.HastyThermometer.Claim1.certificate
+    scope: To be written.
+    status: open
+- id: m2
+  place: '"Too eager"'
+  claim: For f(t,y) = -1000(y - g(t)) two sequences of Euler's method with the same steps h have differences multiplied
+    by 1-1000h, and |1-1000h| <= 1 for h > 0 if and only if h <= 1/500. For the implicit method the factor is 1/(1+1000h).
+  lean:
+    path: lean/Arche/Developments/HastyThermometer/Claim2.lean
+    declaration: Arche.Developments.HastyThermometer.Claim2.certificate
+    scope: To be written.
+    status: open
+- id: m3
+  place: '"To walk down a valley"'
+  claim: For a differentiable U on R^n the step x -> x - h grad U(x) is a step of Euler's method for x' = -grad U(x).
+  lean:
+    path: lean/Arche/Developments/HastyThermometer/Claim3.lean
+    declaration: Arche.Developments.HastyThermometer.Claim3.certificate
+    scope: To be written.
+    status: open
+- id: m4
+  place: '"For the method with four questions r is about 2.8"'
+  claim: Let R(z) = 1+z+z^2/2+z^3/6+z^4/24. There is r with 2.78 < r < 2.79 such that for real z < 0 one has |R(z)| <= 1
+    if and only if z >= -r.
+  lean:
+    path: lean/Arche/Developments/HastyThermometer/Claim4.lean
+    declaration: Arche.Developments.HastyThermometer.Claim4.certificate
+    scope: To be written.
+    status: open
+- id: m5
+  place: Note "never points away"
+  claim: If x and w are solutions of y' = f(t,y) and <f(t,x)-f(t,w), x-w> <= 0 for all t,x,w, then |x(t)-w(t)| does not
+    increase.
+  lean:
+    path: lean/Arche/Developments/HastyThermometer/Claim5.lean
+    declaration: Arche.Developments.HastyThermometer.Claim5.certificate
+    scope: To be written.
+    status: open
+- id: m6
+  place: Pause on ten steps
+  claim: (1-50)/(1+50) = -49/51 and 0.66 < (49/51)^10 < 0.68.
+  lean:
+    path: lean/Arche/Developments/HastyThermometer/Claim6.lean
+    declaration: Arche.Developments.HastyThermometer.Claim6.certificate
+    scope: To be written.
+    status: open
+- id: m7
+  place: Problem "A step that asks where it will arrive"
+  claim: 'For a differentiable convex U on R^n: <grad U(x) - grad U(w), x-w> >= 0. If x is a minimum of U(x)+|x-z|^2/(2h),
+    h > 0, then x = z - h grad U(x) and U(x) <= U(z).'
+  lean:
+    path: lean/Arche/Developments/HastyThermometer/Claim7.lean
+    declaration: Arche.Developments.HastyThermometer.Claim7.certificate
+    scope: To be written.
+    status: open

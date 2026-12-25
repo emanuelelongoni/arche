@@ -1,0 +1,88 @@
+# The mathematics that the reading states in its own prose and that no atom holds, with its certificates (R16).
+- id: m1
+  place: '"With h = 1/10 it is after a hundred turns"'
+  claim: (1.01)^3141 > 10^13. So after 6283 steps of Euler's method with h = 1/10 the distance from 0 is multiplied by more
+    than 10^13.
+  lean:
+    path: lean/Arche/Developments/TwoPlanets/Claim1.lean
+    declaration: Arche.Developments.TwoPlanets.Claim1.certificate
+    scope: To be written.
+    status: open
+- id: m2
+  place: Pause on the six points
+  claim: The step p1 = p - q, q1 = q + p1 leads from (1,0) through (0,-1), (-1,-1), (-1,0), (0,1), (1,1) back to (1,0).
+    The form q^2+p^2+c qp has the same value at all six points if and only if c = -1.
+  lean:
+    path: lean/Arche/Developments/TwoPlanets/Claim2.lean
+    declaration: Arche.Developments.TwoPlanets.Claim2.certificate
+    scope: To be written.
+    status: open
+- id: m3
+  place: '"the calculated points stay for ever on an ellipse"'
+  claim: For 0 < h < 2 the form q^2+p^2-hqp is positive definite.
+  lean:
+    path: lean/Arche/Developments/TwoPlanets/Claim3.lean
+    declaration: Arche.Developments.TwoPlanets.Claim3.certificate
+    scope: To be written.
+    status: open
+- id: m4
+  place: '"So a calculation cannot stay on a closed curve"'
+  claim: Euler's step for the swing is linear with the determinant 1+h^2. For h != 0 there is no bounded set of positive
+    area that it maps onto itself.
+  lean:
+    path: lean/Arche/Developments/TwoPlanets/Claim4.lean
+    declaration: Arche.Developments.TwoPlanets.Claim4.certificate
+    scope: To be written.
+    status: open
+- id: m5
+  place: '"one can still go back exactly"'
+  claim: For a bijection of a set, a path that stays in a finite subset returns to its first point, and the first point
+    that comes twice is the start.
+  lean:
+    path: lean/Arche/Developments/TwoPlanets/Claim5.lean
+    declaration: Arche.Developments.TwoPlanets.Claim5.certificate
+    scope: To be written.
+    status: open
+- id: m6
+  place: '"From (1000, 0) the calculation is back"'
+  claim: On pairs of integers let p1 = p - r(q), q1 = q + r(p1), where r(x) is the integer nearest to x/10, ties going to
+    the even number. The path from (1000,0) returns for the first time after 1068 steps.
+  lean:
+    path: lean/Arche/Developments/TwoPlanets/Claim6.lean
+    declaration: Arche.Developments.TwoPlanets.Claim6.certificate
+    scope: To be written.
+    status: open
+- id: m7
+  place: '"a thousand steps forward and a thousand back"'
+  claim: A step of Euler's method for the swing with h followed by one with -h multiplies by 1+h^2, and 1.105 < (1+10^-4)^1000
+    < 1.1052.
+  lean:
+    path: lean/Arche/Developments/TwoPlanets/Claim7.lean
+    declaration: Arche.Developments.TwoPlanets.Claim7.certificate
+    scope: To be written.
+    status: open
+- id: m8
+  place: '"Leapfrog"'
+  claim: For any maps a and b the leapfrog step with -h is inverse to the leapfrog step with h.
+  lean:
+    path: lean/Arche/Developments/TwoPlanets/Claim8.lean
+    declaration: Arche.Developments.TwoPlanets.Claim8.certificate
+    scope: To be written.
+    status: open
+- id: m9
+  place: '"Look at the triangle"'
+  claim: In the plane let each step be a change of speed by a multiple of the place followed by a drift, possibly in two
+    halves as in leapfrog. Then all triangles with the corners 0, q_k, q_(k+1) have the same area.
+  lean:
+    path: lean/Arche/Developments/TwoPlanets/Claim9.lean
+    declaration: Arche.Developments.TwoPlanets.Claim9.certificate
+    scope: To be written.
+    status: open
+- id: m10
+  place: Problem "Back after six steps"
+  claim: 'For M with the rows (1-h^2, h), (-h, 1): M^6 = 1 for h = 1 and M^4 = 1 for h = sqrt 2.'
+  lean:
+    path: lean/Arche/Developments/TwoPlanets/Claim10.lean
+    declaration: Arche.Developments.TwoPlanets.Claim10.certificate
+    scope: To be written.
+    status: open

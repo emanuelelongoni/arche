@@ -1,0 +1,56 @@
+# What the reader works on alone at the end of the inquiry. The format is in README.md.
+- id: foxes-and-hares
+  title: Foxes and hares
+  question: |-
+    Let $x$ be the number of hares and $y$ the number of foxes, both measured in suitable units. Hares multiply and are eaten, foxes starve and eat:
+    $$x' = x\,(1 - y), \qquad y' = y\,(x - 1) .$$
+
+    1. Start at $x = 2$, $y = 1$ and calculate a long time with Euler's method. Draw the points $(x, y)$. What happens?
+    2. Show that $x - \ln x + y - \ln y$ does not change along a true motion. What does this say about the paths?
+    3. The step made of two shears needs a law of the form $q' = a(p)$, $p' = b(q)$. Ours is not of this form. Find new coordinates in which it is.
+    4. Calculate with that step. What do you see now? Which of your observations can you prove, and which are only seen?
+    5. Biologists say that over a full turn the average number of hares is the same as in the state in which nothing changes. Prove it for the true motion. Is there an exact version for a calculated motion that returns to its start?
+  good:
+    - "The new coordinates are found by a reason and not only guessed, and the law is written out in them."
+    - "Part 4 keeps apart what is proved and what a drawing suggests."
+    - "Part 5 adds up the steps of one turn and lets the changes cancel."
+  note: |-
+    Two checks. With $h = 0.1$ one step of Euler's method leads from $(2, 1)$ to $(2, 1.1)$, and the number of part 2 grows from about $2.307$ to about $2.312$. The step made of shears leads to about $(1.979, 1.105)$, if the foxes move first.
+  why: |-
+    *The right coordinates show what is kept.* The law of Lotka and Volterra looks nothing like a swing. In other coordinates it has the same structure, and the same simple step works. Finding such coordinates is often the main part of the work.
+- id: a-ladder-of-answers
+  title: A ladder of answers
+  question: |-
+    Euler's method for $y' = y$, $y(0) = 1$ gives $z_n = \bigl(1 + \frac1n\bigr)^n$ at the time $1$. Two poor answers can be combined into a good one. How far can this be driven?
+
+    1. Suppose that $z_n = e + \frac{c_1}{n} + \frac{c_2}{n^2} + \cdots$. From $z_n$ and $z_{2n}$ make a number $w_n$ in which the term with $\frac1n$ is gone.
+    2. What does the error of $w_n$ begin with now? Combine $w_n$ and $w_{2n}$ in the same way. How does it go on?
+    3. Calculate $z_1, z_2, z_4, z_8$ by hand or with a simple calculator and build the whole ladder. How good is the last number? Compare the number of steps with what Euler's method alone would need.
+    4. For a symmetric step the error contains only even powers of $\frac1n$. How do the weights change?
+    5. When does the ladder deceive you? Think of rounding, and of a law whose solution has a corner.
+  good:
+    - "The weights are derived for each level, and they add up to $1$."
+    - "The assumption of part 1 is named as an assumption, and it is said for which $z_n$ it was checked or proved."
+    - "Part 5 contains an example with numbers."
+  note: |-
+    Two checks. From $z_1 = 2$, $z_2 = 2.25$ and $z_4 \approx 2.4414$ one gets $w_1 = 2.5$ and $w_2 \approx 2.6328$, and on the next level about $2.6771$. In part 4 the first weights are $\frac43$ and $-\frac13$.
+  why: |-
+    *Knowing the form of an error is worth more than making it small.* The idea is due to Lewis Fry Richardson, and in another form it is much older: the number $\pi$ was calculated from polygons in this way.
+- id: a-lock-made-of-pushes
+  title: A lock made of pushes
+  question: |-
+    A message is cut into two halves $q$ and $p$, each a row of $n$ zeros and ones. Halves are added place by place, with $1 + 1 = 0$. A secret key gives functions $F_1, F_2, \dots$ from halves to halves, which can be as wild as one likes. One round leads from $(q, p)$ to $(q + F_k(p),\ p)$, and after each round the two halves change places.
+
+    1. Show that whoever knows the key can undo all rounds, even if no $F_k$ has an inverse. Which fact about calculated motions is this?
+    2. Why is one round useless as a lock? What does an observer learn after two rounds, if they may choose messages and see the results?
+    3. Take $n = 2$ and invent three functions. Write the three rounds as a permutation of the $16$ messages, and find its cycles.
+    4. For $n \ge 2$ every map $(q, p) \mapsto (q + F(p), p)$ is an even permutation of all messages. Prove it. What about $n = 1$?
+    5. Could an observer who knows the results for all messages but two find out something from this? How much is it worth in practice?
+  good:
+    - "In part 1 the way back is written down, and it uses the $F_k$ only forwards."
+    - "In part 2 there is a test by which one can tell two rounds from a permutation chosen at random."
+    - "Part 4 counts exchanges for one fixed $p$ and says where $n \\ge 2$ is used."
+  note: |-
+    Two checks. For a fixed $p$ with $F(p) \ne 0$ the map $q \mapsto q + F(p)$ consists of $2^{n-1}$ exchanges. For $n = 1$ and $F(p) = p$ the map exchanges only $(0, 1)$ and $(1, 1)$, so it is odd.
+  why: |-
+    *The same step in another world.* What lets a planet run backwards lets a message be read again. The design is due to Horst Feistel, and the cipher DES, for decades a standard, was built in this way.

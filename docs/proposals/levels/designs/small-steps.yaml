@@ -8,6 +8,7 @@ readings:
   - id: do-small-errors-stay-small
     question: Do many small errors stay small?
     role: spine
+    exists: dev.ana.steps.order.two-and-a-half
     answer: >-
       In a bounded time, yes. Each step makes a new error, and the law of change can enlarge an old one only by a bounded factor. There are as many steps as one over the step size, so one power of the step size is lost between a single step and the whole way. If the direction is taken in the middle of the step, the error of the whole way has the square of the step size. With rounding, steps that are too small do harm again.
     opening: >-
@@ -34,6 +35,7 @@ readings:
   - id: why-more-memory-can-hurt
     question: Why can a more exact rule give nonsense?
     role: spine
+    exists: dev.ana.steps.memory.minus-five
     answer: >-
       Because a rule that uses old values is also a recursion of its own. It has solutions that have nothing to do with the law of change. If one of them grows from step to step, it swallows everything, and smaller steps only give it more time. The equation in which nothing changes shows this. A method of this kind leads to the true motion exactly if it is right for constant and for uniform motion and if its own recursion cannot grow.
     opening: >-
@@ -61,6 +63,7 @@ readings:
   - id: when-steps-must-be-tiny
     question: Why must some steps be tiny although nothing happens?
     role: spine
+    exists: dev.ana.steps.stiff.hasty-thermometer
     answer: >-
       Because the method feels a fast motion that is not there any more. If a deviation from the solution would vanish quickly, one explicit step overshoots, and the deviation becomes larger with the other sign. One step of an explicit method multiplies by a polynomial, and no polynomial can stay small far away. If one asks for the direction at the end of the step, an equation has to be solved, but two calculated motions then never move apart when two true ones do not.
     opening: >-
@@ -86,6 +89,7 @@ readings:
   - id: what-must-step-keep
     question: What must a step not lose?
     role: spine
+    exists: dev.ana.steps.kept.two-planets
     answer: >-
       Whatever the motion keeps for ever. A swing calculated by Euler's method spirals outwards, and by the implicit one inwards. If one changes the speed first and uses the new speed at once for the place, each step is made of two shears. It keeps areas, it can be undone, and the calculated swing stays on an ellipse for all times. If only what is added is rounded, each step even permutes the points of a grid, and one can go back exactly.
     opening: >-
@@ -113,6 +117,7 @@ readings:
   - id: when-motions-take-turns
     question: What is lost when two motions take turns?
     role: tangent
+    exists: dev.ana.steps.turns.into-the-gap
     answer: >-
       Only what lies in the order. If two linear motions are done one after the other for a short time, the result differs from their common motion by half of their commutator times the square of the time. In many short turns this error goes to zero. If the turns are arranged like a palindrome, it goes to zero faster. And if there is no error at all, the two motions commute.
     opening: >-

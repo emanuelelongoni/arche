@@ -1,0 +1,165 @@
+owner: dev.ana.steps.kept.two-planets
+piles:
+- name: swing
+  title: One letter makes the difference
+  show: 2
+  place: after "a small error that adds up"
+  note: '*Old speed or new speed?* Do the two lines in their order, and use each new number at once where the rule says
+    so. A drawing on squared paper helps.'
+  items:
+  - id: dev.ana.steps.kept.two-planets/go-round
+    marks: {purpose: step-by-hand, capability: apply, about: [ana.steps.oscillator], needs: [], world: a swing, load: 1,
+      belief: One uses the old speed for the place.}
+    form: numbers
+    question: Start at $q = 2$, $p = 1$ and repeat $p_1 = p - q$, $q_1 = q + p_1$, which is the better step with $h = 1$.
+    rows:
+    - $q$ after one step
+    - $p$ after one step
+    - $q$ after two steps
+    - $q$ after three steps
+    answer:
+    - 1
+    - -1
+    - -1
+    - -2
+    explanation: The points $(q, p)$ are $(2, 1)$, $(1, -1)$, $(-1, -2)$, $(-2, -1)$. After three steps one is exactly opposite
+      to the start, so after six steps one is back. The value of $q^2 + p^2 - qp$ is $3$ at each of them.
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/TwoPlanets.lean
+      declaration: Arche.Drills.Items.TwoPlanets.go_round
+      scope: To be written.
+  - id: dev.ana.steps.kept.two-planets/slow-growth
+    marks: {purpose: growth-each-step, capability: apply, about: [ana.steps.oscillator], needs: [], world: a swing, load: 2,
+      belief: One percent for each step can be neglected.}
+    form: choice
+    question: A swing is calculated by Euler's method with $h = \frac{1}{10}$, so $q^2 + p^2$ is multiplied by $1.01$ in
+      each step. The factor after $n$ steps is $1.01^n$. After how many steps is it for the first time greater than $1000$?
+    options:
+    - Between $60$ and $80$
+    - Between $600$ and $800$
+    - Between $6000$ and $8000$
+    - Never
+    notes:
+    - $1.01^{70}$ is about $2$.
+    - ''
+    - The factor is then already greater than $10^{25}$.
+    - It grows by a fixed factor in each step.
+    answer: 1
+    explanation: We need $n > \frac{\ln 1000}{\ln 1.01} \approx \frac{6.908}{0.00995} \approx 694$. That is about eleven
+      turns, since a turn takes about $63$ steps.
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/TwoPlanets.lean
+      declaration: Arche.Drills.Items.TwoPlanets.slow_growth
+      scope: To be written.
+- name: no-loss
+  title: Can one go back?
+  show: 4
+  place: after the comparison with Euler's method
+  note: '*What is still there?* A step can be undone if what was added can be calculated again from what one has now. On
+    a grid it must also reach every point.'
+  items:
+  - id: dev.ana.steps.kept.two-planets/which-keep-area
+    marks: {purpose: shears-keep-area, capability: recognise, about: [ana.steps.shears], needs: [], world: maps of the plane,
+      load: 2, belief: Only linear shears keep areas.}
+    form: choice
+    many: true
+    question: Which maps of the plane keep all areas, for every number $h > 0$?
+    options:
+    - $(q, p) \mapsto (q + hp,\ p)$
+    - $(q, p) \mapsto (q + hp,\ p - hq)$
+    - $(q, p) \mapsto (q + hp_1,\ p_1)$ with $p_1 = p - hq^3$
+    - $(q, p) \mapsto \bigl((1 + h)q,\ \frac{p}{1 + h}\bigr)$
+    notes:
+    - ''
+    - Calculate the determinant.
+    - ''
+    - ''
+    answer:
+    - 0
+    - 2
+    - 3
+    explanation: The first is a shear. The second has the determinant $1 + h^2$. The third is a shear followed by a shear,
+      although it is not linear. The fourth multiplies one direction by $1 + h$ and divides the other by it.
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/TwoPlanets.lean
+      declaration: Arche.Drills.Items.TwoPlanets.which_keep_area
+      scope: To be written.
+  - id: dev.ana.steps.kept.two-planets/which-permute
+    marks: {purpose: undo-a-rounded-step, capability: recognise, about: [ana.steps.rounded], needs: [], world: a grid, load: 2,
+      belief: Rounding always loses something.}
+    form: choice
+    many: true
+    question: Here $[x]$ is the greatest whole number that is at most $x$. Which maps are bijections of the set of all pairs
+      $(q, p)$ of whole numbers?
+    options:
+    - $(q, p) \mapsto (q + [\frac{p}{10}],\ p)$
+    - $(q, p) \mapsto ([\frac q2],\ p)$
+    - $(q, p) \mapsto (q,\ p + q^2)$
+    - $(q, p) \mapsto (2q,\ p)$
+    notes:
+    - ''
+    - Compare $q = 0$ and $q = 1$.
+    - ''
+    - Is every point reached?
+    answer:
+    - 0
+    - 2
+    explanation: In the first map $p$ is still there, so one can subtract $[\frac{p}{10}]$ again. In the third one $q$ is
+      still there. The second map sends $(0, 0)$ and $(1, 0)$ to the same point. The fourth one never reaches a point with
+      an odd first number.
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/TwoPlanets.lean
+      declaration: Arche.Drills.Items.TwoPlanets.which_permute
+      scope: To be written.
+  - id: dev.ana.steps.kept.two-planets/all-back
+    marks: {purpose: cycles-of-a-step, capability: apply, about: [ana.steps.rounded], needs: [], world: a finite grid, load: 1,
+      belief: All points return after as many steps as there are points.}
+    form: numbers
+    question: A rounded step is a bijection of a finite set of $12$ grid points. Its cycles have the lengths $3$, $4$ and
+      $5$.
+    rows:
+    - Steps until a point of the cycle of length $4$ is back
+    - Least number of steps after which all points are back at once
+    - Number of points that go to a given point in one step
+    answer:
+    - 4
+    - 60
+    - 1
+    explanation: A point in a cycle of length $4$ returns after $4$ steps. All points are back at the same time after a
+      number of steps that $3$, $4$ and $5$ divide, and the least one is $60$. In a bijection each point has exactly one
+      that leads to it.
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/TwoPlanets.lean
+      declaration: Arche.Drills.Items.TwoPlanets.all_back
+      scope: To be written.
+  - id: dev.ana.steps.kept.two-planets/sweep
+    marks: {purpose: equal-areas, capability: apply, about: [x.ana.steps.areas], needs: [], world: a planet, load: 2, belief: The
+        areas agree only for short steps.}
+    form: numbers
+    question: The sun stands at $(0, 0)$, the planet at $q_0 = (2, 0)$ with the speed $p_0 = (0, 3)$. In each step first
+      the speed becomes $p - q$, and then the place becomes $q + p$ with the new speed $p$. Find $q_1$, $q_2$, and twice
+      the area of the triangle with the corners $(0,0)$, $q_1$, $q_2$.
+    rows:
+    - First coordinate of $q_1$
+    - Second coordinate of $q_1$
+    - First coordinate of $q_2$
+    - Second coordinate of $q_2$
+    - Twice the area
+    answer:
+    - 0
+    - 3
+    - -2
+    - 3
+    - 6
+    explanation: 'The speed becomes $(-2, 3)$, so $q_1 = (0, 3)$. Then it becomes $(-2, 0)$, and $q_2 = (-2, 3)$. Twice
+      the area is $|0 \cdot 3 - 3 \cdot (-2)| = 6$. It is the same for the first triangle: $2 \cdot 3 - 0 \cdot 0 = 6$.'
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/TwoPlanets.lean
+      declaration: Arche.Drills.Items.TwoPlanets.sweep
+      scope: To be written.

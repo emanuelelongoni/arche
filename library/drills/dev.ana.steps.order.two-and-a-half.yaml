@@ -1,0 +1,165 @@
+owner: dev.ana.steps.order.two-and-a-half
+piles:
+- name: whole-way
+  title: Counting errors
+  show: 2
+  place: after "q^k <= e^{LT}"
+  note: '*Two questions for each step.* What does it add, and what does it do to what is already there? If old errors are
+    only carried along, one multiplies by the number of steps.'
+  items:
+  - id: dev.ana.steps.order.two-and-a-half/add-them-up
+    marks: {purpose: one-power-lost, capability: apply, about: [ana.steps.one-step], needs: [], world: a law without y,
+      load: 1, belief: The error at the end is as small as the error of one step.}
+    form: numbers
+    question: For a law $y' = g(t)$ an old error is carried on without any change. A method with steps of length $h$ makes
+      a new error of at most $h^3$ in each step. The bound for the whole error is one divided by which number?
+    rows:
+    - Up to the time $1$ with $h = \frac{1}{10}$
+    - Up to the time $1$ with $h = \frac{1}{100}$
+    - Up to the time $4$ with $h = \frac{1}{10}$
+    answer:
+    - 100
+    - 10000
+    - 25
+    explanation: Up to the time $T$ there are $\frac Th$ steps, so the errors add up to at most $\frac Th \cdot h^3 = Th^2$.
+      This is $\frac{1}{100}$, then $\frac{1}{10\,000}$, and $\frac{4}{100} = \frac{1}{25}$.
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/TwoAndAHalf.lean
+      declaration: Arche.Drills.Items.TwoAndAHalf.add_them_up
+      scope: To be written.
+  - id: dev.ana.steps.order.two-and-a-half/two-starts
+    marks: {purpose: old-errors-grow, capability: apply, about: [ana.steps.one-step], needs: [], world: any law with a bound,
+      load: 2, belief: Distances always grow.}
+    form: choice
+    many: true
+    question: Let $|f(x) - f(w)| \le 2|x - w|$ for all real $x$ and $w$. From two starts at the distance $d > 0$ one calculates
+      with Euler's method and $h = \frac{1}{10}$. What follows for every such $f$?
+    options:
+    - After one step the distance is at most $1.2\,d$.
+    - After ten steps it is at most $3d$.
+    - After ten steps it is at most $e^2d$.
+    - After ten steps it is at least $d$.
+    notes:
+    - ''
+    - Try $f(y) = 2y$.
+    - ''
+    - Try $f(y) = -2y$.
+    answer:
+    - 0
+    - 2
+    explanation: One step multiplies the distance by at most $1 + \frac{2}{10} = 1.2$, and ten steps by at most $1.2^{10}
+      \le e^2$. For $f(y) = 2y$ the factor is exactly $1.2^{10} \approx 6.2$, so $3$ is too small. For $f(y) = -2y$ each
+      step multiplies by $0.8$, and the distance becomes smaller.
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/TwoAndAHalf.lean
+      declaration: Arche.Drills.Items.TwoAndAHalf.two_starts
+      scope: To be written.
+- name: order
+  title: What a step does
+  show: 3
+  place: after the statement on the number of questions
+  note: '*A step by hand.* In the midpoint method the half step is only for asking. The full step starts from the old value
+    again. For the order, compare the factors by which the step and the error have become smaller.'
+  items:
+  - id: dev.ana.steps.order.two-and-a-half/one-step-by-hand
+    marks: {purpose: carry-out-a-step, capability: apply, about: [ana.steps.midpoint, ana.approx.euler-method], needs: [],
+      world: two laws, load: 2, belief: The full step begins at the point in the middle.}
+    form: numbers
+    question: Carry out one step from the given value $y$.
+    rows:
+    - $y' = y$, $y = 8$, $h = \frac12$, Euler
+    - $y' = y$, $y = 8$, $h = \frac12$, midpoint
+    - $y' = y^2$, $y = 2$, $h = 1$, Euler
+    - $y' = y^2$, $y = 2$, $h = 1$, midpoint
+    answer:
+    - 12
+    - 13
+    - 6
+    - 18
+    explanation: 'Euler''s method: $8 + \frac12 \cdot 8 = 12$. For the midpoint method the point for asking is $8 + \frac14
+      \cdot 8 = 10$, so the result is $8 + \frac12 \cdot 10 = 13$. For $y'' = y^2$: $2 + 4 = 6$ in Euler''s method. The
+      point for asking is $2 + \frac12 \cdot 4 = 4$, and the result is $2 + 16 = 18$.'
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/TwoAndAHalf.lean
+      declaration: Arche.Drills.Items.TwoAndAHalf.one_step_by_hand
+      scope: To be written.
+  - id: dev.ana.steps.order.two-and-a-half/read-off-order
+    marks: {purpose: read-off-order, capability: apply, about: [ana.steps.one-step], needs: [], world: four methods, load: 1,
+      belief: The order is the factor by which the error falls.}
+    form: numbers
+    question: For four methods the error at a fixed time is exactly a constant times $h^p$. Find $p$ from two errors.
+    rows:
+    - $h$ is halved, and $0.08$ becomes $0.01$
+    - $h$ is halved, and $0.08$ becomes $0.02$
+    - $h$ is divided by $3$, and $0.3$ becomes $0.1$
+    - $h$ is divided by $3$, and $0.81$ becomes $0.01$
+    answer:
+    - 3
+    - 2
+    - 1
+    - 4
+    explanation: 'If $h$ is halved, the error is divided by $2^p$: $\frac{0.08}{0.01} = 8 = 2^3$ and $\frac{0.08}{0.02}
+      = 4 = 2^2$. If $h$ is divided by $3$, the error is divided by $3^p$: $\frac{0.3}{0.1} = 3$ and $\frac{0.81}{0.01}
+      = 81 = 3^4$.'
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/TwoAndAHalf.lean
+      declaration: Arche.Drills.Items.TwoAndAHalf.read_off_order
+      scope: To be written.
+  - id: dev.ana.steps.order.two-and-a-half/three-questions
+    marks: {purpose: questions-and-order, capability: apply, about: [ana.steps.stages], needs: [], world: the law of growth,
+      load: 2, belief: Three questions give the order three.}
+    form: choice
+    question: A method calculates three values of $f$ in each step. For $y' = y$ one step of length $h$ multiplies by $1
+      + h + \frac{h^2}{2} + \frac{h^3}{8}$. Its order $p$ for this law is the largest number for which one step from the
+      solution errs by at most a constant times $h^{p+1}$. What is $p$?
+    options:
+    - $1$
+    - $2$
+    - $3$
+    - $4$
+    notes:
+    - Compare the terms with $h^2$.
+    - ''
+    - Compare the terms with $h^3$.
+    - A polynomial of degree three cannot have the term $\frac{h^4}{24}$.
+    answer: 1
+    explanation: The factor $e^h$ begins with $1 + h + \frac{h^2}{2} + \frac{h^3}{6}$. The two agree up to $h^2$ and differ
+      by about $\frac{h^3}{24}$. So the error of a step has the size of $h^3$, and $p = 2$. Three questions allow the order
+      $3$, but they do not guarantee it.
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/TwoAndAHalf.lean
+      declaration: Arche.Drills.Items.TwoAndAHalf.three_questions
+      scope: To be written.
+- name: best-step
+  title: The best step
+  show: 1
+  place: after "That is its real advantage"
+  note: '*Two parts that pull in different directions.* A product of two positive numbers is fixed here. Then their sum
+    is smallest when they are equal.'
+  items:
+  - id: dev.ana.steps.order.two-and-a-half/equal-parts
+    marks: {purpose: find-best-step, capability: apply, about: [ana.steps.one-step], needs: [], world: a bound with two
+        parts, load: 2, belief: One should take steps of the size of the rounding.}
+    form: numbers
+    question: The error of a calculation is at most $h + \frac{\rho}{h}$, where $\rho$ is the size of one rounding. For
+      which number of steps for each unit of time, that is, for which $\frac1h$, is this bound smallest?
+    rows:
+    - $\rho = \frac{1}{10^4}$
+    - $\rho = \frac{1}{10^6}$
+    - $\rho = \frac{1}{2500}$
+    answer:
+    - 100
+    - 1000
+    - 50
+    explanation: We have $h + \frac\rho h = \bigl(\sqrt h - \sqrt{\rho/h}\bigr)^2 + 2\sqrt\rho$, which is smallest for $h
+      = \sqrt\rho$. So $\frac1h = \frac{1}{\sqrt\rho}$.
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/TwoAndAHalf.lean
+      declaration: Arche.Drills.Items.TwoAndAHalf.equal_parts
+      scope: To be written.

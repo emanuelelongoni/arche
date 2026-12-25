@@ -1,0 +1,63 @@
+# The mathematics that the reading states in its own prose and that no atom holds, with its certificates (R16).
+- id: m1
+  place: '"it grows all the time"'
+  claim: 2 < 2.25 < 1.1^10 < e, and e - 1.1^10 > 0.1. For each n >= 1 Euler's method with n steps for y'=y, y(0)=1 gives
+    (1+1/n)^n at the time 1.
+  lean:
+    path: lean/Arche/Developments/TwoAndAHalf/Claim1.lean
+    declaration: Arche.Developments.TwoAndAHalf.Claim1.certificate
+    scope: To be written.
+    status: open
+- id: m2
+  place: '"What is wrong with a single step"'
+  claim: Let y be twice continuously differentiable on [t,t+h] with |y''| <= M. Then |y(t+h) - y(t) - h y'(t)| <= M h^2
+    / 2.
+  lean:
+    path: lean/Arche/Developments/TwoAndAHalf/Claim2.lean
+    declaration: Arche.Developments.TwoAndAHalf.Claim2.certificate
+    scope: To be written.
+    status: open
+- id: m3
+  place: '"For y'' = y one step multiplies by"'
+  claim: One step of the midpoint method for y'=y multiplies by 1+h+h^2/2, and one step of the classical method with four
+    stages by 1+h+h^2/2+h^3/6+h^4/24. With ten steps the latter gives a number within 3*10^-6 of e.
+  lean:
+    path: lean/Arche/Developments/TwoAndAHalf/Claim3.lean
+    declaration: Arche.Developments.TwoAndAHalf.Claim3.certificate
+    scope: To be written.
+    status: open
+- id: m4
+  place: '"Euler''s method would need more than half a million steps"'
+  claim: For every n with 1 <= n <= 500000 one has e - (1+1/n)^n > 1/470000.
+  lean:
+    path: lean/Arche/Developments/TwoAndAHalf/Claim4.lean
+    declaration: Arche.Developments.TwoAndAHalf.Claim4.certificate
+    scope: To be written.
+    status: open
+- id: m5
+  place: '"Too many steps"'
+  claim: Let z_0 = 1 and let z_(k+1) be z_k + z_k/100000 rounded to a nearest multiple of 1/100000. Then z_50000 = 1.5 and
+    z_100000 = 2.5, if at 1.5 the rounding is upwards.
+  lean:
+    path: lean/Arche/Developments/TwoAndAHalf/Claim5.lean
+    declaration: Arche.Developments.TwoAndAHalf.Claim5.certificate
+    scope: To be written.
+    status: open
+- id: m6
+  place: '"there is a best size of the step"'
+  claim: For C, rho > 0 the function C h + rho/h on h > 0 is smallest exactly at h = sqrt(rho/C), where its two parts are
+    equal.
+  lean:
+    path: lean/Arche/Developments/TwoAndAHalf/Claim6.lean
+    declaration: Arche.Developments.TwoAndAHalf.Claim6.certificate
+    scope: To be written.
+    status: open
+- id: m7
+  place: Problem "A law that lets go"
+  claim: Let f(y) = 2 sqrt|y|. Both 0 and t^2 satisfy y' = f(y), y(0)=0 for t >= 0, Euler's method from 0 gives only 0,
+    and there is no L with |f(x)-f(0)| <= L|x| for all x in (0,1].
+  lean:
+    path: lean/Arche/Developments/TwoAndAHalf/Claim7.lean
+    declaration: Arche.Developments.TwoAndAHalf.Claim7.certificate
+    scope: To be written.
+    status: open

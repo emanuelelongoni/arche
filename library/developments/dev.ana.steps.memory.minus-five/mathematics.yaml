@@ -1,0 +1,62 @@
+# The mathematics that the reading states in its own prose and that no atom holds, with its certificates (R16).
+- id: m1
+  place: '"There is exactly one solution"'
+  claim: The real numbers a, b, c, d for which z = a y(h) + b y(0) + h(c y'(h) + d y'(0)) equals y(2h) for y = 1, t, t^2,
+    t^3 and all h are exactly -4, 5, 4, 2.
+  lean:
+    path: lean/Arche/Developments/MinusFive/Claim1.lean
+    declaration: Arche.Developments.MinusFive.Claim1.certificate
+    scope: To be written.
+    status: open
+- id: m2
+  place: '"it goes wrong in one step only by a multiple of h^4"'
+  claim: For y four times continuously differentiable on [0,2h] with |y''''| <= M there is an absolute constant C with |y(2h)
+    + 4y(h) - 5y(0) - h(4y'(h) + 2y'(0))| <= C M h^4.
+  lean:
+    path: lean/Arche/Developments/MinusFive/Claim2.lean
+    declaration: Arche.Developments.MinusFive.Claim2.certificate
+    scope: To be written.
+    status: open
+- id: m3
+  place: '"Let nothing happen"'
+  claim: For z_(k+2) = -4 z_(k+1) + 5 z_k with z_0 = 0, z_1 = d one has z_k = d (1-(-5)^k)/6, and the values for k = 2,3,4,5
+    are -4d, 21d, -104d, 521d. For k = 20 the factor of d has an absolute value between 10^13 and 10^14.
+  lean:
+    path: lean/Arche/Developments/MinusFive/Claim3.lean
+    declaration: Arche.Developments.MinusFive.Claim3.certificate
+    scope: To be written.
+    status: open
+- id: m4
+  place: Note on double zeros
+  claim: If w is a double zero of a polynomial w^m - c_(m-1)w^(m-1) - ... - c_0, then k w^k satisfies the recursion.
+  lean:
+    path: lean/Arche/Developments/MinusFive/Claim4.lean
+    declaration: Arche.Developments.MinusFive.Claim4.certificate
+    scope: To be written.
+    status: open
+- id: m5
+  place: Note on partial fractions
+  claim: As formal power series s/(1+4s-5s^2) = (1/6)(1/(1-s) - 1/(1+5s)).
+  lean:
+    path: lean/Arche/Developments/MinusFive/Claim5.lean
+    declaration: Arche.Developments.MinusFive.Claim5.certificate
+    scope: To be written.
+    status: open
+- id: m6
+  place: Pause on starting values
+  claim: Let x_k be an unbounded real sequence and c_N the maximum of |x_0|,...,|x_N|. Then x_j/sqrt(c_N) tends to 0 for
+    each j, and the maximum over k <= N of |x_k|/sqrt(c_N) is sqrt(c_N) for large N and tends to infinity.
+  lean:
+    path: lean/Arche/Developments/MinusFive/Claim6.lean
+    declaration: Arche.Developments.MinusFive.Claim6.certificate
+    scope: To be written.
+    status: open
+- id: m7
+  place: Problem "A rule that is almost stable"
+  claim: For z_(k+2) = 2z_(k+1) - z_k with z_0 = 0, z_1 = 1/N one has z_N = 1. The rule with h(f_(k+1)-f_k) added is exact
+    for y = 1 and y = t.
+  lean:
+    path: lean/Arche/Developments/MinusFive/Claim7.lean
+    declaration: Arche.Developments.MinusFive.Claim7.certificate
+    scope: To be written.
+    status: open

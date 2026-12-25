@@ -1,0 +1,169 @@
+owner: dev.ana.steps.memory.minus-five
+piles:
+- name: quiet
+  title: What the rule does alone
+  show: 2
+  place: after "which one is mad"
+  note: '*Let the law be silent.* Put powers of one number into the rule and look for the zeros. Do not forget to ask of
+    a zero on the circle whether it occurs twice.'
+  items:
+  - id: dev.ana.steps.memory.minus-five/go-on
+    marks: {purpose: follow-a-recursion, capability: apply, about: [ana.steps.recursion-bounded], needs: [], world: recursions
+        with two terms, load: 1, belief: Only the first zero matters.}
+    form: numbers
+    question: A sequence satisfies $z_{k+2} = 3z_{k+1} - 2z_k$ and begins with $z_0 = 0$ and $z_1 = 1$.
+    rows:
+    - $z_2$
+    - $z_3$
+    - $z_4$
+    - The largest zero of the polynomial
+    answer:
+    - 3
+    - 7
+    - 15
+    - 2
+    explanation: We get $3$, then $9 - 2 = 7$, then $21 - 6 = 15$. The polynomial is $w^2 - 3w + 2 = (w - 1)(w - 2)$, and
+      in fact $z_k = 2^k - 1$.
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/MinusFive.lean
+      declaration: Arche.Drills.Items.MinusFive.go_on
+      scope: To be written.
+  - id: dev.ana.steps.memory.minus-five/which-stay-bounded
+    marks: {purpose: zeros-and-circle, capability: recognise, about: [ana.steps.recursion-bounded], needs: [], world: recursions
+        with two terms, load: 2, belief: A double zero on the circle does no harm.}
+    form: choice
+    many: true
+    question: For which rules are all sequences bounded, whatever the first two values are?
+    options:
+    - $z_{k+2} = z_k$
+    - $z_{k+2} = 2z_{k+1} - z_k$
+    - $z_{k+2} = z_{k+1}$
+    - $z_{k+2} = \frac12z_{k+1} + \frac12z_k$
+    - $z_{k+2} = 2z_{k+1} + 3z_k$
+    notes:
+    - ''
+    - Try $0, 1, 2, \dots$
+    - ''
+    - ''
+    - Look for a power that satisfies the rule.
+    answer:
+    - 0
+    - 2
+    - 3
+    explanation: The polynomials are $w^2 - 1$ with $1$ and $-1$, then $(w - 1)^2$, then $w^2 - w$ with $1$ and $0$, then
+      $w^2 - \frac12w - \frac12$ with $1$ and $-\frac12$, and $w^2 - 2w - 3$ with $3$ and $-1$. In the second rule $0, 1,
+      2, 3, \dots$ grows, and in the last one $1, 3, 9, \dots$ does.
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/MinusFive.lean
+      declaration: Arche.Drills.Items.MinusFive.which_stay_bounded
+      scope: To be written.
+- name: both-tests
+  title: Two tests
+  show: 2
+  place: after "for the best rule there is"
+  note: '*Rest and uniform motion.* Put the constant motion into the rule, then the one with speed one. Only after that
+    ask what an error does. A rule can pass one test and fail the other.'
+  items:
+  - id: dev.ana.steps.memory.minus-five/which-converge
+    marks: {purpose: apply-both-tests, capability: select, about: [ana.steps.dahlquist, ana.steps.multistep], needs: [],
+      world: rules with two old values, load: 2, belief: Exactness for uniform motion is enough.}
+    form: choice
+    many: true
+    question: Which rules converge for every law $y' = f(t, y)$ with continuous $f$ and $|f(t, x) - f(t, w)| \le L|x - w|$
+      for some $L$, if the starting values do?
+    options:
+    - $z_{k+2} = z_k + 2hf_{k+1}$
+    - $z_{k+2} = z_{k+1} + hf_{k+1}$
+    - $z_{k+2} = z_{k+1} + 2hf_{k+1}$
+    - $z_{k+2} = 3z_{k+1} - 2z_k - hf_k$
+    notes:
+    - ''
+    - ''
+    - Try the law $y' = 1$.
+    - Try the law $y' = 0$ with the starts $0$ and $d$.
+    answer:
+    - 0
+    - 1
+    explanation: The first one is exact for $1$ and $t$, and its polynomial $w^2 - 1$ has simple zeros on the circle. The
+      second is Euler's method. The third moves by $2h$ for the law $y' = 1$, where it should move by $h$. The fourth is
+      exact for $1$ and for $t$, since $t + 2h = 3(t + h) - 2t - h$, but its polynomial has the zero $2$.
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/MinusFive.lean
+      declaration: Arche.Drills.Items.MinusFive.which_converge
+      scope: To be written.
+  - id: dev.ana.steps.memory.minus-five/find-weights
+    marks: {purpose: weights-from-motions, capability: apply, about: [ana.steps.dahlquist, ana.steps.multistep], needs: [],
+      world: rules with two old values, load: 2, belief: The weights add up to one in every rule.}
+    form: numbers
+    question: The rule $z_{k+2} = z_k + h\,(\gamma f_{k+1} + \delta f_k)$ should be exact for $y = t$ and $y = t^2$, from
+      exact old values. In the last row we want $z_{k+2} = -z_{k+1} + 2z_k + h\,(\gamma f_{k+1} + \delta f_k)$ to be exact
+      for $y = 1$ and $y = t$.
+    rows:
+    - $\gamma$ in the first rule
+    - $\delta$ in the first rule
+    - $\gamma + \delta$ in the second rule
+    answer:
+    - 2
+    - 0
+    - 3
+    explanation: With the old times $0$ and $h$ the motion $t$ gives $2h = h(\gamma + \delta)$, and $t^2$ gives $4h^2 =
+      h \cdot 2\gamma h$. So $\gamma = 2$ and $\delta = 0$. In the last rule $t$ gives $2h = -h + h(\gamma + \delta)$, so
+      the sum is $3$.
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/MinusFive.lean
+      declaration: Arche.Drills.Items.MinusFive.find_weights
+      scope: To be written.
+- name: echo
+  title: The echo
+  show: 2
+  place: after the note on grids
+  note: '*One mistake is enough.* Everything else may be exact. The size of the mistake does not decide, but the number
+    by which each further step multiplies it.'
+  items:
+  - id: dev.ana.steps.memory.minus-five/billion
+    marks: {purpose: grow-by-five, capability: apply, about: [ana.steps.recursion-bounded], needs: [], world: the sharp
+        rule, load: 2, belief: An error of a billionth can be neglected.}
+    form: numbers
+    question: The rule $z_{k+2} = -4z_{k+1} + 5z_k$ begins with $z_0 = 0$ and $z_1 = \frac{1}{10^9}$. The formula $z_k =
+      \frac{1 - (-5)^k}{6}\,z_1$ holds, and $5^{13} \approx 1.2 \cdot 10^9$. For which $k$ is $|z_k|$ greater than $1$ for
+      the first time?
+    rows:
+    - $k$
+    answer:
+    - 14
+    explanation: We need $|1 - (-5)^k| > 6 \cdot 10^9$. For $k = 13$ it is about $1.2 \cdot 10^9$, which is too small. For
+      $k = 14$ it is about $6.1 \cdot 10^9$. So a billionth has become more than $1$ after $13$ further steps.
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/MinusFive.lean
+      declaration: Arche.Drills.Items.MinusFive.billion
+      scope: To be written.
+  - id: dev.ana.steps.memory.minus-five/half-the-step
+    marks: {purpose: grow-by-five, capability: explain, about: [ana.steps.recursion-bounded], needs: [], world: the sharp
+        rule, load: 1, belief: Half the step means half the error.}
+    form: choice
+    question: In a calculation up to the time $1$ an early mistake is multiplied by $-5$ in each step, and altogether by
+      a number of absolute value $K$. Now one uses half the step size, and still each step multiplies by $-5$. By which
+      absolute value is an early mistake now multiplied?
+    options:
+    - $\frac{K}{16}$
+    - $\frac K2$
+    - $2K$
+    - $K^2$
+    notes:
+    - This is what one hopes for from a good method.
+    - The number of steps has doubled.
+    - The factors are multiplied, not added.
+    - ''
+    answer: 3
+    explanation: With twice as many steps the factor $5^N = K$ becomes $5^{2N} = K^2$. This is why smaller steps make things
+      worse.
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/MinusFive.lean
+      declaration: Arche.Drills.Items.MinusFive.half_the_step
+      scope: To be written.

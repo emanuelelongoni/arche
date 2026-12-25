@@ -16,7 +16,7 @@ body: |-
   *Step 2.* Part (b) holds. The area of the triangle with the corners $0,q_k,q_{k+1}$ is $\frac12|A(q_k,q_{k+1})|$. As $q_{k+1}=q_k+h\,p_{k+1}$, this is $\frac{|h|}2|A(q_k,p_{k+1})|$, and by the first step $A(q_k,p_{k+1})=A(q_k,p_k)$, which is the same number for all $k$.
 
   *Step 3.* It has not, except in special cases. In Euler's method $q$ and $p$ change at the same time, and
-  $$A(q+hp,\,p+hgq)=A(q,p)+h^2g\,A(p,q)=(1-h^2g)\,A(q,p).$$
+  $$\begin{gathered}A(q+hp,\,p+hgq)\\=A(q,p)+h^2g\,A(p,q)\\=(1-h^2g)\,A(q,p).\end{gathered}$$
   For an attracting force $g<0$, so the areas grow in each step, if $h\ne0$ and $A(q,p)\ne0$. $\blacksquare$
 
   *Remarks*

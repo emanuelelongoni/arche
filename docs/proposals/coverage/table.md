@@ -151,7 +151,7 @@ How to read the columns is explained in [README.md](README.md).
 | Solving linear systems by machine: LU, QR, rounding errors | BSc | C-IB Numerical Analysis; O-A7; M-18.335 | 1 | numerics | – | 6 of 6 | written | backward stability, QR by reflections, pivoting |
 | Iterative methods, Krylov spaces | BSc | C-II Numerical Analysis; O-C6.1 | 1 | numerics | optimise | 6 of 8 | in part | Jacobi and Gauss–Seidel, GMRES, preconditioning |
 | Computing eigenvalues | BSc | O-A7; O-C6.1 | 1 | numerics | – | 6 of 6 | written | the QR algorithm |
-| Numerical solution of ordinary differential equations | BSc | C-IB Numerical Analysis; O-A7 | 1 | small-steps | – | 0 of 5 | in part | Runge–Kutta and multistep methods, Dahlquist's theorem, stiff equations |
+| Numerical solution of ordinary differential equations | BSc | C-IB Numerical Analysis; O-A7 | 1 | small-steps | – | 5 of 5 | written | Runge–Kutta and multistep methods, Dahlquist's theorem, stiff equations |
 | Finite differences and spectral methods | BSc | C-II Numerical Analysis; O-B6.1; M-18.303 | 1 | – | grid | 0 of 3 | outline | everything: consistency, stability and convergence, the condition of Courant, Friedrichs and Lewy |
 | Finite elements | MSc | O-C6.4 | 1 | – | finite-pieces | 0 of 2 | outline | everything built on Lax–Milgram: Céa's lemma, error estimates |
 | Linear programming, duality, games | BSc | C-IB Optimisation; O-B6.3 | 23 | – | inequalities, network | 0 of 6 | outline |  |
@@ -203,7 +203,7 @@ How to read the columns is explained in [README.md](README.md).
 
 | Topic | Stage | Taught in | Atoms | Designed | Outline only | Readings written | State | Missing as mathematics |
 |---|---|---|---:|---|---|---:|---|---|
-| Affine and Euclidean geometry, isometries | BSc | O-M4; C-IA Vectors and Matrices | 40 | affine, plane-motions, rotations | triangle | 11 of 21 | in part |  |
+| Affine and Euclidean geometry, isometries | BSc | O-M4; C-IA Vectors and Matrices | 40 | affine, plane-motions, triangle, rotations | – | 11 of 31 | in part |  |
 | Projective geometry, conics | BSc | O-A13 | 31 | projective | conics | 6 of 10 | in part |  |
 | Spherical and hyperbolic geometry | BSc | C-IB Geometry; O-B3.2 | 23 | – | hyperbolic, circles | 0 of 7 | outline |  |
 | Curves and surfaces in space | BSc | C-II Differential Geometry; O-B3.2; M-18.950 | 20 | – | curves, inside-surface | 0 of 7 | outline | minimal surfaces beyond soap films of revolution |
@@ -254,5 +254,5 @@ How to read the columns is explained in [README.md](README.md).
 
 | Stage | Topics | written | in part | outline | outline without atoms | atoms without a place | nothing |
 |---|---:|---:|---:|---:|---:|---:|---:|
-| BSc | 97 | 18 | 27 | 47 | 3 | 1 | 1 |
+| BSc | 97 | 19 | 26 | 47 | 3 | 1 | 1 |
 | MSc | 79 | 0 | 8 | 59 | 8 | 0 | 4 |

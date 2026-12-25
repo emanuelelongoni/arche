@@ -14,6 +14,7 @@ import Arche.Drills.Claims.Equations
 import Arche.Drills.Claims.IndexOfIntersection
 import Arche.Drills.Claims.Lagrange
 import Arche.Drills.Claims.OrbitStabiliser
+import Arche.Drills.Claims.PerpendicularAxes
 import Arche.Drills.Claims.ProductFormula
 import Arche.Drills.Claims.ProductSubgroup
 import Arche.Drills.Claims.Ranks
@@ -23,6 +24,7 @@ import Arche.Drills.Claims.Tiles
 import Arche.Drills.Claims.Torsor
 import Arche.Drills.Claims.Tower
 import Arche.Drills.Claims.Transversal
+import Arche.Drills.Claims.WhatTensorsMeasure
 import Arche.Drills.Count
 import Arche.Drills.Items.AllLampsOn
 import Arche.Drills.Items.AllSignsPlus
@@ -33,6 +35,7 @@ import Arche.Drills.Items.AtMostThree
 import Arche.Drills.Items.BasketsAndPrices
 import Arche.Drills.Items.ChangingPlaces
 import Arche.Drills.Items.Coset
+import Arche.Drills.Items.CubeAndTetrahedron
 import Arche.Drills.Items.DeckOfCards
 import Arche.Drills.Items.Dedekind
 import Arche.Drills.Items.Equality
@@ -44,6 +47,7 @@ import Arche.Drills.Items.FromWhatYouKnow
 import Arche.Drills.Items.HundredthPower
 import Arche.Drills.Items.IndexOfIntersection
 import Arche.Drills.Items.Lagrange
+import Arche.Drills.Items.LedBack
 import Arche.Drills.Items.MakeItZero
 import Arche.Drills.Items.MissedPoints
 import Arche.Drills.Items.MoveTheList
@@ -68,12 +72,14 @@ import Arche.Drills.Items.QuarterTurn
 import Arche.Drills.Items.Reading
 import Arche.Drills.Items.ReadingShare
 import Arche.Drills.Items.RootInTheAnswer
+import Arche.Drills.Items.RootsThatAdd
 import Arche.Drills.Items.RowAndColumn
 import Arche.Drills.Items.SameFactor
 import Arche.Drills.Items.SameSize
 import Arche.Drills.Items.SeventySevenYears
 import Arche.Drills.Items.SixteenMatrices
 import Arche.Drills.Items.StickAndTable
+import Arche.Drills.Items.TablesForAdding
 import Arche.Drills.Items.TenTimes
 import Arche.Drills.Items.TestsForAnEquation
 import Arche.Drills.Items.ThousandRows

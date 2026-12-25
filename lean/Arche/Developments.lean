@@ -42,6 +42,11 @@ import Arche.Developments.ChangingPlaces.Claim4
 import Arche.Developments.ChangingPlaces.Claim5
 import Arche.Developments.ChangingPlaces.Claim6
 import Arche.Developments.ChangingPlaces.Claim7
+import Arche.Developments.CubeAndTetrahedron.Claim1
+import Arche.Developments.CubeAndTetrahedron.Claim2
+import Arche.Developments.CubeAndTetrahedron.Claim3
+import Arche.Developments.CubeAndTetrahedron.Claim4
+import Arche.Developments.CubeAndTetrahedron.Claim5
 import Arche.Developments.DeckOfCards.Claim1
 import Arche.Developments.DeckOfCards.Claim2
 import Arche.Developments.DeckOfCards.Claim3
@@ -86,6 +91,11 @@ import Arche.Developments.HundredthPower.Claim3
 import Arche.Developments.HundredthPower.Claim4
 import Arche.Developments.HundredthPower.Claim5
 import Arche.Developments.HundredthPower.Claim6
+import Arche.Developments.InAndOut.Claim1
+import Arche.Developments.InAndOut.Claim2
+import Arche.Developments.InAndOut.Claim3
+import Arche.Developments.InAndOut.Claim4
+import Arche.Developments.InAndOut.Claim5
 import Arche.Developments.LagrangeEqualCosets.Check01
 import Arche.Developments.LagrangeEqualCosets.Check02
 import Arche.Developments.LagrangeEqualCosets.Check03
@@ -235,6 +245,10 @@ import Arche.Developments.RootInTheAnswer.Claim3
 import Arche.Developments.RootInTheAnswer.Claim4
 import Arche.Developments.RootInTheAnswer.Claim5
 import Arche.Developments.RootInTheAnswer.Claim6
+import Arche.Developments.RootsThatAdd.Claim1
+import Arche.Developments.RootsThatAdd.Claim2
+import Arche.Developments.RootsThatAdd.Claim3
+import Arche.Developments.RootsThatAdd.Claim4
 import Arche.Developments.RowAndColumn.Claim1
 import Arche.Developments.RowAndColumn.Claim2
 import Arche.Developments.RowAndColumn.Claim3
@@ -266,6 +280,11 @@ import Arche.Developments.StickAndTable.Claim2
 import Arche.Developments.StickAndTable.Claim3
 import Arche.Developments.StickAndTable.Claim4
 import Arche.Developments.StickAndTable.Claim5
+import Arche.Developments.TablesForAdding.Claim1
+import Arche.Developments.TablesForAdding.Claim2
+import Arche.Developments.TablesForAdding.Claim3
+import Arche.Developments.TablesForAdding.Claim4
+import Arche.Developments.TablesForAdding.Claim5
 import Arche.Developments.TenTimes.Claim1
 import Arche.Developments.TenTimes.Claim2
 import Arche.Developments.TenTimes.Claim3

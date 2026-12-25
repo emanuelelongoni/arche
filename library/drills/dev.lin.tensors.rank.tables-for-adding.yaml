@@ -1,0 +1,139 @@
+owner: dev.lin.tensors.rank.tables-for-adding
+piles:
+- name: one
+  title: One product?
+  show: 2
+  place: before "The least number"
+  note: '*Compare the rows.* In a product of a column and a row, each row is a multiple of the same row, and each column
+    is a multiple of the same column. A row of zeros is a multiple of every row.'
+  items:
+  - id: dev.lin.tensors.rank.tables-for-adding/fill-the-gaps
+    marks: {purpose: recognising-a-product, capability: apply, about: [lin.multilinear.tensor-basis], needs: [], world: tables,
+      load: 1}
+    form: numbers
+    question: The real matrix $\begin{pmatrix} 2 & 6 & x \\ 3 & y & 12 \end{pmatrix}$ is a product of a column with two
+      numbers and a row with three numbers. Find $x$ and $y$.
+    rows:
+    - $x$
+    - $y$
+    answer:
+    - 8
+    - 9
+    explanation: All rows are multiples of one row. The first column shows that the second row is $\frac32$ times the first.
+      So $y = \frac32 \cdot 6 = 9$, and $12 = \frac32x$ gives $x = 8$. The matrix is the column $2, 3$ times the row $1,
+      3, 4$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/TablesForAdding.lean
+      declaration: Arche.Drills.Items.TablesForAdding.fill_the_gaps
+      scope: For real numbers, and in every field of characteristic zero, the matrix is a product of a column and a row
+        exactly for x = 8 and y = 9. The product of the explanation, and that the second row is 3/2 times the first in every
+        such product, is proved too.
+  - id: dev.lin.tensors.rank.tables-for-adding/which-are-products
+    marks: {purpose: recognising-a-product, capability: explain, about: [lin.bilinear.false-product], needs: [], world: bases,
+      load: 2, belief: Every sum of products can be collected into one product.}
+    form: choice
+    many: true
+    question: Let $u, v$ be a basis of a real vector space $U$, and $x, y$ a basis of a real vector space $V$. Which of
+      these elements of $U \otimes V$ have the form $a \otimes b$ with $a \in U$ and $b \in V$?
+    options:
+    - $u \otimes x + u \otimes y$
+    - $u \otimes x + v \otimes y$
+    - $u \otimes x + u \otimes y + v \otimes x + v \otimes y$
+    - $u \otimes x + u \otimes y + v \otimes x - v \otimes y$
+    - $u \otimes x + 3\,u \otimes y - 2\,v \otimes x - 6\,v \otimes y$
+    answer:
+    - 0
+    - 2
+    - 4
+    explanation: Write down the coefficients at $u \otimes x$, $u \otimes y$, $v \otimes x$ and $v \otimes y$. A product
+      needs the first times the fourth to be equal to the second times the third. The first is $u \otimes (x + y)$, the
+      third $(u + v) \otimes (x + y)$, and the last $(u - 2v) \otimes (x + 3y)$. The second has the coefficients $1, 0,
+      0, 1$, and the fourth $1, 1, 1, -1$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/TablesForAdding.lean
+      declaration: Arche.Drills.Items.TablesForAdding.which_are_products
+      scope: For all real vector spaces with bases u, v and x, y the first, the third and the fifth element have the form
+        a ⊗ b and the other two do not. The three products of the explanation are proved too, and that a product needs the
+        first coefficient times the fourth to be equal to the second times the third.
+- name: least
+  title: As few as possible
+  show: 3
+  place: before "Three factors"
+  note: '*Collect, or look at the table.* If a vector on one side depends on the others, its partner can be handed over
+    to them. If the vectors on each side are independent, you are at the end.'
+  items:
+  - id: dev.lin.tensors.rank.tables-for-adding/three-tensors
+    marks: {purpose: shortest-sums-of-products, capability: apply, about: [lin.bilinear.rank], needs: [], world: bases,
+      load: 1}
+    form: numbers
+    question: Let $e_1, e_2, e_3$ be the usual basis of $\mathbb{R}^3$. For each tensor in $\mathbb{R}^3 \otimes \mathbb{R}^3$
+      find the least number of products $a \otimes b$ whose sum it is.
+    rows:
+    - $e_1 \otimes e_2 - e_2 \otimes e_1$
+    - $e_1 \otimes e_1 - e_1 \otimes e_3 + e_2 \otimes e_1 - e_2 \otimes e_3$
+    - $e_1 \otimes e_1 + e_2 \otimes e_2 + e_3 \otimes (e_1 + e_2)$
+    answer:
+    - 2
+    - 1
+    - 2
+    explanation: The table of the first has the rows $0, 1, 0$ and $-1, 0, 0$ and $0, 0, 0$, with rank $2$. The second is
+      $(e_1 + e_2) \otimes (e_1 - e_3)$. The third is $e_1 \otimes e_1 + e_2 \otimes e_2 + e_3 \otimes e_1 + e_3 \otimes
+      e_2$, and one can collect it as $(e_1 + e_3) \otimes e_1 + (e_2 + e_3) \otimes e_2$. Here the vectors on the left
+      are independent and those on the right are too, so no shorter sum exists.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/TablesForAdding.lean
+      declaration: Arche.Drills.Items.TablesForAdding.three_tensors
+      scope: The least numbers of products are 2, 1 and 2. The table of the first tensor and its rank 2, the product for
+        the second, the two ways of collecting the third, and the independence on both sides are proved too.
+  - id: dev.lin.tensors.rank.tables-for-adding/which-can-be-shortened
+    marks: {purpose: shortest-sums-of-products, capability: explain, about: [lin.bilinear.rank], needs: [], world: vectors,
+      load: 2, belief: A sum can be shortened only if two of the vectors are equal.}
+    form: choice
+    many: true
+    question: Let $u, v, w$ be independent vectors of a real vector space $U$, and $x, y, z$ independent vectors of a real
+      vector space $V$. Which of these sums can be written with fewer products $a \otimes b$ than stand here?
+    options:
+    - $u \otimes x + v \otimes y$
+    - $u \otimes x + v \otimes x$
+    - $(u + v) \otimes x + (u - v) \otimes y$
+    - $u \otimes x + v \otimes y + (u + v) \otimes (x + y)$
+    - $u \otimes x + v \otimes (x + y) + w \otimes z$
+    answer:
+    - 1
+    - 3
+    explanation: 'A sum is as short as possible exactly if the vectors on the left are independent and those on the right
+      are too. In the second the right side has $x$ twice: it is $(u + v) \otimes x$. In the fourth the three vectors on
+      the left are dependent, since the third is the sum of the other two. It is $u \otimes (2x + y) + v \otimes (x + 2y)$.
+      In the others both sides are independent, also $u + v, u - v$ and $x, x + y, z$.'
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/TablesForAdding.lean
+      declaration: Arche.Drills.Items.TablesForAdding.which_can_be_shortened
+      scope: 'For independent vectors of any two real vector spaces, also of infinite dimension, the second and the fourth
+        sum can be written with fewer products and the other three cannot. The rule of the explanation is proved for sums
+        of any length: a sum is as short as possible exactly if the vectors on the left are independent and those on the
+        right are too. The two shorter sums, and which lists are independent, are proved too.'
+  - id: dev.lin.tensors.rank.tables-for-adding/how-large-how-long
+    marks: {purpose: size-of-a-tensor-product, capability: apply, about: [lin.multilinear.tensor-basis, lin.bilinear.rank],
+      needs: [], world: tables, load: 1}
+    form: numbers
+    question: Find the dimension of $\mathbb{R}^5 \otimes \mathbb{R}^7$, and the least number $r$ such that every element
+      of this space is a sum of at most $r$ products $a \otimes b$.
+    rows:
+    - the dimension
+    - $r$
+    answer:
+    - 35
+    - 5
+    explanation: The products of basis vectors are a basis, and there are $5 \cdot 7 = 35$. The least number of products
+      is the rank of a table with $5$ rows and $7$ columns. It is at most $5$, and there are tables of rank $5$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/TablesForAdding.lean
+      declaration: Arche.Drills.Items.TablesForAdding.how_large_how_long
+      scope: The dimension is 35, and 5 is the least r such that every element is a sum of at most r products. It is proved
+        too that the products of basis vectors are a basis, that the least number of products is the rank of the table,
+        that this rank is at most 5, and that there is a table of rank 5.

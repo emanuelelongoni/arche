@@ -823,7 +823,7 @@ A linear map on a new space, the tensor product, whose elements are sums of prod
    - *Needs* [What may a linear map do on a basis?](#basis): Linear maps can be given on a basis.
    - *Leads to* [How does one calculate with products that nobody has built?](categories.md#uniqueness): Products are also determined by the maps they are for. The argument for uniqueness is the same, and a theorem covers both.
    - *For the writer:* The picture shows a triangle of three maps: from the pairs to the tensors, from the tensors to a space, and the bilinear map as the way around. The idea of a universal property is met here in linear algebra. The construction comes right after the definition, before the statement that products span. The page says once that $1$ stands for the identity map. It says that the sign $\otimes$ and the word product do not mean that two tensors are multiplied.
-2. **How many products does a tensor need?** 2 atoms.
+2. **How many products does a tensor need?** **Exists:** `dev.lin.tensors.rank.tables-for-adding`. 2 atoms.
    - *Answer:* As many as the rank of its matrix. In bases of the two spaces a tensor is a table of numbers, and products of two vectors are the tables of rank at most one. If both spaces have dimension at least two, some tensors are not products. A shortest sum is recognised by independent vectors on both sides.
    - *Opening:* A table with two rows and two columns holds the numbers $3,6$ and $5,10$. It is enough to write down $3,5$ and $1,2$ and to multiply. For which tables is this possible, and what is to be done with the others?
    - *Afterwards the reader can* compute the dimension of a tensor product and find a basis
@@ -835,7 +835,7 @@ A linear map on a new space, the tensor product, whose elements are sums of prod
    - *Leads to* [How well can a matrix be compressed?](#svd): Which sum of $k$ products is nearest to a given table?
    - *Leads to* [What is entanglement?](physics.md#entangled): States of two systems that are not products. That they exist refutes the claim on this page.
    - *For the writer:* The picture shows a table as the product of a column and a row, and beside it a table as a sum of two such products. The page shows parts (a) of the theorem on bases. Parts (b) and (c) are read on the next page. In the example on tensors that are not products only the first half is needed here. The part on matrix multiplication is a view ahead and is read as a formula with seven products: for three factors no method is known that always finds the least number quickly. Problem x.lin.bilinear.products belongs here.
-3. **How does a linear map become a tensor?** 3 atoms.
+3. **How does a linear map become a tensor?** **Exists:** `dev.lin.tensors.maps.in-and-out`. 3 atoms.
    - *Answer:* A functional and a vector together give a map: measure with the functional, and multiply the vector by the result. In finite dimension every linear map is a sum of such maps, so the maps are the tensors of the dual space with the target. For a map from a space to itself, letting each functional act on its own vector gives the trace, without a basis. A map of two arguments can also take them one after the other.
    - *Opening:* Add the diagonal entries of a matrix. In another basis the entries usually change, and this sum never does. Why?
    - *Afterwards the reader can* write a linear map as a sum of functionals times vectors
@@ -848,7 +848,7 @@ A linear map on a new space, the tensor product, whose elements are sums of prod
    - *Leads to* [Why are characters orthogonal?](groups.md#characters): Over the complex numbers the dimension of a space of fixed vectors is the trace of a projection.
    - *Leads to* [What does a form say without lengths?](#nearest): A bilinear form is a map from a space to its dual, and it is nondegenerate in finite dimension if this map is an isomorphism.
    - *For the writer:* The picture shows a map as two boxes, a functional that takes a vector in and a vector that comes out, joined by a number. For the trace the output is led back to the input. The page says that in infinite dimension a map comes from a tensor, and has a trace in this sense, only if its image has finite dimension. The idea of duality is met again.
-4. **What does a tensor product do to maps?** 2 atoms.
+4. **What does a tensor product do to maps?** **Exists:** `dev.lin.tensors.side.roots-that-add`. 2 atoms.
    - *Answer:* Two maps act side by side, one on each factor. Ranks and traces are multiplied. A product of an eigenvalue of $f$ and one of $g$ is an eigenvalue of $f\otimes g$, and their sum is one of $f\otimes1+1\otimes g$. If one factor is a larger field, a space becomes a space over that field with the same bases, and a matrix stays the same matrix.
    - *Opening:* The number $\sqrt2$ is a root of $t^2-2$, and $\sqrt3$ is a root of $t^2-3$. Find a polynomial with integer coefficients that has the root $\sqrt2+\sqrt3$, without guessing.
    - *Afterwards the reader can* write down the matrix of a tensor product of two maps, and compute its rank, trace and determinant
@@ -860,7 +860,7 @@ A linear map on a new space, the tensor product, whose elements are sums of prod
    - *Leads to* [How is a character table filled in?](groups.md#characters): The trace of a tensor product of two representations is the product of their characters.
    - *Leads to* [How do degrees multiply?](fields.md#adjoin): The same matrices show that sums and products of algebraic numbers are algebraic.
    - *For the writer:* The picture shows the four by four matrix of the opening as a table of blocks. The page explains that $\otimes_K$ names the field over which the product is formed, and that a number stands for that multiple of the identity. It checks the polynomial of the opening by squaring twice. Problem x.lin.bilinear.equation belongs here.
-5. **What changes over a ring?** 2 atoms.
+5. **What changes over a ring?** **Exists:** `dev.lin.tensors.rings.cube-and-tetrahedron`. 2 atoms.
    - *Answer:* The construction and the universal property stay, and the bases go. Without a basis a tensor product of two groups can be zero although neither group is. If the ring is not commutative, the scalar crosses from the right of one factor to the left of the other. The rule for taking two arguments one after the other holds in this generality.
    - *Opening:* Find a map from pairs, a class modulo 2 and a class modulo 3, to some abelian group, that is additive in each argument. The map that is always zero is one. Is there another?
    - *Afterwards the reader can* compute the tensor product of two finite cyclic groups

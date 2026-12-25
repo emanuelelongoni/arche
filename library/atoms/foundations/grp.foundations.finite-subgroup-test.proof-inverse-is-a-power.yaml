@@ -51,8 +51,8 @@ annotations:
 requires:
 - atom: grp.foundations.laws-of-exponents
   capability: apply
-  reason: Express multiplication by a as the next power and identify both products with the inverse candidate
-    as a power equal to the identity.
+  reason: Express multiplication by a as the next power and identify both products with the inverse candidate as
+    a power equal to the identity.
 - atom: grp.foundations.order-of-element
   capability: apply
   reason: Select a positive exponent that gives the identity.
@@ -65,3 +65,10 @@ requires:
 - atom: grp.foundations.cancellation-left
   capability: apply
   reason: Cancel the lower of two coinciding powers in the finite special case.
+lean:
+  path: lean/Arche/Lessons/GroupProofs/Foundations/FiniteOrderTests.lean
+  declaration: Arche.Lessons.GroupProofs.Foundations.FiniteOrderTests.torsion_test_inverse_is_a_power
+  scope: A nonempty subset H of any group that is closed under products and whose elements all have finite order
+    is the underlying set of a subgroup; the same is proved for a finite H, the special case treated inside the
+    prose. Positive powers stay in H by induction, e = a^n, and the inverse of a is a^(n-1) or e; for finite H two
+    powers coincide and cancellation gives the finite order.

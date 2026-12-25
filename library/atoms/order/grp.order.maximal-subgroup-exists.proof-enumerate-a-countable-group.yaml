@@ -26,14 +26,14 @@ source:
   last: 292
 cited_uses:
 - atom: grp.foundations.generated-subgroup
-  citation: '[[grp.foundations.generated-subgroup]], [[grp.order.union-of-chain-of-subgroups]], and the
-    last paragraph of [[grp.order.maximal-subgroup-exists.proof-avoid-the-last-generator]].'
+  citation: '[[grp.foundations.generated-subgroup]], [[grp.order.union-of-chain-of-subgroups]], and the last paragraph
+    of [[grp.order.maximal-subgroup-exists.proof-avoid-the-last-generator]].'
 - atom: grp.order.maximal-subgroup-exists.proof-avoid-the-last-generator
-  citation: '[[grp.foundations.generated-subgroup]], [[grp.order.union-of-chain-of-subgroups]], and the
-    last paragraph of [[grp.order.maximal-subgroup-exists.proof-avoid-the-last-generator]].'
+  citation: '[[grp.foundations.generated-subgroup]], [[grp.order.union-of-chain-of-subgroups]], and the last paragraph
+    of [[grp.order.maximal-subgroup-exists.proof-avoid-the-last-generator]].'
 - atom: grp.order.union-of-chain-of-subgroups
-  citation: '[[grp.foundations.generated-subgroup]], [[grp.order.union-of-chain-of-subgroups]], and the
-    last paragraph of [[grp.order.maximal-subgroup-exists.proof-avoid-the-last-generator]].'
+  citation: '[[grp.foundations.generated-subgroup]], [[grp.order.union-of-chain-of-subgroups]], and the last paragraph
+    of [[grp.order.maximal-subgroup-exists.proof-avoid-the-last-generator]].'
 proves: grp.order.finitely-generated-maximal-subgroup-in-zf
 scope_review: reconciled
 references:
@@ -42,15 +42,25 @@ references:
 - grp.order.union-of-chain-of-subgroups
 annotations:
   uses_note:
-  - '[[grp.foundations.generated-subgroup]], [[grp.order.union-of-chain-of-subgroups]], and the last paragraph
-    of [[grp.order.maximal-subgroup-exists.proof-avoid-the-last-generator]].'
+  - '[[grp.foundations.generated-subgroup]], [[grp.order.union-of-chain-of-subgroups]], and the last paragraph of
+    [[grp.order.maximal-subgroup-exists.proof-avoid-the-last-generator]].'
   packaging:
   - Construction by recursion along a listing of the group, then a proof by contradiction of maximality.
 requires:
 - atom: grp.foundations.generated-subgroup
   capability: apply
-  reason: Words in a finite generating family give a listing, and adjoining a listed element gives the
-    next subgroup in the recursion.
+  reason: Words in a finite generating family give a listing, and adjoining a listed element gives the next subgroup
+    in the recursion.
 - atom: grp.order.union-of-chain-of-subgroups
   capability: apply
   reason: The recursive ascending family has a union subgroup still avoiding the chosen final generator.
+lean:
+  path: lean/Arche/Lessons/GroupProofs/Order/MaximalSubgroupsWithoutChoice.lean
+  declaration: Arche.Lessons.GroupProofs.Order.MaximalSubgroupsWithoutChoice.maximal_by_listing
+  scope: 'Every proper subgroup of a finitely generated group lies in a maximal subgroup, by the construction of
+    the prose: all words listed by length and then lexicographically, a recursion that adjoins each element unless
+    this brings in the element to be avoided, and the union. That the statement holds in ZF is not itself a formal
+    statement in Lean; what is checked is that the lemma core in the same file, which carries the whole argument
+    for a finite list of generators, takes excluded middle as an explicit hypothesis and does not depend on Lean''s
+    axiom of choice. The final theorem, which restates core with Mathlib''s notions of finitely generated group
+    and maximal subgroup, does depend on it through Mathlib.'

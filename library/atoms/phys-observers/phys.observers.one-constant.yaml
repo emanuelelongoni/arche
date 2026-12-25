@@ -1,0 +1,26 @@
+id: phys.observers.one-constant
+kind: statement
+cluster: phys-observers
+status: draft
+title: A law without a choice
+gist: If the given quantities have independent dimensions, units alone fix a law up to one constant, or show that something
+  was forgotten.
+body: |-
+  Let $p_1,\dots,p_m$ be positive quantities whose dimensions $a_1,\dots,a_m\in\mathbb R^b$ are linearly independent, and let $q$ be a positive quantity with the dimension $a$. Suppose that $q$ is determined by the others through a law independent of units. That is, there is a function $f$ from lists of $m$ positive numbers to positive numbers with
+  $$f(\lambda^{a_1}p_1,\dots,\lambda^{a_m}p_m)=\lambda^af(p_1,\dots,p_m)$$
+  for all positive $p_1,\dots,p_m$ and all changes of units $\lambda$.
+
+  (a) Then $a$ is a linear combination $a=c_1a_1+\cdots+c_ma_m$, and there is exactly one number $C>0$ such that for all $p_1,\dots,p_m$
+  $$f(p_1,\dots,p_m)=C\,p_1^{c_1}\cdots p_m^{c_m}.$$
+
+  (b) If $a$ is not a linear combination of $a_1,\dots,a_m$, there is no such law.
+
+  (c) If $a=c_1a_1+\cdots+c_ma_m$, then for every $C>0$ the formula in (a) is a law independent of units.
+source:
+  path: docs/proposals/physics/README.md
+  original: true
+references: []
+requires:
+- atom: phys.observers.units
+  capability: apply
+  reason: Dimensions say how each number changes.

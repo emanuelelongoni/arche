@@ -31,24 +31,19 @@ source:
 cited_uses:
 - atom: grp.foundations.laws-of-exponents
   citation: '[[grp.foundations.powers-form-a-subgroup]], [[grp.foundations.laws-of-exponents]], [[grp.foundations.order-of-cyclic-group]],
-    [[grp.foundations.order-of-power]], [[grp.foundations.roots-of-identity-among-powers]], and division
-    with remainder.'
+    [[grp.foundations.order-of-power]], [[grp.foundations.roots-of-identity-among-powers]], and division with remainder.'
 - atom: grp.foundations.order-of-cyclic-group
   citation: '[[grp.foundations.powers-form-a-subgroup]], [[grp.foundations.laws-of-exponents]], [[grp.foundations.order-of-cyclic-group]],
-    [[grp.foundations.order-of-power]], [[grp.foundations.roots-of-identity-among-powers]], and division
-    with remainder.'
+    [[grp.foundations.order-of-power]], [[grp.foundations.roots-of-identity-among-powers]], and division with remainder.'
 - atom: grp.foundations.order-of-power
   citation: '[[grp.foundations.powers-form-a-subgroup]], [[grp.foundations.laws-of-exponents]], [[grp.foundations.order-of-cyclic-group]],
-    [[grp.foundations.order-of-power]], [[grp.foundations.roots-of-identity-among-powers]], and division
-    with remainder.'
+    [[grp.foundations.order-of-power]], [[grp.foundations.roots-of-identity-among-powers]], and division with remainder.'
 - atom: grp.foundations.powers-form-a-subgroup
   citation: '[[grp.foundations.powers-form-a-subgroup]], [[grp.foundations.laws-of-exponents]], [[grp.foundations.order-of-cyclic-group]],
-    [[grp.foundations.order-of-power]], [[grp.foundations.roots-of-identity-among-powers]], and division
-    with remainder.'
+    [[grp.foundations.order-of-power]], [[grp.foundations.roots-of-identity-among-powers]], and division with remainder.'
 - atom: grp.foundations.roots-of-identity-among-powers
   citation: '[[grp.foundations.powers-form-a-subgroup]], [[grp.foundations.laws-of-exponents]], [[grp.foundations.order-of-cyclic-group]],
-    [[grp.foundations.order-of-power]], [[grp.foundations.roots-of-identity-among-powers]], and division
-    with remainder.'
+    [[grp.foundations.order-of-power]], [[grp.foundations.roots-of-identity-among-powers]], and division with remainder.'
 proves: grp.foundations.subgroups-of-cyclic
 scope_review: reconciled
 references:
@@ -60,19 +55,17 @@ references:
 annotations:
   uses_note:
   - '[[grp.foundations.powers-form-a-subgroup]], [[grp.foundations.laws-of-exponents]], [[grp.foundations.order-of-cyclic-group]],
-    [[grp.foundations.order-of-power]], [[grp.foundations.roots-of-identity-among-powers]], and division
-    with remainder.'
+    [[grp.foundations.order-of-power]], [[grp.foundations.roots-of-identity-among-powers]], and division with remainder.'
   packaging:
   - Direct; the key step is a contradiction with the least choice of $m$.
 requires:
 - atom: grp.foundations.powers-form-a-subgroup
   capability: apply
-  reason: Place every power of the least positive member inside the subgroup and use that these powers
-    form a subgroup.
+  reason: Place every power of the least positive member inside the subgroup and use that these powers form a subgroup.
 - atom: grp.foundations.laws-of-exponents
   capability: apply
-  reason: Turn division with remainder into a product of an arbitrary subgroup member and a power of the
-    chosen generator.
+  reason: Turn division with remainder into a product of an arbitrary subgroup member and a power of the chosen
+    generator.
 - atom: grp.foundations.order-of-power-finite
   capability: apply
   reason: Compute the order of the chosen generator and of the proposed subgroup of prescribed order.
@@ -81,5 +74,11 @@ requires:
   reason: Read subgroup size from the order of its generator.
 - atom: grp.foundations.roots-of-identity-among-powers
   capability: apply
-  reason: Identify the unique subgroup of a given divisor order with the solutions of the corresponding
-    power equation.
+  reason: Identify the unique subgroup of a given divisor order with the solutions of the corresponding power equation.
+lean:
+  path: lean/Arche/Lessons/GroupProofs/Foundations/SubgroupsOfCyclicGroups.lean
+  declaration: Arche.Lessons.GroupProofs.Foundations.SubgroupsOfCyclicGroups.subgroups_by_least_exponent
+  scope: 'Part 1 for any cyclic group, finite or infinite, and all of part 2 for a generator of finite order n:
+    orders of subgroups, the one subgroup for each divisor with its two descriptions, the bijection with the divisors
+    and the number of subgroups. As in the prose, division with remainder by the least positive exponent m gives
+    the generator and shows that m divides n. The remarks on where the hypotheses are needed are left out.'

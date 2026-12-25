@@ -1,0 +1,43 @@
+name: online
+
+# Brings main to the site, a few times a day instead of at every merge.
+# Vercel builds what stands on the branch `online`; this moves that branch to main.
+# Why: each build of the site is billed, and each deployment is kept as a gigabyte of pages.
+# To bring something online at once: Actions, "online", "Run workflow".
+
+on:
+  schedule:
+    # 06:10, 13:10 and 20:10 in Rome (an hour later in summer)
+    - cron: "10 5,12,19 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: online
+
+jobs:
+  online:
+    if: github.repository == 'emanuelelongoni/arche'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+          filter: blob:none
+          sparse-checkout: web/vercel.json
+          sparse-checkout-cone-mode: false
+      - name: Move online to main, if the site would change
+        run: |
+          if git rev-parse --verify --quiet origin/online; then
+            # What no page is made from does not call for a new site.
+            if git diff --quiet origin/online origin/main -- . ':!lean' ':!tests' ':!tools' ':!.github' ':!library/evidence'; then
+              echo "Nothing that the site shows has changed."
+              exit 0
+            fi
+          fi
+          # Only forward: git refuses if online holds something that main does not.
+          git push origin origin/main:refs/heads/online

@@ -24,14 +24,14 @@ source:
   last: 429
 cited_uses:
 - atom: grp.homs.first-isomorphism
-  citation: '[[grp.products.direct-product]], [[grp.homs.first-isomorphism]], [[grp.sylow.first-facts]]
-    (a) and (c).'
+  citation: '[[grp.products.direct-product]], [[grp.homs.first-isomorphism]], [[grp.sylow.first-facts]] (a) and
+    (c).'
 - atom: grp.products.direct-product
-  citation: '[[grp.products.direct-product]], [[grp.homs.first-isomorphism]], [[grp.sylow.first-facts]]
-    (a) and (c).'
+  citation: '[[grp.products.direct-product]], [[grp.homs.first-isomorphism]], [[grp.sylow.first-facts]] (a) and
+    (c).'
 - atom: grp.sylow.first-facts
-  citation: '[[grp.products.direct-product]], [[grp.homs.first-isomorphism]], [[grp.sylow.first-facts]]
-    (a) and (c).'
+  citation: '[[grp.products.direct-product]], [[grp.homs.first-isomorphism]], [[grp.sylow.first-facts]] (a) and
+    (c).'
 proves: grp.sylow.sylow-of-direct-product
 scope_review: reconciled
 references:
@@ -40,19 +40,23 @@ references:
 - grp.sylow.first-facts
 annotations:
   uses_note:
-  - '[[grp.products.direct-product]], [[grp.homs.first-isomorphism]], [[grp.sylow.first-facts]] (a) and
-    (c).'
+  - '[[grp.products.direct-product]], [[grp.homs.first-isomorphism]], [[grp.sylow.first-facts]] (a) and (c).'
   packaging:
   - Direct; maximality is used twice.
 requires:
 - atom: grp.products.direct-product
   capability: apply
-  reason: The projections from the product are homomorphisms and a product of the projected subgroups
-    contains the original subgroup.
+  reason: The projections from the product are homomorphisms and a product of the projected subgroups contains the
+    original subgroup.
 - atom: grp.homs.first-isomorphism
   capability: apply
   reason: The images of a p-group under the projections are p-groups.
 - atom: grp.sylow.first-facts
   capability: apply
-  reason: Each projected p-subgroup can be enlarged to a maximal one, and maximality in the product forces
-    equality.
+  reason: Each projected p-subgroup can be enlarged to a maximal one, and maximality in the product forces equality.
+lean:
+  path: lean/Arche/Lessons/Catalogue/Sylow/ProductOfTwoGroups.lean
+  declaration: Arche.Lessons.Catalogue.Sylow.ProductOfTwoGroups.sylow_of_direct_product
+  scope: The Sylow subgroups of the product of two finite groups are exactly the products, different pairs give
+    different products, and the numbers multiply; the diagonal of C_p x C_p shows that a p-subgroup need not be
+    a product. The proof projects and uses maximality twice, as in the prose.

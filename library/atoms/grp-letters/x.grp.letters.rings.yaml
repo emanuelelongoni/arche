@@ -1,0 +1,32 @@
+id: x.grp.letters.rings
+kind: problem
+cluster: grp-letters
+status: draft
+title: Rings of letters
+gist: Count the words in two letters and their inverses in which no letter stands beside its inverse, also around
+  the ring, and deduce a congruence for prime numbers.
+body: |-
+  Let $r_n$ be the number of words of length $n\ge1$ in $a,a^{-1},b,b^{-1}$ in which no letter stands beside its inverse, where the last letter also counts as standing beside the first. So $r_1=4$ and $r_2=12$.
+
+  (a) Show that $r_n=r_{n-2}+8\cdot3^{n-2}$ for $n\ge3$, and conclude that $r_n=3^n+1$ for odd $n$ and $r_n=3^n+3$ for even $n$.
+
+  (b) Let $p$ be an odd prime number. Find the number of conjugacy classes of the free group on $a$ and $b$ whose shortest elements have length $p$. Conclude that $p$ divides $3^p-3$.
+
+  *Hint.* For (a), a reduced word that does not close to a ring has the form $yuy^{-1}$. How many letters $y$ are possible for a given $u$?
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: grp.free.cyclically-reduced-word
+  capability: read
+  reason: Such words are called cyclically reduced.
+- atom: grp.free.conjugacy-in-free-groups
+  capability: read
+  reason: Two cyclically reduced words are conjugate exactly if one is a rotation of the other.
+exercises:
+- atom: grp.free.conjugacy-in-free-groups
+  capability: apply
+cue: hinted
+difficulty:
+- coordination

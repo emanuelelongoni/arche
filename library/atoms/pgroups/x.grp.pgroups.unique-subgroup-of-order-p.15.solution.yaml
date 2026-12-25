@@ -11,11 +11,11 @@ body: |-
 
   So suppose from now on that every normal abelian subgroup of $G$ is cyclic.
 
-  *Step 1: the frame of Proof A.* Let $A$ be a maximal normal abelian subgroup. It is cyclic, $A = \langle x \rangle$ of order $2^m$, and $C_G(A) = A$ ([[grp.pgroups.maximal-normal-abelian-self-centralising]]). If $G = A$, then $G$ is cyclic. Suppose $G \ne A$. As in Step 3 of Proof A, $g x g^{-1} = x^{\rho(g)}$ defines a homomorphism $\rho \colon G \to U(2^m)$ with kernel $A$; its image $R \cong G/A$ is a non-trivial subgroup of the abelian group $U(2^m)$. So $m \ge 2$.
+  *Step 1: the frame of the maximal-abelian-subgroup proof.* Let $A$ be a maximal normal abelian subgroup. It is cyclic, $A = \langle x \rangle$ of order $2^m$, and $C_G(A) = A$ ([[grp.pgroups.maximal-normal-abelian-self-centralising]]). If $G = A$, then $G$ is cyclic. Suppose $G \ne A$. As in Step 3 of the maximal-abelian-subgroup proof, $g x g^{-1} = x^{\rho(g)}$ defines a homomorphism $\rho \colon G \to U(2^m)$ with kernel $A$; its image $R \cong G/A$ is a non-trivial subgroup of the abelian group $U(2^m)$. So $m \ge 2$.
 
-  *Step 2: if $m \ge 3$, then $1 + 2^{m-1} \notin R$.* Suppose $g \in G$ acts by $x \mapsto x^r$ with $r = 1 + 2^{m-1}$. As in Step 5 of Proof A, $B = A \cup Ag$ is a subgroup of order $2^{m+1}$, and there is $c$ such that $g_1 = x^c g$ is an involution outside $A$. Then $(x, g_1)$ is a pair of $B$ with data $(1 + 2^{m-1},\ 0)$, so $B \cong M_{2^{m+1}}$, with $m + 1 \ge 4$. In the modular group the solutions of $b^2 = e$ form a Klein subgroup $V$ ([[grp.pgroups.modular-group-properties]], part 3), and it is characteristic in $B$. Now $B = \rho^{-1}(\lbrace 1, r \rbrace)$ is the preimage of a subgroup of the abelian group $R$; that subgroup is normal in $R$, so $B$ is normal in $G$. Hence $V$ is normal in $G$ ([[grp.homs.characteristic-in-normal]]): a normal Klein subgroup, which is excluded.
+  *Step 2: if $m \ge 3$, then $1 + 2^{m-1} \notin R$.* Suppose $g \in G$ acts by $x \mapsto x^r$ with $r = 1 + 2^{m-1}$. As in Step 5 of the maximal-abelian-subgroup proof, $B = A \cup Ag$ is a subgroup of order $2^{m+1}$, and there is $c$ such that $g_1 = x^c g$ is an involution outside $A$. Then $(x, g_1)$ is a pair of $B$ with data $(1 + 2^{m-1},\ 0)$, so $B \cong M_{2^{m+1}}$, with $m + 1 \ge 4$. In the modular group the solutions of $b^2 = e$ form a Klein subgroup $V$ ([[grp.pgroups.modular-group-properties]], part 3), and it is characteristic in $B$. Now $B = \rho^{-1}(\lbrace 1, r \rbrace)$ is the preimage of a subgroup of the abelian group $R$; that subgroup is normal in $R$, so $B$ is normal in $G$. Hence $V$ is normal in $G$ ([[grp.homs.characteristic-in-normal]]): a normal Klein subgroup, which is excluded.
 
-  *Step 3: $\lvert R \rvert = 2$.* If $m = 2$ this holds because $U(4)$ has order $2$. If $m \ge 3$ and $\lvert R \rvert \ge 4$, then $1 + 2^{m-1} \in R$ by the argument of Step 5 of Proof A (which used only that $R$ is a subgroup of $U(2^m)$ of order at least $4$), against Step 2.
+  *Step 3: $\lvert R \rvert = 2$.* If $m = 2$ this holds because $U(4)$ has order $2$. If $m \ge 3$ and $\lvert R \rvert \ge 4$, then $1 + 2^{m-1} \in R$ by the argument of Step 5 of the maximal-abelian-subgroup proof (which used only that $R$ is a subgroup of $U(2^m)$ of order at least $4$), against Step 2.
 
   *Step 4: the candidates.* So $[G : A] = 2$: $G$ is a non-abelian group (as $C_G(A) = A \ne G$) of order $2^{m+1}$ with a cyclic subgroup of index $2$. By [[grp.pgroups.cyclic-maximal-subgroup]] it is $D_4$ or $Q_8$, or one of $D_{2^{n-1}}$, $Q_{2^n}$, $SD_{2^n}$, $M_{2^n}$ with $n \ge 4$. Two of these have a normal Klein subgroup: in $D_4$ the subgroup $\lbrace e, x^2, y, x^2 y \rbrace$ has index $2$; in $M_{2^n}$ the solutions of $g^2 = e$ form a characteristic Klein subgroup. The others are on the list of the answer.
 
@@ -29,22 +29,22 @@ source:
 solves: x.grp.pgroups.unique-subgroup-of-order-p.15
 techniques:
 - atom: tech.act-on-normal-subgroup-by-automorphisms
-  citation: '[[tech.ask-what-the-proof-used]]: Proof A of the main theorem used "one involution" only
+  citation: '[[tech.ask-what-the-proof-used]]: the maximal-abelian-subgroup proof of the main theorem used "one involution" only
     to make $A$ cyclic and to exclude the action $x \mapsto x^{1 + 2^{m-1}}$, and both survive under the
     weaker hypothesis. With it, [[tech.take-a-self-centralising-normal-subgroup]], [[tech.act-on-normal-subgroup-by-automorphisms]]
     and [[tech.pass-through-a-characteristic-subgroup]] (Steps 0 and 2).'
 - atom: tech.ask-what-the-proof-used
-  citation: '[[tech.ask-what-the-proof-used]]: Proof A of the main theorem used "one involution" only
+  citation: '[[tech.ask-what-the-proof-used]]: the maximal-abelian-subgroup proof of the main theorem used "one involution" only
     to make $A$ cyclic and to exclude the action $x \mapsto x^{1 + 2^{m-1}}$, and both survive under the
     weaker hypothesis. With it, [[tech.take-a-self-centralising-normal-subgroup]], [[tech.act-on-normal-subgroup-by-automorphisms]]
     and [[tech.pass-through-a-characteristic-subgroup]] (Steps 0 and 2).'
 - atom: tech.pass-through-a-characteristic-subgroup
-  citation: '[[tech.ask-what-the-proof-used]]: Proof A of the main theorem used "one involution" only
+  citation: '[[tech.ask-what-the-proof-used]]: the maximal-abelian-subgroup proof of the main theorem used "one involution" only
     to make $A$ cyclic and to exclude the action $x \mapsto x^{1 + 2^{m-1}}$, and both survive under the
     weaker hypothesis. With it, [[tech.take-a-self-centralising-normal-subgroup]], [[tech.act-on-normal-subgroup-by-automorphisms]]
     and [[tech.pass-through-a-characteristic-subgroup]] (Steps 0 and 2).'
 - atom: tech.take-a-self-centralising-normal-subgroup
-  citation: '[[tech.ask-what-the-proof-used]]: Proof A of the main theorem used "one involution" only
+  citation: '[[tech.ask-what-the-proof-used]]: the maximal-abelian-subgroup proof of the main theorem used "one involution" only
     to make $A$ cyclic and to exclude the action $x \mapsto x^{1 + 2^{m-1}}$, and both survive under the
     weaker hypothesis. With it, [[tech.take-a-self-centralising-normal-subgroup]], [[tech.act-on-normal-subgroup-by-automorphisms]]
     and [[tech.pass-through-a-characteristic-subgroup]] (Steps 0 and 2).'
@@ -65,7 +65,7 @@ references:
 - tech.take-a-self-centralising-normal-subgroup
 annotations:
   technique_note:
-  - '[[tech.ask-what-the-proof-used]]: Proof A of the main theorem used "one involution" only to make
+  - '[[tech.ask-what-the-proof-used]]: the maximal-abelian-subgroup proof of the main theorem used "one involution" only to make
     $A$ cyclic and to exclude the action $x \mapsto x^{1 + 2^{m-1}}$, and both survive under the weaker
     hypothesis. With it, [[tech.take-a-self-centralising-normal-subgroup]], [[tech.act-on-normal-subgroup-by-automorphisms]]
     and [[tech.pass-through-a-characteristic-subgroup]] (Steps 0 and 2).'

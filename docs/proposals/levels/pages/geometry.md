@@ -165,11 +165,11 @@ Only shifts, turns, reflections and glides. A map that keeps distances is affine
 ### What survives when circles may become lines?
 
 1. **What does inversion keep?** 4 atoms.
-   - *Needs, traced:* [Which maps of the sphere are these?](#circles) · [How does the group act on lines?](groups.md#gl) · [What does the right angle prove?](#plane-motions)
+   - *Needs, traced:* [Which maps of the sphere are these?](#circles) · [How much of a matrix can be read off from lines?](groups.md#gl) · [What does the right angle prove?](#plane-motions)
 2. **How do circles fit together?** 5 atoms.
    - *Needs, traced:* [What does inversion keep?](#circles)
 3. **Which maps of the sphere are these?** 4 atoms.
-   - *Needs, traced:* [Why does an operator satisfy its own polynomial?](linear.md#annihilate) · [How many invertible matrices are there?](groups.md#gl) · [Which groups are sharply transitive on triples?](groups.md#multiply)
+   - *Needs, traced:* [Why does an operator satisfy its own polynomial?](linear.md#annihilate) · [What does a determinant say where one cannot divide?](linear.md#determinant) · [Which groups are sharply transitive on triples?](groups.md#multiply)
 
 <a id="incidence"></a>
 
@@ -461,7 +461,7 @@ Shapes given by polynomials.
 4. **Why are there twenty-seven lines?** 4 atoms.
    - *Needs, traced:* [How does one count a meeting point?](#bezout) · [Do two polynomials share a root, if nobody can find the roots?](rings.md#polynomials)
 5. **Which classical curves and surfaces should one know?** *(tangent)* 4 atoms.
-   - *Needs, traced:* [Which curves can be drawn by a formula?](#cubic-group) · [How does the group act on lines?](groups.md#gl) · [How is a form made diagonal?](linear.md#quadratic) · [What is a variety?](#varieties-dict)
+   - *Needs, traced:* [Which curves can be drawn by a formula?](#cubic-group) · [How much of a matrix can be read off from lines?](groups.md#gl) · [How is a form made diagonal?](linear.md#quadratic) · [What is a variety?](#varieties-dict)
 
 <a id="bezout"></a>
 

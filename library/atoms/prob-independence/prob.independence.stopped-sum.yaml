@@ -1,0 +1,21 @@
+id: prob.independence.stopped-sum
+kind: statement
+cluster: prob-independence
+status: draft
+title: The sum up to a stopping time
+gist: A rule that decides from the past when to stop cannot change the average gain for each round played.
+body: |-
+  Let $X_1,\ldots,X_n$ be real random variables on a finite probability space, $n\ge1$, all with the same expectation $\mu$. For $2\le t\le n$ let $X_t$ be independent of $(X_1,\ldots,X_{t-1})$. Let $\tau$ be a stopping time with values in $\{0,\ldots,n\}$: for each $t$ the event $\tau\le t$ is determined by $X_1,\ldots,X_t$. Then
+  $$E(X_1+\cdots+X_\tau)=\mu\,E(\tau),$$
+  where the sum is $0$ if $\tau=0$.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: prob.finite.martingale
+  capability: read
+  reason: It says what a stopping time is.
+- atom: prob.independence.definition
+  capability: read
+  reason: Each new round is independent of the earlier ones together.

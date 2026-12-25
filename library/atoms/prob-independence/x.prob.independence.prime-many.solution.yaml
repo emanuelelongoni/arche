@@ -1,0 +1,59 @@
+id: x.prob.independence.prime-many.solution
+kind: solution
+cluster: prob-independence
+status: draft
+title: A prime number divides one of the factors
+gist: The equation for independence would write a multiple of the prime number as a product of two smaller numbers.
+body: |-
+  *The answer*
+
+  (c) Arrange the outcomes in a rectangle with $a$ columns and $b$ rows, and take one column and one row. (d) Only an event of chance $0$ or $1$.
+
+  *The argument*
+
+  For uniformly chosen outcomes $A$ and $B$ are independent if and only if $n\,|A\cap B|=|A|\,|B|$.
+
+  *Step 1.* The empty event and the certain event are independent of every event $B$. The equation becomes $0=0$ in the first case and $n|B|=n|B|$ in the second.
+
+  *Step 2.* If $n$ is prime and $A$ and $B$ are independent, then one of them is empty or certain. The prime number $n$ divides $|A|\,|B|$. By [[nt.division.coprime-divisor]] it divides one of the factors, say $|A|$. Since $0\le|A|\le n$, we have $|A|=0$ or $|A|=n$.
+
+  *Step 3.* If $n=ab$, then a column $A$ and a row $B$ of a rectangle with $a$ columns and $b$ rows are independent, with the chances $\frac1a$ and $\frac1b$. The column has $b$ outcomes and the row has $a$. They meet in one outcome, and $ab\cdot1=b\cdot a$.
+
+  *Step 4.* An event $A$ is independent of itself if and only if $P(A)$ is $0$ or $1$. The condition is $P(A)=P(A)^2$. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+solves: x.prob.independence.prime-many
+requires:
+- atom: prob.independence.definition
+  capability: apply
+  reason: Two events are independent if the chance of both is the product of the chances.
+- atom: nt.division.coprime-divisor
+  capability: apply
+  reason: A prime number that divides a product divides one of the factors.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The empty event and the certain event are independent of every event $B$.
+  title: Nothing and everything
+- id: s2
+  output: If $n$ is prime and $A$ and $B$ are independent, then one of them is empty or certain.
+  title: A prime number
+- id: s3
+  output: If $n=ab$, then a column $A$ and a row $B$ of a rectangle with $a$ columns and $b$ rows are independent,
+    with the chances $\frac1a$ and $\frac1b$.
+  title: A rectangle
+- id: s4
+  output: An event $A$ is independent of itself if and only if $P(A)$ is $0$ or $1$.
+  title: An event and itself
+lean:
+  path: lean/Arche/Lessons/Next/N12Independence/PrimeMany.lean
+  declaration: Arche.Lessons.Next.N12Independence.PrimeMany.primeMany
+  scope: Parts (a) to (d) for n ≥ 2 equally likely outcomes. As in the prose, independence is the equation n|A∩B|
+    = |A||B|, Euclid's lemma gives (b), and a column and a row of a rectangle with a columns and b rows give (c).
+    Part (d) is proved for every finite probability space, not only for equal weights. Nothing is left out.

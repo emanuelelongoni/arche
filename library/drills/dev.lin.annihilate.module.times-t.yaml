@@ -1,0 +1,192 @@
+owner: dev.lin.annihilate.module.times-t
+piles:
+- name: scalars
+  title: Multiplying by a polynomial
+  show: 2
+  place: before "The same words in two languages"
+  note: '*Only the variable is free.* Decide what $t$ does with a vector. Then every polynomial follows: powers mean doing
+    it several times, and constants are the usual numbers.'
+  items:
+  - id: dev.lin.annihilate.module.times-t/calculate-a-product
+    marks: {purpose: polynomials-acting, capability: apply, about: [mod.operator.structure], needs: [], world: the real
+        plane, load: 1}
+    form: numbers
+    question: Make $\mathbb{R}^2$ a module over $\mathbb{R}[t]$ by $t \cdot (x, y) = (y, -x)$, with constants acting as
+      usual. Calculate $(t^2 + 3t + 2) \cdot (1, 0)$.
+    rows:
+    - first coordinate
+    - second coordinate
+    answer:
+    - 1
+    - -3
+    explanation: $t \cdot (1, 0) = (0, -1)$ and $t^2 \cdot (1, 0) = t \cdot (0, -1) = (-1, 0)$. So the result is $(-1, 0)
+      + (0, -3) + (2, 0) = (1, -3)$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/TimesT.lean
+      declaration: Arche.Drills.Items.TimesT.calculate_a_product
+      scope: In every module over R[t] on R^2 with this rule for t and with constants acting as usual, the product is (1,
+        -3), and t (1,0) = (0,-1), t^2 (1,0) = (-1,0). There is exactly one such module.
+  - id: dev.lin.annihilate.module.times-t/how-many-ways
+    marks: {purpose: polynomials-acting, capability: apply, about: [mod.operator.structure], needs: [], world: four vectors,
+      load: 2}
+    form: numbers
+    question: Let $K$ be the field with two elements, and let $V = K^2$. In how many ways can the abelian group $V$ be made
+      a module over $K[t]$? And in how many ways can it be made a module over $\mathbb{Z}$? (Count different multiplications,
+      even if the modules are isomorphic.)
+    rows:
+    - over $K[t]$
+    - over $\mathbb{Z}$
+    answer:
+    - 16
+    - 1
+    explanation: 'A module over $K[t]$ is given by the operator $v \mapsto t\,v$, and every $K$-linear operator is allowed.
+      They are the matrices of size two with entries in $K$, and there are $2^4 = 16$. Over $\mathbb{Z}$ there is no choice:
+      $n\,x$ is $x + \dots + x$ with $n$ terms for $n \ge 1$, and $0\,x = 0$ and $(-n)\,x = -(n\,x)$.'
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/TimesT.lean
+      declaration: Arche.Drills.Items.TimesT.how_many_ways
+      scope: For every field K with two elements, the abelian group K^2 has exactly 16 module structures over K[t] and exactly
+        one over Z. Constants act as usual in each of the 16, each operator belongs to exactly one of them, and there are
+        16 matrices. In every module over Z, n x is the sum of n terms x and (-n) x is its negative.
+- name: translate
+  title: Translate
+  show: 2
+  place: before "One generator"
+  note: '*Look only at $t$.* A subspace is a submodule exactly if $t$ does not lead out of it. For two operators ask whether
+    some change of basis carries one into the other.'
+  items:
+  - id: dev.lin.annihilate.module.times-t/which-submodules
+    marks: {purpose: submodules-as-kept-subspaces, capability: apply, about: [lin.annihilate.submodules], needs: [], world: three
+        coordinates, load: 1, belief: Every subspace is a submodule.}
+    form: choice
+    many: true
+    question: Make $\mathbb{R}^3$ a module over $\mathbb{R}[t]$ by $t \cdot (x, y, z) = (y, z, 0)$, with constants acting
+      as usual. Which of these subsets are submodules?
+    options:
+    - all $(x, 0, 0)$
+    - all $(x, y, 0)$
+    - all $(0, 0, z)$
+    - all $(x, 0, z)$
+    - only $(0, 0, 0)$
+    answer:
+    - 0
+    - 1
+    - 4
+    explanation: $t$ sends $(x, 0, 0)$ to $0$ and $(x, y, 0)$ to $(y, 0, 0)$. But $(0, 0, 1)$ goes to $(0, 1, 0)$, which
+      lies in neither the third nor the fourth subset.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/TimesT.lean
+      declaration: Arche.Drills.Items.TimesT.which_submodules
+      scope: All five subsets are decided, in every module over R[t] on R^3 with this rule for t and with constants acting
+        as usual; there is exactly one. The images under t that the explanation names are proved.
+  - id: dev.lin.annihilate.module.times-t/same-module
+    marks: {purpose: similar-and-isomorphic, capability: apply, about: [lin.annihilate.submodules, mod.operator.maps], needs: [],
+      world: size two, load: 2}
+    form: choice
+    many: true
+    question: A real matrix $A$ of size two makes $\mathbb{R}^2$ a module over $\mathbb{R}[t]$, with $t\,v = Av$ and constants
+      acting as usual. For which pairs are the two modules isomorphic?
+    options:
+    - $\begin{pmatrix} 1 & 1 \\ 0 & 1 \end{pmatrix}$ and $\begin{pmatrix} 1 & 0 \\ 0 & 1 \end{pmatrix}$
+    - $\begin{pmatrix} 1 & 0 \\ 0 & 2 \end{pmatrix}$ and $\begin{pmatrix} 2 & 0 \\ 0 & 1 \end{pmatrix}$
+    - $\begin{pmatrix} 0 & -1 \\ 1 & 0 \end{pmatrix}$ and $\begin{pmatrix} 0 & 1 \\ -1 & 0 \end{pmatrix}$
+    - $\begin{pmatrix} 1 & 0 \\ 0 & 2 \end{pmatrix}$ and $\begin{pmatrix} 1 & 5 \\ 0 & 2 \end{pmatrix}$
+    - $\begin{pmatrix} 1 & 1 \\ 0 & 1 \end{pmatrix}$ and $\begin{pmatrix} 1 & 1 \\ 0 & 2 \end{pmatrix}$
+    answer:
+    - 1
+    - 2
+    - 3
+    explanation: They are isomorphic exactly if $A$ and $B$ are similar, $B = PAP^{-1}$. In the first pair only the identity
+      is similar to the identity. In the second and the third pair exchange the two coordinates. In the fourth pair both
+      matrices have the eigenvalues $1$ and $2$, so in a suitable basis both become the diagonal matrix with $1, 2$. In
+      the fifth pair the determinants are $1$ and $2$, and similar matrices have the same determinant.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/TimesT.lean
+      declaration: Arche.Drills.Items.TimesT.same_module
+      scope: All five pairs are decided, for the modules on which t acts as the matrix. Over every field and in every size
+        the modules are isomorphic exactly if B = P A P^-1. The exchange of the coordinates, the two determinants, and that
+        only the identity is similar to the identity are proved too.
+- name: generator
+  title: Polynomials modulo one polynomial
+  show: 2
+  place: before "The dictionary"
+  note: '*Calculate as with remainders.* If the modulus is not $0$, each class contains exactly one polynomial that is $0$
+    or has a smaller degree than the modulus. Use the equation to bring high powers down.'
+  items:
+  - id: dev.lin.annihilate.module.times-t/bring-it-down
+    marks: {purpose: calculating-in-a-quotient, capability: apply, about: [lin.cyclic.quotient], needs: [], world: a quadratic
+        polynomial, load: 1}
+    form: numbers
+    question: In $\mathbb{R}[t]$ calculate modulo $t^2 - 3t + 1$. The class of $t^3$ contains exactly one polynomial $a\,t
+      + b$. Find $a$ and $b$.
+    rows:
+    - $a$
+    - $b$
+    answer:
+    - 8
+    - -3
+    explanation: $t^2 = 3t - 1$ in the quotient. So $t^3 = 3t^2 - t = 9t - 3 - t = 8t - 3$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/TimesT.lean
+      declaration: Arche.Drills.Items.TimesT.bring_it_down
+      scope: The class of t^3 contains a t + b exactly for a = 8 and b = -3, and the two equations of the explanation hold
+        in the quotient. Over every field, each class modulo a polynomial f other than 0 contains exactly one polynomial
+        of degree less than the degree of f.
+  - id: dev.lin.annihilate.module.times-t/how-large
+    marks: {purpose: calculating-in-a-quotient, capability: apply, about: [lin.cyclic.quotient], needs: [], world: two quotients,
+      load: 1}
+    form: numbers
+    question: What is the dimension of $\mathbb{R}[t]/(t^3 - t)$ over $\mathbb{R}$? And how many elements has $K[t]/(t^2
+      + 1)$, where $K$ is the field with three elements?
+    rows:
+    - dimension
+    - number of elements
+    answer:
+    - 3
+    - 9
+    explanation: Each class contains exactly one remainder. Modulo $t^3 - t$ these are the $a + bt + ct^2$, so $1, t, t^2$
+      is a basis. Modulo $t^2 + 1$ they are the $a + bt$ with $a, b \in K$, and there are $3 \cdot 3$ of them.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/TimesT.lean
+      declaration: Arche.Drills.Items.TimesT.how_large
+      scope: The dimension is 3, and for every field K with three elements the second quotient has 9 elements. The bases
+        1, t, t^2 and 1, t are proved, and that each class contains exactly one a + bt + ct^2, or exactly one a + bt.
+- name: dictionary
+  title: Finite dimension
+  show: 1
+  place: before the proof from memory
+  note: '*Look back at (d).* Two conditions are needed there. Think of infinite abelian groups that satisfy only the first,
+    and of infinite ones that satisfy only the second. Then look for the same among the modules here.'
+  items:
+  - id: dev.lin.annihilate.module.times-t/which-are-finite
+    marks: {purpose: finite-dimension-as-a-module, capability: apply, about: [lin.annihilate.submodules], needs: [], world: real
+        modules, load: 2, belief: A module with one generator has finite dimension.}
+    form: choice
+    many: true
+    question: Which of these modules over $\mathbb{R}[t]$ have finite dimension over $\mathbb{R}$?
+    options:
+    - $\mathbb{R}[t]$ itself
+    - $\mathbb{R}[t]/(t^5)$
+    - the space of all real polynomials $f(x)$, on which $t$ acts by $t\,f = f^\prime$
+    - all pairs $(a, b)$ with $a \in \mathbb{R}[t]/(t - 1)$ and $b \in \mathbb{R}[t]/(t^2)$
+    - a module that consists of the multiples $f\,v$, $f \in \mathbb{R}[t]$, of one $v$ with $(t^2 + 1)\,v = 0$
+    answer:
+    - 1
+    - 3
+    - 4
+    explanation: $\mathbb{R}[t]$ contains the independent vectors $1, t, t^2, \dots$ The second has the basis $1, t, \dots,
+      t^4$. The third is the space of all polynomials in $x$, which is infinite-dimensional, whatever $t$ does. The fourth
+      has the dimension $1 + 2$. In the fifth each multiple of $v$ is $a\,v + b\,(t\,v)$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/TimesT.lean
+      declaration: Arche.Drills.Items.TimesT.which_are_finite
+      scope: All five modules are decided. The third is infinite-dimensional for every operator on the polynomials, the
+        fourth has the dimension 1 + 2 = 3, and the fifth is proved for every module that consists of the multiples f v,
+        with f in R[t], of one v with (t^2 + 1) v = 0. R[t] has one generator.

@@ -10,6 +10,7 @@ import Arche.Drills.Claims.Dedekind
 import Arche.Drills.Claims.Dimensions
 import Arche.Drills.Claims.Duals
 import Arche.Drills.Claims.Eigenvalues
+import Arche.Drills.Claims.Equations
 import Arche.Drills.Claims.IndexOfIntersection
 import Arche.Drills.Claims.Lagrange
 import Arche.Drills.Claims.OrbitStabiliser
@@ -38,9 +39,11 @@ import Arche.Drills.Items.FallingRanks
 import Arche.Drills.Items.ForcedToShare
 import Arche.Drills.Items.FourZeros
 import Arche.Drills.Items.FromWhatYouKnow
+import Arche.Drills.Items.HundredthPower
 import Arche.Drills.Items.IndexOfIntersection
 import Arche.Drills.Items.Lagrange
 import Arche.Drills.Items.MakeItZero
+import Arche.Drills.Items.MoveTheList
 import Arche.Drills.Items.OneAndAll
 import Arche.Drills.Items.OneInFive
 import Arche.Drills.Items.OneMoreThanItself
@@ -65,6 +68,7 @@ import Arche.Drills.Items.SixteenMatrices
 import Arche.Drills.Items.TenTimes
 import Arche.Drills.Items.ThousandRows
 import Arche.Drills.Items.ThreeHeights
+import Arche.Drills.Items.TimesT
 import Arche.Drills.Items.Torsor
 import Arche.Drills.Items.Tower
 import Arche.Drills.Items.Transversal
@@ -360,3 +364,10 @@ import Arche.Drills.Items.LockAndCounter
 import Arche.Drills.Items.TwoSmallClocks
 import Arche.Drills.Items.NotYetRight
 import Arche.Drills.Items.NineJunctions
+import Arche.Drills.Items.SquareIsTwo
+import Arche.Drills.Items.AlwaysAwake
+import Arche.Drills.Items.ThroughAndBack
+import Arche.Drills.Items.RuleForEveryone
+import Arche.Drills.Items.DoublingForEver
+import Arche.Drills.Items.TwoCameras
+import Arche.Drills.Items.ComputerMisses

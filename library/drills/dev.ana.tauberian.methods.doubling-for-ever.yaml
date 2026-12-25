@@ -1,0 +1,162 @@
+owner: dev.ana.tauberian.methods.doubling-for-ever
+piles:
+- name: rules
+  title: Only the rules
+  show: 2
+  place: after "What remains is"
+  note: '*Take away the first term.* Compare what is left with the whole series. Is it a multiple of it? Or does the whole,
+    added to what is left, give something that you know?'
+  items:
+  - id: dev.ana.tauberian.methods.doubling-for-ever/forced-value
+    marks: {purpose: what-the-rules-force, capability: apply, about: [ana.tauberian.methods], needs: [], world: numbers,
+      load: 2, belief: A series without a value can be given any number.}
+    form: numbers
+    question: A method gives numbers to some series. It respects sums and multiples, and it allows one to take away the
+      first term $a_0$ if one subtracts it from the number. Suppose that it gives the number $s$ to this series. What is
+      $s$?
+    rows:
+    - $2 + 6 + 18 + 54 + \cdots$
+    - $\frac92 - \frac94 + \frac98 - \frac9{16} + \cdots$
+    answer:
+    - -1
+    - 3
+    explanation: 'In the first the series without its first term is three times the whole: $s - 2 = 3s$, so $s = -1$. In
+      the second the series without its first term is $-\frac12$ times the whole, so $s - \frac92 = -\frac s2$ and $s =
+      3$. The second series also has the value $3$ in the usual sense.'
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/DoublingForEver.lean
+      declaration: Arche.Drills.Items.DoublingForEver.forced_value
+      scope: Every method that respects sums and multiples and lets one take away a first term gives -1 to the first series
+        and 3 to the second, if it gives them a number, over every field of characteristic 0, so for real and for complex
+        numbers. Without the first term the series are 3 times and -1/2 times the whole; a method exists for each; the usual
+        value of the second is 3.
+  - id: dev.ana.tauberian.methods.doubling-for-ever/no-number-at-all
+    marks: {purpose: when-no-number-exists, capability: recognise, about: [ana.tauberian.methods], needs: [], world: numbers,
+      load: 3, belief: Every series can be given a number.}
+    form: choice
+    many: true
+    question: A method gives numbers to some series. It respects sums and multiples, and one may take away a first term
+      $a_0$, or put one in front, if one subtracts or adds it. If it gives a number to some series, then also to all that
+      one makes from them in these ways. Which of these series can get no number from any such method?
+    options:
+    - $1 + 0 + 1 + 0 + \cdots$
+    - $1 + 3 + 9 + 27 + \cdots$
+    - $1 + 3 + 5 + 7 + \cdots$
+    - $1 - 1 - 1 + 1 + 1 - 1 - 1 + 1 + \cdots$
+    notes:
+    - ''
+    - Nothing speaks against $s - 1 = 3s$.
+    - ''
+    - What are its partial sums?
+    answer:
+    - 0
+    - 2
+    explanation: If the first had the number $s$, then $0 + 1 + 0 + 1 + \cdots$ would have $s - 1$, and also $s$, because
+      it is the first with a $0$ in front. If the third had a number, one could put a $0$ in front and subtract. That gives
+      $1 + 2 + 2 + 2 + \cdots$, and from this one gets $2 + 2 + 2 + \cdots$, which would have to fulfil $s = 2 + s$. The
+      second gets $-\frac12$ from a very modest method, which knows only the multiples of this series, with finitely many
+      terms changed. The fourth gets $0$ from the averages of its partial sums $1, 0, -1, 0, \dots$
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/DoublingForEver.lean
+      declaration: Arche.Drills.Items.DoublingForEver.no_number_at_all
+      scope: No method with the rules of the question gives a number to 1 + 0 + 1 + 0 + ... or to 1 + 3 + 5 + 7 + ..., over
+        every field of characteristic 0. A method that knows exactly the multiples of 1 + 3 + 9 + ... with finitely many
+        terms changed gives -1/2 to that series. The averages of the partial sums are such a method, for real and for complex
+        terms, and give 0 to 1 - 1 - 1 + 1 + ....
+- name: tables
+  title: Tables that keep limits
+  show: 1
+  place: after "their sizes to"
+  note: '*Three questions for a row of weights.* Does every single place fade? Do the sums of the rows go to $1$? And do
+    their sizes, added up, stay below one bound for all rows?'
+  items:
+  - id: dev.ana.tauberian.methods.doubling-for-ever/tables-that-keep
+    marks: {purpose: does-the-table-keep-limits, capability: recognise, about: [ana.tauberian.toeplitz], needs: [], world: numbers,
+      load: 3, belief: Negative weights always spoil a limit.}
+    form: choice
+    many: true
+    question: From $x_1, x_2, x_3, \dots$ one makes $y_1, y_2, y_3, \dots$ In which cases does $y_n$ go to $x$ whenever
+      $x_n$ goes to $x$?
+    options:
+    - $y_n = 2x_n - x_{n + 1}$
+    - $y_n = n^2x_n - (n^2 - 1)x_{n + 1}$
+    - $y_n = \dfrac{x_1 + x_2 + \cdots + x_n}{n + 1}$
+    - $y_n = x_n - x_{n + 1}$
+    notes:
+    - ''
+    - Try $x_n = \frac{(-1)^n}n$.
+    - ''
+    - What happens to $1, 1, 1, \dots$?
+    answer:
+    - 0
+    - 2
+    explanation: 'In the first the weights $2$ and $-1$ add up to $1$, their sizes to $3$, and they move away. In the third
+      the weights add up to $\frac n{n + 1}$, and this goes to $1$. In the second the sizes $n^2$ and $n^2 - 1$ have no
+      common bound: for $x_n = \frac{(-1)^n}n$ the size of $y_n$ is at least $n$. In the last the weights add up to $0$,
+      so $y_n$ always goes to $0$.'
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/DoublingForEver.lean
+      declaration: Arche.Drills.Items.DoublingForEver.tables_that_keep
+      scope: 'The first and the third table keep the limit of every convergent real or complex sequence, the second and
+        the fourth do not. Also proved: the sums and the sizes of the weights as the explanation gives them, that the sizes
+        in the second have no common bound, that (-1)^n/n goes to 0 while the size of y_n is at least n, and that y_n goes
+        to 0 in the last for every convergent sequence.'
+- name: reach
+  title: Who reaches what
+  show: 2
+  place: after "a first glance"
+  note: '*Write down the partial sums* and their first averages. Do these settle? Or do they swing between two values, or
+    run away? And if a table of weights is given, ask what its conditions demand, and what they leave open.'
+  items:
+  - id: dev.ana.tauberian.methods.doubling-for-ever/averages-find
+    marks: {purpose: what-averages-reach, capability: recognise, about: [ana.tauberian.cesaro, ana.tauberian.false-converse],
+      needs: [], world: numbers, load: 2, belief: Averages give a number to every series.}
+    form: choice
+    many: true
+    question: For which series do the averages of the first $n$ partial sums have a limit?
+    options:
+    - $1 + 0 - 1 + 1 + 0 - 1 + \cdots$
+    - $1 - 1 + 2 - 2 + 3 - 3 + \cdots$
+    - $1 - 3 + 5 - 7 + \cdots$
+    - $1 - 2 + 2 - 2 + 2 - \cdots$
+    notes:
+    - ''
+    - What are the averages of $1, 0, 2, 0, 3, 0$?
+    - What are the averages of $1, -2, 3, -4$?
+    - ''
+    answer:
+    - 0
+    - 3
+    explanation: 'The partial sums of the first are $1, 1, 0, 1, 1, 0, \dots$, and the averages go to $\frac23$. Those of
+      the last are $1, -1, 1, -1, \dots$, and the averages go to $0$. The partial sums of the second are $1, 0, 2, 0, 3,
+      0, \dots$, and their averages pass every bound. Those of the third are $1, -2, 3, -4, \dots$: after an even number
+      of them the average is $-\frac12$, after an odd number it is more than $\frac12$.'
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/DoublingForEver.lean
+      declaration: Arche.Drills.Items.DoublingForEver.averages_find
+      scope: The averages of the first n partial sums go to 2/3 for the first series and to 0 for the last; for the other
+        two they have no limit. The partial sums are the ones of the explanation; for 1 - 1 + 2 - 2 + ... the averages pass
+        every bound, and for 1 - 3 + 5 - ... they are -1/2 for even n >= 2 and more than 1/2 for odd n.
+  - id: dev.ana.tauberian.methods.doubling-for-ever/out-of-the-interval
+    marks: {purpose: what-averages-cannot-do, capability: explain, about: [ana.tauberian.toeplitz], needs: [], world: numbers,
+      load: 3, belief: A good method always gives a number between the smallest and the largest.}
+    form: yesno
+    question: A table of weights turns every convergent sequence into one with the same limit. Now it is used on a sequence
+      $x_n$ without a limit, but all $x_n$ lie between $0$ and $1$. The new sequence has a limit. Must this limit lie between
+      $0$ and $1$?
+    answer: false
+    explanation: Not if some weights are negative. Let $y_n = 2x_{2n} - x_{2n + 1}$. The weights add up to $1$, their sizes
+      to $3$, and they move away, so every limit is kept. But if $x_n$ is $1$ for even $n$ and $0$ for odd $n$, then every
+      $y_n$ is $2$. If no weight is negative, the answer is yes.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/DoublingForEver.lean
+      declaration: Arche.Drills.Items.DoublingForEver.out_of_the_interval
+      scope: 'The answer is no, by the example of the explanation: the table y_n = 2x_(2n) - x_(2n+1) keeps the limit of
+        every convergent real sequence, its weights add up to 1, their sizes to 3, and each place fades, but it makes 2,
+        2, 2, ... of 1, 0, 1, 0, ..., which has no limit. Also proved: for a table without negative weights that keeps every
+        limit, the new limit lies between 0 and 1. The rows may have endlessly many weights, if the sums have a value.'

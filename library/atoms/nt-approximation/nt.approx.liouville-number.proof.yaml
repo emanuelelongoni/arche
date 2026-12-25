@@ -23,6 +23,13 @@ source:
   original: true
 references: []
 proves: nt.approx.liouville-number
+techniques:
+- atom: tech.integer-between-zero-and-one
+  citation: If $L=\frac ab$, then $bq_n(L-\frac{p_n}{q_n})$ is a positive whole number, so at least $1$. But the
+    rest of the series is so small that this fails for large $n$.
+  distance: 2
+  span:
+  - s2
 requires:
 - atom: nt.approx.liouville
   capability: apply

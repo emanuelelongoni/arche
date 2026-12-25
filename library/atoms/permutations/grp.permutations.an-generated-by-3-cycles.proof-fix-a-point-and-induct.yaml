@@ -43,6 +43,17 @@ annotations:
   - '[[grp.permutations.sign]], [[grp.permutations.sign-formulas]], [[grp.permutations.inversions]], [[grp.permutations.sign-of-a-cycle]].'
   packaging:
   - Induction on $n$.
+techniques:
+- atom: tech.split-off-one-piece
+  citation: One 3-cycle brings the point $n$ back to its place. What is left is an even permutation of $n-1$ points,
+    for which the statement is known by induction.
+  distance: 1
+  span: whole
+- atom: tech.reduce-to-the-identity-by-generators
+  citation: An even permutation is multiplied by a 3-cycle so that it fixes the point $n$, then by another so that
+    it fixes $n-1$, and so on. In the end the identity is left.
+  distance: 1
+  span: whole
 requires:
 - atom: grp.permutations.sign-of-a-cycle
   capability: apply

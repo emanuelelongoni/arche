@@ -1,0 +1,50 @@
+id: grp.sums.eg-minus-one
+kind: example
+cluster: grp-sums
+status: draft
+title: A count with a minus sign in it
+gist: The group with cyclic parts of orders p^3, p^2, p has 2p^2 + p - 1 subgroups of type (2, 1) whose quotient
+  has the type (2, 1).
+body: |-
+  Let $M=\mathbb Z/p^3\oplus\mathbb Z/p^2\oplus\mathbb Z/p$. The number of subgroups $N$ such that both $N$ and $M/N$ are isomorphic to $\mathbb Z/p^2\oplus\mathbb Z/p$ is
+  $$2p^2+p-1 .$$
+  For $p=2,3,5$ this is $9$, $20$, $54$. One formula holds for all prime numbers, and one of its coefficients is negative.
+
+  *The calculation.* We calculate in Hall's algebra ([[grp.hall.algebra]]) with $e_r=u_{(1^r)}$ and write $[\lambda]$ for the coefficient of $u_{(3,2,1)}$. From $e_1e_2=u_{(2,1)}+(p^2+p+1)e_3$ we get
+  $$u_{(2,1)}^2=e_1^2e_2^2-2(p^2+p+1)\,e_1e_2e_3+(p^2+p+1)^2e_3^2 .$$
+
+  *The last two products.* A chain in $M$ whose steps are elementary abelian of orders $p^3,p^3$ would give $p^2M=0$, which is false. So $[\lambda]e_3^2=0$. In a chain with steps of the orders $p^3,p^2,p$ the first member is the group of all $x$ with $px=0$, which has $p^3$ elements, the second is that of all $x$ with $p^2x=0$, which has $p^5$ elements, and the third is $M$. So $[\lambda]e_3e_2e_1=1$.
+
+  *The first product.* Here we count chains with steps of the orders $p^2,p^2,p,p$. Let $S_1\ge S_2\ge S_3$ be the elements killed by $p$ in $M$, in $pM$ and in $p^2M$, of dimensions $3,2,1$ over $\mathbb F_p$. A plane $N\le S_1$ is $S_2$, or it meets $S_2$ in the line $S_3$, or it meets $S_2$ in another line. There are $1$, $p$ and $p^2$ such planes, and the quotient $M/N$ has the type $(2,1,1)$, $(2,2)$ and $(3,1)$. In each of these three groups we choose the next plane in the same way.
+
+  - In the type $(2,1,1)$ there are $p+1$ planes with the quotient $(1,1)$ and $p^2$ with the quotient $(2)$.
+  - In the type $(2,2)$ there is one plane, with the quotient $(1,1)$.
+  - In the type $(3,1)$ there is one plane, with the quotient $(2)$.
+
+  The last two steps can be made in $p+1$ ways in the type $(1,1)$ and in one way in the type $(2)$. Together
+  $$[\lambda]e_1^2e_2^2=\big((p+1)^2+p^2\big)+p\,(p+1)+p^2=4p^2+3p+1 .$$
+  So the number is $4p^2+3p+1-2(p^2+p+1)=2p^2+p-1$.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: grp.hall.polynomials
+  capability: read
+  reason: Hall numbers are values of polynomials.
+- atom: grp.hall.algebra
+  capability: apply
+  reason: The counts are coefficients of products in a commutative ring.
+relations:
+- relation: example-of
+  target: grp.hall.numbers
+  reason: The number for the types (3, 2, 1), (2, 1) and (2, 1).
+lean:
+  path: lean/Arche/Lessons/Next/N2Sums/MinusOne.lean
+  declaration: Arche.Lessons.Next.N2Sums.MinusOne.minus_one
+  scope: 'For every prime number p the number of subgroups N of Z/p^3 + Z/p^2 + Z/p with N and M/N isomorphic to
+    Z/p^2 + Z/p is 2p^2 + p - 1, and it is 9, 20, 54 for p = 2, 3, 5. The calculation is that of the prose, in the
+    certified Hall algebra: e1 e2, the square of u_(2,1), the products e3 e3 and e3 e2 e1, and the planes in the
+    types (3,2,1), (2,1,1), (2,2) and (3,1) with the types of their quotients. The numbers of subspaces come from
+    the certified lemmas on flags and from TauCeti''s Gaussian binomials. In e3 e2 e1 the quotient by the elements
+    killed by p is taken twice, instead of naming the elements killed by p^2 in M.'

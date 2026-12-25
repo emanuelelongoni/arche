@@ -1,0 +1,32 @@
+id: x.top.connected.primes-dense
+kind: problem
+cluster: top-connected
+status: draft
+title: Where the prime numbers lie in Golomb's space
+gist: That every neighbourhood contains a prime number says the same as that every progression without a common
+  factor contains infinitely many.
+body: |-
+  Give the set $\mathbb N^+$ of the positive integers the topology of [[top.connected.golomb]].
+
+  (a) Show that the following two statements are equivalent, without proving either of them.
+
+  1. Every nonempty open set contains a prime number.
+  2. If $\gcd(a,b)=1$, then infinitely many of the numbers $a,a+b,a+2b,\dots$ are prime.
+
+  (b) Show that the set of all multiples of a prime number $p$ is closed.
+
+  (c) Show that no nonempty open set is finite, and conclude from (b) that there are infinitely many prime numbers.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: top.connected.golomb
+  capability: read
+  reason: The space is the one of this statement.
+exercises:
+- atom: top.connected.golomb
+  capability: apply
+cue: hinted
+difficulty:
+- idea

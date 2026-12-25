@@ -58,6 +58,17 @@ annotations:
     [[grp.foundations.order-of-power]], [[grp.foundations.roots-of-identity-among-powers]], and division with remainder.'
   packaging:
   - Direct; the key step is a contradiction with the least choice of $m$.
+techniques:
+- atom: tech.take-least-exponent-and-divide
+  citation: Let m be the least positive integer with $g^m\in H$. If $g^k\in H$, divide k by m. The remainder r also
+    has $g^r\in H$, so r = 0 and $g^k$ is a power of $g^m$.
+  distance: 1
+  span: whole
+- atom: tech.choose-an-extremal-object
+  citation: Among the positive powers of g in the subgroup H, the one with least exponent m is taken. An element
+    of H that is not a power of $g^m$ would give a smaller positive exponent.
+  distance: 1
+  span: whole
 requires:
 - atom: grp.foundations.powers-form-a-subgroup
   capability: apply

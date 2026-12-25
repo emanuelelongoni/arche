@@ -32,6 +32,12 @@ annotations:
   - Direct, then induction on $k$ for the consequence. Exercise 13 reaches the consequence in one step, with a group
     of order $p^k$ in place of $k$ steps with a group of order $p$; it lays the objects out in rows, which are the
     columns here turned on their side.
+techniques:
+- atom: tech.count-fixed-points-mod-p
+  citation: A cyclic group of order $p$ turns all $a$ columns of $p$ objects at once. The sets of $pb$ objects that
+    stay fixed are the unions of $b$ columns, so $\binom{pa}{pb}\equiv\binom ab$ modulo $p$.
+  distance: 1
+  span: whole
 requires:
 - atom: grp.foundations.eg-residues-under-addition
   capability: apply

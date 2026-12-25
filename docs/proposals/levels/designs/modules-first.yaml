@@ -1,0 +1,145 @@
+title: The ring seen from its modules
+question: What do the modules of a ring say about it, and how do they pass to another ring?
+answer: >-
+  All modules together know their ring completely. A rule that is given on every module and respects all linear maps is multiplication by one ring element. Often a single module is enough. A module can also be handed to another ring, by keeping its generators and relations and taking the new ring as scalars. This is a tensor product, and tensor products may lose submodules. Every construction on modules that keeps cokernels, direct sums and sums of maps is a tensor product, though not always with a ring. So it is known from its value at the ring together with the way the ring acts there.
+belongs: >-
+  A reading belongs if it asks what modules say about their ring, or how a module passes from one ring to another. Which modules lose nothing in exact sequences belongs with the next inquiry on exactness, where flat, projective and injective modules are defined. Equivalences between the modules of two rings belong with Morita's theorem, and what is lost further to the left belongs with Tor.
+readings:
+  - id: what-modules-know-of-ring
+    question: Which rules work on all modules at once?
+    role: spine
+    answer: >-
+      Only the multiplications by one element of the ring, the same for all modules. If the rule is asked for fewer modules, there may be more rules. For the finite abelian groups a rule is a system of remainders, one modulo each $n$, that fit together. Some of them, such as the one of the opening, come from no integer.
+    opening: >-
+      Multiply by $0!+1!+2!+3!+\cdots$ on a clock. With $12$ hours this makes sense, since $4!$, $5!$ and all later ones are $0$ there. It is multiplication by $10$. With $7$ hours it is multiplication by $6$, and with $5$ hours by $4$. So the endless sum acts on every clock, and even on every finite abelian group, and it agrees with every homomorphism, so $f(t(x))=t(f(x))$ if $t$ is the endless sum. Which integer is it?
+    able:
+      - refute a recipe with one well-chosen linear map, and prove for another one that it agrees with all linear maps
+      - find the ring element behind a rule from its value at $1$
+      - describe a rule on a class of modules by residues, and decide whether it comes from one ring element
+    needs:
+      ring-actions/what-one-element-generates: Linear maps out of the ring are elements of the module, and maps out of $R/I$ are elements that $I$ kills.
+    helps:
+      same-everywhere/what-natural: The same question for all groups, where the rules are the powers. The page recalls the answer for abelian groups in two lines.
+    atoms: [mod.first.natural, mod.scalars.some-modules, ring.morita.centre]
+    shows:
+      proofs: [mod.first.natural.proof, mod.scalars.some-modules.proof]
+      examples: [mod.scalars.eg-factorials]
+    leads:
+      approximations/digits-to-the-left: Ask only the finite abelian groups whose order is a power of $p$. By the theorem of this page the rules are the systems of remainders modulo $p,p^2,p^3,\dots$ that fit together, and these are the $p$-adic integers.
+      exponential/how-linear-law-change-solved: Taking $e^T$ is a rule for all operators $T$ on complex spaces of finite dimension. By the same theorem $e^T$ is a polynomial in $T$ on each space, although no single polynomial serves for all of them.
+    note: >-
+      Say first what a rule is. It gives a map $t_M:M\to M$ for each module, with no condition except $f(t_M(m))=t_N(f(m))$ for all linear $f$. The opening is answered by none, and the reader may find the reason, since modulo $m!$ the sum of the first $m$ factorials is much smaller than $m!$. The wrong turn is that with fewer groups the theorem should hold all the more. Let the reader run the old proof on the opening. It asks $\mathbb Z$ what becomes of $1$, and $\mathbb Z$ is not finite, so nobody may be asked. Fewer modules also mean fewer conditions. Teach the one line $t(m)=t(\varphi(1))=\varphi(t(1))$, and let the reader notice that $t$ was never assumed to be additive in the second theorem and that the first does not use it either. From ring.morita.centre take part (a) only, in words. Multiplication by $r$ is a rule, but it is itself linear on every module only if $r$ commutes with the whole ring. The picture shows clocks with $2$, $6$, $24$, $120$ hours and so on, each with an arrow to the one before and with one hand, all in agreement. Beside them stands the number line with the points $0$, $4$, $10$, $34$ that serve the first clocks. They run away to the right, and no point serves all. Close with x.mod.scalars.halving. Its last part has the recipe that looks like a rule and is none.
+
+  - id: what-another-ring-needs
+    question: What becomes of a module when another ring is to act?
+    role: spine
+    answer: >-
+      It keeps its generators and relations, and the coefficients are taken from the new ring. For a homomorphism $R\to S$ this module is $S\otimes_RM$. Every linear map from $M$ to a module over $S$ comes, by $m\mapsto1\otimes m$, from exactly one $S$-linear map. Dividing by $IM$ and forming fractions are two cases. New elements may appear and old ones may become $0$.
+    opening: >-
+      On a clock with $3$ hours no quarter turn can act, for a quarter turn done twice is $-1$, and $-1$ is not a square modulo $3$. So make room for it, and write $a+bi$ with $a$ and $b$ modulo $3$. That makes $9$ elements, and they even form a field. On a clock with $5$ hours nothing is missing, since multiplication by $2$ is a quarter turn already. What does the same recipe do there?
+    able:
+      - compute what becomes of a module over another ring from generators and relations
+      - prescribe a linear map on the new module by its values on the old one
+      - decide in examples whether elements are added, stay or become $0$
+    needs:
+      ring-actions/what-ring-has-a-basis: Generators and relations, and maps that are prescribed on them.
+      ring-actions/what-one-element-generates: The quotient $M/IM$ as a module over $R/I$.
+      tensors/what-changes-over-ring: The tensor product over a ring that need not commute, by balanced maps.
+    helps:
+      tensors/what-tensor-product-do-to-maps: More numbers for a vector space, where a basis stays a basis.
+      local/which-properties-can-checked-at: Modules of fractions.
+    atoms: [mod.scalars.change]
+    shows:
+      proofs: [mod.scalars.change.proof]
+      examples: [mod.scalars.eg-quarter-turn]
+    leads:
+      induction/what-adjoint-restriction: If the rings are the group algebras of a subgroup and of the group, the extended module is the induced representation, and part (a) of the theorem is Frobenius reciprocity for it.
+      descent/what-form-object-look-like: Which objects over the larger field come from below, and from how many?
+      kill/what-else-becomes-zero: Imposing an equation on a ring and on its modules is the case $S=R/I$.
+    note: >-
+      The wrong turn is that $\mathbb Z/5$ stays as it is, since $i$ acts on it already. But the recipe does not add what is missing. It adds freely and gives $25$ elements. They are two copies of $\mathbb Z/5$, and $i$ acts as $2$ on one and as $3$ on the other. The step that breaks is $i\otimes m=1\otimes2m$. Only integers may cross the sign, and $i$ is none. Show then $\mathbb Q\otimes\mathbb Q\cong\mathbb Q$, where nothing is added, because in the module $\mathbb Q$ one can divide already, and in one way only. In $\mathbb Q\otimes\mathbb Z\cong\mathbb Q$ much is added, and in $\mathbb Q\otimes\mathbb Z/2=0$ all is lost. For the examples the rings commute. The sides matter only in the theorem, and one line says so. The proof that teaches most is Step 3 of the theorem, two maps in opposite directions, written down from generators and relations. Say that the universal property is met here once more, now with a change of ring. The picture shows the clock with three hours and its copy turned by a right angle, which span a grid of nine points closed up like a torus, and beside it the grid of $25$ points with the lines on which $i$ acts as $2$ and as $3$. Close with x.mod.scalars.two-names, where one relation counts over all fields except those of characteristic $2$. Its part (b) has an element that disappears, and so it leads to the next page.
+
+  - id: what-tensor-product-keep-what
+    question: What does a tensor product keep, and what does it destroy?
+    role: spine
+    answer: >-
+      It keeps surjections, cokernels and direct sums, and so it can be calculated from generators and relations. It may destroy injectivity. If one calculates modulo $r$, then what is lost from a submodule $A$ of $B$ is measured by the elements of $B/A$ that $r$ kills, where two of them count as one if their difference comes from an element of $B$ that $r$ kills.
+    opening: >-
+      Different integers have different six-folds. On a clock with $8$ hours this is no longer true. The six-folds of $0,1,2,\dots,7$ are $0,6,4,2,0,6,4,2$, so $4$ is lost, its six-fold is $0$. With $5$ hours nothing is lost but $0$ itself, and with $9$ hours $3$ and $6$ are lost. Passing from the integers to the clock is a tensor product, and it has made an injective map one that is not. Can one see in the integers, before any clock is chosen, what will be lost?
+    able:
+      - decide which elements of a submodule are lost modulo $n$, and count them
+      - see from the quotient that nothing is lost, and otherwise find out whether an element of the quotient is to blame
+      - explain why the same signs $a\otimes m$ can mean $0$ in one tensor product and not in another
+    needs:
+      modules-first/what-another-ring-needs: $R/r\otimes M$ is $M/rM$, and a module over another ring is given by the old generators and relations.
+      tensors/what-changes-over-ring: Balanced maps, by which one proves that a tensor is not $0$.
+      sequences/arrives-and-dies: Exact sequences and cokernels.
+    atoms: [mod.exact.tensor, mod.scalars.right-exact, mod.scalars.lost]
+    shows:
+      proofs: [mod.scalars.right-exact.proof, mod.scalars.lost.proof]
+      examples: [mod.scalars.false-inclusion.witness]
+      refutes: [mod.scalars.false-inclusion]
+    leads:
+      exact/which-modules-lose-nothing: For which factors is nothing ever lost?
+      extensions-modules/what-tor-ext-continue: The suspects, that is the elements of $B/A$ that $r$ kills, form a module of their own. For the integers and $r=n$ it is Tor of $\mathbb Z/n$ and $B/A$. What is lost is this module modulo the part that comes from $B$.
+      homology/why-has-boundary-no-boundary: A projective plane can be made of $6$ points, $15$ edges and $10$ triangles. With integers no combination of triangles except $0$ has the boundary $0$. Modulo $2$ the sum of all ten has, since each edge lies in two triangles. The theorem of this page explains it. The boundary map is injective, and the element to blame is a loop that is no boundary although its double is one.
+    note: >-
+      The wrong turn is that $M\otimes A$ lies in $M\otimes B$ if $A$ lies in $B$, since the tensors are written the same way. The witness of mod.scalars.false-inclusion has the place where it breaks. In $\mathbb Z/2\otimes2\mathbb Z$ the tensor $1\otimes2$ is not $0$, and in $\mathbb Z/2\otimes\mathbb Z$ it is, because there the $2$ may cross and leave $1$ behind. A larger module allows more crossings. Keep the factor on the left on the whole page. Prove what is kept by elements, part (b) of mod.scalars.right-exact, calculate $\mathbb Z/6\otimes\mathbb Z/4$ from $\mathbb Z\to\mathbb Z\to\mathbb Z/4\to0$, and take the other parts in a few lines. The theorem mod.exact.tensor is the commutative case and has a second proof by maps, which the text names. For $R/r$ as factor say in a line that $R/r\otimes A\cong A/rA$ and $R/r\otimes B\cong B/rB$ fit the maps. The proof that teaches most is the one of mod.scalars.lost. Give the two parts fixed names. In the opening the lost element is $4$, and the culprit is $3$ in $\mathbb Z/6$, with $6\cdot4=24=8\cdot3$. A lost element is $rb$ with $b$ outside $A$, so the culprit sits in the quotient, where nobody looked. It is guilty only if no element of $b+A$ is killed by $r$. For other factors than $R/r$ the page says that the question goes on. The picture shows the integers wound around a clock with eight hours, and below it $A\subseteq B$ with a point $b$ outside $A$ whose $r$-fold lies in $A$. The word flat is not used. Close with x.mod.scalars.blame, where a quotient with elements of finite order can be innocent.
+
+  - id: which-constructions-are-tensor
+    question: How much of a construction is known from one value?
+    role: spine
+    answer: >-
+      All of it, if the construction respects sums of maps, cokernels and direct sums. Then it is the tensor product with its value at the ring, on which the ring acts from the right through its own multiplications. For the integers the group alone is enough. If cokernels are not kept, the value at the ring may say almost nothing. If only infinite direct sums are not kept, it still decides the modules with finitely many generators and relations.
+    opening: >-
+      Someone has a construction that makes an abelian group from every abelian group and a homomorphism from every homomorphism. It respects composites and sums of maps, cokernels and all direct sums, also infinite ones. They tell you one value. The group of integers goes to $\mathbb Z/6$. Then you can say that $\mathbb Z/4$ goes to a group of two elements, $\mathbb Z/35$ to $0$ and $\mathbb Q$ to $0$. How can you know?
+    able:
+      - test a construction for the two conditions, and refute them with one exact sequence or one direct sum
+      - find the module with which a given construction is a tensor product
+      - compute the values of such a construction from a presentation
+    needs:
+      modules-first/what-tensor-product-keep-what: A tensor product keeps cokernels and direct sums.
+      ring-actions/what-ring-has-a-basis: Every module is a quotient of a free module.
+    helps:
+      same-everywhere/what-functor: Constructions that act on maps are functors. The page writes the conditions out.
+      modules-first/what-modules-know-of-ring: There a family of maps is known from its value at the ring.
+    atoms: [mod.scalars.watts]
+    shows:
+      proofs: [mod.scalars.watts.proof]
+      examples: [mod.scalars.eg-near-misses]
+    leads:
+      morita/why-matrices-have-modules-their: An equivalence between the modules of two rings satisfies the conditions. So it is a tensor product, and one only has to ask with which modules.
+      yoneda-density/what-presheaves-for: A functor on presheaves that keeps colimits is known from its values at the representable ones. The two proofs are alike, by gluing from the simplest objects. For modules there is addition besides, and one object with its maps to itself is enough.
+    note: >-
+      This is a theorem of Eilenberg and Watts. The wrong turn is to compute every construction in this way. For the elements that $2$ kills the value at $\mathbb Z$ is $0$, so all values should be $0$, but $\mathbb Z/2$ keeps both its elements. The step on relations breaks, because $\mathbb Z\to\mathbb Z/2$ is onto and the map between the killed elements is not. The other near miss is all sequences in $M$. Here cokernels are kept, and infinite direct sums are not, since the sequence $e_1,e_2,\dots$ of the basis elements lies in no finite part of the sum. So the formula fails at $\mathbb Q$, where the sequence $1,\frac12,\frac13,\dots$ has no common denominator. The proof has three steps and the reader has made each of them before, the ring, sums of copies, relations. The picture draws them as $R$, $R^{(I)}$ and $M$ in one row, with the construction applied in the row below, and only the first place in the lower row is filled in. Say with $K[t]$ why the action at the ring is needed. If $t$ acts on $K$ as $0$ or as $1$, the two constructions have the same group at the ring and differ at $K[t]/(t)$. Say in one line that if a second ring acts on all values and all maps respect this, everything is linear over it. Close with x.mod.scalars.recognise.
+
+  - id: what-one-module-knows
+    question: Can one module know its whole ring?
+    role: spine
+    answer: >-
+      Say that a module knows its ring if every additive map that commutes with all its linear maps is multiplication by exactly one element of the ring. It is enough that values of linear maps from the module to the ring add up to $1$. For an operator $T$ on a space of finite dimension the ring consists of the polynomials in $T$, and the condition always holds. So what commutes with everything that commutes with $T$ is a polynomial in $T$. The rational numbers do not know the integers.
+    opening: >-
+      A space with an operator $T$ is a module over the polynomials in $T$, and its linear maps are the matrices that commute with $T$. Take $T=\begin{pmatrix}1&1&0\\0&1&0\\0&0&1\end{pmatrix}$ with entries modulo $3$. Many matrices commute with it, $243$ of $19683$, and most of them are not polynomials in $T$. Someone tells you only these $243$ and not $T$. Which matrices commute with all of them, and could you find out in this way which ring was acting?
+    able:
+      - find all matrices that commute with a small matrix, and all that commute with these
+      - find linear maps from a module to its ring whose values add up to $1$, or show that there are none
+      - decide in examples whether an abelian group knows the integers
+    needs:
+      modules-first/what-modules-know-of-ring: The proof is repeated with one module that has to do the work of all.
+      annihilate/when-one-vector-carry-whole: Some vector has the minimal polynomial of the operator as its own, and an operator can commute with $T$ without being a polynomial in $T$.
+      annihilate/what-if-polynomials-scalars: A space with an operator is a module over the polynomials, and the operators that commute with it are the linear maps.
+      ring-actions/what-one-element-generates: A module that $\mu(T)$ kills is a module over the polynomials modulo $\mu$.
+      basis/why-there-always-basis: Independent vectors can be completed to a basis, so a functional may be prescribed on them.
+    helps:
+      dimension/how-two-subspaces-meet: Each linear condition lowers the dimension by at most one.
+    atoms: [mod.scalars.one-module, mod.scalars.double-commutant]
+    shows:
+      proofs: [mod.scalars.one-module.proof, mod.scalars.double-commutant.proof]
+      examples: [mod.scalars.eg-five-dimensions, mod.scalars.eg-reaching-one, mod.scalars.false-faithful.witness]
+      refutes: [mod.scalars.false-faithful]
+    leads:
+      morita/why-matrices-have-modules-their: Modules whose linear maps reach $1$ in this sense are half of what is needed to replace a ring by another one without changing its modules.
+      semisimple/which-matrices-generate-everything: For an algebra of operators under which a space of finite dimension is a sum of simple modules, commuting twice gives back the algebra as well. The maps to the algebra exist there too, because every submodule of a sum of simple modules has a complement.
+      operator-algebras/what-commutants-see: For an algebra of operators on a Hilbert space that contains $1$ and all adjoints, commuting twice gives the algebra together with its limits, in the sense of convergence at each vector. The theorem is not a case of this one.
+    note: >-
+      Do the matrix by hand first. The five free entries come from one comparison, and then three of the matrices are enough to leave only $a+bE_{12}$, the polynomials in $T$. A drill is the diagonal matrix with $1,1,2$. Then ask what was used. The old proof sends $1$ from the ring to every place, and the ring is not there. What can play the part of $1$ is a vector $v$ with a linear map $u$ to the ring and $u(v)=1$, since then $x\mapsto u(x)m$ carries $v$ to $m$. For the matrix take $v=e_2$, let $\varphi$ read off the first coordinate, and $C$ is the span of $e_3$. The example on columns shows why a sum may be needed, and that $t$ must now be assumed to be additive. The wrong turn is that it should be enough if no scalar but $0$ kills the module. Halving on $\mathbb Q$ refutes it, and the proof stops at its first line, because every additive map $\mathbb Q\to\mathbb Z$ is $0$. Do not turn this into a test. The fractions with squarefree denominators do not reach $1$ either, and they know the integers. The picture has three clouds. The polynomials in $T$ lie inside the matrices that commute with $T$, and commuting once more leads back exactly to the polynomials. For the triangular matrices it leads back to a larger cloud. Close with x.mod.scalars.who-knows. In its first part the group knows $\mathbb Z/n$ and not $\mathbb Z$, and its last part returns to the systems of remainders of the first page, now without a condition.

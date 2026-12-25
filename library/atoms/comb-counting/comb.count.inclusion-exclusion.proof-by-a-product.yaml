@@ -33,6 +33,12 @@ hypotheses:
 - hypothesis: $X$ is finite.
   used_in:
   - s1
+techniques:
+- atom: tech.count-with-zero-and-one
+  citation: Each set $A_i$ is given by a function $e_i$ with values $0$ and $1$. Then $\prod_i(1-e_i)$ is $1$ exactly
+    outside all sets, and it is multiplied out and added over $X$.
+  distance: 1
+  span: whole
 lean:
   path: lean/Arche/Lessons/Counting/Signs.lean
   declaration: Arche.Lessons.Counting.Signs.product

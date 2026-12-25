@@ -20,6 +20,13 @@ source:
   original: true
 references: []
 proves: nt.primes.fermat-coprime
+techniques:
+- atom: tech.telescope
+  citation: Each $F_n$ is the quotient of $F_{n+1}-2$ by $F_n-2$. In the product $F_0\cdots F_{n-1}$ all numbers
+    in between cancel, and $F_n-2$ remains, as $F_0-2=1$.
+  distance: 1
+  span:
+  - s1
 requires:
 - atom: nt.primes.fermat-coprime
   capability: read

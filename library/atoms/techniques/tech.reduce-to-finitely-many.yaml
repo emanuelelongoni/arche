@@ -2,15 +2,94 @@ id: tech.reduce-to-finitely-many
 kind: technique
 cluster: techniques
 status: draft
-body: Any single identity in a direct sum or in a generated subgroup involves only finitely many coordinates
-  or members, so settle it inside that finite piece, where results about finite families apply.
+title: Go to the finite part that matters
+gist: List the finitely many elements that the claim really names. Pass to a small part that contains them, and work
+  there.
+body: |-
+  *What one sees*
+
+  Something infinite stands in the way: infinitely many variables, a field of infinite degree, a chain without an end. For finite ones a theorem is known. But the question is about one equation, one product, one relation. The polynomial $X_1X_7-X_{30}$ may live in a ring with infinitely many variables. It names three of them, and the others play no part in it.
+
+  *The move*
+
+  (a) Write the claim in a form that names elements: an equation, a relation, a word, a computation that ends.
+
+  (b) List all elements of the infinite thing that occur in it, and check that the list is finite.
+
+  (c) Pass to a small part that contains the list. This can be the part that these elements generate. Or the whole is a union of growing stages, and finitely many elements lie together in one stage.
+
+  (d) Use the finite theorem there.
+
+  (e) Carry the answer back. An equation that holds in the part holds in the whole.
+
+  The step to be found is (a). "Algebraic" is such a form, since it asks for one equation, and "dependent" is another. In (c) with stages check that any two of them lie in a third one. In (e) take care with what does not exist: $2$ has no inverse among the integers, but it has one among the fractions.
+
+  *The same move in different places*
+
+  | | What is infinite | What occurs | Where one works |
+  |---|---|---|---|
+  | [[ring.seq.variables.proof|Polynomials in any set of variables]] | the set of variables | the variables in the terms of one polynomial | the polynomials in these variables |
+  | [[grp.foundations.finite-subset-generates.proof-collect-the-letters|A finite part already generates]] | a generating set $X$ of a finitely generated group | the letters of the words for finitely many generators | the subgroup that these letters generate, which is everything |
+  | [[fld.extensions.transitive.proof|Algebraic over algebraic]] | perhaps the degree of the field in between | the coefficients of one equation | the field that they and the root generate |
+  | [[ring.factors.pid-chain.proof|A chain of ideals comes to rest]] | the chain | one generator of the union | an ideal of the chain that contains it |
+  | [[logic.degrees.oracle.proof|Computing with an oracle]] | the list of answers that can be asked for | the questions of one finished computation | a finite beginning of the list |
+  | [[top.coverings.tree.proof|A loop in a tree]] | the tree | the edges that the loop meets | a finite tree, which can be drawn together edge by edge |
+
+  In the first five rows the list is finite by the nature of the thing: a polynomial has finitely many terms, a word finitely many letters, a finished computation finitely many steps. In the last row it has to be proved, and there compactness is needed.
+
+  *Where it fails*
+
+  *The claim may be about all elements at once.* If finitely many fractions generate a subgroup of $\mathbb Q$, this subgroup is cyclic. The group $\mathbb Q$ itself is not. That one element generates everything cannot be seen on any finite list, so (a) fails. See [[grp.zoo.false-every-finitely-generated-subgroup-cyclic-means-cyclic.witness]].
+
+  *The list may be infinite.* In the direct sum of the groups $\mathbb Z/n$ for $n\ge1$ each element has finitely many entries that are not $0$, so it has finite order. In the product of all these groups the element $(1,1,1,\ldots)$ has infinite order, because $m$ times it has the entry $m\ne0$ in $\mathbb Z/(m+1)$. Step (b) fails. See [[grp.products.false-product-of-torsion-is-torsion.witness]].
+
+  *Answers for all finite parts need not give an answer for the whole.* Any finitely many of the conditions $x\ge1$, $x\ge2$, $x\ge3,\ldots$ have a common real solution, and all together have none. Here the conditions are infinitely many, and no finite list contains the question. See [[geo.convex.false-helly-infinite.witness]].
+
+  *Not the same*
+
+  Ask whether the claim names finitely many elements, or whether every element has a say. In the second case one needs compactness: see [[tech.finitely-many-choices-suffice]]. This is also so if every finite part has a solution and one wants a solution for the whole. For colourings of an infinite graph that is a theorem of its own: [[logic.models.colouring]].
+
+  *Try it*
+
+  - [[grp.order.locally-cyclic-implies-distributive]]: every finitely generated subgroup of $G$ is cyclic. In which subgroup can one test a single element of $A\cap(B\vee C)$?
+  - [[mod.exact.flat]], part (b): over a principal ideal domain a torsion-free module is flat. It need not be free. Where is a free module to be found?
+  - [[fld.galois.closure]], part (a): one proof takes a variable for every polynomial, and demands that each of these variables is a root. Why does this not force $1=0$?
 source:
   path: lessons/groups/products/proposals.yaml
+references:
+- fld.extensions.transitive.proof
+- fld.galois.closure
+- geo.convex.false-helly-infinite.witness
+- grp.foundations.finite-subset-generates.proof-collect-the-letters
+- grp.order.locally-cyclic-implies-distributive
+- grp.products.false-product-of-torsion-is-torsion.witness
+- grp.zoo.false-every-finitely-generated-subgroup-cyclic-means-cyclic.witness
+- logic.degrees.oracle.proof
+- logic.models.colouring
+- mod.exact.flat
+- ring.factors.pid-chain.proof
+- ring.seq.variables.proof
+- tech.finitely-many-choices-suffice
+- top.coverings.tree.proof
+grain: tactic
+parts:
+- id: cue
+  title: What one sees
+- id: method
+  title: The move
+- id: places
+  title: The same move in different places
+- id: fails
+  title: Where it fails
+- id: near
+  title: Not the same
+- id: try
+  title: Try it
 details:
   id: tech.reduce-to-finitely-many
-  name: Reduce to finitely many coordinates or members
-  move: Any single identity in a direct sum or in a generated subgroup involves only finitely many coordinates
-    or members, so settle it inside that finite piece, where results about finite families apply.
+  name: Go to the finite part that matters
+  move: List the finitely many elements that the claim really names. Pass to a small part that contains them, and work
+    there.
   instances:
   - grp.products.independence-is-finitary.proof-words-are-finite
   - grp.products.internal-direct-sum.proof-reduce-to-finitely-many
@@ -18,15 +97,12 @@ details:
   - x.grp.products.infinite-products-and-direct-sums.11
   - x.grp.products.infinite-products-and-direct-sums.17
   near:
+  - tech.finitely-many-choices-suffice
+  - tech.iterate-until-the-chain-stabilises
+  - tech.agree-on-overlaps-and-glue
+  - tech.check-on-generators
   - tech.work-coordinatewise
-requires:
-- atom: grp.foundations.word-in-a-set
-  capability: read
-  reason: Explains why a generated element uses only finitely many of the original generators.
-- atom: grp.products.support
-  capability: read
-  reason: Explains why an element of a direct sum involves only finitely many coordinates.
-references: []
+  cue: The whole is infinite, but the claim is about one element, one equation, or finitely many of them.
 relations:
 - relation: catalogue-instance
   target: grp.products.independence-is-finitary.proof-words-are-finite
@@ -46,3 +122,18 @@ relations:
 - relation: confusable-with
   target: tech.work-coordinatewise
   reason: The technique catalogue identifies these moves as easily confused.
+- relation: confusable-with
+  target: tech.finitely-many-choices-suffice
+  reason: There all points of an infinite space ask for something, and compactness leaves finitely many. Here only finitely
+    many elements were ever named.
+- relation: confusable-with
+  target: tech.iterate-until-the-chain-stabilises
+  reason: There a condition on chains says that one stage is the last. Here the chain may grow for ever, and one stage
+    is enough for the question.
+- relation: confusable-with
+  target: tech.agree-on-overlaps-and-glue
+  reason: There answers on the parts are put together to an answer on the whole. Here one part is enough.
+- relation: confusable-with
+  target: tech.check-on-generators
+  reason: There one tests a claim on generators and gets it for all elements. Here one chooses the elements first and
+    takes what they generate.

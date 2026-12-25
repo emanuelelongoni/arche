@@ -45,6 +45,14 @@ annotations:
   - '[[grp.sylow.conjugacy]] (step 4), [[grp.sylow.first-facts]] (a) and (b).'
   packaging:
   - Direct; the two directions are proved separately, so that the use of conjugacy is visible.
+techniques:
+- atom: tech.show-normal-by-uniqueness
+  citation: Every conjugate of the Sylow subgroup $S$ is again a Sylow $p$-subgroup. If there is only one such subgroup,
+    each conjugate must be $S$ itself, so $S$ is normal.
+  distance: 1
+  span:
+  - class
+  - unique-to-normal
 requires:
 - atom: grp.sylow.conjugacy
   capability: apply

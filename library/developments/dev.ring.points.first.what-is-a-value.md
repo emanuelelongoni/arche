@@ -28,7 +28,7 @@ The zeros alone tell less. One learns which primes divide the integer, but not h
 
 Is this only a way of speaking? Or is a number a function in the same sense as a polynomial?
 
-## A point is a way to read off values
+## Places where one reads off values
 
 Let us look at what we used. At $p$ there is a map from $\mathbb{Z}$ to [the ring $\mathbb{Z}/p$][^fields], which is a field, and it respects sums, products and $1$. For a polynomial $f$ with real coefficients and a real number $c$, the map $f \mapsto f(c)$ is of the same kind, with the field $\mathbb{R}$. So we say:
 

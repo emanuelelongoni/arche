@@ -23,6 +23,9 @@ source:
 references: []
 solves: x.ring.climb.steps
 requires:
+- atom: ring.artinian.zero-product
+  capability: explain
+  reason: Its steps are tried on a ring without 1.
 - atom: ring.crt.family
   capability: apply
   reason: Different maximal ideals are independent of one another.

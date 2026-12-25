@@ -246,6 +246,7 @@ At each place that what arrives is exactly what the next arrow kills. With zeros
    - *Afterwards the reader can* translate between zeros at the ends and injective, surjective, bijective
    - *Afterwards the reader can* write the kernel and the cokernel of a given map into an exact sequence
    - *Afterwards the reader can* use exactness to define a map out of or into a module
+   - *Needs* [What does it mean that a ring acts?](rings.md#ring-actions): Modules, submodules and linear maps.
    - *Helped by* [What does dividing out the kernel leave?](groups.md#homs): Image and kernel of one homomorphism.
    - *For the writer:* The page may use from elsewhere: module, submodule, linear map, quotient module (mod.kernel.quotient) and that a map passes to the quotient by its kernel (mod.kernel.image). A reader who knows only abelian groups takes $R=\mathbb Z$. Of the definition show exactness and the cokernel; the commuting diagram is for a later reading. Picture: ovals side by side, in each the kernel shaded, the image of the oval before landing exactly on the shaded part.
 2. **How much do the two ends of a short sequence tell about the middle?** 2 atoms.
@@ -269,6 +270,7 @@ At each place that what arrives is exactly what the next arrow kills. With zeros
    - *Afterwards the reader can* pass between a section, a retraction and a direct sum
    - *Needs* [How much do the two ends of a short sequence tell about the middle?](#sequences): Short exact sequences.
    - *Needs* [What does it mean that an arrow kills exactly what arrives?](#sequences): Maps into the middle that die on the right come from the left.
+   - *Needs* [When does a module have a basis?](rings.md#ring-actions): A linear map can be prescribed on a basis.
    - *Helped by* [When do two quotients of a thing make up the whole?](#structures): There an algebra is a product of two quotients. Here the second quotient is made from a section.
    - *Leads to* [Which modules lose nothing?](#exact): The modules over which every sequence splits are the projective ones.
    - *For the writer:* The example answers the opening and comes first. Name the three forms: a section goes back from the quotient, a retraction goes back to the submodule, and $A\oplus C$ consists of the pairs. Problem: x.mod.sequences.split. The page may use that a linear map can be prescribed on a basis (mod.free.extension). Picture: the plane over a line, and lines through the origin that meet each fibre once. All of them are sections, and the difference of two is a shear.
@@ -291,6 +293,7 @@ At each place that what arrives is exactly what the next arrow kills. With zeros
    - *Afterwards the reader can* count independent loops by the number of edges, vertices and pieces
    - *Afterwards the reader can* explain why the walk round a square is a sum of walks round two triangles
    - *Needs* [What does it mean that an arrow kills exactly what arrives?](#sequences): Exactness as an equality of image and kernel.
+   - *Needs* [What does equal dimension buy?](linear.md#dimension): The dimensions of kernel and image add up.
    - *Leads to* [What does a cone compare?](#complexes): Maps between complexes, and when two complexes have the same homology.
    - *For the writer:* The answer to the opening is $12-9+1=4$, and the example ends with it. Show the triangle before the general statement. The page may use from elsewhere: vector space, basis and dimension, and that the dimensions of kernel and image add up. Picture: a grid of three by three points with its four small squares, each with an arrow going round. The formula for $H_0$ is met again in every homology theory.
 

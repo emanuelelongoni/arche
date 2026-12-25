@@ -13,9 +13,9 @@ readings:
     exists: dev.ana.series.blocks.over-the-edge
     answer: >-
       Cut it into blocks. If no term is negative, the series has a value exactly if its partial sums stay below a bound, and for falling terms it is enough to look at the terms number 1, 2, 4, 8 and so on, each counted as often as its block is long. So $\sum\frac1n$ passes every bound, and $\sum\frac1{n^s}$ does not for $s>1$. A series whose terms shrink by a fixed factor lies under a geometric one.
-      There is no slowest divergent series, so no single comparison decides every case.
+      There is no slowest divergent series, so comparing with one of them does not find all the others.
     opening: >-
-      Lay a book on the edge of a table and push it out until it is about to fall, half a book. Put another below it and push both. With enough books, can the top one lie wholly beyond the edge? Four are enough. And two whole books beyond? Three? How far can it go? With $n$ books it is $\frac12\bigl(1+\frac12+\frac13+\cdots+\frac1n\bigr)$.
+      Lay a book on the edge of a table and push it out until it is about to fall, half a book. Put another below it and push both. With enough books, can the top one lie wholly beyond the edge? Four are enough. And two whole books beyond? Three? How far can it go? With $n$ books, one on another, it is $\frac12\bigl(1+\frac12+\frac13+\cdots+\frac1n\bigr)$.
     able:
       - say what the value of an infinite sum is, and find it for sums that collapse and for geometric ones
       - show with blocks that a sum passes every bound, and say about how many terms are needed
@@ -36,12 +36,12 @@ readings:
     leads:
       series/may-terms-moved: Terms with different signs can help each other to a value. Then the order matters.
       series/what-e: One series that a geometric one bounds, and the number it defines.
-      exchange/any-order-of-adding: A series of numbers over all rows of a table, or over all values of a function.
+      exchange/any-order-of-adding: All the numbers in an endless table are added.
       riemann-integral/what-can-calculated: The blocks become areas under a curve.
-      primes-first/why-they-never-end: The sum of the reciprocals of the primes passes every bound, and so there are infinitely many primes.
-      walks/depend-on-dimension: Whether a walk comes back again and again is decided by the sum of the chances to be back after $n$ steps.
+      primes-first/why-they-never-end: The sum of the reciprocals of all primes passes every bound, and so there are infinitely many primes.
+      walks/depend-on-dimension: Whether a random walk comes back again and again is decided by the sum of the chances to be back after $n$ steps.
     note: >-
-      The books are the thread of the page. The centre of gravity is the only physics that is used, and it should be said in one sentence: a pile falls if its common centre lies beyond the edge that holds it. The $k$-th book from the top gives $\frac1{2k}$. Four books give $\frac{25}{24}$ of a book. For two whole books one needs 31, for three 227, and for ten 272,400,600. The model with one book in each layer is not the best one, and the page may say so.
+      The books are the thread of the page. The centre of gravity is the only physics that is used, and it should be said in one sentence: a pile falls if its common centre lies beyond the edge that holds it. The $k$-th book from the top gives $\frac1{2k}$. Four books give $\frac{25}{24}$ of a book. For two whole books one needs 31, for three 227, and for ten 272,400,600. All this holds for one book in each layer. With counterweights fewer are enough, three for one length, and the page must say so.
       Ask before the answer whether the reach has a bound. The blocks of Oresme and the test of Cauchy are one proof, and the test should be found from the sum and not announced. The comparison test for terms of any sign uses Cauchy's criterion, or the splitting into positive and negative parts. The test with ratios must say *by a factor that stays below 1*, since the ratios of $\frac1n$ are less than 1 too. The proof by odd and even terms is the second proof, and the map of the page joins the two with the tests.
       Problem: x.ana.series.missing-digit (without the digit 9 the sum of the reciprocals is at most 80). Pictures: the pile of books; the blocks as rectangles of area one half.
 
@@ -49,12 +49,12 @@ readings:
     question: May the terms of an infinite sum be moved?
     role: spine
     answer: >-
-      Yes, if the sizes of the terms have a finite sum. Then every order gives the same value, and two such series can be multiplied term by term. If a series of real numbers has a value but its sizes do not have a finite sum, then for every real number there is an order that gives this number. The positive terms alone
+      Yes, if the sizes of the terms have a finite sum. Then every order gives the same value, and two such series can be multiplied by taking every term of the one with every term of the other. If a series of real numbers has a value but its sizes do not have a finite sum, then for every real number there is an order that gives this number. The positive terms alone
       pass every bound, and so do the negative ones, and one can steer between them.
     opening: >-
       Take 1 and give back a half, take a third and give back a quarter, and so on. In the end you hold a certain amount, between a half and one. Now do the same with the same numbers, but take twice before you give back once: 1 and a third, then minus a half, a fifth and a seventh, then minus a quarter. Every number comes once, as before. In the end you hold exactly one and a half times as much.
     able:
-      - show that a series with falling terms and changing signs has a value, and bound the error of a partial sum
+      - show that a series with alternating signs and terms that fall to 0 has a value, and bound the error of a partial sum
       - prove that a series with a finite sum of sizes may be rearranged
       - steer a series that converges only by its signs to any given number
       - multiply two series, and say which of them must have a finite sum of sizes
@@ -79,10 +79,10 @@ readings:
     question: What does a power series do at its border?
     role: spine
     answer: >-
-      Inside a circle a power series converges with a finite sum of sizes, and outside its terms are not bounded. On the circle everything can happen. If the series has a value at a point of the border, then the function tends to this value along the radius. The reverse is false, as $1-1+1-1+\cdots$ shows, where the function tends to one half. It is true again if the terms
+      Inside its circle a power series converges with a finite sum of sizes, and outside its terms are not bounded. (The circle may be a point or the whole plane.) On the circle it may converge at every point, at none, or at some. If the series has a value at a point of the border, then the function tends to this value along the radius. The reverse is false, as $1-1+1-1+\cdots$ shows, where the function tends to one half. It is true again if the terms
       are small enough.
     opening: >-
-      Switch a lamp on, after half a minute off, after another quarter on, after an eighth off, and so on. Is it on or off after one minute? Grandi asked in 1703 for the value of $1-1+1-1+\cdots$ and found 0, and 1, and one half. The partial sums know no answer. But $1-x+x^2-x^3+\cdots$ has the value $\frac1{1+x}$ for every $x$ just below 1, and there the answer is one half.
+      Switch a lamp on, after half a minute off, after another quarter on, after an eighth off, and so on. Is it on or off after one minute? Grandi asked in 1703 for the value of $1-1+1-1+\cdots$ and found 0, and 1, and one half. The partial sums know no answer. But $1-x+x^2-x^3+\cdots$ has the value $\frac1{1+x}$ for every $x$ just below 1, and this tends to one half.
     able:
       - find the circle of convergence of a power series, and test single points of its border
       - show that averages of a convergent sequence converge, and that the reverse is false
@@ -110,7 +110,7 @@ readings:
     question: What is $e$?
     role: spine
     answer: >-
-      The number that one coin becomes in a year at an interest of one hundred per cent, if the interest is paid at every moment. It is the limit of $\bigl(1+\frac1n\bigr)^n$, which rises, and of $\bigl(1+\frac1n\bigr)^{n+1}$, which falls. It is also $1+1+\frac12+\frac16+\frac1{24}+\cdots$, and this sum comes so fast to its value that no fraction can keep up with it.
+      The number that one coin becomes in a year at an interest of one hundred per cent, if the interest is paid at every moment. It is the limit of $\bigl(1+\frac1n\bigr)^n$, which rises, and of $\bigl(1+\frac1n\bigr)^{n+1}$, which falls. It is also $1+1+\frac12+\frac16+\frac1{24}+\cdots$, and after the term $\frac1{n!}$ so little is missing that $e$ cannot be a fraction.
     opening: >-
       A bank pays one hundred per cent a year. One coin becomes two. If it pays fifty per cent twice a year, the coin becomes two and a quarter. With a twelfth every month it is 2.61, and every day 2.71. Every second, how much? The bank pays more and more often, and still the coin never becomes three.
     able:
@@ -141,7 +141,7 @@ readings:
     role: tangent
     answer: >-
       As far as one gives up something else. A method of averages gives every convergent series its old value, if its weights are bounded in total, each single weight fades, and they add up to 1 in the limit. Averages of the partial sums reach fewer series than power series do. Whether one can go back, from a value by averages to a value of the series,
-      depends on how slowly the terms change.
+      depends on how small the terms are, or how far apart those that are not 0.
     opening: >-
       What is $1+2+4+8+\cdots$? Call it $s$. Then $2s$ is the same without the first term, so $2s=s-1$, and $s=-1$. Everybody sees that this is nonsense. But $\frac1{1-x}$ has the value $-1$ at $x=2$. Which part of the calculation can be saved, and for which series?
     able:

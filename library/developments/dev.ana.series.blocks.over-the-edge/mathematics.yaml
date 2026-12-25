@@ -5,14 +5,22 @@
     Books of length 1 and equal weight are numbered 1, 2, ..., n from the top. The right end of book k is 1/(2k) farther
     right than that of book k+1, and that of book n is 1/(2n) to the right of the edge of the table. Then for every k from
     1 to n the mean of the centres of the books 1, ..., k lies exactly at the right end of book k+1 (for k = n at the edge
-    of the table), and the right end of book 1 is (1/2)(1 + 1/2 + ... + 1/n) from the edge. Conversely, if the mean of the
-    centres of n-1 books is at the right end of book n, then the mean of all n centres is 1/(2n) to the left of that end.
-    For n = 1, 2, 3, 4 the reach is 1/2, 3/4, 11/12, 25/24.
+    of the table), and the right end of book 1 is (1/2)(1 + 1/2 + ... + 1/n) from the edge. Conversely, for n >= 2, if the
+    mean of the centres of the first n-1 books is at the right end of book n, then the mean of all n centres is 1/(2n) to
+    the left of that end. For n = 1, 2, 3, 4 the reach is 1/2, 3/4, 11/12, 25/24.
   lean:
     path: lean/Arche/Developments/OverTheEdge/Claim1.lean
     declaration: Arche.Developments.OverTheEdge.Claim1.certificate
-    scope: To be written.
-    status: open
+    scope: All parts of the claim, for every number n of books and any place of the table's edge, with such a pile for every
+      n. The converse is proved for n ≥ 2, where there are books above, and for the first book separately. The four reaches
+      are included. That a pile stands as long as each centre of gravity is not beyond the edge below it is physics and
+      is left to the prose, as is the question whether another way of piling reaches farther.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
 - id: m2
   place: '''What one more book gives'', the two cases'
   claim: >
@@ -22,8 +30,15 @@
   lean:
     path: lean/Arche/Developments/OverTheEdge/Claim2.lean
     declaration: Arche.Developments.OverTheEdge.Claim2.certificate
-    scope: To be written.
-    status: open
+    scope: All parts of the claim. For every sequence without negative terms the partial sums never fall, a bound gives
+      a limit, no bound gives infinity, and never both. For 1/2 + 1/4 + ... the sums are 1 - 1/2^n, below 1, and tend to
+      1. For the powers of q the formula for the partial sums is included.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
 - id: m3
   place: '''Blocks'''
   claim: >
@@ -32,8 +47,15 @@
   lean:
     path: lean/Arche/Developments/OverTheEdge/Claim3.lean
     declaration: Arche.Developments.OverTheEdge.Claim3.certificate
-    scope: To be written.
-    status: open
+    scope: All parts of the claim, together with the two bounds for the blocks from which the prose gets them. That 4, 31
+      and 227 are the least numbers is proved with exact fractions; the bound 260,000,000 uses that H_n - log n falls. The
+      numbers are those of (1/2)H_n; that no other way of piling needs fewer books is not claimed.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
 - id: m4
   place: '''Only the numbers 1, 2, 4, 8'''
   claim: >
@@ -43,8 +65,16 @@
   lean:
     path: lean/Arche/Developments/OverTheEdge/Claim4.lean
     declaration: Arche.Developments.OverTheEdge.Claim4.certificate
-    scope: To be written.
-    status: open
+    scope: All parts of the claim, for every sequence that does not rise and has no negative term. The bounds are proved
+      for "at most B" and for "less than B", with the comparison of the blocks that the prose uses. For 1/n² the doubled
+      terms are 1/2^k and the value is at most 2; for 1/n^s, s > 0 real, the doubled terms are the powers of 2^(1 - s),
+      there is a value exactly for s > 1, and for s ≤ 1 the sum passes every bound.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
 - id: m5
   place: The second proof for 1/n
   claim: >
@@ -53,8 +83,14 @@
   lean:
     path: lean/Arche/Developments/OverTheEdge/Claim5.lean
     declaration: Arche.Developments.OverTheEdge.Claim5.certificate
-    scope: To be written.
-    status: open
+    scope: All parts of the claim, together with the identities for the first n terms on which they rest, the comparison
+      term by term, and the conclusion that there is no value S.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
 - id: m6
   place: '''Under a sum that is known'', either sign'
   claim: >
@@ -64,8 +100,14 @@
   lean:
     path: lean/Arche/Developments/OverTheEdge/Claim6.lean
     declaration: Arche.Developments.OverTheEdge.Claim6.certificate
-    scope: To be written.
-    status: open
+    scope: All parts of the claim, for real sequences, numbered from 0. That finitely many terms do not matter is proved
+      for any change of finitely many terms, and for leaving out the first N terms.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
 - id: m7
   place: The pause on n/(n+1)
   claim: >
@@ -74,8 +116,13 @@
   lean:
     path: lean/Arche/Developments/OverTheEdge/Claim7.lean
     declaration: Arche.Developments.OverTheEdge.Claim7.certificate
-    scope: To be written.
-    status: open
+    scope: All parts of the claim, for every real q < 1. That the sum of all 1/n has no value is not part of it.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
 - id: m8
   place: Exercise 'Slower still'
   claim: >
@@ -85,8 +132,15 @@
   lean:
     path: lean/Arche/Developments/OverTheEdge/Claim8.lean
     declaration: Arche.Developments.OverTheEdge.Claim8.certificate
-    scope: To be written.
-    status: open
+    scope: All parts of the claim, for every sequence of positive real numbers with unbounded partial sums, by the blocks
+      and the collapsing sum of the text. That the sums of the two examples 1 + 1 + 1 + ... and 1 + 1/2 + 1/3 + ... are
+      unbounded is included; for the second it is taken from the certificate of ana.series.harmonic.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
 - id: m9
   place: Problem 'The ant on the rope'
   claim: >
@@ -96,8 +150,16 @@
   lean:
     path: lean/Arche/Developments/OverTheEdge/Claim9.lean
     declaration: Arche.Developments.OverTheEdge.Claim9.certificate
-    scope: To be written.
-    status: open
+    scope: All parts of the claim. The place of the ant is defined by the walk and the stretching, minute by minute, and
+      the part of the rope behind it is derived. That the first 2^k terms have a sum of at least 1 + k/2 is taken from the
+      certificate of ana.series.harmonic. That the rope is stretched evenly is read as multiplying the place of the ant
+      by the same factor as the length.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
 - id: m10
   place: Problem 'Without the nine'
   claim: >
@@ -108,5 +170,31 @@
   lean:
     path: lean/Arche/Developments/OverTheEdge/Claim10.lean
     declaration: Arche.Developments.OverTheEdge.Claim10.certificate
-    scope: To be written.
-    status: open
+    scope: All parts of the claim, for the decimal digits. That a sum of positive terms has a value is stated as summability,
+      which does not depend on the order. The bound 80 is taken from the certificate of x.ana.series.missing-digit, and
+      that the sum of all 1/n has no value from that of ana.series.harmonic.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m11
+  place: The margin note on books side by side
+  claim: >
+    Three books of length 1 and equal weight: one covers [-1/2, 1/2] on a table whose edge is at 0, and two lie on it side
+    by side, covering [-1, 0] and [0, 1]. The centre of each of the two lies at an end of the first book, the common centre
+    of all three lies at the edge of the table, and one book lies wholly beyond the edge and reaches 1.
+  lean:
+    path: lean/Arche/Developments/OverTheEdge/Claim11.lean
+    declaration: Arche.Developments.OverTheEdge.Claim11.certificate
+    scope: 'All parts of the claim, for books given as intervals of length 1 and the table''s edge at 0: what the three
+      cover, the centres of the two upper books at the ends of the first, the common centre at the edge, and one book wholly
+      beyond the edge, reaching 1. Also that the two upper books share only one end. That such a pile stands is physics
+      and is left to the prose, as is that no pile of two books reaches 1.'
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer

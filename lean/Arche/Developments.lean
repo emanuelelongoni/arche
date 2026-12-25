@@ -1210,3 +1210,14 @@ import Arche.Developments.ImpossibleBrooch.Claim3
 import Arche.Developments.ImpossibleBrooch.Claim4
 import Arche.Developments.ImpossibleBrooch.Claim5
 import Arche.Developments.ImpossibleBrooch.Claim6
+import Arche.Developments.OverTheEdge.Claim1
+import Arche.Developments.OverTheEdge.Claim2
+import Arche.Developments.OverTheEdge.Claim3
+import Arche.Developments.OverTheEdge.Claim4
+import Arche.Developments.OverTheEdge.Claim5
+import Arche.Developments.OverTheEdge.Claim6
+import Arche.Developments.OverTheEdge.Claim7
+import Arche.Developments.OverTheEdge.Claim8
+import Arche.Developments.OverTheEdge.Claim9
+import Arche.Developments.OverTheEdge.Claim10
+import Arche.Developments.OverTheEdge.Claim11

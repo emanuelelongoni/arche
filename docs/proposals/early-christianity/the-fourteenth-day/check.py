@@ -17,7 +17,7 @@ HERE = pathlib.Path(__file__).parent
 SECOND = {'schwartz': 'schw', 'huttner': 'huttner', 'harnack': 'huttner', 'aufdermaur': 'huttner', 'cullen': 'cullen',
           'mcarthur': 'cullen', 'talley': 'cullen', 'rome165': 'cullen', 'holl': 'cullen', 'bradshaw': 'gao',
           'gao': 'gao', 'duchesne': 'loeb', 'loeb': 'loeb', 'hext': 'h', 'daunoy': 'h', 'mosshammer': 'h',
-          'belmaia': 'belmaia', 'wcc': 'wcc'}
+          'belmaia': 'belmaia', 'wcc': 'wcc', 'stern': 'stern'}
 
 
 def plain(s):

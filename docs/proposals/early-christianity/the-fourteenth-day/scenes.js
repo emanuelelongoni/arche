@@ -95,7 +95,7 @@ function plainLine(t, moon) {
   const row = make('div', 'row'), head = make('p', 'which'), canvas = make('canvas'), table = make('table', 'carved');
   row.innerHTML = '<button aria-label="Previous wedge">←</button><button aria-label="Next wedge">→</button>';
   head.setAttribute('aria-live', 'polite'); canvas.setAttribute('role', 'img');
-  pic.append(img, svg); left.append(row, pic, table); row.append(head); right.append(canvas); box.append(left, right);
+  pic.append(img, svg); left.append(row, pic); row.append(head); right.append(canvas, table); box.append(left, right);
   let at = 0;
   const pt = (r, a) => `${CX * 1500 + r * 1500 * Math.sin(a)} ${CY * 1495 - r * 1500 * Math.cos(a)}`;
   const show = i => {
@@ -114,7 +114,7 @@ function plainLine(t, moon) {
     const r = pic.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - CX, y = CY - (e.clientY - r.top) / r.height;
     show(Math.round(((Math.atan2(x, y) + 2 * Math.PI) % (2 * Math.PI)) / STEP));
   });
-  left.append(make('p', 'small', 'Ç is the stone\'s sign for six, so XÇ is sixteen. The outermost line and the letters nearest the cross are left out here.'));
+  left.append(make('p', 'small', 'LV is <i>luna</i>, the moon. PAS is <i>Pascha</i>. NO, ID and K are the Nones, the Ides and the Kalends, the first day of a month. AP is April, MAI is May, and PD is the day before. Ç is the stone\'s sign for six, so XÇ is sixteen. The table leaves out the outermost line, the number of the wedge after AN, the words CY II to CY V, which count the rounds of nineteen years, and the letters nearest the cross.'));
   const start = () => { show(0); slip(); };
   if (photo.complete && photo.naturalWidth) setTimeout(start); else { show(0); photo.addEventListener('load', start); }
 }
@@ -155,7 +155,7 @@ function moon(x, y, r, day) {   // lit part of the moon on a day of its month, s
     $$('button', row).forEach((b, i) => b.setAttribute('aria-pressed', String(i === d))); fig.go();
     const gap = 7 - d || 7;
     cap.innerHTML = (d === 0 ? 'The fourteenth is itself a Sunday. By the rule of the stone, the Sunday churches wait for the next one, seven days later.'
-      : `Asia ends its fast on ${DAYS[d]}. The others are still fasting, and go on for ${gap === 1 ? 'one more day' : gap + ' more days'}.`)
+      : `Asia ends its fast on ${DAYS[d]}. The others end theirs on Sunday, ${gap === 1 ? 'one day' : gap + ' days'} later. How long each had fasted before that is another question.`)
       + ' <span class="small">Eusebius does not say how the others chose their Sunday. The picture uses the later rule of the stone, the first Sunday after the fourteenth.</span>';
   };
   f.append(cap); up();
@@ -189,7 +189,7 @@ function moon(x, y, r, day) {   // lit part of the moon on a day of its month, s
   f.append(cap);
   const bs = $$('button', row), up = () => {
     bs.forEach((b, i) => b.setAttribute('aria-pressed', String(i === john))); fig.go();
-    cap.textContent = john ? 'The fourteenth runs from Thursday\'s sunset to Friday\'s. The supper comes a day before the lambs are eaten, and Jesus dies in the hours when they are killed.'
+    cap.textContent = john ? 'The fourteenth runs from Thursday\'s sunset to Friday\'s. The supper comes a day before the lambs are eaten, and Jesus dies on the day when they are killed. The hour of his death is taken from Mark, since John gives none.'
       : 'The fourteenth ends at sunset on Thursday. The lambs are killed that afternoon, the supper is the Passover meal, and Jesus dies on the fifteenth.';
   };
   bs.forEach((b, i) => b.addEventListener('click', () => { john = i; up(); })); up();
@@ -204,7 +204,7 @@ function moon(x, y, r, day) {   // lit part of the moon on a day of its month, s
   lead.innerHTML = 'Each square is a date of the first list, as the scribe of Verona copied it. The dates are linked by a rule: from one year to the next, go eleven days back; if that falls before 1 March, go nineteen forward instead. Start in 328, on 11 March, and follow the rule.';
   row.innerHTML = '<button>eleven days back</button><button>nineteen days forward</button><button>follow it to the end</button>';
   more.innerHTML = '<button aria-pressed="false">show the Christian dates</button><button aria-pressed="false">show the full moons</button>';
-  cap.setAttribute('aria-live', 'polite'); f.append(lead, row);
+  cap.setAttribute('aria-live', 'polite'); f.append(lead, row, more, cap);
   const H = 400, y = d => 24 + (d - 1) * 6.2;
   const fig = drawn(f, H, W => {
     const L = 58, c = (W - L - 6) / 16, x = i => L + (i + .5) * c; let o = '';
@@ -222,7 +222,6 @@ function moon(x, y, r, day) {   // lit part of the moon on a day of its month, s
     }
     return o;
   });
-  f.append(cap, more);
   const tell = t => { cap.textContent = t; }, [back, fwd, all] = $$('button', row), [bc, bm] = $$('button', more);
   const end = () => { if (n === 16) { back.disabled = fwd.disabled = all.disabled = true; row.hidden = true; more.hidden = false; } };
   const step = k => {
@@ -233,9 +232,9 @@ function moon(x, y, r, day) {   // lit part of the moon on a day of its month, s
   };
   back.addEventListener('click', () => step(-11)); fwd.addEventListener('click', () => step(19));
   all.addEventListener('click', () => { n = 16; fig.go(); tell('Nine of the sixteen dates in the copy keep the rule. The seven hollow squares do not. The gold dots are the dates that Schwartz restores.'); end(); });
-  bc.addEventListener('click', () => { chr = !chr; bc.setAttribute('aria-pressed', chr); fig.go(); tell(chr ? 'Blue rings are the second list: “by what number we Christians keep it”. The blue line is 21 March.' : ''); });
+  bc.addEventListener('click', () => { chr = !chr; bc.setAttribute('aria-pressed', chr); fig.go(); tell(chr ? 'Blue rings are the second list, “by what number we Christians keep it”, as Schwartz corrects it. The copy has slips here too. The blue line is 21 March.' : ''); });
   bm.addEventListener('click', () => { full = !full; bm.setAttribute('aria-pressed', full); fig.go(); tell(full ? 'The small moons are full moons over Antioch, as we calculated them.' : ''); });
-  more.hidden = true; tell('The gold dot marks where you are.');
+  more.hidden = true; tell('Gold marks where you are. Dates near the top are early, dates near the bottom late.');
 }
 
 /* The ring of nineteen */
@@ -260,19 +259,19 @@ function moon(x, y, r, day) {   // lit part of the moon on a day of its month, s
   const up = () => {
     fig.go(); const [p, e] = easter(y), s = shift(y), wd = DAYS[(7 - (e - p)) % 7];
     cap.innerHTML = `The year ${y} has place ${y % 19 + 1} on the ring. The fourteenth is ${say(p)}, a ${wd}. Easter is the Sunday after it, ${say(e)}, moon ${14 + e - p}.`
-      + (y > 1582 ? ` These are dates of the old calendar. In today's calendar this Easter is ${say(e + s)}.` : '')
+      + (y > 1582 ? ` These are dates of the old calendar, the Julian. In today's calendar this Easter is ${say(e + s)}.` : '')
       + ' <span class="small">The further out a dot lies, the later the date. Each gold step goes eleven days back or nineteen forward. The one blue step goes twelve back, and closes the ring.</span>';
   };
-  inp.addEventListener('input', () => { const v = Math.round(+inp.value); if (v >= 532 && v <= 2399) { y = v; up(); } });
+  inp.addEventListener('input', () => { const v = Math.round(+inp.value); if (v >= 532 && v <= 2399) { y = v; up(); } else cap.textContent = 'Type a year from 532 to 2399.'; });
   $('button', row).addEventListener('click', () => { y = y >= 2399 ? 532 : y + 1; inp.value = y; up(); }); up();
 }
 
 /* The wrong line in wedge twelve */
 function slip() {
   const f = $('#fig-slip'); if (f.childElementCount) return;
-  const g = make('div', 'slip'), c = make('canvas'), r = make('div'), cap = make('p', '', 'One of the five lines cannot be right. Which one?'), w = wedges[11];
+  const g = make('div', 'slip'), c = make('canvas'), r = make('div'), cap = make('p'), w = wedges[11];
   c.setAttribute('role', 'img'); c.setAttribute('aria-label', 'Wedge twelve of the stone, straightened out');
-  cap.setAttribute('aria-live', 'polite'); r.append(cap); g.append(c, r); f.append(g); unroll(c, 11, 380, 620);
+  cap.setAttribute('aria-live', 'polite'); r.append(make('p', '', 'One of the five lines cannot be right. Which one?')); g.append(c, r); f.append(g); unroll(c, 11, 380, 620);
   for (let k = 1; k < 6; k++) {
     const d = carvedDay(w['pas' + k]), l = roman((w['lu' + k].replace(/\?/g, '').match(/[IVXG]+$/) || [''])[0].replace(/^LV?/, ''));
     const b = make('button', '', `<span class="cut">PAS ${cut(w['pas' + k])} ${cut(w['lu' + k])}</span><span>${say(d)}, moon ${l}</span>`); b.setAttribute('aria-pressed', 'false');
@@ -283,5 +282,6 @@ function slip() {
     });
     r.append(b);
   }
+  r.append(cap);
 }
 }

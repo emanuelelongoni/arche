@@ -27,7 +27,7 @@ def passage(r):
     how = {'text': 'our translation', 'scan': 'our translation, from a photograph of the printed page'}.get(
         r['checked'], 'translated by ' + r.get('translator', '') if not r.get('translator', '').startswith('trans')
         else r.get('translator', ''))
-    return (f'<figure class="src" id="p-{r["id"]}">{greek}<blockquote>{esc(r["english"])}</blockquote>'
+    return (f'<figure class="src" id="p-{r["id"]}"><blockquote>{esc(r["english"])}</blockquote>{greek}'
             f'<figcaption>{esc(r["who"][0].upper() + r["who"][1:])}, {esc(r["work"])}. {esc(r["about"][0].upper() + r["about"][1:])}. '
             f'{link(r["url"], "See the source")}; {esc(how)}.</figcaption></figure>')
 

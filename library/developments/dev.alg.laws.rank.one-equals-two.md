@@ -83,7 +83,7 @@ Read what we have just proved. The two elements $l(z)$ and $r(z)$ can be sent an
 :::atom alg.laws.false-rank | Too much to hope for
 *"Let a class be described by laws, and let it contain an algebra with at least two elements. Then free algebras on different finite numbers of generators are never isomorphic."*
 
-In the class of the algebras with $m$, $l$, $r$ and the three laws the free algebra on one generator is also free on two. This example is due to Jónsson and Tarski.
+In the class of the algebras with $m$, $l$, $r$ and the three laws the free algebra on one generator is also free on two. This example is due to [Jónsson and Tarski](https://doi.org/10.7146/math.scand.a-10627).
 :::
 
 And one can go on. Unpack $r(z)$, and $F$ is free on the three elements $l(z)$, $l(r(z))$ and $r(r(z))$. In the same way one generator among several can be replaced by two. So all free algebras on $1, 2, 3, \dots$ generators are isomorphic.

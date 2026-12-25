@@ -89,7 +89,7 @@ $$(x, y)(x', y') = (xx', yy') .$$
 
 That one multiplies entry by entry is not a convention. The projections leave no other choice. And [this group is a product](/atom/grp.products.product-universal-property): if $a$ and $b$ are homomorphisms, so is $s \mapsto (a(s), b(s))$.
 
-A [space](/read/dev.top.limits.continuity.open-sets-only) is a set in which some subsets are called open. A map is continuous if, for every open set, the points that it sends there form an open set. For spaces there are again two demands on the pairs, and they pull in opposite directions. For the projections to be continuous there must be enough open sets. For all the maps $s \mapsto (a(s), b(s))$ to be continuous there must not be too many.
+A [space](/read/dev.top.limits.continuity.open-sets-only) is a set in which some subsets are called open. The empty set and the whole set are open, and so are all unions of open sets and the intersection of any two. The choice of the open sets is called a *topology*. A map is continuous if, for every open set, the points that it sends there form an open set. For spaces there are again two demands on the pairs, and they pull in opposite directions. For the projections to be continuous there must be enough open sets. For all the maps $s \mapsto (a(s), b(s))$ to be continuous there must not be too many.
 
 :::pause
 Take the plane as the set of pairs of real numbers, and declare *every* subset open. The projections are continuous. Which motion with continuous shadows is no longer continuous?
@@ -139,9 +139,9 @@ The second proof is the first one with everything irrelevant removed. The first 
 
 ## What does it know of its factors?
 
-A set with six elements, taken alone, knows nothing. It is a product of $2$ and $3$ elements, and of $1$ and $6$. The product is not $P$. It is $P$ *with its two arrows*. Do these know the factors?
+A set with six elements, taken alone, does not know its factors. It is a product of $2$ and $3$ elements, and of $1$ and $6$. The product is not $P$. It is $P$ *with its two arrows*. Suppose we see only the elements of $P$, and which of them $p$ and $q$ tell apart. Do we then know the factors?
 
-Take $p : P \to X$, for sets. If $Y$ has an element $y$, then each $x$ is reached, by the element of $P$ that answers $x$ and $y$. So $X$ can be recovered: its elements are the classes of elements of $P$ that $p$ does not tell apart. But if $Y$ is empty, then $P$ is empty too, whatever $X$ was. One empty factor, and the product has forgotten the other.
+Take $p : P \to X$, for sets. If $Y$ has an element $y$, then each $x$ is reached, by the element of $P$ that answers $x$ and $y$. So $X$ can be recovered, up to the names of its elements: they correspond to the classes of elements of $P$ that $p$ does not tell apart. But if $Y$ is empty, then $P$ is empty too, whatever $X$ was. One empty factor, and the product has forgotten the other.
 
 What the product knows completely is how things map *into* it. That is all we asked for. Maps *out* of it are another matter. In general they are not given by pairs of maps out of the factors.
 
@@ -196,5 +196,5 @@ In a sum of sets, an element of $X$ and an element of $Y$ must be able to go whe
 +++
 For numbers it is the larger one: $x \le P$ and $y \le P$, and $P \le S$ whenever $x \le S$ and $y \le S$.
 
-For sets it is a copy of $X$ and a copy of $Y$ side by side, with no element in common, for example the pairs $(x, 0)$ and $(y, 1)$, with $i(x) = (x, 0)$ and $j(y) = (y, 1)$. Given $a$ and $b$, the conditions say $u(x, 0) = a(x)$ and $u(y, 1) = b(y)$. This defines $u$ on every element, exactly once. If $X$ and $Y$ have an element $z$ in common, their union would not do. There $u(z)$ would have to be both $a(z)$ and $b(z)$.
+For sets it is a copy of $X$ and a copy of $Y$ side by side, with no element in common, for example the pairs $(x, 0)$ and $(y, 1)$, with $i(x) = (x, 0)$ and $j(y) = (y, 1)$. Given $a$ and $b$, the conditions say $u(x, 0) = a(x)$ and $u(y, 1) = b(y)$. This defines $u$ on every element, exactly once. If $X$ and $Y$ have an element $z$ in common, their union, with $i(x) = x$ and $j(y) = y$, would not do. There $u(z)$ would have to be both $a(z)$ and $b(z)$, and these may differ.
 :::

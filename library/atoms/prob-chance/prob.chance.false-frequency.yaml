@@ -1,0 +1,18 @@
+id: prob.chance.false-frequency
+kind: refuted-claim
+cluster: prob-chance
+status: draft
+title: Is the share of a set of whole numbers a probability?
+gist: Half of the whole numbers are even, so the limit of the share among the first numbers looks like a chance.
+body: 'For a set $A$ of positive integers let $a_n(A)$ be the number of elements of $A$ among $1,\ldots,n$, divided
+  by $n$. If the limit of $a_n(A)$ for $n\to\infty$ exists, we say that $A$ *has the share* $\lim a_n(A)$. Claim:
+  if $A_1,A_2,\ldots$ are pairwise disjoint sets with the shares $s_1,s_2,\ldots$ and the union has a share $s$,
+  then $s=s_1+s_2+\cdots$.'
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: prob.chance.no-equal-weights
+  capability: recognise
+  reason: It asks for sums over sequences of disjoint events, which is what the claim promises.

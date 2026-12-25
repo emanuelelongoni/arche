@@ -1476,6 +1476,7 @@ import Arche.Developments.OneAfterAnother.Claim2
 import Arche.Developments.OneAfterAnother.Claim3
 import Arche.Developments.OneAfterAnother.Claim4
 import Arche.Developments.OneAfterAnother.Claim5
+import Arche.Developments.OneAfterAnother.Claim6
 import Arche.Developments.ThereAndBack.Claim1
 import Arche.Developments.ThereAndBack.Claim2
 import Arche.Developments.ThereAndBack.Claim3
@@ -1735,6 +1736,7 @@ import Arche.Developments.FourCards.Claim3
 import Arche.Developments.FourCards.Claim4
 import Arche.Developments.FourCards.Claim5
 import Arche.Developments.FourCards.Claim6
+import Arche.Developments.FourCards.Claim7
 import Arche.Developments.Postman.Claim1
 import Arche.Developments.Postman.Claim2
 import Arche.Developments.Postman.Claim3
@@ -1816,6 +1818,7 @@ import Arche.Developments.AlwaysAwake.Claim6
 import Arche.Developments.AlwaysAwake.Claim7
 import Arche.Developments.AlwaysAwake.Claim8
 import Arche.Developments.AlwaysAwake.Claim9
+import Arche.Developments.AlwaysAwake.Claim10
 import Arche.Developments.ThroughAndBack.Claim1
 import Arche.Developments.ThroughAndBack.Claim2
 import Arche.Developments.ThroughAndBack.Claim3
@@ -1939,6 +1942,7 @@ import Arche.Developments.NoBestClock.Claim1
 import Arche.Developments.NoBestClock.Claim2
 import Arche.Developments.NoBestClock.Claim3
 import Arche.Developments.NoBestClock.Claim4
+import Arche.Developments.NoBestClock.Claim5
 import Arche.Developments.NameTheNumbers.Claim1
 import Arche.Developments.NameTheNumbers.Claim2
 import Arche.Developments.NameTheNumbers.Claim3
@@ -1960,6 +1964,7 @@ import Arche.Developments.AWorldOfPoints.Claim3
 import Arche.Developments.AWorldOfPoints.Claim4
 import Arche.Developments.AWorldOfPoints.Claim5
 import Arche.Developments.AWorldOfPoints.Claim6
+import Arche.Developments.AWorldOfPoints.Claim7
 import Arche.Developments.BoundIntoItself.Claim1
 import Arche.Developments.BoundIntoItself.Claim2
 import Arche.Developments.BoundIntoItself.Claim3

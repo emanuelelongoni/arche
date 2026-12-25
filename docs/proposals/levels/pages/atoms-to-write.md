@@ -3,6 +3,7 @@
 # Atoms still to be written
 
 126 atoms that the proposed readings need and the library does not hold: 108 statement, 8 definition, 1 example, 6 proof, 1 construction, 2 comparison.
+122 atoms that the proposed readings need and the library does not hold: 104 statement, 8 definition, 1 example, 6 proof, 1 construction, 2 comparison.
 
 They are grouped by the iteration that needs them first. Nobody has checked the wording but its author: check each statement before an atom is written from it.
 
@@ -49,6 +50,7 @@ They are grouped by the iteration that needs them first. Nobody has checked the 
 ## Later
 
 118 atoms.
+114 atoms.
 
 ### Groups
 
@@ -69,7 +71,6 @@ They are grouped by the iteration that needs them first. Nobody has checked the 
 | example | The Schreier–Sims run for the group of the $2\times2\times2$ cube | What does a base with stabilisers say about the order? | One worked case the reader can follow by hand. |
 | definition | A building as a set of chambers with a distance in a Coxeter group | Which axioms does this pattern satisfy? | The question of the atlas "of which geometry is it the shadow" cannot be stated without it. |
 | statement | A group with a BN-pair acts strongly transitively on a building, and a strongly transitive action on a thick building gives a BN-pair | Which axioms does this pattern satisfy? | The answer. |
-| statement | A Coxeter group acts faithfully on its Tits cone, so every Coxeter group is linear | What does the element that turns everything over do? | The library proves the relations for finite groups; the infinite ones need this. |
 | statement | Congruence subgroups: reduction $\mathrm{SL}_n(\mathbb{Z}) \to \mathrm{SL}_n(\mathbb{Z}/m)$ is onto | Does some congruence see every subgroup of finite index? | Needed for every statement about finite quotients of integer matrices. |
 | statement | The congruence subgroup property fails for $\mathrm{SL}_2(\mathbb{Z})$ (a subgroup of finite index that is not a congruence subgroup) | Does some congruence see every subgroup of finite index? | The surprise on which the inquiry turns; holds from free quotients already in the library. |
 | proof | $\mathrm{GL}_4(\mathbb{F}_2) \cong A_8$ | When are two simple groups the same? | `grp.linear.exceptional-isomorphisms` lists it and leaves this row unproved. |
@@ -199,9 +200,6 @@ They are grouped by the iteration that needs them first. Nobody has checked the 
 | definition | An interactive proof and a zero-knowledge proof, with the protocols for graph non-isomorphism and three-colouring | What does an interactive proof add? | No atom on the inquiry. |
 | statement | The sum-check protocol | What does an interactive proof add? | The one algebraic idea behind the strong theorems. |
 | statement | Shor's algorithm: period finding by the Fourier transform on $\mathbb{Z}/N$ and the reduction from factoring | What does one question instead of many mean? | The finite Fourier transform and continued fractions are held; the algorithm everyone asks for is absent. |
-| statement | Solving a linear system by orthogonal triangularisation in floating point gives the exact solution of a nearby system | Where do the digits go? | Backward stability separates the fault of the method from the difficulty of the problem. |
-| statement | A splitting iteration converges from every start exactly if the spectral radius of its matrix is below one; the methods of Jacobi and of Gauss and Seidel converge for strictly diagonally dominant matrices | Can one solve a system without changing the matrix? | The stationary methods, of which conjugate gradients are the improvement. |
-| statement | The unshifted QR algorithm converges to triangular form for an invertible matrix whose eigenvalues have different absolute values and whose inverse matrix of eigenvectors has nonzero leading minors | How does a machine find all eigenvalues at once? | The method that every program uses, explained as the power method on all subspaces at once. |
 | statement | A one-step method that is consistent of order p, with an increment that is Lipschitz in the state, converges with order p on a bounded time interval | Do many small errors stay small? | Euler, Runge and Kutta in one theorem. |
 | statement | Dahlquist's equivalence: a linear multistep method converges for all Lipschitz equations and all starting values that converge exactly if it is consistent and satisfies the root condition | Why can a more exact rule give nonsense? | The first place where accuracy and stability part. |
 | statement | No explicit Runge–Kutta method is stable in the whole left half-plane | Why must some steps be tiny although nothing happens? | Stiff equations force implicit methods. |

@@ -14,6 +14,12 @@ body: 'Write the map as x ↦ Ax+b. If det A = 1, then A is a rotation. For A=I 
 source:
   path: migration/source/groups/zoo/plan.yaml
 references: []
+techniques:
+- atom: tech.choose-coordinates-that-fit
+  citation: For a map $x \mapsto Ax+b$ the origin is put at the fixed point, or the axes along the eigenlines of
+    $A$. In these coordinates one sees a rotation, or a reflection with a shift along its axis.
+  distance: 1
+  span: whole
 requires:
 - atom: grp.linear.euclidean-group-decomposition
   reason: Separate the translation and orthogonal linear parts.

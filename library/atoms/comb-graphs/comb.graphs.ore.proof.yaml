@@ -44,6 +44,12 @@ hypotheses:
 - hypothesis: $n\ge3$.
   used_in:
   - s1
+techniques:
+- atom: tech.take-a-minimal-counterexample
+  citation: Edges are added to a counterexample as long as it remains one. In the end one more edge gives a cycle
+    through all vertices. Without it there is a path through all of them, and this can be closed.
+  distance: 2
+  span: whole
 lean:
   path: lean/Arche/Lessons/Graphs/Ore.lean
   declaration: Arche.Lessons.Graphs.Ore.both

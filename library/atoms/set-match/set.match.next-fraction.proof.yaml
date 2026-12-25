@@ -1,0 +1,63 @@
+id: set.match.next-fraction.proof
+kind: proof
+cluster: set-match
+status: draft
+title: The rule respects the tree
+gist: The rule leads from a left child to the right child of the same parent, and from a right child to the left
+  child of the next parent.
+body: |-
+  *The idea*
+
+  Write $s(x)=\frac1{2\lfloor x\rfloor+1-x}$ for the step, $L(x)=\frac x{1+x}$ for the left child of $x$ and $R(x)=1+x$ for the right child. Compare $s$ on the children with $s$ on the parents.
+
+  *The argument*
+
+  *Step 1.* For $x>0$ we have $s(L(x))=R(x)$ and $s(R(x))=L(s(x))$. The number $L(x)$ lies between $0$ and $1$, so $s(L(x))=\frac1{1-L(x)}=1+x$. For the second equation note that $\lfloor1+x\rfloor=\lfloor x\rfloor+1$. So $s(R(x))=\frac1{2\lfloor x\rfloor+2-x}$. On the other side $\frac1{s(x)}=2\lfloor x\rfloor+1-x$, which is positive, and $L(s(x))=\frac1{1+1/s(x)}=\frac1{2\lfloor x\rfloor+2-x}$.
+
+  *Step 2.* In every row of the tree the step $s$ leads from each entry to its right neighbour. This is true for the first row, which has one entry. Suppose that it is true for a row $r_1,\ldots,r_m$, so that $s(r_i)=r_{i+1}$ for $i<m$. The next row is $L(r_1),R(r_1),L(r_2),R(r_2),\ldots,L(r_m),R(r_m)$. By Step 1 we have $s(L(r_i))=R(r_i)$ and $s(R(r_i))=L(s(r_i))=L(r_{i+1})$ for $i<m$.
+
+  *Step 3.* The step $s$ leads from the last entry of each row to the first entry of the next row. The row with the number $k$ begins with $\frac1k$, since $L\left(\frac1k\right)=\frac1{k+1}$, and it ends with $k$, since $R(k)=k+1$. And $s(k)=\frac1{2k+1-k}=\frac1{k+1}$.
+
+  *Step 4.* Both parts hold. The root is $1=x_1$, and by Steps 2 and 3 the sequence reads the tree row by row. So it contains every positive rational number exactly once by [[set.size.calkin-wilf]]. The row with the number $k$ has the $2^{k-1}$ numbers from $2^{k-1}$ to $2^k-1$. The entry $n=2^{k-1}+j$ with $0\le j<2^{k-1}$ has $j$ entries before it in its row, so $2j$ children stand before its own in the next row. They have the numbers $2^k+2j=2n$ and $2n+1$. $\blacksquare$
+
+  *Remarks*
+
+  The number of a fraction can be read off from its way back to the root. For $\frac{22}7$ subtract the smaller number from the larger one: $\frac{22}7$, $\frac{15}7$, $\frac87$, $\frac17$, $\frac16$, …, $\frac11$. Read from the root, these are six steps to the left and then three to the right. A step to the left puts a binary digit $0$ behind the number, and a step to the right a $1$. So $\frac{22}7$ has the number $1000000111$ in the binary system, which is $512+7=519$.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: set.match.next-fraction
+requires:
+- atom: set.size.calkin-wilf
+  capability: apply
+  reason: Every positive rational number occurs exactly once in the tree.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: For $x>0$ we have $s(L(x))=R(x)$ and $s(R(x))=L(s(x))$.
+  title: Two neighbours below
+- id: s2
+  output: In every row of the tree the step $s$ leads from each entry to its right neighbour.
+  title: A whole row
+- id: s3
+  output: The step $s$ leads from the last entry of each row to the first entry of the next row.
+  title: From row to row
+- id: s4
+  output: Both parts hold.
+  title: The conclusion
+lean:
+  path: lean/Arche/Lessons/Next/N8Sizes/NextFraction.lean
+  declaration: Arche.Lessons.Next.N8Sizes.NextFraction.next_fraction
+  scope: Both parts, for every rational sequence with x_1 = 1 and the given recursion, by Steps 1 to 4 of the prose;
+    the tree and the theorem that it contains each positive rational number exactly once are imported from the certificate
+    of set.size.calkin-wilf. The rows are lists in which each entry is replaced by its left and its right child,
+    and the entry j of the row with 2^k entries, counted from 0, has the number 2^k + j; it is proved that numbers
+    and places of the tree correspond one to one. Of the remark, the path of 22/7 and its number 519 are certified
+    in the separate theorem `remark`; the general rule for the binary digits is not stated separately.

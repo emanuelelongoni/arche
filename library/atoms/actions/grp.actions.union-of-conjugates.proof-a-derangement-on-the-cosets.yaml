@@ -41,6 +41,17 @@ annotations:
   - '[[grp.actions.coset-action]], [[grp.actions.orbit-counting]].'
   packaging:
   - 'Direct: an inequality read off an exact count.'
+techniques:
+- atom: tech.average-forces-a-good-one
+  citation: The elements of $G$ fix one coset of $H$ on average, and the identity alone fixes $[G:H]\ge2$. So some
+    element fixes no coset, and that means it lies in no conjugate of $H$.
+  distance: 2
+  span: whole
+- atom: tech.act-on-cosets
+  citation: $G$ acts on the cosets of $H$. An element fixes the coset $aH$ exactly when it lies in $aHa^{-1}$, so
+    the union of the conjugates is the set of elements with a fixed coset.
+  distance: 1
+  span: whole
 requires:
 - atom: grp.actions.left-coset-action-transitive
   capability: apply
@@ -48,5 +59,11 @@ requires:
     conjugate.
 - atom: grp.actions.orbit-counting
   capability: apply
-  reason: Use the total fixing count of |G| and the identity’s contribution to bound how many elements
-    fix a coset.
+  reason: Use the total fixing count of |G| and the identity’s contribution to bound how many elements fix a coset.
+lean:
+  path: lean/Arche/Lessons/Catalogue/Actions/UnionOfConjugates.lean
+  declaration: Arche.Lessons.Catalogue.Actions.UnionOfConjugates.by_fixed_cosets
+  scope: For a proper subgroup H of a finite group G the union of the conjugates has at most n - [G:H] + 1 elements,
+    where n is the order of G, and some element lies in no conjugate. It follows the prose through the fixed points
+    on the left cosets; the orbit-counting lemma is taken from Mathlib. The remark that G must be finite is not
+    included.

@@ -1,0 +1,35 @@
+id: x.mod.scalars.recognise
+kind: problem
+cluster: mod-scalars
+status: draft
+title: Which of these are tensor products?
+gist: Test five constructions on abelian groups for the two conditions, and find the value at the integers where
+  they hold.
+body: |-
+  Decide for each construction on abelian groups whether it is, up to natural isomorphism, of the form $M\mapsto P\otimes M$ with a group $P$. Homomorphisms act in the evident way. If yes, name $P$. If no, name an exact sequence or a direct sum that is not respected.
+
+  (a) $M\mapsto M\oplus M/6M$
+
+  (b) $M\mapsto 2M$, the group of all $2x$ with $x\in M$
+
+  (c) $M\mapsto M/T(M)$, where $T(M)$ is the group of the elements of finite order
+
+  (d) $M\mapsto\operatorname{Hom}(\mathbb Z^3,M)$
+
+  (e) $M\mapsto\operatorname{Hom}(\mathbb Q,M)$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: mod.scalars.watts
+  capability: apply
+  reason: The conditions decide, and the value at the ring gives the factor.
+exercises:
+- atom: mod.scalars.watts
+  capability: apply
+- atom: mod.scalars.eg-near-misses
+  capability: recognise
+cue: hinted
+difficulty:
+- coordination

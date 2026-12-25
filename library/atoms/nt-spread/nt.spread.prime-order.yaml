@@ -1,0 +1,27 @@
+id: nt.spread.prime-order
+kind: statement
+cluster: nt-spread
+status: draft
+title: Infinitely many primes with remainder one modulo a prime
+gist: The sum of the powers of x up to the exponent q minus one has almost only prime divisors that leave the remainder
+  one on division by q.
+body: |-
+  Let $q$ be a prime.
+
+  (a) Let $x$ be an integer, and let $p$ be a prime that divides $1+x+x^2+\cdots+x^{q-1}$. Then $p=q$ or $p\equiv1\pmod q$.
+
+  (b) There are infinitely many primes $p$ with $p\equiv1\pmod q$.
+
+  For $q=5$ and $x=2,3,4,5,6$ the sums are $31$, $121=11^2$, $341=11\cdot31$, $781=11\cdot71$ and $1555=5\cdot311$. Apart from $5$ all their prime divisors end in $1$.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: nt.division.congruence
+  capability: read
+  reason: The statement is about remainders.
+relations:
+- relation: specialises
+  target: nt.primes.one-mod-n
+  reason: Here the modulus is a prime, and a sum of powers replaces the cyclotomic polynomial.

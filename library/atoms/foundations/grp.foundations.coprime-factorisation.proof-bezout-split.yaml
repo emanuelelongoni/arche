@@ -5,7 +5,7 @@ status: draft
 body: |-
   **Proof of the coprime factorisation: split the exponent $1$ as $vn + um$.**
 
-  *Idea.* With $um + vn = 1$, $g = g^{vn} g^{um}$. The first factor has order $m$ and the second order $n$; and any commuting factorisation $g = x'y'$ with these orders satisfies $g^{vn} = x'$ and $g^{um} = y'$, by the computation of the Bézout proof above.
+  *Idea.* With $um + vn = 1$, $g = g^{vn} g^{um}$. The first factor has order $m$ and the second order $n$; and any commuting factorisation $g = x'y'$ with these orders satisfies $g^{vn} = x'$ and $g^{um} = y'$, by the computation in [[grp.foundations.commuting-coprime-orders.proof-bezout-recovers-the-factors]].
 
   Here $|g| = mn$ with $\gcd(m, n) = 1$. By Bézout's identity choose integers $u, v$ with $um + vn = 1$.
 
@@ -48,13 +48,33 @@ annotations:
   - '[[grp.foundations.laws-of-exponents]], [[grp.foundations.order-of-power]], [[grp.foundations.commuting-powers]];
     Bézout''s identity.'
   packaging:
-  - 'Direct: a construction, then uniqueness by computing the constructed elements from any competitor.
-    The technique is [[tech.bezout-on-exponents]].'
+  - 'Direct: a construction, then uniqueness by computing the constructed elements from any competitor. The technique
+    is [[tech.bezout-on-exponents]].'
+techniques:
+- atom: tech.split-the-one
+  citation: The number $1$ is written as $vn+um$, so $g=g^{vn}g^{um}$. The first factor has order $m$ and the second
+    has order $n$.
+  distance: 1
+  span: whole
+- atom: tech.bezout-on-exponents
+  citation: With $um+vn=1$, raising $g=x'y'$ to the power $vn$ removes $y'$ and leaves $x'^{1-um}=x'$. So both factors
+    are fixed powers of $g$, and there is only one such pair.
+  distance: 1
+  span: whole
 requires:
 - atom: grp.foundations.laws-of-exponents
   capability: apply
-  reason: Multiply the proposed powers and recover each putative factor from the corresponding power of
-    the commuting product.
+  reason: Multiply the proposed powers and recover each putative factor from the corresponding power of the commuting
+    product.
 - atom: grp.foundations.order-of-power-finite
   capability: apply
   reason: Compute each proposed factor order using the gcd of its exponent and the order of g.
+lean:
+  path: lean/Arche/Lessons/GroupProofs/Foundations/CoprimeFactorsWordsCubes.lean
+  declaration: Arche.Lessons.GroupProofs.Foundations.CoprimeFactorsWordsCubes.bezoutSplit
+  scope: 'Existence and uniqueness of the commuting pair, the formula for every Bézout pair, and membership in the
+    powers of g, for any group. The orders of the two powers and the uniqueness computation follow the prose; the
+    order of a power is taken from Mathlib. Also proved are three remarks of the statement: g^n g^m = g^(m+n) equals
+    g only if m = 1 or n = 1, multiplication is a bijection from the commuting pairs onto the elements of order
+    mn (Mathlib gives the order of a product with coprime orders), and an element of order 4 is not a product of
+    two commuting elements of order 2; the remark that a non-commuting pair can exist is left out.'

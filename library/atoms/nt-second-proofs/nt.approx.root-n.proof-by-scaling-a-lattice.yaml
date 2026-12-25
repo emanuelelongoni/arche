@@ -26,6 +26,19 @@ source:
   original: true
 references: []
 proves: nt.approx.root-n
+techniques:
+- atom: tech.replace-a-thing-by-what-it-does
+  citation: The number $\sqrt n$ is studied through the stretching $x\mapsto\sqrt n\,x$. It sends the equally spaced
+    points $kd$ to such points again, so $\sqrt n\,d=kd$ for an integer $k$, and $\sqrt n=k$.
+  distance: 2
+  span:
+  - s2
+- atom: tech.choose-an-extremal-object
+  citation: Take the least positive number $d$ of the form $a+b\sqrt n$. If a number of this form were not a multiple
+    of $d$, its remainder would be a smaller positive one.
+  distance: 1
+  span:
+  - s1
 requires:
 - atom: nt.approx.root-n
   capability: read

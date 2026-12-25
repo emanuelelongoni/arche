@@ -1,0 +1,23 @@
+id: nt.spread.values
+kind: statement
+cluster: nt-spread
+status: draft
+title: Infinitely many primes divide the values of a polynomial
+gist: The nonzero values of a polynomial that is not constant are never built from finitely many primes only.
+body: Let $f$ be a polynomial with integer coefficients that is not constant. Then there are infinitely many primes
+  $p$ that divide a value $f(n)\ne0$ at some integer $n$.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: nt.primes.prime-divisor
+  capability: read
+  reason: The statement speaks of prime divisors of integers.
+relations:
+- relation: generalises
+  target: nt.primes.infinite
+  reason: For the polynomial X it says that there are infinitely many primes.
+- relation: contrasts-with
+  target: nt.primes.no-polynomial
+  reason: The values are not all prime, but their prime divisors are infinitely many.

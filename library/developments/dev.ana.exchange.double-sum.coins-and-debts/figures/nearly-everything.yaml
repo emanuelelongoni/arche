@@ -1,0 +1,48 @@
+# Three theorems, one thought: a finite part holds nearly everything. Every strut is a true dependence.
+alt: >-
+  Three statements at the top. All three hang on one room in the middle, which says that a finite part holds nearly everything. This room rests on one ground, a bound for the sizes. The second statement also rests on the fact that finitely many limits may be taken together, the third on the fact that a uniform limit of continuous functions is continuous.
+caption: 'Below stand the reasons, above what follows from them. All three theorems hang on the one room in the middle. It is meant for all orders on the left, for all rows in the middle, and for all points on the right.'
+height: {wide: 520, narrow: 570}
+ground: {wide: 375, narrow: 410}
+rooms:
+  orders:
+    text: 'One total in<br>every order'
+    wide: [18, 80, 27, 100]
+    narrow: [17, 84, 31, 112]
+    tone: goal
+  terms:
+    text: 'A limit in<br>every term'
+    wide: [50, 80, 26, 100]
+    narrow: [50, 84, 30, 112]
+    tone: goal
+  continuous:
+    text: 'A continuous<br>sum'
+    wide: [82, 80, 27, 100]
+    narrow: [83, 84, 31, 112]
+    tone: goal
+  part:
+    text: 'A finite part holds<br>nearly everything'
+    wide: [38, 262, 38, 104]
+    narrow: [38, 284, 46, 116]
+  bound:
+    text: 'A bound for<br>the sizes'
+    wide: [20, 460, 26, 106]
+    narrow: [18, 504, 30, 120]
+    tone: ground
+  finite:
+    text: 'Finitely many<br>limits at once'
+    wide: [52, 460, 27, 106]
+    narrow: [51, 504, 31, 120]
+    tone: ground
+  uniform:
+    text: 'Uniform limits<br>have no jumps'
+    wide: [84, 460, 27, 106]
+    narrow: [84, 504, 31, 120]
+    tone: ground
+struts:
+  - [bound, part, 14, 0]
+  - [part, orders, 14, 0]
+  - [part, terms, 14, 0]
+  - [part, continuous, 14, 0]
+  - [finite, terms, 12, 0]
+  - [uniform, continuous, 14, 0]

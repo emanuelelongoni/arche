@@ -3,7 +3,7 @@ kind: proof
 cluster: homomorphisms
 status: draft
 body: |-
-  **Proof B of part 3: build the map on cosets.**
+  **Proof of part 3: build the map on cosets.**
 
   *Idea.* Two conjugations $c_g$ and $c_h$ are equal exactly when $g$ and $h$ lie in the same coset of the centre. Read forwards, that makes the map on cosets well defined; read backwards, it makes the map injective.
 
@@ -47,11 +47,16 @@ annotations:
 requires:
 - atom: grp.homs.conjugation-automorphism
   capability: apply
-  reason: Use composition, inversion and the centre as kernel to turn equality of conjugations into a kernel
-    condition.
+  reason: Use composition, inversion and the centre as kernel to turn equality of conjugations into a kernel condition.
 - atom: grp.cosets.coset-equality
   capability: apply
   reason: Translate the kernel condition to equality of left cosets of the centre.
 - atom: grp.cosets.quotient-group
   capability: apply
   reason: Check that the map from cosets of the centre preserves products.
+lean:
+  path: lean/Arche/Lessons/GroupProofs/Homomorphisms/InnerAutomorphismGroup.lean
+  declaration: Arche.Lessons.GroupProofs.Homomorphisms.InnerAutomorphismGroup.central_quotient_by_cosets
+  scope: For every group there is an isomorphism from G/Z(G) to Inn(G) that sends the coset of g to conjugation
+    by g. As in the prose, two conjugations are equal exactly when the elements lie in the same coset of the centre;
+    this makes the map on cosets well defined and injective, and surjectivity and the product rule are checked directly.

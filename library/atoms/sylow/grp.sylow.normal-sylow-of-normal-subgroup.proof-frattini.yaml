@@ -3,7 +3,7 @@ kind: proof
 cluster: sylow
 status: draft
 body: |-
-  **Proof B of the theorem on a normal Sylow subgroup of a normal subgroup (the Frattini argument).**
+  **Proof of the theorem on a normal Sylow subgroup of a normal subgroup (the Frattini argument).**
 
   *Idea.* The Frattini argument writes $G$ as $N$ times the normaliser of $P$; here $N$ itself normalises $P$.
 
@@ -11,7 +11,7 @@ body: |-
 
 
 
-  *Comparing the two proofs.* Proof A shows more: $P$ is fixed by every automorphism of $N$, not only by those that come from conjugation in $G$. So $P$ is normal in every group containing $N$ as a normal subgroup, and characteristic in every group in which $N$ is characteristic. Proof B uses the conjugacy theorem in $N$, through the Frattini argument, where Proof A uses only that an automorphism maps a Sylow subgroup to a Sylow subgroup; Proof A needs the uniqueness from [[grp.sylow.normal-iff-unique]], which itself rests on maximality and normality. Both prove ambient normality. Proof B treats the case of the Frattini argument in which $N_G(P)$ already contains $N$.
+  *Comparing the two proofs.* The characteristic-subgroup proof shows more: $P$ is fixed by every automorphism of $N$, not only by those that come from conjugation in $G$. So $P$ is normal in every group containing $N$ as a normal subgroup, and characteristic in every group in which $N$ is characteristic. The Frattini proof uses the conjugacy theorem in $N$, through the Frattini argument, where the characteristic-subgroup proof uses only that an automorphism maps a Sylow subgroup to a Sylow subgroup; the characteristic-subgroup proof needs the uniqueness from [[grp.sylow.normal-iff-unique]], which itself rests on maximality and normality. Both prove ambient normality. The Frattini proof treats the case of the Frattini argument in which $N_G(P)$ already contains $N$.
 source:
   path: lessons/groups/sylow/04-normalisers-and-inheritance.md
   first: 441
@@ -39,3 +39,8 @@ requires:
 - atom: grp.sylow.frattini-argument
   capability: apply
   reason: The ambient group is the product of N and the normaliser of P, which here equals the normaliser.
+lean:
+  path: lean/Arche/Lessons/Catalogue/Sylow/SylowSubgroupsAndNormalisers.lean
+  declaration: Arche.Lessons.Catalogue.Sylow.SylowSubgroupsAndNormalisers.normal_by_frattini
+  scope: For N normal in a finite group G, a normal Sylow p-subgroup of N is normal in G. The Frattini argument,
+    taken from Mathlib, says that N and the normaliser of P generate G, and N lies in that normaliser.

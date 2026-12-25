@@ -1,0 +1,55 @@
+id: x.mod.scalars.who-knows.solution
+kind: solution
+cluster: mod-scalars
+status: draft
+title: Two groups that take only integers, and two that take more
+gist: A projection to a cyclic group settles two of the groups, a group of fractions takes all its own elements
+  as scalars, and an infinite sum takes one residue for each prime number.
+body: |-
+  *The answer*
+
+  (a) and (b): only the multiplications by integers. In (a) these are $n$ different maps. (c) All multiplications by elements of $M$. (d) All maps that multiply the summand $\mathbb Z/p$ by a residue $r_p$, one for each $p$, with no condition. In (c) and (d) there are maps that are not multiplications by integers.
+
+  *The argument*
+
+  *Step 1.* In (a) every map in $Z(M)$ is multiplication by one of $0,1,\dots,n-1$. As $m$ divides $n$, the group $M$ is a module over $R=\mathbb Z/n$, and its additive maps are the $R$-linear ones. The projection $u:M\to\mathbb Z/n$ has $u(0,1)=1$. By [[mod.scalars.one-module]] each map in $Z(M)$ is multiplication by exactly one element of $\mathbb Z/n$.
+
+  *Step 2.* In (b) every map in $Z(M)$ is multiplication by an integer. The projection $M\to\mathbb Z$ has the value $1$ at $(1,0)$.
+
+  *Step 3.* In (c) $Z(M)$ consists of the multiplications by elements of $M$. Let $f:M\to M$ be additive and $c=f(1)$. For $x=\frac a{2^k}$ we have $2^kf(x)=f(a)=ac$, so $f(x)=cx$. So every additive map is multiplication by an element of $M$, and any two of them commute. Halving is one, and it is not multiplication by an integer.
+
+  *Step 4.* In (d) $Z(M)$ consists of the maps that multiply each summand $\mathbb Z/p$ by some residue $r_p$. The summand $\mathbb Z/p$ is the set of all elements that $p$ kills. So every additive map sends it to itself, and there it is multiplication by a residue. So all additive maps are of the given form, and any two of them commute. For $r_2=0$ and $r_p=1$ for $p\neq2$ no integer $N$ does the same, since $N-1$ would be divisible by all odd prime numbers, so $N=1$, and $1$ does not act as $0$ on $\mathbb Z/2$. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+solves: x.mod.scalars.who-knows
+requires:
+- atom: mod.scalars.one-module
+  capability: apply
+  reason: A linear map to the ring with the value one makes every map in question a multiplication.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: In (a) every map in $Z(M)$ is multiplication by one of $0,1,\dots,n-1$.
+  title: Two cyclic groups
+- id: s2
+  output: In (b) every map in $Z(M)$ is multiplication by an integer.
+  title: With the integers as a summand
+- id: s3
+  output: In (c) $Z(M)$ consists of the multiplications by elements of $M$.
+  title: Fractions
+- id: s4
+  output: In (d) $Z(M)$ consists of the maps that multiply each summand $\mathbb Z/p$ by some residue $r_p$.
+  title: One residue for each prime
+lean:
+  path: lean/Arche/Lessons/Next/N9Scalars/WhoKnows.lean
+  declaration: Arche.Lessons.Next.N9Scalars.WhoKnows.who_knows
+  scope: All four parts, by the steps of the prose; (a) and (b) use the one-module theorem over Z/n and over Z.
+    In (a) Z(M) is also shown to have exactly n elements. In (c) M is the set of the numbers a/2^k, shown to be
+    the rational numbers whose denominators are powers of 2. In (d) every family of residues is shown to occur,
+    and all additive maps are of the given form.

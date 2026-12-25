@@ -1,0 +1,31 @@
+id: cat.glue.loop
+kind: statement
+cluster: cat-glue
+status: draft
+title: An arrow whose ends become one point
+gist: If the two ends of one arrow are made equal, the arrow can follow itself, and the counting numbers arise.
+body: |-
+  Let $\mathbf 2$ be the category with two objects $0,1$ and with one arrow $a:0\to1$ besides the two identities. Let $\mathbf 1$ be the category with one object and one arrow. View a monoid as a category with one object.
+
+  (a) In the category of small categories and functors, the coequaliser of the two functors $\mathbf 1\to\mathbf 2$ with the values $0$ and $1$ is the functor $\mathbf 2\to(\mathbb N,+)$ that sends $a$ to $1$.
+
+  (b) Let $\mathbf 2$ be replaced by the category with two objects $0,1$ and exactly one arrow between any two objects. So $a:0\to1$ is now an isomorphism. Then the coequaliser is the functor to $(\mathbb Z,+)$ that sends $a$ to $1$.
+
+  (c) Let $J$ be a nonempty set. Take one copy of $\mathbf 2$ for each $j\in J$, with the arrow $a_j$, side by side, and make all their objects equal. The result is the monoid of all words in the letters $a_j$. If each $a_j$ is an isomorphism, as in (b), the result is the free group on $J$.
+
+  (d) Among preordered sets and monotone maps the coequaliser of the two maps from one point to $\{0\le1\}$ is a single point.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: cat.coequalisers.coequaliser
+  capability: read
+  reason: The statement is about coequalisers of small categories.
+- atom: cat.forget.functor
+  capability: read
+  reason: The arrows between small categories are functors.
+relations:
+- relation: illuminates
+  target: cat.coequalisers.epic
+  reason: This coequaliser is epic, as every one, and not surjective on arrows.

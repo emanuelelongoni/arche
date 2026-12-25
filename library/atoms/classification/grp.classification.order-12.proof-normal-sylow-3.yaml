@@ -3,7 +3,7 @@ kind: proof
 cluster: classification
 status: draft
 body: |-
-  **Proof A of the theorem on the groups of order 12: the Sylow 2-subgroup acts on the subgroup of order 3 by a sign.**
+  **Proof of the theorem on the groups of order 12: the Sylow 2-subgroup acts on the subgroup of order 3 by a sign.**
 
   *Idea.* Set $A_4$ aside. In every other group of order $12$ there is a normal subgroup $\langle a \rangle$ of order $3$, and each element of a Sylow $2$-subgroup $P$ either fixes $a$ or inverts it. The shape of $P$ and the set of its elements that fix $a$ determine the group.
 
@@ -172,6 +172,17 @@ annotations:
     [[tech.act-on-normal-subgroup-by-automorphisms]], [[tech.classify-actions-up-to-equivalence]], [[tech.distinguish-by-an-invariant]].'
   packaging:
   - Direct, by cases.
+techniques:
+- atom: tech.act-on-normal-subgroup-by-automorphisms
+  citation: Each element of a Sylow $2$-subgroup $P$ fixes or inverts the generator $a$ of the normal subgroup of
+    order $3$. This gives a sign on $P$, and the shape of $P$ with its sign determines $G$.
+  distance: 2
+  span: whole
+- atom: tech.recognise-a-product-from-inside
+  citation: The normal subgroup $\langle a\rangle$ of order $3$ and a Sylow $2$-subgroup $P$ of order $4$ meet only
+    in $e$ and have product $G$. If $P$ fixes $a$, then $G$ is their direct product.
+  distance: 2
+  span: whole
 requires:
 - atom: grp.classification.order-12-normal-sylow
   capability: apply

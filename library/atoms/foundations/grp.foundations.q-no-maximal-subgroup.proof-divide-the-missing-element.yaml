@@ -3,7 +3,7 @@ kind: proof
 cluster: foundations
 status: draft
 body: |-
-  **Proof A that $\mathbb{Q}$ has no maximal subgroup: divide the missing element.**
+  **Proof that $\mathbb{Q}$ has no maximal subgroup: divide the missing element.**
 
   *Idea.* If $M$ were maximal and $x \notin M$, every rational would be $m + kx$. Writing $x/2$ in this form shows that some non-zero multiple of $x$ lies in $M$; writing $x/d$ in this form, for the least such multiple $d$, puts $x$ itself in $M$.
 
@@ -38,9 +38,14 @@ proves: grp.foundations.q-no-maximal-subgroup
 requires:
 - atom: grp.foundations.maximal-subgroup
   capability: apply
-  reason: Adjoining any rational outside the proposed maximal subgroup must generate
-    the whole group.
+  reason: Adjoining any rational outside the proposed maximal subgroup must generate the whole group.
 - atom: grp.foundations.subgroups-of-z
   capability: apply
-  reason: Write the integer multiples returning to the subgroup as the multiples of
-    one positive integer.
+  reason: Write the integer multiples returning to the subgroup as the multiples of one positive integer.
+lean:
+  path: lean/Arche/Lessons/GroupProofs/Foundations/RationalSubgroups.lean
+  declaration: Arche.Lessons.GroupProofs.Foundations.RationalSubgroups.no_maximal_by_dividing
+  scope: No proper subgroup of the additive rationals is maximal, that is, without a subgroup strictly between it
+    and the whole group. As in the prose, every rational is m + kx, halving x gives a least multiple d at least
+    2 with dx in M, and dividing x by d puts x in M. That subgroups of the integers are cyclic, which the prose
+    cites, comes from Mathlib.

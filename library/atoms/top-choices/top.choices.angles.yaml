@@ -1,0 +1,27 @@
+id: top.choices.angles
+kind: statement
+cluster: top-choices
+status: draft
+title: Maps to the circle that have an angle near each point
+gist: The obstruction to a continuous angle is a class with integer coefficients, and every such class is the obstruction
+  for some map.
+body: |-
+  Let $X$ be a metric space and $\mathcal U=(U_1,\ldots,U_m)$ a finite open cover. Let $M$ be the group of all continuous maps $\theta:X\to\mathbb R/\mathbb Z$ for which there are continuous $g_i:U_i\to\mathbb R$ with $\theta(x)=g_i(x)+\mathbb Z$ for all $i$ and all $x\in U_i$. Let $L$ be the subgroup of those $\theta$ for which there is a continuous $g:X\to\mathbb R$ with $\theta(x)=g(x)+\mathbb Z$ for all $x\in X$.
+
+  The functions $g_j-g_i$ are sections of the constant sheaf $\mathbb Z_X$ over $U_i\cap U_j$ and form a cocycle. Its class depends only on $\theta$, and
+  $$M/L\;\cong\;\check H^1(\mathcal U,\mathbb Z_X).$$
+source:
+  path: docs/proposals/levels/designs/sheaves.yaml
+  original: true
+references: []
+requires:
+- atom: top.sheaves.cech
+  capability: read
+  reason: It defines the cohomology of a cover.
+- atom: top.sheaves.eg-functions
+  capability: read
+  reason: The constant sheaf consists of the locally constant functions.
+relations:
+- relation: same-idea-as
+  target: top.sheaves.exponential
+  reason: There holomorphic logarithms take the place of angles.

@@ -3,13 +3,13 @@ kind: proof
 cluster: homomorphisms
 status: draft
 body: |-
-  **Proof A of the theorem on $\operatorname{Aut}(S_3)$: automorphisms permute the transpositions.**
+  **Proof of the theorem on $\operatorname{Aut}(S_3)$: automorphisms permute the transpositions.**
 
   *Idea.* An automorphism is fixed by how it permutes the three transpositions, so there are at most $3! = 6$ automorphisms; there are already $6$ different conjugations.
 
   Let $T$ be the set of transpositions; they are exactly the elements of order $2$ in $S_3$, the other elements being $e$ and two $3$-cycles. By [[grp.homs.automorphisms-permute-classes]], part 1, each automorphism $f$ maps $T$ onto $T$. Let $\rho(f)$ be the permutation of $T$ that $f$ induces. Then $\rho(fg) = \rho(f)\rho(g)$, so $\rho$ is a homomorphism from $\operatorname{Aut}(S_3)$ into $\operatorname{Sym}(T)$, a group of order $6$.
 
-  $\rho$ is injective: if $\rho(f)$ is the identity, then $f$ fixes each transposition, and the transpositions generate $S_3$ (already $(1\,2)$ and $(1\,2)(2\,3) = (1\,2\,3)$ generate it, as in Proof B), so $f = \mathrm{id}$ by [[grp.homs.determined-on-generators]]. Hence $|\operatorname{Aut}(S_3)| \le 6$.
+  $\rho$ is injective: if $\rho(f)$ is the identity, then $f$ fixes each transposition, and the transpositions generate $S_3$ (already $(1\,2)$ and $(1\,2)(2\,3) = (1\,2\,3)$ generate it, as in the image-counting proof), so $f = \mathrm{id}$ by [[grp.homs.determined-on-generators]]. Hence $|\operatorname{Aut}(S_3)| \le 6$.
 
   On the other hand $Z(S_3)$ is trivial: by the relabelling rule $\sigma (a\,b) \sigma^{-1} = (\sigma(a)\,\sigma(b))$, each $\sigma \ne e$ moves some transposition (the table of the opening pair lists them), so $c_\sigma \ne \mathrm{id}$. By [[grp.homs.inner-automorphisms]], $\sigma \mapsto c_\sigma$ is then an isomorphism from $S_3$ onto $\operatorname{Inn}(S_3)$, which has $6$ elements. So $\operatorname{Inn}(S_3) \subseteq \operatorname{Aut}(S_3)$ with $6 \le |\operatorname{Aut}(S_3)| \le 6$, and the two are equal. $\blacksquare$
 source:
@@ -34,11 +34,22 @@ annotations:
   - '[[grp.homs.automorphisms-permute-classes]], [[grp.homs.determined-on-generators]], [[grp.homs.inner-automorphisms]].'
   packaging:
   - 'Direct: an upper bound by a faithful action, a lower bound by inner automorphisms.'
+techniques:
+- atom: tech.let-the-group-act
+  citation: The automorphisms of $S_3$ act on its three transpositions. Only the identity fixes all three, because
+    they generate $S_3$, so there are at most 3! = 6 automorphisms.
+  distance: 1
+  span: whole
+- atom: tech.compare-sizes-to-force-equality
+  citation: The 6 conjugations lie inside the group of automorphisms of $S_3$, which has at most 6 elements. So
+    the conjugations are all of it.
+  distance: 1
+  span: whole
 requires:
 - atom: grp.zoo.s3
   capability: apply
-  reason: Use the transposition and three-cycle enumeration, the generating transpositions, and the action
-    of conjugation on their labels.
+  reason: Use the transposition and three-cycle enumeration, the generating transpositions, and the action of conjugation
+    on their labels.
 - atom: grp.homs.automorphisms-permute-classes
   capability: apply
   reason: Use preservation of element orders to get a permutation of the three transpositions.
@@ -48,3 +59,10 @@ requires:
 - atom: grp.homs.inner-automorphisms
   capability: apply
   reason: Use the trivial centre to obtain six distinct conjugations and identify S3 with them.
+lean:
+  path: lean/Arche/Lessons/GroupProofs/Homomorphisms/AutomorphismsAndClasses.lean
+  declaration: Arche.Lessons.GroupProofs.Homomorphisms.AutomorphismsAndClasses.aut_S₃_by_transpositions
+  scope: The same statement as for the other proof. An automorphism permutes the three transpositions, this gives
+    an injective homomorphism into a symmetric group of order 6, and the six conjugations are different because
+    each non-identity permutation moves some transposition by the relabelling rule. The finite facts about S₃ are
+    checked by computation.

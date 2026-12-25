@@ -3,7 +3,7 @@ kind: proof
 cluster: nilpotent
 status: draft
 body: |-
-  **Proof A of the dihedral theorem: commutators with the cyclic subgroup.**
+  **Proof of the dihedral theorem: commutators with the cyclic subgroup.**
 
   *Idea.* Every commutator of $G$ involves the cyclic subgroup $A$, and commuting $r^m$ with an element outside $A$ multiplies the exponent $m$ by $u - 1$. So each term of the lower series is the previous one with exponents multiplied by $u - 1$.
 
@@ -17,7 +17,7 @@ body: |-
 
   If $b \in B_i$ then $m$ can be taken to be a multiple of $(u-1)^{i-1}$, and $r^{m(u-1)} \in B_{i+1}$. So every generator of $[B_i, G]$ lies in $B_{i+1}$ and $[B_i, G] \le B_{i+1}$. Taking $b = r^{(u-1)^{i-1}}$ and $g = s$ gives the generator $r^{(u-1)^i}$ of $B_{i+1}$, so $[B_i, G] = B_{i+1}$. By induction on $i$, $\gamma_i = B_i$ for every $i \ge 2$: if $\gamma_i = B_i$ then $\gamma_{i+1} = [B_i, G] = B_{i+1}$.
 
-  *Consequence 1.* In $D_n$, $u = -1$ and $(u - 1)^{i-1} = (-2)^{i-1}$; a power and its inverse generate the same subgroup, so $\gamma_i = \langle r^{2^{i-1}} \rangle$, of order $n / \gcd(n, 2^{i-1})$ ([[grp.foundations.order-of-power]]). If $n = 2^k$ with $k \ge 1$, then $\gamma_{k+1} = \langle r^{2^k} \rangle = 1$ and $\gamma_k = \langle r^{2^{k-1}} \rangle$ has order $2$, so the class is $k$; $D_{2^k}$ has order $2^{k+1}$, so for $k \ge 2$ its class $k$ is maximal. If $n$ is not a power of $2$, write $n = 2^a b$ with $b \ge 3$ odd; then $\gcd(n, 2^{i-1}) \le 2^a$, so $\lvert \gamma_i \rvert \ge b > 1$ for every $i$, the lower series never reaches $1$, and $D_n$ is not nilpotent.
+  *Consequence 1.* In $D_n$, $u = -1$ and $(u - 1)^{i-1} = (-2)^{i-1}$; a power and its inverse generate the same subgroup, so $\gamma_i = \langle r^{2^{i-1}} \rangle$, of order $n / \gcd(n, 2^{i-1})$ ([[grp.foundations.order-of-power]]). The groups $D_1$ and $D_2$, of orders $2$ and $4$, are abelian and not trivial, so they have class $1$. If $n = 2^k$ with $k \ge 2$, then $\gamma_{k+1} = \langle r^{2^k} \rangle = 1$ and $\gamma_k = \langle r^{2^{k-1}} \rangle$ has order $2$, so the class is $k$; $D_{2^k}$ has order $2^{k+1}$, so for $k \ge 2$ its class $k$ is maximal. If $n$ is not a power of $2$, write $n = 2^a b$ with $b \ge 3$ odd; then $\gcd(n, 2^{i-1}) \le 2^a$, so $\lvert \gamma_i \rvert \ge b > 1$ for every $i$, the lower series never reaches $1$, and $D_n$ is not nilpotent.
 
   *Consequence 2.* Let $\lvert G \rvert = 2^n$ with $n \ge 3$, so $r$ has order $2^{n-1} \ge 4$ and $u$ is defined modulo $4$. If $u \equiv 3 \pmod 4$ then $u - 1 = 2v$ with $v$ odd, and $r^{(u-1)^{i-1}} = \big(r^{2^{i-1}}\big)^{v^{i-1}}$, where $v^{i-1}$ is odd and so prime to the order of $r^{2^{i-1}}$, a power of $2$. So $\gamma_i = \langle r^{2^{i-1}} \rangle$, of order $2^{n-i}$ for $2 \le i \le n$. Then $\gamma_n = 1 \neq \gamma_{n-1}$, and the class is $n - 1$. For $D_{2^{n-1}}$ and $Q_{2^n}$, $u = -1 \equiv 3$. For $SD_{2^n}$ with $n \ge 4$, $u = 2^{n-2} - 1 \equiv -1 \equiv 3 \pmod 4$, because $4$ divides $2^{n-2}$. $\blacksquare$
 source:
@@ -46,8 +46,8 @@ annotations:
   - '[[grp.solvable.derived-subgroup]], [[grp.foundations.order-of-power]], [[grp.pgroups.dihedral-quaternion-semidihedral]]
     for the three families.'
   packaging:
-  - 'Direct computation, with an induction on $i$. Technique: [[tech.commute-down-a-normal-subgroup]],
-    with $A$ written additively so that commuting with $s$ is multiplication by $u - 1$.'
+  - 'Direct computation, with an induction on $i$. Technique: [[tech.commute-down-a-normal-subgroup]], with $A$
+    written additively so that commuting with $s$ is multiplication by $u - 1$.'
 requires:
 - atom: grp.foundations.order-of-power
   capability: apply
@@ -61,3 +61,12 @@ requires:
 - atom: grp.nilpotent.lower-central-series-properties
   capability: apply
   reason: Bracketing successive cyclic subgroups with the whole group computes the lower series and class.
+lean:
+  path: lean/Arche/Lessons/Nilpotent/DihedralLowerSeries.lean
+  declaration: Arche.Lessons.Nilpotent.DihedralLowerSeries.commutators_with_the_cyclic_subgroup
+  scope: 'The whole theorem: the formula for the lower central series (proved without assuming G finite), Consequence
+    1 for all n at least 1 with the nilpotency criterion and the classes, D_1 included, and Consequence 2 with the
+    orders of the terms and the class n-1. The steps are those of the prose. The dihedral and quaternion groups
+    are the library''s models; the semidihedral group is any group of order 2^n with a pair of generators satisfying
+    its defining data, and one such group is constructed for each n at least 4, but its uniqueness up to isomorphism
+    is not proved here.'

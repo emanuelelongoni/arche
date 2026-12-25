@@ -1,0 +1,32 @@
+id: top.fixed.watching
+kind: statement
+cluster: top-fixed
+status: draft
+title: A height that cannot rise
+gist: Let a continuous map have a fixed point with a compact neighbourhood. If a continuous function with a strict
+  minimum there never increases along the orbits near it, the point is stable, and if it decreases at every other
+  point, the point attracts as well.
+body: |-
+  (Lyapunov, for maps) Let $X$ be a metric space, $T:X\to X$ continuous and $p$ a fixed point of $T$. Let $K\subseteq X$ be a compact set that contains all points of some ball around $p$, and let $V:K\to\mathbb R$ be continuous with $V(p)=0$ and $V(x)>0$ for $x\in K$, $x\ne p$.
+
+  (a) If $V(T(x))\le V(x)$ for all $x\in K$ with $T(x)\in K$, then $p$ is stable.
+
+  (b) If $V(T(x))<V(x)$ for all $x\in K$ with $x\ne p$ and $T(x)\in K$, then $p$ is asymptotically stable.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: top.fixed.words
+  capability: read
+  reason: Tell a stable point from an attracting one.
+- atom: top.compact.three-forms
+  capability: read
+  reason: Know compact metric spaces.
+relations:
+- relation: same-idea-as
+  target: ana.plane-flows.lyapunov
+  reason: There time is continuous, and the function is tested by its derivative.
+- relation: same-idea-as
+  target: top.orbits.watched-quantity
+  reason: There a watched quantity finds the limit set.

@@ -9,7 +9,7 @@ body: |-
 
   Let $c = n - 1$ be the class.
 
-  *Statement 1.* By Proof B of [[grp.nilpotent.p-groups-nilpotent]], $Z_0 < Z_1 < \dots < Z_c = G$ with every index at least $p$, so $\lvert Z_{c-1} \rvert \ge p^{c-1} = p^{n-2}$. By [[grp.nilpotent.class-bound-for-p-groups]], $[G : Z_{c-1}] \ge p^2$, so $\lvert Z_{c-1} \rvert \le p^{n-2}$. Hence $\lvert Z_{n-2} \rvert = p^{n-2}$ and each of the $n - 2$ steps below it has index exactly $p$: $\lvert Z_i \rvert = p^i$ for $0 \le i \le n - 2$.
+  *Statement 1.* By the upper-series proof of [[grp.nilpotent.p-groups-nilpotent]], $Z_0 < Z_1 < \dots < Z_c = G$ with every index at least $p$, so $\lvert Z_{c-1} \rvert \ge p^{c-1} = p^{n-2}$. By [[grp.nilpotent.class-bound-for-p-groups]], $[G : Z_{c-1}] \ge p^2$, so $\lvert Z_{c-1} \rvert \le p^{n-2}$. Hence $\lvert Z_{n-2} \rvert = p^{n-2}$ and each of the $n - 2$ steps below it has index exactly $p$: $\lvert Z_i \rvert = p^i$ for $0 \le i \le n - 2$.
 
   *Statement 2.* The lower series strictly decreases from $\gamma_1 = G$ to $\gamma_{c+1} = 1$, by the argument in the second proof of the class bound. By [[grp.nilpotent.central-series]], $\gamma_{i+1} \le Z_{c-i}$ for every $i$; in particular $\lvert \gamma_2 \rvert \le \lvert Z_{n-2} \rvert = p^{n-2}$. The chain $\gamma_2 > \gamma_3 > \dots > \gamma_n = 1$ has $n - 2$ strict steps, each of index at least $p$, so $\lvert \gamma_2 \rvert \ge p^{n-2}$. Hence $\lvert \gamma_2 \rvert = p^{n-2}$, every step below $\gamma_2$ has index exactly $p$, and $\lvert \gamma_i \rvert = p^{n-i}$ for $2 \le i \le n$; also $[G : G'] = p^2$.
 
@@ -63,23 +63,30 @@ annotations:
 requires:
 - atom: grp.nilpotent.p-groups-nilpotent
   capability: apply
-  reason: The upper series increases strictly until it reaches the group, with each step having prime-power
-    index.
+  reason: The upper series increases strictly until it reaches the group, with each step having prime-power index.
 - atom: grp.nilpotent.class-bound-for-p-groups
   capability: apply
-  reason: The final upper factor takes at least two powers of p, forcing all preceding indices to equal
-    p.
+  reason: The final upper factor takes at least two powers of p, forcing all preceding indices to equal p.
 - atom: grp.nilpotent.central-series
   capability: apply
   reason: The containment relation between the two series and their matching sizes identifies the corresponding
     terms.
 - atom: grp.nilpotent.series-terms-characteristic
   capability: apply
-  reason: The lower series passes to the quotient by the centre, where induction handles normal subgroups
-    of larger index.
+  reason: The lower series passes to the quotient by the centre, where induction handles normal subgroups of larger
+    index.
 - atom: grp.pgroups.normal-meets-centre
   capability: apply
   reason: A nontrivial normal subgroup meets the centre of order p, so it contains that centre.
 - atom: grp.homs.correspondence
   capability: apply
   reason: A normal subgroup containing the centre corresponds to one in the quotient.
+lean:
+  path: lean/Arche/Lessons/Nilpotent/MaximalClassSeries.lean
+  declaration: Arche.Lessons.Nilpotent.MaximalClassSeries.count_both_series_then_induct
+  scope: 'All four statements, with their ''in particular'' and ''so'' clauses, for every group of order p^n with
+    n >= 2 and class n - 1. The route is that of the prose: both strict chains are counted (one lemma serves both),
+    the inclusion of the lower in the upper series fixes the orders and gives equality, and normal subgroups are
+    handled by induction on n through G/Z(G). The strictness of the two series, the bound p^2 on the last upper
+    factor and the comparison of the two series come from Archē''s earlier certificates; that a non-trivial normal
+    subgroup meets the centre, and that G/Z(G) has class one less, come from Mathlib.'

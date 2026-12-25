@@ -3,7 +3,7 @@ kind: proof
 cluster: zoo
 status: draft
 body: |-
-  **Proof B: catch a $3$-cycle.**
+  **Proof: catch a $3$-cycle.**
 
   *Idea.* A normal subgroup $N \ne \lbrace e \rbrace$ contains, with any $c$, every conjugate $g c g^{-1}$, hence every product $g c g^{-1} c^{-1}$. Choosing $g$ well makes that product a $3$-cycle. Then $N$ contains all $3$-cycles, which generate $A_5$.
 
@@ -19,7 +19,7 @@ body: |-
 
   *If $c$ is a $3$-cycle* there is nothing to do.
 
-  *In every case* $N$ contains a $3$-cycle. The $20$ three-cycles form a single class of $A_5$ ([[grp.zoo.a5-classes]]), so the normal subgroup $N$ contains all of them. The $3$-cycles generate $A_5$ ([[grp.permutations.an-generated-by-3-cycles]]), so $N = A_5$. The consequences follow as in Proof A. $\blacksquare$
+  *In every case* $N$ contains a $3$-cycle. The $20$ three-cycles form a single class of $A_5$ ([[grp.zoo.a5-classes]]), so the normal subgroup $N$ contains all of them. The $3$-cycles generate $A_5$ ([[grp.permutations.an-generated-by-3-cycles]]), so $N = A_5$. The consequences follow as in the class-size proof. $\blacksquare$
 source:
   path: lessons/groups/zoo/11-a5-and-s5.md
   first: 359
@@ -46,6 +46,17 @@ annotations:
     [[grp.permutations.an-generated-by-3-cycles]].'
   packaging:
   - 'Direct: a case split on the cycle type of one element.'
+techniques:
+- atom: tech.commutate-to-shrink-support
+  citation: From an element $c \ne e$ of the normal subgroup $N$ one forms $gcg^{-1}c^{-1}$, which stays in $N$.
+    With $g$ well chosen, almost all of $c$ cancels and a 3-cycle is left.
+  distance: 1
+  span: whole
+- atom: tech.catch-one-generator-and-conjugate
+  citation: The normal subgroup $N$ is shown to contain one 3-cycle. All 3-cycles are conjugate in $A_5$, so $N$
+    contains every one of them, and they generate $A_5$.
+  distance: 1
+  span: whole
 requires:
 - atom: grp.permutations.an-generated-by-3-cycles
   capability: apply

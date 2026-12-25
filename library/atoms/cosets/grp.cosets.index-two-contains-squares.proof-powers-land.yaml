@@ -3,13 +3,13 @@ kind: proof
 cluster: cosets
 status: draft
 body: |-
-  **Proof C: powers land in a subgroup of finite index, then two identities.**
+  **Proof: powers land in a subgroup of finite index, then two identities.**
 
   *Idea.* An earlier theorem already puts $g$ or $g^2$ in $H$; either way $g^2 \in H$. Then rewrite odd-order elements and the products $a b a^{-1} b^{-1}$ as products of squares.
 
   1. By [[grp.cosets.power-lands-in-finite-index]] with $[G:H] = 2$, $g^k \in H$ for $k = 1$ or $k = 2$. If $g \in H$ then $g^2 = g g \in H$. Either way $g^2 \in H$.
 
-  2. As in Proof A, an element of odd order $2m+1$ equals $(g^{m+1})^2$.
+  2. As in the factor-counting proof, an element of odd order $2m+1$ equals $(g^{m+1})^2$.
 
   3. For all $a, b \in G$,
 
@@ -42,3 +42,10 @@ requires:
 - atom: grp.foundations.order-of-element
   capability: apply
   reason: An element of odd order is a power of its square.
+lean:
+  path: lean/Arche/Lessons/GroupProofs/Cosets/SquaresInIndexTwo.lean
+  declaration: Arche.Lessons.GroupProofs.Cosets.SquaresInIndexTwo.squares_by_powers
+  scope: The whole statement for a subgroup of index 2 in an arbitrary group, with both consequences. As in the
+    prose, g or its square lies in H by the theorem on powers in a subgroup of finite index, taken from Mathlib,
+    and a b a⁻¹ b⁻¹ is written as a product of three squares. Part 2 and the consequences use a lemma shared with
+    the parity proof, to which the prose refers for part 2.

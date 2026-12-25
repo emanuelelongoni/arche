@@ -50,6 +50,12 @@ hypotheses:
 - hypothesis: There are finitely many pegs.
   used_in:
   - s3
+techniques:
+- atom: tech.find-an-invariant-of-the-moves
+  citation: Each point has a weight, and no jump makes the sum over all pegs larger. Finitely many pegs below the
+    line weigh less than $1$ together, and a peg on the goal alone weighs $1$.
+  distance: 1
+  span: whole
 lean:
   path: lean/Arche/Lessons/Games/Soldiers.lean
   declaration: Arche.Lessons.Games.Soldiers.soldiers

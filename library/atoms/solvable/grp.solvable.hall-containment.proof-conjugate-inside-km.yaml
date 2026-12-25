@@ -18,7 +18,7 @@ body: |-
   By Hall conjugacy, a Hall subgroup containing $K$ is conjugate to any prescribed Hall $\pi$-subgroup. If $K$ is inclusion-maximal among $\pi$-subgroups, it equals the Hall subgroup containing it. Conversely every $\pi$-subgroup has order at most $|G|_\pi$, so a Hall $\pi$-subgroup is inclusion-maximal. $\blacksquare$
 
 
-  *One induction for all three.* If Hall's theorem were not yet known, the same induction would still go through, provided the statement carried from one order to the next is strengthened: "$G$ has a Hall $\pi$-subgroup $H$, and every $\pi$-subgroup of $G$ lies in a conjugate of $H$". This contains existence, conjugacy (a Hall $\pi$-subgroup lying in a conjugate of $H$ equals it, by order) and containment, and the case $p \notin \pi$, $L = G$ is where the Schur–Zassenhaus theorem enters, as in Proof A. Exercise 17 sets out that single induction. Keeping the three statements apart, as here, shows which parts of the argument each one needs: existence needs only the induction and a complement, conjugacy needs conjugacy in a quotient and in a subgroup, and containment needs conjugacy inside the subgroup $KM$.
+  *One induction for all three.* If Hall's theorem were not yet known, the same induction would still go through, provided the statement carried from one order to the next is strengthened: "$G$ has a Hall $\pi$-subgroup $H$, and every $\pi$-subgroup of $G$ lies in a conjugate of $H$". This contains existence, conjugacy (a Hall $\pi$-subgroup lying in a conjugate of $H$ equals it, by order) and containment, and the case $p \notin \pi$, $L = G$ is where the Schur–Zassenhaus theorem enters, as in the Schur–Zassenhaus proof. Exercise 17 sets out that single induction. Keeping the three statements apart, as here, shows which parts of the argument each one needs: existence needs only the induction and a complement, conjugacy needs conjugacy in a quotient and in a subgroup, and containment needs conjugacy inside the subgroup $KM$.
 source:
   path: lessons/groups/solvable/08-hall-theorems.md
   first: 252
@@ -56,8 +56,8 @@ annotations:
   - '[[grp.solvable.hall-existence]], [[grp.solvable.minimal-normal-elementary-abelian]], [[grp.solvable.closure-properties]],
     [[grp.cosets.dedekind-law]], [[grp.cosets.product-formula]], [[grp.homs.correspondence]].'
   packaging:
-  - Strong induction on $|G|$; Hall's theorem is applied to the subgroups $L$ and $J$, which may equal
-    $G$, so it is used as a theorem already proved, not as part of the induction hypothesis.
+  - Strong induction on $|G|$; Hall's theorem is applied to the subgroups $L$ and $J$, which may equal $G$, so it
+    is used as a theorem already proved, not as part of the induction hypothesis.
 requires:
 - atom: grp.solvable.minimal-normal-elementary-abelian
   capability: apply
@@ -73,13 +73,22 @@ requires:
   reason: Compute the orders of the image and of the two Hall subgroups in the intermediate group.
 - atom: grp.cosets.dedekind-law
   capability: apply
-  reason: Intersect the factorisation of the lifted group with the product of the original subgroup and the
-    minimal normal subgroup.
+  reason: Intersect the factorisation of the lifted group with the product of the original subgroup and the minimal
+    normal subgroup.
 - atom: grp.solvable.p-complement
   capability: apply
-  reason: Recognise the candidate Hall subgroups by their orders and exclude a larger subgroup with the same
-    prime support.
+  reason: Recognise the candidate Hall subgroups by their orders and exclude a larger subgroup with the same prime
+    support.
 - atom: grp.solvable.hall-existence
   capability: apply
   reason: Choose a Hall subgroup of the lifted group, then use conjugacy inside the smaller product to position
     it over K.
+lean:
+  path: lean/Arche/Lessons/Solvable/HallContainment.lean
+  declaration: Arche.Lessons.Solvable.HallContainment.hall_containment
+  scope: 'The whole theorem for a finite solvable group and any set of primes: containment in a Hall subgroup, containment
+    in a conjugate of any given Hall subgroup, and the description of the Hall subgroups as the maximal pi-subgroups.
+    The induction, the two cases, Dedekind''s law and the conjugation inside J = KM are those of the prose; Hall''s
+    theorem, which the prose cites, is taken from Archē''s own proof by climbing a chief series. The equality L
+    = MH is derived from the index of MH in L, which divides two coprime numbers, instead of from the orders. The
+    closing remark on a single induction for all three statements is not formalised.'

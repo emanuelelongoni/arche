@@ -3,7 +3,7 @@ kind: proof
 cluster: order
 status: draft
 body: |-
-  **Proof B of the theorem on covers: split the interval.**
+  **Proof of the theorem on covers: split the interval.**
 
   *Idea.* If $x < y$ is not a cover, an element $z$ strictly between them gives two smaller intervals inside $[x, y]$, namely $[x, z]$ and $[z, y]$; join a sequence of covers across each.
 
@@ -36,3 +36,9 @@ requires:
 - atom: grp.order.poset
   capability: apply
   reason: Transitivity gives the reverse implication from the resulting cover path.
+lean:
+  path: lean/Arche/Lessons/GroupProofs/Order/CoversAndDownSets.lean
+  declaration: Arche.Lessons.GroupProofs.Order.CoversAndDownSets.by_splitting
+  scope: 'The same theorem, with the same parts, by strong induction on the number of elements of the interval:
+    an element strictly between x and y gives two smaller intervals, and the two sequences of covers are concatenated.
+    The drawing of the Hasse diagram has no formal content beyond the paths of covers.'

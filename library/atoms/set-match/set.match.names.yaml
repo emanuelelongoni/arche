@@ -1,0 +1,27 @@
+id: set.match.names
+kind: statement
+cluster: set-match
+status: draft
+title: A set is countable if its elements can be given names
+gist: Finite words in two letters are as many as the natural numbers, so whatever can be named by such words, different
+  things by different words, fits into a list.
+body: |-
+  A *word* in the letters $0$ and $1$ is a finite sequence of zeros and ones; the empty word is allowed.
+
+  (a) The set of all these words is countably infinite.
+
+  (b) A set $X$ is countable if and only if there is an injective map from $X$ to the set of these words, that is, if its elements can be given names, different elements different names.
+
+  (c) The same is true if words in any other finite alphabet with at least two letters are used.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: set.size.same-size
+  capability: read
+  reason: Countable sets are defined there.
+relations:
+- relation: illuminates
+  target: set.size.countable-union
+  reason: Pairs, finite sequences and fractions are countable because each has a finite name.

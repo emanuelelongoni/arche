@@ -3,7 +3,7 @@ kind: proof
 cluster: actions
 status: draft
 body: |-
-  **Proof A of the theorem on colourings with all colours different: the action is free.**
+  **Proof of the theorem on colourings with all colours different: the action is free.**
 
   *Idea.* An injective colouring remembers every point by its colour, so an element fixing it fixes every point, and faithfulness makes that element the identity. Then every orbit has $|G|$ colourings.
 
@@ -40,6 +40,12 @@ annotations:
     [[grp.actions.orbits-partition]].'
   packaging:
   - Direct.
+techniques:
+- atom: tech.count-by-fibres
+  citation: Each colouring with distinct colours is sent to its orbit. No element except $e$ fixes such a colouring,
+    so every orbit holds exactly $|G|$ of them, and the number of orbits is a quotient.
+  distance: 2
+  span: whole
 requires:
 - atom: grp.actions.colouring-action
   capability: apply
@@ -56,3 +62,9 @@ requires:
 - atom: grp.actions.orbits-partition
   capability: apply
   reason: Divide the total number of injective colourings by the common orbit size.
+lean:
+  path: lean/Arche/Lessons/Catalogue/Actions/DistinctColourings.lean
+  declaration: Arche.Lessons.Catalogue.Actions.DistinctColourings.by_free_action
+  scope: The same statement as for the other proof of this theorem. Here an element that fixes an injective colouring
+    is shown to be the identity, so every orbit has as many colourings as the group has elements, and the orbits
+    partition the injective colourings, as in the prose. The number of injective colourings is taken from Mathlib.

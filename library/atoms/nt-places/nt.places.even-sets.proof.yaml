@@ -1,0 +1,76 @@
+id: nt.places.even-sets.proof
+kind: proof
+cluster: nt-places
+status: draft
+title: One prime that nobody asked for
+gist: Prescribe the signs at finitely many places. One further prime enters, and the product formula settles its
+  sign.
+body: |-
+  *The argument*
+
+  *Step 1.* The set $S(a,b)$ is finite and has an even number of elements. It consists of the places with $(a,b)_v=-1$. There are finitely many of them, and the product of all signs is $1$, by [[nt.quadratic.product]].
+
+  *Step 2.* Let $S$ be finite with an even number of elements. There is a rational $a\ne0$ that is not a square in $\mathbb Q_v$ for any $v\in S$. In each $\mathbb Q_v$ there is a number that is not a square, such as $-1$ in $\mathbb R$ and $p$ in $\mathbb Q_p$. If $a$ is close enough to it, $a$ is not a square either: in $\mathbb R$ because it is negative, and in $\mathbb Q_p$ because $|a|_p=\frac1p$. So [[nt.places.approximation]] gives $a$. For $S=\emptyset$ take $a=1$.
+
+  *Step 3.* Let $\Sigma$ consist of $S$, $\infty$, $2$ and all primes $p$ with $|a|_p\ne1$. For each $v\in\Sigma$ there is $b_v\in\mathbb Q_v$, $b_v\ne0$, with $(a,b_v)_v=-1$ if $v\in S$ and $(a,b_v)_v=1$ otherwise. For $v\in S$ this is [[nt.quadratic.formulas]] (c). Otherwise take $b_v=1$.
+
+  *Step 4.* There are a rational $b$ and a prime $\ell\notin\Sigma$ such that $\frac b{b_v}$ is a square in $\mathbb Q_v$ for all $v\in\Sigma$, and $|b|_q=1$ for all primes $q\notin\Sigma\cup\{\ell\}$. For each prime $p\in\Sigma$ write $b_p=p^{\beta_p}w_p$ with a unit $w_p$. Let $\sigma\in\{1,-1\}$ be the sign of $b_\infty$ and $m=\sigma\prod_{p\in\Sigma}p^{\beta_p}$. For each $p\in\Sigma$ the number $\frac{b_p}m$ is a unit in $\mathbb Z_p$. By the theorem on simultaneous congruences and [[nt.analytic.dirichlet]] there is a prime $\ell\notin\Sigma$ with $\ell\equiv\frac{b_p}m$ modulo $p$ for the odd $p\in\Sigma$ and modulo $8$ for $p=2$. Let $b=m\ell$. By [[nt.padic.squares]] the unit $\frac{b}{b_p}=\ell\cdot\frac m{b_p}$ is a square in $\mathbb Z_p$, and $\frac b{b_\infty}>0$.
+
+  *Step 5.* We have $S(a,b)=S$. For $v\in\Sigma$ we have $(a,b)_v=(a,b_v)_v$, which is $-1$ exactly for $v\in S$. For a prime $q\notin\Sigma\cup\{\ell\}$ both $a$ and $b$ are units and $q$ is odd, so $(a,b)_q=1$. Only $\ell$ is left. The product of all other signs is $1$, since $S$ has an even number of elements. By [[nt.quadratic.product]] also $(a,b)_\ell=1$. $\blacksquare$
+source:
+  path: docs/proposals/levels/designs/hasse.yaml
+  original: true
+references: []
+proves: nt.places.even-sets
+requires:
+- atom: nt.quadratic.product
+  capability: apply
+  reason: The number of places with the sign -1 is finite and even.
+- atom: nt.quadratic.formulas
+  capability: apply
+  reason: The symbol is multiplicative, every number that is not a square has a partner with the sign -1, and two
+    units have the sign 1 at an odd prime.
+- atom: nt.places.approximation
+  capability: apply
+  reason: It gives a rational number that is not a square at given places.
+- atom: nt.padic.squares
+  capability: apply
+  reason: Numbers that are close enough differ by a square factor.
+- atom: nt.analytic.dirichlet
+  capability: apply
+  reason: It gives a prime with a prescribed remainder.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The set $S(a,b)$ is finite and has an even number of elements.
+  title: The number is even
+- id: s2
+  output: Let $S$ be finite with an even number of elements.
+  title: Choose a
+- id: s3
+  output: Let $\Sigma$ consist of $S$, $\infty$, $2$ and all primes $p$ with $|a|_p\ne1$.
+  title: Prescribe b at finitely many places
+  after:
+  - s2
+- id: s4
+  output: There are a rational $b$ and a prime $\ell\notin\Sigma$ such that $\frac b{b_v}$ is a square in $\mathbb
+    Q_v$ for all $v\in\Sigma$, and $|b|_q=1$ for all primes $q\notin\Sigma\cup\{\ell\}$.
+  title: Build b with one more prime
+  after:
+  - s3
+- id: s5
+  output: We have $S(a,b)=S$.
+  title: The signs
+  after:
+  - s4
+lean:
+  path: lean/Arche/Lessons/Places/EvenSets.lean
+  declaration: Arche.Lessons.Places.EvenSets.evenSets
+  scope: A set of places is the set where z² = ax² + by² has only the solution zero, for some rational a, b ≠ 0,
+    exactly if it is finite and has an even number of elements. Steps 1, 2, 3 and 5 follow the prose, with the certified
+    approximation theorem of nt.places.approximation; for the empty set a = 1 is taken. Step 4, the number b = ℓm
+    from the Chinese remainder theorem and Dirichlet's theorem, is the lemma `chooseValue` that was proved in the
+    same way for nt.quadratic.hasse-minkowski; it does not record that ℓ lies outside Σ, so step 5 also treats the
+    case that ℓ lies in Σ, and it uses the parity of step 1 for the last sign.

@@ -3,7 +3,7 @@ kind: proof
 cluster: foundations
 status: draft
 body: |-
-  **Proof B of Wilson's theorem: write every unit as a power of one generator.**
+  **Proof of Wilson's theorem: write every unit as a power of one generator.**
 
   *Idea.* If $g$ generates the group of units, the product of all the units is $g$ raised to $0 + 1 + \dots + (p - 2)$, and that exponent is an odd multiple of $(p - 1)/2$.
 
@@ -18,14 +18,11 @@ source:
   last: 230
 cited_uses:
 - atom: grp.foundations.elements-of-order-d-in-cyclic
-  citation: '[[grp.foundations.primitive-root-mod-p]]; [[grp.foundations.elements-of-order-d-in-cyclic]];
-    [[grp.foundations.laws-of-exponents]].'
+  citation: '[[grp.foundations.primitive-root-mod-p]]; [[grp.foundations.elements-of-order-d-in-cyclic]]; [[grp.foundations.laws-of-exponents]].'
 - atom: grp.foundations.laws-of-exponents
-  citation: '[[grp.foundations.primitive-root-mod-p]]; [[grp.foundations.elements-of-order-d-in-cyclic]];
-    [[grp.foundations.laws-of-exponents]].'
+  citation: '[[grp.foundations.primitive-root-mod-p]]; [[grp.foundations.elements-of-order-d-in-cyclic]]; [[grp.foundations.laws-of-exponents]].'
 - atom: grp.foundations.primitive-root-mod-p
-  citation: '[[grp.foundations.primitive-root-mod-p]]; [[grp.foundations.elements-of-order-d-in-cyclic]];
-    [[grp.foundations.laws-of-exponents]].'
+  citation: '[[grp.foundations.primitive-root-mod-p]]; [[grp.foundations.elements-of-order-d-in-cyclic]]; [[grp.foundations.laws-of-exponents]].'
 proves: grp.foundations.wilson-theorem
 scope_review: reconciled
 references:
@@ -38,6 +35,12 @@ annotations:
   - '[[grp.foundations.primitive-root-mod-p]]; [[grp.foundations.elements-of-order-d-in-cyclic]]; [[grp.foundations.laws-of-exponents]].'
   packaging:
   - Direct. The technique is [[tech.exponent-map]].
+techniques:
+- atom: tech.choose-coordinates-that-fit
+  citation: The units modulo p are written as powers $g^0,\ldots,g^{p-2}$ of one generator instead of as 1, ...,
+    p − 1. Their product then becomes a sum of exponents that is known.
+  distance: 2
+  span: whole
 requires:
 - atom: grp.foundations.units-mod-prime-cyclic
   capability: apply
@@ -51,3 +54,10 @@ requires:
 - atom: grp.foundations.elements-of-order-d-in-cyclic-count
   capability: apply
   reason: Identify that half-order power with the unique element of order two.
+lean:
+  path: lean/Arche/Lessons/GroupProofs/Foundations/WilsonThreeWays.lean
+  declaration: Arche.Lessons.GroupProofs.Foundations.WilsonThreeWays.wilson_by_generator
+  scope: Wilson's congruence for every prime p, with p = 2 checked separately. The product of all units is written
+    as a power of a generator, whose existence is taken from our certificate on units modulo a prime, and its half-order
+    power is -1 because a cyclic group of even order has one element of order 2, a count taken from Mathlib. The
+    comments after the congruence in the statement are not part of this theorem.

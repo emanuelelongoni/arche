@@ -1,0 +1,112 @@
+id: tech.kill-all-but-one
+kind: technique
+cluster: techniques
+status: draft
+title: Kill all terms but one
+gist: Apply something under which every other term vanishes. What is left speaks about the wanted one alone.
+body: |-
+  *What one sees*
+
+  There is one equation, and it has many terms. One wants to know one coefficient, or to show that it is zero. The other terms are in the way, and one knows little about them. For example, $c_0+c_1x+\cdots+c_nx^n=0$ holds for all real $x$. One value of $x$ makes all terms but the first vanish.
+
+  *The move*
+
+  (a) Choose the term that is to survive.
+
+  (b) Find something that can be applied to both sides, that respects the sum, and that turns every other term into $0$. One can put in a value, multiply by a factor, or take a mean or a determinant.
+
+  (c) Check that the wanted term does not vanish as well.
+
+  (d) Read off what is left. If all coefficients are wanted, repeat this for each of them.
+
+  The hard step is (b). Ask what the unwanted terms have in common that the wanted one does not have. They may have a common zero, a common factor that something kills, or a sign that is as often plus as minus.
+
+  If the equation is a product, "vanish" means "become the neutral element". Then a power may do it, if the factors commute.
+
+  *The same move in different places*
+
+  | | What is applied | Why the others vanish | What is left |
+  |---|---|---|---|
+  | [[cat.bidual.finite.proof|The dual basis]]: $\sum c_ib_i^*=0$ | both sides are evaluated at $b_j$ | $b_i^*(b_j)=0$ for $i\ne j$ | $c_j=0$ |
+  | [[grp.foundations.commuting-coprime-orders.proof-raise-to-kill-one-factor|The order of a product]]: $(ab)^k=e$ | the power $n$, the order of $b$ | $a$ and $b$ commute, and $b^n=e$ | $a^{kn}=e$ |
+  | [[lin.volume.invertible.proof|Cramer's rule]]: $b=x_1a_1+\cdots+x_na_n$ | $b$ is put into column $i$ of $A$, then the determinant | for $j\ne i$ the term with $a_j$ has this column twice | $x_i\det A$ |
+  | [[geo.convex-bodies.cube-distance.proof|Sums of vectors with random signs]]: $\lvert\sum\varepsilon_ia_i\rvert^2$ | the mean over all signs | $\varepsilon_i\varepsilon_j$ is as often $1$ as $-1$ for $i\ne j$ | $\sum\lvert a_i\rvert^2$ |
+  | [[comb.partitions.lagrange.proof-by-residues|Inverting a power series]]: $kX^{k-1}=\sum mc_mg^{m-1}g'$ | times $g^{-n}$, then the coefficient of $X^{-1}$ | for $m\ne n$ the term is a derivative, and these have no $X^{-1}$ | $nc_n$ |
+
+  In each row the same thing kills all unwanted terms at once, however many there are. In the fourth row several terms survive, the squares, and these were wanted. The third row gives $x_i\det A$ over every commutative ring, because nothing is divided.
+
+  *Where it fails*
+
+  *The unwanted part may not vanish.* In $S_3$ let $a=(1\,2)$ and $b=(1\,2\,3)$, of orders $2$ and $3$. Then $ab$ is a transposition, so $(ab)^2=e$. If the second row could be used, the power $2$ would remove $a$ and leave $b^4=e$. But $b^4=b$. The elements do not commute, and $(ab)^4$ is not $a^4b^4$.
+
+  *The wanted term may vanish as well.* A square matrix over a field of characteristic $0$ is nilpotent if all its powers have trace $0$. In [[lin.charpoly.nilpotent-traces.proof|the proof]] the trace is applied to an equation and leaves only $c_0d=0$, with $c_0\ne0$ and a size $d\ge1$. In characteristic $p$ the number $d$ can be $0$. The identity matrix of size $p$ is not nilpotent, and all its powers have trace $0$. See [[lin.charpoly.false-traces-every-field.witness]].
+
+  *The wanted term may be damaged.* Let $2x+3y=0$ modulo $6$. The factor $2$ kills $3y$ and leaves $4x=0$. This does not give $x=0$, since $4$ has no inverse modulo $6$. Indeed $x=3$, $y=0$ is a solution.
+
+  *Not the same*
+
+  Do the unwanted terms vanish one by one, or do they cancel in pairs? In the second case see [[tech.pair-off-with-an-involution]]. Is one term wanted, or the whole equation in a simpler form? In the second case see [[tech.send-it-through-a-map]].
+
+  *Try it*
+
+  Say first what the unwanted terms have in common.
+
+  - [[comb.algebraic.two-distances]]: if only two distances occur between $m$ points of $\mathbb R^n$, then $m\le\frac{(n+1)(n+4)}2$. Each point gets a function. Where does one evaluate a relation between these functions?
+  - [[lin.multilinear.tensor-basis]]: the products $v_i\otimes w_j$ of basis vectors are independent. Which linear map sees only one of them, and why does it exist?
+  - [[ring.cancel.one-shift]]: let $ab=1$ and $ba\ne1$. The elements $b^ia^j$ are independent. Which element is killed by $a$ from the left?
+source:
+  path: library/techniques/README.md
+  original: true
+references:
+- cat.bidual.finite.proof
+- comb.algebraic.two-distances
+- comb.partitions.lagrange.proof-by-residues
+- geo.convex-bodies.cube-distance.proof
+- grp.foundations.commuting-coprime-orders.proof-raise-to-kill-one-factor
+- lin.charpoly.false-traces-every-field.witness
+- lin.charpoly.nilpotent-traces.proof
+- lin.multilinear.tensor-basis
+- lin.volume.invertible.proof
+- ring.cancel.one-shift
+- tech.pair-off-with-an-involution
+- tech.send-it-through-a-map
+grain: tactic
+parts:
+- id: cue
+  title: What one sees
+- id: method
+  title: The move
+- id: places
+  title: The same move in different places
+- id: fails
+  title: Where it fails
+- id: near
+  title: Not the same
+- id: try
+  title: Try it
+details:
+  id: tech.kill-all-but-one
+  name: Kill all terms but one
+  cue: An equation has many terms, and one of them is wanted alone.
+  move: Apply something under which every other term vanishes. What is left speaks about the wanted one alone.
+  near:
+  - tech.send-it-through-a-map
+  - tech.pair-off-with-an-involution
+  - tech.solve-for-one-piece-at-a-time
+  - tech.take-inner-products-with-the-irreducible-characters
+relations:
+- relation: confusable-with
+  target: tech.send-it-through-a-map
+  reason: There the whole equation is wanted in an easier place. Here the map is chosen for one term, and for another
+    term one takes another map.
+- relation: confusable-with
+  target: tech.pair-off-with-an-involution
+  reason: There the terms cancel each other in pairs. Here each unwanted term vanishes by itself.
+- relation: confusable-with
+  target: tech.solve-for-one-piece-at-a-time
+  reason: There the first equation contains one unknown, and the next equations use it. Here each unknown is found without
+    the others.
+- relation: confusable-with
+  target: tech.take-inner-products-with-the-irreducible-characters
+  reason: This is the same move for characters of a finite group. The inner product with one irreducible complex character
+    leaves its multiplicity.

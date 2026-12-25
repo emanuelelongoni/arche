@@ -1,0 +1,29 @@
+id: x.set.match.one-more-club
+kind: problem
+cluster: set-match
+status: draft
+title: Is there always room for one more club?
+gist: Clubs of whole numbers may share only finitely many members, and the question is when another club can be
+  founded.
+body: |-
+  A *club* is an infinite subset of $\mathbb N$. Two clubs *get along* if they have only finitely many members in common. Consider a set $\mathcal C$ of clubs in which any two different ones get along.
+
+  (a) Show that there is a set $\mathcal C$ with exactly two clubs to which no club can be added: every club that gets along with both would be finite.
+
+  (b) Let $\mathcal C$ be countably infinite. Show that there is a club that does not belong to $\mathcal C$ and gets along with all clubs in $\mathcal C$.
+
+  (c) Is there a set $\mathcal C$ to which no club can be added and which is infinite? What is known about its size?
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: set.size.almost-disjoint
+  capability: compare
+  reason: There is a system of such clubs that is as large as the set of real numbers.
+exercises:
+- atom: set.size.almost-disjoint
+  capability: explain
+cue: unnamed
+difficulty:
+- idea

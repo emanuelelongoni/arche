@@ -3,7 +3,7 @@ kind: proof
 cluster: series
 status: draft
 body: |-
-  **Proof A of Fitting's lemma: stop both chains, then split.**
+  **Proof of Fitting's lemma: stop both chains, then split.**
 
   *Idea.* Take $n$ beyond the point where both chains have stopped. Then $f^n$ and $f^{2n}$ have the same image, which lets every $x$ be corrected by an element of the image so that it falls into the kernel; and they have the same kernel, which makes $f^n$ injective on its own image.
 
@@ -49,6 +49,12 @@ annotations:
   packaging:
   - Direct. [[tech.iterate-until-the-chain-stabilises]] finds $n$; [[tech.recognise-a-product-from-inside]]
     concludes.
+techniques:
+- atom: tech.iterate-until-the-chain-stabilises
+  citation: The map $f$ is applied again and again. The kernels grow and the images shrink until both stand still.
+    From there on $f^n$ and $f^{2n}$ agree in both, and so $G$ is the product of image and kernel.
+  distance: 1
+  span: whole
 requires:
 - atom: grp.series.endomorphism-chains-stabilise
   capability: apply

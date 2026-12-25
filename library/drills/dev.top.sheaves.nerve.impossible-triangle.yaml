@@ -1,0 +1,59 @@
+owner: dev.top.sheaves.nerve.impossible-triangle
+piles:
+- name: four-pieces
+  title: Four bars
+  show: 1
+  place: after the tower with three flights
+  note: '*Once around.* The four pieces lie in a ring, and only neighbours overlap. So there is one way around, and what
+    matters is the product of the four factors along it.'
+  items:
+  - id: dev.top.sheaves.nerve.impossible-triangle/last-factor
+    marks: {purpose: close-the-loop, capability: apply, about: [comb.heights.loops], needs: [], world: pictures of solid
+        things, load: 1, belief: Each factor has to be 1 by itself.}
+    form: numbers
+    question: A drawing of a frame with four corners is cut into four pieces. Only the neighbours $1, 2$ and $2, 3$ and
+      $3, 4$ and $4, 1$ overlap. On the overlap of $i$ and $j$ the wood of model $j$ is $d_{ij}$ times as far away as that
+      of model $i$. Let $d_{12} = 2$, $d_{23} = 3$ and $d_{34} = \frac1{12}$. For which number $d_{41}$ can the four models
+      be enlarged so that they fit everywhere?
+    rows:
+    - $d_{41}$
+    answer:
+    - 2
+    explanation: The product of the four factors does not change if the models are enlarged, and at the end it has to be
+      $1$. We have $2 \cdot 3 \cdot \frac1{12} = \frac12$. So $d_{41} = 2$. Then it is possible, for one can fit the models
+      $2$, $3$ and $4$ one after the other.
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/ImpossibleTriangle.lean
+      declaration: Arche.Drills.Items.ImpossibleTriangle.last_factor
+      scope: To be written.
+- name: patterns
+  title: Read the pattern
+  show: 1
+  place: after the pause on three sets
+  note: '*Count the ways around.* Choose a tree that reaches all points and give the value $0$ to its edges. Every other
+    edge has a free value. Then each filled triangle gives one equation.'
+  items:
+  - id: dev.top.sheaves.nerve.impossible-triangle/three-patterns
+    marks: {purpose: compute-from-the-pattern, capability: apply, about: [top.sheaves.nerve, top.choices.heights], needs: [],
+      world: graphs, load: 2, belief: Each triangle in the pattern makes the group smaller.}
+    form: numbers
+    question: All sets and overlaps are in one piece or empty. In each case the group for the whole numbers is $\mathbb{Z}^k$.
+      Find $k$ for the pattern (a) a ring of five points and five edges, (b) four points $1, 2, 3, 4$ with the edges $12$,
+      $23$, $34$, $41$ and $13$ and no filled triangle, (c) the same with the triangle $1, 2, 3$ filled.
+    rows:
+    - (a)
+    - (b)
+    - (c)
+    answer:
+    - 1
+    - 2
+    - 1
+    explanation: In (a) four of the edges form a tree, and one value remains free. In (b) there are five edges and three
+      of them form a tree, so two values are free. In (c) the filled triangle gives one equation, which determines one of
+      them.
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/ImpossibleTriangle.lean
+      declaration: Arche.Drills.Items.ImpossibleTriangle.three_patterns
+      scope: To be written.

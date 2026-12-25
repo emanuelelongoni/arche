@@ -72,6 +72,17 @@ annotations:
   packaging:
   - Contradiction, in two cases.
 proves: grp.classification.no-simple-of-order-180
+techniques:
+- atom: tech.normalise-a-sylow-intersection
+  citation: Two Sylow $3$-subgroups meet in a subgroup $D$ of order $3$. Both are abelian, so both normalise $D$,
+    and the normaliser of $D$ has at least $27$ elements, too many for a simple group.
+  distance: 1
+  span: whole
+- atom: tech.count-elements-until-no-room
+  citation: With $36$ Sylow $5$-subgroups there are $144$ elements of order $5$. Ten Sylow $3$-subgroups that meet
+    only in $e$ would add $80$ more, which exceeds $180$, so two of them share more than $e$.
+  distance: 2
+  span: whole
 requires:
 - atom: grp.sylow.counting
   capability: apply

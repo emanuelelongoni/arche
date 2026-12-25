@@ -47,6 +47,12 @@ hypotheses:
 - hypothesis: $X$ is the union of the $F_n$.
   used_in:
   - s2
+techniques:
+- atom: tech.differ-from-each-on-the-list
+  citation: Closed sets $F_1,F_2,\ldots$ without balls are given. The $n$-th ball of a shrinking sequence avoids
+    $F_n$, so the point in all balls lies in none of the sets.
+  distance: 1
+  span: whole
 lean:
   path: lean/Arche/Lessons/FourierSeries/Baire.lean
   declaration: Arche.Lessons.FourierSeries.Baire.cover

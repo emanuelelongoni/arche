@@ -13,7 +13,7 @@ body: |-
 
   If $c \ge 2$, let $H = G/Z_{c-2}$. By the definition of the upper series, $Z(H) = Z_{c-1}/Z_{c-2}$, and by the third isomorphism theorem $H/Z(H) \cong G/Z_{c-1}$. The group $H$ is not abelian: if it were, then $Z(H) = H$, that is $Z_{c-1} = G$, and the class would be at most $c - 1$. A group whose quotient by its centre is cyclic is abelian ([[grp.cosets.quotient-by-centre-cyclic]]), so $H/Z(H)$ is not cyclic. Its order is a power of $p$; it is not $1$ or $p$, since groups of those orders are cyclic. So $[G : Z_{c-1}] = \lvert H/Z(H) \rvert \ge p^2$.
 
-  In both cases $[G : Z_{c-1}] \ge p^2$. By Proof B of [[grp.nilpotent.p-groups-nilpotent]], each of the $c - 1$ steps from $Z_0$ to $Z_{c-1}$ has index at least $p$, so $\lvert Z_{c-1} \rvert \ge p^{c-1}$. Hence
+  In both cases $[G : Z_{c-1}] \ge p^2$. By the upper-series proof of [[grp.nilpotent.p-groups-nilpotent]], each of the $c - 1$ steps from $Z_0$ to $Z_{c-1}$ has index at least $p$, so $\lvert Z_{c-1} \rvert \ge p^{c-1}$. Hence
 
   $$p^n = \lvert Z_{c-1} \rvert \cdot [G : Z_{c-1}] \ge p^{c-1} \cdot p^2 = p^{c+1},$$
 
@@ -24,13 +24,13 @@ source:
   last: 277
 cited_uses:
 - atom: grp.cosets.quotient-by-centre-cyclic
-  citation: '[[grp.nilpotent.p-groups-nilpotent]] (with the strict increase of Proof B), [[grp.cosets.quotient-by-centre-cyclic]],
+  citation: '[[grp.nilpotent.p-groups-nilpotent]] (with the strict increase of the upper-series proof), [[grp.cosets.quotient-by-centre-cyclic]],
     [[grp.homs.third-isomorphism]].'
 - atom: grp.homs.third-isomorphism
-  citation: '[[grp.nilpotent.p-groups-nilpotent]] (with the strict increase of Proof B), [[grp.cosets.quotient-by-centre-cyclic]],
+  citation: '[[grp.nilpotent.p-groups-nilpotent]] (with the strict increase of the upper-series proof), [[grp.cosets.quotient-by-centre-cyclic]],
     [[grp.homs.third-isomorphism]].'
 - atom: grp.nilpotent.p-groups-nilpotent
-  citation: '[[grp.nilpotent.p-groups-nilpotent]] (with the strict increase of Proof B), [[grp.cosets.quotient-by-centre-cyclic]],
+  citation: '[[grp.nilpotent.p-groups-nilpotent]] (with the strict increase of the upper-series proof), [[grp.cosets.quotient-by-centre-cyclic]],
     [[grp.homs.third-isomorphism]].'
 proves: grp.nilpotent.class-bound-for-p-groups
 scope_review: reconciled
@@ -41,27 +41,33 @@ references:
 - tech.rule-out-cyclic-central-quotient
 annotations:
   uses_note:
-  - '[[grp.nilpotent.p-groups-nilpotent]] (with the strict increase of Proof B), [[grp.cosets.quotient-by-centre-cyclic]],
+  - '[[grp.nilpotent.p-groups-nilpotent]] (with the strict increase of the upper-series proof), [[grp.cosets.quotient-by-centre-cyclic]],
     [[grp.homs.third-isomorphism]].'
   packaging:
   - 'Direct, with a case split on $c$. Technique: [[tech.rule-out-cyclic-central-quotient]].'
 relations:
 - relation: same-idea-as
   target: grp.pgroups.centre-index-at-least-p-squared
-  reason: Both apply the fact that a non-trivial cyclic quotient by the centre is impossible; the class
-    bound applies it to G/Z_(c-2) instead of to G.
+  reason: Both apply the fact that a non-trivial cyclic quotient by the centre is impossible; the class bound applies
+    it to G/Z_(c-2) instead of to G.
 requires:
 - atom: grp.nilpotent.p-groups-nilpotent
   capability: apply
-  reason: The upper series increases strictly while its terms are proper, contributing a factor of p at
-    each step.
+  reason: The upper series increases strictly while its terms are proper, contributing a factor of p at each step.
 - atom: grp.nilpotent.upper-central-series-properties
   capability: apply
-  reason: The last factor is the quotient by the centre of the group obtained by dividing out the previous
-    upper term.
+  reason: The last factor is the quotient by the centre of the group obtained by dividing out the previous upper
+    term.
 - atom: grp.cosets.quotient-by-centre-cyclic
   capability: apply
   reason: A central quotient of an actual nonabelian group cannot be cyclic.
 - atom: grp.homs.third-isomorphism
   capability: apply
   reason: Successive quotients identify the top factor with the relevant quotient by the centre.
+lean:
+  path: lean/Arche/Lessons/Nilpotent/SharpClassBound.lean
+  declaration: Arche.Lessons.Nilpotent.SharpClassBound.top_factor_is_not_cyclic
+  scope: 'For a group of order p^n, p prime: it is nilpotent; for n at least 2 the index of Z_(c-1) is at least
+    p^2 and c is at most n-1; the remarks on n = 1 and n = 0 are included. The proof follows the prose through the
+    non-cyclic central quotient of G/Z_(c-2) and proves the strict increase of the upper series; that finite p-groups
+    are nilpotent, which the prose cites, is taken from Mathlib.'

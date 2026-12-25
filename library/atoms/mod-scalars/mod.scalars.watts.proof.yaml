@@ -1,0 +1,57 @@
+id: mod.scalars.watts.proof
+kind: proof
+cluster: mod-scalars
+status: draft
+title: The ring, sums of the ring, and relations
+gist: The comparison is an isomorphism at the ring by its definition, then at free modules, and then at every module,
+  because each one is a cokernel of a map between free modules.
+body: |-
+  *The argument*
+
+  *Step 1.* $P$ is a right $R$-module with $pr=F(\rho_r)(p)$. Each $F(\rho_r)$ is additive. We have $\rho_{r+s}=\rho_r+\rho_s$ and $\rho_1=1$, and $\rho_s(\rho_r(x))=xrs=\rho_{rs}(x)$. So $p(r+s)=pr+ps$, $p1=p$ and $(pr)s=F(\rho_s)F(\rho_r)(p)=F(\rho_{rs})(p)=p(rs)$.
+
+  *Step 2.* The maps $\tau_M$ exist, and $F(f)\circ\tau_M=\tau_N\circ(1\otimes f)$. The map $(p,m)\mapsto F(\varphi_m)(p)$ is additive in $p$. It is additive in $m$, since $\varphi_{m+m'}=\varphi_m+\varphi_{m'}$. It is balanced, since $\varphi_m(\rho_r(x))=xrm=\varphi_{rm}(x)$ and so $F(\varphi_m)(pr)=F(\varphi_{rm})(p)$. This gives $\tau_M$, and there is only one, because the pure tensors generate. For linear $f$ we have $f\varphi_m=\varphi_{f(m)}$. So $F(f)(\tau_M(p\otimes m))=F(\varphi_{f(m)})(p)=\tau_N(p\otimes f(m))$.
+
+  *Step 3.* $\tau_M$ is an isomorphism if $M=R^{(I)}$ is free. For $M=R$ we have $\varphi_r=\rho_r$, so $\tau_R(p\otimes r)=pr$, and this is an isomorphism by part (d) of [[mod.scalars.right-exact]]. For $M=R^{(I)}$ with the inclusions $\iota_i:R\to M$ Step 2 gives $\tau_M\circ(1\otimes\iota_i)=F(\iota_i)\circ\tau_R$. So $\tau_M$ becomes the sum of copies of $\tau_R$ under the isomorphisms $\bigoplus_i(P\otimes_RR)\cong P\otimes_RM$ and $\bigoplus_iF(R)\cong F(M)$. So it is an isomorphism.
+
+  *Step 4.* $\tau_M$ is an isomorphism for every $M$. By [[mod.first.presented]] there is a surjective map $g:B\to M$ with $B$ free, and there is a map $f:A\to B$ with $A$ free and with the kernel of $g$ as image. Then $A\to B\to M\to0$ is exact, and so are both rows made from it by $P\otimes_R$ and by $F$. Every element of $F(M)$ is $F(g)(y)$ with $y\in F(B)$, and $y=\tau_B(z)$. So it is $\tau_M((1\otimes g)(z))$, and $\tau_M$ is surjective. Now let $\tau_M(w)=0$, and write $w=(1\otimes g)(z)$. Then $F(g)(\tau_B(z))=\tau_M(w)=0$. So $\tau_B(z)=F(f)(y)$ for some $y\in F(A)$, and $y=\tau_A(z')$. Hence $\tau_B(z)=\tau_B((1\otimes f)(z'))$, so $z=(1\otimes f)(z')$ and $w=(1\otimes g)(1\otimes f)(z')=0$. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: mod.scalars.watts
+requires:
+- atom: mod.scalars.right-exact
+  capability: apply
+  reason: The tensor product keeps cokernels and direct sums and gives P at the ring.
+- atom: mod.first.presented
+  capability: apply
+  reason: Every module is a quotient of a free module by the image of another free module.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: $P$ is a right $R$-module with $pr=F(\rho_r)(p)$.
+  title: A right module
+- id: s2
+  output: The maps $\tau_M$ exist, and $F(f)\circ\tau_M=\tau_N\circ(1\otimes f)$.
+  title: The comparison
+  after:
+  - s1
+- id: s3
+  output: $\tau_M$ is an isomorphism if $M=R^{(I)}$ is free.
+  title: Free modules
+  after:
+  - s2
+- id: s4
+  output: $\tau_M$ is an isomorphism for every $M$.
+  title: All modules
+  after:
+  - s3
+lean:
+  path: lean/Arche/Lessons/Next/N9Scalars/Watts.lean
+  declaration: Arche.Lessons.Next.N9Scalars.Watts.watts
+  scope: Parts (a) and (b) with all three hypotheses written out, in the four steps of the prose. R and its modules
+    lie in one universe. The free presentation of Step 4 is made in the file from the family of all elements of
+    M and of the kernel, instead of being cited from mod.first.presented.

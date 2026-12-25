@@ -1,0 +1,31 @@
+id: x.cat.match.towers
+kind: problem
+cluster: cat-match
+status: draft
+title: Does the chain have an end?
+gist: Decide for four endless chains whether a family fits as a whole, and use the theorem on finite sets to colour
+  an infinite graph.
+body: |-
+  Let $\cdots\to X_2\to X_1\to X_0$ be a chain of sets, with the same rule for every arrow. Find all families $(x_n)$ in which each $x_{n+1}$ goes to $x_n$.
+
+  (a) $X_n=\{0,1,2,\dots\}$ and $x\mapsto x+1$.
+
+  (b) $X_n=\mathbb Z$ and $x\mapsto x+1$.
+
+  (c) $X_n=\mathbb Z$ and $x\mapsto2x$.
+
+  (d) $X_n$ is the set of real numbers $t$ with $0<t<\frac1{n+1}$, and $t\mapsto t$.
+
+  (e) A graph has the vertices $0,1,2,\dots$ and any edges between different vertices. For each $n$ the vertices $0,\dots,n$ can be coloured with three colours so that the ends of each edge have different colours. Show that all vertices together can be coloured in this way.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: cat.match.chain
+  capability: apply
+  reason: It is used for colourings of finite parts.
+cue: hinted
+difficulty:
+- idea
+- coordination

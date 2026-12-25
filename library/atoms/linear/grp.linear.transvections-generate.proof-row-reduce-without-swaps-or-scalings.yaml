@@ -3,7 +3,7 @@ kind: proof
 cluster: linear
 status: draft
 body: |-
-  **Proof A that transvections generate: row reduction without swaps or scalings.**
+  **Proof that transvections generate: row reduction without swaps or scalings.**
 
   *Idea.* Row reduction usually swaps rows and divides a row by its pivot. Neither is needed: adding a suitable multiple of a lower row to the top row turns the corner entry into $1$, after which additions clear the first row and column, and induction on $n$ finishes. The determinant never changes, so what is left at the end is $\mathrm{diag}(1, \dots, 1, \det A)$.
 
@@ -54,6 +54,17 @@ annotations:
     matrix.'
   packaging:
   - Induction on $n$; inside each step a direct construction.
+techniques:
+- atom: tech.reduce-to-the-identity-by-generators
+  citation: An invertible matrix A is multiplied by elementary transvections until only diag(1, ..., 1, det A) is
+    left. If det A = 1 this is the identity, so A is a product of transvections.
+  distance: 1
+  span: whole
+- atom: tech.split-off-one-piece
+  citation: Row and column additions make the corner entry 1 and clear the rest of the first row and column. What
+    remains is a matrix of size n − 1 with the same determinant.
+  distance: 1
+  span: whole
 requires:
 - atom: grp.linear.transvection
   capability: interpret

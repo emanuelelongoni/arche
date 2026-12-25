@@ -3,7 +3,7 @@ kind: proof
 cluster: solvable
 status: draft
 body: |-
-  **Proof A: the last non-trivial term of the derived series of $N$.**
+  **Proof: the last non-trivial term of the derived series of $N$.**
 
   *Idea.* The last non-trivial term of the derived series of $N$ is abelian, and, being defined from $N$ alone, it is characteristic in $N$, hence normal in $G$.
 
@@ -14,14 +14,11 @@ source:
   last: 134
 cited_uses:
 - atom: grp.homs.characteristic-subgroup
-  citation: '[[grp.solvable.closure-properties]] (part 1), [[grp.solvable.derived-series-functorial]],
-    [[grp.homs.characteristic-subgroup]].'
+  citation: '[[grp.solvable.closure-properties]] (part 1), [[grp.solvable.derived-series-functorial]], [[grp.homs.characteristic-subgroup]].'
 - atom: grp.solvable.closure-properties
-  citation: '[[grp.solvable.closure-properties]] (part 1), [[grp.solvable.derived-series-functorial]],
-    [[grp.homs.characteristic-subgroup]].'
+  citation: '[[grp.solvable.closure-properties]] (part 1), [[grp.solvable.derived-series-functorial]], [[grp.homs.characteristic-subgroup]].'
 - atom: grp.solvable.derived-series-functorial
-  citation: '[[grp.solvable.closure-properties]] (part 1), [[grp.solvable.derived-series-functorial]],
-    [[grp.homs.characteristic-subgroup]].'
+  citation: '[[grp.solvable.closure-properties]] (part 1), [[grp.solvable.derived-series-functorial]], [[grp.homs.characteristic-subgroup]].'
 proves: grp.solvable.abelian-normal-subgroup-inside-normal
 scope_review: reconciled
 references:
@@ -46,3 +43,10 @@ requires:
 - atom: grp.homs.characteristic-in-normal
   capability: apply
   reason: Pass normality from the characteristic derived term to the full group.
+lean:
+  path: lean/Arche/Lessons/Solvable/AbelianNormalInside.lean
+  declaration: Arche.Lessons.Solvable.AbelianNormalInside.abelian_normal_inside
+  scope: 'For a solvable group G, finite or not, and a non-trivial normal subgroup N: a non-trivial abelian subgroup
+    of N that is normal in G and characteristic in N; and the same for a solvable normal subgroup N of any group.
+    The proof takes the last non-trivial term of the derived series of N, as the text does; that subgroups of solvable
+    groups are solvable and that the terms are characteristic is taken from Mathlib.'

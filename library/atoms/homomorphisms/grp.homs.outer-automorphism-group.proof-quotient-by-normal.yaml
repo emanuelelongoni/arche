@@ -39,12 +39,18 @@ requires:
   reason: Identify the quotient as a group and read triviality from the number of its cosets.
 - atom: grp.cosets.coset-equality
   capability: apply
-  reason: Translate equality of quotient elements into membership of the quotient of representatives in the
-    inner automorphism group.
+  reason: Translate equality of quotient elements into membership of the quotient of representatives in the inner
+    automorphism group.
 - atom: grp.homs.canonical-projection
   capability: apply
-  reason: Use the projection's kernel in the abelian case to identify the quotient with the full automorphism
-    group.
+  reason: Use the projection's kernel in the abelian case to identify the quotient with the full automorphism group.
 - atom: grp.homs.injective-iff-trivial-kernel
   capability: apply
   reason: Infer that the quotient projection is injective when all inner automorphisms are the identity.
+lean:
+  path: lean/Arche/Lessons/GroupProofs/Homomorphisms/NormalSubgroupsAndAutomorphisms.lean
+  declaration: Arche.Lessons.GroupProofs.Homomorphisms.NormalSubgroupsAndAutomorphisms.outer_automorphism_group
+  scope: 'For any group: the inner automorphisms are normal in Aut G, two automorphisms have the same class exactly
+    under the stated condition, the quotient is trivial exactly when every automorphism is a conjugation, and for
+    abelian G the inner group is trivial and the projection, a homomorphism, is bijective. Normality is proved by
+    the usual one-line computation, and the criterion for equal cosets is taken from Mathlib.'

@@ -1,0 +1,24 @@
+id: lin.numeric.gauss-seidel
+kind: statement
+cluster: lin-numeric
+status: draft
+title: Correcting one unknown at a time goes downhill
+gist: For a symmetric positive definite matrix each correction finds the lowest point of a line, and the method
+  of Gauss and Seidel always converges.
+body: |-
+  Let $A$ be a real symmetric $n$ by $n$ matrix, $n\ge1$, with $\langle x,Ax\rangle>0$ for every $x\ne0$. Let $b\in\mathbb R^n$ and $f(x)=\frac12\langle x,Ax\rangle-\langle b,x\rangle$.
+
+  (a) Let $x\in\mathbb R^n$ and $r=b-Ax$. Among all points $x+te_i$ with $t\in\mathbb R$ the value of $f$ is least exactly for $t=\frac{r_i}{a_{ii}}$. There the $i$th equation of $Ax=b$ is satisfied, and $f$ has become smaller by $\frac{r_i^2}{2a_{ii}}$.
+
+  (b) So one round of the method of Gauss and Seidel consists of $n$ such steps, one for each axis. From every start in $\mathbb R^n$ the method converges to the solution of $Ax=b$.
+source:
+  path: docs/proposals/levels/units/15-computation.yaml
+  original: true
+references: []
+requires:
+- atom: lin.numeric.dominant
+  capability: read
+  reason: The method of Gauss and Seidel is described there.
+- atom: ana.optimisation.conjugate
+  capability: read
+  reason: The function whose lowest point is the solution.

@@ -1,0 +1,28 @@
+id: top.choices.torsor
+kind: definition
+cluster: top-choices
+status: draft
+title: Torsors under a sheaf
+gist: Near each point there are solutions, and any two solutions differ by exactly one section of a sheaf of groups.
+body: |-
+  Let $X$ be a topological space and $F$ a sheaf of abelian groups on $X$. An *$F$-torsor* is a sheaf of sets $T$ on $X$ together with an action of the group $F(U)$ on the set $T(U)$ for every open $U\subseteq X$, written $(t,a)\mapsto t+a$, such that
+
+  1. the action is compatible with restrictions: $(t+a)|_V=t|_V+a|_V$ for $V\subseteq U$,
+  2. for all $s,t\in T(U)$ there is exactly one $a\in F(U)$ with $t=s+a$, and
+  3. $X$ is the union of open sets $U$ with $T(U)\ne\emptyset$.
+
+  That $F(U)$ acts means $t+0=t$ and $(t+a)+b=t+(a+b)$. The element $a$ in 2 is called the *difference* $t-s$.
+
+  An *isomorphism* $T\to T'$ of $F$-torsors consists of bijections $T(U)\to T'(U)$ that commute with the restrictions and with the actions. If $T(X)$ contains an element $s$, then $a\mapsto s|_U+a$ is an isomorphism from $F$, with the action by addition, to $T$. Such a torsor is called *trivial*. So a torsor is trivial if and only if $T(X)\ne\emptyset$.
+source:
+  path: docs/proposals/levels/designs/sheaves.yaml
+  original: true
+references: []
+requires:
+- atom: top.sheaves.sheaf
+  capability: read
+  reason: Sheaves of abelian groups, sheaves of sets, sections and restrictions are defined there.
+relations:
+- relation: generalises
+  target: grp.actions.torsor
+  reason: Over a space with one point a torsor under a sheaf is a torsor under an abelian group.

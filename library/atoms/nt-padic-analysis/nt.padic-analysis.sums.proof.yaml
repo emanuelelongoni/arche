@@ -19,6 +19,19 @@ source:
   original: true
 references: []
 proves: nt.padic-analysis.sums
+techniques:
+- atom: tech.prove-it-with-room
+  citation: Only finitely many terms are larger than $\varepsilon$. Both double sums differ from the sum of these
+    terms by at most $\varepsilon$, so they differ from each other by at most $\varepsilon$, for every $\varepsilon>0$.
+  distance: 2
+  span:
+  - s1
+- atom: tech.split-into-few-and-small
+  citation: Only finitely many entries of the table are larger than $\varepsilon$, and both orders of adding contain
+    them. All the others together have size at most $\varepsilon$, by the strong triangle inequality.
+  distance: 1
+  span:
+  - s1
 requires:
 - atom: nt.padic.ultrametric
   capability: apply

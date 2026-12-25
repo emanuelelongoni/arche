@@ -1,0 +1,56 @@
+id: cat.mirror.false-one-category.witness
+kind: witness
+cluster: cat-mirror
+status: draft
+title: Two times three plus four
+gist: For sets a product distributes over a sum, and the mirror image of this law fails already for sets with one
+  element.
+body: |-
+  *The example*
+
+  Let $\varphi$ say: for all objects $A,B,C$ with sums and products as needed, the arrow
+  $$(A\times B)+(A\times C)\to A\times(B+C)$$
+  that is $1_A$ times an inclusion on each summand is an isomorphism.
+
+  *The argument*
+
+  *Step 1.* The sentence is true for sets. An element of $A\times(B+C)$ is a pair $(a,z)$, and $z$ lies in exactly one of $B$ and $C$. So the pair comes from exactly one element of exactly one summand. The arrow is bijective, and a bijective function is an isomorphism.
+
+  *Step 2.* The dual sentence is false for sets. When the arrows are turned round, sum and product change places. The dual says that the arrow
+  $$A+(B\times C)\to(A+B)\times(A+C)$$
+  whose two components are $1_A$ plus a projection is an isomorphism. For three sets with one element the source has $1+1\cdot1=2$ elements and the target has $2\cdot2=4$. So there is no bijection. $\blacksquare$
+
+  *Remarks*
+
+  The laws $A\times B\cong B\times A$ and $(A\times B)\times C\cong A\times(B\times C)$ hold in every category that has the products. So their mirror images hold in every category that has the sums. The distributive law is not of this kind.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+refutes: cat.mirror.false-one-category
+requires:
+- atom: cat.duality.co-notions
+  capability: apply
+  reason: Products and sums change places when the arrows are turned round.
+parts:
+- id: the-example
+  title: The example
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: The sentence is true for sets.
+  title: The law holds
+- id: s2
+  output: The dual sentence is false for sets.
+  title: Its mirror image fails
+lean:
+  path: lean/Arche/Lessons/Next/N6Mirror/OneCategory.lean
+  declaration: Arche.Lessons.Next.N6Mirror.OneCategory.oneCategory
+  scope: The distributive law is one sentence of the formal language of cat.duality.language, and its mirror image
+    is its formal dual; the theorem says what both mean in every category, that the law is true for sets (step 1),
+    that its dual is false for three sets with one element because 2 is not 4 (step 2), and that the claim is therefore
+    false. Products and sums are arbitrary ones with the universal property, and arrowExists shows that the arrow
+    of the law always exists and is unique. The remark on the commutative and associative laws is not formalised.

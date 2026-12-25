@@ -21,14 +21,11 @@ source:
   last: 291
 cited_uses:
 - atom: grp.foundations.cyclic-by-order-counts
-  citation: '[[grp.foundations.subgroups-of-cyclic]], [[grp.foundations.elements-of-order-d-multiple-of-phi]],
-    [[grp.foundations.cyclic-by-order-counts]].'
+  citation: '[[grp.foundations.subgroups-of-cyclic]], [[grp.foundations.elements-of-order-d-multiple-of-phi]], [[grp.foundations.cyclic-by-order-counts]].'
 - atom: grp.foundations.elements-of-order-d-multiple-of-phi
-  citation: '[[grp.foundations.subgroups-of-cyclic]], [[grp.foundations.elements-of-order-d-multiple-of-phi]],
-    [[grp.foundations.cyclic-by-order-counts]].'
+  citation: '[[grp.foundations.subgroups-of-cyclic]], [[grp.foundations.elements-of-order-d-multiple-of-phi]], [[grp.foundations.cyclic-by-order-counts]].'
 - atom: grp.foundations.subgroups-of-cyclic
-  citation: '[[grp.foundations.subgroups-of-cyclic]], [[grp.foundations.elements-of-order-d-multiple-of-phi]],
-    [[grp.foundations.cyclic-by-order-counts]].'
+  citation: '[[grp.foundations.subgroups-of-cyclic]], [[grp.foundations.elements-of-order-d-multiple-of-phi]], [[grp.foundations.cyclic-by-order-counts]].'
 proves: grp.foundations.cyclic-iff-unique-subgroups
 scope_review: reconciled
 references:
@@ -41,19 +38,32 @@ references:
 - tech.squeeze-a-sum
 annotations:
   uses_note:
-  - '[[grp.foundations.subgroups-of-cyclic]], [[grp.foundations.elements-of-order-d-multiple-of-phi]],
-    [[grp.foundations.cyclic-by-order-counts]].'
+  - '[[grp.foundations.subgroups-of-cyclic]], [[grp.foundations.elements-of-order-d-multiple-of-phi]], [[grp.foundations.cyclic-by-order-counts]].'
   packaging:
-  - Direct, as a cycle of implications. The technique is [[tech.count-elements-by-order]], followed by
-    [[tech.squeeze-a-sum]] inside the lemma.
+  - Direct, as a cycle of implications. The technique is [[tech.count-elements-by-order]], followed by [[tech.squeeze-a-sum]]
+    inside the lemma.
+techniques:
+- atom: tech.count-elements-by-order
+  citation: Each cyclic subgroup of order $d$ holds $\varphi(d)$ elements of order $d$. With at most one such subgroup
+    for each $d$, all $n$ elements fit in only if order $n$ occurs.
+  distance: 2
+  span: whole
 requires:
 - atom: grp.foundations.finite-cyclic-subgroups-by-order
   capability: apply
   reason: Give the existence and uniqueness of subgroups of each divisor order in a cyclic group.
 - atom: grp.foundations.elements-of-order-d-multiple-of-phi
   capability: apply
-  reason: Count elements of order d by multiplying the number of cyclic subgroups by the number of generators
-    of each one.
+  reason: Count elements of order d by multiplying the number of cyclic subgroups by the number of generators of
+    each one.
 - atom: grp.foundations.cyclic-by-order-counts
   capability: apply
   reason: Infer cyclicity from the resulting upper bounds.
+lean:
+  path: lean/Arche/Lessons/GroupProofs/Foundations/CyclicSubgroupCounts.lean
+  declaration: Arche.Lessons.GroupProofs.Foundations.CyclicSubgroupCounts.cyclic_iff_unique_subgroups
+  scope: The equivalence of the three conditions for a finite group and the closing sentence on exactly one subgroup
+    for each divisor and none of any other order, by the cycle 1 to 2 to 3 to 1 of the prose. The step from 3 to
+    1 uses the count of elements of order d by cyclic subgroups and the squeeze against the sum of the totients,
+    both proved in the file. Mathlib supplies the uniqueness of a subgroup of given order in a cyclic group; the
+    remarks on the quaternion group and on abelian groups are left out.

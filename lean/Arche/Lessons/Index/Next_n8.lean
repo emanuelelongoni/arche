@@ -1,1 +1,37 @@
+import Arche.Lessons.Next.N8Choice.Baire
+import Arche.Lessons.Next.N8Choice.Between
+import Arche.Lessons.Next.N8Choice.Climb
+import Arche.Lessons.Next.N8Choice.FairRule
+import Arche.Lessons.Next.N8Choice.FalseLongWalks
+import Arche.Lessons.Next.N8Choice.Forecast
+import Arche.Lessons.Next.N8Choice.ListInside
+import Arche.Lessons.Next.N8Choice.OneFunction
+import Arche.Lessons.Next.N8Choice.PairsToFour
+import Arche.Lessons.Next.N8Choice.PastTheEnd
+import Arche.Lessons.Next.N8Choice.Prediction
+import Arche.Lessons.Next.N8Choice.Six
+import Arche.Lessons.Next.N8Choice.SmallSteps
+import Arche.Lessons.Next.N8Choice.Socks
+import Arche.Lessons.Next.N8Choice.SpanningTree
+import Arche.Lessons.Next.N8Choice.Streets
+import Arche.Lessons.Next.N8Choice.Switches
+import Arche.Lessons.Next.N8Choice.TwoColours
+import Arche.Lessons.Next.N8Choice.WellOrderedReals
+import Arche.Lessons.Next.N8Sizes.BinaryFlip
+import Arche.Lessons.Next.N8Sizes.Calm
+import Arche.Lessons.Next.N8Sizes.Clubs
+import Arche.Lessons.Next.N8Sizes.Comparable
+import Arche.Lessons.Next.N8Sizes.DiscSquare
+import Arche.Lessons.Next.N8Sizes.EmbedBothWays
+import Arche.Lessons.Next.N8Sizes.Generators
+import Arche.Lessons.Next.N8Sizes.HowMany
+import Arche.Lessons.Next.N8Sizes.LinePlane
+import Arche.Lessons.Next.N8Sizes.MissingSet
+import Arche.Lessons.Next.N8Sizes.Names
+import Arche.Lessons.Next.N8Sizes.NextFraction
+import Arche.Lessons.Next.N8Sizes.RowGame
+import Arche.Lessons.Next.N8Sizes.Tower
+import Arche.Lessons.Next.N8Sizes.TwoBodies
+import Arche.Lessons.Next.N8Sizes.TwoParts
+
 -- Certificates of lane n8 of docs/commissions/next-designs. `tools/lean_accept.py --attach Next_n8` writes the imports.

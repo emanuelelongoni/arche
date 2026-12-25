@@ -3,7 +3,7 @@ kind: proof
 cluster: foundations
 status: draft
 body: |-
-  **Proof A of the theorem on coprime orders: the powers of $a$ and the powers of $b$ share only $e$.**
+  **Proof of the theorem on coprime orders: the powers of $a$ and the powers of $b$ share only $e$.**
 
   *Idea.* If $(ab)^k = e$ then $a^k = b^{-k}$ is at once a power of $a$ and a power of $b$. The order of such an element divides both $m$ and $n$, so it is $1$.
 
@@ -40,16 +40,21 @@ annotations:
   - '[[grp.foundations.commuting-powers]], [[grp.foundations.order-of-power]], [[grp.foundations.order-of-element]],
     [[grp.foundations.laws-of-exponents]]; the fact that coprime divisors multiply.'
   packaging:
-  - 'Direct. The technique is [[tech.squeeze-by-coprime-divisibility]]: one number, the order of $z$,
-    divides two coprime numbers.'
+  - 'Direct. The technique is [[tech.squeeze-by-coprime-divisibility]]: one number, the order of $z$, divides two
+    coprime numbers.'
 requires:
 - atom: grp.foundations.laws-of-exponents
   capability: apply
-  reason: Split powers of the commuting product into factor powers and invert one factor in the identity
-    equation.
+  reason: Split powers of the commuting product into factor powers and invert one factor in the identity equation.
 - atom: grp.foundations.order-of-power-finite
   capability: apply
   reason: Show that a power shared by both cyclic subgroups has order dividing both finite orders.
 - atom: grp.foundations.exponent-divisibility-criterion
   capability: apply
   reason: Convert identity powers of the factors and product into divisibility conditions.
+lean:
+  path: lean/Arche/Lessons/GroupProofs/Foundations/CoprimeOrders.lean
+  declaration: Arche.Lessons.GroupProofs.Foundations.CoprimeOrders.product_order_by_intersection
+  scope: The product order mn for commuting elements of finite positive coprime orders in an arbitrary group, and
+    also the trivial intersection of the two cyclic subgroups that the prose proves first. The equation (ab)^k =
+    e puts a^k into that intersection, as in the prose.

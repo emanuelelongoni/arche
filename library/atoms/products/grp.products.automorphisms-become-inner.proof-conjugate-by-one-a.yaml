@@ -43,17 +43,15 @@ references:
 - tech.check-on-generators
 annotations:
   uses_note:
-  - '[[grp.products.holomorph]], [[grp.products.semidirect-structure]], [[grp.homs.characteristic-subgroup]],
-    [[grp.homs.characteristic-implies-normal]].'
+  - '[[grp.products.holomorph]], [[grp.products.semidirect-structure]], [[grp.homs.characteristic-subgroup]], [[grp.homs.characteristic-implies-normal]].'
   packaging:
-  - 'Direct. In part 2 normality could also be tested only on $\widehat{G}$ and $\widehat{A}$, which together
-    generate the holomorph ([[tech.check-on-generators]]): normalised by $\widehat{G}$ says $K$ is normal
-    in $G$, normalised by $\widehat{A}$ says $K$ is carried to itself by every automorphism.'
+  - 'Direct. In part 2 normality could also be tested only on $\widehat{G}$ and $\widehat{A}$, which together generate
+    the holomorph ([[tech.check-on-generators]]): normalised by $\widehat{G}$ says $K$ is normal in $G$, normalised
+    by $\widehat{A}$ says $K$ is carried to itself by every automorphism.'
 requires:
 - atom: grp.products.holomorph
   capability: apply
-  reason: Interpret the action in the semidirect product as evaluation of the automorphism component on
-    G.
+  reason: Interpret the action in the semidirect product as evaluation of the automorphism component on G.
 - atom: grp.products.semidirect-product-is-a-group
   capability: apply
   reason: Use the general inverse formula to compute conjugation by a holomorph pair.
@@ -66,3 +64,10 @@ requires:
 - atom: grp.actions.conjugacy-class-properties
   capability: apply
   reason: Identify the conjugacy classes in the first factor with the computed automorphism orbits.
+lean:
+  path: lean/Arche/Lessons/GroupProofs/ProductsSemidirect1/AutomorphismsInner.lean
+  declaration: Arche.Lessons.GroupProofs.ProductsSemidirect1.AutomorphismsInner.conjugateByOneA
+  scope: 'All three parts for any group G, with Hol(G) as the semidirect product of G and Aut(G): the conjugation
+    formula and every automorphism as the restriction of an inner one, characteristic subgroups as those whose copy
+    is normal, and conjugacy in the copy of G. The classes contained in the copy of G are shown to be exactly the
+    images of the orbits of Aut(G). The proof follows the text from the general formula (1).'

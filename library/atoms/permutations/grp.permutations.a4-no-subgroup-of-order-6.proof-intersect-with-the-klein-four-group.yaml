@@ -3,7 +3,7 @@ kind: proof
 cluster: permutations
 status: draft
 body: |-
-  **Proof C: intersect with $V$.**
+  **Proof: intersect with $V$.**
 
   *Idea.* A subgroup $H$ of order $6$ and $V$ would both be normal in $A_4$; counting forces their intersection to have order $2$, and a normal subgroup of order $2$ is central. But no element of order $2$ of $A_4$ is central.
 
@@ -52,6 +52,12 @@ annotations:
     [[grp.cosets.product-formula]], [[grp.permutations.eg-class-splitting-a4]], [[grp.permutations.conjugation-relabels]].'
   packaging:
   - Contradiction.
+techniques:
+- atom: tech.bound-a-subgroup-intersection-by-orders
+  citation: $H$ has order 6 and $V$ order 4. In a group of order 12 their intersection has at least 2 elements,
+    and its order divides 6 and 4, so it is 2. That would give a central element of order 2.
+  distance: 1
+  span: whole
 requires:
 - atom: grp.cosets.index-two-normal
   capability: apply
@@ -71,3 +77,13 @@ requires:
 - atom: grp.permutations.classes-of-small-an
   capability: apply
   reason: Rule out a conjugacy class of size one for the resulting double transposition.
+lean:
+  path: lean/Arche/Lessons/CertFour/PermSmall/A4NoSix.lean
+  declaration: Arche.Lessons.CertFour.PermSmall.A4NoSix.byKleinFour
+  scope: 'All of the claim: |A4| = 12; no subgroup H of A4 has order 6; H has order 6 iff it has index 2, and no
+    H has index 2; and the converse of Lagrange''s theorem fails for finite groups. Points 1..4 are 0..3 of Fin
+    4. The Lean proof follows the atom: H and V are normal, HV is a subgroup of at most 12 elements, the product
+    formula (Arche''s productFormula) gives an intersection of at least 2 elements, whose order divides 6 and 4,
+    so it is {e, d}, normal, hence d is fixed by conjugation; but (1 2 3) moves every element of V other than e.
+    Normality of V in A4 and that last sentence are checked by finite computation (decide in the kernel) instead
+    of being quoted from the class atoms.'

@@ -3,7 +3,7 @@ kind: proof
 cluster: zoo
 status: draft
 body: |-
-  **Proof A of the data sheet of $C_7 \rtimes C_3$: conjugate in the model.**
+  **Proof of the data sheet of $C_7 \rtimes C_3$: conjugate in the model.**
 
   *Idea.* In the model by maps of $\mathbb{Z}/7$, two conjugation formulas give every class: a multiplication scales a translation, (F3), and a translation moves the constant term of any other map through all of $\mathbb{Z}/7$, (F4).
 
@@ -50,6 +50,12 @@ annotations:
     [[grp.solvable.derived-subgroup]].'
   packaging:
   - Direct computation in a model.
+techniques:
+- atom: tech.realise-inside-a-concrete-group
+  citation: The group is taken as the maps $x \mapsto cx+k$ on $\mathbb Z/7$ with $c \in \{1,2,4\}$. Orders, classes
+    and subgroups are read off by composing maps and looking at their fixed points.
+  distance: 1
+  span: whole
 requires:
 - atom: grp.zoo.affine-group-of-fp
   capability: apply

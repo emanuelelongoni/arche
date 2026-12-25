@@ -3,7 +3,7 @@ kind: proof
 cluster: nilpotent
 status: draft
 body: |-
-  **Proof A of the theorem: squeeze an arbitrary central series.**
+  **Proof of the theorem: squeeze an arbitrary central series.**
 
   *Idea.* The upper series climbs as fast as any central series can, and the lower series descends as fast as any can. One induction upwards and one downwards put an arbitrary central series between them; then each of the two series is fed to the other as the arbitrary one.
 
@@ -55,3 +55,10 @@ requires:
 - atom: grp.nilpotent.commutator-subgroup-basics
   capability: apply
   reason: Containment between subgroups gives containment between their commutator subgroups.
+lean:
+  path: lean/Arche/Lessons/Nilpotent/UpperAndLowerSeries.lean
+  declaration: Arche.Lessons.Nilpotent.UpperAndLowerSeries.squeeze_any_central_series
+  scope: 'All three parts for an arbitrary group, finite or not, with the lower series numbered from γ_1 = G as
+    in the text. The proof is that of the text: one induction upwards and one downwards, then the upper and the
+    lower series are each used as the arbitrary central series; the least values of part 3 are stated as least elements
+    of the three sets of lengths.'

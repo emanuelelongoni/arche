@@ -3,11 +3,11 @@ kind: proof
 cluster: order
 status: draft
 body: |-
-  **Proof B of statement 3, for finite groups: count with the product formula.**
+  **Proof of statement 3, for finite groups: count with the product formula.**
 
   *Idea.* Do not chase elements. Show that the two sides $A \le B$ of (M) have the same intersection with $K$ and the same product with $K$; then the product formula forces $|A| = |B|$.
 
-  Let $G$ be finite, $\mathcal{L}$ as in statement 3, and $H, K, L \in \mathcal{L}$ with $H \le L$. As in Proof A, joins in $\mathcal{L}$ are products, so
+  Let $G$ be finite, $\mathcal{L}$ as in statement 3, and $H, K, L \in \mathcal{L}$ with $H \le L$. As in the Dedekind proof, joins in $\mathcal{L}$ are products, so
 
   $$A = H \vee (K \cap L) = H(K \cap L), \qquad B = (H \vee K) \cap L = HK \cap L$$
 
@@ -43,8 +43,8 @@ references:
 - tech.compare-sizes-to-force-equality
 annotations:
   uses_note:
-  - '[[grp.order.join-of-subgroups]], [[grp.order.lattice-inequalities]], [[grp.cosets.product-formula]].
-    Not Dedekind''s law.'
+  - '[[grp.order.join-of-subgroups]], [[grp.order.lattice-inequalities]], [[grp.cosets.product-formula]]. Not Dedekind''s
+    law.'
   packaging:
   - Direct; an inclusion and a count ([[tech.compare-sizes-to-force-equality]]).
 proves: grp.order.modular-lattice-finite
@@ -59,3 +59,10 @@ requires:
 - atom: grp.cosets.product-formula
   capability: apply
   reason: Equal products with K and equal intersections with K imply equal finite subgroup orders.
+lean:
+  path: lean/Arche/Lessons/GroupProofs/Order/ModularSubgroupLattices.lean
+  declaration: Arche.Lessons.GroupProofs.Order.ModularSubgroupLattices.modular_finite
+  scope: For a finite group, every sublattice of the subgroup lattice whose members permute pairwise satisfies the
+    modular law. As in the prose, the two sides have the same intersection with K and the same product with K, and
+    the product formula, imported from another certificate of the library, gives them equal orders; Dedekind's law
+    is not used.

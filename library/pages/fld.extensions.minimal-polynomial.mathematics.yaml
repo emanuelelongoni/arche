@@ -1,0 +1,83 @@
+# What the page states in its own words and no atom was found to hold, with its certificates (R16).
+- id: riddle
+  place: A number that keeps its name to itself
+  claim: If a² = a + 1 in ℝ then a³ = 2a + 1, a⁴ = 3a + 2, a⁵ = 5a + 3 and 1/a = a − 1. The real numbers with b³ = 2b² −
+    1 are 1 and the two roots of X² − X − 1. The two roots of X² − X − 1 are roots of the same polynomials over ℚ.
+  lean:
+    status: certified
+    path: lean/Arche/Drills/Claims/ShortestEquation.lean
+    declaration: Arche.Drills.Claims.ShortestEquation.riddle
+    scope: Proved for every real a with a² = a + 1 and every real b, with the factorisation of X³ − 2X² + 1. There are exactly
+      two real roots of X² − X − 1, both different from 1, and the same polynomials over ℚ vanish at each of them.
+- id: table
+  place: the table of minimal polynomials
+  claim: 'Each row except the last: the minimal polynomials of √2 over ℚ and ℝ, i over ℚ and ℝ, ∛2 over ℚ, √2 + √3 over
+    ℚ, e^(2πi/3) over ℚ, and an element c of K over K are the stated ones.'
+  lean:
+    status: certified
+    path: lean/Arche/Drills/Claims/ShortestEquation.lean
+    declaration: Arche.Drills.Claims.ShortestEquation.table
+    scope: The minimal polynomial is computed in every row but the last, for the real cube root of 2 and for an element
+      c of any field K. For ω it is also shown that X³ − 1 vanishes at ω and is not the minimal polynomial. The row of π
+      is not covered.
+- id: remainders
+  place: Remainders decide
+  claim: For p the minimal polynomial of a over K, f(a) = g(a) exactly when f and g have the same remainder on division
+    by p.
+  lean:
+    status: certified
+    path: lean/Arche/Drills/Claims/ShortestEquation.lean
+    declaration: Arche.Drills.Claims.ShortestEquation.remainders
+    scope: Proved for every extension of fields L of K, every a in L at which some polynomial over K, not 0, vanishes, and
+      all f and g. Also f(a) = r(a) for the remainder r of f, whose degree is smaller than that of p.
+- id: tests
+  place: the table of tests, and X⁴ + 4
+  claim: A polynomial of degree 2 or 3 over a field without a root in it is irreducible. X⁵ − 2 is irreducible over ℚ. X⁴
+    + 4 has no real root and equals (X² + 2X + 2)(X² − 2X + 2).
+  lean:
+    status: certified
+    path: lean/Arche/Drills/Claims/ShortestEquation.lean
+    declaration: Arche.Drills.Claims.ShortestEquation.tests
+    scope: The test for degree 2 or 3 is proved over every field. X⁵ − 2 is irreducible over ℚ, and X⁴ + 4 has no real root,
+      factors as stated and is not irreducible over ℚ. Eisenstein's criterion in general is not part of the theorem.
+- id: matrix
+  place: Why it does not split
+  claim: 'For the diagonal matrix a with entries 1 and 2: (a − 1)(a − 2) = 0, neither factor is 0, and the shortest polynomial
+    over any field is (X − 1)(X − 2).'
+  lean:
+    status: certified
+    path: lean/Arche/Drills/Claims/ShortestEquation.lean
+    declaration: Arche.Drills.Claims.ShortestEquation.matrix
+    scope: Proved over every field, since 1 ≠ 2 holds in every field. The shortest polynomial is the one of least degree
+      with leading coefficient 1 that vanishes at the matrix, and it is not irreducible.
+- id: field-or-not
+  place: What irreducible means for what one can calculate
+  claim: Let K be a field, A a non-zero K-algebra, a in A a root of a non-zero polynomial over K, and p monic of least degree
+    with p(a) = 0. The polynomials that vanish at a are the multiples of p. K[a] is a field exactly when p is irreducible.
+  lean:
+    status: certified
+    path: lean/Arche/Drills/Claims/ShortestEquation.lean
+    declaration: Arche.Drills.Claims.ShortestEquation.field_or_not
+    scope: Proved for every field K and every algebra A over K with 1 ≠ 0, commutative or not. It is also shown that a polynomial
+      p of least degree with leading coefficient 1 exists, and that the elements of K[a] are the f(a).
+- id: changes
+  place: the table of changes
+  claim: The non-zero polynomials of least degree that vanish at a are the c·p with c ≠ 0 in K. The minimal polynomial of
+    ∛2 over ℝ is X − ∛2. If only 0 vanishes at a, then f(a) = g(a) only if f = g.
+  lean:
+    status: certified
+    path: lean/Arche/Drills/Claims/ShortestEquation.lean
+    declaration: Arche.Drills.Claims.ShortestEquation.changes
+    scope: The first and the third statement are proved for elements of any ring that is an algebra over a field K, the
+      second for the real cube root of 2, with the addition that X³ − 2 is not irreducible over ℝ. That a matrix has a shortest
+      polynomial which may split is in the claims matrix and field-or-not.
+- id: reverse
+  place: the problem
+  claim: If a ≠ 0 has the minimal polynomial Xⁿ + c₍ₙ₋₁₎Xⁿ⁻¹ + … + c₀ over K, then c₀ ≠ 0 and the minimal polynomial of
+    1/a is Xⁿ + (c₁/c₀)Xⁿ⁻¹ + … + (c₍ₙ₋₁₎/c₀)X + 1/c₀.
+  lean:
+    status: certified
+    path: lean/Arche/Drills/Claims/ShortestEquation.lean
+    declaration: Arche.Drills.Claims.ShortestEquation.reverse
+    scope: Proved for every extension of fields L of K, every a ≠ 0 in L and every degree n. The coefficient of Xⁿ⁻ⁱ in
+      the minimal polynomial of 1/a is cᵢ/c₀ for 0 < i < n, and the constant term is 1/c₀.

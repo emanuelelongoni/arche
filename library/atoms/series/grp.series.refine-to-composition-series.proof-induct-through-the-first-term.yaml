@@ -3,17 +3,17 @@ kind: proof
 cluster: series
 status: draft
 body: |-
-  **Proof B of part 1: through the first term, by induction on $n$.**
+  **Proof of part 1: through the first term, by induction on $n$.**
 
   *Idea.* The second term $N = S_1$ of the given series is a proper normal subgroup. A composition series of $G$ cut along $N$ gives composition series of $N$ and of $G/N$ whose lengths add up to $n$, so $N$ has a composition series of length less than $n$; induction inside $N$ handles the rest of the given series, and splicing puts the pieces together.
 
   We prove part 1 by strong induction on $n$, for all groups at once. If $n = 0$ then $G = 1$, and a series of the trivial group without repetition is the series $1$ of length $0$, which is a composition series. Let $n \ge 1$, so $G \ne 1$, and let $\mathcal{S} : G = S_0 > S_1 > \cdots > S_k = 1$ be a subnormal series without repetition; $k \ge 1$. Put $N = S_1$, a normal subgroup of $G$ with $N \ne G$.
 
-  By part (b) of [[x.grp.series.composition-series.13]], applied to a composition series of $G$ of length $n$ and to $N$, the groups $N$ and $G/N$ have composition series of lengths $a$ and $b$ with $a + b = n$. That exercise assumes only that $G$, finite or not, has a composition series and that $N \trianglelefteq G$; its solution uses the series induced on $N$ and on $G/N$, the second and third isomorphism theorems and Dedekind's law, and not the refinement theorem, so Proof B does not depend on the refinement theorem. Since $G/N \ne 1$, its composition series has length $b \ge 1$, so $a \le n - 1$.
+  By part (b) of [[x.grp.series.composition-series.13]], applied to a composition series of $G$ of length $n$ and to $N$, the groups $N$ and $G/N$ have composition series of lengths $a$ and $b$ with $a + b = n$. That exercise assumes only that $G$, finite or not, has a composition series and that $N \trianglelefteq G$; its solution uses the series induced on $N$ and on $G/N$, the second and third isomorphism theorems and Dedekind's law, and not the refinement theorem, so the first-term proof does not depend on the refinement theorem. Since $G/N \ne 1$, its composition series has length $b \ge 1$, so $a \le n - 1$.
 
   The tail $N = S_1 > \cdots > S_k = 1$ is a subnormal series of $N$ without repetition, of length $k - 1$. By the induction hypothesis for $N$, $k - 1 \le a$, and the tail has a refinement $\mathcal{C}_N$ that is a composition series of $N$. Let $G/N = Q_0 > \cdots > Q_b = 1$ be a composition series of $G/N$. Splicing it with $\mathcal{C}_N$ ([[grp.series.splicing-series]], part 1) gives a subnormal series of $G$ whose factors are those of the two series, all simple: a composition series of $G$. Its terms above $N$ are the preimages of the $Q_i$, beginning with $G = S_0$; its term $N = S_1$ comes next after them; and below $N$ it is $\mathcal{C}_N$, which contains $S_2, \dots, S_k$ in order. So it refines $\mathcal{S}$. Finally $k \le a + 1 \le a + b = n$. $\blacksquare$
 
-  Part 2 then follows from part 1 exactly as in Proof A.
+  Part 2 then follows from part 1 exactly as in the refinement proof.
 source:
   path: lessons/groups/series/04-schreier-refinement.md
   first: 359
@@ -39,16 +39,24 @@ annotations:
 requires:
 - atom: x.grp.series.composition-series.13.solution
   capability: apply
-  reason: Use the independent calculation that cutting a composition series by a normal subgroup yields two
-    composition series whose lengths add to the original length.
+  reason: Use the independent calculation that cutting a composition series by a normal subgroup yields two composition
+    series whose lengths add to the original length.
 - atom: grp.series.composition-series
   capability: interpret
   reason: Use that a nontrivial quotient has a positive-length series to decrease the induction parameter inside
     the first normal step.
 - atom: grp.series.splicing-series
   capability: apply
-  reason: Lift the quotient composition series above the first normal step and attach the refined tail below
-    it.
+  reason: Lift the quotient composition series above the first normal step and attach the refined tail below it.
 - atom: grp.series.subnormal-subgroup
   capability: apply
   reason: Use a witnessing chain to put each subnormal subgroup into a series for the inherited-existence claim.
+lean:
+  path: lean/Arche/Lessons/GroupSeries/RefineToComposition.lean
+  declaration: Arche.Lessons.GroupSeries.RefineToComposition.induct_through_first_term
+  scope: 'Both numbered parts of the theorem, for an arbitrary group with a composition series. Part 1 is proved
+    by the strong induction of the prose on the length of the composition series, for all groups at once: cut it
+    along the second term N of the given series, apply the induction hypothesis inside N and splice; the cutting,
+    an exercise in the text, is also proved in Lean, without Schreier''s theorem. Part 2 follows from part 1 by
+    the same lemma as for the other proof. The two remarks after the numbered parts, that the hypotheses are needed,
+    are not formalised.'

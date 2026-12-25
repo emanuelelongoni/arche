@@ -1,0 +1,28 @@
+id: x.top.choices.missing-point
+kind: problem
+cluster: top-choices
+status: draft
+title: What is missing at one point
+gist: Leave out the origin from the plane, and there are fractions that cannot be split.
+body: |-
+  Let $K$ be a field, $R=K[x,y]$, and let $R_x$, $R_y$ and $R_{xy}$ be the rings of fractions with the powers of $x$, of $y$ and of $xy$ as denominators, all contained in the field $K(x,y)$.
+
+  (a) Is $\frac{(x+y)^2}{xy}$ a sum of an element of $R_x$ and an element of $R_y$? Is $\frac1{xy}$ such a sum?
+
+  (b) Find a basis of the vector space $R_{xy}/(R_x+R_y)$ over $K$.
+
+  (c) In [[top.choices.fractions]] such a quotient is always $0$. Which hypothesis fails here?
+source:
+  path: docs/proposals/levels/designs/sheaves.yaml
+  original: true
+references: []
+requires:
+- atom: top.sheaves.cech
+  capability: read
+  reason: The quotient is a first cohomology group.
+exercises:
+- atom: top.choices.fractions
+  capability: select
+cue: unnamed
+difficulty:
+- idea

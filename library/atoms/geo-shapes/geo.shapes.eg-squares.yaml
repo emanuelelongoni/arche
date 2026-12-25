@@ -1,0 +1,53 @@
+id: geo.shapes.eg-squares
+kind: example
+cluster: geo-shapes
+status: draft
+title: Squares on the sides of a quadrilateral
+gist: For four given points the centres of the four squares are computed, and their midpoints form a square.
+body: |-
+  *The quadrilateral*
+
+  Let $z=(0,\ 4,\ 6+4i,\ 2i)$. It is in counterclockwise order, and no two of its sides are parallel.
+
+  *Squares outside*
+
+  In [[geo.shapes.polygons]] let $n=4$, so $\zeta=i$. The round with $k=3$ gives the centres of the squares that are erected outside on the sides. The formula is $w_j=\frac{z_{j+1}+iz_j}{1+i}$, and the centres are
+  $$w=(2-2i,\ 7+i,\ 2+6i,\ -1+i).$$
+
+  *Midpoints*
+
+  The round with $k=2$ gives midpoints. The midpoints of the sides of $w$ are
+  $$\tfrac12(9-i),\quad\tfrac12(9+7i),\quad\tfrac12(1+7i),\quad\tfrac12(1-i).$$
+  They are the corners of a square with the side $4$ around $\frac12(5+3i)$, which is the mean of the four given points.
+
+  *What this says about the four centres*
+
+  The sides of the square of the midpoints are half as long as the diagonals of $w$ and parallel to them. So the segments that join the centres of opposite squares are equally long and perpendicular: $w_2-w_0=8i$ and $w_3-w_1=-8$. By the theorem this holds for every convex quadrilateral with the squares outside, and for every list of four points if the squares are always put on the same side of the direction in which one walks. In that generality both segments may have the length $0$. It is known as the theorem of van Aubel.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: geo.shapes.polygons
+  capability: apply
+  reason: For four corners two rounds lead to a square.
+relations:
+- relation: illuminates
+  target: geo.shapes.polygons
+  reason: The rounds with a right angle and with two right angles are carried out with numbers.
+parts:
+- id: the-quadrilateral
+  title: The quadrilateral
+- id: squares-outside
+  title: Squares outside
+- id: midpoints
+  title: Midpoints
+- id: what-this-says-about-the-four-centres
+  title: What this says about the four centres
+lean:
+  path: lean/Arche/Lessons/Next/N10Shapes/Polygons.lean
+  declaration: Arche.Lessons.Next.N10Shapes.Polygons.eg_squares
+  scope: 'All numbers of the example: the order of the corners, no two sides parallel, the four centres as centres
+    of the squares outside, the midpoints as corners of a square with the side 4 around the mean, and the two segments
+    between opposite centres. The theorem of van Aubel is proved for every quadrilateral from the last round, in
+    the form w₃ − w₁ = i(w₂ − w₀), which says equally long and perpendicular.'

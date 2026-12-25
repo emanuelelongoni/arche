@@ -33,6 +33,10 @@ $d^{-1}h_md$ is the shift by $\frac m2$. So $H$ becomes the group of the shifts 
 
 This looks strange. Conjugation by $d$ matches the elements of $H$ one to one with those of $dHd^{-1}$, and it respects products. So the part is a perfect copy of the whole.
 
+:::write guess short | A guess
+What makes this possible? Could it happen in a finite group? Suppose that you have an example, with a subgroup $H$ and an element $x$ for which $xHx^{-1}$ lies in $H$ and does not fill it. What do you expect of $H$, and of $x$?
+:::
+
 ## A test that is not fair to inverses
 
 :::atom grp.cosets.one-way-test | Passing the test
@@ -44,8 +48,11 @@ So $d$ passes, and $d^{-1}$ does not.
 :::pause
 Which of the maps $x(t) = 2^kt + b$ pass for the shifts by integers?
 +++
-We have $x^{-1}(t) = 2^{-k}(t - b)$. So $x h_m x^{-1}$ sends $t$ to $2^k\left(2^{-k}(t - b) + m\right) + b = t + 2^km$. It is the shift by $2^km$, and the number $b$ does not matter. If $k \ge 0$, all these shifts lie in $H$. If $k < 0$, the shift by $2^k$ does not. So $x$ passes exactly when $k \ge 0$.
+We have $x^{-1}(t) = 2^{-k}(t - b)$. So $x h_m x^{-1}$ sends $t$ to $2^k\left(2^{-k}(t - b) + m\right) + b = t + 2^km$. It is the shift by $2^km$, and the number $b$ does not matter. If $k \ge 0$, all these shifts lie in $H$. If $k < 0$, the shift by $2^k$ does not. So $x$ [passes exactly when][^exponents] $k \ge 0$.
 :::
+
+[^exponents]: ![exponents]
+  The exponents $k$. The maps with a filled dot pass, those with a hollow one do not. For the dark dot the inverse passes as well.
 
 If $x$ and $y$ pass, then $xy$ passes. In our example this is clear, since the exponents $k$ are added. It is so in every group. A set with an associative multiplication and an identity is called a *monoid*. Inverses are not required.
 
@@ -63,6 +70,8 @@ $M(H)$ need not contain the inverse of each of its elements. In the example abov
 
 This is why one must be careful with generators. If generators of $G$ pass, all their products pass. But an element of $G$ may need inverses of the generators too.
 
+::drills who-passes
+
 ## If both ways are open
 
 :::atom grp.cosets.one-way-inverse | There and back
@@ -76,7 +85,7 @@ Let $H \le G$. The *normaliser* of $H$ in $G$ is the set
 $$N_G(H) = \lbrace x \in G : xHx^{-1} = H \rbrace .$$
 :::
 
-It consists of the $x$ that pass together with their inverse. If $x$ and $y$ do so, $xy$ and $x^{-1}$ do so too. So the normaliser is a subgroup of $G$.
+It consists of the $x$ that pass together with their inverse. The identity does so. If $x$ and $y$ do so, then $x^{-1}$ does so too, and so does $xy$, since $(xy)^{-1} = y^{-1}x^{-1}$ is a product of elements that pass. So the normaliser is a subgroup of $G$.
 
 In any monoid, the elements that have an inverse in the monoid are called *units*.
 
@@ -84,11 +93,15 @@ In any monoid, the elements that have an inverse in the monoid are called *units
 The units of the monoid $M(H)$ form the group $N_G(H)$.
 :::
 
+For an inverse of $x$ in $M(H)$ is also its inverse in $G$. So $x$ is a unit exactly when $x$ and $x^{-1}$ both pass.
+
 :::pause
 What is the normaliser of the shifts by integers in our group?
 +++
 $x(t) = 2^kt + b$ and its inverse both pass exactly when $k \ge 0$ and $-k \ge 0$. So $k = 0$. The normaliser consists of the shifts $t \mapsto t + b$, where $b$ is any fraction whose denominator is a power of two.
 :::
+
+::drills there-and-back
 
 ## The same thing in cosets
 
@@ -109,7 +122,9 @@ $dH$ consists of the maps $t \mapsto 2(t + m) = 2t + 2m$, and $Hd$ of the maps $
 So a left coset [can lie properly inside][^sides] a right coset of the same subgroup. If $H$ is finite, that is impossible, since both have $|H|$ elements.
 
 [^sides]: ![sides]
-  The maps $t \mapsto 2t + c$ in the two cosets, one dot for each $c$.
+  The maps $t \mapsto 2t + c$ in the two cosets, one dot for each $c$. The rows go on at both ends.
+
+::drills sides
 
 ## When it cannot happen
 
@@ -121,9 +136,17 @@ Let $H \le G$ and $x \in G$ with $xHx^{-1} \subseteq H$. If $H$ is finite, or if
 
 *If $H$ is finite*, then $xHx^{-1}$ has as many elements as $H$. A part of a finite set with equally many elements is the whole set.
 
-*If $H$ has finite index*, then $xHx^{-1}$ has the same index, for conjugation by $x$ carries the left cosets of $H$ to those of $xHx^{-1}$. As $xHx^{-1}$ lies in $H$, its index is $[G : H]$ times its index in $H$. As $[G : H]$ is finite, one may divide by it. So the index in $H$ is $1$.
+*If $H$ has finite index*, then $xHx^{-1}$ has the same index, for conjugation by $x$ carries the left cosets of $H$ to those of $xHx^{-1}$. As $xHx^{-1}$ lies in $H$, the indices multiply: its index in $G$ is $[G : H]$ times its index in $H$. As $[G : H]$ is finite, one may divide by it. So the index in $H$ is $1$.
 
 *If $x$ has finite order $n$*, use that products pass. $x$ and $e$ pass, so $x^{n-1}$ passes. And $x^{n-1} = x^{-1}$. So both $x$ and its inverse pass.
+
+The first two proofs count, once elements and once cosets. The third counts nothing. It finds the inverse among the products.
+
+:::recall guess
+Three ways to be safe. So in an example $H$ is infinite and has infinite index, and $x$ has infinite order.
+:::
+
+::drills safe
 
 :::atom grp.order.false-conjugate-inside-is-equal | Without an assumption
 *"If $xHx^{-1} \subseteq H$, then $xHx^{-1} = H$."*
@@ -131,15 +154,15 @@ Let $H \le G$ and $x \in G$ with $xHx^{-1} \subseteq H$. If $H$ is finite, or if
 Our example refutes this: $dHd^{-1}$ consists of the shifts by even integers, and $H$ of the shifts by all integers.
 :::
 
-In this example $H$ must be infinite, its index must be infinite, and $d$ must have infinite order. One can go on for ever. If one conjugates again and again by $d$, one gets the shifts by multiples of $2$, of $4$, of $8$, and so on, [one inside the other][^nested]. If one conjugates by $d^{-1}$, the groups grow.
+In our example one can go on for ever. If one conjugates again and again by $d$, one gets the shifts by the integer multiples of $2$, of $4$, of $8$, and so on, [one inside the other][^nested]. If one conjugates by $d^{-1}$, the groups grow.
 
 [^nested]: ![nested]
-  The groups $H$, $dHd^{-1}$, $d^2Hd^{-2}$ and $d^3Hd^{-3}$, as marks on a ruler.
+  The groups $H$, $dHd^{-1}$, $d^2Hd^{-2}$ and $d^3Hd^{-3}$, as marks on a ruler. The rows go on at both ends.
 
 :::pause
 Which shifts lie in all of the groups $d^nHd^{-n}$ with $n \ge 0$? Which shifts lie in at least one of the groups $d^{-n}Hd^n$?
 +++
-A shift by $b$ that lies in all of the first groups has an integer $b$ that is divisible by every power of $2$. So $b = 0$, since an integer other than $0$ is divisible by only finitely many powers of $2$. The second groups consist of the shifts by multiples of $\frac{1}{2^n}$. Together they contain exactly the shifts by fractions whose denominator is a power of two.
+A shift by $b$ that lies in all of the first groups has an integer $b$ that is divisible by every power of $2$. So $b = 0$, since an integer other than $0$ is divisible by only finitely many powers of $2$. The second groups consist of the shifts by the integer multiples of $\frac{1}{2^n}$. Together they contain exactly the shifts by fractions whose denominator is a power of two.
 :::
 
 ## A test that is safe
@@ -152,17 +175,37 @@ Let $H \le G$, and let $T$ be a subset of $G$ that contains with each element it
 Let $t$ be in $T$. Then $t$ and $t^{-1}$ pass, so $tHt^{-1} = H$, and $t$ lies in $N_G(H)$. This is a subgroup. So it contains the subgroup generated by $T$.
 :::
 
+::drills repair
+
 If someone has tested only the generators and not their inverses, look for one of the three assumptions: $H$ finite, or of finite index, or each generator of finite order. If one of them holds, nothing is missing.
 
 ## What to take with you
 
 - From $xHx^{-1} \subseteq H$ one may not conclude that the two are equal. One may if $H$ is finite, or has finite index, or if $x$ has finite order.
-- The elements that pass a test may be closed under products and still not contain their inverses. Then they form only a monoid. Its units form a group.
+- The elements that pass a test may contain $e$ and be closed under products, and still not contain their inverses. Then they form only a monoid. Its units form a group.
 - To repair a test on generators, add the inverses of the generators.
+
+:::write whole-proof proof | A proof from memory
+Let $H$ be a subgroup of a group $G$. Say that $x$ in $G$ passes if $xHx^{-1} \subseteq H$.
+
+(a) Prove that $xy$ passes if $x$ and $y$ do.
+
+(b) Prove that $xHx^{-1} = H$ holds exactly when $x$ and $x^{-1}$ both pass.
+
+(c) Let $T$ generate $G$, let it contain the inverse of each of its elements, and let every $t$ in $T$ pass. Prove that $H$ is normal in $G$.
++++ hint
+For (b) conjugate the inclusion for $x^{-1}$ by $x$. For (c) every element of $G$ other than $e$ is a product of elements of $T$.
++++
+(a) We have $(xy)H(xy)^{-1} = x(yHy^{-1})x^{-1} \subseteq xHx^{-1} \subseteq H$.
+
+(b) Let both pass. Then $x^{-1}Hx \subseteq H$. Conjugate by $x$, and get $H \subseteq xHx^{-1}$. With $xHx^{-1} \subseteq H$ this gives equality. Conversely let $xHx^{-1} = H$. Then $x$ passes. Conjugate the equation by $x^{-1}$, and get $H = x^{-1}Hx$. So $x^{-1}$ passes too.
+
+(c) Every element of $G$ is a product of elements of $T$ and their inverses. These inverses lie in $T$ as well. So every element of $G$ is $e$ or a product of elements that pass, and by (a) it passes. So $xHx^{-1} \subseteq H$ for all $x$ in $G$, and $H$ is normal.
+:::
 
 ## Problems
 
-In the first problem $gHg^{-1} \subsetneq H$ means that $gHg^{-1}$ lies in $H$ and is not equal to it. In the second one $\langle S \rangle$ is the subgroup generated by $S$, and $N \trianglelefteq G$ means that $N$ is normal in $G$. In the third one a *preorder* is a relation with $H \preccurlyeq H$, and with $H \preccurlyeq L$ whenever $H \preccurlyeq K$ and $K \preccurlyeq L$. Put $H$ and $K$ into one class if $H \preccurlyeq K$ and $K \preccurlyeq H$. The theorem on preorders says that then $\preccurlyeq$ is a partial order on the classes, a *poset*: two classes that are each $\preccurlyeq$ the other are equal. A *Hasse diagram* is a picture of a poset in which each member is joined to the next larger ones above it.
+In the first problem $gHg^{-1} \subsetneq H$ means that $gHg^{-1}$ lies in $H$ and is not equal to it. In the second one $\langle S \rangle$ is the subgroup generated by $S$, and $N \trianglelefteq G$ means that $N$ is normal in $G$. Its step (5) calls this *condition 2*: $gNg^{-1} \subseteq N$ for every $g$ in $G$. In the third one $A_3$ is the subgroup with three elements of the group $S_3$ of the permutations of three things, and a *preorder* is a relation with $H \preccurlyeq H$, and with $H \preccurlyeq L$ whenever $H \preccurlyeq K$ and $K \preccurlyeq L$. Put $H$ and $K$ into one class if $H \preccurlyeq K$ and $K \preccurlyeq H$. The theorem on preorders says that then $\preccurlyeq$ also compares the classes, whichever members one takes, and that it is a partial order on them. A set with a partial order is a *poset*: two classes that are each $\preccurlyeq$ the other are equal. A *Hasse diagram* is a picture of a poset in which each member is joined to the next larger ones above it.
 
 ::problem x.grp.cosets.normal-subgroups.14
 

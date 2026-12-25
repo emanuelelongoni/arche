@@ -108,6 +108,9 @@ import Arche.Drills.Items.DividingOut
 import Arche.Drills.Items.ComplementTransversal
 import Arche.Drills.Items.HomomorphicSection
 import Arche.Drills.Items.ConjugationTwist
+import Arche.Drills.Items.BlocksThatMultiply
+import Arche.Drills.Items.CosetsFormAGroup
+import Arche.Drills.Items.FewChecks
 import Arche.Drills.Items.NormalComplement
 import Arche.Drills.Items.InAndOut
 import Arche.Drills.Items.Switches
@@ -128,6 +131,10 @@ import Arche.Drills.Items.OneChoice
 import Arche.Drills.Items.CountComplements
 import Arche.Drills.Items.NoCopyInside
 import Arche.Drills.Items.SameTwist
+import Arche.Drills.Items.HowManySolutions
+import Arche.Drills.Items.NoSolution
+import Arche.Drills.Items.SameForm
+import Arche.Drills.Items.Factorisation
 import Arche.Drills.Items.CentreAndClasses
 import Arche.Drills.Items.WhichN
 import Arche.Drills.Items.WhichRemaindersOccur
@@ -144,3 +151,10 @@ import Arche.Drills.Items.MatchingQuotients
 import Arche.Drills.Items.MoreThanPairs
 import Arche.Drills.Items.CountTheMaps
 import Arche.Drills.Items.SharedCentre
+import Arche.Drills.Items.IntoItself
+import Arche.Drills.Items.WayBack
+import Arche.Drills.Items.BestAnswer
+import Arche.Drills.Items.ModuloP
+import Arche.Drills.Items.RotatingTuples
+import Arche.Drills.Items.ConjugatingItself
+import Arche.Drills.Items.RingsOfBeads

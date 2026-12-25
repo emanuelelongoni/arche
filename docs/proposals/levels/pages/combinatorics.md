@@ -172,7 +172,7 @@ Everything, since the sequence is its list of coefficients. What one gains is an
 ### When has a sum a closed form?
 
 1. **How does a machine prove an identity?** 3 atoms.
-   - *Needs, traced:* [How many solutions does a system of linear equations have?](linear.md#elimination) · [Which tests decide?](analysis.md#series)
+   - *Needs, traced:* [How many solutions does a system of linear equations have?](linear.md#elimination) · [How can one see whether an infinite sum has a value?](analysis.md#series)
 2. **Which are the classical sums?** 7 atoms.
    - *Needs, traced:* [What does one learn by counting the same thing twice?](#counting-means)
 

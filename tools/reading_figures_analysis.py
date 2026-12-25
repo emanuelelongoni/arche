@@ -924,3 +924,27 @@ with Fig("fade", 130) as f:
     for n in range(48):
         size = [1, .3, .8, .1][n % 4] * (1 + 1.9 * math.exp(-n / 9)) * (1 if n % 3 else -1)
         f.dot(X(n), Y(max(-2.6, min(2.6, size))), "a", 2)
+
+
+# ---------------------------------------------------------------- How can one see whether an infinite sum has a value?
+reading("dev.ana.series.blocks.over-the-edge")
+
+# Four books of length 1. The right end of the k-th from the top is 1/(2k) farther out than that of the next.
+with Fig("pile", 150) as f:
+    unit, edge, top, thick = 104, 132, 24, 17
+    end = [sum(1 / (2 * j) for j in range(k, 5)) for k in range(1, 5)]
+    for k, e in enumerate(end):
+        f.box(edge + unit * (e - 1), top + thick * k, unit, thick, "wash" if k == 0 else "l", r=2)
+        if k == 0:
+            f.box(edge + unit * (e - 1), top, unit, thick, "l", r=2)
+    y = top + 4 * thick
+    f.path(f"M4 {y}H{edge}V{y + 46}", "l")
+    f.line(edge, top - 14, edge, y, "h")
+
+# The terms 1/n as columns, and in each block of doubled length a rectangle of area 1/2.
+with Fig("blocks", 150) as f:
+    wide, high, x0, y0 = 15, 118, 8, 138
+    for k in range(4):
+        f.box(x0 + wide * 2 ** k, y0 - high / 2 ** (k + 1), wide * 2 ** k, high / 2 ** (k + 1), "wash", r=0)
+    for n in range(1, 17):
+        f.box(x0 + wide * (n - 1), y0 - high / n, wide, high / n, "l", r=0)

@@ -11,8 +11,9 @@ piles:
     marks: {purpose: first-cases, capability: apply, about: [set.numbers.least], needs: [], world: natural numbers, load: 1,
       belief: An induction needs one first case.}
     form: numbers
-    question: Each time a claim is to be proved for all natural numbers $n \ge 1$, and one has shown a step. How many first
-      cases must be proved separately, so that the step can take care of all others?
+    question: In each line a claim is to be proved for all natural numbers $n \ge 1$. The step is known for all $n$ for
+      which the smaller numbers in it are at least $1$. How many first cases must be proved separately, so that the step
+      can take care of all others?
     rows:
     - If it is true for $n - 1$, it is true for $n$.
     - If it is true for $n - 3$, it is true for $n$.
@@ -25,10 +26,12 @@ piles:
       3 \ge 1$, that is $n \ge 4$, so $1, 2, 3$ are left. In the third it needs $n - 2 \ge 1$, so $n \ge 3$, and $1$ and
       $2$ are left.
     lean:
-      status: open
+      status: certified
       path: lean/Arche/Drills/Items/NobodyInTheMiddle.lean
       declaration: Arche.Drills.Items.NobodyInTheMiddle.how_many_first_cases
-      scope: To be written.
+      scope: For each step, the least number of first cases that are enough for every claim about the numbers from 1 on,
+        and that exactly 1, or 1, 2, 3, or 1, 2 must be among them. The step is taken to be shown for every n for which
+        the smaller numbers it uses are at least 1.
   - id: dev.set.numbers.least.nobody-in-the-middle/powers-are-one
     marks: {purpose: first-cases, capability: explain, about: [set.numbers.least, set.numbers.false-all-equal], needs: [],
       world: natural numbers, load: 2, belief: 'If the first case and the general step look right, the proof is right.'}
@@ -46,10 +49,12 @@ piles:
       be right. For $n = 0$ the denominator is $2^{-1}$, and nothing has been supposed about this. So the step from $0$
       to $1$ fails, and all others rest on it.
     lean:
-      status: open
+      status: certified
       path: lean/Arche/Drills/Items/NobodyInTheMiddle.lean
       declaration: Arche.Drills.Items.NobodyInTheMiddle.powers_are_one
-      scope: To be written.
+      scope: The first and the third line are true, the fourth fails for n = 0 although what is supposed there is true,
+        and for n ≥ 1 it follows from what is supposed, said for every fraction x in place of 2. The last line would follow
+        from the step. That this makes the fourth line the first fault is read off from these facts.
   - id: dev.set.numbers.least.nobody-in-the-middle/four-and-seven
     marks: {purpose: first-cases, capability: apply, about: [set.numbers.least], needs: [], world: natural numbers, load: 2,
       belief: From some number on is the same as from the first one that can be paid on.}
@@ -66,16 +71,17 @@ piles:
       on. The number $17$ cannot be paid: $17$, $17 - 7 = 10$ and $17 - 14 = 3$ are not divisible by $4$. Those that cannot
       be paid are $1, 2, 3, 5, 6, 9, 10, 13, 17$.'
     lean:
-      status: open
+      status: certified
       path: lean/Arche/Drills/Items/NobodyInTheMiddle.lean
       declaration: Arche.Drills.Items.NobodyInTheMiddle.four_and_seven
-      scope: To be written.
+      scope: Both numbers, for amounts that are natural numbers, with the list of the nine amounts that cannot be paid.
+        The steps of the explanation are proved too.
 - name: tools
   title: The smallest and the way down
   show: 2
   place: after "make a smaller example from every example"
-  note: '*Stand at the smallest.* Below it everything is settled, and it is itself the first case that fails. Above it nothing
-    is known.'
+  note: '*Look for the smallest.* First ask whether there is one: can one always go lower? If there is one, ask what you
+    know about it, about the numbers below it, and about those above.'
   items:
   - id: dev.set.numbers.least.nobody-in-the-middle/has-a-least
     marks: {purpose: least-element, capability: recognise, about: [set.numbers.least], needs: [], world: sets of numbers,
@@ -101,10 +107,11 @@ piles:
       by $3$ and $12 - 9 = 3$. In the second one can go from each fraction to its half. In the third one can always subtract
       $1$.'
     lean:
-      status: open
+      status: certified
       path: lean/Arche/Drills/Items/NobodyInTheMiddle.lean
       declaration: Arche.Drills.Items.NobodyInTheMiddle.has_a_least
-      scope: To be written.
+      scope: All four options, with the least elements 8 and 3, and the reasons of the notes and of the explanation. Fractions
+        are the rational numbers.
   - id: dev.set.numbers.least.nobody-in-the-middle/smallest-counterexample
     marks: {purpose: least-element, capability: apply, about: [set.numbers.least], needs: [], world: natural numbers, load: 1,
       belief: From the first failure on a claim is always false.}
@@ -128,10 +135,12 @@ piles:
     explanation: It is false for $m$ and true for all smaller numbers, since otherwise a smaller number would be the smallest.
       Nothing is known about larger numbers. And $m$ may be $0$. Then there is no number before it.
     lean:
-      status: open
+      status: certified
       path: lean/Arche/Drills/Items/NobodyInTheMiddle.lean
       declaration: Arche.Drills.Items.NobodyInTheMiddle.smallest_counterexample
-      scope: To be written.
+      scope: All four options, where "certain" means true for every claim that is false for at least one number. Also that
+        such a smallest number exists, that the last option holds exactly if m is not 0, and that the claim can behave in
+        any way for the numbers larger than m.
 - name: below
   title: Must it end?
   show: 1
@@ -164,7 +173,9 @@ piles:
       In the second a red one becomes a blue one and then a red one again. In the fourth take out one red and put in two
       blue ones, then take out these two and put in one red one.
     lean:
-      status: open
+      status: certified
       path: lean/Arche/Drills/Items/NobodyInTheMiddle.lean
       declaration: Arche.Drills.Items.NobodyInTheMiddle.which_games_end
-      scope: To be written.
+      scope: 'All four options, for all bags: "must end" means that there is no endless sequence of moves. What the explanation
+        says goes down in the first and the third game, and the two moves that bring back the same bag in the second and
+        the fourth, are proved.'

@@ -483,7 +483,7 @@ with Fig("links", 70) as f:
 
 with Fig("sweets", 170) as f:
     X, Y = lambda b: 40 + 27 * b, lambda r: 128 - 36 * r
-    path = [(2, 1), (1, 5), (1, 4), (1, 3), (0, 7), (0, 6), (0, 5)]
+    path = [(3, 1), (2, 5), (2, 4), (1, 6), (1, 5), (0, 7), (0, 6), (0, 5)]
     assert all(v[0] < u[0] or (v[0] == u[0] and v[1] < u[1]) for u, v in zip(path, path[1:]))
     for r in range(4):
         for b in range(8):

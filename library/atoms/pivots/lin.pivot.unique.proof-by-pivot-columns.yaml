@@ -24,6 +24,20 @@ source:
   original: true
 references: []
 proves: lin.pivot.unique
+techniques:
+- atom: tech.let-the-conditions-force-it
+  citation: Row $i$ of $S$ is a combination of the rows of $R$, and its entries in the pivot columns are the coefficients.
+    They have to be $1$ at $i$ and $0$ elsewhere, so the row is $R_i$.
+  distance: 2
+  span:
+  - s2
+  - s3
+- atom: tech.kill-all-but-one
+  citation: To find $c_k$ in $v=c_1R_1+\cdots+c_rR_r$, one looks only at the pivot column of row $R_k$. All other
+    rows are 0 there, and the entry of $v$ is $c_k$.
+  distance: 1
+  span:
+  - s2
 requires:
 - atom: lin.pivot.first
   capability: apply

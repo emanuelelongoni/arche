@@ -82,6 +82,17 @@ annotations:
   packaging:
   - Direct; step 1 closes the case of a centre of order 4 by contradiction, and the end is a split into
     two cases by the square $b^2$.
+techniques:
+- atom: tech.work-in-a-quotient
+  citation: The centre $Z=\{e,z\}$ is divided out. The quotient of order $4$ is not cyclic, so all its squares are
+    trivial, and hence every square in $G$ is $e$ or $z$.
+  distance: 2
+  span: whole
+- atom: tech.compute-with-central-commutators
+  citation: Two elements that do not commute satisfy $vu=z\,uv$ with $z$ central. So $(uv)^2=z\,u^2v^2$, and this
+    ties together the squares on the three cosets of the centre.
+  distance: 2
+  span: whole
 relations:
 - relation: uses
   target: grp.cosets.quotient-by-centre-cyclic

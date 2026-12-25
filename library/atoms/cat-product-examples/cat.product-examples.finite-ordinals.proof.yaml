@@ -24,6 +24,13 @@ proves: cat.product-examples.finite-ordinals
 annotations:
   provenance:
   - 'Written by Archē for #498.'
+techniques:
+- atom: tech.compute-one-thing-in-two-ways
+  citation: Let $s$ be a product of $m$ and $n$. The functions from a set with one member to $s$ are counted twice.
+    There are $s$ functions $1 \to s$, and they match $mn$ pairs of functions, so $s = mn$.
+  distance: 2
+  span:
+  - only-product
 requires:
 - atom: cat.examples.finite-sets
   capability: apply

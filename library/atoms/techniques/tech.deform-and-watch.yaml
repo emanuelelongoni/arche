@@ -1,0 +1,117 @@
+id: tech.deform-and-watch
+kind: technique
+cluster: techniques
+status: draft
+title: Deform it and watch a number
+gist: Join the known case to the wanted one by a path. Watch a quantity on the way that cannot change, or whose change
+  is known.
+body: |-
+  *What one sees*
+
+  A number is wanted for something complicated: an integral, a count of zeros, a determinant. For a simple thing of the same kind the number is known. And the simple thing can be changed into the complicated one without a jump. The polynomial $z^5+tz+t$ is $z^5$ for $t=0$ and $z^5+z+1$ for $t=1$. How many of its zeros lie in the disc $\lvert z\rvert\le2$? For $z^5$ there are five, counted with their orders, and one may ask whether any can leave while $t$ grows.
+
+  *The move*
+
+  (a) Name the case that is known and the case that is wanted.
+
+  (b) Join them by a path with a parameter $t$. Often a straight line will do, $(1-t)\cdot$known$\,+\,t\cdot$wanted. Or let a bound of an integral grow, or multiply something by $t$.
+
+  (c) Choose a quantity $q(t)$ whose value at one end is known and whose value at the other end is wanted.
+
+  (d) Show how it changes. If its derivative is $0$, it is constant. If it is a whole number and depends continuously on $t$, it is constant too, by [[ana.cont.intermediate]]. If the derivative has one sign or is small, one gets an inequality.
+
+  (e) Compare the two ends.
+
+  The step to be found is (c). Begin with the number that is wanted and differentiate it along the path. If the result is not $0$, look for a second quantity whose change cancels the first. In (d) check that $q(t)$ is defined for every $t$ on the way, not only at the ends.
+
+  *The same move in different places*
+
+  | | The path | What is watched | How it changes |
+  |---|---|---|---|
+  | [[ana.integral.gaussian.proof-by-a-parameter|The area under the bell curve]] | the bound $x$ grows from $0$ to infinity | the square of $\int_0^xe^{-t^2}dt$, plus a second integral | the derivative is $0$ |
+  | [[ana.linearise.determinant.proof|The determinant of $\exp A$]] | $\exp(tA)$, from the identity to $\exp A$ | $\det(\exp(tA))\,e^{-t\operatorname{tr}A}$ | the derivative is $0$ |
+  | [[ana.complex.rouche.proof|Counting zeros in a disc]] | $f+tg$, from $f$ to $f+g$ | the number of zeros in the disc | continuous and a whole number |
+  | [[ana.forms.no-retraction.proof|A ball and its border]] | straight lines from each point $x$ to $r(x)$ | the integral of the determinant of the derivative | the derivative is $0$ |
+  | [[prob.limits.clt.proof-by-interpolation|Sums become normal]] | a mixture, from a normal variable to the scaled sum | the mean of a smooth bounded function of it | the derivative has size at most $r_n$, and $r_n\to0$ |
+  | [[comb.graphs.mantel.proof-by-moving-weights|Graphs without triangles]] | step by step, from equal weights to weights on two neighbours or one vertex | the sum of the products of the weights along the edges | it never becomes smaller |
+
+  The paths are simple ones. The invention lies in the third column. In the fourth row nothing is computed in the end. The two ends have different values, although nothing changes on the way, so the map $r$ does not exist.
+
+  *Where it fails*
+
+  *The quantity may be undefined on the way.* Count the zeros of $z-2t$ in the disc $\lvert z\rvert\le1$. For $t=0$ there is one, and for $t=1$ there is none. At $t=\frac12$ the zero $1$ lies on the circle, and there the integral that counts the zeros has no meaning. The condition $\lvert g\rvert<\lvert f\rvert$ on the circle in [[ana.complex.rouche]] excludes this.
+
+  *A whole number need not depend continuously on the path.* The equation $x^2+t=0$ has two real solutions for $t=-1$ and none for $t=1$. At $t=0$ the two meet, and then they are gone. The number of real solutions is not constant. For smooth proper maps between manifolds of the same dimension, with a connected target, something remains. The numbers of solutions for regular values are all even or all odd. See [[geo.manifolds.degree-two]].
+
+  *There may be no path.* The determinant of a real $2\times2$ matrix is a continuous function of its entries. So on each path from the matrix with the diagonal $1,-1$ to the identity it passes through $0$. Inside the invertible real matrices these two cannot be joined, and (b) fails. In a space with two separate points it fails for a simpler reason: see [[top.homotopy.false-retract.witness]].
+
+  *Not the same*
+
+  Ask where the parameter comes from. If the problem has it already, see [[tech.let-the-derivative-judge]]. If moves are prescribed and one asks what they can reach, see [[tech.find-an-invariant-of-the-moves]]. If a claim travels and not a number, see [[tech.open-and-closed]].
+
+  *Try it*
+
+  - [[ana.deriv.darboux]]: a derivative takes every value between two of its values, although it need not be continuous. What moves continuously from the tangent at $a$ to the tangent at $b$?
+  - [[ana.complex.fundamental-algebra]]: a polynomial of degree $n\ge1$ has a complex zero. On a large circle, which simpler function is a good beginning, and which whole number is watched?
+  - [[ana.control.routh-hurwitz]], part (b): two polynomials of different degree are stable together. What could go wrong on the way from one to the other, and where does the additional zero go?
+source:
+  path: library/techniques/README.md
+  original: true
+references:
+- ana.complex.fundamental-algebra
+- ana.complex.rouche
+- ana.complex.rouche.proof
+- ana.cont.intermediate
+- ana.control.routh-hurwitz
+- ana.deriv.darboux
+- ana.forms.no-retraction.proof
+- ana.integral.gaussian.proof-by-a-parameter
+- ana.linearise.determinant.proof
+- comb.graphs.mantel.proof-by-moving-weights
+- geo.manifolds.degree-two
+- prob.limits.clt.proof-by-interpolation
+- tech.find-an-invariant-of-the-moves
+- tech.let-the-derivative-judge
+- tech.open-and-closed
+- top.homotopy.false-retract.witness
+grain: strategy
+parts:
+- id: cue
+  title: What one sees
+- id: method
+  title: The move
+- id: places
+  title: The same move in different places
+- id: fails
+  title: Where it fails
+- id: near
+  title: Not the same
+- id: try
+  title: Try it
+details:
+  id: tech.deform-and-watch
+  name: Deform it and watch a number
+  cue: There is a case that one knows and a case that one wants, and one can pass from one to the other little by little.
+  move: Join the known case to the wanted one by a path. Watch a quantity on the way that cannot change, or whose change
+    is known.
+  near:
+  - tech.let-the-derivative-judge
+  - tech.open-and-closed
+  - tech.find-an-invariant-of-the-moves
+  - tech.compute-one-thing-in-two-ways
+relations:
+- relation: confusable-with
+  target: tech.let-the-derivative-judge
+  reason: There the variable belongs to the problem, and one compares two expressions on an interval. Here the path is
+    invented, only to join two things.
+- relation: confusable-with
+  target: tech.open-and-closed
+  reason: There a claim is carried from place to place. Here a number is carried along, and it is known at one end.
+- relation: confusable-with
+  target: tech.find-an-invariant-of-the-moves
+  reason: There the moves are given, and the invariant shows that some things cannot be reached. Here one chooses the
+    path, and one knows that it arrives.
+- relation: confusable-with
+  target: tech.compute-one-thing-in-two-ways
+  reason: There one object is counted twice. Here there are two objects, and the path between them shows that a number
+    is the same for both.

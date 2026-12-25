@@ -2,15 +2,94 @@ id: tech.find-an-invariant-of-the-moves
 kind: technique
 cluster: techniques
 status: draft
-body: When an object is reduced to a normal form by allowed moves, find a quantity that no move changes
-  and read the normal form off it; this proves the normal form unique.
+title: Find what no move changes
+gist: Find a quantity that no single move changes. If it differs at the start and at the goal, no sequence of moves leads
+  there.
+body: |-
+  *What one sees*
+
+  There is a position, and there are rules for changing it. The rules may be used as often as one likes. One tries for a long time and does not reach the goal. This proves nothing, because one has not tried every way. One sign: every piece that is laid on a chessboard covers one white and one black square. Another sign: a pair of numbers is replaced again and again by a simpler pair.
+
+  *The move*
+
+  (a) List all kinds of moves.
+
+  (b) Find a quantity that one move does not change. It may be a number, a colour, a remainder or a set.
+
+  (c) Check this for each kind of move, from any position in which the move is allowed.
+
+  (d) Compare the start with the goal. If the values differ, the goal cannot be reached.
+
+  (e) If nothing useful stays the same, look for a quantity that changes in a controlled way. If it can never grow, no larger value is reached. If a move changes it by at most one, at least as many moves are needed as the two values differ by. If a move changes it by exactly one, the number of moves is even or odd exactly as this difference is.
+
+  The hard step is (b). Look at a single move and ask what it takes away and what it puts there. Give weights to the pieces so that the two balance.
+
+  *The same move in different places*
+
+  | | One step | What is watched | What follows |
+  |---|---|---|---|
+  | [[comb.games.dominoes.proof|A chessboard without two opposite corners]] | one domino is laid | free white minus free black squares: unchanged | it is $2$ or $-2$, never $0$ |
+  | [[nt.division.euclid.proof|The greatest common divisor]] | $(a,b)$ becomes $(b,r)$, with the remainder $r$ | the common divisors: unchanged | at the end they are the divisors of one number |
+  | [[top.knots.trefoil.proof|A knot that cannot be undone]] | a small change of the drawing | the number of [[top.knots.colouring|$3$-colourings]]: unchanged | $9$ for the trefoil, $3$ for the circle |
+  | [[logic.sentences.soundness.proof|What cannot be derived]] | a rule of derivation is used | truth: true premises give a true conclusion | without assumptions no contradiction is derived |
+  | [[comb.games.soldiers.proof|Pegs that jump upwards]] | one peg jumps over another | the sum of weights: never grows | it begins below $1$, and the goal weighs $1$ |
+  | [[grp.permutations.adjacent-length-is-inversions.proof-each-adjacent-swap-moves-the-inversion-count-by-one|Sorting by swaps of neighbours]] | two neighbours change places | the pairs in wrong order: one more or one less | at least as many swaps as such pairs |
+
+  In every row one looks at one step only, and the conclusion holds for sequences of any length. In the first three rows the quantity stays the same, and in the fourth truth is never lost. In the fifth the quantity can only stay or fall, and in the last it moves by exactly one.
+
+  *Where it fails*
+
+  *Equal values do not show that the goal can be reached.* Take away from a chessboard the two neighbours of one corner, and two squares of the other colour far from it. Then $30$ white and $30$ black squares are left. But the corner has no neighbour any more, and no domino can cover it. See [[comb.games.false-colours.witness]].
+
+  *A bound for the number of steps need not be reached.* Sort $3,2,1$ by swaps of neighbours. A swap moves two numbers, so it changes the number of wrongly placed ones by at most two. Here two are in a wrong place. This shows only that one swap is needed. In fact three are needed, because all three pairs are in the wrong order.
+
+  *Not the same*
+
+  Is there a sequence of steps at all? If two groups are given and nothing moves, see [[tech.distinguish-by-an-invariant]]. Is the question whether the steps come to an end? Then see [[tech.iterate-until-the-chain-stabilises]]. If only even and odd matter, see [[tech.track-a-parity-invariant]].
+
+  *Try it*
+
+  Say first what one move is. Then look for the quantity.
+
+  - [[comb.games.fifteen]]: can the tiles $14$ and $15$ alone be exchanged? Two things change in every move. Which?
+  - [[comb.games.solitaire]]: where can the last peg be? One quantity is not enough. Why do two suffice?
+  - [[lin.rank.equivalence]]: when can one matrix be changed into another by invertible factors on both sides? Here the quantity also shows what can be reached. What else is needed for this?
 source:
   path: lessons/groups/abelian/proposals.yaml
+references:
+- comb.games.dominoes.proof
+- comb.games.false-colours.witness
+- comb.games.fifteen
+- comb.games.soldiers.proof
+- comb.games.solitaire
+- grp.permutations.adjacent-length-is-inversions.proof-each-adjacent-swap-moves-the-inversion-count-by-one
+- lin.rank.equivalence
+- logic.sentences.soundness.proof
+- nt.division.euclid.proof
+- tech.distinguish-by-an-invariant
+- tech.iterate-until-the-chain-stabilises
+- tech.track-a-parity-invariant
+- top.knots.colouring
+- top.knots.trefoil.proof
+grain: strategy
+parts:
+- id: cue
+  title: What one sees
+- id: method
+  title: The move
+- id: places
+  title: The same move in different places
+- id: fails
+  title: Where it fails
+- id: near
+  title: Not the same
+- id: try
+  title: Try it
 details:
   id: tech.find-an-invariant-of-the-moves
-  name: Find an invariant of the moves
-  move: When an object is reduced to a normal form by allowed moves, find a quantity that no move changes
-    and read the normal form off it; this proves the normal form unique.
+  name: Find what no move changes
+  move: Find a quantity that no single move changes. If it differs at the start and at the goal, no sequence of moves
+    leads there.
   instances:
   - grp.abelian.smith-normal-form-unique.proof-minors-unchanged
   - grp.abelian.index-is-determinant.proof-from-the-smith-form
@@ -18,11 +97,9 @@ details:
   near:
   - tech.track-a-parity-invariant
   - tech.distinguish-by-an-invariant
-requires:
-- atom: grp.order.generated-equivalence
-  capability: read
-  reason: Explains why preservation under one allowed move implies preservation across the induced equivalence.
-references: []
+  - tech.iterate-until-the-chain-stabilises
+  - tech.send-it-through-a-map
+  cue: One may take steps of certain kinds for ever, and wants to know what cannot be reached.
 relations:
 - relation: catalogue-instance
   target: grp.abelian.index-is-determinant.proof-from-the-smith-form
@@ -34,8 +111,16 @@ relations:
   target: x.grp.abelian.smith-normal-form.20
   reason: The technique author lists this mathematical unit as an instance of the move.
 - relation: confusable-with
-  target: tech.distinguish-by-an-invariant
-  reason: The technique catalogue identifies these moves as easily confused.
-- relation: confusable-with
   target: tech.track-a-parity-invariant
-  reason: The technique catalogue identifies these moves as easily confused.
+  reason: There the quantity is always even or odd. It is the smallest case of this move.
+- relation: confusable-with
+  target: tech.distinguish-by-an-invariant
+  reason: There nothing is moved. One compares two finished things by something that every isomorphism keeps.
+- relation: confusable-with
+  target: tech.iterate-until-the-chain-stabilises
+  reason: There a quantity that falls in each step shows that the steps must end. Here the quantity shows where they
+    cannot lead.
+- relation: confusable-with
+  target: tech.send-it-through-a-map
+  reason: There one map is applied once to one equation. Here a value is followed through a sequence of steps of any
+    length.

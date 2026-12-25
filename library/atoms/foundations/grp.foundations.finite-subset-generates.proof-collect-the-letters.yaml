@@ -35,6 +35,17 @@ annotations:
   - '[[grp.foundations.generated-subgroup]] (part 2), [[grp.foundations.check-on-generators]] (part 1), [[grp.foundations.generating-set]].'
   packaging:
   - Direct; part 2 chooses an object of least size.
+techniques:
+- atom: tech.check-on-generators
+  citation: To see that a finite part $F$ of $X$ generates $G$, it is enough to reach the finitely many generators
+    $g_i$. Each is a word in $X$, and $F$ is the set of letters in these words.
+  distance: 2
+  span: whole
+- atom: tech.reduce-to-finitely-many
+  citation: The set $X$ may be infinite, but only finitely many generators $g_i$ have to be reached. Each is a word
+    in $X$, and the finitely many letters of these words already generate $G$.
+  distance: 1
+  span: whole
 requires:
 - atom: grp.foundations.generated-subgroup
   capability: apply

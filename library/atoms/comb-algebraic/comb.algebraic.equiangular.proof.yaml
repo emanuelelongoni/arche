@@ -33,6 +33,12 @@ hypotheses:
 - hypothesis: The lines are different.
   used_in:
   - s1
+techniques:
+- atom: tech.too-many-for-the-dimension
+  citation: Each line becomes the matrix $vv^T$ of the projection onto it. The equal angles make these matrices
+    independent, and the symmetric matrices have the dimension $\frac{n(n+1)}2$.
+  distance: 1
+  span: whole
 lean:
   path: lean/Arche/Lessons/CountingAlgebra/Equiangular.lean
   declaration: Arche.Lessons.CountingAlgebra.Equiangular.bound

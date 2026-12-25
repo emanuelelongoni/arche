@@ -19,6 +19,12 @@ body: |-
 source:
   path: library/evidence/roman-index-groups.md
 proves: grp.permutations.alternating-exact-transitivity
+techniques:
+- atom: tech.correct-it-by-a-known-element
+  citation: A permutation $\pi$ that sends the given points to the given targets may be odd. Following it by the
+    exchange of the two targets that are left over makes it even and does not disturb the others.
+  distance: 1
+  span: whole
 lean:
   path: lean/Arche/Lessons/Permutations/AlternatingTransitivity.lean
   declaration: Arche.Lessons.Permutations.AlternatingTransitivity.exact_transitivity

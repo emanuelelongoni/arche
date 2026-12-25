@@ -1,0 +1,134 @@
+owner: dev.lin.canonical.chains.impossible-ranks
+piles:
+- name: rows
+  title: Reading rows
+  show: 2
+  place: before "From which end?"
+  note: '*Draw the rows.* One dot for each vector of the basis. A push takes the first dot of each row away from what can
+    be reached. Then every rank is a number of dots.'
+  items:
+  - id: dev.lin.canonical.chains.impossible-ranks/ranks-from-rows
+    marks: {purpose: ranks-from-chains, capability: apply, about: [lin.operator.chain-lengths], needs: [], world: nilpotent
+        operators, load: 1}
+    form: numbers
+    question: A chain of length $m$ of an operator $N$ is a list $v, Nv, \dots, N^{m-1}v$ of vectors that are not $0$, with
+      $N^mv = 0$. An operator $N$ has a basis made of three chains, of lengths $4$, $2$ and $2$. Find the ranks of $N$,
+      $N^2$ and $N^3$.
+    rows:
+    - $N$
+    - $N^2$
+    - $N^3$
+    answer:
+    - 5
+    - 2
+    - 1
+    explanation: The $k$-th power reaches all dots but the first $k$ of each row. From rows with $4, 2, 2$ dots there remain
+      $3 + 1 + 1 = 5$, then $2$, then $1$.
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/ImpossibleRanks.lean
+      declaration: Arche.Drills.Items.ImpossibleRanks.ranks_from_rows
+      scope: To be written.
+  - id: dev.lin.canonical.chains.impossible-ranks/kernel-of-square
+    marks: {purpose: ranks-from-chains, capability: apply, about: [lin.operator.chain-lengths], needs: [], world: nilpotent
+        operators, load: 1}
+    form: numbers
+    question: A chain of length $m$ of an operator $N$ is a list $v, Nv, \dots, N^{m-1}v$ of vectors that are not $0$, with
+      $N^mv = 0$. An operator $N$ has a basis made of three chains, of lengths $4$, $2$ and $1$. What is the dimension of
+      the kernel of $N^2$?
+    answer: 5
+    explanation: '$N^2$ kills the last two dots of each row, and the whole row if it is shorter: $2 + 2 + 1 = 5$. Or count
+      what is left: $N^2$ has rank $2$, and $7 - 2 = 5$.'
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/ImpossibleRanks.lean
+      declaration: Arche.Drills.Items.ImpossibleRanks.kernel_of_square
+      scope: To be written.
+- name: lengths
+  title: From ranks to chains
+  show: 2
+  place: before "Which chain has a complement?"
+  note: '*Write the losses in a line.* Under the ranks $7, 4, 2, 1, 0$ write $3, 2, 1, 1$. These are the numbers of rows
+    with at least one, two, three, four dots.'
+  items:
+  - id: dev.lin.canonical.chains.impossible-ranks/find-the-lengths
+    marks: {purpose: chains-from-ranks, capability: apply, about: [lin.operator.chain-lengths], needs: [], world: nilpotent
+        operators, load: 2}
+    form: numbers
+    question: A chain of length $m$ of an operator $N$ is a list $v, Nv, \dots, N^{m-1}v$ of vectors that are not $0$, with
+      $N^mv = 0$. A nilpotent operator on a space of dimension $9$ has $\operatorname{rank}N = 5$, $\operatorname{rank}N^2
+      = 2$ and $N^3 = 0$. It has a basis made of chains. How many chains have length $1$, length $2$ and length $3$?
+    rows:
+    - length $1$
+    - length $2$
+    - length $3$
+    answer:
+    - 1
+    - 1
+    - 2
+    explanation: 'The ranks $9, 5, 2, 0$ lose $4, 3, 2$. So there are $4$ chains, $3$ of them have at least length $2$,
+      and $2$ have at least length $3$. So one has length $1$, one has length $2$, and two have length $3$. Check: $1 +
+      2 + 6 = 9$.'
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/ImpossibleRanks.lean
+      declaration: Arche.Drills.Items.ImpossibleRanks.find_the_lengths
+      scope: To be written.
+  - id: dev.lin.canonical.chains.impossible-ranks/possible-ranks
+    marks: {purpose: which-ranks-occur, capability: explain, about: [lin.operator.chain-lengths, lin.operator.nilpotent-form],
+      needs: [], world: nilpotent operators, load: 3, belief: Every list of falling ranks belongs to some operator.}
+    form: choice
+    many: true
+    question: For which of these lists is there a nilpotent operator $N$ on a space of dimension $6$ for which $\operatorname{rank}N$,
+      $\operatorname{rank}N^2$, $\operatorname{rank}N^3$ are these numbers, in this order?
+    options:
+    - $4, 2, 0$
+    - $4, 1, 0$
+    - $5, 3, 2$
+    - $3, 2, 1$
+    - $4, 2, 2$
+    answer:
+    - 0
+    - 3
+    explanation: 'Write the losses, beginning from $6$. They may never grow, and as long as the rank is not $0$ they are
+      at least $1$. The first list loses $2, 2, 2$: two chains of length $3$. The second loses $2, 3, 1$, which grows. The
+      third loses $1, 2, 1$. The fourth loses $3, 1, 1$, and one more step must lose the last dimension: chains of lengths
+      $4, 1, 1$. The fifth stops at the rank $2$, but for a nilpotent operator the rank falls until it is $0$.'
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/ImpossibleRanks.lean
+      declaration: Arche.Drills.Items.ImpossibleRanks.possible_ranks
+      scope: To be written.
+- name: complement
+  title: Chains with a complement
+  show: 1
+  place: before the last proof
+  note: '*The longest can go first.* A complement that the operator keeps may be missing for a chain, if a longer one ends
+    in the same vector.'
+  items:
+  - id: dev.lin.canonical.chains.impossible-ranks/which-line-splits-off
+    marks: {purpose: kept-complements, capability: explain, about: [lin.operator.nilpotent-form], needs: [], world: nilpotent
+        operators, load: 3, belief: Every vector in the kernel spans a line that splits off.}
+    form: choice
+    many: true
+    question: Let $N$ be the operator on a space with the basis $a, b, c, d$ that sends $a$ to $b$, $b$ to $c$, and $c$
+      and $d$ to $0$. For which of these vectors $u$ is there a subspace $W$ with $N(W) \subseteq W$ such that the whole
+      space is the direct sum of $W$ and the line of $u$?
+    options:
+    - $c$
+    - $d$
+    - $c + d$
+    - $b$
+    answer:
+    - 1
+    - 2
+    explanation: For $d$ take $W$ with the basis $a, b, c$. The same $W$ serves for $c + d$. For $c$ and for $b$ there is
+      none. Such a $W$ would have dimension $3$. The kernel of $N^2$ has the basis $b, c, d$ and contains both vectors,
+      so $W$ is another space of dimension $3$ and contains an $x = \alpha a + \beta b + \gamma c + \delta d$ with $\alpha
+      \ne 0$. Then $N^2x = \alpha c$ and $Nx = \alpha b + \beta c$ lie in $W$. So $c$ and $b$ lie in $W$, and neither line
+      meets $W$ only in $0$.
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/ImpossibleRanks.lean
+      declaration: Arche.Drills.Items.ImpossibleRanks.which_line_splits_off
+      scope: To be written.

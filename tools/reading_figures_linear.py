@@ -1360,3 +1360,39 @@ if reading("dev.lin.tensors.rings.cube-and-tetrahedron"):
         f.text(128, 34, "=")
         f.text(182, 34, "_m_ ⊗ _r_ _n_")
         f.path("M64 44Q122 76 190 46", "h")
+
+if reading("dev.lin.canonical.primary.four-derivatives"):
+    # Left: two kept lines and one vector with a part on each. Right: the shear, both lines are one.
+    with Fig("shear", 158) as f:
+        O, s = (62, 100), 13
+        a, b = (1.0, 0.25), (0.45, 1.0)
+        at = lambda c, d: (O[0] + s * (c * a[0] + d * b[0]), O[1] - s * (c * a[1] + d * b[1]))
+        f.line(*at(-3.6, 0), *at(4, 0)); f.line(*at(0, -3.2), *at(0, 5.6))
+        x, y, v = at(3, 0), at(0, 4), at(3, 4)
+        f.line(*x, *v, "h"); f.line(*y, *v, "h")
+        for q in (x, y): f.dot(*q, "b")
+        f.dot(*v); f.dot(*O, "a", 3)
+        f.text(v[0] + 11, v[1] + 4, "_v_"); f.text(x[0] + 6, x[1] + 18, "_x_"); f.text(y[0] - 12, y[1] + 2, "_y_")
+        P = (190, 100)
+        f.line(132, 100, 248, 100)
+        f.dot(*P, "a", 3)
+        w = (P[0] + 6, P[1] - 48)
+        f.dot(*w); f.arrow(*w, w[0] + 48, w[1]); f.dot(w[0] + 48, w[1], "b")
+        f.text(w[0] - 11, w[1] + 4, "_v_"); f.text(w[0] + 48, w[1] - 10, "_Tv_")
+
+if reading("dev.lin.canonical.chains.impossible-ranks"):
+    ROWS = (("_x_²", "2_x_", "2"), ("_xy_", "_y_"), ("_y_²",))
+    with Fig("rows", 142) as f:
+        for i, names in enumerate(ROWS):
+            for j, name in enumerate(names):
+                x, y = 48 + 72 * j, 30 + 46 * i
+                f.dot(x, y, "b" if j == 0 else "a")
+                f.text(x, y + 20, name)
+                f.arrow(x, y, x + 60, y)
+    with Fig("end", 74) as f:
+        for j, name in enumerate(("_v_", "_Nv_", "_N_²_v_")):
+            x = 46 + 64 * j
+            f.dot(x, 26, "b" if j == 2 else "a")
+            f.text(x, 50, name)
+            if j < 2: f.arrow(x, 26, x + 64, 26)
+        f.text(214, 31, "_φ_ = 1")

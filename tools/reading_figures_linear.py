@@ -1,0 +1,205 @@
+"""Draw the figures of the readings on linear algebra. Positions are computed from the mathematics.
+
+    python3 tools/reading_figures_linear.py [name of a reading, or a part of it]
+"""
+import math
+import sys
+
+import drill_figures as df
+
+DEVS = df.HERE.parents[2] / "library/developments"
+Fig, n1 = df.Fig, df.n1
+WANTED = sys.argv[1] if len(sys.argv) > 1 else ""
+
+
+def reading(dev):
+    """Draw into this reading's folder. False if another reading was asked for."""
+    df.HERE = DEVS / dev / "figures"
+    df.HERE.mkdir(parents=True, exist_ok=True)
+    return WANTED in dev
+
+
+def good(x, y, n, mod=None):
+    """The first n terms of the list in which each term is the sum of the two before."""
+    a = [x, y]
+    while len(a) < n:
+        a.append(a[-1] + a[-2] if mod is None else (a[-1] + a[-2]) % mod)
+    return a
+
+
+if reading("dev.lin.spaces.laws.adding-and-scaling"):
+    # The list 1, 2, 3, 5, ... as 1E + 2F, each term a bar of two parts.
+    with Fig("stack", 176) as f:
+        E, F, S = good(1, 0, 8), good(0, 2, 8), good(1, 2, 8)
+        h, y0 = 3.9, 150
+        for i, (a, b, c) in enumerate(zip(E, F, S)):
+            assert a + b == c
+            x = 22 + 27 * i
+            if a:
+                f.raw(f'<rect class="a" x="{x}" y="{n1(y0 - a * h)}" width="17" height="{n1(a * h)}"/>')
+            if b:
+                f.raw(f'<rect class="b" x="{x}" y="{n1(y0 - c * h)}" width="17" height="{n1(b * h)}"/>')
+            f.text(x + 8.5, y0 + 17, str(c))
+        f.line(14, y0, 240, y0, "h")
+
+    # Four parts of the plane: a line through 0, a line beside 0, a quarter, two lines.
+    with Fig("four", 218) as f:
+        for k, (cx, cy) in enumerate(((66, 50), (190, 50), (66, 158), (190, 158))):
+            f.line(cx - 46, cy, cx + 46, cy, "h"); f.line(cx, cy - 42, cx, cy + 42, "h")
+            if k == 0:
+                f.line(cx - 44, cy + 22, cx + 44, cy - 22, "l")
+            if k == 1:
+                f.line(cx - 44, cy + 6, cx + 44, cy - 38, "l")
+            if k == 2:
+                f.box(cx, cy - 42, 46, 42, "wash", r=0); f.line(cx, cy, cx + 46, cy); f.line(cx, cy - 42, cx, cy)
+            if k == 3:
+                f.line(cx - 46, cy, cx + 46, cy); f.line(cx, cy - 42, cx, cy + 42)
+            f.dot(cx, cy, "a" if k != 1 else "c", 3.6)
+            f.text(cx - 44, cy - 32, str(k + 1), size=12)
+
+    # v -> v + v among the four hours, and among the four pairs.
+    with Fig("doubles", 150) as f:
+        at = {0: (62, 42), 1: (102, 82), 2: (62, 122), 3: (22, 82)}
+        for v, (x, y) in at.items():
+            w = 2 * v % 4
+            f.loop(x, y - 7) if w == v else f.arrow(x, y, *at[w], cut=(12, 12))
+            f.text(x, y + 5, str(v))
+        at = {(0, 0): (192, 50), (1, 0): (148, 118), (0, 1): (192, 128), (1, 1): (236, 118)}
+        for v, (x, y) in at.items():
+            w = tuple(2 * i % 2 for i in v)
+            f.loop(x, y - 7) if w == v else f.arrow(x, y, *at[w], cut=(12, 13))
+            f.text(x, y + 5, f"{v[0]}, {v[1]}")
+
+    # Real multiples of 1 + i/2, and the plane of all complex multiples.
+    with Fig("halo", 150) as f:
+        ox, oy, u = 118, 84, 44
+        f.box(12, 8, 232, 134, "wash", r=14)
+        f.line(16, oy, 240, oy, "h"); f.line(ox, 12, ox, 138, "h")
+        P = lambda z: (ox + u * z.real, oy - u * z.imag)
+        z = 1 + .5j
+        f.line(*P(-2.2 * z), *P(2.6 * z), "l")
+        for r in (-2, -1, 0, 1, 2):
+            f.dot(*P(r * z), "a", 3.6)
+        x, y = P(z); f.text(x + 4, y + 17, "1 + ½_i_", "start", 12)
+        x, y = P(1j * z); f.dot(x, y, "b", 4); f.text(x - 8, y - 3, "_i_ times it", "end", 12)
+
+    # The powers of 8 among the remainders by 11, on a circle.
+    with Fig("round", 208) as f:
+        p = [pow(8, k, 11) for k in range(10)]
+        assert pow(8, 10, 11) == 1 and len(set(p)) == 10 and all((p[k] + p[(k + 1) % 10]) % 11 == p[(k + 2) % 10] for k in range(10))
+        P = lambda k: (128 + 78 * math.sin(math.pi * k / 5), 106 - 78 * math.cos(math.pi * k / 5))
+        for k in range(10):
+            f.arrow(*P(k), *P(k + 1), bend=-6, k="h", cut=(13, 13))
+            f.text(P(k)[0], P(k)[1] + 5, str(p[k]))
+        f.text(128, 111, "times 8", size=12)
+
+
+if reading("dev.lin.spaces.span.what-is-reached"):
+    # Three lamps, and the switches between them.
+    with Fig("lamps", 176) as f:
+        P = [(128, 30), (212, 140), (44, 140)]
+        for (i, j), s, (dx, dy) in (((0, 1), "_a_", (18, -4)), ((1, 2), "_b_", (0, 21)), ((0, 2), "_c_", (-18, -4))):
+            (x, y), (u, v) = P[i], P[j]
+            f.line(x, y, u, v)
+            mx, my = (x + u) / 2, (y + v) / 2
+            f.box(mx - 9, my - 6, 18, 12, "wash", r=4)
+            f.text(mx + dx, my + dy, s)
+        for x, y in P:
+            f.dot(x, y, "c", 11)
+        f.text(128, 35, "1", size=12); f.text(212, 145, "2", size=12); f.text(44, 145, "3", size=12)
+
+    # The eight states; dark the ones with an even number of lit lamps.
+    with Fig("cube", 204) as f:
+        ex, ey, ez = (92, 14), (44, -36), (0, -92)
+        P = lambda v: (44 + sum(c * e[0] for c, e in zip(v, (ex, ey, ez))), 152 + sum(c * e[1] for c, e in zip(v, (ex, ey, ez))))
+        V = [(x, y, z) for x in (0, 1) for y in (0, 1) for z in (0, 1)]
+        for v in V:
+            for i in range(3):
+                if not v[i]:
+                    w = tuple(c + (k == i) for k, c in enumerate(v))
+                    f.line(*P(v), *P(w), "h")
+        reached = {tuple((p * a + q * b) % 2 for a, b in zip((1, 1, 0), (0, 1, 1))) for p in (0, 1) for q in (0, 1)}
+        assert reached == {v for v in V if sum(v) % 2 == 0} and (1, 0, 1) in reached
+        name = {(0, 0, 0): "0", (1, 1, 0): "_a_", (0, 1, 1): "_b_", (1, 0, 1): "_c_"}
+        for v in V:
+            x, y = P(v)
+            f.dot(x, y, "a" if v in reached else "c", 5.4)
+            if v in name:
+                f.text(x + (-13 if v == (0, 0, 0) else 14), y + (6 if v != (0, 1, 1) else -4), name[v])
+        x, y = P((1, 0, 0)); f.text(x + 6, y + 21, "(1, 0, 0)", size=12)
+
+    def lines(f, o, dirs, reach=1.0):
+        for d in dirs:
+            f.line(o[0] - reach * d[0], o[1] + reach * d[1], o[0] + reach * d[0], o[1] - reach * d[1], "h")
+
+    with Fig("cross", 172) as f:
+        o, u, w = (112, 100), (84, 14), (22, 62)
+        lines(f, o, ((118, 118 / 6), (22 * 1.35, 62 * 1.35)), 1)
+        q = (u[0] + w[0], u[1] + w[1]); at = lambda v: (o[0] + v[0], o[1] - v[1])
+        f.line(*at(u), *at(q), "h"); f.line(*at(w), *at(q), "h")
+        for v, s, (dx, dy) in ((u, "_u_", (4, 19)), (w, "_w_", (-15, 3)), (q, "_u_ + _w_", (-2, -11))):
+            f.arrow(*o, *at(v), cut=(0, 5)); f.dot(*at(v), "a" if v != q else "b"); f.text(at(v)[0] + dx, at(v)[1] + dy, s)
+        f.dot(*o, "a", 3.4)
+        f.text(18, 134, "_U_"); f.text(76, 150, "_W_")
+
+    with Fig("trap", 176) as f:
+        o, s = (90, 128), 92
+        for d in ((s * 1.35, 0), (0, s * 1.2), (s * 1.15, s * 1.15)):
+            f.line(o[0] - .3 * d[0], o[1] + .3 * d[1], o[0] + d[0], o[1] - d[1], "h")
+        f.line(o[0] + s, o[1], o[0] + s, o[1] - s, "h"); f.line(o[0], o[1] - s, o[0] + s, o[1] - s, "h")
+        for v, k in (((s, 0), "c"), ((0, s), "c"), ((s, s), "a")):
+            f.dot(o[0] + v[0], o[1] - v[1], k)
+        f.dot(*o, "a", 3.4)
+        f.text(o[0] + s, o[1] + 20, "_w_"); f.text(o[0] - 14, o[1] - s + 5, "_x_"); f.text(o[0] + s + 14, o[1] - s + 12, "_w_ + _x_", "start")
+        f.text(226, 145, "_W_"); f.text(74, 20, "_X_"); f.text(50, 154, "_U_")
+
+
+if reading("dev.lin.spaces.solutions.one-and-all"):
+    # The pond that doubles and loses 100, begun with 101, 100 and 99.
+    with Fig("fish", 190) as f:
+        X, Y = (lambda n: 34 + 25 * n), (lambda a: 158 - .54 * a)
+        f.line(28, Y(0), 246, Y(0), "h")
+        for c, k in ((1, "b"), (0, "a"), (-1, "c")):
+            a, pts = 100 + c, []
+            for n in range(8):
+                assert a == 100 + c * 2 ** n
+                pts.append((X(n), Y(max(a, 0))))
+                a = 2 * a - 100
+            f.path("M" + "L".join(f"{n1(x)} {n1(y)}" for x, y in pts), "h")
+            for x, y in pts:
+                f.dot(x, y, k, 3.6)
+        for n in (0, 7):
+            f.text(X(n), Y(0) + 18, str(n))
+        f.text(X(3.5), Y(0) + 18, "years", size=12)
+        f.text(X(5) + 6, Y(166), "from 101", "end", 12); f.text(X(7) + 8, Y(100) + 5, "100", "start", 12); f.text(X(4.6), Y(30), "from 99", "end", 12)
+
+    # A map from the plane to a line: the solutions for each value lie on parallels.
+    with Fig("parallel", 200) as f:
+        d, s = (96, 28), 30
+        for k in range(-1, 3):
+            y0 = 96 - k * s
+            f.line(118 - d[0], y0 + d[1], 118 + d[0], y0 - d[1], "l" if k == 0 else "h")
+            if k:
+                x = -40 + 26 * k
+                f.dot(118 + x, y0 - x * d[1] / d[0], "b", 4)
+        f.dot(118, 96, "a", 4.4); f.text(118, 117, "0")
+        f.text(220, 72, "ker _T_", "start", 12)
+        f.text(128, 168, "every parallel is the set of", size=12); f.text(128, 184, "solutions for one right side", size=12)
+
+    # ln|x| and the same with another constant to the right of 0.
+    with Fig("pieces", 176) as f:
+        P = lambda x, y: (128 + 36 * x, 92 - 26 * y)
+        f.line(12, 92, 244, 92, "h"); f.line(128, 10, 128, 166, "h")
+        def curve(sign, c, k):
+            xs = [math.exp(-2.6 + c * 0 + i * (math.log(3.1) + 2.6) / 60) for i in range(61)]
+            f.path("M" + "L".join("{} {}".format(*map(n1, P(sign * x, math.log(x) + c))) for x in xs if -2.8 < math.log(x) + c < 3), k)
+        curve(-1, 0, "l"); curve(1, 0, "l"); curve(1, 1.4, "h")
+        f.text(20, 58, "ln |_x_|", "start", 12); f.text(196, 82, "ln |_x_|", "start", 12); f.text(150, 28, "ln |_x_| + _C_", "start", 12)
+
+    # The hours with 4x = 8 on a clock with twelve hours.
+    with Fig("clock", 178) as f:
+        P = lambda k, r: (128 + r * math.sin(math.pi * k / 6), 88 - r * math.cos(math.pi * k / 6))
+        f.raw('<circle class="h" fill="none" cx="128" cy="88" r="62"/>')
+        for k in range(12):
+            f.dot(*P(k, 62), "a" if 4 * k % 12 == 8 else "b" if 4 * k % 12 == 0 else "c", 5.2 if 4 * k % 12 in (0, 8) else 3)
+            f.text(P(k, 78)[0], P(k, 78)[1] + 5, str(k), size=12.5)

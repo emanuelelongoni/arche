@@ -10,6 +10,7 @@ readings:
   - id: what-distances-say
     question: What can be said with distances alone?
     role: spine
+    exists: dev.ana.near.limits.distances-alone
     answer: >-
       Where a sequence settles, whether its members settle among themselves, and how a map treats points that are close together. A map can promise this at each point, everywhere at once, or in proportion. These are three different
       promises, and each is what one kind of argument needs.
@@ -29,8 +30,11 @@ readings:
       refutes: [ana.near.false-cauchy-kept, ana.near.false-lipschitz]
     leads:
       nearness/what-lengths-say: Some distances come from a length of vectors.
-      opens/what-open-sets-keep: Two distances with the same limits have the same open sets. This is a theorem, [[ana.near.same-limits]], and there one keeps the open sets and forgets the distance.
-      hasse/what-p-adic-number: The distance of the opening, for any prime in the place of 2, leads to new numbers.
+      opens/what-open-sets-keep: Two distances with the same limits have the same open sets. What remains if one keeps the open sets and forgets the distance?
+      hasse/what-p-adic-number: The halving distance, with any prime in the place of 2, leads to new numbers.
+      fibres/equal-cosets: The balls of the halving distance are cosets. Why can each element of a coset name it?
+      contraction/why-has-contraction-fixed-point: A step that shortens all distances by one factor leads to a solution, if the space is complete.
+      split-ring/idempotent: The last problem finds, beyond the integers, a number that equals its own square.
     note: >-
       What the definitions are for: for limits continuity is enough, uniform continuity is enough to keep Cauchy sequences although the points move, and a Lipschitz constant bounds errors in proportion. Say this when the three are defined. The word complete is explained here, because a witness uses it, and has its own reading later. Say what an open set is: around each of its points it contains a ball. In the example the definition uses the
       largest power $2^v$ that divides an integer; say that $v$ is the number of halvings. Recall for the reader what a least upper bound is, and that a bounded set of real numbers has one. The square root breaks the bound in proportion at $0$, where the graph starts vertically. Picture: the integers

@@ -1,0 +1,50 @@
+id: nt.remainders.no-permutation.proof
+kind: proof
+cluster: nt-remainders
+status: draft
+title: Take the power whose degree is q minus one
+gist: If all values were different, the sum of a suitable power of them would be zero, but its leading coefficient
+  says that it is not.
+body: |-
+  *The argument*
+
+  Put $m=\frac{q-1}d$. Since $d\ge2$, we have $1\le m<q-1$. Let $a\ne0$ be the leading coefficient of $f$.
+
+  *Step 1.* If $f$ took no value twice, then $\sum_{x\in F}f(x)^m$ would be $0$. The map $x\mapsto f(x)$ would be injective on the finite set $F$, so it would be a bijection. The sum would be $\sum_{y\in F}y^m$, and this is $0$ because $1\le m<q-1$ [[nt.modular.power-sum]].
+
+  *Step 2.* The sum $\sum_{x\in F}f(x)^m$ is $-a^m$. The polynomial $f^m$ has degree $dm=q-1$ and leading coefficient $a^m$. By [[nt.remainders.value-sum]] the sum of its values is the negative of the coefficient of $X^{q-1}$.
+
+  *Step 3.* So $f$ takes some value twice. Otherwise the two steps would give $a^m=0$ with $a\ne0$, which is impossible in a field. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: nt.remainders.no-permutation
+requires:
+- atom: nt.modular.power-sum
+  capability: apply
+  reason: It gives the sum of a power over all elements of the field.
+- atom: nt.remainders.value-sum
+  capability: apply
+  reason: It reads the sum of the values from the coefficients.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: If $f$ took no value twice, then $\sum_{x\in F}f(x)^m$ would be $0$.
+  title: If no value were repeated
+- id: s2
+  output: The sum $\sum_{x\in F}f(x)^m$ is $-a^m$.
+  title: The sum from the coefficients
+- id: s3
+  output: So $f$ takes some value twice.
+  title: The contradiction
+  after:
+  - s1
+  - s2
+techniques:
+- atom: tech.reindex-a-product-along-a-bijection
+  citation: The sum over the values of a permutation is a sum over all elements.
+  span:
+  - s1

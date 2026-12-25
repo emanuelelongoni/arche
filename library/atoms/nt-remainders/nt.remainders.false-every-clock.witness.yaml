@@ -1,0 +1,41 @@
+id: nt.remainders.false-every-clock.witness
+kind: witness
+cluster: nt-remainders
+status: draft
+title: One half and one third
+gist: A quadratic polynomial with the roots one half and one third has a root modulo every number, because no prime
+  divides both denominators.
+body: |-
+  *The example*
+
+  Let $f=(2X-1)(3X-1)=6X^2-5X+1$. Its roots are $\frac12$ and $\frac13$, and neither is an integer.
+
+  *A root modulo every number*
+
+  Let $m\ge1$, and write $m=2^ek$ with $e\ge0$ and $k$ odd. Since $2$ and $k$ are coprime, there is an integer $u$ with $2u\equiv1\pmod k$. Since $3$ and $2^e$ are coprime, there is an integer $v$ with $3v\equiv1\pmod{2^e}$. By the Chinese remainder theorem [[grp.products.crt-congruences]] there is an integer $x$ with $x\equiv u\pmod k$ and $x\equiv v\pmod{2^e}$. Then $k$ divides $2x-1$ and $2^e$ divides $3x-1$. So $m$ divides $f(x)$.
+
+  For $m=100$ this gives $k=25$ and $u=13$, and $2^e=4$ and $v=3$. The number $x=63$ has both remainders, and $f(63)=125\cdot188=23500$.
+
+  *Where the claim goes wrong*
+
+  The solution $x$ depends on $m$. Modulo an odd number it can stand for $\frac12$, and modulo a power of $2$ it stands for $\frac13$. Congruences cannot see that a solution is a fraction if its denominator has an inverse.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+refutes: nt.remainders.false-every-clock
+requires:
+- atom: grp.products.crt-congruences
+  capability: apply
+  reason: Two remainders for coprime moduli belong to one integer.
+relations:
+- relation: contrasts-with
+  target: nt.padic.local-global-fails
+  reason: The polynomial there has no rational root either.
+parts:
+- id: the-example
+  title: The example
+- id: a-root-modulo-every-number
+  title: A root modulo every number
+- id: where-the-claim-goes-wrong
+  title: Where the claim goes wrong

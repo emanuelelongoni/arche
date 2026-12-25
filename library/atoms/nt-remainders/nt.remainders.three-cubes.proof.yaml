@@ -1,0 +1,39 @@
+id: nt.remainders.three-cubes.proof
+kind: proof
+cluster: nt-remainders
+status: draft
+title: Three cubes modulo nine
+gist: Modulo nine a cube is zero, one or minus one, so three of them cannot reach four.
+body: |-
+  *The argument*
+
+  *Step 1.* Every cube is congruent to $0$, $1$ or $-1$ modulo $9$. Write $x=3k+r$ with $r\in\{0,1,-1\}$. Then $x^3=27k^3+27k^2r+9kr^2+r^3\equiv r^3=r\pmod9$.
+
+  *Step 2.* A sum of three cubes is not congruent to $4$ or $5$ modulo $9$. By the first step it is congruent to an integer $s$ with $-3\le s\le3$. These seven integers and $4$ and $5$ are nine consecutive integers, so no two of them are congruent modulo $9$. $\blacksquare$
+
+  *Remarks*
+
+  Modulo a prime $p$ with $3\nmid p-1$ every class is a cube. Modulo $9$ only three classes are. This is why $9$ is a good modulus for cubes.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: nt.remainders.three-cubes
+requires:
+- atom: nt.division.congruence
+  capability: apply
+  reason: An equation between integers holds modulo nine.
+parts:
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: Every cube is congruent to $0$, $1$ or $-1$ modulo $9$.
+  title: The cubes
+- id: s2
+  output: A sum of three cubes is not congruent to $4$ or $5$ modulo $9$.
+  title: The sums
+  after:
+  - s1

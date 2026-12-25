@@ -1,0 +1,51 @@
+id: nt.remainders.one-modulus.proof
+kind: proof
+cluster: nt-remainders
+status: draft
+title: The values form the multiples of one number
+gist: The values of the left side are the multiples of the greatest common divisor, and modulo this number the left
+  side disappears.
+body: |-
+  *The argument*
+
+  *Step 1.* Statement (a) implies (b), and (b) implies (c). A solution in integers is a solution modulo every $m$, and $g$ is one of the numbers $m$.
+
+  *Step 2.* If (c) holds, then $g$ divides $c$. Since $g$ divides every $a_i$, the left side is congruent to $0$ modulo $g$ for all integers $x_i$.
+
+  *Step 3.* Every multiple of $g$ is a value of $a_1x_1+\cdots+a_kx_k$ for integers $x_i$. The set of all values is a subgroup of $\mathbb Z$. So it consists of the multiples of one integer $d\ge0$ [[grp.foundations.subgroups-of-z]]. It contains every $a_i$, so $d$ is a common divisor of the $a_i$. These are not all $0$, so $d>0$, and hence $d\le g$. On the other hand $d$ is a value, so $g$ divides $d$. Therefore $d=g$.
+
+  *Step 4.* Statement (c) implies (a). By the second step $c$ is a multiple of $g$, and by the third step it is a value. $\blacksquare$
+
+  *Remarks*
+
+  For two equations it is not enough to look at each of them alone. The equations $x+y=0$ and $x-y=1$ both have integer solutions. Together they have none, not even modulo $2$, because there $x-y=x+y$.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: nt.remainders.one-modulus
+requires:
+- atom: grp.foundations.subgroups-of-z
+  capability: apply
+  reason: Every subgroup of the integers consists of the multiples of one number.
+parts:
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: Statement (a) implies (b), and (b) implies (c).
+  title: From all moduli to one
+- id: s2
+  output: If (c) holds, then $g$ divides $c$.
+  title: The left side vanishes modulo the greatest common divisor
+- id: s3
+  output: Every multiple of $g$ is a value of $a_1x_1+\cdots+a_kx_k$ for integers $x_i$.
+  title: All multiples are values
+- id: s4
+  output: Statement (c) implies (a).
+  title: The equation is solvable
+  after:
+  - s2
+  - s3

@@ -1,0 +1,58 @@
+id: nt.remainders.power-classes.proof
+kind: proof
+cluster: nt-remainders
+status: draft
+title: Write every class as a power of one class
+gist: With a primitive root the equation for the class becomes a linear congruence for its exponent.
+body: |-
+  *The argument*
+
+  Let $g$ be a primitive root modulo $p$ [[grp.foundations.primitive-root-mod-p]]. The powers $g^0,g^1,\ldots,g^{p-2}$ are the nonzero classes, each once, and $g^i=g^j$ holds exactly if $i\equiv j\pmod{p-1}$. Write $c=g^t$.
+
+  *Step 1.* A nonzero class $x=g^s$ satisfies $x^n=c$ if and only if $ns\equiv t\pmod{p-1}$. This holds because $x^n=g^{ns}$. The class $0$ is no solution, since $0^n=0\ne c$.
+
+  *Step 2.* The equation $x^n=c$ has exactly $d$ solutions if $d$ divides $t$, and none otherwise. By [[nt.division.linear-congruence]] the congruence of the first step has a solution $s$ exactly if $d\mid t$, and then its solutions form $d$ classes modulo $p-1$. Different classes of $s$ give different $x$. This proves (c).
+
+  *Step 3.* We have $d\mid t$ if and only if $c^{(p-1)/d}=1$. The power is $g^{t(p-1)/d}$, and it is $1$ exactly if $p-1$ divides $t\frac{p-1}d$. This means that $\frac td$ is an integer. With the second step this proves (a).
+
+  *Step 4.* Exactly $\frac{p-1}d$ nonzero classes are $n$-th powers. By the second step they are the powers $g^t$ with $0\le t\le p-2$ and $d\mid t$. Since $d$ divides $p-1$, there are $\frac{p-1}d$ such $t$. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: nt.remainders.power-classes
+requires:
+- atom: grp.foundations.primitive-root-mod-p
+  capability: apply
+  reason: There is a class whose powers are all nonzero classes modulo the prime.
+- atom: nt.division.linear-congruence
+  capability: apply
+  reason: It decides when the congruence for the exponent has solutions and counts them.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: A nonzero class $x=g^s$ satisfies $x^n=c$ if and only if $ns\equiv t\pmod{p-1}$.
+  title: The equation for the exponents
+- id: s2
+  output: The equation $x^n=c$ has exactly $d$ solutions if $d$ divides $t$, and none otherwise.
+  title: The number of solutions
+  after:
+  - s1
+- id: s3
+  output: We have $d\mid t$ if and only if $c^{(p-1)/d}=1$.
+  title: The criterion
+  after:
+  - s1
+  - s2
+- id: s4
+  output: Exactly $\frac{p-1}d$ nonzero classes are $n$-th powers.
+  title: The number of powers
+  after:
+  - s2
+techniques:
+- atom: tech.solve-for-the-exponent
+  citation: Both classes are written as powers of a primitive root.
+  span:
+  - s1

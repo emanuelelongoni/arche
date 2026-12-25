@@ -1,0 +1,41 @@
+id: nt.remainders.value-sum.proof
+kind: proof
+cluster: nt-remainders
+status: draft
+title: Add the power sums
+gist: Only the terms whose exponent is a positive multiple of q minus one contribute to the sum.
+body: |-
+  *The argument*
+
+  *Step 1.* The sum of all values is $-\sum_{j\ge1}a_{j(q-1)}$. By [[nt.modular.power-sum]] the term $a_kX^k$ contributes $a_k\sum_xx^k$. This is $-a_k$ if $k$ is a positive multiple of $q-1$, and $0$ otherwise. This proves (a).
+
+  *Step 2.* If $f$ has a nonzero value at $c$ and the value $0$ elsewhere, its degree is at least $q-1$. The sum of its values is $f(c)\ne0$. By the first step this is impossible for a smaller degree.
+
+  *Step 3.* The polynomial $1-(X-c)^{q-1}$ has the value $1$ at $c$ and $0$ elsewhere. For $x\ne c$ the element $x-c$ is not $0$, so $(x-c)^{q-1}=1$ [[fld.finite.quoted-power-identity]]. At $x=c$ the power is $0$, since $q-1\ge1$. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: nt.remainders.value-sum
+requires:
+- atom: nt.modular.power-sum
+  capability: apply
+  reason: It gives the sum of all values of each power.
+- atom: fld.finite.quoted-power-identity
+  capability: apply
+  reason: A nonzero element to the power q minus one is one.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The sum of all values is $-\sum_{j\ge1}a_{j(q-1)}$.
+  title: The sum of the values
+- id: s2
+  output: If $f$ has a nonzero value at $c$ and the value $0$ elsewhere, its degree is at least $q-1$.
+  title: One value that is not zero
+  after:
+  - s1
+- id: s3
+  output: The polynomial $1-(X-c)^{q-1}$ has the value $1$ at $c$ and $0$ elsewhere.
+  title: The bound is reached

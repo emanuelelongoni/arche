@@ -1,0 +1,65 @@
+id: nt.remainders.negative-powers.proof
+kind: proof
+cluster: nt-remainders
+status: draft
+title: Add the first term and the last
+gist: A pair of terms contributes one factor p, and the second factor is a sum of powers over all nonzero classes.
+body: |-
+  *The argument*
+
+  All fractions here have denominators that $p$ does not divide. For such fractions $u$ and $v$ write $u\equiv v\pmod{p^e}$ if $p^e$ divides the numerator of $u-v$ in lowest terms. These congruences can be added, and multiplied by each other. Let $S$ be the sum, and let $1\le j\le p-1$.
+
+  *Step 1.* We have $j^k+(p-j)^k\equiv kp\,j^{k-1}\pmod{p^2}$. By the binomial theorem $(p-j)^k\equiv(-j)^k+kp(-j)^{k-1}\pmod{p^2}$. Since $k$ is odd, this is $-j^k+kp\,j^{k-1}$.
+
+  *Step 2.* We have $\frac1{j^k}+\frac1{(p-j)^k}\equiv-\frac{kp}{j^{k+1}}\pmod{p^2}$. The left side is the number of the first step divided by $j^k(p-j)^k$. By the first step it is congruent to $p\cdot\frac{kj^{k-1}}{j^k(p-j)^k}$. Because of the factor $p$ the second factor matters only modulo $p$. There $j^k(p-j)^k\equiv-j^{2k}$, and $\frac{kj^{k-1}}{-j^{2k}}=-\frac k{j^{k+1}}$.
+
+  *Step 3.* We have $2S\equiv-kp\sum_{j=1}^{p-1}\frac1{j^{k+1}}\pmod{p^2}$. When $j$ runs from $1$ to $p-1$, so does $p-j$. Adding the second step over all $j$ gives every term of $S$ twice.
+
+  *Step 4.* The sum $\sum_{j=1}^{p-1}\frac1{j^{k+1}}$ is congruent to $-1$ modulo $p$ if $p-1$ divides $k+1$, and to $0$ otherwise. The inverse of the class of $j$ runs through all nonzero classes when $j$ does [[grp.foundations.units-mod-n-form-a-group]]. So the sum is congruent to $\sum_{i=1}^{p-1}i^{k+1}$, and this sum is given in [[nt.modular.power-sum]].
+
+  *Step 5.* The numerator $N$ is divisible by $p$, and by $p^2$ exactly if $p-1$ does not divide $k+1$ or $p$ divides $k$. If $p-1$ does not divide $k+1$, the last two steps give $2S\equiv0\pmod{p^2}$. If it does, they give $2S\equiv kp\pmod{p^2}$. This is $0$ modulo $p$, and it is $0$ modulo $p^2$ exactly if $p$ divides $k$. Since $p$ is odd, $S$ can take the place of $2S$ in each of these statements. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: nt.remainders.negative-powers
+requires:
+- atom: nt.modular.power-sum
+  capability: apply
+  reason: It decides when the sum of all k-plus-first powers vanishes modulo the prime.
+- atom: grp.foundations.units-mod-n-form-a-group
+  capability: apply
+  reason: Every nonzero class modulo the prime has an inverse.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: We have $j^k+(p-j)^k\equiv kp\,j^{k-1}\pmod{p^2}$.
+  title: Two opposite powers
+- id: s2
+  output: We have $\frac1{j^k}+\frac1{(p-j)^k}\equiv-\frac{kp}{j^{k+1}}\pmod{p^2}$.
+  title: Two opposite fractions
+  after:
+  - s1
+- id: s3
+  output: We have $2S\equiv-kp\sum_{j=1}^{p-1}\frac1{j^{k+1}}\pmod{p^2}$.
+  title: Twice the sum
+  after:
+  - s2
+- id: s4
+  output: The sum $\sum_{j=1}^{p-1}\frac1{j^{k+1}}$ is congruent to $-1$ modulo $p$ if $p-1$ divides $k+1$, and
+    to $0$ otherwise.
+  title: The remaining sum
+- id: s5
+  output: The numerator $N$ is divisible by $p$, and by $p^2$ exactly if $p-1$ does not divide $k+1$ or $p$ divides
+    $k$.
+  title: The conclusion
+  after:
+  - s3
+  - s4
+techniques:
+- atom: tech.pair-off-with-an-involution
+  citation: The term for j is paired with the term for p minus j.
+  span:
+  - s2

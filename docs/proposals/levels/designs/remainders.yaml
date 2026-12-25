@@ -1,0 +1,214 @@
+title: What remainders know
+question: What do remainders know about an equation?
+answer: >-
+  One modulus can prove that an equation has no solution in integers, and the art is to find it. The silence of all moduli proves that there is a solution if the equation is linear, but not in general, for remainders see neither signs nor denominators.
+  Then the question turns round: what holds for the remainders themselves, whatever the equation is? Modulo a prime all nonzero classes are the powers of one of them, and multiplying by one of them only rearranges the others. From these two facts one learns which exponents give every number back, that a sum over all classes is almost always $0$, and that an equation of small degree never has just one solution.
+belongs: >-
+  A reading belongs if it asks what remainders can or must do for a whole kind of equations, and if it needs no more than powers and sums of classes. Which numbers are squares, how many points a curve has up to an error, and solutions modulo all powers of a prime have inquiries of their own.
+readings:
+  - id: when-one-clock-forbids
+    question: Which modulus shows that an equation has no solution?
+    role: spine
+    answer: >-
+      One for which the powers in the equation take few values. Modulo a prime $p$ there are $\frac{p-1}{\gcd(n,p-1)}$ nonzero classes that are $n$-th powers. So one tries the primes $p$ for which $p-1$ is a small multiple of $n$. A modulus with several prime factors forbids nothing that one of its prime powers does not forbid.
+    opening: >-
+      Is $33$ a sum of three cubes of integers, if negative ones are allowed? Yes, but the first solution was found in 2019, and its numbers have $16$ digits. Is $32$ one? Never, and two lines are enough to prove it. How does one find such lines?
+    able:
+      - count the $n$-th powers modulo a prime, and decide for one class whether it is one
+      - choose a promising modulus for an equation between powers, and prove with it that there is no solution
+      - reduce the search for a modulus to prime powers
+      - use a modulus that forbids nothing to learn something about every solution
+    needs:
+      division/what-remainders-keep: An equation between integers holds modulo every number, and how many solutions a linear congruence has.
+      cyclic/units-prime: The nonzero classes modulo a prime are the powers of one of them.
+    helps:
+      fibres/equal-cosets: On the units $x\mapsto x^n$ is a homomorphism, so every value is taken equally often.
+    atoms: [nt.remainders.power-classes, nt.remainders.one-prime-power, nt.remainders.three-cubes, nt.remainders.one-is-divisible]
+    shows:
+      proofs: [nt.remainders.three-cubes.proof, nt.remainders.power-classes.proof, nt.remainders.one-prime-power.proof, nt.remainders.one-is-divisible.proof]
+      examples: [nt.remainders.eg-eleven]
+    leads:
+      remainders/when-every-clock-agrees: And if no modulus forbids the equation?
+      reciprocity/which-numbers-squares: Here the prime is fixed and the powers are counted. There the number is fixed, and one asks for which primes it is a square.
+      diophantine/how-factors-decide-equation: No modulus excludes $x^3+y^3=z^3$, since $0$ is always a solution. There one factors the equation in a larger ring, and what this page says about $7$ is only a first step.
+    note: >-
+      Begin with $32$ and the modulus $9$. The wrong turn is "try the small moduli, or take a large one, which knows more". For $y^5=x^2+4$ the moduli from $2$ to $10$ say nothing, because $5$ is coprime to $\varphi(m)$ for each of them, and then every unit is a fifth power. So the size is not what counts. The first prime with $5\mid p-1$ is $11$, and it forbids the equation. $33$ forbids it too, but only because $11$ does. The proof that teaches most is the last one: a modulus may know something without forbidding anything. Every solution of $x^2+y^2=z^2$ has a multiple of $5$ in it. For the modulus $9$ say why it is good for cubes: $\varphi(9)=6$ is a multiple of $3$, and only $0,1,-1$ are cubes.
+      The picture is two copies of the clock with eleven hours. In one the arrows $y\mapsto y^5$ run into three points only, in the other $x\mapsto x^2$ runs into six. Turn the first copy by $-4$, and the two sets do not meet. That $33$ is a sum of three cubes was found by Booker in 2019. It is quoted, and the page shows the three numbers. The reader checks them modulo $9$ and modulo $7$. Problem: x.nt.remainders.fourth-powers.
+
+  - id: when-every-clock-agrees
+    question: If an equation has a solution modulo every number, has it one in integers?
+    role: spine
+    answer: >-
+      For a linear equation yes, and one modulus is enough to know it. In general no. Remainders do not know which numbers are negative, and they cannot see that a solution is a fraction if its denominator has an inverse.
+    opening: >-
+      $6x^2+1=5x$. Modulo $4$ the number $3$ is a solution, modulo $5$ it is $2$, modulo $6$ it is $5$, modulo $100$ it is $63$. There is a solution modulo every number. Which integer is behind them?
+    able:
+      - decide by one modulus whether a linear equation has a solution in integers
+      - prove that an equation has a solution modulo every number, by treating the primes of the modulus separately
+      - name two things that no remainder sees, with an equation for each
+    needs:
+      remainders/when-one-clock-forbids: The moduli can be treated one prime power at a time.
+      division/what-remainders-keep: Two remainders for coprime moduli can be prescribed.
+      cyclic/integers: The subgroups of the integers are the multiples of one number.
+    atoms: [nt.remainders.one-modulus, mod.pid.solve-integers, comb.ramsey.fermat]
+    shows:
+      proofs: [nt.remainders.one-modulus.proof]
+      refutes: [nt.remainders.false-every-clock]
+      examples: [nt.remainders.false-every-clock.witness, nt.remainders.eg-no-sign]
+    leads:
+      remainders/what-powers-modulo-n: Moduli are worth studying for themselves. For which of them does a power give every number back?
+      hasse/local-solutions-fit-together: For $z^2=ax^2+by^2$ solutions of the right kind modulo all numbers, together with a real solution, are enough for a rational solution other than zero. The two blind spots of this page say why the real numbers are asked too, and why one gets fractions.
+      reciprocity/how-far-least-nonsquare: For the equation $x^2=a$ alone the primes do decide. An integer that is a square modulo every prime is a square.
+      frobenius/what-frobenius-element-prime: Can a polynomial in one variable have a root modulo every prime and no root among the real numbers? The Galois group says no.
+      pid-modules/which-matrices-equivalent-over-integers: Several linear equations at once. There a change of variables makes them independent, and then this page applies to each.
+    note: >-
+      The wrong turn is "for every $m$ there is a solution $x_m$, so all of them come from one $x$". Let the reader look for it. The numbers $3$, $13$ and $63$ are solutions modulo $4$, $25$ and $100$. Modulo $25$ the solution $13$ is one half, because $2\cdot13=26$, and modulo $4$ the solution $3$ is one third, because $3\cdot3=9$. So $63$ is one half in one respect and one third in another. The proof that teaches most is this pasting, five lines long. For a linear equation nothing has to be pasted, since the greatest common divisor $g$ of the coefficients is a modulus that sees everything. Do $6x+10y+15z=c$ with $g=1$ and $6x+10y=c$ with $g=2$.
+      Then two equations: each can be solvable and both together forbidden modulo $2$. The theorem for systems, mod.pid.solve-integers, is stated and its proof is linked. In the example with four squares the theorem of Lagrange is quoted; it is proved in the inquiry on sums of squares. Of comb.ramsey.fermat tell only the statement and that for $n=5$ the primes $2$, $11$, $41$, $71$ and $101$ are the exceptions below $200$. So for this equation without the solutions that contain a $0$ almost all primes say nothing. For the lead to the Galois group: if a polynomial with integer coefficients has a root modulo every prime, then every element of its Galois group leaves a root fixed. This follows from Chebotarev's theorem, which is quoted there, and complex conjugation is such an element.
+      The picture is a row of clocks. On the odd ones the hand points to one half, on the clocks with $2$, $4$ and $8$ hours it points to one third, and no integer is behind the hands. Problem: x.nt.remainders.two-fractions.
+
+  - id: what-powers-modulo-n
+    question: When does the $n$-th power give every number back?
+    role: spine
+    answer: >-
+      Modulo $m$ the congruence $a^n\equiv a$ holds for every integer $a$ exactly if $m$ is a product of different primes $p$ for which $p-1$ divides $n-1$. So for every $n\ge2$ there is a largest such $m$, and the others are its divisors. Whether $n$ is a prime does not matter.
+    opening: >-
+      $2^{13}-2=8190$, $3^{13}-3=1594320$ and $10^{13}-10=9999999999990$ are divisible by $2730$, and so is $a^{13}-a$ for every integer $a$. For $a^{14}-a$ the best that one can say is that it is even. Where does $2730$ come from?
+    able:
+      - find the greatest number that divides $a^n-a$ for all integers $a$
+      - explain why the last digit of $a^5$ is the last digit of $a$
+      - decide from the prime factors of $n$ whether Fermat's congruence modulo $n$ holds for all numbers although $n$ is not a prime
+      - say why a modulus with a square factor is of no use here
+    needs:
+      division/what-powers-do: Fermat's theorem and Euler's theorem.
+      cyclic/units-prime: Modulo $p$ there is a class of order $p-1$.
+    atoms: [nt.remainders.power-fixes-all, nt.modular.korselt]
+    shows:
+      proofs: [nt.remainders.power-fixes-all.proof]
+      examples: [nt.modular.eg-chernick]
+    leaves:
+      grp.cosets.fermat-euler: Proved on the page of the first inquiry that this one needs.
+      grp.foundations.units-mod-n-form-a-group: The same.
+    leads:
+      remainders/what-sum-over-all: The condition that $p-1$ divides a number returns there, as the exception to a rule.
+      share-secret/why-decryption-give-message-back: In the method of Rivest, Shamir and Adleman the modulus is a product of two primes, and the exponent is chosen so that it satisfies the condition for both. It is this theorem that gives the message back.
+      padic-analysis/what-bernoulli-numbers-know: The Bernoulli number $B_{12}$ is $-\frac{691}{2730}$. For even $k\ge2$ the denominator of $B_k$ is the greatest number that divides $a^{k+1}-a$ for all $a$. This is a theorem of von Staudt and Clausen.
+    note: >-
+      The wrong turn is Euler's theorem: "the exponent has to be $1$ modulo $\varphi(m)$". But $\varphi(2730)=576$ does not divide $12$. Euler's exponent is one that works for the units, and far from the smallest. It breaks where $\varphi(m)$ is a product: each prime asks only that its own $p-1$ divides $n-1$, and one number can be a multiple of all of them. The proof that teaches most is the one of nt.remainders.power-fixes-all. Two well chosen bases, the prime itself and a primitive root, notice every failure. The picture is the row of the divisors $1,2,3,4,6,12$ of $12$, and above each the number one larger, $2,3,4,5,7,13$. Strike out $4$, which is not a prime, and multiply the others.
+      Then ask for which $n$ the modulus $n$ itself works. The primes do. Is there another? This is Korselt's condition, now a corollary, and the reader looks for a product of three primes: $561$, and $1729$ from the pattern of nt.modular.eg-chernick. That there are infinitely many such numbers was proved by Alford, Granville and Pomerance in 1994. It is quoted. Problem: x.nt.modular.three-primes.
+
+  - id: what-sum-over-all
+    question: What remains if one adds over all remainders?
+    role: spine
+    answer: >-
+      Almost nothing. In a field with $q$ elements the sum of all $k$-th powers is $0$, unless $k\ge1$ and $q-1$ divides $k$. Then it is $-1$. So the sum of all values of a polynomial of degree smaller than $q-1$ is $0$, whichever polynomial it is.
+    opening: >-
+      Write down any polynomial of degree three with integer coefficients whose first coefficient is not divisible by $7$. Put in $0,1,\ldots,6$. Two of the seven values are equal modulo $7$, always. Modulo $5$ this fails, for $x^3$ takes every class once. What has $7$ against polynomials of degree three?
+    able:
+      - find the sum of all $k$-th powers modulo a prime
+      - prove that a sum is $0$ by means of a symmetry that multiplies it by a number other than $1$
+      - prove that certain polynomials do not take every value
+      - read information on a function from one coefficient of a polynomial that gives it
+    needs:
+      polynomial-choices/when-do-values-decide: Over a field a polynomial has at most as many roots as its degree, and over a finite field every function is given by a polynomial.
+      division/what-powers-do: Fermat's theorem.
+    helps:
+      remainders/what-powers-modulo-n: The same condition on $p-1$, seen from the exponents.
+    atoms: [nt.modular.power-sum, nt.remainders.value-sum, nt.remainders.no-permutation]
+    shows:
+      proofs: [nt.modular.power-sum.proof, nt.remainders.value-sum.proof, nt.remainders.no-permutation.proof]
+    leads:
+      remainders/how-many-solutions-must-there: In several variables the same sum counts the solutions of an equation.
+      gauss-sums/what-gauss-jacobi-sums: A homomorphism from a finite group to the nonzero elements of a field has the sum $0$, unless it is always $1$. The proof is the same line, and $x\mapsto x^k$ on the nonzero classes is one case. The characters there are another.
+      elliptic-curves/how-many-points-modulo-prime: The problem of this page finds the number of points of a cubic curve modulo $p$ from one coefficient, but only its remainder modulo $p$. There one learns how large it can be.
+    note: >-
+      Begin with $1^k+2^k+\cdots+6^k$ modulo $7$ for $k=1,\ldots,6$ and let the reader see $0,0,0,0,0,6$. The wrong turn is to pair $x$ with $-x$. This explains the odd exponents and says nothing about $1^2+\cdots+6^2=91$, where equal squares are added and nothing cancels. The right symmetry is $x\mapsto cx$ with any $c\ne0$ for which $c^k\ne1$. It fails only if there is no such $c$, and this is the case $q-1\mid k$. This proof, $S=c^kS$, is the one that teaches most. After it the answer to the opening is a surprise in three more lines. The page can do everything modulo a prime $p$ and then say that a field with $q$ elements changes nothing.
+      Part (b) of nt.remainders.value-sum answers a question of the page on values of polynomials: every function on a finite field is a polynomial, and now one sees that some functions need the high degree $q-1$. The picture is the six nonzero classes modulo $7$ on a circle in the order $1,3,2,6,4,5$ of the powers of $3$. Multiplying by $3$ turns the circle by one step, so it cannot change the sum over all points. Problem: x.nt.remainders.curve-points. Its answer for $p=13$ is a number of points that nobody has counted.
+
+  - id: how-many-solutions-must-there
+    question: How many solutions must an equation have modulo $p$?
+    role: spine
+    answer: >-
+      If the degrees of the equations add up to less than the number of unknowns, the number of solutions is a multiple of $p$. It can be $0$. But if one solution is known, for example the origin, then there are at least $p-1$ others. With as many unknowns as the degree this can fail, in every degree.
+    opening: >-
+      Choose the ten coefficients of a polynomial of degree two in three unknowns as you like, and count its zeros modulo $7$ among the $343$ points. For $x^2+y^2+z^2+xy+3x+5$ there are $42$. You will never get $50$. Who puts the solutions into groups of seven?
+    able:
+      - prove that a system of equations modulo $p$ has a solution other than zero, without finding one
+      - turn "is chosen or is not chosen" into the values $1$ and $0$ of a power
+      - give for every degree $n$ an equation in $n$ unknowns with no solution but zero
+    needs:
+      remainders/what-sum-over-all: The sum of all $k$-th powers is $0$ for $k<q-1$.
+    helps:
+      whole-numbers/what-norm-and-trace-tell: The norm is the determinant of multiplication. Here the same determinant is taken modulo $7$.
+      finite-fields/why-there-one-field-for: A finite field has an extension of every degree.
+    atoms: [nt.modular.warning-count, nt.modular.chevalley-warning, nt.remainders.norm-form]
+    shows:
+      proofs: [nt.modular.warning-count.proof, nt.modular.chevalley-warning.proof-count-the-zeros, nt.remainders.norm-form.proof]
+      refutes: [nt.modular.false-chevalley-equal-degrees]
+      examples: [nt.modular.false-chevalley-equal-degrees.witness, nt.remainders.eg-cubic-form]
+      compares: [nt.modular.chevalley-warning.comparison]
+    leads:
+      remainders/what-sum-n-them-know: A question about sums of integers becomes two equations in many unknowns.
+      gauss-sums/how-many-points-has-curve: Here one learns that the number of solutions is a multiple of $p$, there how large it is, up to an error.
+      fixed-points/congruence: There too $p$ divides a number of points if a certain part of them is empty, because a group of order $p$ moves them. In the proof of this page there is no group. The two are only alike.
+      sums-squares/why-four-squares-suffice: The problem of this page, that every class modulo $p$ is a sum of two squares, is the first step there.
+    note: >-
+      The wrong turn is "there are $p^3$ points and only $p$ values, so the value $0$ must occur". It need not: $x^2-3$, read as a polynomial in three unknowns, has no zero modulo $7$. The theorem gives a second solution and not a first one. The other trap is an equation with as many unknowns as its degree, $x^2+y^2=0$ modulo $3$. The proof that teaches most is Warning's. The polynomial $1-f^{q-1}$ is $1$ at the solutions and $0$ elsewhere, so its sum counts them, and the last page says that the sum is $0$. Do it first for one polynomial of degree two in three unknowns modulo $3$, with every monomial in sight, and then in general. The proof with reduced polynomials is told in two sentences, from the comparison.
+      The form without a zero is the second half of the page. Do the case $n=3$ modulo $7$ with the matrix, where the reader meets the form $x^3+2y^3+4z^3-6xyz$. The general statement needs that a finite field has an extension of each degree, which is taken from the inquiry on finite fields and may be quoted. The picture is the nine points of the plane modulo $3$, with one zero of $x^2+y^2$, beside the $27$ points of space, with the nine zeros of $x^2+y^2+z^2$. How many solutions there are up to an error needs characters: nt.finite-equations.diagonal, nt.finite-equations.stepanov and nt.finite-equations.zeta belong to the inquiry on Gauss sums. Problem: x.nt.modular.two-squares-mod-p.
+
+  - id: what-sum-n-them-know
+    question: How many numbers must there be so that a hundred of them have a whole average?
+    role: tangent
+    answer: >-
+      $199$. Among any $2n-1$ integers there are $n$ whose sum is divisible by $n$, and $2n-2$ integers need not be enough. If $n$ is a prime, this is a system of two equations of degree $n-1$ in $2n-1$ unknowns.
+    opening: >-
+      Take any five integers. Three of them have an average that is an integer. Try to prevent it. With four integers you can: $0,0,1,1$.
+    able:
+      - turn a problem about selections into equations modulo $p$
+      - find the selection by sorting the remainders
+      - pass from two numbers to their product by grouping
+    needs:
+      remainders/how-many-solutions-must-there: A system has a second common zero if the degrees add up to less than the number of unknowns.
+      division/what-powers-do: Fermat's theorem.
+    helps:
+      ramsey/why-must-six-people-contain: Two objects in one drawer. The first attempt of this page uses it.
+    atoms: [comb.ramsey.subset-sum, nt.modular.egz-prime, nt.modular.egz]
+    shows:
+      proofs: [comb.ramsey.subset-sum.proof, nt.modular.egz-prime.proof-two-equations, nt.modular.egz-prime.proof-sort-and-exchange, nt.modular.egz.proof]
+      refutes: [nt.modular.false-egz-shorter-list]
+      examples: [nt.modular.false-egz-shorter-list.witness]
+      compares: [nt.modular.egz-prime.comparison]
+    leads:
+      additive/which-sums-all-different: The proof by sorting uses that a set of classes modulo $p$ grows by at least one if a shifted copy is added to it. The theorem of Cauchy and Davenport says how much a sum of two sets grows.
+    note: >-
+      The wrong turn is the principle of the drawers. Among the partial sums of $n$ integers two leave the same remainder, so some neighbours have a sum divisible by $n$. But this block can have any length, and "exactly $n$ terms" is a second condition that partial sums cannot hold. Two conditions ask for two equations. The proof that teaches most is nt.modular.egz-prime.proof-two-equations: $x^{p-1}$ is a switch, $1$ if a term is chosen and $0$ if it is not. Then pass to products with $6=2\cdot3$: from eleven integers one takes five pairs with an even sum, and among the five halves three with a sum divisible by $3$.
+      The proof by sorting is shown as a procedure, on seven or nine numbers that the reader chooses. The third proof, with a sum over all selections, stands behind a fold. It gains that the number of good selections is $1$ modulo $p$. For $0,0,1,1,2$ and $p=3$ there are four. The picture is five beads with two dials, one that counts and one that adds. Both have to point to $0$. Problem: x.nt.remainders.selections. For vectors with two coordinates one asks how long a list must be to give exactly $p$ of them. The answer is $4p-3$, found by Reiher in 2003 with the equations of this page and more. It is quoted.
+
+  - id: which-congruences-hold-better-than
+    question: Why does $p^2$ divide the numerator?
+    role: tangent
+    answer: >-
+      In $1+\frac12+\cdots+\frac1{p-1}$ the first term and the last have the sum $\frac p{p-1}$, and so on. This gives one factor $p$. What remains is, modulo $p$ and up to a factor, the sum of all squares, and for $p\ge5$ that sum is $0$. The same reason makes $\binom{2p}p-2$ divisible by $p^3$.
+    opening: >-
+      $1+\frac12+\frac13+\frac14=\frac{25}{12}$. Up to $\frac16$ the sum is $\frac{49}{20}$, and up to $\frac1{10}$ it is $\frac{7381}{2520}$ with $7381=61\cdot11^2$. One factor $p$ is easily explained. Where does the second come from, and why does it fail for $1+\frac12=\frac32$?
+    able:
+      - calculate with fractions modulo a power of $p$
+      - find hidden factors $p$ by pairing terms, and say which factor comes from which reason
+      - decide for every odd exponent whether the second factor is there
+    needs:
+      remainders/what-sum-over-all: The sum of all $k$-th powers modulo $p$, and its exception.
+      division/what-powers-do: Every nonzero class modulo $p$ has an inverse.
+    helps:
+      fixed-points/beads: Two columns of $p$ beads can be turned independently. So $\binom{2p}p\equiv2$ modulo $p^2$, for every prime $p$.
+    atoms: [nt.remainders.negative-powers, nt.modular.linear-factors, nt.modular.wolstenholme]
+    shows:
+      proofs: [nt.remainders.negative-powers.proof, nt.modular.linear-factors.proof, nt.modular.wolstenholme.proof-one-polynomial-at-two-points]
+      examples: [nt.modular.eg-wolstenholme]
+      compares: [nt.modular.wolstenholme.comparison]
+    leaves:
+      nt.modular.lucas: Proved in full on the page on rings of beads.
+    leads:
+      padic-analysis/what-bernoulli-numbers-know: The condition that $p-1$ divides an exponent decides there which primes stand in the denominators of the Bernoulli numbers.
+      approximations/digits-to-the-left: To say that $p$ and then $p^2$ divides a number is to say that it is small and then smaller. There this becomes a distance.
+    note: >-
+      The wrong turn is to pair $\frac1k$ with $\frac1{p-k}$ and to be content. One factor $p$ is explained, and the second looks like luck. For $p=3$ the luck runs out. It fails exactly where the sum of powers has its exception, because $p-1=2$ divides the exponent $2$. Then the reader can say what happens for cubes: $1+\frac18+\frac1{27}+\frac1{64}=\frac{2035}{1728}$ has one factor $5$ and not two, since $4$ divides $3+1$. First say what a congruence between fractions means, if $p$ does not divide the denominators. The proof that teaches most is the one of Wolstenholme's congruence by one polynomial at two points. The product $(X-1)\cdots(X-(p-1))$ has the same value at $0$ and at $p$, and this equation forces one more factor $p$ into its linear coefficient.
+      The picture is the graph of this polynomial for $p=5$. It is symmetric about $\frac52$, with the height $24$ over $0$ and over $5$. Over $-5$ it is $3024=24+24\cdot125$. The step from the harmonic sum to $\binom{2p}p$ is made in the page with $p=5$: $\binom{10}5-2=250=2\cdot5^3$. That $p^4$ divides $\binom{2p-1}{p-1}-1$ for $p=16843$ and $p=2124679$ is quoted, as a remark that no pattern goes on by itself. Problem: x.nt.modular.harmonic-numerator, by a way without fractions modulo $p^2$.

@@ -1,0 +1,40 @@
+id: nt.remainders.one-is-divisible.proof
+kind: proof
+cluster: nt-remainders
+status: draft
+title: Three signs do not add up
+gist: If none of the numbers were divisible, all three powers would be one or minus one, and the equation would
+  fail.
+body: |-
+  *The argument*
+
+  *Step 1.* If $q$ does not divide the integer $a$, then $a^n\equiv1$ or $a^n\equiv-1\pmod q$. By Fermat's theorem [[grp.cosets.fermat-euler]], $a^{2n}=a^{q-1}\equiv1$. So $q$ divides $(a^n-1)(a^n+1)$, and since $q$ is a prime, it divides one factor.
+
+  *Step 2.* If $x^n+y^n=z^n$, then $q$ divides $x$, $y$ or $z$. Suppose that it divides none of them. By the first step $x^n+y^n-z^n$ is congruent to a sum of three signs $\pm1$. This sum is one of $3,1,-1,-3$. It should be divisible by $q$, but $q=2n+1\ge5$, and none of the four numbers is a multiple of $q$. $\blacksquare$
+
+  *Remarks*
+
+  The equation is not excluded by this argument. The modulus $q$ leaves the solutions in which one number is a multiple of $q$.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: nt.remainders.one-is-divisible
+requires:
+- atom: grp.cosets.fermat-euler
+  capability: apply
+  reason: The power with exponent q minus one is one for every nonzero class.
+parts:
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: If $q$ does not divide the integer $a$, then $a^n\equiv1$ or $a^n\equiv-1\pmod q$.
+  title: The powers are signs
+- id: s2
+  output: If $x^n+y^n=z^n$, then $q$ divides $x$, $y$ or $z$.
+  title: Signs do not satisfy the equation
+  after:
+  - s1

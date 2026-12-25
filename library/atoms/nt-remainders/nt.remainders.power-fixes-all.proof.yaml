@@ -1,0 +1,66 @@
+id: nt.remainders.power-fixes-all.proof
+kind: proof
+cluster: nt-remainders
+status: draft
+title: Two bases that notice every failure
+gist: The prime itself excludes its square as a divisor of the modulus, and a primitive root forces the condition
+  on the exponent.
+body: |-
+  *The argument*
+
+  Call $m\ge1$ *good* if $a^n\equiv a\pmod m$ for every integer $a$. A divisor of a good number is good.
+
+  *Step 1.* No square of a prime divides a good number. If $p^2$ were good, then $p^n\equiv p\pmod{p^2}$. Since $n\ge2$, the left side is divisible by $p^2$, and $p$ is not.
+
+  *Step 2.* If a prime $p$ is good, then $p-1$ divides $n-1$. Let $g$ be a primitive root modulo $p$ [[grp.foundations.primitive-root-mod-p]]. From $g^n\equiv g$ we get $g^{n-1}\equiv1$. The order of $g$ is $p-1$, so it divides $n-1$ [[grp.foundations.order-of-element]].
+
+  *Step 3.* Every good number divides $G_n$. By the first step it is a product of different primes. Each of them is good, so by the second step it is a factor of $G_n$.
+
+  *Step 4.* The number $G_n$ is good. Let $p$ be one of its prime factors, and let $a$ be an integer. If $p$ divides $a$, then $a^n\equiv0\equiv a\pmod p$. If not, then $a^{p-1}\equiv1$ by Fermat's theorem [[grp.cosets.fermat-euler]], so $a^{n-1}\equiv1$ and $a^n\equiv a$. So every prime factor of $G_n$ divides $a^n-a$. They are different, so their product divides it too. With the third step this proves (a), since divisors of a good number are good.
+
+  *Step 5.* The number $G_n$ is the greatest common divisor of all $a^n-a$. Not all of these numbers are $0$, since $2^n-2>0$. So they have a greatest common divisor $g>0$. It is good, and by the third step it divides $G_n$. By the fourth step $G_n$ is a common divisor, so it divides $g$. Therefore $g=G_n$. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: nt.remainders.power-fixes-all
+requires:
+- atom: grp.foundations.primitive-root-mod-p
+  capability: apply
+  reason: There is a class of order p minus one.
+- atom: grp.foundations.order-of-element
+  capability: apply
+  reason: The order divides every exponent that gives one.
+- atom: grp.cosets.fermat-euler
+  capability: apply
+  reason: The power with exponent p minus one is one for every nonzero class.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: No square of a prime divides a good number.
+  title: No square divides the modulus
+- id: s2
+  output: If a prime $p$ is good, then $p-1$ divides $n-1$.
+  title: The condition on each prime
+- id: s3
+  output: Every good number divides $G_n$.
+  title: The modulus divides the product
+  after:
+  - s1
+  - s2
+- id: s4
+  output: The number $G_n$ is good.
+  title: The product works
+- id: s5
+  output: The number $G_n$ is the greatest common divisor of all $a^n-a$.
+  title: The greatest common divisor
+  after:
+  - s3
+  - s4
+techniques:
+- atom: tech.argue-one-prime-at-a-time
+  citation: A congruence modulo a product of different primes is checked for each prime.
+  span:
+  - s4

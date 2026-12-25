@@ -1,0 +1,65 @@
+id: x.nt.remainders.fourth-powers.solution
+kind: solution
+cluster: nt-remainders
+status: draft
+title: Even and odd fourth powers
+gist: Modulo sixteen a fourth power only says whether its base is even or odd, and if the sum is a multiple of sixteen
+  then all bases are even.
+body: |-
+  *The answer*
+
+  An even number has a fourth power that is $0$ modulo $16$, and an odd number has one that is $1$.
+
+  *The argument*
+
+  *Step 1.* We have $x^4\equiv0\pmod{16}$ for even $x$ and $x^4\equiv1\pmod{16}$ for odd $x$. The first is clear. Let $x$ be odd. Then $x^4-1=(x-1)(x+1)(x^2+1)$. One of the consecutive even numbers $x-1$ and $x+1$ is divisible by $4$, so their product is divisible by $8$. The last factor is even.
+
+  *Step 2.* If $n\equiv15\pmod{16}$ is a sum of $s$ fourth powers, then $s\ge15$. By the first step the number of odd bases is congruent to $15$ modulo $16$. So it is at least $15$.
+
+  *Step 3.* The number $31$ is not a sum of $15$ fourth powers. Since $3^4=81>31$, the summands are $0$, $1$ and $16$. If $16$ does not occur, the sum is at most $15$. It occurs at most once, because $2\cdot16>31$. If it occurs once, the other $14$ summands add up to at most $14$, and the sum is at most $30$.
+
+  *Step 4.* If $16n$ is a sum of $15$ fourth powers, then so is $n$. By the first step the number of odd bases is divisible by $16$. It is at most $15$, so it is $0$. All bases are even, and one can divide each of them by $2$.
+
+  *Step 5.* No number $31\cdot16^r$ is a sum of $15$ fourth powers. Otherwise take the smallest $r$ for which it is. By the third step $r\ge1$. By the fourth step $31\cdot16^{r-1}$ is such a sum too, against the choice of $r$. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+solves: x.nt.remainders.fourth-powers
+requires:
+- atom: nt.division.congruence
+  capability: apply
+  reason: An equation between integers holds modulo sixteen.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: We have $x^4\equiv0\pmod{16}$ for even $x$ and $x^4\equiv1\pmod{16}$ for odd $x$.
+  title: Two remainders
+- id: s2
+  output: If $n\equiv15\pmod{16}$ is a sum of $s$ fourth powers, then $s\ge15$.
+  title: Fifteen are needed
+  after:
+  - s1
+- id: s3
+  output: The number $31$ is not a sum of $15$ fourth powers.
+  title: The number thirty-one
+- id: s4
+  output: If $16n$ is a sum of $15$ fourth powers, then so is $n$.
+  title: One factor sixteen less
+  after:
+  - s1
+- id: s5
+  output: No number $31\cdot16^r$ is a sum of $15$ fourth powers.
+  title: All the numbers
+  after:
+  - s3
+  - s4
+techniques:
+- atom: tech.take-a-minimal-counterexample
+  citation: The number r is the least for which the claim fails.
+  span:
+  - s5

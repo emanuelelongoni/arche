@@ -21,6 +21,7 @@ import Arche.Drills.Items.Dedekind
 import Arche.Drills.Items.Equality
 import Arche.Drills.Items.IndexOfIntersection
 import Arche.Drills.Items.Lagrange
+import Arche.Drills.Items.MakeItZero
 import Arche.Drills.Items.OneAndAll
 import Arche.Drills.Items.OrbitStabiliser
 import Arche.Drills.Items.Partition

@@ -52,7 +52,7 @@ export const POSTS: Record<PostId, Post> = {
     say: "Follow one of the walkers. Then walk round the tower and see what became of them.",
     read: { href: "#story", text: "Read the story" },
     ways: [
-      way(ON, "dev.lin.systems.obstruction.no-solution", "triangle", "What prevents a system from being solvable?", "Six harmless equations, and no solution. Is there always a reason that one can show? Here the answer is yes."),
+      way(ON, "dev.comb.heights.loops.which-sign-is-wrong", "tower", "When do differences come from heights?", "The tower again, with a sign on each flight of stairs. At least one must be wrong. Find out why nobody can say which."),
       way(UNDER, "dev.top.built.patching.cut-and-join", "zigzag", "What does a part of a space inherit?", "Cut a function into pieces, and each piece is fine. Some cuts hide nothing. Others hide everything."),
       way(ALIKE, "dev.nt.digits.expansion.digits-to-the-left", "tree", "What happens if the digits go on to the left?", "What a number leaves after division by 10, by 100, by 1000 and so on: here all these answers are put together."),
     ],

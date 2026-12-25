@@ -17,13 +17,13 @@ Let $C_4$ act on $C_5$. The generator can invert every element, or it can double
 
 $$(x, j)(y, k) = (x + t^jy,\ j + k)$$
 
-with $t = -1$ in the first group and $t = 2$ in the second. In which of them does something besides the identity commute with everything?
+with $t = -1$ in the first group and $t = 2$ in the second. Both are possible, since $(-1)^4 = 1$ and $2^4 = 1$ modulo $5$. In which of them does something besides the identity commute with everything?
 
 :::write guess line | A guess
 In the first group, in the second, in both or in neither? Is there an element that you would try first?
 :::
 
-Look at $(0, 2)$. In the first group it acts by $(-1)^2 = 1$, that is, not at all. In the second it acts by $2^2 = 4$, and this is not $1$ modulo $5$. The answer seems to lie in the action. Let us find out how much of the group can be read from it.
+Look at $(0, 2)$. In the first group it acts by $(-1)^2 = 1$, that is, not at all. In the second it acts by $2^2 = 4$, and this is not $1$ modulo $5$. The answer seems to lie in the action. Let us find out how much of the group can be read from it: the centre and the orders of elements in general, and the conjugacy classes for one family of groups.
 
 ## The centre
 
@@ -42,7 +42,7 @@ The element $(n, h)$ of $N \rtimes_\varphi H$ commutes with every element exactl
 
 1. $h$ commutes with every element of $H$,
 2. $n$ is fixed by the action of every element of $H$, and
-3. $h$ acts on $N$ as conjugation by $n^{-1}$.
+3. $h$ acts on $N$ as conjugation by $n^{-1}$, that is, by $m \mapsto n^{-1}mn$.
 
 If $N$ is abelian, the last condition says that $h$ acts trivially.
 :::
@@ -57,13 +57,13 @@ In the first group $(0, 2)$ commutes with everything. In the second only the ide
 :::
 
 :::atom grp.products.eg-c5-by-c4-actions | The other two actions
-The generator of $C_4$ can act on $C_5$ as multiplication by $t = 1, 2, 3$ or $4$. We have seen $t = 2$, and $t = 4$, which is $-1$. For $t = 1$ the group is abelian, and its centre has $20$ elements. For $t = 3$ the group is isomorphic to the one for $t = 2$, and its centre is trivial too. So the size of the centre tells the three groups apart.
+The generator of $C_4$ can act on $C_5$ as multiplication by $t = 1, 2, 3$ or $4$. We have seen $t = 2$, and $t = 4$, which is $-1$. For $t = 1$ the group is abelian, and its centre has $20$ elements. For $t = 3$ the group is isomorphic to the one for $t = 2$, because $3 = 2^3$, and one may take another generator of $C_4$. So its centre is trivial too. So the size of the centre tells the three groups apart.
 :::
 
 :::pause
-If $N$ is not abelian, a central element may have an $h$ that does act. Let $C_2 = \lbrace e, u \rbrace$, and let $u$ act on $S_3$ as conjugation by $(1\,2)$. Find the element of the centre that is not the identity.
+If $N$ is not abelian, a central element may have an $h$ that does act. Let $C_2 = \lbrace e, u \rbrace$, and let $u$ act on $S_3$ as conjugation by $(1\,2)$. Find all elements of the centre.
 +++
-The element $(n, u)$ is central when $u$ acts as conjugation by $n^{-1}$. So take $n = (1\,2)$, which is its own inverse. It is also fixed by the action. So $((1\,2), u)$ commutes with everything. The action of $u$ and the conjugation by $(1\,2)$ cancel each other.
+The element $(n, u)$ is central when $u$ acts as conjugation by $n^{-1}$. So take $n = (1\,2)$, which is its own inverse. No other $n$ gives the same conjugation, because only $e$ commutes with all of $S_3$. And $(1\,2)$ is fixed by the action. So $((1\,2), u)$ commutes with everything. For the same reason $(n, e)$ is central only for $n = e$. So the centre has two elements. The action of $u$ and the conjugation by $(1\,2)$ cancel each other.
 :::
 
 ::drills centre
@@ -81,7 +81,7 @@ In general this is not $(n^m, h^m)$.
 :::
 
 :::atom grp.products.eg-order-21 | In a group with 21 elements
-In $C_7 \rtimes_2 C_3$, where the generator of $C_3$ doubles, we have $(1, 1)^3 = (1 + 2 + 4,\ 3) = (0, 0)$. So $(1, 1)$ has order $3$, although $1$ has order $7$ in $C_7$.
+Write $C_n \rtimes_t C_m$ for the group of the pairs $(x, j)$, with $x$ modulo $n$ and $j$ modulo $m$, in which the generator of $C_m$ acts as multiplication by $t$. Here $t^m$ must be $1$ modulo $n$. In $C_7 \rtimes_2 C_3$ we have $(1, 1)^3 = (1 + 2 + 4,\ 3) = (0, 0)$. So $(1, 1)$ has order $3$, although $1$ has order $7$ in $C_7$.
 :::
 
 The first entry walks around the remainders and [comes back][^powers].
@@ -99,11 +99,11 @@ Here $1 + 4 + 16 = 21 = 3$ modulo $9$, so $(1, 1)^3 = (3, 0)$. This has order $3
 
 ## The classes of a group of maps
 
-Let $q$ be a prime. The maps $x \mapsto cx + k$ of the remainders modulo $q$, with $c \neq 0$, form a group under composition. If we allow only the numbers $c$ of a subgroup $U$ of the multiplicative group, we get a smaller group $G_U$. It is a semidirect product: the *translations* $x \mapsto x + k$ form the normal factor, and $U$ acts on them by multiplication. If $U$ has $d$ elements, $G_U$ has $qd$.
+Let $q$ be a prime. The maps $x \mapsto cx + k$ of the remainders modulo $q$, with $c \neq 0$, form a group under composition. If we allow only the numbers $c$ of a subgroup $U$ of the multiplicative group, we get a subgroup $G_U$. It is a semidirect product: the *translations* $x \mapsto x + k$ form the normal factor, and $U$ acts on them by multiplication. If $U$ has $d$ elements, $G_U$ has $qd$.
 
 Which maps are conjugate? To conjugate means to look at the same map after a change of the coordinate $x$. Every element of $G_U$ is a multiplication followed by a shift. So there are two kinds of change.
 
-*Multiply the coordinate by $u$, with $u$ in $U$.* The translation by $s$ becomes the translation by $us$.
+*Multiply the coordinate by $u$, with $u$ in $U$.* The translation by $s$ becomes $x \mapsto u(u^{-1}x + s) = x + us$, the translation by $us$.
 
 *Shift the coordinate by $s$.* The map $x \mapsto cx + k$ becomes $x \mapsto c(x - s) + k + s$, and this is $x \mapsto cx + k + (1 - c)s$.
 
@@ -132,10 +132,10 @@ For $q = 7$ and $U = \lbrace 1, 2, 4 \rbrace$ [there are five classes][^classes]
 [^classes]: ![classes]
   The $21$ maps $x \mapsto cx + k$ modulo $7$, with $k$ to the right. In the lowest row $c = 1$: beside the identity $e$ there are two classes of translations, one dark and one hollow. The two framed rows, $c = 2$ and $c = 4$, are one class each.
 
-One can see the last classes in another way. If $c \neq 1$, then $x = cx + k$ has exactly one solution. So the map $x \mapsto cx + k$ [leaves exactly one $x$ in its place][^fixed]. A shift of the coordinate by $s$ moves this point by $s$, and so it can be moved to any place. A translation other than the identity leaves no $x$ in its place.
+One can see the last classes in another way. If $c \neq 1$, then $x = cx + k$ has exactly one solution. So the map $x \mapsto cx + k$ [leaves exactly one $x$ in its place][^fixed]. A shift of the coordinate by $s$ moves this point by $s$, and so it can be moved to any place. The number $c$ and this point $p$ determine the map, for it is $x \mapsto c(x - p) + p$. So all maps with the same $c$ are conjugate. A translation other than the identity leaves no $x$ in its place.
 
 [^fixed]: ![fixed]
-  Two conjugate maps modulo $7$. The first leaves $0$ in its place, and the second $6$. The arrows have the same pattern, moved around the circle.
+  Two conjugate maps modulo $7$. The large dot stays in its place: the first map leaves $0$ in its place, and the second $6$. The arrows have the same pattern, moved around the circle.
 
 ::drills classes
 
@@ -154,14 +154,14 @@ There are $\frac{q-1}{p}$ classes with $p$ elements each, and they contain the e
 :::pause
 A normal subgroup is a union of classes, and one of them is $\lbrace e \rbrace$. Use this and $21 = 1 + 3 + 3 + 7 + 7$ to find all normal subgroups of the non-abelian group with $21$ elements.
 +++
-Its size divides $21$, so it is $1$, $3$, $7$ or $21$. For $3$ we would have to add up $1$ and something to $3$, and no class has two elements. For $7$ there is only $1 + 3 + 3$, the elements of order $7$ together with $e$. This is the subgroup with $7$ elements. So the normal subgroups are $\lbrace e \rbrace$, this one, and the whole group.
+Its size divides $21$, so it is $1$, $3$, $7$ or $21$. For $3$ we would have to add classes with two elements in all to the identity, but every other class has at least three. For $7$ there is only $1 + 3 + 3$, the elements of order $7$ together with $e$. This is the subgroup with $7$ elements. So the normal subgroups are $\lbrace e \rbrace$, this one, and the whole group.
 :::
 
 ::drills unions
 
 ## Subgroups that contain $N$
 
-What else can be read from the parts? A subgroup $K$ that contains all of $N$ is easy to describe. If $nh$ is in $K$, then $h$ is in $K$ too, because $n$ is. So $K$ consists of all $nh$ with $n$ in $N$ and $h$ in $K \cap H$. In the quotient $G/N$, which is a copy of $H$, the subgroup $K/N$ corresponds to $K \cap H$. And a subgroup that contains $N$ is normal in $G$ exactly when its image is normal in $G/N$.
+What else can be read from the parts? Let $G$ have a normal subgroup $N$ with a complement $H$. A subgroup $K$ that contains all of $N$ is easy to describe. If $nh$ is in $K$, then $h$ is in $K$ too, because $n$ is. So $K$ consists of all $nh$ with $n$ in $N$ and $h$ in $K \cap H$. In the quotient $G/N$, which is a copy of $H$, the subgroup $K/N$ corresponds to $K \cap H$. And a subgroup that contains $N$ is normal in $G$ exactly when its image is normal in $G/N$.
 
 :::atom grp.products.semidirect-intermediate-subgroups | Between $N$ and $G$
 Let $H$ be a complement of the normal subgroup $N$ of $G$. The subgroups $K$ of $G$ that contain $N$ correspond to the subgroups $L$ of $H$, by $L = K \cap H$ and $K = NL$. In $K$ the subgroup $L$ is a complement of $N$. And $K$ is normal in $G$ exactly when $L$ is normal in $H$.
@@ -172,7 +172,7 @@ For subgroups that do not contain $N$ one must be careful.
 :::atom grp.products.false-subgroups-of-semidirect-split | Does every subgroup split?
 *"If $H$ is a complement of $N$ in $G$, then every subgroup $K$ of $G$ is the product of $K \cap N$ and $K \cap H$."*
 
-In $S_3$ let $N$ be the subgroup of order $3$ and $H = \lbrace e, (1\,2) \rbrace$. The subgroup $K = \lbrace e, (1\,3) \rbrace$ meets both $N$ and $H$ only in $e$.
+In $S_3$ let $N$ be the subgroup of order $3$ and $H = \lbrace e, (1\,2) \rbrace$. The subgroup $K = \lbrace e, (1\,3) \rbrace$ meets both $N$ and $H$ only in $e$. So the product of the two intersections is $\lbrace e \rbrace$, and not $K$.
 :::
 
 The element $(1\,3)$ is a product $nh$, [as every element is][^diagonal]. But neither $n$ nor $h$ is in $K$.
@@ -185,9 +185,9 @@ The element $(1\,3)$ is a product $nh$, [as every element is][^diagonal]. But ne
 ## What to take with you
 
 - To test whether something commutes with a whole group, test it on generators.
-- A pair is not computed part by part. In a power, each step of the action leaves its trace in the first entry.
+- The first entry of a product is not computed by itself, because the second entries act on it. In a power, each step of the action leaves its trace in the first entry.
 - Conjugation is a change of coordinates. Ask which changes you have, and what each of them can move.
-- The class equation is a tool: a normal subgroup is made of whole classes, and its size must be a divisor.
+- The sizes of the classes are a tool: a normal subgroup is made of whole classes, and its size must be a divisor.
 
 :::write whole-proof proof | One proof from memory
 Let $N$ and $H$ be abelian groups, and let $H$ act on $N$ by automorphisms $\varphi_h$. Prove that an element $(n, h)$ of $N \rtimes_\varphi H$ commutes with every element if and only if $\varphi_h$ is the identity and $\varphi_k(n) = n$ for every $k$ in $H$.
@@ -203,7 +203,7 @@ We have $(n, h)(e, k) = (n, hk)$, because $\varphi_h(e) = e$, and $(e, k)(n, h) 
 
 ## Problems
 
-Here $C_n \rtimes_t C_m$ is the group of pairs with the rule $(x, j)(y, k) = (x + t^jy,\ j + k)$, and $\widehat{N}$ is the set of all pairs $(n, e)$.
+Here $C_n \rtimes_t C_m$ is the group of pairs with the rule $(x, j)(y, k) = (x + t^jy,\ j + k)$, and in $N \rtimes_\varphi H$ we write $\widehat{N}$ for the set of all pairs $(n, e)$. The *centraliser* of a subgroup consists of the elements that commute with each of its elements.
 
 ::problem x.grp.products.semidirect-product.08
 

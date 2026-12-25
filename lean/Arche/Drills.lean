@@ -99,3 +99,7 @@ import Arche.Drills.Items.ConjugationTwist
 import Arche.Drills.Items.CountComplements
 import Arche.Drills.Items.NoCopyInside
 import Arche.Drills.Items.SameTwist
+import Arche.Drills.Items.CentreAndClasses
+import Arche.Drills.Items.WhichN
+import Arche.Drills.Items.WhichRemaindersOccur
+import Arche.Drills.Items.OneElement

@@ -4,8 +4,8 @@ piles:
   title: Which pairs occur?
   show: 1
   place: after the count of the pairs for $8$ and $12$
-  note: '*Two numbers become one.* First find the numbers that divide both moduli. Then ask of each pair only one thing.
-    You need not find an integer to know that there is one.'
+  note: '*Two numbers become one.* First find the greatest common divisor of the moduli. Then ask of each pair what it says
+    about the difference of the remainders. You need not find an integer to know that there is one.'
   items:
   - id: dev.ring.crt.pair.which-remainders-occur/which-pairs-occur
     marks: {purpose: which-pairs-occur, capability: apply, about: [ring.crt.image], needs: [], world: Z, load: 1, belief: For
@@ -33,10 +33,12 @@ piles:
     explanation: There is one if and only if the greatest common divisor $5$ divides $r - s$. The differences are $-5$,
       $-5$, $-2$, $-10$ and $8$. Integers with the first two pairs and the fourth are $23$, $27$ and $10$.
     lean:
-      status: open
+      status: certified
       path: lean/Arche/Drills/Items/WhichRemaindersOccur.lean
       declaration: Arche.Drills.Items.WhichRemaindersOccur.which_pairs_occur
-      scope: To be written.
+      scope: The pairs (3, 8), (7, 12) and (0, 10) occur, and (4, 6) and (9, 1) do not. In general, for a remainder r on
+        division by 10 and s on division by 15, the pair occurs if and only if 5 divides r − s. The differences, the examples
+        23, 27 and 10, and the remainders on division by 5 that rule out the two wrong options are proved too.
 - name: find
   title: Find the number
   show: 1
@@ -62,16 +64,18 @@ piles:
       second $3 - 10 = -7 = 14 - 21$, so $x = 3 - 14 = -11$, and $-11 + 42 = 31$. In the third $5 - 1 = 4 = 12 - 8$, so
       $x = 5 - 12 = -7$, and $-7 + 24 = 17$.
     lean:
-      status: open
+      status: certified
       path: lean/Arche/Drills/Items/WhichRemaindersOccur.lean
       declaration: Arche.Drills.Items.WhichRemaindersOccur.find_a_common_number
-      scope: To be written.
+      scope: The smallest integers x ≥ 0 with the two remainders are 40, 31 and 17. In each row all integers with the two
+        remainders are exactly −5 + 45k, −11 + 42k and −7 + 24k, and 45, 42 and 24 are the least common multiples. The splittings
+        of the differences are checked.
 - name: two-ideals
   title: Sum and intersection
   show: 1
   place: after the reason for the product formula
-  note: '*Which of the two is the larger ideal?* More elements mean fewer classes. If you know three of the four numbers
-    in the product formula, you know the fourth, and this is a good test.'
+  note: '*Which of the two contains the other?* The larger ideal has at most as many classes. If the numbers are finite,
+    $|R/(I \cap J)| \cdot |R/(I + J)| = |R/I| \cdot |R/J|$, and this is a good test.'
   items:
   - check: dev.ring.crt.pair.which-remainders-occur.check-05
     marks: {purpose: sum-and-intersection, needs: [], world: Z, load: 2}
@@ -95,15 +99,17 @@ piles:
       and $0$ modulo $J$. But no integer is $1$ modulo $2$ and $0$ modulo $2$. If the element were $1$ modulo $I$ and $0$
       modulo $J$, then $1$ would lie in $I + J$, and the answer would be yes.
     lean:
-      status: open
+      status: certified
       path: lean/Arche/Drills/Items/WhichRemaindersOccur.lean
       declaration: Arche.Drills.Items.WhichRemaindersOccur.one_pair_decides
-      scope: To be written.
+      scope: 'The answer is no: it fails for I = J = (2) in the integers, where 0 is 2 modulo I and 0 modulo J, and no integer
+        is 1 modulo I and 0 modulo J. For all ideals of any commutative ring, the hypothesis says exactly that 2 lies in
+        I + J. If some element is 1 modulo I and 0 modulo J, then 1 lies in I + J and every pair occurs.'
 - name: equation
   title: Can it be solved?
   show: 1
   place: after the two remainders in one equation
-  note: '*What is the left side always?* Before you look for solutions, ask which numbers can come out at all. Negative
+  note: '*What always divides the left side?* Before you look for solutions, ask which numbers can come out at all. Negative
     multipliers are allowed, and so is zero.'
   items:
   - id: dev.ring.crt.pair.which-remainders-occur/solvable-in-integers
@@ -131,15 +137,16 @@ piles:
     explanation: The left side is always a multiple of $3$. And $15 \cdot 3 - 21 \cdot 2 = 3$, so every multiple of $3$
       comes out, if one multiplies $u$ and $v$ by the same number. Neither $1$ nor $10$ is a multiple of $3$.
     lean:
-      status: open
+      status: certified
       path: lean/Arche/Drills/Items/WhichRemaindersOccur.lean
       declaration: Arche.Drills.Items.WhichRemaindersOccur.solvable_in_integers
-      scope: To be written.
+      scope: There are integers u and v with 15u − 21v = c for c = 3, 6 and −9, and none for c = 1 and 10. In general they
+        exist if and only if 3 divides c. The solution for 3 and its multiples are as in the explanation.
 - name: values
   title: Two values of a polynomial
   show: 1
   place: after the formula with rational coefficients
-  note: '*The same question with other ideals.* The numbers $1$ and $-1$ are now replaced by two others. Look at the difference
+  note: '*The same question with other ideals.* The value $f(c)$ is the remainder of $f$ modulo $(x - c)$. Look at the difference
     of the two values, and ask what every term contributes to it.'
   items:
   - check: dev.ring.crt.pair.which-remainders-occur.check-07
@@ -148,8 +155,8 @@ piles:
   title: What does counting need?
   show: 1
   place: after the remark on infinite sets
-  note: '*Injective is free, onto is not.* For each statement ask whether it only compares two elements, or whether it promises
-    a new one. For the second kind look at $8$ and $12$.'
+  note: '*Compare or find.* For each statement ask whether it only compares two elements that are given, or whether it claims
+    that a new one exists. Test the second kind in $\mathbb{Z}$.'
   items:
   - check: dev.ring.crt.pair.which-remainders-occur.check-06
     marks: {purpose: injective-or-onto, needs: [], world: any ring, load: 2}

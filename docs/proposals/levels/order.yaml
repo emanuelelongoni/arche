@@ -941,13 +941,13 @@ integral/what-integral-element:
 integral/which-primes-lie-over-given:
   dedekind/what-modules-over-such-ring: ring.valuations.extension uses ring.valuations.two-generators
   dedekind/which-rings-have-this-property: ring.valuations.extension uses ring.valuations.dedekind
-  galois/what-group-automorphisms-fix: ring.valuations.extension uses fld.galois.independence
   integral/what-integral-element: ring.dimension.going-down uses ring.comm.integral-closure
   local/when-generators-at-one-point: ring.dimension.going-down uses ring.comm.determinant-trick
   local/which-properties-can-checked-at: ring.comm.going-up uses ring.comm.fraction-ideals
   pid-modules/what-modules-over-principal-ideal: ring.valuations.extension uses mod.pid.torsion-free
   separable/when-one-element-enough-generate: ring.valuations.galois uses fld.galois.primitive
   split-ring/many-ideals: ring.valuations.extension uses ring.crt.family-product, and 1 more
+  symmetric-extension/seen-from-itself: ring.valuations.extension uses fld.galois.independence
 nullstellensatz/why-maximal-ideals-points:
   integral/what-integral-element: ring.comm.normalisation uses ring.comm.integral-closure, and 1 more
 nullstellensatz/how-equations-points-mirror-each:
@@ -1021,12 +1021,12 @@ dedekind/what-modules-over-such-ring:
 dedekind/how-primes-split-larger-ring:
   dedekind/what-modules-over-such-ring: ring.valuations.extension uses ring.valuations.two-generators
   dedekind/which-rings-have-this-property: ring.valuations.extension uses ring.valuations.dedekind
-  galois/what-group-automorphisms-fix: ring.valuations.extension uses fld.galois.independence
   ideals/what-integers-field: nt.ideals.split uses nt.ideals.norm
   integral/which-primes-lie-over-given: ring.valuations.extension uses ring.comm.going-up
   pid-modules/what-modules-over-principal-ideal: ring.valuations.extension uses mod.pid.torsion-free
   separable/when-one-element-enough-generate: ring.valuations.galois uses fld.galois.primitive
   split-ring/many-ideals: ring.valuations.extension uses ring.crt.family-product, and 1 more
+  symmetric-extension/seen-from-itself: ring.valuations.extension uses fld.galois.independence
 valuations/when-divisibility-total-order:
   choice/how-many-forms-choice-appear: ring.valuations.chevalley uses grp.order.zorn
 valuations/how-values-polynomial-bounded:
@@ -1117,10 +1117,10 @@ separable/what-derivative-detect:
   polynomials/how-repeated-factors-removed: ring.multiple.finite uses ring.multiple.descent, and 1 more
 separable/what-replaces-symmetry-when-there:
   dimension-ring/what-kahler-s-differential-measure: ring.differentials.separable uses ring.differentials.kaehler
-  galois/what-group-automorphisms-fix: ring.differentials.separable uses fld.galois.equivalent
   seen-from-below/one-equation-or-none: fld.inseparable.derivations uses fld.choices.powers
   separable/what-derivative-detect: ring.differentials.separable uses ring.multiple.irreducible
   separable/when-one-element-enough-generate: ring.differentials.separable uses fld.galois.primitive
+  symmetric-extension/when-many-enough: ring.differentials.separable uses fld.galois.equivalent
 galois/why-nothing-lost-either-direction:
   galois/what-all-eighth-roots-unity: fld.fixing.bounds uses fld.fixing.rows, and 1 more
 galois/what-common-all-such-reversals:
@@ -1130,32 +1130,32 @@ group-of-equation/how-can-group-found-without:
   cycles/what-generates-symmetric-group: fld.inverse-galois.resolvent uses grp.permutations.an-generated-by-3-cycles
   fibres/equal-cosets: fld.inverse-galois.resolvent uses grp.permutations.a4-no-subgroup-of-order-6
   frobenius/what-frobenius-element-prime: nt.frobenius.cycle-type uses nt.frobenius.element
-  galois/what-group-automorphisms-fix: fld.inverse-galois.discriminant uses fld.galois.equivalent
   galois/why-nothing-lost-either-direction: fld.inverse-galois.resolvent uses fld.galois.correspondence
   sylow/conjugacy: fld.inverse-galois.resolvent uses grp.sylow.conjugacy
+  symmetric-extension/when-many-enough: fld.inverse-galois.discriminant uses fld.galois.equivalent
 group-of-equation/which-expressions-survive-when-roots:
   coset-actions/kernel: fld.transcendental.symmetric uses grp.permutations.cayley
-  galois/what-group-automorphisms-fix: fld.transcendental.symmetric uses fld.galois.artin
   invariants/which-polynomials-survive-every-permutation: fld.symm.symmetric-leading-is-decreasing uses fld.symm.lex-total
   polynomials/when-two-polynomials-share-root: ring.roots.discriminant uses ring.roots.resultant
   seen-from-below/a-space-with-a-product: fld.transcendental.symmetric uses fld.tower.degree
+  symmetric-extension/what-remains: fld.transcendental.symmetric uses fld.galois.artin
   transcendence/what-algebraic-independence: fld.transcendental.symmetric uses fld.transcendental.basis
 radicals/what-radical-step-look-like:
-  galois/what-group-automorphisms-fix: fld.galois.artin-schreier uses fld.galois.equivalent, and 1 more
   galois/why-nothing-lost-either-direction: fld.galois.artin-schreier uses fld.galois.correspondence, and 1 more
   homs/kernels: fld.radical.step-embeds-in-roots-of-unity uses grp.homs.injective-iff-trivial-kernel, and 1 more
+  symmetric-extension/seen-from-itself: fld.galois.artin-schreier uses fld.galois.independence, and 1 more
 radicals/why-fifth-degree-fail:
   continuity/why-no-value-skipped: fld.galois.quintic uses ana.cont.intermediate
   derivative-first/what-rules: fld.galois.quintic uses ana.deriv.rolle
-  galois/what-group-automorphisms-fix: fld.galois.radicals uses fld.galois.equivalent
   galois/why-nothing-lost-either-direction: fld.galois.radicals uses fld.galois.normal-subgroups
   primitive/how-small-must-primitive-group: fld.galois.quintic uses grp.permutations.prime-degree-with-a-transposition
   radicals/what-radical-step-look-like: fld.galois.radicals uses fld.galois.kummer
   solvable/what-commutators-measure: grp.solvable.sn-and-an-nonsolvable-for-degree-at-least-five uses grp.solvable.abelian-quotient-criterion
   solvable/which-groups-built-from-abelian: fld.galois.radicals uses grp.solvable.closure-properties, and 1 more
+  symmetric-extension/when-many-enough: fld.galois.radicals uses fld.galois.equivalent
 radicals/why-must-cubic-equations-with:
-  galois/what-group-automorphisms-fix: fld.inverse-galois.casus uses fld.galois.equivalent
   group-of-equation/what-cubic-show: fld.inverse-galois.casus uses fld.galois.cubic
+  symmetric-extension/when-many-enough: fld.inverse-galois.casus uses fld.galois.equivalent
 radicals/which-equations-prime-degree-can:
   fixed-points/cauchy: fld.inverse-galois.affine-group uses grp.actions.cauchy
   galois/why-nothing-lost-either-direction: fld.inverse-galois.prime-degree uses fld.galois.correspondence
@@ -1169,21 +1169,21 @@ radicals/what-roots-do-round-loop:
   polynomials/when-two-polynomials-share-root: fld.parameter.loops uses ring.roots.discriminant
   radicals/why-fifth-degree-fail: fld.parameter.abel-ruffini uses fld.galois.quintic
 kummer/which-extensions-made-nth-roots:
-  galois/what-group-automorphisms-fix: fld.galois.artin-schreier uses fld.galois.equivalent, and 2 more
   infinite-galois/what-profinite-group: fld.infinite-galois.artin-schreier uses fld.infinite-galois.duality, and 1 more
   infinite-galois/why-topology-needed: fld.infinite-galois.artin-schreier uses fld.infinite-galois.krull, and 1 more
   kummer/what-can-said-about-element: fld.infinite-galois.artin-schreier uses fld.infinite-galois.hilbert-ninety, and 1 more
+  symmetric-extension/seen-from-itself: fld.galois.artin-schreier uses fld.galois.independence, and 2 more
 kummer/what-can-said-about-element:
-  galois/what-group-automorphisms-fix: fld.galois.theorem-90 uses fld.galois.independence, and 1 more
   homs/dividing-out-the-kernel: grp.extensions.h1-of-cyclic uses grp.homs.first-isomorphism
   infinite-galois/why-topology-needed: fld.infinite-galois.hilbert-ninety uses fld.infinite-galois.krull
+  symmetric-extension/seen-from-itself: fld.galois.theorem-90 uses fld.galois.independence, and 1 more
 kummer/which-fields-made-roots-unity:
   polynomials/what-content-polynomial-carry: fld.galois.cyclotomic uses ring.content.gauss, and 1 more
 inverse-galois/which-groups-come-easily:
-  galois/what-group-automorphisms-fix: fld.inverse-galois.noether uses fld.galois.equivalent, and 2 more
   galois/why-nothing-lost-either-direction: fld.galois.abelian-inverse uses fld.galois.normal-subgroups, and 1 more
   riemann-surfaces/what-counting-branch-points-give: fld.parameter.complex-groups uses geo.riemann-surfaces.monodromy, and 1 more
   separable/when-one-element-enough-generate: fld.inverse-galois.symmetric uses fld.finite.quoted-primitive, and 2 more
+  symmetric-extension/when-many-enough: fld.inverse-galois.noether uses fld.galois.equivalent, and 1 more
 finite-fields/why-there-one-field-for:
   adjoin/how-degrees-multiply: fld.finite.prime-base uses fld.tower.count
   first-rings/what-characteristic: ring.multiple.field-size uses ring.characteristic.divisibility
@@ -1193,8 +1193,8 @@ finite-fields/which-contains-which:
   finite-fields/why-there-one-field-for: fld.finite.fixed-field uses fld.finite.quoted-cardinality, and 1 more
 finite-fields/what-orbits-frobenius-count:
   arithmetic-functions/what-mobius-undo: nt.functions.irreducible-count uses nt.functions.mobius
-  galois/what-group-automorphisms-fix: fld.frobenius.finite uses fld.galois.equivalent
   polynomials/why-unique-factorisation-pass-polynomials: nt.functions.irreducible-count uses ring.content.inheritance
+  symmetric-extension/when-many-enough: fld.frobenius.finite uses fld.galois.equivalent
 infinite-galois/why-topology-needed:
   infinite-galois/what-all-automorphisms-algebraic-closure: fld.frobenius.cube uses fld.frobenius.towers, and 2 more
 infinite-galois/what-all-automorphisms-algebraic-closure:
@@ -1205,11 +1205,11 @@ infinite-galois/what-profinite-group:
 infinite-galois/which-fields-almost-algebraically-closed:
   adjoin/there-field-where-nothing-missing: logic.real.adjoin-i uses fld.galois.closure
   fixed-points/cauchy: fld.infinite-galois.real-closed uses grp.actions.cauchy
-  galois/what-group-automorphisms-fix: fld.infinite-galois.real-closed uses fld.galois.equivalent
   galois/why-nothing-lost-either-direction: fld.infinite-galois.real-closed uses fld.galois.correspondence
   invariants/which-polynomials-survive-every-permutation: logic.real.adjoin-i uses fld.symm.cancel-one-term
   p-groups/how-many-subgroups-each-order: fld.infinite-galois.real-closed uses grp.pgroups.subgroups-of-every-order
   radicals/what-radical-step-look-like: fld.infinite-galois.real-closed uses fld.galois.artin-schreier
+  symmetric-extension/when-many-enough: fld.infinite-galois.real-closed uses fld.galois.equivalent
 transcendence/what-all-algebraically-closed-fields:
   adjoin/there-field-where-nothing-missing: logic.models.closed-fields uses fld.galois.closure
   choice/how-many-forms-choice-appear: fld.transcendental.closed-extension uses grp.order.zorn, and 1 more
@@ -1226,7 +1226,7 @@ transcendence/what-derivations-see:
   seen-from-below/a-space-with-a-product: fld.transcendental.derivations uses fld.tower.degree
   transcendence/what-algebraic-independence: fld.transcendental.derivations uses fld.transcendental.basis
 transcendence/which-integrals-have-no-formula:
-  galois/what-group-automorphisms-fix: fld.liouville.theorem uses fld.galois.equivalent
+  symmetric-extension/when-many-enough: fld.liouville.theorem uses fld.galois.equivalent
 ordered/what-prevents-order:
   choice/how-many-forms-choice-appear: logic.real.orders uses grp.order.zorn
 ordered/what-special-about-real-numbers:
@@ -1250,9 +1250,12 @@ brauer/how-one-built-from-cyclic:
   brauer/what-central-simple-algebra: ring.simple-algebras.crossed uses ring.noncomm.skolem-noether, and 1 more
 descent/what-form-object-look-like:
   brauer/how-one-built-from-cyclic: ring.simple-algebras.conic uses geo.quaternions.general
-  galois/what-group-automorphisms-fix: fld.descent.vector-spaces uses fld.galois.artin
   monads/how-one-recognise-category-algebras: cat.monads.descent uses cat.monads.beck
+  symmetric-extension/seen-from-itself: fld.descent.vector-spaces uses fld.galois.independence
+  symmetric-extension/what-remains: fld.descent.vector-spaces uses fld.galois.artin
   tensors/what-tensor: fld.descent.vector-spaces uses lin.multilinear.tensor-basis
+descent/which-rings-are-finite-sets:
+  tensors/what-tensor: fld.symmetry.base-change uses lin.multilinear.tensor-basis, and 1 more
 exact/which-modules-lose-nothing:
   infinite-abelian/which-abelian-groups-can-always: mod.exact.baer uses grp.abelian.homomorphisms-into-divisible-extend, and 1 more
 extensions-modules/what-pair-extensions-add-up:
@@ -1957,7 +1960,6 @@ schemes/what-operatornamespecmathbbz-know-about-primes:
   coverings/what-can-lifted: geo.riemann-surfaces.riemann-hurwitz uses top.coverings.criterion
   dedekind/what-modules-over-such-ring: ring.valuations.extension uses ring.valuations.two-generators
   dedekind/which-rings-have-this-property: ring.valuations.dedekind uses ring.comm.dedekind
-  galois/what-group-automorphisms-fix: ring.valuations.extension uses fld.galois.independence
   ideals/what-integers-field: nt.ideals.split uses nt.ideals.norm
   integral/which-primes-lie-over-given: ring.valuations.extension uses ring.comm.going-up
   pid-modules/what-modules-over-principal-ideal: ring.valuations.extension uses mod.pid.torsion-free
@@ -1965,6 +1967,7 @@ schemes/what-operatornamespecmathbbz-know-about-primes:
   split-ring/many-ideals: ring.valuations.extension uses ring.crt.family-product
   surfaces/how-one-tell-two-surfaces: geo.riemann-surfaces.riemann-hurwitz uses top.surfaces.classification
   surfaces/how-surface-cut-open-sewn: geo.riemann-surfaces.riemann-hurwitz uses top.surfaces.words
+  symmetric-extension/seen-from-itself: ring.valuations.extension uses fld.galois.independence
 tropical/what-tropical-curve:
   inequalities/what-certifies-there-none: geo.tropical.newton uses geo.convex.farkas
 tropical/what-survives-classical-theorems:
@@ -2391,10 +2394,10 @@ hasse/what-all-places-together-know:
   reciprocity/which-numbers-squares: nt.quadratic.formulas uses nt.reciprocity.minus-one, and 1 more
 hasse/where-principle-fail:
   division/what-remainders-keep: nt.padic.local-global-fails uses grp.products.crt-congruences
-  galois/what-group-automorphisms-fix: fld.galois.theorem-90 uses fld.galois.independence
   hasse/what-p-adic-number: nt.padic.local-global-fails uses nt.padic.inverse-limit
   hasse/when-approximate-root-become-root: nt.padic.local-global-fails uses nt.padic.squares
   reciprocity/which-numbers-squares: nt.padic.local-global-fails uses nt.reciprocity.half
+  symmetric-extension/seen-from-itself: fld.galois.theorem-90 uses fld.galois.independence
 sums-squares/why-four-squares-suffice:
   brauer/which-there-over-real-numbers: geo.quaternions.composition uses geo.quaternions.algebra
   gl/how-many-invertible-matrices-there: nt.squares.euler-four uses grp.linear.determinant-laws
@@ -2564,9 +2567,9 @@ local-global/what-all-local-fields:
   cyclic/units-prime: nt.local-fields.hensel uses grp.abelian.finite-subgroup-of-field-cyclic, and 1 more
   first-rings/what-characteristic: nt.local-fields.hensel uses ring.characteristic.additive-power, and 1 more
 local-global/which-extensions-tame:
-  galois/what-group-automorphisms-fix: nt.local-fields.krasner uses fld.galois.equivalent, and 1 more
   local-global/what-all-local-fields: nt.local-fields.finitely-many uses nt.local-fields.expansion, and 5 more
   separable/what-derivative-detect: nt.local-fields.different uses ring.multiple.finite, and 1 more
+  symmetric-extension/when-many-enough: nt.local-fields.krasner uses fld.galois.equivalent, and 1 more
 local-global/what-formal-group-generate:
   local-global/what-all-local-fields: nt.lcf.existence uses nt.local-fields.expansion, and 3 more
   local-global/which-extensions-tame: nt.lcf.reciprocity uses nt.local-fields.norm, and 1 more

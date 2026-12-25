@@ -339,7 +339,7 @@ An ideal as a place and a ring as the functions there.
 1. **What is an integral element?** 3 atoms.
    - *Needs, traced:* [When do generators at one point generate?](#local)
 2. **Which primes lie over a given one?** 4 atoms.
-   - *Needs, traced:* [What do modules over such a ring look like?](#dedekind) · [Which rings have this property?](#dedekind) · [What does a group of automorphisms fix?](fields.md#galois) · [What is an integral element?](#integral) · [When do generators at one point generate?](#local) · [Which properties can be checked at each point?](#local) · [What are the modules over a principal ideal domain?](#pid-modules) · [When is one element enough to generate an extension?](fields.md#separable) · [What do many coprime ideals give?](#split-ring)
+   - *Needs, traced:* [What do modules over such a ring look like?](#dedekind) · [Which rings have this property?](#dedekind) · [What is an integral element?](#integral) · [When do generators at one point generate?](#local) · [Which properties can be checked at each point?](#local) · [What are the modules over a principal ideal domain?](#pid-modules) · [When is one element enough to generate an extension?](fields.md#separable) · [What do many coprime ideals give?](#split-ring) · [What does an extension look like from inside itself?](fields.md#symmetric-extension)
 
 <a id="nullstellensatz"></a>
 
@@ -402,7 +402,7 @@ Where elements fail to factor, ideals succeed.
 2. **What do modules over such a ring look like?** 2 atoms.
    - *Needs, traced:* [Which rings have this property?](#dedekind)
 3. **How do primes split in a larger ring?** 3 atoms.
-   - *Needs, traced:* [What do modules over such a ring look like?](#dedekind) · [Which rings have this property?](#dedekind) · [What does a group of automorphisms fix?](fields.md#galois) · [What are the integers of a field?](numbers.md#ideals) · [Which primes lie over a given one?](#integral) · [What are the modules over a principal ideal domain?](#pid-modules) · [When is one element enough to generate an extension?](fields.md#separable) · [What do many coprime ideals give?](#split-ring)
+   - *Needs, traced:* [What do modules over such a ring look like?](#dedekind) · [Which rings have this property?](#dedekind) · [What are the integers of a field?](numbers.md#ideals) · [Which primes lie over a given one?](#integral) · [What are the modules over a principal ideal domain?](#pid-modules) · [When is one element enough to generate an extension?](fields.md#separable) · [What do many coprime ideals give?](#split-ring) · [What does an extension look like from inside itself?](fields.md#symmetric-extension)
 
 <a id="valuations"></a>
 

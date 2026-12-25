@@ -52,7 +52,6 @@ steps:
   title: When it is a field
   after:
   - s1
-  - s2
 - id: s4
   output: $A$ is a product of fields if and only if all $e_i=1$, and this holds if $a$ is separable over $K$.
   title: When it is a product of fields
@@ -64,7 +63,8 @@ steps:
     factors of degree $1$ over $E$.
   title: When all factors are the larger base
   after:
-  - s4
+  - s1
+  - s2
 hypotheses:
 - hypothesis: $a$ is algebraic over $K$.
   used_in:
@@ -72,3 +72,12 @@ hypotheses:
 - hypothesis: $a$ is separable over $K$, for the last claim in (b).
   used_in:
   - s4
+lean:
+  path: lean/Arche/Lessons/First/W7Symmetry/BaseChange.lean
+  declaration: Arche.Lessons.First.W7Symmetry.BaseChange.base_change
+  scope: K(a)/K is modelled as a field L generated over K by an algebraic element a. Both isomorphisms over E (1⊗a
+    goes to the class of X), the existence of the factorisation, and for every factorisation into powers of different
+    monic irreducible polynomials the criteria (a), (b) with the separable case, and (c), by the five steps of the
+    prose; the remainder theorem is the certified one for a family of ideals. A product of fields is a product over
+    any index set (in the lowest universe) of fields in the universe of E, and in (c) the isomorphism is one of
+    E-algebras with E^n.

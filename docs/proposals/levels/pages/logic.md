@@ -572,8 +572,6 @@ When their elements can be matched, and for this it is enough that each of the t
 3. **What does an uncountable order allow?** 6 atoms.
    - *Needs, traced:* [What is an ordinal?](#ordinals)
 4. **What do the axioms make of the continuum in the plane?** *(tangent)* 2 atoms.
-   - *Needs, traced:* [How rigid is such a function?](analysis.md#holomorphic) · [What does a circle know about its inside?](analysis.md#holomorphic) · [What is an ordinal?](#ordinals)
-3. **What do the axioms make of the continuum in the plane?** *(tangent)* 2 atoms.
    - *Needs, traced:* [How much of such a function decides all of it?](analysis.md#holomorphic) · [What does a circle know about its inside?](analysis.md#holomorphic) · [What is an ordinal?](#ordinals)
 
 <a id="real-sets"></a>

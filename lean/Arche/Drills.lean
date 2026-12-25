@@ -366,3 +366,4 @@ import Arche.Drills.Items.RuleForEveryone
 import Arche.Drills.Items.DoublingForEver
 import Arche.Drills.Items.TwoCameras
 import Arche.Drills.Items.ComputerMisses
+import Arche.Drills.Items.WholeEuros

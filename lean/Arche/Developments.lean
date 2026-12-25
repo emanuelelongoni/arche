@@ -1627,3 +1627,9 @@ import Arche.Developments.ComputerMisses.Claim3
 import Arche.Developments.ComputerMisses.Claim4
 import Arche.Developments.ComputerMisses.Claim5
 import Arche.Developments.ComputerMisses.Claim6
+import Arche.Developments.WholeEuros.Claim1
+import Arche.Developments.WholeEuros.Claim2
+import Arche.Developments.WholeEuros.Claim3
+import Arche.Developments.WholeEuros.Claim4
+import Arche.Developments.WholeEuros.Claim5
+import Arche.Developments.WholeEuros.Claim6

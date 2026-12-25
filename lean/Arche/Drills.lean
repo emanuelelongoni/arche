@@ -503,6 +503,13 @@ import Arche.Drills.Claims.SubgroupsOfCyclic
 import Arche.Drills.Claims.DerivativeOfAFunction
 import Arche.Drills.Claims.TwoRemainders
 import Arche.Drills.Items.DerivativeOfAFunction
+import Arche.Drills.Items.AffineMapPage
+import Arche.Drills.Claims.AffineMapPageA
+import Arche.Drills.Claims.AffineMapPageB
+import Arche.Drills.Items.DeterminantPage
+import Arche.Drills.Claims.DeterminantPageA
+import Arche.Drills.Claims.DeterminantPageB
+import Arche.Drills.Claims.DeterminantPageC
 import Arche.Drills.Items.TwoRemainders
 import Arche.Drills.Claims.ConnectedSpaces
 import Arche.Drills.Items.ConnectedSpaces

@@ -131,6 +131,77 @@ When one of them is reached at one pace, in a complete space. Many statements of
    - *Leads to* [How bad can a function be?](#continuity): Most continuous functions have a slope at no point, although each of them is a uniform limit of polynomials on a closed bounded interval.
    - *For the writer:* Integrals come first here, with [[ana.integral.uniform-limit]], because they are easy. For continuous functions the integral of a difference is at most its largest value times the length. Then ask the same for slopes and show the corner. In the proof the mean value inequality is used for the difference $f_m-f_n$, and the reader should see why two members are compared and not one member with the limit, whose derivative is not known to exist. Say what the derivative of a function with vectors as values is, one component at a time for the complex numbers. Uniform continuity on a closed bounded rectangle is quoted from [[ana.contract.compact]] and said in words. Problem: x.ana.exchange.logarithm. Pictures: the hyperbolas above the corner with their slopes below in a second picture, and a rectangle over which the slopes $\partial_tf$ form a surface.
 
+<a id="operators"></a>
+
+### What is a space whose points are maps?
+
+It is a normed space like any other, if one measures a linear map by the least factor that is enough for all vectors. Continuous linear maps are exactly those with a finite factor. They can be added, composed and approximated, so one can solve equations between maps by series. If the maps take numbers as values, they are measurements, and there are enough of them to know every vector.
+
+*What belongs here.* A reading belongs if its theorems speak about bounded linear maps between normed spaces and need only the definition of completeness and Hahn and Banach's theorem, which is quoted. What completeness forces on a family of such maps, and which unit balls are compact, is asked in *What goes wrong in infinitely many dimensions?* What an operator is made of is asked in the inquiries on spectra.
+
+1. **When is a linear map continuous?** 3 atoms.
+   - *Answer:* Exactly when it stretches all vectors by at most a fixed factor. For this it is enough that it is continuous at one point. In finite dimension every linear map is of this kind, and on every space without a finite basis some linear map is not. For one linear equation the difference can be seen in the solutions. They form a closed set, or they come near every point.
+   - *Opening:* Draw a curve over the interval from 0 to 1 that never rises higher than a hair's breadth. How steep can it be at its right end? As steep as one likes. So a tiny change of a function may change its slope at a point by a huge amount, although the slope depends linearly on the function.
+   - *Afterwards the reader can* decide whether a given linear map is bounded, and compute its norm in simple cases
+   - *Afterwards the reader can* prove that continuity at one point gives a bound for all vectors
+   - *Afterwards the reader can* compute the norm of a matrix for the largest entry and for the sum of the entries as length
+   - *Afterwards the reader can* give a linear map that is not continuous, and say why the space must have infinite dimension
+   - *Needs* [When does a distance come from a length?](#nearness): Norms, and why all norms on a space of finite dimension give the same limits.
+   - *Needs* [What can be said with distances alone?](#nearness): Continuous maps and Lipschitz maps.
+   - *Needs* [What if points come closer and closer, and there is nothing where they should meet?](#nearness): Closed sets, by balls and by sequences.
+   - *Needs* [What may a linear map do on a basis?](linear.md#basis): A linear map is known by its values on a basis, and these can be prescribed.
+   - *Needs* [Why is there always a basis?](linear.md#basis): Every space has a basis, also one of infinite dimension.
+   - *Leads to* [What can one do in a space whose points are maps?](#operators): The bounded maps form a normed space of their own.
+   - *Leads to* [Do measurements see all of a vector?](#operators): Bounded maps into the scalars, and how many of them there are.
+   - *Leads to* [What does completeness force on a family of operators?](#banach): Between complete spaces a linear map is continuous as soon as its graph is closed.
+   - *Leads to* [What does positivity add?](linear.md#nearest): With an inner product every vector gives a bounded functional, by the inequality of Cauchy and Schwarz.
+   - *For the writer:* The word bounded is unfortunate and should be explained when it is defined, since no linear map except $0$ is bounded on the whole space. The example with the value at a point shows that boundedness belongs to the norms and not to the formula. That every space has a basis is quoted from [[lin.coords.between]], with the axiom of choice named. In the last theorem let the reader find the correction $x-\frac{f(x)}{f(y)}y$. Pictures: the unit square and its image under the matrix of the example, inside the smallest square that contains it, and the curves $x^n$ with their tangents at 1.
+2. **What can one do in a space whose points are maps?** 2 atoms.
+   - *Answer:* One can take limits. If the target is complete, so is the space of maps, because a limit of linear maps on the unit ball is again linear. And as the norm of a composition is at most the product of the norms, a power series can be formed from a map. The exponential series solves the equation $x'=Ax$ for every bounded linear map $A$ of a complete space.
+   - *Opening:* The equation $x'=ax$ says that something grows in proportion to itself, and $x=e^{ta}x_0$ solves it. Now let two quantities act on each other, each changing at a rate that depends linearly on both. Then $x$ is a vector and $a$ is a matrix. Can one still write $e^{ta}$?
+   - *Afterwards the reader can* prove that the bounded maps into a complete space form a complete space
+   - *Afterwards the reader can* bound the powers of a map, and prove with such bounds that a series of maps converges
+   - *Afterwards the reader can* solve $x'=Ax$ with the exponential series, and prove that there is no other solution
+   - *Afterwards the reader can* say where commuting maps are needed in $\exp(A+B)=\exp(A)\exp(B)$, and give two matrices for which it fails
+   - *Needs* [When is a linear map continuous?](#operators): Bounded linear maps and their norm.
+   - *Needs* [May one add infinitely many numbers in any order?](#exchange): Double series and absolutely convergent series of vectors.
+   - *Needs* [May one differentiate a limit?](#exchange): Differentiating a series term by term.
+   - *Leads to* [What does an invertible derivative give?](#implicit): The geometric series of a map inverts every map of a complete space that is close to an invertible one.
+   - *Leads to* [What is the exponential of an unbounded operator?](#evolution): The equations of heat and of waves have the same form, with maps that are not bounded.
+   - *Leads to* [Why is a spectrum never empty?](#spectral-ana): The numbers for which a map minus a multiple of the identity has no inverse.
+   - *For the writer:* The completeness proof should look at a linear map as a function on the unit ball. It then follows from the theorem on bounded functions, and only linearity of the limit is new. In the exponential the reader has met all three exchanges before and should be asked to name each. State that the product rule for differentiable functions holds for $\exp(-tA)y(t)$. Problem: x.ana.operators.volterra, in which $\|T^n\|=\frac1{n!}$ although $\|T\|^n=1$. Picture: the arrows of the equation $x'=Ax$ in the plane for the matrix of a quarter turn, with circles as solutions.
+3. **What is the length of a vector if a subspace counts as zero?** 1 atoms.
+   - *Answer:* It is the distance from the subspace. If the subspace is closed, this is a norm on the quotient, and a bounded map that kills the subspace passes through the quotient with the same norm. A quotient of a complete space is complete. If the subspace is not closed, all its limits are counted as zero too.
+   - *Opening:* Two people compare endless lists of measurements and agree that errors which fade away do not matter. When are two lists far apart for them? The beginning of a list says nothing, and a single large entry says nothing. What remains is the largest size to which the differences come as close as one likes, again and again.
+   - *Afterwards the reader can* compute the length of a class as a distance from a closed subspace
+   - *Afterwards the reader can* pass a bounded map through a quotient, and prove that its norm does not change
+   - *Afterwards the reader can* prove completeness of a quotient with absolutely convergent series
+   - *Afterwards the reader can* find the closure of a subspace of sequences
+   - *Needs* [When is a linear map continuous?](#operators): Bounded linear maps and their norm.
+   - *Needs* [Does it matter which limit is taken first?](#exchange): The bounded sequences form a complete space.
+   - *Needs* [Can what is missing be added?](#nearness): Dense subsets and completions.
+   - *Needs* [What if points come closer and closer, and there is nothing where they should meet?](#nearness): Closed subsets, and absolutely convergent series as a test for completeness.
+   - *Needs* [How can a whole subspace be made zero?](linear.md#adding-scaling): The quotient of a vector space by a subspace.
+   - *Leads to* [How is the shadow of a vector computed?](linear.md#nearest): With an inner product the distance from a subspace of finite dimension is reached at exactly one point.
+   - *Leads to* [How do the cosets form a group?](groups.md#quotient-group): Cosets of a subgroup, without lengths.
+   - *Leads to* [Do measurements see all of a vector?](#operators): The norm of a functional, and whether it is reached.
+   - *For the writer:* The reader knows the algebraic quotient, so recall it in one sentence. New is the length, and the proof lives from representatives that are nearly as short as the class allows. The shortest one need not exist. An example can be made from the next reading: for the functional $f$ of [[ana.operators.false-attained]] the distance of $x$ from the kernel of $f$ is $|f(x)|$, and it is not reached if $f(x)\ne0$. Say that the statement on maps is the universal property, with the norms added. Problem: x.ana.operators.far-from-zero, which is also the opening. Picture: parallel lines in the plane, the classes, with the distances between them for two different norms.
+4. **Do measurements see all of a vector?** 2 atoms.
+   - *Answer:* Yes. For every vector except zero there is a linear measurement of norm one that shows its full length, and so two vectors with the same measurements are equal. This follows from the theorem of Hahn and Banach, by beginning on the line through the vector. Hence a space sits inside the space of measurements of its measurements. A map between spaces carries measurements backwards, and has the same norm there.
+   - *Opening:* Let light fall at a right angle on a line, and look at the shadow of a stick on it. The shadow may be short although the stick is long. Turn the line, and when it is parallel to the stick the shadow has the full length. Is there always such a line, also in a space of functions or of sequences?
+   - *Afterwards the reader can* prove that every vector except zero has a functional of norm one that shows its length
+   - *Afterwards the reader can* give a functional that does not reach its norm on the unit ball
+   - *Afterwards the reader can* describe a completion of a normed space with functionals
+   - *Afterwards the reader can* compute with the transpose of a map, and prove that it has the same norm
+   - *Needs* [When is a linear map continuous?](#operators): Bounded functionals.
+   - *Needs* [What can one do in a space whose points are maps?](#operators): The bounded functionals form a complete space.
+   - *Needs* [Can what is missing be added?](#nearness): Completions, built in two other ways.
+   - *Helped by* [What does a subspace become among the measurements?](linear.md#dual): The transpose without lengths, and the functionals that vanish on a subspace.
+   - *Leads to* [Are there enough continuous linear measurements?](#banach): The theorem of Hahn and Banach is proved there, with its geometric form.
+   - *Leads to* [What is no longer compact?](#banach): The unit ball of a dual space is compact in a weaker sense.
+   - *Leads to* [Why does only the second dual come for free?](linear.md#dual): In finite dimension the second dual gives the space back.
+   - *For the writer:* The theorem of Hahn and Banach is quoted as [[ana.duality.extension]], and the page should say so at once and say what it promises. Two suprema meet here, and the difference between them is the point of the refuted claim. For a given vector the best functional exists, and for a given functional the best vector may not. The transpose turns arrows round, $(TS)^*=S^*T^*$, and the map into the second dual is defined without a choice. The last part of the theorem says that it fits together with every bounded map. The word "natural" may be used in its everyday sense. Picture: the unit ball of a norm in the plane with a line that touches it, which is the functional of a boundary point.
+
 ## The line and its limits
 
 The source.

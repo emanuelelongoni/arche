@@ -61,7 +61,7 @@ readings:
       riemann-integral/why-area-slope-inverse-each: The integral gives an antiderivative.
       affine/averages-need-no-origin: Affine spaces, where points have differences and no zero.
     helps:
-      adding-scaling/one-solution-gives-all: The solutions of a linear equation are one solution plus the solutions for zero.
+      adding-scaling/one-solution-gives-all: If a linear equation has a solution, all its solutions are this one plus the solutions for the right side zero. For the equation $Df = g$ on a connected open set the solutions for zero are the constants.
     atoms: [ana.linearise.growth, ana.linearise.antiderivatives]
     shows:
       terms: [geo.affine.space, ana.linearise.derivative]
@@ -124,7 +124,7 @@ readings:
       proofs: [ana.linearise.symmetric.proof]
       refutes: [ana.linearise.false-mixed]
     leads:
-      cohomology/what-can-integrals-differential-forms: Because of this symmetry the derivative of a derivative is zero for differential forms.
+      cohomology/what-can-integrals-differential-forms: For a rule $p\,h + q\,k$ in the plane one calls $\partial_xq - \partial_yp$ its derivative, as a differential form. If the rule is itself the derivative of a function with continuous second derivatives, this is $0$, by the symmetry.
     note: >-
       Say how a linear map with linear maps as values becomes a bilinear map. The proof is an exchange of limits, and the common pace comes from the derivative of $Df$ at the one point $a$, which bounds the errors at all points of the small parallelogram. No continuity of the second derivative is needed, which is more than the usual theorem in textbooks says. Picture: the parallelogram with the signs plus and minus at its corners, seen once from each side.
 
@@ -150,7 +150,7 @@ readings:
       terms: [ana.linearise.derivative]
       proofs: [ana.linearise.determinant.proof]
     leads:
-      exponential/how-linear-law-change-solved: The same formula for a linear law of change.
+      exponential/how-linear-law-change-solved: The stream with the velocity $Ax$ is a linear law of change, and $e^{tA}$ solves it. There one learns to find these solutions, and $\det(e^{tA}) = e^{t\operatorname{tr}A}$ appears again.
       measure/what-determinant-volume: The absolute value of the determinant as a factor for the size of every measurable set.
     note: >-
       The definition of the trace in [[lin.volume.trace]] changes one vector at a time, and the reader should recognise the product rule in it. This is the reason for that definition. Read the modules there as real or complex vector spaces. The terms with one $H$ are the diagonal sum in one basis, and the determinant does not depend on the basis, so neither does its derivative. Then the formula at an invertible map follows by moving to the identity. By [[ana.operators.exponential]] (d) a point $x_0$ of the fluid is at $\exp(tA)x_0$ at the time $t$, so $\exp(tA)$ moves the edges of the box. For drops of any shape the factor is quoted. Picture: a unit square that becomes a parallelogram under $1+\varepsilon H$, with the two thin strips and the tiny corner.

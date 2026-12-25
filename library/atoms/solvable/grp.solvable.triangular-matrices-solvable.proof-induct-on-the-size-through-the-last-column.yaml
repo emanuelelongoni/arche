@@ -3,7 +3,7 @@ kind: proof
 cluster: solvable
 status: draft
 body: |-
-  **Proof B: delete the last row and column.**
+  **Proof: delete the last row and column.**
 
   *Idea.* Forgetting the last column, apart from its diagonal entry, is a homomorphism onto $B_{n-1}(F) \times F^\times$ whose kernel is abelian; solvability passes to extensions.
 
@@ -19,7 +19,7 @@ body: |-
 
 
 
-  *Comparing the proofs.* The two ideas differ. Proof A uses the multiplication of matrices in earnest, through the products $N(r)N(s) \subseteq N(r+s)$, and gives the logarithmic bound, which is sharp when $F$ has more than two elements. Proof B uses only block multiplication and the closure of solvability under extensions, and gives the bound $n$, which equals the logarithmic bound for $n \le 3$ (so it is sharp there when $F$ has more than two elements) and is worse from $n = 4$ on. Over $\mathbb{F}_2$, where $B_n(\mathbb{F}_2)$ is the unitriangular group, the bound is not attained in the cases the script computes: $B_1$, $B_2$, $B_3$, $B_4$ over $\mathbb{F}_2$ have derived lengths $0$, $1$, $2$, $2$, against logarithmic bounds $1$, $2$, $3$, $3$. Proof B generalises more readily: the same argument shows that block upper triangular matrices whose diagonal blocks run through solvable groups form a solvable group. In the language of flags, $B_n(F)$ is the stabiliser of the chain of subspaces $\langle e_1 \rangle < \langle e_1, e_2 \rangle < \dots$, and Proof B restricts to the hyperplane $\langle e_1, \dots, e_{n-1} \rangle$ and to the line it leaves ([[grp.linear.borel-subgroup]]). Proof A refines to the statement that the unitriangular group is nilpotent, the subject of [[grp.linear.unitriangular-group]].
+  *Comparing the proofs.* The two ideas differ. The superdiagonal proof uses the multiplication of matrices in earnest, through the products $N(r)N(s) \subseteq N(r+s)$, and gives the logarithmic bound, which is sharp when $F$ has more than two elements. The row-and-column proof uses only block multiplication and the closure of solvability under extensions, and gives the bound $n$, which equals the logarithmic bound for $n \le 3$ (so it is sharp there when $F$ has more than two elements) and is worse from $n = 4$ on. Over $\mathbb{F}_2$, where $B_n(\mathbb{F}_2)$ is the unitriangular group, the bound is not attained in the cases the script computes: $B_1$, $B_2$, $B_3$, $B_4$ over $\mathbb{F}_2$ have derived lengths $0$, $1$, $2$, $2$, against logarithmic bounds $1$, $2$, $3$, $3$. The row-and-column proof generalises more readily: the same argument shows that block upper triangular matrices whose diagonal blocks run through solvable groups form a solvable group. In the language of flags, $B_n(F)$ is the stabiliser of the chain of subspaces $\langle e_1 \rangle < \langle e_1, e_2 \rangle < \dots$, and the row-and-column proof restricts to the hyperplane $\langle e_1, \dots, e_{n-1} \rangle$ and to the line it leaves ([[grp.linear.borel-subgroup]]). The superdiagonal proof refines to the statement that the unitriangular group is nilpotent, the subject of [[grp.linear.unitriangular-group]].
 source:
   path: lessons/groups/solvable/10-mixed-sheet.md
   first: 167

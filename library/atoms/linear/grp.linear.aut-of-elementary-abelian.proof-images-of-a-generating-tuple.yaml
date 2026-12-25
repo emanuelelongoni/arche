@@ -3,7 +3,7 @@ kind: proof
 cluster: linear
 status: draft
 body: |-
-  **Proof B of $\mathrm{Aut}(C_p^n) \cong GL_n(\mathbb{F}_p)$: an endomorphism is decided by where it sends $e_1, \dots, e_n$.**
+  **Proof of $\mathrm{Aut}(C_p^n) \cong GL_n(\mathbb{F}_p)$: an endomorphism is decided by where it sends $e_1, \dots, e_n$.**
 
   *Idea.* List all homomorphisms $V \to V$ by the images of the generators $e_1, \dots, e_n$; every list of images is allowed, because every element of $V$ has order dividing $p$. Then ask which lists give bijections.
 
@@ -16,8 +16,7 @@ source:
   last: 340
 cited_uses:
 - atom: grp.homs.automorphism-group
-  citation: '[[grp.homs.automorphism-group]], and that $n$ spanning vectors of an $n$-dimensional space
-    form a basis.'
+  citation: '[[grp.homs.automorphism-group]], and that $n$ spanning vectors of an $n$-dimensional space form a basis.'
 proves: grp.linear.aut-of-elementary-abelian
 scope_review: reconciled
 references:
@@ -25,8 +24,7 @@ references:
 - grp.linear.order-of-gl
 annotations:
   uses_note:
-  - '[[grp.homs.automorphism-group]], and that $n$ spanning vectors of an $n$-dimensional space form a
-    basis.'
+  - '[[grp.homs.automorphism-group]], and that $n$ spanning vectors of an $n$-dimensional space form a basis.'
   packaging:
   - 'Direct: a parametrisation by images of generators, then a test.'
 requires:
@@ -39,3 +37,11 @@ requires:
 - atom: grp.linear.order-of-gl
   capability: apply
   reason: Count the matrices that define automorphisms over the prime field.
+lean:
+  path: lean/Arche/Lessons/CertFour/LinBasics/ElementaryAbelian.lean
+  declaration: Arche.Lessons.CertFour.LinBasics.ElementaryAbelian.byImages
+  scope: 'The same statement Automorphisms for every prime p and every n. As in the atom: x is the sum of m_j e_j
+    with whole numbers m_j, so phi(x) is the sum of m_j phi(e_j) and phi(x) = Ax for the matrix A with columns phi(e_j);
+    phi is onto, so these columns span, so they are a basis and A is invertible. The correspondence is proved for
+    automorphisms only: the atom''s intermediate list of all endomorphisms is not stated. Uniqueness, the converse,
+    products and the order are shared with the proof that additive maps are linear.'

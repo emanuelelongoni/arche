@@ -31,10 +31,10 @@ readings:
     leads:
       nearness/what-lengths-say: Some distances come from a length of vectors.
       opens/what-open-sets-keep: Two distances with the same limits have the same open sets. What remains if one keeps the open sets and forgets the distance?
-      hasse/what-p-adic-number: The halving distance, with any prime in the place of 2, leads to new numbers.
-      fibres/equal-cosets: The balls of the halving distance are cosets. Why can each element of a coset name it?
+      hasse/what-p-adic-number: Call two whole numbers close if their difference can be divided by $2$ many times. With a prime $p$ in the place of $2$, one gets the distance from which the $p$-adic numbers are made.
+      fibres/equal-cosets: If two whole numbers are close when their difference can be halved often, every ball is a coset, such as $5 + 8\mathbb{Z}$. Each point of the ball is its centre, because each element of a coset can name it.
       contraction/why-has-contraction-fixed-point: A step that shortens all distances by one factor leads to a solution, if the space is complete.
-      split-ring/idempotent: The last problem finds, beyond the integers, a number that equals its own square.
+      split-ring/idempotent: 'Square $5$ again and again: $5, 25, 625, \dots$ The last digits settle, and lead to a number $e$ with endless digits and $e^2 = e$, neither $0$ nor $1$. Such an element splits a commutative ring into a product.'
     note: >-
       What the definitions are for: for limits continuity is enough, uniform continuity is enough to keep Cauchy sequences although the points move, and a Lipschitz constant bounds errors in proportion. Say this when the three are defined. The word complete is explained here, because a witness uses it, and has its own reading later. Say what an open set is: around each of its points it contains a ball. In the example the definition uses the
       largest power $2^v$ that divides an integer; say that $v$ is the number of halvings. Recall for the reader what a least upper bound is, and that a bounded set of real numbers has one. The square root breaks the bound in proportion at $0$, where the graph starts vertically. Picture: the integers
@@ -69,8 +69,8 @@ readings:
       refutes: [ana.near.false-one-nearness]
     leads:
       nearness/what-is-complete: The limits of a space of functions depend on the norm, and with some norms they are missing.
-      nearest/how-shadow-vector-computed: If the length comes from an inner product, the nearest point can be calculated.
-      helly/what-few-points-decide: Convex sets in their own right.
+      nearest/how-shadow-vector-computed: 'If the length comes from an inner product, the point of a subspace with a finite basis that is nearest to a vector can be calculated: add the parts of the vector along an orthonormal basis of the subspace.'
+      helly/what-few-points-decide: 'The unit ball of a length is convex. Convex sets have a law of their own: if at least three, but finitely many, lie in the plane and any three of them have a common point, then all have one.'
     note: >-
       Name the torsor here. Points have no length, and their differences do, so a norm on the shifts is what a distance amounts to if it respects the shifts and grows in proportion. The page may say "affine space" and need not speak of groups; for readers who know groups the word torsor is explained in [[grp.actions.torsor]]. The proof by compactness uses that a bounded sequence of numbers has a convergent subsequence,
       [[ana.line.bolzano-weierstrass]]; say it in words before the proof. The second proof needs that complete subsets are closed, so it belongs to the next reading. Convexity is defined in the statement itself. The inequality of Cauchy and Schwarz gives the triangle inequality for the usual length and may be
@@ -107,7 +107,7 @@ readings:
     leads:
       nearness/how-gaps-are-filled: If something is missing, one can try to add it.
       contraction/why-has-contraction-fixed-point: Completeness gives an equation its solution.
-      baire/why-can-small-sets-not: A nonempty complete space is not a union of countably many sets that are small in a certain sense. The proof builds shrinking balls and takes their common point.
+      baire/why-can-small-sets-not: A nonempty complete space is not a union of countably many closed sets that contain no ball. The proof puts closed balls inside each other, with radii that go to $0$, and completeness gives them a common point.
     note: >-
       Completeness is what one needs in order to define a point by approximation without knowing it beforehand. The attempt that fails without it is to take the limit of a Cauchy sequence, and the ramps show the failure. The proof by hyperplanes uses only that the scalars are complete. It is the reason to show the theorem on finite dimension a second time, and the
       comparison says what each proof would need over other fields. Say what a closed set is by balls and by sequences, as [[ana.near.closed]] does. Problem: x.ana.near.nested-balls, where the radii need not tend to $0$. Picture: a nest of closed sets with the points of a sequence, and beside it the ramps with the jump.
@@ -130,7 +130,7 @@ readings:
       nearness/what-is-complete: Complete spaces and their closed subsets.
       nearness/what-distances-say: Uniformly continuous maps keep Cauchy sequences.
     helps:
-      uniqueness/product-by-its-arrows: Another thing known by the maps it receives or gives.
+      uniqueness/product-by-its-arrows: 'A completion is known by the maps out of it, a product by the maps into it. The proof that there is only one is the same: a map there, a map back, and only the identity does what the identity does.'
       line-gaps/what-missing-between-fractions: The rational numbers are the oldest example.
     atoms: [top.compact.completion, top.compact.extension, ana.near.completion-arrows, top.compact.completion-unique, ana.near.completion-normed]
     shows:
@@ -139,7 +139,7 @@ readings:
       compares: [top.compact.completion.comparison]
       refutes: [ana.near.false-extends]
     leads:
-      hasse/what-p-adic-number: Complete the rational numbers for the distance at a prime.
+      hasse/what-p-adic-number: Let two fractions be close if the numerator of their difference, in lowest terms, is divisible by a high power of a prime $p$. The completion of the fractions for this distance is the field of $p$-adic numbers.
       free-forget/what-mean-free-on-something: By [[ana.near.completion-arrows]] the completion is known by the maps out of it, as a free group is.
       limit-integral/what-fills-gaps-between-functions: The continuous functions with the integral as norm are completed there by functions one can describe.
     note: >-

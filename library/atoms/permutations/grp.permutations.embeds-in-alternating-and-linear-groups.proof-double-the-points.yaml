@@ -38,3 +38,11 @@ requires:
 - atom: grp.permutations.alternating-group
   capability: apply
   reason: Recognise the resulting even permutations as elements of the alternating subgroup.
+lean:
+  path: lean/Arche/Lessons/CertFour/PermSign/Embeddings.lean
+  declaration: Arche.Lessons.CertFour.PermSign.Embeddings.doubleThePoints
+  scope: 'Statement: a finite group G with Nat.card G = n is isomorphic to a subgroup of alternatingGroup (Fin (2n)).
+    Proof: Cayley''s theorem from the Archē certificate, the homomorphism delta that acts on two copies of Fin n,
+    delta(s) = s s'' with both factors of the sign of s so that delta(s) is even (Mathlib: sign of a permutation
+    of a disjoint union, sign under renumbering), injectivity read on the first copy, renumbering of the two copies
+    as Fin (2n).'

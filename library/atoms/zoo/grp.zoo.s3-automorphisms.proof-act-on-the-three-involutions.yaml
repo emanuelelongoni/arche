@@ -3,13 +3,13 @@ kind: proof
 cluster: zoo
 status: draft
 body: |-
-  **Proof A of the automorphism theorem: automorphisms permute the three transpositions.**
+  **Proof of the automorphism theorem: automorphisms permute the three transpositions.**
 
   *Idea.* An automorphism keeps orders, so it permutes the three elements of order $2$. Those three elements generate $S_3$, so the permutation determines the automorphism, and conjugations already give every permutation.
 
   Let $T = \lbrace t_1, t_2, t_3 \rbrace$ be the set of transpositions, the elements of order $2$. An automorphism $\alpha$ keeps the order of each element, so it maps $T$ to itself, bijectively since $\alpha$ is injective. Restricting gives a map $\Phi : \mathrm{Aut}(S_3) \to \mathrm{Sym}(T)$ with $\Phi(\alpha\beta) = \Phi(\alpha)\Phi(\beta)$, a homomorphism.
 
-  *$\Phi$ is injective.* If $\Phi(\alpha)$ is the identity, $\alpha$ fixes $t_1, t_2, t_3$. These generate $S_3$ (Proof B of [[grp.zoo.s3-subgroup-lattice]]: two of them already do). The set of elements fixed by $\alpha$ is a subgroup, because $\alpha$ is a homomorphism; it contains the generators, so it is $S_3$ and $\alpha$ is the identity.
+  *$\Phi$ is injective.* If $\Phi(\alpha)$ is the identity, $\alpha$ fixes $t_1, t_2, t_3$. These generate $S_3$ (the two-element proof of [[grp.zoo.s3-subgroup-lattice]]: two of them already do). The set of elements fixed by $\alpha$ is a subgroup, because $\alpha$ is a homomorphism; it contains the generators, so it is $S_3$ and $\alpha$ is the identity.
 
   *$\Phi$ is surjective, already on inner automorphisms.* Let $c_g$ be conjugation by $g$. By the relabelling rule, $c_g(t_k) = g t_k g^{-1}$ is the transposition swapping $g(i)$ and $g(j)$, where $i, j$ are the points that $t_k$ swaps; so it is the transposition fixing $g(k)$, that is, $t_{g(k)}$. So $\Phi(c_g)$ moves the transpositions exactly as $g$ moves their indices, and as $g$ runs over $S_3$ every permutation of $T$ occurs.
 

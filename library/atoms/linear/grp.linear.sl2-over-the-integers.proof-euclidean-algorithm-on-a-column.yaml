@@ -39,8 +39,7 @@ annotations:
   - '[[grp.linear.elementary-matrix-relations]] (part 1), [[grp.linear.eg-quarter-turn-as-three-transvections]],
     [[grp.products.crt]]; division with remainder.'
   packaging:
-  - Part 1 by induction on $\lvert a \rvert + \lvert c \rvert$ (written as a loop that must stop); part
-    2 direct.
+  - Part 1 by induction on $\lvert a \rvert + \lvert c \rvert$ (written as a loop that must stop); part 2 direct.
 requires:
 - atom: grp.linear.eg-quarter-turn-as-three-transvections
   capability: apply
@@ -48,3 +47,11 @@ requires:
 - atom: grp.products.crt
   capability: apply
   reason: Choose one integer row addition that avoids all the prime divisors of the modulus in the corner entry.
+lean:
+  path: lean/Arche/Lessons/CertFour/LinIwasawa/SL2Integers.lean
+  declaration: Arche.Lessons.CertFour.LinIwasawa.SL2Integers.sl2Integers
+  scope: 'Both statements: the matrices E₁₂(1) and E₂₁(1) generate SL(2,ℤ), and for every m ≥ 2 the entrywise reduction
+    SL(2,ℤ) → SL(2,ZMod m) is surjective. Part 1 is division with remainder on the first column, by strong induction
+    on |a| + |c|, with -I as the square of E₁₂(1)E₂₁(-1)E₁₂(1). Part 2 finds s with a + sc prime to m by the Chinese
+    remainder theorem over the prime divisors of m (Mathlib''s Nat.chineseRemainderOfFinset) and then does the row
+    operations of the atom. Mathlib''s generation of SL(2,ℤ) by S and T is not used.'

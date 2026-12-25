@@ -2318,4 +2318,5 @@ import Arche.Lessons.Index.Next_n12
 import Arche.Lessons.Index.Next_n13
 import Arche.Lessons.Index.Next_n14
 import Arche.Lessons.Index.Illuminating
+import Arche.Lessons.Index.Cert2
 import Arche.Lessons.Index.Cert_four

@@ -58,15 +58,15 @@ references:
 - tech.mutually-inverse-homs
 annotations:
   uses_note:
-  - '[[grp.free.von-dyck]], [[grp.foundations.check-on-generators]], [[grp.free.consequence-of-relations]].
-    Techniques: [[tech.define-on-generators-and-check-relations]], [[tech.mutually-inverse-homs]].'
+  - '[[grp.free.von-dyck]], [[grp.foundations.check-on-generators]], [[grp.free.consequence-of-relations]]. Techniques:
+    [[tech.define-on-generators-and-check-relations]], [[tech.mutually-inverse-homs]].'
   packaging:
   - Direct.
 requires:
 - atom: grp.free.word
   capability: apply
-  reason: Evaluate every substituted word as the same product once the eliminated generator equals its
-    defining word.
+  reason: Evaluate every substituted word as the same product once the eliminated generator equals its defining
+    word.
 - atom: grp.free.von-dyck
   capability: apply
   reason: Extend the assignments of generators to maps both ways by checking the relators.
@@ -75,5 +75,14 @@ requires:
   reason: Make the two composites identities by checking every generator.
 - atom: grp.free.consequence-of-relations
   capability: apply
-  reason: Replace the single-occurrence relator with a conjugate of itself or its inverse without changing
-    the normal closure.
+  reason: Replace the single-occurrence relator with a conjugate of itself or its inverse without changing the normal
+    closure.
+lean:
+  path: lean/Arche/Lessons/GroupProofs/FreePresentations2/Elimination.lean
+  declaration: Arche.Lessons.GroupProofs.FreePresentations2.Elimination.generator_elimination
+  scope: 'For any set X, finite or infinite, and any set R of words. If x⁻¹w is in R, the presentation on X without
+    x, with x replaced by w in the other relators, gives an isomorphic group, by x ↦ w and y ↦ y, with inverse y
+    ↦ y. If R contains u x^ε v with u, v free of x, this relator and x⁻¹w, for the stated w, are consequences of
+    each other, exchanging them keeps the normal closure, and x can then be eliminated. The proof follows the text:
+    equality (1), von Dyck''s theorem both ways, and the conjugations. Statements 2 and 4 of the parent theorem,
+    on Tietze moves and renaming, are not part of this atom.'

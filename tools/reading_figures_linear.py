@@ -1245,3 +1245,59 @@ if reading("dev.lin.nearest.best.three-points"):
         f.arrow(*O, *P, cut=(0, 0)); f.arrow(*O, *B, k="h", cut=(0, 0)); f.arrow(*P, *B, cut=(0, 0))
         f.path("M{} {}l-10 2v-10".format(P[0], P[1]), "h")
         f.text(60, 124, "0", size=14); f.text(170, 116, "_Ax_"); f.text(144, 24, "_b_"); f.text(192, 66, "_b_ \u2212 _Ax_", size=15)
+
+if reading("dev.lin.spectral.adjoint.tests-for-an-equation"):
+    # The image of T as a plane through 0, the line of the tests perpendicular to it, and one b in the plane.
+    with Fig("tests", 206) as f:
+        f.path("M14 158L84 88H246L176 158z", "wash"); f.path("M14 158L84 88H246L176 158z", "h")
+        O, B = (130, 123), (190, 104)
+        f.line(130, 14, *O); f.path("M130 123V158", "h", ' stroke-dasharray="3 4"'); f.line(130, 158, 130, 196)
+        f.arrow(*O, *B, cut=(0, 0)); f.arrow(*O, 206, 46, k="h", cut=(0, 0)); f.dot(*O, r=3.4)
+        f.path("M130 111L141 107.6V119.6", "h"); f.text(216, 44, "_b_\u2032")
+        f.text(118, 136, "0", size=14); f.text(200, 112, "_b_"); f.text(98, 32, "tests", size=14); f.text(58, 148, "all _Tv_", size=14)
+
+if reading("dev.lin.spectral.symmetric.tilted-ellipse"):
+    # The curve 5x^2 + 8xy + 5y^2 = 9: half axes 1 along (1, 1) and 3 along (1, -1).
+    with Fig("ellipse", 196) as f:
+        O, u, r = (128, 98), 30, math.sqrt(0.5); Q = lambda x, y: (O[0] + u * x, O[1] - u * y)
+        f.line(*Q(-3.6, 0), *Q(3.6, 0), "h"); f.line(*Q(0, -3), *Q(0, 3), "h")
+        P = [(r * (math.cos(t) + 3 * math.sin(t)), r * (math.cos(t) - 3 * math.sin(t))) for t in (k * math.pi / 40 for k in range(80))]
+        assert all(abs(5 * x * x + 8 * x * y + 5 * y * y - 9) < 1e-9 for x, y in P)
+        f.path("M" + "L".join("{:.1f} {:.1f}".format(*Q(x, y)) for x, y in P) + "Z", "l")
+        f.arrow(*O, *Q(r, r), cut=(0, 0)); f.arrow(*O, *Q(3 * r, -3 * r), cut=(0, 0))
+        f.text(Q(r, r)[0] + 12, Q(r, r)[1] - 4, "1", size=14); f.text(Q(0.85, -1.6)[0], Q(0.85, -1.6)[1], "3", size=14)
+
+if reading("dev.lin.spectral.normal.row-and-column"):
+    # A triangular matrix of size four, with its first column and its first row marked.
+    with Fig("corner", 172) as f:
+        s, x0, y0 = 34, 60, 18
+        def square(x, y, w, h): return f"M{x} {y}H{x + w}V{y + h}H{x}Z"
+        f.path(square(x0 + 2, y0 + 2, s - 4, 4 * s - 4), "wash")
+        for i in range(4):
+            for j in range(4):
+                if i == 0 < j: f.path(square(x0 + s * j + 4, y0 + 4, s - 8, s - 8), "h")
+                f.text(x0 + s * (j + 0.5), y0 + s * (i + 0.5) + 5, "0" if i > j else "a" if i == j else "b", size=14)
+        for x, d in ((x0 - 8, 5), (x0 + 4 * s + 8, -5)): f.path(f"M{x + d} {y0}H{x}V{y0 + 4 * s}H{x + d}", "l")
+
+if reading("dev.lin.spectral.orthogonal.two-turns"):
+    # A ball with the axes z and x, and the axis (1, -1, 1) of the two quarter turns together. x points towards the reader.
+    with Fig("ball", 200) as f:
+        cx, cy, R = 128, 100, 66
+        def P(x, y, z): return cx + R * (y - 0.45 * x), cy - R * (z - 0.38 * x)
+        r = math.sqrt(1 / 3)
+        f.path(f"M{cx - R} {cy}A{R} {R} 0 1 0 {cx + R} {cy}A{R} {R} 0 1 0 {cx - R} {cy}Z", "l")
+        f.path(f"M{cx - R} {cy}A{R} {R * 0.38:.1f} 0 0 0 {cx + R} {cy}", "h")
+        for v, k in (((0, 0, 1), "h"), ((1.55, 0, 0), "h"), ((0, 1, 0), "h"), ((r, -r, r), "l")):
+            s = 1.32
+            f.line(*P(*(-s * c for c in v)), *P(*(s * c for c in v)), k)
+        f.dot(*P(r, -r, r), r=3.2); f.dot(*P(-r, r, -r), r=3.2); f.dot(cx, cy, r=2.4)
+        f.text(P(0, 0, 1.32)[0] + 12, P(0, 0, 1.32)[1] + 10, "_z_"); f.text(P(2.05, 0, 0)[0] - 10, P(2.05, 0, 0)[1] + 6, "_x_"); f.text(P(0, 1.32, 0)[0] + 10, cy + 4, "_y_")
+
+if reading("dev.lin.spectral.root.the-preferred-root"):
+    # The unit circle and its images under R = ((2, 1), (1, 2)) and R^2 = ((5, 4), (4, 5)).
+    with Fig("ellipses", 200) as f:
+        O, u = (128, 100), 11.5; C = [(math.cos(k * math.pi / 60), math.sin(k * math.pi / 60)) for k in range(120)]
+        for (a, b), k in (((1, 0), "l"), ((2, 1), "h"), ((5, 4), "h")):
+            f.path("M" + "L".join("{:.1f} {:.1f}".format(O[0] + u * (a * x + b * y), O[1] - u * (b * x + a * y)) for x, y in C) + "Z", k)
+        f.dot(*O, r=1.6)
+        for d, t in ((3, "_R_"), (9, "_T_")): f.text(O[0] + u * d * 0.71 + 9, O[1] - u * d * 0.71 + 2, t, size=14)

@@ -1,0 +1,44 @@
+# From "keeps lengths" to the pieces, and two ways to the axis. Every strut is a true dependence.
+alt: >-
+  The ground is that T keeps all lengths, so that its adjoint is its inverse. Three stems rise from it. Left: the sum of T and its inverse is self-adjoint and has an eigenvector v, and for such a v the vectors v and Tv span a line or a plane that T keeps. Middle: T keeps the space perpendicular to a space that it keeps. These two split the space into lines and planes that T keeps. Since T keeps lengths there too, each piece is a turn in a plane or a line with 1 or minus 1.
+  Right: in dimension three with determinant 1, the determinant of A minus I is its own negative. The axis can be reached from the pieces or from the right stem.
+caption: 'Read from the roots upwards. The splitting into pieces holds in every real space of finite dimension. Here $v$ is an eigenvector of $T + T^{-1}$, and all pieces use once more that lengths are kept. For the axis the dimension is three and the determinant is $1$. Either of the two ways then gives a vector that stays fixed.'
+height: {wide: 650, narrow: 760}
+ground: {wide: 494, narrow: 590}
+rooms:
+  axis:
+    text: 'a rotation of space<br>has an axis'
+    wide: [62, 48, 46, 84]
+    narrow: [60, 52, 60, 96]
+    tone: goal
+  pieces:
+    text: 'turns in planes,<br>and lines with $\pm1$'
+    wide: [32, 206, 44, 84]
+    narrow: [32, 222, 54, 104]
+    tone: goal
+  plane:
+    text: '$v$ and $Tv$ span<br>a kept space'
+    wide: [17, 372, 30, 88]
+    narrow: [16, 420, 31, 112]
+  perp:
+    text: '$T$ keeps $U^\perp$<br>with $U$'
+    wide: [50, 372, 28, 88]
+    narrow: [50, 420, 29, 112]
+  det:
+    text: '$\det(A - I)$<br>$= -\det(A - I)$'
+    wide: [83, 372, 30, 88]
+    narrow: [84, 420, 31, 112]
+  keeps:
+    text: '$T^* = T^{-1}$'
+    wide: [50, 576, 50, 76]
+    narrow: [50, 676, 74, 80]
+    tone: ground
+struts:
+  - [pieces, axis, 14, -20]
+  - [det, axis, 14, 20]
+  - [plane, pieces, 14, -20]
+  - [perp, pieces, 14, 20]
+  - [keeps, plane, 14, -30]
+  - [keeps, perp, 14, 0]
+  - [keeps, det, 14, 30]
+routes: []

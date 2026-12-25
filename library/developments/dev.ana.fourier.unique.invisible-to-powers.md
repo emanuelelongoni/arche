@@ -56,7 +56,7 @@ $$\begin{aligned}S_Nf(x) &= \sum_{n = -N}^N\int_0^1f(s)e_n(-s)\,ds\;e_n(x)\\&= \
 
 Now write $s = x - t$. Then $t$ says how far we look away from $x$.
 
-$$S_Nf(x) = \int_{-1/2}^{1/2}f(x - t)D_N(t)\,dt, \qquad D_N = \sum_{n = -N}^Ne_n .$$
+$$\begin{aligned}S_Nf(x) &= \int_{-1/2}^{1/2}f(x - t)D_N(t)\,dt,\\D_N &= \sum_{n = -N}^Ne_n .\end{aligned}$$
 
 So the partial sum at $x$ is a kind of average of the values of $f$, with the *weight* $D_N(t)$ on the value at the distance $t$. The weights add up to $1$: the integral of $D_N$ is $1$, because only $e_0$ contributes.
 
@@ -82,7 +82,7 @@ $$F_N = \sum_{|n| < N}\Bigl(1 - \frac{|n|}N\Bigr)e_n .$$
 :::write square proof | The weight is a square
 Show that
 
-$$F_N(t) = \frac1N\,\bigl|1 + e_1(t) + e_2(t) + \dots + e_{N - 1}(t)\bigr|^2 .$$
+$$F_N(t) = \frac1N\,\bigl|1 + e_1(t) + \dots + e_{N - 1}(t)\bigr|^2 .$$
 +++ hint
 $|z|^2 = z\bar z$. Multiply out. How often does $e_n$ occur?
 +++
@@ -91,7 +91,7 @@ The product of the sum with its conjugate is the sum of all $e_k\overline{e_l} =
 
 A square is never negative! So $\sigma_Nf(x)$ is a true average of the values of $f$. It lies between the smallest and the largest value, if $f$ is real. And as $N$ grows, the weight crowds at $t = 0$. Indeed the sum in the square is a geometric one. For $t$ that is not a whole number
 
-$$\bigl|1 + e_1(t) + \dots + e_{N - 1}(t)\bigr| = \Bigl|\frac{e_N(t) - 1}{e_1(t) - 1}\Bigr| \le \frac2{2|\sin\pi t|} .$$
+$$\begin{aligned}\bigl|1 + e_1(t) + \dots + e_{N - 1}(t)\bigr| &= \Bigl|\frac{e_N(t) - 1}{e_1(t) - 1}\Bigr|\\&\le \frac2{2|\sin\pi t|} .\end{aligned}$$
 
 So if $\delta \le |t| \le \frac12$, then $F_N(t) \le \frac1{N\sin^2\pi\delta}$. Outside every small interval around $0$ the weight dies out.
 
@@ -106,7 +106,7 @@ $f(x) = \int f(x)F_N(t)\,dt$, because the weights add up to $1$. Split the integ
 +++
 Choose $\delta \le \frac12$ with $|f(x - t) - f(x)| \le \varepsilon$ for all $x$ and all $|t| \le \delta$. As $F_N \ge 0$,
 
-$$|\sigma_Nf(x) - f(x)| \le \int_{-1/2}^{1/2}|f(x - t) - f(x)|F_N(t)\,dt .$$
+$$\begin{aligned}&|\sigma_Nf(x) - f(x)|\\&\qquad \le \int_{-1/2}^{1/2}|f(x - t) - f(x)|F_N(t)\,dt .\end{aligned}$$
 
 Over $|t| \le \delta$ this is at most $\varepsilon$, for the weights there add up to at most $1$. Over the rest the difference is at most $2M$ and the weight at most $\frac1{N\sin^2\pi\delta}$. Together we get at most $\varepsilon + \frac{2M}{N\sin^2\pi\delta}$. For large $N$ the second part is at most $\varepsilon$, and $N$ does not depend on $x$.
 :::
@@ -157,7 +157,7 @@ We had an inequality: the squares of the shares have a sum of at most $\|f\|^2$.
 :::atom ana.fourier.parseval | Parseval's identity
 Let $f$ and $g$ be continuous and periodic. Then $\|f - S_Nf\| \to 0$ for $N \to \infty$, and
 
-$$\int_0^1|f(x)|^2\,dx = \sum_n|\hat f(n)|^2, \qquad \int_0^1f(x)\overline{g(x)}\,dx = \sum_n\hat f(n)\overline{\hat g(n)} ,$$
+$$\begin{aligned}\int_0^1|f(x)|^2\,dx &= \sum_n|\hat f(n)|^2,\\\int_0^1f(x)\overline{g(x)}\,dx &= \sum_n\hat f(n)\overline{\hat g(n)} ,\end{aligned}$$
 
 where $n$ runs through all whole numbers.
 :::
@@ -182,7 +182,7 @@ As $f(-x) = f(x)$, the share is $2\int_0^{1/2}x\cos(2\pi nx)\,dx$. Integrate by 
 +++
 For $n \ne 0$ integration by parts gives
 
-$$\hat f(n) = -\frac2{2\pi n}\int_0^{1/2}\sin(2\pi nx)\,dx = \frac{\cos\pi n - 1}{2\pi^2n^2} .$$
+$$\begin{aligned}\hat f(n) &= -\frac2{2\pi n}\int_0^{1/2}\sin(2\pi nx)\,dx\\&= \frac{\cos\pi n - 1}{2\pi^2n^2} .\end{aligned}$$
 
 (The term $x\sin(2\pi nx)$ is $0$ at both ends.) This is $-\frac1{\pi^2n^2}$ for odd $n$ and $0$ for even $n$. And $\hat f(0) = 2\int_0^{1/2}x\,dx = \frac14$.
 

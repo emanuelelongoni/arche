@@ -35,7 +35,7 @@ One can prove it, with some effort, by a [theorem on closed and bounded sets](/r
 
 ## The slowest wave
 
-First a warm-up on the line. A real function $f$ on a circle has the average $0$. It swings above and below. How flat can it be, if it is not $0$? Compare the mean square of $f$ with that of its slope.
+First a warm-up without curves. A real function $f$ on a circle has the average $0$. It swings above and below. How flat can it be, if it is not $0$? Compare the mean square of $f$ with that of its slope.
 
 We know two things. [The shares determine the mean square](/read/dev.ana.fourier.unique.invisible-to-powers): $\int_0^1|f|^2 = \sum|\hat f(n)|^2$. And [a derivative multiplies the share at $n$ by $2\pi in$](/read/dev.ana.fourier.smooth.same-waves-moved).
 

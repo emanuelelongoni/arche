@@ -139,7 +139,7 @@ At $z = 0$ only $\hat f(0)$ is left. It is the average of the temperatures at th
 
 And at the other points? Put in the definition of the shares, as we did for the partial sums. Again the result is an average with a weight,
 
-$$u(re^{2\pi ix}) = \int_0^1P_r(x - t)f(t)\,dt, \qquad P_r(t) = \sum_nr^{|n|}e_n(t) .$$
+$$\begin{aligned}u(re^{2\pi ix}) &= \int_0^1P_r(x - t)f(t)\,dt,\\P_r(t) &= \sum_nr^{|n|}e_n(t) .\end{aligned}$$
 
 :::write weight proof | The weight of a point
 1. Show that $P_r(t) = \dfrac{1 - r^2}{|1 - re^{2\pi it}|^2}$.
@@ -193,7 +193,7 @@ Take away the average and multiply by $e^{4\pi^2t}$, so that the slowest wave ke
 +++
 Let $\hat f(1) = \rho e^{i\varphi}$ with $\rho > 0$. The waves with $n = 1$ and $n = -1$ together are $2\rho e^{-4\pi^2t}\cos(2\pi x + \varphi)$. So
 
-$$e^{4\pi^2t}\bigl(u(x, t) - \hat f(0)\bigr) = 2\rho\cos(2\pi x + \varphi) + \text{rest} .$$
+$$\begin{aligned}&e^{4\pi^2t}\bigl(u(x, t) - \hat f(0)\bigr)\\&\qquad = 2\rho\cos(2\pi x + \varphi) + \text{rest} .\end{aligned}$$
 
 The rest has only waves with $|n| \ge 2$, and it is at most $2\max|f|\sum_{n \ge 2}e^{-4\pi^2(n^2 - 1)t}$. This tends to $0$, uniformly in $x$. The left side has its largest value at the same places as $u(\cdot, t)$. There the cosine must come closer and closer to $1$. So the hottest places tend to the point with $2\pi x + \varphi = 0$, that is $x = -\frac\varphi{2\pi}$, up to full rounds. Only the slowest wave decides.
 :::

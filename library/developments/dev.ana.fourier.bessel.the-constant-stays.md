@@ -92,7 +92,7 @@ Let $f$ be continuous and periodic.
 
 (b) For all complex numbers $c_{-N}, \dots, c_N$
 
-$$\begin{aligned}\Bigl\|f - \sum_{n = -N}^Nc_ne_n\Bigr\|^2 = \|f\|^2 &- \sum_{n = -N}^N|\hat f(n)|^2\\&+ \sum_{n = -N}^N|c_n - \hat f(n)|^2 .\end{aligned}$$
+$$\begin{aligned}&\Bigl\|f - \sum_{n = -N}^Nc_ne_n\Bigr\|^2 = \|f\|^2\\&\quad - \sum_{n = -N}^N|\hat f(n)|^2 + \sum_{n = -N}^N|c_n - \hat f(n)|^2 .\end{aligned}$$
 
 So among all these sums $S_Nf$ has the least distance from $f$.
 
@@ -109,7 +109,7 @@ For the second part write $f - \sum c_ne_n = (f - S_Nf) + \sum(\hat f(n) - c_n)e
 1. The function $g$ is perpendicular to the sum, and the waves are perpendicular to each other and have the length $1$. So the squares of the lengths add up.
 2. For $|m| \le N$ we have $\langle f - S_Nf, e_m\rangle = \hat f(m) - \hat f(m) = 0$. Now split as in the hint. By part 1
 
-$$\Bigl\|f - \sum c_ne_n\Bigr\|^2 = \|f - S_Nf\|^2 + \sum|c_n - \hat f(n)|^2 .$$
+$$\begin{aligned}&\Bigl\|f - \sum c_ne_n\Bigr\|^2\\&\qquad = \|f - S_Nf\|^2 + \sum|c_n - \hat f(n)|^2 .\end{aligned}$$
 
   Take all $c_n = 0$. This gives $\|f - S_Nf\|^2 = \|f\|^2 - \sum|\hat f(n)|^2$. Put this in, and (b) is there.
 3. A square of a length is not negative. So $\sum_{|n| \le N}|\hat f(n)|^2 \le \|f\|^2$ for every $N$. Such sums can only grow with $N$, and they stay below $\|f\|^2$. So they converge, and then the terms tend to $0$.

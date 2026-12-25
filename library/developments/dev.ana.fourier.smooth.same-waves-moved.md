@@ -32,7 +32,7 @@ We know that [the shares determine a continuous function](/read/dev.ana.fourier.
 :::pause
 Let $f$ have period $1$ and a continuous derivative. Find the shares of $f'$ from those of $f$. [Integrate by parts.][^parts]
 +++
-$$\hat{f'}(n) = \int_0^1f'(x)e_{-n}(x)\,dx = \Bigl[f(x)e_{-n}(x)\Bigr]_0^1 + 2\pi in\int_0^1f(x)e_{-n}(x)\,dx .$$
+$$\begin{aligned}\hat{f'}(n) &= \int_0^1f'(x)e_{-n}(x)\,dx\\&= \Bigl[f(x)e_{-n}(x)\Bigr]_0^1\\&\quad + 2\pi in\int_0^1f(x)e_{-n}(x)\,dx .\end{aligned}$$
 
 The bracket is $f(1) - f(0) = 0$, because the function closes up. So $\hat{f'}(n) = 2\pi in\,\hat f(n)$.
 :::
@@ -152,7 +152,7 @@ $|\hat f(n)| = \frac1{2\pi|n|}|\hat{f'}(n)|$. For positive numbers $ab \le \frac
 +++
 For $n \ne 0$ we have
 
-$$|\hat f(n)| = \frac1{2\pi}\cdot\frac1{|n|}\cdot|\hat{f'}(n)| \le \frac1{4\pi}\Bigl(\frac1{n^2} + |\hat{f'}(n)|^2\Bigr) .$$
+$$\begin{aligned}|\hat f(n)| &= \frac1{2\pi}\cdot\frac1{|n|}\cdot|\hat{f'}(n)|\\&\le \frac1{4\pi}\Bigl(\frac1{n^2} + |\hat{f'}(n)|^2\Bigr) .\end{aligned}$$
 
 The sum of the $\frac1{n^2}$ is finite. And so is the sum of the $|\hat{f'}(n)|^2$, for it is at most the mean square of $f'$.
 :::
@@ -164,7 +164,7 @@ One can go further. It is enough that $f$ does not vary too wildly, without any 
 :::atom ana.fourier-pointwise.absolutely | Bernstein's condition for absolute convergence
 Let $f$ have period $1$, and let $L$ and $\alpha > \frac12$ be numbers with
 
-$$|f(x) - f(y)| \le L|x - y|^\alpha \qquad\text{for all } x, y .$$
+$$|f(x) - f(y)| \le L|x - y|^\alpha \quad\text{for all } x, y .$$
 
 Then $\sum_n|\hat f(n)| < \infty$, and $S_Nf \to f$ uniformly.
 :::

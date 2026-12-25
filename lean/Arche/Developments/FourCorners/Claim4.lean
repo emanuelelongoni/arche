@@ -4,7 +4,7 @@ set_option autoImplicit false
 
 /-!
 Certificate for the claim `m4` of `dev.ana.linearise.symmetric.four-corners`, stated in the margin note
-on `f(A) = A²` and in the last part of the problem "The diagonal knows everything".
+on `f(A) = A²`.
 
 The square matrices with any norm are a real normed space `E` with a linear bijection `e` onto the
 matrices: every norm arises in this way, and nothing is assumed about products.

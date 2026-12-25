@@ -1555,3 +1555,25 @@ with Fig("corners", 122) as f:
             f.dot(x, y, "a", 3); f.text(x, y + dy, s, "middle", 15)
     for ox in (26, 152):
         f.text(ox - 6, 95, "_a_", "end", 12); f.text(ox + 29, 102, "_h_", "middle", 12); f.text(ox + 5, 58, "_k_", "end", 12)
+
+
+# ---------------------------------------------------------------- How does a volume begin to change?
+reading("dev.ana.linearise.determinant.percents-add")
+
+# The unit square, its image under 1 + tH, and in red the two strips that count.
+with Fig("strips", 150) as f:
+    ox, oy, s = 74, 128, 92
+    P = lambda x, y: (ox + s * x, oy - s * y)
+    a, b, c, d = 0.17, 0.10, 0.06, 0.2
+    f.path("M{} {}L{} {}L{} {}L{} {}Z".format(*(n1(v) for q in (P(0, 0), P(1 + a, c), P(1 + a + b, 1 + c + d), P(b, 1 + d)) for v in q)), "l")
+    f.box(*P(0, 1), s, s, "h", r=0)
+    f.box(*P(1, 1), s * a, s, "x", r=0); f.box(*P(0, 1 + d), s, s * d, "x", r=0)
+    f.text(*P(0.5, 0.45), "1", "middle", 12)
+
+# A square carried by the stream x' = Ax with A = (1 0.8; 0 -1), at three times; all areas are equal.
+with Fig("drop", 118) as f:
+    for i, t in enumerate((0, 0.5, 1.0)):
+        ox, oy, s = (8, 50, 124)[i], 84, 31
+        e, g = math.exp(t), math.exp(-t); k = 0.8 * (e - g) / 2
+        P = lambda x, y: (ox + s * (e * x + k * y), oy - s * g * y)
+        f.path("M{} {}L{} {}L{} {}L{} {}Z".format(*(n1(v) for q in (P(0, 0), P(1, 0), P(1, 1), P(0, 1)) for v in q)), "x" if i == 2 else "l")

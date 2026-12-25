@@ -80,7 +80,7 @@ When does it not matter? What helped with two limits was [a common pace][^pace].
 
 Let $f$ be a map from an open part $U$ of a normed space $V$ to a normed space $W$, differentiable at every point. Then $Df$ takes each point $x$ to a bounded linear map $Df(x)$. The bounded linear maps from $V$ to $W$ are again [a normed space][^space]. So $Df$ is a map between normed spaces, and we can ask whether it is differentiable.
 
-[^space]: With the norm as a distance between maps. [What can one do in a space whose points are maps?](/read/dev.ana.operators.exponential.carousel)
+[^space]: *Bounded* means $\|Ah\| \le C\,\|h\|$ for all $h$, with one number $C \ge 0$. The least such $C$ is the norm of $A$. [What can one do in a space whose points are maps?](/read/dev.ana.operators.exponential.carousel)
 
 If it is so at $a$, its derivative takes a step $h$ to a linear map, and this takes a step $k$ to a vector. We write
 
@@ -99,7 +99,7 @@ Moreover $\frac{\Delta(th, tk)}{t^2} \to D^2f(a)(h, k)$ for $t \to 0$. For $V = 
 :::
 
 :::write corners proof | One sum, seen from two sides
-Write $B(h, k)$ for $D^2f(a)(h, k)$. That $Df$ is differentiable at $a$ says: $Df(a + x)k = Df(a)k + B(x, k) + R(x)k$, where the linear map $R(x)$ has a norm of at most $\varepsilon\,\|x\|$ for all small $x$, however small $\varepsilon > 0$ was chosen. Fix $h$ and $k$, and let $t \ne 0$ be a number so small that all points that occur lie in a ball around $a$ in $U$.
+Write $B(h, k)$ for $D^2f(a)(h, k)$. That $Df$ is differentiable at $a$ says: $Df(a + x)k = Df(a)k + B(x, k) + R(x)k$, where the linear map $R(x)$ has a norm of at most $\varepsilon\,\|x\|$ for all small $x$, however small $\varepsilon > 0$ was chosen. Fix $\varepsilon$, $h$ and $k$, and let $t \ne 0$ be a number so small that all points that occur lie in a ball around $a$ in $U$ on which this bound for $R$ holds.
 
 1. Let $u(s) = f(a + th + stk) - f(a + stk)$ for $0 \le s \le 1$. What are $u(0)$, $u(1)$ and $u(1) - u(0)$?
 2. Find the velocity $u'(s)$, and show that it is $t^2\,B(h, k)$ up to an error of at most $2\varepsilon t^2(\|h\| + \|k\|)\,\|k\|$.
@@ -123,7 +123,7 @@ Look at what has happened. $\Delta$ is symmetric, but nobody sees a derivative i
 And the function from before? There $Df$ exists everywhere and is continuous, because the partial derivatives are. But $Df$ is not differentiable at $(0, 0)$, for otherwise the two mixed slopes would be equal there.
 
 :::note
-*Two directions at right angles.* Let $f$ be a function on $\mathbb R^n$ with numbers as values, and let $Df$ be differentiable at $a$. Then the numbers $\partial_i\partial_jf(a)$ form a real symmetric matrix. Such a matrix has [an orthonormal basis of eigenvectors](/read/dev.lin.spectral.symmetric.tilted-ellipse). So at each point of a smooth landscape there are two directions at right angles, so that the slope along the one has the rate of change $0$ when one sets out along the other.
+*Two directions at right angles.* Let $f$ be a function on $\mathbb R^n$ with numbers as values, and let $Df$ be differentiable at $a$. Then the numbers $\partial_i\partial_jf(a)$ form a real symmetric matrix. Such a matrix has [an orthonormal basis of eigenvectors](/read/dev.lin.spectral.symmetric.tilted-ellipse). So at the point $a$ of a landscape with the height $f$ there are two directions at right angles with this property: when one sets out along the one, the slope along the other has the rate of change $0$.
 :::
 
 ## A test for prescribed slopes
@@ -164,7 +164,7 @@ For the second part calculate the velocity of $u(t) = f(\cos t, \sin t)$ with th
 +++
 1. $p = \frac{-y}{x^2 + y^2}$ has $\partial_yp = \frac{-(x^2 + y^2) + 2y^2}{(x^2 + y^2)^2} = \frac{y^2 - x^2}{(x^2 + y^2)^2}$. And $q = \frac x{x^2 + y^2}$ has $\partial_xq = \frac{(x^2 + y^2) - 2x^2}{(x^2 + y^2)^2}$, which is the same.
 2. The velocity of the point is $(-\sin t, \cos t)$, so $u'(t) = \sin^2t + \cos^2t = 1$. So $f$ would grow by $2\pi$ on the way round.
-3. But the way ends where it began, and there $f$ has only one value. So there is no such $f$, although $g$ passes the test. On the plane without $(0, 0)$ and without the negative half of the $x$-axis the angle between $-\pi$ and $\pi$ has the derivative $g$. For $x > 0$ it is $\arctan\frac yx$, and one can calculate it. The rest is similar. The test sees each point and its neighbourhood. [It does not see the hole.](/atom/ana.forms.false-exact.witness)
+3. But the way ends where it began, and there $f$ has only one value. So there is no such $f$, although $g$ passes the test. On the plane without $(0, 0)$ and without the negative half of the $x$-axis the angle between $-\pi$ and $\pi$ has the derivative $g$. For $x > 0$ it is $\arctan\frac yx$, and one can calculate the derivative from this. For $y > 0$ use $\frac\pi2 - \arctan\frac xy$, and for $y < 0$ use $-\frac\pi2 - \arctan\frac xy$. The test sees each point and its neighbourhood. [It does not see the hole.](/atom/ana.forms.false-exact.witness)
 :::
 
 :::write diagonal proof | The diagonal knows everything

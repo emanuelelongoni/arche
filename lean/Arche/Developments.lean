@@ -1901,3 +1901,11 @@ import Arche.Developments.FogOnTheMountain.Claim4
 import Arche.Developments.FogOnTheMountain.Claim5
 import Arche.Developments.FogOnTheMountain.Claim6
 import Arche.Developments.FogOnTheMountain.Claim7
+import Arche.Developments.FourCorners.Claim1
+import Arche.Developments.FourCorners.Claim2
+import Arche.Developments.FourCorners.Claim3
+import Arche.Developments.FourCorners.Claim4
+import Arche.Developments.FourCorners.Claim5
+import Arche.Developments.FourCorners.Claim6
+import Arche.Developments.FourCorners.Claim7
+import Arche.Developments.FourCorners.Claim8

@@ -1,0 +1,82 @@
+# The mathematics that the reading states in its own prose and that no atom holds, with its certificates (R16).
+- id: m1
+  place: Opening and 'Percents add'
+  claim: >
+    1.01 times 1.02 is 1.0302. For real a, b, c, d, t: det(1 + tH) = 1 + t(a + d) + t^2(ad - bc) for H = (a b; c d).
+  lean:
+    path: lean/Arche/Developments/PercentsAdd/Claim1.lean
+    declaration: Arche.Developments.PercentsAdd.Claim1.certificate
+    scope: To be written.
+    status: open
+- id: m2
+  place: Exercise 'The derivative at the map that does nothing'
+  claim: >
+    V a real vector space of finite dimension n >= 1 with a norm, b a basis, f the volume with f(b) = 1: det(1 + H) = 1
+    + tr H + r(H), where r(H) is the sum over all sets S of at least two places of the values of f with H b_i at the places
+    of S and b_i elsewhere; |r(H)| <= C' |H|^2 for |H| <= 1 with C' independent of H; so det is differentiable at 1 with
+    derivative tr.
+  lean:
+    path: lean/Arche/Developments/PercentsAdd/Claim2.lean
+    declaration: Arche.Developments.PercentsAdd.Claim2.certificate
+    scope: To be written.
+    status: open
+- id: m3
+  place: '''From one place to every place'''
+  claim: >
+    For invertible A: det(A + H) = det A det(1 + A^-1 H), and det is differentiable at A with derivative H -> det(A) tr(A^-1
+    H). Real or complex spaces of finite dimension.
+  lean:
+    path: lean/Arche/Developments/PercentsAdd/Claim3.lean
+    declaration: Arche.Developments.PercentsAdd.Claim3.certificate
+    scope: To be written.
+    status: open
+- id: m4
+  place: Exercise 'A law for one number'
+  claim: >
+    u(t) = det(e^{tA}) for a linear map A of a real or complex space of finite dimension, t real: u(0) = 1, u(t + s) = u(t)
+    u(s), u'(t) = tr(A) u(t), u(t) e^{-t tr A} is constant, u(t) = e^{t tr A}. In particular det(e^A) = e^{tr A}, and if
+    tr A = 0 then det(e^{tA}) = 1 for all t.
+  lean:
+    path: lean/Arche/Developments/PercentsAdd/Claim4.lean
+    declaration: Arche.Developments.PercentsAdd.Claim4.certificate
+    scope: To be written.
+    status: open
+- id: m5
+  place: '''Sums become products'''
+  claim: >
+    For square matrices A, B, commuting or not, det(e^{A+B}) = det(e^A) det(e^B) = det(e^A e^B).
+  lean:
+    path: lean/Arche/Developments/PercentsAdd/Claim5.lean
+    declaration: Arche.Developments.PercentsAdd.Claim5.certificate
+    scope: To be written.
+    status: open
+- id: m6
+  place: Problem 'Where nothing begins to change'
+  claim: >
+    For a real n x n matrix A, n >= 1, the derivative of det at A takes H to the sum over j of the determinant of A with
+    the j-th column replaced by that of H. For n = 2 it is the zero map exactly for A = 0. In general it is the zero map
+    if and only if n >= 2 and the rank of A is at most n - 2.
+  lean:
+    path: lean/Arche/Developments/PercentsAdd/Claim6.lean
+    declaration: Arche.Developments.PercentsAdd.Claim6.certificate
+    scope: To be written.
+    status: open
+- id: m7
+  place: Problem 'The logarithm of a volume'
+  claim: >
+    For an invertible real matrix A, ln|det| has at A the derivative H -> tr(A^-1 H). For m >= 1 and P(A) = A^m: tr(DP(A)H)
+    = m tr(A^(m-1) H), with DP(A)H = sum over j < m of A^j H A^(m-1-j).
+  lean:
+    path: lean/Arche/Developments/PercentsAdd/Claim7.lean
+    declaration: Arche.Developments.PercentsAdd.Claim7.certificate
+    scope: To be written.
+    status: open
+- id: m8
+  place: Margin note 'drop'
+  claim: >
+    For A = (1 0.8; 0 -1) the matrix e^{tA} has the rows (e^t, 0.8 (e^t - e^-t)/2) and (0, e^-t), and determinant 1.
+  lean:
+    path: lean/Arche/Developments/PercentsAdd/Claim8.lean
+    declaration: Arche.Developments.PercentsAdd.Claim8.certificate
+    scope: To be written.
+    status: open

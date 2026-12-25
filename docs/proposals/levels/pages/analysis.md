@@ -270,7 +270,7 @@ It is the linear map that a map follows near a point, with an error that is smal
    - *Needs* [Does it matter which limit is taken first?](#exchange): Two limits taken in two orders.
    - *Leads to* [What can integrals of differential forms detect?](topology.md#cohomology): Because of this symmetry the derivative of a derivative is zero for differential forms.
    - *For the writer:* Say how a linear map with linear maps as values becomes a bilinear map. The proof is an exchange of limits, and the common pace comes from the derivative of $Df$ at the one point $a$, which bounds the errors at all points of the small parallelogram. No continuity of the second derivative is needed, which is more than the usual theorem in textbooks says. Picture: the parallelogram with the signs plus and minus at its corners, seen once from each side.
-5. **How does a volume begin to change?** 1 atoms.
+5. **How does a volume begin to change?** **Exists:** `dev.ana.linearise.determinant.percents-add`. 1 atoms.
    - *Answer:* At the rate of the trace. Near the identity the determinant is one plus the trace of the change, up to terms of second order, because a box changes first by one edge at a time. Along an exponential this rate stays proportional to the volume. So the determinant of $\exp(A)$ is $e^{\operatorname{tr}A}$.
    - *Opening:* Every point of a fluid moves with a velocity that depends linearly on its place. Mark a small box in it. It is stretched in one direction, squeezed in another, and becomes slanted. Will its volume grow?
    - *Afterwards the reader can* differentiate the determinant at an invertible matrix by changing one column at a time

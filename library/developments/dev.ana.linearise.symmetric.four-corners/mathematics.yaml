@@ -7,8 +7,15 @@
   lean:
     path: lean/Arche/Developments/FourCorners/Claim1.lean
     declaration: Arche.Developments.FourCorners.Claim1.certificate
-    scope: To be written.
-    status: open
+    scope: All parts of the claim, for every map between commutative groups, and that the two ways of taking the change
+      of the change agree. For the table of prices the surcharges 1, 4 and 3, 6 of the text, their differences 3 and 3,
+      and that both are the sum over the four corners of the table.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
 - id: m2
   place: '''Four corners'', the function xy(x^2 - y^2)/(x^2 + y^2)'
   claim: >
@@ -20,8 +27,15 @@
   lean:
     path: lean/Arche/Developments/FourCorners/Claim2.lean
     declaration: Arche.Developments.FourCorners.Claim2.certificate
-    scope: To be written.
-    status: open
+    scope: 'All parts of the claim. The statement of the block is written out for functions on the plane with numbers as
+      values, with continuous first partial derivatives and with both mixed second ones at every point, and its negation
+      is proved with this function. Also proved: the difference quotient of the text, and that f is continuously differentiable.'
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
 - id: m3
   place: Exercise 'One sum, seen from two sides'
   claim: >
@@ -32,8 +46,16 @@
   lean:
     path: lean/Arche/Developments/FourCorners/Claim3.lean
     declaration: Arche.Developments.FourCorners.Claim3.certificate
-    scope: To be written.
-    status: open
+    scope: 'All four parts of the exercise, for real normed spaces and any open U: the values of u, its velocity u'', the
+      bound for its distance from t^2 B(h, k), the same bound for the sum over the corners, the limit and the symmetry.
+      That the four corners and the way between them lie in U for small t is proved too. The function of the claim before
+      has a continuous derivative that is not differentiable at (0, 0).'
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
 - id: m4
   place: Margin note on f(A) = A^2
   claim: >
@@ -42,8 +64,14 @@
   lean:
     path: lean/Arche/Developments/FourCorners/Claim4.lean
     declaration: Arche.Developments.FourCorners.Claim4.certificate
-    scope: To be written.
-    status: open
+    scope: Both parts of the claim, for real square matrices of any size. The derivatives Df(A)K = AK + KA and D^2 f(A)(H,
+      K) = HK + KH are proved for every norm on the matrices.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
 - id: m5
   place: '''A test for prescribed slopes'''
   claim: >
@@ -53,8 +81,15 @@
   lean:
     path: lean/Arche/Developments/FourCorners/Claim5.lean
     declaration: Arche.Developments.FourCorners.Claim5.certificate
-    scope: To be written.
-    status: open
+    scope: All parts of the claim, for real functions p and q with continuous partial derivatives on any open set of the
+      plane, and that p and q are the partial derivatives of f. The rule -y h + x k is the derivative of a function on no
+      round disc, whatever its centre and its radius.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
 - id: m6
   place: Problem 'Once round the hole'
   claim: >
@@ -65,8 +100,16 @@
   lean:
     path: lean/Arche/Developments/FourCorners/Claim6.lean
     declaration: Arche.Developments.FourCorners.Claim6.certificate
-    scope: To be written.
-    status: open
+    scope: All parts of the claim. Where a function has the derivative g at a point of the circle, its velocity along the
+      circle there is 1; a function with the velocity 1 grows by 2 pi; the two end points are equal, so there is no such
+      f. On the plane without the points (x, 0), x <= 0, each point has exactly one angle in (-pi, pi), and this angle has
+      the derivative g.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
 - id: m7
   place: Problem 'The diagonal knows everything'
   claim: >
@@ -76,8 +119,16 @@
   lean:
     path: lean/Arche/Developments/FourCorners/Claim7.lean
     declaration: Arche.Developments.FourCorners.Claim7.certificate
-    scope: To be written.
-    status: open
+    scope: All parts of the claim, for bilinear maps with values in any real vector space. For h1 k2 - h2 k1 the formula
+      of part 1 fails. Under the assumptions of the theorem u has the derivative Df(a + tv)v for all small t and u''(0)
+      = D^2 f(a)(v, v), so the second derivatives along the three lines in the directions h, k and h + k give D^2 f(a)(h,
+      k).
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
 - id: m8
   place: Problem 'The diagonal knows everything', 4
   claim: >
@@ -86,5 +137,13 @@
   lean:
     path: lean/Arche/Developments/FourCorners/Claim8.lean
     declaration: Arche.Developments.FourCorners.Claim8.certificate
-    scope: To be written.
-    status: open
+    scope: 'All parts of the claim, for all real numbers a, h and k: the sum over the four corners is 2hk for x^2 and 6ahk
+      + 3hk(h + k) for x^3, and f''''(a) hk is 2hk and 6ahk. Also proved: Df is differentiable at a for both functions,
+      and D^2 f(a)(h, k), as the derivative of the derivative, has these values. That the error 3hk(h + k) is small in comparison
+      with hk is not part of the statement.'
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer

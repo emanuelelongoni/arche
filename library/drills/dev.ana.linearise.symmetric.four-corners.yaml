@@ -23,10 +23,12 @@ piles:
       y) = 8y$ grows from $16$ to $40$, that is by $24$, too. It is the same sum with other brackets: $(45 - 5) - (18 -
       2)$.'
     lean:
-      status: open
+      status: certified
       path: lean/Arche/Drills/Items/FourCorners.lean
       declaration: Arche.Drills.Items.FourCorners.sum_over_corners
-      scope: To be written.
+      scope: The sum over the four corners is 24, and the difference f(3, y) − f(1, y) = 8y grows by 24, from 16 to 40.
+        The four values are proved, and that for every function on the plane both ways of setting the brackets give the
+        same sum.
   - id: dev.ana.linearise.symmetric.four-corners/always-zero
     marks: {purpose: recognise-functions-without-interaction, capability: recognise, about: [ana.linearise.symmetric], needs: [],
       world: numbers, load: 2, belief: The change of a change is always zero.}
@@ -51,10 +53,12 @@ piles:
       for $x^2 + \sin y$ and for $3x - 2y + 5$. For $xy$ we get $(b - a)(d - c)$, and for $e^{x + y}$ we get $(e^b - e^a)(e^d
       - e^c)$.
     lean:
-      status: open
+      status: certified
       path: lean/Arche/Drills/Items/FourCorners.lean
       declaration: Arche.Drills.Items.FourCorners.always_zero
-      scope: To be written.
+      scope: The sum is 0 for all a, b, c, d for the first and the third function, and not for the other two, which fail
+        at the square with the corners (0, 0) and (1, 1). It is 0 for every function p(x) + q(y), and the two products for
+        xy and for the exponential function are proved.
   - id: dev.ana.linearise.symmetric.four-corners/slopes-of-slopes
     marks: {purpose: compute-second-partial-derivatives, capability: apply, about: [ana.linearise.symmetric, ana.linearise.partials],
       needs: [], world: numbers, load: 2, belief: The two mixed second derivatives are always different.}
@@ -73,10 +77,11 @@ piles:
     explanation: $\partial_xf = 3x^2y^2 + 5$ and $\partial_yf = 2x^3y$. So $\partial_y\partial_xf = 6x^2y$ and $\partial_x\partial_yf
       = 6x^2y$, at $(1, 2)$ both are $12$. And $\partial_x\partial_xf = 6xy^2$, which is $24$.
     lean:
-      status: open
+      status: certified
       path: lean/Arche/Drills/Items/FourCorners.lean
       declaration: Arche.Drills.Items.FourCorners.slopes_of_slopes
-      scope: To be written.
+      scope: The three slopes at (1, 2) are 12, 12 and 24. All first slopes and these three second slopes exist at every
+        point, with the formulas of the explanation.
 - name: test
   title: When the order does not matter
   show: 3
@@ -106,10 +111,12 @@ piles:
       and $KH = \begin{pmatrix}0 & 0\\0 & 1\end{pmatrix}$. $HK$ and $KH$ are different, but their sum does not mind the
       order.'
     lean:
-      status: open
+      status: certified
       path: lean/Arche/Drills/Items/FourCorners.lean
       declaration: Arche.Drills.Items.FourCorners.second_of_square
-      scope: To be written.
+      scope: For the given H and K and every A the matrix has the rows 1, 0 and 0, 1, with entries from any ring with 1
+        ≠ 0. For all A, H, K the change over the four corners is HK + KH. The two products are those of the explanation,
+        and they are different.
   - id: dev.ana.linearise.symmetric.four-corners/make-it-fit
     marks: {purpose: use-the-symmetry-as-a-test, capability: apply, about: [ana.linearise.symmetric, ana.linearise.antiderivatives],
       needs: [], world: numbers, load: 2, belief: Any two continuous functions are the partial derivatives of some function.}
@@ -126,10 +133,11 @@ piles:
       mixed slopes of $f$, and the derivative of $f$ is itself differentiable. So they agree, and $c = 4$. The function
       $x^3 + 4xy + y^2$ has this derivative, and it grows by $1 + 4 + 1 = 6$. Every other one differs from it by a constant.
     lean:
-      status: open
+      status: certified
       path: lean/Arche/Drills/Items/FourCorners.lean
       declaration: Arche.Drills.Items.FourCorners.make_it_fit
-      scope: To be written.
+      scope: A function with this derivative exists exactly for c = 4, and every such function grows by 6. The two slopes
+        are c and 4 at every point, the function x³ + 4xy + y² has the derivative, and the others differ from it by a constant.
   - id: dev.ana.linearise.symmetric.four-corners/two-numbers
     marks: {purpose: conclude-from-different-mixed-slopes, capability: explain, about: [ana.linearise.symmetric, ana.linearise.false-mixed],
       needs: [], world: numbers, load: 2, belief: 'If all second partial derivatives exist, the first derivative is differentiable.'}
@@ -142,7 +150,10 @@ piles:
     explanation: If it were, the second derivative at $(0, 0)$ would be symmetric, and the two numbers would be equal. Such
       functions exist, for example $xy\,\frac{x^2 - y^2}{x^2 + y^2}$ with the value $0$ at $(0, 0)$.
     lean:
-      status: open
+      status: certified
       path: lean/Arche/Drills/Items/FourCorners.lean
       declaration: Arche.Drills.Items.FourCorners.two_numbers
-      scope: To be written.
+      scope: For every function on the plane that is differentiable everywhere and has these two slopes at (0, 0), Df is
+        not differentiable there. If Df is differentiable at a point, the second derivative is symmetric there, and the
+        two mixed slopes are equal if they exist. The function of the explanation is differentiable everywhere and has the
+        slopes −1 and 1.

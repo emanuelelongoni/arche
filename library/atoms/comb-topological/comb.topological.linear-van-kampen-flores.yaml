@@ -1,0 +1,23 @@
+id: comb.topological.linear-van-kampen-flores
+kind: statement
+cluster: comb-topological
+status: draft
+title: Balanced partitions of d + 3 points
+gist: >-
+  Among 2k+3 points in general position in a space of dimension 2k there are two disjoint sets of k+1 points whose hulls meet, and the number of such pairs is odd.
+body: |-
+  Let $k\ge1$, and let $v_1,\ldots,v_{2k+3}$ be points of $\mathbb R^{2k}$ such that no $2k+1$ of them lie in a hyperplane. Consider the pairs $\{A,B\}$ of disjoint sets of $k+1$ of the points whose convex hulls have a point in common.
+
+  (a) The number of these pairs is odd. In particular there is one.
+
+  (b) If the convex hulls of $A$ and $B$ meet, they have a common point $\sum_{v\in A}s_vv=\sum_{v\in B}t_vv$ in which all $s_v$ and $t_v$ are positive, with $\sum s_v=\sum t_v=1$.
+
+  For $k=1$ this says: if five points in the plane are joined pairwise by segments, no three points on a line, then the number of crossings of two segments without a common end is odd.
+source:
+  path: docs/proposals/illuminating-proofs/records/2026-12-25-second-lane.md
+  original: true
+references: []
+requires:
+- atom: geo.convex.radon
+  capability: read
+  reason: Compare with the theorem for one point less, where the sizes of the two sets are not known.

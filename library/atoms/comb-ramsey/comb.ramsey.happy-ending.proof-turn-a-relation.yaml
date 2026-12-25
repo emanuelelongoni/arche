@@ -1,0 +1,63 @@
+id: comb.ramsey.happy-ending.proof-turn-a-relation
+kind: proof
+cluster: comb-ramsey
+status: draft
+title: Five points and the plane of their relations
+gist: >-
+  Two crossing segments with four different ends are the diagonals of a convex quadrilateral. A half turn in the plane of affine relations finds them without cases.
+body: |-
+  *The idea*
+
+  Four points are in convex position if two of the segments between them cross. Five points have a plane of affine relations. Turn one relation into its negative. On the way some relation has the signs $+,+,-,-$ and one $0$, and this is a crossing.
+
+  *The argument*
+
+  *Step 1.* Part (a) holds. Let five points in the plane be given, no three on a line. By [[comb.topological.linear-van-kampen-flores]] with $k=1$ there are two disjoint pairs $\{P,Q\}$ and $\{R,S\}$ of them and positive numbers with
+  $$sP+s'Q=tR+t'S,\qquad s+s'=t+t'=1.$$
+  This is an affine relation between $P,Q,R,S$ with two positive and two negative coefficients. All other relations between the four points are multiples of it, because three of the points are affinely independent. If one of the points were in the hull of the others, there would be a relation $\ne0$ with only one negative coefficient and the others $\ge0$. This is not a multiple of the first relation. So the four points are in convex position.
+
+  *Step 2.* If any four of finitely many points are in convex position, all of them are. Suppose that a point $P$ lies in the hull of the others. By [[geo.convex.caratheodory]] it lies in the hull of at most three of them. Together with $P$, and further points if necessary, this gives four points that are not in convex position. If there are fewer than four points, none of them lies in the hull of the others, since no three are on a line.
+
+  *Step 3.* Part (b) holds. For $n\le3$ take $N=n$. For $n\ge4$ let $m=n+1\ge5$. By [[comb.ramsey.hypergraph]] with $r=4$ there is $N$ such that among any $N$ points there are $m$ whose four-point subsets are all in convex position or all not. By Step 1 the second case is impossible. By Step 2 the $m$ points are in convex position, and so are any $n$ of them. $\blacksquare$
+source:
+  path: docs/proposals/illuminating-proofs/records/2026-12-25-second-lane.md
+  original: true
+references: []
+proves: comb.ramsey.happy-ending
+requires:
+- atom: comb.topological.linear-van-kampen-flores
+  capability: apply
+  reason: Find two crossing segments among five points.
+- atom: geo.convex.caratheodory
+  capability: apply
+  reason: A point in a hull in the plane lies in the hull of three points.
+- atom: comb.ramsey.hypergraph
+  capability: apply
+  reason: Find many points whose four-point subsets are all of one kind.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: >-
+    Part (a) holds.
+  title: Five points
+- id: s2
+  output: >-
+    If any four of finitely many points are in convex position, all of them are.
+  title: From four to all
+- id: s3
+  output: >-
+    Part (b) holds.
+  title: Many points
+  after:
+  - s1
+  - s2
+hypotheses:
+- hypothesis: >-
+    No three of the points are on a line
+  used_in:
+  - s1
+  - s2

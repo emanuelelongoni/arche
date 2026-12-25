@@ -210,6 +210,81 @@ A sentence is built from fixed symbols by fixed rules, and it says nothing until
    - *Leads to* [Why does a consistent theory have a model?](#truth): The same for sentences with quantifiers is Gödel's completeness theorem.
    - *For the writer:* Put each rule beside the sentence that one writes in a proof: "assume", "let x be arbitrary", "there is such an x, call it c", "we distinguish two cases". The rules are for checking a proof without understanding it, and for proving theorems about all proofs. The opening is the false claim. It breaks at "arbitrary": something had been assumed about $x$. The completeness theorem is stated and not proved. Problem to use: `x.logic.sentences.derivable`. Its third sentence is a famous one: in every room with somebody in it there is a person such that, if this person wears a hat, everybody does.
 
+<a id="proof-objects"></a>
+
+### What is a proof, when it is itself an object?
+
+An element of a type. A statement is read as the type of its proofs. A proof of "and" is a pair, a proof of "or" names a side, and a proof of "if" is a function. "For every" becomes a function whose values lie in changing types, and "there is" a pair that contains the example. An equation is a type too, and it may have more than one element. So one may ask of two proofs whether they are equal.
+
+*What belongs here.* A reading belongs if it explains a kind of type or what its elements prove. That typed computations end, and what this says about proofs, belongs to the inquiry on proofs and programs, and spaces read as types to topology.
+
+1. **What does a proof of "and", "or" and "if" consist of?** 2 atoms.
+   - *Answer:* Of parts that can be used. From a pair one takes its members, from a proof of an alternative the side and its proof, and a function is applied. With this reading the rules of proof become rules for making and using terms. One classical rule has no term: nobody can hand over a proof of "p or not p" without knowing p. An order with a third value between false and true shows this.
+   - *Opening:* There are irrational numbers $a$ and $b$ for which $a^b$ is rational. Look at $c=\sqrt2^{\sqrt2}$. If $c$ is rational, we are done. If not, $c^{\sqrt2}=2$ is rational, and we are done as well. Now name the two numbers.
+   - *Afterwards the reader can* write a proof of a formula as a term, and say what formula a given term proves
+   - *Afterwards the reader can* compute with pairs, choices of a side and functions
+   - *Afterwards the reader can* show with values in a Heyting algebra that a formula has no proof without the excluded middle
+   - *Needs* [What is a proof?](#sentences): The rules of proof for the signs are read here as rules for terms.
+   - *Needs* [How is a map known by its parts?](#maps): Pairs and disjoint unions of sets have the same rules.
+   - *Leads to* [What does an intuitionistic proof give?](#cut): There the values are replaced by states of knowledge that grow, and it is proved that every proof of an alternative decides it.
+   - *Leads to* [When must a computation end?](#proofs-programs): If a proof is a program, does it stop? For simple types it always does.
+   - *Leads to* [What is left of distance when only the open sets are kept?](topology.md#opens): The open sets of any space form a Heyting algebra. The proof given for the line uses only unions and finite intersections, so it carries across.
+   - *For the writer:* The proof in the opening is correct and names no numbers. This is the use of the excluded middle that the reading is about. Return to it after the theorem, whose text has two numbers that do the same. Put the table of rules beside the rules of `logic.sentences.rules`. The definition of Heyting algebras is for one purpose here: to show that something has no proof. The three values are enough for two of the formulas, and the open sets are needed for the third. The words partial order, greatest lower bound and least upper bound are explained in one line each; lane w2 defines them in general. Of the proof of completeness show the first step in full and of the second only the line about "if". The tempting claim is that a formula which is true for all truth values has a proof by these rules. It is refuted by the third value; `logic.lambda.false-classical` says the same with states of knowledge. Problem to use: `x.logic.typed.which`.
+2. **How does one prove something for every x, and what does it mean to have an example?** 1 atoms.
+   - *Answer:* By a function that gives for each x its own kind of answer: a proof of the statement about x. So the type of its value depends on the argument. An example is a pair: the thing, and a proof that it does what is asked. From a proof that every x has a y one can then simply read off a function that chooses y.
+   - *Opening:* A function is asked for the birthday of a person and answers with a date. Another is asked for a natural number $n$ and answers with a list of exactly $n$ names. In which set do its answers lie?
+   - *Afterwards the reader can* read a type with products and sums over types as a sentence with quantifiers
+   - *Afterwards the reader can* write down the functions that prove simple laws for "every" and "some"
+   - *Afterwards the reader can* say why the axiom of choice becomes provable here, and which assumption has become stronger
+   - *Needs* [What does a proof of "and", "or" and "if" consist of?](#proof-objects): Pairs and functions with fixed types come first.
+   - *Needs* [What changes if "every" and "some" change places?](#sentences): The laws for the quantifiers are proved there for truth in a structure.
+   - *Needs* [How is a map known by its parts?](#maps): A family of types is read like a family of sets.
+   - *Helped by* [What does a choice function give?](#maps): There a choice needs an axiom, and here the examples are part of what is given.
+   - *Leads to* [What does a proof checker check?](#proofs-programs): These rules, with a few more, are what the program checks that has checked the proofs of this library.
+   - *Leads to* [What does an intuitionistic proof give?](#cut): A theorem there says that a proof of existence without assumptions always contains an example.
+   - *For the writer:* The definition answers the opening: each answer lies in its own set, and the pairs of a number and its list form one set for all. Say that a proof for every number is a function on the numbers, and that induction is the rule for such functions. That a proof of "not all" gives no example is the point at which this logic and the classical one differ.
+3. **In how many ways can two things be equal?** 2 atoms.
+   - *Answer:* There is one rule for equations: what holds for x, x and the trivial proof holds for all x and y and all proofs that they are equal. From it follow symmetry, transitivity and the replacement of equals by equals. It does not follow that two proofs of the same equation are equal. The proofs may form any group.
+   - *Opening:* Put a finger on one corner of a square sheet of paper. Turn the sheet by a quarter: it lies where it lay before. Leave it alone: it lies where it lay before. Is this the same fact both times? Your finger says no.
+   - *Afterwards the reader can* prove a law for equations with the rule J, by naming the type C and the element d
+   - *Afterwards the reader can* carry an element along a proof of equality, and say why this may depend on the proof
+   - *Afterwards the reader can* explain why the rule does not show that every proof of a = a is the trivial one
+   - *Needs* [How does one prove something for every x, and what does it mean to have an example?](#proof-objects): The rule for equations is a function with values in changing types.
+   - *Needs* [What do adding, shuffling and turning have in common?](groups.md#group-laws): Groups give the examples in which an equation has many proofs.
+   - *Leads to* [Why do loops form a group?](topology.md#loops-first): The laws of paths are the laws for joining paths in a space, up to deformation. This is more than a picture, but the theorem that spaces are a model is not proved here.
+   - *For the writer:* The sheet of paper is the example after the theorem on groupoids: the proofs that the place is the same are the four turns, and the transport of a corner depends on the turn. The groupoid has its first name here, and lane w3 treats it among the categories. Of the example with addition show the three parts in this order: equality, addition, choice. The false claim breaks at a precise place: the type C cannot be written down. Show this first, and the loop afterwards. In the proof of the laws do one case in full, the inverse, and say that the others have the same form. Problem to use: `x.logic.typed.pairs`.
+4. **Which types can be given by saying how their elements are made?** 2 atoms.
+   - *Answer:* Those whose constructors do not ask for functions out of the type that is just being made. Then recursion and induction are one rule, which is read off from the constructors. That different constructors give different elements is not part of the rule. It can be proved if there is a type whose elements are types, and without one it cannot be proved.
+   - *Opening:* With the rules for functions, pairs, equations and numbers you can define addition and prove that $0+n=n$. Try to prove that $0\ne1$. You will not succeed, and one can see why.
+   - *Afterwards the reader can* write down the rule for using a type from the list of its constructors
+   - *Afterwards the reader can* separate two constructors by a family that is full for one and empty for the other
+   - *Afterwards the reader can* recognise a forbidden constructor and derive the contradiction from it
+   - *Needs* [In how many ways can two things be equal?](#proof-objects): The transport carries an element from the full type to the empty one.
+   - *Needs* [What are the natural numbers, if all we know is what comes next?](#numbers): Recursion for the natural numbers is the first case.
+   - *Leads to* [Which orders have no infinite bad sequence?](#strength): Induction over trees with infinitely many branches is much stronger than induction over numbers.
+   - *For the writer:* Answer the opening with the reading in which every type is empty or a point. All rules hold there, and zero and one are the same. Compare it with the circle in `numbers/counting-on`, on which induction holds as well. Then show what a universe adds. The first definition collects all rules, and here only the type of small types in it is new. The definition of inductive types is for having one rule instead of a new one for every type. The example with lists shows why the transport is needed in ordinary programs. Problem to use: `x.logic.typed.two`, whose second part surprises even people who write programs.
+5. **Is there a type of all types?** 1 atoms.
+   - *Answer:* No. If there were one, one could build a tree that has every tree as a branch, and so itself. But no tree is one of its own branches, as an induction shows. One therefore works with a sequence of universes, each an element of the next.
+   - *Opening:* A catalogue may list catalogues, and among them itself: one only has to print its own title. A tree is built from its branches. Can a tree be one of its own branches?
+   - *Afterwards the reader can* say what a universe is for, and write a family of types as a function
+   - *Afterwards the reader can* prove by induction that no tree is its own branch
+   - *Afterwards the reader can* explain why the types that speak about all types of a universe lie in the next one
+   - *Needs* [Which types can be given by saying how their elements are made?](#proof-objects): The type of trees is given by its constructor.
+   - *Leads to* [Why does a consistent theory have a model?](#truth): A reading of the rules in sets shows that they are free of contradiction, if there are large enough sets. What a model shows, and what it needs, is the subject there. The two situations are only alike.
+   - *For the writer:* This is Russell's paradox in the form of Mirimanoff: the set of all well-founded sets. Compare with Cantor's theorem that no set is as large as the set of its subsets. The reader needs both answers to the opening: a list of names may contain its own name, but a tree cannot be built before its branches. Girard's theorem is quoted.
+6. **What if equivalent types were equal?** 1 atoms.
+   - *Answer:* Then whatever is proved of one could be carried to the other by a function. The axiom of univalence says that the proofs of an equality between types are exactly the equivalences. It forces equations with several proofs, since the type with two elements can be exchanged with itself. In the reading by sets the axiom is false.
+   - *Opening:* You prove something about the natural numbers written with strokes. A friend uses the binary system. Does your proof hold for them? Of course, you will say. Which theorem says so, and what is left for the friend to prove?
+   - *Afterwards the reader can* state the axiom of univalence, and say what the function in it does to the trivial proof
+   - *Afterwards the reader can* carry an operation from one type to an equivalent one
+   - *Afterwards the reader can* show that the axiom and the rule "all proofs of an equation are equal" exclude each other
+   - *Needs* [Is there a type of all types?](#proof-objects): An equality between types is an equation in a universe.
+   - *Needs* [In how many ways can two things be equal?](#proof-objects): Everything follows from transport and the rule for equations.
+   - *Helped by* [What can a language say about the elements of a structure?](#sentences): There it is proved that isomorphic structures satisfy the same sentences.
+   - *Leads to* [What does an isomorphism keep?](groups.md#homs): Isomorphic groups have the same properties. For sentences this is a theorem already. Univalence would make it true for everything that can be said in the system.
+   - *Leads to* [How does one calculate with products that nobody has built?](categories.md#uniqueness): An object that is unique up to exactly one isomorphism would be unique without any addition. How this carries across is worth a remark, and it is not proved here.
+   - *For the writer:* Say clearly what is a definition, what is an axiom and what is a theorem. The definition of univalence costs nothing, the axiom is an addition to the rules, and that it does not lead to a contradiction is a theorem of Voevodsky that is quoted. The witness ends with a small universe in which the axiom holds: sets of numbers with the bijections as equalities. It continues the groupoids of the reading on equality. The proof assistant that checked this library does not have the axiom, and in it any two proofs of an equation are equal.
+
 ## Languages and structures
 
 What a sentence can and cannot see.
@@ -226,8 +301,8 @@ What a sentence can and cannot see.
 
 ### What does the finiteness of proofs force on infinite structures?
 
-1. **What is compactness, and what does it build?** 4 atoms.
-   - *Needs, traced:* [Is there a normal form over every field?](linear.md#canonical) · [Is the compactness of logic the compactness of spaces?](#compactness) · [How does an ultraproduct prove it again?](#compactness)
+1. **What is compactness, and what does it build?** 3 atoms.
+   - *Needs, traced:* [Is the compactness of logic the compactness of spaces?](#compactness) · [How does an ultraproduct prove it again?](#compactness)
 2. **How does an ultraproduct prove it again?** 3 atoms.
    - *Needs, traced:* [In how many forms does choice appear?](#choice) · [Is the compactness of logic the compactness of spaces?](#compactness)
 3. **How large can models be?** 1 atoms.
@@ -235,7 +310,10 @@ What a sentence can and cannot see.
 4. **Why do injective polynomial maps hit everything?** *(bridge)* 3 atoms.
    - *Needs, traced:* [Is there a field where nothing is missing?](fields.md#adjoin) · [In how many forms does choice appear?](#choice) · [What is compactness, and what does it build?](#compactness) · [How are two injections turned into a bijection?](#sizes) · [Why does a consistent theory have a model?](#truth)
    - Joins: [How many free parameters does a field have?](fields.md#transcendence)
-5. **Is the compactness of logic the compactness of spaces?** *(bridge)* 8 atoms.
+5. **Which properties of a group are decided by its finitely generated subgroups, and which cannot be said in sentences?** *(bridge)* 2 atoms.
+   - *Needs, traced:* [Is there a normal form over every field?](linear.md#canonical) · [What is compactness, and what does it build?](#compactness)
+   - Joins: [What do the laws of a group already force?](groups.md#group-laws) · [Why does everything that is true in every structure have a proof?](#truth)
+6. **Is the compactness of logic the compactness of spaces?** *(bridge)* 8 atoms.
    - Joins: [What does compactness let one do?](topology.md#compact) · [What is left of distance when only the open sets are kept?](topology.md#opens) · [How much disorder is possible?](combinatorics.md#ramsey) · [When can everyone be matched?](combinatorics.md#matching-c) · [What does an infinite extension know that its finite parts do not?](fields.md#infinite-galois)
 
 <a id="categorical"></a>

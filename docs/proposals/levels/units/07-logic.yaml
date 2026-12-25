@@ -9,6 +9,7 @@ treatises:
       - id: maps
       - id: numbers
       - id: sentences
+      - id: proof-objects
   - id: languages
     title: Languages and structures
     about: What a sentence can and cannot see.
@@ -39,7 +40,6 @@ treatises:
               - logic.models.compactness
               - logic.models.colouring
               - logic.models.nonstandard
-              - logic.models.ordered-groups
           - id: how-ultraproduct-prove-again
             question: How does an ultraproduct prove it again?
             role: spine
@@ -61,6 +61,15 @@ treatises:
               - logic.models.ax
               - logic.models.closed-fields
               - logic.types.ax
+          - id: what-finite-pieces-tell-group
+            question: Which properties of a group are decided by its finitely generated subgroups, and which cannot be said in sentences?
+            role: bridge
+            joins:
+              - group-laws
+              - truth
+            atoms:
+              - logic.models.ordered-groups
+              - logic.models.false-finite
           - id: compactness-logic-compactness-spaces
             question: Is the compactness of logic the compactness of spaces?
             role: bridge

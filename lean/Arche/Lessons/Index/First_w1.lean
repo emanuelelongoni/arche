@@ -23,5 +23,16 @@ import Arche.Lessons.First.W1Sentences.Rules
 import Arche.Lessons.First.W1Sentences.Semantics
 import Arche.Lessons.First.W1Sentences.Symmetry
 import Arche.Lessons.First.W1Sentences.Values
+import Arche.Lessons.First.W1Types.Groupoids
+import Arche.Lessons.First.W1Types.Heyting
+import Arche.Lessons.First.W1Types.Inductive
+import Arche.Lessons.First.W1Types.OnePoint
+import Arche.Lessons.First.W1Types.Pairs
+import Arche.Lessons.First.W1Types.Paths
+import Arche.Lessons.First.W1Types.Quantifiers
+import Arche.Lessons.First.W1Types.SetsNotUnivalent
+import Arche.Lessons.First.W1Types.Terms
+import Arche.Lessons.First.W1Types.Trees
+import Arche.Lessons.First.W1Types.Univalence
 
 -- Certificates of lane w1 of docs/commissions/first-words. `tools/lean_accept.py --attach First_w1` writes the imports.

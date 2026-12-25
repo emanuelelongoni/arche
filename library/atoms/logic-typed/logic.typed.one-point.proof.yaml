@@ -1,0 +1,47 @@
+id: logic.typed.one-point.proof
+kind: proof
+cluster: logic-typed
+status: draft
+title: Read every type as empty or as a point
+gist: All rules are correct if one only records whether a type has an element, and in this reading zero and one
+  are the same.
+body: |-
+  *Step 1.* We read every type as one of the sets $\varnothing$ and $\{\ast\}$, and every term as $\ast$. The type $\bot$ is $\varnothing$ and $\mathsf N$ is $\{\ast\}$. The type $\sum_{x:A}B(x)$ is $\{\ast\}$ if $A$ and $B(\ast)$ are, and otherwise $\varnothing$. The type $\prod_{x:A}B(x)$ is $\varnothing$ if $A=\{\ast\}$ and $B(\ast)=\varnothing$, and otherwise $\{\ast\}$. The type $a=_Aa'$ is always $\{\ast\}$. Since a variable can only have the value $\ast$, the value of a type $B(x)$ does not depend on the term inserted for $x$.
+
+  *Step 2.* If $a:A$ can be derived in a context in which the types of all variables have the value $\{\ast\}$, then $A$ has the value $\{\ast\}$. We go through the rules. For functions, pairs, $0$, $s$ and $\operatorname{refl}$ this can be read off from Step 1. For variables it is the assumption. For $\operatorname{abort}$ there is nothing to show, because $\bot$ is empty. Equality by computation between terms says nothing here, since all terms have the value $\ast$. In the rule J the type $C(x,x,\operatorname{refl}_x)$ has the value $\{\ast\}$ if $A$ has, and $C(a,a',q)$ has the same value. In the rule for $\mathsf N$ the type $C(0)$ has the value $\{\ast\}$, and $C(n)$ has the same value. Without a universe, equality by computation between types only exchanges terms inside a type for others, and so it does not change the value.
+
+  *Step 3.* The type $(0=_{\mathsf N}s\,0)\to\bot$ has the value $\varnothing$. The first part has the value $\{\ast\}$ and the second the value $\varnothing$. By Step 2 there is no term of this type in the empty context. $\blacksquare$
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+proves: logic.typed.one-point
+requires:
+- atom: logic.lambda.set-model
+  capability: recognise
+  reason: The proof has the same form, with simpler sets.
+steps:
+- id: s1
+  output: We read every type as one of the sets $\varnothing$ and $\{\ast\}$, and every term as $\ast$.
+  title: The reading
+- id: s2
+  output: If $a:A$ can be derived in a context in which the types of all variables have the value $\{\ast\}$, then
+    $A$ has the value $\{\ast\}$.
+  title: The rules are correct
+  after:
+  - s1
+- id: s3
+  output: The type $(0=_{\mathsf N}s\,0)\to\bot$ has the value $\varnothing$.
+  title: The type in question is empty
+  after:
+  - s2
+lean:
+  path: lean/Arche/Lessons/First/W1Types/OnePoint.lean
+  declaration: Arche.Lessons.First.W1Types.OnePoint.one_point
+  scope: 'The statement for the actual syntax: the derivations of logic.lambda.dependent-types with the type U switched
+    off have no closed term of the type (0 = s 0) → ⊥. The reading is that of the prose: each type is recorded only
+    as empty or as a point, the value of B(x) does not depend on the inserted terms (Step 1), and a type with an
+    element has the value point in every context whose types have it, by a separate case for each rule (Step 2).
+    The rules for contexts, variables and equality by computation between terms, which the prose does not name,
+    are included. Also proved: no closed term gives two numbers with a proof that they differ. That addition and
+    0 + n = n can be derived is not part of this certificate.'

@@ -1,0 +1,23 @@
+id: logic.typed.false-constructors
+kind: refuted-claim
+cluster: logic-typed
+status: draft
+title: Every list of constructors describes a type
+gist: A constructor that takes functions out of the new type as arguments leads to a contradiction.
+body: |-
+  For every list of constructors, whatever the types of their arguments, one may add a type with these constructors and with functions defined by cases on them, and there is still no element of $\bot$.
+
+  *Why it is tempting*
+
+  One only gives names to the things that can be built. Nothing seems to be claimed.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+requires:
+- atom: logic.typed.inductive
+  capability: read
+  reason: The definition restricts the arguments of constructors.
+parts:
+- id: why-it-is-tempting
+  title: Why it is tempting

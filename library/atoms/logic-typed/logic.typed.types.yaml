@@ -1,0 +1,44 @@
+id: logic.typed.types
+kind: definition
+cluster: logic-typed
+status: draft
+title: Types and terms
+gist: A term is a construction, its type says what is constructed, and the rules say how to make and how to use
+  the elements of each type.
+body: |-
+  We write $t:A$ for "$t$ is an element of the type $A$". Such a line is a *judgement*. It is not a statement that could be true or false. It is something one arrives at by rules, together with $t$. A *context* $\Gamma$ is a list $x_1:A_1,\ldots,x_n:A_n$ of different variables with their types, and $\Gamma\vdash t:A$ says that $t$ is an element of $A$ if the variables are elements of their types.
+
+  *The types* are built from basic types $P,Q,\ldots$, an empty type $\mathbf 0$ and a type $\mathbf 1$ by
+  $$A\to B,\qquad A\times B,\qquad A+B.$$
+
+  *The rules.* A variable has the type that the context gives it. The other rules say how to make an element of a type and how to use one. The context $\Gamma$ is the same everywhere and is left out, except where a variable is added to it.
+
+  | Type | How to make an element | How to use an element |
+  |---|---|---|
+  | $A\to B$ | $\lambda x.t$, if $x:A\vdash t:B$ | $f\,a:B$, if $f:A\to B$ and $a:A$ |
+  | $A\times B$ | $(a,b)$, if $a:A$ and $b:B$ | $\pi_1p:A$ and $\pi_2p:B$, if $p:A\times B$ |
+  | $A+B$ | $\operatorname{inl}a$, if $a:A$, and $\operatorname{inr}b$, if $b:B$ | $\operatorname{case}(c,x.t,y.u):C$, if $c:A+B$ and $x:A\vdash t:C$ and $y:B\vdash u:C$ |
+  | $\mathbf 1$ | $\star$ | |
+  | $\mathbf 0$ | | $\operatorname{abort}z:C$ for every type $C$, if $z:\mathbf 0$ |
+
+  Here $\lambda x.t$ is the function that sends $x$ to $t$, and $\operatorname{case}(c,x.t,y.u)$ is $t$ or $u$, according to the side from which $c$ comes.
+
+  *Computation.* What has been made and is then used can be computed. Let $t[a/x]$ be $t$ with $a$ inserted for $x$. If a variable of $a$ would be caught by a $\lambda$ or a $\operatorname{case}$ in $t$, the bound variable is renamed first, as in formulas ([[logic.sentences.substitution]]). Then
+  $$(\lambda x.t)\,a\equiv t[a/x],\qquad\pi_1(a,b)\equiv a,\qquad\pi_2(a,b)\equiv b,$$
+  $$\operatorname{case}(\operatorname{inl}a,x.t,y.u)\equiv t[a/x],\qquad\operatorname{case}(\operatorname{inr}b,x.t,y.u)\equiv u[b/y].$$
+
+  *Two examples.* The term $\lambda p.(\pi_2p,\pi_1p)$ has the type $A\times B\to B\times A$. It exchanges the members of a pair. The term $\lambda c.\operatorname{case}(c,x.\operatorname{inr}x,y.\operatorname{inl}y)$ has the type $A+B\to B+A$.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+requires:
+- atom: logic.sentences.rules
+  capability: recognise
+  reason: The rules for the signs of logic have the same form.
+- atom: set.maps.pairs
+  capability: recognise
+  reason: Pairs of elements and their two members are known from sets.
+- atom: logic.sentences.substitution
+  capability: recognise
+  reason: Variables of an inserted term must not be caught.

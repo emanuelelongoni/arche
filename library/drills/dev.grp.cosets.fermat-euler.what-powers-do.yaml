@@ -1,0 +1,211 @@
+owner: dev.grp.cosets.fermat-euler.what-powers-do
+piles:
+- name: returns
+  title: Back to 1
+  show: 2
+  place: after "we shall see soon"
+  note: '*Keep the numbers small.* After each multiplication replace the result by its remainder, and use $-1$ instead of
+    $m - 1$. Stop at the first $1$, or when a remainder comes back: from there everything repeats.'
+  items:
+  - id: dev.grp.cosets.fermat-euler.what-powers-do/which-come-back
+    marks: {purpose: which-powers-return, capability: recognise, about: [grp.foundations.units-mod-n-form-a-group], needs: [],
+      world: Z/n, load: 2, belief: 'Powers modulo m always return to 1, because there are only finitely many remainders.'}
+    form: choice
+    many: true
+    question: For which of these numbers $a$ is there an integer $k \ge 1$ with $a^k \equiv 1 \pmod{20}$?
+    options:
+    - $3$
+    - $6$
+    - $15$
+    - $19$
+    notes:
+    - ''
+    - Can $6^k$ with $k \ge 1$ be odd?
+    - Can $15^k$ with $k \ge 1$ be coprime to $5$?
+    - Write $19 \equiv -1$.
+    answer:
+    - 0
+    - 3
+    explanation: Such a $k$ exists if and only if $a$ is coprime to $20$. The number $3$ is, and $3^4 = 81 \equiv 1$. The
+      number $19$ is, and $19^2 \equiv (-1)^2 = 1$. But $6$ shares the factor $2$ with $20$, so all its powers with a positive
+      exponent are even, and so are their remainders. In the same way all these powers of $15$ are multiples of $5$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/PowersReturn.lean
+      declaration: Arche.Drills.Items.PowersReturn.which_come_back
+      scope: For 3 and 19 there is an exponent k >= 1 with a^k = 1 modulo 20, and for 6 and 15 there is none, because every
+        power of 6 with k >= 1 has an even remainder and every such power of 15 has a remainder divisible by 5. For every
+        modulus m >= 1 and every integer a, such a k exists if and only if a and m are coprime.
+  - id: dev.grp.cosets.fermat-euler.what-powers-do/how-many-steps
+    marks: {purpose: which-powers-return, capability: apply, about: [grp.cosets.fermat-euler], needs: [], world: Z/n, load: 1,
+      belief: The least exponent is always the number of remainders coprime to m.}
+    form: numbers
+    question: For each pair find the least integer $k \ge 1$ with $a^k \equiv 1 \pmod m$.
+    rows:
+    - $a = 2$, $m = 7$
+    - $a = 10$, $m = 11$
+    - $a = 3$, $m = 10$
+    - $a = 2$, $m = 9$
+    answer:
+    - 3
+    - 2
+    - 4
+    - 6
+    explanation: 'Modulo $7$: $2, 4, 1$. Modulo $11$: $10 \equiv -1$, and $(-1)^2 = 1$. Modulo $10$: $3, 9, 7, 1$. Modulo
+      $9$: $2, 4, 8, 7, 5, 1$. Each of these numbers divides the number of remainders that are coprime to $m$, which is
+      $6$, $10$, $4$ and $6$.'
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/PowersReturn.lean
+      declaration: Arche.Drills.Items.PowersReturn.how_many_steps
+      scope: The least exponents k >= 1 with a^k = 1 modulo m are 3, 2, 4 and 6 for the four pairs, and the remainders of
+        the powers are those of the explanation. The numbers of remainders coprime to 7, 11, 10 and 9 are 6, 10, 4 and 6,
+        and each least exponent divides its number; that this holds for every modulus is not part of this theorem. After
+        a first return to 1 the powers repeat, for every integer base and modulus.
+- name: phi
+  title: Coprime numbers and large exponents
+  show: 3
+  place: after "the last two digits are $28$"
+  note: '*Two moduli.* The base may always be reduced modulo $m$. The exponent may be reduced modulo $\varphi(m)$ if the
+    base is coprime to $m$. If it is not, split $m$ into powers of primes, and look at each alone.'
+  items:
+  - id: dev.grp.cosets.fermat-euler.what-powers-do/phi-values
+    marks: {purpose: calculate-phi, capability: apply, about: [grp.foundations.totient-multiplicative], needs: [], world: integers,
+      load: 2, belief: The function of Euler of p^k is p^k - 1.}
+    form: numbers
+    question: How many of the integers from $1$ to $m$ are coprime to $m$?
+    rows:
+    - $m = 49$
+    - $m = 101$
+    - $m = 72$
+    answer:
+    - 42
+    - 100
+    - 24
+    explanation: Of the numbers from $1$ to $49$ the seven multiples of $7$ drop out. The number $101$ is prime, so only
+      $101$ itself drops out. And $72 = 8 \cdot 9$ with coprime factors, so the number is $\varphi(8)\,\varphi(9) = 4 \cdot
+      6$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/PowersReturn.lean
+      declaration: Arche.Drills.Items.PowersReturn.phi_values
+      scope: Among the integers from 1 to m exactly 42, 100 and 24 are coprime to m for m = 49, 101 and 72. For 49 exactly
+        the seven multiples of 7 drop out, and for the prime 101 only 101 itself. For all coprime m and n the number for
+        mn is the product of the numbers for m and n, and for 8 and 9 these are 4 and 6.
+  - id: dev.grp.cosets.fermat-euler.what-powers-do/last-digits
+    marks: {purpose: large-powers, capability: apply, about: [grp.cosets.fermat-euler, grp.foundations.totient-multiplicative],
+      needs: [], world: integers, load: 3, belief: The exponent may be reduced modulo the modulus itself.}
+    form: numbers
+    question: Find the last digit of the first two numbers, and the last two digits of the third.
+    rows:
+    - The last digit of $2^{2036}$
+    - The last digit of $5^{2026}$
+    - The last two digits of $3^{2026}$
+    answer:
+    - 6
+    - 5
+    - 29
+    explanation: 'The last digits of $2, 2^2, 2^3, \dots$ are $2, 4, 8, 6$, and then they repeat. As $2036 = 509 \cdot 4$,
+      the first answer is $6$. (Reducing the exponent modulo $10$ would be wrong: $2^6 = 64$ ends in $4$.) Every power of
+      $5$ with a positive exponent is an odd multiple of $5$, so it ends in $5$. For the third, $3$ is coprime to $100$
+      and $\varphi(100) = 40$. As $2026 = 50 \cdot 40 + 26$, we need $3^{26}$. And $3^{20} = (3^{10})^2 = 59049^2 \equiv
+      49^2 = 2401 \equiv 1$. So $3^{26} \equiv 3^6 = 729$.'
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/PowersReturn.lean
+      declaration: Arche.Drills.Items.PowersReturn.last_digits
+      scope: The last digits of 2^2036 and 5^2026 are 6 and 5, and the last two digits of 3^2026 are 29. The last digits
+        of the powers of 2 with a positive exponent repeat after four steps, and 2036 = 509 * 4. Reducing the exponent 2036
+        modulo 10 to 6 would give the wrong digit, as 2^6 = 64 ends in 4. Every power of 5 with a positive exponent ends
+        in 5, and each congruence of the explanation for 3 holds. For every modulus m >= 1 and every base coprime to m,
+        exponents that are congruent modulo phi(m) give congruent powers.
+  - id: dev.grp.cosets.fermat-euler.what-powers-do/exponents-exchanged
+    marks: {purpose: large-powers, capability: explain, about: [nt.division.false-exponents, grp.cosets.fermat-euler], needs: [],
+      world: Z/n, load: 3, belief: Exponents may be reduced modulo m.}
+    form: choice
+    many: true
+    question: For which of these numbers $t$ is the following true? For every integer $a$ that is coprime to $15$, and for
+      all integers $i, j \ge 0$ with $i \equiv j \pmod t$, we have $a^i \equiv a^j \pmod{15}$.
+    options:
+    - $t = 15$
+    - $t = 8$
+    - $t = 4$
+    - $t = 2$
+    notes:
+    - Calculate $2^{15}$ modulo $15$.
+    - ''
+    - ''
+    - Try $a = 2$.
+    answer:
+    - 1
+    - 2
+    explanation: 'The sentence is true if and only if $a^t \equiv 1 \pmod{15}$ for every $a$ coprime to $15$. For $t = 8
+      = \varphi(15)$ this is the theorem of Euler. But $t = 4$ works too, because $a^4$ is $1$ modulo $3$ and modulo $5$.
+      For $t = 15$ take $a = 2$: $2^{15} = 32768 \equiv 8$. And $2^2 = 4$ is not $1$.'
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/PowersReturn.lean
+      declaration: Arche.Drills.Items.PowersReturn.exponents_exchanged
+      scope: The sentence is true for t = 8 and t = 4 and false for t = 15 and t = 2, with a = 2 as a counterexample for
+        both. For every t >= 0 it is true if and only if a^t = 1 modulo 15 for every integer a coprime to 15. For each such
+        a, a^4 is 1 modulo 3 and modulo 5.
+- name: tests
+  title: What a test proves
+  show: 2
+  place: after "for every base that is coprime to it"
+  note: '*Which way does the arrow point?* Fermat speaks about primes: if $n$ is prime, something happens. Ask of each sentence
+    whether it says this, from one side or the other, or whether it says the converse. For factorials ask first whether
+    the modulus is prime.'
+  items:
+  - id: dev.grp.cosets.fermat-euler.what-powers-do/what-the-test-says
+    marks: {purpose: fermat-as-a-test, capability: explain, about: [grp.cosets.false-converse-of-fermat], needs: [], world: integers,
+      load: 2, belief: A number that passes the test of Fermat is prime.}
+    form: choice
+    many: true
+    question: Let $n > 2$ be an odd integer. Which of these sentences are true for every such $n$?
+    options:
+    - If $2^{n-1} \not\equiv 1 \pmod n$, then $n$ is composite.
+    - If $2^{n-1} \equiv 1 \pmod n$, then $n$ is prime.
+    - If $n$ is prime, then $2^{n-1} \equiv 1 \pmod n$.
+    - If $n$ is composite, then $2^{n-1} \not\equiv 1 \pmod n$.
+    notes:
+    - ''
+    - Test $n = 341 = 11 \cdot 31$.
+    - ''
+    - Test $n = 341 = 11 \cdot 31$.
+    answer:
+    - 0
+    - 2
+    explanation: 'If $n$ is an odd prime, it does not divide $2$, so $2^{n-1} \equiv 1$ by the theorem of Fermat. This is
+      the third sentence. The first one says the same from the other side. The other two are the converse, said from its
+      two sides, and it is false: $341 = 11 \cdot 31$ is composite, but $2^{10} = 1024 \equiv 1 \pmod{341}$, so $2^{340}
+      \equiv 1$.'
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/PowersReturn.lean
+      declaration: Arche.Drills.Items.PowersReturn.what_the_test_says
+      scope: For every odd n > 2 the first and the third sentence are true, where composite means a product of two integers
+        greater than 1. The second and the fourth are false for n = 341 = 11 * 31, which is not prime although 2^340 = 1
+        modulo 341.
+  - id: dev.grp.cosets.fermat-euler.what-powers-do/factorials
+    marks: {purpose: products-by-pairing, capability: apply, about: [grp.foundations.wilson-theorem], needs: [], world: Z/n,
+      load: 2, belief: The factorial of n - 1 is -1 modulo every n.}
+    form: numbers
+    question: Find the remainder on division.
+    rows:
+    - $12!$ on division by $13$
+    - $11!$ on division by $13$
+    - $5!$ on division by $6$
+    answer:
+    - 12
+    - 1
+    - 0
+    explanation: 'For a prime $p$ we have $(p - 1)! \equiv -1 \pmod p$. So $12! \equiv -1 \equiv 12 \pmod{13}$. As $12!
+      = 12 \cdot 11!$ and $12 \equiv -1$, this gives $-11! \equiv -1$, so $11! \equiv 1$. And $6$ is not prime: $5!$ contains
+      the factors $2$ and $3$, so it is divisible by $6$.'
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/PowersReturn.lean
+      declaration: Arche.Drills.Items.PowersReturn.factorials
+      scope: The remainders are 12, 1 and 0. For every prime p, (p-1)! is -1 modulo p, and the steps of the explanation
+        from 12! to 11! modulo 13 hold. The number 6 is not prime, and it divides 5!.

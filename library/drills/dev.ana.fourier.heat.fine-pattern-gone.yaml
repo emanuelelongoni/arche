@@ -1,0 +1,148 @@
+owner: dev.ana.fourier.heat.fine-pattern-gone
+piles:
+- name: fading
+  title: Let it cool
+  show: 2
+  place: after the remark on eigenvectors
+  note: '*Follow each wave by itself.* Find the factor of the slowest wave first. The factor of a faster one is a power
+    of it, and the exponent is the square of the frequency.'
+  items:
+  - id: dev.ana.fourier.heat.fine-pattern-gone/after-one-halving
+    marks: {purpose: follow-each-wave, capability: apply, about: [ana.fourier.heat], needs: [], world: a ring, load: 2,
+      belief: A wave of double frequency fades twice as fast.}
+    form: numbers
+    question: On the ring let $u(x, 0) = 5 + 8\cos2\pi x + 64\cos4\pi x$. At the time $T$ the wave $\cos2\pi x$ has the
+      height $4$. What are the three heights then? $u(x, T) = a + b\cos2\pi x + c\cos4\pi x$
+    rows:
+    - $a$
+    - $b$
+    - $c$
+    answer:
+    - 5
+    - 4
+    - 4
+    explanation: The factor for $n = \pm1$ is $e^{-4\pi^2T} = \frac12$. For $n = \pm2$ it is $e^{-16\pi^2T} = (\frac12)^4
+      = \frac1{16}$, and $64 \cdot \frac1{16} = 4$. The average does not change.
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/FinePatternGone.lean
+      declaration: Arche.Drills.Items.FinePatternGone.after_one_halving
+      scope: To be written.
+  - id: dev.ana.fourier.heat.fine-pattern-gone/which-have-a-past
+    marks: {purpose: look-into-the-past, capability: explain, about: [ana.fourier.heat], needs: [], world: a ring, load: 3,
+      belief: Every smooth temperature has a past.}
+    form: choice
+    many: true
+    question: Which of these functions can be the temperature $u(\cdot, t)$ at some time $t > 0$ on a ring that began with
+      a continuous temperature at the time $0$ and was left alone?
+    options:
+    - the function that is $|x|$ for $|x| \le \frac12$
+    - $3 + \cos2\pi x$
+    - a constant
+    - the function with the shares $2^{-|n|}$
+    - the function with the shares $e^{-n^2}$
+    notes:
+    - It has a corner.
+    - ''
+    - ''
+    - How fast would the shares at the beginning grow?
+    - ''
+    answer:
+    - 1
+    - 2
+    - 4
+    explanation: The shares at the time $t$ are $\hat f(n)e^{-4\pi^2n^2t}$, so $|\hat u(n)|e^{4\pi^2n^2t}$ must stay bounded
+      for some $t > 0$. A function with a corner is not smooth. The shares $2^{-|n|}$ fall much more slowly than every $e^{-cn^2}$
+      with $c > 0$. For $e^{-n^2}$ begin with the shares $e^{-n^2/2}$, which have a finite sum, and take $4\pi^2t = \frac12$.
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/FinePatternGone.lean
+      declaration: Arche.Drills.Items.FinePatternGone.which_have_a_past
+      scope: To be written.
+- name: principle
+  title: What cannot happen
+  show: 1
+  place: after the pause on a single solution
+  note: '*Compare two rings.* The difference of two temperatures satisfies the same law. So a bound at the beginning is
+    a bound for ever. But a single place may well get warmer.'
+  items:
+  - id: dev.ana.fourier.heat.fine-pattern-gone/what-always-holds
+    marks: {purpose: use-the-maximum, capability: recognise, about: [ana.fourier.heat], needs: [], world: a ring, load: 2,
+      belief: 'If the highest temperature falls, every temperature falls.'}
+    form: choice
+    many: true
+    question: Which statements hold for every continuous temperature $f$ on a ring that is left alone, with $u(x, 0) = f(x)$?
+    options:
+    - The temperature at each place never rises.
+    - The average temperature stays the same.
+    - If $2 \le f \le 3$ everywhere, then $2 \le u(x, t) \le 3$ for all $x$ and $t \ge 0$.
+    - After some finite time the ring has the same temperature everywhere.
+    - If $f \le g$ everywhere, the ring that begins with $f$ is nowhere warmer than the one that begins with $g$, at every
+      later time.
+    notes:
+    - Look at the coldest place of a wave.
+    - ''
+    - ''
+    - Follow a single wave.
+    - ''
+    answer:
+    - 1
+    - 2
+    - 4
+    explanation: The share at $0$ has the factor $1$. The largest value never grows, and the least never falls. The difference
+      of the two solutions satisfies the equation and is at most $0$ at the beginning, so it remains so. A cold place beside
+      a warm one gets warmer. And $\cos2\pi x$ becomes $e^{-4\pi^2t}\cos2\pi x$, which is $0$ at $x = \frac14$ at all times
+      and never constant.
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/FinePatternGone.lean
+      declaration: Arche.Drills.Items.FinePatternGone.what_always_holds
+      scope: To be written.
+- name: plate
+  title: A round plate
+  show: 2
+  place: after the comparison of the weights of the ring and of the disc
+  note: '*Waves or weight?* If the edge is a sum of a few waves, multiply each by its power of the radius. If you only know
+    bounds for the edge, use the weight.'
+  items:
+  - id: dev.ana.fourier.heat.fine-pattern-gone/disc-values
+    marks: {purpose: spread-into-the-disc, capability: apply, about: [ana.fourier.disc], needs: [], world: a disc, load: 2,
+      belief: Inside the disc all waves are weakened by the same factor.}
+    form: numbers
+    question: A function $u$ is continuous on the closed unit disc and harmonic inside, as in the theorem, with the values
+      $f(x) = 4 + 6\cos2\pi x + 8\cos4\pi x$ at the points $e^{2\pi ix}$ of the edge. Find
+    rows:
+    - $u(0)$
+    - $u(\frac12)$
+    - $u(-\frac12)$
+    answer:
+    - 4
+    - 9
+    - 3
+    explanation: 'The waves of frequency $\pm1$ get the factor $r$, those of frequency $\pm2$ the factor $r^2$. At $\frac12$
+      we have $r = \frac12$ and $x = 0$: $4 + 3 + 2$. At $-\frac12$ we have $x = \frac12$: $4 - 3 + 2$.'
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/FinePatternGone.lean
+      declaration: Arche.Drills.Items.FinePatternGone.disc_values
+      scope: To be written.
+  - id: dev.ana.fourier.heat.fine-pattern-gone/bounds-by-the-weight
+    marks: {purpose: estimate-with-the-weight, capability: apply, about: [ana.fourier.disc], needs: [], world: a disc, load: 3,
+      belief: Only the greatest value on the edge gives a bound inside.}
+    form: numbers
+    question: A plate with $u(z) \ge 0$ on the whole edge has the temperature $u(0) = 6$ in the centre. The weight of a
+      point at the distance $r$ from the centre lies between $\frac{1 - r}{1 + r}$ and $\frac{1 + r}{1 - r}$. Which bounds
+      follow for the temperature at each point with $|z| = \frac12$?
+    rows:
+    - at least
+    - at most
+    answer:
+    - 2
+    - 18
+    explanation: For $r = \frac12$ the weight lies between $\frac13$ and $3$. As $f \ge 0$, the integral of $P_rf$ lies
+      between $\frac13$ and $3$ times the average of $f$, and this average is $u(0) = 6$.
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/FinePatternGone.lean
+      declaration: Arche.Drills.Items.FinePatternGone.bounds_by_the_weight
+      scope: To be written.

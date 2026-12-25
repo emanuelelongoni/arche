@@ -1,0 +1,143 @@
+owner: dev.ana.fourier.smooth.same-waves-moved
+piles:
+- name: factor
+  title: Slopes and shares
+  show: 2
+  place: after the sentence on rough functions and fast waves
+  note: '*Look for the first bad derivative.* Differentiate until something jumps. Remember that a circle has no ends, so
+    compare the values at the end of a round with those at its beginning.'
+  items:
+  - id: dev.ana.fourier.smooth.same-waves-moved/shares-of-derivatives
+    marks: {purpose: differentiate-in-the-shares, capability: apply, about: [ana.fourier.smooth], needs: [], world: a circle,
+      load: 2, belief: The average of the slope is the slope of the average.}
+    form: numbers
+    question: A function $f$ with period $1$ has derivatives of all orders, and $\hat f(0) = 5$ and $\hat f(1) = 2$. Find
+      the numbers $a$, $b$, $c$.
+    rows:
+    - 'share of $f''$ at $0$: $a$'
+    - 'share of $f''''$ at $1$: $b\pi^2$'
+    - 'share of $f''''''''$ at $1$: $c\pi^4$'
+    answer:
+    - 0
+    - -8
+    - 32
+    explanation: The share of the $k$-th derivative at $n$ is $(2\pi in)^k\hat f(n)$. For $n = 0$ and $k = 1$ this is $0$.
+      For $n = 1$ and $k = 2$ it is $-4\pi^2 \cdot 2$. For $n = 1$ and $k = 4$ it is $16\pi^4 \cdot 2$.
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/SameWavesMoved.lean
+      declaration: Arche.Drills.Items.SameWavesMoved.shares_of_derivatives
+      scope: To be written.
+  - id: dev.ana.fourier.smooth.same-waves-moved/power-of-fall
+    marks: {purpose: read-the-fall-from-the-first-jump, capability: apply, about: [ana.fourier.smooth], needs: [], world: a
+        circle, load: 3, belief: A polynomial on the interval always gives a smooth function on the circle.}
+    form: numbers
+    question: The functions have period $1$ and are given for $0 \le x < 1$. For each find the largest whole number $p$
+      such that $|n|^p|\hat f(n)|$ stays bounded.
+    rows:
+    - $x$
+    - $|\sin2\pi x|$
+    - $x^2(1 - x)^2$
+    answer:
+    - 1
+    - 2
+    - 4
+    explanation: The first function jumps at $0$. The second one is continuous, and its slope jumps at $0$ and at $\frac12$.
+      For the third let $g(x) = x^2(1 - x)^2$. Then $g$, $g'$ and $g''$ have the same values at $0$ and at $1$, namely $0$,
+      $0$ and $2$. The third derivative is $24x - 12$, and it jumps from $12$ to $-12$. A jump in the third derivative leaves
+      shares like $\frac1{n^4}$.
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/SameWavesMoved.lean
+      declaration: Arche.Drills.Items.SameWavesMoved.power_of_fall
+      scope: To be written.
+- name: back
+  title: From the shares to the function
+  show: 2
+  place: after the answer to the opening question
+  note: '*Add up sizes.* Multiply the size of each share by the power of $n$ that belongs to the derivative you want. If
+    the sum is finite, the derivative exists. If it is not finite, nothing is decided yet.'
+  items:
+  - id: dev.ana.fourier.smooth.same-waves-moved/which-bounds
+    marks: {purpose: guarantee-a-derivative, capability: recognise, about: [ana.waves.smooth-converse], needs: [], world: a
+        circle, load: 2, belief: 'If the coefficients have a finite sum, the function has a slope.'}
+    form: choice
+    many: true
+    question: Let $f$ be continuous with period $1$. Which conditions alone guarantee that $f$ has a continuous derivative?
+    options:
+    - $|\hat f(n)| \le \frac1{|n|^3}$ for all $n \ne 0$
+    - $|\hat f(n)| \le \frac1{n^2}$ for all $n \ne 0$
+    - $\sum|\hat f(n)|$ is finite.
+    - $\sum|n||\hat f(n)|$ is finite.
+    - $\hat f(n) = 0$ for all $|n| > 100$
+    notes:
+    - ''
+    - Think of a corner.
+    - Think of a corner.
+    - ''
+    - ''
+    answer:
+    - 0
+    - 3
+    - 4
+    explanation: If $|\hat f(n)| \le \frac1{|n|^3}$, then $\sum|n||\hat f(n)|$ is at most the sum of the $\frac1{n^2}$,
+      so it is finite. A finite sum of waves has all derivatives. The function that is $|x - \frac12|$ for $0 \le x \le
+      1$ has a corner, and its shares $\frac1{\pi^2n^2}$ and $0$ satisfy the second condition. It also satisfies the third
+      one.
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/SameWavesMoved.lean
+      declaration: Arche.Drills.Items.SameWavesMoved.which_bounds
+      scope: To be written.
+  - id: dev.ana.fourier.smooth.same-waves-moved/alternating-squares
+    marks: {purpose: sum-a-series, capability: apply, about: [ana.fourier.smooth], needs: [], world: a parabola, load: 2,
+      belief: 'With alternating signs the sum is half as large, because half of the terms are taken away.'}
+    form: numbers
+    question: For $0 \le x \le 1$ we have $x(1 - x) = \frac16 - \frac1{\pi^2}\sum_{n \ge 1}\frac{\cos2\pi nx}{n^2}$. The
+      sum $1 - \frac14 + \frac19 - \frac1{16} + \cdots$ is $\frac{\pi^2}k$. Find $k$.
+    answer: 12
+    explanation: Put $x = \frac12$. Then $\cos2\pi nx = (-1)^n$, so $\frac14 = \frac16 + \frac1{\pi^2}\bigl(1 - \frac14
+      + \frac19 - \cdots\bigr)$. The sum is $\pi^2\bigl(\frac14 - \frac16\bigr) = \frac{\pi^2}{12}$.
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/SameWavesMoved.lean
+      declaration: Arche.Drills.Items.SameWavesMoved.alternating_squares
+      scope: To be written.
+- name: gap
+  title: Necessary or enough?
+  show: 1
+  place: after the paragraph on the proof with a shift
+  note: '*Keep the two directions apart.* One condition follows from smoothness, another one gives it. For each claim ask
+    in which direction it goes, and try a function with a corner.'
+  items:
+  - id: dev.ana.fourier.smooth.same-waves-moved/which-implications
+    marks: {purpose: keep-the-directions-apart, capability: explain, about: [ana.waves.false-smooth], needs: [], world: a
+        circle, load: 3, belief: What follows from smoothness also implies it.}
+    form: choice
+    many: true
+    question: Which statements hold for every continuous function $f$ with period $1$?
+    options:
+    - If $f$ has a continuous derivative, then $n\hat f(n) \to 0$.
+    - If $n\hat f(n) \to 0$, then $f$ has a continuous derivative.
+    - If $f$ has a continuous derivative, then $S_Nf \to f$ uniformly.
+    - If $\sum|\hat f(n)|$ is finite, then $f$ has a continuous derivative.
+    - If $n^k\hat f(n) \to 0$ for every $k$, then $f$ has derivatives of all orders.
+    notes:
+    - ''
+    - Only few waves are needed for an example.
+    - ''
+    - Think of a corner.
+    - ''
+    answer:
+    - 0
+    - 2
+    - 4
+    explanation: If $f$ has a continuous derivative, then $n\hat f(n)$ is a multiple of the share of $f'$ and tends to $0$.
+      And then $\sum|\hat f(n)|$ is finite, so $S_Nf$ tends to $f$ uniformly. The function with the waves at the powers
+      of $2$ refutes the second statement, a function with a corner the fourth. The last one is the exact answer for all
+      orders.
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/SameWavesMoved.lean
+      declaration: Arche.Drills.Items.SameWavesMoved.which_implications
+      scope: To be written.

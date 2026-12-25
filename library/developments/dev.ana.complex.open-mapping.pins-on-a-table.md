@@ -132,7 +132,7 @@ $|f| < 1$ everywhere. On the circle one divides by $r$.
 :::atom ana.complex.schwarz | Schwarz's lemma
 Let $f$ be a holomorphic map of the disc $D$ into itself with $f(0) = 0$. Then
 
-$$|f(z)| \le |z| \ \text{ for all } z \text{ in } D, \qquad |f'(0)| \le 1 .$$
+$$|f(z)| \le |z| \ \text{ for all } z \text{ in } D, \quad |f'(0)| \le 1 .$$
 
 If $|f(z)| = |z|$ for some $z \ne 0$, or if $|f'(0)| = 1$, then $f(z) = cz$ for all $z$, with a number $c$ of absolute value $1$. So $f$ is a turn.
 :::

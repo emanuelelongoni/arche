@@ -1,0 +1,202 @@
+owner: dev.ana.fourier.bessel.the-constant-stays
+piles:
+- name: shares
+  title: Find the shares
+  show: 2
+  place: after the sentence on the crests
+  note: '*Integrate only if you must.* A function that is already a sum of waves shows its shares openly. And a symmetry
+    often says at once which of them are zero.'
+  items:
+  - id: dev.ana.fourier.bessel.the-constant-stays/shares-of-a-square
+    marks: {purpose: read-off-coefficients, capability: apply, about: [ana.fourier.coefficients], needs: [], world: cosines,
+      load: 2, belief: The square of a wave of frequency one has the frequency one.}
+    form: numbers
+    question: Let $f(x) = 3 + 4\cos^2(2\pi x)$. Find three shares.
+    rows:
+    - $\hat f(0)$
+    - $\hat f(1)$
+    - $\hat f(2)$
+    answer:
+    - 5
+    - 0
+    - 1
+    explanation: $\cos^2(2\pi x) = \frac12 + \frac12\cos4\pi x$. So $f = 5 + 2\cos4\pi x = 5 + e_2 + e_{-2}$.
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/ConstantStays.lean
+      declaration: Arche.Drills.Items.ConstantStays.shares_of_a_square
+      scope: To be written.
+  - id: dev.ana.fourier.bessel.the-constant-stays/half-turn-changes-sign
+    marks: {purpose: use-a-symmetry, capability: recognise, about: [ana.fourier.coefficients], needs: [], world: a circle,
+      load: 2, belief: A change of sign after half a round kills only the average.}
+    form: choice
+    many: true
+    question: A continuous function satisfies $f(x + 1) = f(x)$ and $f(x + \frac12) = -f(x)$ for all $x$. Which shares must
+      be $0$?
+    options:
+    - $\hat f(0)$
+    - $\hat f(1)$
+    - $\hat f(2)$
+    - $\hat f(3)$
+    - $\hat f(-4)$
+    notes:
+    - ''
+    - Try $e_1$.
+    - ''
+    - Try $e_3$.
+    - ''
+    answer:
+    - 0
+    - 2
+    - 4
+    explanation: The function $x \mapsto f(x + \frac12)$ has the share $e_n(\frac12)\hat f(n) = (-1)^n\hat f(n)$. It is
+      $-f$, so $(-1)^n\hat f(n) = -\hat f(n)$. For even $n$ this gives $\hat f(n) = 0$. The function $e_1 + e_3$ has the
+      property, and its shares at $1$ and $3$ are not $0$.
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/ConstantStays.lean
+      declaration: Arche.Drills.Items.ConstantStays.half_turn_changes_sign
+      scope: To be written.
+- name: best
+  title: How near can one come?
+  show: 2
+  place: after the note on the mean and the points
+  note: '*Subtract squares.* Take the mean square of the function, and take away the squares of the sizes of the shares
+    that you may use. What remains is the square of the distance.'
+  items:
+  - id: dev.ana.fourier.bessel.the-constant-stays/distance-from-f
+    marks: {purpose: compute-the-distance, capability: apply, about: [ana.fourier.bessel], needs: [], world: the mean square,
+      load: 2, belief: 'The square of an imaginary coefficient is negative, so the distance grows.'}
+    form: numbers
+    question: A continuous function $f$ with period $1$ has $\|f\|^2 = 10$, $\hat f(0) = 1$, $\hat f(1) = 2i$ and $\hat
+      f(-1) = -2i$. Find the *square* of the least distance (in the mean square) from $f$ to
+    rows:
+    - the constants
+    - the multiples of $e_1$
+    - the sums $ae_{-1} + b + ce_1$
+    answer:
+    - 9
+    - 6
+    - 1
+    explanation: 'One takes away the squares of the sizes of the shares that may be used: $10 - 1$, then $10 - |2i|^2 =
+      10 - 4$, and $10 - 1 - 4 - 4$.'
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/ConstantStays.lean
+      declaration: Arche.Drills.Items.ConstantStays.distance_from_f
+      scope: To be written.
+  - id: dev.ana.fourier.bessel.the-constant-stays/one-more-wave
+    marks: {purpose: tell-the-mean-from-the-points, capability: explain, about: [ana.fourier.bessel], needs: [], world: the
+        mean square, load: 2, belief: A better approximation in the mean is better at every point.}
+    form: choice
+    many: true
+    question: Let $f$ be continuous with period $1$. Which statements are true for every such $f$?
+    options:
+    - $S_1f$ and $S_2f$ contain the wave $e_1$ with the same number in front.
+    - $\|f - S_2f\| \le \|f - S_1f\|$
+    - $\|f - S_2f\| < \|f - S_1f\|$
+    - $|f(x) - S_2f(x)| \le |f(x) - S_1f(x)|$ for every $x$
+    notes:
+    - ''
+    - ''
+    - What if $\hat f(2) = \hat f(-2) = 0$?
+    - Try $\cos4\pi x + \cos6\pi x$ at $x = \frac12$.
+    answer:
+    - 0
+    - 1
+    explanation: 'The best sum with frequencies up to $N$ is $S_Nf$, and the share $\hat f(1)$ does not depend on $N$. With
+      more waves to choose from, the distance cannot grow. It stays the same if the new shares are $0$. And the best approximation
+      in the mean may be worse at some point: for $f(x) = \cos4\pi x + \cos6\pi x$ and $x = \frac12$ the sum $S_1f = 0$
+      is exact, and $S_2f$ is not.'
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/ConstantStays.lean
+      declaration: Arche.Drills.Items.ConstantStays.one_more_wave
+      scope: To be written.
+- name: shifts
+  title: What does a shift do?
+  show: 2
+  place: after the remark on averages over a short piece
+  note: '*Write the function as waves.* A shift multiplies each wave by its own number. The whole sum is only multiplied
+    if all these numbers are equal.'
+  items:
+  - id: dev.ana.fourier.bessel.the-constant-stays/every-shift-multiplies
+    marks: {purpose: recognise-an-eigenvector, capability: recognise, about: [ana.waves.shift], needs: [], world: a circle,
+      load: 2, belief: 'A shift only multiplies every pure oscillation, the cosine included.'}
+    form: choice
+    many: true
+    question: Which of these functions does *every* shift $x \mapsto x + a$ only multiply by a number?
+    options:
+    - $5e^{6\pi ix}$
+    - $\cos2\pi x$
+    - the constant $7$
+    - $e^{2\pi ix} + e^{4\pi ix}$
+    - $e^{-4\pi ix}$
+    notes:
+    - ''
+    - Shift by a quarter of a round.
+    - ''
+    - Shift by half a round.
+    - ''
+    answer:
+    - 0
+    - 2
+    - 4
+    explanation: 'These are exactly the multiples of a single wave: $5e_3$, $7 = 7e_0$ and $e_{-2}$. The cosine is $\frac12(e_1
+      + e_{-1})$, and a shift by a quarter of a round makes it $-\sin2\pi x$. For $e_1 + e_2$ the numbers $e_1(a)$ and $e_2(a)$
+      differ if $a$ is not a whole number.'
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/ConstantStays.lean
+      declaration: Arche.Drills.Items.ConstantStays.every_shift_multiplies
+      scope: To be written.
+  - id: dev.ana.fourier.bessel.the-constant-stays/which-shift-multiplies
+    marks: {purpose: compare-the-factors, capability: apply, about: [ana.waves.shift], needs: [], world: a circle, load: 2,
+      belief: Only a single wave is multiplied by a shift.}
+    form: choice
+    many: true
+    question: Which of these functions does the *one* shift $x \mapsto x + \frac12$ only multiply by a number?
+    options:
+    - $e_1 + e_3$
+    - $e_2 + 4e_{-4}$
+    - $e_1 + e_2$
+    - $\cos6\pi x$
+    notes:
+    - ''
+    - ''
+    - What happens to $e_1$, and what to $e_2$?
+    - ''
+    answer:
+    - 0
+    - 1
+    - 3
+    explanation: The shift multiplies $e_n$ by $(-1)^n$. So one needs that all frequencies are odd or all are even. In the
+      first function they are $1$ and $3$, in the second $2$ and $-4$. The cosine has the frequencies $3$ and $-3$. In the
+      third function they are $1$ and $2$.
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/ConstantStays.lean
+      declaration: Arche.Drills.Items.ConstantStays.which_shift_multiplies
+      scope: To be written.
+- name: enough
+  title: Only half of the waves
+  show: 1
+  place: after the paragraph on what no wave sees
+  note: '*What is perpendicular to all that you have?* The part of the function in that direction stays, however many of
+    the allowed functions you use.'
+  items:
+  - id: dev.ana.fourier.bessel.the-constant-stays/only-cosines
+    marks: {purpose: see-what-is-missing, capability: apply, about: [ana.waves.false-enough], needs: [], world: the mean
+        square, load: 2, belief: With infinitely many functions one comes as close as one likes.}
+    form: numbers
+    question: Only sums of the functions $1, \cos2\pi x, \cos4\pi x, \cos6\pi x, \dots$ are allowed. What is the *square*
+      of the least distance, in the mean square, from them to $f(x) = 3\cos2\pi x + 4\sin2\pi x$?
+    answer: 8
+    explanation: The sine is perpendicular to all these cosines. So for every allowed sum $u$ the square of the distance
+      is $\|3\cos2\pi x - u\|^2 + \|4\sin2\pi x\|^2$. The first part can be made $0$. The second one is $16 \cdot \frac12
+      = 8$, since the average of $\sin^2$ is $\frac12$.
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/ConstantStays.lean
+      declaration: Arche.Drills.Items.ConstantStays.only_cosines
+      scope: To be written.

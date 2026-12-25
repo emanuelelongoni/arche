@@ -1,0 +1,52 @@
+# The mathematics that the reading states in its own prose and that no atom holds, with its certificates (R16).
+- id: m1
+  place: The opening
+  claim: >-
+    For all N >= 1 and all real x the sum of sin(2 pi k x)/k for 1 <= k <= N is less than the integral of sin(t)/t from 0 to pi, which lies between 1.851 and 1.852.
+    The sums of cos(2 pi k x)/k at x = 0 are not bounded.
+  lean:
+    path: lean/Arche/Developments/SameWavesMoved/Claim1.lean
+    declaration: Arche.Developments.SameWavesMoved.Claim1.certificate
+    scope: To be written.
+    status: open
+- id: m2
+  place: Exercise "Three functions"
+  claim: >-
+    For n other than 0 the integrals of x e_(-n)(x), x(1 - x) e_(-n)(x) and |x - 1/2| e_(-n)(x) over [0, 1] are -1/(2 pi i n), -1/(2 pi^2 n^2), and 1/(pi^2 n^2) for
+    odd n and 0 for even n.
+  lean:
+    path: lean/Arche/Developments/SameWavesMoved/Claim2.lean
+    declaration: Arche.Developments.SameWavesMoved.Claim2.certificate
+    scope: To be written.
+    status: open
+- id: m3
+  place: '"A jump of f leaves shares of the size 1/n"'
+  claim: >-
+    Let f have period 1 and be twice continuously differentiable on each closed piece between neighbouring points of a finite set. If f has a jump, n f^(n) is bounded
+    and does not tend to 0. If f is continuous and its slope has a jump, n^2 f^(n) is bounded and does not tend to 0.
+  lean:
+    path: lean/Arche/Developments/SameWavesMoved/Claim3.lean
+    declaration: Arche.Developments.SameWavesMoved.Claim3.certificate
+    scope: To be written.
+    status: open
+- id: m4
+  place: Problem "The sliding average"
+  claim: >-
+    Let 0 < h < 1, f continuous with period 1 and g(x) the average of f over [x, x + h]. Then the coefficient of g at n is (e_n(h) - 1)/(2 pi i n h) times that of
+    f for n other than 0, and both have the same coefficient at 0; g is continuously differentiable. For irrational h the map f -> g is injective. For rational h
+    it is not.
+  lean:
+    path: lean/Arche/Developments/SameWavesMoved/Claim4.lean
+    declaration: Arche.Developments.SameWavesMoved.Claim4.certificate
+    scope: To be written.
+    status: open
+- id: m5
+  place: Problem "Too fast to be flat"
+  claim: >-
+    Let f be continuous with period 1 and |f^(n)| <= C q^|n| for all n with 0 < q < 1. If f = 0 on a nonempty open interval, f = 0. The function with period 1 that
+    is 2^(-1/x) 2^(-1/(1/2 - x)) for 0 < x < 1/2 and 0 for 1/2 <= x <= 1 has derivatives of all orders.
+  lean:
+    path: lean/Arche/Developments/SameWavesMoved/Claim5.lean
+    declaration: Arche.Developments.SameWavesMoved.Claim5.certificate
+    scope: To be written.
+    status: open

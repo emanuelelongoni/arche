@@ -60,7 +60,7 @@ $$\frac1{1 - z\bar\omega} = \frac\omega{\omega - z} .$$
 
 And an average over more and more corners [becomes an integral][^average] over the circle. If $w = e^{it}$ runs round it, one step is $dw = iw\,dt$. So
 
-$$\frac1{2\pi}\int_0^{2\pi}f(w)\,\frac w{w - z}\,dt = \frac1{2\pi i}\int_{|w| = 1}\frac{f(w)}{w - z}\,dw .$$
+$$\begin{aligned}&\frac1{2\pi}\int_0^{2\pi}f(w)\,\frac w{w - z}\,dt\\&\qquad = \frac1{2\pi i}\int_{|w| = 1}\frac{f(w)}{w - z}\,dw .\end{aligned}$$
 
 [^average]: Here $|w| = 1$ stands for the path that runs once round this circle, counterclockwise. What an integral along a path is: [When does a round trip cost nothing?](/read/dev.ana.complex.goursat.round-trip)
 
@@ -77,7 +77,7 @@ Let $f$ be holomorphic on an open set $U$, and let a closed disc with the centre
 
 The integrand is not defined at $w = z$, so round trips may cost something. But we can repair it. Take away $f(z)$ in the numerator:
 
-$$g(w) = \frac{f(w) - f(z)}{w - z} \quad (w \ne z), \qquad g(z) = f'(z) .$$
+$$\begin{aligned}g(w) &= \frac{f(w) - f(z)}{w - z} \quad (w \ne z),\\g(z) &= f'(z) .\end{aligned}$$
 
 :::write formula proof | Two integrals
 1. Why is the integral of $g$ round the circle $0$? What do you know about $g$ at the point $z$?
@@ -118,7 +118,7 @@ Look at the formula again. On the right side $f$ is a list of values on the circ
 :::pause
 Put the series into the formula. What do you get? How large can the coefficients be, if $|f| \le M$ on the circle?
 +++
-$$f(z) = \sum_{k \ge 0}a_k(z - a)^k, \quad a_k = \frac1{2\pi i}\int_{|w - a| = r}\frac{f(w)}{(w - a)^{k + 1}}\,dw .$$
+$$\begin{aligned}f(z) &= \sum_{k \ge 0}a_k(z - a)^k,\\a_k &= \frac1{2\pi i}\int_{|w - a| = r}\frac{f(w)}{(w - a)^{k + 1}}\,dw .\end{aligned}$$
 
 The integrand is at most $\frac M{r^{k + 1}}$ in absolute value, and the path has the length $2\pi r$. So $|a_k| \le \frac M{r^k}$.
 :::
@@ -126,7 +126,7 @@ The integrand is at most $\frac M{r^{k + 1}}$ in absolute value, and the path ha
 :::atom ana.complex.analytic | A holomorphic function is a power series
 Let $f$ be holomorphic on an open set that contains the open disc with the centre $a$ and the radius $R$. Then there are numbers $a_0, a_1, a_2, \dots$ with
 
-$$f(z) = \sum_{k \ge 0}a_k(z - a)^k \quad\text{for all } |z - a| < R .$$
+$$f(z) = \sum_{k \ge 0}a_k(z - a)^k \quad (|z - a| < R).$$
 
 If $0 < r < R$ and $|f| \le M$ on the circle $|z - a| = r$, then $|a_k| \le \frac M{r^k}$. In particular $f$ has complex derivatives of all orders.
 :::

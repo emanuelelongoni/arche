@@ -174,7 +174,7 @@ What would you take with you? Say it to yourself in a few words, and then compar
 :::write squared-paper proof | Two steps on squared paper
 For which pairs $(\alpha, \beta)$ of complex numbers is there a holomorphic function $f$ on the whole plane with
 
-$$f(z + 1) = f(z) + \alpha, \qquad f(z + i) = f(z) + \beta$$
+$$\begin{aligned}f(z + 1) &= f(z) + \alpha\\f(z + i) &= f(z) + \beta\end{aligned}$$
 
 for all $z$? Find all these functions.
 +++ hint

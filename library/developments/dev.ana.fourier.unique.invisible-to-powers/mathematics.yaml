@@ -1,0 +1,51 @@
+# The mathematics that the reading states in its own prose and that no atom holds, with its certificates (R16).
+- id: m1
+  place: '"A sum is an average"'
+  claim: >-
+    For f continuous with period 1, S_N f(x) is the integral over |t| <= 1/2 of f(x - t) D_N(t) with D_N the sum of the e_n with |n| <= N, and the integral of D_N
+    over a round is 1. D_1(1/2) = -1. There is a continuous f >= 0 with period 1 for which S_1 f has a negative value.
+  lean:
+    path: lean/Arche/Developments/InvisibleToPowers/Claim1.lean
+    declaration: Arche.Developments.InvisibleToPowers.Claim1.certificate
+    scope: To be written.
+    status: open
+- id: m2
+  place: '"For D_N the integral of the absolute value is larger"'
+  claim: >-
+    For N >= 1 the integral of |D_N| over a round is larger than 1, and it tends to infinity with N.
+  lean:
+    path: lean/Arche/Developments/InvisibleToPowers/Claim2.lean
+    declaration: Arche.Developments.InvisibleToPowers.Claim2.certificate
+    scope: To be written.
+    status: open
+- id: m3
+  place: Exercise "Fourth powers"
+  claim: >-
+    The function with period 1 that is |x| for |x| <= 1/2 has the coefficients 1/4 at 0, -1/(pi^2 n^2) at odd n, and 0 at even n other than 0. The sum of 1/n^4 over
+    the odd n >= 1 is pi^4/96.
+  lean:
+    path: lean/Arche/Developments/InvisibleToPowers/Claim3.lean
+    declaration: Arche.Developments.InvisibleToPowers.Claim3.certificate
+    scope: To be written.
+    status: open
+- id: m4
+  place: Problem "A single shift"
+  claim: >-
+    Let f be continuous with period 1, not 0, and f(x + a) = c f(x) for all x. If a is irrational, f is a multiple of some e_n. For a = 1/3 the functions f of this
+    kind are exactly those, not 0, whose nonzero coefficients all lie at integers with the same remainder modulo 3.
+  lean:
+    path: lean/Arche/Developments/InvisibleToPowers/Claim4.lean
+    declaration: Arche.Developments.InvisibleToPowers.Claim4.certificate
+    scope: To be written.
+    status: open
+- id: m5
+  place: Problem "Four places on an egg"
+  claim: >-
+    Let rho be positive and continuous with period 1, and z(x) the integral of rho(t) e_1(t) from 0 to x. Then z(1) = 0 if and only if the coefficient of rho at 1
+    is 0. If this holds and rho is not constant, there are four points x_1 < x_2 < x_3 < x_4 < x_1 + 1 at which rho minus its mean has alternating signs, and rho
+    has at least two local maxima and two local minima in a round.
+  lean:
+    path: lean/Arche/Developments/InvisibleToPowers/Claim5.lean
+    declaration: Arche.Developments.InvisibleToPowers.Claim5.certificate
+    scope: To be written.
+    status: open

@@ -3,6 +3,7 @@ import sys
 from pathlib import Path
 
 import pytest
+import yaml
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "tools"))
@@ -45,3 +46,8 @@ def test_entry(entry):
     assert entry["state"] in {"waiting", "done"}
     if entry["state"] == "done":
         assert (proof_queue.QUEUE.parent / entry["record"]).is_file()
+        if entry["reach"] != "none":
+            [path] = (ROOT / "library/atoms").glob(f"*/{entry['reach']}.yaml")
+            comparison = yaml.safe_load(path.read_text(encoding="utf-8"))
+            assert "\n*How far it reaches*\n" in comparison["body"]
+            assert "reach" in [part["id"] for part in comparison["parts"]]

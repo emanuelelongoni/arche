@@ -1,0 +1,84 @@
+id: comb.matroids.bases.proof-by-walking
+kind: proof
+cluster: comb-matroids
+status: draft
+title: Walk from one basis towards another
+gist: Exchanging elements one at a time leads from one member of the family to another, and what a member has inside
+  a given set need not shrink on the way.
+body: |-
+  *The idea*
+
+  Walk from one member of the family towards another. Each step throws out an element that the goal does not have and takes in one that it has. Look at the walk through a window $X\subseteq E$. If a member already has as much inside $X$ as it can have, every step outside of $X$ stays outside.
+
+  *The argument*
+
+  *Step 1.* Part (a) holds. If one basis had fewer elements than another, it could be enlarged by the third rule. For $x\in B\setminus B'$ the independent set $B-x$ is smaller than $B'$, so there is $y\in B'\setminus(B-x)$ such that $B-x+y$ is independent. As $x\notin B'$, we have $y\ne x$ and $y\notin B$. The set has as many elements as $B$, so it is a basis.
+
+  Now let $\mathcal B$ be as in (b).
+
+  *Step 2.* All members of $\mathcal B$ have the same number of elements. Let $B,B'\in\mathcal B$. As long as there is $x\in B\setminus B'$, replace $B$ by $B-x+y$ with $y\in B'\setminus B$. The number of elements stays the same, and one element fewer lies outside $B'$. At the end $B\subseteq B'$. If there were $x\in B'\setminus B$, the condition would give an element of $B\setminus B'$, which is empty. So the walk ends at $B'$.
+
+  *Step 3.* For $X\subseteq E$ call $B\cap X$ with $B\in\mathcal B$ a *view* of $X$. All views of $X$ that lie in no larger view have the same number of elements. Let $B\cap X$ and $B'\cap X$ be two such views. As long as there is $x\in B\setminus B'$ outside of $X$, replace $B$ by $B-x+y$ with $y\in B'\setminus B$. The new view contains the old one, so it is equal to it, and $y\notin X$. At the end $B\setminus B'\subseteq X$, and the view is still the old one. By the second step $|B\setminus B'|=|B'\setminus B|$. If $B'\setminus B$ also lies in $X$, then $B$ and $B'$ agree outside of $X$ and have equally many elements inside. If some $x\in B'\setminus B$ lies outside of $X$, there is $y\in B\setminus B'$ with $B'-x+y\in\mathcal B$. But $y\in X$, so this member has a larger view than $B'$, which is impossible.
+
+  *Step 4.* The subsets of members of $\mathcal B$ satisfy the third rule. Let $A$ and $C$ be such subsets with $|A|<|C|$, and let $X=A\cup C$. The set $C$ lies in a view of $X$, and this lies in one that cannot be enlarged. So by the third step every view of $X$ that lies in no larger one has at least $|C|>|A|$ elements. Hence there is a view that contains $A$ and is not equal to $A$: the view of a member that contains $A$, or a larger one. It contains some $c\in X\setminus A\subseteq C$, and $A+c$ is a subset of a member.
+
+  *Step 5.* The family $\mathcal B$ belongs to exactly one matroid. The first two rules hold for the subsets of members, since $\mathcal B$ is not empty, and the third one by the fourth step. As all members have the same size, they are the bases. In every matroid the independent sets are the subsets of the bases, so there is only one. $\blacksquare$
+source:
+  path: docs/proposals/illuminating-proofs/records/2026-12-25-queue-one.md
+  original: true
+references: []
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+proves: comb.matroids.bases
+steps:
+- id: s1
+  title: Exchange in a matroid
+  output: Part (a) holds.
+- id: s2
+  title: The walk
+  output: All members of $\mathcal B$ have the same number of elements.
+- id: s3
+  title: The walk through a window
+  output: All views of $X$ that lie in no larger view have the same number of elements.
+  after:
+  - s2
+- id: s4
+  title: The third rule
+  output: The subsets of members satisfy the third rule.
+  after:
+  - s3
+- id: s5
+  title: One matroid
+  output: Part (b) holds.
+  after:
+  - s2
+  - s4
+hypotheses:
+- hypothesis: The exchange condition holds for all pairs in $\mathcal B$.
+  used_in:
+  - s2
+  - s3
+- hypothesis: $\mathcal B$ is not empty.
+  used_in:
+  - s5
+- hypothesis: $E$ is finite.
+  used_in:
+  - s2
+  - s3
+  - s4
+requires:
+- atom: comb.matroids.matroid
+  capability: apply
+  reason: The three rules, and what a basis is.
+lean:
+  path: lean/Arche/Lessons/Matroids/WalkingBases.lean
+  declaration: Arche.Lessons.Matroids.WalkingBases.basesByWalking
+  scope: 'Parts (a) and (b) for finite sets E. The route of the prose: the walk from one member of the family to
+    another gives equal sizes; the walk through a window X, with steps outside of X only, shows that all views of
+    X that lie in no larger view have the same number of elements, which is stated as a third part; this gives the
+    third rule for the subsets of members. Part (a), the uniqueness of the matroid and the definitions, where the
+    prose has the same argument as the first proof, use lemmas of Bases.lean. No construction of matroids from Mathlib
+    is used.'

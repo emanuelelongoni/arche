@@ -30,7 +30,7 @@ Rules for the body:
 | `hypotheses` | Each hypothesis of the statement proved, with `used_in`: the steps whose own argument uses it, directly or through a result the step cites. A hypothesis that is not used has `used_in: []` and a `note` saying so. | Steps exist; an unused hypothesis has a note. Needs `steps`. |
 | `techniques` | Each technique used: `atom`, `citation`, and `span`, which is `whole`, one step `[s3]`, or a range `[s1, s3]`. Spans may nest and overlap. | A span names real steps and a technique atom. |
 
-The usual parts of a proof are `idea`, `argument` and, where there is something to say, a last part `remarks` (what the proof did not use, how it compares with another, what it leaves open), which comes after the square. Step ids follow the order of the body, and a note or citation names a step by its id. A solution opens with a part `answer` that states the answer to every part of its problem; the argument follows.
+The usual parts of a proof are `idea`, `argument` and, where there is something to say, a last part `remarks` (what the proof did not use, how it compares with another, what it leaves open), which comes after the square. Step ids follow the order of the body, and a note or citation names a step by its id. A comparison may end with a part `reach`, with the title "How far it reaches", which says what else the idea proves; a part `stops`, "Where it stops", may follow it. The theorem's page shows both as a section of its own, and the rest of the comparison folded. A solution opens with a part `answer` that states the answer to every part of its problem; the argument follows.
 
 ## Techniques
 

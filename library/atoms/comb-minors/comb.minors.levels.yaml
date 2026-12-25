@@ -1,0 +1,23 @@
+id: comb.minors.levels
+kind: statement
+cluster: comb-minors
+status: draft
+title: Colouring by distance
+gist: A graph without the complete graph on m vertices as a minor can be coloured with a number of colours that depends
+  only on m.
+body: |-
+  Let $m\ge2$, and let $G$ be a graph of which the complete graph $K_m$ with $m$ vertices is not a minor. Then the vertices of $G$ can be coloured with $2^{m-2}$ colours such that neighbours have different colours.
+
+  For $m=2$ and $m=3$ the numbers $1$ and $2$ are best possible. For $m=4$ the theorem gives $4$ colours, and $3$ are enough [[comb.minors.hadwiger-four]]. For $m=5$ it gives $8$. No planar graph has the minor $K_5$, so it gives $8$ colours for planar graphs, where $4$ are enough.
+source:
+  path: docs/proposals/illuminating-proofs/records/2026-12-25-queue-one.md
+  original: true
+references: []
+requires:
+- atom: comb.minors.minor
+  capability: apply
+  reason: What a minor and its branch sets are.
+relations:
+- relation: same-idea-as
+  target: comb.minors.hadwiger-four
+  reason: Both bound the number of colours by a missing minor; this one works for every m and loses a factor.

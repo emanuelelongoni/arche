@@ -1,0 +1,99 @@
+# The mathematics that the reading states in its own prose and that no atom holds, with its certificates (R16).
+- id: m1
+  place: The opening
+  claim: >-
+    Of the nonempty words in two letters a, b with at most three letters there are 14. Up to the order of the letters 9 are left (the pairs (i,j) of numbers with
+    1 <= i + j <= 3). If repetitions are ignored too, exactly three are left, and the same three are left of all nonempty words of any length.
+  lean:
+    path: lean/Arche/Developments/NothingEqual/Claim1.lean
+    declaration: Arche.Developments.NothingEqual.Claim1.certificate
+    scope: 'All parts of the claim. Also proved: two words are equal in all commutative monoids exactly if they differ only in the order of the letters, and two nonempty
+      words are equal in all semilattices exactly if the same letters occur in them. So the numbers 14, 9 and 3 count what the laws leave.'
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m2
+  place: The pause on Z/2
+  claim: >-
+    For every group A in which xx = e for all x and every g in A there is exactly one homomorphism from Z/2 to A that sends 1 to g. In a group with an element g of
+    order 3 there is no homomorphism from Z/2 that sends 1 to g.
+  lean:
+    path: lean/Arche/Developments/NothingEqual/Claim2.lean
+    declaration: Arche.Developments.NothingEqual.Claim2.certificate
+    scope: 'All parts of the claim, for groups of any size. Also proved: Z/2 itself belongs to the class of the groups with xx = e.'
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m3
+  place: The pause on fields
+  claim: >-
+    There is no field that has a (unital ring) homomorphism both to the rational numbers and to Z/2. So no field has a homomorphism to every field.
+  lean:
+    path: lean/Arche/Developments/NothingEqual/Claim3.lean
+    declaration: Arche.Developments.NothingEqual.Claim3.certificate
+    scope: 'All parts of the claim, by the argument of the page with 1 + 1. Also proved: no field has a homomorphism to every field that is not isomorphic to it,
+      which is the question of the page about every other field.'
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m4
+  place: Problem "One key with one place"
+  claim: >-
+    The set of pairs (x,k), x in X and k = 0,1,2,..., with f(x,k) = (x,k+1) is free on the elements (x,0) in the class of all sets with a map to themselves: every
+    map from X to such an algebra extends to exactly one homomorphism. The pairs (x,k), k modulo 3, with f(x,k) = (x,k+1) are free on the (x,0) in the class of those
+    with f(f(f(y))) = y for all y; for n letters there are 3n elements. For the integers with f(a) = 2a + 1 there is exactly one homomorphism from {0,1,2,...} with
+    0 -> 5, and the sequences with a_0 = 5, a_(k+1) = 2 a_k + 1 are exactly these homomorphisms.
+  lean:
+    path: lean/Arche/Developments/NothingEqual/Claim4.lean
+    declaration: Arche.Developments.NothingEqual.Claim4.certificate
+    scope: All parts of the claim, for sets of letters of any size and algebras that may be empty. The case of one letter, the numbers 0, 1, 2, … with the generator
+      0, is stated separately.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m5
+  place: Problem "A law for all 2 x 2 matrices"
+  claim: >-
+    Let P be the ring of polynomials with integer coefficients in eight variables and X, Y the 2 x 2 matrices with these variables as entries. For matrices M, N over
+    a commutative ring R there is a ring homomorphism P -> R that maps X to M and Y to N entrywise, and it maps det(XY) to det(MN) and det(X)det(Y) to det(M)det(N).
+    If det(MN) = det(M)det(N) for all integer matrices M, N, then det(XY) = det(X)det(Y) in P (prove this implication from the assumption, through the fact that an
+    integer polynomial that vanishes at all integer places is zero), and so the equation holds over every commutative ring.
+  lean:
+    path: lean/Arche/Developments/NothingEqual/Claim5.lean
+    declaration: Arche.Developments.NothingEqual.Claim5.certificate
+    scope: All parts of the claim. The homomorphism is proved to be the only one with these values. The two implications are proved from their assumptions, and the
+      proof does not use that determinants are multiplicative.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m6
+  place: '"So one choice of values in one algebra decides"'
+  claim: >-
+    In every semilattice (associative, commutative, xx = x) one has (xy)(xz) = x(yz) for all x, y, z. There is a commutative monoid in which this fails for some x,
+    y, z.
+  lean:
+    path: lean/Arche/Developments/NothingEqual/Claim6.lean
+    declaration: Arche.Developments.NothingEqual.Claim6.certificate
+    scope: All parts of the claim. The commutative monoid is 0, 1, 2, … with addition, with x = 1 and y = z = 0. The insertion of the sets {x}, {y}, {z} is not part
+      of the claim.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer

@@ -1114,3 +1114,29 @@ if reading("dev.lin.annihilate.equation.one-more-than-itself"):
         x, y = P(0, b); f.text(x - 26, y + 2, "v − Pv", size=13)
         x, y = P(142, 0); f.text(x - 6, y + 20, "image", size=12)
         x, y = P(0, 104); f.text(x + 28, y + 8, "kernel", size=12)
+
+if reading("dev.lin.annihilate.own.four-zeros"):
+    # The equations between coefficients for size three, after multiplying: equal terms with opposite signs are joined.
+    with Fig("cancel", 164) as f:
+        rows = [("A³B₂", "", "A³"), ("A²B₁", "− A³B₂", "c₂A²"), ("AB₀", "− A²B₁", "c₁A"), ("", "− AB₀", "c₀I")]
+        X, Y = (40, 100, 180), lambda i: 24 + 34 * i
+        for i in range(3):
+            f.line(X[0] + 22, Y(i) + 2, X[1] - 4, Y(i + 1) - 16)
+        for i, (a, b, c) in enumerate(rows):
+            for x, s in zip((X[0], X[1], 142, X[2]), (a, b, "=", c)):
+                if s:
+                    f.text(x, Y(i), s, size=15)
+
+if reading("dev.lin.annihilate.nilpotent.hundredth-power"):
+    # The places that can hold a nonzero number in the powers of a strictly upper triangular matrix of size four.
+    with Fig("diagonals", 196) as f:
+        n, A = 4, [[int(j > i) for j in range(4)] for i in range(4)]
+        M = A
+        for k in range(1, 5):
+            x, y = 22 + 104 * ((k - 1) % 2), 18 + 92 * ((k - 1) // 2)
+            assert all((M[i][j] > 0) == (j >= i + k) for i in range(n) for j in range(n))
+            for i in range(n):
+                for j in range(n):
+                    f.dot(x + 18 * j, y + 16 * i, r=3.6 if M[i][j] else 1.2)
+            f.text(x + 27, y + 72, "A" + "⁰¹²³⁴"[k] if k > 1 else "A", size=13)
+            M = [[sum(M[i][l] * A[l][j] for l in range(n)) for j in range(n)] for i in range(n)]

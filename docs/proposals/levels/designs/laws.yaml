@@ -9,6 +9,7 @@ readings:
   - id: words-with-values
     question: What does a formula need besides its symbols?
     role: spine
+    exists: dev.alg.laws.unique-reading.open-places
     answer: >-
       Only the number of places of each symbol, if symbols are written before their arguments. Counting the places that are still open shows where each argument ends, so a term can be read in only one way and has one value. The values of all terms at some elements are exactly
       what these elements generate.
@@ -35,6 +36,7 @@ readings:
   - id: what-a-law-survives
     question: Which statements pass from an algebra to its parts, images and products?
     role: spine
+    exists: dev.alg.laws.preserved.none-and-some
     answer: >-
       Every identity does. In a subalgebra it speaks of fewer elements, in an image the values can be lifted, and in a product everything happens in each component. A rule with a hypothesis, such as cancellation, can be lost in an image, because the
       hypothesis need not lift.
@@ -64,6 +66,7 @@ readings:
   - id: nothing-equal-without-reason
     question: What is the freest algebra with given laws?
     role: spine
+    exists: dev.alg.laws.free-unique.nothing-equal-without-reason
     answer: >-
       The one in which two terms are equal only if the laws make them equal in every algebra. Its generators can be sent anywhere, and everything else follows. This determines it, however it is built: as words, as polynomials, as finite sets, or as terms modulo laws.
     opening: >-
@@ -90,6 +93,7 @@ readings:
   - id: count-the-generators
     question: Can one see how many generators a free algebra has?
     role: tangent
+    exists: dev.alg.laws.rank.one-equals-two
     answer: >-
       Yes, if one member of the class is finite and has at least two elements: count the homomorphisms into it. Without such a member it can happen that the free algebras on one and on two elements are the same.
     opening: >-
@@ -112,6 +116,7 @@ readings:
   - id: what-follows
     question: How does one show that an equation does not follow?
     role: spine
+    exists: dev.alg.laws.derivation.rock-scissors-paper
     answer: >-
       By one algebra in which the given equations hold and this one fails. Such an algebra always exists if the equation cannot be derived: the terms modulo derivable equality are one. So derivation and counterexample cover all cases, although nothing says in advance which one to look for.
     opening: >-
@@ -137,6 +142,7 @@ readings:
   - id: compose-from-few
     question: Which operations can be composed from given ones?
     role: tangent
+    exists: dev.alg.laws.boolean-operations.box-of-gates
     answer: >-
       Those that are values of terms. With $n$ places they form the free algebra on $n$ elements of the laws of this one algebra. For zero and one a single operation gives everything, and minimum with maximum gives exactly the maps that respect the order and are not constant.
     opening: >-

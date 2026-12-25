@@ -315,3 +315,40 @@ flat = []
 for part in tree(62, 14, 1, ("1987", "6", "13")) + tree(194, 14, -1, ("1987", "6", "13")):
     flat.extend(part if isinstance(part, list) else [part])
 write("brackets", 118, flat)
+
+# ------------------------------------------------ What does a product look like in twelve places?
+reading("dev.cat.product-examples.slice.twelve-places")
+
+IL, IR, IT, IB = 86, 170, 24, 96
+write("square", 124, [dot("a", x, y) for x in (IL, IR) for y in (IT, IB)], arrow((IL, IB), (IR, IT), 11, "x"),
+      T(IL - 12, IB + 5, "(0, 0)", an="end", size=13), T(IR + 12, IB + 5, "(1, 0)", an="start", size=13), T(IL - 12, IT + 5, "(0, 1)", an="end", size=13), T(IR + 12, IT + 5, "(1, 1)", an="start", size=13))
+
+# Two red and three blue gloves above, four red ones and a blue one below.
+top, low = [("a", 40), ("a", 84), ("c", 158), ("c", 194), ("c", 230)], [("a", 14), ("a", 46), ("a", 78), ("a", 110), ("c", 194)]
+write("gloves", 116, [line("h", (x, 24), (u, 92)) for c, x in top for d, u in low if c == d], [dot(c, x, 24, 6) for c, x in top], [dot(c, x, 92, 6) for c, x in low])
+
+BOW = {"a": (86, 96), "b": (170, 96), "c": (86, 24), "d": (170, 24)}
+write("bow", 124, [arrow(BOW[s], BOW[t], 11) for s in "ab" for t in "cd"], [dot("a", *p) for p in BOW.values()],
+      [T(x + (-18 if x < 128 else 18), y + 5, it(s)) for s, (x, y) in BOW.items()])
+
+# ------------------------------------------------ What can a pair encode?
+reading("dev.cat.pairing.cantor.one-number-two-answers")
+
+GX, GY = [58 + 40 * m for m in range(5)], [138 - 30 * n for n in range(5)]
+parts = [line("h", (GX[0], GY[d]), (GX[d], GY[0])) for d in range(1, 5)]
+for d in range(5):
+    parts += [[box(GX[m] - 11, GY[d - m] - 10, 22, 20, "wash", 3), T(GX[m], GY[d - m] + 5, d * (d + 1) // 2 + m, size=13)] for m in range(d + 1)]
+flat = []
+for part in parts:
+    flat.extend(part if isinstance(part, list) else [part])
+write("grid", 178, flat, [T(x, 168, m, "faint", size=12) for m, x in enumerate(GX)], [T(24, y + 4, n, "faint", size=12) for n, y in enumerate(GY)], T(242, 168, it("m")), T(8, 22, it("n")))
+
+
+def crossing(x):
+    return [line("l", (x, 30), (x + 34, 74)), line("l", (x, 74), (x + 34, 30))]
+
+
+write("cross", 104, line("l", (4, 30), (18, 30)), job(31, 30, "f"), line("l", (44, 30), (58, 30)), line("l", (4, 74), (18, 74)), job(31, 74, "g"), line("l", (44, 74), (58, 74)), crossing(58),
+      arrow((90, 30), (110, 30), 2), arrow((90, 74), (110, 74), 2), T(128, 57, "="),
+      line("l", (146, 30), (160, 30)), line("l", (146, 74), (160, 74)), crossing(160), line("l", (194, 30), (206, 30)), line("l", (194, 74), (206, 74)), job(219, 30, "g"), job(219, 74, "f"),
+      arrow((232, 30), (254, 30), 2), arrow((232, 74), (254, 74), 2))

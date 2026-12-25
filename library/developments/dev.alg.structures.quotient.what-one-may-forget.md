@@ -40,7 +40,7 @@ You may have been here before, when [the blocks of a group were multiplied](/rea
 :::atom alg.universal.variety | Congruences
 A *congruence* on an algebra $A$ is an equivalence relation $\sim$ on $A$ such that for every key $s$:
 
-$$\text{if } a_1 \sim b_1, \dots, a_n \sim b_n, \text{ then } s(a_1, \dots, a_n) \sim s(b_1, \dots, b_n) .$$
+$$\begin{aligned} &\text{if } a_1 \sim b_1, \dots, a_n \sim b_n, \\ &\text{then } s(a_1, \dots, a_n) \sim s(b_1, \dots, b_n) . \end{aligned}$$
 :::
 
 Related inputs give related outputs. This is what the wish demands, and it is also all that is needed.

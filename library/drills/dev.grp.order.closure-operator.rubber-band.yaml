@@ -1,0 +1,201 @@
+owner: dev.grp.order.closure-operator.rubber-band
+piles:
+- name: family
+  title: Is there a smallest one?
+  show: 2
+  place: after the converse
+  note: '*Two questions.* Does the whole set belong to the family? Is the intersection of members always a member, also
+    of infinitely many?'
+  items:
+  - id: dev.grp.order.closure-operator.rubber-band/smallest-member-around
+    marks: {purpose: recognise-closure-family, capability: apply, about: [grp.order.intersection-structure], needs: [],
+      world: the plane, load: 2, belief: 'If there are members around each set, there is a smallest one.'}
+    form: choice
+    many: true
+    question: Which of these families of subsets of the plane have the following property? For each subset $A$ of the plane
+      there is a member that contains $A$ and is contained in every other member that contains $A$.
+    options:
+    - the empty set, the single points, the straight lines and the whole plane
+    - the sets with at most two points, and the whole plane
+    - the infinite sets
+    - the sets that contain the origin
+    - the sets that do not contain the origin
+    notes:
+    - ''
+    - ''
+    - Take one point for $A$.
+    - ''
+    - Take the origin for $A$.
+    answer:
+    - 0
+    - 1
+    - 3
+    explanation: 'The whole plane must be a member, and intersections of members must be members. Two lines meet in a point
+      or not at all, or they are equal. The intersection of a set with at most two points and another set has at most two
+      points. If all sets contain the origin, so does the intersection. But two infinite sets can meet in one point: around
+      $\{p\}$ there is no smallest infinite set. In the last family no member contains the origin, so there is none around
+      a set that contains it.'
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/RubberBand.lean
+      declaration: Arche.Drills.Items.RubberBand.smallest_member_around
+      scope: 'In the first, second and fourth family there is a smallest member around every subset of the plane, in the
+        other two not. Also proved: such members exist around every subset exactly when the plane and all intersections
+        of members belong to the family; two different lines share at most one point; around no single point is there a
+        smallest infinite set, and for each point two infinite sets have only this point in common.'
+  - id: dev.grp.order.closure-operator.rubber-band/how-many-families
+    marks: {purpose: recognise-closure-family, capability: apply, about: [grp.order.intersection-structure], needs: [],
+      world: small sets, load: 2, belief: Every choice of subsets is allowed.}
+    form: numbers
+    question: A family of subsets of $X$ shall contain $X$ itself and with any two members their intersection. How many
+      such families are there?
+    rows:
+    - if $X$ has one element
+    - if $X$ has two elements
+    answer:
+    - 2
+    - 7
+    explanation: 'If $X$ has one element, then $X$ belongs to the family, and $\varnothing$ may belong to it or not. If
+      $X = \{a, b\}$, then $X$ belongs to it, and one chooses some of $\varnothing$, $\{a\}$, $\{b\}$. Of the $8$ choices
+      only one is forbidden: $\{a\}$ and $\{b\}$ without $\varnothing$.'
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/RubberBand.lean
+      declaration: Arche.Drills.Items.RubberBand.how_many_families
+      scope: 'There are 2 families for every set with one element and 7 for every set with two. Also proved: which two they
+        are in the first case, that 8 families contain X in the second, and that the only one of these excluded is the one
+        with {a} and {b} and without the empty set.'
+- name: operator
+  title: Is it a closure?
+  show: 2
+  place: after the example with theories
+  note: '*Three tests.* Does the set stay inside its closure? Does the closure of a larger set contain the closure of the
+    smaller one? Does nothing happen the second time?'
+  items:
+  - id: dev.grp.order.closure-operator.rubber-band/which-maps-close
+    marks: {purpose: test-closure-operator, capability: apply, about: [grp.order.closure-operator], needs: [], world: whole
+        numbers, load: 1, belief: Every map that makes sets larger is a closure.}
+    form: choice
+    many: true
+    question: A map $c$ on the subsets of $\mathbb{Z}$ is a *closure operator* if for all $A$ and $B$ we have $A \subseteq
+      c(A)$ and $c(c(A)) = c(A)$, and if $A \subseteq B$ gives $c(A) \subseteq c(B)$. Which of these maps are closure operators?
+    options:
+    - $c(A) = A \cup \{0\}$
+    - $c(A)$ consists of all $a$ and all $-a$ with $a$ in $A$
+    - $c(A)$ consists of all $a$ and all $a + 1$ with $a$ in $A$
+    - $c(A) = \mathbb{Z} \setminus A$
+    - $c(A) = A$ if $A$ is finite, and $c(A) = \mathbb{Z}$ otherwise
+    - $c(A)$ consists of the even numbers in $A$
+    notes:
+    - ''
+    - ''
+    - Apply it twice to $\{0\}$.
+    - Is $A$ inside?
+    - ''
+    - Is $A$ inside?
+    answer:
+    - 0
+    - 1
+    - 4
+    explanation: The first adds $0$, and the second time $0$ is there. The second adds to each number its negative, and
+      then nothing new comes. In the fifth a finite set stays, and an infinite one becomes everything. A set that contains
+      an infinite one is infinite too. The third gives $\{0, 1\}$ for $\{0\}$ and $\{0, 1, 2\}$ the second time. For $\{0\}$
+      the fourth does not even contain $0$. The last one loses the odd numbers of $A$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/RubberBand.lean
+      declaration: Arche.Drills.Items.RubberBand.which_maps_close
+      scope: 'The first, second and fifth map have the three properties, and the other three do not. Also proved: the sets
+        {0, 1} and {0, 1, 2} for the third map, that the fourth contains no nonempty A, and that the last loses every odd
+        number of A.'
+  - id: dev.grp.order.closure-operator.rubber-band/two-sets-with-one-closure
+    marks: {purpose: test-closure-operator, capability: recognise, about: [grp.order.closure-operator], needs: [], world: any,
+      load: 2, belief: Sets with the same closure have much in common.}
+    form: choice
+    many: true
+    question: A map $c$ on the subsets of $X$ satisfies $A \subseteq c(A)$ and $c(c(A)) = c(A)$ for all $A$, and $A \subseteq
+      B$ gives $c(A) \subseteq c(B)$. Let $A$ and $B$ be subsets with $c(A) = c(B)$. What is then sure?
+    options:
+    - $c(A \cup B) = c(A)$
+    - $c(A \cap B) = c(A)$
+    - $A \subseteq c(B)$
+    - $A \subseteq B$ or $B \subseteq A$
+    notes:
+    - ''
+    - Take the span of a number in $\mathbb{R}$.
+    - ''
+    - Take the span of a number in $\mathbb{R}$.
+    answer:
+    - 0
+    - 2
+    explanation: 'Since $A \subseteq c(A) = c(B)$ and $B \subseteq c(B)$, the union lies in $c(B)$. Then $c(A \cup B) \subseteq
+      c(c(B)) = c(B)$, and the other inclusion holds because $B \subseteq A \cup B$. For the second take the linear span
+      in $\mathbb{R}$: $\{1\}$ and $\{2\}$ have the same span, and their intersection is empty. In the same example neither
+      of the two sets contains the other.'
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/RubberBand.lean
+      declaration: Arche.Drills.Items.RubberBand.two_sets_with_one_closure
+      scope: The first and the third statement hold for every closure operator on every set and all A and B with the same
+        closure. The second and the fourth are false for the linear span in the real numbers, with A = {1} and B = {2}.
+- name: union
+  title: Together and apart
+  show: 2
+  place: after the remark on limits
+  note: '*Look for something that needs both.* If each new element is there because of a single old one, closing a union
+    brings nothing extra.'
+  items:
+  - id: dev.grp.order.closure-operator.rubber-band/two-subgroups-of-twelve
+    marks: {purpose: close-a-union, capability: apply, about: [grp.order.false-closure-of-union], needs: [], world: remainders,
+      load: 1, belief: The union of two subgroups is a subgroup.}
+    form: numbers
+    question: In $\mathbb{Z}/12$, the remainders modulo $12$ with addition, let $A$ be the set of the multiples of $4$ and
+      $B$ the set of the multiples of $6$. How many elements has each of these sets?
+    rows:
+    - $A \cap B$
+    - $A \cup B$
+    - the smallest subgroup that contains $A$ and $B$
+    answer:
+    - 1
+    - 4
+    - 6
+    explanation: $A = \{0, 4, 8\}$ and $B = \{0, 6\}$. They share $0$, and the union is $\{0, 4, 6, 8\}$. A subgroup that
+      contains $4$ and $6$ contains $6 - 4 = 2$, and so all six even remainders. These are a subgroup.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/RubberBand.lean
+      declaration: Arche.Drills.Items.RubberBand.two_subgroups_of_twelve
+      scope: 'The three numbers. Also proved: the elements of all the sets that the explanation names, that every subgroup
+        with 4 and 6 contains 2, and that the smallest one consists of the six even remainders.'
+  - id: dev.grp.order.closure-operator.rubber-band/when-one-is-enough
+    marks: {purpose: close-a-union, capability: recognise, about: [grp.order.false-closure-of-union], needs: [], world: any,
+      load: 2, belief: Closing a union is the same as closing the parts.}
+    form: choice
+    many: true
+    question: For which of these closures is $c(A \cup B) = c(A) \cup c(B)$ for all subsets $A$ and $B$?
+    options:
+    - 'on $\mathbb{N}$: $c(A) = A \cup \{0\}$'
+    - 'on $\mathbb{R}$: all numbers that lie between two elements of $A$, these included'
+    - 'on $\mathbb{N}$: all numbers that are at least as large as some element of $A$'
+    - 'on a set $X$ with a map $f : X \to X$: all $a, f(a), f(f(a)), \dots$ with $a$ in $A$'
+    - 'on $\mathbb{R}^2$: the subspace that is spanned by $A$'
+    notes:
+    - ''
+    - Take $\{0\}$ and $\{1\}$.
+    - ''
+    - ''
+    - Take two vectors that do not lie on one line through $0$.
+    answer:
+    - 0
+    - 2
+    - 3
+    explanation: In the first, third and fourth each new element is there because of one element of $A$, or without any
+      reason from $A$. In the second the closure of $\{0\} \cup \{1\}$ contains $\frac12$, and in the last one the closure
+      of $\{(1, 0)\} \cup \{(0, 1)\}$ contains $(1, 1)$. Both need two old elements together.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/RubberBand.lean
+      declaration: Arche.Drills.Items.RubberBand.when_one_is_enough
+      scope: 'The first, third and fourth closure satisfy the equation for all A and B, the fourth for every set X and every
+        map f; the other two do not. Also proved: all five are closure operators, the examples 1/2 and (1, 1), and that
+        a closure respects unions whenever each element of it is there because of one element of A or lies in a fixed set.'

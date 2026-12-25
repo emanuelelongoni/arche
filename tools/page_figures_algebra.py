@@ -55,9 +55,45 @@ with Fig("places", 158) as f:
 # Exchanging 1 and 2 leaves the permutation that moves nothing, and exchanges the two orders.
 with Fig("rename-two", 150) as f:
     f.box(14, 20, 100, 92, "wash", 12); f.box(142, 20, 100, 92, "wash", 12)
-    f.dot(64, 46, "a"); f.loop(64, 46); f.dot(64, 90, "b"); f.loop(64, 90)
+    f.dot(40, 46, "a"); f.loop(40, 46); f.dot(40, 90, "b"); f.loop(40, 90)
     f.dot(192, 46, "a"); f.dot(192, 90, "b")
     f.arrow(192, 46, 192, 90, -16); f.arrow(192, 90, 192, 46, -16)
-    f.text(76, 50, "identity", "start", 11); f.text(76, 94, "(1 2)", "start", 11)
+    f.text(54, 50, "identity", "start", 11); f.text(54, 94, "(1 2)", "start", 11)
     f.text(180, 50, "1, 2", "end", 11); f.text(180, 94, "2, 1", "end", 11)
     f.text(64, 134, "permutations"); f.text(192, 134, "orders")
+
+# Three keys, four doors: which key opens which door. Every column has a full dot, no row is full.
+with Fig("keys", 150) as f:
+    opens = [{1, 2}, {2, 3}, {3, 4}]
+    assert set.union(*opens) == {1, 2, 3, 4} and all(len(o) < 4 for o in opens)
+    assert opens[0] | opens[2] == {1, 2, 3, 4}
+    for d in range(1, 5):
+        f.text(66 + 40 * (d - 1), 20, str(d))
+    f.text(24, 20, "doors", size=11)
+    for k, o in enumerate(opens):
+        y = 48 + 36 * k
+        f.box(46, y - 15, 160, 30, "wash" if k != 1 else "l", 15)
+        f.text(24, y + 4, ("first", "second", "third")[k], size=11)
+        for d in range(1, 5):
+            f.dot(66 + 40 * (d - 1), y, "a" if d in o else "c", 5 if d in o else 4)
+
+# The four maps from two doors to two keys. The first and the last are constant.
+with Fig("four-maps", 104) as f:
+    for i, g in enumerate([(0, 0), (0, 1), (1, 0), (1, 1)]):
+        x0 = 12 + 62 * i
+        constant = g[0] == g[1]
+        f.box(x0, 10, 48, 62, "wash" if constant else "l", 9)
+        for d in (0, 1):
+            f.line(x0 + 13 + 22 * d, 26, x0 + 13 + 22 * g[d], 56)
+        for d in (0, 1):
+            f.dot(x0 + 13 + 22 * d, 26, "c", 4); f.dot(x0 + 13 + 22 * d, 56, "a" if d in g else "c", 4)
+        f.text(x0 + 24, 90, " ".join(f"_{'pq'[g[d]]}_{'₁₂'[d]}" for d in (0, 1)), size=12)
+
+# The six products of 1, s, s^2 (s = cube root of 2) with 1, r (r = square root of 2).
+with Fig("six-products", 136) as f:
+    names = [["1", "∛2", "∛4"], ["√2", "√2 ∛2", "√2 ∛4"]]
+    for j, row in enumerate(names):
+        f.box(10, 14 + 56 * j, 236, 44, "wash", 14)
+        for i, s in enumerate(row):
+            f.dot(50 + 78 * i, 28 + 56 * j, KIND[j], 4.6); f.text(50 + 78 * i, 49 + 56 * j, s)
+    f.text(128, 130, "2 · 3 = 6", size=12)

@@ -1,0 +1,222 @@
+owner: logic.sentences.quantifiers
+piles:
+- name: read
+  title: Who is named first?
+  show: 3
+  place: after the table of doors and keys
+  note: '*Read from left to right.* What is named later may depend on what was named before. Say to yourself who has to
+    move first, and whether they already know the other’s move.'
+  items:
+  - id: logic.sentences.quantifiers/divisible
+    marks: {purpose: read-the-order, capability: recognise, about: [logic.sentences.quantifiers], needs: [], world: integers,
+      load: 2, belief: The order of the two makes no difference.}
+    form: choice
+    many: true
+    question: The numbers $x$ and $y$ run through $1, 2, 3, 4, 5, 6$. Which of these sentences are true?
+    options:
+    - For every $y$ there is an $x$ that is a multiple of $y$.
+    - There is an $x$ that is a multiple of every $y$.
+    - For every $x$ there is a $y$ such that $x$ is a multiple of $y$.
+    - There is a $y$ such that every $x$ is a multiple of $y$.
+    notes:
+    - ''
+    - The smallest number that is a multiple of all six is $60$.
+    - ''
+    - ''
+    answer:
+    - 0
+    - 2
+    - 3
+    explanation: For the first take $x = y$. For the second one would need a multiple of all six numbers, and the smallest
+      one is $60$. For the third and the fourth $y = 1$ serves for every $x$. The third follows from the fourth.
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/EveryAndSome.lean
+      declaration: Arche.Drills.Items.EveryAndSome.divisible
+      scope: To be written.
+  - id: logic.sentences.quantifiers/how-many-primes
+    marks: {purpose: size-of-the-bunch, capability: apply, about: [logic.sentences.quantifiers], needs: [], world: integers,
+      load: 2, belief: 'Either one serves for all, or each needs its own.'}
+    form: numbers
+    question: A prime number $p$ *opens* a number if $p$ divides it. How many prime numbers does one need at least, so that
+      each of the given numbers is opened by one of them?
+    rows:
+    - $2, 3, 4, 5, 6, 7, 8, 9, 10$
+    - $2, 4, 6, 8, 10, 12, 14, 16$
+    - $6, 10, 15$
+    answer:
+    - 4
+    - 1
+    - 2
+    explanation: The primes $2, 3, 5, 7$ are themselves among the numbers from $2$ to $10$, and each is opened only by itself.
+      These four open the others too. The even numbers are all opened by $2$. In the last row $2$ opens $6$ and $10$, and
+      one more is needed for $15$, either $3$ or $5$. No single prime divides all three.
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/EveryAndSome.lean
+      declaration: Arche.Drills.Items.EveryAndSome.how_many_primes
+      scope: To be written.
+  - id: logic.sentences.quantifiers/no-children
+    marks: {purpose: nothing-to-check, capability: explain, about: [logic.sentences.quantifiers], needs: [], world: everyday,
+      load: 1, belief: A sentence about nothing is false.}
+    form: yesno
+    question: Somebody has no children. Is the sentence “every child of this person speaks Latin” true?
+    answer: true
+    explanation: It would be false only if there were a child of this person who does not speak Latin. There is none. For
+      the same reason “no child of this person speaks Latin” is true as well. The two do not contradict each other. Together
+      they say that there are no children.
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/EveryAndSome.lean
+      declaration: Arche.Drills.Items.EveryAndSome.no_children
+      scope: To be written.
+- name: swap
+  title: May one exchange them?
+  show: 4
+  place: after the pause on the bunch of keys
+  note: '*Two reasons are needed.* Ask first whether finitely many choices are enough. Then ask whether two choices can
+    be replaced by one that serves wherever either of them did.'
+  items:
+  - id: logic.sentences.quantifiers/enough-to-swap
+    marks: {purpose: when-to-swap, capability: recognise, about: [logic.sentences.quantifiers], needs: [], world: integers,
+      load: 2, belief: For finitely many cases the order does not matter.}
+    form: choice
+    many: true
+    question: For every element $y$ of a non-empty set $Y$ there is a number $x \in \lbrace 1, 2, 3, \dots \rbrace$ with
+      $W(x, y)$. Which additional assumptions are enough to conclude that one $x$ serves for every $y$?
+    options:
+    - $Y$ is finite.
+    - $Y$ is finite, and if $x$ serves for $y$, so does every larger number.
+    - $Y$ has exactly one element.
+    - If $x$ serves for $y$, so does every larger number.
+    notes:
+    - Let $Y = \lbrace 1, 2 \rbrace$, and let only the number $y$ serve for $y$.
+    - ''
+    - ''
+    - Let $W(x, y)$ say $x \ge y$, where $y$ runs through all numbers.
+    answer:
+    - 1
+    - 2
+    explanation: If $Y$ is finite, there is a largest among finitely many chosen numbers, and in the second case it serves
+      for all. If $Y$ has one element, there is nothing to exchange. For the first take $Y = \lbrace 1, 2 \rbrace$ and let
+      $W(x, y)$ say $x = y$. For the fourth let $Y$ consist of all numbers and let $W(x, y)$ say $x \ge y$.
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/EveryAndSome.lean
+      declaration: Arche.Drills.Items.EveryAndSome.enough_to_swap
+      scope: To be written.
+  - id: logic.sentences.quantifiers/smallest-delta
+    marks: {purpose: when-to-swap, capability: explain, about: [logic.sentences.quantifiers], needs: [real-numbers], world: real
+        numbers, load: 2, belief: One can always take the smallest of the chosen numbers.}
+    form: fault
+    question: 'Someone claims: *for every real number $a > 0$ there is a $d > 0$ with $d < a$. So there is one $d > 0$ that
+      is smaller than every $a > 0$.* Which is the first line of the argument that does not follow?'
+    lines:
+    - For each $a > 0$ choose $d_a > 0$ with $d_a < a$, for example $\tfrac{a}{2}$.
+    - Let $d$ be the smallest of all these $d_a$.
+    - Then $d$ is one of the $d_a$, so $d > 0$.
+    - For every $a$ we have $d \le d_a < a$. So $d$ serves for every $a$.
+    answer: 1
+    explanation: Infinitely many positive numbers need not have a smallest one. Here the numbers $\tfrac{a}{2}$ take every
+      positive value, so there is none. For finitely many $a$ the argument would be right.
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/EveryAndSome.lean
+      declaration: Arche.Drills.Items.EveryAndSome.smallest_delta
+      scope: To be written.
+  - id: logic.sentences.quantifiers/count-the-tables
+    marks: {purpose: count-both-sentences, capability: apply, about: [logic.sentences.quantifiers], needs: [], world: tables,
+      load: 3, belief: The two sentences differ only for large sets.}
+    form: numbers
+    question: There are two keys and two doors. For each key and each door it is noted whether the key opens the door. There
+      are $16$ possible tables. In how many of them is the sentence true?
+    rows:
+    - Every door is opened by some key.
+    - Some key opens every door.
+    answer:
+    - 9
+    - 7
+    explanation: 'For the first, each door is opened by the first key, the second or both: $3$ possibilities for each door,
+      so $3 \cdot 3$. For the second, a given key opens both doors in $4$ tables. Both keys do so in one, so there are $4
+      + 4 - 1$. In the two remaining tables each key opens one door, and not the same one.'
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/EveryAndSome.lean
+      declaration: Arche.Drills.Items.EveryAndSome.count_the_tables
+      scope: To be written.
+  - id: logic.sentences.quantifiers/terms
+    marks: {purpose: terms-are-maps, capability: apply, about: [logic.sentences.quantifiers], needs: [], world: tables,
+      load: 2, belief: One multiplies out bracket by bracket and gets as many terms as there are keys.}
+    form: numbers
+    question: There are $3$ doors and $2$ keys. “Every door is opened by some key” is an “and” of three brackets, one for
+      each door, and each bracket is an “or” of two. Multiply it out into an “or” of “and”s, without leaving anything out.
+    rows:
+    - terms of the long “or”
+    - parts in each term
+    - terms that take the same key each time
+    answer:
+    - 8
+    - 3
+    - 2
+    explanation: 'A term takes one key from each of the three brackets: $2 \cdot 2 \cdot 2$ terms, each with three parts.
+      They are the maps from the doors to the keys. The two terms that take the same key everywhere are the constant maps,
+      and together they say that there is a master key.'
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/EveryAndSome.lean
+      declaration: Arche.Drills.Items.EveryAndSome.terms
+      scope: To be written.
+- name: deny
+  title: Say the opposite
+  show: 2
+  place: after the denial of a limit
+  note: '*What would convince you?* Ask what somebody would have to show you, to prove that the sentence is false. The denial
+    says that this exists, and no more.'
+  items:
+  - id: logic.sentences.quantifiers/dark-window
+    marks: {purpose: deny-from-left-to-right, capability: apply, about: [logic.sentences.quantifiers], needs: [], world: everyday,
+      load: 2, belief: The denial says that the opposite holds everywhere.}
+    form: choice
+    question: 'What is the denial of: *in every town there is a house in which every window is lit*?'
+    options:
+    - In every town every house has a dark window.
+    - There is a town in which no window is lit.
+    - There is a town in which every house has a dark window.
+    - There is a town with a house that has a dark window.
+    notes:
+    - One such town would be enough.
+    - This is more than the denial says.
+    - ''
+    - This does not contradict the sentence. The same town may have another house in which every window is lit.
+    answer: 2
+    explanation: 'Turn over from left to right: *there is* a town in which for *every* house *there is* a window that is
+      not lit. The first claims too much. The second allows lit windows in no house at all, which is more than needed. The
+      last can be true together with the sentence itself.'
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/EveryAndSome.lean
+      declaration: Arche.Drills.Items.EveryAndSome.dark_window
+      scope: To be written.
+  - id: logic.sentences.quantifiers/not-to-zero
+    marks: {purpose: deny-from-left-to-right, capability: apply, about: [logic.sentences.quantifiers], needs: [real-numbers],
+      world: sequences, load: 3, belief: A sequence that does not tend to $0$ stays away from $0$.}
+    form: choice
+    question: What does it say that a sequence of real numbers $a_1, a_2, \dots$ does *not* tend to $0$?
+    options:
+    - There are $\varepsilon > 0$ and $N$ such that $|a_n| \ge \varepsilon$ for every $n \ge N$.
+    - There is $\varepsilon > 0$ such that for every $N$ there is $n \ge N$ with $|a_n| \ge \varepsilon$.
+    - For every $\varepsilon > 0$ and every $N$ there is $n \ge N$ with $|a_n| \ge \varepsilon$.
+    - For every $\varepsilon > 0$ there is $N$ such that $|a_n| \ge \varepsilon$ for every $n \ge N$.
+    notes:
+    - This says that the sequence stays away. Look at $0, 1, 0, 1, \dots$
+    - ''
+    - This says that the sequence is unbounded. Look at $1, 1, 1, \dots$
+    - This says that $|a_n|$ grows beyond every bound. Look at $1, 1, 1, \dots$
+    answer: 1
+    explanation: 'Turn over: $\exists \varepsilon > 0 \; \forall N \; \exists n \ge N \; |a_n| \ge \varepsilon$. The sequence
+      $0, 1, 0, 1, \dots$ does not tend to $0$, and it returns to $0$ again and again.'
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/EveryAndSome.lean
+      declaration: Arche.Drills.Items.EveryAndSome.not_to_zero
+      scope: To be written.

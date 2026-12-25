@@ -1,0 +1,116 @@
+id: tech.correct-it-by-a-known-element
+kind: technique
+cluster: techniques
+status: draft
+title: Correct it by a known element
+gist: Say by how much a thing misses a good position, make up for it with a known thing, use what holds there, and undo
+  it.
+body: |-
+  *What one sees*
+
+  There is a theorem for things in a good position: for matrices of determinant $1$, for motions that keep a point, for functions with equal values at both ends. The thing at hand is not in this position. But one can say exactly by how much it misses it, for example by the number $\det A$, or by the vector from $O$ to $f(O)$.
+
+  *The move*
+
+  (a) Name the good position and the theorem that holds there.
+
+  (b) Say by how much the thing misses the position. This should be a number, a vector, a sign, or something else that one understands.
+
+  (c) Find a known thing that misses the position by just as much. Combine the two so that the misses cancel: multiply by the inverse, subtract, compose.
+
+  (d) Use the theorem.
+
+  (e) Undo the correction, and say what it does to the conclusion.
+
+  The hard step is (c). The correcting thing must be simple enough that (e) is easy, and it must not spoil what one wants to keep. To find it, look for the simplest thing that has the given miss.
+
+  *The same move in different places*
+
+  | | The good position | How far one is from it | The correction |
+  |---|---|---|---|
+  | [[grp.linear.row-reduction-in-gl.proof-divide-by-the-determinant-matrix|Invertible matrices as products of simple ones]] | determinant $1$ | $\det A$ | divide by the diagonal matrix with entries $1,\ldots,1,\det A$ |
+  | [[ana.deriv.mean-value.proof|The slope of a chord occurs as a derivative]] | $f(a)=f(b)$ | $f(b)-f(a)$ | combine $f$ with a multiple of $t$ |
+  | [[geo.affine.group.proof|Affine maps of a space]] | the point $O$ stays | the vector from $O$ to $f(O)$ | move back by this vector |
+  | [[nt.ideals.five.proof|Is $p$ or $2p$ of the form $x^2+5y^2$?]] | an ideal with one generator | its class, one of two | if needed, multiply by the ideal of norm $2$ |
+  | [[cat.natural.connected-groupoid.proof|Arrows in a connected groupoid]] | a loop at $a$ | its two ends $x$ and $y$ | go from $a$ to $x$ first, and from $y$ back to $a$ last |
+  | [[prob.gaussian.conditioning.proof|The law of $X$ when $Y$ is known, for a Gaussian vector $(X,Y)$]] | independent of $Y$ | the covariance with $Y$ | subtract a linear function of $Y$ |
+
+  In each row the correction is taken from a small family that is completely understood: diagonal matrices, straight lines, translations, one ideal, chosen paths, linear functions. It contains a member for each way to miss the position. So a general thing is a thing in good position together with a correction.
+
+  The second row shows the undoing well. A straight line has the same slope everywhere. So a place where the corrected function has the slope $0$ is a place where $f$ has the slope of the chord.
+
+  *Where it fails*
+
+  *Every correction may spoil something else.* Let $x=(1\,2\,3)$ and $y=(1\,3\,2)$. One wants an even permutation $\sigma$ with $\sigma x\sigma^{-1}=y$. The odd one $(2\,3)$ is found at once. To correct it one needs an odd permutation that commutes with $x$. With five points there is one, $(4\,5)$. With four points only $e$, $x$ and $x^{-1}$ commute with $x$, and all three are even. Step (c) fails, and no even $\sigma$ exists. See [[grp.permutations.false-3-cycles-conjugate-in-every-an.witness]].
+
+  *The known things may not reach every miss.* In a finite group $G$ let $P$ be a Sylow subgroup of a subgroup $H$. If $H$ is normal, each $g$ can be corrected by an element of $H$ until it carries $P$ to itself. In $S_3$ take $H=P=\{e,(1\,2)\}$, which is not normal. The element $(1\,3)$ carries $P$ to $\{e,(2\,3)\}$. This is not a subgroup of $H$, and no element of $H$ brings it back. So the subgroup $H$ is too small a family for step (c). See [[grp.sylow.false-frattini-without-normality.witness]].
+
+  *Not the same*
+
+  Ask who chooses the second thing. If it is another solution of the same problem, see [[tech.look-at-the-difference]]. If you choose it, you correct. If you change only the basis or the names, and not the thing, see [[tech.choose-coordinates-that-fit]].
+
+  *Try it*
+
+  - [[lin.dual.hyperplane]], part (b): two linear functionals, both different from $0$, with the same kernel are multiples of each other. What must be subtracted from $v$ so that it falls into the kernel?
+  - [[ring.localisation.pid]], part (a): an ideal of fractions has one generator if the ideals of the ring do. In which position does a fraction cause no trouble?
+  - [[ana.approx.interpolation]]: how large is the error if a function is replaced by a polynomial of degree at most $n$ with the same values at $n+1$ points? At a further point $x$ the difference is not zero. What could make it zero there and keep the other zeros?
+source:
+  path: library/techniques/README.md
+  original: true
+references:
+- ana.approx.interpolation
+- ana.deriv.mean-value.proof
+- cat.natural.connected-groupoid.proof
+- geo.affine.group.proof
+- grp.linear.row-reduction-in-gl.proof-divide-by-the-determinant-matrix
+- grp.permutations.false-3-cycles-conjugate-in-every-an.witness
+- grp.sylow.false-frattini-without-normality.witness
+- lin.dual.hyperplane
+- nt.ideals.five.proof
+- prob.gaussian.conditioning.proof
+- ring.localisation.pid
+- tech.choose-coordinates-that-fit
+- tech.look-at-the-difference
+grain: strategy
+parts:
+- id: cue
+  title: What one sees
+- id: method
+  title: The move
+- id: places
+  title: The same move in different places
+- id: fails
+  title: Where it fails
+- id: near
+  title: Not the same
+- id: try
+  title: Try it
+details:
+  id: tech.correct-it-by-a-known-element
+  name: Correct it by a known element
+  cue: A general element is hard, those in a special position are understood, and one can say by how much it misses that
+    position.
+  move: Say by how much a thing misses a good position, make up for it with a known thing, use what holds there, and
+    undo it.
+  near:
+  - tech.look-at-the-difference
+  - tech.choose-coordinates-that-fit
+  - tech.split-off-one-piece
+  - tech.frattini-argument
+relations:
+- relation: confusable-with
+  target: tech.look-at-the-difference
+  reason: There two solutions of one problem are compared, and neither is chosen by you. Here you choose the second thing
+    so that the result becomes easy.
+- relation: confusable-with
+  target: tech.choose-coordinates-that-fit
+  reason: There the thing stays the same and its description changes. Here the thing itself is changed, and later changed
+    back.
+- relation: confusable-with
+  target: tech.split-off-one-piece
+  reason: There a piece is taken away so that a smaller thing of the same kind remains. Here the result is not smaller
+    but better placed.
+- relation: confusable-with
+  target: tech.frattini-argument
+  reason: The same move for a group that permutes some things. An element is corrected by one from a subgroup until it
+    leaves a chosen thing in its place.

@@ -68,6 +68,17 @@ annotations:
   - '[[grp.free.presentation]], [[grp.free.von-dyck]], [[grp.linear.transvections-generate]], [[grp.zoo.psl2-f7]].'
   packaging:
   - 'Direct: an upper bound by a normal form, a lower bound by a surjection onto a group of known order.'
+techniques:
+- atom: tech.rewrite-to-a-normal-form
+  citation: The relations push every word into the shape $\tau^i\mu^j$ or $\tau^i\mu^j\omega\tau^k$. There are $21
+    + 147 = 168$ such shapes, so the presented group has at most 168 elements.
+  distance: 1
+  span: whole
+- atom: tech.compare-sizes-to-force-equality
+  citation: The presented group has at most 168 elements and maps onto $PSL_2(\mathbb F_7)$, which has 168. So the
+    map is an isomorphism, and all the normal forms are different.
+  distance: 1
+  span: whole
 requires:
 - atom: grp.free.von-dyck
   capability: apply

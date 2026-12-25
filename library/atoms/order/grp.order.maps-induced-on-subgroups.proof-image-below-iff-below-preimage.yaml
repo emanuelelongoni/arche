@@ -75,6 +75,20 @@ annotations:
     [[grp.order.order-isomorphism]].'
   packaging:
   - Direct; monotonicity is deduced from statement 1, not checked element by element.
+techniques:
+- atom: tech.move-it-to-the-other-side
+  citation: In $f(A)\le B$ the map acts on $A$. The same condition reads $A\le f^{-1}(B)$, where it acts on $B$
+    as preimage. Passing between the two forms shows that both maps preserve inclusion.
+  distance: 2
+  span:
+  - s1
+  - s2
+- atom: tech.put-in-the-case-that-tells-all
+  citation: The equivalence of $f(A)\le B$ and $A\le f^{-1}(B)$ holds for all $A$ and $B$. The case $B=f(A)$ gives
+    $A\le f^{-1}(f(A))$, and $A=f^{-1}(B)$ gives $f(f^{-1}(B))\le B$.
+  distance: 1
+  span:
+  - s2
 requires:
 - atom: grp.homs.kernel-image-subgroups
   capability: apply

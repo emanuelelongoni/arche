@@ -2,37 +2,98 @@ id: tech.work-in-a-quotient
 kind: technique
 cluster: techniques
 status: draft
+title: Work in a quotient
+gist: Count as zero what is only in the way. Solve the question among the classes that remain, and read the answer back.
 body: |-
-  *When to use it*
+  *What one sees*
 
-  A statement of the form "$x$ and $y$ agree up to something in $N$", or a normal subgroup about which the conclusion says nothing.
+  A statement holds only up to something. Or the thing has a part about which the question says nothing, and this part makes every formula longer. If one asks for the last digit of $7^{100}$, the tens and hundreds do not matter. So one lets $10$ count as $0$. Then $7^4=2401$ counts as $1$, and so does $7^{100}$.
 
-  *The method*
+  *The move*
 
-  Replace $G$ by $G/N$ so that whatever lies in $N$ becomes invisible: a statement that holds only up to elements of $N$ becomes an equality, and the group to be handled may be smaller or simpler. There are four things to do, and the first and the last are the ones that go wrong.
+  (a) Say what is to count as zero, and call it $N$: the multiples of a number, a subspace, an ideal, a subgroup. Two things are now equal if they differ by something in $N$.
 
-  (a) Check that $N$ is normal in $G$. Only then do the cosets of $N$ form a group ([[grp.cosets.quotient-group]]).
+  (b) Check that one can still calculate. For a group, $N$ must be normal ([[grp.cosets.quotient-group]]). For a ring it must be a two-sided ideal ([[ring.quotient.ring]]). In a vector space every subspace will do ([[lin.spaces.quotient-operations]]).
 
-  (b) Translate the statement. Each element $g$ of $G$ is replaced by its coset $gN$. By part 4 of [[grp.cosets.quotient-group]], "$y = xn$ for some $n \in N$" becomes the equation $xN = yN$, and "$g \in N$" becomes "$gN$ is the identity of $G/N$". By part 2, products and powers pass to cosets one factor at a time: $(xy)N = (xN)(yN)$ and $g^kN = (gN)^k$.
+  (c) Translate the question. "Equal up to $N$" becomes "equal", and "lies in $N$" becomes "is zero".
 
-  (c) Argue in $G/N$. It is a group, so every theorem about groups applies to it, and it has order $[G:N]$, which may be finite when $G$ is not.
+  (d) Answer it among the classes. Every theorem about groups, rings or spaces may be used for them.
 
-  (d) Read the conclusion back in $G$. An equation $xN = yN$ gives $x^{-1}y \in N$, and no more: in general it does not give $x = y$. A conclusion about $G/N$ says nothing about the elements of $N$ themselves, nor about which element of a coset is meant.
+  (e) Read the answer back. Equal classes mean that the difference lies in $N$, and no more.
 
-  *In use*
+  To find the right $N$ is the hard part. Ask what would have to vanish for the question to become easy. Mistakes happen mostly in (b) and (e).
 
-  In [[grp.cosets.order-in-quotient.proof-coset-power-is-the-identity-coset]] the claim is that $g^n \in N$ for every $g \in G$, where $N \trianglelefteq G$ has finite index $n$. Translated, the claim is $(gN)^n = N$. In the group $G/N$, of order $n$, the order of an element divides the order of the group, so $(gN)^n = N$; read back, $g^n \in N$. The same claim is false for a subgroup of index $n$ that is not normal ([[grp.cosets.false-index-power-lands]]), where there is no group to argue in: that is (a).
+  *The same move in different places*
 
-  In [[grp.cosets.quotient-by-centre-cyclic.proof-power-times-central]] the hypothesis is about the quotient, and (d) is the step that does the work: from $xZ = (gZ)^i = g^iZ$ in $G/Z$ it follows that $x = g^i z$ for some $z \in Z$, and not that $x = g^i$.
+  | | What counts as zero | What one sees then | What comes back |
+  |---|---|---|---|
+  | [[grp.cosets.index-two-contains-squares.proof-quotient-of-order-two|A subgroup $H$ of index two]] | the elements of $H$ | a group with two elements, in which each square is trivial | each square of $G$ lies in $H$ |
+  | [[geo.affine.thales.proof|Three parallel lines cut two others]] | the vectors along the parallels | corresponding pieces of the two lines are equal | the ratios on the two lines are equal |
+  | [[mod.first.rank.proof-by-a-maximal-ideal|A surjective linear map $R^m\to R^n$]] | a maximal ideal of the commutative ring $R\ne0$ | a surjective map between spaces of dimensions $m$ and $n$ over a field | $m\ge n$ |
+  | [[nt.ideals.split.proof|A prime $p$ in a quadratic ring]] | the multiples of $p$ | a finite ring, made with a polynomial of degree two | whether the ideal $(p)$ is prime |
+  | [[grp.abelian.cauchy-abelian.proof-induct-through-a-quotient|An element of prime order $p$]] | the powers of $a\ne e$, if $p$ does not divide its order | a smaller group that has an element of order $p$ | a power of an element above it has order $p$ |
+
+  What was divided out was chosen so that something well known remains: two elements, a field, a finite ring, a smaller group. The last column shows that one gets back only what does not depend on $N$. The squares lie in $H$, but one does not learn which elements they are. In the last row the element above need not have order $p$ itself.
+
+  *Where it fails*
+
+  *One may not divide by everything.* In $S_3$ the subgroup $H=\{e,(1\,2)\}$ has three cosets. If they formed a group, the third power of each $g$ would lie in $H$. But $(1\,3)^3=(1\,3)$ does not. The subgroup is not normal, and (b) is false. See [[grp.cosets.false-index-power-lands]].
+
+  *Less comes back than one hopes.* In the integers modulo $4$ let $N=\{0,2\}$. The class of $1$ has order $2$. But both of its members, $1$ and $3$, have order $4$. No element of order $2$ lies in this class. See [[tech.lift-from-a-quotient.false-lift-an-element-of-the-same-order]].
+
+  *The two parts do not tell the whole.* Both $\mathbb Z/4$ and $\mathbb Z/2\oplus\mathbb Z/2$ have a subgroup with two elements, and the quotient by it has two elements. The two groups are not isomorphic, since only the first has an element of order $4$. See [[mod.sequences.false-ends]].
+
+  *Not the same*
+
+  Do you choose what becomes zero, or do you look for a place where the question can be decided? In the second case see [[tech.send-it-through-a-map]]. Do you want a map that starts at the quotient? Then you need [[tech.factor-through-the-quotient]]. Do you want a whole subgroup above one that you know? Then it is [[tech.lift-from-a-quotient]].
+
+  *Try it*
+
+  - [[ring.spec.maximal]]: every maximal ideal $M$ of a commutative ring is prime. Which ring would you calculate in, and what does "$uv$ lies in $M$" say there?
+  - [[grp.cosets.quotient-by-centre-cyclic]]: if $G/Z(G)$ is cyclic, then $G$ is commutative. What does the assumption say about one single element of $G$?
+  - [[lin.second.flag]]: commuting operators have a common triangular form if their eigenvalues lie in the field. When one common eigenvector is found, where does one look for the next?
 source:
   path: lessons/techniques/registry.yaml
+references:
+- geo.affine.thales.proof
+- grp.abelian.cauchy-abelian.proof-induct-through-a-quotient
+- grp.cosets.false-index-power-lands
+- grp.cosets.index-two-contains-squares.proof-quotient-of-order-two
+- grp.cosets.order-in-quotient.proof-coset-power-is-the-identity-coset
+- grp.cosets.quotient-by-centre-cyclic
+- grp.cosets.quotient-by-centre-cyclic.proof-power-times-central
+- grp.cosets.quotient-group
+- lin.second.flag
+- lin.spaces.quotient-operations
+- mod.first.rank.proof-by-a-maximal-ideal
+- mod.sequences.false-ends
+- nt.ideals.split.proof
+- ring.quotient.ring
+- ring.spec.maximal
+- tech.factor-through-the-quotient
+- tech.lift-from-a-quotient
+- tech.lift-from-a-quotient.false-lift-an-element-of-the-same-order
+- tech.send-it-through-a-map
+grain: strategy
+parts:
+- id: cue
+  title: What one sees
+- id: method
+  title: The move
+- id: places
+  title: The same move in different places
+- id: fails
+  title: Where it fails
+- id: near
+  title: Not the same
+- id: try
+  title: Try it
 details:
   id: tech.work-in-a-quotient
   name: Work in a quotient
-  move: 'Replace G by G/N so that whatever lies in N becomes invisible: a statement that holds only up
-    to elements of N becomes an equality, and the group to be handled may be smaller or simpler.'
-  cue: A statement of the form 'x and y agree up to something in N', or a normal subgroup about which
-    the conclusion says nothing.
+  move: Count as zero what is only in the way. Solve the question among the classes that remain, and read the answer
+    back.
+  cue: Part of the thing is understood already, or does not matter, and is only in the way.
   instances:
   - grp.cosets.quotient-by-centre-cyclic
   - grp.cosets.quotient-group
@@ -41,24 +102,14 @@ details:
   - grp.solvable.derived-subgroup
   - grp.cosets.order-in-quotient.proof-coset-power-is-the-identity-coset
   near:
+  - tech.send-it-through-a-map
+  - tech.factor-through-the-quotient
   - tech.lift-from-a-quotient
+  - tech.enlarge-the-problem
   - tech.abelianise
   - tech.do-linear-algebra-over-fp
-  - tech.factor-through-the-quotient
   - tech.turn-coset-equality-into-membership
   - tech.rule-out-cyclic-central-quotient
-requires:
-- atom: grp.cosets.quotient-group
-  capability: apply
-  reason: Explains when two representatives become equal and which elements become the identity.
-- atom: grp.cosets.normal-subgroup
-  capability: recognise
-  reason: The method starts by deciding whether the subgroup to be divided out is normal.
-references:
-- grp.cosets.false-index-power-lands
-- grp.cosets.order-in-quotient.proof-coset-power-is-the-identity-coset
-- grp.cosets.quotient-by-centre-cyclic.proof-power-times-central
-- grp.cosets.quotient-group
 relations:
 - relation: catalogue-instance
   target: grp.cosets.quotient-by-centre-cyclic
@@ -82,12 +133,6 @@ relations:
   target: tech.do-linear-algebra-over-fp
   reason: The technique catalogue identifies these moves as easily confused.
 - relation: confusable-with
-  target: tech.factor-through-the-quotient
-  reason: The technique catalogue identifies these moves as easily confused.
-- relation: confusable-with
-  target: tech.lift-from-a-quotient
-  reason: The technique catalogue identifies these moves as easily confused.
-- relation: confusable-with
   target: tech.rule-out-cyclic-central-quotient
   reason: The technique catalogue identifies these moves as easily confused.
 - relation: confusable-with
@@ -98,47 +143,27 @@ relations:
   reason: Its last step proves that g^n lies in N by proving (gN)^n = N in the finite group G/N.
 - relation: uses
   target: grp.cosets.quotient-group
-  reason: 'Parts 2 and 4 of that statement are the dictionary: products and powers pass to cosets, and
-    a coset is the identity exactly when its representative lies in N.'
+  reason: 'Parts 2 and 4 of that statement are the dictionary: products and powers pass to cosets, and a coset is the
+    identity exactly when its representative lies in N.'
 - relation: illuminates
   target: grp.cosets.quotient-by-centre-cyclic.proof-power-times-central
-  reason: 'That proof reads a hypothesis about G/Z(G) back in G: a coset equal to a power of the generating
-    coset gives an element equal to a power of g times a central element.'
+  reason: 'That proof reads a hypothesis about G/Z(G) back in G: a coset equal to a power of the generating coset gives
+    an element equal to a power of g times a central element.'
 - relation: contrasts-with
   target: grp.cosets.false-index-power-lands
-  reason: The claim refuted there is what the method would give if it were applied to a subgroup of finite
-    index that is not normal, where the cosets do not form a group.
-title: Working in a quotient
-gist: A statement that holds only up to elements of a normal subgroup $N$ is proved as an equation in
-  the group $G/N$ and then read back in $G$.
-grain: strategy
-parts:
-- id: cue
-  title: When to use it
-- id: method
-  title: The method
-  reason: Normality is checked before the translation, and the conclusion comes back only up to elements
-    of $N$.
-- id: use
-  title: In use
-  reason: One proof translates a claim about $G$ into the quotient; the other reads a hypothesis about
-    the quotient back in $G$.
-steps:
-- id: normal
-  title: Check normality
-  output: $N$ is normal in $G$, so $G/N$ is a group.
-- id: translate
-  title: Translate
-  output: The statement about elements of $G$ up to $N$ is an equation between cosets in $G/N$.
-  after:
-  - normal
-- id: argue
-  title: Argue in the quotient
-  output: The equation holds in the group $G/N$.
-  after:
-  - translate
-- id: return
-  title: Read back
-  output: The corresponding statement holds in $G$ up to elements of $N$.
-  after:
-  - argue
+  reason: The claim refuted there is what the method would give if it were applied to a subgroup of finite index that
+    is not normal, where the cosets do not form a group.
+- relation: confusable-with
+  target: tech.send-it-through-a-map
+  reason: There one looks for any map to a place where the question can be decided, often to show that something is impossible.
+    Here one chooses what is to become zero, and the map follows from this choice.
+- relation: confusable-with
+  target: tech.factor-through-the-quotient
+  reason: There a map out of the quotient is to be made. Here the quotient is there already, and one calculates in it.
+- relation: confusable-with
+  target: tech.lift-from-a-quotient
+  reason: There a subgroup is found in the quotient and everything above it is taken. Here a statement is proved in the
+    quotient, and one asks what it says above.
+- relation: confusable-with
+  target: tech.enlarge-the-problem
+  reason: This is the opposite direction. There one adds something that was missing.

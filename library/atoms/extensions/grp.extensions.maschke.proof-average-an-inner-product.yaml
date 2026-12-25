@@ -76,6 +76,12 @@ annotations:
     without the division.'
   packaging:
   - Direct.
+techniques:
+- atom: tech.average-over-the-group
+  citation: Any inner product is replaced by the sum of all $\langle gu,gv\rangle_0$. The group only reorders the
+    terms, and a sum of positive numbers is positive, so this is an inner product that the group preserves.
+  distance: 1
+  span: whole
 requires:
 - atom: grp.linear.inner-product-from-basis
   capability: apply

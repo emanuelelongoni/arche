@@ -10,7 +10,7 @@ body: |-
 
   *Step 1.* We solve (a). By [[ring.quadratic.lattice]] with $n=7$ the squared distance is at most $\frac{1+7}4=2$, with equality at the centres of the rectangles. Elsewhere it is less, since rounding gives the squared distance $s^2+7t^2$ with $|s|,|t|\le\frac12$. So the farthest points are $\frac{a+b\sqrt{-7}}2$ with $a,b$ odd, at the distance $\sqrt2$.
 
-  *Step 2.* We solve (b). An element $x+y\sqrt{-7}$ of $R$ has the norm $x^2+7y^2$. This is at most $3$ only for $0$, $1$ and $-1$. A unit has norm $1$, so the units are $1$ and $-1$. In particular $2$ is not a unit and $R$ is not a field. If $R$ had a Euclidean norm, then by [[ring.euclid.side-minimum]] there would be $z\ne0$, not a unit, such that each class modulo $z$ contains $0$, $1$ or $-1$. There would be at most three classes, and $N(z)\le3$ by [[ring.quadratic.residue-count]]. So $z$ would be $0$, $1$ or $-1$, a contradiction.
+  *Step 2.* We solve (b). An element $x+y\sqrt{-7}$ of $R$ has the norm $x^2+7y^2$. This is at most $3$ only for $0$, $1$ and $-1$. A unit has norm $1$, so the units are $1$ and $-1$. In particular $2$ is not a unit and $R$ is not a field. If $R$ were a Euclidean domain, then by [[ring.euclid.side-minimum]] there would be $z\ne0$, not a unit, such that each class modulo $z$ contains $0$, $1$ or $-1$. There would be at most three classes, and $N(z)\le3$ by [[ring.quadratic.residue-count]]. So $z$ would be $0$, $1$ or $-1$, a contradiction.
 
   *Step 3.* We solve (c). Since $-7\equiv1\pmod4$, the set $S$ is a ring by [[ring.quadratic.halves]]. We have $x+yw=\frac{(2x+y)+y\sqrt{-7}}2$. For even $y$ these are the elements of $R$. For odd $y$ the numbers $2x+y$ and $y$ are any two odd numbers, so these are the points of (a).
 
@@ -24,6 +24,15 @@ requires:
 - atom: ring.quadratic.halves
   capability: apply
   reason: The half-integral numbers form a ring because −7 leaves the remainder 1 modulo 4.
+- atom: ring.quadratic.lattice
+  capability: apply
+  reason: Rounding both coordinates finds the nearest point of a rectangular grid.
+- atom: ring.euclid.side-minimum
+  capability: apply
+  reason: Some nonzero nonunit leaves only the classes of zero and of units.
+- atom: ring.quadratic.residue-count
+  capability: apply
+  reason: The number of classes modulo z is the norm of z.
 parts:
 - id: argument
   title: The argument
@@ -44,3 +53,12 @@ steps:
   title: A division
   after:
   - s1
+lean:
+  path: lean/Arche/Lessons/Next/N1Gaussian/Middles.lean
+  declaration: Arche.Lessons.Next.N1Gaussian.Middles.fill_the_middles
+  scope: All of (a), (b), (c) and (d), by the four steps of the prose. In (a) the distance from R is the infimum
+    of the distances; it is at most the square root of 2, with equality exactly at the points (a + b sqrt(-7))/2
+    with a, b odd. (b) says that R is not a Euclidean domain, that is, no function has both the norm inequality
+    and the division property of ring.euclid.norm; it is proved from a side divisor of least norm and the count
+    of the classes, for the ring of integer pairs, which the theorem identifies with R in the complex numbers. (c)
+    and (d) are stated for sets of complex numbers, and in (d) the bound 9 holds for every quotient in R.

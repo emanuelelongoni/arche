@@ -53,6 +53,7 @@ import Arche.Lessons.Next.N1Gaussian.Discs
 import Arche.Lessons.Next.N1Gaussian.FiveForms
 import Arche.Lessons.Next.N1Gaussian.FromRoot
 import Arche.Lessons.Next.N1Gaussian.Holes
+import Arche.Lessons.Next.N1Gaussian.Middles
 import Arche.Lessons.Next.N1Gaussian.NoSize
 import Arche.Lessons.Next.N1Gaussian.Power
 import Arche.Lessons.Next.N1Gaussian.RationalPoints

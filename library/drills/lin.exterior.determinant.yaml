@@ -20,12 +20,14 @@ piles:
     - 11
     - 11
     explanation: $[P, Q] = 2 - 4 = -2$, $[Q, R] = 20 - 4 = 16$ and $[R, P] = 2 - 5 = -3$. The sum $11$ is twice the area,
-      and the area does not change when the triangle is moved.
+      because one walks with the triangle on the left. The area does not change when the triangle is moved.
     lean:
-      status: open
+      status: certified
       path: lean/Arche/Drills/Items/DeterminantPage.lean
       declaration: Arche.Drills.Items.DeterminantPage.walk_round
-      scope: To be written.
+      scope: The three numbers -2, 16, -3 and the sum 11 are proved, and the sum is again 11 when all coordinates are made
+        larger by 10. For any three points of the real plane the sum does not change under a shift, and its absolute value
+        is twice the area (Lebesgue measure) of the triangle; here the area is 11/2.
   - id: lin.exterior.determinant/which-are-terms
     marks: {purpose: recognise-a-term, capability: recognise, about: [lin.exterior.determinant], needs: [], world: matrices,
       load: 1}
@@ -46,14 +48,16 @@ piles:
     answer:
     - 0
     - 2
-    explanation: In each of the products the columns, the second numbers, are $1, 2, 3, 4$. The rows are $2, 1, 3, 4$ and
-      $4, 3, 2, 1$ in the first and the third, each row once. In the second product row $1$ occurs twice, in the fourth
-      row $2$.
+    explanation: A term takes one entry from each column, no two in the same row. In each of the products the columns, the
+      second numbers, are $1, 2, 3, 4$. The rows are $2, 1, 3, 4$ and $4, 3, 2, 1$ in the first and the third, each row
+      once. In the second product row $1$ occurs twice, in the fourth row $2$.
     lean:
-      status: open
+      status: certified
       path: lean/Arche/Drills/Items/DeterminantPage.lean
       declaration: Arche.Drills.Items.DeterminantPage.which_are_terms
-      scope: To be written.
+      scope: The determinant is taken as a polynomial in the 16 entries. The first and the third product occur in it, the
+        second and the fourth have the coefficient 0. For every size, a product of one entry from each column has the coefficient
+        1 or -1, the sign of the permutation, if its rows are all different, and 0 if a row occurs twice.
   - id: lin.exterior.determinant/other-diagonal
     marks: {purpose: sign-of-a-term, capability: apply, about: [lin.exterior.determinant], needs: [], world: permutations,
       load: 2, belief: The other diagonal always has the sign minus.}
@@ -69,12 +73,14 @@ piles:
     - -1
     - 1
     explanation: Only one term is not $0$. Its rows are in the reversed order. To turn round $2$ or $3$ things takes one
-      exchange, of the first and the last. For $4$ things it takes two.
+      exchange, of the first and the last. For $4$ things it takes two. Each exchange changes the sign.
     lean:
-      status: open
+      status: certified
       path: lean/Arche/Drills/Items/DeterminantPage.lean
       declaration: Arche.Drills.Items.DeterminantPage.other_diagonal
-      scope: To be written.
+      scope: The three determinants -1, -1 and 1 are proved over every commutative ring. For every size, only the term with
+        the rows in the reversed order can be different from 0. The reversal is one exchange of the first and the last for
+        2 and 3 things, and a product of two exchanges, and not a single one, for 4.
 - name: use
   title: Change and compare
   show: 3
@@ -98,10 +104,12 @@ piles:
     explanation: In $2A$ each of the three columns is doubled, so the determinant is $2^3 \cdot 5 = 40$. An exchange changes
       the sign. And $\det(A \cdot A) = 5 \cdot 5$.
     lean:
-      status: open
+      status: certified
       path: lean/Arche/Drills/Items/DeterminantPage.lean
       declaration: Arche.Drills.Items.DeterminantPage.after_changes
-      scope: To be written.
+      scope: For every real 3 by 3 matrix with the determinant 5 the three determinants are 40, -5 and 25, and there is
+        such a matrix. The factor c^3 for cA, the change of sign when the first two columns are exchanged and the rule for
+        A times A are proved for all real 3 by 3 matrices.
   - id: lin.exterior.determinant/one-unknown-entry
     marks: {purpose: use-the-rules, capability: apply, about: [lin.exterior.determinant], needs: [], world: matrices, load: 2,
       belief: A determinant of size 3 is of degree 3 in each entry.}
@@ -117,10 +125,12 @@ piles:
       $0$. So $d(x) = x - 5$. In one entry alone the determinant is always of the form $px + q$, because no term contains
       the same entry twice.
     lean:
-      status: open
+      status: certified
       path: lean/Arche/Drills/Items/DeterminantPage.lean
       declaration: Arche.Drills.Items.DeterminantPage.one_unknown_entry
-      scope: To be written.
+      scope: d(x) = x - 5 for all real x, so d(x) = 0 exactly for x = 5, and d(7) = 2. The six terms are given one by one.
+        For square matrices of every size over a commutative ring, the determinant as a function of one entry alone has
+        the form px + q.
   - id: lin.exterior.determinant/zeros-and-ones
     marks: {purpose: use-the-rules, capability: explain, about: [lin.exterior.determinant], needs: [], world: matrices,
       load: 3}
@@ -133,19 +143,21 @@ piles:
     - -2
     - 2
     explanation: Three of the six terms have the sign $+$. If all three were $1$, all entries would be $1$, and the determinant
-      would be $0$. So it is at most $2$. The matrix $\begin{pmatrix} 1 & 1 & 0 \\ 0 & 1 & 1 \\ 1 & 0 & 1 \end{pmatrix}$
-      has the determinant $2$, and an exchange of two columns gives $-2$.
+      would be $0$. The other three are $0$ or $-1$. So it is at most $2$. An exchange of two columns changes the sign,
+      so it is at least $-2$. The matrix $\begin{pmatrix} 1 & 1 & 0 \\ 0 & 1 & 1 \\ 1 & 0 & 1 \end{pmatrix}$ has the determinant
+      $2$, and an exchange of two of its columns gives $-2$.
     lean:
-      status: open
+      status: certified
       path: lean/Arche/Drills/Items/DeterminantPage.lean
       declaration: Arche.Drills.Items.DeterminantPage.zeros_and_ones
-      scope: To be written.
+      scope: Among the determinants of all real 3 by 3 matrices with entries 0 and 1, the smallest is -2 and the largest
+        is 2. Three of the six terms have the sign +; if these three products are 1, all entries are 1 and the determinant
+        is 0. The matrix of the explanation has the determinant 2, and exchanging its first two columns gives -2.
 - name: rules
   title: Which rules hold?
   show: 3
   place: ::drills rules
-  note: '*Try small matrices.* Before you believe a rule for all matrices, try it on the identity and on matrices with many
-    zeros.'
+  note: '*Try small matrices.* Before you believe a rule for all matrices, try it on a few small ones.'
   items:
   - id: lin.exterior.determinant/which-rules-hold
     marks: {purpose: which-rules, capability: recognise, about: [lin.exterior.determinant, lin.exterior.multiplicative],
@@ -168,12 +180,14 @@ piles:
     - 0
     - 2
     explanation: $\det(AB) = \det A \cdot \det B = \det(BA)$, and $\det(A^{\mathsf T} A) = (\det A)^2$. For $A = B = I$
-      the second would say $4 = 2$. And $\det(-A) = (-1)^2 \det A = \det A$.
+      the second would say $4 = 2$. And $\det(-A) = (-1)^2 \det A = \det A$. For $A = I$ this is $1$, not $-1$.
     lean:
-      status: open
+      status: certified
       path: lean/Arche/Drills/Items/DeterminantPage.lean
       declaration: Arche.Drills.Items.DeterminantPage.which_rules_hold
-      scope: To be written.
+      scope: For all real 2 by 2 matrices the first and the third rule hold, and the second and the fourth do not. The determinant
+        of a product is the product of the determinants, det(A^T A) is the square of det A, and det(-A) = det A. The identity
+        refutes the second rule, with 4 and 2, and the fourth.
   - id: lin.exterior.determinant/rows-that-cancel
     marks: {purpose: which-rules, capability: explain, about: [lin.exterior.determinant], needs: [], world: matrices, load: 2,
       belief: A condition on rows says nothing about columns.}
@@ -183,10 +197,12 @@ piles:
     explanation: The three *columns* add up to the zero column. So add the first two columns to the third. This does not
       change the determinant, and now the third column is $0$.
     lean:
-      status: open
+      status: certified
       path: lean/Arche/Drills/Items/DeterminantPage.lean
       declaration: Arche.Drills.Items.DeterminantPage.rows_that_cancel
-      scope: To be written.
+      scope: Every real 3 by 3 matrix whose rows each add up to 0 has the determinant 0. For every real 3 by 3 matrix, adding
+        the first two columns to the third does not change the determinant, and if the rows add up to 0, the third column
+        is then 0.
   - id: lin.exterior.determinant/without-signs
     marks: {purpose: which-rules, capability: apply, about: [lin.exterior.determinant, lin.exterior.permanent], needs: [],
       world: matrices, load: 1, belief: The rule for products does not need the signs.}
@@ -204,7 +220,9 @@ piles:
     explanation: $AB = \begin{pmatrix} 2 & 1 \\ 1 & 1 \end{pmatrix}$, so $\operatorname{per}(AB) = 2 + 1 = 3$. The three
       determinants are $1$, $1$ and $1$. The sign in the determinant makes the rule for products true.
     lean:
-      status: open
+      status: certified
       path: lean/Arche/Drills/Items/DeterminantPage.lean
       declaration: Arche.Drills.Items.DeterminantPage.without_signs
-      scope: To be written.
+      scope: The three permanents 1, 1 and 3, the product AB and the three determinants 1 are proved, with Mathlib's permanent,
+        which is ad + bc for 2 by 2 matrices. The rule for products holds for the determinants of all real 2 by 2 matrices
+        and not for the permanents.

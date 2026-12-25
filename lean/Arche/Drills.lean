@@ -492,3 +492,10 @@ import Arche.Drills.Claims.LeastUpperBounds
 import Arche.Drills.Items.LeastUpperBounds
 import Arche.Drills.Claims.DerivativeOfAFunction
 import Arche.Drills.Items.DerivativeOfAFunction
+import Arche.Drills.Items.AffineMapPage
+import Arche.Drills.Claims.AffineMapPageA
+import Arche.Drills.Claims.AffineMapPageB
+import Arche.Drills.Items.DeterminantPage
+import Arche.Drills.Claims.DeterminantPageA
+import Arche.Drills.Claims.DeterminantPageB
+import Arche.Drills.Claims.DeterminantPageC

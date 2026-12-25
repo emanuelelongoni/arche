@@ -1,25 +1,93 @@
 # What the page states in its own words and no atom was found to hold, with its certificates (R16).
 - id: three-copies
   place: the claim
-  claim: "In ℝ^d (any finite dimension, d = 2 on the page) let f_A(P) = ½A + ½P. For any list of points A₁, …, A_n the composition of f_{A₁}, …, f_{A_n} is an affine map f with f(P + v) = f(P) + 2^(−n) v, so that |f(P) − f(Q)| = 2^(−n) |P − Q|. For n = 10 the factor is less than a thousandth."
+  claim: In ℝ^d (any finite dimension, d = 2 on the page) let f_A(P) = ½A + ½P. For any list of points A₁, …, A_n the
+    composition of f_{A₁}, …, f_{A_n} is an affine map f with f(P + v) = f(P) + 2^(−n) v, so that |f(P) − f(Q)| = 2^(−n)
+    |P − Q|. For n = 10 the factor is less than a thousandth.
+  lean:
+    status: certified
+    path: lean/Arche/Drills/Claims/AffineMapPageA.lean
+    declaration: Arche.Drills.Claims.AffineMapPageA.three_copies
+    scope: The whole claim, for a list of points of any length and in any order, with repetitions allowed. It is proved
+      in every real normed space, of which ℝ^d with the usual distance is a case.
 - id: table
   place: the table
-  claim: "For an affine space over a field, in which 2 ≠ 0 for (2) and (3): (1) P ↦ P + c, c ≠ 0, is affine with the identity as linear part and has no fixed point. (2) P ↦ ½A + ½P is affine with linear part ½ and A is its only fixed point. (3) P ↦ C − (P − C) is affine with linear part −1 and C is its only fixed point. (4) In ℝ², (x, y) ↦ (x + c, −y), c ≠ 0, is affine with linear part (x, y) ↦ (x, −y), and has no fixed point. (5) In ℝ³ with a direction r = (r₁, r₂, r₃), r₃ ≠ 0, the map that sends P to the point P − (P₃/r₃) r of the floor z = 0 is affine, its linear part sends r to 0, and its fixed points are the points of the floor. (6) A constant map to A is affine with linear part 0, and as a map of a space to itself has the only fixed point A."
+  claim: 'For an affine space over a field, in which 2 ≠ 0 for (2) and (3): (1) P ↦ P + c, c ≠ 0, is affine with the identity
+    as linear part and has no fixed point. (2) P ↦ ½A + ½P is affine with linear part ½ and A is its only fixed point.
+    (3) P ↦ C − (P − C) is affine with linear part −1 and C is its only fixed point. (4) In ℝ², (x, y) ↦ (x + c, −y),
+    c ≠ 0, is affine with linear part (x, y) ↦ (x, −y), and has no fixed point. (5) In ℝ³ with a direction r = (r₁, r₂,
+    r₃), r₃ ≠ 0, the map that sends P to the point P − (P₃/r₃) r of the floor z = 0 is affine, its linear part sends r
+    to 0, and its fixed points are the points of the floor. (6) A constant map to A is affine with linear part 0, and
+    as a map of a space to itself has the only fixed point A.'
+  lean:
+    status: certified
+    path: lean/Arche/Drills/Claims/AffineMapPageA.lean
+    declaration: Arche.Drills.Claims.AffineMapPageA.table
+    scope: All six rows; rows 1, 2, 3 and 6 for affine spaces over any field. That only the centre of a half turn stays
+      is proved for fields in which 2 ≠ 0; where 2 = 0 it is false, because every point stays. The mirror is the one in
+      the x-axis of ℝ², and the floor is the plane z = 0 in ℝ³.
 - id: two-in-a-row
   place: how one uses it
-  claim: "The half turn about C followed by the half turn about D is the translation by 2(D − C), over any field. The map 'halfway to A, then halfway to B' is P ↦ ¼P + ¼A + ½B over the reals; it has the linear part ¼, S = ⅓A + ⅔B is its only fixed point, the distance to S is divided by 4 in each round, and the iterates of every point tend to S."
+  claim: The half turn about C followed by the half turn about D is the translation by 2(D − C), over any field. The map
+    'halfway to A, then halfway to B' is P ↦ ¼P + ¼A + ½B over the reals; it has the linear part ¼, S = ⅓A + ⅔B is its
+    only fixed point, the distance to S is divided by 4 in each round, and the iterates of every point tend to S.
+  lean:
+    status: certified
+    path: lean/Arche/Drills/Claims/AffineMapPageA.lean
+    declaration: Arche.Drills.Claims.AffineMapPageA.two_in_a_row
+    scope: The whole claim. The half turns are treated in affine spaces over any field, the map halfway to A and then
+      halfway to B in every real affine space whose distance comes from a norm, also of infinite dimension.
 - id: midpoints
   place: the claim
-  claim: "A continuous map f from ℝⁿ to ℝᵐ (also between any real normed spaces) with f(½P + ½Q) = ½f(P) + ½f(Q) for all P, Q is affine."
+  claim: A continuous map f from ℝⁿ to ℝᵐ (also between any real normed spaces) with f(½P + ½Q) = ½f(P) + ½f(Q) for all
+    P, Q is affine.
+  lean:
+    status: certified
+    path: lean/Arche/Drills/Claims/AffineMapPageA.lean
+    declaration: Arche.Drills.Claims.AffineMapPageA.midpoints
+    scope: The whole claim, for continuous maps between any two real normed spaces.
 - id: changed-words
   place: the second table
-  claim: "(1) There is a map from ℝ to ℝ that respects sums (and so midpoints) and is not affine. (2) Over the field with two elements every map f between vector spaces satisfies f(λP + μQ) = λf(P) + μf(Q) whenever λ + μ = 1, and there is a map from K² to K that is not affine. (3) x ↦ x³ is a bijection of ℝ and is not affine. (4) If for one point P the map v ↦ f(P + v) − f(P) is linear, then it is the same linear map for every point P."
+  claim: (1) There is a map from ℝ to ℝ that respects sums (and so midpoints) and is not affine. (2) Over the field with
+    two elements every map f between vector spaces satisfies f(λP + μQ) = λf(P) + μf(Q) whenever λ + μ = 1, and there
+    is a map from K² to K that is not affine. (3) x ↦ x³ is a bijection of ℝ and is not affine. (4) If for one point P
+    the map v ↦ f(P + v) − f(P) is linear, then it is the same linear map for every point P.
+  lean:
+    status: certified
+    path: lean/Arche/Drills/Claims/AffineMapPageB.lean
+    declaration: Arche.Drills.Claims.AffineMapPageB.changed_words
+    scope: All four parts. Part (2) is proved for every field with two elements and all vector spaces over it, and the
+      map that is not affine is (x, y) ↦ xy. Part (4) is proved for affine spaces over any field.
 - id: neighbours
   place: neighbours
-  claim: "Over a field K the affine map x ↦ Ax + b from Kⁿ to Kᵐ corresponds to the block matrix with rows (A, b), (0, 1): it sends (x, 1) to (Ax + b, 1), and the product of the block matrices of (A, b) and (C, d) is the one of x ↦ A(Cx + d) + b. An affine map between vector spaces is linear if and only if it sends 0 to 0. An affine map of a space to itself with the identity as linear part is a translation, and if it has a fixed point it is the identity. If f from ℝⁿ to ℝᵐ is differentiable with the same derivative at every point, it is affine. x ↦ 3x + 2 does not respect sums."
+  claim: 'Over a field K the affine map x ↦ Ax + b from Kⁿ to Kᵐ corresponds to the block matrix with rows (A, b), (0,
+    1): it sends (x, 1) to (Ax + b, 1), and the product of the block matrices of (A, b) and (C, d) is the one of x ↦ A(Cx
+    + d) + b. An affine map between vector spaces is linear if and only if it sends 0 to 0. An affine map of a space to
+    itself with the identity as linear part is a translation, and if it has a fixed point it is the identity. If f from
+    ℝⁿ to ℝᵐ is differentiable with the same derivative at every point, it is affine. x ↦ 3x + 2 does not respect sums.'
+  lean:
+    status: certified
+    path: lean/Arche/Drills/Claims/AffineMapPageB.lean
+    declaration: Arche.Drills.Claims.AffineMapPageB.neighbours
+    scope: All parts, the algebraic ones over any field. It is also proved that every affine map from Kⁿ to Kᵐ is x ↦
+      Ax + b for exactly one A and one b.
 - id: in-the-lace
   place: problem
-  claim: "Let A, B, C be affinely independent points of ℝ², T the convex hull, T₀ = T and T_(n+1) = f_A(T_n) ∪ f_B(T_n) ∪ f_C(T_n) with f_A(P) = ½A + ½P and so on. The midpoint of B and C lies in T_n for all n. The point ⅓A + ⅓B + ⅓C does not lie in T₁."
+  claim: Let A, B, C be affinely independent points of ℝ², T the convex hull, T₀ = T and T_(n+1) = f_A(T_n) ∪ f_B(T_n)
+    ∪ f_C(T_n) with f_A(P) = ½A + ½P and so on. The midpoint of B and C lies in T_n for all n. The point ⅓A + ⅓B + ⅓C
+    does not lie in T₁.
+  lean:
+    status: certified
+    path: lean/Arche/Drills/Claims/AffineMapPageB.lean
+    declaration: Arche.Drills.Claims.AffineMapPageB.in_the_lace
+    scope: The whole claim, for any three affinely independent points of the Euclidean plane. The full triangle is the
+      convex hull of the three points.
 - id: distances
   place: problem
-  claim: "In ℝ² (Euclidean), if |P − N| = |N − Q| = ½|P − Q| then N is the midpoint of P and Q. Every map f from ℝ² to itself with |f(P) − f(Q)| = |P − Q| for all P, Q is affine and bijective."
+  claim: In ℝ² (Euclidean), if |P − N| = |N − Q| = ½|P − Q| then N is the midpoint of P and Q. Every map f from ℝ² to
+    itself with |f(P) − f(Q)| = |P − Q| for all P, Q is affine and bijective.
+  lean:
+    status: certified
+    path: lean/Arche/Drills/Claims/AffineMapPageB.lean
+    declaration: Arche.Drills.Claims.AffineMapPageB.distances
+    scope: The whole claim, for the Euclidean plane. The map is not assumed to be continuous or onto.

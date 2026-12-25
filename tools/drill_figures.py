@@ -813,8 +813,8 @@ with Fig("threecopies", 216) as f:
             for x, y in T:
                 f.dot(x, y, "c", 2)
 
-# A field with four corners, and the triangles that the origin forms with its sides.
-with Fig("fieldwalk", 196) as f:
+# A meadow with four corners, and the triangles that the origin forms with its sides.
+with Fig("meadowwalk", 196) as f:
     at = lambda x, y: (28 + 38 * x, 178 - 32 * y)
     O, Q = at(0, 0), [at(*p) for p in ((1, 1), (5, 2), (4, 5), (2, 4))]
     f.path("M" + "L".join(f"{n1(x)} {n1(y)}" for x, y in Q) + "Z", "wash")

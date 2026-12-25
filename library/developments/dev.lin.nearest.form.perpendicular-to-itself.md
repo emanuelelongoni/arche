@@ -191,7 +191,7 @@ Only the lists that are perpendicular to $h_1, h_2, h_3$ are sent. Call the spac
 
 (c) $C^\perp = (H^\perp)^\perp = H$ has the dimension $3$. Each $h_i$ has four ones, so $b(h_i, h_i) = 0$. Any two of them have ones in two common places, so $b(h_i, h_j) = 0$. So all of $H$ is perpendicular to $H$, that is, $H \subseteq H^\perp = C$.
 
-This is the code that Richard Hamming found around 1950. The repair works because the seven columns are different and none of them is $000$. That there are $16$ lists, and that $C^\perp = H$, follows because the form is nondegenerate. Lengths are not needed.
+This is the code that Richard Hamming found [around 1950](https://archive.org/details/bstj29-2-147). The repair works because the seven columns are different and none of them is $000$. That there are $16$ lists, and that $C^\perp = H$, follows because the form is nondegenerate. Lengths are not needed.
 :::
 
 :::write sums-of-squares proof | Where is a vector perpendicular to itself?

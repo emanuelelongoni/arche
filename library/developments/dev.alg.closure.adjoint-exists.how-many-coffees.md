@@ -157,7 +157,7 @@ Call a subset $U$ of the real line $X = \mathbb{R}$ *open* if around each of its
 +++ hint
 In $L$ the supremum of a family is its union. Does $C \mapsto C \cap A$ respect it?
 +++
-1. $L$ is a complete lattice, and suprema are unions, since unions of open sets are open. The map $f(C) = C \cap A$ from $L$ to $L$ respects unions: $\big(\bigcup C_i\big) \cap A = \bigcup (C_i \cap A)$. For the empty family both sides are empty. So there is a best answer, the union of all open $C$ with $C \cap A \subseteq B$.
+1. $L$ is a complete lattice, and suprema are unions, since unions of open sets are open. If $C$ is open, then $C \cap A$ is open too: around a common point each of the two sets contains an interval with this point in the middle, and the shorter one lies in both. So $f(C) = C \cap A$ is a map from $L$ to $L$. It respects unions: $\big(\bigcup C_i\big) \cap A = \bigcup (C_i \cap A)$. For the empty family both sides are empty. So there is a best answer, the union of all open $C$ with $C \cap A \subseteq B$.
 2. $\neg A$ is the largest open set that has no point in common with $A$. For $A = \mathbb{R} \setminus \{0\}$ only the subsets of $\{0\}$ are possible, and of these only $\varnothing$ is open. So $\neg A = \varnothing$, and $\neg \neg A = \mathbb{R}$, which is more than $A$.
 3. $A \subseteq \neg \neg A$. For $A$ is an open set that has no point in common with $\neg A$, and $\neg\neg A$ is the largest one. So if one reads $\neg$ as "not", then among open sets "not not $A$" need not give back $A$.
 :::

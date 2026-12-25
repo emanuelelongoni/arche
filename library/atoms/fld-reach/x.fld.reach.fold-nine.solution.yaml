@@ -1,0 +1,52 @@
+id: x.fld.reach.fold-nine.solution
+kind: solution
+cluster: fld-reach
+status: draft
+title: A cubic and two lists
+gist: The triple angle formula for 120 degrees gives the cubic, and Euler's function sorts the numbers.
+body: |-
+  *The answer*
+
+  (a) Bring $(0,1)$ onto the line $y=-1$ and $(1,-3)$ onto the line $x=-1$. There are three creases, and the one that rises most steeply has the slope $2\cos40°$. (b) With folds only: $7,9,13,14,18,19,21,26,27,28$. Not even with folds: $11,22,23,25,29$.
+
+  *The argument*
+
+  *Step 1.* The fold in (a) is right. For $t=2\cos\varphi$ we have $t^3-3t=2\cos3\varphi$. For $\varphi=40°$, $80°$ and $160°$ the right side is $2\cos120°=2\cos240°=2\cos480°=-1$. So the three numbers $1.532\ldots$, $0.347\ldots$ and $-1.879\ldots$ are the roots of $t^3-3t+1$. Use [[geo.constructions.origami]] with $a=0$, $b=-3$ and $c=1$.
+
+  *Step 2.* The lists in (b) are right. By [[geo.constructions.gauss-wantzel]] the polygons that need no fold are those with $n=3,4,5,6,8,10,12,15,16,17,20,24,30$. For the other $n$ the values of $\varphi(n)$ are these.
+  $$\begin{array}{c|cccccccccc}
+  n&7&9&13&14&18&19&21&26&27&28\\\hline
+  \varphi(n)&6&6&12&6&6&18&12&12&18&12
+  \end{array}\qquad
+  \begin{array}{c|ccccc}
+  n&11&22&23&25&29\\\hline
+  \varphi(n)&10&10&22&20&28
+  \end{array}$$
+  In the first table only the primes $2$ and $3$ occur, and each value in the second table is divisible by $5$, $7$ or $11$. Use [[fld.reach.fold-polygons]]. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+solves: x.fld.reach.fold-nine
+requires:
+- atom: geo.constructions.origami
+  capability: apply
+  reason: The slopes of the creases are the roots of a cubic.
+- atom: fld.reach.fold-polygons
+  capability: apply
+  reason: Which polygons can be folded.
+- atom: geo.constructions.gauss-wantzel
+  capability: apply
+  reason: Which polygons can be drawn without folds.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The fold in (a) is right.
+  title: The fold
+- id: s2
+  output: The lists in (b) are right.
+  title: The lists

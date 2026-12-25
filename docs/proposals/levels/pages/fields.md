@@ -255,13 +255,93 @@ A price is a degree. All roots of one polynomial of degree $n$ together cost at 
 
 ### What can be drawn with a ruler and a compass?
 
-1. **What does each stroke of the pencil solve?** 9 atoms.
-2. **Which lengths are out of reach?** 7 atoms.
-   - *Needs, traced:* [Why does the sum of two roots satisfy an equation too?](#seen-from-below)
-3. **Which polygons can be drawn?** 3 atoms.
-   - *Needs, traced:* [What does each stroke of the pencil solve?](#constructible) · [Which lengths are out of reach?](#constructible) · [When does a power return to 1?](numbers.md#division) · [Do the subgroups find every field in between?](#galois) · [Which fields are made of roots of unity?](#kummer) · [How many subgroups of each order are there?](groups.md#p-groups)
-4. **What can one tool do alone?** *(tangent)* 5 atoms.
-   - *Needs, traced:* [What does each stroke of the pencil solve?](#constructible)
+Every tool has a field. Each stroke with ruler and compass solves an equation of degree one or two, so from a segment of length $1$ one reaches the numbers at the top of a tower of real fields with steps of degree $2$, and no others. Whether a given algebraic number is among them is decided by the field that all its conjugates generate together: its degree must be a power of $2$. A fold of paper adds steps of degree $3$. A stick instead of the compass takes something away that no degree shows.
+
+*What belongs here.* A reading belongs if it asks which numbers a tool reaches with finitely many moves, and what the tool cannot leave. Equations solved with roots of any degree, all fields of roots of unity, and numbers reached only as limits are inquiries of their own.
+
+1. **What does each stroke of the pencil solve?** 4 atoms.
+   - *Answer:* An equation of degree one or two whose coefficients come from the marks that are already there. In the other direction ruler and compass can add, subtract, multiply, divide and take square roots. So the numbers that can be reached are exactly the elements of the real fields that one gets from the rational numbers by adjoining one real square root after the other.
+   - *Opening:* To solve $x^2-5x+6=0$, mark the points $(0,1)$ and $(5,6)$ and draw the circle that has the segment between them as a diameter. It meets the horizontal axis at $2$ and at $3$. Now try $x^2-x-1=0$ with $(0,1)$ and $(1,-1)$. This circle meets the axis at $1.618\ldots$ and at $-0.618\ldots$, and nobody has taken a square root. Why does this work? And which equations can one solve by drawing?
+   - *Afterwards the reader can* solve a quadratic equation with one circle
+   - *Afterwards the reader can* find the square roots that a given drawing needs
+   - *Afterwards the reader can* turn an expression with square roots into a drawing
+   - *Needs* [What does a small field see in a larger one?](#seen-from-below): The degree of an extension, and that degrees multiply in a tower.
+   - *Needs* [What can one new element satisfy?](#seen-from-below): An element of degree $2$ satisfies a quadratic equation.
+   - *Helped by* [Do two polynomials share a root, if nobody can find the roots?](rings.md#polynomials): How many common points two curves can have. Two curves of degree $2$ can lead to an equation of degree $4$.
+   - *Leads to* [Which lengths are out of reach?](#constructible): Every step of the tower has degree $2$. Which numbers does this exclude?
+   - *For the writer:* The wrong turn is to expect more from two circles than from a line and a circle, since two equations of degree $2$ can lead to one of degree $4$. Subtract the two equations, and only a line is left. The parabolas $y=x^2$ and $y^2=2x$ really do more: they meet at $\sqrt[3]2$. The proof that teaches most is this subtraction. Show sums and products with parallels, and draw a parallel once with the compass. The long recipe in fld.draw.arithmetic.proof is only for reference. The picture is the circle of the opening, and beside it two circles with the line through their common points. Close with x.fld.reach.three-curves.
+2. **Which lengths are out of reach?** 2 atoms.
+   - *Answer:* All numbers whose degree over the rational numbers is not a power of $2$, and all numbers that satisfy no rational equation. For the degree of a tower is a power of $2$, and the degree of each number in it divides this power. So the cube cannot be doubled and the angle of $60°$ cannot be divided into three equal parts.
+   - *Opening:* Type $1$ into a calculator. Then repeat: times $2$, square root, square root. After five rounds it shows $1.25963\ldots$, and $\sqrt[3]2$ is $1.25992\ldots$ Each of these steps can be done with ruler and compass, and after ten rounds no microscope sees a difference. So one can double the cube as exactly as one likes. What can it mean, then, that it is impossible?
+   - *Afterwards the reader can* prove that a length cannot be drawn, from one irreducible polynomial
+   - *Afterwards the reader can* say what a drawing that only comes close proves, and what it does not
+   - *Afterwards the reader can* decide which whole numbers of degrees can be drawn
+   - *Needs* [What does each stroke of the pencil solve?](#constructible): Numbers that can be drawn lie in towers of real quadratic steps.
+   - *Needs* [Why does the sum of two roots satisfy an equation too?](#seen-from-below): The degree of an element divides the degree of the extension.
+   - *Helped by* [When does repeating a step lead to a solution?](analysis.md#contraction): Why the calculator converges, whatever number one starts with.
+   - *Leads to* [Is a power of two enough?](#constructible): The degree excludes $3$, $5$ and $6$. Does degree $4$ always allow a drawing?
+   - *Leads to* [What does one fold of paper add?](#constructible): The cube root of $2$ can be found if one more tool is allowed.
+   - *For the writer:* The wrong turn is that the procedure of the calculator never ends, so the number is out of reach. By the same reason one could not draw $\frac13$, the limit of the exponents $\frac14,\frac5{16},\frac{21}{64},\dots$. That one way fails says nothing about the others. One needs something that all finite drawings have in common, and this is the degree. The proof that teaches most is that of fld.draw.required. Climb with the drawing, and read the degree of the number only once, at the end. The picture is a staircase with the floors $1$, $2$, $4$, $8$, and a step of height $3$ that fits between no two floors. Close with x.fld.reach.small-angles.
+3. **Is a power of two enough?** 2 atoms.
+   - *Answer:* No. There are numbers of degree $4$ that cannot be drawn. A real algebraic number can be drawn exactly if the field that all its conjugates generate has a power of $2$ as its degree, and then the square roots can be chosen inside the field of the number itself. For an equation of degree $4$ one cubic equation decides: one looks whether it has a rational root.
+   - *Opening:* Two ladders lean across an alley, one $3$ metres long and one $2$ metres long, each from the foot of one wall to the other wall. They cross $1$ metre above the ground. How wide is the alley? About $1.23$ metres. The height $A$ at which the longer ladder touches the wall satisfies $A^4-2A^3-5A^2+10A-5=0$. The degree is $4$, a power of $2$. Is there a drawing that finds the width exactly?
+   - *Afterwards the reader can* decide with a cubic whether the real roots of a rational polynomial of degree $4$ can be drawn
+   - *Afterwards the reader can* find the square roots from a rational root of this cubic
+   - *Afterwards the reader can* explain why the field of one number does not decide, and the field of all its conjugates does
+   - *Needs* [Which lengths are out of reach?](#constructible): The degree of a number that can be drawn is a power of $2$.
+   - *Needs* [Do the subgroups find every field in between?](#galois): The correspondence, with the index as the degree.
+   - *Needs* [What do the maximal subgroups of a $p$-group meet in?](groups.md#p-groups): In a group of order a power of $2$ each smaller subgroup lies in one of index $2$. Quoted.
+   - *Helped by* [When are there as many symmetries as the degree?](#symmetric-extension): Two steps of degree $2$ need not make a Galois extension.
+   - *Leads to* [Which polygons can be drawn?](#constructible): For the regular polygons the field of all conjugates is known. What does the criterion say about them?
+   - *Leads to* [What does the cubic show?](#group-of-equation): The cubic of this page is made from the sums $x_1x_2+x_3x_4$. It tells something about the group of the equation of degree $4$.
+   - *Leads to* [What does a radical step look like in the group?](#radicals): Replace the square roots by roots of any degree. The plan of the proof stays the same, and roots of unity are the new difficulty.
+   - *For the writer:* The wrong turn is that $4=2\cdot2$, so there must be a field half way. Look for it. A field $F$ before the last step splits the polynomial into two quadratic factors, and the sum $\theta$ of their constant terms lies in $F$. But $\theta$ satisfies $Y^3+5Y^2+20=0$, which has no rational root. So it has degree $3$, and $F$ has no room for it. This proof of part (b) needs no Galois theory and comes first. The proof that teaches most is the way back in the criterion. In the group one climbs from the subgroup that fixes $z$ and not from the trivial one, so all fields stay inside $\mathbb Q(z)$ and real. The picture shows the subgroups above the one that fixes a root, once for the ladders with nothing in between, and once for $\sqrt[4]2$ with one group half way. Close with x.fld.reach.two-quartics.
+4. **Which polygons can be drawn?** 3 atoms.
+   - *Answer:* Those whose number of corners is a power of $2$ times different primes of the form $2^{2^k}+1$, such as $3$, $5$ and $17$. The symmetries that decide are not the rotations of the polygon. They are the maps $\zeta\mapsto\zeta^k$, which keep one corner and carry neighbours apart. For $17$ corners they form a cyclic group of order $16$, and halving it again and again gives the square roots.
+   - *Opening:* Take a regular polygon with $17$ corners on the unit circle, and number the corners from $0$, which is the point $(1,0)$. Double the first coordinates of the corners $1$, $2$, $4$, $8$ and add them: $1.8649+1.4780+0.1845-1.9659=1.5615\ldots$ This is $\frac{\sqrt{17}-1}2$. With the corners $1,2,3,4$ one gets $4.4189\ldots$, and no single square root gives this number. What do $1,2,4,8$ have in common?
+   - *Afterwards the reader can* decide for a given number of corners whether the regular polygon can be drawn
+   - *Afterwards the reader can* find the first quadratic equation for a polygon with a prime number of corners
+   - *Afterwards the reader can* put polygons together from others
+   - *Needs* [Is a power of two enough?](#constructible): The field of all conjugates decides.
+   - *Needs* [What does each stroke of the pencil solve?](#constructible): One circle solves a quadratic equation.
+   - *Needs* [Why are the units modulo a prime cyclic?](groups.md#cyclic): The units modulo a prime number form a cyclic group.
+   - *Needs* [Which square roots hide in a regular polygon?](#galois): One square root hides in each polygon with an odd prime number of corners.
+   - *Helped by* [Can the group of the pentagon tell the pentagon from the star?](groups.md#small-specimens): The map $k\mapsto2k$ carries the pentagon to the star.
+   - *Leads to* [What does one fold of paper add?](#constructible): The heptagon is out of reach. Its cosine has degree $3$, and there is a tool for this.
+   - *Leads to* [Which fields are made of roots of unity?](#kummer): Here only roots of unity of prime order and their squares are needed. What do the others look like?
+   - *For the writer:* The wrong turn is to use the symmetry that one sees, the rotation by one corner. It moves the number $1$, and an automorphism of a field does not. The map $\zeta\mapsto\zeta^3$ runs through the corners $1,3,9,10,13,5,15,11,16,14,8,7,4,12,2,6$. Every second one of these is $\pm1,\pm2,\pm4,\pm8$. The proof that teaches most is the second step for $17$: the product of the two sums has to be a whole number, because doubling the index permutes the terms of each sum. The general theorem comes afterwards. That $\zeta$ has degree $p-1$ is Eisenstein's criterion. That no further primes of the form $2^{2^k}+1$ are known is a report and not a theorem. The picture is the polygon with $1,2,4,8$ and their mirror images in black and the other eight in white. Close with x.fld.reach.thirteen.
+5. **What does one fold of paper add?** 4 atoms.
+   - *Answer:* The roots of cubic equations, and nothing more. A fold that brings two points onto two lines has a slope of degree at most $3$ over the field of the drawing. So degrees may now contain the prime $3$ besides $2$. The heptagon and the polygon with $9$ corners can be folded, and the one with $11$ corners cannot.
+   - *Opening:* Take squared paper. Fold it so that the point $(1,1)$ comes to lie on the line $y=-1$ and at the same time the point $(-1,-2)$ on the line $x=1$. There are three ways to do this, and only one of the creases rises from left to right. Its slope is $1.24697\ldots$, which is $2\cos\frac{360°}7$. No ruler and compass can draw the regular heptagon, and here it lies in one crease. How can a fold do what a compass cannot?
+   - *Afterwards the reader can* find a fold for a given cubic equation
+   - *Afterwards the reader can* decide which regular polygons can be folded
+   - *Afterwards the reader can* bound the degree of what a new tool can reach
+   - *Needs* [Which polygons can be drawn?](#constructible): The field of a regular polygon, and the condition for ruler and compass.
+   - *Needs* [What does each stroke of the pencil solve?](#constructible): Lines and circles cost one square root.
+   - *Needs* [Do the subgroups find every field in between?](#galois): A chain of subgroups gives a chain of fields.
+   - *Leads to* [Which equations of prime degree can be solved?](#radicals): The polygon with $11$ corners needs an equation of degree $5$. Can roots of higher degree solve it?
+   - *Leads to* [Can a stick of length one replace the compass?](#constructible): One tool more gives the prime $3$. What does one tool less take away?
+   - *For the writer:* The wrong turn is that a fold is a reflection, and reflections can be done with ruler and compass. This is right for a line that one knows. Here the line has to be found, so that two things happen at once. A second one is that now everything can be drawn. The proof that teaches most is that of geo.constructions.origami. A line has two parameters. The first condition removes one, and the second one leaves a cubic equation. The general bound on the degree may be folded. The picture shows the three creases, and then the two parabolas that all three of them touch. The marked ruler of Archimedes is one more tool, shown as a short example without a claim that it does the same as a fold. Close with x.fld.reach.fold-nine.
+6. **Can a stick of length one replace the compass?** *(tangent)* 1 atoms.
+   - *Answer:* Not entirely. With a ruler and a stick that lays off the length $1$ on a line one reaches square roots of sums of two squares, and so $\sqrt2$ and $\sqrt5$ and even the regular pentagon. But every number that one reaches has only real conjugates. The point where the line $x=\sqrt2-1$ meets the unit circle does not have this property.
+   - *Opening:* Draw the unit circle and the vertical line at $\sqrt2-1\approx0.414$. They meet at the height $0.910\ldots$ Now draw the same picture once more with $-\sqrt2$ in the place of $\sqrt2$. The line stands at $-2.414$ and misses the circle. No calculation with rational numbers can tell $\sqrt2$ from $-\sqrt2$. If each step of a tool works in both pictures, can this tool ever find the point?
+   - *Afterwards the reader can* decide with conjugates that ruler and stick cannot reach a number
+   - *Afterwards the reader can* find a number with the stick by writing it as a root of a sum of two squares
+   - *Needs* [What does each stroke of the pencil solve?](#constructible): What ruler and compass reach.
+   - *Needs* [Why is there no preferred square root of minus one?](#places-for-a-field): An embedding of a field extends to a larger field.
+   - *Needs* [In how many ways does a field embed?](#places-for-a-field): The images of a number under all embeddings are its conjugates.
+   - *Leads to* [What prevents an order?](#ordered): Each embedding into the real numbers gives an order of the field. A sum of squares is positive in all of them.
+   - *Leads to* [What can a ruler do alone?](#constructible): Take the stick away too. What is left for the ruler?
+   - *For the writer:* The wrong turn is that the stick is a compass, since its end runs on a circle of radius $1$. But one meets this circle only with lines through its centre, and such a line meets the circle in every picture. The proof that teaches most is the only one: a root of a sum of two squares stays real in every picture. The picture is the two drawings side by side. A theorem of Hilbert says that the stick reaches every totally real number that ruler and compass reach. It can be named, but it is not proved in the library. Close with x.fld.reach.stick-roots.
+7. **What can a ruler do alone?** *(tangent)* 5 atoms.
+   - *Answer:* From two points not even their midpoint. A photograph of a correct drawing with a ruler is again a correct drawing, and photographs do not keep midpoints. But if one circle with its centre lies on the table, the ruler finds every point that ruler and compass find.
+   - *Opening:* Mark two points on a sheet of paper. Find the point half way between them with a ruler that has no marks. You may choose as many further points as you like. Try it for ten minutes. What could convince you that it is impossible? Now somebody lays a coin on the paper, draws its edge and marks its centre, and suddenly it can be done. What does the coin know?
+   - *Afterwards the reader can* halve a segment with a ruler if a parallel is given
+   - *Afterwards the reader can* prove that a ruler cannot find a point, with a set of points that it cannot leave
+   - *Needs* [What does a photograph of a plane keep?](geometry.md#projective): A photograph keeps lines and the cross-ratio, and in general no midpoints.
+   - *Needs* [What does each stroke of the pencil solve?](#constructible): What ruler and compass reach.
+   - *Leads to* [What do Pappus and Desargues know about numbers?](geometry.md#projective): Calculating with a ruler turns points into numbers. Which theorems about lines make the rules of calculation true?
+   - *For the writer:* The wrong turn is that a clever choice of one more point may help. It breaks if an opponent makes the choices. A construction must succeed for every choice, so also for points from a set in which the midpoint is missing. The proof that teaches most is the first step for the ruler alone, where this set is made with $\sqrt2$. That the centre of a circle cannot be found needs a transcendental number, and this proof may be folded. The picture is the figure of the complete quadrilateral that draws a parallel, and beside it a photograph of the same figure. Close with x.geo.constructions.halve.
 
 <a id="separable"></a>
 

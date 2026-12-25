@@ -1,0 +1,76 @@
+id: fld.reach.fold-polygons.proof
+kind: proof
+cluster: fld-reach
+status: draft
+title: Steps of degree two and three
+gist: Every move costs a degree of at most 3, and the real field of the polygon has a commutative group, so it can
+  be climbed in steps of degree 2 and 3 that stay real.
+body: |-
+  *The argument*
+
+  *Step 1.* Let $\zeta=e^{2\pi i/n}$, $c=2\cos\frac{2\pi}n$ and $M=\mathbb Q(c)$. Then $M$ is a real field, and it is Galois over $\mathbb Q$ with a commutative group of order $\frac{\varphi(n)}2$. By [[fld.galois.cyclotomic]] $\mathbb Q(\zeta)$ is Galois with a commutative group of order $\varphi(n)$. As $c=\zeta+\zeta^{-1}$ is real and $\zeta$ is a root of $X^2-cX+1$ and not real, $\mathbb Q(\zeta)$ has degree $2$ over $M$. In a commutative group every subgroup is normal, so $M$ is Galois over $\mathbb Q$, and its group is a quotient of the larger one.
+
+  *Step 2.* For each drawing there are real fields $\mathbb Q=F_0\subseteq F_1\subseteq\cdots\subseteq F_r$ with $[F_{i+1}:F_i]\le3$ such that all marks have coordinates in $F_r$ and all figures are defined over $F_r$. This holds at the beginning. The line through two marks and the circle around a mark through another one are defined over the field of the coordinates. A common point of two figures needs one square root at most, by [[fld.reach.one-root]]. A crease is defined over $F_r$ or over $F_r(t)$ with $[F_r(t):F_r]\le3$, by [[fld.reach.fold-degree]].
+
+  *Step 3.* If the polygon can be drawn with folds, then $\varphi(n)=2^a3^b$. By the second step $\cos\frac{2\pi}n=\frac c2$ lies in a field whose degree over $\mathbb Q$ is a product of factors $1$, $2$ and $3$. So $[M:\mathbb Q]=\frac{\varphi(n)}2$ divides a number $2^a3^b$.
+
+  *Step 4.* The numbers that can be reached with folds form a field that contains the square roots of its nonnegative elements and the real roots of its polynomials $T^3+aT^2+bT+e$. The first part is proved as in [[fld.draw.arithmetic]], where one may begin with more marks. For the second part we may suppose that $e\ne0$, since otherwise $0$ is a root, and the others satisfy a quadratic equation. The points $(a,1)$ and $(e,b)$ can be marked and the lines $y=-1$ and $x=-e$ can be drawn. By [[geo.constructions.origami]] the creases are the lines $y=tx-at-t^2$ for the real roots $t$ of the polynomial. So there are at most three, and one may draw them. The crease meets the lines $x=0$ and $x=1$ at two heights whose difference is $t$. So $t$ can be reached.
+
+  *Step 5.* If $\varphi(n)=2^a3^b$, the polygon can be drawn with folds. A finite commutative group with more than one element has a subgroup of prime index: take a proper subgroup of the greatest possible order. The quotient has no subgroups except itself and the trivial one, so it is cyclic of prime order. By repeating this, and by [[fld.galois.correspondence]], one gets a chain of fields $\mathbb Q=M_0\subset M_1\subset\cdots\subset M_s=M$ in which each step has the degree $2$ or $3$. All of them are real. If a step has degree $2$, then $M_{i+1}=M_i(\sqrt d)$ with $d\in M_i$ and $d>0$. If it has degree $3$, then $M_{i+1}=M_i(t)$, and $t$ is a real root of a cubic polynomial over $M_i$. By the fourth step all elements of $M_{i+1}$ can be reached if those of $M_i$ can. So $\cos\frac{2\pi}n=\frac c2$ can be reached. $\blacksquare$
+
+  *Remarks*
+
+  The first values of $\varphi(n)$ for $n=3,\dots,11$ are $2,2,4,2,6,4,6,4,10$. The number $10$ contains the prime $5$. For $13$ and $19$ the values are $12$ and $18$.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: fld.reach.fold-polygons
+requires:
+- atom: fld.reach.fold-degree
+  capability: apply
+  reason: The slope of a crease has degree at most 3.
+- atom: fld.reach.one-root
+  capability: apply
+  reason: Lines and circles cost one square root.
+- atom: geo.constructions.origami
+  capability: apply
+  reason: A fold finds the real roots of a cubic.
+- atom: fld.galois.cyclotomic
+  capability: apply
+  reason: The field of a root of unity has a commutative group of order the value of Euler's function.
+- atom: fld.galois.correspondence
+  capability: apply
+  reason: Fields in between belong to subgroups.
+- atom: fld.draw.arithmetic
+  capability: apply
+  reason: The same calculations work with folds, beginning with more marks.
+parts:
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: Let $\zeta=e^{2\pi i/n}$, $c=2\cos\frac{2\pi}n$ and $M=\mathbb Q(c)$.
+  title: The field of the polygon
+- id: s2
+  output: For each drawing there are real fields $\mathbb Q=F_0\subseteq F_1\subseteq\cdots\subseteq F_r$ with $[F_{i+1}:F_i]\le3$
+    such that all marks have coordinates in $F_r$ and all figures are defined over $F_r$.
+  title: Every move has a small degree
+- id: s3
+  output: If the polygon can be drawn with folds, then $\varphi(n)=2^a3^b$.
+  title: The condition is necessary
+  after:
+  - s1
+  - s2
+- id: s4
+  output: The numbers that can be reached with folds form a field that contains the square roots of its nonnegative
+    elements and the real roots of its polynomials $T^3+aT^2+bT+e$.
+  title: Calculating with folds
+- id: s5
+  output: If $\varphi(n)=2^a3^b$, the polygon can be drawn with folds.
+  title: The condition is sufficient
+  after:
+  - s1
+  - s4

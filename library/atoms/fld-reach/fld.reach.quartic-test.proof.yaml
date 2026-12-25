@@ -1,0 +1,56 @@
+id: fld.reach.quartic-test.proof
+kind: proof
+cluster: fld-reach
+status: draft
+title: The product of two roots plus the product of the other two
+gist: A factorisation of a quartic into two quadratics gives a root of the cubic, and this root is the sum of the
+  two constant terms.
+body: |-
+  *The argument*
+
+  *Step 1.* If $f=(X^2+pX+q)(X^2+rX+s)$ over a field that contains $\mathbb Q$, then $q+s$ is a root of $g$. Comparing coefficients we get $a=p+r$, $b=q+s+pr$, $c=ps+qr$ and $d=qs$. Insert these and $Y=q+s$ into $g$. We have $Y^3-bY^2=-pr(q+s)^2$ and
+  $$ac-4d=p^2s+r^2q+pr(q+s)-4qs .$$
+  Multiply the second by $q+s$ and add the first. The sum is $(p^2s+r^2q-4qs)(q+s)$. On the other side
+  $$a^2d-4bd+c^2=qs(p+r)^2-4qs(q+s)-4prqs+(ps+qr)^2=(p^2s+r^2q-4qs)(q+s) .$$
+  So $g(q+s)=0$.
+
+  *Step 2.* Part (b) holds. Suppose that the irrational real root $z$ of $f$ can be constructed. By [[fld.draw.criterion]] it lies in a real quadratic tower. Take the first field of the tower that contains $z$. It is not $\mathbb Q$, so there is a field $F$ before it, and $z$ has degree $2$ over $F$. So the minimal polynomial of $z$ over $F$ is a quadratic factor of $f$, and by the first step $g$ has a root $\theta\in F$. If $g$ has no rational root, then it is irreducible, because its degree is $3$. So $\theta$ has degree $3$ over $\mathbb Q$. But this degree divides $[F:\mathbb Q]$, which is a power of $2$. This is a contradiction.
+
+  *Step 3.* If $x_1,x_2,x_3,x_4$ are the complex roots of $f$, each as often as it occurs, then the roots of $g$ are $x_1x_2+x_3x_4$, $x_1x_3+x_2x_4$ and $x_1x_4+x_2x_3$. Take letters for the $x_i$. Then the first step, applied to the three ways to form two pairs, shows that the three sums are roots of $g$. They are different polynomials in the letters, so $g$ is the product of the three factors $Y-(x_1x_2+x_3x_4)$ and so on. Now insert the roots of $f$.
+
+  *Step 4.* Part (a) holds. Let $\theta\in\mathbb Q$ be a root of $g$. We may number the roots of $f$ such that $\theta=x_1x_2+x_3x_4$. The numbers $x_1x_2$ and $x_3x_4$ are the roots of $T^2-\theta T+d$. The numbers $x_1+x_2$ and $x_3+x_4$ are the roots of $T^2+aT+(b-\theta)$. So two square roots give a field $E$ that contains all four. The roots of $f$ satisfy the quadratic equations $T^2-(x_1+x_2)T+x_1x_2=0$ and $T^2-(x_3+x_4)T+x_3x_4=0$ over $E$, so two more square roots give a field $E'$ with all roots of $f$. Its degree over $\mathbb Q$ is a power of $2$. Let $z$ be a real root of $f$. The other roots of its minimal polynomial are roots of $f$ too. So the field $N$ of [[fld.reach.galois-criterion]] lies in $E'$, and its degree is a power of $2$. So $z$ can be constructed. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: fld.reach.quartic-test
+requires:
+- atom: fld.draw.criterion
+  capability: apply
+  reason: Numbers that can be drawn are the elements of towers of real quadratic steps.
+- atom: fld.reach.galois-criterion
+  capability: apply
+  reason: The degree of the field of all roots decides.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: If $f=(X^2+pX+q)(X^2+rX+s)$ over a field that contains $\mathbb Q$, then $q+s$ is a root of $g$.
+  title: A factorisation gives a root of the cubic
+- id: s2
+  output: Part (b) holds.
+  title: No rational root
+  after:
+  - s1
+- id: s3
+  output: If $x_1,x_2,x_3,x_4$ are the complex roots of $f$, each as often as it occurs, then the roots of $g$ are
+    $x_1x_2+x_3x_4$, $x_1x_3+x_2x_4$ and $x_1x_4+x_2x_3$.
+  title: The roots of the cubic
+  after:
+  - s1
+- id: s4
+  output: Part (a) holds.
+  title: A rational root
+  after:
+  - s3

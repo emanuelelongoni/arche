@@ -1,0 +1,41 @@
+# Three proofs that every n > 1 has a prime divisor. Every strut is a true dependence: what stands lower is used by what stands higher.
+alt: >-
+  Three stems that rise to one goal: every number greater than 1 is divisible by a prime. The ground: ordinary induction. Left stem: strong induction, a number is
+  prime or a product of two smaller ones. Middle stem: the least divisor greater than 1 is prime. Right stem: going from a number to a smaller divisor comes to an
+  end. Each of the three tools follows from the one to the left of it, and the first from ordinary induction.
+caption: 'Each stem uses one of the three tools, and each tool has its root in induction. The tools hang together too: strong induction follows from ordinary induction, a least element from strong induction, and "no way down" from a least element. And from "no way down" one gets back to strong induction. So whoever has one of the three has them all.'
+height: {wide: 556, narrow: 640}
+ground: {wide: 418, narrow: 498}
+rooms:
+  goal:
+    text: 'Every $n > 1$ is divisible<br>by a prime number'
+    wide: [50, 50, 50, 82]
+    narrow: [50, 50, 84, 82]
+    tone: goal
+  strong:
+    text: 'Prime, or<br>a product of<br>two smaller<br>numbers'
+    wide: [17, 240, 28, 118]
+    narrow: [17, 260, 31, 150]
+  least:
+    text: 'The least<br>divisor > 1<br>is prime'
+    wide: [50, 240, 28, 118]
+    narrow: [50, 260, 31, 150]
+  descent:
+    text: 'Smaller and<br>smaller divisors<br>come to<br>an end'
+    wide: [83, 240, 28, 118]
+    narrow: [83, 260, 31, 150]
+  induction:
+    text: 'Induction:<br>from $n$ to $n + 1$'
+    wide: [50, 482, 56, 112]
+    narrow: [50, 566, 84, 112]
+    tone: ground
+struts:
+  - [strong, goal, 12, -24]
+  - [least, goal, 12, 0]
+  - [descent, goal, 12, 24]
+  - [induction, strong, 12, -24]
+  - [induction, least, 12, 0]
+  - [induction, descent, 12, 24]
+routes:
+  - {text: from below, wide: [12, 136], narrow: [12, 150]}
+  - {text: from above, wide: [88, 136], narrow: [88, 150]}

@@ -1,0 +1,111 @@
+# The mathematics that the reading states in its own prose and that no atom holds, with its certificates (R16).
+- id: m1
+  place: The opening
+  claim: >-
+    The free group on two letters has exactly 4 homomorphisms to Z/2 and the free group on three letters has exactly 8. So the two groups are not isomorphic.
+  lean:
+    path: lean/Arche/Developments/OneEqualsTwo/Claim1.lean
+    declaration: Arche.Developments.OneEqualsTwo.Claim1.certificate
+    scope: All parts of the claim, for the groups of the words in two and three letters and for any two groups that are free on two and on three elements. That each
+      of the two groups contains a copy of the other, which the page only tells, is not covered.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m2
+  place: The pause on the three laws
+  claim: >-
+    Let m be a map A x A -> A and l, r maps A -> A with l(m(x,y)) = x, r(m(x,y)) = y, m(l(x),r(x)) = x. If A is finite, it has at most one element. On {0,1,2,...}
+    such m, l, r exist: m(x,y) = (x+y)(x+y+1)/2 + y with the two coordinates as l and r; here m(1,1) = 4.
+  lean:
+    path: lean/Arche/Developments/OneEqualsTwo/Claim2.lean
+    declaration: Arche.Developments.OneEqualsTwo.Claim2.certificate
+    scope: 'All parts of the claim. Also proved: m is a bijection from the pairs to the elements, and on 0, 1, 2, … the formula numbers the points along the walk
+      of the figure, from each point to the next.'
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m3
+  place: '"And one can go on"'
+  claim: >-
+    Let F be free on z in the class K of all algebras with m, l, r and the three laws. Then F is free on the two elements l(z), r(z), and on the three elements l(z),
+    l(r(z)), r(r(z)). For every n >= 1 there are n elements of F on which F is free, so in K all free algebras on finite nonempty sets are isomorphic. F is not free
+    on any infinite set.
+  lean:
+    path: lean/Arche/Developments/OneEqualsTwo/Claim3.lean
+    declaration: Arche.Developments.OneEqualsTwo.Claim3.certificate
+    scope: All parts of the claim. The elements on which F is free are also proved to be different from each other. For an infinite set the certificate uses the theorem
+      on infinitely many generators, which is proved in the certificate of its atom.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m4
+  place: The pause on the field with two elements
+  claim: >-
+    If a vector space over the field with two elements has a basis with n elements, it has 2^n linear maps to the field and 2^n vectors. So another finite basis has
+    n elements too.
+  lean:
+    path: lean/Arche/Developments/OneEqualsTwo/Claim4.lean
+    declaration: Arche.Developments.OneEqualsTwo.Claim4.certificate
+    scope: 'All parts of the claim. Also proved: to each choice of values on the basis there is exactly one linear map to the field.'
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m5
+  place: '"A strange example, made on purpose?"'
+  claim: >-
+    There is a ring R with 1 different from 0 for which R and R^2 are isomorphic as left modules. For any ring R, R and R^2 are isomorphic as left modules exactly
+    when there are a, b, c, d in R with ac = 1, bd = 1, ad = 0, bc = 0 and ca + db = 1; the same condition is necessary and sufficient for right modules.
+  lean:
+    path: lean/Arche/Developments/OneEqualsTwo/Claim5.lean
+    declaration: Arche.Developments.OneEqualsTwo.Claim5.certificate
+    scope: All parts of the claim, with the equations exactly as stated for left modules. For right modules the condition is the same. The example is the ring of
+      all linear maps from the space of real sequences to itself. That most rings one meets are not of this kind is not covered.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m6
+  place: Problem "How a group sees small groups"
+  claim: >-
+    Let h_n(G) be the number of homomorphisms from G to Z/n, n >= 1. Then h_n(Z^k) = n^k, h_n(Z/m) = gcd(m,n) for m >= 1, h_2(Z/4) = 2 and h_2(Z/2 x Z/2) = 4. The
+    free group on two letters and Z^2 both have n^2 homomorphisms to Z/n. To the group of the permutations of three things the first has 36 and the second 18.
+  lean:
+    path: lean/Arche/Developments/OneEqualsTwo/Claim6.lean
+    declaration: Arche.Developments.OneEqualsTwo.Claim6.certificate
+    scope: 'All parts of the claim. Also proved: the elements g of Z/n with mg = 0 are gcd(m, n) in number, exactly 18 pairs of permutations of three things commute,
+      and neither Z/4 and Z/2 x Z/2 nor the free group on two letters and Z^2 are isomorphic.'
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m7
+  place: Problem "Packing sequences"
+  claim: >-
+    On the real vector space V of all sequences the maps l(v) = (v_0,v_2,v_4,...), r(v) = (v_1,v_3,...), m(v,w) = (v_0,w_0,v_1,w_1,...) satisfy the three laws, and
+    m is a linear isomorphism from V x V to V. A vector space with a finite basis with at least one element is not isomorphic to V x V for that space V.
+  lean:
+    path: lean/Arche/Developments/OneEqualsTwo/Claim7.lean
+    declaration: Arche.Developments.OneEqualsTwo.Claim7.certificate
+    scope: 'All parts of the claim, the last one for a vector space over any field. Also proved: if V has a basis with n elements, V x V has one with 2n elements.'
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer

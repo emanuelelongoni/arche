@@ -1,0 +1,100 @@
+# The mathematics that the reading states in its own prose and that no atom holds, with its certificates (R16).
+- id: m1
+  place: The opening and problem "All the closed groups"
+  claim: >-
+    In the table with Ada: E, F, G; Ben: E, F, I; Cem: E, G; Dora: F, I, S; Eva: E, F, G, S the languages common to Ada and Ben are E, F, and the people who speak
+    both are Ada, Ben, Eva. The groups A of people with lambda(rho(A)) = A are exactly the 12 that the solution lists. If a person who speaks exactly F and S is added,
+    then the closed groups of the new table, without this person, are exactly the old closed groups, and {Dora, Eva} is no longer closed.
+  lean:
+    path: lean/Arche/Developments/WhoSpeaksWhat/Claim1.lean
+    declaration: Arche.Developments.WhoSpeaksWhat.Claim1.certificate
+    scope: 'All parts of the claim, by going through all cases. Also proved: the common languages of each of the 12 groups, the smallest closed group with Ben and
+      Eva, and that exactly three closed groups contain the new person: the speakers of Spanish, the speakers of French, and everybody.'
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m2
+  place: '"There and back" and "The third question"'
+  claim: >-
+    Let f: P -> Q and g: Q -> P be maps between ordered sets with (y <= f(x) iff x <= g(y)). Then x <= g(f(x)); x <= x' gives f(x') <= f(x); f(g(f(x))) = f(x) and
+    g(f(g(y))) = g(y); gf is a closure operator on P; its closed elements are the values of g; f and g restrict to mutually inverse order-reversing bijections between
+    the values of g and the values of f.
+  lean:
+    path: lean/Arche/Developments/WhoSpeaksWhat/Claim2.lean
+    declaration: Arche.Developments.WhoSpeaksWhat.Claim2.certificate
+    scope: 'The whole claim, for all partially ordered sets P and Q, by the argument of the page. Also proved: the same statements for fg on Q.'
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m3
+  place: '"The same with other tables"'
+  claim: >-
+    The positive integers that divide all common multiples of 4 and 6 are 1, 2, 3, 4, 6, 12. For each subset S of a group the elements that commute with every element
+    of S form a subgroup. For v different from 0 in R^3 the vectors perpendicular to all vectors perpendicular to v are the multiples of v.
+  lean:
+    path: lean/Arche/Developments/WhoSpeaksWhat/Claim3.lean
+    declaration: Arche.Developments.WhoSpeaksWhat.Claim3.certificate
+    scope: 'All parts of the claim. Also proved: the common multiples of 4 and 6 are the multiples of 12, the vectors perpendicular to v form a plane, and the closed
+      sets of vectors are exactly the subspaces of space.'
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m4
+  place: '"Numbers out of a table"'
+  claim: >-
+    For a set A of rational numbers let A' be the set of all rational lower bounds of the set of all rational upper bounds of A. Then A' = A holds exactly when A
+    is empty, or A is all of Q, or there is a real number r such that A is the set of all rational numbers x <= r; and different r give different sets. The set of
+    the rational x with x < 0 or x^2 < 2 satisfies A' = A and has no largest element.
+  lean:
+    path: lean/Arche/Developments/WhoSpeaksWhat/Claim4.lean
+    declaration: Arche.Developments.WhoSpeaksWhat.Claim4.certificate
+    scope: 'All parts of the claim. Also proved: no set of all x ≤ r is empty or all of ℚ, the upper bounds of the last set are the y > 0 with y² > 2 and have no
+      smallest element, and from all x < 1/2 one gets all x ≤ 1/2. That the closed sets of every ordered set form a complete lattice is not covered.'
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m5
+  place: '"Behind every such pair stands a table"'
+  claim: >-
+    Let f and g be maps between the subsets of X and the subsets of Y with (B subset f(A) iff A subset g(B)). Then there is exactly one relation R between X and Y
+    such that f(A) = {y : x R y for all x in A} and g(B) = {x : x R y for all y in B}, for all A and B. Every closure operator on the subsets of X is of the form
+    g f for such a pair, with Y the set of the closed subsets and x R C iff x in C.
+  lean:
+    path: lean/Arche/Developments/WhoSpeaksWhat/Claim5.lean
+    declaration: Arche.Developments.WhoSpeaksWhat.Claim5.certificate
+    scope: 'The whole claim, for all sets X and Y and every closure operator. Also proved: in the only possible table x fits y exactly when y is in f({x}).'
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m6
+  place: Problem "Numbers and symmetries"
+  claim: >-
+    Let K be the field Q(sqrt 2, i) with its four automorphisms e, s, t, st. The automorphisms that fix sqrt 2 are e, t; those that fix i sqrt 2 are e, st; only e
+    fixes sqrt 2 + i. The numbers in K fixed by t are the a + b sqrt 2 with a, b rational, those fixed by s the a + c i, those fixed by st the a + d i sqrt 2, those
+    fixed by all four the rational numbers. So the closed sets of automorphisms are the five subgroups.
+  lean:
+    path: lean/Arche/Developments/WhoSpeaksWhat/Claim6.lean
+    declaration: Arche.Developments.WhoSpeaksWhat.Claim6.certificate
+    scope: 'The whole claim. Also proved: every number in K has the form a + b√2 + ci + di√2 for exactly one choice of fractions, K has no automorphisms besides the
+      four, and the closed sets of numbers are the five that the solution names.'
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer

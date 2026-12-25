@@ -1,0 +1,181 @@
+owner: dev.set.numbers.least.nobody-in-the-middle
+piles:
+- name: first-cases
+  title: Is the help there?
+  show: 3
+  place: after "it is enough to look at pairs"
+  note: '*Test the step at the smallest numbers.* Write down which earlier case the step uses, and look for the first number
+    at which this case is one of those that you may use.'
+  items:
+  - id: dev.set.numbers.least.nobody-in-the-middle/how-many-first-cases
+    marks: {purpose: first-cases, capability: apply, about: [set.numbers.least], needs: [], world: natural numbers, load: 1,
+      belief: An induction needs one first case.}
+    form: numbers
+    question: In each line a claim is to be proved for all natural numbers $n \ge 1$. The step is known for all $n$ for
+      which the smaller numbers in it are at least $1$. How many first cases must be proved separately, so that the step
+      can take care of all others?
+    rows:
+    - If it is true for $n - 1$, it is true for $n$.
+    - If it is true for $n - 3$, it is true for $n$.
+    - If it is true for $n - 1$ and for $n - 2$, it is true for $n$.
+    answer:
+    - 1
+    - 3
+    - 2
+    explanation: In the first the step can be used from $n = 2$ on, so only $n = 1$ is left. In the second it needs $n -
+      3 \ge 1$, that is $n \ge 4$, so $1, 2, 3$ are left. In the third it needs $n - 2 \ge 1$, so $n \ge 3$, and $1$ and
+      $2$ are left.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/NobodyInTheMiddle.lean
+      declaration: Arche.Drills.Items.NobodyInTheMiddle.how_many_first_cases
+      scope: For each step, the least number of first cases that are enough for every claim about the numbers from 1 on,
+        and that exactly 1, or 1, 2, 3, or 1, 2 must be among them. The step is taken to be shown for every n for which
+        the smaller numbers it uses are at least 1.
+  - id: dev.set.numbers.least.nobody-in-the-middle/powers-are-one
+    marks: {purpose: first-cases, capability: explain, about: [set.numbers.least, set.numbers.false-all-equal], needs: [],
+      world: natural numbers, load: 2, belief: 'If the first case and the general step look right, the proof is right.'}
+    form: fault
+    question: Someone wants to prove that $2^n = 1$ for all natural numbers $n$, by strong induction. Which is the first
+      line that does not follow?
+    lines:
+    - 'For $n = 0$ it is true: $2^0 = 1$.'
+    - Let $n \ge 0$, and suppose that $2^m = 1$ for all natural numbers $m \le n$.
+    - We have $2^{n + 1} = \frac{2^n \cdot 2^n}{2^{n - 1}}$.
+    - By what we have supposed, this is $\frac{1 \cdot 1}{1} = 1$.
+    - So $2^n = 1$ for all natural numbers $n$.
+    answer: 3
+    explanation: For $n \ge 1$ all three numbers $n$, $n$ and $n - 1$ are among the numbers up to $n$, and the step would
+      be right. For $n = 0$ the denominator is $2^{-1}$, and nothing has been supposed about this. So the step from $0$
+      to $1$ fails, and all others rest on it.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/NobodyInTheMiddle.lean
+      declaration: Arche.Drills.Items.NobodyInTheMiddle.powers_are_one
+      scope: The first and the third line are true, the fourth fails for n = 0 although what is supposed there is true,
+        and for n ≥ 1 it follows from what is supposed, said for every fraction x in place of 2. The last line would follow
+        from the step. That this makes the fourth line the first fault is read off from these facts.
+  - id: dev.set.numbers.least.nobody-in-the-middle/four-and-seven
+    marks: {purpose: first-cases, capability: apply, about: [set.numbers.least], needs: [], world: natural numbers, load: 2,
+      belief: From some number on is the same as from the first one that can be paid on.}
+    form: numbers
+    question: With stamps for $4$ and for $7$ one can pay the amounts $4a + 7b$ with natural numbers $a$ and $b$. The amounts
+      $18, 19, 20, 21$ can be paid.
+    rows:
+    - What is the largest amount that cannot be paid?
+    - How many amounts $n \ge 1$ cannot be paid?
+    answer:
+    - 17
+    - 9
+    explanation: 'If $n$ can be paid, so can $n + 4$. So from the four numbers $18$ to $21$ one gets all numbers from $18$
+      on. The number $17$ cannot be paid: $17$, $17 - 7 = 10$ and $17 - 14 = 3$ are not divisible by $4$. Those that cannot
+      be paid are $1, 2, 3, 5, 6, 9, 10, 13, 17$.'
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/NobodyInTheMiddle.lean
+      declaration: Arche.Drills.Items.NobodyInTheMiddle.four_and_seven
+      scope: Both numbers, for amounts that are natural numbers, with the list of the nine amounts that cannot be paid.
+        The steps of the explanation are proved too.
+- name: tools
+  title: The smallest and the way down
+  show: 2
+  place: after "make a smaller example from every example"
+  note: '*Look for the smallest.* First ask whether there is one: can one always go lower? If there is one, ask what you
+    know about it, about the numbers below it, and about those above.'
+  items:
+  - id: dev.set.numbers.least.nobody-in-the-middle/has-a-least
+    marks: {purpose: least-element, capability: recognise, about: [set.numbers.least], needs: [], world: sets of numbers,
+      load: 2, belief: Every set with a lower bound has a least element.}
+    form: choice
+    many: true
+    question: Which of these sets have a least element?
+    options:
+    - All natural numbers $n$ with $n^2 > 50$
+    - All fractions greater than $0$
+    - All integers smaller than $5$
+    - All positive numbers of the form $12 a - 9 b$ with natural numbers $a$ and $b$
+    notes:
+    - ''
+    - Take any element and halve it.
+    - Take any element and subtract $1$.
+    - ''
+    answer:
+    - 0
+    - 3
+    explanation: 'The first and the fourth are non-empty sets of natural numbers: $8$ is the least number whose square is
+      greater than $50$, and $3$ is the least positive number of the form $12a - 9b$, for all these numbers are divisible
+      by $3$ and $12 - 9 = 3$. In the second one can go from each fraction to its half. In the third one can always subtract
+      $1$.'
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/NobodyInTheMiddle.lean
+      declaration: Arche.Drills.Items.NobodyInTheMiddle.has_a_least
+      scope: All four options, with the least elements 8 and 3, and the reasons of the notes and of the explanation. Fractions
+        are the rational numbers.
+  - id: dev.set.numbers.least.nobody-in-the-middle/smallest-counterexample
+    marks: {purpose: least-element, capability: apply, about: [set.numbers.least], needs: [], world: natural numbers, load: 1,
+      belief: From the first failure on a claim is always false.}
+    form: choice
+    many: true
+    question: A claim about natural numbers is false for at least one number. Let $m$ be the smallest number for which it
+      is false. What is certain?
+    options:
+    - The claim is true for all natural numbers $k < m$.
+    - The claim is false for all natural numbers $k > m$.
+    - The claim is false for $m$.
+    - The claim is true for $m - 1$, and this is a natural number.
+    notes:
+    - ''
+    - Think of the claim "$n$ is not $5$".
+    - ''
+    - What if $m = 0$?
+    answer:
+    - 0
+    - 2
+    explanation: It is false for $m$ and true for all smaller numbers, since otherwise a smaller number would be the smallest.
+      Nothing is known about larger numbers. And $m$ may be $0$. Then there is no number before it.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/NobodyInTheMiddle.lean
+      declaration: Arche.Drills.Items.NobodyInTheMiddle.smallest_counterexample
+      scope: All four options, where "certain" means true for every claim that is false for at least one number. Also that
+        such a smallest number exists, that the last option holds exactly if m is not 0, and that the claim can behave in
+        any way for the numbers larger than m.
+- name: below
+  title: Must it end?
+  show: 1
+  place: after "only finitely many steps down"
+  note: '*Find something that goes down.* If each move makes something smaller, and this cannot get smaller for ever, the
+    game ends. If the same position can come back, it need not end.'
+  items:
+  - id: dev.set.numbers.least.nobody-in-the-middle/which-games-end
+    marks: {purpose: termination, capability: apply, about: [set.numbers.least], needs: [], world: bags of sweets, load: 2,
+      belief: A game ends only if one can say beforehand how long it takes.}
+    form: choice
+    many: true
+    question: A bag holds finitely many red and blue sweets. In each move one of the allowed things is done, and the game
+      ends when nothing is allowed any more. Which games must end, whatever the bag and the moves are?
+    options:
+    - Take out a blue one. Or take out a red one and put in any number of blue ones.
+    - Take out a red one and put in a blue one. Or take out a blue one and put in a red one.
+    - Take out two of the same colour and put in one of the other colour. Or take out one.
+    - Take out a red one and put in any number of blue ones. Or take out two blue ones and put in a red one.
+    notes:
+    - ''
+    - Can the same bag come back?
+    - ''
+    - Can the same bag come back?
+    answer:
+    - 0
+    - 2
+    explanation: In the first game each move makes the number of red ones smaller, or leaves it and makes the number of
+      blue ones smaller. This cannot go on for ever. In the third each move makes the number of all sweets smaller by $1$.
+      In the second a red one becomes a blue one and then a red one again. In the fourth take out one red and put in two
+      blue ones, then take out these two and put in one red one.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/NobodyInTheMiddle.lean
+      declaration: Arche.Drills.Items.NobodyInTheMiddle.which_games_end
+      scope: 'All four options, for all bags: "must end" means that there is no endless sequence of moves. What the explanation
+        says goes down in the first and the third game, and the two moves that bring back the same bag in the second and
+        the fourth, are proved.'

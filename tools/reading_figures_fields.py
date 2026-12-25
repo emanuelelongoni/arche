@@ -195,7 +195,75 @@ def sum_of_two_roots():
     save(me, "halving", 164, parts)
 
 
-FIGURES = {"room-to-divide": room_to_divide, "one-equation-or-none": one_equation_or_none, "sum-of-two-roots": sum_of_two_roots}
+def no_preferred_root():
+    me = "dev.fld.embeddings.splitting-unique.no-preferred-root"
+    # Two planes, each with its two square roots of -1. The friend's y sits at a third of a turn.
+    r, cy = 36, 82
+    A, B = (56, cy), (200, cy)
+    parts = [box(8, 14, 96, 136, "wash", 10), box(152, 14, 96, 136, "wash", 10)]
+    for cx, _ in (A, B):
+        parts += [path("h", (cx - 44, cy), (cx + 44, cy)), path("h", (cx, 20), (cx, 144)), text(cx + 32, cy + 16, "1"), dot("c", cx + r, cy, 3)]
+    up, down = cy - r, cy + r
+    parts += [arrow(A[0], up, B[0], up), arrow(A[0], down, B[0], down), arrow(A[0], up, B[0], down, 9, "h"), arrow(A[0], down, B[0], up, 9, "h")]
+    parts += [dot("a", A[0], up), dot("b", A[0], down), dot("a", B[0], up), dot("a", B[0], down)]
+    parts += [text(A[0] - 14, up + 2, "x", "i"), text(A[0] - 18, down + 8, "−x", "i")]
+    y = (B[0] + r * math.cos(2 * math.pi / 3), cy - r * math.sin(2 * math.pi / 3))
+    parts += [dot("c", *y, 3), text(y[0] - 11, y[1] + 11, "y", "i")]
+    save(me, "planes", 158, parts)
+    # Climbing: each step on the left asks for a root on the right.
+    ys = [142, 94, 46]
+    parts = [path("l", (62, ys[0]), (62, ys[2])), path("l", (194, ys[0]), (194, ys[2]))]
+    for k, y in enumerate(ys):
+        parts += [arrow(62, y, 194, y, 12), dot("a", 62, y), dot("b", 194, y)]
+        parts.append(text(52, y + 5, ["K", "K(a<tspan dy=\"4\" font-size=\"11\">1</tspan><tspan dy=\"-4\">)</tspan>", "L"][k], "i", anchor="end"))
+    parts += [path("l", (194, ys[2]), (194, 14), dashed=True), text(206, 24, "Ω", "", anchor="start"), text(128, ys[0] - 8, "σ", "i"), text(128, ys[1] - 8, "choose a root", size=12), text(128, ys[2] - 8, "choose a root", size=12)]
+    save(me, "climb", 156, parts)
+    # The four roots of X^4 - 2.
+    cx, cy, r = 128, 78, 54
+    parts = [path("h", (28, cy), (228, cy)), path("h", (cx, 8), (cx, 148)), circle(cx, cy, r)]
+    parts += [dot("a", cx + r, cy), dot("a", cx - r, cy), dot("b", cx, cy - r), dot("b", cx, cy + r)]
+    parts += [text(cx + r + 8, cy - 9, "⁴√2", anchor="start"), text(cx - r - 8, cy - 9, "−⁴√2", anchor="end"), text(cx + 10, cy - r - 6, "i⁴√2", anchor="start"), text(cx + 10, cy + r + 16, "−i⁴√2", anchor="start")]
+    save(me, "stuck", 156, parts)
+    # There and back.
+    parts = [bent(66, 78, 194, 78, 46, 9), bent(194, 78, 66, 78, 46, 9), text(56, 84, "L", "i"), text(204, 84, "L′", "i"), text(130, 46, "τ", "i"), text(130, 122, "τ′" + sup("−1"), "i")]
+    parts += ['<path class="l" fill="none" d="M44 70C8 40 8 116 44 88"/>', head(44, 88, 0.8, -0.6), text(10, 84, "σ", "i")]
+    save(me, "compare", 134, parts)
+
+
+def all_or_none():
+    me = "dev.fld.embeddings.normal.all-or-none"
+    # One place for both square roots, three places for three cube roots. The three discs meet only around the centre.
+    parts = [circle(50, 84, 44), dot("c", 50, 84, 3), text(50, 102, "ℚ", size=13), dot("a", 28, 72), dot("a", 72, 72), text(28, 62, "−√2", size=13), text(72, 62, "√2", size=13)]
+    cx, cy, d = 168, 84, 34
+    names = ["c", "ωc", "ω²c"]
+    for k in range(3):
+        t = 2 * math.pi * k / 3
+        x, y = cx + d * math.cos(t), cy - d * math.sin(t)
+        # Drops that share only the centre.
+        r = 28
+        a, b = t + 0.62, t - 0.62
+        p, q = (cx + 62 * math.cos(a), cy - 62 * math.sin(a)), (cx + 62 * math.cos(b), cy - 62 * math.sin(b))
+        parts.append(f'<path class="h" fill="none" d="M{cx:.1f} {cy:.1f}L{p[0]:.1f} {p[1]:.1f}A{r + 10} {r + 10} 0 0 1 {q[0]:.1f} {q[1]:.1f}Z"/>')
+        parts += [dot("a", cx + 54 * math.cos(t), cy - 54 * math.sin(t)), text(cx + 34 * math.cos(t), cy - 34 * math.sin(t) + 5, names[k], "i", size=13)]
+    parts.append(dot("c", cx, cy, 3))
+    parts.append(text(cx - 12, cy + 4, "ℚ", size=13))
+    save(me, "places", 168, parts)
+    # The round of three implications.
+    V = [(128, 26), (214, 122), (42, 122)]
+    parts = [box(66, 8, 124, 34), box(156, 106, 96, 40), box(4, 106, 96, 40)]
+    parts += [text(128, 30, "(a) all roots or none", size=13), text(204, 123, "(b) one", size=13), text(204, 139, "polynomial", size=13), text(52, 131, "(c) one place", size=13)]
+    parts += [arrow(158, 42, 200, 106, 6), arrow(156, 126, 100, 126, 6), arrow(56, 106, 98, 42, 6)]
+    save(me, "round", 154, parts)
+    # Fields inside Q(c, w). The four in the middle all lie between the bottom and the top; the height is the degree.
+    q = {"L": (128, 22), "w": (38, 112), "c1": (120, 76), "c2": (170, 76), "c3": (222, 76), "Q": (128, 152)}
+    parts = [path("l", q["Q"], q[k]) for k in ("w", "c1", "c2", "c3")] + [path("l", q[k], q["L"]) for k in ("w", "c1", "c2", "c3")]
+    parts += [dot("b" if k == "w" else "a", *v) for k, v in q.items()]
+    parts += [text(128, 12, "ℚ(c, ω)", size=13), text(20, 100, "ℚ(ω)", size=13), text(100, 74, "ℚ(c)", size=12), text(192, 72, "ℚ(ωc)", size=12), text(230, 96, "ℚ(ω²c)", size=12), text(142, 164, "ℚ", size=13)]
+    parts += [text(78, 142, "2", size=13), text(76, 58, "3", size=13), text(116, 122, "3", size=13), text(118, 54, "2", size=13)]
+    save(me, "between", 172, parts)
+
+
+FIGURES = {"room-to-divide": room_to_divide, "one-equation-or-none": one_equation_or_none, "sum-of-two-roots": sum_of_two_roots, "no-preferred-root": no_preferred_root, "all-or-none": all_or_none}
 
 if __name__ == "__main__":
     for name in sys.argv[1:] or FIGURES:

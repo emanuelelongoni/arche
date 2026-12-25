@@ -19,7 +19,7 @@ $$\begin{gathered}a^4=2a,\qquad a^5=2a^2,\\ (a-1)(a^2+a+1)=1,\qquad a^2+a=3\end{
 The first three are, and you can check them in a moment. For the third, multiply out: it says $a^3-1=1$. The fourth is false. But how can you know? You have not asked which number I have in mind, and there are [three of them][^three]. One is real, about $1.26$. The two others are not even real.
 
 [^three]: ![three]
-  The three complex numbers with the cube $2$: $c=\sqrt[3]2$, and $c$ turned by a third of a circle, once and twice. They lie on the circle with radius $c$.
+  The three complex numbers with the cube $2$: $c=\sqrt[3]2$, and $c$ turned by a third of a circle, once and twice. They lie on the circle around $0$ with radius $c$.
 
 You need not ask. *Any* equation between powers of $a$ with rational coefficients is true for all three numbers or for none.
 
@@ -54,12 +54,12 @@ So all equations for $a$ are consequences of one. There is only one such $m$: th
 [^order]: *You have seen this proof.* The integers $k$ with $g^k=e$, for an element $g$ of a group, are the multiples of the smallest positive one, if there is one, and this is [the order of $g$](/read/dev.grp.foundations.order-of-power.come-back). There too one takes the least and divides with remainder. And there too it may happen that there is none.
 
 :::pause
-Can the minimal polynomial be a product $m=gh$ of two polynomials of smaller degree?
+Can the minimal polynomial be a product $m=gh$ of two polynomials over $K$ of smaller degree?
 +++
-Put in $a$: then $g(a)h(a)=0$. This is a product in a field, so $g(a)=0$ or $h(a)=0$. But neither $g$ nor $h$ is $0$, and their degrees are smaller than that of $m$. So this is impossible.
+Put in $a$: then $g(a)h(a)=0$. This is a product in a field, so $g(a)=0$ or $h(a)=0$. But neither $g$ nor $h$ is $0$, their coefficients lie in $K$, and their degrees are smaller than that of $m$. So this is impossible.
 :::
 
-A polynomial that is not constant and is not the product of two polynomials of smaller degree is called *irreducible*. And $m$ is not constant, for a constant other than $0$ does not vanish at $a$. So minimal polynomials are irreducible, and this helps to find them. For our $a$ we know that $m$ divides $X^3-2$. If $X^3-2$ were a product over $\mathbb{Q}$, one factor would have degree $1$, and there would be a rational number with the cube $2$. There is none. So $m=X^3-2$.
+A polynomial over $K$ that is not constant and is not the product of two polynomials over $K$ of smaller degree is called *irreducible* over $K$. And $m$ is not constant, for a constant other than $0$ does not vanish at $a$. So minimal polynomials are irreducible, and this helps to find them. For our $a$ we know that $m$ divides $X^3-2$. If $X^3-2$ were a product over $\mathbb{Q}$, one factor would have degree $1$, and there would be a rational number with the cube $2$. There is none: from $p^3=2q^3$ in lowest terms it follows that $p$ is even, then $8$ divides $2q^3$, and $q$ is even too. So $m=X^3-2$.
 
 This is the answer to the riddle. An equation is true for $a$ exactly when its polynomial is a multiple of $X^3-2$. The polynomial $X^2+X-3$ is not. And it does not matter which of the three numbers I had in mind.
 
@@ -199,7 +199,7 @@ Conversely, let every such ring be a field, and let $a$ be in $L$. Then $K[a]$ i
 The dimension of $A$ may be infinite here. We looked at one element at a time.
 
 :::write whole-proof proof | The shortest equation, with nothing in front of you
-Let $K\subseteq L$ be fields, and let $a$ in $L$ be algebraic over $K$. Prove that there is exactly one monic polynomial $m$ over $K$ such that the polynomials over $K$ that vanish at $a$ are exactly the multiples of $m$. Then prove that $m$ is irreducible.
+Let $K\subseteq L$ be fields, and let $a$ in $L$ be algebraic over $K$. Prove that there is exactly one monic polynomial $m$ over $K$ such that the polynomials over $K$ that vanish at $a$ are exactly the multiples of $m$. Then prove that $m$ is irreducible over $K$.
 +++ hint
 Take one of the least degree, and divide.
 +++ hint
@@ -211,7 +211,7 @@ Let $f(a)=0$, and write $f=qm+r$ with $r=0$ or $\deg r<\deg m$. Then $r(a)=f(a)-
 
 If $m'$ is another monic polynomial with this property, then $m$ and $m'$ are multiples of each other. So they have the same degree, one is a constant times the other, and as both are monic, they are equal.
 
-A constant other than $0$ does not vanish at $a$, so $m$ is not constant. If $m=gh$ with $g$ and $h$ of smaller degree, then $g(a)h(a)=0$ in the field $L$, so one of them vanishes at $a$, say $g$. But $g\ne0$, and its degree is smaller than that of $m$. This is a contradiction.
+A constant other than $0$ does not vanish at $a$, so $m$ is not constant. If $m=gh$ with $g$ and $h$ over $K$ and of smaller degree, then $g(a)h(a)=0$ in the field $L$, so one of them vanishes at $a$, say $g$. But $g\ne0$, and its degree is smaller than that of $m$. This is a contradiction.
 :::
 
 ## What to take with you
@@ -233,13 +233,13 @@ What would you take with you? Say it to yourself in a few words, and then compar
 :::write matrix proof | The shortest equation of a matrix
 Let $T$ be a square matrix with entries in a field $K$. Polynomials over $K$ can be evaluated at $T$: for $f=c_0+c_1X+\dots+c_kX^k$ let $f(T)=c_0I+c_1T+\dots+c_kT^k$, where $I$ is the identity matrix.
 
-(a) Show that some $f\ne0$ has $f(T)=0$, and that the polynomials with $f(T)=0$ are the multiples of one monic polynomial.
+(a) Show that some $f\ne0$ has $f(T)=0$, and that the polynomials with $f(T)=0$ are the multiples of exactly one monic polynomial.
 
 (b) Find this polynomial for $T=\begin{pmatrix}0&0\\0&1\end{pmatrix}$. Is it irreducible? Which step of the proof for elements of a field fails?
 +++ hint
 The square matrices with $n$ rows are a vector space of dimension $n^2$.
 +++
-(a) Let $T$ have $n$ rows. The matrices $I,T,T^2,\dots,T^{n^2}$ are $n^2+1$ vectors in a space of dimension $n^2$, so they are dependent. This gives an $f\ne0$ with $f(T)=0$. Take one of the least degree, make it monic, and call it $m$. All multiples of $m$ vanish at $T$. If $f(T)=0$ and $f=qm+r$ with $r=0$ or $\deg r<\deg m$, then $r(T)=f(T)-q(T)m(T)=0$, so $r=0$. The proof is the same word for word, for polynomials in $T$ are added and multiplied like polynomials.
+(a) Let $T$ have $n$ rows. The matrices $I,T,T^2,\dots,T^{n^2}$ are $n^2+1$ vectors in a space of dimension $n^2$, so they are dependent. This gives an $f\ne0$ with $f(T)=0$. Take one of the least degree, make it monic, and call it $m$. All multiples of $m$ vanish at $T$. If $f(T)=0$ and $f=qm+r$ with $r=0$ or $\deg r<\deg m$, then $r(T)=f(T)-q(T)m(T)=0$, so $r=0$. Two monic polynomials with this property divide each other, so they are equal. The proof is the same word for word, for polynomials in $T$ are added and multiplied like polynomials.
 
 (b) $T^2=T$, so $X^2-X$ vanishes at $T$. No polynomial of degree at most $1$ other than $0$ does, for $c_0I+c_1T=0$ gives $c_0=0$ and $c_0+c_1=0$. So the polynomial is $X^2-X=X(X-1)$, and it is not irreducible. For a field one says: if $g(a)h(a)=0$, then $g(a)=0$ or $h(a)=0$. For matrices this fails, since $T(T-I)=0$ although $T\ne0$ and $T\ne I$.
 :::

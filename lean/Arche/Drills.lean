@@ -65,3 +65,5 @@ import Arche.Drills.Items.ManyIdeals
 import Arche.Drills.Items.LocalPieces
 import Arche.Drills.Items.ThreeTheorems
 import Arche.Drills.Items.RoomToDivide
+import Arche.Drills.Items.OneEquationOrNone
+import Arche.Drills.Items.SumOfTwoRoots

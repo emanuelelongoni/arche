@@ -951,3 +951,63 @@ with Fig("desargues", 200) as f:
         ps = sorted(ps); f.line(*ps[0], *ps[-1])
     for q, n, d, c in ((O, "O", (0, -9), "c"), (A, "A", (-3, 19), "a"), (B, "B", (-11, 6), "a"), (C, "C", (7, 18), "a"), (A2, "A′", (-10, 16), "a"), (B2, "B′", (-14, 2), "a"), (C2, "C′", (2, -9), "a"), (P, "P", (12, 2), "b"), (Q, "Q", (12, 2), "b"), (R, "R", (12, 6), "b")):
         f.dot(*q, c, 3.2); label(f, q, f"_{n[0]}_" + n[1:], *d)
+
+
+# ---------------------------------------------------------------- what does the right angle prove?
+page("dev.geo.motions.right-angle.squared-paper")
+
+
+def corner(f, p, q, r, s=8):
+    """The mark of a right angle at p, between the directions of q and r."""
+    u, v = [((x[0] - p[0]) * s / math.dist(p, x), (x[1] - p[1]) * s / math.dist(p, x)) for x in (q, r)]
+    f.path(f"M{p[0] + u[0]:.1f} {p[1] + u[1]:.1f}L{p[0] + u[0] + v[0]:.1f} {p[1] + u[1] + v[1]:.1f}L{p[0] + v[0]:.1f} {p[1] + v[1]:.1f}", "l")
+
+
+with Fig("almost", 226) as f:
+    at = lambda x, y: (23 + 7 * x, 204 - 7 * y)
+    for i in range(0, 31, 5):
+        f.line(*at(i, 0), *at(i, 28), "h")
+    for i in range(0, 30, 5):
+        f.line(*at(0, i), *at(30, i), "h")
+    q = [at(0, 0), at(30, 0), at(15, 26)]
+    poly(f, q, "wash"); poly(f, q, "l")
+    for p in q:
+        f.dot(*p, "a", 3.5)
+    f.text(128, 221, "30", size=14)
+
+with Fig("four", 196) as f:
+    a, b, s = 64, 112, 176
+    P = lambda x, y: (40 + x, 10 + y)
+    q = [P(a, 0), P(s, a), P(b, s), P(0, b)]
+    big = [P(0, 0), P(s, 0), P(s, s), P(0, s)]
+    poly(f, big, "l"); poly(f, q, "wash"); poly(f, q, "l")
+    for (x, y, n) in ((a / 2, 15, "a"), (a + b / 2, 15, "b"), (s - 9, a / 2 + 6, "a"), (s - 9, a + b / 2, "b"), (s - a / 2, s - 5, "a"), (b / 2, s - 5, "b"), (9, s - a / 2 + 4, "a"), (9, b / 2 + 4, "b")):
+        f.text(*P(x, y), f"_{n}_", size=14)
+    for i in range(4):
+        m = mix((.5, q[i]), (.5, q[(i + 1) % 4])); c = P(s / 2, s / 2)
+        f.text(m[0] + .16 * (c[0] - m[0]), m[1] + .16 * (c[1] - m[1]) + 5, "_c_", size=14)
+
+with Fig("height", 142) as f:
+    A, B = (18, 116), (238, 116); H = (18 + 220 * .64, 116); C = (H[0], 116 - 220 * .48)
+    poly(f, (H, B, C), "wash"); poly(f, (A, B, C), "l"); f.line(*C, *H, "h")
+    corner(f, C, A, B); corner(f, H, C, A)
+    for p, n, d in ((A, "A", (-3, 18)), (B, "B", (3, 18)), (C, "C", (11, 0)), (H, "H", (0, 18))):
+        f.dot(*p, "a", 3.2); label(f, p, f"_{n}_", *d)
+    f.text(205, 62, "_a_"); f.text(84, 56, "_b_"); f.text(100, 134, "_c_")
+
+with Fig("nails", 142) as f:
+    A, B, M, r = (38, 122), (218, 122), (128, 122), 90
+    for t in (38, 80, 128):
+        P = (M[0] - r * math.cos(math.radians(t)), M[1] - r * math.sin(math.radians(t)))
+        f.line(*A, *P, "l"); f.line(*P, *B, "l"); corner(f, P, A, B); f.dot(*P, "a", 3)
+    for p, n, d in ((A, "A", (-13, 6)), (B, "B", (13, 6))):
+        f.dot(*p, "b"); label(f, p, f"_{n}_", *d)
+
+with Fig("root", 142) as f:
+    A, B, M, r = (28, 118), (228, 118), (128, 118), 100
+    F = (78, 118); P = (78, 118 - 50 * 3 ** .5)
+    f.path(f"M{A[0]} {A[1]}A{r} {r} 0 0 1 {B[0]} {B[1]}", "h")
+    f.line(*A, *B); f.line(*A, *P, "h"); f.line(*P, *B, "h"); f.line(*P, *F, "l"); corner(f, P, A, B); corner(f, F, P, B)
+    for p, n, d in ((A, "A", (-3, 18)), (B, "B", (3, 18)), (F, "F", (0, 18)), (P, "P", (-7, -8))):
+        f.dot(*p, "a", 3.2); label(f, p, f"_{n}_", *d)
+    f.text(53, 134, "1", size=14); f.text(153, 134, "3", size=14); f.text(95, 84, "√3", size=14)

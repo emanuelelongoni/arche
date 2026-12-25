@@ -1106,3 +1106,8 @@ import Arche.Developments.OffThePaper.Claim3
 import Arche.Developments.OffThePaper.Claim4
 import Arche.Developments.OffThePaper.Claim5
 import Arche.Developments.OffThePaper.Claim6
+import Arche.Developments.SquaredPaper.Claim1
+import Arche.Developments.SquaredPaper.Claim2
+import Arche.Developments.SquaredPaper.Claim3
+import Arche.Developments.SquaredPaper.Claim4
+import Arche.Developments.SquaredPaper.Claim5

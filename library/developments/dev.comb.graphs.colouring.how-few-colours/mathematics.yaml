@@ -7,8 +7,10 @@
   lean:
     path: lean/Arche/Developments/HowFewColours/Claim1.lean
     declaration: Arche.Developments.HowFewColours.Claim1.certificate
-    scope: "To be written."
-    status: open
+    scope: "All parts of the claim. The points 1 to 5 of the ring are 0 to 4, and those of the path are 0 to 3. Colouring in an order is defined as in the reading: each point in turn gets the least of the colours 1, 2, 3, ... that no neighbour has so far. For the path all four colours are computed, and it is proved besides that two colours are enough for it."
+    status: certified
+    axioms: [propext, Classical.choice, Quot.sound]
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
 - id: m2
   place: 'The problem "Between two and three"'
   claim: >-
@@ -16,8 +18,10 @@
   lean:
     path: lean/Arche/Developments/HowFewColours/Claim2.lean
     declaration: Arche.Developments.HowFewColours.Claim2.certificate
-    scope: "To be written."
-    status: open
+    scope: "The whole equivalence, for all odd m and n from 3 on, along the proof of the reading. The rings are Mathlib's cycle graphs; that their neighbours are the ones that the reading describes is proved beside it. That every one of these rings needs three colours, and what s / n says about winding, are not part of it."
+    status: certified
+    axioms: [propext, Classical.choice, Quot.sound]
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
 - id: m3
   place: 'The problem "Colour the plane"'
   claim: >-
@@ -25,8 +29,10 @@
   lean:
     path: lean/Arche/Developments/HowFewColours/Claim3.lean
     declaration: Arche.Developments.HowFewColours.Claim3.certificate
-    scope: "To be written."
-    status: open
+    scope: "The whole claim, for every map from the Euclidean plane to any set with three elements, along the proof of the reading. That four colours are not enough and that seven are is not part of it."
+    status: certified
+    axioms: [propext, Classical.choice, Quot.sound]
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
 - id: m4
   place: 'The problem "The order in which one colours"'
   claim: >-
@@ -34,5 +40,20 @@
   lean:
     path: lean/Arche/Developments/HowFewColours/Claim4.lean
     declaration: Arche.Developments.HowFewColours.Claim4.certificate
-    scope: "To be written."
-    status: open
+    scope: "The whole claim, for every finite graph, the empty one included. It is proved besides that the result is a colouring and that exactly as many colours are used as the chromatic number says. The method and the argument are taken from the certificate of the exercise x.comb.walks.bad-order."
+    status: certified
+    axioms: [propext, Classical.choice, Quot.sound]
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m5
+  place: 'The assignments at the end of the inquiry, library/inquiries/graph-means.yaml'
+  claim: >-
+    The ring of six points and two separate triangles both have only degrees 2 and are not isomorphic.
+    Let X be a non-empty set and let g(x, y) be elements of a group for all x, y in X with g(x, y) g(y, z) = g(x, z) for all x, y, z. Then there are elements p(x) with g(x, y) = p(x)^(-1) p(y) for all x, y. If real numbers a(x, y) = -a(y, x) are given for any two points and their sum around each triangle is 0, there is a function p with a(x, y) = p(y) - p(x).
+    Take the ten pairs from five things as points and join two pairs if they are disjoint. This graph has a colouring with three colours, no cycle with fewer than five points, and no homomorphism to the ring with five points.
+  lean:
+    path: lean/Arche/Developments/HowFewColours/Claim5.lean
+    declaration: Arche.Developments.HowFewColours.Claim5.certificate
+    scope: "All parts of the claim. The rings are Mathlib's cycle graphs, and the five things are 0 to 4. The statements about notes hold for every set X, the empty one included, and for every group; for numbers only different points and triangles with three different corners are used. That there is no homomorphism to the ring with five points is proved by an argument and not by a search through the maps: it would send the ten pairs to ten different points. The other questions of the assignments are not part of it."
+    status: certified
+    axioms: [propext, Classical.choice, Quot.sound]
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer

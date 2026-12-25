@@ -233,3 +233,6 @@ import Arche.Drills.Items.NameForEveryNumber
 import Arche.Drills.Items.SameGraph
 import Arche.Drills.Items.EveryPoint
 import Arche.Drills.Items.DigitsToTheLeft
+import Arche.Drills.Items.HoldTogether
+import Arche.Drills.Items.LineOnce
+import Arche.Drills.Items.HowFewColours

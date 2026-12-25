@@ -30,10 +30,13 @@ piles:
       points are possible. The second figure has four of them, for example a square with both diagonals. The fourth has
       four as well.
     lean:
-      status: open
+      status: certified
       path: lean/Arche/Drills/Items/LineOnce.lean
       declaration: Arche.Drills.Items.LineOnce.which_in_one_stroke
-      scope: To be written.
+      scope: No connected figure with the numbers 3, 3, 3, 3 or 1, 1, 1, 3 can be drawn in one stroke, every one with 2,
+        2, 2, 3, 3 or 4, 4, 4, 4, 4 can, and all four kinds exist. It is proved besides that odd points are ends and that
+        one stroke is enough exactly if there are at most two odd points. Figures with two lines between the same two points
+        are not treated.
   - id: dev.comb.graphs.eulerian.every-line-once/until-stuck
     marks: {purpose: why-the-longest, capability: explain, about: [comb.graphs.eulerian], needs: [], world: two triangles,
       load: 2, belief: 'If all degrees are even, every way of walking works.'}
@@ -43,17 +46,20 @@ piles:
     answer: false
     explanation: You are back at the beginning, because at every other vertex there is still a line to leave. But unused
       lines may be left elsewhere. Take two triangles with one common vertex. Begin at another vertex and go around its
-      triangle. Then you are stuck, and the second triangle has not been touched.
+      triangle. Then you are stuck, and no line of the second triangle has been used.
     lean:
-      status: open
+      status: certified
       path: lean/Arche/Drills/Items/LineOnce.lean
       declaration: Arche.Drills.Items.LineOnce.until_stuck
-      scope: To be written.
+      scope: In every graph with even degrees, finite or not, a walk without a repeated line that cannot go on has come
+        back to its beginning. In the two triangles with a common vertex such a walk is stuck after three lines, and no
+        line of the second triangle is used.
 - name: strokes
   title: How many strokes?
   show: 2
   place: after the statement on strokes
-  note: '*Count the odd points.* Each of them needs an end of a stroke, and each stroke has only two ends.'
+  note: '*Count the odd points.* Each of them needs an end of a stroke, and each stroke has only two ends. If the drawing
+    is connected and no point is odd, one closed stroke is enough.'
   items:
   - id: dev.comb.graphs.eulerian.every-line-once/cube-and-octahedron
     marks: {purpose: count-the-strokes, capability: apply, about: [comb.walks.open-euler, comb.graphs.eulerian], needs: [],
@@ -70,10 +76,12 @@ piles:
     explanation: At each of the $8$ corners of a cube $3$ edges meet, so there are $8$ odd points and $4$ strokes. An octahedron
       has $6$ corners with $4$ edges each. All are even, and one closed stroke is enough.
     lean:
-      status: open
+      status: certified
       path: lean/Arche/Drills/Items/LineOnce.lean
       declaration: Arche.Drills.Items.LineOnce.cube_and_octahedron
-      scope: To be written.
+      scope: The smallest numbers of strokes are 4 and 1. The numbers of corners and of edges at each corner are proved
+        too, and that the octahedron has a closed stroke. The solids are given by their corners and edges; that these are
+        the ones of the solids in space is left to judgement.
   - id: dev.comb.graphs.eulerian.every-line-once/moves-of-a-knight
     marks: {purpose: count-the-strokes, capability: apply, about: [comb.walks.open-euler], needs: [], world: a chessboard,
       load: 3, belief: On such a regular board one walk is enough.}
@@ -89,10 +97,12 @@ piles:
     explanation: From a corner there are $2$ moves. From the square next to a corner, at the edge, there are $3$. There
       are $8$ of these squares. All others have $4$, $6$ or $8$ moves. So there are $8$ odd points, and $4$ walks are needed.
     lean:
-      status: open
+      status: certified
       path: lean/Arche/Drills/Items/LineOnce.lean
       declaration: Arche.Drills.Items.LineOnce.moves_of_a_knight
-      scope: To be written.
+      scope: On the board with 8 x 8 squares there are 8 squares with an odd number of moves, and the smallest number of
+        walks is 4. It is proved too that the graph is connected, and that there are 2 moves from a corner, 3 from the 8
+        squares next to a corner at the edge, and 4, 6 or 8 from all others.
 - name: points
   title: Lines or points?
   show: 1
@@ -110,7 +120,8 @@ piles:
       in the opposite direction, and down again. This uses $8$ of the $12$ edges. It does not matter that all degrees are
       odd: the way need not use all edges.'
     lean:
-      status: open
+      status: certified
       path: lean/Arche/Drills/Items/LineOnce.lean
       declaration: Arche.Drills.Items.LineOnce.round_trip_on_the_cube
-      scope: To be written.
+      scope: The way of the explanation is a cycle that visits each of the eight corners exactly once. It uses 8 of the
+        12 edges, and three edges meet at each corner.

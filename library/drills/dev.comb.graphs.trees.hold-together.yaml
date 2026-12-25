@@ -1,18 +1,19 @@
 owner: dev.comb.graphs.trees.hold-together
 piles:
 - name: lines
-  title: Can it be missed?
+  title: Can it be spared?
   show: 2
   place: after the question on different choices
-  note: '*Look for a second way.* Take the line away in your mind. Can one still come from one of its ends to the other?'
+  note: '*Look for a second way.* Take the line away in your mind. Can one still come from one of its ends to the other?
+    For the bar of chocolate, count the pieces.'
   items:
   - id: dev.comb.graphs.trees.hold-together/which-can-go
     marks: {purpose: edge-on-a-cycle, capability: apply, about: [comb.walks.minimal, comb.graphs.tree], needs: [], world: a
-        graph with seven points, load: 1, belief: An edge can be missed if both ends have other neighbours.}
+        graph with seven points, load: 1, belief: An edge can be spared if both ends have other neighbours.}
     form: choice
     many: true
-    question: A graph has the vertices $1, \dots, 7$ and the edges $12$, $23$, $31$, $34$, $45$, $56$, $64$, $67$. Which
-      of these edges can be removed, one alone, so that the graph remains connected?
+    question: A graph has the vertices $1, \dots, 7$. Its edges are $12$ (between $1$ and $2$), $23$, $31$, $34$, $45$,
+      $56$, $64$ and $67$. Which of these edges can be removed, one alone, so that the graph remains connected?
     options:
     - $12$
     - $34$
@@ -29,10 +30,12 @@ piles:
     explanation: The edge $12$ lies on the cycle $1, 2, 3, 1$, and $45$ lies on the cycle $4, 5, 6, 4$. The edge $34$ is
       the only connection between $\lbrace 1, 2, 3 \rbrace$ and the rest, and $67$ is the only edge at $7$.
     lean:
-      status: open
+      status: certified
       path: lean/Arche/Drills/Items/HoldTogether.lean
       declaration: Arche.Drills.Items.HoldTogether.which_can_go
-      scope: To be written.
+      scope: The graph is connected, it remains so without 12 and without 45, and it does not without 34 and without 67.
+        The two cycles of the explanation, that 34 is the only edge between 1, 2, 3 and the rest, and that 6 is the only
+        neighbour of 7 are proved too.
   - id: dev.comb.graphs.trees.hold-together/chocolate
     marks: {purpose: count-the-pieces, capability: apply, about: [comb.graphs.tree], needs: [], world: chocolate, load: 1,
       belief: A clever order saves steps.}
@@ -47,10 +50,12 @@ piles:
       are $24$. So there are always $23$ steps. In the same way every line that joins two components makes one component
       less.
     lean:
-      status: open
+      status: certified
       path: lean/Arche/Drills/Items/HoldTogether.lean
       declaration: Arche.Drills.Items.HoldTogether.chocolate
-      scope: To be written.
+      scope: Every way from the bar to 24 single squares has 23 steps, and from every state on the way one can go on to
+        the end. Each step makes one more piece, and in a finite graph a new edge between two components makes one component
+        less. A piece is given by its numbers of rows and columns.
 - name: count
   title: Pieces, points and lines
   show: 3
@@ -72,10 +77,11 @@ piles:
     explanation: As long as there is a cycle, one can remove one of its edges. At the end there is a tree with $20$ vertices,
       and it has $19$ edges. So one can remove $26 - 19 = 7$ edges, in whatever order one goes.
     lean:
-      status: open
+      status: certified
       path: lean/Arche/Drills/Items/HoldTogether.lean
       declaration: Arche.Drills.Items.HoldTogether.how_many_superfluous
-      scope: To be written.
+      scope: For every connected graph with 20 vertices and 26 edges the greatest number is 7, and 19 edges are left. Whoever
+        goes on until no edge can be removed has removed exactly 7 and has a tree. Such a graph exists.
   - id: dev.comb.graphs.trees.hold-together/pieces-without-a-cycle
     marks: {purpose: count-the-pieces, capability: apply, about: [comb.graphs.tree], needs: [], world: a graph with numbers,
       load: 2, belief: Without a cycle a graph is connected.}
@@ -90,16 +96,17 @@ piles:
     explanation: Begin with $15$ separate points. Every edge joins two pieces, because no cycle arises. So $15 - 11 = 4$
       components remain. Each further edge can join two of them, and after three edges one component is left.
     lean:
-      status: open
+      status: certified
       path: lean/Arche/Drills/Items/HoldTogether.lean
       declaration: Arche.Drills.Items.HoldTogether.pieces_without_a_cycle
-      scope: To be written.
+      scope: Every graph with 15 vertices, 11 edges and no cycle has 4 components, and 3 is the least number of new edges
+        that make it connected. Such a graph exists.
   - id: dev.comb.graphs.trees.hold-together/tree-or-not
     marks: {purpose: recognise-a-tree, capability: recognise, about: [comb.graphs.tree, comb.walks.false-count], needs: [],
       world: graphs, load: 3, belief: The number of edges is enough.}
     form: choice
     many: true
-    question: A graph has $n \ge 3$ vertices. Which of these facts make sure that it is a tree?
+    question: A graph has $n \ge 4$ vertices. Which of these facts make sure that it is a tree?
     options:
     - It is connected and has $n - 1$ edges
     - It has $n - 1$ edges
@@ -117,10 +124,12 @@ piles:
       point has $4$ vertices and $3$ edges and is no tree. And three separate points have no cycle. If there is no cycle,
       there are at most $n - 1$ edges, so in the last case there are exactly $n - 1$.
     lean:
-      status: open
+      status: certified
       path: lean/Arche/Drills/Items/HoldTogether.lean
       declaration: Arche.Drills.Items.HoldTogether.tree_or_not
-      scope: To be written.
+      scope: The first and the last fact make every graph with n >= 3 vertices a tree. The second fails for a triangle with
+        a separate point, the third for n >= 2 points without edges. That without a cycle there are at most n - 1 edges
+        is proved too.
 - name: leaves
   title: Degrees in a tree
   show: 1
@@ -141,7 +150,7 @@ piles:
     explanation: Let there be $l$ leaves. There are $l + 3$ vertices and so $l + 2$ edges. The degrees add up to $4 + 3
       + 3 + l = 2(l + 2)$. So $l = 6$, and there are $9$ vertices.
     lean:
-      status: open
+      status: certified
       path: lean/Arche/Drills/Items/HoldTogether.lean
       declaration: Arche.Drills.Items.HoldTogether.degrees_of_a_tree
-      scope: To be written.
+      scope: Every tree with these degrees has 6 vertices of degree 1 and 9 vertices in all. Such a tree exists.

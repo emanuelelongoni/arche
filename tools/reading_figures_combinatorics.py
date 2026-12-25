@@ -682,7 +682,7 @@ with Fig("butane", 186) as f:
             for d in ((1, 0), (-1, 0), (0, 1), (0, -1)):
                 if d not in used:
                     x, y = q(c)
-                    f.line(x, y, x + 19 * d[0], y + 17 * d[1], "h"); f.dot(x + 19 * d[0], y + 17 * d[1], "c", 3.6)
+                    f.line(x, y, x + 19 * d[0], y + 17 * d[1], "l"); f.dot(x + 19 * d[0], y + 17 * d[1], "c", 3.6)
                     count += 1
         assert count == 10
         for a, b in B:
@@ -690,9 +690,9 @@ with Fig("butane", 186) as f:
         for c in C:
             f.dot(*q(c), "a", 6)
 
-# Seven points; the lines on a cycle are red.
-SEVEN = {1: (22, 20), 2: (22, 84), 3: (76, 52), 4: (136, 52), 5: (164, 96), 6: (190, 40), 7: (238, 40)}
-LINES = [(1, 2), (2, 3), (1, 3), (3, 4), (4, 5), (5, 6), (4, 6), (6, 7)]
+# Seven points; the four lines on a cycle are red.
+SEVEN = {1: (24, 56), 2: (68, 22), 3: (112, 56), 4: (68, 90), 5: (166, 56), 6: (222, 24), 7: (222, 88)}
+LINES = [(1, 2), (2, 3), (3, 4), (1, 4), (3, 5), (5, 6), (5, 7)]
 
 
 def pieces(points, lines):
@@ -706,15 +706,15 @@ def pieces(points, lines):
 
 with Fig("superfluous", 116) as f:
     free = [e for e in LINES if pieces(SEVEN, [d for d in LINES if d != e]) == 1]
-    assert len(free) == 6 and (3, 4) not in free and (6, 7) not in free
+    assert len(free) == 4 and (3, 5) not in free
     graph(f, SEVEN, [e for e in LINES if e not in free], "l")
     graph(f, SEVEN, free, "x")
 
 # Two paths that part.
 with Fig("part", 112) as f:
     P = {"x": (18, 56), "p": (62, 56), "u": (100, 24), "v": (152, 24), "q": (190, 56), "y": (236, 56), "r": (126, 90)}
-    graph(f, P, ["xp", "pr", "rq", "qy"], "l")
-    graph(f, P, ["pu", "uv", "vq"], "x")
+    graph(f, P, ["xp", "qy"], "l")
+    graph(f, P, ["pu", "uv", "vq", "pr", "rq"], "x")
     for v in "xyuv":
         f.text(P[v][0], P[v][1] - 10, f"_{v}_", size=14)
 
@@ -751,6 +751,17 @@ with Fig("early", 112) as f:
     graph(f, P, ["34", "45", "35"]); graph(f, P, ["12", "23", "13"], "x")
     for v, (x, y) in P.items():
         f.text(x + {"1": -14, "2": -14, "3": 0, "4": 14, "5": 14}[v], y + (20 if v == "3" else 5), v, size=13)
+
+# Two graphs with the degrees 3, 3, 2, 2, 2: a ring with a chord, and two points joined to three.
+with Fig("two", 120) as f:
+    R = dict(zip("01234", ring(5, 62, 62, 42)))
+    left = ["01", "12", "23", "34", "40", "14"]
+    K = {"a": (160, 32), "b": (160, 92), "p": (226, 18), "q": (226, 62), "r": (226, 106)}
+    right = [u + v for u in "ab" for v in "pqr"]
+    assert sorted(degree(left).values()) == sorted(degree(right).values()) == [2, 2, 2, 3, 3]
+    graph(f, R, left); graph(f, K, right)
+    for v in "pqr":
+        f.dot(*K[v], "c", 5)
 
 # The seven bridges, each with a small point.
 with Fig("bridges", 176) as f:

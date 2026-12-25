@@ -799,3 +799,16 @@ import Arche.Developments.DigitsToTheLeft.Claim5
 import Arche.Developments.DigitsToTheLeft.Claim6
 import Arche.Developments.DigitsToTheLeft.Claim7
 import Arche.Developments.DigitsToTheLeft.Claim8
+import Arche.Developments.HoldTogether.Claim1
+import Arche.Developments.HoldTogether.Claim2
+import Arche.Developments.HoldTogether.Claim3
+import Arche.Developments.HoldTogether.Claim4
+import Arche.Developments.LineOnce.Claim1
+import Arche.Developments.LineOnce.Claim2
+import Arche.Developments.LineOnce.Claim3
+import Arche.Developments.HowFewColours.Claim1
+import Arche.Developments.HowFewColours.Claim2
+import Arche.Developments.HowFewColours.Claim3
+import Arche.Developments.HowFewColours.Claim4
+import Arche.Developments.HowFewColours.Claim5
+import Arche.Developments.LineOnce.Claim4

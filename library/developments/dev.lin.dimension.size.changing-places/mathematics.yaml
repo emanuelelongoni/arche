@@ -1,0 +1,111 @@
+# The mathematics that the reading states in its own prose and that no atom holds, with its certificates (R16).
+- id: m1
+  place: The opening and the pause on equations
+  claim: 'In the space of polynomials of degree at most 2 over Q: 1 + x, x + x^2, 1 + x^2 are independent (and a basis); their sum is 2 (1 + x + x^2); 7
+    - 3x + 2x^2 = (1 + x) - 4 (x + x^2) + 6 (1 + x^2); and no four elements of the space are independent.'
+  lean:
+    path: lean/Arche/Developments/ChangingPlaces/Claim1.lean
+    declaration: Arche.Developments.ChangingPlaces.Claim1.certificate
+    scope: 'All parts of the claim, for the subspace of polynomials of degree at most 2 over the rational numbers: the three polynomials are independent
+      and span exactly this subspace, the two identities hold, and no list of four elements of the subspace is independent.'
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m2
+  place: '"Two vectors change places"'
+  claim: 'In that space with the basis 1, x, x^2 and v = 1 + x: v, x, x^2 is a basis, 1, v, x^2 is a basis, and 1, x, v is not. In Z as a module over Z:
+    1 is a basis, and 2 = 2 * 1 has a coordinate other than 0, but 2 is not a basis.'
+  lean:
+    path: lean/Arche/Developments/ChangingPlaces/Claim2.lean
+    declaration: Arche.Developments.ChangingPlaces.Claim2.certificate
+    scope: All parts of the claim. For the family 1, x, 1 + x it is proved both that it is not independent and that it does not reach x^2. For the integers
+      as a module over themselves, the one-member family 1 is a basis and the one-member family 2 is not.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m3
+  place: '"The same with equations"'
+  claim: 'Over any field, a homogeneous linear system with n equations and m > n unknowns has a solution that is not zero. One step: if in one equation
+    the number at one unknown is not 0, then the solutions of the system correspond one to one to the solutions of the system of the other equations with
+    that unknown replaced.'
+  lean:
+    path: lean/Arche/Developments/ChangingPlaces/Claim3.lean
+    declaration: Arche.Developments.ChangingPlaces.Claim3.certificate
+    scope: All parts of the claim, over every field. In the step, leaving out the unknown is a one to one map from the solutions of the system onto the
+      solutions of the system with one equation and one unknown less, whose numbers are written out; a solution is zero exactly if its partner is. The existence
+      of a solution that is not zero is proved from the dimensions of kernel and image, not by repeating the step.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m4
+  place: '"A space has a size"'
+  claim: 'Over a field K: K^n has dimension n; the polynomials of degree at most d have dimension d + 1; the sequences with a_(n+2) = a_(n+1) + a_n have
+    dimension 2, and a_0, a_1 can be chosen freely; C has dimension 1 over C and dimension 2 over R, with the basis 1, i.'
+  lean:
+    path: lean/Arche/Developments/ChangingPlaces/Claim4.lean
+    declaration: Arche.Developments.ChangingPlaces.Claim4.certificate
+    scope: All parts of the claim, over every field K. Dimension n means here that there is a basis of n vectors and that every set of vectors that is a
+      basis has exactly n elements. The basis 1, x, ..., x^d is given explicitly, and any two numbers are the first two terms of exactly one of the sequences.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m5
+  place: The pause in "Checking one half"
+  claim: In the space K[x] over a field K the family x, x^2, x^3, ... is independent and does not span, and n -> n + 1 matches it one to one with the basis
+    1, x, x^2, ...
+  lean:
+    path: lean/Arche/Developments/ChangingPlaces/Claim5.lean
+    declaration: Arche.Developments.ChangingPlaces.Claim5.certificate
+    scope: 'All parts of the claim, for every field K: 1 is not reached from x, x^2, x^3, ..., and n -> n + 1 matches the exponents one to one, and x^n
+      -> x^(n+1) the vectors of the two families.'
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m6
+  place: The problem "Clubs"
+  claim: Let F be a family of subsets of a set of n people, all of odd size, any two different ones with an intersection of even size. Then F has at most
+    n members, and n is attained by the sets with one element. If instead all sizes are even (and any two different members have an intersection of even
+    size), then for 100 people there is such a family with 2^50 members, and 2^50 > 10^15.
+  lean:
+    path: lean/Arche/Developments/ChangingPlaces/Claim6.lean
+    declaration: Arche.Developments.ChangingPlaces.Claim6.certificate
+    scope: All parts of the claim, for every n, also 0. A family is a finite set of subsets, so no two members are equal. For 100 people the family with
+      2^50 members is made from 50 couples.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m7
+  place: The problem "Which road can be closed?"
+  claim: Let G be a tree on a finite set of n >= 1 towns (a connected graph without cycles). Over the field with two elements give the edge ab the vector
+    e_a + e_b. The vectors of the edges of G are a basis of the space U of the vectors with sum 0; dim U = n - 1; G has n - 1 edges. If a and b are different
+    and not adjacent in G, then after adding the edge ab and removing an edge e of G the graph is a tree if and only if e lies on the path from a to b in
+    G. A set of edges whose vectors are a basis of U is the edge set of a tree.
+  lean:
+    path: lean/Arche/Developments/ChangingPlaces/Claim7.lean
+    declaration: Arche.Developments.ChangingPlaces.Claim7.certificate
+    scope: All parts of the claim, for every finite set of towns that is not empty. It is also proved that there is exactly one path from a to b. In the
+      last part every edge of the set is assumed to have two different ends, as a road has.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer

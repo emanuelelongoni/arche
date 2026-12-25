@@ -2,6 +2,7 @@ import Arche.Drills.Apart
 import Arche.Drills.Claims.Actions
 import Arche.Drills.Claims.AddingAndScaling
 import Arche.Drills.Claims.AlternatingFour
+import Arche.Drills.Claims.Bases
 import Arche.Drills.Claims.Cosets
 import Arche.Drills.Claims.Counting
 import Arche.Drills.Claims.Dedekind
@@ -19,6 +20,7 @@ import Arche.Drills.Count
 import Arche.Drills.Items.AlternatingFour
 import Arche.Drills.Items.AlwaysABasis
 import Arche.Drills.Items.AnyValues
+import Arche.Drills.Items.ChangingPlaces
 import Arche.Drills.Items.Coset
 import Arche.Drills.Items.Dedekind
 import Arche.Drills.Items.Equality

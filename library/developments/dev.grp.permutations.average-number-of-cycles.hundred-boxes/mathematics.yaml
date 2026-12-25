@@ -1,0 +1,132 @@
+# The mathematics that the reading states in its own prose and that no atom holds, with its certificates (R16).
+- id: m1
+  place: '"Let the boxes lead you"'
+  claim: 'Let s be a permutation of a finite set: box x contains the name s(x). Person p opens the boxes p, s(p), s(s(p)), ... The first opened box that
+    contains the name p is the l-th one, where l is the length of the cycle of s through p (1 if p is fixed). So for every m all persons find their own
+    names within m boxes exactly when no cycle of s is longer than m.'
+  lean:
+    path: lean/Arche/Developments/HundredBoxes/Claim1.lean
+    declaration: Arche.Developments.HundredBoxes.Claim1.certificate
+    scope: 'For every permutation s of a finite set and every person p: if l is the length of the cycle through p, the l-th box that p opens contains the
+      name p, and no box opened before it does. The length is 1 exactly when p is fixed. For every m, all persons find their names within m boxes exactly
+      when no cycle is longer than m. Nothing is left out.'
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m2
+  place: '"The cycle of one person"'
+  claim: For every person p among n = 2m >= 2 persons, exactly one half of the n! arrangements s are such that p finds the own name within m boxes. In a
+    lost game more than m persons fail, and all persons who fail lie on one cycle of s.
+  lean:
+    path: lean/Arche/Developments/HundredBoxes/Claim2.lean
+    declaration: Arche.Developments.HundredBoxes.Claim2.certificate
+    scope: For every set of 2m persons with m >= 1 and every person p, twice the number of arrangements in which p finds the own name within m boxes is
+      (2m)!, the number of all arrangements. If anybody fails, then more than m persons fail, and one cycle contains all who fail. Nothing is left out.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m3
+  place: '"The long cycles"'
+  claim: Let m >= 1. Among the (2m)! permutations of 2m points exactly (2m)! (1 - (1/(m+1) + ... + 1/(2m))) have no cycle longer than m. For m = 50 the
+    share lies between 0.311 and 0.312. The sum 1/(m+1) + ... + 1/(2m) grows with m and is smaller than log 2 for every m, so the share is always larger
+    than 0.3. And (1/2)^100 lies between 10^-31 and 10^-30, and (1/2)^1000000 < 10^-300000.
+  lean:
+    path: lean/Arche/Developments/HundredBoxes/Claim3.lean
+    declaration: Arche.Developments.HundredBoxes.Claim3.certificate
+    scope: For every m >= 1 the number of permutations of 2m points without a cycle longer than m is (2m)! (1 - (1/(m+1) + ... + 1/(2m))). For m = 50 the
+      share lies between 0.311 and 0.312. The sum grows strictly with m and is smaller than log 2, so the share is larger than 0.3. The bounds for (1/2)^100
+      and (1/2)^1000000 are proved too. Nothing is left out.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m4
+  place: '"The long cycles", an average is not a chance'
+  claim: For 1 <= k <= n and n < 2k, the number of permutations of n points that have a cycle of length k is n!/k. Of the 6 permutations of three points,
+    4 have a fixed point, and together they have 6 fixed points.
+  lean:
+    path: lean/Arche/Developments/HundredBoxes/Claim4.lean
+    declaration: Arche.Developments.HundredBoxes.Claim4.certificate
+    scope: For 1 <= k <= n < 2k the number of permutations of n points with a cycle of length k is n!/k. Of the 6 permutations of three points 4 have a
+      fixed point, and together they have 6 fixed points. Nothing is left out.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m5
+  place: '"Round tables"'
+  claim: Sitting down one after another, person m having m possibilities (a new table, or directly to the left of one of the m - 1 persons there), gives
+    each of the n! permutations of 1, ..., n in exactly one way, if each person is sent to the person on the left and a person who sits alone to itself.
+    The number of tables is the number of cycles. The sum 1 + 1/2 + ... + 1/n lies between 5 and 5.2 for n = 100 and between 14 and 15 for n = 1000000.
+  lean:
+    path: lean/Arche/Developments/HundredBoxes/Claim5.lean
+    declaration: Arche.Developments.HundredBoxes.Claim5.certificate
+    scope: With the persons written from 0, the room is described by the left neighbour of each person and by the set of persons at each table, and it is
+      built step by step from the choices. The person m of 1, ..., n has m possibilities, there are n! ways to sit down, and each permutation is the map
+      to the left neighbour for exactly one of them. The tables are exactly the cycles of this permutation, so their numbers agree. The sum 1 + 1/2 + ...
+      + 1/n lies between 5 and 5.2 for n = 100 and between 14 and 15 for n = 1000000. Nothing is left out.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m6
+  place: The problem "A friend goes in first"
+  claim: Let s be a permutation of 2m points, m >= 1. There are points a and b, equal or not, such that s (a b) has no cycle longer than m (where (a a)
+    is the identity).
+  lean:
+    path: lean/Arche/Developments/HundredBoxes/Claim6.lean
+    declaration: Arche.Developments.HundredBoxes.Claim6.certificate
+    scope: For every permutation s of 2m points with m >= 1 there are points a and b, equal or not, such that s (a b) has no cycle longer than m. The proof
+      takes b on the long cycle, m steps after a. Nothing is left out.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m7
+  place: The problem "Somebody who knows the plan"
+  claim: Let s be any permutation of 2m points. Among the (2m)! permutations t exactly (2m)! (1 - (1/(m+1) + ... + 1/(2m))) are such that s t has no cycle
+    longer than m. If person p opens the boxes t(p), t(s(t(p))), ... the own name is found in the l-th box, where l is the length of the cycle of s t through
+    p.
+  lean:
+    path: lean/Arche/Developments/HundredBoxes/Claim7.lean
+    declaration: Arche.Developments.HundredBoxes.Claim7.certificate
+    scope: For every permutation s of 2m points, the number of permutations t for which s t has no cycle longer than m is (2m)! (1 - (1/(m+1) + ... + 1/(2m))).
+      For every t and every person p, if l is the length of the cycle of s t through p, the l-th of the boxes t(p), t(s(t(p))), ... contains the name p,
+      and no box opened before it does. Nothing is left out.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m8
+  place: The problem "Only the even ones"
+  claim: Let n >= 2 and 1 <= k <= n, and let N be the number of all cycles of length k (fixed points for k = 1) of all even permutations of n points together.
+    The number of even permutations is n!/2. If k <= n - 2, then N = (n!/2)/k. If k = n - 1 or k = n, then N = 2 (n!/2)/k for odd k and N = 0 for even k.
+    For n = 3 the even permutations have 5 cycles together.
+  lean:
+    path: lean/Arche/Developments/HundredBoxes/Claim8.lean
+    declaration: Arche.Developments.HundredBoxes.Claim8.certificate
+    scope: For n >= 2 there are n!/2 even permutations of n points. The number N of their cycles of length k, fixed points for k = 1, is (n!/2)/k for k
+      <= n - 2; for k = n - 1 and k = n it is 2 (n!/2)/k if k is odd and 0 if k is even. The even permutations of three points have 5 cycles together. Nothing
+      is left out.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer

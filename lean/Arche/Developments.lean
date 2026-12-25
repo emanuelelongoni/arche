@@ -98,6 +98,14 @@ import Arche.Developments.FromWhatYouKnow.Claim4
 import Arche.Developments.FromWhatYouKnow.Claim5
 import Arche.Developments.FromWhatYouKnow.Claim6
 import Arche.Developments.FromWhatYouKnow.Claim7
+import Arche.Developments.HundredBoxes.Claim1
+import Arche.Developments.HundredBoxes.Claim2
+import Arche.Developments.HundredBoxes.Claim3
+import Arche.Developments.HundredBoxes.Claim4
+import Arche.Developments.HundredBoxes.Claim5
+import Arche.Developments.HundredBoxes.Claim6
+import Arche.Developments.HundredBoxes.Claim7
+import Arche.Developments.HundredBoxes.Claim8
 import Arche.Developments.HundredthPower.Claim1
 import Arche.Developments.HundredthPower.Claim2
 import Arche.Developments.HundredthPower.Claim3

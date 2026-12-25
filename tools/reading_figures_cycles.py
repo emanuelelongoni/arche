@@ -267,3 +267,38 @@ if reading("dev.grp.permutations.transposition-graph.five-chairs"):
         for i, p in enumerate(pts):
             f.dot(*p, "a")
             f.text(p[0] + (-14 if p[0] < 60 else 14 if p[0] > 200 else 0), p[1] + (5 if p[0] < 60 or p[0] > 200 else -11), str(i + 1))
+
+if reading("dev.grp.permutations.average-number-of-cycles.hundred-boxes"):
+    with Fig("boxes", 120) as f:
+        name = [4, 1, 8, 6, 5, 2, 3, 7]
+        x = 57
+        for c in sorted(cycles([v - 1 for v in name]), key=len, reverse=True):
+            r = {4: 34, 3: 28, 1: 0}[len(c)]
+            if r:
+                ring(f, [i + 1 for i in c], x, 62, r, start=0, off=14)
+            else:
+                f.dot(x, 62, "a"); f.loop(x, 62); f.text(x, 62 + 20, str(c[0] + 1))
+            x += {4: 100, 3: 74, 1: 0}[len(c)]
+
+    with Fig("under", 120) as f:
+        m = 4
+        X = lambda t: 24 + (t - 3.4) * 41
+        Y = lambda v: 100 - 300 * v
+        for k in range(m + 1, 2 * m + 1):
+            f.box(X(k - 1), Y(1 / k), X(k) - X(k - 1), Y(0) - Y(1 / k), "wash", 0)
+            f.line(X(k - 1), Y(1 / k), X(k), Y(1 / k), "h")
+        for k in range(m, 2 * m + 1):
+            f.line(X(k), Y(0), X(k), Y(1 / max(k, m + 1)), "h")
+        f.path("M" + "L".join(f"{n1(X(t / 20))} {n1(Y(20 / t))}" for t in range(73, 174, 2)), "l")
+        f.line(X(3.5), Y(0), X(8.7), Y(0), "l")
+        f.text(X(4), 116, "_m_"); f.text(X(8), 116, "2_m_")
+
+    with Fig("tables", 122) as f:
+        for cx, names in ((62, [1, 3]), (150, [2]), (222, [])):
+            f.box(cx - 13, 47, 26, 26, "wash", 13)
+            n = len(names)
+            for i, v in enumerate(names):
+                x, y = place(i, n, cx, 60, 27)
+                f.dot(x, y, "a"); f.text(x, y - 11 if i == 0 else y + 20, str(v))
+            for i in range(max(n, 1)):
+                f.dot(*place(i + 0.5, max(n, 1), cx, 60, 27), "c")

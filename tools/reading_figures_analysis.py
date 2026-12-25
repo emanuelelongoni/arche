@@ -1393,3 +1393,68 @@ with Fig("corner", 200) as f:
     f.path(f"M{n1(X(-1.7))} {n1(Y(1.7))}L{n1(X(0))} {n1(Y(0))}L{n1(X(1.7))} {n1(Y(1.7))}", "x")
     f.line(X(-1.7), Z(-1), X(0), Z(-1), "x"); f.line(X(0), Z(1), X(1.7), Z(1), "x")
     f.text(X(1.7) + 4, Z(1) + 4, "1", "start", 12); f.text(X(-1.7) - 4, Z(-1) + 4, "−1", "end", 12)
+
+
+# ---------------------------------------------------------------- What can one do in a space whose points are maps?
+reading("dev.ana.operators.exponential.carousel")
+
+# The velocity on a carousel: the place itself, turned by a quarter, drawn at three tenths of its length.
+with Fig("ride", 196) as f:
+    cx, cy = 128, 98
+    for r in (30, 60, 90):
+        f.raw(f'<circle cx="{cx}" cy="{cy}" r="{r}" class="h" fill="none"/>')
+    f.dot(cx, cy, "a", 2.6)
+    for r, m in ((30, 4), (60, 8), (90, 12)):
+        for i in range(m):
+            w = 2 * math.pi * i / m + 0.2
+            x, y = r * math.cos(w), r * math.sin(w)
+            f.arrow(cx + x, cy - y, cx + x - 0.42 * y, cy - y - 0.42 * x, cut=(0, 0), k="x" if (r, i) == (90, 1) else "l")
+    w = 2 * math.pi / 12 + 0.2
+    f.line(cx, cy, cx + 90 * math.cos(w), cy - 90 * math.sin(w), "x")
+
+# The exponential series of a quarter turn as a way with right angles.
+with Fig("steps", 190) as f:
+    t, R, ox, oy = 1.2, 125, 50, 172
+    f.path(f"M{n1(ox + R)} {n1(oy)}A{R} {R} 0 0 0 {n1(ox)} {n1(oy - R)}", "h")
+    p, d, l = [0, 0], [1, 0], 1.0
+    pts = [(0, 0)]
+    for k in range(9):
+        p = [p[0] + l * d[0], p[1] + l * d[1]]
+        pts.append(tuple(p)); d = [-d[1], d[0]]; l = l * t / (k + 1)
+    f.path("M" + "L".join(f"{n1(ox + R * x)} {n1(oy - R * y)}" for x, y in pts), "l")
+    f.line(ox, oy, ox + R * math.cos(t), oy - R * math.sin(t), "x")
+    f.dot(ox, oy, "a", 2.6); f.dot(ox + R * math.cos(t), oy - R * math.sin(t), "x", 3.2)
+    f.text(ox + R / 2, oy + 14, "1", "middle", 12); f.text(ox + R + 6, oy - R * t / 2, "_t_", "start", 12)
+
+
+# ---------------------------------------------------------------- Do measurements see all of a vector?
+reading("dev.ana.operators.dual-norm.stick-in-the-dark")
+
+# One stick and its shadows on three rails.
+with Fig("shadow", 118) as f:
+    a = math.radians(35); L = 46
+    for i, w in enumerate((90, 0, 35)):
+        w = math.radians(w)
+        cx, cy = 44 + 84 * i, 46
+        u = (math.cos(w), math.sin(w)); m = (-u[1], u[0])
+        if m[1] > 0 or (m[1] == 0 and m[0] < 0): m = (-m[0], -m[1])
+        if i == 0: m = (1, 0)
+        wall = (cx + 30 * m[0], cy - 38 * m[1])
+        P = lambda s: (cx + s * math.cos(a), cy - s * math.sin(a))
+        Q = lambda s: (wall[0] + s * u[0], wall[1] - s * u[1])
+        c = math.cos(w - a) * L / 2
+        f.line(*Q(-34), *Q(34), "h")
+        for s in (-1, 1):
+            f.line(*P(s * L / 2), *Q(s * c), "h")
+        f.line(*Q(-c), *Q(c), "x")
+        f.line(*P(-L / 2), *P(L / 2), "l")
+
+# The ball for the largest entry, a vector, and the line where an honest measurement shows 1.
+with Fig("touch", 170) as f:
+    cx, cy, r = 112, 100, 52
+    f.box(cx - r, cy - r, 2 * r, 2 * r, "l", r=0)
+    f.line(cx - 92, cy - r, cx + 116, cy - r, "x")
+    k = 1.7
+    f.arrow(cx, cy, cx + 0.45 * r * k, cy - r * k, cut=(0, 0))
+    f.dot(cx + 0.45 * r, cy - r, "x", 3.2); f.dot(cx, cy, "a", 2.6)
+    f.text(cx + 0.45 * r * k + 8, cy - r * k + 6, "_x_", "start"); f.text(cx + 118, cy - r + 16, "_f_ = 1", "end", 12)

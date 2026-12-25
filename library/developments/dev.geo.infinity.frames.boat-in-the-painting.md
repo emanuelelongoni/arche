@@ -15,7 +15,7 @@ $$A' = (0, 0), \quad B' = (40, 10), \quad C' = (40, 40), \quad D' = (0, 60),$$
 in millimetres. There is a small boat at $(20, 20)$.
 
 [^photo]: ![photo]
-  The photograph, with the frame and the boat. The left edge was nearer to the camera.
+  The photograph, with the frame and the boat. The left edge was nearer to the camera. The two diagonals are dashed.
 
 You want to tell a friend where to find the boat in the real painting. The frame is a rectangle. In the photograph the boat is halfway between the left and the right edge.
 
@@ -39,25 +39,25 @@ and every choice of three numbers different from $0$ fits. A common factor does 
 
 ## The fourth corner ties them together
 
-Now use $C$. We need that $T(c) = -\alpha a' + \beta b' + \delta d'$ is a multiple of $c'$. The vectors $a', b', d'$ are a basis, so there is only one way to write $c'$ with them:
+Now use $C$. We need that $T(c) = -\alpha a' + \beta b' + \delta d'$ is a multiple of $c'$. The vectors $a', b', d'$ are a basis, because $A', B', D'$ are not on one line. So there is only one way to write $c'$ with them:
 
 $$2 c' = -a' + 2 b' + d' .$$
 
 :::pause
 What are $\alpha$, $\beta$ and $\delta$?
 +++
-They are $1$, $2$ and $1$, or the same three numbers times a common factor. And this factor does not matter.
+The numbers $-\alpha, \beta, \delta$ must be a multiple of $-1, 2, 1$. So $\alpha, \beta, \delta$ are $1$, $2$ and $1$, or the same three numbers times a common factor. And this factor does not matter.
 
 So $T(a) = a'$, $T(b) = 2b'$, $T(d) = d'$, and the map is known completely.
 :::
 
 *The first three corners give three vectors, each up to its own factor. The fourth corner leaves only one factor for all of them.* This is the whole idea.
 
-And the boat? A point of the painting that lies the part $u$ of the width from the left edge and the part $v$ of the height above the lower edge has the vector $a + u(b - a) + v(d - a)$. It goes to
+And the boat? Take a point of the painting that is at the fraction $u$ of the way from the left edge to the right one, and at the fraction $v$ of the way up. It has the vector $a + u(b - a) + v(d - a)$. It goes to
 
 $$(1 - u - v)\, a' + 2u\, b' + v\, d' = (1 + u,\ 80u,\ 20u + 60v) .$$
 
-Divide by the height. In the photograph this point is at
+Divide by the first coordinate. In the photograph this point is at
 
 $$\Bigl( \frac{80u}{1 + u},\ \frac{20u + 60v}{1 + u} \Bigr) .$$
 
@@ -68,9 +68,9 @@ From $80u = 20(1 + u)$ we get $u = \frac13$, and then $20u + 60v = 20(1 + u)$ gi
 :::
 
 [^front]: ![front]
-  The painting from the front. The two diagonals cross in the middle, and in the photograph they cross too far to the right for it.
+  The painting from the front. The two diagonals cross in the middle, and in the photograph they cross to the right of halfway. The right half is farther away, and so it looks narrower.
 
-So you can tell your friend where to look without having measured anything. If you want it in centimetres, you need the width *and* the height. The photograph gives you neither, and not even their ratio: we never used it. Whatever rectangle you take for the painting, there is a projective map that sends its corners to $A', B', C', D'$. Is there also a place for a camera? This is the last problem below.
+So you can tell your friend where to look without having measured anything at the wall. If you want it in centimetres, you need the width *and* the height of the frame. The photograph gives you neither, and not even their ratio. Whatever rectangle you take for the painting, there is a projective map that sends its corners to $A', B', C', D'$. Is there also a place for a camera? This is the last problem below.
 
 ::drills weights
 
@@ -87,15 +87,15 @@ For every frame of $\mathbb P(W)$ and every frame of $\mathbb P(W')$ there is ex
 On a line a frame consists of three different points. This is why [a cross ratio](/read/dev.geo.infinity.cross-ratio.the-car) needs three points before it can speak about a fourth. In a plane a frame consists of four points of which no three are on one line.
 
 :::pause no
-In the affine plane, can one also choose the images of four such points? Is there an affine map that sends the corners $(0,0), (1,0), (0,1), (1,1)$ of a square to $(0,0), (1,0), (0,1), (2,2)$, in this order?
+Is there an affine map of the real plane that sends the corners $(0,0), (1,0), (0,1), (1,1)$ of a square to $(0,0), (1,0), (0,1), (2,2)$, in this order?
 +++
-No. An affine map keeps the equation $D = B + C - A$. So the first three images force the fourth corner to go to $(1, 1)$. This is [a common mistake](/atom/geo.infinity.false-four-points). But there is exactly one *projective* map that does it, namely
+No. In the square $(1, 1) = (1, 0) + (0, 1) - (0, 0)$, and an affine map keeps this equation. So the first three images force the fourth corner to go to $(1, 1)$. To expect more freedom is [a common mistake](/atom/geo.infinity.false-four-points). But there is exactly one *projective* map that does it, namely
 
 $$(x, y) \mapsto \Bigl( \frac{2x}{3 - x - y},\ \frac{2y}{3 - x - y} \Bigr) .$$
 :::
 
 :::write whole-proof proof | Why a frame is enough
-Prove the theorem on frames for every $n \ge 1$. Do not forget to show that there is only one map.
+Prove the statement on frames above for every $n \ge 1$. Do not forget to show that there is only one map.
 +++ hint
 Take vectors $w_0, \dots, w_n$ for the first $n + 1$ points, and a vector $w$ for the last one. Write $w$ in this basis. Can one of the coefficients be $0$?
 +++ hint
@@ -139,25 +139,25 @@ Until now we trusted the camera. Every point, its picture and the lens lie on on
 We have met [such a machine](/read/dev.geo.affine.lines.where-did-it-go) in the affine plane. There it had to be an affine map, if the numbers are the real numbers. We can use this now.
 
 :::pause
-Points at infinity may go anywhere. How can one make an affine plane out of this?
+Points at infinity may go to ordinary points. How can one make an affine plane out of this?
 +++
-Nobody can see from the lines alone [which line is at infinity](/read/dev.geo.infinity.height.two-rails). So take any line $\ell$, and call it the line at infinity. Its image $\ell'$ is a line, too. Call this the line at infinity of the second plane. What is left are two affine planes and a map between them that sends lines to lines.
+Nobody can see from the lines alone [which line is at infinity](/read/dev.geo.infinity.height.two-rails). So take any line $\ell$, and call it the line at infinity. Its image $\ell'$ is a line, too. Call this the line at infinity of the second plane. What is left are two affine planes and a bijection between them that sends lines to lines.
 :::
 
-Over the real numbers this map is affine. It extends to a projective map. And the machine must agree with it on $\ell$, too: each point of $\ell$ is the common point of $\ell$ and another line, and we know where the other line goes.
+Over the real numbers this map is affine. It extends to a projective map. And the machine must agree with it on $\ell$, too: each point of $\ell$ is the common point of $\ell$ and another line, and we know where the other line goes. The same proof works in every dimension from $2$ on.
 
 :::atom geo.infinity.lines | Straight lines are enough
 Let $W$ and $W'$ be vector spaces over the same field $K$, with $\dim W \ge 3$. Let $f \colon \mathbb P(W) \to \mathbb P(W')$ be a bijection such that the image of every line is a line. If $K$ has no automorphism except the identity, then $f$ is a projective map. This is so for $K = \mathbb R$.
 :::
 
-If the field has other automorphisms, as the complex numbers do, then $f$ is a projective map after an automorphism has been applied to all coordinates.
+If the field has other automorphisms, as the complex numbers do, then $f$ is still a projective map after a suitable automorphism has been applied to all coordinates. [The full theorem](/atom/geo.infinity.lines) says this for all fields.
 
-So we need not know how a lens works. If it keeps straight lines straight, everywhere in the plane, then four points tell everything about it.
+So we need not know how a lens works. If it is a bijection of the whole plane with its points at infinity, and if it keeps straight lines straight, then four points and their images tell everything about it, as long as no three of the four are on one line.
 
 :::pause no
-The condition $\dim W \ge 3$ means that there is at least a plane. Is the sentence also true for the bijections of a projective *line* over the real numbers?
+The condition $\dim W \ge 3$ means that there is at least a plane. Is the statement also true for the bijections of a projective *line* over the real numbers?
 +++
-No. There is only one line, and every bijection sends it to itself. So the condition says nothing. Exchange two points and leave all others in their places. This is a bijection with more than three fixed points, and it is not the identity. A projective map with three fixed points on a line is the identity.
+No. There is only one line, and every bijection sends it to itself. So the condition says nothing. Exchange two points and leave all others in their places. This is a bijection with more than three fixed points, and it is not the identity. A projective map of a projective line with three different fixed points is the identity.
 :::
 
 ::drills lines
@@ -172,14 +172,14 @@ This was your guess about the boat. What would you measure now?
 What would you take with you? Say it to yourself in a few words, and then compare.
 +++
 - A point gives a vector only up to a factor. One more point ties all the factors together.
-- To see how many maps there are, count the lists that each map moves in exactly one way.
+- To see how many maps there are, find lists such that exactly one map sends any one of them to any other. Then count the lists.
 - To use a theorem about affine planes in a projective one, choose a line and call it infinity.
 - When a theorem has a condition on the dimension, look at the case that it leaves out.
 :::
 
 ## Problems
 
-In the first problem $P^2(\mathbb F_4)$ is the projective plane of the space $\mathbb F_4^3$, and $PGL_3(\mathbb F_4)$ is the group of its projective maps. The point of a vector $v$ is written $\langle v \rangle$.
+In the first problem $P^2(\mathbb F_4)$ is the projective plane of the space $\mathbb F_4^3$, and $PGL_3(\mathbb F_4)$ is the group of its projective maps. The point of a vector $v$ is written $\langle v \rangle$. The standard frame consists of the points of $e_1, e_2, e_3$ and $e_1 + e_2 + e_3$, and a Fano plane is a projective plane with seven points.
 
 ::problem x.grp.linear.projective-space.15
 
@@ -190,7 +190,7 @@ A painting in a plane $E$ and a photograph in a plane $E'$ are given. We know a 
    $$s' = \frac{p\,s}{t}, \qquad t' = \frac{q}{t}$$
    with numbers $p, q > 0$.
 
-2. Put the lens at the zero of $\mathbb R^3$. Let $e$ be a vector of length $1$, and let $m$ and $m'$ be vectors of length $1$ at right angles to $e$, neither of them a multiple of the other. Put the point $(s, t)$ of $E$ to $s\,e + t\,m + \frac qp\, m'$. Where must $E'$ be?
+2. Put the lens at the zero of $\mathbb R^3$. Let $e$ be a vector of length $1$, and let $m$ and $m'$ be vectors of length $1$ at right angles to $e$, neither of them a multiple of the other. Put the point $(s, t)$ of $E$ to $s\,e + t\,m + \frac qp\, m'$. Where can $E'$ be?
 
 3. How many places are there for the camera, if one knows nothing but $f$?
 +++ hint
@@ -198,14 +198,14 @@ In the first part, begin with fractions with the common denominator $t$. Which p
 +++ hint
 In the second part, multiply the vector of $(s, t)$ by $\frac pt$.
 +++
-1. The formulas are fractions with one common denominator, which is $0$ exactly on $\ell$. So we can take $t$ for it. A point at infinity has the height $0$, so the constant terms do not matter for its image. It must go to $t' = 0$, so the numerator of $t'$ is only a constant $q$. The numerator of $s'$ is $p\,s + k\,t + l$. The number $k$ is only added to $s'$, and it goes away if we move the zero point on $\ell'$. The map is invertible, so $p$ and $q$ are not $0$. Move the zero point on $\ell$ by $\frac lp$, and $l$ goes away, too. If $p$ or $q$ is negative, turn round the axis of $s'$ or of $t'$.
+1. The formulas are fractions with one common denominator, which is $0$ exactly on $\ell$. So we can take $t$ for it. A point at infinity has the height $0$, so the constant terms do not matter for its image. It must go to $t' = 0$, so the numerator of $t'$ is only a constant $q$. The numerator of $s'$ is $p\,s + k\,t + l$. The number $k$ is only added to $s'$, and it goes away if we move the zero point on $\ell'$. The map is invertible, so $p$ and $q$ are not $0$. Move the zero point on $\ell$ to $s = -\frac lp$, and $l$ goes away, too. If $p$ or $q$ is negative, turn round the axis of $s'$ or of $t'$.
 
 2. [Multiply by $\frac pt$][^lens]:
    $$\begin{aligned} \frac pt \Bigl( s\,e + t\,m + \frac qp\, m' \Bigr) &= \frac{ps}{t}\, e + \frac qt\, m' + p\, m \\ &= s'\, e + t'\, m' + p\, m . \end{aligned}$$
-   So put the point $(s', t')$ of $E'$ to $s'\,e + t'\,m' + p\,m$. The vectors $e, m$ and also $e, m'$ have length $1$ and are at right angles, so nothing is stretched. Neither plane contains zero. The point and its image lie on one line through zero. This is a central projection.
+   So put the point $(s', t')$ of $E'$ to $s'\,e + t'\,m' + p\,m$. The vectors $e, m$ and also $e, m'$ have length $1$ and are at right angles, so nothing is stretched. Neither plane contains zero, because $m$ and $m'$ are not multiples of each other. The point and its image lie on one line through zero. This is a central projection. There is one other place, namely $-(s'\,e + t'\,m' + p\,m)$. There the film is behind the lens, as in a real camera. Any other factor would stretch the plane.
 
-3. Infinitely many. The angle between the painting and the photograph was free. For each angle there is a place for the lens, and all of them give the same picture. So the photograph alone does not show where the camera stood. And as every rectangle has a map $f$ to our four corners, the photograph does not show the shape of the frame. Who also knows how the lens stands in front of the film may know more.
+3. Infinitely many. The angle between the painting and the photograph was free. For each angle strictly between $0$ and $180$ degrees there is a place for the lens, and all of them give the same picture. So the photograph alone does not show where the camera stood. And every rectangle has a map $f$ to our four corners $A', B', C', D'$. It is not affine, for they are not the corners of a parallelogram. So the photograph does not show the shape of the frame. Somebody who also knows how the lens stands in front of the film may know more.
 :::
 
 [^lens]: ![lens]
-  Seen in the direction of $e$: the lens, the planes $E$ and $E'$, and one point with its image. The lens and the two planes make a parallelogram. Its sides are $\frac qp$ and $p$, and its angle is free.
+  Seen in the direction of $e$: the lens, the planes $E$ and $E'$, a dark point of $E$ and its green image. The thin lines from the lens and the two planes make a parallelogram. Its side along $E$ has the length $p$, its side along $E'$ the length $\frac qp$, and its angle is free.

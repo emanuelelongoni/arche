@@ -247,3 +247,4 @@ import Arche.Drills.Items.WhichNumbersAreWhole
 import Arche.Drills.Items.DeservedTopology
 import Arche.Drills.Items.TwoClimbers
 import Arche.Drills.Items.TheCar
+import Arche.Drills.Items.BoatInThePainting

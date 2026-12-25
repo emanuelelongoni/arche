@@ -716,6 +716,6 @@ with Fig("lens", 170) as f:
     t = 108                                  # the point t of E and its image q / t on E'
     P, Q = at(t, q_p), at(p, p * q_p / t)
     assert abs((P[0] - O[0]) * (Q[1] - O[1]) - (P[1] - O[1]) * (Q[0] - O[0])) < 1e-6
-    f.line(*O, *mix((1.12, P), (-.12, O)), "h")
+    f.line(*O, *P, "h")
     f.dot(*O, "c"); f.dot(*P); f.dot(*Q, "b")
     label(f, O, "lens", 0, 20, size=13); label(f, at(128, q_p), "_E_", 14, 6); label(f, at(p, 178), "_E_′", 0, 20)

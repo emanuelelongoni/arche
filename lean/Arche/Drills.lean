@@ -7,10 +7,12 @@ import Arche.Drills.Claims.Cosets
 import Arche.Drills.Claims.Counting
 import Arche.Drills.Claims.Determinants
 import Arche.Drills.Claims.Dedekind
+import Arche.Drills.Claims.DegreesMultiply
 import Arche.Drills.Claims.Dimensions
 import Arche.Drills.Claims.Duals
 import Arche.Drills.Claims.Eigenvalues
 import Arche.Drills.Claims.Equations
+import Arche.Drills.Claims.EveryAndSome
 import Arche.Drills.Claims.IndexOfIntersection
 import Arche.Drills.Claims.Lagrange
 import Arche.Drills.Claims.OrbitStabiliser
@@ -429,6 +431,8 @@ import Arche.Drills.Items.WanderingCentre
 import Arche.Drills.Items.PackOfCards
 import Arche.Drills.Items.StairsAndDiagonal
 import Arche.Drills.Items.Carousel
+import Arche.Drills.Items.DegreesMultiply
+import Arche.Drills.Items.EveryAndSome
 import Arche.Drills.Items.StickInTheDark
 import Arche.Drills.Items.StepThatVanished
 import Arche.Drills.Items.TwoAltimeters

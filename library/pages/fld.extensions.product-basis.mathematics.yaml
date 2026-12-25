@@ -4,10 +4,12 @@
   claim: There are no rational a, b, c with √2 = a + b∛2 + c∛4. More generally a field of odd finite degree over ℚ, inside
     ℝ or ℂ, does not contain √2. The numbers a + b∛2 + c∛4 are a field of degree 3 over ℚ.
   lean:
-    status: open
+    status: certified
     path: lean/Arche/Drills/Claims/DegreesMultiply.lean
     declaration: Arche.Drills.Claims.DegreesMultiply.no_square_root
-    scope: To be written.
+    scope: For the real cube roots s of 2 and t of 4, no rational a, b, c satisfy √2 = a + bs + ct; the numbers a + bs +
+      ct are exactly the elements of ℚ(s), of degree 3 over ℚ. A field between ℚ and ℝ, or ℚ and ℂ, of odd degree over ℚ
+      does not contain √2, and for odd n and real x with xⁿ = 2 the field ℚ(x) has degree n and is such a field.
 - id: table
   place: the table of degrees
   claim: 'A field between ℝ and ℂ is one of the two. If [L : ℚ] = 12 and a ∈ L, the degree of the minimal polynomial of
@@ -15,60 +17,69 @@
     4 elements. If each step of a tower over ℚ adjoins a square root of an element of the field before, the degree is a
     power of 2 and the top does not contain ∛2.'
   lean:
-    status: open
+    status: certified
     path: lean/Arche/Drills/Claims/DegreesMultiply.lean
     declaration: Arche.Drills.Claims.DegreesMultiply.table
-    scope: To be written.
+    scope: All four rows as claimed. The tower of square roots may lie in any field over ℚ, each step adjoins an x whose
+      square lies in the field before (the step may be trivial), and no cube root of 2 lies at the top. The word about ruler
+      and compass is not covered.
 - id: counting
   place: Count the elements
   claim: 'If K has q elements, [M : K] = m and dim of L over M is n, all finite, then M has q^m elements and L has q^(mn),
     and a vector space over K with q^d elements has dimension d. ℚ, ℚ² and ℚ³ have equally many elements.'
   lean:
-    status: open
+    status: certified
     path: lean/Arche/Drills/Claims/DegreesMultiply.lean
     declaration: Arche.Drills.Claims.DegreesMultiply.counting
-    scope: To be written.
+    scope: 'If K has q elements, [M : K] = m and a space L over M has dimension n, then M has q^m and L has q^(mn) elements;
+      a space over K with q^d elements has finite dimension d. There are bijections of ℚ with ℚ² and with ℚ³, whose dimensions
+      are 1, 2 and 3.'
 - id: rings
   place: For rings as well
   claim: Let A be a ring, B a subring, V a left A-module, (x_i) a basis of A as a left B-module and (y_j) a basis of V over
     A, of any size. Then the products x_i y_j are a basis of V over B. Neither ring has to be commutative.
   lean:
-    status: open
+    status: certified
     path: lean/Arche/Drills/Claims/DegreesMultiply.lean
     declaration: Arche.Drills.Claims.DegreesMultiply.rings
-    scope: To be written.
+    scope: 'The statement for every ring A, subring B and left A-module V, with index sets of any size and no commutativity:
+      there is a basis of V over B whose member at (i, j) is x_i y_j.'
 - id: six-products
   place: the picture of the six products
   claim: The products r^i s^j with r = √2, s = ∛2, i = 0, 1 and j = 0, 1, 2 are a basis of ℚ(√2, ∛2) over ℚ, whose degree
     is 6.
   lean:
-    status: open
+    status: certified
     path: lean/Arche/Drills/Claims/DegreesMultiply.lean
     declaration: Arche.Drills.Claims.DegreesMultiply.six_products
-    scope: To be written.
+    scope: For the real s with s³ = 2, the products (√2)^i s^j with i = 0, 1 and j = 0, 1, 2 are a basis of ℚ(√2, s) over
+      ℚ, and the degree is 6.
 - id: prime
   place: the pause on prime degree
   claim: 'If [L : K] is a prime number and K ⊆ M ⊆ L, then M = K or M = L, and K(a) = L for each a in L that is not in K.'
   lean:
-    status: open
+    status: certified
     path: lean/Arche/Drills/Claims/DegreesMultiply.lean
     declaration: Arche.Drills.Claims.DegreesMultiply.prime
-    scope: To be written.
+    scope: 'For all fields K ⊆ L with [L : K] a prime number: every field between them is K or L, and K(a) = L for each
+      a in L outside K.'
 - id: odd-square
   place: the problem
   claim: 'If [K(a) : K] is finite and odd, then K(a²) = K(a). And ∛2 = ½(∛4)².'
   lean:
-    status: open
+    status: certified
     path: lean/Arche/Drills/Claims/DegreesMultiply.lean
     declaration: Arche.Drills.Claims.DegreesMultiply.odd_square
-    scope: To be written.
+    scope: 'For all fields K ⊆ L and a in L with [K(a) : K] finite and odd, K(a²) = K(a). For the real roots, ∛2 = ½(∛4)².'
 - id: neighbours
   place: Its neighbours
   claim: 'ℚ(√2) and ℚ(√3) both have degree 2 over ℚ and neither contains the other. [ℚ(√2, √8) : ℚ] = 2 while the product
     of the single degrees is 4. If fields between K and L have degrees m and n over K and [L : K] is finite, the least common
     multiple of m and n divides [L : K].'
   lean:
-    status: open
+    status: certified
     path: lean/Arche/Drills/Claims/DegreesMultiply.lean
     declaration: Arche.Drills.Claims.DegreesMultiply.neighbours
-    scope: To be written.
+    scope: 'The degrees of ℚ(√2) and ℚ(√3) are 2 and neither contains the other; [ℚ(√2, √8) : ℚ] = 2, while the product
+      of the single degrees is 4; and in a finite extension the least common multiple of the degrees of two fields between
+      divides the whole degree.'

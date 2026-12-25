@@ -15,16 +15,17 @@ says: |-
      $x_i y_j$ are a basis of $L$ over $K$.
   2. So $[L : K] = [L : M] \cdot [M : K]$. The left side is finite exactly when both factors on the right are.
 needs: 'What a basis of a vector space is. If $K \subseteq L$ are fields, $L$ is a vector space over $K$. Its dimension is the
-  *degree* $[L:K]$. For an element $a$ of $L$ let $K(a)$ be the smallest field that contains $K$ and $a$.'
+  *degree* $[L:K]$. For an element $a$ of $L$ let $K(a)$ be the smallest field that contains $K$ and $a$. If $a$ is algebraic
+  over $K$, then $[K(a) : K]$ is the degree $d$ of its minimal polynomial, and $1, a, \dots, a^{d-1}$ is a basis.'
 techniques:
   - name: Ask only which degrees fit
     says: 'To show that one field does not lie in another, or that an element does not lie in a field, compare degrees over the
-      same small field. If the one does not divide the other, you are done, and nothing was calculated.'
+      same small field. If the degree of the field that should lie inside does not divide the finite degree of the other, you are done,
+      and nothing was calculated. For an element $a$ take the field $K(a)$.'
   - name: Find the degree from below and from above
-    says: 'If $L$ contains fields of the degrees $m$ and $n$ over $K$, both divide $[L:K]$, and so does their least common multiple. A
-      system of generators gives an upper bound. Often the two meet.'
+    says: 'Let $[L:K]$ be finite. If $L$ contains fields of the degrees $m$ and $n$ over $K$, both divide $[L:K]$, and so does their least common multiple. Elements that span $L$ as a vector space over $K$ give an upper bound. Often the two meet.'
   - name: Go up by single steps
-    says: 'Adjoin one element after the other. Each step has the degree of a minimal polynomial over the field reached so
+    says: 'Adjoin one algebraic element after the other. Each step has the degree of a minimal polynomial over the field reached so
       far, and the degrees multiply.'
 neighbours:
   stronger:
@@ -46,7 +47,7 @@ neighbours:
   elsewhere:
     items:
       - atom: grp.cosets.index-multiplicative
-        name: '$[G:K] = [G:H]\,[H:K]$ for subgroups $K \le H \le G$'
+        name: '$[G:U] = [G:H]\,[H:U]$ for subgroups $U \le H \le G$'
         how: carried over by Galois theory, when the extension is finite and Galois
         says: 'The larger field belongs to the smaller group. Without this condition the two are only alike: representatives
           multiply there as bases do here.'
@@ -61,8 +62,8 @@ neighbours:
         name: If the degree divides, the field is contained
         says: 'False. $\mathbb{Q}(\sqrt2)$ and $\mathbb{Q}(\sqrt3)$ have the same degree over $\mathbb{Q}$, and neither lies in the other.'
       - name: '$[K(a, b) : K] = [K(a) : K] \cdot [K(b) : K]$'
-        says: 'False in general; for $a = \sqrt2$ and $b = \sqrt8$ the left side is $2$ and the right side $4$. In the law the second
-          factor is a degree over $K(a)$, and [this can be smaller](/atom/fld.extensions.larger-base).'
+        says: 'False in general: for $K = \mathbb{Q}$, $a = \sqrt2$ and $b = \sqrt8$ the left side is $2$ and the right side $4$. The law
+          has $[K(a,b) : K(a)]$ in place of $[K(b) : K]$, and [this can be smaller](/atom/fld.extensions.larger-base).'
   next:
     items:
       - atom: fld.extensions.finite
@@ -70,10 +71,11 @@ neighbours:
         says: And its degree divides the degree of the extension.
       - atom: fld.extensions.transitive
         name: Algebraic over algebraic is algebraic
-        says: Two finite steps make a finite step.
+        says: An equation has finitely many coefficients. They generate a finite extension, and two finite steps make a finite step.
       - atom: fld.embeddings.count
         name: Counting embeddings
-        says: The number of embeddings is multiplied step by step too, and is compared with the degree.
+        says: Each embedding of the middle field extends in at most as many ways as the degree of the next step says. So there are at most
+          $[L:K]$ in all.
 ---
 
 ## A question that one does not want to calculate
@@ -84,11 +86,11 @@ $$\sqrt2 = a + b\sqrt[3]2 + c\sqrt[3]4 \; ?$$
 
 Square both sides, sort, compare: one can do it, and it is no pleasure. With fifth roots or seventh roots it would be hopeless. But there is an answer that takes one line.
 
-The numbers on the right are the field $L = \mathbb{Q}(\sqrt[3]2)$. It has degree $3$ over $\mathbb{Q}$. If it contained $\sqrt2$, it would contain the field $M = \mathbb{Q}(\sqrt2)$ of degree $2$, and then
+The numbers on the right are the field $L = \mathbb{Q}(\sqrt[3]2)$. It has degree $3$ over $\mathbb{Q}$, since $X^3 - 2$ has no rational root and so is irreducible. If it contained $\sqrt2$, it would contain the field $M = \mathbb{Q}(\sqrt2)$ of degree $2$, and then
 
 $$3 = [L : \mathbb{Q}] = [L : M] \cdot 2 .$$
 
-But $3$ is odd. So there are no such numbers, and we have not looked at a single one. The same line shows it for $\sqrt[5]2$, for $\sqrt[7]2$, and for every field of odd degree.
+But $3$ is odd. So there are no such numbers, and we have not looked at a single one. The same line shows it for $\sqrt[5]2$ and $\sqrt[7]2$ (by [Eisenstein’s criterion](/atom/ring.reduction.eisenstein) $X^5 - 2$ and $X^7 - 2$ are irreducible), and for every field of odd degree.
 
 What has happened? A question about numbers became a question about divisibility. For this it is not enough that the degree of the part is *smaller*. It has to *divide*, and that is what the law says.
 
@@ -97,7 +99,7 @@ What has happened? A question about numbers became a question about divisibility
 | $\mathbb{R} \subseteq M \subseteq \mathbb{C}$ | $2$ is a prime number | $M = \mathbb{R}$ or $M = \mathbb{C}$ |
 | $\mathbb{Q} \subseteq \mathbb{Q}(a) \subseteq L$ | $[L : \mathbb{Q}] = 12$ | the minimal polynomial of $a$ has degree $1, 2, 3, 4, 6$ or $12$ |
 | a field with $32$ elements | $[L : \mathbb{F}_2] = 5$ | there is no field with $4$ elements in it |
-| $\mathbb{Q} \subseteq M_1 \subseteq \dots \subseteq M_r$, where each step adjoins a square root | the degree is a power of $2$ | $\sqrt[3]2$ is not in $M_r$: with ruler and compass one cannot double a cube |
+| $\mathbb{Q} \subseteq M_1 \subseteq \dots \subseteq M_r$, where each step adjoins a square root of an element of the field before | the degree is a power of $2$ | $\sqrt[3]2$ is not in $M_r$: with ruler and compass one cannot double a cube |
 
 In the last line one has to know that ruler and compass lead only to numbers in such towers.
 
@@ -109,7 +111,7 @@ In the last line one has to know that ruler and compass lead only to numbers in 
 
 :::note
 ![six-products]
-*Two coordinates, each made of three.* A basis of $\mathbb{Q}(\sqrt[3]2, \sqrt2)$ over $\mathbb{Q}$. The rows are cut out by $\sqrt2$.
+*Two coordinates, each made of three.* A basis of $\mathbb{Q}(\sqrt[3]2, \sqrt2)$ over $\mathbb{Q}$. The first row is a basis of $M = \mathbb{Q}(\sqrt[3]2)$, the second is $\sqrt2$ times it.
 :::
 
 *The products are enough.* Let $z \in L$. It is $\sum_j c_j y_j$ with coefficients $c_j$ in $M$. Each $c_j$ is $\sum_i a_{ij} x_i$ with coefficients in $K$. Put the one into the other: $z = \sum_{i,j} a_{ij}\, x_i y_j$.
@@ -119,6 +121,8 @@ In the last line one has to know that ruler and compass lead only to numbers in 
 $$\sum_j \Bigl( \sum_i a_{ij} x_i \Bigr) y_j = 0 .$$
 
 The brackets lie in $M$, and the $y_j$ are independent over $M$. So each bracket is $0$. The $x_i$ are independent over $K$. So each $a_{ij}$ is $0$.
+
+*Finite on the left, finite on the right.* Conversely, let $[L:K]$ be finite. Then $M$ is a subspace of $L$ over $K$, so $[M:K]$ is finite. And a finite basis of $L$ over $K$ spans $L$ over $M$ all the more, so $[L:M]$ is finite.
 
 ### Take copies
 
@@ -132,7 +136,7 @@ If $K$ has only finitely many elements, say $q$, then $M$ has $q^m$, since each 
 
 |  | Multiply the bases | Take copies | Count |
 | --- | --- | --- | --- |
-| What must be finite | nothing, if one admits infinite bases | nothing, with the same remark | $K$, $m$ and $n$ |
+| What must be finite | nothing, if one admits infinite bases | nothing, if one takes only the families with finitely many entries different from $0$ | $K$, $m$ and $n$ |
 | What one gets besides the number | a list: the $x_i y_j$ | a map $L \to K^{mn}$ | nothing |
 | Why the numbers are multiplied | pairs $(i, j)$ | $n$ blocks of $m$ coordinates | $(q^m)^n = q^{mn}$ |
 
@@ -143,7 +147,7 @@ These are one proof, told with less and less. If in the second proof one says wh
 ## What the proof did not need
 
 :::note
-*Ask what was used.* We never divided, and we never multiplied two elements of $L$ that are not in $M$, except the $x_i$ by the $y_j$.
+*Ask what was used.* We never divided. And in every product that we formed, at least one factor lay in $M$: also in $x_i y_j$.
 :::
 
 Go through the first proof once more. The elements of $L$ were added, and multiplied by elements of $M$. That $L$ is a field was not used. Nor was it used that one can divide in $K$ or $M$, or that $xy = yx$. What was used is only that there *are* bases.
@@ -161,7 +165,7 @@ What fields give is that the bases *exist*. Over a field every vector space has 
 :::pause
 Let $L$ be a field, $K$ a subfield, and let $[L : K]$ be a prime number. Which fields lie between $K$ and $L$?
 +++
-Only $K$ and $L$. For $K \subseteq M \subseteq L$ the two factors $[L:M]$ and $[M:K]$ have a prime number as product, so one of them is $1$. A field of degree $1$ over another is equal to it. So every $a \in L$ that is not in $K$ gives $K(a) = L$.
+Only $K$ and $L$. For $K \subseteq M \subseteq L$ the two factors $[L:M]$ and $[M:K]$ have a prime number as product, so one of them is $1$. A field of degree $1$ over another is equal to it.
 :::
 
 ::drills use

@@ -30,10 +30,11 @@ piles:
     explanation: For the first take $x = y$. For the second one would need a multiple of all six numbers, and the smallest
       one is $60$. For the third and the fourth $y = 1$ serves for every $x$. The third follows from the fourth.
     lean:
-      status: open
+      status: certified
       path: lean/Arche/Drills/Items/EveryAndSome.lean
       declaration: Arche.Drills.Items.EveryAndSome.divisible
-      scope: To be written.
+      scope: For x and y from 1 to 6 the first, third and fourth sentences are true and the second is false. The smallest
+        positive number that is a multiple of all six is 60.
   - id: logic.sentences.quantifiers/how-many-primes
     marks: {purpose: size-of-the-bunch, capability: apply, about: [logic.sentences.quantifiers], needs: [], world: integers,
       load: 2, belief: 'Either one serves for all, or each needs its own.'}
@@ -52,10 +53,12 @@ piles:
       These four open the others too. The even numbers are all opened by $2$. In the last row $2$ opens $6$ and $10$, and
       one more is needed for $15$, either $3$ or $5$. No single prime divides all three.
     lean:
-      status: open
+      status: certified
       path: lean/Arche/Drills/Items/EveryAndSome.lean
       declaration: Arche.Drills.Items.EveryAndSome.how_many_primes
-      scope: To be written.
+      scope: The least number of primes is 4, 1 and 2 for the three rows. Each of 2, 3, 5, 7 is divided by no prime but
+        itself; in the last row 2 divides 6 and 10 but not 15, whose prime divisors are 3 and 5, and no prime divides all
+        three.
   - id: logic.sentences.quantifiers/no-children
     marks: {purpose: nothing-to-check, capability: explain, about: [logic.sentences.quantifiers], needs: [], world: everyday,
       load: 1, belief: A sentence about nothing is false.}
@@ -66,16 +69,18 @@ piles:
       the same reason “no child of this person speaks Latin” is true as well. The two do not contradict each other. Together
       they say that there are no children.
     lean:
-      status: open
+      status: certified
       path: lean/Arche/Drills/Items/EveryAndSome.lean
       declaration: Arche.Drills.Items.EveryAndSome.no_children
-      scope: To be written.
+      scope: 'For any set of persons, any relation “is a child of” and any property “speaks Latin”: if a person has no children,
+        both sentences are true. The first is false exactly when some child does not speak Latin, and the two together say
+        that there are no children.'
 - name: swap
   title: May one exchange them?
-  show: 4
+  show: 2
   place: after the pause on the bunch of keys
-  note: '*Two reasons are needed.* Ask first whether finitely many choices are enough. Then ask whether two choices can
-    be replaced by one that serves wherever either of them did.'
+  note: '*What would spoil it?* Look for a $y$ that ruins a given $x$. If each single $x$ is ruined by some $y$, one for
+    all is not to be had, however easy it is to find one for each.'
   items:
   - id: logic.sentences.quantifiers/enough-to-swap
     marks: {purpose: when-to-swap, capability: recognise, about: [logic.sentences.quantifiers], needs: [], world: integers,
@@ -101,10 +106,11 @@ piles:
       for all. If $Y$ has one element, there is nothing to exchange. For the first take $Y = \lbrace 1, 2 \rbrace$ and let
       $W(x, y)$ say $x = y$. For the fourth let $Y$ consist of all numbers and let $W(x, y)$ say $x \ge y$.
     lean:
-      status: open
+      status: certified
       path: lean/Arche/Drills/Items/EveryAndSome.lean
       declaration: Arche.Drills.Items.EveryAndSome.enough_to_swap
-      scope: To be written.
+      scope: The second and the third assumption are enough, for every non-empty set Y and every W. The first and the fourth
+        are not, shown by the two examples of the notes.
   - id: logic.sentences.quantifiers/smallest-delta
     marks: {purpose: when-to-swap, capability: explain, about: [logic.sentences.quantifiers], needs: [real-numbers], world: real
         numbers, load: 2, belief: One can always take the smallest of the chosen numbers.}
@@ -117,13 +123,23 @@ piles:
     - Then $d$ is one of the $d_a$, so $d > 0$.
     - For every $a$ we have $d \le d_a < a$. So $d$ serves for every $a$.
     answer: 1
-    explanation: Infinitely many positive numbers need not have a smallest one. Here the numbers $\tfrac{a}{2}$ take every
-      positive value, so there is none. For finitely many $a$ the argument would be right.
+    explanation: 'Infinitely many positive numbers need not have a smallest one. Here there is none, however the $d_a$ are
+      chosen: a smallest one, $d$, would have $d \le d_d < d$. For finitely many $a$, at least one, the argument would be
+      right.'
     lean:
-      status: open
+      status: certified
       path: lean/Arche/Drills/Items/EveryAndSome.lean
       declaration: Arche.Drills.Items.EveryAndSome.smallest_delta
-      scope: To be written.
+      scope: However the numbers d_a are chosen, there is no smallest among them, so the second line does not follow; the
+        first line is right, and the last two follow from the lines before them. The numbers a/2 take every positive value,
+        and the conclusion is false. For a finite non-empty set of numbers a the argument is right.
+- name: terms
+  title: Multiply out
+  show: 2
+  place: after the four terms
+  note: '*Take one from each bracket.* Before you count, write one term down and say what it tells you about the porter:
+    which key they take for the first door, and which for each of the others.'
+  items:
   - id: logic.sentences.quantifiers/count-the-tables
     marks: {purpose: count-both-sentences, capability: apply, about: [logic.sentences.quantifiers], needs: [], world: tables,
       load: 3, belief: The two sentences differ only for large sets.}
@@ -140,10 +156,12 @@ piles:
       so $3 \cdot 3$. For the second, a given key opens both doors in $4$ tables. Both keys do so in one, so there are $4
       + 4 - 1$. In the two remaining tables each key opens one door, and not the same one.'
     lean:
-      status: open
+      status: certified
       path: lean/Arche/Drills/Items/EveryAndSome.lean
       declaration: Arche.Drills.Items.EveryAndSome.count_the_tables
-      scope: To be written.
+      scope: Of the 16 tables the first sentence is true in 9 and the second in 7. The counts in the explanation (3 for
+        one door, 4 for a given key, 1 for both keys, 2 remaining tables) are proved too, and the description of the two
+        remaining tables.
   - id: logic.sentences.quantifiers/terms
     marks: {purpose: terms-are-maps, capability: apply, about: [logic.sentences.quantifiers], needs: [], world: tables,
       load: 2, belief: One multiplies out bracket by bracket and gets as many terms as there are keys.}
@@ -162,10 +180,12 @@ piles:
       They are the maps from the doors to the keys. The two terms that take the same key everywhere are the constant maps,
       and together they say that there is a master key.'
     lean:
-      status: open
+      status: certified
       path: lean/Arche/Drills/Items/EveryAndSome.lean
       declaration: Arche.Drills.Items.EveryAndSome.terms
-      scope: To be written.
+      scope: The three brackets are equivalent to the long “or” of the terms given by the maps from the doors to the keys.
+        There are 8 different terms with 3 parts each, and 2 take the same key each time; these together say that there
+        is a master key.
 - name: deny
   title: Say the opposite
   show: 2
@@ -177,7 +197,8 @@ piles:
     marks: {purpose: deny-from-left-to-right, capability: apply, about: [logic.sentences.quantifiers], needs: [], world: everyday,
       load: 2, belief: The denial says that the opposite holds everywhere.}
     form: choice
-    question: 'What is the denial of: *in every town there is a house in which every window is lit*?'
+    question: 'There are towns, every town has houses, and every house has windows. What is the denial of: *in every town
+      there is a house in which every window is lit*?'
     options:
     - In every town every house has a dark window.
     - There is a town in which no window is lit.
@@ -185,18 +206,21 @@ piles:
     - There is a town with a house that has a dark window.
     notes:
     - One such town would be enough.
-    - This is more than the denial says.
+    - The denial allows lit windows, as long as each house has a dark one too.
     - ''
     - This does not contradict the sentence. The same town may have another house in which every window is lit.
     answer: 2
     explanation: 'Turn over from left to right: *there is* a town in which for *every* house *there is* a window that is
-      not lit. The first claims too much. The second allows lit windows in no house at all, which is more than needed. The
-      last can be true together with the sentence itself.'
+      not lit. The first speaks of every town, and one is enough. The second says that no window is lit at all, but the
+      denial allows lit windows, as long as each house has a dark one too. The last can be true together with the sentence
+      itself.'
     lean:
-      status: open
+      status: certified
       path: lean/Arche/Drills/Items/EveryAndSome.lean
       declaration: Arche.Drills.Items.EveryAndSome.dark_window
-      scope: To be written.
+      scope: The third option is equivalent to the denial, for all towns, houses and windows. Examples in which each house
+        has a window show that the other three are not. The first implies the denial if there is a town, and the second
+        if each house has a window; without that condition the second does not imply it, as an example shows.
   - id: logic.sentences.quantifiers/not-to-zero
     marks: {purpose: deny-from-left-to-right, capability: apply, about: [logic.sentences.quantifiers], needs: [real-numbers],
       world: sequences, load: 3, belief: A sequence that does not tend to $0$ stays away from $0$.}
@@ -216,7 +240,9 @@ piles:
     explanation: 'Turn over: $\exists \varepsilon > 0 \; \forall N \; \exists n \ge N \; |a_n| \ge \varepsilon$. The sequence
       $0, 1, 0, 1, \dots$ does not tend to $0$, and it returns to $0$ again and again.'
     lean:
-      status: open
+      status: certified
       path: lean/Arche/Drills/Items/EveryAndSome.lean
       declaration: Arche.Drills.Items.EveryAndSome.not_to_zero
-      scope: To be written.
+      scope: The second option holds exactly when the sequence does not tend to 0. The sequence 0, 1, 0, 1, … refutes the
+        first, and 1, 1, 1, … the third and the fourth. The third says exactly that the sequence is unbounded, and the fourth
+        that |a_n| tends to infinity.

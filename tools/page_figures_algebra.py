@@ -58,7 +58,7 @@ with Fig("rename-two", 150) as f:
     f.dot(40, 46, "a"); f.loop(40, 46); f.dot(40, 90, "b"); f.loop(40, 90)
     f.dot(192, 46, "a"); f.dot(192, 90, "b")
     f.arrow(192, 46, 192, 90, -16); f.arrow(192, 90, 192, 46, -16)
-    f.text(54, 50, "identity", "start", 11); f.text(54, 94, "(1 2)", "start", 11)
+    f.text(54, 50, "identity", "start", 11); f.text(54, 94, "exchange", "start", 11)
     f.text(180, 50, "1, 2", "end", 11); f.text(180, 94, "2, 1", "end", 11)
     f.text(64, 134, "permutations"); f.text(192, 134, "orders")
 
@@ -72,7 +72,7 @@ with Fig("keys", 150) as f:
     f.text(24, 20, "doors", size=11)
     for k, o in enumerate(opens):
         y = 48 + 36 * k
-        f.box(46, y - 15, 160, 30, "wash" if k != 1 else "l", 15)
+        f.box(46, y - 15, 160, 30, "wash", 15)
         f.text(24, y + 4, ("first", "second", "third")[k], size=11)
         for d in range(1, 5):
             f.dot(66 + 40 * (d - 1), y, "a" if d in o else "c", 5 if d in o else 4)

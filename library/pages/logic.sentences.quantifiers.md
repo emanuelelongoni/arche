@@ -9,7 +9,8 @@ reading:
   - id: dev.logic.objects.dependent.each-its-own
     says: What becomes of “every” and “some” when proofs are themselves objects.
 says: |-
-  Let $W(x, y)$ be a statement about the elements $x$ of a set $X$ and $y$ of a set $Y$. Write $\forall$ for “for every” and
+  Let $A(x)$ be a statement about the elements $x$ of a set $X$, and $W(x, y)$ one about the elements $x$ of $X$ and $y$ of a
+  set $Y$. Write $\forall$ for “for every” and
   $\exists$ for “there is”.
 
   1. *To deny, turn over.* That $\forall x \, A(x)$ is false says $\exists x \; \text{not } A(x)$. That $\exists x \, A(x)$ is
@@ -19,8 +20,8 @@ says: |-
   3. *The difference is a map.* $\forall y \, \exists x \; W(x, y)$ is true exactly when there is a map $g : Y \to X$ with
      $W(g(y), y)$ for every $y$. If $Y$ is not empty, $\exists x \, \forall y \; W(x, y)$ is true exactly when there is such a map
      that is *constant*.
-needs: 'What a set and a map are. The full statement below speaks of a formula in a structure. There $X$ and $Y$ are the same set,
-  and it is not empty.'
+needs: 'What a set and a map are. The statement in full speaks of a formula in a structure. There $X$ and $Y$ are the same set, and
+  it is not empty. One can read the page without it.'
 techniques:
   - name: Write down what the choice depends on
     says: 'After “for every $y$ there is an $x$” do not write $x_0$ but $g(y)$. Reach for it whenever a proof seems too short.'
@@ -33,11 +34,12 @@ neighbours:
   same:
     items:
       - name: Multiplying out
-        says: 'For finite sets $\forall$ is a long “and”, and $\exists$ a long “or”. The third statement is the distributive law, as
-          shown below.'
+        says: 'For finite sets $\forall$ is a long “and”, and $\exists$ a long “or”. The third statement is the distributive law, as shown under
+          “Why there is a map in it”.'
       - atom: grp.order.axiom-of-choice
         name: The axiom of choice
-        says: 'That there is a map $g$, for all sets and all $W$, is one way to state the axiom. For finite $Y$ no axiom is needed.'
+        says: 'Whenever $\forall y \, \exists x \; W(x, y)$ is true, there is such a map $g$: for all sets and all $W$ together, this is
+          one way to state the axiom. For finite $Y$ no axiom is needed.'
   stronger:
     items:
       - atom: comb.games.zermelo
@@ -85,7 +87,7 @@ The words do not tell. Write $W(x, y)$ for “the key $x$ opens the door $y$”.
 - $\forall y \, \exists x \; W(x, y)$. *Name a door, and I name a key.* No door is without a key.
 - $\exists x \, \forall y \; W(x, y)$. *I name a key, and now you may name any door.* There is a master key.
 
-What the porter carries when only the first is true is a bunch of keys *with labels*: for each door the key that opens it. That is a map $g$ from the doors to the keys. A master key is a bunch on which every label hangs on the same key, a constant map.
+What the porter carries when only the first is true is a bunch of keys *with labels*: for each door one key that opens it. That is a map $g$ from the doors to the keys. A master key is a bunch on which every label hangs on the same key, a constant map.
 
 | $y$ | $x$ | For every $y$ there is an $x$ | One $x$ serves for every $y$ |
 | --- | --- | --- | --- |
@@ -109,14 +111,14 @@ The last two lines differ only in how far $y$ may go. Where one $x$ serves for a
 **One way is always open.** If there is a master key, then every door has a key, namely that one. The other way needs a reason. The commonest reason has two parts.
 
 :::claim bunch | When a bunch can be replaced by one key
-Suppose that finitely many keys are enough: there is a finite set $K$ of keys, not empty, such that each door is opened by one of them. Suppose also that for any two keys there is a third that opens every door which at least one of the two opens. Then there is a master key.
+Suppose that finitely many keys are enough: there is a finite set $K$ of keys, not empty, such that each door is opened by one of them. Suppose also that for any two keys there is a key, perhaps one of them, that opens every door which at least one of the two opens. Then there is a master key.
 +++
-Take two keys of $K$ and replace them by a key that opens all doors that either of them opens. Each door is still opened by some key of the new set, which has one key less. After finitely many such steps one key is left, and it opens every door.
+Take two keys of $K$ and replace them by a key that opens all doors that either of them opens. Each door is still opened by some key of the new set, which has at least one key less. After finitely many such steps one key is left, and it opens every door.
 :::
 
-In the last line of the table the “keys” are numbers $n$, and a larger number opens more, since the powers of $y$ go down. So any two can be replaced by the larger one. And here a single $n$ is enough because the worst case $y = \tfrac{9}{10}$ is among the $y$. In the line above it there is no worst case, and no finite bunch is enough.
+In the last line of the table the “keys” are numbers $n$, and a larger number opens more, since the powers of $y$ go down. So any two can be replaced by the larger one. And here one $n$ is enough for all $y$, because no $y$ is worse than $\tfrac{9}{10}$, and $n = 7$ serves for that one: $0.9^7 < 0.48$. In the line above it $y$ comes as close to $1$ as one likes. For each $n$ some $y < 1$ still has $y^n \ge \tfrac12$, so no finite bunch is enough.
 
-In analysis the first condition is the hard one. That a space is *compact* says that certain infinite bunches can always be replaced by finite ones.
+In analysis the first condition is the hard one. That a space is *compact* says: from any family of open sets that covers the space, finitely many already cover it. There the open sets are the keys, and the points are the doors.
 
 :::pause
 In the picture above, how many keys must the porter carry to open all four doors?
@@ -142,13 +144,15 @@ $$\begin{aligned} & (p_1 \text{ and } p_2) \text{ or } (p_1 \text{ and } q_2) \\
 
 :::note
 ![four-maps]
-*Four terms, four maps.* Each picture takes one key for each door. In the first and the last it is the same key twice.
+*Four terms, four maps.* Above the doors $1, 2$, below the keys $p, q$. A line leads from each door to its key. In the first and the last it is the same key twice.
 :::
 
 A term of this long “or” takes from each bracket, that is, for each door, one key. So *the terms are the maps $g$ from the doors to the keys*. And the second line consists of those terms in which the same key is taken each time. This is why the second sentence implies the first, and what is missing in the other direction: the mixed terms.
 
+::drills terms
+
 :::claim multiply-out | The third statement is the distributive law
-Let $X$ and $Y$ be sets and $W(x, y)$ a statement about their elements. Then “for every $y$ there is an $x$ with $W(x, y)$” is true exactly when there is a map $g : Y \to X$ such that $W(g(y), y)$ is true for every $y$. If $X$ has $k$ elements and $Y$ has $n$, there are $k^n$ such terms $g$, and if $n \ge 1$, exactly $k$ of them are constant.
+Let $X$ and $Y$ be sets and $W(x, y)$ a statement about their elements. Then “for every $y$ there is an $x$ with $W(x, y)$” is true exactly when there is a map $g : Y \to X$ such that $W(g(y), y)$ is true for every $y$. If $X$ has $k$ elements and $Y$ has $n$, there are $k^n$ maps $g : Y \to X$ in all, one for each term, and if $n \ge 1$, exactly $k$ of them are constant.
 +++
 If there is such a map $g$, then for each $y$ there is an $x$, namely $g(y)$. Conversely, suppose that for each $y$ the set of the suitable $x$ is not empty. Choose one element from each of these sets and call it $g(y)$. (For finite $Y$ one does this one after the other. In general it is the axiom of choice.)
 
@@ -162,7 +166,7 @@ Change the words, and see what happens.
 | both quantifiers are $\forall$, or both are $\exists$ | The order does not matter. Both say something about all pairs, or about some pair. |
 | there are no doors | “Every door has a key” is true, for there is none without. “There is a master key” is true if there is any key at all. |
 | there are neither doors nor keys | The first is true and the second is false. |
-| the key may not depend on *some* of what was named before | Then the order in a row no longer says it. One has to name the map: “there are $g$ and $h$, such that for all $y$ and $z$ …”. |
+| two keys are chosen, and one may depend only on $y$, the other only on $z$ | No order in a row says this in general. One names the maps: “there are $g$ and $h$ such that for all $y$ and $z$ …”, with $g(y)$ and $h(z)$. |
 
 ## How to say no
 
@@ -176,7 +180,9 @@ $$\begin{aligned} & \text{not } \forall y \, \exists x \; W(x, y) \\ & \exists y
 
 For finite sets this is again a known law. “Not ($a$ and $b$)” is “not $a$, or not $b$”, and “not ($a$ or $b$)” is “not $a$, and not $b$”.
 
-To see the use, deny “the sequence $a_1, a_2, \dots$ tends to $0$”. The sentence is: $\forall \varepsilon > 0 \; \exists N \; \forall n \ge N \; |a_n| < \varepsilon$. Turned over: there is an $\varepsilon > 0$ such that for every $N$ there is an $n \ge N$ with $|a_n| \ge \varepsilon$. In words: *again and again* the sequence is at least $\varepsilon$ away from $0$. It need not stay away.
+To see the use, deny “the sequence $a_1, a_2, \dots$ of real numbers is bounded”. The sentence is: $\exists B \; \forall n \; |a_n| \le B$. Turned over: $\forall B \; \exists n \; |a_n| > B$. In words: whatever bound one names, *some* member lies beyond it. This does not say that all later members do. The sequence $0, 1, 0, 2, 0, 3, \dots$ is not bounded, and it comes back to $0$ again and again.
+
+Below you can do the same with “the sequence tends to $0$”: $\forall \varepsilon > 0 \; \exists N \; \forall n \ge N \; |a_n| < \varepsilon$.
 
 ::drills deny
 
@@ -199,7 +205,7 @@ For the question try three doors, and one key for each pair.
 +++
 Put the doors into pairs. If $n$ is even, there are $\tfrac n2$ pairs, and one key for each pair is enough. If $n$ is odd, one door is left over. Pair it with any other door. So $\tfrac{n + 1}{2}$ pairs contain all doors.
 
-There need not be a master key if $n \ge 3$. Let there be exactly one key for each pair of doors, which opens these two and no other. Then no key opens three doors.
+For $n = 2$ the key for the two doors is a master key. For $n \ge 3$ there need not be one. Let there be exactly one key for each pair of doors, which opens these two and no other. Then no key opens three doors.
 :::
 
 ::problem x.logic.sentences.orders

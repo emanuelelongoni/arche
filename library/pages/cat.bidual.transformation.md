@@ -19,15 +19,14 @@ needs: 'A *category* has objects, and arrows that can be composed; $g \circ f$ i
   that applies $f$ to each item of a list.'
 techniques:
   - name: Ask the rule one question
-    says: 'Find an object and an element of it from which every other element is reached by some arrow. The answer there
-      decides all the others. For lists of three items this is the list $(1, 2, 3)$.'
+    says: 'For functors to sets, look for an object $X$ and an element of $F(X)$ from which every element of every $F(Y)$ is
+      reached by some arrow $X \to Y$. If there is one, the answer there decides all the others. For lists of three items this is the list $(1, 2, 3)$.'
   - name: Look for an arrow that gives it away
-    says: 'To show that a rule is not natural, take an arrow that destroys what the rule has looked at. It may send two
-      elements to one, or go from a small object into a large one.'
-  - atom: tech.define-without-choosing
-    name: Define without choosing
-    says: 'A map that is defined for all objects by one formula, with no choice, is usually natural, and the formula is the
-      proof. But this is a hint and not a theorem. Test the square.'
+    says: 'To show that a rule is not natural, take an arrow that changes what the rule has looked at. It may send two
+      elements to one, go from a small object into a large one, or exchange two elements.'
+  - name: Define without choosing
+    says: 'A map that is defined for all objects by one formula, with no choice, is often natural, and then the
+      proof is usually to put $f$ into the formula. But this is a hint and not a theorem. Test the square.'
 neighbours:
   weaker:
     items:
@@ -36,8 +35,8 @@ neighbours:
         says: 'Every $\alpha_X$ can be undone. The inverses then form a natural transformation by themselves.'
       - atom: cat.natural.power-maps
         name: The power maps
-        says: 'The rules $x \mapsto x^n$, one for each whole number $n$, are all natural rules from the elements of a group to its
-          elements, when the arrows are the homomorphisms.'
+        says: 'The rules $x \mapsto x^n$, for $n$ any integer, also negative, are exactly the natural rules from the elements of a
+          group to its elements, when the arrows are the homomorphisms.'
   elsewhere:
     items:
       - atom: cat.natural.equivariant
@@ -48,18 +47,19 @@ neighbours:
       - atom: cat.bidual.square
         name: A vector space and its second dual
         how: a case of this
-        says: 'The vector $v$ becomes the rule “evaluate at $v$”. That fits every linear map. To match $V$ with its first
-          dual one uses a basis, and another basis may give another matching.'
+        says: 'The vector $v$ becomes the rule “evaluate at $v$”. That fits every linear map. If $V$ has finite
+          dimension, one can match it with its first dual by a basis, and another basis may give another matching.'
   confused:
     items:
       - atom: cat.natural.false-pointwise
         name: '$F(X) \cong G(X)$ for every $X$'
         says: 'This says that some isomorphism exists for each object. They need not fit together. A set of $n$ elements has as
-          many orders as permutations, but no matching of the two is natural.'
+          many orders as permutations, but on all finite sets together no matching of the two is natural.'
       - atom: cat.natural.false-centre
         name: A construction that is no functor
         says: 'Before one can ask whether a rule is natural, both sides must be functors. The centre of a group is not one: a
-          homomorphism need not send the centre into the centre.'
+          homomorphism need not send the centre into the centre, and the linked page shows that no other way of sending
+          homomorphisms along helps.'
   next:
     items:
       - atom: cat.yoneda.core
@@ -85,11 +85,11 @@ neighbours:
 
 On a shopping list stands: *milk, bread, apples*. You turn it round: *apples, bread, milk*. Your friend from Rome needs it in Italian. You may translate the list first and then turn it round, or turn it round first and then translate. Both times you get *mele, pane, latte*.
 
-Now sort the list by the alphabet instead. Sorted and then translated it is *mele, pane, latte*. Translated and then sorted it is *latte, mele, pane*. These are different.
+Now sort the list by the alphabet instead (each language has its own words, and sorts them by its own order). Sorted and then translated it is *mele, pane, latte*. Translated and then sorted it is *latte, mele, pane*. These are different.
 
 One would like to say: turning round looks only at the places, and sorting looks at the words. But what does that mean, that a rule *does not look at the words*? One cannot see it in the result. The sorted list is a list like any other, and here it is even the same as the list turned round.
 
-The square of the definition says what it means. Let $L(X)$ be the set of finite lists of elements of $X$, and let $\alpha_X : L(X) \to L(X)$ be the rule. *Whoever replaces the words, by any map $f$ whatever, may do so before or after the rule.* A rule that looks at the words is found out by some $f$.
+The definition says what it means, and the picture is its square: the lists in English above, in Italian below or beside them, the rule one way and the translation the other. Let $L(X)$ be the set of finite lists of elements of $X$, and let $\alpha_X : L(X) \to L(X)$ be the rule. *Whoever replaces the words, by any map $f$ whatever, may do so before or after the rule.* A rule that looks at the words is found out by some $f$.
 
 And “any map” includes those that give two words one name. Take the rule *strike out repetitions*. It seems to look at nothing but whether two items are equal. For *sofa, couch* it has nothing to do. But in Italian both are *divano*, and *divano, divano* loses an item. So this rule is not natural either.
 
@@ -102,7 +102,7 @@ And “any map” includes those that give two words one name. Take the rule *st
 | vector spaces over $K$, and linear maps | $v \mapsto$ “evaluate at $v$”, from $V$ to its second dual | the second dual of $f$ sends “evaluate at $v$” to “evaluate at $f(v)$” |
 | ordered sets, and maps with $f(x) \le f(y)$ whenever $x \le y$ | the larger of two comparable elements | $f$ of the larger one is the larger one of the values |
 
-In the second line $G$ sends every set to the set of numbers $0, 1, 2, \dots$ and every map to the identity. In the last line the rule may look at the order again, because only maps that respect the order count as translations. *Natural* always means natural for certain arrows.
+In the lines on groups and on rings both functors go to sets: the rule is a map between sets, and need not be a homomorphism. In the second line $G$ sends every set to the set of numbers $0, 1, 2, \dots$ and every map to the identity. In the last line the rule may look at the order again, because only maps that respect the order count as translations. *Natural* always means natural for certain arrows.
 
 ::drills rules
 
@@ -120,7 +120,7 @@ Then you know the answer for *milk, bread, apples* without asking. For this list
 :::claim places | A natural rule for lists is a rule for places
 Let $n, m \ge 0$. Consider the rules that make from each list of $n$ elements of a set $X$ a list of $m$ elements of $X$, for all sets $X$, and that are natural for all maps. They are exactly the rules
 $$(x_1, \dots, x_n) \mapsto (x_{\sigma(1)}, \dots, x_{\sigma(m)}) ,$$
-one for each map $\sigma$ from $\lbrace 1, \dots, m \rbrace$ to $\lbrace 1, \dots, n \rbrace$. So there are $n^m$ of them.
+one for each map $\sigma$ from $\lbrace 1, \dots, m \rbrace$ to $\lbrace 1, \dots, n \rbrace$. So there are $n^m$ of them (with $0^0 = 1$).
 +++
 *Each $\sigma$ gives a natural rule.* Place $j$ of the new list holds $x_{\sigma(j)}$, and after translation $f(x_{\sigma(j)})$, whichever is done first.
 
@@ -136,7 +136,7 @@ Let $\alpha$ from $F$ to $G$ and $\beta$ from $G$ to $H$ be natural. Is the rule
 +++
 Yes. Move $f$ past one of them and then past the other:
 $$\begin{aligned} H(f) \circ \beta_X \circ \alpha_X &= \beta_Y \circ G(f) \circ \alpha_X \\ &= \beta_Y \circ \alpha_Y \circ F(f) . \end{aligned}$$
-Two squares side by side make one long one. For lists: $\sigma$ and $\tau$ are composed.
+Two squares, one below the other, make one long one. For lists: if $\alpha$ belongs to $\sigma$ and $\beta$ to $\tau$, then “first $\alpha$, then $\beta$” belongs to $\sigma \circ \tau$.
 :::
 
 ::drills square
@@ -168,12 +168,12 @@ The second line deserves a proof, because it was for such cases that the notion 
 :::
 
 :::claim orders | As many, but not alike
-For a finite set $X$ let $O(X)$ be the set of its orders (all elements in a row), and $P(X)$ the set of its permutations. A bijection $f : X \to Y$ renames the elements, and so turns orders into orders and permutations into permutations. $O(X)$ and $P(X)$ always have equally many elements. But there is no natural transformation from $P$ to $O$, when the arrows are the bijections between finite sets.
+For a finite set $X$ let $O(X)$ be the set of its orders (all elements in a row), and $P(X)$ the set of its permutations. A bijection $f : X \to Y$ renames the elements, and so turns orders into orders, and a permutation $s$ of $X$ into the permutation $f \circ s \circ f^{-1}$ of $Y$. $O(X)$ and $P(X)$ always have equally many elements. But there is no natural transformation from $P$ to $O$, when the arrows are the bijections between finite sets.
 +++
 Both sets have $n!$ elements, if $X$ has $n$. Suppose that $\alpha$ were natural. Take $X = \lbrace 1, 2 \rbrace$ and the permutation $i$ that moves nothing. Let $f$ exchange $1$ and $2$. Renaming by $f$ does not change $i$. So by the square it would not change the order $\alpha_X(i)$ either. But it turns $1, 2$ into $2, 1$ and $2, 1$ into $1, 2$.
 :::
 
-The notion is from Samuel Eilenberg and Saunders Mac Lane, *General theory of natural equivalences* ([Transactions of the American Mathematical Society 58, 1945](https://doi.org/10.1090/S0002-9947-1945-0013131-6)). A vector space and its second dual is their first example. They defined categories and functors in order to be able to say what *natural* means.
+The notion was worked out by Samuel Eilenberg and Saunders Mac Lane in *General theory of natural equivalences* ([Transactions of the American Mathematical Society 58, 1945](https://doi.org/10.1090/S0002-9947-1945-0013131-6)). A vector space and its second dual is their first example. They defined categories and functors in order to be able to say what *natural* means.
 
 ::drills found-out
 
@@ -196,5 +196,7 @@ Let $X = \lbrace 1, 2 \rbrace$ and let $f$ exchange $1$ and $2$. The rule would 
 
 In the language of the page: there is no natural transformation from the functor that sends every non-empty set to $\lbrace \ast \rbrace$ to the functor that changes nothing. This does not say that one cannot choose. It says that the choices cannot agree with all maps.
 :::
+
+The next problem goes on with the claim about orders and permutations. There the letters are different: $L(X)$ is the set of orders of $X$, and no longer the set of lists.
 
 ::problem x.cat.natural.orders

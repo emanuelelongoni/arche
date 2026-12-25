@@ -6,29 +6,35 @@
     Groups and x with yx = e: only if the group is trivial. Reals 0 < y < 1 and n ≥ 1 with yⁿ < 1/2: no, and no finite set
     of n is enough. Reals 0 ≤ y ≤ 9/10: yes, n = 7.'
   lean:
-    status: open
+    status: certified
     path: lean/Arche/Drills/Claims/EveryAndSome.lean
     declaration: Arche.Drills.Claims.EveryAndSome.table
-    scope: To be written.
+    scope: Every row of the table, the first for the integers and for the natural numbers. The rows on groups hold for every
+      finite group and for every group; in the second, one x serves for all exactly when e is the only element. For 0 <
+      y < 1 no finite set of exponents is enough, and for 0 ≤ y ≤ 9/10 the exponent 7 serves.
 - id: picture
   place: the picture of three keys and four doors
   claim: If the first key opens the doors 1 and 2, the second 2 and 3, the third 3 and 4, then every door has a key, no
     key opens all doors, and the smallest number of keys that open all doors is two.
   lean:
-    status: open
+    status: certified
     path: lean/Arche/Drills/Claims/EveryAndSome.lean
     declaration: Arche.Drills.Claims.EveryAndSome.picture
-    scope: To be written.
+    scope: 'For the system in which the first key opens exactly the doors 1 and 2, the second 2 and 3, the third 3 and 4:
+      every door has a key, no key opens all, and the least number of keys that open all is two, for example the first and
+      the third. A map that names a right key for each door has three values exactly when it names the middle key for the
+      second or the third door. That the drawing shows this system is not part of the theorem.'
 - id: bunch
   place: When a bunch can be replaced by one key
   claim: Let W be a relation between sets X and Y. If a finite non-empty subset K of X has for each y an x with W(x, y),
     and for any two x, x′ in X there is an x″ with W(x″, y) whenever W(x, y) or W(x′, y), then some x has W(x, y) for every
     y.
   lean:
-    status: open
+    status: certified
     path: lean/Arche/Drills/Claims/EveryAndSome.lean
     declaration: Arche.Drills.Claims.EveryAndSome.bunch
-    scope: To be written.
+    scope: The whole claim, for all sets X and Y and every relation W between them, with K a finite non-empty subset of
+      X.
 - id: multiply-out
   place: The third statement is the distributive law
   claim: ∀y ∃x W(x, y) holds exactly when there is a map g with W(g(y), y) for every y; for non-empty Y, ∃x ∀y W(x, y) holds
@@ -36,34 +42,43 @@
     if n ≥ 1. For two keys and two doors the two sentences are the displayed combinations of and and or, and multiplying
     out gives the four terms.
   lean:
-    status: open
+    status: certified
     path: lean/Arche/Drills/Claims/EveryAndSome.lean
     declaration: Arche.Drills.Claims.EveryAndSome.multiply_out
-    scope: To be written.
+    scope: The map behind “for every y there is an x”, and the constant map behind “one x for all” when Y is not empty,
+      for all sets and every relation. For finite sets with k and n elements there are kⁿ maps, and k constant ones if n
+      ≥ 1. For two keys and two doors the two displayed sentences and the four terms are proved equivalent as shown.
 - id: changes
   place: the table of changes
   claim: Two quantifiers of the same kind can be exchanged. If Y is empty, ∀y ∃x is true and ∃x ∀y is true exactly when
     X is not empty. If both are empty the first is true and the second false.
   lean:
-    status: open
+    status: certified
     path: lean/Arche/Drills/Claims/EveryAndSome.lean
     declaration: Arche.Drills.Claims.EveryAndSome.changes
-    scope: To be written.
+    scope: 'For all sets X and Y and every relation: quantifiers of the same kind can be exchanged and speak of all pairs,
+      or of some pair; the case of empty Y; the case of X and Y both empty. The last row of the table, on a key that may
+      depend on only a part of what was named, is not covered.'
 - id: deny
   place: How to say no
-  claim: The laws of denial for ∀ and ∃, for ∀y ∃x, and for and and or. A real sequence does not tend to 0 exactly when
-    there is ε > 0 such that for every N there is n ≥ N with |a_n| ≥ ε.
+  claim: The laws of denial for ∀ and ∃, for ∀y ∃x, and for and and or. A real sequence is not bounded exactly when for
+    every B there is n with |a_n| > B. A real sequence does not tend to 0 exactly when there is ε > 0 such that for every
+    N there is n ≥ N with |a_n| ≥ ε.
   lean:
-    status: open
+    status: certified
     path: lean/Arche/Drills/Claims/EveryAndSome.lean
     declaration: Arche.Drills.Claims.EveryAndSome.deny
-    scope: To be written.
+    scope: The laws of denial for ∀, ∃, ∀y ∃x, “and” and “or”, for all sets and statements. What it says that a sequence
+      of real numbers is not bounded. A sequence of real numbers a₁, a₂, … tends to 0 exactly when the sentence with ε holds,
+      and does not exactly when there is ε > 0 such that for every N there is n ≥ N with |a_n| ≥ ε.
 - id: half-the-doors
   place: the problem
   claim: If n ≥ 2 and for any two of n doors there is a key that opens both, then at most (n + 1)/2 keys open all doors.
     For each n ≥ 3 there is a system with a key for any two doors and no master key.
   lean:
-    status: open
+    status: certified
     path: lean/Arche/Drills/Claims/EveryAndSome.lean
     declaration: Arche.Drills.Claims.EveryAndSome.half_the_doors
-    scope: To be written.
+    scope: For any set of keys and n ≥ 2 doors, if any two doors have a common key, then some m keys with 2m ≤ n + 1 open
+      all doors. For every n ≥ 3 the pairs of doors, taken as keys, give a system with exactly one key for any two doors,
+      in which no key opens three doors and there is no master key.

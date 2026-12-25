@@ -30,10 +30,11 @@ piles:
     explanation: $\mathbb{Q}(\sqrt2)$ has degree $2$, and this divides the degree of $L$. The fields $\mathbb{Q}(\sqrt2,
       \sqrt3)$ and $\mathbb{Q}(\sqrt2, \sqrt[3]2)$ show that $4$ and $6$ do occur.
     lean:
-      status: open
+      status: certified
       path: lean/Arche/Drills/Items/DegreesMultiply.lean
       declaration: Arche.Drills.Items.DegreesMultiply.which_degrees
-      scope: To be written.
+      scope: For every field over ℚ with a square root of 2, the number 2 divides its degree, so 3 and 9 are excluded. The
+        fields ℚ(√2, √3) and ℚ(√2, ∛2) contain √2 and have the degrees 4 and 6.
   - id: fld.extensions.product-basis/degrees
     marks: {purpose: find-the-degree, capability: apply, about: [fld.extensions.product-basis], needs: [], world: number
         fields, load: 2, belief: One multiplies the degrees of the single numbers.}
@@ -53,23 +54,27 @@ piles:
       $2$ and $3$ both divide the answer, and it is at most $6$. In the third $\sqrt8 = 2\sqrt2$ brings nothing new. In
       the last $\sqrt[3]4$ is the square of $\sqrt[3]2$.
     lean:
-      status: open
+      status: certified
       path: lean/Arche/Drills/Items/DegreesMultiply.lean
       declaration: Arche.Drills.Items.DegreesMultiply.degrees
-      scope: To be written.
-  - id: fld.extensions.product-basis/four-in-thirty-two
+      scope: 'The four degrees 4, 6, 2 and 3 for the real roots, and the reasons in the explanation: √3 is not in ℚ(√2),
+        2 and 3 divide the second degree and it is at most 6, √8 = 2√2, and ∛4 is the square of ∛2.'
+  - id: fld.extensions.product-basis/sixteen-in-sixty-four
     marks: {purpose: degrees-divide, capability: apply, about: [fld.extensions.product-basis, fld.finite.divisors], needs: [],
       world: finite fields, load: 2, belief: It is enough that one number of elements divides the other.}
     form: yesno
-    question: Does a field with $32$ elements contain a field with $4$ elements?
+    question: Does a field with $64$ elements contain a field with $16$ elements?
     answer: false
     explanation: 'If it did, it would be a vector space over that field, of some finite dimension $d$. Then it would have
-      $4^d$ elements. But $32$ is no power of $4$. In degrees over the field with two elements: $2$ does not divide $5$.'
+      $16^d$ elements. But $64$ is no power of $16$, although $16$ divides $64$. In degrees over the field with two elements:
+      $4$ does not divide $6$.'
     lean:
-      status: open
+      status: certified
       path: lean/Arche/Drills/Items/DegreesMultiply.lean
-      declaration: Arche.Drills.Items.DegreesMultiply.four_in_thirty_two
-      scope: To be written.
+      declaration: Arche.Drills.Items.DegreesMultiply.sixteen_in_sixty_four
+      scope: No field with 64 elements has a subfield with 16 elements, and no field with 16 elements maps into it. A space
+        of dimension d over a field with 16 elements has 16^d elements, 64 is no power of 16, and the degrees over the field
+        with two elements are 4 and 6.
 - name: proofs
   title: Work with the list
   show: 2
@@ -96,10 +101,11 @@ piles:
     explanation: $(1 + rs)^2 = 1 + 2rs + r^2s^2$, and $r^2 = 2$. So it is $1 + 2rs + 2s^2$. The six products are a basis
       of $\mathbb{Q}(r, s)$ over $\mathbb{Q}$, so there is no other way to write it.
     lean:
-      status: open
+      status: certified
       path: lean/Arche/Drills/Items/DegreesMultiply.lean
       declaration: Arche.Drills.Items.DegreesMultiply.coordinates
-      scope: To be written.
+      scope: For rational coefficients, (1 + rs)² equals the sum of the six products with these coefficients exactly when
+        those of 1, s, s² are 1, 0, 2 and those of r, rs, rs² are 0, 2, 0.
   - id: fld.extensions.product-basis/sum-in-place-of-product
     marks: {purpose: use-the-product-basis, capability: explain, about: [fld.extensions.product-basis], needs: [], world: any,
       load: 2, belief: 'In a tower the bases are put together, and not multiplied.'}
@@ -113,13 +119,15 @@ piles:
     - So $1, x, y$ span $L$ over $K$.
     - And if $c + dx + by = 0$ with coefficients in $K$, then $b = 0$ and $c + dx = 0$, so all three are $0$.
     answer: 1
-    explanation: The coefficient $b$ lies in $M$, and need not lie in $K$. With $b = c + dx$ one gets $by = cy + d\,xy$,
+    explanation: The coefficient $b$ lies in $M$, and need not lie in $K$. With $b = e + fx$ one gets $by = ey + f\,xy$,
       and the product $xy$ is missing in the list. The degree is $4$ and not $3$.
     lean:
-      status: open
+      status: certified
       path: lean/Arche/Drills/Items/DegreesMultiply.lean
       declaration: Arche.Drills.Items.DegreesMultiply.sum_in_place_of_product
-      scope: To be written.
+      scope: For all such towers the first line is true, the second is false (x is not in K, and xy is not of the form c
+        + dx + by), 1, x, y do not span, the last line is true, and the degree is 4. The fields ℚ, ℚ(√2), ℚ(√2)(√3) are
+        an example. That the third line follows from the second is left to the reader.
 - name: use
   title: Change the scalars
   show: 3
@@ -133,20 +141,21 @@ piles:
     form: numbers
     question: What is the dimension?
     rows:
-    - of $\mathbb{C}^5$ over $\mathbb{R}$
+    - of $\mathbb{C}^3$ over $\mathbb{R}$
     - 'over $K$, of a space of dimension $4$ over $M$, if $[M : K] = 3$'
-    - over $\mathbb{Q}$, of the $2 \times 2$ matrices with entries $a + b\sqrt2$, where $a$ and $b$ are rational
+    - over $\mathbb{Q}$, of the $3 \times 3$ matrices with entries $a + b\sqrt2$, where $a$ and $b$ are rational
     answer:
-    - 10
+    - 6
     - 12
-    - 8
+    - 18
     explanation: 'Each coordinate over the larger field is worth as many coordinates over the smaller one as the degree
-      says: $5 \cdot 2$, $4 \cdot 3$ and $4 \cdot 2$. It does not matter that one cannot divide in these spaces.'
+      says: $3 \cdot 2$, $4 \cdot 3$ and $9 \cdot 2$. It does not matter that one cannot divide in these spaces.'
     lean:
-      status: open
+      status: certified
       path: lean/Arche/Drills/Items/DegreesMultiply.lean
       declaration: Arche.Drills.Items.DegreesMultiply.fewer_scalars
-      scope: To be written.
+      scope: The dimensions 6, 12 and 18, the second for every field M of degree 3 over K and every space of dimension 4
+        over M. The numbers a + b√2 with rational a, b are shown to be the field ℚ(√2).
   - id: fld.extensions.product-basis/prime-degree
     marks: {purpose: degrees-divide, capability: apply, about: [fld.extensions.product-basis, fld.extensions.finite], needs: [],
       world: any, load: 2, belief: An element chosen at random generates only a part.}
@@ -157,10 +166,11 @@ piles:
     explanation: The degree of $K(a)$ over $K$ divides $7$, and it is not $1$, since $a$ is not in $K$. So it is $7$, and
       $K(a) = L$. If $a$ has degree $7$, the powers $1, a, \dots, a^6$ are a basis.
     lean:
-      status: open
+      status: certified
       path: lean/Arche/Drills/Items/DegreesMultiply.lean
       declaration: Arche.Drills.Items.DegreesMultiply.prime_degree
-      scope: To be written.
+      scope: 'For all fields with [L : K] = 7 and every a in L outside K: the degree of K(a) is 7, K(a) = L, and every element
+        of L is a sum of c_i a^i for i from 0 to 6 with coefficients in K in exactly one way.'
   - id: fld.extensions.product-basis/two-generators
     marks: {purpose: over-which-field, capability: explain, about: [fld.extensions.product-basis, fld.extensions.larger-base],
       needs: [], world: any, load: 2, belief: The degree of an element does not depend on the field below.}
@@ -174,11 +184,13 @@ piles:
     - 'This degree is $[K(b) : K]$.'
     - 'So $[K(a, b) : K] = [K(b) : K] \cdot [K(a) : K]$.'
     answer: 2
-    explanation: Over $K(a)$ the minimal polynomial of $b$ may split, and then the degree becomes smaller. For $a = b =
-      \sqrt2$ and $K = \mathbb{Q}$ it drops from $2$ to $1$. What remains true is that the left side is at most the right
-      side.
+    explanation: Over $K(a)$ the minimal polynomial of $b$ over $K$ may be reducible, and then the degree becomes smaller.
+      For $a = b = \sqrt2$ and $K = \mathbb{Q}$ it drops from $2$ to $1$. What remains true is that the left side is at
+      most the right side.
     lean:
-      status: open
+      status: certified
       path: lean/Arche/Drills/Items/DegreesMultiply.lean
       declaration: Arche.Drills.Items.DegreesMultiply.two_generators
-      scope: To be written.
+      scope: For all algebraic a and b the first two lines hold, the last follows from the ones before it, and the left
+        side of the claim is at most the right side. For K = ℚ and a = b = √2 the third line fails, with the degrees 1 and
+        2, and the claim fails, with 2 and 4.

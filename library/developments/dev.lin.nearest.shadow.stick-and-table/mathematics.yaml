@@ -1,0 +1,79 @@
+# The mathematics that the reading states in its own prose and that no atom holds, with its certificates (R16).
+- id: m1
+  place: The opening
+  claim: In real three-dimensional space with the standard inner product let U be the plane spanned by (1,2,2) and (2,1,-2). The only point of U nearest
+    to (5,1,1) is (3,3,0).
+  lean:
+    path: lean/Arche/Developments/StickAndTable/Claim1.lean
+    declaration: Arche.Developments.StickAndTable.Claim1.certificate
+    scope: 'The whole claim: the two vectors span a subspace of dimension 2, and a point of it is nearest to (5, 1, 1) exactly if it is (3, 3, 0).'
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m2
+  place: '"Which operators are shadows?"'
+  claim: Let P be an operator on a real or complex inner product space with P^2 = P and <Pv,w> = <v,Pw> for all v, w. Then for every v the vector Pv is
+    the only point of the image of P with the least distance from v. The operator P(x,y) = (x+y,0) on the real plane satisfies P^2 = P, and P(0,1) is not
+    the point of its image nearest to (0,1).
+  lean:
+    path: lean/Arche/Developments/StickAndTable/Claim2.lean
+    declaration: Arche.Developments.StickAndTable.Claim2.certificate
+    scope: The whole claim, for real and complex inner product spaces of any dimension. For the operator P(x, y) = (x + y, 0) it is proved that it is linear,
+      that P^2 = P, and that P(0, 1) is not a nearest point of its image to (0, 1).
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m3
+  place: The problem "The best guess"
+  claim: Let a finite nonempty set be split into nonempty groups, and let f be a real function on it. Among the functions g that are constant on each group,
+    the sum of the squares of f - g is least exactly for the function whose value on each group is the average of f on this group. For f(i) = i on 1,...,6
+    and the groups of odd and even numbers these averages are 3 and 4, and the average of the squares is 8/3.
+  lean:
+    path: lean/Arche/Developments/StickAndTable/Claim3.lean
+    declaration: Arche.Developments.StickAndTable.Claim3.certificate
+    scope: The whole claim. The groups are the classes of an equivalence relation on a finite nonempty set. The least sum of squares is reached by the averages
+      and by no other function that is constant on each group. The game and the reading as an inner product are not modelled.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m4
+  place: The problem "The nearest symmetric matrix"
+  claim: For real n by n matrices with the sum of all products of entries at equal places as inner product, (A+A^T)/2 is the only symmetric matrix nearest
+    to A. For the matrix with rows (1,2), (6,5) it has the rows (1,4), (4,5), and the square of the distance is 8.
+  lean:
+    path: lean/Arche/Developments/StickAndTable/Claim4.lean
+    declaration: Arche.Developments.StickAndTable.Claim4.certificate
+    scope: The whole claim, for every n. The distance is the square root of the product of the difference with itself. That the product satisfies all rules
+      of an inner product is not stated separately.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m5
+  place: The problem "One shadow after another"
+  claim: Let P and Q be the orthogonal projections of a real or complex inner product space onto subspaces U and W of finite dimension. If U is contained
+    in W, then PQ = P and QP = P. PQ is the orthogonal projection onto some subspace if and only if PQ = QP, and then this subspace is the intersection
+    of U and W. For the first axis and the line of (1,1) in the real plane PQ is not QP.
+  lean:
+    path: lean/Arche/Developments/StickAndTable/Claim5.lean
+    declaration: Arche.Developments.StickAndTable.Claim5.certificate
+    scope: The whole claim. An orthogonal projection onto U is a linear operator P for which Pv lies in U and v - Pv is perpendicular to U, for every v.
+      For U of finite dimension it is proved that there is exactly one. The statements on PQ hold for all subspaces that have orthogonal projections, of
+      finite dimension or not.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer

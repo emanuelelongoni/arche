@@ -230,6 +230,11 @@ import Arche.Developments.SixteenMatrices.Claim3
 import Arche.Developments.SixteenMatrices.Claim4
 import Arche.Developments.SixteenMatrices.Claim5
 import Arche.Developments.SixteenMatrices.Claim6
+import Arche.Developments.StickAndTable.Claim1
+import Arche.Developments.StickAndTable.Claim2
+import Arche.Developments.StickAndTable.Claim3
+import Arche.Developments.StickAndTable.Claim4
+import Arche.Developments.StickAndTable.Claim5
 import Arche.Developments.TenTimes.Claim1
 import Arche.Developments.TenTimes.Claim2
 import Arche.Developments.TenTimes.Claim3

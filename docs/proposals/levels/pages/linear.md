@@ -622,7 +622,7 @@ A form that gives a number for two vectors decides what perpendicular means, and
    - *Leads to* [How is a product of sums bounded?](analysis.md#inequalities-ana): The inequality for lists of real numbers, with other proofs and with other exponents.
    - *Leads to* [When does repeating a step lead to a solution?](analysis.md#contraction): The distance of two vectors obeys the triangle inequality, so an inner product space is a metric space. The theorem there also needs that there are no gaps, which holds in finite dimension.
    - *For the writer:* The picture shows a parallelogram with its two diagonals, once for the usual length and once for the larger coordinate. The page says which argument is linear, since authors differ. Part (c) of the problem on traces, x.lin.nearest.traces, belongs here, and part (b) waits for the next page.
-3. **How is the shadow of a vector computed?** 1 atoms.
+3. **How is the shadow of a vector computed?** **Exists:** `dev.lin.nearest.shadow.stick-and-table`. 1 atoms.
    - *Answer:* Add the parts along the vectors of an orthonormal basis of the subspace. What remains is perpendicular to the subspace, and by the theorem of Pythagoras every other point is farther away. This needs a basis of finite size for the subspace only, and the whole space may be as large as one likes. For a subspace of infinite dimension there may be no nearest point.
    - *Opening:* Light falls straight down on a table, and a stick has a shadow. The end of the shadow is the point of the table nearest to the end of the stick. How is it computed from the coordinates?
    - *Afterwards the reader can* compute the nearest point of a line, and of a subspace with a given orthonormal basis

@@ -1196,3 +1196,13 @@ if reading("dev.lin.nearest.length.at-most-three"):
         f.line(x, y, x + u, y - u, "h"); f.line(x + u, y, x, y - u, "h")
         f.text(x + u / 2, y + 18, "1", size=13); f.text(x + u + 11, y - u / 2 + 4, "1", size=13)
         f.text(x + 36, y - 20, "1", size=13); f.text(x + 64, y - 20, "1", size=13)
+
+if reading("dev.lin.nearest.shadow.stick-and-table"):
+    # A line U, a vector v, its nearest point p and another point u of the line.
+    with Fig("triangle", 170) as f:
+        V, P, U, y = (92, 24), (92, 136), (216, 136), 136
+        f.line(14, y, 246, y, "h"); f.line(*V, *P); f.line(*V, *U); f.line(*P, *U)
+        f.path(f"M{P[0] + 11} {y}v-11h-11", "h")
+        for q in (V, P, U):
+            f.dot(*q, r=3.6)
+        f.text(78, 24, "_v_"); f.text(92, 158, "_p_"); f.text(216, 158, "_u_"); f.text(28, 158, "_U_")

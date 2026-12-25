@@ -408,7 +408,7 @@ Lie algebras: linear algebra of infinitesimal symmetry.
 
 1. **What are its representations?** 5 atoms.
 2. **Where does it appear without being invited?** 4 atoms.
-   - *Needs, traced:* [What do the powers of a nilpotent matrix show?](linear.md#annihilate) · [What does averaging prove, and over what may one average?](groups.md#complete-reducibility) · [Why do the coefficients determine the function?](analysis.md#fourier-series) · [How is semisimplicity tested?](#lie-solvable) · [What does a determinant do to volume?](analysis.md#measure) · [What are its representations?](#sl2) · [Which complex operators have an orthonormal basis of eigenvectors?](linear.md#spectral)
+   - *Needs, traced:* [What do the powers of a nilpotent matrix show?](linear.md#annihilate) · [How does one take the mean over infinitely many elements?](groups.md#compact-groups) · [What are the pure waves on a group?](groups.md#compact-groups) · [Why do the coefficients determine the function?](analysis.md#fourier-series) · [How is semisimplicity tested?](#lie-solvable) · [What does a determinant do to volume?](analysis.md#measure) · [What are its representations?](#sl2) · [Which complex operators have an orthonormal basis of eigenvectors?](linear.md#spectral)
 
 <a id="lie-classification"></a>
 
@@ -421,14 +421,14 @@ Lie algebras: linear algebra of infinitesimal symmetry.
    - *Needs, traced:* [Which numbers can be degrees?](groups.md#characters) · [Which diagrams are possible?](#lie-classification)
    - Joins: [When do finitely many pictures describe every module?](#gabriel) · [Which groups can be the symmetries of a pattern or a solid?](groups.md#rotations)
 4. **How does a Lie algebra become a set of roots, and come back?** 3 atoms.
-   - *Needs, traced:* [How do the factors of a polynomial split a space?](linear.md#canonical) · [What does a root system record?](#lie-classification) · [How is semisimplicity tested?](#lie-solvable) · [What do nilpotent operators share?](#lie-solvable) · [What are its representations?](#sl2)
+   - *Needs, traced:* [How do the factors of a polynomial split a space?](linear.md#canonical) · [What does a root system record?](#lie-classification) · [How is semisimplicity tested?](#lie-solvable) · [What do nilpotent operators share?](#lie-solvable) · [Why has a connected solvable group a fixed point?](groups.md#polynomial-groups) · [What are its representations?](#sl2)
 
 <a id="weights"></a>
 
 ### What labels the representations of a simple Lie algebra?
 
 1. **What happens for three by three matrices?** 4 atoms.
-   - *Needs, traced:* [Does the bracket determine the product?](#bracket) · [How does a Lie algebra become a set of roots, and come back?](#lie-classification) · [How is semisimplicity tested?](#lie-solvable) · [What do nilpotent operators share?](#lie-solvable) · [Which mirrors can meet?](groups.md#reflections) · [What are its representations?](#sl2) · [Where does it appear without being invited?](#sl2) · [How many tableaux are there?](combinatorics.md#tableaux)
+   - *Needs, traced:* [Does the bracket determine the product?](#bracket) · [How does a Lie algebra become a set of roots, and come back?](#lie-classification) · [How is semisimplicity tested?](#lie-solvable) · [What do nilpotent operators share?](#lie-solvable) · [Why has a connected solvable group a fixed point?](groups.md#polynomial-groups) · [Which mirrors can meet?](groups.md#reflections) · [What are its representations?](#sl2) · [Where does it appear without being invited?](#sl2) · [How many tableaux are there?](combinatorics.md#tableaux)
 
 ## Multiplications with symmetry
 
@@ -490,3 +490,23 @@ Algebra that does not say which algebra it is.
    - *Missing, statement:* The Lindenbaum–Tarski algebra: the propositional formulas up to provable equivalence form the free Boolean algebra on the variables, and a formula is provable exactly if it equals 1 there. The bridge is on this theorem. Completeness then says that the algebra with two elements satisfies no law that is not derivable.
 4. **Which lattices have a dimension?** *(tangent)* 8 atoms.
    - *Needs, traced:* [Which pictures are forbidden?](#lattices) · [What are the parts and quotients of an order?](logic.md#order-laws)
+
+## Algebras that move
+
+What happens when the multiplication itself may change, and when the symmetries are infinite in number.
+
+<a id="deform-product"></a>
+
+### In how many directions can a multiplication be deformed?
+
+1. **What must the first step of a deformation satisfy?** 1 atoms.
+   - *Needs, traced:* [Which groups have a given cyclic quotient and a given abelian kernel?](groups.md#cocycle) · [What does a short sequence of modules give?](groups.md#higher-cohomology) · [What does a subgroup know about the cohomology of the group?](groups.md#higher-cohomology)
+   - *Missing, statement:* The deformations of the first order of an associative algebra, up to equivalence, are the second Hochschild cohomology group. The same pattern as extensions of groups, one subject further.
+
+<a id="loops-of-symmetry"></a>
+
+### What happens to a Lie algebra when its elements may turn in a circle?
+
+1. **Why does a term appear that commutes with everything?** 1 atoms.
+   - *Needs, traced:* [How is semisimplicity tested?](#lie-solvable)
+   - *Missing, statement:* The loop algebra of a simple complex Lie algebra has, up to equivalence and scale, one nontrivial central extension by a line. The beginning of affine Lie algebras.

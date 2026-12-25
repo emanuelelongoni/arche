@@ -1,0 +1,55 @@
+id: prob.chance.asking-inside.proof
+kind: proof
+cluster: prob-chance
+status: draft
+title: New weights for the same outcomes
+gist: The new average is a quotient of two old ones, and the difference is a variance.
+body: |-
+  *The argument*
+
+  *Step 1.* The numbers $P'(\omega)$ are at least $0$ and have the sum $1$. Their sum is $\frac1{E(N)}\sum_\omega N(\omega)P(\omega)=1$.
+
+  *Step 2.* The formula for $E'(N)$ holds. We have $E'(N)=\sum_\omega N(\omega)\frac{N(\omega)P(\omega)}{E(N)}=\frac{E(N^2)}{E(N)}$, and $E(N^2)=E(N)^2+\operatorname{Var}(N)$. Variances are at least $0$.
+
+  *Step 3.* Equality holds exactly if $N$ has one value on the outcomes of positive weight. Equality means that $\operatorname{Var}(N)=\sum_\omega(N(\omega)-E(N))^2P(\omega)=0$. A sum of numbers $\ge0$ is $0$ only if each is $0$. So $N(\omega)=E(N)$ whenever $P(\omega)>0$. Conversely, if $N$ has the value $c$ for all these outcomes, then $E(N)=c$ and the variance is $0$.
+
+  *Step 4.* For $r$ groups without common members and with $M=\sum_\omega N(\omega)>0$ members together, $P'(\omega)$ is the share of the group $\omega$ among all members. Here $P(\omega)=\frac1r$ and $E(N)=\frac Mr$, so $P'(\omega)=\frac{N(\omega)}M$. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: prob.chance.asking-inside
+requires:
+- atom: prob.finite.space
+  capability: apply
+  reason: The variance is $E(N^2)-E(N)^2$, and it is a sum of squares with weights.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The numbers $P'(\omega)$ are at least $0$ and have the sum $1$.
+  title: The new weights
+- id: s2
+  output: The formula for $E'(N)$ holds.
+  title: The new average
+  after:
+  - s1
+- id: s3
+  output: Equality holds exactly if $N$ has one value on the outcomes of positive weight.
+  title: Equality
+  after:
+  - s2
+- id: s4
+  output: For $r$ groups without common members and with $M=\sum_\omega N(\omega)>0$ members together, $P'(\omega)$
+    is the share of the group $\omega$ among all members.
+  title: Choosing a member
+  after:
+  - s1
+lean:
+  path: lean/Arche/Lessons/Next/N12Chance/Averages.lean
+  declaration: Arche.Lessons.Next.N12Chance.Averages.asking_inside
+  scope: The new weights form a probability; the two formulas for the new mean, the inequality and the case of equality
+    on the outcomes of positive weight, by the vanishing of a sum of squares. The last paragraph is proved for groups
+    given by a map from a finite nonempty set of members to the groups, so that each member belongs to exactly one
+    group.

@@ -1,0 +1,95 @@
+# What the page states in its own words and no atom was found to hold, with its certificates (R16).
+- id: partner
+  place: the claim
+  claim: Let T from V to Y be linear over a field and C a subspace of V, in any dimension. Every vector of V is n + c
+    with n in ker T and c in C in exactly one way, if and only if T restricted to C is a bijection from C to im T.
+  lean:
+    status: certified
+    path: lean/Arche/Drills/Claims/RankNullityPageA.lean
+    declaration: Arche.Drills.Claims.RankNullityPageA.partner
+    scope: The whole claim, for every linear map between vector spaces over a field and every subspace C, in any dimension.
+- id: three-proofs
+  place: three proofs
+  claim: Let T from V to Y be linear, V of any dimension. (1) If a basis of ker T is completed to a basis of V, the images
+    of the added vectors are a basis of im T. (2) If (y_j) is any basis of im T, T(a_j) = y_j, and (k_i) is any basis
+    of ker T, then the k_i and a_j together are a basis of V. (3) In both cases the span of the a_j is a partner of ker
+    T (every vector is n + c in exactly one way). (4) If V has finite dimension, dim V = dim ker T + dim im T.
+  lean:
+    status: certified
+    path: lean/Arche/Drills/Claims/RankNullityPageA.lean
+    declaration: Arche.Drills.Claims.RankNullityPageA.three_proofs
+    scope: All four parts, for vector spaces over any field. Parts (1) to (3) hold in any dimension, with bases over any
+      index sets; the partner is proved in both cases. Part (4) also says that the image has finite dimension.
+- id: columns
+  place: look at the columns
+  claim: For the 2 by 4 matrix with rows (1, 2, 0, 3) and (0, 0, 1, 4) over ℚ, the solutions of Av = 0 are given by x₁
+    = −2x₂ − 3x₄, x₃ = −4x₄ with x₂, x₄ free, they have dimension 2, the rank is 2, and columns 1 and 3 are a basis of
+    the image. In general, for an m by n matrix A over a field, let J be a set of columns such that the columns of A in
+    J are a basis of the image (a finite choice of indices); then the span of the unit vectors e_j with j in J is a partner
+    of the kernel, and the kernel has dimension n − |J|.
+  lean:
+    status: certified
+    path: lean/Arche/Drills/Claims/RankNullityPageA.lean
+    declaration: Arche.Drills.Claims.RankNullityPageA.columns
+    scope: The example with all its parts, where free means that each choice of x₂ and x₄ belongs to exactly one solution,
+      and the general statement for every m by n matrix over a field. That the columns at the places of the leading ones
+      are such a set J is assumed there and not proved.
+- id: table
+  place: the table
+  claim: The derivative on real polynomials of degree at most n has as kernel the constants (dimension 1) and as image
+    the polynomials of degree less than n (dimension n), in a space of dimension n + 1. For m ≤ n the map p ↦ (p(1), …,
+    p(m)) on this space has as kernel the multiples of (x−1)⋯(x−m) in it, of dimension n + 1 − m, and reaches all lists.
+    The trace of n by n matrices over a field, n ≥ 1, reaches all scalars and has a kernel of dimension n² − 1. For scalars
+    a₁, …, aₙ not all 0, the solutions of a₁x₁ + … + aₙxₙ = 0 have dimension n − 1 and the left side takes every value.
+    For a linear map from ℝ³ onto ℝ² the kernel has dimension 1.
+  lean:
+    status: certified
+    path: lean/Arche/Drills/Claims/RankNullityPageA.lean
+    declaration: Arche.Drills.Claims.RankNullityPageA.table
+    scope: All five maps of the claim, with their kernels, images and dimensions. The first row of the page is proved
+      for every linear map from ℝ³ onto ℝ²; that parallel rays give such a map is not part of it.
+- id: neighbours
+  place: neighbours
+  claim: For subspaces U, W of finite dimension the map U × W → V, (u, w) ↦ u + w, has the image U + W and as kernel the
+    pairs (u, −u) with u in U ∩ W, which is isomorphic to U ∩ W. For T(x, y) = (y, 0) kernel and image are the same line.
+    For a homomorphism f from a finite group, |G| = |ker f|·|im f|. For x ↦ 2x on ℤ/4 there is no subgroup C such that
+    every element is n + c with n in the kernel and c in C in exactly one way. If b solves Av = b₀ for a matrix of rank
+    r with n columns, the set of solutions is a translate of a subspace of dimension n − r.
+  lean:
+    status: certified
+    path: lean/Arche/Drills/Claims/RankNullityPageB.lean
+    declaration: Arche.Drills.Claims.RankNullityPageB.neighbours
+    scope: All five parts. The sum map is treated for arbitrary subspaces U and W, of finite dimension or not, and the
+      line in the plane over every field. The group G is finite and the target group arbitrary; the matrix has n columns
+      and any set of rows, over any field.
+- id: four-partners
+  place: the pause about F₂
+  claim: Over the field with two elements the kernel of (x, y, z) ↦ x + y + z has exactly four partners (subspaces C such
+    that every vector is n + c in exactly one way).
+  lean:
+    status: certified
+    path: lean/Arche/Drills/Claims/RankNullityPageB.lean
+    declaration: Arche.Drills.Claims.RankNullityPageB.four_partners
+    scope: 'The whole claim: the number of subspaces C of the space of triples over the field with two elements such that
+      every vector is n + c in exactly one way is 4.'
+- id: difference
+  place: first problem
+  claim: For every polynomial q with rational coefficients there is a rational polynomial p with p(x+1) − p(x) = q(x),
+    of degree at most n + 1 if q has degree at most n, and two of them differ exactly by a constant. The kernel of p ↦
+    p(x+1) − p(x) consists of the constants.
+  lean:
+    status: certified
+    path: lean/Arche/Drills/Claims/RankNullityPageB.lean
+    declaration: Arche.Drills.Claims.RankNullityPageB.difference
+    scope: The whole claim. The degree bound is proved for every solution p, not only for one, and the zero polynomial
+      counts as having a degree below every number.
+- id: two-steps
+  place: second problem
+  claim: Let T from U to V and S from V to W be linear, U and V of finite dimension. Then T(ker(S∘T)) = ker S ∩ im T,
+    dim ker(S∘T) = dim ker T + dim(ker S ∩ im T) ≤ dim ker T + dim ker S, with equality if and only if ker S is contained
+    in im T.
+  lean:
+    status: certified
+    path: lean/Arche/Drills/Claims/RankNullityPageB.lean
+    declaration: Arche.Drills.Claims.RankNullityPageB.two_steps
+    scope: The whole claim, over any field. W may have any dimension.

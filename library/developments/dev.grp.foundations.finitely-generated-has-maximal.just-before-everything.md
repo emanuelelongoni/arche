@@ -53,7 +53,7 @@ Besides $\lbrace e \rbrace$ and $S_3$ there are three subgroups with two element
 :::
 
 [^four]: ![four]
-  The subgroups of $S_3$, each with an element that generates it. Lines go up to a larger subgroup. The four dark ones are maximal, three of order $2$ and one of order $3$.
+  The subgroups of $S_3$. Each one other than $S_3$ itself is shown with an element that generates it. Lines go up to a larger subgroup. The four dark ones are maximal, three of order $2$ and one of order $3$.
 
 :::atom grp.foundations.false-maximal-subgroups-same-order.witness | Not all of the same size
 In $S_3$ there are maximal subgroups of order $2$, and one of order $3$.
@@ -63,7 +63,7 @@ In $S_3$ there are maximal subgroups of order $2$, and one of order $3$.
 The maximal subgroups of $\mathbb{Z}$ are the sets $p\mathbb{Z}$ of multiples of a prime number $p$.
 :::
 
-Every subgroup of $\mathbb{Z}$ is $k\mathbb{Z}$ for some $k \ge 0$, and $n\mathbb{Z} \subseteq k\mathbb{Z}$ says that $k$ divides $n$. So for $n \ge 1$ nothing lies strictly between $n\mathbb{Z}$ and $\mathbb{Z}$ if $1$ and $n$ are the only positive divisors of $n$. And $\lbrace 0 \rbrace$ is not maximal, because the even numbers lie between it and $\mathbb{Z}$.
+Every subgroup of $\mathbb{Z}$ is $k\mathbb{Z}$ for some $k \ge 0$, and $n\mathbb{Z} \subseteq k\mathbb{Z}$ says that $k$ divides $n$. So for $n \ge 2$ the subgroup $n\mathbb{Z}$ is proper, and $k\mathbb{Z}$ lies strictly between it and $\mathbb{Z}$ exactly when $k$ is a positive divisor of $n$ other than $1$ and $n$. This means that $n\mathbb{Z}$ is maximal exactly when $n$ is a prime number. For $n = 1$ it is $\mathbb{Z}$ itself. And $\lbrace 0 \rbrace$ is not maximal, because the even numbers lie between it and $\mathbb{Z}$.
 
 ::drills nothing-between
 
@@ -231,7 +231,7 @@ Conversely, a cyclic group of prime order has two subgroups, one for each of the
 
 - A subgroup $M \neq G$ is maximal if $M$ and every single element outside it generate $G$. There may be many, of different orders, or none.
 - If finitely many elements generate $G$, or are enough together with $H$, then the proper subgroup $H$ lies in a maximal one.
-- The dangerous step is always the union of a chain: it is a subgroup, but it may be everything. If finitely many elements generate $G$, alone or together with $H$, this cannot happen, because they all lie in one member of the chain.
+- The dangerous step is always the union of a chain: it is a subgroup, but it may be everything. If finitely many elements generate $G$, this cannot happen to a chain of proper subgroups, because they all lie in one member of the chain. If they generate $G$ only together with $H$, it cannot happen when the members of the chain also contain $H$.
 - In $\mathbb{Q}$ one can divide by every integer other than $0$, and there is no maximal subgroup.
 
 :::write whole-proof proof | No maximal subgroup, with nothing in front of you

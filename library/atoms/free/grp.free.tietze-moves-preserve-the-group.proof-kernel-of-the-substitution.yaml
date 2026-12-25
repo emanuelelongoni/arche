@@ -3,7 +3,7 @@ kind: proof
 cluster: free
 status: draft
 body: |-
-  **Proof B of the case (T3) (the kernel of the substitution $z := w$).**
+  **Proof of the case (T3) (the kernel of the substitution $z := w$).**
 
   *Idea.* Substituting $w$ for $z$ is a homomorphism from the free group on $X \cup \lbrace z \rbrace$ onto the free group on $X$. Follow it by the quotient map to $P$ and compute the kernel: it is exactly the normal closure of $R$ and $z^{-1}w$. The first isomorphism theorem then identifies $Q$ with $P$.
 
@@ -22,7 +22,7 @@ body: |-
   So $K = M$. By [[grp.homs.first-isomorphism]], $f$ induces an isomorphism $\bar f \colon Q = F(X')/M \to P$ with $\bar f(\bar x^Q) = \pi(x) = \bar x^P$ and $\bar f(\bar z^Q) = \pi(w_0) = \bar w^P$. Its inverse is the isomorphism $\tau$ of statement 2. $\blacksquare$
 
 
-  **The two proofs compared.** Proof A never looks inside the groups: it uses only that homomorphisms out of a presented group are fixed by images of generators that satisfy the relators, and the same argument works wherever von Dyck's theorem does. Proof B works in the free groups and proves more than the isomorphism: it shows that $M = \lbrace u \in F(X') : \psi(u) \in N \rbrace$. So a word in $X \cup \lbrace z \rbrace$ has value $e$ in $Q$ exactly when the word obtained by substituting $w$ for $z$ has value $e$ in $P$. Proof A hides this, although it can be recovered from it (apply $\beta$). Proof B uses the first isomorphism theorem and the description of free groups by reduced words; Proof A needs neither. The ideas are different: A constructs an inverse, B computes a kernel.
+  **The two proofs compared.** The normal-closure proof never looks inside the groups: it uses only that homomorphisms out of a presented group are fixed by images of generators that satisfy the relators, and the same argument works wherever von Dyck's theorem does. The substitution proof works in the free groups and proves more than the isomorphism: it shows that $M = \lbrace u \in F(X') : \psi(u) \in N \rbrace$. So a word in $X \cup \lbrace z \rbrace$ has value $e$ in $Q$ exactly when the word obtained by substituting $w$ for $z$ has value $e$ in $P$. The normal-closure proof hides this, although it can be recovered from it (apply $\beta$). The substitution proof uses the first isomorphism theorem and the description of free groups by reduced words; the normal-closure proof needs neither. The ideas are different: the normal-closure proof constructs an inverse, the substitution proof computes a kernel.
 source:
   path: lessons/groups/free/10-tietze.md
   first: 249

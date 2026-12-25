@@ -994,3 +994,32 @@ with Fig("square", 256) as f:
             f.line(cx + r * P[i][0], cy - r * P[i][1], cx + r * P[j][0], cy - r * P[j][1])
         for x, y in P:
             f.dot(cx + r * x, cy - r * y, "a", 4)
+
+
+# ---------------------------------------------------------------- Why does one generator for every ideal make factorisation unique?
+folder("dev.ring.factors.pid-unique.two-halves")
+
+with Fig("stairs", 126) as f:
+    chain = (60, 12, 4, 2)
+    assert all(a % b == 0 and a != b for a, b in zip(chain, chain[1:]))
+    x = lambda i: 12 + 58 * i
+    y = lambda i: 112 - 26 * i
+    f.path(f"M{x(0)} {y(0)}" + "".join(f"H{x(i + 1)}V{y(min(i + 1, 3))}" for i in range(4)), "l")
+    for i, a in enumerate(chain):
+        f.text(x(i) + 29, y(i) - 10, f"({a})", size=15)
+        f.dot(x(i) + 29, y(i), "a", 3.6)
+
+
+# ---------------------------------------------------------------- Which roots belong together?
+folder("dev.ring.factoring.quartic.which-pairs")
+
+with Fig("square", 104) as f:
+    R = (1 + 1j, -1 + 1j, -1 - 1j, 1 - 1j)
+    assert all(r ** 4 == -4 for r in R)
+    for n, pairs in enumerate((((0, 3), (1, 2)), ((0, 1), (2, 3)), ((0, 2), (1, 3)))):
+        cx, cy, s = 43 + 85 * n, 52, 24
+        f.path(f"M{cx - 38} {cy}H{cx + 38}M{cx} {cy + 40}V{cy - 40}", "h")
+        for i, j in pairs:
+            f.line(cx + s * R[i].real, cy - s * R[i].imag, cx + s * R[j].real, cy - s * R[j].imag)
+        for r in R:
+            f.dot(cx + s * r.real, cy - s * r.imag, "a", 4)

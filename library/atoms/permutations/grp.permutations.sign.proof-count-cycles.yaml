@@ -3,7 +3,7 @@ kind: proof
 cluster: permutations
 status: draft
 body: |-
-  **Proof B of the parity theorem: follow the number of cycles.**
+  **Proof of the parity theorem: follow the number of cycles.**
 
   *Idea.* Each transposition changes the number of cycles by exactly one, so it flips the parity of $n - c$. Starting from $e$, where $n - c = 0$, the parity of $n - c(\sigma)$ therefore records the parity of the number of factors in any factorisation of $\sigma$.
 
@@ -39,7 +39,7 @@ annotations:
 relations:
 - relation: uses
   target: grp.permutations.transposition-merges-or-splits
-  reason: Proof B tracks (-1)^(n - c) along a product of transpositions, and each factor changes c by
+  reason: The cycle-counting proof tracks (-1)^(n - c) along a product of transpositions, and each factor changes c by
     exactly one by that theorem.
 - relation: same-idea-as
   target: grp.permutations.minimal-transposition-length

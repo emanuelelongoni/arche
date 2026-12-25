@@ -172,7 +172,7 @@ One might expect a complement also for a smaller normal subgroup.
 :::atom grp.products.false-complement-passes-to-smaller-normal | A smaller normal subgroup
 *"If $N$ has a complement in $G$, then so does every normal subgroup of $G$ that is contained in $N$."*
 
-In $D_4$ the rotations have four complements. The subgroup $\lbrace e, r^2 \rbrace$ has none. A complement would have order four, and every subgroup of order four contains at least two rotations, and so it contains $r^2$.
+In $D_4$ the rotations have four complements. The subgroup $\lbrace e, r^2 \rbrace$ is normal too, because $r^2$ commutes with every element of $D_4$, but it has none. A complement would have order four, and every subgroup of order four contains at least two rotations, and so it contains $r^2$.
 :::
 
 ## What to take with you

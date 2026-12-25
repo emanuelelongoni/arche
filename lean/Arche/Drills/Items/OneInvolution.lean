@@ -387,8 +387,7 @@ theorem bound {G : Type*} [Group G] [Finite G] [IsSimpleGroup G] (t : G) (ht : o
 /-- Drill `dev.grp.small-simple.brauer-fowler.one-involution/finitely-many`. Among infinitely many finite simple groups in
 each of which some element of order `2` commutes with exactly eight elements, two are isomorphic. The steps: such a
 group is not abelian, since an abelian one would have eight elements, and no simple group has eight; and its order is
-at most `(2 · 8² - 1)! = 127!`. The group `M` of matrices has `168` elements, and one of order `2` that commutes with
-exactly eight; that `M` is simple is not proved here. -/
+at most `(2 · 8² - 1)! = 127!`. The group `PSL` is simple, has `168` elements, and has one of order `2` that commutes with exactly eight. -/
 theorem finitely_many.{u, v, x} :
     (∀ (ι : Type x) [Infinite ι] (G : ι → Type v) [∀ i, Group (G i)] [∀ i, Finite (G i)] [∀ i, IsSimpleGroup (G i)],
       (∀ i, ∃ t : G i, orderOf t = 2 ∧ (commuting t).ncard = 8) → ∃ i j, i ≠ j ∧ Nonempty (G i ≃* G j)) ∧

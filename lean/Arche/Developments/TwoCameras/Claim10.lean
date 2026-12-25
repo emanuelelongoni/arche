@@ -1,5 +1,6 @@
 import Arche.Lessons.Derivatives.Exponential
 import Arche.Lessons.Derivatives.MeanValue
+import Mathlib.LinearAlgebra.Lagrange
 
 set_option autoImplicit false
 
@@ -11,6 +12,23 @@ namespace Arche.Developments.TwoCameras.Claim10
 Certificate for the claim `m10` of `dev.ana.deriv.mean-value.two-cameras`, stated in
 the problem "How often do they meet?".
 -/
+
+/-- For every `n` a polynomial of degree at most `n` goes through the `n + 1` points of the graph of
+`e^x` over `0, 1, ..., n`. -/
+theorem reached (n : ℕ) : ∃ p : Polynomial ℝ, p.natDegree ≤ n ∧
+    ∃ s : Finset ℝ, s.card = n + 1 ∧ ∀ x ∈ s, Real.exp x = p.eval x := by
+  have inj : Function.Injective (fun i : ℕ => (i : ℝ)) := Nat.cast_injective
+  refine ⟨Lagrange.interpolate (Finset.range (n + 1)) (fun i : ℕ => (i : ℝ)) (fun i => Real.exp i),
+    ?_, (Finset.range (n + 1)).image (fun i : ℕ => (i : ℝ)), ?_, ?_⟩
+  · have h := Lagrange.degree_interpolate_lt (s := Finset.range (n + 1))
+      (v := fun i : ℕ => (i : ℝ)) (fun i => Real.exp i) inj.injOn
+    rw [Finset.card_range] at h
+    exact Polynomial.natDegree_le_of_degree_le (Order.lt_succ_iff.mp (by exact_mod_cast h))
+  · rw [Finset.card_image_of_injective _ inj, Finset.card_range]
+  · intro x hx
+    obtain ⟨i, hi, rfl⟩ := Finset.mem_image.mp hx
+    exact (Lagrange.eval_interpolate_at_node (v := fun i : ℕ => (i : ℝ)) (fun i => Real.exp i)
+      inj.injOn hi).symm
 
 /-- The claim `m10`. -/
 theorem certificate :
@@ -28,7 +46,13 @@ theorem certificate :
       {x : ℝ | Real.exp x = p.eval x}.Finite ∧
       {x : ℝ | Real.exp x = p.eval x}.ncard ≤ n + 1) ∧
     -- one and two solutions
-    {x : ℝ | Real.exp x = 1}.ncard = 1 ∧ {x : ℝ | Real.exp x = 1 + 2 * x}.ncard = 2 := by
+    {x : ℝ | Real.exp x = 1}.ncard = 1 ∧ {x : ℝ | Real.exp x = 1 + 2 * x}.ncard = 2 ∧
+    -- for every `n` a polynomial of degree at most `n` agrees with `e^x` at `n + 1` different places,
+    (∀ n : ℕ, ∃ p : Polynomial ℝ, p.natDegree ≤ n ∧
+      ∃ s : Finset ℝ, s.card = n + 1 ∧ ∀ x ∈ s, Real.exp x = p.eval x) ∧
+    -- so the bound `n + 1` is reached
+    ∀ n : ℕ, ∃ p : Polynomial ℝ, p.natDegree ≤ n ∧
+      {x : ℝ | Real.exp x = p.eval x}.ncard = n + 1 := by
   have zeros : ∀ f f' : ℝ → ℝ, (∀ x, HasDerivAt f (f' x) x) → ∀ m : ℕ,
       ∀ z : Fin (m + 1) → ℝ, StrictMono z → (∀ i, f (z i) = 0) →
         ∃ w : Fin m → ℝ, StrictMono w ∧
@@ -57,7 +81,7 @@ theorem certificate :
     refine ⟨fin, ?_⟩
     rw [Set.ncard_eq_toFinset_card _ fin]
     exact bound _ (fun x hx => by simpa using hx)
-  refine ⟨fun f f' hd m => ⟨zeros f f' hd m, fun Z hZ h => ?_⟩, most, ?_, ?_⟩
+  refine ⟨fun f f' hd m => ⟨zeros f f' hd m, fun Z hZ h => ?_⟩, most, ?_, ?_, reached, fun n => ?_⟩
   · obtain ⟨w, hw, hz⟩ := zeros f f' hd m (Z.orderEmbOfFin hZ) (Z.orderEmbOfFin hZ).strictMono
       (fun i => h _ (Z.orderEmbOfFin_mem hZ i))
     refine ⟨Finset.univ.map ⟨w, hw.injective⟩, by simp, fun x hx => ?_⟩
@@ -84,5 +108,10 @@ theorem certificate :
       · simp
       · exact sol
     exact le_antisymm le (two ▸ Set.ncard_le_ncard sub fin)
+  · obtain ⟨p, hp, s, hs, h⟩ := reached n
+    obtain ⟨fin, le⟩ := most n p hp
+    refine ⟨p, hp, le_antisymm le ?_⟩
+    rw [← hs, ← Set.ncard_coe_finset]
+    exact Set.ncard_le_ncard (fun x hx => h x hx) fin
 
 end Arche.Developments.TwoCameras.Claim10

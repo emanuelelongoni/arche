@@ -183,7 +183,7 @@ There $r_1^2$ and $r_2^2$ are different. So $t_1^2 = r_2^2$ is not $r_1^2$, and 
 
 ## What to take with you
 
-- To join two groups along something that they have in common, take the direct product and divide by the pairs that say what is to be equal.
+- To join two groups along a central subgroup that they have in common, take the direct product and divide by the pairs that say what is to be equal.
 - If a relation fails only by a central factor, look for an element that commutes with everything concerned and corrects it.
 - Equal numbers do not make an isomorphism, but different numbers exclude one. Count first, and then look for new generators.
 

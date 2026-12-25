@@ -1,0 +1,263 @@
+owner: grp.cosets.quotient-group
+piles:
+- name: askable
+  title: Which questions still have an answer?
+  show: 3
+  note: '*Take another member.* A question about a coset is a good one if all its members give the same answer. Before you
+    look for a reason, try two members.'
+  items:
+  - id: grp.cosets.quotient-group/turns-known-up-to-whole-turns
+    marks:
+      purpose: does-it-depend-on-the-member
+      capability: recognise
+      about:
+      - grp.cosets.quotient-group
+      needs:
+      - real-numbers
+      world: R/Z
+      load: 2
+      belief: What can be calculated from a number can be calculated from its coset.
+    form: choice
+    many: true
+    question: Of a real number $x$ one knows only its coset $x + \mathbb{Z}$. So $x$ may be replaced by $x + m$ for any
+      whole number $m$. Which of these are then still known, in the sense stated?
+    options:
+    - $3x$, up to whole numbers
+    - $\tfrac13x$, up to whole numbers
+    - $-x$, up to whole numbers
+    - $x^2$, up to whole numbers
+    answer:
+    - 0
+    - 2
+    explanation: Replace $x$ by $x + m$. Then $3x$ and $-x$ change by the whole numbers $3m$ and $-m$. But $\tfrac13x$ changes
+      by $\tfrac13m$, which need not be whole. And $x^2$ becomes $x^2 + 2mx + m^2$, and $2mx$ need not be whole.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/QuotientGroup.lean
+      declaration: Arche.Drills.Items.QuotientGroup.turns_known_up_to_whole_turns
+      scope: '"Known" is read as in the question: for every real x and every whole m the value changes by a whole number;
+        this is proved to be the same as having a map on ℝ/ℤ. 3x and -x pass, ⅓x and x² do not, and the changes named in
+        the explanation are proved.'
+  - id: grp.cosets.quotient-group/squares-of-one-coset
+    marks:
+      purpose: does-it-depend-on-the-member
+      capability: explain
+      about:
+      - grp.cosets.quotient-group
+      needs: []
+      world: any
+      load: 1
+    form: yesno
+    question: Let $N$ be a normal subgroup of $G$, and let $aN = bN$. Must $a^2N = b^2N$?
+    answer: true
+    explanation: The coset $a^2N$ is $(aN)(aN)$. So it is known as soon as $aN$ is known.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/QuotientGroup.lean
+      declaration: Arche.Drills.Items.QuotientGroup.squares_of_one_coset
+      scope: Proved for every normal subgroup of every group, finite or infinite, for the cosets as sets. The set of products
+        of two members of aN is a²N.
+  - id: grp.cosets.quotient-group/order-of-a-member
+    marks:
+      purpose: does-it-depend-on-the-member
+      capability: recognise
+      about:
+      - grp.cosets.quotient-group
+      needs: []
+      world: any
+      load: 1
+      belief: Members of one coset have the same order.
+    form: yesno
+    question: Let $N$ be a normal subgroup of $G$. You are told the coset $aN$ and not $a$ itself. Can you always tell the
+      order of $a$?
+    answer: false
+    explanation: If you are told that $aN = N$, then $a$ may be $e$, which has order $1$. If $N$ has another element, then
+      $a$ may be that one, and its order is not $1$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/QuotientGroup.lean
+      declaration: Arche.Drills.Items.QuotientGroup.order_of_a_member
+      scope: The order cannot always be told, by the example N = G = ℤ. For every group it can be told from the coset exactly
+        when N is trivial. In the coset N the identity has order 1 and every other element has another order.
+- name: compute
+  title: Up to $N$
+  show: 3
+  note: '*“Is the identity” means “lies in $N$”.* Then every question about cosets becomes one about elements. The only
+    danger is to read the answer back as if $N$ were trivial.'
+  items:
+  - id: grp.cosets.quotient-group/index-six
+    marks:
+      purpose: calculate-up-to-n
+      capability: apply
+      about:
+      - grp.cosets.quotient-group
+      needs: []
+      world: any
+      load: 2
+      belief: If $(gN)^k$ is the identity, then so is $g^k$.
+    form: choice
+    question: Let $N$ be a normal subgroup of $G$ with $6$ cosets, and let $g \in G$. What is always true?
+    options:
+    - $g^6 \in N$
+    - $g^6 = e$
+    - the order of $g$ divides $6$
+    - $g^k \in N$ for some $k$ with $1 \le k \le 5$
+    answer: 0
+    explanation: The group $G/N$ has $6$ elements, so $(gN)^6 = N$, that is, $g^6 \in N$. With $G = \mathbb{Z}$ and $N =
+      6\mathbb{Z}$ the element $1$ has infinite order, and its smallest positive multiple in $N$ is the sixth.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/QuotientGroup.lean
+      declaration: Arche.Drills.Items.QuotientGroup.index_six
+      scope: For every group and every normal subgroup with 6 cosets, G/N has 6 elements and g⁶ lies in N. Each of the other
+        three options is refuted by 6ℤ in ℤ, where 1 has infinite order and its smallest positive multiple in 6ℤ is the
+        sixth.
+  - id: grp.cosets.quotient-group/commuting-cosets
+    marks:
+      purpose: calculate-up-to-n
+      capability: apply
+      about:
+      - grp.cosets.quotient-group
+      needs: []
+      world: any
+      load: 2
+    form: choice
+    question: Let $N$ be a normal subgroup of $G$. Which condition is necessary and sufficient for $aN$ and $bN$ to commute
+      in $G/N$?
+    options:
+    - $ab = ba$
+    - $aba^{-1}b^{-1} \in N$
+    - $a \in N$ or $b \in N$
+    - $ab \in N$
+    answer: 1
+    explanation: 'The equation $abN = baN$ says that $(ba)^{-1}ab = a^{-1}b^{-1}ab$ lies in $N$. Conjugate it by $ba$: that
+      gives $aba^{-1}b^{-1}$. As $N$ is normal, one of the two lies in $N$ exactly when the other does. The other three
+      conditions are sufficient, but not necessary.'
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/QuotientGroup.lean
+      declaration: Arche.Drills.Items.QuotientGroup.commuting_cosets
+      scope: Proved for every normal subgroup of every group, with each step of the explanation. Each of the other three
+        conditions is sufficient but not necessary.
+  - id: grp.cosets.quotient-group/orders-of-turns
+    marks:
+      purpose: calculate-up-to-n
+      capability: apply
+      about:
+      - grp.cosets.quotient-group
+      needs: []
+      world: R/Z
+      load: 1
+    form: numbers
+    question: In $\mathbb{R}/\mathbb{Z}$ the order of $x + \mathbb{Z}$ is the least $k \ge 1$ for which $kx$ is a whole
+      number. What is the order in each line?
+    rows:
+    - $\tfrac38 + \mathbb{Z}$
+    - $(\tfrac12 + \mathbb{Z}) + (\tfrac13 + \mathbb{Z})$
+    - $\tfrac{12}{10} + \mathbb{Z}$
+    answer:
+    - 8
+    - 6
+    - 5
+    explanation: 'Write each as a fraction in lowest terms. The order is the denominator: $\tfrac38$, $\tfrac12 + \tfrac13
+      = \tfrac56$, and $\tfrac{12}{10} = \tfrac65$.'
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/QuotientGroup.lean
+      declaration: Arche.Drills.Items.QuotientGroup.orders_of_turns
+      scope: The three orders in ℝ/ℤ. The description of the order in the question is proved for every real number, and
+        for every fraction the order is the denominator in lowest terms.
+- name: identify
+  title: What is left?
+  show: 3
+  note: '*Find the question.* Which question about the elements of $G$ has the same answer for two of them exactly when
+    they lie in one coset? If the answers multiply as the elements do, they form a copy of the quotient.'
+  items:
+  - id: grp.cosets.quotient-group/forget-the-sign
+    marks:
+      purpose: identify-a-quotient
+      capability: apply
+      about:
+      - grp.cosets.quotient-group
+      - grp.homs.first-isomorphism
+      needs:
+      - real-numbers
+      world: R*
+      load: 2
+      belief: $G/N$ looks like $N$.
+    form: choice
+    question: The real numbers except $0$ form a group under multiplication, and $\lbrace 1, -1 \rbrace$ is a subgroup.
+      Which group is the quotient a copy of?
+    options:
+    - the positive real numbers, multiplied
+    - $\lbrace 1, -1 \rbrace$, multiplied
+    - the real numbers except $0$, multiplied
+    - the group with one element
+    answer: 0
+    explanation: The coset of $x$ is $\lbrace x, -x \rbrace$. What the two have in common is the absolute value, and $x
+      \mapsto |x|$ respects products. It takes every positive number as a value. The answers $1$ and $-1$ belong to another
+      question, the sign, which forgets the positive numbers.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/QuotientGroup.lean
+      declaration: Arche.Drills.Items.QuotientGroup.forget_the_sign
+      scope: The quotient is isomorphic to the group of positive real numbers and to none of the other three groups. The
+        coset of x is {x, -x}, the absolute value is a homomorphism onto the positive numbers with kernel {1, -1}, and the
+        sign is one onto {1, -1} whose kernel is the positive numbers.
+  - id: grp.cosets.quotient-group/along-the-diagonal
+    marks:
+      purpose: identify-a-quotient
+      capability: apply
+      about:
+      - grp.cosets.quotient-group
+      - grp.homs.first-isomorphism
+      needs: []
+      world: Z^2
+      load: 2
+    form: choice
+    question: In $\mathbb{Z} \times \mathbb{Z}$, with entries added, let $N$ consist of all pairs $(m, m)$. Which group
+      is the quotient a copy of?
+    options:
+    - $\mathbb{Z}$
+    - $\mathbb{Z} \times \mathbb{Z}$
+    - a group with two elements
+    - the group with one element
+    answer: 0
+    explanation: Two pairs lie in one coset exactly when they have the same difference $x - y$. The map $(x, y) \mapsto
+      x - y$ respects sums, and it takes every whole number as a value.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/QuotientGroup.lean
+      declaration: Arche.Drills.Items.QuotientGroup.along_the_diagonal
+      scope: The quotient is isomorphic to ℤ, not to ℤ × ℤ, and has neither two elements nor one. Two pairs lie in one coset
+        exactly when their differences agree, and the difference is a homomorphism onto ℤ.
+  - id: grp.cosets.quotient-group/every-second-on-the-diagonal
+    marks:
+      purpose: identify-a-quotient
+      capability: apply
+      about:
+      - grp.cosets.quotient-group
+      - grp.homs.first-isomorphism
+      needs: []
+      world: Z^2
+      load: 3
+      belief: A quotient of $\mathbb{Z} \times \mathbb{Z}$ by the multiples of one pair is always $\mathbb{Z}$.
+    form: choice
+    question: In $\mathbb{Z} \times \mathbb{Z}$, with entries added, let $N$ consist of all pairs $(2m, 2m)$. Which group
+      is the quotient a copy of?
+    options:
+    - $\mathbb{Z}$
+    - $\mathbb{Z}/2$
+    - $\mathbb{Z} \times \mathbb{Z}/2$
+    - $\mathbb{Z}/2 \times \mathbb{Z}/2$
+    answer: 2
+    explanation: 'The difference $x - y$ is still the same within a coset. But now it does not tell everything: $(0, 0)$
+      and $(1, 1)$ have the same difference and lie in different cosets. One must also know whether $y$ is even. The map
+      $(x, y) \mapsto (x - y,\ y \bmod 2)$ has kernel $N$ and takes every value.'
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/QuotientGroup.lean
+      declaration: Arche.Drills.Items.QuotientGroup.every_second_on_the_diagonal
+      scope: The quotient is isomorphic to ℤ × ℤ/2 and to none of the other three groups. The map in the explanation is
+        a homomorphism with kernel N that takes every value, and (0, 0) and (1, 1) have the same difference and lie in different
+        cosets.

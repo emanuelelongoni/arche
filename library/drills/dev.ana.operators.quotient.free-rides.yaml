@@ -1,0 +1,165 @@
+owner: dev.ana.operators.quotient.free-rides
+piles:
+- name: tram
+  title: Other trams
+  show: 2
+  place: after "would be enough"
+  note: '*Let the ball grow.* Draw all points round the house that can be reached with the effort $r$, and let $r$ grow
+    until the first of them lies on the line. Where does a square touch a line?'
+  items:
+  - id: dev.ana.operators.quotient.free-rides/other-trams
+    marks: {purpose: length-of-a-class, capability: apply, about: [ana.operators.quotient], needs: [], world: plane, load: 1,
+      belief: The shortest vector of a class is the one at a right angle.}
+    form: numbers
+    question: In the plane every step in the direction $(1, 1)$ and back is free. What is the least length of a vector $(5,
+      1) - t\,(1, 1)$, with any number $t$?
+    rows:
+    - The length of $(a, b)$ is $|a| + |b|$.
+    - The length of $(a, b)$ is the larger of $|a|$ and $|b|$.
+    answer:
+    - 4
+    - 2
+    explanation: The vectors are $(5 - t, 1 - t)$. The sum of the sizes is $|5 - t| + |1 - t|$. It is $4$ for every $t$
+      between $1$ and $5$, and larger for all others. The larger of the two sizes is smallest if both are equal, for $t
+      = 3$. The vector is then $(2, -2)$.
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/FreeRides.lean
+      declaration: Arche.Drills.Items.FreeRides.other_trams
+      scope: To be written.
+  - id: dev.ana.operators.quotient.free-rides/same-class
+    marks: {purpose: same-class-or-not, capability: recognise, about: [lin.spaces.quotient], needs: [], world: plane, load: 1,
+      belief: Two vectors of the same length are in the same class.}
+    form: choice
+    many: true
+    question: Steps in the direction $(1, 1)$ and back are free. Which places can be reached from $(5, 1)$ without any walking?
+    options:
+    - $(7, 3)$
+    - $(4, 0)$
+    - $(1, 5)$
+    - $(0, 0)$
+    notes:
+    - ''
+    - ''
+    - What is the difference of the two places?
+    - What is $a - b$ at both places?
+    answer:
+    - 0
+    - 1
+    explanation: Two places are in the same class if their difference is a multiple of $(1, 1)$. From $(5, 1)$ to $(7, 3)$
+      it is $(2, 2)$, to $(4, 0)$ it is $(-1, -1)$. To $(1, 5)$ it is $(-4, 4)$, and to $(0, 0)$ it is $(-5, -1)$. One may
+      also look at $a - b$, which no free step changes. It is $4$ at $(5, 1)$.
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/FreeRides.lean
+      declaration: Arche.Drills.Items.FreeRides.same_class
+      scope: To be written.
+- name: lists
+  title: What remains of a list?
+  show: 2
+  place: after "fades away"
+  note: '*Cut off the beginning.* Finitely many entries can be changed for nothing. What bound do you get for the late entries,
+    and which bound cannot be made smaller?'
+  items:
+  - id: dev.ana.operators.quotient.free-rides/what-remains
+    marks: {purpose: what-remains-of-a-list, capability: apply, about: [x.ana.operators.far-from-zero, ana.operators.eg-null-sequences],
+      needs: [], world: sequences, load: 2, belief: Entries that become more and more rare do not matter in the end.}
+    form: numbers
+    question: Lists that go to $0$ count as zero. The length of a bounded list $x$ is then the greatest lower bound of the
+      lengths of all $x - u$ with $u_n \to 0$, where the length of a list is the least upper bound of the $|x_n|$. What
+      is it?
+    rows:
+    - $x_n = 2 + \frac1n$
+    - $x_n = 1000$ for $n \le 1000$, and then $x_n = 0$
+    - $x_n = (-1)^n\left(3 - \frac1n\right)$
+    - $x_n = 5$ for $n = 10, 100, 1000, \dots$, and otherwise $x_n = 1$
+    answer:
+    - 2
+    - 0
+    - 3
+    - 5
+    explanation: The first list converges to $2$. The second goes to $0$, for only its beginning is large. The sizes in
+      the third go to $3$. In the fourth the entry $5$ comes again and again, though more and more rarely. One cannot change
+      infinitely many entries $5$ much by a list that goes to $0$.
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/FreeRides.lean
+      declaration: Arche.Drills.Items.FreeRides.what_remains
+      scope: To be written.
+  - id: dev.ana.operators.quotient.free-rides/close-to-finite
+    marks: {purpose: closure-of-the-finite-lists, capability: recognise, about: [ana.operators.eg-null-sequences], needs: [],
+      world: sequences, load: 2, belief: Whatever is a limit of finite lists is a finite list.}
+    form: choice
+    many: true
+    question: The length of a bounded list is the least upper bound of the $|x_n|$. Which lists have the distance $0$ from
+      the *finite* lists (those with only $0$ from some place on)?
+    options:
+    - $7, 7, 7, 0, 0, 0, \dots$
+    - $1, \frac1{\sqrt2}, \frac1{\sqrt3}, \frac1{\sqrt4}, \dots$
+    - $1, 1, 1, 1, \dots$
+    - $1$ in the places $10, 100, 1000, \dots$, and otherwise $0$
+    notes:
+    - ''
+    - ''
+    - How far is a late entry from $0$?
+    - Does this list go to $0$?
+    answer:
+    - 0
+    - 1
+    explanation: A list has the distance $0$ from the finite lists if and only if $x_n \to 0$. The first is one of them.
+      The second is only a limit of finite lists. In the third and the fourth the entry $1$ comes again and again. A finite
+      list is $0$ from some place on, so one of these entries has the distance $1$ from it.
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/FreeRides.lean
+      declaration: Arche.Drills.Items.FreeRides.close_to_finite
+      scope: To be written.
+- name: classes
+  title: Seen from the classes
+  show: 2
+  place: after "to share"
+  note: '*Change the representative.* A map is a map on the classes only if it gives the same for every vector of a class.
+    So add something that counts as zero, and see whether the value changes.'
+  items:
+  - id: dev.ana.operators.quotient.free-rides/which-pass
+    marks: {purpose: does-it-pass-to-the-quotient, capability: recognise, about: [ana.operators.quotient, lin.spaces.quotient-maps],
+      needs: [], world: sequences, load: 2, belief: Every linear map gives a map on the classes.}
+    form: choice
+    many: true
+    question: Take all lists of numbers that converge, and count as zero the lists that go to $0$. Which linear maps are
+      maps on the classes?
+    options:
+    - $x \mapsto \lim x_n$
+    - $x \mapsto x_1$
+    - $x \mapsto \lim x_n - x_1$
+    - $x \mapsto \lim x_{2n}$
+    notes:
+    - ''
+    - What does it do with $1, 0, 0, 0, \dots$?
+    - What does it do with $1, 0, 0, 0, \dots$?
+    - ''
+    answer:
+    - 0
+    - 3
+    explanation: The first and the last map give the limit, and the limit does not change if one adds a list that goes to
+      $0$. The list $1, 0, 0, 0, \dots$ counts as zero. But the second map gives $1$ for it, and the third gives $-1$.
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/FreeRides.lean
+      declaration: Arche.Drills.Items.FreeRides.which_pass
+      scope: To be written.
+  - id: dev.ana.operators.quotient.free-rides/all-lengths-zero
+    marks: {purpose: why-closed, capability: explain, about: [ana.operators.quotient, ana.operators.eg-null-sequences],
+      needs: [], world: normed spaces, load: 2, belief: Two different classes have a positive distance.}
+    form: yesno
+    question: Let $U$ be a subspace of a normed space $V$, and suppose that every class $x + U$ has the length $\inf_{u
+      \in U}\|x - u\| = 0$. Must $U$ be all of $V$?
+    answer: false
+    explanation: It only follows that $U$ comes as close as you like to every vector. For example, let $V$ be the lists
+      that go to $0$, with the largest $|x_n|$ as length, and $U$ the finite lists. If $U$ is closed, then the answer is
+      yes.
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/FreeRides.lean
+      declaration: Arche.Drills.Items.FreeRides.all_lengths_zero
+      scope: To be written.

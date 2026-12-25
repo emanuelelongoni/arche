@@ -897,3 +897,30 @@ with Fig("spikes", 150) as f:
     for n in (2, 6, 18, 54):
         curve(f, lambda x: x ** n, X, Y, 0, 1, "l" if n == 54 else "h", 200)
     f.dot(X(1), Y(1), "b", 3.6)
+
+
+# ---------------------------------------------------------------- What is the length of a vector if a subspace counts as zero?
+reading("dev.ana.operators.quotient.free-rides")
+
+# The house at (1, 3), the line through (0, 0) and (2, 1), and the balls that touch the line: radius sqrt 5, and 5/2 for |a| + |b|.
+with Fig("walk", 336) as f:
+    u = 24
+    for oy, r in ((142, 5 ** .5), (312, 2.5)):
+        X, Y = (lambda a: 84 + u * a), (lambda b, oy=oy: oy - u * b)
+        for c in (0, 1.25, 2.5):
+            f.line(X(-3), Y(-1.5 + c), X(6.5), Y(3.25 + c), "h" if c else "l")
+        if r < 2.4:
+            f.raw(f'<circle class="h" cx="{X(1)}" cy="{Y(3)}" r="{n1(u * r)}"/>'); foot = (2, 1)
+        else:
+            f.path(f"M{n1(X(1 - r))} {Y(3)}L{X(1)} {n1(Y(3 + r))}L{n1(X(1 + r))} {Y(3)}L{X(1)} {n1(Y(3 - r))}Z", "h"); foot = (1, .5)
+        f.line(X(1), Y(3), X(foot[0]), Y(foot[1]))
+        f.dot(X(0), Y(0), "a", 3.8); f.dot(X(1), Y(3), "b", 4.2); f.dot(X(foot[0]), Y(foot[1]), "c", 3.8)
+
+# A list whose size comes back to 1 again and again.
+with Fig("fade", 130) as f:
+    X, Y = lambda n: 12 + 232 * (n / 47) , lambda v: 66 - 22 * v
+    f.box(X(0) - 6, Y(1), 244, Y(-1) - Y(1), "wash", r=0)
+    f.line(X(0) - 6, Y(0), X(47) + 6, Y(0), "h")
+    for n in range(48):
+        size = [1, .3, .8, .1][n % 4] * (1 + 1.9 * math.exp(-n / 9)) * (1 if n % 3 else -1)
+        f.dot(X(n), Y(max(-2.6, min(2.6, size))), "a", 2)

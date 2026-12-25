@@ -1,0 +1,206 @@
+owner: dev.ana.cont.injective-monotone.first-arrivals
+piles:
+- name: undo
+  title: Turn it over
+  show: 3
+  place: after the roots
+  note: '*Which of the two do you know about?* The function and the one that undoes it are often confused. Say of each whether
+    it jumps, whether it has level pieces, and where it is defined.'
+  items:
+  - id: dev.ana.cont.injective-monotone.first-arrivals/three-rests
+    marks: {purpose: rests-and-jumps, capability: apply, about: [ana.cont.injective-monotone], needs: [], world: journeys,
+      load: 2, belief: Every rest is a jump in the time of arrival.}
+    form: numbers
+    question: Somebody walks six kilometres at a steady pace of $10$ minutes for a kilometre, and rests for $5$ minutes
+      at kilometre $1$, for $10$ minutes at kilometre $4$, and for $20$ minutes at the finish. Let $T(x)$ be the time in
+      minutes, counted from the start, at which they first arrive at kilometre $x$, for $0 \le x \le 6$. How many jumps
+      has $T$, what is $T(4)$, and what is $T(6)$?
+    rows:
+    - jumps of $T$
+    - $T(4)$
+    - $T(6)$
+    answer:
+    - 2
+    - 45
+    - 75
+    explanation: 'The rest at the finish gives no jump, because no place lies behind it. $T(4)$ is the time of arrival,
+      before the rest there: $4 \cdot 10 + 5 = 45$. And $T(6) = 6 \cdot 10 + 5 + 10 = 75$.'
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/FirstArrivals.lean
+      declaration: Arche.Drills.Items.FirstArrivals.three_rests
+      scope: To be written.
+  - id: dev.ana.cont.injective-monotone.first-arrivals/what-is-sure-of-the-inverse
+    marks: {purpose: inverse-needs-only-order, capability: recognise, about: [ana.cont.injective-monotone], needs: [], world: real
+        line, load: 2, belief: The inverse of a function that jumps must jump.}
+    form: choice
+    many: true
+    question: 'A function $f$ on $[0, 1]$ goes strictly up: $x < y$ always gives $f(x) < f(y)$. It need not be continuous.
+      What is certain?'
+    options:
+    - $f$ takes no value twice.
+    - The values of $f$ form an interval.
+    - $f^{-1}$ is continuous on the set of values of $f$.
+    - $f$ is continuous on the set $[0, 1]$.
+    notes:
+    - ''
+    - What happens at a jump?
+    - ''
+    - May it jump?
+    answer:
+    - 0
+    - 2
+    explanation: 'Since no value is taken twice, $f$ can be undone. If $f$ jumps, its values do not fill an interval. But
+      on the set of its values $f^{-1}$ is continuous: let $x_0$ be a point and $\varepsilon > 0$. A value between $f(x_0
+      - \varepsilon)$ and $f(x_0 + \varepsilon)$ comes from a point between $x_0 - \varepsilon$ and $x_0 + \varepsilon$,
+      and where one of these points falls outside $[0, 1]$, no condition is needed on that side.'
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/FirstArrivals.lean
+      declaration: Arche.Drills.Items.FirstArrivals.what_is_sure_of_the_inverse
+      scope: To be written.
+  - id: dev.ana.cont.injective-monotone.first-arrivals/where-the-way-back-tears
+    marks: {purpose: interval-is-needed, capability: recognise, about: [ana.cont.injective-monotone], needs: [], world: real
+        line, load: 2, belief: 'If the domain has a gap, the inverse jumps.'}
+    form: choice
+    many: true
+    question: Each of these functions is continuous and goes strictly up on its domain. For which of them is $f^{-1}$ *not*
+      continuous on the set of values of $f$?
+    options:
+    - $x^3$ on the whole line
+    - $\tfrac{x}{1 - x}$ for $0 \le x < 1$
+    - $x$ for $0 \le x < 1$, and $x - 1$ for $2 \le x \le 3$
+    - $x$ for $0 \le x \le 1$, and $x$ for $2 \le x \le 3$
+    notes:
+    - Is the domain an interval?
+    - Is the domain an interval?
+    - ''
+    - What are the values just above $1$?
+    answer:
+    - 2
+    explanation: 'If the domain is an interval, $f^{-1}$ is always continuous, and this holds for the first two. In the
+      third the values just below $1$ come from points just below $1$, and the value $1$ comes from $2$. So $f^{-1}$ jumps
+      from nearly $1$ to $2$. In the fourth the domain has a gap as well, but so have the values: they are the numbers with
+      $0 \le t \le 1$ and with $2 \le t \le 3$, and $f^{-1}(t) = t$.'
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/FirstArrivals.lean
+      declaration: Arche.Drills.Items.FirstArrivals.where_the_way_back_tears
+      scope: To be written.
+- name: pairs
+  title: No value twice
+  show: 2
+  place: after the pair on the circle
+  note: '*Which of the words are needed?* Continuous, interval, no value twice. For each statement leave out one of them
+    and look for an example before you look for a proof.'
+  items:
+  - id: dev.ana.cont.injective-monotone.first-arrivals/which-force-monotone
+    marks: {purpose: interval-and-continuity, capability: recognise, about: [ana.cont.injective-monotone], needs: [], world: real
+        line, load: 2, belief: A function without repeated values goes only up or only down.}
+    form: choice
+    many: true
+    question: A function takes no value twice. In which cases must it go strictly up on its whole domain, or strictly down
+      on its whole domain?
+    options:
+    - The function is continuous on $[0, 1]$.
+    - The function is continuous on the whole line.
+    - The function is continuous on the set of all $x \ne 0$.
+    - The function is defined on $[0, 1]$ and need not be continuous.
+    notes:
+    - ''
+    - ''
+    - Try $\tfrac1x$.
+    - Exchange two values.
+    answer:
+    - 0
+    - 1
+    explanation: 'On an interval of any kind one pair of points can be moved to any other, and for a continuous function
+      the difference of the two values keeps its sign. The numbers $x \ne 0$ are not an interval: $\tfrac1x$ takes no value
+      twice and is continuous there, but $-1 < 1$ gives $-1 < 1$, while $1 < 2$ gives $1 > \tfrac12$. Without continuity
+      exchange two values of the function $x$.'
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/FirstArrivals.lean
+      declaration: Arche.Drills.Items.FirstArrivals.which_force_monotone
+      scope: To be written.
+  - id: dev.ana.cont.injective-monotone.first-arrivals/line-of-the-moving-pair
+    marks: {purpose: where-continuity-enters, capability: explain, about: [ana.cont.changing-places, ana.cont.injective-monotone],
+      needs: [], world: circle, load: 2, belief: Two points that change places prove the claim for all functions.}
+    form: fault
+    question: Somebody wants to prove that a continuous function $f$ on the circle that takes no value twice does not exist,
+      and writes a proof for *every* function without repeated values. Two points $p$ and $q$ start opposite to each other
+      and make half a turn in the same direction. Which is the first line that does not follow?
+    lines:
+    - At each time $t$ the two points are opposite to each other. So they are different, and $h(t) = f(q_t) - f(p_t)$ is
+      not $0$.
+    - At the end the points have changed places. So $h$ has the opposite sign at the end.
+    - Hence $h$ was $0$ at some time.
+    - This is a contradiction, so no such function exists.
+    answer: 2
+    explanation: 'The first two lines hold for every function without repeated values. The third needs that $h$ is continuous,
+      and this follows if $f$ is continuous. For a function that jumps it fails: name each point of the circle by its angle
+      $x$ with $0 \le x < 360$. This function takes no value twice.'
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/FirstArrivals.lean
+      declaration: Arche.Drills.Items.FirstArrivals.line_of_the_moving_pair
+      scope: To be written.
+- name: jumps
+  title: Jumps in a list
+  show: 2
+  place: after the theorem on the list of jumps
+  note: '*A list has no order of place.* To list the jumps means to give each a number. It does not mean that one comes
+    to them one after the other when one walks along the line.'
+  items:
+  - id: dev.ana.cont.injective-monotone.first-arrivals/about-the-jumps
+    marks: {purpose: jumps-can-be-listed, capability: recognise, about: [ana.cont.monotone-jumps], needs: [], world: real
+        line, load: 2, belief: Jumps lie one after another along the line.}
+    form: choice
+    many: true
+    question: A function $f$ on the whole line satisfies $f(x) \le f(y)$ for all $x \le y$. What is certain?
+    options:
+    - $f$ has only finitely many jumps between $0$ and $1$.
+    - $f$ is continuous at some point between $0$ and $1$.
+    - All jumps of $f$ can be given different whole numbers as names.
+    - If $f$ has a jump at $0$ and further jumps to the right of $0$, then one of these is the next one.
+    notes:
+    - Try jumps of heights $\tfrac12, \tfrac14, \tfrac18, \dots$
+    - ''
+    - ''
+    - Try a jump at every fraction.
+    answer:
+    - 1
+    - 2
+    explanation: The points where $f$ is not continuous can be put in a list. The points of an interval cannot, so each
+      interval that is longer than a point contains points where $f$ is continuous. But jumps may lie at every fraction,
+      so there may be infinitely many, even between any two points. And then no jump has a next one to the right.
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/FirstArrivals.lean
+      declaration: Arche.Drills.Items.FirstArrivals.about_the_jumps
+      scope: To be written.
+  - id: dev.ana.cont.injective-monotone.first-arrivals/only-three-high-jumps
+    marks: {purpose: heights-add-up, capability: apply, about: [ana.cont.monotone-jumps], needs: [], world: real line, load: 2,
+      belief: There may be infinitely many high jumps.}
+    form: numbers
+    question: A function $f$ on $[0, 1]$ satisfies $f(x) \le f(y)$ for all $x \le y$, with $f(0) = 0$ and $f(1) = 1$. The
+      height of a jump at a point is the length of the gap between the values on its left and the values on its right. What
+      is the largest possible number of points strictly between $0$ and $1$ at which $f$ has a jump of height at least $\tfrac13$?
+      Of height at least $\tfrac1{10}$? Of height more than $\tfrac1{10}$?
+    rows:
+    - height at least $\tfrac13$
+    - height at least $\tfrac1{10}$
+    - height more than $\tfrac1{10}$
+    answer:
+    - 3
+    - 10
+    - 9
+    explanation: The gaps of different jumps do not overlap, and they lie between $0$ and $1$. So the heights add up to
+      at most $1$. This leaves at most $3$, at most $10$ and at most $9$ points. A function that is level between the jumps
+      reaches these numbers, for the last one with nine jumps of height $\tfrac19$. So for each $n$ only finitely many jumps
+      are higher than $\tfrac1n$. This gives another list of all jumps.
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/FirstArrivals.lean
+      declaration: Arche.Drills.Items.FirstArrivals.only_three_high_jumps
+      scope: To be written.

@@ -1,0 +1,136 @@
+owner: dev.ana.cont.continuous-at-irrationals.marks-everywhere
+piles:
+- name: calm
+  title: How bad, and where?
+  show: 3
+  place: after the nest
+  note: '*Small windows only.* The oscillation at a point does not ask how large the values are, nor how far apart they
+    are on the whole line. Take a window so small that everything you can avoid is outside.'
+  items:
+  - id: dev.ana.cont.continuous-at-irrationals.marks-everywhere/three-oscillations
+    marks: {purpose: oscillation-by-windows, capability: apply, about: [ana.second-proofs.oscillation], needs: [], world: real
+        line, load: 2, belief: The oscillation is the difference of the limits from the two sides.}
+    form: numbers
+    question: Let $f(x) = 0$ for $x < 0$, $f(0) = 5$, and $f(x) = 2 + x$ for $x > 0$. Let $g(x) = 3$ if $x$ is a fraction
+      and $g(x) = -1$ if it is not. Find the oscillation of $f$ at $0$, of $f$ at $1$, and of $g$ at $\sqrt2$.
+    rows:
+    - $f$ at $0$
+    - $f$ at $1$
+    - $g$ at $\sqrt2$
+    answer:
+    - 5
+    - 0
+    - 4
+    explanation: In each window around $0$ the function $f$ has the values $0$ and $5$, and in a window of half-width less
+      than $3$ all others lie between them. So the oscillation is $5$. At $1$ the function $f$ is continuous. In each window
+      there are fractions and other numbers, so $g$ has the oscillation $4$ everywhere.
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/MarksEverywhere.lean
+      declaration: Arche.Drills.Items.MarksEverywhere.three_oscillations
+      scope: To be written.
+  - id: dev.ana.cont.continuous-at-irrationals.marks-everywhere/high-marks
+    marks: {purpose: few-marks-are-high, capability: apply, about: [ana.cont.continuous-at-irrationals], needs: [], world: fractions,
+      load: 2, belief: Near every place there are high marks.}
+    form: numbers
+    question: In the ruler of this page the mark over $\tfrac pq$, in lowest terms, has the height $\tfrac1q$. How many
+      marks strictly between $0$ and $1$ have a height of at least $\tfrac15$? What is the largest $n$ such that no mark
+      of height at least $\tfrac1n$ stands strictly between $\tfrac13$ and $\tfrac12$?
+    rows:
+    - marks of height at least $\tfrac15$
+    - largest $n$
+    answer:
+    - 9
+    - 4
+    explanation: The denominators $2$, $3$, $4$ and $5$ give $1 + 2 + 2 + 4 = 9$ marks. Between $\tfrac13$ and $\tfrac12$
+      there are no fractions with denominator $1$ to $4$, but $\tfrac25$ lies there.
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/MarksEverywhere.lean
+      declaration: Arche.Drills.Items.MarksEverywhere.high_marks
+      scope: To be written.
+  - id: dev.ana.cont.continuous-at-irrationals.marks-everywhere/possible-calm-points
+    marks: {purpose: which-sets-can-be-calm, capability: recognise, about: [ana.cont.continuous-at-irrationals], needs: [],
+      world: real line, load: 2, belief: Fractions and other numbers can exchange their roles.}
+    form: choice
+    many: true
+    question: For which of these sets is there a function on the whole line that is continuous exactly at the points of
+      the set?
+    options:
+    - only the point $0$
+    - all fractions
+    - all numbers that are not fractions
+    - no point at all
+    notes:
+    - ''
+    - Build a nest.
+    - ''
+    - ''
+    answer:
+    - 0
+    - 2
+    - 3
+    explanation: The function that is $x$ at the fractions and $0$ elsewhere is continuous only at $0$. The set of all fractions
+      is impossible, as a nest catches another calm point. For all numbers that are not fractions take the height of the
+      marks. For the empty set take $1$ at the fractions and $0$ elsewhere.
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/MarksEverywhere.lean
+      declaration: Arche.Drills.Items.MarksEverywhere.possible_calm_points
+      scope: To be written.
+- name: law
+  title: What a law forces
+  show: 2
+  place: after the wild shop
+  note: '*Use the law twice.* Once to move from one point to another, and once to go from a window to a smaller one.'
+  items:
+  - id: dev.ana.cont.continuous-at-irrationals.marks-everywhere/which-force-multiplication
+    marks: {purpose: one-calm-point, capability: recognise, about: [ana.cont.additive, ana.cont.false-additive], needs: [],
+      world: real line, load: 2, belief: 'If the function is right at all fractions, it is right everywhere.'}
+    form: choice
+    many: true
+    question: A function on the line satisfies $f(x + y) = f(x) + f(y)$ for all $x$ and $y$. Which further conditions, each
+      taken alone, force $f(x) = x f(1)$ for all $x$?
+    options:
+    - $f$ is continuous at $100$.
+    - $f(x) \ge 0$ for all $x$ between $3$ and $4$.
+    - $f(r) = r f(1)$ for every fraction $r$.
+    - $|f(x)| \le 1$ for all $x$ with $|x| < \tfrac1{1000}$.
+    notes:
+    - ''
+    - Is $-f$ bounded above?
+    - Does this follow from the law?
+    - ''
+    answer:
+    - 0
+    - 1
+    - 3
+    explanation: Each of the three gives a window around $0$ with a finite spread, and then the oscillation is $0$ everywhere.
+      That $f(r) = r f(1)$ for all fractions $r$ follows from the law alone, so it says nothing new, and there are wild
+      functions with the law.
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/MarksEverywhere.lean
+      declaration: Arche.Drills.Items.MarksEverywhere.which_force_multiplication
+      scope: To be written.
+  - id: dev.ana.cont.continuous-at-irrationals.marks-everywhere/wild-prices
+    marks: {purpose: law-decides-fraction-combinations, capability: apply, about: [ana.cont.false-additive], needs: [],
+      world: square roots, load: 2, belief: 'The function respects products, too.'}
+    form: numbers
+    question: Let $f$ satisfy $f(x + y) = f(x) + f(y)$ for all $x$ and $y$, with $f(1) = 1$ and $f(\sqrt2) = 0$. Find $f(3
+      + 2\sqrt2)$, $f\!\left(\tfrac1{\sqrt2}\right)$ and $f\!\left(\tfrac1{\sqrt2 - 1}\right)$.
+    rows:
+    - $f(3 + 2\sqrt2)$
+    - $f\!\left(\tfrac1{\sqrt2}\right)$
+    - $f\!\left(\tfrac1{\sqrt2 - 1}\right)$
+    answer:
+    - 3
+    - 0
+    - 1
+    explanation: For fractions $r$ and $s$ we have $f(r + s\sqrt2) = r f(1) + s f(\sqrt2) = r$. Here $\tfrac1{\sqrt2} =
+      \tfrac12\sqrt2$, and $\tfrac1{\sqrt2 - 1} = 1 + \sqrt2$.
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/MarksEverywhere.lean
+      declaration: Arche.Drills.Items.MarksEverywhere.wild_prices
+      scope: To be written.

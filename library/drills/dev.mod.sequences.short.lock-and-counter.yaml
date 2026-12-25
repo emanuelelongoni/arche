@@ -1,0 +1,175 @@
+owner: dev.mod.sequences.short.lock-and-counter
+piles:
+- name: short
+  title: From the ends to the middle
+  show: 2
+  place: after the two pauses on short sequences
+  note: '*Count over each point of the right end.* Over each element of $C$ lie as many elements of $B$ as $A$ has.'
+  items:
+  - id: dev.mod.sequences.short.lock-and-counter/find-the-size
+    marks: {purpose: sizes-in-short-sequences, capability: apply, about: [mod.sequences.short], needs: [], world: finite
+        groups, load: 1, belief: The size of the middle is the sum of the sizes.}
+    form: numbers
+    question: 'Let $0 \to A \to B \to C \to 0$ be a short exact sequence of commutative groups: $A \to B$ is injective,
+      $B \to C$ is surjective, and the second map sends exactly the values of the first to $0$. All are finite. Find the
+      number of elements.'
+    rows:
+    - '$|A| = 6$ and $|B| = 24$: find $|C|$'
+    - '$|A| = 5$ and $|C| = 7$: find $|B|$'
+    - '$B = \mathbb{Z}/30$, and the values of $A \to B$ are the multiples of $6$: find $|A|$'
+    answer:
+    - 4
+    - 35
+    - 5
+    explanation: Over each element of $C$ there lie $|A|$ elements of $B$, so $|B| = |A| \cdot |C|$. In the last case $A$
+      corresponds to $\{0, 6, 12, 18, 24\}$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/LockAndCounter.lean
+      declaration: Arche.Drills.Items.LockAndCounter.find_the_size
+      scope: In every short exact sequence of commutative groups the three missing numbers are 4, 35 and 5. Over each element
+        of C lie |A| elements of B, and |B| = |A||C|. In the last row the values of A → B are 0, 6, 12, 18, 24. Sequences
+        with the numbers of the three rows exist.
+  - id: dev.mod.sequences.short.lock-and-counter/possible-middles
+    marks: {purpose: sizes-in-short-sequences, capability: apply, about: [mod.sequences.short], needs: [], world: finite
+        groups, load: 2, belief: Every group of the right size can stand in the middle.}
+    form: choice
+    many: true
+    question: 'Let $0 \to A \to B \to C \to 0$ be a short exact sequence of commutative groups: $A \to B$ is injective,
+      $B \to C$ is surjective, and the second map sends exactly the values of the first to $0$. Let $A = \mathbb{Z}/2$ and
+      $C = \mathbb{Z}/4$. Which groups can stand in the place of $B$?'
+    options:
+    - $\mathbb{Z}/8$
+    - $\mathbb{Z}/2 \oplus \mathbb{Z}/4$
+    - $\mathbb{Z}/2 \oplus \mathbb{Z}/2 \oplus \mathbb{Z}/2$
+    - $\mathbb{Z}/6$
+    - $\mathbb{Z}/16$
+    notes:
+    - ''
+    - ''
+    - What is $2b$ in this group?
+    - Count the elements.
+    - Count the elements.
+    answer:
+    - 0
+    - 1
+    explanation: $B$ must have $8$ elements. In $\mathbb{Z}/8$ take $\{0, 4\}$, and in $\mathbb{Z}/2 \oplus \mathbb{Z}/4$
+      the first component. In $\mathbb{Z}/2 \oplus \mathbb{Z}/2 \oplus \mathbb{Z}/2$ we have $2b = 0$ for all $b$, and this
+      stays true in each quotient, but not in $\mathbb{Z}/4$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/LockAndCounter.lean
+      declaration: Arche.Drills.Items.LockAndCounter.possible_middles
+      scope: Z/8 and Z/2 ⊕ Z/4 can stand in the middle, with the parts named in the explanation, and the other three groups
+        cannot. Every group in the middle has 8 elements. In (Z/2)³ and in each of its quotients twice any element is 0,
+        and in Z/4 it is not.
+- name: carry
+  title: Look for the carry
+  show: 2
+  place: after the remark on carrying
+  note: '*Go round.* Add an element to itself until you are back at zero. Where the last digit is at zero for the first
+    time, look at the digit before it.'
+  items:
+  - id: dev.mod.sequences.short.lock-and-counter/steps-until-back
+    marks: {purpose: same-ends-different-middle, capability: apply, about: [mod.sequences.false-ends], needs: [], world: digits,
+      load: 1, belief: The same digits need the same number of steps.}
+    form: numbers
+    question: A counter shows $00$ to $99$ and adds modulo $100$. A lock shows two digits as well, but it adds each digit
+      for itself modulo $10$. Begin at $00$ and add the same position again and again. After how many steps are you back
+      at $00$ for the first time?
+    rows:
+    - the counter, adding $05$
+    - the lock, adding $05$
+    - the counter, adding $30$
+    - the lock, adding $25$
+    answer:
+    - 20
+    - 2
+    - 10
+    - 10
+    explanation: On the counter $20 \cdot 5 = 100$ and $10 \cdot 30 = 300$, and no smaller number of steps is enough. On
+      the lock the digit $5$ is back after $2$ steps. For $25$ the digit $2$ needs $5$ steps and the digit $5$ needs $2$,
+      so both are back after $10$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/LockAndCounter.lean
+      declaration: Arche.Drills.Items.LockAndCounter.steps_until_back
+      scope: The four numbers are the smallest positive numbers of steps after which one is back at 00. On one wheel the
+        digit 2 needs 5 steps and the digit 5 needs 2.
+  - id: dev.mod.sequences.short.lock-and-counter/where-is-the-carry
+    marks: {purpose: same-ends-different-middle, capability: recognise, about: [mod.sequences.false-ends], needs: [], world: remainders,
+      load: 1, belief: A sum of chosen elements is always chosen.}
+    form: choice
+    many: true
+    question: In $\mathbb{Z}/9$ the hours are put into three classes by their remainder modulo $3$. From the classes of
+      $0$, $1$, $2$ choose the hours $0$, $1$, $2$. For which sums of two chosen hours is the result in $\mathbb{Z}/9$ *not*
+      a chosen hour?
+    options:
+    - $1 + 1$
+    - $1 + 2$
+    - $2 + 2$
+    - $0 + 2$
+    notes:
+    - ''
+    - ''
+    - ''
+    - ''
+    answer:
+    - 1
+    - 2
+    explanation: $1 + 2 = 3$ lies in the class of $0$, but the chosen hour is $0$. $2 + 2 = 4$ lies in the class of $1$,
+      and the chosen one is $1$. In both cases the difference is $3$. The sums $1 + 1 = 2$ and $0 + 2 = 2$ are chosen.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/LockAndCounter.lean
+      declaration: Arche.Drills.Items.LockAndCounter.where_is_the_carry
+      scope: 1 + 2 and 2 + 2 are not chosen hours, 1 + 1 and 0 + 2 are. The sums 3 and 4 lie in the classes of 0 and 1,
+        and each differs by 3 from the chosen hour of its class.
+- name: cut
+  title: Cut it
+  show: 2
+  place: after the formula for dimensions
+  note: '*Go from one end to the other.* At each place find how much dies and how much goes on. What goes on is what dies
+    at the next place.'
+  items:
+  - id: dev.mod.sequences.short.lock-and-counter/find-the-missing-size
+    marks: {purpose: missing-size, capability: apply, about: [mod.sequences.splice], needs: [], world: finite groups, load: 2,
+      belief: The sizes on the two sides of a group add up.}
+    form: numbers
+    question: 'The arrows are linear maps, or maps that respect addition. The sequence is exact: at each place what arrives
+      is exactly what the next map sends to $0$. Find the missing number.'
+    rows:
+    - finite groups with $2$, $6$, $?$, $5$ elements in $0 \to M_1 \to M_2 \to M_3 \to M_4 \to 0$
+    - finite groups with $2$, $4$, $?$, $6$, $3$ elements in $0 \to M_1 \to \dots \to M_5 \to 0$
+    - vector spaces of dimensions $3$, $5$, $?$, $2$ in $0 \to V_1 \to V_2 \to V_3 \to V_4 \to 0$
+    answer:
+    - 15
+    - 4
+    - 4
+    explanation: 'In the first, $2$ elements die in the second group, so $6 : 2 = 3$ go on. These die in the third, and
+      $5$ go on: $3 \cdot 5 = 15$. In the second, $2$ elements go on from the second group, and $6 : 3 = 2$ must arrive
+      in the fourth, so the middle one has $2 \cdot 2 = 4$. For the dimensions $5 - 3 = 2$ goes on, and $2$ more must arrive:
+      $2 + 2 = 4$.'
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/LockAndCounter.lean
+      declaration: Arche.Drills.Items.LockAndCounter.find_the_missing_size
+      scope: In every exact sequence with the numbers of a row the missing number is 15, 4 and 4, for groups commutative
+        or not and for vector spaces over any field, with the steps of the explanation. Sequences with the numbers of the
+        three rows exist.
+  - id: dev.mod.sequences.short.lock-and-counter/injective-into-itself
+    marks: {purpose: missing-size, capability: recognise, about: [mod.sequences.splice], needs: [], world: any, load: 1,
+      belief: 'What a map from a module to itself does not kill, it reaches.'}
+    form: yesno
+    question: 'Let $f : M \to M$ be an injective linear map from a module to itself. Must it be surjective?'
+    answer: false
+    explanation: 'Take $M = \mathbb{Z}$ and $f(x) = 2x$. Only the even numbers are reached. If $M$ is finite, or a vector
+      space of finite dimension, the answer is yes: then the kernel and the quotient $M / f(M)$ have the same size or the
+      same dimension.'
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/LockAndCounter.lean
+      declaration: Arche.Drills.Items.LockAndCounter.injective_into_itself
+      scope: The map x ↦ 2x on the integers is linear and injective and not surjective, and its cokernel is Z/2. For a finite
+        module, and for a vector space of finite dimension, kernel and cokernel of every linear map to itself have the same
+        size or dimension, and an injective one is surjective.

@@ -1,0 +1,177 @@
+owner: dev.mod.sequences.short-five.not-yet-right
+piles:
+- name: squares
+  title: Two ways round
+  show: 2
+  place: after the pause on the two squares
+  note: '*Take one element and go both ways.* It is often enough to follow $1$, or the elements of a basis. If both ways
+    end at the same place, the square commutes.'
+  items:
+  - id: dev.mod.sequences.short-five.not-yet-right/the-missing-side
+    marks: {purpose: commuting-square, capability: apply, about: [mod.exact.sequence], needs: [], world: whole numbers,
+      load: 1, belief: Opposite sides of a square are equal.}
+    form: numbers
+    question: Four maps from $\mathbb{Z}$ to $\mathbb{Z}$ form a square. The upper one multiplies by the number $f$, the
+      lower one by $f'$, the left one by $\alpha$ and the right one by $\beta$. First right and then down shall give the
+      same as first down and then right. Find $\alpha$.
+    rows:
+    - $f = 2$, $f' = 6$, $\beta = 9$
+    - $f = 5$, $f' = 10$, $\beta = 4$
+    - $f = 4$, $f' = 2$, $\beta = 5$
+    answer:
+    - 3
+    - 2
+    - 10
+    explanation: 'First right and then down multiplies by $\beta f$, and first down and then right multiplies by $f'' \alpha$.
+      So $\alpha = \beta f : f''$. This is $18 : 6 = 3$, then $20 : 10 = 2$, then $20 : 2 = 10$.'
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/NotYetRight.lean
+      declaration: Arche.Drills.Items.NotYetRight.the_missing_side
+      scope: In each case the given number is the only whole number α for which the square commutes. In general the square
+        commutes exactly when βf = f'α.
+  - id: dev.mod.sequences.short-five.not-yet-right/which-fit-in-the-middle
+    marks: {purpose: commuting-square, capability: apply, about: [mod.sequences.eg-ladder], needs: [], world: the plane,
+      load: 1, belief: Only the identity fits between two identities.}
+    form: choice
+    many: true
+    question: Let $f(x) = (x, 0)$ and $g(x, y) = y$. Which linear maps $\beta$ from $\mathbb{R}^2$ to $\mathbb{R}^2$ satisfy
+      $\beta(f(x)) = f(x)$ for all $x$ and $g(\beta(b)) = g(b)$ for all $b$?
+    options:
+    - $\beta(x, y) = (x + y, y)$
+    - $\beta(x, y) = (x, y)$
+    - $\beta(x, y) = (x, 2y)$
+    - $\beta(x, y) = (x, x + y)$
+    - $\beta(x, y) = (x - 7y, y)$
+    notes:
+    - ''
+    - ''
+    - Look at the second entry.
+    - Follow $(1, 0)$.
+    - ''
+    answer:
+    - 0
+    - 1
+    - 4
+    explanation: The first condition says $\beta(x, 0) = (x, 0)$. The second says that the second entry stays. So $\beta(x,
+      y) = (x + ty, y)$ with any number $t$. The third map changes the second entry $1$ into $2$, and the fourth sends $(1,
+      0)$ to $(1, 1)$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/NotYetRight.lean
+      declaration: Arche.Drills.Items.NotYetRight.which_fit_in_the_middle
+      scope: All five maps are linear; the first, second and fifth satisfy both conditions and the other two do not. The
+        linear maps that satisfy both are exactly the maps (x, y) ↦ (x + ty, y) with a real number t.
+- name: chase
+  title: Follow the element
+  show: 2
+  place: after the theorem
+  note: '*One step, one reason.* Say at each step where the element is now, and which assumption has allowed the step. Assumptions
+    that you never name are not needed.'
+  items:
+  - id: dev.mod.sequences.short-five.not-yet-right/first-try-and-repair
+    marks: {purpose: diagram-chase, capability: apply, about: [mod.sequences.short-five], needs: [], world: the plane, load: 1,
+      belief: An error in the first equation spoils the second.}
+    form: numbers
+    question: Solve $4x + 3y = 10$, $2y = 4$. Begin with the second equation. Then try $x = 0$ and see how much is missing
+      in the first one.
+    rows:
+    - the value of $y$
+    - what is missing in the first equation if $x = 0$
+    - the value of $x$
+    answer:
+    - 2
+    - 4
+    - 1
+    explanation: From $2y = 4$ follows $y = 2$. With $x = 0$ the first equation gives $6$ in place of $10$, so $4$ is missing.
+      As $4x = 4$, we get $x = 1$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/NotYetRight.lean
+      declaration: Arche.Drills.Items.NotYetRight.first_try_and_repair
+      scope: The numbers 2, 4 and 1. The two equations have no other real solution, and with x = 0 and y = 2 the first one
+        gives 6 in place of 10.
+  - id: dev.mod.sequences.short-five.not-yet-right/what-is-not-needed
+    marks: {purpose: diagram-chase, capability: recognise, about: [mod.sequences.short-five], needs: [], world: any, load: 2,
+      belief: Every assumption of a theorem is needed.}
+    form: choice
+    many: true
+    question: Two rows $0 \to A \xrightarrow{f} B \xrightarrow{g} C \to 0$ and $0 \to A' \xrightarrow{f'} B' \xrightarrow{g'}
+      C' \to 0$ of linear maps are joined by linear maps $\alpha$, $\beta$, $\gamma$. If both rows are exact, both squares
+      commute, and $\alpha$ and $\gamma$ are injective, then $\beta$ is injective. Which of these assumptions can be left
+      out, even all of the chosen ones together?
+    options:
+    - the right square commutes
+    - $f$ is injective
+    - $g$ sends only elements of $f(A)$ to $0$
+    - $g$ is surjective
+    - $f'$ is injective
+    - $g'$ is surjective
+    notes:
+    - How else would you know $g(b) = 0$?
+    - ''
+    - Where does $b$ come from?
+    - ''
+    - How do you get from $f'(\alpha(a)) = 0$ to $\alpha(a) = 0$?
+    - ''
+    answer:
+    - 1
+    - 3
+    - 5
+    explanation: Let $\beta(b) = 0$. Then $\gamma(g(b)) = g'(\beta(b)) = 0$, so $g(b) = 0$. So $b = f(a)$. Then $f'(\alpha(a))
+      = \beta(f(a)) = 0$, so $\alpha(a) = 0$ and $a = 0$, and $b = f(0) = 0$. We have used the squares, that $g$ sends only
+      elements of $f(A)$ to $0$, and that $f'$, $\alpha$ and $\gamma$ are injective. Nobody has asked whether $f$ is injective
+      or whether $g$ and $g'$ are surjective.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/NotYetRight.lean
+      declaration: Arche.Drills.Items.NotYetRight.what_is_not_needed
+      scope: 'For left modules over any ring the theorem holds without the second, fourth and sixth options, all left out
+        together. A set of options can be left out exactly if it is contained in these three: for each of the others there
+        is an example, made of Z and 0, in which all other assumptions hold and β is not injective.'
+- name: ladder
+  title: Is there one, or many?
+  show: 2
+  place: after the remark on testing
+  note: '*Say where the generators go.* Then use both squares. Count what is left to choose. Sometimes nothing is left,
+    and sometimes there is no map at all.'
+  items:
+  - id: dev.mod.sequences.short-five.not-yet-right/count-the-middle-maps
+    marks: {purpose: middle-map, capability: apply, about: [mod.sequences.eg-ladder], needs: [], world: small groups, load: 2,
+      belief: The outer maps determine the middle one.}
+    form: numbers
+    question: 'Let $f : A \to B$ and $g : B \to C$ respect addition. Count the maps $\beta : B \to B$ that respect addition,
+      with $\beta(f(a)) = f(a)$ for all $a$ in $A$ and $g(\beta(b)) = g(b)$ for all $b$ in $B$.'
+    rows:
+    - $\mathbb{Z}/3 \to \mathbb{Z}/3 \oplus \mathbb{Z}/3 \to \mathbb{Z}/3$, $f(x) = (x, 0)$, $g(x, y) = y$
+    - $\mathbb{Z}/2 \to \mathbb{Z}/4 \to \mathbb{Z}/2$, $f(1) = 2$, $g(1) = 1$
+    - $\mathbb{Z}/4 \to \mathbb{Z}/12 \to \mathbb{Z}/3$, $f(1) = 3$, $g(1) = 1$
+    answer:
+    - 3
+    - 2
+    - 1
+    explanation: In the first, $\beta(x, y) = (x + ty, y)$ with $t = 0, 1, 2$. In the second $\beta(1)$ must be odd, and
+      both $1$ and $3$ are possible, since $2 \cdot 3 = 2$ in $\mathbb{Z}/4$. In the third let $\beta(1) = b$. Then $3b
+      = 3$, so $b$ has the remainder $1$ modulo $4$, and also modulo $3$. So $b = 1$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/NotYetRight.lean
+      declaration: Arche.Drills.Items.NotYetRight.count_the_middle_maps
+      scope: The numbers 3, 2 and 1, and which maps these are. In general, for a short exact sequence there are as many
+        such maps as additive maps from C to A.
+  - id: dev.mod.sequences.short-five.not-yet-right/zero-at-both-ends
+    marks: {purpose: middle-map, capability: recognise, about: [mod.sequences.eg-ladder], needs: [], world: any, load: 1,
+      belief: Nothing can be said about the middle.}
+    form: yesno
+    question: 'Let $A$ be a submodule of $B$, and let $\beta : B \to B$ be linear. Suppose that $\beta$ sends all of $A$
+      to $0$, and all of $B$ into $A$. Must $\beta(\beta(b)) = 0$ for all $b$ in $B$?'
+    answer: true
+    explanation: $\beta(b)$ lies in $A$, and $\beta$ sends $A$ to $0$. The conditions say that $\beta$ is zero on $A$ and
+      zero on the classes modulo $A$. So $\beta$ itself need not be zero, but doing it twice gives zero.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/NotYetRight.lean
+      declaration: Arche.Drills.Items.NotYetRight.zero_at_both_ends
+      scope: The answer is yes, for every submodule of every left module over any ring. That β maps B into A is proved to
+        mean that it is zero on the classes, and doubling on Z/4 with the submodule {0, 2} shows that β itself need not
+        be zero.

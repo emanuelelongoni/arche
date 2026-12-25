@@ -868,3 +868,86 @@ with Fig("pushed", 132) as f:
         poly(f, q, "wash"); poly(f, q, "l")
         for p, n, d in zip(q, "ABCD", ((-3, 16), (3, 16), (5, -8), (-5, -8))):
             f.dot(*p, "a"); label(f, p, f"_{n}_", *d)
+
+
+# ---------------------------------------------------------------- what if points and equations change places?
+page("dev.geo.infinity.duality.off-the-paper")
+
+
+def cross(a, b, c, d):
+    """The common point of the lines ab and cd."""
+    p, q = (b[0] - a[0], b[1] - a[1]), (d[0] - c[0], d[1] - c[1])
+    t = ((c[0] - a[0]) * q[1] - (c[1] - a[1]) * q[0]) / (p[0] * q[1] - p[1] * q[0])
+    return (a[0] + t * p[0], a[1] + t * p[1])
+
+
+def sheet(f, p, q, kind="l", box=(6, 6, 244, 164)):
+    """The part of the line pq on the sheet."""
+    ends = []
+    d = (q[0] - p[0], q[1] - p[1])
+    for i, v in ((0, box[0]), (0, box[2]), (1, box[1]), (1, box[3])):
+        if abs(d[i]) > 1e-9:
+            t = (v - p[i]) / d[i]; r = (p[0] + t * d[0], p[1] + t * d[1]); j = 1 - i
+            if box[j] - 1e-6 <= r[j] <= box[j + 2] + 1e-6:
+                ends.append(r)
+    f.line(*min(ends), *max(ends), kind)
+
+
+def border(f):
+    f.path("M6 6H244V164H6Z", "h")
+
+
+far, l0, m0, X = (330, 84), (20, 28), (20, 150), (38, 82)
+with Fig("off", 170) as f:
+    border(f); sheet(f, l0, far); sheet(f, m0, far); f.dot(*X, "b")
+    label(f, X, "_X_", -12, 0); f.text(120, 38, "_l_"); f.text(120, 142, "_m_")
+
+with Fig("paper", 170) as f:
+    border(f); sheet(f, l0, far); sheet(f, m0, far)
+    on = lambda a, b, x: mix((1 - (x - a[0]) / (b[0] - a[0]), a), ((x - a[0]) / (b[0] - a[0]), b))
+    b1, b2, c1, c2 = on(l0, far, 25.1), on(l0, far, 206.5), on(m0, far, 136.5), on(m0, far, 180.3)
+    H = cross(b1, c1, b2, c2); ob = on(X, b1, 50.4); oc = cross(H, ob, X, c1); G = cross(ob, b2, oc, c2)
+    assert abs((G[0] - X[0]) * (far[1] - X[1]) - (G[1] - X[1]) * (far[0] - X[0])) < 1e-6
+    for p, q in ((X, b1), (X, c1), (b1, c1), (b2, c2), (ob, oc), (ob, b2), (oc, c2)):
+        sheet(f, p, q, "h")
+    sheet(f, X, G)
+    for p in (b1, c1, b2, c2, H, ob, oc):
+        f.dot(*p, "a", 2.8)
+    f.dot(*G, "c"); f.dot(*X, "b"); label(f, X, "_X_", -14, 0)
+    f.text(120, 38, "_l_"); f.text(84, 130, "_m_")
+    for n, x, y in (("b", 52, 110), ("c", 80, 93), ("a", 78, 64), ("a′", 203, 92), ("o", 104, 154), ("b′", 122, 95), ("c′", 149, 46)):
+        f.text(x, y, f"_{n[0]}_" + n[1:], size=13)
+
+L, M, x1, x2, TALL = (26, 62), (224, 108), (72, 190), (156, 10), (6, 6, 244, 194)
+with Fig("short", 200) as f:
+    f.path("M6 6H244V194H6Z", "h"); sheet(f, x1, x2, box=TALL); f.dot(*L, "b"); f.dot(*M, "b")
+    label(f, L, "_L_", 0, -9); label(f, M, "_M_", 0, -9); f.text(162, 34, "_x_")
+
+with Fig("solution", 200) as f:
+    B, C = [cross(x1, x2, (0, y), (9, y)) for y in (151, 125.3)]
+    A, A2 = cross(B, L, C, M), (92.5, 95.9)
+    O = cross(A, A2, (60.1, 0), (60.1, 9)); B2, C2 = cross(O, B, L, A2), cross(O, C, M, A2); P = cross(B2, C2, x1, x2)
+    assert abs((M[0] - L[0]) * (P[1] - L[1]) - (M[1] - L[1]) * (P[0] - L[0])) < 1e-6
+    f.path("M6 6H244V194H6Z", "h"); sheet(f, x1, x2, box=TALL)
+    for ps in ((B, L, A), (C, M, A), (L, A2, B2), (M, A2, C2), (O, A, A2), (O, B, B2), (O, C, C2), (B2, C2, P)):
+        ps = sorted(ps); f.line(*ps[0], *ps[-1], "h")
+    assert all(math.dist(p, q) < 5 / 6 * math.dist(L, M) for t in ((B, L, A), (C, M, A), (L, A2, B2), (M, A2, C2), (O, A, A2), (O, B, B2), (O, C, C2), (B2, C2, P)) for p in t for q in t)
+    f.path(f"M{L[0]} {L[1]}L{M[0]} {M[1]}", "h", ' stroke-dasharray="1 5"')
+    for q, n, d in ((B, "B", (6, 18)), (C, "C", (13, 9)), (A, "A", (-12, 3)), (A2, "A′", (3, -9)), (O, "O", (-11, 9)), (B2, "B′", (11, 12)), (C2, "C′", (6, -8)), (L, "L", (0, -9)), (M, "M", (11, -5)), (P, "", (0, 0))):
+        f.dot(*q, "b" if n in ("L", "M") else "a" if n else "c", 3.2)
+        if n:
+            label(f, q, f"_{n[0]}_" + n[1:], *d)
+
+with Fig("desargues", 200) as f:
+    O, A, B, C = (60.4, 34.8), (98.8, 162.8), (40.2, 148.2), (149.9, 105.9)
+    k = lambda p, q: math.dist(O, q) / math.dist(O, p)
+    A2, B2, C2 = [mix((1 - k(p, q), O), (k(p, q), p)) for p, q in ((A, (80.8, 102.6)), (B, (53.3, 74.7)), (C, (119.8, 82)))]
+    P, Q, R = cross(B, C, B2, C2), cross(C, A, C2, A2), cross(A, B, A2, B2)
+    assert abs((Q[0] - P[0]) * (R[1] - P[1]) - (Q[1] - P[1]) * (R[0] - P[0])) < 1e-6
+    poly(f, (A, B, C), "wash"); poly(f, (A2, B2, C2), "wash")
+    for ps in ((O, A2, A), (O, B2, B), (O, C2, C), (P, Q, R)):
+        ps = sorted(ps); f.line(*ps[0], *ps[-1], "h")
+    for ps in ((A, B, R), (A2, B2, R), (B, C, P), (B2, C2, P), (C, A, Q), (C2, A2, Q)):
+        ps = sorted(ps); f.line(*ps[0], *ps[-1])
+    for q, n, d, c in ((O, "O", (0, -9), "c"), (A, "A", (-3, 19), "a"), (B, "B", (-11, 6), "a"), (C, "C", (7, 18), "a"), (A2, "A′", (-10, 16), "a"), (B2, "B′", (-14, 2), "a"), (C2, "C′", (2, -9), "a"), (P, "P", (12, 2), "b"), (Q, "Q", (12, 2), "b"), (R, "R", (12, 6), "b")):
+        f.dot(*q, c, 3.2); label(f, q, f"_{n[0]}_" + n[1:], *d)

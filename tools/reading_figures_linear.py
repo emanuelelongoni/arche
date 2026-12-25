@@ -152,3 +152,54 @@ if reading("dev.lin.spaces.span.what-is-reached"):
         f.dot(*o, "a", 3.4)
         f.text(o[0] + s, o[1] + 20, "_w_"); f.text(o[0] - 14, o[1] - s + 5, "_x_"); f.text(o[0] + s + 14, o[1] - s + 12, "_w_ + _x_", "start")
         f.text(226, 145, "_W_"); f.text(74, 20, "_X_"); f.text(50, 154, "_U_")
+
+
+if reading("dev.lin.spaces.solutions.one-and-all"):
+    # The pond that doubles and loses 100, begun with 101, 100 and 99.
+    with Fig("fish", 190) as f:
+        X, Y = (lambda n: 34 + 25 * n), (lambda a: 158 - .54 * a)
+        f.line(28, Y(0), 246, Y(0), "h")
+        for c, k in ((1, "b"), (0, "a"), (-1, "c")):
+            a, pts = 100 + c, []
+            for n in range(8):
+                assert a == 100 + c * 2 ** n
+                pts.append((X(n), Y(max(a, 0))))
+                a = 2 * a - 100
+            f.path("M" + "L".join(f"{n1(x)} {n1(y)}" for x, y in pts), "h")
+            for x, y in pts:
+                f.dot(x, y, k, 3.6)
+        for n in (0, 7):
+            f.text(X(n), Y(0) + 18, str(n))
+        f.text(X(3.5), Y(0) + 18, "years", size=12)
+        f.text(X(5) + 6, Y(166), "from 101", "end", 12); f.text(X(7) + 8, Y(100) + 5, "100", "start", 12); f.text(X(4.6), Y(30), "from 99", "end", 12)
+
+    # A map from the plane to a line: the solutions for each value lie on parallels.
+    with Fig("parallel", 200) as f:
+        d, s = (96, 28), 30
+        for k in range(-1, 3):
+            y0 = 96 - k * s
+            f.line(118 - d[0], y0 + d[1], 118 + d[0], y0 - d[1], "l" if k == 0 else "h")
+            if k:
+                x = -40 + 26 * k
+                f.dot(118 + x, y0 - x * d[1] / d[0], "b", 4)
+        f.dot(118, 96, "a", 4.4); f.text(118, 117, "0")
+        f.text(220, 72, "ker _T_", "start", 12)
+        f.text(128, 168, "every parallel is the set of", size=12); f.text(128, 184, "solutions for one right side", size=12)
+
+    # ln|x| and the same with another constant to the right of 0.
+    with Fig("pieces", 176) as f:
+        P = lambda x, y: (128 + 36 * x, 92 - 26 * y)
+        f.line(12, 92, 244, 92, "h"); f.line(128, 10, 128, 166, "h")
+        def curve(sign, c, k):
+            xs = [math.exp(-2.6 + c * 0 + i * (math.log(3.1) + 2.6) / 60) for i in range(61)]
+            f.path("M" + "L".join("{} {}".format(*map(n1, P(sign * x, math.log(x) + c))) for x in xs if -2.8 < math.log(x) + c < 3), k)
+        curve(-1, 0, "l"); curve(1, 0, "l"); curve(1, 1.4, "h")
+        f.text(20, 58, "ln |_x_|", "start", 12); f.text(196, 82, "ln |_x_|", "start", 12); f.text(150, 28, "ln |_x_| + _C_", "start", 12)
+
+    # The hours with 4x = 8 on a clock with twelve hours.
+    with Fig("clock", 178) as f:
+        P = lambda k, r: (128 + r * math.sin(math.pi * k / 6), 88 - r * math.cos(math.pi * k / 6))
+        f.raw('<circle class="h" fill="none" cx="128" cy="88" r="62"/>')
+        for k in range(12):
+            f.dot(*P(k, 62), "a" if 4 * k % 12 == 8 else "b" if 4 * k % 12 == 0 else "c", 5.2 if 4 * k % 12 in (0, 8) else 3)
+            f.text(P(k, 78)[0], P(k, 78)[1] + 5, str(k), size=12.5)

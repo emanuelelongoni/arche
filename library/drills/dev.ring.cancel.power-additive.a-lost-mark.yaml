@@ -1,0 +1,147 @@
+owner: dev.ring.cancel.power-additive.a-lost-mark
+piles:
+- name: clocks
+  title: Try it
+  show: 2
+  place: before "The numbers in the middle"
+  note: '*Begin with the simplest elements.* The sum of one and one already excludes many cases. For the others look at
+    what is left when one multiplies out.'
+  items:
+  - id: dev.ring.cancel.power-additive.a-lost-mark/cubes-on-clocks
+    marks: {purpose: test-on-a-clock, capability: apply, about: [ring.cancel.power-additive], needs: [], world: clocks,
+      load: 1, belief: The number of hours has to be a prime.}
+    form: choice
+    many: true
+    question: For which of these clocks is $(a + b)^3 = a^3 + b^3$ for all hours $a$ and $b$? (On the clock with $m$ hours
+      one adds and multiplies the numbers $0$ to $m - 1$ and keeps the remainder on division by $m$.)
+    options:
+    - the clock with $2$ hours
+    - the clock with $3$ hours
+    - the clock with $4$ hours
+    - the clock with $5$ hours
+    - the clock with $6$ hours
+    - the clock with $9$ hours
+    answer:
+    - 0
+    - 1
+    - 4
+    explanation: 'For $a = b = 1$ the formula says $8 = 2$, so $6$ has to be $0$ on the clock. This leaves $2$, $3$ and
+      $6$ hours. There it holds: the difference of both sides is $3ab(a + b)$, and one of $a$, $b$ and $a + b$ is even.
+      So the difference is a multiple of $6$.'
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/ALostMark.lean
+      declaration: Arche.Drills.Items.ALostMark.cubes_on_clocks
+      scope: 'Proved for all numbers m of hours: the formula for cubes holds for all hours exactly if m divides 6. So among
+        the six clocks it holds with 2, 3 and 6 hours only. Also proved: the reasons in the explanation, for a = b = 1 and
+        with the difference 3ab(a + b).'
+  - id: dev.ring.cancel.power-additive.a-lost-mark/middle-remainders
+    marks: {purpose: numbers-in-the-middle, capability: recognise, about: [ring.characteristic.middle], needs: [], world: Pascal,
+      load: 1}
+    form: numbers
+    question: Find the remainders of these binomial coefficients. (The number $\binom nk$ is the coefficient of $X^k$ in
+      $(1 + X)^n$.)
+    rows:
+    - $\binom73$ on division by $7$
+    - $\binom62$ on division by $6$
+    - $\binom84$ on division by $4$
+    - $\binom93$ on division by $9$
+    answer:
+    - 0
+    - 3
+    - 2
+    - 3
+    explanation: We have $\binom73 = 35$, $\binom62 = 15$, $\binom84 = 70$ and $\binom93 = 84$. So $7$ divides the first
+      of them, but $6$, $8$ and $9$ do not divide the numbers that are taken here from their rows.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/ALostMark.lean
+      declaration: Arche.Drills.Items.ALostMark.middle_remainders
+      scope: 'Proved: the remainders are 0, 3, 2 and 3. Also proved: the four binomial coefficients, that a prime p divides
+        those in the middle of its row, and that 6, 8 and 9 do not divide the given ones in theirs.'
+- name: laws
+  title: Which are laws?
+  show: 3
+  place: before "Whole proof"
+  note: '*Write the exponent with the prime.* If the characteristic is a prime $p$, then $p$-th powers can be pulled into
+    a sum, again and again. What remains of the exponent has to be multiplied out as usual.'
+  items:
+  - id: dev.ring.cancel.power-additive.a-lost-mark/characteristic-five
+    marks: {purpose: use-the-law, capability: explain, about: [ring.characteristic.additive-power, ring.characteristic.prime-power],
+      needs: [], world: characteristic five, load: 2, belief: Every multiple of the characteristic will do as an exponent.}
+    form: choice
+    many: true
+    question: Which formulas hold for all elements $a$ and $b$ of every commutative ring of characteristic $5$? (A ring
+      has characteristic $m \ge 1$ if $m$ is the least number of ones whose sum is $0$.)
+    options:
+    - $(a + b)^5 = a^5 + b^5$
+    - $(a - b)^5 = a^5 - b^5$
+    - $(a + b)^{25} = a^{25} + b^{25}$
+    - $(a + b)^{10} = a^{10} + b^{10}$
+    - $(a + b)^4 = a^4 + b^4$
+    answer:
+    - 0
+    - 1
+    - 2
+    explanation: 'With $-b$ in place of $b$, and $(-1)^5 = -1$, the first formula gives the second. Taking fifth powers
+      twice gives the third. For the fourth, $(a + b)^{10} = (a^5 + b^5)^2 = a^{10} + 2a^5b^5 + b^{10}$, and in the polynomials
+      with coefficients from the clock with five hours the middle term is not $0$ for $a = X$ and $b = 1$. For the last
+      take $a = b = 1$: $2^4 = 16$ is $1$ on the clock with five hours, and not $2$.'
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/ALostMark.lean
+      declaration: Arche.Drills.Items.ALostMark.characteristic_five
+      scope: 'Proved for all commutative rings of characteristic 5: the first three formulas hold. The fourth is refuted
+        by X and 1 in the polynomials over the clock with 5 hours, the last by a = b = 1 on this clock.'
+  - id: dev.ring.cancel.power-additive.a-lost-mark/odd-numbers-in-rows
+    marks: {purpose: use-the-law, capability: apply, about: [ring.characteristic.prime-power], needs: [], world: Pascal,
+      load: 2}
+    form: numbers
+    question: The $n$-th row of Pascal's triangle consists of the coefficients of $(1 + X)^n$. How many odd numbers are
+      in the row? Calculate with coefficients $0$ and $1$, where $1 + 1 = 0$.
+    rows:
+    - $n = 16$
+    - $n = 10$
+    - $n = 7$
+    answer:
+    - 2
+    - 4
+    - 8
+    explanation: With such coefficients $(1 + X)^{16} = 1 + X^{16}$, which has two terms. Next $(1 + X)^{10} = (1 + X)^8(1
+      + X)^2 = (1 + X^8)(1 + X^2)$ has four terms. And $(1 + X)^7 = (1 + X^4)(1 + X^2)(1 + X)$ has eight. In general one
+      writes $n$ as a sum of different powers of $2$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/ALostMark.lean
+      declaration: Arche.Drills.Items.ALostMark.odd_numbers_in_rows
+      scope: 'Proved: the rows 16, 10 and 7 contain 2, 4 and 8 odd numbers. Also proved: the products in the explanation,
+        and that for a sum n of different powers 2^i the power (1 + X)^n is the product of the 1 + X^(2^i).'
+  - id: dev.ring.cancel.power-additive.a-lost-mark/law-or-accident
+    marks: {purpose: law-or-accident, capability: recognise, about: [ring.cancel.power-additive], needs: [], world: pairs,
+      load: 2, belief: What holds on the clock with $m$ hours holds in characteristic $m$.}
+    form: choice
+    many: true
+    question: For which pairs is $(a + b)^n = a^n + b^n$ true for all elements of all commutative rings of characteristic
+      $m$? (A ring has characteristic $m \ge 1$ if $m$ is the least number of ones whose sum is $0$.)
+    options:
+    - $m = 4$ and $n = 4$
+    - $m = 7$ and $n = 49$
+    - $m = 6$ and $n = 3$
+    - $m = 2$ and $n = 8$
+    - $m = 5$ and $n = 9$
+    - $m = 9$ and $n = 27$
+    answer:
+    - 1
+    - 3
+    explanation: For $m, n \ge 2$ it is a law exactly if $m$ is a prime and $n$ is a power of it, as for $49 = 7^2$ and
+      $8 = 2^3$. On the clock with $6$ hours the formula does hold for $n = 3$, since there every hour is its own cube.
+      But it fails for polynomials over this clock. In the same way it holds on the clock with $5$ hours for $n = 9$, because
+      $a^5 = a$ there, and hence $a^9 = a$. But in the polynomials $(X + 1)^9$ has the coefficient $9$ at $X$, and this
+      is not $0$ in characteristic $5$. For $m = n = 4$ and for $m = 9$, $n = 27$ the formula fails for $a = b = 1$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/ALostMark.lean
+      declaration: Arche.Drills.Items.ALostMark.law_or_accident
+      scope: 'Proved: exactly the pairs m = 7, n = 49 and m = 2, n = 8 give a law, and for m, n >= 2 it is a law exactly
+        if m is a prime and n a power of it. Also proved: what the explanation says about the clocks with 5 and 6 hours,
+        the polynomials, and m = n = 4.'

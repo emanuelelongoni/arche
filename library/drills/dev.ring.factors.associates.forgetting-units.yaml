@@ -1,0 +1,203 @@
+owner: dev.ring.factors.associates.forgetting-units
+piles:
+- name: units
+  title: Find the unit
+  show: 3
+  place: before "Each divides the other"
+  note: '*Divide one by the other.* If the quotient lies in the ring and has an inverse there, the two are the same up to
+    a unit. If not, try the other factor. If no pairing works, the factorisations are different.'
+  items:
+  - id: dev.ring.factors.associates.forgetting-units/which-are-units
+    marks: {purpose: recognise-units, capability: recognise, about: [ring.factors.domain-strong], needs: [], world: a +
+        b√2, load: 1, belief: The units are $1$ and $-1$.}
+    form: choice
+    many: true
+    question: Which of these are units among the numbers $a + b\sqrt2$ with integers $a$ and $b$? (A *unit* of a ring is
+      an element with an inverse in this ring.)
+    options:
+    - $1 + \sqrt2$
+    - $2 + \sqrt2$
+    - $7 + 5\sqrt2$
+    - $3$
+    - $17 - 12\sqrt2$
+    - $2 - 2\sqrt2$
+    answer:
+    - 0
+    - 2
+    - 4
+    explanation: If $x = a + b\sqrt2$ has an inverse $y$, then $a^2 - 2b^2$ divides $1$, because this number respects products.
+      The values are $-1$, $2$, $-1$, $9$, $1$ and $-4$. If the value is $1$ or $-1$, then $a - b\sqrt2$ is an inverse,
+      up to the sign.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/ForgettingUnits.lean
+      declaration: Arche.Drills.Items.ForgettingUnits.which_are_units
+      scope: 'Proved for each of the six numbers whether it is a unit of the ring of the numbers a + b sqrt 2. Also proved:
+        a^2 - 2b^2 respects products, divides 1 for a unit and has the six values given, and if it is 1 or -1, then a -
+        b sqrt 2 is an inverse up to the sign.'
+  - id: dev.ring.factors.associates.forgetting-units/unit-between
+    marks: {purpose: find-the-unit, capability: apply, about: [ring.factors.domain-strong], needs: [], world: a + b√2, load: 1}
+    form: numbers
+    question: Among the numbers $a + b\sqrt2$ with integers $a$ and $b$ we have $2 = \sqrt2 \cdot \sqrt2 = (2 + \sqrt2)(2
+      - \sqrt2)$. Find $u = a + b\sqrt2$ with $2 + \sqrt2 = \sqrt2\,u$ and $v = c + d\sqrt2$ with $2 - \sqrt2 = \sqrt2\,v$.
+    rows:
+    - $a$
+    - $b$
+    - $c$
+    - $d$
+    answer:
+    - 1
+    - 1
+    - -1
+    - 1
+    explanation: 'Divide by $\sqrt2$: $u = \sqrt2 + 1$ and $v = \sqrt2 - 1$. As $uv = 2 - 1 = 1$, both are units, and the
+      two factorisations are the same.'
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/ForgettingUnits.lean
+      declaration: Arche.Drills.Items.ForgettingUnits.unit_between
+      scope: 'Proved: both products are 2, the equations for u and v hold with integers a, b, c, d exactly for 1, 1, -1,
+        1, and uv = 1, so both are units.'
+  - id: dev.ring.factors.associates.forgetting-units/five-in-disguise
+    marks: {purpose: compare-factorisations, capability: apply, about: [ring.factors.associates], needs: [], world: a +
+        bi, load: 2, belief: Different factors mean a different factorisation.}
+    form: choice
+    many: true
+    question: Among the numbers $a + bi$ with integers $a$ and $b$, where $i^2 = -1$, the units are $1, -1, i, -i$. We have
+      $5 = (2 + i)(2 - i)$. Which of these products are also $5$, with two factors that cannot be split, except by taking
+      off a unit?
+    options:
+    - $(1 + 2i)(1 - 2i)$
+    - $(-2 - i)(-2 + i)$
+    - $(-1)(-5)$
+    - $(2i - 1)(-1 - 2i)$
+    - $(2 + i)(2 + i)$
+    answer:
+    - 0
+    - 1
+    - 3
+    explanation: We have $1 + 2i = i(2 - i)$ and $1 - 2i = -i(2 + i)$, so the first product is the known one in disguise.
+      In the second both factors have changed the sign. In the fourth $2i - 1 = i(2 + i)$ and $-1 - 2i = -i(2 - i)$. The
+      third is $5$ too, but a unit comes off and $5$ itself can be split. The last one is $(2 + i)^2 = 3 + 4i$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/ForgettingUnits.lean
+      declaration: Arche.Drills.Items.ForgettingUnits.five_in_disguise
+      scope: 'Proved for each of the five products whether it is 5 with two irreducible factors, and why the third and the
+        last fail. Also proved: the units are 1, -1, i, -i, the last product is 3 + 4i, and the factors are units times
+        2 + i and 2 - i as the explanation says.'
+- name: ideals
+  title: Multiples instead of elements
+  show: 4
+  place: before "Whole proof"
+  note: '*Which set is larger?* Test with one element: if the generator of one set lies in the other set, then so do all
+    its multiples.'
+  items:
+  - id: dev.ring.factors.associates.forgetting-units/inclusions
+    marks: {purpose: inclusion-is-divisibility, capability: recognise, about: [ring.ideals.divides], needs: [], world: integers,
+      load: 1, belief: The larger number has the larger set of multiples.}
+    form: choice
+    many: true
+    question: We work with the integers. Write $(a)$ for the set of all multiples of $a$. Which statements are true?
+    options:
+    - $(12) \subseteq (3)$
+    - $(3) \subseteq (12)$
+    - $(5) = (-5)$
+    - $(0) \subseteq (7)$
+    - $(4) \subseteq (6)$
+    - $(35) \subseteq (1)$
+    answer:
+    - 0
+    - 2
+    - 3
+    - 5
+    explanation: $(b)$ lies in $(a)$ exactly if $a$ divides $b$. Now $3$ divides $12$, and $12$ does not divide $3$. $5$
+      and $-5$ have the same multiples. $7$ divides $0$. $6$ does not divide $4$. And $1$ divides everything.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/ForgettingUnits.lean
+      declaration: Arche.Drills.Items.ForgettingUnits.inclusions
+      scope: 'Proved for each of the six statements whether it is true, with (a) as the set of all multiples of a. Also
+        proved for all integers: (b) lies in (a) exactly if a divides b.'
+  - id: dev.ring.factors.associates.forgetting-units/same-multiples
+    marks: {purpose: inclusion-is-divisibility, capability: apply, about: [ring.ideals.divides, ring.factors.associates],
+      needs: [], world: Z/12, load: 2, belief: Only $a$ and $-a$ have the same multiples.}
+    form: choice
+    many: true
+    question: On the clock with $12$ hours one adds and multiplies the numbers $0$ to $11$ and keeps the remainder on division
+      by $12$. Which pairs of hours have the same multiples?
+    options:
+    - $3$ and $9$
+    - $4$ and $8$
+    - $2$ and $10$
+    - $2$ and $6$
+    - $1$ and $7$
+    - $4$ and $6$
+    answer:
+    - 0
+    - 1
+    - 2
+    - 4
+    explanation: $9 = 3 \cdot 3$ and $3 = 3 \cdot 9$, since $27$ leaves $3$. In the same way $8 = 2 \cdot 4$ and $4 = 2
+      \cdot 8$, and $10 = 5 \cdot 2$ and $2 = 5 \cdot 10$. Both $1$ and $7$ are units, so all hours are multiples of each.
+      The multiples of $6$ are $0$ and $6$, so $2$ and $4$ are not among them.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/ForgettingUnits.lean
+      declaration: Arche.Drills.Items.ForgettingUnits.same_multiples
+      scope: 'Proved for each of the six pairs whether the two hours have the same multiples. Also proved: the calculations
+        of the explanation, that 1 and 7 are units with all hours as multiples, and that the multiples of 6 are 0 and 6.'
+  - id: dev.ring.factors.associates.forgetting-units/what-follows
+    marks: {purpose: when-may-one-cancel, capability: explain, about: [ring.factors.domain-strong], needs: [], world: any,
+      load: 2, belief: Elements that divide each other are equal.}
+    form: choice
+    many: true
+    question: Let $a \ne 0$ be an element of an integral domain, and let $b = sa$ and $a = tb$. Write $(a)$ for the set
+      of all multiples of $a$. Which statements follow?
+    options:
+    - $ts = 1$
+    - $s$ is a unit.
+    - $a = b$
+    - $(a) = (b)$
+    - $s$ would be a unit in every commutative ring, also with zero divisors.
+    answer:
+    - 0
+    - 1
+    - 3
+    explanation: We have $a = tsa$. As $a \ne 0$ can be cancelled, $ts = 1$. So $s$ is a unit, and $a$ and $b$ have the
+      same multiples. For $a = 1$ and $b = -1$ among the integers $s = -1$. And among the continuous functions on an interval,
+      where there are zero divisors, two functions can divide each other although no unit leads from one to the other.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/ForgettingUnits.lean
+      declaration: Arche.Drills.Items.ForgettingUnits.what_follows
+      scope: 'Proved for every integral domain: ts = 1, s is a unit and (a) = (b). The integers 1 and -1 refute a = b. Two
+        continuous functions on the interval from 0 to 3 that divide each other show that s need not be a unit in a ring
+        with zero divisors, and that no unit at all leads from one to the other.'
+  - id: dev.ring.factors.associates.forgetting-units/proper-inclusion
+    marks: {purpose: inclusion-is-divisibility, capability: apply, about: [ring.factors.proper], needs: [], world: a + b√2,
+      load: 3, belief: Every number that looks smaller is a proper divisor.}
+    form: choice
+    many: true
+    question: Among the numbers $a + b\sqrt2$ with integers $a$ and $b$, which sets of multiples contain the multiples of
+      $7$, are not equal to them, and are not the whole ring? (Write $(a)$ for the set of all multiples of $a$.)
+    options:
+    - $(3 + \sqrt2)$
+    - $(1 + \sqrt2)$
+    - $(7 + 7\sqrt2)$
+    - $(5 - 3\sqrt2)$
+    - $(\sqrt2)$
+    answer:
+    - 0
+    - 3
+    explanation: We look for divisors of $7$ that are neither units nor $7$ times a unit. We have $7 = (3 + \sqrt2)(3 -
+      \sqrt2) = (5 + 3\sqrt2)(5 - 3\sqrt2)$, and these factors are no units, since $a^2 - 2b^2 = 7$ for each of them. But
+      $1 + \sqrt2$ is a unit, so its multiples are the whole ring. $7 + 7\sqrt2$ is $7$ times this unit. And $\sqrt2$ does
+      not divide $7$, since $\tfrac7{\sqrt2} = \tfrac72\sqrt2$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/ForgettingUnits.lean
+      declaration: Arche.Drills.Items.ForgettingUnits.proper_inclusion
+      scope: 'Proved for each of the five numbers whether its multiples contain those of 7, are not equal to them and are
+        not the whole ring. Also proved: these are the divisors of 7 that are neither units nor 7 times a unit, and the
+        products, the values 7 and the reasons for the three wrong options.'

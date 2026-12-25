@@ -1,0 +1,211 @@
+owner: dev.ana.cont.extreme.fastest-kilometre
+piles:
+- name: best
+  title: Is there a best one?
+  show: 3
+  place: after the three conditions
+  note: '*Follow the better ones.* Do not ask first whether the interval has its ends. Ask where better and better points
+    go, and whether the function is defined and continuous there.'
+  items:
+  - id: dev.ana.cont.extreme.fastest-kilometre/which-have-a-largest-value
+    marks: {purpose: find-where-the-best-ones-go, capability: recognise, about: [ana.cont.extreme], needs: [], world: real
+        line, load: 2, belief: Without a closed bounded interval there is no largest value.}
+    form: choice
+    many: true
+    question: Which of these functions have a largest value?
+    options:
+    - $x^2$ for $-1 \le x < 2$
+    - $1 - x^2$ for $-1 < x < 1$
+    - $\tfrac1x$ for $x \ge 1$
+    - $\tfrac1x$ for $0 < x \le 1$
+    notes:
+    - Where would the value be $4$?
+    - ''
+    - ''
+    - What happens near $0$?
+    answer:
+    - 1
+    - 2
+    explanation: The first comes as close to $4$ as one likes and is never $4$. The second is $1$ at $0$, and nowhere larger.
+      The third is $1$ at $1$ and less everywhere else. The fourth has no upper bound. So a largest value may exist although
+      an end is missing or the domain is not bounded. But it is certain beforehand only for a continuous function on an
+      interval that is bounded and has its ends.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/FastestKilometre.lean
+      declaration: Arche.Drills.Items.FastestKilometre.which_have_a_largest_value
+      scope: 'The first and the fourth function have no largest value, the second and the third have one. Also proved: the
+        first is less than 4 and as close to 4 as one likes, the second is 1 at 0 and never larger, the third is 1 at 1
+        and less elsewhere, the fourth has no upper bound.'
+  - id: dev.ana.cont.extreme.fastest-kilometre/proof-without-an-end
+    marks: {purpose: where-the-ends-enter, capability: explain, about: [ana.cont.extreme, ana.cont.false-uniform-open],
+      needs: [], world: real line, load: 2, belief: On a set without its end the points of a sequence have no convergent
+        subsequence.}
+    form: fault
+    question: Let $f(x) = \tfrac1x$ on the set of all $x$ with $0 < x \le 1$. This function is continuous, but it has no
+      upper bound. Which is the first line of this proof that does not follow?
+    lines:
+    - Suppose that $f$ has no upper bound. Then for every $n \ge 1$ there is a point $x_n$ of the set with $f(x_n) > n$.
+    - All $x_n$ lie between $0$ and $1$. So a subsequence $x_{n_1}, x_{n_2}, \dots$ converges to some real number $x$.
+    - The limit satisfies $0 \le x \le 1$.
+    - Since $f$ is continuous, the values $f(x_{n_1}), f(x_{n_2}), \dots$ converge to $f(x)$.
+    - A convergent sequence is bounded, but $f(x_{n_k}) > n_k$. This is a contradiction, so $f$ has an upper bound.
+    answer: 3
+    explanation: 'The limit $x$ may be $0$, and there $f$ is not defined. In fact $f(x_n) > n$ means $x_n < \tfrac1n$, so
+      it *is* $0$. Up to the third line everything is right: a bounded sequence has a convergent subsequence, and its limit
+      is at least $0$ and at most $1$. For an interval with both ends the fourth line would be right as well.'
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/FastestKilometre.lean
+      declaration: Arche.Drills.Items.FastestKilometre.proof_without_an_end
+      scope: 'The function is continuous and has no upper bound. Lines 1, 2, 3 and 5 are proved for all functions and sequences
+        that they speak of. Line 4 fails: points x_n as in line 1 exist, and for all such points x_n < 1/n, every convergent
+        subsequence has the limit 0, outside the set, and its values converge to no number. On an interval with both ends
+        line 4 is right.'
+  - id: dev.ana.cont.extreme.fastest-kilometre/positive-everywhere
+    marks: {purpose: use-that-the-best-is-reached, capability: apply, about: [ana.cont.extreme], needs: [], world: real
+        line, load: 2, belief: Positive values may come as close to $0$ as they like.}
+    form: choice
+    many: true
+    question: A function $f$ is continuous on $[0, 1]$, the interval with its ends, and all its values are positive. What
+      is certain?
+    options:
+    - There is a number $c > 0$ with $f(x) \ge c$ for all $x$.
+    - The function $\tfrac1f$ is bounded.
+    - $f$ has a largest value.
+    - $f$ takes its largest value at only one point.
+    notes:
+    - ''
+    - ''
+    - ''
+    - Try a constant function.
+    answer:
+    - 0
+    - 1
+    - 2
+    explanation: Let $m$ be the least value. It is a value, so it is positive, and all values are at least $m$. So $\tfrac1f$
+      is at most $\tfrac1m$. The largest value exists too. But a constant function takes it at every point.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/FastestKilometre.lean
+      declaration: Arche.Drills.Items.FastestKilometre.positive_everywhere
+      scope: 'For every continuous function on [0, 1] with positive values the first three options are proved, with the
+        least value m and the bound 1/m for 1/f. The fourth is refuted: a positive constant function takes its largest value
+        at every point.'
+- name: tolerance
+  title: One for all
+  show: 4
+  place: after the theorem on one tolerance
+  note: '*What is given first?* The point or the tolerance: this order is the whole difference. To refute, look for pairs
+    of points that come together while their values keep a distance.'
+  items:
+  - id: dev.ana.cont.extreme.fastest-kilometre/which-sentence
+    marks: {purpose: order-of-the-words, capability: recognise, about: [ana.cont.uniform, ana.cont.continuous], needs: [],
+      world: real line, load: 2, belief: 'The order in which $\varepsilon$, $\delta$ and the point are chosen does not matter.'}
+    form: choice
+    question: Let $f$ be a function on a set $D$ of real numbers. Which sentence says that $f$ is uniformly continuous?
+    options:
+    - For every $\varepsilon > 0$ and every $x$ in $D$ there is a $\delta > 0$ such that $|f(y) - f(x)| < \varepsilon$ for
+      all $y$ in $D$ with $|y - x| < \delta$.
+    - For every $\varepsilon > 0$ there is a $\delta > 0$ such that $|f(y) - f(x)| < \varepsilon$ for all $x$ and $y$ in
+      $D$ with $|y - x| < \delta$.
+    - There is a $\delta > 0$ such that for every $\varepsilon > 0$ we have $|f(y) - f(x)| < \varepsilon$ for all $x$ and
+      $y$ in $D$ with $|y - x| < \delta$.
+    - There are $\varepsilon > 0$ and $\delta > 0$ such that $|f(y) - f(x)| < \varepsilon$ for all $x$ and $y$ in $D$ with
+      $|y - x| < \delta$.
+    notes:
+    - May $\delta$ depend on $x$ here?
+    - ''
+    - Try $f(x) = x$ on the line.
+    - Try a function with a jump from $0$ to $1$.
+    answer: 1
+    explanation: 'In the second sentence $\delta$ may depend on $\varepsilon$, but not on $x$. In the first sentence it
+      may depend on $x$, and this is ordinary continuity. The third sentence holds only for functions that do not change
+      over short distances: for all $x$ and $y$ of $D$ closer than $\delta$ the difference would be less than every $\varepsilon$,
+      so it would be $0$. The function $x$ on the line does not satisfy it. The fourth holds for every function that is
+      bounded, and for others, such as $x$ on the line, but it says nothing about small $\varepsilon$.'
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/FastestKilometre.lean
+      declaration: Arche.Drills.Items.FastestKilometre.which_sentence
+      scope: For every function and every set of real numbers the second sentence says the same as Mathlib's uniform continuity,
+        and each of the other three is shown not to say the same. The first is continuity, and 1/x on (0, 1] satisfies it
+        but not the second. The third says that f does not change over distances less than some delta; x on the line fails
+        it. The fourth holds for bounded functions, for x on the line, and for a function with a jump.
+  - id: dev.ana.cont.extreme.fastest-kilometre/how-far-from-x
+    marks: {purpose: tolerance-shrinks, capability: apply, about: [ana.cont.false-uniform-open], needs: [], world: real
+        line, load: 2, belief: The tolerance shrinks in proportion to $x$.}
+    form: numbers
+    question: For $0 < x \le 1$ let $\delta$ be the largest number such that $\left|\tfrac1y - \tfrac1x\right| < 1$ for
+      all $y$ with $0 < y \le 1$ and $|y - x| < \delta$. It has the form $\tfrac1k$ with a whole number $k$ for the following
+      $x$. What is $k$?
+    rows:
+    - $x = 1$
+    - $x = \tfrac12$
+    - $x = \tfrac1{10}$
+    answer:
+    - 2
+    - 6
+    - 110
+    explanation: To the left the value grows faster. It has grown by $1$ where $\tfrac1y = \tfrac1x + 1$, so at $y = \tfrac{x}{1
+      + x}$. The distance from there to $x$ is $\tfrac{x^2}{1 + x}$. For $x = 1$, $\tfrac12$ and $\tfrac1{10}$ this is $\tfrac12$,
+      $\tfrac16$ and $\tfrac1{110}$. To the right one may go at least as far. This distance goes to $0$ with $x$, so no
+      single $\delta > 0$ is good for all $x$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/FastestKilometre.lean
+      declaration: Arche.Drills.Items.FastestKilometre.how_far_from_x
+      scope: For x = 1, 1/2, 1/10 the largest delta is 1/k for k = 2, 6, 110 and for no other k. For every x in (0, 1] it
+        is x^2/(1 + x), the distance to x/(1 + x), the only point where the value is larger by 1; to the right one may go
+        at least as far. No single delta > 0 is good for all x.
+  - id: dev.ana.cont.extreme.fastest-kilometre/which-are-uniform
+    marks: {purpose: decide-uniform, capability: recognise, about: [ana.cont.uniform, ana.cont.false-uniform-open], needs: [],
+      world: real line, load: 3, belief: A function that becomes as steep as one likes is not uniformly continuous.}
+    form: choice
+    many: true
+    question: Which of these functions are uniformly continuous?
+    options:
+    - $x$ on the whole line
+    - $x^2$ on the whole line
+    - $\sin\tfrac1x$ for $0 < x \le 1$
+    - $\sqrt x$ for $0 \le x \le 1$
+    - $x^2$ for $0 < x < 1$
+    notes:
+    - ''
+    - Compare $n$ and $n + \tfrac1n$.
+    - Where is it $1$, and where $-1$?
+    - ''
+    - ''
+    answer:
+    - 0
+    - 3
+    - 4
+    explanation: 'For $x$ on the line take $\delta = \varepsilon$. For $x^2$ on the line look at $n$ and $n + \tfrac1n$:
+      their squares differ by more than $2$. The values of $\sin\tfrac1x$ are $1$ and $-1$ at points that are as close to
+      each other as one likes. Every continuous function on a bounded interval with its ends is uniformly continuous, so
+      $\sqrt x$ on $[0, 1]$ is, although it is as steep as one likes near $0$. So is $x^2$ on $[0, 1]$, and a $\delta$ that
+      is good for all points of $[0, 1]$ is good for the points with $0 < x < 1$.'
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/FastestKilometre.lean
+      declaration: Arche.Drills.Items.FastestKilometre.which_are_uniform
+      scope: 'The first, fourth and fifth function are uniformly continuous, the second and third are not. The reasons of
+        the explanation are proved too: delta = epsilon for x, the squares of n and n + 1/n, the points where sin(1/x) is
+        1 and -1, the theorem for closed intervals, and that the square root is as steep as one likes near 0.'
+  - id: dev.ana.cont.extreme.fastest-kilometre/a-number-below-all
+    marks: {purpose: infinitely-many-tolerances, capability: explain, about: [ana.cont.uniform], needs: [], world: real
+        line, load: 1, belief: Positive numbers have a positive lower bound.}
+    form: yesno
+    question: For every $x$ with $0 \le x \le 1$ a positive number $\delta_x$ is given. Must there be a positive number
+      that is smaller than all of them?
+    answer: false
+    explanation: 'Let $\delta_x = x$ for $x > 0$ and $\delta_0 = 1$. All are positive, and every positive number is larger
+      than some of them. For finitely many positive numbers half of the smallest one would do. The points $x$ form an interval
+      with its ends, and this alone does not help: the numbers $\delta_x$ are arbitrary.'
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/FastestKilometre.lean
+      declaration: Arche.Drills.Items.FastestKilometre.a_number_below_all
+      scope: 'The answer is no: for delta_x = x (x > 0) and delta_0 = 1 all numbers are positive, and every positive number
+        is larger than some of them. For every finite non-empty set of positive numbers half of the smallest is positive
+        and below all.'

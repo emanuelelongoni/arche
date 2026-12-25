@@ -2093,3 +2093,10 @@ import Arche.Developments.KilometreNobodyRan.Claim2
 import Arche.Developments.KilometreNobodyRan.Claim3
 import Arche.Developments.KilometreNobodyRan.Claim4
 import Arche.Developments.KilometreNobodyRan.Claim5
+import Arche.Developments.FastestKilometre.Claim1
+import Arche.Developments.FastestKilometre.Claim2
+import Arche.Developments.FastestKilometre.Claim3
+import Arche.Developments.FastestKilometre.Claim4
+import Arche.Developments.FastestKilometre.Claim5
+import Arche.Developments.FastestKilometre.Claim6
+import Arche.Developments.FastestKilometre.Claim7

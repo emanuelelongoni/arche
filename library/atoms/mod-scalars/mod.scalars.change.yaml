@@ -1,0 +1,33 @@
+id: mod.scalars.change
+kind: statement
+cluster: mod-scalars
+status: draft
+title: Letting a larger ring act
+gist: A module gets new scalars by a tensor product, which keeps the generators and the relations and serves every
+  module over the new ring.
+body: |-
+  Let $f:R\to S$ be a homomorphism of rings with $1$, with $f(1)=1$. Regard $S$ as a right $R$-module by $s\cdot r=s\,f(r)$, and every left $S$-module $N$ as a left $R$-module by $rn=f(r)n$. Let $M$ be a left $R$-module.
+
+  (a) $S\otimes_RM$ is a left $S$-module with $s(s'\otimes m)=(ss')\otimes m$. For every left $S$-module $N$ and every $R$-linear map $g:M\to N$ there is exactly one $S$-linear map $G:S\otimes_RM\to N$ with $G(1\otimes m)=g(m)$ for all $m\in M$.
+
+  (b) If the elements $x_i$ $(i\in I)$ generate $M$ and the families $(c_i)$ in a set $K_0$ generate all relations between them, then the elements $1\otimes x_i$ generate $S\otimes_RM$ over $S$, and the families $(f(c_i))$ with $(c_i)\in K_0$ generate all relations between these.
+
+  (c) If $S=R/I$ for a two-sided ideal $I$ and $f$ is the quotient map, then $(r+I)\otimes m\mapsto rm+IM$ is an isomorphism $S\otimes_RM\cong M/IM$ of $S$-modules.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: mod.tensor.product
+  capability: read
+  reason: The new module is a tensor product over a ring that need not commute.
+- atom: mod.first.presented
+  capability: read
+  reason: Generators and relations of a module, over the old ring and over the new one.
+relations:
+- relation: generalises
+  target: lin.bilinear.scalars
+  reason: There both rings are fields and a basis stays a basis. Here relations take the place of a basis.
+- relation: generalises
+  target: mod.first.quotient-ring
+  reason: The module M/IM is the case of the map from R to the quotient ring R/I.

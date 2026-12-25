@@ -1,0 +1,57 @@
+id: x.mod.scalars.two-names.solution
+kind: solution
+cluster: mod-scalars
+status: draft
+title: The dimension jumps at two
+gist: Modulo two the relation disappears and the dimension is two, elsewhere it is one, and fractions of a module
+  solve the same problem of extending maps as the tensor product.
+body: |-
+  *The answer*
+
+  (a) The dimension is $2$ for $p=2$ and $1$ for every other prime number $p$. Over $\mathbb Q$ it is $1$. (b) No. The element $2a-3b$ is not $0$ and goes to $0$. (c) The isomorphism is $\frac rs\otimes m\mapsto\frac{rm}s$.
+
+  *The argument*
+
+  *Step 1.* The dimension of $\mathbb Z/p\otimes M$ is $2$ for $p=2$ and otherwise $1$, and that of $\mathbb Q\otimes M$ is $1$. By part (b) of [[mod.scalars.change]] these are the vector spaces with two generators and the relation $4a-6b=0$. For $p=2$ the row $(4,-6)$ is $0$. For $p\ne2$ it is not $0$, since $p$ does not divide both $4$ and $6$. The same holds over $\mathbb Q$. A quotient of a space of dimension $2$ by the span of one vector has the dimension $2$ or $1$ accordingly.
+
+  *Step 2.* The element $c=2a-3b$ of $M$ is not $0$, but $1\otimes c=0$ in $\mathbb Q\otimes M$. We have $2c=0$, so $1\otimes c=\frac12\otimes2c=0$. There is a homomorphism $M\to\mathbb Z/2$ with $a\mapsto0$ and $b\mapsto1$, since $6\cdot1=0$ in $\mathbb Z/2$. It sends $c$ to $-3=1\neq0$.
+
+  *Step 3.* $\frac rs\otimes m\mapsto\frac{rm}s$ is an isomorphism $D^{-1}R\otimes_RM\cong D^{-1}M$. By part (a) of [[mod.scalars.change]] the $R$-linear map $m\mapsto\frac m1$ extends to a $D^{-1}R$-linear map $G$ of this form. In the other direction let $H(\frac ms)=\frac1s\otimes m$. This is well defined. If $\frac ms=\frac{m'}{s'}$, there is $u\in D$ with $us'm=usm'$, and
+  $$\frac1s\otimes m=\frac1{uss'}\otimes us'm=\frac1{uss'}\otimes usm'=\frac1{s'}\otimes m' .$$
+  Then $GH(\frac ms)=\frac ms$ and $HG(\frac rs\otimes m)=\frac1s\otimes rm=\frac rs\otimes m$. The map $G$ is additive, and it is bijective because $GH$ is the identity and $HG$ is the identity on the elements $\frac rs\otimes m$. For the last claim $H$ has to be additive, and it is, since $\frac ms+\frac{m'}{s'}=\frac{s'm+sm'}{ss'}$ goes to $\frac1{ss'}\otimes s'm+\frac1{ss'}\otimes sm'=\frac1s\otimes m+\frac1{s'}\otimes m'$. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+solves: x.mod.scalars.two-names
+requires:
+- atom: mod.scalars.change
+  capability: apply
+  reason: Generators, relations and the universal property.
+- atom: ring.comm.fractions
+  capability: apply
+  reason: Modules of fractions are made for one ring and one set of denominators.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The dimension of $\mathbb Z/p\otimes M$ is $2$ for $p=2$ and otherwise $1$, and that of $\mathbb Q\otimes
+    M$ is $1$.
+  title: The dimensions
+- id: s2
+  output: The element $c=2a-3b$ of $M$ is not $0$, but $1\otimes c=0$ in $\mathbb Q\otimes M$.
+  title: What is lost over the rational numbers
+- id: s3
+  output: $\frac rs\otimes m\mapsto\frac{rm}s$ is an isomorphism $D^{-1}R\otimes_RM\cong D^{-1}M$.
+  title: Modules of fractions
+lean:
+  path: lean/Arche/Lessons/Next/N9Scalars/TwoNames.lean
+  declaration: Arche.Lessons.Next.N9Scalars.TwoNames.two_names
+  scope: 'M is Z² modulo the span of (4, −6). (a) The dimension over Z/p for every prime p and over Q, from part
+    (b) of mod.scalars.change. (b) The map to Q ⊗ M is not injective: 2a − 3b is not 0, by the map to Z/2, and goes
+    to 0. (c) The isomorphism of D⁻¹R ⊗ M with D⁻¹M that sends (r/s) ⊗ m to rm/s, for every commutative ring R,
+    submonoid D and module M, with the inverse m/s ↦ (1/s) ⊗ m shown to be well defined and additive as in the prose.
+    D⁻¹R and D⁻¹M are Mathlib''s localisations.'

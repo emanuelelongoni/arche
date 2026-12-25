@@ -1,0 +1,31 @@
+id: mod.scalars.some-modules
+kind: statement
+cluster: mod-scalars
+status: draft
+title: Rules for only some of the modules
+gist: A rule that is asked only for modules killed piece by piece by given ideals is a compatible system of residues,
+  one for each ideal.
+body: |-
+  Let $R$ be a commutative ring with $1$, and let $\mathcal F$ be a nonempty set of ideals of $R$ that contains with $I$ and $J$ also $I\cap J$. Let $\mathcal C$ be a class of $R$-modules such that
+
+  - every quotient $R/I$ with $I\in\mathcal F$ belongs to $\mathcal C$, and
+  - every element $m$ of a module in $\mathcal C$ is killed by some $I\in\mathcal F$, that is, $Im=0$.
+
+  Suppose that to each $M\in\mathcal C$ a map $t_M:M\to M$ is assigned such that $f(t_M(m))=t_N(f(m))$ for all linear maps $f:M\to N$ between modules in $\mathcal C$ and all $m\in M$.
+
+  (a) There is exactly one family $(r_I)_{I\in\mathcal F}$ with $r_I\in R/I$ such that $t_M(m)=r_Im$ whenever $M\in\mathcal C$, $m\in M$, $I\in\mathcal F$ and $Im=0$. If $I\subseteq J$ are in $\mathcal F$, then $R/I\to R/J$ sends $r_I$ to $r_J$.
+
+  (b) Conversely, every family $(r_I)$ with $r_I\in R/I$ and with $r_I\mapsto r_J$ for all $I\subseteq J$ in $\mathcal F$ gives in this way maps $t_M$ that respect all linear maps. All these maps are additive.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: mod.first.quotient-ring
+  capability: read
+  reason: A module element that an ideal kills can be multiplied by classes modulo this ideal.
+relations:
+- relation: contrasts-with
+  target: mod.first.natural
+  reason: There all modules are asked, the ring among them, and one element of the ring decides. Here the ring itself
+    need not belong to the class.

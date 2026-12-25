@@ -1,0 +1,57 @@
+id: mod.scalars.eg-quarter-turn
+kind: example
+cluster: mod-scalars
+status: draft
+title: A quarter turn for the clocks with three and with five hours
+gist: Giving the integers modulo three a square root of minus one makes a field with nine elements, and for the
+  integers modulo five it makes two copies, although such a root is there already.
+body: |-
+  *The recipe*
+
+  Let $S=\mathbb Z[i]$ and $M=\mathbb Z/n$ with $n\ge1$. The group $M$ has the generator $1$ and the relation $n\cdot1=0$. By part (b) of [[mod.scalars.change]] the module $S\otimes_{\mathbb Z}M$ has over $\mathbb Z[i]$ one generator with the same relation. So it is $\mathbb Z[i]/n$, with the $n^2$ elements $a+bi$ for $a,b\in\mathbb Z/n$, and $i(a+bi)=-b+ai$.
+
+  *Three hours*
+
+  On $\mathbb Z/3$ no quarter turn can act. Such an action would be an additive map, so multiplication by some $c$, with $c^2=-1$. But the squares modulo $3$ are $0$ and $1$. The recipe gives $9$ elements. They form a field. If $a+bi\neq0$, then $a^2+b^2\ne0$ in $\mathbb Z/3$, since $a^2$ and $b^2$ are $0$ or $1$ and not both $0$. So $(a+bi)(a-bi)=a^2+b^2$ has an inverse.
+
+  *Five hours*
+
+  On $\mathbb Z/5$ the element $i$ can act already, as multiplication by $2$ or by $3$, since $4\equiv9\equiv-1$. The recipe still gives $25$ elements and not $5$. The map
+  $$\mathbb Z[i]/5\to\mathbb Z/5\times\mathbb Z/5,\qquad a+bi\mapsto(a+2b,\,a+3b)$$
+  respects sums and products, because $2$ and $3$ are roots of $x^2+1$. If $a+2b=0$ and $a+3b=0$, then $b=0$ and $a=0$. So it is injective, and it is bijective, as both sides have $25$ elements. On the first factor $i$ acts as $2$, and on the second as $3$. Neither of the two actions is preferred, and the recipe holds both.
+
+  *Where nothing is added*
+
+  For $\mathbb Q\otimes_{\mathbb Z}\mathbb Q$ the recipe adds nothing. For integers $a$ and $b\ne0$ and $q\in\mathbb Q$ we have
+  $$q\otimes\frac ab=\frac{qa}b\,b\otimes\frac1b=\frac{qa}b\otimes1 .$$
+  So $q\otimes x\mapsto qx$ is an isomorphism $\mathbb Q\otimes_{\mathbb Z}\mathbb Q\cong\mathbb Q$. Here the old scalars force what the new ones do. On $\mathbb Z/5$ the integers say nothing about $i$.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: mod.scalars.change
+  capability: apply
+  reason: New scalars are given by generators and relations.
+relations:
+- relation: illuminates
+  target: mod.scalars.change
+  reason: The ring of the integers acts first, then the ring of the Gaussian integers.
+parts:
+- id: the-recipe
+  title: The recipe
+- id: three-hours
+  title: Three hours
+- id: five-hours
+  title: Five hours
+- id: where-nothing-is-added
+  title: Where nothing is added
+lean:
+  path: lean/Arche/Lessons/Next/N9Scalars/QuarterTurn.lean
+  declaration: Arche.Lessons.Next.N9Scalars.QuarterTurn.quarter_turn
+  scope: For every n ≥ 1 the isomorphism of Z[i] ⊗ Z/n with Z[i]/n from part (b) of mod.scalars.change, the coordinates
+    a + bi, the action of i and the number n² of elements. For n = 3 no additive map t has t² = −1, there are 9
+    elements, and Z[i]/3 is a field. For n = 5 the additive maps with t² = −1 are the multiplications by 2 and by
+    3, there are 25 elements, and a + bi ↦ (a+2b, a+3b) is a ring isomorphism under which i acts as 2 and as 3.
+    The tensor product of Q with Q over Z is Q by q ⊗ x ↦ qx. The remarks that neither action is preferred and that
+    the old scalars force the new ones are not formalised.

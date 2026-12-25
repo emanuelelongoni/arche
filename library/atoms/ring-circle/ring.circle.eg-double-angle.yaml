@@ -1,0 +1,53 @@
+id: ring.circle.eg-double-angle
+kind: example
+cluster: ring-circle
+status: draft
+title: Three factorisations of the sine of the double angle
+gist: One familiar function is a product of two unsplittable factors in three ways, and no two of the six factors
+  are proportional.
+body: |-
+  *Three products*
+
+  Write $c=\cos t$ and $s=\sin t$, so $c^2+s^2=1$. Then
+  $$\begin{aligned}\sin2t&=2\cdot s\cdot c,\\ \sin2t&=(c+s-1)(c+s+1),\\ \sin2t&=(1+c-s)(1-c+s).\end{aligned}$$
+  The second line is $(c+s)^2-1=2cs$, and the third is $1-(c-s)^2=2cs$.
+
+  *They are really different*
+
+  All six factors have degree $1$, so by [[ring.circle.degree]] they are irreducible in the ring $T$ of real trigonometric polynomials. Units are constants, so two factors are associates only if they are proportional. A look at the zeros shows that no two are. On the circle the zeros are, in this order,
+  $$\{0,\pi\},\quad\{\tfrac\pi2,\tfrac{3\pi}2\},\quad\{0,\tfrac\pi2\},\quad\{\pi,\tfrac{3\pi}2\},\quad\{\tfrac\pi2,\pi\},\quad\{0,\tfrac{3\pi}2\}.$$
+  For instance $c+s=1$ means that the point $(c,s)$ lies on the line through $(1,0)$ and $(0,1)$, and this line meets the circle only there.
+
+  *The picture*
+
+  The function $\sin2t$ vanishes at the four points $(\pm1,0)$, $(0,\pm1)$ of the circle. Each factor vanishes at two of them and belongs to the line through these two. Four points can be joined in two pairs in three ways: the two diagonals of the square, and twice two opposite sides.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: ring.circle.degree
+  capability: apply
+  reason: Elements of degree one are irreducible, and units are constants.
+- atom: ring.factors.associates
+  capability: read
+  reason: Two factorisations count as the same if their factors are associates in some order.
+relations:
+- relation: contrasts-with
+  target: ring.factors.matching
+  reason: Uniqueness needs that irreducible elements are prime, and here they are not.
+parts:
+- id: three-products
+  title: Three products
+- id: they-are-really-different
+  title: They are really different
+- id: the-picture
+  title: The picture
+lean:
+  path: lean/Arche/Lessons/Next/N1Circle/Degree.lean
+  declaration: Arche.Lessons.Next.N1Circle.Degree.double_angle
+  scope: The three factorisations, that all six factors have degree 1 and are irreducible, their zeros for t in
+    [0, 2 pi) in the order of the prose, the four zeros of sin 2t, and that no two of the six are associates, because
+    associates are proportional and would have the same zeros. The zeros are found from the factorisations and the
+    values at the four quarter points, not from the line through two points. The closing picture of the three ways
+    to join four points is not formalised.

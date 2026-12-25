@@ -1,0 +1,28 @@
+id: ring.factors.carlitz
+kind: statement
+cluster: ring-circle
+status: draft
+title: When does every factorisation have the same length?
+gist: In a ring whose ideals factor uniquely, two classes of ideals still fix the number of factors, and three do
+  not, provided every class contains a prime ideal.
+body: |-
+  Let $R$ be a Dedekind domain [[ring.valuations.dedekind]]. Two ideals $I,J\ne0$ belong to the same class if $\alpha I=\beta J$ with $\alpha,\beta\ne0$ in $R$. The classes form an abelian group $G$ under multiplication of ideals, and its identity is the class of the principal ideals.
+
+  (a) If $G$ has at most two elements, then any two factorisations of an element into irreducible factors have the same number of factors.
+
+  (b) If $G$ has more than two elements and every class contains a prime ideal other than $0$, then some element has factorisations with different numbers of factors.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: ring.valuations.dedekind
+  capability: read
+  reason: In a Dedekind domain ideals factor into prime ideals, and containing is dividing.
+- atom: ring.factors.decomposition
+  capability: read
+  reason: Factorisations into irreducible elements are defined there.
+relations:
+- relation: generalises
+  target: ring.circle.lengths
+  reason: Trigonometric polynomials have two classes of ideals.

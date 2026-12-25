@@ -1,0 +1,20 @@
+id: ring.factors.false-length
+kind: refuted-claim
+cluster: ring-circle
+status: draft
+title: Is at least the number of factors always the same?
+gist: Even if factors are not unique, one might hope that their number is.
+body: Let $R$ be an integral domain in which every nonzero nonunit is a product of irreducible elements. Then any
+  two such factorisations of the same element have the same number of factors.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: ring.factors.decomposition
+  capability: read
+  reason: Factorisations into irreducible elements are defined there.
+relations:
+- relation: contrasts-with
+  target: ring.circle.lengths
+  reason: For functions on the circle the claim is true.

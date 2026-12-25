@@ -1,0 +1,29 @@
+id: ring.circle.zeros
+kind: statement
+cluster: ring-circle
+status: draft
+title: A function on the circle is known by its complex zeros
+gist: Up to a constant, a real trigonometric polynomial is given by its complex zeros, and every finite list that
+  is symmetric to the circle and has an even number of members occurs.
+body: |-
+  Let $T$ be the ring of real trigonometric polynomials [[ring.circle.ring]]. Let $f\ne0$ in $T$ and let $a\ne0$ be a complex number. The *order* of $f$ at $a$ is the largest $m\ge0$ such that $f=(u-a)^mh$ with a complex trigonometric polynomial $h=\sum d_ku^k$. The zeros of $f$ are counted with this order.
+
+  (a) If $f$ has the degree $n$, then it has $2n$ zeros in $\mathbb C\setminus\{0\}$. The orders at $a$ and at $1/\bar a$ are equal, and the number of zeros $a$ with $|a|=1$ is even.
+
+  (b) Let $2n$ numbers in $\mathbb C\setminus\{0\}$ be given, not necessarily different, such that $a$ and $1/\bar a$ occur equally often for every $a$. Then there is an $f\in T$ of degree $n$ with exactly these zeros, and it is unique up to a constant factor.
+
+  (c) Let $f,g\ne0$ in $T$. Then $f$ divides $g$ in $T$ if and only if at every $a\ne0$ the order of $f$ is at most that of $g$.
+
+  Note that $1/\bar a=a$ exactly for $|a|=1$. So the zeros that do not lie on the circle come in pairs.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: ring.circle.ring
+  capability: read
+  reason: The ring, the degree and the value at a complex number are defined there.
+relations:
+- relation: illuminates
+  target: ring.circle.eg-double-angle
+  reason: Factors of a function correspond to ways of sorting its zeros.

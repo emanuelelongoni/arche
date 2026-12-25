@@ -73,3 +73,6 @@ import Arche.Drills.Items.WhichSurvive
 import Arche.Drills.Items.WhatIsKept
 import Arche.Drills.Items.WhichSubgroups
 import Arche.Drills.Items.DividingOut
+import Arche.Drills.Items.ComplementTransversal
+import Arche.Drills.Items.HomomorphicSection
+import Arche.Drills.Items.ConjugationTwist

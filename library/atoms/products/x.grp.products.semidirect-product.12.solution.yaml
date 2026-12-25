@@ -3,9 +3,9 @@ kind: solution
 cluster: products
 status: draft
 body: |-
-  *Onto $C_3$.* The projection $\pi(x, j) = j$ is a surjective homomorphism by [[grp.products.semidirect-structure]].
+  *Onto $C_3$.* The projection $\pi(x, j) = j$ is a surjective homomorphism, since second coordinates are simply added ([[grp.products.semidirect-structure]]).
 
-  *Not onto $C_7$.* Write $C_7 = \mathbb{Z}/7$ additively. Let $\theta : G \to \mathbb{Z}/7$ be a homomorphism, and let $\alpha$ and $\beta$ be its restrictions to the two factors as in [[grp.products.semidirect-universal-property]]. Condition $(\ast)$ reads, in the abelian group $\mathbb{Z}/7$, $\alpha(\varphi_j(x)) = \beta(j) + \alpha(x) - \beta(j) = \alpha(x)$. With $j = 1$, $\alpha(2x) = \alpha(x)$, so $2\alpha(x) = \alpha(x)$ and $\alpha(x) = 0$ for every $x$. Hence $\theta(x, j) = \alpha(x) + \beta(j) = \beta(j)$, and the image of $\theta$ is the image of $\beta$, a subgroup of $\mathbb{Z}/7$ whose order divides $|C_3| = 3$ by the first isomorphism theorem and divides $7$ by Lagrange's theorem. So the image is $\lbrace 0 \rbrace$: the only homomorphism $G \to C_7$ is trivial. $\blacksquare$
+  *Not onto $C_7$.* Write $C_7 = \mathbb{Z}/7$ additively. Let $\theta : G \to \mathbb{Z}/7$ be a homomorphism, and write $\alpha(x) = \theta(x, 0)$ and $\beta(j) = \theta(0, j)$. These are homomorphisms, the restrictions of $\theta$ to the two factors ([[grp.products.semidirect-universal-property]]). In $G$ we have $(0, 1)(x, 0)(0, 1)^{-1} = (2x, 0)$. Apply $\theta$: since $\mathbb{Z}/7$ is abelian, $\alpha(2x) = \beta(1) + \alpha(x) - \beta(1) = \alpha(x)$, so $2\alpha(x) = \alpha(x)$ and $\alpha(x) = 0$ for every $x$. Hence $\theta(x, j) = \alpha(x) + \beta(j) = \beta(j)$, and the image of $\theta$ is the image of $\beta$, a subgroup of $\mathbb{Z}/7$ whose order divides $|C_3| = 3$ by the first isomorphism theorem and divides $7$ by Lagrange's theorem. So the image is $\lbrace 0 \rbrace$: the only homomorphism $G \to C_7$ is trivial. $\blacksquare$
 source:
   path: lessons/groups/products/07-semidirect-product.md
   first: 859

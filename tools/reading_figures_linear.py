@@ -769,3 +769,18 @@ if reading("dev.lin.rank.rows.thousand-rows"):
                 f.box(x0 + c * b, y0 + c * a, c, c, k, r=0)
         for a in range(n + 1):
             f.line(x0, y0 + c * a, x0 + c * n, y0 + c * a, "h"); f.line(x0 + c * a, y0, x0 + c * a, y0 + c * n, "h")
+
+if reading("dev.lin.rank.products.falling-ranks"):
+    # The images of the powers as bars, and in each of them the part that is killed.
+    with Fig("drops", 158) as f:
+        ranks = (5, 3, 2, 1)
+        lost = [a - b for a, b in zip(ranks, ranks[1:])] + [1]
+        assert all(a >= b for a, b in zip(lost, lost[1:]))
+        base, u = 126, 21
+        for k, (r, d) in enumerate(zip(ranks, lost)):
+            x = 26 + 56 * k
+            f.box(x, base - u * r, 34, u * d, "wash", r=0); f.box(x, base - u * (r - d), 34, u * (r - d), "b", r=0)
+            f.box(x, base - u * r, 34, u * r, "l", r=0)
+            if k:
+                f.line(x - 22, base - u * r, x, base - u * r, "h"); f.line(x - 22, base, x, base, "h")
+            f.text(x + 17, base + 19, ("_I_", "_A_", "_A_\u00b2", "_A_\u00b3")[k])

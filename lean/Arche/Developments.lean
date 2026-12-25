@@ -37,6 +37,12 @@ import Arche.Developments.EquationsOfASubspace.Claim3
 import Arche.Developments.EquationsOfASubspace.Claim4
 import Arche.Developments.EquationsOfASubspace.Claim5
 import Arche.Developments.EquationsOfASubspace.Claim6
+import Arche.Developments.FallingRanks.Claim1
+import Arche.Developments.FallingRanks.Claim2
+import Arche.Developments.FallingRanks.Claim3
+import Arche.Developments.FallingRanks.Claim4
+import Arche.Developments.FallingRanks.Claim5
+import Arche.Developments.FallingRanks.Claim6
 import Arche.Developments.ForcedToShare.Claim1
 import Arche.Developments.ForcedToShare.Claim2
 import Arche.Developments.ForcedToShare.Claim3

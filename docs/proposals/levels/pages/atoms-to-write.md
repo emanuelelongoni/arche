@@ -2,7 +2,7 @@
 
 # Atoms still to be written
 
-133 atoms that the proposed readings need and the library does not hold: 115 statement, 8 definition, 1 example, 6 proof, 1 construction, 2 comparison.
+129 atoms that the proposed readings need and the library does not hold: 112 statement, 7 definition, 1 example, 6 proof, 1 construction, 2 comparison.
 
 They are grouped by the iteration that needs them first. Nobody has checked the wording but its author: check each statement before an atom is written from it.
 
@@ -48,7 +48,7 @@ They are grouped by the iteration that needs them first. Nobody has checked the 
 
 ## Later
 
-125 atoms.
+121 atoms.
 
 ### Groups
 
@@ -195,15 +195,11 @@ They are grouped by the iteration that needs them first. Nobody has checked the 
 | Kind | What | For | Why |
 |---|---|---|---|
 | statement | Multiplying integers with $n$ digits, with the carries counted, by three products of halves | Is there a faster way to multiply than the one from school? | The theorems count operations on coefficients. The question is about numbers, and the carries need a bound of their own. |
-| statement | If a fast algorithm with coins is wrong with a probability of at most $\frac13$ at every input, then the majority of $t$ independent runs is wrong with a probability of at most $e^{-t/18}$. So the error can be made smaller than $2^{-\|x\|}$ for every input $x$ in polynomial time. | How can chance show that a number is not prime? | The definition of BPP takes the number $\frac13$, and the reader has to see that nothing depends on it. The proof is one line from prob.finite.hoeffding (b), with $t$ variables that take the values $0$ and $1$. |
-| statement | For every problem in BPP and every length $n$ there is one word of random bits, of polynomial length, that gives the right answer for all inputs of length $n$. So every problem in BPP has circuits of polynomial size (Adleman). | Can the coins be replaced? | One list of coins for all inputs is the first answer to the question of the title. The proof makes the error smaller than $2^{-n}$ by repetition and adds the errors over the $2^n$ inputs. |
-| statement | The class BPP lies in the second level of the polynomial hierarchy (Sipser, Gács, Lautemann) | Can the coins be replaced? | It says that coins are not stronger than two alternations of "there is" and "for all". The proof covers all words by few translates of the set of good words, which is possible if and only if the set is large. |
 | statement | A two-approximation for vertex cover, a logarithmic one for set cover, and the $0.878$ approximation of Goemans and Williamson for the largest cut | When does a simple rule come close? | The inquiry has no approximation algorithm at all. |
 | statement | If the travelling salesman problem without the triangle inequality has a polynomial-time approximation within a constant factor then P = NP | When does a simple rule come close? | The other half. |
 | statement | A method that uses only the operations of a group of prime order $p$ needs at least a multiple of $\sqrt p$ operations to find the exponent with a fixed probability (Shoup) | How hard is it to undo a power? | It says why the square root cannot be improved without knowing more about the group, and why the group of an elliptic curve is used. The library has the curve and the method, and the bound that gives trust is missing. |
 | statement | Let $N$ be a product of two different odd primes. A machine that gives a square root modulo $N$ for every unit that is a square finds the two primes with a probability of at least $\frac12$ in each trial (Rabin). | Which powers can be undone without any effort? | It would be the first example in the inquiry where breaking a method is proved to be as hard as factoring. The proof chooses a random unit $x$ and asks for a root $y$ of $x^2$. With probability $\frac12$ the root $y$ is neither $x$ nor $-x$, and then $\gcd(x-y,N)$ is one of the primes. |
-| definition | An interactive proof and a zero-knowledge proof, with the protocols for graph non-isomorphism and three-colouring | What does an interactive proof add? | No atom on the inquiry. |
-| statement | The sum-check protocol | What does an interactive proof add? | The one algebraic idea behind the strong theorems. |
+| statement | Exactly the problems that can be decided with a polynomial amount of space have interactive proofs (Shamir, with the shorter proof by Shen) | How does one show that a puzzle has no solution? | It says how far conversations reach. The library has the check of a sum and the count of solutions. Missing are the class of problems with polynomial space, a complete problem for it (formulas with "for all" and "there is"), and the step that lowers the degree after each quantifier. |
 | statement | Shor's algorithm: period finding by the Fourier transform on $\mathbb{Z}/N$ and the reduction from factoring | What does one question instead of many mean? | The finite Fourier transform and continued fractions are held; the algorithm everyone asks for is absent. |
 | statement | Solving a linear system by orthogonal triangularisation in floating point gives the exact solution of a nearby system | Where do the digits go? | Backward stability separates the fault of the method from the difficulty of the problem. |
 | statement | A splitting iteration converges from every start exactly if the spectral radius of its matrix is below one; the methods of Jacobi and of Gauss and Seidel converge for strictly diagonally dominant matrices | Can one solve a system without changing the matrix? | The stationary methods, of which conjugate gradients are the improvement. |

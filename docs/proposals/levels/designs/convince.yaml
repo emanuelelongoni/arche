@@ -1,0 +1,132 @@
+title: Being convinced
+question: How can one be convinced without being shown why?
+answer: >-
+  By asking questions that the other side cannot foresee. Whoever claims something false must be lucky each time, and after some rounds nobody is so lucky. So a conversation with coins can replace a proof on paper, and it can do more. It can show that something does not exist, where no short proof on paper is known. And it can convince without giving anything away, because whoever listens could have made up the whole conversation. What convinces is the order in which things are said, and not the text.
+belongs: >-
+  A reading belongs if a powerful side wants to convince a weak one, and the weak one asks questions at random. Proofs on paper that are quickly checked belong to the inquiry on hard problems. How many words two sides must exchange who trust each other belongs to the inquiry on lower bounds. Keeping a message secret belongs to the inquiry on shared secrets.
+readings:
+  - id: what-interactive-proof-add
+    question: Can a conversation prove what no short text is known to prove?
+    role: spine
+    answer: >-
+      That two graphs are equal can be shown by a list of pairs. That they are different has no short proof that anybody knows. But in a conversation it is easy. Shuffle one of the two in secret and ask which one it was. Whoever really sees a difference is always right, and whoever claims one that does not exist can only guess.
+    opening: >-
+      A friend says that two brands of cola taste different. You taste no difference. The friend cannot describe the taste. How can the friend convince you all the same, and how sure can you be after ten glasses?
+    able:
+      - describe a proof as a conversation between two sides with different powers
+      - calculate how sure one is after several rounds
+      - say what is lost if the questions are not random, or if the other side sees the coins
+    needs:
+      hard/is-finding-harder-than-checking: The class NP, as a proof that is sent once and checked quickly.
+      coins-help/how-can-one-test-with: An error that lies in the coins and not in the input.
+      independence/when-does-one-say-nothing: Two independent observations.
+    atoms: [logic.interactive.graph-non-isomorphism, logic.interactive.repetition]
+    shows:
+      terms: [logic.interactive.proof]
+      proofs: [logic.interactive.graph-non-isomorphism.proof, logic.interactive.repetition.proof]
+      examples: [logic.interactive.eg-hexagon]
+    leads:
+      convince/can-one-prove-and-hide: The friend has convinced you, and you still do not know how the two taste. Can this be done on purpose?
+      convince/how-enormous-sum-checked: Which other claims without a short proof can be shown in this way?
+    note: >-
+      Pour ten glasses, toss a coin for each of them, and ask. Somebody who only guesses is right all ten times with probability $2^{-10}$, less than one in a thousand. Then take the hexagon and the two triangles. Both have six vertices, six edges and two edges at each vertex, so counting does not tell them apart. The first wrong turn is to think that the other side could learn from round to round. The theorem on repetition is needed exactly for this. Whatever has been said before is fixed, and the new coins do not depend on it. The second wrong turn is to forget that the coin must stay secret. Here the whole proof hangs on it. If the friend sees the coin, the friend is always right. In the proof show that a shuffled copy of one graph and a shuffled copy of the other are the same random graph if the two graphs are isomorphic. Then the graph on the table says nothing about the coin. The strong side may calculate as long as it likes, and this is not a weakness of the definition. The conviction shall not depend on how clever the other side is. Say that there are fast practical methods for most graphs and that the picture of an easy or a hard problem has changed here in recent times. The writer checks what is known and gives the source. The picture shows the two graphs, a curtain and a shuffled graph. Close with x.logic.interactive.no-coins. Without coins the conversation proves exactly what a text can prove.
+
+  - id: can-one-prove-and-hide
+    question: Can one prove something and give nothing away?
+    role: spine
+    answer: >-
+      Yes, in an exact sense. A conversation gives nothing away if one can produce it alone, with the same probabilities, without the other side. That two graphs are equal can be shown in this way. One shows a shuffled third graph and then, as asked, how it comes from the first one or how it comes from the second one, but never both.
+    opening: >-
+      You know how two large tangles of thread and beads can be laid on each other, bead on bead. You want to convince a dealer that the two are the same, but the dealer shall not learn how, since you want to be paid for it. You may show a third tangle. What do you offer to show then?
+    able:
+      - carry out one round of the conversation from both sides
+      - write a conversation alone that nobody can tell from a real one
+      - explain why a text that anybody can make up still convinces the one who took part
+    needs:
+      convince/what-interactive-proof-add: Conversations, rounds, and the two demands on a proof.
+      chance-means/what-does-variable-forget: Two random quantities with the same distribution.
+    helps:
+      share-secret/can-secret-need-three-of-five: There too one learns nothing, since everything one sees fits every secret equally well.
+    atoms: [logic.interactive.graph-isomorphism]
+    shows:
+      terms: [logic.interactive.zero-knowledge]
+      proofs: [logic.interactive.graph-isomorphism.proof]
+    leads:
+      convince/how-show-colouring-exists: Is this a trick for graphs only, or can everything with a short proof be shown in this way?
+    note: >-
+      Play one round with a triangle that has a tail. Whoever knows both answers for the same third graph can put them together and knows the secret. So a cheat can prepare for one question only, and is caught with probability $\frac12$. After twenty rounds a cheat has escaped with a probability of less than one in a million. The hard idea is the second half. The reader should first write a false conversation. Choose the question first, then shuffle the graph that fits it. The result looks exactly like a real round. The wrong turn is the thought that a conversation which anybody can make up cannot convince. A film of it does not convince, and a round in which one has asked oneself does. In the film the question may have been agreed on. The second wrong turn is to define "gives nothing away" by a list of things that one does not learn. The definition with a simulator covers everything at once, also what a dishonest listener does with other questions. If the listener does not ask as agreed, the simulator has to guess the question, and it starts the round again if the guess was wrong. On average two attempts are enough for a round. The picture has two strips one above the other. In the upper one the graph comes first and then the question, and in the lower one the other way round, and the results are equal. Close with the question what a listener learns if the same third graph is used twice. The writer supplies the key.
+
+  - id: how-show-colouring-exists
+    question: How does one show that a map can be coloured without showing the colours?
+    role: spine
+    answer: >-
+      One covers all colours, lets the other side point at one border, and uncovers the two countries there. They are different. Then one covers everything again with the colours renamed at random. If the colouring were wrong somewhere, it would be discovered after enough rounds. And all that has been seen are two different random colours each time.
+    opening: >-
+      Colour a map with three colours, so that neighbours are different, and put a coin on every country. A doubter may lift the coins from two neighbouring countries. After a hundred such looks the doubter believes you, but could you prevent that a clever doubter puts the whole colouring together from the looks?
+    able:
+      - calculate how many rounds are needed for a map with a given number of borders
+      - explain what the new renaming in each round is good for
+      - say which part of the theorem needs locked boxes, and what replaces them
+    needs:
+      convince/can-one-prove-and-hide: The exact meaning of giving nothing away.
+      hard/what-mean-reduce-one-problem: To colour with three colours is as hard as every problem in NP.
+    atoms: [logic.interactive.three-colouring]
+    shows:
+      proofs: [logic.interactive.three-colouring.proof]
+      refutes: [logic.interactive.false-same-colours]
+    leads:
+      hard/why-one-puzzle-holds-all: Every claim with a short proof can be translated into a colouring, also the claim that one knows the proof of a theorem.
+    note: >-
+      For $m$ borders a cheat is caught in one round with a probability of at least $\frac1m$, and this is little. For $s$ times $m$ rounds the cheat escapes with a probability of at most $e^{-s}$. Test it on four countries each of which touches all others. Three colours are not enough, there are six borders, and after thirty rounds a cheat has a chance of about $0.004$. The wrong turn is the claim that is refuted. If the colours are renamed only once at the beginning, each single look still shows a random pair, and still the doubter can put the looks together and has the colouring up to the names. That single looks are harmless does not mean that several are. It is the same mistake as with three coins of which any two are independent. Be careful with the boxes. In the theorem they are objects that nobody can open or change, and the proof is complete for them. For messages one needs something that plays their part, and that this exists is an assumption. Then the consequence for every problem in NP may be told, and the page marks that it is quoted. The picture is a small map with covered countries and one uncovered border, three times with different names. Close with the task to write down what the simulator does here. The writer supplies the key.
+
+  - id: how-enormous-sum-checked
+    question: How can one check a sum that has more terms than there is time?
+    role: spine
+    answer: >-
+      One lets the other side add everything except in one variable. The result is a polynomial in this variable, and two values of it must give the claimed sum. Then one puts a random number for the variable and asks again. A false claim stays false in almost every round, until at the end one single value remains, and this one can calculate.
+    opening: >-
+      Somebody has added the values of a formula at all $2^{100}$ points with coordinates $0$ and $1$ and tells you the result. You do not believe it. To add only one more time would take longer than the age of the universe. You may ask a hundred questions. What do you ask first?
+    able:
+      - play the conversation for three variables from both sides
+      - bound the probability that a false claim survives
+      - explain why the coins must not be known in advance
+    needs:
+      convince/what-interactive-proof-add: What a conversation has to achieve.
+      polynomial-choices/when-do-values-decide: Two different polynomials of small degree agree at few places.
+    atoms: [logic.interactive.sum-check]
+    shows:
+      proofs: [logic.interactive.sum-check.proof]
+      examples: [logic.interactive.eg-sum-check]
+      refutes: [logic.interactive.false-early-coins]
+    leads:
+      convince/how-show-there-is-no-solution: A count of solutions is such a sum.
+      polynomials/which-values-determine-polynomial: One random place tells whether two formulas agree.
+    note: >-
+      Play the example modulo $13$ with $X_1X_2+X_2X_3+1$. The sum over the eight points is $12$. Let one reader be honest and then lie with $11$. After the lie a false polynomial has to be sent, and it agrees with the true one at one place at most. So the lie has to be continued with the next variable, and it dies at the end, unless the coin has hit the one place. The wrong turn is to save time by telling all random numbers at the beginning. Then the liar draws a line through the right point, and the check fails almost always. This is the refuted claim, and its witness needs only one variable. The order of the messages is part of the proof. The second question that readers ask is why numbers other than $0$ and $1$ are allowed, although the sum does not use them. With only two values a lie at one of them would have the chance $\frac12$ in each round. In a large field it has almost none. So the formula is used at places where it has no meaning, and this is the idea that carries the next page too. The time for the honest side is enormous, and this is allowed here. The picture is a tree of partial sums, of which one follows a single path down. Close with x.logic.interactive.best-lie, where the liar plays as well as possible.
+
+  - id: how-show-there-is-no-solution
+    question: How does one show that a puzzle has no solution?
+    role: spine
+    answer: >-
+      A solution can be shown, but there is nothing to show if there is none. One counts instead. The number of solutions is a sum over all choices, if true and false are written as $1$ and $0$ and the conditions as a polynomial. That this sum is zero can be checked in a conversation. So for every puzzle whose solutions are quickly checked one can also be convinced that it has none.
+    opening: >-
+      Somebody claims to have searched through all the $2^{100}$ ways to answer a hundred questions with yes and no, and that none of them satisfies a long list of conditions. If there were a solution, it could be shown to you in a minute. What could be shown to you now?
+    able:
+      - turn conditions into a polynomial that is $1$ at solutions and $0$ elsewhere
+      - follow how the count becomes a conversation
+      - say why the calculation needs a large prime and who has to look for it
+    needs:
+      convince/how-enormous-sum-checked: The check of a sum.
+      hard/what-mean-reduce-one-problem: Every problem in NP can be written as conditions with three literals.
+      share-secret/how-large-prime-found-certified: Large primes are frequent and can be tested.
+    atoms: [logic.interactive.counting, logic.interactive.no-solutions]
+    shows:
+      proofs: [logic.interactive.counting.proof, logic.interactive.no-solutions.proof]
+    missing:
+      - kind: statement
+        what: Exactly the problems that can be decided with a polynomial amount of space have interactive proofs (Shamir, with the shorter proof by Shen)
+        why: It says how far conversations reach. The library has the check of a sum and the count of solutions. Missing are the class of problems with polynomial space, a complete problem for it (formulas with "for all" and "there is"), and the step that lowers the degree after each quantifier.
+    leads:
+      hard/can-space-be-used-again: What can be decided with little space can also be shown in a conversation. The library does not prove this yet.
+    note: >-
+      Take the conditions "$a$ or $b$" and "not $a$, or $c$". The polynomial is $\bigl(1-(1-a)(1-b)\bigr)\bigl(1-a(1-c)\bigr)$. At the eight points it is $1$ four times and $0$ otherwise, so the sum is $4$. Let the reader check this first. The wrong turn is that the calculation may be done modulo a small prime. If the number of solutions were a multiple of the prime, it would look like zero. So the prime must be larger than $2^n$. It has so many digits that one cannot simply write down a list and choose one. In the theorem the strong side looks for the prime and the weak side tests it with coins, and here two pages of the unit come together. The second wrong turn is to read the theorem as "one can decide quickly whether there is a solution". The strong side has a gigantic task. Only the check is short. It was long believed that conversations add little to what texts can prove, and the page may say this once the writer has checked the history. The picture is a cube with eight corners, four of which are lit, and beside it the same polynomial as a surface over a square that goes beyond the corners. Close with the task to write the conversation for the two conditions modulo $11$ and to play it with a false count $0$. The writer supplies the key.

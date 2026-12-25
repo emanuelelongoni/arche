@@ -1,7 +1,7 @@
 title: Tossing coins
 question: Does tossing coins help a machine?
 answer: >-
-  It helps to find simple methods, and it seems not to change what can be done quickly. If most candidates for a proof of an error are good, one takes a candidate by chance and needs no idea where the good ones are. The error can be made as small as one likes, and it does not depend on the input. To understand such tests one writes a function with yes and no as a sum of waves. The sum shows how much a single coin matters and what a random mistake does. Some coins can be removed again. A calculated average can take their place, and for prime numbers there is a fast test without any chance. Whether this is always possible is not known.
+  It helps to find simple methods, and it seems not to change what can be done quickly. If most candidates for a proof of an error are good, one takes a candidate by chance and needs no idea where the good ones are. The error can be made as small as one likes, and it does not depend on the input. To understand such tests one writes a function with yes and no as a sum of waves. The sum shows how much a single coin matters and what a random mistake does. Some coins can be removed again. A calculated average can take their place, and for prime numbers there is a fast test without any chance. For each length of the input one fixed list of tosses is enough. Whether there is always a fast method without coins is not known.
 belongs: >-
   A reading belongs if a machine tosses coins to save work, if it studies how an answer depends on coins and mistakes, or if it removes the coins again. Proofs that something exists because an average says so belong to the inquiry on existence by chance. The laws of chance themselves have their own inquiries. Coins in a conversation between two sides belong to the inquiry on being convinced.
 readings:
@@ -25,20 +25,16 @@ readings:
     helps:
       algorithms/how-one-sort: There a pivot chosen by chance is good on average, for every list.
       polynomials/which-values-determine-polynomial: The same thought for formulas. One puts in random numbers.
-    atoms: [logic.complexity.miller-rabin]
+    atoms: [logic.complexity.miller-rabin, logic.complexity.bpp-amplify]
     shows:
       terms: [logic.complexity.bpp]
-      proofs: [logic.complexity.miller-rabin.proof]
-    missing:
-      - kind: statement
-        what: If a fast algorithm with coins is wrong with a probability of at most $\frac13$ at every input, then the majority of $t$ independent runs is wrong with a probability of at most $e^{-t/18}$. So the error can be made smaller than $2^{-|x|}$ for every input $x$ in polynomial time.
-        why: The definition of BPP takes the number $\frac13$, and the reader has to see that nothing depends on it. The proof is one line from prob.finite.hoeffding (b), with $t$ variables that take the values $0$ and $1$.
+      proofs: [logic.complexity.miller-rabin.proof, logic.complexity.bpp-amplify.proof]
     leads:
       coins-help/what-function-with-yes-no: Here a claim about one number is tested. Can one test a claim about a gigantic table by looking at three places?
       coins-help/can-coins-be-replaced: The witnesses are nearly everywhere. Why can one not simply name one?
       share-secret/how-large-prime-found-certified: How does one find a prime number with a hundred digits?
     note: >-
-      Modulo a prime number only $1$ and $-1$ have the square $1$, since a product is divisible by a prime number only if a factor is. So $27$ proves that $91$ is composite. The test looks for such a number at the end of a chain of squares. Do one full trial with $221$ and $n-1=4\cdot55$. For $137$ the chain is $188,205$, and neither $1$ nor $-1$ occurs where it should, so $137$ is a witness. For $174$ it is $47,220$, and $220$ is $-1$, so $174$ is not a witness. Only six of the $220$ numbers are not witnesses. The first wrong turn is to test only whether $a^{n-1}$ is $1$. For $561=3\cdot11\cdot17$ this holds for all $320$ numbers that have no common factor with $561$, while only ten numbers pass the full test. The second is to read the result as "the number is prime with probability $0.999999$". The number is prime or it is not, and the chance lies in the coins. The share three quarters cannot be improved for all numbers, since two of the eight numbers below $9$ are not witnesses. For the proof first show the weaker claim that at most half of the numbers fail to be witnesses, by one proper subgroup that contains all of them. The exact count then goes into a second step that may be folded in. The definition of the class BPP comes at the end, when the reader knows an example, and one says that the test is even better, because it errs only on one side. The picture is a field of $220$ squares for $221$ with six dark ones. Close with the task to find the numbers below $15$ and below $21$ that are not witnesses. There are only the first and the last in both cases. The writer supplies the key.
+      Modulo a prime number only $1$ and $-1$ have the square $1$, since a product is divisible by a prime number only if a factor is. So $27$ proves that $91$ is composite. The test looks for such a number at the end of a chain of squares. Do one full trial with $221$ and $n-1=4\cdot55$. For $137$ the chain is $188,205$, and neither $1$ nor $-1$ occurs where it should, so $137$ is a witness. For $174$ it is $47,220$, and $220$ is $-1$, so $174$ is not a witness. Only six of the $220$ numbers are not witnesses. The first wrong turn is to test only whether $a^{n-1}$ is $1$. For $561=3\cdot11\cdot17$ this holds for all $320$ numbers that have no common factor with $561$, while only ten numbers pass the full test. The second is to read the result as "the number is prime with probability $0.999999$". The number is prime or it is not, and the chance lies in the coins. The share three quarters cannot be improved for all numbers, since two of the eight numbers below $9$ are not witnesses. For the proof first show the weaker claim that at most half of the numbers fail to be witnesses, by one proper subgroup that contains all of them. The exact count then goes into a second step that may be folded in. The definition of the class BPP comes at the end, when the reader knows an example, and one says that the test is even better, because it errs only on one side. The number $\frac13$ in it means nothing. The majority of $t$ runs is wrong with a probability of at most $e^{-t/18}$, by Hoeffding's inequality, which may be quoted here with a link. The picture is a field of $220$ squares for $221$ with six dark ones. Close with the task to find the numbers below $15$ and below $21$ that are not witnesses. There are only the first and the last in both cases. The writer supplies the key.
 
   - id: what-function-with-yes-no
     question: What does a function with yes and no look like as waves?
@@ -115,11 +111,11 @@ readings:
     note: >-
       With the majority in each group and then the majority of the three groups, a voter among nine has the influence $\frac14$. Under the majority of all nine it is $\frac{70}{256}$, a little more. With $k$ layers of threes there are $3^k$ voters, and the influence is $2^{-k}$, about $n^{-0.63}$ in place of $n^{-0.5}$. So groups help, and the question is how far this goes. The sum of the squares alone gives a largest influence of at least $\frac1n$ for a rule with as many yes as no. The theorem has $\frac{\ln n}{9n}$. Be honest about the constant. The new bound is better than $\frac1n$ only for more than about eight thousand voters, and the theorem is about growth. That suitable groups of about $\log_2n$ voters reach this order is known, but the library does not contain it, and the page marks this. The wrong turn in the proof is to expect more from the squares. They know only the total influence, and it can be as small as $1$. The new idea is to look at $D_if$, which is $0$ at most points. A function that is rarely different from $0$ cannot have all its weight on short products, and this is what the inequality for fourth powers says. Prove the inequality for two numbers by multiplying out, and then the step from $n-1$ to $n$ variables. The bound for the number of voters in the last theorem is gigantic, already $e^{100}$ for total influence $1$ and an error of $\frac1{10}$. It is remarkable only because $n$ does not occur in it. The picture is a bar for each length of the products, before and after damping. Close with x.comb.boolean.few-coordinates, parts (a) and (b), where a rule of small degree depends exactly on few voters.
 
-  - id: can-coins-be-replaced
-    question: Can the coins be replaced?
+  - id: what-if-average-is-known
+    question: What if one calculates the average instead of tossing?
     role: spine
     answer: >-
-      Sometimes, and then by calculation. If chance does well on average, then after every toss one of the two sides still does well on average. Whoever can calculate these averages chooses the better side each time and needs no coin. Whether every fast method with coins can be replaced by a fast one without them is not known.
+      Sometimes, and then by calculation. If chance does well on average, then after every toss one of the two sides still does well on average. Whoever can calculate these averages chooses the better side each time and needs no coin. The coins had only one task, to show that something good exists, and the calculation finds it.
     opening: >-
       Each of ten conditions names three different variables and is satisfied if at least one of them has the value that the condition asks for. Toss a coin for each variable. On average $8.75$ conditions are satisfied. So some choice of the values satisfies at least nine. How do you find one without trying all choices and without tossing a coin?
     able:
@@ -127,7 +123,7 @@ readings:
       - say what one must be able to calculate for this
       - divide a graph so that at least half of the edges are cut, in two ways
     needs:
-      coins-help/how-can-one-test-with: Fast algorithms with coins, and the class BPP.
+      coins-help/how-can-one-test-with: Fast algorithms with coins.
       chance-means/whose-average: The mean of a mean.
       hard/why-one-puzzle-holds-all: Conditions on variables. To satisfy all of them is hard in general.
     helps:
@@ -135,18 +131,37 @@ readings:
     atoms: [comb.probabilistic.derandomise, prob.finite.max-cut]
     shows:
       proofs: [comb.probabilistic.derandomise.proof, prob.finite.max-cut.proof-by-chance, prob.finite.max-cut.proof-by-improvement]
-    missing:
-      - kind: statement
-        what: For every problem in BPP and every length $n$ there is one word of random bits, of polynomial length, that gives the right answer for all inputs of length $n$. So every problem in BPP has circuits of polynomial size (Adleman).
-        why: One list of coins for all inputs is the first answer to the question of the title. The proof makes the error smaller than $2^{-n}$ by repetition and adds the errors over the $2^n$ inputs.
-      - kind: statement
-        what: The class BPP lies in the second level of the polynomial hierarchy (Sipser, Gács, Lautemann)
-        why: It says that coins are not stronger than two alternations of "there is" and "for all". The proof covers all words by few translates of the set of good words, which is possible if and only if the set is large.
     leads:
-      coins-help/must-prime-test-toss: The most famous test with coins has lost them.
+      coins-help/can-coins-be-replaced: This works if the averages can be calculated. What can be said about all methods with coins?
       nearly-best/when-simple-rule-come-close: Nine of ten conditions is not all of them. How near to the best can a fast method come?
     note: >-
-      Work the method on four or five conditions with a table of averages. A condition that is satisfied counts $1$, one with $j$ open variables counts $1-2^{-j}$, and one without a hope counts $0$. At the start ten conditions give $10\cdot\frac78=8.75$. The sum never falls if one takes the better side, and at the end it is a whole number, so at least $9$. The wrong turn is to think that this works for every method with coins. One has to calculate the average after each toss, and for the prime test of the first page nobody knows how to do this. The second wrong turn is to think that the method finds the best choice. It finds one that is at least average. For the graph the same method says that each vertex goes to the side where fewer of its neighbours stand already. Set beside it the proof by improvement, which begins anywhere and moves a vertex as long as this helps. Three proofs of one theorem stand next to each other, one that only says there is a cut, and two that find it. Then the open question. The two missing theorems may be told with their ideas and with a clear mark that the library does not yet prove them. The list of coins that is good for all inputs exists, but nobody says how to find it, so this does not give a fast method. The picture is a tree of tosses with the average at each node and one path that never goes down. Close with the task to carry out the method for a graph with six vertices, in two different orders of the vertices. The writer supplies the graph and the key.
+      Work the method on four or five conditions with a table of averages. A condition that is satisfied counts $1$, one with $j$ open variables counts $1-2^{-j}$, and one without a hope counts $0$. At the start ten conditions give $10\cdot\frac78=8.75$. The sum never falls if one takes the better side, and at the end it is a whole number, so at least $9$. The wrong turn is to think that this works for every method with coins. One has to calculate the average after each toss, and for the prime test of the first page nobody knows how to do this. The second wrong turn is to think that the method finds the best choice. It finds one that is at least average. For the graph the same method says that each vertex goes to the side where fewer of its neighbours stand already. Set beside it the proof by improvement, which begins anywhere and moves a vertex as long as this helps. Three proofs of one theorem stand next to each other, one that only says there is a cut, and two that find it. The picture is a tree of tosses with the average at each node and one path that never goes down. Close with the task to carry out the method for a graph with six vertices, in two different orders of the vertices. The writer supplies the graph and the key.
+
+  - id: can-coins-be-replaced
+    question: Can the coins always be replaced?
+    role: spine
+    answer: >-
+      In two ways, but neither is a fast method that somebody could write down. For each length there is one list of tosses that is right for all inputs of this length at once, so a small circuit needs no coins. And chance can be replaced by two moves of a game, one that chooses and one that answers. So if P were equal to NP, coins would be superfluous. Whether they are superfluous in any case is not known.
+    opening: >-
+      A test tosses a thousand coins and is right for each single input with great probability. Is there one list of a thousand results that you could print in a book, and that is right for all inputs with a hundred digits at once? And if there is, how would you find it?
+    able:
+      - prove that one list is good for all inputs, by adding small errors
+      - recognise a large set by a few shifted copies that cover everything
+      - say why both theorems leave the question of the title open
+    needs:
+      coins-help/how-can-one-test-with: The class BPP, and errors made small by repetition.
+      hard/why-one-puzzle-holds-all: A computation as a table in which each place depends on few others.
+      chance-exists/what-average-guarantee: If something fails with a probability less than one, some choice succeeds.
+    atoms: [logic.complexity.adleman, logic.complexity.sipser-lautemann, logic.complexity.p-circuits]
+    shows:
+      terms: [logic.complexity.sigma-two]
+      proofs: [logic.complexity.adleman.proof, logic.complexity.sipser-lautemann.proof, logic.complexity.p-circuits.proof]
+    leads:
+      coins-help/must-prime-test-toss: The most famous test with coins has lost them.
+      lower/what-almost-all-functions-need: Circuits of small size are more than fast methods. What do they still not reach?
+      hard/why-question-p-np-difficult: Another question about classes that nobody can answer.
+    note: >-
+      There are $2^n$ inputs of length $n$. If the error at each of them is at most $2^{-(n+1)}$, then all errors together have a probability of at most $\frac12$, so some list of tosses has no error at all. The numbers in the opening are only a picture, and the page then says how many tosses the proof really takes. The first wrong turn is to add the errors before they have been made small. With $\frac13$ at each input the sum says nothing. The second is to call this a method. The list exists for each length, and nobody says how to find it. That circuits may contain something that no machine can calculate is shown by a set of lengths that is not decidable, in the text of p-circuits. The proof of p-circuits is the table from the page on puzzles, read as wiring, and may be short here. For the second theorem begin with a set of words that is almost everything and one that is almost nothing. A few shifted copies of the first cover all words, and copies of the second never do. "There are shifts such that every word is covered" has the form of a move that beats every reply. This sentence is the heart. The picture is a square with a large dark set and its three shifted copies, and beside it a small set with three copies. Close with x.logic.complexity.np-in-bpp.
 
   - id: must-prime-test-toss
     question: Must a test for prime numbers toss coins?
@@ -160,7 +175,7 @@ readings:
       - explain why remainders modulo a short polynomial make the test short
       - follow a proof that counts the same values from below and from above
     needs:
-      coins-help/how-can-one-test-with: The test with coins.
+      coins-help/how-can-one-test-with: The test with coins, which is to be replaced.
       first-rings/wrong-formula: The $p$-th power of a sum in characteristic $p$.
       cyclic/units-prime: A finite group of nonzero elements in a field is cyclic.
       polynomial-choices/when-do-values-decide: A polynomial has at most as many roots as its degree.

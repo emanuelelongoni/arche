@@ -562,3 +562,105 @@ with Fig("mirror", 150) as f:
         f.dot(X(k), Y(v), "a", 4)
     for v, s in ((0, "0"), (-1, "−1"), (-2, "−2")):
         f.text(14, Y(v) + 5, s, size=13)
+
+# ---------------------------------------------------------------- what is a graph, and when are two the same
+page("dev.comb.graphs.maps.same-graph")
+
+
+def ring(m, cx, cy, r, start=math.pi / 2):
+    """m points on a circle, the first at the top, then clockwise."""
+    return [(cx + r * math.cos(start - 2 * math.pi * k / m), cy - r * math.sin(start - 2 * math.pi * k / m)) for k in range(m)]
+
+
+def graph(f, P, E, k="l", dots="a", r=4.6):
+    for a, b in E:
+        f.line(*P[a], *P[b], k)
+    for q in (P.values() if isinstance(P, dict) else P):
+        f.dot(*q, dots, r)
+
+
+side = {frozenset((i, (i + 1) % 5)) for i in range(5)}
+diag = {frozenset(e) for e in it.combinations(range(5), 2)} - side
+assert {frozenset(2 * x % 5 for x in e) for e in side} == diag
+
+# The pentagon with its star, and the star drawn as a pentagon.
+with Fig("star", 128) as f:
+    P = ring(5, 62, 64, 46)
+    graph(f, P, sorted(map(sorted, side)))
+    graph(f, P, sorted(map(sorted, diag)), "x")
+    R = ring(5, 192, 64, 46)
+    Q = [None] * 5
+    for i in range(5):
+        Q[2 * i % 5] = R[i]
+    graph(f, Q, sorted(map(sorted, diag)), "x")
+    for i in range(5):
+        for C, (cx, cy) in ((P, (62, 64)), (Q, (192, 64))):
+            f.text(cx + 1.28 * (C[i][0] - cx), cy + 5 + 1.28 * (C[i][1] - cy), str(i), size=12)
+
+# Four points in a row and the missing lines.
+with Fig("zigzag", 96) as f:
+    A = {"a": (24, 70), "b": (48, 26), "c": (76, 70), "d": (100, 26)}
+    E = ["ab", "bc", "cd"]
+    miss = ["".join(e) for e in it.combinations("abcd", 2) if "".join(e) not in E]
+    assert set(miss) == {"bd", "ad", "ac"}
+    B = {"b": (156, 70), "d": (180, 26), "a": (208, 70), "c": (232, 26)}
+    graph(f, A, E); graph(f, A, miss, "x"); graph(f, B, miss, "x")
+    for C in (A, B):
+        for v, (x, y) in C.items():
+            f.text(x, y + (18 if y > 50 else -10), f"_{v}_", size=14)
+
+# A hexagon and two triangles.
+with Fig("six", 104) as f:
+    graph(f, ring(6, 58, 52, 40), [(i, (i + 1) % 6) for i in range(6)])
+    for cx in (156, 220):
+        graph(f, ring(3, cx, 58, 27), [(0, 1), (1, 2), (0, 2)])
+
+# The path of four points blown up to eight.
+with Fig("blow", 116) as f:
+    P = {(s, i): (34 + 62 * j, 28 + 44 * i) for j, s in enumerate("ABCD") for i in range(2)}
+    for j, s in enumerate("ABCD"):
+        f.box(18 + 62 * j, 12, 32, 76, "wash", r=14)
+        f.text(34 + 62 * j, 108, f"_{s}_", size=15)
+    E = [((s, i), (t, j)) for s, t in ("AB", "BC", "CD") for i in range(2) for j in range(2)] + [((s, 0), (s, 1)) for s in "BC"]
+    assert len(E) == 14 == 8 * 7 // 4
+    go = dict(zip("ABCD", "BDAC"))
+    edges = {frozenset(e) for e in E}
+    for u, v in it.combinations(P, 2):
+        assert (frozenset((u, v)) in edges) != (frozenset(((go[u[0]], u[1]), (go[v[0]], v[1]))) in edges)
+    graph(f, P, E)
+
+# ---------------------------------------------------------------- when can one get from every point to every other
+page("dev.comb.graphs.connected.every-point")
+CELL = {3 * r + c + 1: (r, c) for r in range(3) for c in range(3)}
+knight = {frozenset((a, b)) for a, b in it.combinations(CELL, 2)
+          if sorted((abs(CELL[a][0] - CELL[b][0]), abs(CELL[a][1] - CELL[b][1]))) == [1, 2]}
+RING = [1, 6, 7, 2, 9, 4, 3, 8]
+assert knight == {frozenset((RING[i], RING[(i + 1) % 8])) for i in range(8)}
+
+
+def board(f, x, y, s, white, black):
+    for c, (r, k) in CELL.items():
+        f.box(x + s * k, y + s * r, s, s, "l", r=0)
+        if c in white or c in black:
+            f.dot(x + s * k + s / 2 + 3, y + s * r + s / 2 + 3, "c" if c in white else "a", 9)
+        f.text(x + s * k + 7, y + s * r + 12, str(c), size=11)
+
+
+# The beginning and the second aim.
+with Fig("board", 122) as f:
+    board(f, 14, 10, 33, {1, 3}, {7, 9})
+    board(f, 143, 10, 33, {1, 9}, {3, 7})
+
+# The moves on the board, and the same lines pulled straight.
+with Fig("ring", 142) as f:
+    P = {c: (20 + 40 * k, 30 + 40 * r) for c, (r, k) in CELL.items()}
+    R = dict(zip(RING, ring(8, 186, 70, 42)))
+    R[5] = (186, 70)
+    for Q in (P, R):
+        for e in sorted(map(sorted, knight)):
+            f.line(*Q[e[0]], *Q[e[1]], "l")
+        for c, q in Q.items():
+            f.dot(*q, "c" if c in (1, 3) else "a", 8 if c in (1, 3, 7, 9) else 3)
+    for c, (x, y) in R.items():
+        d = 1.42 if c != 5 else 1
+        f.text(186 + d * (x - 186) + (12 if c == 5 else 0), 70 + d * (y - 70) + 5, str(c), size=12)

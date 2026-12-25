@@ -376,14 +376,17 @@ When the step brings any two points closer by one common factor below 1, and not
    - *Leads to* [What can one do in a space whose points are maps?](#operators): For a linear law the corrections add up to one series, the exponential of a map.
    - *Leads to* [What is an arbitrary action made of?](groups.md#coset-actions): Time acts on the states, and the solutions run along the orbits.
    - *Leads to* [What if points come closer and closer, and there is nothing where they should meet?](#nearness): The space of functions had no holes, with the largest distance. With other distances it has.
-5. **How many theorems is one contraction?** *(bridge)* 5 atoms.
+5. **How many theorems is one contraction?** *(bridge)* **Exists:** `dev.ana.contract.banach.one-proof-many-spaces`. 5 atoms.
    - *Answer:* Many. Choose the space and the step, and the same proof gives the inverse of a matrix near the identity, the local inverse of a differentiable map, a root in the $p$-adic integers, and a set made of smaller copies of itself. What changes is what a point is and what near means.
-   - *Opening:* To invert a number near 1 one can use $1 + a + a^2 + \cdots$ in place of $\frac1{1-a}$. Read $a$ as a matrix, and nothing in the proof changes.
+   - *Opening:* Copy a drawing at half size, paste three copies on one sheet, and do it again and again. A cat, a letter and a dot all turn into the same picture. The machine forgets what it was given.
    - *Afterwards the reader can* name the space, the distance, the step and the factor in each of the theorems
    - *Afterwards the reader can* judge whether a new equation can be brought into this form
    - *Needs* [When does repeating a step lead to a solution?](#contraction): The one theorem that is used each time.
    - *Helped by* [How does Newton's method find a root?](#contraction): The step is a simplified form of Newton's.
    - *Helped by* [When does a law of change fix the future?](#contraction): The first case in which the points are functions.
+   - *Leads to* [What is a $p$-adic number?](numbers.md#hasse): The roots modulo all powers of $p$ fit together to one new number.
+   - *Leads to* [What can one do in a space whose points are maps?](#operators): Matrices were points here. Linear maps of any normed space can be.
+   - *Leads to* [What if points come closer and closer, and there is nothing where they should meet?](#nearness): Why nothing was missing had a different reason each time.
    - Joins: [When can an equation be solved for some of its variables?](#implicit) · [What can be solved in power series that could not be solved before?](rings.md#completion) · [What dimension has a set that repeats itself?](dynamics.md#fractals) · [What does rounding do to an answer?](linear.md#numerics)
    - *For the writer:* Of the statement on self-similar sets only the existence and uniqueness of the set belong here, not its dimension.
 

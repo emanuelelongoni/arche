@@ -429,7 +429,7 @@ An operator is a linear map from a space to itself, so it can be repeated. A lin
 
 *What belongs here.* A reading belongs if it is about subspaces that one operator maps into themselves, and lines above all. Polynomials that vanish at the operator belong with annihilate, the forms that remain when there are too few eigenvectors with canonical, several operators at once with several, and perpendicular eigenvectors with spectral.
 
-1. **Which lines does a map keep?** 2 atoms.
+1. **Which lines does a map keep?** **Exists:** `dev.lin.invariant.lines.ten-times`. 2 atoms.
    - *Answer:* Those of the vectors that the map only multiplies by a number. To find them, look for the numbers first. In finite dimension a number is an eigenvalue exactly when subtracting it from the operator destroys invertibility, and the determinant turns this into a polynomial equation. Eigenvectors for different numbers are independent, so there are at most as many numbers as the dimension.
    - *Opening:* A map of the plane doubles the vector $(1,-2)$ and multiplies $(1,1)$ by 5. Where does it send $(1,0)$? And where does the map end after it is applied ten times? Both answers are quick once $(1,0)$ is written with the two given vectors.
    - *Afterwards the reader can* find the eigenvalues and eigenvectors of a small matrix, and use them to compute its powers
@@ -442,7 +442,7 @@ An operator is a linear map from a space to itself, so it can be repeated. A lin
    - *Leads to* [Why is there one dominant direction?](#positive-matrices): If all entries are positive, one of the lines attracts almost every vector.
    - *Leads to* [What do the powers of a matrix do in the long run?](#exponential): Along an eigenvector the powers of a matrix are the powers of a number.
    - *For the writer:* The picture shows the plane with the two lines of the example, a vector, its two parts along the lines, and the image of each part. The definition of the characteristic polynomial is shown up to the minimal polynomial, which waits for the fourth page. A line says what the trace is, what monic means, and that determinants of matrices with polynomials as entries follow the same rules, as the pages on volume prove for every commutative ring. The definition of an invariant subspace is shown here for lines only.
-2. **What does an eigenvalue depend on?** 5 atoms.
+2. **What does an eigenvalue depend on?** **Exists:** `dev.lin.invariant.field.quarter-turn`. 5 atoms.
    - *Answer:* Not on the basis, but on the field. A quarter turn of the plane keeps no real line and two complex ones. If every polynomial of degree at least 1 has a root in the field, every operator on a nonzero space of finite dimension has an eigenvalue. Over the real numbers such an operator keeps a line or a plane, and always a line if the dimension is odd. In infinite dimension there may be no line and no plane that is kept, whatever the field.
    - *Opening:* Turn the plane by a right angle. No line stays where it was. Now read the same matrix with complex numbers. The vector $(1,i)$ is sent to $i$ times itself.
    - *Afterwards the reader can* find the eigenvalues of one matrix over several fields

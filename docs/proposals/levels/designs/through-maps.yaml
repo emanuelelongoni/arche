@@ -100,6 +100,7 @@ readings:
   - id: what-can-cancelled
     question: Can one see without elements that a map is injective?
     role: spine
+    exists: dev.cat.cancel.iso-criteria.what-decides
     answer: >-
       Among sets, yes: injective functions are those that can be cancelled when they come last, and surjective ones those that can be cancelled when they come first. The two definitions are one
       definition read in both directions, and this is the first duality. In other categories cancelling is its own notion. The whole numbers among the fractions can be cancelled on both sides although they are
@@ -142,12 +143,13 @@ readings:
   - id: known-by-maps
     question: Do all the maps into a thing together determine it?
     role: spine
+    exists: dev.cat.maps.known-by-maps.ask-the-identity
     answer: >-
       Yes, up to isomorphism, if one knows not only the maps but also how they are composed. A matching of the maps that respects composition comes from exactly one isomorphism, the partner of the identity. If one knows only how many maps there are from each object, two
       objects that are not isomorphic may agree. Finite groups are a case where counting is enough after all.
     opening: >-
-      Two groups are given. For every group $X$ the homomorphisms from $X$ to the first have been matched with those from $X$ to the second, and the matchings respect composition. That is an endless list. One entry of it
-      gives all the others. Which?
+      A group with eight elements is hidden. You name groups, and are told how many homomorphisms go from each of them to the hidden one. From the integers there are eight, from the group with two elements there are six.
+      That decides it. Can one always win, and from where does one have to look?
     able:
       - build the isomorphism from a matching of maps, by asking for the image of the identity
       - tell a matching that respects composition from a mere count
@@ -178,6 +180,7 @@ readings:
   - id: group-category
     question: What is a group, seen from further away?
     role: spine
+    exists: dev.cat.maps.isomorphisms-torsor.which-does-nothing
     answer: >-
       A category with one object, in which every arrow can be undone. With several objects the same condition gives a groupoid: the objects are things of one kind, the arrows all the ways to match them. The ways to match two isomorphic things are a torsor under
       the symmetries of either. An action of a group gives such a groupoid, with the orbits as classes of isomorphic points and the stabilisers as symmetries.
@@ -204,8 +207,8 @@ readings:
       cat.group.functors: Homomorphisms as maps between such categories, shown in the next inquiry.
       grp.actions.action-as-functor: An action as a functor, shown in the next inquiry.
     leads:
-      coverings/how-coverings-match-subgroups: The paths in a space, up to homotopy, form a groupoid. Its groups of symmetries are the fundamental groups, and a change of the base point is a choice of matching.
-      fibres/transversals: Choosing one matching for each object is choosing a point in every coset.
+      coverings/how-coverings-match-subgroups: The paths in a space, up to homotopy, form a groupoid. Its groups of symmetries are the fundamental groups, and a path from one base point to another gives a matching of their groups.
+      fibres/transversals: In the groupoid of an action, choosing one arrow from a fixed point to each point of its orbit is choosing an element in every coset of the stabiliser.
       through-maps/known-by-maps: With one object the theorem says which bijections of a group to itself respect multiplication from the right. They are the multiplications from the left.
     note: >-
       Torsors are met here for the second time, or for the first if the reader comes from sets. Say it: a set of matchings is a group that has forgotten its identity, and choosing one matching is choosing an origin. The arrows of the category made from a group are its elements, and composition is

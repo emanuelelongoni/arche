@@ -1,0 +1,247 @@
+owner: dev.set.maps.by-parts.known-in-pieces
+piles:
+- name: pieces
+  title: Seen piece by piece
+  show: 2
+  place: after "if the pieces are chosen with care"
+  note: '*How many points at once?* Say the property in full, with "for all". If it speaks of one point at a time, the pieces
+    decide. If it speaks of two or more, ask whether one piece contains them. If not, be careful.'
+  items:
+  - id: dev.set.maps.by-parts.known-in-pieces/checked-on-pieces
+    marks: {purpose: local-or-not, capability: recognise, about: [set.maps.gluing], needs: [], world: any sets, load: 2,
+      belief: Whatever holds on each piece holds on the whole.}
+    form: choice
+    many: true
+    question: A set $X$ is covered by a family of subsets, the pieces. There may be infinitely many pieces, and they may
+      overlap. Let $f$ and $g$ be maps from $X$ to the integers. Which of these are true on all of $X$ as soon as they are
+      true on each piece?
+    options:
+    - $f$ has only positive values
+    - $f$ is constant
+    - $f = g$
+    - $f$ takes only finitely many different values
+    notes:
+    - ''
+    - Take two non-empty pieces without a common point.
+    - ''
+    - Take infinitely many pieces.
+    answer:
+    - 0
+    - 2
+    explanation: The first and the third say something about each single point, and each point lies in a piece. If two non-empty
+      pieces have no common point, $f$ may have the value $1$ on one and $2$ on the other. And let $X$ be the set of the
+      numbers $1, 2, 3, \dots$, let the $n$-th piece be $\lbrace n \rbrace$, and let $f(n) = n$. Then there is one value
+      on each piece, and there are infinitely many in all.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/KnownInPieces.lean
+      declaration: Arche.Drills.Items.KnownInPieces.checked_on_pieces
+      scope: For every set X, every cover by pieces with any set of indices, and all maps to the integers, "only positive
+        values" and "f = g" pass from the pieces to the whole. "Constant" and "only finitely many values" do not, by the
+        examples of the explanation, with the numbers 0, 1, 2, ... for the pieces {n}. Also that the last property does
+        pass to the whole if there are only finitely many pieces.
+  - id: dev.set.maps.by-parts.known-in-pieces/how-many-fit
+    marks: {purpose: glue-maps, capability: apply, about: [set.maps.gluing], needs: [], world: finite sets, load: 1, belief: Two
+        maps on overlapping pieces always fit together.}
+    form: numbers
+    question: Let $X = \lbrace 1, 2, 3, 4, 5, 6 \rbrace$, with the pieces $\lbrace 1, 2, 3 \rbrace$ and $\lbrace 3, 4, 5,
+      6 \rbrace$. On each piece somebody chooses a map to $\lbrace 0, 1 \rbrace$.
+    rows:
+    - How many pairs of choices are there?
+    - In how many of them do the two maps come from one map on $X$?
+    answer:
+    - 128
+    - 64
+    explanation: There are $2^3 = 8$ maps on the first piece and $2^4 = 16$ on the second, so $8 \cdot 16 = 128$ pairs.
+      Two maps fit together exactly if they agree at $3$, and then they come from exactly one map on $X$. So the pairs that
+      fit are as many as the maps $X \to \lbrace 0, 1 \rbrace$, and these are $2^6 = 64$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/KnownInPieces.lean
+      declaration: Arche.Drills.Items.KnownInPieces.how_many_fit
+      scope: Both numbers, for the set and the two pieces of the question. Also that there are 8 and 16 maps on the pieces,
+        that a pair comes from a map on X exactly if the two maps agree at 3, that this map is then unique, and that there
+        are 64 maps on X.
+- name: both
+  title: Side by side, or one of each
+  show: 2
+  place: after "exactly one map from the empty set to"
+  note: '*Which way do the arrows go?* A map out of a disjoint union is a choice for each part. A map into a product is
+    a choice for each factor. In both cases the numbers of choices are multiplied.'
+  items:
+  - id: dev.set.maps.by-parts.known-in-pieces/sum-and-product
+    marks: {purpose: sum-or-product, capability: apply, about: [set.maps.by-parts], needs: [], world: finite sets, load: 2,
+      belief: The union and the disjoint union have the same number of elements.}
+    form: numbers
+    question: Let $X_1 = \lbrace a, b \rbrace$ and $X_2 = \lbrace b, c, d \rbrace$, with four different elements $a, b,
+      c, d$, and let $S = \lbrace 0, 1 \rbrace$. How many elements have these sets?
+    rows:
+    - the union $X_1 \cup X_2$
+    - the disjoint union $X_1 \sqcup X_2$
+    - the product $X_1 \times X_2$
+    - the set of maps $X_1 \sqcup X_2 \to S$
+    - the set of maps $S \to X_1 \times X_2$
+    answer:
+    - 4
+    - 5
+    - 6
+    - 32
+    - 36
+    explanation: The union is $\lbrace a, b, c, d \rbrace$. In the disjoint union $b$ occurs twice, once from each set.
+      The product has $2 \cdot 3$ pairs. A map from the disjoint union to $S$ is a map on $X_1$ and a map on $X_2$, so there
+      are $4 \cdot 8 = 32$. A map from $S$ to the product is a map to $X_1$ and a map to $X_2$, so there are $4 \cdot 9
+      = 36$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/KnownInPieces.lean
+      declaration: Arche.Drills.Items.KnownInPieces.sum_and_product
+      scope: All five numbers, for any four different elements a, b, c, d. Also that the union is {a, b, c, d}, that b occurs
+        exactly twice in the disjoint union, once from each set, and that maps out of the disjoint union and maps into the
+        product correspond to pairs of maps, with 4 times 8 and 4 times 9 pairs.
+  - id: dev.set.maps.by-parts.known-in-pieces/with-nothing
+    marks: {purpose: sum-or-product, capability: explain, about: [set.maps.by-parts], needs: [], world: empty sets, load: 1,
+      belief: There is no map from the empty set.}
+    form: numbers
+    question: Let $X$ be a set with $5$ elements.
+    rows:
+    - How many maps $\varnothing \to X$ are there?
+    - How many maps $X \to \varnothing$ are there?
+    - How many maps $\varnothing \to \varnothing$ are there?
+    - How many elements has $X \times \varnothing \times X$?
+    answer:
+    - 1
+    - 0
+    - 1
+    - 0
+    explanation: A map from the empty set has no value to choose, so there is exactly one, also if the target is empty.
+      A map from $X$ to the empty set would need a value for each element of $X$, and there is none. In the last row a triple
+      would need an entry from the empty set.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/KnownInPieces.lean
+      declaration: Arche.Drills.Items.KnownInPieces.with_nothing
+      scope: All four numbers, for every set X with 5 elements and every empty set. Also that there is exactly one map from
+        an empty set to any set, the empty one included, and no map to an empty set from a set that has an element.
+- name: columns
+  title: Columns and choices
+  show: 2
+  place: after "and the product is empty"
+  note: '*Draw the columns.* Put the source above the target, each element over its value. A section takes exactly one element
+    from each column.'
+  items:
+  - id: dev.set.maps.by-parts.known-in-pieces/sections-of-remainder
+    marks: {purpose: choose-sections, capability: apply, about: [set.maps.families-are-maps], needs: [], world: remainders,
+      load: 1, belief: There are as many sections as elements of the source.}
+    form: numbers
+    question: 'Let $p$ send each of the numbers $1, 2, \dots, 10$ to its remainder on division by $3$. A section of $p$
+      is a map $s : \lbrace 0, 1, 2 \rbrace \to \lbrace 1, \dots, 10 \rbrace$ with $p(s(i)) = i$ for $i = 0, 1, 2$.'
+    rows:
+    - How many numbers lie over $1$?
+    - How many sections has $p$?
+    - How many of them have $s(0) = 3$?
+    answer:
+    - 4
+    - 36
+    - 12
+    explanation: Over $0$ lie $3, 6, 9$, over $1$ lie $1, 4, 7, 10$, and over $2$ lie $2, 5, 8$. A section picks one from
+      each, so there are $3 \cdot 4 \cdot 3 = 36$. If the choice over $0$ is fixed, $4 \cdot 3 = 12$ remain.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/KnownInPieces.lean
+      declaration: Arche.Drills.Items.KnownInPieces.sections_of_remainder
+      scope: All three numbers, for the remainder map from {1, ..., 10} to {0, 1, 2}. Also which numbers lie over 0, over
+        1 and over 2.
+  - id: dev.set.maps.by-parts.known-in-pieces/one-in-each
+    marks: {purpose: choose-sections, capability: explain, about: [set.maps.families-are-maps], needs: [], world: any sets,
+      load: 2, belief: A map with a section is a bijection.}
+    form: choice
+    many: true
+    question: 'Let $p : E \to I$ be a map. A section of $p$ is a map $s : I \to E$ with $p(s(i)) = i$ for every $i \in I$.
+      Which statements say the same as "for every $i \in I$ there is exactly one $e \in E$ with $p(e) = i$", for every map
+      $p$? (These $e$ form the fibre over $i$.)'
+    options:
+    - $p$ is a bijection
+    - $p$ has a section
+    - $p$ has exactly one section
+    - $p$ is injective
+    notes:
+    - ''
+    - A fibre may have two elements.
+    - ''
+    - A fibre may be empty.
+    answer:
+    - 0
+    - 2
+    explanation: The first is the definition. If every fibre has exactly one element, a section has no choice, and there
+      is exactly one. Conversely, let $s$ be the only section. Then every fibre has an element, namely $s(i)$. If some fibre
+      had another one, changing the value of $s$ there would give a second section. For the other two take $E = \lbrace
+      1, 2 \rbrace$ and $I = \lbrace 0 \rbrace$, or $E = \varnothing$ and $I = \lbrace 0 \rbrace$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/KnownInPieces.lean
+      declaration: Arche.Drills.Items.KnownInPieces.one_in_each
+      scope: For all sets and every map p, the statement says the same as "p is a bijection" and as "p has exactly one section".
+        It does not say the same as "p has a section" or as "p is injective", by the two examples of the explanation. Also
+        that changing a section at one place, to another element of the same fibre, gives a second section.
+- name: tables
+  title: Row by row
+  show: 2
+  place: after "takes this step"
+  note: '*Hold one still.* Fix the first variable and ask which map of the second is left. Do not mix the element $g(a)(b)$
+    with the map $g(a)$.'
+  items:
+  - id: dev.set.maps.by-parts.known-in-pieces/times-table
+    marks: {purpose: one-variable-fixed, capability: explain, about: [cat.exponentials.set], needs: [], world: numbers,
+      load: 2, belief: 'If a map of maps is injective, its values are injective maps.'}
+    form: choice
+    many: true
+    question: For an integer $a$ let $g(a)$ be the map $b \mapsto ab$ from the integers to the integers. So $g$ is a map
+      from the integers to the set of maps from the integers to the integers. Which statements are true?
+    options:
+    - $g(2)$ is doubling
+    - $g(a)$ is injective for every $a$
+    - $g$ is injective
+    - Every map from the integers to the integers is $g(a)$ for some $a$
+    notes:
+    - ''
+    - Which map is $g(0)$?
+    - ''
+    - Where does $g(a)$ send $0$?
+    answer:
+    - 0
+    - 2
+    explanation: $g(2)$ sends $b$ to $2b$. The value of $g(a)$ at $1$ is $a$, so different $a$ give different maps, and
+      $g$ is injective. But the map $g(0)$ has the value $0$ everywhere, so it is not injective. And the map $b \mapsto
+      b + 1$ is not a value of $g$, for it sends $0$ to $1$, and every $g(a)$ sends $0$ to $0$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/KnownInPieces.lean
+      declaration: Arche.Drills.Items.KnownInPieces.times_table
+      scope: 'All four statements, for the map g from the integers to the maps from the integers to the integers: the first
+        and third are true, the second and fourth false. Also the reasons given: g(a) has the value a at 1 and 0 at 0, g(0)
+        is 0 everywhere, and b + 1 is not a value of g.'
+  - id: dev.set.maps.by-parts.known-in-pieces/count-tables
+    marks: {purpose: one-variable-fixed, capability: apply, about: [cat.exponentials.set], needs: [], world: finite sets,
+      load: 1, belief: A set of maps cannot be the target of a map.}
+    form: numbers
+    question: Let $A$ have $2$ elements, $B$ have $3$, and $C$ have $2$. Let $C^B$ be the set of all maps $B \to C$. How
+      many maps are there
+    rows:
+    - $A \times B \to C$?
+    - $B \to C$?
+    - $A \to C^B$?
+    - $C^B \to A$?
+    answer:
+    - 64
+    - 8
+    - 64
+    - 256
+    explanation: There are $2 \cdot 3 = 6$ pairs and $2$ possible values for each, so $2^6 = 64$. The set $C^B$ has $2^3
+      = 8$ elements, so there are $8^2 = 64$ maps from $A$ to it, the same number. In the last row the source is $C^B$,
+      and there are $2^8 = 256$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/KnownInPieces.lean
+      declaration: Arche.Drills.Items.KnownInPieces.count_tables
+      scope: All four numbers, for all sets A, B, C with 2, 3 and 2 elements. Also that there are 6 pairs, and that the
+        maps from A x B to C correspond to the maps from A to the set of maps from B to C.

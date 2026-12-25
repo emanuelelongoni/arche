@@ -1,0 +1,60 @@
+id: top.filters.false-cauchy-sequences.witness
+kind: witness
+cluster: top-filters
+status: draft
+title: Countably many ones
+gist: A sequence sees only countably many coordinates, and a filter can see all of them.
+body: |-
+  Let $X$ be the set of all functions $x:\mathbb R\to\{0,1\}$. For a finite set $T\subset\mathbb R$ let $E_T$ be the set of all pairs $(x,y)$ with $x(t)=y(t)$ for all $t\in T$. The sets that contain some $E_T$ form a uniformity: $E_T\cap E_{T'}=E_{T\cup T'}$, and each $E_T$ is an equivalence relation, so $E_T\circ E_T=E_T=E_T^{-1}$. Its topology is the product topology of the discrete spaces $\{0,1\}$: the set $E_T[x]$ is a product of open sets that restricts the coordinates in $T$ to the values of $x$, and every open set of the product around $x$ contains such a set. Let $A\subset X$ be the set of all $x$ with $x(t)=1$ for at most countably many $t$, with the entourages of $X$ restricted to $A$.
+
+  *Cauchy sequences converge*
+
+  Let $(x_n)$ be a Cauchy sequence in $A$. For each $t$ take $E_{\{t\}}$. The numbers $x_n(t)$ are equal for all large $n$. Let $x(t)$ be this value. Then $x_n\to x$ in $X$. By [[top.filters.eg-many-coordinates]] $x\in A$.
+
+  *The space is not complete*
+
+  Let $u$ be the function that is constantly $1$. It lies in the closure of $A$. The sets $E_T[u]\cap A$ generate a filter on $A$. It is a Cauchy filter, because two functions in $E_T[u]$ agree on $T$. If it converged to $x\in A$, then for each $t$ the set $E_{\{t\}}[x]\cap A$ would belong to it, so it would meet $E_{\{t\}}[u]\cap A$. Then $x(t)=1$ for all $t$, and $x\notin A$. This is a contradiction.
+
+  *Where the argument breaks*
+
+  From a Cauchy filter one would like to choose a sequence by taking points from sets $A_1\supseteq A_2\supseteq\cdots$ of the filter, where $A_n$ is $D_n$-small for a list $D_1\supseteq D_2\supseteq\cdots$ of entourages. This works if every entourage contains one of the list. Here no list is enough. Each $D_n$ contains the pairs of $A$ in some $E_{T_n}$. If $t$ lies in none of the finite sets $T_n$, then $E_{\{t\}}$ contains no $D_n$.
+
+  *What is true*
+
+  In a metric space Cauchy sequences are enough, by the argument in [[top.filters.complete]].
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+refutes: top.filters.false-cauchy-sequences
+requires:
+- atom: top.built.product-map
+  capability: apply
+  reason: An open set around a point of a product contains one that restricts finitely many coordinates.
+- atom: top.filters.false-cauchy-sequences
+  capability: read
+  reason: Find a space that sequences cannot leave.
+- atom: top.filters.eg-many-coordinates
+  capability: apply
+  reason: The set A there contains the limits of its sequences and is not closed.
+- atom: top.filters.filters-suffice
+  capability: apply
+  reason: A point of the closure is the limit of a filter that contains the set.
+parts:
+- id: cauchy-sequences-converge
+  title: Cauchy sequences converge
+- id: the-space-is-not-complete
+  title: The space is not complete
+- id: where-the-argument-breaks
+  title: Where the argument breaks
+- id: what-is-true
+  title: What is true
+lean:
+  path: lean/Arche/Lessons/First/W4Topology/CauchySequences.lean
+  declaration: Arche.Lessons.First.W4Topology.CauchySequences.false_cauchy_sequences
+  scope: The uniformity of the sets E_T on the functions from ℝ to {0,1} and its product topology; Cauchy sequences
+    in A converge, with the lemma on limits of sequences in A taken from the file of eg-many-coordinates; the sets
+    E_T[u] ∩ A generate a Cauchy filter without a limit in A, so the claim is false; no countable list of entourages
+    of A has a member inside every entourage. The remark on lists is proved for decreasing lists only, because without
+    that condition the choice described can fail (list_must_decrease); the case of nonempty metric spaces follows
+    from it.

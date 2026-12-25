@@ -2,9 +2,12 @@ id: top.net.subnet
 kind: definition
 cluster: top-nets
 status: draft
-body: For a net η on I take a directed J and a nondecreasing φ from J to I with every i ≤ φ(j) for
-  some j. Then η ∘ φ is a subnet. A subsequence uses strictly increasing indices ℕ → ℕ. Start at
-  zero.
+title: Subnets
+gist: A subnet runs through the stages of a net in its own way, never goes back, and passes every stage.
+body: |-
+  Let $\eta:I\to X$ be a net. Let $J$ be a directed set and $\varphi:J\to I$ a function such that $\varphi(j)\le\varphi(k)$ whenever $j\le k$, and such that for every $i\in I$ there is some $j\in J$ with $i\le\varphi(j)$. Then the net $\eta\circ\varphi:J\to X$ is a *subnet* of $\eta$.
+
+  A *subsequence* of a sequence is given by a strictly increasing function $\varphi:\mathbb N\to\mathbb N$. Subnets are more general, since $\varphi$ may repeat stages and $J$ may be any directed set.
 source:
   path: library/sources/B.x3.5.json
   part: subnet
@@ -20,5 +23,4 @@ requires:
 relations:
 - relation: illuminates
   target: cat.cofinal.order
-  reason: Compare cofinality of retained stages with the same reach condition on images. A subnet
-    map may repeat a stage.
+  reason: Compare cofinality of retained stages with the same reach condition on images. A subnet map may repeat a stage.

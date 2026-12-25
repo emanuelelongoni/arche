@@ -2,7 +2,10 @@ id: top.net.agree
 kind: statement
 cluster: top-nets
 status: draft
-body: For every proper F on a topological space and every x, π converges to x exactly when F does.
+title: A filter and its net have the same limits
+gist: Convergence may be tested on the filter or on its net.
+body: Let $\mathcal F$ be a proper filter on a topological space $X$, let $\pi$ be its net, and let $x\in X$. The net
+  $\pi$ converges to $x$ if and only if $\mathcal F$ converges to $x$.
 source:
   path: library/sources/B.x3.5.json
   part: agree
@@ -15,3 +18,6 @@ requires:
 - atom: top.net.limits
   capability: read
   reason: Test open neighbourhoods.
+- atom: top.net.directed
+  capability: read
+  reason: The pairs of a proper filter form a directed set, so this is a net.

@@ -1,0 +1,29 @@
+id: top.filters.riemann-sums
+kind: statement
+cluster: top-filters
+status: draft
+title: The integral is a limit of a net
+gist: Riemann sums converge to the integral when partitions are made finer, and this is a limit without first, second
+  and third stage.
+body: |-
+  Let $a<b$ and let $f:[a,b]\to\mathbb R$ be bounded. A *tagged partition* $(P,t)$ consists of a partition $a=x_0<x_1<\dots<x_n=b$ and points $t_k\in[x_{k-1},x_k]$ for $k=1,\dots,n$. Its *Riemann sum* is
+  $$S(f,P,t)=\sum_{k=1}^nf(t_k)(x_k-x_{k-1}).$$
+  Let $(P,t)\le(Q,u)$ if every point of the partition $P$ is a point of $Q$. The points $t_k$ and $u_k$ play no part in this relation.
+
+  (a) With this relation the tagged partitions form a directed set.
+
+  (b) Let $J$ be a real number. The function $f$ is integrable with the integral $J$ if and only if the net of its Riemann sums converges to $J$.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+requires:
+- atom: top.net.stages
+  capability: read
+  reason: Know directed sets.
+- atom: ana.integral.riemann
+  capability: read
+  reason: Know partitions, lower and upper sums and the integral.
+- atom: top.net.limits
+  capability: read
+  reason: Know when a net of numbers converges.

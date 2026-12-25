@@ -997,3 +997,11 @@ import Arche.Developments.WhenIIsAdmitted.Claim3
 import Arche.Developments.WhenIIsAdmitted.Claim4
 import Arche.Developments.WhenIIsAdmitted.Claim5
 import Arche.Developments.WhenIIsAdmitted.Claim6
+import Arche.Developments.NoNumberToDivide.Claim1
+import Arche.Developments.NoNumberToDivide.Claim2
+import Arche.Developments.NoNumberToDivide.Claim3
+import Arche.Developments.NoNumberToDivide.Claim4
+import Arche.Developments.NoNumberToDivide.Claim5
+import Arche.Developments.NoNumberToDivide.Claim6
+import Arche.Developments.NoNumberToDivide.Claim7
+import Arche.Developments.NoNumberToDivide.Claim8

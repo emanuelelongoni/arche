@@ -1278,3 +1278,17 @@ if reading("dev.lin.spectral.normal.row-and-column"):
                 if i == 0 < j: f.path(square(x0 + s * j + 4, y0 + 4, s - 8, s - 8), "h")
                 f.text(x0 + s * (j + 0.5), y0 + s * (i + 0.5) + 5, "0" if i > j else "a" if i == j else "b", size=14)
         for x, d in ((x0 - 8, 5), (x0 + 4 * s + 8, -5)): f.path(f"M{x + d} {y0}H{x}V{y0 + 4 * s}H{x + d}", "l")
+
+if reading("dev.lin.spectral.orthogonal.two-turns"):
+    # A ball with the axes z and x, and the axis (1, -1, 1) of the two quarter turns together. x points towards the reader.
+    with Fig("ball", 200) as f:
+        cx, cy, R = 128, 100, 66
+        def P(x, y, z): return cx + R * (y - 0.45 * x), cy - R * (z - 0.38 * x)
+        r = math.sqrt(1 / 3)
+        f.path(f"M{cx - R} {cy}A{R} {R} 0 1 0 {cx + R} {cy}A{R} {R} 0 1 0 {cx - R} {cy}Z", "l")
+        f.path(f"M{cx - R} {cy}A{R} {R * 0.38:.1f} 0 0 0 {cx + R} {cy}", "h")
+        for v, k in (((0, 0, 1), "h"), ((1.55, 0, 0), "h"), ((0, 1, 0), "h"), ((r, -r, r), "l")):
+            s = 1.32
+            f.line(*P(*(-s * c for c in v)), *P(*(s * c for c in v)), k)
+        f.dot(*P(r, -r, r), r=3.2); f.dot(*P(-r, r, -r), r=3.2); f.dot(cx, cy, r=2.4)
+        f.text(P(0, 0, 1.32)[0] + 12, P(0, 0, 1.32)[1] + 10, "_z_"); f.text(P(2.05, 0, 0)[0] - 10, P(2.05, 0, 0)[1] + 6, "_x_"); f.text(P(0, 1.32, 0)[0] + 10, cy + 4, "_y_")

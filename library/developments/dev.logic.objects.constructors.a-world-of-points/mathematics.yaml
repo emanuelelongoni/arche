@@ -8,11 +8,14 @@
   lean:
     path: lean/Arche/Developments/AWorldOfPoints/Claim1.lean
     declaration: Arche.Developments.AWorldOfPoints.Claim1.certificate
-    scope: 'All parts of the claim, for the rules of the library''s calculus of dependent types without the type U. Proved: which types are empty and which are a
-      point; a type does not change when something is put for its variables, so C(n) is the same for all n and C(a, a'', q) the same as C(x, x, refl_x); whatever
-      has an element under assumptions that are points is a point, and types equal by computation are both points or both empty; nobody can write down an element
-      of (0 = 1) -> 0. For the clocks with three hours and with one hour, induction or the single number and the value after the last hour are proved; that all the
-      other rules hold on a clock is not claimed.'
+    scope: >-
+      All parts of the claim, for the rules of the library's calculus of dependent types without the type U.
+      Proved: which types are empty and which are a point; a type does not change when something is put for its
+      variables, so C(n) is the same for all n and C(a, a', q) the same as C(x, x, refl_x); whatever has an
+      element under assumptions that are points is a point, and types equal by computation are both points or
+      both empty; nobody can write down an element of (0 = 1) -> 0. For the clocks with three hours and with one
+      hour, induction or the single number and the value after the last hour are proved; that all the other
+      rules hold on a clock is not claimed. Not covered: the type A + B in the world of points.
     status: certified
     axioms:
     - propext
@@ -102,4 +105,20 @@
     - propext
     - Classical.choice
     - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m7
+  place: >-
+    The last problem, part 3, and the margin note on the clock with three hours
+  claim: >-
+    From c : (D -> (D -> 0)) -> D and r with r (c f) = f one gets the element w (c w) (c w) of 0, with w x y = r x
+    x x. On the clock with three hours no function P has P(0) = 0 and P(s(n)) = n for all n.
+  lean:
+    path: lean/Arche/Developments/AWorldOfPoints/Claim7.lean
+    declaration: Arche.Developments.AWorldOfPoints.Claim7.certificate
+    scope: >-
+      The whole claim. D stands as an assumption, once with c and r and once as a type with the constructor c
+      and definitions by cases. The values of P lie on the same clock.
+    status: certified
+    axioms:
+    - propext
     written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer

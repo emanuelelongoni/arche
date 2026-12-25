@@ -132,7 +132,7 @@ Does this choice fit? Let $(u, v)$ be an arrow from $q$ to $q'$. First $q$ and t
 
 Notice what has *not* been said: that $q$ is $\operatorname{refl}$. The triple $(x, y, q)$ is joined to $(x, x, \operatorname{refl}_x)$, with one end moving. In the picture of the string it was the left one, whose loose end slides.
 
-And now the paper. Take one thing $*$, the place of the sheet, and as arrows the four turns that bring the sheet back to its place: by $0, 1, 2$ and $3$ quarters. They are a group. So $* = *$ has *four* elements. Let $B(*)$ be the set of the four corners. [The transport][^corners] along a proof is the turn itself, and it moves your finger.
+And now the paper. Take one thing $*$, the place of the sheet, and as arrows the four turns that bring the sheet back to its place: by $0, 1, 2$ and $3$ quarters. (Two turns count as the same if they take every point of the sheet to the same place. So a full turn is the turn by $0$, and a quarter back is the turn by $3$ quarters.) They are a group. So $* = *$ has *four* elements. Let $B(*)$ be the set of the four corners. [The transport][^corners] along a proof is the turn itself. The turn by $0$ quarters leaves your finger where it is, and each of the other three moves it.
 
 [^corners]: ![corners]
   The transport along the turn by one quarter. The place stays the same, and the corner under the finger moves on.
@@ -209,7 +209,7 @@ $$(x \cdot y) \circ (z \cdot w) = (x \circ z) \cdot (y \circ w) .$$
 
 1. Show that $x \circ y = x \cdot y$ for all $x$ and $y$.
 2. Show that $x \cdot y = y \cdot x$.
-3. For $x, y : a = a$ one has in general only $x \cdot y$. But for proofs that a proof is equal to itself, elements of $\operatorname{refl}_a = \operatorname{refl}_a$, there is a second way of joining, side by side, and it fits the first as above. What follows? And why does a group in which the order matters not contradict it?
+3. For $x, y : a = a$ there is in general no second way of joining that fits $x \cdot y$ as above. But for proofs that a proof is equal to itself, elements of $\operatorname{refl}_a = \operatorname{refl}_a$, there is a second way of joining, side by side, and it fits the first as above. What follows? And why does a group in which the order matters not contradict it?
 +++ hint
 Put $e$ for two of the four letters.
 +++
@@ -217,7 +217,7 @@ Put $e$ for two of the four letters.
 
 2. Put $x = w = e$: $(e \cdot y) \circ (z \cdot e) = (e \circ z) \cdot (y \circ e)$, that is, $y \circ z = z \cdot y$. By the first part the left side is $y \cdot z$.
 
-3. Two elements of $\operatorname{refl}_a = \operatorname{refl}_a$ can always be exchanged, whatever the type is. For elements of $a = a$ there is in general no second way of joining, and there the order can matter: every group is the group of the arrows of a world with one thing, also a group in which $x \cdot y \ne y \cdot x$. One storey higher there is more room, and two things can go round each other.
+3. Two elements of $\operatorname{refl}_a = \operatorname{refl}_a$ can always be exchanged, whatever the type is. For elements of $a = a$ there is in general no second way of joining that fits the first in this way (to join in the other order, $y \cdot x$, does not), and there the order can matter: every group is the group of the arrows of a world with one thing, also a group in which $x \cdot y \ne y \cdot x$. One storey higher there is more room, and two things can go round each other.
 
 (The first two parts are an observation of Eckmann and Hilton. It explains why the order does not matter for spheres in a space, though it may for loops.)
 :::

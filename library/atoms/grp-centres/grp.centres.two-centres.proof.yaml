@@ -1,0 +1,54 @@
+id: grp.centres.two-centres.proof
+kind: proof
+cluster: grp-centres
+status: draft
+title: The turning cancels and a shift is left
+gist: The linear parts of two turns commute, so the commutator is a shift, and the turn carries this shift to a
+  second one in another direction.
+body: |-
+  Let $A$ and $B$ be the linear parts of $g$ and $h$. So $g(x)=A(x-p)+p$ and $h(x)=B(x-q)+q$.
+
+  *Step 1.* We have $ghg^{-1}h^{-1}=\tau_v$, the shift by $v=(1-A)(1-B)(p-q)$, and $v\ne0$. Rotations about $0$ commute, so $gh$ and $hg$ have the same linear part $AB$. Hence $gh=\tau_vhg$ with
+  $$v=gh(x)-hg(x)=(1-A)p+A(1-B)q-(1-B)q-B(1-A)p=(1-B)(1-A)p-(1-A)(1-B)q$$
+  for every $x$. As $1-A$ and $1-B$ commute, this is $(1-A)(1-B)(p-q)$. A rotation other than the identity fixes only the vector $0$, so $1-A$ and $1-B$ are injective. As $p\ne q$, the vector $v$ is not $0$.
+
+  *Step 2.* If $g$ is no half turn, then $v$ and $Av$ are linearly independent, and $\Gamma$ contains the shifts by both. Indeed $g\tau_vg^{-1}=\tau_{Av}$. The vectors $v$ and $Av$ have the same length. If they were dependent, then $Av=\pm v$. A rotation with this property is $1$ or $-1$, and both are excluded.
+
+  *Step 3.* If $\Gamma$ is also discrete, it is crystallographic. The points $kv+lAv$ with integers $k,l$ are images of $0$ under shifts in $\Gamma$. Each point of the plane differs from one of them by $sv+tAv$ with $0\le s,t\le1$, so its distance from it is at most $2|v|$. So $\Gamma$ is cocompact. Its shifts form a lattice $L$ by [[grp.crystal.bieberbach]], and the linear part of each element maps $L$ to itself. By [[grp.reflections.crystal]] the linear part of a rotation in $\Gamma$ has the order $1$, $2$, $3$, $4$ or $6$. The rotation is conjugate to its linear part by a shift of the plane and has the same order. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: grp.centres.two-centres
+requires:
+- atom: grp.reflections.crystal
+  capability: apply
+  reason: A rotation that preserves a lattice has one of the orders one, two, three, four and six.
+- atom: grp.crystal.bieberbach
+  capability: apply
+  reason: The shifts of a crystallographic group form a lattice.
+steps:
+- id: s1
+  output: We have $ghg^{-1}h^{-1}=\tau_v$, the shift by $v=(1-A)(1-B)(p-q)$, and $v\ne0$.
+  title: The commutator is a shift
+- id: s2
+  output: If $g$ is no half turn, then $v$ and $Av$ are linearly independent, and $\Gamma$ contains the shifts by
+    both.
+  title: A second direction
+  after:
+  - s1
+- id: s3
+  output: If $\Gamma$ is also discrete, it is crystallographic.
+  title: The discrete case
+  after:
+  - s2
+hypotheses:
+- hypothesis: $p\ne q$
+  used_in:
+  - s1
+- hypothesis: $g$ is not a half turn
+  used_in:
+  - s2
+- hypothesis: $\Gamma$ is discrete
+  used_in:
+  - s3

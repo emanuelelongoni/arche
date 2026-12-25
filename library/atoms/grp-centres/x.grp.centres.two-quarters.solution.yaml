@@ -1,0 +1,39 @@
+id: x.grp.centres.two-quarters.solution
+kind: solution
+cluster: grp-centres
+status: draft
+title: The points of squared paper
+gist: The shifts are the multiples of one Gaussian number, the quarter turns sit at all points with integer coordinates,
+  and fifths are impossible.
+body: |-
+  Write $\mathbb Z[i]$ for the set of the numbers $x+yi$ with integers $x,y$, and $\Lambda=(1-i)\mathbb Z[i]$.
+
+  *Part (a)*
+
+  We have $h(z)=i(z-1)+1=iz+1-i$. The maps $z\mapsto i^kz+a$ with $a\in\Lambda$ form a group, because $\Lambda$ is closed under addition, under change of sign and under multiplication by $i$. It contains $g$ and $h$, so it contains $\Gamma$. Conversely, $hg^{-1}$ is the shift by $1-i$, and $g(hg^{-1})g^{-1}$ is the shift by $i(1-i)$. These two shifts generate the shifts by all elements of $\Lambda$. Together with the powers of $g$ they give all the maps.
+
+  *Part (b)*
+
+  The quarter turns are at all points of $\mathbb Z[i]$. The map $z\mapsto iz+a$ fixes $\frac a{1-i}$, and for $a\in\Lambda$ this runs through $\mathbb Z[i]$. The maps $z\mapsto-iz+a$ are quarter turns in the other sense. They fix $\frac a{1+i}$, and as $1+i=i(1-i)$, this gives the same points.
+
+  The map $z\mapsto-z+a$ fixes $\frac a2$. For $a=(1-i)(x+yi)=(x+y)+(y-x)i$ this is the point with the coordinates $\frac{x+y}2$ and $\frac{y-x}2$. The two numbers $x+y$ and $y-x$ are both even or both odd, and all such pairs occur. If they are even, the point lies in $\mathbb Z[i]$ and is one of the centres above. If they are odd, it is the middle of one of the squares of side $1$ with corners in $\mathbb Z[i]$. So there are half turns about the middles of all these squares, and no quarter turns there.
+
+  *Part (c)*
+
+  No. By [[grp.centres.two-centres]](c) a rotation in such a group has the order $2$, $3$, $4$ or $6$.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+solves: x.grp.centres.two-quarters
+requires:
+- atom: grp.centres.two-centres
+  capability: apply
+  reason: It excludes the order five in a discrete group with two centres.
+parts:
+- id: part-a
+  title: Part (a)
+- id: part-b
+  title: Part (b)
+- id: part-c
+  title: Part (c)

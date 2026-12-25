@@ -1,0 +1,32 @@
+id: x.grp.centres.fourteen-poles.solution
+kind: solution
+cluster: grp-centres
+status: draft
+title: Twelve elements in two ways
+gist: The number of poles is two more than the order of the group unless there are only two poles, and twelve belongs
+  to two lists of stabilisers.
+body: |-
+  *Part (a)*
+
+  It has twelve. Let $N$ be the order of the group and $k$ the number of orbits on the fourteen points. By [[grp.linear.pole-counting-equation]] there are $(k-2)N+2$ such points, and $k$ is $2$ or $3$. For $k=2$ there would be two points. So $k=3$ and $N+2=14$.
+
+  *Part (b)*
+
+  For $N=12$ the solutions of the equation with three orbits are $(2,2,6)$ and $(2,3,3)$. The orders $(2,3,4)$ and $(2,3,5)$ belong to $N=24$ and $N=60$, and $(2,2,m)$ belongs to $N=2m$. The first case is the group of rotations of a prism over a regular hexagon. The points are two ends of the axis, and six and six points round the equator. The second case is the group of rotations of a regular tetrahedron, with four corners, four centres of faces and six middles of edges. The two groups differ, for example, in that only the first contains a rotation by a sixth of a full turn.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+solves: x.grp.centres.fourteen-poles
+requires:
+- atom: grp.linear.pole-counting-equation
+  capability: apply
+  reason: It gives the number of poles and the possible orders of stabilisers.
+- atom: grp.linear.eg-poles-of-the-finite-rotation-groups
+  capability: recognise
+  reason: The table of poles shows the two groups.
+parts:
+- id: part-a
+  title: Part (a)
+- id: part-b
+  title: Part (b)

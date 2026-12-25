@@ -1,0 +1,39 @@
+id: x.grp.centres.two-thirds.solution
+kind: solution
+cluster: grp-centres
+status: draft
+title: The third corner appears by itself
+gist: The product is a turn by two thirds about the third corner, and the three corners represent the three orbits
+  of centres.
+body: |-
+  Let $\omega=-\frac12+\frac{\sqrt3}2i$, so $\omega^3=1$, $1+\omega+\omega^2=0$ and $w=1+\omega=-\omega^2$.
+
+  *Part (a)*
+
+  It is the rotation by two thirds of a full turn about $w$. We have $A(z)=\omega z$ and $B(z)=\omega(z-1)+1=\omega z+1-\omega$. So $AB(z)=\omega^2z+\omega-\omega^2$. This is a rotation by two thirds of a full turn. It fixes $w$, because $\omega^2w=-\omega^4=-\omega$, and $-\omega+\omega-\omega^2=-\omega^2=w$.
+
+  *Part (b)*
+
+  There are three orbits, represented by $0$, $1$ and $w$. Let $\mathbb Z[\omega]$ be the set of the numbers $x+y\omega$ with integers $x,y$, and $\Lambda=(1-\omega)\mathbb Z[\omega]$. The maps $z\mapsto\omega^kz+a$ with $a\in\Lambda$ form a group that contains $A$ and $B$. The shift $BA^{-1}$ is the one by $1-\omega$, and conjugating with $A$ gives the one by $\omega(1-\omega)$. So $\Gamma$ consists of all these maps. It is discrete, and $\Lambda$ contains two independent vectors, so $\Gamma$ is crystallographic. Its point group consists of the three rotations by multiples of a third. By [[grp.centres.count]] there are three orbits of centres, all of order $3$.
+
+  The points $0$, $1$ and $w$ are centres, by part (a). They lie in different orbits. Since $\omega-1\in\Lambda$, an element $z\mapsto\omega^kz+a$ of $\Gamma$ sends a number $z\in\mathbb Z[\omega]$ to one that differs from $z$ by an element of $\Lambda$. But no two of $0$, $1$, $w$ differ by an element of $\Lambda$. The square of the length of $(1-\omega)u$ is $3|u|^2$, and for $u\in\mathbb Z[\omega]$ other than $0$ this is at least $3$, while the sides of the triangle have the length $1$.
+
+  *Part (c)*
+
+  No. If there is a centre, the point group has at least two elements. By [[grp.centres.count]] there are then three or four orbits of centres.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+solves: x.grp.centres.two-thirds
+requires:
+- atom: grp.centres.count
+  capability: apply
+  reason: The equation has only four solutions, and none of them has a single term.
+parts:
+- id: part-a
+  title: Part (a)
+- id: part-b
+  title: Part (b)
+- id: part-c
+  title: Part (c)

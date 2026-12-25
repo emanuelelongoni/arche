@@ -1,0 +1,41 @@
+id: grp.centres.turning-half.proof
+kind: proof
+cluster: grp-centres
+status: draft
+title: Half of the orbit is dense enough
+gist: The determinant is a homomorphism to two elements, and the images of a point under the half and under the
+  other coset have bounded distance from one another.
+body: |-
+  *Step 1.* The rule that sends an element to the determinant of its linear part is a homomorphism from $\Gamma$ to $\{1,-1\}$, and $\Gamma^+$ is its kernel. So $\Gamma^+$ is normal, of index $1$ or $2$. The linear part of a shift is $1$, so all shifts of $\Gamma$ lie in $\Gamma^+$.
+
+  *Step 2.* A subgroup of a discrete group of motions is discrete. For the second property let $R$ be a number such that each point $x$ has a distance of at most $R$ from some $\gamma0$ with $\gamma\in\Gamma$. If $\Gamma^+=\Gamma$, there is nothing to do. Otherwise fix $g\in\Gamma$ outside $\Gamma^+$. If $\gamma\notin\Gamma^+$, then $\delta=\gamma g^{-1}\in\Gamma^+$, and $\gamma0=\delta(g0)$ has the distance $|g0-0|$ from $\delta0$. So each point has a distance of at most $R+|g0|$ from some $\delta0$ with $\delta\in\Gamma^+$.
+
+  *Step 3.* The point group of $\Gamma^+$ contains only matrices of determinant $1$, that is, rotations. By [[grp.crystal.rotations-and-one-reflection]](a) it is cyclic of order $n\in\{1,2,3,4,6\}$, and for each $n$ there is one group up to isomorphism, the semidirect product in (b). For different $n$ the groups are not isomorphic, because an isomorphism of crystallographic groups carries shifts to shifts and so keeps the order of the point group ([[grp.crystal.bieberbach]](d)). $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: grp.centres.turning-half
+requires:
+- atom: grp.crystal.rotations-and-one-reflection
+  capability: apply
+  reason: The groups with a point group that contains only rotations are known.
+steps:
+- id: s1
+  output: The rule that sends an element to the determinant of its linear part is a homomorphism from $\Gamma$ to
+    $\{1,-1\}$, and $\Gamma^+$ is its kernel.
+  title: Index and shifts
+- id: s2
+  output: A subgroup of a discrete group of motions is discrete.
+  title: The half is crystallographic
+  after:
+  - s1
+- id: s3
+  output: The point group of $\Gamma^+$ contains only matrices of determinant $1$, that is, rotations.
+  title: Which groups they are
+  after:
+  - s2
+hypotheses:
+- hypothesis: $\Gamma$ is crystallographic
+  used_in:
+  - s2

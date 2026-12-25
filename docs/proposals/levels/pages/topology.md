@@ -570,7 +570,7 @@ Surfaces, manifolds, knots and bundles.
 ### How does a map come apart into a base and a fibre?
 
 1. **What does the Hopf map show?** 4 atoms.
-   - *Needs, traced:* [How often does a map cover a sphere?](#degree) · [When are two curves linked?](#degree) · [What does the long sequence compute?](#fibrations) · [Why has a boundary no boundary?](#homology) · [Which matrices turn a sphere, and why two for each turn?](groups.md#rotations)
+   - *Needs, traced:* [How often does a map cover a sphere?](#degree) · [When are two curves linked?](#degree) · [What does the long sequence compute?](#fibrations) · [Why has a boundary no boundary?](#homology) · [Why does a rotation of space have two quaternions?](groups.md#rotations)
 2. **What does the long sequence compute?** 5 atoms.
    - *Needs, traced:* [What do maps between spheres count?](#fibrations)
 3. **What do maps between spheres count?** 2 atoms.

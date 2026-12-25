@@ -419,7 +419,7 @@ Lie algebras: linear algebra of infinitesimal symmetry.
    - *Needs, traced:* [What does a root system record?](#lie-classification)
 3. **What do the solids have to do with it?** *(bridge)* 3 atoms.
    - *Needs, traced:* [Which numbers can be degrees?](groups.md#characters) · [Which diagrams are possible?](#lie-classification)
-   - Joins: [When do finitely many pictures describe every module?](#gabriel) · [Which groups can be the symmetries of a pattern or a solid?](groups.md#rotations)
+   - Joins: [When do finitely many pictures describe every module?](#gabriel) · [Which groups can turn a sphere or a pattern into itself?](groups.md#rotations)
 4. **How does a Lie algebra become a set of roots, and come back?** 3 atoms.
    - *Needs, traced:* [How do the factors of a polynomial split a space?](linear.md#canonical) · [What does a root system record?](#lie-classification) · [How is semisimplicity tested?](#lie-solvable) · [What do nilpotent operators share?](#lie-solvable) · [Why has a connected solvable group a fixed point?](groups.md#polynomial-groups) · [What are its representations?](#sl2)
 
@@ -439,7 +439,7 @@ Clifford algebras, Hopf algebras and knots.
 ### What algebra does a quadratic form generate?
 
 1. **How does a sign rule make rotations?** 4 atoms.
-   - *Needs, traced:* [Where do coverings come from?](topology.md#coverings) · [How many mirrors does a symmetry need?](linear.md#form-symmetries) · [Which matrices turn a sphere, and why two for each turn?](groups.md#rotations)
+   - *Needs, traced:* [Where do coverings come from?](topology.md#coverings) · [How many mirrors does a symmetry need?](linear.md#form-symmetries) · [Why does a rotation of space have two quaternions?](groups.md#rotations)
 2. **Why does the table repeat after eight steps?** 3 atoms.
    - *Needs, traced:* [What is a central simple algebra?](fields.md#brauer) · [How does a sign rule make rotations?](#clifford) · [What is the group algebra?](groups.md#complete-reducibility)
 3. **How many fields of directions has a sphere?** 3 atoms.

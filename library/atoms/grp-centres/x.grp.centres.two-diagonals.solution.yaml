@@ -1,0 +1,37 @@
+id: x.grp.centres.two-diagonals.solution
+kind: solution
+cluster: grp-centres
+status: draft
+title: A half turn about an axis of the cube
+gist: The product of the two quaternions is a unit quaternion on a coordinate axis, and a quaternion above a half
+  turn has the square minus one.
+body: |-
+  *Part (a)*
+
+  It is the half turn about the second coordinate axis. The rotation by $120^\circ$ about the axis with the unit vector $n$ belongs to $\cos60^\circ+\sin60^\circ\,n$. As $\sin60^\circ=\frac{\sqrt3}2$ and the two vectors have the length $\sqrt3$, $R$ and $S$ belong to
+  $$r=\tfrac12(1+i+j+k),\qquad s=\tfrac12(1+i+j-k).$$
+  With $u=i+j+k$ and $v=i+j-k$ we have $uv=-1-2i+2j$, so $4rs=1+u+v+uv=4j$. So $rs=j$, and $j=\cos90^\circ+\sin90^\circ\,j$ belongs to the rotation by $180^\circ$ about the axis of $j$.
+
+  *Part (b)*
+
+  It is the half turn about the first coordinate axis. Here $vu=-1+2i-2j$, so $4sr=1+u+v+vu=4i$ and $sr=i$.
+
+  *Part (c)*
+
+  Let $\rho_q$ be a half turn with $q\in H$. Then $\rho_{q^2}=\rho_q^2=1$, so $q^2=1$ or $q^2=-1$. If $q^2=1$, then $(q-1)(q+1)=0$, so $q=\pm1$, and $\rho_q$ would be the identity. So $q^2=-1$, and this is an element of $H$.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+solves: x.grp.centres.two-diagonals
+requires:
+- atom: geo.quaternions.rotation
+  capability: apply
+  reason: The angle is halved when one passes to the quaternion.
+parts:
+- id: part-a
+  title: Part (a)
+- id: part-b
+  title: Part (b)
+- id: part-c
+  title: Part (c)

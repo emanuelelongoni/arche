@@ -715,9 +715,9 @@ In finite dimension over the complex numbers, exactly those that commute with th
    - *Needs* [Why has a real symmetric matrix an orthonormal basis of eigenvectors?](#spectral): The operator plus its inverse is self-adjoint.
    - *Needs* [What does positivity add?](#nearest): The lengths determine the inner product.
    - *Needs* [What does a linear map do to every volume?](#determinant): The sign of the determinant.
-   - *Leads to* [What are the motions of a space?](groups.md#rotations): The finite groups of rotations of space.
+   - *Leads to* [Which finite groups turn a sphere?](groups.md#rotations): The finite groups of rotations of space.
    - *Leads to* [How many mirrors does a symmetry need?](#form-symmetries): Every orthogonal map is made of reflections, also for other forms.
-   - *Leads to* [Which matrices turn a sphere, and why two for each turn?](groups.md#rotations): Two complex matrices for every rotation of space.
+   - *Leads to* [Why does a rotation of space have two quaternions?](groups.md#rotations): Two complex matrices for every rotation of space.
    - *For the writer:* The picture shows a ball with two axes and the axis of the composite. The page explains $O(n)$, $SO(n)$ and the trace. The proof shown for the theorem of Euler uses a determinant. The page adds that the normal form gives the axis as well: in dimension three with determinant $1$ there is a line on which the operator is $1$. The orthogonal operators form a group, and the page names it. Maps that keep distances and are not assumed to be linear are treated in geo.plane.isometry, which the page links. Problem x.lin.spectral.cayley belongs here. Its case of dimension two gives all rational points of a circle but one.
 5. **What is the square root of a positive operator?** **Exists:** `dev.lin.spectral.root.the-preferred-root`. 3 atoms.
    - *Answer:* The one positive operator whose square it is. Positive operators are those of the form $S^*S$. In a basis of eigenvectors they are lists of numbers that are at least zero, and one takes the root of each number. The root is a polynomial in the operator, and every positive root is equal to this polynomial. This is why there is only one.

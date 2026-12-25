@@ -1,3 +1,10 @@
+import Arche.Developments.AllLampsOn.Claim1
+import Arche.Developments.AllLampsOn.Claim2
+import Arche.Developments.AllLampsOn.Claim3
+import Arche.Developments.AllLampsOn.Claim4
+import Arche.Developments.AllLampsOn.Claim5
+import Arche.Developments.AllLampsOn.Claim6
+import Arche.Developments.AllLampsOn.Claim7
 import Arche.Developments.AlwaysABasis.Claim1
 import Arche.Developments.AlwaysABasis.Claim2
 import Arche.Developments.AlwaysABasis.Claim3

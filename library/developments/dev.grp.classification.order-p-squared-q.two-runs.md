@@ -17,13 +17,13 @@ assumes:
 ---
 
 :::write guess short | A guess
-How many groups with twelve elements are there, if isomorphic ones count once? Name those that you know. Is one of them without a normal subgroup of order $3$, or without one of order $4$?
+How many groups with twelve elements are there, if isomorphic ones count once? Name those that you know. Does one of them have no normal subgroup of order $3$? Does one have no normal subgroup of order $4$?
 :::
 
 A group with twelve elements has a subgroup of order $3$ and a subgroup of order $4$, by Sylow's theorem. Suppose that it has four subgroups of order $3$. [Two of them][^twelve] have only $e$ in common, and each contains two elements of order $3$. So there are eight elements of order $3$.
 
 [^twelve]: ![twelve]
-  Twelve elements, as dots. Each of the four ovals is a subgroup of order $3$ without $e$. The four light dots are the elements that are left over.
+  Twelve elements, as dots. Each of the four ovals is a subgroup of order $3$ without $e$. The four light dots are the elements that are left over, and $e$ is one of them.
 
 :::pause
 Four elements are left. What do they form?
@@ -58,10 +58,10 @@ elements are left. A Sylow $p$-subgroup has $p^2$ elements, and none of them has
 :::pause
 For which primes $p < q$ can $n_q = p^2$ happen at all?
 +++
-$q$ must divide $p^2 - 1 = (p - 1)(p + 1)$. As $q$ is a prime, it divides $p - 1$ or $p + 1$. It is larger than $p$, so $q = p + 1$. Two consecutive numbers are both prime only if they are $2$ and $3$. So it happens only for the order $12$.
+$q$ must divide $p^2 - 1 = (p - 1)(p + 1)$. As $q$ is a prime, it divides $p - 1$ or $p + 1$. It is larger than $p$, so $q = p + 1$. Two consecutive numbers are both prime only if they are $2$ and $3$. So it can happen only for the order $12$, and there it does, in $A_4$.
 :::
 
-For the order $12$ there is another way. A group with twelve elements and four subgroups of order $3$ permutes these four by conjugation, and one can show that it is isomorphic to the group of all even permutations of them. The count is shorter and works for all $p$ and $q$ at once. The other way says more, for it [names the group](/atom/grp.classification.order-12-normal-sylow).
+For the order $12$ there is another way. A group with twelve elements and four subgroups of order $3$ permutes these four by conjugation, and one can show that it is isomorphic to the group of all even permutations of them. The count is shorter. The other way says more, for it [names the group](/atom/grp.classification.order-12-normal-sylow).
 
 ::drills allowed-numbers
 
@@ -88,18 +88,18 @@ In $C_p \times C_p$ no element has order $p^2$. So the two groups are not isomor
 
 ## Putting the parts together
 
-Let $N$ be a normal Sylow subgroup of $G$, and let $H$ be a Sylow subgroup for the other prime. The order of an element of $N \cap H$ divides $|N|$ and $|H|$. So $N \cap H = \lbrace e \rbrace$. Then the products $nh$ with $n$ in $N$ and $h$ in $H$ are all different. For from $nh = n'h'$ it follows that $n'^{-1}n = h'h^{-1}$ lies in $N \cap H$. There are $|N| \cdot |H| = |G|$ of them. So each element of $G$ is such a product in exactly one way.
+Let $N$ be a normal Sylow subgroup of $G$, and let $H$ be a Sylow subgroup for the other prime. The order of an element of $N \cap H$ divides $|N|$ and $|H|$, which have no common prime factor. So $N \cap H = \lbrace e \rbrace$. Then the products $nh$ with $n$ in $N$ and $h$ in $H$ are all different. For from $nh = n'h'$ it follows that $n'^{-1}n = h'h^{-1}$ lies in $N \cap H$. So it is $e$, and $n = n'$ and $h = h'$. There are $|N| \cdot |H| = |G|$ of these products. So each element of $G$ is such a product in exactly one way.
 
 To multiply, one must bring $h$ past $n'$:
 $$nh \cdot n'h' = n\,(hn'h^{-1}) \cdot hh'.$$
 
-So $G$ is known as soon as we know $N$, $H$ and what conjugation by $h$ does on $N$. This is a homomorphism $\varphi : H \to \operatorname{Aut}(N)$ into the group of the automorphisms of $N$, with $\varphi(h)(n) = hnh^{-1}$. One writes $G = N \rtimes_\varphi H$, a *semidirect product*. Any homomorphism $\varphi$ gives such a group.
+So $G$ is known as soon as we know $N$, $H$ and what conjugation by $h$ does on $N$. Conjugation gives a homomorphism $\varphi : H \to \operatorname{Aut}(N)$ into the group of the automorphisms of $N$, with $\varphi(h)(n) = hnh^{-1}$. One writes $G = N \rtimes_\varphi H$, a *semidirect product*. Any homomorphism $\varphi$ gives such a group.
 
 Different homomorphisms may give the same group. It does no harm to rename the elements of $N$ by an automorphism $\alpha$ of $N$, and those of $H$ by an automorphism $\beta$ of $H$. Call $\varphi$ and $\psi$ *equivalent* if they differ only by such a renaming, that is, if there are such $\alpha$ and $\beta$ with the following property: for all $h$ in $H$
 $$\psi(\beta(h)) = \alpha \circ \varphi(h) \circ \alpha^{-1}.$$
 
 :::pause yes
-Let $N$ and $H$ be Sylow subgroups of $G$ as before, and suppose that the only homomorphism from $H$ to $\operatorname{Aut}(N)$ is the trivial one. Must $G$ be abelian?
+Let $G$ have $p^2q$ elements, let $N$ and $H$ be its two Sylow subgroups as before, and suppose that the only homomorphism from $H$ to $\operatorname{Aut}(N)$ is the trivial one. Must $G$ be abelian?
 +++
 Conjugation by $h$ then changes no element of $N$. So the elements of $H$ commute with those of $N$. The orders of $N$ and $H$ are a prime and the square of a prime, so $N$ and $H$ are abelian. So all products $nh$ commute with each other.
 :::
@@ -127,15 +127,15 @@ The subgroup $f(H)$ need not be $H$. But it is a Sylow subgroup for the same pri
 
 So $f$ gives an automorphism $\alpha$ of $N$ and an automorphism $\beta$ of $H$. Apply $f$ to $hnh^{-1} = \varphi(h)(n)$. This gives $\psi(\beta(h))(\alpha(n)) = \alpha(\varphi(h)(n))$ for all $n$ and $h$. So $\varphi$ and $\psi$ are equivalent.
 
-*The two runs.* Within one run, different choices of $N$ or $H$ give groups with different Sylow subgroups. A group that appears in both runs has a normal subgroup of order $p^2$ and one of order $q$. Take $n$ in the first and $h$ in the second. The product $nhn^{-1}h^{-1}$ lies in both, as one sees from the brackets $(nhn^{-1})h^{-1}$ and $n(hn^{-1}h^{-1})$. So it is $e$, and $n$ and $h$ commute. So the homomorphism is trivial. Conversely, a trivial homomorphism gives the direct product, and this one is found in both runs.
+*The two runs.* Within one run, choices of $N$ or $H$ that are not isomorphic give groups whose Sylow subgroups are not isomorphic. So the groups are not isomorphic either. A group that appears in both runs has a normal subgroup of order $p^2$ and one of order $q$. Take $n$ in the subgroup of order $p^2$ and $h$ in the one of order $q$. The product $nhn^{-1}h^{-1}$ lies in both, as one sees from the brackets $(nhn^{-1})h^{-1}$ and $n(hn^{-1}h^{-1})$. So it is $e$, and $n$ and $h$ commute. So the homomorphism is trivial. Conversely, a trivial homomorphism gives the direct product, and this one is found in both runs.
 :::
 
 ## The plan at work
 
-Let us find the groups of order $12$, with $p = 2$ and $q = 3$. The group $C_2 \times C_2$ with its three elements of order $2$ is also called $V_4$.
+How many groups the plan gives depends on $p$ and $q$. Let us find the groups of order $12$, with $p = 2$ and $q = 3$. The group $C_2 \times C_2$ with its three elements of order $2$ is also called $V_4$.
 
 :::pause
-First run: $N$ is $C_4$ or $V_4$, and $H = C_3$. An automorphism of $C_4$ sends a generator $c$ to $c$ or to $c^{-1}$. An automorphism of $V_4$ permutes the three elements of order $2$, and every permutation is allowed, since the product of two of them is always the third. Which homomorphisms are there from $C_3$?
+First run: $N$ is $C_4$ or $V_4$, and $H = C_3$. An automorphism of $C_4$ sends a generator $c$ to $c$ or to $c^{-1}$. An automorphism of $V_4$ permutes the three elements of order $2$, and every permutation is allowed, since the product of two of them is always the third. Which homomorphisms are there from $C_3$ to $\operatorname{Aut}(C_4)$ and to $\operatorname{Aut}(V_4)$?
 +++
 $\operatorname{Aut}(C_4)$ has two elements. An element of order $3$ can only go to the identity. This gives $C_4 \times C_3$, which is $C_{12}$.
 
@@ -145,21 +145,21 @@ For $V_4$ there is the trivial homomorphism, with the group $V_4 \times C_3$. Th
 :::pause
 Second run: $N = C_3$, with the two automorphisms $a \mapsto a$ and $a \mapsto a^{-1}$. And $H$ is $C_4$ or $V_4$. Which groups do you find?
 +++
-For $H = C_4$ the generator does nothing to $N$, or it inverts the elements of $N$. For $H = V_4$ all elements do nothing, or two of the three elements of order $2$ invert and the third does nothing. Which one is the third does not matter, since the automorphisms of $V_4$ permute them.
+For $H = C_4$ a generator does nothing to $N$, or it inverts the elements of $N$. For $H = V_4$ all elements do nothing, or two of the three elements of order $2$ invert and the third does nothing. Which one is the third does not matter, since the automorphisms of $V_4$ permute them.
 
-So there are four groups in this run. Two of them are the abelian ones.
+So there are four groups in this run. Two of them are the abelian ones. The other two are $D_6$, with $H = V_4$, and a group with $H = C_4$. Both are described below.
 :::
 
 [^turn]: ![turn]
-  Left: a generator of $C_3$ acts on $V_4$. Right: inversion on $C_3$. If the action is not trivial, two elements of $V_4$ act like this, or the generators of $C_4$. The light dot is $e$ each time.
+  An arrow leads from an element to its image. Left: a generator of $C_3$ acts on $V_4$. Right: inversion on $C_3$. The light dot is $e$ each time.
 
-In all there are [five groups][^runs] of order $12$. In $D_6$, the group of the symmetries of a regular hexagon, the turns by multiples of a third of a circle form $N$, and no element has order $4$. The other new group has an element of order $4$ that inverts the elements of $N$. It is called the *dicyclic group* $\mathrm{Dic}_3$.
+In all there are [five groups][^runs] of order $12$. In $D_6$, the group of the symmetries of a regular hexagon, the turns by multiples of a third of a circle form $N$, and no element has order $4$. The group with $H = C_4$ has an element of order $4$ that inverts the elements of $N$. It is called the *dicyclic group* $\mathrm{Dic}_3$.
 
 [^runs]: ![runs]
   The groups of order $12$. In the left oval a subgroup of order $4$ is normal, in the right one a subgroup of order $3$.
 
 :::recall guess
-Which of the five did you name? And did you know that $A_4$ is the only one without a normal subgroup of order $3$?
+Which of the five did you name? $A_4$ is the only one without a normal subgroup of order $3$. $D_6$ and $\mathrm{Dic}_3$ are the only ones without a normal subgroup of order $4$.
 :::
 
 ::drills the-plan
@@ -173,9 +173,9 @@ When we compared two homomorphisms for the same $N$ and $H$, the orders of $N$ a
 
 This is false. Let $D_4$ be the group of the symmetries of a square, $s$ a reflection in it, and $h$ the element of order $2$ in $C_2$. In $D_4 \times C_2$ the element $h$ commutes with all of $D_4$. So with $H = \lbrace e, h \rbrace$ the homomorphism is trivial.
 
-But we can also take $H' = \lbrace e, sh \rbrace$. It has two elements and meets $D_4$ only in $e$. Conjugation by $sh$ does on $D_4$ what conjugation by $s$ does. This is not trivial, since $s$ does not commute with the quarter turn.
+But we can also take $H' = \lbrace e, sh \rbrace$. It has two elements, since $s$ and $h$ commute and so $(sh)^2 = e$. It meets $D_4$ only in $e$. Conjugation by $sh$ does on $D_4$ what conjugation by $s$ does. This is not trivial, since $s$ does not commute with the quarter turn.
 
-So one group is a semidirect product of $D_4$ and $C_2$ in two ways, and the two homomorphisms are not equivalent.
+So one group is a semidirect product of $D_4$ and $C_2$ in two ways, and the two homomorphisms are not equivalent. For what is equivalent to a trivial homomorphism is trivial.
 :::
 
 Where does the proof fail here? The subgroups $H$ and $H'$ are not conjugate. The element $h$ commutes with everything, so its only conjugate is $h$ itself. When $|N|$ and $|H|$ are powers of different primes, Sylow's theorem excludes this.
@@ -185,7 +185,7 @@ Where does the proof fail here? The subgroups $H$ and $H'$ are not conjugate. Th
 ## What to take with you
 
 - Count the elements of one order. What is left over may be too small for two subgroups of another order.
-- To list the semidirect products of $N$ and $H$, find the homomorphisms $H \to \operatorname{Aut}(N)$. Count those as one that differ only by a renaming of $N$ and of $H$. If the orders of $N$ and $H$ are powers of different primes, no group then appears twice.
+- To list the semidirect products of $N$ and $H$, find the homomorphisms $H \to \operatorname{Aut}(N)$. Count those as one that differ only by a renaming of $N$ and of $H$. If the orders of $N$ and $H$ are powers of different primes, then for these $N$ and $H$ no group appears twice.
 - Show that a list is complete, and show that nothing appears in it twice. These are two different tasks.
 
 :::write whole-proof proof | One proof from memory

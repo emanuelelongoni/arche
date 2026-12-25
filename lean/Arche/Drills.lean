@@ -73,3 +73,7 @@ import Arche.Drills.Items.WhichSurvive
 import Arche.Drills.Items.HowManyGroups
 import Arche.Drills.Items.TwoRunsPSquaredQ
 import Arche.Drills.Items.TwentyAndTwentyEight
+import Arche.Drills.Items.TwentyEightGroups
+import Arche.Drills.Items.OnlyOneGroup
+import Arche.Drills.Items.CountingOrders
+import Arche.Drills.Items.FewPoints

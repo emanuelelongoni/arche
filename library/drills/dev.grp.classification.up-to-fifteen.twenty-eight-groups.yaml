@@ -1,0 +1,262 @@
+owner: dev.grp.classification.up-to-fifteen.twenty-eight-groups
+piles:
+- name: the-other-half
+  title: The other half
+  show: 2
+  place: after the theorem on twice a prime
+  note: '*Half of the group is known.* The powers of one element fill it. Everything else depends on what the elements outside
+    do, and it is enough to understand a single one of them.'
+  items:
+  - id: dev.grp.classification.up-to-fifteen.twenty-eight-groups/twenty-six
+    marks: {purpose: count-orders-in-a-known-group, capability: apply, about: [grp.classification.order-2p], needs: [],
+      world: order 2p, load: 1, belief: A group with $n$ elements has an element of order $n$.}
+    form: numbers
+    question: A group has $26$ elements and is not commutative. Find these numbers.
+    rows:
+    - elements of order $2$
+    - elements of order $13$
+    - elements of order $26$
+    - subgroups of order $2$
+    answer:
+    - 13
+    - 12
+    - 0
+    - 13
+    explanation: A group with $2p$ elements, for an odd prime $p$, is cyclic or consists of the symmetries of a regular
+      polygon with $p$ corners. Here it is the second, with $p = 13$. The $13$ reflections have order $2$. The $12$ turns
+      other than $e$ have order $13$. An element of order $26$ would make the group cyclic. And each reflection forms a
+      subgroup of order $2$ together with $e$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/TwentyEightGroups.lean
+      declaration: Arche.Drills.Items.TwentyEightGroups.twenty_six
+      scope: 'The four numbers 13, 12, 0 and 13 are proved for every group with 26 elements that is not commutative, and
+        such a group exists. The reasons are proved too: for every odd prime p a group with 2p elements is cyclic or the
+        symmetry group of a regular polygon with p corners, an element of order 26 makes the group cyclic, the 13 reflections
+        have order 2, the turns other than e have order 13, and an element of order 2 forms a subgroup together with e.'
+  - id: dev.grp.classification.up-to-fifteen.twenty-eight-groups/all-outside-have-order-two
+    marks: {purpose: other-half-of-order-two, capability: apply, about: [grp.classification.order-2p.proof-count-involutions],
+      needs: [], world: any, load: 2, belief: Such a group is never commutative.}
+    form: choice
+    many: true
+    question: A group $G$ has $2n$ elements. It has an element $a$ of order $n$, and every element outside $\langle a \rangle$
+      has order $2$. What is sure to hold?
+    options:
+    - $bab^{-1} = a^{-1}$ for each $b$ outside $\langle a \rangle$
+    - $G$ is not commutative.
+    - If $n > 2$, then $G$ is not commutative.
+    - $n$ is odd.
+    notes:
+    - ''
+    - What if $a = a^{-1}$?
+    - ''
+    - Think of the symmetries of a square.
+    answer:
+    - 0
+    - 2
+    explanation: 'Let $b$ lie outside $\langle a \rangle$. Then $ab$ lies outside too, so $abab = e$ and $bab^{-1} = bab
+      = a^{-1}$. So if $a$ and $b$ commute, then $a = a^{-1}$, and $n$ is $1$ or $2$. The group of four elements in which
+      every square is $e$ is an example with $n = 2$. It refutes the second statement. The symmetries of a square refute
+      the last one, with $n = 4$: there the quarter turn has order $4$, and the four reflections have order $2$.'
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/TwentyEightGroups.lean
+      declaration: Arche.Drills.Items.TwentyEightGroups.all_outside_have_order_two
+      scope: For every group with 2n elements, n at least 1, with a and the elements outside as in the question, it is proved
+        that each b outside satisfies bab^-1 = a^-1, and that the group can be commutative only for n = 1 and n = 2, so
+        the first and the third statement hold. The other two are refuted by the group of four elements in which every square
+        is e, with n = 2, and by the symmetries of a square, with n = 4.
+- name: eight
+  title: A minus sign to carry
+  show: 2
+  place: after the comparison of the five groups with eight elements
+  note: '*Two facts are enough.* Let $a$ have order $4$ in a group with eight elements, and let $b$ lie outside its powers.
+    What does conjugation by $b$ do, and what is the square of $b$? Everything else can be calculated from this, so it need
+    not be learned by heart.'
+  items:
+  - id: dev.grp.classification.up-to-fifteen.twenty-eight-groups/calculate-with-a-and-b
+    marks: {purpose: multiply-with-a-rule, capability: apply, about: [grp.classification.nonabelian-order-8], needs: [],
+      world: Q8, load: 2, belief: One may add the exponents of $a$ and of $b$ separately.}
+    form: numbers
+    question: In a group let $a$ have order $4$, let $b$ lie outside $\langle a \rangle$, and let $bab^{-1} = a^{-1}$ and
+      $b^2 = a^2$. Each of these elements is $a^i$ or $a^ib$ with $0 \le i \le 3$. Which $i$ is it?
+    rows:
+    - $ba$
+    - $b^{-1}$
+    - $(ab)^2$
+    - $abab^{-1}$
+    answer:
+    - 3
+    - 2
+    - 2
+    - 0
+    explanation: From $bab^{-1} = a^{-1}$ one gets $ba = a^{-1}b = a^3b$. Next $b \cdot a^2b = a^{-2}b^2 = a^{-2}a^2 = e$,
+      so $b^{-1} = a^2b$. And $(ab)^2 = a \cdot bab^{-1} \cdot b^2 = b^2 = a^2$. Finally $abab^{-1} = a \cdot a^{-1} = e$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/TwentyEightGroups.lean
+      declaration: Arche.Drills.Items.TwentyEightGroups.calculate_with_a_and_b
+      scope: For every group with such a and b, finite or not, it is proved for each of the four elements that it is a^i
+        or a^i b with i from 0 to 3 for exactly one i, namely 3, 2, 2 and 0. The equations of the explanation are proved,
+        and such a and b exist in the quaternion group.
+  - id: dev.grp.classification.up-to-fifteen.twenty-eight-groups/force-the-quaternions
+    marks: {purpose: name-from-facts, capability: recognise, about: [grp.classification.order-8, grp.classification.pair-d4-and-q8],
+      needs: [], world: order 8, load: 3, belief: Two elements of order four with the same square give the quaternion group.}
+    form: choice
+    many: true
+    question: A group $G$ has eight elements. Which facts are enough to know that it is the quaternion group $Q_8 = \lbrace
+      \pm 1, \pm i, \pm j, \pm k \rbrace$?
+    options:
+    - $G$ is not commutative and has only one element of order $2$.
+    - $G$ has six elements of order $4$.
+    - Every subgroup of $G$ is normal.
+    - $G$ is not commutative, and every subgroup of $G$ is normal.
+    - There are an element $a$ of order $4$ and an element $b$ outside $\langle a \rangle$ with $b^2 = a^2$.
+    notes:
+    - ''
+    - ''
+    - What about commutative groups?
+    - ''
+    - Look for such elements in $C_4 \times C_2$.
+    answer:
+    - 0
+    - 1
+    - 3
+    explanation: The five groups with eight elements have $1, 3, 7, 5, 1$ elements of order $2$, for $C_8$, $C_4 \times
+      C_2$, $C_2 \times C_2 \times C_2$, the symmetries of a square, and $Q_8$. Only $C_8$ and $Q_8$ have one, and $C_8$
+      is commutative. The numbers of elements of order $4$ are $2, 4, 0, 2, 6$. In a commutative group all subgroups are
+      normal, but among the symmetries of a square a single reflection generates a subgroup that is not. For the last line
+      take $a = (1, 0)$ and $b = (1, 1)$ in $C_4 \times C_2$, written with residues. Both have the square $(2, 0)$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/TwentyEightGroups.lean
+      declaration: Arche.Drills.Items.TwentyEightGroups.force_the_quaternions
+      scope: For every group with eight elements each of the first, second and fourth facts holds exactly if the group is
+        isomorphic to the quaternion group. The third fact holds in every commutative group, for example in C_8, and the
+        last one in C_4 x C_2 for the elements of the explanation, and neither of these groups is the quaternion group.
+        Every group with eight elements is one of the five, and the numbers of elements of order 2 and of order 4 are proved
+        for all five. No reflection of a square generates a normal subgroup.
+- name: twelve
+  title: Which of the five?
+  show: 2
+  place: after the numbers of elements of order two
+  note: '*A complete list is a tool.* If one knows that nothing else exists, a new group with twelve elements must be an
+    old one in other clothes. A few facts tell which.'
+  items:
+  - id: dev.grp.classification.up-to-fifteen.twenty-eight-groups/product-with-twelve
+    marks: {purpose: recognise-a-product, capability: recognise, about: [grp.classification.order-12], needs: [], world: order
+        12, load: 2, belief: A product of two groups is a new group.}
+    form: choice
+    question: Let $S_3$ be the group of the permutations of three things. The product $S_3 \times C_2$ has $12$ elements.
+      To which group is it isomorphic? ($D_6$ consists of the symmetries of a regular hexagon, and $\mathrm{Dic}_3$ is generated
+      by $a$ of order $6$ and $b$ with $b^2 = a^3$ and $bab^{-1} = a^{-1}$.)
+    options:
+    - $C_6 \times C_2$
+    - $A_4$
+    - $D_6$
+    - $\mathrm{Dic}_3$
+    - to none of these
+    notes:
+    - Is $S_3$ commutative?
+    - Does $A_4$ have an element of order $6$?
+    - ''
+    - How many elements of order $2$ does this group have?
+    - There are only five groups with $12$ elements.
+    answer: 2
+    explanation: 'It is not commutative, since $S_3$ is not. An element of order $3$ in $S_3$ and the element of order $2$
+      in $C_2$ give together an element of order $6$. So it is not $A_4$. It has seven elements of order $2$, namely $(x,
+      e)$ and $(x, h)$ for the three exchanges $x$, and $(e, h)$, where $h$ is the element of order $2$ in $C_2$. And $\mathrm{Dic}_3$
+      has only one. In the hexagon the two factors can be seen: the symmetries of one of the two inscribed triangles, and
+      the half turn, which commutes with everything.'
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/TwentyEightGroups.lean
+      declaration: Arche.Drills.Items.TwentyEightGroups.product_with_twelve
+      scope: 'S_3 x C_2 has 12 elements, is isomorphic to D_6 and is not isomorphic to C_6 x C_2, A_4 or Dic_3. The reasons
+        are proved: it is not commutative, it has an element of order 6 while A_4 has none, and it has the seven elements
+        of order 2 of the explanation while Dic_3 has one. Every group generated by a and b with the rules in the question
+        is Dic_3. Every group with 12 elements is one of the five. In D_6 the symmetries of an inscribed triangle form a
+        subgroup isomorphic to S_3, and the half turn lies outside it, has order 2 and commutes with everything.'
+  - id: dev.grp.classification.up-to-fifteen.twenty-eight-groups/subgroups-kept-in-place
+    marks: {purpose: what-conjugation-keeps, capability: apply, about: [grp.classification.order-12-normal-sylow], needs: [],
+      world: A4, load: 2, belief: An element that does not lie in a subgroup may still keep it.}
+    form: numbers
+    question: The group $A_4$ of the even permutations of four things has four subgroups of order $3$. Count for each $g$
+      in $A_4$ how many of these four subgroups $H$ satisfy $gHg^{-1} = H$. For how many of the twelve elements $g$ is this
+      number the one given?
+    rows:
+    - four
+    - two
+    - one
+    - none
+    answer:
+    - 1
+    - 0
+    - 8
+    - 3
+    explanation: Each of the four subgroups belongs to one of the four things, the one that its elements leave in place.
+      And $g$ carries the subgroup of $k$ to the subgroup of $g(k)$. So $g$ keeps as many subgroups as it leaves things
+      in place. For $e$ these are four, for each of the eight three-cycles one, and for each of the three products of two
+      exchanges none.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/TwentyEightGroups.lean
+      declaration: Arche.Drills.Items.TwentyEightGroups.subgroups_kept_in_place
+      scope: The four numbers 1, 0, 8 and 3 are proved, and that A_4 has exactly four subgroups of order 3. Each of them
+        consists of the elements that leave one of the four things in place, g carries the subgroup of k to that of g(k),
+        and g keeps as many subgroups as it leaves things in place. The numbers belong to e, to the three-cycles and to
+        the products of two exchanges.
+- name: index-two
+  title: Look at the squares
+  show: 2
+  place: after the gap
+  note: '*Squares cannot escape.* A subgroup with half of the elements contains the square of every element. So first find
+    all squares, and then ask what a subgroup must contain that contains them.'
+  items:
+  - id: dev.grp.classification.up-to-fifteen.twenty-eight-groups/how-many-of-index-two
+    marks: {purpose: subgroups-of-index-two, capability: apply, about: [grp.classification.eg-a4-not-d6, grp.cosets.index-two-normal],
+      needs: [], world: small, load: 3, belief: A group with an even number of elements has one subgroup of index two.}
+    form: numbers
+    question: How many subgroups contain exactly half of the elements of the group?
+    rows:
+    - the quaternion group $Q_8 = \lbrace \pm 1, \pm i, \pm j, \pm k \rbrace$
+    - $C_2 \times C_2 \times C_2$
+    - the symmetries of a regular pentagon
+    - $\mathrm{Dic}_3$, generated by $a$ of order $6$ and $b$ with $b^2 = a^3$ and $bab^{-1} = a^{-1}$
+    answer:
+    - 3
+    - 7
+    - 1
+    - 1
+    explanation: Each such subgroup contains all squares. In $Q_8$ these are $1$ and $-1$, and one can add $\pm i$, $\pm
+      j$ or $\pm k$. In $C_2 \times C_2 \times C_2$, the triples of residues modulo $2$, each of the seven sums of some
+      of the three coordinates is $0$ for exactly half of the triples, and this gives all such subgroups. In the symmetries
+      of a pentagon every turn is the square of a turn, so only the five turns are possible. In $\mathrm{Dic}_3$ the squares
+      are $e$, $a^2$, $a^4$ and $a^3 = b^2$. They generate $\langle a \rangle$, which already has six elements.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/TwentyEightGroups.lean
+      declaration: Arche.Drills.Items.TwentyEightGroups.how_many_of_index_two
+      scope: 'The four numbers 3, 7, 1 and 1 are proved, the last one for every group that is generated by a and b with
+        the rules in the question. In every finite group a subgroup with half of the elements contains all squares. The
+        subgroups are those of the explanation: the powers of i, of j and of k, the seven sets on which a sum of some of
+        the coordinates is 0, the turns, and the powers of a. The squares in Q_8 and in Dic_3 are the listed ones, those
+        of Dic_3 generate the powers of a, and each turn of the pentagon is the square of a turn.'
+  - id: dev.grp.classification.up-to-fifteen.twenty-eight-groups/odd-and-small
+    marks: {purpose: read-the-list, capability: recognise, about: [grp.classification.order-up-to-15], needs: [], world: any,
+      load: 1, belief: Small groups that are not commutative occur for all kinds of orders.}
+    form: yesno
+    question: A group has at most $15$ elements, and their number is odd. Must the group be commutative?
+    answer: true
+    explanation: The possible numbers are $1, 3, 5, 7, 9, 11, 13$ and $15$. A group with one element is commutative. A group
+      whose order is a prime is cyclic. A group whose order is the square of a prime is commutative, and this settles $9$.
+      And there is only one group with $15$ elements, the cyclic one. The next odd number for which this could fail is $21$,
+      and there it does fail.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/TwentyEightGroups.lean
+      declaration: Arche.Drills.Items.TwentyEightGroups.odd_and_small
+      scope: 'Every group with at most 15 elements whose number of elements is odd is commutative. The reasons are proved
+        for all groups: prime order gives a cyclic group, the square of a prime gives a commutative one, and a group with
+        15 elements is cyclic. Groups with 17 and with 19 elements are commutative, and a group with 21 elements that is
+        not commutative is given.'

@@ -256,6 +256,7 @@ Whether a system of linear equations over a field has a solution, and what all s
    - *Afterwards the reader can* decide solvability by comparing the rank of the matrix with that of the matrix and right side together
    - *Afterwards the reader can* show that the rank of the matrix alone does not decide it
    - *Needs* [How many solutions does a system of linear equations have?](#elimination): The reduced form, and that it has the same solutions.
+   - *Leads to* [What do points say about polynomials?](rings.md#nullstellensatz): For polynomial equations over an algebraically closed field the answer is the same. Finitely many of them have no common solution only if a combination says $0 = 1$, but now the factors are polynomials.
 3. **Why does every road lead to the same reduced matrix?** **Exists:** `dev.lin.pivot.unique.same-form`. 5 atoms.
    - *Answer:* Because the matrix in reduced row echelon form can be described without the road. Its rows are determined by the space that the rows span, and row operations do not change that space. So for a given shape the reduced matrices classify all matrices up to row operations.
    - *Opening:* Two people reduce, over the rationals, the matrix with rows $(1,2)$ and $(3,4)$. After one step one of them has the rows $(1,2)$ and $(0,-2)$, the other $(0,\frac23)$ and $(3,4)$. Must they agree in the end?
@@ -263,6 +264,7 @@ Whether a system of linear equations over a field has a solution, and what all s
    - *Afterwards the reader can* decide whether two matrices can be turned into one another by row operations
    - *Afterwards the reader can* replace a sequence of operations by one invertible matrix
    - *Needs* [How many solutions does a system of linear equations have?](#elimination): Reduction to that form.
+   - *Leads to* [When is a set of generators good enough?](rings.md#groebner): Polynomial equations in several unknowns have a reduced form too. After an order of the monomials is chosen, it depends only on the ideal that the equations generate.
 4. **When is elimination a factorisation?** **Exists:** `dev.lin.pivot.lu.factorisation`. 9 atoms.
    - *Answer:* When no rows need to be exchanged. Then the steps collect into a lower triangular matrix $L$ with ones on the diagonal, and $A = LU$. For an invertible matrix this happens exactly when all its leading principal minors are nonzero. Taking the pivots out of $U$ gives $LDU$, with ones on the diagonals of $L$ and $U$, and these factors are unique. If rows must be exchanged, a permutation $P$ collects the exchanges and $PA = LU$, but there may be several such $P$.
    - *Opening:* To solve $Av = b$ for a thousand different $b$ one need not eliminate a thousand times. The steps can be written down once, as a matrix.

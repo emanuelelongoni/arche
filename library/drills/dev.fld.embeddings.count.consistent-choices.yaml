@@ -1,0 +1,262 @@
+owner: dev.fld.embeddings.count.consistent-choices
+piles:
+- name: signs
+  title: Which signs may be changed?
+  show: 2
+  place: after the printer of the opening
+  note: '*Look for equations between the roots.* Some signs are free, and the others follow from them. Each free sign doubles
+    the number of ways. Then check that no equation is left that forbids one of these choices.'
+  items:
+  - id: dev.fld.embeddings.count.consistent-choices/good-choices-of-signs
+    marks: {purpose: count-consistent-choices, capability: apply, about: [fld.embeddings.count], needs: [], world: real
+        numbers, load: 2, belief: Each root may change its sign for itself.}
+    form: numbers
+    question: Each root in a list is replaced by itself or by its negative. In how many ways can this be done so that every
+      true equation with rational coefficients between the roots of the list stays true?
+    rows:
+    - $\sqrt2,\ \sqrt5$
+    - $\sqrt2,\ \sqrt8$
+    - $\sqrt6,\ \sqrt{10},\ \sqrt{15}$
+    answer:
+    - 4
+    - 2
+    - 4
+    explanation: $\sqrt2$ and $\sqrt5$ are free. For the second list $\sqrt8=2\sqrt2$, so both signs change together. For
+      the third, $\sqrt6\cdot\sqrt{10}=2\sqrt{15}$, so the first two signs decide the third, and the first two are free.
+      Each time the number is the degree of the field that the roots generate.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/ConsistentChoices.lean
+      declaration: Arche.Drills.Items.ConsistentChoices.good_choices_of_signs
+      scope: 'The numbers of good choices are 4, 2 and 4, where an equation is a polynomial equation with rational coefficients
+        between the roots of the list. The explanation is proved too: in the first list all choices are good, in the second
+        exactly those with equal signs, and in the third exactly those where the third sign is the product of the first
+        two. For every list of square roots of rational numbers other than 0 the number of good choices is the degree of
+        the field that they generate.'
+  - id: dev.fld.embeddings.count.consistent-choices/image-of-a-sum
+    marks: {purpose: calculate-an-image, capability: apply, about: [fld.choices.embedding], needs: [], world: real numbers,
+      load: 1, belief: Only the roots that are mentioned change.}
+    form: choice
+    question: A map $\tau$ from $\mathbb{Q}(\sqrt2,\sqrt3)$ into $\mathbb{C}$ respects sums and products and sends $1$ to
+      $1$, $\sqrt2$ to $-\sqrt2$ and $\sqrt3$ to $\sqrt3$. Where does it send $1+\sqrt2+\sqrt3+\sqrt6$?
+    options:
+    - $1-\sqrt2+\sqrt3+\sqrt6$
+    - $-1-\sqrt2-\sqrt3-\sqrt6$
+    - $1-\sqrt2+\sqrt3-\sqrt6$
+    notes:
+    - What is $\tau(\sqrt2\cdot\sqrt3)$?
+    - What is $\tau(1)$?
+    - ''
+    answer: 2
+    explanation: $\tau(\sqrt6)=\tau(\sqrt2)\,\tau(\sqrt3)=-\sqrt6$, and $\tau(1)=1$. So the image is $1-\sqrt2+\sqrt3-\sqrt6$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/ConsistentChoices.lean
+      declaration: Arche.Drills.Items.ConsistentChoices.image_of_a_sum
+      scope: 'Every embedding of ℚ(√2, √3) into ℂ with the two given values sends the number to 1 − √2 + √3 − √6, and the
+        two other options are different numbers. There is exactly one such embedding. Also proved: √6 goes to the product
+        of the two values, which is −√6, and 1 goes to 1.'
+- name: tree
+  title: Count the branches
+  show: 2
+  place: after the two reasons for fewer branches
+  note: '*One step at a time.* At each step find the minimal polynomial over the field that you have reached, carry its
+    coefficients along, and count the roots in the target. Multiply only if all branches have the same number of continuations.'
+  items:
+  - id: dev.fld.embeddings.count.consistent-choices/embeddings-into-three-fields
+    marks: {purpose: count-in-steps, capability: apply, about: [fld.embeddings.count], needs: [], world: complex numbers,
+      load: 2, belief: The number of embeddings does not depend on the target.}
+    form: numbers
+    question: Let $L=\mathbb{Q}(\sqrt2,\sqrt[3]2)$ with the real roots. How many embeddings does $L$ have into each of these
+      fields?
+    rows:
+    - $\mathbb{C}$
+    - $\mathbb{R}$
+    - $\mathbb{Q}(\sqrt2)$
+    answer:
+    - 6
+    - 2
+    - 0
+    explanation: The degree of $L$ over $\mathbb{Q}$ is $6$. For $\sqrt2$ there are two choices in each field. After this
+      the minimal polynomial of $\sqrt[3]2$ is still $X^3-2$. It has three roots in $\mathbb{C}$, one in $\mathbb{R}$, and
+      none in $\mathbb{Q}(\sqrt2)$, where every element has degree $1$ or $2$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/ConsistentChoices.lean
+      declaration: Arche.Drills.Items.ConsistentChoices.embeddings_into_three_fields
+      scope: 'The numbers of embeddings are 6, 2 and 0, with ∛2 as the real number c with c³ = 2. The explanation is proved
+        too: the degree 6, two square roots of 2 in each of the three fields, the minimal polynomial X³ − 2 of c over ℚ(√2),
+        its three roots in ℂ, one in ℝ and none in ℚ(√2), and the degree 1 or 2 of every element of ℚ(√2). For every field
+        of characteristic 0 the number of embeddings is the product of the two numbers of roots.'
+  - id: dev.fld.embeddings.count.consistent-choices/numbers-that-cannot-be
+    marks: {purpose: bound-by-the-degree, capability: select, about: [fld.embeddings.count], needs: [], world: any fields,
+      load: 1, belief: There is always at least one embedding.}
+    form: choice
+    many: true
+    question: An extension $L/K$ has degree $6$, and $\Omega$ is a field that contains $K$. Which numbers are certainly
+      *not* the number of embeddings $L\to\Omega$ over $K$?
+    options:
+    - $0$
+    - $2$
+    - $6$
+    - $7$
+    - $12$
+    notes:
+    - Must $\Omega$ contain a root?
+    - Try the real numbers.
+    - Try the complex numbers.
+    - ''
+    - ''
+    answer:
+    - 3
+    - 4
+    explanation: There are at most $[L:K]=6$ embeddings. For the others take $K=\mathbb{Q}$ and $L=\mathbb{Q}(\sqrt[6]2)$.
+      The polynomial $X^6-2$ has no root in $\mathbb{Q}$, two in $\mathbb{R}$ and six in $\mathbb{C}$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/ConsistentChoices.lean
+      declaration: Arche.Drills.Items.ConsistentChoices.numbers_that_cannot_be
+      scope: For every extension L/K of degree 6 and every field Ω that contains K there are at most 6 embeddings over K,
+        so not 7 and not 12. The numbers 0, 2 and 6 occur for K = ℚ, L = ℚ(c) with c⁶ = 2 for a real c, and Ω = ℚ, ℝ and
+        ℂ. The numbers of roots of X⁶ − 2 in these fields are proved too.
+- name: coincide
+  title: Where roots fall together
+  show: 2
+  place: after the definition of a separable element
+  note: '*Forget the complex plane.* In characteristic $p$ taking the $p$th power respects sums. So look at the coefficients
+    of the binomial formula before you trust a picture with $p$ different roots.'
+  items:
+  - id: dev.fld.embeddings.count.consistent-choices/one-cube-root
+    marks: {purpose: roots-in-characteristic-p, capability: apply, about: [fld.embeddings.false-count], needs: [], world: characteristic
+        p, load: 2, belief: A polynomial of degree three has three roots in a large enough field.}
+    form: numbers
+    question: Let $K$ be the field of fractions of polynomials in $t$ with coefficients modulo $3$, and let $b$ be an element
+      of an extension of $K$ with $b^3=t$.
+    rows:
+    - What is the degree $[K(b^2):K]$?
+    - How many different roots has $X^6-t^2$ in $K(b)$?
+    - How many different roots has $X^3-1$ in $K(b)$?
+    answer:
+    - 3
+    - 2
+    - 1
+    explanation: '$b=\frac{(b^2)^2}{t}$ lies in $K(b^2)$, so $K(b^2)=K(b)$. This has degree $3$, as $X^3-t$ has no root
+      in $K$. Since $3=0$, one may take cubes of sums term by term: $X^6-t^2=(X^2-b^2)^3$, with the roots $b$ and $-b$,
+      which are different as $2b\ne0$, and $X^3-1=(X-1)^3$.'
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/ConsistentChoices.lean
+      declaration: Arche.Drills.Items.ConsistentChoices.one_cube_root
+      scope: 'For every b with b³ = t, in any extension of K, the three numbers are 3, 2 and 1, and such a b exists. The
+        explanation is proved too: b = (b²)²/t and K(b²) = K(b), of degree 3; X³ − t is the minimal polynomial of b and
+        has no root in K; in K(b) one has 3 = 0 and takes cubes of sums and differences term by term; X⁶ − t² = (X² − b²)³
+        with exactly the roots b and −b, which are different; and X³ − 1 = (X − 1)³ with the only root 1.'
+  - id: dev.fld.embeddings.count.consistent-choices/where-two-is-zero
+    marks: {purpose: roots-in-characteristic-p, capability: explain, about: [fld.embeddings.separable], needs: [], world: characteristic
+        p, load: 2, belief: Every polynomial of degree two has a double root where two is zero.}
+    form: choice
+    many: true
+    question: Let $F$ be a field in which $1+1=0$. What is certainly true?
+    options:
+    - $(x+y)^2=x^2+y^2$ for all $x,y$ in $F$.
+    - Every element of $F$ has at most one square root in $F$.
+    - Every element of $F$ has a square root in $F$.
+    - $X^2+X+1$ has a double root in some extension of $F$.
+    notes:
+    - ''
+    - ''
+    - Think of a variable.
+    - What would be the sum of the two roots?
+    answer:
+    - 0
+    - 1
+    explanation: '$(x+y)^2=x^2+2xy+y^2$, and $2xy=0$. So if $x^2=y^2$, then $(x-y)^2=0$ and $x=y$. An element need not have
+      a square root: the variable $t$ has none in the field of fractions of polynomials with coefficients modulo $2$. And
+      in $X^2+X+1$ the sum of the two roots is $-1\ne0$. If both were the same element $r$, the sum would be $2r=0$.'
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/ConsistentChoices.lean
+      declaration: Arche.Drills.Items.ConsistentChoices.where_two_is_zero
+      scope: 'The first and the second statement hold for every field with 1 + 1 = 0. The third fails for the variable in
+        the field of fractions of polynomials with coefficients modulo 2. The fourth is false for every such field and every
+        extension. The explanation is proved too: 2xy = 0, x² = y² gives (x − y)² = 0, and the sum of the two roots of X²
+        + X + 1 is −1, which is not 0, while r + r = 0.'
+- name: generators
+  title: From the generators to all
+  show: 2
+  place: after the count for extensions of the rational numbers
+  note: '*Two directions.* Separable generators give the full number, if the target is large enough. The full number says
+    something about every element. Together they carry a property from a few elements to all.'
+  items:
+  - id: dev.fld.embeddings.count.consistent-choices/n-roots-fault
+    marks: {purpose: counted-with-multiplicity, capability: explain, about: [fld.embeddings.false-count], needs: [], world: any
+        fields, load: 2, belief: A polynomial that splits into n factors has n roots.}
+    form: fault
+    question: 'Let $L=K(a)$ have degree $n$ over $K$. Someone claims: *some field $\Omega$ that contains $K$ has exactly
+      $n$ embeddings $L\to\Omega$ over $K$.* Which is the first line that does not follow?'
+    lines:
+    - The minimal polynomial $m$ of $a$ over $K$ has degree $n$.
+    - There is an extension $\Omega$ of $K$ over which $m$ is a product of $n$ factors of degree $1$.
+    - So $m$ has $n$ different roots in $\Omega$.
+    - Each root $b$ gives exactly one embedding over $K$ that sends $a$ to $b$, and there are no others.
+    answer: 2
+    explanation: The factors may be equal. If $K$ has characteristic $p$ and $a^p=t$ for an element $t$ of $K$ without a
+      $p$th root in $K$, then $m=X^p-t=(X-a)^p$ has only one root. If $a$ is separable over $K$, the line is correct, and
+      so is the claim.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/ConsistentChoices.lean
+      declaration: Arche.Drills.Items.ConsistentChoices.n_roots_fault
+      scope: 'For every L = K(a) of finite degree n the lines 1, 2 and 4 are true. Line 3 does not follow and the claim
+        is false: for every prime p there is an extension of degree p whose minimal polynomial has one root wherever it
+        splits, and which has p embeddings into no field. Also proved: if K has characteristic p, aᵖ = t and t has no pth
+        root in K, then m = Xᵖ − t = (X − a)ᵖ with the only root a, and for a separable a line 3 and the claim are true.'
+  - id: dev.fld.embeddings.count.consistent-choices/separable-together
+    marks: {purpose: from-generators-to-all, capability: apply, about: [fld.embeddings.count], needs: [], world: any fields,
+      load: 2, belief: One must look at the minimal polynomial of each element.}
+    form: yesno
+    question: Let $a$ and $b$ be elements of an extension of $K$ that are separable over $K$. Is $a^2+ab+b^3$ separable
+      over $K$ too?
+    answer: true
+    explanation: It lies in $K(a,b)$, which is generated by two separable elements. Over a large enough field this extension
+      has the full number of embeddings, and so *every* element of it is separable over $K$. One need not find an equation.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/ConsistentChoices.lean
+      declaration: Arche.Drills.Items.ConsistentChoices.separable_together
+      scope: 'For every field K and all a, b in any extension of K that are separable over K, a² + ab + b³ is separable
+        over K. The explanation is proved too: the element lies in K(a, b), this extension has the full number of embeddings
+        over K into some field, and every element of it is separable over K.'
+- name: values
+  title: How many values?
+  show: 1
+  place: after the law on the values of one element
+  note: '*Let all embeddings act on one element.* Write the list of its values, with repetitions. If the number of embeddings
+    is full, the number of different values is the degree of the element, and each occurs equally often.'
+  items:
+  - id: dev.fld.embeddings.count.consistent-choices/number-of-values
+    marks: {purpose: degree-from-values, capability: apply, about: [fld.embeddings.count], needs: [], world: real numbers,
+      load: 2, belief: 'The more roots an element contains, the more values it has.'}
+    form: numbers
+    question: The field $\mathbb{Q}(\sqrt2,\sqrt3)$ has four embeddings into $\mathbb{C}$. How many different values does
+      each of these elements take?
+    rows:
+    - $1+\sqrt6$
+    - $\sqrt2+\sqrt3+\sqrt6$
+    - $(\sqrt2+\sqrt3)^2$
+    - $(1+\sqrt2)(1-\sqrt2)$
+    answer:
+    - 2
+    - 4
+    - 2
+    - 1
+    explanation: $1+\sqrt6$ and $(\sqrt2+\sqrt3)^2=5+2\sqrt6$ depend only on the sign of $\sqrt6$. For the second one, the
+      four values are $\varepsilon\sqrt2+\delta\sqrt3+\varepsilon\delta\sqrt6$ with signs $\varepsilon,\delta$. They are
+      different, because $\sqrt2,\sqrt3,\sqrt6$ are linearly independent over $\mathbb{Q}$. The last element is $-1$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/ConsistentChoices.lean
+      declaration: Arche.Drills.Items.ConsistentChoices.number_of_values
+      scope: 'The field has four embeddings into ℂ, and the four elements take 2, 4, 2 and 1 different values. The explanation
+        is proved too: the values themselves, (√2 + √3)² = 5 + 2√6, the last element −1, the linear independence of √2,
+        √3, √6 over ℚ, and that the four values of the second element are different.'

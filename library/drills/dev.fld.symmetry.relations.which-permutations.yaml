@@ -1,0 +1,267 @@
+owner: dev.fld.symmetry.relations.which-permutations
+piles:
+- name: notice
+  title: Does anybody notice?
+  show: 2
+  place: after the square of the opening
+  note: '*Find one equation that breaks.* Write down simple equations between the numbers, with rational coefficients: sums,
+    products, squares. Then rename the numbers. One equation that becomes false is enough to forbid the permutation.'
+  items:
+  - id: dev.fld.symmetry.relations.which-permutations/which-exchange-is-noticed
+    marks: {purpose: find-a-forbidding-equation, capability: apply, about: [fld.symmetry.relations], needs: [], world: complex
+        numbers, load: 2, belief: All numbers of the same kind may be exchanged.}
+    form: choice
+    many: true
+    question: Which of these exchanges make some true equation between the two numbers, with rational coefficients, false?
+    options:
+    - $\sqrt2$ and $-\sqrt2$
+    - $\sqrt2$ and $\sqrt3$
+    - $\sqrt5$ and $1+\sqrt5$
+    - $1+i$ and $1-i$
+    notes:
+    - Which simple map exchanges them?
+    - ''
+    - ''
+    - Which reflection exchanges them?
+    answer:
+    - 1
+    - 2
+    explanation: 'From $(\sqrt2)^2=2$ would follow $(\sqrt3)^2=2$. And if $1+\sqrt5$ and $\sqrt5$ change places, the equation
+      $(1+\sqrt5)-\sqrt5=1$ becomes $-1=1$. The first and the last exchange are harmless: they belong to maps that respect
+      sums and products, $a+b\sqrt2\mapsto a-b\sqrt2$ and the reflection in the real axis.'
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/WhichPermutations.lean
+      declaration: Arche.Drills.Items.WhichPermutations.which_exchange_is_noticed
+      scope: 'The second and the third exchange make a true equation with rational coefficients false, the first and the
+        fourth make none false. This is proved for the equations between the two numbers alone, and also for the equations
+        between all seven numbers that occur in the options, where the five others stay. The explanation is proved too:
+        the equations that break, the map a + b√2 ↦ a − b√2 on ℚ(√2), and that complex conjugation exchanges 1 + i and 1
+        − i.'
+  - id: dev.fld.symmetry.relations.which-permutations/six-roots-in-pairs
+    marks: {purpose: count-allowed-permutations, capability: apply, about: [fld.symmetry.relations], needs: [], world: plane
+        geometry, load: 2, belief: Permutations that keep opposite corners opposite are symmetries of the figure.}
+    form: numbers
+    question: The six complex solutions of $X^6=2$ are the corners of a regular hexagon with the centre $0$. They form three
+      pairs with the sum $0$.
+    rows:
+    - How many permutations of the six numbers send each pair to a pair?
+    - How many symmetries has the hexagon, turns and reflections together?
+    answer:
+    - 48
+    - 12
+    explanation: 'The first pair can go to $3$ places, the second to $2$, the last to $1$, and each pair can be put in its
+      place in $2$ ways. This gives $6\cdot8=48$. A symmetry of the hexagon is determined by the images of two neighbours:
+      $6\cdot2=12$. So here these simplest equations leave more freedom than the picture.'
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/WhichPermutations.lean
+      declaration: Arche.Drills.Items.WhichPermutations.six_roots_in_pairs
+      scope: 'Of the permutations of the six solutions, 48 send each pair with the sum 0 to such a pair, and 12 keep all
+        distances, which is what symmetry of the hexagon means here. The regular hexagon with the centre 0 and the three
+        pairs are proved, and so is the explanation: two neighbours can go to any two neighbours, in exactly one way, and
+        every symmetry keeps the pairs together, but not conversely.'
+- name: orbits
+  title: Which roots can be exchanged?
+  show: 2
+  place: after the statement on orbits
+  note: '*Factor first.* Over the given field write the polynomial as a product of irreducible factors. A factor of degree
+    $1$ gives a root that never moves. Do not forget that the answer depends on the small field.'
+  items:
+  - id: dev.fld.symmetry.relations.which-permutations/number-of-orbits
+    marks: {purpose: orbits-by-factoring, capability: apply, about: [fld.symmetry.roots], needs: [], world: complex numbers,
+      load: 2, belief: The number of orbits is the number of pairs of roots.}
+    form: numbers
+    question: Let $L$ be the splitting field in $\mathbb{C}$ of the given polynomial. How many orbits does $\operatorname{Aut}(L/\mathbb{Q})$
+      have on its roots?
+    rows:
+    - $X^4-1$
+    - $X^4-4$
+    - $X^3-5$
+    answer:
+    - 3
+    - 2
+    - 1
+    explanation: 'Each irreducible factor gives one orbit. $X^4-1=(X-1)(X+1)(X^2+1)$, and $X^2+1$ has no rational root.
+      Next $X^4-4=(X^2-2)(X^2+2)$, and both factors are irreducible, for neither $2$ nor $-2$ is a rational square. The
+      last polynomial is irreducible: it has no rational root, and it has degree $3$.'
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/WhichPermutations.lean
+      declaration: Arche.Drills.Items.WhichPermutations.number_of_orbits
+      scope: 'The automorphisms of the splitting field in ℂ have 3, 2 and 1 orbits on the roots, and the orbits are the
+        sets of the roots of the irreducible factors. The explanation is proved too: the factorisations, the irreducible
+        factors, that 2 and −2 are not squares of rational numbers, and that X³ − 5 has no rational root and the degree
+        3.'
+  - id: dev.fld.symmetry.relations.which-permutations/where-can-the-root-go
+    marks: {purpose: orbits-over-a-larger-field, capability: apply, about: [fld.symmetry.roots], needs: [], world: complex
+        numbers, load: 3, belief: 'If the polynomial factors, its roots cannot be exchanged.'}
+    form: choice
+    many: true
+    question: Let $L$ be the field generated over $\mathbb{Q}$ by the four complex roots of $X^4-2$, and let $c$ be the
+      positive one. For which fields $K$ is there an automorphism of $L$ over $K$ that sends $c$ to $-c$?
+    options:
+    - $K=\mathbb{Q}$
+    - $K=\mathbb{Q}(i)$
+    - $K=\mathbb{Q}(\sqrt2)$
+    - $K=\mathbb{Q}(c)$
+    notes:
+    - ''
+    - ''
+    - Which factor has $c$ and $-c$ as roots?
+    - What must be fixed?
+    answer:
+    - 0
+    - 1
+    - 2
+    explanation: Over $\mathbb{Q}$ the polynomial is irreducible. Over $\mathbb{Q}(i)$ it is so too, as $L$ has degree $4$
+      over this field and $L=\mathbb{Q}(i)(c)$. Over $\mathbb{Q}(\sqrt2)$ it is $(X^2-\sqrt2)(X^2+\sqrt2)$, where the first
+      factor has the roots $\pm c$. It is irreducible, since $c$ has degree $4$ over $\mathbb{Q}$ and so is not in $\mathbb{Q}(\sqrt2)$.
+      The field $\mathbb{Q}(c)$ contains $c$, so $c$ stays fixed.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/WhichPermutations.lean
+      declaration: Arche.Drills.Items.WhichPermutations.where_can_the_root_go
+      scope: 'Over ℚ, ℚ(i) and ℚ(√2) there is an automorphism of L that sends c to −c, over ℚ(c) there is none. The explanation
+        is proved too: X⁴ − 2 is irreducible over ℚ and over ℚ(i), L = ℚ(i)(c) has the degree 4 over ℚ(i), and over ℚ(√2)
+        the polynomial is (X² − √2)(X² + √2), where the first factor is irreducible and has the roots c and −c.'
+- name: square
+  title: The turning square
+  show: 3
+  place: after the quarter turn of the four roots
+  note: '*Write the number with the roots.* An automorphism is known on the roots. To find its value at another number,
+    express the number by the roots with sums, products and quotients, and replace each root by its image.'
+  items:
+  - id: dev.fld.symmetry.relations.which-permutations/turn-the-numbers
+    marks: {purpose: calculate-an-automorphism, capability: apply, about: [fld.galois.group], needs: [], world: complex
+        numbers, load: 1, belief: An automorphism that turns the roots multiplies every number by i.}
+    form: choice
+    question: Let $c>0$ with $c^4=2$. The automorphism $\sigma$ of $\mathbb{Q}(c,i)$ has $\sigma(c)=ic$ and $\sigma(i)=i$.
+      Where does it send $c^3+c^2+i$?
+    options:
+    - $ic^3+ic^2-1$
+    - $-ic^3-c^2+i$
+    - $-ic^3-c^2-i$
+    notes:
+    - What is $\sigma(c\cdot c)$?
+    - ''
+    - What is $\sigma(i)$?
+    answer: 1
+    explanation: $\sigma(c^3)=(ic)^3=-ic^3$ and $\sigma(c^2)=(ic)^2=-c^2$, while $i$ is fixed.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/WhichPermutations.lean
+      declaration: Arche.Drills.Items.WhichPermutations.turn_the_numbers
+      scope: There is exactly one such automorphism, it sends c³ + c² + i to −ic³ − c² + i, and this number is different
+        from the two other options. The two steps of the explanation are proved too.
+  - id: dev.fld.symmetry.relations.which-permutations/turn-the-plane-fault
+    marks: {purpose: rule-on-generators, capability: explain, about: [fld.symmetry.eg-square], needs: [], world: complex
+        numbers, load: 2, belief: What holds for the generators holds for the field.}
+    form: fault
+    question: 'Let $c>0$ with $c^4=2$. The automorphism $\sigma$ of $\mathbb{Q}(c,i)$ has $\sigma(c)=ic$ and $\sigma(i)=i$.
+      Someone claims: *$\sigma(z)=iz$ for every $z$ in $\mathbb{Q}(c,i)$.* Which is the first line that does not follow?'
+    lines:
+    - The roots of $X^4-2$ are $c$, $ic$, $-c$ and $-ic$, and $\sigma(r)=ir$ for each of them.
+    - The roots generate the field $\mathbb{Q}(c,i)$ over $\mathbb{Q}$.
+    - So $\sigma(z)=iz$ for every $z$ in the field that they generate.
+    answer: 2
+    explanation: From $\sigma(r)=ir$ and $\sigma(r')=ir'$ one gets $\sigma(r+r')=i(r+r')$, but $\sigma(rr')=i^2rr'=-rr'$.
+      So the rule holds for sums of roots with rational coefficients and fails for the product of two roots. For example
+      $\sigma(1)=1$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/WhichPermutations.lean
+      declaration: Arche.Drills.Items.WhichPermutations.turn_the_plane_fault
+      scope: 'The first two lines are true: the four numbers are the roots, σ(r) = ir for each of them, and they generate
+        the field. The third line does not follow, for the claim is false. The explanation is proved too: σ(rr'') = −rr''
+        for two roots, and this is never irr'', the rule holds for all sums of roots with rational coefficients, and σ(1)
+        = 1.'
+  - id: dev.fld.symmetry.relations.which-permutations/turn-and-reflect
+    marks: {purpose: compose-automorphisms, capability: apply, about: [fld.symmetry.eg-square], needs: [], world: complex
+        numbers, load: 2, belief: 'Automorphisms of a field commute, since multiplication does.'}
+    form: choice
+    question: Let $c>0$ with $c^4=2$. On $\mathbb{Q}(c,i)$ let $\sigma$ be the automorphism with $\sigma(c)=ic$, $\sigma(i)=i$,
+      and $\tau$ the one with $\tau(c)=c$, $\tau(i)=-i$. Where do $\sigma\tau$ (first $\tau$) and $\tau\sigma$ (first $\sigma$)
+      send $c$?
+    options:
+    - Both send $c$ to $ic$.
+    - $\sigma\tau$ sends it to $-ic$, and $\tau\sigma$ to $ic$.
+    - $\sigma\tau$ sends it to $ic$, and $\tau\sigma$ to $-ic$.
+    notes:
+    - What is $\tau(ic)$?
+    - Which map comes first?
+    - ''
+    answer: 2
+    explanation: $\sigma(\tau(c))=\sigma(c)=ic$, and $\tau(\sigma(c))=\tau(ic)=-ic$. So the group of these automorphisms
+      is not commutative, just like the group of the symmetries of a square.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/WhichPermutations.lean
+      declaration: Arche.Drills.Items.WhichPermutations.turn_and_reflect
+      scope: There is exactly one σ and one τ as described. στ sends c to ic and τσ sends it to −ic, and these numbers are
+        different, so the two other options are wrong. It is proved too that στ and τσ are different and that the group
+        of the symmetries of a square is not commutative.
+- name: size
+  title: How many are allowed?
+  show: 2
+  place: after the comparison of two cubic polynomials
+  note: '*Bound, then reach the bound.* Equations between the roots bound the number of permutations from above. The degree
+    of the splitting field, or a root that generates everything, tells over $\mathbb{Q}$ how many are really there.'
+  items:
+  - id: dev.fld.symmetry.relations.which-permutations/how-many-permutations
+    marks: {purpose: size-of-the-group, capability: apply, about: [fld.symmetry.relations], needs: [], world: complex numbers,
+      load: 2, belief: For an irreducible polynomial of degree n there are n factorial automorphisms.}
+    form: numbers
+    question: Let $L$ be the splitting field in $\mathbb{C}$ of the given polynomial. How many permutations of its roots
+      come from automorphisms of $L$ over $\mathbb{Q}$?
+    rows:
+    - $X^3-1$
+    - $(X^2-2)(X^2-5)$
+    - $X^4+1$, irreducible over $\mathbb{Q}$
+    answer:
+    - 2
+    - 4
+    - 4
+    explanation: The roots of $X^3-1$ are $1$, $\omega$, $\omega^2$ with $\omega=e^{2\pi i/3}$, and only the last two can
+      be exchanged. For $(X^2-2)(X^2-5)$ two signs can be chosen freely. The roots of $X^4+1$ are $z,z^3,z^5,z^7$ for one
+      root $z$. So the image of $z$ decides everything, and as the polynomial is irreducible, $z$ can go to each of the
+      four.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/WhichPermutations.lean
+      declaration: Arche.Drills.Items.WhichPermutations.how_many_permutations
+      scope: 'The numbers of permutations of the roots that come from automorphisms are 2, 4 and 4, and X⁴ + 1 is irreducible
+        over ℚ. The explanation is proved too: 1 is fixed and ω and ω² can be exchanged, for (X² − 2)(X² − 5) each choice
+        of the two signs belongs to exactly one automorphism, and for X⁴ + 1 the roots are z, z³, z⁵, z⁷ for each root z,
+        whose image determines the automorphism and can be each of the four.'
+  - id: dev.fld.symmetry.relations.which-permutations/conclusions-from-irreducible
+    marks: {purpose: what-irreducible-gives, capability: select, about: [fld.symmetry.roots, fld.symmetry.false-symmetric],
+      needs: [], world: any fields, load: 2, belief: Transitive means that every permutation occurs.}
+    form: choice
+    many: true
+    question: Let $f$ be an irreducible polynomial of degree $n\ge2$ over $\mathbb{Q}$, with the complex roots $r_1,\dots,r_n$,
+      and let $L$ be the field that they generate. What is always true?
+    options:
+    - Some automorphism of $L$ sends $r_1$ to $r_2$.
+    - Every permutation of the roots comes from an automorphism of $L$.
+    - Some automorphism of $L$ fixes $r_1$ and moves $r_2$.
+    - $L$ has at least $n$ automorphisms.
+    notes:
+    - ''
+    - Think of $X^4+1$, whose roots are powers of one of them.
+    - Can the field generated by $r_1$ contain all roots?
+    - ''
+    answer:
+    - 0
+    - 3
+    explanation: 'The roots form one orbit, which gives the first line. The last one follows: the $n$ automorphisms that
+      send $r_1$ to the different roots are different. For the second and the third take $X^4+1$. There an automorphism
+      that fixes one root fixes all, so not every permutation occurs.'
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/WhichPermutations.lean
+      declaration: Arche.Drills.Items.WhichPermutations.conclusions_from_irreducible
+      scope: 'For every irreducible polynomial over ℚ of degree n ≥ 2 some automorphism of L sends any given root to any
+        other, and L has at least n automorphisms. The two other options fail for X⁴ + 1, where an automorphism that fixes
+        one root, whichever it is, fixes all, and not every permutation of the roots occurs. The explanation is proved too:
+        one orbit, n different roots, and that automorphisms with different images of r₁ are different.'

@@ -255,15 +255,111 @@ def all_or_none():
     parts += [arrow(158, 42, 200, 106, 6), arrow(156, 126, 100, 126, 6), arrow(56, 106, 98, 42, 6)]
     save(me, "round", 154, parts)
     # Fields inside Q(c, w). The four in the middle all lie between the bottom and the top; the height is the degree.
-    q = {"L": (128, 22), "w": (38, 112), "c1": (120, 76), "c2": (170, 76), "c3": (222, 76), "Q": (128, 152)}
+    q = {"L": (128, 22), "w": (38, 112), "c1": (120, 76), "c2": (174, 76), "c3": (226, 76), "Q": (128, 152)}
     parts = [path("l", q["Q"], q[k]) for k in ("w", "c1", "c2", "c3")] + [path("l", q[k], q["L"]) for k in ("w", "c1", "c2", "c3")]
     parts += [dot("b" if k == "w" else "a", *v) for k, v in q.items()]
-    parts += [text(128, 12, "ℚ(c, ω)", size=13), text(20, 100, "ℚ(ω)", size=13), text(100, 74, "ℚ(c)", size=12), text(192, 72, "ℚ(ωc)", size=12), text(230, 96, "ℚ(ω²c)", size=12), text(142, 164, "ℚ", size=13)]
+    parts += [text(128, 12, "ℚ(c, ω)", size=13), text(20, 100, "ℚ(ω)", size=13), text(100, 74, "ℚ(c)", size=12), text(149, 83, "ℚ(ωc)", size=12), text(230, 64, "ℚ(ω²c)", size=12), text(142, 164, "ℚ", size=13)]
     parts += [text(78, 142, "2", size=13), text(76, 58, "3", size=13), text(116, 122, "3", size=13), text(118, 54, "2", size=13)]
     save(me, "between", 172, parts)
 
 
-FIGURES = {"room-to-divide": room_to_divide, "one-equation-or-none": one_equation_or_none, "sum-of-two-roots": sum_of_two_roots, "no-preferred-root": no_preferred_root, "all-or-none": all_or_none}
+def consistent_choices():
+    me = "dev.fld.embeddings.count.consistent-choices"
+    # The eight choices of signs as the corners of a cube; the four with product + are filled.
+    def corner(e, d, s):
+        return 104 + 40 * e + 26 * s, 78 - 36 * d - 18 * s
+    V = [(e, d, s) for e in (1, -1) for d in (1, -1) for s in (1, -1)]
+    parts = [path("h", corner(*v), corner(*w)) for i, v in enumerate(V) for w in V[i + 1:] if sum(a != b for a, b in zip(v, w)) == 1]
+    for v in V:
+        x, y = corner(*v)
+        parts.append(dot("a" if v[0] * v[1] == v[2] else "c", x, y, 5 if v[0] * v[1] == v[2] else 4))
+        right = v[0] == 1
+        parts.append(text(x + (11 if right else -11), y + (-6 if v[2] == 1 else 14), "".join("+" if k == 1 else "−" for k in v), anchor="start" if right else "end", size=13))
+    save(me, "signs", 164, parts)
+    # A tree that branches twice.
+    top, mid, low = 24, 78, 132
+    X1, X2 = [70, 186], [36, 104, 152, 220]
+    parts = [path("l", (128, top), (x, mid)) for x in X1] + [path("l", (X1[k // 2], mid), (x, low)) for k, x in enumerate(X2)]
+    parts += [dot("a", 128, top)] + [dot("a", x, mid) for x in X1] + [dot("a", x, low) for x in X2]
+    parts += [text(142, top + 2, "ℚ", anchor="start"), text(82, 48, "√2", size=13), text(178, 48, "−√2", size=13)]
+    parts += [text(x, low + 20, n, size=13) for x, n in zip(X2, ["√3", "−√3", "√3", "−√3"])]
+    save(me, "tree", 160, parts)
+    # Five branches, and five in one.
+    parts = []
+    for cx, spread in ((66, 22), (190, 0)):
+        xs = [cx + spread * (k - 2) for k in range(5)]
+        parts += [path("l", (cx, 22), (x, 104)) for x in (xs if spread else xs[:1])] + [dot("a", cx, 22)] + [dot("a", x, 104) for x in (xs if spread else xs[:1])]
+    parts += [circle(190, 104, 9 + 3 * k) for k in range(4)]
+    parts += [text(66, 134, "five roots", size=13), text(190, 140, "one root, five times", size=13)]
+    save(me, "line", 150, parts)
+    # The values of sqrt 6 under four embeddings.
+    X = [40, 98, 158, 216]
+    lab = [("+", "+"), ("−", "−"), ("+", "−"), ("−", "+")]
+    parts = []
+    for k, x in enumerate(X):
+        u = 69 if k < 2 else 187
+        parts += [arrow(x, 44, u, 108, 9), dot("a", x, 44), text(x, 30, lab[k][0] + lab[k][1], size=13)]
+    parts += [dot("b", 69, 108), dot("b", 187, 108), text(69, 130, "√6", size=13), text(187, 130, "−√6", size=13)]
+    save(me, "values", 140, parts)
+
+
+def roots_coincide():
+    me = "dev.fld.embeddings.perfect.roots-coincide"
+    # The graph of (x - 2)^2 (x + 3), 26 units to 1 across, 1.7 units to 1 upwards.
+    ox, oy = 126, 112
+    P = [(ox + 26 * x, oy - 1.7 * (x - 2) ** 2 * (x + 3)) for x in [-3.42 + 0.06 * k for k in range(125)] if (x - 2) ** 2 * (x + 3) < 62]
+    parts = [path("h", (20, oy), (240, oy)), path("h", (ox, 10), (ox, 160)), path("l", *P)]
+    parts += [dot("b", ox - 78, oy), dot("a", ox + 52, oy), text(ox - 66, oy + 18, "−3", size=13), text(ox + 52, oy + 20, "2", size=13), text(ox - 8, oy + 16, "0", size=13)]
+    save(me, "touch", 170, parts)
+    # Squaring in the field with four elements.
+    pts = {"0": (40, 48), "1": (96, 48), "a": (152, 48), "a+1": (222, 48)}
+    parts = [dot("a", *v) for v in pts.values()] + [text(v[0], v[1] + 24, k.replace("+", " + "), "" if k in "01" else "i") for k, v in pts.items()]
+    for k in "01":
+        x, y = pts[k]
+        parts += [f'<path class="l" fill="none" d="M{x - 6} {y - 8}C{x - 20} {y - 38} {x + 20} {y - 38} {x + 6} {y - 8}"/>', head(x + 6, y - 8, -0.35, 0.94)]
+    parts += [bent(152, 48, 222, 48, 30, 10), bent(222, 48, 152, 48, 30, 10)]
+    save(me, "four", 84, parts)
+
+
+def which_permutations():
+    me = "dev.fld.symmetry.relations.which-permutations"
+    # The roots of x^4 = 2, 62 units to 1.
+    c, u, ox, oy = 2 ** 0.25, 62, 128, 98
+    P = [(ox + u * c * math.cos(k * math.pi / 2), oy - u * c * math.sin(k * math.pi / 2)) for k in range(4)]
+    names = [("c", 14, 5, "start"), ("ic", 12, 0, "start"), ("−c", -12, 5, "end"), ("−ic", 12, 10, "start")]
+    parts = [path("h", P[k], P[(k + 1) % 4]) for k in range(4)] + [path("l", P[0], P[2], dashed=True), path("l", P[1], P[3], dashed=True)]
+    parts += [dot("a", *p) for p in P] + [text(p[0] + n[1], p[1] + n[2], n[0], "i", n[3]) for p, n in zip(P, names)]
+    save(me, "square", 194, parts)
+    # The two orbits of (x^2 - 2)(x^2 - 3), 62 units to 1.
+    parts = [path("h", (8, 60), (248, 60)), path("h", (128, 55), (128, 65)), text(128, 80, "0", size=13)]
+    for r, cls, bend, n, dy in ((2 ** 0.5, "a", 1, "2", -9), (3 ** 0.5, "b", -1, "3", 19)):
+        x = 62 * r
+        h = 48 * bend
+        parts += [f'<path class="l" fill="none" d="M{128 - x:.1f} {60 - 9 * bend}C{128 - x * 0.7:.1f} {60 - h} {128 + x * 0.7:.1f} {60 - h} {128 + x:.1f} {60 - 9 * bend}"/>']
+        parts += [dot(cls, 128 + s * x, 60) for s in (1, -1)]
+        parts += [text(128 + s * (x + (-14 if n == "2" else 6)), 60 + (19 if n == "2" else -10), ("" if s == 1 else "−") + "√" + n, size=13) for s in (1, -1)]
+    save(me, "orbits", 116, parts)
+    # The quarter turn of the roots; 1, i and 0 do not move, sqrt 2 and its negative change places.
+    parts = [path("h", (18, oy), (238, oy)), path("h", (ox, 10), (ox, 186))]
+    for k in range(4):
+        a, b = k * math.pi / 2 + 0.17, (k + 1) * math.pi / 2 - 0.17
+        R = u * c
+        p, q = (ox + R * math.cos(a), oy - R * math.sin(a)), (ox + R * math.cos(b), oy - R * math.sin(b))
+        parts += [f'<path class="l" fill="none" d="M{p[0]:.1f} {p[1]:.1f}A{R:.1f} {R:.1f} 0 0 0 {q[0]:.1f} {q[1]:.1f}"/>', head(*q, -math.sin(b), -math.cos(b))]
+    parts += [dot("a", *p) for p in P]
+    parts += [dot("b", ox + u, oy, 4), dot("b", ox, oy - u, 4), text(ox + u - 4, oy + 17, "1", size=13), text(ox - 8, oy - u + 4, "i", "i", "end", 13)]
+    r = u * 2 ** 0.5
+    parts += [dot("c", ox + r, oy, 4), dot("c", ox - r, oy, 4), text(ox + r + 9, oy - 9, "√2", size=13), text(ox - r - 9, oy - 9, "−√2", size=13)]
+    save(me, "turn", 196, parts)
+    # The regular pentagon and the star of its diagonals.
+    parts = []
+    for cx, step in ((64, 1), (192, 2)):
+        V = [(cx + 48 * math.cos(2 * math.pi * k / 5), 62 - 48 * math.sin(2 * math.pi * k / 5)) for k in range(5)]
+        parts += [path("l", V[k], V[(k + step) % 5]) for k in range(5)] + [dot("b" if k == 0 else "a", *V[k], 4) for k in range(5)]
+    save(me, "pentagon", 124, parts)
+
+
+FIGURES = {"room-to-divide": room_to_divide, "one-equation-or-none": one_equation_or_none, "sum-of-two-roots": sum_of_two_roots, "no-preferred-root": no_preferred_root, "all-or-none": all_or_none, "consistent-choices": consistent_choices, "roots-coincide": roots_coincide, "which-permutations": which_permutations}
 
 if __name__ == "__main__":
     for name in sys.argv[1:] or FIGURES:

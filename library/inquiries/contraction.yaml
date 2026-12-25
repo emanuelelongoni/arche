@@ -1,0 +1,63 @@
+# What the reader works on alone at the end of the inquiry. The format is in README.md.
+- id: leaf
+  title: A leaf of your own
+  question: |-
+    A machine with a few maps, each of which brings all points closer by one factor, draws exactly one picture. Turn this round. Choose a picture, and find a machine *with few maps* that draws it, or nearly.
+
+    1. Begin with pictures that you can describe: a full square, a line segment, what is left of a segment if one takes out the middle third, and then the middle third of each piece, and so on for ever. Find two machines for the same picture that are really different. (What should that mean? It is not enough to let a machine do two rounds at once.) How would you decide whether two machines draw the same picture?
+    2. Take a real leaf, or its photograph. Cover it with smaller copies of itself, which may be turned, slanted and squeezed. Write down the numbers. Let a program draw the picture of your machine.
+    3. Measure how badly your cover misses the leaf, and how badly the picture misses it. What does the theory promise? How cautious is it here?
+    4. Change one of your numbers a little. How far does the picture move at most? State a theorem and prove it.
+    5. A picture on a screen may need a million numbers and a fern $24$. Has the fern been compressed? For which pictures would you expect this to work, and for which not? What would be a proof?
+  good:
+    - "The maps are written down, and for each there is a reason why it brings points closer, with a factor."
+    - "The two misses are measured in the same distance, and compared with the bound."
+    - "The theorem on small changes says what is kept fixed and what may change."
+    - "The last part separates what was measured, what is proved and what is a guess."
+  why: |-
+    *The other direction.* A walk finds the fixed point of a given step. To find a short step for a given fixed point is an art.
+- id: programs
+  title: Definitions that mention themselves
+  question: |-
+    A definition may not use the word that it defines. Yet every programmer writes $f(n) = n \cdot f(n - 1)$, and nobody complains. When does an equation in which $f$ stands on both sides define a function?
+
+    Let the points be all functions $f$ from $\lbrace 1, 2, 3, \dots \rbrace$ to the whole numbers. If two of them differ, let their distance be $2^{-k}$, where $k$ is the first place at which they differ.
+
+    1. Show that this is a distance, and that the space is complete.
+    2. Here are five equations. For each, look at the right side as a step. Is it a contraction? How many solutions has the equation?
+        - $f(1) = 1$, and $f(n) = n\,f(n - 1)$ for $n \ge 2$.
+        - $f(1) = f(2) = 1$, and $f(n) = f(n - 1) + f(n - 2)$ for $n \ge 3$.
+        - $f(n) = f(n + 1)$ for all $n$.
+        - $f(n) = f(n + 1) + 1$ if $n$ is odd, and $f(n) = f(n - 1) + 1$ if $n$ is even.
+        - $f(1) = 0$, and for $n \ge 2$: $f(n) = 1 + f\left(\tfrac n2\right)$ if $n$ is even, and $f(n) = 1 + f(3n + 1)$ if $n$ is odd.
+    3. Find a rule by which one can see that the right side is a contraction, without knowing the solution. A programmer has such a rule too. Are they the same?
+    4. Is there an equation of this kind with exactly one solution, whose right side is no contraction? Can one change the distance so that it becomes one? Always?
+    5. Look for definitions of this kind that are not about numbers: a grammar, a law that says how it may be changed, a dictionary. Choose one, and say what the points are, what near means, and whether it defines anything.
+  good:
+    - "For an equation that is no contraction there are two functions whose distance does not shrink."
+    - "No solution, one and several are kept apart, and each is proved."
+    - "The rule in the third part is tested on all five equations."
+    - "The last part finds a place where the comparison breaks down."
+  note: |-
+    You will not finish the fifth equation. It has exactly one solution if and only if every number comes to $1$ when one halves the even numbers and replaces an odd $n$ by $3n + 1$, again and again. This question is named after Lothar Collatz, and as far as we know nobody has answered it.
+  why: |-
+    *Analysis and programs.* A recursion that comes to an end and a walk that arrives are often two descriptions of one thing. Where they differ, there is something to learn about both.
+- id: rounding
+  title: A walker who makes mistakes
+  question: |-
+    A computer rounds. Instead of $T(x)$ it takes a point whose distance from $T(x)$ is at most $\varepsilon$, and in the next step it goes on from there.
+
+    1. Let $T$ be a contraction with the factor $q$ and the fixed point $p$. How far from $p$ is the walk in the long run? Give a bound, and an example that shows that no smaller bound serves for all contractions with this $q$.
+    2. Do the same for whole numbers and a distance in which a number is small if a prime $\ell$ divides it many times. Suppose that $T$ leaves a number $p$ alone, and let every mistake be divisible by $\ell^k$. What is different, and why?
+    3. Close to a zero at which the slope is not $0$, Newton's walk squares its error, up to a factor. What does one mistake do to it, and what do mistakes in each step do?
+    4. Let the film of a law of change be calculated in small steps of time. Each step makes a small mistake. Compare what you get with the first part. When do old mistakes die out, and when do they grow? Try $x' = -x$ and $x' = x$.
+    5. Make one of the walks of this inquiry by hand, and put a mistake into it on purpose. Does it repair itself? Write one page for somebody who must decide how many digits a computer should carry.
+  good:
+    - "The first bound is proved, and an example reaches it."
+    - "The second part names the one inequality that makes the difference."
+    - "Each claim says which distance it uses."
+    - "The page at the end gives advice that one can follow, with numbers."
+  note: |-
+    For $q = \tfrac12$ and $\varepsilon = \tfrac1{10}$ the answer to the first part is $\tfrac15$.
+  why: |-
+    *A theorem meets a machine.* That a walk forgets where it began is also why it forgets its mistakes.

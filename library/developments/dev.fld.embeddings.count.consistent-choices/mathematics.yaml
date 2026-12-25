@@ -1,0 +1,80 @@
+# The mathematics that the reading states in its own prose and that no atom holds, with its certificates (R16).
+- id: m1
+  place: The opening
+  claim: Of the eight choices of signs for √2, √3, √6, exactly those four in which the sign of √6 is the product of the two others come from an embedding
+    of Q(√2, √3) into C. This field has degree 4 over Q.
+  lean:
+    path: lean/Arche/Developments/ConsistentChoices/Claim1.lean
+    declaration: Arche.Developments.ConsistentChoices.Claim1.certificate
+    scope: All parts of the claim, with Q(√2, √3) as a field of real numbers and a choice of signs as a triple of signs for √2, √3, √6. It is also shown
+      that each good choice comes from exactly one embedding, and that the good choices are exactly those under which every true polynomial equation with
+      rational coefficients between the three roots stays true.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m2
+  place: '"When roots fall together"'
+  claim: Let p be a prime number and R a commutative ring in which p = 0. Then (x-y)^p = x^p - y^p. In a field of characteristic p an element has at most
+    one p-th root. For 0 < k < p the binomial coefficient of p over k is a multiple of p. For p = 5 the coefficients of (x-y)⁵ are 1, -5, 10, -10, 5, -1.
+  lean:
+    path: lean/Arche/Developments/ConsistentChoices/Claim2.lean
+    declaration: Arche.Developments.ConsistentChoices.Claim2.certificate
+    scope: All parts of the claim, for every prime number p including 2, every commutative ring in which p = 0, and every field of characteristic p. The
+      coefficients for p = 5 are proved as an identity in every commutative ring.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m3
+  place: '"When roots fall together", the variable'
+  claim: Let K be the field of fractions of polynomials in t over the field with p elements. Then t has no p-th root in K. For an element b with b^p = t
+    in an extension of K, the minimal polynomial of b over K is X^p - t = (X-b)^p, [K(b):K] = p, and there is exactly one embedding over K of K(b) into
+    any field Ω that contains K(b).
+  lean:
+    path: lean/Arche/Developments/ConsistentChoices/Claim3.lean
+    declaration: Arche.Developments.ConsistentChoices.Claim3.certificate
+    scope: All parts of the claim, for every prime number p and every b with b^p = t in any extension of K; it is also shown that such a b exists. That
+      t has no p-th root in K is proved with the degree of a fraction, not with f^p = t g^p as in the margin note.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m4
+  place: '"One number and its values"'
+  claim: Let L/K be finite and let there be [L:K] embeddings of L into Ω over K. Let a be in L. The values of a under these embeddings are exactly the roots
+    in Ω of the minimal polynomial of a, and each root is the value of exactly [L:K(a)] embeddings. The number of different values is [K(a):K], and L =
+    K(a) exactly if all values are different. The sum and the product of all values, with repetitions, lie in K.
+  lean:
+    path: lean/Arche/Developments/ConsistentChoices/Claim4.lean
+    declaration: Arche.Developments.ConsistentChoices.Claim4.certificate
+    scope: All parts of the claim, for all fields K, L, Ω with L/K finite and exactly [L:K] embeddings into Ω over K. The sum and the product are taken
+      over all embeddings, so repeated values count repeatedly.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m5
+  place: The problem "An inverse from the other values"
+  claim: (1+√2+√3)(1+√2-√3)(1-√2+√3)(1-√2-√3) = -8, and 1/(1+√2+√3) = 1/2 + √2/4 - √6/4. If L/K is finite with [L:K] embeddings into Ω over K, K ⊆ L ⊆ Ω,
+    and a ≠ 0 is in L, then the product P of all values of a is a nonzero element of K, the product Q of all values except the one of the inclusion lies
+    in L, and 1/a = Q/P.
+  lean:
+    path: lean/Arche/Developments/ConsistentChoices/Claim5.lean
+    declaration: Arche.Developments.ConsistentChoices.Claim5.certificate
+    scope: All parts of the claim; the general part is for every field L between K and Ω that is finite over K with [L:K] embeddings into Ω over K. It is
+      also shown that the four factors are exactly the values of 1+√2+√3 under the embeddings into C, and that the product of the last three is -2√2-4+2√6.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer

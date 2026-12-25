@@ -1,0 +1,79 @@
+# The mathematics that the reading states in its own prose and that no atom holds, with its certificates (R16).
+- id: m1
+  place: The opening
+  claim: X³-X²-8X+12 = (X-2)²(X+3), its derivative is 3X²-2X-8 = (X-2)(3X+4), and 2 is the only number at which both vanish. For any two different whole
+    numbers r and s, r is the only common root of (X-r)²(X-s) and its derivative, among the real numbers.
+  lean:
+    path: lean/Arche/Developments/RootsCoincide/Claim1.lean
+    declaration: Arche.Developments.RootsCoincide.Claim1.certificate
+    scope: All parts of the claim, with whole numbers as integers and the roots among the real numbers.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m2
+  place: '"A derivative without limits"'
+  claim: 'Over every field K: the derivative of polynomials respects sums, (fg)'' = f''g + fg'', and if f = (X-r)h, then f''(r) = h(r). A root r of f ≠
+    0 is multiple exactly if f''(r) = 0. If uf + vf'' = 1 for polynomials u, v over K, then f and f'' have no common root in any extension of K, and such
+    u, v exist if f and f'' have only constant common factors over K.'
+  lean:
+    path: lean/Arche/Developments/RootsCoincide/Claim2.lean
+    declaration: Arche.Developments.RootsCoincide.Claim2.certificate
+    scope: All parts of the claim, for every field K, every extension of K and all polynomials over K. It is also shown that the coefficient of the derivative
+      at X^n is (n+1) times the coefficient of f at X^(n+1). That the last divisor of the repeated division gives u and v is not covered; their existence
+      is proved from the constant common factors.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m3
+  place: '"Are the suspects irreducible?", the finite field'
+  claim: In a field K of characteristic p the map x ↦ x^p is injective, and it is bijective if K is finite. In a field with four elements 0, 1, x, x+1 with
+    x² = x+1, squaring fixes 0 and 1 and exchanges x and x+1.
+  lean:
+    path: lean/Arche/Developments/RootsCoincide/Claim3.lean
+    declaration: Arche.Developments.RootsCoincide.Claim3.certificate
+    scope: All parts of the claim, for every field of prime characteristic p. For the second part it is shown that every field with four elements consists
+      of 0, 1, x and x+1 for some x with x^2 = x+1, and that a field with four elements exists.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m4
+  place: '"The good elements form a field", the count'
+  claim: Let K ⊆ M ⊆ L be fields with L/K finite and M/K and L/M separable, and Ω a field that contains K in which the minimal polynomials over K of all
+    elements of L split. Then M has exactly [M:K] embeddings into Ω over K, each has exactly [L:M] extensions to L, L has exactly [L:K] embeddings into
+    Ω over K, and L/K is separable.
+  lean:
+    path: lean/Arche/Developments/RootsCoincide/Claim4.lean
+    declaration: Arche.Developments.RootsCoincide.Claim4.certificate
+    scope: All parts of the claim, for all fields K, M, L and every field Ω that contains K in which the minimal polynomials over K of all elements of L
+      split. An embedding over K is a homomorphism that fixes K. The case of an infinite extension is not part of the claim and is not covered.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m5
+  place: The problem "A very small number"
+  claim: For a field K, a polynomial f over K and r in K, in the ring of the dual numbers K[ε] with ε² = 0 one has f(r+ε) = f(r) + f'(r)ε. So (fg)'(r) =
+    f'(r)g(r) + f(r)g'(r). r+ε is a root of f exactly if f(r) = 0 and f'(r) = 0, that is, if f = 0 or r is a multiple root of f. The element ε is not 0
+    and has no inverse.
+  lean:
+    path: lean/Arche/Developments/RootsCoincide/Claim5.lean
+    declaration: Arche.Developments.RootsCoincide.Claim5.certificate
+    scope: All parts of the claim, for every field K, with the product rule deduced from part (a) as on the page. It is also shown that every element of
+      the ring is u+vε for exactly one pair u, v, that the product is the one given on the page, and that the ring is not a field.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer

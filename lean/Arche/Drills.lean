@@ -73,6 +73,11 @@ import Arche.Drills.Items.WhichSurvive
 import Arche.Drills.Items.EveryTransitive
 import Arche.Drills.Items.KernelIsTheCore
 import Arche.Drills.Items.ConjugateSubgroups
+import Arche.Drills.Items.LeastElement
+import Arche.Drills.Items.EveryDivisor
+import Arche.Drills.Items.CyclicCounts
+import Arche.Drills.Items.UnitsOfAPrime
+import Arche.Drills.Items.WhichModuli
 import Arche.Drills.Items.BackInside
 import Arche.Drills.Items.CutAndDivide
 import Arche.Drills.Items.UndoSteps

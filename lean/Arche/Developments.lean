@@ -610,3 +610,11 @@ import Arche.Developments.WhatWasDropped.Claim10
 import Arche.Developments.WhatWasDropped.Claim11
 import Arche.Developments.WhatWasDropped.Claim12
 import Arche.Developments.WhatWasDropped.Claim13
+import Arche.Developments.EuclidWritesDown.Claim1
+import Arche.Developments.EuclidWritesDown.Claim2
+import Arche.Developments.EuclidWritesDown.Claim3
+import Arche.Developments.EuclidWritesDown.Claim4
+import Arche.Developments.EuclidWritesDown.Claim5
+import Arche.Developments.EuclidWritesDown.Claim6
+import Arche.Developments.EuclidWritesDown.Claim7
+import Arche.Developments.EuclidWritesDown.Claim8

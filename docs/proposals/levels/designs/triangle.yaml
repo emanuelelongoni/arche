@@ -25,7 +25,7 @@ readings:
       proofs: [geo.plane.heron.proof, geo.shapes.from-sides.proof]
     leads:
       triangle/what-triangle-made-of: The squares of the sides fill a round cone. What is the direction around its axis?
-      inequalities/what-certifies-there-none: Three positive numbers are sides if three inequalities hold. Here one inequality for a product does the work of three.
+      inequalities/what-certifies-there-none: Three linear inequalities say which numbers are the sides of a triangle. If a system of linear inequalities has no solution, how can one prove it?
       isoperimetric/why-circle: The largest area for a given perimeter, now among all closed curves instead of all triangles.
     note: >-
       The wrong turn is that the area grows as the hinge opens. It grows only up to the right angle. The two factorisations in the proof of Heron's formula teach most, because they show why the answer is symmetric in the three sides although the calculation begins at one corner. In the second atom, let the reader find why no two of the last three factors can be negative. The picture is the hinge in its positions 6 and 8, with the two altitudes. The cone in the remark of geo.shapes.from-sides.proof is for the readers who will go on to the sphere of shapes. State that the geometric mean is at most the arithmetic mean. Close with x.geo.shapes.twins.
@@ -53,7 +53,6 @@ readings:
     leads:
       triangle/how-circles-placed: The point in which the two lines of the false proof meet is the midpoint of an arc of the circumcircle. There it becomes useful.
       sentences/rules: A drawing shows one triangle, and a proof must hold for all. What a proof takes from a drawing has to be written down as a line of its own.
-      proof-objects/evidence: A proof checker would not accept the false proof, because the order of the points is nowhere proved.
     note: >-
       Give the false proof in full, with its drawing, and let the reader look for the mistake before the triangle with the sides 3, 4 and 5 is calculated. The wrong turn is to look for it among the congruences. For the theorem of Steiner and Lehmus the first attempt is to use the equality of the bisectors directly. The proof that teaches most compares instead. If one side is longer, its bisector is shorter, so equality is possible only for equal sides. The second proof shows why some inequality is needed. The same identities hold for exterior bisectors, where the theorem is false. The picture is the false drawing beside the true one. As a problem ask for the same question with medians and with altitudes, where the converse is easy.
 
@@ -61,7 +60,7 @@ readings:
     question: Why do three centres lie on one line?
     role: spine
     answer: >-
-      Three kinds of lines meet in a point, the perpendiculars in the middle of the sides, the altitudes, and the lines from the corners to the midpoints. The points are the circumcentre, the orthocentre and the centroid. Put the circumcentre at zero. Then the centroid is a third of the sum of the corners, the orthocentre is the whole sum, and half the sum is the centre of a circle through nine points of the triangle. So, unless the triangle is equilateral and all of them are one point, they lie on one line, in fixed ratios.
+      The three perpendiculars in the middle of the sides meet in one point, the circumcentre. The three altitudes meet in the orthocentre, and the three lines from the corners to the midpoints in the centroid. Put the circumcentre at zero. Then the centroid is a third of the sum of the corners, the orthocentre is the whole sum, and half the sum is the centre of a circle through nine points of the triangle. So, unless the triangle is equilateral and all of them are one point, they lie on one line, in fixed ratios.
     opening: >-
       Draw three circles with the same coin, all through one point, so that no two of them touch there. They meet in three other points. Lay the coin on these three. It fits exactly.
     able:
@@ -82,7 +81,7 @@ readings:
       triangle/how-circles-placed: The incentre of the example is not on the line, but it is very near the centre of the nine-point circle.
       affine/ratios: A homothety is an affine map, so it carries the whole figure at once, and the ratio $1:2$ of centroid and corners becomes the ratio of the centres.
     note: >-
-      The wrong turn is to add points without an origin. Three points have no sum. Here the circumcentre is the origin, and in weights the orthocentre is $A+B+C-2O$, with the sum of weights 1. Say this where the sum first appears. The proof that teaches most is that of the coins, a rhombus for each pair of circles. After it the orthocentre needs no further idea, since the point where all three circles meet is the orthocentre of the three other points. Of the two proofs for the nine points show the one with the two homotheties, and give the other as a check by calculation. Of geo.triangles.centres only the names circumcentre, orthocentre and nine-point circle are needed here. Say that some of the nine points may be equal. In a triangle with a right angle at most five of them are different. The picture is the three coins, and then the same drawing with the altitudes. From it the reader sees that the point where all three coins meet and the centre of the fourth circle have a third point exactly between them, and this begins the line. Close with x.geo.shapes.four-orthocentres, and with the example of the triangle with the sides 13, 14 and 15, of which the reader computes the circumcentre, the orthocentre and the nine-point circle.
+      The wrong turn is to add points without an origin. Three points have no sum. Here the circumcentre is the origin, and in weights the orthocentre is $A+B+C-2O$, with the sum of weights 1. Say this where the sum first appears. The proof that teaches most is that of the coins, a rhombus for each pair of circles. After it the orthocentre needs no further idea, since the point where all three circles meet is the orthocentre of the three other points. Of the two proofs for the nine points show the one with the two homotheties, and give the other as a check by calculation. Of geo.triangles.centres only the names circumcentre, orthocentre and nine-point circle are needed here. Say that some of the nine points may be equal. In a triangle with a right angle at most five of them are different. The picture is the three coins, and then the same drawing with the altitudes. A half turn exchanges the triangle of the three coin centres with the triangle of the three meeting points, since it carries $x$ to $y+z$. Its centre is the centre of the nine-point circle, and so the line begins. Close with x.geo.shapes.four-orthocentres, and with the example of the triangle with the sides 13, 14 and 15, of which the reader computes the circumcentre, the orthocentre and the nine-point circle.
 
   - id: which-points-belong-triangle
     question: Which points belong to a triangle?
@@ -117,7 +116,7 @@ readings:
     question: Why do strange triangles come out equilateral?
     role: spine
     answer: >-
-      Because three turns cancel. Go once around a triangle by three turns, each of which carries one corner to the next. So one corner comes back to its place. If the angles of the turns add up to a full turn, their product is a shift, and a shift that leaves a point in its place does nothing. The centres of three turns that cancel are the corners of a triangle whose angles are half the angles of the turns, whatever triangle was in the middle. With three turns by $120°$ it is equilateral.
+      Because three turns cancel. Go once around a triangle by three turns, each of which carries one corner to the next. So one corner comes back to its place. If the angles of the turns add up to a full turn, their product is a shift, and a shift that leaves a point in its place does nothing. The centres of three such turns are the corners of a triangle whose angles are half the angles of the turns, unless all three are the same point. This holds whatever triangle was in the middle. With three turns by $120°$ it is equilateral.
     opening: >-
       A letter says: walk from the gallows to the oak, turn right, walk as far again and drive in a stake. Do the same with the pine, but turn left there. The treasure lies in the middle between the stakes. The gallows are gone. Dig anyway.
     able:
@@ -129,13 +128,13 @@ readings:
       plane-motions/which-maps-keep-distances: Reflections in the plane, and that a map which keeps distances is known from three points.
     atoms: [geo.shapes.three-turns, geo.shapes.on-the-sides, geo.plane.napoleon]
     shows:
-      proofs: [geo.shapes.three-turns.proof, geo.shapes.on-the-sides.proof, geo.plane.napoleon.proof-by-rotations]
+      proofs: [geo.shapes.three-turns.proof, geo.shapes.on-the-sides.proof]
     leads:
       triangle/what-triangle-made-of: The same theorem of Napoleon by calculation. One of two parts is deleted.
       triangle/thirds-of-the-angles: Three turns by twice the angles of a triangle, and what their thirds do.
       hyperbolic/what-angles-determine: The proof with six mirrors holds in the hyperbolic plane too. There the three angles have a sum smaller than two right angles, and they determine the triangle and not only its shape.
     note: >-
-      The wrong turn is to put squares on all three sides and to hope for a beautiful triangle of their centres. Three quarter turns are not a full turn, so nothing cancels. With squares on two sides and the midpoint of the third side the angles are $90°$, $90°$ and $180°$, and this is the treasure map. The proof that teaches most is that of geo.shapes.three-turns. Each turn is written with two mirrors, and equal mirrors meet. That two mirrors through a point give the turn by twice the angle between them is grp.linear.rotation-reflection-rules; prove it with one picture. Name the technique, to forget the figure and compose the moves. The order of the turns must be fixed once and kept. A right turn at the oak is seen from above, so drawing and formula have to agree on the orientation; the solution of x.geo.shapes.treasure does this. The picture is the gallows in three different places with the same treasure. The opening is this theorem with other angles; go from it to equilateral triangles on the three sides, and say there that Napoleon's name is only tradition. Close with x.geo.shapes.treasure.
+      The wrong turn is to put squares on all three sides and to hope for a beautiful triangle of their centres. Three quarter turns are not a full turn, so nothing cancels. With squares on two sides and the midpoint of the third side the angles are $90°$, $90°$ and $180°$, and this is the treasure map. The proof that teaches most is that of geo.shapes.three-turns. Each turn is written with two mirrors, and equal mirrors meet. That two mirrors through a point give the turn by twice the angle between them is grp.linear.rotation-reflection-rules; prove it with one picture. Name the technique, to forget the figure and compose the moves. The order of the turns must be fixed once and kept. A right turn at the oak is seen from above, so drawing and formula have to agree on the orientation; the solution of x.geo.shapes.treasure does this. The picture is the gallows in three different places with the same treasure. The opening is this theorem with other angles; go from it to equilateral triangles on the three sides, and say there that Napoleon's name is only tradition. Close with x.geo.shapes.treasure, and leave Step 3 of its solution, a calculation with complex numbers, for the next reading.
 
   - id: what-triangle-made-of
     question: What is a triangle made of?
@@ -161,7 +160,7 @@ readings:
       triangle/how-many-shapes: The two parts up to a common factor are a point of a sphere.
       triangle/one-well: Three times the size of the larger part is a length of roads.
       triangle/every-polygon-regular: The same for polygons with more corners.
-      fourier-transform/what-same-every-fourier-transform: The two parts and the mean are the Fourier transform of a function on three points. The theorem on the sum of squares there gives the sum of the squares of the distances from the mean, and from it part (b) follows.
+      fourier-transform/what-same-every-fourier-transform: The two parts and the mean are the Fourier transform of a function on the group with three elements. For this group the theorem of Peter and Weyl there gives the sum of the squares, hence the sum of the squares of the distances from the mean, and from it part (b) follows.
       radicals/why-must-cubic-equations-with: The three solutions of a cubic equation are three points of the plane, and the known formula finds them as the mean plus these two parts, as geo.shapes.ellipse shows. For three different real solutions the parts are not real.
     note: >-
       This is the first page of the inquiry that calculates with complex numbers, and no earlier reading teaches them. So it says what they are for the plane, in half a page. A point is a number $x+iy$, adding adds arrows, multiplying by a number of absolute value 1 is a turn about zero, and the conjugate is the mirror image. The turn by a third of a full turn is $\omega$, and $1+\omega+\omega^2=0$, because the turn leaves the sum of the three arrows as it is, and it leaves only zero in place. The wrong turn is to look for one equilateral triangle that is nearest and to expect the rest to have no form. The rest is the second triangle. Let the reader find the two parts by asking which combination of $a,b,c$ vanishes for an equilateral triangle. The proof that teaches most is that of geo.shapes.parts. Show Step 2, the length of one side, since the next readings use it, and then Step 3, where the mixed terms cancel and only the two sizes are left. Then prove Napoleon's theorem again in one line, with the remark after that proof. The picture is a scalene triangle and its two parts, with the three pairs of arrows that are added. As a problem let the reader find the parts of the triangle $1,\ i,\ -1$, and check the area with them.
@@ -204,7 +203,7 @@ readings:
       - compute the probability of an obtuse angle, and say which law of chance was assumed
     needs:
       triangle/what-triangle-made-of: The two parts, the area and the squares of the sides.
-      plane-motions/what-right-angle-prove: The circle over a segment decides whether an angle is obtuse.
+      plane-motions/what-right-angle-prove: The circle over a segment. The same calculation shows that the angle is obtuse inside and acute outside.
     helps:
       chance-means/when-equally-likely: What must be said before one speaks of a random triangle.
       projective/what-point-at-infinity: Pairs of numbers up to a common factor.
@@ -263,10 +262,10 @@ readings:
     shows:
       proofs: [geo.shapes.fixed-weights.proof, geo.shapes.incentre-line.proof, geo.shapes.no-formula.proof]
     leads:
-      symmetric-extension/what-may-roots-do: The incentre and the three excentres change places when the signs of the roots change. Quantities that such changes leave alone need no roots. This is a thought of Galois theory in a small case.
+      symmetric-extension/what-may-roots-do: The incentre and the three excentres change places when the signs of the roots change. Which changes of signs respect every equation between the roots?
       constructible/which-lengths-out-reach: The incentre can be drawn with ruler and compass although it is no polynomial, since the compass takes square roots.
     note: >-
-      The wrong turn is to think that no polynomial means no construction. The compass takes square roots. In geo.shapes.no-formula the corner moves on half the circle, and the formula for the incentre there has one odd power of the root. Let the reader calculate it. In geo.shapes.incentre-line let them check the identity with three factors at one place, such as $u=2$, $v=w=1$, before it is expanded. The proof that teaches most is Step 2 of geo.shapes.no-formula.proof, a comparison of odd and even. The picture is the Euler line of a triangle that is slowly made isosceles, with the incentre moving onto it. As a problem ask whether $|i|^2$ is a polynomial in the corners and their conjugates. It is not, by the same moving corner.
+      The wrong turn is to think that no polynomial means no construction. The compass takes square roots. In geo.shapes.no-formula the corner moves on half the circle, and the formula for the incentre there has one odd power of the root. Let the reader calculate it. In geo.shapes.incentre-line let them check the identity with three factors at one place, such as $u=2$, $v=w=1$, before it is expanded. The proof that teaches most is Step 2 of geo.shapes.no-formula.proof, a comparison of odd and even. The picture is the Euler line of a triangle that is slowly made isosceles, with the incentre moving onto it. As a problem let $j$ be the incentre and ask whether $|j|^2$ is a polynomial in the corners and their conjugates. It is not, by the same moving corner.
 
   - id: what-three-feet-see
     question: What does a point see in the three sides?
@@ -281,7 +280,7 @@ readings:
       - prove the inequalities of Ptolemy and of Erdős and Mordell from one picture
     needs:
       triangle/how-circles-placed: Points of the unit circle as numbers, and a side as the diameter times a sine.
-      plane-motions/what-right-angle-prove: The inequality of Ptolemy, which is met there as a fact on four points. Here one sees a triangle behind it, and learns when equality holds.
+      plane-motions/what-right-angle-prove: The inequality of Ptolemy, which is met there as a fact on four points. Here one sees a triangle behind it, and why equality belongs to the circle.
     atoms: [geo.shapes.feet, geo.triangles.pedal, geo.triangles.simson, geo.triangles.erdos-mordell]
     shows:
       proofs: [geo.shapes.feet.proof, geo.triangles.pedal.proof, geo.triangles.simson.proof]
@@ -296,12 +295,12 @@ readings:
     role: bridge
     joins: [conics, polynomials]
     answer: >-
-      The foci of an ellipse. Take the corners as complex numbers, and the polynomial of degree three that has them as zeros. The two zeros of its derivative are the foci of the ellipse that touches the three sides at their midpoints. In an equilateral triangle both are the centre, and the ellipse is a circle. The sizes of the two equilateral parts of the triangle give the half axes, the square roots of their product are the arrows from the centroid to the foci, and the same two numbers solve the cubic equation.
+      The foci of an ellipse. Take the corners as complex numbers, and the polynomial of degree three that has them as zeros. The two zeros of its derivative are the foci of the ellipse that touches the three sides at their midpoints. In an equilateral triangle both are the centre, and the ellipse is a circle. Write each of the two equilateral parts of the triangle as the complex number $P$ or $Q$ that belongs to its first corner. The sizes $|P|$ and $|Q|$ give the half axes, the square roots of $PQ$ are the arrows from the centroid to the foci, and $P$ and $Q$ solve the cubic equation.
     opening: >-
       The derivative of $z^3-6z-9$ vanishes at $\sqrt2$ and $-\sqrt2$. The three zeros of the polynomial itself are the corners of a triangle. Put two nails at $\pm\sqrt2$, tie one end of a thread of length 3 to each, and draw an ellipse. It touches all three sides, each at its midpoint.
     able:
       - find the ellipse of a triangle from the two parts, and all triangles that have the same ellipse
-      - prove that an affine image of a circle is an ellipse, and find its axes and foci
+      - prove that a bijective affine map carries a circle to an ellipse, and find the axes and the foci
       - solve a cubic equation by looking for two numbers with given product and given sum of cubes
     needs:
       triangle/what-triangle-made-of: The two parts of a triangle, and which is the larger.
@@ -317,7 +316,7 @@ readings:
       radicals/why-must-cubic-equations-with: If the three zeros are real and different, the triangle is flat and the two parts are not real, but conjugate to each other. So the formula goes through complex numbers although the answer is real. For an irreducible cubic with rational coefficients this cannot be avoided, and that is a theorem there.
       real-roots/where-roots-derivative-lie: For every polynomial of degree at least 2 the zeros of the derivative lie in the convex hull of its zeros. For three zeros one knows the place.
     note: >-
-      The wrong turn is that the ellipse needs calculus or a search for tangents. An affine map carries a circle in an equilateral triangle to it, and midpoints and tangents go along. The proof that teaches most is Step 3 of geo.shapes.ellipse.proof, where a sum of two turning arrows becomes a cosine and a sine. The two arrows turn in opposite directions, and this is a picture of its own, two wheels that draw an ellipse. A triangle with a double focus is equilateral. The statement says that this ellipse touches the sides at their midpoints. It does not say that it is the only one. The theorem on zeros of derivatives in general is ring.roots.gauss-lucas; quote it. For the last ability turn $P$ by an angle and $Q$ by the same angle backwards. The sizes and the product stay, so the ellipse stays, and the triangle slides around it. As a problem let the reader solve $z^3-9z-28=0$ with $P=1$ and $Q=3$, and draw its triangle and its ellipse.
+      The wrong turn is that the ellipse needs calculus or a search for tangents. An affine map carries a circle in an equilateral triangle to it, and midpoints and tangents go along. The proof that teaches most is Step 3 of geo.shapes.ellipse.proof, where a sum of two turning arrows becomes a cosine and a sine. The two arrows turn in opposite directions, and this is a picture of its own, two wheels that draw an ellipse. A triangle with a double focus is equilateral. The statement says that this ellipse touches the sides at their midpoints. It does not say that it is the only one. The theorem on zeros of derivatives in general is ring.roots.gauss-lucas; quote it. For the first ability turn $P$ by an angle and $Q$ by the same angle backwards. The sizes and the product stay, so the ellipse stays, and the triangle slides around it. As a problem let the reader solve $z^3-9z-28=0$ with $P=1$ and $Q=3$, and draw its triangle and its ellipse.
 
   - id: every-polygon-regular
     question: How does one make any polygon regular?

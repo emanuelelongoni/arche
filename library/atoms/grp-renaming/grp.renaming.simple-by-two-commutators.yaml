@@ -27,6 +27,10 @@ requires:
 - atom: grp.homs.simple-group
   capability: read
   reason: Simple means that there are exactly two normal subgroups, the trivial one and the whole group.
+relations:
+- relation: uses
+  target: grp.renaming.three-cycle.proof
+  reason: Its Step 2 shows where the fifth point is needed.
 parts:
 - id: argument
   title: The argument

@@ -81,4 +81,15 @@ hypotheses:
   - s5
 - hypothesis: $\mu_v=\mu_T$
   used_in:
-  - s2
+  - s1
+  - s3
+  - s4
+lean:
+  path: lean/Arche/Lessons/Next/LinCanonical/Split.lean
+  declaration: Arche.Lessons.Next.LinCanonical.Split.splitCyclic
+  scope: 'Both parts for an operator on any finite-dimensional space over any field; the zero space is included
+    in part (a). The proof has the five steps of the text: a linear function that is 1 at the end of the chain and
+    0 before it, the invariant subspace of the vectors with an invisible path, the bound for its dimension by rank
+    and nullity, the leading coefficient that shows that nothing is in common, and induction on the dimension. The
+    vector with the whole minimal polynomial comes from the certified proof of lin.annihilate.vector; the remarks
+    are not formalised.'

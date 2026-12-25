@@ -54,3 +54,12 @@ steps:
   after:
   - s2
   - s3
+lean:
+  path: lean/Arche/Lessons/Next/LinCanonical/RealSimilar.lean
+  declaration: Arche.Lessons.Next.LinCanonical.RealSimilar.solution
+  scope: All three parts are formalised by the route of the text. In (a) the real and imaginary parts are compared,
+    and the polynomial det(X + zY) is not zero because its value at i is det P, so it has only finitely many roots;
+    in (b) the field is any field with four elements, the decomposition of P is shown to be the only one, and the
+    lemma det_family computes the determinant xy(x + y). For (c) the polynomial of the example is shown to be nonzero
+    and to vanish at both elements (the lemma family_two gives it as z(1 + z)), and the theorem that similarity
+    over a larger field implies similarity over the smaller one is imported from the certified rational form.

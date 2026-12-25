@@ -1952,7 +1952,7 @@ Averages, traces and what they prove; then the cases where averaging fails.
 3. **What does reduction modulo $p$ remember?** 3 atoms.
    - *Needs, traced:* [Why are characters orthogonal?](#characters) · [What is the group algebra?](#complete-reducibility) · [How are the projective modules sized?](#modular-reps) · [What is left of simplicity?](#modular-reps)
 4. **When are there finitely many modules?** 1 atoms.
-   - *Needs, traced:* [Is there a normal form over every field?](linear.md#canonical) · [How are the projective modules sized?](#modular-reps)
+   - *Needs, traced:* [How are the projective modules sized?](#modular-reps) · [What are the modules over a principal ideal domain?](rings.md#pid-modules)
 5. **How do the modules fall into blocks?** 0 atoms.
    - *Missing, definition:* Blocks of a group algebra and the defect group. The last step of the inquiry: how the modules are linked.
    - *Missing, statement:* Brauer's first main theorem. What the defect groups are for.

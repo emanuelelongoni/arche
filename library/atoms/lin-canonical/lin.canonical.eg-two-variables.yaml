@@ -3,8 +3,8 @@ kind: example
 cluster: lin-canonical
 status: draft
 title: Partial derivatives of polynomials
-gist: The chains of a derivative in two variables have all lengths up to a largest one, and every direction gives
-  the same lengths.
+gist: The chains of a derivative in two variables have all lengths up to a largest one, and a slanted direction
+  gives the same lengths.
 body: |-
   Let $K$ be a field of characteristic $0$, let $n\ge0$, and let $V_n$ be the space of the polynomials in $x$ and $y$ over $K$ of degree at most $n$. Its dimension is $1+2+\cdots+(n+1)$. Let $D$ be the derivative with respect to $x$.
 
@@ -39,3 +39,10 @@ parts:
   title: The ranks
 - id: another-direction
   title: Another direction
+lean:
+  path: lean/Arche/Lessons/Next/LinCanonical/Derivatives.lean
+  declaration: Arche.Lessons.Next.LinCanonical.Derivatives.twoVariables
+  scope: For every field of characteristic 0 and every n the dimension, the chains with their nonzero factors and
+    their basis, exactly one chain of each length from 1 to n+1, and the image of the derivative are formalised,
+    and for n=2 the ranks 6, 3, 1, 0 and the lengths 3, 2, 1 of every chain basis. For the direction x+y the map
+    P that replaces y by y-x gives E=PDP^(-1) and chains of the same lengths, as in the text.

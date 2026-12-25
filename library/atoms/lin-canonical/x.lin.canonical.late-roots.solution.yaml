@@ -49,3 +49,11 @@ steps:
 - id: s4
   output: For $n\ge2$ let $e_1,\ldots,e_n$ be a basis, $Se_i=e_{i+1}$ for $i<n$ and $Se_n=0$.
   title: A chain of full length
+lean:
+  path: lean/Arche/Lessons/Next/LinCanonical/Roots.lean
+  declaration: Arche.Lessons.Next.LinCanonical.Roots.solution
+  scope: 'All four steps are formalised for an operator on any space of finite dimension n over any field, by the
+    route of the text: the images of the powers fall by at least one dimension until two neighbours are equal, and
+    are constant after that. Parts (a) and (b) hold for every m at least n; part (c) is certified with the operator
+    of the text, which moves a basis along one chain of length n. The lemma chain_root shows that its power of order
+    n - 1 sends the first member of the basis to the last one and has square zero.'

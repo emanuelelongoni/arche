@@ -71,6 +71,7 @@ readings:
   - id: how-does-one-converge-without-counting
     question: How does one converge without counting?
     role: spine
+    exists: dev.top.filters.nets-suffice.many-early-stages
     answer: >-
       By stages of which any two have a common later one. The open sets around a point are such stages, and with them the proofs on closure, continuity and unique limits become proofs with nets. A net comes back near a point again and again exactly if a subnet converges to it. But a net can have infinitely many early stages, so a convergent net of numbers need not be bounded.
     opening: >-
@@ -97,6 +98,7 @@ readings:
   - id: what-is-a-sum-without-order
     question: What is a sum without an order?
     role: tangent
+    exists: dev.top.filters.unordered-sums.no-first-term
     answer: >-
       The limit of the net of all finite sums. It exists for real numbers exactly if the absolute values have bounded finite sums, and then at most countably many terms are different from zero. The integral is a limit of the same kind, with tagged partitions as stages.
     opening: >-
@@ -107,7 +109,8 @@ readings:
       - describe the integral as a limit, with its set of stages
     needs:
       convergence/how-does-one-converge-without-counting: Nets.
-      riemann-integral/what-can-calculated: Lower and upper sums and the integral.
+    helps:
+      riemann-integral/what-can-calculated: 'Lower and upper sums and the integral. The page recalls them in the margin and shows what it uses.'
     atoms: [top.filters.unordered-sums, top.filters.riemann-sums]
     shows:
       terms: [ana.integral.riemann]

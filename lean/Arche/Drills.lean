@@ -492,3 +492,5 @@ import Arche.Drills.Claims.LeastUpperBounds
 import Arche.Drills.Items.LeastUpperBounds
 import Arche.Drills.Claims.DerivativeOfAFunction
 import Arche.Drills.Items.DerivativeOfAFunction
+import Arche.Drills.Claims.ConnectedSpaces
+import Arche.Drills.Items.ConnectedSpaces

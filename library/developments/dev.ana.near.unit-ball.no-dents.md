@@ -35,7 +35,7 @@ Take the share $1 - s$ of the first arm and the share $s$ of the second, for any
 
 On squared paper one cannot take half a step, and so the star of the first step has its dents. But of many steps one can take one part along one arm and the rest along the other. The more steps there are, the better every share can be met. So the dents fill up.
 
-On the telephone it is possible, because the second arm is not as good from there: in the middle of one fast road there is usually no fast road in the direction of the other.
+On the telephone dents are possible, because the second arm is not as good from there: in the middle of one fast road there is usually no fast road in the direction of the other.
 
 Lengths of journeys add up when one follows the other. Besides this we have used two things about the country. It is the same everywhere. And a part of the way costs the same part of the length. Which distances are of this kind?
 

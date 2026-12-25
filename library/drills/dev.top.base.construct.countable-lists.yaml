@@ -1,0 +1,209 @@
+owner: dev.top.base.construct.countable-lists
+piles:
+- name: wire
+  title: What must the list reach?
+  show: 1
+  place: after "What does the wire have that the dust has not?"
+  note: '*Try to cheat.* Suppose you know the values of the function on a set of points. Try to change the function somewhere
+    else, continuously, without touching what is known. Where there is room for this, the set is too small.'
+  items:
+  - id: dev.top.base.construct.countable-lists/where-enough
+    marks: {purpose: dense-means-enough, capability: recognise, about: [top.base.dense], needs: [], world: real line, load: 2,
+      belief: 'A set must contain all points, or at least all fractions, to determine a continuous function.'}
+    form: choice
+    many: true
+    question: 'For which of these sets of real numbers is it enough to know a continuous function $f : \mathbb{R} \to \mathbb{R}$
+      on the set, in order to know it everywhere?'
+    options:
+    - the fractions whose denominator is a power of $2$
+    - the integers
+    - all fractions except $0$
+    - all numbers that are not fractions
+    - all numbers greater than $0$
+    notes:
+    - ''
+    - Can a function wiggle between two integers?
+    - ''
+    - ''
+    - What about $f(-1)$?
+    answer:
+    - 0
+    - 2
+    - 3
+    explanation: 'The first, the third and the fourth set have points in every interval, however short. So each number is
+      the limit of points of the set, and $f$ is known there. The integers leave gaps: $\sin(\pi x)$ and the zero function
+      agree at all of them. The numbers greater than $0$ say nothing about $f(-1)$: the zero function and the function that
+      is $x$ for $x < 0$ and $0$ for $x \ge 0$ agree on them.'
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/CountableLists.lean
+      declaration: Arche.Drills.Items.CountableLists.where_enough
+      scope: 'Two continuous functions on the real line that agree on the fractions with a power of 2 as denominator, on
+        the fractions other than 0, or on the numbers that are not fractions are equal, and these three sets are dense.
+        For the integers and for the numbers greater than 0 this fails, by the examples of the explanation: sin(pi x) and
+        the zero function, and the function that is x below 0 and 0 from there on.'
+- name: dense
+  title: Dense and more
+  show: 1
+  place: after the space with two points
+  note: '*Two properties at once.* A dense set meets every open set that is not empty. An open set contains an interval
+    around each of its points. Ask what the two together force, and try to prove it before you believe it.'
+  items:
+  - id: dev.top.base.construct.countable-lists/open-and-dense
+    marks: {purpose: dense-is-not-everything, capability: explain, about: [top.base.dense], needs: [], world: real line,
+      load: 2, belief: An open set that contains a dense set is everything.}
+    form: yesno
+    question: A set $U$ of real numbers is open and contains every fraction. Must $U$ be the set of all real numbers?
+    answer: false
+    explanation: 'Take all real numbers except $\sqrt2$. This set is open, and it contains every fraction. One can leave
+      out much more: put an open interval of length $\tfrac{1}{2^n}$ around the $n$-th fraction of a list. The union is
+      open and contains all fractions. But the lengths add up to $1$, so the union cannot even cover the numbers from $0$
+      to $2$.'
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/CountableLists.lean
+      declaration: Arche.Drills.Items.CountableLists.open_and_dense
+      scope: 'An open set of real numbers that contains every fraction need not be everything: the numbers other than the
+        square root of 2 are an example. For every list of all fractions, the union of open intervals around them of the
+        lengths 1/2, 1/4, 1/8, ... is open and contains all fractions, the lengths add up to 1, and the union does not contain
+        all numbers from 0 to 2.'
+- name: bases
+  title: Is it a base?
+  show: 1
+  place: after the definition of a base
+  note: '*Two demands.* The members must be open, and around each point of each open set there must be a member that fits.
+    To refute a family, look for one open set and one point in it for which nothing fits.'
+  items:
+  - id: dev.top.base.construct.countable-lists/which-bases
+    marks: {purpose: recognise-a-base, capability: recognise, about: [top.base.lists], needs: [], world: real line, load: 2,
+      belief: 'A base must consist of few sets, or of the intervals with fractional ends.'}
+    form: choice
+    many: true
+    question: Which of these families are bases of the real line with the usual open sets?
+    options:
+    - all open intervals of length less than $1$
+    - all open intervals with integers as ends
+    - all open intervals whose ends are not fractions
+    - 'all sets $\lbrace x : x < a \rbrace$ and all sets $\lbrace x : x > a \rbrace$, for real $a$'
+    notes:
+    - ''
+    - What fits between $0$ and $\tfrac12$?
+    - ''
+    - What fits between $0$ and $1$?
+    answer:
+    - 0
+    - 2
+    explanation: If $x$ lies in the open set $U$, there is an interval around $x$ in $U$. It contains one of length less
+      than $1$ around $x$. It also contains one whose ends are not fractions, since there are such numbers on both sides
+      of $x$, as near as one likes. No interval with integer ends lies in the set of numbers between $0$ and $\tfrac12$,
+      unless it is empty. And no half-line lies in a bounded set.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/CountableLists.lean
+      declaration: Arche.Drills.Items.CountableLists.which_bases
+      scope: 'The open intervals of length less than 1 and the open intervals whose ends are not fractions are bases of
+        the real line. The intervals with integers as ends and the half-lines are not. The reasons are proved too: no such
+        interval other than the empty one lies between 0 and 1/2, and no half-line lies in a bounded set.'
+- name: halving
+  title: Too hasty
+  show: 1
+  place: after the theorem on balls around a dense set
+  note: '*Draw every ball.* The argument below seems short and complete. Follow it with a picture in which $x$ lies near
+    the edge of $U$, and stop at the first line that your picture refuses.'
+  items:
+  - id: dev.top.base.construct.countable-lists/hasty-proof
+    marks: {purpose: move-the-centre, capability: explain, about: [top.base.construct], needs: [], world: metric space,
+      load: 2, belief: A ball around a neighbour of the same radius is as good as the ball around the point.}
+    form: fault
+    question: Let $D$ be dense in a space with a distance $d$, let $U$ be open, and let $x$ be in $U$. By $B(x, r)$ we mean
+      the set of all $y$ with $d(y, x) < r$. Someone wants to find a ball around a point of $D$ that contains $x$ and lies
+      in $U$. Which is the first line that does not follow?
+    lines:
+    - There is $\varepsilon > 0$ such that $B(x, \varepsilon)$ lies in $U$.
+    - There is a point $a$ of $D$ with $d(a, x) < \varepsilon$.
+    - The ball $B(a, \varepsilon)$ lies in $U$.
+    - The ball $B(a, \varepsilon)$ contains $x$, so it is as we want it.
+    answer: 2
+    explanation: The first two lines are the definitions of open and of dense. But the ball $B(a, \varepsilon)$ may stick
+      out of $B(x, \varepsilon)$, on the side of $a$. On the real line let $D$ be the fractions, $U$ the numbers between
+      $0$ and $1$, and $x = \tfrac12$, $\varepsilon = \tfrac12$, $a = \tfrac14$. Then $B(a, \varepsilon)$ contains $-\tfrac18$.
+      With $d(a, x) < \tfrac\varepsilon2$ and the ball $B(a, \tfrac\varepsilon2)$ everything is right.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/CountableLists.lean
+      declaration: Arche.Drills.Items.CountableLists.hasty_proof
+      scope: 'In every space with a distance the first two lines follow, and a ball around a with the radius epsilon contains
+        x if d(a, x) < epsilon. The third line does not follow: the example of the explanation, with the fractions as dense
+        set, is checked. With half of epsilon for the distance and for the radius the ball contains x and lies in U.'
+- name: count
+  title: Count the shortest lists
+  show: 1
+  place: after the space in which zero is in every open set
+  note: '*Make it finite.* With six points all lists are short, and one can see how far apart the two numbers are. Find
+    for each point the smallest open set that contains it. What does a base have to do with these sets?'
+  items:
+  - id: dev.top.base.construct.countable-lists/shortest-lists
+    marks: {purpose: smallest-base-and-dense-set, capability: apply, about: [top.base.lists, top.base.dense], needs: [],
+      world: finite space, load: 2, belief: A space with a small dense set has a small base.}
+    form: numbers
+    question: Let $X = \lbrace 0, 1, 2, 3, 4, 5 \rbrace$. First call a subset of $X$ open if it is empty or contains $0$.
+      Then, for comparison, call every subset open.
+    rows:
+    - 'First: how many elements has the smallest dense subset?'
+    - 'First: how many sets has the smallest base?'
+    - 'Second: how many elements has the smallest dense subset?'
+    - 'Second: how many sets has the smallest base?'
+    answer:
+    - 1
+    - 6
+    - 6
+    - 6
+    explanation: In the first space $\lbrace 0 \rbrace$ is dense. The smallest open set that contains $x$ is $\lbrace 0,
+      x \rbrace$, and for $x = 0$ it is $\lbrace 0 \rbrace$. A base must contain each of these six sets, for nothing else
+      fits between the point and the set. And they suffice. In the second space the set $\lbrace x \rbrace$ is open for
+      every $x$. So a dense set contains every $x$, and a base contains all six sets $\lbrace x \rbrace$, which are a base.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/CountableLists.lean
+      declaration: Arche.Drills.Items.CountableLists.shortest_lists
+      scope: For the six points the least size of a dense subset and of a base are 1 and 6 if the open sets are the empty
+        set and the sets that contain 0, and 6 and 6 if every set is open. In the first space {0, x} is the smallest open
+        set that contains x; these six sets belong to every base and are a base. The same is proved for the sets {x} in
+        the second space.
+- name: local
+  title: One list or many
+  show: 1
+  place: after the sequence that goes towards $p$
+  note: '*For each, or for all?* Around one point a single set may be enough. For the whole space one list has to serve
+    all points at once. Keep the two questions apart, and ask them one after the other.'
+  items:
+  - id: dev.top.base.construct.countable-lists/local-not-global
+    marks: {purpose: local-against-global-lists, capability: recognise, about: [top.base.lists, top.base.local], needs: [],
+      world: several, load: 2, belief: 'If every point has a short list, the space has one.'}
+    form: choice
+    many: true
+    question: In which of these spaces does every point have a countable local base, while the space has no countable base?
+    options:
+    - the real numbers with the usual distance
+    - the real numbers, where any two different ones have the distance $1$
+    - the plane with the usual distance
+    - the real numbers, where a set is open if it is empty or contains $0$
+    notes:
+    - Think of intervals with fractional ends.
+    - ''
+    - Think of the points whose coordinates are fractions.
+    - ''
+    answer:
+    - 1
+    - 3
+    explanation: In all four every point has a countable local base. The line and the plane have countable bases too, given
+      by the fractions. If any two points have the distance $1$, then each $\lbrace x \rbrace$ is open and must belong to
+      every base. In the last space the single set $\lbrace 0, x \rbrace$ is a local base at $x$, and all these sets must
+      belong to every base. The real numbers cannot be listed, so there is no countable base.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/CountableLists.lean
+      declaration: Arche.Drills.Items.CountableLists.local_not_global
+      scope: In all four spaces every point has a countable local base. The line and the plane have a countable base. The
+        real numbers with the distance 1 between different points have none, since every {x} belongs to every base, and
+        neither have the real numbers with the sets that are empty or contain 0, since every {0, x} belongs to every base.

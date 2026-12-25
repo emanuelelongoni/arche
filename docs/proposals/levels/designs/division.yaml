@@ -11,6 +11,7 @@ readings:
   - id: reached-from-two
     question: Which numbers can be reached from two?
     role: spine
+    exists: dev.nt.division.linear-equation.reached-from-two
     answer: >-
       With steps of $a$ and $b$ in both directions, exactly the multiples of $\gcd(a,b)$. Euclid's algorithm finds this number without factorising anything, and going back through it one finds the steps.
       All ways to reach a number differ by the ways to return to 0. If one may only step forwards, some small numbers are missing, and for coprime $a$ and $b$ exactly half of those below a bound.
@@ -43,6 +44,7 @@ readings:
   - id: why-one-factorisation
     question: Why can a number not be factored in two ways?
     role: spine
+    exists: dev.nt.division.exponents.one-factorisation
     answer: >-
       Because a prime that divides a product divides one of the factors. This is not contained in the definition of a prime, and there are systems of numbers in which it fails. For the integers it follows from
       the equation $dx + ay = 1$. It can also be avoided: the least number with two factorisations would yield a smaller one by subtraction. Once the primes of a number are fixed, divisibility
@@ -79,6 +81,7 @@ readings:
   - id: what-remainders-keep
     question: What can one still do when only remainders are kept?
     role: spine
+    exists: dev.nt.division.linear-congruence.what-remainders-keep
     answer: >-
       Add, subtract and multiply, because the remainder of a result depends only on the remainders of what went in. One can divide by $c$ exactly when $c$ and the modulus are coprime. Otherwise a
       factor can be cancelled only at the price of a smaller modulus. Two remainders for coprime moduli can be prescribed at will. Exponents follow another rule, which the next page finds.

@@ -1,0 +1,190 @@
+"""Draw the figures of the readings on analysis. Positions that state something are computed.
+
+    python3 tools/reading_figures_analysis.py
+"""
+import math
+
+import drill_figures as df
+
+READINGS = df.HERE.parents[2] / "library/developments"
+Fig, n1 = df.Fig, df.n1
+
+
+def reading(name):
+    df.HERE = READINGS / name / "figures"
+    df.HERE.mkdir(parents=True, exist_ok=True)
+
+
+def disc(f, x, y, r, k="wash"):
+    f.raw(f'<circle class="{k}" cx="{n1(x)}" cy="{n1(y)}" r="{n1(r)}"/>')
+
+
+def curve(f, g, X, Y, a, b, k="l", n=80):
+    f.path("M" + "L".join(f"{n1(X(a + (b - a) * i / n))} {n1(Y(g(a + (b - a) * i / n)))}" for i in range(n + 1)), k)
+
+
+def halvings(n):
+    v = 0
+    while n % 2 == 0:
+        n, v = n // 2, v + 1
+    return v
+
+
+# ---------------------------------------------------------------- What can be said with distances alone?
+reading("dev.ana.near.limits.distances-alone")
+
+# The sums 1, 3, 7, ..., their difference from -1, and a bar of the length 1/2^v.
+with Fig("sums", 158) as f:
+    f.text(30, 16, "sum", size=12); f.text(92, 16, "from −1", size=12); f.text(128, 16, "halvings", "start", 12)
+    for i in range(5):
+        s = 2 ** (i + 1) - 1
+        y = 42 + 26 * i
+        f.text(30, y, str(s)); f.text(92, y, str(s + 1))
+        f.box(128, y - 11, 224 * 2.0 ** -halvings(s + 1), 13, "wash", r=3)
+        f.text(128 + 224 * 2.0 ** -halvings(s + 1) + 6, y, str(halvings(s + 1)), "start", 12)
+
+with Fig("third", 104) as f:
+    p, q = (84, 52), (172, 52)
+    disc(f, *p, 49); disc(f, *q, 49)
+    f.line(*p, 128, 40); f.line(128, 40, *q); f.line(*p, *q, "h")
+    f.dot(*p); f.dot(*q); f.dot(128, 40, "c")
+    f.text(p[0] - 14, 57, "_p_"); f.text(q[0] + 14, 57, "_q_"); f.text(128, 30, "_x_")
+
+# 0 to 15, sorted by the last binary digit first. The path of 15 = 1111 is drawn strongly.
+with Fig("tree", 150) as f:
+    pos = lambda n, k: sum((n >> i & 1) * 2 ** (k - 1 - i) for i in range(k))
+    P = lambda n, k: (128 + ((pos(n, k) + .5) / 2 ** k - .5) * 240, 10 + 28 * k)
+    for k in range(4):
+        for n in range(2 ** k):
+            for m in (n, n + 2 ** k):
+                f.line(*P(n, k), *P(m, k + 1), "l" if m == 2 ** (k + 1) - 1 else "h")
+    for n in range(16):
+        x, y = P(n, 4)
+        f.dot(x, y, "a" if n in (1, 3, 7, 15) else "c", 3.4)
+        f.text(x, y + 19, str(n), size=11.5)
+
+with Fig("ball", 128) as f:
+    at = lambda n: 128 + (n - 5) * 6.6
+    for y, near in ((26, lambda n: n == 5 or halvings(n - 5) >= 3), (84, lambda n: abs(n - 5) < 4)):
+        for n in range(-13, 24):
+            f.dot(at(n), y, "a" if near(n) else "c", 3.4 if near(n) else 1.6)
+            if near(n) and (y < 50 or n in (2, 5, 8)):
+                f.text(at(n), y + 21, str(n).replace("-", "−"), size=12)
+
+# Strips of equal height around 1/p for p = 0.8 and p = 0.25, and what 1/x sends into them.
+with Fig("reciprocal", 190) as f:
+    X, Y = (lambda x: 24 + 214 * x), (lambda y: 168 - 26 * y)
+    e = .5
+    for p in (.8, .25):
+        lo, hi = 1 / p - e, 1 / p + e
+        f.box(X(0), Y(hi), 214, Y(lo) - Y(hi), "wash", r=0)
+        for x in (1 / hi, min(1, 1 / lo)):
+            f.line(X(x), Y(1 / x), X(x), Y(0), "h")
+        f.line(X(1 / hi), Y(0), X(min(1, 1 / lo)), Y(0), "x")
+    f.line(X(0), Y(0), X(1), Y(0), "h"); f.line(X(0), Y(0), X(0), Y(6), "h")
+    curve(f, lambda x: 1 / x, X, Y, 1 / 6, 1)
+    f.text(X(0), 185, "0"); f.text(X(1), 185, "1"); f.text(X(.25), 185, "_p_", size=13); f.text(X(.8), 185, "_q_", size=13)
+
+with Fig("root", 142) as f:
+    X, Y = (lambda x: 22 + 212 * x), (lambda y: 118 - 100 * y)
+    f.line(X(0), Y(0), X(1), Y(0), "h")
+    for x in (1, 1 / 4, 1 / 16, 1 / 64):
+        f.line(X(0), Y(0), X(x), Y(math.sqrt(x)), "h"); f.dot(X(x), Y(math.sqrt(x)), "a", 3.4)
+    f.path("M" + "L".join(f"{n1(X((i / 60) ** 2))} {n1(Y(i / 60))}" for i in range(61)))
+    f.text(X(0), 136, "0"); f.text(X(1), 136, "1"); f.text(X(1 / 4), 136, "¼")
+
+# Witnesses at distances just below 1, 1/2, 1/3, ... from p, and images outside the ball around f(p).
+with Fig("witnesses", 134) as f:
+    R = 54
+    for n in (1, 2, 3, 4):
+        disc(f, 62, 60, R / n, "h")
+    for n in range(1, 8):
+        t = 2.4 * n
+        f.dot(62 + .84 * R / n * math.cos(t), 60 + .84 * R / n * math.sin(t), "b", 3)
+    f.dot(62, 60, "a", 3)
+    disc(f, 196, 60, 32); f.dot(196, 60, "a", 3)
+    for n in range(1, 8):
+        t = 2.4 * n + 1
+        r = 38 + 3 * (n * 5 % 4)
+        f.dot(196 + r * math.cos(t), 60 + r * math.sin(t), "b", 3)
+    f.arrow(114, 14, 160, 14, bend=-6, cut=(0, 0)); f.text(137, 30, "_f_")
+    f.text(62, 126, "_p_"); f.text(196, 126, "_f_(_p_)")
+
+# ---------------------------------------------------------------- What do fixed points know about the space?
+reading("dev.ana.contract.converse.what-fixed-points-know")
+
+chairs = {7: 3, 3: 1, 1: 0, 0: 0}
+assert all(abs(chairs[a] - chairs[b]) < abs(a - b) for a in chairs for b in chairs if a != b)
+with Fig("chairs", 96) as f:
+    at = lambda n: 24 + n * 30
+    f.line(at(0) - 8, 62, at(7) + 8, 62, "h")
+    for a, b in chairs.items():
+        if a != b:
+            f.arrow(at(a), 62, at(b), 62, bend=9 * (a - b) + 8, cut=(8, 8))
+        f.dot(at(a), 62, "a" if a == b else "b"); f.text(at(a), 84, str(a))
+
+with Fig("moves", 150) as f:
+    X, Y = (lambda x: 26 + (x - 1) * 21), (lambda y: 122 - 100 * y)
+    f.line(X(1), Y(0), 246, Y(0), "h"); f.path(f"M241 {n1(Y(0) - 4)}L246 {n1(Y(0))}L241 {n1(Y(0) + 4)}", "h")
+    curve(f, lambda x: 1 / x, X, Y, 1, 11.2)
+    for x in (1, 2, 4, 8):
+        f.line(X(x), Y(0), X(x), Y(1 / x)); f.dot(X(x), Y(1 / x), "a", 3.4); f.text(X(x), 142, str(x))
+    f.text(X(4) + 10, Y(1 / 4) - 14, "1/_x_", "start")
+
+# The terms 1/2^n and the jump x_n -> x_(n+2): all terms from the place n+2 on are within half the distance from
+# x_n to its nearest neighbour x_(n+1).
+with Fig("jump", 104) as f:
+    at = lambda v: 16 + v * 436
+    f.line(at(0), 62, at(.5) + 8, 62, "h")
+    f.dot(at(0), 62, "c", 4.6)
+    for n in range(1, 9):
+        if n <= 3:
+            f.arrow(at(2.0 ** -n), 62, at(2.0 ** -(n + 2)), 62, bend=[0, 44, 26, 15][n], cut=(6, 6))
+        f.dot(at(2.0 ** -n), 62, "a", 4.2 if n < 5 else 2.4)
+        if n <= 3:
+            f.text(at(2.0 ** -n), 84, "_x_" + "₁₂₃"[n - 1])
+
+with Fig("waves", 96) as f:
+    X, Y = (lambda x: 20 + 216 * x), (lambda y: 48 - 34 * y)
+    u = [1 + (58 - 1) * i / 1600 for i in range(1601)]
+    f.path("M" + "L".join(f"{n1(X(1 / t))} {n1(Y(math.sin(t)))}" for t in u), "l")
+
+# The walk of (x, y) -> (10 y, x / 20) from (0, 1). One unit upwards is drawn as long as ten to the right.
+with Fig("tilt", 156) as f:
+    X, Y = (lambda x: 28 + x * 20), (lambda y: 130 - y * 104)
+    f.line(X(0), Y(0), X(10) + 14, Y(0), "h"); f.line(X(0), Y(0), X(0), Y(1) - 14, "h")
+    w = [(0.0, 1.0)]
+    for _ in range(7):
+        x, y = w[-1]; w.append((10 * y, x / 20))
+    for i, (a, b) in enumerate(zip(w, w[1:])):
+        if i < 5:
+            f.arrow(X(a[0]), Y(a[1]), X(b[0]), Y(b[1]), bend=0, cut=(6, 6), k="l" if i < 2 else "h")
+    for i, p in enumerate(w):
+        f.dot(X(p[0]), Y(p[1]), "a" if i % 2 == 0 else "b", 4.2 if i < 5 else 2.6)
+    f.dot(X(0), Y(0), "c", 4)
+    f.text(X(10), 150, "10"); f.text(X(5), 150, "5"); f.text(14, Y(1) + 5, "1"); f.text(12, Y(.5) + 5, "½")
+
+# The step z -> A z with A = diag(1/2, -1/3) + a point on the mirror: it commutes with the reflection in the line y = 0.
+with Fig("mirror", 132) as f:
+    S = lambda p: (.5 * p[0], -.45 * p[1])
+    P = lambda p: (52 + 160 * p[0], 66 - 50 * p[1])
+    f.line(14, 66, 242, 66, "h")
+    for s, k in ((1, "a"), (-1, "b")):
+        w = [(1.1, s * 1.0)]
+        for _ in range(3):
+            w.append(S(w[-1]))
+        for a, b in zip(w, w[1:]):
+            f.arrow(*P(a), *P(b), cut=(6, 6), k="l" if s == 1 else "h")
+        for p in w:
+            f.dot(*P(p), k, 3.6)
+    f.dot(*P((0, 0)), "c", 5); f.text(P((0, 0))[0] - 14, 62, "_p_")
+
+# x, Tx, TTx and TTTx with shrinking moves.
+with Fig("less", 52) as f:
+    xs, step = [26.0], 88.0
+    for _ in range(4):
+        xs.append(xs[-1] + step); step *= .55
+    for a, b in zip(xs, xs[1:]):
+        f.arrow(a, 30, b, 30, bend=-13, cut=(6, 6), head=3.4)
+    for x, s in zip(xs, ("_x_", "_Tx_", "", "", "")):
+        f.dot(x, 30, "a", 3.8); f.text(x, 48, s, size=13)

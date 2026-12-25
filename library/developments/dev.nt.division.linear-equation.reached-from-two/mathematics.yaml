@@ -1,0 +1,121 @@
+# The mathematics that the reading states in its own prose and that no atom holds, with its certificates (R16).
+- id: m1
+  place: The opening, and "Without change"
+  claim: With coins of 3 and 5 and without change, exactly the whole amounts 1, 2, 4, 7 (among those n >= 0) cannot be paid; with change (integers x, y
+    of any sign) every integer is 3x + 5y. With coins of 97 and 101 the largest integer that cannot be paid is 9599, and exactly 4800 integers n >= 0 cannot
+    be paid. 5000 = 97*63 - 101*11 cannot be paid, and 4599 = 97*37 + 101*10.
+  lean:
+    path: lean/Arche/Developments/ReachedFromTwo/Claim1.lean
+    declaration: Arche.Developments.ReachedFromTwo.Claim1.certificate
+    scope: With coins of 3 and 5 and without change, exactly 1, 2, 4 and 7 among the integers n >= 0 cannot be paid, and with change every integer is 3x
+      + 5y. With coins of 97 and 101 the largest integer that cannot be paid is 9599, exactly 4800 integers n >= 0 cannot be paid, 5000 = 97*63 - 101*11
+      cannot, and 4599 = 97*37 + 101*10 can. Nothing of the claim is left out.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m2
+  place: '"Smaller numbers, the same question" and "What else stays the same"'
+  claim: For all integers a, b, q, r with a = qb + r, the set of all ax + by with integers x, y equals the set of all bx + ry, and the common divisors of
+    a and b are those of b and r. The set of all ax + by and the set of common divisors do not change if the sign of a or of b is changed. The three divisions
+    of 1071 and 462 hold; the numbers reached from 1071 and 462 are exactly the multiples of 21, the common divisors exactly the divisors of 21. Each of
+    the five lines (n, x, y) of the table satisfies n = 1071 x + 462 y, and each line from the third on is the line two places above minus the quotient
+    (2, 3, 7) times the line just above. 100 is not reached; 42 is reached by (-6, 14) and by (16, -37).
+  lean:
+    path: lean/Arche/Developments/ReachedFromTwo/Claim2.lean
+    declaration: Arche.Developments.ReachedFromTwo.Claim2.certificate
+    scope: For all integers with a = qb + r, the pairs a, b and b, r reach the same numbers and have the same common divisors, and changing the sign of
+      a or of b changes neither set. For 1071 and 462 it proves the three divisions, that the numbers reached are the multiples of 21 and the common divisors
+      the divisors of 21, the five lines of the table and the rule that makes each line from the third on, that 100 is not reached, and the two ways to
+      reach 42. Nothing of the claim is left out.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m3
+  place: The pause and the note on "Where two bounds meet"
+  claim: Let a, b, t be integers, t > 0, t a common divisor of a and b, and t = ax + by for some integers x, y. Then every common divisor of a and b divides
+    t, and t = gcd(a, b). Every common divisor of a and b is at most every positive number of the form ax + by.
+  lean:
+    path: lean/Arche/Developments/ReachedFromTwo/Claim3.lean
+    declaration: Arche.Developments.ReachedFromTwo.Claim3.certificate
+    scope: If t > 0 divides the integers a and b and t = ax + by for some integers x and y, then every common divisor of a and b divides t, and t is the
+      greatest common divisor. For all integers a and b, every common divisor is at most every positive number of the form ax + by. Nothing of the claim
+      is left out.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m4
+  place: '"None of them is the first" and the pause after it'
+  claim: Let c be an integer other than 0. The sum of two solutions of ax + by = c is not a solution of ax + by = c; it solves the equation with 2c. If
+    A, B, C are solutions, then A + B - C is one. (1, 1) and (6, -2) solve 3x + 5y = 8, their midpoint (7/2, -1/2) solves it in rational numbers, and its
+    coordinates are not integers.
+  lean:
+    path: lean/Arche/Developments/ReachedFromTwo/Claim4.lean
+    declaration: Arche.Developments.ReachedFromTwo.Claim4.certificate
+    scope: For all integers a, b and c other than 0, the sum of two integer solutions of ax + by = c is not a solution, but solves the equation with 2c;
+      and A + B - C is a solution if A, B and C are, for every c. (1, 1) and (6, -2) solve 3x + 5y = 8, their midpoint (7/2, -1/2) solves it in rational
+      numbers, and neither of its coordinates is an integer. Nothing of the claim is left out.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m5
+  place: '"Without change"'
+  claim: 'Every integer n is 3x + 5y for exactly one pair of integers with 0 <= x <= 4, and n can be paid with coins of 3 and 5 exactly if y >= 0 in this
+    pair. For all integers x, y one has 3(4 - x) + 5(-1 - y) = 7 - (3x + 5y). The same for coprime a, b >= 1: exactly one pair with 0 <= x < b, n can be
+    paid exactly if y >= 0 in it, and a(b - 1 - x) + b(-1 - y) = ab - a - b - (ax + by).'
+  lean:
+    path: lean/Arche/Developments/ReachedFromTwo/Claim5.lean
+    declaration: Arche.Developments.ReachedFromTwo.Claim5.certificate
+    scope: Every integer n is 3x + 5y for exactly one pair of integers with 0 <= x <= 4, n can be paid with coins of 3 and 5 exactly if y >= 0 in this pair,
+      and 3(4 - x) + 5(-1 - y) = 7 - (3x + 5y) for all integers x and y. The same three statements are proved for all coprime integers a, b >= 1, with 0
+      <= x < b and ab - a - b in the place of 7. Nothing of the claim is left out.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m6
+  place: The problem "Twelve notes"
+  claim: Let n, k >= 1 and d = gcd(n, k). The least x >= 1 for which n divides kx is n/d, the remainders of kx modulo n for 0 <= x < n/d are different,
+    and the set of the remainders of kx modulo n for all x >= 0 has exactly n/d elements. For n = 12 this is 12 for k = 7 and 3 for k = 4. It is n exactly
+    if n and k are coprime.
+  lean:
+    path: lean/Arche/Developments/ReachedFromTwo/Claim6.lean
+    declaration: Arche.Developments.ReachedFromTwo.Claim6.certificate
+    scope: For all n, k >= 1 and d = gcd(n, k), the least x >= 1 for which n divides kx is n/d, the remainders of kx modulo n for 0 <= x < n/d are different,
+      the remainders for all x >= 0 are exactly n/d in number, and n/d = n exactly if n and k are coprime. For n = 12 both numbers are 12 for k = 7 and
+      3 for k = 4. That the names of the notes are the remainders modulo n is the translation of the problem and is not part of the theorem.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m7
+  place: The problem "Euclid one floor up"
+  claim: For m, n >= 1 the greatest common divisor of 2^m - 1 and 2^n - 1 is 2^gcd(m,n) - 1. If m = qn + r with q, r >= 0, then 2^m - 1 = 2^r (2^(qn) -
+    1) + (2^r - 1), and 2^n - 1 divides 2^(qn) - 1.
+  lean:
+    path: lean/Arche/Developments/ReachedFromTwo/Claim7.lean
+    declaration: Arche.Developments.ReachedFromTwo.Claim7.certificate
+    scope: For all m, n >= 1 the greatest common divisor of 2^m - 1 and 2^n - 1 is 2^gcd(m, n) - 1. If m = qn + r with integers q, r >= 0, then 2^m - 1
+      = 2^r (2^(qn) - 1) + (2^r - 1), and 2^n - 1 divides 2^(qn) - 1. The value of the greatest common divisor is taken from Mathlib, so the repeated steps
+      of the solution are not followed one by one.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer

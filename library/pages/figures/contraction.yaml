@@ -1,0 +1,52 @@
+# How the three proofs on the page of Banach's fixed point theorem hang together (web/lib/proofmap.ts). A strut from below
+# says that the statement above uses the one below.
+alt: >-
+  Three proofs that a map has a point that it does not move, drawn as three stems. Two of them, the walk and the points that
+  hardly move, rest on a complete space and on one factor q < 1, so that the image of a point moves at most q times as far as the point does. The third, the point that
+  moves least, rests on a compact space, and on the map bringing any two different points closer.
+caption: 'The first two proofs stand on the same ground. The third stands on another, and reaches a point without any factor.'
+height: {wide: 720, narrow: 860}
+ground: {wide: 560, narrow: 690}
+rooms:
+  goal:
+    text: 'Some point $p$ has $Tp = p$'
+    wide: [50, 50, 44, 70]
+    narrow: [50, 46, 76, 66]
+    tone: goal
+  walk:
+    text: '**The walk**<br>the places $T^n x$<br>converge'
+    wide: [17, 210, 28, 112]
+    narrow: [24, 190, 44, 120]
+  still:
+    text: '**Those who hardly move**<br>some move very little;<br>they lie close together'
+    wide: [50, 210, 32, 112]
+    narrow: [50, 346, 62, 112]
+  least:
+    text: '**The one that moves least**<br>if it moved, its image<br>would move less'
+    wide: [84, 210, 30, 112]
+    narrow: [77, 190, 44, 136]
+  steps:
+    text: '$Tx$ moves by at most<br>$q$ times what $x$ moves'
+    wide: [30, 400, 32, 86]
+    narrow: [32, 520, 56, 86]
+    tone: shared
+  complete:
+    text: 'one factor $q < 1$, and a<br>complete space, not empty'
+    wide: [32, 640, 44, 88]
+    narrow: [29, 780, 52, 96]
+    tone: ground
+  compact:
+    text: 'different points come closer; a<br>compact space, not empty'
+    wide: [80, 640, 38, 88]
+    narrow: [79, 780, 40, 116]
+    tone: ground
+struts:
+  - [walk, goal, 14, -40]
+  - [still, goal, 14, 0]
+  - [least, goal, 14, 40]
+  - [steps, walk, 12, -16]
+  - [steps, still, 12, 16]
+  - [complete, steps, 16, 0]
+  - [complete, still, 12, 40]
+  - [complete, walk, 12, -60]
+  - [compact, least, 14, 0]

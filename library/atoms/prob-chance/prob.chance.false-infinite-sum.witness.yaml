@@ -1,0 +1,55 @@
+id: prob.chance.false-infinite-sum.witness
+kind: witness
+cluster: prob-chance
+status: draft
+title: Double the stake until you win
+gist: Each bet is fair, and the player who doubles the stake after each loss always ends with one coin more.
+body: |-
+  Toss a fair coin until the first head. The outcome is the number $N\ge1$ of tosses, with $P(N=n)=2^{-n}$. A player bets $1$ coin on heads in the first toss, then $2$ coins in the second one, then $4$, and stops after the first win. In toss $n$ the player wins
+  $$X_n=\begin{cases}2^{n-1}&\text{if }N=n,\\-2^{n-1}&\text{if }N>n,\\0&\text{if }N<n.\end{cases}$$
+
+  *Each bet is fair*
+
+  We have $P(N=n)=2^{-n}$ and $P(N>n)=2^{-n}$. So $E(X_n)=2^{n-1}2^{-n}-2^{n-1}2^{-n}=0$.
+
+  *The sum is not*
+
+  If $N=n$, only the first $n$ bets are different from $0$, and
+  $$S=2^{n-1}-(1+2+\cdots+2^{n-2})=2^{n-1}-(2^{n-1}-1)=1.$$
+  So $S=1$ for every outcome, and $E(S)=1$.
+
+  *What is true*
+
+  For finitely many variables with expectations the expectation of the sum is the sum of the expectations [[prob.chance.discrete]]. So the player who has to stop after $k\ge1$ bets plays a fair game: this player wins $1$ coin with the probability $1-2^{-k}$ and loses $2^k-1$ coins with the probability $2^{-k}$. In the setting of the claim it also holds for infinitely many if $\sum_nE(|X_n|)<\infty$, by [[ana.exchange.double-sum]]. Here $E(|X_n|)=1$ for each $n$, and the sum is $\infty$. The step that breaks is the exchange of the sum over the bets with the sum over the outcomes. The player pays for it with the loss before the win, $2^{N-1}-1$ coins, whose expectation is $\infty$.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+refutes: prob.chance.false-infinite-sum
+requires:
+- atom: prob.chance.false-infinite-sum
+  capability: read
+  reason: All its hypotheses are checked for the bets of one player.
+- atom: ana.exchange.double-sum
+  capability: apply
+  reason: It says when the two sums may be exchanged, and here its hypothesis fails.
+- atom: prob.chance.discrete
+  capability: apply
+  reason: Expectations of finitely many variables can be added, and this settles the player with a limit.
+parts:
+- id: each-bet-is-fair
+  title: Each bet is fair
+- id: the-sum-is-not
+  title: The sum is not
+- id: what-is-true
+  title: What is true
+lean:
+  path: lean/Arche/Lessons/Next/N12Chance/Doubling.lean
+  declaration: Arche.Lessons.Next.N12Chance.Doubling.doubling
+  scope: 'The claim is refuted by the bets of the prose on the space of the first head: every hypothesis is checked,
+    S = 1 for every outcome, E(S) = 1, E|X_n| = 1 with infinite sum, and the loss 2^(N-1)-1 has infinite mean. The
+    weights 2^-n are taken from prob.chance.discrete. The two true rules of the last part, for finitely many bets
+    and for a finite sum of the mean sizes, are proved beside it as finite_sum and infinite_sum; at outcomes where
+    the series of bets diverges, which then have weight 0, its sum is read as 0. The player who must stop after
+    k bets is part of the theorem: this player wins 1 with probability 1-2^-k, loses 2^k-1 with probability 2^-k,
+    and has expectation 0, which follows from the rule for finitely many bets; it is proved for every k>=0.'

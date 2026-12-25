@@ -1,0 +1,81 @@
+id: top.orbits.dense-cycles.proof
+kind: proof
+cluster: top-orbits
+status: draft
+title: One neighbour comes home, another is led astray
+gist: Near every point there are one point that returns in rhythm and one that follows a distant cycle, and they
+  cannot both stay near the same orbit.
+body: |-
+  *The idea*
+
+  Near $x$ there is a periodic point. It is home at regular times. Another point near $x$ goes to a cycle that is far from $x$, and stays with it long enough for the first one to come home. At this moment the two are far apart, so at least one of them is far from the orbit of $x$.
+
+  *The argument*
+
+  *Step 1.* There is $c>0$ such that every $x\in X$ has a distance of at least $4c$ from all points of some cycle. There are two cycles without a common point. Otherwise all periodic points would lie on one cycle, since two cycles with a common point are equal. This is a finite set, so its complement is open, and by (b) the complement is empty. Then $X$ would be finite. Let $\eta>0$ be the least distance between a point of one of the two cycles and a point of the other, and let $c=\frac\eta8$. If $x$ had a distance less than $\frac\eta2$ from a point of each cycle, these two points would have a distance less than $\eta$.
+
+  *Step 2.* Let $x\in X$ and $0<\varepsilon\le c$. Then there are a periodic point $p$, a cycle that contains a point $q$, a point $y$ and integers $n\ge1$, $k\ge0$ with these properties: $d(x,p)<\varepsilon$, $d(x,y)<\varepsilon$, $T^n(p)=p$, all points of the cycle of $q$ have at least the distance $4c$ from $x$, and
+  $$d\bigl(T^{k+i}(y),T^i(q)\bigr)<c\qquad\text{for }0\le i\le n.$$
+  Take $p$ from (b) and $q$ from Step 1. Let $V$ be the set of all $z$ with $d(T^i(z),T^i(q))<c$ for $0\le i\le n$. It is open because $T$ is continuous, and it contains $q$. By (a) there are $y$ with $d(x,y)<\varepsilon$ and $k\ge0$ with $T^k(y)\in V$.
+
+  *Step 3.* In this situation there is a time $m$ at which $T^m(p)$ or $T^m(y)$ has a distance greater than $c$ from $T^m(x)$. Let $m$ be a multiple of $n$ with $k\le m\le k+n$, and let $i=m-k$. Then $T^m(p)=p$. By the triangle inequality
+  $$d(T^m(p),T^m(y))\ge d(x,T^i(q))-d(x,p)-d(T^i(q),T^{k+i}(y))>4c-c-c=2c.$$
+  So $T^m(x)$ cannot have a distance of at most $c$ from both. As $p$ and $y$ are nearer to $x$ than $\varepsilon$, and as $c$ does not depend on $x$ and $\varepsilon$, the claim follows. For $\varepsilon>c$ take the points for $\varepsilon=c$. $\blacksquare$
+
+  *Remarks*
+
+  The hypotheses speak only of open sets and cycles, and the conclusion of distances. So a topological conjugacy carries sensitive dependence along when these hypotheses hold, although distances may change.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: top.orbits.dense-cycles
+requires:
+- atom: top.orbits.sensitive
+  capability: read
+  reason: Know what has to be shown.
+- atom: top.orbits.tail-and-cycle
+  capability: apply
+  reason: The orbit of a periodic point is finite, and two cycles with a common point are equal.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: There is $c>0$ such that every $x\in X$ has a distance of at least $4c$ from all points of some cycle.
+  title: A distant cycle for every point
+- id: s2
+  output: Let $x\in X$ and $0<\varepsilon\le c$.
+  title: Two neighbours
+  after:
+  - s1
+- id: s3
+  output: In this situation there is a time $m$ at which $T^m(p)$ or $T^m(y)$ has a distance greater than $c$ from
+    $T^m(x)$.
+  title: The moment of truth
+  after:
+  - s1
+  - s2
+hypotheses:
+- hypothesis: $X$ is infinite
+  used_in:
+  - s1
+- hypothesis: $T$ is continuous
+  used_in:
+  - s2
+- hypothesis: Condition (a)
+  used_in:
+  - s2
+- hypothesis: Condition (b)
+  used_in:
+  - s1
+  - s2
+lean:
+  path: lean/Arche/Lessons/Next/N14Orbits/DenseCycles.lean
+  declaration: Arche.Lessons.Next.N14Orbits.DenseCycles.dense_cycles
+  scope: The theorem for every infinite metric space, with the three steps of the prose and its constants 4c, 2c
+    and c = eta/8. The closing remark on conjugacies is not formalised.

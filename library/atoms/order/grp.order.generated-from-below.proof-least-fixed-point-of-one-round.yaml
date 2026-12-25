@@ -30,13 +30,13 @@ annotations:
   uses_note:
   - '[[grp.order.knaster-tarski]], [[grp.order.closure-operator]].'
   packaging:
-  - Direct; the closure is recognised as a least fixed point, then the iterates are compared with the
-    stages by induction on $n$.
+  - Direct; the closure is recognised as a least fixed point, then the iterates are compared with the stages by
+    induction on $n$.
 relations:
 - relation: uses
   target: grp.order.knaster-tarski
-  reason: The closure of A is the least fixed point of B -> A cup R(B); the rules have finitely many premises,
-    so that map preserves unions of increasing sequences and Case 2 of the iteration proof of the fixed-point theorem
+  reason: The closure of A is the least fixed point of B -> A cup R(B); the rules have finitely many premises, so
+    that map preserves unions of increasing sequences and Case 2 of the iteration proof of the fixed-point theorem
     applies.
 requires:
 - atom: grp.order.closure-operator
@@ -47,5 +47,13 @@ requires:
   reason: The least fixed point is the meet of the pre-fixed points, which is the desired closure.
 - atom: grp.order.fixed-points-by-iteration
   capability: apply
-  reason: The round operator preserves increasing unions by finitary premises, so its least fixed point
-    is obtained by iteration.
+  reason: The round operator preserves increasing unions by finitary premises, so its least fixed point is obtained
+    by iteration.
+lean:
+  path: lean/Arche/Lessons/GroupProofs/Order/GenerationByStages.lean
+  declaration: Arche.Lessons.GroupProofs.Order.GenerationByStages.closure_by_stages
+  scope: For any set of finitary rules on any set, the intersection of the closed sets containing A is the union
+    of the stages of A. As in the prose, the closure is the least fixed point of one round, this is the union of
+    the iterates from the empty set, and the iterates are interleaved with the stages. That a monotone map of subsets
+    has a least fixed point which is its least pre-fixed point comes from Mathlib; the iteration formula is proved
+    in the file for this map.

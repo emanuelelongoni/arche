@@ -1,0 +1,85 @@
+# The mathematics that the reading states in its own prose and that no atom holds, with its certificates (R16).
+- id: m1
+  place: '"Eight ways, and what remains of them"'
+  claim: Let signs e_01, e_12, e_02 in {1,-1} be changed to b_0 b_1 e_01, b_1 b_2 e_12, b_0 b_2 e_02 with b_i in {1,-1}. The product e_01 e_12 e_02 does
+    not change, and two of the 8 families can be changed into each other exactly if they have the same product. So there are exactly 2 classes. All signs
+    can be made 1 exactly if the product is 1.
+  lean:
+    path: lean/Arche/Developments/PaperRings/Claim1.lean
+    declaration: Arche.Developments.PaperRings.Claim1.certificate
+    scope: The whole claim, for all families of three signs.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m2
+  place: '"Which corrections are allowed?"'
+  claim: Let U_0, U_1, U_2 be the open arcs of the circle (or sectors of the plane without 0) with the angles (-75,75), (45,195), (165,315) degrees, and
+    c_01, c_12, c_02 real numbers other than 0. (a) With constants b_i other than 0 the number c_01 c_12 / c_02 does not change if c_ij is replaced by c_ij
+    b_j / b_i; so for 1, 1, 2 the three cannot be made 1. (b) For 1, 1, 2 there are continuous functions b_i without zeros on the U_i with c_ij b_j / b_i
+    = 1 on all overlaps, with b_0 = b_1 = 1 and b_2 equal to 1 on the overlap with U_1 and 1/2 on the overlap with U_0. (c) In general there are continuous
+    functions b_i without zeros on U_i with c_ij b_j / b_i = 1 on all overlaps if and only if c_01 c_12 c_02 > 0. In particular a single factor -1 cannot
+    be removed.
+  lean:
+    path: lean/Arche/Developments/PaperRings/Claim2.lean
+    declaration: Arche.Developments.PaperRings.Claim2.certificate
+    scope: The whole claim, both for the three sectors of the plane without 0 and for the three open arcs of the unit circle. The functions b_i need to
+      be continuous and without zeros only on their own set. That the factor -1 cannot be removed is proved for each of the three places where it can stand.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m3
+  place: '"A problem and its solutions": the functions with a given derivative'
+  claim: 'Let f be a continuous real function on the line. The functions g on open sets U of the line with g'' = f are a torsor under the sheaf of real
+    functions that are constant near each point: any two over the same U differ by exactly one such function, near each point there is one, and they are
+    a sheaf.'
+  lean:
+    path: lean/Arche/Developments/PaperRings/Claim3.lean
+    declaration: Arche.Developments.PaperRings.Claim3.certificate
+    scope: 'The whole claim, for every continuous real function f on the line, with torsors as in the atom top.choices.torsor. A function on an open set
+      U has the derivative f if it has it at each point of U. Also proved: there is a solution on the whole line.'
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m4
+  place: '"Discs and joints"'
+  claim: Let a finite connected graph with n vertices and e edges be given; several edges between two vertices are allowed, and no edge joins a vertex to
+    itself. The group of sign families b on the vertices acts on the sign families on the edges by multiplying the sign at an edge between i and j by b_i
+    b_j. The number of orbits is 2^(e-n+1), and all signs can be made 1 for exactly one orbit.
+  lean:
+    path: lean/Arche/Developments/PaperRings/Claim4.lean
+    declaration: Arche.Developments.PaperRings.Claim4.certificate
+    scope: 'The whole claim, for every finite connected graph with at least one vertex, given by two different ends for each edge, so that several edges
+      may have the same ends. Also proved: e - n + 1 is never negative.'
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m5
+  place: '"The sum of two problems"'
+  claim: Let X be a space with a finite open cover, h and h' continuous functions to R/360Z that have continuous real lifts over the sets of the cover.
+    Then so has h + h', and the class of its lifts (differences g_j - g_i divided by 360, in the first cohomology group of the cover with values in the
+    locally constant functions to Z) is the sum of the classes for h and h'. For the cover of the plane without 0 by the three sectors and the direction
+    of z^n, n any integer, the class is n times the class of the direction of z, and for n other than 0 there is no continuous angle.
+  lean:
+    path: lean/Arche/Developments/PaperRings/Claim5.lean
+    declaration: Arche.Developments.PaperRings.Claim5.certificate
+    scope: 'The whole claim, for every topological space and every finite family of open sets, and for z^n with every integer n on the plane without 0.
+      Also proved: the class does not depend on the lifts, and under an isomorphism of the first cohomology group of the three sectors with the integers
+      the direction of z^n has the class -n.'
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer

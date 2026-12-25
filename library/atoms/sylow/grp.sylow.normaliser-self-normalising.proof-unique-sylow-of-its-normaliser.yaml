@@ -40,6 +40,17 @@ annotations:
     for the group $H$, [[grp.cosets.normaliser]].'
   packaging:
   - Direct, for each inclusion.
+techniques:
+- atom: tech.frattini-argument
+  citation: If $g$ normalises $H$, it moves $P$ to another Sylow subgroup of $H$, and some $h \in H$ moves $P$ to
+    the same one. Then $h^{-1}g$ normalises $P$, so it lies in $H$, and so does $g$.
+  distance: 2
+  span: whole
+- atom: tech.show-normal-by-uniqueness
+  citation: An element that normalises $M = N_G(P)$ carries $P$ to a Sylow $p$-subgroup of $G$ inside $M$. $P$ is
+    the only one there, so the element fixes $P$ and already lies in $M$.
+  distance: 2
+  span: whole
 requires:
 - atom: grp.actions.conjugation-on-subgroups
   capability: apply
@@ -52,5 +63,11 @@ requires:
   reason: The given Sylow subgroup is still Sylow inside any intermediate subgroup that contains it.
 - atom: grp.sylow.conjugacy
   capability: apply
-  reason: An ambient element normalising the intermediate subgroup can have its effect on the Sylow subgroup
-    matched by conjugation inside the intermediate subgroup.
+  reason: An ambient element normalising the intermediate subgroup can have its effect on the Sylow subgroup matched
+    by conjugation inside the intermediate subgroup.
+lean:
+  path: lean/Arche/Lessons/Catalogue/Sylow/NormaliserOfASylow.lean
+  declaration: Arche.Lessons.Catalogue.Sylow.NormaliserOfASylow.selfNormalisingByUniqueness
+  scope: Parts (a) and (b) and the remark on normal subgroups that follows them. Part (a) uses that P is the only
+    Sylow subgroup of G in its normaliser, and part (b) uses the conjugacy theorem inside H, as in the prose; that
+    P and its conjugate are Sylow in H is seen from their maximality and not from their orders.

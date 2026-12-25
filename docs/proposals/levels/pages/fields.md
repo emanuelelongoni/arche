@@ -295,7 +295,7 @@ Where one automorphism generates everything, and what continuity adds.
 2. **What are all automorphisms of the algebraic closure of a finite field?** 15 atoms.
    - *Needs, traced:* [Which contains which?](#finite-fields)
 3. **What is a profinite group?** 2 atoms.
-   - *Needs, traced:* [Why are products of compact spaces compact?](topology.md#compact) · [How many characters has a finite abelian group?](groups.md#duality-ab)
+   - *Needs, traced:* [What does it cost that every product of compact spaces is compact?](topology.md#compact) · [How many characters has a finite abelian group?](groups.md#duality-ab)
 4. **Which fields are almost algebraically closed?** *(tangent)* 2 atoms.
    - *Needs, traced:* [Is there a field where nothing is missing?](#adjoin) · [How does turning a word round prove Cauchy's theorem?](groups.md#fixed-points) · [Why is nothing lost in either direction?](#galois) · [Which polynomials survive every permutation?](rings.md#invariants) · [How many subgroups of each order are there?](groups.md#p-groups) · [What does a radical step look like in the group?](#radicals) · [When are there as many symmetries as the degree?](#symmetric-extension)
 
@@ -309,7 +309,7 @@ Free parameters, orders, valuations.
 
 1. **What is algebraic independence?** 7 atoms.
 2. **What do all algebraically closed fields have in common?** 4 atoms.
-   - *Needs, traced:* [Is there a field where nothing is missing?](#adjoin) · [In how many forms does choice appear?](logic.md#choice) · [What is compactness, and what does it build?](logic.md#compactness) · [How are two injections turned into a bijection?](logic.md#sizes) · [What is algebraic independence?](#transcendence) · [Why does a consistent theory have a model?](logic.md#truth)
+   - *Needs, traced:* [Is there a field where nothing is missing?](#adjoin) · [In how many forms does choice appear?](logic.md#choice) · [What is compactness, and what does it build?](logic.md#compactness) · [Are two copies of an infinite set more than one?](logic.md#sizes) · [How are two injections turned into a bijection?](logic.md#sizes) · [What is always larger?](logic.md#sizes) · [What is algebraic independence?](#transcendence) · [Why does a consistent theory have a model?](logic.md#truth)
 3. **Is every field between $k$ and $k(t)$ again a field of rational functions?** 2 atoms.
    - *Needs, traced:* [Can fractions help to factor an integer polynomial?](rings.md#polynomials) · [What does a small field see in a larger one?](#seen-from-below)
 4. **What do derivations see?** 2 atoms.

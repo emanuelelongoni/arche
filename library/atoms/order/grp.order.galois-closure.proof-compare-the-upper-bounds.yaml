@@ -36,8 +36,14 @@ annotations:
 requires:
 - atom: grp.order.galois-connection
   capability: apply
-  reason: The defining equivalences turn bounds of images into bounds of the source set, including after
-    duality.
+  reason: The defining equivalences turn bounds of images into bounds of the source set, including after duality.
 - atom: grp.order.supremum
   capability: apply
   reason: The element with the same upper or lower bounds as the image family is its supremum or infimum.
+lean:
+  path: lean/Arche/Lessons/GroupProofs/Order/GaloisConnectionsAndImages.lean
+  declaration: Arche.Lessons.GroupProofs.Order.GaloisConnectionsAndImages.adjoints_preserve_bounds
+  scope: For arbitrary posets, an adjunction carries every existing supremum by f and every existing infimum by
+    g, and in a Galois connection both maps send existing suprema to infima. The chain of equivalences of the prose
+    is proved once and used in the dual posets. The closing sentence of the proof on relations, which is not part
+    of the statement, is left out.

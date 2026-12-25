@@ -19,6 +19,12 @@ source:
   original: true
 references: []
 proves: nt.approx.root-two
+techniques:
+- atom: tech.integer-between-zero-and-one
+  citation: If $\sqrt2=p/q$, then $q(\sqrt2-1)^k$ is an integer for every $k$. It is positive, but it is at most
+    $q/2^k$ and so less than $1$ for large $k$.
+  distance: 1
+  span: whole
 requires:
 - atom: nt.approx.root-two
   capability: read

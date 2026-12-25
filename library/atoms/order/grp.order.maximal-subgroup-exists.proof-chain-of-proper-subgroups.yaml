@@ -49,6 +49,12 @@ annotations:
   packaging:
   - 'Direct, with a contradiction inside the step showing that the union is proper. Techniques: [[tech.take-a-maximal-object-by-zorn]],
     with [[tech.finitely-many-elements-lie-in-one-member]] to keep the union proper.'
+techniques:
+- atom: tech.take-a-maximal-object-by-zorn
+  citation: 'The candidates are the proper subgroups that contain $H$. The union of a chain stays proper: otherwise
+    the finitely many extra generators would all lie in one member of the chain.'
+  distance: 1
+  span: whole
 requires:
 - atom: grp.foundations.generated-subgroup
   capability: apply
@@ -65,3 +71,10 @@ requires:
 - atom: grp.order.zorn-for-set-families
   capability: apply
   reason: The closed family of proper subgroups containing H has a maximal element.
+lean:
+  path: lean/Arche/Lessons/GroupProofs/Order/MaximalSubgroups.lean
+  declaration: Arche.Lessons.GroupProofs.Order.MaximalSubgroups.maximal_by_proper_subgroups
+  scope: The same full claim as for the other proof, by Zorn's lemma for the proper subgroups containing H. As in
+    the prose, if the union of a chain were the group, the greatest of finitely many chosen members would contain
+    H and all the further generators. Zorn's lemma and the description of the union of a chain come from Mathlib;
+    the remarks on groups that are not finitely generated and on choice are left out.

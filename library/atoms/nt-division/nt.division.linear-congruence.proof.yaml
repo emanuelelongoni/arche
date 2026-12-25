@@ -21,6 +21,13 @@ source:
   original: true
 references: []
 proves: nt.division.linear-congruence
+techniques:
+- atom: tech.look-at-the-difference
+  citation: If $x_0$ is one solution, then $x$ is another exactly if $cx\equiv cx_0$ modulo $m$. So all solutions
+    are found by asking which differences $x-x_0$ are allowed, the multiples of $\frac md$.
+  distance: 2
+  span:
+  - s2
 requires:
 - atom: nt.division.linear-equation
   capability: apply

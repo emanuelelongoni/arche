@@ -1,0 +1,20 @@
+id: lin.numeric.residual
+kind: statement
+cluster: lin-numeric
+status: draft
+title: How near is the problem that was really solved?
+gist: The residual, divided by the sizes of what went into it, is the smallest change of the data that makes an
+  answer exact.
+body: |-
+  Let $A$ be an $m$ by $n$ matrix over $\mathbb R$ or $\mathbb C$ with $m,n\ge1$, let $b\ne0$ be a column of length $m$, and $y$ any column of length $n$. The *residual* of $y$ is $r=b-Ay$. The smallest $\varepsilon\ge0$ for which there are $E$ and $e$ with
+  $$(A+E)y=b+e,\qquad\|E\|\le\varepsilon\|A\|,\quad\|e\|\le\varepsilon\|b\|$$
+  is
+  $$\varepsilon=\frac{\|r\|}{\|A\|\,\|y\|+\|b\|}.$$
+source:
+  path: docs/proposals/levels/units/15-computation.yaml
+  original: true
+references: []
+requires:
+- atom: lin.svd.norm
+  capability: read
+  reason: Know the operator norm.

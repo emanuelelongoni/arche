@@ -18,17 +18,13 @@ source:
   last: 246
 cited_uses:
 - atom: grp.actions.action
-  citation: '[[grp.actions.action]], [[grp.actions.orbits-partition]], [[grp.cosets.set-product-laws]],
-    [[grp.foundations.inverse-of-product]].'
+  citation: '[[grp.actions.action]], [[grp.actions.orbits-partition]], [[grp.cosets.set-product-laws]], [[grp.foundations.inverse-of-product]].'
 - atom: grp.actions.orbits-partition
-  citation: '[[grp.actions.action]], [[grp.actions.orbits-partition]], [[grp.cosets.set-product-laws]],
-    [[grp.foundations.inverse-of-product]].'
+  citation: '[[grp.actions.action]], [[grp.actions.orbits-partition]], [[grp.cosets.set-product-laws]], [[grp.foundations.inverse-of-product]].'
 - atom: grp.cosets.set-product-laws
-  citation: '[[grp.actions.action]], [[grp.actions.orbits-partition]], [[grp.cosets.set-product-laws]],
-    [[grp.foundations.inverse-of-product]].'
+  citation: '[[grp.actions.action]], [[grp.actions.orbits-partition]], [[grp.cosets.set-product-laws]], [[grp.foundations.inverse-of-product]].'
 - atom: grp.foundations.inverse-of-product
-  citation: '[[grp.actions.action]], [[grp.actions.orbits-partition]], [[grp.cosets.set-product-laws]],
-    [[grp.foundations.inverse-of-product]].'
+  citation: '[[grp.actions.action]], [[grp.actions.orbits-partition]], [[grp.cosets.set-product-laws]], [[grp.foundations.inverse-of-product]].'
 proves: grp.cosets.coset-partitions
 scope_review: reconciled
 references:
@@ -54,3 +50,11 @@ requires:
 - atom: grp.cosets.set-product-laws
   capability: apply
   reason: Rule 5 identifies the orbit gH^{-1} with gH.
+lean:
+  path: lean/Arche/Lessons/GroupProofs/Cosets/OrbitsAndCosetPartitions.lean
+  declaration: Arche.Lessons.GroupProofs.Cosets.OrbitsAndCosetPartitions.cosets_partition_orbits
+  scope: 'For any subgroup H of an arbitrary group the set of left cosets is a partition of the group, and so is
+    the set of right cosets: the blocks are nonempty and each element lies in exactly one. As in the prose, the
+    left cosets are the orbits of h acting by g to gh⁻¹ and the right cosets those of h acting by g to hg. That
+    orbits partition the set, which the prose cites, comes from the orbit relation of Mathlib. The remark on why
+    the inverse is needed is left out.'

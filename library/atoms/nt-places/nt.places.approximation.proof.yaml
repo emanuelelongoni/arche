@@ -1,0 +1,50 @@
+id: nt.places.approximation.proof
+kind: proof
+cluster: nt-places
+status: draft
+title: A number that is nearly one here and nearly zero elsewhere
+gist: Powers of a number that is large at one place and small at the others separate this place from the others.
+body: |-
+  *The argument*
+
+  *Step 1.* For each $v\in S$ there is a rational $c>0$ with $|c|_v>1$ and $|c|_w<1$ for all other $w\in S$. For $v=\infty$ let $c$ be twice the product of the primes in $S$. For a prime $v=p$ let $m$ be the product of the other primes in $S$, and $c=\frac m{p^k}$ with $p^k>m$. Then $|c|_p=p^k>1$ and $|c|_\infty<1$, and $|c|_\ell=\frac1\ell$ for the other primes $\ell$ in $S$.
+
+  *Step 2.* For each $v\in S$ and $\eta>0$ there is a rational $e_v$ with $|e_v-1|_v<\eta$ and $|e_v|_w<\eta$ for all other $w\in S$. Let $e=\frac{c^n}{1+c^n}$. At $v$ we have $e-1=-\frac1{1+c^n}$, and $|1+c^n|_v\ge|c|_v^n-1$. At $w\ne v$ we have $|1+c^n|_w\ge1-|c|_w^n$. So for $n\to\infty$ the numbers $|e-1|_v$ and $|e|_w$ tend to $0$.
+
+  *Step 3.* The number $x=\sum_{v\in S}y_ve_v$ is as required, for suitable rational $y_v$ and suitable $\eta$. Choose rational $y_v$ with $|y_v-x_v|_v<\frac\varepsilon2$. For $w\in S$
+  $$|x-y_w|_w\le|y_w|_w\,|e_w-1|_w+\sum_{v\ne w}|y_v|_w\,|e_v|_w.$$
+  There are finitely many numbers $|y_v|_w$. So this is less than $\frac\varepsilon2$, if $\eta$ is small enough. $\blacksquare$
+source:
+  path: docs/proposals/levels/designs/hasse.yaml
+  original: true
+references: []
+proves: nt.places.approximation
+requires:
+- atom: nt.padic.numbers
+  capability: apply
+  reason: Rational numbers are dense in the p-adic numbers, and absolute values are multiplicative.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: For each $v\in S$ there is a rational $c>0$ with $|c|_v>1$ and $|c|_w<1$ for all other $w\in S$.
+  title: Large at one place
+- id: s2
+  output: For each $v\in S$ and $\eta>0$ there is a rational $e_v$ with $|e_v-1|_v<\eta$ and $|e_v|_w<\eta$ for
+    all other $w\in S$.
+  title: Nearly one and nearly zero
+  after:
+  - s1
+- id: s3
+  output: The number $x=\sum_{v\in S}y_ve_v$ is as required, for suitable rational $y_v$ and suitable $\eta$.
+  title: Add up
+  after:
+  - s2
+lean:
+  path: lean/Arche/Lessons/Places/Approximation.lean
+  declaration: Arche.Lessons.Places.Approximation.approximation
+  scope: For a finite set S of places (primes and infinity), an element of ℚ_v for every place v and ε > 0 there
+    is a rational number nearer than ε to the given element at each place of S. The three steps of the prose are
+    the theorems `large`, `separate` and `approximation`, with the same numbers c, cⁿ/(1+cⁿ) and Σ y_v e_v; Mathlib's
+    theorem on weak approximation is not used.

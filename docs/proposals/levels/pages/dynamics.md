@@ -100,7 +100,7 @@ In a finite set every point walks a tail once and then a cycle for ever. In a co
    - *Needs* [When does a repeated step come back to where it began?](#first-orbits): The cycle of a fraction under doubling. The orbits of all other fractions.
    - *Needs* [Do they come near every place?](numbers.md#spread): The multiples of an irrational number come near every point of the circle. The refuted claim uses this.
    - *Leads to* [What changes when time does not come in steps?](#first-orbits): So far time has come in steps. What if it runs?
-   - *Leads to* [How are errors enlarged?](linear.md#numerics): For a linear system too the answer can be far off although every step of the calculation is nearly exact. There the matrix enlarges an error once, by a bounded factor, and here every repetition enlarges it again, until it is as large as the circle allows.
+   - *Leads to* [Whose fault is a wrong answer?](computation.md#numerics): For a linear system too the answer can be far off although every step of the calculation is nearly exact. There the matrix enlarges an error once, by a bounded factor, and here every repetition enlarges it again, until it is as large as the circle allows.
    - *Leads to* [Where does an irrational rotation send a point?](#circle): A rotation keeps every error as small as it was. Its orbits go everywhere and can still be predicted.
    - *Leads to* [Why does chaos survive small changes?](#hyperbolic-dyn): Although no single orbit can be computed for long, the whole pattern of orbits may be stable.
    - *For the writer:* The wrong turn is that an orbit which goes everywhere cannot be predicted. The irrational rotation breaks it. Before the opening is resolved let the reader look for the error in the steps, where there is none. The number that the computer stores for $0.1$ is not $\frac1{10}$, and the orbit it shows is the true orbit of the stored number. The picture for the general theorem has three orbits: the one of $x$, a neighbour that is home at regular times, and a neighbour that is led to a distant cycle. That doubling fulfils both conditions comes from top.dynamics.doubling, whose part (b) sends every arc onto the circle. Two cycles with a common point are equal, which deserves a line. Part (c) of top.orbits.doubling-separates is a drill. When the computer says $0$, the true orbit is at $\frac45$, at the distance $\frac15$, so do not say that the error has reached a quarter then. Fix the constants $4c$, $c$ and $2c$ in the picture before writing the proof. Say that in the last proof the two neighbours are compared with each other and not with $x$. The theorem was found by Banks, Brooks, Cairns, Davis and Stacey in 1992: until then sensitive dependence stood as a third condition in Devaney's definition of chaos, and in an infinite space it follows from the other two. Source: On Devaney's definition of chaos, American Mathematical Monthly 99 (1992), 332 to 334. One margin note is enough for this. Close with x.top.orbits.no-cycle-without-stretching.
@@ -222,7 +222,7 @@ Take a step that is continuously differentiable near the point. If its derivativ
    - *Needs* [How can one know the end without following the way?](#first-orbits): A quantity that never grows along the orbits finds the limit set.
    - *Needs* [Where does an orbit go if it never repeats?](#first-orbits): The limit set of an orbit in a compact space, and that a finite one is a cycle.
    - *Needs* [What does compactness mean for a distance?](topology.md#compact): In a compact metric space every sequence has a convergent subsequence.
-   - *Needs* [What are the images of an interval?](topology.md#connected): A continuous function on a compact set that is not empty has a least value.
+   - *Needs* [Is a limit of solvable problems solvable?](topology.md#compact): A continuous function on a compact set that is not empty has a least value.
    - *Needs* [When does a law of change fix the future?](analysis.md#contraction): For the case of a differential equation, that solutions exist and are determined by their start.
    - *Leads to* [Why does a symmetry conserve something?](physics.md#conserved): Sometimes a height does not fall at all, but is kept for ever. Where do such quantities come from?
    - *For the writer:* The wrong turn is that a height which never rises must bring the point to rest. The quarter turn with a constant distance breaks it, and so does the closing problem, where whole axes consist of cycles. In the opening the square of the distance is multiplied by $(1-s)^2$ or by $(1+s)^2$. Picture: a bowl, with the water line drawn at a height below the lowest point of its rim. For a map there is one trap that a flow does not have. A single step could jump over the rim, and continuity at the resting point forbids it. For the opening let the reader try the eigenvalues first and find $i$ and $-i$ for both maps. Lyapunov's theorem for differential equations is from 1892. The proof for differential equations is the same, with the derivative of the height along a solution in place of its change in one step, so quote ana.plane-flows.lyapunov. The energy of the pendulum with friction never rises, but it stands still at the turning points, so only part (a) applies to it. Do not give a method for finding heights, because no general one is known. Close with x.top.fixed.two-that-swap.
@@ -291,7 +291,7 @@ Take a step that is continuously differentiable near the point. If its derivativ
 3. **When is there a change of coordinates?** 3 atoms.
    - *Needs, traced:* [What is a rotation number?](#circle) · [Where does an irrational rotation send a point?](#circle)
 4. **What do families of circle maps do?** *(tangent)* 3 atoms.
-   - *Needs, traced:* [What is a rotation number?](#circle) · [Why is no value skipped?](analysis.md#continuity) · [When must a sequence of functions have a convergent subsequence?](topology.md#function-spaces) · [How rigid is such a function?](analysis.md#holomorphic)
+   - *Needs, traced:* [What is a rotation number?](#circle) · [Why is no value skipped?](analysis.md#continuity) · [When must a sequence of functions have a convergent subsequence?](topology.md#function-spaces) · [How much of such a function decides all of it?](analysis.md#holomorphic)
 
 <a id="interval"></a>
 
@@ -321,9 +321,9 @@ Measure and time.
 1. **Why does almost every point return?** 4 atoms.
    - *Needs, traced:* [What does it look like backwards?](probability.md#chains) · [How close is almost everywhere to everywhere?](analysis.md#limit-integral) · [When does a chain settle?](linear.md#positive-matrices)
 2. **When must patterns repeat?** 4 atoms.
-   - *Needs, traced:* [How do local facts become finite ones?](topology.md#compact) · [Which averages along an orbit converge?](#ergodic) · [Which patterns survive every colouring?](combinatorics.md#ramsey) · [Why does almost every point return?](#return)
+   - *Needs, traced:* [Is there one margin for all points?](topology.md#compact) · [Which averages along an orbit converge?](#ergodic) · [Which patterns survive every colouring?](combinatorics.md#ramsey) · [Why does almost every point return?](#return)
 3. **What does Furstenberg's idea say about numbers?** *(bridge)* 3 atoms.
-   - *Needs, traced:* [How do local facts become finite ones?](topology.md#compact) · [Which averages along an orbit converge?](#ergodic) · [When must patterns repeat?](#return) · [Why does almost every point return?](#return) · [What does every large graph look like from afar?](combinatorics.md#turan)
+   - *Needs, traced:* [Is there one margin for all points?](topology.md#compact) · [Which averages along an orbit converge?](#ergodic) · [When must patterns repeat?](#return) · [Why does almost every point return?](#return) · [What does every large graph look like from afar?](combinatorics.md#turan)
    - Joins: [What must a dense set contain?](numbers.md#additive)
    - *Missing, statement:* Furstenberg's correspondence principle. The bridge between dense sets of integers and measure-preserving systems.
 
@@ -355,7 +355,7 @@ Symbols, entropy, stretching.
 ### How is disorder measured?
 
 1. **How fast do orbits separate?** 3 atoms.
-   - *Needs, traced:* [Are there enough continuous linear measurements?](analysis.md#banach) · [How do local facts become finite ones?](topology.md#compact) · [How is uncertainty measured?](probability.md#entropy) · [Why is there one dominant direction?](linear.md#positive-matrices)
+   - *Needs, traced:* [Are there enough continuous linear measurements?](analysis.md#banach) · [Is there one margin for all points?](topology.md#compact) · [How is uncertainty measured?](probability.md#entropy) · [Why is there one dominant direction?](linear.md#positive-matrices)
    - *Missing, statement:* The variational principle: topological entropy is the supremum of the measure entropies. Both entropies are held and never compared.
 
 <a id="hyperbolic-dyn"></a>
@@ -371,9 +371,9 @@ Symbols, entropy, stretching.
 ### What does iterating a quadratic polynomial draw?
 
 1. **What is the Julia set?** 4 atoms.
-   - *Needs, traced:* [Is there a field where nothing is missing?](fields.md#adjoin) · [What can a function omit?](analysis.md#conformal) · [When do families of functions have limits?](analysis.md#conformal) · [How rigid is such a function?](analysis.md#holomorphic) · [How does an integral count zeros?](analysis.md#residues)
+   - *Needs, traced:* [Is there a field where nothing is missing?](fields.md#adjoin) · [What can a function omit?](analysis.md#conformal) · [When do families of functions have limits?](analysis.md#conformal) · [Where can such a function be largest?](analysis.md#holomorphic) · [How does an integral count zeros?](analysis.md#residues)
 2. **What does the critical point decide?** 4 atoms.
-   - *Needs, traced:* [What is the Julia set?](#complex-dyn) · [When do families of functions have limits?](analysis.md#conformal) · [Can new coordinates turn a map exactly into multiplication by one number?](#fixed) · [What does self-similarity give?](#fractals) · [How rigid is such a function?](analysis.md#holomorphic) · [What does a circle know about its inside?](analysis.md#holomorphic)
+   - *Needs, traced:* [What is the Julia set?](#complex-dyn) · [When do families of functions have limits?](analysis.md#conformal) · [Can new coordinates turn a map exactly into multiplication by one number?](#fixed) · [What does self-similarity give?](#fractals) · [How much of such a function decides all of it?](analysis.md#holomorphic) · [What does a circle know about its inside?](analysis.md#holomorphic) · [Where can such a function be largest?](analysis.md#holomorphic)
 3. **Which starting point finds which root?** *(tangent)* 1 atoms.
 4. **What does the map of all the parameters look like?** 0 atoms.
    - *Missing, statement:* The Mandelbrot set is connected (Douady and Hubbard). The family has the dichotomy and the definition; this is the theorem of the picture.

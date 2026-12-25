@@ -1,0 +1,56 @@
+id: x.geo.shapes.treasure.solution
+kind: solution
+cluster: geo-shapes
+status: draft
+title: Start anywhere
+gist: The stakes and the gallows are carried to each other by turns whose product is the identity, so the place
+  does not depend on the gallows.
+body: |-
+  *The answer*
+
+  Seen from the treasure, the oak and the pine are at the same distance and at a right angle. With the oak at $(0,0)$ and the pine at $(d,0)$, $d>0$, seen from above, the treasure is at $\left(\frac d2,\frac d2\right)$. One may start at any point instead of the gallows.
+
+  *The argument*
+
+  Let $e$ be the oak, $k$ the pine, $g$ the gallows, $s$ and $t$ the first and the second stake, and $m$ the midpoint of $s$ and $t$.
+
+  *Step 1.* Let $\rho_k$ and $\rho_e$ be the counterclockwise turns by $90^\circ$ about $k$ and $e$, and let $\rho_m$ be the half turn about $m$; then $\rho_m\circ\rho_e\circ\rho_k=\mathrm{id}$. Someone who walks from $g$ to $e$ and turns right goes on at a right angle, and $s$ is the image of $g$ under the counterclockwise turn by $90^\circ$ about $e$. With the left turn at $k$, $t$ is the image of $g$ under the clockwise turn, so $\rho_k(t)=g$. So $t$ goes to $g$, then to $s$, then to $t$. The angles add up to a full turn, so the product is a shift with a fixed point.
+
+  *Step 2.* The points $m,e,k$ are in counterclockwise order the corners of a triangle with a right angle at $m$ and two angles of $45^\circ$. This is [[geo.shapes.three-turns]] with $\alpha=90^\circ$ and $\beta=\gamma=45^\circ$. Here $e\ne k$. So $m$ does not depend on $g$. For $e=(0,0)$ and $k=(d,0)$ the corners are in counterclockwise order $e,k,m$, so $m$ is above the line, at $\left(\frac d2,\frac d2\right)$.
+
+  *Step 3.* In complex numbers $m=\frac{e+k}2+\frac i2(k-e)$. We have $s=e+i(g-e)$ and $t=k-i(g-k)$, and in the sum $s+t$ the number $g$ cancels. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+solves: x.geo.shapes.treasure
+requires:
+- atom: geo.shapes.three-turns
+  capability: apply
+  reason: The angles between the centres of three turns that cancel are known.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Let $\rho_k$ and $\rho_e$ be the counterclockwise turns by $90^\circ$ about $k$ and $e$, and let $\rho_m$
+    be the half turn about $m$; then $\rho_m\circ\rho_e\circ\rho_k=\mathrm{id}$.
+  title: Three turns
+- id: s2
+  output: The points $m,e,k$ are in counterclockwise order the corners of a triangle with a right angle at $m$ and
+    two angles of $45^\circ$.
+  title: The place
+  after:
+  - s1
+- id: s3
+  output: In complex numbers $m=\frac{e+k}2+\frac i2(k-e)$.
+  title: The same by calculation
+lean:
+  path: lean/Arche/Lessons/Next/N10Shapes/Turns.lean
+  declaration: Arche.Lessons.Next.N10Shapes.Turns.treasure
+  scope: 'The three steps and the answer, for every place of the gallows, with a right turn as multiplication of
+    the direction by −i and a left turn by i: the product of the three turns is the identity, treasure, oak and
+    pine are the corners of a triangle with the angles 90°, 45°, 45°, the treasure does not depend on the gallows,
+    and its place is given by the formula and by the coordinates (d/2, d/2).'

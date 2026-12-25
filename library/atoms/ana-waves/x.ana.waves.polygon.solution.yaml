@@ -1,0 +1,44 @@
+id: x.ana.waves.polygon.solution
+kind: solution
+cluster: ana-waves
+status: draft
+title: Finitely many waves
+gist: A polygon is a sum of finitely many regular polygons, run through at different speeds.
+body: |-
+  *The answer*
+
+  In (a) equality holds exactly if $z_j=c+de^{2\pi ij/n}$ for all $j$ with complex $c$ and $d$. For $d\ne0$ this is a regular polygon, run through once counterclockwise. Part (b) follows from (a).
+
+  *The argument*
+
+  Let $\zeta=e^{2\pi i/n}$.
+
+  *Step 1.* There are complex numbers $c_0,\ldots,c_{n-1}$ with $z_j=\sum_{k=0}^{n-1}c_k\zeta^{jk}$ for all $j$, and $\sum_j|w_j|^2=n\sum_k|d_k|^2$ for numbers $w_j=\sum_kd_k\zeta^{jk}$. The sum of $\zeta^{jm}$ over $j$ is $n$ if $n$ divides $m$, and otherwise $0$, as in the first step of [[ana.plane.roots-of-unity.proof]]. So $c_k=\frac1n\sum_lz_l\zeta^{-lk}$ has the first property, and multiplying out gives the second.
+
+  *Step 2.* With $\theta=\frac\pi n$ the left side of (a) is $4n\sum_k|c_k|^2\sin^2k\theta$, and $A=n\sum_k|c_k|^2\sin k\theta\cos k\theta$. The numbers $z_{j+1}-z_j$ belong to the coefficients $c_k(\zeta^k-1)$, and $|\zeta^k-1|=2|\sin k\theta|$. In the same way as in the first step $\sum_j\overline{z_j}z_{j+1}=n\sum_k|c_k|^2\zeta^k$. The imaginary part of $\zeta^k$ is $\sin2k\theta=2\sin k\theta\cos k\theta$.
+
+  *Step 3.* Part (a) holds. As $\cos\theta\sin k\theta-\sin\theta\cos k\theta=\sin(k-1)\theta$, the left side minus the right side is
+  $$\frac{4n}{\cos\theta}\sum_{k=0}^{n-1}|c_k|^2\sin k\theta\,\sin(k-1)\theta.$$
+  Here $\cos\theta>0$ because $n\ge3$. The term with $k=0$ is $0$. For $1\le k\le n-1$ both angles lie between $0$ and $\pi$, so the term is not negative, and for $k\ge2$ it is $0$ only if $c_k=0$. So equality holds exactly if $c_k=0$ for all $k\ge2$.
+
+  *Step 4.* Part (b) holds. If all sides have the length $\ell$, then $L^2=n^2\ell^2=n\sum|z_{j+1}-z_j|^2$. Multiply (a) by $n$. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+solves: x.ana.waves.polygon
+requires:
+- atom: ana.plane.roots-of-unity.proof
+  capability: apply
+  reason: Sums of powers of roots of unity.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+lean:
+  path: lean/Arche/Lessons/Next/CxWaves/Polygon.lean
+  declaration: Arche.Lessons.Next.CxWaves.Polygon.solution
+  scope: For every n ≥ 3 and all complex corners, proves the inequality (a), the exact case of equality and the inequality
+    (b). For d ≠ 0 the corners in the case of equality are different, lie on a circle and follow each other by a turn
+    of 2π/n. That A is the area of a polygon without crossings is not proved.

@@ -44,6 +44,12 @@ annotations:
   - '[[grp.permutations.cycle]], [[grp.cosets.conjugation-preserves-structure]], [[grp.permutations.cycle-decomposition]].'
   packaging:
   - 'Direct: evaluate at every point.'
+techniques:
+- atom: tech.conjugate-by-relabelling
+  citation: If $c$ sends $a$ to $b$, then $\sigma c \sigma^{-1}$ sends $\sigma(a)$ to $\sigma(b)$. So the conjugate
+    of a cycle is the same cycle with $\sigma$ applied to each entry.
+  distance: 1
+  span: whole
 requires:
 - atom: grp.permutations.cycle
   capability: apply

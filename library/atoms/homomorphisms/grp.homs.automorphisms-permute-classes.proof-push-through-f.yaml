@@ -37,8 +37,16 @@ requires:
   reason: Use preservation of element order and of the centre for the automorphism and its inverse.
 - atom: grp.homs.hom-preserves-structure
   capability: apply
-  reason: Move the product and inverse through the automorphism to identify the conjugacy class of the image
-    with the image of the class.
+  reason: Move the product and inverse through the automorphism to identify the conjugacy class of the image with
+    the image of the class.
 - atom: grp.actions.conjugacy-class
   capability: interpret
   reason: Recognise that a conjugate belongs to the same class and that conjugate elements have equal classes.
+lean:
+  path: lean/Arche/Lessons/GroupProofs/Homomorphisms/AutomorphismsAndClasses.lean
+  declaration: Arche.Lessons.GroupProofs.Homomorphisms.AutomorphismsAndClasses.automorphisms_permute_classes
+  scope: 'All three parts and the closing consequence on outer automorphisms, for any group: images of the sets
+    of elements of each order and of the centre, images of classes, the permutation induced on the set of classes,
+    a bijection between the class of x and that of f(x), and inner automorphisms fixing every class. Conjugation
+    is pushed through f as in the prose. Preservation of the order of an element, which the prose cites, is taken
+    from Mathlib.'

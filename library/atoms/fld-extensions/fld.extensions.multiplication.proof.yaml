@@ -18,6 +18,20 @@ source:
   original: true
 references: []
 proves: fld.extensions.multiplication
+techniques:
+- atom: tech.replace-a-thing-by-what-it-does
+  citation: An element $a$ of the field is replaced by the map $x\mapsto ax$, and so by a matrix over $K$. A polynomial
+    is 0 at the matrix exactly if it is 0 at $a$.
+  distance: 1
+  span:
+  - s1
+  - s2
+- atom: tech.choose-coordinates-that-fit
+  citation: The characteristic polynomial does not depend on the basis. In the basis of the products $a^ib_j$ the
+    matrix consists of equal companion blocks, and each has the determinant $m$.
+  distance: 1
+  span:
+  - s3
 requires:
 - atom: lin.charpoly.companion
   capability: apply

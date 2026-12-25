@@ -482,6 +482,9 @@ The third channel.
    - *Needs, traced:* [Why is no value skipped?](#continuity) · [How rigid is such a function?](#holomorphic) · [What happens near a hole?](#residues)
 3. **Which definite integrals fall to residues?** *(tangent)* 6 atoms.
    - *Needs, traced:* [What do functions with given zeros and poles look like?](#continuation) · [What is the Gamma function?](#continuation) · [What does a circle know about its inside?](#holomorphic) · [What happens near a hole?](#residues)
+4. **How can an integral take only whole numbers as values?** *(bridge)* 6 atoms.
+   - *Needs, traced:* [What can integrals of differential forms detect?](topology.md#cohomology) · [What can be known about an operator by counting solutions?](#compact-operators) · [What does the index count?](#compact-operators) · [Why is no value skipped?](#continuity) · [How rigid is such a function?](#holomorphic) · [How does one measure the angle along a path?](topology.md#loops-first) · [What happens near a hole?](#residues)
+   - Joins: [What does a loop remember after it is deformed?](topology.md#loops-first) · [What is gained by measuring cycles instead of counting them?](topology.md#cohomology) · [Which operators on a Hilbert space have enough eigenvectors?](#compact-operators)
 
 <a id="continuation"></a>
 
@@ -663,6 +666,8 @@ Linear algebra with limits.
 3. **What is a self-adjoint operator when it is not bounded?** 6 atoms.
 4. **What does the spectral theorem say for all of them?** 3 atoms.
    - *Needs, traced:* [Are there enough continuous linear measurements?](#banach) · [Which operators are almost finite?](#compact-operators) · [Why do unitary motions come from self-adjoint operators?](#evolution) · [Why do the coefficients determine the function?](#fourier-series) · [May one integrate in either order?](#limit-integral) · [What is a self-adjoint operator when it is not bounded?](#spectral-ana)
+5. **In which fields can one measure size, take limits and solve all equations?** *(bridge)* 7 atoms.
+   - Joins: [What does it mean to be near?](#nearness) · [When does an equation of degree two have a rational solution?](numbers.md#hasse) · [What does it cost to give a polynomial a root?](fields.md#adjoin)
 
 <a id="operator-algebras"></a>
 

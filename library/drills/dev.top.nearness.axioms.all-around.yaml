@@ -1,0 +1,226 @@
+owner: dev.top.nearness.axioms.all-around
+piles:
+- name: around
+  title: All around zero
+  show: 1
+  place: after "stays in the set"
+  note: '*Look for room, not for beauty.* The only question is what the set does close to the point. Go nearer and nearer
+    to it, and ask whether anything is missing there.'
+  items:
+  - id: dev.top.nearness.axioms.all-around/neighbourhoods-of-zero
+    marks: {purpose: room-around-a-point, capability: recognise, about: [top.nearness.neighbourhood], needs: [], world: real
+        line, load: 2, belief: A neighbourhood of a point is an open set.}
+    form: choice
+    many: true
+    question: A set of real numbers is a neighbourhood of $0$ if it contains an open interval in which $0$ lies. Which of
+      these are neighbourhoods of $0$?
+    options:
+    - all $x$ with $-1 \le x \le 1$
+    - all numbers except $1, \tfrac12, \tfrac13, \dots$
+    - all fractions
+    - all numbers except $\tfrac12$
+    - all $x$ with $|x| < 3$, and the number $7$
+    notes:
+    - ''
+    - How near to $0$ do the missing numbers come?
+    - What else lies in every interval?
+    - ''
+    - ''
+    answer:
+    - 0
+    - 3
+    - 4
+    explanation: The first contains all $x$ with $-1 < x < 1$. The numbers that are different from all $\tfrac1n$ contain
+      no interval around $0$, since each such interval contains some $\tfrac1n$. Every interval contains numbers that are
+      not fractions. The fourth set contains all $x$ with $|x| < \tfrac12$, and the last all $x$ with $|x| < 3$. A neighbourhood
+      may have a rim, may miss points and may have parts far away.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/AllAround.lean
+      declaration: Arche.Drills.Items.AllAround.neighbourhoods_of_zero
+      scope: 'For each of the five sets it is decided whether it contains an open interval in which 0 lies: the first, the
+        fourth and the fifth do, the other two do not. This is the same as being a neighbourhood of 0 in the usual topology
+        of the real line. The reasons are proved: every open interval around 0 contains some 1/n, and every interval with
+        a < b contains numbers that are not fractions.'
+- name: rules
+  title: The fourth rule
+  show: 2
+  place: after the proof
+  note: '*Take the smallest set.* If the sets around $x$ are all sets that contain a certain one, test the rule on that
+    one. If there is no smallest one, try $M = N$, or a small part of $N$. Then go to a point near its edge and look back.'
+  items:
+  - id: dev.top.nearness.axioms.all-around/which-obey-the-fourth
+    marks: {purpose: near-of-near, capability: recognise, about: [top.nearness.axioms], needs: [], world: several, load: 3,
+      belief: Every sensible idea of nearness gives a topology with these neighbourhoods.}
+    form: choice
+    many: true
+    question: 'For each point $x$ certain sets are called around $x$. Consider the rule: if $N$ is around $x$, then there
+      is a set $M$ around $x$ such that $N$ is around every point of $M$. In which cases does it hold?'
+    options:
+    - 'on the integers: the sets that contain $x$ and $x + 1$'
+    - 'on the integers: the sets that contain $x$ and all integers greater than $x$'
+    - 'on the real numbers: the sets that contain all $y$ with $x \le y < x + r$, for some $r > 0$'
+    - 'on the real numbers: the sets that contain $x$ and all but finitely many numbers'
+    - 'on the real numbers: the sets that contain all $y$ with $|y - x| \le 1$'
+    notes:
+    - Is $\lbrace 0, 1 \rbrace$ around $1$?
+    - ''
+    - ''
+    - ''
+    - Go to the point $x + 1$.
+    answer:
+    - 1
+    - 2
+    - 3
+    explanation: 'In the first case $\lbrace 0, 1 \rbrace$ is around $0$. A set $M$ around $0$ contains $1$, but $\lbrace
+      0, 1 \rbrace$ is not around $1$. In the last case all $y$ with $|y| \le 1$ form a set around $0$, but not around $1$.
+      In the second case let $M$ be all integers $y \ge x$: if $N$ contains them, it contains all integers from $y$ on.
+      In the third let $M$ be all $y$ with $x \le y < x + r$, for an $r$ that belongs to $N$. In the fourth take $M = N$.'
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/AllAround.lean
+      declaration: Arche.Drills.Items.AllAround.which_obey_the_fourth
+      scope: The fourth rule holds in the second, the third and the fourth case and fails in the first and the last. The
+        counterexamples {0, 1} and the set of all y with |y| at most 1 are checked as in the explanation, and so are the
+        sets M that it names in the three other cases.
+  - id: dev.top.nearness.axioms.all-around/shrinking-strip
+    marks: {purpose: once-is-enough, capability: apply, about: [top.nearness.axioms], needs: [], world: integers, load: 2,
+      belief: Whatever is left after one step has room around it.}
+    form: numbers
+    question: Say that a set of integers lies around $n$ if it contains $n - 1$, $n$ and $n + 1$. Begin with the set $\lbrace
+      0, 1, 2, \dots, 10 \rbrace$. Replace it by the set of all integers around which it lies. Then do the same with the
+      new set, and so on.
+    rows:
+    - How many elements has the set after one step?
+    - How many after two steps?
+    - After how many steps is the set empty for the first time?
+    answer:
+    - 9
+    - 7
+    - 6
+    explanation: 'Each step takes away one integer at each end: $11, 9, 7, 5, 3, 1$ and then $0$ elements. In a topological
+      space a set can shrink only once. The points of which a set $N$ is a neighbourhood form an open set $U$, and $U$ is
+      a neighbourhood of all of its points. So the second step changes nothing.'
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/AllAround.lean
+      declaration: Arche.Drills.Items.AllAround.shrinking_strip
+      scope: The set has 9 elements after one step, 7 after two, and 6 is the least number of steps after which it is empty;
+        the numbers of elements are 11, 9, 7, 5, 3, 1, 0. One step turns the integers from a to b into those from a + 1
+        to b - 1, for all a and b. In every topological space the points of which N is a neighbourhood form an open set,
+        and a second step changes nothing.
+- name: fit
+  title: Balls in balls
+  show: 2
+  place: after the statement on two distances
+  note: '*Look for the worst point.* A small ball of one kind has to fit into a given ball of the other kind. Look at the
+    rim of the small one: which of its points are farthest from the centre, measured with the other distance?'
+  items:
+  - id: dev.top.nearness.axioms.all-around/fitting-balls
+    marks: {purpose: two-distances, capability: apply, about: [top.nearness.metric-topology], needs: [plane-vectors], world: plane,
+      load: 2, belief: Distances with the same open sets have the same balls.}
+    form: numbers
+    question: For points of the plane or of space with real coordinates, let $e$ be the largest of the differences of their
+      coordinates, and let $d$ be the sum of these differences, all taken as numbers $\ge 0$. A ball of radius $r$ consists
+      of all points at a distance less than $r$ from its centre. All balls here have the centre $0$.
+    rows:
+    - 'In the plane: the largest $s$ such that the ball of radius $s$ for $e$ lies in the ball of radius $6$ for $d$'
+    - The same in space, with three coordinates
+    - 'In the plane: the largest $s$ such that the ball of radius $s$ for $d$ lies in the ball of radius $6$ for $e$'
+    answer:
+    - 3
+    - 2
+    - 6
+    explanation: In the plane, if both coordinates are less than $3$ in size, their sum is less than $6$. With a radius
+      $s > 3$ the point $(3, 3)$ lies in the ball for $e$, but $3 + 3 = 6$. In space there are three coordinates, and $s
+      = 2$. Conversely, if the sum is less than $6$, then each coordinate is. For $s > 6$ the point $(6, 0)$ does not fit.
+      So each kind of ball contains one of the other kind, and both distances have the same open sets.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/AllAround.lean
+      declaration: Arche.Drills.Items.AllAround.fitting_balls
+      scope: With real radii and balls around 0, the largest s are 3, 2 and 6. The points (3, 3) and (6, 0) are shown not
+        to fit for larger radii. Both functions are distances in the plane and in space, and in each of the two cases they
+        give the same open sets.
+  - id: dev.top.nearness.axioms.all-around/same-open-sets
+    marks: {purpose: two-distances, capability: recognise, about: [top.nearness.metric-topology], needs: [], world: real
+        line, load: 2, belief: 'If two distances have the same open sets, their values are nearly the same.'}
+    form: choice
+    many: true
+    question: Each of these is a distance on the real numbers. Which of them give the same open sets as $|x - y|$?
+    options:
+    - $2|x - y|$
+    - the smaller one of $|x - y|$ and $1$
+    - $1$ if $x \ne y$, and $0$ if $x = y$
+    - $|x^3 - y^3|$
+    - $1 + |x - y|$ if $x \ne y$, and $0$ if $x = y$
+    notes:
+    - ''
+    - ''
+    - Which points lie in the ball of radius $1$?
+    - ''
+    - Which points lie in the ball of radius $1$?
+    answer:
+    - 0
+    - 1
+    - 3
+    explanation: For the first, the ball of radius $r$ is the usual one of radius $\tfrac r2$. For the second, balls of
+      radius at most $1$ are the usual ones. For the third and the last, the ball of radius $1$ around $x$ contains only
+      $x$, so every set is open. In the fourth case $x^3$ is near $a^3$ exactly if $x$ is near $a$, since $t \mapsto t^3$
+      and its inverse, the third root, are continuous.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/AllAround.lean
+      declaration: Arche.Drills.Items.AllAround.same_open_sets
+      scope: All five functions are proved to be distances on the real numbers. The first, the second and the fourth give
+        the same open sets as |x - y|, the third and the fifth do not, since every set is open for them. The balls named
+        in the explanation are computed, and x^3 is near a^3 exactly if x is near a.
+- name: where
+  title: Continuous where?
+  show: 2
+  place: after the proof on continuity at every point
+  note: '*Two formulas, one point.* Near every number there are numbers of both kinds. Ask at which points the two formulas
+    tell the same story.'
+  items:
+  - id: dev.top.nearness.axioms.all-around/continuous-at-how-many
+    marks: {purpose: continuity-at-a-point, capability: apply, about: [top.nearness.at-a-point], needs: [], world: real
+        line, load: 2, belief: A function that jumps somewhere near every point is nowhere continuous.}
+    form: numbers
+    question: Let $f(x) = x^2$ if $x$ is a fraction, and let $f(x) = c$ if $x$ is a real number that is not a fraction.
+      At how many points is $f$ continuous?
+    rows:
+    - For $c = 1$
+    - For $c = 0$
+    - For $c = -1$
+    answer:
+    - 2
+    - 1
+    - 0
+    explanation: Let $a$ be a point. Near $a$ there are fractions, where the values come near $a^2$, and other numbers,
+      where the value is $c$. So $f$ can be continuous at $a$ only if $a^2 = c$. And if $a^2 = c$, then all values near
+      $a$ are near $c$, and $f(a) = c$ in both cases. The equation $a^2 = 1$ has two solutions, $a^2 = 0$ has one, and $a^2
+      = -1$ has none.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/AllAround.lean
+      declaration: Arche.Drills.Items.AllAround.continuous_at_how_many
+      scope: For every real c the function is continuous at a, in the sense of neighbourhoods, if and only if a^2 = c. So
+        the numbers of points are 2, 1 and 0 for c = 1, 0 and -1, and the points are 1 and -1, then 0, then none.
+  - id: dev.top.nearness.axioms.all-around/open-preimage
+    marks: {purpose: continuity-at-a-point, capability: explain, about: [top.nearness.at-a-point], needs: [], world: real
+        line, load: 2, belief: Continuity at a point means that open sets around the value come from open sets.}
+    form: yesno
+    question: A function $f$ from the real numbers to the real numbers is continuous at $0$. Let $V$ be an open interval
+      that contains $f(0)$. Must the set of all $x$ with $f(x) \in V$ be open?
+    answer: false
+    explanation: It must be a neighbourhood of $0$, and it can be bad elsewhere. Let $f(x) = 0$ for $x \le 1$ and $f(x)
+      = 5$ for $x > 1$. This function is continuous at $0$. For the interval of all $y$ with $-1 < y < 1$ one gets all $x
+      \le 1$, and this set is not open. It is a neighbourhood of $0$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/AllAround.lean
+      declaration: Arche.Drills.Items.AllAround.open_preimage
+      scope: 'It is not true that for every function continuous at 0 and every open interval V around f(0) the points sent
+        into V form an open set. The function of the explanation is the counterexample: it is continuous at 0, and all x
+        at most 1 are sent between -1 and 1, which is not an open set but a neighbourhood of 0. For every such function
+        and interval the set is a neighbourhood of 0.'

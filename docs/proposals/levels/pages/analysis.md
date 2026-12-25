@@ -353,7 +353,7 @@ When the step brings any two points closer by one common factor below 1, and not
    - *Leads to* [What if points come closer and closer, and there is nothing where they should meet?](#nearness): Fixed points can tell whether a space is complete. What else does completeness say, and how does one decide it?
    - *Leads to* [When does a law of change fix the future?](#contraction): A map of functions may need many steps before it brings them closer, and then a power of it is a contraction.
    - *Leads to* [Why has a real symmetric matrix an orthonormal basis of eigenvectors?](linear.md#spectral): There too one looks at an extreme point, which exists because a set is compact, and shows that it is special.
-3. **How does Newton's method find a root?** 3 atoms.
+3. **How does Newton's method find a root?** **Exists:** `dev.ana.deriv.newton.what-was-dropped`. 3 atoms.
    - *Answer:* It replaces the curve by its tangent and solves that instead. Near a zero with nonzero derivative the new error is at most a constant times the square of the old one, so the number of correct digits roughly doubles. A start that is not near may lead elsewhere or nowhere. For a quadratic polynomial over the complex numbers one can say which start leads where.
    - *Opening:* To find $\sqrt2$, take the mean of $x$ and $\frac2x$, and repeat. From 1 you get $\frac32$, then $\frac{17}{12}$, then $\frac{577}{408}$, whose square is off by less than 0.00001.
    - *Afterwards the reader can* carry out the method and bound its error
@@ -361,6 +361,9 @@ When the step brings any two points closer by one common factor below 1, and not
    - *Afterwards the reader can* find a coordinate in which the method for a quadratic polynomial is squaring
    - *Afterwards the reader can* lift a simple root from one modulus $p$ to all powers of $p$
    - *Needs* [When does repeating a step lead to a solution?](#contraction): What a fixed factor gives, so that one sees what squaring the error adds.
+   - *Leads to* [What is a $p$-adic number?](numbers.md#hasse): The walk from 3 closes in on a square root of 2 modulo all powers of 7. What kind of number is that?
+   - *Leads to* [How many theorems is one contraction?](#contraction): If one keeps the slope of the starting point, the step becomes a contraction.
+   - *Leads to* [What inside a ring shows that it is a product?](rings.md#split-ring): The last problem finds numbers that equal their own square, modulo powers of 10.
    - *For the writer:* The last statement measures nearness by powers of a prime. Say so before using it, and give one worked case, such as a square root of 2 modulo powers of 7.
 4. **When does a law of change fix the future?** 6 atoms.
    - *Answer:* When the speed is continuous and depends on the place at most in proportion: $|F(t,x) - F(t,y)| \le L|x - y|$. Then a start has one future, for a time that one can name, and two futures part at most exponentially. If the speed is only continuous, there is a future, but there may be many.

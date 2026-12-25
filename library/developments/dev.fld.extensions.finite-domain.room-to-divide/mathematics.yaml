@@ -1,0 +1,120 @@
+# The mathematics that the reading states in its own prose and that no atom holds, with its certificates (R16).
+- id: m1
+  place: The opening
+  claim: 1/(1+√2) = √2-1, (1+√2+√3)(1+√2-√3) = 2√2, and 1/(1+√2+√3) = (2+√2-√6)/4. The numbers w+x√2+y√3+z√6 with rational w,x,y,z are closed under sums
+    and products, and for each of them except 0 the inverse has this form too, in particular for 3-√2+5√3-7√6.
+  lean:
+    path: lean/Arche/Developments/RoomToDivide/Claim1.lean
+    declaration: Arche.Developments.RoomToDivide.Claim1.certificate
+    scope: All parts of the claim, for real numbers. That inverses exist is taken from the theorem on rings of finite dimension without zero divisors, as
+      in the reading; the number 3-√2+5√3-7√6 is also shown to be different from 0.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m2
+  place: '"What the rational numbers see"'
+  claim: The map a+b√2 -> a+b√3 (a, b rational) is well defined and a bijection between the two sets of numbers that respects sums and rational multiples.
+    Some a+b√2 has the square 2, and no a+b√3 with rational a, b has the square 2.
+  lean:
+    path: lean/Arche/Developments/RoomToDivide/Claim2.lean
+    declaration: Arche.Developments.RoomToDivide.Claim2.certificate
+    scope: 'All parts of the claim. The map is given by its values: a+b√2 goes to a+b√3 for all rational a and b, so it does not depend on the description.'
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m3
+  place: The pause after "Room to divide"
+  claim: 'For a field K: multiplication by X on K[X] is injective and linear and does not reach 1. Multiplication by (1,0) on K×K sends (v,w) to (v,0),
+    is not injective and does not reach (1,1). K×K has dimension 2 over K, embedded by c -> (c,c), and (1,0)(0,1) = 0. K[X] has no finite basis.'
+  lean:
+    path: lean/Arche/Developments/RoomToDivide/Claim3.lean
+    declaration: Arche.Developments.RoomToDivide.Claim3.certificate
+    scope: All parts of the claim, for every field K. That K[X] has no finite basis is proved for bases indexed by any finite set.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m4
+  place: The margin note "The same idea with counting"
+  claim: A finite commutative ring in which 1 ≠ 0 and in which a product is 0 only if a factor is 0 is a field.
+  lean:
+    path: lean/Arche/Developments/RoomToDivide/Claim4.lean
+    declaration: Arche.Developments.RoomToDivide.Claim4.certificate
+    scope: The whole claim, for every finite commutative ring, with the counting argument of the note.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m5
+  place: '"Where nothing can be halved"'
+  claim: Let F be a field with the four different elements 0, 1, w, w+1, where 1+1 = 0 and w² = w+1. Such a field exists. Multiplication by w sends 1 to
+    w, w to w+1, w+1 to 1. The sum of any two different ones among 1, w, w+1 is the third. The squares of 0, 1, w, w+1 are 0, 1, w+1, w, so only 0 and 1
+    have a square in {0,1}. 1, w is a basis over the field {0,1}, and there is no s in F with s² in {0,1} such that {0,1} and s generate F.
+  lean:
+    path: lean/Arche/Developments/RoomToDivide/Claim5.lean
+    declaration: Arche.Developments.RoomToDivide.Claim5.certificate
+    scope: All parts of the claim, for every field with four such elements; the field {0,1} is a subfield of it. That such a field exists is shown with
+      the polynomials over Z/2 modulo X²+X+1. That there is only one up to renaming is not claimed.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m6
+  place: The problem "Numbers as matrices"
+  claim: For rational a, b, the matrix of multiplication by a+b√2 on Q(√2) in the basis 1, √2 is ((a, 2b), (b, a)). These matrices are closed under products
+    and commute, the product belonging to the product of the numbers, and each of them except 0 is invertible with an inverse of this kind. a²-2b² ≠ 0 for
+    rational a, b not both 0. The square of the matrix with a = 0, b = 1 is twice the identity.
+  lean:
+    path: lean/Arche/Developments/RoomToDivide/Claim6.lean
+    declaration: Arche.Developments.RoomToDivide.Claim6.certificate
+    scope: All parts of the claim, with Q(√2) as the smallest field that contains Q and √2, shown to consist of the numbers a+b√2. Products, commuting and
+      inverses are carried over from the numbers, as in the solution. The determinant is also shown to be a²-2b².
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m7
+  place: The problem "How many elements can a finite field have?"
+  claim: If L is a finite field and K a subfield with q elements, L has q^n elements with n = [L:K]. No field with 8 elements has a subfield with 4 elements.
+    In a finite field the least m > 0 for which m ones have the sum 0 is a prime number, the sums of ones form a subfield with m elements, and the number
+    of elements of the field is a power of m. No field has exactly 6 elements.
+  lean:
+    path: lean/Arche/Developments/RoomToDivide/Claim7.lean
+    declaration: Arche.Developments.RoomToDivide.Claim7.certificate
+    scope: All parts of the claim, for every finite field and every subfield. It is not claimed that a field with a given prime power of elements exists.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m8
+  place: '"The inverse, worked out" and "Coordinates of coordinates"'
+  claim: For a = 1+√2+√3 the four products a·1, a·√2, a·√3, a·√6 are those given. For rational w,x,y,z the equation a(w+x√2+y√3+z√6) = 1 holds exactly when
+    w+2x+3y = 1, w+x+3z = 0, w+y+2z = 0, x+y+z = 0, and the only solution is 1/2, 1/4, 0, -1/4. √3 does not lie in Q(√2), and 1, √2, √3, √6 is a basis of
+    Q(√2,√3) over Q.
+  lean:
+    path: lean/Arche/Lessons/First/W7Extensions/FourNumbers.lean
+    declaration: Arche.Lessons.First.W7Extensions.FourNumbers.four_numbers
+    scope: The certificate of the example on four numbers, which is used here as it stands. It proves the bases of the two steps and of the whole, the four
+      products, the equivalence of the equation with the system, and its only solution.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer

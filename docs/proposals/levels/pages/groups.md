@@ -1832,19 +1832,6 @@ Few, because turns are held together by the points that they fix. Take one point
    - *Leads to* [Which groups have a given cyclic quotient and a given abelian kernel?](#cocycle): Which groups have the shifts as a normal subgroup and a reflection as the quotient? The theorem on cyclic quotients answers with the shifts that the reflection fixes, divided by those of the form $a+\sigma a$. This group has two elements if the shifts have a basis along and across the mirror, which gives pm and pg. It has one element if the reflection exchanges two basis shifts, which gives cm.
    - *Leads to* [What does a section fail by?](#cocycle): The footprints show that a quotient need not sit inside the group.
    - *For the writer:* The page must keep apart what is proved and what is quoted. Say it at the start and at the end. The table of the seventeen groups is quoted from the literature. Eight of them are proved in the library. This page proves the three with one reflection, and of the five without reflections it shows how a shortest shift and its image make a basis. The wrong turn is that every pattern group contains its point group, as it is true for turns. The footprints refute it. The square of each element that turns the plane over is a shift along the row by twice an odd number of steps, so never the identity. Introduce the words point group and linear part again in a line. Of the long proof show only the part on one reflection. The reflection acts on the shifts in one of two ways, and in the first it can be lifted with order two or not. Picture: three small patterns with only their mirrors drawn. The glides are left to the closing problem. Close with x.grp.centres.hidden-glides.
-1. **What are the motions of a space?** 9 atoms.
-   - *Needs, traced:* [Which finite groups lie on a circle?](#rotations)
-2. **Which finite groups turn a sphere?** 9 atoms.
-   - *Needs, traced:* [What does a prime see of a group action?](#fixed-points) · [What does an isomorphism keep?](#homs)
-3. **Which rotations can a lattice have?** 4 atoms.
-   - *Needs, traced:* [Which symmetries does a group make by itself?](#aut) · [Why are characters orthogonal?](#characters) · [Why has a cyclic group one subgroup for each divisor?](#cyclic) · [What does a determinant say where one cannot divide?](linear.md#determinant) · [Why do all the cosets of a subgroup have the same size?](#fibres) · [How many invertible matrices are there?](#gl) · [What does an isomorphism keep?](#homs) · [Which subgroups are kernels?](#homs) · [When do the powers of an element come back?](#order-of-element) · [What are the motions of a space?](#rotations) · [Which finite groups lie on a circle?](#rotations) · [Which finite groups turn a sphere?](#rotations)
-4. **Which matrices turn a sphere, and why two for each turn?** 5 atoms.
-   - *Needs, traced:* [What does dividing out the kernel leave?](#homs) · [Which subgroups are kernels?](#homs) · [Which finite groups turn a sphere?](#rotations) · [Must something that reverses every turn undo itself?](#small-specimens) · [How does one recognise a subgroup?](#subgroups)
-5. **Which finite groups lie on a circle?** *(tangent)* 8 atoms.
-   - *Needs, traced:* [Why do all the cosets of a subgroup have the same size?](#fibres)
-6. **How many patterns can fill the plane?** 0 atoms.
-   - *Missing, statement:* The seventeen plane crystallographic groups up to isomorphism (with the point groups and the lattice types; classification proved for one point group in full). The library stops at the possible rotations.
-   - *Missing, statement:* Bieberbach's first theorem: a crystallographic group contains a lattice of translations of finite index. Turns a pattern into an extension; joins this inquiry to cocycles.
 
 <a id="reflections"></a>
 

@@ -1,0 +1,62 @@
+id: nt.spread.pairs.proof
+kind: proof
+cluster: nt-spread
+status: draft
+title: Fold the upper part over a prime
+gist: A prime between 2n and 4n folds the large numbers onto each other, and the small ones that remain are the
+  same problem again.
+body: |-
+  *The argument*
+
+  We use induction on $n$, and count the empty set of numbers for $n=0$ as divided into no pairs. Let $n\ge1$, and let the claim be true for all smaller values, $0$ included.
+
+  *Step 1.* There is an odd prime $p$ with $2n<p<4n$. By [[nt.primes.bertrand]], applied to $2n$, there is a prime $p$ with $2n<p\le4n$. Since $4n$ is not a prime, $p<4n$. Since $p>2$, it is odd.
+
+  *Step 2.* The numbers $k$ with $p-2n\le k\le2n$ are divided into pairs $\{k,p-k\}$ with the sum $p$. If $k$ lies in this range, so does $p-k$, and going twice from $k$ to $p-k$ leads back to $k$. No $k$ is equal to $p-k$, because $p$ is odd. Note that $p-2n\ge1$.
+
+  *Step 3.* The numbers $1,2,\ldots,p-2n-1$ that remain can be divided into pairs with prime sums. Their number $p-2n-1$ is even and at least $0$. It is smaller than $2n$ because $p<4n$. So it is $2m$ with $0\le m<n$, and the claim for $m$ applies. $\blacksquare$
+
+  *Remarks*
+
+  The proof is a method. For $2n=100$ it can begin with the prime $101$ and is finished at once. For $2n=24$ one can take $p=29$, which pairs $5,\ldots,24$, and then $p=5$ for the numbers $1,2,3,4$.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: nt.spread.pairs
+requires:
+- atom: nt.primes.bertrand
+  capability: apply
+  reason: There is a prime between 2n and 4n.
+parts:
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: There is an odd prime $p$ with $2n<p<4n$.
+  title: A prime to fold at
+- id: s2
+  output: The numbers $k$ with $p-2n\le k\le2n$ are divided into pairs $\{k,p-k\}$ with the sum $p$.
+  title: The upper part
+  after:
+  - s1
+- id: s3
+  output: The numbers $1,2,\ldots,p-2n-1$ that remain can be divided into pairs with prime sums.
+  title: The rest
+  after:
+  - s1
+  - s2
+techniques:
+- atom: tech.pair-off-with-an-involution
+  citation: The map that takes k to p minus k pairs the numbers and leaves none alone, because p is odd.
+  span:
+  - s2
+lean:
+  path: lean/Arche/Lessons/Next/N5Primes/Gaps.lean
+  declaration: Arche.Lessons.Next.N5Primes.Gaps.pairs
+  scope: 'For every n ≥ 1 there are n disjoint two-element sets with union {1, …, 2n} and prime sums. The proof
+    is the induction of the prose: a prime from the certified theorem of Bertrand, applied to 2n, the fold of the
+    upper part, and the smaller claim for the rest, 0 included. The divisions for n = 5 and n = 4 in the statement
+    and those for 2n = 100 and 2n = 24 in the remark are included.'

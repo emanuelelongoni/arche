@@ -437,3 +437,7 @@ import Arche.Drills.Items.NormalSubgroup
 import Arche.Drills.Claims.NormalSubgroup
 import Arche.Drills.Items.QuotientGroup
 import Arche.Drills.Claims.QuotientGroup
+import Arche.Drills.Items.OrderOfElement
+import Arche.Drills.Claims.OrderOfElement
+import Arche.Drills.Items.Group
+import Arche.Drills.Claims.Group

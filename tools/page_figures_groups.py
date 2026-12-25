@@ -95,6 +95,7 @@ with Fig("forced", 130) as f:
     f.text(50, 114, "_G_/_N_")
     f.text(206, 114, "_Q_")
     f.arrow(50, 36, 50, 100)
+    f.text(56, 78, "_g_ ↦ _gN_", "start", 12)
     f.arrow(56, 30, 204, 102, cut=(10, 12))
     f.arrow(66, 109, 200, 109, cut=(10, 12))
     f.text(140, 58, "_π_")
@@ -108,7 +109,8 @@ with Fig("wheretheyland", 150) as f:
             f.arrow(*at[a], *at[b])
         for i, p in at.items():
             f.dot(*p, "a" if i in (0, 2) else "c", 5.4)
-        f.text(at[0][0], 130, "0", size=12)
+        for i in at:
+            f.text(at[i][0], (130 if i in (0, 2) else 22), (str(i), ("(0,0)", "(0,1)", "(1,0)", "(1,1)")[i])[x > 100], size=11)
         f.text(x, 146, name, size=13)
 
 # ---- order of an element ----
@@ -135,7 +137,7 @@ with Fig("counted", 62) as f:
         if k % n == 0:
             f.text(128 + d * k, 50, str(k).replace("-", "−"), size=13)
 
-with Fig("tail", 74) as f:
+with Fig("runsinto", 74) as f:
     for i, x in enumerate((48, 118, 188)):
         f.dot(x, 48, "a" if i == 2 else "c", 5.4)
         f.text(x, 70, str(3 - i), size=13)
@@ -156,3 +158,23 @@ with Fig("halfturns", 120) as f:
         f.dot(*c, k, 5.4)
     for c in (p, q, s):
         f.dot(*c, "c", 4.6)
+
+# ---- group ----
+with Fig("mattress", 262) as f:
+    W, H = 26, 38                                    # half the width and length; the head is at the top
+    places = {"e": (70, 56), "r": (186, 56), "t": (70, 206), "s": (186, 206)}
+    corner = {"e": (-1, -1, "a"), "s": (1, 1, "a"), "r": (1, -1, "c"), "t": (-1, 1, "c")}
+    for a, (x, y) in places.items():
+        f.box(x - W, y - H, 2 * W, 2 * H, "wash" if corner[a][2] == "a" else "l", 6)
+        dx, dy, k = corner[a]
+        f.dot(x + dx * (W - 9), y + dy * (H - 9), k, 5)
+
+    def both(x, y, u, v):
+        f.arrow(x, y, u, v, cut=(0, 0))
+        f.arrow(u, v, x, y, cut=(0, 0))
+    both(102, 56, 154, 56), both(102, 206, 154, 206)          # roll
+    both(70, 100, 70, 162), both(186, 100, 186, 162)          # tip
+    both(103, 99, 153, 163)                                   # spin
+    f.text(128, 46, "_r_"), f.text(128, 226, "_r_")
+    f.text(56, 135, "_t_"), f.text(200, 135, "_t_")
+    f.text(142, 128, "_s_")

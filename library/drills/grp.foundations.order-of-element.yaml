@@ -7,8 +7,15 @@ piles:
     total is a multiple of the round, and then count the steps.'
   items:
   - id: grp.foundations.order-of-element/turns-in-degrees
-    marks: {purpose: find-the-order, capability: apply, about: [grp.foundations.order-of-element], needs: [], world: rotations,
-      load: 2, belief: 'The order of a turn is $360$ divided by the angle, or it is not defined.'}
+    marks:
+      purpose: find-the-order
+      capability: apply
+      about:
+      - grp.foundations.order-of-element
+      needs: []
+      world: rotations
+      load: 2
+      belief: The order of a turn is $360$ divided by the angle, or it is not defined.
     form: numbers
     question: A disc is turned by the same angle again and again. After how many of these turns does each of its points
       lie where it was, for the first time?
@@ -23,13 +30,22 @@ piles:
     explanation: 'One needs the least $k \ge 1$ for which $360$ divides $k$ times the angle. That is $360$ divided by the
       greatest common divisor of $360$ and the angle: $360/90$, $360/20$ and $360/12$.'
     lean:
-      status: open
+      status: certified
       path: lean/Arche/Drills/Items/OrderOfElement.lean
       declaration: Arche.Drills.Items.OrderOfElement.turns_in_degrees
-      scope: To be written.
+      scope: 'Proved for the points of the unit disc in the plane and a turn by any whole number a of degrees: all points
+        are back for the first time after 360/gcd(360, a) turns. This gives 4, 18 and 30, with the greatest common divisors
+        of the explanation.'
   - id: grp.foundations.order-of-element/another-bicycle
-    marks: {purpose: find-the-order, capability: apply, about: [grp.foundations.order-of-element], needs: [], world: Z/n,
-      load: 2, belief: It takes as many turns as the chain has links.}
+    marks:
+      purpose: find-the-order
+      capability: apply
+      about:
+      - grp.foundations.order-of-element
+      needs: []
+      world: Z/n
+      load: 2
+      belief: It takes as many turns as the chain has links.
     form: choice
     question: A bicycle chain has $112$ links, and the wheel at the pedals has $42$ teeth. One turn of the pedals moves
       the chain by $42$ links. After how many turns has the chain, for the first time, moved by a multiple of $112$ links?
@@ -42,13 +58,22 @@ piles:
     explanation: The greatest common divisor of $112$ and $42$ is $14$, and $112/14 = 8$. Then the chain has moved by $8
       \cdot 42 = 336 = 3 \cdot 112$ links, which is three times round.
     lean:
-      status: open
+      status: certified
       path: lean/Arche/Drills/Items/OrderOfElement.lean
       declaration: Arche.Drills.Items.OrderOfElement.another_bicycle
-      scope: To be written.
+      scope: 8 is the least k ≥ 1 for which 112 divides 42k, so the other three options are wrong. It is also the order
+        of 42 in ℤ/112, and the arithmetic of the explanation is proved. That the chain moves in this way is taken from
+        the question.
   - id: grp.foundations.order-of-element/one-thirteenth
-    marks: {purpose: find-the-order, capability: apply, about: [grp.foundations.order-of-element], needs: [remainders],
-      world: units, load: 2}
+    marks:
+      purpose: find-the-order
+      capability: apply
+      about:
+      - grp.foundations.order-of-element
+      needs:
+      - remainders
+      world: units
+      load: 2
     form: choice
     question: The digits of $\tfrac1{13}$ repeat in blocks. The shortest block has as many digits as the least $k \ge 1$
       for which $10^k$ leaves the remainder $1$ on division by $13$. You find that $10^3$ leaves the remainder $12$. How
@@ -59,35 +84,53 @@ piles:
     - $12$
     - $13$
     answer: 1
-    explanation: $12$ is $-1$ modulo $13$. So $10^6$ leaves $(-1)^2 = 1$, and the order divides $6$. It is not $1$, $2$
-      or $3$, for $10$, $10^2$ and $10^3$ leave $10$, $9$ and $12$. Indeed $\tfrac1{13} = 0.076923\,076923\dots$
+    explanation: $12$ is $-1$ modulo $13$. So $10^6$ leaves $(-1)^2 = 1$, and the least $k$ divides $6$. It is not $1$,
+      $2$ or $3$, for $10$, $10^2$ and $10^3$ leave $10$, $9$ and $12$. Indeed $\tfrac1{13} = 0.076923\,076923\dots$
     lean:
-      status: open
+      status: certified
       path: lean/Arche/Drills/Items/OrderOfElement.lean
       declaration: Arche.Drills.Items.OrderOfElement.one_thirteenth
-      scope: To be written.
+      scope: 6 is the least k ≥ 1 for which 10ᵏ leaves the remainder 1, so the other three options are wrong. The decimal
+        digits of 1/13, whose series is proved to have the sum 1/13, repeat in blocks of k from the first one on exactly
+        when 6 divides k, and the first six are 076923. The remainders named in the explanation are proved.
 - name: exponents
   title: What does one power tell?
   show: 4
-  note: '*The order divides.* From one equation one gets a list of candidates, never the order itself. A second equation,
-    or an inequality, makes the list shorter.'
+  note: '*The order divides.* From $g^k = e$ with $k > 1$ one gets a list of candidates, and not yet the order. A second
+    equation, or an inequality, may make the list shorter.'
   items:
   - id: grp.foundations.order-of-element/twelfth-power
-    marks: {purpose: read-an-exponent, capability: recognise, about: [grp.foundations.order-of-element, grp.foundations.exponent-divisibility-criterion],
-      needs: [], world: any, load: 1, belief: 'If $g^k = e$, then $k$ is the order.'}
+    marks:
+      purpose: read-an-exponent
+      capability: recognise
+      about:
+      - grp.foundations.order-of-element
+      - grp.foundations.exponent-divisibility-criterion
+      needs: []
+      world: any
+      load: 1
+      belief: If $g^k = e$, then $k$ is the order.
     form: yesno
     question: In some group $g^{12} = e$. Must $g$ have order $12$?
     answer: false
     explanation: The order divides $12$. It could be $1$, $2$, $3$, $4$, $6$ or $12$. The element $e$ itself satisfies the
       equation.
     lean:
-      status: open
+      status: certified
       path: lean/Arche/Drills/Items/OrderOfElement.lean
       declaration: Arche.Drills.Items.OrderOfElement.twelfth_power
-      scope: To be written.
+      scope: In every group g¹² = e gives an order that divides 12, and each of 1, 2, 3, 4, 6 and 12 occurs. So the order
+        need not be 12. The identity satisfies the equation and has order 1.
   - id: grp.foundations.order-of-element/two-exclusions
-    marks: {purpose: read-an-exponent, capability: apply, about: [grp.foundations.order-of-element, grp.foundations.exponent-divisibility-criterion],
-      needs: [], world: any, load: 2}
+    marks:
+      purpose: read-an-exponent
+      capability: apply
+      about:
+      - grp.foundations.order-of-element
+      - grp.foundations.exponent-divisibility-criterion
+      needs: []
+      world: any
+      load: 2
     form: choice
     question: In some group $g^{12} = e$, but $g^4 \ne e$ and $g^6 \ne e$. What is the order of $g$?
     options:
@@ -99,26 +142,42 @@ piles:
     explanation: It divides $12$. It does not divide $4$, which excludes $1, 2, 4$, and it does not divide $6$, which excludes
       $3$ and $6$ too. So $12$ is left. The numbers $4 = 12/3$ and $6 = 12/2$ belong to the two primes in $12$.
     lean:
-      status: open
+      status: certified
       path: lean/Arche/Drills/Items/OrderOfElement.lean
       declaration: Arche.Drills.Items.OrderOfElement.two_exclusions
-      scope: To be written.
+      scope: 'Proved for every group: the order is 12, and so neither 3 nor 24, and it is determined. Such elements exist.
+        The divisors that each inequality excludes, as the explanation names them, are proved to be excluded.'
   - id: grp.foundations.order-of-element/two-equations
-    marks: {purpose: read-an-exponent, capability: apply, about: [grp.foundations.order-of-element, grp.foundations.exponent-divisibility-criterion],
-      needs: [], world: any, load: 1}
+    marks:
+      purpose: read-an-exponent
+      capability: apply
+      about:
+      - grp.foundations.order-of-element
+      - grp.foundations.exponent-divisibility-criterion
+      needs: []
+      world: any
+      load: 1
     form: yesno
     question: In some group $g^{10} = e$ and $g^{21} = e$. Must $g = e$?
     answer: true
     explanation: 'The order divides $10$ and $21$, and these have no common divisor except $1$. Directly: $g = g^{21}\,(g^{10})^{-2}
       = e$.'
     lean:
-      status: open
+      status: certified
       path: lean/Arche/Drills/Items/OrderOfElement.lean
       declaration: Arche.Drills.Items.OrderOfElement.two_equations
-      scope: To be written.
+      scope: 'Proved for every group: the two equations force g = e, the order divides 10 and 21, which are coprime, and
+        the direct formula of the explanation holds for every g.'
   - id: grp.foundations.order-of-element/hundredth-power
-    marks: {purpose: read-an-exponent, capability: apply, about: [grp.foundations.order-of-element, grp.foundations.exponent-divisibility-criterion],
-      needs: [], world: any, load: 1}
+    marks:
+      purpose: read-an-exponent
+      capability: apply
+      about:
+      - grp.foundations.order-of-element
+      - grp.foundations.exponent-divisibility-criterion
+      needs: []
+      world: any
+      load: 1
     form: choice
     many: true
     question: An element $g$ has order $15$. Which of these are equal to $g^{100}$?
@@ -132,33 +191,52 @@ piles:
     - 3
     explanation: $100 = 6 \cdot 15 + 10$, so $g^{100} = g^{10}$. And $-5 = -15 + 10$, so $g^{-5}$ is the same element.
     lean:
-      status: open
+      status: certified
       path: lean/Arche/Drills/Items/OrderOfElement.lean
       declaration: Arche.Drills.Items.OrderOfElement.hundredth_power
-      scope: To be written.
+      scope: 'Proved for every element of order 15 in every group: g¹⁰⁰ equals g¹⁰ and g⁻⁵ and equals neither g⁵ nor e.
+        Such elements exist.'
 - name: together
   title: And the product?
   show: 3
-  note: '*First ask whether they commute.* Then ask whether the two orders have a common divisor. Only if the answers are
-    yes and no does the order of the product follow from the two orders.'
+  note: '*First ask whether they commute.* Then ask whether the two orders have a common divisor. If the answers are yes
+    and no, the order of the product is the product of the orders. Otherwise one mostly has to know more.'
   items:
   - id: grp.foundations.order-of-element/finite-times-finite
-    marks: {purpose: order-of-a-product, capability: recognise, about: [grp.foundations.order-of-element, grp.foundations.order-of-commuting-product],
-      needs: [], world: motions, load: 2, belief: Products of elements of finite order have finite order.}
+    marks:
+      purpose: order-of-a-product
+      capability: recognise
+      about:
+      - grp.foundations.order-of-element
+      - grp.foundations.order-of-commuting-product
+      needs: []
+      world: motions
+      load: 2
+      belief: Products of elements of finite order have finite order.
     form: yesno
     question: The elements $a$ and $b$ of a group have finite order. Must $ab$ have finite order?
     answer: false
     explanation: Let $a$ and $b$ be the half turns of the plane about two different points. Each has order $2$. One after
       the other they shift the plane, by twice the distance of the points, and a shift never comes back.
     lean:
-      status: open
+      status: certified
       path: lean/Arche/Drills/Items/OrderOfElement.lean
       declaration: Arche.Drills.Items.OrderOfElement.finite_times_finite
-      scope: To be written.
+      scope: The answer no is proved with the example of the explanation. For any two different points of the plane, the
+        two half turns have order 2, their product shifts every point by twice the distance of the points, and no positive
+        power of the product is the identity.
   - id: grp.foundations.order-of-element/six-and-ten
-    marks: {purpose: order-of-a-product, capability: apply, about: [grp.foundations.order-of-element, grp.foundations.order-of-commuting-product],
-      needs: [remainders], world: any, load: 3, belief: 'When two elements commute, the order of the product is the least
-        common multiple of the orders.'}
+    marks:
+      purpose: order-of-a-product
+      capability: apply
+      about:
+      - grp.foundations.order-of-element
+      - grp.foundations.order-of-commuting-product
+      needs:
+      - remainders
+      world: any
+      load: 3
+      belief: When two elements commute, the order of the product is the least common multiple of the orders.
     form: choice
     question: The elements $a$ and $b$ of a group commute, $a$ has order $6$ and $b$ has order $10$. Which orders can $ab$
       have?
@@ -173,19 +251,28 @@ piles:
       $k$. This leaves $15$ and $30$. Both occur: $5 + 3 = 8$ has order $15$ in $\mathbb{Z}/30$. In $\mathbb{Z}/6 \times
       \mathbb{Z}/10$ the product of $(1, 0)$ and $(0, 1)$ has order $30$.'
     lean:
-      status: open
+      status: certified
       path: lean/Arche/Drills/Items/OrderOfElement.lean
       declaration: Arche.Drills.Items.OrderOfElement.six_and_ten
-      scope: To be written.
+      scope: 'Proved for every group: the order of ab is 15 or 30, with each step of the explanation. Both occur, in the
+        two examples of the explanation. So the set of possible orders is {15, 30} and is none of the other three options.'
   - id: grp.foundations.order-of-element/seen-from-elsewhere
-    marks: {purpose: order-of-a-product, capability: explain, about: [grp.foundations.order-of-element, grp.foundations.order-of-commuting-product],
-      needs: [], world: any, load: 1}
+    marks:
+      purpose: order-of-a-product
+      capability: explain
+      about:
+      - grp.foundations.order-of-element
+      - grp.foundations.order-of-commuting-product
+      needs: []
+      world: any
+      load: 1
     form: yesno
     question: Let $a$ and $g$ be elements of a group. Must $gag^{-1}$ have the same order as $a$?
     answer: true
     explanation: 'The inner factors cancel: $(gag^{-1})^k = ga^kg^{-1}$. This is $e$ exactly when $a^k = e$.'
     lean:
-      status: open
+      status: certified
       path: lean/Arche/Drills/Items/OrderOfElement.lean
       declaration: Arche.Drills.Items.OrderOfElement.seen_from_elsewhere
-      scope: To be written.
+      scope: 'Proved for every group, finite or infinite: the two elements have the same exponents k with k-th power e,
+        hence the same order, and one has finite order exactly when the other has. The formula for the powers is proved.'

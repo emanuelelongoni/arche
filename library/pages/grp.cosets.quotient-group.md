@@ -43,7 +43,7 @@ neighbours:
     items:
       - atom: grp.foundations.eg-residues-under-addition
         name: The remainders modulo $n$
-        says: 'The group $\mathbb{Z}/n\mathbb{Z}$, from which the notation comes. The whole numbers are commutative, so there every subgroup may be divided out.'
+        says: 'The group $\mathbb{Z}/n\mathbb{Z}$. Addition of whole numbers is commutative, so there every subgroup may be divided out.'
       - atom: grp.solvable.abelianisation
         name: The abelianisation of $G$
         says: 'The quotient by the smallest normal subgroup that leaves something commutative.'
@@ -64,7 +64,7 @@ neighbours:
   confused:
     note: |-
       ![wheretheyland]
-      *Where the double lands.* In both groups $N$ is dark and has two elements, and so has the quotient. An arrow leads from each element outside $N$ to its double.
+      *Where the double lands.* On the left $\mathbb{Z}/4$, on the right $\mathbb{Z}/2 \times \mathbb{Z}/2$. In both, $N$ is dark. An arrow leads from each element outside $N$ to its double.
     items:
       - atom: grp.cosets.false-quotient-is-a-subgroup
         name: A subgroup of $G$
@@ -74,15 +74,15 @@ neighbours:
         says: '$N$ and $G/N$ do not determine $G$. For both $\mathbb{Z}/4$ and $\mathbb{Z}/2 \times \mathbb{Z}/2$ they can be two groups of two elements.'
       - atom: grp.cosets.order-in-quotient
         name: 'The order of $gN$, and the order of $g$'
-        says: The first is the least $k \ge 1$ with $g^k \in N$. If $g$ has finite order it divides the order of $g$, and it may be smaller.
+        says: The first is the least $k \ge 1$ with $g^k \in N$, and infinite if there is none. If $g$ has finite order, the order of $gN$ divides it, and may be smaller.
   next:
     items:
       - atom: grp.homs.quotient-universal-property
         name: Maps out of a quotient
-        says: They are the maps out of $G$ that send $N$ to $e$.
+        says: The homomorphisms that start at $G/N$ correspond to those that start at $G$ and send $N$ to $e$.
       - atom: grp.homs.correspondence
         name: Subgroups of a quotient
-        says: They are the subgroups of $G$ that contain $N$.
+        says: They correspond to the subgroups of $G$ that contain $N$.
       - atom: grp.homs.third-isomorphism
         name: A quotient of a quotient
         says: Forgetting in two steps is forgetting once.
@@ -104,19 +104,19 @@ Such an answer is as good as a number, for one can calculate with it. If the whe
 It is not quite as good as a number, though.
 
 :::write halve short | Half of it
-Between two photographs the wheel has made a quarter turn, whole turns not counted. In a third picture, taken after exactly twice that turn, where is the valve? And where was it when exactly half the turn had been made?
+Between two photographs the wheel has made a quarter turn, whole turns not counted. In a third picture, taken after exactly twice that turn, where is the valve? And can one say where it was when exactly half the turn had been made?
 +++ hint
 Try the answers $\tfrac14$ and $1\tfrac14$ for the turn. Double them, and halve them.
 +++
-Twice the turn is $\tfrac12$ or $2\tfrac12$ or $-1\tfrac12$. All these leave the valve at the bottom. Half the turn is $\tfrac18$ or $\tfrac58$. These differ by half a turn, and so there are two possible places, opposite each other. The question about the double has an answer, and the question about the half has none.
+Twice the turn is $\tfrac12$ or $2\tfrac12$ or $-1\tfrac12$. All these leave the valve at the bottom. Half the turn is $\tfrac18$ or $\tfrac58$. These differ by half a turn, and so there are two possible places, opposite each other. The question about the double has one answer. The question about the half has two, and nothing in the photographs decides between them.
 :::
 
 The turns are real numbers, and they form a group $G = \mathbb{R}$ under addition. What does not count is the subgroup $N = \mathbb{Z}$. “A quarter, whole turns not counted” is the coset $\tfrac14 + \mathbb{Z}$, the set of all the turns that it may have been. These cosets are the elements of the quotient group $\mathbb{R}/\mathbb{Z}$, one for each position of the wheel. So $G/N$ is what is left of $G$ when the elements of $N$ count as nothing.
 
-| The group $G$ | What counts as nothing | What one can still see | $G/N$ is a copy of |
+| The group $G$ | What counts as nothing | What one can still see | $G/N$ is isomorphic to |
 | --- | --- | --- | --- |
 | turns, $\mathbb{R}$ | whole turns, $\mathbb{Z}$ | the position of the wheel | the points of the circle, added by their angles |
-| hours, $\mathbb{Z}$ | half days, $12\mathbb{Z}$ | what the clock shows | the remainders modulo $12$ |
+| hours, $\mathbb{Z}$ | half days, $12\mathbb{Z}$ | what a dial with twelve hours shows | the remainders modulo $12$ |
 | invertible real $n \times n$ matrices, $n \ge 1$ | those with determinant $1$ | the determinant | the real numbers except $0$, multiplied |
 | functions on $\mathbb{R}$ with a continuous derivative, added | the constants | the derivative | the continuous functions, added |
 | permutations of $n \ge 2$ things | the even ones | even or odd | $\lbrace 1, -1 \rbrace$, multiplied |
@@ -133,11 +133,13 @@ The turns are real numbers, and they form a group $G = \mathbb{R}$ under additio
 
 There are three moves.
 
-*Calculate with members.* To multiply two cosets take a member of each. At the end ask one question: does the result lie in $N$? So a statement about $G/N$ is a statement about $G$ in which “$= e$” has become “$\in N$”. That $aN$ and $bN$ commute, for example, says that $aba^{-1}b^{-1} \in N$.
+*Calculate with members.* To multiply two cosets take a member of each. If you want to know whether the result is the identity, ask whether it lies in $N$. So a statement about $G/N$ is a statement about $G$ in which “$= e$” has become “$\in N$”. That $aN$ has order $2$, for example, says that $a^2 \in N$ and $a \notin N$.
 
-*Say what is left.* Which group is $G/N$? Look for a question about the elements of $G$ to which all members of a coset give the same answer, members of different cosets give different answers, and the answers multiply. In the table it stands in the third column: the determinant, the derivative, the side that is up. In other words, one looks for a homomorphism $f$ on $G$ with kernel $N$. Then $G/N$ is a copy of [the image of $f$](/atom/grp.homs.first-isomorphism).
+Take the moves of the tile, with the four turns as $N$. The four ways to turn it over make up the other coset. A move from this coset, followed by another one from it, is a turn, whichever two one takes. So this coset times itself is $N$. Now try it with a subgroup that is not normal: $H = \lbrace e, s \rbrace$, where $s$ turns the tile over. Let $r$ be a quarter turn. The coset $H$ has the members $e$ and $s$. But $er = r$ lies in $rH$, and $sr = r^{-1}s$ lies in $r^{-1}H$, which is another coset. The answer depends on the member. This is why $N$ has to be normal.
 
-*Leave the quotient.* A rule for elements of $G$ gives a rule for cosets only if it gives the same result for all members of a coset. For a homomorphism $f$ on $G$ this is easy to check: it suffices that $f$ sends every element of $N$ to $e$. For then $f(an) = f(a)f(n) = f(a)$. Doubling a turn passes this test, since twice a whole turn is a whole turn. Halving does not.
+*Say what is left.* Which group is $G/N$? Look for a question about the elements of $G$ to which all members of a coset give the same answer, members of different cosets give different answers, and the answer for $ab$ comes from those for $a$ and $b$ by the rule of the new group. In the table it stands in the third column: the determinant, the derivative, the side that is up. In other words, one looks for a homomorphism $f$ on $G$ with kernel $N$. Then $G/N$ is isomorphic to [the image of $f$](/atom/grp.homs.first-isomorphism).
+
+*Define a map on the quotient.* A rule for elements of $G$ gives a rule for cosets only if it gives the same result for all members of a coset. For a homomorphism $f$ on $G$ this is easy to check: it suffices that $f$ sends every element of $N$ to $e$. For then $f(an) = f(a)f(n) = f(a)$. The map that sends $x$ to the position after $2x$ turns passes this test, since twice a whole turn is a whole turn. The map that sends $x$ to the position after $\tfrac12x$ turns does not: it sends $1$ to half a turn.
 
 ::drills compute
 
@@ -149,13 +151,13 @@ There are three moves.
 You have a group $G$ and some elements that you would like to count as nothing. What do you want from the new group? Say it without the word *coset*.
 :::
 
-One wants a group $Q$ and a homomorphism $\pi : G \to Q$ that sends the elements of $N$ to $e$, and no others. For what one does not want is to lose more than one asked for. And $Q$ should have no elements besides those that come from $G$. These wishes leave no choice.
+Let $N$ be the set of these elements. One wants a group $Q$ and a homomorphism $\pi : G \to Q$ that sends the elements of $N$ to $e$, and no others. For what one does not want is to lose more than one asked for. And $Q$ should have no elements besides those that come from $G$. If $N$ is normal, then $g \mapsto gN$ fulfils them. And there is nothing else to choose from.
 
 :::claim forced | Whoever forgets just $N$ gets $G/N$
 Let $\pi : G \to Q$ be a homomorphism onto a group $Q$, with kernel $N$. Then $N$ is normal, and there is exactly one map $\varphi : G/N \to Q$ with $\varphi(gN) = \pi(g)$ for all $g \in G$. It is an isomorphism.
 +++
 If $n \in N$, then $\pi(gng^{-1}) = \pi(g)\,\pi(g)^{-1} = e$, so $N$ is normal. Next,
-$$\pi(a) = \pi(b) \iff \pi(a^{-1}b) = e \iff a^{-1}b \in N \iff aN = bN .$$
+$$\begin{aligned} \pi(a) = \pi(b) &\iff \pi(a^{-1}b) = e \\ &\iff a^{-1}b \in N \iff aN = bN . \end{aligned}$$
 Read from right to left, this says that $\varphi(gN) = \pi(g)$ does not depend on the member $g$. Read from left to right, it says that $\varphi$ takes different cosets to different elements. It reaches all of $Q$, because $\pi$ does. And $\varphi(aN \cdot bN) = \pi(ab) = \pi(a)\pi(b)$. There is no other such map, since every coset is some $gN$.
 :::
 
@@ -164,7 +166,7 @@ Read from right to left, this says that $\varphi(gN) = \pi(g)$ does not depend o
 Going down first and then across is the same as going straight to $Q$.
 :::
 
-So one need not believe in cosets to believe in $G/N$. They are one way to build it, and any other way leads to a copy. Here is what comes of some others.
+So one need not believe in cosets to believe in $G/N$. They are one way to build it, and any other construction that fulfils these wishes gives a copy. Here are some attempts. Not all of them fulfil the wishes.
 
 | What one might try | What happens |
 | --- | --- |
@@ -193,14 +195,14 @@ Half a turn and half a turn make nothing. What does $h$ say to that?
 No. Let $x = \tfrac12 + \mathbb{Z}$. Then $x + x = 0$ in $\mathbb{R}/\mathbb{Z}$. If $h$ is a homomorphism, then $h(x) + h(x) = h(x + x) = h(0) = 0$. But $h(x) + h(x)$ should be $x$, and $x$ is not $0$.
 :::
 
-:::write fractions proof | When there is nothing left to forget
+:::write fractions proof | Forgetting once is enough
 (a) Which elements of $\mathbb{R}/\mathbb{Z}$ have finite order? Show that they form a subgroup $T$. (b) Now let the elements of $T$ count as nothing as well. Which elements of $(\mathbb{R}/\mathbb{Z})/T$ have finite order?
 +++ hint
 That $x + \mathbb{Z}$ has finite order says something about $kx$ for some $k \ge 1$.
 +++ hint
 For (b): what lies in $T$ has finite order itself.
 +++
-(a) The element $x + \mathbb{Z}$ has finite order exactly when $kx \in \mathbb{Z}$ for some $k \ge 1$, that is, when $x$ is a fraction. Sums and differences of fractions are fractions. So $T = \mathbb{Q}/\mathbb{Z}$ is a subgroup.
+(a) The element $x + \mathbb{Z}$ has finite order exactly when $kx \in \mathbb{Z}$ for some $k \ge 1$, that is, when $x$ is a rational number. Sums and differences of rational numbers are rational. So $T = \mathbb{Q}/\mathbb{Z}$ is a subgroup.
 
 (b) Only the identity. Let $y$ be in $\mathbb{R}/\mathbb{Z}$, and suppose that the coset of $y$ has finite order. Then $ky \in T$ for some $k \ge 1$. So $m(ky) = 0$ for some $m \ge 1$, that is, $(mk)y = 0$. So $y$ itself has finite order. It lies in $T$, and its coset is the identity.
 

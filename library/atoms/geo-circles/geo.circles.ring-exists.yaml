@@ -1,0 +1,26 @@
+id: geo.circles.ring-exists
+kind: statement
+cluster: geo-circles
+status: draft
+title: When six balls fit around three
+gist: A ring of six balls around three touching balls exists if and only if the three balls are not all equal.
+body: |-
+  Let $A,B,C$ be three balls in $\mathbb R^3$ with the radii $a,b,c$, each two of which touch from outside. Let
+  $$S=\frac1a+\frac1b+\frac1c,\qquad\Sigma=\frac1{ab}+\frac1{bc}+\frac1{ca}.$$
+
+  (a) If balls $S_0,\dots,S_5$ form a ring as in [[geo.circles.six-balls]], there is an angle $\varphi$ such that $S_j$ has the radius $s_j$ with
+  $$\frac1{s_j}=S+2\sqrt\Sigma\,\cos(\varphi+60^\circ\cdot j)\qquad(0\le j\le5).$$
+
+  (b) There is such a ring if and only if $a,b,c$ are not all equal.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: geo.circles.six-balls
+  capability: read
+  reason: It says what a ring is and that it closes after six balls.
+relations:
+- relation: illuminates
+  target: geo.circles.six-balls
+  reason: That theorem begins with a ring, and here one learns whether there is one.

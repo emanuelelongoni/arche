@@ -1,0 +1,71 @@
+id: geo.circles.ring-exists.proof
+kind: proof
+cluster: geo-circles
+status: draft
+title: The smallest of six curvatures
+gist: The curvatures of the possible balls run like a cosine around a circle, and the six of a ring are all positive
+  for some start unless the three balls are equal.
+body: |-
+  *The idea*
+
+  The vectors of a ring always exist. The question is only whether all six belong to balls, that is, whether their first entries are positive.
+
+  *The argument*
+
+  We use the space $F$, the vectors $v_1,v_2,v_3$ of $A,B,C$, the sum $n$ and the Euclidean plane $W$ of [[geo.circles.six-balls.proof]]. Let $k_1,k_2,k_3$ be the curvatures $\frac1a,\frac1b,\frac1c$.
+
+  *Step 1.* The balls that touch $A$, $B$ and $C$ from outside belong to the vectors $n+t$ with $t\in W$, $\langle t,t\rangle=4$ and a positive first entry. In the proof of the theorem we saw that such a ball has a vector $n+t$ with $\langle t,t\rangle=4$, and the first entry is positive, because it is the curvature. Conversely let $u=n+t$ have these properties. Then $\langle u,u\rangle=-3+4=1$ and $\langle u,v_i\rangle=-1$. If $u=(k,w,m)$ with $k>0$, then $|w|^2-km=1$, so $u$ is the vector of the ball with the radius $\frac1k$ and the centre $\frac1kw$.
+
+  *Step 2.* There is a vector $q\in W$ with $\langle q,q\rangle=\frac\Sigma4$ such that the first entry of $n+t$ is $S-2\langle t,q\rangle$ for all $t\in W$. Let $e=(0,0,1)\in F$. The first entry of a vector $x$ is $-2\langle x,e\rangle$, and $\langle e,e\rangle=0$. Let $p=\frac14\sum_i(S-k_i)v_i$. As $\langle v_i,v_i\rangle=1$ and $\langle v_i,v_j\rangle=-1$ for $i\ne j$, we have
+  $$\langle p,v_j\rangle=\tfrac14\Bigl(2(S-k_j)-\sum_i(S-k_i)\Bigr)=\tfrac14\bigl(2S-2k_j-2S\bigr)=-\tfrac12k_j=\langle e,v_j\rangle .$$
+  So $q=e-p$ lies in $W$. As $p$ is a combination of the $v_i$, it is orthogonal to $q$, and so $\langle q,q\rangle=\langle e,e\rangle-\langle p,p\rangle=-\langle p,p\rangle$. And
+  $$\langle p,p\rangle=\tfrac14\sum_i(S-k_i)\cdot\bigl(-\tfrac12k_i\bigr)=-\tfrac18\Bigl(S^2-\sum_ik_i^2\Bigr)=-\tfrac14\Sigma .$$
+  The first entry of $n$ is $S$, and that of $t\in W$ is $-2\langle t,e\rangle=-2\langle t,q\rangle$.
+
+  *Step 3.* Part (a) holds. For $t\in W$ of the length $2$ the number $-2\langle t,q\rangle$ is $2\sqrt\Sigma\cos\varphi$, where $\varphi$ is the angle from $-q$ to $t$ in the plane $W$. In a ring the vectors $t_j$ are turned by $60^\circ$ in each step, always in the same direction. Measure the angles in this direction.
+
+  *Step 4.* Part (b) holds. By the first step and the converse of the calculation in Step 3 of [[geo.circles.six-balls.proof]], six vectors $t_0,\dots,t_5$ of the length $2$ in $W$, each turned by $60^\circ$ from the one before, give a ring exactly if the six numbers in (a) are positive. The smallest of six cosines $\cos(\varphi+60^\circ j)$ is at most $-\frac{\sqrt3}2$, because one of the six angles differs from $180^\circ$ by at most $30^\circ$. For $\varphi=30^\circ$ it is equal to $-\frac{\sqrt3}2$. So there is a ring exactly if $S>\sqrt{3\Sigma}$. And
+  $$S^2-3\Sigma=\tfrac12\bigl((k_1-k_2)^2+(k_2-k_3)^2+(k_3-k_1)^2\bigr)$$
+  is positive if the three curvatures are not all equal, and $0$ if they are. $\blacksquare$
+
+  *Remarks*
+
+  For three equal balls the best start gives $S+2\sqrt\Sigma\cos150^\circ=0$. Then two neighbours in the ring are planes, and the other four are balls between them.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: geo.circles.ring-exists
+requires:
+- atom: geo.circles.six-balls.proof
+  capability: apply
+  reason: The balls that touch all three are vectors on a circle in a plane.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: The balls that touch $A$, $B$ and $C$ from outside belong to the vectors $n+t$ with $t\in W$, $\langle
+    t,t\rangle=4$ and a positive first entry.
+  title: Which vectors are balls
+- id: s2
+  output: There is a vector $q\in W$ with $\langle q,q\rangle=\frac\Sigma4$ such that the first entry of $n+t$ is
+    $S-2\langle t,q\rangle$ for all $t\in W$.
+  title: The first entry on the plane
+  after:
+  - s1
+- id: s3
+  output: Part (a) holds.
+  title: The formula for a ring
+  after:
+  - s2
+- id: s4
+  output: Part (b) holds.
+  title: The six curvatures
+  after:
+  - s1
+  - s3

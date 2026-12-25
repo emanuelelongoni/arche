@@ -25,6 +25,10 @@ body: |-
   *Step 6.* (iii) implies (ii). Let $\mu$ be a complex number with $\mu^2=\kappa$. The matrix $D$ with the diagonal $(\mu,\bar\mu)$ is special and belongs to $z\mapsto\kappa z$, because $\bar\mu=\frac1\mu$. If $p\in\mathbb C$, let $U$ be the special matrix with the rows $\frac1{\sqrt{1+|p|^2}}(p,-1)$ and $\frac1{\sqrt{1+|p|^2}}(1,\bar p)$. Its map $u$ sends $\infty$ to $p$ and $0$ to $-\frac1{\bar p}$. So $u^{-1}\circ f\circ u$ fixes $0$ and $\infty$, and it is $z\mapsto\kappa z$ or $z\mapsto\frac1\kappa z$. In both cases it has a special matrix, and so has $f$. If $p=\infty$, take $p=0$ instead.
 
   *Step 7.* Every rotation occurs, and only once. The map $z\mapsto e^{i\theta}z$ belongs to the rotation by $\theta$ about the vertical axis. For any axis choose $u$ as in the sixth step, where $p$ belongs to one of its points. By the fourth step $u$ belongs to a rotation $R$ or to the identity. It carries the vertical axis to the given one. So $u\circ(z\mapsto e^{i\theta}z)\circ u^{-1}$ belongs to the rotation by $\theta$ about the given axis. Different maps $f$ belong to different maps $F$, because $\varphi$ is a bijection. $\blacksquare$
+
+  *Remarks*
+
+  The angle can be read from the matrix. The special matrix in (ii) has the determinant $1$ and the eigenvalues $\mu$ and $\bar\mu$ with $|\mu|=1$, and $\kappa$ is $\mu^2$ or $\bar\mu^2$. So a rotation by the angle $\theta$ has $a+\bar a=2\cos\frac\theta2$ or $a+\bar a=-2\cos\frac\theta2$. Both signs occur, since $(-a,-b)$ gives the same map.
 source:
   path: docs/commissions/next-designs/README.md
   original: true
@@ -40,6 +44,8 @@ requires:
 parts:
 - id: argument
   title: The argument
+- id: remarks
+  title: Remarks
 steps:
 - id: s1
   output: We have $\varphi(-P)=A(\varphi(P))$ for $P\in S$.

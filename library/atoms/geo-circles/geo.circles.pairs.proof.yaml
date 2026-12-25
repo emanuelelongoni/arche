@@ -16,7 +16,7 @@ body: |-
 
   Lines with the vectors $(0,w,m)$ and $(0,w',m')$ have the number $|\operatorname{Re}(w\bar w')|$, and this is $|\cos\theta|$ for the angle $\theta$ between them. If the lines cross, a shift and a turn carry $K_1$ to $L_1$ and the point of intersection to the other one. The second line makes the same angle with the first in both pairs, so the two second lines are equal or mirror images in $L_1$. In the second case use the reflection in $L_1$ too. Two parallel lines are carried to two parallel lines by a stretching, a turn and a shift. For two circles with one centre and the quotient $\rho$ of the radii the number is $\frac12(\rho+\frac1\rho)$. It determines $\rho$ up to $\rho\mapsto\frac1\rho$. The inversion in the circle with the same centre and the radius $\sqrt{RR'}$ exchanges the circles with the radii $R$ and $R'$. So we may assume that the quotients agree, and then a stretching and a shift are enough.
 
-  *Step 4.* The two formulas hold. The first is part (b) of [[geo.inversion.touching]]. If the circles cross, an inversion around a common point turns them into lines that cross at the same angle, and for lines the number is $|\cos\theta|$. $\blacksquare$
+  *Step 4.* The two formulas hold. The first is part (b) of [[geo.inversion.touching]]. If the circles cross, an inversion around a common point turns them into lines that cross at the same angle by [[geo.inversion.circles]] (e), and for lines the number is $|\cos\theta|$. $\blacksquare$
 source:
   path: docs/commissions/next-designs/README.md
   original: true
@@ -29,6 +29,9 @@ requires:
 - atom: geo.inversion.coaxal
   capability: apply
   reason: An inversion brings each pair to one of three forms.
+- atom: geo.inversion.circles
+  capability: apply
+  reason: Inversions keep the size of angles.
 parts:
 - id: argument
   title: The argument

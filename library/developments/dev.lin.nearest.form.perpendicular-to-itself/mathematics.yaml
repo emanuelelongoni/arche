@@ -1,0 +1,76 @@
+# The mathematics that the reading states in its own prose and that no atom holds, with its certificates (R16).
+- id: m1
+  place: The opening
+  claim: On the lists of length two over the field with two elements with the form x1y1+x2y2, the lists perpendicular to (1,1) are exactly (0,0) and (1,1).
+    For a subspace with 4 lists of the lists of length 5, exactly 8 of the 32 lists are perpendicular to all of it.
+  lean:
+    path: lean/Arche/Developments/PerpToItself/Claim1.lean
+    declaration: Arche.Developments.PerpToItself.Claim1.certificate
+    scope: The whole claim. The second part is proved for every subspace with 4 lists, and that such subspaces exist is shown too. It is also proved that
+      the line of (1,1) is its own perpendicular line.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m2
+  place: '"A number for two vectors"'
+  claim: For the form x1y2+x2y1 on the real plane the vectors perpendicular to a vector (a,b) other than 0 are exactly the multiples of (a,-b). In the basis
+    (1,1), (1,-1) the Gram matrix of this form is the diagonal matrix with 2, -2.
+  lean:
+    path: lean/Arche/Developments/PerpToItself/Claim2.lean
+    declaration: Arche.Developments.PerpToItself.Claim2.certificate
+    scope: The whole claim, over the real numbers. It is also proved that in the coordinates of the new basis the form is 2x1y1 - 2x2y2.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m3
+  place: '"How large is the perpendicular space?"'
+  claim: Let b be a nondegenerate symmetric or alternating bilinear form on a space V of finite dimension over a field. The map that sends v to b(v, .)
+    is a bijective linear map from V to the dual space, and it maps the perpendicular space of a subspace U onto the annihilator of U.
+  lean:
+    path: lean/Arche/Developments/PerpToItself/Claim3.lean
+    declaration: Arche.Developments.PerpToItself.Claim3.certificate
+    scope: The whole claim, over every field and in every finite dimension. Nondegenerate means that only the zero vector is perpendicular to everything.
+      That the form is symmetric or alternating is assumed as in the claim, but the proof does not need it.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m4
+  place: The problem "Errors that betray themselves"
+  claim: Over the field with two elements let C be the space of the lists of length 7 that are perpendicular to h1 = 0001111, h2 = 0110011 and h3 = 1010101.
+    C has 16 lists. If c is in C and the place j (from 1 to 7) is changed, the products with h1, h2, h3 are the binary digits of j. The perpendicular space
+    of C is spanned by h1, h2, h3, has dimension 3 and is contained in C.
+  lean:
+    path: lean/Arche/Developments/PerpToItself/Claim4.lean
+    declaration: Arche.Developments.PerpToItself.Claim4.certificate
+    scope: The whole claim. The places 1 to 7 are numbered 0 to 6 in the theorem, so the number that the digits give there is j + 1. The digits are read
+      in the order h1, h2, h3, with the values 4, 2, 1.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m5
+  place: The problem "Where is a vector perpendicular to itself?"
+  claim: Let p be an odd prime. Modulo p there is (x,y) other than 0 with x^2+y^2 = 0 if and only if -1 is a square, and this holds for p = 5 and 13 but
+    not for 3 and 7. There are always x, y with x^2+y^2+1 = 0 modulo p. For real numbers x^2+y^2+z^2 = 0 only for 0, and (1,i) satisfies 1+i^2 = 0.
+  lean:
+    path: lean/Arche/Developments/PerpToItself/Claim5.lean
+    declaration: Arche.Developments.PerpToItself.Claim5.certificate
+    scope: The whole claim. The two statements modulo p hold for every odd prime p. For real numbers it is also proved, in every length, that only the zero
+      vector is perpendicular to itself.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer

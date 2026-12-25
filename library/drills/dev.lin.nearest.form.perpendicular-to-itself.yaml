@@ -1,0 +1,211 @@
+owner: dev.lin.nearest.form.perpendicular-to-itself
+piles:
+- name: forms
+  title: Bilinear, perpendicular
+  show: 2
+  place: before "A form is a table"
+  note: '*Keep one vector fixed.* Then the rest must be linear in the other. Try what happens if you multiply one vector
+    by $2$, and by $-1$. For perpendicular put the numbers in and see whether the result is $0$.'
+  items:
+  - id: dev.lin.nearest.form.perpendicular-to-itself/which-are-bilinear
+    marks: {purpose: recognising-bilinear-forms, capability: apply, about: [lin.nearest.form], needs: [], world: the real
+        plane, load: 1}
+    form: choice
+    many: true
+    question: For $x = (x_1, x_2)$ and $y = (y_1, y_2)$ in $\mathbb{R}^2$, which of these are bilinear, that is, linear
+      in $x$ for fixed $y$ and linear in $y$ for fixed $x$?
+    options:
+    - $x_1y_2$
+    - $x_1y_1 - 3x_2y_2$
+    - $x_1 + y_1$
+    - $x_1x_2y_1$
+    - $0$
+    - $|x_1y_1|$
+    answer:
+    - 0
+    - 1
+    - 4
+    explanation: The first two and the zero map are sums of terms $c\,x_iy_j$, and every such sum is bilinear. If one doubles
+      $y$, then $x_1 + y_1$ is not doubled in general. If one doubles $x$, then $x_1x_2y_1$ becomes four times as large.
+      And $|x_1y_1|$ does not change its sign if $x$ does.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/PerpToItself.lean
+      declaration: Arche.Drills.Items.PerpToItself.which_are_bilinear
+      scope: 'All six maps are decided. Every sum of terms c x_i y_j is bilinear, and the first two and the zero map are
+        such sums. What the explanation says about the other three is proved too: doubling y, doubling x, and the sign of
+        x.'
+  - id: dev.lin.nearest.form.perpendicular-to-itself/perpendicular-pairs
+    marks: {purpose: perpendicular-for-a-form, capability: apply, about: [lin.nearest.form], needs: [], world: the real
+        plane, load: 1, belief: 'Perpendicular vectors enclose a right angle in the drawing, for every form.'}
+    form: choice
+    many: true
+    question: On $\mathbb{R}^2$ take the form $b(x, y) = x_1y_1 - x_2y_2$, and call $x$ and $y$ perpendicular if $b(x, y)
+      = 0$. Which pairs are perpendicular?
+    options:
+    - $(1, 2)$ and $(1, -2)$
+    - $(1, 2)$ and $(2, 1)$
+    - $(1, 1)$ and $(1, 1)$
+    - $(1, 1)$ and $(1, -1)$
+    - $(1, 0)$ and $(0, 1)$
+    answer:
+    - 1
+    - 2
+    - 4
+    explanation: 'Put the numbers in: $1 \cdot 1 - 2 \cdot (-2) = 5$; $1 \cdot 2 - 2 \cdot 1 = 0$; $1 \cdot 1 - 1 \cdot
+      1 = 0$; $1 \cdot 1 - 1 \cdot (-1) = 2$; $1 \cdot 0 - 0 \cdot 1 = 0$. So $(1, 1)$ is perpendicular to itself, and not
+      to $(1, -1)$.'
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/PerpToItself.lean
+      declaration: Arche.Drills.Items.PerpToItself.perpendicular_pairs
+      scope: The five values are 5, 0, 0, 2, 0, so all five pairs are decided. The form is symmetric, so the order in a
+        pair does not matter.
+- name: gram
+  title: The table of a form
+  show: 2
+  place: before "How large is the perpendicular space?"
+  note: '*The entry in row $i$ and column $j$ is $b(e_i, e_j)$.* For a new basis put the new vectors into the form. Whether
+    only $0$ is perpendicular to everything can be read from the rank.'
+  items:
+  - id: dev.lin.nearest.form.perpendicular-to-itself/new-table
+    marks: {purpose: computing-a-gram-matrix, capability: apply, about: [lin.nearest.gram], needs: [], world: the standard
+        form, load: 1}
+    form: numbers
+    question: 'On $\mathbb{R}^2$ let $b(x, y) = x_1y_1 + x_2y_2$. Take the basis $f_1 = (1, 1)$, $f_2 = (1, 2)$ and the
+      table $G$ with the entries $b(f_i, f_j)$. Find:'
+    rows:
+    - $b(f_1, f_1)$
+    - $b(f_1, f_2)$
+    - $b(f_2, f_2)$
+    - $\det G$
+    answer:
+    - 2
+    - 3
+    - 5
+    - 1
+    explanation: $b(f_1, f_1) = 1 + 1$, $b(f_1, f_2) = 1 + 2$, $b(f_2, f_2) = 1 + 4$. So $\det G = 2 \cdot 5 - 3 \cdot 3
+      = 1$. In the standard basis the table is $I$. If $P$ is the matrix with the columns $f_1$ and $f_2$, the new basis
+      multiplies the determinant by $(\det P)^2$, and $\det P = 1 \cdot 2 - 1 \cdot 1 = 1$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/PerpToItself.lean
+      declaration: Arche.Drills.Items.PerpToItself.new_table
+      scope: The two vectors are a basis, and the three entries and the determinant of the table are proved. In the standard
+        basis the table is I, the matrix P with the columns f_1 and f_2 has the determinant 1, and for every bilinear form
+        on R^2 and every new basis the determinant changes by the factor (det P)^2.
+  - id: dev.lin.nearest.form.perpendicular-to-itself/which-see-everything
+    marks: {purpose: deciding-nondegenerate, capability: apply, about: [lin.nearest.gram], needs: [], world: size two, load: 1,
+      belief: A zero on the diagonal makes a form degenerate.}
+    form: choice
+    many: true
+    question: A real matrix $G$ of size two gives the form $b(x, y) = x^{\mathsf T}Gy$ on $\mathbb{R}^2$. For which $G$
+      is there a vector $x \ne 0$ with $b(x, y) = 0$ for all $y$?
+    options:
+    - $\begin{pmatrix} 1 & 2 \\ 2 & 4 \end{pmatrix}$
+    - $\begin{pmatrix} 0 & 1 \\ 1 & 0 \end{pmatrix}$
+    - $\begin{pmatrix} 0 & 1 \\ -1 & 0 \end{pmatrix}$
+    - $\begin{pmatrix} 1 & 0 \\ 0 & 0 \end{pmatrix}$
+    - $\begin{pmatrix} 1 & 2 \\ 2 & 1 \end{pmatrix}$
+    answer:
+    - 0
+    - 3
+    explanation: There is one exactly if the rows of $G$ are dependent, that is, if $\det G = 0$. The determinants are $0$,
+      $-1$, $1$, $0$, $-3$. For example $x = (2, -1)$ for the first matrix and $x = (0, 1)$ for the fourth.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/PerpToItself.lean
+      declaration: Arche.Drills.Items.PerpToItself.which_see_everything
+      scope: All five matrices are decided. For every real matrix G of size two there is such an x exactly if the rows are
+        dependent, and exactly if det G = 0. The five determinants and the two vectors of the explanation are proved.
+- name: sizes
+  title: Counting dimensions
+  show: 2
+  place: before "Do the two make up the whole?"
+  note: '*First ask whether some vector other than $0$ is perpendicular to everything.* If there is none, the dimensions
+    of $U$ and $U^\perp$ add up to that of the whole space. If there is one, write down what $b(v, u) = 0$ says about $v$,
+    for each $u$ in a basis of $U$.'
+  items:
+  - id: dev.lin.nearest.form.perpendicular-to-itself/from-dimensions
+    marks: {purpose: dimension-of-the-perpendicular-space, capability: apply, about: [lin.nearest.perp], needs: [], world: dimension
+        seven, load: 1}
+    form: numbers
+    question: 'Let $b$ be a symmetric bilinear form on a real space $V$ of dimension $7$, and let only $0$ be perpendicular
+      to all of $V$. For a subspace $U$ let $U^\perp$ be the space of all $v$ with $b(v, u) = 0$ for all $u \in U$. Let
+      $\dim U = 3$ and $\dim(U \cap U^\perp) = 2$. Find:'
+    rows:
+    - $\dim U^\perp$
+    - $\dim(U + U^\perp)$
+    answer:
+    - 4
+    - 5
+    explanation: As only $0$ is perpendicular to all of $V$, $\dim U + \dim U^\perp = 7$. So $\dim U^\perp = 7 - 3 = 4$.
+      And $\dim(U + U^\perp) = 3 + 4 - 2 = 5$, because the common part is counted twice.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/PerpToItself.lean
+      declaration: Arche.Drills.Items.PerpToItself.from_dimensions
+      scope: Both dimensions follow from the hypotheses, for every such V, b and U. An example on R^7 shows that the hypotheses
+        can be met.
+  - id: dev.lin.nearest.form.perpendicular-to-itself/a-form-that-sees-little
+    marks: {purpose: dimension-of-the-perpendicular-space, capability: apply, about: [lin.nearest.perp], needs: [], world: a
+        degenerate form, load: 2}
+    form: numbers
+    question: On $\mathbb{R}^3$ let $b(x, y) = x_1y_1$. For a subspace $U$ let $U^\perp$ be the space of all $v$ with $b(v,
+      u) = 0$ for all $u \in U$. Find $\dim U^\perp$ for the line $U$ of $(1, 0, 0)$, for the line $U$ of $(0, 1, 0)$, and
+      for $U = \mathbb{R}^3$.
+    rows:
+    - line of $(1, 0, 0)$
+    - line of $(0, 1, 0)$
+    - $U = \mathbb{R}^3$
+    answer:
+    - 2
+    - 3
+    - 2
+    explanation: $v$ is perpendicular to $(1, 0, 0)$ exactly if $v_1 = 0$. Every $v$ is perpendicular to $(0, 1, 0)$. And
+      $v$ is perpendicular to everything exactly if $v_1 = 0$. This form is degenerate, so the dimensions of $U$ and $U^\perp$
+      need not add up to $3$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/PerpToItself.lean
+      declaration: Arche.Drills.Items.PerpToItself.a_form_that_sees_little
+      scope: The three dimensions, and the three spaces as the explanation describes them. The form is degenerate, and in
+        the last two cases the dimensions of U and its perpendicular space do not add up to 3.
+- name: complement
+  title: Side by side, or on top of each other?
+  show: 1
+  place: before the proof from memory
+  note: '*Look for a vector of $U$ that is perpendicular to all of $U$.* If only $0$ is one, $U$ and $U^\perp$ make up the
+    whole space. Try every vector $u \ne 0$ of $U$, and test each against a basis of $U$.'
+  items:
+  - id: dev.lin.nearest.form.perpendicular-to-itself/which-split
+    marks: {purpose: when-the-two-make-up-the-whole, capability: apply, about: [lin.nearest.perp, lin.nearest.false-complement],
+      needs: [], world: zeros and ones, load: 2, belief: 'If the form is nondegenerate, every subspace and its perpendicular
+        space make up the whole.'}
+    form: choice
+    many: true
+    question: Take the lists of length three with entries in the field with two elements, and $b(x, y) = x_1y_1 + x_2y_2
+      + x_3y_3$. For a subspace $U$ let $U^\perp$ be the space of all $v$ with $b(v, u) = 0$ for all $u \in U$. For which
+      $U$ is every list a sum $u + w$ with $u \in U$ and $w \in U^\perp$?
+    options:
+    - the line of $(1, 0, 0)$
+    - the line of $(1, 1, 0)$
+    - the line of $(1, 1, 1)$
+    - all lists with an even number of ones
+    - all lists with $x_1 = x_2$
+    answer:
+    - 0
+    - 2
+    - 3
+    explanation: Only $0$ is perpendicular to everything here. So this is so exactly if $U$ and $U^\perp$ have only $0$
+      in common. $(1, 1, 0)$ is perpendicular to itself, so its line fails. The lines of $(1, 0, 0)$ and $(1, 1, 1)$ are
+      not perpendicular to themselves. The lists with an even number of ones form the perpendicular space of the line of
+      $(1, 1, 1)$, and their perpendicular space is that line again. So this is the same pair of spaces. In the last one
+      $(1, 1, 0)$ is perpendicular to $(1, 1, 0)$ and to $(0, 0, 1)$, and so to all of $U$. So this $U$ fails.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/PerpToItself.lean
+      declaration: Arche.Drills.Items.PerpToItself.which_split
+      scope: All five subspaces are decided. For every U in this space the sums give every list exactly if U and its perpendicular
+        space have only 0 in common. The other statements of the explanation are proved too, among them that the lists with
+        an even number of ones and the line of (1, 1, 1) are the perpendicular spaces of each other.

@@ -598,7 +598,7 @@ A form that gives a number for two vectors decides what perpendicular means, and
 
 *What belongs here.* A reading belongs if it is about perpendicular vectors, lengths or nearest points in a vector space with a form. Operators and their adjoints belong with spectral. The classification of forms belongs with quadratic and symplectic, and nearest points in spaces of functions with hilbert.
 
-1. **What does a form say without lengths?** 2 atoms.
+1. **What does a form say without lengths?** **Exists:** `dev.lin.nearest.form.perpendicular-to-itself`. 2 atoms.
    - *Answer:* Which vectors are perpendicular. On a space of finite dimension over any field, a bilinear form is given by a matrix, its values at pairs of basis vectors, and a change of basis multiplies this matrix on both sides. If nothing except zero is perpendicular to everything, a subspace and its perpendicular space have dimensions that add up to the whole. But the two may overlap, and a line may even be perpendicular to itself.
    - *Opening:* Multiply lists of zeros and ones entry by entry and add, with $1+1=0$. The list $(1,1)$ has the product zero with itself. What does perpendicular mean here, and what can still be proved?
    - *Afterwards the reader can* write a form as a matrix, and change the basis

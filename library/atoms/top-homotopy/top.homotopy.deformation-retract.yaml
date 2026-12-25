@@ -1,0 +1,27 @@
+id: top.homotopy.deformation-retract
+kind: definition
+cluster: top-homotopy
+status: draft
+title: Deformation retract
+gist: A space is pulled into a part of itself while the points of the part stay where they are.
+body: |-
+  Let $X$ be a topological space and $A\subseteq X$. A *retraction* of $X$ onto $A$ is a continuous map $r:X\to X$ with $r(X)\subseteq A$ and $r(a)=a$ for all $a\in A$. If there is one, $A$ is a *retract* of $X$.
+
+  The set $A$ is a *deformation retract* of $X$ if there is a continuous map $H:X\times[0,1]\to X$ with
+  $$H(x,0)=x,\qquad H(x,1)\in A,\qquad H(a,t)=a$$
+  for all $x\in X$, $a\in A$ and $t\in[0,1]$. Then $H$ is a homotopy from the identity to the retraction $x\mapsto H(x,1)$.
+
+  A retraction says only where each point arrives. A deformation also says how it gets there, and all points have to move together continuously. That is why homotopy theory cannot distinguish $X$ from $A$.
+
+  Some authors demand $H(a,t)=a$ only for $t=1$ and speak of a *strong* deformation retract if it holds for all $t$. Here it is always demanded for all $t$.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+requires:
+- atom: top.homotopy.equivalence
+  capability: read
+  reason: A homotopy is a continuous map on the cylinder.
+- atom: top.built.subspace
+  capability: read
+  reason: The part carries the subspace topology.

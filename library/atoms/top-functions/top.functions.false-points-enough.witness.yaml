@@ -3,7 +3,7 @@ kind: witness
 cluster: top-functions
 status: draft
 title: The line without the fractions one over n
-gist: One more open set is added around zero, and no continuous function notices it.
+gist: More open sets are added around zero, and the continuous functions remain the same.
 body: |-
   *The space*
 
@@ -15,7 +15,11 @@ body: |-
 
   *No function sees this*
 
-  Let $f:X\to\mathbb R$ be continuous. Then $f(\frac1n)\to f(0)$. Let $\delta>0$. An open set that contains $0$ contains some $(-\varepsilon,\varepsilon)\setminus K$. So there is $\varepsilon>0$ with $|f(y)-f(0)|<\delta$ for all $y\in(-\varepsilon,\varepsilon)\setminus K$. Let $\frac1n<\varepsilon$. An open set that contains $\frac1n\in K$ contains a whole interval around $\frac1n$. So $|f(y)-f(\frac1n)|<\delta$ for all $y$ in such an interval. This interval contains points $y\in(-\varepsilon,\varepsilon)\setminus K$. For such a $y$ both inequalities hold, and $|f(\frac1n)-f(0)|<2\delta$.
+  Let $f:X\to\mathbb R$ be continuous. Then $f(\frac1n)\to f(0)$. Let $\delta>0$. An open set that contains $0$ contains some $(-\varepsilon,\varepsilon)\setminus K$. So there is $\varepsilon>0$ with $|f(y)-f(0)|<\delta$ for all $y\in(-\varepsilon,\varepsilon)\setminus K$. Let $\frac1n<\varepsilon$. An open set that contains $\frac1n\in K$ contains a whole interval around $\frac1n$. So $|f(y)-f(\frac1n)|<\delta$ for all $y$ in such an interval. As $K$ is countable, this interval contains points $y\in(-\varepsilon,\varepsilon)\setminus K$. For such a $y$ both inequalities hold, and $|f(\frac1n)-f(0)|<2\delta$.
+
+  *The functions are the old ones*
+
+  Every continuous $f:X\to\mathbb R$ is continuous in the usual sense. At $0$ this has just been shown: for $|y|<\varepsilon$ we have $|f(y)-f(0)|<2\delta$, whether $y$ is in $K$ or not. Let $p\ne0$. Some interval around $p$ contains no point of $K$ except perhaps $p$ itself. So each open set of $X$ that contains $p$ contains an interval around $p$, and $f$ is continuous at $p$ in the usual sense. The functions know the usual line, and nothing of the new open sets.
 
   *No cube contains it*
 
@@ -40,6 +44,8 @@ parts:
   title: Zero and the sequence
 - id: no-function-sees-this
   title: No function sees this
+- id: the-functions-are-the-old-ones
+  title: The functions are the old ones
 - id: no-cube-contains-it
   title: No cube contains it
 - id: what-fails

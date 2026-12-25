@@ -21,6 +21,7 @@ import Arche.Drills.Claims.Tower
 import Arche.Drills.Claims.Transversal
 import Arche.Drills.Count
 import Arche.Drills.Items.AllLampsOn
+import Arche.Drills.Items.AllSignsPlus
 import Arche.Drills.Items.AlternatingFour
 import Arche.Drills.Items.AlwaysABasis
 import Arche.Drills.Items.AnyValues
@@ -37,6 +38,7 @@ import Arche.Drills.Items.IndexOfIntersection
 import Arche.Drills.Items.Lagrange
 import Arche.Drills.Items.MakeItZero
 import Arche.Drills.Items.OneAndAll
+import Arche.Drills.Items.OneInFive
 import Arche.Drills.Items.OneName
 import Arche.Drills.Items.OrbitStabiliser
 import Arche.Drills.Items.Partition
@@ -50,6 +52,7 @@ import Arche.Drills.Items.Reading
 import Arche.Drills.Items.ReadingShare
 import Arche.Drills.Items.SameFactor
 import Arche.Drills.Items.SameSize
+import Arche.Drills.Items.SeventySevenYears
 import Arche.Drills.Items.SixteenMatrices
 import Arche.Drills.Items.ThousandRows
 import Arche.Drills.Items.ThreeHeights
@@ -234,6 +237,7 @@ import Arche.Drills.Items.RootsCoincide
 import Arche.Drills.Items.WhichPermutations
 import Arche.Drills.Items.AsManyAsDegree
 import Arche.Drills.Items.WhatIsLeft
+import Arche.Drills.Items.OneCoordinateEach
 import Arche.Drills.Items.FewSets
 import Arche.Drills.Items.SameSpace
 import Arche.Drills.Items.ArrowsBetween
@@ -291,5 +295,9 @@ import Arche.Drills.Items.SyrupAndWater
 import Arche.Drills.Items.HalfOfGlass
 import Arche.Drills.Items.HairsBreadth
 import Arche.Drills.Items.OnePicture
+import Arche.Drills.Items.TheWayBack
+import Arche.Drills.Items.QuestionsAtADistance
+import Arche.Drills.Items.WhichKeys
+import Arche.Drills.Items.FreeRides
 import Arche.Drills.Items.ImpossibleBrooch
 import Arche.Drills.Items.ThreePentagons

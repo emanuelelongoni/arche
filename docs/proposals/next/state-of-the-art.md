@@ -24,7 +24,9 @@ Written on 25 December 2026 by Opus 5.6. No independent review has happened. It 
 
 **Other orders of coming back.** What is best kept first, what is most probably held first, the shortest or the longest interval first, what most stands on first, leaving out what another review settles, up to eight a day in place of four, a third of the interval: all left the invented learners with 59.4 to 61.8 readings a month later, with a standard error of about 1. **The schedule is not what holds anybody back.**
 
-**What was there before, and what was learned here.** This is what the simulation led to. RESULTS
+**What was there before, and what was learned here.** This is what the simulation led to. Of readings never read and never asked about, the engine was sure of some that the learner did not have: where it said more than 90%, 9% was true. Good answers after reading a page had counted as signs of old knowledge. With the two kept apart, 86% of the proposals fit in place of 53%, and 61.6 readings are still there a month later in place of 42.4. It also holds for four kinds of learners made to break it. **Built.** The tables are in [evidence.md](evidence.md).
+
+**Regular checks.** With this repair they add little, so they come half as often.
 
 ## What only real answers can give
 

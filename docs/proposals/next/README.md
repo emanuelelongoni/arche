@@ -25,11 +25,11 @@ Everything you answer in the drills and exercises of a reading changes the pictu
 |---|---|---|
 | At first | the subjects you have met or want to study, with what they need of others | 6 to 24 |
 | Before you begin a subject, if it builds on others | only what its first readings need, and whether they are new to you | 2 to 6 |
-| After 6 readings, or two weeks in which you read any | what you have read in the subject with the most doubt, and what stands next to it | 2 to 6 |
+| After 12 readings, or four weeks in which you read any | what you have read in the subject with the most doubt, and what stands next to it | 2 to 6 |
 | When you name something you want to reach, if you ask | the way there | 3 to 10 |
 | Whenever you want | one subject | 5 to 12 |
 
-So the interval is counted in work, and not in days. Whoever does not study is asked nothing. All of these are offered, and none has to be taken. Simulated, checks raise the share of proposals that fit from 29 to 47%; when exactly they come matters little ([evidence.md](evidence.md)).
+So the interval is counted in work, and not in days. Whoever does not study is asked nothing. All of these are offered, and none has to be taken. Simulated, the regular check adds little since the engine keeps apart what you knew and what you learned; it stays for readers who leave out the questions on the pages ([evidence.md](evidence.md)).
 
 ## How things come back
 

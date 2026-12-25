@@ -44,11 +44,17 @@ parts:
 requires:
 - atom: grp.permutations.aut-of-an.proof-three-cycles-by-class-size-in-an
   capability: read
-  reason: One of the proofs compared.
+  reason: The proof in which the sizes of the classes are compared.
 - atom: grp.permutations.aut-of-an.proof-by-orders-of-products
   capability: read
-  reason: One of the proofs compared.
+  reason: The proof “Multiply two conjugate elements”, compared here.
 relations:
 - relation: uses
   target: grp.permutations.outer-automorphism-of-s6
   reason: It explains why no argument can work in degree 6.
+- relation: uses
+  target: grp.permutations.automorphisms-preserving-three-cycles
+  reason: Both proofs end with it.
+- relation: same-idea-as
+  target: grp.permutations.aut-of-sn.proof-transpositions-by-orders-of-products
+  reason: There a class of transpositions is recognised by the products of two of its members.

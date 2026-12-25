@@ -38,7 +38,11 @@ parts:
 requires:
 - atom: lin.second.reflections.proof
   capability: read
-  reason: One of the proofs compared.
+  reason: The proof in which the induction is on the dimension of the space.
 - atom: lin.second.reflections.proof-by-what-moves
   capability: read
-  reason: One of the proofs compared.
+  reason: The proof “Count the dimensions that move”, compared here.
+relations:
+- relation: uses
+  target: lin.second.reflection-length
+  reason: The second proof is a consequence of this exact number.

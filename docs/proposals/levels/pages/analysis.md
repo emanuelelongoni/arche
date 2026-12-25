@@ -548,7 +548,7 @@ When the step brings any two points closer by one common factor below 1, and not
    - *Leads to* [What is a $p$-adic number?](numbers.md#hasse): Modulo each power of $7$ exactly one solution of $x^2 = 2$ has the remainder $4$ modulo $7$. These solutions fit together, and all of them at once are one number of a new kind, a $7$-adic root of $2$.
    - *Leads to* [What can one do in a space whose points are maps?](#operators): Matrices were points here. Linear maps of any normed space can be.
    - *Leads to* [What if points come closer and closer, and there is nothing where they should meet?](#nearness): Why nothing was missing had a different reason each time.
-   - Joins: [When can an equation be solved for some of its variables?](#implicit) · [What can be solved in power series that could not be solved before?](rings.md#completion) · [What dimension has a set that repeats itself?](dynamics.md#fractals) · [What does rounding do to an answer?](linear.md#numerics)
+   - Joins: [When can an equation be solved for some of its variables?](#implicit) · [What can be solved in power series that could not be solved before?](rings.md#completion) · [What dimension has a set that repeats itself?](dynamics.md#fractals) · [Can an answer be trusted when every step was rounded?](computation.md#numerics)
    - *For the writer:* Of the statement on self-similar sets only the existence and uniqueness of the set belong here, not its dimension.
 
 ## The derivative

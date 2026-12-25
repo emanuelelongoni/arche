@@ -150,3 +150,7 @@ import Arche.Drills.Items.WhichRules
 import Arche.Drills.Items.IntoItself
 import Arche.Drills.Items.WayBack
 import Arche.Drills.Items.BestAnswer
+import Arche.Drills.Items.ModuloP
+import Arche.Drills.Items.RotatingTuples
+import Arche.Drills.Items.ConjugatingItself
+import Arche.Drills.Items.RingsOfBeads

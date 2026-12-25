@@ -1,0 +1,146 @@
+# The mathematics that the reading states in its own prose and that no atom holds, with its certificates (R16).
+- id: m1
+  place: '"A table"'
+  claim: >-
+    For the table with rows Ada 110010, Ben 011001, Cleo 001100, Dan 100011 (hours 1 to 6): for every hour there is somebody awake; nobody is awake in all hours;
+    everybody is awake at some hour; at no hour all are awake; nobody is awake whenever Ada or Ben is.
+  lean:
+    path: lean/Arche/Developments/AlwaysAwake/Claim1.lean
+    declaration: Arche.Developments.AlwaysAwake.Claim1.certificate
+    scope: All parts of the claim, for the table written out as the rows of the four people.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m2
+  place: '"One direction"'
+  claim: >-
+    For all types X, Y and every relation W: (exists x, forall y, W x y) implies (forall y, exists x, W x y). In every set with at least two elements forall y exists
+    x, x = y is true and exists x forall y, x = y is false.
+  lean:
+    path: lean/Arche/Developments/AlwaysAwake/Claim2.lean
+    declaration: Arche.Developments.AlwaysAwake.Claim2.certificate
+    scope: All parts of the claim, for all types X and Y and every relation between them, and for every type with two different elements.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m3
+  place: '"The rota"'
+  claim: >-
+    The atom logic.sentences.quantifiers (its parts on maps) for formulas and structures, and the same for two types X, Y, Y non-empty for the constant map: forall
+    y exists x, W x y iff there is g : Y -> X with W (g y) y for all y; exists x forall y iff there is a constant one.
+  lean:
+    path: lean/Arche/Developments/AlwaysAwake/Claim3.lean
+    declaration: Arche.Developments.AlwaysAwake.Claim3.certificate
+    scope: 'All parts of the claim: the two statements of the atom for every formula, structure on a non-empty set and assignment, and the same for two types X and
+      Y, with Y non-empty for the constant map. Also proved: for non-empty Y the exchange is allowed for every relation W exactly if each map from Y to X is constant.'
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m4
+  place: '"How to say no"'
+  claim: >-
+    The two laws of denial; the denial of the sentence of the table; the denial of "bounded"; quantifiers with a condition; the denial of continuity at a, all for
+    arbitrary f : R -> R; the denial of "if A then B" is "A and not B".
+  lean:
+    path: lean/Arche/Developments/AlwaysAwake/Claim4.lean
+    declaration: Arche.Developments.AlwaysAwake.Claim4.certificate
+    scope: 'All parts of the claim. The two laws, the rule for a row of quantifiers and the quantifiers with a condition are proved for formulas in a structure, and
+      the laws and the conditions also for statements about the elements of any type. Also proved: the definition of "continuous at a" in the text agrees with the
+      usual one.'
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m5
+  place: '"One for all"'
+  claim: >-
+    The least n with x^n < 1/2 is 2, 7, 69, 693 for x = 0.5, 0.9, 0.99, 0.999 (exact rationals); for every x with 0 <= x < 1 there is n with x^n < 1/2; for every
+    n there is such an x with x^n >= 1/2; 693 serves for the four values. The general finite exchange: Y finite and non-empty, for any two x there is a third that
+    serves wherever one of them does; then forall y exists x implies exists x forall y.
+  lean:
+    path: lean/Arche/Developments/AlwaysAwake/Claim5.lean
+    declaration: Arche.Developments.AlwaysAwake.Claim5.certificate
+    scope: 'All parts of the claim. The four first numbers are proved with exact fractions, the statements about all x with 0 <= x < 1 for real numbers, and the finite
+      exchange for all types X and Y, Y finite and non-empty. Also proved: no single n serves for all x.'
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m6
+  place: '"A game"'
+  claim: >-
+    For every finite list of quantifiers over a non-empty set and every statement at the end: the sentence is true iff the believer has a winning strategy in the
+    game (choices from left to right), and false iff the doubter has one; so one of the two can make sure to win; the denied sentence is the game with exchanged seats.
+    Define strategies honestly (a map from what was chosen before to the next choice) for both players, not merely by restating the quantifiers.
+  lean:
+    path: lean/Arche/Developments/AlwaysAwake/Claim6.lean
+    declaration: Arche.Developments.AlwaysAwake.Claim6.certificate
+    scope: 'All parts of the claim, for every finite row of quantifiers over a non-empty set and every statement about the list of the chosen elements. A strategy
+      is a map from the list of all earlier choices to the next choice, for both players. The sentence is given by its quantifiers and this statement, not as a formula
+      of a formal language. Also proved: the two players cannot both have a winning strategy, and in the two sentences of the reading winning strategies are an answer
+      to each y and one answer given before y.'
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m7
+  place: The whole proof, part 3
+  claim: >-
+    X, Y sets of natural numbers, Y finite and non-empty, W upwards closed in x within X: the two sentences are equivalent.
+  lean:
+    path: lean/Arche/Developments/AlwaysAwake/Claim7.lean
+    declaration: Arche.Developments.AlwaysAwake.Claim7.certificate
+    scope: The whole claim, for all sets X and Y of natural numbers, Y finite and non-empty, and every relation W between them that passes from x to every larger
+      x' in X. The proof takes the largest value of a rota, as the text does.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m8
+  place: The problem "Play it"
+  claim: >-
+    In the natural numbers with 0: the five sentences are true, false, true, true, true with the given answers; y = 8 serves for all x in the fifth.
+  lean:
+    path: lean/Arche/Developments/AlwaysAwake/Claim8.lean
+    declaration: Arche.Developments.AlwaysAwake.Claim8.certificate
+    scope: All parts of the claim, with the answers of the text, for the natural numbers with 0. The truth of the sentences and the winning answers are proved directly,
+      without the formal game of m6.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m9
+  place: The problem "Everybody comes home"
+  claim: >-
+    Finite X: (forall x exists n >= 1, f^n x = x) iff (exists n >= 1 forall x, f^n x = x), with the product of the n_x; the infinite example (one circle with k elements
+    for each k >= 1); in a finite group there is n >= 1 with g^n = e for all g, and the number of elements serves.
+  lean:
+    path: lean/Arche/Developments/AlwaysAwake/Claim9.lean
+    declaration: Arche.Developments.AlwaysAwake.Claim9.certificate
+    scope: 'All parts of the claim. The circles are the integers modulo k, one for each k >= 1. Also proved: the least common multiple of the numbers n_x serves too,
+      and on the circle with n+1 elements nobody is at home after n steps.'
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer

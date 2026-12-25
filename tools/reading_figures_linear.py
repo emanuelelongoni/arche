@@ -1152,3 +1152,12 @@ if reading("dev.lin.annihilate.cyclic.move-the-list"):
         f.line(X[2] + 8, y, 222, y); f.line(222, y, 222, 74)
         f.arrow(222, 74, 190, 74, cut=(0, 3))
         f.text(222, y - 10, "T³v", size=14)
+
+if reading("dev.lin.annihilate.module.times-t"):
+    # The multiples of an element of order six, in a circle.
+    from math import cos, pi, sin
+    with Fig("six", 200) as f:
+        C = lambda k, r=62: (128 + r * sin(k * pi / 3), 100 - r * cos(k * pi / 3))
+        for k, s in enumerate(("0", "x", "2x", "3x", "4x", "5x")):
+            f.dot(*C(k), "a" if k == 0 else "d", 4); f.text(C(k, 82)[0], C(k, 82)[1] + 5, s, size=14)
+            f.arrow(*C(k), *C(k + 1), cut=(8, 8))

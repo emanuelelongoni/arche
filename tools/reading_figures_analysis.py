@@ -1093,3 +1093,52 @@ with Fig("hump", 140) as f:
         g = lambda n: math.exp(-t + n * math.log(t) - math.lgamma(n + 1))
         curve(f, g, X, Y, 0, 40, "l", n=40)
         f.text(X(t) + 2, Y(g(t)) - 7, f"_t_ = {t}", "middle", 11)
+
+
+# ---------------------------------------------------------------- How does one calculate with slopes, and what do they force?
+reading("dev.ana.deriv.mean-value.two-cameras")
+
+# One graph around the point 1/2, magnified by 4 and by 16.
+with Fig("zoom", 96) as f:
+    g, p = lambda x: 0.9 * math.sin(1.5 * x), 0.5
+    for i in range(3):
+        w, x0 = 1.9 / 4 ** i, 5 + 85 * i
+        X, Y = (lambda x: x0 + 38 + 38 * (x - p) / w), (lambda y: 48 - 38 * (y - g(p)) / w)
+        f.box(x0, 10, 76, 76, "wash", r=0)
+        # only the part inside the window
+        run = [p + w * k / 200 for k in range(-200, 201) if abs(g(p + w * k / 200) - g(p)) <= w]
+        curve(f, g, X, Y, run[0], run[-1], "l", n=60)
+        f.dot(x0 + 38, 48, "c")
+
+# The rectangle f times g grows by two strips and a corner.
+with Fig("strips", 150) as f:
+    x, y, a, b, p, q = 44, 34, 132, 86, 26, 18
+    f.box(x, y, a, b, "wash", r=0)
+    f.box(x + a, y, p, b, "wash", r=0); f.box(x, y - q, a, q, "wash", r=0)
+    f.box(x, y - q, a + p, b + q, "l", r=0)
+    f.line(x + a, y - q, x + a, y + b); f.line(x, y, x + a + p, y)
+    f.text(x + a / 2, y + b + 18, "_f_"); f.text(x - 14, y + b / 2 + 5, "_g_")
+    f.text(x + a + p / 2, y + b + 18, "_f_ ′_h_", size=12); f.text(x - 6, y - q / 2 + 4, "_g_′_h_", "end", 12)
+
+# h^2 sin(pi/h) between the parabolas.
+with Fig("wiggle", 150) as f:
+    X, Y = (lambda x: 128 + 200 * x), (lambda y: 75 - 190 * y)
+    f.line(8, 75, 248, 75, "h")
+    curve(f, lambda x: x * x, X, Y, -0.6, 0.6, "h")
+    curve(f, lambda x: -x * x, X, Y, -0.6, 0.6, "h")
+    # equal steps in 1/h, so that no swing is lost
+    for s in (1, -1):
+        us = [1 / 0.6 + (24 - 1 / 0.6) * i / 700 for i in range(701)]
+        f.path("M" + "L".join(f"{n1(X(s / u))} {n1(Y(math.sin(math.pi * s * u) / u ** 2))}" for u in us), "l")
+
+# The way of the car against the time, its chord, and the two parallel tangents.
+with Fig("road", 176) as f:
+    s = lambda t: t + 1.5 * t * (1 - t) * (t - 0.4)
+    X, Y = (lambda t: 20 + 216 * t), (lambda w: 160 - 146 * w)
+    f.line(X(0), Y(0), X(1), Y(1), "h")
+    curve(f, s, X, Y, 0, 1)
+    f.dot(X(0), Y(0)); f.dot(X(1), Y(1))
+    for e in (-1, 1):
+        t = (2.8 + e * math.sqrt(2.8 ** 2 - 4.8)) / 6
+        f.line(X(t - 0.13), Y(s(t) - 0.13), X(t + 0.13), Y(s(t) + 0.13), "x")
+        f.dot(X(t), Y(s(t)), "c")

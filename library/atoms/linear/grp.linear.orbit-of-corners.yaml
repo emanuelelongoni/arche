@@ -1,0 +1,34 @@
+id: grp.linear.orbit-of-corners
+kind: statement
+cluster: linear
+status: draft
+title: The smallest orbit of poles is a regular solid
+gist: For the three exceptional rows of the pole table two averages fix all distances in an orbit of smallest size,
+  so the orbit and the group are known up to rotation.
+body: |-
+  Let $G$ be a finite subgroup of $SO(3)$ with $N$ elements, in a row $(2,3,m)$ with $m\in\{3,4,5\}$ of the table in [[grp.linear.pole-counting-equation]]. Let $O$ be an orbit of poles whose stabilisers have order $m$. So $|O|=N/m$ is $4$, $6$ or $12$. Poles are unit vectors.
+
+  (a) $\sum_{x\in O}x=0$, and $\sum_{x\in O}(x\cdot y)^2=\frac{|O|}3\,|y|^2$ for every $y\in\mathbb R^3$.
+
+  (b) Let $p\in O$. For $m=3$ we have $x\cdot p=-\frac13$ for the three other points $x$ of $O$. For $m=4$ the orbit contains $-p$, and $x\cdot p=0$ for the four others. For $m=5$ the orbit contains $-p$, and $x\cdot p$ is $\frac1{\sqrt5}$ for five of the others and $-\frac1{\sqrt5}$ for the other five.
+
+  (c) If $G'$ is a second group in the same row and $O'$ such an orbit of $G'$, there is $A\in SO(3)$ with $A(O)=O'$.
+
+  (d) $G$ consists of all rotations that carry $O$ to itself.
+
+  The heights in (b) are those of the corners of a regular tetrahedron, octahedron and icosahedron, for $m=3$, $4$ and $5$. By (c) and (d) two finite groups of rotations in the same one of these three rows are conjugate in $SO(3)$.
+source:
+  path: docs/proposals/illuminating-proofs/records/2026-12-25-queue-two.md
+  original: true
+references: []
+requires:
+- atom: grp.linear.pole-counting-equation
+  capability: apply
+  reason: The rows and the sizes of the orbits.
+- atom: grp.linear.poles-of-a-finite-rotation-group
+  capability: apply
+  reason: What a pole and its stabiliser are.
+relations:
+- relation: illuminates
+  target: grp.linear.finite-subgroups-of-so3
+  reason: It treats the three exceptional rows at once.

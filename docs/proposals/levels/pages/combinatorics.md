@@ -323,7 +323,7 @@ A finite set with a relation that is symmetric and never holds between a point a
 ### When can a graph be drawn without crossings?
 
 1. **What does Euler's formula forbid?** 4 atoms.
-   - *Needs, traced:* [What is the sign?](groups.md#cycles) · [What does a closed curve do to the plane?](topology.md#fixed-hex)
+   - *Needs, traced:* [What is the sign of a permutation?](groups.md#cycles) · [What does a closed curve do to the plane?](topology.md#fixed-hex)
 2. **Which are the only obstacles?** 6 atoms.
    - *Needs, traced:* [What does Euler's formula forbid?](#planar)
 
@@ -401,7 +401,7 @@ Designs, codes, squares.
 2. **Why is every impartial game a heap?** 3 atoms.
    - *Needs, traced:* [Do they come near every place?](numbers.md#spread)
 3. **What does an invariant forbid?** *(tangent)* 3 atoms.
-   - *Needs, traced:* [What is the sign?](groups.md#cycles)
+   - *Needs, traced:* [What is the sign of a permutation?](groups.md#cycles)
 
 <a id="together-c"></a>
 

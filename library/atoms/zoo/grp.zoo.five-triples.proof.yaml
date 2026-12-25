@@ -1,0 +1,81 @@
+id: grp.zoo.five-triples.proof
+kind: proof
+cluster: zoo
+status: draft
+title: Which half turns commute?
+gist: The half turns that commute with a given one are counted from the size of its class, and they fall into triples.
+body: |-
+  *The idea*
+
+  There are $15$ half turns, and all are conjugate. So exactly $60/15=4$ elements commute with a given one. In a group without elements of order $4$ these are the identity and three half turns with perpendicular axes. So the five objects on which $G$ acts come from the number $4$.
+
+  *The argument*
+
+  *Step 1.* Part (a) holds, and $G$ has $20$ elements of order $3$, $24$ of order $5$, and no others except $e$. The poles form orbits with $30$, $20$ and $12$ points, whose stabilisers are cyclic of order $2$, $3$ and $5$. The points $p$ and $-p$ have the same stabiliser, and every rotation except $e$ belongs to exactly two poles, $p$ and $-p$. So there are $\frac{30}2=15$ rotations of order $2$, $\frac{20}2\cdot2=20$ of order $3$ and $\frac{12}2\cdot4=24$ of order $5$. With $e$ these are $60$. If $t$ is the half turn about $p$, then $gtg^{-1}$ is the half turn about $gp$. As the $30$ poles of half turns form one orbit, all half turns are conjugate.
+
+  *Step 2.* Part (b) holds. Let $t$ be a half turn with the axis $\ell$. By [[grp.actions.orbit-stabiliser-finite-count]], used for conjugation, exactly $60/15=4$ elements of $G$ commute with $t$. They form a group $C$ of order $4$. By the first step it has no element of order $4$, and $3$ and $5$ do not divide $4$. So $C$ consists of $e$ and three half turns, and as every element is its own inverse, they commute with each other. Let $t'\ne t$ be a half turn that commutes with $t$. Then $t'(\ell)$ is the axis of $t'tt'^{-1}=t$, so $t'(\ell)=\ell$. As $t'$ has another axis, it does not fix the points of $\ell$. So it turns $\ell$ around, and $\ell$ is perpendicular to the axis of $t'$. Conversely, half turns about perpendicular axes commute, as one sees in coordinates along the axes. So $t$ and the two others in $C$ form a triple, and it is the only triple of commuting half turns that contains $t$.
+
+  *Step 3.* Only $e$ keeps all five triples. Conjugation permutes the triples, and it is transitive on them, because it is transitive on the half turns. So the stabiliser of a triple has $60/5=12$ elements. Let $K$ be the set of the elements that carry each triple to itself. It is a normal subgroup, and $|K|$ divides $12$. If $K$ contains a half turn, it contains all $15$. If it contains an element of order $3$, it contains all $20$: these elements lie in the stabilisers of the poles of one orbit, which are conjugate, and each stabiliser has only $e$, one element and its inverse. Both numbers are larger than $12$. An element of order $5$ is not possible, since $5\nmid12$. So $K=\{e\}$.
+
+  *Step 4.* Part (c) holds. By the third step $G$ is isomorphic to a subgroup of $S_5$ with $60$ elements. It has index $2$, so it is $A_5$ [[grp.permutations.unique-subgroup-of-index-two]]. $\blacksquare$
+source:
+  path: docs/proposals/illuminating-proofs/records/2026-12-25-queue-two.md
+  original: true
+references: []
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+proves: grp.zoo.five-triples
+steps:
+- id: s1
+  title: The elements
+  output: Part (a) holds, and there are $20$ elements of order $3$ and $24$ of order $5$.
+- id: s2
+  title: The triples
+  output: Part (b) holds.
+  after:
+  - s1
+- id: s3
+  title: The kernel
+  output: Only $e$ carries each triple to itself.
+  after:
+  - s1
+  - s2
+- id: s4
+  title: The group
+  output: Part (c) holds.
+  after:
+  - s3
+hypotheses:
+- hypothesis: $G$ has $60$ elements, and the stabilisers of the poles have the orders $2,3,5$.
+  used_in:
+  - s1
+  - s2
+  - s3
+requires:
+- atom: grp.linear.poles-of-a-finite-rotation-group
+  capability: apply
+  reason: Stabilisers are cyclic, and each rotation has two poles.
+- atom: grp.linear.pole-counting-equation
+  capability: read
+  reason: The sizes of the orbits of poles.
+- atom: grp.actions.orbit-stabiliser-finite-count
+  capability: apply
+  reason: The centraliser is counted from the class.
+- atom: grp.permutations.unique-subgroup-of-index-two
+  capability: apply
+  reason: A subgroup with 60 elements of the symmetric group on five letters.
+lean:
+  path: lean/Arche/Lessons/Zoo/FiveTriples.lean
+  declaration: Arche.Lessons.Zoo.FiveTriples.fiveTriples
+  scope: 'Parts (a) to (c) for every finite subgroup G of Mathlib''s special orthogonal group of real 3 by 3 matrices
+    with 60 elements and the sorted list 2, 3, 5 of stabiliser orders of the orbits of poles. A half turn is an
+    element of order 2, and an axis is given by a unit vector fixed by it. The route of the prose: the numbers 15,
+    20 and 24 come from counting pairs of a rotation and a pole, with the certified pole table; four elements commute
+    with a half turn; the triples are the sets of commuting half turns; the kernel of the action on them is trivial
+    by the numbers 15, 20 and 5; the image has index 2. Part (c) says that conjugation maps G injectively onto the
+    alternating group of the set of triples, and that G is isomorphic to the alternating group of Fin 5. That half
+    turns about perpendicular axes commute is proved with unit vectors and the fixed line, and not with a matrix
+    in coordinates along the axes.'

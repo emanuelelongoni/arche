@@ -1,0 +1,43 @@
+# Why a regular tetrahedron cannot be cut into a cube. Every strut is a true dependence of the proof on the page.
+alt: >-
+  The ground has two rooms: the rules of the tensor product of lengths and angles, in which the angle pi counts as 0; and the angle alpha of the tetrahedron, which is not a rational multiple of pi. From the first room rise three stems: no cut changes D; for the cube D is 0; and, together with the second room, for the tetrahedron D is not 0. The three stems together carry the result: no cuts lead from the tetrahedron to the cube.
+caption: 'Read from the bottom upwards. The left stem speaks of all cuts at once, the other two of one solid each. For the cube one calculates with the rules. For the tetrahedron one needs a map that notices $b \otimes \alpha$.'
+height: {wide: 480, narrow: 570}
+ground: {wide: 330, narrow: 396}
+rooms:
+  result:
+    text: 'no cuts lead from<br>tetrahedron to cube'
+    wide: [50, 50, 44, 80]
+    narrow: [50, 54, 60, 92]
+    tone: goal
+  cuts:
+    text: 'no cut<br>changes $D$'
+    wide: [17, 212, 28, 88]
+    narrow: [17, 236, 32, 112]
+  cube:
+    text: 'cube:<br>$D = 0$'
+    wide: [49, 212, 24, 88]
+    narrow: [50, 236, 27, 112]
+  tetra:
+    text: 'tetrahedron:<br>$D \ne 0$'
+    wide: [82, 212, 30, 88]
+    narrow: [83, 236, 32, 112]
+  rules:
+    text: 'rules for length $\otimes$ angle,<br>and $\pi$ counts as $0$'
+    wide: [33, 404, 44, 80]
+    narrow: [31, 484, 56, 96]
+    tone: ground
+  angle:
+    text: '$\alpha/\pi$ is not<br>rational'
+    wide: [84, 404, 28, 80]
+    narrow: [83, 484, 31, 96]
+    tone: ground
+struts:
+  - [cuts, result, 14, -24]
+  - [cube, result, 14, 0]
+  - [tetra, result, 14, 24]
+  - [rules, cuts, 14, 0]
+  - [rules, cube, 14, 0]
+  - [rules, tetra, 12, -16]
+  - [angle, tetra, 14, 10]
+routes: []

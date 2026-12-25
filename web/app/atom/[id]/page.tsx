@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { Fragment } from "react";
 import { AtomBlock, AtomRows, Lean } from "../../../components/Atom";
 import { Compass } from "../../../components/Compass";
 import { Html } from "../../../components/Html";
@@ -8,10 +9,12 @@ import { Reading } from "../../../components/Reading";
 import { Header } from "../../../components/Mark";
 import { Sheet } from "../../../components/Sheet";
 import { Answer } from "../../../components/study/Answer";
+import { Ready, Routes } from "../../../components/study/Routes";
 import { Way } from "../../../components/Way";
 import { entriesOf } from "../../../lib/chapters";
 import { developments, shownIn } from "../../../lib/developments";
 import { gathered } from "../../../lib/inquiries";
+import { restsOn } from "../../../lib/next";
 import { pageOf } from "../../../lib/pages";
 import { REACH, splitReach } from "../../../lib/reach";
 import { atomBody, bodyUnderTitle, inline, isUntitled, labelHtml, plainTitle } from "../../../lib/render";
@@ -58,6 +61,18 @@ function Proof({ p, open, named }: { p: ProofView; open: boolean; named: boolean
       <summary>
         <b dangerouslySetInnerHTML={{ __html: p.title || (named ? "Another proof" : "The proof") }} />
         {p.gist && <span dangerouslySetInnerHTML={{ __html: p.gist }} />}
+        {p.needs.length > 0 && (
+          <small className="route__needs">
+            To follow it you need{" "}
+            {p.needs.map((n, i) => (
+              <Fragment key={n.id}>
+                {i > 0 && "; "}
+                <Link href={`/atom/${n.id}`} prefetch={false} dangerouslySetInnerHTML={{ __html: n.title }} />
+              </Fragment>
+            ))}
+          </small>
+        )}
+        {named && <Ready id={p.id} />}
       </summary>
       <div className="route__in">
         <div>
@@ -227,11 +242,7 @@ export default async function AtomPage({ params, searchParams }: Props) {
         {proofs.length > 0 && (
           <section className="folio__part" id="proofs">
             <h2>{page ? `The proof${proofs.length > 1 ? "s" : ""}, step by step` : proofs.length > 1 ? `${["Two", "Three", "Four", "Five", "Six"][proofs.length - 2] ?? proofs.length} proofs` : "The proof"}</h2>
-            <div className="routes">
-              {proofs.map((p) => (
-                <Proof key={p.id} p={p} open={proofs.length === 1 && !page} named={proofs.length > 1} />
-              ))}
-            </div>
+            <Routes proofs={proofs.map((p) => ({ id: p.id, needs: proofs.length > 1 ? restsOn(p.id) : null, view: <Proof p={p} open={proofs.length === 1 && !page} named={proofs.length > 1} /> }))} />
             {differ.length > 0 && (
               <details className="apart">
                 <summary>{proofs.length > 1 ? "How they differ" : "Compared with other proofs"}</summary>

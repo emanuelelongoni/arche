@@ -1,0 +1,104 @@
+id: grp.permutations.outer-automorphism-of-s6.proof-multiply-two-involutions
+kind: proof
+cluster: permutations
+status: draft
+title: Multiply two involutions
+gist: What an automorphism of the symmetric group of degree 6 does to the classes is read from products of two transpositions;
+  the sizes of the classes play no part.
+body: |-
+  *The idea*
+
+  Every permutation is a product of transpositions. So an automorphism is known once we know where it sends transpositions, and how the images multiply. The product of two transpositions has order at most $3$. This excludes the products of two disjoint transpositions as images, and leaves the products of three. Two such products, drawn as edges on six points, show all the rest.
+
+  *The argument*
+
+  Permutations are composed from right to left. $T_k$ is the class of the products of $k$ disjoint transpositions, for $k=1,2,3$. Two permutations are conjugate exactly if their cycles have the same lengths [[grp.permutations.conjugacy-is-cycle-type]], and an automorphism carries classes to classes [[grp.homs.automorphisms-permute-classes]].
+
+  *Step 1.* Part 1 holds. The action on the six pentads gives an automorphism that carries $T_1$ into $T_3$ [[grp.small-simple.synthemes]]. An inner automorphism carries $T_1$ to itself.
+
+  From here on $\varphi$ is an automorphism that is not inner.
+
+  *Step 2.* $\varphi(T_1)=T_3$, $\varphi(T_3)=T_1$ and $\varphi(T_2)=T_2$. The class $\varphi(T_1)$ consists of elements of order $2$, so it is $T_1$, $T_2$ or $T_3$. It is not $T_1$, because then $\varphi$ would be inner [[grp.permutations.automorphisms-preserving-transpositions]]. It is not $T_2$ either. The product of two transpositions has order $1$, $2$ or $3$, and so has the product of their images. But $T_2$ contains $(1\,2)(3\,4)$ and $(2\,3)(5\,6)$, and
+  $$(1\,2)(3\,4)\cdot(2\,3)(5\,6)=(1\,2\,4\,3)(5\,6)$$
+  has order $4$. So $\varphi(T_1)=T_3$. The automorphism $\varphi^{-1}$ is not inner either. So $\varphi^{-1}(T_1)=T_3$, which means $\varphi(T_3)=T_1$. Only $T_2$ is left for $\varphi(T_2)$.
+
+  *Step 3.* Part 3 holds. Let $\psi$ be any automorphism that is not inner. It may be $\varphi$. Then $\psi\varphi(T_1)=\psi(T_3)=T_1$, so $\psi\varphi$ is inner. Fix $\varphi_0$ that is not inner. Then $\varphi_0^{-1}$ is not inner, and for each $\psi$ that is not inner $\psi\varphi_0^{-1}$ is inner. So $\operatorname{Aut}(S_6)$ consists of the two cosets $\operatorname{Inn}(S_6)$ and $\operatorname{Inn}(S_6)\varphi_0$. As the centre of $S_6$ is trivial [[grp.permutations.centre-of-sn]], $\operatorname{Inn}(S_6)\cong S_6$ has $720$ elements, and $\operatorname{Aut}(S_6)$ has $1440$.
+
+  *Step 4.* $\varphi$ exchanges the $3$-cycles and the products of two disjoint $3$-cycles. Take two elements $s,t$ of $T_3$ and draw their pairs as edges on the six points. If $s$ and $t$ have a pair in common, $st$ fixes its two points. The other pairs are equal or form a square, and $st$ is $e$ or lies in $T_2$. If they have no common pair, each point lies on one edge of $s$ and one of $t$. So the edges form closed polygons in which edges of $s$ and $t$ follow each other in turn, and each has an even number of corners, at least $4$. With six points this is one hexagon. Then $st$ moves each corner two steps along the hexagon, one half of the corners in one direction and the other half in the other. So $st$ is a product of two disjoint $3$-cycles. Now let $x$ be a $3$-cycle. It is a product of two transpositions, so $\varphi(x)$ is a product of two elements of $T_3$, and it has order $3$. So it is a product of two disjoint $3$-cycles. The same holds for $\varphi^{-1}$. So $\varphi$ carries each of the two classes to the other.
+
+  *Step 5.* The other classes. By the second step $\varphi$ carries transpositions to odd permutations. So it preserves the sign of every permutation. There are two classes of elements of order $4$: the $4$-cycles are odd, and the products of a $4$-cycle and a disjoint transposition are even. So each is carried to itself. There are two classes of elements of order $6$, the $6$-cycles and the type $3,2,1$. The third power of a $6$-cycle $x$ lies in $T_3$. So $\varphi(x)^3\in T_1$, and $\varphi(x)$ is not a $6$-cycle. The same holds for $\varphi^{-1}$, so the two classes are exchanged. The elements of order $5$ form one class, and so does the identity. With the second and the fourth step this proves what part 2 says about the images. The sizes of the classes are not needed for this. They are given by [[grp.permutations.count-by-cycle-type]]. $\blacksquare$
+source:
+  path: docs/proposals/illuminating-proofs/records/2026-12-25-queue-two.md
+  original: true
+references: []
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+proves: grp.permutations.outer-automorphism-of-s6
+steps:
+- id: s1
+  title: An automorphism that is not inner
+  output: Part 1 holds.
+- id: s2
+  title: The involutions
+  output: $\varphi$ exchanges $T_1$ and $T_3$ and preserves $T_2$.
+- id: s3
+  title: Two that are not inner
+  output: Part 3 holds.
+  after:
+  - s1
+  - s2
+- id: s4
+  title: Hexagons
+  output: $\varphi$ exchanges the two classes of elements of order $3$.
+  after:
+  - s2
+- id: s5
+  title: The table
+  output: Part 2 holds.
+  after:
+  - s2
+  - s4
+hypotheses:
+- hypothesis: $\varphi$ is not inner in part 2
+  used_in:
+  - s2
+  note: An inner automorphism carries every class to itself.
+requires:
+- atom: grp.permutations.conjugacy-is-cycle-type
+  capability: apply
+  reason: The classes are the cycle types.
+- atom: grp.permutations.automorphisms-preserving-transpositions
+  capability: apply
+  reason: An automorphism that preserves transpositions is inner.
+- atom: grp.small-simple.synthemes
+  capability: apply
+  reason: It gives an automorphism that is not inner.
+- atom: grp.permutations.centre-of-sn
+  capability: apply
+  reason: The inner automorphisms form a copy of the group.
+- atom: grp.permutations.order-from-cycle-type
+  capability: apply
+  reason: Orders are read from the lengths of the cycles.
+- atom: grp.permutations.sign-of-a-cycle
+  capability: apply
+  reason: The signs of the elements of order 4.
+- atom: grp.permutations.count-by-cycle-type
+  capability: apply
+  reason: The sizes of the classes in part 2.
+- atom: grp.homs.automorphisms-permute-classes
+  capability: apply
+  reason: An automorphism carries classes to classes.
+lean:
+  path: lean/Arche/Lessons/Permutations/MultiplyInvolutions.lean
+  declaration: Arche.Lessons.Permutations.MultiplyInvolutions.multiplyInvolutions
+  scope: 'Parts 1 to 3 for Perm (Fin 6), with inner meaning in the range of MulAut.conj; Mathlib leaves fixed points
+    out of the cycle type. The route of the prose: the certified action on the six pentads gives an automorphism
+    that is not inner; the two products of two disjoint transpositions of the prose have a product of order 4, which
+    leaves only the products of three as images of the transpositions; product_of_triples describes the product
+    of two elements of T_3, by the hexagon if they have no common pair and by a finite check, after renaming the
+    points, if they have one; order 4 is settled by the sign and order 6 by cubes; the index comes from the two
+    cosets. No class size is used for the images. The sizes in the table of the statement and the list of the eleven
+    cycle types, which the prose does not prove, are taken from the older certificate AutOfS6.lean.'

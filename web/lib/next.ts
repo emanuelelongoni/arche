@@ -5,11 +5,11 @@ import type { DrillView } from "./drill";
 import { plan } from "./inquiries";
 import { placed, steps, type Asked, type Placed } from "./placed";
 import { inline, md, plainText } from "./render";
-import { hasAtom, ROOT } from "./repo";
+import { hasAtom, loadAtom, ROOT } from "./repo";
 import { opens } from "./study/known";
-import type { NextData } from "./study/next";
+import type { NextData, Placing, Rests } from "./study/next";
 
-const g = globalThis as typeof globalThis & { __archePlaced?: Placed[] };
+const g = globalThis as typeof globalThis & { __archePlaced?: Placed[]; __archeShown?: Map<string, number> };
 const all = () => (g.__archePlaced ??= placed(ROOT, plan()));
 /** The address of the questions of a reading, which has no slash. */
 const slug = (id: string) => id.replace("/", ".");
@@ -73,6 +73,29 @@ export function nextData(): NextData {
   });
   const inquiries = [...new Map(readings.map((r) => [r.inquiry.id, r.inquiry.title ?? r.inquiry.question]))].map(([id, title]) => ({ id, title }));
   return { readings: list, further, inquiries, owner, devs, background: [...used].map((id) => ({ id, title: names[id].title })) };
+}
+
+/** What another page needs to tell what the reader has. */
+export function placing(): Placing {
+  const { readings, owner, devs } = nextData();
+  return { readings: readings.map(({ id, needs, questions }) => ({ id, needs, questions })), owner, devs };
+}
+
+/** The first placed reading that shows each atom: as its own statement, or else beside it. */
+function shown(): Map<string, number> {
+  if (g.__archeShown) return g.__archeShown;
+  const out = new Map<string, number>();
+  for (const list of ["atoms", "shows"] as const) all().forEach((r, i) => r.reading[list].forEach((a) => !out.has(a) && out.set(a, i)));
+  return (g.__archeShown = out);
+}
+/** What a proof needs: the places of the readings that show it, and how many statements no placed reading shows. Null without any of the first. */
+export function restsOn(proof: string): Rests | null {
+  const a = loadAtom(proof);
+  const needs = new Set((a?.requires ?? []).flatMap((r) => (r ? [loadAtom(r.atom)?.proves ?? r.atom] : [])));
+  needs.delete(a?.proves ?? "");
+  const at = [...needs].map((n) => shown().get(n));
+  const on = [...new Set(at.filter((i) => i !== undefined))];
+  return on.length ? { on, unseen: at.filter((i) => i === undefined).length } : null;
 }
 
 /**

@@ -22,7 +22,11 @@ This is a semidirect product, for $2^3 = 8$ is $1$ modulo $7$. The second factor
 [^seven]: ![seven]
   Multiplication by $2$ on the remainders modulo $7$. Follow the arrows backwards, and you see multiplication by $4$.
 
-And here are three more. Modulo $8$ the squares of $3$, $5$ and $7$ are all $1$. So a group with two elements can act on $C_8$ by multiplying with $3$, or with $5$, or with $7$. Guess how many different groups these five actions give, before you go on.
+And here are three more. Modulo $8$ the squares of $3$, $5$ and $7$ are all $1$. So a group with two elements can act on $C_8$ by multiplying with $3$, or with $5$, or with $7$. 
+
+:::write guess line | A guess
+How many different groups do these five actions give, if isomorphic groups are counted once?
+:::
 
 ## Two that are the same
 
@@ -40,6 +44,8 @@ Since $4^{-j} = 2^j$, the two agree.
 
 So $\theta$ is an isomorphism. The two rules give one group with two sets of names.
 
+::drills rename
+
 ## Three that are different
 
 Now look at $C_8 \rtimes_t C_2$ for $t = 3, 5, 7$. The group $C_2$ has only one generator, so there is nothing to rename. But this proves nothing yet: there could be an isomorphism of quite another kind. To show that the groups are different we need something that every isomorphism keeps. Count the elements of order two.
@@ -55,7 +61,13 @@ The groups $C_7 \rtimes_2 C_3$ and $C_7 \rtimes_4 C_3$ are isomorphic.
 In $C_8 \rtimes_t C_2$ [there are four, two or eight elements $(x, 1)$ of order two][^squares], for $t = 3, 5, 7$. Together with $(4, 0)$ this makes $5$, $3$ and $9$. So no two of these three groups are isomorphic.
 :::
 
-The five actions give four groups. What is the difference between the two cases? Both times the acting group is cyclic, and both times the numbers compared have the same order. But $2$ and $4$ have the same powers $1, 2, 4$. The numbers $3$, $5$ and $7$ do not: the powers of $3$ are $1, 3$, and those of $5$ are $1, 5$.
+::drills order-two
+
+:::recall guess
+There are four groups: one for $C_7$ and three for $C_8$.
+:::
+
+What is the difference between the two cases? Both times the acting group is cyclic, and both times the numbers compared have the same order. But $2$ and $4$ have the same powers $1, 2, 4$. The numbers $3$, $5$ and $7$ do not: the powers of $3$ are $1, 3$, and those of $5$ are $1, 5$.
 
 ## Renaming both factors
 
@@ -110,6 +122,13 @@ The group $C_4$ can act on $C_5$ by letting its generator multiply by $1$, $2$, 
 Three. The powers of $2$ and the powers of $3$ are the same, namely all four numbers. The powers of $4$ are $1$ and $4$. The group $\operatorname{Aut}(C_5)$ is abelian, so conjugate subgroups are equal. There are three images, and so at most three groups. We shall soon see that there are exactly three.
 :::
 
+:::note
+![images]
+*Three images.* The automorphisms of $C_5$ are the multiplications by $1, 2, 4, 3$, here as the powers of $2$ around a circle. The dark ones occur if the generator of $C_4$ acts by $1$, by $4$, and by $2$ or $3$.
+:::
+
+::drills images
+
 Where was it used that $H$ is finite and cyclic? Drop either word, and the statement fails.
 
 :::atom grp.products.false-same-image-same-product | Is the image always enough?
@@ -139,6 +158,8 @@ Any two non-abelian semidirect products of $C_q$ by $C_p$ are isomorphic.
 :::
 
 The reason for both is the same. The automorphisms of $C_q$ are the multiplications by $1, \ldots, q - 1$, and it is known that they form a cyclic group, with $q - 1$ elements. Such a group has a subgroup with $p$ elements exactly when $p$ divides $q - 1$, and then it has only one.
+
+::drills two-primes
 
 If $\operatorname{Aut}(N)$ is larger, there can be several classes.
 
@@ -174,6 +195,8 @@ If $|H|$ is a power of a prime, then $H$ and its image are Sylow subgroups of th
 
 This also settles the products of $C_5$ and $C_4$. The orders $5$ and $4$ have no common divisor except $1$, and $4$ is a power of a prime. The three images are different, so there are exactly three groups.
 
+::drills recover
+
 :::pause
 In $S_3$ take $N = C_3$ and $H = \lbrace e, (1\,2) \rbrace$. Conjugation by a three-cycle is an isomorphism from $S_3$ to itself. Is it a pair of renamings?
 +++
@@ -188,6 +211,18 @@ For $C_8$ and $C_2$ the theorem says nothing, since $2$ divides both orders. The
 - Two descriptions can differ only in the names. Look for an automorphism of each part that turns one description into the other.
 - If a finite cyclic group acts, ask for the image, not for the generator.
 - If an isomorphism does not respect the parts that you have chosen, follow it by a conjugation that puts them back.
+
+:::write whole-proof proof | One proof from memory
+Let $p$ and $q$ be primes. Prove that any two semidirect products $C_q \rtimes C_p$ that are not abelian are isomorphic. You may use that the automorphisms of $C_q$ form a cyclic group.
++++ hint
+What does an action that is not trivial look like for a group of prime order? Then rename a generator of $C_p$.
++++
+Let $\varphi$ and $\psi$ be the two actions of $C_p$ on $C_q$. If an action is trivial, the product is direct, and so it is abelian. So neither is trivial. The kernel of $\varphi$ is a subgroup of $C_p$ other than $C_p$, so it is trivial, because $p$ is prime. So the image of $\varphi$ has $p$ elements, and so has the image of $\psi$.
+
+A finite cyclic group has only one subgroup with $p$ elements, if any. So $\varphi$ and $\psi$ are isomorphisms from $C_p$ onto the same subgroup of $\operatorname{Aut}(C_q)$. Let $\beta = \psi^{-1} \circ \varphi$. This is an automorphism of $C_p$, and $\psi_{\beta(h)} = \varphi_h$ for every $h$.
+
+Send $(n, h)$ to $(n, \beta(h))$. This is a bijection. The product $(n\,\varphi_h(n'),\ hh')$ goes to $(n\,\psi_{\beta(h)}(n'),\ \beta(h)\beta(h'))$, and this is the product of the images. So the two groups are isomorphic.
+:::
 
 ## Problems
 

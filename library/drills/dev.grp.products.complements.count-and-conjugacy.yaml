@@ -1,0 +1,119 @@
+owner: dev.grp.products.complements.count-and-conjugacy
+piles:
+- name: measure
+  title: Measure the distance
+  show: 1
+  place: after the theorem on crossed homomorphisms
+  note: '*From $H$ to $K$ inside one coset.* For each $h$ look for the element of $K$ in the coset of $h$. What you must
+    put in front of $h$ to reach it is $d(h)$.'
+  items:
+  - check: dev.grp.products.complements.count-and-conjugacy.check-03
+    marks: {purpose: read-off-the-difference, needs: [], world: S3, load: 1}
+- name: solve-for-d
+  title: Count by an equation
+  show: 1
+  place: after the four complements of the rotations
+  note: '*One equation, one unknown.* If the complement has two elements, everything is decided by the single value $d(s)$.
+    Write down what $s \cdot s = e$ asks of it, and count the solutions.'
+  items:
+  - id: dev.grp.products.complements.count-and-conjugacy/count-by-an-equation
+    marks: {purpose: count-by-one-equation, capability: apply, about: [grp.products.complements-and-crossed-homomorphisms],
+      needs: [], world: Z/n, load: 2, belief: The number of complements depends only on the orders.}
+    form: numbers
+    question: Let $s$ act on $\mathbb{Z}/12$ as multiplication by $t$, where $t^2 = 1$ modulo $12$, and let $G$ be the group
+      of the pairs $(x, j)$, with $j$ modulo $2$ and the product $(x, j)(y, k) = (x + t^j y,\ j + k)$. How many complements
+      has the subgroup $N$ of the pairs $(x, 0)$?
+    rows:
+    - $t = 1$
+    - $t = 5$
+    - $t = 7$
+    - $t = 11$
+    answer:
+    - 2
+    - 6
+    - 4
+    - 12
+    explanation: A complement consists of $(0, 0)$ and one element $(x, 1)$ whose square is $(0, 0)$. The square is $(x
+      + tx, 0)$. So one counts the $x$ modulo $12$ with $(1 + t)x = 0$. For $t = 1$ these are $0$ and $6$. For $t = 5$ one
+      needs $6x = 0$, so $x$ is even. For $t = 7$ one needs $8x = 0$, so $x$ is a multiple of $3$. For $t = 11$ every $x$
+      will do.
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/CountComplements.lean
+      declaration: Arche.Drills.Items.CountComplements.count_by_an_equation
+      scope: To be written.
+- name: conjugates
+  title: Count the conjugates
+  show: 2
+  place: after the number of conjugates
+  note: '*What stays, and what moves.* Count the elements of $N$ that commute with $H$. The number of conjugates is an index,
+    so few such elements mean many conjugates.'
+  items:
+  - check: dev.grp.products.complements.count-and-conjugacy.check-05
+    marks: {purpose: count-the-conjugates, needs: [permutations], world: permutations, load: 3}
+  - id: dev.grp.products.complements.count-and-conjugacy/conjugates-of-a-reflection
+    marks: {purpose: count-the-conjugates, capability: apply, about: [grp.products.conjugates-of-a-complement], needs: [],
+      world: dihedral, load: 2, belief: All reflections are conjugate.}
+    form: numbers
+    question: In the group of the $2n$ symmetries of a regular polygon with $n$ corners let $H = \lbrace e, s \rbrace$ with
+      a reflection $s$. How many different subgroups $gHg^{-1}$ are there?
+    rows:
+    - $n = 5$
+    - $n = 6$
+    - $n = 7$
+    - $n = 8$
+    answer:
+    - 5
+    - 3
+    - 7
+    - 4
+    explanation: $H$ is a complement of the group $N$ of the rotations. A rotation $a$ satisfies $sas^{-1} = a^{-1}$, so
+      it commutes with $s$ if and only if $a^2 = e$. If $n$ is odd, this is true only for $a = e$, and there are $n$ conjugates.
+      If $n$ is even, the half turn commutes with $s$ too, and there are $n/2$.
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/CountComplements.lean
+      declaration: Arche.Drills.Items.CountComplements.conjugates_of_a_reflection
+      scope: To be written.
+- name: principal
+  title: All functions, and the principal ones
+  show: 1
+  place: after the principal functions
+  note: '*Two counts from one formula.* First count the values that $d(s)$ may take. Then count the values that come from
+    conjugation. The quotient of the two numbers says something about classes.'
+  items:
+  - check: dev.grp.products.complements.count-and-conjugacy.check-02
+    marks: {purpose: count-the-principal-ones, needs: [], world: cyclic, load: 2}
+- name: one-class
+  title: When is there only one class?
+  show: 2
+  place: after the four stabilisers in $S_4$
+  note: '*Can a difference be undone?* Two complements are conjugate if and only if the function that leads from one to
+    the other comes from an element of $N$. So one has to solve an equation in $N$.'
+  items:
+  - check: dev.grp.products.complements.count-and-conjugacy.check-07
+    marks: {purpose: are-all-conjugate, needs: [permutations], world: permutations, load: 2}
+  - id: dev.grp.products.complements.count-and-conjugacy/odd-and-abelian
+    marks: {purpose: are-all-conjugate, capability: apply, about: [grp.products.complements-and-crossed-homomorphisms, grp.products.conjugates-of-a-complement],
+      needs: [], world: any, load: 3, belief: There are always several classes if there are several complements.}
+    form: yesno
+    question: A finite group $G$ has an abelian normal subgroup $N$ with an odd number of elements, and $N$ has the complement
+      $H = \lbrace e, s \rbrace$. Must every complement of $N$ in $G$ be conjugate to $H$?
+    answer: true
+    explanation: Let $\lbrace e, as \rbrace$ with $a \in N$ be another complement. From $(as)^2 = e$ one gets $sas^{-1}
+      = a^{-1}$. Since $N$ has odd order, $a = b^2$ for a power $b$ of $a$, and then $sbs^{-1} = b^{-1}$ too. So $bsb^{-1}
+      = b \cdot (sb^{-1}s^{-1}) \cdot s = b^2s = as$. So $b$ carries $H$ to the other complement.
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/CountComplements.lean
+      declaration: Arche.Drills.Items.CountComplements.odd_and_abelian
+      scope: To be written.
+- name: smaller
+  title: A smaller normal subgroup
+  show: 1
+  place: after the three ways to get new complements
+  note: '*Same subgroup, different groups.* Whether $M$ has a complement depends on the group in which one looks. In each
+    row say first which orders are possible for a complement.'
+  items:
+  - check: dev.grp.products.complements.count-and-conjugacy.check-10
+    marks: {purpose: complements-in-a-smaller-group, needs: [], world: dihedral, load: 2}

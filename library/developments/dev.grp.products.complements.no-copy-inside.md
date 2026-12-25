@@ -23,6 +23,10 @@ It is not, since it lies inside $N$. And there is no other subgroup of order two
 [^neck]: ![neck]
   The subgroups of $Q_8$. Whoever goes up from $\lbrace 1 \rbrace$ must pass through $\lbrace 1, -1 \rbrace$.
 
+:::write guess short | A guess
+The group $D_4$ of the symmetries of a square also has eight elements. Which of its normal subgroups, other than $\lbrace e \rbrace$ and $D_4$, have a complement: all, some or none? Which one worries you?
+:::
+
 ## A subgroup that cannot be avoided
 
 :::pause
@@ -37,9 +41,12 @@ We did not need a subgroup that lies in all others. It is enough that any two su
 Let $G$ be a group in which any two subgroups other than $\lbrace e \rbrace$ have an element other than $e$ in common. Then no normal subgroup of $G$ has a complement, except $\lbrace e \rbrace$ and $G$.
 :::
 
-::check check-06
+::drills all-meet
 
-Among the subgroups of $\mathbb{Z}$ other than $\lbrace 0 \rbrace$ there is no smallest one. But the subgroups $a\mathbb{Z}$ and $b\mathbb{Z}$ share the number $ab$. So the statement applies all the same.
+Among the subgroups of $\mathbb{Z}$ other than $\lbrace 0 \rbrace$ there is no smallest one. But the subgroups $a\mathbb{Z}$ and $b\mathbb{Z}$, with $a, b \ne 0$, [share the number $ab$][^multiples]. So the statement applies all the same.
+
+[^multiples]: ![multiples]
+  The multiples of $4$ above and those of $6$ below. The dark numbers are common to both.
 
 :::atom grp.products.false-nonsimple-groups-split | Can every group be taken apart?
 *"If a group has a normal subgroup other than $\lbrace e \rbrace$ and itself, then it is a semidirect product of two smaller groups."*
@@ -65,9 +72,9 @@ In many groups there are subgroups that meet only in $e$, and the statement abov
 
 A complement carries the orders of the quotient back into the group: each coset of $M$ would contain an element whose order is that of the coset. The order of an element is never smaller than that of its coset. So if in one coset even the least order is larger, there is no complement.
 
-::check check-02
+::drills orders
 
-In the last two rows the group and the normal subgroup are the same. One coset finds nothing wrong, and the other shows that there is no complement. So one must not stop at the first coset that passes.
+In $D_4$ the coset of $s$ finds nothing wrong, and the coset of $r$ shows that $M$ has no complement. So one must not stop at the first coset that passes.
 
 ## Going through the candidates
 
@@ -76,18 +83,27 @@ If all cosets pass, [there may still be no complement](/atom/tech.split-with-a-s
 :::pause
 Do this once more for $M = \lbrace e, r^2 \rbrace$ in $D_4$. Which subgroups have order four?
 +++
-One is $\langle r \rangle$. Any other contains a reflection $t$, and besides it a product of two reflections or another rotation. So it contains a rotation other than $e$, but not $r$ or $r^3$, which would give all of $D_4$. So it is $\lbrace e, r^2, t, r^2t \rbrace$. There are two of them, $\lbrace e, r^2, s, r^2s \rbrace$ and $\lbrace e, r^2, rs, r^3s \rbrace$.
+One is $\langle r \rangle$. Any other contains a reflection $t$. Multiplication by $t$ exchanges its rotations and its reflections, so it has two of each. The two rotations form a subgroup, and this is $\lbrace e, r^2 \rbrace$. So it is $\lbrace e, r^2, t, r^2t \rbrace$. There are two of them, $\lbrace e, r^2, s, r^2s \rbrace$ and $\lbrace e, r^2, rs, r^3s \rbrace$.
 
-All three contain $r^2$. So $M$ has no complement.
+[All three contain $r^2$][^square]. So $M$ has no complement.
 :::
+
+[^square]: ![square]
+  The subgroups of $D_4$. Those of order four and $M$ are dark. All three of order four lie above $M$.
+
+:::recall guess
+The three subgroups of order four are normal, and each has a complement: take a reflection that does not lie in it. Only $M$ has none.
+:::
+
+::drills candidates
 
 It is not enough to find a copy of the quotient somewhere in the group. The quotient $D_4/M$ has four elements, each of which has square $e$. The second and the third subgroup in the list are isomorphic to it. But neither is a complement.
 
 ## No simple rule
 
-Is there a property of $N$ or of the quotient that promises a complement?
+Is there a property of $N$, of $G$ or of the quotient that promises a complement?
 
-::check check-08
+::drills no-rule
 
 So a normal subgroup may fail to have a complement although the quotient is cyclic, or $N$ is the centre, or $G$ is abelian. One hypothesis that helps is this: if $G$ is finite and the numbers $|N|$ and $|G/N|$ are coprime, that is, have no common factor except $1$, then there is always a complement. This is the [theorem of Schur and Zassenhaus](/atom/grp.solvable.schur-zassenhaus), and its proof needs other tools.
 
@@ -96,6 +112,18 @@ So a normal subgroup may fail to have a complement although the quotient is cycl
 - To show that something does not exist, look for an obstacle that every candidate must meet. In $Q_8$ this is the element $-1$.
 - Begin with the cheapest test. First compare the orders of cosets and elements. If this shows nothing, go through the subgroups of the right order.
 - If the orders show no obstacle, this does not prove that there is a complement. For that you have to find one.
+
+:::write whole-proof proof | One proof from memory
+Prove that in $Q_8 = \lbrace \pm 1, \pm i, \pm j, \pm k \rbrace$ no normal subgroup other than $\lbrace 1 \rbrace$ and $Q_8$ has a complement. Then say which property of $Q_8$ you used, and state what you have proved for every group with this property.
++++ hint
+What is the square of $i$, of $-i$, of $j$?
++++
+Let $K$ be a subgroup of $Q_8$ other than $\lbrace 1 \rbrace$. It contains $-1$, or one of $\pm i, \pm j, \pm k$. The square of each of these six is $-1$. So $K$ contains $-1$ in any case.
+
+Let $N$ be a normal subgroup other than $\lbrace 1 \rbrace$ and $Q_8$, and suppose that it has a complement $H$. If $H$ were $\lbrace 1 \rbrace$, then $NH = N$ would not be $Q_8$. So $-1$ lies in $N$ and in $H$, and $N \cap H$ is not trivial. This is a contradiction.
+
+We used only that any two subgroups other than the trivial one have an element other than the identity in common. In every group with this property only the trivial subgroup and the whole group have complements among the normal subgroups.
+:::
 
 ## Problems
 

@@ -1,0 +1,147 @@
+owner: dev.grp.products.complements.no-copy-inside
+piles:
+- name: all-meet
+  title: Do any two subgroups meet?
+  show: 2
+  place: after the statement on groups in which any two subgroups meet
+  note: '*Look for two that miss each other.* One pair of subgroups with only the identity in common is enough to show that
+    the statement does not apply. Small subgroups are the best candidates.'
+  items:
+  - check: dev.grp.products.complements.no-copy-inside.check-06
+    marks: {purpose: do-all-subgroups-meet, needs: [], world: several, load: 1}
+  - id: dev.grp.products.complements.no-copy-inside/how-many-split-off
+    marks: {purpose: count-those-that-split, capability: apply, about: [grp.products.no-complement-when-subgroups-all-meet],
+      needs: [], world: several, load: 2, belief: In an abelian group every subgroup has a complement.}
+    form: numbers
+    question: How many normal subgroups $N$ of the given group have a complement? Count also the trivial subgroup and the
+      whole group, which are complements of each other.
+    rows:
+    - $\mathbb{Z}/8$ under addition
+    - $\mathbb{Z}/12$ under addition
+    - $\mathbb{Z}/30$ under addition
+    - the quaternion group $Q_8 = \lbrace \pm 1, \pm i, \pm j, \pm k \rbrace$
+    answer:
+    - 2
+    - 4
+    - 8
+    - 2
+    explanation: Modulo $8$ every subgroup other than $\lbrace 0 \rbrace$ contains $4$, and in $Q_8$ every one other than
+      $\lbrace 1 \rbrace$ contains $-1$. So only the trivial subgroup and the whole group are left. Modulo $n$ there is
+      one subgroup of each order $d$ that divides $n$. Its complement must have order $n/d$, and the two meet only in $0$
+      if and only if $d$ and $n/d$ have no common factor except $1$. For $n = 12$ this leaves $d = 1, 3, 4, 12$. For $n
+      = 30 = 2 \cdot 3 \cdot 5$ all eight divisors will do.
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/NoCopyInside.lean
+      declaration: Arche.Drills.Items.NoCopyInside.how_many_split_off
+      scope: To be written.
+- name: orders
+  title: Compare the orders
+  show: 1
+  place: after the order test
+  note: '*One coset can decide, but only in one direction.* Compare the two numbers in each row. Ask what you would know
+    if you had seen only this row.'
+  items:
+  - check: dev.grp.products.complements.no-copy-inside.check-02
+    marks: {purpose: order-of-a-coset, needs: [], world: several, load: 2}
+- name: candidates
+  title: Go through the candidates
+  show: 2
+  place: after the subgroups of order four in the symmetries of the square
+  note: '*Three subgroups of the same order.* List the subgroups of the right order once, and use the list three times.
+    Subgroups of the same order in the same abelian group can still behave differently.'
+  items:
+  - id: dev.grp.products.complements.no-copy-inside/three-of-order-two
+    marks: {purpose: go-through-the-candidates, capability: apply, about: [grp.products.no-complement-when-subgroups-all-meet],
+      needs: [], world: small, load: 2, belief: Subgroups of the same order have equally many complements.}
+    form: numbers
+    question: Let $G = \mathbb{Z}/2 \times \mathbb{Z}/4$ under addition. How many complements has the subgroup $N = \lbrace
+      (0, 0), x \rbrace$ of order two?
+    rows:
+    - $x = (1, 0)$
+    - $x = (0, 2)$
+    - $x = (1, 2)$
+    answer:
+    - 2
+    - 0
+    - 2
+    explanation: A complement has four elements. The subgroups with four elements are $\lbrace (0, k) \rbrace$ with $k$
+      modulo $4$, then $\lbrace (0,0), (1,1), (0,2), (1,3) \rbrace$, and $\lbrace (0,0), (1,0), (0,2), (1,2) \rbrace$. A
+      subgroup of order four is a complement if and only if it does not contain $x$. All three contain $(0, 2)$. Only the
+      last contains $(1, 0)$, and only the last contains $(1, 2)$.
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/NoCopyInside.lean
+      declaration: Arche.Drills.Items.NoCopyInside.three_of_order_two
+      scope: To be written.
+  - id: dev.grp.products.complements.no-copy-inside/copy-or-complement
+    marks: {purpose: copy-or-complement, capability: recognise, about: [grp.products.complement], needs: [], world: any,
+      load: 2, belief: A copy of the quotient that does not lie in the normal subgroup is a complement.}
+    form: choice
+    many: true
+    question: Let $N$ be a normal subgroup of a finite group $G$, and let $K$ be a subgroup of $G$ that is isomorphic to
+      $G/N$. Which further facts make sure that $K$ is a complement of $N$?
+    options:
+    - $K$ does not lie in $N$.
+    - $N \cap K = \lbrace e \rbrace$
+    - $K$ is normal in $G$.
+    - The orders of $N$ and $K$ are coprime.
+    - $NK = G$
+    notes:
+    - Could $K$ contain $N$?
+    - ''
+    - Could $K$ contain $N$?
+    - ''
+    - ''
+    answer:
+    - 1
+    - 3
+    - 4
+    explanation: $K$ has $|G/N|$ elements, so $|N| \cdot |K| = |G|$. Then each of the two conditions $N \cap K = \lbrace
+      e \rbrace$ and $NK = G$ gives the other. If the orders are coprime, the intersection is trivial, since its order divides
+      both. In the symmetries of a square let $r$ be a quarter turn and $s$ a reflection, $N = \lbrace e, r^2 \rbrace$ and
+      $K = \lbrace e, r^2, s, r^2s \rbrace$. In $G/N$ all squares are trivial, so $K$ is isomorphic to it. $K$ is normal
+      and does not lie in $N$, but it contains $N$.
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/NoCopyInside.lean
+      declaration: Arche.Drills.Items.NoCopyInside.copy_or_complement
+      scope: To be written.
+- name: no-rule
+  title: Does this promise a complement?
+  show: 1
+  place: after the question about a simple rule
+  note: '*Try the smallest groups first.* For each condition look for a small group that satisfies it and has no complement.
+    The cyclic group of order four and the quaternion group are good places to begin.'
+  items:
+  - id: dev.grp.products.complements.no-copy-inside/what-promises-one
+    marks: {purpose: what-promises-a-complement, capability: recognise, about: [grp.products.false-quotient-lifts-to-subgroup],
+      needs: [], world: any, load: 2, belief: 'If the quotient is simple enough, there is a complement.'}
+    form: choice
+    many: true
+    question: Let $N$ be a normal subgroup of a group $G$. Which conditions make sure that $N$ has a complement in $G$?
+    options:
+    - $G/N$ is cyclic.
+    - $G$ is abelian.
+    - $G/N$ is infinite and cyclic.
+    - $N$ is the centre of $G$.
+    - $G$ is cyclic with $30$ elements.
+    notes:
+    - Think of a group with four elements.
+    - Think of a group with four elements.
+    - ''
+    - Think of the quaternion group.
+    - ''
+    answer:
+    - 2
+    - 4
+    explanation: If $G/N$ is infinite cyclic, generated by the coset of $x$, then $\langle x \rangle$ is a complement, for
+      $x^k$ lies in $N$ only for $k = 0$. A cyclic group of order $30$ has one subgroup for each divisor $d$ of $30$, and
+      $d$ and $30/d$ are coprime, so the subgroups of these orders are complements of each other. The subgroup of order
+      two in the cyclic group of order four refutes the first two conditions. In the quaternion group $\lbrace 1, -1 \rbrace$
+      is the centre, and it lies in every subgroup other than $\lbrace 1 \rbrace$.
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/NoCopyInside.lean
+      declaration: Arche.Drills.Items.NoCopyInside.what_promises_one
+      scope: To be written.

@@ -120,6 +120,12 @@ import Arche.Developments.PlaceForPairs.Claim3
 import Arche.Developments.PlaceForPairs.Claim4
 import Arche.Developments.PlaceForPairs.Claim5
 import Arche.Developments.PlaceForPairs.Claim6
+import Arche.Developments.PointLinePlane.Claim1
+import Arche.Developments.PointLinePlane.Claim2
+import Arche.Developments.PointLinePlane.Claim3
+import Arche.Developments.PointLinePlane.Claim4
+import Arche.Developments.PointLinePlane.Claim5
+import Arche.Developments.PointLinePlane.Claim6
 import Arche.Developments.ProductFormulaAmbiguity.Check01
 import Arche.Developments.ProductFormulaAmbiguity.Check02
 import Arche.Developments.ProductFormulaAmbiguity.Check03

@@ -9,6 +9,7 @@ import Arche.Drills.Claims.Determinants
 import Arche.Drills.Claims.Dedekind
 import Arche.Drills.Claims.Dimensions
 import Arche.Drills.Claims.Duals
+import Arche.Drills.Claims.Eigenvalues
 import Arche.Drills.Claims.IndexOfIntersection
 import Arche.Drills.Claims.Lagrange
 import Arche.Drills.Claims.OrbitStabiliser
@@ -47,6 +48,7 @@ import Arche.Drills.Items.Partition
 import Arche.Drills.Items.PlaceForPairs
 import Arche.Drills.Items.PlacementLaws
 import Arche.Drills.Items.PlacementQuotients
+import Arche.Drills.Items.PointLinePlane
 import Arche.Drills.Items.Practise
 import Arche.Drills.Items.ProductFormula
 import Arche.Drills.Items.ProductSubgroup

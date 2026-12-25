@@ -1,0 +1,43 @@
+id: grp.renaming.no-sign.proof
+kind: proof
+cluster: grp-renaming
+status: draft
+title: Exchange infinitely many pairs, and move on by two
+gist: An exchange of two points is the quotient of an exchange of infinitely many pairs and of the same exchange
+  shifted by two places.
+body: |-
+  *The argument*
+
+  *Step 1.* Let $p\ne q$ be points of $X$. As $X$ is infinite, there are different points $x_k\in X$ for all integers $k$ with $x_0=p$ and $x_1=q$. Let $a$ exchange $x_{2k}$ and $x_{2k+1}$ for all $k\ge0$, and let $s$ send $x_k$ to $x_{k+2}$ for all integers $k$. All other points stay where they are. Then $sas^{-1}$ exchanges $x_{2k}$ and $x_{2k+1}$ for all $k\ge1$. So
+  $$(p\,q)=a\cdot(sas^{-1})=a\,s\,a^{-1}s^{-1},$$
+  because $a=a^{-1}$. As $B$ is commutative, $\varphi((p\,q))=\varphi(a)\varphi(s)\varphi(a)^{-1}\varphi(s)^{-1}=1$.
+
+  *Step 2.* A permutation that moves only finitely many points is a product of finitely many exchanges of two points. So $\varphi$ sends it to $1$. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: grp.renaming.no-sign
+requires:
+- atom: grp.permutations.sign-on-a-finite-set
+  capability: read
+  reason: A permutation that moves finitely many points is a product of exchanges of two points.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Let $p\ne q$ be points of $X$.
+  title: One exchange as a commutator
+- id: s2
+  output: A permutation that moves only finitely many points is a product of finitely many exchanges of two points.
+  title: Finitely many points
+  after:
+  - s1
+lean:
+  path: lean/Arche/Lessons/Next/N2Renaming/NoSign.lean
+  declaration: Arche.Lessons.Next.N2Renaming.NoSign.no_sign
+  scope: Both sentences of the statement, for every infinite set and every commutative group. The permutations a
+    and s are defined on the integers as in Step 1 and carried to the points x_k, and the exchange is written as
+    the commutator a s a⁻¹ s⁻¹. That a permutation that moves finitely many points is a product of exchanges is
+    taken from Mathlib.

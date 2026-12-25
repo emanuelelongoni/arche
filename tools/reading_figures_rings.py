@@ -379,3 +379,51 @@ with Fig("back", 120) as f:
     f.dot(58, 60, "a"); f.dot(198, 60, "b")
     f.text(46, 65, "_X_", "end"); f.text(210, 65, "_x_", "start")
     f.arrow(58, 60, 198, 60, bend=-20, cut=(9, 10)); f.arrow(198, 60, 58, 60, bend=-20, cut=(9, 10))
+
+
+# ---------------------------------------------------------------- Do its values determine a polynomial?
+folder("dev.ring.free.values.do-values-decide")
+
+with Fig("digits", 76) as f:
+    c = (3, 0, 2, 4)
+    assert sum(c) == 9 and sum(v * 10 ** (3 - i) for i, v in enumerate(c)) == 3024
+    for i, v in enumerate(c):
+        f.box(38 + 48 * i, 6, 40, 32, "wash", 6); f.text(58 + 48 * i, 28, str(v), size=17)
+        f.text(58 + 48 * i, 60, ("_X_³", "_X_²", "_X_", "1")[i])
+
+
+def hours(f, n, dark, r=62, cx=128, cy=84):
+    for k in range(n):
+        x, y = on(cx, cy, r, k, n)
+        f.dot(x, y, "a" if k in dark else "c", 5 if k in dark else 4)
+        x, y = on(cx, cy, r + 17, k, n); f.text(x, y + 5, str(k))
+
+
+with Fig("eight", 170) as f:
+    hours(f, 8, [k for k in range(8) if (k * k - 1) % 8 == 0])
+
+with Fig("three", 128) as f:
+    v0, v1, v2 = ([p(x) % 3 for x in range(3)] for p in (lambda x: 2 * x * x + 1, lambda x: 2 * x * x + 2 * x, lambda x: x * x + 2 * x + 1))
+    assert (v0, v1, v2) == ([1, 0, 0], [0, 1, 0], [1, 1, 0])
+    for k, (t, v) in enumerate((("2_X_² + 1", v0), ("2_X_² + 2_X_", v1), ("_X_² + 2_X_ + 1", v2))):
+        y = 6 + 34 * k + (12 if k == 2 else 0)
+        f.text(116, y + 17, t, "end", 14)
+        for i, x in enumerate(v):
+            if x:
+                f.box(130 + 34 * i, y, 30, 24, "wash", 5)
+            f.text(145 + 34 * i, y + 17, str(x), size=14)
+    f.line(128, 79, 230, 79, "l")
+
+with Fig("five", 170) as f:
+    for k in range(5):
+        x, y = on(128, 88, 50, k, 5); f.dot(x, y, "a", 5)
+        assert (k ** 5 - k) % 5 == 0
+        x, y = on(128, 88, 74, k, 5); f.text(x, y + 5, f"_X_ − {k}" if k else "_X_")
+
+with Fig("four", 150) as f:
+    at = [on(128, 74, 48, k, 4) for k in range(4)]
+    for a, b in ((0, 2), (1, 3)):
+        f.line(*at[a], *at[b], "h")
+    for k in range(4):
+        f.dot(*at[k], "a" if k % 2 == 0 else "b", 5)
+        x, y = on(128, 74, 66, k, 4); f.text(x, y + 5, str(k))

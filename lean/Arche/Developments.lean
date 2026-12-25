@@ -395,6 +395,13 @@ import Arche.Developments.WhatGoesForX.Claim4
 import Arche.Developments.WhatGoesForX.Claim5
 import Arche.Developments.WhatGoesForX.Claim6
 import Arche.Developments.WhatGoesForX.Claim7
+import Arche.Developments.DoValuesDecide.Claim1
+import Arche.Developments.DoValuesDecide.Claim2
+import Arche.Developments.DoValuesDecide.Claim3
+import Arche.Developments.DoValuesDecide.Claim4
+import Arche.Developments.DoValuesDecide.Claim5
+import Arche.Developments.DoValuesDecide.Claim6
+import Arche.Developments.DoValuesDecide.Claim7
 import Arche.Developments.EnoughOpens.Claim1
 import Arche.Developments.EnoughOpens.Claim2
 import Arche.Developments.EnoughOpens.Claim3

@@ -210,10 +210,12 @@ piles:
       $0$ and three times the identity do. The third matrix does not commute with $\begin{pmatrix} 1 & 0 \\ 0 & 0 \end{pmatrix}$,
       and the fourth not with $\begin{pmatrix} 0 & 1 \\ 0 & 0 \end{pmatrix}$.
     lean:
-      status: open
+      status: certified
       path: lean/Arche/Drills/Items/WhatGoesForX.lean
       declaration: Arche.Drills.Items.WhatGoesForX.which_matrices
-      scope: To be written.
+      scope: For the rational 2 × 2 matrices the homomorphism exists for the matrix 0 and for three times the identity,
+        and not for (0 1; 1 0) and (1 0; 0 2). In every ring, commutative or not, it exists exactly if s commutes with all
+        elements. The products that the notes ask for are proved too, and they differ.
   - id: dev.ring.free.universal.what-goes-for-x/where-the-square-breaks
     marks: {purpose: which-elements-can-be-substituted, capability: explain, about: [ring.free.false-substitution], needs: [],
       world: any, load: 2, belief: An identity between polynomials holds for all elements of the ring of coefficients.}
@@ -267,7 +269,9 @@ piles:
       in $X$ becomes a polynomial in $u$. With $u = 2X$ one only gets polynomials whose coefficient at $X$ is even, so $X$
       is not among them. With $u = X^2$ one only gets polynomials in which every exponent is even.
     lean:
-      status: open
+      status: certified
       path: lean/Arche/Drills/Items/WhatGoesForX.lean
       declaration: Arche.Drills.Items.WhatGoesForX.letters_for_integers
-      scope: To be written.
+      scope: 'Every polynomial with integer coefficients can be written with X - 5 and with 3 - X. With 2X and with X² this
+        is not so, and X itself cannot be written: with 2X the coefficient at X is always even, and with X² only even exponents
+        occur.'

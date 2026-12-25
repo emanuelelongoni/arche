@@ -203,16 +203,16 @@ exactly if `s` commutes with all elements. The products of the notes are given t
 theorem which_matrices :
     let R := Matrix (Fin 2) (Fin 2) ℚ
     let May : R → Prop := fun s => ∃ F : R[X] →+* R, (∀ c, F (C c) = c) ∧ F X = s
-    (May !![0, 0; 0, 0] ∧ May !![3, 0; 0, 3] ∧ ¬ May !![0, 1; 0, 0] ∧ ¬ May !![1, 0; 0, 2]) ∧
+    (May !![0, 0; 0, 0] ∧ May !![3, 0; 0, 3] ∧ ¬ May !![0, 1; 1, 0] ∧ ¬ May !![1, 0; 0, 2]) ∧
     (∀ (S : Type*) [Ring S] (s : S),
       (∃ F : S[X] →+* S, (∀ c, F (C c) = c) ∧ F X = s) ↔ ∀ c, s * c = c * s) ∧
-    ((!![1, 0; 0, 0] * !![0, 1; 0, 0] : R) = !![0, 1; 0, 0] ∧
-      (!![0, 1; 0, 0] * !![1, 0; 0, 0] : R) = !![0, 0; 0, 0]) ∧
+    ((!![1, 0; 0, 0] * !![0, 1; 1, 0] : R) = !![0, 1; 0, 0] ∧
+      (!![0, 1; 1, 0] * !![1, 0; 0, 0] : R) = !![0, 0; 1, 0]) ∧
     (!![1, 0; 0, 2] * !![0, 1; 0, 0] : R) = !![0, 1; 0, 0] ∧
       (!![0, 1; 0, 0] * !![1, 0; 0, 2] : R) = !![0, 2; 0, 0] := by
   intro R May
-  have p1 : (!![1, 0; 0, 0] * !![0, 1; 0, 0] : R) = !![0, 1; 0, 0] := by decide +kernel
-  have p2 : (!![0, 1; 0, 0] * !![1, 0; 0, 0] : R) = !![0, 0; 0, 0] := by decide +kernel
+  have p1 : (!![1, 0; 0, 0] * !![0, 1; 1, 0] : R) = !![0, 1; 0, 0] := by decide +kernel
+  have p2 : (!![0, 1; 1, 0] * !![1, 0; 0, 0] : R) = !![0, 0; 1, 0] := by decide +kernel
   have p3 : (!![1, 0; 0, 2] * !![0, 1; 0, 0] : R) = !![0, 1; 0, 0] := by decide +kernel
   have p4 : (!![0, 1; 0, 0] * !![1, 0; 0, 2] : R) = !![0, 2; 0, 0] := by decide +kernel
   refine ⟨⟨(may_iff _).2 fun c => ?_, (may_iff _).2 fun c => ?_, fun h => ?_, fun h => ?_⟩, fun _ _ => may_iff,
@@ -284,13 +284,13 @@ theorem written_of_back {u v : ℤ[X]} (h : v.comp u = X) (p : ℤ[X]) : Written
   rw [comp_assoc, h, comp_X]
 
 /-- `dev.ring.free.universal.what-goes-for-x/letters-for-integers`. Every integer polynomial can be written with
-`X + 1` and with `3 - X`; with `2X` and with `X²` this is not so, and `X` itself cannot be written. With `2X` the
+`X - 5` and with `3 - X`; with `2X` and with `X²` this is not so, and `X` itself cannot be written. With `2X` the
 coefficient at `X` is always even, and with `X²` only even exponents occur. -/
 theorem letters_for_integers :
-    ((∀ p, Written (X + 1) p) ∧ (¬ ∀ p, Written (2 * X) p) ∧ (∀ p, Written (3 - X) p) ∧
+    ((∀ p, Written (X - 5) p) ∧ (¬ ∀ p, Written (2 * X) p) ∧ (∀ p, Written (3 - X) p) ∧
       ¬ ∀ p, Written (X ^ 2) p) ∧
     (¬ Written (2 * X) X ∧ ¬ Written (X ^ 2) X) ∧
-    ((X : ℤ[X]) = (X + 1) - 1 ∧ (X : ℤ[X]) = 3 - (3 - X)) ∧
+    ((X : ℤ[X]) = (X - 5) + 5 ∧ (X : ℤ[X]) = 3 - (3 - X)) ∧
     (∀ p, Written (2 * X) p → 2 ∣ p.coeff 1) ∧
     ∀ p, Written (X ^ 2) p → ∀ k, p.coeff k ≠ 0 → Even k := by
   have two : ∀ p, Written (2 * X) p → 2 ∣ p.coeff 1 := by
@@ -313,7 +313,7 @@ theorem letters_for_integers :
     omega
   have nsq : ¬ Written (X ^ 2) X := fun h =>
     absurd (sq _ h 1 (by rw [coeff_X_one]; decide)) (by decide)
-  exact ⟨⟨written_of_back (v := X - 1) (by simp), fun h => n2 (h X),
+  exact ⟨⟨written_of_back (v := X + 5) (by simp), fun h => n2 (h X),
     written_of_back (v := 3 - X) (by simp), fun h => nsq (h X)⟩, ⟨n2, nsq⟩,
     ⟨by ring, by ring⟩, two, sq⟩
 

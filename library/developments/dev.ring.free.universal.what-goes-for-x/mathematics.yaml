@@ -4,30 +4,79 @@
   claim: >-
     In Z/11 the powers of 4 are 1, 4, 5, 9, 3, 1, ... In any ring, if s^2 = s + 1, then s^(n + 2) = s^(n + 1) + s^n for all n >= 0, and s^10 = 55 s + 34. The real number (1 + sqrt 5)/2 satisfies the equation, and so does 4 in Z/11. The numbers 2 and 3 do not satisfy 2^(n + 2) = 2^(n + 1) + 2^n
     or the same with 3, for any n >= 0.
+  lean:
+    path: lean/Arche/Developments/WhatGoesForX/Claim1.lean
+    declaration: Arche.Developments.WhatGoesForX.Claim1.certificate
+    scope: "The powers of 4 in ℤ/11 are 1, 4, 5, 9, 3, 1 and repeat after five steps. In every ring, commutative or not, s² = s + 1 gives sⁿ⁺² = sⁿ⁺¹ + sⁿ for all n ≥ 0 and s¹⁰ = 55s + 34. The real number (1 + √5)/2 and 4 in ℤ/11 satisfy the equation. For the integers 2 and 3 the rule fails at every n ≥ 0."
+    status: certified
+    axioms: [propext, Classical.choice, Quot.sound]
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
 - id: m2
   place: '"A letter that stands for nothing"'
   claim: >-
     There is q in Z[X] with X^10 = q (X^2 - X - 1) + 55 X + 34. Every x in Z/2 satisfies x^2 = x, and X^2 and X are different in Z/2[X].
+  lean:
+    path: lean/Arche/Developments/WhatGoesForX/Claim2.lean
+    declaration: Arche.Developments.WhatGoesForX.Claim2.certificate
+    scope: "There is an integer polynomial q with X¹⁰ = q(X² - X - 1) + 55X + 34. Every x in ℤ/2 satisfies x² = x, and X² and X are different in (ℤ/2)[X]."
+    status: certified
+    axioms: [propext, Classical.choice, Quot.sound]
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
 - id: m3
   place: '"Putting something in"'
   claim: >-
     Let R be a ring, possibly not commutative, and A an R-module. For every additive map J from A to A that commutes with all scalars there is exactly one R[X]-module structure on A that extends the action of R (through the constants) and in which X acts as J.
     In every R[X]-module X acts as an additive map that commutes with the action of the constants.
     If each term of an integer sequence from the third on is the sum of the two before it, then a_n = F_n a_1 + F_(n - 1) a_0 for n >= 1.
+  lean:
+    path: lean/Arche/Developments/WhatGoesForX/Claim3.lean
+    declaration: Arche.Developments.WhatGoesForX.Claim3.certificate
+    scope: "For every left module A over every ring R, commutative or not, and every additive map J of A that commutes with all scalars, there is exactly one R[X]-module structure on A that extends the action of R and in which X acts as J. In every R[X]-module X acts as an additive map that commutes with the constants. For integer sequences with the rule of Fibonacci, aₙ = Fₙa₁ + Fₙ₋₁a₀ for all n ≥ 1."
+    status: certified
+    axioms: [propext, Classical.choice, Quot.sound]
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
 - id: m4
   place: '"When the letter is not free"'
   claim: >-
     In R[X], for any ring R and c in R, (X + c)^2 = X^2 + 2cX + c^2. For elements s, c of a ring, (s + c)^2 = s^2 + sc + cs + c^2, which equals s^2 + 2cs + c^2 if and only if sc = cs. For the matrices s = (0 1; 0 0) and c = (1 0; 0 0) one has cs = s and sc = 0.
+  lean:
+    path: lean/Arche/Developments/WhatGoesForX/Claim4.lean
+    declaration: Arche.Developments.WhatGoesForX.Claim4.certificate
+    scope: "Over every ring (X + c)² = X² + 2cX + c² holds in R[X]. In every ring, commutative or not, (s + c)² = s² + sc + cs + c², and this is s² + 2cs + c² exactly if sc = cs. For the two matrices cs = s and sc = 0, over the integers and over every field."
+    status: certified
+    axioms: [propext, Classical.choice, Quot.sound]
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
 - id: m5
   place: '"Nothing else to say about X", the pause'
   claim: >-
     Let R be any ring. For every ring homomorphism phi from R to a ring S and every s in S that commutes with all phi(a) there is exactly one ring homomorphism from R[X] to S that is phi on constants and sends X + 1 to s. There is a ring isomorphism from R[X] to itself that fixes the constants and sends X to X + 1.
+  lean:
+    path: lean/Arche/Developments/WhatGoesForX/Claim5.lean
+    declaration: Arche.Developments.WhatGoesForX.Claim5.certificate
+    scope: "For all rings R and S, commutative or not, every homomorphism φ from R to S and every s that commutes with all φ(a), there is exactly one homomorphism from R[X] to S that is φ on the constants and sends X + 1 to s. X + 1 commutes with the constants, and there is an isomorphism from R[X] to itself that fixes the constants and sends X to X + 1."
+    status: certified
+    axioms: [propext, Classical.choice, Quot.sound]
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
 - id: m6
   place: 'Problem "Fibonacci on a clock"'
   claim: >-
     (a) In Z/11, 8^n - 4^n = 4 F_n for all n >= 0, and F_(n + 10) = F_n. (b) In Z/19, 5 and 15 satisfy s^2 = s + 1, and F_(n + 18) = F_n for all n >= 0. If s^2 = s + 1 in a ring, then (1 - s)^2 = (1 - s) + 1.
     (c) In Z/7 no s satisfies s^2 = s + 1. For every m >= 1 there is k >= 1 with F_(n + k) = F_n in Z/m for all n >= 0.
+  lean:
+    path: lean/Arche/Developments/WhatGoesForX/Claim6.lean
+    declaration: Arche.Developments.WhatGoesForX.Claim6.certificate
+    scope: "In ℤ/11, 8ⁿ - 4ⁿ = 4Fₙ and Fₙ₊₁₀ = Fₙ for all n ≥ 0. In ℤ/19, 5 and 15 satisfy s² = s + 1, 15ⁿ - 5ⁿ = 10Fₙ and Fₙ₊₁₈ = Fₙ for all n ≥ 0. If s satisfies the equation, so does 1 - s, in every ring, commutative or not. In ℤ/7 there is no solution. For every m ≥ 1 there is k ≥ 1 with Fₙ₊ₖ = Fₙ in ℤ/m for all n ≥ 0."
+    status: certified
+    axioms: [propext, Classical.choice, Quot.sound]
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
 - id: m7
   place: 'Problem "A substitution of degree two that can be undone"'
   claim: >-
     The ring homomorphism from (Z/4)[X] to itself that fixes the constants and sends X to X + 2X^2 is its own inverse.
+  lean:
+    path: lean/Arche/Developments/WhatGoesForX/Claim7.lean
+    declaration: Arche.Developments.WhatGoesForX.Claim7.certificate
+    scope: "Over ℤ/4 there is exactly one ring homomorphism from the polynomials to themselves that fixes the constants and sends X to X + 2X². It is its own inverse, so it is bijective."
+    status: certified
+    axioms: [propext, Classical.choice, Quot.sound]
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer

@@ -2,7 +2,12 @@ id: cat.bidual.evaluation
 kind: definition
 cluster: cat-bidual
 status: draft
-body: For each v in V set E_V(v)(j) = j(v) for j in V*. The subscript on E names V.
+title: Evaluation at a vector
+gist: A vector can be seen as something that assigns a number to each functional.
+body: |-
+  Let $V$ be a vector space over a field $K$. For $v\in V$ let $E_V(v)\in V^{**}$ be the functional on $V^*$ with
+  $$E_V(v)(f)=f(v)\qquad\text{for }f\in V^*.$$
+  This defines a linear map $E_V\colon V\to V^{**}$. No basis is used.
 source:
   path: library/sources/S.p305-308.bidual.json
   part: evaluation

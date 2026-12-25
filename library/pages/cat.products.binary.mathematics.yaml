@@ -1,0 +1,41 @@
+# What the page states in its own words and no atom was found to hold, with its certificates (R16).
+- id: projections-come-free
+  place: The projections come by themselves
+  claim: 'In any category, a bijection between arrows S → P and pairs of arrows (S → X, S → Y) for every S that respects composition with every t : R → S comes from two arrows p and q, and P with p and q is a product.'
+  lean:
+    status: certified
+    path: lean/Arche/Drills/Claims/ProductDefinition.lean
+    declaration: Arche.Drills.Claims.ProductDefinition.projections_come_free
+    scope: 'All of the claim, for every category and all objects: the two arrows exist, the bijection is given by composing with them, and P with them is a product.'
+- id: table
+  place: the table of products
+  claim: In each row of the first table the object named is a product, with the evident projections.
+  lean:
+    status: certified
+    path: lean/Arche/Drills/Claims/ProductDefinition.lean
+    declaration: Arche.Drills.Claims.ProductDefinition.table
+    scope: 'One statement with a part for each row, with the product property tested on all objects S of the category: sets, groups and spaces (S in the same universe as the factors), the positive whole numbers under divisibility, the real numbers, the subsets of any set, and statements. For the numbers and the subsets the object named is the only product, for statements it is so up to equivalence. The last column is proved too, and that the open sets of pairs are the unions of open boxes. Statements are the propositions of Lean, not the sentences of a formal language.'
+- id: two-moves
+  place: How one uses it
+  claim: In any category two arrows into a product with the same parts are equal, ⟨a, b⟩ ∘ t = ⟨a ∘ t, b ∘ t⟩, and ⟨p, q⟩ = 1.
+  lean:
+    status: certified
+    path: lean/Arche/Drills/Claims/ProductDefinition.lean
+    declaration: Arche.Drills.Claims.ProductDefinition.two_moves
+    scope: 'All of the claim, for every category and every product in it.'
+- id: rivals
+  place: the table of rivals
+  claim: Among sets, the triples have at least one u and in general more than one; a proper subset of the pairs and, for non-empty X and Y, the empty set have at most one and not always one. For sets and for groups the test with single elements is enough. There are as many whole numbers as pairs of them.
+  lean:
+    status: certified
+    path: lean/Arche/Drills/Claims/ProductDefinition.lean
+    declaration: Arche.Drills.Claims.ProductDefinition.rivals
+    scope: 'All of the claim, with all sets S in the universe of X and Y. The triples have more than one u for some S whenever X and Y are not empty. For groups p and q are homomorphisms, and the test with single elements is equivalent to the product property. The whole numbers are counted with and without the negative ones. The line on the plane with every subset open is certified with the drill every-subset-open.'
+- id: problems
+  place: the two problems
+  claim: Among sets the product of no factors is a set with one element; among the positive whole numbers under divisibility there is none, and with 0 admitted it is 0. In any category a product of a product of X and Y with Z is a product of the three.
+  lean:
+    status: certified
+    path: lean/Arche/Drills/Claims/ProductDefinition.lean
+    declaration: Arche.Drills.Claims.ProductDefinition.problems
+    scope: 'All of the claim. In any category a product of no factors is an object that receives exactly one arrow from every object; the sets with this property are exactly those with one element, no positive whole number has it under divisibility, and with 0 admitted only 0 has it. The product of three is proved for every category.'

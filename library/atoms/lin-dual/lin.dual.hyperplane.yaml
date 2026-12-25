@@ -1,0 +1,32 @@
+id: lin.dual.hyperplane
+kind: statement
+cluster: lin-dual
+status: draft
+title: The subspaces that one equation cuts out
+gist: The kernel of a functional is a subspace that lacks one direction, and the functional is known from it up
+  to a factor.
+body: |-
+  Let $V$ be a vector space over a field $K$, of any dimension, and let $H$ be a subspace.
+
+  (a) The following are equivalent.
+
+  (i) $H$ is the kernel of a functional $f\ne0$ on $V$.
+
+  (ii) $V/H$ has dimension $1$.
+
+  (iii) $H\ne V$, and there is no subspace $U$ with $H\subsetneq U\subsetneq V$.
+
+  Such a subspace is called a *hyperplane* of $V$.
+
+  (b) Two functionals $f\ne0$ and $g\ne0$ have the same kernel if and only if $g=cf$ for some $c\in K$ with $c\ne0$.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+requires:
+- atom: lin.maps.functional
+  capability: read
+  reason: Know what a linear functional is.
+- atom: lin.spaces.quotient
+  capability: read
+  reason: Know the quotient by a subspace.

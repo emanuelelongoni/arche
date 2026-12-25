@@ -1,0 +1,66 @@
+id: ana.near.same-limits.proof
+kind: proof
+cluster: ana-near
+status: draft
+title: Balls inside balls
+gist: A failure of one inclusion for the radii 1, 1/2, 1/3 and so on gives a sequence with a limit for one distance
+  only.
+body: |-
+  *The idea*
+
+  The number $r$ of a ball $B(x,r)$ does not matter for convergence, only the fact that late members of the sequence lie in every such ball. So the balls of one distance may be replaced by those of the other if each contains one of the other kind.
+
+  *The argument*
+
+  *Step 1.* If (a) holds, then (b) holds. Suppose that for some $x$ and $r$ no $s>0$ gives $B'(x,s)\subseteq B(x,r)$. For each $n\ge1$ choose $x_n\in B'(x,\frac1n)$ outside $B(x,r)$. Then $d'(x_n,x)\to0$, but $d(x_n,x)\ge r$, against (a). In the same way there is a number $s$ for the other inclusion, and the smaller of the two serves for both.
+
+  *Step 2.* If (b) holds, then (c) holds. Let $U$ be open for $d$ and $x\in U$. There is $r>0$ with $B(x,r)\subseteq U$, and by (b) some $s>0$ with $B'(x,s)\subseteq B(x,r)\subseteq U$. So $U$ is open for $d'$. The other direction is the same with the roles exchanged.
+
+  *Step 3.* If (c) holds, then (a) holds. Let $d'(x_n,x)\to0$ and $r>0$. The ball $B(x,r)$ is open for $d$: if $d(y,x)<r$, the ball around $y$ with the radius $r-d(y,x)$ lies in it. So it is open for $d'$, and it contains $B'(x,s)$ for some $s>0$. All late $x_n$ lie in $B'(x,s)$, so $d(x_n,x)<r$. Since $r$ was arbitrary, $d(x_n,x)\to0$. The other direction is the same.
+
+  *Step 4.* The function $d'=\min(d,1)$ is a distance with (b) and with the same Cauchy sequences as $d$. For the triangle inequality let $x,y,z\in X$. If $d(x,y)\ge1$ or $d(y,z)\ge1$, then $d'(x,y)+d'(y,z)\ge1\ge d'(x,z)$. Otherwise $d'(x,y)+d'(y,z)=d(x,y)+d(y,z)\ge d(x,z)\ge d'(x,z)$. The other laws are clear. For $r\le1$ the inequalities $d(x,y)<r$ and $d'(x,y)<r$ say the same. This gives (b), if one takes $s$ to be the smaller of $r$ and $1$. In the definition of a Cauchy sequence it is enough to consider $\varepsilon\le1$, so the Cauchy sequences are the same. $\blacksquare$
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+proves: ana.near.same-limits
+requires:
+- atom: top.base.metric
+  capability: apply
+  reason: A set is open if around each of its points it contains a ball of positive radius, and balls are open.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: If (a) holds, then (b) holds.
+  title: Equal limits give small balls
+- id: s2
+  output: If (b) holds, then (c) holds.
+  title: Small balls give equal open sets
+  after:
+  - s1
+- id: s3
+  output: If (c) holds, then (a) holds.
+  title: Equal open sets give equal limits
+  after:
+  - s2
+- id: s4
+  output: The function $d'=\min(d,1)$ is a distance with (b) and with the same Cauchy sequences as $d$.
+  title: Cut off at one
+hypotheses:
+- hypothesis: $d$ and $d'$ are distances on the same set
+  used_in:
+  - s1
+  - s2
+  - s3
+  - s4
+lean:
+  path: lean/Arche/Lessons/First/W5Near/SameLimits.lean
+  declaration: Arche.Lessons.First.W5Near.SameLimits.same_limits
+  scope: 'The equivalence of (a), (b) and (c) for two functions d, d'' with the laws of a distance on one set, by
+    the cycle (a) ⇒ (b) ⇒ (c) ⇒ (a) of the prose. Also: min(d,1) is a distance with all three properties, with the
+    same Cauchy sequences and values at most 1. Balls, open sets, limits and Cauchy sequences are written out for
+    d, and that balls are open is proved.'

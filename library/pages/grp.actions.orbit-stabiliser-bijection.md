@@ -128,6 +128,8 @@ Read from top to bottom, this says that the point $g \cdot x$ depends only on th
 
 For finite $G$ one wants $|G| = |G \cdot x| \cdot |G_x|$. One can take the bijection and then Lagrange’s theorem for $G_x$. Or one can count $G$ by the fibres of $g \mapsto g \cdot x$: each is a left coset of $G_x$ and has $|G_x|$ elements. The second way does not use Lagrange’s theorem. It gives it, when $G$ moves the left cosets of a subgroup $H$: there is one orbit, and the stabiliser of the coset $H$ is $H$. [Both orders are sound](/atom/grp.actions.lagrange-and-orbit-stabiliser-which-proves-which); only mixing them is not.
 
+::proofs two-ways
+
 ## Techniques
 
 ::techniques

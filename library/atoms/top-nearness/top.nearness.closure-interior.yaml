@@ -1,0 +1,25 @@
+id: top.nearness.closure-interior
+kind: definition
+cluster: top-nearness
+status: draft
+title: Closure, interior and boundary
+gist: Every set lies between a largest open set inside it and a smallest closed set around it.
+body: |-
+  Let $A$ be a subset of a topological space $X$.
+
+  The *closure* $\overline A$ is the intersection of all closed subsets of $X$ that contain $A$. The *interior* $A^\circ$ is the union of all open subsets of $X$ that are contained in $A$. The *boundary* is $\partial A=\overline A\setminus A^\circ$.
+
+  So $A^\circ\subseteq A\subseteq\overline A$. In the real line the interval $[0,1)$ has the closure $[0,1]$, the interior $(0,1)$ and the boundary $\{0,1\}$. All three depend on the space $X$ and not on $A$ alone. In the space $[0,1)$ itself the set $A=[0,1)$ is open and closed, and it has no boundary.
+
+  A set $D$ is dense in $X$ if and only if $\overline D=X$. Indeed a closed set $F\ne X$ contains $D$ exactly if the nonempty open set $X\setminus F$ contains no point of $D$.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+requires:
+- atom: top.sep.closed-set
+  capability: read
+  reason: The closure is made from closed sets.
+- atom: top.limits.continuity
+  capability: read
+  reason: The interior is made from open sets.

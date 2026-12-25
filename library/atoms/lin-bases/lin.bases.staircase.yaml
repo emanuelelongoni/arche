@@ -1,0 +1,17 @@
+id: lin.bases.staircase
+kind: statement
+cluster: lin-bases
+status: draft
+title: One polynomial of each degree
+gist: Any choice of polynomials whose degrees are 0, 1, 2 and so on is a basis of all polynomials.
+body: Let $K$ be a field, and let $p_0,p_1,p_2,\ldots$ be polynomials in $K[x]$ such that $p_n$ has degree $n$ for
+  every $n\ge0$. Then $(p_n)_{n\ge0}$ is a basis of the vector space $K[x]$. For each $n$ the polynomials $p_0,\ldots,p_{n-1}$
+  are a basis of the space of the polynomials of degree less than $n$, the zero polynomial included.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+requires:
+- atom: lin.coords.basis
+  capability: read
+  reason: Know what a basis of an infinite-dimensional space is.

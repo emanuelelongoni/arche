@@ -1,0 +1,74 @@
+id: x.geo.between.half-spaces.solution
+kind: solution
+cluster: geo-between
+status: draft
+title: One wall for each point outside
+gist: Each point outside a closed convex set is cut off by some wall, so only the points of the set survive all
+  cuts.
+body: |-
+  *The answer*
+
+  (a) For every point outside $C$ there is a half-space that contains $C$ and not the point.
+
+  (b) The intersection is the closed strip $0\le y\le1$. The convex hull is smaller: of the line $y=1$ it contains only the point $(0,1)$.
+
+  *The argument*
+
+  *Step 1.* Part (a) holds. The set $C$ lies in the intersection. If $C$ is empty, every closed half-space contains it, and $\{x_1\ge0\}$ and $\{x_1\le-1\}$ have no common point. Let $C$ be not empty and $P\notin C$. The set $\{P\}$ is compact and convex. By part (b) of [[geo.between.separation]] there is an affine function $f$ that is not constant, with $f<0$ on $C$ and $f(P)>0$. The half-space $\{f\le0\}$ contains $C$ and not $P$. So $P$ is not in the intersection.
+
+  *Step 2.* A half-plane $ax+by+c\ge0$ contains the line $y=0$ exactly when $ax+c\ge0$ for all $x$, that is, when $a=0$ and $c\ge0$. It contains $(0,1)$ in addition exactly when $b+c\ge0$. Then $by+c=(1-y)c+y(b+c)\ge0$ for $0\le y\le1$. So the strip $0\le y\le1$ lies in all these half-planes. Two of them are $y\ge0$ and $1-y\ge0$, and their intersection is the strip.
+
+  *Step 3.* By [[geo.between.false-closed-hull.witness]] the convex hull is the strip $0\le y<1$ together with the point $(0,1)$. The two sets differ in the points $(x,1)$ with $x\ne0$. These are limits of points of the hull. $\blacksquare$
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+solves: x.geo.between.half-spaces
+requires:
+- atom: geo.between.separation
+  capability: apply
+  reason: Separate the closed set strictly from a single point.
+- atom: geo.between.false-closed-hull.witness
+  capability: read
+  reason: The hull in part (b) is computed there.
+relations:
+- relation: contrasts-with
+  target: geo.between.hull
+  reason: The hull is described from inside by averages. Closed convex sets are described from outside by half-spaces.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: The points outside are cut off
+- id: s2
+  output: A half-plane $ax+by+c\ge0$ contains the line $y=0$ exactly when $ax+c\ge0$ for all $x$, that is, when
+    $a=0$ and $c\ge0$.
+  title: The half-planes around a line and a point
+- id: s3
+  output: By [[geo.between.false-closed-hull.witness]] the convex hull is the strip $0\le y<1$ together with the
+    point $(0,1)$.
+  title: Comparison
+  after:
+  - s2
+hypotheses:
+- hypothesis: $C$ is closed.
+  used_in:
+  - s1
+- hypothesis: $C$ is convex.
+  used_in:
+  - s1
+- hypothesis: $n\ge1$.
+  used_in:
+  - s1
+  note: For $n=0$ there are no half-spaces, and the empty set is not an intersection of them.
+lean:
+  path: lean/Arche/Lessons/First/G1Between/HalfSpaces.lean
+  declaration: Arche.Lessons.First.G1Between.HalfSpaces.half_spaces
+  scope: Part (a) for every dimension at least 1, with the empty set treated separately and the strict separation
+    from a point otherwise. Part (b) finds the strip and the hull, shows that they differ exactly in the points
+    (x,1) with x not 0, and that these are limits of points of the hull. The conditions on a, b and c in Step 2
+    are the separate lemmas contains_axis and contains_S.

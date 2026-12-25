@@ -2,14 +2,20 @@ id: cat.bidual.independent.witness
 kind: witness
 cluster: cat-bidual
 status: draft
-body: Read the same pair (1,1) in the two bases (1) and (2). In basis (b), J_b(xb)(yb) = xy
-  since b*(b) = 1. Thus the first reading is 1, the second is (1/2)(1/2) = 1/4. Both are isomorphisms,
-  with different values.
+title: One and two as units of length
+gist: With the unit two the same pair of numbers gives a quarter of the value.
+body: |-
+  For $b\ne0$ and real numbers $x$ and $y$ we have $J_b(xb)=x\,b^*$, so $J_b(xb)(yb)=xy$. Compare the values at the same pair $(1,1)$. For $b=1$ take $x=y=1$. This gives $J_1(1)(1)=1$. For $b=2$ we have $1=\frac12\cdot2$, so $x=y=\frac12$ and $J_2(1)(1)=\frac14$. So $J_1\ne J_2$.
+
+  *What is true*
+
+  Each $J_b$ is an isomorphism. A basis vector twice as long has a dual vector half as large, and the two changes do not cancel.
 source:
   path: library/sources/S.p305-308.bidual.json
   part: independent.witness
 references:
 - arche.bidual.unit.answer
+refutes: cat.bidual.independent
 requires:
 - atom: cat.bidual.matching.proof
   capability: apply
@@ -23,7 +29,6 @@ requires:
 - atom: lin.maps.linear
   capability: apply
   reason: Pull the two coefficients out separately.
-refutes: cat.bidual.independent
 steps:
 - id: units
   output: Use 1 and 2 as bases of the real line.

@@ -57,6 +57,82 @@ Which sequences converge to which points and which maps are continuous, but not 
    - *Needs* [What is left of distance when only the open sets are kept?](#opens): Spaces that no distance describes.
    - *Helped by* [What replaces sequences when sequences are not enough?](#opens): Uniqueness of limits, said in full generality.
 
+<a id="without-distance"></a>
+
+### What is a space when there is no distance?
+
+A set together with a rule, subject to a few conditions, that says which sets lie all around a point. The rule can be given by open sets, by neighbourhoods, or by the points that a set touches, and each of the three determines the other two. A few sets, a base, often suffice to describe all open sets. Two spaces are the same if their points can be matched so that the open sets match. On a finite set a topology is nothing but a way to compare points.
+
+*What belongs here.* A reading belongs if it says in another way what a topology is, or when two spaces are the same. Why one keeps the open sets of a distance at all is the subject of *Open sets*, which comes first. New spaces made from old ones, and convergence beyond sequences, have inquiries of their own.
+
+1. **Which sets lie all around a point?** 3 atoms.
+   - *Answer:* The neighbourhoods of the point, that is, the sets that contain an open set around it. Four rules describe them, and any families with these rules come from exactly one topology. The fourth rule says that a neighbourhood of a point is also a neighbourhood of all points close enough to it. For a distance it follows from the triangle inequality. With neighbourhoods one can ask for continuity at a single point.
+   - *Opening:* On an endless strip of pixels call a set a neighbourhood of a pixel if it contains this pixel and the two next to it. A near point of a near point need not be near, and by many small steps one gets everywhere. No topology has these neighbourhoods. Which rule is broken?
+   - *Afterwards the reader can* decide whether a set is a neighbourhood of a given point
+   - *Afterwards the reader can* recover the open sets from the neighbourhoods, and find the rule that fails for a given notion of nearness
+   - *Afterwards the reader can* prove that two distances give the same open sets by fitting balls into balls
+   - *Afterwards the reader can* decide at which points a function is continuous
+   - *Needs* [What is left of distance when only the open sets are kept?](#opens): What a topology and a continuous map are, and how a distance gives open sets.
+   - *Leads to* [What can be said with distances alone?](analysis.md#nearness): Distances in their own right. By [[ana.near.same-limits]] two distances have the same limits exactly if they have the same open sets.
+   - *Leads to* [What is a sheaf?](#sheaves): What a function does near a point, on some neighbourhood or other, is called its germ there.
+   - *Leads to* [Why is a topology needed?](fields.md#infinite-galois): On a group of field automorphisms the neighbourhoods of the identity are given by finite extensions. By shifting them one obtains all others.
+   - *Leads to* [What replaces sequences when sequences are not enough?](#opens): The neighbourhoods of a point form a filter, by the first three rules.
+   - *For the writer:* Say in the margin what a union and an intersection of a family are. The proof of the axioms has one idea, the set of points of which $N$ is a neighbourhood. Draw it as a blob with a smaller open blob inside. The picture for the opening is a strip of integers in which each one sees its two neighbours. In the example eg-one-point the irrational numbers are used, and that they lie in every interval is quoted from ana.line.dense.
+2. **Which points does a set touch?** 5 atoms.
+   - *Answer:* The points of which every neighbourhood meets the set. Together they form its closure, the smallest closed set around it. Four rules for this operation describe the topology again, and a map is continuous exactly if it preserves touching. Closure respects the union of two sets, but not intersections and not infinite unions.
+   - *Opening:* Add to a set all points that it touches, then take the complement, then add again all points that it touches, and so on. How many different sets can one get? One expects that a complicated set gives infinitely many. The answer is that there are never more than fourteen.
+   - *Afterwards the reader can* find closure, interior and boundary of a set on the line and in a finite space
+   - *Afterwards the reader can* pass from open sets to closures and back
+   - *Afterwards the reader can* prove or refute a rule about closures and unions, intersections, balls
+   - *Afterwards the reader can* show continuity by following the points that a set touches
+   - *Needs* [Which sets lie all around a point?](#without-distance): The test for a point of the closure uses neighbourhoods.
+   - *Helped by* [What does every closed family of sets share?](logic.md#order-laws): Closure operators on the subsets of a set in general. A topology is one that also respects finite unions.
+   - *Leads to* [What does the box say of space?](logic.md#modal): The interior behaves like the word "necessarily" in a logic. This is a theorem, [[logic.modal.topology]].
+   - *Leads to* [What does every closed family of sets share?](logic.md#order-laws): The subgroup generated by a set is a closure too, but it does not respect unions. Both contain the set they start from, give nothing new when repeated and respect inclusion. The generated subgroup of the empty set is not empty, and unions are in general not respected.
+   - *Leads to* [What do open sets mean?](rings.md#spectrum): A topology on the prime ideals of a ring, in which a single point may touch many others.
+   - *For the writer:* Closure is one of the recurring ideas of the plan and is met here for the first time in this tree. The page needs one picture for all three words, a region with part of its rim. For the fourteen sets draw the seven sets of the example as seven bars under one line, and let the reader find them before they are shown. The proof for the fourteen sets is a calculation with two letters. Say first that a point touches a set if every neighbourhood of the point meets the set, so that each point of a set touches it. Give one finite space, such as three points with the open sets $\varnothing,\{2\},\{1,2\},\{2,3\}$ and the whole, for a first drill. The problem x.top.nearness.boundary closes the page.
+3. **How few open sets does one have to name?** 3 atoms.
+   - *Answer:* A base is enough, that is, a family of open sets of which all open sets are unions. A family is a base of some topology if it covers the set and if inside the intersection of two members there is room for a member around each point. Any family at all generates a topology once its finite intersections are added. Continuity needs to be tested on the generating sets only.
+   - *Opening:* Among the integers let the arithmetic progressions, infinite in both directions, play the part of the intervals. Then the numbers $1,2,6,24,120,\dots$ converge to $0$. No finite set except the empty one is open, and each progression is closed as well. From these two facts one can read that there are infinitely many primes.
+   - *Afterwards the reader can* decide whether a family is a base of a topology, and compare the topologies of two bases
+   - *Afterwards the reader can* find the coarsest topology in which given sets are open
+   - *Afterwards the reader can* test continuity on a subbase
+   - *Afterwards the reader can* find the limits of a sequence from a base
+   - *Needs* [Which sets lie all around a point?](#without-distance): Open sets of a distance, given by balls.
+   - *Needs* [Which points does a set touch?](#without-distance): Open and closed sets, which the proof on primes uses together.
+   - *Leads to* [What is a $p$-adic number?](numbers.md#hasse): If only the progressions whose step is a power of one prime $p$ are allowed, one gets the topology of the $p$-adic distance on the integers. The completion for this distance is the $p$-adic integers. The two topologies are built alike.
+   - *Leads to* [What do countable lists buy?](#opens): Bases that can be listed.
+   - *Leads to* [What does it mean for a family of maps to vary continuously?](#function-spaces): A topology on a set of maps is given by a subbase.
+   - *For the writer:* The second countability in top.base.lists is not needed here, only the word base. In Fürstenberg's proof the only topological step is that a finite union of closed sets is closed. The rest is that progressions are closed, that open sets are infinite or empty, and that every integer except $1$ and $-1$ has a prime divisor. That proof writes a progression as $a+d\mathbb Z$ and calls a set open if it contains a progression around each of its points. This is the topology with the base $P(a,n)$, and the page uses one notation and quotes [[top.limits.continuity]] for the axioms. Limits can be tested on the members of a base, since each open set around a point contains one. Say this in a line. The picture shows two progressions as combs on the line and their common teeth. The problem x.top.nearness.bases-of-the-line closes the page.
+4. **When are two spaces the same?** 2 atoms.
+   - *Answer:* When there is a bijection that is continuous in both directions. For a continuous bijection it is enough that it carries open sets to open sets, or closed sets to closed sets. Continuity in one direction does not suffice. The homeomorphisms of a space to itself form a group, and its orbits say which points look alike. Length and completeness belong to the distance and are lost.
+   - *Opening:* The whole real line fits into an interval, by the formula $\frac x{1+|x|}$, and nothing is torn. But the interval with its two ends is different from the line. In the line all points look alike, and in the interval with ends two of them are special.
+   - *Afterwards the reader can* show that two given spaces are homeomorphic by giving both maps
+   - *Afterwards the reader can* test a continuous bijection with open or closed sets
+   - *Afterwards the reader can* name properties that a homeomorphism need not keep, and say why every property that is said with open sets alone is kept
+   - *Afterwards the reader can* find the orbits of the group of homeomorphisms of a simple space
+   - *Needs* [Which sets lie all around a point?](#without-distance): Continuity, and distances with the same open sets.
+   - *Helped by* [What does an isomorphism keep?](groups.md#homs): The same question for groups, where a bijective homomorphism always has an inverse homomorphism.
+   - *Helped by* [Which points does a set touch?](#without-distance): Closed sets and continuity.
+   - *Leads to* [What can be added to a space to make it compact?](#compact): From a compact space to a Hausdorff space a continuous bijection is always a homeomorphism.
+   - *Leads to* [What does a map to two colours detect?](#connected): A property that open sets can see is a way to prove that two spaces are different.
+   - *Leads to* [Is every transitive action an action on cosets?](groups.md#coset-actions): A nonempty space in which all points look alike corresponds, as a set, to the group of its homeomorphisms modulo the stabiliser of a point.
+   - *For the writer:* Orbits of a group action are recalled in the margin. The word complete is the only one needed from top.compact.sequential. That the interval with its ends differs from the line is shown by the problem on moving points, one orbit against two. Leave out the paragraph on products in top.tube.closed-map and the one on homeomorphisms over $X$. The words compact and Hausdorff belong to the lead and not to the page. The interval $[0,1)$ and the circle carry the usual distances. The page should end with the plan for proving that two spaces are different, find a property that open sets can see. The example top.compact.eg-circle mentions compactness, so show only its first paragraph. The picture for the opening is the line above the interval with the points $0,1,2,3$ joined to their images. The problem x.top.nearness.moving-points closes the page.
+5. **What is a topology on a finite set?** *(tangent)* 1 atoms.
+   - *Answer:* A preorder, that is, a relation $x\le y$ that is reflexive and transitive. The open sets are the sets that contain with a point all points above it, and the continuous maps are the monotone maps. On three points there are $29$ topologies. For infinite spaces the preorder is still there, but it may be mere equality, and then it does not determine the topology.
+   - *Opening:* How many topologies are there on three points? One can try to list all families of subsets that satisfy the rules. It is much easier to draw arrows between the points.
+   - *Afterwards the reader can* pass from a finite space to its preorder and back
+   - *Afterwards the reader can* draw a finite space, and read closures and continuous maps from the drawing
+   - *Afterwards the reader can* count the topologies on a small set
+   - *Afterwards the reader can* say why the argument fails for the real line
+   - *Needs* [Which sets lie all around a point?](#without-distance): Open sets and neighbourhoods.
+   - *Needs* [Which points does a set touch?](#without-distance): That one point can touch another.
+   - *Helped by* [What does every closed family of sets share?](logic.md#order-laws): Orders and preorders.
+   - *Leads to* [What do maps to two points say?](#opens): The space with two points of which one is open is the preorder with $0\le1$.
+   - *Leads to* [What is true in all frames?](logic.md#modal): A preorder is also what one needs to interpret one of the logics of necessity.
+   - *Leads to* [What is seen at a prime?](rings.md#spectrum): For prime ideals this preorder is inclusion, read backwards.
+   - *For the writer:* Two languages for one thing, with a theorem that translates in both directions. In the examples of monotone maps only the definition is needed. Recall classes of an equivalence relation, and say when an order is partial and when it is total. Write the preorder with one sign. The convention is that open sets go up. Some authors choose the opposite one. The picture shows the nine shapes of a space with three points.
+
 <a id="gluing-spaces"></a>
 
 ### What is a glued space, and what are the continuous maps out of it?
@@ -273,7 +349,7 @@ Surfaces, manifolds, knots and bundles.
 ### What do the critical points of a function say about its domain?
 
 1. **What does a pass look like?** 4 atoms.
-   - *Needs, traced:* [How do local facts become finite ones?](#compact) · [What does an invertible derivative give?](analysis.md#implicit) · [What does a determinant do to volume?](analysis.md#measure) · [Why has a symmetric matrix an orthonormal basis of eigenvectors?](linear.md#spectral)
+   - *Needs, traced:* [How do local facts become finite ones?](#compact) · [What does an invertible derivative give?](analysis.md#implicit) · [What does a determinant do to volume?](analysis.md#measure) · [Why has a real symmetric matrix an orthonormal basis of eigenvectors?](linear.md#spectral)
 2. **How many critical points must there be?** 4 atoms.
    - *Needs, traced:* [Why does the count not depend on the cutting?](#euler) · [Why has a boundary no boundary?](#homology)
 3. **What happens to the shape when a critical height is passed?** 1 atoms.
@@ -310,7 +386,7 @@ Surfaces, manifolds, knots and bundles.
 2. **What does the long sequence compute?** 5 atoms.
    - *Needs, traced:* [What do maps between spheres count?](#fibrations)
 3. **What do maps between spheres count?** 2 atoms.
-   - *Needs, traced:* [How does a group of matrices become a vector space?](algebra.md#bracket) · [How often does a map cover a sphere?](#degree) · [What does equal dimension buy?](linear.md#dimension)
+   - *Needs, traced:* [How does a group of matrices become a vector space?](algebra.md#bracket) · [How often does a map cover a sphere?](#degree) · [How much must two subspaces share?](linear.md#dimension)
 4. **What do all the homotopy groups together know about a space?** 4 atoms.
    - *Needs, traced:* [What does chasing a diagram really prove?](algebra.md#exact) · [What does an exact sequence say?](algebra.md#exact) · [Why does the count not depend on the triangles?](#homology)
 

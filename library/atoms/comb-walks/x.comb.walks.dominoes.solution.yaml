@@ -1,0 +1,62 @@
+id: x.comb.walks.dominoes.solution
+kind: solution
+cluster: comb-walks
+status: draft
+title: Tiles are edges of a complete graph
+gist: A line of tiles is a walk, and the tiles with equal numbers can be put in at the end.
+body: |-
+  *The answer*
+
+  (a) Yes, and the two ends are always equal. (b) Three lines.
+
+  *The argument*
+
+  *Step 1.* The least number of lines that contain all tiles is, for $q\ge1$, the least number of walks that together use every edge of the complete graph with the vertices $0,\ldots,q$ exactly once. First put the tiles with two equal numbers aside; they are inserted at the end. A tile with two different numbers is an edge. A line of tiles, without those with equal numbers, is a walk. Conversely, walks of length $0$ can be left out, and from the others one gets lines, and the tile with the number $i$ twice can be put in at any place where a walk visits $i$. Every vertex is visited, since it has an edge. A line that contains only tiles with equal numbers consists of one tile, and it can be put into another line. So such lines do not make the number smaller.
+
+  *Step 2.* For $q=6$ all tiles fit into one line, and its ends are equal. The complete graph with $7$ vertices is connected, and all degrees are $6$. By [[comb.graphs.eulerian]] there is a closed walk that uses every edge once. If a line contains all tiles, its walk uses every edge once. If its ends were different, their degrees would be odd.
+
+  *Step 3.* For $q=5$ three lines are needed, and they are enough. The complete graph with $6$ vertices has $6$ vertices of the odd degree $5$. By [[comb.walks.open-euler]] with $k=3$ the least number of walks is $3$. $\blacksquare$
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+solves: x.comb.walks.dominoes
+requires:
+- atom: comb.walks.open-euler
+  capability: apply
+  reason: The least number of walks is half the number of odd vertices.
+- atom: comb.graphs.eulerian
+  capability: apply
+  reason: Even degrees give a closed walk.
+- atom: comb.walks.names
+  capability: read
+  reason: It defines complete graphs.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The least number of lines that contain all tiles is, for $q\ge1$, the least number of walks that together
+    use every edge of the complete graph with the vertices $0,\ldots,q$ exactly once.
+  title: Lines are walks
+- id: s2
+  output: For $q=6$ all tiles fit into one line, and its ends are equal.
+  title: The numbers from 0 to 6
+  after:
+  - s1
+- id: s3
+  output: For $q=5$ three lines are needed, and they are enough.
+  title: The numbers from 0 to 5
+  after:
+  - s1
+lean:
+  path: lean/Arche/Lessons/First/W9Graphs/Dominoes.lean
+  declaration: Arche.Lessons.First.W9Graphs.Dominoes.dominoes
+  scope: A line is a non-empty list of oriented tiles in which neighbours touch with equal numbers, and the lines
+    together contain each unordered pair of numbers from 0 to q exactly once. For q = 6 the 28 tiles fit into one
+    line and the ends of every such line are equal; for q = 5 the least number of lines for the 21 tiles is three.
+    Step 1 is proved for every q ≥ 1 (lines_iff_walks) by leaving out the tiles with equal numbers and putting them
+    in again; a line of one tile with equal numbers becomes a walk of length 0 instead of being joined to another
+    line.

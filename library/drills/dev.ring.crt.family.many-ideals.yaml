@@ -1,0 +1,372 @@
+owner: dev.ring.crt.family.many-ideals
+piles:
+- name: how-many-lists
+  title: How many lists occur?
+  show: 2
+  place: after the guess
+  note: '*Count before you explain.* When do two integers have the same list of remainders? Only when their difference is
+    divisible by every one of the moduli. Which integers have the same list as $0$?'
+  items:
+  - id: dev.ring.crt.family.many-ideals/lists-of-remainders
+    marks: {purpose: count-lists-of-remainders, capability: apply, about: [ring.crt.family-map], needs: [], world: integers,
+      load: 1, belief: There are as many lists as the product of the moduli says.}
+    form: numbers
+    question: An integer is divided by each of the numbers in a row, and its remainders are written down as a list. How
+      many different lists occur, as the integer runs through all of $\mathbb{Z}$?
+    rows:
+    - $2, 3, 5$
+    - $10, 14, 35$
+    - $4, 6, 9$
+    - $2, 4, 8$
+    answer:
+    - 30
+    - 70
+    - 36
+    - 8
+    explanation: 'Two integers have the same list exactly when their difference is divisible by all the moduli, that is,
+      by their least common multiple. So there are as many lists as this number says: $30$, $70$, $36$ and $8$. Only for
+      $2, 3, 5$ is it the product of the moduli.'
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/ManyIdeals.lean
+      declaration: Arche.Drills.Items.ManyIdeals.lists_of_remainders
+      scope: The numbers of lists are 30, 70, 36 and 8. For any three positive moduli there are as many lists as the least
+        common multiple says, because two integers have the same list exactly when their difference is divisible by it.
+        Only in the first row is it the product.
+  - id: dev.ring.crt.family.many-ideals/same-list
+    marks: {purpose: count-lists-of-remainders, capability: state, about: [ring.crt.family-map], needs: [], world: any,
+      load: 1, belief: The product of the ideals decides.}
+    form: choice
+    question: Let $I$, $J$ and $K$ be two-sided ideals of a ring $R$. For which $x$ and $y$ in $R$ is $x + I = y + I$, $x
+      + J = y + J$ and $x + K = y + K$?
+    options:
+    - Those with $x - y \in I \cap J \cap K$
+    - Those with $x - y \in I + J + K$
+    - Those with $x - y \in IJK$
+    - Only those with $x = y$
+    notes:
+    - ''
+    - This is a weaker condition. An element of $I$ alone need not lie in $J$.
+    - These do have the same classes. But there may be others, for the intersection may be larger than the product.
+    - The difference may be any element that lies in all three.
+    answer: 0
+    explanation: The first equation says that $x - y \in I$, the others that $x - y$ is in $J$ and in $K$. Together they
+      say that $x - y$ lies in the intersection. Nothing has to be assumed about the three ideals.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/ManyIdeals.lean
+      declaration: Arche.Drills.Items.ManyIdeals.same_list
+      scope: For three two-sided ideals of any ring the three equations hold exactly when x - y lies in the intersection.
+        In the integers with (2), (4), (4) each of the other three conditions differs from this. A difference in IJK always
+        gives the same classes.
+- name: one-for-one-place
+  title: One in one place, zero in the others
+  show: 3
+  place: after the statement that asks for one element for each place
+  note: '*Start from the zeros.* It is easy to be zero in several places at once. Look among those elements for one with
+    the remainder one. What happens to the remainders when two elements are multiplied?'
+  items:
+  - id: dev.ring.crt.family.many-ideals/three-four-five
+    marks: {purpose: find-a-weight, capability: apply, about: [ring.crt.bezout-formula], needs: [], world: integers, load: 2,
+      belief: The product of the other moduli is always the number wanted.}
+    form: numbers
+    question: Find for each row the smallest positive integer that leaves the remainders given there.
+    rows:
+    - $1$ on division by $3$, and $0$ by $4$ and by $5$
+    - $1$ on division by $4$, and $0$ by $3$ and by $5$
+    - $1$ on division by $5$, and $0$ by $3$ and by $4$
+    answer:
+    - 40
+    - 45
+    - 36
+    explanation: The multiples of $4 \cdot 5 = 20$ leave $2, 1, 0$ on division by $3$, so take $40$. The multiples of $15$
+      leave $3, 2, 1, 0$ on division by $4$, so take $45$. The multiples of $12$ leave $2, 4, 1, 3, 0$ on division by $5$,
+      so take $36$. The sum $121$ leaves $1$ in all three places, as it should.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/ManyIdeals.lean
+      declaration: Arche.Drills.Items.ManyIdeals.three_four_five
+      scope: The smallest positive integers are 40, 45 and 36. The remainders of the multiples of 20, 15 and 12 and those
+        of the sum 121 are as the explanation says.
+  - id: dev.ring.crt.family.many-ideals/product-of-two
+    marks: {purpose: find-a-weight, capability: apply, about: [ring.crt.family], needs: [], world: any, load: 2, belief: To
+        combine two conditions one adds.}
+    form: choice
+    question: Let $I$, $J$ and $K$ be two-sided ideals of a ring, and let $1 = b + y$ and $1 = c + z$ with $b, c \in I$,
+      $y \in J$ and $z \in K$. Which element is sure to be $1$ modulo $I$ and $0$ modulo $J$ and modulo $K$?
+    options:
+    - $yz$
+    - $y + z$
+    - $bc$
+    - $1 - bc$
+    notes:
+    - ''
+    - Modulo $I$ this is $1 + 1$. And why should $y$ be $0$ modulo $K$?
+    - This lies in $I$, so modulo $I$ it is $0$.
+    - Modulo $I$ this is $1$. But why should it lie in $J$?
+    answer: 0
+    explanation: Modulo $I$ both $y = 1 - b$ and $z = 1 - c$ are $1$, so $yz$ is $1$. And $yz$ lies in $J$ because $y$ does,
+      and in $K$ because $z$ does. Here one uses that ideals absorb products from both sides.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/ManyIdeals.lean
+      declaration: Arche.Drills.Items.ManyIdeals.product_of_two
+      scope: In every ring yz is 1 modulo I and lies in J and in K. For (3), (5), (7) in the integers, with 1 = 6 - 5 =
+        15 - 14, none of the other three elements has all three properties.
+  - id: dev.ring.crt.family.many-ideals/all-three-together
+    marks: {purpose: find-a-weight, capability: recognise, about: [ring.crt.onto, ring.coprime.false-converse], needs: [],
+      world: any, load: 3, belief: It is enough that all the ideals together fill the ring.}
+    form: fault
+    question: Let $I$, $J$, $K$ be two-sided ideals of a ring $R$ with $I + J + K = R$, and let $a, b, c \in R$. Someone
+      wants to show that some $x$ is $a$ modulo $I$, $b$ modulo $J$ and $c$ modulo $K$. Which is the first line that does
+      not follow?
+    lines:
+    - Write $1 = i + j + k$ with $i \in I$, $j \in J$ and $k \in K$.
+    - Then $j + k = 1 - i$ is $1$ modulo $I$.
+    - In the same way $i + k$ is $1$ modulo $J$, and $i + j$ is $1$ modulo $K$.
+    - So $x = a(j + k) + b(i + k) + c(i + j)$ is $a$ modulo $I$, $b$ modulo $J$ and $c$ modulo $K$.
+    answer: 3
+    explanation: 'The element $j + k$ is $1$ modulo $I$, but nothing makes it $0$ modulo $J$ or modulo $K$. For the ideals
+      of the multiples of $6$, $10$ and $15$ in $\mathbb{Z}$ take $1 = 6 + 10 - 15$. Then $j + k = -5$, which is not divisible
+      by $10$. The claim itself is false there: no integer is even and also odd.'
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/ManyIdeals.lean
+      declaration: Arche.Drills.Items.ManyIdeals.all_three_together
+      scope: In every ring with I + J + K = R the first three lines hold. For (6), (10), (15) and 1 = 6 + 10 - 15 the last
+        line fails for the remainders 0, 1, 0, and no integer has these remainders at all, so the claim itself is false.
+- name: which-families
+  title: Which conditions are enough?
+  show: 2
+  place: after the full answer
+  note: '*Test two at a time.* If two of the conditions already disturb each other, the others cannot help. And if a condition
+    speaks about all of them at once, ask what it says about a single pair.'
+  items:
+  - id: dev.ring.crt.family.many-ideals/lists-of-moduli
+    marks: {purpose: which-families-are-free, capability: apply, about: [ring.crt.family, ring.coprime.false-converse],
+      needs: [], world: integers, load: 2, belief: It is enough that all the numbers together have no common factor.}
+    form: choice
+    many: true
+    question: For which lists of moduli can the remainders be prescribed in any way, one for each modulus?
+    options:
+    - $4, 9, 25$
+    - $6, 35, 143$
+    - $2, 3, 4$
+    - $6, 10, 15$
+    notes:
+    - ''
+    - ''
+    - What about the remainders $0$ and $1$ on division by $2$ and $4$?
+    - What do $6$ and $10$ have in common?
+    answer:
+    - 0
+    - 1
+    explanation: Any two of the numbers have to be coprime. This holds for $4, 9, 25$, which are powers of different primes,
+      and for $6, 35, 143$, which are $2 \cdot 3$, $5 \cdot 7$ and $11 \cdot 13$. In $2, 3, 4$ the numbers $2$ and $4$ are
+      both even. In $6, 10, 15$ any two have a common factor greater than $1$, though the three together have none.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/ManyIdeals.lean
+      declaration: Arche.Drills.Items.ManyIdeals.lists_of_moduli
+      scope: The remainders can be prescribed in any way for 4, 9, 25 and for 6, 35, 143, and not for 2, 3, 4 and 6, 10,
+        15. For any three positive moduli this holds exactly when any two of them are coprime.
+  - id: dev.ring.crt.family.many-ideals/what-must-hold
+    marks: {purpose: which-families-are-free, capability: apply, about: [ring.crt.onto], needs: [], world: any, load: 2,
+      belief: That all lists occur says something about the ideals all together only.}
+    form: choice
+    many: true
+    question: Let $I$, $J$, $K$ be two-sided ideals of a ring $R$. Suppose that for all $a, b, c \in R$ some $x$ is $a$
+      modulo $I$, $b$ modulo $J$ and $c$ modulo $K$. Which of these must hold?
+    options:
+    - $I + J = R$
+    - $I + (J \cap K) = R$
+    - $I + J + K = R$
+    - $(I \cap J) + (J \cap K) = R$
+    - $I \cap J \cap K = \lbrace 0 \rbrace$
+    notes:
+    - ''
+    - ''
+    - ''
+    - Both terms lie in $J$. So this would force $J = R$.
+    - This decides whether different elements have different lists.
+    answer:
+    - 0
+    - 1
+    - 2
+    explanation: 'Take $a = 1$ and $b = c = 0$. The element $x$ lies in $J \cap K$, and $1 - x$ lies in $I$. So $I + (J
+      \cap K) = R$, and the larger sums $I + J$ and $I + J + K$ are $R$ as well. The last two may fail: for the multiples
+      of $2$, $3$ and $5$ in $\mathbb{Z}$ the intersection contains $30$, and $I \cap J$ and $J \cap K$ both lie in $J$.'
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/ManyIdeals.lean
+      declaration: Arche.Drills.Items.ManyIdeals.what_must_hold
+      scope: In every ring where all lists occur the first three sums are R. For (2), (3), (5) in the integers all lists
+        occur and the last two options fail. In every ring the fourth option forces J = R, and the fifth says that different
+        elements have different lists.
+- name: work-it-out
+  title: From the weights to the answer
+  show: 2
+  place: after the formula for integers
+  note: '*The work is done only once.* Three numbers serve for every list of remainders. Reduce at the end, by a number
+    that does not change any of the remainders. Which number is that for the moduli $3$, $4$ and $5$?'
+  items:
+  - id: dev.ring.crt.family.many-ideals/with-given-weights
+    marks: {purpose: use-the-weights, capability: apply, about: [ring.crt.bezout-formula], needs: [], world: integers, load: 2,
+      belief: For each list of remainders one has to start again.}
+    form: numbers
+    question: The numbers $40$, $45$ and $36$ leave $1, 0, 0$, then $0, 1, 0$, then $0, 0, 1$ when they are divided by $3$,
+      by $4$ and by $5$. Find in each row the integer from $0$ to $59$ with the remainders given there.
+    rows:
+    - $2$ on division by $3$, $3$ by $4$, $4$ by $5$
+    - $0$ on division by $3$, $1$ by $4$, $2$ by $5$
+    - $1$ on division by $3$, $2$ by $4$, $4$ by $5$
+    answer:
+    - 59
+    - 57
+    - 34
+    explanation: 'The sums are $2 \cdot 40 + 3 \cdot 45 + 4 \cdot 36 = 359$, then $45 + 2 \cdot 36 = 117$, and $40 + 2 \cdot
+      45 + 4 \cdot 36 = 274$. Take away multiples of $60$. This leaves $59$, $57$ and $34$. The first could be seen at once:
+      $-1$ has these remainders.'
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/ManyIdeals.lean
+      declaration: Arche.Drills.Items.ManyIdeals.with_given_weights
+      scope: The only integers from 0 to 59 with the given remainders are 59, 57 and 34. For all a, b, c the number 40a
+        + 45b + 36c has the remainders of a, b, c. The sums in the explanation and the remark on -1 are included.
+  - id: dev.ring.crt.family.many-ideals/sum-of-weights
+    marks: {purpose: use-the-weights, capability: apply, about: [ring.crt.onto], needs: [], world: any, load: 2, belief: The
+        three elements always add up to one in the ring itself.}
+    form: choice
+    question: Let $I$, $J$, $K$ be two-sided ideals of a ring $R$. Let $e$ be $1$ modulo $I$ and $0$ modulo $J$ and $K$,
+      let $f$ be $1$ modulo $J$ and $0$ modulo $I$ and $K$, and let $g$ be $1$ modulo $K$ and $0$ modulo $I$ and $J$. What
+      is sure to hold for $e + f + g$?
+    options:
+    - $e + f + g - 1 \in I \cap J \cap K$
+    - $e + f + g = 1$
+    - $e + f + g \in I \cap J \cap K$
+    - $e + f + g$ is $3$ modulo each of the ideals
+    notes:
+    - ''
+    - This holds only up to elements that are $0$ in all three places.
+    - What is $e + f + g$ modulo $I$?
+    - Modulo $I$ only one of the three terms is $1$.
+    answer: 0
+    explanation: 'Modulo each of the three ideals one term is $1$ and the others are $0$. So $e + f + g - 1$ lies in all
+      three ideals. It need not be $0$: for the moduli $3$, $4$, $5$ the numbers $40$, $45$, $36$ have the sum $121$.'
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/ManyIdeals.lean
+      declaration: Arche.Drills.Items.ManyIdeals.sum_of_weights
+      scope: In every ring e + f + g - 1 lies in all three ideals. For the moduli 3, 4, 5 and the numbers 40, 45, 36 the
+        other three options fail.
+- name: product-or-intersection
+  title: Product or intersection
+  show: 2
+  place: after the matrices
+  note: '*Watch the order.* Take $1$ apart and multiply by $x$, once from the left and once from the right. Ask of each
+    term in which ideal its first factor lies, and in which its second.'
+  items:
+  - id: dev.ring.crt.family.many-ideals/without-commuting
+    marks: {purpose: product-or-intersection, capability: state, about: [ring.crt.product, ring.crt.false-product-any-ring.witness],
+      needs: [], world: any, load: 2, belief: The intersection of coprime ideals is their product in every ring.}
+    form: choice
+    question: Let $I$ and $J$ be two-sided ideals of a ring $R$ that need not be commutative, and let $I + J = R$. Which
+      equation is sure to hold? Here $IJ$ consists of the sums of products $ij$ with $i \in I$ and $j \in J$.
+    options:
+    - $I \cap J = IJ + JI$
+    - $I \cap J = IJ$
+    - $I \cap J = JI$
+    - $IJ = JI$
+    notes:
+    - ''
+    - Where does $bx$ lie, for $b \in J$ and $x \in I$?
+    - Where does $ax$ lie, for $a \in I$ and $x \in J$?
+    - Nothing allows us to exchange the factors.
+    answer: 0
+    explanation: Let $1 = a + b$ with $a \in I$, $b \in J$, and let $x$ lie in both ideals. Then $x = ax + bx$ with $ax
+      \in IJ$ and $bx \in JI$. Conversely both products lie in both ideals. For upper triangular matrices one of the products
+      can be $0$ although the intersection is not.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/ManyIdeals.lean
+      declaration: Arche.Drills.Items.ManyIdeals.without_commuting
+      scope: In every ring I + J = R gives that the intersection is IJ + JI, by the splitting x = ax + bx. For upper triangular
+        2 x 2 matrices over any field each of the other three equations fails, the one with JI after the two ideals are
+        exchanged.
+  - id: dev.ring.crt.family.many-ideals/generators
+    marks: {purpose: product-or-intersection, capability: apply, about: [ring.crt.family-product], needs: [], world: integers,
+      load: 1, belief: In a commutative ring the intersection is always the product.}
+    form: numbers
+    question: For two ideals of $\mathbb{Z}$ other than $\lbrace 0 \rbrace$ the intersection and the product are again the
+      multiples of one positive integer. Here $(m)$ is the ideal of the multiples of $m$. Find the positive integer.
+    rows:
+    - $(4) \cap (6)$
+    - $(4)(6)$
+    - $(4) \cap (9)$
+    - $(4)(9)$
+    answer:
+    - 12
+    - 24
+    - 36
+    - 36
+    explanation: The intersection consists of the common multiples, so it belongs to the least common multiple. The product
+      belongs to the product. For $4$ and $6$ these are $12$ and $24$. For the coprime numbers $4$ and $9$ both are $36$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/ManyIdeals.lean
+      declaration: Arche.Drills.Items.ManyIdeals.generators
+      scope: The only positive integers with these multiples are 12, 24, 36 and 36. For any two natural numbers the intersection
+        belongs to the least common multiple and the product to the product.
+- name: all-primes
+  title: Infinitely many conditions
+  show: 2
+  place: after the sequences
+  note: '*Which primes divide a number?* Try the simplest integers first, also the negative ones. For the others, ask how
+    many primes would have to divide the integer, or its neighbour.'
+  items:
+  - id: dev.ring.crt.family.many-ideals/lists-for-all-primes
+    marks: {purpose: infinitely-many-ideals, capability: apply, about: [ring.crt.family], needs: [], world: integers, load: 2,
+      belief: 'Any two primes are coprime, so every list occurs.'}
+    form: choice
+    many: true
+    question: Divide an integer by every prime. Which of these lists of remainders occur?
+    options:
+    - $1$ for every prime
+    - $p - 1$ for every prime $p$
+    - $1$ for the prime $3$, and $0$ for all others
+    - $0$ for the prime $2$, and $1$ for all others
+    notes:
+    - ''
+    - ''
+    - How many primes would divide such an integer?
+    - What would divide $x - 1$?
+    answer:
+    - 0
+    - 1
+    explanation: The integer $1$ leaves $1$ everywhere, and $-1$ leaves $p - 1$ on division by $p$. In the third list the
+      integer is divisible by infinitely many primes, so it is $0$, and then it does not leave $1$ on division by $3$. In
+      the last, all odd primes divide $x - 1$. So $x = 1$, which is odd.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/ManyIdeals.lean
+      declaration: Arche.Drills.Items.ManyIdeals.lists_for_all_primes
+      scope: The integers 1 and -1 have the first two lists, and no integer has the third or the fourth. An integer that
+        every prime except one divides is 0, and one that leaves 1 for every odd prime is 1.
+  - id: dev.ring.crt.family.many-ideals/finite-ring
+    marks: {purpose: infinitely-many-ideals, capability: apply, about: [ring.crt.family], needs: [], world: any, load: 3,
+      belief: With infinitely many ideals it always goes wrong.}
+    form: yesno
+    question: Let $R$ be a finite ring, and let $I_1, I_2, I_3, \dots$ be an infinite sequence of two-sided ideals of $R$
+      with $I_i + I_j = R$ whenever $i \ne j$. Is there for every sequence $a_1, a_2, a_3, \dots$ in $R$ an $x$ in $R$ with
+      $x - a_k \in I_k$ for all $k$?
+    answer: true
+    explanation: A finite ring has only finitely many ideals. If the same ideal $I$ stands in two places, then $I = I +
+      I = R$. So all but finitely many of the $I_k$ are $R$, and those impose no condition. The finitely many others can
+      be dealt with by the theorem on remainders.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/ManyIdeals.lean
+      declaration: Arche.Drills.Items.ManyIdeals.finite_ring
+      scope: 'The answer is yes for every finite ring, commutative or not, every such sequence of two-sided ideals and every
+        sequence of elements. The steps of the explanation are proved too: finitely many ideals, a repeated ideal is R,
+        all but finitely many are R, and the theorem for finitely many ideals.'

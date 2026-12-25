@@ -1,0 +1,95 @@
+id: ana.near.finite-dimension.proof-by-hyperplanes
+kind: proof
+cluster: ana-near
+status: draft
+title: Each basis vector keeps its distance from the others
+gist: By induction the span of the other basis vectors is complete and so closed, and a vector outside a closed
+  set has a positive distance from it.
+body: |-
+  *The idea*
+
+  A coordinate $t_i$ can be read off geometrically. Its absolute value says how many times the vector $v$ is farther from the span of the other basis vectors than $b_i$ is. This works as soon as the distance of $b_i$ from that span is not $0$. The span has a smaller dimension, so an induction may assume that it is complete.
+
+  *The argument*
+
+  For $n=0$ we have $V=\{0\}$, and all claims are clear. Let $n\ge1$, and suppose that (a) and (d) hold for all normed spaces with a basis of $n-1$ elements.
+
+  *Step 1.* For each $i$ the span $H_i$ of the $b_j$ with $j\ne i$ is a closed subset of $V$. It has a basis of $n-1$ elements, so it is complete by the assumption. By [[ana.near.closed]] a complete subset is closed.
+
+  *Step 2.* For each $i$ there is $\delta_i>0$ with $\|b_i+h\|\ge\delta_i$ for all $h\in H_i$. The vector $b_i$ is not in $H_i$, and $H_i$ is closed. So some ball with the centre $b_i$ and a radius $\delta_i>0$ contains no point of $H_i$. The point $-h$ is in $H_i$, so $\|b_i-(-h)\|\ge\delta_i$.
+
+  *Step 3.* For $v=t_1b_1+\cdots+t_nb_n$ we have $|t_i|\le\frac1{\delta_i}\|v\|$ for each $i$. This is clear for $t_i=0$. Otherwise $v=t_i(b_i+h)$ with $h\in H_i$, and $\|v\|=|t_i|\,\|b_i+h\|\ge|t_i|\delta_i$. Add these inequalities. This is (a) with $c=\bigl(\frac1{\delta_1}+\cdots+\frac1{\delta_n}\bigr)^{-1}$.
+
+  *Step 4.* $V$ is complete. For a Cauchy sequence in $V$ each coordinate is a Cauchy sequence in $K$, by Step 3. It has a limit by [[ana.line.cauchy]], used for real and imaginary parts over $\mathbb C$. Let $v$ be the vector with these limits as coordinates. The triangle inequality $\|w\|\le\sum_i|w_i|\|b_i\|$, where $w_i$ are the coordinates of $w$, shows that the sequence converges to $v$. This is (d), and the induction is complete.
+
+  *Step 5.* Parts (b) and (c) follow. With $C=\max\|b_i\|$ we have $c|v|_1\le\|v\|\le C|v|_1$, where $|v|_1=|t_1|+\cdots+|t_n|$. Two norms are both compared with $|\cdot|_1$, and so with each other. Convergence for $\|\cdot\|$ is the same as convergence for $|\cdot|_1$, and this is convergence of each coordinate. $\blacksquare$
+
+  *Remarks*
+
+  The argument uses only that the field of scalars has an absolute value, which is a function $t\mapsto|t|$ with the laws known from $\mathbb R$ ([[nt.padic.absolute-value]]), and is complete. So it also holds over the $p$-adic numbers, and over complete fields in which bounded sequences need not have convergent subsequences.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+proves: ana.near.finite-dimension
+requires:
+- atom: ana.near.closed
+  capability: apply
+  reason: A complete subspace is closed.
+- atom: ana.line.cauchy
+  capability: apply
+  reason: The scalars are complete.
+relations:
+- relation: illuminates
+  target: nt.padic.absolute-value
+  reason: The proof works over other complete fields with an absolute value.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: For each $i$ the span $H_i$ of the $b_j$ with $j\ne i$ is a closed subset of $V$.
+  title: What the induction assumes
+- id: s2
+  output: For each $i$ there is $\delta_i>0$ with $\|b_i+h\|\ge\delta_i$ for all $h\in H_i$.
+  title: A positive distance for each basis vector
+  after:
+  - s1
+- id: s3
+  output: For $v=t_1b_1+\cdots+t_nb_n$ we have $|t_i|\le\frac1{\delta_i}\|v\|$ for each $i$.
+  title: The coordinates are bounded
+  after:
+  - s2
+- id: s4
+  output: $V$ is complete.
+  title: Completeness for the next dimension
+  after:
+  - s3
+- id: s5
+  output: Parts (b) and (c) follow.
+  title: The other parts
+  after:
+  - s3
+  - s4
+hypotheses:
+- hypothesis: The basis is finite
+  used_in:
+  - s1
+  - s2
+  - s3
+  - s4
+- hypothesis: The scalars are complete
+  used_in:
+  - s4
+lean:
+  path: lean/Arche/Lessons/First/W5Near/Hyperplanes.lean
+  declaration: Arche.Lessons.First.W5Near.Hyperplanes.byHyperplanes
+  scope: 'Parts (a) to (d) over ℝ or ℂ for a basis of n ≥ 0 vectors, by induction on n through Steps 1 to 5: the
+    span of the other basis vectors is complete, so closed, and each basis vector keeps a positive distance from
+    it. That complete subspaces are closed is proved in the file, and the completeness of the scalars is taken from
+    Mathlib in one piece, without a separation into real and imaginary parts. The theorem overCompleteField in the
+    same file proves the statement over every complete normed field, as the remarks claim.'

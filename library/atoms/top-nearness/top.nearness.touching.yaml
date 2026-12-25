@@ -1,0 +1,29 @@
+id: top.nearness.touching
+kind: statement
+cluster: top-nearness
+status: draft
+title: The points that a set touches
+gist: A point belongs to the closure of a set if every neighbourhood of it contains a point of the set.
+body: |-
+  Let $A$ be a subset of a topological space $X$, and $x\in X$.
+
+  We say that $x$ *touches* $A$ if every neighbourhood of $x$ contains a point of $A$. Each point of $A$ touches $A$.
+
+  (a) $\overline A$ is the smallest closed set that contains $A$, and $A^\circ$ is the largest open set contained in $A$. So $A$ is closed if and only if $\overline A=A$, and open if and only if $A^\circ=A$. Moreover $X\setminus\overline A=(X\setminus A)^\circ$.
+
+  (b) $x\in\overline A$ if and only if $x$ touches $A$. And $x\in A^\circ$ if and only if $A$ is a neighbourhood of $x$.
+
+  (c) $x\in\partial A$ if and only if every neighbourhood of $x$ contains a point of $A$ and a point of $X\setminus A$.
+
+  (d) If $X$ is a metric space, $x\in\overline A$ if and only if for every $r>0$ there is $a\in A$ with $d(x,a)<r$.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+requires:
+- atom: top.nearness.closure-interior
+  capability: read
+  reason: Know closure, interior and boundary by their definitions.
+- atom: top.nearness.neighbourhood
+  capability: read
+  reason: The test for a point speaks of its neighbourhoods.

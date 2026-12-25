@@ -4,6 +4,75 @@
 
 A river: one source, the line without gaps; three channels, the derivative, the integral and the complex variable; and a delta where the equations are.
 
+## First words
+
+Distances, limits and linear approximation, from their definitions.
+
+<a id="nearness"></a>
+
+### What does it mean to be near?
+
+It means that a distance is small, and a distance is any function of two points that obeys three laws. From these laws alone one gets limits, continuous maps, and sequences that settle among their own members. A distance on vectors that does not change under shifts and grows in proportion comes from a length. Whether a settling sequence has a limit depends on the space. If limits are missing, they can be added, in essentially one way.
+
+*What belongs here.* A reading belongs if it speaks about distances and norms and uses neither derivatives nor integrals in its theorems. What remains when only the open sets are kept is asked in *Open sets*, and what complete spaces do for equations in *Repeating a step*.
+
+1. **What can be said with distances alone?** 3 atoms.
+   - *Answer:* Where a sequence settles, whether its members settle among themselves, and how a map treats points that are close together. A map can promise this at each point, everywhere at once, or in proportion. These are three different promises, and each is what one kind of argument needs.
+   - *Opening:* Call two integers close if their difference can be halved many times without leaving the integers. Then $2,4,8,16,\ldots$ comes closer and closer to $0$, and the sums $1,\ 1+2,\ 1+2+4,\ldots$ come closer and closer to $-1$. The three laws of a distance hold here too.
+   - *Afterwards the reader can* check that a given function of two points is a distance
+   - *Afterwards the reader can* prove that limits are unique and that convergent sequences are Cauchy sequences, in any metric space
+   - *Afterwards the reader can* tell a continuous, a uniformly continuous and a Lipschitz map apart, and test the first two with sequences
+   - *Afterwards the reader can* decide whether two distances on a set have the same limits
+   - *Leads to* [When does a distance come from a length?](#nearness): Some distances come from a length of vectors.
+   - *Leads to* [What is left of distance when only the open sets are kept?](topology.md#opens): Two distances with the same limits have the same open sets. This is a theorem, [[ana.near.same-limits]], and there one keeps the open sets and forgets the distance.
+   - *Leads to* [What is a $p$-adic number?](numbers.md#hasse): The distance of the opening, for any prime in the place of 2, leads to new numbers.
+   - *For the writer:* What the definitions are for: for limits continuity is enough, uniform continuity is enough to keep Cauchy sequences although the points move, and a Lipschitz constant bounds errors in proportion. Say this when the three are defined. The word complete is explained here, because a witness uses it, and has its own reading later. Say what an open set is: around each of its points it contains a ball. In the example the definition uses the largest power $2^v$ that divides an integer; say that $v$ is the number of halvings. Recall for the reader what a least upper bound is, and that a bounded set of real numbers has one. The square root breaks the bound in proportion at $0$, where the graph starts vertically. Picture: the integers from 0 to 15 as the leaves of a binary tree, in which two leaves are close if their paths from the root stay together for long. The paths read the binary digits from the last one on.
+2. **When does a distance come from a length?** 3 atoms.
+   - *Answer:* When every shift moves all points equally far, and $t$ times a shift moves them $|t|$ times as far. The triangle inequality then says that the vectors of length at most one form a convex set. In finite dimension all lengths give the same limits, and in the space of continuous functions they do not.
+   - *Opening:* Walk on a grid of streets. The corners within ten steps of home fill a diamond. If there are also diagonal streets in one direction, they fill a hexagon, and with both diagonal directions a square. None of these has a dent. Why can a star not occur as "everything within distance one"?
+   - *Afterwards the reader can* recognise the distances that come from a norm
+   - *Afterwards the reader can* draw the unit ball of a norm in the plane, and decide from a drawing whether a formula that grows in proportion is a norm
+   - *Afterwards the reader can* compare two norms by constants, and prove that constants exist in finite dimension
+   - *Afterwards the reader can* find two norms on a space of functions that disagree about limits
+   - *Needs* [What can be said with distances alone?](#nearness): Distances, limits, and two distances with the same limits.
+   - *Needs* [What do columns, functions and sequences have in common?](linear.md#adding-scaling): Vector spaces, with functions as vectors.
+   - *Needs* [When does a family give every vector exactly one name?](linear.md#basis): Coordinates with respect to a basis.
+   - *Helped by* [What can one do with points when none of them is zero?](geometry.md#affine): Points and shifts. A distance belongs to the points, and a length to the shifts.
+   - *Leads to* [What if points come closer and closer, and there is nothing where they should meet?](#nearness): The limits of a space of functions depend on the norm, and with some norms they are missing.
+   - *Leads to* [How is the shadow of a vector computed?](linear.md#nearest): If the length comes from an inner product, the nearest point can be calculated.
+   - *Leads to* [What do few points decide?](geometry.md#helly): Convex sets in their own right.
+   - *For the writer:* Name the torsor here. Points have no length, and their differences do, so a norm on the shifts is what a distance amounts to if it respects the shifts and grows in proportion. The page may say "affine space" and need not speak of groups; for readers who know groups the word torsor is explained in [[grp.actions.torsor]]. The proof by compactness uses that a bounded sequence of numbers has a convergent subsequence, [[ana.line.bolzano-weierstrass]]; say it in words before the proof. The second proof needs that complete subsets are closed, so it belongs to the next reading. Convexity is defined in the statement itself. The inequality of Cauchy and Schwarz gives the triangle inequality for the usual length and may be quoted ([[ana.ineq.cauchy-schwarz]]). The integral in the refuted claim is the area under a continuous curve. The page uses that it respects sums and multiples, that a larger function has a larger integral, that $\int_0^1x^n\,dx=\frac1{n+1}$, and that a continuous function $f\ge0$ which is not $0$ everywhere has a positive integral. Problem: x.ana.near.hexagon. Picture: the four sets of points at length at most one, drawn into each other.
+3. **What if points come closer and closer, and there is nothing where they should meet?** 4 atoms.
+   - *Answer:* Then the space is not complete. Completeness can be said in three ways. Every Cauchy sequence has a limit. Nonempty closed sets that shrink to size zero, one inside the other, have a common point. In a normed space, every sum of vectors whose lengths have a finite sum converges. Inside a complete space the complete subsets are the closed ones.
+   - *Opening:* Take ramps that rise from 0 to 1, always beginning at the middle of an interval, and make them steeper and steeper. The areas between any two late ramps are as small as one likes. The ramps ought to have a limit, and it has a jump. Among the continuous functions there is nothing where they should meet.
+   - *Afterwards the reader can* decide for familiar spaces whether they are complete
+   - *Afterwards the reader can* pass from Cauchy sequences to shrinking sets and to series, and back
+   - *Afterwards the reader can* choose a subsequence with short steps, and turn it into a series
+   - *Afterwards the reader can* prove in a second way that all norms on a space of finite dimension are equivalent, from the completeness of the scalars alone
+   - *Afterwards the reader can* explain why completeness is not decided by the limits alone
+   - *Needs* [What can be said with distances alone?](#nearness): Cauchy sequences.
+   - *Needs* [When does a distance come from a length?](#nearness): Norms, and the space of continuous functions.
+   - *Needs* [In how many ways can one say it?](#line-gaps): The line is complete, said in several ways.
+   - *Leads to* [Can what is missing be added?](#nearness): If something is missing, one can try to add it.
+   - *Leads to* [When does repeating a step lead to a solution?](#contraction): Completeness gives an equation its solution.
+   - *Leads to* [Why can small sets not fill a complete space?](topology.md#baire): A nonempty complete space is not a union of countably many sets that are small in a certain sense. The proof builds shrinking balls and takes their common point.
+   - *For the writer:* Completeness is what one needs in order to define a point by approximation without knowing it beforehand. The attempt that fails without it is to take the limit of a Cauchy sequence, and the ramps show the failure. The proof by hyperplanes uses only that the scalars are complete. It is the reason to show the theorem on finite dimension a second time, and the comparison says what each proof would need over other fields. Say what a closed set is by balls and by sequences, as [[ana.near.closed]] does. Problem: x.ana.near.nested-balls, where the radii need not tend to $0$. Picture: a nest of closed sets with the points of a sequence, and beside it the ramps with the jump.
+4. **Can what is missing be added?** 5 atoms.
+   - *Answer:* Yes. Every metric space lies densely in a complete one, and any two such spaces correspond in exactly one way that fixes the given points. The completion is known by its maps. A uniformly continuous map into a complete space passes through it in one way. Sums and multiples extend too, so a normed space becomes a Banach space.
+   - *Opening:* Put the numbers $1,2,3,\ldots$ at the places $1,\frac12,\frac13,\ldots$ and measure distances there. The large numbers crowd together at a place where no number stands. Add one point there, and the space is complete. In what sense is this point forced?
+   - *Afterwards the reader can* build the completion from Cauchy sequences, and from functions
+   - *Afterwards the reader can* extend a uniformly continuous map, and find a continuous one that does not extend
+   - *Afterwards the reader can* prove that two completions are the same from what they do for maps
+   - *Afterwards the reader can* carry the operations of a normed space over to its completion
+   - *Needs* [What if points come closer and closer, and there is nothing where they should meet?](#nearness): Complete spaces and their closed subsets.
+   - *Needs* [What can be said with distances alone?](#nearness): Uniformly continuous maps keep Cauchy sequences.
+   - *Helped by* [What does a product know of its factors?](categories.md#uniqueness): Another thing known by the maps it receives or gives.
+   - *Helped by* [What is missing between the fractions?](#line-gaps): The rational numbers are the oldest example.
+   - *Leads to* [What is a $p$-adic number?](numbers.md#hasse): Complete the rational numbers for the distance at a prime.
+   - *Leads to* [What does it mean to be free on something?](categories.md#free-forget): By [[ana.near.completion-arrows]] the completion is known by the maps out of it, as a free group is.
+   - *Leads to* [How close is almost everywhere to everywhere?](#limit-integral): The continuous functions with the integral as norm are completed there by functions one can describe.
+   - *For the writer:* Two ideas are met here. The first is the universal property. A completion is known up to one isometry by the maps out of it, and [[ana.near.completion-arrows]] (b) says that for a distance-preserving map into a complete space this property forces the image to be dense. The second is that every step of the construction is a choice that does not matter in the end. The proof with functions embeds a space into bounded functions, which form a complete space, as its first step shows. Explain "dense" by sequences: every point is a limit of points of the subset. Words such as "category" are not needed. Say that the first proof assumes the real numbers, so it does not make them out of nothing. Problem: x.ana.near.one-point, which is also the opening. Picture: the points $1,\frac12,\frac13,\ldots$ on a line with an empty circle at 0, and a second line with the graph of a function that jumps at $\sqrt2$.
+
 ## The line and its limits
 
 The source.
@@ -36,7 +105,7 @@ The source.
 2. **What does a closed interval give?** 2 atoms.
    - *Needs, traced:* [In how many ways can one say it?](#line-gaps)
 3. **How bad can a function be?** *(tangent)* 6 atoms.
-   - *Needs, traced:* [In how many ways can one say it?](#line-gaps) · [What is missing between the fractions?](#line-gaps)
+   - *Needs, traced:* [What is missing between the fractions?](#line-gaps)
 
 <a id="function-limits"></a>
 
@@ -167,7 +236,7 @@ The second channel.
 1. **What are the three theorems?** 4 atoms.
    - *Needs, traced:* [What is length for a complicated set?](#measure)
 2. **How close is almost everywhere to everywhere?** 4 atoms.
-   - *Needs, traced:* [How bad can a function be?](#continuity) · [In how many ways can one say it?](#line-gaps) · [What is length for a complicated set?](#measure)
+   - *Needs, traced:* [How bad can a function be?](#continuity) · [Can a space be found again in its ring of functions?](rings.md#ideal-points) · [What is length for a complicated set?](#measure)
 3. **May one integrate in either order?** 4 atoms.
    - *Needs, traced:* [Why do the coefficients determine the function?](#fourier-series) · [What does convexity give for nothing?](#inequalities-ana) · [What are the three theorems?](#limit-integral) · [What is length for a complicated set?](#measure)
 
@@ -369,7 +438,7 @@ Linear algebra with limits.
 ### Which operators on a Hilbert space have enough eigenvectors?
 
 1. **Which operators are almost finite?** 4 atoms.
-   - *Needs, traced:* [Are there enough continuous linear measurements?](#banach) · [May one integrate in either order?](#limit-integral) · [How is the shadow of a vector computed?](linear.md#nearest)
+   - *Needs, traced:* [Are there enough continuous linear measurements?](#banach) · [May one integrate in either order?](#limit-integral) · [What does the procedure of Gram and Schmidt give?](linear.md#nearest)
 2. **What can be known about an operator by counting solutions?** 5 atoms.
    - *Needs, traced:* [Are there enough continuous linear measurements?](#banach) · [Which operators are almost finite?](#compact-operators) · [What does an invertible derivative give?](#implicit)
 3. **What does the index count?** *(tangent)* 6 atoms.
@@ -477,7 +546,7 @@ The delta: differential equations and best functions.
 ### Which polynomials belong to a weight?
 
 1. **How does orthogonality make a recursion?** 6 atoms.
-   - *Needs, traced:* [Why has a symmetric matrix an orthonormal basis of eigenvectors?](linear.md#spectral)
+   - *Needs, traced:* [Why has a real symmetric matrix an orthonormal basis of eigenvectors?](linear.md#spectral)
 2. **What do moments determine?** 3 atoms.
    - *Needs, traced:* [What does convergence of laws mean?](probability.md#bell) · [Can polynomials imitate every function?](#function-limits) · [How does orthogonality make a recursion?](#orthogonal-polys) · [Why are area and slope inverse to each other?](#riemann-integral)
 3. **Where should one sample a function?** *(tangent)* 5 atoms.

@@ -1,0 +1,28 @@
+id: ring.points.adjoin-inverse
+kind: statement
+cluster: ring-points
+status: draft
+title: Adjoining an inverse is imposing an equation
+gist: Fractions with the powers of one element as denominators arise from the polynomials by the equation sX = 1.
+body: |-
+  Let $R$ be a commutative ring with $1$, let $s\in R$ and $S=\{1,s,s^2,\ldots\}$. Let $(sX-1)$ be the ideal of all multiples of $sX-1$ in $R[X]$.
+
+  (a) There is exactly one isomorphism of rings
+  $$S^{-1}R\cong R[X]/(sX-1)$$
+  that sends $\frac a1$ to the class of $a$ for every $a\in R$. It sends $\frac1s$ to the class of $X$.
+
+  (b) The kernel of $R\to R[X]/(sX-1)$ consists of the $a\in R$ with $s^na=0$ for some $n\ge0$. The ring $R[X]/(sX-1)$ is the zero ring if and only if $s^n=0$ for some $n\ge0$.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+requires:
+- atom: ring.points.fractions-universal
+  capability: read
+  reason: Map out of a ring of fractions.
+- atom: ring.free.universal
+  capability: read
+  reason: Map out of a polynomial ring.
+- atom: ring.quotient.ring
+  capability: read
+  reason: Divide a ring by an ideal.

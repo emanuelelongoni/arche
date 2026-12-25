@@ -1,0 +1,20 @@
+id: comb.walks.space
+kind: statement
+cluster: comb-walks
+status: draft
+title: The space of a graph is connected exactly if the graph is
+gist: The word connected means the same for the net of vertices and for the space made of its lines.
+body: 'Let $G$ be a graph with at least one vertex, and let $\Gamma$ be its space: one copy of the interval $[0,1]$
+  for each edge, with its ends glued to the two ends of the edge. A space is *connected* if it is not empty and
+  is not the union of two disjoint nonempty open subsets. Then $\Gamma$ is connected if and only if $G$ is connected.'
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+requires:
+- atom: top.coverings.graph
+  capability: read
+  reason: It glues one interval for each edge to the vertices.
+- atom: comb.walks.connected
+  capability: read
+  reason: It describes connected graphs without walks.

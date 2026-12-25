@@ -1,0 +1,45 @@
+id: lin.nearest.eg-polynomials
+kind: example
+cluster: lin-nearest
+status: draft
+title: The best polynomial of smaller degree
+gist: Making the powers of the variable perpendicular to each other gives the best approximation of a power by the
+  ones before it.
+body: |-
+  On the space of real polynomials let $\langle f,g\rangle=\int_{-1}^1f(x)g(x)\,dx$. This is an inner product: a polynomial $f$ with $\int_{-1}^1f(x)^2\,dx=0$ is $0$ on the whole interval, because $f^2$ is continuous and never negative. A polynomial with infinitely many roots is the zero polynomial.
+
+  *Perpendicular polynomials*
+
+  Start with $1,x,x^2,x^3$. The integral of an odd power over $[-1,1]$ is $0$, and the integral of $x^{2m}$ is $\frac2{2m+1}$. So $1$ and $x$ are perpendicular, with $\langle1,1\rangle=2$ and $\langle x,x\rangle=\frac23$. Next, $\langle x^2,1\rangle=\frac23$ and $\langle x^2,x\rangle=0$, so the part of $x^2$ along $1$ is $\frac13$, and
+  $$x^2-\tfrac13$$
+  is perpendicular to $1$ and $x$. For $x^3$ only the part along $x$ is not $0$. It is $\frac{2/5}{2/3}\,x=\frac35x$, and $x^3-\frac35x$ is perpendicular to $1$, $x$ and $x^2$.
+
+  *Nearest polynomials*
+
+  Among all polynomials $a+bx$ the constant $\frac13$ is nearest to $x^2$. Among all polynomials of degree at most $2$ the polynomial $\frac35x$ is nearest to $x^3$. The square of its distance from $x^3$ is
+  $$\int_{-1}^1\bigl(x^3-\tfrac35x\bigr)^2dx=\frac27-\frac{6}{25}=\frac8{175}.$$
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+requires:
+- atom: lin.rail.next
+  capability: apply
+  reason: Subtract the parts along the vectors that are already perpendicular.
+- atom: lin.nearest.projection
+  capability: apply
+  reason: Read what was subtracted as the nearest point.
+parts:
+- id: perpendicular-polynomials
+  title: Perpendicular polynomials
+- id: nearest-polynomials
+  title: Nearest polynomials
+lean:
+  path: lean/Arche/Lessons/First/L2Nearest/Polynomials.lean
+  declaration: Arche.Lessons.First.L2Nearest.Polynomials.polynomials
+  scope: The laws of the inner product ∫_{-1}^1 fg on ℝ[X], the integrals of all powers, every bracket and coefficient
+    named, the perpendicular polynomials x² - 1/3 and x³ - (3/5)x, the two nearest polynomials and the squared distance
+    2/7 - 6/25 = 8/175. Nearest is stated with the integral of the squared difference, and the nearest polynomial
+    is shown to be the only one. It is read from the step of the certified proof of lin.nearest.projection that
+    a point p of U with v - p perpendicular to U is the only nearest one, so the perpendicular polynomials are not
+    normalised.

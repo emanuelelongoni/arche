@@ -1,0 +1,24 @@
+id: geo.between.polygon
+kind: statement
+cluster: geo-between
+status: draft
+title: A closed path crosses a wall an even number of times
+gist: Whoever walks around a polygon and comes back is on the first side again, so the number of crossings is even.
+body: |-
+  Let $X$ be an affine space over an ordered field and $H$ a hyperplane of $X$.
+
+  (a) Let $n\ge2$ and let $P_1,\ldots,P_n$ be points that do not lie on $H$. Put $P_{n+1}=P_1$. The number of indices $i$ with $1\le i\le n$ for which $[P_i,P_{i+1}]$ meets $H$ is even.
+
+  (b) (*Pasch's axiom*) Let $A,B,C$ be three points of a plane that do not lie on one line, and let $\ell$ be a line of this plane that contains none of them. Then $\ell$ meets either none of the three segments $[A,B]$, $[B,C]$, $[C,A]$ or exactly two of them.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+requires:
+- atom: geo.between.crossing
+  capability: read
+  reason: Crossing a hyperplane means changing the side.
+relations:
+- relation: illuminates
+  target: geo.between.crossing
+  reason: For three points it is an axiom in accounts of geometry that begin with points, lines and betweenness.

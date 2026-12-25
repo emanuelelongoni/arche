@@ -1,0 +1,28 @@
+id: ring.gauss.rational-points
+kind: statement
+cluster: ring-gaussian
+status: draft
+title: Right triangles can be multiplied
+gist: The points with rational coordinates on the unit circle form a group, generated freely by one point for each
+  prime number 1 modulo 4, together with a quarter turn.
+body: |-
+  Let $C$ be the set of the complex numbers $u+vi$ with rational $u,v$ and $u^2+v^2=1$. Under multiplication $C$ is an abelian group. For each prime number $p\equiv1\pmod4$ choose a Gaussian integer $\pi_p$ with $N(\pi_p)=p$. Then every element of $C$ can be written in exactly one way as
+  $$i^{\,k}\prod_p\Bigl(\frac{\pi_p}{\bar\pi_p}\Bigr)^{m_p}$$
+  with $k\in\{0,1,2,3\}$ and integers $m_p$, almost all of them $0$. So $C$ is the product of a cyclic group of order $4$ and a free abelian group of infinite rank.
+
+  For $\pi_5=2+i$ the point $\frac{2+i}{2-i}=\frac{3+4i}5$ belongs to the triangle with the sides $3,4,5$. Its square $\frac{-7+24i}{25}$ belongs to the triangle $7,24,25$. A product can also be one of the points $\pm1,\pm i$, which belong to no triangle, as in $\frac{3+4i}5\cdot\frac{4+3i}5=i$.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: ring.gauss.directions
+  capability: apply
+  reason: Directions have one exponent for each prime number that is 1 modulo 4, and one exponent modulo 8.
+relations:
+- relation: illuminates
+  target: nt.squares.pythagorean
+  reason: A right triangle with whole sides gives such a point after division by the longest side.
+- relation: illuminates
+  target: fld.galois.eg-pythagoras
+  reason: There one formula gives all the points, and here they are multiplied.

@@ -217,7 +217,7 @@ What can be decided by finitely many cases.
 1. **What do powers do modulo $n$?** 5 atoms.
    - *Needs, traced:* [How does one check a factorisation in many variables without multiplying out?](rings.md#polynomials)
 2. **How many solutions must there be?** 4 atoms.
-   - *Needs, traced:* [Why are the units modulo a prime cyclic?](groups.md#cyclic) · [What does equal dimension buy?](linear.md#dimension) · [Why is there one field for every prime power?](fields.md#finite-fields) · [What are Gauss and Jacobi sums?](#gauss-sums) · [Which numbers are squares?](#reciprocity) · [What do powers do modulo $n$?](#remainders)
+   - *Needs, traced:* [Why are the units modulo a prime cyclic?](groups.md#cyclic) · [What does equal dimension buy?](linear.md#dimension) · [Why is there one field for every prime power?](fields.md#finite-fields) · [What are Gauss and Jacobi sums?](#gauss-sums) · [Which primes stay prime?](rings.md#gaussian) · [What do powers do modulo $n$?](#remainders)
 3. **What does a sum of $n$ of them know?** *(tangent)* 3 atoms.
    - *Needs, traced:* [What does one learn by counting the same thing twice?](combinatorics.md#counting-means)
 4. **Which congruences hold better than they should?** *(tangent)* 2 atoms.
@@ -265,7 +265,7 @@ Equations of degree two and what follows.
 3. **Do local solutions fit together?** 5 atoms.
    - *Needs, traced:* [What can one still do when only remainders are kept?](#division) · [What do all places together know?](#hasse) · [How is a form made diagonal?](linear.md#quadratic) · [When may a part be cancelled?](linear.md#witt)
 4. **What do all places together know?** 3 atoms.
-   - *Needs, traced:* [When does an approximate root become a root?](#hasse) · [How does one see the law of quadratic reciprocity?](#reciprocity) · [Which numbers are squares?](#reciprocity)
+   - *Needs, traced:* [What does the $p$-th power do to a Gaussian integer?](rings.md#gaussian) · [Which primes stay prime?](rings.md#gaussian) · [When does an approximate root become a root?](#hasse) · [How does one see the law of quadratic reciprocity?](#reciprocity)
 5. **Where does the principle fail?** *(tangent)* 2 atoms.
    - *Needs, traced:* [What can one still do when only remainders are kept?](#division) · [What is a $p$-adic number?](#hasse) · [When does an approximate root become a root?](#hasse) · [Which numbers are squares?](#reciprocity) · [What does an extension look like from inside itself?](fields.md#symmetric-extension)
 
@@ -286,7 +286,7 @@ Equations of degree two and what follows.
 ### Which numbers does a binary quadratic form represent?
 
 1. **What are the first cases?** 3 atoms.
-   - *Needs, traced:* [Which primes stay prime?](rings.md#gaussian) · [Which numbers are squares?](#reciprocity) · [When is a prime a sum of two squares?](#sums-squares)
+   - *Needs, traced:* [What does the $p$-th power do to a Gaussian integer?](rings.md#gaussian) · [Which primes stay prime?](rings.md#gaussian) · [Which numbers are squares?](#reciprocity) · [When is a prime a sum of two squares?](#sums-squares)
 2. **How do forms and ideals correspond?** 5 atoms.
    - *Needs, traced:* [How do primes split in a larger ring?](rings.md#dedekind) · [What does a prime split into if there is no number to divide it?](#whole-numbers)
 
@@ -437,13 +437,13 @@ Ideals, units and the way primes behave.
 ### How often does a prime split completely?
 
 1. **What is the Frobenius element of a prime?** 4 atoms.
-   - *Needs, traced:* [What does the group of an equation know about its factors modulo a prime?](#frobenius) · [Which fields are made of roots of unity?](fields.md#kummer) · [Why is there no zero at one?](#progressions) · [Which numbers are squares?](#reciprocity)
+   - *Needs, traced:* [What does the group of an equation know about its factors modulo a prime?](#frobenius) · [Which primes stay prime?](rings.md#gaussian) · [Which fields are made of roots of unity?](fields.md#kummer) · [Why is there no zero at one?](#progressions)
 2. **How is a field known from its primes?** 3 atoms.
    - *Needs, traced:* [What does the group of an equation know about its factors modulo a prime?](#frobenius) · [How many classes of ideals are there?](#ideals) · [Which primes lie over a given one?](rings.md#integral) · [What does volume force?](geometry.md#lattice-points) · [How does one know that no whole number is missing?](#whole-numbers) · [What does a prime split into if there is no number to divide it?](#whole-numbers) · [How many ideals have a given norm?](#zeta-fields)
 3. **How often does each symmetry occur as a Frobenius element?** 0 atoms.
    - *Missing, proof:* Chebotarev's density theorem for every Galois extension, by reduction to cyclic and cyclotomic ones. nt.frobenius.density states it without proof; the cyclotomic case is proved.
 4. **What does the group of an equation know about its factors modulo a prime?** *(bridge)* 5 atoms.
-   - *Needs, traced:* [Which numbers are squares?](#reciprocity)
+   - *Needs, traced:* [Which primes stay prime?](rings.md#gaussian)
    - Joins: [What does the group of an equation do to its roots?](fields.md#group-of-equation) · [How do the fields in between match the subgroups?](fields.md#galois) · [Which numbers are whole in a larger field?](#whole-numbers)
    - *For the writer:* A bridge between fields and numbers. Begin with the cubic polynomial whose four kinds of factorisation close the inquiry on whole numbers: three of them are the three cycle types of the symmetric group on three roots, and the fourth occurs for the one ramified prime.
 
@@ -499,7 +499,7 @@ Cubic curves and functions with many symmetries.
 1. **What is the group of a cubic?** 4 atoms.
    - *Needs, traced:* [Which triples are Pythagorean?](#diophantine)
 2. **What are the points of finite order?** 3 atoms.
-   - *Needs, traced:* [What is the group of a cubic?](#elliptic-curves) · [Which numbers are squares?](#reciprocity)
+   - *Needs, traced:* [What is the group of a cubic?](#elliptic-curves) · [Which primes stay prime?](rings.md#gaussian)
 3. **Why do finitely many points generate all?** 5 atoms.
    - *Needs, traced:* [What is the group of a cubic?](#elliptic-curves) · [What are the points of finite order?](#elliptic-curves) · [One theorem, two uses: abelian groups and operators](rings.md#pid-modules)
 4. **How many points are there modulo a prime?** 2 atoms.

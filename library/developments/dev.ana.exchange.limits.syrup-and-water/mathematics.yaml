@@ -9,8 +9,14 @@
   lean:
     path: lean/Arche/Developments/SyrupAndWater/Claim1.lean
     declaration: Arche.Developments.SyrupAndWater.Claim1.certificate
-    scope: To be written.
-    status: open
+    scope: All parts of the claim, and that three times as much water as syrup always gives the share 1/4. That the corner
+      has no value is proved with two mixtures that are kept, with the shares 1/4 and 1/2.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
 - id: m2
   place: '''The same table in disguise'' and the pause on the choices'
   claim: >
@@ -19,8 +25,15 @@
   lean:
     path: lean/Arche/Developments/SyrupAndWater/Claim2.lean
     declaration: Arche.Developments.SyrupAndWater.Claim2.certificate
-    scope: To be written.
-    status: open
+    scope: All parts of the claim, for the limit function on the numbers from 0 to 1, and that each single power is continuous
+      and goes to 1 if x goes to 1 from below. That 22 and 575 are the least such n is proved by computing the powers just
+      before and at these exponents and using that the powers do not rise.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
 - id: m3
   place: The refutation 'Tents'
   claim: >
@@ -29,8 +42,14 @@
   lean:
     path: lean/Arche/Developments/SyrupAndWater/Claim3.lean
     declaration: Arche.Developments.SyrupAndWater.Claim3.certificate
-    scope: To be written.
-    status: open
+    scope: All parts of the claim. The tents are those of the refutation in the atom ana.exchange.false-continuous-limit;
+      it is proved that they are given by the three formulas, and that 1 is their largest value, taken at 1/n.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
 - id: m4
   place: The pause after the theorem
   claim: >
@@ -39,8 +58,14 @@
   lean:
     path: lean/Arche/Developments/SyrupAndWater/Claim4.lean
     declaration: Arche.Developments.SyrupAndWater.Claim4.certificate
-    scope: To be written.
-    status: open
+    scope: All parts of the claim, and that none of the maps from the second on has a limit at 0. The limit at 0 is the
+      notion of the text, for points of the domain close enough to 0.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
 - id: m5
   place: '''A space made of maps'''
   claim: >
@@ -51,8 +76,14 @@
   lean:
     path: lean/Arche/Developments/SyrupAndWater/Claim5.lean
     declaration: Arche.Developments.SyrupAndWater.Claim5.certificate
-    scope: To be written.
-    status: open
+    scope: All parts of the claim, the first for all metric spaces. The integral is the one of Mathlib over the interval
+      from 0 to 1. The slope of the wave at 0 is proved for every n from 1 on.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
 - id: m6
   place: Exercise 'The other edge'
   claim: >
@@ -63,8 +94,15 @@
   lean:
     path: lean/Arche/Developments/SyrupAndWater/Claim6.lean
     declaration: Arche.Developments.SyrupAndWater.Claim6.certificate
-    scope: To be written.
-    status: open
+    scope: 'All parts of the claim, by the argument of the text: the theorem on the exchange of two limits, then the corner,
+      then the late columns and the finitely many others. The final remark is included: a function on the square with both
+      edges and the corner that has the values of the table, the limits and L is continuous.'
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
 - id: m7
   place: Problem 'The same on both edges'
   claim: >
@@ -74,8 +112,14 @@
   lean:
     path: lean/Arche/Developments/SyrupAndWater/Claim7.lean
     declaration: Arche.Developments.SyrupAndWater.Claim7.certificate
-    scope: To be written.
-    status: open
+    scope: All parts of the claim, with the bound n/m of the text, the value 1/2 on the diagonal, and that the table is
+      the function xy/(x^2+y^2) at x = 1/m, y = 1/n.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
 - id: m8
   place: Problem 'When the point moves too'
   claim: >
@@ -85,17 +129,31 @@
   lean:
     path: lean/Arche/Developments/SyrupAndWater/Claim8.lean
     declaration: Arche.Developments.SyrupAndWater.Claim8.certificate
-    scope: To be written.
-    status: open
+    scope: All parts of the claim, the converse by the argument of the text with a convergent part of the bad points, and
+      the example of the second part, the tents at the points 1/n. That the interval is compact is taken from Mathlib.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
 - id: m9
   place: Problem 'How far from the jump?'
   claim: >
-    For 0 < q < 1, x^n -> 0 uniformly on [0,q]; not uniformly on [0,1), and (1 - 1/n)^n >= 1/4 for n >= 2. On [0,q] the
-    sums 1 + x + ... + x^n converge uniformly to the sum of the series, with error at most q^(n+1)/(1-q). A function on
-    [0,1) that is continuous on [0,q] for every q < 1 is continuous. 1/(1-x) is bounded and uniformly continuous on each
-    [0,q] and neither on [0,1).
+    For 0 < q < 1, x^n -> 0 uniformly on [0,q]; not uniformly on [0,1): for every n >= 1 there is x in [0,1) with x^n =
+    1/2. On [0,q] the sums 1 + x + ... + x^n converge uniformly to the sum of the series, with error at most q^(n+1)/(1-q).
+    A function on [0,1) that is continuous on [0,q] for every q < 1 is continuous. 1/(1-x) is bounded and uniformly continuous
+    on each [0,q] and neither on [0,1).
   lean:
     path: lean/Arche/Developments/SyrupAndWater/Claim9.lean
     declaration: Arche.Developments.SyrupAndWater.Claim9.certificate
-    scope: To be written.
-    status: open
+    scope: 'All parts of the claim, where the point with x^n = 1/2 is the n-th root of 1/2, and that the sum of the series
+      is continuous for 0 <= x < 1, by the argument of the text: the error is at most q^(n+1)/(1-q), a uniform limit of
+      continuous functions is continuous, and continuity is decided close to the point. The formula 1/(1-x) for the sum
+      is used only at the fixed number q.'
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer

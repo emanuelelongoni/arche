@@ -47,6 +47,7 @@ import Arche.Drills.Items.Reading
 import Arche.Drills.Items.ReadingShare
 import Arche.Drills.Items.SameSize
 import Arche.Drills.Items.SixteenMatrices
+import Arche.Drills.Items.ThousandRows
 import Arche.Drills.Items.ThreeHeights
 import Arche.Drills.Items.Torsor
 import Arche.Drills.Items.Tower

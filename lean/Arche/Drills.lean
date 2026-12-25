@@ -29,6 +29,7 @@ import Arche.Drills.Items.AnyValues
 import Arche.Drills.Items.BasketsAndPrices
 import Arche.Drills.Items.ChangingPlaces
 import Arche.Drills.Items.Coset
+import Arche.Drills.Items.DeckOfCards
 import Arche.Drills.Items.Dedekind
 import Arche.Drills.Items.Equality
 import Arche.Drills.Items.EquationsOfASubspace

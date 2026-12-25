@@ -1038,3 +1038,25 @@ if reading("dev.lin.invariant.field.quarter-turn"):
             f.arrow(*c, *S(d, 76), cut=(3, 0)); f.text(*S(d, 90), n, size=13)
             f.arrow(*S(d + 14, 60), *S(d + 106, 60), cut=(0, 0))
         f.dot(*c, r=3)
+
+if reading("dev.lin.invariant.blocks.deck-of-cards"):
+    # A deck of cards from the side, before and after the shear (x, y) -> (x + y, y).
+    with Fig("cards", 128) as f:
+        w, n, step = 78, 9, 9
+        for i in range(n):
+            y = 112 - step * i
+            f.line(14, y, 14 + w, y, "h")
+            f.line(14 + step * i, y, 14 + step * i + w, y)
+            if i == n - 1: f.arrow(14, y - 10, 14 + step * i, y - 10, cut=(0, 0))
+    # The four blocks, and beside them the subspace U with its parallels.
+    with Fig("blocks", 132) as f:
+        x, y, s, k = 16, 18, 92, 40
+        f.line(x, y, x + s, y); f.line(x + s, y, x + s, y + s); f.line(x + s, y + s, x, y + s); f.line(x, y + s, x, y)
+        f.line(x + k, y, x + k, y + s, "h"); f.line(x, y + k, x + s, y + k, "h")
+        for tx, ty, l in ((x + k / 2, y + k / 2 + 5, "A"), (x + (k + s) / 2, y + k / 2 + 5, "C"), (x + k / 2, y + (k + s) / 2 + 5, "0"), (x + (k + s) / 2, y + (k + s) / 2 + 5, "D")):
+            f.text(tx, ty, l, size=14)
+        for i in range(-2, 3):
+            f.line(134, 64 - 18 * i, 212, 64 - 18 * i, None if i == 0 else "h") if i else f.line(134, 64, 212, 64)
+        f.text(222, 69, "U", size=13)
+        f.arrow(150, 64, 184, 64, cut=(0, 0)); f.text(167, 58, "A", size=12)
+        f.arrow(200, 46, 200, 28, cut=(0, 0)); f.text(210, 41, "D", size=12)

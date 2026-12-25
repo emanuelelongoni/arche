@@ -806,3 +806,14 @@ import Arche.Developments.DigitsToTheLeft.Claim5
 import Arche.Developments.DigitsToTheLeft.Claim6
 import Arche.Developments.DigitsToTheLeft.Claim7
 import Arche.Developments.DigitsToTheLeft.Claim8
+import Arche.Developments.DeservedTopology.Claim1
+import Arche.Developments.DeservedTopology.Claim2
+import Arche.Developments.DeservedTopology.Claim3
+import Arche.Developments.DeservedTopology.Claim4
+import Arche.Developments.DeservedTopology.Claim5
+import Arche.Developments.DeservedTopology.Claim6
+import Arche.Developments.TwoClimbers.Claim1
+import Arche.Developments.TwoClimbers.Claim2
+import Arche.Developments.TwoClimbers.Claim3
+import Arche.Developments.TwoClimbers.Claim4
+import Arche.Developments.TwoClimbers.Claim5

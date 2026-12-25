@@ -421,3 +421,15 @@ import Arche.Developments.DistancesAlone.Claim10
 import Arche.Developments.DistancesAlone.Claim11
 import Arche.Developments.DistancesAlone.Claim12
 import Arche.Developments.DistancesAlone.Claim13
+import Arche.Developments.AllAround.Claim1
+import Arche.Developments.AllAround.Claim2
+import Arche.Developments.AllAround.Claim3
+import Arche.Developments.AllAround.Claim4
+import Arche.Developments.AllAround.Claim5
+import Arche.Developments.AllAround.Claim6
+import Arche.Developments.FromOutside.Claim1
+import Arche.Developments.FromOutside.Claim2
+import Arche.Developments.FromOutside.Claim3
+import Arche.Developments.FromOutside.Claim4
+import Arche.Developments.FromOutside.Claim5
+import Arche.Developments.FromOutside.Claim6

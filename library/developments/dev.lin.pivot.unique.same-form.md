@@ -2,6 +2,7 @@
 id: dev.lin.pivot.unique.same-form
 title: Why does every road lead to the same reduced matrix?
 status: draft
+mathematics: dev.lin.pivot.unique.same-form/mathematics.yaml
 commission: same-form in docs/proposals/levels/designs/elimination.yaml
 purpose: >-
   For a reader who can bring a matrix into reduced form: why the result does not depend on the steps, because it can be
@@ -119,7 +120,7 @@ The first proof answers the question what the reduced matrix *is*. The second do
 A road may have many steps. Each of them is a multiplication from the left by a matrix, namely the one that the same step makes from the identity matrix. This matrix is invertible, since the step can be undone. And a product of invertible matrices is invertible. So all steps together are one multiplication $B = PA$. Conversely, each multiplication by an invertible matrix can be reached by steps.
 
 :::atom ring.sets.elementary | Steps and invertible matrices
-Let $A$ and $B$ be matrices of the same shape with $m$ rows. Row operations can turn $A$ into $B$ exactly when $B = PA$ for some invertible matrix $P$ with $m$ rows.
+Let $A$ and $B$ be matrices of the same shape over a field, with $m$ rows. Row operations can turn $A$ into $B$ exactly when $B = PA$ for some invertible matrix $P$ with $m$ rows.
 :::
 
 For if $B = PA$, the rows of $B$ are combinations of the rows of $A$, and since $A = P^{-1}B$, also the other way round. So $A$ and $B$ have the same row space, and they can be brought to the same reduced matrix. Go down the road from $A$, and then back up the road from $B$.

@@ -1,0 +1,56 @@
+# The mathematics that the reading states in its own prose and that no atom holds, with its certificates (R16).
+- id: m1
+  place: 'The opening and the pause on the table'
+  claim: >-
+    Nine elements of a field are to fill a table with three rows and three columns. For the row sums
+    6, 15, 24 and the column sums 12, 15, 19 over the rational numbers there is no such table. A
+    combination that takes the three row equations p_1, p_2, p_3 times and the three column
+    equations q_1, q_2, q_3 times is zero on the left side for every table if and only if all p_i
+    are one number p and all q_j are -p. Over every field there is a table with given row and column
+    sums if and only if the row sums and the column sums have the same total.
+  lean:
+    path: lean/Arche/Developments/NoSolution/Claim1.lean
+    declaration: Arche.Developments.NoSolution.Claim1.certificate
+    status: open
+- id: m2
+  place: '"Comparing two ranks", the paragraph on the rank of A alone, and the pause'
+  claim: >-
+    Let A be a matrix with m rows and n columns over a field, and r its rank. If r = m, then Av = b
+    has a solution for every b. If r < m, then Av = b has a solution for some b and none for some
+    other b. If Av = b has a solution, it is the only one if and only if r = n. Every right side has
+    a solution if and only if r = m, and then n is at least m.
+  lean:
+    path: lean/Arche/Developments/NoSolution/Claim2.lean
+    declaration: Arche.Developments.NoSolution.Claim2.certificate
+    status: open
+- id: m3
+  place: '"First proof", the remark on m - r rows'
+  claim: >-
+    Let A be a matrix with m rows and rank r over a field, let P be an invertible matrix such that R
+    = PA is reduced. Then R has exactly m - r zero rows, and for every b the system Av = b has a
+    solution if and only if each row y of P that stands beside a zero row of R satisfies yb = 0.
+  lean:
+    path: lean/Arche/Developments/NoSolution/Claim3.lean
+    declaration: Arche.Developments.NoSolution.Claim3.certificate
+    status: open
+- id: m4
+  place: '"Second proof", the small system, and the triangle of lines'
+  claim: >-
+    Over the rational numbers the system x + y = b_1, x - y = b_2, 3x + y = b_3 has a solution if
+    and only if b_3 = 2b_1 + b_2. So the image is the plane on which the row (-2, -1, 1) is 0. For b
+    = (4, 0, 4) any two of the three equations have exactly one common solution, and the three
+    together have none.
+  lean:
+    path: lean/Arche/Developments/NoSolution/Claim4.lean
+    declaration: Arche.Developments.NoSolution.Claim4.certificate
+    status: open
+- id: m5
+  place: '"Why a field?"'
+  claim: >-
+    The equation 2x = 1 has no integer solution, and the only integer y with 2y = 0 is y = 0, for
+    which y times 1 is 0. The integer 1 is not a multiple of 2, and yet 1 times 2 minus 2 times 1 is
+    0, so that 2 and 1 are not independent over the integers.
+  lean:
+    path: lean/Arche/Developments/NoSolution/Claim5.lean
+    declaration: Arche.Developments.NoSolution.Claim5.certificate
+    status: open

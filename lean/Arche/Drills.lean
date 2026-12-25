@@ -42,6 +42,7 @@ import Arche.Drills.Items.EightShuffles
 import Arche.Drills.Items.Equality
 import Arche.Drills.Items.EquationsOfASubspace
 import Arche.Drills.Items.FallingRanks
+import Arche.Drills.Items.FiveChairs
 import Arche.Drills.Items.ForcedToShare
 import Arche.Drills.Items.FourZeros
 import Arche.Drills.Items.FromWhatYouKnow
@@ -91,6 +92,7 @@ import Arche.Drills.Items.TimesT
 import Arche.Drills.Items.Torsor
 import Arche.Drills.Items.Tower
 import Arche.Drills.Items.Transversal
+import Arche.Drills.Items.TwentyFiveExchanges
 import Arche.Drills.Items.TwentySevenTerms
 import Arche.Drills.Items.TwiceIsNothing
 import Arche.Drills.Items.TwoForOne

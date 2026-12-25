@@ -1,0 +1,37 @@
+# Three proofs that no permutation is both even and odd. Every strut is a true dependence: what stands lower is used by what stands higher.
+alt: >-
+  Three stems meet in one trunk. The left stem: an exchange cuts a cycle or joins two, so the number of cycles changes by one.
+  The middle stem: an exchange of neighbours changes the number of inversions by one, and every exchange is an odd number of these.
+  The right stem: an exchange turns the product of all differences into its negative. Each gives every permutation one of two states, and
+  every exchange switches it. From this follows, at the top: how a permutation was made does not matter, the number of exchanges is always even or always odd.
+caption: 'Each box rests on those below it, and any one of the three at the bottom is enough. Counting cycles also gives the least number of exchanges. The product of differences shows at once that the sign respects products.'
+height: {wide: 520, narrow: 600}
+ground: {wide: 330, narrow: 356}
+rooms:
+  goal:
+    text: 'For one permutation the number of<br>exchanges is always even or always odd'
+    wide: [50, 46, 54, 78]
+    narrow: [50, 54, 88, 94]
+    tone: goal
+  switch:
+    text: 'Each permutation has one of two<br>states, and every exchange switches it'
+    wide: [50, 206, 52, 84]
+    narrow: [50, 232, 80, 90]
+    tone: shared
+  cycles:
+    text: 'The number of cycles<br>changes by one'
+    wide: [17, 420, 31, 92]
+    narrow: [17, 480, 31, 150]
+  inversions:
+    text: 'The number of inversions<br>changes by an odd number'
+    wide: [50, 440, 33, 92]
+    narrow: [50, 504, 31, 150]
+  product:
+    text: 'The product of differences<br>becomes its negative'
+    wide: [83, 420, 31, 92]
+    narrow: [83, 480, 31, 150]
+struts:
+  - [switch, goal, 18, 0]
+  - [cycles, switch, 14, -30]
+  - [inversions, switch, 14, 0]
+  - [product, switch, 14, 30]

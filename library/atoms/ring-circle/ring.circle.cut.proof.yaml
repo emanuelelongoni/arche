@@ -23,6 +23,12 @@ source:
 references: []
 proves: ring.circle.cut
 requires:
+- atom: ring.circle.degree
+  capability: apply
+  reason: Units are constants, and there are factorisations into irreducible elements.
+- atom: ring.circle.eg-double-angle
+  capability: apply
+  reason: One function has three factorisations.
 - atom: ring.circle.ideals
   capability: apply
   reason: An ideal has one generator if the number of its points on the circle is even.

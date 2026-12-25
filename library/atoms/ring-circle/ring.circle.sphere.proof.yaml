@@ -27,6 +27,12 @@ source:
 references: []
 proves: ring.circle.sphere
 requires:
+- atom: ring.circle.degree
+  capability: compare
+  reason: The same count of degrees.
+- atom: ring.circle.ring
+  capability: recognise
+  reason: The polynomial functions on the real circle are this ring.
 - atom: ring.factors.nagata
   capability: apply
   reason: Invert a prime element and look at the simpler ring.

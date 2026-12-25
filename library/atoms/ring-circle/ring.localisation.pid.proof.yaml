@@ -18,6 +18,9 @@ source:
 references: []
 proves: ring.localisation.pid
 requires:
+- atom: ring.euclid.generator
+  capability: apply
+  reason: Division with remainder gives one generator for every ideal.
 - atom: ring.localisation.domain
   capability: apply
   reason: The fractions form an integral domain that contains the ring.

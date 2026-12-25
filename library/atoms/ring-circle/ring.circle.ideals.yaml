@@ -20,6 +20,9 @@ source:
   original: true
 references: []
 requires:
+- atom: ring.circle.ring
+  capability: read
+  reason: Its elements are the functions in question.
 - atom: ring.circle.zeros
   capability: read
   reason: The order of a function at a complex number is defined there.
@@ -30,6 +33,6 @@ requires:
   capability: read
   reason: Part (c) speaks of prime ideals.
 relations:
-- relation: example-of
+- relation: specialises
   target: ring.valuations.dedekind
   reason: Every nonzero ideal is a product of prime ideals, and here one can draw the factors.

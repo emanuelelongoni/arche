@@ -423,21 +423,116 @@ When it has a central element $e$ with $e^2 = e$ besides $0$ and $1$. From outsi
 
 <a id="unique-factorisation"></a>
 
-### What does it take for factorisation to be unique, and what can be done when it is not?
+### When is there only one way to factor, and what is missing when there are several?
 
-1. **What does it mean that one element divides another?** 11 atoms.
-2. **What is a prime, and what is only irreducible?** 8 atoms.
-3. **When does a greatest common divisor exist?** 12 atoms.
-4. **How does division with remainder make every ideal principal?** 7 atoms.
-5. **Why are principal ideal domains factorial?** 6 atoms.
-6. **What fails with $\sqrt{-5}$?** 5 atoms.
-7. **Is there a principal ideal domain without division?** *(tangent)* 7 atoms.
-   - *Needs, traced:* [Which numbers can be reached from two?](numbers.md#division)
-8. **How much freedom is there in the size that makes division work?** *(tangent)* 13 atoms.
-9. **What do greatest common divisors do to ideals?** *(tangent)* 10 atoms.
-   - *Needs, traced:* [When does a greatest common divisor exist?](#unique-factorisation)
-10. **Which domains have elements that never finish factoring?** *(tangent)* 6 atoms.
-   - *Needs, traced:* [What is a prime, and what is only irreducible?](#unique-factorisation)
+Factorisation is unique exactly if splitting always stops and every element that cannot be split is prime. One generator for every ideal is enough for both. Among the functions made of $\cos t$ and $\sin t$ splitting stops, but $\sin2t$ has three factorisations, and one can see what is missing. A function has an even number of zeros on the circle, so there is none that vanishes once at a single point. If one takes ideals for these missing factors, factorisation is unique again. And if one cuts the circle at one point, it becomes unique for the functions themselves.
+
+*What belongs here.* A reading belongs if it asks why the factors of an element are determined, or what takes the place of a factor that does not exist. That polynomials inherit unique factorisation belongs with polynomials, the sums of two squares with the Gaussian integers, and the count of the classes of ideals with the ideals of number fields.
+
+1. **When are two factorisations the same?** 3 atoms.
+   - *Answer:* When they differ only by the order and by units, the elements that divide $1$. In a domain two elements that divide each other differ by a unit. They have the same multiples, so one may forget the elements and compare the ideals $(a)$. Then $a$ divides $b$ exactly if $(b)$ lies in $(a)$.
+   - *Opening:* $7=(3+\sqrt2)(3-\sqrt2)$, and also $7=(5+3\sqrt2)(5-3\sqrt2)$. Does $7$ have two factorisations among the numbers $a+b\sqrt2$?
+   - *Afterwards the reader can* decide whether two factorisations differ only by units
+   - *Afterwards the reader can* translate between divisibility of elements and inclusion of ideals
+   - *Afterwards the reader can* say where it is used that a nonzero element can be cancelled
+   - *Needs* [How many numbers have the square one?](#first-rings): Units, zero divisors, and what it means to cancel.
+   - *Needs* [What is the value of a ring element at a point?](#ideal-points): What an ideal is.
+   - *Helped by* [Why can a number not be factored in two ways?](numbers.md#division): The integers have one factorisation. There the units are only $1$ and $-1$, so one hardly notices them.
+   - *Leads to* [What is a prime, and what is only irreducible?](#unique-factorisation): Once units are out of the way, can two factorisations still be different?
+   - *For the writer:* The wrong turn is "if $a$ and $b$ divide each other, they differ by a unit", said of any ring. The proof cancels $a$, and the reader should look for a ring in which this fails. Three functions on an interval, which vanish in the middle, do it. Draw them.
+2. **What is a prime, and what is only irreducible?** 3 atoms.
+   - *Answer:* An irreducible element cannot be split. A prime cannot divide a product without dividing a factor. In a domain every prime is irreducible, but $\sin t$ cannot be split and is not prime. So $\sin2t$ has three factorisations, and no two of their six factors are proportional.
+   - *Opening:* $\sin2t=2\sin t\cos t$. It is also $(\cos t+\sin t-1)(\cos t+\sin t+1)$, and it is $(1+\cos t-\sin t)(1-\cos t+\sin t)$. Which of these is the real factorisation?
+   - *Afterwards the reader can* prove by a degree that an element cannot be split
+   - *Afterwards the reader can* show that an element is not prime by a product that it divides
+   - *Afterwards the reader can* recognise a prime element by its ideal
+   - *Afterwards the reader can* say which property of the primes one uses when one factors a whole number
+   - *Needs* [When are two factorisations the same?](#unique-factorisation): Factorisations are compared up to units.
+   - *Needs* [What is the value of a ring element at a point?](#ideal-points): What a prime ideal is.
+   - *Leads to* [What is the value of a ring element at a point?](#ideal-points): Prime elements are the generators of those nonzero prime ideals that have a single generator.
+   - *Leads to* [When does a greatest common divisor exist?](#unique-factorisation): Each of the six factors vanishes at two of four points. There the points become the factors.
+   - *Leads to* [How many points fix a conic?](geometry.md#conics): Four points of the plane and the three pairs of lines through them. On the circle the products of the two lines are proportional, because the equations of the pairs differ by a multiple of that of the circle.
+   - *For the writer:* The wrong turn is "it cannot be split, so it occurs in every factorisation". Test it on $\sin t$ and the second product, at $t=0$ and $t=\pi$. The proof that teaches most is the one on degrees, since three lines give everything. The picture is a square in the circle with its two diagonals and its two pairs of sides.
+3. **Why does one generator for every ideal make factorisation unique?** 5 atoms.
+   - *Answer:* Two things are needed, and one generator gives both. Splitting stops, because in a growing chain of ideals the generator of the union already lies in one member. And an irreducible $p$ that does not divide $a$ gives $1=px+ay$. If $p$ divides $ab$, multiply this by $b$ to see that $p$ divides $b$.
+   - *Opening:* Allow complex numbers as coefficients and put $u=e^{it}$. Then all three factorisations of $\sin2t$ go on, and they end in the same four factors $u-1$, $u+1$, $u-i$, $u+i$, up to units. What do the complex functions have that the real ones have not?
+   - *Afterwards the reader can* prove both halves, and say what each of them uses
+   - *Afterwards the reader can* derive unique factorisation in a ring by finding one generator for each ideal
+   - *Afterwards the reader can* tell in a given ring which half fails
+   - *Needs* [What is a prime, and what is only irreducible?](#unique-factorisation): Prime and irreducible elements, and the three factorisations of $\sin2t$.
+   - *Needs* [What may stand in a denominator?](#ideal-points): Rings of fractions, for the complex functions.
+   - *Helped by* [Why can a number not be factored in two ways?](numbers.md#division): The proof for the integers, which this one repeats with ideals.
+   - *Leads to* [What does finite generation give?](#noetherian): Growing chains of ideals stop exactly if every ideal has finitely many generators. Here one generator is enough to see the reason.
+   - *Leads to* [Must one be able to divide in order to have one generator?](#unique-factorisation): How does one get a single generator?
+   - *For the writer:* The wrong turn is "split until nothing can be split, that is all". The real functions of the last page do stop, and it does not help. So write the two halves as two columns, what exists and what is unique, and let the reader put each argument in its column. The picture is the staircase $(60)\subset(12)\subset(4)\subset(2)$.
+4. **Must one be able to divide in order to have one generator?** 6 atoms.
+   - *Answer:* No. With division a smallest nonzero element of an ideal generates it. But the proof needs less: if $a$ does not divide $b$, some $ax+by$ is not zero and smaller than $a$. A ring has this weaker property, for some notion of size, exactly if each ideal has one generator. The ring made of $1$ and $\theta=\frac12(1+\sqrt{-19})$ has it, although no notion of size at all makes division work there.
+   - *Opening:* Divide $\theta=\frac12(1+\sqrt{-19})$ by $2$, among the numbers $a+b\theta$ with whole $a$ and $b$. Every remainder is larger than $2$. But $\theta(1-\theta)-2\cdot2=1$.
+   - *Afterwards the reader can* turn a division with remainder into a generator for each ideal
+   - *Afterwards the reader can* show that one notion of size fails, and that all of them fail
+   - *Afterwards the reader can* use a smaller combination where there is no smaller remainder
+   - *Needs* [Why does one generator for every ideal make factorisation unique?](#unique-factorisation): One generator gives unique factorisation. The converse direction here counts prime factors.
+   - *Helped by* [Which numbers can be reached from two?](numbers.md#division): Division with remainder for the integers, and what one reaches with it.
+   - *Helped by* [Which numbers deserve to be called whole?](numbers.md#whole-numbers): Why the half in $\theta$ is allowed.
+   - *Leads to* [How many classes of ideals are there?](numbers.md#ideals): The numbers $n^2+n+5$ are prime for $n=0,1,2,3$, and by [[nt.ideals.rabinowitsch]] this is equivalent to one generator for each ideal of the ring of $\theta$.
+   - *Leads to* [Which quadratic rings allow division?](#gaussian): The discs around the grid points cover the plane for some rings of this kind and leave gaps for others.
+   - *For the writer:* The wrong turn is "the size was badly chosen, take another". It is refuted by looking only at units: a smallest nonunit $z$ would leave no remainders but $0$, $1$ and $-1$. Let the reader divide $2$ and $\theta$ by such a $z$. The picture is the grid of the numbers $a+b\theta$ with the discs of radius $1$ around them. They leave gaps, and $\frac\theta2$ lies in one of them. The proof of ring.euclid.nineteen-principal has several cases and stands behind a fold; show the case of the opening.
+5. **When does a greatest common divisor exist?** 5 atoms.
+   - *Answer:* Always, if factorisation is unique: take each prime with the smaller exponent. For two functions made of $\cos t$ and $\sin t$ it exists exactly if their common zeros on the circle are even in number or lie at one point. What always exists is the ideal of all functions with these common zeros. The ideals factor uniquely, and their prime factors on the circle are its points.
+   - *Opening:* $\sin t\cos t$ and $\sin t\,(\cos t+\sin t-1)$ vanish together at three points of the circle, $0$, $\frac\pi2$ and $\pi$. A greatest common divisor would vanish exactly there. No function made of $\cos t$ and $\sin t$ does.
+   - *Afterwards the reader can* find a greatest common divisor from exponents, and show that two elements have none
+   - *Afterwards the reader can* describe an ideal of this ring by a set of points, and multiply ideals by collecting points
+   - *Afterwards the reader can* distinguish a greatest common divisor from an element of the form $ax+by$
+   - *Needs* [Why does one generator for every ideal make factorisation unique?](#unique-factorisation): Complex functions in $u$ and $u^{-1}$ have one generator for every ideal.
+   - *Needs* [What is a prime, and what is only irreducible?](#unique-factorisation): The functions made of $\cos t$ and $\sin t$, and their degree.
+   - *Helped by* [What does a prime split into if there is no number to divide it?](numbers.md#whole-numbers): The same way out for the number $21$. There the ideals cannot be drawn.
+   - *Leads to* [When is a vector bundle a module?](#k0): Sections of the Möbius strip change their sign once around the circle, as the functions with one zero at a given point would do. For continuous functions the theorem of Swan [[top.bundles.swan]] turns bundles into modules. For the ring here it is a likeness.
+   - *Leads to* [Which properties of a ring let ideals factor where numbers do not?](numbers.md#ideals): Which rings have unique factorisation for ideals.
+   - *Leads to* [If the factors can differ, is at least their number the same?](#unique-factorisation): The number of factors does not change here. Is this always so?
+   - *For the writer:* The wrong turn is to collect common factors until there are none left. From $\sin t$, from $\cos t+\sin t-1$ and from $1+\cos t-\sin t$ one cannot go on, and none of them divides another. Then the missing factor can be named: one point. The proof on ideals passes through complex functions and back, and this is the step to explain slowly. The picture is the circle on which a function is a set of points, an even number of them. The proof of ring.circle.primes stands behind a fold, or is left to the reader. The problem x.ring.circle.two-generators closes the page.
+6. **If the factors can differ, is at least their number the same?** *(tangent)* 2 atoms.
+   - *Answer:* For functions on the circle yes, since the number of factors is the degree. In general it depends on the classes of ideals. If ideals factor uniquely and there are at most two classes, the number of factors is always the same. If there are more and each class contains a prime ideal, it is not.
+   - *Opening:* Among the numbers $a+b\sqrt{-14}$ we have $81=3\cdot3\cdot3\cdot3$ and $81=(5+2\sqrt{-14})(5-2\sqrt{-14})$. No factor can be split. Four factors here, two there.
+   - *Afterwards the reader can* count the factorisations of a function on the circle by joining its zeros in pairs
+   - *Afterwards the reader can* translate a question on factors into one on sums in a group
+   - *Afterwards the reader can* construct an element with factorisations of different length from a class of order three
+   - *Needs* [When does a greatest common divisor exist?](#unique-factorisation): Ideals as products of points, and when an ideal has one generator.
+   - *Helped by* [When do the powers of an element come back?](groups.md#order-of-element): Multiples of an element of a group that return to $0$.
+   - *Leads to* [How many classes of ideals are there?](numbers.md#ideals): The number of classes is finite for the integers of a number field, and it can be computed.
+   - *Leads to* [Which rings have this property?](#dedekind): The rings in which ideals factor uniquely. The page uses them as a hypothesis.
+   - *For the writer:* The wrong turn is "the norm fixes the number of factors". It only bounds it: $3^8$ is $9\cdot9\cdot9\cdot9$ and also $81\cdot81$. The picture is a string of beads. White beads, the principal prime ideals, may stand alone, and black ones must be joined in pairs. With three colours, groups of two and of three are possible. That each class contains a prime ideal is a deep theorem for number fields, and the page says that it is assumed. The problems x.ring.circle.one-way and x.ring.factors.three-classes belong here.
+7. **Can unique factorisation be repaired by admitting denominators?** 3 atoms.
+   - *Answer:* Yes, if one inverts the right element. Factorisation is unique exactly if every nonzero prime ideal contains a prime element. On the circle each point is an ideal without a prime element. But it is enough to admit one denominator that vanishes somewhere on the circle, and all points are repaired at once.
+   - *Opening:* Among the numbers $a+b\sqrt{-5}$ we have $21=3\cdot7=(1+2\sqrt{-5})(1-2\sqrt{-5})$. Now allow division by $2$, and nothing else. Both sides fall apart into the same four primes, $1\pm\sqrt{-5}$ and $3\pm\sqrt{-5}$, up to units.
+   - *Afterwards the reader can* prove that factorisation is unique by finding prime elements in prime ideals
+   - *Afterwards the reader can* choose an element whose inverse repairs factorisation, and give a reason
+   - *Afterwards the reader can* read the parametrisation of the circle by the lines through one of its points as a statement on rings
+   - *Needs* [When does a greatest common divisor exist?](#unique-factorisation): Ideals as sets of points on the circle.
+   - *Needs* [What may stand in a denominator?](#ideal-points): Rings of fractions.
+   - *Needs* [Can a space be found again in its ring of functions?](#ideal-points): A maximal ideal with a given property, and why it is prime.
+   - *Leads to* [Which triples are Pythagorean?](numbers.md#diophantine): The same projection from a point of the circle finds all points with rational coordinates.
+   - *Leads to* [Which properties can be checked at each point?](#local): What one sees after inverting much.
+   - *Leads to* [Why is factorisation unique on the sphere and not on the circle?](#unique-factorisation): Does it also help to invert a prime element?
+   - *For the writer:* The wrong turn is "every point of the circle is bad, so one has to remove them all". Remove one, and look at the chord from it to another point: its function now vanishes at the other point only, because the first one no longer counts. That is the whole proof. The picture is the circle projected from its highest point to a line, beside the grid of the numbers $a+b\sqrt{-5}$ with discs around the grid points and small discs around the half points.
+8. **Why is factorisation unique on the sphere and not on the circle?** *(tangent)* 2 atoms.
+   - *Answer:* On both, the question is whether $1$ minus the height is prime. With real coefficients it is prime for the sphere, and inverting a prime element cannot repair a failure. So one may invert it, and what remains is a ring of polynomials in two letters with one denominator. With complex coefficients circle and sphere exchange their roles.
+   - *Opening:* On the circle $x^2=(1-y)(1+y)$, and this is a failure of unique factorisation. On the sphere $x^2+y^2=(1-z)(1+z)$ looks just the same, and it is harmless.
+   - *Afterwards the reader can* use an inverted prime element to prove that factorisation is unique
+   - *Afterwards the reader can* explain why more numbers as coefficients can help or harm
+   - *Needs* [Can unique factorisation be repaired by admitting denominators?](#unique-factorisation): Prime elements in prime ideals, and the projection from a point.
+   - *Needs* [Why does unique factorisation pass to polynomials?](#polynomials): Polynomials in several letters factor uniquely.
+   - *Leads to* [How is a twist measured?](topology.md#bundles): On the circle there is the Möbius strip, and on the sphere every line bundle is trivial. It fits, but it is a likeness and not a proof.
+   - *For the writer:* The wrong turn is "more coefficients can only help", as they did for the circle. The table with circle and sphere, real and complex, refutes it. Leave it empty at the beginning. The proof that teaches most is the one that brings divisibility back from the fractions.
+9. **Which domains have elements that never finish factoring?** *(tangent)* 2 atoms.
+   - *Answer:* For example the ring in which with $\sin t$ also $\sin\frac t2$, $\sin\frac t4$ and so on are admitted. There nothing is irreducible, and still any two elements have a greatest common divisor. Among the functions that are holomorphic on the plane, exactly those with infinitely many zeros have no factorisation. Where there is one, it is unique.
+   - *Opening:* $\sin t=2\sin\frac t2\cos\frac t2=4\sin\frac t4\cos\frac t4\cos\frac t2$, and so on without end.
+   - *Afterwards the reader can* tell apart the failure of existence and the failure of uniqueness
+   - *Afterwards the reader can* decide by its zeros whether a function on the plane is a finite product
+   - *Afterwards the reader can* give an ideal that needs infinitely many generators
+   - *Needs* [When does a greatest common divisor exist?](#unique-factorisation): An ideal has one generator if it has an even number of points on the circle.
+   - *Needs* [How rigid is such a function?](analysis.md#holomorphic): A function on the plane can be divided by $z-a$ if it vanishes at $a$. For the second example.
+   - *Leads to* [How do coverings match subgroups?](topology.md#coverings): Passing to the half angle winds the circle twice around itself. Each point then has two points above it, and this is why every number of zeros becomes even.
+   - *For the writer:* The wrong turn is "then this ring is worse than the first one". Count zeros: three common zeros become six when the angle is halved, so a greatest common divisor that was missing appears. The picture is the circle wound twice over itself.
 
 <a id="polynomials"></a>
 
@@ -445,16 +540,16 @@ When it has a central element $e$ with $e^2 = e$ besides $0$ and $1$. From outsi
 
 1. **What does the content of a polynomial carry?** 8 atoms.
 2. **Why does unique factorisation pass to polynomials?** 5 atoms.
-   - *Needs, traced:* [What does the content of a polynomial carry?](#polynomials) · [Why are principal ideal domains factorial?](#unique-factorisation)
+   - *Needs, traced:* [What does the content of a polynomial carry?](#polynomials) · [Why does one generator for every ideal make factorisation unique?](#unique-factorisation)
 3. **What does reduction modulo a prime prove?** 8 atoms.
 4. **When do two polynomials share a root?** 11 atoms.
    - *Needs, traced:* [What is a polynomial ring for?](#kill)
 5. **Which values determine a polynomial?** *(tangent)* 8 atoms.
    - *Needs, traced:* [How many numbers have the square one?](#first-rings) · [Do its values determine a polynomial?](#polynomial-choices) · [What can be divided when the coefficients form only a ring?](#polynomials)
 6. **What can be divided when the coefficients form only a ring?** 8 atoms.
-   - *Needs, traced:* [How does division with remainder make every ideal principal?](#unique-factorisation)
+   - *Needs, traced:* [Must one be able to divide in order to have one generator?](#unique-factorisation)
 7. **How is an integer polynomial factored by hand?** *(tangent)* 8 atoms.
-   - *Needs, traced:* [Do its values determine a polynomial?](#polynomial-choices) · [What can be divided when the coefficients form only a ring?](#polynomials) · [Why does unique factorisation pass to polynomials?](#polynomials) · [How does division with remainder make every ideal principal?](#unique-factorisation) · [Why are principal ideal domains factorial?](#unique-factorisation)
+   - *Needs, traced:* [Do its values determine a polynomial?](#polynomial-choices) · [What can be divided when the coefficients form only a ring?](#polynomials) · [Why does unique factorisation pass to polynomials?](#polynomials) · [Why does one generator for every ideal make factorisation unique?](#unique-factorisation)
 8. **How are repeated factors removed?** *(tangent)* 7 atoms.
    - *Needs, traced:* [When can two roots of an irreducible polynomial coincide?](fields.md#places-for-a-field) · [When do two polynomials share a root?](#polynomials)
 

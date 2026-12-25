@@ -1,0 +1,48 @@
+id: x.set.order.last-job.solution
+kind: solution
+cluster: set-order
+status: draft
+title: Until the last job begins, everybody works
+gist: Before the last job begins nobody is idle, and this bounds its start.
+body: |-
+  *The answer*
+
+  (b) By the factor $\frac43-\frac1{3m}$ at most. (c) It takes $7$ hours, and the best plan takes $6$. This is just the factor of (b) for two workers.
+
+  *The argument*
+
+  *Step 1.* Part (a) holds. The job $j$ waits for no other job. So in each hour before its start $m$ jobs are worked at, since the plan is busy. These are $m(T-p)$ hours of work, and $j$ itself has $p$ more. So $m(T-p)+p\le S$, where $S$ is the sum of all hours. By [[set.order.busy-plan]] $S\le mT'$. This gives $T\le T'+\frac{m-1}mp$.
+
+  *Step 2.* Part (b) holds. With $p\le\frac13T'$ part (a) gives $T\le\left(1+\frac{m-1}{3m}\right)T'=\left(\frac43-\frac1{3m}\right)T'$.
+
+  *Step 3.* Part (c) holds. The two jobs of three hours begin at $0$, two jobs of two hours begin at $3$, and the last one at $5$. All is finished at $7$. In the best plan one worker does the two jobs of three hours, and the other one the three jobs of two hours. This takes $6$ hours, and less is impossible, since $S=12$. Here $p=2=\frac13T'$, and $\frac43-\frac16=\frac76$. $\blacksquare$
+
+  *Remarks*
+
+  Graham proved in 1969 that the factor of (b) holds for every plan that begins with the longest jobs, however long the last one is.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+solves: x.set.order.last-job
+requires:
+- atom: set.order.busy-plan
+  capability: apply
+  reason: The best plan has at least the length S/m.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: The start of the last job
+- id: s2
+  output: Part (b) holds.
+  title: A short last job
+- id: s3
+  output: Part (c) holds.
+  title: Five jobs

@@ -1,0 +1,43 @@
+id: set.order.game
+kind: example
+cluster: set-order
+status: draft
+title: Never name a multiple
+gist: A game of naming numbers can go on for ever, and with the prime factors 2 and 3 alone it must end.
+body: |-
+  *The game*
+
+  Two players name positive whole numbers in turn. No number may be a multiple of a number that was named before. So nothing can be named after $1$.
+
+  *It can go on for ever*
+
+  If the players name $2,3,5,7,11,\ldots$, the prime numbers in turn, the game never ends.
+
+  *With the prime factors $2$ and $3$ it ends*
+
+  Now only numbers $2^a3^b$ are allowed. Suppose that a game went on for ever. Let $M$ be the set of all numbers named. The number $2^a3^b$ divides $2^c3^d$ if and only if $a\le c$ and $b\le d$. So by [[ring.groebner.dickson]] there is a finite set $F\subseteq M$ such that each number in $M$ is a multiple of a number in $F$. After all numbers in $F$ have been named, nothing else can be named. This is a contradiction.
+
+  *Nobody can say when*
+
+  Let the first number be $6$. Then only powers of $2$ and powers of $3$ remain. If the next number is $2^{1000}$, then $999$ further numbers can follow: $2^{999},2^{998},\ldots,2$. Whatever bound is proposed after the $6$, the next number can break it.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: ring.groebner.dickson
+  capability: apply
+  reason: Every set of pairs of natural numbers has finitely many members below all others.
+relations:
+- relation: illuminates
+  target: ring.groebner.dickson
+  reason: Its contents as a game that must end.
+parts:
+- id: the-game
+  title: The game
+- id: it-can-go-on-for-ever
+  title: It can go on for ever
+- id: with-the-prime-factors-2-and-3-it-ends
+  title: With the prime factors $2$ and $3$ it ends
+- id: nobody-can-say-when
+  title: Nobody can say when

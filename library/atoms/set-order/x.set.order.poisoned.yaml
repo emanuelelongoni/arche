@@ -1,0 +1,30 @@
+id: x.set.order.poisoned
+kind: problem
+cluster: set-order
+status: draft
+title: Whoever says 1 has lost
+gist: The game of naming no multiples is won by an answer in the mirror.
+body: |-
+  Two players name positive whole numbers in turn. No number may be a multiple of a number that was named before, and whoever says $1$ has lost.
+
+  (a) Only numbers $2^a3^b$ with $a,b\ge0$ are allowed. Show that the first player can win.
+
+  (b) Only the numbers $2^a$ and $3\cdot2^a$ with $a\ge0$ are allowed. Who can win?
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: set.order.game
+  capability: apply
+  reason: The game with numbers that have only the prime factors 2 and 3 must end.
+relations:
+- relation: same-idea-as
+  target: comb.games.chomp
+  reason: The same game on a finite bar.
+exercises:
+- atom: set.order.game
+  capability: apply
+cue: named
+difficulty:
+- idea

@@ -1,0 +1,28 @@
+id: x.set.order.last-job
+kind: problem
+cluster: set-order
+status: draft
+title: What does it help to begin with the long jobs?
+gist: Only the job that ends last makes a plan longer than it need be, and it does little harm if it is short.
+body: |-
+  There are $m\ge1$ workers and finitely many jobs, at least one, and no job has to wait for another. The plan is busy and has the length $T$. Let $j$ be a job that ends at the time $T$, and let it take $p$ hours. Let $T'$ be the length of a best plan.
+
+  (a) Show that $T\le T'+\frac{m-1}mp$.
+
+  (b) Suppose that $p\le\frac13T'$. By what factor can $T$ be larger than $T'$?
+
+  (c) Two workers have jobs of $3,3,2,2,2$ hours. Whoever is free takes a longest job that has not begun. How long does it take? Find a best plan, and compare with (b).
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: set.order.busy-plan
+  capability: apply
+  reason: Busy plans, and the counting of hours in the proof.
+exercises:
+- atom: set.order.busy-plan
+  capability: apply
+cue: named
+difficulty:
+- idea

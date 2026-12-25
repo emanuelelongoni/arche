@@ -1,0 +1,46 @@
+id: set.order.eg-six-numbers
+kind: example
+cluster: set-order
+status: draft
+title: Six numbers that do not fit on a sheet of paper
+gist: The order of 2, 3, 5, 6, 10 and 15 by divisibility needs three scales, and without the 5 two are enough.
+body: |-
+  *The question*
+
+  Can the numbers $2,3,5,6,10,15$ be drawn as points in the plane such that one of them divides another exactly if the second point is at least as far right and at least as high?
+
+  *No*
+
+  Take $a_1,a_2,a_3=2,3,5$ and $b_1,b_2,b_3=15,10,6$. Each $a_i$ divides the two numbers $b_j$ with $j\ne i$, and it does not divide $b_i$. By [[set.order.crossed]] at least three rankings are needed. So two coordinates are not enough. Three are: take the exponents of $2$, $3$ and $5$.
+
+  *Without the 5*
+
+  The two rankings $2,10,3,6,15$ and $3,15,2,6,10$ determine the order of the five numbers $2,3,6,10,15$. In both of them $2$ comes before $6$ and $10$, and $3$ before $6$ and $15$. The other six pairs stand in one order in the first ranking and in the other order in the second. If one takes the places in the two rankings as coordinates, one gets five points in the plane.
+
+  *A decision too many*
+
+  If one makes a ranking of the six numbers by hand, one may put $10$ before $3$, or $15$ before $2$. Both together are impossible. They would give the circle $2,10,3,15,2$, since $2$ divides $10$ and $3$ divides $15$.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: set.order.crossed
+  capability: apply
+  reason: Three crossed pairs need three rankings.
+- atom: set.order.scales
+  capability: read
+  reason: Points in the plane are two scales.
+relations:
+- relation: illuminates
+  target: set.order.crossed
+  reason: The smallest case in which the plane is not enough.
+parts:
+- id: the-question
+  title: The question
+- id: 'no'
+  title: 'No'
+- id: without-the-5
+  title: Without the 5
+- id: a-decision-too-many
+  title: A decision too many

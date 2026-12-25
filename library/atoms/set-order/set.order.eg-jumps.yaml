@@ -1,0 +1,38 @@
+id: set.order.eg-jumps
+kind: example
+cluster: set-order
+status: draft
+title: An increasing function crosses the diagonal, whatever its jumps
+gist: An increasing function from an interval to itself has a fixed point even if it is nowhere continuous, and
+  a decreasing one need not have one.
+body: |-
+  *Increasing functions*
+
+  Let $f$ map the interval $[0,1]$ to itself, and let $f(x)\le f(y)$ whenever $x\le y$. Every subset of $[0,1]$ has a least upper bound and a greatest lower bound in $[0,1]$. So by [[grp.order.knaster-tarski]] there is an $x$ with $f(x)=x$. The largest one is the least upper bound of all $x$ with $x\le f(x)$.
+
+  *What jumps can do*
+
+  The graph begins at $0$ on the diagonal or above it, and it ends at $1$ on the diagonal or below it. A jump goes upwards. So it can carry the graph from below the diagonal to above it, and never from above to below.
+
+  *Decreasing functions*
+
+  Let $f(x)=1$ for $x\le\frac12$ and $f(x)=0$ for $x>\frac12$. Then $f(x)=x$ for no $x$, since $f$ has only the values $0$ and $1$, and $f(0)=1$, $f(1)=0$. One jump downwards is enough to miss the diagonal.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: grp.order.knaster-tarski
+  capability: apply
+  reason: The interval is a complete lattice.
+relations:
+- relation: illuminates
+  target: grp.order.knaster-tarski
+  reason: Here the greatest fixed point is a least upper bound of numbers.
+parts:
+- id: increasing-functions
+  title: Increasing functions
+- id: what-jumps-can-do
+  title: What jumps can do
+- id: decreasing-functions
+  title: Decreasing functions

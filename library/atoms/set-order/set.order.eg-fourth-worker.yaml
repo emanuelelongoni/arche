@@ -1,0 +1,49 @@
+id: set.order.eg-fourth-worker
+kind: example
+cluster: set-order
+status: draft
+title: One more worker makes the work last longer
+gist: Nine jobs take twelve hours with three workers and fifteen with four, although nobody waits without need.
+body: |-
+  *The jobs*
+
+  The jobs $1,\ldots,9$ take $3,2,2,2,4,4,4,4,9$ hours. Job $1$ must be finished before job $9$ begins, and job $4$ before the jobs $5,6,7,8$. Whoever is free takes the first job in the list that may begin.
+
+  *Three workers*
+
+  The jobs $1,2,3$ begin at $0$. At $2$ job $4$ begins, and nothing else may begin. At $3$ job $9$ begins. At $4$ the jobs $5$ and $6$ begin, and at $8$ the jobs $7$ and $8$. All is finished at $12$.
+
+  *Four workers*
+
+  The jobs $1,2,3,4$ begin at $0$. At $2$ the jobs $5,6,7$ begin, and at $3$ job $8$. So at $3$ nobody is free for the long job $9$. It begins at $6$, and all is finished at $15$.
+
+  *Other help that does harm*
+
+  Again with three workers, let each job take one hour less. Then the work takes $13$ hours. Or keep the hours, and let the jobs $5$ and $6$ no longer wait for job $4$. Then it takes $16$ hours.
+
+  *What it shows*
+
+  In each case the long job $9$ begins too late. The list is followed blindly, and a change at the beginning mixes the order in which the jobs come. With as many workers as jobs this cannot happen. Then the time is that of the longest chain, here $3+9=12$ hours.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: set.order.busy-plan
+  capability: compare
+  reason: The theorem says how far such a surprise can go.
+relations:
+- relation: illuminates
+  target: set.order.busy-plan
+  reason: Four small changes that should help, and each of them does harm.
+parts:
+- id: the-jobs
+  title: The jobs
+- id: three-workers
+  title: Three workers
+- id: four-workers
+  title: Four workers
+- id: other-help-that-does-harm
+  title: Other help that does harm
+- id: what-it-shows
+  title: What it shows

@@ -1,0 +1,50 @@
+id: set.order.wqo-rankings.proof
+kind: proof
+cluster: set-order
+status: draft
+title: Turn an antichain into a descent
+gist: The members of an infinite antichain can be put in a row downwards, and a ranking of the new order is no well-order.
+body: |-
+  *The argument*
+
+  *Step 1.* From (a) follows (b). In a sequence $x_1>x_2>\cdots$ there are no $i<j$ with $x_i\le x_j$. Neither are there any in a sequence of different members of an antichain. And an infinite antichain contains such a sequence.
+
+  *Step 2.* From (b) follows (a). Let $x_1,x_2,\ldots$ be a sequence, and let $M$ be the set of its terms. The minimal elements of $M$ form an antichain. So there are finitely many of them. Each term $x$ has a minimal element of $M$ below it or equal to it. For the set of all elements of $M$ that are at most $x$ has a minimal element by the dual of [[grp.order.acc-iff-maximal-condition]], and this is minimal in $M$. Choose for each minimal element of $M$ a place in the sequence, and let $j$ be larger than all these places. Then $x_i\le x_j$ for one of them, $i<j$.
+
+  *Step 3.* From (a) follows (c). Suppose that a ranking is no well-order. Then some non-empty subset has no first element in it, and so there is a sequence in which each $x_{i+1}$ comes before $x_i$ in the ranking. By (a) there are $i<j$ with $x_i\le x_j$. Then $x_i=x_j$ or $x_i$ comes before $x_j$ in the ranking, a contradiction.
+
+  *Step 4.* From (c) follows (b). A sequence $x_1>x_2>\cdots$ descends in every ranking, and there is a ranking by [[set.order.rankings]]. So (c) excludes it. Let now $a_1,a_2,\ldots$ be different members of an antichain. Write $x\le'y$ if $x\le y$, or if there are $i\le j$ with $x\le a_j$ and $a_i\le y$. This relation contains $\le$, and $a_j\le'a_i$ for $i\le j$. It is transitive. The only case that needs a reason is $x\le a_j$, $a_i\le y\le a_l$, $a_k\le z$ with $i\le j$ and $k\le l$. Then $a_i\le a_l$ gives $i=l$. So $k\le j$, and $x\le'z$. It is antisymmetric. Let $x\le'y\le'x$. If both are old, then $x=y$. If only one is new, say $x\le a_j$, $a_i\le y$ and $y\le x$, then $a_i\le a_j$, so $i=j$ and $x=y=a_i$. If both are new, with $y\le a_l$ and $a_k\le x$ in addition, then $a_i\le a_l$ and $a_k\le a_j$. So $i=l$ and $k=j$, and with $i\le j$ and $k\le l$ all four are equal. Then $x=y=a_i$. So $\le'$ is a partial order. A ranking of it is also a ranking of $\le$. In it $a_2$ comes before $a_1$, $a_3$ before $a_2$, and so on. So it is no well-order. $\blacksquare$
+
+  *Remarks*
+
+  The axiom of choice is used for the rankings in Step 4. For the sequences in the first three steps dependent choice is enough.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: set.order.wqo-rankings
+requires:
+- atom: set.order.rankings
+  capability: apply
+  reason: A ranking of an order with more pairs.
+- atom: grp.order.acc-iff-maximal-condition
+  capability: apply
+  reason: Without an endless descent every non-empty subset has a minimal element.
+parts:
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: From (a) follows (b).
+  title: From sequences to antichains
+- id: s2
+  output: From (b) follows (a).
+  title: From antichains to sequences
+- id: s3
+  output: From (a) follows (c).
+  title: Rankings descend no better
+- id: s4
+  output: From (c) follows (b).
+  title: A row downwards

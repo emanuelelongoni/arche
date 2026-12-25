@@ -1,0 +1,44 @@
+id: x.set.order.poisoned.solution
+kind: solution
+cluster: set-order
+status: draft
+title: One player answers in the mirror, the other keeps a distance of one
+gist: In the first game the opening move is 6, and in the second game the second player always leaves one more power
+  than multiples of 3.
+body: |-
+  *The answer*
+
+  (a) The first player says $6$ and then answers $2^a$ with $3^a$ and $3^a$ with $2^a$. (b) The second player.
+
+  *The argument*
+
+  *Step 1.* Part (a) holds. After $6$ only $1$, the powers of $2$ and the powers of $3$ remain. Among these numbers the multiples of $2^a$ with $a\ge1$ are the powers $2^c$ with $c\ge a$, and the multiples of $3^a$ are the powers $3^c$ with $c\ge a$. After each move of the first player the numbers $2^a$ and $3^a$ are both allowed or both not, for every $a\ge1$. So if the second player says $2^a$ or $3^a$, the first player can say the other one. By [[set.order.game]] the game ends. So at some time the second player has to say $1$.
+
+  *Step 2.* In (b) let a position be *good* if for some $n\ge0$ just the numbers $2^a$ with $a\le n$ and $3\cdot2^a$ with $a<n$ are still allowed. Every move from a good position other than $1$ can be answered so that a good position arises. If the move is $3\cdot2^j$ with $j<n$, the numbers $2^a$ with $a\le n$ and $3\cdot2^a$ with $a<j$ remain. Answer $2^{j+1}$. If the move is $2^j$ with $1\le j\le n$, the numbers $2^a$ and $3\cdot2^a$ with $a<j$ remain. Answer $3\cdot2^{j-1}$. Then the good position with $n=j-1$ arises.
+
+  *Step 3.* The second player wins in (b). At the beginning all numbers are allowed. If the first player says $3\cdot2^j$, the answer is $2^{j+1}$, and if the first player says $2^j$ with $j\ge1$, the answer is $3\cdot2^{j-1}$. As in Step 2 a good position arises. From then on Step 2 applies. In a good position $1$ is always allowed, so the first player has a move. The game ends, and so at some time the first player has to say $1$. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+solves: x.set.order.poisoned
+requires:
+- atom: set.order.game
+  capability: apply
+  reason: The game ends.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: The mirror
+- id: s2
+  output: In (b) let a position be *good* if for some $n\ge0$ just the numbers $2^a$ with $a\le n$ and $3\cdot2^a$
+    with $a<n$ are still allowed.
+  title: Good positions
+- id: s3
+  output: The second player wins in (b).
+  title: The second player reaches them

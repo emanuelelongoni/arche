@@ -1,0 +1,36 @@
+id: set.order.false-short-chains.witness
+kind: witness
+cluster: set-order
+status: draft
+title: Chains of all lengths side by side
+gist: If there is no longest chain, no finite number of antichains is enough.
+body: |-
+  *The example*
+
+  *Step 1.* The claim fails for the pairs $(n,k)$ of whole numbers with $1\le k\le n$, where $(n,k)\le(n',k')$ means $n=n'$ and $k\le k'$. A chain has only pairs with the same $n$, so it is finite. But the pairs $(n,1),\ldots,(n,n)$ form a chain, and two of them never lie in one antichain. So $n-1$ antichains are not enough, for every $n$.
+
+  *Where the argument stops*
+
+  *Step 2.* The theorem for finite orders uses a longest chain. Here every chain is finite, and there is no longest one. What is true: if no chain has more than $n$ elements, then $n$ antichains are enough. The proof with heights remains valid.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+refutes: set.order.false-short-chains
+requires:
+- atom: grp.order.height-and-levels
+  capability: compare
+  reason: Two elements of a chain never lie in one antichain.
+parts:
+- id: the-example
+  title: The example
+- id: where-the-argument-stops
+  title: Where the argument stops
+steps:
+- id: s1
+  output: The claim fails for the pairs $(n,k)$ of whole numbers with $1\le k\le n$, where $(n,k)\le(n',k')$ means
+    $n=n'$ and $k\le k'$.
+  title: Pairs of numbers
+- id: s2
+  output: The theorem for finite orders uses a longest chain.
+  title: What goes wrong

@@ -1,0 +1,36 @@
+id: set.order.scales.proof
+kind: proof
+cluster: set-order
+status: draft
+title: Break ties with one ranking
+gist: Equal values on a scale are put in order by one fixed ranking.
+body: |-
+  *The argument*
+
+  *Step 1.* From (a) follows (b). Let $C_i$ be the set $X$ with the ranking $R_i$, and let $f_i(x)=x$.
+
+  *Step 2.* From (b) follows (a). By [[set.order.rankings]] there is a ranking $R$. Let $x$ come before $y$ in $R_i$ if $f_i(x)<f_i(y)$, or if $f_i(x)=f_i(y)$ and $x$ comes before $y$ in $R$. This is a total order. It is a ranking: if $x\le y$ and $x\ne y$, then $f_i(x)\le f_i(y)$, and in the case of equality $R$ puts $x$ before $y$. If $x$ comes before $y$ in all $R_i$, then $f_i(x)\le f_i(y)$ for all $i$, so $x\le y$. So $R_1,\ldots,R_k$ determine the order.
+
+  *Step 3.* The statement about the plane holds. A finite total order can be put on the line of numbers. If the dimension is at most $2$, take two rankings that determine the order, the same one twice if one is enough. They give two coordinates. The converse is (b) with two scales. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: set.order.scales
+requires:
+- atom: set.order.rankings
+  capability: apply
+  reason: One ranking exists.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: From (a) follows (b).
+  title: From rankings to scales
+- id: s2
+  output: From (b) follows (a).
+  title: From scales to rankings
+- id: s3
+  output: The statement about the plane holds.
+  title: Points in the plane

@@ -1,0 +1,139 @@
+title: Only compared
+question: What can be said when things are only compared?
+answer: >-
+  Often a whole number, and often that something must happen. The longest chain says how many rounds a work needs. Every order is what some rankings agree on, and the least number of rankings is its dimension. A rule that respects a complete order leaves something as it is. And in some orders one cannot go on for ever naming things that lie above nothing named before.
+belongs: >-
+  A reading belongs if it starts from nothing but "below". Best bounds and closures come before, in *Two orders that answer each other*, and are used here. How many chains cover an order is told in *Orders first*, with the matchings that its proof needs. Orders of words and trees come with the strength of theories.
+readings:
+  - id: how-many-rounds
+    question: How many rounds does it take if some things must wait for others?
+    role: spine
+    answer: >-
+      As many as the longest chain has members, if everything that is ready can be done at once. Give each thing the length of the longest chain that ends with it. Things with equal numbers never wait for each other. Fewer rounds are impossible, since the members of a chain need different ones.
+    opening: >-
+      Divide the numbers from 1 to 100 into groups so that in no group one number divides another. How many groups do you need?
+    able:
+      - find the least number of rounds for a finite order, and prove that fewer are not enough
+      - draw a finite order with as few lines as possible
+      - say which jobs must not be late
+    needs:
+      structures/classes-that-calculate: What a partial order is.
+      numbers/least: A finite set of numbers that is not empty has a least and a largest member.
+    atoms: [grp.order.height-and-levels, grp.order.finite-poset-has-maximal, grp.order.covering-and-hasse]
+    shows:
+      terms: [grp.order.poset, grp.order.chains-and-antichains]
+      proofs: [grp.order.height-and-levels.proof-heights-rise-along-the-order, grp.order.finite-poset-has-maximal.proof-climb-until-stuck]
+      examples: [set.order.eg-numbers-to-100]
+      refutes: [set.order.false-largest-first, set.order.false-short-chains]
+    leads:
+      order-laws/one-more-worker: What if only three things can be done at once?
+      orders-first/how-wide-order: Exchange the words chain and antichain. The sentence remains true for finite orders, but the proof given here does not carry over.
+    note: >-
+      The wrong turn is to take the largest group first. For the numbers 2, 3, 4, 5, 14, 30 it gives three groups where two are enough. The proof that teaches most is that heights rise along the order. The picture shows the numbers to 100 on seven floors, with the staircase 1, 2, 4, up to 64. Close with x.set.order.no-slack.
+
+  - id: one-more-worker
+    question: Can one more worker make the work last longer?
+    role: tangent
+    answer: >-
+      Yes, if everybody takes the next job from a fixed list. But no plan in which nobody waits without need lasts twice as long as the best one.
+    opening: >-
+      Three workers do nine jobs in twelve hours. A fourth one comes, just as good as the others, and now the work takes fifteen. Nobody is ever idle while there is something that could be begun.
+    able:
+      - follow a list of jobs and draw the plan
+      - find the chain that is to blame for the idle hours
+      - bound the length of a plan from below in two ways
+    needs:
+      order-laws/how-many-rounds: The longest chain, and that a finite order has minimal elements.
+    atoms: [set.order.busy-plan]
+    shows:
+      proofs: [set.order.busy-plan.proof]
+      examples: [set.order.eg-fourth-worker]
+    leads:
+      together-c/what-makes-honesty-pay: There too each step is sensible by itself, and the whole is not.
+    note: >-
+      Let the reader draw both plans as bars on squared paper, four rows and fifteen columns, before anything is said. The wrong turn is the sentence "more help cannot do harm". The proof that teaches most goes back from the last job and asks whom it waited for. Close with x.set.order.last-job.
+
+  - id: how-many-rankings
+    question: Can every order be made from rankings, and how many does it take?
+    role: spine
+    answer: >-
+      Every order is exactly what all its rankings agree on. Often a few are enough. Two rankings give the orders that can be drawn in the plane with "right of and above". The subsets of a set with $n$ elements need $n$ rankings.
+    opening: >-
+      Put the numbers 2, 3, 5, 6, 10, 15 as points on a sheet of paper. If one number divides another, the point of the second must lie further right and higher. If not, it must not. Five of them are easy.
+    able:
+      - complete an order to a ranking without running into a circle
+      - draw an order in the plane, or prove that this is impossible
+      - find the dimension of the divisors of a number
+    needs:
+      order-laws/how-many-rounds: Partial orders, chains and their pictures.
+      choice/how-many-forms-choice-appear: Zorn's lemma, for infinite sets only.
+      division/why-one-factorisation: The divisors of a number are read from the exponents of its prime factors.
+    atoms: [set.order.rankings, set.order.scales, set.order.crossed]
+    shows:
+      terms: [set.order.dimension]
+      proofs: [set.order.rankings.proof, set.order.scales.proof, set.order.crossed.proof]
+      examples: [set.order.eg-six-numbers]
+    leaves:
+      grp.order.preorder-quotient: Two different things can have equal values on all scales. Then the scales give an order of the classes of equal things.
+    leads:
+      together-c/can-votes-added-up-fairly: To follow the voters only where all agree always gives an order, but seldom a ranking. What does it cost to demand a ranking?
+      order-laws/must-it-stop: For which infinite orders has every ranking a first element in each part?
+    note: >-
+      The wrong turn is to decide freely for each incomparable pair. Then 10 before 3 and 15 before 2 give a circle, and the same circle is the proof that teaches most, since it says why no ranking can turn two of the pairs round. The picture shows the three pairs 2 and 15, 3 and 10, 5 and 6 as crossed threads. Name one open question. Has every finite order that is not a chain two elements such that the one comes before the other in at least a third and at most two thirds of all rankings? Kislitsyn asked this in 1968. Close with x.set.order.light.
+
+  - id: what-stays
+    question: What must a rule leave unchanged if it respects an order?
+    role: spine
+    answer: >-
+      At least one thing, if every set of things has a least upper bound. There are a smallest and a largest thing that the rule does not change. The largest one is the least upper bound of everything that the rule raises or keeps. Neither continuity nor a distance is needed.
+    opening: >-
+      A hundred people. The first goes to the square in any case, the second if one other person is there, the third if two are there, and so on. All hundred come. Now the second one wants to see two others before going. How many come?
+    able:
+      - find the smallest and the largest state at rest for a rule on subsets
+      - say when repeating a rule is enough, and when it is not
+      - recognise a definition of the form "the smallest set such that" as a fixed point
+    needs:
+      two-orders/best-bounds: Orders in which every set has a least upper bound.
+      two-orders/smallest-closed-set: The smallest closed set around a set.
+    helps:
+      contraction/why-has-contraction-fixed-point: Another reason for fixed points, from distances.
+    atoms: [grp.order.knaster-tarski, grp.order.fixed-points-by-iteration]
+    shows:
+      proofs: [grp.order.knaster-tarski.proof-meet-of-the-pre-fixed-points, grp.order.knaster-tarski.proof-iterate-from-the-bottom]
+      examples: [set.order.eg-who-comes, set.order.eg-jumps]
+      refutes: [grp.order.false-fixed-point-without-hypotheses, grp.order.false-fixed-points-form-sublattice]
+    leads:
+      sizes/how-two-injections-turned-into: The bijection made from two injections comes from a set that a rule leaves unchanged.
+      contraction/why-has-contraction-fixed-point: There a map that shortens distances has just one fixed point. Here there can be many, and no distance is needed.
+    note: >-
+      The wrong turn is to begin with nobody, to repeat, and to take what comes out. For finitely many people this is right. With infinitely many people Zoe, who waits for infinitely many others, never comes in any round. The proof that teaches most has four lines, and at each inequality one should ask which hypothesis it uses. The picture is the unit square with an increasing curve that has jumps. Quote the theorem of Davis from 1955. If every order-preserving map of a lattice to itself has a fixed point, the lattice is complete. Close with x.set.order.two-rules.
+
+  - id: must-it-stop
+    question: Must it end if nobody may name anything above what was named before?
+    role: spine
+    answer: >-
+      Exactly if there is neither an endless descent nor an infinite set of incomparable things. These are also the orders all of whose rankings are well-orders. Pairs of natural numbers have this property, and so have triples and longer lists. That it ends does not mean that anyone can say when.
+    opening: >-
+      We take turns in naming whole numbers with no prime factors but 2 and 3, and no number may be a multiple of an earlier one. You begin with 6. How long can this last?
+    able:
+      - decide whether the game with a given order must end
+      - find the finitely many smallest members of a set of pairs of numbers
+      - tell "it ends" from "I know when"
+    needs:
+      order-laws/how-many-rankings: Every order has a ranking, and an order with more pairs can be ranked too.
+      choice/how-one-goes-on: What a well-order is.
+      choice/one-step-after-another: Endless walks need dependent choice.
+      numbers/least: No descending sequence of natural numbers is endless.
+    atoms: [logic.termination.well-quasi-order, ring.groebner.dickson, set.order.wqo-rankings]
+    shows:
+      proofs: [ring.groebner.dickson.proof-by-sequences, set.order.wqo-rankings.proof]
+      examples: [set.order.game]
+      refutes: [set.order.false-no-descent]
+    leaves:
+      grp.order.acc-iff-maximal-condition: That without an endless descent every non-empty part has a minimal element.
+    leads:
+      noetherian/why-one-more-variable-no: Among the monomials of an ideal finitely many divide all the others.
+      strength/which-orders-have-no-infinite: Words and trees in place of pairs of numbers.
+      games/when-has-game-winner-before: A game that must end has a winner before it begins.
+    note: >-
+      The wrong turn is to look for a number that gets smaller with every move. After the 6 there is no number of moves that remain, since the next player may say $2^{1000}$. The proof that teaches most is that of Dickson's lemma by sequences. One keeps a part of the sequence that never falls in the first place, and then a part of this part. The picture is the quarter plane, from which each move cuts a corner. Close with x.set.order.poisoned.

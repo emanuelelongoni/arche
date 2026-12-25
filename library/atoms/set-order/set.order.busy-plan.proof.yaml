@@ -1,0 +1,54 @@
+id: set.order.busy-plan.proof
+kind: proof
+cluster: set-order
+status: draft
+title: Whom did the last job wait for?
+gist: Going back from the last job one finds a chain that is worked at whenever somebody is idle.
+body: |-
+  *The idea*
+
+  Hours in which all work are used well. In every other hour somebody is idle, and then a chain gets shorter.
+
+  *The argument*
+
+  *Step 1.* Every plan has a length of at least $L$ and at least $\frac Sm$. The jobs of a chain are done one after another. And in each hour at most $m$ hours of work are done.
+
+  *Step 2.* In a busy plan of length $T$ there is a chain such that in every hour in which fewer than $m$ jobs are worked at, some job of the chain is worked at. Call such hours idle. Let $j_1$ be a job that ends at the time $T$. If there is no idle hour before the start of $j_1$, stop. Otherwise take the last idle hour before the start of $j_1$, say the hour after the time $t$. As $j_1$ has not begun at $t$ and somebody is idle, some job before $j_1$ is not finished at $t$. Let $j_2$ be a minimal one of these jobs. All jobs before $j_2$ are finished at $t$. So $j_2$ is worked at in this hour, because the plan is busy. Between this hour and the start of $j_1$ no hour is idle. Go on with $j_2$ in place of $j_1$. The starting times become smaller, so this ends. The jobs $j_1>j_2>\cdots$ form a chain. Every idle hour before $T$ falls into the time of one of them.
+
+  *Step 3.* Parts (a) and (b) hold. Let $q$ be the number of idle hours. By Step 2 $q\le L$, and in each idle hour at least one and at most $m-1$ jobs are worked at. So at most $m-1$ workers are idle there. Counting the hours of all workers gives $mT\le S+(m-1)q\le S+(m-1)L$. This is the bound in (a). If another plan has the length $T'$, then $S\le mT'$ and $L\le T'$, so $T\le\left(1+\frac{m-1}m\right)T'$.
+
+  *Step 4.* Part (c) holds. As long as some job has not begun, fewer than $m$ jobs are worked at. So each hour before the start of $j_1$ is idle, and by Step 2 every hour falls into the time of a job of the chain. So $T\le L$, and $T\ge L$ by Step 1. $\blacksquare$
+
+  *Remarks*
+
+  This is a theorem of Graham from the year 1966. The factor $2-\frac1m$ cannot be made smaller. Give to $m$ workers $m(m-1)$ jobs of one hour, and one job of $m$ hours, with no job before another. If the long job comes last, the plan has the length $2m-1$. If it comes first, the length is $m$.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: set.order.busy-plan
+requires:
+- atom: grp.order.finite-poset-has-maximal
+  capability: apply
+  reason: Among the unfinished jobs before a given one there is a minimal one.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: Every plan has a length of at least $L$ and at least $\frac Sm$.
+  title: Two lower bounds
+- id: s2
+  output: In a busy plan of length $T$ there is a chain such that in every hour in which fewer than $m$ jobs are
+    worked at, some job of the chain is worked at.
+  title: A chain for the idle hours
+- id: s3
+  output: Parts (a) and (b) hold.
+  title: Counting hours
+- id: s4
+  output: Part (c) holds.
+  title: Many workers

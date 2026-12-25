@@ -1,0 +1,48 @@
+id: x.set.order.no-slack.solution
+kind: solution
+cluster: set-order
+status: draft
+title: Count from both ends
+gist: The longest chain up to a job gives its earliest round, and the longest chain from it gives its latest one.
+body: |-
+  *The answer*
+
+  (a) Let $u(x)$ be the number of elements of a longest chain with the greatest element $x$, and $d(x)$ that of a longest chain with the least element $x$. The earliest round is $u(x)$ and the latest one is $n+1-d(x)$. (c) The thirteen numbers $1,2,4,8,16,32,64$ and $3,6,12,24,48,96$.
+
+  *The argument*
+
+  *Step 1.* Part (a) holds. The rounds in a plan rise along every chain. So $r(x)\ge u(x)$, and by looking at a chain that begins with $x$ we get $r(x)\le n+1-d(x)$. If $x<y$, then $u(x)<u(y)$ and $d(x)>d(y)$, since a chain up to $x$ can be continued by $y$, and a chain from $y$ can be preceded by $x$. Both numbers lie between $1$ and $n$. So $r(x)=u(x)$ is a plan, and so is $r(x)=n+1-d(x)$.
+
+  *Step 2.* Part (b) holds. By Step 1 the round of $x$ is the same in all plans if and only if $u(x)+d(x)=n+1$. A longest chain up to $x$ and a longest chain from $x$ form together a chain with $u(x)+d(x)-1$ elements, and no chain through $x$ has more. So the equation says that $x$ lies in a chain with $n$ elements.
+
+  *Step 3.* Part (c) holds. Here $n=7$: a longest chain is $1,2,4,\ldots,64$, since in a chain each number is at least twice the one before and $2^7>100$. A chain with $7$ numbers begins with $1$, as otherwise $1$ could be added. Its last number $y$ is a product of six whole numbers greater than $1$, the quotients of neighbours. If five of them are $2$, the sixth is at most $3$, because $4\cdot2^5>100$. If two or more are at least $3$, then $y\ge3\cdot3\cdot2^4=144$. So $y$ is $64$ or $96$, and all numbers of the chain divide $y$. Conversely each divisor $2^a$ or $3\cdot2^a$ of $96$ lies in the chain $1,2,\ldots,2^a,3\cdot2^a,\ldots,96$, and $64$ lies in the chain of the powers of $2$. $\blacksquare$
+
+  *Remarks*
+
+  In the planning of large works the jobs in longest chains are called critical. A delay of one of them delays everything.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+solves: x.set.order.no-slack
+requires:
+- atom: grp.order.height-and-levels
+  capability: apply
+  reason: Heights rise along the order.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: The two rounds
+- id: s2
+  output: Part (b) holds.
+  title: Equal rounds
+- id: s3
+  output: Part (c) holds.
+  title: Numbers up to a hundred

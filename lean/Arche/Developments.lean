@@ -618,3 +618,12 @@ import Arche.Developments.EuclidWritesDown.Claim5
 import Arche.Developments.EuclidWritesDown.Claim6
 import Arche.Developments.EuclidWritesDown.Claim7
 import Arche.Developments.EuclidWritesDown.Claim8
+import Arche.Developments.NameForEveryNumber.Claim1
+import Arche.Developments.NameForEveryNumber.Claim2
+import Arche.Developments.NameForEveryNumber.Claim3
+import Arche.Developments.NameForEveryNumber.Claim4
+import Arche.Developments.NameForEveryNumber.Claim5
+import Arche.Developments.NameForEveryNumber.Claim6
+import Arche.Developments.NameForEveryNumber.Claim7
+import Arche.Developments.NameForEveryNumber.Claim8
+import Arche.Developments.NameForEveryNumber.Claim9

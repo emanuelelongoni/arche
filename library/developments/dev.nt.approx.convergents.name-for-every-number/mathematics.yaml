@@ -6,8 +6,14 @@
   lean:
     path: lean/Arche/Developments/NameForEveryNumber/Claim1.lean
     declaration: Arche.Developments.NameForEveryNumber.Claim1.certificate
-    scope: To be written.
-    status: open
+    scope: For every real x and every integer q >= 1 there is an integer p with |x - p/q| <= 1/(2q), and for every integer q >= 1 there is a real x with
+      |x - p/q| >= 1/(2q) for all integers p. 0.00000026 < |pi - 355/113| < 0.00000027, and 16000 |pi - 355/113| < 1/226. Nothing of the claim is left out.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
 - id: m2
   place: '"A rectangle that never ends"'
   claim: 1/(sqrt 2 - 1) = sqrt 2 + 1 lies between 2 and 3, and 1/((sqrt 2 + 1) - 2) = sqrt 2 + 1. If from a rectangle with positive real sides a, b one
@@ -16,8 +22,15 @@
   lean:
     path: lean/Arche/Developments/NameForEveryNumber/Claim2.lean
     declaration: Arche.Developments.NameForEveryNumber.Claim2.certificate
-    scope: To be written.
-    status: open
+    scope: The two equations for sqrt 2 + 1 and its bounds 2 and 3 are proved. The cutting is defined by the rule of the claim, with the longer side first,
+      and it ends if a strip has a side 0. For all positive real sides it ends if the ratio is rational and does not end if the ratio is irrational. For
+      the sides sqrt 2 and 1 it does not end, and the numbers of squares are 1, 2, 2, 2, ... at every step. Nothing of the claim is left out.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
 - id: m3
   place: The digits of sqrt 2 and pi, and the margin note on the square of area 2
   claim: sqrt 2 has the digits 1, 2, 2, 2, ... and the convergents 1/1, 3/2, 7/5, 17/12, 41/29, 99/70 (places 0 to 5), and 577/408 is its eighth convergent
@@ -26,8 +39,15 @@
   lean:
     path: lean/Arche/Developments/NameForEveryNumber/Claim3.lean
     declaration: Arche.Developments.NameForEveryNumber.Claim3.certificate
-    scope: To be written.
-    status: open
+    scope: sqrt 2 is irrational with the digits 1, 2, 2, 2, ... at every place, and its convergents at the places 0 to 7 are calculated, the last one being
+      577/408. pi is irrational, its first five digits are 3, 7, 15, 1, 292, and its first four convergents are 3/1, 22/7, 333/106, 355/113. The order 1/1
+      < 7/5 < sqrt 2 < 17/12 < 3/2 is proved. Nothing of the claim is left out.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
 - id: m4
   place: '"How close?"'
   claim: 'Let alpha be irrational with digits a_k, rests alpha_k and convergents p_k/q_k. For every k >= 0: alpha = (alpha_{k+1} p_k + p_{k-1})/(alpha_{k+1}
@@ -35,8 +55,15 @@
   lean:
     path: lean/Arche/Developments/NameForEveryNumber/Claim4.lean
     declaration: Arche.Developments.NameForEveryNumber.Claim4.certificate
-    scope: To be written.
-    status: open
+    scope: For every irrational number alpha and every k >= 0 the formula for alpha by the exact rest and the formula for the exact error are proved. It
+      is also proved that the bracket is positive and that p_k/q_k is the continued fraction [a_0; a_1, ..., a_k] in lowest terms with q_k >= 1. Nothing
+      of the claim is left out.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
 - id: m5
   place: '"Is every list a name?"'
   claim: The golden number (1 + sqrt 5)/2 is the only positive real x with x = 1 + 1/x, it is irrational and all its digits are 1. Closed intervals [l_k,
@@ -45,8 +72,15 @@
   lean:
     path: lean/Arche/Developments/NameForEveryNumber/Claim5.lean
     declaration: Arche.Developments.NameForEveryNumber.Claim5.certificate
-    scope: To be written.
-    status: open
+    scope: A real x is positive with x = 1 + 1/x exactly if x = (1 + sqrt 5)/2, and this number is irrational with all digits equal to 1. Non-empty closed
+      intervals of real numbers, each inside the one before, with lengths tending to 0 have exactly one common point. If 0 < |q_k x - p_k| for all k and
+      these numbers tend to 0, then x is irrational. Nothing of the claim is left out.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
 - id: m6
   place: The pause on two meanings of best
   claim: '|7 pi - 22| = 0.0088..., |99 pi - 311| = 0.0176..., |pi - 22/7| = 0.0012..., |pi - 311/99| = 0.0001... (the decimal digits shown are those of
@@ -54,8 +88,14 @@
   lean:
     path: lean/Arche/Developments/NameForEveryNumber/Claim6.lean
     declaration: Arche.Developments.NameForEveryNumber.Claim6.certificate
-    scope: To be written.
-    status: open
+    scope: The four numbers lie strictly between the decimal numbers shown and the next ones with four decimal places. For all integers p, q with 1 <= q
+      < 106 one has |q pi - p| >= |7 pi - 22|. Nothing of the claim is left out.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
 - id: m7
   place: '"Which number is larger?"'
   claim: sqrt 2 < (1 + sqrt 5)/2, though every digit of sqrt 2 is at least as large as the digit of the golden number at the same place. An irrational number
@@ -65,8 +105,15 @@
   lean:
     path: lean/Arche/Developments/NameForEveryNumber/Claim7.lean
     declaration: Arche.Developments.NameForEveryNumber.Claim7.certificate
-    scope: To be written.
-    status: open
+    scope: sqrt 2 is smaller than the golden number, though each digit of sqrt 2 is at least the digit of the golden number at the same place. For all irrational
+      numbers the first digit between 1 and 3, the second digit 1, 2, 3 after the first digit 1, and the third digit 1, 2, 3 after the digits 1, 2 are described
+      by the open intervals of the claim, in both directions for the second and third digits. Nothing of the claim is left out.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
 - id: m8
   place: The proof from memory
   claim: Let alpha be real, q, p, q2, p2 integers with 1 <= q <= q2 and p q2 - p2 q = 1 or -1, and let q alpha - p and q2 alpha - p2 have opposite signs
@@ -74,8 +121,14 @@
   lean:
     path: lean/Arche/Developments/NameForEveryNumber/Claim8.lean
     declaration: Arche.Developments.NameForEveryNumber.Claim8.certificate
-    scope: To be written.
-    status: open
+    scope: For every real alpha and all integers with the hypotheses of the claim, |x alpha - y| >= |q alpha - p| for all integers x, y with 1 <= x < q2.
+      The opposite signs are written out as the two cases. Nothing of the claim is left out.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
 - id: m9
   place: The problem "Why twelve keys?"
   claim: Let alpha = log_2(3/2). alpha is irrational; no p, q >= 1 satisfy 2^(p/q) = 3/2. 0.5849625 <= alpha < 0.5849626. The digits of alpha begin with
@@ -84,5 +137,13 @@
   lean:
     path: lean/Arche/Developments/NameForEveryNumber/Claim9.lean
     declaration: Arche.Developments.NameForEveryNumber.Claim9.certificate
-    scope: To be written.
-    status: open
+    scope: alpha = log_2(3/2) is irrational, and 2^(p/q) = 3/2 has no solution with integers p, q >= 1. The bounds 0.5849625 <= alpha < 0.5849626, the first
+      seven digits, the first seven convergents and the bounds for |12 alpha - 7| are proved. For all integers p, q with 1 <= q < 41 other than q = 12,
+      p = 7 the number |q alpha - p| is strictly larger than |12 alpha - 7|, and some fraction with the denominator 29 is closer to alpha than 7/12. Nothing
+      of the claim is left out.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer

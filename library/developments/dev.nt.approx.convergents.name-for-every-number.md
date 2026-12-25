@@ -43,27 +43,27 @@ What does this say about the number $\sqrt2$? Remember what happens for a fracti
 From each strip two squares are cut, and then the same shape is there again. So the cutting never ends. For a ratio of two whole numbers it ends, because it is Euclid's algorithm. So $\sqrt2$ is not a fraction. This proof uses no prime numbers, and one can see it.
 :::
 
-If a number is not a fraction, the list of digits goes on without end. Split off the integer part, turn the rest upside down, and repeat.
+If a number is not a fraction, the list of digits goes on without end. For if it ended, the number would be a finite continued fraction, and so a fraction. The rule is: split off the integer part, turn what is left upside down, and repeat.
 
 :::atom nt.approx.continued-fraction | The continued fraction of an irrational number
 Let $\alpha$ be an irrational real number. Put $\alpha_0 = \alpha$. For $k \ge 0$ let $a_k$ be the largest integer below $\alpha_k$, and let $\alpha_{k+1} = \dfrac1{\alpha_k - a_k}$.
 
-The integers $a_0, a_1, a_2, \dots$ are the *digits* of $\alpha$, also called its partial quotients. For $k \ge 1$ we have $\alpha_k > 1$, so $a_k \ge 1$.
+The integers $a_0, a_1, a_2, \dots$ are the *digits* of $\alpha$, also called its partial quotients. All $\alpha_k$ are irrational, so $\alpha_k - a_k$ is never $0$. For $k \ge 1$ we have $\alpha_k > 1$, so $a_k \ge 1$.
 
 Let $\dfrac{p_k}{q_k} = [a_0; a_1, \dots, a_k]$ in lowest terms, with $q_k \ge 1$. These fractions are the *convergents* of $\alpha$.
 :::
 
-The numbers $p_k$ and $q_k$ come from the digits by [the rule that we know][^rule]. The number $\alpha_k$ is what remains to be treated after $k$ steps. We call it the *rest*.
+The numbers $p_k$ and $q_k$ come from the digits by [the rule that we know][^rule]. The number $\alpha_k$ is what remains to be treated after $k$ steps. We call it the *rest*. If $\alpha$ has the digits $a_0, a_1, a_2, \dots$, we write $\alpha = [a_0; a_1, a_2, \dots]$.
 
-[^newton]: Whoever [looks for the side of a square of area $2$](/read/dev.ana.deriv.newton.what-was-dropped) by correcting a guess goes from $1$ to $\frac32$, $\frac{17}{12}$ and $\frac{577}{408}$. The last one is a convergent as well, the eighth.
+[^newton]: Whoever [looks for the side of a square of area $2$](/read/dev.ana.deriv.newton.what-was-dropped) by correcting a guess goes from $1$ to $\frac32$, $\frac{17}{12}$ and $\frac{577}{408}$. The last one is a convergent as well, namely $\frac{p_7}{q_7}$.
 
 [^rule]: *From the page before.* $p_k = a_k p_{k-1} + p_{k-2}$ and $q_k = a_k q_{k-1} + q_{k-2}$ for $k \ge 1$, where $p_{-1} = 1$, $q_{-1} = 0$, $p_0 = a_0$, $q_0 = 1$. And $p_k q_{k-1} - p_{k-1} q_k = (-1)^{k+1}$.
 
-For $\sqrt2$ the digits are $1, 2, 2, 2, \dots$, and the convergents are $\frac11, \frac32, \frac75, \frac{17}{12}, \frac{41}{29}, \frac{99}{70}, \dots$ The last one is the sheet of A4 paper. Some of them [appear elsewhere too][^newton]. For $\pi$ one has to calculate with many decimal places. The first digits are $3, 7, 15, 1, 292, \dots$, and the convergents are
+For $\sqrt2$ the digits are $1, 2, 2, 2, \dots$, and the convergents are $\frac11, \frac32, \frac75, \frac{17}{12}, \frac{41}{29}, \frac{99}{70}, \dots$ Here $\frac{99}{70}$ is the sheet of A4 paper. Some of them [appear elsewhere too][^newton]. For $\pi$ one has to calculate with many decimal places. The first digits are $3, 7, 15, 1, 292, \dots$, and the convergents are
 
 $$\frac31,\ \frac{22}7,\ \frac{333}{106},\ \frac{355}{113},\ \dots$$
 
-After $\frac{355}{113}$ comes the digit $292$. Keep this in mind.
+The next digit, after $\frac{355}{113}$, is $292$.
 
 ::drills digits
 
@@ -82,7 +82,7 @@ This is not an estimate. It is the exact error, and the next two theorems can be
 *The sign.* For even $k$ the convergent is smaller than $\alpha$, for odd $k$ it is larger. So [the convergents jump][^sides] from one side of $\alpha$ to the other, and $\alpha$ lies between any two neighbours.
 
 [^sides]: ![sides]
-  The dashed line is $\sqrt2$. Each interval has two neighbouring convergents as its ends, and lies inside the one above it.
+  The dashed line is $\sqrt2$. Each interval has two neighbouring convergents as its ends, and lies inside the one above it. The dark ends are new, and the light ones are kept.
 
 *The size.* As $\alpha_{k+1} > a_{k+1}$, the bracket is larger than $a_{k+1} q_k + q_{k-1} = q_{k+1}$. This gives the first theorem.
 
@@ -94,7 +94,7 @@ $$\left|\alpha - \frac{p_k}{q_k}\right| < \frac{1}{q_k\, q_{k+1}} .$$
 The convergents are smaller than $\alpha$ for even $k$ and larger for odd $k$.
 :::
 
-A fraction with an arbitrary denominator $q$ can promise an error of $\frac1{2q}$. A convergent does better than $\frac{1}{q^2}$. The digits say how much better.
+An arbitrary denominator $q$ promises an error of at most $\frac1{2q}$. The error of a convergent with the denominator $q$ is less than $\frac{1}{q^2}$, because the next denominator is at least $q$. For large $q$ this is much better. The digits say how much.
 
 :::atom nt.continued-fractions.error | The next digit decides
 Let $\alpha$ be irrational. For every $k \ge 0$
@@ -102,12 +102,12 @@ Let $\alpha$ be irrational. For every $k \ge 0$
 $$\frac{1}{(a_{k+1} + 2)\, q_k^2} < \left|\alpha - \frac{p_k}{q_k}\right| < \frac1{a_{k+1}\, q_k^2} .$$
 :::
 
-For the proof divide the bracket by $q_k$. This gives $\alpha_{k+1} + \frac{q_{k-1}}{q_k}$. The first number lies between $a_{k+1}$ and $a_{k+1} + 1$, and the second between $0$ and $1$.
+For the proof divide the bracket by $q_k$. This gives $\alpha_{k+1} + \frac{q_{k-1}}{q_k}$. The first number lies strictly between $a_{k+1}$ and $a_{k+1} + 1$, and the second is at least $0$ and at most $1$.
 
 :::pause
 Now explain why $\frac{355}{113}$ is so close to $\pi$.
 +++
-The digit after it is $292$. So the error is less than $\frac{1}{292 \cdot 113^2} < 0.00000027$. *Stop just before a large digit.* A large digit means that the rest $\alpha_{k+1}$ is large, so almost nothing was thrown away when one stopped.
+The digit after it is $292$. So the error is less than $\frac{1}{292 \cdot 113^2} < 0.00000027$. *Stop just before a large digit.* Whoever stops after $a_k$ throws away $\frac{1}{\alpha_{k+1}}$. If the next digit is large, this is almost nothing.
 
 The digit $15$ stands after $\frac{22}7$. So $\frac{22}7$ is a good place to stop, too.
 :::
@@ -123,7 +123,7 @@ We went from a number to its digits. Now begin with the digits. Somebody writes 
 :::pause
 Try the simplest list, $[1; 1, 1, 1, \dots]$. If there is such a number $x$, which equation does it satisfy?
 +++
-Behind the first digit the same list begins again. So $x = 1 + \frac1x$, that is, $x^2 = x + 1$. As $x$ is positive, $x = \frac{1 + \sqrt5}2 = 1.618\dots$ This is the golden number.
+Behind the first digit the same list begins again. If the same list means the same number, then $x = 1 + \frac1x$, that is, $x^2 = x + 1$. As $x$ is positive, $x = \frac{1 + \sqrt5}2 = 1.618\dots$ This is the golden number.
 
 But this only says what $x$ is *if there is one*. That there is one, we see when we [repeat the step](/read/dev.ana.contract.banach.repeating-a-step) $x \mapsto 1 + \frac1x$, or by the next theorem.
 :::
@@ -132,11 +132,11 @@ But this only says what $x$ is *if there is one*. That there is one, we see when
 Let $a_0$ be an integer and let $a_1, a_2, \dots$ be integers that are at least $1$, without end. Then there is exactly one irrational number with these digits. It is the limit of the fractions $[a_0; a_1, \dots, a_k]$.
 :::
 
-*There is a number.* Neighbouring fractions $\frac{p_{k-1}}{q_{k-1}}$ and $\frac{p_k}{q_k}$ differ by $\frac{1}{q_{k-1} q_k}$, and the sign of the difference alternates. So the intervals between neighbours lie one inside the other, as in the picture for $\sqrt2$. The denominators are integers that grow from $q_1$ on, so the lengths tend to $0$. Such intervals have [exactly one common point][^nested], and we call it $\alpha$.
+*There is a number.* Calculate $p_k$ and $q_k$ from the list by the rule. Neighbouring fractions $\frac{p_{k-1}}{q_{k-1}}$ and $\frac{p_k}{q_k}$ differ by $\frac{1}{q_{k-1} q_k}$. The sign of the difference alternates, and the differences become smaller. So the intervals between neighbours lie one inside the other, as in the picture for $\sqrt2$. The denominators are integers that grow from $q_1$ on, so the lengths tend to $0$. Such intervals have [exactly one common point][^nested], and we call it $\alpha$.
 
 [^nested]: *A property of the real numbers.* Closed intervals, each inside the one before, with lengths that tend to $0$, have exactly one point in common. Among the fractions this is false: around the hole at $\sqrt2$ the intervals of the picture have no common fraction.
 
-*It is irrational.* It lies strictly between neighbours, so $0 < |q_k \alpha - p_k| < \frac{1}{q_{k+1}}$. If $\alpha$ were a fraction with the denominator $y$, the number in the middle would be at least $\frac1y$. For large $k$ this is impossible. *A number that is approached too well by other fractions cannot be a fraction itself.*
+*It is irrational.* No end of an interval belongs to the interval two steps later. So $\alpha$ is not an end. It lies strictly between neighbours, and $0 < |q_k \alpha - p_k| < \frac{1}{q_{k+1}}$. If $\alpha$ were a fraction with the denominator $y$, the number in the middle would be at least $\frac1y$. For large $k$ this is impossible. *If $|q\alpha - p|$ can be made as small as we like without being $0$, then $\alpha$ is not a fraction.*
 
 *It has the right digits.* Let $\alpha'$ be the number that belongs to the list $a_1, a_2, \dots$ without the first digit. From $[a_0; a_1, \dots, a_k] = a_0 + \frac{1}{[a_1; a_2, \dots, a_k]}$ we get $\alpha = a_0 + \frac1{\alpha'}$ in the limit. As $\alpha' > a_1 \ge 1$, the integer part of $\alpha$ is $a_0$, and the rest is $\alpha'$. Repeat this with $\alpha'$.
 
@@ -167,32 +167,34 @@ $$|q\alpha - p| \ge |q_k \alpha - p_k| .$$
 
 In words: walk to the right along the line. The next point that comes closer to the line than $(q_k, p_k)$ does not appear before $(q_{k+1}, p_{k+1})$.
 
-*Why.* The arrows to $(q_k, p_k)$ and $(q_{k+1}, p_{k+1})$ have the determinant $p_k q_{k+1} - p_{k+1} q_k = \pm1$. So every point of the grid is a combination of these two with integers $u$ and $v$:
+*Why.* The arrows from $(0, 0)$ to $(q_k, p_k)$ and $(q_{k+1}, p_{k+1})$ have the determinant $p_k q_{k+1} - p_{k+1} q_k = \pm1$. So every point of the grid is [a combination of these two][^combine] with integers $u$ and $v$:
 
 $$(q, p) = u\,(q_k, p_k) + v\,(q_{k+1}, p_{k+1}) .$$
 
+[^combine]: Two equations for two unknowns $u$ and $v$. In the solution one divides by the determinant, and here this is $1$ or $-1$. An example for $\frac32$ and $\frac75$: $(3, 4) = -(2, 3) + (5, 7)$.
+
 Now let $1 \le q < q_{k+1}$. Then $u \ne 0$, for otherwise $q$ would be a multiple of $q_{k+1}$. And $u$ and $v$ are not both positive, or $q$ would be too large, and not both negative, or $q$ would be negative. So they have opposite signs, or $v = 0$.
 
-But the two arrows end on *different sides* of the line. If $u$ and $v$ have opposite signs, then $u$ times the first arrow and $v$ times the second end on the *same* side. So their distances add up, and the sum is at least $|u|$ times the first distance, which is at least $|q_k \alpha - p_k|$.
+But the two arrows end on *different sides* of the line. If $u$ and $v$ have opposite signs, then $u$ times the first arrow and $v$ times the second end on the *same* side. So their distances add up. If $v = 0$, there is only the first one. In both cases the result is at least $|u|$ times the first distance, and this is at least $|q_k \alpha - p_k|$.
 
 :::pause
 The theorem measures $|q\alpha - p|$. Many people would rather ask for the smallest $\left|\alpha - \frac pq\right|$. Compare $\frac{22}7$ and $\frac{311}{99}$ for $\pi = 3.14159\dots$ in both ways.
 +++
 We have $|7\pi - 22| = 0.0088\dots$ and $|99\pi - 311| = 0.0176\dots$ So here $\frac{22}7$ wins, as the theorem says for all denominators below $106$. But $\left|\pi - \frac{22}7\right| = 0.0012\dots$ and $\left|\pi - \frac{311}{99}\right| = 0.0001\dots$ So $\frac{311}{99}$ is closer to $\pi$.
 
-There are *two meanings of "best"*. In the first one a large denominator has to pay for itself. If only the distance counts, fractions between the convergents can win too.
+There are *two meanings of "best"*. In the first one a large denominator has to pay for itself. If only the distance counts, other fractions can win too.
 :::
 
 ::drills closest
 
 ## Which number is larger?
 
-Names in a dictionary are easy to compare: look for the first letter that differs. With decimal digits this works for numbers too. How about our digits?
+Names in a dictionary are easy to compare: look for the first letter that differs. With decimal digits this works for positive numbers too, if they have equally many places before the point and none ends in nines for ever. How about our digits?
 
 :::pause [yes|no]
 Let $\alpha$ and $\beta$ be irrational, and let every digit of $\alpha$ be at least as large as the digit of $\beta$ at the same place. Is $\alpha \ge \beta$?
 +++
-**No.** Take $\sqrt2 = [1; 2, 2, 2, \dots]$ and the golden number $[1; 1, 1, 1, \dots] = 1.618\dots$ The second one is larger. A larger digit *under a fraction bar* makes the number smaller.
+**No.** Take $\sqrt2 = [1; 2, 2, 2, \dots]$ and the golden number $[1; 1, 1, 1, \dots] = 1.618\dots$ The second one is larger. A larger digit *under one fraction bar* makes the number smaller.
 :::
 
 :::atom nt.digits.order | Comparing two numbers by their digits
@@ -204,21 +206,21 @@ If $k$ is even, then $\alpha < \beta$ if and only if $a_k < b_k$. If $k$ is odd,
 Such a place exists, because different numbers have different names. As long as the digits agree, $\alpha_j = a_j + \frac{1}{\alpha_{j+1}}$ and $\beta_j = a_j + \frac1{\beta_{j+1}}$, so the order of the rests [turns round][^order] with each step. At the place $k$ the rest with the larger integer part is larger.
 
 [^order]: ![order]
-  The numbers from $1$ to $3$ by their first digit. Below, those that begin with $1$ by their second digit, and those that begin with $1, 2$ by their third. The directions alternate.
+  The numbers from $1$ to $3$ by their first digit. Below, those that begin with $1$ by their second digit, and those that begin with $1, 2$ by their third. Each line has its own scale. The directions alternate.
 
 ::drills order
 
 ## One equation behind it all
 
 :::pause
-Go back over the four theorems on how close, on every list, on the best fraction and on the order. Where was the equation $p_k q_{k-1} - p_{k-1} q_k = \pm1$ used?
+Go back over the theorems on the error, on every list, on the best fraction and on the order. Where was the equation $p_k q_{k-1} - p_{k-1} q_k = \pm1$ used?
 +++
 In the error, where it is the numerator. In the lengths of the intervals. And in the grid, where it says that two arrows reach every point. The theorem on the order needs it only indirectly, because it uses that different numbers have different names.
 :::
 
 ::proofs one-equation
 
-The map shows what is used for what. It also shows two sides of the subject: at the left are lengths and limits, at the right is a grid of whole points. The equation has a meaning on both sides. As a fraction it is a distance, and as a determinant it is an area.
+The map shows what is used for what. It also shows two sides of the subject: at the right are lengths and limits, at the left is a grid of whole points. The equation has a meaning on both sides. Divided by $q_k q_{k-1}$ it is the distance of two fractions. As a determinant it is, up to the sign, the area of the parallelogram on two arrows.
 
 :::write whole-proof proof | The convergent wins, with nothing in front of you
 Let $\alpha$ be a real number. Let $(q, p)$ and $(q', p')$ be pairs of integers with $1 \le q \le q'$ and $p q' - p' q = \pm 1$, and let $q\alpha - p$ and $q'\alpha - p'$ have opposite signs, neither being $0$. Show that $|x\alpha - y| \ge |q\alpha - p|$ for all integers $x$ and $y$ with $1 \le x < q'$.
@@ -239,7 +241,7 @@ What would you take with you? Say it to yourself in a few words, and then compar
 +++
 - If you stop a calculation, look at what was thrown away. Here the rest is known exactly, and so the error is known exactly.
 - Stop just before a large digit.
-- A number to which other fractions come too close is not a fraction.
+- To show that a number is not a fraction, make $|q\alpha - p|$ as small as you like, but not $0$.
 - "Best" has a meaning only when it is said what is measured.
 - Draw a fraction as a point of a grid, and a statement on approximation becomes a statement on arrows.
 :::
@@ -253,17 +255,17 @@ Two tones sound well together if the frequency of one is $\frac32$ of the other.
 
 (b) The digits of $\alpha$ begin with $0, 1, 1, 2, 2, 3, 1$. Which numbers of steps do the convergents propose?
 
-(c) An error of half a step is the worst that can happen. For which numbers $q < 41$ of steps is the fifth, measured in steps, best?
+(c) An error of half a step is the worst that can happen. For which $q < 41$ is the error of the fifth, measured in steps, smallest?
 +++ hint
 For (a): what would $2^{p/q} = \frac32$ say about powers of $2$ and $3$?
 +++ hint
 For (c): the number of steps from the best tone to the true fifth is the smallest $|q\alpha - p|$.
 +++
-(a) If $2^{p/q} = \frac32$ with positive integers $p$ and $q$, then $2^{p + q} = 3^q$. The left side is even and the right side is odd. So $\alpha$ is irrational.
+(a) If $2^{p/q} = \frac32$ with positive integers $p$ and $q$, then $2^{p + q} = 3^q$. The left side is even and the right side is odd. As $\alpha$ is positive, it is irrational.
 
-(b) The convergents are $\frac01, \frac11, \frac12, \frac35, \frac7{12}, \frac{24}{41}, \frac{31}{53}$. So they propose $1$, $2$, $5$, $12$, $41$ and $53$ steps. Scales of five tones are used in many places, and twelve steps are the keys of a piano. With $53$ steps the fifth is almost exact. Such instruments have been built, but they are hard to play.
+(b) The convergents are $\frac01, \frac11, \frac12, \frac35, \frac7{12}, \frac{24}{41}, \frac{31}{53}$. So they propose $1$, $2$, $5$, $12$, $41$ and $53$ steps. Scales of five tones are used in many places, though mostly with unequal steps, and twelve steps are the keys of a piano. With $53$ steps the fifth is almost exact. Such instruments have been built, but they are hard to play.
 
-(c) For $q = 12$. The error is $|12\alpha - 7| = 0.0195\dots$ of a step. The next denominator is $41$, so by the theorem no $q < 41$ has a smaller error. And the proof shows that none has the same error, because equality needs $u = \pm1$ and $v = 0$.
+(c) For $q = 12$. The error is $|12\alpha - 7| = 0.0195\dots$ of a step. The next denominator is $41$, so by the theorem no $q < 41$ has a smaller error. And the proof shows that none has the same error, because equality needs $u = 1$ and $v = 0$.
 
 If one measures the distance of the tones instead, $|\alpha - \frac pq|$, then $29$ steps are a little better than $12$. And of course a scale has more to do than to contain a good fifth. The calculation is not the history of the piano.
 :::

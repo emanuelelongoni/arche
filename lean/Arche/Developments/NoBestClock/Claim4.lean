@@ -5,8 +5,7 @@ set_option autoImplicit false
 namespace Arche.Developments.NoBestClock.Claim4
 
 /-!
-Certificate for the claim `m4` of `dev.cat.universal.best-quotient.no-best-clock`, stated in "The families
-that agree form a group again".
+Certificate for the claim `m4` of `dev.cat.universal.best-quotient.no-best-clock`, stated in "All these families form a group".
 -/
 
 open Arche.Developments.NoBestClock.Claim1 Arche.Developments.NoBestClock.Claim3

@@ -1,0 +1,20 @@
+id: lin.numeric.distance
+kind: statement
+cluster: lin-numeric
+status: draft
+title: The nearest matrix that cannot be inverted
+gist: The inverse of the condition number is the relative distance to the matrices that are not invertible.
+body: |-
+  Let $A$ be an invertible $n$ by $n$ matrix over $\mathbb R$ or $\mathbb C$ with $n\ge1$, and let $\sigma_n$ be its smallest singular value. The smallest value of $\|E\|$ for which $A+E$ is not invertible is $\sigma_n=\frac1{\|A^{-1}\|}$. So
+  $$\min\Bigl\{\frac{\|E\|}{\|A\|}:A+E\text{ is not invertible}\Bigr\}=\frac1{\kappa(A)}.$$
+source:
+  path: docs/proposals/levels/units/15-computation.yaml
+  original: true
+references: []
+requires:
+- atom: lin.svd.existence
+  capability: read
+  reason: The smallest singular value is the distance.
+- atom: ana.approx.condition
+  capability: read
+  reason: Know the condition number.

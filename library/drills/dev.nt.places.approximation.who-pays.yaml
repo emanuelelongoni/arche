@@ -1,0 +1,193 @@
+owner: dev.nt.places.approximation.who-pays
+piles:
+- name: sizes
+  title: Large or small?
+  show: 1
+  place: after the definition of an absolute value
+  note: '*Factor first.* Write numerator and denominator as products of primes, and cancel. A prime that is left in the
+    numerator makes the fraction small at this prime, and one that is left in the denominator makes it large.'
+  items:
+  - id: dev.nt.places.approximation.who-pays/seven-over-360
+    marks: {purpose: compute-a-size, capability: apply, about: [nt.padic.absolute-value], needs: [], world: fractions, load: 1,
+      belief: A small fraction has small sizes.}
+    form: numbers
+    question: For a prime $p$ and a fraction $x = p^v \frac ab$, where $p$ divides neither $a$ nor $b$, let $|x|_p = p^{-v}$.
+      Find these sizes of $x = \frac7{360}$.
+    rows:
+    - $|x|_2$
+    - $|x|_3$
+    - $|x|_5$
+    - $|x|_{11}$
+    answer:
+    - 8
+    - 9
+    - 5
+    - 1
+    explanation: $360 = 2^3 \cdot 3^2 \cdot 5$ stands in the denominator. So the sizes at $2$, $3$ and $5$ are $2^3$, $3^2$
+      and $5$. The prime $11$ does not occur, so the size at $11$ is $1$. At $7$ the size is $\frac17$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/WhoPays.lean
+      declaration: Arche.Drills.Items.WhoPays.seven_over_360
+      scope: 'The four sizes of 7/360 are 8, 9, 5 and 1, and the size at 7 is 1/7. It is also proved that Mathlib''s size
+        at p is the one of the drill: every fraction other than 0 has the form p^v a/b, and its size is p^(-v), whichever
+        such form is taken.'
+- name: levers
+  title: Which number does it?
+  show: 1
+  place: after the trick with three wishes
+  note: '*Test all sizes that were named.* One size that is exactly $1$ spoils the trick. The powers of such a number neither
+    grow nor shrink there.'
+  items:
+  - id: dev.nt.places.approximation.who-pays/large-only-at-three
+    marks: {purpose: choose-a-number, capability: select, about: [nt.places.approximation], needs: [], world: fractions,
+      load: 2, belief: A small numerator is enough.}
+    form: choice
+    many: true
+    question: For a prime $p$ and a fraction $x = p^v \frac ab$, where $p$ divides neither $a$ nor $b$, let $|x|_p = p^{-v}$,
+      and let $|x|_\infty$ be the usual absolute value. Which of these numbers $c$ satisfy $|c|_3 > 1$, but $|c|_2 < 1$,
+      $|c|_5 < 1$ and $|c|_\infty < 1$?
+    options:
+    - $\frac{10}3$
+    - $\frac{10}{27}$
+    - $\frac13$
+    - $\frac{20}{81}$
+    - $\frac{10}9$
+    answer:
+    - 1
+    - 3
+    explanation: The denominator must be divisible by $3$, and the numerator by $2$ and by $5$. This leaves $\frac{10}3$,
+      $\frac{10}{27}$, $\frac{10}9$ and $\frac{20}{81}$. Of these $\frac{10}3$ and $\frac{10}9$ are greater than $1$. For
+      $\frac13$ the sizes at $2$ and at $5$ are exactly $1$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/WhoPays.lean
+      declaration: Arche.Drills.Items.WhoPays.large_only_at_three
+      scope: '10/27 and 20/81 satisfy the four conditions, and the other three numbers do not. In general a fraction in
+        lowest terms satisfies them exactly if 3 divides the denominator, 2 and 5 divide the numerator, and its usual size
+        is less than 1. The reasons for the three wrong options are proved, and so is the note: where the size of c at a
+        prime is 1, each power has the size 1, and c^n/(1 + c^n) comes close neither to 0 nor to 1.'
+- name: balance
+  title: What is left to pay
+  show: 2
+  place: after the balance of all sizes
+  note: '*Two directions.* Some wishes are fulfilled by a fraction that one can write down. For others the product of the
+    sizes helps. If it cannot be $1$, the wish is impossible.'
+  items:
+  - id: dev.nt.places.approximation.who-pays/last-size
+    marks: {purpose: recover-the-fraction, capability: apply, about: [nt.padic.product-formula], needs: [], world: fractions,
+      load: 1, belief: The sizes at the primes do not determine a positive fraction.}
+    form: numbers
+    question: For a prime $p$ and a fraction $x = p^v \frac ab$, where $p$ divides neither $a$ nor $b$, let $|x|_p = p^{-v}$.
+      A positive fraction $x$ has $|x|_2 = \frac18$, $|x|_3 = 9$ and $|x|_5 = \frac1{25}$, and at all other primes the size
+      $1$. Find its numerator and its denominator in lowest terms.
+    rows:
+    - numerator
+    - denominator
+    answer:
+    - 200
+    - 9
+    explanation: Since $|x|_2 = 2^{-3}$, $|x|_3 = 3^2$ and $|x|_5 = 5^{-2}$, we have $x = 2^3 \cdot 3^{-2} \cdot 5^2 = \frac{200}9$.
+      The product of the three sizes is $\frac9{200}$, and the usual size is one divided by it.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/WhoPays.lean
+      declaration: Arche.Drills.Items.WhoPays.last_size
+      scope: A fraction is positive and has the given sizes at all primes exactly if it is 200/9, with the numerator 200
+        and the denominator 9 in lowest terms. The product of the three sizes is 9/200, and the usual size is one divided
+        by it. In general two positive fractions with the same sizes at all primes are equal.
+  - id: dev.nt.places.approximation.who-pays/which-wishes
+    marks: {purpose: which-wishes, capability: apply, about: [nt.padic.product-formula, nt.places.approximation], needs: [],
+      world: fractions, load: 2, belief: Wishes at different places never disturb each other.}
+    form: choice
+    many: true
+    question: For a prime $p$ and a fraction $x = p^v \frac ab \ne 0$, where $p$ divides neither $a$ nor $b$, let $|x|_p
+      = p^{-v}$, and let $|x|_\infty$ be the usual absolute value. Which wishes can be fulfilled by a fraction $x \ne 0$?
+    options:
+    - $|x|_\infty < 1$, and $|x|_p < 1$ for all primes $p$
+    - $|x|_\infty < 1$, and $|x|_p < 1$ for all primes $p < 100$
+    - $|x|_\infty \le 1$, and $|x|_p \le 1$ for all primes $p$
+    - $|x|_\infty < 1$, and $|x|_p \le 1$ for all primes $p$
+    - $|x|_\infty > 1$, and $|x|_p > 1$ for all primes $p$
+    answer:
+    - 1
+    - 2
+    explanation: The product of $|x|_\infty$ and all $|x|_p$ is $1$. So not all sizes can be at most $1$ if one of them
+      is less than $1$. This excludes the first and the fourth wish. The second is fulfilled by the product of all primes
+      up to $100$, divided by a power of $101$ that is larger. For the third take $x = 1$. The fifth cannot be fulfilled,
+      since at almost all primes the size is $1$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/WhoPays.lean
+      declaration: Arche.Drills.Items.WhoPays.which_wishes
+      scope: 'The second and the third wish are fulfilled by a fraction other than 0, and the first, the fourth and the
+        fifth by none. The reasons are proved too: the product of all sizes is 1, all sizes are 1 if none is larger than
+        1, the product of the primes below 100 divided by any larger power of 101 fulfils the second wish, 1 fulfils the
+        third, and the size is 1 at all primes but finitely many.'
+- name: candidates
+  title: Is it a size?
+  show: 1
+  place: after the proof that there are no other sizes
+  note: '*Small numbers are enough for a refutation.* Try the rule for products and the rule for sums on $1$, $2$ and $3$.
+    If both survive, look for a reason.'
+  items:
+  - id: dev.nt.places.approximation.who-pays/which-are-sizes
+    marks: {purpose: test-the-axioms, capability: recognise, about: [nt.padic.absolute-value, nt.padic.ostrowski], needs: [],
+      world: fractions, load: 2, belief: What is made from sizes is a size.}
+    form: choice
+    many: true
+    question: An absolute value on the fractions gives each fraction $x$ a real number $|x| \ge 0$, such that $|x| = 0$
+      exactly for $x = 0$, $|xy| = |x|\,|y|$ and $|x + y| \le |x| + |y|$. For a prime $p$ let $|x|_p = p^{-v}$ if $x = p^v
+      \frac ab$ and $p$ divides neither $a$ nor $b$, and $|0|_p = 0$. Let $|x|_\infty$ be the usual one. Which of these
+      are absolute values?
+    options:
+    - $|x|_\infty^2$
+    - $\sqrt{|x|_\infty}$
+    - $|x|_2^2$
+    - $|x|_2 \cdot |x|_3$
+    - $\max(|x|_2, |x|_3)$
+    answer:
+    - 1
+    - 2
+    explanation: For the first $|1 + 1| = 4 > 1 + 1$. The root of the usual one respects products, and $\sqrt{a + b} \le
+      \sqrt a + \sqrt b$. The square of $|x|_2$ respects products, and $|x + y|_2 \le \max(|x|_2, |y|_2)$ remains true if
+      one squares it. In the fourth $2$ has the value $\frac12$ and $3$ has $\frac13$, but $2 + 3 = 5$ has the value $1$.
+      In the fifth $2$ and $3$ have the value $1$, and their product $6$ has $\frac12$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/WhoPays.lean
+      declaration: Arche.Drills.Items.WhoPays.which_are_sizes
+      scope: The root of the usual size and the square of the size at 2 are absolute values, and the other three are not.
+        An absolute value is taken to be never negative and to be 0 exactly at 0. The values in the explanation that break
+        a rule are proved, and so are the inequality for roots and the strong inequality for the square of the size at 2.
+- name: repeating
+  title: Which fraction is it?
+  show: 1
+  place: after the example with repeating digits
+  note: '*Move by one period.* Let $s$ be the number. If one drops the last period of digits, the same digits remain. This
+    gives an equation for $s$.'
+  items:
+  - id: dev.nt.places.approximation.who-pays/repeat-to-fraction
+    marks: {purpose: read-the-digits, capability: apply, about: [nt.padic.expansion], needs: [], world: p-adic numbers,
+      load: 2, belief: Only integers have a simple pattern of digits.}
+    form: numbers
+    question: Here numbers are written in base $p$ with infinitely many digits to the left, as sums $a_0 + a_1 p + a_2 p^2
+      + \cdots$ that converge in the $p$-adic numbers. The last digit is $a_0$. The factors in front are ordinary integers.
+      Find the products, which are integers.
+    rows:
+    - $2 \cdot (\dots 2222)$, in base $5$
+    - $8 \cdot (\dots 121212)$, in base $3$
+    - $3 \cdot (\dots 010101)$, in base $2$
+    answer:
+    - -1
+    - -5
+    - -1
+    explanation: For $s = \dots 222$ in base $5$ we have $s = 2 + 5s$, so $4s = -2$ and $2s = -1$. For $s = \dots 121212$
+      in base $3$ the last two digits are worth $1 \cdot 3 + 2 = 5$, so $s = 5 + 9s$ and $8s = -5$. For $s = \dots 010101$
+      in base $2$ we have $s = 1 + 4s$, so $3s = -1$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/WhoPays.lean
+      declaration: Arche.Drills.Items.WhoPays.repeat_to_fraction
+      scope: The three sums converge in the 5-adic, 3-adic and 2-adic numbers, and the three products are -1, -5 and -1.
+        The equations s = 2 + 5s, s = 5 + 9s and s = 1 + 4s of the explanation are proved for them.

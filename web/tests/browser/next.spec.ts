@@ -105,11 +105,61 @@ test("what the reader says about themselves counts, and so does what they want t
   const second = await first.getAttribute("href");
   await page.locator("[data-first]").getByRole("button", { name: "Not this week" }).click();
   await expect(first).not.toHaveAttribute("href", second!);
-  await page.getByLabel("Is there something you want to reach?").selectOption("sylow");
+  await page.getByRole("link", { name: "a path to it" }).click();
+  await page.getByText("All goals: ideas").click();
+  await page.getByRole("button", { name: "Sylow subgroups", exact: true }).click();
+  await page.getByRole("link", { name: "What to do now" }).click();
   await expect(page.locator("[data-first] .why")).toContainText("It is on the way to");
   // Each thing said carries its time.
   const said = await page.evaluate(() => JSON.parse(localStorage.getItem("arche-next")!) as { set: Record<string, number> });
   expect(Object.keys(said.set).sort()).toEqual(["far", "goal", "later", "says", "scope"]);
+});
+
+for (const width of [1280, 390])
+  test(`a path has stations with reasons, and three ways to go (${width})`, async ({ page }) => {
+    const errors: string[] = [];
+    page.on("pageerror", (e) => errors.push(String(e)));
+    await page.setViewportSize({ width, height: 900 });
+    await page.goto("/next/path");
+    const offers = page.locator(".next__offers > li");
+    await expect(offers).toHaveCount(4);
+    // What one knows from elsewhere changes the offers.
+    const before = await offers.allTextContents();
+    await page.getByRole("checkbox", { name: "Philosophy" }).check();
+    await expect.poll(() => offers.allTextContents()).not.toEqual(before);
+    await page.getByText("All goals: ideas").click();
+    await page.getByRole("button", { name: "Filling the gaps" }).click();
+    const stations = page.locator(".path > li");
+    await expect(page.locator('.path > [data-state="now"]')).toHaveCount(1);
+    const n = await stations.count();
+    expect(n).toBeGreaterThanOrEqual(5);
+    expect(n).toBeLessThanOrEqual(9);
+    for (const x of await stations.all()) expect((await x.locator("p").first().innerText()).length).toBeGreaterThan(20);
+    await page.getByRole("button", { name: "From the ground up" }).click();
+    await expect(page.getByRole("button", { name: "From the ground up" })).toHaveAttribute("aria-pressed", "true");
+    // What one says one knows is taken off the way.
+    const now = page.locator('.path > [data-state="now"]');
+    const first = await now.getByRole("link").first().getAttribute("href");
+    await now.locator("summary").click();
+    await now.getByRole("button", { name: "I know this" }).first().click();
+    await expect(now.getByRole("link").first()).not.toHaveAttribute("href", first!);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(width);
+    // The same way is on the page for today, and begins with the same reading.
+    const next = await now.getByRole("link").first().getAttribute("href");
+    await page.getByRole("link", { name: "What to do now" }).click();
+    await page.getByRole("button", { name: "Propose something without questions" }).click();
+    await expect(page.locator('.path[data-short] [data-state="now"] a')).toHaveAttribute("href", next!);
+    await expect(page.locator("[data-first] .next__title")).toHaveAttribute("href", next!);
+    expect(errors).toEqual([]);
+  });
+
+test("a goal can be said in one's own words", async ({ page }) => {
+  await page.goto("/next/path");
+  await page.getByLabel("Or say in your own words").fill("determinant as volume");
+  const found = page.locator(".aims__words .next__title");
+  await expect(found.first()).toBeVisible();
+  await found.first().click();
+  await expect(page.locator('.path > [data-state="now"]')).toHaveCount(1);
 });
 
 test("what was answered some time ago comes back with another question, and not as a page to read again", async ({ page }) => {

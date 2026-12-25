@@ -34,15 +34,15 @@ export function archeServer(desk: Desk | null, extensions: ServerExtension[] = [
     "find",
     {
       title: "Find in the library",
-      description: "Looks for statements, definitions, proofs, examples, problems, techniques and readings in Archē by what they say. Gives names, ids and addresses.",
+      description: "Looks for statements, definitions, proofs, examples, problems, techniques and readings in Archē by their names, their words, their formulas and their meaning. Gives names, ids and addresses.",
       inputSchema: z.object({
-        query: z.string().min(1).max(300).describe("What it is about, in English words"),
+        query: z.string().min(1).max(300).describe("What it is about, in English words, as a question or as a formula in LaTeX or plain text"),
         kind: z.enum(["reading", ...Object.keys(KIND).filter((k) => k !== "solution")]).optional().describe("Only this kind"),
         most: z.number().int().min(1).max(30).default(10),
       }),
       annotations: READ,
     },
-    async ({ query, kind, most }) => say(find(query, kind, most)),
+    async ({ query, kind, most }) => say(await find(query, kind, most)),
   );
   server.registerTool(
     "read",

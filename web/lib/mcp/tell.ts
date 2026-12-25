@@ -3,8 +3,8 @@ import { developments, shownIn } from "../developments";
 import { gathered } from "../inquiries";
 import { exercise } from "../review/exercise";
 import { atomTitle } from "../render";
-import { hasAtom, incoming, kindName, loadAtom, type Atom } from "../repo";
-import { look } from "./look";
+import { hasAtom, incoming, KIND, kindName, loadAtom, type Atom } from "../repo";
+import { answer } from "../search/search";
 
 export const SITE = "https://www.arche.academy";
 const DRAFT = "Status: draft. The owner of Archē has not accepted it yet.";
@@ -21,20 +21,15 @@ const plain = (s: string) => s.replace(REF, (_, id: string, w?: string) => `${w 
 const addressOf = (id: string) => (developments().has(id) || gathered().has(id) ? `${SITE}/read/${id}` : `${SITE}/atom/${id}`);
 const line = (id: string, why = "") => `- ${kindName(loadAtom(id)?.kind ?? "reading")}: ${nameOf(id)} (${id})${why ? `. ${plain(why)}` : ""}`;
 
-/** Somebody who asks for a theorem wants it before the many proofs and exercises that use its words. */
-const FIRST: Record<string, number> = { statement: 1.5, definition: 1.5, reading: 1.5, technique: 1.2, proof: 0.8, solution: 0 };
+const READINGS = ["reading", "reading to come"];
+/** What the other tools can open: atoms and readings, without the solutions, which nobody asked for. */
+const ALL = new Set([...READINGS, ...Object.keys(KIND).filter((k) => k !== "solution")]);
 
-export function find(asked: string, kind: string | undefined, most: number): string {
-  const kindOf = (id: string) => (developments().has(id) || gathered().has(id) ? "reading" : loadAtom(id)?.kind ?? "");
-  const hits = look(asked, most, (id) => {
-    const k = kindOf(id);
-    if (kind) return k === kind ? 1 : 0;
-    // What much rests on is more likely to be meant.
-    return (FIRST[k] ?? 1) * (1 + 0.08 * Math.log2(1 + incoming(id).usedBy.length + incoming(id).proofs.length));
-  });
+export async function find(asked: string, kind: string | undefined, most: number): Promise<string> {
+  const { hits } = await answer(asked, { most, kinds: !kind ? ALL : new Set(kind === "reading" ? READINGS : [kind]) });
   if (!hits.length) return `Nothing in the library answers to "${asked}". That may mean that Archē does not have it yet.`;
   return hits
-    .map(({ id }) => {
+    .map(({ doc: { id } }) => {
       const d = developments().get(id) ?? gathered().get(id);
       return d ? `- Reading: ${plain(d.title)} (${id}) ${addressOf(id)}` : `${line(id)} ${addressOf(id)}`;
     })

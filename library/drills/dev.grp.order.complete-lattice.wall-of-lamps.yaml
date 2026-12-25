@@ -1,0 +1,131 @@
+owner: dev.grp.order.complete-lattice.wall-of-lamps
+piles:
+- name: bounds
+  title: Find the best bound
+  show: 2
+  place: after the remark on the busiest lamp
+  note: '*Two steps.* First write down all bounds. Then ask whether one of them lies below (or above) all the others. There
+    may be bounds and no best one.'
+  items:
+  - id: dev.grp.order.complete-lattice.wall-of-lamps/which-subsets-have-a-supremum
+    marks: {purpose: find-suprema, capability: apply, about: [grp.order.supremum], needs: [], world: divisors, load: 1,
+      belief: Two elements with a common upper bound have a supremum.}
+    form: choice
+    many: true
+    question: 'Order the set $P = \{1, 2, 3, 12, 18, 36\}$ by divisibility: $a \le b$ if $a$ divides $b$. An upper bound
+      of a subset must be an element of $P$. The supremum is the upper bound that lies below all others. Which of these
+      subsets have a supremum in $P$?'
+    options:
+    - $\{2, 3\}$
+    - $\{12, 18\}$
+    - $\{2, 12\}$
+    - $\{2, 3, 18\}$
+    - $\{1, 2, 3\}$
+    notes:
+    - Compare $12$ and $18$.
+    - ''
+    - ''
+    - ''
+    - Compare $12$ and $18$.
+    answer:
+    - 1
+    - 2
+    - 3
+    explanation: The upper bounds of $\{2, 3\}$ are $12$, $18$ and $36$. Neither of $12$ and $18$ divides the other, so
+      none of the three lies below all others. The number $6$ would do, but it is not in $P$. The same happens for $\{1,
+      2, 3\}$. For $\{12, 18\}$ the only upper bound is $36$. For $\{2, 12\}$ and $\{2, 3, 18\}$ the largest element is
+      itself an upper bound.
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/WallOfLamps.lean
+      declaration: Arche.Drills.Items.WallOfLamps.which_subsets_have_a_supremum
+      scope: To be written.
+  - id: dev.grp.order.complete-lattice.wall-of-lamps/one-lamp-for-many
+    marks: {purpose: find-suprema, capability: apply, about: [grp.order.supremum], needs: [], world: whole numbers, load: 1,
+      belief: One multiplies the numbers.}
+    form: numbers
+    question: Lamp $n$ flashes at the seconds $0, n, 2n, 3n, \dots$ Some lamps are switched on. Which single lamp flashes
+      exactly at the moments at which all of them flash together?
+    rows:
+    - lamps $6$, $10$, $15$
+    - lamps $8$, $12$, $18$
+    - lamps $1, 2, 3, 4, 5, 6$
+    answer:
+    - 30
+    - 72
+    - 60
+    explanation: It is the lamp whose number is the least common multiple. For the first three $30 = 2 \cdot 3 \cdot 5$.
+      For the next three $8 = 2^3$, $12 = 2^2 \cdot 3$ and $18 = 2 \cdot 3^2$, so $2^3 \cdot 3^2 = 72$. For the numbers
+      from $1$ to $6$ one needs $2^2$, $3$ and $5$, which gives $60$.
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/WallOfLamps.lean
+      declaration: Arche.Drills.Items.WallOfLamps.one_lamp_for_many
+      scope: To be written.
+- name: complete
+  title: Every subset
+  show: 2
+  place: after the remark on finite sets
+  note: '*Test the empty set and the infinite ones.* The empty set asks for a least and for a greatest element. An infinite
+    set asks whether something is missing.'
+  items:
+  - id: dev.grp.order.complete-lattice.wall-of-lamps/which-are-complete
+    marks: {purpose: test-completeness, capability: apply, about: [grp.order.complete-lattice], needs: [], world: any, load: 2,
+      belief: 'If any two elements have a supremum, every subset has one.'}
+    form: choice
+    many: true
+    question: In which of these ordered sets has every subset, the empty one and the infinite ones included, a least upper
+      bound?
+    options:
+    - all subsets of $\mathbb{N}$, ordered by inclusion
+    - the finite subsets of $\mathbb{N}$, ordered by inclusion
+    - the numbers $0, 1, 2, \dots$ in their usual order
+    - the numbers $0, 1, 2, \dots$ and one more element $\infty$ above all of them
+    - the real numbers $x$ with $0 \le x \le 1$
+    - all real numbers
+    notes:
+    - ''
+    - Take the sets with one element.
+    - Take all of them.
+    - ''
+    - ''
+    - Take all of them.
+    answer:
+    - 0
+    - 3
+    - 4
+    explanation: For subsets of $\mathbb{N}$ take the union. In the fourth, a set of numbers that is bounded and not empty
+      has a largest element, the empty set has $0$, and all other subsets have $\infty$. In the fifth the empty set has
+      $0$, and for the other subsets it is the supremum of real numbers. Among the finite subsets, the sets $\{0\}, \{1\},
+      \{2\}, \dots$ have no upper bound together. Among the numbers with the usual order, $\mathbb{N}$ itself has none,
+      and so it is with $\mathbb{R}$.
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/WallOfLamps.lean
+      declaration: Arche.Drills.Items.WallOfLamps.which_are_complete
+      scope: To be written.
+  - id: dev.grp.order.complete-lattice.wall-of-lamps/with-nothing-and-with-two
+    marks: {purpose: test-completeness, capability: recognise, about: [grp.order.complete-lattice], needs: [], world: subsets,
+      load: 2, belief: The supremum always contains the infimum.}
+    form: numbers
+    question: Order the subsets of $X = \{1, 2, 3, 4\}$ by inclusion. The supremum of a family of subsets is the smallest
+      subset that contains all members, and the infimum is the largest one that lies in all of them. How many elements has
+      each of these subsets of $X$?
+    rows:
+    - the supremum of the empty family
+    - the infimum of the empty family
+    - the infimum of the family of $\{1, 2, 3\}$ and $\{2, 3, 4\}$
+    - the supremum of the family of $\{1, 2, 3\}$ and $\{2, 3, 4\}$
+    answer:
+    - 0
+    - 4
+    - 2
+    - 4
+    explanation: The empty family has no members, so every subset contains all of them, and every subset lies in all of
+      them. The smallest is $\varnothing$ and the largest is $X$. For the two sets the infimum is $\{2, 3\}$, their intersection,
+      and the supremum is their union.
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/WallOfLamps.lean
+      declaration: Arche.Drills.Items.WallOfLamps.with_nothing_and_with_two
+      scope: To be written.

@@ -1,0 +1,54 @@
+# The mathematics that the reading states in its own prose and that no atom holds, with its certificates (R16).
+- id: m1
+  place: The opening
+  claim: >-
+    Lamp n flashes at the times t = 0, 1, 2, ... that are multiples of n (lamp 0 only at t = 0). For every set S of natural numbers (finite, infinite or empty) there
+    is exactly one natural number n such that for all t: n divides t exactly if every s in S divides t. For S = {4, 6} it is 12, for the set of all squares 1, 4,
+    9, ... it is 0, and for the empty set it is 1. No time t > 0 is a multiple of all positive squares.
+  lean:
+    path: lean/Arche/Developments/WallOfLamps/Claim1.lean
+    declaration: Arche.Developments.WallOfLamps.Claim1.certificate
+    scope: To be written.
+    status: open
+- id: m2
+  place: '"Now for the lamps" and "What happens without lamp zero?"'
+  claim: >-
+    Every set S of natural numbers has a greatest lower bound for divisibility: there is d such that for all c, c divides every s in S exactly if c divides d. Among
+    the positive integers every nonempty set has a greatest lower bound for divisibility, the empty set has none, and the set of all positive squares has no upper
+    bound.
+  lean:
+    path: lean/Arche/Developments/WallOfLamps/Claim2.lean
+    declaration: Arche.Developments.WallOfLamps.Claim2.certificate
+    scope: To be written.
+    status: open
+- id: m3
+  place: '"It is not always so easy"'
+  claim: >-
+    Among the rational numbers q with 0 <= q <= 1 the set of those with q^2 < 1/2 has no supremum. Any two of these numbers have a supremum and an infimum, and 0
+    and 1 are the least and the greatest one. A nonempty finite ordered set in which any two elements have a supremum and an infimum has a supremum and an infimum
+    for every subset.
+  lean:
+    path: lean/Arche/Developments/WallOfLamps/Claim3.lean
+    declaration: Arche.Developments.WallOfLamps.Claim3.certificate
+    scope: To be written.
+    status: open
+- id: m4
+  place: Problem "A point that must stand still"
+  claim: >-
+    Let P be a complete lattice and f: P -> P order-preserving. Then the infimum m of all x with f(x) <= x satisfies f(m) = m. The map f(q) = (2q+1)/(2q+2) sends
+    the rational numbers in [0,1] into [1/2,3/4], is order-preserving there and has no fixed point among the rational numbers.
+  lean:
+    path: lean/Arche/Developments/WallOfLamps/Claim4.lean
+    declaration: Arche.Developments.WallOfLamps.Claim4.certificate
+    scope: To be written.
+    status: open
+- id: m5
+  place: Problem "Two one-way roads"
+  claim: >-
+    Let f: X -> Y and g: Y -> X be injective. The map h(A) = X minus g(Y minus f(A)) on the subsets of X respects inclusion, so there is A with h(A) = A, and for
+    such an A the map that is f on A and the inverse of g on X minus A is a bijection from X to Y.
+  lean:
+    path: lean/Arche/Developments/WallOfLamps/Claim5.lean
+    declaration: Arche.Developments.WallOfLamps.Claim5.certificate
+    scope: To be written.
+    status: open

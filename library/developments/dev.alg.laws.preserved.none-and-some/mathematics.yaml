@@ -1,0 +1,99 @@
+# The mathematics that the reading states in its own prose and that no atom holds, with its certificates (R16).
+- id: m1
+  place: The opening
+  claim: >-
+    On {none, some} let none + none = none and all other sums be some. This addition is commutative and associative with the neutral element none. The map from the
+    numbers 0,1,2,... that sends 0 to none and all others to some is a homomorphism onto it. In the numbers x + z = y + z gives x = y, and in {none, some} it does
+    not: none + some = some + some.
+  lean:
+    path: lean/Arche/Developments/NoneAndSome/Claim1.lean
+    declaration: Arche.Developments.NoneAndSome.Claim1.certificate
+    scope: All parts of the claim. The map is also stated as a homomorphism of algebras with the keys + and 0.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m2
+  place: The table of the four kinds of statements
+  claim: >-
+    For algebras of any signature and terms t, t', p, q. The rule "if p = q then t = t'" passes to subalgebras and to products. The statement "to all x there is a
+    y with t(x,y) = t'(x,y)" passes to homomorphic images and to products. The statement "for all values t = t' or p = q" passes to subalgebras and to homomorphic
+    images.
+  lean:
+    path: lean/Arche/Developments/NoneAndSome/Claim2.lean
+    declaration: Arche.Developments.NoneAndSome.Claim2.certificate
+    scope: All parts of the claim, for every signature, any sets of variables and products of any family of algebras. In the existence statement any number of elements
+      may be given and any number sought. The first row of the table, on laws, is the atom alg.laws.preserved and is not repeated here.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m3
+  place: The three entries "no" and the pause with examples
+  claim: >-
+    Counterexamples: the rule "x + z = y + z gives x = y" for the numbers 0,1,2,... and their image {none, some}; "to each x there is y with x + y = 0" for the integers
+    with + and 0 and their part {0,1,2,...}; "always min(x,y) = x or min(x,y) = y" for a chain and its square: the componentwise minimum of (1,2) and (2,1) is (1,1).
+  lean:
+    path: lean/Arche/Developments/NoneAndSome/Claim3.lean
+    declaration: Arche.Developments.NoneAndSome.Claim3.certificate
+    scope: 'All parts of the claim, each with its numbers and as an instance of the general statement of m2. Also proved: among the numbers 0, 1, 2, ... only 0 has
+      kept a partner, and the attempt with 0, 5 and 2 on the page fails as described there.'
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m4
+  place: '"Yet in groups one may always cancel"'
+  claim: >-
+    From the identities of a group follows: if xz = yz then x = y, so this holds in every algebra of that signature which satisfies them, in particular in every homomorphic
+    image of a group. {0,1,2,...} is closed under + and 0 in the integers and not under the change of sign.
+  lean:
+    path: lean/Arche/Developments/NoneAndSome/Claim4.lean
+    declaration: Arche.Developments.NoneAndSome.Claim4.certificate
+    scope: 'All parts of the claim, from the five identities that the page lists for groups. Also proved: in the integers with the change of sign as a key the law
+      x + (-x) = 0 holds.'
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m5
+  place: The pause on fields
+  claim: >-
+    For a field K the product K x K satisfies every identity in +,-,0,*,1 that holds in K, and (1,0)(0,1) = (0,0), so it is not a field. Hence there is no set of
+    identities whose algebras are exactly the fields. The integers are a subalgebra of the rational numbers and not a field.
+  lean:
+    path: lean/Arche/Developments/NoneAndSome/Claim5.lean
+    declaration: Arche.Developments.NoneAndSome.Claim5.certificate
+    scope: All parts of the claim, for every field K and identities in any set of variables. No set of identities, finite or infinite, has exactly the fields as its
+      algebras.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m6
+  place: '"So one gets many laws for free" and the problem "A ring of functions"'
+  claim: >-
+    The continuous functions R -> R are closed under +, -, *, 0, 1 in the product of copies of R, so they form a commutative ring. max(x,0) and max(-x,0) are continuous,
+    not the zero function, and have product 0. If f(x)^2 = 0 for all x then f = 0. A continuous f has a continuous g with fg = 1 iff f is nowhere 0; f(x) = x is not
+    the zero function and has none.
+  lean:
+    path: lean/Arche/Developments/NoneAndSome/Claim6.lean
+    declaration: Arche.Developments.NoneAndSome.Claim6.certificate
+    scope: 'All parts of the claim. Also proved: every identity in +, -, 0, *, 1 that holds in the real numbers holds for all functions and for the continuous ones,
+      which is the reason that the page gives.'
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer

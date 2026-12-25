@@ -88,7 +88,7 @@ A law is a pair of written terms, and an algebra satisfies it if both have the s
 
 *What belongs here.* A reading belongs if it is about written terms and their values. What the operations alone give, without any law, is in the inquiry before. Which classes can be described by laws is Birkhoff's theorem and has its own inquiry.
 
-1. **What does a formula need besides its symbols?** 2 atoms.
+1. **What does a formula need besides its symbols?** **Exists:** `dev.alg.laws.unique-reading.open-places`. 2 atoms.
    - *Answer:* Only the number of places of each symbol, if symbols are written before their arguments. Counting the places that are still open shows where each argument ends, so a term can be read in only one way and has one value. The values of all terms at some elements are exactly what these elements generate.
    - *Opening:* Someone types "plus, 2, times, 3, 4" into a calculator, without brackets, and gets $14$. Someone else types "times, plus, 2, 3, 4" and gets $20$. How does the machine know?
    - *Afterwards the reader can* write a term in prefix form and cut a given word into its arguments by counting
@@ -98,7 +98,7 @@ A law is a pair of written terms, and an algebra satisfies it if both have the s
    - *Needs* [What does one have to name before one can speak of a part?](#structures): Signatures, algebras, homomorphisms and subalgebras.
    - *Helped by* [What does a set of elements generate?](groups.md#subgroups): The powers of one element, as the values of the terms in one variable.
    - *For the writer:* Show the part "Terms and identities" of the definition, up to the evaluation, and the two readings of $2+3\cdot4$ before the proof. That there is at most one homomorphism with given values at the variables follows from alg.structures.homomorphisms (d). Picture: the two trees for $2+3\cdot4$, with values rising from the leaves, and below them the two words with a small staircase of the weights. The first cut in the word is where the staircase first comes one step down. The page may use from elsewhere: words over an alphabet, induction on the length, and that a countable union of countable sets is countable.
-2. **Which statements pass from an algebra to its parts, images and products?** 1 atoms.
+2. **Which statements pass from an algebra to its parts, images and products?** **Exists:** `dev.alg.laws.preserved.none-and-some`. 1 atoms.
    - *Answer:* Every identity does. In a subalgebra it speaks of fewer elements, in an image the values can be lifted, and in a product everything happens in each component. A rule with a hypothesis, such as cancellation, can be lost in an image, because the hypothesis need not lift.
    - *Opening:* From $x+z=y+z$ one may conclude $x=y$ in the natural numbers. Now distinguish only "none" and "some", so that some and some is some. The equations $x+y=y+x$ and $x+0=x$ still hold. Does the rule hold too?
    - *Afterwards the reader can* decide whether an identity holds in an algebra, and give an insertion where it fails
@@ -110,7 +110,7 @@ A law is a pair of written terms, and an algebra satisfies it if both have the s
    - *Leads to* [Why do the isomorphism theorems hold everywhere?](#varieties): Birkhoff's theorem says that nothing else survives all three. A class closed under them is described by identities.
    - *Leads to* [Why does a consistent theory have a model?](logic.md#truth): Sentences with "there is" and "not" survive less. There other constructions take the place of images.
    - *For the writer:* Show from the definition the words identity, holds and variety. Problem: x.alg.laws.which-classes, which goes through seven familiar classes. The page may use the axioms of a field, a lattice (grp.order.lattice) and a monoid. Picture: the natural numbers folded onto two points, "none" and "some". The tempting argument lifts values, as for identities, and overlooks that two equal values may lift to different ones.
-3. **What is the freest algebra with given laws?** 3 atoms.
+3. **What is the freest algebra with given laws?** **Exists:** `dev.alg.laws.free-unique.nothing-equal-without-reason`. 3 atoms.
    - *Answer:* The one in which two terms are equal only if the laws make them equal in every algebra. Its generators can be sent anywhere, and everything else follows. This determines it, however it is built: as words, as polynomials, as finite sets, or as terms modulo laws.
    - *Opening:* Write down all nonempty words in the letters $a$ and $b$. Then agree that the order does not matter. Then agree that repetitions do not matter. What is left at each stage?
    - *Afterwards the reader can* check whether a given algebra is free on given elements in a given class
@@ -121,7 +121,7 @@ A law is a pair of written terms, and an algebra satisfies it if both have the s
    - *Needs* [Why need the isomorphism theorems be proved only once?](#structures): Terms are divided by a congruence.
    - *Leads to* [How does one calculate with products that nobody has built?](categories.md#uniqueness): The same argument, there and back, for things described by maps into them.
    - *For the writer:* Begin with words, multiplicities and sets, before the general construction. The page may use from elsewhere that a product of several factors in a monoid needs no brackets. Picture: the words in $a,b$ of length at most $3$, first as a tree, then folded onto the points of a grid, then folded onto the three points $\{a\}$, $\{b\}$, $\{a,b\}$. Say that a class without the needed closure may have no free algebra, as for fields.
-4. **Can one see how many generators a free algebra has?** *(tangent)* 1 atoms.
+4. **Can one see how many generators a free algebra has?** *(tangent)* **Exists:** `dev.alg.laws.rank.one-equals-two`. 1 atoms.
    - *Answer:* Yes, if one member of the class is finite and has at least two elements: count the homomorphisms into it. Without such a member it can happen that the free algebras on one and on two elements are the same.
    - *Opening:* Take the free group on two letters and the free group on three. Both are infinite, and each can be found inside the other. How do you prove that they are different?
    - *Afterwards the reader can* recover the number of free generators by counting maps into a finite algebra
@@ -129,7 +129,7 @@ A law is a pair of written terms, and an algebra satisfies it if both have the s
    - *Afterwards the reader can* code pairs by single elements and write down the laws that this obeys
    - *Needs* [What is the freest algebra with given laws?](#laws): Free algebras and their homomorphisms.
    - *For the writer:* Answer the opening first: there are $4$ and $8$ homomorphisms to $\mathbb Z/2$. Only finite sets are needed for it. The case of infinite sets may be left to the end of the page; it uses that an infinite set $Y$ has as many elements as $Y\times Y$. That a free group on three letters sits inside one on two is only told here. Picture for the refuted claim: a bijection from pairs of natural numbers to natural numbers, drawn as a path through the grid.
-5. **How does one show that an equation does not follow?** 1 atoms.
+5. **How does one show that an equation does not follow?** **Exists:** `dev.alg.laws.derivation.rock-scissors-paper`. 1 atoms.
    - *Answer:* By one algebra in which the given equations hold and this one fails. Such an algebra always exists if the equation cannot be derived: the terms modulo derivable equality are one. So derivation and counterexample cover all cases, although nothing says in advance which one to look for.
    - *Opening:* Rock beats scissors, scissors beat paper, paper beats rock. Let the product of two moves be the winner. The product is commutative and $xx=x$. Must it be associative?
    - *Afterwards the reader can* derive an equation from others by a chain of replacements, and name the inserted terms
@@ -140,7 +140,7 @@ A law is a pair of written terms, and an algebra satisfies it if both have the s
    - *Needs* [Which equivalence relations let the classes calculate?](#structures): Derivable equality is a congruence, tested in one place at a time.
    - *Leads to* [Why does a consistent theory have a model?](logic.md#truth): The same theorem for sentences with "and", "not" and "for all". There, too, a model is made from the written expressions.
    - *For the writer:* Problem: x.alg.laws.follows. Its first part is the opening, and the page gives the answer with the two products of rock, scissors and paper. Show the example before the theorem. Picture: a chain of trees in which at each step one marked branch is exchanged for another. The page may use the laws of a lattice for the example.
-6. **Which operations can be composed from given ones?** *(tangent)* 2 atoms.
+6. **Which operations can be composed from given ones?** *(tangent)* **Exists:** `dev.alg.laws.boolean-operations.box-of-gates`. 2 atoms.
    - *Answer:* Those that are values of terms. With $n$ places they form the free algebra on $n$ elements of the laws of this one algebra. For zero and one a single operation gives everything, and minimum with maximum gives exactly the maps that respect the order and are not constant.
    - *Opening:* A box of parts holds only "and" gates and "or" gates, as many as you like. Can you build a "not"?
    - *Afterwards the reader can* write a given map on zero and one as a term in one operation

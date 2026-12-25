@@ -319,3 +319,9 @@ import Arche.Drills.Claims.OnlyARuler
 import Arche.Drills.Claims.WholeDistances
 import Arche.Drills.Claims.MirrorsAndStrips
 import Arche.Drills.Items.TheHeadStart
+import Arche.Drills.Items.OpenPlaces
+import Arche.Drills.Items.NoneAndSome
+import Arche.Drills.Items.NothingEqual
+import Arche.Drills.Items.OneEqualsTwo
+import Arche.Drills.Items.RockScissorsPaper
+import Arche.Drills.Items.BoxOfGates

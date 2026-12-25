@@ -1,0 +1,65 @@
+# The mathematics that the reading states in its own prose and that no atom holds, with its certificates (R16).
+- id: m1
+  place: The opening
+  claim: >-
+    On the three moves r, s, p let the product of two moves be the winner (rs = r, sp = s, pr = p, xx = x, commutative). Then xy = yx and xx = x hold, and (rs)p =
+    p, r(sp) = r, so the product is not associative.
+  lean:
+    path: lean/Arche/Developments/RockScissorsPaper/Claim1.lean
+    declaration: Arche.Developments.RockScissorsPaper.Claim1.certificate
+    scope: 'All parts of the claim. Also proved: the product is determined by the three rules of the game and xx = x, and the associative law cannot be derived from
+      xy = yx and xx = x.'
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m2
+  place: '"What is a derivation?" and the pause on x or y'
+  claim: >-
+    In every algebra with two operations and, or that satisfies x and (x or y) = x and x or (x and y) = x for all x, y, also x or x = x holds, by the two steps of
+    the page. On every set with two elements the operations x and y = x, x or y = x satisfy the two laws, and x or y = y or x fails.
+  lean:
+    path: lean/Arche/Developments/RockScissorsPaper/Claim2.lean
+    declaration: Arche.Developments.RockScissorsPaper.Claim2.certificate
+    scope: All parts of the claim, for operations on any set. The two steps are also proved as a derivation with written terms, and x or y = y or x cannot be derived
+      from the two laws. That lattices cannot be defined without this law is not covered.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m3
+  place: '"Which of the two is it?"'
+  claim: >-
+    Every finite algebra with l(m(x,y)) = x, r(m(x,y)) = y and m(l(x),r(x)) = x has at most one element, so x = y holds in it for all x, y. There is an algebra on
+    the natural numbers with these laws, and there x = y fails for some x, y. So no finite algebra satisfies the three laws and refutes x = y.
+  lean:
+    path: lean/Arche/Developments/RockScissorsPaper/Claim3.lean
+    declaration: Arche.Developments.RockScissorsPaper.Claim3.certificate
+    scope: 'All parts of the claim, by the count c * c = c of the page. Also proved: x = y cannot be derived from the three laws. What the page says about programs
+      that search, and about Markov and Post, is not covered.'
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m4
+  place: Problem "How little is a group?"
+  claim: >-
+    Let a set have an associative product, an element e and a map x -> x^-1. If ex = x and x^-1 x = e for all x, then x x^-1 = e and xe = x for all x. If instead
+    ex = x and x x^-1 = e for all x, then xe = x need not hold: on any set with at least two elements and a chosen element e, xy = y and x^-1 = e is an example.
+  lean:
+    path: lean/Arche/Developments/RockScissorsPaper/Claim4.lean
+    declaration: Arche.Developments.RockScissorsPaper.Claim4.certificate
+    scope: All parts of the claim, by the steps of the solution. They are proved for the elements of any set with such operations; the chains of written terms are
+      not formalised.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer

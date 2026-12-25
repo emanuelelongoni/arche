@@ -320,3 +320,269 @@ with Fig("cut", 118) as f:
             f.raw(f'<circle class="l" fill="none" cx="{cx}" cy="{cy}" r="{r}"/>')
         f.text(x - 44, 24, "_F_"); f.text(x + 44, 24, "_X_")
         f.text(x, 114, "_X_ ∩ _F_" if k == 0 else "_X_ ∪ _F_", size=14)
+
+
+def stairs(f, word, arity, base, x0=40, dx=34, dy=17):
+    """The open places after each symbol of a word, as a flight of stairs above the ground at height base."""
+    n, x = 1, x0
+    f.line(x0 - 8, base, x0 + dx * (len(word) + 1) + 4, base, "h")
+    d = f"M{x} {base - dy * n}H{x + dx}"
+    for s in word:
+        x += dx
+        f.text(x, base + 18, s)
+        n += arity.get(s, 0) - 1
+        d += f"V{base - dy * n}H{x + dx * (.55 if s is word[-1] and n == 0 else 1):g}"
+        f.text(x + 13, base - dy * n - 5, str(n), size=12)
+    assert n == 0
+    f.path(d)
+    f.text(x0 + 13, base - dy - 5, "1", size=12)
+
+
+# ---------------------------------------------------------------- What does a formula need besides its symbols?
+folder("dev.alg.laws.unique-reading.open-places")
+
+with Fig("stairs", 192) as f:
+    stairs(f, ["·", "+", "2", "3", "4"], {"·": 2, "+": 2}, 72, dx=33)
+    stairs(f, ["+", "2 ", "·", "3", "4"], {"·": 2, "+": 2}, 166, dx=33)
+
+with Fig("trees", 138) as f:
+    ops = {"·": lambda a, b: a * b, "+": lambda a, b: a + b}
+
+    def tree(t, x, y, spread):
+        """Draw a term, each inner symbol with its value beside it, and give the value back."""
+        if isinstance(t, int):
+            f.text(x, y + 5, str(t))
+            return t
+        s, a, b = t
+        f.line(x - 5, y + 8, x - spread + 5, y + 36, "h"); f.line(x + 5, y + 8, x + spread - 5, y + 36, "h")
+        v = ops[s](tree(a, x - spread, y + 46, spread * .72), tree(b, x + spread, y + 46, spread * .72))
+        f.text(x, y + 5, s); f.text(x + 11, y + 1, str(v), "start", 12)
+        return v
+
+    assert tree(("·", ("+", 2, 3), 4), 72, 22, 34) == 20
+    assert tree(("+", 2, ("·", 3, 4)), 176, 22, 34) == 14
+
+# ---------------------------------------------------------------- Which statements pass to parts, images and products?
+folder("dev.alg.laws.preserved.none-and-some")
+
+with Fig("fold", 118) as f:
+    X = lambda n: 40 + 38 * n
+    for n in range(5):
+        f.dot(X(n), 32); f.text(X(n), 18, str(n))
+        f.arrow(X(n), 32, X(0) if n == 0 else 135, 90, cut=(8, 9))
+    f.text(X(5) + 2, 37, "…")
+    f.dot(X(0), 90, "b"); f.dot(135, 90, "b")
+    f.text(X(0), 113, "none"); f.text(135, 113, "some")
+
+# ---------------------------------------------------------------- What is the freest algebra with given laws?
+folder("dev.alg.laws.free-unique.nothing-equal-without-reason")
+
+with Fig("folds", 262) as f:
+    words = [w for k in (1, 2, 3) for w in __import__("itertools").product("ab", repeat=k)]
+    assert len(words) == 14
+    W = {w: (30 + 198 * (int("".join("01"[c == "b"] for c in w), 2) + .5) / 2 ** len(w), 26 + 26 * (len(w) - 1)) for w in words}
+    for w, (x, y) in W.items():
+        f.text(x, y, "_" + "".join(w) + "_", size=13)
+    grid = sorted({(w.count("a"), w.count("b")) for w in words})
+    assert len(grid) == 9
+    P = lambda i, j: (94 + 24 * i, 190 - 24 * j)
+    f.arrow(128, 84, 128, 112, cut=(2, 2))
+    for i, j in grid:
+        f.dot(*P(i, j), "a", 4)
+    f.dot(*P(0, 0), "c", 3)
+    f.text(P(3, 0)[0] + 12, 195, "_a_³", "start", 13); f.text(P(0, 3)[0] - 10, P(0, 3)[1] + 5, "_b_³", "end", 13)
+    f.text(P(1, 2)[0] + 10, P(1, 2)[1] + 1, "_ab_²", "start", 13)
+    f.arrow(128, 200, 128, 224, cut=(2, 2))
+    letters = sorted({frozenset(w) for w in words}, key=lambda s: (len(s), sorted(s)))
+    assert len(letters) == 3
+    for x, s in zip((88, 168, 128), letters):
+        f.dot(x, 238, "b"); f.text(x, 257, "_" + "".join(sorted(s)) + "_", size=13)
+
+# ---------------------------------------------------------------- Can one see how many generators a free algebra has?
+folder("dev.alg.laws.rank.one-equals-two")
+
+with Fig("walk", 186) as f:
+    number = lambda x, y: (x + y) * (x + y + 1) // 2 + y
+    P = lambda x, y: (60 + 42 * x, 158 - 42 * y)
+    order = sorted(((x, y) for x in range(4) for y in range(4) if x + y < 4), key=lambda p: number(*p))
+    assert [number(*p) for p in order] == list(range(10)) and number(1, 1) == 4
+    for p, q in zip(order, order[1:]):
+        f.arrow(*P(*p), *P(*q), cut=(7, 7), k="h" if sum(p) != sum(q) else "l")
+    for p in order:
+        x, y = P(*p); f.dot(x, y, "b" if p == (1, 1) else "a", 4); f.text(x + 8, y - 6, str(number(*p)), "start", 12)
+    for i in range(4):
+        f.text(60 + 42 * i, 181, str(i), size=12); f.text(40, 162 - 42 * i, str(i), size=12)
+
+with Fig("unpack", 136) as f:
+    f.text(100, 22, "_z_"); f.text(58, 74, "_l_(_z_)"); f.text(142, 74, "_r_(_z_)")
+    f.text(98, 126, "_l_(_r_(_z_))"); f.text(190, 126, "_r_(_r_(_z_))")
+    for a, b, c, d in ((95, 28, 66, 60), (105, 28, 134, 60), (136, 80, 106, 112), (148, 80, 180, 112)):
+        f.arrow(a, b, c, d, cut=(1, 1))
+
+# ---------------------------------------------------------------- How does one show that an equation does not follow?
+folder("dev.alg.laws.derivation.rock-scissors-paper")
+
+with Fig("game", 136) as f:
+    beats = {"r": "s", "s": "p", "p": "r"}
+    P = {"r": (128, 28), "s": (186, 112), "p": (70, 112)}
+    win = lambda x, y: x if x == y or beats[x] == y else y
+    assert win(win("r", "s"), "p") == "p" and win("r", win("s", "p")) == "r"
+    for x, y in beats.items():
+        f.arrow(*P[x], *P[y], cut=(10, 10))
+    for x, (u, v) in P.items():
+        f.dot(u, v)
+    f.text(142, 26, "rock", "start"); f.text(198, 117, "scissors", "start", 13); f.text(58, 117, "paper", "end", 13)
+
+with Fig("steps", 118) as f:
+    def draw(t, x, y, s, marks):
+        """A tree whose marked branch, given by its address, is drawn red."""
+        def go(t, x, y, s, at, red):
+            red = red or at == marks
+            k = "x" if red else "l"
+            if isinstance(t, str):
+                f.text(x, y + 5, f"_{t}_", size=14)
+                return
+            f.line(x - 4, y + 7, x - s + 3, y + 19, k); f.line(x + 4, y + 7, x + s - 3, y + 19, k)
+            f.text(x, y + 5, t[0], size=14)
+            go(t[1], x - s, y + 28, s * .8, at + "0", red); go(t[2], x + s, y + 28, s * .8, at + "1", red)
+        go(t, x, y, s, "", False)
+        if marks is not None:
+            u, v = x, y
+            for c in marks:
+                u += s if c == "1" else -s; v += 28; s *= .8
+            f.raw(f'<circle class="x" fill="none" cx="{u:g}" cy="{v:g}" r="10"/>')
+    J = ("∨", "x", "x")
+    draw(J, 36, 20, 17, "1")
+    draw(("∨", "x", ("∧", "x", J)), 116, 20, 18, "")
+    draw("x", 226, 20, 0, None)
+    f.text(76, 25, "≈"); f.text(182, 25, "≈")
+
+# ---------------------------------------------------------------- Which operations can be composed from given ones?
+folder("dev.alg.laws.boolean-operations.box-of-gates")
+
+SLOT = {(0, 0, 0): (128, 140), (1, 0, 0): (76, 100), (0, 1, 0): (128, 100), (0, 0, 1): (180, 100),
+        (1, 1, 0): (76, 60), (1, 0, 1): (128, 60), (0, 1, 1): (180, 60), (1, 1, 1): (128, 20)}
+
+
+def corners(f, on):
+    for p, a in SLOT.items():
+        for q, b in SLOT.items():
+            if sum(q) == sum(p) + 1 and all(i <= j for i, j in zip(p, q)):
+                f.line(*a, *b, "h")
+    for p, (x, y) in SLOT.items():
+        f.dot(x, y, "a" if on(p) else "c", 6)
+        left = x < 128
+        f.text(x - 12 if left else x + 12, y + 5, "".join(map(str, p)), "end" if left else "start", 12)
+
+
+with Fig("one", 162) as f:
+    corners(f, lambda p: min(p[0], 1 - p[1], p[2]))
+
+with Fig("cube", 162) as f:
+    major = lambda p: max(min(p[0], p[1]), min(p[1], p[2]), min(p[2], p[0]))
+    assert all(major(p) == (sum(p) >= 2) for p in SLOT)
+    corners(f, major)
+
+# ---------------------------------------------------------------- When does every set have a best bound?
+folder("dev.grp.order.complete-lattice.wall-of-lamps")
+
+with Fig("flash", 112) as f:
+    X = lambda t: 34 + 8 * t
+    for y, n, k in ((20, 4, "b"), (46, 6, "b"), (80, 12, "a")):
+        f.line(X(0), y, X(25.5), y, "h")
+        for t in range(26):
+            if t % n == 0:
+                assert n != 12 or (t % 4 == 0 and t % 6 == 0)
+                f.dot(X(t), y, k)
+        f.text(16, y + 5, str(n))
+    for t in (0, 12, 24):
+        f.text(X(t), 104, str(t), size=12)
+
+with Fig("twelve", 150) as f:
+    P = {1: (128, 132), 2: (92, 94), 3: (164, 94), 4: (92, 56), 6: (164, 56), 12: (128, 18)}
+    for a, u in P.items():
+        for b, v in P.items():
+            if a < b and b % a == 0 and not any(a < c < b and c % a == 0 and b % c == 0 for c in P):
+                f.line(*u, *v)
+    for a, (x, y) in P.items():
+        f.dot(x, y); f.text(x + (13 if x > 100 else -13), y + 5, str(a), "start" if x > 100 else "end")
+
+with Fig("above", 172) as f:
+    top, low, m = [(84, 34), (128, 26), (172, 34)], [(92, 142), (128, 148), (164, 142)], (128, 88)
+    f.box(60, 10, 136, 40); f.box(66, 126, 124, 36)
+    for x, y in top:
+        f.line(*m, x, y, "h"); f.dot(x, y)
+    for x, y in low:
+        f.line(*m, x, y, "h"); f.dot(x, y)
+    f.dot(*m, "b", 5.6)
+    f.text(206, 35, "_U_", "start"); f.text(200, 149, "_S_", "start"); f.text(142, 93, "⋀ _U_", "start")
+
+# ---------------------------------------------------------------- When is there a smallest closed set around every set?
+folder("dev.grp.order.closure-operator.rubber-band")
+
+with Fig("discs", 180) as f:
+    c, a = (104, 90), 34
+    r = a * math.sqrt(2)
+    d, R = (140, 90), 0
+    R = max(math.hypot(d[0] - c[0] - s * a, t * a) for s in (1, -1) for t in (1, -1)) + 1
+    assert math.hypot(d[0] - c[0] + r, 0) > R  # the leftmost point of the first disc lies outside the second
+    f.raw(f'<circle class="wash" cx="{c[0]}" cy="{c[1]}" r="{r:.1f}"/>')
+    f.raw(f'<circle class="l" fill="none" cx="{c[0]}" cy="{c[1]}" r="{r:.1f}"/>')
+    f.raw(f'<circle class="x" fill="none" cx="{d[0]}" cy="{d[1]}" r="{R:.1f}"/>')
+    f.box(c[0] - a, c[1] - a, 2 * a, 2 * a, "h", 0)
+    for s in (1, -1):
+        for t in (1, -1):
+            f.dot(c[0] + s * a, c[1] + t * a)
+
+with Fig("joins", 110) as f:
+    for k, x in enumerate((20, 100, 180)):
+        T = [(x, 86), (x + 54, 78), (x + 22, 26)]
+        if k == 2:
+            f.raw('<path class="wash" d="M' + "L".join(f"{u} {v}" for u, v in T) + 'Z"/>')
+            for i in range(3):
+                f.line(*T[i], *T[(i + 1) % 3])
+        if k == 1:
+            f.line(*T[0], *T[1])
+        for u, v in T:
+            f.dot(u, v)
+        if k < 2:
+            f.text(T[0][0], T[0][1] + 20, "_p_"); f.text(T[1][0], T[1][1] + 20, "_q_")
+
+# ---------------------------------------------------------------- Which closures come from operations?
+folder("dev.grp.order.algebraic-closure-operator.who-is-responsible")
+
+with Fig("nobody", 62) as f:
+    X = lambda t: 20 + 214 * t
+    f.line(X(0) - 8, 28, X(1) + 8, 28, "h")
+    for n in range(1, 40):
+        f.dot(X(1 / n), 28, "a", 4.2 if n < 6 else 3)
+    f.dot(X(0), 28, "c", 5)
+    for n, s in ((1, "1"), (2, "½"), (3, "⅓"), (4, "¼")):
+        f.text(X(1 / n), 52, s, size=13)
+    f.text(X(0), 52, "0", size=13)
+
+with Fig("chain", 208) as f:
+    P = lambda k: (128 + 84 * math.sin(math.pi * k / 6), 104 - 84 * math.cos(math.pi * k / 6))
+    for k in range(12):
+        f.line(*P(k), *P((k + 4) % 12), "l")
+        if k < 6:
+            f.line(*P(k), *P(k + 6), "x")
+    for k in range(12):
+        x, y = P(k)
+        f.dot(x, y, "a" if k % 2 == 0 else "b")
+        f.text(128 + (x - 128) * 1.16, 104 + (y - 104) * 1.16 + 5, str(k), size=13)
+
+with Fig("cells", 150) as f:
+    s, x0, y0 = 28, 72, 14
+    cell = lambda i, j: (x0 + s * i, y0 + s * (3 - j))   # first entry to the right, second upwards
+    given = [(0, 1), (1, 3)]
+    for i in range(4):
+        f.raw(f'<rect class="wash" x="{cell(i, i)[0]}" y="{cell(i, i)[1]}" width="{s}" height="{s}"/>')
+    for k in range(5):
+        f.line(x0 + s * k, y0, x0 + s * k, y0 + 4 * s, "h"); f.line(x0, y0 + s * k, x0 + 4 * s, y0 + s * k, "h")
+    mid = lambda p: (cell(*p)[0] + s / 2, cell(*p)[1] + s / 2)
+    for i, j in given:
+        f.dot(*mid((i, j))); f.dot(*mid((j, i)), "c")
+    f.dot(*mid((0, 3)), "b")
+    for i, t in enumerate("abcd"):
+        f.text(x0 + s * i + s / 2, y0 + 4 * s + 17, f"_{t}_"); f.text(x0 - 12, y0 + s * (3 - i) + s / 2 + 5, f"_{t}_")

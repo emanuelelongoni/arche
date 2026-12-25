@@ -17,6 +17,7 @@ import Arche.Drills.Claims.Tower
 import Arche.Drills.Claims.Transversal
 import Arche.Drills.Count
 import Arche.Drills.Items.AlternatingFour
+import Arche.Drills.Items.AlwaysABasis
 import Arche.Drills.Items.Coset
 import Arche.Drills.Items.Dedekind
 import Arche.Drills.Items.Equality

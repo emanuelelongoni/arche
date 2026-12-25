@@ -296,3 +296,31 @@ if reading("dev.lin.bases.basis.one-name"):
         for i, r in enumerate(rows):
             for j, c in enumerate(r):
                 f.text(X(i, j), 31 + 40 * i, str(c))
+
+
+if reading("dev.lin.bases.existence.always-a-basis"):
+    # The list of the example, read from the left: a vector is kept if it is new over Q.
+    with Fig("kept", 150) as f:
+        from fractions import Fraction
+        def rank(rows):
+            rows, r = [[Fraction(c) for c in v] for v in rows], 0
+            for c in range(3):
+                p = next((i for i in range(r, len(rows)) if rows[i][c]), None)
+                if p is None:
+                    continue
+                rows[r], rows[p] = rows[p], rows[r]
+                for i in range(len(rows)):
+                    if i != r:
+                        q = rows[i][c] / rows[r][c]
+                        rows[i] = [a - q * b for a, b in zip(rows[i], rows[r])]
+                r += 1
+            return r
+        L = [(1, 0, 1), (2, 0, 2), (0, 1, 1), (1, 1, 2), (0, 0, 1)]
+        kept = [rank(L[:k + 1]) > rank(L[:k]) for k in range(5)]
+        assert kept == [True, False, True, False, True]
+        for k, v in enumerate(L):
+            x = 32 + 48 * k
+            f.dot(x, 30, "a" if kept[k] else "c", 6.5)
+            f.path(f"M{x - 11} 52L{x - 16} 52L{x - 16} 128L{x - 11} 128M{x + 11} 52L{x + 16} 52L{x + 16} 128L{x + 11} 128", "l" if kept[k] else "h")
+            for i, c in enumerate(v):
+                f.text(x, 71 + 24 * i, str(c), size=14)

@@ -1,3 +1,9 @@
+import Arche.Developments.AlwaysABasis.Claim1
+import Arche.Developments.AlwaysABasis.Claim2
+import Arche.Developments.AlwaysABasis.Claim3
+import Arche.Developments.AlwaysABasis.Claim4
+import Arche.Developments.AlwaysABasis.Claim5
+import Arche.Developments.AlwaysABasis.Claim6
 import Arche.Developments.LagrangeEqualCosets.Check01
 import Arche.Developments.LagrangeEqualCosets.Check02
 import Arche.Developments.LagrangeEqualCosets.Check03

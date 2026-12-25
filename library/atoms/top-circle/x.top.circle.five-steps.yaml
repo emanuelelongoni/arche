@@ -1,0 +1,29 @@
+id: x.top.circle.five-steps
+kind: problem
+cluster: top-circle
+status: draft
+title: Five steps on a circle
+gist: From the first few points of one orbit one can close in on the rotation number of an unknown map.
+body: |-
+  A continuous strictly increasing function $F:\mathbb R\to\mathbb R$ with $F(x+1)=F(x)+1$ is unknown. Somebody has measured the orbit of $0$:
+  $$F(0)=0.41,\quad F^2(0)=0.77,\quad F^3(0)=1.18,\quad F^4(0)=1.62,\quad F^5(0)=2.02.$$
+
+  (a) Show that the rotation number satisfies $\frac25\le\rho(F)\le\frac12$.
+
+  (b) Can these five numbers belong to a map with the rotation number $\frac12$?
+
+  (c) How many steps are enough to know the rotation number of any such map up to an error of $\frac1{1000}$?
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: top.circle-maps.continuity
+  capability: apply
+  reason: Compare the rotation number with a fraction.
+exercises:
+- atom: top.circle-maps.continuity
+  capability: apply
+cue: named
+difficulty:
+- idea

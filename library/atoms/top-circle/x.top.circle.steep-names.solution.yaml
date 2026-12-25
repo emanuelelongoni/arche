@@ -1,0 +1,58 @@
+id: x.top.circle.steep-names.solution
+kind: solution
+cluster: top-circle
+status: draft
+title: Count the steps that lead away from zero
+gist: On the way out from zero the map gains more than a factor two in each step, and the new names gain exactly
+  two.
+body: |-
+  *Answer*
+
+  (a) $2^n-1$ points. (c) The multipliers at $0$ are $2+\frac\pi5$ and $2$.
+
+  *The argument*
+
+  *Step 1.* The map $f$ is conjugate to doubling, and $f^n$ has $2^n-1$ fixed points. We have $F(x+1)=F(x)+2$ and $F'(x)=2+\frac\pi5\cos2\pi x\ge2-\frac\pi5>1$. So [[top.circle-maps.degree]] (b) and (c) apply.
+
+  *Step 2.* There is $\delta>0$ with $F(x)\ge\frac52x$ for $0\le x\le\delta$. We have $F(0)=0$ and $F'(0)=2+\frac\pi5>\frac52$.
+
+  *Step 3.* $\frac{h(x)}x\to\infty$ for $x\to0$, $x>0$. The function $h$ is strictly increasing with $h(0)=0$, since $h(0)=2h(0)$. Let $\delta'$ be the point with $F(\delta')=\delta$, and let $m=h(\delta')>0$. Then $0<\delta'\le\frac25\delta$. Let $0<x\le\delta$. As the orbit grows at least by the factor $\frac52$ in each step while it is in $(0,\delta]$, there is a last $n\ge0$ with $F^n(x)\le\delta$. Then $F^n(x)>\delta'$ and $x\le\bigl(\frac25\bigr)^n\delta$. So
+  $$\frac{h(x)}x=\frac{h(F^n(x))}{2^nx}\ge\frac m{2^n}\cdot\Bigl(\frac52\Bigr)^n\frac1\delta=\frac m\delta\Bigl(\frac54\Bigr)^n.$$
+  For $x\to0$ the number $n$ tends to infinity, because $n$ steps enlarge $x$ at most by the factor $3^n$.
+
+  *Step 4.* Part (c) is [[top.fixed.derivative-kept]] in dimension one. If $h$ had a derivative $c\ne0$ at $0$, the derivatives $2+\frac\pi5$ of $F$ and $2$ of doubling at $0$ would be equal. $\blacksquare$
+
+  *Remarks*
+
+  So the change of names is a homeomorphism, and near $0$ its graph is steeper than every line.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+solves: x.top.circle.steep-names
+requires:
+- atom: top.circle-maps.degree
+  capability: apply
+  reason: The slope is larger than one everywhere.
+- atom: top.fixed.derivative-kept
+  capability: apply
+  reason: Compare the two multipliers at zero.
+- atom: ana.deriv.derivative
+  capability: apply
+  reason: Near zero the function is almost a multiplication by its derivative.
+parts:
+- id: answer
+  title: Answer
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: The map $f$ is conjugate to doubling, and $f^n$ has $2^n-1$ fixed points.
+- id: s2
+  output: There is $\delta>0$ with $F(x)\ge\frac52x$ for $0\le x\le\delta$.
+- id: s3
+  output: $\frac{h(x)}x\to\infty$ for $x\to0$, $x>0$.
+- id: s4
+  output: Part (c) is [[top.fixed.derivative-kept]] in dimension one.

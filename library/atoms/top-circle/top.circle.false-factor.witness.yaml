@@ -1,0 +1,48 @@
+id: top.circle.false-factor.witness
+kind: witness
+cluster: top-circle
+status: draft
+title: One gate, and everybody ends there
+gist: If all points of the circle run to a single resting point, a change of names that respects the steps cannot
+  tell any two of them apart.
+body: |-
+  *The example*
+
+  Let $F(x)=x+\frac1{10}(1-\cos2\pi x)$. This function is continuous and strictly increasing with $F(x+1)=F(x)+1$. As $F(0)=0$, its rotation number is $0$.
+
+  *Why it refutes the claim*
+
+  Let $h$ be as in the claim, so $h(F(x))=h(x)$. Let $0<x\le1$. As in [[top.fixed.false-attracts.witness]] $F^n(x)\to1$. So $h(x)=h(F^n(x))\to h(1)$, and $h(x)=h(1)$ for $0<x\le1$. By continuity $h(0)=h(1)$. But $h(1)=h(0)+1$, a contradiction.
+
+  *Where the argument breaks*
+
+  For an irrational $\rho$ the numbers $n\rho+m$ are dense, and they give names to the points of a single orbit that leave no gaps. For $\rho=0$ all points of an orbit get the same name, up to integers.
+
+  *What is true*
+
+  For a rational $\rho$ the claim holds if some power of the map of the circle is the identity [[top.circle.finite-order]].
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+refutes: top.circle.false-factor
+requires:
+- atom: top.fixed.false-attracts.witness
+  capability: apply
+  reason: There all orbits of this map are shown to tend to the resting point.
+- atom: top.dynamics.rotation-number
+  capability: apply
+  reason: A map with a fixed point has the rotation number zero.
+relations:
+- relation: contrasts-with
+  target: top.circle.finite-order
+  reason: If some power of the map of the circle is the identity, the names exist.
+parts:
+- id: the-example
+  title: The example
+- id: why-it-refutes-the-claim
+  title: Why it refutes the claim
+- id: where-the-argument-breaks
+  title: Where the argument breaks
+- id: what-is-true
+  title: What is true

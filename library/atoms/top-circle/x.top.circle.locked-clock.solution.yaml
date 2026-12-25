@@ -1,0 +1,52 @@
+id: x.top.circle.locked-clock.solution
+kind: solution
+cluster: top-circle
+status: draft
+title: A crossing that cannot be removed by a small push
+gist: The second iterate crosses the shifted diagonal with a slope different from one, and a small change of the
+  parameter only moves the crossing.
+body: |-
+  *Answer*
+
+  (a) $\frac12$. (b) Exactly for $0<b\le1$. (c) For $b=0$ the rotation number is $a$, and only $a=\frac12$ gives $\frac12$.
+
+  *The argument*
+
+  Let $F=F_{1/2,b}$.
+
+  *Step 1.* We have $F(0)=\frac12$ and $F(\frac12)=1$, so $0$ and $\frac12$ form a cycle, and $\rho(F)=\frac12$. This holds since $\sin0=\sin\pi=0$ and $F^{2n}(0)=n$.
+
+  *Step 2.* The multiplier of the cycle is $F'(0)F'(\frac12)=(1+b)(1-b)=1-b^2$. We have $F'(x)=1+b\cos2\pi x$. For $0<b\le1$ the multiplier lies in $[0,1)$. By [[top.fixed.cycle-multiplier]], whose proof uses the function only near the cycle and applies to the circle, near points are attracted. For $b=0$ the map is a rotation and keeps all distances, so the cycle does not attract.
+
+  *Step 3.* For $0<b\le1$ the rotation number is $\frac12$ for all $a$ near $\frac12$. Let $D_a(x)=F_{a,b}^2(x)-x-1$. By Step 2 $D_{1/2}(0)=0$ and $D_{1/2}'(0)=-b^2<0$. So there are $x_1<0<x_2$ with $D_{1/2}(x_1)>0>D_{1/2}(x_2)$. The numbers $D_a(x_1)$ and $D_a(x_2)$ depend continuously on $a$, so they keep their signs for all $a$ in an open interval around $\frac12$. For these $a$ there is $y$ between $x_1$ and $x_2$ with $F_{a,b}^2(y)=y+1$. By [[top.circle-maps.continuity]] (a) the rotation number is neither greater nor less than $\frac12$.
+
+  *Step 4.* For $b=0$ we have $F_{a,0}^n(x)=x+na$, so the rotation number is $a$. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+solves: x.top.circle.locked-clock
+requires:
+- atom: top.fixed.cycle-multiplier
+  capability: apply
+  reason: The multiplier of the cycle is the product of two derivatives.
+- atom: ana.cont.intermediate
+  capability: apply
+  reason: A continuous function that changes sign has a zero.
+- atom: top.circle-maps.continuity
+  capability: apply
+  reason: One point that returns after two steps fixes the rotation number.
+parts:
+- id: answer
+  title: Answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: We have $F(0)=\frac12$ and $F(\frac12)=1$, so $0$ and $\frac12$ form a cycle, and $\rho(F)=\frac12$.
+- id: s2
+  output: The multiplier of the cycle is $F'(0)F'(\frac12)=(1+b)(1-b)=1-b^2$.
+- id: s3
+  output: For $0<b\le1$ the rotation number is $\frac12$ for all $a$ near $\frac12$.
+- id: s4
+  output: For $b=0$ we have $F_{a,0}^n(x)=x+na$, so the rotation number is $a$.

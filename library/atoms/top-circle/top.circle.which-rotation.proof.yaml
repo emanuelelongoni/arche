@@ -1,0 +1,46 @@
+id: top.circle.which-rotation.proof
+kind: proof
+cluster: top-circle
+status: draft
+title: Unwind the change of names
+gist: Seen on the line, the change of names moves every point by a bounded amount from itself or from its mirror
+  image, so it cannot change an average speed.
+body: |-
+  *The argument*
+
+  *Step 1.* If $\alpha-\beta$ is an integer, then $R_\alpha=R_\beta$. If $\alpha+\beta$ is an integer, take $\varphi(x)=-x$. Then $\varphi(x+\alpha)=-x-\alpha=-x+\beta$ in $\mathbb R/\mathbb Z$.
+
+  *Step 2.* Let $\varphi$ be a homeomorphism of the circle. There is a homeomorphism $H$ of $\mathbb R$ such that $H(x)$ is a representative of $\varphi(x)$ for all $x$, and $H(x+1)=H(x)+1$ for all $x$ or $H(x+1)=H(x)-1$ for all $x$. By [[top.coverings.homotopy-lifting]] the path $x\mapsto\varphi(x)$ with $0\le x\le1$ has a continuous lift $H:[0,1]\to\mathbb R$. The number $d=H(1)-H(0)$ is an integer, as $\varphi(0)=\varphi(1)$. Put $H(x+m)=H(x)+md$ for integers $m$. This defines a continuous lift on $\mathbb R$. As $\varphi$ is injective, $H$ is injective on $[0,1)$ and takes there no two values that differ by an integer. An injective continuous function on an interval is strictly monotone, so $H$ is strictly monotone on $[0,1)$, and by continuity on $[0,1]$. So $d\ne0$. If $|d|\ge2$, there would be $x$ with $0<x<1$ and $|H(x)-H(0)|=1$ by the intermediate value theorem. So $d=1$ or $d=-1$, and $H$ is strictly monotone on $\mathbb R$ and takes all real values.
+
+  *Step 3.* If $\varphi\circ R_\alpha=R_\beta\circ\varphi$, then $\alpha-\beta$ or $\alpha+\beta$ is an integer. Let first $d=1$. Both $H(x+\alpha)$ and $H(x)+\beta$ are lifts of the same map, so $H(x+\alpha)=H(x)+\beta+m$ with a constant integer $m$. The function $H$ is increasing, and by [[top.circle-maps.continuity]] (e) the translations by $\alpha$ and by $\beta+m$ have the same rotation number. So $\alpha=\beta+m$. If $d=-1$, use $-\varphi$ in place of $\varphi$. It satisfies the equation with $-\beta$ in place of $\beta$, so $\alpha+\beta$ is an integer. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: top.circle.which-rotation
+requires:
+- atom: top.coverings.homotopy-lifting
+  capability: apply
+  reason: Lift the homeomorphism of the circle to a function on the line.
+- atom: top.circle-maps.continuity
+  capability: apply
+  reason: A nondecreasing function that matches two lifts makes their rotation numbers equal.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: If $\alpha-\beta$ is an integer, then $R_\alpha=R_\beta$.
+  title: Names for the same rotation
+- id: s2
+  output: Let $\varphi$ be a homeomorphism of the circle.
+  title: Lift the change of names
+- id: s3
+  output: If $\varphi\circ R_\alpha=R_\beta\circ\varphi$, then $\alpha-\beta$ or $\alpha+\beta$ is an integer.
+  title: Compare the speeds
+  after:
+  - s2
+hypotheses:
+- hypothesis: $\varphi$ is continuous
+  used_in:
+  - s2

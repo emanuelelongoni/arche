@@ -1,0 +1,32 @@
+id: x.top.circle.steep-names
+kind: problem
+cluster: top-circle
+status: draft
+title: The price of a new name
+gist: A smooth map that stretches the circle twice round itself is doubling in disguise, but the change of names
+  can be infinitely steep.
+body: |-
+  Let $F(x)=2x+\frac1{10}\sin2\pi x$, and let $f$ be the map of the circle $\mathbb R/\mathbb Z$ that it gives.
+
+  (a) Show that $f$ is conjugate to doubling. How many points satisfy $f^n(x)=x$ for a given $n\ge1$?
+
+  (b) Let $h$ be the function of [[top.circle-maps.degree]] with $h(x+1)=h(x)+1$ and $h(F(x))=2h(x)$. Show that $\frac{h(x)}x\to\infty$ for $x\to0$ with $x>0$.
+
+  (c) Why could one know without a calculation that $h$ has no derivative at $0$ that is different from $0$?
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: top.circle-maps.degree
+  capability: apply
+  reason: An expanding map of degree two is conjugate to doubling.
+- atom: top.fixed.derivative-kept
+  capability: read
+  reason: An invertible derivative of the change of names would keep the multiplier.
+exercises:
+- atom: top.circle-maps.degree
+  capability: apply
+cue: named
+difficulty:
+- idea

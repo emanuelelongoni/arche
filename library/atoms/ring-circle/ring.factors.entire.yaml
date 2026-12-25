@@ -1,0 +1,32 @@
+id: ring.factors.entire
+kind: statement
+cluster: ring-circle
+status: draft
+title: Factoring functions with infinitely many zeros
+gist: Among the functions that are holomorphic on the whole plane, the irreducible ones are the z-a, and a function
+  is a finite product of them and a unit exactly if it has finitely many zeros.
+body: |-
+  Let $E$ be the ring of all functions $\mathbb C\to\mathbb C$ that are holomorphic on the whole plane.
+
+  (a) $E$ is an integral domain, and its units are the functions without zeros.
+
+  (b) Up to units the irreducible elements of $E$ are the functions $z-a$ with $a\in\mathbb C$, and they are all prime.
+
+  (c) A nonzero nonunit is a product of irreducible elements if and only if it has only finitely many zeros. In this case the factorisation is unique up to order and units.
+
+  For example $\sin\pi z$ is divisible by $z-n$ for every whole number $n$ and is not a finite product of irreducible elements.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: ring.content.criteria
+  capability: read
+  reason: Irreducible and prime elements are defined there.
+- atom: ana.complex.holomorphic
+  capability: read
+  reason: The elements of the ring are functions that are holomorphic on the whole plane.
+relations:
+- relation: illuminates
+  target: ring.factors.matching
+  reason: Factorisations are unique wherever they exist, though some elements have none.

@@ -1,0 +1,26 @@
+id: ring.circle.primes
+kind: statement
+cluster: ring-circle
+status: draft
+title: Which functions on the circle are prime?
+gist: The irreducible functions are those of degree one, and such a function is prime exactly if it has no zero
+  on the circle.
+body: |-
+  Let $T$ be the ring of real trigonometric polynomials [[ring.circle.ring]].
+
+  (a) The irreducible elements of $T$ are exactly the elements of degree $1$.
+
+  (b) An element $q$ of degree $1$ is prime if and only if it has no zero on the circle. In this case it has two zeros $a\ne1/\bar a$, and $f\mapsto f(a)$ induces an isomorphism from $T/(q)$ to $\mathbb C$.
+
+  For example $2-\cos t$ is prime, while $\cos t$, $1-\cos t$ and $\sin t$ are irreducible and not prime.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: ring.circle.ring
+  capability: read
+  reason: The ring and the degree are defined there.
+- atom: ring.content.criteria
+  capability: read
+  reason: Prime and irreducible elements are distinguished there.

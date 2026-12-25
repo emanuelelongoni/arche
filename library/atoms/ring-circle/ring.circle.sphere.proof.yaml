@@ -1,0 +1,74 @@
+id: ring.circle.sphere.proof
+kind: proof
+cluster: ring-circle
+status: draft
+title: Is one minus the height prime?
+gist: One minus the height is prime on the real sphere and not on the complex one, and after inverting it the sphere
+  becomes a plane with one denominator.
+body: |-
+  *The argument*
+
+  *Step 1.* $C_{\mathbb C}$ has unique factorisation, and $C_{\mathbb R}$ does not. In $C_{\mathbb C}$ put $u=x+iy$. Then $u(x-iy)=1$, and $x$ and $y$ are combinations of $u$ and $u^{-1}$. So sending $X$ to $u$ maps $\mathbb C[X,X^{-1}]$ onto $C_{\mathbb C}$, and $x\mapsto\frac12(X+X^{-1})$, $y\mapsto\frac1{2i}(X-X^{-1})$ is the inverse map. So $C_{\mathbb C}$ is a principal ideal domain by [[ring.localisation.pid]]. The ring $C_{\mathbb R}$ is the ring $T$ of real trigonometric polynomials [[ring.circle.ring]]: the map with $x\mapsto\cos t$ and $y\mapsto\sin t$ is onto. By $y^2=1-x^2$ each element of $C_{\mathbb R}$ is $p(x)+q(x)y$. If $p(\cos t)+q(\cos t)\sin t$ is the zero function, then so is $p(\cos t)-q(\cos t)\sin t$, as one sees by putting $-t$ for $t$. So $p(\cos t)=0$ for all $t$ and $q(\cos t)=0$ whenever $\sin t\ne0$, and $p=q=0$. In $T$ factorisation is not unique by [[ring.circle.eg-double-angle]].
+
+  *Step 2.* Let $K$ be $\mathbb R$ or $\mathbb C$. For $f\ne0$ in $S_K$ let $\deg f$ be the least degree of a polynomial that represents $f$. Then $S_K$ is an integral domain, degrees add, the units are the constants other than $0$, and every nonzero nonunit is a product of irreducible elements. The polynomial $h=x^2+y^2+z^2$ is irreducible over $K$. If it were a product of two polynomials of degree $1$, we could write it, as a polynomial in $x$, as $(x+l)(x-l)$ with $l^2=-(y^2+z^2)$ and $l=by+cz$. Then $b^2=c^2=-1$ and $2bc=0$, which is impossible. By [[ring.content.inheritance]] $K[x,y,z]$ has unique factorisation, so $h$ is prime. Let $F$ and $G$ represent $f,g\ne0$ with the least degrees $m$ and $n$, and let $F_m$ and $G_n$ be their parts of highest degree. Then $h$ does not divide $F_m$, for if $F_m=hL$ then $F-(h-1)L$ would represent $f$ with a smaller degree. The same holds for $G_n$. Suppose that $FG$ and a polynomial $H$ of degree less than $m+n$, possibly $0$, represent the same element. Then $FG-H=(h-1)L$, and comparing the parts of degree $m+n$ shows that $h$ divides $F_mG_n$, so it divides $F_m$ or $G_n$, a contradiction. So $fg\ne0$ and $\deg fg=m+n$. The rest follows as in [[ring.circle.degree]]: units have degree $0$, and a splitting into nonunits lowers the degree.
+
+  *Step 3.* In $S_{\mathbb C}$ factorisation is not unique. We have
+  $$(x+iy)(x-iy)=x^2+y^2=(1-z)(1+z).$$
+  No combination of $1,x,y,z$ with coefficients that are not all $0$ represents $0$, since a multiple of $h-1$ other than $0$ has degree at least $2$. So the four factors have degree $1$ and are irreducible by the second step, and no two of them are proportional. As units are constants, the two factorisations are different.
+
+  *Step 4.* If $R$ has unique factorisation and $M$ is a multiplicative set with $0\notin M$, then $M^{-1}R$ has unique factorisation. Let $Q\ne0$ be a prime ideal of $M^{-1}R$. Then $Q\cap R$ is a prime ideal of $R$ and not $0$, so it contains a prime element $p$ of $R$ by [[ring.factors.kaplansky]]. In $M^{-1}R$ this $p$ is not a unit, since it lies in $Q$. It is prime there: if $p$ divides a product $\frac am\cdot\frac bn$ in $M^{-1}R$, then $kab=pc$ with $k\in M$ and $c\in R$. The prime $p$ does not divide $k$, since otherwise it would be a unit in $M^{-1}R$. So it divides $a$ or $b$. By [[ring.factors.kaplansky]] $M^{-1}R$ has unique factorisation.
+
+  *Step 5.* $S_{\mathbb R}$ has unique factorisation. Put $w=1-z$. The ring $S_{\mathbb R}/(w)$ is $\mathbb R[x,y]/(x^2+y^2)$. The polynomial $x^2+y^2$ is irreducible over $\mathbb R$, because $x^2+y^2=(x+by)(x-by)$ would give $b^2=-1$, so it is prime, and the quotient is an integral domain. So $w$ is prime. Now invert $w$, and put $p=x/w$ and $q=y/w$. Then
+  $$p^2+q^2=\frac{1-z^2}{(1-z)^2}=\frac{1+z}{1-z},\qquad1+p^2+q^2=\frac2w.$$
+  So $w$, $1/w$, $x=pw$, $y=qw$ and $z=1-w$ can be written with $p$, $q$ and $\frac1{1+p^2+q^2}$. Let $B$ be the ring of all fractions $F(X,Y)/(1+X^2+Y^2)^k$ with real polynomials $F$. Then $X\mapsto p$, $Y\mapsto q$ defines a map from $B$ onto $S_{\mathbb R}[1/w]$. In the other direction $x\mapsto\frac{2X}{1+X^2+Y^2}$, $y\mapsto\frac{2Y}{1+X^2+Y^2}$, $z\mapsto1-\frac2{1+X^2+Y^2}$ respects the equation of the sphere, and gives the inverse map. By [[ring.content.inheritance]] and the fourth step $B$ has unique factorisation. By the second step and [[ring.factors.nagata]] so has $S_{\mathbb R}$. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: ring.circle.sphere
+requires:
+- atom: ring.factors.nagata
+  capability: apply
+  reason: Invert a prime element and look at the simpler ring.
+- atom: ring.factors.kaplansky
+  capability: apply
+  reason: Fractions keep unique factorisation.
+- atom: ring.content.inheritance
+  capability: apply
+  reason: Polynomials in several letters over a field factor in one way.
+- atom: ring.circle.eg-double-angle
+  capability: apply
+  reason: The real circle has a function with three factorisations.
+- atom: ring.localisation.pid
+  capability: apply
+  reason: Laurent polynomials over the complex numbers have unique factorisation.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: $C_{\mathbb C}$ has unique factorisation, and $C_{\mathbb R}$ does not.
+  title: The two circles
+- id: s2
+  output: Let $K$ be $\mathbb R$ or $\mathbb C$.
+  title: Degrees on the sphere
+- id: s3
+  output: In $S_{\mathbb C}$ factorisation is not unique.
+  title: The complex sphere
+  after:
+  - s2
+- id: s4
+  output: If $R$ has unique factorisation and $M$ is a multiplicative set with $0\notin M$, then $M^{-1}R$ has unique
+    factorisation.
+  title: Fractions keep unique factorisation
+- id: s5
+  output: $S_{\mathbb R}$ has unique factorisation.
+  title: The real sphere
+  after:
+  - s2
+  - s4
+hypotheses:
+- hypothesis: The coefficients are real.
+  used_in:
+  - s5
+  note: Then $x^2+y^2$ does not split, and $1-z$ is prime.

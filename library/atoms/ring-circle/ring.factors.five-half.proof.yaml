@@ -1,0 +1,57 @@
+id: ring.factors.five-half.proof
+kind: proof
+cluster: ring-circle
+status: draft
+title: Points that are too far away, and their doubles
+gist: A quotient that is far from every point of the lattice has a double that is close to one.
+body: |-
+  *The argument*
+
+  Write $N(x+yw)=x^2+5y^2$ for real $x$ and $y$, the square of the absolute value. Let $\beta\in I$ and $z=\beta/\alpha$. Choose $\gamma\in R$ such that $z-\gamma=x+yw$ with $|x|\le\frac12$ and $|y|\le\frac12$.
+
+  *Step 1.* If $N(z-\gamma)<1$, then $\beta=\gamma\alpha$. The number $\beta-\gamma\alpha=(z-\gamma)\alpha$ lies in $I$ and has a smaller absolute value than $\alpha$, so it is $0$.
+
+  *Step 2.* If $N(z-\gamma)\ge1$, then $2\beta$ is a multiple of $\alpha$. From $x^2+5y^2\ge1$ and $x^2\le\frac14$ follows $y^2\ge\frac3{20}$, so $|y|>0.38$. So the distance of $2y$, which lies between $-1$ and $1$, to the nearest whole number $\pm1$ is less than $0.24$. The distance of $2x$ to the nearest whole number is at most $\frac12$. So there is a $\delta\in R$ with
+  $$N(2z-\delta)\le\tfrac14+5\cdot0.24^2=0.538<1.$$
+  As $2\beta\in I$, the first step applies to $2\beta$ and $\delta$ and gives $2\beta=\delta\alpha$.
+
+  *Step 3.* Every ideal $J$ of $R[\frac12]$ has one generator. Let $J\ne0$ and $I=J\cap R$. An element $z/2^k$ of $J$ with $z\in R$ gives $z\in I$, so $I\ne0$ and $J=I\,R[\frac12]$. Choose $\alpha\in I$ as in (a). For $\beta\in I$ we have $\beta=\frac12\cdot2\beta\in\alpha R[\frac12]$. So $J=\alpha R[\frac12]$. Unique factorisation follows by [[ring.factors.pid-unique]].
+
+  *Step 4.* The numbers $1\pm w$ and $3\pm w$ are prime in $R[\frac12]$, and the four equations hold. The equations are checked by multiplying out, with $w^2=-5$. For example $(1+w)(3+w)=3+4w-5=-2+4w$. In $R/(1+w)$ we have $w=-1$ and $6=(1+w)(1-w)=0$, so this ring is $\mathbb Z/6$: a number $a+bw$ goes to $a-b$, and it is a multiple of $1+w$ exactly if $6$ divides $a-b$, because $(a+bw)(1-w)=(a+5b)+(b-a)w$ must be divisible by $6$. If $2$ is made a unit, $\mathbb Z/6$ becomes $\mathbb Z/3$, a field. So $1+w$ is prime in $R[\frac12]$. In the same way $R/(3+w)$ is $\mathbb Z/14$ with $w\mapsto-3$, since $(3+w)(3-w)=14$, and this becomes the field $\mathbb Z/7$. Conjugation gives the other two. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: ring.factors.five-half
+requires:
+- atom: ring.quadratic.norm
+  capability: apply
+  reason: The square of the absolute value is multiplicative and a whole number on the ring.
+- atom: ring.factors.pid-unique
+  capability: apply
+  reason: One generator for each ideal gives unique factorisation.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: If $N(z-\gamma)<1$, then $\beta=\gamma\alpha$.
+  title: Close quotients
+- id: s2
+  output: If $N(z-\gamma)\ge1$, then $2\beta$ is a multiple of $\alpha$.
+  title: Far quotients
+  after:
+  - s1
+- id: s3
+  output: Every ideal $J$ of $R[\frac12]$ has one generator.
+  title: One generator
+  after:
+  - s2
+- id: s4
+  output: The numbers $1\pm w$ and $3\pm w$ are prime in $R[\frac12]$, and the four equations hold.
+  title: The four primes
+hypotheses:
+- hypothesis: Division by $2$ is admitted.
+  used_in:
+  - s3
+  note: In $R$ itself the ideal $(2,1+w)$ has no single generator.

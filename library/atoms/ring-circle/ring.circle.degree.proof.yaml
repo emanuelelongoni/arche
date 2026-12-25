@@ -1,0 +1,56 @@
+id: ring.circle.degree.proof
+kind: proof
+cluster: ring-circle
+status: draft
+title: Look at the highest coefficient
+gist: The highest coefficient of a product is the product of the highest coefficients, and everything else is counting
+  degrees.
+body: |-
+  *The argument*
+
+  *Step 1.* If $\sum_{k=-n}^nc_ku^k$ is the zero function, then all $c_k$ are $0$. The polynomial $\sum_{k=-n}^nc_kX^{k+n}$ has the zero $e^{it}$ for every real $t$. These are infinitely many zeros, so the polynomial is $0$ by [[ring.poly.root-bound]].
+
+  *Step 2.* For $f,g\ne0$ in $T$ of degrees $n$ and $m$ the product $fg$ is not zero and has the degree $n+m$. If $c_n$ and $d_m$ are the coefficients of $f$ at $u^n$ and of $g$ at $u^m$, then $c_nd_m\ne0$ is the coefficient of $fg$ at $u^{n+m}$, and there is none at a higher power. So $T$ has no zero divisors. It is commutative with $1\ne0$.
+
+  *Step 3.* The units are the constants other than $0$, and an element of degree $1$ is irreducible. If $fg=1$, then $\deg f+\deg g=0$, so $f$ has degree $0$. It is $c_0$ with $c_0=\overline{c_0}$, a real number. If $f$ has degree $1$ and $f=gh$, then one of $g$ and $h$ has degree $0$ and is a unit. As $f$ is not a constant, it is not a unit.
+
+  *Step 4.* Each $f$ of degree $n\ge1$ is a product of irreducible elements. If $f$ is not irreducible, then $f=gh$ with two nonunits, whose degrees are at least $1$ and add up to $n$. So both are smaller than $n$, and the claim follows by induction on $n$. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: ring.circle.degree
+requires:
+- atom: ring.poly.root-bound
+  capability: apply
+  reason: A polynomial with infinitely many zeros is zero.
+- atom: ring.content.criteria
+  capability: apply
+  reason: Test irreducibility on a product.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: If $\sum_{k=-n}^nc_ku^k$ is the zero function, then all $c_k$ are $0$.
+  title: The coefficients are determined
+- id: s2
+  output: For $f,g\ne0$ in $T$ of degrees $n$ and $m$ the product $fg$ is not zero and has the degree $n+m$.
+  title: Degrees add
+  after:
+  - s1
+- id: s3
+  output: The units are the constants other than $0$, and an element of degree $1$ is irreducible.
+  title: Units and irreducible elements
+  after:
+  - s2
+- id: s4
+  output: Each $f$ of degree $n\ge1$ is a product of irreducible elements.
+  title: Splitting stops
+  after:
+  - s3
+hypotheses:
+- hypothesis: The coefficients satisfy $c_{-k}=\overline{c_k}$.
+  used_in:
+  - s3
+  note: So an element of degree $0$ is a real constant. In $A$ also $u$ is a unit.

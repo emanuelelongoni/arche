@@ -1,0 +1,44 @@
+id: ring.factors.eg-root-two
+kind: example
+cluster: ring-circle
+status: draft
+title: Seven in two ways that are one
+gist: Two factorisations of seven look different, but a unit has only been moved from one factor to the other.
+body: |-
+  *Two products*
+
+  Among the real numbers $a+b\sqrt2$ with whole numbers $a$ and $b$ we have
+  $$7=(3+\sqrt2)(3-\sqrt2)=(5+3\sqrt2)(5-3\sqrt2),$$
+  since $9-2=7$ and $25-18=7$.
+
+  *One factorisation*
+
+  The number $e=3+2\sqrt2$ is a unit, because $(3+2\sqrt2)(3-2\sqrt2)=9-8=1$. And
+  $$5+3\sqrt2=(3-\sqrt2)\,e,\qquad5-3\sqrt2=(3+\sqrt2)\,e^{-1}.$$
+  So the factors of the second product are associates of those of the first, in the other order. Nothing new was found.
+
+  *Infinitely many disguises*
+
+  The powers $e,e^2,e^3,\dots$ grow beyond all bounds, so they are different units. For each $n$ the product $(3+\sqrt2)e^n\cdot(3-\sqrt2)e^{-n}$ is $7$. If one did not identify associates, not even $7$ would have finitely many factorisations.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: ring.factors.associates
+  capability: apply
+  reason: Compare the factors up to units.
+- atom: ring.factors.domain-strong
+  capability: recognise
+  reason: In a domain associates differ by a unit.
+relations:
+- relation: contrasts-with
+  target: ring.circle.eg-double-angle
+  reason: There units are constants, and the factorisations are really different.
+parts:
+- id: two-products
+  title: Two products
+- id: one-factorisation
+  title: One factorisation
+- id: infinitely-many-disguises
+  title: Infinitely many disguises

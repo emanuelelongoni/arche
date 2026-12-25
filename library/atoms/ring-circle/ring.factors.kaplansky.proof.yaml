@@ -1,0 +1,56 @@
+id: ring.factors.kaplansky.proof
+kind: proof
+cluster: ring-circle
+status: draft
+title: The worst obstruction is a prime ideal
+gist: If some element were not a product of primes, a prime ideal could be chosen that avoids all products of primes.
+body: |-
+  *The argument*
+
+  *Step 1.* If factorisation is unique, every prime ideal $P\ne0$ contains a prime element. Take $a\ne0$ in $P$. As $P\ne R$, it is not a unit, so it is a product of irreducible elements, which are prime by [[ring.factors.factor-criteria]]. As $P$ is prime, it contains one of them.
+
+  *Step 2.* Let $S$ be the set of all products $up_1\cdots p_n$ with a unit $u$, $n\ge0$ and prime elements $p_i$. If $ab\in S$, then $a\in S$ and $b\in S$. We use induction on $n$. For $n=0$ the product $ab$ is a unit, and so are $a$ and $b$. For $n\ge1$ the prime $p_n$ divides $a$ or $b$, say $a=p_na'$. Cancelling $p_n$ gives $a'b=up_1\cdots p_{n-1}$. So $a'$ and $b$ are in $S$ by induction, and so is $a=p_na'$.
+
+  *Step 3.* If every prime ideal other than $0$ contains a prime element, then every $a\ne0$ lies in $S$. Suppose $a\notin S$. By the second step no multiple of $a$ lies in $S$, so the ideal $(a)$ and the set $S$ have no common element. The set $S$ is multiplicative and contains $1$. By [[ring.spec.separation]] there is a prime ideal $P\supseteq(a)$ without common elements with $S$. It is not $0$, so it contains a prime element. But this element is in $S$, a contradiction.
+
+  *Step 4.* In this case factorisation is unique. By the third step every nonzero nonunit is a product of prime elements, and these are irreducible. Every irreducible element $q$ is itself such a product, and since it does not split, it is a prime element times a unit. So irreducible elements are prime, and [[ring.factors.matching]] gives uniqueness. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: ring.factors.kaplansky
+requires:
+- atom: ring.spec.separation
+  capability: apply
+  reason: An ideal that avoids a multiplicative set lies in a prime ideal that avoids it.
+- atom: ring.factors.factor-criteria
+  capability: apply
+  reason: Factorisation is unique if irreducible elements exist in every factorisation and are prime.
+- atom: ring.factors.matching
+  capability: apply
+  reason: Factorisations into prime elements are unique.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: If factorisation is unique, every prime ideal $P\ne0$ contains a prime element.
+  title: From unique factorisation to prime elements
+- id: s2
+  output: Let $S$ be the set of all products $up_1\cdots p_n$ with a unit $u$, $n\ge0$ and prime elements $p_i$.
+  title: Divisors of products of primes
+- id: s3
+  output: If every prime ideal other than $0$ contains a prime element, then every $a\ne0$ lies in $S$.
+  title: A prime ideal that avoids them
+  after:
+  - s2
+- id: s4
+  output: In this case factorisation is unique.
+  title: Uniqueness
+  after:
+  - s3
+hypotheses:
+- hypothesis: $R$ has no zero divisors.
+  used_in:
+  - s2
+  note: Prime factors are cancelled.

@@ -1,0 +1,21 @@
+id: ring.localisation.pid
+kind: statement
+cluster: ring-circle
+status: draft
+title: Fractions keep the single generator
+gist: If every ideal of a ring has one generator, then this remains so when one admits denominators.
+body: |-
+  (a) Let $R$ be a principal ideal domain and $M\subseteq R$ a multiplicative set [[ring.spec.multiplicative]] with $0\notin M$. Then $M^{-1}R$ is a principal ideal domain.
+
+  (b) Let $K$ be a field. The ring $K[X,X^{-1}]$ of all sums $\sum_{k=-n}^nc_kX^k$ is a principal ideal domain. If $K=\mathbb C$, then up to units its prime elements are the $X-a$ with $a\ne0$.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: ring.localisation.arithmetic
+  capability: read
+  reason: The ring of fractions is defined there.
+- atom: ring.ideals.pid
+  capability: read
+  reason: The rings in question have one generator for every ideal.

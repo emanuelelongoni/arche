@@ -1,0 +1,32 @@
+id: ring.circle.gcd
+kind: statement
+cluster: ring-circle
+status: draft
+title: When do two functions on the circle have a greatest common divisor?
+gist: They have one exactly if the common zeros on the circle are even in number or all at one point, and only in
+  the first case is it a combination of the two.
+body: |-
+  Let $f,g\ne0$ be real trigonometric polynomials [[ring.circle.ring]]. For each point of the circle take the smaller one of the orders of $f$ and $g$, and let $m$ be the sum of these numbers. So $m$ is the number of common zeros on the circle, counted with multiplicity.
+
+  (a) If $m$ is even, then $f$ and $g$ have a greatest common divisor $d$, and $(f,g)=(d)$. So $d=xf+yg$ with $x,y\in T$.
+
+  (b) If $m$ is odd and all common zeros on the circle are at one point, then $f$ and $g$ have a greatest common divisor, but it is not of the form $xf+yg$.
+
+  (c) If $m$ is odd and there are at least two different common zeros on the circle, then $f$ and $g$ have no greatest common divisor.
+
+  For example $\sin t\cos t$ and $\sin t\,(\cos t+\sin t-1)$ have three common zeros, at $0$, $\frac\pi2$ and $\pi$, and no greatest common divisor.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: ring.circle.ideals
+  capability: read
+  reason: Common zeros are counted as there.
+- atom: ring.gcd.extrema
+  capability: read
+  reason: A greatest common divisor is divisible by every common divisor.
+relations:
+- relation: illuminates
+  target: ring.gcd.incompatible
+  reason: The same failure, but here one sees which factor is missing.

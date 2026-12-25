@@ -1,0 +1,25 @@
+id: ring.circle.ring
+kind: definition
+cluster: ring-circle
+status: draft
+title: The functions made of cosine and sine
+gist: Real trigonometric polynomials form a ring, and with u for the exponential function they are the Laurent polynomials
+  whose coefficients are conjugate in pairs.
+body: |-
+  Let $u$ be the function $t\mapsto e^{it}$ on the real line, with complex values. Let $A$ be the ring of all functions
+  $$f=\sum_{k=-n}^{n}c_ku^k,\qquad n\ge0,\ c_k\in\mathbb C,$$
+  and let $T$ be the set of those that have such an expression with $c_{-k}=\overline{c_k}$ for all $k$. Since $\cos t=\frac12(u+u^{-1})$ and $\sin t=\frac1{2i}(u-u^{-1})$, the elements of $T$ are the functions
+  $$a_0+\sum_{k=1}^{n}\bigl(a_k\cos kt+b_k\sin kt\bigr),\qquad a_k,b_k\in\mathbb R.$$
+  Sums and products of such functions are again of this kind, so $T$ is a ring. By the addition formulas $\cos kt$ and $\sin kt$ are polynomials in $\cos t$ and $\sin t$ with real coefficients. So $T$ consists of all expressions that one can write with real numbers, $\cos t$, $\sin t$, addition and multiplication. For example $\sin2t=2\sin t\cos t$.
+
+  The *degree* of $f\ne0$ in $T$ is the largest $k\ge0$ with $c_k\ne0$. For example $\sin t$ and $1-\cos t$ have the degree $1$, and $\sin2t$ has the degree $2$. That the coefficients, and so the degree, are determined by the function is part of [[ring.circle.degree]].
+
+  The point $(\cos t,\sin t)$ of the unit circle corresponds to the number $u(t)=e^{it}$ of absolute value $1$, and an element of $T$ is a function on the circle. For any complex number $a\ne0$ write $f(a)=\sum c_ka^k$. So the value of $f$ at the point $t$ is $f(e^{it})$, and we also speak of the zero $t$.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: ring.forced.domain
+  capability: read
+  reason: The ring will turn out to be an integral domain.

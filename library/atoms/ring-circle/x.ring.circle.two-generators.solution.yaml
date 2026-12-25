@@ -1,0 +1,51 @@
+id: x.ring.circle.two-generators.solution
+kind: solution
+cluster: ring-circle
+status: draft
+title: Different second points
+gist: Two chords through one point have only this point in common, and the same trick removes one superfluous point
+  from any list.
+body: |-
+  *Answer*
+
+  (a) Take two chords that start at $a$ and end at different points. For $(1,0)$ one can take $f=\sin t$ and $g=\cos t+\sin t-1$, and then $1-\cos t=f-g$.
+
+  *The argument*
+
+  *Step 1.* If $b\ne c$ are points of the circle different from $a$, and $f,g\in T$ have degree $1$ and the zeros $a,b$ and $a,c$, then $(f,g)$ consists of the functions that vanish at $a$. Such $f$ and $g$ exist by [[ring.circle.zeros]]. By [[ring.circle.ideals]] the ideal $(f,g)=(f)+(g)$ belongs to the common zeros, and the only one is $a$, once.
+
+  *Step 2.* For $a=1$, the point $(1,0)$, the functions $\sin t$ and $\cos t+\sin t-1$ will do. Their zeros are $0,\pi$ and $0,\frac\pi2$. We have $\sin t-(\cos t+\sin t-1)=1-\cos t$.
+
+  *Step 3.* Every ideal $I$ of $T$ has at most two generators. The ideal $0$ has the generator $0$. Otherwise $I=I_D$, and it has one generator if $D$ has an even number of points on the circle. If the number is odd, choose points $b\ne c$ of the circle. The lists $D+\{b\}$ and $D+\{c\}$ are symmetric with an even number of points on the circle. So they are the zeros of two functions $f$ and $g$, and $(f)+(g)$ belongs to the list of common zeros, which is $D$. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+solves: x.ring.circle.two-generators
+requires:
+- atom: ring.circle.ideals
+  capability: apply
+  reason: The sum of two ideals belongs to the common zeros.
+- atom: ring.circle.zeros
+  capability: apply
+  reason: Functions with two given zeros on the circle exist.
+parts:
+- id: answer
+  title: Answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: If $b\ne c$ are points of the circle different from $a$, and $f,g\in T$ have degree $1$ and the zeros
+    $a,b$ and $a,c$, then $(f,g)$ consists of the functions that vanish at $a$.
+  title: One point
+- id: s2
+  output: For $a=1$, the point $(1,0)$, the functions $\sin t$ and $\cos t+\sin t-1$ will do.
+  title: The point with $t=0$
+  after:
+  - s1
+- id: s3
+  output: Every ideal $I$ of $T$ has at most two generators.
+  title: Any ideal
+  after:
+  - s1

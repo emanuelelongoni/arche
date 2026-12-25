@@ -1,0 +1,22 @@
+id: ring.factors.false-converse.witness-sine
+kind: witness
+cluster: ring-circle
+status: draft
+title: The sine cannot be split and is not prime
+gist: The sine divides a product of two functions although each factor is different from zero at a zero of the sine.
+body: |-
+  In the ring of real trigonometric polynomials [[ring.circle.ring]] the function $\sin t$ has degree $1$, so it is irreducible by [[ring.circle.degree]]. It divides the product
+  $$(\cos t+\sin t-1)(\cos t+\sin t+1)=2\cos t\,\sin t.$$
+  But it divides neither factor. A multiple of $\sin t$ vanishes at $t=0$ and at $t=\pi$. The first factor has the value $-2$ at $t=\pi$, and the second has the value $2$ at $t=0$. So $\sin t$ is irreducible and not prime.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+refutes: ring.factors.false-converse
+requires:
+- atom: ring.circle.degree
+  capability: apply
+  reason: The sine has degree one, so it is irreducible.
+- atom: ring.content.criteria
+  capability: apply
+  reason: Test the definition of a prime element.

@@ -1,0 +1,33 @@
+id: ring.factors.five-half
+kind: statement
+cluster: ring-circle
+status: draft
+title: Admit the half, and twenty-one factors in one way
+gist: Among the numbers a+b√-5 factorisation is not unique, but if one may also divide by two, every ideal has one
+  generator.
+body: |-
+  Let $w=i\sqrt5$, $R=\{a+bw:a,b\in\mathbb Z\}$ and $R[\frac12]=\{z/2^k:z\in R,\ k\ge0\}$.
+
+  (a) Let $I\ne0$ be an ideal of $R$ and let $\alpha\ne0$ in $I$ have the least possible absolute value. Then $2\beta$ is a multiple of $\alpha$ in $R$ for every $\beta\in I$.
+
+  (b) Every ideal of $R[\frac12]$ has one generator, so factorisation in this ring is unique.
+
+  (c) The numbers $1+w$, $1-w$, $3+w$ and $3-w$ are prime in $R[\frac12]$, and
+  $$\begin{aligned}3&=\tfrac12(1+w)(1-w),&7&=\tfrac12(3+w)(3-w),\\1-2w&=-\tfrac12(1+w)(3+w),&1+2w&=-\tfrac12(1-w)(3-w).\end{aligned}$$
+  So the two factorisations $21=3\cdot7=(1+2w)(1-2w)$ consist of the same four primes.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: ring.factors.quadratic-descent
+  capability: read
+  reason: The failure that is repaired here.
+- atom: ring.localisation.arithmetic
+  capability: read
+  reason: Fractions whose denominators are powers of two.
+relations:
+- relation: illuminates
+  target: nt.ideals.five
+  reason: The one class of ideals that is not principal contains an ideal with the element 2, and this ideal becomes
+    the whole ring.

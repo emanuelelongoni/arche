@@ -1,0 +1,57 @@
+id: ring.factors.nagata.proof
+kind: proof
+cluster: ring-circle
+status: draft
+title: Cancel the primes in the denominators
+gist: An irreducible element that is not one of the inverted primes stays irreducible, becomes prime, and its prime
+  property can be brought back.
+body: |-
+  *The argument*
+
+  Let $a\in R$ be irreducible. We show that $a$ is prime. Then [[ring.factors.factor-criteria]] gives the claim. If $a$ is associated to a prime factor of an element of $M$, it is prime. So assume that it is not. Then no prime factor $p$ of an element of $M$ divides $a$, since $a=pc$ would make $c$ a unit.
+
+  *Step 1.* If $b\in R$ and $a$ divides $b$ in $M^{-1}R$, then $a$ divides $b$ in $R$. We have $mb=ac$ with $m\in M$ and $c\in R$. Let $m=vp_1\cdots p_n$ with a unit $v$ and primes $p_i$. The prime $p_1$ divides $ac$ and not $a$, so it divides $c$, and we can cancel it on both sides. After $n$ steps $vb=ac'$, so $a$ divides $b$ in $R$.
+
+  *Step 2.* In $M^{-1}R$ the element $a$ is irreducible. It is not a unit, since otherwise it would divide $1$ in $R$ by the first step. Let $a=\frac bm\cdot\frac cn$ with $b,c\in R$ and $m,n\in M$. Then $mna=bc$. Each prime factor of $mn$ divides $b$ or $c$, and we cancel them one after another. This gives $v'a=b'c'$ in $R$ with a unit $v'$, where $b=b'r$ and $c=c's$, and $r$ and $s$ are products of prime factors of $mn$. As $a$ is irreducible, $b'$ or $c'$ is a unit in $R$. And $r$ and $s$ divide $mn$, so they are units in $M^{-1}R$. So $\frac bm$ or $\frac cn$ is a unit in $M^{-1}R$.
+
+  *Step 3.* The element $a$ is prime in $R$. In $M^{-1}R$ factorisation is unique, so the irreducible element $a$ is prime there. If $a$ divides $xy$ with $x,y\in R$, then it divides $x$ or $y$ in $M^{-1}R$, and by the first step in $R$. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: ring.factors.nagata
+requires:
+- atom: ring.factors.factor-criteria
+  capability: apply
+  reason: It suffices that irreducible elements are prime.
+- atom: ring.localisation.domain
+  capability: apply
+  reason: Equality of fractions can be tested in the ring.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: If $b\in R$ and $a$ divides $b$ in $M^{-1}R$, then $a$ divides $b$ in $R$.
+  title: Divisibility comes back
+- id: s2
+  output: In $M^{-1}R$ the element $a$ is irreducible.
+  title: The element stays irreducible
+  after:
+  - s1
+- id: s3
+  output: The element $a$ is prime in $R$.
+  title: The element is prime
+  after:
+  - s1
+  - s2
+hypotheses:
+- hypothesis: The elements of $M$ are products of units and prime elements.
+  used_in:
+  - s1
+  - s2
+  note: By [[ring.circle.cut]] the claim fails for other elements.
+- hypothesis: $R$ is a factorisation domain.
+  used_in:
+  - s3
+  note: Otherwise existence of factorisations could still fail.

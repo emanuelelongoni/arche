@@ -1,0 +1,35 @@
+id: ring.circle.ideals
+kind: statement
+cluster: ring-circle
+status: draft
+title: Ideals are sets of points with multiplicity
+gist: Every nonzero ideal of the ring of trigonometric polynomials consists of the functions with certain prescribed
+  zeros, and it has one generator exactly if an even number of them lies on the circle.
+body: |-
+  Let $T$ be the ring of real trigonometric polynomials [[ring.circle.ring]]. Consider finite lists $D$ of numbers $a\ne0$ in $\mathbb C$, without regard to order, in which numbers may be repeated and in which $a$ and $1/\bar a$ occur equally often. Write $D(a)$ for the number of times that $a$ occurs. Let $I_D$ be the set of all $f\in T$ that are $0$ or have at least the order $D(a)$ at every $a$.
+
+  (a) The $I_D$ are exactly the ideals of $T$ other than $0$, and different lists give different ideals.
+
+  (b) $I_DI_E=I_{D+E}$ and $I_D+I_E=I_{\min(D,E)}$, where the numbers of repetitions are added, or the smaller one is taken. For $f\ne0$ in $T$ the ideal $(f)$ is $I_D$ with the list $D$ of the zeros of $f$.
+
+  (c) The prime ideals other than $0$ belong to the lists that consist of one point of the circle, or of one pair $a\ne1/\bar a$. So every ideal $I\ne0$ is a product of prime ideals, and the factors are unique up to order.
+
+  (d) $I_D$ has a single generator if and only if the number of points in $D$ that lie on the circle is even. So the product of two ideals that both have no single generator always has one.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: ring.circle.zeros
+  capability: read
+  reason: The order of a function at a complex number is defined there.
+- atom: ring.ideals.pid
+  capability: read
+  reason: An ideal is principal if it has one generator.
+- atom: ring.spec.prime
+  capability: read
+  reason: Part (c) speaks of prime ideals.
+relations:
+- relation: example-of
+  target: ring.valuations.dedekind
+  reason: Every nonzero ideal is a product of prime ideals, and here one can draw the factors.

@@ -1,0 +1,24 @@
+id: ring.factors.nagata
+kind: statement
+cluster: ring-circle
+status: draft
+title: Inverting prime elements repairs nothing
+gist: If factorisation is unique after prime elements have been made invertible, it was unique before.
+body: |-
+  Let $R$ be a factorisation domain, that is, an integral domain in which every nonzero nonunit is a product of irreducible elements. Let $M$ be a multiplicative set whose elements are products of units and prime elements of $R$. If $M^{-1}R$ has unique factorisation, then so has $R$.
+
+  So one can prove that factorisation is unique by inverting a prime element and looking at the simpler ring. And if factorisation in $R$ is not unique, one has to invert something that is not a product of primes.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: ring.factors.decomposition
+  capability: read
+  reason: In a factorisation domain every nonzero nonunit is a product of irreducible elements.
+- atom: ring.localisation.arithmetic
+  capability: read
+  reason: The ring of fractions is defined there.
+- atom: ring.content.unique
+  capability: read
+  reason: Unique factorisation is meant as there.

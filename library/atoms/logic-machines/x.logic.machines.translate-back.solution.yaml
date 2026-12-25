@@ -1,0 +1,42 @@
+id: x.logic.machines.translate-back.solution
+kind: solution
+cluster: logic-machines
+status: draft
+title: Try all names until the translation fits
+gist: If each thing has one name for the target, one can search for a name that is translated into it.
+body: |-
+  *The answer*
+
+  (a) Let $g(m)$ be the least $n$ with $h(n)=m$. (b) Name the numbers $0$ and $1$ by parity on one side, and by a set that is not decidable on the other.
+
+  *The argument*
+
+  *Step 1.* If $\mu$ is bijective, then for each $m$ there is a least $n$ with $h(n)=m$, and $g(m)=n$ defines a total computable function with $\nu(g(m))=\mu(m)$. Since $\nu$ is surjective, there is $n$ with $\nu(n)=\mu(m)$. Then $\mu(h(n))=\mu(m)$, and so $h(n)=m$, because $\mu$ is injective. So the search ends for every $m$, and $g$ is total and computable. We have $\nu(g(m))=\mu(h(g(m)))=\mu(m)$.
+
+  *Step 2.* There are surjective maps $\nu,\mu:\mathbb N\to\{0,1\}$ with a computable translation $h$ in the one direction and none in the other. Let $K$ be a subset of $\mathbb N$ that is not decidable, as in [[logic.diagonal.halting]]. Let $\nu(n)$ be the remainder of $n$ modulo $2$, and let $\mu(m)$ be $1$ if $m\in K$ and $0$ if not. The set $K$ is neither empty nor all of $\mathbb N$, since it is not decidable. So $\mu$ is surjective, and there are $a\notin K$ and $b\in K$. The function $h$ with $h(n)=a$ for even $n$ and $h(n)=b$ for odd $n$ is computable, and $\mu(h(n))=\nu(n)$. If $g$ were total and computable with $\nu(g(m))=\mu(m)$, then $m\in K$ exactly if $g(m)$ is odd. So $K$ would be decidable, which is false. $\blacksquare$
+source:
+  path: docs/proposals/levels/units/15-computation.yaml
+  original: true
+references: []
+solves: x.logic.machines.translate-back
+requires:
+- atom: logic.diagonal.computable
+  capability: apply
+  reason: A search that always ends gives a total computable function.
+- atom: logic.diagonal.halting
+  capability: apply
+  reason: It gives a set that is not decidable, whose members cannot be told from the others.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: If $\mu$ is bijective, then for each $m$ there is a least $n$ with $h(n)=m$, and $g(m)=n$ defines a total
+    computable function with $\nu(g(m))=\mu(m)$.
+  title: The way back by a search
+- id: s2
+  output: There are surjective maps $\nu,\mu:\mathbb N\to\{0,1\}$ with a computable translation $h$ in the one direction
+    and none in the other.
+  title: Many names for two things

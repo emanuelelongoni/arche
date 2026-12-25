@@ -1,7 +1,7 @@
 title: How little a machine needs
 question: How little must a machine be able to do in order to compute everything?
 answer: >-
-  Add one, take one away unless there is nothing, and go on to the line that belongs to the case. That is enough, and two registers are enough, if the input is written in a suitable form. With one register the machine can only find out remainders, apart from finitely many exceptions. All waiting in a program can be put into one single search. The price for so little is time. Even whether a number is even cannot be found out in fewer steps than the number says. And no way of computing in which every program is sure to stop can contain all computable functions that have a value everywhere.
+  Add one, take one away unless there is nothing, and go on to the line that belongs to the case. That is enough, and two registers are enough, if the input is written in a suitable form. With one register the machine can only find out remainders, apart from finitely many exceptions. All waiting in a program can be put into one single search. The price for so little is time. Even whether a number is even cannot be found out in fewer steps than the number says. And a list of programs that all stop is never complete, if the whole list can be run by a program.
 belongs: >-
   A reading belongs if it asks what a machine is once it is seen through its steps, how one machine does the work of another, or what is lost if a machine can do less. Machines that only read and have finitely many states belong to finite memory. Questions that no program answers belong to the next inquiry, and good methods with their costs to the one on algorithms.
 readings:
@@ -11,7 +11,7 @@ readings:
     answer: >-
       If its memory has a bound that is known, yes. There is then a time after which a run that still goes on never stops, because it has been in the same configuration twice. Without a bound watching is not enough. A run may go on for ever and never return to anything.
     opening: >-
-      Halve a number if it is even, and take three times the number and one more if it is odd. Stop at $1$. From $6$ this takes $8$ steps. From $27$ it climbs to $9232$ and takes $111$ steps. Does it stop from every number? Nobody knows, although each step is easy.
+      Halve a number if it is even, and take three times the number and one more if it is odd. Stop at $1$. A machine with a sheet of instructions could do this. From $6$ it takes $8$ steps. From $27$ it climbs to $9232$ and takes $111$ steps. Does it stop from every number? Nobody knows, although each step is easy.
     able:
       - say what a configuration must contain, and turn a rule into a system with configurations and steps
       - give a time after which a run with bounded memory can be given up
@@ -28,18 +28,18 @@ readings:
       refutes: [logic.machines.false-no-repeat]
     leads:
       little-machine/what-one-register-tells: The simplest machine with a memory that has no bound.
-      fixed/what-eigenvalues-promise: A system with a step that is defined everywhere is what dynamics studies. There one asks where a run goes, since it never stops.
+      fixed/what-eigenvalues-promise: Dynamics studies systems whose step is defined everywhere, and systems with continuous time in place of steps. There nothing stops, and one asks where a run goes.
       cycles/how-permutation-cut-into-cycles: If the step of a finite system is a bijection, every run comes back to its beginning, and the picture has cycles without tails.
     note: >-
-      Introduce the register machine here, with two lines that empty $R_1$ into $R_2$, and draw the configurations as dots with at most one arrow out of each. The wrong turn is to watch only the registers. In a run of the two lines the contents may be the same in two different lines, and the run still stops. The second wrong turn is the refuted claim, that a run without repetition must stop. It breaks where the proof counts configurations, since one line that adds one has infinitely many. Say plainly that the question of the opening is the problem of Collatz and is open. Close with x.logic.machines.reversible, where the house is the picture to draw.
+      Introduce the register machine here. A register is a heap of pebbles, a line says to add one or to take one away, and it names the next line, with a second one for the case that the heap is empty. The last line says stop. Empty $R_1$ into $R_2$ with two such lines, and draw the configurations as dots with at most one arrow out of each. The wrong turn is to watch only the registers. In a run of the two lines the contents may be the same in two different lines, and the run still stops. The second wrong turn is the refuted claim, that a run without repetition must stop. It breaks where the proof counts configurations, since one line that adds one has infinitely many. Say plainly that the question of the opening is the problem of Collatz and is open. Close with x.logic.machines.reversible, where the house is the picture to draw.
 
   - id: what-one-register-tells
     question: What can a machine with one register find out?
     role: spine
     answer: >-
-      Only remainders, with finitely many exceptions. As long as the register is not empty, the machine does not notice how much is in it, so it runs through its lines in an order that is the same for every large number. This order goes round in a cycle. So it stops exactly for the numbers of an eventually periodic set, and each such set belongs to some machine.
+      Only remainders, with finitely many exceptions. As long as the register is not empty, the machine does not notice how much is in it, so it runs through its lines in an order that is the same for every large number. This order comes to the end or goes round in a cycle. So it stops exactly for the numbers of an eventually periodic set, and each such set belongs to some machine.
     opening: >-
-      You have a bag of pebbles and a list of instructions with as many lines as you like. You may put a pebble in, take one out, and notice when the bag is empty. Whether the number of pebbles is divisible by $7$ is easy to find out. Whether it is a power of two you will never find out, even with a million lines. With a second bag eight lines and a line that says stop are enough.
+      You have one bag of pebbles and a sheet of instructions with as many lines as you like. A line lets you put a pebble in, or take one out and notice if there is none, and says which line comes next. Can you find out whether the number of pebbles is divisible by $7$? Can you find out whether it is a power of two, if you may use a million lines?
     able:
       - write a machine with one register for a set given by remainders and exceptions
       - decide whether a set of numbers is eventually periodic
@@ -53,10 +53,10 @@ readings:
       examples: [logic.machines.eg-power-of-two]
     leads:
       little-machine/what-can-be-built: Two registers reach the powers of two. What do more registers reach?
-      finite-memory/what-out-reach: Write $x$ as a row of $x$ equal letters. A theorem says that finite automata recognise the same sets of rows, so one register that may count is worth no more there than finitely many states.
+      finite-memory/what-out-reach: Write $x$ as a row of $x$ equal letters. Finite automata recognise the same sets of rows, which the page there proves with the lengths of its words. So one register that may count is worth no more there than finitely many states.
       series-memory/what-recurrence-knows: A set is eventually periodic exactly if the series $\sum_{x\in S}X^x$ is a quotient of two polynomials whose denominator is $1-X^d$ for some $d\ge1$.
     note: >-
-      Prove first that the lines before the first empty register do not depend on $x$, and let the reader find the cycle. The case in which the cycle goes down is the heart. Draw height against time, for two starts that differ by the loss $|\delta|$ of one round. The upper path is the lower one with one round more in it, and both meet zero in the same line. The wrong turn is that a machine with a thousand lines can remember a thousand things and so needs only enough lines. It breaks because the lines are fixed before $x$ is chosen. Let the reader run the machine for the powers of two on $12$ and on $8$. Close with x.logic.machines.which-sets.
+      The machine finds out $S$ if it stops exactly for the $x$ in $S$. Prove first that the lines before the first empty register do not depend on $x$. This blind run is a system whose configurations are the lines alone, so the last page applies to it, and the reader finds the cycle. The case in which the cycle goes down is the heart. Draw height against time, for two starts that differ by the loss $|\delta|$ of one round. The upper path is the lower one with one round more in it, and both meet zero in the same line. The wrong turn is that a machine with a thousand lines can remember a thousand things and so needs only enough lines. It breaks because the lines are fixed before $x$ is chosen. For the converse draw a tail of $N$ lines that leads into a ring of $d$ lines, with an exit from each. Give the machine for the powers of two at the end, as the surprise that a second bag brings with only eight lines and a stop, and let the reader run it on $12$ and on $8$. Do not use the squares as an example, since the closing problem does. It also uses that there are infinitely many primes. Close with x.logic.machines.which-sets.
 
   - id: what-can-be-built
     question: What can be built from adding and subtracting one?
@@ -64,7 +64,7 @@ readings:
     answer: >-
       Every function that can be computed at all, in the sense of the usual definition. Addition is a loop, multiplication a loop of loops, and so on. In the other direction each register machine can be written with a single search, for the time at which it stops. Everything else is done by recursion, where one knows in advance how long it takes.
     opening: >-
-      You can read a register only by emptying it. How do you copy a number? If you pour $R_1$ into $R_2$ it has only moved. Pour it into $R_2$ and $R_3$ at once, and then $R_3$ back into $R_1$.
+      You can read a register only by emptying it. How do you copy a number? If you pour $R_1$ into $R_2$ it has only moved. And if you cannot even copy, how do you multiply?
     able:
       - write register machines for sum, copy and product
       - join programs so that one does not disturb the other
@@ -83,7 +83,7 @@ readings:
       little-machine/may-it-run-for-ever: The one search may never end. Can one do without it?
       no-procedure/what-universal-machine: The step of a machine can itself be computed. Then one machine can run all others.
     note: >-
-      Do not prove the first theorem in all its cases. Show copy and product, then the loop for primitive recursion and the loop for search, and say what a clean program is. The wrong turn is to put a program inside a loop as it stands. It works in the first round and fails in the second, since it finds what it has left behind in its registers. The second theorem is the surprise. A reader who writes programs believes that loops inside loops are needed. Show how the clock does it, with one step of the machine as one line of a table. The page needs the definition of computable functions only for functions from $\mathbb N^n$ to $\mathbb N$. The last claim of the atom on register machines, about sets that can be listed, is left to the next inquiry. The picture is a table with one row for each time and one column for the line and for each register. Close with x.logic.machines.clock. It uses that Ackermann's function is not primitive recursive, which the page quotes from logic.diagonal.ackermann.
+      Do not prove the first theorem in all its cases. Copy by pouring $R_1$ into $R_2$ and $R_3$ at once, and then $R_3$ back into $R_1$. Then show the product, the loop for primitive recursion and the loop for search, and say what a clean program is. The wrong turn is to put a program inside a loop as it stands. It works in the first round and fails in the second, since it finds what it has left behind in its registers. The second theorem is the surprise. A reader who writes programs believes that a search inside a search is sometimes needed. Show how the clock does it, with one step of the machine as one line of a table. The page needs the definition of computable functions only for functions from $\mathbb N^n$ to $\mathbb N$. The last claim of the atom on register machines, about sets that can be listed, is left to the next inquiry. The picture is a table with one row for each time and one column for the line and for each register. Close with x.logic.machines.clock. It uses that Ackermann's function is not primitive recursive, which the page quotes from logic.diagonal.ackermann.
 
   - id: what-a-number-remembers
     question: Can a program be a list of fractions?
@@ -93,22 +93,22 @@ readings:
     opening: >-
       Start with $72$ and use the list $\frac56,\frac12,\frac13$. Always take the first fraction that gives a whole number. The run is $72,60,50,25$ and then nothing fits. Since $72=2^3\cdot3^2$ and $25=5^2$, the list has found the smaller one of $3$ and $2$. What is the machine here, and where is its program?
     able:
-      - read a list of fractions as a program, and write lists for sum, minimum, maximum and difference
+      - read a list of fractions as a program, and write lists for sum and minimum
       - turn a register machine into a list of fractions
-      - say why the order of the list matters, and why no fraction may have a line as its own numerator and denominator
+      - say why the order of the list matters, and why a line that returns to itself needs care
     needs:
       little-machine/what-can-be-built: Register machines are what is to be imitated.
+      little-machine/will-it-stop: Systems, runs and final configurations. A list of fractions is a system.
       division/why-one-factorisation: The exponents of the primes are determined by the number, so they can hold the registers.
-    atoms: [logic.machines.simulation, logic.machines.fractions, nt.division.exponents]
+    atoms: [logic.machines.fractions, nt.division.exponents]
     shows:
-      proofs: [logic.machines.simulation.proof, logic.machines.fractions.proof]
+      proofs: [logic.machines.fractions.proof]
       examples: [logic.machines.eg-fractions]
-      refutes: [logic.machines.false-idle-steps]
     leads:
       little-machine/are-two-enough: One number has replaced all the registers. How many registers does one need to multiply it by a fraction?
-      structures/named-operations: The step is carried along a map from one system to another. A map that takes each step to exactly one step is a homomorphism of systems, and a simulation asks for less.
+      undecidable-math/which-sets-equations-describe: There one equation in whole numbers does the work of a register machine. This is a theorem, and again a few large numbers remember the contents of all registers, now for all times at once.
     note: >-
-      Let the reader find what one step of another machine must look like before the word simulation is defined. The wrong turn is a definition that allows a step to become no step. Then everything is simulated by a machine that has stopped, and the page shows it with the refuted claim. The proof that lists of fractions suffice has a trap of its own, and the reader should fall into it. With one prime for each line, a line that adds one and returns to itself gives $\frac{pr}{p}=r$, and this fraction can be used in every line. Two primes for each line, used in turn, repair it. Quote Conway's list of fourteen fractions as an end piece. From $2$ it reaches among the powers of two, after $2$ itself, exactly those with prime exponents, $2^2,2^3,2^5,2^7$ and so on. The source is J. H. Conway, FRACTRAN, in T. M. Cover and B. Gopinath (eds.), Open Problems in Communication and Computation, Springer 1987, pages 4 to 26. The picture is $72$ as a bar of three twos and two threes, and what each fraction does to it. Close with x.logic.machines.fraction-lists.
+      The wrong turn is a trap in the proof, and the reader should fall into it. With one prime for each line, a line that adds one and returns to itself gives $\frac{pr}{p}=r$, and this fraction can be used in every line. Two primes for each line, used in turn, repair it. The proof needs as many different primes as one likes, and the page quotes that there are infinitely many. Show why the order matters with the two fractions of a line that subtracts. If they are exchanged, the test for zero always succeeds. Quote Conway's list as an end piece. It is $\frac{17}{91},\frac{78}{85},\frac{19}{51},\frac{23}{38},\frac{29}{33},\frac{77}{29},\frac{95}{23},\frac{77}{19},\frac1{17},\frac{11}{13},\frac{13}{11},\frac{15}2,\frac17,\frac{55}1$. From $2$ it reaches among the powers of two, after $2$ itself, exactly those with prime exponents, $2^2,2^3,2^5,2^7$ and so on. The source is J. H. Conway, FRACTRAN, in T. M. Cover and B. Gopinath (eds.), Open Problems in Communication and Computation, Springer 1987, pages 4 to 26. The picture is $72$ as a bar of three twos and two threes, and what each fraction does to it. Close with x.logic.machines.fraction-lists.
 
   - id: are-two-enough
     question: Can two registers do the work of a hundred?
@@ -116,38 +116,39 @@ readings:
     answer: >-
       Yes, if the input is written as one number whose prime factors hold the hundred contents. To multiply by a fraction one empties one register into the other and puts in $a$ for every $b$ that are taken out. The remainder is never written down, since the line knows it. From an input that is not prepared two registers cannot do everything.
     opening: >-
-      Two heaps of stones, and a sheet of instructions of the kind "take one from the left heap, and if there is none go to line $7$". Some such sheet does the same work as any computer program, except for speed. Where on two heaps is there room for a whole memory?
+      Two heaps of stones, and a sheet of instructions of the kind "take one from the left heap, and if there is none go to line $7$". The machines of the last pages had as many heaps as they liked. Suppose that all but two are taken away. What is lost?
     able:
       - write a machine with two registers that multiplies by a given fraction, or finds that this is impossible
       - follow a register machine through both translations, for a small example
       - say exactly in which form the input and the result are given
     needs:
-      little-machine/what-a-number-remembers: Simulation, and that lists of fractions do what register machines do.
+      little-machine/what-a-number-remembers: Lists of fractions do what register machines do.
       little-machine/what-one-register-tells: One register is not enough.
-      division/what-remainders-keep: Division with remainder, done by counting rounds.
-    atoms: [logic.machines.two-registers]
+      division/reached-from-two: Division with remainder, done here by counting rounds.
+    atoms: [logic.machines.simulation, logic.machines.two-registers]
     shows:
-      proofs: [logic.machines.two-registers.proof]
+      proofs: [logic.machines.simulation.proof, logic.machines.two-registers.proof]
+      refutes: [logic.machines.false-idle-steps]
     leads:
       little-machine/what-may-count-as-a-step: Two registers are two rows of strokes. What if one writes digits in place of strokes?
-      no-procedure/how-one-unsolvable-question-make: Two registers are so little that other things can imitate them, such as the words of a group. In this way questions about machines become questions about algebra.
+      no-procedure/how-one-unsolvable-question-make: Two registers are so little that many other things can imitate them. In this way questions about machines become questions about words, equations or groups.
+      structures/named-operations: A homomorphism carries one operation to one operation. A simulation is less strict, since one step may become many, and stricter at one point, since ends must become runs that stop. The two are alike, and no theorem joins them here.
     note: >-
-      The page is one construction. Give it as a pump that moves a bar of length $n$ to and fro. Do $\frac32$ on $8$, and $\frac35$ on $8$, where it fails and has to give back $8$. The wrong turn is the conclusion that two registers compute every computable function of $x$. Someone has to turn $x$ into $2^x$ first, and by a theorem of Schroeppel two registers cannot do this. Quote it with its source, R. Schroeppel, A Two Counter Machine Cannot Calculate $2^N$, MIT Artificial Intelligence Laboratory. J. M. Barzdin found it independently. Say that the fractions must be in lowest terms, with $\frac24$ on the number $2$ as the reason. The picture shows the bar with its rounds of $b$ and the rest that is left over. Let the reader say how large the numbers become. A register with $x$ in it has become a factor $2^x$, so this is a theorem about what is possible and not about what is practical. Close with a machine that adds, translated by hand into $\frac32$ and then into five or six lines.
+      The page is one construction. Say first what must be shown, and let the reader find when one machine does the work of another. A definition that allows a step to become no step is the first wrong turn. Then everything is simulated by a machine that has stopped, as the refuted claim shows. After this give the construction as a pump that moves a bar of length $n$ to and fro. Do $\frac32$ on $8$, and $\frac35$ on $8$, where it fails and has to give back $8$. The second wrong turn is the conclusion that two registers compute every computable function of $x$. Someone has to turn $x$ into $2^x$ first, and by a theorem of Schroeppel two registers cannot do this. Quote it with its source, R. Schroeppel, A Two Counter Machine Cannot Calculate $2^N$, MIT Artificial Intelligence Laboratory. J. M. Barzdin found it independently. Say that the fractions must be in lowest terms, with $\frac24$ on the number $2$ as the reason. The picture shows the bar with its rounds of $b$ and the rest that is left over. Let the reader say how large the numbers become. A register with $x$ in it has become a factor $2^x$, so this is a theorem about what is possible and not about what is practical. Close with the list $\frac32$, for which the construction gives a machine of thirteen lines and a stop. The reader writes it down and runs it on $4$. Tell the reader at the end why the inquiry goes on. We know now how little is enough, and not yet what this little has in common with other machines, what it costs, and what it can never do.
 
   - id: what-may-count-as-a-step
     question: What may count as one step?
     role: spine
     answer: >-
-      Something that looks at a bounded part of the configuration and changes a bounded part, by a finite table. This is a demand and not a theorem. What is a theorem is that two very different ways to meet it are equally strong. Strokes on a tape hold two registers, and a tape with digits is two numbers that touch at the head.
+      Something that looks at a bounded part of the configuration and changes a bounded part, by a finite table. This is a demand and not a theorem. The part is bounded when the configuration is written out in cells or in strokes. What is a theorem is that two very different ways to meet the demand can imitate each other, if the input is written in a suitable form. Strokes on a tape hold two registers, and a tape with digits is two numbers that touch at the head.
     opening: >-
-      Write $314\,\underline{1}\,592$ on a strip of paper, with the head on the marked digit. To move the head to the right, append this digit to the number on the left, and take the first digit away from the row on the right. If the right part is read from its far end, as $295$, both are arithmetic. One is $10\cdot314+1$, the other is $295$ divided by ten, and the remainder $5$ is the new digit under the head.
+      Someone who calculates with pencil and paper reads and writes digits and looks to the left and to the right. Our machines take pebbles from heaps. Is this the same activity? Write $314\,\underline{1}\,592$ on a strip of paper, with the head on the marked digit. What happens to the numbers on its two sides when the head moves by one place?
     able:
       - write a small table for a machine with a tape, and follow it
       - carry out a move of the head as a multiplication and a division with remainder
       - explain which rules may not count as a step, and why
     needs:
-      little-machine/are-two-enough: Two registers are enough, and loops that multiply and divide by a fixed number.
-      little-machine/what-a-number-remembers: What it means that one machine simulates another.
+      little-machine/are-two-enough: Simulation, and loops that multiply and divide by a fixed number.
     helps:
       approximations/digits-to-the-left: Numbers written with infinitely many digits to the left. Here all but finitely many digits are zero.
     atoms: [logic.machines.tape-and-registers]
@@ -156,62 +157,10 @@ readings:
       proofs: [logic.machines.tape-and-registers.proof]
     leads:
       finite-memory/why-guessing-not-necessary: Take away the right to write and to turn back, and only finitely many states are left as a memory.
-      little-machine/what-does-little-cost: The same functions can be computed. Do they cost the same?
+      little-machine/what-does-little-cost: Each kind of machine can do the work of the other. Does it cost the same?
       hard/what-more-time-space-buy: On a tape one can count cells as well as steps, and ask what more of each would buy.
     note: >-
-      Begin with the wrong turn. A system may have any partial map as its step. Then let the step send $x$ to $f(x)$ and stop there, and every function is computed in one step. So the word system does not say what a machine is, and something must be demanded. Say that the demand made here goes back to Turing, that Church's thesis claims that nothing which deserves the name procedure is left out, and that this claim cannot be a theorem, since "procedure" has no definition in it. The evidence is that all proposals so far compute the same functions. Two of them are compared here in full. The simulation with strokes is easy and worth walking through by hand. In the other direction let the reader do the two moves of the opening before the general rule. With the earlier pages the circle closes. Registers become fractions, fractions two registers, two registers a tape, and a tape three registers. In this circle the input is written in a new form at some places, and the page says at which. The picture is the strip, cut at the head and folded so that the two halves lie side by side as two stacks of digits.
-
-  - id: may-it-run-for-ever
-    question: Why must a program be allowed to run for ever?
-    role: spine
-    answer: >-
-      Because a list of programs that all stop is never complete, as soon as the list can be run. Go down the diagonal, let the $n$-th program work on the number $n$, and add one. This is again a function with a value everywhere, it can be computed, and no program in the list computes it. A complete list escapes only since some of its programs do not stop on their own number.
-    opening: >-
-      Somebody sells a programming language in which every program is guaranteed to stop. The interpreter, which runs any given program of this language, stops every time too. Can one write the interpreter in the language itself?
-    able:
-      - find a computable function that a given list of total functions misses
-      - say where the argument fails for partial functions, and what follows instead
-      - explain why adding the missing function to the list does not help
-    needs:
-      little-machine/what-can-be-built: Computable partial functions, and the search that may not end.
-    helps:
-      numbers/filling-the-gaps: There the same diagonal shows that no list contains all real numbers, if the page shows it.
-    atoms: [logic.machines.total-language]
-    shows:
-      proofs: [logic.machines.total-language.proof]
-    leads:
-      little-machine/do-names-matter: The programs were numbered here. Does the choice of the numbers matter?
-      no-procedure/what-universal-machine: There is a list of all partial functions that can be run. So on its diagonal some program does not stop, and one asks if this can be known in advance.
-      one-argument/what-program-not-know-about: Cantor's argument on lists of sets has the same form. One theorem contains both.
-    note: >-
-      The answer to the opening is no, if the language can add one and use an input twice, and the reader should find it alone with a table of values. The wrong turn is to repair the list by adding the new function, and x.logic.machines.repair follows it to the end. Do not speak of a paradox. Write out what the equation $d=F_e$ says at the place $e$ for a partial $F$. It says $F(e,e)+1=F(e,e)$, and for a value that does not exist this is no contradiction, since both sides are undefined. This is where partial functions earn their place. The picture is the table with a hole on the diagonal exactly where the row of $d$ crosses it.
-
-  - id: do-names-matter
-    question: Does it matter how a question is written down?
-    role: spine
-    answer: >-
-      Not if there are programs that translate between the two ways of writing in both directions. Then the same questions can be decided. Without such programs it matters completely. The programs can be numbered so that those that stop on their own old number get the even new numbers, and a question that no program answers is then answered by the last digit.
-    opening: >-
-      A machine gets numbers, and we want to ask it about graphs, words and programs. So somebody has to number them first. Suppose this person gives the even numbers to the programs of one kind and the odd numbers to all others. Has the machine found out anything if it looks at the last digit?
-    able:
-      - show that two ways of numbering are equally good by giving both translations
-      - turn a translation in one direction into a statement about which questions can be decided
-      - say what is meant when one speaks of a decidable question about things that are not numbers
-    needs:
-      little-machine/may-it-run-for-ever: Lists of functions and the diagonal, from which the page gets a set that is not decidable.
-      maps/there-and-back: The inverse image of a set under a map.
-    helps:
-      sentences/language: Formulas are among the things that get numbers later.
-    atoms: [logic.machines.naming]
-    shows:
-      proofs: [logic.machines.naming.proof]
-      refutes: [logic.machines.false-naming]
-    leads:
-      no-procedure/how-one-unsolvable-question-make: A translation in one direction carries an unanswerable question to another one.
-      hard/what-mean-reduce-one-problem: The same translation, with a bound on its time, compares problems by how hard they are.
-      numbers/pairs-as-numbers: A fraction has many names $\frac ab$. There one asks which operations do not depend on the name, and here which questions stay decidable.
-    note: >-
-      The page needs one set that is not decidable. It can have it without the halting problem. The programs that compute a function with values only $0$ and $1$ can be written in a list, though not by a program, and the diagonal gives a set that none of them decides. Part (a) of logic.machines.total-language has this form. The atom that refutes the claim uses the set $K$ of the halting problem, and the page says that this set follows in the next inquiry. The wrong turn is the refuted claim, that being decidable belongs to the set of things alone. It breaks where the proof composes with the translation, which exists as a map but not as a program. Let the reader check numbers written in base two and in base ten, where the translations are programs. The names may repeat, so one thing can have many. The picture has one cloud of things with two rows of numbers, and arrows between the rows.
+      Begin with the wrong turn. A system may have any partial map as its step. Take pairs $(x,0)$ and $(y,1)$, let the step send $(x,0)$ to $(f(x),1)$, and let all $(y,1)$ be final. Then every function is computed in one step. So the word system does not say what a machine is, and something must be demanded. Say that the demand made here goes back to Turing, that Church's thesis claims that nothing which deserves the name procedure is left out, and that this claim cannot be a theorem, since "procedure" has no definition in it. The source is A. M. Turing, On computable numbers, with an application to the Entscheidungsproblem, Proceedings of the London Mathematical Society 42, 1936. The main proof of the page is part (b), from the tape to registers. Let the reader first do the move of the opening. To the right, $314$ becomes $10\cdot314+1$. The other part is read from its far end, as $295$, so that the digit next to the head is the last one. It is divided by ten, and the remainder $5$ is the new digit under the head. The way with strokes takes one paragraph and a walk by hand. A figure in the margin closes the circle of the earlier pages. Registers become fractions, fractions two registers, two registers a tape, and a tape three registers. In this circle the input is written in a new form at some places, and the page says at which. The picture is the strip, cut at the head and folded so that the two halves lie side by side as two stacks of digits. Close with x.logic.machines.add-one, and use another table as the example of the page.
 
   - id: what-does-little-cost
     question: What does it cost to be so simple?
@@ -219,7 +168,7 @@ readings:
     answer: >-
       Time. A register machine that stops within $x$ steps never finds its first register empty, if this contains $x$, so it treats $x$ and $x+1$ alike. To find out whether $x$ is even it therefore needs more than $x$ steps. For a number with thirty digits this is hopeless, and one who reads the digits looks at a single one.
     opening: >-
-      Is $700\,000\,000\,000\,000\,000\,000\,000\,000\,001$ odd? You have seen it at once. A register machine that holds this number in a register needs more than $10^{29}$ steps, whoever writes its program.
+      Is $700\,000\,000\,000\,000\,000\,000\,000\,000\,001$ odd? You have seen it at once. A register machine that gets the number in a register and gives the right answer for every number needs more than $10^{29}$ steps here, whoever writes its program. How can one know this about programs that nobody has written yet?
     able:
       - prove a lower bound for the time of every register machine with a given task
       - tell the size of a number from the length of its name
@@ -242,9 +191,9 @@ readings:
     question: What does it cost to count?
     role: tangent
     answer: >-
-      Less than two digits for each step, if one takes all steps together. A single step can change all digits, as from $999\,999$ to $1\,000\,000$. But such a step has been prepared by many short ones. The sum of the digits keeps the account. Each step puts at most one into it, and a long step takes much out of it.
+      Less than two digits for each step, if one takes all steps together. A single step can change all digits, as from $999$ to $1000$. But such a step has been prepared by many short ones. The sum of the digits keeps the account. Each step puts at most one into it, and a long step takes much out of it.
     opening: >-
-      The odometer of an old car goes from $000\,000$ to $999\,999$. How often does one of its wheels move, all wheels together? Six wheels and a million steps would allow almost six million moves. It is $1\,111\,104$.
+      The odometer of an old car goes from $000\,000$ to $999\,999$. How often does one of its wheels move, all wheels together? Six wheels and a million steps would allow almost six million moves. Guess before you read on.
     able:
       - bound the cost of a long run although single steps are expensive
       - find a quantity that grows in the cheap steps and is spent in the expensive ones
@@ -261,4 +210,57 @@ readings:
       algorithms/what-shortest-way: The structure that keeps classes in a forest is judged in the same way, by all its operations together.
       primes-first/what-binomial-coefficient-know-about: For a prime base $p$ the zeros at the ends of $1,\ldots,n$ count the factors $p$ in $n!$. So the same sum proves Legendre's formula.
     note: >-
-      The wrong turn is the worst case times the number of steps. The reader can also count wheel by wheel, since the last wheel moves $n$ times, the one before $\lfloor n/10\rfloor$ times and so on. Show this first, and then the account, which teaches more, because it still works where one cannot count each wheel. The picture is the sum of the digits as a saw, rising by one and falling by nine for each wheel that goes back to zero. Close with x.logic.machines.odometer. Its second part shows that the account fails if one may also go down.
+      The number is $1\,111\,104$. The wrong turn is the worst case times the number of steps. The reader can also count wheel by wheel, since the last wheel moves $n$ times, the one before $\lfloor n/10\rfloor$ times and so on. Show this first, and then the account, which teaches more, because it still works where one cannot count each wheel. The picture is the sum of the digits as a saw, rising by one and falling by nine for each wheel that goes back to zero. Close with x.logic.machines.odometer. Its second part shows that the account fails if one may also go down.
+
+  - id: may-it-run-for-ever
+    question: Why must a program be allowed to run for ever?
+    role: spine
+    answer: >-
+      Because a list of programs that all stop is never complete, as soon as the list can be run. Programs are texts, so they can be numbered. Go down the diagonal, let the $n$-th program work on the number $n$, and add one. This is again a function with a value everywhere, it can be computed, and no program in the list computes it. A complete list escapes only since some of its programs do not stop on their own number.
+    opening: >-
+      Somebody sells a programming language in which every program is guaranteed to stop. The interpreter, which runs any given program of this language, stops every time too. Can one write the interpreter in the language itself?
+    able:
+      - find a computable function that a given list of total functions misses
+      - say where the argument fails for partial functions, and what follows instead
+      - explain why adding the missing function to the list does not help
+    needs:
+      little-machine/what-can-be-built: Computable partial functions, and the search that may not end.
+    helps:
+      sizes/what-always-larger: There the diagonal shows that no list contains all sets of numbers.
+    atoms: [logic.machines.total-language]
+    shows:
+      proofs: [logic.machines.total-language.proof]
+    leads:
+      little-machine/do-names-matter: The programs were numbered here. Does the choice of the numbers matter?
+      no-procedure/what-universal-machine: There is a list of all partial functions that can be run. So on its diagonal some program does not stop, and one asks if this can be known in advance.
+      one-argument/what-program-not-know-about: The halting problem, and two sets that no program can separate, come from the same diagonal.
+    note: >-
+      The answer to the opening is no, if the language can put programs together, add one and use an input twice, and the reader should find it alone with a table of values. The wrong turn is to repair the list by adding the new function, and x.logic.machines.repair follows it to the end. Say in one sentence how programs become numbers. They are finite texts, and one orders them by length and then by the alphabet. The next page asks whether this choice matters. Do not speak of a paradox. Write out what the equation $d=F_e$ says at the place $e$ for a partial $F$. It says $F(e,e)+1=F(e,e)$, and for a value that does not exist this is no contradiction, since both sides are undefined. This is where partial functions earn their place. The picture is the table with a hole on the diagonal exactly where the row of $d$ crosses it.
+
+  - id: do-names-matter
+    question: Does it matter how a question is written down?
+    role: spine
+    answer: >-
+      Not if there are programs that translate between the two ways of writing in both directions. Then the same questions can be decided. Without such programs it can matter completely. The programs can be numbered so that those that stop on their own old number get the even new numbers, and a question that no program answers is then answered by the last digit.
+    opening: >-
+      A machine gets numbers, and we want to ask it about graphs, words and programs. So somebody has to number them first. Suppose this person gives the even numbers to the programs that stop when they are given their own old number, and the odd numbers to all others. Has the machine found out anything if it looks at the last digit?
+    able:
+      - show that two ways of numbering are equally good by giving both translations
+      - turn a translation in one direction into a statement about which questions can be decided
+      - say what is meant when one speaks of a decidable question about things that are not numbers
+    needs:
+      little-machine/may-it-run-for-ever: The numbered list of all programs, and the diagonal.
+      little-machine/what-can-be-built: Composition and search, which make new programs from old ones.
+      maps/there-and-back: The inverse image of a set under a map.
+    helps:
+      sentences/language: Formulas are among the things that get numbers later.
+    atoms: [logic.machines.naming]
+    shows:
+      proofs: [logic.machines.naming.proof]
+      refutes: [logic.machines.false-naming]
+    leads:
+      no-procedure/how-one-unsolvable-question-make: A translation in one direction carries a question that no program answers to another one.
+      hard/what-mean-reduce-one-problem: The same translation, with a bound on its time, compares problems by how hard they are.
+      numbers/pairs-as-numbers: A fraction has many names $\frac ab$. There one asks which operations do not depend on the name, and here which questions stay decidable.
+    note: >-
+      The page needs one set that is not decidable, and it proves this for the set $K$ of the programs that stop on their own number, in four lines. If $K$ were decidable, a search would give a program that stops on $n$ exactly if $n$ is not in $K$. Let $e$ be its number. Then $e$ is in $K$ exactly if $e$ is not in $K$. This needs the numbered list, but no machine that runs all others. The next inquiry begins there and says what the fact means. The wrong turn is the refuted claim, that being decidable belongs to the set of things alone. It breaks where the proof composes with the translation, which exists as a map but not as a program. Let the reader check numbers written in base two and in base ten, where the translations are programs. The names may repeat, so one thing can have many. The picture has one cloud of things with two rows of numbers, and arrows between the rows. Close with x.logic.machines.translate-back.

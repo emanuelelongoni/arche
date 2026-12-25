@@ -1,0 +1,61 @@
+# The mathematics that the reading states in its own prose and that no atom holds, with its certificates (R16).
+- id: m1
+  place: '"Adding up steps" and the first pause'
+  claim: >-
+    For a continuous function f on a path the integral along the reversed path is the negative of the integral. On the straight way from u to v the integral of z-bar
+    is (v - u)(u-bar + v-bar)/2. For the closed path 0, 4, 3i, 0 the three sides give 8, -7/2 + 12i and -9/2.
+  lean:
+    path: lean/Arche/Developments/RoundTrip/Claim1.lean
+    declaration: Arche.Developments.RoundTrip.Claim1.certificate
+    scope: To be written.
+    status: open
+- id: m2
+  place: '"Very many small triangles"'
+  claim: >-
+    Let f(z) = c + a(z - z0) + rho(z) be continuous on a triangle that contains z0, with |rho(z)| <= eps |z - z0| there. Then the integral round it is at most eps
+    d l in absolute value, where d is its diameter and l its circumference.
+  lean:
+    path: lean/Arche/Developments/RoundTrip/Claim2.lean
+    declaration: Arche.Developments.RoundTrip.Claim2.certificate
+    scope: To be written.
+    status: open
+- id: m3
+  place: '"Follow the worst part", last pause: "At most six of them contain p"'
+  claim: >-
+    Cut a triangle that is not degenerate n times into four through the midpoints of the sides. Every point of the plane lies in at most six of the 4^n closed triangles.
+  lean:
+    path: lean/Arche/Developments/RoundTrip/Claim3.lean
+    declaration: Arche.Developments.RoundTrip.Claim3.certificate
+    scope: To be written.
+    status: open
+- id: m4
+  place: '"A hole"'
+  claim: >-
+    The integral of 1/z once counterclockwise round |z| = r is 2 pi i for every r > 0, and that of z-bar is 2 pi i r^2. There is no function F on the plane without
+    0 with F' = 1/z, and on every open disc that does not contain 0 there is one, which can be chosen with e^F(z) = z.
+  lean:
+    path: lean/Arche/Developments/RoundTrip/Claim4.lean
+    declaration: Arche.Developments.RoundTrip.Claim4.certificate
+    scope: To be written.
+    status: open
+- id: m5
+  place: Problem "A function that measures area"
+  claim: >-
+    Let D be an open disc. A continuous function f on D gives round every triangle in D, counterclockwise, the area of the triangle if and only if f(z) = z-bar/(2i)
+    + F'(z) with a holomorphic function F on D whose derivative is continuous.
+  lean:
+    path: lean/Arche/Developments/RoundTrip/Claim5.lean
+    declaration: Arche.Developments.RoundTrip.Claim5.certificate
+    scope: To be written.
+    status: open
+- id: m6
+  place: Problem "Work and outflow"
+  claim: >-
+    For real p, q, x, y the number (p - iq)(x + iy) has the real part px + qy and the imaginary part py - qx, and (y, -x) is (x, y) after a quarter turn to the right.
+    Round a counterclockwise triangle of area S the integral of the conjugate of v is 2iS for v(z) = z and 2S for v(z) = iz. If the conjugate of v is holomorphic
+    on a disc, its integral along every closed path in the disc is 0. For v(z) = z/|z|^2 the conjugate of v is 1/z.
+  lean:
+    path: lean/Arche/Developments/RoundTrip/Claim6.lean
+    declaration: Arche.Developments.RoundTrip.Claim6.certificate
+    scope: To be written.
+    status: open

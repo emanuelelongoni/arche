@@ -1,0 +1,207 @@
+owner: dev.ana.complex.cauchy-formula.four-points
+piles:
+- name: corners
+  title: What the corners know
+  show: 2
+  place: after the formula with the bracket
+  note: '*Which powers do the points confuse?* Powers of $z$ that have the same values at all the corners cannot be told
+    apart there. All others average to nothing against each other.'
+  items:
+  - id: dev.ana.complex.cauchy-formula.four-points/four-values
+    marks: {purpose: read-coefficients-off-a-polygon, capability: apply, about: [ana.plane.roots-of-unity], needs: [], world: polynomials,
+      load: 2, belief: One must solve four equations to find one coefficient.}
+    form: numbers
+    question: A polynomial $p(z) = c_0 + c_1z + c_2z^2 + c_3z^3$ has at the points $1$, $i$, $-1$, $-i$, in this order,
+      the values $2$, $4$, $6$, $8$. Find $c_0$ and $c_2$.
+    rows:
+    - $c_0$
+    - $c_2$
+    answer:
+    - 5
+    - -1
+    explanation: At each of the four points $\omega$ the average of $\omega^k$ is $0$ for $k$ not divisible by $4$. So $c_0$
+      is the average of the values, $5$. And $c_2$ is the average of $p(\omega)\omega^{-2}$. The numbers $\omega^{-2}$ are
+      $1, -1, 1, -1$. So $c_2 = \frac{2 - 4 + 6 - 8}4 = -1$.
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/FourPoints.lean
+      declaration: Arche.Drills.Items.FourPoints.four_values
+      scope: To be written.
+  - id: dev.ana.complex.cauchy-formula.four-points/too-few-points
+    marks: {purpose: average-over-a-polygon, capability: apply, about: [ana.plane.roots-of-unity], needs: [], world: polynomials,
+      load: 2, belief: The average over the corners is always the value in the centre.}
+    form: numbers
+    question: Take the average of the values of $z^4 - z + 2$ at the $n$ complex numbers $z$ with $z^n = 1$. What is it
+      for $n = 4$, and what for $n = 5$?
+    rows:
+    - $n = 4$
+    - $n = 5$
+    answer:
+    - 3
+    - 2
+    explanation: For $n = 4$ all points satisfy $z^4 = 1$, so the first term contributes $1$. The average of $z$ is $0$.
+      Together $1 - 0 + 2 = 3$. For $n = 5$ the average of $z^4$ is $0$, too, and only $2$ remains. This is the value at
+      $0$.
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/FourPoints.lean
+      declaration: Arche.Drills.Items.FourPoints.too_few_points
+      scope: To be written.
+- name: formula
+  title: Read off, do not calculate
+  show: 2
+  place: after Cauchy's formula
+  note: '*Where does the denominator vanish?* If this point lies inside the circle, the integral reads off a value there.
+    If it lies outside, the whole integrand is holomorphic on a disc that contains the circle.'
+  items:
+  - id: dev.ana.complex.cauchy-formula.four-points/inside-or-outside
+    marks: {purpose: use-cauchys-formula, capability: apply, about: [ana.complex.cauchy-formula], needs: [], world: the
+        plane, load: 2, belief: Every such integral gives the value of the numerator at the zero of the denominator.}
+    form: numbers
+    question: Calculate these three numbers. Each integral goes once round the circle $|w| = 2$, counterclockwise.
+    rows:
+    - $\displaystyle\frac1{2\pi i}\int\frac{w^2}{w - 1}\,dw$
+    - $\displaystyle\frac1{2\pi i}\int\frac{w^2}{w - 3}\,dw$
+    - $\displaystyle\frac1{2\pi i}\int\frac{e^w}w\,dw$
+    answer:
+    - 1
+    - 0
+    - 1
+    explanation: In the first integral read off $w^2$ at the point $1$, which lies inside. In the second the point $3$ lies
+      outside, so $\frac{w^2}{w - 3}$ is holomorphic for $|w| < 3$, and the closed path gives $0$. In the third read off
+      $e^w$ at $0$.
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/FourPoints.lean
+      declaration: Arche.Drills.Items.FourPoints.inside_or_outside
+      scope: To be written.
+  - id: dev.ana.complex.cauchy-formula.four-points/two-averages
+    marks: {purpose: average-over-a-circle, capability: apply, about: [ana.complex.cauchy-formula], needs: [], world: the
+        plane, load: 1, belief: The average depends on the radius.}
+    form: numbers
+    question: Find the average of $e^w$ over the circle $|w| = 5$, that is $\frac1{2\pi}\int_0^{2\pi}e^{w(t)}dt$ with $w(t)
+      = 5e^{it}$. And find in the same sense the average of $w^2 + 3$ over the circle with the centre $1$ and the radius
+      $2$.
+    rows:
+    - $e^w$
+    - $w^2 + 3$
+    answer:
+    - 1
+    - 4
+    explanation: 'Both functions are holomorphic on the whole plane. So the average over a circle is the value in the centre:
+      $e^0 = 1$, and $1^2 + 3 = 4$.'
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/FourPoints.lean
+      declaration: Arche.Drills.Items.FourPoints.two_averages
+      scope: To be written.
+- name: series
+  title: How far, and which
+  show: 4
+  place: after the section on limits
+  note: '*Do not look at the coefficients.* Look for the place where the function breaks down. For questions about borders
+    and limits look for an integral that is $0$ for every holomorphic function.'
+  items:
+  - id: dev.ana.complex.cauchy-formula.four-points/how-far-does-it-converge
+    marks: {purpose: read-off-a-radius, capability: apply, about: [ana.complex.analytic], needs: [], world: power series,
+      load: 2, belief: A function without a gap on the real line has a series that converges on the whole line.}
+    form: numbers
+    question: Each of these functions is written as a power series $a_0 + a_1(z - a) + a_2(z - a)^2 + \cdots$ around the
+      point $a$. What is the radius of convergence?
+    rows:
+    - $\frac1{z^2 + 9}$ around $a = 0$
+    - $\frac1{z^2 + 9}$ around $a = 4$
+    - $\frac{e^z}{z - 2}$ around $a = -1$
+    answer:
+    - 3
+    - 5
+    - 3
+    explanation: The first function breaks down at $3i$ and $-3i$. From $0$ both have the distance $3$, from $4$ they have
+      the distance $\sqrt{16 + 9} = 5$. The last function breaks down only at $2$, at the distance $3$ from $-1$. In each
+      case the function is holomorphic up to there and not bounded near that point, so the radius is exactly this distance.
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/FourPoints.lean
+      declaration: Arche.Drills.Items.FourPoints.how_far_does_it_converge
+      scope: To be written.
+  - id: dev.ana.complex.cauchy-formula.four-points/bound-the-derivatives
+    marks: {purpose: bound-coefficients, capability: apply, about: [ana.complex.analytic], needs: [], world: power series,
+      load: 2, belief: The second derivative at zero is the second coefficient.}
+    form: numbers
+    question: A function $f$ is holomorphic on the whole plane, and $|f(z)| \le 6$ for all $z$ with $|z| = 2$. Which bounds
+      for $|f'(0)|$ and for $|f''(0)|$ follow from $|a_k| \le \frac M{r^k}$, where $a_k$ are the coefficients of the series
+      around $0$?
+    rows:
+    - $|f'(0)|$
+    - $|f''(0)|$
+    answer:
+    - 3
+    - 3
+    explanation: $|a_1| \le \frac62 = 3$, and $f'(0) = a_1$. Further $|a_2| \le \frac64 = \frac32$, and $f''(0) = 2a_2$.
+      So $|f''(0)| \le 3$.
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/FourPoints.lean
+      declaration: Arche.Drills.Items.FourPoints.bound_the_derivatives
+      scope: To be written.
+  - id: dev.ana.complex.cauchy-formula.four-points/which-borders
+    marks: {purpose: recognise-border-values, capability: recognise, about: [ana.plane.false-boundary], needs: [], world: the
+        circle, load: 3, belief: Every continuous function on the circle continues inside to a holomorphic one.}
+    form: choice
+    many: true
+    question: For which of these functions $g$ on the circle $|w| = 1$ is there a function $F$ that is continuous for $|z|
+      \le 1$, holomorphic for $|z| < 1$, and equal to $g$ on the circle?
+    options:
+    - $w^2$
+    - $\bar w^2$
+    - the real part of $w$
+    - $\frac1{w - 2}$
+    - $\frac1{2w - 1}$
+    notes:
+    - ''
+    - Multiply by $w$ and integrate round the circle.
+    - Integrate round the circle.
+    - ''
+    - Where does it break down? Integrate round the circle.
+    answer:
+    - 0
+    - 3
+    explanation: $w^2$ and $\frac1{w - 2}$ are holomorphic themselves on a larger disc. For every such $F$ the integrals
+      of $F(w)\,w^k$ round the circle are $0$ for $k = 0, 1, 2, \dots$ But $\bar w^2 = w^{-2}$ gives $2\pi i$ for $k = 1$.
+      The real part of $w$ is $\frac12(w + \frac1w)$ and gives $\pi i$ for $k = 0$. And $\frac1{2w - 1}$ breaks down at
+      $\frac12$, inside, and gives $\pi i$ for $k = 0$.
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/FourPoints.lean
+      declaration: Arche.Drills.Items.FourPoints.which_borders
+      scope: To be written.
+  - id: dev.ana.complex.cauchy-formula.four-points/what-survives
+    marks: {purpose: pass-to-a-limit, capability: explain, about: [ana.complex.morera], needs: [], world: the disc, load: 3,
+      belief: 'If functions converge uniformly, so do their derivatives.'}
+    form: choice
+    many: true
+    question: Holomorphic functions $f_1, f_2, \dots$ on the disc $|z| < 1$ converge to $f$, uniformly on the whole disc.
+      What follows for all such functions?
+    options:
+    - $f$ is holomorphic.
+    - $f_n'(z)$ converges to $f'(z)$ for every $z$ in the disc.
+    - $f_n'$ converges to $f'$ uniformly on the whole disc.
+    - $f$ is the restriction of a holomorphic function on a larger disc $|z| < R$ with $R > 1$.
+    notes:
+    - ''
+    - ''
+    - Try $\frac{z^n}n$.
+    - All $f_n$ may be equal. Which power series converge exactly for $|z| \le 1$?
+    answer:
+    - 0
+    - 1
+    explanation: '$f$ is holomorphic, and the derivatives converge uniformly on every closed disc inside. So they converge
+      at each point. But not uniformly up to the border: for $f_n = \frac{z^n}n$ we have $|f_n| \le \frac1n$, while $f_n''
+      = z^{n - 1}$ has values near $1$. And the constant sequence $f_n = f$ with $f(z) = \sum\frac{z^k}{k^2}$ shows that
+      $f$ need not continue to a larger disc: a function there would have the same series, but this diverges for $|z| >
+      1$.'
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/FourPoints.lean
+      declaration: Arche.Drills.Items.FourPoints.what_survives
+      scope: To be written.

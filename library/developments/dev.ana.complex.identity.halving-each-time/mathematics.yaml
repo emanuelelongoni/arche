@@ -1,0 +1,50 @@
+# The mathematics that the reading states in its own prose and that no atom holds, with its certificates (R16).
+- id: m1
+  place: The opening
+  claim: >-
+    The function that is 2^(-1/x) for x > 0 and 0 for x <= 0 has derivatives of all orders on the line, all of them 0 at 0, and has the value 2^-n at 1/n for every
+    n >= 1. There is no function f that is holomorphic on a disc around 0 and has f(1/n) = 2^-n for all n from some number on.
+  lean:
+    path: lean/Arche/Developments/HalvingEachTime/Claim1.lean
+    declaration: Arche.Developments.HalvingEachTime.Claim1.certificate
+    scope: To be written.
+    status: open
+- id: m2
+  place: '"For real x we have sin^2 x + cos^2 x = 1"'
+  claim: >-
+    Two holomorphic functions on the whole plane that agree at all real numbers are equal. So sin^2 z + cos^2 z = 1 for all complex z.
+  lean:
+    path: lean/Arche/Developments/HalvingEachTime/Claim2.lean
+    declaration: Arche.Developments.HalvingEachTime.Claim2.certificate
+    scope: To be written.
+    status: open
+- id: m3
+  place: '"The proof with two discs", the pause'
+  claim: >-
+    Let f be holomorphic on the plane with |f| <= M, d = |z| and R > 0. The part of the closed disc of radius R around z that lies outside the one around 0 has an
+    area of at most pi(2Rd + d^2), and |f(z) - f(0)| <= 2M pi(2Rd + d^2)/(pi R^2).
+  lean:
+    path: lean/Arche/Developments/HalvingEachTime/Claim3.lean
+    declaration: Arche.Developments.HalvingEachTime.Claim3.certificate
+    scope: To be written.
+    status: open
+- id: m4
+  place: '"A holomorphic function on the whole plane satisfies |f(z)| >= 1"'
+  claim: >-
+    Let f be holomorphic on the whole plane, w a complex number and r > 0, with |f(z) - w| >= r for all z. Then f is constant.
+  lean:
+    path: lean/Arche/Developments/HalvingEachTime/Claim4.lean
+    declaration: Arche.Developments.HalvingEachTime.Claim4.certificate
+    scope: To be written.
+    status: open
+- id: m5
+  place: Problem "Functions that one may cancel"
+  claim: >-
+    Let U be open and not empty. If U is connected and f, g are holomorphic on U with fg = 0, then f = 0 or g = 0 on U. If U is not connected, there are holomorphic
+    f and g on U, both not 0, with fg = 0. For a in U a holomorphic f on U has the form (z - a)g(z) with g holomorphic on U if and only if f(a) = 0. The functions
+    2^(-1/x) for x > 0, 0 for x <= 0, and its mirror image x -> f(-x) have derivatives of all orders, are not 0, and have the product 0.
+  lean:
+    path: lean/Arche/Developments/HalvingEachTime/Claim5.lean
+    declaration: Arche.Developments.HalvingEachTime.Claim5.certificate
+    scope: To be written.
+    status: open

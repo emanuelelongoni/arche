@@ -494,8 +494,7 @@ Shapes given by polynomials.
 3. **What corrects the first count of functions with given poles?** 3 atoms.
    - *Needs, traced:* [How do complex coordinates split the holes?](#harmonic-forms) · [What happens near a hole?](analysis.md#residues) · [What does counting branch points give?](#riemann-surfaces) · [What does one complex coordinate force on a surface?](#riemann-surfaces)
 4. **Which points can be the zeros and poles of one function?** 2 atoms.
-   - *Needs, traced:* [Where can such a function be largest?](analysis.md#holomorphic) · [What does an invertible derivative give?](analysis.md#implicit) · [What happens near a hole?](analysis.md#residues) · [What corrects the first count of functions with given poles?](#riemann-surfaces) · [What does counting branch points give?](#riemann-surfaces) · [What does one complex coordinate force on a surface?](#riemann-surfaces)
-   - *Needs, traced:* [How do complex coordinates split the holes?](#harmonic-forms) · [How rigid is such a function?](analysis.md#holomorphic) · [What does an invertible derivative give?](analysis.md#implicit) · [What happens near a hole?](analysis.md#residues) · [What corrects the first count of functions with given poles?](#riemann-surfaces) · [What does counting branch points give?](#riemann-surfaces) · [What does one complex coordinate force on a surface?](#riemann-surfaces)
+   - *Needs, traced:* [How do complex coordinates split the holes?](#harmonic-forms) · [Where can such a function be largest?](analysis.md#holomorphic) · [What does an invertible derivative give?](analysis.md#implicit) · [What happens near a hole?](analysis.md#residues) · [What corrects the first count of functions with given poles?](#riemann-surfaces) · [What does counting branch points give?](#riemann-surfaces) · [What does one complex coordinate force on a surface?](#riemann-surfaces)
 
 <a id="schemes"></a>
 

@@ -1,0 +1,180 @@
+owner: dev.ana.complex.open-mapping.pins-on-a-table
+piles:
+- name: peak
+  title: Look at the edge
+  show: 2
+  place: after the statement that the image is open
+  note: '*Where to look.* On a closed disc a largest absolute value must be sought on the edge only. For the least one ask
+    first whether the function has a zero in the disc.'
+  items:
+  - id: dev.ana.complex.open-mapping.pins-on-a-table/greatest-and-least
+    marks: {purpose: find-extremes-on-the-edge, capability: apply, about: [ana.complex.open-mapping], needs: [], world: the
+        disc, load: 2, belief: The least value is taken at the centre.}
+    form: numbers
+    question: What are the greatest and the least absolute value of $z^2 + 3$ on the closed disc $|z| \le 1$? And what is
+      the least absolute value of $z^2 + \frac14$ there?
+    rows:
+    - greatest value of $|z^2 + 3|$
+    - least value of $|z^2 + 3|$
+    - least value of $|z^2 + \frac14|$
+    answer:
+    - 4
+    - 2
+    - 0
+    explanation: On the edge $z^2$ runs through all numbers of absolute value $1$, so $|z^2 + 3|$ lies between $2$ and $4$,
+      and both are taken. The function has no zero in the disc. So its least absolute value is taken on the edge, too. But
+      $z^2 + \frac14$ is $0$ at $\frac i2$.
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/PinsOnATable.lean
+      declaration: Arche.Drills.Items.PinsOnATable.greatest_and_least
+      scope: To be written.
+  - id: dev.ana.complex.open-mapping.pins-on-a-table/four-pins
+    marks: {purpose: read-a-product-of-distances, capability: apply, about: [x.ana.plane.far-value], needs: [], world: the
+        disc, load: 2, belief: The product is largest if the pins are spread evenly.}
+    form: numbers
+    question: Four pins stand on the edge of a round table of radius $1$. For a point of the edge one multiplies its distances
+      to the four pins. How large is this product at most, if all four pins stand in the same hole? And if they are the
+      corners of a square?
+    rows:
+    - all in one hole
+    - corners of a square
+    answer:
+    - 16
+    - 2
+    explanation: In the first case the opposite point has the distance $2$ from all four, so the product is $2^4 = 16$,
+      and no distance on the table is larger than $2$. In the second case turn the table so that the pins are the solutions
+      of $z^4 = 1$. The product is $|z^4 - 1|$. This is at most $1 + 1$, and $2$ is taken where $z^4 = -1$.
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/PinsOnATable.lean
+      declaration: Arche.Drills.Items.PinsOnATable.four_pins
+      scope: To be written.
+- name: hollow
+  title: The lowest points
+  show: 2
+  place: after the remark on eigenvalues
+  note: '*Turn the landscape upside down.* Where a function is not zero, its reciprocal is holomorphic, and hollows become
+    peaks. And ask whether there is a lowest point at all.'
+  items:
+  - id: dev.ana.complex.open-mapping.pins-on-a-table/lowest-point
+    marks: {purpose: decide-about-lowest-points, capability: explain, about: [ana.complex.open-mapping, ana.complex.fundamental-algebra],
+      needs: [], world: the plane, load: 3, belief: A continuous function on the plane that is bounded below has a least
+        value.}
+    form: choice
+    many: true
+    question: Which of these statements hold for every function $f$ that is holomorphic on the whole plane and not constant?
+    options:
+    - If $|f|$ has a least value, then it is $0$.
+    - $|f|$ has a least value.
+    - If $f$ is a polynomial, then $|f|$ has a least value.
+    - $f$ has a zero.
+    notes:
+    - ''
+    - Look at $|e^z|$.
+    - ''
+    - Look at $e^z$.
+    answer:
+    - 0
+    - 2
+    explanation: If $|f|$ has a least value at $a$ and $f(a) \ne 0$, then $\frac1f$ is holomorphic near $a$ and $|\frac1f|$
+      has a peak there. So $f$ would be constant near $a$, and then everywhere. Hence $f(a) = 0$. For a polynomial that
+      is not constant the least value exists, because $|f|$ becomes large far away. But $|e^z| = e^x$ comes as close to
+      $0$ as one likes and is never $0$. The same function shows that the last statement fails.
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/PinsOnATable.lean
+      declaration: Arche.Drills.Items.PinsOnATable.lowest_point
+      scope: To be written.
+  - id: dev.ana.complex.open-mapping.pins-on-a-table/ways-down
+    marks: {purpose: find-a-way-down, capability: apply, about: [ana.complex.fundamental-algebra], needs: [], world: polynomials,
+      load: 2, belief: From each point there is one steepest way down.}
+    form: numbers
+    question: At $0$ both polynomials have an absolute value that is not $0$. Go round a very small circle $|z| = t$ with
+      a fixed $t > 0$. At how many points of it is the absolute value of the polynomial least?
+    rows:
+    - $1 + 8z^3$
+    - $2 - z^5$
+    answer:
+    - 3
+    - 5
+    explanation: $1 + 8z^3$ is least in absolute value where $z^3$ is $-t^3$. This holds at three points, which divide the
+      circle evenly. For $2 - z^5$ it is where $z^5 = t^5$, and there are five such points.
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/PinsOnATable.lean
+      declaration: Arche.Drills.Items.PinsOnATable.ways_down
+      scope: To be written.
+- name: disc
+  title: A disc into itself
+  show: 3
+  place: after the symmetries of the disc
+  note: '*The centre first.* If a map keeps the centre, compare the distances from the centre before and after. If it does
+    not, choose a symmetry that repairs this.'
+  items:
+  - id: dev.ana.complex.open-mapping.pins-on-a-table/how-far-from-the-centre
+    marks: {purpose: use-schwarzs-lemma, capability: apply, about: [ana.complex.schwarz], needs: [], world: the disc, load: 2,
+      belief: A zero at the centre says nothing about other points.}
+    form: numbers
+    question: A holomorphic function $f$ maps the disc $|z| < 1$ into itself. The largest possible value of $|f(\frac12)|$
+      is $\frac1k$. Find $k$ if one knows that $f$ has a zero at $0$. And find $k$ if one knows that this zero has at least
+      the order $2$.
+    rows:
+    - a zero at $0$
+    - of order at least $2$
+    answer:
+    - 2
+    - 4
+    explanation: By Schwarz's lemma $|f(\frac12)| \le \frac12$, and $f(z) = z$ reaches it. If the order is at least $2$,
+      then $g(z) = \frac{f(z)}z$ is also $0$ at $0$. And $|g| \le 1$. If $g$ is not constant, it maps the disc into itself,
+      so $|g(\frac12)| \le \frac12$. If it is constant, it is $0$. So $|f(\frac12)| \le \frac14$, and $z^2$ reaches it.
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/PinsOnATable.lean
+      declaration: Arche.Drills.Items.PinsOnATable.how_far_from_the_centre
+      scope: To be written.
+  - id: dev.ana.complex.open-mapping.pins-on-a-table/one-point-decides
+    marks: {purpose: use-equality-in-schwarzs-lemma, capability: explain, about: [ana.complex.schwarz], needs: [], world: the
+        disc, load: 2, belief: Two values cannot determine a holomorphic function.}
+    form: choice
+    question: A holomorphic function $f$ maps the disc $|z| < 1$ into itself, with $f(0) = 0$ and $f(\frac12) = \frac i2$.
+      What is $f(\frac i3)$?
+    options:
+    - $\frac i3$
+    - $-\frac13$
+    - $\frac13$
+    - This cannot be known.
+    notes:
+    - What is $f$ altogether?
+    - ''
+    - What is $f$ altogether?
+    - What does Schwarz's lemma say if one point keeps its distance from $0$?
+    answer: 1
+    explanation: The point $\frac12$ keeps its distance from $0$. So $f(z) = cz$ with $|c| = 1$, and $c = i$. Hence $f(\frac
+      i3) = i \cdot \frac i3 = -\frac13$.
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/PinsOnATable.lean
+      declaration: Arche.Drills.Items.PinsOnATable.one_point_decides
+      scope: To be written.
+  - id: dev.ana.complex.open-mapping.pins-on-a-table/move-a-point
+    marks: {purpose: calculate-with-symmetries-of-the-disc, capability: apply, about: [ana.complex.disc-automorphisms],
+      needs: [], world: the disc, load: 1, belief: A symmetry of a disc keeps the centre.}
+    form: numbers
+    question: Let $\varphi(z) = \dfrac{z - \frac12}{1 - \frac12z}$. Find its values at $\frac12$, at $1$ and at $-1$.
+    rows:
+    - $\varphi(\frac12)$
+    - $\varphi(1)$
+    - $\varphi(-1)$
+    answer:
+    - 0
+    - 1
+    - -1
+    explanation: $\varphi(\frac12) = 0$. At $1$ numerator and denominator are both $\frac12$. At $-1$ they are $-\frac32$
+      and $\frac32$. So this symmetry of the disc carries $\frac12$ to the centre and leaves the two points $1$ and $-1$
+      of the edge where they are.
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/PinsOnATable.lean
+      declaration: Arche.Drills.Items.PinsOnATable.move_a_point
+      scope: To be written.

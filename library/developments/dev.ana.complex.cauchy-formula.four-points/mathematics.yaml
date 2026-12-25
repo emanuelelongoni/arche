@@ -1,0 +1,40 @@
+# The mathematics that the reading states in its own prose and that no atom holds, with its certificates (R16).
+- id: m1
+  place: '"More and more corners"'
+  claim: >-
+    Let p be a polynomial and |z| < 1. For n -> infinity the averages over the n-th roots of unity of p(omega)(1 - z^n)/(1 - z omega-bar) converge to 1/(2 pi) times
+    the integral over 0 <= t <= 2 pi of p(w) w/(w - z) with w = e^{it}, and this equals 1/(2 pi i) times the integral of p(w)/(w - z) once round |w| = 1.
+  lean:
+    path: lean/Arche/Developments/FourPoints/Claim1.lean
+    declaration: Arche.Developments.FourPoints.Claim1.certificate
+    scope: To be written.
+    status: open
+- id: m2
+  place: '"Why does its series break down at x = 1?"'
+  claim: >-
+    The power series of 1/(1 + z^2) around 0 has the radius of convergence 1, and the one around 1 has the radius of convergence sqrt 2.
+  lean:
+    path: lean/Arche/Developments/FourPoints/Claim2.lean
+    declaration: Arche.Developments.FourPoints.Claim2.certificate
+    scope: To be written.
+    status: open
+- id: m3
+  place: Problem "How fast do the rabbits grow?"
+  claim: >-
+    Let F_0 = F_1 = 1 and F_{k+2} = F_{k+1} + F_k, and rho = (sqrt 5 - 1)/2. For |z| < rho the series of all F_k z^k converges to 1/(1 - z - z^2). For every q > 1/rho
+    there is a C with F_k <= C q^k for all k, and for no q < 1/rho is there such a C.
+  lean:
+    path: lean/Arche/Developments/FourPoints/Claim3.lean
+    declaration: Arche.Developments.FourPoints.Claim3.certificate
+    scope: To be written.
+    status: open
+- id: m4
+  place: Problem "Why so few points are enough"
+  claim: >-
+    Let f be holomorphic for |z| < R with R > 1, with the coefficients a_k, and let A_n be the average of f over the n-th roots of unity, n >= 1. Then A_n - f(0)
+    is the sum of all a_{jn} with j >= 1. If 1 < r < R and |f| <= M on |z| = r, then |A_n - f(0)| <= M/(r^n - 1). The least n with 1/(2^n - 1) < 10^-6 is 20.
+  lean:
+    path: lean/Arche/Developments/FourPoints/Claim4.lean
+    declaration: Arche.Developments.FourPoints.Claim4.certificate
+    scope: To be written.
+    status: open

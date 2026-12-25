@@ -429,7 +429,7 @@ An operator is a linear map from a space to itself, so it can be repeated. A lin
 
 *What belongs here.* A reading belongs if it is about subspaces that one operator maps into themselves, and lines above all. Polynomials that vanish at the operator belong with annihilate, the forms that remain when there are too few eigenvectors with canonical, several operators at once with several, and perpendicular eigenvectors with spectral.
 
-1. **Which lines does a map keep?** 2 atoms.
+1. **Which lines does a map keep?** **Exists:** `dev.lin.invariant.lines.ten-times`. 2 atoms.
    - *Answer:* Those of the vectors that the map only multiplies by a number. To find them, look for the numbers first. In finite dimension a number is an eigenvalue exactly when subtracting it from the operator destroys invertibility, and the determinant turns this into a polynomial equation. Eigenvectors for different numbers are independent, so there are at most as many numbers as the dimension.
    - *Opening:* A map of the plane doubles the vector $(1,-2)$ and multiplies $(1,1)$ by 5. Where does it send $(1,0)$? And where does the map end after it is applied ten times? Both answers are quick once $(1,0)$ is written with the two given vectors.
    - *Afterwards the reader can* find the eigenvalues and eigenvectors of a small matrix, and use them to compute its powers

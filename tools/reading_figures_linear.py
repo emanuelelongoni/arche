@@ -996,3 +996,19 @@ if reading("dev.lin.rank.minors.root-in-the-answer"):
             for j in range(6):
                 both = i in (0, 2) and j in (1, 4)
                 f.dot(x0 + u * j + 14, y0 + u * i + 14, "d" if both else "o", r=5 if both else 1.8)
+
+if reading("dev.lin.invariant.lines.ten-times"):
+    # The vector (1, 0) and its image (4, 2), each as a sum along the lines of (1, 1) and (1, -2).
+    with Fig("parts", 230) as f:
+        u, ox, oy = 44, 34, 158
+        Q = lambda p: (ox + u * p[0], oy - u * p[1])
+        a, b = (2 / 3, 2 / 3), (1 / 3, -2 / 3)
+        A, B = (10 / 3, 10 / 3), (2 / 3, -4 / 3)
+        T = lambda p: (4 * p[0] + p[1], 2 * p[0] + 3 * p[1])
+        near = lambda p, q: abs(p[0] - q[0]) + abs(p[1] - q[1]) < 1e-9
+        assert near(T(a), A) and near(T(b), B) and near(T((1, 0)), (4, 2))
+        f.line(*Q((-0.5, -0.5)), *Q((3.55, 3.55)), "h"); f.line(*Q((-0.3, 0.6)), *Q((0.8, -1.6)), "h")
+        f.line(*Q(A), *Q((4, 2)), "h"); f.line(*Q(B), *Q((4, 2)), "h"); f.line(*Q(a), *Q((1, 0)), "h"); f.line(*Q(b), *Q((1, 0)), "h")
+        f.arrow(*Q((0, 0)), *Q((4, 2)), cut=(0, 3)); f.arrow(*Q((0, 0)), *Q((1, 0)), cut=(0, 3))
+        for p in (a, b, A, B): f.dot(*Q(p), r=3)
+        f.text(Q((1, 0))[0] + 22, Q((1, 0))[1] - 6, "(1, 0)", size=12); f.text(Q((4, 2))[0] + 12, Q((4, 2))[1] + 16, "(4, 2)", size=12)

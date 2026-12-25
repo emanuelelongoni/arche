@@ -30,7 +30,7 @@ To let the assistant see what you did, download a copy on [your desk](https://ww
 |---|---|
 | The tools `find`, `read`, `connections`, `answer_key`, `my_study`, `keep_note` | `web/lib/mcp/server.ts` |
 | The library as plain text, with solutions left out | `web/lib/mcp/tell.ts` |
-| Search by the words of an atom (BM25); /find looks at titles only | `web/lib/mcp/look.ts` |
+| The search, the same as on /find: names, words, formulas and meaning ("The search" in `web/README.md`) | `web/lib/search` |
 | The reader's record, with the calculation of `/next` | `web/lib/mcp/study.ts` |
 | How an assistant should review an answer | `web/lib/mcp/skills/reading-an-answer` |
 | The address on the site | `web/app/mcp/route.ts` |
@@ -48,10 +48,9 @@ To let the assistant see what you did, download a copy on [your desk](https://ww
 
 ## What was tested
 
-`web/tests/unit/mcp.test.ts` asks the program on one computer over the protocol, and `web/tests/browser/mcp.spec.ts` asks the built site, by the newest and by an older form of the protocol. Search was tried on a handful of questions: it finds a theorem by its name, and can miss the same idea in other words. How well an assistant does with all this in a conversation has not been measured.
+`web/tests/unit/mcp.test.ts` asks the program on one computer over the protocol, and `web/tests/browser/mcp.spec.ts` asks the built site, by the newest and by an older form of the protocol. How well the search finds things is measured with `npm run eval:search` in `web/`. How well an assistant does with all this in a conversation has not been measured.
 
 ## Next
 
 1. `my_study` and `keep_note` online: sign-in through Neon's OAuth provider, which is in beta, with a sign-in page and a consent page of ours.
-2. Search by meaning.
-3. A privacy policy, before a listing in Claude's directory.
+2. A privacy policy, before a listing in Claude's directory.

@@ -1,0 +1,205 @@
+owner: dev.grp.actions.decomposition-into-orbits.pieces
+piles:
+- name: build
+  title: Build from pieces
+  show: 2
+  place: after the pieces of an action
+  note: '*First the pieces, then the sums.* List the types of orbits with their sizes, one for each class of conjugate subgroups.
+    Check that none is missing. Then see in how many ways the sizes add up.'
+  items:
+  - id: dev.grp.actions.decomposition-into-orbits.pieces/count-the-actions
+    marks: {purpose: count-the-actions, capability: apply, about: [grp.actions.decomposition-into-orbits], needs: [], world: several,
+      load: 3, belief: The sizes of the orbits decide the action.}
+    form: numbers
+    question: How many actions are there of the group given on a set with the given number of points, if actions that differ
+      only in the names of the points are counted once?
+    rows:
+    - $S_3$, on $5$ points
+    - a cyclic group with $6$ elements, on $5$ points
+    - the group $\lbrace e, a, b, c \rbrace$ with $a^2 = b^2 = c^2 = e$ and $ab = c$, on $4$ points
+    answer:
+    - 5
+    - 5
+    - 11
+    explanation: 'The orbits of $S_3$ have $1$, $2$, $3$ or $6$ points, with one type for each. $5$ is $3+2$, $3+1+1$, $2+2+1$,
+      $2+1+1+1$ or $1+1+1+1+1$. For the cyclic group the sizes are the same, again with one type for each, so the count
+      is the same. In the third group there is one type with four points, one with a single point, and there are three types
+      with two points. That gives one action with an orbit of four points and one in which nothing moves. With one orbit
+      of two points there are three, and with two such orbits there are six: three with equal types and three with different
+      ones.'
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/PiecesOfActions.lean
+      declaration: Arche.Drills.Items.PiecesOfActions.count_the_actions
+      scope: 'The three numbers 5, 5 and 11, for S₃, for every cyclic group with 6 elements and for every group with four
+        different elements e, a, b, c, a² = b² = c² = e and ab = c. Two actions on the points 1, …, n count as one if a
+        permutation of the points turns the one into the other. Also proved: how many types of orbits there are of each
+        size, the lists of sums in the explanation, and for every finite group that an action on n points corresponds to
+        the numbers that say how often each type occurs.'
+  - id: dev.grp.actions.decomposition-into-orbits.pieces/someone-must-stay
+    marks: {purpose: sums-of-orbit-sizes, capability: apply, about: [grp.actions.decomposition-into-transitive-actions],
+      needs: [], world: any, load: 2, belief: 'The more points there are, the more certain it is that one of them stays.'}
+    form: choice
+    many: true
+    question: A cyclic group with $15$ elements acts on a set with $n$ points. For which of these $n$ is it certain that
+      some point is left in its place by the whole group?
+    options:
+    - $6$
+    - $4$
+    - $7$
+    - $8$
+    - $11$
+    notes:
+    - Can two orbits fill it?
+    - ''
+    - ''
+    - Can two orbits fill it?
+    - Can three orbits fill it?
+    answer:
+    - 1
+    - 2
+    explanation: The size of an orbit divides $15$, so it is $1$, $3$, $5$ or $15$. If no point stays, then $n$ is a sum
+      of numbers $3$, $5$ and $15$. For $6 = 3 + 3$, $8 = 3 + 5$ and $11 = 3 + 3 + 5$ this is possible. A cyclic group with
+      $15$ elements has subgroups of index $3$ and $5$, so there are such actions. For $4$ and $7$ it is not possible.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/PiecesOfActions.lean
+      declaration: Arche.Drills.Items.PiecesOfActions.someone_must_stay
+      scope: 'For every group with 15 elements: whenever it acts on 4 or on 7 points, some point is left in its place by
+        the whole group, and there are actions on 6, on 8 and on 11 points without such a point. In general there is an
+        action on n points without such a point exactly when n is a sum of numbers 3 and 5. Also proved: an orbit has 1,
+        3, 5 or 15 points, and there are subgroups of index 3 and 5.'
+- name: cycles
+  title: Read a permutation
+  show: 2
+  place: after permutations and the integers
+  note: '*What a power sees.* Follow one point through its cycle. After how many steps is it back, and after how many steps
+    again? Ask this for each cycle, and then for the power.'
+  items:
+  - id: dev.grp.actions.decomposition-into-orbits.pieces/points-left-by-powers
+    marks: {purpose: points-left-by-powers, capability: apply, about: [grp.actions.decomposition-into-orbits], needs: [],
+      world: permutations, load: 1, belief: A higher power leaves more points in their places.}
+    form: numbers
+    question: A permutation $\sigma$ of nine points has cycles of the lengths $4$, $2$, $2$ and $1$. How many points does
+      each of these powers leave in their places?
+    rows:
+    - $\sigma$
+    - $\sigma^2$
+    - $\sigma^3$
+    - $\sigma^4$
+    answer:
+    - 1
+    - 5
+    - 1
+    - 9
+    explanation: $\sigma^k$ leaves the points of a cycle of length $m$ in their places exactly when $m$ divides $k$. For
+      $k = 1$ and $k = 3$ only the cycle of length $1$ counts. For $k = 2$ the two cycles of length $2$ count too, and for
+      $k = 4$ all cycles do.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/PiecesOfActions.lean
+      declaration: Arche.Drills.Items.PiecesOfActions.points_left_by_powers
+      scope: The four numbers 1, 5, 1 and 9 for every permutation of nine points with one cycle of length 4, two of length
+        2 and one of length 1, and that there is one. For every permutation σ of a finite set, σᵏ leaves a point in its
+        place exactly when the length of its cycle divides k. A cycle is an orbit of the powers of σ, and its length is
+        the number of its points.
+  - id: dev.grp.actions.decomposition-into-orbits.pieces/cycles-from-counts
+    marks: {purpose: type-from-counts, capability: apply, about: [grp.actions.decomposition-into-orbits], needs: [], world: permutations,
+      load: 2, belief: From the numbers of points left in place one cannot recover the orbits.}
+    form: numbers
+    question: Let $\sigma$ be a permutation of $12$ points with $\sigma^6 = e$. It leaves one point in its place, $\sigma^2$
+      leaves three points, and $\sigma^3$ leaves four. How many cycles of each length has $\sigma$? Count a point that stays
+      as a cycle of length $1$.
+    rows:
+    - length $1$
+    - length $2$
+    - length $3$
+    - length $6$
+    answer:
+    - 1
+    - 1
+    - 1
+    - 1
+    explanation: All cycles have lengths that divide $6$. There is one of length $1$. The two further points that $\sigma^2$
+      leaves form one cycle of length $2$, and the three further points that $\sigma^3$ leaves form one of length $3$. This
+      makes $1 + 2 + 3 = 6$ points, and the other six form a cycle of length $6$. In the same way one finds the cycles of
+      any permutation of a finite set, length by length. So for a cyclic group the counts for the elements determine an
+      action on a finite set.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/PiecesOfActions.lean
+      declaration: Arche.Drills.Items.PiecesOfActions.cycles_from_counts
+      scope: 'For every permutation σ of 12 points with σ⁶ = e for which σ, σ² and σ³ leave 1, 3 and 4 points in their places,
+        there is exactly one cycle of each of the lengths 1, 2, 3 and 6 and none of another length; such a permutation exists.
+        Also proved for every cyclic group, finite or not: two actions on finite sets in which each element leaves equally
+        many points in their places are isomorphic.'
+- name: sizes
+  title: Are the sizes enough?
+  show: 1
+  place: after different types of the same size
+  note: '*Two orbits of one size.* When can two orbits have equally many points and still be of different types? Say it
+    with subgroups, and then ask it again for each group in turn.'
+  items:
+  - id: dev.grp.actions.decomposition-into-orbits.pieces/when-sizes-are-enough
+    marks: {purpose: when-sizes-are-enough, capability: recognise, about: [grp.actions.decomposition-into-orbits], needs: [],
+      world: several, load: 3, belief: The sizes of the orbits decide the action.}
+    form: choice
+    many: true
+    question: For which of these groups $G$ is it true that two actions of $G$ on finite sets are the same, up to the names
+      of the points, as soon as they have equally many orbits of each size?
+    options:
+    - the residues modulo $12$ under addition
+    - $\lbrace e, a, b, c \rbrace$ with $a^2 = b^2 = c^2 = e$ and $ab = c$
+    - $S_3$
+    - the residues modulo $7$ under addition
+    - the pairs of residues modulo $3$ under addition
+    notes:
+    - ''
+    - Compare the subgroups $\lbrace e, a \rbrace$ and $\lbrace e, b \rbrace$.
+    - ''
+    - ''
+    - Compare the subgroup that $(1, 0)$ generates with the one that $(0, 1)$ generates.
+    answer:
+    - 0
+    - 2
+    - 3
+    explanation: For a finite group this is so exactly when any two subgroups of the same index are conjugate, since only
+      then are $G/H$ and $G/K$ always isomorphic when they have equally many points. A finite cyclic group has only one
+      subgroup of each order. In $S_3$ there are three subgroups of order $2$, and they are conjugate; of the other orders
+      there is one each. The pairs of residues modulo $3$ form an abelian group with four subgroups of order $3$, and in
+      an abelian group different subgroups are never conjugate. The same holds for the three subgroups of order $2$ in $\lbrace
+      e, a, b, c \rbrace$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/PiecesOfActions.lean
+      declaration: Arche.Drills.Items.PiecesOfActions.when_sizes_are_enough
+      scope: 'The residues modulo 12, S₃ and the residues modulo 7 have the property; the group {e, a, b, c} and the pairs
+        of residues modulo 3 do not. For every group the property holds exactly when any two subgroups of the same finite
+        index are conjugate. Also proved: this is so in every cyclic group and in S₃, in a commutative group conjugate subgroups
+        are equal, the subgroups generated by a and by b, and those generated by (1, 0) and by (0, 1), have the same index
+        and are not conjugate, and the pairs have four subgroups of order 3.'
+- name: one-by-one
+  title: One by one, or all together?
+  show: 1
+  place: after the remark on two counts
+  note: '*The same point, or two?* Each of several elements leaves a point in its place. Is there then a point which they
+    all leave in its place? Try it with few points before you answer.'
+  items:
+  - id: dev.grp.actions.decomposition-into-orbits.pieces/each-leaves-one
+    marks: {purpose: one-by-one-or-together, capability: recognise, about: [grp.actions.false-equal-fixed-point-counts-isomorphic],
+      needs: [], world: S3, load: 1, belief: 'If each generator leaves a point in its place, then so does the group.'}
+    form: yesno
+    question: A group acts on a finite set, and it is generated by two elements $a$ and $b$. Each of $a$ and $b$ leaves
+      exactly one point in its place. Is there sure to be a point that the whole group leaves in its place?
+    answer: false
+    explanation: Let $a = (1\,2)$ and $b = (1\,3)$ permute the numbers $1, 2, 3$. The first leaves only $3$ in its place,
+      and the second only $2$. Together they generate $S_3$, which can carry any number to any other. If the points of $a$
+      and $b$ were the same point, then this point would stay under every product, and so under the whole group.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/PiecesOfActions.lean
+      declaration: Arche.Drills.Items.PiecesOfActions.each_leaves_one
+      scope: 'Refutes the claim with S₃ on the numbers 1, 2, 3: (1 2) leaves only 3 in its place and (1 3) only 2, together
+        they generate S₃, any number can be carried to any other, and no number is left in its place by the whole group.
+        In every action, finite or not, a point that a and b both leave in its place is left in its place by the whole group
+        that they generate.'

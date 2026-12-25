@@ -1,0 +1,112 @@
+owner: dev.prob.families.two-classes.half-are-ill
+piles:
+- name: odds
+  title: From chances to odds
+  show: 2
+  place: before "Bayes with odds"
+  note: '*Compare with the rest, not with all.* The odds of a group are the number of its members with the property for
+    each member without it. A factor in one column goes straight into them.'
+  items:
+  - id: dev.prob.families.two-classes.half-are-ill/odds-and-back
+    marks: {purpose: convert-odds, capability: apply, about: [prob.families.two-classes], needs: [], world: three conversions,
+      load: 1, belief: 'If the odds are multiplied by a number, so is the chance.'}
+    form: numbers
+    question: Find the number.
+    rows:
+    - the odds that belong to the chance $\frac45$
+    - the chance that belongs to the odds $\frac35$
+    - the chance $\frac{1}{11}$, after its odds have been multiplied by $5$
+    answer:
+    - '4'
+    - 3/8
+    - 1/3
+    explanation: 'A chance of $\frac45$ has the odds $\frac45 : \frac15 = 4$. Odds of $\frac35$ mean $3$ with for each $5$
+      without, so the chance is $\frac38$. A chance of $\frac{1}{11}$ has the odds $\frac{1}{10}$. Multiplied by $5$ they
+      are $\frac12$, and the chance is $\frac13$.'
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/HalfAreIll.lean
+      declaration: Arche.Drills.Items.HalfAreIll.odds_and_back
+      scope: To be written.
+  - id: dev.prob.families.two-classes.half-are-ill/quotient-of-odds
+    marks: {purpose: calculate-odds-ratio, capability: apply, about: [prob.families.two-classes, x.prob.families.four-numbers],
+      needs: [], world: a study with 250 persons, load: 1, belief: The quotient of the odds depends on how many healthy
+        persons were asked.}
+    form: numbers
+    question: 'A study takes all $50$ known ill persons and $200$ healthy ones. Of the ill $20$ have been exposed, of the
+      healthy $40$. The numbers are invented. Calculate for the persons of the study:'
+    rows:
+    - the odds of being ill among the exposed
+    - the odds of being ill among the others
+    - the quotient of the two
+    answer:
+    - 1/2
+    - 3/16
+    - 8/3
+    explanation: The exposed are $20$ ill and $40$ healthy persons, with the odds $\frac12$. The others are $30$ ill and
+      $160$ healthy persons, with the odds $\frac{3}{16}$. The quotient is $\frac12 \cdot \frac{16}{3} = \frac83$. Only
+      this last number is also an estimate for everybody, if nobody was chosen because of the exposure.
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/HalfAreIll.lean
+      declaration: Arche.Drills.Items.HalfAreIll.quotient_of_odds
+      scope: To be written.
+- name: curve
+  title: What moves, and what stays?
+  show: 2
+  place: before "What was assumed"
+  note: '*Take the logarithm.* On this scale a factor becomes a shift. What depends on the shares of the classes goes into
+    $a$, and what compares the two laws goes into $b$.'
+  items:
+  - id: dev.prob.families.two-classes.half-are-ill/slope-between-two-laws
+    marks: {purpose: find-the-slope, capability: apply, about: [prob.families.two-classes], needs: [], world: pairs of laws,
+      load: 2, belief: The slope is the difference of the means.}
+    form: numbers
+    question: Two classes are equally common. The chance of the class $1$ given $x$ is $\sigma(a + bx)$. Find $b$, or in
+      the last row $q = e^b$.
+    rows:
+    - normal laws with the variance $1$, the mean $4$ in the class $1$ and $1$ in the class $0$
+    - normal laws with the variance $9$, the mean $2$ in the class $1$ and $0$ in the class $0$
+    - 'coins tossed until heads: in the class $c$ the number $x$ of tails before it has the chance $(1-\theta_c)^x\theta_c$,
+      and $b = \ln q$. Give $q$ for $\theta_1 = \frac14$, $\theta_0 = \frac12$.'
+    answer:
+    - '3'
+    - 2/9
+    - 3/2
+    explanation: 'For normal laws with the same variance $s^2$ the logarithm of the quotient of the densities is $\frac{(x-m_0)^2
+      - (x-m_1)^2}{2s^2}$, and the factor of $x$ is $\frac{m_1 - m_0}{s^2}$. This gives $\frac{4-1}{1} = 3$ and $\frac29$.
+      For the coins the quotient is $\left(\frac{1-\theta_1}{1-\theta_0}\right)^x\frac{\theta_1}{\theta_0}$, so $q = \frac34
+      : \frac12 = \frac32$.'
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/HalfAreIll.lean
+      declaration: Arche.Drills.Items.HalfAreIll.slope_between_two_laws
+      scope: To be written.
+  - id: dev.prob.families.two-classes.half-are-ill/what-carries-over
+    marks: {purpose: what-carries-over, capability: explain, about: [prob.families.two-classes], needs: [], world: a chosen
+        sample, load: 2, belief: Nothing from a study with wrong proportions is true for everybody.}
+    form: choice
+    many: true
+    question: In a study the ill were chosen a thousand times more often than the healthy, but only by class. In the study
+      the chance to be ill given $x$ is $\sigma(a' + bx)$. What is also true for everybody?
+    options:
+    - A person with the value $x$ is ill with the chance $\sigma(a' + bx)$.
+    - If $x$ grows by $1$, the odds are multiplied by $e^b$.
+    - At $x = -\frac{a'}{b}$, for $b \ne 0$, the chance to be ill is $\frac12$.
+    - For $b = 0$ the chance to be ill does not depend on $x$.
+    notes:
+    - How often are people ill in the study, and how often in the country?
+    - ''
+    - Which numbers contain the shift?
+    - ''
+    answer:
+    - 1
+    - 3
+    explanation: The choice multiplies all odds by $1000$, and it adds $\ln 1000$ to $a$. So $b$ is the same for everybody,
+      and with it the factor $e^b$ by which the odds grow if $x$ grows by $1$. The place where the chance is $\frac12$ is
+      $-\frac{a}{b}$, and it moves. A chance itself changes with the odds.
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/HalfAreIll.lean
+      declaration: Arche.Drills.Items.HalfAreIll.what_carries_over
+      scope: To be written.

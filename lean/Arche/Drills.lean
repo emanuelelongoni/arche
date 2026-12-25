@@ -75,6 +75,7 @@ import Arche.Drills.Items.TenTimes
 import Arche.Drills.Items.TestsForAnEquation
 import Arche.Drills.Items.ThousandRows
 import Arche.Drills.Items.ThreeHeights
+import Arche.Drills.Items.TiltedEllipse
 import Arche.Drills.Items.TimesT
 import Arche.Drills.Items.Torsor
 import Arche.Drills.Items.Tower

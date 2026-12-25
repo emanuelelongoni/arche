@@ -270,6 +270,12 @@ import Arche.Developments.ThreeHeights.Claim4
 import Arche.Developments.ThreeHeights.Claim5
 import Arche.Developments.ThreeHeights.Claim6
 import Arche.Developments.ThreeHeights.Claim7
+import Arche.Developments.TiltedEllipse.Claim1
+import Arche.Developments.TiltedEllipse.Claim2
+import Arche.Developments.TiltedEllipse.Claim3
+import Arche.Developments.TiltedEllipse.Claim4
+import Arche.Developments.TiltedEllipse.Claim5
+import Arche.Developments.TiltedEllipse.Claim6
 import Arche.Developments.TimesT.Claim1
 import Arche.Developments.TimesT.Claim2
 import Arche.Developments.TimesT.Claim3

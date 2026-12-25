@@ -175,7 +175,7 @@ $$(SPS^{-1})(SQS^{-1}) = S\,(PQ)\,S^{-1} .$$
 
 The cables cancel in the middle, as they did in our proof. So the shape of the product does not depend on the cables. And it is not always the same: for different positions of the wheels $PQ$ can have different shapes. So the shape says something about the wheels alone, whatever the cables are.
 
-How could one know $PQ$ from the messages? Each message began with three letters that had been enciphered twice, one after the other. So the first and the fourth letter of the message came from the same unknown letter, and so did the second and the fifth, and the third and the sixth. From about eighty messages of one day one could read off the products for these three pairs of positions. The Polish mathematicians had made a catalogue of the three shapes for all positions of the wheels, and in it they looked up the three shapes of the day.
+How could one know $PQ$ from the messages? Each message began with three letters that had been enciphered twice, one after the other. On one day all operators began this with the wheels in the same position and with the same cables, so the same six permutations acted on these letters in every message. So the first and the fourth letter of the message came from the same unknown letter, and so did the second and the fifth, and the third and the sixth. From about eighty messages of one day one could read off the products for these three pairs of positions. The Polish mathematicians had made a catalogue of the three shapes for all positions of the wheels, and in it they looked up the three shapes of the day.
 
 :::note
 *Ask what cancels.* When something unknown is done before and undone after, multiply two such things. The unknown disappears between them.

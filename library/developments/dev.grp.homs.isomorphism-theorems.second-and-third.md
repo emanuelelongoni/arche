@@ -169,7 +169,7 @@ In the example $M + N = 2\mathbb{Z}$, and what is left is $\mathbb{Z}/2\mathbb{Z
 
 ## One theorem
 
-We have used the first isomorphism theorem twice. Each time the work was to find the map. In fact both maps can be made from the projection onto $G/N$. For the third theorem let $N \le M$ again, with both normal in $G$. Then $M/N$ is normal in $G/N$ by the correspondence of subgroups, and one can project a second time.
+We have used the first isomorphism theorem twice. Each time the work was to find the map. In fact both theorems also follow from maps that are made from the projection onto $G/N$. For the third theorem let $N \le M$ again, with both normal in $G$. Then $M/N$ is normal in $G/N$ by the correspondence of subgroups, and one can project a second time.
 
 ::drills one-map
 

@@ -40,9 +40,9 @@ A topic is roughly what one course, or half of one, is about. A topic is called 
 | Level | Unit | State |
 |---|---|---|
 | 0 | Atoms, and full pages for the most used | The atoms cover most topics. Full pages are few, and four lanes are writing them |
-| 1 | Readings | 364 of 1,484 that the plan names. Probability, dynamics, computation and the mathematics of nature have none |
-| 2 | Inquiries | 428, of which 79 are designed |
-| 3 | Treatises | 100. A few trial pages that tell something of their own; the owner has not ruled on all of them |
+| 1 | Readings | 364 of 1,510 that the plan names. Probability, dynamics, computation and the mathematics of nature have none |
+| 2 | Inquiries | 431, of which 83 are designed |
+| 3 | Treatises | 101. A few trial pages that tell something of their own; the owner has not ruled on all of them |
 | 4 | Subjects | 16 trees, one trial page |
 | 5 | Arcs | 15, as outlines |
 | 6 | The atlas | the map only |

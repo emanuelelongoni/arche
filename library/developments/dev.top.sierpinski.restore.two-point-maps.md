@@ -32,7 +32,7 @@ Let $U$ be the set of all numbers that have a certain property. The property can
 
 [^open]: A set of real numbers is open if around each of its points it contains an open interval in which the point lies. In a *space* one declares which sets are open. The empty set and the whole have to be, and with them every union of open sets and the intersection of any two. A map is continuous if the points that it sends into an open set always form an open set. [Where this comes from](/read/dev.top.limits.continuity.open-sets-only).
 
-Write $1$ at the points where the property holds, and $0$ at the others. The two answers are not of equal rank: a $1$ will be heard one day, and a $0$ never. This is what the space $S = \lbrace 0, 1 \rbrace$ says, whose open sets are $\varnothing$, $\lbrace 1 \rbrace$ and $S$. The point $1$ has an open set for itself, and $0$ has none.
+Write $1$ at the points where the property holds, and $0$ at the others. The two answers are not of equal rank: a $1$ will be heard one day, and for a $0$ nobody promises this. This is what the space $S = \lbrace 0, 1 \rbrace$ says, whose open sets are $\varnothing$, $\lbrace 1 \rbrace$ and $S$. The point $1$ has an open set for itself, and $0$ has none.
 
 :::atom top.sierpinski.classify | Open sets are maps
 For every space $X$, taking $f$ to the set of all $x$ with $f(x) = 1$ is a bijection from the continuous maps $f : X \to S$ to the open sets of $X$.

@@ -27,6 +27,7 @@ import Arche.Drills.Claims.Transversal
 import Arche.Drills.Claims.WhatTensorsMeasure
 import Arche.Drills.Count
 import Arche.Drills.Items.AHundredRows
+import Arche.Drills.Items.ALostMark
 import Arche.Drills.Items.ASumThatStops
 import Arche.Drills.Items.AllLampsOn
 import Arche.Drills.Items.AllSignsPlus
@@ -46,6 +47,7 @@ import Arche.Drills.Items.EquationsOfASubspace
 import Arche.Drills.Items.FallingRanks
 import Arche.Drills.Items.FiveChairs
 import Arche.Drills.Items.ForcedToShare
+import Arche.Drills.Items.ForgettingUnits
 import Arche.Drills.Items.FourZeros
 import Arche.Drills.Items.FromWhatYouKnow
 import Arche.Drills.Items.HundredBoxes
@@ -95,6 +97,7 @@ import Arche.Drills.Items.TheHalfTurn
 import Arche.Drills.Items.TheLostConstant
 import Arche.Drills.Items.ThousandRows
 import Arche.Drills.Items.ThreeHeights
+import Arche.Drills.Items.ThreeWays
 import Arche.Drills.Items.TiltedEllipse
 import Arche.Drills.Items.TimesT
 import Arche.Drills.Items.Torsor
@@ -433,3 +436,12 @@ import Arche.Drills.Items.TwoAltimeters
 import Arche.Drills.Items.FogOnTheMountain
 import Arche.Drills.Items.FourCorners
 import Arche.Drills.Items.PercentsAdd
+import Arche.Drills.Items.BasisPage
+import Arche.Drills.Claims.BasisPageA
+import Arche.Drills.Claims.BasisPageB
+import Arche.Drills.Items.AveragePage
+import Arche.Drills.Claims.AveragePageA
+import Arche.Drills.Claims.AveragePageB
+import Arche.Drills.Items.RankNullityPage
+import Arche.Drills.Claims.RankNullityPageA
+import Arche.Drills.Claims.RankNullityPageB

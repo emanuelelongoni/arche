@@ -1,0 +1,28 @@
+id: top.orbits.one-orbit-everywhere
+kind: statement
+cluster: top-orbits
+status: draft
+title: One orbit that comes near every place
+gist: In a nonempty complete space with a countable dense set a dense orbit exists as soon as every region is reached
+  from every other.
+body: |-
+  Let $X$ be a nonempty metric space and $T:X\to X$ continuous. Consider the condition
+
+  $(*)$ For all nonempty open sets $U,V\subseteq X$ there is $n\ge0$ such that $T^n$ sends some point of $U$ into $V$.
+
+  (a) If $X$ is complete and has a countable dense subset, and if $(*)$ holds, then there is a point whose orbit is dense in $X$. The points of this kind are themselves dense.
+
+  (b) If $X$ has no isolated point, that is, no point $p$ for which $\lbrace p\rbrace$ is open, and if some orbit is dense in $X$, then $(*)$ holds.
+
+  A map with the property $(*)$ is called *topologically transitive*.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: top.orbits.system
+  capability: read
+  reason: Know orbits.
+- atom: top.baire.complete
+  capability: read
+  reason: Know complete metric spaces.

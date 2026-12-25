@@ -1,0 +1,35 @@
+id: top.orbits.limit-set
+kind: definition
+cluster: top-orbits
+status: draft
+title: Where an orbit comes back again and again
+gist: The limit set of a point collects the places that its orbit visits, as closely as one likes, at arbitrarily
+  late times.
+body: |-
+  Let $X$ be a metric space with the distance $d$, let $T:X\to X$ be a map and $x\in X$. The *limit set* $\omega(x)$ is the set of all $p\in X$ with this property: for every $\varepsilon>0$ and every $N$ there is $n\ge N$ with $d(T^n(x),p)<\varepsilon$.
+
+  One can also say that there are times $n_1<n_2<\cdots$ with $T^{n_k}(x)\to p$. One chooses $n_k>n_{k-1}$ with $d(T^{n_k}(x),p)<\frac1k$.
+
+  *What it forgets*
+
+  The beginning of the orbit does not matter. If the orbit converges to $p$, then $\omega(x)=\lbrace p\rbrace$. If $x$ is eventually periodic, then $\omega(x)$ is the cycle at the end, because every point of the cycle is visited again and again and the finitely many points of the orbit have positive distances from one another and from any other point.
+
+  *It can be empty*
+
+  For $T(x)=x+1$ on $\mathbb R$ every limit set is empty.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: top.orbits.system
+  capability: read
+  reason: Know orbits.
+- atom: top.base.metric
+  capability: read
+  reason: Know distances.
+parts:
+- id: what-it-forgets
+  title: What it forgets
+- id: it-can-be-empty
+  title: It can be empty

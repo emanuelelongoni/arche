@@ -38,6 +38,9 @@ theorem certificate :
     -- nothing undoes it
     (¬ ∃ r : AddGrpCat.of ℤ ⟶ AddGrpCat.of (AddSubgroup.zmultiples (2 : ℤ)),
       multiples 2 ≫ r = 𝟙 _) ∧
+    -- and it undoes nothing: there is no `s` with `i ∘ s = 1`
+    (¬ ∃ s : AddGrpCat.of ℤ ⟶ AddGrpCat.of (AddSubgroup.zmultiples (2 : ℤ)),
+      s ≫ multiples 2 = 𝟙 _) ∧
     -- not epic, by the two homomorphisms of the text
     ¬ Epi (multiples 2) ∧
     (∀ e : ℤˣ, e = 1 ∨ e = -1) ∧
@@ -55,7 +58,15 @@ theorem certificate :
     intro h
     have : (1 : ℤˣ) = -1 := congrArg Additive.toMul (ConcreteCategory.congr_hom h (1 : ℤ))
     exact absurd this (by decide)
+  -- `i (s 1)` is even, and it would be `1`
+  have noSection : ¬ ∃ s : AddGrpCat.of ℤ ⟶ AddGrpCat.of (AddSubgroup.zmultiples (2 : ℤ)),
+      s ≫ multiples 2 = 𝟙 _ := by
+    rintro ⟨s, right⟩
+    have fixed : multiples 2 (s.hom (1 : ℤ)) = (1 : ℤ) := ConcreteCategory.congr_hom right (1 : ℤ)
+    have h : Even (1 : ℤ) := fixed ▸ (even _).1 (s.hom (1 : ℤ)).2
+    exact absurd h (by decide)
   exact ⟨even, fun _ => rfl, multiplesMonic 2, fun G _ => multiplesTest 2, evenIntegers.{0}.2.1,
+    noSection,
     fun h => ne (h.left_cancellation _ _ same), Int.units_eq_one_or, fun _ => ⟨rfl, rfl⟩,
     fun n => ⟨fun h => congrArg Additive.ofMul (Int.negOnePow_even n h),
       fun h => congrArg Additive.ofMul (Int.negOnePow_odd n h)⟩, same, ne⟩

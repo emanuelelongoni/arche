@@ -850,3 +850,28 @@ if reading("dev.lin.det.unique.twenty-seven-terms"):
                 if i == 1:
                     f.text(x0 - 9, 38 + (a - .5) * s + 4, str(a), size=11)
         assert left == 6
+
+if reading("dev.lin.tensors.universal.place-for-pairs"):
+    # A rectangle a by b, the same with a doubled, and with both doubled, cut into copies of the first.
+    with Fig("double", 132) as f:
+        a, b, y0 = 34, 40, 104
+        for x0, m, n in ((14, 1, 1), (70, 2, 1), (164, 2, 2)):
+            for i, j in it.product(range(m), range(n)):
+                f.box(x0 + i * a, y0 - (j + 1) * b, a, b, "wash", r=0)
+            f.path(f"M{x0} {y0}h{m * a}v{-n * b}h{-m * a}Z", "l", ' fill="none"')
+            f.text(x0 + m * a / 2, y0 + 18, ("2" if m == 2 else "") + "_a_", size=14)
+            f.text(x0 + m * a + (13 if n == 2 else 9), y0 - n * b / 2 + 4, ("2" if n == 2 else "") + "_b_", size=14)
+
+    # The universal property: from the pairs to X and to W, and one straight arrow between.
+    with Fig("triangle", 168) as f:
+        A, B, C = (128, 24), (44, 136), (212, 136)
+        for (x, y), s in ((A, "_U_ \u00d7 _V_"), (B, "_X_"), (C, "_W_")):
+            f.text(x, y + 5, s)
+        for (x, y), side in ((B, -1), (C, 1)):
+            x0, y0, x1, y1 = 128 + 26 * side, 34, x + 2 * side, y - 16
+            cx, cy = (x0 + x1) / 2 + 26 * side, (y0 + y1) / 2 - 22
+            d = math.hypot(x1 - cx, y1 - cy); ux, uy = (x1 - cx) / d, (y1 - cy) / d
+            f.path(f"M{n1(x0)} {n1(y0)}Q{n1(cx)} {n1(cy)} {n1(x1)} {n1(y1)}", "l", ' fill="none"')
+            for s in (-1, 1):
+                f.line(x1, y1, x1 - 8 * ux + 4 * s * uy, y1 - 8 * uy - 4 * s * ux)
+        f.arrow(*B, *C, cut=(14, 14)); f.text(46, 66, "_s_"); f.text(210, 66, "_f_"); f.text(128, 156, "_\u03c3_")

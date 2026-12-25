@@ -95,6 +95,12 @@ import Arche.Developments.OneName.Claim4
 import Arche.Developments.OneName.Claim5
 import Arche.Developments.OneName.Claim6
 import Arche.Developments.OneName.Claim7
+import Arche.Developments.PlaceForPairs.Claim1
+import Arche.Developments.PlaceForPairs.Claim2
+import Arche.Developments.PlaceForPairs.Claim3
+import Arche.Developments.PlaceForPairs.Claim4
+import Arche.Developments.PlaceForPairs.Claim5
+import Arche.Developments.PlaceForPairs.Claim6
 import Arche.Developments.ProductFormulaAmbiguity.Check01
 import Arche.Developments.ProductFormulaAmbiguity.Check02
 import Arche.Developments.ProductFormulaAmbiguity.Check03

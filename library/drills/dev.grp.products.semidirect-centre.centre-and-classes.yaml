@@ -1,0 +1,264 @@
+owner: dev.grp.products.semidirect-centre.centre-and-classes
+piles:
+- name: centre
+  title: What commutes with everything?
+  show: 2
+  place: after the action by conjugation that has a centre of its own
+  note: '*Two conditions, one for each entry.* Ask which $x$ the action leaves alone, and which $j$ do nothing at all. An
+    action that is not trivial can still fix some $x \ne 0$, and some $j \ne 0$ may do nothing.'
+  items:
+  - id: dev.grp.products.semidirect-centre.centre-and-classes/size-of-the-centre
+    marks: {purpose: size-of-the-centre, capability: apply, about: [grp.products.semidirect-centre], needs: [], world: Z/n,
+      load: 2, belief: An action that is not trivial leaves no centre.}
+    form: numbers
+    question: Here $C_n \rtimes_t C_m$ is the group of the pairs $(x, j)$, with $x$ modulo $n$, $j$ modulo $m$ and the product
+      $(x, j)(y, k) = (x + t^j y,\ j + k)$. How many elements of each group commute with all its elements?
+    rows:
+    - $C_8 \rtimes_5 C_2$
+    - $C_7 \rtimes_6 C_6$
+    - $C_{15} \rtimes_4 C_4$
+    answer:
+    - 4
+    - 3
+    - 6
+    explanation: All three groups have abelian factors. So $(x, j)$ commutes with everything if and only if $tx = x$ modulo
+      $n$ and $t^j = 1$ modulo $n$. In the first group $4x = 0$ modulo $8$ has the four even solutions, and $j = 0$. In
+      the second $5x = 0$ modulo $7$ only for $x = 0$, and $6^j = (-1)^j$ is $1$ for $j = 0, 2, 4$. In the third $3x = 0$
+      modulo $15$ for $x = 0, 5, 10$, and $4^j = 1$ for $j = 0, 2$, which gives $3 \cdot 2 = 6$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/CentreAndClasses.lean
+      declaration: Arche.Drills.Items.CentreAndClasses.size_of_the_centre
+      scope: For every action with the multiplier named, exactly 4, 3 and 6 elements commute with all elements; the three
+        groups exist. In general (x, j) does so if and only if tx = x and t^j = 1 modulo n, and the solutions are the ones
+        named.
+  - id: dev.grp.products.semidirect-centre.centre-and-classes/what-is-central
+    marks: {purpose: what-is-central, capability: explain, about: [grp.products.semidirect-centre], needs: [], world: any,
+      load: 2, belief: A semidirect product with an action that is not trivial has a trivial centre.}
+    form: choice
+    many: true
+    question: Let $N$ and $H$ be abelian groups, and let $H$ act on $N$ by automorphisms, not trivially. In the group $N
+      \rtimes H$ of the pairs, with $(n, h)(n', h') = (n\,\varphi_h(n'),\ hh')$, which statements always hold?
+    options:
+    - $N \rtimes H$ is not abelian.
+    - Only $(e, e)$ commutes with every element.
+    - If $(n, h)$ commutes with every element, then so does $(e, h)$.
+    - Every $(n, e)$ commutes with every element.
+    notes:
+    - ''
+    - Try the integers modulo $8$ and multiplication by $5$.
+    - ''
+    - What would this say about the action?
+    answer:
+    - 0
+    - 2
+    explanation: 'Some $h$ moves some $n$, and then $(e, h)$ and $(n, e)$ do not commute, so the group is not abelian. If
+      $(n, h)$ commutes with everything, then $h$ acts trivially. Since $H$ is abelian too, $(e, h)$ commutes with everything.
+      The second statement fails for the integers modulo $8$ on which an element of order two acts as multiplication by
+      $5$: there $(2, 0)$ commutes with everything. The last fails always. It would say that every $n$ is left alone by
+      the action.'
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/CentreAndClasses.lean
+      declaration: Arche.Drills.Items.CentreAndClasses.what_is_central
+      scope: 'For all abelian N and H, finite or not, and every action that is not trivial: the group is not abelian; if
+        (n, h) commutes with everything, then h acts trivially and (e, h) commutes with everything; and it never happens
+        that every (n, e) does. That only (e, e) commutes with everything is refuted by the integers modulo 8 and multiplication
+        by 5, where (2, 0) does.'
+- name: powers
+  title: The order of a pair
+  show: 2
+  place: after the order of two elements modulo $9$
+  note: '*Add up the steps.* The first entry collects one step of the action after the other. First ask when the second
+    entry is back at the beginning. Then look at what the first entry has become.'
+  items:
+  - id: dev.grp.products.semidirect-centre.centre-and-classes/order-of-one-one
+    marks: {purpose: order-of-a-pair, capability: apply, about: [grp.products.semidirect-inverse-and-powers], needs: [],
+      world: Z/n, load: 2, belief: The order of a pair is the least common multiple of the orders of its entries.}
+    form: numbers
+    question: Here $C_n \rtimes_t C_m$ is the group of the pairs $(x, j)$, with $x$ modulo $n$, $j$ modulo $m$ and the product
+      $(x, j)(y, k) = (x + t^j y,\ j + k)$. Find the order of the element $(1, 1)$.
+    rows:
+    - $C_5 \rtimes_4 C_4$
+    - $C_8 \rtimes_3 C_2$
+    - $C_8 \rtimes_5 C_2$
+    - $C_7 \rtimes_1 C_3$
+    answer:
+    - 4
+    - 4
+    - 8
+    - 21
+    explanation: The $m$-th power of $(1, 1)$ is $(1 + t + \dots + t^{m-1},\ 0)$, and no smaller power has the second entry
+      $0$. So the order is $m$ times the order of this element. In the first group this is $1 + 4 + 1 + 4 = 10 = 0$, so
+      the order is $4$. In the second $(1, 1)^2 = (4, 0)$, which has order $2$, so the order is $4$. In the third $(1, 1)^2
+      = (6, 0)$, which has order $4$, so the order is $8$. In the last the action is trivial, $(1, 1)^3 = (3, 0)$ has order
+      $7$, and the order is $21$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/CentreAndClasses.lean
+      declaration: Arche.Drills.Items.CentreAndClasses.order_of_one_one
+      scope: For every action with the multiplier named, (1, 1) has order 4, 4, 8, 21; the four groups exist. In general
+        the k-th power of (1, 1) is (1 + t + ... + t^(k-1), k), and the powers and orders named in the explanation are right.
+  - id: dev.grp.products.semidirect-centre.centre-and-classes/which-orders-divide
+    marks: {purpose: which-orders-divide, capability: explain, about: [grp.products.semidirect-inverse-and-powers], needs: [],
+      world: any, load: 3, belief: The order of a pair is made from the orders of its two entries.}
+    form: choice
+    many: true
+    question: Let $N$ and $H$ be finite groups, and let $H$ act on $N$ by automorphisms. Which statements hold for every
+      element $(n, h)$ of the semidirect product $N \rtimes H$?
+    options:
+    - The order of $h$ divides the order of $(n, h)$.
+    - The order of $n$ divides the order of $(n, h)$.
+    - The order of $(n, h)$ divides the product of the orders of $n$ and $h$.
+    - The order of $(n, h)$ divides $|N|$ times the order of $h$.
+    notes:
+    - ''
+    - Let doubling act on the integers modulo $7$.
+    - The product of $n$ and its images may have a new order.
+    - ''
+    answer:
+    - 0
+    - 3
+    explanation: The map $(n, h) \mapsto h$ is a homomorphism, so the order $m$ of $h$ divides the order of $(n, h)$. And
+      $(n, h)^m$ has the second entry $e$, so it lies in a copy of $N$, and its order divides $|N|$. For the other two take
+      the symmetries of a triangle as $N$, with two reflections $a \ne b$, and let $H = \lbrace e, u \rbrace$ act by conjugation
+      with $b$. Then $(a, u)^2 = (a \cdot bab, e)$, and $abab$ is a rotation of order $3$. So $(a, u)$ has order $6$, which
+      does not divide $2 \cdot 2$. And the pairs $(x, j)$ with $x$ modulo $7$, $j$ modulo $3$ and $(x, j)(y, k) = (x + 2^jy,
+      j + k)$ have $(1, 1)^3 = (0, 0)$, although $1$ has order $7$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/CentreAndClasses.lean
+      declaration: Arche.Drills.Items.CentreAndClasses.which_orders_divide
+      scope: 'For all finite N and H, every action and every (n, h): the order of h divides the order of (n, h), and this
+        divides |N| times the order of h. The other two statements are refuted by the examples of the explanation: (1, 1)
+        has order 3 in the group of pairs modulo 7 and 3, and (a, u) has order 6 for any two different reflections a and
+        b of a triangle, if u acts as conjugation by b.'
+- name: classes
+  title: Count the classes
+  show: 2
+  place: after the five classes for $q = 7$
+  note: '*Two kinds of elements.* Sort the translations and the other maps separately. For the translations ask how far
+    multiplication carries one of them, for the others what a shift can do.'
+  items:
+  - id: dev.grp.products.semidirect-centre.centre-and-classes/how-many-classes
+    marks: {purpose: count-the-classes, capability: apply, about: [grp.products.affine-subgroup-conjugacy-classes], needs: [],
+      world: affine, load: 2, belief: A larger group has more classes.}
+    form: numbers
+    question: Let $q$ be a prime, and let $U$ be a subgroup of the multiplicative group modulo $q$. The maps $x \mapsto
+      cx + k$ of the integers modulo $q$, with $c$ in $U$ and any $k$, form a group under composition. How many conjugacy
+      classes has it?
+    rows:
+    - $q = 7$, $U = \lbrace 1, 6 \rbrace$
+    - $q = 11$, $U = \lbrace 1, 3, 4, 5, 9 \rbrace$
+    - $q = 13$, $U = \lbrace 1, 5, 8, 12 \rbrace$
+    - $q = 5$, $U = \lbrace 1, 2, 3, 4 \rbrace$
+    answer:
+    - 5
+    - 7
+    - 7
+    - 5
+    explanation: 'Let $U$ have $d$ elements. The identity is one class. The other $q - 1$ translations fall into classes
+      of $d$ each, because the translation by $s$ is conjugate to those by $us$. For each $c \ne 1$ in $U$ all $q$ maps
+      with this $c$ form one class. So there are $1 + \frac{q-1}{d} + (d - 1)$ classes: $1 + 3 + 1$, then $1 + 2 + 4$, then
+      $1 + 3 + 3$, then $1 + 1 + 3$.'
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/CentreAndClasses.lean
+      declaration: Arche.Drills.Items.CentreAndClasses.how_many_classes
+      scope: The four groups exist and have exactly 5, 7, 7, 5 conjugacy classes. In general, for q prime and U with d elements,
+        the translations by s and l are conjugate if and only if l = us for some u in U, maps with c ≠ 1 are conjugate exactly
+        to the maps with the same c, the classes have 1, d and q elements, and there are 1 + (q-1)/d + (d-1) of them.
+  - id: dev.grp.products.semidirect-centre.centre-and-classes/conjugate-to-the-inverse
+    marks: {purpose: conjugate-to-the-inverse, capability: apply, about: [grp.products.affine-subgroup-conjugacy-classes],
+      needs: [], world: affine, load: 2, belief: An element and its inverse are always conjugate.}
+    form: yesno
+    question: The maps $x \mapsto cx + k$ of the integers modulo $11$, with $c$ in $\lbrace 1, 3, 4, 5, 9 \rbrace$ and any
+      $k$, form a group under composition. Is $x \mapsto x + 1$ conjugate in this group to its inverse $x \mapsto x - 1$?
+    answer: false
+    explanation: Conjugation by $x \mapsto cx + k$ turns the translation by $1$ into the translation by $c$. The inverse
+      is the translation by $-1 = 10$, and $10$ is not one of the five numbers.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/CentreAndClasses.lean
+      declaration: Arche.Drills.Items.CentreAndClasses.conjugate_to_the_inverse
+      scope: The group exists, and in it x + 1 is not conjugate to its inverse x - 1. Conjugation by cx + k turns the translation
+        by 1 into the translation by c, and -1 = 10 is not one of the five numbers.
+- name: unions
+  title: Normal subgroups from the classes
+  show: 1
+  place: after the normal subgroups of the group with $21$ elements
+  note: '*Add up whole classes.* A normal subgroup contains the identity, and with an element its whole class. List the
+    sums that divide the order. Then ask whether there really is such a subgroup.'
+  items:
+  - id: dev.grp.products.semidirect-centre.centre-and-classes/sizes-of-normal-subgroups
+    marks: {purpose: normal-from-classes, capability: apply, about: [grp.products.affine-subgroup-conjugacy-classes], needs: [],
+      world: affine, load: 2, belief: Every divisor of the order of a group is the order of a normal subgroup.}
+    form: choice
+    many: true
+    question: The group of the $20$ maps $x \mapsto cx + k$ of the integers modulo $5$, with $c \ne 0$, has conjugacy classes
+      with $1$, $4$, $5$, $5$ and $5$ elements. Which of these numbers are orders of normal subgroups?
+    options:
+    - $2$
+    - $4$
+    - $5$
+    - $10$
+    - $15$
+    notes:
+    - Which classes would you add to the identity?
+    - Which classes would you add to the identity?
+    - ''
+    - ''
+    - Does it divide $20$?
+    answer:
+    - 2
+    - 3
+    explanation: 'A normal subgroup is a union of classes, and the class with one element is among them. The sums that divide
+      $20$ are $1$, $1 + 4 = 5$, $1 + 4 + 5 = 10$ and $20$. Both $5$ and $10$ occur: the translations form a normal subgroup,
+      and so do the maps with $c = 1$ or $c = 4$, because this subgroup has index two.'
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/CentreAndClasses.lean
+      declaration: Arche.Drills.Items.CentreAndClasses.sizes_of_normal_subgroups
+      scope: The orders of the normal subgroups of the group with 20 elements are exactly 1, 5, 10, 20, so of the five numbers
+        5 and 10. The class sizes 1, 4, 5, 5, 5, the sums of classes that divide 20, and the two normal subgroups named
+        in the explanation are proved too, with the index two of the second.
+- name: parts
+  title: Is it made of its parts?
+  show: 1
+  place: after the subgroup of $S_3$ that does not split
+  note: '*What lies in $K$?* Write an element of $K$ as $nh$. The question is whether $n$ and $h$ lie in $K$ themselves.
+    For each condition try to show it, or look at the smallest groups.'
+  items:
+  - id: dev.grp.products.semidirect-centre.centre-and-classes/made-of-its-parts
+    marks: {purpose: made-of-its-parts, capability: explain, about: [grp.products.false-subgroups-of-semidirect-split],
+      needs: [], world: any, load: 2, belief: A normal subgroup of a product is a product of its parts.}
+    form: choice
+    many: true
+    question: Let $H$ be a complement of the normal subgroup $N$ in $G$, and let $K$ be a subgroup of $G$. Which of these
+      conditions, each by itself, make sure that every element of $K$ is a product of an element of $K \cap N$ and an element
+      of $K \cap H$?
+    options:
+    - $K$ contains $N$.
+    - $K$ contains $H$.
+    - $K$ is normal in $G$.
+    - $K$ has the same order as $H$.
+    notes:
+    - ''
+    - ''
+    - Try a group with four elements.
+    - Try a group with four elements.
+    answer:
+    - 0
+    - 1
+    explanation: Let $k = nh$ be in $K$. If $K$ contains $N$, then $n$ is in $K$, and so is $h = n^{-1}k$. If $K$ contains
+      $H$, then $h$ is in $K$, and so is $n = kh^{-1}$. For the third take $G = \lbrace e, a, b, ab \rbrace$ with $a^2 =
+      b^2 = e$ and $ab = ba$, $N = \lbrace e, a \rbrace$, $H = \lbrace e, b \rbrace$ and $K = \lbrace e, ab \rbrace$. Then
+      $K$ is normal and has the same order as $H$, but it meets both $N$ and $H$ only in $e$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/CentreAndClasses.lean
+      declaration: Arche.Drills.Items.CentreAndClasses.made_of_its_parts
+      scope: 'For every group, finite or not, with a normal subgroup N and a complement H: a subgroup K that contains N,
+        or that contains H, consists of products of an element of K ∩ N and an element of K ∩ H. In the group with four
+        elements of the explanation, K = {e, ab} is normal, has the same order as H, meets N and H only in e, and does not
+        consist of such products.'

@@ -391,7 +391,7 @@ Through $G/H$ one sees $G$ modulo the core of $H$, and nothing else is transitiv
    - *Needs* [When do two subgroups give the same action?](#coset-actions): Stabilisers can only grow along such a map.
    - *Needs* [How do the cosets form a group?](#quotient-group): The normaliser modulo $H$ is a group.
    - *Leads to* [What does a prime see of a group action?](#fixed-points): Fixed points are now worth counting, for each of them is a map.
-   - *Leads to* [What are presheaves for?](categories.md#yoneda-density): To know an object by the maps out of it, each fixed by one value, is the thought behind Yoneda's lemma.
+   - *Leads to* [What are presheaves for?](categories.md#yoneda-density): That a map out of a coset space is known from one value is a case of Yoneda's lemma.
 5. **What does Cayley's embedding look like among all permutations?** *(tangent)* **Exists:** `dev.grp.actions.regular.two-translations`. 3 atoms.
    - *Answer:* The left translations are a copy of $G$ in $\mathrm{Sym}(G)$ that moves every point freely and reaches every other. The right translations are a second copy, and each of the two is everything that commutes with the other.
    - *Opening:* Write the multiplication table of $S_3$. Its rows are permutations and so are its columns. Every row permutation commutes with every column permutation, although the elements of $S_3$ do not all commute.
@@ -407,7 +407,7 @@ Through $G/H$ one sees $G$ modulo the core of $H$, and nothing else is transitiv
    - *Afterwards the reader can* count the actions of a small group on a given number of points, up to renaming the points
    - *Afterwards the reader can* explain why equal numbers of fixed points for every element are not enough to make two actions the same
    - *Needs* [When do two subgroups give the same action?](#coset-actions): It classifies the pieces.
-   - *Leads to* [What does averaging buy?](#complete-reducibility): Linear actions of a finite group also fall into simplest pieces, but there the reason is an average.
+   - *Leads to* [What does averaging buy?](#complete-reducibility): Actions of a finite group on complex vector spaces of finite dimension by linear maps also fall into simplest pieces, but there the reason is an average.
 
 <a id="orbit-counting"></a>
 
@@ -529,7 +529,7 @@ When a remainder separates none from some. A finite set on which a group acts is
    - *Afterwards the reader can* use the congruence in each of its three directions, and say which one a problem calls for
    - *Afterwards the reader can* find an orbit of size prime to $p$, and so a large stabiliser, when the group is not a $p$-group
    - *Needs* [Why are the fibres of an orbit map cosets?](#fibres): The size of an orbit divides the order of the group.
-   - *Leads to* [Why is there a subgroup of the full power of $p$?](#sylow): The orbit of size prime to $p$ is the whole proof that Sylow subgroups exist.
+   - *Leads to* [Why is there a subgroup of the full power of $p$?](#sylow): The orbit of size prime to $p$ is the key step in a proof that Sylow subgroups exist.
 2. **How does turning a word round prove Cauchy's theorem?** **Exists:** `dev.grp.actions.cauchy.rotating-tuples`. 4 atoms.
    - *Answer:* Let $G$ be finite and let the prime $p$ divide $|G|$. Write $p$ elements in a ring so that their product is $e$. The ring may be turned, and it stays such a ring. The fixed rings are the constant ones, which are the solutions of $x^p = e$. Their number is a multiple of $p$. One of them is $e$ itself, so there are others.
    - *Opening:* In a group of even order pair each element with its inverse. The identity is its own partner, so some other element is too, and it has order two. What replaces the pairing for the prime three?

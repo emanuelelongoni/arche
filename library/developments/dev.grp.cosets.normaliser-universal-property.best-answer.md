@@ -32,6 +32,10 @@ These four symmetries [form a subgroup][^axis], and $H$ is normal in it. No othe
 
 Is there always one? It could happen that $H$ is normal in two subgroups $K$ and $L$, and that one has to choose between them.
 
+:::write guess short | A guess
+Let now $H$ be a subgroup of any group $G$. What do you expect? Is there always one largest subgroup of $G$ in which $H$ is normal? And is there always one largest subgroup of $G$ that is abelian?
+:::
+
 ## The best answer
 
 $H$ is normal in $K$ exactly when $H \le K$ and $kHk^{-1} = H$ for each $k$ in $K$. So look at all elements that are allowed.
@@ -45,10 +49,10 @@ Here $gHg^{-1}$ is the set of all $ghg^{-1}$ with $h$ in $H$. One says that $K$ 
 :::pause
 Why is this a subgroup?
 +++
-It contains $e$. If $g$ and $h$ are in it, $(gh)H(gh)^{-1} = g(hHh^{-1})g^{-1} = gHg^{-1} = H$. And from $gHg^{-1} = H$ it follows that $H = g^{-1}Hg$.
+It contains $e$. If $g$ and $k$ are in it, $(gk)H(gk)^{-1} = g(kHk^{-1})g^{-1} = gHg^{-1} = H$. And from $gHg^{-1} = H$ it follows that $H = g^{-1}Hg$.
 :::
 
-So one never has to choose. The elements that are allowed are allowed all together.
+So one never has to choose. Together, the elements that are allowed form a subgroup.
 
 :::atom grp.cosets.normaliser-universal-property | The largest one
 Let $H \le G$. The normaliser $N_G(H)$ is a subgroup of $G$ that contains $H$. If $H \le K \le G$, then $H$ is normal in $K$ exactly when $K \le N_G(H)$.
@@ -58,22 +62,24 @@ So $N_G(H)$ is the largest subgroup of $G$ in which $H$ is normal. And $H$ is no
 
 For $h$ in $H$ we have $hHh^{-1} = H$. So $H$ lies in its normaliser. The rest is the definition.
 
+::drills the-largest
+
 ## What $H$ does not notice
 
 The elements of the normaliser carry $H$ to itself. But they may move the elements of $H$. Some elements do not even do that.
 
-The *centraliser* of $H$ in $G$ is the set $C_G(H)$ of all $g$ in $G$ with $gh = hg$ for each $h$ in $H$. It is also a subgroup, and it lies in $N_G(H)$. For a single element $x$ one writes $C_G(x)$ for the set of all $g$ with $gx = xg$. And $C_G(G)$ is the *centre* $Z(G)$.
+The *centraliser* of $H$ in $G$ is the set $C_G(H)$ of all $g$ in $G$ with $gh = hg$ for each $h$ in $H$. It is also a subgroup. It lies in $N_G(H)$, for if $g$ commutes with each $h$, then $ghg^{-1} = h$. For a single element $x$ one writes $C_G(x)$ for the set of all $g$ with $gx = xg$. And $C_G(G)$ is the *centre* $Z(G)$.
 
 An example in $S_4$: let $c = (1\,2\,3)$ and $H = \lbrace e, c, c^2 \rbrace$. The permutation $gcg^{-1}$ sends $g(1)$ to $g(2)$, $g(2)$ to $g(3)$ and $g(3)$ to $g(1)$. So $gcg^{-1} = (g(1)\,g(2)\,g(3))$.
 
 :::pause
 Find $N_{S_4}(H)$ and $C_{S_4}(H)$.
 +++
-As $c$ generates $H$, it is enough to look at $gcg^{-1}$. It is in $H$ exactly when $g$ carries $\lbrace 1, 2, 3 \rbrace$ to itself. So $g$ leaves $4$ in its place, and the normaliser consists of the six permutations of $1, 2, 3$. And $gcg^{-1} = c$ exactly when $g$ turns the three numbers round. So the centraliser is $H$ itself. The transposition $(1\,2)$ is in the normaliser, and it exchanges $c$ and $c^2$.
+As $c$ generates $H$, it is enough to look at $gcg^{-1}$: if it is in $H$, then $gHg^{-1} \subseteq H$, and the two are equal, since $H$ is finite. Now $gcg^{-1}$ is in $H$ exactly when $g$ carries $\lbrace 1, 2, 3 \rbrace$ to itself. So $g$ leaves $4$ in its place, and the normaliser consists of the six permutations of $1, 2, 3$. And $gcg^{-1} = c$ exactly when $g$ is $e$, $c$ or $c^2$. So the centraliser is $H$ itself. The transposition $(1\,2)$ is in the normaliser, and it exchanges $c$ and $c^2$.
 :::
 
 [^nested]: ![nested]
-  The $24$ elements of $S_4$. The first row is the normaliser $N$ of $H$. The light dots are $H$, which is also its centraliser.
+  The $24$ elements of $S_4$. The first row is the normaliser $N$ of $H$. The light dots on the pale band are $H$, which is also its centraliser.
 
 So here [the centraliser][^nested] is smaller than the normaliser, and the normaliser is smaller than $S_4$.
 
@@ -93,7 +99,7 @@ Let $H \le G$. The quotient $N_G(H)/C_G(H)$ is isomorphic to a subgroup of $\ope
 
 Send the coset $gC_G(H)$ to the automorphism $h \mapsto ghg^{-1}$. Two elements give the same automorphism exactly when they lie in the same coset of the kernel. So this is well defined and injective, and it respects products. In this way each element of the quotient permutes the elements of $H$, and only the identity moves nothing.
 
-In the example $N/C$ has two elements. One does nothing, and the other exchanges $c$ and $c^2$. The group $H$ has no other automorphisms, since $c$ must go to an element of order $3$.
+In the example let $N$ be the normaliser and $C$ the centraliser of $H$. Then $N/C$ has two elements. One does nothing, and the other exchanges $c$ and $c^2$. The group $H$ has no other automorphisms, since $c$ must go to an element of order $3$.
 
 :::pause
 Let $H$ have two elements. What can you say about $N_G(H)$ and $C_G(H)$?
@@ -101,9 +107,14 @@ Let $H$ have two elements. What can you say about $N_G(H)$ and $C_G(H)$?
 They are equal. An automorphism of $H$ leaves $e$ in its place, and so it leaves the other element in its place too. So $\operatorname{Aut}(H)$ has one element. In particular, a normal subgroup with two elements lies in the centre.
 :::
 
+::drills how-it-moves
+
 ## Products of subgroups
 
-The product $HK$ of two subgroups is the set of all $hk$. In general it is not a subgroup. In $S_3$ the product of $\lbrace e, (1\,2) \rbrace$ and $\lbrace e, (1\,3) \rbrace$ has four elements, and $4$ does not divide $6$. To have a subgroup, one must be able to bring $hk \cdot h'k'$ into the form $h''k''$.
+The product $HK$ of two subgroups is the set of all $hk$. In general it is not a subgroup. In $S_3$ the product of $\lbrace e, (1\,2) \rbrace$ and $\lbrace e, (1\,3) \rbrace$ has [four elements][^four], and $4$ does not divide $6$, as it would have to by Lagrange's theorem. To have a subgroup, one must be able to bring $hk \cdot h'k'$ into the form $h''k''$.
+
+[^four]: ![four]
+  The six elements of $S_3$. The filled ones are the products $hk$, with $e$ and $(1\,2)$ for $h$ in the rows, and $e$ and $(1\,3)$ for $k$ in the columns. The hollow ones are not reached.
 
 :::atom grp.cosets.normalising-product | One normalises the other
 Let $H$ and $K$ be subgroups of $G$, and let $K \le N_G(H)$. Then $HK = KH$ is a subgroup of $G$, and $H$ is normal in it.
@@ -133,6 +144,8 @@ The element $nmn^{-1}m^{-1}$ lies in $M$ and in $N$, as we have just seen. So it
 If the orders have no common divisor except $1$, then $N \cap M$ has one element. For its order divides both.
 :::
 
+::drills products
+
 It is not enough that one of them is normal. In $S_3$ the subgroups $\lbrace e, (1\,2\,3), (1\,3\,2) \rbrace$ and $\lbrace e, (1\,2) \rbrace$ meet only in $e$, and the first one is normal. But $(1\,2)$ and $(1\,2\,3)$ do not commute.
 
 ## Calculating with generators
@@ -156,6 +169,8 @@ So the centre is $\lbrace e \rbrace$ if $n$ is odd, and it consists of $e$ and [
 [^half]: ![half]
   From each corner a dotted line goes through the middle. In the hexagon it ends at the opposite corner, in the pentagon in the middle of a side. So only the hexagon has a half turn.
 
+::drills commuting
+
 ## Equal to its own centraliser
 
 A subgroup $A$ is abelian exactly when it lies in its own centraliser, $A \subseteq C_G(A)$. What does it mean that the two are equal?
@@ -164,7 +179,7 @@ A subgroup $A$ is abelian exactly when it lies in its own centraliser, $A \subse
 Let $A \le G$. Then $C_G(A) = A$ holds exactly when $A$ is abelian and no larger subgroup of $G$ that contains $A$ is abelian. Such an $A$ is called a *maximal abelian* subgroup. It contains the centre $Z(G)$.
 :::
 
-Let $A$ be abelian. If $x$ commutes with all of $A$ and does not lie in $A$, then $A$ and $x$ generate a larger subgroup, and it is abelian, since its generators commute with each other. Conversely, if an abelian subgroup $B$ contains $A$, then $B$ lies in $C_G(A)$. And what commutes with all of $G$ commutes with $A$.
+Let $A$ be abelian. If $x$ commutes with all of $A$ and does not lie in $A$, then $A$ and $x$ generate a larger subgroup, and it is abelian, since its generators commute with each other. Conversely, if an abelian subgroup $B$ contains $A$, then $B$ lies in $C_G(A)$. If this is $A$, then $B = A$. And what commutes with all of $G$ commutes with $A$.
 
 :::atom grp.cosets.eg-maximal-abelian-subgroups-of-d4 | Three in $D_4$
 In $D_4$ there are exactly [three maximal abelian subgroups][^three], each with four elements:
@@ -182,16 +197,34 @@ A maximal abelian subgroup $A$ contains the centre $\lbrace e, r^2 \rbrace$. The
 
 So *maximal* does not mean that there is only one. For the normaliser there was a single best answer. Here there are three, and none contains another.
 
+:::recall guess
+Both questions ask for something largest. The elements that carry $H$ to itself can all be allowed together. Two elements that commute with $r^2$ need not commute with each other.
+:::
+
+::drills several-answers
+
 ## What to take with you
 
 - If you look for the largest thing with some property, collect all elements that are allowed, and see whether they are allowed together.
 - One way to show that a subgroup is normal is to find a homomorphism whose kernel it is.
 - The element $nmn^{-1}m^{-1}$ measures how far $n$ and $m$ are from commuting. Bracket it in two ways.
-- To find a centraliser, test the generators.
+- To find the centraliser of $H$, test generators of $H$.
+
+:::write whole-proof proof | Two proofs from memory
+(a) Let $H$ be a subgroup of $G$, and let $N_G(H)$ consist of the $g$ in $G$ with $gHg^{-1} = H$. Prove that this is a subgroup, that $H$ is normal in it, and that it contains every subgroup $K$ of $G$ in which $H$ is normal.
+
+(b) Let $N$ and $M$ be normal subgroups of $G$ with $N \cap M = \lbrace e \rbrace$. Prove that $nm = mn$ for all $n$ in $N$ and $m$ in $M$.
++++ hint
+In (a) the word *normal* gives you the last two claims almost at once. In (b) look at $nmn^{-1}m^{-1}$.
++++
+(a) $N_G(H)$ contains $e$. If $g$ and $k$ lie in it, then $(gk)H(gk)^{-1} = g(kHk^{-1})g^{-1} = gHg^{-1} = H$. Conjugate $gHg^{-1} = H$ by $g^{-1}$, and get $H = g^{-1}Hg$. So it is a subgroup. For $h$ in $H$ we have $hHh^{-1} = H$, so it contains $H$. Each of its elements carries $H$ to itself, so $H$ is normal in it. If $H$ is normal in $K$, then $kHk^{-1} = H$ for each $k$ in $K$. So $K$ lies in $N_G(H)$.
+
+(b) The element $(nmn^{-1})\,m^{-1}$ lies in $M$, since $M$ is normal. The same element is $n\,(mn^{-1}m^{-1})$, and this lies in $N$, since $N$ is normal. So it lies in $N \cap M$, and it is $e$. From $nmn^{-1}m^{-1} = e$ follows $nm = mn$.
+:::
 
 ## Problems
 
-In the first problem $Q_8$ is the group of the quaternions $\pm 1, \pm i, \pm j, \pm k$, with $i^2 = j^2 = k^2 = -1$ and $ij = k = -ji$. In the last one a *field* is a set with an addition and a multiplication that satisfy the usual rules, in which one can divide by everything except $0$. Examples are the rational numbers and the residues modulo $5$. And $GL_2(F)$ is the group of the invertible $2 \times 2$ matrices with entries in $F$.
+In the first problem $Q_8$ is the group of the quaternions $\pm 1, \pm i, \pm j, \pm k$, with $i^2 = j^2 = k^2 = -1$ and $ij = k = -ji$. In the solutions $S_3$ and $S_4$ are the groups of the permutations of three and of four things, $A_3$ is the subgroup of $S_3$ that consists of $e$ and the two cycles of length three, $C_3$ is a cyclic group with three elements, and $\langle x \rangle$ consists of the powers of $x$. In the last problem a *field* is a set with an addition and a multiplication that satisfy the usual rules, in which one can divide by everything except $0$. Examples are the rational numbers and the residues modulo $5$. And $GL_2(F)$ is the group of the invertible $2 \times 2$ matrices with entries in a field $F$, and $I$ is the identity matrix.
 
 ::problem x.grp.cosets.centre-and-centralisers.20
 

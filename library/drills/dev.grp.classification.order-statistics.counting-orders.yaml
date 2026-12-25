@@ -1,0 +1,200 @@
+owner: dev.grp.classification.order-statistics.counting-orders
+piles:
+- name: what-refutes
+  title: What is a reason?
+  show: 1
+  place: after the word invariant
+  note: '*Only what an isomorphism must keep.* Ask of each fact: if I rename the elements, does it stay true? Then a difference
+    is a proof. What only belongs to one description of the group is no reason.'
+  items:
+  - id: dev.grp.classification.order-statistics.counting-orders/prove-that-they-differ
+    marks: {purpose: what-refutes-isomorphism, capability: recognise, about: [grp.classification.standard-invariants, grp.classification.false-agreeing-invariants-isomorphic],
+      needs: [], world: any, load: 1, belief: Whatever looks different is different.}
+    form: choice
+    many: true
+    question: $G$ and $H$ are finite groups. Which of these facts prove that they are not isomorphic?
+    options:
+    - $G$ has five elements of order $2$, and $H$ has three.
+    - The centres of $G$ and $H$ both have two elements.
+    - $G$ consists of permutations, and $H$ of matrices.
+    - In $H$ every element is the square of some element, and in $G$ this is not so.
+    - Someone has found a bijection from $G$ to $H$ that is not a homomorphism.
+    notes:
+    - ''
+    - Do equal numbers exclude an isomorphism?
+    - Can a group be described in two ways?
+    - ''
+    - Could another bijection be one?
+    answer:
+    - 0
+    - 3
+    explanation: An isomorphism keeps the order of each element, and it carries squares to squares. So the first and the
+      fourth fact exclude one. Centres of the same size are what one expects for isomorphic groups, and they also occur
+      otherwise. One and the same group can be written with permutations and with matrices. And between two isomorphic groups
+      there are many bijections, most of which are no homomorphisms if the groups are not very small.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/CountingOrders.lean
+      declaration: Arche.Drills.Items.CountingOrders.prove_that_they_differ
+      scope: 'For all finite groups G and H the first and the fourth fact each exclude an isomorphism. The other three do
+        not: there are isomorphic groups that have the fact. Also proved: an isomorphism keeps orders and carries squares
+        to squares, D4 and Q8 have centres of size 2 and are not isomorphic, every finite group can be written with permutations
+        and with matrices, and for isomorphic groups with at least 3 elements fewer than half of the bijections are homomorphisms.'
+- name: rows
+  title: Make a row, read a row
+  show: 1
+  place: after the group with six elements of order four
+  note: '*Orders in a product.* The order of a pair is the least common multiple of the two orders. So the numbers for a
+    product come from the numbers for its factors. As a check, all numbers together, with the $1$ for the identity, must
+    give the order of the group.'
+  items:
+  - id: dev.grp.classification.order-statistics.counting-orders/row-of-a-product
+    marks: {purpose: orders-in-a-product, capability: apply, about: [grp.products.order-in-product], needs: [], world: S3
+        x C3, load: 2, belief: The orders in a product are the products of the orders.}
+    form: numbers
+    question: Let $S_3$ be the group of the permutations of three things and $C_3$ a cyclic group with three elements. How
+      many elements of each order does $S_3 \times C_3$ have?
+    rows:
+    - order $2$
+    - order $3$
+    - order $6$
+    - order $9$
+    answer:
+    - 3
+    - 8
+    - 6
+    - 0
+    explanation: '$S_3$ has one element of order $1$, three of order $2$ and two of order $3$. $C_3$ has one of order $1$
+      and two of order $3$. A pair has order $2$ if it is $(x, e)$ with $x$ of order $2$: there are $3$. Its order divides
+      $3$ if both orders do: there are $3 \cdot 3 = 9$, and without the identity $8$. It is $6$ for $x$ of order $2$ and
+      $y$ of order $3$: there are $3 \cdot 2 = 6$. The sum is $1 + 3 + 8 + 6 = 18$.'
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/CountingOrders.lean
+      declaration: Arche.Drills.Items.CountingOrders.row_of_a_product
+      scope: For the permutations of any three things and any cyclic group with three elements the product has 3, 8, 6 and
+        0 elements of the orders 2, 3, 6 and 9, and 18 elements in all. The numbers for the two factors, the least common
+        multiple as the order of a pair, and the three descriptions of the pairs in the explanation are proved.
+- name: one-number
+  title: Is one number enough?
+  show: 1
+  place: after the comparison of the rows
+  note: '*Can one do with less?* For some orders a single number already separates all groups in the list. For others it
+    does not. Write down the groups of the order in question first.'
+  items:
+  - id: dev.grp.classification.order-statistics.counting-orders/only-the-involutions
+    marks: {purpose: which-data-separate, capability: apply, about: [grp.classification.order-statistics-distinguish-the-models-up-to-fifteen],
+      needs: [], world: small, load: 2, belief: The elements of order two determine a small group.}
+    form: choice
+    many: true
+    question: Two groups have the same order $n$ and equally many elements of order $2$. For which $n$ can one be sure that
+      they are isomorphic?
+    options:
+    - $n = 4$
+    - $n = 6$
+    - $n = 9$
+    - $n = 10$
+    - $n = 12$
+    notes:
+    - ''
+    - ''
+    - How many elements of order $2$ are there in a group with $9$ elements?
+    - ''
+    - Which groups with $12$ elements have exactly one element of order $2$?
+    answer:
+    - 0
+    - 1
+    - 3
+    explanation: 'For $n = 4$ every group has $1$ or $3$ elements of order $2$, and there is one group for each number.
+      For $n = 6$ and $n = 10$ there are only two groups: the cyclic one with $1$, and the symmetries of a triangle or a
+      pentagon with $3$ or $5$. For $n = 9$ there is no element of order $2$ at all, but there are two groups. For $n =
+      12$ the cyclic group and the group generated by $a$ of order $6$ and $b$ with $b^2 = a^3$ and $bab^{-1} = a^{-1}$
+      both have one.'
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/CountingOrders.lean
+      declaration: Arche.Drills.Items.CountingOrders.only_the_involutions
+      scope: Any two groups with 4, any two with 6 and any two with 10 elements are isomorphic if they have equally many
+        elements of order 2. For 9 and 12 two groups that are not isomorphic are given with equal numbers. The numbers in
+        the explanation are proved, with the lists of the groups with 4, 6, 9 and 10 elements, and every group generated
+        by a and b as described has 12 elements, one of order 2, and is not cyclic.
+- name: what-orders-miss
+  title: Other things to count
+  show: 3
+  place: after the squares of the two groups
+  note: '*When one number is blind, try another.* The number of squares and the number of commuting pairs do not change
+    under an isomorphism either. But each of them is blind somewhere too. For example, all commutative groups of one order
+    have equally many commuting pairs.'
+  items:
+  - id: dev.grp.classification.order-statistics.counting-orders/count-the-squares
+    marks: {purpose: count-the-squares, capability: apply, about: [grp.classification.standard-invariants], needs: [], world: order
+        8, load: 2, belief: Half of the elements are squares.}
+    form: numbers
+    question: An element $s$ of a group is a square if $s = x^2$ for some $x$ in the group. How many squares does each group
+      have? ($C_2$ is a cyclic group with two elements, and in $Q_8$ one has $i^2 = j^2 = k^2 = ijk = -1$.)
+    rows:
+    - the cyclic group with $8$ elements
+    - the symmetries of a square
+    - $Q_8 = \lbrace \pm 1, \pm i, \pm j, \pm k \rbrace$
+    - $C_2 \times C_2 \times C_2$
+    answer:
+    - 4
+    - 2
+    - 2
+    - 1
+    explanation: In the cyclic group with the generator $a$ the squares are the elements with an even exponent, $e, a^2,
+      a^4, a^6$. The squares of reflections are $e$, and those of turns are $e$ and the half turn. In $Q_8$ the squares
+      are $1$ and $-1$. And in the last group $x^2 = e$ for all $x$. So this number does not separate the symmetries of
+      a square from $Q_8$, although the numbers of elements of order $2$ do.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/CountingOrders.lean
+      declaration: Arche.Drills.Items.CountingOrders.count_the_squares
+      scope: The numbers of squares 4, 2, 2 and 1 are proved, the first for every cyclic group with 8 elements. The squares
+        are the listed ones, with Q8 taken inside the quaternions, and the symmetries of a square and Q8 differ in the number
+        of elements of order 2.
+  - id: dev.grp.classification.order-statistics.counting-orders/commuting-pairs
+    marks: {purpose: count-commuting-pairs, capability: apply, about: [grp.classification.standard-invariants], needs: [],
+      world: order 8, load: 2, belief: Commuting pairs tell any two groups apart.}
+    form: numbers
+    question: For how many pairs $(x, y)$ of elements of the group is $xy = yx$? Here $x = y$ is allowed, and $(x, y)$ and
+      $(y, x)$ count separately if $x \ne y$. ($C_2$ is a cyclic group with two elements, and in $Q_8$ one has $i^2 = j^2
+      = k^2 = ijk = -1$.)
+    rows:
+    - $Q_8 = \lbrace \pm 1, \pm i, \pm j, \pm k \rbrace$
+    - the symmetries of a square
+    - $C_2 \times Q_8$
+    answer:
+    - 40
+    - 40
+    - 160
+    explanation: Count for each $x$ the elements $y$ that commute with it. In $Q_8$ these are all $8$ for $x = \pm 1$, and
+      for each of the other six elements $4$, namely its own powers. This gives $2 \cdot 8 + 6 \cdot 4 = 40$. In the symmetries
+      of a square $e$ and the half turn commute with everything, and each other element with exactly $4$. This gives $40$
+      again. For the pairs $(c, q)$ with $c$ in $C_2$ only the second entries matter, so one gets $2 \cdot 2 \cdot 40 =
+      160$. In a commutative group with $16$ elements the number is $256$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/CountingOrders.lean
+      declaration: Arche.Drills.Items.CountingOrders.commuting_pairs
+      scope: The numbers 40, 40 and 160 are proved, with the number of elements that commute with each single element of
+        Q8 and of the symmetries of a square. For every commutative A and every B the number for A x B is |A| |A| times
+        the number for B, and it is 256 for every commutative group with 16 elements.
+  - id: dev.grp.classification.order-statistics.counting-orders/all-of-order-three
+    marks: {purpose: same-orders-different-groups, capability: apply, about: [grp.zoo.smallest-equal-order-statistics],
+      needs: [], world: order 27, load: 2, belief: 'If all elements look alike, so do the groups.'}
+    form: yesno
+    question: Two groups have $27$ elements each, and in both every element other than $e$ has order $3$. Must they be isomorphic?
+    answer: false
+    explanation: One such group consists of the triples of residues modulo $3$ with addition. For the other take the same
+      triples with the product $(x, y, z)(x', y', z') = (x + x', y + y', z + z' + xy')$. One calculates $(x, y, z)^3 = (3x,
+      3y, 3z + 3xy) = (0, 0, 0)$. But $(1, 0, 0)(0, 1, 0) = (1, 1, 1)$ and $(0, 1, 0)(1, 0, 0) = (1, 1, 0)$. So the second
+      group is not commutative. If every element other than $e$ had order $2$, both groups would be commutative and the
+      answer would be yes for groups of the same finite order.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/CountingOrders.lean
+      declaration: Arche.Drills.Items.CountingOrders.all_of_order_three
+      scope: The two groups of triples in the explanation have 27 elements, every element other than e has order 3 in both,
+        and they are not isomorphic. The formula for the third power and the two products are proved. Any two groups with
+        the same finite number of elements in which every element other than e has order 2 are commutative and isomorphic.

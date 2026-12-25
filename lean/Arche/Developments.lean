@@ -1177,3 +1177,9 @@ import Arche.Developments.OnePicture.Claim3
 import Arche.Developments.OnePicture.Claim4
 import Arche.Developments.OnePicture.Claim5
 import Arche.Developments.OnePicture.Claim6
+import Arche.Developments.ImpossibleBrooch.Claim1
+import Arche.Developments.ImpossibleBrooch.Claim2
+import Arche.Developments.ImpossibleBrooch.Claim3
+import Arche.Developments.ImpossibleBrooch.Claim4
+import Arche.Developments.ImpossibleBrooch.Claim5
+import Arche.Developments.ImpossibleBrooch.Claim6

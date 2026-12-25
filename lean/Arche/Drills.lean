@@ -105,3 +105,6 @@ import Arche.Drills.Items.OneChoice
 import Arche.Drills.Items.CountComplements
 import Arche.Drills.Items.NoCopyInside
 import Arche.Drills.Items.SameTwist
+import Arche.Drills.Items.OnePrimeEach
+import Arche.Drills.Items.LeftAlone
+import Arche.Drills.Items.WhichRules

@@ -1,0 +1,47 @@
+id: lin.spectral.false-symmetric-complex.witness
+kind: witness
+cluster: lin-spectral
+status: draft
+title: A symmetric matrix with square zero
+gist: Its only line of eigenvectors is perpendicular to itself for the product without conjugates.
+body: |-
+  Let
+  $$A=\begin{pmatrix}1&i\\i&-1\end{pmatrix}.$$
+  Then $A^{\mathsf T}=A$ and $A^2=0$, but $A\ne0$. If $Av=\lambda v$ with $v\ne0$, then $0=A^2v=\lambda^2v$, so $\lambda=0$. A basis of eigenvectors would consist of vectors in the kernel, and $A$ would be $0$. In fact the kernel is the line spanned by $(1,i)$.
+
+  *Where the argument fails*
+
+  For real symmetric matrices one takes an eigenvector and goes on with the vectors perpendicular to it. For this the line and its perpendicular space must make up the whole space. With the symmetric product $x_1y_1+x_2y_2$ the eigenvector $v=(1,i)$ has the product $1+i^2=0$ with itself. Its perpendicular space is its own line, and nothing new is found. With the product $x_1\overline{y_1}+x_2\overline{y_2}$ this cannot happen, but for that product $A$ is not self-adjoint.
+
+  *What is true*
+
+  A complex matrix that equals its conjugate transpose has an orthonormal basis of eigenvectors [[lin.spectral.normal]].
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+refutes: lin.spectral.false-symmetric-complex
+requires:
+- atom: lin.spectral.false-symmetric-complex
+  capability: read
+  reason: 'Know the claim that this example refutes: can every complex symmetric matrix be made diagonal?'
+- atom: lin.spectral.self-adjoint-real
+  capability: read
+  reason: See which step of the proof for self-adjoint operators is lost.
+- atom: lin.spectral.normal
+  capability: read
+  reason: Know the theorem that is true for complex matrices.
+parts:
+- id: where-the-argument-fails
+  title: Where the argument fails
+- id: what-is-true
+  title: What is true
+lean:
+  path: lean/Arche/Lessons/First/L2Spectral/SymmetricComplex.lean
+  declaration: Arche.Lessons.First.L2Spectral.SymmetricComplex.symmetricComplex
+  scope: The matrix is symmetric, nonzero and has square zero; its eigenvalues are 0 by 0 = A²v = λ²v, a basis of
+    eigenvectors would lie in the kernel, and the kernel is the line spanned by (1,i). For the product without conjugates
+    (1,i) has product 0 with itself and its perpendicular space is its own line. For the product with conjugates
+    every line and its perpendicular space make up ℂ² and A is not self-adjoint. The refuted claim is negated, and
+    the last paragraph is derived for every n from the certificate of lin.spectral.normal. The description of the
+    proof for real symmetric matrices is not formalised.

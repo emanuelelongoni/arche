@@ -41,19 +41,6 @@ are the same: monic means injective, and epic means surjective, among sets. No p
 
 Run by Opus 5.6.
 
-## Six records renewed after a change of wording, second inquiry of lane w3, 24 December 2026
-
-The records of `cat.forget.laws.proof`, `cat.forget.faithful.proof`, `cat.forget.conservative.proof`,
-`cat.forget.post.proof`, `cat.bidual.variance.proof` and `cat.bidual.square.proof` went stale because their
-statements, and three of the proofs, were written as full sentences. The claims are the same.
-
-- Commit: `f52924023c3dae3f9a1d1d5e0c2a27be90c5b167`.
-- Comparison: the new wording was read against the declarations that the records name.
-- Test: `tests/forget.lean` and `tests/bidual.lean` were compiled with the line `import Arche` replaced by the module
-  they test. Exit code 0, and the axioms are among the three standard ones.
-
-Run by Opus 5.6.
-
 ## Records renewed for lane l2 of "First words", 24 December 2026
 
 Old definitions and statements on operators were put into full sentences with titles. This made the
@@ -77,14 +64,5 @@ with its declaration.
   TauCeti. Exit code 0 for each, and the axioms are among the three standard ones. Fourteen records renewed.
 
 Run by Opus 5.6.
-
-## One record renewed again after merging the linear lane, 25 December 2026
-
-The record of `cat.bidual.variance.proof` was renewed for the second inquiry of lane w3. The merge took the coverage file of the
-linear lane, so it is renewed here once more. The claim is the same.
-
-- Commit: `61059eda2e8be7ec3e35d27c97b610683ccd65b4`.
-- Comparison: the wording was read against the declaration that the record names.
-- Test: `tests/bidual.lean` was compiled again. Exit code 0, and the axioms are among the three standard ones.
-
-Run by Opus 5.6.
+- `tests/channels.lean` and `tests/rail.lean`: compiled in the same way when seven statements on normal operators and on
+  orthogonal projections were written out in full sentences. Exit code 0. Seven records renewed.

@@ -69,7 +69,7 @@ Chance in time.
 
 1. **What is a chain?** 7 atoms.
 2. **What does it look like backwards?** 4 atoms.
-   - *Needs, traced:* [What is a chain?](#chains) · [Why has a symmetric matrix an orthonormal basis of eigenvectors?](linear.md#spectral)
+   - *Needs, traced:* [What is a chain?](#chains) · [Why has a real symmetric matrix an orthonormal basis of eigenvectors?](linear.md#spectral)
 3. **How long does it take?** 7 atoms.
    - *Needs, traced:* [What does it look like backwards?](#chains) · [Why may expectations always be added?](#independence)
 4. **How can one sample from what one cannot count?** 6 atoms.
@@ -208,4 +208,4 @@ What data can say.
 
 1. **When is the sparse solution the only one?** 5 atoms.
 2. **Why do random measurements work?** 4 atoms.
-   - *Needs, traced:* [What does a large random matrix look like?](#concentration) · [What is special about the Gaussian case?](#concentration) · [How is a product of sums bounded?](analysis.md#inequalities-ana) · [When is the sparse solution the only one?](#sparse) · [Why has a symmetric matrix an orthonormal basis of eigenvectors?](linear.md#spectral)
+   - *Needs, traced:* [What does a large random matrix look like?](#concentration) · [What is special about the Gaussian case?](#concentration) · [How is a product of sums bounded?](analysis.md#inequalities-ana) · [When is the sparse solution the only one?](#sparse) · [Why has a real symmetric matrix an orthonormal basis of eigenvectors?](linear.md#spectral)

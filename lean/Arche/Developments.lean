@@ -1013,3 +1013,12 @@ import Arche.Developments.WhenIIsAdmitted.Claim3
 import Arche.Developments.WhenIIsAdmitted.Claim4
 import Arche.Developments.WhenIIsAdmitted.Claim5
 import Arche.Developments.WhenIIsAdmitted.Claim6
+import Arche.Developments.NowhereToMeet.Claim1
+import Arche.Developments.NowhereToMeet.Claim2
+import Arche.Developments.NowhereToMeet.Claim3
+import Arche.Developments.NowhereToMeet.Claim4
+import Arche.Developments.NowhereToMeet.Claim5
+import Arche.Developments.NowhereToMeet.Claim6
+import Arche.Developments.NowhereToMeet.Claim7
+import Arche.Developments.NowhereToMeet.Claim8
+import Arche.Developments.NowhereToMeet.Claim9

@@ -686,10 +686,10 @@ with Fig("ramps", 150) as f:
 with Fig("tails", 150) as f:
     P = [(128 + 104 * .66 ** k * math.cos(2.1 * k + 2.6), 76 + 74 * .66 ** k * math.sin(2.1 * k + 2.6)) for k in range(9)]
     for n in (1, 3, 5):
-        q = P[n:]
+        q, m = P[n:], 14 - 1.6 * n
         x0, x1, y0, y1 = min(x for x, _ in q), max(x for x, _ in q), min(y for _, y in q), max(y for _, y in q)
-        f.box(x0 - 8, y0 - 8, x1 - x0 + 16, y1 - y0 + 16, "wash", r=8)
-        f.box(x0 - 8, y0 - 8, x1 - x0 + 16, y1 - y0 + 16, "l", r=8)
+        f.box(x0 - m, y0 - m, x1 - x0 + 2 * m, y1 - y0 + 2 * m, "wash", r=8)
+        f.box(x0 - m, y0 - m, x1 - x0 + 2 * m, y1 - y0 + 2 * m, "l", r=8)
     for x, y in P:
         f.dot(x, y, "a", 3)
     f.dot(128, 76, "b", 3)
@@ -719,7 +719,7 @@ with Fig("wall", 150) as f:
 with Fig("squeeze", 74) as f:
     X = lambda u: 128 + 112 * u
     f.line(X(-1), 34, X(1), 34)
-    for x in range(-60, 61):
+    for x in range(-14, 15):
         f.line(X(x / (1 + abs(x))), 27, X(x / (1 + abs(x))), 41, "l" if abs(x) < 6 else "h")
     for x in (-2, -1, 0, 1, 2):
         f.text(X(x / (1 + abs(x))), 60, str(x).replace("-", "−"), size=12)

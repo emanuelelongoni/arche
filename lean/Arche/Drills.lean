@@ -114,3 +114,10 @@ import Arche.Drills.Items.OneChoice
 import Arche.Drills.Items.CountComplements
 import Arche.Drills.Items.NoCopyInside
 import Arche.Drills.Items.SameTwist
+import Arche.Drills.Items.WhatANumberForbids
+import Arche.Drills.Items.OnlyOneSimpleGroup
+import Arche.Drills.Items.TwoModels
+import Arche.Drills.Items.EightPoints
+import Arche.Drills.Items.WhichResist
+import Arche.Drills.Items.TwoPrimes
+import Arche.Drills.Items.OneInvolution

@@ -24,7 +24,13 @@ For an invertible matrix choose the columns one after the other. Over $\mathbb{F
 Over $\mathbb{F}_2$ there are $7$ first columns, then $6$, and then $4$ that are not a sum of multiples of the first two. And $7 \cdot 6 \cdot 4 = 168$.
 :::
 
-The same number. But the entries come from different fields, and the matrices have different sizes. Can these still be the same group, and how would one find out?
+The same number. But the entries come from different fields, and the matrices have different sizes.
+
+::drills count-matrices
+
+:::write guess short | A guess
+Can these still be the same group? How would you find out? What would show that they are not, and what would show that they are?
+:::
 
 ## Eight points and seven points
 
@@ -38,12 +44,14 @@ $$t = \pm\begin{pmatrix} 1 & 1 \\ 0 & 1 \end{pmatrix}, \quad m = \pm\begin{pmatr
 
 They act as $z \mapsto z + 1$, as $z \mapsto \frac{3z}{5} = 2z$, and as $z \mapsto -\frac{1}{z}$.
 
+::drills fractions
+
 [^line]: ![line]
   The eight points. The map $t$ turns the outer seven round by one step. The dotted lines join the points that $w$ exchanges.
 
 The second group moves the seven vectors of $\mathbb{F}_2^3$ that are not $0$. They are the points of the *Fano plane*. A line of this plane consists of the three non-zero vectors of a subspace of dimension two: two vectors and their sum.
 
-Only the identity fixes all seven vectors. In the first group, a matrix that fixes $0$, $\infty$ and $1$ has $b = 0$, $c = 0$ and $a = d$, so it is $\pm I$. So in both cases nothing is lost if we look only at how the points move.
+Only the identity fixes all seven vectors. In the first group, a matrix that fixes $0$, $\infty$ and $1$ has $b = 0$, $c = 0$ and $a = d$, so it is $\pm I$. So in both cases different elements move the points differently. And a product of two matrices moves the points as the two do one after the other, the right one first.
 
 ## Sorting the first group
 
@@ -55,7 +63,7 @@ Conjugate matrices have the same trace. So we first sort the matrices with deter
 Let $p$ be a prime and $s$ in $\mathbb{F}_p$. The number of $2 \times 2$ matrices over $\mathbb{F}_p$ with determinant $1$ and trace $s$ is $p^2 - p$, $p^2$ or $p^2 + p$, according as the polynomial $x^2 - sx + 1$ has no root, one root or two roots in $\mathbb{F}_p$.
 :::
 
-For let $a$ be the upper left entry. Then the lower right one is $s - a$, and the other two must have the product $a(s - a) - 1 = -(a^2 - sa + 1)$. If $a$ is not a root, this is not $0$, and there are $p - 1$ possible pairs. If $a$ is a root, the product is $0$, and there are $2p - 1$ pairs, which is $p$ more.
+For let $a$ be the upper left entry. Then the lower right one is $s - a$, and the other two must have the product $a(s - a) - 1 = -(a^2 - sa + 1)$. If $a$ is not a root, this is not $0$, and there are $p - 1$ possible pairs. If $a$ is a root, the product is $0$, and there are $2p - 1$ pairs, which is $p$ more. So there are $p(p - 1)$ matrices, and $p$ more for each root.
 
 Modulo $7$ the polynomial $x^2 - sx + 1$ has no root for $s = 0$ and $s = \pm 3$, one for $s = \pm 2$, and two for $s = \pm 1$. This gives $42$, $49$ and $56$ matrices.
 
@@ -65,7 +73,7 @@ Now fix one matrix $g$. Its class has as many elements as the index of its centr
 Let $g$ be a $2 \times 2$ matrix over a field, with trace $s$ and determinant $\delta$. Suppose that $g$ is not a multiple of $I$. The matrices that commute with $g$ are exactly the matrices $\alpha I + \beta g$, each for one pair $(\alpha, \beta)$. The determinant of $\alpha I + \beta g$ is $\alpha^2 + s\alpha\beta + \delta\beta^2$.
 :::
 
-The reason is that for some vector $v$ the two vectors $v$ and $gv$ form a basis. Otherwise $g$ would send every vector to a multiple of itself, and then $g$ is a multiple of $I$. A matrix $h$ that commutes with $g$ is known as soon as one knows $hv$, for $h(gv) = g(hv)$. If $hv = \alpha v + \beta gv$, then $h$ and $\alpha I + \beta g$ agree on $v$ and on $gv$.
+The reason is that for some vector $v$ the two vectors $v$ and $gv$ form a basis. Otherwise $g$ would send every vector to a multiple of itself. The factors for $e_1 = (1, 0)$, $e_2 = (0, 1)$ and $e_1 + e_2$ must then agree, and $g$ is a multiple of $I$. A matrix $h$ that commutes with $g$ is known as soon as one knows $hv$, for $h(gv) = g(hv)$. If $hv = \alpha v + \beta gv$, then $h$ and $\alpha I + \beta g$ agree on $v$ and on $gv$.
 
 So the centraliser of $g$ among the matrices with determinant $1$ has as many elements as the equation $\alpha^2 + s\alpha\beta + \beta^2 = 1$ has solutions.
 
@@ -77,7 +85,7 @@ For $s = 2$ the equation is $(\alpha + \beta)^2 = 1$. So $\alpha + \beta = \pm 1
 For $s = 0$ it is $\alpha^2 + \beta^2 = 1$. Two squares have the sum $1$ as $0 + 1$, as $1 + 0$ and as $4 + 4$. So there are $2 + 2 + 4 = 8$ solutions.
 :::
 
-In the same way one finds $6$ solutions for $s = \pm 1$ and $8$ for $s = \pm 3$. So the classes among the $336$ matrices have these sizes:
+For the other traces put $u = \alpha + \frac{s\beta}{2}$. The equation becomes $u^2 - \beta^2 = 1$ for $s = \pm 1$, with $6$ solutions, and $u^2 + (2\beta)^2 = 1$ for $s = \pm 3$, with $8$. So the classes among the $336$ matrices have these sizes. Where a row has the sign $\pm$, the numbers are for each of the two traces separately.
 
 | trace | matrices | centraliser | one class |
 |---|---|---|---|
@@ -86,9 +94,11 @@ In the same way one finds $6$ solutions for $s = \pm 1$ and $8$ for $s = \pm 3$.
 | $\pm 3$ | $42$ | $8$ | $42$ |
 | $\pm 2$, not $\pm I$ | $48$ | $14$ | $24$ |
 
-For the traces $0$, $\pm 1$ and $\pm 3$ one class takes up all matrices with this trace. For the trace $2$, and also for $-2$, there are two classes.
+For each of the traces $0$, $1$, $-1$, $3$, $-3$ one class takes up all matrices with this trace. For the trace $2$, and also for $-2$, there are two classes.
 
-Now we identify $A$ with $-A$. The traces $s$ and $-s$ come together, and a class with trace $s \neq 0$ becomes one with the class of the negative matrices. For the trace $0$ the matrices $g$ and $-g$ are in the same class. So this class is halved.
+::drills traces
+
+Now we identify $A$ with $-A$. The traces $s$ and $-s$ come together, and for $s \neq 0$ the class of $g$ and the class of $-g$ become one class. For the trace $0$ the matrices $g$ and $-g$ are in the same class. So this class is halved.
 
 :::atom grp.zoo.psl2-f7-classes-and-simplicity | Six classes, and a simple group
 The group $PSL_2(\mathbb{F}_7)$ has six conjugacy classes, with $1$, $21$, $56$, $42$, $24$ and $24$ elements. Their elements have the orders $1$, $2$, $3$, $4$, $7$ and $7$. The group is simple.
@@ -99,7 +109,7 @@ The group $PSL_2(\mathbb{F}_7)$ has six conjugacy classes, with $1$, $21$, $56$,
 
 - For $s = 0$ this is $g^2 = -I$, so $\pm g$ has order $2$.
 - For $s = -1$ we get $g^3 = -g^2 - g = I$. So $\pm g$ has order $3$. For $s = 1$ take $-g$.
-- For $s = 3$ we get $g^2 = 3g - I$ and $g^4 = 9g^2 - 6g + I = 21g - 8I = -I$. So $\pm g$ has order $4$. For $s = -3$ take $-g$.
+- For $s = 3$ we get $g^2 = 3g - I$ and $g^4 = 9g^2 - 6g + I = 21g - 8I = -I$. And $g^2$ is not $\pm I$, since $g$ is not a multiple of $I$. So $\pm g$ has order $4$. For $s = -3$ take $-g$.
 - For $s = 2$ let $N = g - I$. Then $N^2 = 0$ and $g^k = I + kN$. So if $g \neq I$, the order is $7$. For $s = -2$ take $-g$.
 
 *Two classes with order $7$.* We have seen that there are two. They are the classes of $t$ and of $t^{-1}$. For suppose that $gtg^{-1} = \pm t^{-1}$ for a matrix $g$ with the rows $(a, b)$ and $(c, d)$. The traces show that the sign is $+$. If one writes out $gt = t^{-1}g$, one gets $c = 0$ and $d = -a$. So the determinant is $-a^2 = 1$. But $-1 = 6$ is not a square modulo $7$.
@@ -114,6 +124,8 @@ If one adds $1$, one gets $22$, $25$, $43$, $46$, $49$, $57$, $64$, $67$, $70$, 
 [^sums]: ![sums]
   The sizes of the six classes, drawn to scale. A normal subgroup is made of whole blocks and contains the smallest one.
 
+::drills blocks
+
 ## A first comparison
 
 One can count the elements of each order in $GL_3(\mathbb{F}_2)$ as well. We do not carry out this count, and we shall not need it.
@@ -121,6 +133,8 @@ One can count the elements of each order in $GL_3(\mathbb{F}_2)$ as well. We do 
 :::atom grp.linear.eg-element-orders-in-the-groups-of-order-168 | The same numbers
 Both $PSL_2(\mathbb{F}_7)$ and $GL_3(\mathbb{F}_2)$ have $1$, $21$, $56$, $42$ and $48$ elements of the orders $1$, $2$, $3$, $4$ and $7$.
 :::
+
+::drills same-counts
 
 This is a good reason to believe that the groups are isomorphic. It is not a proof. For instance, there are two groups of order $16$, one abelian and one not, that both have $1$, $3$, $4$ and $8$ elements of the orders $1$, $2$, $4$ and $8$.
 
@@ -157,7 +171,7 @@ As $t$, $m$, $w$ satisfy the relations, there is a homomorphism from $P$ to $PSL
 For the first we use a fact on matrices.
 
 :::atom grp.linear.transvections-generate | Row operations
-Over a field, every matrix with determinant $1$ is a product of matrices that have ones on the diagonal and at most one other entry that is not $0$.
+Over a field, every square matrix with determinant $1$ is a product of matrices that have ones on the diagonal and at most one other entry that is not $0$.
 :::
 
 This is elimination. To multiply by such a matrix from the left is to add a multiple of one row to another. For two rows: if the first column is not already $\begin{pmatrix} 1 \\ 0 \end{pmatrix}$, make the lower entry non-zero, then the upper one $1$, then the lower one $0$. The determinant is still $1$, so the lower right entry is now $1$, and one more step gives $I$.
@@ -177,6 +191,13 @@ Let $B\omega B$ be the set of all products $b\omega b'$ with $b$ and $b'$ in $B$
 
 So $P$ has at most $21 + 147 = 168$ elements. As it is mapped onto a group with $168$ elements, the map is a bijection, and all these words are different.
 :::
+
+So the group consists of [eight blocks][^blocks] with $21$ elements each.
+
+[^blocks]: ![blocks]
+  The subgroup $B$ of the products $\tau^i\mu^j$, and seven other cosets $B\omega\tau^k$. There is one for each of the eight points of the projective line: the elements of one block are those that carry the same point to $\infty$.
+
+::drills obey
 
 From now on we can map out of $PSL_2(\mathbb{F}_7)$. We only need three elements of the other group that obey the six relations.
 
@@ -218,12 +239,16 @@ There is exactly one isomorphism from $PSL_2(\mathbb{F}_7)$ to $GL_3(\mathbb{F}_
 *The map.* By the presentation there is exactly one homomorphism from $PSL_2(\mathbb{F}_7)$ to $GL_3(\mathbb{F}_2)$ with $t \mapsto T$, $m \mapsto M$ and $w \mapsto W$. Its kernel is a normal subgroup. It is not everything, since $T$ moves $e_1$. As $PSL_2(\mathbb{F}_7)$ is simple, the kernel is $\lbrace e \rbrace$. So the map is injective. Both groups have $168$ elements, so it is also surjective.
 :::
 
-Look at how little was calculated. We never compared two products of matrices of different sizes. Six relations made the map. That the group is simple made it injective. And the number $168$, which had aroused the suspicion, made it surjective.
+Look at how little was calculated. We never had to match all products in one group with those in the other. Six relations made the map. That the group is simple made it injective. And the number $168$, which had aroused the suspicion, made it surjective.
+
+:::recall guess
+What did you want to compare first? Equal numbers could only make us hopeful. What was it that decided?
+:::
 
 :::pause
 The group with $168$ elements acts on eight points and on seven points. What does this say about its subgroups?
 +++
-It acts transitively on both. So the stabiliser of one of the eight points has $168/8 = 21$ elements, and that of one of the seven points has $168/7 = 24$. In the first model the subgroup with $24$ elements is hard to see. In the second it is hard to see something that comes in eight. Each model shows what the other hides.
+It acts transitively on both: $t$ and $w$ join all eight points, and $T$ runs through all seven. So the stabiliser of one of the eight points has $168/8 = 21$ elements, and that of one of the seven points has $168/7 = 24$. In the first model the subgroup with $24$ elements is hard to see. In the second it is hard to see something that comes in eight. Each model shows what the other hides.
 :::
 
 ## What to take with you
@@ -231,12 +256,25 @@ It acts transitively on both. So the stabiliser of one of the eight points has $
 - To compare two finite groups, first count something that an isomorphism would keep. If the numbers differ, you are done. If they agree, you still need a map.
 - To map out of a group, look for a presentation. Then it is enough to find elements that obey the relations.
 - To show that a list of relations is complete, bring all words into a normal form and count the forms.
+- $PSL_2(\mathbb{F}_7)$ and $GL_3(\mathbb{F}_2)$ are isomorphic, and they are simple.
 - A homomorphism from a simple group is injective unless it sends everything to $e$.
 - If a permutation or a matrix is to be understood, try to name the points so that it becomes addition or multiplication.
 
+:::write whole-proof proof | The isomorphism, from memory
+You know that $PSL_2(\mathbb{F}_7)$ is simple and has $168$ elements, and that it is given by three generators and six relations. In $GL_3(\mathbb{F}_2)$, which also has $168$ elements, you have found three matrices, not all equal to $I$, that satisfy the same six relations. Prove that the two groups are isomorphic.
++++ hint
+Which map do the relations give you? What can its kernel be?
++++
+Because the three matrices satisfy the relations, there is a homomorphism $f$ from $PSL_2(\mathbb{F}_7)$ to $GL_3(\mathbb{F}_2)$ that sends the generators to the three matrices.
+
+The kernel of $f$ is a normal subgroup. As the group is simple, it is $\lbrace e \rbrace$ or everything. It is not everything, because one of the three matrices is not $I$. So $f$ is injective.
+
+So the image has $168$ elements. This is the number of elements of $GL_3(\mathbb{F}_2)$, and so $f$ is surjective. It is an isomorphism.
+:::
+
 ## Problems
 
-In the first problem the *Sylow $p$-subgroups* are the subgroups whose order is the full power of $p$ in $168$. In the second, $P^2(\mathbb{F}_2)$ is the Fano plane, $P^1(\mathbb{F}_7)$ is the projective line with eight points, and $A_n$ is the group of the even permutations of $n$ points. In the last, a vector is written without brackets and commas, so that $100$ stands for $e_1$.
+In the first problem the *Sylow $p$-subgroups* are the subgroups whose order is the largest power of $p$ that divides $168$, and $n_p$ is their number. It is known that they are all conjugate, that $n_p$ divides $\frac{168}{p^a}$, where $p^a$ is their order, and that every subgroup whose order is a power of $p$ lies in one of them ([[grp.sylow.conjugacy]]). In the second, $P^2(\mathbb{F}_2)$ is the Fano plane, $P^1(\mathbb{F}_7)$ is the projective line with eight points, and $A_n$ is the group of the even permutations of $n$ points. In the last, a vector is written without brackets and commas, so that $100$ stands for $e_1$.
 
 ::problem x.grp.linear.exceptional-isomorphisms.02
 

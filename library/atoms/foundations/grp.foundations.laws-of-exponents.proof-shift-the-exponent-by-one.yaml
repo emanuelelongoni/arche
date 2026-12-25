@@ -37,13 +37,13 @@ source:
   last: 286
 cited_uses:
 - atom: grp.foundations.identity-and-inverse-unique
-  citation: '[[grp.foundations.identity-and-inverse-unique]], [[grp.foundations.inverse-of-product]],
-    and the recursive definition of powers in a monoid (`grp.foundations.powers-in-a-monoid`). The laws
-    for non-negative exponents proved in the first lesson are not needed: Steps 2 and 4 reprove them.'
+  citation: '[[grp.foundations.identity-and-inverse-unique]], [[grp.foundations.inverse-of-product]], and the recursive
+    definition of powers in a monoid (`grp.foundations.powers-in-a-monoid`). The laws for non-negative exponents
+    proved in the first lesson are not needed: Steps 2 and 4 reprove them.'
 - atom: grp.foundations.inverse-of-product
-  citation: '[[grp.foundations.identity-and-inverse-unique]], [[grp.foundations.inverse-of-product]],
-    and the recursive definition of powers in a monoid (`grp.foundations.powers-in-a-monoid`). The laws
-    for non-negative exponents proved in the first lesson are not needed: Steps 2 and 4 reprove them.'
+  citation: '[[grp.foundations.identity-and-inverse-unique]], [[grp.foundations.inverse-of-product]], and the recursive
+    definition of powers in a monoid (`grp.foundations.powers-in-a-monoid`). The laws for non-negative exponents
+    proved in the first lesson are not needed: Steps 2 and 4 reprove them.'
 proves: grp.foundations.laws-of-exponents
 scope_review: reconciled
 references:
@@ -52,19 +52,26 @@ references:
 - grp.foundations.inverse-of-product
 annotations:
   uses_note:
-  - '[[grp.foundations.identity-and-inverse-unique]], [[grp.foundations.inverse-of-product]], and the
-    recursive definition of powers in a monoid (`grp.foundations.powers-in-a-monoid`). The laws for non-negative
-    exponents proved in the first lesson are not needed: Steps 2 and 4 reprove them.'
+  - '[[grp.foundations.identity-and-inverse-unique]], [[grp.foundations.inverse-of-product]], and the recursive
+    definition of powers in a monoid (`grp.foundations.powers-in-a-monoid`). The laws for non-negative exponents
+    proved in the first lesson are not needed: Steps 2 and 4 reprove them.'
   packaging:
   - Induction on $n$ in both directions from $0$, after a lemma for one step.
 requires:
 - atom: grp.foundations.integer-powers
   capability: apply
-  reason: Use the recursive nonnegative powers and the definition of a negative power as a power of the
-    inverse.
+  reason: Use the recursive nonnegative powers and the definition of a negative power as a power of the inverse.
 - atom: grp.foundations.identity-and-inverse-unique-left-inverse
   capability: apply
   reason: Identify a to the power −n as the inverse of a to the power n from their product.
 - atom: grp.foundations.inverse-of-product
   capability: apply
   reason: Reverse the factors in the inverse of a product and show the inverse factors commute.
+lean:
+  path: lean/Arche/Lessons/GroupProofs/Foundations/ExponentsAndOneSidedAxioms.lean
+  declaration: Arche.Lessons.GroupProofs.Foundations.ExponentsAndOneSidedAxioms.lawsOfExponents
+  scope: The four laws for all integer exponents in any group, the commuting of two powers of one element, and an
+    example in S3 where the fourth law fails without ab = ba. The powers are defined in the file by the recursion
+    of the text, with negative powers as powers of the inverse, and Steps 1 to 5 are followed without any law of
+    exponents from Mathlib; the powers are then shown to agree with Mathlib's. The closing comment of the proof
+    atom on a count by signs is not formalised.

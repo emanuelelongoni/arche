@@ -43,8 +43,15 @@ annotations:
 requires:
 - atom: grp.order.complete-lattice
   capability: apply
-  reason: All pre-fixed points have an infimum, and a principal up-set is a complete lattice under its
-    own order.
+  reason: All pre-fixed points have an infimum, and a principal up-set is a complete lattice under its own order.
 - atom: grp.order.order-preserving-map
   capability: apply
   reason: Monotonicity carries lower bounds and inequalities through the map and its restriction.
+lean:
+  path: lean/Arche/Lessons/GroupProofs/Order/FixedPointsOfMonotoneMaps.lean
+  declaration: Arche.Lessons.GroupProofs.Order.FixedPointsOfMonotoneMaps.knaster_tarski
+  scope: All three statements for an order-preserving map of a complete lattice; statement 3 says that every set
+    of fixed points has a supremum and an infimum among the fixed points. As in the prose, the infimum of the pre-fixed
+    points is shown to be fixed, statement 2 is the dual, and for statement 3 the first argument is applied to the
+    map on the elements above the supremum of the given set; Mathlib's own fixed-point theorem is not used. The
+    two closing remarks that point to false statements are left out.

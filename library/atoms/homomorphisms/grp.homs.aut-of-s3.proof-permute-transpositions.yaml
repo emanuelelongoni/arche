@@ -37,8 +37,8 @@ annotations:
 requires:
 - atom: grp.zoo.s3
   capability: apply
-  reason: Use the transposition and three-cycle enumeration, the generating transpositions, and the action
-    of conjugation on their labels.
+  reason: Use the transposition and three-cycle enumeration, the generating transpositions, and the action of conjugation
+    on their labels.
 - atom: grp.homs.automorphisms-permute-classes
   capability: apply
   reason: Use preservation of element orders to get a permutation of the three transpositions.
@@ -48,3 +48,10 @@ requires:
 - atom: grp.homs.inner-automorphisms
   capability: apply
   reason: Use the trivial centre to obtain six distinct conjugations and identify S3 with them.
+lean:
+  path: lean/Arche/Lessons/GroupProofs/Homomorphisms/AutomorphismsAndClasses.lean
+  declaration: Arche.Lessons.GroupProofs.Homomorphisms.AutomorphismsAndClasses.aut_S₃_by_transpositions
+  scope: The same statement as for the other proof. An automorphism permutes the three transpositions, this gives
+    an injective homomorphism into a symmetric group of order 6, and the six conjugations are different because
+    each non-identity permutation moves some transposition by the relabelling rule. The finite facts about S₃ are
+    checked by computation.

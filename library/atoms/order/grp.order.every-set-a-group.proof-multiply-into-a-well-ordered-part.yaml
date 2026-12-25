@@ -42,8 +42,16 @@ annotations:
 requires:
 - atom: grp.foundations.group
   capability: apply
-  reason: Left cancellation identifies a point from its product by a known element of the well-ordered
-    portion.
+  reason: Left cancellation identifies a point from its product by a known element of the well-ordered portion.
 - atom: grp.order.chain-conditions
   capability: apply
   reason: A well-order gives a least witness for each point and the lexicographic product inherits a well-order.
+lean:
+  path: lean/Arche/Lessons/GroupProofs/Order/GroupsGiveChoice.lean
+  declaration: Arche.Lessons.GroupProofs.Order.GroupsGiveChoice.group_structures_imply_choice
+  scope: 'The implication proved as in ZF: maps and group operations are graphs (total single-valued relations),
+    the proof does not use Lean''s choice axiom, and the law of the excluded middle, which ZF has and Lean derives
+    from choice, is an explicit argument. The route is that of the prose: the least w with xw in W, together with
+    xw, determines x, and the lexicographic order of the pairs is pulled back; the least element of each member
+    is then the choice function. Hartogs'' lemma, which the prose quotes, is proved in the file in the same way;
+    the sets are the types of one universe of Lean, not the sets of a model of ZF.'

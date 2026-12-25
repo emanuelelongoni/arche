@@ -130,6 +130,7 @@ readings:
   - id: lattice
     question: What does the pattern of subgroups remember of the group?
     role: tangent
+    exists: dev.grp.order.subgroup-lattice.hidden-names
     answer: >-
       Much, but not everything. A finite group is trivial or cyclic of prime power order exactly when its subgroups
       form a chain, and cyclic of an order without square factors exactly when they are arranged like the subsets of a
@@ -168,6 +169,7 @@ readings:
   - id: distributive
     question: When do intersection and join of subgroups distribute over each other?
     role: tangent
+    exists: dev.grp.order.ore-locally-cyclic.two-sides
     answer: >-
       Exactly when any finitely many elements lie in one cyclic subgroup. For a finite group this says that it is
       cyclic. One inequality holds in every group. The other fails as soon as the group has a section that is a
@@ -196,7 +198,7 @@ readings:
       grp.order.distributive-implies-locally-cyclic: One direction of Ore's theorem.
       grp.order.locally-cyclic-implies-distributive: The other direction.
     leads:
-      lattices/which-pictures-forbidden: In every lattice such laws can be read from small pictures that must not occur.
+      lattices/which-pictures-forbidden: Whether a lattice obeys this law can be read from two small pictures that must not occur in it.
     note: >-
       The proof first puts two intersections into the centraliser of $a$. Say there that the elements which commute
       with $a$ form a subgroup.
@@ -204,6 +206,7 @@ readings:
   - id: families
     question: Which families of subgroups are closed under intersection and join?
     role: tangent
+    exists: dev.grp.order.normal-subgroup-lattice.which-survive
     answer: >-
       The normal subgroups are, for any number of them, and so are the subgroups that a given set of automorphisms
       carries onto themselves. The subgroups of finite index are for finitely many at a time, at least one. Finite

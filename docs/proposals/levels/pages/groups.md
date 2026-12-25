@@ -221,7 +221,7 @@ They are ordered by inclusion. Any two have a largest subgroup inside both, thei
    - *Leads to* [When do two subgroups permute?](#fibres): A maximal subgroup and an element outside it generate everything.
    - *Leads to* [What may be left out of every generating set?](#nilpotent): What do all maximal subgroups have in common?
    - *For the writer:* Show the proof by listing the elements first. It covers finitely generated groups and uses no choice. It does not cover a large group in which finitely many elements are added to a large subgroup. For that the proof with chains is needed. That the condition is not necessary is seen in an infinite-dimensional space over $\mathbb{F}_2$, where $0$ lies in a hyperplane.
-4. **What does the pattern of subgroups remember of the group?** *(tangent)* 6 atoms.
+4. **What does the pattern of subgroups remember of the group?** *(tangent)* **Exists:** `dev.grp.order.subgroup-lattice.hidden-names`. 6 atoms.
    - *Answer:* Much, but not everything. A finite group is trivial or cyclic of prime power order exactly when its subgroups form a chain, and cyclic of an order without square factors exactly when they are arranged like the subsets of a set. But $S_3$ and $C_3 \times C_3$ have the same pattern, and there are even two groups of order sixteen with the same pattern, one abelian and one not.
    - *Opening:* Draw the subgroups of $S_3$, with a line wherever one is maximal in another. Do the same for $C_3 \times C_3$. Then hide the names. What can you still say about the groups?
    - *Afterwards the reader can* draw the subgroups of a small group with their inclusions
@@ -231,7 +231,7 @@ They are ordered by inclusion. Any two have a largest subgroup inside both, thei
    - *Needs* [What is the order of a product of commuting elements?](#order-of-element): Commuting elements of coprime orders generate a cyclic group.
    - *Leads to* [When do intersection and join of subgroups distribute over each other?](#subgroups): A law for intersections and joins that decides whether a finite group is cyclic.
    - *For the writer:* The pair of order sixteen consists of $C_8 \times C_2$ and the group with $a^8 = b^2 = e$ and $bab^{-1} = a^5$. Write the elements of both as $a^ib^j$. Then the same eleven sets of pairs $(i,j)$ are the subgroups. Show this list. For the groups whose subgroups are arranged like subsets keep the proof with two smallest subgroups, since Ore's theorem comes later. Leave out what the tables say about normal subgroups.
-5. **When do intersection and join of subgroups distribute over each other?** *(tangent)* 2 atoms.
+5. **When do intersection and join of subgroups distribute over each other?** *(tangent)* **Exists:** `dev.grp.order.ore-locally-cyclic.two-sides`. 2 atoms.
    - *Answer:* Exactly when any finitely many elements lie in one cyclic subgroup. For a finite group this says that it is cyclic. One inequality holds in every group. The other fails as soon as the group has a section that is a product of two groups of the same prime order.
    - *Opening:* For sets, $A \cap (B \cup C)$ is always $(A \cap B) \cup (A \cap C)$. Replace the sets by the three subgroups of order two in $C_2 \times C_2$, and the union by the subgroup generated. What becomes of the two sides?
    - *Afterwards the reader can* test the distributive law on three subgroups
@@ -243,9 +243,9 @@ They are ordered by inclusion. Any two have a largest subgroup inside both, thei
    - *Needs* [How large is a product of two subgroups?](#fibres): The size of a product of two subgroups.
    - *Needs* [One theorem, two uses: abelian groups and operators](rings.md#pid-modules): A finitely generated abelian group that is not cyclic has a quotient $C_p \times C_p$.
    - *Needs* [What does a set of elements generate?](#subgroups): What commutes with the generators commutes with everything they generate.
-   - *Leads to* [Which pictures are forbidden?](algebra.md#lattices): In every lattice such laws can be read from small pictures that must not occur.
+   - *Leads to* [Which pictures are forbidden?](algebra.md#lattices): Whether a lattice obeys this law can be read from two small pictures that must not occur in it.
    - *For the writer:* The proof first puts two intersections into the centraliser of $a$. Say there that the elements which commute with $a$ form a subgroup.
-6. **Which families of subgroups are closed under intersection and join?** *(tangent)* 4 atoms.
+6. **Which families of subgroups are closed under intersection and join?** *(tangent)* **Exists:** `dev.grp.order.normal-subgroup-lattice.which-survive`. 4 atoms.
    - *Answer:* The normal subgroups are, for any number of them, and so are the subgroups that a given set of automorphisms carries onto themselves. The subgroups of finite index are for finitely many at a time, at least one. Finite subgroups and abelian ones survive intersection but not the join: two of them can generate a group that is infinite, or not abelian.
    - *Opening:* Two subgroups have a certain property. Has it also the subgroup that they generate? Ask this for being normal, being of finite index, being finite and being abelian.
    - *Afterwards the reader can* prove that a family of subgroups is closed under joins, or give two members whose join falls out

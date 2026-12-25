@@ -1,0 +1,93 @@
+id: grp.permutations.automorphisms-preserving-three-cycles.proof-too-large-for-four-points
+kind: proof
+cluster: permutations
+status: draft
+title: The images do not fit on four points
+gist: >-
+  The sets moved by the images meet in pairs. Such sets have a common pair or lie in four points, and four points have too few permutations.
+body: |-
+  *The idea*
+
+  The $3$-cycles $(1\,2\,3),\ldots,(1\,2\,n)$ generate $A_n$. The sets of three points moved by their images meet in two points each. There are only two families of this kind: the sets have a common pair, or they lie in a set of four points. In the second case all images would lie in a group with $12$ elements, but they generate a group as large as $A_n$.
+
+  *The argument*
+
+  Let $x_i=(1\,2\,i)$ and $y_i=\varphi(x_i)$ for $3\le i\le n$. Permutations are composed from right to left.
+
+  *Step 1.* If $u$ and $v$ are $3$-cycles and $uv$ has order $2$, they move exactly two common points $a,b$, and $u(a)=b$ implies $v(a)=b$. If there is no common point, $uv$ has order $3$. If there is one, $uv$ is a $5$-cycle. If there are three, $v=u$ or $v=u^{-1}$, and $uv$ has order $3$ or $1$. So there are two. Let $u=(a\,b\,e)$. The other possibility for $v$ is $(a\,f\,b)$, and then $uv=(a\,f\,e)$ has order $3$.
+
+  *Step 2.* There are points $a,b$ and different points $e_3,\ldots,e_n$, none of them $a$ or $b$, with $y_i=(a\,b\,e_i)$ for all $i$. For $n=3$ this is clear. Let $n\ge4$. For $i\ne j$ we have $x_ix_j=(1\,i)(2\,j)$, which has order $2$. So $y_iy_j$ has order $2$, and by Step 1 the sets $M_i$ of the three points moved by $y_i$ meet in two points each. By [[grp.permutations.sets-that-meet-in-all-but-one]] with $k=3$ the $M_i$ have a common pair, or they lie in a set $Q$ with four points. For $n=4$ there are only two sets, and they have a common pair. For $n\ge5$ the second case is impossible. The $x_i$ generate $A_n$ [[grp.permutations.smaller-generating-sets-of-an]], so the $y_i$ generate $\varphi(A_n)$, which has $n!/2\ge60$ elements. But there are only $12$ even permutations of $Q$.
+
+  So the $M_i$ have a common pair. Name it $a,b$ such that $y_3(a)=b$. By Step 1 $y_i(a)=b$ for all $i$. The third points are different, since two of the sets have only two common points.
+
+  *Step 3.* The permutation $\sigma$ with $\sigma(1)=a$, $\sigma(2)=b$ and $\sigma(i)=e_i$ for $i\ge3$ satisfies $\varphi(g)=\sigma g\sigma^{-1}$ for all $g\in A_n$. By [[grp.permutations.conjugation-relabels]] this holds for $g=x_i$, and the $x_i$ generate $A_n$.
+
+  *Step 4.* If $G=S_n$ with $n\ge4$, the same holds for all $g\in S_n$. Let $\psi(g)=\sigma^{-1}\varphi(g)\sigma$. It fixes all elements of $A_n$. For $g\in S_n$ and $x\in A_n$ also $gxg^{-1}\in A_n$, so $gxg^{-1}=\psi(gxg^{-1})=\psi(g)x\psi(g)^{-1}$. Hence $g^{-1}\psi(g)$ commutes with all elements of $A_n$. So it is the identity [[grp.permutations.centraliser-of-an-in-sn]].
+
+  *Step 5.* For $n\ge4$ the permutation $\sigma$ is unique. If $\sigma$ and $\sigma'$ both have the property, $\sigma^{-1}\sigma'$ commutes with all elements of $A_n$ and is the identity by the same theorem. $\blacksquare$
+source:
+  path: docs/proposals/illuminating-proofs/records/2026-12-26-second-lane-two.md
+  original: true
+references: []
+proves: grp.permutations.automorphisms-preserving-three-cycles
+requires:
+- atom: grp.permutations.sets-that-meet-in-all-but-one
+  capability: apply
+  reason: Triples that meet in pairs have a common pair or lie in four points.
+- atom: grp.permutations.smaller-generating-sets-of-an
+  capability: apply
+  reason: The 3-cycles through 1 and 2 generate the alternating group.
+- atom: grp.permutations.conjugation-relabels
+  capability: apply
+  reason: Conjugation renames the points of a cycle.
+- atom: grp.permutations.centraliser-of-an-in-sn
+  capability: apply
+  reason: Only the identity commutes with all even permutations.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: >-
+    If $u$ and $v$ are $3$-cycles and $uv$ has order $2$, they move exactly two common points $a,b$, and $u(a)=b$ implies $v(a)=b$.
+  title: Order two
+- id: s2
+  output: >-
+    There are points $a,b$ and different points $e_3,\ldots,e_n$, none of them $a$ or $b$, with $y_i=(a\,b\,e_i)$ for all $i$.
+  title: A common pair
+  after:
+  - s1
+- id: s3
+  output: >-
+    The permutation $\sigma$ with $\sigma(1)=a$, $\sigma(2)=b$ and $\sigma(i)=e_i$ for $i\ge3$ satisfies $\varphi(g)=\sigma g\sigma^{-1}$ for all $g\in A_n$.
+  title: The permutation
+  after:
+  - s2
+- id: s4
+  output: >-
+    If $G=S_n$ with $n\ge4$, the same holds for all $g\in S_n$.
+  title: All permutations
+  after:
+  - s3
+- id: s5
+  output: >-
+    For $n\ge4$ the permutation $\sigma$ is unique.
+  title: Uniqueness
+hypotheses:
+- hypothesis: >-
+    The images of $3$-cycles are $3$-cycles
+  used_in:
+  - s2
+- hypothesis: >-
+    $\varphi$ is an automorphism
+  used_in:
+  - s2
+  - s3
+  - s4
+- hypothesis: >-
+    $n\ge4$ for $G=S_n$ and for uniqueness
+  used_in:
+  - s4
+  - s5

@@ -1,0 +1,79 @@
+id: grp.permutations.automorphisms-preserving-transpositions.proof-too-large-for-three-points
+kind: proof
+cluster: permutations
+status: draft
+title: The images do not fit on three points
+gist: >-
+  Pairs of points that meet each other form a star or lie in a triangle, and a triangle has only six permutations.
+body: |-
+  *The idea*
+
+  The transpositions $(1\,2),\ldots,(1\,n)$ generate $S_n$. The pairs of points moved by their images meet each other. So they form a star or lie in a triangle. In the second case all images would lie in a group with $6$ elements.
+
+  *The argument*
+
+  *Step 1.* The theorem holds for $n\le2$, and two different transpositions move a common point exactly if their product has order $3$. For $n\le2$ the only automorphism is the identity. If $s\ne t$ have no common point, they commute, and $st$ has order $2$. Otherwise $(a\,b)(a\,c)=(a\,c\,b)$.
+
+  *Step 2.* For $n\ge3$ there are a point $a$ and different points $b_2,\ldots,b_n\ne a$ with $\varphi((1\,i))=(a\,b_i)$. Let $t_i=\varphi((1\,i))$. The $t_i$ are different transpositions, and for $i\ne j$ the product $t_it_j$ has order $3$, like $(1\,i)(1\,j)$. So the pairs of points that they move meet in one point each. By [[grp.permutations.sets-that-meet-in-all-but-one]] with $k=2$ they have a common point, or they lie in a set with three points. For $n=3$ there are only two pairs, and they have a common point. For $n\ge4$ the second case is impossible: the $(1\,i)$ generate $S_n$ [[grp.permutations.generators-of-sn]], so the $t_i$ generate $S_n$ too, and $n!>6$.
+
+  *Step 3.* The permutation $\sigma$ with $\sigma(1)=a$ and $\sigma(i)=b_i$ for $i\ge2$ satisfies $\varphi(x)=\sigma x\sigma^{-1}$ for all $x\in S_n$. By [[grp.permutations.conjugation-relabels]] this holds for $x=(1\,i)$, and these generate $S_n$. This is also the description of $\sigma$ in the theorem.
+
+  *Step 4.* For $n\ge3$ the permutation $\sigma$ is unique. If $\sigma$ and $\sigma'$ both have the property, $\sigma^{-1}\sigma'$ lies in the centre of $S_n$, which is trivial [[grp.permutations.centre-of-sn]]. $\blacksquare$
+source:
+  path: docs/proposals/illuminating-proofs/records/2026-12-26-second-lane-two.md
+  original: true
+references: []
+proves: grp.permutations.automorphisms-preserving-transpositions
+requires:
+- atom: grp.permutations.sets-that-meet-in-all-but-one
+  capability: apply
+  reason: Pairs that meet each other form a star or lie in a triangle.
+- atom: grp.permutations.generators-of-sn
+  capability: apply
+  reason: The transpositions with the point 1 generate the symmetric group.
+- atom: grp.permutations.conjugation-relabels
+  capability: apply
+  reason: Conjugation renames the points of a cycle.
+- atom: grp.permutations.centre-of-sn
+  capability: apply
+  reason: The centre is trivial from degree 3 on.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: >-
+    The theorem holds for $n\le2$, and two different transpositions move a common point exactly if their product has order $3$.
+  title: Small degrees, and orders
+- id: s2
+  output: >-
+    For $n\ge3$ there are a point $a$ and different points $b_2,\ldots,b_n\ne a$ with $\varphi((1\,i))=(a\,b_i)$.
+  title: A common point
+  after:
+  - s1
+- id: s3
+  output: >-
+    The permutation $\sigma$ with $\sigma(1)=a$ and $\sigma(i)=b_i$ for $i\ge2$ satisfies $\varphi(x)=\sigma x\sigma^{-1}$ for all $x\in S_n$.
+  title: The permutation
+  after:
+  - s2
+- id: s4
+  output: >-
+    For $n\ge3$ the permutation $\sigma$ is unique.
+  title: Uniqueness
+hypotheses:
+- hypothesis: >-
+    The images of transpositions are transpositions
+  used_in:
+  - s2
+- hypothesis: >-
+    $\varphi$ is an automorphism
+  used_in:
+  - s2
+  - s3
+- hypothesis: >-
+    $n\ge3$ for uniqueness
+  used_in:
+  - s4

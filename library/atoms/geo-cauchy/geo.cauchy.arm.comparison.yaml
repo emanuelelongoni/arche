@@ -19,7 +19,7 @@ body: |-
 
   A plane convex polygon, made small, can be copied to the sphere with the same sides, except the last one, and the same angles between them. The second chain is copied in the same way to a small part of a sphere of higher dimension. As the copies become smaller, their distances, measured in the unit of the polygon, approach those of the plane. So the lemma on the sphere also gives the inequality in the plane, for a second chain in a Euclidean space of any dimension. The library proves the plane case for a second chain in the plane by a projection [[geo.rigidity.arm]], and there one also sees that equality is impossible if the second chain turns to the same side at each joint and one turn is smaller. A limit does not show this.
 
-  The lemma is the step in Cauchy's theorem that turns angles into lengths. It is applied to the small polygons around the vertices of a polyhedron [[geo.cauchy.rigidity]].
+  The lemma is the step in Cauchy's theorem that turns angles into lengths. It is applied to the small polygons around the vertices of a polyhedron [[geo.cauchy.rigidity]]. The stronger lemma gives a theorem of another kind. If the facets of a convex polyhedron are placed in a space of any dimension, still joined at the edges, and no angle at an edge becomes smaller, then nothing has changed [[geo.cauchy.no-opening]].
 
   *Where it stops*
 
@@ -57,3 +57,6 @@ relations:
 - relation: illuminates
   target: geo.cauchy.rigidity
   reason: The arm lemma is its step from angles to lengths.
+- relation: illuminates
+  target: geo.cauchy.no-opening
+  reason: It needs the lemma for a second chain that is not convex.

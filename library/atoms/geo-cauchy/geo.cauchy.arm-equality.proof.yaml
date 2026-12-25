@@ -1,0 +1,97 @@
+id: geo.cauchy.arm-equality.proof
+kind: proof
+cluster: geo-cauchy
+status: draft
+title: Follow the equality back through the induction
+gist: >-
+  If the triangle inequality at the end is an equality, three points lie on one arc, and this fixes the last corner.
+body: |-
+  *The idea*
+
+  The arm lemma was proved by cutting off a side: the sides $p_np_1$ and $p_3p_2$ are extended until they meet in $N$. If the ends keep their distance, the triangle inequality for the new points is an equality. So $p'_1$ lies on the arc from $N'$ to $p'_n$, exactly as in the old polygon. The shorter polygon is a copy by induction, and it determines the two corners that were cut off.
+
+  *The argument*
+
+  We use induction on $n$.
+
+  *Step 1.* The claim holds for $n=3$. The vectors $p_1,p_2,p_3$ are a basis of $\mathbb R^3$, and by assumption $p'_1,p'_2,p'_3$ have the same lengths and inner products. So the linear map with $Tp_i=p'_i$ preserves all inner products.
+
+  Let $n\ge4$, and suppose that the claim holds for $n-1$. Take the unit vectors $N=\lambda p_1-\mu p_n=dp_2-cp_3$ with $\lambda,\mu,c,d>0$ and $N'=dp'_2-cp'_3$ from the proof [[geo.cauchy.arm-any-chain.proof]]. There it is shown that $N,p_3,\ldots,p_n$ is a convex polygon, that the chain $N',p'_3,\ldots,p'_n$ has sides as long as its sides, the last one excepted, and angles that are not smaller, and that
+  $$|p'_1p'_n|\ge|N'p'_n|-|N'p'_1|\ge|Np_n|-|Np_1|=|p_1p_n|,\qquad |N'p'_n|\ge|Np_n|,\quad |N'p'_1|\le|Np_1|.$$
+
+  *Step 2.* We have $|N'p'_n|=|Np_n|$ and $|N'p'_1|=|Np_1|$, and $|N'p'_1|+|p'_1p'_n|=|N'p'_n|$. The two ends of the chain of inequalities are equal by assumption. So all of them are equalities.
+
+  *Step 3.* There is a linear map $T$ that preserves lengths, with $TN=N'$ and $Tp_i=p'_i$ for $i\ge3$. By Step 2 the claim for $n-1$ applies to $N,p_3,\ldots,p_n$ and $N',p'_3,\ldots,p'_n$.
+
+  *Step 4.* This map also satisfies $Tp_2=p'_2$ and $Tp_1=p'_1$. From $dp_2=N+cp_3$ we get $dTp_2=N'+cp'_3=dp'_2$. The vectors $N$ and $p_n$ are linearly independent, and so are their images $N'$ and $p'_n$. By Step 2 the point $p'_1$ lies on the shorter great arc from $N'$ to $p'_n$ at the distance $|Np_1|$ from $N'$. There is only one such point. The map $T$ sends the arc from $N$ to $p_n$ to the arc from $N'$ to $p'_n$, and $p_1$ lies on the first one at the same distance from $N$. So $Tp_1=p'_1$.
+
+  *Step 5.* The last sentence of the statement holds. Number the corners such that the two neighbouring exceptions are $p_1$ and $p_n$. This is possible because the polygon remains convex if its corners are numbered from another one on [[geo.cauchy.polygon]]. The chain is closed, so $|p'_1p'_n|=|p_1p_n|$. $\blacksquare$
+
+  *Remarks*
+
+  Equal sides and equal angles alone are not enough in general. In a sphere of dimension $3$ a chain with four corners can be turned around its middle side. This changes the distance of its ends.
+source:
+  path: docs/proposals/illuminating-proofs/records/2026-12-26-second-lane-two.md
+  original: true
+references: []
+proves: geo.cauchy.arm-equality
+requires:
+- atom: geo.cauchy.arm-any-chain.proof
+  capability: apply
+  reason: The point where two sides meet, the shorter polygon and the chain of inequalities.
+- atom: geo.cauchy.polygon
+  capability: apply
+  reason: Begin the numbering at any corner.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: >-
+    The claim holds for $n=3$.
+  title: Three corners
+- id: s2
+  output: >-
+    We have $|N'p'_n|=|Np_n|$ and $|N'p'_1|=|Np_1|$, and $|N'p'_1|+|p'_1p'_n|=|N'p'_n|$.
+  title: All inequalities are equalities
+- id: s3
+  output: >-
+    There is a linear map $T$ that preserves lengths, with $TN=N'$ and $Tp_i=p'_i$ for $i\ge3$.
+  title: The shorter polygon is copied
+  after:
+  - s1
+  - s2
+- id: s4
+  output: >-
+    This map also satisfies $Tp_2=p'_2$ and $Tp_1=p'_1$.
+  title: The two corners that were cut off
+  after:
+  - s2
+  - s3
+- id: s5
+  output: >-
+    The last sentence of the statement holds.
+  title: Closed chains
+  after:
+  - s4
+hypotheses:
+- hypothesis: >-
+    The polygon $p_1,\ldots,p_n$ is convex
+  used_in:
+  - s1
+  - s2
+  - s5
+- hypothesis: >-
+    $\alpha'_i\ge\alpha_i$ for $2\le i\le n-1$
+  used_in:
+  - s2
+  - s3
+- hypothesis: >-
+    $|p'_1p'_n|=|p_1p_n|$
+  used_in:
+  - s1
+  - s2

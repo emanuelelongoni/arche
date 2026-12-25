@@ -1,0 +1,25 @@
+id: geo.cauchy.no-opening
+kind: statement
+cluster: geo-cauchy
+status: draft
+title: A convex polyhedron cannot be opened at all its edges
+gist: >-
+  Let the facets of a convex polyhedron be placed in space in another way, still joined at the edges. If no angle at an edge becomes smaller, nothing has changed.
+body: |-
+  Let $P$ be a polytope of dimension $3$ in $\mathbb R^3$, and let $E$ be a Euclidean space of any dimension. Let $f$ be a map from the vertices of $P$ to $E$ with
+  $$|f(v)-f(w)|=|v-w|\qquad\text{for all vertices }v,w\text{ of a common facet}.$$
+  So $f$ extends to each facet $F$ as an isometry $f_F$ from the plane of $F$ to a plane in $E$. For an edge $e$ with the facets $F$ and $G$ let $\theta_e$ be the angle between $F$ and $G$ inside $P$, and let $\theta'_e\in[0,\pi]$ be the angle at $f(e)$ between the half planes that contain $f_F(F)$ and $f_G(G)$.
+
+  (a) If $\theta'_e\ge\theta_e$ for all edges $e$, then $f$ is the restriction of an isometry from $\mathbb R^3$ into $E$.
+
+  (b) It is enough to assume the following: for each vertex $v$ there is a facet at $v$ that contains all edges $e$ at $v$ with $\theta'_e<\theta_e$.
+
+  The images of the facets may meet each other, and nothing is assumed about convexity on the side of $f$. The condition in (b) cannot be replaced by the condition that at most two of the angles at each vertex become smaller. Let $P$ be a regular octahedron, and let $f$ send the north pole to the south pole and fix the other vertices. Then only the four angles at the equator become smaller, two at each vertex of the equator, and they become $0$.
+source:
+  path: docs/proposals/illuminating-proofs/records/2026-12-26-second-lane-two.md
+  original: true
+references: []
+requires:
+- atom: geo.cauchy.arm-equality
+  capability: read
+  reason: The corresponding statement for one vertex.

@@ -706,3 +706,137 @@ with Fig("orders", 262) as f:
                 f.dot(X(a), Y(c), "a" if v > 0 else "c", 3)
         f.text(X(0) + 10, Y(1) - 5, "√2", size=13)
     f.line(10, 130, 246, 130, "h")
+
+
+# ------------------------------------------------- proofs as objects
+into("dev.logic.objects.evidence.name-the-numbers")
+
+with Fig("open", 110) as f:
+    for y, name, a, b in ((34, "_U_", 128, 236), (82, "¬_U_", 20, 128)):
+        f.line(12, y, 244, y, "h")
+        for k in (-1, 0, 1):
+            f.line(a, y + k, b, y + k)
+        e, d = (236, 1) if a == 128 else (20, -1)
+        f.line(e + 7 * d, y, e, y - 5); f.line(e + 7 * d, y, e, y + 5)
+        f.dot(128, y, "c", 5); f.text(128, y + 21, "0", size=13)
+        f.text((a + b) / 2, y - 10, name, size=15)
+
+
+# ------------------------------------------------- each its own
+into("dev.logic.objects.dependent.each-its-own")
+
+with Fig("tape", 104) as f:
+    n, w = 11, 22
+    X = lambda k: 8 + w * k
+    y0, y1 = 18, 42
+    f.line(X(0), y0, 252, y0); f.line(X(0), y1, 252, y1)
+    for k in range(n + 1):
+        f.line(X(k), y0, X(k), y1)
+    for k in range(6):
+        for d in range(1, 4):
+            f.line(X(k) + 2, y1 + 1 + d, X(k + 1) - 2, y1 + 1 + d)
+    for k in range(n):
+        f.text(X(k) + w / 2, y0 + 17, "0" if k < 6 else "?", size=14)
+    f.arrow(X(5) + w / 2, y1 + 6, X(5) + w / 2, y1 + 30, 0, cut=(2, 2))
+    f.text(X(5) + w / 2, y1 + 48, "“noughts only”", size=14)
+
+
+# ------------------------------------------------- the finger on the corner
+into("dev.logic.objects.identity.finger-on-the-corner")
+
+with Fig("path", 196) as f:
+    a, b, c = (34, 64), (128, 34), (226, 66)
+    f.arrow(*a, *b, 16, cut=(6, 6)); f.arrow(*b, *c, 16, cut=(6, 6))
+    for (x, y), n, dy in ((a, "_a_", 20), (b, "_b_", 20), (c, "_c_", 20)):
+        f.dot(x, y, "a", 4); f.text(x, y + dy, n, size=15)
+    f.text(74, 28, "_p_", size=15); f.text(186, 28, "_q_", size=15)
+    for (x, y), n in ((a, "_B_(_a_)"), (b, "_B_(_b_)")):
+        f.line(x, 106, x, 160)
+        for k in range(3):
+            f.dot(x, 112 + 21 * k, "b" if (x == a[0]) == (k == 0) and k < 2 and (x == a[0] or k == 1) else "c", 4)
+        f.text(x, 184, n, size=14)
+    f.arrow(a[0], 112, b[0], 133, 8, cut=(7, 7))
+    f.text(84, 104, "_p_", size=14); f.text(92, 110, "∗", size=10)
+
+with Fig("string", 128) as f:
+    import math
+    n1, n2 = (22, 74), (150, 84)
+    pts = [(n1[0] + 9 * t, n1[1] + 12 * math.sin(t * .9) * (1 - t / 14)) for t in [i / 4 for i in range(0, 41)]]
+    for (x, y), (u, v) in zip(pts, pts[1:]):
+        f.line(x, y, u, v)
+    f.arrow(100, 104, 50, 104, 0, cut=(0, 0))
+    f.dot(*n1, "a", 5)
+    loop = []
+    for i in range(61):
+        s = i / 60 * 2 * math.pi
+        r = 38 * (1 - math.cos(s))
+        loop.append((n2[0] + 1.12 * r * abs(math.sin(s / 2)), n2[1] - 14 * math.sin(s) * 2.4 * abs(math.sin(s / 2)) - 14 * (1 - math.cos(s)) / 2))
+    for (x, y), (u, v) in zip(loop, loop[1:]):
+        f.line(x, y, u, v)
+    f.dot(200, 72, "b", 8); f.dot(*n2, "a", 5)
+
+with Fig("square", 150) as f:
+    x, y, x2, y2 = (52, 34), (52, 116), (204, 34), (204, 116)
+    for p, q in ((x, y), (x2, y2), (x, x2), (y, y2)):
+        f.arrow(*p, *q, 0, cut=(14, 14))
+    for (u, v), n in ((x, "_x_"), (y, "_y_"), (x2, "_x_′"), (y2, "_y_′")):
+        f.text(u, v + 5, n, size=16)
+    f.text(38, 80, "_q_", size=15); f.text(222, 80, "_q_′", size=15)
+    f.text(128, 24, "_u_", size=15); f.text(128, 134, "_v_", size=15)
+
+with Fig("corners", 130) as f:
+    s = 60
+    for x0, hot in ((30, 2), (166, 3)):
+        y0 = 34
+        P = [(x0, y0), (x0 + s, y0), (x0 + s, y0 + s), (x0, y0 + s)]
+        for i in range(4):
+            f.line(*P[i], *P[(i + 1) % 4])
+        for i in range(4):
+            f.dot(*P[(i + 1) % 4], "b" if (i + 1) % 4 == hot % 4 else "c", 6 if (i + 1) % 4 == hot % 4 else 4)
+    f.arrow(104, 64, 152, 64, 0, cut=(0, 0)); f.text(128, 54, "¼", size=15)
+
+
+# ------------------------------------------------- a world of points
+into("dev.logic.objects.constructors.a-world-of-points")
+
+with Fig("carry", 168) as f:
+    for x, n in ((62, "0"), (194, "1")):
+        f.line(x - 30, 24, x + 30, 24); f.line(x - 30, 92, x + 30, 92)
+        f.line(x - 30, 24, x - 30, 92); f.line(x + 30, 24, x + 30, 92)
+        f.dot(x, 134, "a", 4); f.text(x, 158, n, size=16); f.text(x, 16, f"_F_({n})", size=14)
+    f.dot(62, 58, "b", 6); f.arrow(62, 58, 194, 58, 0, cut=(10, 8)); f.text(128, 48, "_p_", size=15); f.text(136, 53, "∗", size=10)
+    f.arrow(62, 134, 194, 134, 0, cut=(8, 8)); f.text(128, 126, "_p_", size=15)
+
+with Fig("tree", 158) as f:
+    P = {"r": (128, 130), "l": (78, 82), "m": (178, 82), "a": (48, 34), "b": (108, 34)}
+    for u, v in (("r", "l"), ("r", "m"), ("l", "a"), ("l", "b")):
+        f.line(*P[u], *P[v])
+    for k, (x, y) in P.items():
+        f.dot(x, y, "b" if k in "mab" else "a", 6)
+    f.text(152, 140, "fork", size=14); f.text(52, 90, "fork", size=14); f.text(202, 87, "leaf", size=14); f.text(48, 20, "leaf", size=14); f.text(108, 20, "leaf", size=14)
+
+
+# ------------------------------------------------- bound into itself
+into("dev.logic.objects.universes.bound-into-itself")
+
+with Fig("book", 150) as f:
+    P = {"r": (128, 130), "a": (52, 84), "b": (128, 84), "c": (204, 84), "d": (128, 38), "e": (180, 38), "g": (228, 38)}
+    for u, v in (("r", "a"), ("r", "b"), ("r", "c"), ("b", "d"), ("c", "e"), ("c", "g")):
+        f.line(*P[u], *P[v])
+    for k, (x, y) in P.items():
+        f.dot(x, y, "a" if k == "r" else "b" if k in "abc" else "c", 6)
+
+
+# ------------------------------------------------- and becomes or
+into("dev.logic.objects.univalence.strokes-and-digits")
+
+with Fig("swap", 140) as f:
+    for x0, green in ((40, {(0, 0)}), (170, {(0, 0), (0, 1), (1, 0)})):
+        for i in range(3):
+            f.line(x0 + 34 * i, 40, x0 + 34 * i, 108); f.line(x0, 40 + 34 * i, x0 + 68, 40 + 34 * i)
+        for i, n in enumerate(("tt", "ff")):
+            f.text(x0 + 17 + 34 * i, 32, n, size=14); f.text(x0 - 14, 62 + 34 * i, n, size=14)
+        for i in range(2):
+            for j in range(2):
+                f.dot(x0 + 17 + 34 * i, 57 + 34 * j, "b" if (i, j) in green else "c", 6)
+    f.text(74, 130, "and", size=15); f.text(204, 130, "or", size=15)

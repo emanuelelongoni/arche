@@ -1,0 +1,179 @@
+owner: dev.lin.spectral.root.the-preferred-root
+piles:
+- name: positive
+  title: Positive or not?
+  show: 2
+  place: before "The root"
+  note: '*Look at the eigenvalues of the symmetric matrix.* For size two the determinant and the sum of the diagonal are
+    enough. To say no, a single vector $v$ with $\langle Av, v \rangle < 0$ will do.'
+  items:
+  - id: dev.lin.spectral.root.the-preferred-root/which-are-positive
+    marks: {purpose: recognising-positive-operators, capability: apply, about: [lin.spectral.positive], needs: [], world: size
+        two, load: 1, belief: 'If all entries are positive, then the matrix is positive.'}
+    form: choice
+    many: true
+    question: For which of these matrices $A$ is $\langle Av, v \rangle \ge 0$ for all $v \in \mathbb{R}^2$? (Here $\langle
+      v, w \rangle = v_1w_1 + v_2w_2$.)
+    options:
+    - $\begin{pmatrix} 2 & 2 \\ 2 & 3 \end{pmatrix}$
+    - $\begin{pmatrix} 1 & 2 \\ 2 & 1 \end{pmatrix}$
+    - $\begin{pmatrix} 1 & -2 \\ -2 & 4 \end{pmatrix}$
+    - $\begin{pmatrix} 3 & -1 \\ -1 & 2 \end{pmatrix}$
+    - $\begin{pmatrix} -1 & 0 \\ 0 & -2 \end{pmatrix}$
+    answer:
+    - 0
+    - 2
+    - 3
+    explanation: The products of the eigenvalues are $2$, $-3$, $0$ and $5$ for the first four. In the first, the third
+      and the fourth the sum of the eigenvalues is positive, so none is negative. In the second one eigenvalue is negative.
+      The last has the eigenvalues $-1$ and $-2$, and $(1, 0)$ gives $-1$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/PreferredRoot.lean
+      declaration: Arche.Drills.Items.PreferredRoot.which_are_positive
+      scope: 'For the first, the third and the fourth matrix the number is at least 0 for every real vector, and for the
+        other two it is not: (1, -1) gives -2 and (1, 0) gives -1. The four determinants, the three sums of the diagonal,
+        the eigenvalue -1 of the second matrix and the two eigenvalues of the last are proved too, as is the test by the
+        determinant and the sum of the diagonal for symmetric matrices of size two.'
+  - id: dev.lin.spectral.root.the-preferred-root/the-smallest-entry
+    marks: {purpose: recognising-positive-operators, capability: apply, about: [lin.spectral.positive], needs: [], world: size
+        two, load: 1}
+    form: numbers
+    question: For which smallest real number $c$ is $4x^2 + 12xy + cy^2 \ge 0$ for all real $x$ and $y$?
+    rows:
+    - $c$
+    answer:
+    - 9
+    explanation: The matrix is $\begin{pmatrix} 4 & 6 \\ 6 & c \end{pmatrix}$, with the determinant $4c - 36$. For $c <
+      9$ it is negative, so one eigenvalue is negative. For $c = 9$ the form is $(2x + 3y)^2$, which is never negative.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/PreferredRoot.lean
+      declaration: Arche.Drills.Items.PreferredRoot.the_smallest_entry
+      scope: Among all real numbers c for which the expression is at least 0 for all real x and y, 9 is the smallest. The
+        matrix, its determinant, a negative eigenvalue for every c below 9 and the square for c = 9 are proved too.
+- name: root
+  title: Take the root
+  show: 2
+  place: before "Products and order"
+  note: '*Keep the eigenvectors, change the numbers.* The determinant of the positive root is the root of the determinant
+    of the matrix. Every matrix of size two satisfies $R^2 = sR - dI$, where $s$ is the sum of its diagonal and $d$ its
+    determinant.'
+  items:
+  - id: dev.lin.spectral.root.the-preferred-root/find-the-root
+    marks: {purpose: finding-the-positive-root, capability: apply, about: [lin.spectral.square-root], needs: [], world: size
+        two, load: 2}
+    form: numbers
+    question: The real matrix $R = \begin{pmatrix} a & b \\ b & c \end{pmatrix}$ has no negative eigenvalue, and $R^2 =
+      \begin{pmatrix} 5 & 5 \\ 5 & 10 \end{pmatrix}$. Find $a$, $b$ and $c$.
+    rows:
+    - $a$
+    - $b$
+    - $c$
+    answer:
+    - 2
+    - 1
+    - 3
+    explanation: The determinant of $R^2$ is $25$, so that of $R$ is $5$ or $-5$. No eigenvalue of $R$ is negative, so the
+      determinant is $5$, and $s = a + c$ is at least $0$. The sum of the diagonal of $R^2$ is $15 = s^2 - 2 \cdot 5$, so
+      $s = 5$. Every matrix of size two satisfies $R^2 = sR - 5I$, so $R = \frac15(R^2 + 5I) = \begin{pmatrix} 2 & 1 \\
+      1 & 3 \end{pmatrix}$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/PreferredRoot.lean
+      declaration: Arche.Drills.Items.PreferredRoot.find_the_root
+      scope: A real matrix of this shape has no negative eigenvalue and the given square exactly if a = 2, b = 1 and c =
+        3. The determinants, the sums of the diagonals and the formula for the square of any real matrix of size two are
+        proved too, and that another symmetric root, with the determinant -5, exists if negative eigenvalues are allowed.
+  - id: dev.lin.spectral.root.the-preferred-root/how-many-roots
+    marks: {purpose: finding-the-positive-root, capability: explain, about: [lin.spectral.square-root], needs: [], world: all
+        sizes, load: 2, belief: 'A matrix has at most two square roots, as a number has.'}
+    form: choice
+    many: true
+    question: Let $n \ge 2$. Which statements hold for every real symmetric $n$ by $n$ matrix $A$ without negative eigenvalues?
+    options:
+    - There is exactly one real symmetric $R$ without negative eigenvalues with $R^2 = A$.
+    - There are at most two real matrices $R$ with $R^2 = A$.
+    - Every matrix that commutes with $A$ commutes with the real symmetric root of $A$ that has no negative eigenvalues.
+    - If $A$ is invertible, then so is every $R$ with $R^2 = A$.
+    - Every real $R$ with $R^2 = A$ is symmetric.
+    answer:
+    - 0
+    - 2
+    - 3
+    explanation: 'The first is a theorem. That root is a polynomial in $A$, and so the third holds. For the fourth: $\det(R)^2
+      = \det A \ne 0$. For $A = I$ every reflection is a root, so there are infinitely many. And $\begin{pmatrix} 1 & 1
+      \\ 0 & -1 \end{pmatrix}$ is a root of $I$ that is not symmetric. (For larger $n$ put it in a corner, with $1$ on the
+      rest of the diagonal and $0$ elsewhere.)'
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/PreferredRoot.lean
+      declaration: Arche.Drills.Items.PreferredRoot.how_many_roots
+      scope: For every n from 2 on the first, the third and the fourth statement hold for every real symmetric matrix without
+        negative eigenvalues, and the other two fail for the identity matrix. The root of the first statement is taken among
+        the real matrices; in the third and the fourth the other matrix may also be complex. That this root is a polynomial
+        in A, and that the reflections are infinitely many roots of the identity, is proved too.
+- name: order
+  title: Products and order
+  show: 2
+  place: before the proof from memory
+  note: '*Put a vector in.* Most of these questions are decided by writing $\langle Mv, v \rangle$ for the matrix $M$ in
+    question, and moving a symmetric factor to the other side. For the doubtful ones try matrices of size two.'
+  items:
+  - id: dev.lin.spectral.root.the-preferred-root/which-stay-positive
+    marks: {purpose: calculating-with-positive-operators, capability: apply, about: [lin.spectral.false-product-positive,
+        lin.spectral.positive], needs: [], world: all sizes, load: 1, belief: A product of positive matrices is positive.}
+    form: choice
+    many: true
+    question: Call a real symmetric $n$ by $n$ matrix $A$ positive if $\langle Av, v \rangle \ge 0$ for all $v$. Let $S$
+      and $T$ be positive, $n \ge 2$. Which of these are positive for all such $S$ and $T$?
+    options:
+    - $S + T$
+    - $STS$
+    - $ST$
+    - $S^2$
+    - $S - T$
+    answer:
+    - 0
+    - 1
+    - 3
+    explanation: $\langle (S + T)v, v \rangle$ is a sum of two numbers that are at least $0$. $STS$ is symmetric, and $\langle
+      STSv, v \rangle = \langle T(Sv), Sv \rangle \ge 0$. $S^2$ is this with $T = I$. $ST$ need not be symmetric, as for
+      $\begin{pmatrix} 2 & 1 \\ 1 & 1 \end{pmatrix}\begin{pmatrix} 1 & 0 \\ 0 & 0 \end{pmatrix}$. For $S = 0$ and $T = I$
+      the difference is $-I$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/PreferredRoot.lean
+      declaration: Arche.Drills.Items.PreferredRoot.which_stay_positive
+      scope: For every n from 2 on S + T, STS and the square of S are positive for all positive S and T, and ST and S -
+        T are not always. For ST there are examples in which the product is not symmetric and a vector gives a negative
+        number as well.
+  - id: dev.lin.spectral.root.the-preferred-root/what-follows-from-smaller
+    marks: {purpose: calculating-with-positive-operators, capability: explain, about: [lin.inequalities.root-monotone, lin.spectral.positive],
+      needs: [], world: all sizes, load: 2, belief: 'If $0 \le A \le B$, then $A^2 \le B^2$.'}
+    form: choice
+    many: true
+    question: For real symmetric $n$ by $n$ matrices write $A \le B$ if $\langle Av, v \rangle \le \langle Bv, v \rangle$
+      for all $v \in \mathbb{R}^n$. Let $n \ge 2$ and $0 \le A \le B$. What follows, for all such $A$ and $B$?
+    options:
+    - The sum of the diagonal of $A$ is at most that of $B$.
+    - The largest eigenvalue of $A$ is at most that of $B$.
+    - Each entry of $A$ is at most the entry of $B$ at the same place.
+    - $C^{\mathsf T}AC \le C^{\mathsf T}BC$ for every real $n$ by $n$ matrix $C$.
+    - $A^2 \le B^2$
+    answer:
+    - 0
+    - 1
+    - 3
+    explanation: With the vector $e_i$ (it has $1$ at the place $i$ and $0$ elsewhere) one compares the entries on the diagonal.
+      The largest eigenvalue is the largest value on unit vectors. For the fourth put $Cv$ in the place of $v$. For $A =
+      0$ and $B = \begin{pmatrix} 1 & -1 \\ -1 & 1 \end{pmatrix}$ the third fails. The last fails for the diagonal matrix
+      $A$ with $1, 0$ and $B = \begin{pmatrix} 2 & 1 \\ 1 & 1 \end{pmatrix}$, since $B^2 - A^2$ has the determinant $-1$.
+      For larger $n$ fill the matrices up with zeros.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/PreferredRoot.lean
+      declaration: Arche.Drills.Items.PreferredRoot.what_follows_from_smaller
+      scope: For every n from 2 on and all real symmetric A and B with 0 ≤ A ≤ B the first, the second and the fourth statement
+        hold, and the third and the last do not always. The two examples of the explanation are filled up with zeros for
+        larger n. That the largest eigenvalue exists and is the largest value on unit vectors is proved too.

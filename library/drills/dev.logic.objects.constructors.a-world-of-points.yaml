@@ -1,0 +1,204 @@
+owner: dev.logic.objects.constructors.a-world-of-points
+piles:
+- name: apart
+  title: Telling apart
+  show: 3
+  place: after "Here they are theorems"
+  note: '*Look for a family.* In a world where each type has at most one element, nothing can be told apart. With a type
+    of types one makes a family that is full over the one thing and empty over the other, and carries an element across.'
+  items:
+  - id: dev.logic.objects.constructors.a-world-of-points/inhabited
+    marks: {purpose: read-in-world, capability: apply, about: [logic.typed.one-point], needs: [], world: a world of points,
+      load: 1, belief: What is true of the numbers holds in every world where the rules hold.}
+    form: choice
+    many: true
+    question: In a world each type is empty or a single point. The type $\mathsf{N}$ of the natural numbers is a point,
+      and $\mathbf{0}$ is empty. A type of functions is empty if they would lead from a point to something empty, and otherwise
+      a point. Each equation between two elements is a point. $s(n)$ is the number after $n$. Which of these types have
+      an element in this world?
+    options:
+    - $0 = s(0)$
+    - $\mathbf{0} \to (0 = s(0))$
+    - $(0 = s(0)) \to \mathbf{0}$
+    - $(s(0) = s(0)) \to (0 = 0)$
+    notes:
+    - ''
+    - ''
+    - Is there a function from a point to nothing?
+    - ''
+    answer:
+    - 0
+    - 1
+    - 3
+    explanation: There is only one number, so $0$ and $s(0)$ are the same. An equation is a point, and from a point to a
+      point there is a function. A function from the empty type needs no value at all. But from the point $0 = s(0)$ to
+      $\mathbf{0}$ there is none.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/AWorldOfPoints.lean
+      declaration: Arche.Drills.Items.AWorldOfPoints.inhabited
+      scope: In the reading in which each type is empty or a point, exactly the types of the options 0, 1 and 3 have an
+        element. The same is proved with sets, for every set N with a single element and every map s from N to N, and the
+        maps between two such sets are as the question says. That all rules for types hold in this world is not part of
+        this drill.
+  - id: dev.logic.objects.constructors.a-world-of-points/which-family
+    marks: {purpose: choose-family, capability: apply, about: [logic.typed.disjoint], needs: [], world: sums of types, load: 2,
+      belief: What is carried may start from the empty side.}
+    form: choice
+    question: 'Let $p$ be a proof of $\operatorname{inr} b = \operatorname{inl} a$ in $A + B$, for certain $a : A$ and $b
+      : B$. If $F(t)$ is a type for each $t : A + B$, then $p$ gives a function from $F(\operatorname{inr} b)$ to $F(\operatorname{inl}
+      a)$. For which $F$ does this function, without turning $p$ round, bring something that is certainly there into the
+      empty type $\mathbf{0}$, whatever $A$ and $B$ are? ($\mathbf{1}$ is a type with one element.)'
+    options:
+    - $F(\operatorname{inl} x) = \mathbf{1}$ and $F(\operatorname{inr} y) = \mathbf{0}$
+    - $F(\operatorname{inl} x) = \mathbf{0}$ and $F(\operatorname{inr} y) = \mathbf{1}$
+    - $F(\operatorname{inl} x) = \mathbf{1}$ and $F(\operatorname{inr} y) = \mathbf{1}$
+    - $F(\operatorname{inl} x) = A$ and $F(\operatorname{inr} y) = B$
+    notes:
+    - In which direction does $p$ carry?
+    - ''
+    - What arrives?
+    - Must $A$ be empty?
+    answer: 1
+    explanation: 'One needs something to carry, so $F(\operatorname{inr} b)$ must have an element for certain, and it must
+      arrive in $\mathbf{0}$. With the first family one would have to turn $p$ round first: out of $\mathbf{0}$ nothing
+      can be carried. The third brings only an element of $\mathbf{1}$. The last brings an element of $B$ into $A$, and
+      this is not impossible.'
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/AWorldOfPoints.lean
+      declaration: Arche.Drills.Items.AWorldOfPoints.which_family
+      scope: For the second family every function from F(inr b) to F(inl a) yields an element of the empty type, whatever
+        A, B, a and b are, and with a proof p the transport does it. For each of the other three there is a function from
+        F(inr b) to F(inl a) for all A, B, a and b, so having one yields nothing impossible. That 'yields' is meant in this
+        way, from the function alone, is left to judgement, because the proof p itself is already impossible.
+  - id: dev.logic.objects.constructors.a-world-of-points/needs-universe
+    marks: {purpose: what-worlds-show, capability: explain, about: [logic.typed.one-point], needs: [], world: a world of
+        points, load: 2, belief: What holds in the world has been proved.}
+    form: choice
+    many: true
+    question: Take the rules for functions, pairs, equations, the empty type and recursion over the natural numbers, but
+      no type of types. They all hold in a world in which $\mathsf{N}$ is a single point and the empty type is empty. $s(n)$
+      is the number after $n$, and $\neg X$ says that $X$ leads to something impossible. What can one conclude for certain
+      from this world?
+    options:
+    - $0 = s(0)$ can be proved with these rules.
+    - $\neg(0 = s(0))$ cannot be proved with these rules.
+    - $\neg(0 = s(0))$ is false for the ordinary natural numbers.
+    - That there are two different numbers cannot be proved with these rules.
+    - $s(m) = s(n)$ leads to $m = n$ only with a type of types.
+    notes:
+    - Does everything that holds in one world have a proof?
+    - ''
+    - Is $0$ equal to $1$ there?
+    - ''
+    - Take the number before.
+    answer:
+    - 1
+    - 3
+    explanation: 'What fails in the world cannot be proved with these rules. In a single point all numbers are equal, so
+      neither $\neg(0 = s(0))$ nor "some two numbers are different" holds there. But what holds in the world need not be
+      provable: there also $0 = s(0)$ holds. And that something cannot be proved does not make it false.'
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/AWorldOfPoints.lean
+      declaration: Arche.Drills.Items.AWorldOfPoints.needs_universe
+      scope: 'For the rules of the library for functions, pairs, equations, numbers and the empty type, without a type of
+        types: what is proved without assumptions is a point in the world, and neither not(0 = s(0)) nor ''some two numbers
+        are different'' has a proof. Also 0 = s(0) has no proof, by the model in sets, though it is a point in the world.
+        With a type of types not(0 = s(0)) has a proof, and s(m) = s(n) leads to m = n without one. The step from ''has
+        a proof'' to ''is not false'' is left to judgement.'
+- name: constructors
+  title: Ways of making
+  show: 3
+  place: after "he is one of them"
+  note: '*Answer once for each way of making.* For an argument of the new type itself the answer is there already. And look
+    at each argument: does it bring finished elements, or does it ask something about all of them?'
+  items:
+  - id: dev.logic.objects.constructors.a-world-of-points/recursion
+    marks: {purpose: calculate, capability: apply, about: [logic.typed.inductive], needs: [], world: trees, load: 1, belief: The
+        two branches can be exchanged.}
+    form: numbers
+    question: 'Trees are made in two ways: $\operatorname{leaf}$ is a tree, and for two trees $l$ and $r$ so is $\operatorname{fork}(l,
+      r)$. A function $h$ from trees to numbers is given by $h(\operatorname{leaf}) = 1$ and $h(\operatorname{fork}(l, r))
+      = h(l) + 2 \cdot h(r)$. Let $t = \operatorname{fork}(\operatorname{leaf}, \operatorname{leaf})$. Which values has
+      $h$?'
+    rows:
+    - On $t$
+    - On $\operatorname{fork}(\operatorname{leaf}, t)$
+    - On $\operatorname{fork}(t, \operatorname{leaf})$
+    answer:
+    - 3
+    - 7
+    - 5
+    explanation: $h(t) = 1 + 2 = 3$. Then $h(\operatorname{fork}(\operatorname{leaf}, t)) = 1 + 2 \cdot 3 = 7$ and $h(\operatorname{fork}(t,
+      \operatorname{leaf})) = 3 + 2 = 5$. Two lines were enough to give $h$ a value on every tree.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/AWorldOfPoints.lean
+      declaration: Arche.Drills.Items.AWorldOfPoints.recursion
+      scope: Every function that obeys the two lines has the values 3, 7 and 5 on the three trees. There is exactly one
+        such function on all trees.
+  - id: dev.logic.objects.constructors.a-world-of-points/which-allowed
+    marks: {purpose: allowed, capability: recognise, about: [logic.typed.inductive, logic.typed.false-constructors], needs: [],
+      world: constructors, load: 1, belief: It is enough that T is the goal.}
+    form: choice
+    many: true
+    question: A new type $T$ is to be given by constructors. Each argument of a constructor must have a type that is there
+      already, or the type $T$, or a type $K \to T$ with a type $K$ that is there already. $\mathsf{N}$ and $\mathbf{2}$
+      are there already. Which constructors are allowed?
+    options:
+    - '$c(x, y)$ for $x : T$ and $y : T$'
+    - '$c(f)$ for $f : T \to \mathbf{2}$'
+    - '$c(f)$ for $f : \mathsf{N} \to T$'
+    - '$c(f, x)$ for $f : \mathsf{N} \to \mathbf{2}$ and $x : T$'
+    - '$c(f)$ for $f : T \to T$'
+    notes:
+    - ''
+    - For which elements must $f$ have an answer?
+    - ''
+    - ''
+    - For which elements must $f$ have an answer?
+    answer:
+    - 0
+    - 2
+    - 3
+    explanation: A function $\mathsf{N} \to T$ brings a finished element of $T$ for each number, and a function $\mathsf{N}
+      \to \mathbf{2}$ has nothing to do with $T$. But a function $T \to \mathbf{2}$ must have an answer for all elements
+      of $T$, also for those made with it. And a function $T \to T$ asks for all of them, too, even if it delivers some.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/AWorldOfPoints.lean
+      declaration: Arche.Drills.Items.AWorldOfPoints.which_allowed
+      scope: By the rule of the question, for types written with N, 2, T and functions, exactly the constructors 0, 2 and
+        3 are allowed. There is a type with these three and a beginning, with proofs by cases. The constructor of option
+        1 with proofs by cases leads to an element of the empty type. For option 4 proofs by cases alone lead to no contradiction,
+        but every function from T to T would leave some element where it is; it is excluded by the rule. The explanation
+        in terms of finished elements is left to judgement.
+  - id: dev.logic.objects.constructors.a-world-of-points/no-beginning
+    marks: {purpose: empty-type, capability: explain, about: [logic.typed.inductive], needs: [], world: constructors, load: 2,
+      belief: A type with a constructor has an element.}
+    form: choice
+    question: 'A type $T$ has a single constructor: $c(x)$ for $x : T$. By the rule, a function that gives an element of
+      $C(t)$ for every $t : T$ needs only one thing: a way from the element for $x$ to one for $c(x)$. What follows?'
+    options:
+    - $T$ has infinitely many elements $c(c(c(\dots)))$.
+    - $T$ has no element.
+    - $T$ has exactly one element.
+    - The constructor is forbidden, since it speaks of $T$ itself.
+    notes:
+    - With what would one begin to make them?
+    - ''
+    - With what was it made?
+    - The number after a number is made in the same way.
+    answer: 1
+    explanation: 'Take $C(t) = \mathbf{0}$, the empty type. A way from $\mathbf{0}$ to $\mathbf{0}$ is there: change nothing.
+      So each element of $T$ would give one of $\mathbf{0}$. The constructor is allowed, but nothing can ever be made with
+      it, since there is nothing to begin with.'
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/AWorldOfPoints.lean
+      declaration: Arche.Drills.Items.AWorldOfPoints.no_beginning
+      scope: Every type T with a function c from T to T that obeys the rule of the question has no element, so it has neither
+        infinitely many nor exactly one. There is a type with this constructor and this rule, the rule for constructors
+        allows it, and the number after a number is made by a constructor of the same form.

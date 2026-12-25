@@ -705,7 +705,7 @@ In finite dimension over the complex numbers, exactly those that commute with th
    - *Leads to* [What are the orthogonality relations for?](groups.md#duality-ab): The matrices that commute with a cyclic shift are normal and commute with each other. Their common eigenvectors are the waves of the finite Fourier transform.
    - *Leads to* [How many characters has a finite abelian group?](groups.md#duality-ab): Commuting operators of finite order have a common basis of eigenvectors, and the eigenvalues are characters.
    - *For the writer:* The picture shows a triangular matrix as a table, with the first column and the first row marked. For a normal operator both have the same length. Problem x.lin.spectral.squares belongs here. The word normal has nothing to do with normal subgroups, and the page says so.
-4. **What does an orthogonal map look like?** 3 atoms.
+4. **What does an orthogonal map look like?** **Exists:** `dev.lin.spectral.orthogonal.two-turns`. 3 atoms.
    - *Answer:* It is made of turns in planes that are perpendicular to each other, together with lines on which it does nothing or changes the sign. An operator that keeps all lengths keeps all inner products, and in finite dimension its adjoint is its inverse. In space, if its determinant is $1$, the points of at least one line stay where they are, so every rotation has an axis.
    - *Opening:* Turn a ball about one axis, and then about another. The result is a turn about a single axis. Why is there one, and how is it found?
    - *Afterwards the reader can* recognise an orthogonal matrix by its columns
@@ -719,7 +719,7 @@ In finite dimension over the complex numbers, exactly those that commute with th
    - *Leads to* [How many mirrors does a symmetry need?](#form-symmetries): Every orthogonal map is made of reflections, also for other forms.
    - *Leads to* [Which matrices turn a sphere, and why two for each turn?](groups.md#rotations): Two complex matrices for every rotation of space.
    - *For the writer:* The picture shows a ball with two axes and the axis of the composite. The page explains $O(n)$, $SO(n)$ and the trace. The proof shown for the theorem of Euler uses a determinant. The page adds that the normal form gives the axis as well: in dimension three with determinant $1$ there is a line on which the operator is $1$. The orthogonal operators form a group, and the page names it. Maps that keep distances and are not assumed to be linear are treated in geo.plane.isometry, which the page links. Problem x.lin.spectral.cayley belongs here. Its case of dimension two gives all rational points of a circle but one.
-5. **What is the square root of a positive operator?** 3 atoms.
+5. **What is the square root of a positive operator?** **Exists:** `dev.lin.spectral.root.the-preferred-root`. 3 atoms.
    - *Answer:* The one positive operator whose square it is. Positive operators are those of the form $S^*S$. In a basis of eigenvectors they are lists of numbers that are at least zero, and one takes the root of each number. The root is a polynomial in the operator, and every positive root is equal to this polynomial. This is why there is only one.
    - *Opening:* The identity matrix of size two has infinitely many square roots, since every reflection is one. Among the numbers, $1$ has two roots, and one of them is preferred. Which root of a matrix is the preferred one?
    - *Afterwards the reader can* decide whether a self-adjoint operator is positive from its eigenvalues or from a factorisation

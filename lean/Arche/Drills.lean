@@ -60,6 +60,7 @@ import Arche.Drills.Items.PlacementLaws
 import Arche.Drills.Items.PlacementQuotients
 import Arche.Drills.Items.PointLinePlane
 import Arche.Drills.Items.Practise
+import Arche.Drills.Items.PreferredRoot
 import Arche.Drills.Items.ProductFormula
 import Arche.Drills.Items.ProductSubgroup
 import Arche.Drills.Items.QuarterTurn
@@ -86,6 +87,7 @@ import Arche.Drills.Items.TwiceIsNothing
 import Arche.Drills.Items.TwoForOne
 import Arche.Drills.Items.TwoSquares
 import Arche.Drills.Items.TwoTables
+import Arche.Drills.Items.TwoTurns
 import Arche.Drills.Items.Uniform
 import Arche.Drills.Json
 import Arche.Drills.Members
@@ -394,6 +396,13 @@ import Arche.Drills.Items.UnderTheBell
 import Arche.Drills.Items.AskOneGroup
 import Arche.Drills.Items.WriteItOnce
 import Arche.Drills.Items.NoBestClock
+import Arche.Drills.Claims.ProofObjects
+import Arche.Drills.Items.NameTheNumbers
+import Arche.Drills.Items.EachItsOwn
+import Arche.Drills.Items.FingerOnTheCorner
+import Arche.Drills.Items.AWorldOfPoints
+import Arche.Drills.Items.BoundIntoItself
+import Arche.Drills.Items.StrokesAndDigits
 import Arche.Drills.Items.WanderingCentre
 import Arche.Drills.Items.PackOfCards
 import Arche.Drills.Items.StairsAndDiagonal

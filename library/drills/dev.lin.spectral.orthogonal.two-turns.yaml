@@ -1,0 +1,180 @@
+owner: dev.lin.spectral.orthogonal.two-turns
+piles:
+- name: columns
+  title: Orthonormal columns
+  show: 2
+  place: before "Lines and planes"
+  note: '*Look at the columns.* Their lengths and the inner products of any two of them decide whether lengths are kept.
+    If all columns but one are known, the last one is fixed up to its sign, and the determinant chooses the sign.'
+  items:
+  - id: dev.lin.spectral.orthogonal.two-turns/the-third-column
+    marks: {purpose: recognising-orthogonal-matrices, capability: apply, about: [lin.spectral.isometry], needs: [], world: size
+        three, load: 1}
+    form: numbers
+    question: The matrix $\frac13\begin{pmatrix} 1 & 2 & a \\ 2 & 1 & b \\ 2 & -2 & c \end{pmatrix}$ is orthogonal (its
+      transpose is its inverse) and has the determinant $1$. Find $a$, $b$ and $c$.
+    rows:
+    - $a$
+    - $b$
+    - $c$
+    answer:
+    - -2
+    - 2
+    - -1
+    explanation: $(a, b, c)$ is perpendicular to $(1, 2, 2)$ and to $(2, 1, -2)$. Adding the two equations gives $3a + 3b
+      = 0$, so $b = -a$, and then $c = \frac a2$. The length must be $3$, so $a = 2$ or $a = -2$. The determinant is $1$
+      for $a = -2$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/TwoTurns.lean
+      declaration: Arche.Drills.Items.TwoTurns.the_third_column
+      scope: For real a, b, c the transpose of the matrix is its inverse and the determinant is 1 exactly if a = -2, b =
+        2 and c = -1. Each step of the explanation is proved, and also that a = 2, b = -2, c = 1 gives an orthogonal matrix
+        with the determinant -1. A second theorem, columns_decide, proves the note of the pile for matrices of every size.
+  - id: dev.lin.spectral.orthogonal.two-turns/what-keeping-lengths-gives
+    marks: {purpose: recognising-orthogonal-matrices, capability: explain, about: [lin.spectral.isometry], needs: [], world: all
+        sizes, load: 1, belief: A map that keeps lengths has the determinant $1$.}
+    form: choice
+    many: true
+    question: Let $S$ and $T$ be any linear maps from $\mathbb{R}^n$ to itself, $n \ge 1$, that keep the length of every
+      vector. What is always true?
+    options:
+    - $T$ has an inverse, and the inverse keeps all lengths.
+    - Each real eigenvalue of $T$ is $1$ or $-1$.
+    - $\det T = 1$
+    - $S + T$ keeps all lengths.
+    - If $v$ and $w$ are perpendicular, then $Tv$ and $Tw$ are perpendicular.
+    answer:
+    - 0
+    - 1
+    - 4
+    explanation: If $T$ keeps lengths, it is injective, and so it has an inverse, because the dimension is finite. And $\|T^{-1}v\|
+      = \|T(T^{-1}v)\| = \|v\|$. If $Tv = \lambda v$, then $\|v\| = |\lambda|\,\|v\|$ and $v \ne 0$, so $|\lambda| = 1$.
+      A reflection has the determinant $-1$. For $S = -T$ the sum is $0$, which does not keep lengths. The last statement
+      holds because $T$ also keeps the inner product of any two vectors.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/TwoTurns.lean
+      declaration: Arche.Drills.Items.TwoTurns.what_keeping_lengths_gives
+      scope: For every n from 1 on, the first, second and last statement are proved for all linear maps that keep lengths.
+        In each of these dimensions a reflection, with the determinant -1, refutes the third statement, and S = -T refutes
+        the fourth. It is also proved that such a map is injective and keeps the inner product of any two vectors.
+- name: pieces
+  title: Turns and signs
+  show: 2
+  place: before "The axis"
+  note: '*Turn, or turn and mirror?* In the plane the determinant $1$ means a turn, and a turn plus the turn back is a multiple
+    of the identity. In general each turned plane takes two dimensions and has the determinant $1$. The rest are lines,
+    and only their signs change the determinant.'
+  items:
+  - id: dev.lin.spectral.orthogonal.two-turns/back-after-how-many
+    marks: {purpose: splitting-an-orthogonal-map, capability: apply, about: [lin.spectral.orthogonal-form], needs: [], world: size
+        two, load: 2}
+    form: numbers
+    question: $A$ is a real $2$ by $2$ matrix with $A^{\mathsf T}A = I$ and $\det A = 1$. What is the smallest whole number
+      $k \ge 1$ with $A^k = I$? Answer for $A + A^{-1} = I$ and for $A + A^{-1} = -I$.
+    rows:
+    - if $A + A^{-1} = I$
+    - if $A + A^{-1} = -I$
+    answer:
+    - 6
+    - 3
+    explanation: $A$ is a turn by some angle $\theta$, and $A + A^{-1} = 2\cos\theta\, I$. In the first case $\cos\theta
+      = \frac12$, a turn by $60$ degrees in one direction or the other, and $6 \cdot 60 = 360$. In the second $\cos\theta
+      = -\frac12$, a turn by $120$ degrees, and $3 \cdot 120 = 360$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/TwoTurns.lean
+      declaration: Arche.Drills.Items.TwoTurns.back_after_how_many
+      scope: For every real matrix of size two with the two properties the least number of times is 6 in the first case
+        and 3 in the second, for all vectors together and for each vector other than 0. It is proved that the matrix is
+        a turn, that the sum with the inverse is 2 cos t times I, that the angle is 60 or 120 degrees in one direction or
+        the other, and that both cases occur.
+  - id: dev.lin.spectral.orthogonal.two-turns/in-dimension-five
+    marks: {purpose: splitting-an-orthogonal-map, capability: explain, about: [lin.spectral.orthogonal-form], needs: [],
+      world: dimension five, load: 2, belief: 'If the determinant is $1$, then $-1$ is not an eigenvalue.'}
+    form: choice
+    many: true
+    question: Which statements hold for every real $5$ by $5$ matrix $A$ with $A^{\mathsf T}A = I$?
+    options:
+    - $A$ has a real eigenvector.
+    - If $\det A = 1$, then $Av = v$ for some $v \ne 0$.
+    - If $\det A = -1$, then $Av = -v$ for some $v \ne 0$.
+    - $A^k = I$ for some whole number $k \ge 1$.
+    - If $\det A = 1$, then $-1$ is not an eigenvalue of $A$.
+    answer:
+    - 0
+    - 1
+    - 2
+    explanation: Split $\mathbb{R}^5$ into perpendicular planes that $A$ turns and lines on which $A$ is $1$ or $-1$. Since
+      $5$ is odd, the number of lines is odd. So there is at least one. If the determinant is $1$, the number of the signs
+      $-1$ is even, so at least one line has the sign $1$. If it is $-1$, at least one line has the sign $-1$. A turn by
+      an angle that is not a rational multiple of the full turn never comes back. And the diagonal matrix with $-1, -1,
+      1, 1, 1$ has the determinant $1$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/TwoTurns.lean
+      declaration: Arche.Drills.Items.TwoTurns.in_dimension_five
+      scope: 'The first three statements are proved for every orthogonal matrix of size five, by the splitting of the explanation:
+        an orthonormal basis of turned planes and lines with signs, an odd number of lines, and a determinant that is the
+        product of the signs. The last two are refuted, by a turn of one plane by the square root of 2 times the full turn
+        and by the diagonal matrix with the signs -1, -1, 1, 1, 1. It is proved that a turn by any irrational part of the
+        full turn never comes back.'
+- name: axis
+  title: Find the axis
+  show: 2
+  place: before the proof from memory
+  note: '*First the determinant, then the trace.* A map of space that keeps lengths is a rotation exactly if its determinant
+    is $1$. Then the trace gives the angle, up to the direction, and the vectors that do not move give the axis, unless
+    nothing moves.'
+  items:
+  - id: dev.lin.spectral.orthogonal.two-turns/axis-and-angle
+    marks: {purpose: finding-axis-and-angle, capability: apply, about: [grp.linear.euler-rotation-theorem], needs: [], world: size
+        three, load: 1}
+    form: numbers
+    question: The matrix $A = \frac13\begin{pmatrix} 2 & -1 & 2 \\ 2 & 2 & -1 \\ -1 & 2 & 2 \end{pmatrix}$ is a rotation
+      of space. It leaves the vector $(1, a, b)$ in its place. By how many degrees does it turn, from $0$ to $180$?
+    rows:
+    - $a$
+    - $b$
+    - degrees
+    answer:
+    - 1
+    - 1
+    - 60
+    explanation: Each row of $A$ has the sum $1$, so $A(1, 1, 1) = (1, 1, 1)$. Since $A$ is not the identity, only the multiples
+      of this vector stay in their places. The trace is $2 = 1 + 2\cos t$. So $\cos t = \frac12$, and $t$ is $60$ degrees.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/TwoTurns.lean
+      declaration: Arche.Drills.Items.TwoTurns.axis_and_angle
+      scope: The matrix is orthogonal with the determinant 1. It fixes (1, a, b) exactly if a = 1 and b = 1, and among the
+        numbers from 0 to 180 it is a turn by d degrees about some line exactly for d = 60. The row sums, the trace and
+        the formula trace = 1 + 2 cos t for every turn are proved too.
+  - id: dev.lin.spectral.orthogonal.two-turns/which-are-turns
+    marks: {purpose: finding-axis-and-angle, capability: apply, about: [grp.linear.euler-rotation-theorem], needs: [], world: size
+        three, load: 1, belief: A map that keeps lengths and leaves the points of a line in their places is a turn.}
+    form: choice
+    many: true
+    question: Which of these maps of $\mathbb{R}^3$ are turns about some line through the origin?
+    options:
+    - $(x, y, z) \mapsto (-x, -y, z)$
+    - $(x, y, z) \mapsto (-x, -y, -z)$
+    - $(x, y, z) \mapsto (y, x, z)$
+    - $(x, y, z) \mapsto (y, x, -z)$
+    - $(x, y, z) \mapsto (y, z, x)$
+    answer:
+    - 0
+    - 3
+    - 4
+    explanation: All five keep lengths, so the determinant decides. The first is a half turn about the third axis. The second
+      has the determinant $-1$, and so has the third, a reflection. The fourth is a half turn about the line of $(1, 1,
+      0)$. The last is a turn by $120$ degrees about the line of $(1, 1, 1)$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/TwoTurns.lean
+      declaration: Arche.Drills.Items.TwoTurns.which_are_turns
+      scope: The first, fourth and last map are turns about a line through the origin, and the second and third are not.
+        It is proved that all five keep lengths, that an orthogonal matrix of size three is a turn exactly if its determinant
+        is 1, and that the axes and angles named in the explanation are right. The identity counts as a turn by 0 degrees
+        here, but it is not among the five maps.

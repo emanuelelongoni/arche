@@ -1,0 +1,86 @@
+# The mathematics that the reading states in its own prose and that no atom holds, with its certificates (R16).
+- id: m1
+  place: The opening and the end of "The merchant"
+  claim: >-
+    The classical proof: with c = sqrt2 ^ sqrt2 real powers, c ^ sqrt2 = 2, so there are irrational a, b with a^b rational. And a = sqrt 2, b = 2 log_2 3: a^b = 3,
+    both irrational. (That sqrt2^sqrt2 is irrational is quoted from Gelfond and Schneider and not certified.)
+  lean:
+    path: lean/Arche/Developments/NameTheNumbers/Claim1.lean
+    declaration: Arche.Developments.NameTheNumbers.Claim1.certificate
+    scope: All parts of the claim, for real powers, with both cases of the classical proof stated separately. That sqrt 2 ^ sqrt 2 is irrational (Gelfond and Schneider)
+      is quoted by the page and not proved.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m2
+  place: '"What you have in your hand" and "The same rules twice"'
+  claim: >-
+    The terms of the page have their types, for all types: exchange of a pair, not (A or B) -> not A and not B. The theorem that terms and intuitionistic deductions
+    correspond: reuse the certificate of logic.typed.proofs. The rule of contradiction gives A or not A (intuitionistic rules plus double negation elimination derive
+    excluded middle).
+  lean:
+    path: lean/Arche/Developments/NameTheNumbers/Claim2.lean
+    declaration: Arche.Developments.NameTheNumbers.Claim2.certificate
+    scope: All parts of the claim, for all types. The correspondence of terms and intuitionistic deductions is taken from the certificate of logic.typed.proofs, whose
+      types include a one-point type; it is proved a second time for exactly the types and rules of the page. A or not A is deduced for every formula A, once with
+      the rule of contradiction added to the intuitionistic rules and once from a single instance of double negation elimination. The computation rules for terms
+      are not covered.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m3
+  place: '"How does one show that there is no term?"'
+  claim: >-
+    In every Heyting algebra: from g <= a or b, g and a <= c, g and b <= c follows g <= c, by the argument of the page. Three values: not 1/2 = 0, 1/2 or not 1/2
+    = 1/2, notnot 1/2 -> 1/2 = 1/2. Open sets of the real line: for U = {x > 0}: not U = {x < 0}, notnot U = U, 0 not in the union. The three parts of logic.typed.heyting-complete
+    (reuse its certificate), and p or not p has value true for both truth values.
+  lean:
+    path: lean/Arche/Developments/NameTheNumbers/Claim3.lean
+    declaration: Arche.Developments.NameTheNumbers.Claim3.certificate
+    scope: 'All parts of the claim. The rule for cases holds in every Heyting algebra, by the argument of the page. Also proved: the operations on the three values
+      are those of the page, not p or not not p always has the value 1 there, and not U is the largest open set that does not meet U. The three parts of logic.typed.heyting-complete
+      are taken from its certificate; that no term has the type P + not P is stated for a basic type P.'
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m4
+  place: '"The merchant"'
+  claim: >-
+    The term k (inr (fun x => k (inl x))) proves not not (P or not P) for every P, without classical axioms (check with #print axioms, and say so in the docstring);
+    so there is no P for which P or not P is false.
+  lean:
+    path: lean/Arche/Developments/NameTheNumbers/Claim4.lean
+    declaration: Arche.Developments.NameTheNumbers.Claim4.certificate
+    scope: All parts of the claim, for every proposition P of Lean. The certificate depends on no axioms at all. That the term has its type in the calculus of logic.typed.proofs,
+      for every type P, is a separate theorem of the file, term_has_type, which does use axioms.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m5
+  place: The problem "What does not not do to a set?"
+  claim: >-
+    In every Heyting algebra a <= notnot a, antitone negation, triple negation; the equivalence of the third part. On the real line: U = complement of {0}: not U
+    empty, notnot U everything; U = (0,1) union (1,2): not U = {x < 0 or x > 2}, notnot U = (0,2); in general notnot U is the interior of the closure of U.
+  lean:
+    path: lean/Arche/Developments/NameTheNumbers/Claim5.lean
+    declaration: Arche.Developments.NameTheNumbers.Claim5.certificate
+    scope: All parts of the claim. The laws and the equivalence hold in every Heyting algebra, by the arguments of the solution, and not not U is the interior of
+      the closure of U in every topological space. The sentence in words about holes is not covered.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer

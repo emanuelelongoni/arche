@@ -449,9 +449,9 @@ with Fig("room", 190) as f:
 # Solving f(p) = y with the slope at a kept.
 with Fig("slope", 176) as f:
     g = lambda p: p + .42 * p * p
-    X, Y = (lambda p: 34 + 200 * p), (lambda v: 150 - 100 * v)
+    X, Y = (lambda p: 30 + 190 * p), (lambda v: 150 - 88 * v)
     f.line(20, Y(0), 246, Y(0), "h"); f.line(20, Y(1.05), 246, Y(1.05), "h")
-    curve(f, g, X, Y, -.05, .98)
+    curve(f, g, X, Y, -.05, 1.1)
     p = 0.0
     f.dot(X(0), Y(0)); f.text(X(0), 170, "_a_")
     for i in range(4):

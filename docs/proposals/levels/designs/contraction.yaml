@@ -124,13 +124,14 @@ readings:
   - id: how-many-theorems-one-contraction
     question: How many theorems is one contraction?
     role: bridge
+    exists: dev.ana.contract.banach.one-proof-many-spaces
     joins: [implicit, completion, fractals, numerics]
     answer: >-
       Many. Choose the space and the step, and the same proof gives the inverse of a matrix near the identity, the local
       inverse of a differentiable map, a root in the $p$-adic integers, and a set made of smaller copies of itself. What
       changes is what a point is and what near means.
     opening: >-
-      To invert a number near 1 one can use $1 + a + a^2 + \cdots$ in place of $\frac1{1-a}$. Read $a$ as a matrix, and nothing in the proof changes.
+      Copy a drawing at half size, paste three copies on one sheet, and do it again and again. A cat, a letter and a dot all turn into the same picture. The machine forgets what it was given.
     able:
       - name the space, the distance, the step and the factor in each of the theorems
       - judge whether a new equation can be brought into this form
@@ -143,5 +144,9 @@ readings:
     shows:
       proofs: [lin.positive.neumann.proof, ana.contract.inverse-function.proof, nt.padic.hensel.proof-by-contraction]
       compares: [nt.padic.hensel.comparison]
+    leads:
+      hasse/what-p-adic-number: The roots modulo all powers of $p$ fit together to one new number.
+      operators/maps-as-points: Matrices were points here. Linear maps of any normed space can be.
+      nearness/what-is-complete: Why nothing was missing had a different reason each time.
     note: >-
       Of the statement on self-similar sets only the existence and uniqueness of the set belong here, not its dimension.

@@ -10,7 +10,7 @@ assumes: []
 
 Lay a drawing on a copier that makes everything half as large. Make three copies. Paste two of them side by side on a new sheet and the third above them, in the middle. Lay this sheet on the copier, and do it all again. And again.
 
-You began with a cat, let us say. After one round there are three small cats, after two rounds nine. After seven rounds there are $2187$ of them, and on a usual sheet of paper each is less than two millimetres wide. What do you see? And what would you see if you had begun with a letter, or with a single dot?
+You began with a cat, let us say. After one round there are three small cats, after two rounds nine. After seven rounds there are $2187$ of them, and on a usual sheet of paper, held upright, each is less than two millimetres wide. What do you see? And what would you see if you had begun with a letter, or with a single dot?
 
 [You see the same][^copies]. The cat, the letter and the dot all turn into one picture, which nobody has drawn. The machine forgets what you gave it. (Only if you give it a blank sheet, it stays blank.)
 
@@ -25,20 +25,22 @@ The picture that comes into being has a remarkable property: one more round does
 
 $$K = T(K).$$
 
-Is that a description of $K$? The unknown stands on both sides of its own equation. It looks like a circle, and yet it determines the picture completely. This page asks when an equation of this form does so. You know [one answer][^known]. We will now see how far it reaches, if $x$ may be anything at all.
+Is that a description of $K$? The unknown stands on both sides of its own equation. It looks like a circle. And yet, if the blank sheet is not allowed, only one picture satisfies it. When does an equation $x = T(x)$ determine $x$? You know [one answer][^known]. We will now see how far it reaches, if $x$ may be a picture, a point, a function or a remainder.
 
 [^known]: If a step on a complete space that is not empty shortens all distances by one factor $q < 1$, [it leaves exactly one point alone](/read/dev.ana.contract.banach.repeating-a-step), and every walk arrives there.
 
 ## A picture is a point
 
-For us a *picture* is a set of points of the plane that is not empty, bounded and closed. Think of the places where there is ink. To speak of contractions we need a distance between two pictures $K$ and $L$. Take the smallest number $r$ such that
+For us a *picture* is a set of points of the plane that is not empty, bounded and closed. Think of the places where there is ink. To speak of contractions we need a distance between two pictures $K$ and $L$. Take the [smallest][^smallest] number $r$ such that
 
 - each point of $K$ has a point of $L$ within the distance $r$, and
 - each point of $L$ has a point of $K$ within the distance $r$.
 
 This is a [distance][^hausdorff], and it is $0$ only if $K = L$.
 
-[^hausdorff]: It is named after Felix Hausdorff. Both lines are needed: a dot in the middle of a full disc satisfies the first with $r = 0$. That the distance $0$ gives $K = L$ uses that the pictures are closed.
+[^smallest]: There is a smallest one. The distance from a point to $L$ is reached at a point of $L$, and it changes continuously with the point, so on $K$ it has a largest value. This uses that $K$ and $L$ are closed and bounded.
+
+[^hausdorff]: It is named after Felix Hausdorff. Both lines are needed: a dot in the middle of a full disc satisfies the first with $r = 0$. The triangle inequality comes from that of the plane: go from a point of $K$ to one of $L$, and on to one of $M$.
 
 :::pause
 $K$ and $L$ have the distance $r$. How far apart are $T(K)$ and $T(L)$ at most?
@@ -46,7 +48,7 @@ $K$ and $L$ have the distance $r$. How far apart are $T(K)$ and $T(L)$ at most?
 Halving halves all distances. Take a point of $T(K)$. It lies in one of the three copies. In *the same* copy of $L$ there is a point within the distance $\tfrac r2$. The same holds the other way round. So the distance is at most $\tfrac r2$.
 :::
 
-So $T$ is a contraction with the factor $\tfrac12$. This is why the machine forgets: with each round the difference between two sheets is halved. And two pictures that $T$ leaves alone would be at a distance that is at most half of itself. There is at most one.
+So $T$ is a contraction with the factor $\tfrac12$. This is why the machine forgets: with each round the difference between two sheets is at least halved. And two pictures that $T$ leaves alone would be at a distance that is at most half of itself. There is at most one.
 
 Is there one? Begin with the full sheet $Q$, all black. [After one round][^sheets] the ink is still inside $Q$. Apply $T$ again: $T(T(Q))$ is inside $T(Q)$, and so on. Each sheet lies inside the one before. Let $K$ be what they all have in common. It is [not empty][^nested], and it is closed.
 
@@ -69,10 +71,10 @@ Nothing depends on the number three, or on halving. The maps need not even keep 
 
 (Instead of the sheet take a disc round $0$ whose radius $R$ is so large that $|S_i(0)| \le (1 - q)R$ for all $i$. Then $|S_i(x)| \le qR + (1 - q)R = R$ for all $x$ in the disc: all the maps keep us in it. And if several points of a sheet go to $x$, they form closed sets inside each other, which again have a point in common.)
 
-[This fern][^fern] is given by four maps, and that is $24$ numbers. How does one find such numbers? By an estimate that you know: $d(Y, K) \le \frac{d(Y, T(Y))}{1 - q}$ for *every* $Y$. Take a real leaf $Y$, and cover it with smaller, slanted copies of itself. If the cover misses the leaf by little, then the leaf is nearly left alone. So the picture $K$ that the machine makes misses the leaf by little, too.
+[This fern][^fern] is given by four maps. Each is a linear map and a shift, that is, six numbers. So the whole fern is $24$ numbers. How does one find such numbers? By an estimate that you know: $d(Y, K) \le \frac{d(Y, T(Y))}{1 - q}$ for *every* $Y$. Take a real leaf $Y$, and cover it with smaller, slanted copies of itself. If the cover misses the leaf by little, then the leaf is nearly left alone. So the picture $K$ that the machine makes misses the leaf by at most $\frac1{1 - q}$ times as much.
 
 [^fern]: ![fern]
-  A fern found by Michael Barnsley. Each frame holds a copy of the whole. The fourth map presses everything into the lowest piece of the stem.
+  A fern found by Michael Barnsley. The three smaller frames hold copies of the whole. The fourth map presses everything into the lowest piece of the stem.
 
 ::drills copies
 
@@ -108,9 +110,11 @@ For $p$ in $B$ the distance of $T(p)$ from $a$ is [at most][^room] $d(T(p), T(a)
 
 For the lens let $a = 0$ and $r = 1$. The first step goes from $0$ to $y$. So for each $y$ with $|y| \le \tfrac23$ there is exactly one $p$ in the disc with $f(p) = y$, and a few steps find it: from $y = \tfrac12$ on a line through the middle one gets $0.5$, $0.5139$, $0.5151$, $0.5152$.
 
+(The condition is cautious. The lens sends the edge of the disc to $|y| = \tfrac89$. And for each $y$ up to there the walk has room: $|T(p)| \le \tfrac89 + \tfrac19 = 1$.)
+
 ## Without an edge
 
-What have we used? Only that $f$ is *the identity minus something with a factor below $1$*. The simplest case is a matrix. Let $C$ be a square matrix with $|Cp| \le q\,|p|$ for all $p$, and $q < 1$. Which $p$ has $p - Cp = y$? Again $p = y + Cp$. The step is defined for all points of $\mathbb R^n$, so there is room enough, and there is exactly one solution. Walk to it from $0$:
+What have we used? That there was room, and that $f$ is *the identity minus something with a factor below $1$*. The simplest case is a matrix. Let $C$ be a square matrix with $|Cp| \le q\,|p|$ for all $p$, and $q < 1$. We write $1$ for the identity matrix. Which $p$ has $(1 - C)\,p = y$? As before, $p = y + Cp$. The step is defined for all points of $\mathbb R^n$, so there is room enough, and there is exactly one solution. Walk to it from $0$:
 
 $$y,\qquad y + Cy,\qquad y + Cy + C^2y,\qquad \dots$$
 
@@ -121,13 +125,15 @@ Let $\|\cdot\|$ be a norm on the complex $n$ by $n$ matrices with $\|AB\| \le \|
 $$(1 - C)^{-1} = \sum_{k=0}^\infty C^k .$$
 :::
 
+(Let $\|C\|$ be the smallest $q$ with $|Cp| \le q\,|p|$ for all $p$ in $\mathbb C^n$. This is such a norm. For another norm take matrices as points, and the step $X \mapsto 1 + CX$. Its factor is $\|C\|$.)
+
 :::pause
 Let $C = \begin{pmatrix} 0 & \frac12 \\ \frac13 & 0 \end{pmatrix}$. Find the inverse of $1 - C$ with this series, without solving equations.
 +++
 $C^2 = \tfrac16$, that is, $\tfrac16$ times the identity. So the series is $(1 + C)\left(1 + \tfrac16 + \tfrac1{36} + \cdots\right) = \tfrac65\,(1 + C)$. Check: $(1 - C)(1 + C) = 1 - C^2 = \tfrac56$.
 :::
 
-What is near the identity can be undone. Then also what is near *any* invertible matrix $A$: we have $A - D = A\,(1 - A^{-1}D)$, and this is invertible if $C = A^{-1}D$ is small in our sense. [The same holds][^operators] for linear maps of spaces of functions.
+What is near the identity can be undone. Then also what is near *any* invertible matrix $A$: if $D$ is another matrix, then $A - D = A\,(1 - A^{-1}D)$, and this is invertible if $\|A^{-1}D\| < 1$. [The same holds][^operators] for linear maps of a *complete* space of functions, if they and $A^{-1}$ stretch by at most a fixed factor.
 
 [^operators]: In [this form](/atom/ana.contract.perturbation) the statement also says how much the inverse changes. By the way, $C$ need not be small. It is enough if [some power of it](/read/dev.ana.contract.converse.what-fixed-points-know) is.
 
@@ -144,7 +150,7 @@ $$T(p) = p + A^{-1}\bigl(y - f(p)\bigr) .$$
 [^slope]: ![slope]
   All the slanted lines are parallel. *Newton* would take a new slope at each guess. Here the slope at $a$ is kept.
 
-It leaves $p$ alone exactly if $f(p) = y$. What do two guesses do? The derivative of $T$ at $p$ is $1 - A^{-1}Df(p)$. At $a$ this is $0$. Since $Df$ is continuous, there is a ball of some radius $r > 0$ round $a$ in which it is at most $\tfrac12$: it makes no vector longer than half its length. So [$T$ has the factor $\tfrac12$][^segment] in this ball. And the first step from $a$ has the length $|A^{-1}(y - f(a))|$, which is at most $\tfrac r2$ if $y$ is close to $f(a)$. There is room.
+It leaves $p$ alone exactly if $f(p) = y$. What do two guesses do? The derivative of $T$ at $p$ is $1 - A^{-1}Df(p)$. At $a$ this is $0$. Since $Df$ is continuous, there is a ball of some radius $r > 0$ round $a$, inside the open part, in which it is at most $\tfrac12$: it makes no vector longer than half its length. So [$T$ has the factor $\tfrac12$][^segment] in this ball. And the first step from $a$ has the length $|A^{-1}(y - f(a))|$, which is at most $\tfrac r2$ if $y$ is close to $f(a)$. There is room.
 
 [^segment]: Go from $p$ to $p'$ on a straight line. It stays in the ball. On the way $T$ moves at most half as fast as you do.
 
@@ -152,45 +158,45 @@ It leaves $p$ alone exactly if $f(p) = y$. What do two guesses do? The derivativ
 Let $U$ be an open subset of $\mathbb R^n$, with $n \ge 1$, let $f : U \to \mathbb R^n$ be continuously differentiable, and let $a$ be a point of $U$ at which $Df(a)$ is invertible. There are open sets $W$ in $U$ with $a \in W$, and $V$ with $f(a) \in V$, such that $f$ maps $W$ bijectively onto $V$. The inverse map $g : V \to W$ is continuously differentiable, and $Dg(f(x)) = Df(x)^{-1}$ for all $x$ in $W$.
 :::
 
-We have found $g$. And $Df(x)$ is invertible in the whole ball, because $A^{-1}Df(x)$ is the identity minus something that is at most $\tfrac12$.
+Our walk gives $V$, $W$ and $g$. Let $V$ consist of the $y$ with $|A^{-1}(y - f(a))| < \tfrac r2$. For such $y$ the solution $p$ lies inside the ball and not on its edge, by the same estimate. Let $W$ consist of the points inside the ball that $f$ sends into $V$. Both are open, because $f$ and $A^{-1}$ are continuous. And $Df(x)$ is invertible in the whole ball, because $A^{-1}Df(x)$ is the identity minus something that is at most $\tfrac12$.
 
 :::pause
-Why does $g$ have a derivative? Let $p$ be in the open ball and let $p' = g(y')$ come close to $p = g(y)$. Compare $p' - p$ with $y' - y$.
+Why does $g$ have a derivative? Let $p = g(y)$ be in $W$, let $y'$ in $V$ come close to $y$, and let $p' = g(y')$. Compare $p' - p$ with $y' - y$.
 +++
-First, $p' - p = \bigl(T(p') - T(p)\bigr) + A^{-1}(y' - y)$, and the bracket is at most $\tfrac12|p' - p|$ long. So $|p' - p| \le 2\,|A^{-1}(y' - y)|$: if $y'$ comes to $y$, then $p'$ comes to $p$, and at least in proportion.
+First, $p' - p = \bigl(T(p') - T(p)\bigr) + A^{-1}(y' - y)$, and the bracket is at most $\tfrac12|p' - p|$ long. So $|p' - p| \le 2\,|A^{-1}(y' - y)|$: if $y'$ comes to $y$, then $p'$ comes to $p$, and $|p' - p|$ is at most a fixed multiple of $|y' - y|$.
 
-Let $C = Df(p)$. Then $y' - y = C(p' - p) + \rho$, where $\rho$ is small even against $|p' - p|$, and so against $|y' - y|$. Apply $C^{-1}$: $p' - p = C^{-1}(y' - y) - C^{-1}\rho$. This says that $C^{-1}$ is the derivative of $g$ at $y$.
+Let $C = Df(p)$. Then $y' - y = C(p' - p) + \rho$, where $\rho$ is small even against $|p' - p|$, and so against $|y' - y|$. Apply $C^{-1}$: $p' - p = C^{-1}(y' - y) - C^{-1}\rho$. This says that $C^{-1}$ is the derivative of $g$ at $y$. It changes continuously with $y$, because $g$, $Df$ and the inverse of a matrix do.
 :::
 
 :::note
-*What is needed?* The map $x \mapsto x^3$ has an inverse although its slope at $0$ is $0$. But the inverse has no slope there. And one must not ask for less than a *continuous* derivative: $x + 2x^2\sin\frac1x$, with the value $0$ at $0$, has the slope $1$ there, and it goes up and down in every neighbourhood of $0$.
+*What is needed?* The map $x \mapsto x^3$ has an inverse although its slope at $0$ is $0$. But the inverse has no slope there. And a derivative that is not continuous may not be enough: $x + 2x^2\sin\frac1x$, with the value $0$ at $0$, has a slope everywhere and the slope $1$ at $0$, and it goes up and down in every neighbourhood of $0$.
 :::
 
 ::drills near
 
 ## Near can mean something else
 
-Among whole numbers we called a number small if [it can be divided by $7$ many times](/read/dev.ana.deriv.newton.what-was-dropped). Let the distance of $x$ and $x'$ be $7^{-k}$, if $x - x'$ can be divided by $7$ exactly $k$ times.
+Among whole numbers we called a number small if [it can be divided by $7$ many times](/read/dev.ana.deriv.newton.what-was-dropped). Let the distance of $x$ and $x'$ be $7^{-k}$, if $x - x'$ can be divided by $7$ exactly $k$ times, and $0$ if $x = x'$.
 
 Let us solve $x^2 = 2$ in this sense. The number $4$ is a first guess, for $16 - 2 = 2 \cdot 7$. The slope of $x^2$ at $4$ is $8$, and modulo $7$ that is as good as $1$. So we need not divide at all. Take the step
 
 $$T(x) = x - (x^2 - 2) .$$
 
-It leads from $4$ to $-10$ and on to $-108$. And $x^2 - 2$ is $2 \cdot 7$, then $2 \cdot 7^2$, then $34 \cdot 7^3$. Each step gives one more power of $7$.
+It leads from $4$ to $-10$ and on to $-108$. And $x^2 - 2$ is $2 \cdot 7$, then $2 \cdot 7^2$, then $34 \cdot 7^3$. Here each step gives one more power of $7$.
 
 :::pause
 Why? Look at two guesses $x$ and $x'$ that both have the remainder $4$ modulo $7$.
 +++
-$T(x) - T(x') = (x - x')\,\bigl(1 - (x + x')\bigr)$. The sum $x + x'$ has the remainder $8$, that is, $1$. So the bracket can be divided by $7$. In our distance $T$ has the factor $\tfrac17$. And $x^2 - 2$ is the length of a step.
+$T(x) - T(x') = (x - x')\,\bigl(1 - (x + x')\bigr)$. The sum $x + x'$ has the remainder $8$, that is, $1$. So the bracket can be divided by $7$. In our distance $T$ has the factor $\tfrac17$. And $x^2 - 2$ is the step itself, up to its sign. So the steps, too, gain at least one power of $7$ each time.
 :::
 
-How much room does the walk need? In the plane errors add up. Here they do not: if two numbers can be divided by $7^k$, so can their sum. A walk is never farther from its start than its longest step. So it stays among the numbers with the remainder $4$, because the first step does.
+How much room does the walk need? In the plane errors add up. Here they do not: if two numbers can be divided by $7^k$, so can their sum. A walk is never farther from its start than its longest step. And here each step from a number with the remainder $4$ can be divided by $7$, since $x^2 - 2$ can. So the walk stays among these numbers.
 
-And is something missing? Look only at remainders modulo $7^n$. There are finitely many of them, and there are no holes between them. After $n - 1$ steps any two walkers have the *same* remainder modulo $7^n$, so the walk stands still.
+And is something missing? Look only at remainders modulo $7^n$. There are finitely many of them, and there are no holes between them. After $n - 1$ steps any two walkers that began with the remainder $4$ have the *same* remainder modulo $7^n$. One may be the other, a step ahead. So the walk stands still.
 
-> Let $f$ be a polynomial with whole coefficients and $p$ a prime number. Let $f(a)$ be divisible by $p$ and $f'(a)$ not. Then for each $n \ge 1$ there is modulo $p^n$ exactly one remainder $x$ with $f(x) \equiv 0$ that agrees with $a$ modulo $p$.
+> Let $f$ be a polynomial with whole coefficients, $\ell$ a prime number and $a$ a whole number. Let $f(a)$ be divisible by $\ell$ and $f'(a)$ not. Then for each $n \ge 1$ there is modulo $\ell^n$ exactly one remainder $x$ with $f(x) \equiv 0$ that agrees with $a$ modulo $\ell$.
 
-(Choose $u$ with $u\,f'(a) \equiv 1$ modulo $p$. The step is $T(x) = x - u\,f(x)$.) You know this theorem from Newton's method, which doubles the number of good digits in each step. The walk with one fixed slope gains only one digit each time. But it is the *same walk* as the one in $\mathbb R^n$. [Three ways to improve a root](/atom/nt.padic.hensel.comparison) compares them.
+(Choose $u$ with $u\,f'(a) \equiv 1$ modulo $\ell$. The step is $T(x) = x - u\,f(x)$.) You know this theorem from Newton's method, which doubles the number of good digits in each step. The walk with one fixed slope is sure of only one digit each time. But it is the *same walk* as the one in $\mathbb R^n$. [Three ways to improve a root](/atom/nt.padic.hensel.comparison) compares them.
 
 ::drills digit
 
@@ -201,7 +207,7 @@ Let $s(x)$ be the distance from $x$ to the nearest whole number. Its graph is a 
 $$f(x) = s(x) + \tfrac12\,f(2x)\;?$$
 
 :::write mountain | Bring it into the form
-What is a point here? What is the distance of two points, what is the step, and what is its factor? Is anything missing in the space? Then walk three steps from the function $0$, with a sketch. Fill in the same table for the pictures, the smooth map and the remainders.
+What is a point here? What is the distance of two points, what is the step, and what is its factor? Is anything missing in the space? Walk three steps from the function $0$, with a sketch. Then answer the first four questions for the pictures, the smooth map and the remainders too, and make a table.
 +++ hint
 If two functions differ by at most $D$ everywhere, by how much do the right sides differ?
 +++
@@ -211,10 +217,10 @@ A point is a continuous function with $f(x + 1) = f(x)$. The step is $(Tf)(x) = 
 |---|---|---|---|
 | picture | Hausdorff's | three copies | $\tfrac12$ |
 | $p$ near $a$ | length | $p + A^{-1}(y - f(p))$ | $\tfrac12$ |
-| remainder | $p^{-k}$ | $x - u\,f(x)$ | $\tfrac1p$ |
+| remainder | $\ell^{-k}$ | $x - u\,f(x)$ | $\tfrac1\ell$ |
 | function | largest gap | $s(x) + \tfrac12f(2x)$ | $\tfrac12$ |
 
-Nothing is missing, each time for a reason of its own: closed sheets lie inside each other, $\mathbb R^n$ is complete, there are finitely many remainders, and continuous functions have no holes.
+Nothing is missing, each time for a reason of its own: closed sheets lie inside each other, $\mathbb R^n$ is complete, there are finitely many remainders, and if continuous functions come close to a function everywhere at once, it is continuous too.
 :::
 
 [The solution][^mountain] is a mountain. On each slope stands a smaller mountain, and on its slopes smaller ones. It is described by one line, and like the first picture of this page, it is made of itself.
@@ -226,10 +232,10 @@ Nothing is missing, each time for a reason of its own: closed sheets lie inside 
 
 ::proofs what-is-used
 
-So how many theorems is one contraction? The question is badly put. There is one thought: two walkers come closer by one factor. What a walker is, what near means, and why there is ground under the last step, you say anew each time. An equation $x = T(x)$ determines $x$ if the right side depends on $x$ only a little. And you may choose the sense of "a little".
+So how many theorems is one contraction? The question is badly put. There is one thought: two walkers come closer by one factor. What a walker is, what near means, and why there is ground under the last step, you say anew each time. An equation $x = T(x)$ determines $x$ if the right side depends on $x$ only a little and nothing is missing. And you may choose the sense of "a little".
 
 :::note
-*Nothing in front of you.* Split off what you can undo. What is left over must have a factor below $1$. Then let two walkers go.
+*Without looking back.* Bring the unknown to both sides, so that what stands on the right has a factor below $1$. Then let two walkers go.
 :::
 
 :::write whole-proof proof | What is near the identity can be undone
@@ -249,8 +255,8 @@ Further $p - p' = \bigl(f(p) - f(p')\bigr) + \bigl(\varphi(p) - \varphi(p')\bigr
 :::pause
 What would you take with you? Say it to yourself in a few words, and then compare.
 +++
-- An unknown may stand on both sides of its own equation. If the right side depends on it only a little, it is determined.
-- To solve an equation, split off what you can undo, and put the rest on the other side.
+- An unknown may stand on both sides of its own equation. If the right side depends on it only a little, and nothing is missing from the space, it is determined.
+- To solve an equation, undo the part that you can undo. What is left over should have a factor below $1$.
 - Before you walk, ask whether there is room: is the first step at most $(1 - q)\,r$?
 - A point may be a picture, a function or a remainder. Ask what near means, and whether something is missing.
 - A theorem that uses little can be used in many places.
@@ -263,7 +269,7 @@ A page on the net is important if important pages point to it. That is circular.
 
 $$x_j = \frac{0.15}n + 0.85\sum_{i \to j}\frac{x_i}{d_i} ,$$
 
-where the sum is over the pages $i$ that point to $j$. Show that there is exactly one solution. How many steps are enough to know it up to an error of $\tfrac1{1000}$? What can go wrong if one puts $1$ in the place of $0.85$ and $0$ in the place of $0.15$?
+where the sum is over the pages $i$ that point to $j$. Show that there is exactly one solution. Begin with $x_j = \tfrac1n$ for all $j$, and measure errors by the sum of their absolute values. Find a number of steps after which the error is less than $\tfrac1{1000}$, however many pages there are. What can go wrong if one puts $1$ in the place of $0.85$ and $0$ in the place of $0.15$?
 +++ hint
 Let the distance of $x$ and $x'$ be the *sum* of all $|x_j - x'_j|$.
 +++ hint
@@ -271,7 +277,7 @@ In the sum over all $j$ each page $i$ occurs $d_i$ times.
 +++
 Let $D = \sum_j|x_j - x'_j|$. After a step the difference at $j$ is at most $0.85\sum_{i\to j}\frac{|x_i - x'_i|}{d_i}$. Add this over all $j$. The page $i$ occurs $d_i$ times, each time with $\frac1{d_i}$, so one gets at most $0.85\,D$. With this distance $\mathbb R^n$ is complete. So there is exactly one solution.
 
-Begin with $x_j = \tfrac1n$ for all $j$. The sum of all $x_j$ is $1$, and it stays $1$, since $0.15 + 0.85 = 1$. All the numbers stay positive or $0$, so the first step has at most the length $2$. After $k$ steps the error is at most $\frac{0.85^k}{0.15}\cdot2$, and this is less than $\tfrac1{1000}$ for $k = 59$, however many pages there are.
+Begin with $x_j = \tfrac1n$ for all $j$. The sum of all $x_j$ is $1$, and it stays $1$, since $0.15 + 0.85 = 1$. All the numbers stay positive or $0$, so the first step has at most the length $2$. After $k$ steps the error is at most $\frac{0.85^k}{0.15}\cdot2$, and this is less than $\tfrac1{1000}$ for $k = 59$. The number of pages does not matter.
 
 With $1$ and $0$ let there be two pages that point only to each other. Then $x_1 = x_2$ is all that is asked, so there are infinitely many solutions. And the walk from $(1, 0)$ goes to $(0, 1)$ and back, for ever.
 :::
@@ -283,5 +289,5 @@ What does the round $T$ make of the picture $g(K)$?
 +++
 $g(K) = g\bigl(S_1(K) \cup \cdots \cup S_m(K)\bigr)$ is the union of the sets $(g \circ S_i \circ g^{-1})(g(K))$. These are, in another order, the sets $S_i(g(K))$. So $g(K) = T(g(K))$. But only one picture is left alone by $T$. So $g(K) = K$.
 
-Let $S_i$ halve all distances from the $i$th corner. Each of the six symmetries $g$ of the triangle carries corners to corners, and $g \circ S_i \circ g^{-1}$ halves the distances from the corner $g(i)$. So the picture has all six symmetries. A cat has none of them. They come from the machine and not from the start, and [they form a group](/atom/grp.actions.stabiliser-is-subgroup).
+Let $S_i$ halve all distances from the $i$th corner. Each of the six symmetries $g$ of the triangle carries corners to corners, and $g \circ S_i \circ g^{-1}$ halves the distances from the corner to which $g$ carries the $i$th. So the picture has all six symmetries. It has no others: a symmetry of $K$ keeps the smallest convex set that contains $K$, and this is the triangle. The drawing with which you begin need not have any of them, except the one that moves nothing. They come from the machine and not from the start, and [they form a group](/atom/grp.actions.stabiliser-is-subgroup).
 :::

@@ -60,6 +60,7 @@ import Arche.Drills.Items.PlacementLaws
 import Arche.Drills.Items.PlacementQuotients
 import Arche.Drills.Items.PointLinePlane
 import Arche.Drills.Items.Practise
+import Arche.Drills.Items.PreferredRoot
 import Arche.Drills.Items.ProductFormula
 import Arche.Drills.Items.ProductSubgroup
 import Arche.Drills.Items.QuarterTurn

@@ -1,0 +1,43 @@
+# Why the positive root exists and why there is only one. Every strut is a true dependence.
+alt: >-
+  The ground says what is known of every positive operator: it has an orthonormal basis of eigenvectors, and its finitely many eigenvalues are not negative. Three stems rise from it. Left: in a basis for T, take the root of each eigenvalue. This gives a positive root. Middle: a polynomial p has the value root of lambda at each eigenvalue lambda of T. Right: any positive root R has its own basis, with numbers rho at least 0, and the squares of the rho are eigenvalues of T.
+  The middle and the right stem together show that every positive root R is p of T, so there is only one. The left stem and this one together give the theorem.
+caption: 'Read from the bottom upwards. The left stem finds a positive root, and the other two together show that there is no second one. The polynomial $p$ needs only the eigenvalues of $T$. On the right one starts from a basis for $R$.'
+height: {wide: 640, narrow: 750}
+ground: {wide: 484, narrow: 580}
+rooms:
+  exactly:
+    text: 'exactly one<br>positive root'
+    wide: [46, 48, 46, 84]
+    narrow: [46, 52, 60, 96]
+    tone: goal
+  unique:
+    text: 'every positive root<br>is $p(T)$'
+    wide: [68, 200, 42, 84]
+    narrow: [68, 218, 52, 100]
+  exists:
+    text: 'the root of each<br>eigenvalue of $T$'
+    wide: [17, 362, 30, 88]
+    narrow: [17, 410, 32, 112]
+  poly:
+    text: 'a polynomial $p$<br>gives these roots'
+    wide: [50, 362, 30, 88]
+    narrow: [50, 410, 31, 112]
+  own:
+    text: '$Rf_i = \rho_if_i$<br>$Tf_i = \rho_i^2f_i$'
+    wide: [83, 362, 30, 88]
+    narrow: [83, 410, 32, 112]
+  spectral:
+    text: 'basis of eigenvectors,<br>eigenvalues $\ge 0$'
+    wide: [50, 566, 50, 84]
+    narrow: [50, 666, 74, 92]
+    tone: ground
+struts:
+  - [exists, exactly, 14, -20]
+  - [unique, exactly, 14, 20]
+  - [poly, unique, 14, -20]
+  - [own, unique, 14, 20]
+  - [spectral, exists, 14, -30]
+  - [spectral, poly, 14, 0]
+  - [spectral, own, 14, 30]
+routes: []

@@ -135,6 +135,11 @@ import Arche.Developments.OneName.Claim4
 import Arche.Developments.OneName.Claim5
 import Arche.Developments.OneName.Claim6
 import Arche.Developments.OneName.Claim7
+import Arche.Developments.PerpToItself.Claim1
+import Arche.Developments.PerpToItself.Claim2
+import Arche.Developments.PerpToItself.Claim3
+import Arche.Developments.PerpToItself.Claim4
+import Arche.Developments.PerpToItself.Claim5
 import Arche.Developments.PlaceForPairs.Claim1
 import Arche.Developments.PlaceForPairs.Claim2
 import Arche.Developments.PlaceForPairs.Claim3

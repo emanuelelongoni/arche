@@ -472,3 +472,7 @@ import Arche.Drills.Claims.RankNullityPageA
 import Arche.Drills.Claims.RankNullityPageB
 import Arche.Drills.Claims.LeastUpperBounds
 import Arche.Drills.Items.LeastUpperBounds
+import Arche.Drills.Items.FirstIsomorphism
+import Arche.Drills.Claims.FirstIsomorphism
+import Arche.Drills.Items.SubgroupsOfCyclic
+import Arche.Drills.Claims.SubgroupsOfCyclic

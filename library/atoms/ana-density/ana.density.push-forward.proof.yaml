@@ -1,0 +1,55 @@
+id: ana.density.push-forward.proof
+kind: proof
+cluster: ana-density
+status: draft
+title: Sets, then steps, then limits
+gist: The formula is the definition for the indicator of a set, and it survives sums and increasing limits.
+body: |-
+  *The argument*
+
+  *Step 1.* $\varphi_*\mu$ is a measure. If the sets $B_i$ are disjoint, so are the sets $\varphi^{-1}(B_i)$, and $\varphi^{-1}(\bigcup B_i)=\bigcup\varphi^{-1}(B_i)$. And $\varphi^{-1}(\varnothing)=\varnothing$.
+
+  *Step 2.* The formula holds for $g\ge0$. For $g=1_B$ it is the definition, because $1_B\circ\varphi=1_{\varphi^{-1}(B)}$. So it holds for simple functions by [[ana.integrate.linear]]. Choose simple $s_n\uparrow g$ by [[ana.integrate.measurable]]. Then $s_n\circ\varphi\uparrow g\circ\varphi$, and [[ana.measure.monotone]] on both sides gives the claim.
+
+  *Step 3.* The formula holds for integrable functions. The second step for $|g|$ shows that $g$ and $g\circ\varphi$ are integrable together. Use the second step for the positive and the negative parts of the real and the imaginary part. $\blacksquare$
+
+  *Remarks*
+
+  No derivative appears, since nothing is said about a second measure on $Y$. A factor such as $|\det D\varphi|$ comes in only when one asks for the density of the image with respect to the volume of $Y$.
+source:
+  path: docs/proposals/levels/units/10-analysis.yaml
+  original: true
+references: []
+proves: ana.density.push-forward
+requires:
+- atom: ana.density.push-forward
+  capability: read
+  reason: Know the image of a measure.
+- atom: ana.integrate.linear
+  capability: apply
+  reason: Pass from sets to simple functions.
+- atom: ana.integrate.measurable
+  capability: apply
+  reason: Approximate by simple functions.
+- atom: ana.measure.monotone
+  capability: apply
+  reason: Pass to the limit.
+parts:
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: $\varphi_*\mu$ is a measure.
+  title: The image is a measure
+- id: s2
+  output: The formula holds for $g\ge0$.
+  title: Functions that are not negative
+  after:
+  - s1
+- id: s3
+  output: The formula holds for integrable functions.
+  title: Integrable functions
+  after:
+  - s2

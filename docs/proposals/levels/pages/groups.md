@@ -2109,7 +2109,7 @@ Closed groups of matrices, what they know at the identity, and why the compact o
 2. **What are the pure waves on a group?** 4 atoms.
    - *Needs, traced:* [How does one take the mean over infinitely many elements?](#compact-groups) · [Which operators are almost finite?](analysis.md#compact-operators) · [Why do the coefficients determine the function?](analysis.md#fourier-series) · [When must a sequence of functions have a convergent subsequence?](topology.md#function-spaces) · [What does Schur's lemma say of a ring?](rings.md#semisimple)
 3. **Which representations has the group SU(2)?** 1 atoms.
-   - *Needs, traced:* [How does one take the mean over infinitely many elements?](#compact-groups) · [What are the pure waves on a group?](#compact-groups) · [Why do the coefficients determine the function?](analysis.md#fourier-series) · [What does a determinant do to volume?](analysis.md#measure) · [Which complex operators have an orthonormal basis of eigenvectors?](linear.md#spectral)
+   - *Needs, traced:* [How does a bent map move volume?](analysis.md#averages) · [How does one take the mean over infinitely many elements?](#compact-groups) · [What are the pure waves on a group?](#compact-groups) · [Why do the coefficients determine the function?](analysis.md#fourier-series) · [What does a determinant do to volume?](analysis.md#measure) · [Which complex operators have an orthonormal basis of eigenvectors?](linear.md#spectral)
 
 <a id="maximal-tori"></a>
 

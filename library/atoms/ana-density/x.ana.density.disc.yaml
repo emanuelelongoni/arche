@@ -1,0 +1,33 @@
+id: x.ana.density.disc
+kind: problem
+cluster: ana-density
+status: draft
+title: A point in a disc, chosen in the wrong way
+gist: Find how a random point is spread if its radius and its angle are chosen evenly.
+body: |-
+  A point in the disc of radius $1$ is chosen as follows. Its distance $R$ from the centre is uniform on $[0,1]$, the direction is uniform on $[0,2\pi)$, and the two choices are independent.
+
+  (a) What is the chance that the point lies within $\frac12$ of the centre? What part of the area is this?
+
+  (b) Find the density of the distribution of the point with respect to the area.
+
+  (c) How should $R$ be chosen such that the point is uniform with respect to the area?
+source:
+  path: docs/proposals/levels/units/10-analysis.yaml
+  original: true
+references: []
+requires:
+- atom: ana.lebesgue.polar
+  capability: read
+  reason: Know the integral in polar coordinates.
+- atom: ana.density.push-forward
+  capability: read
+  reason: Know how a map carries a measure.
+exercises:
+- atom: ana.density.push-forward
+  capability: apply
+- atom: ana.lebesgue.polar
+  capability: apply
+cue: unnamed
+difficulty:
+- idea

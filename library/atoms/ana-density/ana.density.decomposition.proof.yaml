@@ -1,0 +1,54 @@
+id: ana.density.decomposition.proof
+kind: proof
+cluster: ana-density
+status: draft
+title: Compare both with their sum
+gist: With respect to the sum both measures have densities, and where one of them is zero one finds the singular part.
+body: |-
+  *The idea*
+
+  Each of $\mu$ and $\nu$ has a density with respect to $\mu+\nu$, since a set that is small for the sum is small for both. The two densities add up to $1$. Where the density of $\mu$ is $0$, only $\nu$ is present.
+
+  *The argument*
+
+  *Step 1.* There is a measurable $u:X\to[0,1]$ with $\nu(A)=\int_Au\,d(\mu+\nu)$ and $\mu(A)=\int_A(1-u)\,d(\mu+\nu)$. By [[ana.measure.radon-nikodym]] there is a density $u\ge0$ of $\nu$ with respect to $\mu+\nu$. For $A=\{u>1\}$ we have $\int_A(u-1)\,d(\mu+\nu)=\nu(A)-(\mu+\nu)(A)\le0$. So $A$ has measure $0$, and we may change $u$ to $1$ there. The second formula is the difference of $(\mu+\nu)(A)=\int_A1\,d(\mu+\nu)$ and the first.
+
+  *Step 2.* The set $N=\{u=1\}$ and some $h$ have the property. First $\mu(N)=\int_N0\,d(\mu+\nu)=0$. Let $\nu'(A)=\nu(A\setminus N)$. If $\mu(A)=0$, then $\int_{A\setminus N}(1-u)\,d(\mu+\nu)=0$, and the integrand is positive on $A\setminus N$. So $(\mu+\nu)(A\setminus N)=0$, and $\nu'(A)=0$. By [[ana.measure.radon-nikodym]] $\nu'$ has a density $h$ with respect to $\mu$.
+
+  *Step 3.* The parts are unique. Let $N'$ and $h'$ have the same property. As $\mu(N\setminus N')=0$, the formula with $N'$ and $h'$ gives $\nu(N\setminus N')=0+\nu(\varnothing)=0$. In the same way $\nu(N'\setminus N)=0$. So $\int_Ah\,d\mu=\nu(A)-\nu(A\cap N)=\nu(A)-\nu(A\cap N')=\int_Ah'\,d\mu$ for all $A$, and $h=h'$ almost everywhere by the last part of [[ana.measure.radon-nikodym]]. $\blacksquare$
+source:
+  path: docs/proposals/levels/units/10-analysis.yaml
+  original: true
+references: []
+proves: ana.density.decomposition
+requires:
+- atom: ana.density.decomposition
+  capability: read
+  reason: Know the two parts.
+- atom: ana.measure.radon-nikodym
+  capability: apply
+  reason: Find densities with respect to the sum and to one of the measures.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: There is a measurable $u:X\to[0,1]$ with $\nu(A)=\int_Au\,d(\mu+\nu)$ and $\mu(A)=\int_A(1-u)\,d(\mu+\nu)$.
+  title: Densities with respect to the sum
+- id: s2
+  output: The set $N=\{u=1\}$ and some $h$ have the property.
+  title: Where the first measure is absent
+  after:
+  - s1
+- id: s3
+  output: The parts are unique.
+  title: Only one decomposition
+  after:
+  - s2
+hypotheses:
+- hypothesis: Both measures are finite
+  used_in:
+  - s1
+  - s3

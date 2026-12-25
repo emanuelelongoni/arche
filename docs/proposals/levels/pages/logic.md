@@ -369,7 +369,7 @@ What a sentence can and cannot see.
 1. **How does one calculate with them?** 3 atoms.
    - *Needs, traced:* [How does an ultraproduct prove it again?](#compactness)
 2. **How does counting give measure?** 2 atoms.
-   - *Needs, traced:* [What is length for a complicated set?](analysis.md#measure) · [How does one calculate with them?](#nonstandard)
+   - *Needs, traced:* [How few sets decide a measure?](analysis.md#measure) · [What is length for a complicated set?](analysis.md#measure) · [How does one calculate with them?](#nonstandard)
 
 ## What a proof contains
 

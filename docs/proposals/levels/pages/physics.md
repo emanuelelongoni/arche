@@ -15,7 +15,7 @@ Paths that make something stationary.
 1. **What does the equation of Euler and Lagrange say of a falling body?** 4 atoms.
    - *Needs, traced:* [Is there a best one at all?](analysis.md#best-function) · [What equation must a best function satisfy?](analysis.md#best-function) · [When does a law of change fix the future?](analysis.md#contraction) · [How is a product of sums bounded?](analysis.md#inequalities-ana) · [Which areas can be calculated?](analysis.md#riemann-integral)
 2. **What is phase space?** 4 atoms.
-   - *Needs, traced:* [When does a law of change fix the future?](analysis.md#contraction) · [What does an invertible derivative give?](analysis.md#implicit) · [What does a determinant do to volume?](analysis.md#measure) · [Why has a symplectic space no local shape?](geometry.md#phase-space)
+   - *Needs, traced:* [How does a bent map move volume?](analysis.md#averages) · [When does a law of change fix the future?](analysis.md#contraction) · [What does an invertible derivative give?](analysis.md#implicit) · [Why has a symplectic space no local shape?](geometry.md#phase-space)
    - *Missing, statement:* The Legendre transform carries the Lagrangian equations to Hamilton's. Both sides are held and the passage is not.
 
 <a id="conserved"></a>
@@ -40,7 +40,7 @@ Hilbert space as a place where things happen.
    - *Needs, traced:* [Why do unitary motions come from self-adjoint operators?](analysis.md#evolution) · [How is a product of sums bounded?](analysis.md#inequalities-ana) · [What is a self-adjoint operator when it is not bounded?](analysis.md#spectral-ana) · [What does the spectral theorem say for all of them?](analysis.md#spectral-ana) · [What is the square root of a positive operator?](linear.md#spectral)
 2. **Why can position and momentum not both be sharp?** 3 atoms.
 3. **Why does matter not collapse?** 3 atoms.
-   - *Needs, traced:* [When does repeating a step lead to a solution?](analysis.md#contraction) · [How is a function recovered from its transform?](analysis.md#fourier-transform) · [What are the three theorems?](analysis.md#limit-integral) · [Which areas can be calculated?](analysis.md#riemann-integral) · [What is a self-adjoint operator when it is not bounded?](analysis.md#spectral-ana)
+   - *Needs, traced:* [When does repeating a step lead to a solution?](analysis.md#contraction) · [How is a function recovered from its transform?](analysis.md#fourier-transform) · [What if one cuts the values and not the domain?](analysis.md#limit-integral) · [Which areas can be calculated?](analysis.md#riemann-integral) · [What is a self-adjoint operator when it is not bounded?](analysis.md#spectral-ana)
 
 <a id="entangled"></a>
 

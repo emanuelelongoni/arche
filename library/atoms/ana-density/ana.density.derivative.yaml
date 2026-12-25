@@ -1,0 +1,20 @@
+id: ana.density.derivative
+kind: statement
+cluster: ana-density
+status: draft
+title: A density is found by small balls
+gist: Divide what one measure gives to a small ball by its volume. In the limit only the density remains.
+body: |-
+  Let $\nu$ be a finite measure on the Borel sets of $\mathbb R^n$. There are a Borel function $h:\mathbb R^n\to[0,\infty)$ and a Borel set $N$ with $\lambda(N)=0$ and $\nu(A)=\int_Ah\,d\lambda+\nu(A\cap N)$ for all Borel sets $A$. For $\lambda$-almost every $x$
+  $$\lim_{r\to0}\frac{\nu(B(x,r))}{\lambda(B(x,r))}=h(x).$$
+source:
+  path: docs/proposals/levels/units/10-analysis.yaml
+  original: true
+references: []
+requires:
+- atom: ana.density.decomposition
+  capability: read
+  reason: Know the singular part.
+- atom: ana.lebesgue.differentiation
+  capability: read
+  reason: Know the limits of averages.

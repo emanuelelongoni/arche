@@ -293,7 +293,7 @@ A machine keeps finitely many digits and takes finitely many steps. What can sti
 ### How good is the best answer made of simple pieces?
 
 1. **Why is the calculated answer nearly the best one?** 1 atoms.
-   - *Needs, traced:* [Are there enough continuous linear measurements?](analysis.md#banach) · [When does repeating a step lead to a solution?](analysis.md#contraction)
+   - *Needs, traced:* [When has one measure a density for another?](analysis.md#averages) · [When does repeating a step lead to a solution?](analysis.md#contraction)
    - *Missing, statement:* Céa's lemma: the Galerkin solution is, up to the quotient of the two constants of the form, as near to the solution as anything in the chosen subspace. It turns an equation into a question of approximation.
 2. **How does the error fall when the pieces shrink?** 1 atoms.
    - *Needs, traced:* [What is a distribution?](analysis.md#distributions)

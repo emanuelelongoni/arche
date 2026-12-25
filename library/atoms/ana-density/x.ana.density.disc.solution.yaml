@@ -1,0 +1,55 @@
+id: x.ana.density.disc.solution
+kind: solution
+cluster: ana-density
+status: draft
+title: Compare rings of the same width
+gist: Rings of the same width get the same chance but not the same area.
+body: |-
+  *The answer*
+
+  (a) The chance is $\frac12$, and the part of the area is $\frac14$.
+
+  (b) The density is $\frac1{2\pi|x|}$ for $0<|x|\le1$.
+
+  (c) Let $R=\sqrt U$ with $U$ uniform on $[0,1]$.
+
+  *The argument*
+
+  *Step 1.* The chance of $R\le\frac12$ is $\frac12$. The area of the smaller disc is $\frac\pi4$, a quarter of $\pi$.
+
+  *Step 2.* The density is $\frac1{2\pi|x|}$. Let $\varphi(r,\theta)=(r\cos\theta,r\sin\theta)$. The distribution is the image under $\varphi$ of the measure with the density $\frac1{2\pi}$ on $[0,1]\times[0,2\pi)$. For a Borel set $A$ in the disc and $g=1_A$, by [[ana.density.push-forward]] and [[ana.lebesgue.polar]]
+  $$\int_0^1\int_0^{2\pi}g(\varphi(r,\theta))\frac{d\theta}{2\pi}\,dr=\int_0^1\int_0^{2\pi}\frac{g(\varphi(r,\theta))}{2\pi r}\,d\theta\;r\,dr=\int\frac{g(x)}{2\pi|x|}\,dx.$$
+
+  *Step 3.* With $R=\sqrt U$ the point is uniform. If $R$ has the density $2r$, the same calculation gives $\int\frac{2|x|}{2\pi|x|}g(x)\,dx=\frac1\pi\int g(x)\,dx$. The distribution function of $R$ is then $P(R\le r)=r^2$, and this holds for $R=\sqrt U$. $\blacksquare$
+source:
+  path: docs/proposals/levels/units/10-analysis.yaml
+  original: true
+references: []
+solves: x.ana.density.disc
+requires:
+- atom: x.ana.density.disc
+  capability: read
+  reason: Know the question.
+- atom: ana.density.push-forward
+  capability: apply
+  reason: Write the chance as an integral over radius and angle.
+- atom: ana.lebesgue.polar
+  capability: apply
+  reason: Return to the area.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The chance of $R\le\frac12$ is $\frac12$.
+  title: Two discs
+- id: s2
+  output: The density is $\frac1{2\pi|x|}$.
+  title: The density
+- id: s3
+  output: With $R=\sqrt U$ the point is uniform.
+  title: The right radius
+  after:
+  - s2

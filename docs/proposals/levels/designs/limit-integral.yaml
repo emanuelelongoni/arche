@@ -1,0 +1,179 @@
+title: When may a limit pass through an integral?
+question: When may a limit pass through an integral?
+answer: >-
+  Cut the values of a function and not its domain. Then an integral is a sum of values times lengths, and it follows increasing limits. The only way in which it can lose a limit is that mass escapes: upwards on smaller and smaller sets, sideways to infinity, or by becoming flat over a long distance. One integrable bound for all functions stops all three ways. On a space of finite
+  measure one can say exactly what must be stopped. The functions with an integrable power then form complete spaces, in which almost everywhere, in the mean and in measure are three different ways to converge. And two integrals may be exchanged if the function is not negative or has an integrable absolute value.
+belongs: >-
+  A reading belongs if it asks what happens to an integral when the function changes along a sequence, or what the limits of functions are. What has a length at all belongs to *How long is a set?*, and what averages over small balls tell belongs to *When is a function recovered from its averages?*
+readings:
+  - id: what-if-one-cuts-the-values
+    question: What if one cuts the values and not the domain?
+    role: spine
+    answer: >-
+      Then even wild functions can be integrated, since one only has to know how large the set is on which the function has a value close to a given number. The integral of a function that is not negative is the least upper bound of the integrals of functions with finitely many values under it. It follows every increasing limit. From this come sums and series, and the integral agrees with the old one wherever the old one exists.
+    opening: >-
+      Empty your purse on a table and count the money. One person takes the coins in the order in which they lie there and adds: two, ten, two, fifty, two. Another one first sorts them: seven coins of two cents, three of ten, one of fifty. Both get the same amount. But if the coins never end, or if they lie so wildly that no two neighbours are alike, the first person never comes to a sensible sum of a small part, and
+      the second one still can sort.
+    able:
+      - calculate the integral of a function with finitely many or countably many values from the sizes of its sets
+      - show that a function is measurable, also if it is a limit of others
+      - explain why the simple functions are taken from below only
+      - pass from sets to simple functions to all functions in a proof
+      - decide whether a function has an integral by lower and upper sums
+    needs:
+      measure/what-length-for-complicated-set: Measurable sets, and the rule that the lengths of increasing sets tend to the length of their union.
+      riemann-integral/why-area-slope-inverse-each: The integral by lower and upper sums, with which the new one is compared.
+    helps:
+      exchange/any-order-of-adding: A series of numbers that are not negative is an integral for the counting of points.
+      opens/what-maps-two-points-say: Inverse images of open sets. The page calculates only with the sets $\{f>t\}$.
+    atoms: [ana.integrate.measurable, ana.measure.monotone, ana.integrate.linear, ana.integrate.riemann, ana.integrate.layers, ana.second-proofs.lebesgue-criterion]
+    shows:
+      terms: [ana.measure.space, ana.integral.riemann]
+      proofs: [ana.integrate.measurable.proof, ana.measure.monotone.proof, ana.integrate.linear.proof, ana.integrate.riemann.proof, ana.integrate.layers.proof]
+    leads:
+      limit-integral/what-three-theorems: Increasing limits are safe. What if the functions do not increase?
+      limit-integral/may-one-integrate-either-order: Cut the region under the graph into layers or into columns. Both give its size.
+      averages/how-does-a-bent-map-move-volume: A map carries a measure along. Why does it carry integrals along at once?
+      chance-means/whose-average: The average of a random number is an integral, and the layers are the chances to exceed a number.
+      riemann-integral/what-can-calculated: The new integral agrees with the old one, so all rules of calculation remain.
+    note: >-
+      The purse carries the page. Sort by value, count, multiply. The wrong turn is to define the integral from above as well, like the old one. It breaks at $\frac1{\sqrt x}$ on $(0,1]$, for no function with finitely many values lies above it, and still the area is 2. So from below only. The price is that additivity is no longer clear, for a simple function under $f+g$ need not split. Let the reader feel this gap before the theorem on
+      increasing limits closes it. Prove that theorem in full: take a simple $s\le f$ and a number $c<1$, and watch the sets $\{f_n\ge cs\}$ grow to everything. This is the heart, and it is the rule for increasing sets once more. Then additivity in three lines. Then the comparison with lower and upper sums, with the dust as the function that only the new integral reaches. State the criterion with the null set, and prove here only what the comparison gives.
+      Layers at the end, as the picture turned by a quarter: the area under a graph from strips lying one on another. Join: the average of a whole number that is not negative is the sum of the chances to be at least 1, at least 2, and so on.
+
+  - id: what-three-theorems
+    question: What are the three theorems?
+    role: spine
+    answer: >-
+      For increasing functions that are not negative the integral of the limit is the limit of the integrals. For any functions that are not negative mass can be lost in the limit and never gained. If one integrable function lies over all of them in absolute value, nothing is lost. The third contains what is needed to differentiate under an integral.
+    opening: >-
+      Take a block of area 1 and move it. Make it narrower and higher, $n$ on the interval $(0,\frac1n)$. Or push it to the right, $1$ on $[n,n+1]$. Or press it flat, $\frac1n$ on $[0,n]$. Each time the area is 1 for every $n$. Now look at one point and wait. The value there tends to 0, in all three cases. The limit function is 0, and its area is 0. Where did the block go?
+    able:
+      - find the way in which the mass of a sequence of functions escapes
+      - decide which of the three theorems applies, and find a bound that is integrable
+      - give a sequence that shows why a condition cannot be dropped
+      - differentiate an integral with a parameter, and say what must be checked
+    needs:
+      limit-integral/what-if-one-cuts-the-values: The integral of functions that are not negative, and increasing limits.
+    helps:
+      exchange/which-limit-first: Limits of functions and the uniform kind, which saves the integral on a bounded interval.
+      derivative-first/what-sign-say: The mean value theorem, which carries a bound for slopes to a bound for quotients.
+      exchange/limit-and-slope: The same question for sums of functions, with uniform bounds.
+    atoms: [ana.measure.fatou, ana.measure.dominated, ana.measure.small-sets, ana.integrate.parameter]
+    shows:
+      proofs: [ana.measure.fatou.proof, ana.measure.dominated.proof-by-fatou, ana.measure.dominated.proof-by-egorov, ana.measure.small-sets.proof, ana.integrate.parameter.proof]
+      refutes: [ana.measure.false-pointwise, ana.integrate.false-parameter]
+      examples: [ana.measure.false-pointwise.witness, ana.integrate.false-parameter.witness]
+    leads:
+      limit-integral/how-close-almost-everywhere-everywhere: Convergence at almost every point can be made uniform if a small set is left out.
+      limit-integral/what-fills-gaps-between-functions: A bound is enough. What exactly is needed?
+      fourier-transform/how-function-recovered-from-transform: The transform is an integral with a parameter. Its slopes are integrals too.
+      averages-settle/why-average-coins-converge: Moments of a random number are derivatives at 0 of an integral with a parameter.
+      heat-wave/how-heat-spread: The solution is an integral with two parameters, and one differentiates under it.
+    note: >-
+      The block that escapes upwards, sideways and by becoming flat stands at the opening as three small pictures, and it stays the test for every sentence. Ask after each theorem which of the three moves it forbids. An integrable function over all blocks: over $n$ on $(0,\frac1n)$ it would have to be at least about $\frac1x$, over the blocks that move right at least 1 on a half line, over the flat ones at least about $\frac1x$ at infinity. None of the three is integrable. So one word stops all.
+      Fatou from increasing limits, by taking the greatest lower bound of all later functions. Then the third theorem by applying Fatou twice, to $g+f_n$ and to $g-f_n$. This is the turn of the page: the inequality that loses mass, used from both sides, leaves no room. Then the parameter. The wrong turn is $t^3e^{-t^2x}$, where every integral exists and the exchange is false at one point. Show the hill getting flatter as $t$ goes to 0.
+      Problem: x.ana.integrate.arctangent.
+
+  - id: how-close-almost-everywhere-everywhere
+    question: How close is almost everywhere to everywhere?
+    role: spine
+    answer: >-
+      As close as one likes, if a small set may be left out. On a space of finite measure convergence at almost every point is uniform outside a set as small as one likes. A Borel function on the line is continuous on a closed set that misses as little as one likes. But the small set can almost never be left out for nothing. If events are so rare that their sizes have a finite sum, almost every point is met only finitely often.
+    opening: >-
+      The function that is 1 at the fractions and 0 elsewhere is continuous nowhere. Close to every point it has both values. Now cover the fractions with umbrellas, open intervals of total length one millionth, and look only at the points that stay dry. There the function is 0 and nothing else. It has become continuous, and only a millionth of the line was given away.
+    able:
+      - find a small set outside which a given sequence converges uniformly
+      - explain what continuous on a set means, and why it says less than continuous at the points of the set
+      - use the sum of the sizes of events to show that almost all points lie in only finitely many
+      - give an example where a theorem fails on a space of infinite measure
+    needs:
+      measure/what-length-for-complicated-set: Closed and open sets that come close to a Borel set, and limits of decreasing sets.
+    helps:
+      exchange/which-limit-first: Convergence at each point and uniform convergence.
+      limit-integral/what-if-one-cuts-the-values: Measurable functions are limits of functions with finitely many values.
+    atoms: [ana.measure.egorov, ana.measure.lusin, ana.measure.borel-cantelli]
+    shows:
+      proofs: [ana.measure.egorov.proof, ana.measure.lusin.proof, ana.measure.borel-cantelli.proof]
+      refutes: [ana.measure.false-egorov, ana.measure.false-borel-cantelli]
+      examples: [ana.measure.false-egorov.witness, ana.measure.false-borel-cantelli.witness]
+    leads:
+      limit-integral/what-fills-gaps-between-functions: If only the size of the bad set counts, a third kind of convergence appears.
+      averages-settle/which-events-far-future-certain: Which events have the chance 0 or 1 because only the far future decides them?
+      baire/what-exists-because-most-things: Most points in the sense of length and most points in the sense of closeness are different.
+      gaussian/which-angles-never-close: How well can fractions come close to a number? Almost all numbers allow little.
+    note: >-
+      Follow $x^n$ on $[0,1]$. It converges at every point and not uniformly, but uniformly on $[0,1-\varepsilon]$. The theorem says that this is typical. The proof sorts the points by how late they become good: for each accuracy $\frac1k$ almost all points are good from some place on, and one gives away $\varepsilon2^{-k}$. Point to this budget, it is the same as for the umbrellas.
+      Then a function with finitely many values is continuous on a union of finitely many closed sets with a positive distance, or at least disjoint compact ones. Limits by the first theorem. Say loudly that the function restricted to the set is continuous, and that at the points of the set the function on the whole line may still jump. The function of the opening is the case.
+      Close with fractions that come very near to a number. Problem: x.ana.integrate.few-good-fractions.
+
+  - id: what-fills-gaps-between-functions
+    question: What fills the gaps between functions?
+    role: spine
+    answer: >-
+      Functions whose power $p$ has a finite integral. Continuous functions with the distance in the mean have gaps, like the fractions. The new spaces have none, and in them continuous functions come close to every element. A sequence that converges in the mean converges almost everywhere along some subsequence, but not always itself. On a space of finite measure one knows exactly what must be added to convergence in measure: the large values may not carry much.
+    opening: >-
+      A block of height 1 runs over the interval $[0,1]$. In the first round it is as long as the interval. In the second round it is half as long and stands first left, then right. Then it is a quarter as long and takes four steps, and so on. Its area tends to 0. But stand at any point and wait. In every round the block passes over you. The functions become small, and at no point do the values settle.
+    able:
+      - decide in which of three senses a sequence of functions converges
+      - find a subsequence that converges almost everywhere
+      - show that a normed space is complete by adding up a series of absolute values
+      - approximate a function in the mean by continuous ones
+      - test whether the large values of a family carry little
+    needs:
+      limit-integral/what-three-theorems: The theorem on a common bound, and the lemma that mass is never gained.
+      nearness/what-is-complete: Sequences whose members come close to each other, and complete spaces.
+      nearness/what-lengths-say: Norms.
+    helps:
+      nearness/how-gaps-are-filled: The abstract way to fill gaps. Here the new points turn out to be functions.
+      inequalities-ana/how-product-sums-bounded: The inequality for the norm of a sum with exponent $p$. For $p=1$ it is clear, and for $p=2$ it comes from a scalar product.
+      limit-integral/how-close-almost-everywhere-everywhere: Almost every point lies in only finitely many sets whose sizes have a finite sum.
+    atoms: [ana.measure.lp, ana.measure.continuous-dense, ana.integrate.in-measure, ana.integrate.exactly-when]
+    shows:
+      proofs: [ana.measure.lp.proof, ana.measure.continuous-dense.proof, ana.integrate.in-measure.proof, ana.integrate.exactly-when.proof]
+      refutes: [ana.integrate.false-mean]
+      examples: [ana.integrate.false-mean.witness]
+    leads:
+      fourier-series/why-coefficients-determine-function: On the circle the functions with an integrable square are the same space as the sequences with a finite sum of squares.
+      averages/what-small-averages-say: Continuous functions are recovered from small averages. They are dense, and this is nearly enough for all.
+      operators/what-if-subspace-counts-as-zero: Functions that differ on a set of length 0 are treated as one.
+      distributions/what-weak-derivative-worth: Ask for derivatives in the mean, and complete spaces with derivatives appear.
+      averages-settle/why-average-coins-converge: The weak law speaks about measure, the strong law about almost every point.
+    note: >-
+      The running block is the picture of the page, with one marked point under it and the row of zeros and ones that this point sees. The wrong turn is the hope that small in the mean means small at the points. Mend it: jump from round to round. The subsequence theorem comes from sets whose sizes add up to a finite number.
+      Then completeness. Take a sequence that comes close to itself so fast that the distances add up, form the series of absolute values, and see that it is finite almost everywhere because its integral is. So the limit exists at almost all points, and it is also the limit in the mean. Say what is bought: before, a gap; now a function. Say what is paid: a value at a single point has no meaning any more.
+      The theorem with exactly when comes last. Put the three moves of the block from the earlier page beside it. On a space of finite measure only the move upwards is left, and it is just what condition (2) forbids. Cut all functions at the height $M$; the cut ones converge, and the caps are small together. Say that the running block satisfies the condition with $M=1$.
+
+  - id: may-one-integrate-either-order
+    question: May one integrate in either order?
+    role: spine
+    answer: >-
+      Yes, if the function is not negative, or if its absolute value has a finite double integral. In both cases the measures must be countable unions of pieces of finite size. The proof begins with rectangles, where it is a product, and few sets are enough to decide a measure. If neither condition holds, the two orders can give different numbers.
+    opening: >-
+      Take $\frac{x^2-y^2}{(x^2+y^2)^2}$ on the square with corners $(0,0)$ and $(1,1)$. Integrate first over $y$ and then over $x$. The result is $\frac\pi4$. Now integrate first over $x$ and then over $y$. There is no mistake in the calculation, and the result is $-\frac\pi4$. A volume under a surface cannot depend on the direction in which one cuts it into slices. What went wrong?
+    able:
+      - decide whether two integrals may be exchanged, and check the absolute value first
+      - calculate an integral by adding a second one and changing the order
+      - find the volume of a set from its slices
+      - give examples that show why each condition is there
+    needs:
+      limit-integral/what-if-one-cuts-the-values: The integral of functions that are not negative, and increasing limits.
+      measure/how-few-sets-decide-a-measure: Two finite measures that agree on enough simple sets are equal.
+    helps:
+      exchange/any-order-of-adding: The same question for double sums, and an array with two different totals.
+      measure/what-determinant-volume: Volume in the plane and in space.
+    atoms: [ana.measure.fubini, ana.measure.generator]
+    shows:
+      proofs: [ana.measure.fubini.proof]
+      refutes: [ana.measure.false-fubini, ana.integrate.false-any-measure]
+      examples: [ana.measure.false-fubini.witness, ana.integrate.false-any-measure.witness]
+    leads:
+      lattice-points/what-volume-force: Integrate the number of lattice points in a moving set over all positions, in the other order. The average is the volume.
+      averages/how-does-a-bent-map-move-volume: Slices in the direction of the radius need another factor.
+      series-memory/when-series-multiply: Multiply two integrals and collect the terms along lines with $x+y$ fixed.
+      gaussian-vectors/what-characterises: The integral of $e^{-x^2}$ over the line has no elementary antiderivative, but its square is an integral over the plane.
+      exchange/any-order-of-adding: A double sum is a double integral for the counting of points.
+    note: >-
+      Let the reader calculate both orders before any theorem. The inner antiderivative is $\frac y{x^2+y^2}$. Then look at the picture: positive below the diagonal, negative above it, and both volumes infinite near the corner. The two orders take away infinity from infinity in different ways. Cut a small disc or a small square out of the corner, and the two orders agree again.
+      Prove the theorem for finite measures. The sets for which both orders agree contain all rectangles and are closed under what the theorem on few sets asks. Then countable unions of finite pieces, then simple functions, then increasing limits. For signs subtract, and see where the finite absolute value is used: a difference of infinities has no meaning.
+      The diagonal of a square, measured by length one way and by counting points the other way, is the last example: 1 and 0, for a function that is not negative. Here the counting cannot be cut into countably many finite pieces. Problem: x.ana.integrate.quarter-of-pi.

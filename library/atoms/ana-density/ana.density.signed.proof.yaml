@@ -1,0 +1,62 @@
+id: ana.density.signed.proof
+kind: proof
+cluster: ana-density
+status: draft
+title: A set with the largest value
+gist: The values are bounded, and the set on which the largest value is taken cannot contain a loss.
+body: |-
+  *The idea*
+
+  If $\sigma(P)$ is the largest value of $\sigma$, then $P$ contains no set with a negative value, since without it the value would be larger. And no set outside $P$ has a positive value, since with it the value would be larger. So one only needs a largest value.
+
+  *The argument*
+
+  With $A_i=\varnothing$ for all $i$ we see that $\sigma(\varnothing)=0$, so $\sigma$ is additive for finitely many disjoint sets too. If $A_1\subseteq A_2\subseteq\cdots$, then $\sigma(A_n)\to\sigma(\bigcup A_n)$, by the differences $A_{n+1}\setminus A_n$. The same holds for decreasing sequences by complements.
+
+  *Step 1.* The values of $\sigma$ are bounded. Call $E\in\mathcal A$ bad if the values $\sigma(A)$ with $A\subseteq E$ are not bounded. Let $E$ be bad. Choose $A\subseteq E$ with $|\sigma(A)|\ge|\sigma(E)|+1$. Then $|\sigma(E\setminus A)|=|\sigma(E)-\sigma(A)|\ge1$ and $|\sigma(A)|\ge1$. One of $A$ and $E\setminus A$ is bad, since $\sigma(B)=\sigma(B\cap A)+\sigma(B\setminus A)$. So $E$ is a disjoint union of a bad set and a set $D$ with $|\sigma(D)|\ge1$. If $X$ were bad, we could go on for ever and find disjoint sets $D_1,D_2,\ldots$ with $|\sigma(D_i)|\ge1$. But $\sum\sigma(D_i)$ converges to $\sigma(\bigcup D_i)$.
+
+  *Step 2.* There is $P$ with the largest value. Let $M=\sup\sigma(A)<\infty$, and choose $A_n$ with $\sigma(A_n)\ge M-2^{-n}$. If $\sigma(B)\ge M-\beta$ and $\sigma(C)\ge M-\gamma$, then
+  $$\sigma(B\cap C)=\sigma(B)+\sigma(C)-\sigma(B\cup C)\ge M-\beta-\gamma.$$
+  So $\sigma(A_m\cap A_{m+1}\cap\cdots\cap A_k)\ge M-2^{1-m}$ for $k\ge m$. With $k\to\infty$ the set $B_m=\bigcap_{n\ge m}A_n$ satisfies $\sigma(B_m)\ge M-2^{1-m}$. These sets increase. For their union $P$ we get $\sigma(P)=M$.
+
+  *Step 3.* $P$ has the desired property. If $A\subseteq P$, then $M\ge\sigma(P\setminus A)=M-\sigma(A)$. If $A\subseteq X\setminus P$, then $M\ge\sigma(P\cup A)=M+\sigma(A)$.
+
+  *Step 4.* The measures do not depend on $P$. For $A\in\mathcal A$ and $B\subseteq A$ we have $\sigma(B)\le\sigma(B\cap P)\le\sigma(A\cap P)$. So $\sigma^+(A)$ is the largest value $\sigma(B)$ for $B\subseteq A$, and $\sigma^-=\sigma^+-\sigma$. $\blacksquare$
+source:
+  path: docs/proposals/levels/units/10-analysis.yaml
+  original: true
+references: []
+proves: ana.density.signed
+requires:
+- atom: ana.density.signed
+  capability: read
+  reason: Know what the set is to do.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The values of $\sigma$ are bounded.
+  title: The values are bounded
+- id: s2
+  output: There is $P$ with the largest value.
+  title: A largest value
+  after:
+  - s1
+- id: s3
+  output: $P$ has the desired property.
+  title: Gains inside, losses outside
+  after:
+  - s2
+- id: s4
+  output: The measures do not depend on $P$.
+  title: Independence of the choice
+  after:
+  - s3
+hypotheses:
+- hypothesis: All values are real numbers, not infinite
+  used_in:
+  - s1
+  - s2

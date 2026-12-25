@@ -1,0 +1,57 @@
+id: ana.density.derivative.proof
+kind: proof
+cluster: ana-density
+status: draft
+title: The singular part is thin outside its set
+gist: If the singular part gave much to small balls around many points outside its set, disjoint balls would have too much
+  of it together.
+body: |-
+  *The argument*
+
+  *Step 1.* The function $h$ and the set $N$ exist. Let $w(x)>0$ be a continuous function with $\int w\,d\lambda=1$, for instance $\prod_i\frac12e^{-|x_i|}$, and let $\mu(A)=\int_Aw\,d\lambda$. This is a finite measure with the same sets of measure $0$ as $\lambda$. By [[ana.density.decomposition]] we have $\nu(A)=\int_Ak\,d\mu+\nu(A\cap N)$ with $\mu(N)=0$. Let $h=kw$.
+
+  *Step 2.* For the part with the density the claim is [[ana.lebesgue.differentiation]].
+
+  *Step 3.* For $\sigma(A)=\nu(A\cap N)$ the limit is $0$ at almost every $x$. For $t>0$ let $E_t$ be the set of the points $x\notin N$ with $\limsup_{r\to0}\frac{\sigma(B(x,r))}{\lambda(B(x,r))}>t$. We show $\lambda(E_t)=0$. The set is a Borel set: for fixed $r$ and $c$ the set $\{x:\sigma(B(x,r))>c\}$ is open, because $B(x,r)$ is the increasing union of the balls $B(x,s)$ with $s<r$, and $B(x,s)\subseteq B(y,r)$ if $|x-y|\le r-s$. So the least upper bound of the quotients over $0<r<\frac1m$ is a Borel function, and the upper limit is the greatest lower bound of these over $m$.
+
+  Let $\varepsilon>0$. As $\sigma(\mathbb R^n\setminus N)=0$, by [[ana.measure.regular]] there is an open set $U\supseteq\mathbb R^n\setminus N$ with $\sigma(U)<\varepsilon$. Let $K\subseteq E_t$ be compact. Around each $x\in K$ there is a ball $B\subseteq U$ with $\sigma(B)>t\lambda(B)$. Finitely many of them cover $K$. By [[ana.lebesgue.vitali]] some of these are disjoint, say $B_1,\ldots,B_m$, and the balls with three times the radius cover $K$. So
+  $$\lambda(K)\le3^n\sum\lambda(B_i)\le\frac{3^n}t\sum\sigma(B_i)\le\frac{3^n}t\sigma(U)<\frac{3^n\varepsilon}t.$$
+  This holds for all $\varepsilon$, so $\lambda(K)=0$. By [[ana.measure.regular]] for the Lebesgue measure on a closed ball $B$, the part $E_t\cap B$ contains closed, so compact, sets whose measure comes as close as we like to $\lambda(E_t\cap B)$. So $\lambda(E_t)=0$. Take $t=\frac1m$ for all $m$. $\blacksquare$
+source:
+  path: docs/proposals/levels/units/10-analysis.yaml
+  original: true
+references: []
+proves: ana.density.derivative
+requires:
+- atom: ana.density.derivative
+  capability: read
+  reason: Know the claim.
+- atom: ana.density.decomposition
+  capability: apply
+  reason: Split the measure.
+- atom: ana.lebesgue.differentiation
+  capability: apply
+  reason: Treat the part with a density.
+- atom: ana.lebesgue.vitali
+  capability: apply
+  reason: Select disjoint balls.
+- atom: ana.measure.regular
+  capability: apply
+  reason: Find open sets outside and compact sets inside.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The function $h$ and the set $N$ exist.
+  title: Split the measure
+- id: s2
+  output: For the part with the density the claim is [[ana.lebesgue.differentiation]].
+  title: The part with a density
+  after:
+  - s1
+- id: s3
+  output: For $\sigma(A)=\nu(A\cap N)$ the limit is $0$ at almost every $x$.
+  title: The singular part
+  after:
+  - s1

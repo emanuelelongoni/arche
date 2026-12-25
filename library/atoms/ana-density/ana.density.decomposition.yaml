@@ -1,0 +1,20 @@
+id: ana.density.decomposition
+kind: statement
+cluster: ana-density
+status: draft
+title: A part with a density and a part on a null set
+gist: Any finite measure splits in one way into a part that has a density and a part that the other measure does not see.
+body: |-
+  (Lebesgue) Let $\mu$ and $\nu$ be finite measures on the same measurable sets of $X$. There are a measurable set $N$ with $\mu(N)=0$ and a measurable function $h:X\to[0,\infty)$ such that
+  $$\nu(A)=\int_Ah\,d\mu+\nu(A\cap N)\qquad\text{for all measurable }A.$$
+  The function $h$ is unique up to a set of $\mu$-measure $0$. Two sets $N$ with this property differ by a set of measure $0$ for both $\mu$ and $\nu$.
+
+  The measure $A\mapsto\nu(A\cap N)$ is called the *singular part* of $\nu$ with respect to $\mu$. If it is the whole of $\nu$, then $\mu$ and $\nu$ are *singular* to each other: $\mu$ lives outside $N$ and $\nu$ on $N$.
+source:
+  path: docs/proposals/levels/units/10-analysis.yaml
+  original: true
+references: []
+requires:
+- atom: ana.measure.radon-nikodym
+  capability: read
+  reason: Know the theorem on densities.

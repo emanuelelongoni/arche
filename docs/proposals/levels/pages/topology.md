@@ -503,11 +503,11 @@ Algebra from pieces.
 ### How often must two things meet?
 
 1. **How often does a map cover a sphere?** 6 atoms.
-   - *Needs, traced:* [What does an invertible derivative give?](analysis.md#implicit) · [What are the charts for?](#manifolds) · [What does a determinant do to volume?](analysis.md#measure) · [What does a pass look like?](#morse)
+   - *Needs, traced:* [How does a bent map move volume?](analysis.md#averages) · [What does an invertible derivative give?](analysis.md#implicit) · [What are the charts for?](#manifolds) · [What does a pass look like?](#morse)
 2. **What do zeros of a vector field add up to?** 4 atoms.
    - *Needs, traced:* [How often does a map cover a sphere?](#degree) · [What does an invertible derivative give?](analysis.md#implicit) · [How is bending measured?](geometry.md#inside-surface)
 3. **When are two curves linked?** 4 atoms.
-   - *Needs, traced:* [How often does a map cover a sphere?](#degree) · [What does an invertible derivative give?](analysis.md#implicit) · [What does a determinant do to volume?](analysis.md#measure)
+   - *Needs, traced:* [How does a bent map move volume?](analysis.md#averages) · [How often does a map cover a sphere?](#degree) · [What does an invertible derivative give?](analysis.md#implicit)
 4. **What do combinatorial coverings of a sphere prove?** *(bridge)* 8 atoms.
    - Joins: [How many colours does a graph need?](combinatorics.md#colouring)
 
@@ -553,7 +553,7 @@ Surfaces, manifolds, knots and bundles.
 3. **What is true of almost every value?** 5 atoms.
    - *Needs, traced:* [What are the charts for?](#manifolds)
 4. **What can be integrated over a smooth space?** 3 atoms.
-   - *Needs, traced:* [What are the charts for?](#manifolds) · [What does a determinant do to volume?](analysis.md#measure)
+   - *Needs, traced:* [How does a bent map move volume?](analysis.md#averages) · [What are the charts for?](#manifolds)
 
 <a id="bundles"></a>
 

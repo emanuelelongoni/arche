@@ -126,9 +126,9 @@ A chance is a share of one unit of weight that lies on the possible outcomes. Sy
 1. **What does a variance promise?** 3 atoms.
    - *Needs, traced:* [Why may expectations always be added?](#independence) · [How is a product of sums bounded?](analysis.md#inequalities-ana) · [What is length for a complicated set?](analysis.md#measure)
 2. **Why does the average of coins converge?** 3 atoms.
-   - *Needs, traced:* [What does a variance promise?](#averages-settle) · [What are the three theorems?](analysis.md#limit-integral)
+   - *Needs, traced:* [What does a variance promise?](#averages-settle) · [What if one cuts the values and not the domain?](analysis.md#limit-integral)
 3. **Which events of the far future are certain?** 2 atoms.
-   - *Needs, traced:* [What is length for a complicated set?](analysis.md#measure)
+   - *Needs, traced:* [How few sets decide a measure?](analysis.md#measure)
 
 <a id="bell"></a>
 
@@ -184,7 +184,7 @@ Chance in time.
 1. **What is a martingale?** 4 atoms.
    - *Needs, traced:* [Are there enough continuous linear measurements?](analysis.md#banach) · [May one integrate in either order?](analysis.md#limit-integral)
 2. **When must it converge?** 4 atoms.
-   - *Needs, traced:* [What is a martingale?](#fair-games) · [What are the three theorems?](analysis.md#limit-integral)
+   - *Needs, traced:* [What is a martingale?](#fair-games) · [What if one cuts the values and not the domain?](analysis.md#limit-integral) · [What are the three theorems?](analysis.md#limit-integral)
 3. **When does a family die out?** 3 atoms.
    - *Needs, traced:* [When must it converge?](#fair-games)
 
@@ -199,7 +199,7 @@ Chance in time.
 3. **What does it know about harmonic functions?** 3 atoms.
    - *Needs, traced:* [What happens when it starts again?](#brownian) · [What does the boundary know about the inside?](analysis.md#heat-wave) · [How close is almost everywhere to everywhere?](analysis.md#limit-integral) · [May one integrate in either order?](analysis.md#limit-integral) · [What are the three theorems?](analysis.md#limit-integral)
 4. **What is an integral along it?** 3 atoms.
-   - *Needs, traced:* [Does such a motion exist?](#brownian) · [What is a martingale?](#fair-games) · [May one integrate in either order?](analysis.md#limit-integral) · [What are the three theorems?](analysis.md#limit-integral)
+   - *Needs, traced:* [Does such a motion exist?](#brownian) · [What is a martingale?](#fair-games) · [What fills the gaps between functions?](analysis.md#limit-integral) · [What are the three theorems?](analysis.md#limit-integral)
 5. **Why do all walks have the same limit?** 0 atoms.
    - *Missing, statement:* Donsker's theorem: rescaled random walks converge to Brownian motion. The question of the inquiry is this theorem.
 
@@ -245,7 +245,7 @@ Order from large numbers.
 1. **When does a random graph hold together?** 5 atoms.
 2. **When does water get through?** 6 atoms.
 3. **How is the critical point found?** 3 atoms.
-   - *Needs, traced:* [When must it converge?](#fair-games) · [What is length for a complicated set?](analysis.md#measure)
+   - *Needs, traced:* [When must it converge?](#fair-games) · [How few sets decide a measure?](analysis.md#measure)
 4. **How regular is a random graph?** *(tangent)* 3 atoms.
    - *Needs, traced:* [What does a variance promise?](#averages-settle) · [How are single changes bounded?](#concentration)
 
@@ -254,7 +254,7 @@ Order from large numbers.
 ### Why does a small change of temperature change everything?
 
 1. **What does a spin model describe?** 4 atoms.
-   - *Needs, traced:* [What does a closed interval give?](analysis.md#continuity) · [Which triangles can be reached?](linear.md#invariant) · [What is length for a complicated set?](analysis.md#measure) · [Which inequalities order the spins?](#spins) · [Why is there a transition in the plane?](#spins)
+   - *Needs, traced:* [What does a closed interval give?](analysis.md#continuity) · [Which triangles can be reached?](linear.md#invariant) · [How few sets decide a measure?](analysis.md#measure) · [What is length for a complicated set?](analysis.md#measure) · [Which inequalities order the spins?](#spins) · [Why is there a transition in the plane?](#spins)
 2. **Why is there a transition in the plane?** 6 atoms.
    - *Needs, traced:* [Which inequalities order the spins?](#spins) · [When does water get through?](#thresholds)
 3. **Which inequalities order the spins?** 3 atoms.
@@ -289,9 +289,9 @@ What data can say.
 1. **How well can a parameter be estimated?** 5 atoms.
    - *Needs, traced:* [What are the three theorems?](analysis.md#limit-integral) · [When does evidence count against a hypothesis?](#statistics)
 2. **When does evidence count against a hypothesis?** 4 atoms.
-   - *Needs, traced:* [Why does the average of coins converge?](#averages-settle) · [What are the three theorems?](analysis.md#limit-integral) · [What is length for a complicated set?](analysis.md#measure)
+   - *Needs, traced:* [Why does the average of coins converge?](#averages-settle) · [What if one cuts the values and not the domain?](analysis.md#limit-integral) · [What is length for a complicated set?](analysis.md#measure)
 3. **What should one believe after seeing the data?** 3 atoms.
-   - *Needs, traced:* [What is the Gamma function?](analysis.md#continuation) · [Why may expectations always be added?](#independence) · [May one integrate in either order?](analysis.md#limit-integral) · [What are the three theorems?](analysis.md#limit-integral) · [When does evidence count against a hypothesis?](#statistics)
+   - *Needs, traced:* [What is the Gamma function?](analysis.md#continuation) · [Why may expectations always be added?](#independence) · [May one integrate in either order?](analysis.md#limit-integral) · [What fills the gaps between functions?](analysis.md#limit-integral) · [What are the three theorems?](analysis.md#limit-integral) · [When does evidence count against a hypothesis?](#statistics)
 4. **Can three unrelated guesses help each other?** *(tangent)* 2 atoms.
    - *Needs, traced:* [May one integrate in either order?](analysis.md#limit-integral)
 
@@ -355,9 +355,9 @@ A line, a chance, a price and a noisy motion, each with the question how far it 
 ### What does a law of motion mean if noise pushes at every moment?
 
 1. **How can one add up along a path without a slope?** 3 atoms.
-   - *Needs, traced:* [What is a martingale?](#fair-games) · [How close is almost everywhere to everywhere?](analysis.md#limit-integral) · [May one integrate in either order?](analysis.md#limit-integral) · [What are the three theorems?](analysis.md#limit-integral)
+   - *Needs, traced:* [What is a martingale?](#fair-games) · [How close is almost everywhere to everywhere?](analysis.md#limit-integral) · [What fills the gaps between functions?](analysis.md#limit-integral) · [What are the three theorems?](analysis.md#limit-integral)
 2. **Does the noise fix the path?** 1 atoms.
-   - *Needs, traced:* [What is a martingale?](#fair-games) · [May one integrate in either order?](analysis.md#limit-integral) · [What are the three theorems?](analysis.md#limit-integral)
+   - *Needs, traced:* [What is a martingale?](#fair-games) · [What fills the gaps between functions?](analysis.md#limit-integral) · [What are the three theorems?](analysis.md#limit-integral)
    - *Missing, statement:* A stochastic differential equation with Lipschitz coefficients of at most linear growth has one strong solution, up to events of probability zero. The contraction theorem on a space of processes.
 3. **Why is a solution of an equation an average over paths?** 1 atoms.
    - *Needs, traced:* [What happens when it starts again?](#brownian) · [What does the boundary know about the inside?](analysis.md#heat-wave) · [May one integrate in either order?](analysis.md#limit-integral) · [What are the three theorems?](analysis.md#limit-integral) · [What does the last zero know?](#walks)

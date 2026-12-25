@@ -73,7 +73,7 @@ It means that a distance is small, and a distance is any function of two points 
    - *Helped by* [What is missing between the fractions?](#line-gaps): The rational numbers are the oldest example.
    - *Leads to* [What is a $p$-adic number?](numbers.md#hasse): Complete the rational numbers for the distance at a prime.
    - *Leads to* [What does it mean to be free on something?](categories.md#free-forget): By [[ana.near.completion-arrows]] the completion is known by the maps out of it, as a free group is.
-   - *Leads to* [How close is almost everywhere to everywhere?](#limit-integral): The continuous functions with the integral as norm are completed there by functions one can describe.
+   - *Leads to* [What fills the gaps between functions?](#limit-integral): The continuous functions with the integral as norm are completed there by functions one can describe.
    - *For the writer:* Two ideas are met here. The first is the universal property. A completion is known up to one isometry by the maps out of it, and [[ana.near.completion-arrows]] (b) says that for a distance-preserving map into a complete space this property forces the image to be dense. The second is that every step of the construction is a choice that does not matter in the end. The proof with functions embeds a space into bounded functions, which form a complete space, as its first step shows. Explain "dense" by sequences: every point is a limit of points of the subset. Words such as "category" are not needed. Say that the first proof assumes the real numbers, so it does not make them out of nothing. Problem: x.ana.near.one-point, which is also the opening. Picture: the points $1,\frac12,\frac13,\ldots$ on a line with an empty circle at 0, and a second line with the graph of a function that jumps at $\sqrt2$.
 
 <a id="exchange"></a>
@@ -640,32 +640,284 @@ Values, each counted as long as it lasts. If a quantity changes all the time, on
 
 ### What can be measured, and what cannot?
 
-1. **What is length for a complicated set?** 7 atoms.
-2. **Which sets have no length?** 4 atoms.
-   - *Needs, traced:* [What is length for a complicated set?](#measure)
-3. **What does a determinant do to volume?** 3 atoms.
-   - *Needs, traced:* [May one integrate in either order?](#limit-integral) · [What are the three theorems?](#limit-integral) · [What is length for a complicated set?](#measure)
-4. **How large is a set of measure zero?** *(tangent)* 6 atoms.
+Cover a set with countably many intervals, as cheaply as possible, and take the price as its length. Then the sets that cut every other set without loss have a length that adds up along sequences. All sets that arise from intervals by countably many steps are among them, a dust without a single interval too. The same construction makes a measure from any simple sets whose prices do not contradict each other, and few values determine it. So in space there is only one volume that does not change when a set is moved, up to the choice of a unit, and a linear map must multiply it by one factor. Not all sets can take part. And among those of length zero there are still differences, which a dimension can measure.
+
+*What belongs here.* A reading belongs if it asks which size a set has, or whether it has one. Functions and their integrals belong to *When may a limit pass through an integral?*, and what small balls know about a set or a function belongs to *When is a function recovered from its averages?* Chances are measures too; where they come from is asked in *What is a chance?*
+
+1. **What is length for a complicated set?** 6 atoms.
+   - *Answer:* The cheapest price of covering it with a sequence of intervals. With finitely many intervals the prices of two parts do not add up to the price of the whole. With sequences they do, at least for all sets that cut each test set without loss, and these are closed under complements and countable unions. So a dust that contains no interval has the length that its gaps leave to it.
+   - *Opening:* Take a stick of length 1 and cut a piece of length $\frac14$ out of its middle. From each of the two rests cut $\frac1{16}$ out of the middle, from each of the four rests $\frac1{64}$, and go on for ever. Together the pieces cut out have the length $\frac12$. What is left is a dust. Between any two of its grains there is a gap, so not the smallest interval has survived. And still half of the stick must be there. Where?
+   - *Afterwards the reader can* find the outer length of a set by giving a cheap cover and by showing that no cover is cheaper
+   - *Afterwards the reader can* say why sequences of intervals are needed, and show what goes wrong with finitely many
+   - *Afterwards the reader can* prove that a set cuts every test set without loss, and get new such sets from old ones
+   - *Afterwards the reader can* calculate the length of a set that is a limit of simpler ones, and say when this may be done
+   - *Afterwards the reader can* make a dust of any length between 0 and 1
+   - *Needs* [In how many ways can one say that the line has no gaps?](#line-gaps): Finitely many of the open intervals that cover a closed one are enough. This is the only reason why an interval has no cheaper cover.
+   - *Needs* [May one add infinitely many numbers in any order?](#exchange): Sums of numbers that are not negative may be taken in any order and in groups.
+   - *Helped by* [What fits into a list?](logic.md#sizes): Countable sets. The page says in the margin what is meant.
+   - *Helped by* [Why are area and slope inverse to each other?](#riemann-integral): The integral by lower and upper sums, which has no value for the function that is 1 on the dust.
+   - *Helped by* [What is left of distance when only the open sets are kept?](topology.md#opens): Open and closed sets. On the line the page needs only that an open set is a union of countably many intervals.
+   - *Leads to* [How few sets decide a measure?](#measure): Two definitions of length that agree on intervals agree everywhere. Why?
+   - *Leads to* [Which sets have no length?](#measure): Is there a set that cuts some test set with a loss?
+   - *Leads to* [What if one cuts the values and not the domain?](#limit-integral): The function that is 1 on the dust has no integral by lower and upper sums. With lengths of sets it has the integral $\frac12$.
+   - *Leads to* [What do small averages say?](#averages): The dust contains no interval, but near almost every one of its grains it fills nearly everything.
+   - *Leads to* [Why can small sets not fill a complete space?](topology.md#baire): The dust is small in another sense, for it is closed and contains no interval. The line is not a union of countably many such sets, and still it is the union of a set of length zero with countably many of them.
+   - *Leads to* [How can something happen that has the chance zero?](probability.md#chance-means): The chance of an event about endless tosses is the length of a set of numbers, those whose binary digits show the event. So this page supplies all fair tosses.
+   - *For the writer:* The dust carries the inquiry, so its picture stands at the opening, five steps deep, beside the Cantor set with gaps $3^{-n}$. The wrong turn is to cover with finitely many intervals. It breaks when the gaps are measured: they are dense, so finitely many intervals that cover them cover the whole stick up to finitely many points, price 1, and the dust has the price $\frac12$. Together that is more than the stick. Then the price with sequences. First show with umbrellas that the fractions get the price 0, so that the reader fears that everything may be free. Only then comes the one place with real work, that $[a,b]$ costs $b-a$, and it comes from the promise *Cover* of the earlier page. Do dimension one in the text, and say in a margin note what a box is. Carathéodory's condition has to be found and not given. Ask what a set $A$ must do so that prices add up, first for the test set $[0,1]$, then for all $T$, since after one cut the pieces are cut again. Step 2 of the proof is the heart: with a sequence of disjoint measurable sets one cuts $T$ by one after the other. Show that a half line cuts well, because it cuts each interval of a cover into two of the same total length. The theorem on closed and open sets comes at the end, for readers who find the test sets strange: a set is measurable exactly if an open set fits as closely around it as one likes. State it, prove (1) to (2) for finite outer measure, and leave the rest to the atom. Problem: x.ana.length.two-kinds-of-small.
+2. **How few sets decide a measure?** 4 atoms.
+   - *Answer:* A system of simple sets is enough if with two sets it contains what they have in common. Two finite measures that agree on it, and on the whole, agree on everything that arises from it by countably many steps. If the simple sets even form an algebra, and their values add up along sequences, there is always a measure with these values. So a length that does not change under translations is known as soon as one knows the length of one interval.
+   - *Opening:* Four boxes hold one kilogram of sand together. You may weigh the first two boxes together, and then the second and the third together. Each time the scales show half a kilogram. Do you know how much is in the second box? No. Each box may hold a quarter. Or the second and the fourth hold half a kilogram each, and the others nothing. You have weighed two sets, and you do not know what they have in common.
+   - *Afterwards the reader can* prove a statement about all Borel sets from the same statement about intervals
+   - *Afterwards the reader can* decide whether a system of sets determines a measure, and give two measures if it does not
+   - *Afterwards the reader can* build a measure from its values on simple sets, and say which condition needs work
+   - *Afterwards the reader can* show that a measure is the usual volume by testing translations and one cube
+   - *Afterwards the reader can* show that events are independent by testing simple events
+   - *Needs* [What is length for a complicated set?](#measure): Measures, outer measures, and the limit of a rising sequence of sets.
+   - *Helped by* [What does a set of elements generate?](groups.md#subgroups): The smallest subgroup that contains given elements is the intersection of all that do. The smallest system of sets closed under some operations is found in the same way.
+   - *Leads to* [What does a determinant do to volume?](#measure): After a linear map the volume of the image does not change under translations either. So it is the old volume times one factor.
+   - *Leads to* [May one integrate in either order?](#limit-integral): Two ways to measure a set in the plane by its slices agree for rectangles, and so for all Borel sets.
+   - *Leads to* [What does new information do to a chance?](probability.md#independence): Independence of two systems of events passes to all events made from them, by this theorem used twice.
+   - *Leads to* [How does one take the mean over infinitely many elements?](groups.md#compact-groups): On a compact group the measure that no translation changes, with the value 1 for the group, is unique too. There one has no cubes, and the proof takes averages over the group.
+   - *For the writer:* The sand returns from the pages on chances. The wrong turn is the plan "the sets on which the two measures agree are closed under everything". Let the reader test it operation by operation: complements, disjoint unions and rising unions go well, intersections do not, and the four boxes show it. So one may ask for intersections only from the simple sets. That they then come for free for the smallest system is the proof to show in full, step 1 of [[ana.measure.generator.proof]]; it fixes one set and moves the other, twice. Name the trick, since it returns with independent events and with Fubini. The finiteness is needed where a difference is taken; the counting of fractions once and twice shows what happens without it. Then the existence in general, as a repetition of the page before with simple sets in the place of intervals; the reader should write it. The uniqueness of volume is the reward, with the picture of a cube cut into $2^n$ cubes. Regularity shows the same method with another property: prove it for closed sets, and show that the property is kept. Leave its part (c) for averages and differences. Problem: x.ana.length.independent-systems.
+3. **Which sets have no length?** 5 atoms.
+   - *Answer:* Sets that choose one number from each class of numbers with rational differences. If such a set had a length, countably many copies of it would fill the line, and neither zero nor a positive number can be the length of each copy. One can also see it from a single copy. A set of positive length has two points at each small enough distance, and here no distance is rational. So every set of positive length has parts without a length. None of them can be written down without a choice.
+   - *Opening:* Cut a circle into countably many pieces of the same shape, each one a turned copy of the first. How long is one piece? If the length is zero, the whole circle has the length zero. If it is positive, the circle is infinitely long. So there can be no such cut. But there is one.
+   - *Afterwards the reader can* prove that no length for all sets adds up along sequences and is unchanged by translations
+   - *Afterwards the reader can* show that a set of positive length contains all small distances, and use this for other sets than the one of the page
+   - *Afterwards the reader can* show that an additive function that is measurable is a multiple of the variable
+   - *Afterwards the reader can* say which of the four demands on a length can be kept together, and which one the theory gives up
+   - *Needs* [What is length for a complicated set?](#measure): Outer length, and measurable sets with an open set around them and a Borel set inside.
+   - *Needs* [How few sets decide a measure?](#measure): Lengths of Borel sets are approximated by open sets.
+   - *Helped by* [What does a choice function give?](logic.md#maps): What a choice from infinitely many sets at once means.
+   - *Helped by* [Why do all the cosets of a subgroup have the same size?](groups.md#fibres): The classes are the cosets of the fractions in the additive group of the numbers.
+   - *Leads to* [How can a ball be cut into two balls?](groups.md#amenable): If only sums of finitely many pieces are asked for, all sets on the line can get a value that no motion changes. In space they cannot, for there a ball can be cut into finitely many pieces from which two balls are made. The group of motions decides it.
+   - *Leads to* [What does choice make that nobody can show?](logic.md#choice): The proof makes a set by infinitely many choices at once. What would be lost without this right?
+   - *Leads to* [How bad can a function be?](#continuity): Functions with $f(x+y)=f(x)+f(y)$ that are not multiples of $x$ exist by a choice of a basis over the fractions. By the theorem on distances none of them is measurable.
+   - *Leads to* [What do small averages say?](#averages): The crowded interval is a first case of a theorem on almost all points of a set.
+   - *For the writer:* The four demands are: every set has a length, the unit interval has the length 1, translations do not change it, and lengths add up along sequences. The wrong turn is to give the set $V$ its outer length and to go on. It breaks at the sum over the copies. The circle of the opening is $[0,1)$ with addition modulo 1; say it at once, and use only rational turns. The proof that teaches most is the one with the crowded interval, with the picture of two sets that each fill more than three quarters of nearly the same interval and must meet. It is a pigeonhole argument for lengths. The proof with the overlap $|A\cap(A+t)|$ is told in five lines and compared: it needs no interval, only that a small translation changes a set little. Then the second look at Vitali's set. The set that is measurable and no Borel set uses the staircase, which is met properly only in the inquiry on averages. Tell it as a tangent at the end of the page, with a picture, and send the reader to the atom for the details. Problem: x.ana.length.two-dusts, whose part (c) says that a set can have all small distances and the length zero. The other problem is x.ana.measure.additive.
+4. **What does a determinant do to volume?** 1 atoms.
+   - *Answer:* Its size is the factor by which the linear map multiplies every volume. That there is one factor for all sets, however ragged, comes from the uniqueness of volume. That the factor is the size of the determinant can then be tested on simple maps, or on one round ball. A map without an inverse sends the whole space to a set of volume zero.
+   - *Opening:* Push the top of a stack of paper sideways. The rectangle that one sees from the side becomes a slanted figure, longer and thinner, and its area is the same. For a rectangle one can cut off a triangle and put it back on the other side. But now draw a cat on the side of the stack. After the push the cat is slanted. Has its area changed? Nobody can cut a cat into triangles.
+   - *Afterwards the reader can* find the volume of an ellipsoid, a simplex and any linear image of a known set
+   - *Afterwards the reader can* show that a rule about volumes holds for all Borel sets by testing it on one set
+   - *Afterwards the reader can* explain in two ways why the factor is the determinant, and say what each explanation needs
+   - *Afterwards the reader can* count the cosets of a lattice with a volume
+   - *Needs* [How few sets decide a measure?](#measure): Only multiples of the volume are unchanged by translations.
+   - *Needs* [What does a linear map do to every volume?](linear.md#determinant): The determinant of a map, and that it is multiplicative.
+   - *Needs* [Why does every road lead to the same reduced matrix?](linear.md#elimination): Every invertible matrix is a product of simple ones.
+   - *Helped by* [Which axes does a map prefer?](linear.md#svd): Every matrix is an orthogonal one, then a diagonal one, then an orthogonal one. The second proof uses this.
+   - *Helped by* [How does a volume begin to change?](#best-linear): How the factor changes when the map moves away from the identity.
+   - *Leads to* [How does a bent map move volume?](#averages): A bent map is nearly linear on a small cube. There the factor changes from place to place.
+   - *Leads to* [What does volume force?](geometry.md#lattice-points): The index of a lattice in the whole numbers is a volume, by a comparison of two tiles. The same comparison shows that a large set must meet its own translate.
+   - *Leads to* [Why the ball?](geometry.md#isoperimetric): Volumes and linear maps are the first tools there.
+   - *For the writer:* The wrong turn is to cover the cat with small squares and to follow each one. It leads to a proof, but slanted squares are no boxes, and one has to compare covers of two kinds. The page takes the way round: do not calculate, ask what the new volume $\lambda(AE)$ still satisfies. It is unchanged by translations, so there is one number $c(A)$. Now $c(AB)=c(A)c(B)$ is free, and one test set is enough for each kind of map. This is the thought to take along, and the page should say so: uniqueness is a way to calculate. Give the proof with elementary matrices in full, the shear by cutting a cube. Then the ball: a rotation does not change it, so $c=1$ without a picture and without a calculation. Then the ellipsoid. The page needs from linear algebra only that $\det$ is multiplicative and what it is for simple matrices. The sign is lost here; say where it lives, on the page on area with a sign. Drills on simplices and on the index. Problems: x.ana.length.simplex and x.ana.length.count-by-volume. Pictures: the cat before and after; the sheared cube cut and refilled; two tiles for one lattice.
+5. **How large is a set of measure zero?** *(tangent)* 4 atoms.
+   - *Answer:* Give a small piece not its diameter as price, but a power of it, with an exponent $s$. As $s$ grows, the total price of a set falls from infinity to zero, and it does so at one place, the dimension. For a set made of smaller copies of itself one can guess the place from an equation. To prove it one needs a mass on the set that no small piece can carry too much of, since such a mass speaks about all covers at once.
+   - *Opening:* Make a photograph of a line segment three times as large, and it consists of three copies. A square gives nine, a cube twenty-seven: $3^1$, $3^2$, $3^3$. Now make the Cantor set three times as large. One gets two copies of it. So which dimension has it, if $3^s=2$?
+   - *Afterwards the reader can* find an upper bound for the dimension by a cover and a lower bound by a mass
+   - *Afterwards the reader can* calculate the dimension of a self-similar set, and check the condition under which the formula holds
+   - *Afterwards the reader can* use maps that do not stretch too much to compare dimensions
+   - *Afterwards the reader can* say why the guess in the opening is no proof
+   - *Needs* [What is length for a complicated set?](#measure): Outer measures, and the Cantor set.
+   - *Needs* [How few sets decide a measure?](#measure): A mass on the dust is given by its values on the pieces of each step.
+   - *Helped by* [When does a law of change fix the future?](#contraction): A set made of smaller copies of itself is the fixed point of a contraction, on a space whose points are sets.
+   - *Helped by* [How can something happen that has the chance zero?](probability.md#chance-means): The mass on the Cantor set is the law of endless tosses of a coin.
+   - *Leads to* [Can one see how large a dust is from its shadows?](#measure): Is there always a mass that proves the lower bound?
+   - *Leads to* [What happens when it starts again?](probability.md#brownian): With probability one the times at which a random path is at zero form a closed set of length zero without an isolated point, so again a dust that cannot be counted.
+   - *For the writer:* The wrong turn is the calculation of the opening, $H^s(3C)=3^sH^s(C)=2H^s(C)$, so $3^s=2$. It assumes that $H^s(C)$ is neither $0$ nor infinite. Ask what the same calculation says about the set of the finite decimal fractions in $[0,1)$, multiplied by ten: it consists of ten copies, so the equation gives $s=1$, but the set is countable and has the dimension 0. The upper bound comes from one cover. The lower bound speaks about all covers. This contrast is the idea of the page, and the mass resolves it. The coin gives the mass. Show the proof for the Cantor set in full and the theorem of Moran and Hutchinson as a statement with the idea of cutting all branches at one scale. The theorem that Borel sets are measurable for $H^s$ is shown with its picture of rings, because it answers why $H^s$ is a measure at all. The curve of dimension $\frac{\ln4}{\ln3}$ is a good drill. Problems: x.ana.fractals.triangle, x.ana.fractals.connected.
+6. **Can one see how large a dust is from its shadows?** *(tangent)* 3 atoms.
+   - *Answer:* Almost always. If a set has a positive measure of some dimension, then it carries a mass that is spread out as this dimension asks. A mass that is spread out has a finite energy, and energies can be averaged over all directions. So in almost every direction the shadow of a plane set has the dimension of the set, or one if this is smaller. Single directions can be exceptions.
+   - *Opening:* Take all points of the plane whose two coordinates are in the Cantor set. If the light comes from above, the shadow on the floor is a Cantor set, a dust again. Now turn the light by forty-five degrees. The shadow has no gap at all.
+   - *Afterwards the reader can* count boxes, and say when this gives too large a dimension
+   - *Afterwards the reader can* find a spread mass on a set by moving mass away from places that have too much
+   - *Afterwards the reader can* prove a statement for almost all directions by averaging
+   - *Needs* [How large is a set of measure zero?](#measure): Dimension, and the bound from a mass.
+   - *Needs* [May one integrate in either order?](#limit-integral): The energies of the shadows are integrated over the angle, and two integrals are exchanged.
+   - *Helped by* [Why is the largest flow the smallest cut?](combinatorics.md#network): On a finite tree the largest mass that respects a bound at each branch is the smallest cut. The proof here moves mass in a similar way and then takes a limit.
+   - *Leads to* [What do small averages say?](#averages): How much of a measure lies near a point? For the usual volume almost every point gives the same answer.
+   - *Leads to* [When does a polynomial have a nonzero value?](combinatorics.md#algebra-counts): Over a finite field a set that contains a line in each direction must have at least a fixed share of the space. This is proved there with polynomials.
+   - *For the writer:* The two shadows are the picture. That the shadow at forty-five degrees is full is part (a) of x.ana.length.two-dusts, up to the scale: the sums of two points of the Cantor set fill $[0,2]$. The wrong turn is to count boxes of one size. It gives the fractions between 0 and 1 the dimension one. The proof that teaches most is the average over the angles, step 3 of [[ana.fractals.projections.proof]]; the lemma of Frostman may be stated with the picture of the tree and proved in a fold. This page waits for the exchange of integrals.
 
 <a id="limit-integral"></a>
 
 ### When may a limit pass through an integral?
 
-1. **What are the three theorems?** 4 atoms.
-   - *Needs, traced:* [What is length for a complicated set?](#measure)
-2. **How close is almost everywhere to everywhere?** 4 atoms.
-   - *Needs, traced:* [How bad can a function be?](#continuity) · [Can a space be found again in its ring of functions?](rings.md#ideal-points) · [What is length for a complicated set?](#measure)
-3. **May one integrate in either order?** 4 atoms.
-   - *Needs, traced:* [Why do the coefficients determine the function?](#fourier-series) · [What does convexity give for nothing?](#inequalities-ana) · [What are the three theorems?](#limit-integral) · [What is length for a complicated set?](#measure)
+Cut the values of a function and not its domain. Then an integral is a sum of values times lengths, and it follows increasing limits. The only way in which it can lose a limit is that mass escapes: upwards on smaller and smaller sets, sideways to infinity, or by becoming flat over a long distance. One integrable bound for all functions stops all three ways. On a space of finite measure one can say exactly what must be stopped. The functions with an integrable power then form complete spaces, in which almost everywhere, in the mean and in measure are three different ways to converge. And two integrals may be exchanged if the function is not negative or has an integrable absolute value.
+
+*What belongs here.* A reading belongs if it asks what happens to an integral when the function changes along a sequence, or what the limits of functions are. What has a length at all belongs to *How long is a set?*, and what averages over small balls tell belongs to *When is a function recovered from its averages?*
+
+1. **What if one cuts the values and not the domain?** 6 atoms.
+   - *Answer:* Then even wild functions can be integrated, since one only has to know how large the set is on which the function has a value close to a given number. The integral of a function that is not negative is the least upper bound of the integrals of functions with finitely many values under it. It follows every increasing limit. From this come sums and series, and the integral agrees with the old one wherever the old one exists.
+   - *Opening:* Empty your purse on a table and count the money. One person takes the coins in the order in which they lie there and adds: two, ten, two, fifty, two. Another one first sorts them: seven coins of two cents, three of ten, one of fifty. Both get the same amount. But if the coins never end, or if they lie so wildly that no two neighbours are alike, the first person never comes to a sensible sum of a small part, and the second one still can sort.
+   - *Afterwards the reader can* calculate the integral of a function with finitely many or countably many values from the sizes of its sets
+   - *Afterwards the reader can* show that a function is measurable, also if it is a limit of others
+   - *Afterwards the reader can* explain why the simple functions are taken from below only
+   - *Afterwards the reader can* pass from sets to simple functions to all functions in a proof
+   - *Afterwards the reader can* decide whether a function has an integral by lower and upper sums
+   - *Needs* [What is length for a complicated set?](#measure): Measurable sets, and the rule that the lengths of increasing sets tend to the length of their union.
+   - *Needs* [Why are area and slope inverse to each other?](#riemann-integral): The integral by lower and upper sums, with which the new one is compared.
+   - *Helped by* [May one add infinitely many numbers in any order?](#exchange): A series of numbers that are not negative is an integral for the counting of points.
+   - *Helped by* [What do maps to two points say?](topology.md#opens): Inverse images of open sets. The page calculates only with the sets $\{f>t\}$.
+   - *Leads to* [What are the three theorems?](#limit-integral): Increasing limits are safe. What if the functions do not increase?
+   - *Leads to* [May one integrate in either order?](#limit-integral): Cut the region under the graph into layers or into columns. Both give its size.
+   - *Leads to* [How does a bent map move volume?](#averages): A map carries a measure along. Why does it carry integrals along at once?
+   - *Leads to* [Whose average is it?](probability.md#chance-means): The average of a random number is an integral, and the layers are the chances to exceed a number.
+   - *Leads to* [Which areas can be calculated?](#riemann-integral): The new integral agrees with the old one, so all rules of calculation remain.
+   - *For the writer:* The purse carries the page. Sort by value, count, multiply. The wrong turn is to define the integral from above as well, like the old one. It breaks at $\frac1{\sqrt x}$ on $(0,1]$, for no function with finitely many values lies above it, and still the area is 2. So from below only. The price is that additivity is no longer clear, for a simple function under $f+g$ need not split. Let the reader feel this gap before the theorem on increasing limits closes it. Prove that theorem in full: take a simple $s\le f$ and a number $c<1$, and watch the sets $\{f_n\ge cs\}$ grow to everything. This is the heart, and it is the rule for increasing sets once more. Then additivity in three lines. Then the comparison with lower and upper sums, with the dust as the function that only the new integral reaches. State the criterion with the null set, and prove here only what the comparison gives. Layers at the end, as the picture turned by a quarter: the area under a graph from strips lying one on another. Join: the average of a whole number that is not negative is the sum of the chances to be at least 1, at least 2, and so on.
+2. **What are the three theorems?** 4 atoms.
+   - *Answer:* For increasing functions that are not negative the integral of the limit is the limit of the integrals. For any functions that are not negative mass can be lost in the limit and never gained. If one integrable function lies over all of them in absolute value, nothing is lost. The third contains what is needed to differentiate under an integral.
+   - *Opening:* Take a block of area 1 and move it. Make it narrower and higher, $n$ on the interval $(0,\frac1n)$. Or push it to the right, $1$ on $[n,n+1]$. Or press it flat, $\frac1n$ on $[0,n]$. Each time the area is 1 for every $n$. Now look at one point and wait. The value there tends to 0, in all three cases. The limit function is 0, and its area is 0. Where did the block go?
+   - *Afterwards the reader can* find the way in which the mass of a sequence of functions escapes
+   - *Afterwards the reader can* decide which of the three theorems applies, and find a bound that is integrable
+   - *Afterwards the reader can* give a sequence that shows why a condition cannot be dropped
+   - *Afterwards the reader can* differentiate an integral with a parameter, and say what must be checked
+   - *Needs* [What if one cuts the values and not the domain?](#limit-integral): The integral of functions that are not negative, and increasing limits.
+   - *Helped by* [Does it matter which limit is taken first?](#exchange): Limits of functions and the uniform kind, which saves the integral on a bounded interval.
+   - *Helped by* [What does the sign of a slope say?](#derivative-first): The mean value theorem, which carries a bound for slopes to a bound for quotients.
+   - *Helped by* [May one differentiate a limit?](#exchange): The same question for sums of functions, with uniform bounds.
+   - *Leads to* [How close is almost everywhere to everywhere?](#limit-integral): Convergence at almost every point can be made uniform if a small set is left out.
+   - *Leads to* [What fills the gaps between functions?](#limit-integral): A bound is enough. What exactly is needed?
+   - *Leads to* [How is a function recovered from its transform?](#fourier-transform): The transform is an integral with a parameter. Its slopes are integrals too.
+   - *Leads to* [Why does the average of coins converge?](probability.md#averages-settle): Moments of a random number are derivatives at 0 of an integral with a parameter.
+   - *Leads to* [How does heat spread?](#heat-wave): The solution is an integral with two parameters, and one differentiates under it.
+   - *For the writer:* The block that escapes upwards, sideways and by becoming flat stands at the opening as three small pictures, and it stays the test for every sentence. Ask after each theorem which of the three moves it forbids. An integrable function over all blocks: over $n$ on $(0,\frac1n)$ it would have to be at least about $\frac1x$, over the blocks that move right at least 1 on a half line, over the flat ones at least about $\frac1x$ at infinity. None of the three is integrable. So one word stops all. Fatou from increasing limits, by taking the greatest lower bound of all later functions. Then the third theorem by applying Fatou twice, to $g+f_n$ and to $g-f_n$. This is the turn of the page: the inequality that loses mass, used from both sides, leaves no room. Then the parameter. The wrong turn is $t^3e^{-t^2x}$, where every integral exists and the exchange is false at one point. Show the hill getting flatter as $t$ goes to 0. Problem: x.ana.integrate.arctangent.
+3. **How close is almost everywhere to everywhere?** 3 atoms.
+   - *Answer:* As close as one likes, if a small set may be left out. On a space of finite measure convergence at almost every point is uniform outside a set as small as one likes. A Borel function on the line is continuous on a closed set that misses as little as one likes. But the small set can almost never be left out for nothing. If events are so rare that their sizes have a finite sum, almost every point is met only finitely often.
+   - *Opening:* The function that is 1 at the fractions and 0 elsewhere is continuous nowhere. Close to every point it has both values. Now cover the fractions with umbrellas, open intervals of total length one millionth, and look only at the points that stay dry. There the function is 0 and nothing else. It has become continuous, and only a millionth of the line was given away.
+   - *Afterwards the reader can* find a small set outside which a given sequence converges uniformly
+   - *Afterwards the reader can* explain what continuous on a set means, and why it says less than continuous at the points of the set
+   - *Afterwards the reader can* use the sum of the sizes of events to show that almost all points lie in only finitely many
+   - *Afterwards the reader can* give an example where a theorem fails on a space of infinite measure
+   - *Needs* [What is length for a complicated set?](#measure): Closed and open sets that come close to a Borel set, and limits of decreasing sets.
+   - *Helped by* [Does it matter which limit is taken first?](#exchange): Convergence at each point and uniform convergence.
+   - *Helped by* [What if one cuts the values and not the domain?](#limit-integral): Measurable functions are limits of functions with finitely many values.
+   - *Leads to* [What fills the gaps between functions?](#limit-integral): If only the size of the bad set counts, a third kind of convergence appears.
+   - *Leads to* [Which events of the far future are certain?](probability.md#averages-settle): Which events have the chance 0 or 1 because only the far future decides them?
+   - *Leads to* [What exists because most things are like it?](topology.md#baire): Most points in the sense of length and most points in the sense of closeness are different.
+   - *Leads to* [If one turns again and again by the angle of $a+bi$, does one ever look in the first direction again?](rings.md#gaussian): How well can fractions come close to a number? Almost all numbers allow little.
+   - *For the writer:* Follow $x^n$ on $[0,1]$. It converges at every point and not uniformly, but uniformly on $[0,1-\varepsilon]$. The theorem says that this is typical. The proof sorts the points by how late they become good: for each accuracy $\frac1k$ almost all points are good from some place on, and one gives away $\varepsilon2^{-k}$. Point to this budget, it is the same as for the umbrellas. Then a function with finitely many values is continuous on a union of finitely many closed sets with a positive distance, or at least disjoint compact ones. Limits by the first theorem. Say loudly that the function restricted to the set is continuous, and that at the points of the set the function on the whole line may still jump. The function of the opening is the case. Close with fractions that come very near to a number. Problem: x.ana.integrate.few-good-fractions.
+4. **What fills the gaps between functions?** 4 atoms.
+   - *Answer:* Functions whose power $p$ has a finite integral. Continuous functions with the distance in the mean have gaps, like the fractions. The new spaces have none, and in them continuous functions come close to every element. A sequence that converges in the mean converges almost everywhere along some subsequence, but not always itself. On a space of finite measure one knows exactly what must be added to convergence in measure: the large values may not carry much.
+   - *Opening:* A block of height 1 runs over the interval $[0,1]$. In the first round it is as long as the interval. In the second round it is half as long and stands first left, then right. Then it is a quarter as long and takes four steps, and so on. Its area tends to 0. But stand at any point and wait. In every round the block passes over you. The functions become small, and at no point do the values settle.
+   - *Afterwards the reader can* decide in which of three senses a sequence of functions converges
+   - *Afterwards the reader can* find a subsequence that converges almost everywhere
+   - *Afterwards the reader can* show that a normed space is complete by adding up a series of absolute values
+   - *Afterwards the reader can* approximate a function in the mean by continuous ones
+   - *Afterwards the reader can* test whether the large values of a family carry little
+   - *Needs* [What are the three theorems?](#limit-integral): The theorem on a common bound, and the lemma that mass is never gained.
+   - *Needs* [What if points come closer and closer, and there is nothing where they should meet?](#nearness): Sequences whose members come close to each other, and complete spaces.
+   - *Needs* [When does a distance come from a length?](#nearness): Norms.
+   - *Helped by* [Can what is missing be added?](#nearness): The abstract way to fill gaps. Here the new points turn out to be functions.
+   - *Helped by* [How is a product of sums bounded?](#inequalities-ana): The inequality for the norm of a sum with exponent $p$. For $p=1$ it is clear, and for $p=2$ it comes from a scalar product.
+   - *Helped by* [How close is almost everywhere to everywhere?](#limit-integral): Almost every point lies in only finitely many sets whose sizes have a finite sum.
+   - *Leads to* [Why do the coefficients determine the function?](#fourier-series): On the circle the functions with an integrable square are the same space as the sequences with a finite sum of squares.
+   - *Leads to* [What do small averages say?](#averages): Continuous functions are recovered from small averages. They are dense, and this is nearly enough for all.
+   - *Leads to* [What is the length of a vector if a subspace counts as zero?](#operators): Functions that differ on a set of length 0 are treated as one.
+   - *Leads to* [What is a weak derivative worth?](#distributions): Ask for derivatives in the mean, and complete spaces with derivatives appear.
+   - *Leads to* [Why does the average of coins converge?](probability.md#averages-settle): The weak law speaks about measure, the strong law about almost every point.
+   - *For the writer:* The running block is the picture of the page, with one marked point under it and the row of zeros and ones that this point sees. The wrong turn is the hope that small in the mean means small at the points. Mend it: jump from round to round. The subsequence theorem comes from sets whose sizes add up to a finite number. Then completeness. Take a sequence that comes close to itself so fast that the distances add up, form the series of absolute values, and see that it is finite almost everywhere because its integral is. So the limit exists at almost all points, and it is also the limit in the mean. Say what is bought: before, a gap; now a function. Say what is paid: a value at a single point has no meaning any more. The theorem with exactly when comes last. Put the three moves of the block from the earlier page beside it. On a space of finite measure only the move upwards is left, and it is just what condition (2) forbids. Cut all functions at the height $M$; the cut ones converge, and the caps are small together. Say that the running block satisfies the condition with $M=1$.
+5. **May one integrate in either order?** 2 atoms.
+   - *Answer:* Yes, if the function is not negative, or if its absolute value has a finite double integral. In both cases the measures must be countable unions of pieces of finite size. The proof begins with rectangles, where it is a product, and few sets are enough to decide a measure. If neither condition holds, the two orders can give different numbers.
+   - *Opening:* Take $\frac{x^2-y^2}{(x^2+y^2)^2}$ on the square with corners $(0,0)$ and $(1,1)$. Integrate first over $y$ and then over $x$. The result is $\frac\pi4$. Now integrate first over $x$ and then over $y$. There is no mistake in the calculation, and the result is $-\frac\pi4$. A volume under a surface cannot depend on the direction in which one cuts it into slices. What went wrong?
+   - *Afterwards the reader can* decide whether two integrals may be exchanged, and check the absolute value first
+   - *Afterwards the reader can* calculate an integral by adding a second one and changing the order
+   - *Afterwards the reader can* find the volume of a set from its slices
+   - *Afterwards the reader can* give examples that show why each condition is there
+   - *Needs* [What if one cuts the values and not the domain?](#limit-integral): The integral of functions that are not negative, and increasing limits.
+   - *Needs* [How few sets decide a measure?](#measure): Two finite measures that agree on enough simple sets are equal.
+   - *Helped by* [May one add infinitely many numbers in any order?](#exchange): The same question for double sums, and an array with two different totals.
+   - *Helped by* [What does a determinant do to volume?](#measure): Volume in the plane and in space.
+   - *Leads to* [What does volume force?](geometry.md#lattice-points): Integrate the number of lattice points in a moving set over all positions, in the other order. The average is the volume.
+   - *Leads to* [How does a bent map move volume?](#averages): Slices in the direction of the radius need another factor.
+   - *Leads to* [What happens to objects when their series are multiplied?](combinatorics.md#series-memory): Multiply two integrals and collect the terms along lines with $x+y$ fixed.
+   - *Leads to* [What characterises it?](probability.md#gaussian-vectors): The integral of $e^{-x^2}$ over the line has no elementary antiderivative, but its square is an integral over the plane.
+   - *Leads to* [May one add infinitely many numbers in any order?](#exchange): A double sum is a double integral for the counting of points.
+   - *For the writer:* Let the reader calculate both orders before any theorem. The inner antiderivative is $\frac y{x^2+y^2}$. Then look at the picture: positive below the diagonal, negative above it, and both volumes infinite near the corner. The two orders take away infinity from infinity in different ways. Cut a small disc or a small square out of the corner, and the two orders agree again. Prove the theorem for finite measures. The sets for which both orders agree contain all rectangles and are closed under what the theorem on few sets asks. Then countable unions of finite pieces, then simple functions, then increasing limits. For signs subtract, and see where the finite absolute value is used: a difference of infinities has no meaning. The diagonal of a square, measured by length one way and by counting points the other way, is the last example: 1 and 0, for a function that is not negative. Here the counting cannot be cut into countably many finite pieces. Problem: x.ana.integrate.quarter-of-pi.
 
 <a id="averages"></a>
 
 ### When is a function recovered from its averages?
 
-1. **What do small averages say?** 4 atoms.
-   - *Needs, traced:* [May one integrate in either order?](#limit-integral) · [What is length for a complicated set?](#measure)
-2. **When is a function the integral of its derivative?** 2 atoms.
-   - *Needs, traced:* [What do small averages say?](#averages) · [May one integrate in either order?](#limit-integral) · [What are the three theorems?](#limit-integral)
+Almost everywhere, if the averages are taken over balls that shrink to the point. The reason is one inequality: disjoint balls cannot hold more than there is. So a measure on space has a density exactly where small balls find one, and what they do not find sits on a set of volume zero. A function is the integral of its derivative exactly if it carries sets of length zero without growth. And a map with continuous derivatives multiplies the volume of small sets by its determinant, so that every integral can be calculated in other coordinates.
+
+*What belongs here.* A reading belongs if it compares a function or a measure with what small sets see of it. Averages over long times or many trials belong to other inquiries. How an integral is built and when it follows a limit belongs to *When may a limit pass through an integral?*
+
+1. **What do small averages say?** 5 atoms.
+   - *Answer:* At almost every point the averages over smaller and smaller balls tend to the value there. For continuous functions this is clear. The largest average around a point is large only on a small set, and this carries the claim from continuous functions to all. So a set fills nearly everything near almost all of its points, and nearly nothing near almost all others.
+   - *Opening:* Go back to the dust, a set of length $\frac12$ in the stick of length 1 that contains no interval. Stand on one of its grains and look around with a magnifying glass. You always see gaps, however strong the glass is. How much of the picture is dust? The answer does not depend on the grain, except for a few. The stronger the glass, the closer it comes to all.
+   - *Afterwards the reader can* find the limit of averages of a function at a given point, and say when it is not the value
+   - *Afterwards the reader can* choose disjoint balls among many that still catch a fixed part
+   - *Afterwards the reader can* bound the size of the set on which some average is large
+   - *Afterwards the reader can* prove a claim for almost all points from continuous functions and one inequality
+   - *Afterwards the reader can* use a point of density to show that a set contains a certain pattern
+   - *Needs* [What is length for a complicated set?](#measure): The dust, and compact sets that come close to a Borel set.
+   - *Needs* [What fills the gaps between functions?](#limit-integral): Continuous functions come close to every integrable function in the mean.
+   - *Helped by* [Why are area and slope inverse to each other?](#riemann-integral): The slope of the area under a continuous function is the function.
+   - *Helped by* [How do local facts become finite ones?](topology.md#compact): Finitely many balls are enough to cover a compact set.
+   - *Leads to* [When has one measure a density for another?](#averages): Average a measure instead of a function. What do small balls find then?
+   - *Leads to* [When is a function the integral of its derivative?](#averages): On the line averages are slopes. Which functions are recovered from their slopes?
+   - *Leads to* [Which averages along an orbit converge?](dynamics.md#ergodic): Averages over long times converge at almost all points, by an inequality of the same kind.
+   - *Leads to* [What does the partial sum see?](#fourier-converge): Partial sums of waves are averages too, but their weights take both signs.
+   - *Leads to* [Which sets have no length?](#measure): A set of positive length has all small numbers as differences. So a group with a gap at 0 is small.
+   - *For the writer:* Calculate for the dust first. After $n$ steps there are $2^n$ equal pieces, each of length $\frac{1+2^{-n}}{2^{n+1}}$, and each contains the share $\frac1{1+2^{-n}}$ of dust. The share tends to 1. This is true for all pieces at once, so for the pieces around a grain. The theorem says that this is typical for all sets, and with balls around the point. The wrong turn: approximate by a continuous $g$, and hope that small averages of $f-g$ are small because the integral of $|f-g|$ is. A narrow high tower breaks it near its foot. So ask how large the set can be on which some average of $|f-g|$ exceeds $t$. Each bad point has a ball with a mass of more than $t$ times its volume. If the balls were disjoint, there would be at most the integral divided by $t$ of them in volume. Choose the largest ball, throw away what meets it, and go on: three times the radius covers what was thrown away. This is the heart, and it needs a picture with circles. Then the theorem in five lines. Say that the inequality with $t$ cannot be replaced by a bound of the integral: for a block of area 1 the largest averages behave like $\frac1x$ far away. Problem: x.ana.density.many-periods.
+2. **When has one measure a density for another?** 5 atoms.
+   - *Answer:* Exactly if it gives nothing to the sets to which the other gives nothing. In general a finite measure splits in one way into a part with a density and a part that lives on a null set of the other one. The density is a projection in a space of functions with an integrable square, and in space it is found by small balls. Two coins with different chances have densities for each other as long as the throws are finite in number, and none for endless throws.
+   - *Opening:* One of two coins is fair, and the other shows heads with the chance $\frac35$. Somebody has thrown one of them ten times and shows you the list with seven heads. Which coin was it? You cannot know, but you can say how much better one coin explains the list: $\frac{0.6^7\cdot0.4^3}{0.5^{10}}\approx1.8$. Now let the list be endless. Then there is no doubt any more. And the number that weighed one coin against the other has disappeared.
+   - *Afterwards the reader can* find the density of one measure for another, or show that there is none
+   - *Afterwards the reader can* split a measure into a part with a density and a singular part
+   - *Afterwards the reader can* explain why comparing with the sum of both measures makes the search bounded
+   - *Afterwards the reader can* give a measure without mass at single points and without a density
+   - *Afterwards the reader can* split a measure with signs into gains and losses
+   - *Needs* [What fills the gaps between functions?](#limit-integral): Functions with an integrable square form a complete space.
+   - *Needs* [What do small averages say?](#averages): The inequality for disjoint balls, and limits of averages.
+   - *Helped by* [Do measurements see all of a vector?](#operators): A continuous linear measurement in a space with a scalar product is the product with one vector.
+   - *Helped by* [Can one fair coin imitate every chance?](probability.md#chance-means): Endless tosses of one coin, and their digits.
+   - *Helped by* [Why does the average of coins converge?](probability.md#averages-settle): The part of heads tends to the chance, for almost all endless lists.
+   - *Leads to* [When is a function the integral of its derivative?](#averages): On the line the question for measures becomes one for increasing functions.
+   - *Leads to* [When does evidence count against a hypothesis?](probability.md#statistics): The best test compares the density with a number.
+   - *Leads to* [What does a random variable forget?](probability.md#chance-means): An average under partial knowledge is a density for a smaller system of sets.
+   - *Leads to* [What is a self-adjoint operator when it is not bounded?](#spectral-ana): A self-adjoint operator has measures. Do they have densities or not?
+   - *Leads to* [What is an integral along it?](probability.md#brownian): Paths with a push and paths without have a density for each other, for a finite time.
+   - *For the writer:* The two coins carry the page. For $n$ throws the density is $2^np^k(1-p)^{n-k}$. Ask what it does for large $n$ if the fair coin was thrown: it tends to 0 for almost all lists, although its average is always 1. So the mass escapes upwards on rarer and rarer lists, as in the earlier page on three theorems. Endless lists: two sets, each certain for one coin and impossible for the other. The question then: is it always one of the two or a mixture? Suppose that there is a density $h$. It may be unbounded, and this makes the search hard. With respect to the sum of both measures the density is $\frac h{1+h}$, between 0 and 1. Now it is found by a projection. Let the reader see that where the number is 1 the other measure is absent. So one proof gives both, the density and the singular part. The wrong turn is to think that a measure without mass at points must have a density. Coins that decide digits 0 or 2 in base three break it. Small balls at the end: the inequality for disjoint balls shows that the singular part leaves no trace at almost all points. The signed case is short, as the search for a set of largest value. Problem: x.ana.density.two-coins.
+3. **When is a function the integral of its derivative?** 4 atoms.
+   - *Answer:* Exactly if it cannot grow on sets of length zero. This is what absolutely continuous says: small total length allows only small total change. Every continuous increasing function has a slope at almost every point, and the same holds for all continuous functions that travel a finite way. But the integral of the slope may be less than the growth, and the rest is grown on a set of length zero.
+   - *Opening:* There is a staircase that rises from 0 to 1 and has no step. It is continuous, and yet it is level almost everywhere: the level pieces have the total length 1. Somebody who walks along it is on level ground all the time, except for a set of moments of length zero, and arrives one metre higher. The integral of the slope is 0. When does the slope tell the whole story?
+   - *Afterwards the reader can* build the staircase and calculate its values from digits
+   - *Afterwards the reader can* prove that an increasing function has a slope almost everywhere, with the sun from the right
+   - *Afterwards the reader can* decide whether a function is absolutely continuous
+   - *Afterwards the reader can* split the growth of a function into the part that the slope tells and the rest
+   - *Afterwards the reader can* decide whether a function has finite variation
+   - *Needs* [What do small averages say?](#averages): The integral of a function has the function as its slope, almost everywhere.
+   - *Needs* [When has one measure a density for another?](#averages): A measure that gives nothing to null sets has a density.
+   - *Helped by* [Why are area and slope inverse to each other?](#riemann-integral): The theorem for continuous slopes.
+   - *Helped by* [What does the sign of a slope say?](#derivative-first): If the slope exists everywhere and is 0, the function is constant.
+   - *Helped by* [How large is a set of measure zero?](#measure): The Cantor set with gaps of a third, on which the staircase grows.
+   - *Leads to* [How does a bent map move volume?](#averages): On the line the slope tells how lengths change. In space it is a determinant.
+   - *Leads to* [What is a self-adjoint operator when it is not bounded?](#spectral-ana): The operator that takes slopes is defined on absolutely continuous functions. What must hold at the ends?
+   - *Leads to* [What is a weak derivative worth?](#distributions): A function on the line with an integrable weak derivative is absolutely continuous.
+   - *Leads to* [What is an integral along it?](probability.md#brownian): A Brownian path travels an infinite way in every moment. So another integral is needed.
+   - *Leads to* [Does curvature determine a curve?](geometry.md#curves): A curve has a finite length exactly if its coordinates have finite variation.
+   - *For the writer:* Draw the staircase from its first four steps. Values from digits: write $x$ in base three without the digit 1, change 2 into 1, and read in base two. Then the question of the title, with the words of the hiker. If the slope is 0 at every point, the function is constant, by the mean value theorem. Here only one word is changed, almost. So a null set can do all the work. The rising sun: the sun shines horizontally from the right on a range of hills, and the points in the shade form valleys whose left end is not higher than the right one. Two numbers $r<R$ between the lower and the upper slope at a point: go into the shade for one, then for the other, and the length shrinks by the factor $\frac rR$ each time. State the bound and prove one of the two shadows on the page. Then the theorem. From an increasing function make a measure, the growth over a set. Absolutely continuous says that this measure gives nothing to null sets. So it has a density, and small averages show that the density is the slope. Finite variation last: way and way minus position. The example $x^2\sin\frac1{x^2}$ has a slope everywhere and no finite variation.
+4. **How does a bent map move volume?** 4 atoms.
+   - *Answer:* Near each point it is almost linear, so it multiplies small volumes by the determinant of its derivative. Cut the domain into small cubes, and the errors vanish together. So an integral over the image is an integral over the domain with this factor. A measure can always be carried along a map. The factor appears only when the image is compared with the volume that is already there.
+   - *Opening:* Choose a random point in a round field like this. Choose a distance from the centre, evenly between 0 and the radius. Then choose a direction, evenly around the circle. Do this a thousand times and look at the points. They crowd in the middle. Half of them lie in the inner disc with half the radius, and this disc has only a quarter of the area. Each choice was fair. Why is the result not?
+   - *Afterwards the reader can* carry a measure along a map and calculate integrals for the image
+   - *Afterwards the reader can* change variables in an integral, and check that the map is one to one
+   - *Afterwards the reader can* find the density of a random point from the density of its coordinates
+   - *Afterwards the reader can* calculate volumes and integrals in polar coordinates, in any dimension
+   - *Afterwards the reader can* find a measure that a group of motions leaves alone
+   - *Needs* [What does a determinant do to volume?](#measure): A linear map multiplies volume by the absolute value of its determinant.
+   - *Needs* [What takes the place of the slope?](#best-linear): The derivative in several variables is the linear map that comes closest.
+   - *Needs* [What if one cuts the values and not the domain?](#limit-integral): From sets to simple functions to all functions.
+   - *Helped by* [How does a volume begin to change?](#best-linear): The first order change of a volume under a flow.
+   - *Helped by* [May one integrate in either order?](#limit-integral): Slices, here with radius and direction.
+   - *Helped by* [When has one measure a density for another?](#averages): Densities.
+   - *Leads to* [What do angles determine?](geometry.md#hyperbolic): Which area do the motions of the upper half plane leave alone? It is $\frac{dx\,dy}{y^2}$, and then angles determine areas.
+   - *Leads to* [What characterises it?](probability.md#gaussian-vectors): In polar coordinates the bell curve can be integrated at once.
+   - *Leads to* [How does one take the mean over infinitely many elements?](groups.md#compact-groups): Is there a volume on a group that no multiplication changes?
+   - *Leads to* [What is the space of lattices?](dynamics.md#lattices-flow): The space of all lattices has a volume, and it is finite.
+   - *Leads to* [Why does everything come back and yet look as if it did not?](physics.md#heat): The motion of a mechanical system does not change volume in the space of positions and velocities.
+   - *For the writer:* The crowded field carries the page. Rings of the same width get the same number of points, but the outer ones have more area. So the density for the area is $\frac1{2\pi r}$ for radius 1. Turn the question round: how must one choose the distance so that the field is filled evenly? Take the square root of an even choice. Separate the two steps, for this is where readers stumble. Carrying a measure along costs nothing, and the formula with the composition is a tautology for sets. The factor comes from comparing with the volume of the target. The heart is one small cube. If the derivative differs from that at the centre by at most $\varepsilon$ in the right sense, the image of the cube lies in a parallelepiped that is larger by the factor $(1+c\varepsilon)^n$. So the volume of the image is at most the integral of the determinant. Wrong turn: one expects to need the bound from below as well, with pictures of what is inside the image. No: apply the same inequality to the inverse map, and the two together leave no room. Join: a matrix with real entries and determinant 1 moves the upper half plane, and its factor is $|cz+d|^{-4}$, while the height is multiplied by $|cz+d|^{-2}$. So $\frac{dx\,dy}{y^2}$ does not change. Problem: x.ana.density.disc.
 
 ## One complex variable
 
@@ -704,7 +956,7 @@ The third channel.
    - *Needs, traced:* [What does a circle know about its inside?](#holomorphic)
 2. **What is the Gamma function?** 5 atoms.
 3. **Why has the zeta function a symmetry?** 3 atoms.
-   - *Needs, traced:* [What does smoothness do to coefficients?](#fourier-series) · [What are the three theorems?](#limit-integral) · [How is a sum compared with an integral?](#riemann-integral) · [Which areas can be calculated?](#riemann-integral)
+   - *Needs, traced:* [What does smoothness do to coefficients?](#fourier-series) · [What if one cuts the values and not the domain?](#limit-integral) · [How is a sum compared with an integral?](#riemann-integral) · [Which areas can be calculated?](#riemann-integral)
 4. **Can a holomorphic function be imitated by polynomials?** *(tangent)* 1 atoms.
    - *Needs, traced:* [What does complex differentiability say about directions?](#holomorphic) · [What happens near a hole?](#residues)
 5. **When do two paths continue a function to the same value?** 1 atoms.
@@ -732,7 +984,7 @@ The third channel.
 1. **How many zeros can a bounded function have?** 4 atoms.
    - *Needs, traced:* [What do functions with given zeros and poles look like?](#continuation) · [How rigid is such a function?](#holomorphic) · [What does a circle know about its inside?](#holomorphic) · [What are the three theorems?](#limit-integral)
 2. **How does a function in the disc factor?** 4 atoms.
-   - *Needs, traced:* [What do small averages say?](#averages) · [Are there enough continuous linear measurements?](#banach) · [What does convergence of laws mean?](probability.md#bell) · [What do functions with given zeros and poles look like?](#continuation) · [What can be built from waves?](#fourier-series) · [May one integrate in either order?](#limit-integral) · [What are the three theorems?](#limit-integral) · [How many zeros can a bounded function have?](#zeros)
+   - *Needs, traced:* [What do small averages say?](#averages) · [When has one measure a density for another?](#averages) · [Are there enough continuous linear measurements?](#banach) · [What does convergence of laws mean?](probability.md#bell) · [What do functions with given zeros and poles look like?](#continuation) · [What can be built from waves?](#fourier-series) · [May one integrate in either order?](#limit-integral) · [What fills the gaps between functions?](#limit-integral) · [What are the three theorems?](#limit-integral) · [How many zeros can a bounded function have?](#zeros)
 3. **What do boundary values allow?** *(tangent)* 7 atoms.
    - *Needs, traced:* [Are there enough continuous linear measurements?](#banach) · [What do functions with given zeros and poles look like?](#continuation) · [How rigid is such a function?](#holomorphic) · [How does a function in the disc factor?](#zeros) · [How many zeros can a bounded function have?](#zeros)
 4. **How much of an entire function do its zeros and its growth decide?** 1 atoms.
@@ -776,20 +1028,19 @@ Taking a function apart into frequencies.
 ### When does a Fourier series give the function back?
 
 1. **What does the partial sum see?** 4 atoms.
-   - *Needs, traced:* [Why do the coefficients determine the function?](#fourier-series) · [May one integrate in either order?](#limit-integral)
+   - *Needs, traced:* [Why do the coefficients determine the function?](#fourier-series) · [May one integrate in either order?](#limit-integral) · [What fills the gaps between functions?](#limit-integral)
 2. **What can go wrong?** 4 atoms.
    - *Needs, traced:* [What do small averages say?](#averages) · [When must a sequence of functions have a convergent subsequence?](topology.md#function-spaces) · [What are the three theorems?](#limit-integral)
 3. **What if most frequencies are missing?** *(tangent)* 3 atoms.
    - *Needs, traced:* [What does smoothness do to coefficients?](#fourier-series)
 4. **Does the series converge at almost every point?** 4 atoms.
-   - *Needs, traced:* [How is a product of sums bounded?](#inequalities-ana) · [May one integrate in either order?](#limit-integral) · [What are the three theorems?](#limit-integral) · [How does one operator bound follow from two others?](#multipliers)
+   - *Needs, traced:* [How is a product of sums bounded?](#inequalities-ana) · [What fills the gaps between functions?](#limit-integral) · [What are the three theorems?](#limit-integral) · [How does one operator bound follow from two others?](#multipliers)
 
 <a id="fourier-transform"></a>
 
 ### What becomes of the waves on the whole line?
 
 1. **How is a function recovered from its transform?** 5 atoms.
-   - *Needs, traced:* [May one integrate in either order?](#limit-integral)
 2. **What does summing over the integers connect?** 5 atoms.
    - *Needs, traced:* [Why do the coefficients determine the function?](#fourier-series) · [How is a function recovered from its transform?](#fourier-transform)
 3. **What is the same in every Fourier transform?** *(bridge)* 9 atoms.
@@ -800,7 +1051,7 @@ Taking a function apart into frequencies.
 ### Why can a function and its frequencies not both be concentrated?
 
 1. **What does it cost to be narrow?** 4 atoms.
-   - *Needs, traced:* [When is a function the integral of its derivative?](#averages) · [Which operators are almost finite?](#compact-operators) · [Why do the coefficients determine the function?](#fourier-series) · [How is a function recovered from its transform?](#fourier-transform) · [May one integrate in either order?](#limit-integral) · [Where does a scaling function come from?](#wavelets)
+   - *Needs, traced:* [When is a function the integral of its derivative?](#averages) · [Which operators are almost finite?](#compact-operators) · [Why do the coefficients determine the function?](#fourier-series) · [How is a function recovered from its transform?](#fourier-transform) · [What fills the gaps between functions?](#limit-integral) · [Where does a scaling function come from?](#wavelets)
 2. **What happens on a finite group?** *(bridge)* 4 atoms.
    - *Needs, traced:* [How is a determinant computed cleverly?](linear.md#determinant) · [What if a prime divides almost all coefficients?](rings.md#polynomials)
    - Joins: [What do its maps to the circle know about an abelian group?](groups.md#duality-ab)
@@ -819,11 +1070,11 @@ Taking a function apart into frequencies.
 ### Which operations on frequencies are bounded?
 
 1. **How does one operator bound follow from two others?** 7 atoms.
-   - *Needs, traced:* [What do small averages say?](#averages) · [May one integrate in either order?](#limit-integral) · [What are the three theorems?](#limit-integral) · [What do boundary values allow?](#zeros)
+   - *Needs, traced:* [What do small averages say?](#averages) · [What if one cuts the values and not the domain?](#limit-integral) · [What do boundary values allow?](#zeros)
 2. **What does the simplest singular integral do?** 3 atoms.
-   - *Needs, traced:* [What do small averages say?](#averages) · [How is a function recovered from its transform?](#fourier-transform) · [How is a product of sums bounded?](#inequalities-ana) · [May one integrate in either order?](#limit-integral) · [How does one operator bound follow from two others?](#multipliers)
+   - *Needs, traced:* [What do small averages say?](#averages) · [How is a function recovered from its transform?](#fourier-transform) · [How is a product of sums bounded?](#inequalities-ana) · [What fills the gaps between functions?](#limit-integral) · [How does one operator bound follow from two others?](#multipliers)
 3. **How are bilinear forms bounded?** *(tangent)* 6 atoms.
-   - *Needs, traced:* [How is a product of sums bounded?](#inequalities-ana) · [What does convexity give for nothing?](#inequalities-ana) · [May one integrate in either order?](#limit-integral) · [What does a determinant do to volume?](#measure) · [How does one operator bound follow from two others?](#multipliers)
+   - *Needs, traced:* [How does a bent map move volume?](#averages) · [How is a product of sums bounded?](#inequalities-ana) · [What does convexity give for nothing?](#inequalities-ana) · [May one integrate in either order?](#limit-integral) · [How does one operator bound follow from two others?](#multipliers)
 4. **How rough may a multiplier be?** 4 atoms.
    - *Needs, traced:* [How does one operator bound follow from two others?](#multipliers) · [What does the simplest singular integral do?](#multipliers)
 
@@ -859,7 +1110,7 @@ Linear algebra with limits.
 ### Which operators on a Hilbert space have enough eigenvectors?
 
 1. **Which operators are almost finite?** 4 atoms.
-   - *Needs, traced:* [Are there enough continuous linear measurements?](#banach) · [May one integrate in either order?](#limit-integral) · [What does the procedure of Gram and Schmidt give?](linear.md#nearest)
+   - *Needs, traced:* [Are there enough continuous linear measurements?](#banach) · [May one integrate in either order?](#limit-integral) · [What fills the gaps between functions?](#limit-integral) · [What does the procedure of Gram and Schmidt give?](linear.md#nearest)
 2. **What can be known about an operator by counting solutions?** 5 atoms.
    - *Needs, traced:* [Are there enough continuous linear measurements?](#banach) · [Which operators are almost finite?](#compact-operators) · [What does an invertible derivative give?](#implicit)
 3. **What does the index count?** *(tangent)* 6 atoms.
@@ -875,7 +1126,7 @@ Linear algebra with limits.
    - *Needs, traced:* [Why are products of compact spaces compact?](topology.md#compact) · [When must a sequence of functions have a convergent subsequence?](topology.md#function-spaces) · [Why is a spectrum never empty?](#spectral-ana)
 3. **What is a self-adjoint operator when it is not bounded?** 6 atoms.
 4. **What does the spectral theorem say for all of them?** 3 atoms.
-   - *Needs, traced:* [Are there enough continuous linear measurements?](#banach) · [Which operators are almost finite?](#compact-operators) · [Why do unitary motions come from self-adjoint operators?](#evolution) · [Why do the coefficients determine the function?](#fourier-series) · [May one integrate in either order?](#limit-integral) · [What is a self-adjoint operator when it is not bounded?](#spectral-ana)
+   - *Needs, traced:* [Are there enough continuous linear measurements?](#banach) · [Which operators are almost finite?](#compact-operators) · [Why do unitary motions come from self-adjoint operators?](#evolution) · [Why do the coefficients determine the function?](#fourier-series) · [What fills the gaps between functions?](#limit-integral) · [What is a self-adjoint operator when it is not bounded?](#spectral-ana)
 5. **In which fields can one measure size, take limits and solve all equations?** *(bridge)* 7 atoms.
    - Joins: [What does it mean to be near?](#nearness) · [When does an equation of degree two have a rational solution?](numbers.md#hasse) · [What does it cost to give a polynomial a root?](fields.md#adjoin)
 
@@ -916,13 +1167,13 @@ The delta: differential equations and best functions.
 
 1. **What is a distribution?** 5 atoms.
 2. **What does one point source solve?** 3 atoms.
-   - *Needs, traced:* [What is a distribution?](#distributions) · [What does the boundary know about the inside?](#heat-wave) · [What are the three theorems?](#limit-integral) · [What does a determinant do to volume?](#measure)
+   - *Needs, traced:* [How does a bent map move volume?](#averages) · [What is a distribution?](#distributions) · [What does the boundary know about the inside?](#heat-wave) · [What are the three theorems?](#limit-integral)
 3. **What is a weak derivative worth?** 4 atoms.
    - *Needs, traced:* [What is a distribution?](#distributions) · [How is a product of sums bounded?](#inequalities-ana) · [Why the ball?](geometry.md#isoperimetric)
 4. **When does a weak solution exist?** 3 atoms.
-   - *Needs, traced:* [Are there enough continuous linear measurements?](#banach) · [Which operators are almost finite?](#compact-operators) · [When does repeating a step lead to a solution?](#contraction) · [What is a distribution?](#distributions) · [What is a weak derivative worth?](#distributions) · [When must a sequence of functions have a convergent subsequence?](topology.md#function-spaces)
+   - *Needs, traced:* [When has one measure a density for another?](#averages) · [Which operators are almost finite?](#compact-operators) · [When does repeating a step lead to a solution?](#contraction) · [What is a distribution?](#distributions) · [What is a weak derivative worth?](#distributions) · [When must a sequence of functions have a convergent subsequence?](topology.md#function-spaces)
 5. **Why are some solutions smoother than anyone asked?** 4 atoms.
-   - *Needs, traced:* [What do small averages say?](#averages) · [What is a distribution?](#distributions) · [When must a sequence of functions have a convergent subsequence?](topology.md#function-spaces) · [What does the boundary know about the inside?](#heat-wave) · [What does a determinant do to volume?](#measure)
+   - *Needs, traced:* [How does a bent map move volume?](#averages) · [What do small averages say?](#averages) · [What is a distribution?](#distributions) · [When must a sequence of functions have a convergent subsequence?](topology.md#function-spaces) · [What does the boundary know about the inside?](#heat-wave)
 
 <a id="evolution"></a>
 

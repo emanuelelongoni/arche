@@ -1989,3 +1989,49 @@ A cabinet of specimens. Each reading is one group seen from every side the tree 
    - *Needs, traced:* [Why do all the cosets of a subgroup have the same size?](#fibres) · [What does the cube show?](#larger-specimens)
 5. **What does the plane with seven points show?** 5 atoms.
    - *Needs, traced:* [Why do all the cosets of a subgroup have the same size?](#fibres) · [What does a prime see of a group action?](#fixed-points) · [What does a group learn by conjugating itself?](#fixed-points) · [How does the group act on lines?](#gl) · [How many invertible matrices are there?](#gl) · [What do transvections generate?](#gl) · [Which groups hide between $S_4$ and $\mathrm{GL}_2(3)$?](#larger-specimens) · [Why do two kinds of matrices give the same group of $168$ elements?](#no-simple-order) · [What is the largest group that obeys given relations?](#presentations) · [How is normality tested without testing everything?](#quotient-group)
+
+## Groups one can move in smoothly
+
+Closed groups of matrices, what they know at the identity, and why the compact ones behave like finite groups.
+
+<a id="at-the-identity"></a>
+
+### How much of a smooth group is visible at the identity?
+
+1. **How does a group come out of its velocities?** 3 atoms.
+   - *Needs, traced:* [How does a group of matrices become a vector space?](algebra.md#bracket) · [How is a linear law of change solved?](linear.md#exponential) · [What does an invertible derivative give?](analysis.md#implicit) · [Which complex operators have an orthonormal basis of eigenvectors?](linear.md#spectral)
+2. **When are two groups the same near the identity and yet different?** 1 atoms.
+   - *Missing, statement:* A homomorphism between the Lie algebras of two closed groups of matrices comes from a homomorphism of the groups if the first one is connected and simply connected. The covering of SO(3) by SU(2) shows why the hypothesis is needed.
+3. **Which subgroups does the Lie algebra see?** 0 atoms.
+   - *Missing, statement:* The connected Lie subgroups of a Lie group correspond to the subalgebras of its Lie algebra. Rests on the theorem of Frobenius on fields of planes.
+
+<a id="compact-groups"></a>
+
+### Why do compact groups behave like finite ones?
+
+1. **How does one take the mean over infinitely many elements?** 2 atoms.
+   - *Needs, traced:* [When must a sequence of functions have a convergent subsequence?](topology.md#function-spaces)
+2. **What are the pure waves on a group?** 4 atoms.
+   - *Needs, traced:* [How does one take the mean over infinitely many elements?](#compact-groups) · [Which operators are almost finite?](analysis.md#compact-operators) · [Why do the coefficients determine the function?](analysis.md#fourier-series) · [When must a sequence of functions have a convergent subsequence?](topology.md#function-spaces) · [What does Schur's lemma say of a ring?](rings.md#semisimple)
+3. **Which representations has the group SU(2)?** 1 atoms.
+   - *Needs, traced:* [How does one take the mean over infinitely many elements?](#compact-groups) · [What are the pure waves on a group?](#compact-groups) · [Why do the coefficients determine the function?](analysis.md#fourier-series) · [What does a determinant do to volume?](analysis.md#measure) · [Which complex operators have an orthonormal basis of eigenvectors?](linear.md#spectral)
+
+<a id="maximal-tori"></a>
+
+### What does a compact group look like from its largest torus?
+
+1. **Why does every element turn about some axis?** 1 atoms.
+   - *Needs, traced:* [What do commuting operators share?](linear.md#several)
+   - *Missing, statement:* In a compact connected Lie group every element lies in a maximal torus, and all maximal tori are conjugate. The spectral theorem for unitary matrices is the first case.
+2. **What does the torus remember of a representation?** 1 atoms.
+   - *Needs, traced:* [Which mirrors can meet?](#reflections)
+   - *Missing, statement:* Weyl's integration formula for the unitary groups. It turns characters into symmetric functions.
+
+<a id="polynomial-groups"></a>
+
+### What do polynomial equations force on a group they define?
+
+1. **Can every element be split into a semisimple and a unipotent part?** 0 atoms.
+   - *Missing, statement:* The Jordan decomposition in a linear algebraic group over an algebraically closed field stays inside the group and is respected by homomorphisms. The first theorem that uses the equations and not only the matrices.
+2. **Why has a connected solvable group a fixed point?** 1 atoms.
+   - *Missing, statement:* Borel's fixed point theorem: a connected solvable linear algebraic group over an algebraically closed field has a fixed point on every nonempty projective variety on which it acts. It generalises the common eigenvector and gives the conjugacy of Borel subgroups.

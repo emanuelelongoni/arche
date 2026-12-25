@@ -12,7 +12,7 @@ body: |-
 
   *The argument*
 
-  *Step 1.* The sets that contain some $E_n$ form a uniformity with the topology of the progressions. If $n$ and $m$ are given, $E_{nm}\subseteq E_n\cap E_m$. Each $E_n$ is an equivalence relation, so $E_n^{-1}=E_n$ and $E_n\circ E_n=E_n$. The set $E_n[a]$ is the progression of all integers that differ from $a$ by a multiple of $n$. These progressions are the local base at $a$ for the topology of the progressions.
+  *Step 1.* The sets that contain some $E_n$ form a uniformity with the topology of the progressions. If $n$ and $m$ are given, $E_{nm}\subseteq E_n\cap E_m$. Each $E_n$ is an equivalence relation, so $E_n^{-1}=E_n$ and $E_n\circ E_n=E_n$. The set $E_n[a]$ is the progression of all integers that differ from $a$ by a multiple of $n$. These progressions are a local base at $a$ for the topology of the progressions. So in both topologies a set is open exactly if it contains a progression around each of its points.
 
   *Step 2.* The sequence $(s_n)$ is a Cauchy sequence. Let $k\ge1$. For $m>n\ge k$ the number $s_m-s_n=(n+1)!+\dots+m!$ is divisible by $k$, because each term is.
 
@@ -46,3 +46,10 @@ steps:
   output: The sequence $(s_n)$ is a Cauchy sequence.
 - id: s3
   output: The sequence does not converge to an integer.
+lean:
+  path: lean/Arche/Lessons/First/W4Topology/SumOfFactorials.lean
+  declaration: Arche.Lessons.First.W4Topology.SumOfFactorials.factorials
+  scope: 'All three parts: the sets that contain some E_n are the entourages of a uniformity on ℤ, and its topology
+    is the one with the arithmetic progressions as a base; the sums s_n form a Cauchy sequence; they converge to
+    no integer. The two cases L ≥ 0 and L < 0 are those of the prose, with the bound s_(k-1) ≤ k! - (k-1)!; the
+    sequence is indexed from s_0 = 0, which changes nothing.'

@@ -17,17 +17,17 @@ source:
   original: true
 references: []
 requires:
-- atom: top.filters.group-uniformity
-  capability: read
-  reason: The integers with this topology are a topological group.
 - atom: top.nearness.eg-progressions
   capability: read
   reason: Know the topology of the arithmetic progressions.
+- atom: top.filters.uniformity
+  capability: read
+  reason: Check the rules for entourages.
 - atom: top.filters.complete
   capability: read
   reason: Know Cauchy sequences in a uniform space.
 exercises:
-- atom: top.filters.group-uniformity
+- atom: top.filters.uniformity
   capability: apply
 - atom: top.filters.complete
   capability: apply

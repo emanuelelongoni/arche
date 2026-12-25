@@ -3,8 +3,8 @@ kind: statement
 cluster: top-filters
 status: draft
 title: Filters that decide everything
-gist: The largest proper filters are those that decide every set, and every proper filter is what the ultrafilters
-  above it have in common.
+gist: The proper filters that cannot be enlarged are those that decide every set, and every proper filter is what
+  the ultrafilters above it have in common.
 body: |-
   (a) Let $\mathcal U$ be a proper filter on a set $X$. The following are equivalent.
 
@@ -24,7 +24,8 @@ references: []
 requires:
 - atom: top.compact.ultrafilter
   capability: read
-  reason: Know ultrafilters and that every family without a finite contradiction lies in one.
+  reason: Know ultrafilters and that every family in which finitely many sets always have a common point lies in
+    one.
 - atom: top.filters.base
   capability: read
   reason: Part (c) is about images of filters.

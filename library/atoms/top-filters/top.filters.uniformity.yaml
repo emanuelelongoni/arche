@@ -20,11 +20,11 @@ body: |-
 
   *What the rules are for*
 
-  In a metric space the sets $E_r=\{(x,y):d(x,y)<r\}$ with $r>0$ generate a uniformity. The rules replace $d(x,x)=0$, the symmetry of the distance, and the triangle inequality in the form "half of $r$ twice".
+  In a nonempty metric space the sets $E_r=\{(x,y):d(x,y)<r\}$ with $r>0$ generate a uniformity. The rules replace $d(x,x)=0$, the symmetry of the distance, and the triangle inequality in the form "half of $r$ twice".
 
   *The topology*
 
-  For $x\in X$ let $E[x]=\{y:(x,y)\in E\}$. A set $U\subseteq X$ is *open* if for every $x\in U$ there is an entourage $E$ with $E[x]\subseteq U$.
+  For $x\in X$ let $E[x]=\{y:(x,y)\in E\}$. A set $U\subseteq X$ is *open* if for every $x\in U$ there is an entourage $E$ with $E[x]\subseteq U$. These sets form a topology by [[top.filters.uniform-topology]].
 
   *Uniformly continuous maps*
 
@@ -34,6 +34,9 @@ source:
   original: true
 references: []
 requires:
+- atom: top.filters.base
+  capability: read
+  reason: Know what a filter base generates.
 - atom: top.net.filter
   capability: read
   reason: A uniformity is a filter of sets of pairs.

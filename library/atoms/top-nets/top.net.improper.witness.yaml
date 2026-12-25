@@ -16,18 +16,18 @@ refutes: top.net.improper
 requires:
 - atom: top.net.filter
   capability: apply
-  reason: All possible required members are present.
+  reason: The family of all subsets is a filter.
 - atom: top.net.marks
   capability: apply
-  reason: Both comparisons constrain the marked point.
+  reason: A later pair has a smaller set.
 - atom: top.net.stages
   capability: apply
-  reason: Contradict existence of a common upper bound.
+  reason: In a directed set two elements have a common upper bound.
 steps:
 - id: list
-  output: Both singleton patches occur.
+  output: Both sets with one element give a pair.
 - id: clash
-  output: No shared mark can follow them.
+  output: No pair is a common upper bound of these two.
   after:
   - list
 lean:

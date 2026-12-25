@@ -16,7 +16,7 @@ body: |-
 
   *Step 2.* If $x_n\to x$, then $\lim_{\mathcal U}x_n=x$. For $\varepsilon>0$ the set $\{n:|x_n-x|<\varepsilon\}$ has a finite complement. The complement is not in $\mathcal U$, so the set is.
 
-  *Step 3.* The limit respects sums and products. Let $x_n$ and $y_n$ lie in $[-M,M]$ with the limits $L$ and $L'$. Let $\varepsilon>0$. The set of all $n$ with $|x_n-L|<\varepsilon$ and $|y_n-L'|<\varepsilon$ belongs to $\mathcal U$. For these $n$ we have $|x_n+y_n-L-L'|<2\varepsilon$ and $|x_ny_n-LL'|\le|x_n||y_n-L'|+|L'||x_n-L|\le2M\varepsilon$. Since $\varepsilon$ is arbitrary and larger sets belong to $\mathcal U$ too, $L+L'$ and $LL'$ are the limits.
+  *Step 3.* The limit respects sums and products. Let $x_n$ and $y_n$ lie in $[-M,M]$ with the limits $L$ and $L'$, which lie in $[-M,M]$ too. Let $\varepsilon>0$. The set of all $n$ with $|x_n-L|<\varepsilon$ and $|y_n-L'|<\varepsilon$ belongs to $\mathcal U$. For these $n$ we have $|x_n+y_n-L-L'|<2\varepsilon$ and $|x_ny_n-LL'|\le|x_n||y_n-L'|+|L'||x_n-L|\le2M\varepsilon$. Since $\varepsilon$ is arbitrary and larger sets belong to $\mathcal U$ too, $L+L'$ and $LL'$ are the limits.
 
   *Step 4.* For the sequence $0,1,0,1,\dots$ we have $x_n+x_{n+1}=1$ for all $n$. If both limits were equal to $L$, then $2L=1$ by Step 3. But $x_n^2=x_n$, so $L^2=L$ and $L$ is $0$ or $1$. This is a contradiction. $\blacksquare$
 source:
@@ -48,3 +48,10 @@ steps:
   output: The limit respects sums and products.
 - id: s4
   output: For the sequence $0,1,0,1,\dots$ we have $x_n+x_{n+1}=1$ for all $n$.
+lean:
+  path: lean/Arche/Lessons/First/W4Topology/UltrafilterLimits.lean
+  declaration: Arche.Lessons.First.W4Topology.UltrafilterLimits.ultralimit
+  scope: Parts (a), (b) and (c) for every ultrafilter on the natural numbers without finite members, by the image
+    in the interval [-M,M] and the sequence 0,1,0,1,…. The estimate for products is the one of the prose; compactness
+    of the interval is taken from Mathlib. In addition it is proved that such ultrafilters exist, which the text
+    does not say.

@@ -12,7 +12,7 @@ body: |-
 
   *Step 2.* Part (a) holds. If $x\in\overline A$, each $V_n$ meets $A$. Choose $x_n\in V_n\cap A$. By Step 1 $x_n\to x$. Conversely, if $x_n\to x$ with $x_n\in A$, every open set around $x$ contains some $x_n$, so it meets $A$.
 
-  *Step 3.* Part (b) holds. If $f$ is continuous at $x$ and $x_n\to x$, let $V$ be an open set around $f(x)$. Then $f^{-1}(V)$ is a neighbourhood of $x$, so it contains $x_n$ for all large $n$. Conversely suppose that $f$ is not continuous at $x$. There is an open set $V$ around $f(x)$ such that $f^{-1}(V)$ contains no $V_n$. Choose $x_n\in V_n$ with $f(x_n)\notin V$. By Step 1 $x_n\to x$, but $f(x_n)$ does not converge to $f(x)$.
+  *Step 3.* Part (b) holds. If $f$ is continuous at $x$ and $x_n\to x$, let $V$ be an open set around $f(x)$. Then $f^{-1}(V)$ is a neighbourhood of $x$, so it contains $x_n$ for all large $n$. Conversely suppose that $f$ is not continuous at $x$. There is an open set $V$ around $f(x)$ such that $f^{-1}(V)$ is not a neighbourhood of $x$. So it contains no $V_n$. Choose $x_n\in V_n$ with $f(x_n)\notin V$. By Step 1 $x_n\to x$, but $f(x_n)$ does not converge to $f(x)$.
 
   *Step 4.* Part (c) holds. A set is closed exactly if it is equal to its closure. By Step 2 the closure consists of the limits of sequences of points of $A$. $\blacksquare$
 source:
@@ -54,3 +54,10 @@ hypotheses:
 - hypothesis: X is first countable
   used_in:
   - s1
+lean:
+  path: lean/Arche/Lessons/First/W4Topology/SequencesSuffice.lean
+  declaration: Arche.Lessons.First.W4Topology.SequencesSuffice.first_countable
+  scope: 'All three parts, in the four steps of the prose: the decreasing local base from a listed countable one,
+    then the closure, continuity at a point and closed sets. A local base, first countability, convergence and continuity
+    at a point are defined as in the library, without Mathlib''s filters. The space Y in (b) is any topological
+    space.'

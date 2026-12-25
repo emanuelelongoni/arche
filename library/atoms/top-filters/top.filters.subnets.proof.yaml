@@ -7,7 +7,7 @@ gist: The stages of the subnet are the pairs of a stage and a neighbourhood that
 body: |-
   *The argument*
 
-  *Step 1.* Let $x$ be a cluster point. Let $J$ be the set of all pairs $(i,U)$ where $U$ is an open set around $x$ and $x_i\in U$. Let $(i,U)\le(j,V)$ if $i\le j$ and $V\subseteq U$. Then $J$ is directed, and $\varphi(i,U)=i$ gives a subnet. The set $J$ contains $(i,X)$ for every $i\in I$, so it is not empty. Given $(i,U)$ and $(j,V)$, there is $k$ with $k\ge i$ and $k\ge j$. Since $x$ is a cluster point, there is $l\ge k$ with $x_l\in U\cap V$. Then $(l,U\cap V)$ is a common upper bound. The function $\varphi$ is nondecreasing, and $i\le\varphi(i,X)$ for each $i$.
+  *Step 1.* If $x$ is a cluster point, the pairs $(i,U)$ of a stage and an open set around $x$ with $x_i\in U$ form a directed set $J$, and $\varphi(i,U)=i$ gives a subnet. Here $(i,U)\le(j,V)$ means that $i\le j$ and $V\subseteq U$. This relation is reflexive and transitive. The set $J$ contains $(i,X)$ for every $i\in I$, so it is not empty. Given $(i,U)$ and $(j,V)$, there is $k$ with $k\ge i$ and $k\ge j$. Since $x$ is a cluster point, there is $l\ge k$ with $x_l\in U\cap V$. Then $(l,U\cap V)$ is a common upper bound. The function $\varphi$ is nondecreasing, and $i\le\varphi(i,X)$ for each $i$.
 
   *Step 2.* This subnet converges to $x$. Let $U$ be an open set around $x$. There is some $i$ with $x_i\in U$, so $(i,U)\in J$. For $(j,V)\ge(i,U)$ we have $x_j\in V\subseteq U$.
 
@@ -29,7 +29,8 @@ parts:
   title: The argument
 steps:
 - id: s1
-  output: Let $x$ be a cluster point.
+  output: If $x$ is a cluster point, the pairs $(i,U)$ of a stage and an open set around $x$ with $x_i\in U$ form
+    a directed set $J$, and $\varphi(i,U)=i$ gives a subnet.
   title: The stages of the subnet
 - id: s2
   output: This subnet converges to $x$.
@@ -39,3 +40,9 @@ steps:
 - id: s3
   output: If a subnet $(x_{\varphi(j)})_{j\in J}$ converges to $x$, then $x$ is a cluster point.
   title: From a subnet to a cluster point
+lean:
+  path: lean/Arche/Lessons/First/W4Topology/Subnets.lean
+  declaration: Arche.Lessons.First.W4Topology.Subnets.subnets
+  scope: The equivalence for every net in every space, in the three steps of the prose, with the pairs (i, U) as
+    stages of the subnet. The subnet that is found has stages in the larger of the universes of I and X; a given
+    subnet may have stages in any universe.

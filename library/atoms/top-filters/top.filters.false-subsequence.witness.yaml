@@ -11,17 +11,23 @@ body: |-
 
   *Where the argument breaks*
 
-  On the line one finds a subsequence by halving intervals. Around a cluster point $x$ one would choose $x_{n_k}$ in the $k$-th neighbourhood of a countable local base. Here $x$ has no countable local base.
+  On a closed bounded interval one finds a subsequence by halving intervals. In general let $x$ be a cluster point with a countable local base, which one may take decreasing. Then one can choose $n_1<n_2<\cdots$ such that $x_{n_k}$ lies in the $k$-th set of the base, and this subsequence converges to $x$. So here the cluster points of the sequence have no countable local base.
 
   *What is true*
 
-  By [[top.filters.compact-tests]] every sequence in a compact space has a cluster point and a convergent subnet. In a compact first countable space and in a compact metric space it has a convergent subsequence.
+  By [[top.filters.compact-tests]] every sequence in a compact space has a cluster point and a convergent subnet. In a compact first countable space it has a convergent subsequence, by the choice just described. Metric spaces are first countable, so this includes [[top.compact.three-forms]], (a) implies (b).
 source:
   path: docs/commissions/first-words/README.md
   original: true
 references: []
 refutes: top.filters.false-subsequence
 requires:
+- atom: top.filters.cluster
+  capability: read
+  reason: Cluster points of sequences exist in every compact space.
+- atom: top.base.lists
+  capability: read
+  reason: Know what a countable local base is.
 - atom: top.filters.false-subsequence
   capability: read
   reason: Find a compact space with many coordinates.
@@ -34,8 +40,20 @@ requires:
 - atom: top.filters.compact-tests
   capability: state
   reason: Know what a compact space gives for a sequence.
+relations:
+- relation: contrasts-with
+  target: top.compact.three-forms
+  reason: In compact metric spaces the claim is true.
 parts:
 - id: where-the-argument-breaks
   title: Where the argument breaks
 - id: what-is-true
   title: What is true
+lean:
+  path: lean/Arche/Lessons/First/W4Topology/ManyCoordinates.lean
+  declaration: Arche.Lessons.First.W4Topology.ManyCoordinates.false_subsequence
+  scope: 'The product is compact in the sense of finite subcoverings, with Tychonoff''s theorem taken from Mathlib,
+    and no subsequence of the given sequence converges, by the alternating coordinate of the prose; indices start
+    at 0. Also proved: the sequence has a cluster point and no cluster point of it has a countable local base; in
+    every compact space a sequence has a cluster point and a convergent subnet, and a convergent subsequence if
+    the space is first countable or metric. The remark on halving intervals is not formalised.'

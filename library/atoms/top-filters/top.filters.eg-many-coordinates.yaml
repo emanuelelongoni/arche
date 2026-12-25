@@ -6,18 +6,24 @@ title: A limit that no sequence reaches
 gist: In a product of uncountably many two-point spaces a point can be close to a set although no sequence of the
   set converges to it.
 body: |-
-  Let $X$ be the product of copies of the discrete space $\{0,1\}$, one for each real number $t$. Its points are the functions $x:\mathbb R\to\{0,1\}$. Let $A$ be the set of all $x$ with $x(t)=1$ for at most countably many $t$. Let $u$ be the function that is constantly $1$. It does not lie in $A$.
+  Let $X$ be the product of copies of the discrete space $\{0,1\}$, one for each real number $t$. Its points are the functions $x:\mathbb R\to\{0,1\}$. Let $A$ be the set of all $x$ with $x(t)=1$ for at most countably many $t$. Let $u$ be the function that is constantly $1$. It does not lie in $A$, because $\mathbb R$ is uncountable.
 
-  *The point $u$ lies in the closure of $A$.* Every open set around $u$ contains a set that restricts only finitely many coordinates, say $t_1,\dots,t_n$. The function that is $1$ at $t_1,\dots,t_n$ and $0$ elsewhere lies in this set and in $A$.
+  *The point $u$ lies in the closure of $A$.* Every open set around $u$ contains a product of open sets that contains $u$ and restricts only finitely many coordinates, say $t_1,\dots,t_n$. The function that is $1$ at $t_1,\dots,t_n$ and $0$ elsewhere lies in this set and in $A$.
 
   *No sequence in $A$ converges to $u$.* Let $x_n\in A$ and $x_n\to x$. For each $n$ let $T_n$ be the countable set of all $t$ with $x_n(t)=1$. The union $T$ of the $T_n$ is countable. For $t\notin T$ we have $x_n(t)=0$ for all $n$, and so $x(t)=0$. Hence $x\in A$, and $x\ne u$.
 
-  So $A$ contains the limits of all its convergent sequences and is not closed. By [[top.filters.first-countable]] the space $X$ is not first countable.
+  So $A$ contains the limits of all its convergent sequences and is not closed. By [[top.filters.first-countable]] (c) the space $X$ is not first countable.
 source:
   path: docs/commissions/first-words/README.md
   original: true
 references: []
 requires:
+- atom: top.trace.interval-uncountable
+  capability: recognise
+  reason: The set of all real numbers is not countable, so the constant 1 is not in the set.
+- atom: top.filters.first-countable
+  capability: apply
+  reason: By part (c) a set with all limits of its sequences would be closed.
 - atom: top.built.product-map
   capability: apply
   reason: An open set around a point contains one that restricts finitely many coordinates, and convergence is tested
@@ -29,3 +35,10 @@ relations:
 - relation: illuminates
   target: top.filters.false-sequences-suffice
   reason: Here the space is a Hausdorff space and arises naturally.
+lean:
+  path: lean/Arche/Lessons/First/W4Topology/ManyCoordinates.lean
+  declaration: Arche.Lessons.First.W4Topology.ManyCoordinates.many_coordinates
+  scope: 'All claims: the point u is not in A and lies in its closure, limits of sequences of A lie in A and differ
+    from u, A is not closed, and X is not first countable. The steps are those of the prose, with the base of boxes
+    and the convergence of coordinates from the certificate of top.built.product-map.proof. That X is a Hausdorff
+    space, which the atom says in a relation, is proved too.'

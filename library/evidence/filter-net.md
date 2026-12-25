@@ -178,3 +178,9 @@ this exercise block as mapped. It gives no completion verdict.
 These are writer checks. Independent mathematical, source and teaching
 review and owner acceptance remain open. No new issue, assignment
 change or release is implied by the proposed continuation.
+
+On 25 Dec 2026 Opus 5.6 rewrote the definitions, statements and proofs on nets
+and filters in full sentences, and an Opus 5.6 subagent compared them with the
+Lean declarations. The Lean source is unchanged. `tests/filter_net.lean` passed
+again with the import of `Arche.Lessons.FilterNet` in place of its imports,
+because `Arche` was not built that day.

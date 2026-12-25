@@ -17,20 +17,20 @@ proves: top.net.directed
 requires:
 - atom: top.net.marks
   capability: apply
-  reason: At compare reverse the inclusion chain. At bound attach a point to the intersection.
+  reason: Compare pairs by the reversed inclusion of their sets.
 - atom: top.net.filter
   capability: apply
-  reason: At start use nonemptiness and upward closure. At bound use binary intersection. Both stages need properness.
+  reason: The whole set and intersections belong to the filter, and properness gives them points.
 - atom: top.net.stages
   capability: apply
-  reason: At bound check both comparisons in the preorder.
+  reason: Check the conditions for a directed set.
 steps:
 - id: compare
-  output: A later patch is smaller.
+  output: The relation is reflexive and transitive.
 - id: start
-  output: X admits a mark.
+  output: There is at least one pair.
 - id: bound
-  output: A marked intersection follows both stages.
+  output: Two pairs have a common upper bound, made with a point of the intersection.
   after:
   - compare
 lean:

@@ -14,7 +14,7 @@ body: |-
 
   *Step 3.* Part (b) holds. Let $f:X\to Y$ be uniformly continuous and $x\in X$. A neighbourhood of $f(x)$ has the form $E[f(x)]$. Let $E'=\{(z,z'):(f(z),f(z'))\in E\}$. This is an entourage, and $f$ maps $E'[x]$ into $E[f(x)]$. So $f$ is continuous at $x$.
 
-  *Step 4.* Part (c) holds. We have $E_r\cap E_s=E_{\min(r,s)}$, and no $E_r$ is empty. So these sets form a filter base. The three rules follow from $d(x,x)=0$, $E_r^{-1}=E_r$ and $E_{r/2}\circ E_{r/2}\subseteq E_r$. The set $E_r[x]$ is the ball $B(x,r)$, so the open sets are the same. The set $\{(x,x'):(f(x),f(x'))\in E\}$ is an entourage for every entourage $E$ of $Y$ exactly if this holds for the sets $E=E_\varepsilon$, and it says that this set contains some $E_\delta$. $\blacksquare$
+  *Step 4.* Part (c) holds. We have $E_r\cap E_s=E_{\min(r,s)}$, and no $E_r$ is empty. So these sets form a filter base. The three rules follow from $d(x,x)=0$, $E_r^{-1}=E_r$ and $E_{r/2}\circ E_{r/2}\subseteq E_r$, and they pass to every larger set. The set $E_r[x]$ is the ball $B(x,r)$, so the open sets are the same. For uniform continuity it is enough to consider the entourages $E_\varepsilon$ of the target, since every entourage contains one of them. The condition says that $\{(x,x'):d(f(x),f(x'))<\varepsilon\}$ contains some $E_\delta$. $\blacksquare$
 source:
   path: docs/commissions/first-words/README.md
   original: true
@@ -47,3 +47,9 @@ steps:
 - id: s4
   output: Part (c) holds.
   title: Metric spaces
+lean:
+  path: lean/Arche/Lessons/First/W4Topology/Uniformities.lean
+  declaration: Arche.Lessons.First.W4Topology.Uniformities.uniform_topology
+  scope: Parts (a), (b) and (c) along the four steps. A uniformity is written out from the definition as a filter
+    on X × X with the three rules; Mathlib's uniform spaces are not used. Part (c) is stated for a distance function
+    with the axioms of a metric on a nonempty set, and its topology is compared with the one built from balls.

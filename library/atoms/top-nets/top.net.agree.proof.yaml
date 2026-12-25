@@ -16,18 +16,17 @@ proves: top.net.agree
 requires:
 - atom: top.net.limits
   capability: apply
-  reason: In both directions test each open containing x.
-- atom: top.net.outward.proof
+  reason: Convergence of a net is defined by its record.
+- atom: top.net.recover
   capability: apply
-  reason: From π convergence use E(π) ⊆ F.
-- atom: top.net.inward.proof
-  capability: apply
-  reason: From F convergence use F ⊆ E(π).
+  reason: The record of the net is the given filter.
 steps:
 - id: net
-  output: Every open neighbourhood lies in F.
+  output: The record of the net is the filter.
 - id: filter
-  output: Conversely every open neighbourhood is recorded.
+  output: So both conditions of convergence speak of the same family of sets.
+  after:
+  - net
 lean:
   path: lean/Arche/Lessons/FilterNet.lean
   declaration: Arche.FilterNet.convergence

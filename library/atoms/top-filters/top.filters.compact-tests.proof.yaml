@@ -3,8 +3,8 @@ kind: proof
 cluster: top-filters
 status: draft
 title: Around the circle
-gist: An ultrafilter above a filter gives a cluster point, and a covering without a finite part gives a net without
-  one.
+gist: An ultrafilter above a filter gives a cluster point, and a covering of which no finite part covers the space
+  gives a net without a cluster point.
 body: |-
   *The argument*
 
@@ -16,7 +16,7 @@ body: |-
 
   *Step 4.* (d) and (e) are equivalent. This is [[top.filters.subnets]].
 
-  *Step 5.* (d) implies (a). Let $\mathcal C$ be a family of open sets with the union $X$, and suppose that no finite part of it has the union $X$. Take the finite parts $E\subseteq\mathcal C$ as stages, ordered by inclusion, and choose for each $E$ a point $x_E$ that lies in no member of $E$. Let $x$ be a cluster point of this net. It lies in some $U\in\mathcal C$. There is a stage $E$ that contains $U$ with $x_E\in U$. But $x_E$ lies in no member of $E$, a contradiction. $\blacksquare$
+  *Step 5.* (d) implies (a). Let $\mathcal C$ be a family of open sets with the union $X$, and suppose that no finite part of it has the union $X$. Take the finite parts $E\subseteq\mathcal C$ as stages, ordered by inclusion. The empty family is one, and the union of two is one, so they form a directed set. Choose for each $E$ a point $x_E$ that lies in no member of $E$. Let $x$ be a cluster point of this net. It lies in some $U\in\mathcal C$. There is a stage $E$ that contains $U$ with $x_E\in U$. But $x_E$ lies in no member of $E$, a contradiction. $\blacksquare$
 source:
   path: docs/commissions/first-words/README.md
   original: true
@@ -51,3 +51,10 @@ steps:
 - id: s5
   output: (d) implies (a).
   title: From nets to coverings
+lean:
+  path: lean/Arche/Lessons/First/W4Topology/CompactByNets.lean
+  declaration: Arche.Lessons.First.W4Topology.CompactByNets.compact_tests
+  scope: The equivalence of (a) to (e) along the five steps of the prose, with stages in the universe of X; moreover
+    (d) and (e) hold in a compact space for nets with stages in any universe, and (e) implies compactness also if
+    the subnets have stages in any universe. The equivalence of (a) and (b) and the ultrafilter above a proper filter
+    are taken from the certificate of top.compact.ultrafilter.proof, as the prose cites them.

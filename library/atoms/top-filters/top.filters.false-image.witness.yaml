@@ -13,7 +13,7 @@ body: |-
 
   *What is true*
 
-  For a proper filter the images form a filter base, and it generates $f_*\mathcal F$, by [[top.filters.bases]] (c). If $f$ is surjective, the images form a filter.
+  For a proper filter the images form a filter base, and it generates $f_*\mathcal F$, by [[top.filters.bases]] (c). If $f$ is surjective, the images form a filter, since then $V=f(f^{-1}(V))$, and the images are exactly the members of $f_*\mathcal F$.
 source:
   path: docs/commissions/first-words/README.md
   original: true
@@ -31,3 +31,10 @@ parts:
   title: Where the argument breaks
 - id: what-is-true
   title: What is true
+lean:
+  path: lean/Arche/Lessons/First/W4Topology/FilterBases.lean
+  declaration: Arche.Lessons.First.W4Topology.FilterBases.false_image
+  scope: 'The refuted claim quantifies over all functions between types and all filters, proper or not. The witness
+    is the function from {0} to {0,1} with the value 0 and the filter {{0}}. Also proved: f(f⁻¹(V)) is the part
+    of V that f reaches, the images of the sets of a proper filter are a filter base that generates the image filter,
+    and for a surjective function the images form a filter.'

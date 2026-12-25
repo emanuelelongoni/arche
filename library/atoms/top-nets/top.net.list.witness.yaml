@@ -17,23 +17,23 @@ refutes: top.net.list
 requires:
 - atom: top.net.filter
   capability: apply
-  reason: Check {X} by nonemptiness and the two closure laws.
+  reason: Check the rules for the family with one member.
 - atom: top.net.record
   capability: apply
-  reason: Use zero for the start.
+  reason: All values are taken from the first stage on.
 - atom: top.base.sizes
   capability: apply
-  reason: At range a natural-number list has countable image.
+  reason: The set of values of a sequence is countable.
 - atom: top.base.many.proof
   capability: apply
-  reason: At clash use the flipped diagonal to rule out enumeration of all signals.
+  reason: The set of all sequences of zeros and ones is not countable.
 steps:
 - id: whole
-  output: List just X.
+  output: The family with the only member X is a proper filter.
 - id: range
-  output: The sequence promises its countable range.
+  output: The record of a sequence contains the countable set of its values.
 - id: clash
-  output: The only allowed entry is uncountable.
+  output: This set is different from X, because X is not countable.
   after:
   - whole
   - range

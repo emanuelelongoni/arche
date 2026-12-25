@@ -13,7 +13,7 @@ body: |-
 
   *Step 3.* (iii) implies (i). A filter is not empty and contains all larger sets, so $X\in\mathcal U$. For $A\subseteq X$ we have $A\cup(X\setminus A)=X$. So $A$ or $X\setminus A$ belongs to $\mathcal U$, and not both, since their intersection is empty.
 
-  *Step 4.* Part (b) holds. Let $A\notin\mathcal F$. We look for an ultrafilter that contains $\mathcal F$ and not $A$. No $F\in\mathcal F$ lies in $A$. So $F\cap(X\setminus A)\ne\varnothing$ for all $F\in\mathcal F$, and any finitely many sets of $\mathcal F\cup\{X\setminus A\}$ have a common point. An ultrafilter that contains this family does not contain $A$.
+  *Step 4.* Part (b) holds. By definition $\mathcal F$ lies in the intersection. Let $A\notin\mathcal F$. We look for an ultrafilter that contains $\mathcal F$ and not $A$. No $F\in\mathcal F$ lies in $A$. So $F\cap(X\setminus A)\ne\varnothing$ for all $F\in\mathcal F$, and any finitely many sets of $\mathcal F\cup\{X\setminus A\}$ have a common point. An ultrafilter that contains this family does not contain $A$.
 
   *Step 5.* Part (c) holds. The image is a proper filter: $f^{-1}$ respects intersections and inclusions, $f^{-1}(Y)=X$ and $f^{-1}(\varnothing)=\varnothing$. For $B\subseteq Y$ we have $f^{-1}(Y\setminus B)=X\setminus f^{-1}(B)$. So one of the sets $B$ and $Y\setminus B$ belongs to $f_*\mathcal U$. $\blacksquare$
 source:
@@ -44,3 +44,10 @@ steps:
 - id: s5
   output: Part (c) holds.
   title: Images
+lean:
+  path: lean/Arche/Lessons/First/W4Topology/Ultrafilters.lean
+  declaration: Arche.Lessons.First.W4Topology.Ultrafilters.ultra
+  scope: All three parts by the five steps of the prose, with the family of all C with A ∪ C in U for (ii) ⇒ (iii).
+    An ultrafilter is a family of sets with the four properties of top.compact.ultrafilter, and Mathlib's Ultrafilter
+    is not used. The extension of a family without finite contradictions to an ultrafilter is cited from the certificate
+    of top.compact.ultrafilter.

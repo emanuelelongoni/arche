@@ -1,0 +1,77 @@
+# The mathematics that the reading states in its own prose and that no atom holds, with its certificates (R16).
+- id: m1
+  place: The opening, and what is said after the guess is recalled
+  claim: The two matrices of the opening satisfy P^2 = P. The image of the first is the line of (1,3), the image of the second is the plane x + y + z =
+    0. For every real n by n matrix with P^2 = P the sum of the diagonal is the dimension of the image.
+  lean:
+    path: lean/Arche/Developments/InAndOut/Claim1.lean
+    declaration: Arche.Developments.InAndOut.Claim1.certificate
+    scope: All parts of the claim, and that the two diagonals have the sums 1 and 2. The image of a matrix is the image of the map v -> Av on columns; the
+      size n = 0 is included.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m2
+  place: '"Measure, then multiply"'
+  claim: The least number of products of a tensor in V* (x) W is the dimension of the image of the linear map v -> sum f_k(v) w_k that belongs to it (V,
+    W any vector spaces over a field). If V has infinite dimension, the identity of V is not a finite sum of maps v -> f(v)w.
+  lean:
+    path: lean/Arche/Developments/InAndOut/Claim2.lean
+    declaration: Arche.Developments.InAndOut.Claim2.certificate
+    scope: All parts of the claim, for all vector spaces V and W over any field, also of infinite dimension. It is also proved that the image of the map
+      of a tensor always has finite dimension. The tensor 0 is the sum of no products.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m3
+  place: The problem "Averages that count"
+  claim: Let a finite group G act linearly on a real vector space V of finite dimension by operators T_g, and P the average of the T_g. Then T_g P = P,
+    P^2 = P, the image of P consists of the v with T_g v = v for all g, and its dimension is the average of the traces of the T_g. If G acts on a finite
+    set X, the number of orbits is the average over g of the number of x with gx = x.
+  lean:
+    path: lean/Arche/Developments/InAndOut/Claim3.lean
+    declaration: Arche.Developments.InAndOut.Claim3.certificate
+    scope: All parts of the claim. A linear action is a homomorphism from G to the operators on V, so T_gh = T_g T_h and T_1 = 1. The set X may be empty.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m4
+  place: The problem "A difference that should be zero"
+  claim: On all real polynomials, with X = multiplication by x and D = derivative, DX - XD = 1, and none of D, X, 1 has an image of finite dimension. For
+    real matrices of size n >= 1, ST - TS = 1 is impossible. For a prime p, over the field with p elements, the p by p matrices of D and X on the basis
+    1, ..., x^(p-1), with X x^(p-1) = 0, satisfy DX - XD = 1.
+  lean:
+    path: lean/Arche/Developments/InAndOut/Claim4.lean
+    declaration: Arche.Developments.InAndOut.Claim4.certificate
+    scope: 'All parts of the claim. That the two matrices over the field with p elements belong to D and X is proved column by column: the columns hold
+      the coefficients of the derivative of x^j and of x times x^j, and the last column of X is 0. The field with p elements is the set of remainders on
+      division by p.'
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m5
+  place: The problem "Is there another trace?"
+  claim: Let K be a field, n >= 1. If tr(AT) = 0 for all n by n matrices T, then A = 0. For every linear phi from the matrices to K there is exactly one
+    A with phi(T) = tr(AT). If phi(ST) = phi(TS) for all S, T, then phi = c tr for some c.
+  lean:
+    path: lean/Arche/Developments/InAndOut/Claim5.lean
+    declaration: Arche.Developments.InAndOut.Claim5.certificate
+    scope: All parts of the claim, for every field K and every size n, the size 0 included.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer

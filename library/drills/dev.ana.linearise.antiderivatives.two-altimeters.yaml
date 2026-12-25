@@ -1,0 +1,204 @@
+owner: dev.ana.linearise.antiderivatives.two-altimeters
+piles:
+- name: road
+  title: As far as the road allows
+  show: 2
+  place: after "must walk round $0$"
+  note: '*Where is the straight way?* The bound counts what can be gathered along a segment. Before you use it, look whether
+    the whole segment lies in the set. If not, ask how long another road would be.'
+  items:
+  - id: dev.ana.linearise.antiderivatives.two-altimeters/how-far
+    marks: {purpose: bound-a-difference-by-the-derivative, capability: apply, about: [ana.linearise.growth], needs: [],
+      world: numbers, load: 2, belief: The bound for the derivative bounds the values themselves.}
+    form: numbers
+    question: A function $f$ on the plane, with numbers as values, is differentiable everywhere, and its derivative has
+      at every point a norm of at most $3$ (for the usual length). It has the value $2$ at $(0, 0)$. What is the largest
+      value that such a function can have at $(3, 4)$? What is the smallest?
+    rows:
+    - largest value
+    - smallest value
+    answer:
+    - 17
+    - -13
+    explanation: 'The points have the distance $5$, so the values differ by at most $3 \cdot 5 = 15$. Both bounds are reached:
+      a function that rises, or falls, at the pace $3$ in the direction from $(0, 0)$ to $(3, 4)$ does it: $2 + 3 \cdot
+      \frac{3x + 4y}5$ for the largest value, and $2 - 3 \cdot \frac{3x + 4y}5$ for the smallest.'
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/TwoAltimeters.lean
+      declaration: Arche.Drills.Items.TwoAltimeters.how_far
+      scope: Among all functions with the conditions of the drill the largest value at (3, 4) is 17 and the smallest is
+        -13, and both occur. The distance 5, the bound 15 for the difference and the two functions that rise and fall at
+        the pace 3 towards (3, 4) are proved too.
+  - id: dev.ana.linearise.antiderivatives.two-altimeters/which-sets
+    marks: {purpose: see-where-the-segment-is-needed, capability: explain, about: [ana.linearise.growth, ana.linearise.false-zero],
+      needs: [], world: numbers, load: 2, belief: The bound for the derivative gives the bound for the values on every open
+        set.}
+    form: choice
+    many: true
+    question: For which of these sets $U$ in the plane is the following true? *Whenever* $f$ is a function on $U$ with numbers
+      as values, and its derivative has everywhere in $U$ a norm of at most $1$, then $|f(b) - f(a)| \le |b - a|$ for all
+      $a$ and $b$ in $U$.
+    options:
+    - All points at a distance of less than $1$ from $0$.
+    - All points $(x, y)$ with $y > 0$.
+    - All points at a distance of more than $1$ from $0$, without those on the negative half of the $x$-axis.
+    - Two discs without a common point, both without their borders.
+    notes:
+    - ''
+    - ''
+    - Think of the angle.
+    - Can a function with the derivative $0$ have two values?
+    answer:
+    - 0
+    - 1
+    explanation: In a disc and in a half plane the segment between two points lies in the set, and along a segment in $U$
+      the value changes by at most its length times the bound for the derivative. In the third set take for $f$ the angle,
+      between $-\pi$ and $\pi$. Its derivative has the norm $\frac1r < 1$ at the distance $r$, but on the two sides of the
+      cut the angles differ by nearly $2\pi$, for points as close to each other as we like. In the fourth set let $f$ be
+      $0$ on one disc, and on the other a number larger than the distance between the two centres.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/TwoAltimeters.lean
+      declaration: Arche.Drills.Items.TwoAltimeters.which_sets
+      scope: The statement is true for the disc and the half plane, and false for the third set and for any two open discs
+        without a common point. The derivative of the angle has the norm 1/r, and near the cut the angles differ by as nearly
+        2π as one likes. On two discs the counterexample is 0 on one and K on the other, for any K greater than the distance
+        of the centres.
+- name: pieces
+  title: How many constants?
+  show: 2
+  place: after "For $f_1 - f_2$ has the derivative $0$."
+  note: '*Count the pieces first.* A given derivative says nothing about how the values on one piece compare with those
+    on another. So each piece needs a value of its own.'
+  items:
+  - id: dev.ana.linearise.antiderivatives.two-altimeters/count-the-pieces
+    marks: {purpose: count-free-constants, capability: apply, about: [ana.linearise.growth, ana.linearise.false-zero, ana.linearise.antiderivatives],
+      needs: [], world: numbers, load: 2, belief: One value always picks out one antiderivative.}
+    form: numbers
+    question: Someone knows the derivative of a function $f$ at every point of an open set $U$ and wants to know $f$ itself.
+      At how many well-chosen points must they learn the value of $f$, at least? First let $U$ be all real numbers except
+      $1$, $2$ and $3$. Then let $U$ be all points of the plane whose distance from $0$ is neither $1$ nor $2$.
+    rows:
+    - line without three points
+    - plane without the distances $1$ and $2$
+    answer:
+    - 4
+    - 3
+    explanation: 'One value for each piece is necessary, and it is enough. The line without three points has four pieces.
+      The set in the plane has three: the inner disc, the ring, and everything outside.'
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/TwoAltimeters.lean
+      declaration: Arche.Drills.Items.TwoAltimeters.count_the_pieces
+      scope: For every function f that is differentiable on U, the least number of points is 4 for the line without three
+        points and 3 for the plane without two circles. The values at the points of a set determine f exactly when the set
+        has a point in each piece, and the four and three pieces are given.
+  - id: dev.ana.linearise.antiderivatives.two-altimeters/two-sides
+    marks: {purpose: choose-a-constant-on-each-piece, capability: apply, about: [ana.linearise.false-zero, ana.linearise.antiderivatives],
+      needs: [], world: numbers, load: 2, belief: All functions with the slope of 1/x are 1/x plus one constant.}
+    form: numbers
+    question: The function $f$ is defined for all real numbers except $0$. Its slope at $x$ is $-\frac1{x^2}$, and $f(1)
+      = 5$ and $f(-1) = 5$. How large are $f\bigl(\frac12\bigr)$ and $f\bigl(-\frac12\bigr)$?
+    rows:
+    - at $\frac12$
+    - at $-\frac12$
+    answer:
+    - 6
+    - 4
+    explanation: $\frac1x$ has this slope. So $f(x) = \frac1x + c$ for $x > 0$ and $f(x) = \frac1x + d$ for $x < 0$. From
+      $1 + c = 5$ and $-1 + d = 5$ we get $c = 4$ and $d = 6$. So the values are $2 + 4 = 6$ and $-2 + 6 = 4$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/TwoAltimeters.lean
+      declaration: Arche.Drills.Items.TwoAltimeters.two_sides
+      scope: Every function with the conditions of the drill has the values 6 and 4, for it is 1/x + 4 for x > 0 and 1/x
+        + 6 for x < 0. Such a function exists.
+- name: origin
+  title: What does not depend on the choice
+  show: 3
+  place: after "one should ask whether different routes give the same difference."
+  note: '*Shift all values by the same amount.* What stays the same belongs to the derivative alone. What changes needs
+    an origin. And before you look for an antiderivative in the plane, go from one point to another by two routes.'
+  items:
+  - id: dev.ana.linearise.antiderivatives.two-altimeters/same-for-all
+    marks: {purpose: see-what-is-free-of-the-choice, capability: recognise, about: [ana.linearise.antiderivatives], needs: [],
+      world: numbers, load: 2, belief: Only a difference of two values is the same for all antiderivatives.}
+    form: choice
+    many: true
+    question: Let $g$ be a continuous function on the real numbers, with numbers as values. Which of these numbers are the
+      same for all antiderivatives $f$ of $g$, whichever function $g$ is?
+    options:
+    - $f(3) - f(1)$
+    - $f(3) + f(1)$
+    - $f(3) - 2f(2) + f(1)$
+    - $f(1) \cdot f(3)$
+    notes:
+    - ''
+    - How often does the constant appear?
+    - ''
+    - Try $g = 0$.
+    answer:
+    - 0
+    - 2
+    explanation: 'Another antiderivative is $f + c$. In $f(3) - f(1)$ the constant cancels, and in $f(3) - 2f(2) + f(1)$
+      it appears $1 - 2 + 1 = 0$ times. In $f(3) + f(1)$ it appears twice. In $f(1) \cdot f(3)$ it does not cancel either:
+      for $g = 0$ all constant functions are antiderivatives, with the products $c^2$.'
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/TwoAltimeters.lean
+      declaration: Arche.Drills.Items.TwoAltimeters.same_for_all
+      scope: The first and the third number are the same for all antiderivatives of any continuous g, the second and the
+        fourth are not. The antiderivatives of g are the functions f + c, each continuous g has one, and for g = 0 the fourth
+        number is c².
+  - id: dev.ana.linearise.antiderivatives.two-altimeters/find-it
+    marks: {purpose: find-an-antiderivative, capability: apply, about: [ana.linearise.antiderivatives, ana.linearise.first-properties],
+      needs: [], world: numbers, load: 2, belief: Without a value of f one cannot say anything about f.}
+    form: numbers
+    question: A function $f$ on the plane, with numbers as values, has at $(x, y)$ the derivative that takes the step $(h,
+      k)$ to $2xh + 3k$. How large is $f(2, 1) - f(0, 0)$? And if $f(1, 1) = 10$, how large is $f(0, 0)$?
+    rows:
+    - $f(2, 1) - f(0, 0)$
+    - $f(0, 0)$
+    answer:
+    - 7
+    - 6
+    explanation: $x^2 + 3y$ has this derivative, and the plane is one piece. So $f(x, y) = x^2 + 3y + c$. The difference
+      is $4 + 3 = 7$, for every $c$. From $1 + 3 + c = 10$ we get $c = 6$, and this is $f(0, 0)$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/TwoAltimeters.lean
+      declaration: Arche.Drills.Items.TwoAltimeters.find_it
+      scope: Every function with this derivative is x² + 3y + c, has the difference 7, and has the value 6 at (0, 0) if
+        its value at (1, 1) is 10. All these functions have the derivative, so the conditions can be met.
+  - id: dev.ana.linearise.antiderivatives.two-altimeters/is-it-a-derivative
+    marks: {purpose: test-a-derivative-on-two-ways, capability: explain, about: [ana.linearise.antiderivatives, ana.linearise.first-properties],
+      needs: [], world: numbers, load: 3, belief: Every continuous rule is the derivative of a function.}
+    form: choice
+    many: true
+    question: Each option prescribes for every point $(x, y)$ of the plane a linear map that takes the step $(h, k)$ to
+      a number. For which of them is there a function on the plane that has this derivative everywhere?
+    options:
+    - $yh + xk$
+    - $yh$
+    - $xh + yk$
+    - $2yh + xk$
+    notes:
+    - ''
+    - Go from $(0, 0)$ to $(1, 1)$ by two routes.
+    - ''
+    - Go from $(0, 0)$ to $(1, 1)$ by two routes.
+    answer:
+    - 0
+    - 2
+    explanation: $xy$ has the first derivative, and $\frac12x^2 + \frac12y^2$ the third. For the others go from $(0, 0)$
+      to $(1, 1)$, first to the right and then up, or first up and then to the right. For $yh$ one gains $0$ on the first
+      route and $1$ on the second. For $2yh + xk$ one gains $1$ and $2$. A function has only one difference $f(1, 1) - f(0,
+      0)$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/TwoAltimeters.lean
+      declaration: Arche.Drills.Items.TwoAltimeters.is_it_a_derivative
+      scope: The first and the third rule are the derivatives of xy and of x²/2 + y²/2, the second and the fourth are not
+        the derivative of any function. The gains on the two ways from (0, 0) to (1, 1) are 0 and 1, and 1 and 2, and for
+        a derivative with continuous coefficients both gains are f(1, 1) - f(0, 0).

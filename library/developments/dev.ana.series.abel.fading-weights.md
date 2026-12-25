@@ -89,9 +89,11 @@ Let $\varepsilon > 0$. From some place $N$ on all terms are closer than $\vareps
 
 We look once more at what was used, because we shall need it three times. An average gives every term a *weight*. Here the first $n$ terms have the weight $\frac1n$ and the others $0$. We used three things:
 
-- no weight is negative,
+- [no weight is negative][^between],
 - the weights add up to $1$,
 - every single term *loses its weight* in the course of time.
+
+[^between]: With finitely many points of the plane, weights that are not negative and add up to $1$ give exactly the points that [lie between them](/read/dev.geo.between.hull.the-dog-is-home). So an average of points of a disc is again a point of the disc.
 
 Let us call such weights *fading*. The proof asks for nothing else. The early terms are finitely many, and each loses its weight, so their share of the error goes to $0$. The late ones are all close to the limit. It does not even matter if *all* the infinitely many places have a weight. The $a_k$ are bounded, so the average still has a value.
 

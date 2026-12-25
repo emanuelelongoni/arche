@@ -1,0 +1,74 @@
+# The mathematics that the reading states in its own prose and that no atom holds, with its certificates (R16).
+- id: m1
+  place: '"A quantity that no cut changes"'
+  claim: 'In the tensor product over the integers of the reals with R/(pi Z): l (x) pi = 0 for all l; 12 (a (x) pi/2) = 0 for all a; if t is a real number
+    that is not a rational multiple of pi and b is not 0, then 6 (b (x) t) is not 0.'
+  lean:
+    path: lean/Arche/Developments/CubeAndTetrahedron/Claim1.lean
+    declaration: Arche.Developments.CubeAndTetrahedron.Claim1.certificate
+    scope: All parts of the claim. Lengths are the real numbers, angles are the quotient of the real numbers by the integer multiples of pi, and t is any
+      real number that is not q pi for a rational number q. That these sums belong to a cube and a tetrahedron is not part of the theorem.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m2
+  place: The problem "The angle of the tetrahedron"
+  claim: 'Let cos t = 1/3. With a_0 = a_1 = 1 and a_(n+1) = 2 a_n - 9 a_(n-1), cos(nt) = a_n/3^n for all n >= 0, and cos(2t), cos(3t), cos(4t) are -7/9,
+    -23/27, 17/81. 3 divides no a_n with n >= 1, and t is not a rational multiple of pi. In the reals (x) R/(pi Z): 6 (2 (x) t) = 4 * 6 (1 (x) t) + 12 (1
+    (x) (pi - t)), and 12 (c (x) (pi - t)) is not 0 for c not 0.'
+  lean:
+    path: lean/Arche/Developments/CubeAndTetrahedron/Claim2.lean
+    declaration: Arche.Developments.CubeAndTetrahedron.Claim2.certificate
+    scope: All parts of the claim, for every real number t with cos t = 1/3. The numerators are integers defined by the recursion, and lengths and angles
+      are as in m1. That these are the angles of the solids, and that the large tetrahedron is cut into these five solids, is not part of the theorem.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m3
+  place: '"Two groups, and no field"'
+  claim: Q (x) Z/n = 0 over the integers for every n >= 1, and Z/2 (x) Z/3 = 0.
+  lean:
+    path: lean/Arche/Developments/CubeAndTetrahedron/Claim3.lean
+    declaration: Arche.Developments.CubeAndTetrahedron.Claim3.certificate
+    scope: 'All parts of the claim: for every n >= 1 the group Q (x) Z/n has only one element, and so has Z/2 (x) Z/3.'
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m4
+  place: '"From the right of one to the left of the other", the first question'
+  claim: 'Let R be a ring, M and N left R-modules, G an abelian group and f: M x N -> G additive in each argument with f(rm, n) = f(m, rn) for all r. Then
+    f(m, (rs - sr)n) = 0 for all r, s, m, n.'
+  lean:
+    path: lean/Arche/Developments/CubeAndTetrahedron/Claim4.lean
+    declaration: Arche.Developments.CubeAndTetrahedron.Claim4.certificate
+    scope: The claim in full, for every ring with 1, all left modules and every abelian group. The sum rule in the first argument is assumed as in the claim,
+      but the proof does not use it.
+    status: certified
+    axioms:
+    - propext
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m5
+  place: The problem "Rows and columns"
+  claim: Let K be a field, n >= 1, R the ring of n by n matrices over K. Every element of (rows) (x)_R (columns) is c e (x) e' with c in K, and x (x) y
+    -> xy is an isomorphism of abelian groups onto K. If Mathlib has no tensor product over a ring that is not commutative, state it for the quotient F/S
+    of the page.
+  lean:
+    path: lean/Arche/Developments/CubeAndTetrahedron/Claim5.lean
+    declaration: Arche.Developments.CubeAndTetrahedron.Claim5.certificate
+    scope: All parts of the claim, for every field K and every n >= 1. Mathlib's tensor product needs a commutative ring, so the product is the quotient
+      F/S of the page, built from the free abelian group on the pairs of a row and a column.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer

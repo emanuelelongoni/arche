@@ -10,6 +10,7 @@ readings:
   - id: slope-becomes-map
     question: What takes the place of the slope?
     role: spine
+    exists: dev.ana.linearise.derivative.step-that-vanished
     answer: >-
       A bounded linear map. It is determined by the map and the point, and it does not depend on the choice among equivalent norms. A linear map is its own derivative at every point. The derivative of a composition is the composition of the derivatives, and every bounded bilinear product is differentiated by the same rule, with the factors kept in their order.
     opening: >-
@@ -44,6 +45,7 @@ readings:
   - id: what-same-derivative-means
     question: How far apart can two maps with the same derivative be?
     role: spine
+    exists: dev.ana.linearise.antiderivatives.two-altimeters
     answer: >-
       On a connected open set they differ by a constant. So the maps with a given derivative, if there are any, form an affine space over the constants, and one value picks out one of them. The reason is a bound along segments. A map moves no farther than its derivative allows.
     opening: >-
@@ -76,6 +78,7 @@ readings:
   - id: enough-to-check-axes
     question: Is it enough to know how a map changes along the axes?
     role: spine
+    exists: dev.ana.linearise.partials.fog-on-the-mountain
     answer: >-
       Not at one point. Both partial derivatives of a function may exist everywhere although it is not continuous. It is enough if the partial derivatives are continuous at the point. Then the way to a nearby point can be made along the axes, one coordinate at a time, and the errors are small on each piece.
     opening: >-
@@ -101,6 +104,7 @@ readings:
   - id: first-this-then-that
     question: Does it matter in which direction one differentiates first?
     role: spine
+    exists: dev.ana.linearise.symmetric.four-corners
     answer: >-
       Not at a point where the derivative is itself differentiable. Then the second derivative is a symmetric bilinear map. It can be read off from the values at the four corners of a small parallelogram, and the corners do not know which side came first. If only the two mixed partial derivatives exist, they may differ.
     opening: >-
@@ -127,6 +131,7 @@ readings:
   - id: how-volume-begins-to-change
     question: How does a volume begin to change?
     role: spine
+    exists: dev.ana.linearise.determinant.percents-add
     answer: >-
       At the rate of the trace. Near the identity the determinant is one plus the trace of the change, up to terms of second order, because a box changes first by one edge at a time. Along an exponential this rate stays proportional to the volume. So the determinant of $\exp(A)$ is $e^{\operatorname{tr}A}$.
     opening: >-

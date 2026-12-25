@@ -1,0 +1,144 @@
+owner: dev.lin.tensors.side.roots-that-add
+piles:
+- name: side
+  title: Each on its own factor
+  show: 2
+  place: before "Numbers that satisfy an equation"
+  note: '*Try it on a product.* A linear map on $U \otimes V$ is known from what it does with $u \otimes v$. Apply both
+    sides of a question to such a vector, and compare. For eigenvalues let $u$ and $v$ be eigenvectors.'
+  items:
+  - id: dev.lin.tensors.side.roots-that-add/which-eigenvalues
+    marks: {purpose: eigenvalues-on-tensor-products, capability: apply, about: [lin.bilinear.eg-sums], needs: [], world: operators,
+      load: 1, belief: The eigenvalues of both operators are eigenvalues of the sum.}
+    form: choice
+    many: true
+    question: The operator $f$ on $\mathbb{R}^2$ has the eigenvalues $1$ and $4$, and the operator $g$ on $\mathbb{R}^2$
+      has the eigenvalues $0$ and $3$. Which of these numbers are eigenvalues of $f \otimes 1 + 1 \otimes g$ on $\mathbb{R}^2
+      \otimes \mathbb{R}^2$, where $1$ is the identity map?
+    options:
+    - $1$
+    - $3$
+    - $4$
+    - $5$
+    - $7$
+    answer:
+    - 0
+    - 2
+    - 4
+    explanation: Let $x_1, x_2$ be eigenvectors of $f$ and $y_1, y_2$ eigenvectors of $g$. Both pairs are bases, so the
+      four products $x_i \otimes y_j$ are a basis. They are eigenvectors for $1 + 0$, $1 + 3$, $4 + 0$ and $4 + 3$. So the
+      eigenvalues are $1, 4, 7$, and there are no others.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/RootsThatAdd.lean
+      declaration: Arche.Drills.Items.RootsThatAdd.which_eigenvalues
+      scope: For all operators f and g on the plane with these eigenvalues, the eigenvalues of the sum are exactly 1, 4
+        and 7, so all five options are decided. The four products of eigenvectors are a basis and are eigenvectors for the
+        four sums. Such f and g exist.
+  - id: dev.lin.tensors.side.roots-that-add/which-rules-hold
+    marks: {purpose: calculating-with-side-by-side-maps, capability: explain, about: [lin.bilinear.maps], needs: [], world: operators,
+      load: 2, belief: The sign for the tensor product may be treated like a sum.}
+    form: choice
+    many: true
+    question: Let $f, h$ be operators on a real vector space $U$, and $g, k$ operators on a real vector space $V$. Let $1$
+      be the identity map. Which of these equations between operators on $U \otimes V$ always hold?
+    options:
+    - $(f \otimes g)(h \otimes k) = fh \otimes gk$
+    - $(f + h) \otimes g = f \otimes g + h \otimes g$
+    - $f \otimes g = f \otimes 1 + 1 \otimes g$
+    - $(f \otimes 1)(1 \otimes g) = (1 \otimes g)(f \otimes 1)$
+    - $f \otimes g + h \otimes k = (f + h) \otimes (g + k)$
+    answer:
+    - 0
+    - 1
+    - 3
+    explanation: 'The first holds because both sides send $u \otimes v$ to $f(h(u)) \otimes g(k(v))$, and the second because
+      $(f(u) + h(u)) \otimes g(v)$ can be multiplied out. The fourth holds because both sides are $f \otimes g$. On spaces
+      other than $0$ the third fails for identity maps: the left side is $1$ and the right side is $2$. The last fails there
+      too, if all four maps are the identity: the left side is $2$ and the right side is $4$.'
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/RootsThatAdd.lean
+      declaration: Arche.Drills.Items.RootsThatAdd.which_rules_hold
+      scope: The three true equations are proved for all operators on real vector spaces of any dimension. The two false
+        ones fail for identity maps on every pair of spaces that are not zero, with the values 1 and 2, and 2 and 4. The
+        values on products and the four terms of the last right side are proved too.
+- name: field
+  title: Sizes, and what may cross
+  show: 3
+  place: before "Sums and products of algebraic numbers"
+  note: '*Look at the sign.* Only numbers of the field below the sign may cross it. For the size of a space ask first: over
+    which field? Then take a basis on each side.'
+  items:
+  - id: dev.lin.tensors.side.roots-that-add/trace-and-determinant
+    marks: {purpose: numbers-of-a-tensor-product-of-maps, capability: apply, about: [lin.bilinear.maps], needs: [], world: matrices,
+      load: 1}
+    form: numbers
+    question: The real matrix $A$ has $2$ rows and $2$ columns, the trace $3$ and the determinant $2$. The real matrix $B$
+      has $3$ rows and $3$ columns, the trace $4$ and the determinant $5$. Find the trace and the determinant of $A \otimes
+      B$.
+    rows:
+    - the trace
+    - the determinant
+    answer:
+    - 12
+    - 200
+    explanation: 'The traces are multiplied, $3 \cdot 4 = 12$. In the determinant each factor gets the size of the other
+      matrix as a power: $2^3 \cdot 5^2 = 8 \cdot 25 = 200$.'
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/RootsThatAdd.lean
+      declaration: Arche.Drills.Items.RootsThatAdd.trace_and_determinant
+      scope: Both numbers follow from the given traces and determinants for all real matrices A and B of these sizes, and
+        such matrices exist. The rules for the trace and the determinant are proved for all sizes.
+  - id: dev.lin.tensors.side.roots-that-add/two-dimensions
+    marks: {purpose: spaces-over-a-larger-field, capability: apply, about: [lin.bilinear.scalars], needs: [], world: fields,
+      load: 1}
+    form: numbers
+    question: Let $L$ be the field of all real numbers $a + b\sqrt2$ with rational $a, b$, and let $V$ be a vector space
+      of dimension $5$ over $\mathbb{Q}$. Find the dimension of $L \otimes_{\mathbb{Q}} V$ over $L$ and its dimension over
+      $\mathbb{Q}$.
+    rows:
+    - over $L$
+    - over $\mathbb{Q}$
+    answer:
+    - 5
+    - 10
+    explanation: If $v_1, \dots, v_5$ is a basis of $V$, then $1 \otimes v_1, \dots, 1 \otimes v_5$ is a basis over $L$.
+      Over $\mathbb{Q}$ the field $L$ has the basis $1, \sqrt2$, so the products $1 \otimes v_i$ and $\sqrt2 \otimes v_i$
+      are a basis, and there are $2 \cdot 5$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/RootsThatAdd.lean
+      declaration: Arche.Drills.Items.RootsThatAdd.two_dimensions
+      scope: Both dimensions are proved for every vector space V of dimension 5 over the rational numbers, with L as the
+        drill describes it. That 1 and the root of 2 are a basis of L, and the two bases of the tensor product in the explanation,
+        are proved too.
+  - id: dev.lin.tensors.side.roots-that-add/what-may-cross
+    marks: {purpose: spaces-over-a-larger-field, capability: explain, about: [lin.bilinear.scalars], needs: [], world: fields,
+      load: 2, belief: Every real number may cross the sign.}
+    form: choice
+    many: true
+    question: Which of these elements of $\mathbb{R} \otimes_{\mathbb{Q}} \mathbb{R}$ are equal to $\sqrt2 \otimes 2$?
+    options:
+    - $\sqrt8 \otimes 1$
+    - $2 \otimes \sqrt2$
+    - $1 \otimes \sqrt8$
+    - $\frac{\sqrt2}{3} \otimes 6$
+    - $\sqrt2 \otimes 1 + \sqrt2 \otimes 1$
+    answer:
+    - 0
+    - 3
+    - 4
+    explanation: Rational numbers may cross. So $\sqrt2 \otimes 2 = 2\sqrt2 \otimes 1 = \sqrt8 \otimes 1$, also $\frac{\sqrt2}{3}
+      \otimes 6$, and $\sqrt2 \otimes (1 + 1)$ can be multiplied out. The numbers $1$ and $\sqrt2$ are independent over
+      $\mathbb{Q}$, so they belong to a basis of $\mathbb{R}$ over $\mathbb{Q}$, and the four products of them are independent.
+      The second is $2\,(1 \otimes \sqrt2)$, and the third is that too. Both are different from $2\,(\sqrt2 \otimes 1)$,
+      which is $\sqrt2 \otimes 2$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/RootsThatAdd.lean
+      declaration: Arche.Drills.Items.RootsThatAdd.what_may_cross
+      scope: All five options are decided. Every rational number may cross the sign, and an irrational number never crosses
+        between two factors that are not 0. The independence of 1 and the root of 2, and that of their four products, are
+        proved too.

@@ -23,7 +23,7 @@ body: |-
 
   *Remarks*
 
-  For $N=0$ the statement says that a function with mean $0$ takes both signs. For the last sentence of the statement: $\cos(2\pi(N+1)x)$ has one sign on each of $2N+2$ arcs between neighbouring zeros in a period, so there are no $2N+3$ points with alternating signs in it.
+  For $N=0$ the statement says that a function with mean $0$ takes both signs. For the last sentence of the statement let $m$ be even, and let $x_1<\cdots<x_m<x_1+1$ be points at which $\cos(2\pi(N+1)x)$ has alternating signs. Then it has a zero between any two neighbours, and also between $x_m$ and $x_1+1$. It has only $2N+2$ zeros in a period, so $m\le2N+2$.
 source:
   path: docs/commissions/next-designs/README.md
   original: true
@@ -84,3 +84,11 @@ hypotheses:
   used_in:
   - s1
   - s5
+lean:
+  path: lean/Arche/Lessons/Next/CxWaves/SignChanges.lean
+  declaration: Arche.Lessons.Next.CxWaves.SignChanges.sign_changes
+  scope: For every N and every continuous real f with period 1, not zero and without frequencies |n| ≤ N, proves 2N+2
+    points in less than a period with alternating signs, and even 2N+3. For cos(2π(N+1)x) it proves the assumptions,
+    that 2N+3 such points exist and that 2N+4 do not, so 2N+2 is the largest even number but not the largest number.
+    The places where the sign changes are found by counting changes from a point where f is positive, in place of
+    a largest system of points.

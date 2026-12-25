@@ -3,7 +3,8 @@ kind: witness
 cluster: ana-plane
 status: draft
 title: The mirror image on the circle
-gist: A holomorphic function has the integral zero over every circle, and the conjugate has not.
+gist: A function that is holomorphic on a whole disc has the integral zero over its circles, and the conjugate has
+  not.
 body: |-
   Let $g(w)=\bar w$. Suppose that $F$ is as claimed.
 
@@ -39,3 +40,11 @@ parts:
   title: What the formula gives
 - id: what-is-true
   title: What is true
+lean:
+  path: lean/Arche/Lessons/Next/CxPlane/FalseBoundary.lean
+  declaration: Arche.Lessons.Next.CxPlane.FalseBoundary.falseBoundary
+  scope: 'The conjugate on the unit circle has the integral 2πi and no extension, so the claim is false; the integral
+    of an extension over |w| = r is 0 for 0 < r ≤ 1. Also proved: Cauchy''s formula for the conjugate gives 0 at every
+    point of the open disc, and the integral of g(w)wᵏ is 0 for all k ≥ 0 if g extends. The integral over the unit
+    circle itself is taken from Mathlib, not as a limit for r → 1, and the remark that most functions are excluded
+    is not formalised.'

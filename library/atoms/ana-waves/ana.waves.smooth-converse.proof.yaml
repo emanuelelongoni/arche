@@ -17,7 +17,7 @@ body: |-
 
   *Remarks*
 
-  Between (a) and part (b) of [[ana.fourier.smooth]] there is a loss. From $k$ derivatives one gets that $n^k\hat f(n)$ tends to $0$, and to get $k$ derivatives back one needs a finite sum.
+  Between (a) and part (b) of [[ana.fourier.smooth]] there is a loss. From $k$ derivatives one gets that $n^k\hat f(n)$ tends to $0$, and the way back in (a) assumes a finite sum, which is sufficient and not necessary.
 source:
   path: docs/commissions/next-designs/README.md
   original: true
@@ -54,3 +54,10 @@ hypotheses:
   used_in:
   - s1
   - s2
+lean:
+  path: lean/Arche/Lessons/Next/CxWaves/SmoothConverse.lean
+  declaration: Arche.Lessons.Next.CxWaves.SmoothConverse.smoothConverse
+  scope: 'Both parts, for every continuous f : ℝ → ℂ with period 1, by the steps of the prose. In (a) f is k times
+    continuously differentiable and the series for each derivative of order j ≤ k converges to it uniformly, along
+    all finite sets of integers; (b) is the full equivalence. The certified theorem that f is the sum of its series,
+    and Mathlib''s theorem on differentiating a series term by term, are used.'

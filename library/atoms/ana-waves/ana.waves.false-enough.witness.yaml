@@ -3,8 +3,8 @@ kind: witness
 cluster: ana-waves
 status: draft
 title: Leave out one wave
-gist: The waves that remain are still infinitely many, and the missing one stays as far from all their sums as it
-  is from zero.
+gist: The waves that remain are still infinitely many, and the missing one stays at least as far from all their sums
+  as it is from zero.
 body: |-
   Take the waves $e_n(x)=e^{2\pi inx}$ for all integers $n\ne1$, in any order. By [[ana.fourier.bessel]] they are perpendicular to each other and have the mean square $1$. Let $f=e_1$.
 
@@ -34,3 +34,9 @@ parts:
   title: The distance stays
 - id: what-is-true
   title: What is true
+lean:
+  path: lean/Arche/Lessons/Next/CxWaves/FalseEnough.lean
+  declaration: Arche.Lessons.Next.CxWaves.FalseEnough.falseEnough
+  scope: The claim is false. In any order the waves e_n with n ≠ 1 satisfy its hypotheses, the mean square of e_1
+    - u is 1 plus that of u for every finite sum u of them, and so none is closer to e_1 than 1. Also that finite
+    sums of all waves come arbitrarily close, in the mean, to every continuous function with period 1.

@@ -1,8 +1,8 @@
 title: One complex derivative
 question: Why does one complex derivative on an open set give all the others?
 answer: >-
-  Because a complex derivative forbids every distortion, and this makes walks round a loop cost nothing. A map of the plane that is differentiable for complex steps follows, near each point, a turn with a stretch and never a squeeze. So its integral round a small triangle is far smaller than the triangle, and adding up triangles one finds $0$. Then the value at the centre of a circle is the average of the values on the circle, every
-  other value inside is a weighted average, and the weights depend on the point through $\frac1{w-z}$ only. This can be differentiated as often as one likes, so the function can be, too. Such functions are rigid. Little of one of them decides the whole, and its absolute value has no peaks.
+  Because a complex derivative forbids every distortion, and this makes walks round a loop cost nothing. A map of the plane that is differentiable for complex steps follows, near each point, a turn with a stretch, or $0$, and never a squeeze to an ellipse. So its integral round a very small triangle is small even in comparison with the area, and following the worst of smaller and smaller triangles one finds that every triangle gives $0$. Then the value at the centre of a circle is the average of the values on the circle, every
+  other value inside is a weighted average, and the weights depend on the point through $\frac1{w-z}$ only. This can be differentiated as often as one likes, so the function can be, too. Such functions are rigid. On a connected open set little of one of them decides the whole, and its absolute value has no peaks unless it is constant.
 belongs: >-
   A reading belongs if its theorems hold for every function with a complex derivative at each point of an open set of the plane and need nothing but discs and triangles. What a loop round a hole picks up is asked in *What does an integral round a loop pick up?* Continuation along paths, functions with given zeros, and maps of whole regions have inquiries of their own.
 readings:
@@ -45,16 +45,17 @@ readings:
     question: When does a round trip cost nothing?
     role: spine
     answer: >-
-      Along a path one can add up the values of a function, each multiplied by the step. If the function is the derivative of another one, only the two ends count, and a round trip gives $0$. Conversely, if every triangle gives $0$, the function is a derivative on the disc. A complex derivative on an open set is enough for the triangles: cut one into four again and again and follow the worst part. It shrinks to a point, and near a point the
+      Along a path one can add up the values of a function, each multiplied by the step. If the function is the derivative of another one, only the two ends count, and a round trip gives $0$. Conversely, if a function on a disc is continuous and every triangle gives $0$, it is a derivative there. If a function has a complex derivative at every point of an open set, all triangles that lie in the set with their inside give $0$: cut one into four again and again and follow the worst part. It shrinks to a point, and near a point the
       function is almost $c+az$, which costs nothing.
     opening: >-
-      Walk round the triangle with the corners $0$, $4$ and $3i$. At each step multiply the step by the place where you are, and add everything up. The result is $0$. Now multiply each step by the mirror image $\bar z$ of the place instead. The result is $12i$. The triangle has the area $6$. With another triangle, somewhere else, one again finds $2i$ times the area.
+      Walk round the triangle with the corners $0$, $4$ and $3i$. At each step multiply the step by the place where you are, and add everything up. The result is $0$. Now multiply each step by the mirror image $\bar z$ of the place instead. The result is $12i$. The triangle has the area $6$. With another triangle, somewhere else, one again finds $2i$ times the area, if one walks round it counterclockwise.
     able:
       - compute an integral along a path from the definition or from an antiderivative
       - bound such an integral by the length of the path
       - explain what the integral of $\bar z$ measures, and why its value does not depend on where the triangle lies
       - prove that a holomorphic function has the integral $0$ round each triangle, without assuming that the derivative is continuous
-      - say why $\frac1z$ has antiderivatives on small discs and none on the plane without $0$
+      - say why every closed path in a disc costs nothing if every triangle does
+      - compute what $\frac1z$ gives round a circle, and say why it has antiderivatives on small discs and none on the plane without $0$
     needs:
       holomorphic/what-complex-differentiability-say-about: Near a point such a function is $c+ah$ up to a small error.
       riemann-integral/why-area-slope-inverse-each: The integral, and how it is found from an antiderivative.
@@ -79,7 +80,7 @@ readings:
     answer: >-
       Everything. The value at the centre is the average of the values on the circle. For another point inside, the values are weighted by $\frac{w}{w-z}$, and this is Cauchy's formula. The point $z$ stands only in the weight, and the weight is a geometric series in $z$. So the function is the sum of a power series in every disc that fits into its open set. It has derivatives of all orders, although only one was asked for. And a uniform limit of such functions is one again.
     opening: >-
-      Take $z^3-2z+5$ at the four points $1,i,-1,-i$. The values are $4$, $5-3i$, $6$, $5+3i$. Their average is $5$, and $5$ is the value at the centre. Try it with other polynomials of degree at most $3$, or for degree $10$ with eleven points that divide the circle evenly. It never fails. So a few points on a circle know what happens in the middle.
+      Take $z^3-2z+5$ at the four points $1,i,-1,-i$. The values are $4$, $5-3i$, $6$, $5+3i$. Their average is $5$, and $5$ is the value at the centre. Try it with other polynomials of degree at most $3$, or for degree $10$ with eleven points that divide the circle evenly. It never fails. So a few points on a circle know what happens in the middle, if there are more of them than the degree.
     able:
       - compute the value at a point inside from the values on the circle
       - derive the power series and bound its coefficients
@@ -98,7 +99,7 @@ readings:
       refutes: [ana.plane.false-boundary, ana.complex.false-real-limit]
     leads:
       holomorphic/how-rigid-such-function: A function that is a power series near each point cannot be changed in one place only.
-      fourier-series/how-much-of-each-wave: On a circle the terms $z^n$ are the pure waves, and the coefficients of the power series are their shares.
+      fourier-series/how-much-of-each-wave: On the unit circle the terms $z^n$ are the pure waves, and the coefficients of the power series are their shares.
       residues/what-happens-near-hole: What if the function is not defined at one point inside?
       generating/what-recursion-as-function: How fast a counting sequence grows can often be read off from the nearest point at which its function breaks down.
     note: >-
@@ -142,12 +143,12 @@ readings:
     question: Where can such a function be largest?
     role: spine
     answer: >-
-      Nowhere inside, unless it is constant. Think of $|f|$ as the height of a landscape. The value at a point is the average over each small circle, so no point is a peak. More is true: near each of its values the function takes all others. And the same thought for $\frac1f$ says that the only hollows are zeros. For a polynomial this gives a root, since far away the landscape rises on all sides. For a function from the disc to itself that keeps the centre it says that no point moves outwards, and
+      Nowhere inside a connected open set, unless it is constant there. Think of $|f|$ as the height of a landscape. The value at a point is the average over each small circle, so no point is a peak. More is true: with each value the function also takes all values close to it. And the same thought for $\frac1f$ says that the only hollows are zeros. For a polynomial this gives a root, since far away the landscape rises on all sides. For a function from the disc to itself that keeps the centre it says that no point moves outwards, and
       so the symmetries of the disc are known.
     opening: >-
-      Put any number of pins on the edge of a round table of radius $1$, as you like, several in one hole if you wish. For a point of the table multiply its distances to all pins. In the centre the product is $1$. Can you place the pins so that the product is at most $1$ on the whole edge? You cannot. For every arrangement there is a point on the edge where it is at least $2$.
+      Put one or more pins on the edge of a round table of radius $1$, as you like, several in one hole if you wish. For a point of the table multiply its distances to all pins. In the centre the product is $1$. Can you place the pins so that the product is at most $1$ on the whole edge? You cannot. For every arrangement there is a point on the edge where it is at least $2$.
     able:
-      - use the average over a circle to exclude a largest value
+      - use averages over a circle, or over the corners of a regular polygon, to find a point with a large value and to exclude a largest one inside
       - prove that every polynomial that is not constant has a root, and say what the landscape has to do with it
       - explain why $|f|$ can have a least value and where it must be
       - apply Schwarz's lemma, after moving points to the centre
@@ -167,4 +168,4 @@ readings:
       zeros/how-many-zeros-can-bounded: How many zeros may a function on the disc have if it stays below $1$?
     note: >-
       The pins: [[x.ana.plane.far-value]], by averaging over the solutions of $z^n=p(0)$. Give it at the end; the maximum principle first gives a value above $1$, unless the polynomial is constant. The wrong turn: the average excludes a hollow as well. It excludes a least value of $|f|$ only where $f\ne0$, because one must divide; and this turns into the proof of the fundamental theorem. Show the way down as a picture. That the page needs a least value on a large disc is compactness. Keep the
-      other proofs of the theorem to one margin note with a link to the comparison. Problem: a holomorphic map of the disc into itself with two fixed points is the identity. Pictures: the landscape of a polynomial of degree $3$ by contour lines, pits at the roots and passes at the zeros of the derivative; a point and where Schwarz's lemma lets it go.
+      other proofs of the theorem to one margin note with a link to the comparison. Problem: a holomorphic map of the disc into itself with two fixed points is the identity. Pictures: the landscape of a polynomial of degree $3$ by contour lines, with three different roots, pits at the roots and passes at those zeros of the derivative that are not roots; a point and where Schwarz's lemma lets it go.

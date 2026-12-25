@@ -90,3 +90,136 @@ with Fig("table", 200) as f:
     for x in range(5):
         f.text(X0 + (x + .5) * W, 10, str(x), size=11.5)
     f.text(X0 - 6, 10, "_x_", size=11.5); f.text(10, Y0 + 19, "_y_", size=11.5)
+
+
+# ------------------------------------------------- why can a number not be factored in two ways?
+into("dev.nt.division.exponents.one-factorisation")
+
+with Fig("hidden", 176) as f:
+    low = [(3, 58), (3, 98), (7, 158), (7, 198)]
+    for y, pairs in ((22, ((0, 1), (2, 3))), (154, ((0, 2), (1, 3)))):
+        for i, j in pairs:
+            n, x = low[i][0] * low[j][0], (low[i][1] + low[j][1]) / 2
+            if y > 90:
+                x = 98 if i == 0 else 158
+            assert n % 4 == 1
+            for k in (i, j):
+                f.line(x, y + (9 if y < 90 else -11), low[k][1], 88 + (-13 if y < 90 else 13), "h")
+            f.text(x, y + 5, str(n))
+    for p, x in low:
+        assert p % 4 == 3
+        f.raw(f'<circle class="c" cx="{x}" cy="88" r="12"/>')
+        f.text(x, 93, str(p), size=13)
+
+with Fig("strip", 128) as f:
+    X, Y, W, u = 34, 14, 214, 8.6
+    f.box(X, Y, W, 5 * u, "wash", r=0)
+    f.raw(f'<rect class="l" fill="none" x="{X}" y="{Y}" width="{W}" height="{n1(11 * u)}"/>')
+    f.line(X, Y + 5 * u, X + W, Y + 5 * u, "l")
+    f.text(X - 12, Y + 2.5 * u + 5, "5"); f.text(X - 12, Y + 8 * u + 5, "6")
+    f.text(X + W / 2, Y + 2.5 * u + 5, "taken away", size=12); f.text(X + W / 2, Y + 8 * u + 5, "2 · 3 · 13 · 17", size=12)
+    f.text(X + W / 2, Y + 11 * u + 16, "13 · 17", size=12)
+
+with Fig("box", 212) as f:
+    P = lambda a, b, c: (22 + 44 * a + 36 * b, 176 - 14 * b - 86 * c + 4 * a)
+    D = [(a, b, c) for a in range(4) for b in range(3) for c in range(2)]
+    val = lambda d: 2 ** d[0] * 3 ** d[1] * 5 ** d[2]
+    assert sorted(map(val, D)) == [n for n in range(1, 361) if 360 % n == 0]
+    lo, hi = (1, 0, 0), (2, 2, 1)
+    assert math.gcd(18, 20) == val(lo) and math.lcm(18, 20) == val(hi) and val((1, 2, 0)) == 18 and val((2, 0, 1)) == 20
+    inside = lambda d: all(l <= x <= h for l, x, h in zip(lo, d, hi))
+    for d in D:
+        for i in range(3):
+            e = tuple(x + (j == i) for j, x in enumerate(d))
+            if e in D:
+                f.line(*P(*d), *P(*e), "l" if inside(d) and inside(e) else "h")
+    for d in D:
+        n, (x, y) = val(d), P(*d)
+        big = n in (18, 20, 2, 180)
+        f.dot(x, y, "a" if n in (18, 20) else "b" if big else "c", 5 if big else 2.6)
+        if big or n in (1, 3, 5, 8, 360):
+            f.text(x + (-7 if n in (5, 2, 20) else 7 if n != 1 else -7), y + (15 if n in (1, 2, 8) else -5), str(n), "end" if n in (1, 2, 5, 20) else "start", 12)
+
+with Fig("spiral", 196) as f:
+    cx, cy = 128, 98
+    at = lambda t, r: (cx + r * math.sin(2 * math.pi * t), cy - r * math.cos(2 * math.pi * t))
+    R = lambda t: 46 + 5.6 * t
+    fifth = math.log2(1.5)
+    f.path("M" + "L".join(f"{n1(x)} {n1(y)}" for x, y in (at(i / 60, R(i / 60)) for i in range(int(12 * fifth * 60) + 1))), "h")
+    f.line(cx, cy - 34, cx, 6, "h")
+    for k in range(13):
+        x, y = at(k * fifth, R(k * fifth))
+        f.dot(x, y, "a" if k in (0, 12) else "b", 4.6 if k in (0, 12) else 3.6)
+    assert 0 < 12 * fifth - 7 < .02
+    f.text(cx - 9, cy - 40, "0", "end", 11.5); x, y = at(12 * fifth, R(12 * fifth)); f.text(x + 8, y + 2, "12", "start", 11.5)
+
+
+# ------------------------------------------------- what can one still do when only remainders are kept?
+into("dev.nt.division.linear-congruence.what-remainders-keep")
+
+ray = lambda cx, cy, i, m, r: (cx + r * math.sin(2 * math.pi * i / m), cy - r * math.cos(2 * math.pi * i / m))
+
+with Fig("wound", 232) as f:
+    cx, cy, R = 128, 122, lambda t: 34 + 4.6 * t
+    f.path("M" + "L".join(f"{n1(x)} {n1(y)}" for x, y in (ray(cx, cy, k / 12, 5, R(k / 12)) for k in range(14 * 12 + 1))), "h")
+    for c in range(5):
+        x, y = ray(cx, cy, c, 5, 22)
+        f.line(x, y, *ray(cx, cy, c, 5, R(c + 10) + 5), "h")
+    for n in range(15):
+        x, y = ray(cx, cy, n, 5, R(n))
+        f.dot(x, y, "a" if n % 5 == 3 else "c", 4.4)
+        u, v = ray(0, 0, n + 1.25, 5, 12)
+        f.text(x + u, y + v + 4, str(n), size=11.5)
+
+with Fig("six", 236) as f:
+    cx, cy = 128, 118
+    at = [ray(cx, cy, i, 15, 88) for i in range(15)]
+    for k in range(5):
+        tri = [x for x in range(15) if x % 5 == k]
+        to = {6 * x % 15 for x in tri}
+        assert len(to) == 1 and to <= set(tri)
+        t = to.pop()
+        for x in tri:
+            if x != t:
+                f.arrow(*at[x], *at[t], bend=0, k="l" if k == 1 else "h")
+    for x in range(15):
+        f.dot(*at[x], "a" if x in {6 * y % 15 for y in range(15)} else "c", 4.8)
+        u, v = ray(cx, cy, x, 15, 105)
+        f.text(u, v + 4, str(x), size=12)
+
+
+def places(f, X=54, Y=22, W=44, H=38):
+    """The numbers from 0 to 14 by their remainders modulo 3 (rows, 0 below) and modulo 5 (columns)."""
+    P = lambda n: (X + W * (n % 5) + W / 2, Y + H * (2 - n % 3) + H / 2)
+    assert len({P(n) for n in range(15)}) == 15
+    for c in range(5):
+        f.text(X + W * c + W / 2, Y + 3 * H + 17, str(c), size=11.5)
+    for r in range(3):
+        f.text(X - 14, Y + H * (2 - r) + H / 2 + 4, str(r), size=11.5)
+    f.text(X + 5 * W / 2, Y + 3 * H + 34, "modulo 5", size=11.5)
+    f.text(20, Y - 8, "modulo 3", "start", 11.5)
+    return P
+
+
+with Fig("grid", 176) as f:
+    f.box(54, 22, 220 - 24, 38, "wash", r=6)
+    f.box(54 + 3 * 39.2, 22, 39.2, 114, "wash", r=6)
+    P = places(f, W=39.2)
+    assert [n for n in range(15) if n % 3 == 2 and n % 5 == 3] == [8]
+    x, y = P(8)
+    f.raw(f'<circle class="l" fill="none" cx="{n1(x)}" cy="{n1(y)}" r="13"/>')
+    for n in range(15):
+        x, y = P(n)
+        f.text(x, y + 5, str(n))
+
+with Fig("drop", 176) as f:
+    P = places(f, W=39.2)
+    for n in range(15):
+        x, y = P(n)
+        t = 6 * n % 15
+        assert P(t)[0] == x and t % 3 == 0
+        f.text(x, y + 5, str(n))
+        if n % 3 == 1:
+            f.arrow(x, y, *P(t), cut=(11, 12))
+        if n % 3 == 2:
+            f.arrow(x, y, *P(t), bend=-30, k="h", cut=(11, 12))

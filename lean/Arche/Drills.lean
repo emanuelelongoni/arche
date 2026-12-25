@@ -21,6 +21,7 @@ import Arche.Drills.Items.Dedekind
 import Arche.Drills.Items.Equality
 import Arche.Drills.Items.IndexOfIntersection
 import Arche.Drills.Items.Lagrange
+import Arche.Drills.Items.OneAndAll
 import Arche.Drills.Items.OrbitStabiliser
 import Arche.Drills.Items.Partition
 import Arche.Drills.Items.PlacementLaws
@@ -170,7 +171,15 @@ import Arche.Drills.Items.ModuloP
 import Arche.Drills.Items.RotatingTuples
 import Arche.Drills.Items.ConjugatingItself
 import Arche.Drills.Items.RingsOfBeads
+import Arche.Drills.Items.EnoughOpens
+import Arche.Drills.Items.Stages
+import Arche.Drills.Items.TwoPointMaps
+import Arche.Drills.Items.SameNumber
+import Arche.Drills.Items.HowManyChoices
+import Arche.Drills.Items.OneFactorisation
 import Arche.Drills.Items.ThreePoints
 import Arche.Drills.Items.WhatIsReached
 import Arche.Drills.Items.DistancesAlone
 import Arche.Drills.Items.WithoutARuler
+import Arche.Drills.Items.RemaindersKeep
+import Arche.Drills.Items.WhatFixedPointsKnow

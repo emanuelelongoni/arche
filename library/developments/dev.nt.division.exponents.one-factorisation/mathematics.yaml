@@ -1,0 +1,154 @@
+# The mathematics that the reading states in its own prose and that no atom holds, with its certificates (R16).
+- id: m1
+  place: The opening and "What each of them uses"
+  claim: Let M be the set of positive integers with remainder 1 on division by 4. A member other than 1 cannot be split if it is not a product of two members
+    other than 1. M contains 1 and all products of its members. 45 = 5*9, and 5, 9, 21, 49 cannot be split. The only ways to write 441 as a product of members
+    that cannot be split are 9*49 and 21*21, up to order. There are no integers x, y with 9x + 21y = 1, although 1 is the only member of M that divides
+    (with quotient in M) both 9 and 21. The difference of two members of M is a multiple of 4 and not a member.
+  lean:
+    path: lean/Arche/Developments/OneFactorisation/Claim1.lean
+    declaration: Arche.Developments.OneFactorisation.Claim1.certificate
+    scope: 'For the set M of positive integers with remainder 1 on division by 4 the whole claim is proved: M contains 1 and all products of its members,
+      45 = 5*9, the members 5, 9, 21 and 49 cannot be split, and the products of members that cannot be split with the value 441 are exactly 9*49 and 21*21,
+      up to order. No integers x, y satisfy 9x + 21y = 1, 1 is the only member that divides both 9 and 21 with quotients in M, and the difference of any
+      two members, equal ones included, is a multiple of 4 and not a member. Nothing of the claim is left out.'
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m2
+  place: The pause after the theorem and the note "A tool, or the thing itself?"
+  claim: Let M be a set of positive integers that contains 1 and all products of its members. Say that m divides n in M if n = m k with k in M, and that
+    a member other than 1 cannot be split if it is not a product of two members other than 1. Then every member of M is a product of members that cannot
+    be split. This is so in only one way up to order, for all members, if and only if every member that cannot be split and divides in M a product of two
+    members divides in M one of the two.
+  lean:
+    path: lean/Arche/Developments/OneFactorisation/Claim2.lean
+    declaration: Arche.Developments.OneFactorisation.Claim2.certificate
+    scope: For every set M of positive integers that contains 1 and all products of its members, every member is a product of members that cannot be split.
+      This is so in only one way up to order, for all members, if and only if every member that cannot be split and divides a product of two members divides
+      one of the two, where "divides" means everywhere that the quotient is in M. Nothing of the claim is left out.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m3
+  place: '"Second reason: subtract"'
+  claim: There is no list of primes p_2, ..., p_k with 5 p_2 ... p_k = 11*13*17. If an integer P satisfies 5P = 11*13*17, then 2*3*13*17 = 5 (P - 13*17).
+    For positive primes with p_1 ... p_k = q_1 ... q_l = n and p_1 < q_1, the number m = (q_1 - p_1) q_2 ... q_l satisfies 1 <= m < n, m = n - p_1 q_2 ...
+    q_l, and p_1 divides m.
+  lean:
+    path: lean/Arche/Developments/OneFactorisation/Claim3.lean
+    declaration: Arche.Developments.OneFactorisation.Claim3.certificate
+    scope: There is no list of primes p_2, ..., p_k with 5 p_2 ... p_k = 11*13*17, and 5P = 11*13*17 implies 2*3*13*17 = 5 (P - 13*17) for integers P; since
+      no integer satisfies the condition, the same step is proved for rational P too. For all lists of primes with p_1 ... p_k = q_1 ... q_l = n and p_1
+      < q_1, the number m = (q_1 - p_1) q_2 ... q_l satisfies 1 <= m < n and m = n - p_1 q_2 ... q_l, and p_1 divides m. Nothing of the claim is left out;
+      the rest of the proof by subtraction is not part of it.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m4
+  place: '"A number is a list" and "Sums are harder"'
+  claim: The number 360 has exactly 24 positive divisors, 4*3*2. gcd(18, 20) = 2 and lcm(18, 20) = 180, and the numbers d with 2 | d | 180 are exactly the
+    divisors of 360 whose exponents of 2, 3, 5 lie between those of 2 and of 180. For a prime p and nonzero integers m, n with v_p(m) < v_p(n) one has m
+    + n != 0 and v_p(m + n) = v_p(m). If v_p(m) = v_p(n) then m + n = 0 or v_p(m + n) >= v_p(m).
+  lean:
+    path: lean/Arche/Developments/OneFactorisation/Claim4.lean
+    declaration: Arche.Developments.OneFactorisation.Claim4.certificate
+    scope: The number 360 has exactly 24 = 4*3*2 positive divisors, one for each choice of the exponents of 2, 3 and 5 in the box, gcd(18, 20) = 2 and lcm(18,
+      20) = 180, and the numbers d with 2 | d | 180 are exactly the divisors of 360 whose exponents of 2, 3, 5 lie between those of 2 and of 180. For every
+      prime p and all nonzero integers m, n it proves both statements on the exponent of m + n, for v_p(m) < v_p(n) and for v_p(m) = v_p(n). Nothing of
+      the claim is left out.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m5
+  place: '"Roots"'
+  claim: For a positive rational number r = a/b put v_p(r) = v_p(a) - v_p(b); this does not depend on the choice of a and b. Then v_p(r^2) = 2 v_p(r) for
+    every prime p, so all exponents of the square of a rational number other than 0 are even. The number sqrt 12 is irrational. A positive rational number
+    all of whose exponents are >= 0 is an integer.
+  lean:
+    path: lean/Arche/Developments/OneFactorisation/Claim5.lean
+    declaration: Arche.Developments.OneFactorisation.Claim5.certificate
+    scope: For every prime p, v_p(a) - v_p(b) is the same for all fractions a/b of positive integers with the same value, v_p(r^2) = 2 v_p(r) for positive
+      rational r, and all exponents of the square of a rational number other than 0 are even. The square root of 12 is irrational, by the exponent of 3,
+      and a positive rational number all of whose exponents are >= 0 is an integer. Nothing of the claim is left out.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m6
+  place: The problem "Why a piano is never in tune"
+  claim: For integers m >= 1 and n one has (3/2)^m != 2^n. And (3/2)^12 / 2^7 = 531441/524288, which lies between 1.0136 and 1.0137.
+  lean:
+    path: lean/Arche/Developments/OneFactorisation/Claim6.lean
+    declaration: Arche.Developments.OneFactorisation.Claim6.certificate
+    scope: For all integers m >= 1 and n, (3/2)^m is not 2^n, and (3/2)^12 / 2^7 = 531441/524288 lies strictly between 1.0136 and 1.0137. Nothing of the
+      claim is left out. That pure fifths and octaves are the ratios 3/2 and 2 is the translation of the problem and is not part of the theorem.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m7
+  place: The problem "What cannot be split in the small world"
+  claim: Let M be the set of positive integers with remainder 1 on division by 4. A member n > 1 of M is not a product of two members other than 1 if and
+    only if n is a prime number, or n is a product of two primes, equal or not, that both have remainder 3 on division by 4.
+  lean:
+    path: lean/Arche/Developments/OneFactorisation/Claim7.lean
+    declaration: Arche.Developments.OneFactorisation.Claim7.certificate
+    scope: For every member n > 1 of the set M of positive integers with remainder 1 on division by 4, n is not a product of two members other than 1 if
+      and only if n is a prime number or a product of two primes, equal or not, that both have remainder 3 on division by 4. Nothing of the claim is left
+      out.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m8
+  place: '"What each of them uses", the sentence on sqrt(-5)'
+  claim: Among the numbers a + b sqrt(-5) with integers a, b one has 21 = 3*7 = (1 + 2 sqrt(-5))(1 - 2 sqrt(-5)). None of the four factors is a product
+    of two such numbers unless one of these is 1 or -1. The factor 3 is not 1 or -1 times one of 1 + 2 sqrt(-5), 1 - 2 sqrt(-5).
+  lean:
+    path: lean/Arche/Developments/OneFactorisation/Claim8.lean
+    declaration: Arche.Developments.OneFactorisation.Claim8.certificate
+    scope: For each complex number s with s^2 = -5 and the numbers a + bs with integers a, b, it proves 21 = 3*7 = (1 + 2s)(1 - 2s), that none of the four
+      factors is a product of two such numbers unless one of these is 1 or -1, and that 3 is not 1 or -1 times 1 + 2s or 1 - 2s. Nothing of the claim is
+      left out.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m9
+  place: The paragraph after the pause of "What each of them uses"
+  claim: Let M be the set of odd positive integers. It contains 1 and all products of its members. Every member is a product of members that cannot be split,
+    in only one way up to order. The difference of two members is even and so not a member.
+  lean:
+    path: lean/Arche/Developments/OneFactorisation/Claim9.lean
+    declaration: Arche.Developments.OneFactorisation.Claim9.certificate
+    scope: For the set M of odd positive integers it proves that M contains 1 and all products of its members, that every member is a product of members
+      that cannot be split, in only one way up to order, and that the difference of any two members, equal ones included, is even and not a member. It also
+      proves that the members that cannot be split are exactly the odd primes, so the factorisation in M is the ordinary one. Nothing of the claim is left
+      out.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer

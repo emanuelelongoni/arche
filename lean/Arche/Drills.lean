@@ -382,6 +382,7 @@ import Arche.Drills.Items.Brackets
 import Arche.Drills.Items.TheGenerousBank
 import Arche.Drills.Items.HatsInALine
 import Arche.Drills.Claims.Maps
+import Arche.Drills.Claims.NaturalRules
 import Arche.Drills.Claims.Sentences
 import Arche.Drills.Items.TwelvePlaces
 import Arche.Drills.Items.OneNumber
@@ -417,6 +418,7 @@ import Arche.Drills.Items.AskOneGroup
 import Arche.Drills.Items.WriteItOnce
 import Arche.Drills.Items.NoBestClock
 import Arche.Drills.Claims.ProofObjects
+import Arche.Drills.Claims.QuotientRings
 import Arche.Drills.Items.NameTheNumbers
 import Arche.Drills.Items.EachItsOwn
 import Arche.Drills.Items.FingerOnTheCorner
@@ -432,4 +434,6 @@ import Arche.Drills.Items.StepThatVanished
 import Arche.Drills.Items.TwoAltimeters
 import Arche.Drills.Items.FogOnTheMountain
 import Arche.Drills.Items.FourCorners
+import Arche.Drills.Items.NaturalRules
 import Arche.Drills.Items.PercentsAdd
+import Arche.Drills.Items.QuotientRings

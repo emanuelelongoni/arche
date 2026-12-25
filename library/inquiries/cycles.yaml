@@ -1,0 +1,57 @@
+# What the reader works on alone at the end of the inquiry. The format is in README.md.
+- id: board-of-your-own
+  title: A board of your own
+  question: |-
+    Draw some cells and join some of them by lines, so that one can get from each cell to each other one. On all cells but one lies a tile, and no two tiles are alike. A move slides a tile along a line into the empty cell. The fifteen puzzle is one such board. Which arrangements can be reached on yours?
+
+    1. Take four cells in a square, then five or six cells in a ring. Count the arrangements that can be reached and that have the empty cell in its old place. What do all of them have in common?
+    2. Now a board of two rows with three cells each. Count again, by hand or with a program. What does the sign forbid, and why? Does it forbid everything that is not reached?
+    3. Add one line to a ring of six cells, so that a triangle appears. What becomes of your argument from part 2? Which arrangements can be reached now?
+    4. When the empty cell makes a round trip and comes back, what has happened to the tiles? Which cycles can you make in this way? Use what you know about cycles that together give all permutations, or all even ones.
+    5. Say for as many kinds of boards as you can which arrangements are reached. What goes wrong if one cell or one line holds two parts of the board together? Look for a board that disagrees with your rule.
+  good:
+    - "For each board it is said what is proved to be impossible and what is shown to be possible. These are two different arguments."
+    - "The boards that can be coloured with two colours, so that each line joins different colours, are kept apart from the others."
+    - "Part 4 follows one round trip exactly, tile by tile, before it speaks of all."
+  note: |-
+    Counted by a program, with the empty cell back in its old place: $3$ arrangements for the square, $60$ of $120$ for the board of two rows with three cells, $5$ for the ring of six cells. If one line makes a triangle in this ring, there are $120$ of $120$.
+
+    For boards that are not rings, and that stay in one piece whenever one cell is taken away, one expects this rule: all even arrangements if the board can be coloured with two colours, and all arrangements if not. There is one famous exception. Take a ring of six cells, and a seventh cell in the middle that is joined to two opposite cells of the ring. It cannot be coloured with two colours, but it has only $120$ arrangements of $720$, also counted by a program. R. M. Wilson showed in 1974 that it is the only exception ("Graph puzzles, homotopy, and the alternating group", *Journal of Combinatorial Theory B* 16). This is quoted and not proved here.
+  why: |-
+    *Forbidden or not found.* A sign shows in one line that something is impossible. That everything else can be done needs moves that one can name. The two together make a theorem.
+- id: rule-for-a-deck
+  title: How long does a deck remember?
+  question: |-
+    A mixing rule without chance is a permutation of the places of a deck. Do it again and again, and one day the deck is back in its first order. When?
+
+    1. Take this rule. Lay the cards one by one from the top of the old pile on a new one: the first card, the second one *on top* of it, the third one *under* both, the fourth on top of all, and so on, in turn. Write down the permutation for $4$, $5$ and $6$ cards, and its cycles. After how many rounds are the cards back?
+    2. Let a program find the number of rounds for all decks up to $100$ cards. Does a larger deck need more rounds?
+    3. Look for a formula for the place to which a card goes, by counting the places from a good point and allowing negative numbers. For an even number $n$ of cards, compare the number of rounds with the powers of $2$ modulo $2n + 1$. State a rule, test it, and try to prove it.
+    4. How often is the rule an odd permutation? Find the sign for every $n$ without using the cycles.
+    5. Invent a rule of your own. Is its number of rounds as regular? What is the largest number of rounds that *any* rule could have for a deck of $10$ cards, and which shape has the permutation then?
+  good:
+    - "The cycles for the small decks are found by hand and agree with the program."
+    - "It is said clearly whether the permutation moves places or cards, and the text keeps to it."
+    - "The rule in part 3 is stated for a definite kind of $n$, and it is said how far it was tested and what is proved."
+  note: |-
+    Three checks, calculated by a program. With $4$ cards one needs $3$ rounds, with $6$ cards $6$, and with $52$ cards $12$. For the last question of part 5: the lengths of the cycles add up to $10$, and their least common multiple shall be large. The answer is $30$.
+  why: |-
+    *Cards that calculate.* For some rules, a round multiplies the number of each place by a fixed number, modulo another one and up to the sign. Then a question about a pile of cards belongs to number theory, and answers go back and forth.
+- id: large-pieces
+  title: The largest piece
+  question: |-
+    A permutation falls apart into cycles, and a whole number into prime factors. Do the pieces look alike?
+
+    1. Let a program choose many random permutations of $1000$ points. How many cycles have they on average? How often is there a cycle longer than one half of all points? Compare with what you can prove.
+    2. Now take whole numbers. Count the $k \le 10^4$, and then the $k \le 10^6$, that have a prime factor larger than $\sqrt k$. Why can there be at most one such prime factor? Why does the number of digits play the part of the number of points?
+    3. Show that the share of the permutations of $n$ points with a cycle longer than $\tfrac n2$ comes near to $\log 2$ when $n$ grows. The share of the numbers in part 2 has the same limit. Which sum over primes would you have to know for this?
+    4. Compare further. What corresponds to a fixed point, and what to a permutation that is one single cycle? How often do both occur? Where does the comparison fail?
+    5. How long is the longest cycle on average, as a part of $n$? Make experiments for several $n$. Do the same with the logarithm of the largest prime factor of $k$, as a part of the logarithm of $k$.
+  good:
+    - "Each number from an experiment stands beside the number of trials, and proved results are kept apart from observed ones."
+    - "The argument that there is at most one large piece is given for both sides."
+    - "At least one place is named where permutations and numbers do *not* behave alike."
+  note: |-
+    Among the $k$ from $2$ to $10^4$, and also among those from $2$ to $10^6$, there are $73.2$ in a hundred with a prime factor larger than $\sqrt k$, counted by a program. So these experiments do not yet show the limit, which is $\log 2 = 0.693\ldots$: the share comes near to it only very slowly. The limit is quoted here from number theory (K. Dickman, 1930) and not proved.
+  why: |-
+    *Two worlds.* Nobody mixes the prime factors of a number like cards. Is there any reason why its largest piece should behave like the longest cycle of a random permutation? An experiment can suggest an answer, but it does not prove one.

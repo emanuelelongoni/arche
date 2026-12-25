@@ -1,0 +1,88 @@
+id: ring.factoring.roots-of-unity.proof
+kind: proof
+cluster: ring-factoring
+status: draft
+title: Raising to the power q permutes a basis
+gist: Modulo Xⁿ−1 the powers of X form a basis that is permuted, so an element is fixed exactly if its coefficients
+  are constant on the orbits.
+body: |-
+  *The argument*
+
+  *Step 1.* The polynomial $f=X^n-1$ has no repeated factor. If $f=g^2h$, then $g$ divides $f$ and $f'=nX^{n-1}$ by the product rule [[ring.multiple.product]]. As $n\ne0$ in $F$, $g$ divides $X^n$ and $X^n-1$, so it divides $1$.
+
+  *Step 2.* The number of irreducible factors is the number of orbits. Let $x$ be the class of $X$ in $A=F[X]/(f)$. The elements $x^i$ with $i\in\mathbb Z/n$ form a basis of $A$, since $x^n=1$. By [[ring.factoring.count]] (a) the map $a\mapsto a^q$ is linear, so it sends $\sum c_ix^i$ to $\sum c_ix^{qi}$. As $q$ is prime to $n$, $i\mapsto qi$ is a permutation. So $\sum c_ix^i$ is fixed exactly if $c_{qi}=c_i$ for all $i$, that is, if the coefficients are constant on each orbit. Hence the dimension of the space of fixed elements is the number of orbits, and [[ring.factoring.count]] gives the claim.
+
+  *Step 3.* For each $d\mid n$ there are $\frac{\varphi(d)}{\operatorname{ord}_d(q)}$ orbits whose elements have the additive order $d$ in $\mathbb Z/n$, and each has $\operatorname{ord}_d(q)$ elements. The elements of additive order $d$ are the $j\frac nd$ with $j$ prime to $d$, and $j$ matters modulo $d$. There are $\varphi(d)$ of them. The permutation multiplies $j$ by $q$, and $q^kj=j$ modulo $d$ exactly if $d$ divides $q^k-1$. The sum over $d$ is the formula in (a).
+
+  *Step 4.* Let $g$ be an irreducible factor of $X^n-1$ of degree $m$, and let $d\ge1$ be the least number for which $g$ divides $X^d-1$. Then $d\mid n$ and $m=\operatorname{ord}_d(q)$. Let $x$ be the class of $X$ in the field $E=F[X]/(g)$ [[ring.splitting.quotient]], which has $q^m$ elements. Then $x^i=1$ exactly if $g$ divides $X^i-1$, so $d$ is the order of $x$, and $d\mid n$. Put $k=\operatorname{ord}_d(q)$. The elements $x,x^q,\dots,x^{q^{k-1}}$ are different. They are roots of $g$ in $E$, because $g(y^q)=g(y)^q$ for all $y\in E$, as raising to the power $q$ respects sums and products [[ring.characteristic.additive-power]] and fixes the coefficients [[fld.finite.quoted-power-identity]]. So $m\ge k$ by [[ring.poly.root-bound]]. On the other hand $x^{q^k}=x$. The elements $y\in E$ with $y^{q^k}=y$ are closed under sums and products and contain $F$ and $x$, so they are all of $E$. By [[ring.poly.root-bound]] $q^m\le q^k$, and $m\le k$.
+
+  *Step 5.* For $d\mid n$ let $a_d$ be the number of irreducible factors for which $d$ is the least number in the fourth step. Then $a_d=\frac{\varphi(d)}{\operatorname{ord}_d(q)}$. The irreducible factors of $X^d-1$ are those of $X^n-1$ whose least number $e$ divides $d$. So the first three steps, for $d$ in the place of $n$, give
+  $$\sum_{e\mid d}a_e=\sum_{e\mid d}\frac{\varphi(e)}{\operatorname{ord}_e(q)}$$
+  for every $d\mid n$. By induction on $d$ the terms with $e<d$ agree, so the terms for $d$ agree, too. With the third and the fourth step this is (b). $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: ring.factoring.roots-of-unity
+requires:
+- atom: ring.factoring.count
+  capability: apply
+  reason: The number of factors is the dimension of the space of fixed elements.
+- atom: ring.multiple.product
+  capability: apply
+  reason: A repeated factor divides the derivative.
+- atom: ring.splitting.quotient
+  capability: apply
+  reason: Remainders modulo an irreducible polynomial form a field.
+- atom: ring.characteristic.additive-power
+  capability: apply
+  reason: Raising to a power of the characteristic respects sums.
+- atom: ring.poly.root-bound
+  capability: apply
+  reason: A polynomial has at most as many roots as its degree.
+- atom: fld.finite.quoted-power-identity
+  capability: apply
+  reason: Every element of F is its own q-th power.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The polynomial $f=X^n-1$ has no repeated factor.
+  title: No repeated factor
+- id: s2
+  output: The number of irreducible factors is the number of orbits.
+  title: Fixed elements
+  after:
+  - s1
+- id: s3
+  output: For each $d\mid n$ there are $\frac{\varphi(d)}{\operatorname{ord}_d(q)}$ orbits whose elements have the
+    additive order $d$ in $\mathbb Z/n$, and each has $\operatorname{ord}_d(q)$ elements.
+  title: The sizes of the orbits
+- id: s4
+  output: Let $g$ be an irreducible factor of $X^n-1$ of degree $m$, and let $d\ge1$ be the least number for which
+    $g$ divides $X^d-1$.
+  title: The degree of a factor
+- id: s5
+  output: For $d\mid n$ let $a_d$ be the number of irreducible factors for which $d$ is the least number in the
+    fourth step.
+  title: How many factors of each kind
+  after:
+  - s2
+  - s3
+  - s4
+hypotheses:
+- hypothesis: $n$ is prime to $q$.
+  used_in:
+  - s1
+  - s2
+  note: For $q=n=2$ we have $X^2-1=(X-1)^2$.
+lean:
+  path: lean/Arche/Lessons/Next/N1Factoring/Unity.lean
+  declaration: Arche.Lessons.Next.N1Factoring.Unity.rootsOfUnity
+  scope: 'All of (a) and (b) and the example, by the five steps of the prose; ord_d(q) is defined as the least k
+    >= 1 such that d divides q^k - 1. That the degrees are the sizes of the orbits, each as often as it occurs,
+    is stated as a bijection from the monic irreducible factors to the orbits that takes the degree to the size.
+    In the third step an element i of additive order d is not written as j n/d: the file shows directly that q^a
+    i = q^b i exactly if q^a = q^b modulo d, and takes the number phi(d) of elements of order d from Mathlib''s
+    theorem on cyclic groups.'

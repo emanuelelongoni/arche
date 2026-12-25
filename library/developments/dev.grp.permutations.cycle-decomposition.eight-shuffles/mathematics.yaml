@@ -1,0 +1,99 @@
+# The mathematics that the reading states in its own prose and that no atom holds, with its certificates (R16).
+- id: m1
+  place: '"Fifty-two and fifty-four"'
+  claim: Let N >= 2 be even. The perfect shuffle of N cards, which sends place i < N/2 to 2i and place i >= N/2 to 2i - (N - 1), is a permutation of the
+    places 0, ..., N-1. It fixes the last place and sends i < N-1 to the remainder of 2i on division by N-1. For m >= 0, m shuffles restore the deck exactly
+    when N-1 divides 2^m - 1, and for N >= 4 exactly when the card in place 1 is back. The least such m >= 1 is 3, 6, 8, 52 for N = 8, 10, 52, 54.
+  lean:
+    path: lean/Arche/Developments/EightShuffles/Claim1.lean
+    declaration: Arche.Developments.EightShuffles.Claim1.certificate
+    scope: For every even N >= 2 the rule of the claim is a permutation of the places 0, ..., N-1; it fixes the last place and sends i < N-1 to the remainder
+      of 2i on division by N-1. For every m >= 0, m shuffles restore the deck exactly when N-1 divides 2^m - 1, and for N >= 4 exactly when the card in
+      place 1 is back. The least m >= 1 is 3, 6, 8, 52 for N = 8, 10, 52, 54. Nothing is left out.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m2
+  place: '"Fifty-two and fifty-four", the pause'
+  claim: Let p be a prime and a an integer that p does not divide. On the remainders 1, ..., p-1 let the permutation multiply by a. All its cycles have
+    the same length (a fixed point counted as length 1), and this length divides p - 1.
+  lean:
+    path: lean/Arche/Developments/EightShuffles/Claim2.lean
+    declaration: Arche.Developments.EightShuffles.Claim2.certificate
+    scope: For every prime p and every integer a that p does not divide, multiplication by a is a permutation of the remainders 1, ..., p-1. There is one
+      divisor L of p-1 such that every cycle has exactly L points (a fixed point being a cycle with one point) and every point is back for the first time
+      after L steps. Nothing is left out.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m3
+  place: '"A name for each circle", the first use'
+  claim: Let s be a permutation of a finite set with c cycles, fixed points counted. The number of maps f from the set to a set of k colours with f(s(x))
+    = f(x) for all x is k^c. For the perfect shuffle of 8 cards c = 4 and with two colours the number is 16.
+  lean:
+    path: lean/Arche/Developments/EightShuffles/Claim3.lean
+    declaration: Arche.Developments.EightShuffles.Claim3.certificate
+    scope: For every permutation s of a finite set and every finite set of k colours, the number of maps f with f(s(x)) = f(x) for all x is k^c, where c
+      is the number of classes of the relation "y is reached from x by a power of s", so that fixed points count as cycles. The perfect shuffle of 8 cards
+      is a permutation with c = 4, and with two colours the number is 16. Nothing is left out.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m4
+  place: The problem "Half a step"
+  claim: (1 3 2 4) squared is (1 2)(3 4), and no permutation of four points has the square (1 2).
+  lean:
+    path: lean/Arche/Developments/EightShuffles/Claim4.lean
+    declaration: Arche.Developments.EightShuffles.Claim4.certificate
+    scope: In the permutations of four points (written 0, 1, 2, 3 in place of 1, 2, 3, 4) the square of (1 3 2 4) is (1 2)(3 4), and no permutation has
+      the square (1 2). Both are decided by going through the finitely many cases.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m5
+  place: The problem "As few points as possible"
+  claim: Let m > 1 be the product of powers q_1, ..., q_s > 1 of different primes. There is a permutation of order m on a set with n points exactly when
+    n >= q_1 + ... + q_s. For m = 12 the least n is 7.
+  lean:
+    path: lean/Arche/Developments/EightShuffles/Claim5.lean
+    declaration: Arche.Developments.EightShuffles.Claim5.certificate
+    scope: Let m be a product of powers, with exponents at least 1, of the primes in a finite non-empty set. A finite set has a permutation of order m exactly
+      when it has at least as many points as the sum of these powers. Every m > 1 is such a product, and for m = 12 the least number of points is 7. Nothing
+      is left out.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m6
+  place: The problem "The digits of a fraction"
+  claim: Let p be a prime other than 2 and 5, and 0 < a < p. Let r_0 = a and let r_(i+1) be the remainder of 10 r_i on division by p, and d_i the quotient,
+    which is the decimal digit i+1 of a/p. For m >= 1 the sequence of digits satisfies d_(i+m) = d_i for all i exactly when p divides 10^m - 1. So the least
+    period does not depend on a, and it divides p - 1. For p = 7 and p = 13 it is 6; for p = 7 all a from 1 to 6 lie on one cycle of remainders, for p =
+    13 there are two cycles, with 1 and 2 in different ones.
+  lean:
+    path: lean/Arche/Developments/EightShuffles/Claim6.lean
+    declaration: Arche.Developments.EightShuffles.Claim6.certificate
+    scope: 'For every prime p other than 2 and 5 and 0 < a < p: the quotients of the long division are the decimal digits of a/p, and for m >= 1 they repeat
+      after m steps exactly when p divides 10^m - 1; the least period is the same for all a and divides p-1; the remainders are the journey of a under a
+      permutation of 1, ..., p-1. For p = 7 and p = 13 the least period is 6 for every a; for p = 7 all remainders lie on one cycle, for p = 13 there are
+      exactly two cycles, that of 1 and that of 2. Nothing is left out.'
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer

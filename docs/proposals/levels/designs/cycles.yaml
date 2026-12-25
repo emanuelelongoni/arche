@@ -11,6 +11,7 @@ belongs: >-
   has, belongs to the next inquiry. How a group permutes the points of an action belongs to orbits and coset actions.
 readings:
   - id: how-permutation-cut-into-cycles
+    exists: dev.grp.permutations.cycle-decomposition.eight-shuffles
     question: How is a permutation cut into cycles?
     role: spine
     answer: >-
@@ -23,7 +24,7 @@ readings:
       shuffles. How can one know this without shuffling?
     able:
       - write a permutation, also one given as a product, as disjoint cycles, reading a product from right to left
-      - find the order of a permutation from its cycles, and the least number of points on which an order is possible
+      - find the order of a permutation from its cycles, and the least number of points on which an order is possible (the page derives it)
       - describe the cycles of a power of a cycle
       - say why the cycles must be disjoint before their lengths decide the order
     needs:
@@ -50,22 +51,25 @@ readings:
     note: >-
       The wrong turn is to take the least common multiple of the lengths of any cycles whose product is given. $(1\,2)(2\,3)$ breaks it:
       two exchanges, and order three. Begin with the deck of eight cards, where the cycles can be drawn, and come back to
-      52 and 54 at the end. On the positions $0,\dots,n-2$ of a deck of $n$ cards, $n$ even, the shuffle is doubling modulo
+      52 and 54 at the end. In these shuffles the cycle of $1$ alone gives the order, so they never need the least common multiple:
+      bring $(1\,2)(3\,4\,5)$ against the belief that the longest cycle decides. On the positions $0,\dots,n-2$ of a deck of $n$ cards, $n$ even, the shuffle is doubling modulo
       $n-1$, and the last card stays. The order is therefore the least $m$ for which $n-1$ divides $2^m-1$: it is $8$ for $51$ and
       $52$ for $53$. The page may leave this to a computation of the longest cycle, since the cycle of $1$ alone decides the
       order: if $2^m\cdot1$ is $1$, then $2^m x$ is $x$ for every $x$. For an infinite set a cycle need not close,
       and a product of infinitely many cycles has no meaning yet. One line says this.
 
   - id: when-two-permutations-conjugate
+    exists: dev.grp.permutations.conjugacy-is-cycle-type.other-names
     question: When are two permutations conjugate?
     role: spine
     answer: >-
       Exactly when they have equally many cycles of each length. The permutation $\sigma\tau\sigma^{-1}$ is $\tau$ with every point renamed by
       $\sigma$, and a renaming can carry the cycles of one onto those of the other as soon as the lengths agree.
     opening: >-
-      The Enigma machine had a board of cables that exchanged letters before they entered the wheels, and exchanged them
-      again on the way out. With six cables there are more than a hundred thousand million ways to plug them. In 1932 Marian Rejewski
-      looked for something that the cables could not change. What does an exchange of names, made before and undone after, leave as it is?
+      Two people watch the same shuffle, but they have numbered the places differently. How can they find out that it is the same
+      one? Then the Enigma machine: a board of cables exchanged letters before they entered the wheels, and exchanged them again on
+      the way out. With the six cables of 1932 there are more than a hundred thousand million ways to plug them. Marian Rejewski and his
+      colleagues later found the daily settings with the help of something that the cables cannot change.
     able:
       - compute a conjugate by renaming, without multiplying
       - find one permutation that carries a given one to another, and then all of them
@@ -88,20 +92,24 @@ readings:
       grp.permutations.centraliser-of-n-cycle: The case of one long cycle. A drill or a problem.
       grp.permutations.conjugate-to-coprime-powers: Follows from the cycles of a power. A problem.
     leads:
-      invariant/what-eigenvalue-depend-on: A change of basis renames the vectors of a space by the same formula, $SAS^{-1}$. There too one asks what no choice of names can change.
-      coset-actions/conjugate-subgroups: To rename the points of an action by one of its own elements is to conjugate the stabilisers.
+      invariant/what-eigenvalue-depend-on: A change of basis changes the matrix of a map by the same formula, $SAS^{-1}$. There too one asks what no choice of names can change.
+      coset-actions/conjugate-subgroups: If a group moves points, the elements that keep one point and those that keep its image are conjugate subgroups. This is the same renaming.
       fixed-points/conjugating-itself: In a finite group the sizes of the classes add up to the order of the group, and each divides it.
     note: >-
       The wrong turn is the order in place of the shape: $(1\,2)$ and $(1\,2)(3\,4)$ both have order two. A single position of
       the wheels gives an Enigma permutation that is always thirteen disjoint exchanges, so its shape says nothing. Rejewski used the product
-      of two of them, at two positions three steps apart, and there the shape does vary. Say no more history than a source
-      supports, and name the source. With six cables on 26 letters there are $26!/(14!\,6!\,2^6)=100\,391\,791\,500$ ways.
+      of two of them, at two positions three steps apart, and there the shape does vary. The cables cancel in the middle:
+      $(SPS^{-1})(SQS^{-1})=S(PQ)S^{-1}$. Begin with a renaming that is not its own inverse, since the cables hide on which side $\sigma^{-1}$ stands. Sources: A. Kuhl, Rejewski's catalog, Cryptologia 31 (2007), for the six cables of 1932, their number of ways and the catalogue;
+      M. Rejewski, An application of the theory of permutations in breaking the Enigma cipher, Applicationes Mathematicae 16 (1980): the
+      products and that their cycle lengths do not depend on the plugs. In 1932 he knew the plugs from French material, so the
+      invariance served the daily settings, not the wiring. With six cables on 26 letters there are $26!/(14!\,6!\,2^6)=100\,391\,791\,500$ ways.
       One count gives both numbers: fill a row of empty brackets of the given lengths with the $n$ points, in $n!$ ways, and ask
       how many fillings spell the same permutation. That number is also the number of renamings that leave the permutation as it is.
       The structure of the centraliser as a product of two subgroups is left to a link. In a subgroup of $S_n$ the same shape is
-      not enough: in the group of four elements that swap two pairs, $(1\,2)(3\,4)$ and $(1\,3)(2\,4)$ are not conjugate.
+      not enough: in the group of the identity and the three permutations that swap two pairs, $(1\,2)(3\,4)$ and $(1\,3)(2\,4)$ are not conjugate.
 
   - id: what-sign
+    exists: dev.grp.permutations.sign.twenty-five-exchanges
     question: What is the sign of a permutation?
     role: spine
     answer: >-
@@ -119,7 +127,7 @@ readings:
       - show that the even permutations are a normal subgroup, and that for $n\ge2$ they are half of all
     needs:
       cycles/how-permutation-cut-into-cycles: The proof counts cycles, fixed points included.
-      cycles/when-two-permutations-conjugate: All exchanges are conjugate, so a map into a commutative group cannot tell them apart.
+      cycles/when-two-permutations-conjugate: All exchanges are conjugate, so a homomorphism into a commutative group cannot tell them apart. Only the last part, on uniqueness, uses it.
       homs/kernels: The even permutations are the kernel of a homomorphism, and therefore normal.
     helps:
       index/index-two: The even permutations are the first example of a subgroup with one other coset that is worth knowing by heart.
@@ -137,16 +145,16 @@ readings:
     leaves:
       grp.permutations.sign-of-a-cycle: The formula with cycles, for one cycle. Said in a line, since it is where one errs.
       grp.permutations.cycle-transposition-formulas: The two formulas inside the theorem that a cycle is a product of exchanges.
-      grp.permutations.parity-reduces-to-the-identity: Three ways to say the same theorem. The page needs only that two words for one permutation, one read backwards, give a word for the identity.
+      grp.permutations.parity-reduces-to-the-identity: Three ways to say the same theorem. The page needs only that two words written one after the other have the sum of their lengths, so that the sign respects products.
       grp.permutations.sign-on-a-finite-set: The sign does not depend on how the points are numbered, since the cycles do not. Said in a line.
       grp.permutations.adjacent-length-is-inversions: The least number of exchanges of neighbours. A problem, beside the least number of exchanges.
       grp.permutations.an-has-no-subgroup-of-index-two: Belongs to the next inquiry, since its proof uses that the cycles of length three generate.
-      grp.permutations.commutators-in-sn: Every commutator is even. A drill; the converse is left to the link.
+      grp.permutations.commutators-in-sn: Every commutator is even. A drill. That the commutators generate the even permutations is left to the link.
       grp.permutations.subgroup-half-even: In any subgroup all are even or exactly half. A problem.
     leads:
-      determinant/why-there-only-one-alternating: A volume changes its sign when two edges are exchanged. Whichever way one exchanges back to the first order, the sign comes out the same. That is the theorem of this page, and these are the signs in the formula for the determinant.
+      determinant/why-there-only-one-alternating: A volume that is counted with a sign becomes its negative when two edges are exchanged. Whichever way one exchanges back to the first order, the sign comes out the same. That is the theorem of this page, and these are the signs in the formula for the determinant.
       homs/dividing-out-the-kernel: All odd permutations have the same image. What is left of $S_n$ when the even ones are forgotten is a group with two elements, for $n\ge2$.
-      primitive/how-small-must-primitive-group: A group that contains all even permutations moves the points as freely as one could wish. The question becomes what else of a group of permutations forces it to contain them.
+      primitive/how-small-must-primitive-group: For $n\ge3$ the even permutations carry any $n-2$ different points to any $n-2$ different points, in any order. The question becomes what else of a group of permutations forces it to contain them.
     note: >-
       The wrong turn is to look for the number of exchanges: $(1\,3)=(1\,2)(2\,3)(1\,2)$ has one and three. Then ask whether the parity
       could go wrong as well, for with other generators it does: $(1\,2\,3)$ three times is the identity. So something about
@@ -156,18 +164,21 @@ readings:
       In the proof with cycles only multiplication on the right is needed; the left follows by conjugating.
       The fifteen puzzle ([[comb.games.fifteen]]) is the best use: a sign and the place of the empty cell forbid that
       the tiles 14 and 15 alone be exchanged. That everything the sign allows can be reached is a second theorem, which this page does not prove.
+      Another wrong turn: every exchange must be undone by the same exchange, so they pair off. But $(1\,2)(2\,3)(1\,2)(1\,3)$ is the identity, and
+      $(2\,3)$ and $(1\,3)$ occur once each. Uniqueness comes last, and needs only that a cycle is a product of exchanges.
       In the uniqueness say: onto $\lbrace1,-1\rbrace$, for $n\ge2$. For $n\le1$ all permutations are even.
 
   - id: what-generates-symmetric-group
+    exists: dev.grp.permutations.transposition-graph.five-chairs
     question: Which few permutations give all of them?
     role: spine
     answer: >-
-      A set of exchanges gives all permutations exactly when the lines that they draw between the points connect them, so $n-1$
-      exchanges are enough and fewer never are. If other permutations are allowed, two are enough. The even permutations are given by the
+      A set of exchanges gives all permutations exactly when the lines that they draw between the points connect them. So $n-1$
+      well-chosen exchanges are enough, and fewer never are. If other permutations are allowed, two are enough. The even permutations are given by the
       cycles of length three.
     opening: >-
-      Five people sit round a table and may do two things: the first two exchange their seats, or everybody moves on by one seat. Can every
-      seating be reached? With four people, let the first and the third exchange instead of the first two. Now only eight of the 24 seatings appear. What went wrong?
+      Five chairs stand round a table, numbered 1 to 5, with a person on each. Two things are allowed: whoever sits on chairs 1 and 2 may exchange places, or
+      everybody moves on by one chair. Can every seating be reached? With four chairs, let the chairs 1 and 3 exchange instead of 1 and 2. Now only eight of the 24 seatings appear. What went wrong?
     able:
       - decide from a drawing whether a set of exchanges generates $S_n$, and describe what it generates if not
       - turn a product of exchanges of neighbours into sorting, and back
@@ -192,33 +203,37 @@ readings:
       grp.permutations.smaller-generating-sets-of-an: Smaller sets of cycles of length three. A problem.
     leads:
       graph-means/what-holds-together: The smallest sets of exchanges that give all permutations are the trees on the points.
-      symmetric-extension/what-may-roots-do: Take an irreducible polynomial of prime degree $p$ over the rationals with exactly two roots that are not real. Its group contains an exchange, by complex conjugation, and a cycle of length $p$, so it contains every permutation of the roots.
+      radicals/why-fifth-degree-fail: Take an irreducible polynomial of prime degree $p$ over the rationals with exactly two roots that are not real. Its group contains an exchange, by complex conjugation, and a cycle of length $p$, so it contains every permutation of the roots.
     note: >-
       The two openings are one theorem: the exchange of $a$ and $b$ with the full cycle of $n$ points gives everything exactly when $b-a$ and $n$ have no common divisor but one.
       Let the reader find the pattern that the four people keep: who sits opposite whom. The wrong turn is that any $n-1$ exchanges are enough; three
       exchanges that close a triangle among four points leave the fourth alone.
-      The full theorem on the fifteen puzzle can be a last problem here, since the moves are built from cycles of length three.
+      Say chairs and not people: if two fixed persons exchange wherever they sit, the exchange commutes with moving on, and five people reach only ten seatings.
+      The full theorem on the fifteen puzzle can be a last problem here: round trips of the empty cell give cycles of length three, and those of consecutive places
+      generate all even permutations ([[grp.permutations.smaller-generating-sets-of-an]]).
 
   - id: how-many-cycles-has-permutation
+    exists: dev.grp.permutations.average-number-of-cycles.hundred-boxes
     question: How many cycles has a permutation on average?
     role: spine
     answer: >-
       On $n$ points it has $1+\tfrac12+\dots+\tfrac1n$ on average, fixed points counted. A cycle of length $k$ is met $\tfrac1k$ times on average, for every $n\ge k$, because the length of
       the cycle through a given point takes each value from $1$ to $n$ equally often.
     opening: >-
-      A hundred people have their names in a hundred closed boxes, one in each. One after another, each may open fifty boxes, and closes them again without
-      a word to the others. All win if everybody finds their own name. If they open boxes at random, each has a chance of one half, and
+      The names of a hundred people lie in a hundred closed boxes, one in each, placed at random. One after another, each may open fifty boxes, and closes them again without
+      a word to the others. Before the first one begins they may agree on a plan. All win if everybody finds their own name. If they open boxes at random, each has a chance of one half, and
       all together practically none. There is a plan with which they win in more than three cases out of ten.
     able:
       - count the permutations in which a given point lies in a cycle of a given length
       - find an average by counting pairs of a permutation and a point in two ways
       - compute the chance that some cycle is longer than half of all points
-      - say what changes when only the even permutations are taken
     needs:
       cycles/how-permutation-cut-into-cycles: Each point lies in exactly one cycle.
     helps:
       orbit-counting/average: The average number of fixed points is the number of orbits. For all permutations of $n\ge1$ points it is one.
       counting-means/what-counting-twice-gives: The same table is added by rows and by columns.
+      cycles/what-sign: For two of the problems. An exchange cuts a cycle into two, and one half of all permutations are even.
+      cycles/when-two-permutations-conjugate: The number of cycles of length $k$ gives a second way to the average.
     atoms: [grp.permutations.cycle-of-a-point-has-uniform-length, grp.permutations.average-number-of-cycles]
     shows:
       proofs: [grp.permutations.cycle-of-a-point-has-uniform-length.proof-choose-the-rest-of-the-cycle, grp.permutations.average-number-of-cycles.proof-count-the-points-in-cycles-of-length-k]
@@ -235,5 +250,7 @@ readings:
       The plan: open the box with your own number, then the box with the number found there, and go on. Everybody wins exactly when no
       cycle is longer than fifty. At most one cycle can be longer than half of all points, so the chance of a long one is the average number of long ones,
       $\tfrac1{51}+\dots+\tfrac1{100}$, about $0.688$. This needs the names numbered as the boxes are, and all arrangements equally likely. The step is the reading's own and
-      belongs in its mathematics. Do not say that the plan is the best possible unless a source is named.
-      The page stands beside the others: it needs only the first reading of this inquiry.
+      belongs in its mathematics. That the plan is the best possible is a theorem: E. Curtin and M. Warshauer, The locker puzzle, Mathematical Intelligencer 28 (2006).
+      Each person still wins with chance one half. The plan only makes the wins happen together. An average number is a chance only where there can be at most one:
+      on three points there is one fixed point on average, and the chance of having any is $\tfrac46$.
+      The page needs only the first reading of this inquiry, except for two closing problems, which use the third.

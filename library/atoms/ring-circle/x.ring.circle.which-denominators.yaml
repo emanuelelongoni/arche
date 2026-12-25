@@ -1,0 +1,32 @@
+id: x.ring.circle.which-denominators
+kind: problem
+cluster: ring-circle
+status: draft
+title: Which denominators help?
+gist: A denominator without zeros on the circle repairs nothing, and for the number twenty-one three does as well
+  as two.
+body: |-
+  (a) Admit the denominators $(2-\cos t)^k$ in the ring $T$ of real trigonometric polynomials. Show that in this larger ring $\sin t$ is still irreducible and still not prime.
+
+  (b) Among the numbers $a+bw$ with $w=i\sqrt5$ admit division by $3$, and not by $2$. Show that $1+2w$ and $1-2w$ become prime, and that $21=3\cdot7=(1+2w)(1-2w)$ is no longer an example of two different factorisations.
+
+  *Hint.* In (a) count zeros on the circle. In (b) calculate modulo $1+2w$.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: ring.circle.ring
+  capability: read
+  reason: Part (a) is about this ring.
+- atom: ring.factors.quadratic-descent
+  capability: read
+  reason: Part (b) repairs the failure described there.
+exercises:
+- atom: ring.circle.cut
+  capability: reconstruct
+- atom: ring.factors.five-half
+  capability: reconstruct
+cue: hinted
+difficulty:
+- idea

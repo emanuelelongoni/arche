@@ -1,0 +1,31 @@
+id: x.ring.factoring.values
+kind: problem
+cluster: ring-factoring
+status: draft
+title: Decide by a few values
+gist: The values at a few whole numbers settle whether some polynomials factor, in one case for every degree at
+  once.
+body: |-
+  (a) Show from its values at five whole numbers that $X^2+X+41$ is irreducible in $\mathbb Z[X]$.
+
+  (b) Let $n\ge1$. Show that $(X-1)(X-2)\cdots(X-n)-1$ is irreducible in $\mathbb Z[X]$.
+
+  (c) Find an $n$ for which $(X-1)(X-2)\cdots(X-n)+1$ is not irreducible.
+
+  *Hint.* In (b) a factorisation $gh$ has $g(i)h(i)=-1$ for $i=1,\dots,n$. What is $g+h$ at these places?
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: ring.factoring.prime-values
+  capability: read
+  reason: One part uses the bound given there.
+exercises:
+- atom: ring.factoring.prime-values
+  capability: apply
+- atom: ring.poly.root-bound
+  capability: apply
+cue: hinted
+difficulty:
+- idea

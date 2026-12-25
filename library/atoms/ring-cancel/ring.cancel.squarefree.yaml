@@ -1,0 +1,24 @@
+id: ring.cancel.squarefree
+kind: statement
+cluster: ring-cancel
+status: draft
+title: Only one ring with ten elements
+gist: If the number of elements has no square factor, the one generates everything, and the ring is a ring of residues.
+body: Let $n\ge1$ be a whole number that is not divisible by the square of a prime, for example $n=10$ or $n=30$.
+  Then every ring with identity that has exactly $n$ elements is isomorphic to $\mathbb Z/n$. In particular it is
+  commutative.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: ring.characteristic
+  capability: read
+  reason: The additive order of the one decides here.
+- atom: ring.residues.classes
+  capability: read
+  reason: The rings of residues are the only examples.
+relations:
+- relation: contrasts-with
+  target: ring.cancel.false-addition-decides
+  reason: With four elements there are several rings.

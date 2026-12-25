@@ -1,0 +1,56 @@
+id: ring.circle.lengths.proof
+kind: proof
+cluster: ring-circle
+status: draft
+title: Factors are pairs of zeros
+gist: An irreducible factor has two zeros, and outside the circle there is no choice which two belong together.
+body: |-
+  *The argument*
+
+  *Step 1.* A factorisation of $f$ has $n$ factors. Each irreducible factor has the degree $1$ by [[ring.circle.primes]], and degrees add.
+
+  *Step 2.* Factorisations correspond to pairings of the zeros on the circle. By [[ring.circle.zeros]] an irreducible factor is given, up to a unit, by its two zeros. These are two points of the circle, or a pair $a\ne1/\bar a$. The zeros of $f$ are those of its factors together. So a factorisation divides the list of zeros into such pairs. For the zeros outside the circle there is only one way to do this. Conversely, for each pairing the functions with these pairs of zeros have a product with the same zeros as $f$, so it is $f$ up to a constant.
+
+  *Step 3.* Different points $z_1,\dots,z_{2n}$ can be joined in pairs in $1\cdot3\cdots(2n-1)$ ways. For the partner of $z_1$ there are $2n-1$ choices, and then $2n-2$ points remain. For $n=1$ there is one way. The function $\sin nt$ has the zeros $t=k\pi/n$ with $0\le k<2n$, so it has $2n$ different zeros on the circle, and its degree is $n$. This gives $3$ for $n=2$ and $15$ for $n=3$. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: ring.circle.lengths
+requires:
+- atom: ring.circle.primes
+  capability: apply
+  reason: Irreducible means degree one.
+- atom: ring.circle.zeros
+  capability: apply
+  reason: A function is known by its zeros up to a constant.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: A factorisation of $f$ has $n$ factors.
+  title: The number of factors
+- id: s2
+  output: Factorisations correspond to pairings of the zeros on the circle.
+  title: Pairs
+  after:
+  - s1
+- id: s3
+  output: Different points $z_1,\dots,z_{2n}$ can be joined in pairs in $1\cdot3\cdots(2n-1)$ ways.
+  title: Counting
+  after:
+  - s2
+hypotheses:
+- hypothesis: The zeros are different.
+  used_in:
+  - s3
+  note: For multiple zeros some pairings coincide.
+lean:
+  path: lean/Arche/Lessons/Next/N1Circle/Lengths.lean
+  declaration: Arche.Lessons.Next.N1Circle.Lengths.lengths
+  scope: All three parts, in the three steps of the prose. A factorisation up to order and units is a multiset of
+    irreducible classes of associated elements with the class of f as product; the bijection sends it to the pairs
+    of zeros of the factors with zeros on the circle, and a pairing is a multiset of two-element multisets. The
+    count 1·3···(2n-1) goes by the partner of the first point (file Pairings.lean); sin nt has degree n and 2n different
+    zeros on the circle, with 3 and 15 factorisations for n = 2, 3.

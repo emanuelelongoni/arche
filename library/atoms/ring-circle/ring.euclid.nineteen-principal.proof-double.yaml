@@ -1,0 +1,78 @@
+id: ring.euclid.nineteen-principal.proof-double
+kind: proof
+cluster: ring-circle
+status: draft
+title: Double the quotient
+gist: A quotient that is far from all points of the grid becomes close after doubling, and modulo two the ring is
+  a field, so the factor two can be removed again.
+body: |-
+  *The idea*
+
+  Divide $b$ by $a$. If the quotient lies within distance $1$ of a number of the ring, there is an ordinary division. If not, twice the quotient is near one. This gives a small combination of $a$ and $2b$, and only in one case it is $0$.
+
+  *The argument*
+
+  Let $a\ne0$ and $b$ be in $R$, and suppose that $a$ does not divide $b$. Put $z=b/a$. For complex numbers let $N$ be the square of the absolute value. On $R$ this is the given norm.
+
+  *Step 1.* If $N(z-\gamma)<1$ for some $\gamma\in R$, then $b-\gamma a$ is not $0$ and has a smaller norm than $a$. It is $(z-\gamma)a$, so its norm is $N(z-\gamma)N(a)$. It is not $0$, as $a$ does not divide $b$.
+
+  *Step 2.* If there is no such $\gamma$, then there is a $\delta\in R$ with $N(2z-\delta)<1$. Subtract from $z$ first a multiple of $\theta$ and then a whole number, so that $z-\gamma=r+s\frac{i\sqrt{19}}2$ with $|r|\le\frac12$ and $|s|\le\frac12$. From $r^2+\frac{19}4s^2\ge1$ follows $s^2\ge\frac3{19}$, so $|s|>0.39$. So $2s$ has a distance of less than $0.22$ from $1$ or $-1$. Subtract $\theta$ or $-\theta$ from $2(z-\gamma)$, and then a whole number. What remains has the norm at most
+  $$\tfrac14+\tfrac{19}4\cdot0.22^2<0.48.$$
+
+  *Step 3.* In the second case some $xa+yb$ is not $0$ and has a smaller norm than $a$. The number $2b-\delta a=(2z-\delta)a$ has a smaller norm than $a$. If it is not $0$, we are done. If it is $0$, then $2b=\delta a$. Here $\delta$ is not a multiple of $2$ in $R$, since otherwise $a$ would divide $b$. Modulo $2$ the ring $R$ has the four elements $0,1,\theta,1+\theta$ with $\theta(1+\theta)=\theta+\theta^2=2\theta-5$, which is $1$ modulo $2$. So each element that is not a multiple of $2$ has an inverse modulo $2$, and there are $\varepsilon,\gamma'\in R$ with $\varepsilon\delta=1+2\gamma'$. Then
+  $$\varepsilon b-\gamma'a=\tfrac12\varepsilon\delta a-\gamma'a=\tfrac12a,$$
+  which is not $0$ and has the norm $\frac14N(a)$.
+
+  *Step 4.* $(R,N)$ is an almost Euclidean pair, and every ideal of $R$ is principal. The third condition of [[ring.euclid.almost]] has just been shown. The first two hold because $N$ is multiplicative and by [[ring.euclid.nineteen]] is a positive whole number except at $0$. So $R$ is a principal ideal domain by [[ring.euclid.almost-iff-principal]]. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: ring.euclid.nineteen-principal
+requires:
+- atom: ring.euclid.nineteen
+  capability: apply
+  reason: The norm is multiplicative and positive, and it is the square of the absolute value.
+- atom: ring.euclid.almost
+  capability: apply
+  reason: Check the three conditions of an almost Euclidean pair.
+- atom: ring.euclid.almost-iff-principal
+  capability: apply
+  reason: An almost Euclidean domain has one generator for every ideal.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: If $N(z-\gamma)<1$ for some $\gamma\in R$, then $b-\gamma a$ is not $0$ and has a smaller norm than $a$.
+  title: A quotient near the grid
+- id: s2
+  output: If there is no such $\gamma$, then there is a $\delta\in R$ with $N(2z-\delta)<1$.
+  title: A quotient far from the grid
+- id: s3
+  output: In the second case some $xa+yb$ is not $0$ and has a smaller norm than $a$.
+  title: Removing the two
+  after:
+  - s2
+- id: s4
+  output: $(R,N)$ is an almost Euclidean pair, and every ideal of $R$ is principal.
+  title: Every ideal has one generator
+  after:
+  - s1
+  - s3
+hypotheses:
+- hypothesis: $\theta^2=\theta-5$.
+  used_in:
+  - s3
+  note: So $x^2+x+1$ has no zero modulo $2$ and $R/2R$ is a field. For $i\sqrt5$ this fails, and there one has to
+    admit the half, as in [[ring.factors.five-half]].
+lean:
+  path: lean/Arche/Lessons/Next/N1Circle/Quadratic.lean
+  declaration: Arche.Lessons.Next.N1Circle.Quadratic.nineteen_principal
+  scope: 'The whole statement, by the four steps of the prose: the quotient z = b/a in the complex numbers, a point
+    near z or near 2z with the bounds 0.39, 0.22 and 0.48, and the inverse modulo 2. R is given by the coordinates
+    c, d, with its inclusion in the complex numbers, where N is the square of the absolute value. As in the prose,
+    multiplicativity and positivity of N are taken from ring.euclid.nineteen (file Rings/NineteenNorm.lean), and
+    an almost Euclidean pair makes every ideal principal by ring.euclid.almost-iff-principal.'

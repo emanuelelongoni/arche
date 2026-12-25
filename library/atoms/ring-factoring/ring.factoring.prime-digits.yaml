@@ -1,0 +1,24 @@
+id: ring.factoring.prime-digits
+kind: statement
+cluster: ring-factoring
+status: draft
+title: The digits of a prime number
+gist: Read the digits of a prime number as coefficients, and the polynomial does not factor.
+body: |-
+  Let $b\ge3$ be a whole number and let $r\ge b$ be a prime number with the digits $a_n,\dots,a_1,a_0$ in base $b$. That is, $r=a_nb^n+\cdots+a_1b+a_0$ with $0\le a_i\le b-1$ and $a_n\ge1$. Then
+  $$f=a_nX^n+\cdots+a_1X+a_0$$
+  is irreducible in $\mathbb Z[X]$.
+
+  For example $2027$ is prime, so $2X^3+2X+7$ is irreducible. The converse is false: $X^3+3$ is irreducible and $1003=17\cdot59$.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: ring.content.criteria
+  capability: read
+  reason: Irreducible is meant in the ring of polynomials with whole coefficients.
+relations:
+- relation: contrasts-with
+  target: ring.factoring.false-one-prime
+  reason: Here one prime value is enough, because the roots are far from the place where the value is taken.

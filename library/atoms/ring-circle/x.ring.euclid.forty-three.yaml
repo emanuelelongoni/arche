@@ -1,0 +1,24 @@
+id: x.ring.euclid.forty-three
+kind: problem
+cluster: ring-circle
+status: draft
+title: Is there a division for the root of minus forty-three?
+gist: The argument that rules out every size for discriminant minus nineteen works again.
+body: |-
+  Let $\eta=\frac12(1+i\sqrt{43})$ and $R=\{a+b\eta:a,b\in\mathbb Z\}$. Show that no function $\delta$ from the nonzero elements of $R$ to the numbers $0,1,2,\dots$ makes division with remainder possible: there are always $b$ and $a\ne0$ in $R$ such that $b-qa$ is neither $0$ nor smaller than $a$ for any $q\in R$.
+
+  *Hint.* Look at an element of least size among those that are neither $0$ nor units.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: ring.euclid.norm
+  capability: read
+  reason: Division for a size with whole numbers as values is defined there.
+exercises:
+- atom: ring.euclid.nineteen-obstruction
+  capability: apply
+cue: hinted
+difficulty:
+- coordination

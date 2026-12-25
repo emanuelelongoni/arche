@@ -105,7 +105,7 @@ A polynomial is an expression in an element of which nothing is known except tha
    - *Needs* [What can be put in place of X?](#polynomial-choices): Substitution as a ring homomorphism.
    - *Needs* [What can one element generate?](#ring-actions): The quotient of a ring by an ideal.
    - *Helped by* [Why are the units modulo a prime cyclic?](groups.md#cyclic): There the number of roots decides the structure of the units modulo a prime.
-   - *Leads to* [Which values determine a polynomial?](#polynomials): Several variables, and points that suffice.
+   - *Leads to* [How does one check a factorisation in many variables without multiplying out?](#polynomials): Several variables, and points that suffice.
    - *Leads to* [What do points say about polynomials?](#nullstellensatz): The same question for all ideals, over a field in which every nonconstant polynomial has a root.
    - *Leads to* [Why is a finite division ring commutative?](fields.md#finite-fields): Another theorem that needs nothing but the number of elements.
    - *For the writer:* The proof that a nonzero element divides $1$ is one line, and the reader should find it: write $p(a)=p(0)+a\cdot(\ldots)$. The product of all $X-a$ over a finite field is the picture, for $q=5$ as five points on a circle and the value $0$ at each. Do not draw a real curve, since the real product of $X-0,\dots,X-4$ agrees with $X^5-X$ only modulo $5$. In ring.interpolation.lagrange the points are called nodes, and uniqueness is part (c) of ring.free.roots. Quote division with remainder (ring.poly.division) and the order of an element in a finite group. The problem x.ring.free.integer-values closes the page. Its polynomials $\binom Xk$ count subsets, so it leads to combinatorics.
@@ -196,16 +196,128 @@ The trunk: rings one can compute in.
 
 ### What may go wrong when one adds and multiplies?
 
-1. **Which laws survive in matrices, functions and residues?** 11 atoms.
-2. **How are a subring and its identity recognised?** *(tangent)* 8 atoms.
-   - *Needs, traced:* [Which laws survive in matrices, functions and residues?](#first-rings)
-3. **What rings do sequences form?** 11 atoms.
-4. **What does a one-sided inverse allow?** 11 atoms.
-   - *Needs, traced:* [Which laws survive in matrices, functions and residues?](#first-rings) · [What do adding, shuffling and turning have in common?](groups.md#group-laws)
-5. **What is the characteristic?** 10 atoms.
-6. **What does a finite ring know by counting?** 9 atoms.
-7. **What can be said from one side only?** *(tangent)* 8 atoms.
-   - *Needs, traced:* [What does a finite ring know by counting?](#first-rings)
+Multiplying by an element $a$ is an additive map of the ring to itself. That $a$ can be cancelled says that this map is injective, and that one can divide by $a$ says that it is onto. Nothing in the laws of a ring gives either. In a finite ring the two come to the same thing, and even a few zero divisors keep the ring small. In an infinite ring they can come apart: $2$ can be cancelled among the integers, and one cannot divide by it. An element can even have an inverse on one side only, and over a field this happens in essentially one way. The element $1$ is watched in the same manner: how often it must be added to itself to give $0$ says much about the whole addition, and a part of the ring may have a one of its own.
+
+*What belongs here.* A reading belongs if it asks what a single element of a ring does when one multiplies or adds with it: whether it can be cancelled, undone, or used up. That a ring falls into pieces belongs with products, primes and factors belong with factorisation, and what all ideals together say belongs with spectra and radicals.
+
+1. **How many numbers have the square one?** 5 atoms.
+   - *Answer:* In an integral domain only $1$ and $-1$, because there everything except $0$ can be cancelled. In other rings there may be four or infinitely many. The step that fails is always the same, a product that is zero although neither factor is. If $2$ can be inverted, each solution $x$ gives the element $e=\frac12(1+x)$ with $e^2=e$, and each such $e$ comes from one solution.
+   - *Opening:* On a clock with eight hours $1$, $3$, $5$ and $7$ all have the square $1$, since $9$, $25$ and $49$ leave the remainder $1$. Among the $2\times2$ matrices there is one for every real $t$, with the rows $(t,\,1-t^2)$ and $(1,\,-t)$. At school there were two.
+   - *Afterwards the reader can* find all square roots of one modulo a small number, and say when a list of two is complete
+   - *Afterwards the reader can* decide for an element of $\mathbb Z/n$, of a product or of a ring of functions whether it can be cancelled, inverted, both or neither
+   - *Afterwards the reader can* name the step in the solution of an equation that needs a domain
+   - *Afterwards the reader can* turn a square root of one into an idempotent and back, and say what the inverse of two is needed for
+   - *Needs* [What does it mean that a ring acts?](#ring-actions): What a ring is, that it need not commute, and that each element acts on the ring by multiplication.
+   - *Helped by* [Do its values determine a polynomial?](#polynomial-choices): A polynomial over a field, other than $0$, has at most as many roots as its degree. Here one sees which law of a field this uses.
+   - *Helped by* [When can a map be undone?](logic.md#maps): Injective and surjective maps, and which of them can be undone.
+   - *Leads to* [What does a map to two colours detect?](topology.md#connected): The equation $f^2=1$, asked for the continuous real functions on a space with at least one point, has exactly two solutions if and only if the space is connected. This is a theorem, proved in the problem on pieces of a space.
+   - *Leads to* [What inside a ring shows that it is a product?](#split-ring): An element with $e^2=e$ that commutes with everything cuts the ring into two factors, by [[ring.split.product]]. So in a commutative ring in which $2$ has an inverse, square roots of one are ways to cut the ring in two.
+   - *Leads to* [What does a finite ring know by counting?](#first-rings): Among the continuous functions some can be cancelled and not inverted. Can this happen among finitely many elements?
+   - *For the writer:* Zero is not called a zero divisor in this inquiry. Say it once, here. The wrong turn is the school solution $(x-1)(x+1)=0$, "so one factor is zero". Let the reader write it, test it with $x=3$ modulo $8$, where $2\cdot4=0$, and find the word "so". Then say cancelling with maps: $x\mapsto ax$ is injective exactly if $a$ kills only $0$. The table to build has the columns "can be cancelled" and "can be inverted": $2$ in $\mathbb Z$ (yes, no), $3$ modulo $8$ (yes, yes), $2$ modulo $8$ (no, no). In a commutative ring the fourth line, inverted and not cancelled, stays empty. It returns on the page about one-sided inverses. The proof that teaches most is the one for continuous functions: a single zero only prevents inverting, an interval of zeros also prevents cancelling. The picture shows two bumps over disjoint intervals, whose product is zero, beside the function $x-m$ that crosses zero once. For the hard direction one needs only that a continuous function which is not zero at a point is not zero nearby. The problem x.ring.cancel.connected closes the page, for readers who know what an open set is. Matrices satisfy the same factorisation $(x-1)(x+1)=0$, so say what lets them have more solutions: again two factors that are not zero. The formula $e=\frac12(1+x)$ comes last, for functions first, where $e$ is $1$ where $x$ is $1$ and $0$ where $x$ is $-1$.
+2. **Can a part of a ring have a one of its own?** *(tangent)* 4 atoms.
+   - *Answer:* Yes. The elements that can serve as a one for some part are exactly those with $e^2=e$, and the largest part that $e$ serves is $eRe$. In a domain only $0$ and $1$ are left. A part may also have no one at all, and one can be added from outside.
+   - *Opening:* Multiply an even number by $6$ and look at the last digit: $6\cdot2=12$, $6\cdot4=24$, $6\cdot8=48$. The last digit does not change. So among the even remainders modulo ten $6$ does what $1$ does among all numbers. Among the even remainders modulo eight no number does this.
+   - *Afterwards the reader can* test whether a subset is a subring, with the same one or with another
+   - *Afterwards the reader can* find the one of the multiples of $d$ modulo $n$, or show that there is none
+   - *Afterwards the reader can* recognise $eRe$ among matrices and among functions
+   - *Afterwards the reader can* add a one to a system that has none
+   - *Needs* [How many numbers have the square one?](#first-rings): Elements with $e^2=e$, and why none but $1$ can be cancelled.
+   - *Helped by* [What can one still do when only remainders are kept?](numbers.md#division): Dividing by a number modulo another number.
+   - *Leads to* [What inside a ring shows that it is a product?](#split-ring): If $e$ commutes with everything, then $eRe=Re$ is not only a part but a factor of the ring, by [[ring.split.product]].
+   - *Leads to* [What can be added to a space to make it compact?](topology.md#compact): The sequences with limit zero, together with all multiples of the constant sequence $1$ added to them, are the convergent ones. If the natural numbers get one more point at infinity, to which they converge, then these are the continuous functions on the larger space. Here this is checked for one space, and the page there says what adding a point does in general.
+   - *Leads to* [When does a group algebra fall apart?](#semisimple): In the ring of a finite group over a field whose characteristic does not divide the order of the group, idempotents cut out the pieces. Over the complex numbers they are found with characters.
+   - *For the writer:* It starts from the first page, from the elements with $e^2=e$, and the spine does not need it. But who has read it will recognise $1-ba$ on the page about one-sided inverses. The wrong turn is "$e\cdot e=e=e\cdot1$, cancel $e$, so $e=1$". The reader has learnt on the first page to stop at the word cancel: $6\cdot5=0$ modulo ten. The proof that teaches most shows that the sequences with limit zero have no one: test the candidate on the sequence that is $1$ at one place and $0$ elsewhere, for every place, and it is forced to be $1,1,1,\dots$. The picture is a ladder of the sequences $1$, then $1,1$, then $1,1,1$, continued by zeros. Each is a one for more sequences, and none is a one for all. Matrices with equal columns (ring.equal-columns.right-identities) make a good problem: a system with infinitely many ones on the right and none on the left. The problem x.ring.cancel.adjoin-one closes the page.
+3. **What does a finite ring know by counting?** 5 atoms.
+   - *Answer:* That whatever can be cancelled can be inverted, on both sides, even if the ring does not commute. So each element other than $0$ is a unit or a zero divisor. Zero divisors, in turn, cannot be few in a large ring: if there are exactly $n\ge1$ of them on one side, the ring is finite and has at most $(n+1)^2$ elements.
+   - *Opening:* Someone tells you only this about a ring: exactly two of its elements are zero divisors, where $0$ itself is not counted. Then it has at most nine elements. Nobody said that the ring was finite.
+   - *Afterwards the reader can* prove that an element of a finite ring which can be cancelled on one side is a unit
+   - *Afterwards the reader can* bound the size of a ring by its zero divisors, and find rings that reach the bound, such as $\mathbb Z/9$
+   - *Afterwards the reader can* list the units and the zero divisors of $\mathbb Z/n$ and say when it is a field
+   - *Afterwards the reader can* say what finiteness is used for, and what replaces it for matrices over a field
+   - *Needs* [How many numbers have the square one?](#first-rings): Zero divisors, units, and the map $x\mapsto ax$ that is injective when $a$ can be cancelled.
+   - *Helped by* [Which subgroups are kernels?](groups.md#homs): All nonempty fibres of an additive map have the size of its kernel. The page can prove this in a line.
+   - *Helped by* [Why do all the cosets of a subgroup have the same size?](groups.md#fibres): The same count for the cosets of a subgroup.
+   - *Leads to* [What does equal dimension buy?](linear.md#dimension): For a linear map from a space of finite dimension to itself, injective and surjective are again the same, now by counting a basis. So in a ring that is a space of finite dimension over a field and whose multiplication is linear in each factor, each element other than $0$ is a unit or a zero divisor on both sides. The proof is the same, with [[lin.dimension.injective-iff-surjective]] in place of the count.
+   - *Leads to* [Why is a finite division ring commutative?](fields.md#finite-fields): Counting knows more than this page shows. If every element other than $0$ of a finite ring with $1\ne0$ has an inverse, then the ring commutes, by [[ring.witt.wedderburn]].
+   - *Leads to* [What if $ab=1$, but $ba$ is not $1$?](#first-rings): Without finiteness $ab=1$ need not give $ba=1$.
+   - *For the writer:* Begin with the bound, which needs only that $R$ is a ring, and pass to finite rings after it. The integers show that at least one zero divisor is needed. The wrong turn is to look for a counterexample to the bound: take a large ring and add one small accident, as in $\mathbb Z\times\mathbb Z/2$, where $(0,1)(2,0)=(0,0)$. It fails at once, because $(0,1)$ also kills $(4,0)$, $(6,0)$ and so on. Let the reader discover that this failure is the proof: from $ab=0$ follows $(ya)b=0$ for every $y$. Then count. The elements $y$ with $ya=0$ are few, and the products $ya$ are few, and the ring is as large as the product of the two numbers. The proof uses left zero divisors only, and the order of the factors matters, so do not write it for commutative rings and add "similarly". The picture is $\mathbb Z/9$ in three columns over $0$, $3$ and $6$, for the map $x\mapsto3x$: kernel and image are the same three numbers, and the bound is reached. The proof that $\mathbb Z/n$ is a field exactly for primes uses that $\gcd(a,n)=1$ gives $ax+ny=1$. The problem x.ring.cancel.four-elements belongs to the next page.
+4. **What if $ab=1$, but $ba$ is not $1$?** 4 atoms.
+   - *Answer:* Then $a$ has infinitely many right inverses, and $e=1-ba$ measures what is lost: the right inverses are the elements $b+ex$. Over a field all such pairs look alike: $a$ and $b$ generate a ring in which one calculates as with the two shifts of a sequence, whatever they were. So it cannot happen among square matrices over a field. In a finite ring it cannot happen either, since there is no room for infinitely many right inverses.
+   - *Opening:* Take $3x^2+5$. Integrate from $0$, and then differentiate: nothing has happened. Differentiate first and then integrate from $0$, and the $5$ is gone. Differentiation $D$ and integration from $0$, call it $J$, are elements of the ring of linear maps on the polynomials. There $DJ=1$, and $JD\ne1$. The constant of integration is hidden in the ring element $1-JD$.
+   - *Afterwards the reader can* calculate with words in $a$ and $b$ when $ab=1$
+   - *Afterwards the reader can* describe all right inverses of an element from one of them, and see that there are infinitely many if there are two
+   - *Afterwards the reader can* prove that $ab=1$ gives $ba=1$ in finite rings and for square matrices over a field
+   - *Afterwards the reader can* read a coefficient off a combination of the $b^ia^j$ by multiplying with $ea^i$ on the left and $b^je$ on the right, beginning with the least $j$
+   - *Needs* [How many numbers have the square one?](#first-rings): Cancelling and zero divisors, now with a left and a right side.
+   - *Needs* [What does it mean that a ring acts?](#ring-actions): The linear maps of a space form a ring, and in a product the right factor acts first.
+   - *Needs* [When does a family give every vector exactly one name?](linear.md#basis): Linear independence, for the theorem on all such pairs.
+   - *Needs* [How is one basis exchanged for another?](linear.md#dimension): In a space of finite dimension only finitely many vectors can be independent.
+   - *Helped by* [What does a finite ring know by counting?](#first-rings): There the two sides cannot come apart, and one sees what finiteness did.
+   - *Helped by* [When can a map be undone?](logic.md#maps): For maps of sets, having a one-sided inverse means to be injective or to be onto, apart from one case with an empty set.
+   - *Helped by* [What may a linear map do on a basis?](linear.md#basis): A linear map may be given on a basis, used in the last step of the theorem.
+   - *Helped by* [Why are area and slope inverse to each other?](analysis.md#riemann-integral): Why integrating and then differentiating gives the function back.
+   - *Leads to* [What does one isometry generate?](analysis.md#operator-algebras): Coburn's theorem [[ana.cstar.coburn]] says the same of an isometry that is not onto, for algebras closed under limits. The two statements have one form, and the algebra here does not prove the analysis there.
+   - *Leads to* [When can one map be computed from another?](linear.md#rank): A linear map that is onto has a right inverse, and one that is injective has a left inverse. In finite dimension the two kinds of map differ in the shape of their matrices, and for square matrices they are the same.
+   - *Leads to* [What does finite generation give?](#noetherian): In a ring in which every increasing chain of right ideals stops, $ab=1$ gives $ba=1$. This is the last part of the problem that closes the page. Right ideals are meant here. For two-sided ideals, of which that page speaks, it is false.
+   - *For the writer:* Begin with a calculation: $(ba)(ba)=b(ab)a=ba$, "so $ba=1$". The reader has learnt to stop at the word cancel, so this takes two lines. Then let them find what stands in the way, $e=1-ba$, and collect what one knows of it: $e\ne0$, $e^2=e$, $ae=0$, $eb=0$. With $ab=1$ this does all the work of the page. The wrong turn on purpose comes at the count. Since $ae=0$, $b+e$ is a second right inverse, "and so are $b+2e$, $b+3e$ and so on, infinitely many". All are right inverses, but over the field with two elements $b+2e=b$. The new ones must be made with powers of $a$: $b+ea^n$. Write products of maps with the right factor first, as before, and say so again, since $ab$ and $ba$ are the subject. The finished pages treat additive maps, and $D$ and $J$ are additive, so the first half can stay with these. An algebra over a field $K$ is a ring that is also a vector space over $K$ such that scalars may be moved through a product; define it in two lines before the theorem. The picture is a ladder: $b$ climbs one rung, $a$ descends one, and on the lowest rung $a$ falls off to $0$. With the rungs $x^k/k!$ these are literally $J$ and $D$, and written as infinite matrices they are the two in ring.units.superdiagonal, which takes one sentence. To show "not among square matrices" first, quickly: $e,ea,ea^2,\dots$ are independent, for if $N$ is the greatest exponent in a vanishing sum, multiplying by $b^N$ on the right leaves $c_Ne$. For the theorem show the reading of coefficients on $x=2+3ba+7b^2a$. Here $exe=2e$, $eaxbe=(2+3)e$ and $ea^2xbe=7e$. The second one is polluted by a term with a lower $j$, and this is why the proof begins with the least $j$. Parts (b) and (c) of the theorem go into a fold. The number of right inverses comes in three cases, none, one, or infinitely many, and the reader should guess before they are told. For calculus all right inverses of $D$ are $f\mapsto\int_0^xf+\ell(f)$ with a linear map $\ell$ to the numbers. The problem x.ring.cancel.matrix-units closes the page. Define a right ideal in its last part, or leave this part to readers who know ideals.
+5. **When does $1+a+a^2+\cdots$ have a meaning?** 3 atoms.
+   - *Answer:* When it stops, because some power of $a$ is zero, or when $a$ is a power series without constant term, so that each coefficient of the sum is a finite sum. In both cases the sum is the inverse of $1-a$. If $a$ describes the arrows of a network without closed paths, then the sum counts all paths.
+   - *Opening:* Four points, with arrows from $1$ to $2$ and $3$, from $2$ to $3$ and $4$, and from $3$ to $4$. There are three ways from $1$ to $4$. Write a $4\times4$ table with a $1$ for each arrow, call it $A$, and find the inverse of the matrix $1-A$. In its upper right corner stands $3$. How does a matrix know how to count paths?
+   - *Afterwards the reader can* invert $1-a$ when a power of $a$ is zero, also in a ring that does not commute
+   - *Afterwards the reader can* count the paths in a network without closed paths by inverting a matrix
+   - *Afterwards the reader can* decide which power series have an inverse, and find its coefficients one after another
+   - *Afterwards the reader can* turn a recursion into a quotient of polynomials
+   - *Needs* [What does it mean that a ring acts?](#ring-actions): Matrices over a ring and their products.
+   - *Helped by* [What if $ab=1$, but $ba$ is not $1$?](#first-rings): An inverse on one side may fail on the other. Here both sides are checked.
+   - *Helped by* [What happens to objects when their series are multiplied?](combinatorics.md#series-memory): What the product of two power series is.
+   - *Helped by* [When can one get from every point to every other?](combinatorics.md#graph-means): Paths in a graph, here with a direction on each edge.
+   - *Leads to* [What is a recursion as a function?](combinatorics.md#generating): A recursion with constant coefficients says that a series times a polynomial with the constant term $1$ is a polynomial. Dividing solves it, as for the ways to climb a staircase.
+   - *Leads to* [What can one do in a space whose points are maps?](analysis.md#operators): For bounded linear maps of a complete normed space the sum converges if the norm of $a$ is less than one, and then it is the inverse of $1-a$. Here no size is needed, only that the sum stops, or stops in each coefficient.
+   - *Leads to* [What happens if the digits go on to the left?](numbers.md#approximations): Modulo $2^k$ a power of $2$ is zero, so $1+2+4+\cdots+2^{k-1}$ is the inverse of $1-2$, that is, $-1$. In the $2$-adic numbers the endless sum is $-1$.
+   - *Leads to* [What does $1-ab$ know about $1-ba$?](#first-rings): What if the sum has no meaning at all?
+   - *For the writer:* The order is: the sum that stops, tried on $1+2+4+8+16=31=-1$ modulo $32$; the network; then series. The wrong turn is to conclude that $1-a$ has no inverse when the powers of $a$ do not end. Modulo $5$ no power of $2$ is zero, and $1-2$ has an inverse all the same. The method finds inverses and does not find that there is none. Among the polynomials over a field $1-x$ has no inverse, since degrees add, and among the power series it has one: enlarging the ring gave the sum a meaning. The proof that teaches most is the one on paths, where a long walk would have to come back. The picture is the network with its three paths, beside $A$, $A^2$, $A^3$ with the entries that count them by length. The problem x.ring.cancel.stairs closes the page and joins matrix and series.
+6. **What does $1-ab$ know about $1-ba$?** 2 atoms.
+   - *Answer:* Whether it has an inverse, and what the inverse is. If $u$ is the inverse of $1-ab$, then $1+bua$ is the inverse of $1-ba$. One finds this formula with a series that need not mean anything, and proves it in two lines by multiplying out. The factors need not even lie in one ring: a column times a row is a large matrix, and the row times the column is a number.
+   - *Opening:* A matrix with a hundred rows and columns has $2$ on the diagonal and $1$ everywhere else. Its inverse is the identity matrix with $\frac1{101}$ subtracted from every entry. One can check this in a line. But how does one find it, and where does the $101$ come from?
+   - *Afterwards the reader can* find the inverse of one plus a column times a row
+   - *Afterwards the reader can* guess a formula with a series that has no meaning, and prove it without the series
+   - *Afterwards the reader can* show that $ab$ and $ba$ have the same eigenvalues other than $0$, for linear maps $a:V\to W$ and $b:W\to V$
+   - *Afterwards the reader can* show with differentiation and integration that $0$ is an exception
+   - *Needs* [When does $1+a+a^2+\cdots$ have a meaning?](#first-rings): The inverse of $1-a$ as a sum.
+   - *Needs* [What if $ab=1$, but $ba$ is not $1$?](#first-rings): The products $ab$ and $ba$ can differ, and $ab$ may be a unit when $ba$ is not.
+   - *Helped by* [Which lines does a map keep?](linear.md#invariant): Eigenvalues and eigenvectors, for the problem that closes the page.
+   - *Leads to* [What does an eigenvalue depend on?](linear.md#invariant): For square matrices $AB$ and $BA$ even have the same characteristic polynomial, by [[lin.charpoly.ab-ba]]. The argument here gives only the eigenvalues other than $0$, but it needs no determinant, so it holds also for matrices of different sizes and in infinite dimension.
+   - *Leads to* [What is the Jacobson radical?](#radical): In a ring that does not commute the elements that lie in every maximal left ideal are the same as for right ideals. The exchange of $1-ab$ and $1-ba$ is the step of the proof that crosses from one side to the other.
+   - *For the writer:* The matrix of the opening is $1+J$, where $J$ has all entries $1$. The wrong turn is to believe the series $1-J+J^2-J^3+\cdots$. Since $J^2=100J$, its partial sums swing without end. Regroup it all the same. $J$ is a column times a row, and in the other order the product is the number $100$. So the series is $1$ minus the column times $1-100+100^2-\cdots$ times the row, and the bracket "is" $\frac1{101}$. As a statement on sums this is wrong. As a formula it is right, and two lines prove it. Keep this sentence visible: guess with the series, prove by multiplying out. The statement ring.cancel.rectangular is the same computation with matrices whose sizes match. Prove one of the two in full and let the reader see that nothing changes. At the end ask whether the same exchange works for $ab$ and $ba$ themselves. It does not, and the refuted claim shows where the $1$ was used. The picture is a tall thin and a wide flat rectangle, multiplied in both orders: a large square and a small one. The statement ring.noncomm.unit-one-minus is borrowed from the inquiry on radicals. The problem x.ring.cancel.same-kernels closes the page. It explains the eigenvalues by maps that go there and back.
+7. **What does the number one know about addition?** 5 atoms.
+   - *Answer:* A good deal. If $1$ added to itself $c$ times gives $0$, then so does every element, since $c\,r=(c1)r$. The least such $c\ge1$, or $0$ if there is none, is the characteristic. In a domain it is $0$ or a prime. The same rule shows that some additions belong to no ring with a one, and if the number $n$ of elements is not divisible by the square of a prime, it leaves no choice: the ring is $\mathbb Z/n$.
+   - *Opening:* Two angles can be added: a third of a turn and three quarters of a turn make a twelfth, since full turns do not count. Nobody ever multiplies two angles. Has nobody thought of it, or is it impossible? Two lines show that no multiplication with a one can follow the usual rules, and one culprit is the half turn.
+   - *Afterwards the reader can* find the characteristic of a ring, also of a product, and say what it says about each element
+   - *Afterwards the reader can* prove that some groups are not the addition of any ring with a one
+   - *Afterwards the reader can* show that a ring with $6$, $10$ or $30$ elements is a ring of residues, and find the four rings with $4$ elements
+   - *Afterwards the reader can* explain why a finite field has a prime characteristic
+   - *Needs* [What does it mean that a ring acts?](#ring-actions): The integers act on every abelian group, and the distributive laws.
+   - *Needs* [How many numbers have the square one?](#first-rings): Integral domains, for the characteristic of a domain.
+   - *Helped by* [When do the powers of an element come back?](groups.md#order-of-element): The characteristic is the order of the element $1$ for the addition, if this order is finite.
+   - *Helped by* [What does a finite ring know by counting?](#first-rings): The bound by zero divisors is used in the last part of the problem on rings with four elements.
+   - *Leads to* [Which questions about all groups does one group answer?](categories.md#best-solution): There is exactly one ring homomorphism from the integers to any ring, $k\mapsto k1$, and the characteristic says what it sends to zero. The integers are an initial object among the rings.
+   - *Leads to* [What does a small field see in a larger one?](fields.md#seen-from-below): A finite field contains the $p$ multiples of $1$ and is a vector space over them. So the number of its elements is a power of $p$, by [[ring.multiple.field-size]].
+   - *Leads to* [When is the power of a sum the sum of the powers?](#first-rings): In characteristic $3$ a formula is right that costs a mark at school.
+   - *For the writer:* Begin with the angles, measured as parts of a turn: $\frac13+\frac34=\frac{13}{12}$, which is $\frac1{12}$. Suppose there were a multiplication with a one. The one is an angle, so it can be halved, $1=u+u$. Let $t$ be the half turn. Then $t=t\cdot1=t(u+u)=tu+tu=(t+t)u=0u=0$. Which demand can be dropped? Without a one, the product that is always zero satisfies all other laws. This is the wrong turn to take on purpose: "one could at least define some product". Say rings have a one here. The half turn is not the only culprit: any angle other than $0$ that comes back to $0$ does it, because every angle can be divided by any number. From here ask the question of the page, how often $1$ must be added to itself to give $0$. For the one of a ring on the angles there is no good answer. The proof that teaches most is the one for squarefree $n$: each prime factor of $n$ is the order of some element (Cauchy's theorem for abelian groups, quoted), and whatever multiple of the one is zero has to kill this element too. The picture is the circle of angles with the half turn marked, and beside it the additive group of pairs of bits, which carries three rings. The problem x.ring.cancel.four-elements closes the page. Its answer to (b) counts $\mathbb Z/4$ and three rings on the pairs of bits, one of which is a field. Lagrange's theorem is quoted in the form that $n$ times any element of a group with $n$ elements is zero.
+8. **When is the power of a sum the sum of the powers?** 4 atoms.
+   - *Answer:* Fix the characteristic $m\ge2$ and an exponent $n\ge2$. The formula $(a+b)^n=a^n+b^n$ holds for all elements of all commutative rings of this characteristic exactly when $m$ is a prime and $n$ is a power of it. In characteristic $0$ it never holds for $n\ge2$. In a single ring it may hold by accident.
+   - *Opening:* Everybody has once written $(a+b)^3=a^3+b^3$ and lost a mark. On a clock with three hours it is right. On a clock with six hours it is right too, although $6$ is not a prime: $1+4=5$, and $5^3=125$ leaves $5$, just as $1+64=65$ does. Try other numbers.
+   - *Afterwards the reader can* prove that taking $p$-th powers respects sums in every commutative ring of prime characteristic $p$
+   - *Afterwards the reader can* derive Fermat's little theorem from it
+   - *Afterwards the reader can* tell a law from an accident by putting a letter in place of a number
+   - *Afterwards the reader can* find the greatest common divisor of the inner numbers in the rows of Pascal's triangle, from the second on
+   - *Needs* [What does the number one know about addition?](#first-rings): The characteristic, and the multiples of $1$.
+   - *Needs* [Do its values determine a polynomial?](#polynomial-choices): A polynomial is more than the function it defines, and two polynomials are equal if their coefficients are.
+   - *Helped by* [In how many ways can one choose?](combinatorics.md#counting-means): The binomial coefficients as numbers of subsets.
+   - *Leads to* [How is a large prime found and certified?](computation.md#share-secret): By [[nt.computation.aks-identity]] a number $n\ge2$ is a prime exactly if $(X+1)^n=X^n+1$ holds for polynomials with coefficients modulo $n$. A test for large primes begins with this sentence, and has to avoid calculating all the coefficients.
+   - *Leads to* [What do the orbits of Frobenius count?](fields.md#finite-fields): In a finite field of characteristic $p$ taking $p$-th powers respects sums and products and can be undone. So it is a symmetry of the field, and it leaves exactly the $p$ multiples of $1$ alone.
+   - *Leads to* [When can two roots of an irreducible polynomial coincide?](fields.md#places-for-a-field): In an infinite field of characteristic $p$ taking $p$-th powers respects sums too, but it need not be onto. The elements that it misses make the difference between perfect fields and others.
+   - *For the writer:* Two guesses to make and to break. "It holds when $n$ is the characteristic": modulo $4$, $(1+1)^4=0$ and $1+1=2$. "It needs a prime": modulo $6$ the exponent $3$ works. The second is an accident, since every number has the same remainder modulo $6$ as its cube. That is so modulo $3$ too, and the reader may take it for the reason there. The field with four elements separates the two for the exponent $2$: there $1+1=0$ and squares respect sums, though squaring moves elements. The page turns when a letter takes the place of the number: $(X+1)^3=X^3+3X^2+3X+1$, and $3$ is not zero modulo $6$. The proof of the theorem has three uses of coefficients. Show the first two in the text, and the last one, that $p^2$ never divides the whole row, in a fold. The picture is Pascal's triangle with the numbers marked that are not divisible by $3$: the rows $3$ and $9$ are empty except for their ends. Close with x.ring.cancel.binomial-gcd and x.ring.cancel.fermat. Its last part shows where commuting is used.
 
 <a id="kill"></a>
 
@@ -238,7 +350,7 @@ The quotient by the ideal that the equation generates. More becomes zero than wa
    - *Afterwards the reader can* give two different polynomials that define the same function on a finite ring
    - *Afterwards the reader can* describe the subring generated by a set
    - *Needs* [Which maps leave a quotient, and which ideals does it have?](#kill): What it means to be described by the maps out of a ring.
-   - *Leads to* [Which values determine a polynomial?](#polynomials): Over an infinite integral domain equal functions do come from equal polynomials. The proof counts roots.
+   - *Leads to* [How does one check a factorisation in many variables without multiplying out?](#polynomials): Over an infinite integral domain equal functions do come from equal polynomials. The proof counts roots.
 4. **How does one adjoin a root?** **Exists:** `dev.ring.quotient.kill.adjoin-root`. 7 atoms.
    - *Answer:* Take $F[X]$ and set $f$ equal to zero. The class of $X$ is then a root of $f$. If $f$ is irreducible, the result is a field, in which every element is a polynomial in that root of degree less than that of $f$. If $f$ is reducible and not constant, take one of its irreducible factors instead.
    - *Opening:* No real number has square $-1$. How can one be made, by someone who has never heard of complex numbers?
@@ -304,47 +416,317 @@ When it has a central element $e$ with $e^2 = e$ besides $0$ and $1$. From outsi
    - *Needs* [What do many coprime ideals give?](#split-ring): The general theorem.
    - *Needs* [What inside a ring shows that it is a product?](#split-ring): The projections onto the kernels are idempotents.
    - *Needs* [What is a polynomial ring for?](#kill): Evaluation at a point, and at an operator, is a ring map.
-   - *Needs* [When do two polynomials share a root?](#polynomials): Two polynomials without a common factor have a combination equal to one.
+   - *Needs* [Do two polynomials share a root, if nobody can find the roots?](#polynomials): Two polynomials without a common factor have a combination equal to one.
    - *Needs* [What does an eigenvalue depend on?](linear.md#invariant): Operators and their eigenvalues.
    - *Leads to* [What is an adele?](numbers.md#adeles): For the places of a number field there is an analogue, strong approximation: one place is left out, finitely many local conditions are met, and the number is integral at the other finite places. It needs an argument of its own.
    - Joins: [How does one tell whether a polynomial factors?](#polynomials) · [When are two operators the same up to a change of basis?](linear.md#canonical)
 
 <a id="unique-factorisation"></a>
 
-### What does it take for factorisation to be unique, and what can be done when it is not?
+### When is there only one way to factor, and what is missing when there are several?
 
-1. **What does it mean that one element divides another?** 11 atoms.
-2. **What is a prime, and what is only irreducible?** 8 atoms.
-3. **When does a greatest common divisor exist?** 12 atoms.
-4. **How does division with remainder make every ideal principal?** 7 atoms.
-5. **Why are principal ideal domains factorial?** 6 atoms.
-6. **What fails with $\sqrt{-5}$?** 5 atoms.
-7. **Is there a principal ideal domain without division?** *(tangent)* 7 atoms.
-   - *Needs, traced:* [Which numbers can be reached from two?](numbers.md#division)
-8. **How much freedom is there in the size that makes division work?** *(tangent)* 13 atoms.
-9. **What do greatest common divisors do to ideals?** *(tangent)* 10 atoms.
-   - *Needs, traced:* [When does a greatest common divisor exist?](#unique-factorisation)
-10. **Which domains have elements that never finish factoring?** *(tangent)* 6 atoms.
-   - *Needs, traced:* [What is a prime, and what is only irreducible?](#unique-factorisation)
+In a ring without zero divisors factorisation is unique exactly if splitting always stops and every element that cannot be split is prime. One generator for every ideal is enough for both. Among the functions made of $\cos t$ and $\sin t$ splitting stops, but $\sin2t$ has three factorisations, and one can see what is missing. A function other than $0$ has an even number of zeros on the circle, counted with multiplicity, so there is none whose only zero there is one simple zero. If one takes ideals for these missing factors, factorisation is unique again. And if one cuts the circle at one point, it becomes unique for the functions themselves.
+
+*What belongs here.* A reading belongs if it asks why the factors of an element are determined, or what takes the place of a factor that does not exist. That polynomials inherit unique factorisation belongs with polynomials, the sums of two squares with the Gaussian integers, and the count of the classes of ideals with the ideals of number fields.
+
+1. **When are two factorisations the same?** 3 atoms.
+   - *Answer:* When they differ only by the order and by units, the elements that divide $1$. In a domain two elements that divide each other differ by a unit. They have the same multiples, so one may forget the elements and compare the ideals $(a)$. Then $a$ divides $b$ exactly if $(b)$ lies in $(a)$.
+   - *Opening:* $7=(3+\sqrt2)(3-\sqrt2)$, and also $7=(5+3\sqrt2)(5-3\sqrt2)$. Does $7$ have two factorisations among the numbers $a+b\sqrt2$?
+   - *Afterwards the reader can* decide whether two factorisations differ only by units
+   - *Afterwards the reader can* translate between divisibility of elements and inclusion of ideals
+   - *Afterwards the reader can* say where it is used that a nonzero element can be cancelled
+   - *Needs* [How many numbers have the square one?](#first-rings): Units, zero divisors, and what it means to cancel.
+   - *Needs* [What can one element generate?](#ring-actions): Ideals, and the ideal of all multiples of one element.
+   - *Helped by* [Why can a number not be factored in two ways?](numbers.md#division): The integers have one factorisation. There the units are only $1$ and $-1$, so one hardly notices them.
+   - *Leads to* [What is a prime, and what is only irreducible?](#unique-factorisation): Once units are out of the way, can two factorisations still be different?
+   - *For the writer:* The wrong turn is "if $a$ and $b$ divide each other, they differ by a unit", said of any commutative ring. The proof cancels a nonzero element, and the reader should look for a ring in which this fails. Two functions on an interval that vanish on its middle third do it, with a multiplier that changes sign there. Draw them. For the opening, show with $|a^2-2b^2|$ that $3\pm\sqrt2$ cannot be split.
+2. **What is a prime, and what is only irreducible?** 3 atoms.
+   - *Answer:* Both words are used for elements that are neither $0$ nor units. An irreducible element cannot be split. A prime cannot divide a product without dividing a factor. In a domain every prime is irreducible, but $\sin t$ cannot be split and is not prime. One sees it from $\sin2t$, which has three factorisations with six different factors.
+   - *Opening:* $\sin2t=2\sin t\cos t$. It is also $(\cos t+\sin t-1)(\cos t+\sin t+1)$, and it is $(1+\cos t-\sin t)(1-\cos t+\sin t)$. Is one of them the true one, and do the others only hide it?
+   - *Afterwards the reader can* prove by a degree that an element cannot be split
+   - *Afterwards the reader can* show that an element is not prime by a product that it divides
+   - *Afterwards the reader can* recognise a prime element by its ideal
+   - *Afterwards the reader can* say which property of the primes one uses when one factors a whole number
+   - *Needs* [When are two factorisations the same?](#unique-factorisation): Factorisations are compared up to units.
+   - *Needs* [What is the value of a ring element at a point?](#ideal-points): What a prime ideal is.
+   - *Helped by* [Do its values determine a polynomial?](#polynomial-choices): A polynomial other than $0$ has only finitely many zeros. So a function made of $\cos t$ and $\sin t$ determines its coefficients.
+   - *Leads to* [What is the value of a ring element at a point?](#ideal-points): Prime elements are the generators of those nonzero prime ideals that have a single generator.
+   - *Leads to* [When does a greatest common divisor exist?](#unique-factorisation): Each of the six factors vanishes at two of four points. There the points become the factors.
+   - *Leads to* [How many points fix a conic?](geometry.md#conics): Four points of the plane and the three pairs of lines through them. On the circle the three products are proportional. The identity is $(x+y-1)(x+y+1)=2xy+(x^2+y^2-1)$, and the same for the third pair with the opposite sign.
+   - *For the writer:* Say at once which functions are allowed, those that one can write with real numbers, $\cos t$, $\sin t$, addition and multiplication. The wrong turn is "it cannot be split, so it occurs in every factorisation". Test it on $\sin t$ and the second product, at $t=0$ and $t=\pi$. The proof that teaches most is the one on degrees, since three lines give everything. The picture is a square in the circle with its two diagonals and its two pairs of sides.
+3. **Why does one generator for every ideal make factorisation unique?** 5 atoms.
+   - *Answer:* In a domain two things are needed, and one generator gives both. Splitting stops, because in a growing chain of ideals the generator of the union already lies in one member. And an irreducible $p$ that does not divide $a$ gives $1=px+ay$. If $p$ divides $ab$, multiply this by $b$ to see that $p$ divides $b$.
+   - *Opening:* Allow complex numbers as coefficients and put $u=e^{it}$. Then all three factorisations of $\sin2t$ go on, and they end in the same four factors $u-1$, $u+1$, $u-i$, $u+i$, up to units, where $u$ itself is a unit. What do the complex functions have that the real ones have not?
+   - *Afterwards the reader can* prove both halves, and say what each of them uses
+   - *Afterwards the reader can* derive unique factorisation in a ring by finding one generator for each ideal
+   - *Afterwards the reader can* tell in a given ring which half fails
+   - *Needs* [What is a prime, and what is only irreducible?](#unique-factorisation): Prime and irreducible elements, and the three factorisations of $\sin2t$.
+   - *Needs* [What may stand in a denominator?](#ideal-points): Rings of fractions, for the complex functions.
+   - *Helped by* [Why can a number not be factored in two ways?](numbers.md#division): The proof for the integers, which this one repeats with ideals.
+   - *Helped by* [Do its values determine a polynomial?](#polynomial-choices): A zero of a polynomial can be split off as a factor. That a complex polynomial has a zero is quoted.
+   - *Leads to* [What does finite generation give?](#noetherian): Growing chains of ideals stop exactly if every ideal has finitely many generators. Here one generator is enough to see the reason.
+   - *Leads to* [Must one be able to divide in order to have one generator?](#unique-factorisation): How does one get a single generator, and is there more than one way?
+   - *Leads to* [When does a greatest common divisor exist?](#unique-factorisation): Back to the real functions, where something is missing.
+   - *For the writer:* The wrong turn is "split until nothing can be split, that is all". The real functions of the last page do stop, and it does not help. So write the two halves as two columns, what exists and what is unique, and let the reader put each argument in its column. The picture is the staircase $(60)\subset(12)\subset(4)\subset(2)$. For the complex functions show in three lines that a polynomial of least degree generates an ideal of $\mathbb C[X]$. The general form comes on the page about division with remainder. The page can prove uniqueness by ring.factors.matching, which is shorter than the last step of ring.factors.pid-unique.proof.
+4. **When does a greatest common divisor exist?** 3 atoms.
+   - *Answer:* Always, if factorisation is unique: take each prime with the smaller exponent. Two functions made of $\cos t$ and $\sin t$, neither of them $0$, have one exactly if the number of their common zeros on the circle is even or all these zeros are at one point. Common zeros are counted with the smaller multiplicity. The reason is that a function other than $0$ has an even number of zeros on the circle.
+   - *Opening:* $\sin t$ divides both $\sin t\cos t$ and $\sin t\,(\cos t+\sin t-1)$. What is left, $\cos t$ and $\cos t+\sin t-1$, has only constant common divisors. So $\sin t$ should be the greatest common divisor. But $\cos t+\sin t-1$ also divides both, and it does not divide $\sin t$.
+   - *Afterwards the reader can* find a greatest common divisor from exponents, and show that two elements have none
+   - *Afterwards the reader can* read off from its complex zeros whether a function is divisible by another
+   - *Afterwards the reader can* explain why a function made of $\cos t$ and $\sin t$ cannot change its sign exactly once around the circle
+   - *Afterwards the reader can* distinguish a greatest common divisor from an element of the form $ax+by$
+   - *Needs* [What is a prime, and what is only irreducible?](#unique-factorisation): The functions made of $\cos t$ and $\sin t$, and their degree.
+   - *Needs* [Why does one generator for every ideal make factorisation unique?](#unique-factorisation): Complex functions are products of a constant, a power of $u$ and factors $u-a$.
+   - *Helped by* [Which numbers can be reached from two?](numbers.md#division): Greatest common divisors of whole numbers, and how to write them as combinations.
+   - *Leads to* [What stands in the place of a missing divisor?](#unique-factorisation): Three common zeros, and no function has exactly these. What stands for the missing divisor?
+   - *Leads to* [When is a vector bundle a module?](#k0): A section of the Möbius strip is a function that has the opposite value after one turn, so if its zeros are simple, their number is odd. The functions here have an even number. That the two belong together is said there for continuous functions, by the theorem of Swan [[top.bundles.swan]].
+   - *For the writer:* The opening is the wrong turn, to collect common factors until none is left. There are three dead ends, $\sin t$, $\cos t+\sin t-1$ and $1+\cos t-\sin t$. First finish it by degrees alone: a common multiple of all three that divides both functions would have degree $2$ and be proportional to both. Then ask for the reason and go to complex zeros. The new device is $h^*$, the function with the conjugate values on the circle: a function is real there exactly if $h^*=h$. Say this before any formula. Its first use is that zeros which do not lie on the circle come in pairs $a$, $1/\bar a$, as for $2-\cos t$ with $2\pm\sqrt3$. The picture is the circle with beads, and double zeros are double beads. The part of ring.circle.gcd that speaks of $xf+yg$ is proved on the next page, except for the example. The problem x.ring.circle.common-divisors closes the page.
+5. **What stands in the place of a missing divisor?** 3 atoms.
+   - *Answer:* The ideal of all combinations $xf+yg$. It consists of the functions that have all common zeros of $f$ and $g$, the complex ones included, with at least the smaller multiplicity. All ideals other than $0$ are of this kind, so an ideal is a collection of points, and multiplying ideals collects the points. In this way ideals factor uniquely. One function generates an ideal exactly if the number of its points on the circle is even.
+   - *Opening:* No function has $0$, $\frac\pi2$ and $\pi$ as its only zeros on the circle, each once. But all functions that vanish at these three points are easy to write down, with only two of them as a beginning. Is that as good as a divisor?
+   - *Afterwards the reader can* describe an ideal of this ring by points, and multiply and add ideals in this way
+   - *Afterwards the reader can* decide whether an ideal has one generator, and give two otherwise
+   - *Afterwards the reader can* explain why the product of two ideals without a single generator has one
+   - *Needs* [When does a greatest common divisor exist?](#unique-factorisation): A function is known by its complex zeros, and those on the circle are even in number.
+   - *Needs* [Why does one generator for every ideal make factorisation unique?](#unique-factorisation): Every ideal of complex functions has one generator.
+   - *Needs* [What is the value of a ring element at a point?](#ideal-points): Prime ideals.
+   - *Needs* [What do many coprime ideals give?](#split-ring): The product of two ideals.
+   - *Helped by* [What does a prime split into if there is no number to divide it?](numbers.md#whole-numbers): The same way out for the number $21$. There an ideal is a grid inside a grid and not a set of points of a curve.
+   - *Leads to* [Which properties of a ring let ideals factor where numbers do not?](numbers.md#ideals): Which rings have unique factorisation for ideals.
+   - *Leads to* [If the factors can differ, is at least their number the same?](#unique-factorisation): The number of factors does not change here. Is this always so?
+   - *Leads to* [Can unique factorisation be repaired by admitting denominators?](#unique-factorisation): Can one do without ideals?
+   - *For the writer:* The proof goes up to the complex functions and comes back, and this is what to explain slowly. Up: from $I$ make $I+iI$. Nothing is lost, since a real function in it lies in $I$. Above, every ideal is a list of points. The list comes from below exactly if $h\mapsto h^*$ leaves it alone. The wrong turn is to forget the zeros that do not lie on the circle: for $f=g=2-\cos t$ there are no common zeros on the circle, and the ideal is not the whole ring. Announce on this page that ideals of numbers, which one cannot draw as points, will be treated in the same way. The proof of ring.circle.primes stands behind a fold. The problem x.ring.circle.two-generators closes the page.
+6. **Must one be able to divide in order to have one generator?** 6 atoms.
+   - *Answer:* No. With division a smallest nonzero element of an ideal generates it. But the proof needs less: if $a\ne0$ does not divide $b$, some $ax+by$ is not zero and smaller than $a$. An integral domain has this weaker property, for some notion of size with the values $0,1,2,\dots$, exactly if each ideal has one generator. The ring made of $1$ and $\theta=\frac12(1+\sqrt{-19})$ has it, although no size with such values makes division work there.
+   - *Opening:* Divide $\theta=\frac12(1+\sqrt{-19})$ by $2$, among the numbers $a+b\theta$ with whole $a$ and $b$. Every remainder has an absolute value greater than $2$, so with the absolute value as size there is no division. But if one may also multiply $\theta$, one gets down to $1$ at once: $(1-\theta)\theta-2\cdot2=1$.
+   - *Afterwards the reader can* turn a division with remainder into a generator for each ideal
+   - *Afterwards the reader can* show that one notion of size fails, and that all sizes with whole values fail
+   - *Afterwards the reader can* use a smaller combination where there is no smaller remainder
+   - *Needs* [Why does one generator for every ideal make factorisation unique?](#unique-factorisation): One generator for each ideal gives unique factorisation. Here the number of prime factors is used as a size.
+   - *Needs* [Which numbers deserve to be called whole?](numbers.md#whole-numbers): Why the half in $\theta$ is allowed.
+   - *Helped by* [Which numbers can be reached from two?](numbers.md#division): Division with remainder for the integers, and what one reaches with it.
+   - *Leads to* [Can unique factorisation be repaired by admitting denominators?](#unique-factorisation): For $\sqrt{-5}$ the same discs and the same doubling work, but there the factor $2$ cannot be removed.
+   - *Leads to* [How many classes of ideals are there?](numbers.md#ideals): The numbers $n^2+n+5$ are prime for $n=0,1,2,3$, and by [[nt.ideals.rabinowitsch]] this is equivalent to one generator for each ideal of the ring of $\theta$.
+   - *Leads to* [Which quadratic rings allow division?](#gaussian): The discs around the grid points cover the plane for some rings of this kind and leave gaps for others.
+   - *For the writer:* The wrong turn is "the size was badly chosen, take another". It is refuted by looking only at units: a smallest nonunit $z\ne0$ would leave no remainders but $0$, $1$ and $-1$. Let the reader divide $2$ and $\theta$ by such a $z$. The picture is the grid of the numbers $a+b\theta$ with the discs of radius $1$ around them. They leave gaps, and $\frac\theta2$ lies in one of them. The proof that every ideal has one generator belongs to this picture: where the disc fails, double the quotient, and it falls into a disc. The factor $2$ can be removed, because modulo $2$ this ring is a field. The older proof by cases stays a link. The problem x.ring.euclid.forty-three closes the page.
+7. **Can unique factorisation be repaired by admitting denominators?** 2 atoms.
+   - *Answer:* In the two rings of this page, yes, and one denominator is enough. In other rings it need not be. For the functions on the circle it may be any function other than $0$ that vanishes somewhere on the circle. The point where it vanishes no longer counts, and so it can be added to any odd number of points to make the number even. Among the numbers $a+b\sqrt{-5}$ division by $2$ does the same.
+   - *Opening:* Among the numbers $a+b\sqrt{-5}$ we have $21=3\cdot7=(1+2\sqrt{-5})(1-2\sqrt{-5})$. Now allow division by $2$, and nothing else. Both sides fall apart into the same four primes, $1\pm\sqrt{-5}$ and $3\pm\sqrt{-5}$, up to units.
+   - *Afterwards the reader can* choose an element whose inverse repairs factorisation, and give a reason
+   - *Afterwards the reader can* show that another denominator repairs nothing
+   - *Afterwards the reader can* read the parametrisation of the circle by the lines through one of its points as a statement on rings
+   - *Needs* [What stands in the place of a missing divisor?](#unique-factorisation): Ideals as points, and two ideals without a single generator whose product has one.
+   - *Needs* [Must one be able to divide in order to have one generator?](#unique-factorisation): A smallest element of an ideal, and the doubled quotient.
+   - *Needs* [What may stand in a denominator?](#ideal-points): Rings of fractions, and what becomes of $\mathbb Z/6$ if $2$ is made a unit.
+   - *Needs* [What does a prime split into if there is no number to divide it?](numbers.md#whole-numbers): Why the four factors of $21$ cannot be split, and the ideals that stand behind them.
+   - *Leads to* [Which triples are Pythagorean?](numbers.md#diophantine): The same projection from a point of the circle finds all points with rational coordinates.
+   - *Leads to* [Which properties can be checked at each point?](#local): What one sees after inverting much.
+   - *Leads to* [Why is factorisation unique on the sphere and not on the circle?](#unique-factorisation): What if one inverts a prime element?
+   - *For the writer:* The two examples are one. Let $Q$ be the ideal of $2$ and $1+\sqrt{-5}$. Its square is generated by $2$, and $1\pm\sqrt{-5}$, $3\pm\sqrt{-5}$ generate the products of $Q$ with the four prime ideals over $3$ and $7$. They are chords from $Q$. If $2$ is a unit, $Q$ is the whole ring, and each chord generates the ideal of its other end. The wrong turn is "every point of the circle is bad, so one has to remove them all". Remove one and look at the chords from it. This is the idea of the proof. The rest is that an odd number of points and the removed one are even. Say early what is not meant: if everything is inverted, nothing is left to factor. And say that one denominator is not enough in every ring. Among the holomorphic functions on the plane no function other than $0$ is, since other functions keep infinitely many zeros. The converse in ring.circle.cut, that a denominator without zeros on the circle does not help, is quoted here and proved on the page about the sphere. In the problem x.ring.circle.which-denominators, which closes the page, the reader finds one case without it. The picture is the circle projected from its highest point to a line, beside the grid of the numbers $a+b\sqrt{-5}$ with discs of radius $1$ around the grid points and discs of radius $\frac12$ around the half points.
+8. **If the factors can differ, is at least their number the same?** *(tangent)* 2 atoms.
+   - *Answer:* For functions on the circle yes, since the number of factors is the degree. Where ideals factor uniquely, it depends on the classes of ideals and on which of them contain prime ideals. With at most two classes the number of factors is always the same. If there are more, and each class contains a prime ideal, it is not.
+   - *Opening:* Among the numbers $a+b\sqrt{-14}$ we have $81=3\cdot3\cdot3\cdot3$ and $81=(5+2\sqrt{-14})(5-2\sqrt{-14})$. No factor can be split. Four factors here, two there.
+   - *Afterwards the reader can* count the factorisations of a function on the circle by joining its zeros in pairs
+   - *Afterwards the reader can* translate a question on factors into one on sums in a group
+   - *Afterwards the reader can* construct an element with factorisations of different length from prime ideals in a class of order three and in its inverse
+   - *Needs* [What stands in the place of a missing divisor?](#unique-factorisation): Ideals as products of points, and when an ideal has one generator.
+   - *Needs* [What does a prime split into if there is no number to divide it?](numbers.md#whole-numbers): Ideals of numbers, and the norm as a tool to show that a number cannot be split.
+   - *Helped by* [When do the powers of an element come back?](groups.md#order-of-element): Multiples of an element of a group that return to $0$.
+   - *Leads to* [How many classes of ideals are there?](numbers.md#ideals): The number of classes is finite for the integers of a number field, and it can be computed.
+   - *Leads to* [Which rings have this property?](#dedekind): The rings in which ideals factor uniquely. The page uses them as a hypothesis.
+   - *For the writer:* The wrong turn is "the norm fixes the number of factors". It only bounds it: $3^8$ is $9\cdot9\cdot9\cdot9$ and also $81\cdot81$. The picture is a string of beads. White beads, the principal prime ideals, stand alone, and black ones must be joined in pairs. With three colours, groups of two and of three are possible. That each class contains a prime ideal is a deep theorem for number fields, and the page says that it is assumed. The problems x.ring.circle.one-way and x.ring.factors.three-classes belong here.
+9. **Is it enough to look at the prime ideals?** *(tangent)* 3 atoms.
+   - *Answer:* For two questions of this inquiry it is. If every prime ideal of a domain has one generator, every ideal has. And factorisation is unique exactly if every prime ideal other than $0$ contains a prime element. In both cases a counterexample can be made as large as possible, and then it is a prime ideal.
+   - *Opening:* To see that every ideal of a domain has one generator, one would have to look at all ideals. But suppose that you have looked only at the prime ideals. Can there still be an exception somewhere?
+   - *Afterwards the reader can* prove a statement on all ideals by looking at a maximal counterexample
+   - *Afterwards the reader can* prove that factorisation is unique by finding prime elements in prime ideals
+   - *Afterwards the reader can* say where a maximal counterexample comes from, and that this uses the axiom of choice
+   - *Needs* [Why does one generator for every ideal make factorisation unique?](#unique-factorisation): Unique factorisation, and why prime factors can be matched.
+   - *Needs* [What is the value of a ring element at a point?](#ideal-points): Prime ideals.
+   - *Needs* [What makes sure that a proper subgroup lies in a maximal one?](groups.md#subgroups): Zorn's lemma, there for subgroups. Here it gives a maximal counterexample.
+   - *Leads to* [What is seen at a prime?](#spectrum): What else the prime ideals know about a ring.
+   - *Leads to* [What does finite generation give?](#noetherian): For ideals with finitely many generators the same argument works.
+   - *For the writer:* The wrong turn is to look for a counterexample among small ideals. Let the reader enlarge one instead. The proof that teaches most is ring.spec.separation: if $a$ and $b$ lie outside, both larger ideals hit the forbidden set, and so does the product. Write the two proofs side by side and mark the lines that agree.
+10. **Why is factorisation unique on the sphere and not on the circle?** *(tangent)* 2 atoms.
+   - *Answer:* With real coefficients the question on both is whether $1$ minus the height is prime. For the sphere it is. If splitting always stops, inverting a prime element cannot repair a failure. So one may invert it, and what remains is a ring of polynomials in two letters with one denominator. With complex coefficients circle and sphere exchange their roles.
+   - *Opening:* Take polynomial functions with real coefficients. On the circle $x\cdot x=(1-y)(1+y)$, and these are two factorisations. On the sphere $x^2+y^2=(1-z)(1+z)$. Are these two as well?
+   - *Afterwards the reader can* use an inverted prime element to prove that factorisation is unique
+   - *Afterwards the reader can* explain why more numbers as coefficients can help or harm
+   - *Needs* [Can unique factorisation be repaired by admitting denominators?](#unique-factorisation): The projection from a point of the circle, and what a denominator can repair.
+   - *Needs* [Is it enough to look at the prime ideals?](#unique-factorisation): Factorisation is unique exactly if every nonzero prime ideal contains a prime element. With this, unique factorisation is shown here to be kept when one admits denominators.
+   - *Needs* [Why does unique factorisation survive one more variable?](#polynomials): Polynomials in several letters factor uniquely.
+   - *Leads to* [How is a twist measured?](topology.md#bundles): On the circle there is the Möbius strip, and on the sphere every real line bundle is trivial, while there are complex ones that are not. This fits the table, but it is a likeness and not a proof.
+   - *For the writer:* The wrong turn is "more coefficients can only help", as they did for the circle. Say in one sentence that $x$ and $y$ on the circle are $\cos t$ and $\sin t$. The table with circle and sphere, real and complex, refutes it. Leave it empty at the beginning. The proof that teaches most is the one that brings divisibility back from the fractions. It also settles what the page on denominators left open. That splitting stops on the sphere needs a paragraph. Degrees add there because $x^2+y^2+z^2$ is prime among the polynomials.
+11. **Which domains have elements that never finish factoring?** *(tangent)* 2 atoms.
+   - *Answer:* For example the ring in which with $\sin t$ also $\sin\frac t2$, $\sin\frac t4$ and so on are admitted. There nothing is irreducible, and still any two elements have a greatest common divisor. Among the functions that are holomorphic on the plane and neither $0$ nor units, exactly those with infinitely many zeros have no factorisation. Where there is one, it is unique.
+   - *Opening:* $\sin t=2\sin\frac t2\cos\frac t2=4\sin\frac t4\cos\frac t4\cos\frac t2$, and so on without end.
+   - *Afterwards the reader can* tell apart the failure of existence and the failure of uniqueness
+   - *Afterwards the reader can* decide by its zeros whether a function on the plane is a finite product
+   - *Afterwards the reader can* give an ideal that needs infinitely many generators
+   - *Needs* [What stands in the place of a missing divisor?](#unique-factorisation): An ideal has one generator if it has an even number of points on the circle.
+   - *Needs* [How rigid is such a function?](analysis.md#holomorphic): A function on the plane can be divided by $z-a$ if it vanishes at $a$. This is used for the ring of holomorphic functions.
+   - *Leads to* [How do coverings match subgroups?](topology.md#coverings): Passing to the half angle winds the circle twice around itself. Each point then has two points above it, and this is why every number of zeros becomes even.
+   - *For the writer:* Say which functions are allowed now, and that the first ring did not contain $\sin\frac t2$. The wrong turn is "then this ring is worse than the first one". Count zeros: three common zeros become six when the angle is halved, so a greatest common divisor that was missing appears. The picture is the circle wound twice over itself.
 
 <a id="polynomials"></a>
 
 ### How does one tell whether a polynomial factors?
 
-1. **What does the content of a polynomial carry?** 8 atoms.
-2. **Why does unique factorisation pass to polynomials?** 5 atoms.
-   - *Needs, traced:* [What does the content of a polynomial carry?](#polynomials) · [Why are principal ideal domains factorial?](#unique-factorisation)
-3. **What does reduction modulo a prime prove?** 8 atoms.
-4. **When do two polynomials share a root?** 11 atoms.
-   - *Needs, traced:* [What is a polynomial ring for?](#kill)
-5. **Which values determine a polynomial?** *(tangent)* 8 atoms.
-   - *Needs, traced:* [What can be said from one side only?](#first-rings) · [Do its values determine a polynomial?](#polynomial-choices) · [What can be divided when the coefficients form only a ring?](#polynomials)
-6. **What can be divided when the coefficients form only a ring?** 8 atoms.
-   - *Needs, traced:* [How does division with remainder make every ideal principal?](#unique-factorisation)
-7. **How is an integer polynomial factored by hand?** *(tangent)* 8 atoms.
-   - *Needs, traced:* [Do its values determine a polynomial?](#polynomial-choices) · [What can be divided when the coefficients form only a ring?](#polynomials) · [Why does unique factorisation pass to polynomials?](#polynomials) · [How does division with remainder make every ideal principal?](#unique-factorisation) · [Why are principal ideal domains factorial?](#unique-factorisation)
-8. **How are repeated factors removed?** *(tangent)* 7 atoms.
-   - *Needs, traced:* [What is the characteristic?](#first-rings) · [When can two roots of an irreducible polynomial coincide?](fields.md#places-for-a-field) · [When do two polynomials share a root?](#polynomials)
+One rarely has to find the factors. A factor is a choice of roots that belong together, and it leaves traces in every place where the polynomial can be looked at. One can look at it modulo a prime, by the powers of a prime in its coefficients, by its values at whole numbers, or beside a second polynomial. Remainders modulo primes are not enough for all polynomials, since $X^4+1$ factors modulo every prime and does not factor over the rational numbers. The values at whole numbers always decide in the end, but by a long search. Over a finite field linear algebra counts the factors exactly, and over any field one can say when $X^n-a$ factors.
+
+*What belongs here.* A reading belongs if it asks what can be known about the factors of a polynomial from its coefficients. How to make a field with a root belongs with quotients and field extensions, where real roots lie belongs with real roots, and the symmetries of the roots belong with Galois theory.
+
+1. **Which roots belong together?** 3 atoms.
+   - *Answer:* Over the complex numbers a polynomial is a constant times a product of lines, one for each root, and a root may be repeated. A factor with rational coefficients is a choice of some of these lines whose product has rational coefficients. For $X^4+c$ one can compare coefficients. Over every field only two cases allow a factorisation.
+   - *Opening:* $X^4+4$ has no real root, and yet it is $(X^2-2X+2)(X^2+2X+2)$. Does $X^4+1$ split over the rational numbers, too?
+   - *Afterwards the reader can* decide over a given field whether $X^4+c$ factors, and give a factorisation
+   - *Afterwards the reader can* say why a missing root proves irreducibility in degree two and three and not in degree four
+   - *Afterwards the reader can* read a factorisation as a grouping of the roots
+   - *Needs* [How does one adjoin a root?](#kill): Larger fields, and that a root splits off a line.
+   - *Needs* [What is a prime, and what is only irreducible?](#unique-factorisation): Irreducible means that it cannot be split into two nonunits. A function on the circle was split there by pairing its zeros.
+   - *Leads to* [Can fractions help to factor an integer polynomial?](#polynomials): The factors of $X^4+4$ have whole coefficients. Was that luck?
+   - *Leads to* [What do all eighth roots of unity look like at once?](fields.md#galois): The three pairings of the roots of $X^4+1$ belong to the three subgroups with two elements of a group.
+   - *For the writer:* The wrong turn is "no root, so no factor". Let the reader draw the roots of $X^4+4$ and of $X^4+1$, two squares, and join them in pairs in three ways. For $X^4+1$ the pairings need $\sqrt2$, $\sqrt{-2}$ and $\sqrt{-1}$. For $X^4+4$ one of them needs nothing. That these are the only cases is the proof to write out. Say that a complex polynomial is a product of lines and that this is used, not proved. End with the question which coefficients one admits.
+2. **Can fractions help to factor an integer polynomial?** 5 atoms.
+   - *Answer:* No. If a polynomial with whole coefficients is a product of two with rational coefficients, one can move a rational number from one factor to the other, and then both have whole coefficients. The reason is Gauss's lemma. It holds over every ring with unique factorisation, and if elements can be split into irreducible ones at all, it holds only there.
+   - *Opening:* Choose a rational polynomial whose product with $\frac X2+\frac13$ has whole coefficients. Whatever you chose, its own coefficients are whole numbers and all are divisible by $6$. How can one know that? And what does it say about factors?
+   - *Afterwards the reader can* turn a rational factorisation into one with whole coefficients
+   - *Afterwards the reader can* show that a rational root of an integer polynomial with leading coefficient $1$ is a whole number
+   - *Afterwards the reader can* find two primitive polynomials with a product that is not primitive, starting from an irreducible element that is not prime
+   - *Needs* [What is a prime, and what is only irreducible?](#unique-factorisation): An irreducible element need not be prime.
+   - *Needs* [Which maps leave a quotient, and which ideals does it have?](#kill): Coefficients can be reduced modulo a prime element.
+   - *Helped by* [When does a greatest common divisor exist?](#unique-factorisation): The content is a greatest common divisor.
+   - *Leads to* [Why does unique factorisation survive one more variable?](#polynomials): With Gauss's lemma one can see all primes among the polynomials.
+   - *Leads to* [What is an integral element?](#integral): Which numbers are roots of integer polynomials with leading coefficient $1$?
+   - *For the writer:* The wrong turn is "clear the denominators and divide them out again". One gets $Nf=gh$, and a prime factor of $N$ might divide the product and neither factor. Among the numbers $a+b\sqrt{-5}$ this happens, with the numbers that break unique factorisation there. The proof looks at the coefficients modulo $p$. They form a ring without zero divisors, so a product is $0$ only if a factor is. Define the words content and primitive on this page.
+3. **Why does unique factorisation survive one more variable?** 5 atoms.
+   - *Answer:* Because there are only two kinds of primes. A prime element of $R$ stays prime in $R[X]$ by Gauss's lemma. A primitive polynomial of positive degree that does not factor over the field of fractions is prime, because over a field there is division with remainder. So the field does the work, and Gauss's lemma brings the result back.
+   - *Opening:* $2$ and $X$ have no common factor among the polynomials with whole coefficients. But $2f+Xg=1$ is impossible, since the constant term on the left is even. So the usual proof of unique factorisation fails. Does the theorem?
+   - *Afterwards the reader can* factor a polynomial completely over the integers and over the rational numbers, and say what differs
+   - *Afterwards the reader can* show that polynomials in several letters over a field factor in one way
+   - *Afterwards the reader can* say where the proof uses the field of fractions
+   - *Needs* [Can fractions help to factor an integer polynomial?](#polynomials): Gauss's lemma, and that a primitive factor leaves a quotient with coefficients in the ring.
+   - *Needs* [How does one adjoin a root?](#kill): Over a field, polynomials have division with remainder.
+   - *Needs* [Why does one generator for every ideal make factorisation unique?](#unique-factorisation): One generator for every ideal gives unique factorisation, so polynomials over a field factor in one way.
+   - *Helped by* [When does a greatest common divisor exist?](#unique-factorisation): Two elements can be without a common factor although no combination of them is $1$.
+   - *Leads to* [What do open sets mean?](#spectrum): What do all prime ideals of $\mathbb Z[X]$ look like together?
+   - *Leads to* [How does one count a meeting point?](geometry.md#bezout): A curve falls into pieces when its equation factors, and the pieces are determined because the factorisation is unique.
+   - *For the writer:* The wrong turn is to repeat the proof for the integers with "divide by the leading coefficient", which stops at $X$ divided by $2$. Working over the rational numbers instead loses the primes $2$ and $3$ in $6X^2+30X+36=2\cdot3\,(X+2)(X+3)$. Use this polynomial throughout. Draw the primes as vertical lines and the primitive irreducible polynomials as horizontal curves.
+4. **Can the values at a few whole numbers decide?** 3 atoms.
+   - *Answer:* Yes. The value of a factor divides the value of the polynomial, and few values determine a factor, so a finite search decides. Often much less is enough. More than $2n$ prime values prove that a polynomial of degree $n$ is irreducible, and one prime value does it if all roots are far away from the place.
+   - *Opening:* Take any prime number with at least two digits, say $2027$, and read the digits as coefficients, $2X^3+2X+7$. It does not factor over the integers, whichever prime you took.
+   - *Afterwards the reader can* prove that $X^2+X+41$ is irreducible from five values
+   - *Afterwards the reader can* carry out the finite search for a polynomial of degree four
+   - *Afterwards the reader can* say why a prime value alone proves nothing, and why the digits of a prime do
+   - *Needs* [Do its values determine a polynomial?](#polynomial-choices): A polynomial of degree at most $d$ is determined by $d+1$ values.
+   - *Needs* [Can fractions help to factor an integer polynomial?](#polynomials): It is enough to look for factors with whole coefficients.
+   - *Needs* [Which roots belong together?](#polynomials): A factor is a constant times a product of lines, for some of the complex roots.
+   - *Leads to* [Which classes contain infinitely many?](numbers.md#primes-first): Which polynomials have infinitely many prime values? For some of the form $aX+b$ there is a short proof. For $X^2+1$ nobody knows.
+   - *Leads to* [What do the remainders of a polynomial say about its factors?](#polynomials): The search is long. Is there a faster way for most polynomials?
+   - *For the writer:* The wrong turn is "a prime value cannot come from a product". $(X-1)(X-5)$ has the values $5,-3,-3,5$ at $0,2,4,6$. A factor may be $\pm1$ just there, and the question becomes how often this can happen. The picture is the complex plane with the left half, a disc of radius less than $4$ and the number $10$ far outside. The page does base $10$ only, where every root that is not in the left half has $|\alpha|<4$. The finite search comes last, for $X^4-X^2+1$. Its values at $-1,0,1$ are all $1$, so up to the sign there are only four candidates. Any whole numbers may be used. Say that the search always ends and is hopeless for large degrees. The problem x.ring.factoring.values belongs here.
+5. **What do the remainders of a polynomial say about its factors?** 2 atoms.
+   - *Answer:* If a prime does not divide the leading coefficient, every factor leaves a factor of the same degree modulo the prime. So each prime allows some degrees and forbids others, and several primes together can forbid all. But a prime never proves that a factor exists, and for $X^4+1$ all primes together forbid nothing that matters.
+   - *Opening:* Modulo $2$ the polynomial $X^4+X^3+X+2$ is $X$ times an irreducible cubic. Modulo $3$ it is a product of two irreducible quadratics. It factors both times, and just for this reason it does not factor over the rational numbers. How?
+   - *Afterwards the reader can* prove irreducibility from the factorisations modulo two primes
+   - *Afterwards the reader can* say what goes wrong if the prime divides the leading coefficient
+   - *Afterwards the reader can* show that $X^4+1$ and $X^4-X^2+1$ factor modulo every prime
+   - *Needs* [Can fractions help to factor an integer polynomial?](#polynomials): A rational factor can be taken with whole coefficients.
+   - *Needs* [Which roots belong together?](#polynomials): The three pairings of the roots of $X^4+1$, and that it does not factor over the rational numbers.
+   - *Needs* [How does one adjoin a root?](#kill): The remainders modulo an irreducible polynomial form a field.
+   - *Needs* [When is the power of a sum the sum of the powers?](#first-rings): In characteristic $p$ the $p$th power of a sum is the sum of the $p$th powers.
+   - *Needs* [Do its values determine a polynomial?](#polynomial-choices): A polynomial over a field has at most as many roots as its degree.
+   - *Needs* [Why does one generator for every ideal make factorisation unique?](#unique-factorisation): Polynomials over a field factor in one way.
+   - *Leads to* [What if a prime divides almost all coefficients?](#polynomials): And if the prime divides nearly all coefficients?
+   - *Leads to* [What does the group of an equation know about its factors modulo a prime?](numbers.md#frobenius): If the leading coefficient is $1$ and no factor is repeated modulo the prime, the degrees are the lengths of the cycles of a permutation of the roots.
+   - *Leads to* [Can one count the factors modulo a prime before finding any?](#polynomials): How does one find the factors modulo a prime?
+   - *For the writer:* The wrong turn is "with enough primes every polynomial can be settled". Draw a row for each prime with the degrees $0$ to $4$ and fill the allowed ones. The columns that are filled in every row remain. For $X^4+1$ the column $2$ stays filled for ever. The polynomial of the opening is irreducible modulo $11$, so one prime would do. For $X^4+8X+12$ no prime does it alone, by a theorem on its group, and the primes $5$ and $17$ do it together. Show with $(2X+1)(X+1)$ modulo $2$ what happens if the prime divides the leading coefficient. The proof that teaches most has one reason for all odd primes: every odd square is one more than a multiple of $8$. The first page then gives that one of $-1$, $2$, $-2$ is always a square. The problem x.ring.factoring.twelve belongs here.
+6. **What if a prime divides almost all coefficients?** 4 atoms.
+   - *Answer:* Then the remainder modulo the prime says little, but the powers of the prime in the coefficients still speak. Draw them as heights over the places $0,\dots,n$. Let the constant term not be $0$. If no height lies below the line from the first to the last, and the line meets no whole point between its ends, the polynomial does not factor over the rational numbers.
+   - *Opening:* $X^4+4$ factors, but $X^3+4$, $X^5+4$ and $X^7+4$ do not. The prime $2$ knows it, although modulo $2$ all of them are only powers of $X$. What does it know?
+   - *Afterwards the reader can* find a prime for which the drawing proves that a polynomial does not factor
+   - *Afterwards the reader can* write down irreducible polynomials of every degree
+   - *Afterwards the reader can* prove that the polynomial $X^n-Y^m$ is irreducible over a field exactly if $m$ and $n$ are coprime
+   - *Needs* [Can fractions help to factor an integer polynomial?](#polynomials): Gauss's lemma for one prime, which this page tilts.
+   - *Needs* [What do the remainders of a polynomial say about its factors?](#polynomials): What a prime says if it does not divide the leading coefficient.
+   - *Needs* [When is the power of a sum the sum of the powers?](#first-rings): A prime $p$ divides the binomial coefficients between the first and the last in its row.
+   - *Leads to* [When does a power minus a number factor?](#polynomials): For which $n$ and $a$ does $X^n-a$ factor?
+   - *Leads to* [Where are the zeros?](numbers.md#padic-analysis): The slopes are the sizes of the roots, for a size that counts the powers of a prime.
+   - *For the writer:* The wrong turn is "a whole point on the line means a factor". $X^6-4$ and $X^6+4$ have the same drawing, and only the first factors. A whole point only leaves room. $X^6+4$ is irreducible, since the drawing leaves only two cubics, and a real cubic has a root. Prove Eisenstein's criterion for whole numbers first, by reduction, where $gh=aX^n$ forces both constant terms to be divisible by $p$. It says nothing about $X^3+4$. Then let the reader draw the heights and push a line up from below until it touches. Draw also the two factors of $X^4+4$. Each takes half of the line. Write the table of the products $b_ic_j$, first for a flat line, and then tilt it. Call the exponent of $p$ a height and speak of $\mathbb Q$. The general field stays behind a link, and only the exponent of $Y$ is used once more. The sum $1+X+\dots+X^{p-1}$ comes last, as a drawing that says nothing until one moves it. The problem x.ring.factoring.exponential belongs here.
+7. **When does a power minus a number factor?** *(tangent)* 1 atoms.
+   - *Answer:* For two reasons that one can see, and for no other. Either $a$ is a $q$th power for a prime $q$ that divides $n$, or $4$ divides $n$ and $a$ is $-4$ times a fourth power. This holds over every field.
+   - *Opening:* Among the polynomials $X+4$, $X^2+4$, $X^3+4$ and so on, exactly each fourth one factors over the rational numbers. The identity that splits $X^4+4$ splits them all.
+   - *Afterwards the reader can* decide for which $n$ the polynomials $X^n-64$ and $X^n+64$ factor
+   - *Afterwards the reader can* say where the number $-4$ comes from
+   - *Afterwards the reader can* prove for an odd prime $q$ that a root of $X^q-a$ is no $q$th power in the field that it generates, if $a$ is none in the given field
+   - *Needs* [Which roots belong together?](#polynomials): The identity for the fourth power.
+   - *Needs* [How does one adjoin a root?](#kill): The field that a root generates, with its basis.
+   - *Needs* [How is one basis exchanged for another?](linear.md#dimension): Bases of vector spaces.
+   - *Needs* [What does a linear map do to every volume?](linear.md#determinant): The determinant of a product is the product of the determinants.
+   - *Helped by* [What if a prime divides almost all coefficients?](#polynomials): Many cases follow from the drawing alone.
+   - *Leads to* [Which extensions are made of $n$th roots?](fields.md#kummer): Which fields come from adjoining an $n$th root?
+   - *Leads to* [How do degrees multiply?](fields.md#adjoin): The table of the products of powers at the end of the proof is a general rule about degrees.
+   - *For the writer:* The exponent $4$ is settled by the first page, and so is the wrong turn "check that $a$ is not a power". So begin with $X^9-2$ and take the root in two steps, $\beta^3=2$ and then $\alpha^3=\beta$. The new wrong turn is "if $a$ is no power, its root is none in the larger field". But $2i=(1+i)^2$, with $a=-4$. If the square root $\beta$ of $a$ is a square $(x+y\beta)^2$, then $a=-4x^4$, and so $-4$ is found and not guessed. For odd primes the determinant of the multiplication by $\beta$ decides. Say early that the theorem has to be proved for all fields at once, because the proof changes the field. This is the hardest page of the inquiry. The problem x.ring.factoring.sixty-four belongs here, and also the question why $\sqrt[3]4$ is a square in the field that it generates.
+8. **Do two polynomials share a root, if nobody can find the roots?** 6 atoms.
+   - *Answer:* Division with remainder tells. It finds the greatest common divisor with the given coefficients, and this does not change in any larger field. For two polynomials with whole coefficients one number, the resultant, says modulo which primes they meet, apart from the primes that divide a leading coefficient.
+   - *Opening:* Let $r$ be the real number with $r^3=r+1$, about $1.3247$. Then also $r^5=r^4+1$. The equation $X^3=X+1$ has two more roots, which are not real. They satisfy the second equation too, and nobody has to test it.
+   - *Afterwards the reader can* find a common factor without finding a root
+   - *Afterwards the reader can* show that all roots of an irreducible polynomial satisfy the same equations over the given field
+   - *Afterwards the reader can* find all primes $p$ for which two given polynomials with leading coefficient $1$ have a common root in some field that contains $\mathbb F_p$
+   - *Needs* [How does one adjoin a root?](#kill): Division with remainder, two polynomials without a common factor have a combination equal to $1$, and every polynomial of positive degree has a root in some larger field.
+   - *Needs* [What does a determinant say where one cannot divide?](linear.md#determinant): A matrix times its adjugate is the determinant times the unit matrix.
+   - *Helped by* [What do the remainders of a polynomial say about its factors?](#polynomials): Reducing coefficients modulo a prime.
+   - *Leads to* [How does one count a meeting point?](geometry.md#bezout): With polynomials in $Y$ as coefficients the resultant finds the points where two curves meet.
+   - *Leads to* [What does the derivative detect?](fields.md#separable): What do a polynomial and its derivative have in common?
+   - *For the writer:* The wrong turn is "in a larger field the two may get a new common factor". They get new factors, but the equation $uf+vg=1$ stays true wherever one goes. Over the integers there may be another number in the place of $1$. For $X^2+1$ and $X^3-X-1$ it is $5$, and modulo $5$ both have the root $2$. Say why a second method is needed at all: repeated division answers for one field at a time, and the determinant for all primes at once. Show the matrix of $(u,v)\mapsto uf+vg$ once with whole numbers and once modulo $5$, where its rank drops.
+9. **Can one see that a factor occurs twice without finding it?** 6 atoms.
+   - *Answer:* Yes. Compare the polynomial with its derivative. A factor that occurs twice divides both. In characteristic $0$ the quotient by the greatest common divisor contains each irreducible factor once. Over a finite field some factors can disappear. Divide the common divisor by the factors that were found, as often as possible. What is left is a $p$th power, and one can take the root.
+   - *Opening:* For $X^5-X^4-3X^3+X^2+3X+1$ repeated division with remainder, begun with the polynomial and its derivative, finds $X^2-X-1$. So the golden ratio is a double root, and nobody has looked for a root. For whole numbers no fast way to find a square factor is known.
+   - *Afterwards the reader can* make a polynomial free of repeated factors over the rational numbers and over a finite field
+   - *Afterwards the reader can* find for which rational $q$ the polynomial $X^3-3X+q$ has a double root
+   - *Afterwards the reader can* give a field and an irreducible polynomial over it that has a double root in a larger field
+   - *Needs* [Do two polynomials share a root, if nobody can find the roots?](#polynomials): A common divisor can be found without roots, and does not change in larger fields.
+   - *Needs* [When is the power of a sum the sum of the powers?](#first-rings): In characteristic $p$ the $p$th power of a sum is the sum of the $p$th powers.
+   - *Leads to* [What does the derivative detect?](fields.md#separable): What happens over fields in which not every element is a $p$th power?
+   - *Leads to* [Why is Fermat's equation easy for polynomials?](#real-roots): Counting what $f$ and $f'$ have in common proves Fermat's theorem for polynomials.
+   - *Leads to* [Can one count the factors modulo a prime before finding any?](#polynomials): Without repeated factors one can count the factors.
+   - *For the writer:* The wrong turn is "only constants have the derivative $0$, so dividing by the common divisor always works". For $X^2+1$ over $\mathbb F_2$ the common divisor is everything, and what remains is $1$. The place where it fails is the factor $m$ in $m(X-a)^{m-1}$. The derivative is defined by its rule here, without limits. The picture is a real graph that touches the axis. State the characteristic in each sentence of this page.
+10. **Can X itself be a product?** *(tangent)* 4 atoms.
+   - *Answer:* Over a ring without zero divisors it cannot, since degrees add. Over a commutative ring that is not $0$, $X$ is irreducible exactly if the ring does not split into two rings, and prime exactly if there are no zero divisors.
+   - *Opening:* Modulo $6$ we have $(3X+4)(4X+3)=X$, and neither factor is a unit. The simplest polynomial there is comes apart.
+   - *Afterwards the reader can* factor $X$ over $\mathbb Z/n$ if $n$ has two different prime factors
+   - *Afterwards the reader can* find in a factorisation of $X$ an element that is its own square
+   - *Afterwards the reader can* say which facts about degrees need a ring without zero divisors
+   - *Needs* [What inside a ring shows that it is a product?](#split-ring): An element that is its own square splits the ring.
+   - *Needs* [Can fractions help to factor an integer polynomial?](#polynomials): Factorisations over a domain, for contrast.
+   - *Leads to* [What does a finite commutative ring fall into?](#split-ring): Into how many pieces does a finite ring fall?
+   - *For the writer:* The wrong turn is "one plus one is not one, so compare degrees". It fails at the product of the leading coefficients, $3\cdot4=0$. The second wrong turn is "then all is well if the ring does not split". Modulo $4$ one has $X^2=(X+2)^2$, so factorisation is not unique there. Draw two sheets, modulo $2$ and modulo $3$. On each sheet one of the factors is $X$ and the other is $1$.
+11. **Can one count the factors modulo a prime before finding any?** 3 atoms.
+   - *Answer:* Yes, if no factor is repeated. The remainders modulo $f$ form a vector space, and those with $a^p=a$ form a subspace whose dimension is the number of irreducible factors. An element of it that is not constant splits $f$. For $X^n-1$ one only has to count the orbits of a multiplication.
+   - *Opening:* Neither $X^5+X^2+1$ nor $X^5+X+1$ has a root modulo $2$. One of them is irreducible and the other is a product. Five linear equations with five unknowns tell which, and for degree $50$ there are only fifty.
+   - *Afterwards the reader can* decide by the derivative and by the rank of a matrix whether a polynomial over $\mathbb F_p$ is irreducible
+   - *Afterwards the reader can* split a polynomial with an element that satisfies $a^p=a$
+   - *Afterwards the reader can* find the number and the degrees of the irreducible factors of $X^n-1$ over $\mathbb F_p$
+   - *Needs* [Can one see that a factor occurs twice without finding it?](#polynomials): How to get rid of repeated factors, and how the derivative shows that there are none.
+   - *Needs* [What do many coprime ideals give?](#split-ring): Coprime factors make the ring of remainders a product.
+   - *Needs* [What does equal dimension buy?](linear.md#dimension): The dimension of the solutions of linear equations.
+   - *Needs* [How does one adjoin a root?](#kill): The remainders modulo an irreducible polynomial form a field.
+   - *Needs* [When is the power of a sum the sum of the powers?](#first-rings): In characteristic $p$ the $p$th power of a sum is the sum of the $p$th powers.
+   - *Needs* [Do its values determine a polynomial?](#polynomial-choices): The equation $a^p=a$ has at most $p$ solutions in a field.
+   - *Helped by* [What do the remainders of a polynomial say about its factors?](#polynomials): Factorisations modulo several primes are what one needs there.
+   - *Leads to* [What do the orbits of Frobenius count?](fields.md#finite-fields): What else do the orbits of the $q$th power count?
+   - *Leads to* [When does a factorisation lift?](#completion): From a factorisation into coprime factors modulo $p$ one gets one modulo every power of $p$. This is how factors over the integers are found in practice.
+   - *Leads to* [How does a code correct an error?](groups.md#dimension-subgroups): Modulo $2$, the multiples of $X^3+X+1$ among the remainders modulo $X^7-1$ form a code that corrects one error.
+   - *For the writer:* The wrong turn is "$a^p=a$ holds for all $a$, by Fermat". It holds for the remainders modulo $p$. In a larger field the equation still has only $p$ solutions, and this is what counts. Write the page for $\mathbb F_p$ and leave larger finite fields to the atom. Say that for degree five one trial division would do, and that trials grow fast with the degree. Draw the ring as boxes of different sizes with the same small line in each. Work through both polynomials of the opening, and look at the derivative first, since $X^2$ modulo $2$ would be counted as one factor. For $X^7-1$ modulo $2$ let the reader follow $1,2,4$ and $3,6,5$ with a finger before the theorem is stated. The problem x.ring.factoring.one-piece belongs here, and it ends at an open question.
+12. **How does one check a factorisation in many variables without multiplying out?** *(tangent)* 3 atoms.
+   - *Answer:* One puts in random numbers. Over a field a polynomial of total degree $d$ that is not $0$ has at most $d|S|^{n-1}$ zeros in a grid $S^n$. So an error stays hidden with probability at most $d/|S|$. If $S$ is infinite and a polynomial vanishes on all of $S^n$, it is $0$.
+   - *Opening:* Somebody claims that $F=GH$, for polynomials in three variables with rational coefficients, given by long formulas full of brackets. $F$ and $GH$ have total degree at most $100$. Choose three independent random whole numbers from $1$ to $10000$ and calculate once. If the claim is false, this shows it with probability at least $0.99$.
+   - *Afterwards the reader can* bound the probability that a false identity passes a random test
+   - *Afterwards the reader can* prove an identity between polynomials from its values on an infinite grid
+   - *Afterwards the reader can* say why infinitely many zeros are not enough in two variables
+   - *Needs* [Do its values determine a polynomial?](#polynomial-choices): In one variable a polynomial has at most as many roots as its degree.
+   - *Helped by* [Can the values at a few whole numbers decide?](#polynomials): Values that decide, in one variable.
+   - *Leads to* [How can one test with chance?](computation.md#coins-help): Is chance necessary here? For polynomials given by formulas nobody knows a fast method without it.
+   - *For the writer:* The wrong turn is "infinitely many zeros are enough, as in one variable". $XY$ vanishes on two lines. What is needed is a grid. Over $\mathbb F_p$ even all points are not enough, as $X^p-X$ shows. The proof goes one variable at a time and is short. End with a use inside mathematics: $\det(AB)=\det A\det B$ holds over every commutative ring if it holds for matrices of whole numbers, because it is one identity between polynomials with whole coefficients.
 
 <a id="gaussian"></a>
 
@@ -353,7 +735,7 @@ When it has a central element $e$ with $e^2 = e$ besides $0$ and $1$. From outsi
 1. **Which primes stay prime?** 17 atoms.
    - *Needs, traced:* [What is a prime, and what is only irreducible?](#unique-factorisation)
 2. **Which quadratic rings allow division?** *(tangent)* 5 atoms.
-   - *Needs, traced:* [What can be said from one side only?](#first-rings)
+   - *Needs, traced:* [How many numbers have the square one?](#first-rings)
 
 ## Rings as spaces
 
@@ -439,7 +821,7 @@ An ideal as a place and a ring as the functions there.
 2. **When does a factorisation lift?** 5 atoms.
    - *Needs, traced:* [What happens if the digits go on to the left?](numbers.md#approximations)
 3. **What does a power series look like near a zero?** 4 atoms.
-   - *Needs, traced:* [What is a completion?](#completion) · [What rings do sequences form?](#first-rings) · [What does a circle know about its inside?](analysis.md#holomorphic) · [What does the content of a polynomial carry?](#polynomials) · [Why does unique factorisation pass to polynomials?](#polynomials) · [How does an integral count zeros?](analysis.md#residues) · [What happens near a hole?](analysis.md#residues)
+   - *Needs, traced:* [What is a completion?](#completion) · [When does $1+a+a^2+\cdots$ have a meaning?](#first-rings) · [What does a circle know about its inside?](analysis.md#holomorphic) · [Can fractions help to factor an integer polynomial?](#polynomials) · [Why does unique factorisation survive one more variable?](#polynomials) · [How does an integral count zeros?](analysis.md#residues) · [What happens near a hole?](analysis.md#residues)
 4. **Are fractional exponents enough?** *(tangent)* 2 atoms.
    - *Needs, traced:* [When does a factorisation lift?](#completion)
 5. **What does a complete ring contain?** *(tangent)* 2 atoms.
@@ -503,7 +885,7 @@ Existence theorems turned into procedures.
 2. **When is a set of generators good enough?** 3 atoms.
    - *Needs, traced:* [What is division by several polynomials?](#groebner)
 3. **How are unknowns eliminated?** 3 atoms.
-   - *Needs, traced:* [What does the content of a polynomial carry?](#polynomials)
+   - *Needs, traced:* [Can fractions help to factor an integer polynomial?](#polynomials)
 
 <a id="syzygies"></a>
 

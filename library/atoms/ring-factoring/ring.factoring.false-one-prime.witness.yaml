@@ -1,0 +1,24 @@
+id: ring.factoring.false-one-prime.witness
+kind: witness
+cluster: ring-factoring
+status: draft
+title: A factor that is one at the wrong moment
+gist: The product (X−1)(X−5) has the value 5 at 0 and at 6.
+body: Let $f=(X-1)(X-5)=X^2-6X+5$. It is a product of two polynomials that are not units. But $f(0)=5$ and $f(6)=5$
+  are prime. At $0$ the first factor is $-1$, and at $6$ the second factor is $1$. So a prime value only says that
+  one of the factors is $\pm1$ at this place.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+refutes: ring.factoring.false-one-prime
+relations:
+- relation: illuminates
+  target: ring.factoring.prime-values
+  reason: With more than twice the degree many prime values the claim becomes true.
+lean:
+  path: lean/Arche/Lessons/Next/N1Factoring/Values.lean
+  declaration: Arche.Lessons.Next.N1Factoring.Values.onePrime
+  scope: The negation of the claim, by the polynomial of the prose, with the expansion, the two factors that are
+    not units, the values 5 at 0 and 6, and the factor that is -1 or 1 there. The closing remark, that a prime value
+    makes one of the factors 1 or -1, is the separate lemma one_factor of the same file.

@@ -1,0 +1,56 @@
+id: ring.factoring.gauss-converse.proof
+kind: proof
+cluster: ring-factoring
+status: draft
+title: Test the lemma on two lines
+gist: An irreducible element that is not prime gives two primitive polynomials of degree one whose product it divides.
+body: |-
+  *The argument*
+
+  That (b) implies (a) is [[ring.content.gauss-ufd]].
+
+  *Step 1.* If (a) holds, every irreducible element $q$ of $D$ is prime, and (b) follows by [[ring.factors.factor-criteria]]. Suppose $q\mid ab$ but $q\nmid a$ and $q\nmid b$. A common divisor of $q$ and $a$ is a unit, or it is $q$ times a unit, and the second is excluded by $q\nmid a$. So $qX+a$ is primitive, and so is $qX+b$. But $q$ divides
+  $$(qX+a)(qX+b)=q^2X^2+q(a+b)X+ab,$$
+  which is therefore not primitive, a contradiction.
+
+  *Step 2.* In the example every nonzero nonunit is a product of irreducible elements, by induction on the norm $N(a+bw)=a^2+5b^2$ [[ring.quadratic.norm]]. The polynomials $2X+1+w$ and $2X+1-w$ are primitive, since a common divisor of $2$ and $1\pm w$ has a norm that divides $4$ and $6$. No element has the norm $2$, so the norm is $1$ and the divisor is a unit. The product is $(2X+1)^2+5=4X^2+4X+6$.
+
+  *Step 3.* The polynomial $f=2X^2+2X+3$ is irreducible in $D[X]$. A constant factor divides $2$ and $3$, so it divides $1$. Suppose $f=(aX+b)(cX+d)$ with coefficients in $D$. Then $ac=2$. As there is no element of norm $2$, one of $a$ and $c$ is a unit, and $f$ has a root in $D$. But over $\mathbb C$ the roots are $\frac{-1\pm w}2$, and they do not lie in $D$. They do lie in the field of fractions, so $f$ splits there. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: ring.factoring.gauss-converse
+requires:
+- atom: ring.content.gauss-ufd
+  capability: apply
+  reason: With unique factorisation the lemma holds.
+- atom: ring.factors.factor-criteria
+  capability: apply
+  reason: If factorisations exist, they are unique exactly when irreducible elements are prime.
+- atom: ring.quadratic.norm
+  capability: apply
+  reason: The norm excludes an element between 2 and a unit.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: If (a) holds, every irreducible element $q$ of $D$ is prime, and (b) follows by [[ring.factors.factor-criteria]].
+  title: From the lemma to prime elements
+- id: s2
+  output: In the example every nonzero nonunit is a product of irreducible elements, by induction on the norm $N(a+bw)=a^2+5b^2$
+    [[ring.quadratic.norm]].
+  title: Two primitive polynomials
+- id: s3
+  output: The polynomial $f=2X^2+2X+3$ is irreducible in $D[X]$.
+  title: The quadratic polynomial does not factor in the ring
+lean:
+  path: lean/Arche/Lessons/Next/N1Factoring/GaussConverse.lean
+  declaration: Arche.Lessons.Next.N1Factoring.GaussConverse.gauss_converse
+  scope: 'The equivalence of (a) and (b) in every domain with factorisations, by the two lines qX + a and qX + b;
+    that (b) implies (a), and that factorisations into primes give unique factorisation, are cited from Mathlib
+    as the prose cites them. For the example D = Z[i sqrt 5], modelled as pairs a + bw with w^2 = -5: factorisations
+    exist by induction on the norm, (a) and (b) both fail, the two polynomials are primitive with the stated product,
+    2X^2 + 2X + 3 is irreducible in D[X], and over every field of fractions of D it is a product of two linear polynomials.
+    That it has no zero in D is shown from (2x + 1)^2 = w^2, not in the complex numbers.'

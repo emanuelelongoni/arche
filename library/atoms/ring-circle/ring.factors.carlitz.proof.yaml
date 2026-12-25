@@ -1,0 +1,99 @@
+id: ring.factors.carlitz.proof
+kind: proof
+cluster: ring-circle
+status: draft
+title: Which products of prime ideals have a single generator?
+gist: An irreducible element is a product of prime ideals with trivial class in which no proper part has trivial
+  class, so the question is one about sums in a group.
+body: |-
+  *The idea*
+
+  Replace each element by the prime ideals in it. Then a factorisation of the element sorts these prime ideals into groups, and each group must have the trivial class.
+
+  *The argument*
+
+  If $R$ is a field, there is nothing to prove, since $G$ has one element and there are no nonzero nonunits. We write $G$ additively, and we call an ideal by the class it has.
+
+  *Step 1.* The classes form an abelian group. The product of ideals respects classes, and the class of $R$ is an identity. It contains exactly the principal ideals: if $\alpha I=\beta R$, then $\beta=\alpha\gamma$ with $\gamma\in I$, and $I=\gamma R$. If $0\ne\alpha\in I$, then $(\alpha)\subseteq I$, so $(\alpha)=IL$ for an ideal $L$ by [[ring.valuations.dedekind]], and the class of $L$ is inverse to that of $I$.
+
+  *Step 2.* Let $a$ be a nonzero nonunit and $(a)=P_1\cdots P_k$ with prime ideals. Then $a$ is irreducible if and only if no product of some but not all of the $P_i$, and at least one, is principal. If $a=bc$ with nonunits $b$ and $c$, then $(b)$ is such a product, since the factorisation of ideals is unique by [[ring.comm.dedekind]]. Conversely, let $(b)$ be such a product. Then $b$ divides $a$, and $a=bc$, where $(c)$ is the product of the other $P_i$. Neither $b$ nor $c$ is a unit.
+
+  *Step 3.* If $G$ has at most two elements, the number of irreducible factors of $a$ is determined by $(a)$. Let $(a)$ have $r$ principal prime factors and $s$ others. If there are others, $G$ has two elements, and the product of two nonprincipal ideals is principal. So by the second step an irreducible element belongs either to one principal prime ideal or to a product of two nonprincipal ones. Hence each factorisation of $a$ has $r+\frac s2$ factors.
+
+  *Step 4.* If $g\in G$ has a finite order $m\ge3$, some element has factorisations with $2$ and with $m$ factors. Choose prime ideals $P$ in the class $g$ and $Q$ in the class $-g$. Then $P^m=(a)$, $Q^m=(b)$ and $PQ=(c)$. By the second step $a$, $b$ and $c$ are irreducible, because $kg\ne0$ for $0<k<m$. As $(ab)=(c^m)$, the element $ab$ is $c^m$ times a unit.
+
+  *Step 5.* If $g\in G$ has infinite order, some element has factorisations with $2$ and with $3$ factors. Choose prime ideals $P,Q,S,U$ in the classes $g,-g,2g,-2g$. Then
+  $$P^2U=(a),\quad Q^2S=(b),\quad PQ=(c),\quad SU=(d).$$
+  The products of some of the factors of $P^2U$ have the classes $g$, $2g$, $-2g$ and $-g$, and none is $0$. The same holds for $Q^2S$ with opposite signs. So all four elements are irreducible, and $ab$ is $c^2d$ times a unit.
+
+  *Step 6.* If every element of $G$ other than $0$ has order two and $G$ has more than two elements, some element has factorisations with $2$ and with $3$ factors. Choose $g\ne h$ in $G$, both different from $0$. Then also $g+h\ne0$. Choose prime ideals $P,Q,S$ in the classes $g,h,g+h$. Then $P^2=(a)$, $Q^2=(b)$, $S^2=(c)$ and $PQS=(d)$. These four elements are irreducible, since $g$, $h$, $g+h$ and the sums of two of them are not $0$. And $abc$ is $d^2$ times a unit. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: ring.factors.carlitz
+requires:
+- atom: ring.comm.dedekind
+  capability: apply
+  reason: The prime factors of an ideal are unique up to order.
+- atom: ring.valuations.dedekind
+  capability: apply
+  reason: An ideal that contains another divides it.
+- atom: ring.content.criteria
+  capability: apply
+  reason: Test irreducibility on a product.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The classes form an abelian group.
+  title: The classes form a group
+- id: s2
+  output: Let $a$ be a nonzero nonunit and $(a)=P_1\cdots P_k$ with prime ideals.
+  title: Irreducible elements
+  after:
+  - s1
+- id: s3
+  output: If $G$ has at most two elements, the number of irreducible factors of $a$ is determined by $(a)$.
+  title: At most two classes
+  after:
+  - s2
+- id: s4
+  output: If $g\in G$ has a finite order $m\ge3$, some element has factorisations with $2$ and with $m$ factors.
+  title: An element of order at least three
+  after:
+  - s2
+- id: s5
+  output: If $g\in G$ has infinite order, some element has factorisations with $2$ and with $3$ factors.
+  title: An element of infinite order
+  after:
+  - s2
+- id: s6
+  output: If every element of $G$ other than $0$ has order two and $G$ has more than two elements, some element
+    has factorisations with $2$ and with $3$ factors.
+  title: Only elements of order two
+  after:
+  - s2
+hypotheses:
+- hypothesis: Every class contains a prime ideal other than $0$.
+  used_in:
+  - s4
+  - s5
+  - s6
+  note: For rings of integers of number fields this is a theorem of analytic number theory. It is not proved here.
+- hypothesis: $R$ is a Dedekind domain.
+  used_in:
+  - s1
+  - s2
+  note: Ideals must factor uniquely.
+lean:
+  path: lean/Arche/Lessons/Next/N1Circle/Carlitz.lean
+  declaration: Arche.Lessons.Next.N1Circle.Carlitz.carlitz
+  scope: The group of classes is constructed from the relation αI = βJ on nonzero ideals, with inverses from (α)
+    = IL and the principal ideals as identity; then (a) and (b) in the six steps of the prose. In (a) the two products
+    may also differ by a unit. In (b) the lengths 2 and m, or 2 and 3, come from the same ideals as in the prose;
+    for three prime ideals the partial products are excluded by passing to the complementary prime. Fields are allowed.
+    Unique factorisation of ideals and "contained means divisible" are taken from Mathlib, as cited.

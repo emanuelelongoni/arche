@@ -1,0 +1,84 @@
+id: x.ring.cancel.four-elements.solution
+kind: solution
+cluster: ring-cancel
+status: draft
+title: One element besides the multiples of one
+gist: Either the multiples of one fill the ring, or one further element and its square decide everything.
+body: |-
+  *Answer*
+
+  (b) They are $\mathbb Z/4$, $\mathbb Z/2\times\mathbb Z/2$, a field, and the ring of the matrices $\begin{pmatrix}x&y\\0&x\end{pmatrix}$ over $\mathbb Z/2$. (c) $\mathbb Z/4$ and this ring of matrices.
+
+  *The argument*
+
+  *Step 1.* A ring $R$ with $p^2$ elements is commutative, and if its characteristic is $p$, then for every $a\in R$ that is not a multiple of $1$ the elements $k1+la$ with $0\le k,l<p$ are all elements of $R$. The characteristic $c$ divides $p^2$ by Lagrange's theorem, and $c\ne1$ because $1\ne0$. If $c=p^2$, every element is a multiple of $1$, and these commute. Let $c=p$, and let $P$ be the set of the $p$ multiples of $1$. Take $a\notin P$. Suppose $k1+la=k'1+l'a$ with $l\ne l'$. Then $(l-l')a\in P$. There is an integer $m$ with $m(l-l')\equiv1$ modulo $p$, and multiplying by $m$ gives $a\in P$, a contradiction. So $l=l'$, and then $k=k'$. Hence there are $p^2$ such elements. They commute with each other because $1$ and $a$ do.
+
+  *Step 2.* A ring $R$ with $4$ elements is $\mathbb Z/4$, or it is $\{0,1,a,a+1\}$ with $1+1=0$ and $a^2$ equal to $0$, to $a$ or to $a+1$. If the characteristic is $4$, the four multiples of $1$ are everything and $R\cong\mathbb Z/4$. Otherwise it is $2$, and by the first step $R=\{0,1,a,a+1\}$ for any $a$ other than $0$ and $1$. If $a^2=1$, then $(a+1)^2=a^2+2a+1=0$, so $a+1$ may take the place of $a$, with the square $0$. The value of $a^2$ determines all products.
+
+  *Step 3.* Each of the four cases occurs, and the four rings are not isomorphic. The matrices $\begin{pmatrix}x&y\\0&x\end{pmatrix}$ over $\mathbb Z/2$ have an element $a\ne0$ with $a^2=0$. In $\mathbb Z/2\times\mathbb Z/2$ take $a=(1,0)$, with $a^2=a$. The matrices $0$, $1$, $a=\begin{pmatrix}0&1\\1&1\end{pmatrix}$ and $a+1$ over $\mathbb Z/2$ satisfy $a^2=a+1$, and so they are closed under products, with $a(a+1)=a^2+a=1$, so this ring is a field. The ring $\mathbb Z/4$ is the only one with $1+1\ne0$. Of the others, only the first has an element other than $0$ with the square $0$. The second is not a field, since $(1,0)(0,1)=0$.
+
+  *Step 4.* The rings with exactly one left zero divisor are $\mathbb Z/4$ and the ring of the matrices $\begin{pmatrix}x&y\\0&x\end{pmatrix}$ over $\mathbb Z/2$. By [[ring.cancel.few-divisors]] such a ring has at most $4$ elements. With $1$, $2$ or $3$ elements it is $\mathbb Z/1$, $\mathbb Z/2$ or $\mathbb Z/3$ by [[ring.cancel.squarefree]], and these have no zero divisors. Among the rings with $4$ elements the field has none, and $\mathbb Z/2\times\mathbb Z/2$ has two, $(1,0)$ and $(0,1)$. In $\mathbb Z/4$ only $2$ is one, since $1$ and $3$ are units. In the ring of matrices only $a$ is one, since $1$ and $a+1$ are units with $(a+1)^2=1$. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+solves: x.ring.cancel.four-elements
+requires:
+- atom: ring.cancel.few-divisors
+  capability: apply
+  reason: A ring with exactly one zero divisor has at most four elements.
+- atom: ring.cancel.squarefree
+  capability: apply
+  reason: Rings with one, two or three elements are rings of residues.
+- atom: ring.characteristic.divisibility
+  capability: apply
+  reason: Decide which multiples of the one are zero.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: The characteristic divides the number of elements.
+parts:
+- id: answer
+  title: Answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: A ring $R$ with $p^2$ elements is commutative, and if its characteristic is $p$, then for every $a\in
+    R$ that is not a multiple of $1$ the elements $k1+la$ with $0\le k,l<p$ are all elements of $R$.
+  title: Rings with $p^2$ elements commute
+- id: s2
+  output: A ring $R$ with $4$ elements is $\mathbb Z/4$, or it is $\{0,1,a,a+1\}$ with $1+1=0$ and $a^2$ equal to
+    $0$, to $a$ or to $a+1$.
+  title: The possible squares
+  after:
+  - s1
+- id: s3
+  output: Each of the four cases occurs, and the four rings are not isomorphic.
+  title: The four rings exist and differ
+  after:
+  - s2
+- id: s4
+  output: The rings with exactly one left zero divisor are $\mathbb Z/4$ and the ring of the matrices $\begin{pmatrix}x&y\\0&x\end{pmatrix}$
+    over $\mathbb Z/2$.
+  title: One zero divisor
+  after:
+  - s3
+hypotheses:
+- hypothesis: $p$ is a prime.
+  used_in:
+  - s1
+  note: If the characteristic is $p$, a nonzero multiple of the one has an inverse among the multiples of the one.
+- hypothesis: $R$ has an identity.
+  used_in:
+  - s1
+  - s2
+  note: The argument runs over the multiples of the one.
+lean:
+  path: lean/Arche/Lessons/Next/N1Cancel/FourElements.lean
+  declaration: Arche.Lessons.Next.N1Cancel.FourElements.four_elements
+  scope: 'All three parts: rings with p² elements are commutative, with the description of the elements as k1 +
+    la in characteristic p; the four named rings have four elements, are pairwise not isomorphic, and every ring
+    with four elements is isomorphic to one of them; a ring, not assumed finite, has exactly one left zero divisor
+    exactly if it is isomorphic to ℤ/4 or to the ring of matrices. The field is the subring of the matrices 0, 1,
+    a, a+1 of the prose. The four possible squares and the replacement of a by a + 1 are lemmas of the file, and
+    the bound (n+1)² and the case of 1, 2 or 3 elements come from the certificates of the two cited statements.'

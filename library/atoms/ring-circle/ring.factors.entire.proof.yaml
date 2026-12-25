@@ -1,0 +1,68 @@
+id: ring.factors.entire.proof
+kind: proof
+cluster: ring-circle
+status: draft
+title: Split off one zero
+gist: Each zero gives a prime factor of the first degree, and only what has no zeros is left over as a unit.
+body: |-
+  *The argument*
+
+  *Step 1.* $E$ is an integral domain, and $f$ is a unit if and only if it has no zeros. Let $f\ne0$ and $fg=0$. By [[ana.complex.identity]] $f$ is not $0$ on any whole disc, so by [[ana.complex.local-form]] there is a disc in which $f$ has at most one zero. So $g$ is $0$ on this disc, except perhaps at one point, and $g=0$ by [[ana.complex.identity]]. If $f$ has no zeros, then $1/f$ is holomorphic. If $fg=1$, then $f$ has no zeros.
+
+  *Step 2.* A function $f\in E$ is divisible by $z-a$ if and only if $f(a)=0$, and $z-a$ is prime. If $f(a)=0$ and $f\ne0$, then by [[ana.complex.local-form]] $f=(z-a)^mg$ with $m\ge1$ and $g\in E$. The converse is clear. So $z-a$ divides $fg$ if and only if $f(a)g(a)=0$, that is, if it divides $f$ or $g$. It has a zero, so it is not a unit.
+
+  *Step 3.* Every irreducible element is a unit times some $z-a$. An irreducible $f$ is not a unit, so it has a zero $a$, and $f=(z-a)g$. As $z-a$ is not a unit, $g$ is one. The $z-a$ are irreducible because they are prime.
+
+  *Step 4.* A nonzero nonunit $f$ is a product of irreducible elements if and only if it has finitely many zeros, and then the factorisation is unique. A product of $n$ irreducible elements has at most $n$ zeros by the third step. Conversely, if $f\ne0$ has finitely many zeros, split off each with its order, by [[ana.complex.local-form]]. What remains has no zeros and is a unit. As all irreducible elements are prime, [[ring.factors.matching]] gives uniqueness. The zeros of $\sin\pi z$ include all whole numbers. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: ring.factors.entire
+requires:
+- atom: ana.complex.local-form
+  capability: apply
+  reason: A zero can be split off as a factor.
+- atom: ana.complex.identity
+  capability: apply
+  reason: A function that vanishes on a disc vanishes everywhere.
+- atom: ring.factors.matching
+  capability: apply
+  reason: Prime factors make factorisations unique.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: $E$ is an integral domain, and $f$ is a unit if and only if it has no zeros.
+  title: A domain, and its units
+- id: s2
+  output: A function $f\in E$ is divisible by $z-a$ if and only if $f(a)=0$, and $z-a$ is prime.
+  title: The factors $z-a$
+  after:
+  - s1
+- id: s3
+  output: Every irreducible element is a unit times some $z-a$.
+  title: All irreducible elements
+  after:
+  - s2
+- id: s4
+  output: A nonzero nonunit $f$ is a product of irreducible elements if and only if it has finitely many zeros,
+    and then the factorisation is unique.
+  title: Finitely many zeros
+  after:
+  - s2
+  - s3
+hypotheses:
+- hypothesis: The factorisation is finite.
+  used_in:
+  - s4
+  note: Infinite products need convergence and are not considered here.
+lean:
+  path: lean/Arche/Lessons/Next/N1Circle/Entire.lean
+  declaration: Arche.Lessons.Next.N1Circle.Entire.entire
+  scope: 'All three parts and the example sin πz, for the ring of entire functions as a subring of the functions
+    from ℂ to ℂ. The steps are those of the prose: the identity theorem and the local form of a zero (both imported
+    from the certified atoms), division by z-a, one zero split off, then induction over the finite set of zeros.
+    Uniqueness is the imported ring.factors.matching. That a product of n irreducible elements has at most n zeros
+    is the lemma zeros_of_product.'

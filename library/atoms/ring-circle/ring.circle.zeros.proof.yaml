@@ -1,0 +1,85 @@
+id: ring.circle.zeros.proof
+kind: proof
+cluster: ring-circle
+status: draft
+title: Reflect in the circle
+gist: Conjugating the coefficients and exchanging u with its inverse changes nothing for a real function, so its
+  zeros are symmetric with respect to the circle.
+body: |-
+  *The argument*
+
+  Let $A$ be the ring of complex trigonometric polynomials. For $h=\sum d_ku^k$ in $A$ put $h^*=\sum\overline{d_k}u^{-k}$. For real $t$ this is the function with the conjugate values. So $(gh)^*=g^*h^*$ and $(g+h)^*=g^*+h^*$, and $h\in T$ if and only if $h^*=h$.
+
+  *Step 1.* The orders of $f\in T$ at $a$ and at $1/\bar a$ are equal. We have
+  $$(u-a)^*=u^{-1}-\bar a=-\bar au^{-1}(u-1/\bar a).$$
+  So from $f=(u-a)^mh$ follows $f=f^*=(u-1/\bar a)^m\cdot(-\bar au^{-1})^mh^*$, and the order at $1/\bar a$ is at least $m$. Exchange $a$ and $1/\bar a$ for the other inequality.
+
+  *Step 2.* A function $f\in T$ of degree $n$ has $2n$ zeros, and an even number of them on the circle. The product $u^nf$ is a polynomial in $u$ of degree $2n$ with the constant term $c_{-n}=\overline{c_n}\ne0$. By [[ana.complex.fundamental-algebra]] and [[ring.poly.remainder]] it is a constant times a product of $2n$ factors $u-a$, and no $a$ is $0$. The number of factors with a given $a$ is the order at $a$, since a power of $u$ does not vanish at $a$. By the first step the zeros with $|a|\ne1$ come in pairs $a\ne1/\bar a$. So the number of the others is even.
+
+  *Step 3.* For $|a|=|b|=1$ there is an element of $T$ of degree $1$ with the zeros $a$ and $b$, and for $|a|\ne1$ there is one with the zeros $a$ and $1/\bar a$. If $a=e^{i\alpha}$ and $b=e^{i\beta}$, take
+  $$\cos\tfrac{\alpha-\beta}2-\cos\bigl(t-\tfrac{\alpha+\beta}2\bigr)=-\frac{(u-a)(u-b)}{2e^{i(\alpha+\beta)/2}\,u}.$$
+  For $a=b$ this is $1-\cos(t-\alpha)$. If $|a|\ne1$, take
+  $$1+|a|^2-\bar au-au^{-1}=-\frac{\bar a}u\,(u-a)(u-1/\bar a).$$
+  In both cases the left side shows that the function is in $T$, and the right side shows its zeros.
+
+  *Step 4.* If the order of $f$ is at most the order of $g$ at every $a$, then $f$ divides $g$ in $T$. Up to constants and powers of $u$, both are products of factors $u-a$. So $g=hf$ with $h\in A$. Then $h^*f=(hf)^*=g=hf$, and $h^*=h$, since $A$ has no zero divisors: up to powers of $u$ its elements are polynomials in $u$, and by [[ring.circle.degree]] their coefficients are determined. So $h\in T$. Conversely, if $g=hf$, then the order of $g$ at $a$ is the sum of those of $h$ and $f$.
+
+  *Step 5.* Every symmetric list of $2n$ numbers is the list of the zeros of an $f\in T$ of degree $n$, unique up to a constant. The numbers with $|a|\ne1$ form pairs $a,1/\bar a$, so the number of the others is even, and we join them in pairs in any way. Multiply the $n$ functions of the third step. If $f$ and $g$ have the same zeros, each divides the other by the fourth step, and the quotient is a unit, which is a constant by [[ring.circle.degree]]. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: ring.circle.zeros
+requires:
+- atom: ana.complex.fundamental-algebra
+  capability: apply
+  reason: A complex polynomial that is not constant has a zero.
+- atom: ring.poly.remainder
+  capability: apply
+  reason: A zero of a polynomial can be split off.
+- atom: ring.circle.degree
+  capability: apply
+  reason: The coefficients are determined, and units are constants.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The orders of $f\in T$ at $a$ and at $1/\bar a$ are equal.
+  title: Reflection
+- id: s2
+  output: A function $f\in T$ of degree $n$ has $2n$ zeros, and an even number of them on the circle.
+  title: The number of zeros
+  after:
+  - s1
+- id: s3
+  output: For $|a|=|b|=1$ there is an element of $T$ of degree $1$ with the zeros $a$ and $b$, and for $|a|\ne1$
+    there is one with the zeros $a$ and $1/\bar a$.
+  title: Two basic functions
+- id: s4
+  output: If the order of $f$ is at most the order of $g$ at every $a$, then $f$ divides $g$ in $T$.
+  title: Divisibility
+  after:
+  - s1
+- id: s5
+  output: Every symmetric list of $2n$ numbers is the list of the zeros of an $f\in T$ of degree $n$, unique up
+    to a constant.
+  title: Existence and uniqueness
+  after:
+  - s3
+  - s4
+hypotheses:
+- hypothesis: The coefficients satisfy $c_{-k}=\overline{c_k}$.
+  used_in:
+  - s1
+  - s2
+  - s4
+  note: For complex coefficients any finite set of zeros is possible.
+lean:
+  path: lean/Arche/Lessons/Next/N1Circle/Zeros.lean
+  declaration: Arche.Lessons.Next.N1Circle.Zeros.zeros
+  scope: 'All of (a), (b) and (c), by the five steps of the prose: reflection of the factors u - a, the polynomial
+    u^n f of degree 2n and its factorisation over the complex numbers, the two explicit functions of degree 1, division
+    in A and then in T, and the product of the paired functions with uniqueness up to a real constant. The order
+    is the largest m with f = (u - a)^m h, which the theorem states, and the list of zeros is a multiset in which
+    each a occurs as often as its order says. The number of zeros on the circle is counted with orders.'

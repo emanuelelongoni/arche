@@ -17,7 +17,7 @@ Add the two jokers. Now the pack has $54$ cards, and it does not come back after
 
 What happens to one card? Count the places from the top, beginning with $0$. A card at the place $x$ in the upper half gets $x$ cards of the lower half before it, so it goes to $2x$. A card in the lower half stands at $x = 26 + y$ and goes to $2y + 1 = 2x - 51$. So in both halves it goes to $2x$ *modulo $51$*. After $k$ shuffles it is at $2^k x$ modulo $51$.
 
-The first and the last card never move. The card at the place $1$ is back if and only if $2^k \equiv 1 \pmod{51}$, and then all the others are back too. And indeed $2^8 = 256 = 5 \cdot 51 + 1$. With $54$ cards the modulus is $53$.
+The first and the last card never move. The card at the place $1$ is back if and only if $2^k \equiv 1 \pmod{51}$, and then [all the others are back too](/read/dev.grp.permutations.cycle-decomposition.eight-shuffles). And indeed $2^8 = 256 = 5 \cdot 51 + 1$. With $54$ cards the modulus is $53$.
 
 :::write guess line
 Multiply by a number $a$ again and again, modulo $m$. Do you always come back to $1$? If so, what could the number of steps depend on? Guess in one line.

@@ -215,7 +215,7 @@ What can be decided by finitely many cases.
 ### What do remainders know about an equation?
 
 1. **What do powers do modulo $n$?** 5 atoms.
-   - *Needs, traced:* [Which values determine a polynomial?](rings.md#polynomials)
+   - *Needs, traced:* [How does one check a factorisation in many variables without multiplying out?](rings.md#polynomials)
 2. **How many solutions must there be?** 4 atoms.
    - *Needs, traced:* [Why are the units modulo a prime cyclic?](groups.md#cyclic) · [What does equal dimension buy?](linear.md#dimension) · [Why is there one field for every prime power?](fields.md#finite-fields) · [What are Gauss and Jacobi sums?](#gauss-sums) · [Which numbers are squares?](#reciprocity) · [What do powers do modulo $n$?](#remainders)
 3. **What does a sum of $n$ of them know?** *(tangent)* 3 atoms.
@@ -420,7 +420,7 @@ Ideals, units and the way primes behave.
    - *Needs, traced:* [How can every number be given a name in whole numbers?](#approximations) · [When does it repeat?](#continued) · [What are the integers of a field?](#ideals) · [What does volume force?](geometry.md#lattice-points)
 5. **Which properties of a ring let ideals factor where numbers do not?** *(bridge)* 5 atoms.
    - *Needs, traced:* [Which rings have this property?](rings.md#dedekind)
-   - Joins: [What does it take for factorisation to be unique, and what can be done when it is not?](rings.md#unique-factorisation) · [When is every ideal a product of primes?](rings.md#dedekind) · [Which numbers are whole in a larger field?](#whole-numbers)
+   - Joins: [When is there only one way to factor, and what is missing when there are several?](rings.md#unique-factorisation) · [When is every ideal a product of primes?](rings.md#dedekind) · [Which numbers are whole in a larger field?](#whole-numbers)
    - *For the writer:* The same theorem twice: for quadratic fields by the norm of an ideal, and for every Dedekind domain. The page asks which of the three conditions the norm hides. The class group is what is lost on the way back to numbers.
 
 <a id="cyclotomic"></a>
@@ -482,7 +482,7 @@ Ideals, units and the way primes behave.
 ### Can the abelian extensions of a local field be listed from within?
 
 1. **What are all local fields?** 7 atoms.
-   - *Needs, traced:* [Why are the units modulo a prime cyclic?](groups.md#cyclic) · [What is the characteristic?](rings.md#first-rings)
+   - *Needs, traced:* [Why are the units modulo a prime cyclic?](groups.md#cyclic) · [When is the power of a sum the sum of the powers?](rings.md#first-rings)
 2. **Which extensions are tame?** 8 atoms.
    - *Needs, traced:* [What are all local fields?](#local-global) · [What does the derivative detect?](fields.md#separable) · [When are there as many symmetries as the degree?](fields.md#symmetric-extension)
 3. **What does a formal group generate?** 6 atoms.
@@ -503,7 +503,7 @@ Cubic curves and functions with many symmetries.
 3. **Why do finitely many points generate all?** 5 atoms.
    - *Needs, traced:* [What is the group of a cubic?](#elliptic-curves) · [What are the points of finite order?](#elliptic-curves) · [One theorem, two uses: abelian groups and operators](rings.md#pid-modules)
 4. **How many points are there modulo a prime?** 2 atoms.
-   - *Needs, traced:* [What is the group of a cubic?](#elliptic-curves) · [Why is there one field for every prime power?](fields.md#finite-fields) · [What does the content of a polynomial carry?](rings.md#polynomials)
+   - *Needs, traced:* [What is the group of a cubic?](#elliptic-curves) · [Why is there one field for every prime power?](fields.md#finite-fields) · [Can fractions help to factor an integer polynomial?](rings.md#polynomials)
 
 <a id="modular-forms"></a>
 

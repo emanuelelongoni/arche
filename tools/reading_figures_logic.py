@@ -555,3 +555,32 @@ with Fig("table", 168) as f:
 
 with Fig("rota", 168) as f:
     watch(f, ROTA)
+
+
+# ------------------------------------------------- what can be said
+into("dev.logic.sentences.symmetry.which-hand")
+
+with Fig("mirror", 200) as f:
+    O, S = (128, 98), 38
+    P = lambda a, b: (O[0] + S * a, O[1] - S * b)
+    f.line(14, O[1], 242, O[1])
+    pairs = [((0, 1), "_i_", "−_i_"), ((2, 1.6), "", ""), ((-2, .7), "", "")]
+    for (a, b), up, down in pairs:
+        (x, y), (u, v) = P(a, b), P(a, -b)
+        f.line(x, y + 7, u, v - 7, "h")
+        f.dot(x, y, "b" if up else "a"); f.dot(u, v, "b" if down else "c")
+        if up:
+            f.text(x + 16, y + 3, up, size=16); f.text(u + 20, v + 8, down, size=16)
+    for a, name in ((0, "0"), (1, "1")):
+        x, y = P(a, 0); f.dot(x, y, "a", 3); f.text(x + 10, y + 17, name, size=14)
+
+with Fig("street", 150) as f:
+    X = lambda k: 32 + 32 * k
+    for k in range(7):
+        house(f, X(k), 48, "c")
+    for k in range(6):
+        f.arrow(X(k), 30, X(k + 1), 30, 14, cut=(5, 5))
+    f.text(8, 50, "…", size=16); f.text(250, 50, "…", size=16)
+    for k in range(7):
+        house(f, X(k), 112, "b" if k == 4 else "c"); f.text(X(k), 142, str(k), size=13)
+    f.text(250, 114, "…", size=16)

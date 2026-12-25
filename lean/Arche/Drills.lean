@@ -28,6 +28,7 @@ import Arche.Drills.Items.AllSignsPlus
 import Arche.Drills.Items.AlternatingFour
 import Arche.Drills.Items.AlwaysABasis
 import Arche.Drills.Items.AnyValues
+import Arche.Drills.Items.AtMostThree
 import Arche.Drills.Items.BasketsAndPrices
 import Arche.Drills.Items.ChangingPlaces
 import Arche.Drills.Items.Coset
@@ -50,6 +51,7 @@ import Arche.Drills.Items.OneMoreThanItself
 import Arche.Drills.Items.OneName
 import Arche.Drills.Items.OrbitStabiliser
 import Arche.Drills.Items.Partition
+import Arche.Drills.Items.PerpToItself
 import Arche.Drills.Items.PlaceForPairs
 import Arche.Drills.Items.PlacementLaws
 import Arche.Drills.Items.PlacementQuotients
@@ -351,6 +353,7 @@ import Arche.Drills.Items.Brackets
 import Arche.Drills.Items.TheGenerousBank
 import Arche.Drills.Items.HatsInALine
 import Arche.Drills.Claims.Maps
+import Arche.Drills.Claims.Sentences
 import Arche.Drills.Items.TwelvePlaces
 import Arche.Drills.Items.OneNumber
 import Arche.Drills.Items.FourCards
@@ -359,6 +362,11 @@ import Arche.Drills.Items.CoinsAndDebts
 import Arche.Drills.Items.SameStep
 import Arche.Drills.Items.NobodyInTheMiddle
 import Arche.Drills.Items.FadingWeights
+import Arche.Drills.Items.TwiceOnFourHours
+import Arche.Drills.Items.LockAndCounter
+import Arche.Drills.Items.TwoSmallClocks
+import Arche.Drills.Items.NotYetRight
+import Arche.Drills.Items.NineJunctions
 import Arche.Drills.Items.SquareIsTwo
 import Arche.Drills.Items.AlwaysAwake
 import Arche.Drills.Items.ThroughAndBack
@@ -366,6 +374,10 @@ import Arche.Drills.Items.RuleForEveryone
 import Arche.Drills.Items.DoublingForEver
 import Arche.Drills.Items.TwoCameras
 import Arche.Drills.Items.ComputerMisses
+import Arche.Drills.Items.UnderYourFeet
+import Arche.Drills.Items.BrokenMilometer
+import Arche.Drills.Items.WhichHand
+import Arche.Drills.Items.EveryNumberIsZero
 import Arche.Drills.Items.WholeEuros
 import Arche.Drills.Items.AskOneGroup
 import Arche.Drills.Items.WriteItOnce

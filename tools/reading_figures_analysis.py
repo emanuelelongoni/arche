@@ -1142,3 +1142,80 @@ with Fig("road", 176) as f:
         t = (2.8 + e * math.sqrt(2.8 ** 2 - 4.8)) / 6
         f.line(X(t - 0.13), Y(s(t) - 0.13), X(t + 0.13), Y(s(t) + 0.13), "x")
         f.dot(X(t), Y(s(t)), "c")
+
+
+# ---------------------------------------------------------------- What does the sign of a slope say?
+reading("dev.ana.deriv.sign.under-your-feet")
+
+# The path among the fractions: 0 where x^2 < 2, and 1 where x^2 > 2. Dots at the fractions k/24.
+with Fig("step", 110) as f:
+    X = lambda x: 14 + 114 * x
+    for k in range(0, 49):
+        x = k / 24
+        f.raw(f'<circle class="i" cx="{n1(X(x))}" cy="{86 if x * x < 2 else 26}" r="1.9"/>')
+    f.text(X(0), 106, "0", size=12); f.text(X(1), 106, "1", size=12); f.text(X(2), 106, "2", size=12)
+
+# A convex curve with a chord and a tangent.
+with Fig("bend", 150) as f:
+    g = lambda x: math.exp(x)
+    X, Y = (lambda x: 128 + 78 * x), (lambda y: 142 - 28 * y)
+    curve(f, g, X, Y, -1.45, 1.5)
+    f.line(X(-1.1), Y(g(-1.1)), X(1.3), Y(g(1.3)), "h")
+    f.line(X(-0.95), Y(1 - 0.95), X(1.4), Y(1 + 1.4), "x")
+    f.dot(X(-1.1), Y(g(-1.1))); f.dot(X(1.3), Y(g(1.3))); f.dot(X(0), Y(1), "c")
+
+# x + 2x^2 sin(1/x) near 0, between x - 2x^2 and x + 2x^2; heights are measured from the line y = x/2.
+with Fig("wobble", 170) as f:
+    X, Y = (lambda x: 128 + 700 * x), (lambda y: 85 - 420 * y)
+    for s in (1, -1):
+        curve(f, lambda x: x + 2 * s * x * x, X, Y, -0.17, 0.17, "h")
+    for s in (1, -1):
+        us = [1 / 0.17 + (110 - 1 / 0.17) * i / 900 for i in range(901)]
+        f.path("M" + "L".join(f"{n1(X(s / u))} {n1(Y(s / u + 2 * math.sin(s * u) / u ** 2))}" for u in us), "l")
+    f.dot(X(0), Y(0), "c")
+
+# From the tangent at the left end to the tangent at the right end, by chords.
+with Fig("chord", 160) as f:
+    g = lambda x: 0.85 * x ** 3 + 0.05 * x
+    d = lambda x: 2.55 * x * x + 0.05
+    X, Y = (lambda x: 26 + 190 * x), (lambda y: 144 - 118 * y)
+    a, b = 0.0, 1.0
+    for x in (0.35, 0.6, 0.8):
+        f.line(X(a), Y(g(a)), X(x), Y(g(x)), "h")
+    for x in (0.0, 0.3, 0.6):
+        f.line(X(x), Y(g(x)), X(b), Y(g(b)), "h")
+    curve(f, g, X, Y, a, b)
+    for p in (a, b):
+        f.line(X(p - 0.1), Y(g(p) - 0.1 * d(p)), X(p + 0.1), Y(g(p) + 0.1 * d(p)), "x")
+        f.dot(X(p), Y(g(p)))
+
+
+# ---------------------------------------------------------------- Why are area and slope inverse to each other?
+reading("dev.ana.integral.fundamental-one.broken-milometer")
+
+# A rising speed, lower and upper boxes, and the differences pushed into one column.
+with Fig("stack", 160) as f:
+    g = lambda x: 0.5 * x + 0.5 * x * x * (3 - 2 * x)
+    n, w = 7, 26
+    X, Y = (lambda x: 10 + n * w * x), (lambda y: 146 - 126 * y)
+    for i in range(n):
+        lo, hi = g(i / n), g((i + 1) / n)
+        if lo > 0:
+            f.box(X(i / n), Y(lo), w, 126 * lo, "wash", r=0); f.box(X(i / n), Y(lo), w, 126 * lo, "h", r=0)
+        for x in (X(i / n), 218):
+            f.box(x, Y(hi), w, 126 * (hi - lo), "l", r=0)
+    curve(f, g, X, Y, 0, 1, "x")
+    f.line(6, 146, 250, 146, "h")
+
+# The area up to x, and the strip from x to x + h with the box over it.
+with Fig("strip", 160) as f:
+    g = lambda x: 0.42 + 0.55 * x * x * (1.9 - x)
+    X, Y = (lambda x: 14 + 220 * x), (lambda y: 134 - 118 * y)
+    p, h = 0.58, 0.16
+    area = lambda a, b: "M" + f"{n1(X(a))} 134L" + "L".join(f"{n1(X(a + (b - a) * i / 40))} {n1(Y(g(a + (b - a) * i / 40)))}" for i in range(41)) + f"L{n1(X(b))} 134Z"
+    f.path(area(0, p + h), "wash")
+    f.box(X(p), Y(g(p)), 220 * h, 118 * g(p), "l", r=0)
+    curve(f, g, X, Y, 0, 1)
+    f.line(8, 134, 250, 134, "h")
+    f.text(X(p), 152, "_x_"); f.text(X(p + h) + 6, 152, "_x_ + _h_")
+    f.text(X(0.33), 104, "_F_(_x_)")

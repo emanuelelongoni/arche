@@ -286,7 +286,7 @@ Curvature, seen from outside and from inside.
    - *Needs, traced:* [When does a law of change fix the future?](analysis.md#contraction) · [How does one measure the angle along a path?](topology.md#loops-first)
 2. **What must every closed curve do?** 6 atoms.
 3. **Which curves roll, swing and keep their width?** *(tangent)* 4 atoms.
-   - *Needs, traced:* [Is there a best one at all?](analysis.md#best-function) · [How is a linear law of change solved?](linear.md#exponential) · [How is a product of sums bounded?](analysis.md#inequalities-ana) · [What can be calculated?](analysis.md#riemann-integral)
+   - *Needs, traced:* [Is there a best one at all?](analysis.md#best-function) · [How is a linear law of change solved?](linear.md#exponential) · [How is a product of sums bounded?](analysis.md#inequalities-ana) · [Which areas can be calculated?](analysis.md#riemann-integral)
 
 <a id="inside-surface"></a>
 

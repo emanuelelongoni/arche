@@ -1,0 +1,81 @@
+# The mathematics that the reading states in its own prose and that no atom holds, with its certificates (R16).
+- id: m1
+  place: The opening
+  claim: >-
+    The linear map (x,y) -> (3x+5y, 2y) of the real plane is bijective, it maps the horizontal axis into itself, and it sends (-3,2) to (1,4). With f(x) = (x,0),
+    g(x,y) = y, alpha = multiplication by 3 and gamma = multiplication by 2 both squares commute.
+  lean:
+    path: lean/Arche/Developments/NotYetRight/Claim1.lean
+    declaration: Arche.Developments.NotYetRight.Claim1.certificate
+    scope: 'All parts of the claim. Also proved: the two equations of the opening have no other solution, the first try (0, 2) misses by (-9, 0), which comes from
+      -3, and the row is short exact.'
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m2
+  place: '"A map between two short sequences"'
+  claim: >-
+    Let two short exact sequences of modules be joined by linear maps alpha, beta, gamma with commuting squares. If alpha and gamma are injective, so is beta; if
+    they are surjective, so is beta; if they are isomorphisms, so is beta.
+  lean:
+    path: lean/Arche/Developments/NotYetRight/Claim2.lean
+    declaration: Arche.Developments.NotYetRight.Claim2.certificate
+    scope: All parts of the claim, for left modules over any ring, by the two chases of the page. An isomorphism is a bijective linear map.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m3
+  place: '"What the ends do not say"'
+  claim: >-
+    Between 0 -> Z/2 -> Z/4 -> Z/2 -> 0 and 0 -> Z/2 -> Z/2 x Z/2 -> Z/2 -> 0 there is no additive map in the middle that commutes with the identities at the ends.
+    Multiplication by 2 on the first sequence is 0 at both ends and not 0 on Z/4. For each real t the map (x,y) -> (3x+ty, 2y) fits between multiplication by 3 and
+    by 2.
+  lean:
+    path: lean/Arche/Developments/NotYetRight/Claim3.lean
+    declaration: Arche.Developments.NotYetRight.Claim3.certificate
+    scope: 'All parts of the claim. That no map fits is proved directly: it would send 2 = 1 + 1 to (1, 0), but b + b = 0 for all b below. That the two groups are
+      not isomorphic, which the page uses, is proved too.'
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m4
+  place: Problem "Two out of three"
+  claim: >-
+    In the same diagram: if alpha and beta are isomorphisms, so is gamma; if beta and gamma are isomorphisms, so is alpha. For the rows 0 -> 4Z -> Z -> Z/4 -> 0 and
+    0 -> 2Z -> Z -> Z/2 -> 0 with the identity in the middle alpha is injective and not surjective, and gamma is surjective and not injective.
+  lean:
+    path: lean/Arche/Developments/NotYetRight/Claim4.lean
+    declaration: Arche.Developments.NotYetRight.Claim4.certificate
+    scope: All parts of the claim, the first two for left modules over any ring and by the chases of the page. In the example both rows are proved to be exact and
+      both squares to commute.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m5
+  place: Problem "Five in a row"
+  claim: >-
+    Let two exact rows of five modules be joined by five linear maps with four commuting squares. If phi_2 and phi_4 are surjective and phi_5 is injective, then phi_3
+    is surjective. If phi_2 and phi_4 are injective and phi_1 is surjective, then phi_3 is injective.
+  lean:
+    path: lean/Arche/Developments/NotYetRight/Claim5.lean
+    declaration: Arche.Developments.NotYetRight.Claim5.certificate
+    scope: All parts of the claim, for left modules over any ring, by the chases of the page. Exactness is assumed at the second, third and fourth module of each
+      row.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer

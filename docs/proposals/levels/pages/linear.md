@@ -598,7 +598,7 @@ A form that gives a number for two vectors decides what perpendicular means, and
 
 *What belongs here.* A reading belongs if it is about perpendicular vectors, lengths or nearest points in a vector space with a form. Operators and their adjoints belong with spectral. The classification of forms belongs with quadratic and symplectic, and nearest points in spaces of functions with hilbert.
 
-1. **What does a form say without lengths?** 2 atoms.
+1. **What does a form say without lengths?** **Exists:** `dev.lin.nearest.form.perpendicular-to-itself`. 2 atoms.
    - *Answer:* Which vectors are perpendicular. On a space of finite dimension over any field, a bilinear form is given by a matrix, its values at pairs of basis vectors, and a change of basis multiplies this matrix on both sides. If nothing except zero is perpendicular to everything, a subspace and its perpendicular space have dimensions that add up to the whole. But the two may overlap, and a line may even be perpendicular to itself.
    - *Opening:* Multiply lists of zeros and ones entry by entry and add, with $1+1=0$. The list $(1,1)$ has the product zero with itself. What does perpendicular mean here, and what can still be proved?
    - *Afterwards the reader can* write a form as a matrix, and change the basis
@@ -611,7 +611,7 @@ A form that gives a number for two vectors decides what perpendicular means, and
    - *Leads to* [Why are there only even dimensions?](#symplectic): If every vector is perpendicular to itself and only zero is perpendicular to everything, there is a basis whose vectors come in pairs.
    - *Leads to* [What does a subspace become among the measurements?](#dual): The perpendicular space is the space of measurements that are zero on the subspace, carried back by the form. This is a theorem and an example of duality.
    - *For the writer:* The picture shows the hyperbola $xy=1$ with the two axes, each perpendicular to itself for its form. The idea of duality is met here: taking the perpendicular space reverses inclusions, and doing it twice gives the subspace back, if the form is nondegenerate and the dimension finite. The page explains the sign $\oplus$. Problem x.lin.nearest.self-perpendicular belongs here and leads to codes that correct errors.
-2. **What does positivity add?** 3 atoms.
+2. **What does positivity add?** **Exists:** `dev.lin.nearest.length.at-most-three`. 3 atoms.
    - *Answer:* Lengths. If the product of every nonzero vector with itself is positive, its square root behaves like a length: it obeys the triangle inequality, because the product of two vectors is at most the product of their lengths. The lengths know the whole product. Over the complex numbers the product must be conjugated in one place, or it could not be positive. Not every notion of length comes from such a product.
    - *Opening:* The numbers $x$, $y$, $z$ satisfy $x^2+y^2+z^2=1$. How large can $x+2y+2z$ be? The answer is 3, and one line proves it once the sum is read as a product of two vectors.
    - *Afterwards the reader can* prove bounds for sums by reading them as inner products, and say when they are reached

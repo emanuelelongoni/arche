@@ -451,3 +451,50 @@ with Fig("root", 210) as f:
         for d in range(7):
             k = "a" if d == one[n] else "b" if d == two[n] else "c"
             f.dot(X(d), Y(n), k, 5 if k != "c" else 2.8)
+
+
+# ------------------------------------------------- which numbers deserve to be called whole?
+into("dev.nt.whole.powers.which-numbers-are-whole")
+
+with Fig("powers", 176) as f:
+    for left, const in ((14, 1), (146, 0.5)):  # the square of the number is the number plus this constant
+        P = lambda x, y: (left + 30 * x, 160 - 30 * y)
+        for a in range(4):
+            f.line(*P(a, 0), *P(a, 5), "h")
+        for b in range(6):
+            f.line(*P(0, b), *P(3, b), "h")
+        x, y, seen = 1, 0, []
+        for _ in range(6):
+            seen.append((x, y))
+            x, y = const * y, x + y
+        assert all(float(c).is_integer() for pt in seen for c in pt) == (const == 1)
+        for pt in seen:
+            f.dot(*P(*pt), "a", 4.6)
+
+with Fig("square", 176) as f:
+    at = {"1": (62, 140), "√2": (194, 140), "√3": (62, 36), "√6": (194, 36)}
+    for a, b in (("1", "√2"), ("√3", "√6")):
+        f.line(at[a][0] + 9, at[a][1], at[b][0] - 9, at[b][1], "l")
+    for a, b in (("1", "√3"), ("√2", "√6")):
+        f.path(f"M{at[a][0]} {at[a][1] - 9}V{at[b][1] + 9}", "l", ' stroke-dasharray="4 4"')
+    for name, (x, y) in at.items():
+        f.dot(x, y, "a", 5.4)
+        f.text(x + (-20 if x < 128 else 22), y + 5, name)
+    f.text(128, 160, "times √2", size=13)
+    f.text(128, 24, "times √2", size=13)
+    f.text(70, 92, "times √3", "start", 13)
+    f.text(186, 92, "times √3", "end", 13)
+
+with Fig("missed", 210) as f:
+    s, X, Y = 40, 128, 104
+    f.line(8, Y, 248, Y, "l")
+    f.line(X, 8, X, 202, "l")
+    for u in range(-5, 6):
+        for v in range(-4, 5):
+            if (u - v) % 2 == 0:
+                assert (u * u - 5 * v * v) % 4 == 0
+                seen = u % 2 == 0
+                f.dot(X + s * u / 2, Y - s * v / 2, "a" if seen else "b", 5 if seen else 4.2)
+    f.text(X + s / 2 + 9, Y - s / 2 - 4, "_φ_", "start")
+    f.text(X + s + 2, Y + 19, "1", size=13)
+    f.text(X + 9, Y - s - 5, "√5", "start", 13)

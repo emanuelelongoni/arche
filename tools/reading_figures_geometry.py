@@ -579,3 +579,101 @@ with Fig("caught", 180) as f:
     for p, s, d in ((P, "_P_", (15, -8)), (Q, "_Q_", (15, -7)), (R, "_R_", (-17, -8))):
         f.dot(*p); label(f, p, s, *d)
     label(f, (238, 96), "_ℓ_", 0, -8); label(f, (238, 36), "_m_", 0, -8)
+
+
+# ---------------------------------------------------------------- what is a point at infinity?
+page("dev.geo.infinity.height.two-rails")
+
+# Two rails on the glass: the ground point (x, y) is drawn at (x / y, 1 / y) below the horizon.
+with Fig("glass", 158) as f:
+    H = (125, 30)
+    at = lambda x, y: (H[0] + 88 * x / y, H[1] + 112 / y)
+    f.line(4, H[1], 246, H[1], "h")
+    for y in (1, 2, 3, 4, 5, 6, 7, 8):
+        f.line(*at(-1.25, y), *at(1.25, y))
+    for x in (-1, 1):
+        f.line(*at(x, .94), *H)
+    f.dot(*H, "b")
+
+# From the side: the eye, the ground and lines through the eye.
+with Fig("side", 132) as f:
+    O, g = (40, 34), 96
+    f.line(4, g, 246, g)
+    for y in (24, 72, 160):
+        f.line(*O, O[0] + y, g, "h"); f.dot(O[0] + y, g)
+    dashed(f, (4, O[1]), (246, O[1]))
+    f.dot(*O, "b"); label(f, O, "eye"); f.text(214, 24, "height 0", size=13); f.text(206, 117, "height 1", size=13)
+
+# Monday's tables with their host, and the table of the hosts.
+with Fig("host", 168) as f:
+    M = (206, 92)
+    for i, row in enumerate(("ABC", "DEF", "GHI")):
+        y = 40 + 52 * i
+        pts = [(26 + 44 * k, y) for k in range(3)]
+        f.path(f"M{pts[0][0]} {y}L{pts[2][0]} {y}Q170 {y} {M[0]} {M[1]}", "l")
+        for p, s in zip(pts, row):
+            f.dot(*p); label(f, p, f"_{s}_")
+    f.line(M[0], 14, M[0], 160)
+    for y in (24, 58, 126):
+        f.dot(M[0], y, "b")
+    f.dot(*M, "b"); label(f, M, "_M_", 15, 5)
+
+
+# ---------------------------------------------------------------- what does a photograph of a plane keep?
+page("dev.geo.infinity.cross-ratio.the-car")
+post = lambda s: 60 * s / (3 + s)      # millimetres in the picture for the post number s
+
+# The photograph: a straight road, three posts and the car, all from one projective map of the plane.
+with Fig("photo", 150) as f:
+    foot, end = (18, 128), (244, 34)
+    along = lambda x: mix((1 - x / 60, foot), (x / 60, end))
+    f.line(4, end[1], 246, end[1], "h")
+    f.line(*foot, *end); f.line(120, 146, *end)
+    for s, name in ((0, "0"), (1, "15"), (2, "24")):
+        p = along(post(s)); tall = 40 * 3 / (3 + s)
+        f.line(*p, p[0], p[1] - tall); f.dot(*p, "a", 3.6); label(f, p, name, 2, 18, size=13)
+    c = along(40)
+    f.dot(*c, "b"); label(f, c, "40", 2, 18, size=13)
+
+# From the side: the lens, the picture and the road, with x = 60 s / (3 + s).
+with Fig("two", 168) as f:
+    L, g = (16, 24), 146
+    # Ground point number s at 30 + 34 s; the picture line is chosen so that rays give the same rule.
+    G = lambda s: (46 + 30 * s, g)
+    f.line(4, g, 246, g)
+    ratio = lambda s: 3 / (3 + s) * .62     # the place on the ray, a projective function of s
+    Q = lambda s: mix((1 - ratio(s), L), (ratio(s), G(s)))
+    a, b = Q(0), Q(6)
+    f.line(*mix((1.12, a), (-.12, b)), *mix((1.35, b), (-.35, a)))
+    for s in (0, 1, 2, 6):
+        f.line(*L, *G(s), "h")
+        f.dot(*G(s), "b" if s == 6 else "a", 3.6); f.dot(*Q(s), "b" if s == 6 else "a", 3.6)
+    x = lambda s: math.dist(Q(s), Q(0)) / math.dist(Q(6), Q(0)) * 40
+    assert all(abs(x(s) - post(s)) < 1e-9 for s in range(9))
+    f.dot(*L, "c"); f.text(30, 16, "lens", "start", 13)
+    f.text(226, 164, "road", size=13); f.text(84, 40, "picture", "start", 13)
+
+# The quadrilateral and the four harmonic points.
+with Fig("harmonic", 200) as f:
+    P, Q, R, A = (10, 172), (138, 172), (100, 172), (112, 22)
+
+    def cross(p, q, r, s):
+        """The common point of the lines pq and rs."""
+        d = (p[0] - q[0]) * (r[1] - s[1]) - (p[1] - q[1]) * (r[0] - s[0])
+        u, v = p[0] * q[1] - p[1] * q[0], r[0] * s[1] - r[1] * s[0]
+        return tuple((u * (r[i] - s[i]) - (p[i] - q[i]) * v) / d for i in (0, 1))
+
+    C = mix((.42, A), (.58, R))
+    B, D = cross(P, A, Q, C), cross(Q, A, P, C)
+    S = cross(P, Q, B, D)
+    assert abs((S[0] - Q[0]) / (R[0] - Q[0]) * (R[0] - P[0]) / (S[0] - P[0]) + 1) < 1e-9
+    f.line(2, 172, 248, 172)
+    for u, v in ((P, A), (P, D), (Q, A), (Q, B)):
+        f.line(*u, *v, "h")
+    for u, v in ((A, B), (B, C), (C, D), (D, A)):
+        f.line(*u, *v)
+    dashed(f, A, R); dashed(f, B, S)
+    for p, s, d in ((A, "_A_", (12, -4)), (B, "_B_", (-12, -4)), (C, "_C_", (12, 14)), (D, "_D_", (13, -3))):
+        f.dot(*p); label(f, p, s, *d)
+    for p, s in ((P, "_P_"), (Q, "_Q_"), (R, "_R_"), (S, "_S_")):
+        f.dot(*p, "b"); label(f, p, s, 0, 20)

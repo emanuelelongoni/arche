@@ -1,0 +1,60 @@
+# The mathematics that the reading states in its own prose and that no atom holds, with its certificates (R16).
+- id: m1
+  place: 'The opening'
+  claim: >-
+    Let n >= 1 players play a tournament: a finite sequence of games, each between two different players who are still in, each with one loser, who is then out; at the end exactly one player is in.
+    Then the number of games is n - 1, whatever the games are. For n = 1000 it is 999, and 500 + 250 + 125 + 62 + 31 + 16 + 8 + 4 + 2 + 1 = 999, where the numbers of games in the rounds are half the number of players still in, rounded down.
+  lean:
+    path: lean/Arche/Developments/SameNumber/Claim1.lean
+    declaration: Arche.Developments.SameNumber.Claim1.certificate
+    scope: "All parts of the claim, for tournaments of every size; that there is a tournament for every n >= 1 is proved too. The numbers of games in the rounds are computed by halving and rounding down; that these rounds form a tournament is not stated separately."
+    status: certified
+    axioms: [propext, Classical.choice, Quot.sound]
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m2
+  place: '"One half gives the other"'
+  claim: >-
+    If two whole numbers leave the same remainder on division by 4 and the same on division by 9, their difference is divisible by 36. So n -> (n mod 4, n mod 9) is injective on the numbers from 0 to 35, and it is bijective onto the 36 pairs (r, s) with r < 4 and s < 9.
+    The number 23 belongs to (3, 5), and 26 to (2, 8).
+  lean:
+    path: lean/Arche/Developments/SameNumber/Claim2.lean
+    declaration: Arche.Developments.SameNumber.Claim2.certificate
+    scope: "All parts of the claim. The difference is taken in the integers, and 23 and 26 are shown to be the only numbers up to 35 with their pairs."
+    status: certified
+    axioms: [propext, Classical.choice, Quot.sound]
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m3
+  place: '"A part as large as the whole", the margin note included'
+  claim: >-
+    The maps n -> n + 1, from the numbers 0, 1, 2, ... to the numbers 1, 2, 3, ..., and n -> 2n, from the whole numbers to the even ones, are bijective. As a map from the whole numbers to themselves n -> n + 1 is injective and not surjective.
+    A set X is infinite if and only if there is a bijective map from X to a part of X that is not all of X. For every set X and every map f from X to the set of its subsets, the set of all x that do not lie in f(x) is not a value of f.
+  lean:
+    path: lean/Arche/Developments/SameNumber/Claim3.lean
+    declaration: Arche.Developments.SameNumber.Claim3.certificate
+    scope: "All parts of the claim, for sets X of any size. That an infinite set is matched with a proper part uses a choice of infinitely many elements, as the reading says."
+    status: certified
+    axioms: [propext, Classical.choice, Quot.sound]
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m4
+  place: 'The problem "Ten stones"'
+  claim: >-
+    A heap of n >= 1 stones is divided into two non-empty heaps, one of the heaps present again, and so on until all heaps have one stone. If each division of a heap into a and b stones is given the value a b, the sum of the values is n (n - 1) / 2, however one divides. For n = 10 it is 45.
+  lean:
+    path: lean/Arche/Developments/SameNumber/Claim4.lean
+    declaration: Arche.Developments.SameNumber.Claim4.certificate
+    scope: "All parts of the claim. That one can divide until all stones lie alone is proved too, and so is the count of the 45 pairs by the larger number."
+    status: certified
+    axioms: [propext, Classical.choice, Quot.sound]
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m5
+  place: 'The problems "Division for nothing" and "Room for one more point"'
+  claim: >-
+    In a finite commutative ring with 1 in which a product is 0 only if a factor is 0, every a other than 0 has a b with a b = 1. For the integers x -> 2x is injective and 2 b = 1 has no solution. Modulo 7 we have 3 * 5 = 1.
+    The map that sends 0 to 1/2, 1/n to 1/(n+1) for each whole number n >= 2, and every other x to itself, is a bijection from the real numbers with 0 <= x < 1 to those with 0 < x < 1.
+  lean:
+    path: lean/Arche/Developments/SameNumber/Claim5.lean
+    declaration: Arche.Developments.SameNumber.Claim5.certificate
+    scope: "All parts of the claim. The map of the second problem is shown to exist and to be determined by its description. That modulo 7 a product is 0 only if a factor is 0 is proved too."
+    status: certified
+    axioms: [propext, Classical.choice, Quot.sound]
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer

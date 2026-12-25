@@ -1,0 +1,116 @@
+# The mathematics that the reading states in its own prose and that no atom holds, with its certificates (R16).
+- id: m1
+  place: The opening, "Three ways to tell two points apart", "What disjoint sets buy", the pause on compact sets in P, and
+    the last takeaway
+  claim: Let P consist of the real numbers different from 0 and two further points A and B. Call a set U open if for each
+    number x in U there is r > 0 such that U contains all numbers y different from 0 with |y - x| < r, and if, whenever
+    A lies in U, U contains all numbers x different from 0 with |x| < r for some r > 0, and the same for B. This is a topology.
+    The sequence 1/n (n = 1, 2, ...) converges to A and to B. P is T1 and not Hausdorff; the complements of {A} and of {B}
+    are open, and every open set around A meets every open set around B. Each point of P has an open set around it that
+    is homeomorphic to an open interval of the real line. The two maps from R to P that send x different from 0 to x, and
+    0 to A or to B respectively, are continuous, agree on the dense set of all x different from 0, and are different. The
+    set K of A and all numbers x different from 0 with -1 <= x <= 1 is compact and not closed.
+  lean:
+    path: lean/Arche/Developments/EnoughOpens/Claim1.lean
+    declaration: Arche.Developments.EnoughOpens.Claim1.certificate
+    scope: The whole claim. That the sets described are the open sets of a topology is proved where the space is defined.
+      Lean counts from 0, so the term with the index n is 1/(n+1). It is also proved that the set K is a copy of the interval
+      from -1 to 1.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m2
+  place: '"Three ways to tell two points apart" and its note and pause'
+  claim: 'Hausdorff implies T1 and T1 implies T0. The space {0,1} with the open sets {}, {1}, {0,1} is T0 and not T1. A
+    space with two points in which only the empty set and the whole are open is not T0. Every metric space is Hausdorff:
+    two points at the distance r > 0 lie in the disjoint balls of radius r/2. A space is T1 if and only if every set with
+    one point is closed. In a finite T1 space every subset is open, so it is Hausdorff.'
+  lean:
+    path: lean/Arche/Developments/EnoughOpens/Claim2.lean
+    declaration: Arche.Developments.EnoughOpens.Claim2.certificate
+    scope: The whole claim. The space {0,1} is a set with two points and exactly the three open sets named. The statement
+      on spaces in which only the empty set and the whole are open is proved for every such space with at least two points,
+      and one with two points is given.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m3
+  place: '"What disjoint sets buy"'
+  claim: 'In a Hausdorff space a sequence converges to at most one point. If f, g : X -> Y are continuous, Y is Hausdorff
+    and f and g agree on a dense subset of X, then f = g. In the proof: if f(x) lies in U and g(x) in V with U, V open and
+    disjoint, then the set of all points that f sends into U and g into V is open and contains x, and f and g differ at
+    each of its points.'
+  lean:
+    path: lean/Arche/Developments/EnoughOpens/Claim3.lean
+    declaration: Arche.Developments.EnoughOpens.Claim3.certificate
+    scope: The whole claim, for all topological spaces X and Y. Convergence to p means that every open set around p contains
+      all terms from some place on.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m4
+  place: '"From a point to a set"'
+  claim: Let X be a space, x a point and K a set, and for each y in K let U_y and V_y be disjoint sets with x in U_y and
+    y in V_y. Then the union V of all V_y contains K, the intersection U of all U_y contains x, and U and V are disjoint.
+    For x = 0 and K the positive real numbers no disjoint open sets around 0 and around K exist. With V_y the numbers between
+    y/2 and 3y/2 and U_y those between -y/2 and y/2, the intersection of the U_y with y > 0 is {0}, which is not open. The
+    set of the positive numbers is the union of the intervals between 1/n and n, n = 1, 2, ..., and not of finitely many
+    of them. In a Hausdorff space a compact set is closed.
+  lean:
+    path: lean/Arche/Developments/EnoughOpens/Claim4.lean
+    declaration: Arche.Developments.EnoughOpens.Claim4.certificate
+    scope: The whole claim. Compact means that every family of open sets that covers the set has a finite subfamily that
+      covers it. It is also proved that the set of the positive numbers is not compact. The theorem on a point and a compact
+      set is proved on the way, as in the text.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m5
+  place: '"The same step once more"'
+  claim: In a Hausdorff space any two disjoint compact sets K and L lie in disjoint open sets. A closed subset of a compact
+    space is compact. In a compact Hausdorff space any two disjoint closed sets lie in disjoint open sets.
+  lean:
+    path: lean/Arche/Developments/EnoughOpens/Claim5.lean
+    declaration: Arche.Developments.EnoughOpens.Claim5.certificate
+    scope: The whole claim, with compact sets defined by open covers. The proofs follow the text.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m6
+  place: The three problems
+  claim: '(1) Let X be a space in which every sequence converges to at most one point, and in which each point p has a sequence
+    of open sets V_1(p), V_2(p), ... around p such that every open set around p contains one of them. Then X is Hausdorff.
+    On the real numbers call a set open if it is empty or its complement is countable. This is a topology, a sequence that
+    converges is constant from some place on and has exactly one limit, and any two non-empty open sets meet. (2) The sets
+    of real zeros of polynomials with real coefficients (0 allowed) are exactly the finite sets and the whole line. Their
+    complements are the open sets of a topology that is T1 and not Hausdorff, and every real polynomial is a continuous
+    map from this space to itself. (3) A continuous bijection f from a compact space X to a Hausdorff space Y has a continuous
+    inverse. The map t |-> (cos 2 pi t, sin 2 pi t) from {t : 0 <= t < 1} to the unit circle is a continuous bijection,
+    its inverse is not continuous, f(1 - 1/n) converges to f(0), and {t : 0 <= t < 1} is not compact.'
+  lean:
+    path: lean/Arche/Developments/EnoughOpens/Claim6.lean
+    declaration: Arche.Developments.EnoughOpens.Claim6.certificate
+    scope: The whole claim. The list of open sets around a point is an infinite sequence in which members may be repeated.
+      Lean counts from 0, so the term with the index n is 1 - 1/(n+1). It is also proved that these numbers do not converge
+      to 0 in the interval.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer

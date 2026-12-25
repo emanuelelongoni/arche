@@ -1,0 +1,244 @@
+owner: dev.grp.cosets.quotient-group.cosets-form-a-group
+piles:
+- name: compute
+  title: Set it equal to the identity
+  show: 2
+  place: after the two meanings of a coset
+  note: '*Work with members.* Simplify in $G$ as if every element of $N$ were $e$. Two results name the same coset if one
+    is the other times an element of $N$.'
+  items:
+  - check: dev.grp.cosets.quotient-group.cosets-form-a-group.check-01
+    marks: {purpose: compute-with-cosets, needs: [], world: remainders, load: 1}
+  - id: dev.grp.cosets.quotient-group.cosets-form-a-group/three-relations
+    marks: {purpose: compute-with-cosets, capability: apply, about: [grp.cosets.quotient-group], needs: [], world: any,
+      load: 3, belief: One may exchange factors in a quotient.}
+    form: choice
+    many: true
+    question: $N$ is a normal subgroup of a group $G$, and $a$ and $b$ are elements for which $a^2$, $b^3$ and $abab$ lie
+      in $N$. Which elements are sure to lie in the coset $baN$?
+    options:
+    - $ab^2$
+    - $ab$
+    - $a^3b^{-1}$
+    - $b^2a$
+    - $b^4a^{-1}$
+    notes:
+    - ''
+    - Do $a$ and $b$ commute in $G/N$? Try permutations of three things.
+    - ''
+    - In $G/N$ the conditions give $b^2a = ab$. Is this $ba$?
+    - ''
+    answer:
+    - 0
+    - 2
+    - 4
+    explanation: 'Compute in $G/N$, and write $a$ and $b$ for the cosets. There $a^{-1} = a$ and $b^{-1} = b^2$. From $abab
+      = e$ we get $ba = a^{-1}b^{-1} = ab^2$. This is the first element. The third is $a^3b^{-1} = ab^2$, and the fifth
+      is $b^4a^{-1} = ba$. In the same way $ab = b^{-1}a^{-1} = b^2a$. So the second and the fourth element lie in one coset,
+      that of $ab$. It can differ from $baN$: among the permutations of $1, 2, 3$ take $N = \lbrace e \rbrace$, $a = (1\,2)$
+      and $b = (1\,2\,3)$. They satisfy the conditions, but $ab \ne ba$.'
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/CosetsFormAGroup.lean
+      declaration: Arche.Drills.Items.CosetsFormAGroup.three_relations
+      scope: 'For every normal subgroup N of any group with a², b³ and abab in N: the first, third and fifth element lie
+        in baN, and ab and b²a lie in one coset. Among the permutations of 1, 2, 3 with N = {e}, a = (1 2) and b = (1 2
+        3) the conditions hold, and neither ab nor b²a lies in baN.'
+- name: what-it-knows
+  title: What does the coset still know?
+  show: 2
+  place: after invertible matrices up to determinant one
+  note: '*Use the operation of the group.* Two elements $x$ and $y$ lie in one coset if $x^{-1}y$ lies in $N$. Work out
+    what this says here, and see what the two then have in common.'
+  items:
+  - id: dev.grp.cosets.quotient-group.cosets-form-a-group/up-to-sign
+    marks: {purpose: what-a-coset-shares, capability: apply, about: [grp.cosets.quotient-group], needs: [], world: numbers,
+      load: 1, belief: 'Elements of one coset differ by an element of N, in the sense of subtraction.'}
+    form: choice
+    question: Take the rational numbers other than $0$ under multiplication, and the subgroup $N = \lbrace 1, -1 \rbrace$.
+      Which condition is necessary and sufficient for $x$ and $y$ to lie in the same coset of $N$?
+    options:
+    - $x - y$ is $1$ or $-1$.
+    - $x$ and $y$ have the same sign.
+    - $x$ and $y$ have the same absolute value.
+    - $xy$ is $1$ or $-1$.
+    notes:
+    - The group operation is multiplication.
+    - Then $\frac yx$ is positive. Must it be $1$ or $-1$?
+    - ''
+    - Look at $\frac yx$ in place of $xy$.
+    answer: 2
+    explanation: The coset of $x$ is $xN = \lbrace x, -x \rbrace$. So $y$ lies in it exactly when $y = x$ or $y = -x$, that
+      is, when $x$ and $y$ have the same absolute value. This is what a coset still knows. For $2$ and $3$ the difference
+      is $-1$ and the sign is the same, but their cosets are different. For $2$ and $\frac12$ the product is $1$, but their
+      cosets are different too.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/CosetsFormAGroup.lean
+      declaration: Arche.Drills.Items.CosetsFormAGroup.up_to_sign
+      scope: For all rational x and y other than 0, y lies in xN = {x, -x} exactly when |x| = |y|. Each of the other three
+        conditions is neither sufficient (2 and 3, 2 and ½) nor necessary (2 and -2).
+  - check: dev.grp.cosets.quotient-group.cosets-form-a-group.check-05
+    marks: {purpose: what-a-coset-shares, needs: [determinants], world: GL2, load: 2}
+- name: orders
+  title: The order of a coset
+  show: 2
+  place: after the order of a coset
+  note: '*A membership, not an equation.* That $(gN)^k$ is the identity of $G/N$ says only that $g^k$ lies in $N$. Ask which
+    statements about $g$ itself follow from this.'
+  items:
+  - id: dev.grp.cosets.quotient-group.cosets-form-a-group/a-coset-of-order-six
+    marks: {purpose: order-of-a-coset, capability: apply, about: [grp.cosets.order-in-quotient], needs: [], world: any,
+      load: 2, belief: An element has the same order as its coset.}
+    form: choice
+    many: true
+    question: $N$ is a normal subgroup of a group $G$, which may be infinite, and the coset $gN$ has order $6$ in $G/N$.
+      What is sure to hold?
+    options:
+    - $g^6 \in N$
+    - $g^6 = e$
+    - $g^3 \notin N$
+    - $g^7 \in gN$
+    - Every element of $gN$ has order $6$.
+    - The order of $g$ is infinite or a multiple of $6$.
+    notes:
+    - ''
+    - Try $\mathbb{Z}$ and $6\mathbb{Z}$.
+    - ''
+    - ''
+    - Try $\mathbb{Z}$ and $6\mathbb{Z}$.
+    - ''
+    answer:
+    - 0
+    - 2
+    - 3
+    - 5
+    explanation: The powers of $g$ that lie in $N$ are exactly the $g^k$ for which $6$ divides $k$. So $g^6$ lies in $N$
+      and $g^3$ does not. And $g^7 = g \cdot g^6$ lies in $gN$. If $g$ has finite order $m$, then $g^m = e$ lies in $N$,
+      so $6$ divides $m$. In $\mathbb{Z}$ take $N = 6\mathbb{Z}$ and $g = 1$. There the coset has order $6$, but no multiple
+      of $1$ except $0 \cdot 1$ is $0$, and every member of the coset has infinite order.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/CosetsFormAGroup.lean
+      declaration: Arche.Drills.Items.CosetsFormAGroup.a_coset_of_order_six
+      scope: 'For every normal subgroup N of any group, finite or infinite, and gN of order 6: g^k lies in N exactly when
+        6 divides k, the first, third and fourth statement hold, and the order of g is infinite or a multiple of 6. The
+        other two options fail for 1 in ℤ and N = 6ℤ, where every member of the coset has infinite order.'
+  - check: dev.grp.cosets.quotient-group.cosets-form-a-group.check-07
+    marks: {purpose: order-of-a-coset, needs: [], world: any, load: 2}
+- name: what-comes-down
+  title: What comes down?
+  show: 2
+  place: after what passes to a quotient
+  note: '*Is it an equation?* An equation that holds for all members holds for their cosets too. Any other statement you
+    have to test. Try the integers, and try the largest $N$ that there is.'
+  items:
+  - id: dev.grp.cosets.quotient-group.cosets-form-a-group/which-properties-pass
+    marks: {purpose: what-passes-down, capability: recognise, about: [grp.cosets.quotient-inherits], needs: [], world: any,
+      load: 2, belief: Every property of a group passes to its quotients.}
+    form: choice
+    many: true
+    question: Which properties pass from a group $G$ to each of its quotients $G/N$?
+    options:
+    - $x^2 = e$ for every element $x$.
+    - Only $e$ has finite order.
+    - Every element is a square.
+    - Some element other than $e$ commutes with all elements.
+    - The group is generated by two elements, which may be equal.
+    notes:
+    - ''
+    - Try $\mathbb{Z}$ and the even integers.
+    - ''
+    - What if $N$ is all of $G$?
+    - ''
+    answer:
+    - 0
+    - 2
+    - 4
+    explanation: If $x^2 = e$ for all $x$ in $G$, then $(xN)^2 = N$. If $x = y^2$, then $xN = (yN)^2$. If $a$ and $b$ generate
+      $G$, then $aN$ and $bN$ generate $G/N$. But in $\mathbb{Z}$ only $0$ has finite order, and in $\mathbb{Z}/2\mathbb{Z}$
+      the coset of $1$ has order $2$. And in every group $G$ one may take $N = G$. Then $G/N$ has only one element. So the
+      fourth property is lost, for example from $\mathbb{Z}$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/CosetsFormAGroup.lean
+      declaration: Arche.Drills.Items.CosetsFormAGroup.which_properties_pass
+      scope: The first, third and fifth property pass to G/N for every group G and every normal N. The second is lost from
+        ℤ to ℤ/2ℤ, where the coset of 1 has order 2. The fourth holds in ℤ and is lost for N = G, where the quotient of
+        any group has only one element.
+  - id: dev.grp.cosets.quotient-group.cosets-form-a-group/when-the-quotient-is-abelian
+    marks: {purpose: products-in-n-if-the-quotient-is-abelian, capability: apply, about: [grp.cosets.quotient-inherits],
+      needs: [], world: any, load: 2, belief: 'If the quotient is abelian, then N contains all products.'}
+    form: choice
+    many: true
+    question: $N$ is a normal subgroup of $G$, and $G/N$ is abelian. Which elements are sure to lie in $N$, whatever $a$
+      and $b$ in $G$ are?
+    options:
+    - $a^{-1}b^{-1}ab$
+    - $abab^{-1}$
+    - $(ab)^2\,b^{-2}a^{-2}$
+    - $ab$
+    - $ab^2a^{-1}b^{-2}$
+    notes:
+    - ''
+    - Add up the exponents of $a$.
+    - ''
+    - Try $N = \lbrace 0 \rbrace$ in $\mathbb{Z}$.
+    - ''
+    answer:
+    - 0
+    - 2
+    - 4
+    explanation: In the abelian group $G/N$ one may sort the factors. Then only the exponents count. In the first, third
+      and fifth element those of $a$ add up to $0$, and so do those of $b$. So the coset is the identity of $G/N$, and the
+      element lies in $N$. For the other two take $G = \mathbb{Z}$, $N = \lbrace 0 \rbrace$ and $a = b = 1$. There $ab$
+      and $abab^{-1}$ are $1 + 1 = 2$ and $1 + 1 + 1 - 1 = 2$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/CosetsFormAGroup.lean
+      declaration: Arche.Drills.Items.CosetsFormAGroup.when_the_quotient_is_abelian
+      scope: For every normal subgroup N of any group G with G/N abelian, the first, third and fifth element lie in N for
+        all a and b. In ℤ with N = {0} and a = b = 1 the other two are both 2 and do not lie in N.
+- name: back
+  title: From the pieces to the group
+  show: 2
+  place: after a copy of the quotient inside the group
+  note: '*What must be so, what may be so?* To show that something need not hold, look for two groups with the same pieces.
+    To show that it must hold, it often helps to follow the powers of an element outside $N$. Orders of elements tell groups
+    apart.'
+  items:
+  - check: dev.grp.cosets.quotient-group.cosets-form-a-group.check-08
+    marks: {purpose: quotient-as-a-subgroup, needs: [], world: several, load: 3}
+  - id: dev.grp.cosets.quotient-group.cosets-form-a-group/three-and-two
+    marks: {purpose: what-the-pieces-tell, capability: recognise, about: [grp.cosets.false-same-pieces-same-group, grp.cosets.false-abelian-by-abelian],
+      needs: [], world: small, load: 3, belief: 'The pieces tell nothing about the group, or they tell everything.'}
+    form: choice
+    many: true
+    question: $N$ is a normal subgroup of $G$ with $3$ elements, and $G/N$ has $2$ elements. What is sure to hold?
+    options:
+    - $G$ has $6$ elements.
+    - $G$ is abelian.
+    - $G$ has an element of order $2$.
+    - $N$ is the only subgroup of $G$ with $3$ elements.
+    - $G$ has an element of order $6$.
+    notes:
+    - ''
+    - Look at the permutations of three things.
+    - ''
+    - ''
+    - Look at the permutations of three things.
+    answer:
+    - 0
+    - 2
+    - 3
+    explanation: We have $|G| = 3 \cdot 2$. Let $g$ lie outside $N$. Then $g^2$ lies in $N$, so $g^3$ lies in $gN$, and
+      is not $e$. But $(g^3)^2 = (g^2)^3 = e$. So $g^3$ has order $2$. If $x^3 = e$, then the order of $xN$ divides $3$
+      and $2$. So $x$ lies in $N$, and there is no other subgroup of order $3$. The permutations of three things and the
+      residues modulo $6$ both have such pieces. The first group is not abelian and has no element of order $6$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/CosetsFormAGroup.lean
+      declaration: Arche.Drills.Items.CosetsFormAGroup.three_and_two
+      scope: 'For every group G with a normal subgroup N of 3 elements and a quotient of 2: G has 6 elements, g³ has order
+        2 for each g outside N, and N is the only subgroup with 3 elements. The permutations of 1, 2, 3 have such pieces,
+        are not abelian and have no element of order 6; the residues modulo 6 have such pieces, are abelian and have one.'

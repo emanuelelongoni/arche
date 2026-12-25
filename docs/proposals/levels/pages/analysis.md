@@ -16,7 +16,7 @@ It means that a distance is small, and a distance is any function of two points 
 
 *What belongs here.* A reading belongs if it speaks about distances and norms and uses neither derivatives nor integrals in its theorems. What remains when only the open sets are kept is asked in *Open sets*, and what complete spaces do for equations in *Repeating a step*.
 
-1. **What can be said with distances alone?** 3 atoms.
+1. **What can be said with distances alone?** **Exists:** `dev.ana.near.limits.distances-alone`. 3 atoms.
    - *Answer:* Where a sequence settles, whether its members settle among themselves, and how a map treats points that are close together. A map can promise this at each point, everywhere at once, or in proportion. These are three different promises, and each is what one kind of argument needs.
    - *Opening:* Call two integers close if their difference can be halved many times without leaving the integers. Then $2,4,8,16,\ldots$ comes closer and closer to $0$, and the sums $1,\ 1+2,\ 1+2+4,\ldots$ come closer and closer to $-1$. The three laws of a distance hold here too.
    - *Afterwards the reader can* check that a given function of two points is a distance
@@ -24,8 +24,11 @@ It means that a distance is small, and a distance is any function of two points 
    - *Afterwards the reader can* tell a continuous, a uniformly continuous and a Lipschitz map apart, and test the first two with sequences
    - *Afterwards the reader can* decide whether two distances on a set have the same limits
    - *Leads to* [When does a distance come from a length?](#nearness): Some distances come from a length of vectors.
-   - *Leads to* [What is left of distance when only the open sets are kept?](topology.md#opens): Two distances with the same limits have the same open sets. This is a theorem, [[ana.near.same-limits]], and there one keeps the open sets and forgets the distance.
-   - *Leads to* [What is a $p$-adic number?](numbers.md#hasse): The distance of the opening, for any prime in the place of 2, leads to new numbers.
+   - *Leads to* [What is left of distance when only the open sets are kept?](topology.md#opens): Two distances with the same limits have the same open sets. What remains if one keeps the open sets and forgets the distance?
+   - *Leads to* [What is a $p$-adic number?](numbers.md#hasse): The halving distance, with any prime in the place of 2, leads to new numbers.
+   - *Leads to* [Why do all the cosets of a subgroup have the same size?](groups.md#fibres): The balls of the halving distance are cosets. Why can each element of a coset name it?
+   - *Leads to* [When does repeating a step lead to a solution?](#contraction): A step that shortens all distances by one factor leads to a solution, if the space is complete.
+   - *Leads to* [What inside a ring shows that it is a product?](rings.md#split-ring): The last problem finds, beyond the integers, a number that equals its own square.
    - *For the writer:* What the definitions are for: for limits continuity is enough, uniform continuity is enough to keep Cauchy sequences although the points move, and a Lipschitz constant bounds errors in proportion. Say this when the three are defined. The word complete is explained here, because a witness uses it, and has its own reading later. Say what an open set is: around each of its points it contains a ball. In the example the definition uses the largest power $2^v$ that divides an integer; say that $v$ is the number of halvings. Recall for the reader what a least upper bound is, and that a bounded set of real numbers has one. The square root breaks the bound in proportion at $0$, where the graph starts vertically. Picture: the integers from 0 to 15 as the leaves of a binary tree, in which two leaves are close if their paths from the root stay together for long. The paths read the binary digits from the last one on.
 2. **When does a distance come from a length?** 3 atoms.
    - *Answer:* When every shift moves all points equally far, and $t$ times a shift moves them $|t|$ times as far. The triangle inequality then says that the vectors of length at most one form a convex set. In finite dimension all lengths give the same limits, and in the space of continuous functions they do not.
@@ -340,13 +343,16 @@ When the step brings any two points closer by one common factor below 1, and not
    - *Afterwards the reader can* build a step for a given equation
    - *Leads to* [When does a law of change fix the future?](#contraction): The points become functions, and the step becomes an integral.
    - *Leads to* [What do fixed points know about the space?](#contraction): One asks whether the hypotheses can be weakened, and what the theorem says about the space.
-2. **What do fixed points know about the space?** 3 atoms.
+2. **What do fixed points know about the space?** **Exists:** `dev.ana.contract.converse.what-fixed-points-know`. 3 atoms.
    - *Answer:* Whether something is missing from it. If every contraction of every nonempty closed subset has a fixed point, the space is complete. On a compact space it is enough that any two points come closer, because then some point moves least. And it is enough that some power of the map is a contraction.
    - *Opening:* The map $x + \frac1x$ on the numbers from 1 on brings any two points closer and has no fixed point. On a bounded closed interval no such map can be found. What does the interval have that the half-line lacks?
    - *Afterwards the reader can* find the point that moves least, and prove that it does not move
    - *Afterwards the reader can* build a contraction without a fixed point from a Cauchy sequence without a limit
    - *Afterwards the reader can* pass from a fixed point of a power to one of the map
    - *Needs* [When does repeating a step lead to a solution?](#contraction): The theorem whose hypotheses are examined.
+   - *Leads to* [What if points come closer and closer, and there is nothing where they should meet?](#nearness): Fixed points can tell whether a space is complete. What else does completeness say, and how does one decide it?
+   - *Leads to* [When does a law of change fix the future?](#contraction): A map of functions may need many steps before it brings them closer, and then a power of it is a contraction.
+   - *Leads to* [Why has a real symmetric matrix an orthonormal basis of eigenvectors?](linear.md#spectral): There too one looks at an extreme point, which exists because a set is compact, and shows that it is special.
 3. **How does Newton's method find a root?** 3 atoms.
    - *Answer:* It replaces the curve by its tangent and solves that instead. Near a zero with nonzero derivative the new error is at most a constant times the square of the old one, so the number of correct digits roughly doubles. A start that is not near may lead elsewhere or nowhere. For a quadratic polynomial over the complex numbers one can say which start leads where.
    - *Opening:* To find $\sqrt2$, take the mean of $x$ and $\frac2x$, and repeat. From 1 you get $\frac32$, then $\frac{17}{12}$, then $\frac{577}{408}$, whose square is off by less than 0.00001.

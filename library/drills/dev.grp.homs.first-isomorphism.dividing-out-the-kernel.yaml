@@ -1,0 +1,196 @@
+owner: dev.grp.homs.first-isomorphism.dividing-out-the-kernel
+piles:
+- name: count
+  title: Count three things
+  show: 1
+  place: after the guess
+  note: '*Three small cases.* For infinite groups one cannot compare by counting. Here everything can be counted. Compare
+    the last two numbers in each row, and ask why they behave as they do.'
+  items:
+  - check: dev.grp.homs.first-isomorphism.dividing-out-the-kernel.check-01
+    marks: {purpose: kernel-and-image, needs: [], world: several, load: 2}
+- name: names
+  title: Many names, one value?
+  show: 2
+  place: after passing through a quotient
+  note: '*Homomorphism or just a function?* For a homomorphism the elements of $N$ decide everything. A function that is
+    not a homomorphism has to be looked at on each coset. Before you test, ask which kind you have.'
+  items:
+  - id: dev.grp.homs.first-isomorphism.dividing-out-the-kernel/rules-on-cosets
+    marks: {purpose: well-defined-or-not, capability: apply, about: [grp.homs.quotient-universal-property, grp.homs.false-any-rule-on-cosets],
+      needs: [], world: several, load: 2, belief: The subgroup must be the whole kernel.}
+    form: choice
+    many: true
+    question: In each line $f$ is a homomorphism defined on a group $G$, and $N$ is a normal subgroup of $G$. In which cases
+      is $aN \mapsto f(a)$ a map, so that all names of one coset give the same value? (In an additive group $aN$ is $a +
+      N$.)
+    options:
+    - $G = \mathbb{Z} \times \mathbb{Z}$, $N$ all multiples of $(2, 2)$, $f(x, y) = x - y$
+    - $G = \mathbb{Z}$, $N = 10\mathbb{Z}$, $f(x) = x + 4\mathbb{Z}$
+    - $G = \mathbb{Z}$, $N = 12\mathbb{Z}$, $f(x) = x + 4\mathbb{Z}$
+    - $G = S_3$, $N = \lbrace e, (1\,2\,3), (1\,3\,2) \rbrace$, $f(a) = a$
+    - $G = S_3$, $N = \lbrace e, (1\,2\,3), (1\,3\,2) \rbrace$, $f$ the sign
+    notes:
+    - ''
+    - Compare the names $0$ and $10$.
+    - ''
+    - Compare the names $e$ and $(1\,2\,3)$.
+    - ''
+    answer:
+    - 0
+    - 2
+    - 4
+    explanation: We ask whether $f$ sends each element of $N$ to the identity. $(2, 2)$ goes to $0$, and so do its multiples.
+      $10$ does not go to $0$ modulo $4$, but $12$ goes to $0$ modulo $4$. The $3$-cycles are even, so the sign sends them
+      to $1$. The identity map sends only $e$ to $e$. In the first case the kernel contains $(1, 1)$, which is not in $N$.
+      The rule is a map all the same.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/DividingOut.lean
+      declaration: Arche.Drills.Items.DividingOut.rules_on_cosets
+      scope: For every homomorphism and every normal subgroup N, the rule is a map on the cosets exactly when each element
+        of N goes to the identity. All five lines are decided, and the pairs of names in the notes are checked. In the first
+        line (1, 1) lies in the kernel and not in N.
+  - id: dev.grp.homs.first-isomorphism.dividing-out-the-kernel/functions-on-cosets
+    marks: {purpose: constant-on-every-coset, capability: apply, about: [grp.homs.quotient-universal-property], needs: [],
+      world: integers, load: 2, belief: It is enough to test a function on the subgroup itself.}
+    form: choice
+    many: true
+    question: These functions $h$ are defined on the integers and need not be homomorphisms. For which of them is $x + 3\mathbb{Z}
+      \mapsto h(x)$ a map?
+    options:
+    - $h(x)$ is the remainder of $x^2$ on division by $3$.
+    - $h(x) = 0$ if $3$ divides $x$, and $h(x) = x$ if not.
+    - $h(x)$ is the remainder of $x$ on division by $6$.
+    - $h(x) = 1$ if $3$ divides $x$, and $h(x) = 2$ if not.
+    notes:
+    - ''
+    - Compare $1$ and $4$.
+    - Compare $0$ and $3$.
+    - ''
+    answer:
+    - 0
+    - 3
+    explanation: The function must have the same value at $x$ and at $x + 3$, for every $x$. The square of $x + 3$ is $x^2
+      + 6x + 9$, and it leaves the same remainder as $x^2$. The last function only asks for the coset. The second function
+      is $0$ on all of $3\mathbb{Z}$, but $h(1) = 1$ and $h(4) = 4$. The third has the values $0$ at $0$ and $3$ at $3$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/DividingOut.lean
+      declaration: Arche.Drills.Items.DividingOut.functions_on_cosets
+      scope: For every function h on the integers, the rule is a map on the cosets of 3ℤ exactly when h(x + 3) = h(x) for
+        every x. All four functions are decided, with the values that the notes and the explanation name.
+- name: survives
+  title: What survives?
+  show: 1
+  place: after the kernel that is not filled
+  note: '*Two divisions in place of one.* First $N$ is divided out. What remains of the kernel is then lost on the way from
+    $G/N$ to the values. Which numbers must multiply to give which?'
+  items:
+  - id: dev.grp.homs.first-isomorphism.dividing-out-the-kernel/count-the-steps
+    marks: {purpose: count-along-a-quotient, capability: apply, about: [grp.homs.quotient-universal-property, grp.homs.first-isomorphism],
+      needs: [], world: any, load: 2, belief: After dividing out a subgroup of the kernel the map is injective.}
+    form: numbers
+    question: A group $G$ has $60$ elements. A homomorphism $f$ on $G$ takes $5$ different values, and $N$ is a normal subgroup
+      of $G$ with $4$ elements that lies in the kernel of $f$. Let $g$ be the map on $G/N$ with $g(aN) = f(a)$. How many
+      elements are there?
+    rows:
+    - in the kernel of $f$
+    - in $G/N$
+    - in the kernel of $g$
+    - in the image of $g$
+    answer:
+    - 12
+    - 15
+    - 3
+    - 5
+    explanation: The $60$ elements fall into $5$ fibres of the same size, so the kernel of $f$ has $12$ elements. There
+      are $60 / 4 = 15$ cosets of $N$. The kernel of $g$ consists of the cosets of $N$ that lie in the kernel of $f$, and
+      there are $12 / 4 = 3$. The image of $g$ is that of $f$. Again $15 = 3 \cdot 5$. An example is $\mathbb{Z}/60$ with
+      $f(x) = 12x$ and $N = \lbrace 0, 15, 30, 45 \rbrace$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/DividingOut.lean
+      declaration: Arche.Drills.Items.DividingOut.count_the_steps
+      scope: The four numbers, for all groups, homomorphisms, normal subgroups and maps g as in the question. Also that
+        every fibre of f has 12 elements, what the kernel and the image of g are, and that the example on ℤ/60 meets the
+        assumptions.
+- name: sizes
+  title: Which images are possible?
+  show: 2
+  place: after what the theorem rules out
+  note: '*Look at both groups.* Each of them says something about the number of values, the one where the map starts and
+    the one where the values lie. When all counting is done, the normal subgroups may still have a word to say.'
+  items:
+  - id: dev.grp.homs.first-isomorphism.dividing-out-the-kernel/size-of-the-image
+    marks: {purpose: size-of-the-image, capability: apply, about: [grp.homs.first-isomorphism], needs: [], world: any, load: 2,
+      belief: The number of values only has to divide the size of the group in which they lie.}
+    form: choice
+    many: true
+    question: A group $G$ has $12$ elements and a group $H$ has $18$. Which of these numbers can be the number of values
+      of a homomorphism from $G$ to $H$, if $G$ and $H$ are chosen well?
+    options:
+    - $2$
+    - $4$
+    - $6$
+    - $9$
+    - $12$
+    notes:
+    - ''
+    - Does it divide $18$?
+    - ''
+    - Does it divide $12$?
+    - Does it divide $18$?
+    answer:
+    - 0
+    - 2
+    explanation: The number of values is $|G|$ divided by the size of the kernel, so it divides $12$. And the values form
+      a subgroup of $H$, so their number divides $18$. Hence it divides $6$. From $\mathbb{Z}/12$ to $\mathbb{Z}/18$ the
+      homomorphism that sends $1$ to $3$ has six values, and the one that sends $1$ to $9$ has two.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/DividingOut.lean
+      declaration: Arche.Drills.Items.DividingOut.size_of_the_image
+      scope: For all groups with 12 and 18 elements, the number of values is 12 divided by the size of the kernel, it divides
+        12, 18 and 6, and it is not 4, 9 or 12. The two homomorphisms from ℤ/12 to ℤ/18 in the explanation exist and have
+        six and two values.
+  - check: dev.grp.homs.first-isomorphism.dividing-out-the-kernel.check-08
+    marks: {purpose: which-images-occur, needs: [], world: S3, load: 2}
+- name: recognise
+  title: What is left of an element?
+  show: 2
+  place: after the first quotient that is recognised
+  note: '*Set $N$ equal to zero.* Which elements become equal then, and what still tells two elements apart? Write down
+    what is left as a homomorphism. Then test its kernel in both directions.'
+  items:
+  - check: dev.grp.homs.first-isomorphism.dividing-out-the-kernel.check-09
+    marks: {purpose: recognise-a-quotient, needs: [], world: integers, load: 2}
+  - id: dev.grp.homs.first-isomorphism.dividing-out-the-kernel/more-than-a-difference
+    marks: {purpose: recognise-a-quotient, capability: apply, about: [grp.homs.first-isomorphism], needs: [], world: integers,
+      load: 3, belief: Dividing by one copy of the integers leaves one copy of the integers.}
+    form: choice
+    question: To which of these groups is $\mathbb{Z} \times \mathbb{Z}$ modulo the subgroup of all multiples of $(2, 2)$
+      isomorphic?
+    options:
+    - $\mathbb{Z}$
+    - $\mathbb{Z}/2$
+    - $\mathbb{Z} \times \mathbb{Z}/2$
+    - $\mathbb{Z}/2 \times \mathbb{Z}/2$
+    notes:
+    - What becomes of $(1, 1)$, and of twice $(1, 1)$?
+    - Are only finitely many cosets left?
+    - ''
+    - Are only finitely many cosets left?
+    answer: 2
+    explanation: The map $(x, y) \mapsto x - y$ sends $(2, 2)$ to $0$, but also $(1, 1)$, which is not in the subgroup.
+      So the difference does not tell everything that is left. Take $(x, y) \mapsto (x - y,\ y + 2\mathbb{Z})$. This is
+      a homomorphism onto $\mathbb{Z} \times \mathbb{Z}/2$, and it is zero exactly when $x = y$ and $y$ is even. In the
+      quotient the coset of $(1, 1)$ is not zero, but twice it is. In $\mathbb{Z}$ there is no such element, and the two
+      finite groups are too small.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/DividingOut.lean
+      declaration: Arche.Drills.Items.DividingOut.more_than_a_difference
+      scope: The quotient is isomorphic to ℤ × ℤ/2 and to none of the other three groups. Also the kernel and the image
+        of the map in the explanation, that the coset of (1, 1) is not zero but twice it is, that ℤ has no such element,
+        and that the quotient is infinite.

@@ -28,19 +28,21 @@ The study of what everybody finds, wherever they put zero. Differences of points
    - *Leads to* [How much of a map must one know to know all of it?](#affine): Averages as names of points, and a map known from three images.
    - *Leads to* [Where do the numbers of a plane come from?](#affine): One begins with points and lines and asks where the numbers come from.
    - *Leads to* [When does repeating a step lead to a solution?](analysis.md#contraction): Halving the distance to a point is an average with that point.
-2. **When do two flat pieces of a space meet?** 3 atoms.
+2. **When do two flat pieces of a space meet?** **Exists:** `dev.geo.affine.meet.when-flats-meet`. 3 atoms.
    - *Answer:* A flat is one point moved along a subspace. Two flats meet when the shift from a point of the first to a point of the second, whichever points one takes, can be made of a shift inside the first and a shift inside the second. If the two directions together fill the space, this is always so. If not, the flats may miss each other without being parallel. And every flat of $K^n$ is the set of solutions of linear equations, one for each dimension that is lost.
-   - *Opening:* Two different planes in space that have one point in common have a whole line in common. Can two planes ever have exactly one common point? In space they cannot. In four dimensions they can.
+   - *Opening:* Two different planes in space that have one point in common have a whole line in common. The places of two ships on the sea are four numbers. The states in which the first is in the harbour form a plane, and so do those in which the second is at the lighthouse. These planes have exactly one common point.
    - *Afterwards the reader can* find the direction of a flat, and see whether two flats meet and in what
    - *Afterwards the reader can* compute the dimension of the smallest flat around two others, whether they meet or not
    - *Afterwards the reader can* write a flat with equations, and count how many are needed
    - *Afterwards the reader can* decide whether a set of points is a flat by looking at averages
    - *Needs* [What can one do with points when none of them is zero?](#affine): Points, shifts and averages.
    - *Helped by* [How many solutions does a system of linear equations have?](linear.md#elimination): Systems of linear equations are where most flats are met.
+   - *Helped by* [Why do all the cosets of a subgroup have the same size?](groups.md#fibres): A flat can be named by any of its points, and for the same reason a coset by any of its elements.
+   - *Leads to* [Which pairs of remainders occur?](rings.md#split-ring): The same test, with multiples of numbers in place of subspaces, tells which remainders occur together.
    - *Leads to* [What is a point at infinity?](#projective): The formula for the dimension has two cases. When points at infinity are added, one is left.
    - *Leads to* [What lies between two points, and between many?](#positive-weights): Only the averages with weights from 0 to 1 are kept, and the sets become much richer.
    - *For the writer:* Picture: a line and a plane in space, and two skew lines drawn at two heights. For the argument that is refuted: in the plane "no common point" gives "parallel" because the two directions would fill the plane; the witness shows the place where this fails. Tools from elsewhere: subspaces, their sum, dimension, rank and nullity. Say that the field with two elements needs averages of three points, and do not dwell on it. The first part of geo.affine.flat-averages is a solved problem of the first reading: recall it, and spend the time on the test by lines. Problem: x.geo.affine.planes-in-four.
-3. **How much of a map must one know to know all of it?** 4 atoms.
+3. **How much of a map must one know to know all of it?** **Exists:** `dev.geo.affine.determined.three-points`. 4 atoms.
    - *Answer:* In the plane, the images of three points that are not on one line. They may be chosen freely, because every point has exactly one name made of three weights, and the map must send it to the point with the same name. So exactly one invertible affine map sends the corners of one triangle, in a given order, to those of another: the triangles with ordered corners are a torsor under the affine group. After a point has been chosen, but not before, such a map splits into a linear map and a shift.
    - *Opening:* A photograph of a flat floor, taken from far above and at an angle, shows three corners of a room and a coin that lies on the floor. On the plan the three corners are marked, and the coin is not. Can you mark it?
    - *Afterwards the reader can* find the barycentric coordinates of a point, and the image of a point from them
@@ -53,7 +55,7 @@ The study of what everybody finds, wherever they put zero. Differences of points
    - *Leads to* [What does the twist of a semidirect product do?](groups.md#complements): The affine group is the first group that is put together from two others with a twist.
    - *Leads to* [When does repeating a step lead to a solution?](analysis.md#contraction): A fixed point found by repetition instead of by an equation.
    - *For the writer:* Picture: two triangles with the same net of parallels drawn into them, and one point marked in both. The torsor is met here for the second time in this inquiry: first the points under the shifts, now the frames under the affine group. Tools from elsewhere: bases, and a linear map given on a basis. The opening needs a sentence on why the photograph respects averages: from far away the rays are nearly parallel, and a projection along parallels is an affine map; from near by the map is projective, and that is the subject of `projective`. Problem: x.geo.affine.midpoints.
-4. **What can be measured without a ruler?** 1 atoms.
+4. **What can be measured without a ruler?** **Exists:** `dev.geo.affine.thales.without-a-ruler`. 1 atoms.
    - *Answer:* Shifts in one direction can be compared, and shifts in different directions cannot. Parallel lines carry such a comparison from one line to another. This is the theorem of Thales, and its proof forgets everything that happens along the parallels.
    - *Opening:* Is this street longer than that tower is high? Without a ruler, and without turning anything, the question has no answer. Is the tree five times as high as the stick? That question has one, and the two shadows on the ground tell it.
    - *Afterwards the reader can* say which ratios have a meaning in an affine space

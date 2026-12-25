@@ -1,0 +1,358 @@
+"""Draw the figures of the readings on affine geometry. Positions are computed from the points themselves.
+
+    python3 tools/reading_figures_geometry.py
+"""
+import math
+
+import drill_figures as df
+
+DEVELOPMENTS = df.HERE.parents[2] / "library/developments"
+Fig, n1 = df.Fig, df.n1
+
+
+def page(reading):
+    """The figures that follow belong to this reading."""
+    df.HERE = DEVELOPMENTS / reading / "figures"
+    df.HERE.mkdir(parents=True, exist_ok=True)
+
+
+def mix(*pairs):
+    """The combination of points with the given weights."""
+    return tuple(sum(w * p[i] for w, p in pairs) for i in range(len(pairs[0][1])))
+
+
+def poly(f, pts, k):
+    f.path("M" + "L".join(f"{n1(x)} {n1(y)}" for x, y in pts) + "Z", k)
+
+
+def label(f, p, s, dx=0, dy=-11, anchor="middle", size=None):
+    f.text(p[0] + dx, p[1] + dy, s, anchor, size)
+
+
+def dashed(f, a, b):
+    f.path(f"M{n1(a[0])} {n1(a[1])}L{n1(b[0])} {n1(b[1])}", "h", ' stroke-dasharray="3 4"')
+
+
+# ---------------------------------------------------------------- when do two flats meet?
+page("dev.geo.affine.meet.when-flats-meet")
+
+# A floor and a wall, drawn as two parallelograms through one line.
+with Fig("room", 168) as f:
+    a, b = (62, 128), (196, 84)                    # the common line
+    s = (-46, -18)                                 # half of the floor, to the left and behind
+    up = (0, -70)
+    add = lambda p, v, t=1: (p[0] + t * v[0], p[1] + t * v[1])
+    poly(f, (add(a, s), add(b, s), add(b, s, -1), add(a, s, -1)), "wash")
+    poly(f, (a, b, add(b, up), add(a, up)), "wash")
+    for p, q in ((add(a, s), add(b, s)), (add(b, s), add(b, s, -1)), (add(b, s, -1), add(a, s, -1)), (add(a, s, -1), add(a, s)), (a, add(a, up)), (add(a, up), add(b, up)), (add(b, up), b)):
+        f.line(*p, *q, "h")
+    f.line(*a, *b)
+    m = mix((.55, a), (.45, b))
+    f.dot(*m); label(f, m, "_S_", 5, 19)
+
+# Three sets of states: the two small seas are those of the first and of the second ship.
+with Fig("states", 214) as f:
+    f.text(84, 14, "first ship", size=13); f.text(190, 14, "second ship", size=13)
+    harbour, light = (.28, .62), (.7, .35)
+    rows = [("one", 1, 0), ("other", 0, 1), ("both", 1, 1)]
+    for i, (s, one, two) in enumerate(rows):
+        y = 24 + 64 * i
+        f.text(4, y + 31, s, "start", 14)
+        for x, fixed, at in ((44, one, harbour), (150, two, light)):
+            if fixed:
+                f.raw(f'<rect class="h" fill="none" x="{x}" y="{y}" width="80" height="50" rx="8"/>')
+                f.dot(x + 80 * at[0], y + 50 * at[1], "a" if x == 44 else "b")
+            else:
+                f.box(x, y, 80, 50, "wash", 8)
+
+# One line, named from two of its points.
+with Fig("names", 118) as f:
+    at = lambda t: (30 + 60 * t, 98 - 21 * t)
+    f.line(*at(-.4), *at(3.7))
+    P, Q, R = at(.5), at(1.7), at(3)
+    f.arrow(*P, *Q, -26); f.text(at(1.1)[0] - 8, at(1.1)[1] - 24, "_w_₀")
+    for p, s, k in ((P, "_P_", "a"), (Q, "_Q_", "b")):
+        f.dot(*p, k); label(f, p, s, 4, 20)
+    f.text(R[0] - 6, R[1] + 40, "_P_ + _W_ = _Q_ + _W_", size=14)
+
+# The fourth corner is the midpoint of O + 2v and O + 2w.
+with Fig("twice", 176) as f:
+    O, v, w = (60, 126), (76, 9), (22, -52)
+    at = lambda a, b: (O[0] + a * v[0] + b * w[0], O[1] + a * v[1] + b * w[1])
+    f.line(*at(-.2, 0), *at(2.35, 0), "h"); f.line(*at(0, -.2), *at(0, 2.2), "h")
+    dashed(f, at(1, 0), at(1, 1)); dashed(f, at(0, 1), at(1, 1))
+    f.line(*mix((1.12, at(2, 0)), (-.12, at(0, 2))), *mix((1.12, at(0, 2)), (-.12, at(2, 0))))
+    for (a, b), s, dx, dy, k in (((0, 0), "_O_", -8, 19, "a"), ((1, 0), "_O_ + _v_", 2, 20, "b"), ((0, 1), "_O_ + _w_", -9, 2, "b"), ((2, 0), "_O_ + 2_v_", -16, 20, "a"), ((0, 2), "_O_ + 2_w_", 12, 0, "a"), ((1, 1), "_O_ + _v_ + _w_", 10, -4, "c")):
+        f.dot(*at(a, b), k)
+        label(f, at(a, b), s, dx, dy, "start" if (a, b) in ((0, 2), (1, 1)) else "end" if (a, b) == (0, 1) else "middle", 13)
+
+# Two ways to a common point.
+with Fig("chain", 158) as f:
+    P, Q, R = (46, 30), (92, 132), (196, 62)
+    ext = lambda a, b, t: mix((1 - t, a), (t, b))
+    f.line(*ext(P, R, -.2), *ext(P, R, 1.32), "h"); f.line(*ext(Q, R, -.2), *ext(Q, R, 1.4), "h")
+    f.arrow(*P, *R); f.arrow(*Q, *R); f.arrow(*P, *Q)
+    f.dot(*P); f.dot(*Q, "b"); f.dot(*R, "c")
+    label(f, P, "_P_", -4, -11); label(f, Q, "_Q_", 0, 19)
+    label(f, mix((.5, P), (.5, R)), "_u_", 4, -9); label(f, mix((.5, Q), (.5, R)), "_w_", 8, 17); label(f, mix((.5, P), (.5, Q)), "_Q_ − _P_", -8, 6, "end")
+
+# Remainder 3 modulo 4, and the remainders 1 and 2 modulo 6.
+with Fig("remainders", 132) as f:
+    at = lambda n: 52 + 13 * n
+    hit = [n for n in range(16) if n % 4 == 3 and n % 6 == 1]
+    assert hit == [7] and not [n for n in range(200) if n % 4 == 3 and n % 6 == 2]
+    f.box(at(7) - 8, 26, 16, 60, "wash", 8)
+    for i, (m, r, k) in enumerate(((4, 3, "a"), (6, 1, "b"), (6, 2, "c"))):
+        y = 38 + 36 * i
+        f.line(at(0), y, at(15), y, "h")
+        f.text(4, y + 4, f"{r} + {m}_Z_".replace("_Z_", "ℤ"), "start", 13)
+        for n in range(16):
+            if n % m == r:
+                f.dot(at(n), y, k)
+    f.text(at(7), 18, "7")
+
+# Time as height above the chart.
+with Fig("tracks", 216) as f:
+    at = lambda x, y, t: (14 + 22 * x + 17 * y, 196 - 9 * y - 24 * t)
+    corner = [at(0, 0, 0), at(6.4, 0, 0), at(6.4, 5.2, 0), at(0, 5.2, 0)]
+    poly(f, corner, "wash")
+    f.line(*at(0, 0, 0), *at(4.7, 4.7, 0), "h"); f.line(*at(6, 0, 0), *at(3.4, 5.2, 0), "h")
+    f.line(*at(0, 0, 0), *at(4.7, 4.7, 4.7)); f.line(*at(6, 0, 0), *at(3.4, 5.2, 2.6))
+    dashed(f, at(4, 4, 0), at(4, 4, 4))
+    f.dot(*at(4, 4, 0), "c", 3.6)
+    for t in range(5):
+        f.dot(*at(t, t, t), "a", 3.6)
+    for t in range(3):
+        f.dot(*at(6 - t, 2 * t, t), "b", 3.6)
+    label(f, at(4, 4, 4), "4 hours", -9, 0, "end", 13); label(f, at(4, 4, 2), "2 hours", 9, 5, "start", 13)
+    label(f, at(4, 4, 0), "(4, 4)", 9, 15, "start", 13)
+
+# Two parallel lines at the height 1, and what their planes through 0 share.
+with Fig("lift", 178) as f:
+    d = (50, -16)
+    O, A, B = (122, 150), (64, 62), (182, 58)
+    go = lambda p, t: (p[0] + t * d[0], p[1] + t * d[1])
+    for p in (A, B):
+        poly(f, (go(O, -1), go(O, 1), go(p, 1), go(p, -1)), "wash")
+        f.line(*go(p, -1), *go(p, 1)); f.line(*go(O, -1), *go(p, -1), "h"); f.line(*go(O, 1), *go(p, 1), "h")
+    f.path(f"M{n1(go(O, -1)[0])} {n1(go(O, -1)[1])}L{n1(go(O, 1)[0])} {n1(go(O, 1)[1])}", "x")
+    f.dot(*O); label(f, O, "0", 6, 20)
+    label(f, go(B, 1), "height 1", 8, -10, "end", 13); label(f, go(O, 1), "height 0", 8, 8, "start", 13)
+
+# A new equation cuts, says nothing new, or contradicts.
+with Fig("three", 116) as f:
+    for i, s in enumerate(("one less", "the same", "none")):
+        x = 6 + 86 * i
+        sheet = [(x, 74), (x + 52, 74), (x + 72, 46), (x + 20, 46)]
+        poly(f, sheet, "wash"); poly(f, sheet, "h")
+        if i == 0:
+            m = (x + 36, 60)
+            f.line(m[0] - 14, m[1] - 48, *m); dashed(f, m, (m[0] + 4.1, 74)); f.line(m[0] + 4.1, 74, m[0] + 9, 91); f.dot(*m, "a", 4)
+        else:
+            y = 60 if i == 1 else 26
+            f.line(x + 12, y + 4, x + 62, y - 6)
+        f.text(x + 36, 110, s, size=13)
+    f.text(18, 20, "_F_"); f.text(10, 92, "_H_")
+
+
+# ---------------------------------------------------------------- how much of a map must one know?
+page("dev.geo.affine.determined.three-points")
+TAU = 2 * math.pi
+
+
+def turned(p, c, angle, r=1):
+    """p, turned about c on the page and moved to r times its distance."""
+    x, y = p[0] - c[0], p[1] - c[1]
+    return (c[0] + r * (x * math.cos(angle) - y * math.sin(angle)), c[1] + r * (x * math.sin(angle) + y * math.cos(angle)))
+
+
+# The photograph and the plan. The coin is missing in the plan: this is the question.
+photo = lambda x, y: (2 + x + y / 2, 1 + x / 2 + y)
+with Fig("photo", 132) as f:
+    left = lambda p: (2 + 11.5 * p[0], 116 - 11.5 * p[1])
+    right = lambda p: (158 + 14 * p[0], 98 - 14 * p[1])
+    corners = [(0, 0), (6, 0), (6, 4), (0, 4)]
+    poly(f, [left(photo(*p)) for p in corners], "wash"); poly(f, [left(photo(*p)) for p in corners], "h")
+    poly(f, [right(p) for p in corners], "wash"); poly(f, [right(p) for p in corners], "h")
+    for p, s, l, r in (((0, 0), "_A_", (-4, 17), (-6, 17)), ((6, 0), "_B_", (10, 14), (6, 17)), ((0, 4), "_C_", (-9, -6), (-4, -9))):
+        f.dot(*left(photo(*p))); label(f, left(photo(*p)), s + "′", *l)
+        f.dot(*right(p)); label(f, right(p), s, *r)
+    f.dot(*left(photo(2, 2)), "b"); label(f, right((3, 2)), "?", 0, 6, size=20)
+
+# Parallel rays keep a middle, rays from one point do not.
+with Fig("rays", 162) as f:
+    y = 136
+    for x0, near in ((0, False), (134, True)):
+        a, b = (x0 + 46, 42), (x0 + 88, 80)
+        m, eye = mix((.5, a), (.5, b)), (x0 + 60, 6)
+        down = (lambda p: (eye[0] + (p[0] - eye[0]) * (y - eye[1]) / (p[1] - eye[1]), y)) if near else (lambda p: (p[0] - .3 * (y - p[1]), y))
+        ims = [down(p) for p in (a, m, b)]
+        for p, q in zip((a, m, b), ims):
+            f.line(*(eye if near else mix((1.35, p), (-.35, q))), *q, "h")
+        f.line(*a, *b); f.line(ims[0][0], y, ims[2][0], y)
+        for q, k in zip((a, m, b, *ims), "acaaca"):
+            f.dot(*q, k, 4)
+        if near:
+            f.dot(*eye, "b", 3.6)
+        f.text(x0 + 54, 158, "from nearby" if near else "from far away", size=13)
+
+# The fourth corner of a rectangle from far away and from nearby.
+with Fig("fourth", 128) as f:
+    A, B, C = (22, 92), (84, 64), (44, 40)
+    D = mix((1, B), (1, C), (-1, A))
+    poly(f, (A, B, D, C), "wash"); poly(f, (A, B, D, C), "h")
+    for p, k in ((A, "a"), (B, "a"), (C, "a"), (D, "c")):
+        f.dot(*p, k)
+    A, B, C, E = (150, 92), (244, 92), (176, 40), (218, 40)
+    G = mix((1, B), (1, C), (-1, A))
+    poly(f, (A, B, E, C), "wash"); poly(f, (A, B, E, C), "h")
+    for p, k in ((A, "a"), (B, "a"), (C, "a"), (E, "c")):
+        f.dot(*p, k)
+    f.text(60, 120, "from far away", size=13); f.text(197, 120, "from nearby", size=13)
+
+# A triangle with equal sides, flipped about one of its lines, and another triangle.
+with Fig("nicest", 132) as f:
+    nice = [(66 + 58 * math.sin(TAU * i / 3), 70 - 58 * math.cos(TAU * i / 3)) for i in range(3)]
+    other = [(170, 22), (246, 84), (152, 100)]
+    for T in (nice, other):
+        poly(f, T, "wash"); poly(f, T, "h")
+        for i in range(3):
+            f.line(*T[i], *mix((.5, T[i - 1]), (.5, T[i - 2])), "l" if i else "h")
+        f.line(*T[0], *mix((.5, T[1]), (.5, T[2])))
+        f.dot(*mix(*((1 / 3, p) for p in T)), "c")
+    f.arrow(66 - 17, 118, 66 + 17, 118, 16, cut=(0, 0)); f.arrow(112, 48, 150, 48, -12, cut=(2, 2))
+
+# Two torsors: points under shifts, ordered triangles under affine maps.
+with Fig("torsor", 124) as f:
+    P, Q = (24, 86), (88, 42)
+    f.arrow(*P, *Q); f.dot(*P); f.dot(*Q)
+    S = [(138, 92), (172, 88), (148, 58)]; T = [(206, 30), (246, 52), (196, 66)]
+    for tri in (S, T):
+        poly(f, tri, "wash"); poly(f, tri, "h")
+        for p, k in zip(tri, "abc"):
+            f.dot(*p, k, 4)
+    f.arrow(162, 66, 200, 42, -8, cut=(4, 4))
+    f.text(56, 116, "one shift", size=13); f.text(192, 116, "one affine map", size=13)
+
+# A quarter turn of a small flag, about C; and the same turn about O followed by a shift.
+with Fig("quarter", 170) as f:
+    C, O = (74, 112), (150, 128)
+    flag = [(O[0], O[1]), (O[0], O[1] - 34), (O[0] + 20, O[1] - 26), (O[0], O[1] - 18)]
+    q = -TAU / 4
+    mid = [turned(p, O, q) for p in flag]; end = [turned(p, C, q) for p in flag]
+    shift = (end[0][0] - O[0], end[0][1] - O[1])
+    assert all(abs(m[0] + shift[0] - e[0]) + abs(m[1] + shift[1] - e[1]) < 1e-6 for m, e in zip(mid, end))
+    for fl, k in ((flag, "l"), (mid, "h"), (end, "l")):
+        f.line(*fl[0], *fl[1], k); f.path("M" + "L".join(f"{n1(x)} {n1(y)}" for x, y in fl[1:]), "wash"); f.path("M" + "L".join(f"{n1(x)} {n1(y)}" for x, y in fl[1:]), k, ' fill="none"')
+    R = math.hypot(O[0] - C[0], O[1] - C[1]); a0 = math.atan2(O[1] - C[1], O[0] - C[0])
+    f.path("M" + "L".join(f"{n1(C[0] + R * math.cos(a0 + q * i / 20))} {n1(C[1] + R * math.sin(a0 + q * i / 20))}" for i in range(21)), "h", ' stroke-dasharray="3 4" fill="none"')
+    f.arrow(*O, *end[0], 0)
+    f.dot(*C, "b"); f.dot(*O); f.dot(*end[0], "c")
+    label(f, C, "_C_", -10, 14); label(f, O, "_O_", 8, 17); label(f, end[0], "_f_(_O_)", 8, -8, "start")
+
+# The plan on the floor. The point that stays solves P = f(P).
+with Fig("plan", 172) as f:
+    w, h = 6, 4
+    hall = lambda p: (8 + 40 * p[0], 166 - 40 * p[1])
+    ang, r = math.radians(200), .36
+    lin = lambda v: (r * (v[0] * math.cos(ang) - v[1] * math.sin(ang)), r * (v[0] * math.sin(ang) + v[1] * math.cos(ang)))
+    o = (4.4, 2.7)
+    put = lambda p: tuple(o[i] + lin(p)[i] for i in (0, 1))
+    corners = [(0, 0), (w, 0), (w, h), (0, h)]
+    assert all(0 < put(p)[0] < w and 0 < put(p)[1] < h for p in corners)
+    P = (0, 0)
+    for _ in range(80):
+        P = put(P)
+    poly(f, [hall(p) for p in corners], "h"); poly(f, [hall(put(p)) for p in corners], "wash"); poly(f, [hall(put(p)) for p in corners], "l"); 
+    room = [(0, 2.6), (2, 2.6), (2, 4)]
+    for g in (lambda p: hall(p), lambda p: hall(put(p))):
+        f.path("M" + "L".join(f"{n1(g(p)[0])} {n1(g(p)[1])}" for p in room), "h", ' fill="none"')
+        f.dot(*g((0, 0)), "b", 3.6)
+    f.dot(*hall(P)); label(f, hall(P), "_P_", 9, 15)
+
+
+# ---------------------------------------------------------------- what can be measured without a ruler?
+page("dev.geo.affine.thales.without-a-ruler")
+
+
+def upright(f, x, ground, height, shadow, tree=False, k="l", wide=1):
+    """A stick or a tree with its foot at x, its shadow, and the ray from its top to the tip of the shadow."""
+    top = ground - height
+    if tree:
+        r = height * .27
+        f.raw(f'<ellipse class="wash" cx="{n1(x)}" cy="{n1(top + r)}" rx="{n1(r * wide)}" ry="{n1(r)}"/>')
+    f.line(x, top, x + shadow, ground, "h")
+    f.line(x, ground, x, top, k)
+    f.dot(x, top, "a", 3.4)
+    f.dot(x + shadow, ground, "b", 3.4)
+
+
+# The stick and the tree. One pace is 17 wide, the stick 25 high.
+with Fig("shadows", 164) as f:
+    y, pace, high = 132, 17, 25
+    f.line(2, y, 254, y, "h")
+    for x, n in ((12, 2), (90, 9)):
+        upright(f, x, y, high * n / 2, pace * n, n == 9)
+        f.line(x, y, x + pace * n, y)
+        for i in range(n + 1):
+            f.line(x + pace * i, y, x + pace * i, y + 5, "h")
+        f.text(x + pace * n / 2, y + 24, str(n))
+
+# The same scene, pulled upwards.
+with Fig("stretch", 172) as f:
+    y, pace = 150, 8
+    for x0, high in ((6, 15), (134, 30)):
+        f.line(x0 - 4, y, x0 + 118, y, "h")
+        for x, n in ((x0 + 2, 2), (x0 + 38, 9)):
+            upright(f, x, y, high * n / 2, pace * n, n == 9, wide=15 / high)
+            f.line(x, y, x + pace * n, y)
+            f.text(x + pace * n / 2, y + 18, str(n), size=13)
+
+# Two ways from the foot to the tip.
+with Fig("ways", 136) as f:
+    foot, top, tip = (62, 108), (62, 22), (196, 108)
+    f.arrow(*foot, *top); f.arrow(*foot, *tip); f.arrow(*top, *tip, k="h")
+    f.dot(*foot); f.dot(*top); f.dot(*tip, "b")
+    label(f, mix((.5, foot), (.5, top)), "_u_", -14, 5); label(f, mix((.5, foot), (.5, tip)), "_s_", 0, 22); label(f, mix((.5, top), (.5, tip)), "_s_ − _u_", 26, -6)
+
+# Three parallels across two lines, and the line that is left if one looks along them.
+with Fig("forget", 168) as f:
+    ys = (132, 92, 28)
+    one = lambda y: (30 + .22 * (150 - y), y)
+    two = lambda y: (164 - .55 * (150 - y), y)
+    f.line(*one(150), *one(8)); f.line(*two(150), *two(8)); f.line(228, 150, 228, 8)
+    for y, s, k in zip(ys, "ABC", "abc"):
+        f.line(14, y, 180, y, "h"); dashed(f, (180, y), (222, y))
+        f.dot(*one(y), k); f.dot(*two(y), k); f.dot(228, y, k)
+        label(f, one(y), f"_{s}_", -11, -7); label(f, two(y), f"_{s}_′", 15, -7)
+    f.text(one(8)[0] - 12, 14, "_ℓ_", size=14); f.text(two(8)[0] + 14, 14, "_ℓ_′", size=14)
+
+# The stick in the shadow of the tree.
+with Fig("tips", 158) as f:
+    y, O = 128, (236, 128)
+    t = 3
+    A, Ap = (174, y), (174, y - 32)
+    h = lambda p: mix((1 - t, O), (t, p))
+    B, Bp = h(A), h(Ap)
+    f.raw(f'<circle class="wash" cx="{n1(Bp[0])}" cy="{n1(Bp[1] + 26)}" r="26"/>')
+    f.line(*mix((1.08, Bp), (-.08, O)), *O, "h"); f.line(B[0] - 16, y, *O, "h")
+    f.line(*A, *Ap); f.line(*B, *Bp)
+    for p, s, dx, dy, k in ((A, "_A_", 0, 20, "a"), (Ap, "_A_′", 6, -9, "a"), (B, "_B_", 0, 20, "a"), (Bp, "_B_′", 14, -5, "a"), (O, "_O_", 2, 20, "b")):
+        f.dot(*p, k); label(f, p, s, dx, dy)
+
+# Two fences with equal ratios.
+with Fig("fences", 128) as f:
+    at = lambda p: (28 + 50 * p[0], 104 - 76 * p[1])
+    f.line(*at((-.3, 0)), *at((2.4, 0)), "h"); f.line(*at((-.3, 1)), *at((4.4, 1)), "h")
+    for i, k in enumerate("abc"):
+        p, q = at((i, 0)), at((2 * i, 1))
+        f.line(*p, *q); f.dot(*p, k); f.dot(*q, k)
+
+# One rope in two units.
+with Fig("units", 92) as f:
+    x, w, y = 22, 212, 46
+    f.path(f"M{x} {y}L{x + w} {y}", "l")
+    for n, s in ((4, -1), (3, 1)):
+        for i in range(n):
+            f.arrow(x + w * i / n, y + 17 * s, x + w * (i + 1) / n, y + 17 * s, 0, "l" if i == 0 else "h", cut=(1, 1))
+            f.text(x + w * (i + .5) / n, y + (17 * s) + (-8 if s < 0 else 19), str(i + 1), size=13)

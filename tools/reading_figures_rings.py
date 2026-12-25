@@ -1,0 +1,303 @@
+"""Draw the figures of the readings on rings. Positions are computed from the maps themselves.
+
+    python3 tools/reading_figures_rings.py
+"""
+import drill_figures as df
+
+DEV = df.HERE.parents[2] / "library/developments"
+Fig = df.Fig
+turn = lambda p: (-p[1], p[0])
+add = lambda p, q: (p[0] + q[0], p[1] + q[1])
+
+
+def folder(name):
+    df.HERE = DEV / name / "figures"
+    df.HERE.mkdir(parents=True, exist_ok=True)
+
+
+def poly(f, pts, k="l"):
+    f.path("M" + "L".join(f"{df.n1(x)} {df.n1(y)}" for x, y in pts) + "Z", k)
+
+
+# ---------------------------------------------------------------- What does it mean that a ring acts?
+folder("dev.mod.first.action.what-a-ring-does")
+
+with Fig("spiral", 146) as f:
+    u, ox, oy = 11, 60, 36
+    at = lambda p: (ox + u * p[0], oy - u * p[1])
+    pts = [(1, 0)]
+    for _ in range(8):
+        pts.append(add(pts[-1], turn(pts[-1])))
+    assert pts[-1] == (16, 0) and pts[4] == (-4, 0)
+    f.path(f"M8 {oy}H250M{ox} 134V6", "h")
+    for a, b in zip(pts, pts[1:]):
+        f.arrow(*at(a), *at(b), cut=(3, 4), head=3.4)
+    for i, p in enumerate(pts):
+        f.dot(*at(p), "a" if i in (0, 8) else "b", 3.6 if i in (0, 8) else 3)
+    f.text(at((1, 0))[0] + 6, oy - 7, "(1, 0)", "start", 12)
+    f.text(at((16, 0))[0] - 2, oy - 9, "(16, 0)", "end", 12)
+    f.text(at((8, -8))[0] + 8, at((8, -8))[1] + 12, "(8, −8)", "start", 12)
+    f.text(at((0, -8))[0] - 8, at((0, -8))[1] + 4, "(0, −8)", "end", 12)
+
+with Fig("parallel", 156) as f:
+    u, v = (3, 1), (1, 2)
+    s, ox, oy = 24, 122, 124
+    at = lambda p: (ox + s * p[0], oy - s * p[1])
+    P = [(0, 0), u, add(u, v), v]
+    Q = [turn(p) for p in P]
+    assert Q[2] == add(Q[1], Q[3])
+    f.path(f"M12 {oy}H246M{ox} 150V6", "h")
+    poly(f, [at(p) for p in P], "wash"); poly(f, [at(p) for p in Q], "wash")
+    poly(f, [at(p) for p in P]); poly(f, [at(p) for p in Q])
+    for p, k in zip(P[1:], "abb"):
+        f.dot(*at(p), "a")
+    for p in Q[1:]:
+        f.dot(*at(p), "b")
+    f.dot(*at((0, 0)), "a", 3.6)
+    for p, t, dx, dy, a in ((u, "_u_", 9, 8, "start"), (v, "_v_", -8, -4, "end"), (P[2], "_u_ + _v_", 0, -10, "middle"),
+                            (Q[1], "_Tu_", 3, -10, "middle"), (Q[3], "_Tv_", -4, 18, "middle"), (Q[2], "_T_(_u_ + _v_)", 6, -11, "middle")):
+        x, y = at(p); f.text(x + dx, y + dy, t, a)
+
+with Fig("columns", 140) as f:
+    s, ox, oy = 58, 128, 100
+    at = lambda p: (ox + s * p[0], oy - s * p[1])
+    f.path(f"M28 {oy}H228M{ox} 128V14", "h")
+    for p, k in (((1, 0), "a"), ((0, 1), "b")):
+        q = turn(p)
+        f.arrow(*at(p), *at(q), bend=-22, cut=(9, 10))
+        f.dot(*at(p), k, 5.4)
+    f.dot(*at((-1, 0)), "b", 5.4)
+    f.text(at((1, 0))[0], oy + 21, "(1, 0)", size=13); f.text(at((-1, 0))[0], oy + 21, "(−1, 0)", size=13)
+    f.text(ox + 12, at((0, 1))[1] - 8, "(0, 1)", "start", 13)
+
+# Which way (1, 0) goes under pw and under wp.
+with Fig("order", 130) as f:
+    p, w = (lambda a: (a[0], 0)), (lambda a: (a[1], a[0]))
+    for i, (g, h, names) in enumerate(((w, p, "wp"), (p, w, "pw"))):
+        a = (1, 0); b = g(a); c = h(b)
+        assert c == ((0, 0) if i == 0 else (0, 1))
+        y, xs = 38 + 64 * i, (34, 128, 222)
+        for x, q in zip(xs, (a, b, c)):
+            f.text(x, y + 5, f"({q[0]}, {q[1]})")
+        for x, z, n in zip(xs, xs[1:], names):
+            f.arrow(x, y, z, y, cut=(26, 26)); f.text((x + z) / 2, y - 9, f"_{n}_")
+
+# Multiplication by 2 on the residues modulo 5: 1, 2, 4, 3 stand in the order in which it moves them.
+with Fig("clock", 150) as f:
+    ring, n = [], 1
+    for _ in range(4):
+        ring.append(n); n = 2 * n % 5
+    assert n == 1 and all((ring[i] + ring[(i + 2) % 4]) % 5 == 0 for i in range(4))
+    C = [(178, 75), (128, 25), (78, 75), (128, 125)]
+    for i in range(4):
+        f.arrow(*C[i], *C[(i + 1) % 4], bend=-12, cut=(15, 15))
+    for (x, y), n in zip(C, ring):
+        f.box(x - 12, y - 12, 24, 24, "wash", 12); f.text(x, y + 5, str(n))
+    f.text(128, 80, "0")
+
+# The four subsets of Z^2.
+with Fig("four", 246) as f:
+    inside = {"L": lambda x, y: y == 0, "D": lambda x, y: x == y, "C": lambda x, y: (x + y) % 2 == 0, "E": lambda x, y: x % 2 == y % 2 == 0}
+    for i, (n, t) in enumerate(inside.items()):
+        ox, oy = 62 + 132 * (i % 2), 52 + 122 * (i // 2)
+        for x in range(-2, 3):
+            for y in range(-2, 3):
+                f.dot(ox + 20 * x, oy - 20 * y, "a" if t(x, y) else "c", 4.6 if t(x, y) else 2.6)
+        f.text(ox, oy + 64, f"_{n}_"); f.path(f"M{ox - 9} {oy}a9 9 0 1 0 18 0a9 9 0 1 0 -18 0", "h")
+
+square = [(0, 0), (1, 0), (1, 1), (0, 1)]
+times = lambda p, q: (p[0] * q[0] - p[1] * q[1], p[0] * q[1] + p[1] * q[0])
+with Fig("one", 164) as f:
+    s, ox, oy = 42, 92, 142
+    at = lambda p: (ox + s * p[0], oy - s * p[1])
+    big = [times((2, 1), p) for p in square]
+    f.path(f"M20 {oy}H240M{ox} 158V6", "h")
+    poly(f, [at(p) for p in big], "wash"); poly(f, [at(p) for p in big]); poly(f, [at(p) for p in square])
+    f.arrow(*at((1, 0)), *at(big[1]), bend=10, cut=(8, 9))
+    f.dot(*at((1, 0)), "a", 5); f.dot(*at(big[1]), "a", 5); f.dot(*at((0, 1)), "b", 5); f.dot(*at(big[3]), "b", 5)
+    f.text(at((1, 0))[0], oy + 18, "1"); f.text(at(big[1])[0] + 10, at(big[1])[1] + 5, "2 + _i_", "start")
+    f.text(at((0, 1))[0] + 10, at((0, 1))[1] - 6, "_i_", "start"); f.text(at(big[3])[0] - 6, at(big[3])[1] - 9, "−1 + 2_i_", "middle")
+
+with Fig("mirror", 150) as f:
+    s, ox, oy = 50, 66, 75
+    at = lambda p: (ox + s * p[0], oy - s * p[1])
+    flag = [(0, 0), (1, 0), (1, 1), (0, 1)]
+    f.path(f"M10 {oy}H246", "h")
+    for sign in (1, -1):
+        q = [(x, sign * y) for x, y in flag]
+        if sign == 1:
+            poly(f, [at(p) for p in q], "wash")
+        poly(f, [at(p) for p in q])
+        t = [(.25, .25 * sign), (.75, .25 * sign), (.75, .75 * sign), (.25, .75 * sign)]
+        for a, b in zip(t, t[1:]):
+            f.arrow(*at(a), *at(b), cut=(1, 3), head=3)
+    f.dot(*at((1, 0)), "a", 5); f.dot(*at((0, 1)), "b", 5); f.dot(*at((0, -1)), "b", 5); f.dot(*at((0, 0)), "a", 3.6)
+    f.text(at((1, 0))[0] + 10, oy - 7, "1", "start"); f.text(at((0, 1))[0] - 11, at((0, 1))[1] + 5, "_i_", "end")
+    f.text(at((0, -1))[0] - 11, at((0, -1))[1] + 5, "−_i_", "end"); f.text(at((0, 0))[0] - 10, oy + 16, "0", "end")
+    f.arrow(180, at((1, 1))[1] + 6, 180, at((1, -1))[1] - 6, cut=(2, 2)); f.text(190, oy + 24, "mirror", "start", 13)
+
+
+# ---------------------------------------------------------------- What can one element generate?
+import math
+
+folder("dev.mod.first.cyclic.one-element")
+
+
+def on(cx, cy, r, k, n):
+    a = 2 * math.pi * k / n
+    return cx + r * math.sin(a), cy - r * math.cos(a)
+
+
+with Fig("clocks", 140) as f:
+    for cx, n, step, every in ((60, 12, 8, 1), (194, 60, 40, 5)):
+        walk = [k * step % n for k in range(3)]
+        assert 3 * step % n == 0
+        for k in range(n):
+            if k not in walk:
+                f.dot(*on(cx, 70, 46, k, n), "b" if k % every == 0 else "c", 2.6 if k % every == 0 else 1)
+        for a, b in zip(walk, walk[1:] + walk[:1]):
+            f.arrow(*on(cx, 70, 46, a, n), *on(cx, 70, 46, b, n))
+        for k in walk:
+            f.dot(*on(cx, 70, 46, k, n), "a", 5)
+            x, y = on(cx, 70, 58, k, n)
+            f.text(x + (3 if x > cx + 5 else -3 if x < cx - 5 else 0), y + 5 + (5 if k else 0), str(k), size=12.5)
+
+with Fig("pair", 128) as f:
+    for x0, m, n in ((22, 2, 3), (176, 2, 2)):
+        at = lambda k: (x0 + 14 + 42 * (k % n), 32 + 52 * (k % m))
+        for c in range(n):
+            f.text(x0 + 14 + 42 * c, 14, str(c), size=12)
+        for r in range(m):
+            f.text(x0 - 8, 37 + 52 * r, str(r), size=12)
+            for c in range(n):
+                f.dot(x0 + 14 + 42 * c, 32 + 52 * r, "c")
+        size = math.lcm(m, n)
+        for k in range(size):
+            back = at(k)[0] > at(k + 1)[0] and size > 2
+            f.arrow(*at(k), *at(k + 1), bend=0 if size > 2 else 9, cut=(8, 8), k="h" if back else "l")
+            f.dot(*at(k), "a", 5.2)
+
+with Fig("fold", 216) as f:
+    xs = (52, 128, 204)
+    for i, x in enumerate(xs):
+        f.box(x - 24, 4, 48, 158, "wash", 20)
+        for y in (13, 18, 23, 143, 148, 153):
+            f.dot(x, y, "a", .9)
+        ns = [i - 3, i, i + 3, i + 6]
+        assert len({8 * n % 12 for n in ns}) == 1
+        for j, n in enumerate(ns):
+            f.text(x, 41 + 29 * j, str(n).replace("-", "−"))
+        f.arrow(x, 162, x, 194, cut=(4, 4))
+        f.text(x, 210, str(8 * i % 12))
+
+with Fig("gauss", 208) as f:
+    s, ox, oy = 33, 128, 104
+    for x in range(-3, 4):
+        for y in range(-2, 3):
+            v = (x + 2 * y) % 5
+            assert ((-y) + 2 * x - 2 * (x + 2 * y)) % 5 == 0
+            if v == 0:
+                f.dot(ox + s * x, oy - s * y, "a", 5.5)
+            else:
+                f.text(ox + s * x, oy - s * y + 5, str(v), size=13)
+    c = [(0, 0), (1, 2), (-1, 3), (-2, 1)]
+    q = [(0, 0), (1, 2)]
+    sq = [(0, 0), (2, -1), (3, 1), (1, 2)]
+    assert all((x + 2 * y) % 5 == 0 for x, y in sq)
+    poly(f, [(ox + s * x, oy - s * y) for x, y in sq], "h")
+    f.text(ox - 10, oy + 16, "0", "end", 12); f.text(ox + s * 2 + 6, oy + s + 17, "2 − _i_", "middle", 12)
+
+with Fig("factor", 178) as f:
+    ys = (30, 80, 130)
+    for i, y in enumerate(ys):
+        f.box(12, y - 19, 84, 38, "wash", 18)
+        for j in range(3):
+            f.dot(28 + 19 * j, y, "a" if i == 0 else "b", 4.4)
+        f.arrow(102, y, 206, y, cut=(6, 10))
+        f.dot(206, y, "a" if i == 0 else "b", 5)
+    f.box(186, 8, 58, 144, "h", 20)
+    f.dot(230, 55, "c"); f.dot(230, 105, "c")
+    f.box(6, 4, 96, 152, "h", 24)
+    f.text(54, 174, "_M_"); f.text(216, 174, "_P_"); f.text(150, 22, "_f_"); f.text(84, 35, "_K_", "middle", 14)
+
+with Fig("two", 96) as f:
+    for x0, zero in ((26, 0), (156, 1)):
+        for c in range(2):
+            f.box(x0 + 40 * c, 12, 34, 64, "wash" if c != zero else "h", 8)
+            for r in range(2):
+                f.text(x0 + 40 * c + 17, 36 + 30 * r, "0" if c == zero else "∗")
+        f.path(f"M{x0 - 4} 6H{x0 - 11}V82H{x0 - 4}M{x0 + 78} 6H{x0 + 85}V82H{x0 + 78}")
+
+with Fig("bits", 136) as f:
+    O, P = (128, 104), {"(1, 0)": (206, 104), "(1, 1)": (206, 28), "(0, 1)": (128, 28)}
+    for n, (x, y) in P.items():
+        f.line(*O, x, y); f.dot(x, y, "b", 5.2)
+        f.text(x, y - 11, n, "middle", 12.5) if y < 100 else f.text(x, y + 18, n, "middle", 12.5)
+    f.dot(*O, "a", 5.2); f.text(118, 122, "(0, 0)", "end", 12.5)
+
+
+# ---------------------------------------------------------------- When does a module have a basis?
+folder("dev.mod.free.basis.exactly-one-way")
+
+with Fig("coins", 96) as f:
+    for y, coin in ((28, 2), (72, 3)):
+        assert 6 % coin == 0
+        for k in range(6 // coin):
+            f.box(23 + 35 * coin * k, y - 14, 35 * coin - 4, 28, "wash", 8)
+            f.text(21 + 35 * coin * (k + .5), y + 5, str(coin))
+
+
+def mesh(f, ox, oy, s, u, v, half, x0, x1):
+    """The lattice points in a box, and the mesh of the combinations of u and v, cut off at the box."""
+    det = u[0] * v[1] - u[1] * v[0]
+    inside = lambda x, y: abs(x) <= half and abs(y) <= half
+    hit = lambda x, y: (x * v[1] - y * v[0]) % det == 0 and (u[0] * y - u[1] * x) % det == 0
+    for d, e in ((u, v), (v, u)):
+        for k in range(-12, 13):
+            ts = [t / 40 for t in range(-400, 401)]
+            on_line = [(k * e[0] + t * d[0], k * e[1] + t * d[1]) for t in ts]
+            on_line = [p for p in on_line if abs(p[0]) <= half + .4 and abs(p[1]) <= half + .4]
+            if len(on_line) > 3:
+                a, b = on_line[0], on_line[-1]
+                f.line(ox + s * a[0], oy - s * a[1], ox + s * b[0], oy - s * b[1], "h")
+    for x in range(-half, half + 1):
+        for y in range(-half, half + 1):
+            f.dot(ox + s * x, oy - s * y, "a" if hit(x, y) else "c", 3.6 if hit(x, y) else 3)
+    for w in (u, v):
+        f.arrow(ox, oy, ox + s * w[0], oy - s * w[1], cut=(2, 5), head=4)
+
+
+with Fig("mesh", 126) as f:
+    mesh(f, 62, 62, 25, (1, 1), (0, 1), 2, 0, 0)
+    mesh(f, 194, 62, 25, (1, 1), (-1, 1), 2, 0, 0)
+
+with Fig("names", 196) as f:
+    s, ox, oy = 34, 128, 96
+    value = lambda a, b: 2 * a + 3 * b
+    for a in range(-3, 4):
+        for b in range(-2, 3):
+            if value(a, b) == 0:
+                f.dot(ox + s * a, oy - s * b, "a", 5.4)
+    for c in (0, 6):
+        ends = [(c - 3 * b) / 2 for b in (-2.3, 2.3)]
+        pts = [(min(max(a, -3.4), 3.4), (c - 2 * min(max(a, -3.4), 3.4)) / 3) for a in ends]
+        f.line(ox + s * pts[0][0], oy - s * pts[0][1], ox + s * pts[1][0], oy - s * pts[1][1], "h")
+    for a in range(-3, 4):
+        for b in range(-2, 3):
+            if value(a, b):
+                f.text(ox + s * a, oy - s * b + 5, str(value(a, b)).replace("-", "−"), size=13)
+
+with Fig("anywhere", 126) as f:
+    s = 22
+    base = [(x, y) for x in range(4) for y in range(4)]
+    T = lambda x, y: (1.0 * x + .55 * y, .25 * x + .95 * y)
+    for (ox, oy), g in (((14, 100), lambda x, y: (x, y)), ((140, 108), T)):
+        at = lambda x, y: (ox + s * g(x, y)[0], oy - s * g(x, y)[1])
+        for k in range(4):
+            f.line(*at(k, 0), *at(k, 3), "h"); f.line(*at(0, k), *at(3, k), "h")
+        for p in base:
+            f.dot(*at(*p), "b", 2.8)
+        x = at(2, 1); f.dot(*x, "a", 4.6)
+        f.arrow(*at(0, 0), *at(1, 0), cut=(0, 3)); f.arrow(*at(0, 0), *at(0, 1), cut=(0, 3))
+    f.text(26, 118, "_b_₁"); f.text(5, 92, "_b_₂"); f.text(156, 122, "_w_₁"); f.text(133, 80, "_w_₂")
+    f.arrow(92, 62, 132, 62, cut=(4, 4)); f.text(112, 54, "_T_")

@@ -3,13 +3,13 @@ kind: solution
 cluster: foundations
 status: draft
 body: |-
-  (a) Let $M$ be the maximal subgroup. $G$ is not trivial, since the trivial group has no maximal subgroup. By [[grp.foundations.unique-maximal-subgroup]], $G = \langle g \rangle$; let $N = \lvert g \rvert = \lvert G \rvert \ge 2$. Suppose two different primes $p$ and $q$ divide $N$. The element $g^p$ has order $N/p < N$ ([[grp.foundations.order-of-power]]), so $\langle g^p \rangle$ is a proper subgroup; it lies in some maximal subgroup ([[grp.foundations.finitely-generated-has-maximal]], or Exercise 8), which can only be $M$. Likewise $g^q \in M$. Since $\gcd(p, q) = 1$, there are integers $a, b$ with $ap + bq = 1$, and then $g = (g^p)^a (g^q)^b \in M$. So $M \supseteq \langle g \rangle = G$, contradicting $M \ne G$. Hence only one prime divides $N$, and $N = p^n$ with $n \ge 1$. $\blacksquare$
+  (a) Let $M$ be the maximal subgroup. $G$ is not trivial, since the trivial group has no maximal subgroup. By [[grp.foundations.unique-maximal-subgroup]], $G = \langle g \rangle$; let $N = \lvert g \rvert = \lvert G \rvert \ge 2$. Suppose two different primes $p$ and $q$ divide $N$. The element $g^p$ has order $N/p < N$ ([[grp.foundations.order-of-power]]), so $\langle g^p \rangle$ is a proper subgroup; it lies in some maximal subgroup ([[grp.foundations.finitely-generated-has-maximal]]), which can only be $M$. Likewise $g^q \in M$. Since $\gcd(p, q) = 1$, there are integers $a, b$ with $ap + bq = 1$, and then $g = (g^p)^a (g^q)^b \in M$. So $M \supseteq \langle g \rangle = G$, contradicting $M \ne G$. Hence only one prime divides $N$, and $N = p^n$ with $n \ge 1$. $\blacksquare$
 
   (b) Let $G = \langle g \rangle$ with $\lvert g \rvert = p^n$. Its subgroups are the $\langle g^{p^i} \rangle$, of order $p^{n-i}$, for $i = 0, 1, \dots, n$, one for each divisor of $p^n$ ([[grp.foundations.subgroups-of-cyclic]]). Each lies in the one before, since $g^{p^{i+1}} = (g^{p^i})^p$; so they form a chain
 
   $$\lbrace e \rbrace = \langle g^{p^n} \rangle \subsetneq \cdots \subsetneq \langle g^{p} \rangle \subsetneq \langle g \rangle = G .$$
 
-  In a chain the proper subgroups have a largest member, $\langle g^p \rangle$, and it is the only maximal subgroup: it is maximal because nothing lies between it and $G$, and every other proper subgroup lies strictly inside it. $\blacksquare$
+  The largest proper subgroup in this chain is $\langle g^p \rangle$, and it is the only maximal subgroup: it is maximal because nothing lies between it and $G$, and every other proper subgroup lies strictly inside it. $\blacksquare$
 source:
   path: lessons/groups/foundations/09-subgroup-lattice.md
   first: 1026

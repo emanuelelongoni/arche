@@ -1,0 +1,195 @@
+owner: dev.grp.sylow.simple-orders.what-a-number-forbids
+piles:
+- name: few
+  title: Too few to move
+  show: 2
+  place: after the theorem on few Sylow subgroups
+  note: '*Compare with $k!$.* For each prime write down the numbers that are allowed. If all those above $1$ are small,
+    the order may fail to divide $k!$. It certainly fails if it is larger than $k!$.'
+  items:
+  - check: dev.grp.sylow.simple-orders.what-a-number-forbids.check-01
+    marks: {purpose: too-few-to-move, needs: [], world: integers, load: 2}
+  - id: dev.grp.sylow.simple-orders.what-a-number-forbids/index-four
+    marks: {purpose: too-few-to-move, capability: apply, about: [grp.sylow.simple-embeds-in-alternating], needs: [], world: any,
+      load: 2, belief: A simple group can have a subgroup of any small index.}
+    form: yesno
+    question: A group with more than one element is *simple* if its only normal subgroups are itself and $\lbrace e \rbrace$.
+      Is there a finite simple group, not abelian, with a subgroup of index $4$?
+    answer: false
+    explanation: The group would move the four cosets, and only $e$ would leave them all in place. So it would be isomorphic
+      to a subgroup of $S_4$, and its order would divide $24$. Groups with $2$, $3$ or $4$ elements are abelian. One with
+      $8$ has a centre that is neither $\lbrace e \rbrace$ nor, if it is not abelian, the whole group. One with $6$ has
+      only one subgroup of order $3$. One with $12$ or $24$ has one or three Sylow subgroups for the prime $2$. If there
+      are three, it moves them, and as $S_3$ has only $6$ elements, some element besides $e$ moves none.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/WhatANumberForbids.lean
+      declaration: Arche.Drills.Items.WhatANumberForbids.index_four
+      scope: 'Proved: no finite simple group in which not all elements commute has a subgroup of index 4. The steps are
+        proved too: if a finite simple group has such a subgroup, only e leaves the four cosets in place, the group is isomorphic
+        to a subgroup of the permutations of four things, and its order divides 24; and a finite simple group that is not
+        abelian has at least 60 elements.'
+- name: many
+  title: Too many to fit
+  show: 2
+  place: after the count for 56
+  note: '*Count for primes that occur once.* Two different subgroups of prime order $p$ share only $e$, so each brings $p
+    - 1$ new elements. Add up what the primes need, and compare with the order.'
+  items:
+  - check: dev.grp.sylow.simple-orders.what-a-number-forbids.check-02
+    marks: {purpose: room-that-is-left, needs: [], world: any, load: 2}
+  - id: dev.grp.sylow.simple-orders.what-a-number-forbids/order-380
+    marks: {purpose: room-that-is-left, capability: apply, about: [grp.sylow.elements-of-order-p], needs: [], world: integers,
+      load: 2, belief: The numbers of elements for different primes need not be added.}
+    form: numbers
+    question: Let $G$ be a group of order $380 = 4 \cdot 5 \cdot 19$. For the primes $19$ and $5$ the theorem on the number
+      of Sylow subgroups leaves $1$ and one other number. Find the other number, and how many elements of this order $G$
+      would then have.
+    rows:
+    - number of subgroups of order $19$
+    - elements of order $19$
+    - number of subgroups of order $5$
+    - elements of order $5$
+    answer:
+    - 20
+    - 360
+    - 76
+    - 304
+    explanation: The number for $19$ divides $20$ and is $1$ modulo $19$, so it is $1$ or $20$. Twenty subgroups have $20
+      \cdot 18 = 360$ elements of order $19$. The number for $5$ divides $76$ and is $1$ modulo $5$, so it is $1$ or $76$,
+      and $76 \cdot 4 = 304$. Both together need more than $380$ elements. So for one of the two primes there is only one
+      Sylow subgroup, and it is normal.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/WhatANumberForbids.lean
+      declaration: Arche.Drills.Items.WhatANumberForbids.order_380
+      scope: 'Proved: the theorem leaves 1 and 20 for the prime 19, and 1 and 76 for the prime 5. In every group of order
+        380 these are the only possible numbers, 20 subgroups of order 19 have 360 elements of order 19, 76 subgroups of
+        order 5 have 304 elements of order 5, and there is a normal subgroup of order 19 or 5.'
+- name: overlap
+  title: Do they overlap?
+  show: 2
+  place: after the count that goes wrong
+  note: '*Ask how often the prime divides the order.* If it divides it only once, different Sylow subgroups share only $e$.
+    If it divides it more often, one has to look at the group.'
+  items:
+  - check: dev.grp.sylow.simple-orders.what-a-number-forbids.check-03
+    marks: {purpose: count-with-overlap, needs: [], world: polygon, load: 2}
+  - id: dev.grp.sylow.simple-orders.what-a-number-forbids/five-of-order-four
+    marks: {purpose: count-with-overlap, capability: recognise, about: [grp.sylow.false-sylow-subgroups-meet-trivially],
+      needs: [], world: any, load: 2, belief: Different Sylow subgroups share only $e$.}
+    form: yesno
+    question: A group with $20$ elements has five subgroups of order $4$. Must it have $5 \cdot 3 = 15$ elements that lie
+      in one of these subgroups and are not $e$?
+    answer: false
+    explanation: The symmetries of a regular polygon with ten sides form a group with $20$ elements. The half turn lies
+      in all five subgroups of order $4$, and each of them has two reflections besides. So there are only $1 + 10 = 11$
+      such elements. In another group with $20$ elements, the maps $x \mapsto ax + b$ modulo $5$ with $a \neq 0$, there
+      are indeed $15$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/WhatANumberForbids.lean
+      declaration: Arche.Drills.Items.WhatANumberForbids.five_of_order_four
+      scope: 'Proved: the symmetries of a polygon with ten sides form a group with 20 elements and five subgroups of order
+        4; the half turn lies in all five, each has two reflections besides, and there are 11 such elements. The maps ax
+        + b modulo 5 with a not 0 form a group with 20 elements, five subgroups of order 4 and 15 such elements.'
+- name: sharper
+  title: Even or odd?
+  show: 2
+  place: after the theorem on twice an odd number
+  note: '*Count the exchanges.* An element of order $2$ that leaves nothing in its place exchanges things in pairs. The
+    permutation is even or odd, as the number of pairs is.'
+  items:
+  - id: dev.grp.sylow.simple-orders.what-a-number-forbids/odd-translations
+    marks: {purpose: parity-of-a-translation, capability: apply, about: [grp.sylow.twice-odd-order], needs: [], world: any,
+      load: 1, belief: An element of order $2$ always acts as an odd permutation.}
+    form: choice
+    many: true
+    question: A group has the order given, and $t$ is an element of order $2$ in it. For which orders is $x \mapsto tx$
+      an odd permutation of the elements of the group?
+    options:
+    - $10$
+    - $12$
+    - $18$
+    - $24$
+    - $30$
+    notes:
+    - ''
+    - How many pairs are there?
+    - ''
+    - How many pairs are there?
+    - ''
+    answer:
+    - 0
+    - 2
+    - 4
+    explanation: 'No $x$ is equal to $tx$, so the elements are exchanged in pairs. The number of pairs is half the order:
+      $5$, $6$, $9$, $12$ and $15$. The permutation is odd if this number is odd.'
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/WhatANumberForbids.lean
+      declaration: Arche.Drills.Items.WhatANumberForbids.odd_translations
+      scope: 'Proved for every group of order 10, 12, 18, 24 or 30 and every element t of order 2 in it: the map x to tx
+        is odd exactly for 10, 18 and 30. It leaves no x in place and consists of 5, 6, 9, 12 and 15 exchanges. Each group
+        of such an order has an element of order 2.'
+  - id: dev.grp.sylow.simple-orders.what-a-number-forbids/all-even
+    marks: {purpose: only-even-permutations, capability: apply, about: [grp.sylow.simple-embeds-in-alternating], needs: [],
+      world: any, load: 2, belief: An element of order $2$ can give an odd permutation in every group.}
+    form: yesno
+    question: A group with more than one element is *simple* if its only normal subgroups are itself and $\lbrace e \rbrace$.
+      A finite simple group that is not abelian acts on a finite set. Must every element of the group give an even permutation
+      of the set?
+    answer: true
+    explanation: The elements that give even permutations form a subgroup of index $1$ or $2$. If the index were $2$, this
+      subgroup would be normal, and not $\lbrace e \rbrace$, since a group with two elements is abelian. So the index is
+      $1$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/WhatANumberForbids.lean
+      declaration: Arche.Drills.Items.WhatANumberForbids.all_even
+      scope: 'Proved for every finite simple group that is not abelian and every action on a finite set: each element gives
+        an even permutation. The steps are proved too: for every group the elements that give even permutations form a normal
+        subgroup of index 1 or 2, and a group with two elements is abelian.'
+- name: sixty
+  title: Which argument?
+  show: 2
+  place: after the theorem below sixty
+  note: '*Begin with the largest prime.* First see whether some prime allows only the number $1$. If not, look for few Sylow
+    subgroups, and then for many.'
+  items:
+  - check: dev.grp.sylow.simple-orders.what-a-number-forbids.check-04
+    marks: {purpose: choose-the-exclusion, needs: [], world: any, load: 2}
+  - id: dev.grp.sylow.simple-orders.what-a-number-forbids/one-is-forced
+    marks: {purpose: choose-the-exclusion, capability: apply, about: [grp.sylow.counting], needs: [], world: integers, load: 2,
+      belief: The largest prime always has only one Sylow subgroup.}
+    form: choice
+    many: true
+    question: For which of these orders does the theorem on the number of Sylow subgroups alone show that for some prime
+      that divides the order there is only one Sylow subgroup?
+    options:
+    - $63 = 3^2 \cdot 7$
+    - $72 = 2^3 \cdot 3^2$
+    - $84 = 2^2 \cdot 3 \cdot 7$
+    - $90 = 2 \cdot 3^2 \cdot 5$
+    - $100 = 2^2 \cdot 5^2$
+    notes:
+    - ''
+    - Which divisors of $8$ are $1$ modulo $3$?
+    - ''
+    - What is $6$ modulo $5$, and $10$ modulo $3$?
+    - ''
+    answer:
+    - 0
+    - 2
+    - 4
+    explanation: For $63$ the number for $7$ divides $9$, and of $1, 3, 9$ only $1$ is $1$ modulo $7$. For $84$ the number
+      for $7$ divides $12$, and only $1$ is allowed. For $100$ the number for $5$ divides $4$, and of $1, 2, 4$ only $1$
+      is $1$ modulo $5$. For $72$ the numbers for $2$ and $3$ can be $3$ and $4$. For $90$ they can be $3$, $10$ and $6$
+      for the primes $2$, $3$ and $5$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/WhatANumberForbids.lean
+      declaration: Arche.Drills.Items.WhatANumberForbids.one_is_forced
+      scope: 'Proved: for some prime that divides the order the theorem leaves only the number 1 exactly for 63, 84 and
+        100. For 72 it leaves 3 and 4 for the primes 2 and 3, and for 90 it leaves 3, 10 and 6 for 2, 3 and 5, besides other
+        numbers. Whether groups with these numbers exist is not claimed and not proved.'

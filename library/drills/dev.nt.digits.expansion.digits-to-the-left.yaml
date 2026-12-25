@@ -24,10 +24,12 @@ piles:
     explanation: For $3x = 1$ we need $3r \equiv 1 \pmod{1000}$, and $3 \cdot 667 = 2001$. For $7x = 1$ we have $7 \cdot
       143 = 1001$. And $-137$ has the remainder $1000 - 137 = 863$ modulo $1000$. Farther to the left it has only nines.
     lean:
-      status: open
+      status: certified
       path: lean/Arche/Drills/Items/DigitsToTheLeft.lean
       declaration: Arche.Drills.Items.DigitsToTheLeft.last_three_digits
-      scope: To be written.
+      scope: In the 10-adic integers exactly one x satisfies 3x = 1 and exactly one 7x = 1, with the remainders 667 and
+        143 modulo 1000, and -137 has the remainder 863. The digits of -137 are 3, 6, 8 from the right and then only nines.
+        Numbers are systems of remainders modulo the powers of the base, as the page defines them.
   - id: dev.nt.digits.expansion.digits-to-the-left/which-have-inverse
     marks: {purpose: inverse-if-coprime, capability: recognise, about: [nt.digits.system], needs: [], world: g-adic integers,
       load: 2, belief: Every number except zero has an inverse.}
@@ -55,16 +57,19 @@ piles:
       nor divisible by $5$. Conversely, if $b$ is coprime to $10$, it has exactly one inverse modulo each $10^n$, and these
       inverses fit together.
     lean:
-      status: open
+      status: certified
       path: lean/Arche/Drills/Items/DigitsToTheLeft.lean
       declaration: Arche.Drills.Items.DigitsToTheLeft.which_have_inverse
-      scope: To be written.
+      scope: For every integer b there is a 10-adic integer x with bx = 1 if and only if b is coprime to 10, that is, neither
+        even nor divisible by 5; so 21, 49 and -1 have one, 15 and 6 have none. A coprime b has exactly one inverse modulo
+        each power of 10, and the notes on the last digits hold. Numbers are systems of remainders modulo the powers of
+        the base, as the page defines them.
 - name: ten
   title: Two worlds in one
   show: 2
   place: after "Their product is (0, 0)"
   note: '*Look at the prime numbers in the base.* What matters is whether the powers of the base can be shared out between
-    two coprime factors.'
+    two coprime factors greater than $1$.'
   items:
   - id: dev.nt.digits.expansion.digits-to-the-left/own-square
     marks: {purpose: zero-divisors, capability: recognise, about: [nt.digits.false-ten.witness], needs: [], world: g-adic
@@ -81,15 +86,18 @@ piles:
     - No multiple of $e$ ends in $1$, because $e$ ends in $5$.
     - ''
     - Take $x = 1$ and $y = e$.
-    - One may divide only by numbers with an inverse.
+    - 'Here $e$ may not be cancelled: $e(1 - e) = 0$, but $1 - e \ne 0$.'
     answer: 1
     explanation: From $e^2 = e$ we get $e(1 - e) = e - e^2 = 0$. The factor $1 - e$ ends in $6$, so it is not $0$, and $e$
       ends in $5$. If $e$ had an inverse, one could multiply $e^2 = e$ by it and would get $e = 1$.
     lean:
-      status: open
+      status: certified
       path: lean/Arche/Drills/Items/DigitsToTheLeft.lean
       declaration: Arche.Drills.Items.DigitsToTheLeft.own_square
-      scope: To be written.
+      scope: 'Exactly one 10-adic integer e ends in 90625 and satisfies e^2 = e. For it e(1 - e) = 0, though e is neither
+        0 nor 1, and each other option is false: e has no inverse, e times 1 is e times e although e is not 1. Also proved:
+        2 has no 10-adic inverse, and still 2x = 2y implies x = y. Numbers are systems of remainders modulo the powers of
+        the base, as the page defines them.'
   - id: dev.nt.digits.expansion.digits-to-the-left/base-four
     marks: {purpose: zero-divisors, capability: explain, about: [nt.digits.units, nt.digits.false-ten.witness], needs: [],
       world: g-adic integers, load: 3, belief: In every base that is not a prime number a product of numbers other than
@@ -99,14 +107,17 @@ piles:
       numbers $x \ne 0$ and $y \ne 0$ with $xy = 0$?
     answer: false
     explanation: Suppose that $x$ and $y$ are not $0$. Then $x = 2^a s$ and $y = 2^b t$, where the last digits of $s$ and
-      $t$ are odd. So $xy = 2^{a+b} st$, and $st$ is odd at the end. Therefore $xy$ is not divisible by $2^{a+b+1}$, and
-      it is not $0$. The powers of $4$ are powers of the one prime number $2$, so the base $4$ gives the same numbers as
-      the base $2$.
+      $t$ are odd. So $xy = 2^{a+b} st$, and $st$ is odd at the end. Doubling a number other than $0$ never gives $0$ in
+      this base, so $xy$ is not $0$. The powers of $4$ are powers of the one prime number $2$, so the base $4$ gives the
+      same numbers as the base $2$.
     lean:
-      status: open
+      status: certified
       path: lean/Arche/Drills/Items/DigitsToTheLeft.lean
       declaration: Arche.Drills.Items.DigitsToTheLeft.base_four
-      scope: To be written.
+      scope: 'No product of two 4-adic integers other than 0 is 0. The steps are proved too: every x other than 0 is 2^a
+        s with an odd last digit of s, the product of s and t with odd last digits has an odd last digit, 2^a s times 2^b
+        t is not divisible by 2^(a+b+1), and the 4-adic and the 2-adic integers are isomorphic rings. Numbers are systems
+        of remainders modulo the powers of the base, as the page defines them.'
 - name: units
   title: Zeros at the end
   show: 2
@@ -141,10 +152,13 @@ piles:
       444$ is its own inverse. The fraction $\frac34$ is $3$ times the inverse of $4$, and its inverse is $\frac43$. The
       integer ten is $20$ in base five, so its last digit is $0$.
     lean:
-      status: open
+      status: certified
       path: lean/Arche/Drills/Items/DigitsToTheLeft.lean
       declaration: Arche.Drills.Items.DigitsToTheLeft.which_units
-      scope: To be written.
+      scope: Every 5-adic integer that ends in 1313132 has an inverse and none that ends in 4440 has one, whatever stands
+        farther to the left. -1 is its own inverse, there is exactly one number 3/4 and it has the inverse 4/3, and the
+        integer ten ends in 20 and has no inverse. The rule on the last digit is proved for every prime base. Numbers are
+        systems of remainders modulo the powers of the base, as the page defines them.
   - id: dev.nt.digits.expansion.digits-to-the-left/zeros-and-unit
     marks: {purpose: units-last-digit, capability: apply, about: [nt.digits.units], needs: [], world: p-adic integers, load: 2,
       belief: The inverse is found by inverting each digit.}
@@ -163,10 +177,12 @@ piles:
     explanation: Two zeros stand at the end, so $v = 2$ and $u = \ldots 121$. Its last two digits $21$ mean $2 \cdot 3 +
       1 = 7$. And $7 \cdot 4 = 28 = 3 \cdot 9 + 1$, so $z$ has the remainder $4$, which is $11$ in base three.
     lean:
-      status: open
+      status: certified
       path: lean/Arche/Drills/Items/DigitsToTheLeft.lean
       declaration: Arche.Drills.Items.DigitsToTheLeft.zeros_and_unit
-      scope: To be written.
+      scope: For every 3-adic integer x that ends in 12100 there are v and u with x = 3^v u and a last digit of u other
+        than 0, and always v = 2 and u has the remainder 7 modulo 9. Exactly one z satisfies uz = 1, and its remainder modulo
+        9 is 4. Numbers are systems of remainders modulo the powers of the base, as the page defines them.
 - name: size
   title: Large and small
   show: 2
@@ -177,8 +193,8 @@ piles:
     marks: {purpose: p-adic-size, capability: recognise, about: [nt.padic.absolute-value], needs: [], world: integers, load: 1,
       belief: Numbers that are close on the line are close here.}
     form: choice
-    question: Let the distance of two integers be $\frac{1}{5^v}$, where $5^v$ is the highest power of $5$ that divides
-      their difference. Which number is closest to $7$?
+    question: Let the distance of two different integers be $\frac{1}{5^v}$, where $5^v$ is the highest power of $5$ that
+      divides their difference. Which number is closest to $7$?
     options:
     - $8$
     - $2$
@@ -191,12 +207,14 @@ piles:
     - ''
     answer: 3
     explanation: The differences are $1$, $5$, $25$ and $125$. So the distances are $1$, $\frac15$, $\frac1{25}$ and $\frac1{125}$.
-      In base five the numbers $7$ and $132$ are $12$ and $1012$, and they agree in the last three digits.
+      In base five the numbers $7$ and $132$ are $0012$ and $1012$, and they agree in the last three digits.
     lean:
-      status: open
+      status: certified
       path: lean/Arche/Drills/Items/DigitsToTheLeft.lean
       declaration: Arche.Drills.Items.DigitsToTheLeft.closest_number
-      scope: To be written.
+      scope: Two different integers have exactly one distance 1/5^v as the drill defines it. The distances of 8, 2, 32 and
+        132 from 7 are 1, 1/5, 1/25 and 1/125, so 132 is closer than each other option; the base five digits in the explanation
+        are right. This is about ordinary integers.
   - id: dev.nt.digits.expansion.digits-to-the-left/size-of-sum
     marks: {purpose: p-adic-size, capability: apply, about: [nt.padic.ultrametric, nt.digits.units], needs: [], world: p-adic
         integers, load: 2, belief: Sizes add up in a sum.}
@@ -213,16 +231,19 @@ piles:
       is that of $y$, which is not $0$, and $x + y$ has exactly one zero. In the product the zeros add up: $1 + 2 = 3$ zeros,
       and $3^3 = 27$.'
     lean:
-      status: open
+      status: certified
       path: lean/Arche/Drills/Items/DigitsToTheLeft.lean
       declaration: Arche.Drills.Items.DigitsToTheLeft.size_of_sum
-      scope: To be written.
+      scope: For all 3-adic integers x and y with the sizes 1/9 and 1/3, m = 3 is the only integer for which x + y has the
+        size 1/m, and n = 27 the only one for which xy has the size 1/n. Such x and y exist, every number other than 0 has
+        exactly one size, and the second digit of x + y is that of y. Numbers are systems of remainders modulo the powers
+        of the base, as the page defines them.
 - name: root
   title: Digit by digit
   show: 2
   place: after the theorem on simple roots
-  note: '*Choose once, then calculate.* The equation modulo the prime number decides how many solutions there are. If twice
-    the last digit is not divisible by the prime, every later digit is determined.'
+  note: '*Choose once, then calculate.* For a square root there may be a choice at the last digit. If twice this digit is
+    not divisible by the prime number, every later digit is determined.'
   items:
   - id: dev.nt.digits.expansion.digits-to-the-left/next-digits
     marks: {purpose: lift-a-root, capability: apply, about: [nt.digits.eg-seven], needs: [], world: p-adic integers, load: 2,
@@ -241,10 +262,12 @@ piles:
       a_2 \equiv -1$, so $50 + 350 a_2$ is divisible by $125$, and $2 + 14 a_2$ by $5$. This gives $a_2 = 2$. Indeed $57^2
       + 1 = 3250 = 26 \cdot 125$.
     lean:
-      status: open
+      status: certified
       path: lean/Arche/Drills/Items/DigitsToTheLeft.lean
       declaration: Arche.Drills.Items.DigitsToTheLeft.next_digits
-      scope: To be written.
+      scope: Exactly one 5-adic integer x with the last digit 2 satisfies x^2 = -1, and its next two digits are 1 and 2.
+        The two congruences of the explanation are proved for every integer in the place of the digit. Numbers are systems
+        of remainders modulo the powers of the base, as the page defines them.
   - id: dev.nt.digits.expansion.digits-to-the-left/how-many-roots
     marks: {purpose: lift-a-root, capability: recognise, about: [nt.digits.eg-seven, nt.digits.units], needs: [], world: p-adic
         integers, load: 2, belief: Every equation of degree two has two solutions.}
@@ -262,7 +285,9 @@ piles:
       way. For $x^2 = 3$ there is no possible last digit. For $5x = 3$ the number $5$ has an inverse, because it is not
       divisible by $7$, so there is exactly one solution, the fraction $\frac35$.
     lean:
-      status: open
+      status: certified
       path: lean/Arche/Drills/Items/DigitsToTheLeft.lean
       declaration: Arche.Drills.Items.DigitsToTheLeft.how_many_roots
-      scope: To be written.
+      scope: In the 7-adic integers x^2 = 2 has exactly two solutions, one with the last digit 3 and one with the last digit
+        4, x^2 = 3 has none, and 5x = 3 has exactly one. The squares modulo 7 are 0, 1, 2 and 4. Numbers are systems of
+        remainders modulo the powers of the base, as the page defines them.

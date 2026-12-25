@@ -7,8 +7,15 @@
   lean:
     path: lean/Arche/Developments/DigitsToTheLeft/Claim1.lean
     declaration: Arche.Developments.DigitsToTheLeft.Claim1.certificate
-    scope: To be written.
-    status: open
+    scope: In the 10-adic integers, as systems of remainders, the number with all digits 9 plus 1 is 0. A number satisfies 3x = 1 exactly if its last digit
+      is 7 and all others are 6, such a number exists, and no number satisfies 2x = 1. For every g >= 2 and every n the remainders of a sum and of a product
+      of two integers modulo g^n depend only on the remainders of the two integers. Nothing of the claim is left out.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
 - id: m2
   place: '"Conversely" after the box on units, and the margin note on 1/3'
   claim: Let p be a prime. For all integers a, b with b not divisible by p there is exactly one p-adic integer x with b x = a. For p = 5, b = 3, a = 1 the
@@ -16,8 +23,14 @@
   lean:
     path: lean/Arche/Developments/DigitsToTheLeft/Claim2.lean
     declaration: Arche.Developments.DigitsToTheLeft.Claim2.certificate
-    scope: To be written.
-    status: open
+    scope: For every prime p and all integers a, b with b not divisible by p there is exactly one p-adic integer x with bx = a, and its digits repeat from
+      some place on. For p = 5, b = 3, a = 1 the digits are 2, then 3, 1, 3, 1, ... at every place. Nothing of the claim is left out.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
 - id: m3
   place: '"A number that is its own square": pairs'
   claim: The map that sends a 10-adic integer to the pair of its systems of remainders modulo the powers of 2 and modulo the powers of 5 is a bijection
@@ -27,18 +40,32 @@
   lean:
     path: lean/Arche/Developments/DigitsToTheLeft/Claim3.lean
     declaration: Arche.Developments.DigitsToTheLeft.Claim3.certificate
-    scope: To be written.
-    status: open
+    scope: The map from the 10-adic integers to the pairs of a 2-adic and a 5-adic integer takes the remainders modulo 2^n and 5^n, is a bijection and respects
+      sums and products. There is exactly one e with e_n = 1 modulo 2^n and 0 modulo 5^n; it goes to (1, 0) and 1 - e to (0, 1), and their last five digits
+      are 90625 and 09376. The four squares are calculated. Nothing of the claim is left out.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
 - id: m4
   place: '"What is small here?"'
   claim: 'For p-adic integers x, y (p prime) with |x| = p^(-v), v the number of zeros at the right end, |0| = 0: |xy| = |x||y|, |x + y| <= max(|x|, |y|),
-    a finite sum of numbers of size at most eps has a size at most eps. |x - y| <= p^(-n) if and only if x and y have the same last n digits. The powers
-    p^n tend to 0. For p = 5 the sums 4 + 4*5 + ... + 4*5^(n-1) tend to -1.'
+    a sum of finitely many, at least one, numbers of size at most eps has a size at most eps. |x - y| <= p^(-n) if and only if x and y have the same last
+    n digits. The powers p^n tend to 0. For p = 5 the sums 4 + 4*5 + ... + 4*5^(n-1) tend to -1.'
   lean:
     path: lean/Arche/Developments/DigitsToTheLeft/Claim4.lean
     declaration: Arche.Developments.DigitsToTheLeft.Claim4.certificate
-    scope: To be written.
-    status: open
+    scope: For every prime p the size of a p-adic integer is defined by the number of zeros at the right end, and the rules for products, sums and finite
+      sums are proved. The distance of x and y is at most p^(-n) exactly if the last n digits are the same, the powers p^n tend to 0, and for p = 5 the
+      sums 4 + 4*5 + ... + 4*5^(n-1) tend to -1. For a sum without terms the bound eps must be >= 0; nothing else is added or left out.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
 - id: m5
   place: '"An equation that the fractions cannot solve"'
   claim: If r is an integer, n >= 1 and r^2 = 2 modulo 7^n, there is exactly one t in 0, ..., 6 with (r + 7^n t)^2 = 2 modulo 7^(n+1). The 7-adic integers
@@ -47,8 +74,15 @@
   lean:
     path: lean/Arche/Developments/DigitsToTheLeft/Claim5.lean
     declaration: Arche.Developments.DigitsToTheLeft.Claim5.certificate
-    scope: To be written.
-    status: open
+    scope: Every solution of r^2 = 2 modulo 7^n with n >= 1 is continued by exactly one t from 0 to 6. The 7-adic solutions of x^2 = 2 are exactly two different
+      numbers x and -x, with the five remainders of x and the last five digits of both, and no 7-adic integer has the square 3. Nothing of the claim is
+      left out.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
 - id: m6
   place: '"Two ways to fill the holes"'
   claim: No fraction x has x^2 = 2. For a sequence of integers c_0, c_1, ... with c_{n+1} = c_n modulo 7^{n+1} and c_n^2 = 2 modulo 7^{n+1} (such as 3,
@@ -58,17 +92,32 @@
   lean:
     path: lean/Arche/Developments/DigitsToTheLeft/Claim6.lean
     declaration: Arche.Developments.DigitsToTheLeft.Claim6.certificate
-    scope: To be written.
-    status: open
+    scope: No fraction has the square 2, and for every sequence c_n of the claim no fraction is its limit for the size at 7, while |c_n - c_m| <= 7^(-min(n,m)-1);
+      a sequence that begins with 3, 10, 108, 2166 exists. For every prime p each x in Q_p other than 0 becomes a p-adic integer after multiplication by
+      a power of p, and the remainders modulo p^n of a Cauchy sequence of integers are constant from some place on. Q_p is that of Mathlib, and its elements
+      of size at most 1 are identified with the systems of remainders. Nothing of the claim is left out.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
 - id: m7
   place: The table, the margin note on order
-  claim: There is no linear order on the ring Z_7 for which sums and products of positive elements are positive (no ordered ring structure), and -6 is a
-    square in Z_7. Different sequences of digits give different g-adic integers.
+  claim: There is no linear order on the ring Z_7 that is kept when a number is added and for which products of positive elements are positive, and -6 is
+    a square in Z_7. Different sequences of digits give different g-adic integers.
   lean:
     path: lean/Arche/Developments/DigitsToTheLeft/Claim7.lean
     declaration: Arche.Developments.DigitsToTheLeft.Claim7.certificate
-    scope: To be written.
-    status: open
+    scope: No linear order on the ring Z_7 is kept when a number is added and has positive products of positive numbers, and the same holds with <= and
+      >= 0; that adding a number keeps the order is part of what is meant by an ordered ring. The number -6 is a square in Z_7. For every g >= 2 different
+      sequences of digits give different g-adic integers. Other primes than 7 are not treated for the order.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
 - id: m8
   place: The problem "Which numbers are their own squares?"
   claim: Exactly four 10-adic integers x satisfy x^2 = x, namely 0, 1, e and 1 - e, where e = 1 modulo 2^n and 0 modulo 5^n for all n. For a prime p exactly
@@ -76,5 +125,11 @@
   lean:
     path: lean/Arche/Developments/DigitsToTheLeft/Claim8.lean
     declaration: Arche.Developments.DigitsToTheLeft.Claim8.certificate
-    scope: To be written.
-    status: open
+    scope: The 10-adic integers with x^2 = x are 0, 1, e and 1 - e for the e with e = 1 modulo 2^n and 0 modulo 5^n for all n, and they are exactly four.
+      For every prime p the p-adic solutions are 0 and 1, exactly two. Nothing of the claim is left out.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer

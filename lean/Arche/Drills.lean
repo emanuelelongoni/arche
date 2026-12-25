@@ -212,3 +212,4 @@ import Arche.Drills.Items.NinePlayers
 import Arche.Drills.Items.OneFuture
 import Arche.Drills.Items.EuclidWritesDown
 import Arche.Drills.Items.NameForEveryNumber
+import Arche.Drills.Items.DigitsToTheLeft

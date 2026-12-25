@@ -585,7 +585,7 @@ Surfaces, manifolds, knots and bundles.
 3. **How many crossings must be changed?** *(tangent)* 5 atoms.
    - *Needs, traced:* [What does colouring a diagram prove?](#knots)
 4. **Why have the two presentations of the trefoil the same group?** *(bridge)* 3 atoms.
-   - *Needs, traced:* [What is the largest group that obeys given relations?](groups.md#presentations) · [When are two presentations the same group?](groups.md#presentations) · [What does a set of elements generate?](groups.md#subgroups)
+   - *Needs, traced:* [What is the largest group that obeys given relations?](groups.md#presentations) · [When are two lists the same group?](groups.md#presentations) · [What does a set of elements generate?](groups.md#subgroups)
 
 ## Shapes in data, in dimension three, and after suspending
 

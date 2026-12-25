@@ -5,7 +5,7 @@ piles:
   show: 2
   place: after "respects the order"
   note: '*A map or a sentence.* To show that two structures are the same, one gives a bijection that respects every sign.
-    To show that they differ, one gives a sentence that only one of them satisfies.'
+    To show that they differ, it is enough to give a sentence that only one of them satisfies.'
   items:
   - id: dev.logic.sentences.symmetry.which-hand/which-shifts-respect
     marks: {purpose: isomorphism, capability: recognise, about: [logic.sentences.isomorphism], needs: [], world: the ordered
@@ -33,10 +33,12 @@ piles:
     explanation: The first, the fourth and the fifth move everything by the same amount, by $3$, by $-5$ and by $0$. The
       second turns the order round. The third respects the order, but it does not reach $1$.
     lean:
-      status: open
+      status: certified
       path: lean/Arche/Drills/Items/WhichHand.lean
       declaration: Arche.Drills.Items.WhichHand.which_shifts_respect
-      scope: To be written.
+      scope: 'All five maps: the first, fourth and fifth are automorphisms of the ordered integers, the other two are not.
+        Also proved: every shift is one, x to -x turns the order round, and x to 2x respects the order but does not reach
+        1.'
   - id: dev.logic.sentences.symmetry.which-hand/sentences-that-tell
     marks: {purpose: tell-apart, capability: apply, about: [logic.sentences.isomorphism], needs: [], world: two orders,
       load: 2, belief: Two structures that differ are told apart by every sentence.}
@@ -61,10 +63,12 @@ piles:
       is true only in $\mathbb{Q}$, and the fourth, which is its denial, only in $\mathbb{Z}$. Neither has a least element,
       and in both there is something larger than each element.
     lean:
-      status: open
+      status: certified
       path: lean/Arche/Drills/Items/WhichHand.lean
       declaration: Arche.Drills.Items.WhichHand.sentences_that_tell
-      scope: To be written.
+      scope: 'All four sentences, as formulas in the language of <, with their truth in the integers and in the fractions:
+        exactly the second and the fourth are true in only one of the two. Also proved: no integer lies between 0 and 1,
+        and the fourth sentence is the denial of the second in every set with a relation <.'
 - name: naming
   title: Say it with signs
   show: 1
@@ -97,10 +101,11 @@ piles:
       and one may take $z = 0$. The second formula is true for each $x$ except $0$, and the third for all $x$, since each
       real number has a third root. The last is true for $x \le 0$.
     lean:
-      status: open
+      status: certified
       path: lean/Arche/Drills/Items/WhichHand.lean
       declaration: Arche.Drills.Items.WhichHand.not_negative
-      scope: To be written.
+      scope: 'All five formulas over the real numbers with 0, 1, + and ·, with the set that each defines: x ≥ 0, x ≠ 0,
+        all numbers, x ≥ 0, x ≤ 0. So exactly the first and the fourth define the set of all x ≥ 0.'
 - name: symmetry
   title: Who can be named?
   show: 2
@@ -113,7 +118,8 @@ piles:
       needs: [], world: numbers with few signs, load: 2, belief: Zero is special in every structure in which it occurs.}
     form: choice
     many: true
-    question: In which of these structures is the number $0$ definable, without any other signs than those given?
+    question: In which of these structures can the number $0$ be defined, that is, is there a formula with one free variable
+      that is true for $0$ and for nothing else, with no other signs than $=$ and those given?
     options:
     - $\mathbb{Z}$ with $<$
     - $\mathbb{N}$ with $<$
@@ -134,17 +140,20 @@ piles:
       only $x$ with $x + x = x$. In $\mathbb{Q}$ with $\cdot$ it is the only $x$ with $x \cdot y = x$ for every $y$. In
       the first and the fourth structure $x \mapsto x + 1$ is a symmetry that moves $0$.
     lean:
-      status: open
+      status: certified
       path: lean/Arche/Drills/Items/WhichHand.lean
       declaration: Arche.Drills.Items.WhichHand.has_zero_a_name
-      scope: To be written.
+      scope: 'All five structures, with definable meaning defined by a formula in the given signs and =, without parameters:
+        0 is definable in the second, third and fifth and not in the first and fourth. The three formulas of the explanation
+        are proved to define 0, and x to x + 1 to be a symmetry of the other two structures.'
   - id: dev.logic.sentences.symmetry.which-hand/how-many-definable
     marks: {purpose: symmetry, capability: apply, about: [logic.sentences.invariant, logic.sentences.eg-symmetries, logic.sentences.definable],
-      needs: [], world: the ordered fractions, load: 3, belief: With more constants only finitely many single elements are
-        added.}
+      needs: [], world: the ordered fractions, load: 3, belief: 'With a constant for 0 only the set {0} and its complement
+        are added.'}
     form: numbers
-    question: Take the fractions $\mathbb{Q}$ with the relation $<$. How many subsets of $\mathbb{Q}$ are definable, if
-      the language has besides $<$ …
+    question: Take the fractions $\mathbb{Q}$ with the relation $<$. A subset is definable if it consists of the elements
+      for which some formula with one free variable is true. How many subsets are definable, if the language has besides
+      $<$ …
     rows:
     - no other sign?
     - a constant for $0$?
@@ -157,24 +166,28 @@ piles:
       a sign for $0$ a definable set contains all positive numbers or none, since $x \mapsto c x$ with $c > 0$ is a symmetry
       that fixes $0$, and likewise for the negative ones. So there are three pieces and $2^3$ sets. With $0$ and $1$ there
       are five pieces: $x < 0$, $0$, between, $1$, $x > 1$. A symmetry can stretch each of the three intervals alone. This
-      gives $2^5$ sets.'
+      gives $2^5$ sets. Each piece is definable, for example by $x < 0$.'
     lean:
-      status: open
+      status: certified
       path: lean/Arche/Drills/Items/WhichHand.lean
       declaration: Arche.Drills.Items.WhichHand.how_many_definable
-      scope: To be written.
+      scope: 'The three numbers 2, 8 and 32, for subsets of the fractions that are definable by a formula with < and =,
+        and constants for no number, for 0, or for 0 and 1. Also proved: the symmetries that the explanation names, and
+        that the definable sets are exactly the unions of the one, three or five pieces.'
 - name: too-many
   title: Two reasons
   show: 1
   place: after the pause on the set D
-  note: '*Move it or count it.* Something can fail to be definable because a symmetry moves it, or because there are more
-    sets than formulas. Ask first which symmetries there are.'
+  note: '*Move it or count it.* If a symmetry moves a set, no formula defines it. But a set can fail to be definable although
+    no symmetry moves it, for instance because there are more sets than formulas.'
   items:
   - id: dev.logic.sentences.symmetry.which-hand/why-some-set-has-no-name
     marks: {purpose: two-reasons, capability: explain, about: [logic.sentences.false-invariant, logic.sentences.definable],
       needs: [], world: the ordered natural numbers, load: 2, belief: What no symmetry moves can be defined.}
     form: choice
-    question: The natural numbers with $<$ have no symmetry except the identity. Which conclusion is right?
+    question: The natural numbers with $<$ have no symmetry except the identity. A set is definable if it consists of the
+      elements for which some formula with one free variable is true, and a number $n$ if $\lbrace n \rbrace$ is. Which
+      statement is right?
     options:
     - Every set of natural numbers is definable.
     - No infinite set of natural numbers is definable.
@@ -190,7 +203,9 @@ piles:
       formulas can be written in one list, and the sets of natural numbers cannot. So some set, necessarily an infinite
       one, is not definable, though no symmetry moves it.
     lean:
-      status: open
+      status: certified
       path: lean/Arche/Drills/Items/WhichHand.lean
       declaration: Arche.Drills.Items.WhichHand.why_some_set_has_no_name
-      scope: To be written.
+      scope: 'For the natural numbers with <: the identity is the only symmetry, every number is definable and some set
+        is not, and the three other options are false. Also proved: every finite set is definable, all formulas stand in
+        one list and the sets of numbers do not, and a set that is not definable is infinite.'

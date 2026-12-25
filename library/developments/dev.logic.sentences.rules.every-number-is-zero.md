@@ -40,7 +40,7 @@ For each sign there are rules of two kinds. How does one *prove* a statement wit
 | $\forall x \, \varphi$ | "let $x$ be arbitrary", and prove $\varphi$ | insert what you like for $x$ |
 | $\exists x \, \varphi$ | give an example | "there is one, call it $x$" |
 
-Then there are three more: what is assumed may be claimed; everything is equal to itself, and equals may be put in place of equals; and there is the proof by contradiction. Let $\bot$ stand for a statement that is always false. "Not $\varphi$" is the same as $\varphi \to \bot$. *If $\neg \, \varphi$ leads to $\bot$, one has $\varphi$.*
+Then there are three more: what is assumed may be claimed; everything is equal to itself, and equals may be put in place of equals, if no letter is caught by a quantifier; and there is the proof by contradiction. Let $\bot$ stand for a statement that is always false. "Not $\varphi$" is the same as $\varphi \to \bot$. *From $\Gamma, \neg \, \varphi \vdash \bot$ follows $\Gamma \vdash \varphi$.* In the same way each entry of the table can be written with its assumptions. To prove "if", for example: from $\Gamma, \varphi \vdash \psi$ follows $\Gamma \vdash \varphi \to \psi$.
 
 Most of these need no comment. For "every" and "some" we have to be exact.
 
@@ -64,7 +64,7 @@ So this is a proof: *a finite list of lines, each of which comes from earlier on
 
 ## A proof, checked line by line
 
-If somebody is awake at every hour, then at every hour somebody is awake. Let $R(x, y)$ say that $x$ is awake in the hour $y$, and let $\Gamma$ consist of the one formula $\exists x \, \forall y \; R(x, y)$. We abbreviate $\forall y \; R(x, y)$ by $\alpha$.
+If there is one person who is awake at every hour, then at every hour somebody is awake. Let $R(x, y)$ say that $x$ is awake in the hour $y$, and let $\Gamma$ consist of the one formula $\exists x \, \forall y \; R(x, y)$. We abbreviate $\forall y \; R(x, y)$ by $\alpha$.
 
 | | assumed | claimed | why |
 |:-:|:-:|:-:|---|
@@ -77,10 +77,10 @@ If somebody is awake at every hour, then at every hour somebody is awake. Let $R
 
 In words: "There is somebody who is always awake. Call them $x$. Take any hour $y$. Then $x$ is awake in it, so somebody is. As $y$ was arbitrary, this holds at every hour."
 
-In line 4 the condition is fulfilled. The letter $y$ is not free in $\alpha$, since there it stands under $\forall y$, and it does not occur free in $\Gamma$. In line 6 the assumption $\alpha$ has disappeared from the left side. It served only to give the unknown person a name.
+In line 4 the condition is fulfilled. The letter $y$ is not free in $\alpha$, since there it stands under $\forall y$, and it does not occur free in $\Gamma$. In line 6 the letter $x$ is free neither in $\Gamma$ nor in what is claimed, so "some" may be used, and the assumption $\alpha$ has disappeared from the left side. It served only to give the unknown person a name.
 
 :::pause
-[The other direction is false.](/read/dev.logic.sentences.quantifiers.always-awake) Try it all the same: from $\forall y \, \exists x \; R(x, y)$ one gets $\exists x \; R(x, y)$, and calls this person $x$. So now $R(x, y)$ is assumed. Which rule refuses to go on?
+[The other direction is false.](/read/dev.logic.sentences.quantifiers.always-awake) Try it all the same: from $\forall y \, \exists x \; R(x, y)$ one gets $\exists x \; R(x, y)$, and calls this person $x$. So now $R(x, y)$ is assumed. Which rule refuses the step to $\forall y \; R(x, y)$?
 +++
 The next step would be "as $y$ was arbitrary, $\forall y \; R(x, y)$". But now $y$ is free in the assumption $R(x, y)$. It is no longer arbitrary: $x$ has been chosen for *this* $y$.
 :::
@@ -91,22 +91,24 @@ The next step would be "as $y$ was arbitrary, $\forall y \; R(x, y)$". But now $
 In a proof one may pass from $\varphi$ to $\forall x \, \varphi$ at any place, whatever has been assumed.
 :::
 
-Let us enter the proof of the beginning in the books.
+Let us write the proof of the beginning with both halves.
 
 | | assumed | claimed | why |
 |:-:|:-:|:-:|---|
 | 1 | $x = 0$ | $x = 0$ | it is assumed |
 | 2 | $x = 0$ | $\forall x \; x = 0$ | "$x$ was arbitrary" |
 
-In line 2 the letter $x$ is free on the left side. So the rule forbids this step. *The wrong word is "arbitrary".* Something had been assumed about $x$, namely that it is zero. "Arbitrary" does not mean that one says so. It means that the letter does not stand on the left.
+In line 2 the letter $x$ is free on the left side. So the rule forbids this step. *The wrong word is "arbitrary".* Something had been assumed about $x$, namely that it is zero. "Arbitrary" does not mean that one says so. It means that the letter does not stand free on the left. (And at the end the assumption was forgotten altogether. It still stands there.)
 
-What would happen without the condition? From line 2 one gets $x = 0 \to \forall x \; x = 0$, now without any assumption. Here $x$ really is arbitrary, so one may insert $0$, and as $0 = 0$, every number is zero.
+What would happen without the condition? From line 2 one gets $x = 0 \to \forall x \; x = 0$, now without any assumption. Here $x$ really is arbitrary, so this holds for every $x$. Insert $0$ for the free $x$, and as $0 = 0$, every number is zero.
 
 ::drills arbitrary
 
 ## What the rules respect
 
 A list of rules is easily made. But why *these*? How do we know that nobody, with two hundred pages of allowed steps, will derive that every number is zero?
+
+(A structure always has at least one element.)
 
 :::atom logic.sentences.soundness | What is derivable is true
 Let $\varphi$ be derivable from $\Gamma$. Then for every structure and every assignment for which all formulas of $\Gamma$ are true, $\varphi$ is true as well.
@@ -122,42 +124,42 @@ Let all formulas of $\Gamma$ be true, for a structure $M$ and an assignment.
 
 *By contradiction.* Let $\Gamma, \neg \, \varphi \vdash \bot$ be correct. If $\varphi$ were false, all of $\Gamma, \neg \, \varphi$ would be true, and so $\bot$. But this is never true.
 
-*To prove "every".* Let $\Gamma \vdash \varphi$ be correct, and let $x$ not be free in $\Gamma$. Give $x$ another element $m$. The formulas of $\Gamma$ do not notice this, because [only what is free counts](/read/dev.logic.sentences.truth.square-is-two). They remain true, and so $\varphi$ is true for this $m$. This holds for every $m$, so $\forall x \, \varphi$ is true.
+*To prove "every".* Let $\Gamma \vdash \varphi$ be correct, and let $x$ not be free in $\Gamma$. Give $x$ any element $m$. The formulas of $\Gamma$ do not notice this, because [only what is free counts](/read/dev.logic.sentences.truth.square-is-two). They remain true, and so $\varphi$ is true for this $m$. This holds for every $m$, so $\forall x \, \varphi$ is true.
 
 *To use "some".* Let $\exists x \, \varphi$ be true. Then $\varphi$ is true if $x$ is given a suitable $m$. The formulas of $\Gamma$ do not notice the change, so all of $\Gamma, \varphi$ is true now, and hence $\chi$. And $\chi$ does not notice it either if we give $x$ its old value back.
 
-*To use "every" and to prove "some".* To insert the name $t$ is the same as to give the thing that it names, if no letter is caught. The other rules are read off from the definition of truth. $\blacksquare$
+*To use "every", to prove "some", and to put equals for equals.* [To insert the name $t$ is the same as to give the thing that it names](/read/dev.logic.sentences.truth.square-is-two), if no letter is caught. The other rules are read off from the definition of truth. $\blacksquare$
 
 :::pause
-At which place would the proof break down for the rule without its condition?
+At which place would the proof break down for the rule that proves "every", if its condition were left out?
 +++
 At "the formulas of $\Gamma$ do not notice this". If $x = 0$ belongs to $\Gamma$, it is true while $x$ is given $0$, and it becomes false as soon as $x$ is given something else. Then nothing is known about $\varphi$ any more.
 :::
 
-So the two conditions are no whim. They are just what the proof needs.
+So the conditions on free letters are no whim. They are just what the proof needs.
 
-Now we can answer. "Every number is zero" is false in the integers. So nobody will ever derive it without assumptions, with two pages or with two thousand. *One world in which a sentence is false refutes all proofs of it at once,* also those that nobody has written yet.
+Now we can answer. "Every number is zero" is false in the integers. So nobody will ever derive it without assumptions, nor from any that are true in the integers, with two pages or with two thousand. *One world in which a sentence is false refutes all proofs of it at once,* also those that nobody has written yet.
 
 ::drills one-world
 
 ## What no step changes
 
-Stand back for a moment. You have now seen the same thought three times.
+Stand back for a moment. The same thought occurs in many places. Here are three.
 
 | to show that … | give | to show that not, give |
 |---|---|---|
-| a sentence is derivable | a derivation | a world in which it is false |
+| a sentence is derivable without assumptions | a derivation | a world in which it is false |
 | a set [is definable](/read/dev.logic.sentences.symmetry.which-hand) | a formula | a symmetry that moves it |
-| one can reach a place | a way | something that no step changes |
+| one can reach a goal | a way | a property that no step loses |
 
-To show that something can be done, do it. To show that it cannot, one would have to look through infinitely many attempts. The way out is always the same: *find something that every single step respects*, that is there in the beginning, and that would have to be lost at the end. In a derivation it is the truth in a chosen structure. For formulas it is what a symmetry leaves alone. Such a thing is called an *invariant*. To find it is an art, and to use it is a proof by induction with a single line.
+To show that something can be done, do it. To show that it cannot, one would have to look through infinitely many attempts. One way out has served each time: *find a property that is there in the beginning, that no single step loses, and that the goal does not have.* In a derivation it is the truth in a chosen structure. For formulas it is that a symmetry leaves alone what they define. (It need not always exist. There are sets that have no formula although no symmetry moves them.) Such a thing is called an *invariant*. To find it is an art, and to use it is a proof by induction with a single line.
 
-Our theorem has a converse, and it is much deeper: *what is true in every structure in which $\Gamma$ is true can be derived from $\Gamma$.* The few rules that you have known for so long are enough. Nothing that follows escapes them. Kurt Gödel proved this in 1929, and we only report it here.
+Our theorem has a converse, and it is much deeper: *if $\varphi$ is true for every structure and every assignment for which all formulas of $\Gamma$ are true, then $\varphi$ can be derived from $\Gamma$.* The few rules that you have known for so long are enough. Nothing that follows escapes them. Kurt Gödel proved this in 1929, and we only report it here.
 
 So what is a proof? A list that can be checked without understanding, line by line, with two halves in each line. And yet nobody finds or enjoys a proof in this way. The rules say when a proof is *right*. They do not say why it is *good*.
 
 :::recall guess
-The word is "arbitrary". The letter $x$ stands in an assumption that is still open.
+The word is "arbitrary". The letter $x$ stands free in an assumption that is still open.
 :::
 
 :::write whole-proof proof | The rules respect the truth, with nothing in front of you
@@ -183,9 +185,9 @@ What would you take with you? Say it to yourself in a few words, and then compar
 +++
 - Each line of a proof stands under assumptions. Know at every moment which ones are open.
 - "Let $x$ be arbitrary" is a promise: no open assumption says anything about $x$.
-- "There is one, call it $x$" needs a new letter, and at the end this letter must have disappeared.
-- To show that something cannot be derived, look for a structure in which it is false.
-- To show that something can never be reached, look for what every step leaves unchanged.
+- "There is one, call it $x$" needs a letter about which nothing has been assumed, and the conclusion must not speak of this $x$.
+- To show that something cannot be derived, look for a structure in which it is false and all assumptions are true.
+- To show that a goal can never be reached, look for a property that the beginning has, that no step loses, and that the goal does not have.
 :::
 
 ## Problems
@@ -197,7 +199,7 @@ In a village there is said to be a barber who shaves exactly those people of the
 
 1. Write this as a sentence, with $R(x, y)$ for "$x$ shaves $y$".
 2. Prove that it is false in every structure, whatever $R$ means. Which rules do you use?
-3. Let $\varphi_0, \varphi_1, \varphi_2, \dots$ be formulas with one free variable, and let $D$ be the set of all numbers $n$ for which $\varphi_n$ is false for $n$. Show with the second part that none of these formulas defines $D$.
+3. Let $\varphi_0, \varphi_1, \varphi_2, \dots$ be formulas about the natural numbers, each with one free variable, and let $D$ be the set of all numbers $n$ for which $\varphi_n$ is false for $n$. Show with the second part that none of these formulas defines $D$.
 +++ hint
 What about the barber?
 +++ hint
@@ -205,9 +207,9 @@ For the third part let $R(k, n)$ say that $\varphi_k$ is true for $n$.
 +++
 1. $\exists x \, \forall y \; \bigl( (R(x, y) \to \neg \, R(y, y)) \land (\neg \, R(y, y) \to R(x, y)) \bigr)$.
 
-2. Suppose that there is such an $x$, and call it $x$ (*use "some"*). What holds for every $y$ holds for $x$ too (*use "every"*, with $x$ for $y$): $R(x, x)$ implies $\neg \, R(x, x)$, and $\neg \, R(x, x)$ implies $R(x, x)$. If $R(x, x)$, then $\neg \, R(x, x)$, which is a contradiction. So $\neg \, R(x, x)$ (*to prove "if"*, since "not" is "if … then $\bot$"). But then $R(x, x)$, a contradiction again. So there is no such $x$. No village has such a barber.
+2. Suppose that there is such an $x$, and call it $x$ (*use "some"*). What holds for every $y$ holds for $x$ too (*use "every"*, with $x$ for $y$): $R(x, x)$ implies $\neg \, R(x, x)$, and $\neg \, R(x, x)$ implies $R(x, x)$. If $R(x, x)$, then $\neg \, R(x, x)$, which is a contradiction. So $\neg \, R(x, x)$ (*to prove "if"*, since "not" is "if … then $\bot$"). But then $R(x, x)$, a contradiction again. So there is no such $x$. (On the way one has also *used "and"* and *used "if"*.) No village has such a barber.
 
-3. If $\varphi_k$ defined $D$, then for every $n$: $\varphi_k$ is true for $n$ exactly if $\varphi_n$ is false for $n$. That is, $R(k, n)$ holds exactly if $\neg \, R(n, n)$. So $k$ would be a barber among the numbers. There is none. It is the thought by which [some sets have no name](/read/dev.logic.sentences.symmetry.which-hand), and it does not even need that the list contains all formulas.
+3. If $\varphi_k$ defined $D$, then for every $n$: $\varphi_k$ is true for $n$ exactly if $\varphi_n$ is false for $n$. That is, $R(k, n)$ holds exactly if $\neg \, R(n, n)$. So $k$ would be a barber among the numbers. There is none. This is the argument that showed that [some sets have no name](/read/dev.logic.sentences.symmetry.which-hand), and it does not even need that the list contains all formulas.
 :::
 
 :::write three-letters proof | Four rules for three letters

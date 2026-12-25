@@ -5,7 +5,8 @@ piles:
   show: 2
   place: after "no idea of what it is about"
   note: '*Look at the left half.* An assumption is opened by "assume" or by "call it $x$". It is closed when the proof has
-    used it up: at the "so, if …, then", at the end of a case, or at the contradiction.'
+    used it up: at the "so, if …, then", at the end of a case, at the contradiction, or when a claim is reached that no
+    longer speaks of this $x$.'
   items:
   - id: dev.logic.sentences.rules.every-number-is-zero/what-is-still-assumed
     marks: {purpose: open-assumptions, capability: recognise, about: [logic.sentences.rules], needs: [], world: a proof
@@ -31,10 +32,13 @@ piles:
     explanation: 'The assumption is opened in line 1 and is still open in lines 3 and 4. Line 5 closes it: what was assumed
       now stands before the "then". So in line 6 nothing is assumed about $n$, and the step to "every" is allowed.'
     lean:
-      status: open
+      status: certified
       path: lean/Arche/Drills/Items/EveryNumberIsZero.lean
       declaration: Arche.Drills.Items.EveryNumberIsZero.what_is_still_assumed
-      scope: To be written.
+      scope: The six lines are written as derivable lines Γ ⊢ φ in the language of + and ·, with one rule of calculation
+        as a known sentence and 2k written as k + k. That n is even stands among the open assumptions in lines 3 and 4 and
+        not in lines 5 and 6, and without it lines 3 and 4 cannot be derived. That these lines render the words of the proof
+        is left to judgement.
   - id: dev.logic.sentences.rules.every-number-is-zero/which-rule-is-it
     marks: {purpose: name-rule, capability: explain, about: [logic.sentences.rules], needs: [], world: existence without
         an example, load: 2, belief: Whoever proves that something exists has given an example.}
@@ -53,13 +57,15 @@ piles:
     - Which are the two cases?
     answer: 1
     explanation: The denial of the claim was assumed and led to something impossible. So the claim holds, by contradiction.
-      No example has been given, so it is not the rule that proves "some" by an example. Nothing was used of an $x$ that
-      was known to exist, and no two cases were distinguished.
+      No example has been given, so it is not the rule that proves "some" by an example. It was not known before that there
+      is such a number, so none could be called $x$, and no two cases were distinguished.
     lean:
-      status: open
+      status: certified
       path: lean/Arche/Drills/Items/EveryNumberIsZero.lean
       declaration: Arche.Drills.Items.EveryNumberIsZero.which_rule_is_it
-      scope: To be written.
+      scope: 'For every language, set of assumptions and formula φ other than ⊥: the step from "the denial of ∃x φ leads
+        to ⊥" to "∃x φ" is a step by contradiction and by none of the three other rules. Also proved: a sentence ∃x φ that
+        is derivable although no φ[t/x] is. That the quoted text has this form is left to judgement.'
 - name: arbitrary
   title: Is it still arbitrary?
   show: 2
@@ -73,8 +79,9 @@ piles:
         about it.}
     form: choice
     many: true
-    question: In each case the line on the left has been derived. For which is the step on the right allowed by the rule
-      for proving "every"?
+    question: $\Gamma \vdash \varphi$ means that $\varphi$ has been reached from the assumptions $\Gamma$, where known sentences
+      about numbers may be used. Let $R$ be a relation symbol. Suppose that in each case the line on the left has been reached.
+      For which is the step on the right allowed by the rule for proving "every"?
     options:
     - $x < 1 \vdash x < 2$, so $x < 1 \vdash \forall x \; x < 2$
     - $y = 0 \vdash x + y = x$, so $y = 0 \vdash \forall x \; x + y = x$
@@ -91,10 +98,14 @@ piles:
     explanation: In the second line $x$ is not free on the left. In the fourth $x$ occurs there only under $\forall x$,
       so it is bound. In the first and in the third $x$ is free in an assumption.
     lean:
-      status: open
+      status: certified
       path: lean/Arche/Drills/Items/EveryNumberIsZero.lean
       declaration: Arche.Drills.Items.EveryNumberIsZero.may_one_generalise
-      scope: To be written.
+      scope: 'The condition "x is not free in an assumption" for all four options: it holds for the second and fourth and
+        fails for the first and third. Also proved: the lines on the left can be derived, the first two with a known fact
+        about numbers (x < 1 implies x < 2 for every x, and x + 0 = x for every x) as a further assumption without free
+        variables; the lines on the right of the second and fourth are then derivable, and those of the first and third
+        are not.'
   - id: dev.logic.sentences.rules.every-number-is-zero/where-is-the-fault
     marks: {purpose: side-condition, capability: apply, about: [logic.sentences.rules, logic.sentences.false-generalise],
       needs: [], world: a wrong proof, load: 1, belief: A letter that was chosen freely is arbitrary.}
@@ -115,10 +126,12 @@ piles:
     explanation: 'Lines 1 to 3 are correct: there is an even integer, one may give it a name, and it is even. By this very
       name something has been assumed about $x$. So in line 4 it is not arbitrary.'
     lean:
-      status: open
+      status: certified
       path: lean/Arche/Drills/Items/EveryNumberIsZero.lean
       declaration: Arche.Drills.Items.EveryNumberIsZero.where_is_the_fault
-      scope: To be written.
+      scope: Lines 1 to 3 are derivable, with the rule that allows the name x; in line 4 x is free in the assumption that
+        x is even, and the line is not derivable in any way. The claim is false in the integers. That the formal lines render
+        the words is left to judgement.
 - name: one-world
   title: A derivation or a world
   show: 2
@@ -133,36 +146,42 @@ piles:
     many: true
     question: Which of these sentences are derivable without assumptions? ($P$ and $Q$ are relation symbols with one place.)
     options:
-    - $\bigl( \exists x \, P(x) \land \exists x \, Q(x) \bigr) \to \exists x \, (P(x) \land Q(x))$
+    - $\exists x \, (P(x) \to Q(x)) \to \bigl( \exists x \, P(x) \to \exists x \, Q(x) \bigr)$
     - $\exists x \, (P(x) \land Q(x)) \to \bigl( \exists x \, P(x) \land \exists x \, Q(x) \bigr)$
-    - $\forall x \, (P(x) \lor Q(x)) \to \bigl( \forall x \, P(x) \lor \forall x \, Q(x) \bigr)$
+    - $\bigl( \forall x \, P(x) \to \forall x \, Q(x) \bigr) \to \forall x \, (P(x) \to Q(x))$
     - $\forall x \, (P(x) \land Q(x)) \to \bigl( \forall x \, P(x) \land \forall x \, Q(x) \bigr)$
     notes:
-    - Must it be the same element?
+    - What if $P(x)$ is false for the $x$ that is found?
     - ''
-    - Think of "even" and "odd".
+    - What if not everything has $P$?
     - ''
     answer:
     - 1
     - 3
-    explanation: 'Take the elements $0$ and $1$, let $P$ be true only for $0$ and $Q$ only for $1$. Then the first and the
-      third are false, so there is no derivation. For the second: let $x$ have both properties, then there is one with $P$
-      and one with $Q$. For the fourth: let $x$ be arbitrary. By the first part it has both, so it has $P$, and it has $Q$.'
+    explanation: 'Take the elements $0$ and $1$, let $P$ be true only for $0$ and $Q$ for none. Then the first and the third
+      are false, so there is no derivation. In the first, $1$ satisfies $P(x) \to Q(x)$, because $P(1)$ is false. So what
+      stands before the arrow is true, but $0$ has $P$, and nothing has $Q$. In the third, not all have $P$, so what stands
+      before the arrow is true, and $P(0) \to Q(0)$ is false. For the second: let $x$ have both properties, then there is
+      one with $P$ and one with $Q$. For the fourth: let $x$ be arbitrary. By what stands before the arrow it has both,
+      so it has $P$, and it has $Q$.'
     lean:
-      status: open
+      status: certified
       path: lean/Arche/Drills/Items/EveryNumberIsZero.lean
       declaration: Arche.Drills.Items.EveryNumberIsZero.which_can_be_derived
-      scope: To be written.
+      scope: 'All four sentences: derivations of the second and the fourth without assumptions, and none for the first and
+        the third, because both are false in the structure of the explanation, with the elements 0 and 1, where P is true
+        only for 0 and Q for none. The reasons that the explanation gives for this are proved too.'
   - id: dev.logic.sentences.rules.every-number-is-zero/what-a-world-shows
     marks: {purpose: derivable-or-world, capability: explain, about: [logic.sentences.soundness], needs: [], world: two
         structures, load: 2, belief: A sentence or its denial can always be derived.}
     form: choice
     many: true
-    question: A sentence $\varphi$ is true in the integers and false in the clock with five hours. What follows?
+    question: A sentence $\varphi$ is true in the integers and false in the clock with the hours $0, \dots, 4$, where one
+      adds and takes the remainder on division by $5$. What follows?
     options:
     - $\varphi$ is not derivable without assumptions.
     - $\neg \, \varphi$ is not derivable without assumptions.
-    - $\varphi$ or $\neg \, \varphi$ is derivable without assumptions.
+    - At least one of the two sentences $\varphi$ and $\neg \, \varphi$ is derivable without assumptions.
     - $\varphi$ is false in every finite structure.
     notes:
     - ''
@@ -173,10 +192,13 @@ piles:
     - 0
     - 1
     explanation: What is derivable without assumptions is true in every structure. $\varphi$ is false in one, and $\neg
-      \, \varphi$ is false in the other. So neither has a derivation. That it is true in the integers does not help it to
-      one, and nothing at all is said about other structures.
+      \, \varphi$ is false in the other. So neither has a derivation. That it is true in the integers does not give it a
+      derivation, and nothing at all is said about other structures.
     lean:
-      status: open
+      status: certified
       path: lean/Arche/Drills/Items/EveryNumberIsZero.lean
       declaration: Arche.Drills.Items.EveryNumberIsZero.what_a_world_shows
-      scope: To be written.
+      scope: 'For every language and any two structures, one in which the sentence φ is true and one in which it is false:
+        neither φ nor its denial is derivable without assumptions, so the third option is false. That the fourth does not
+        follow is shown by the sentence "not every element is twice something", true in the integers, false in the clock
+        with five hours and true in the clock with two.'

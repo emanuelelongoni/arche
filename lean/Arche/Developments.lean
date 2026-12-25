@@ -1623,3 +1623,17 @@ import Arche.Developments.ComputerMisses.Claim3
 import Arche.Developments.ComputerMisses.Claim4
 import Arche.Developments.ComputerMisses.Claim5
 import Arche.Developments.ComputerMisses.Claim6
+import Arche.Developments.WhichHand.Claim1
+import Arche.Developments.WhichHand.Claim2
+import Arche.Developments.WhichHand.Claim3
+import Arche.Developments.WhichHand.Claim4
+import Arche.Developments.WhichHand.Claim5
+import Arche.Developments.WhichHand.Claim6
+import Arche.Developments.WhichHand.Claim7
+import Arche.Developments.WhichHand.Claim8
+import Arche.Developments.EveryNumberIsZero.Claim1
+import Arche.Developments.EveryNumberIsZero.Claim2
+import Arche.Developments.EveryNumberIsZero.Claim3
+import Arche.Developments.EveryNumberIsZero.Claim4
+import Arche.Developments.EveryNumberIsZero.Claim5
+import Arche.Developments.EveryNumberIsZero.Claim6

@@ -7,8 +7,15 @@
   lean:
     path: lean/Arche/Developments/EveryNumberIsZero/Claim1.lean
     declaration: Arche.Developments.EveryNumberIsZero.Claim1.certificate
-    scope: To be written.
-    status: open
+    scope: Derivations are finite lists of lines in which each line comes from earlier ones by a named rule, with all rules of the atom and their conditions on the
+      letters, and this is shown to agree with the inductive definition used for the atoms. Each of the six lines comes by the named rule from the lines named in
+      the table, the conditions of the lines 2, 3, 4 and 6 hold, the list is a derivation, and so ∀y∃x R(x,y) is derivable from ∃x∀y R(x,y).
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
 - id: m2
   place: '"Which word is wrong?"'
   claim: >-
@@ -17,8 +24,15 @@
   lean:
     path: lean/Arche/Developments/EveryNumberIsZero/Claim2.lean
     declaration: Arche.Developments.EveryNumberIsZero.Claim2.certificate
-    scope: To be written.
-    status: open
+    scope: 'In the language with the constant 0 alone: x is free in the assumption x = 0; the line x = 0 ⊢ x = 0 is derivable and correct in the integers, and x =
+      0 ⊢ ∀x x = 0 is not correct there. If the condition on the assumptions is left out of the rule to prove "every", then ∀x x = 0 is derivable without assumptions,
+      through x = 0 → ∀x x = 0 as in the text; with the rules as they are, neither line 2 nor ∀x x = 0 without assumptions is derivable.'
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
 - id: m3
   place: '"What the rules respect"'
   claim: >-
@@ -27,8 +41,16 @@
   lean:
     path: lean/Arche/Developments/EveryNumberIsZero/Claim3.lean
     declaration: Arche.Developments.EveryNumberIsZero.Claim3.certificate
-    scope: To be written.
-    status: open
+    scope: For every language and every structure on a non-empty set each rule leads from correct lines to a correct line, hence every line of a derivation is correct,
+      and what is derivable from Γ is true for every assignment for which Γ is true. A sentence that is false in one structure is not derivable without assumptions;
+      in particular ∀x x = 0 (for the language with 0 alone, and ∀x x = c for every constant c of every language) and ⊥ are not. Gödel's converse, which the text
+      only reports, is not covered.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
 - id: m4
   place: The whole proof
   claim: >-
@@ -36,8 +58,15 @@
   lean:
     path: lean/Arche/Developments/EveryNumberIsZero/Claim4.lean
     declaration: Arche.Developments.EveryNumberIsZero.Claim4.certificate
-    scope: To be written.
-    status: open
+    scope: 'For a fixed structure on a non-empty set, in every language: the rules to prove "every" and to use "some" lead from correct lines to correct lines under
+      their conditions on the letters. That the other rules do so too, which part 3 supposes, is proved as well; so every line of a derivation is correct, and ⊥ is
+      not derivable without assumptions.'
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
 - id: m5
   place: The problem "The barber"
   claim: >-
@@ -46,8 +75,16 @@
   lean:
     path: lean/Arche/Developments/EveryNumberIsZero/Claim5.lean
     declaration: Arche.Developments.EveryNumberIsZero.Claim5.certificate
-    scope: To be written.
-    status: open
+    scope: The formula of part 1 is a sentence and says that somebody shaves exactly those who do not shave themselves; it is false in every structure, and its denial
+      is derivable without assumptions by the rules of the reading. For every sequence of sets A_k of natural numbers the set of all n with n not in A_n is none of
+      the A_k; likewise, for formulas φ_n with at most one free variable in any structure on the natural numbers, no φ_k defines the set of all n for which φ_n is
+      false.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
 - id: m6
   place: The problem "Four rules for three letters"
   claim: >-
@@ -55,5 +92,12 @@
   lean:
     path: lean/Arche/Developments/EveryNumberIsZero/Claim6.lean
     declaration: Arche.Developments.EveryNumberIsZero.Claim6.certificate
-    scope: To be written.
-    status: open
+    scope: 'For words as lists of the letters M, I and U with the four rules: MUI is obtained from MI by the three steps of the text, no step leads from a word whose
+      number of I is not divisible by 3 to one where it is, so this holds for every word obtained from MI, and MU is not obtained. The rule of doubling is stated
+      for words that begin with their first M; it is proved that every word obtained from MI begins with M and has no other M.'
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer

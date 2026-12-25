@@ -349,6 +349,7 @@ import Arche.Drills.Items.Brackets
 import Arche.Drills.Items.TheGenerousBank
 import Arche.Drills.Items.HatsInALine
 import Arche.Drills.Claims.Maps
+import Arche.Drills.Claims.Sentences
 import Arche.Drills.Items.TwelvePlaces
 import Arche.Drills.Items.OneNumber
 import Arche.Drills.Items.FourCards
@@ -364,3 +365,5 @@ import Arche.Drills.Items.RuleForEveryone
 import Arche.Drills.Items.DoublingForEver
 import Arche.Drills.Items.TwoCameras
 import Arche.Drills.Items.ComputerMisses
+import Arche.Drills.Items.WhichHand
+import Arche.Drills.Items.EveryNumberIsZero

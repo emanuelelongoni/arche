@@ -1,0 +1,54 @@
+id: x.fld.reach.small-angles.solution
+kind: solution
+cluster: fld-reach
+status: draft
+title: The number three decides
+gist: Angles that can be drawn are closed under sums, differences and halves, 3 degrees come from the pentagon,
+  and 1 degree would give 20 degrees.
+body: |-
+  *The answer*
+
+  (a) Only $3°$. (b) For the multiples of $3$.
+
+  *The argument*
+
+  *Step 1.* If $\alpha$ and $\beta$ can be drawn, then so can $\alpha+\beta$, $\alpha-\beta$ and $\frac\alpha2$. By [[fld.draw.arithmetic]] the numbers that can be constructed form a field that contains the square roots of its nonnegative elements. So with $\cos\alpha$ it contains $\sin\alpha=\pm\sqrt{1-\cos^2\alpha}$. Now use $\cos(\alpha\pm\beta)=\cos\alpha\cos\beta\mp\sin\alpha\sin\beta$ and $\cos\frac\alpha2=\pm\sqrt{\frac{1+\cos\alpha}2}$.
+
+  *Step 2.* The angle $3°$ can be drawn, and $1°$ and $10°$ cannot. We have $\cos60°=\frac12$, and $72°$ can be drawn by [[x.geo.constructions.pentagon]]. So $12°=72°-60°$ can be drawn, and so can its half and its quarter, $6°$ and $3°$. If $1°$ or $10°$ could be drawn, then so could the multiple $20°$. This is false by [[geo.constructions.false-trisect.witness]].
+
+  *Step 3.* The angle of $n$ degrees can be drawn if and only if $3$ divides $n$. If $3$ divides $n$, it is a multiple of $3°$. If $3$ does not divide $n$, there are whole numbers $u$ and $v$ with $un+3v=1$. If $n°$ could be drawn, then so could $u\cdot n°+v\cdot3°=1°$, which is false. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+solves: x.fld.reach.small-angles
+requires:
+- atom: fld.draw.arithmetic
+  capability: apply
+  reason: The formulas for sums and halves of angles need only a field with square roots.
+- atom: geo.constructions.false-trisect.witness
+  capability: apply
+  reason: The angle of 20 degrees cannot be drawn.
+- atom: x.geo.constructions.pentagon
+  capability: apply
+  reason: The cosine of 72 degrees is found by one circle.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: If $\alpha$ and $\beta$ can be drawn, then so can $\alpha+\beta$, $\alpha-\beta$ and $\frac\alpha2$.
+  title: Calculating with angles
+- id: s2
+  output: The angle $3°$ can be drawn, and $1°$ and $10°$ cannot.
+  title: The three angles
+  after:
+  - s1
+- id: s3
+  output: The angle of $n$ degrees can be drawn if and only if $3$ divides $n$.
+  title: All whole numbers
+  after:
+  - s1
+  - s2

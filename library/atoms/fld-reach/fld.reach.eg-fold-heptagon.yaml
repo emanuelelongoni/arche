@@ -1,0 +1,45 @@
+id: fld.reach.eg-fold-heptagon
+kind: example
+cluster: fld-reach
+status: draft
+title: The heptagon in one crease
+gist: A fold that brings two points with whole coordinates onto two lines of the squared paper has the slope that
+  the heptagon needs.
+body: |-
+  *The equation*
+
+  Let $\zeta=e^{2\pi i/7}$ and $t=\zeta+\zeta^{-1}=2\cos\frac{2\pi}7$. Then $t^2=\zeta^2+\zeta^{-2}+2$ and $t^3=\zeta^3+\zeta^{-3}+3t$. The sum of all powers $1,\zeta,\dots,\zeta^6$ is $0$. So
+  $$t^3+t^2-2t-1=0 .$$
+  The other two roots are $2\cos\frac{4\pi}7$ and $2\cos\frac{6\pi}7$, by the same calculation. A rational root would be $1$ or $-1$, and the values there are $-1$ and $1$. So $t$ has degree $3$, and by [[fld.draw.required]] ruler and compass cannot draw the regular heptagon.
+
+  *The fold*
+
+  By [[geo.constructions.origami]] with $a=1$, $b=-2$, $c=-1$ one folds so that the point $(1,1)$ comes onto the line $y=-1$ and the point $(-1,-2)$ onto the line $x=1$. There are exactly three creases,
+  $$y=tx-t-t^2\qquad\text{with }t=1.2469\ldots,\ t=-0.4450\ldots,\ t=-1.8019\ldots$$
+  Only one of them rises from left to right, and its slope is $2\cos\frac{2\pi}7$.
+
+  *Check*
+
+  The crease with the slope $t$ takes $(1,1)$ to $(1+2t,-1)$. The midpoint $(1+t,0)$ lies on the crease, since $t(1+t)-t-t^2=0$, and the vector $(2t,-2)$ is perpendicular to $(1,t)$. It takes $(-1,-2)$ to a point $(1,y_1)$. The vector $(2,y_1+2)$ is perpendicular to $(1,t)$ for $y_1=-2-\frac2t$. The midpoint $\left(0,-2-\frac1t\right)$ lies on the crease if $t+t^2=2+\frac1t$, and this is the cubic equation.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: geo.constructions.origami
+  capability: apply
+  reason: The slopes of the creases are the roots of a cubic.
+- atom: fld.draw.required
+  capability: apply
+  reason: The degree of a number that can be drawn is a power of 2.
+relations:
+- relation: illuminates
+  target: geo.constructions.origami
+  reason: The cubic of the regular heptagon.
+parts:
+- id: the-equation
+  title: The equation
+- id: the-fold
+  title: The fold
+- id: check
+  title: Check

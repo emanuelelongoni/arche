@@ -1,0 +1,43 @@
+id: x.fld.reach.three-curves.solution
+kind: solution
+cluster: fld-reach
+status: draft
+title: Two subtractions and one that gives nothing
+gist: Two parabolas with parallel axes behave as two circles do, and two parabolas with perpendicular axes meet
+  at the cube root of 2.
+body: |-
+  *The answer*
+
+  (a) $\left(\frac{1+\sqrt7}4,\frac{1-\sqrt7}4\right)$ and $\left(\frac{1-\sqrt7}4,\frac{1+\sqrt7}4\right)$, so $\sqrt7$. (b) See the second step. (c) $(0,0)$ and $(\sqrt[3]2,\sqrt[3]4)$. No multiple of one equation can be subtracted from the other so that both squares vanish.
+
+  *The argument*
+
+  *Step 1.* The two circles meet in the points of the answer. The second equation is $x^2+y^2-2x-2y=0$. Subtract it from the first one to get $2x+2y=1$, so $y=\frac12-x$. Insert this into $x^2+y^2=1$. The result is $8x^2-4x-3=0$, so $x=\frac{1\pm\sqrt7}4$ and $y=\frac{1\mp\sqrt7}4$. Conversely, these two points lie on the line and on the first circle, so they lie on both circles.
+
+  *Step 2.* For two parabolas as in (b) one square root is enough. Subtract the equations to get $(a-a')x^2+(b-b')x+(c-c')=0$ for the first coordinate of a common point. Not all three coefficients are $0$. If $a\ne a'$, this is a quadratic equation over $F$ with a real solution, so $x$ lies in $F(\sqrt d)$, where $d\ge0$ is its discriminant. If $a=a'$, then $b\ne b'$, because otherwise there would be no common point, and $x\in F$. In both cases $y=ax^2+bx+c$ lies in the same field.
+
+  *Step 3.* The parabolas in (c) meet in $(0,0)$ and $(\sqrt[3]2,\sqrt[3]4)$. Insert $y=x^2$ into $y^2=2x$ to get $x^4=2x$. So $x=0$ or $x^3=2$. One equation contains the square $x^2$ and the other one the square $y^2$. So every combination of the two in which a square vanishes keeps the other one. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+solves: x.fld.reach.three-curves
+requires:
+- atom: fld.reach.one-root
+  capability: apply
+  reason: One quadratic equation needs one square root.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The two circles meet in the points of the answer.
+  title: The two circles
+- id: s2
+  output: For two parabolas as in (b) one square root is enough.
+  title: Parallel axes
+- id: s3
+  output: The parabolas in (c) meet in $(0,0)$ and $(\sqrt[3]2,\sqrt[3]4)$.
+  title: Perpendicular axes

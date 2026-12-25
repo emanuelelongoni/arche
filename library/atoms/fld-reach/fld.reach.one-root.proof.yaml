@@ -1,0 +1,47 @@
+id: fld.reach.one-root.proof
+kind: proof
+cluster: fld-reach
+status: draft
+title: Subtract two circles
+gist: The difference of the equations of two circles is the equation of a line, and a line meets a circle where
+  a quadratic equation holds.
+body: |-
+  *The argument*
+
+  *Step 1.* For two lines the coordinates of $p$ lie in $F$. Two different lines with a common point are not parallel, so this is [[fld.draw.cross]].
+
+  *Step 2.* For a line and a circle the claim holds. If the line is not vertical, it has an equation $y=mx+r$ with $m,r\in F$. Insert this into the equation $x^2+y^2+ax+by+c=0$ of the circle. The result is $Ax^2+Bx+C=0$ with $A=1+m^2$ and $B,C\in F$. Here $A\ne0$. Let $d=B^2-4AC\in F$. For the first coordinate $x$ of $p$ we have $(2Ax+B)^2=d$. So $d\ge0$, and $x$ lies in $F(\sqrt d)$. Then $y=mx+r$ lies there too. If the line is vertical, $x$ is a number in $F$, and $y$ satisfies a quadratic equation with the leading coefficient $1$. The same calculation applies.
+
+  *Step 3.* For two circles the claim holds. Subtract the equations $x^2+y^2+ax+by+c=0$ and $x^2+y^2+a'x+b'y+c'=0$. The point $p$ satisfies
+  $$(a-a')x+(b-b')y+(c-c')=0 .$$
+  If $a=a'$ and $b=b'$, then also $c=c'$, because $p$ exists. Then the circles are equal, which was excluded. So this is the equation of a line over $F$. The point $p$ lies on it and on the first circle. Use the second step. $\blacksquare$
+
+  *Remarks*
+
+  Two equations of degree $2$ in two unknowns can lead to an equation of degree $4$. Here this does not happen, because all circles begin with the same terms $x^2+y^2$.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: fld.reach.one-root
+requires:
+- atom: fld.draw.cross
+  capability: apply
+  reason: Two lines meet in a point with coordinates in the field.
+parts:
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: For two lines the coordinates of $p$ lie in $F$.
+  title: Two lines
+- id: s2
+  output: For a line and a circle the claim holds.
+  title: A line and a circle
+- id: s3
+  output: For two circles the claim holds.
+  title: Two circles
+  after:
+  - s2

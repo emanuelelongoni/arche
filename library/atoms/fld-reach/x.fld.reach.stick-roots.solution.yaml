@@ -1,0 +1,55 @@
+id: x.fld.reach.stick-roots.solution
+kind: solution
+cluster: fld-reach
+status: draft
+title: Write the number as a sum of two squares
+gist: The first number has a conjugate that is not real, and the other two are found by writing a number as a sum
+  of two squares.
+body: |-
+  *The answer*
+
+  (a) See the first step. (b) The first one does not, and the second one does. (c) We have $10+2\sqrt5=(1+\sqrt5)^2+2^2$.
+
+  *The argument*
+
+  *Step 1.* The set $F$ is a field with $\sqrt{a^2+b^2}\in F$ for $a,b\in F$. The rational points contain the five points of [[geo.constructions.coordinates]], and all free choices can be made among them. So $F$ is a field, and a point can be found if and only if both coordinates lie in $F$. Let $a,b\in F$ and $r=\sqrt{a^2+b^2}$. For $a=0$ we have $r=\pm b$. For $a\ne0$ the stick marks the point $\left(\frac ar,\frac br\right)$ on the line through $(0,0)$ and $(a,b)$. So $\frac ar\in F$ and $r\in F$.
+
+  *Step 2.* We have $\sqrt{1+\sqrt2}\notin F$ and $\sqrt{2+\sqrt2}\in F$. The number $z=\sqrt{1+\sqrt2}$ is a root of $X^4-2X^2-1$. This polynomial has the root $\sqrt{1-\sqrt2}$, which is not real. It is the minimal polynomial of $z$ by the third step of [[x.fld.reach.two-quartics.solution]]. So $z$ is not totally real, and $z\notin F$ by [[fld.reach.totally-real]]. By the first step $\sqrt2=\sqrt{1^2+1^2}\in F$ and
+  $$\sqrt{2+\sqrt2}=\frac{\sqrt{(1+\sqrt2)^2+1^2}}{\sqrt2}\in F,$$
+  because $(1+\sqrt2)^2+1=4+2\sqrt2=2(2+\sqrt2)$.
+
+  *Step 3.* The vertex of the pentagon can be found. We have $\cos72°=\frac{\sqrt5-1}4$ and $\sin72°=\frac{\sqrt{10+2\sqrt5}}4$, since $16-(\sqrt5-1)^2=10+2\sqrt5$. By the first step $\sqrt5=\sqrt{2^2+1^2}\in F$, and $10+2\sqrt5=(1+\sqrt5)^2+2^2$. So both coordinates lie in $F$. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+solves: x.fld.reach.stick-roots
+requires:
+- atom: fld.reach.totally-real
+  capability: apply
+  reason: Only totally real numbers can be found.
+- atom: geo.constructions.coordinates
+  capability: apply
+  reason: Calculating with a ruler.
+- atom: x.fld.reach.two-quartics.solution
+  capability: apply
+  reason: The minimal polynomial of the first number.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The set $F$ is a field with $\sqrt{a^2+b^2}\in F$ for $a,b\in F$.
+  title: Roots of sums of two squares
+- id: s2
+  output: We have $\sqrt{1+\sqrt2}\notin F$ and $\sqrt{2+\sqrt2}\in F$.
+  title: Two numbers
+  after:
+  - s1
+- id: s3
+  output: The vertex of the pentagon can be found.
+  title: The pentagon
+  after:
+  - s1

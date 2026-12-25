@@ -9,6 +9,7 @@ const SCENES = {
   film: () => import("./film.js"),
   planes: () => import("./planes.js"),
   bells: () => import("./bells.js"),
+  roots: () => import("./roots.js"),
   squares: () => import("./squares.js"),
   lens: () => import("./lens.js"),
   game: () => import("./game.js"),

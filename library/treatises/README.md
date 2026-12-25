@@ -1,6 +1,6 @@
 # The treatises
 
-Written by Opus 5.6, 25 December 2026. The owner saw the second round of these pages and called it "world class", asked for Lean behind everything that is stated, and welcomed the variety. The first five are the third round; `planes`, `bells`, `squares`, `lens` and `game` followed the same night. Their address is `/treatise/<name>`, and each page says that it is a draft. Nothing here goes online before an independent review (the owner, 25 December 2026).
+Written by Opus 5.6, 25 December 2026. The owner saw the second round of these pages and called it "world class", asked for Lean behind everything that is stated, and welcomed the variety. The first five are the third round; `planes`, `bells`, `squares`, `lens`, `game` and `roots` followed the same night. Their address is `/treatise/<name>`, and each page says that it is a draft. Nothing here goes online before an independent review (the owner, 25 December 2026).
 
 A subject, the level above, has its own folder, [`library/subjects`](../subjects/groups.md): it tells a history beside one scene, so its front matter has `tree` in place of `treatise`, and `::treatises` lists its parts.
 
@@ -16,6 +16,7 @@ A subject, the level above, has its own folder, [`library/subjects`](../subjects
 | [squares](squares.md) | numbers | a rectangle that is cut into squares | One act answers six questions, because each cut can be undone in whole numbers. |
 | [lens](lens.md) | analysis | a lens over a curve one can move | The slope is what one sees from near, and halving leads from there back to the whole. |
 | [game](game.md) | logic | rows of points, and a page that plays against the reader | What can be defended in the game, no sentence can see. |
+| [roots](roots.md) | fields | five points that change places, the braid they spin, and clocks | What a root forgets after there and back, five points still remember. |
 
 ## What we propose as the rule for a treatise
 

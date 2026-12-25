@@ -1,5 +1,26 @@
 /* The treatises. Each has its own paper, ink and type; the frame is the same: a scene that stands, and a text that moves. */
 @font-face {
+  font-family: Alegreya;
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(/treatise/alegreya-latin-400-normal.woff2) format("woff2");
+}
+@font-face {
+  font-family: Alegreya;
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  src: url(/treatise/alegreya-latin-400-italic.woff2) format("woff2");
+}
+@font-face {
+  font-family: Alegreya;
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url(/treatise/alegreya-latin-600-normal.woff2) format("woff2");
+}
+@font-face {
   font-family: Zilla;
   font-style: normal;
   font-weight: 400;
@@ -264,6 +285,12 @@
   --k: #C4311E;
   --ff: Brygada,serif;
 }
+.treatise[data-style=roots] {
+  --b: #231338;
+  --c: #F3EAFB;
+  --k: #7FE0C4;
+  --ff: Alegreya,serif;
+}
 .treatise[data-style=game] {
   --b: #F5C5B4;
   --c: #26101C;
@@ -310,7 +337,7 @@
   color: var(--c);
   background: none;
 }
-.treatise:is([data-style="waves"], [data-style="primes"], [data-style="bells"], [data-style="squares"]) .top {
+.treatise:is([data-style="waves"], [data-style="primes"], [data-style="bells"], [data-style="squares"], [data-style="roots"]) .top {
   --sign: var(--c);
 }
 .treatise .pin {

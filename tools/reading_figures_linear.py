@@ -1140,3 +1140,15 @@ if reading("dev.lin.annihilate.nilpotent.hundredth-power"):
                     f.dot(x + 18 * j, y + 16 * i, r=3.6 if M[i][j] else 1.2)
             f.text(x + 27, y + 72, "A" + "⁰¹²³⁴"[k] if k > 1 else "A", size=13)
             M = [[sum(M[i][l] * A[l][j] for l in range(n)) for j in range(n)] for i in range(n)]
+
+if reading("dev.lin.annihilate.cyclic.move-the-list"):
+    # A cyclic vector in dimension three: two steps to new vectors, and the third back to a combination of all.
+    with Fig("chain", 150) as f:
+        X, y = (38, 100, 162), 52
+        f.line(14, 22, 190, 22, "h"); f.line(14, 84, 190, 84, "h"); f.line(14, 22, 14, 84, "h"); f.line(190, 22, 190, 84, "h")
+        for x, s in zip(X, ("v", "Tv", "T²v")):
+            f.dot(x, y, r=4); f.text(x, y - 14, s, size=14)
+        f.arrow(X[0], y, X[1], y, cut=(8, 8)); f.arrow(X[1], y, X[2], y, cut=(8, 8))
+        f.line(X[2] + 8, y, 222, y); f.line(222, y, 222, 74)
+        f.arrow(222, 74, 190, 74, cut=(0, 3))
+        f.text(222, y - 10, "T³v", size=14)

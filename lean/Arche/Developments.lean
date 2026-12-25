@@ -105,6 +105,11 @@ import Arche.Developments.MakeItZero.Claim5
 import Arche.Developments.MakeItZero.Claim6
 import Arche.Developments.MakeItZero.Claim7
 import Arche.Developments.MakeItZero.Claim8
+import Arche.Developments.MoveTheList.Claim1
+import Arche.Developments.MoveTheList.Claim2
+import Arche.Developments.MoveTheList.Claim3
+import Arche.Developments.MoveTheList.Claim4
+import Arche.Developments.MoveTheList.Claim5
 import Arche.Developments.OneAndAll.Claim1
 import Arche.Developments.OneAndAll.Claim2
 import Arche.Developments.OneAndAll.Claim3

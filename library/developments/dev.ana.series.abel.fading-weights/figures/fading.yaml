@@ -1,0 +1,53 @@
+# One thought, used three times: weights that fade. Every strut is a true dependence.
+alt: >-
+  Two statements at the top: a product of two sums has the expected value, if it has one, and Tauber's theorem. The first rests on Abel's theorem and on calculating inside the circle. The second rests on the theorem that averages find the limit, and on small terms. Abel's theorem and the theorem on averages both rest on the room at the bottom that speaks of fading weights. Abel's theorem rests besides on writing a power series as an average of partial sums.
+caption: 'Below stand the reasons, above what follows from them. The thought of fading weights carries both rooms in the middle, and with them everything above.'
+height: {wide: 520, narrow: 570}
+ground: {wide: 375, narrow: 410}
+rooms:
+  product:
+    text: 'A product has<br>the right value'
+    wide: [24, 80, 30, 100]
+    narrow: [24, 84, 38, 112]
+    tone: goal
+  tauber:
+    text: 'Small terms:<br>the way back'
+    wide: [76, 80, 30, 100]
+    narrow: [76, 84, 36, 112]
+    tone: goal
+  abel:
+    text: 'Abel''s theorem'
+    wide: [34, 258, 26, 88]
+    narrow: [34, 280, 32, 96]
+  cesaro:
+    text: 'Averages find<br>the limit'
+    wide: [66, 258, 26, 96]
+    narrow: [68, 280, 31, 108]
+  inside:
+    text: 'Inside one can<br>calculate'
+    wide: [11, 460, 21, 106]
+    narrow: [12, 504, 24, 124]
+    tone: ground
+  average:
+    text: 'A power series<br>is an average'
+    wide: [35, 460, 23, 106]
+    narrow: [36, 504, 25, 124]
+    tone: ground
+  fading:
+    text: 'Fading<br>weights'
+    wide: [60, 460, 20, 106]
+    narrow: [61, 504, 21, 124]
+    tone: ground
+  small:
+    text: 'The terms<br>are small'
+    wide: [87, 460, 22, 106]
+    narrow: [87, 504, 24, 124]
+    tone: ground
+struts:
+  - [inside, product, 12, 0]
+  - [abel, product, 14, 0]
+  - [average, abel, 14, 0]
+  - [fading, abel, 14, 0]
+  - [fading, cesaro, 14, 0]
+  - [cesaro, tauber, 14, 0]
+  - [small, tauber, 14, 0]

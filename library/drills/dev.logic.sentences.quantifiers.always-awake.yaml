@@ -1,0 +1,227 @@
+owner: dev.logic.sentences.quantifiers.always-awake
+piles:
+- name: tables
+  title: Which of them is true?
+  show: 2
+  place: after "every and some meet"
+  note: '*Rows and columns.* Put $x$ at the rows and $y$ at the columns. What must the table look like, so that the sentence
+    is true? Say it first in words, and then look.'
+  items:
+  - id: dev.logic.sentences.quantifiers.always-awake/sum-is-five
+    marks: {purpose: read-order, capability: recognise, about: [logic.sentences.quantifiers, logic.sentences.false-swap],
+      needs: [], world: a table with four rows, load: 1, belief: 'If each has one, there is one for all.'}
+    form: choice
+    many: true
+    question: The letters $x$ and $y$ stand for elements of $\lbrace 1, 2, 3, 4 \rbrace$. Which of these sentences are true?
+    options:
+    - $\forall x \, \exists y \; x + y = 5$
+    - $\exists y \, \forall x \; x + y = 5$
+    - $\forall y \, \exists x \; x + y = 5$
+    - $\exists x \, \exists y \; x + y = 5$
+    - $\forall x \, \forall y \; x + y = 5$
+    notes:
+    - ''
+    - Would one $y$ serve for $x = 1$ and for $x = 2$?
+    - ''
+    - ''
+    - Try $x = y = 1$.
+    answer:
+    - 0
+    - 2
+    - 3
+    explanation: For each $x$ the number $5 - x$ is again one of the four, and it is the only $y$ with $x + y = 5$. So the
+      first and the third are true, and there is no $y$ that serves for all $x$. The fourth asks only for one pair, for
+      example $1$ and $4$. For the last $x = y = 1$ is a counterexample.
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/AlwaysAwake.lean
+      declaration: Arche.Drills.Items.AlwaysAwake.sum_is_five
+      scope: To be written.
+  - id: dev.logic.sentences.quantifiers.always-awake/at-most
+    marks: {purpose: read-order, capability: apply, about: [logic.sentences.quantifiers, logic.sentences.false-swap], needs: [],
+      world: the natural numbers, load: 2, belief: The two orders are both true or both false.}
+    form: choice
+    many: true
+    question: Which of these sentences are true in the natural numbers $0, 1, 2, \dots$?
+    options:
+    - $\forall x \, \exists y \; x \le y$
+    - $\exists y \, \forall x \; x \le y$
+    - $\exists x \, \forall y \; x \le y$
+    - $\forall y \, \exists x \; x \le y$
+    notes:
+    - ''
+    - What would this $y$ be?
+    - ''
+    - ''
+    answer:
+    - 0
+    - 2
+    - 3
+    explanation: In the first take $y = x$. The second would need a largest number. In the third $x = 0$ serves for every
+      $y$, and so the fourth, which is weaker, is true too.
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/AlwaysAwake.lean
+      declaration: Arche.Drills.Items.AlwaysAwake.at_most
+      scope: To be written.
+- name: rota
+  title: Find the map
+  show: 2
+  place: after "all that stands before it"
+  note: '*What may the choice know?* It may use everything that was named before it, and nothing that comes later. If one
+    choice is to serve for all, it must not use what it is chosen for.'
+  items:
+  - id: dev.logic.sentences.quantifiers.always-awake/which-map-serves
+    marks: {purpose: find-map, capability: apply, about: [logic.sentences.quantifiers], needs: [], world: the real numbers,
+      load: 2, belief: A map that serves for the usual y serves for every y.}
+    form: choice
+    many: true
+    question: For the real numbers the sentence $\forall y \, \exists x \; (x > y \land x > 0)$ is true. Which maps $g$
+      give a suitable $x = g(y)$ for *every* $y$?
+    options:
+    - $g(y) = y + 1$
+    - $g(y) = |y| + 1$
+    - $g(y) = y^2 + 1$
+    - $g(y) = 2y$
+    - $g(y) = 10$
+    notes:
+    - Try a negative $y$.
+    - ''
+    - ''
+    - Try a negative $y$.
+    - Try a large $y$.
+    answer:
+    - 1
+    - 2
+    explanation: We have $|y| + 1 > y$ and $|y| + 1 > 0$. And $y^2 + 1 > 0$ and $y^2 + 1 - y = (y - \frac{1}{2})^2 + \frac{3}{4}
+      > 0$. For $y = -5$ the first map gives $-4$ and the fourth gives $-10$, which are not positive. For $y = 10$ the constant
+      map gives $10$, which is not larger than $10$.
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/AlwaysAwake.lean
+      declaration: Arche.Drills.Items.AlwaysAwake.which_map_serves
+      scope: To be written.
+  - id: dev.logic.sentences.quantifiers.always-awake/one-serves-all
+    marks: {purpose: constant-map, capability: apply, about: [logic.sentences.quantifiers, logic.sentences.false-swap],
+      needs: [], world: the real numbers, load: 2, belief: 'If each has one, there is one for all.'}
+    form: choice
+    many: true
+    question: Let $x$ and $y$ stand for real numbers. For which statements is not only $\forall y \, \exists x$ true, but
+      also $\exists x \, \forall y$?
+    options:
+    - $x \cdot y = 0$
+    - $x + y = 0$
+    - $x \le y^2$
+    - $x > y$
+    - $x + y = y$
+    notes:
+    - ''
+    - What is $x$ for $y = 1$, and what for $y = 2$?
+    - ''
+    - Would one $x$ be larger than all numbers?
+    - ''
+    answer:
+    - 0
+    - 2
+    - 4
+    explanation: In the first, the third and the fifth $x = 0$ serves for every $y$. In the second $x$ must be $-y$, and
+      in the fourth it must be larger than $y$. Both depend on $y$.
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/AlwaysAwake.lean
+      declaration: Arche.Drills.Items.AlwaysAwake.one_serves_all
+      scope: To be written.
+- name: deny
+  title: Say the opposite
+  show: 2
+  place: after the pause on continuity
+  note: '*From left to right.* Turn over each quantifier, keep its condition, and go on to the next. Only what stands at
+    the very end is denied.'
+  items:
+  - id: dev.logic.sentences.quantifiers.always-awake/deny-from-some-place-on
+    marks: {purpose: deny, capability: apply, about: [logic.sentences.quantifiers], needs: [], world: sequences, load: 2,
+      belief: Only the end of the sentence is denied.}
+    form: choice
+    question: 'For real numbers $a_0, a_1, a_2, \dots$ somebody claims: $\exists N \, \forall n \ge N \; a_n = 0$. Which
+      sentence is the denial?'
+    options:
+    - $\exists N \, \forall n \ge N \; a_n \ne 0$
+    - $\forall N \, \exists n \ge N \; a_n \ne 0$
+    - $\forall N \, \exists n < N \; a_n \ne 0$
+    - $\forall N \, \forall n \ge N \; a_n \ne 0$
+    notes:
+    - The first quantifier has not been turned over.
+    - ''
+    - The condition has been denied too.
+    - The second quantifier has not been turned over.
+    answer: 1
+    explanation: 'Turn over the first quantifier and then the second, keep the condition $n \ge N$, and deny $a_n = 0$.
+      In words: however far one goes, there is a number further on that is not $0$. The first sentence says that from some
+      place on none is $0$. The third looks at the numbers before $N$. The fourth says that there is no $0$ at all.'
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/AlwaysAwake.lean
+      declaration: Arche.Drills.Items.AlwaysAwake.deny_from_some_place_on
+      scope: To be written.
+  - id: dev.logic.sentences.quantifiers.always-awake/deny-in-words
+    marks: {purpose: deny, capability: explain, about: [logic.sentences.quantifiers], needs: [], world: everyday sentences,
+      load: 2, belief: 'To deny a claim about all, one shows the opposite for all.'}
+    form: choice
+    question: '"In every village there is somebody who knows everybody in the village." What must one show in order to refute
+      this?'
+    options:
+    - In no village does anybody know everybody.
+    - There is a village in which nobody knows anybody.
+    - There is a village in which everybody has somebody whom they do not know.
+    - There is a village in which nobody is known by everybody.
+    notes:
+    - One village is enough.
+    - Must they be complete strangers?
+    - ''
+    - Who knows whom here?
+    answer: 2
+    explanation: 'The claim has the form: for every village there is a person such that for every person … The denial: there
+      is a village in which for every person there is somebody whom this person does not know. The first two say more than
+      is needed, and the last one is no denial: in a village where nobody is known by everybody there may still be somebody
+      who knows everybody.'
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/AlwaysAwake.lean
+      declaration: Arche.Drills.Items.AlwaysAwake.deny_in_words
+      scope: To be written.
+- name: play
+  title: Who can make sure to win?
+  show: 1
+  place: after the pause on denial in the game
+  note: '*Think from the end.* Look first at the last move: for which positions can the player who makes it win? Then go
+    back one move.'
+  items:
+  - id: dev.logic.sentences.quantifiers.always-awake/sums-of-choices
+    marks: {purpose: game, capability: apply, about: [logic.sentences.quantifiers], needs: [], world: games with three numbers,
+      load: 3, belief: Whoever begins has the advantage.}
+    form: choice
+    many: true
+    question: A believer chooses at each $\exists$, a doubter at each $\forall$, from left to right, always one of the numbers
+      $1, 2, 3$. The believer wins if the equation at the end is true. In which games can the believer make sure to win?
+    options:
+    - $\forall x \, \exists y \; x + y = 4$
+    - $\exists y \, \forall x \; x + y = 4$
+    - $\forall x \, \exists y \, \forall z \; x + y + z = 6$
+    - $\exists x \, \forall y \, \exists z \; x + y + z = 6$
+    notes:
+    - ''
+    - What does the doubter do after $y = 2$?
+    - Who has the last move?
+    - ''
+    answer:
+    - 0
+    - 3
+    explanation: In the first the believer answers $x$ with $4 - x$. In the second the doubter comes after the believer
+      and chooses a number that does not fit. In the third the doubter has the last move, and only one $z$ would fit. In
+      the fourth the believer begins with $x = 2$. Then $4 - y$ is one of $1, 2, 3$, whatever $y$ is, and this is the last
+      answer.
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/AlwaysAwake.lean
+      declaration: Arche.Drills.Items.AlwaysAwake.sums_of_choices
+      scope: To be written.

@@ -13,8 +13,8 @@ piles:
     form: choice
     many: true
     question: A language has the constants $0$ and $1$ and the function symbols $+$ and $\cdot$ with two places, and no
-      other symbols besides variables, equality, the signs $\neg, \land, \lor, \to$ and the quantifiers. Which of these
-      are formulas?
+      other symbols besides variables, equality, the signs $\neg, \land, \lor, \to$ and the quantifiers. Brackets may be
+      set as usual. Which of these are formulas?
     options:
     - $x \cdot x + 1$
     - $x \cdot x = 1 + 1$
@@ -71,8 +71,8 @@ piles:
   title: One sentence, many worlds
   show: 3
   place: after "but not Q"
-  note: '*Compute, do not guess.* Say what each mark means in the given world, and then try the elements one after the other.
-    The marks may mean something other than usual.'
+  note: '*Compute, do not guess.* Say what each mark means in the given world, and what is asked of the elements. In a finite
+    world one can try them one after the other. The marks may mean something other than usual.'
   items:
   - id: dev.logic.sentences.truth.square-is-two/square-is-two
     marks: {purpose: truth-in-structure, capability: apply, about: [logic.sentences.truth], needs: [], world: numbers and
@@ -82,24 +82,24 @@ piles:
     question: Clock arithmetic with $q$ hours means the numbers $0, \dots, q - 1$, where one adds or multiplies and takes
       the remainder on division by $q$. In which of these structures is the sentence $\exists y \; y \cdot y = 1 + 1$ true?
     options:
-    - The fractions $\mathbb{Q}$
-    - The real numbers $\mathbb{R}$
-    - Clock arithmetic with $q = 5$
-    - Clock arithmetic with $q = 7$
-    - Clock arithmetic with $q = 2$
+    - The real numbers $\ge 0$
+    - Clock arithmetic with $q = 3$
+    - Clock arithmetic with $q = 4$
+    - Clock arithmetic with $q = 14$
+    - Clock arithmetic with $q = 17$
     notes:
-    - Think of the square root of $2$.
     - ''
-    - Write down the five squares.
+    - Write down the three squares.
+    - Write down the four squares.
     - ''
     - ''
     answer:
-    - 1
+    - 0
     - 3
     - 4
-    explanation: In $\mathbb{R}$ take $\sqrt{2}$. With $q = 7$ take $3$, since $9$ leaves the remainder $2$. With $q = 2$
-      the value of $1 + 1$ is $0$, and $0 \cdot 0 = 0$. No fraction has the square $2$. With $q = 5$ the squares are $0,
-      1, 4, 4, 1$.
+    explanation: Among the real numbers $\ge 0$ take $\sqrt{2}$. With $q = 14$ take $4$, since $16$ leaves the remainder
+      $2$. With $q = 17$ take $6$, since $36$ leaves the remainder $2$. With $q = 3$ the squares are $0, 1, 1$, and with
+      $q = 4$ they are $0, 1, 0, 1$, and $2$ is not among them.
     lean:
       status: open
       path: lean/Arche/Drills/Items/SquareIsTwo.lean
@@ -118,7 +118,7 @@ piles:
     answer:
     - 4
     - 3
-    - 4
+    - 3
     explanation: One has to count the squares. For $q = 7$ they are $0, 1, 2, 4$. For $q = 5$ they are $0, 1, 4$. For $q
       = 8$ the squares of $0, \dots, 7$ are $0, 1, 4, 1, 0, 1, 4, 1$, so there are three, $0, 1, 4$.
     lean:
@@ -134,7 +134,7 @@ piles:
     question: Clock arithmetic with $q$ hours means the numbers $0, \dots, q - 1$, where one adds or multiplies and takes
       the remainder on division by $q$. In which structures is the sentence $\forall x \, \exists y \; x + y = 0$ true?
     options:
-    - The natural numbers
+    - The natural numbers $0, 1, 2, \dots$
     - The integers
     - The real numbers $\ge 0$
     - Clock arithmetic with $q = 5$
@@ -158,22 +158,23 @@ piles:
   title: Will it be caught?
   show: 2
   place: after "This is just the condition"
-  note: '*Look at the place, not at the term.* Go to each free occurrence of the letter that is replaced. Which quantifiers
+  note: '*First the place, then the term.* Go to each free occurrence of the letter that is replaced. Which quantifiers
     stand over it? Their letters must not occur in what you insert.'
   items:
   - id: dev.logic.sentences.truth.square-is-two/safe-to-insert
     marks: {purpose: catch, capability: apply, about: [logic.sentences.substitution, logic.sentences.false-substitution],
-      needs: [], world: any language, load: 2, belief: A term may be inserted wherever a variable stands.}
+      needs: [], world: the language of calculating, load: 2, belief: A term may be inserted wherever a variable stands.}
     form: choice
     many: true
-    question: The formula $\exists y \; \neg \, y = x$ says of $x$ that there is something other than it. Which terms $t$
-      may be put in place of $x$, so that the new formula says the same of the value of $t$ in every structure?
+    question: In the language with the signs $0, 1, +, \cdot$ the formula $\exists y \; y + y = x$ says of $x$ that it is
+      twice something. Which terms $t$ may be put in place of $x$, so that in every structure the new formula says the same
+      of the value of $t$?
     options:
     - $z$
     - $y$
-    - $z + 1$
-    - $z \cdot y$
-    - $0$
+    - $z + z$
+    - $y + 1$
+    - $1$
     notes:
     - ''
     - What does the new formula say?
@@ -184,9 +185,11 @@ piles:
     - 0
     - 2
     - 4
-    explanation: The free $x$ stands under $\exists y$. So the terms in which $y$ occurs are caught. With $y$ one gets $\exists
-      y \; \neg \, y = y$, which is always false. With $z \cdot y$ one gets $\exists y \; \neg \, y = z \cdot y$. In the
-      real numbers this is false if $z$ has the value $1$, although there is something other than each real number.
+    explanation: In $z$, $z + z$ and $1$ no $y$ occurs, so they may be inserted. The terms $y$ and $y + 1$ are caught by
+      $\exists y$, and here this changes what is said. With $y$ one gets $\exists y \; y + y = y$. In the natural numbers
+      this is true, because of $0$, also if $y$ was given the value $1$, which is not twice something. With $y + 1$ one
+      gets $\exists y \; y + y = y + 1$, which is true there because of $1$, whatever $y$ was given. But if $y$ was given
+      $0$, the value of $y + 1$ is $1$, which is not twice something.
     lean:
       status: open
       path: lean/Arche/Drills/Items/SquareIsTwo.lean
@@ -206,8 +209,8 @@ piles:
     - 21
     - 12
     explanation: 'We have $S(n) = (n + 1) + (n + 2) + (n + 3) = 3n + 6$. So $S(2) = 12$ and $S(5) = 21$. The last sum is
-      $2 + 4 + 6 = 12$. It is not $S(k)$ for any fixed meaning of the letter $k$ outside: the inserted $k$ was caught by
-      the sum sign. Only for $k = 2$ the two happen to be equal.'
+      $2 + 4 + 6 = 12$. It is not what $S(k)$ means, for the inserted $k$ was caught by the sum sign: $S(k) = 3k + 6$ depends
+      on the value of $k$, and the last sum does not. Only for the value $2$ the two happen to be equal.'
     lean:
       status: open
       path: lean/Arche/Drills/Items/SquareIsTwo.lean

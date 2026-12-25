@@ -521,3 +521,37 @@ with Fig("tree", 208) as f:
         f.line(a + (c - a) * t, b + (d - b) * t, c - (c - a) * t, d - (d - b) * t, "h")
     for k, (x, y) in spots.items():
         f.text(x, y + 6, label[k], size=17)
+
+
+# ------------------------------------------------- every and some
+into("dev.logic.sentences.quantifiers.always-awake")
+WATCH = {"Ada": "110010", "Ben": "011001", "Cleo": "001100", "Dan": "100011"}
+ROTA = ["Ada", "Ben", "Cleo", "Cleo", "Dan", "Ben"]
+_rows = list(WATCH.values())
+assert all(any(r[h] == "1" for r in _rows) for h in range(6)) and not any("0" not in r for r in _rows)
+assert all("1" in r for r in _rows) and not any(all(r[h] == "1" for r in _rows) for h in range(6))
+assert all(WATCH[p][h] == "1" for h, p in enumerate(ROTA)) and len(set(ROTA)) > 1
+# nobody is awake whenever Ada or Ben is
+assert not any(all(r[h] == "1" for h in range(6) if "1" in (WATCH["Ada"][h], WATCH["Ben"][h])) for r in _rows)
+
+
+def watch(f, chosen=None):
+    X, Y = lambda h: 74 + 31 * h, lambda i: 24 + 34 * i
+    for i, (p, r) in enumerate(WATCH.items()):
+        f.text(28, Y(i) + 5, p, size=14)
+        for h in range(6):
+            on = r[h] == "1"
+            f.dot(X(h), Y(i), "b" if chosen and chosen[h] == p else "a" if on else "c", 6 if on else 5)
+    for h in range(6):
+        f.text(X(h), 156, str(h + 1), size=13)
+    if chosen:
+        names = list(WATCH)
+        for h in range(5):
+            f.line(X(h), Y(names.index(chosen[h])), X(h + 1), Y(names.index(chosen[h + 1])), "h")
+
+
+with Fig("table", 168) as f:
+    watch(f)
+
+with Fig("rota", 168) as f:
+    watch(f, ROTA)

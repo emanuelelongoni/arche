@@ -1,0 +1,91 @@
+# The mathematics that the reading states in its own prose and that no atom holds, with its certificates (R16).
+- id: m1
+  place: '"A table"'
+  claim: >-
+    For the table with rows Ada 110010, Ben 011001, Cleo 001100, Dan 100011 (hours 1 to 6): for every hour there is somebody awake; nobody is awake in all hours;
+    everybody is awake at some hour; at no hour all are awake; nobody is awake whenever Ada or Ben is.
+  lean:
+    path: lean/Arche/Developments/AlwaysAwake/Claim1.lean
+    declaration: Arche.Developments.AlwaysAwake.Claim1.certificate
+    scope: To be written.
+    status: open
+- id: m2
+  place: '"One direction"'
+  claim: >-
+    For all types X, Y and every relation W: (exists x, forall y, W x y) implies (forall y, exists x, W x y). In every set with at least two elements forall y exists
+    x, x = y is true and exists x forall y, x = y is false.
+  lean:
+    path: lean/Arche/Developments/AlwaysAwake/Claim2.lean
+    declaration: Arche.Developments.AlwaysAwake.Claim2.certificate
+    scope: To be written.
+    status: open
+- id: m3
+  place: '"The rota"'
+  claim: >-
+    The atom logic.sentences.quantifiers (its parts on maps) for formulas and structures, and the same for two types X, Y, Y non-empty for the constant map: forall
+    y exists x, W x y iff there is g : Y -> X with W (g y) y for all y; exists x forall y iff there is a constant one.
+  lean:
+    path: lean/Arche/Developments/AlwaysAwake/Claim3.lean
+    declaration: Arche.Developments.AlwaysAwake.Claim3.certificate
+    scope: To be written.
+    status: open
+- id: m4
+  place: '"How to say no"'
+  claim: >-
+    The two laws of denial; the denial of the sentence of the table; the denial of "bounded"; quantifiers with a condition; the denial of continuity at a, all for
+    arbitrary f : R -> R; the denial of "if A then B" is "A and not B".
+  lean:
+    path: lean/Arche/Developments/AlwaysAwake/Claim4.lean
+    declaration: Arche.Developments.AlwaysAwake.Claim4.certificate
+    scope: To be written.
+    status: open
+- id: m5
+  place: '"One for all"'
+  claim: >-
+    The least n with x^n < 1/2 is 2, 7, 69, 693 for x = 0.5, 0.9, 0.99, 0.999 (exact rationals); for every x with 0 <= x < 1 there is n with x^n < 1/2; for every
+    n there is such an x with x^n >= 1/2; 693 serves for the four values. The general finite exchange: Y finite and non-empty, for any two x there is a third that
+    serves wherever one of them does; then forall y exists x implies exists x forall y.
+  lean:
+    path: lean/Arche/Developments/AlwaysAwake/Claim5.lean
+    declaration: Arche.Developments.AlwaysAwake.Claim5.certificate
+    scope: To be written.
+    status: open
+- id: m6
+  place: '"A game"'
+  claim: >-
+    For every finite list of quantifiers over a non-empty set and every statement at the end: the sentence is true iff the believer has a winning strategy in the
+    game (choices from left to right), and false iff the doubter has one; so one of the two can make sure to win; the denied sentence is the game with exchanged seats.
+    Define strategies honestly (a map from what was chosen before to the next choice) for both players, not merely by restating the quantifiers.
+  lean:
+    path: lean/Arche/Developments/AlwaysAwake/Claim6.lean
+    declaration: Arche.Developments.AlwaysAwake.Claim6.certificate
+    scope: To be written.
+    status: open
+- id: m7
+  place: The whole proof, part 3
+  claim: >-
+    X, Y sets of natural numbers, Y finite and non-empty, W upwards closed in x within X: the two sentences are equivalent.
+  lean:
+    path: lean/Arche/Developments/AlwaysAwake/Claim7.lean
+    declaration: Arche.Developments.AlwaysAwake.Claim7.certificate
+    scope: To be written.
+    status: open
+- id: m8
+  place: The problem "Play it"
+  claim: >-
+    In the natural numbers with 0: the five sentences are true, false, true, true, true with the given answers; y = 8 serves for all x in the fifth.
+  lean:
+    path: lean/Arche/Developments/AlwaysAwake/Claim8.lean
+    declaration: Arche.Developments.AlwaysAwake.Claim8.certificate
+    scope: To be written.
+    status: open
+- id: m9
+  place: The problem "Everybody comes home"
+  claim: >-
+    Finite X: (forall x exists n >= 1, f^n x = x) iff (exists n >= 1 forall x, f^n x = x), with the product of the n_x; the infinite example (one circle with k elements
+    for each k >= 1); in a finite group there is n >= 1 with g^n = e for all g, and the number of elements serves.
+  lean:
+    path: lean/Arche/Developments/AlwaysAwake/Claim9.lean
+    declaration: Arche.Developments.AlwaysAwake.Claim9.certificate
+    scope: To be written.
+    status: open

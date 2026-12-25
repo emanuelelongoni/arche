@@ -1,0 +1,73 @@
+id: set.match.line-and-plane.proof
+kind: proof
+cluster: set-match
+status: draft
+title: Match two bases over the rational numbers
+gist: A basis of the plane over the rational numbers consists of two copies of a basis of the line, and two copies
+  of an infinite set are no more than one.
+body: |-
+  *The idea*
+
+  Forget all multiplications except those by rational numbers. Then line and plane are vector spaces over $\mathbb Q$, and such a space is known if one knows how many elements a basis has.
+
+  *The argument*
+
+  *Step 1.* The space $\mathbb R$ over $\mathbb Q$ has a basis $B$, and $B$ is infinite. A basis exists by [[grp.order.basis-exists]]. If it had $n$ elements, there would be a bijection $\mathbb Q^n\to\mathbb R$. But $\mathbb Q^n$ is countable by [[set.size.countable-union]], and $\mathbb R$ is not, by [[top.trace.interval-uncountable]].
+
+  *Step 2.* The set $B'=\{(b,0):b\in B\}\cup\{(0,b):b\in B\}$ is a basis of $\mathbb R^2$ over $\mathbb Q$, and it has the size of $B$. To write $(x,y)$ as a combination of elements of $B'$ means to write $x$ and $y$ as combinations of elements of $B$, and this is possible in exactly one way. The set $B'$ consists of two disjoint copies of the infinite set $B$. By part (b) of [[set.size.square]] it has the size of $B$.
+
+  *Step 3.* The groups are isomorphic. Let $\beta:B\to B'$ be a bijection. The map $\mathbb R\to\mathbb R^2$ that sends $\sum_bq_bb$ to $\sum_bq_b\beta(b)$, where the $q_b$ are rational and only finitely many are not $0$, is well defined, respects sums and is bijective, because $B$ and $B'$ are bases.
+
+  *Step 4.* No isomorphism $h:\mathbb R\to\mathbb R^2$ is continuous. From $h(x+y)=h(x)+h(y)$ follows $h(q)=qh(1)$ for rational $q$. If $h$ is continuous, then $h(x)=xh(1)$ for all real $x$, because every real number is a limit of rational ones. So all values lie on one line through $0$, and $h$ is not surjective. $\blacksquare$
+
+  *Remarks*
+
+  The same proof gives an isomorphism between $(\mathbb R,+)$ and $(\mathbb R^n,+)$ for every $n\ge1$. With real multiples in place of rational ones the two spaces have the dimensions $1$ and $2$ and are not isomorphic.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: set.match.line-and-plane
+requires:
+- atom: grp.order.basis-exists
+  capability: apply
+  reason: The real numbers have a basis over the rational numbers.
+- atom: set.size.square
+  capability: apply
+  reason: Two disjoint copies of an infinite set have the size of the set.
+- atom: set.size.countable-union
+  capability: apply
+  reason: A space with a finite basis over the rational numbers is countable.
+- atom: top.trace.interval-uncountable
+  capability: apply
+  reason: The set of real numbers is not countable.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: The space $\mathbb R$ over $\mathbb Q$ has a basis $B$, and $B$ is infinite.
+  title: A basis of the line
+- id: s2
+  output: The set $B'=\{(b,0):b\in B\}\cup\{(0,b):b\in B\}$ is a basis of $\mathbb R^2$ over $\mathbb Q$, and it
+    has the size of $B$.
+  title: A basis of the plane
+- id: s3
+  output: The groups are isomorphic.
+  title: The isomorphism
+- id: s4
+  output: No isomorphism $h:\mathbb R\to\mathbb R^2$ is continuous.
+  title: Continuity
+lean:
+  path: lean/Arche/Lessons/Next/N8Sizes/LinePlane.lean
+  declaration: Arche.Lessons.Next.N8Sizes.LinePlane.line_and_plane
+  scope: 'The additive groups of the line and the plane are isomorphic, and no isomorphism between them is continuous.
+    The four steps are followed: a rational basis of the line is infinite because the line is uncountable, the two
+    copies (b,0) and (0,b) give each point of the plane by exactly one combination, a bijection of the bases carries
+    combinations to combinations, and a continuous additive map is x h(1). The existence of a basis, the uncountability
+    of the line and the size of two copies of an infinite set are taken from Mathlib. The remarks (the space of
+    n coordinates, real multiples) and the sentence that the proof uses the axiom of choice are not formalised.'

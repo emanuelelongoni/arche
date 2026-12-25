@@ -3,7 +3,7 @@ kind: proof
 cluster: solvable
 status: draft
 body: |-
-  **Proof B of the closure theorem: intersect, project and splice an abelian series.**
+  **Proof of the closure theorem: intersect, project and splice an abelian series.**
 
   *Idea.* Work with any abelian series, not the derived series. Intersecting its terms with a subgroup gives factors that are subgroups of the old factors; taking images gives factors that are quotients of the old factors; and a series of $G/N$, lifted to $G$, followed by a series of $N$, is a series of $G$. These are the operations of the two cases at the start of the lesson.
 
@@ -61,6 +61,17 @@ annotations:
     [[grp.homs.third-isomorphism]], [[grp.series.subnormal-subgroup]], and (F2) for the derived lengths.'
   packaging:
   - 'Direct: an explicit series is built in each part.'
+techniques:
+- atom: tech.restrict-and-project-a-series
+  citation: An abelian series of $G$ is intersected with $H$, or its terms are mapped by $f$. The new factors are
+    subgroups or quotients of the old ones, up to isomorphism, so they stay abelian.
+  distance: 1
+  span: whole
+- atom: tech.assemble-from-normal-subgroup-and-quotient
+  citation: An abelian series of $G/N$ is lifted to a chain from $G$ down to $N$. A series of $N$ is put after it,
+    and together they form an abelian series of $G$.
+  distance: 1
+  span: whole
 requires:
 - atom: grp.homs.second-isomorphism
   capability: apply

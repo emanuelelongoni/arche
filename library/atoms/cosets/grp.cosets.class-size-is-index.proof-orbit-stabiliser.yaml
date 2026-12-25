@@ -3,7 +3,7 @@ kind: proof
 cluster: cosets
 status: draft
 body: |-
-  **Proof B of the theorem on class sizes: an orbit and its stabiliser.**
+  **Proof of the theorem on class sizes: an orbit and its stabiliser.**
 
   *Idea.* Let $G$ act on itself by conjugation; the class of $x$ is an orbit and $C_G(x)$ is the stabiliser of $x$.
 
@@ -18,6 +18,12 @@ cited_uses:
 - atom: grp.actions.orbit-stabiliser-bijection
   citation: '[[grp.actions.action]], [[grp.actions.orbit-stabiliser-bijection]].'
 proves: grp.cosets.class-size-is-index
+techniques:
+- atom: tech.act-by-conjugation-on-elements
+  citation: $G$ acts on itself by conjugation. The class of $x$ is its orbit and the centraliser is its stabiliser,
+    so the orbit-stabiliser theorem gives the size of the class.
+  distance: 1
+  span: whole
 requires:
 - atom: grp.actions.action
   capability: apply

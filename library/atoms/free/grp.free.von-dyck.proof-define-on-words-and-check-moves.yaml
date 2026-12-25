@@ -3,7 +3,7 @@ kind: proof
 cluster: free
 status: draft
 body: |-
-  **Proof B of von Dyck's theorem: define the map on words and check the moves.**
+  **Proof of von Dyck's theorem: define the map on words and check the moves.**
 
   *Idea.* Every element of $G$ is named by words. Send it to the value under $\varphi$ of any word that names it. Two words name the same element exactly when moves connect them, and a move changes a word by a free cancellation or a relator, neither of which changes the value under $\varphi$ when the relators go to $e$.
 
@@ -40,6 +40,17 @@ annotations:
   - '[[grp.free.consequence-of-relations]], [[grp.free.word]], [[grp.foundations.generated-subgroup]].'
   packaging:
   - 'Direct: a map defined by choosing a representative, then a check that the choice does not matter.'
+techniques:
+- atom: tech.find-an-invariant-of-the-moves
+  citation: Two words for one element of G are joined by moves that insert or delete $y\,y^{-1}$ or a relator. No
+    move changes the value of the word in H, because each such piece has value e.
+  distance: 1
+  span: whole
+- atom: tech.let-the-conditions-force-it
+  citation: A homomorphism with the given values on the generators must send each word to the product of the images
+    of its letters. So this is taken as the definition, and one checks that it is consistent.
+  distance: 2
+  span: whole
 requires:
 - atom: grp.free.consequence-of-relations
   capability: apply

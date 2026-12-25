@@ -3,11 +3,11 @@ kind: proof
 cluster: series
 status: draft
 body: |-
-  **Proof B of the existence theorem: a smallest bad direct factor, or a largest good one.**
+  **Proof of the existence theorem: a smallest bad direct factor, or a largest good one.**
 
   *Idea.* Use each chain condition in its form with minimal or maximal members. Under Min-n, a smallest direct factor without a Remak decomposition cannot exist. Under Max-n, a largest direct factor with one must be all of $G$.
 
-  Good and bad are as in Proof A, and Steps 1 and 2 of Proof A are used. Every direct factor of $G$ is a normal subgroup of $G$, so Min-n gives a minimal member, and Max-n a maximal member, of any non-empty set of direct factors of $G$ ([[grp.series.chain-conditions]], form (b)).
+  Good and bad are as in the splitting proof, and Steps 1 and 2 of the splitting proof are used. Every direct factor of $G$ is a normal subgroup of $G$, so Min-n gives a minimal member, and Max-n a maximal member, of any non-empty set of direct factors of $G$ ([[grp.series.chain-conditions]], form (b)).
 
   *With Min-n.* Suppose $G$ is bad. The set of bad direct factors of $G$ contains $G$, so it has a minimal member $M$. By Step 2, $M = A \times B$ with $A$ bad and $B \ne 1$. By part 1 of [[grp.series.direct-factors-compose]], $A$ is a direct factor of $G$. And $A < M$, since $A = M$ would give $B = B \cap A = 1$. So $A$ is a bad direct factor of $G$ strictly inside $M$, against the choice of $M$. Hence $G$ is good.
 
@@ -23,13 +23,13 @@ source:
 cited_uses:
 - atom: grp.order.acc-iff-maximal-condition
   citation: '[[grp.series.direct-factors-compose]]; [[grp.series.chain-conditions]] in form (b), which
-    rests on [[grp.order.acc-iff-maximal-condition]]; Steps 1 and 2 of Proof A.'
+    rests on [[grp.order.acc-iff-maximal-condition]]; Steps 1 and 2 of the splitting proof.'
 - atom: grp.series.chain-conditions
   citation: '[[grp.series.direct-factors-compose]]; [[grp.series.chain-conditions]] in form (b), which
-    rests on [[grp.order.acc-iff-maximal-condition]]; Steps 1 and 2 of Proof A.'
+    rests on [[grp.order.acc-iff-maximal-condition]]; Steps 1 and 2 of the splitting proof.'
 - atom: grp.series.direct-factors-compose
   citation: '[[grp.series.direct-factors-compose]]; [[grp.series.chain-conditions]] in form (b), which
-    rests on [[grp.order.acc-iff-maximal-condition]]; Steps 1 and 2 of Proof A.'
+    rests on [[grp.order.acc-iff-maximal-condition]]; Steps 1 and 2 of the splitting proof.'
 proves: grp.series.direct-decomposition-exists
 scope_review: reconciled
 references:
@@ -39,7 +39,7 @@ references:
 annotations:
   uses_note:
   - '[[grp.series.direct-factors-compose]]; [[grp.series.chain-conditions]] in form (b), which rests on
-    [[grp.order.acc-iff-maximal-condition]]; Steps 1 and 2 of Proof A.'
+    [[grp.order.acc-iff-maximal-condition]]; Steps 1 and 2 of the splitting proof.'
   packaging:
   - Contradiction with an extremal choice, once for each chain condition.
 requires:

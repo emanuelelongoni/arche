@@ -45,5 +45,15 @@ requires:
   reason: Identify each pair of distances preserved by the same map.
 - atom: grp.linear.right-angle-by-distance
   capability: apply
-  reason: Compute the equation of the locus equidistant from two given points and show the three reference
-    points cannot lie on it.
+  reason: Compute the equation of the locus equidistant from two given points and show the three reference points
+    cannot lie on it.
+lean:
+  path: lean/Arche/Lessons/CertFour/LinEuclidean/ThreePoints.lean
+  declaration: Arche.Lessons.CertFour.LinEuclidean.ThreePoints.threePoints
+  scope: 'The plane is EuclideanSpace ℝ (Fin 2); an isometry is any map preserving the distance, assumed neither
+    linear nor bijective. Two isometries that agree at 0, e₁ and e₂ are equal; in particular two elements of O₂
+    that agree at e₁ and e₂ are equal; and t_a(0) = a, so translations with the same value at 0 are equal. The three
+    steps are those of the prose: the images of the three points are not collinear, because one of the distances
+    1, 1, √2 would be the sum of the other two; the points equidistant from y ≠ z satisfy the equation of a line,
+    by the expansion of the squared distance (imported from RightAngle), and that set is shown to be collinear;
+    so f(x) = g(x). No inverse is used.'

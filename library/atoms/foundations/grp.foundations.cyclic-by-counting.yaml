@@ -10,7 +10,7 @@ body: |-
   3. For every integer $d \ge 1$, at most $d$ elements of $G$ satisfy $x^d = e$.
   4. For every positive divisor $d$ of $n$, at most $d$ elements of $G$ satisfy $x^d = e$.
 
-  The content is that 4 implies 1; the other implications are short. Condition 4 is a finite list of checks, one for each divisor of $n$. Proof B below uses even fewer: it needs the bound only for $d = n/p$ and for $d = p^a$, where $p$ runs over the primes dividing $n$ and $p^a$ is the highest power of $p$ dividing $n$. The bound for the prime divisors $d = p$ alone is not enough ([[grp.foundations.false-prime-exponents-suffice]]). Nothing is assumed about commutativity: that $G$ is abelian is part of the conclusion.
+  The content is that 4 implies 1; the other implications are short. Condition 4 is a finite list of checks, one for each divisor of $n$. The prime-power proof below uses even fewer: it needs the bound only for $d = n/p$ and for $d = p^a$, where $p$ runs over the primes dividing $n$ and $p^a$ is the highest power of $p$ dividing $n$. The bound for the prime divisors $d = p$ alone is not enough ([[grp.foundations.false-prime-exponents-suffice]]). Nothing is assumed about commutativity: that $G$ is abelian is part of the conclusion.
 source:
   path: lessons/groups/foundations/14-cyclic-by-counting.md
   first: 153
@@ -28,7 +28,7 @@ relations:
     identity that the phi(d) add up to |G| forces every bound to be attained, in particular for d = |G|.
 - relation: uses
   target: grp.foundations.totient-sum
-  reason: Proof A sorts the n elements by order, bounds the number of elements of order d by phi(d), and
+  reason: The squeeze proof sorts the n elements by order, bounds the number of elements of order d by phi(d), and
     compares the total with the sum of phi(d) over the divisors d of n, which is n.
 - relation: contrasts-with
   target: grp.foundations.false-solutions-of-x-to-the-m-count-gcd

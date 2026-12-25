@@ -22,6 +22,18 @@ source:
   original: true
 references: []
 proves: ring.spec.glue
+techniques:
+- atom: tech.agree-on-overlaps-and-glue
+  citation: The pieces are the rings $R_{f_i}$, each with a fraction $s_i$. Two fractions agree in $R_{f_if_j}$.
+    The sum $\sum c_ib_i$ with $\sum c_if_i^K=1$ has all the $s_i$ as its images.
+  distance: 1
+  span: whole
+- atom: tech.finitely-many-choices-suffice
+  citation: For each pair $i,j$ some power of $f_if_j$ removes the difference of the two fractions. There are finitely
+    many pairs, so one exponent $M$ serves all.
+  distance: 2
+  span:
+  - s2
 requires:
 - atom: ring.localisation.relation
   capability: apply

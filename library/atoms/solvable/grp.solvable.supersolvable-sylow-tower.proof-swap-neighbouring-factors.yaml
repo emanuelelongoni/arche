@@ -3,7 +3,7 @@ kind: proof
 cluster: solvable
 status: draft
 body: |-
-  **Proof A of the tower theorem: exchange neighbouring factors that are in the wrong order.**
+  **Proof of the tower theorem: exchange neighbouring factors that are in the wrong order.**
 
   *Idea.* Two neighbouring factors of a chief series span a section of order $pq$. If $p < q$, a group of order $pq$ has only one subgroup of order $q$, so it can be moved to the bottom of the section; repeating this sorts the factors.
 
@@ -13,7 +13,7 @@ body: |-
 
   Work in $X = G_{i-1}/G_{i+1}$, a group of order $pq$ ([[grp.homs.correspondence]]). By Cauchy's theorem ([[grp.actions.cauchy]]) $X$ has a subgroup $Q/G_{i+1}$ of order $q$. Its index $p$ is the smallest prime dividing $|X|$, so it is normal in $X$ ([[grp.actions.smallest-prime-index]]); it is a Sylow $q$-subgroup of $X$, so, being normal, it is the only subgroup of $X$ of order $q$ ([[grp.sylow.normal-iff-unique]]). For $g \in G$, conjugation by $gG_{i+1}$ is an automorphism of $G/G_{i+1}$ that maps $X$ onto itself, because $G_{i-1}$ is normal in $G$; it therefore maps $Q/G_{i+1}$ onto a subgroup of $X$ of order $q$, which must be $Q/G_{i+1}$. So $Q/G_{i+1}$ is normal in $G/G_{i+1}$, and $Q$ is normal in $G$ ([[grp.homs.correspondence]]).
 
-  Replace $G_i$ by $Q$. The new chain $\dots > G_{i-1} > Q > G_{i+1} > \dots$ consists of normal subgroups of $G$; its new factors are $G_{i-1}/Q$, of order $p$, and $Q/G_{i+1}$, of order $q$, and all other factors are unchanged. A normal series whose factors have prime order cannot be refined (Proof B of [[grp.solvable.supersolvable-chief-factors]], step (b) $\Rightarrow$ (c)), so the new chain is a chief series. Count its inversions. The pair at positions $i-1$ and $i$ was an inversion and is not one now. A factor at any other position lies above both of these positions or below both, and the two orders at these positions are still $p$ and $q$, in the other order; so it forms the same number of inversions with them as before. Pairs not meeting these positions are unchanged. So the new chief series has one inversion fewer, against the choice of the old one. Hence the chosen series has no inversions, which is statement 1.
+  Replace $G_i$ by $Q$. The new chain $\dots > G_{i-1} > Q > G_{i+1} > \dots$ consists of normal subgroups of $G$; its new factors are $G_{i-1}/Q$, of order $p$, and $Q/G_{i+1}$, of order $q$, and all other factors are unchanged. A normal series whose factors have prime order cannot be refined (the refinement proof of [[grp.solvable.supersolvable-chief-factors]], step (b) $\Rightarrow$ (c)), so the new chain is a chief series. Count its inversions. The pair at positions $i-1$ and $i$ was an inversion and is not one now. A factor at any other position lies above both of these positions or below both, and the two orders at these positions are still $p$ and $q$, in the other order; so it forms the same number of inversions with them as before. Pairs not meeting these positions are unchanged. So the new chief series has one inversion fewer, against the choice of the old one. Hence the chosen series has no inversions, which is statement 1.
 
   *Statement 2.* In that series the lowest $a_1 + \dots + a_j$ factors have orders $p_1, \dots, p_1, \dots, p_j, \dots, p_j$, so the term $G_{n - a_1 - \dots - a_j}$ is a normal subgroup of order $p_1^{a_1} \cdots p_j^{a_j}$. For $j = 1$ it is a Sylow $p_1$-subgroup, normal, and so the only one ([[grp.sylow.normal-iff-unique]]).
 

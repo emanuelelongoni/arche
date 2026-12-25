@@ -3,7 +3,7 @@ kind: proof
 cluster: foundations
 status: draft
 body: |-
-  **Proof B of the existence statement: an element of largest order among the $a^i b^j$.**
+  **Proof of the existence statement: an element of largest order among the $a^i b^j$.**
 
   *Idea.* Among the finitely many elements $a^i b^j$ take one of largest order $M$. If the order of some other one did not divide $M$, one prime would show it, and a product of two suitable powers would have order larger than $M$.
 
@@ -39,16 +39,16 @@ annotations:
   - '[[grp.foundations.commuting-powers]], [[grp.foundations.order-of-power]], [[grp.foundations.commuting-coprime-orders]];
     prime factorisation.'
   packaging:
-  - 'Extremal choice, then contradiction: [[tech.choose-an-extremal-object]]. This proof gives existence
-    only, not the exponents $m/m''$ and $n/n''$.'
+  - 'Extremal choice, then contradiction: [[tech.choose-an-extremal-object]]. This proof gives existence only, not
+    the exponents $m/m''$ and $n/n''$.'
 requires:
 - atom: grp.foundations.distinct-powers
   capability: apply
   reason: Bound the number of permitted products by the number of pairs of residue exponents.
 - atom: grp.foundations.commuting-powers
   capability: apply
-  reason: Show that the set of permitted products is closed and commutative and that its elements are
-    killed by the least common multiple.
+  reason: Show that the set of permitted products is closed and commutative and that its elements are killed by
+    the least common multiple.
 - atom: grp.foundations.order-of-power-finite
   capability: apply
   reason: Take powers that retain the prime part of one order and the coprime part of the other.
@@ -58,3 +58,10 @@ requires:
 - atom: grp.foundations.exponent-divisibility-criterion
   capability: apply
   reason: Convert the common identity exponent into an upper divisibility bound for each element order.
+lean:
+  path: lean/Arche/Lessons/GroupProofs/Foundations/LcmOrderAndExponent.lean
+  declaration: Arche.Lessons.GroupProofs.Foundations.LcmOrderAndExponent.lcm_order_by_largest_order
+  scope: For commuting elements a and b of finite orders m and n in any group, some product of integer powers of
+    a and b has order lcm(m, n). The proof takes an element of largest order in the finite set of these products
+    and contradicts its choice with a prime that occurs too often in another order, as the prose does. Mathlib supplies
+    the cited theorems on the order of a power and of a product of commuting elements of coprime orders.

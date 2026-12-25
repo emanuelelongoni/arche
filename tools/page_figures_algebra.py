@@ -97,3 +97,56 @@ with Fig("six-products", 136) as f:
         for i, s in enumerate(row):
             f.dot(50 + 78 * i, 28 + 56 * j, KIND[j], 4.6); f.text(50 + 78 * i, 49 + 56 * j, s)
     f.text(128, 130, "2 · 3 = 6", size=12)
+
+# The real roots of X^3 - 2X^2 + 1 = (X - 1)(X^2 - X - 1): 1 alone, the golden ratio with its partner.
+with Fig("three-roots", 112) as f:
+    roots = [(1 - 5 ** 0.5) / 2, 1.0, (1 + 5 ** 0.5) / 2]
+    assert all(abs(r ** 3 - 2 * r ** 2 + 1) < 1e-12 for r in roots)
+    at = lambda r: 98 + 76 * r
+    f.line(14, 62, 242, 62)
+    for t in (-1, 0, 1, 2):
+        f.line(at(t), 58, at(t), 66); f.text(at(t), 82, str(t).replace("-", "−"), size=11)
+    f.arrow(at(roots[0]), 56, at(roots[2]), 56, -44); f.arrow(at(roots[2]), 56, at(roots[0]), 56, 44)
+    f.dot(at(roots[0]), 62, "a"); f.dot(at(roots[2]), 62, "a"); f.dot(at(1), 62, "c", 5)
+    f.text(at(roots[0]), 102, "−0.618…", size=11); f.text(at(roots[2]), 102, "1.618…", size=11)
+
+# Two ways to count: the first goes to the first, the next to the next.
+with Fig("two-counts", 132) as f:
+    for i, (a, b) in enumerate([("zero", "zero"), ("one", "uno"), ("two", "due"), ("three", "tre")]):
+        x = 28 + 58 * i
+        f.text(x, 18, a, size=12); f.text(x, 124, b, size=12)
+        f.dot(x, 34, "a"); f.dot(x, 102, "b"); f.arrow(x, 42, x, 94)
+        f.arrow(x + 8, 34, x + (50 if i < 3 else 26), 34); f.arrow(x + 8, 102, x + (50 if i < 3 else 26), 102)
+
+# u from P to Q, v back, and the arrow that changes nothing at P.
+with Fig("there-and-back", 112) as f:
+    f.dot(92, 66, "a"); f.dot(200, 66, "b")
+    f.text(92, 92, "_P_"); f.text(200, 92, "_Q_")
+    f.arrow(100, 60, 192, 60, -26); f.arrow(192, 72, 100, 72, -26)
+    f.text(146, 30, "_u_"); f.text(146, 106, "_v_")
+    f.loop(92, 66); f.text(72, 50, "1_P_", size=12)
+
+# The numbers 0, ..., 14 by their remainders modulo 3 (rows) and modulo 5 (columns).
+with Fig("fifteen", 128) as f:
+    place = {(x % 3, x % 5): x for x in range(15)}
+    assert len(place) == 15 and place[1, 0] == 10 and place[0, 1] == 6
+    for s in range(5):
+        f.text(64 + 40 * s, 16, str(s), size=11)
+    for r in range(3):
+        f.text(20, 44 + 34 * r, str(r), size=11)
+        for s in range(5):
+            f.box(46 + 40 * s, 26 + 34 * r, 36, 28, "wash" if place[r, s] in (6, 10) else "l", 7)
+            f.text(64 + 40 * s, 45 + 34 * r, str(place[r, s]))
+
+# The three complex cube roots of 2, on a circle, with the real line.
+with Fig("three-places", 150) as f:
+    import cmath
+    cube = [2 ** (1 / 3) * cmath.exp(2j * cmath.pi * k / 3) for k in range(3)]
+    assert all(abs(z ** 3 - 2) < 1e-12 for z in cube)
+    x0, y0, u = 118, 76, 42
+    r = u * 2 ** (1 / 3)
+    f.path(f"M{x0 - r:.1f} {y0}A{r:.1f} {r:.1f} 0 1 1 {x0 + r:.1f} {y0}A{r:.1f} {r:.1f} 0 1 1 {x0 - r:.1f} {y0}", "l")
+    f.line(34, y0, 236, y0)
+    for z, kind in zip(cube, "abb"):
+        f.dot(x0 + u * z.real, y0 - u * z.imag, kind)
+    f.text(x0 + r + 8, y0 - 10, "∛2", "start"); f.text(x0 - 36, y0 - r - 2, "_ω_ ∛2", "end"); f.text(x0 - 36, y0 + r + 10, "_ω_² ∛2", "end")

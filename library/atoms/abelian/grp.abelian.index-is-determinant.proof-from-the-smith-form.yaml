@@ -3,7 +3,7 @@ kind: proof
 cluster: abelian
 status: draft
 body: |-
-  **Proof A that the index is the determinant: diagonalise.**
+  **Proof that the index is the determinant: diagonalise.**
 
   *Idea.* $D = PAQ$ has the same determinant as $A$ up to sign, and the order of $C_{d_1} \times \cdots \times C_{d_n}$ is the product of the diagonal.
 
@@ -38,6 +38,17 @@ annotations:
     and that the determinant is multiplicative.'
   packaging:
   - Direct.
+techniques:
+- atom: tech.choose-coordinates-that-fit
+  citation: Unimodular changes of basis turn $A$ into a diagonal matrix and change the determinant only by a sign.
+    For the diagonal matrix, index and determinant are both the product of the diagonal entries, up to sign.
+  distance: 2
+  span: whole
+- atom: tech.diagonalise-the-relation-matrix
+  citation: $\mathbb Z^n$ modulo the rows of $A$ becomes a product of the cyclic groups $C_{d_i}$ and copies of
+    $\mathbb Z$ once $A$ is in Smith normal form. Its order is then the product of the $d_i$, or infinite.
+  distance: 2
+  span: whole
 requires:
 - atom: grp.abelian.smith-normal-form
   capability: apply

@@ -24,10 +24,16 @@ annotations:
   uses_note:
   - '[[grp.linear.transvections-generate]]; multiplicativity of the determinant.'
   packaging:
-  - Direct. Proof A of [[grp.linear.transvections-generate]] gives the same factorisation by another route
+  - Direct. The row-reduction proof of [[grp.linear.transvections-generate]] gives the same factorisation by another route
     ($A = P^{-1} \Delta Q^{-1}$, and $\Delta Q^{-1} \Delta^{-1}$ is again a product of elementary transvections
     by part 4 of [[grp.linear.elementary-matrix-relations]]); that is not a new idea, so it is not written
     out as a second proof.
+techniques:
+- atom: tech.correct-it-by-a-known-element
+  citation: Matrices of determinant 1 are known to be products of transvections. A general $A$ is divided by $\mathrm{diag}(1,\dots,1,\det
+    A)$, which gives determinant 1, and then multiplied back.
+  distance: 1
+  span: whole
 requires:
 - atom: grp.linear.determinant-laws
   capability: apply

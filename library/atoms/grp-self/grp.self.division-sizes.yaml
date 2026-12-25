@@ -1,0 +1,23 @@
+id: grp.self.division-sizes
+kind: statement
+cluster: grp-self
+status: draft
+title: How many elements a finite division ring has
+gist: A finite ring with one different from zero in which every nonzero element has an inverse has a prime power
+  number of elements.
+body: |-
+  Let $R$ be a finite ring with $1\ne0$ in which every $a\ne0$ has an inverse. The multiplication need not be commutative. Then the additive group of $R$ is isomorphic to $C_p^n$ with a prime number $p$ and $n\ge1$. In particular $R$ has $p^n$ elements.
+
+  So no field has $6$ or $10$ or $12$ elements.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+relations:
+- relation: uses
+  target: grp.self.all-alike
+  reason: Multiplications make all nonzero elements alike for the addition.
+- relation: illuminates
+  target: ring.multiple.field-size
+  reason: The same number is found there for fields by a basis over the prime field. Here commutativity and the
+    prime field are not used.

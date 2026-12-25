@@ -1,0 +1,154 @@
+owner: dev.ring.factoring.degree-patterns.two-witnesses
+piles:
+- name: patterns
+  title: What each prime allows
+  show: 3
+  place: before "Does this always work?"
+  note: '*Add up degrees.* A factor is made of some of the irreducible pieces. So its degree is a sum of some of their degrees.
+    Then compare what different primes allow.'
+  items:
+  - id: dev.ring.factoring.degree-patterns.two-witnesses/allowed-degrees
+    marks: {purpose: add-up-degrees, capability: apply, about: [ring.factoring.degree-patterns], needs: [], world: integer
+        polynomials, load: 1}
+    form: choice
+    many: true
+    question: A polynomial of degree $5$ with integer coefficients and leading coefficient $1$ has modulo $7$ two irreducible
+      factors, of the degrees $2$ and $3$. Which degrees could a factor with rational coefficients have, as far as one can
+      tell from this? Constants other than $0$ and the polynomial itself count as factors, too. *Irreducible* means of positive
+      degree and not a product of two polynomials of positive degree over the field in question.
+    options:
+    - $0$
+    - $1$
+    - $2$
+    - $3$
+    - $4$
+    - $5$
+    answer:
+    - 0
+    - 2
+    - 3
+    - 5
+    explanation: A factor with rational coefficients leaves a factor of the same degree modulo $7$. This is made of none,
+      one or both of the irreducible factors, so its degree is $0$, $2$, $3$ or $5$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/TwoWitnesses.lean
+      declaration: Arche.Drills.Items.TwoWitnesses.allowed_degrees
+      scope: For every polynomial as in the drill, a factor with rational coefficients has degree 0, 2, 3 or 5. The polynomial
+        (X^2 + 1)(X^3 - 2) has the two degrees modulo 7 and has rational factors of all four degrees. So among the six options
+        exactly these four are possible.
+  - id: dev.ring.factoring.degree-patterns.two-witnesses/which-prove
+    marks: {purpose: compare-primes, capability: recognise, about: [ring.factoring.degree-patterns], needs: [], world: integer
+        polynomials, load: 2, belief: 'If a polynomial can be split modulo a prime, it can be split over the rational numbers.'}
+    form: choice
+    many: true
+    question: A polynomial with integer coefficients and leading coefficient $1$ is factored modulo different prime numbers.
+      Below are the degrees of its irreducible factors there. In which cases is it proved that it is irreducible over the
+      rational numbers? *Irreducible* means of positive degree and not a product of two polynomials of positive degree over
+      the field in question.
+    options:
+    - $1, 3$ modulo one prime, $2, 2$ modulo another
+    - $1, 3$ modulo one prime, $1, 1, 2$ modulo another
+    - $4$ modulo one prime
+    - $2, 2$ modulo one prime, $1, 1, 2$ modulo another
+    - $2, 3$ modulo one prime, $1, 4$ modulo another
+    answer:
+    - 0
+    - 2
+    - 4
+    explanation: In the first case one prime allows $0, 1, 3, 4$ and the other $0, 2, 4$. In the second both allow $1$.
+      In the third only $0$ and $4$ are allowed. In the fourth both allow $2$. In the last, one prime allows $0, 2, 3, 5$
+      and the other $0, 1, 4, 5$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/TwoWitnesses.lean
+      declaration: Arche.Drills.Items.TwoWitnesses.which_prove
+      scope: 'For the first, the third and the last case every polynomial with these degrees is irreducible over the rational
+        numbers, and each of these cases occurs. For the second and the fourth case a polynomial with these degrees that
+        is not irreducible is given: X(X^3 - 2) with the primes 7 and 5, and (X^2 + 1)(X^2 + 2) with 7 and 3. The sums of
+        degrees named in the explanation are proved too.'
+  - id: dev.ring.factoring.degree-patterns.two-witnesses/which-primes-count
+    marks: {purpose: watch-the-leading-coefficient, capability: recognise, about: [ring.factoring.degree-patterns], needs: [],
+      world: integer polynomials, load: 1, belief: A prime number that divides some coefficient is not allowed.}
+    form: choice
+    many: true
+    question: Let $f = 6X^3 + X + 5$. Modulo which of these prime numbers is it certain that each factor of $f$ with integer
+      coefficients keeps its degree?
+    options:
+    - $2$
+    - $3$
+    - $5$
+    - $7$
+    answer:
+    - 2
+    - 3
+    explanation: If a prime number does not divide the leading coefficient $6$, it does not divide the leading coefficient
+      of any factor. This holds for $5$ and $7$. Modulo $2$ and $3$ already $f$ itself loses its degree. That $5$ divides
+      the last coefficient does not matter.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/TwoWitnesses.lean
+      declaration: Arche.Drills.Items.TwoWitnesses.which_primes_count
+      scope: 'For each of the four primes: every factor of f with integer coefficients keeps its degree exactly if the prime
+        is 5 or 7. Also proved: modulo 2 and 3 the polynomial f itself has degree 1, and the general rule for a prime that
+        does not divide the leading coefficient.'
+- name: limits
+  title: What primes prove, and what not
+  show: 2
+  place: before "Two primes, from memory"
+  note: '*In which direction?* A rational factor leaves something modulo each prime. For each claim ask whether it goes
+    in this direction, and try to find a polynomial for which it fails.'
+  items:
+  - id: dev.ring.factoring.degree-patterns.two-witnesses/true-for-all
+    marks: {purpose: know-the-direction, capability: explain, about: [ring.reduction.everywhere-split, ring.factoring.degree-patterns],
+      needs: [], world: integer polynomials, load: 2, belief: 'If a polynomial can be split modulo every prime, it can be
+        split over the rational numbers.'}
+    form: choice
+    many: true
+    question: Let $f$ be a polynomial of degree at least $2$ with integer coefficients and leading coefficient $1$. Which
+      statements are always true? *Irreducible* means of positive degree and not a product of two polynomials of positive
+      degree over the field in question.
+    options:
+    - If $f$ is irreducible modulo one prime number, it is irreducible over the rational numbers.
+    - If $f$ is irreducible modulo no prime number, it is not irreducible over the rational numbers.
+    - If $f$ has a rational root, it has a root modulo every prime number.
+    - If $f$ is irreducible over the rational numbers, there is a prime number modulo which it is irreducible.
+    answer:
+    - 0
+    - 2
+    explanation: 'If $f$ had a rational factor of smaller positive degree, it would leave a factor of the same degree modulo
+      each prime. So the first is true, and a rational root $r$, which is an integer because the leading coefficient is
+      $1$, leaves a root. The others fail for $X^4 + 1$: it is irreducible over the rational numbers and a product of two
+      factors of degree $2$ modulo every prime number.'
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/TwoWitnesses.lean
+      declaration: Arche.Drills.Items.TwoWitnesses.true_for_all
+      scope: 'The first and the third statement are proved for every polynomial of the drill, and the second and the fourth
+        are refuted. Also proved: X^4 + 1 is irreducible over the rational numbers and modulo every prime a product of two
+        factors of degree 2.'
+  - id: dev.ring.factoring.degree-patterns.two-witnesses/one-of-three-squares
+    marks: {purpose: find-the-square, capability: apply, about: [ring.reduction.everywhere-split], needs: [], world: finite
+        fields, load: 1}
+    form: choice
+    many: true
+    question: For every odd prime number $p$ at least one of $-1$, $2$, $-2$ is a square modulo $p$. Which are squares for
+      $p = 11$ and $p = 13$?
+    options:
+    - $-1$ modulo $11$
+    - $2$ modulo $11$
+    - $-2$ modulo $11$
+    - $-1$ modulo $13$
+    - $2$ modulo $13$
+    - $-2$ modulo $13$
+    answer:
+    - 2
+    - 3
+    explanation: The squares modulo $11$ are $0, 1, 4, 9, 5, 3$. Here $-1 = 10$ and $2$ do not occur, and $-2 = 9$ does.
+      The squares modulo $13$ are $0, 1, 4, 9, 3, 12, 10$. Here $-1 = 12$ occurs, and $2$ and $-2 = 11$ do not.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/TwoWitnesses.lean
+      declaration: Arche.Drills.Items.TwoWitnesses.one_of_three_squares
+      scope: 'Each of the six options is decided, and the two lists of all squares modulo 11 and modulo 13 are proved. Also
+        proved: for every odd prime at least one of -1, 2, -2 is a square.'

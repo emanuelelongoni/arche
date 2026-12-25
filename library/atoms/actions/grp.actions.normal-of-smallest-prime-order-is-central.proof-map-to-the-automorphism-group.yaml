@@ -3,7 +3,7 @@ kind: proof
 cluster: actions
 status: draft
 body: |-
-  **Proof B: $G$ has no room to act on $N$ except as the identity.**
+  **Proof: $G$ has no room to act on $N$ except as the identity.**
 
   *Idea.* Conjugation gives a homomorphism from $G$ to the automorphism group of $N$, a group of order $p - 1$. Its image has order dividing both $|G|$ and $p - 1$, and those have no common prime factor.
 
@@ -32,6 +32,17 @@ annotations:
   - '[[grp.homs.aut-of-cyclic]], [[grp.homs.first-isomorphism]], [[grp.cosets.lagrange]].'
   packaging:
   - Direct, with one step by contradiction (a prime factor of $|I|$ cannot exist).
+techniques:
+- atom: tech.act-on-normal-subgroup-by-automorphisms
+  citation: $G$ acts on $N$ by conjugation, which gives a homomorphism into $\mathrm{Aut}(N)$, a group of order
+    $p-1$. Its image is trivial, so every element of $G$ commutes with $N$.
+  distance: 2
+  span: whole
+- atom: tech.squeeze-by-coprime-divisibility
+  citation: The order of the image of $G$ in $\mathrm{Aut}(N)$ divides both $|G|$ and $p-1$. No prime below $p$
+    divides $|G|$, so these two numbers are coprime and the image is trivial.
+  distance: 1
+  span: whole
 requires:
 - atom: grp.cosets.normal-subgroup
   capability: apply
@@ -51,3 +62,10 @@ requires:
 - atom: grp.cosets.centre
   capability: apply
   reason: Read triviality of the conjugation homomorphism as containment in the centre.
+lean:
+  path: lean/Arche/Lessons/Catalogue/Actions/NormalOfSmallestPrimeOrder.lean
+  declaration: Arche.Lessons.Catalogue.Actions.NormalOfSmallestPrimeOrder.byAutomorphisms
+  scope: 'The same theorem as for the proof by class sizes, by the route of the prose: conjugation maps the group to the automorphism
+    group of the subgroup, which has order p - 1, and the order of the image has no possible prime factor. The order
+    of the automorphism group of a cyclic group is taken from Mathlib. The remark in the statement that both hypotheses
+    are needed is not part of the theorem.'

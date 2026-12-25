@@ -3,7 +3,7 @@ kind: proof
 cluster: foundations
 status: draft
 body: |-
-  **Proof A of the characterisation: build a left identity and left inverses, then apply the one-sided theorem.**
+  **Proof of the characterisation: build a left identity and left inverses, then apply the one-sided theorem.**
 
   *Idea.* Solve $ya = a$ for one element $a$; the solution is a left identity *for $a$*. Then show it serves every element before calling it a left identity.
 
@@ -49,3 +49,11 @@ requires:
 - atom: grp.foundations.one-sided-axioms
   capability: apply
   reason: Conclude that the semigroup is a group once a left identity and left inverses have been constructed.
+lean:
+  path: lean/Arche/Lessons/GroupProofs/Foundations/PowersDivisionSquares.lean
+  declaration: Arche.Lessons.GroupProofs.Foundations.PowersDivisionSquares.division_by_one_sided_axioms
+  scope: The equivalence of the three statements for a non-empty semigroup, where being a group means having a two-sided
+    identity and two-sided inverses. As in the prose, a solution of ya = a for one a is shown to be a left identity
+    for every element, left inverses are solved for, and the theorem on one-sided axioms, proved in the file, is
+    applied. The remarks on the empty semigroup and on one-sided division, and the closing remark on which instances
+    were used, are left out.

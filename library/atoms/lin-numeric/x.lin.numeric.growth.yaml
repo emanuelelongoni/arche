@@ -1,0 +1,22 @@
+id: x.lin.numeric.growth
+kind: problem
+cluster: lin-numeric
+status: draft
+title: At most a doubling in each step
+gist: Exchanging rows does not forbid growth, but it bounds it.
+body: |-
+  Let $A$ be a real $n$ by $n$ matrix, $n\ge1$, whose entries have absolute values at most $M$. One eliminates without rounding, and in each step the pivot is an entry of its column with the largest absolute value among the rows not yet used. If this entry is $0$, the step is left out.
+
+  (a) Show that after $k$ steps all entries have absolute values at most $2^kM$.
+
+  (b) Now let the pivot in each step be an entry with the largest absolute value in the whole remaining matrix. For this one may exchange columns too. Eliminate in $\begin{pmatrix}1&0&1\\-1&1&1\\-1&-1&1\end{pmatrix}$ in both ways, beginning with the upper left corner. How large is the largest number that occurs in each way?
+source:
+  path: docs/proposals/levels/units/15-computation.yaml
+  original: true
+references: []
+exercises:
+- atom: lin.numeric.false-pivoting
+  capability: explain
+cue: named
+difficulty:
+- idea

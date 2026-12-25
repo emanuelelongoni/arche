@@ -3,7 +3,7 @@ kind: proof
 cluster: foundations
 status: draft
 body: |-
-  **Proof B of the theorem on generators: recover $g$ from $g^k$.**
+  **Proof of the theorem on generators: recover $g$ from $g^k$.**
 
   *Idea.* The element $g^k$ generates $G$ exactly when $g$ itself is a power of $g^k$, that is, when $g = g^{ku}$ for some integer $u$. That is a congruence $ku \equiv 1 \pmod n$ when $|g| = n$, and the equation $ku = 1$ when $g$ has infinite order.
 
@@ -44,11 +44,16 @@ annotations:
     [[grp.foundations.totient]], and Bézout''s identity for integers.'
   packaging:
   - Direct; one criterion $(\ast)$, then two cases of arithmetic.
+techniques:
+- atom: tech.bezout-on-exponents
+  citation: The element $g^k$ generates the group exactly when $g=(g^k)^u$ for some $u$. For order $n$ this means
+    $ku+nv=1$, which can be solved exactly when $k$ and $n$ are coprime.
+  distance: 1
+  span: whole
 requires:
 - atom: grp.foundations.generated-subgroup
   capability: apply
-  reason: Use minimality to recognise a power as a generator exactly when its subgroup contains the original
-    generator.
+  reason: Use minimality to recognise a power as a generator exactly when its subgroup contains the original generator.
 - atom: grp.foundations.laws-of-exponents
   capability: apply
   reason: Combine the nested powers into the product ku of the two integer exponents.
@@ -61,3 +66,11 @@ requires:
 - atom: grp.foundations.generating-set
   capability: apply
   reason: Match the generators with the corresponding singleton sets.
+lean:
+  path: lean/Arche/Lessons/GroupProofs/Foundations/WordsAndGenerators.lean
+  declaration: Arche.Lessons.GroupProofs.Foundations.WordsAndGenerators.generators_by_bezout
+  scope: Both parts for every cyclic group, with the criterion for all integers k, the list without repetition,
+    the counts phi(n) and 2, and the one-element generating sets. As in the prose, g^k generates exactly when g
+    = g^(ku) for some u, which is settled by Bezout for order n and by ku = 1 for infinite order. The rule for equality
+    of powers and Bezout's identity come from Mathlib; the final listing and count is a lemma shared with the other
+    proof.

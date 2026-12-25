@@ -3,7 +3,7 @@ kind: proof
 cluster: pgroups
 status: draft
 body: |-
-  **Proof C of the theorem: two normal subgroups of order $p$.**
+  **Proof of the theorem: two normal subgroups of order $p$.**
 
   *Idea.* If no element has order $p^2$, take two different subgroups of order $p$. Each has index $p$, the smallest prime dividing $p^2$, so each is normal; they meet only in $e$, so their elements commute with one another, and together they fill $G$.
 
@@ -75,6 +75,12 @@ annotations:
     classes.'
   packaging:
   - A case split on the largest order of an element; each case direct.
+techniques:
+- atom: tech.trap-a-commutator-in-two-normal-subgroups
+  citation: If no element has order $p^2$, there are two normal subgroups $H$ and $K$ of order $p$ that meet only
+    in $e$. Each $hkh^{-1}k^{-1}$ lies in both, so $h$ and $k$ commute.
+  distance: 1
+  span: whole
 requires:
 - atom: grp.cosets.lagrange
   capability: apply

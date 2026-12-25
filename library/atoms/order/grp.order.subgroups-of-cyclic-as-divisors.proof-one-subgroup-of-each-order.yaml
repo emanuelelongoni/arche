@@ -3,7 +3,7 @@ kind: proof
 cluster: order
 status: draft
 body: |-
-  **Proof A: one subgroup of each order.**
+  **Proof: one subgroup of each order.**
 
   *Idea.* $C_n$ has exactly one subgroup of each order $d$ dividing $n$, and the subgroup of order $d$ lies inside the subgroup of order $d'$ exactly when $d \mid d'$: one way by writing a generator as a power, the other by Lagrange's theorem.
 
@@ -42,3 +42,11 @@ requires:
 - atom: grp.foundations.subgroups-of-z
   capability: apply
   reason: Each subgroup of the integers is the set of multiples of a unique nonnegative integer.
+lean:
+  path: lean/Arche/Lessons/GroupProofs/Order/CyclicSubgroupsAsDivisors.lean
+  declaration: Arche.Lessons.GroupProofs.Order.CyclicSubgroupsAsDivisors.subgroups_as_divisors
+  scope: Both statements for an arbitrary cyclic group of order n at least 1 and for the integers, the generators
+    of the subgroups for every generator g, the images of 1 and 0, and the consequence that Sub(C_m) and Sub(C_n)
+    are isomorphic when D(m) and D(n) are. As in the prose, containment comes from writing a generator as a power
+    and divisibility from Lagrange's theorem; the lists of subgroups of a cyclic group and of the integers, which
+    the prose cites, come from certified files. The reference to Exercise 12 is not formalised.

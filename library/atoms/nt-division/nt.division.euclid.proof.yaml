@@ -28,6 +28,20 @@ source:
   original: true
 references: []
 proves: nt.division.euclid
+techniques:
+- atom: tech.find-an-invariant-of-the-moves
+  citation: The pair $(a,b)$ is replaced again and again by $b$ and the remainder. The numbers become smaller, but
+    the common divisors stay the same, so they can be read off at the end from $(r_N,0)$.
+  distance: 1
+  span:
+  - s1
+  - s2
+- atom: tech.iterate-until-the-chain-stabilises
+  citation: Division with remainder is repeated with the divisor and the remainder. The remainders are whole numbers
+    that fall and are never negative, so one of them is $0$. Then the last divisor is the answer.
+  distance: 1
+  span:
+  - s2
 requires:
 - atom: ring.euclid.integer-division
   capability: apply

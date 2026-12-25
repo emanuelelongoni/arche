@@ -3,7 +3,7 @@ kind: proof
 cluster: actions
 status: draft
 body: |-
-  **Proof C of Cauchy's theorem: the stabiliser of a subset of size $p^k$.**
+  **Proof of Cauchy's theorem: the stabiliser of a subset of size $p^k$.**
 
   *Idea.* Let $p^k$ be the full power of $p$ in $|G|$. The number of subsets of $G$ of size $p^k$ is not a multiple of $p$, so some orbit of $G$ on them, under left translation, has size prime to $p$. The stabiliser of a subset in that orbit has order divisible by $p^k$ and dividing $p^k$, so it has order exactly $p^k$; a suitable power of any of its elements other than $e$ has order $p$.
 
@@ -66,6 +66,12 @@ annotations:
     [[grp.foundations.order-of-power]].'
   packaging:
   - 'Direct: a count modulo $p$ picks out one orbit.'
+techniques:
+- atom: tech.act-on-subsets-of-fixed-size
+  citation: $G$ moves its subsets of size $p^k$ by left translation. Their number is prime to $p$, so some orbit
+    has size prime to $p$, and the stabiliser of a subset in it has order exactly $p^k$.
+  distance: 1
+  span: whole
 relations:
 - relation: uses
   target: grp.actions.lucas-congruence

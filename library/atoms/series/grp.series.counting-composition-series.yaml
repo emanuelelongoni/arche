@@ -19,7 +19,7 @@ body: |-
 
   $$c(A \times B) = \binom{l(A) + l(B)}{l(A)}\, c(A)\, c(B) .$$
 
-  The hypothesis $\gcd(|A|, |B|) = 1$ in part 3 cannot be dropped ([[grp.series.false-count-multiplies-over-direct-products]]). Part 2 for $n = 2$ is the count $p + 1$ of [[x.grp.series.composition-series.11]]; part 1 for cyclic groups is Proof B of [[grp.series.composition-series-of-cyclic-groups]]. The values for the groups of orders $8$ and $12$, among them $D_4$, $Q_8$ and $D_6$, are in Exercise 3, and those for every $D_n$ in Exercise 12.
+  The hypothesis $\gcd(|A|, |B|) = 1$ in part 3 cannot be dropped ([[grp.series.false-count-multiplies-over-direct-products]]). Part 2 for $n = 2$ is the count $p + 1$ of [[x.grp.series.composition-series.11]]; part 1 for cyclic groups is the recursive proof of [[grp.series.composition-series-of-cyclic-groups]]. The values for the groups of orders $8$ and $12$, among them $D_4$, $Q_8$ and $D_6$, are in Exercise 3, and those for every $D_n$ in Exercise 12.
 source:
   path: lessons/groups/series/06-composition-factors-in-practice.md
   first: 213
@@ -32,9 +32,8 @@ relations:
 - relation: generalises
   target: grp.series.composition-series-of-cyclic-groups
   reason: The recursion c(G) = sum of c(M) over the maximal normal subgroups M holds in every finite group;
-    for C_n the maximal normal subgroups are the subgroups of prime index, and the recursion becomes Proof
-    B of the count for cyclic groups.
+    for C_n the maximal normal subgroups are the subgroups of prime index, and the recursion becomes the recursive proof of the count for cyclic groups.
 - relation: same-idea-as
   target: grp.linear.flag-action
-  reason: The composition series of C_p^n are the complete flags of subspaces of F_p^n, and Proof B counts
+  reason: The composition series of C_p^n are the complete flags of subspaces of F_p^n, and the direct counting proof counts
     them as one orbit of GL_n(F_p) with the triangular group as stabiliser.

@@ -1,0 +1,31 @@
+id: x.cat.looks.cut
+kind: problem
+cluster: cat-looks
+status: draft
+title: Lists without an object among the fractions
+gist: Treat the ordered set of fractions as a category and find out which lists of arrows come from a fraction.
+body: |-
+  Read the ordered set $\mathbb Q$ as a category, with one arrow $p\to q$ if $p\le q$ and none otherwise.
+
+  (a) Let $P$ be a presheaf on this category such that each set $P(q)$ has at most one element. Show that $D=\{q:P(q)\ne\varnothing\}$ contains with $q$ all smaller fractions, and that every such set $D$ occurs. When is $P$ isomorphic to $y(q)$ for some fraction $q$?
+
+  (b) Show that $D=\{q\in\mathbb Q:q\le0\text{ or }q^2<2\}$ does not come from a fraction. (Try $\frac{2q+2}{q+2}$.)
+
+  (c) What does Yoneda's lemma say for the set $D$ of a presheaf as in (a)?
+
+  (d) Show that the sets $D$ which are not empty, are not all of $\mathbb Q$, contain with $q$ all smaller fractions and have no largest element are exactly the sets $\{q\in\mathbb Q:q<r\}$ with a real number $r$.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: cat.looks.lemma
+  capability: apply
+  reason: Presheaves on an ordered set are considered.
+- atom: cat.order.thin
+  capability: apply
+  reason: An ordered set is read as a category with at most one arrow between two objects.
+cue: named
+difficulty:
+- idea
+- coordination

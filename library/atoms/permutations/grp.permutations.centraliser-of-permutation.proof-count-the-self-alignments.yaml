@@ -3,7 +3,7 @@ kind: proof
 cluster: permutations
 status: draft
 body: |-
-  **Proof A of the centraliser formula: write $\tau$ under itself.**
+  **Proof of the centraliser formula: write $\tau$ under itself.**
 
   *Idea.* $\sigma$ commutes with $\tau$ exactly when $\sigma\tau\sigma^{-1} = \tau$, that is, when relabelling $\tau$ by $\sigma$ gives $\tau$ back. Such a relabelling must carry each cycle onto a cycle of the same length, starting anywhere on it. Count the choices.
 
@@ -48,6 +48,12 @@ annotations:
     [[grp.permutations.conjugation-relabels]], [[grp.permutations.cycle-decomposition]], [[grp.permutations.disjoint-permutations-commute]].'
   packaging:
   - 'Direct: a description of the set, then a count by successive choices.'
+techniques:
+- atom: tech.count-by-successive-choices
+  citation: A permutation commuting with $\tau$ carries cycles of $\tau$ to cycles of the same length. One chooses
+    which cycle goes to which, then where each one starts, and multiplies the numbers of choices.
+  distance: 1
+  span: whole
 requires:
 - atom: grp.permutations.conjugation-relabels
   capability: apply

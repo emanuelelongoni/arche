@@ -3,11 +3,11 @@ kind: proof
 cluster: pgroups
 status: draft
 body: |-
-  **Proof A of the theorem on normal subgroups of order $p^2$: the $p$-part of $\mathrm{Aut}(N)$ is $p$.**
+  **Proof of the theorem on normal subgroups of order $p^2$: the $p$-part of $\mathrm{Aut}(N)$ is $p$.**
 
   *Idea.* $G/C_G(N)$ is a $p$-group inside $\mathrm{Aut}(N)$, and for each of the two groups of order $p^2$ the highest power of $p$ dividing the order of the automorphism group is $p$.
 
-  $N$ has order $p^2$, so it is abelian by [[grp.pgroups.order-p-squared]], and by [[grp.pgroups.order-p-squared-classification]] it is isomorphic to $C_{p^2}$ or to $C_p \times C_p$. As in Proof B of the corollary, conjugation embeds $G/C_G(N)$ in $\mathrm{Aut}(N)$ ([[grp.homs.n-over-c]]), so $|G/C_G(N)|$ divides $|\mathrm{Aut}(N)|$; it is also a power of $p$.
+  $N$ has order $p^2$, so it is abelian by [[grp.pgroups.order-p-squared]], and by [[grp.pgroups.order-p-squared-classification]] it is isomorphic to $C_{p^2}$ or to $C_p \times C_p$. As in the action proof of the corollary, conjugation embeds $G/C_G(N)$ in $\mathrm{Aut}(N)$ ([[grp.homs.n-over-c]]), so $|G/C_G(N)|$ divides $|\mathrm{Aut}(N)|$; it is also a power of $p$.
 
   - If $N \cong C_{p^2}$, then $|\mathrm{Aut}(N)|$ is the number of units of $\mathbb{Z}/p^2$ ([[grp.homs.aut-of-cyclic]]), which is $p^2 - p = p(p - 1)$.
   - If $N \cong C_p \times C_p$, choose generators $u, v$ of $N$ with $N = \langle u \rangle \times \langle v \rangle$, each of order $p$. An automorphism is determined by the images of $u$ and $v$. The image $u'$ of $u$ must be one of the $p^2 - 1$ non-identity elements, and the image $v'$ of $v$ must lie outside $\langle u' \rangle$, or the image would lie in $\langle u' \rangle$; that leaves $p^2 - p$ choices. Conversely, for any such $u', v'$ the rule $u^i v^j \mapsto u'^i v'^j$ (exponents modulo $p$) is a well-defined homomorphism, because $N$ is abelian and $u', v'$ have order dividing $p$; its image $\langle u', v' \rangle$ strictly contains $\langle u' \rangle$, so has order $p^2$, and the map is a bijection. So $|\mathrm{Aut}(N)| = (p^2 - 1)(p^2 - p) = p (p - 1)^2 (p + 1)$.

@@ -3,11 +3,11 @@ kind: proof
 cluster: homomorphisms
 status: draft
 body: |-
-  **Proof B of the butterfly lemma: divide by $A_0$ first.**
+  **Proof of the butterfly lemma: divide by $A_0$ first.**
 
   *Idea.* In $A/A_0$ the subgroup $A_0$ has collapsed, so the left wing becomes a quotient $P/P_0$ of images of $C$ and $A \cap B_0$. The body $C$ maps onto $P$, and the preimage of $P_0$ in $C$ is $K$. So both the wing and the body are copies of $P/P_0$.
 
-  Use the notation of Proof B of the normality theorem: $\pi : A \to A/A_0$ is the projection, $P = \pi(C)$ and $P_0 = \pi(A \cap B_0)$, and $\sigma : C \to P$ and $\rho : L \to P$ are the restrictions of $\pi$ to $C$ and to $L = A_0 C$, both taken with codomain $P$ (for $\rho$ this is allowed because $\pi(A_0 C) = \pi(C)$, as *The wing* shows). Only part 1 of the normality theorem is taken as known: $A \cap B_0 \trianglelefteq C$. Everything else the proof needs about the six subgroups is obtained on the way.
+  Use the notation of the kernel-and-preimage proof of the normality theorem: $\pi : A \to A/A_0$ is the projection, $P = \pi(C)$ and $P_0 = \pi(A \cap B_0)$, and $\sigma : C \to P$ and $\rho : L \to P$ are the restrictions of $\pi$ to $C$ and to $L = A_0 C$, both taken with codomain $P$ (for $\rho$ this is allowed because $\pi(A_0 C) = \pi(C)$, as *The wing* shows). Only part 1 of the normality theorem is taken as known: $A \cap B_0 \trianglelefteq C$. Everything else the proof needs about the six subgroups is obtained on the way.
 
   *The wing.* $L = A_0 C$ is the preimage of the subgroup $P = \pi(C)$ under $\pi$ ([[grp.homs.image-preimage-formulas]], part 1, which gives the product of $C$ with the kernel $A_0$ in either order), hence a subgroup of $A$ containing $A_0$ ([[grp.homs.preimage-of-subgroup]]); and $\rho$ maps $L$ onto $\pi(A_0 C) = \pi(C) = P$, with kernel $L \cap A_0 = A_0$. Likewise $L_0 = A_0(A \cap B_0) = \pi^{-1}(P_0)$ is a subgroup with $A_0 \le L_0 \le L$, and $\rho(L_0) = \pi(A \cap B_0) = P_0$. Since $A \cap B_0 \trianglelefteq C$, its image $P_0$ is normal in $\sigma(C) = P$ ([[grp.homs.image-of-normal-subgroup]], part 2). The correspondence along the surjection $\rho : L \to P$ ([[grp.homs.correspondence-for-surjections]], part 2), applied to $A_0 \le L_0 \le L$, now says: $L_0 \trianglelefteq L$, because $\rho(L_0) = P_0 \trianglelefteq P$, and
 
@@ -17,7 +17,7 @@ body: |-
 
   $$C/K \cong P/P_0, \qquad xK \mapsto \sigma(x) P_0 .$$
 
-  *Together.* For $x \in C$, the first isomorphism sends $xK$ to $\sigma(x)P_0 = \rho(x)P_0$, and the inverse of the wing isomorphism sends this to $xL_0$. The composite $C/K \to L/L_0$, $xK \mapsto xL_0$, is an isomorphism ([[grp.homs.isomorphism-equivalence]]), which is statement 1; for $a \in A_0$, $\rho(ax) = \rho(x)$, so the inverse sends $axL_0$ to $xK$. The same argument in $B/B_0$, for the mirror configuration, gives statement 2, and statement 3 follows by composing as in Proof A. $\blacksquare$
+  *Together.* For $x \in C$, the first isomorphism sends $xK$ to $\sigma(x)P_0 = \rho(x)P_0$, and the inverse of the wing isomorphism sends this to $xL_0$. The composite $C/K \to L/L_0$, $xK \mapsto xL_0$, is an isomorphism ([[grp.homs.isomorphism-equivalence]]), which is statement 1; for $a \in A_0$, $\rho(ax) = \rho(x)$, so the inverse sends $axL_0$ to $xK$. The same argument in $B/B_0$, for the mirror configuration, gives statement 2, and statement 3 follows by composing as in the double-diamond proof. $\blacksquare$
 source:
   path: lessons/groups/homomorphisms/08-butterfly.md
   first: 317
@@ -77,8 +77,8 @@ requires:
   reason: Project away A0 and B0 and compute the kernels of the restrictions to C and to each wing.
 - atom: grp.homs.image-preimage-formulas
   capability: apply
-  reason: Compute the wing subgroups and the body subgroup by pulling back their images, and use surjectivity
-    to identify the image of the preimage.
+  reason: Compute the wing subgroups and the body subgroup by pulling back their images, and use surjectivity to
+    identify the image of the preimage.
 - atom: grp.homs.preimage-of-subgroup
   capability: apply
   reason: Recognise the computed preimages as subgroups above the relevant kernels.
@@ -94,3 +94,11 @@ requires:
 - atom: grp.homs.composite-of-homomorphisms
   capability: apply
   reason: Compose the isomorphisms through the common image quotient to obtain the indicated maps.
+lean:
+  path: lean/Arche/Lessons/GroupProofs/Homomorphisms/ButterflyThreeWays.lean
+  declaration: Arche.Lessons.GroupProofs.Homomorphisms.ButterflyThreeWays.butterfly_by_projection
+  scope: The same claim as for the proof by the diamond, with the remark on different subquotients again left out.
+    As in the prose, only the normality of A ∩ B₀ in C is used from the start; the wing and the body are preimages
+    of P₀ under the restrictions of the projection A → A/A₀, so both quotients are isomorphic to P/P₀, and the mirror
+    case is composed with this one. The isomorphism of a quotient by a preimage with the quotient of the image is
+    proved in the file.

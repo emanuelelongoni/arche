@@ -19,6 +19,14 @@ source:
   original: true
 references: []
 proves: nt.digits.order
+techniques:
+- atom: tech.split-off-one-piece
+  citation: If two numbers have the same first digit, it is taken off and the rests, turned upside down, are compared
+    in the opposite order. This is repeated until the first digits differ.
+  distance: 2
+  span:
+  - s2
+  - s3
 requires:
 - atom: nt.approx.continued-fraction
   capability: apply

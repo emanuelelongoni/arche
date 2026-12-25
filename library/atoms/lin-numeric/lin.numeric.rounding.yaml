@@ -1,0 +1,22 @@
+id: lin.numeric.rounding
+kind: statement
+cluster: lin-numeric
+status: draft
+title: One rounding is a small relative error
+gist: Rounding to a nearest floating-point number changes a number by a factor close to one, whatever its size.
+body: |-
+  Let $F$ be the floating-point numbers with $t\ge1$ digits to the base $\beta\ge2$, and $u=\frac12\beta^{1-t}$. For every real number $x$ there is a nearest number in $F$. Let $\hat x$ be a nearest one.
+
+  (a) $\hat x=x(1+\delta)$ for some $\delta$ with $|\delta|\le u$.
+
+  (b) $x=\hat x(1+\delta')$ for some $\delta'$ with $|\delta'|\le u$.
+
+  So if a machine gives for each operation a number of $F$ that is nearest to the exact result, it calculates with the accuracy $u$.
+source:
+  path: docs/proposals/levels/units/15-computation.yaml
+  original: true
+references: []
+requires:
+- atom: lin.numeric.floating
+  capability: read
+  reason: Know the set of numbers that are kept and the unit roundoff.

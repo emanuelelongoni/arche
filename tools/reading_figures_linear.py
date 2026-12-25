@@ -1396,3 +1396,48 @@ if reading("dev.lin.canonical.chains.impossible-ranks"):
             f.text(x, 50, name)
             if j < 2: f.arrow(x, 26, x + 64, 26)
         f.text(214, 31, "_φ_ = 1")
+
+if reading("dev.lin.canonical.jordan.one-tiny-entry"):
+    # Section of the surfaces x² + yz = c: with y = s + t and z = s - t it is x² + s² - t² = c, drawn for s = 0.
+    with Fig("cone", 172) as f:
+        O, u = (128, 86), 26
+        at = lambda x, t: (O[0] + u * x, O[1] - u * t)
+        for sx, st in ((1, 1), (1, -1)):
+            f.line(*at(-2.7 * sx, -2.7 * st), *at(2.7 * sx, 2.7 * st), "l")
+        span = [-2.4 + 0.2 * k for k in range(25)]
+        curve = lambda pts: f.path("M" + "L".join(f"{x:.1f} {y:.1f}" for x, y in pts), "h")
+        for sign in (1, -1):
+            curve([at(sign * math.sqrt(1 + t * t), t) for t in span])
+            curve([at(x, sign * math.sqrt(1 + x * x)) for x in span])
+        f.dot(*O, "b", 5)
+        f.text(224, 91, "_c_ > 0"); f.text(128, 22, "_c_ < 0"); f.text(216, 26, "_c_ = 0")
+
+if reading("dev.lin.canonical.cyclic.six-of-168"):
+    with Fig("path", 78) as f:
+        for j, name in enumerate(("_v_", "_Tv_", "_T_²_v_", "_T_³_v_")):
+            x = 30 + 62 * j
+            f.dot(x, 30, ("a", "a", "b", "c")[j])
+            f.text(x, 54, name)
+            if j < 3: f.arrow(x, 30, x + 62, 30)
+        f.text(154, 16, "_φ_ = 1")
+
+if reading("dev.lin.canonical.fields.a-real-one"):
+    # The lattices with the squared lengths x² + 5y² and 2x² + 2xy + 3y².
+    with Fig("lattices", 132) as f:
+        u = 21
+        for cx, a, b in ((62, (1, 0), (0, math.sqrt(5))), (194, (math.sqrt(2), 0), (1 / math.sqrt(2), math.sqrt(2.5)))):
+            f.raw(f'<circle class="h" fill="none" cx="{cx}" cy="66" r="{u}"/>')
+            for x in range(-5, 6):
+                for y in range(-2, 3):
+                    X, Y = u * (x * a[0] + y * b[0]), u * (x * a[1] + y * b[1])
+                    if abs(X) < 56 and abs(Y) < 58:
+                        f.dot(cx + X, 66 - Y, "b" if x == y == 0 else "a", 4)
+
+if reading("dev.lin.canonical.squares.a-few-zeros"):
+    with Fig("steps", 84) as f:
+        xs = [32 + 48 * j for j in range(5)]
+        for j in range(3):
+            a, b = xs[j], xs[j + 2]
+            s = -1 if j % 2 == 0 else 1
+            f.path(f"M{a + 5} {42 + 7 * s}Q{(a + b) / 2} {42 + 36 * s} {b - 5} {42 + 7 * s}", "l")
+        for j, x in enumerate(xs): f.dot(x, 42, "a" if j % 2 == 0 else "b")

@@ -1,0 +1,105 @@
+owner: dev.lin.canonical.jordan.one-tiny-entry
+piles:
+- name: blocks
+  title: Counting blocks
+  show: 2
+  place: before "Are two polynomials enough?"
+  note: '*Write the ranks for one eigenvalue at a time.* Begin with the size of the matrix, then the ranks of the powers.
+    The differences count the blocks of size at least one, two, three, and so on.'
+  items:
+  - id: dev.lin.canonical.jordan.one-tiny-entry/count-blocks
+    marks: {purpose: blocks-from-ranks, capability: apply, about: [lin.operator.jordan], needs: [], world: similar matrices,
+      load: 2}
+    form: numbers
+    question: A complex matrix $A$ of size $6$ has the characteristic polynomial $(t - 2)^4(t - 5)^2$. The ranks of $A -
+      2$, $(A - 2)^2$, $(A - 2)^3$ are $4, 3, 2$, and the rank of $A - 5$ is $5$. How many Jordan blocks does $A$ have in
+      all, and what is the size of the largest one?
+    rows:
+    - blocks in all
+    - largest size
+    answer:
+    - 3
+    - 3
+    explanation: 'For $2$ the ranks $6, 4, 3, 2$ fall by $2, 1, 1$: two blocks, one of them of size at least $2$, and one
+      of size at least $3$. The sizes add up to $4$, so they are $3$ and $1$. For $5$ the rank falls by $1$, so there is
+      one block, and it has size $2$.'
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/OneTinyEntry.lean
+      declaration: Arche.Drills.Items.OneTinyEntry.count_blocks
+      scope: To be written.
+  - id: dev.lin.canonical.jordan.one-tiny-entry/similar-to-this
+    marks: {purpose: similar-of-size-two, capability: explain, about: [lin.operator.jordan, lin.canonical.size-three], needs: [],
+      world: similar matrices, load: 2, belief: The class of a matrix depends on the size of its entries.}
+    form: choice
+    many: true
+    question: Which of these matrices are similar over $\mathbb{R}$ to $\begin{pmatrix} 3 & 1 \\ 0 & 3 \end{pmatrix}$?
+    options:
+    - $\begin{pmatrix} 3 & 0 \\ 1 & 3 \end{pmatrix}$
+    - $\begin{pmatrix} 3 & -7 \\ 0 & 3 \end{pmatrix}$
+    - $\begin{pmatrix} 3 & 0 \\ 0 & 3 \end{pmatrix}$
+    - $\begin{pmatrix} 4 & 1 \\ -1 & 2 \end{pmatrix}$
+    - $\begin{pmatrix} 2 & 1 \\ 0 & 4 \end{pmatrix}$
+    answer:
+    - 0
+    - 1
+    - 3
+    explanation: All matrices of size two with the characteristic polynomial $(t - 3)^2$ are similar to this one, except
+      $3$ times the identity, which is similar only to itself. So calculate trace and determinant, which must be $6$ and
+      $9$. The last matrix has the trace $6$, but the determinant $8$, so its eigenvalues are $2$ and $4$.
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/OneTinyEntry.lean
+      declaration: Arche.Drills.Items.OneTinyEntry.similar_to_this
+      scope: To be written.
+- name: polynomials
+  title: What the polynomials leave open
+  show: 2
+  place: before "A form that no computer can round"
+  note: '*One eigenvalue at a time.* The characteristic polynomial gives the sum of its block sizes, and the minimal polynomial
+    gives the largest. Write down all lists with this sum and this largest number.'
+  items:
+  - id: dev.lin.canonical.jordan.one-tiny-entry/classes-left-open
+    marks: {purpose: classes-for-two-polynomials, capability: apply, about: [lin.operator.jordan], needs: [], world: similar
+        matrices, load: 2}
+    form: numbers
+    question: How many classes of similar complex matrices have the characteristic polynomial $\chi$ and the minimal polynomial
+      $\mu$?
+    rows:
+    - $\chi = t^5$, $\mu = t^2$
+    - $\chi = (t - 1)^3(t + 1)^3$, $\mu = (t - 1)^2(t + 1)$
+    answer:
+    - 2
+    - 1
+    explanation: 'For the first, the block sizes add up to $5$ and the largest is $2$: $2, 2, 1$ or $2, 1, 1, 1$. For the
+      second, the sizes for $1$ add up to $3$ with the largest $2$, so they are $2, 1$. The sizes for $-1$ add up to $3$
+      with the largest $1$, so they are $1, 1, 1$. There is only one class, although the size of the matrix is $6$.'
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/OneTinyEntry.lean
+      declaration: Arche.Drills.Items.OneTinyEntry.classes_left_open
+      scope: To be written.
+  - id: dev.lin.canonical.jordan.one-tiny-entry/when-mu-decides
+    marks: {purpose: when-two-polynomials-decide, capability: explain, about: [lin.canonical.size-three, lin.operator.jordan],
+      needs: [], world: similar matrices, load: 2, belief: The two polynomials never decide from size four on.}
+    form: choice
+    many: true
+    question: For which characteristic polynomials is a complex matrix of size $4$ determined up to similarity, if one also
+      knows its minimal polynomial?
+    options:
+    - $t^4$
+    - $t^2(t - 1)^2$
+    - $t^3(t - 1)$
+    - $t^4 - 1$
+    answer:
+    - 1
+    - 2
+    - 3
+    explanation: It depends on how often one eigenvalue occurs. Up to three times, the largest block determines the others.
+      If an eigenvalue occurs four times, the sizes $2, 2$ and $2, 1, 1$ have the same largest number. So only $t^4$ is
+      a problem here. The polynomial $t^4 - 1$ has four different roots, and there is only one class.
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/OneTinyEntry.lean
+      declaration: Arche.Drills.Items.OneTinyEntry.when_mu_decides
+      scope: To be written.

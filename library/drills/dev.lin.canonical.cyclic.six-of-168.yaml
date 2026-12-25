@@ -1,0 +1,105 @@
+owner: dev.lin.canonical.cyclic.six-of-168
+piles:
+- name: pieces
+  title: Pieces and their polynomials
+  show: 2
+  place: before "A name for every operator"
+  note: '*Degree is dimension.* A cyclic piece has the dimension of its polynomial. In the list each polynomial divides
+    the next, and the last one is the minimal polynomial.'
+  items:
+  - id: dev.lin.canonical.cyclic.six-of-168/which-lists
+    marks: {purpose: lists-for-an-operator, capability: explain, about: [lin.canonical.split-cyclic, mod.pid.rational-form],
+      needs: [], world: cyclic pieces, load: 2, belief: The polynomials of the pieces are the irreducible factors.}
+    form: choice
+    many: true
+    question: An operator on a real space of dimension $4$ has the minimal polynomial $(t - 1)(t - 2)$. Write the space
+      as a direct sum of cyclic pieces whose polynomials $f_1, \dots, f_k$ divide each other in this order. Which lists
+      are possible?
+    options:
+    - $(t - 1)(t - 2),\ (t - 1)(t - 2)$
+    - $t - 1,\ t - 2,\ (t - 1)(t - 2)$
+    - $t - 1,\ t - 1,\ (t - 1)(t - 2)$
+    - $t - 2,\ t - 2,\ (t - 1)(t - 2)$
+    answer:
+    - 0
+    - 2
+    - 3
+    explanation: The last polynomial is $(t - 1)(t - 2)$, the degrees add up to $4$, and each polynomial divides the next.
+      So before the last there is either the same polynomial again, or two of degree one that divide each other, and these
+      are equal. In $t - 1,\ t - 2,\ (t - 1)(t - 2)$ the first does not divide the second.
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/SixOf168.lean
+      declaration: Arche.Drills.Items.SixOf168.which_lists
+      scope: To be written.
+  - id: dev.lin.canonical.cyclic.six-of-168/split-off
+    marks: {purpose: kept-complement-for-cyclic, capability: explain, about: [lin.canonical.split-cyclic], needs: [], world: cyclic
+        pieces, load: 2, belief: A vector that needs a smaller polynomial never gives a piece with a kept complement.}
+    form: choice
+    many: true
+    question: Let $T$ be an operator on a space with the basis $a, b, c$ with $Ta = b$, $Tb = 0$ and $Tc = 0$. For which
+      vectors $v$ has the span of $v, Tv, T^2v, \dots$ a complement that $T$ maps into itself?
+    options:
+    - $a$
+    - $b$
+    - $c$
+    - $a + c$
+    answer:
+    - 0
+    - 2
+    - 3
+    explanation: 'The minimal polynomial is $t^2$. The vectors $a$ and $a + c$ need it, so their pieces have a complement.
+      For $c$ a complement is the span of $a$ and $b$. For $b$ there is none: such a complement $W$ would have dimension
+      $2$ and not contain $b$. So it is not in the kernel, whose basis is $b, c$, and it contains some $x = \alpha a + \cdots$
+      with $\alpha \ne 0$. Then $Tx = \alpha b$ lies in $W$, a contradiction.'
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/SixOf168.lean
+      declaration: Arche.Drills.Items.SixOf168.split_off
+      scope: To be written.
+- name: classes
+  title: Classes and their sizes
+  show: 2
+  place: before the last proof
+  note: '*Count without matrices.* First write down the lists, with degrees that add up to the size. For the number of matrices
+    in a class, count what else is given, and not the matrices one by one.'
+  items:
+  - id: dev.lin.canonical.cyclic.six-of-168/size-two
+    marks: {purpose: classes-over-two-elements, capability: apply, about: [mod.pid.rational-form], needs: [], world: cyclic
+        pieces, load: 2}
+    form: numbers
+    question: Over the field with the elements $0$ and $1$ there are $16$ matrices of size two. Into how many classes of
+      similar matrices do they fall, and how many of these classes consist of invertible matrices?
+    rows:
+    - all classes
+    - invertible
+    answer:
+    - 6
+    - 3
+    explanation: 'One polynomial of degree two: $t^2$, $t^2 + 1$, $t^2 + t$, $t^2 + t + 1$. Two polynomials of degree one
+      that divide each other: $t, t$ or $t + 1, t + 1$. These are six classes. The matrix is invertible if $0$ is not a
+      root: $t^2 + 1$, $t^2 + t + 1$, and $t + 1, t + 1$.'
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/SixOf168.lean
+      declaration: Arche.Drills.Items.SixOf168.size_two
+      scope: To be written.
+  - id: dev.lin.canonical.cyclic.six-of-168/least-in-common
+    marks: {purpose: irreducible-minimal-polynomial, capability: apply, about: [mod.pid.rational-form], needs: [], world: cyclic
+        pieces, load: 2}
+    form: choice
+    question: Let $A$ and $B$ be rational matrices of size $4$, and let both have the minimal polynomial $t^2 - 2$. What
+      follows?
+    options:
+    - $A$ and $B$ are similar over $\mathbb{Q}$.
+    - They are similar over $\mathbb{R}$, but perhaps not over $\mathbb{Q}$.
+    - They need not be similar, because their characteristic polynomials can be different.
+    answer: 0
+    explanation: $t^2 - 2$ is irreducible over $\mathbb{Q}$. The list ends with it, all its members divide it and are not
+      constant, so all are equal to it. The degrees add up to $4$, so there are two. Both matrices have the same list, and
+      so they are similar over $\mathbb{Q}$. The two polynomials are often not enough for size four, but here they are.
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/SixOf168.lean
+      declaration: Arche.Drills.Items.SixOf168.least_in_common
+      scope: To be written.

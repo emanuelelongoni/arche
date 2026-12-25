@@ -1,0 +1,104 @@
+owner: dev.lin.canonical.fields.a-real-one
+piles:
+- name: ranks
+  title: Ranks and polynomials
+  show: 2
+  place: 'before "A gift: the transpose"'
+  note: '*Divide by the degree.* For an irreducible polynomial $p$ the rank falls by the degree of $p$ for each piece. So
+    the fall, divided by the degree, is a number of pieces.'
+  items:
+  - id: dev.lin.canonical.fields.a-real-one/real-pieces
+    marks: {purpose: pieces-from-ranks, capability: apply, about: [lin.canonical.rank-count], needs: [], world: similarity
+        over two fields, load: 2}
+    form: numbers
+    question: Let $T$ be an operator on a real space of dimension $10$ with $(T^2 + 1)^3 = 0$. The rank of $T^2 + 1$ is
+      $6$, and the rank of $(T^2 + 1)^2$ is $2$. The space is a direct sum of cyclic pieces with the polynomials $t^2 +
+      1$, $(t^2 + 1)^2$ or $(t^2 + 1)^3$. How many pieces of each kind are there?
+    rows:
+    - $t^2 + 1$
+    - $(t^2 + 1)^2$
+    - $(t^2 + 1)^3$
+    answer:
+    - 0
+    - 1
+    - 1
+    explanation: 'The ranks $10, 6, 2, 0$ fall by $4, 4, 2$. The degree of $t^2 + 1$ is $2$. So there are $2$ pieces, $2$
+      in which the exponent is at least $2$, and $1$ in which it is $3$. Check the dimension: $4 + 6 = 10$.'
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/ARealOne.lean
+      declaration: Arche.Drills.Items.ARealOne.real_pieces
+      scope: To be written.
+  - id: dev.lin.canonical.fields.a-real-one/go-down
+    marks: {purpose: down-to-a-smaller-field, capability: explain, about: [lin.canonical.same-ranks], needs: [], world: similarity
+        over two fields, load: 2, belief: Similar over the complex numbers says little about the rational numbers.}
+    form: choice
+    many: true
+    question: Let $A$ and $B$ be matrices of the same size with rational entries. In which cases can you conclude that they
+      are similar over $\mathbb{Q}$?
+    options:
+    - $AP = PB$ for an invertible complex matrix $P$.
+    - They are similar over $\mathbb{R}$.
+    - $A$ and $B$ have the same rank.
+    - $A^3 = 2I$ and $B^3 = 2I$.
+    answer:
+    - 0
+    - 1
+    - 3
+    explanation: 'Similarity over a larger field implies similarity over $\mathbb{Q}$, whatever the field is. The third
+      condition speaks only about the rank of $A$ and not about polynomials in $A$: the matrices $1$ and $2$ of size one
+      have the same rank. For the last, a matrix with $A^3 = 2$ has the irreducible minimal polynomial $t^3 - 2$. So all
+      its pieces have this polynomial, and their number is given by the size.'
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/ARealOne.lean
+      declaration: Arche.Drills.Items.ARealOne.go_down
+      scope: To be written.
+- name: integers
+  title: Only whole numbers
+  show: 2
+  place: before the last proof
+  note: '*Areas survive.* If a change of basis and its inverse have integer entries, its determinant is $1$ or $-1$. So
+    the areas of the parallelograms with the sides $v$ and $Av$ are the same for both matrices, up to one sign.'
+  items:
+  - id: dev.lin.canonical.fields.a-real-one/smallest-area
+    marks: {purpose: smallest-area-of-a-matrix, capability: apply, about: [lin.canonical.false-integers], needs: [], world: similarity
+        over two fields, load: 2}
+    form: numbers
+    question: For a matrix $A$ of size two and a vector $v$ let $q(v) = \det(v, Av)$. What is the smallest value of $|q(v)|$
+      for integer vectors $v \ne 0$?
+    rows:
+    - $A = \begin{pmatrix} 0 & -6 \\ 1 & 0 \end{pmatrix}$
+    - $A = \begin{pmatrix} 0 & -3 \\ 2 & 0 \end{pmatrix}$
+    answer:
+    - 1
+    - 2
+    explanation: For $v = (x, y)$ the first matrix gives $x^2 + 6y^2$, with the smallest value $1$ at $(1, 0)$. The second
+      gives $2x^2 + 3y^2$, with the smallest value $2$. Both matrices have the square $-6I$. So they are similar over $\mathbb{Q}$,
+      but not over the integers.
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/ARealOne.lean
+      declaration: Arche.Drills.Items.ARealOne.smallest_area
+      scope: To be written.
+  - id: dev.lin.canonical.fields.a-real-one/two-reflections
+    marks: {purpose: two-reflections-over-integers, capability: explain, about: [lin.canonical.false-integers], needs: [],
+      world: similarity over two fields, load: 2, belief: 'If the eigenvalues are integers, similarity over the rational
+        numbers is enough.'}
+    form: choice
+    question: Let $D = \begin{pmatrix} 1 & 0 \\ 0 & -1 \end{pmatrix}$ and $E = \begin{pmatrix} 0 & 1 \\ 1 & 0 \end{pmatrix}$.
+      Over which numbers are they similar? (Over the integers we ask for a $P$ such that $P$ and $P^{-1}$ have integer entries.)
+    options:
+    - Over $\mathbb{Q}$ and $\mathbb{R}$, but not over the integers.
+    - Over $\mathbb{R}$, but not over $\mathbb{Q}$.
+    - Over all three.
+    - Over none of them.
+    answer: 0
+    explanation: Both have the eigenvalues $1$ and $-1$, so they are similar over $\mathbb{Q}$, and also over $\mathbb{R}$.
+      Eigenvectors of $E$ in the integers are multiples of $(1, 1)$ and $(1, -1)$. A matrix $P$ with $EP = PD$ has such
+      vectors as columns. So its determinant is a multiple of $2$ and not $\pm 1$.
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/ARealOne.lean
+      declaration: Arche.Drills.Items.ARealOne.two_reflections
+      scope: To be written.

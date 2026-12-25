@@ -3,7 +3,7 @@ import Link from "next/link";
 import { Header } from "../../components/Mark";
 import { inquiry, plan } from "../../lib/inquiries";
 import { inline } from "../../lib/render";
-import { treatises } from "../../lib/treatises";
+import { subjects, treatises } from "../../lib/treatises";
 
 export const metadata: Metadata = { title: "The whole plan" };
 
@@ -40,6 +40,18 @@ export default function PlanPage() {
           </ul>
         </section>
         <section className="links" id="treatises">
+          <h2>A subject to read</h2>
+          <p className="why">Its history and its neighbours, in one picture.</p>
+          <ul className="rows">
+            {[...subjects().values()].map((t) => (
+              <li key={t.name}>
+                <Link href={`/subject/${t.name}`} className="next" prefetch={false}>
+                  {t.question}
+                </Link>
+                <span className="tag">{t.title}</span>
+              </li>
+            ))}
+          </ul>
           <h2>Treatises to read</h2>
           <p className="why">Each is one argument beside one picture that moves with it.</p>
           <ul className="rows">

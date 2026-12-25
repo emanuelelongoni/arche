@@ -1,5 +1,19 @@
 /* The treatises. Each has its own paper, ink and type; the frame is the same: a scene that stands, and a text that moves. */
 @font-face {
+  font-family: Bricolage;
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(/treatise/bricolage-grotesque-latin-400-normal.woff2) format("woff2");
+}
+@font-face {
+  font-family: Bricolage;
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url(/treatise/bricolage-grotesque-latin-600-normal.woff2) format("woff2");
+}
+@font-face {
   font-family: Fell;
   font-style: normal;
   font-weight: 400;
@@ -174,6 +188,12 @@
   --c: #F1E7D2;
   --k: #E3A53F;
   --ff: Fell,serif;
+}
+.treatise[data-style=groups] {
+  --b: #F0CB6B;
+  --c: #17130C;
+  --k: #A3200F;
+  --ff: Bricolage,sans-serif;
 }
 .treatise[data-style=planes] {
   --b: #F5F1E6;
@@ -519,4 +539,14 @@
   .treatise .top {
     position: relative;
   }
+}
+.treatise[data-style=groups] .words {
+  font-size: 18.5px;
+}
+.treatise[data-style=groups] :is(.words em, .words .ask) {
+  font-style: normal;
+  font-weight: 600;
+}
+.treatise[data-style=groups] .words h2 {
+  font-weight: 600;
 }

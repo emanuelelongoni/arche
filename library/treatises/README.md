@@ -1,6 +1,8 @@
-# Five treatises that show themselves
+# The treatises
 
-Written by Opus 5.6, 25 December 2026. The owner saw the second round of these pages and called it "world class", asked for Lean behind everything that is stated, and welcomed the variety. This folder is the third round. They are online at `/treatise/<name>`, marked as drafts, since the owner chose so the same evening.
+Written by Opus 5.6, 25 December 2026. The owner saw the second round of these pages and called it "world class", asked for Lean behind everything that is stated, and welcomed the variety. The first five are the third round; `planes` and `bells` followed the same night. Their address is `/treatise/<name>`, and each page says that it is a draft. Nothing here goes online before an independent review (the owner, 25 December 2026).
+
+A subject, the level above, has its own folder, [`library/subjects`](../subjects/groups.md): it tells a history beside one scene, so its front matter has `tree` in place of `treatise`, and `::treatises` lists its parts.
 
 | Text | Subject | The one scene | What the treatise says that no part says |
 |---|---|---|---|
@@ -9,6 +11,8 @@ Written by Opus 5.6, 25 December 2026. The owner saw the second round of these p
 | [waves](waves.md) | analysis | a string to pluck, a curve to draw | One question, "how much of this wave is in it?", answers four problems. |
 | [primes](primes.md) | numbers | a flight from 30 to ten million, then the zeros | Order and disorder in the primes are two sides of one formula. |
 | [film](film.md) | dynamics | a cat that is scrambled and comes back | A rule can forget everything and still return. |
+| [planes](planes.md) | linear algebra | three planes in three printing inks, lamps, stamps | A table of numbers is the same thing under several games, and each game has its own invariants. |
+| [bells](bells.md) | groups | seven bells that ring | Whether every order can be rung once is decided by a parity on cosets. |
 
 ## What we propose as the rule for a treatise
 
@@ -32,6 +36,8 @@ Written by Opus 5.6, 25 December 2026. The owner saw the second round of these p
 The scenes are in `web/scenes/`, plain JavaScript on a canvas, one file for each name. A new one also needs a line in `web/scenes/index.js` and its colours in `web/app/treatise/treatise.css`. `web/lib/treatises.ts` turns the text into the page.
 
 ## What was checked, and what was not
+
+This is about the first five. The state of the other two is in the pull request that brings them.
 
 - **Lean.** Every marked claim has a theorem, written by Opus 5.6 subagents and read against the text by the writer. The reasons added after the last reading are not certified.
 - **Not certified**, and marked as told: that a net round two points is known by two numbers, and so the last sentence on the puzzle with a square net; Littlewood's theorem that π(x) passes li(x); the product for L(χ) at 1; Gibbs' overshoot at a jump inside the string. Green's theorem, the exact law of the string and all history are not certified either. That π(x) stays below li(x) at each x up to ten million was computed, and Lean has it only at ten million.

@@ -305,6 +305,8 @@ import Arche.Drills.Items.QuestionsAtADistance
 import Arche.Drills.Items.WhichKeys
 import Arche.Drills.Items.FreeRides
 import Arche.Drills.Items.ImpossibleBrooch
+import Arche.Drills.Items.WhatAMapForgets
+import Arche.Drills.Items.KnownInPieces
 import Arche.Drills.Items.OverTheEdge
 import Arche.Drills.Items.ThreePentagons
 import Arche.Drills.Items.TheHeadStart

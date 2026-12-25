@@ -6,6 +6,7 @@ import Arche.Drills.Claims.Bases
 import Arche.Drills.Claims.Cosets
 import Arche.Drills.Claims.Counting
 import Arche.Drills.Claims.Dedekind
+import Arche.Drills.Claims.Dimensions
 import Arche.Drills.Claims.IndexOfIntersection
 import Arche.Drills.Claims.Lagrange
 import Arche.Drills.Claims.OrbitStabiliser
@@ -24,6 +25,7 @@ import Arche.Drills.Items.ChangingPlaces
 import Arche.Drills.Items.Coset
 import Arche.Drills.Items.Dedekind
 import Arche.Drills.Items.Equality
+import Arche.Drills.Items.ForcedToShare
 import Arche.Drills.Items.IndexOfIntersection
 import Arche.Drills.Items.Lagrange
 import Arche.Drills.Items.MakeItZero

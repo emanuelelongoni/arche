@@ -3,7 +3,7 @@ kind: solution
 cluster: sylow
 status: draft
 body: |-
-  (a) From [[grp.sylow.eg-inheritance-in-s4]], Exercise 1, and Exercise 8, as triples $(n_p(N), n_p(G/N), n_p(G))$:
+  (a) As triples $(n_p(N), n_p(G/N), n_p(G))$:
 
   | $G$, $N$ | $p = 2$ | $p = 3$ |
   |---|---|---|
@@ -12,9 +12,11 @@ body: |-
   | $D_6$, centre | $(1, 3, 3)$ | $(1, 1, 1)$ |
   | $S_3$, $A_3$ | $(1, 1, 3)$ | $(1, 1, 1)$ |
 
+  For $S_4$ see [[grp.sylow.eg-inheritance-in-s4]].
+
   (b) Not always: for $S_4$ and $V_4$ with $p = 3$, $1 \cdot 1 \ne 4$. In every row the product $n_p(N) \, n_p(G/N)$ divides $n_p(G)$. Conjecture: $n_p(N) \, n_p(G/N)$ divides $n_p(G)$. The script checks it for every normal subgroup of fourteen groups of order at most $60$.
 
-  (c) Let $P \in \operatorname{Syl}_p(G)$ and $Q = P \cap N \in \operatorname{Syl}_p(N)$. By the counting theorem and Exercise 15,
+  (c) Let $P \in \operatorname{Syl}_p(G)$ and $Q = P \cap N \in \operatorname{Syl}_p(N)$. By the counting theorem $n_p(G/N)$ is the index of the normaliser of $PN/N$ in $G/N$. This normaliser is the image of $N_G(P)$: if $gN$ normalises $PN/N$, then $P$ and $gPg^{-1}$ are Sylow $p$-subgroups of $PN$, so $gPg^{-1} = xPx^{-1}$ with $x \in PN$, and even with $x \in N$, since $P$ normalises $P$. Then $x^{-1}g \in N_G(P)$ and $gN$ is its coset. So $n_p(G/N) = [G : N \, N_G(P)]$, and
 
   $$n_p(G) = [G : N_G(P)] = [G : N \, N_G(P)] \, [N \, N_G(P) : N_G(P)] = n_p(G/N) \, [N \, N_G(P) : N_G(P)] .$$
 

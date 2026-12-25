@@ -151,16 +151,18 @@ export function evidence(d: Placing, log: Logged[], s: Said, now = Date.now()): 
     const own = answers[of];
     // What was there may be forgotten, so an old answer says less than a new one, and the doubt comes back by itself.
     const there = rest[of] ? still(rest[of], now) : 1;
-    const last = new Map(own.map((l) => [`${l.drill}#${l.case ?? ""}`, l]));
-    const kept = [...last.values()].sort((a, b) => b.at - a.at);
+    // Answers on its own page are given after reading it.
+    const read = own.find((l) => l.by !== "next")?.at ?? Infinity;
+    const after = (at: number) => (at >= read ? { after: true } : {});
     const says = s.says[r.id];
-    for (const l of kept.slice(0, LATEST)) {
+    const latest = (ls: Logged[]) => [...new Map(ls.map((l) => [`${l.drill}#${l.case ?? ""}`, l])).values()].sort((a, b) => b.at - a.at).slice(0, LATEST);
+    for (const l of [...latest(own.filter((l) => l.at < read)), ...latest(own.filter((l) => l.at >= read))]) {
       // What they say about themselves replaces the answers before it.
       if (says && l.at < says.at) continue;
       const q = r.questions.find((x) => x.id === l.drill);
-      out.push({ of, answer: ANSWER[l.result], guess: q?.guess ?? 0.25, hard: q?.hard, weight: (l.by === "next" ? 1 : ON_ITS_PAGE) * there });
+      out.push({ of, answer: ANSWER[l.result], guess: q?.guess ?? 0.25, hard: q?.hard, weight: (l.by === "next" ? 1 : ON_ITS_PAGE) * there, ...after(l.at) });
     }
-    if (says) out.push({ of, answer: says.has ? "right" : "unsure", guess: 0.12 });
+    if (says) out.push({ of, answer: says.has ? "right" : "unsure", guess: 0.12, ...after(says.at) });
   });
   return out;
 }

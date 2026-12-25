@@ -25,6 +25,14 @@ const WAYS = {
   "check-up after 8 readings": { reviews: true, check: (c) => c.read >= 8 },
   "6 readings or two weeks": { reviews: true, check: (c) => doubtful(c.d, c.b, c.log, c.s, c.now) !== null },
 };
+// The way of the page once more, with learners who are not as the calculation expects.
+const PAGE = WAYS["6 readings or two weeks"];
+Object.assign(WAYS, {
+  "learners: knew much before": { ...PAGE, knew: [0.4, 0.95] },
+  "learners: knew here and there": { ...PAGE, scattered: true },
+  "learners: learn elsewhere too": { ...PAGE, elsewhere: 2 },
+  "learners: half does not stay": { ...PAGE, takes: 0.5 },
+});
 const CHOSEN = Object.entries(WAYS).filter(([name]) => name.includes(isMainThread ? (process.argv[4] ?? "") : workerData.part));
 const TREES = ["linear", "rings", "fields", "numbers"];
 const SETS = 300;
@@ -43,8 +51,9 @@ function run(way, d, seed, days) {
   const above = d.readings.map((_, i) => d.readings.flatMap((r, k) => (r.needs.includes(i) ? [k] : [])));
   // The truth: how long each thing lasts, and when it was last used. Some of it is there from the beginning.
   const mind = d.readings.map(() => null);
-  const from = random() * 0.5;
-  d.readings.forEach((r, i) => r.needs.every((j) => mind[j]) && random() < from && (mind[i] = { lasts: 20 + 60 * random(), at: -10 * DAY }));
+  const [least, most] = way.knew ?? [0, 0.5];
+  const from = least + random() * (most - least);
+  d.readings.forEach((r, i) => (way.scattered || r.needs.every((j) => mind[j])) && random() < from && (mind[i] = { lasts: 20 + 60 * random(), at: -10 * DAY }));
   const has = (i, now) => (mind[i] ? (1 + (0.2346 * (now - mind[i].at)) / DAY / mind[i].lasts) ** -0.5 : 0);
   const used = (i, now, part = 1) => {
     // Nothing is gained by using a thing again at once.
@@ -86,6 +95,11 @@ function run(way, d, seed, days) {
   const brier = [];
   let readings = 0;
   for (let day = 1; day <= days; day++) {
+    // What they learn at a weekend without the page, which hears nothing of it.
+    for (let k = 0; day % 7 === 0 && k < (way.elsewhere ?? 0); k++) {
+      const open = d.readings.flatMap((r, i) => (!mind[i] && r.needs.every((j) => mind[j]) ? [i] : []));
+      if (open.length) mind[open[Math.floor(random() * open.length)]] = { lasts: 10 + 20 * random(), at: day * DAY };
+    }
     if (day % 7 > 5 || day % 7 === 0) continue;
     const now = day * DAY;
     let b = beliefOf(d, log, s, now, SETS);
@@ -108,7 +122,7 @@ function run(way, d, seed, days) {
     fits.push(base.every((p) => p > 0.6) && has(next, now) < 0.5 ? 1 : 0);
     // Reading: it stays if what it needs is there.
     if (!mind[next] || has(next, now) < 0.5) {
-      if (random() < 0.9 * base.reduce((a, p) => a * (0.35 + 0.65 * p), 1)) mind[next] = { lasts: 3 + 6 * random(), at: now };
+      if (random() < (way.takes ?? 0.9) * base.reduce((a, p) => a * (0.35 + 0.65 * p), 1)) mind[next] = { lasts: 3 + 6 * random(), at: now };
     } else used(next, now);
     for (const j of d.readings[next].needs) if (mind[j]) used(j, now, 0.28);
     for (let k = 0; k < 3; k++) answer(next, now + 1000 * k);

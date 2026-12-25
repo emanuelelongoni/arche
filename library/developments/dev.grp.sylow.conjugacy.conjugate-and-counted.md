@@ -31,22 +31,24 @@ Now let $H$ be any subgroup of $S_4$ whose order is $2$, $4$ or $8$, given by so
 
 ::drills which-square
 
-It always is. There are three squares, and $H$ permutes them. As three is odd, and the order of $H$ is a power of $2$, some square [stays in its place][^kept]. Then $H$ consists of symmetries of that square.
+$H$ always belongs to one of the squares. There are three of them, and $H$ permutes them. As three is odd, and the order of $H$ is a power of $2$, some square [stays in its place][^kept]. Then $H$ consists of symmetries of that square, because a renumbering that keeps opposite corners opposite is one of the eight.
+
+What we used is the *fixed-point congruence*: if a group whose order is a power of $p$ acts on a finite set, the number of points it fixes is congruent to the size of the set modulo $p$.
 
 [^kept]: ![kept]
   The group $H = \lbrace e, (1\,2) \rbrace$ moves the squares. The first two change places, up to a turn or a reflection. In the third $1$ and $2$ are opposite, and it stays.
 
-This was so short because we had the squares. In a general group there are none, only a subgroup $P$ of the right order. What could take the place of the squares?
+The argument was so short because we had the squares. In a general group there are none, only a subgroup $P$ of the right order. What could take the place of the squares?
 
 ## Cosets instead of squares
 
-Each of the three squares belongs to a conjugate of the first subgroup $P$. The conjugate $gPg^{-1}$ can be named by the coset $gP$: if we replace $g$ by $gx$ with $x$ in $P$, [the conjugate is the same][^same]. So let $H$ act on the cosets of $P$ by $h \cdot gP = hgP$. When does $h$ leave a coset where it is?
+Each of the three squares belongs to a conjugate of the first subgroup $P$. The conjugate $gPg^{-1}$ can be named by the coset $gP$: if we replace $g$ by $gx$ with $x$ in $P$, [the conjugate is the same][^same]. Different cosets may give the same conjugate, and this does no harm. So let $H$ act on the cosets of $P$ by $h \cdot gP = hgP$. When does $h$ leave a coset where it is?
 
 $$hgP = gP \iff g^{-1}hg \in P \iff h \in gPg^{-1} .$$
 
 [^same]: For $x$ in $P$ we have $(gx)P(gx)^{-1} = g(xPx^{-1})g^{-1} = gPg^{-1}$.
 
-So a coset $gP$ that all of $H$ leaves in place gives us a conjugate of $P$ that contains $H$, namely $gPg^{-1}$. This is a set of the kind we like: a fixed point tells us what we want to know. The size of the set is the index of $P$, and here it matters that $P$ has the full power of $p$, because then $p$ does not divide the index.
+So a coset $gP$ that all of $H$ leaves in place gives us a conjugate of $P$ that contains $H$, namely $gPg^{-1}$. This is a set of the kind we like: a fixed point tells us what we want to know. The size of the set is the index of $P$, and here it matters that $P$ has the full power of $p$, because then $p$ does not divide the index. So the number of cosets that $H$ leaves in place is not a multiple of $p$. It is not $0$, and there is such a coset.
 
 :::atom grp.actions.p-subgroup-fixes-a-coset | A place for every $p$-subgroup
 Let $P$ be a subgroup of $G$ whose index is finite and not divisible by the prime $p$. Let $H$ be a subgroup of $G$ whose order is a power of $p$. Then $H \le gPg^{-1}$ for some $g$ in $G$.
@@ -56,13 +58,17 @@ Let $P$ be a subgroup of $G$ whose index is finite and not divisible by the prim
 
 ## What follows
 
-A *$p$-subgroup* of $G$ is a subgroup whose order is a power of $p$. A *Sylow $p$-subgroup* is a $p$-subgroup that is not contained in a larger one. Write $|G| = p^n m$, where $p$ does not divide $m$. We know that there is a subgroup $P$ of order $p^n$. Now let $H$ be any Sylow $p$-subgroup. It lies in some $gPg^{-1}$. That is again a $p$-subgroup, and $H$ does not lie in a larger one. So $H = gPg^{-1}$.
+A *$p$-subgroup* of $G$ is a subgroup whose order is a power of $p$. A *Sylow $p$-subgroup* is a $p$-subgroup that is not contained in a larger one. Let $G$ be finite, $p$ a prime, and write $|G| = p^n m$, where $p$ does not divide $m$. We know that there is a subgroup $P$ of order $p^n$. Now let $H$ be any Sylow $p$-subgroup. It lies in some $gPg^{-1}$. That is again a $p$-subgroup, and $H$ does not lie in a larger one. So $H = gPg^{-1}$.
 
 :::atom grp.sylow.maximal-has-full-order | The full order
-Every Sylow $p$-subgroup of a group of order $p^n m$, where $p$ does not divide $m$, has order $p^n$.
+Every Sylow $p$-subgroup of a group of order $p^n m$, where the prime $p$ does not divide $m$, has order $p^n$.
 :::
 
-This could have been otherwise. A subgroup that cannot be enlarged might have got stuck at a smaller size. But it cannot.
+Conversely, a subgroup of order $p^n$ is a Sylow $p$-subgroup, since by Lagrange's theorem no larger power of $p$ is the order of a subgroup.
+
+The definition does not say this. One might have feared that some $p$-subgroup cannot be enlarged although it is smaller.
+
+All Sylow $p$-subgroups are conjugates of the one subgroup $P$, and so they are conjugates of each other.
 
 :::atom grp.sylow.conjugacy | Sylow's second theorem
 Any two Sylow $p$-subgroups of a finite group are conjugate.
@@ -74,7 +80,7 @@ And since a $p$-subgroup $H$ of any size has its place in a conjugate of $P$, we
 Let $S$ be a Sylow $p$-subgroup of a finite group. Then every $p$-subgroup lies in a conjugate of $S$.
 :::
 
-The theorem speaks only of the largest $p$-subgroups. Two smaller ones may have the same order and [not be conjugate][^smaller]. It is instructive to see how the proof reacts.
+Sylow's second theorem speaks only of the largest $p$-subgroups. Two smaller ones may have the same order and [not be conjugate][^smaller]. It is instructive to see how the proof reacts.
 
 [^smaller]: In $S_4$ the swap $(1\,2)$ generates a subgroup of order $2$, and so does $(1\,2)(3\,4)$. No renumbering turns one into the other.
 
@@ -95,7 +101,7 @@ For $S_4$ and $p = 2$ this gives at most three, and we have seen three. So there
 
 ## How many: one fixed point
 
-To divide $m$ is one condition. The congruence has a second one for us, if we find the right action.
+To divide $m$ is one condition. The fixed-point congruence has a second one for us, if we find the right action.
 
 Take the same set, all the Sylow $p$-subgroups, but let only $S$ act on it. Now the acting group has order a power of $p$, and this time we want to know the size of the set. So we should find the fixed points. One is obvious: $S$ conjugates itself to itself. Are there others?
 
@@ -103,17 +109,17 @@ Suppose that $S$ leaves $R$ in place, so that $sRs^{-1} = R$ for every $s$ in $S
 
 $$|RS| = \frac{|R| \cdot |S|}{|R \cap S|}$$
 
-elements, a power of $p$. It contains $R$, and $R$ is not contained in a larger $p$-subgroup. So $RS = R$, and $S$ lies in $R$. As they have the same order, $S = R$.
+elements, a power of $p$. It contains $R$, and $R$ is not contained in a larger $p$-subgroup. So $RS = R$, and $S$ lies in $R$. But $S$ is not contained in a larger $p$-subgroup either, and so $S = R$.
 
-[^product]: Since $sR = Rs$, we have $(rs)(r's') = r(sr's^{-1})(ss')$, which has again an element of $R$ in front and one of $S$ behind.
+[^product]: Since $sR = Rs$, we have $(rs)(r's') = r(sr's^{-1})(ss')$, which has again an element of $R$ in front and one of $S$ behind. In a finite group this is enough.
 
 So $S$ leaves [no Sylow $p$-subgroup in place except itself][^alone]. There is exactly one fixed point, and we know the size of the set modulo $p$.
 
 [^alone]: ![alone]
-  The Sylow $p$-subgroups, moved by one of them. It stays, and the others go round in orbits whose sizes are multiples of $p$.
+  The Sylow $p$-subgroups, moved by one of them. It stays, and the others go round in orbits whose sizes are multiples of $p$. Here $p = 3$, and there are seven.
 
 :::atom grp.sylow.counting | Sylow's third theorem
-Let $G$ be a group of order $p^n m$, where $p$ does not divide $m$, and let $S$ be a Sylow $p$-subgroup. The number $n_p$ of Sylow $p$-subgroups is $[G : N_G(S)]$. It divides $m$, and
+Let $G$ be a group of order $p^n m$, where the prime $p$ does not divide $m$, and let $S$ be a Sylow $p$-subgroup. The number $n_p$ of Sylow $p$-subgroups is $[G : N_G(S)]$. It divides $m$, and
 
 $$n_p \equiv 1 \pmod p .$$
 :::
@@ -134,7 +140,9 @@ The conditions are easy to use, because they involve only the order of $G$. Take
 
 ::live counts n=15
 
-If there is only one Sylow $p$-subgroup, it has no conjugate but itself.
+The last line uses a word that will return: a group is *simple* if it has exactly two normal subgroups, $\lbrace e \rbrace$ and itself. Why the number $1$ has to do with normal subgroups is the next question.
+
+If there is only one Sylow $p$-subgroup, it has no conjugate but itself, and so it is normal. Conversely, if one of them is normal, it is its only conjugate, and by the second theorem there are no others.
 
 :::atom grp.sylow.normal-iff-unique | Alone means normal
 A Sylow $p$-subgroup of a finite group is normal exactly when it is the only one.
@@ -158,7 +166,7 @@ You gave a reason why $H$ belongs to one of the squares. Does your reason also w
 ## What to take with you
 
 - In a finite group any two Sylow $p$-subgroups are conjugate, and every $p$-subgroup lies in one of them.
-- If a finite set has a size that $p$ does not divide, every $p$-subgroup keeps something in it. Choose the set so that this something is what you want.
+- If a group acts on a finite set whose size $p$ does not divide, every $p$-subgroup leaves some point of the set in its place. Choose the set so that this point tells you what you want.
 - To find a conjugate of $P$ that contains $H$, let $H$ act on the cosets of $P$.
 - One set can be used twice, with a different group acting. The whole group gave a divisor, and one Sylow subgroup gave a remainder.
 - The conditions on $n_p$ only exclude. What they leave has still to be looked at.

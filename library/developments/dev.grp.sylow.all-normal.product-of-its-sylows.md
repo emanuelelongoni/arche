@@ -24,7 +24,7 @@ The cyclic group $C_6$ and the group $S_3$ of all permutations of three things h
 What would you have to know besides the two parts, to tell $C_6$ from $S_3$? And what would make sure that a group is simply the product of its parts?
 :::
 
-Let us put a group together from its parts as far as that goes. Suppose only two primes divide the order of $G$, and let $P$ and $Q$ be Sylow subgroups for the two. An element of both has an order that divides $|P|$ and $|Q|$, so it is $e$. Hence the products $xy$, with $x$ in $P$ and $y$ in $Q$, are all different. There are $|P| \cdot |Q| = |G|$ of them, and that is everybody.
+Let us put a group together from its parts as far as that goes. Suppose only two primes divide the order of $G$, and let $P$ and $Q$ be Sylow subgroups for the two. An element of both has an order that divides $|P|$ and $|Q|$, so it is $e$. Hence the products $xy$, with $x$ in $P$ and $y$ in $Q$, are all different: if $xy = x'y'$, then $x'^{-1}x = y'y^{-1}$ lies in both, and it is $e$. There are $|P| \cdot |Q| = |G|$ of them, and that is everybody.
 
 So in both groups every element is [$xy$ in exactly one way][^grid]. As a set, $G$ is always the product of the two. The trouble comes when we multiply:
 
@@ -52,11 +52,13 @@ $$P_1 \times \dots \times P_k \to G, \qquad (x_1, \dots, x_k) \mapsto x_1 \cdots
 
 is a homomorphism. Its image contains each $P_i$, so every $|P_i|$ divides the order of the image, and the image is all of $G$. The two groups have the same number of elements, so the map is an isomorphism.
 
+Conversely, take a product of finite groups whose orders are powers of different primes. Each factor is normal in it, and its order is the full power of its prime in the order of the product. So the factors are the Sylow subgroups, and there are no others.
+
 :::atom grp.sylow.all-sylow-normal | The product of the parts
 Let $G$ be a finite group with a normal Sylow subgroup for each prime that divides its order. Then elements of different ones commute, and $G$ is their direct product. Conversely, in a direct product of groups whose orders are powers of different primes, the factors are normal, and they are the Sylow subgroups.
 :::
 
-A Sylow subgroup is normal exactly when it is the only one for its prime. So the condition is that every $n_p$ is $1$.
+A Sylow subgroup is normal exactly when it is the only one for its prime. So the condition is that for each prime $p$ the number $n_p$ of Sylow $p$-subgroups is $1$.
 
 ::drills the-parts
 
@@ -65,16 +67,16 @@ Suppose that in a finite group any two elements commute whenever their orders ha
 +++
 Yes. Take $P$ for the prime $p$. The elements of the Sylow subgroups for the other primes commute with those of $P$, so they keep $P$ under conjugation, and $P$ keeps itself. So the normaliser of $P$ contains a Sylow subgroup for every prime. Its order is divisible by the order of each, and it is all of $G$.
 
-So to see that a group is not such a product, it is enough to find two elements that do not commute and whose orders have no common factor. In $S_3$ one finds them at once.
+So every finite group that is not such a product contains two elements that do not commute and whose orders have no common factor. And one such pair is enough to show that it is not a product, for in $P_1 \times \dots \times P_k$ the order of an element is the product of the orders of its parts. If the orders of $x$ and $y$ have no common factor, then for each $i$ the part of $x$ or the part of $y$ in $P_i$ is $e$, and so $x$ and $y$ commute. In $S_3$ one finds them at once.
 :::
 
 ## Out, and back inside
 
-Let us ask how a Sylow subgroup $P$ can fail to be normal. Then its normaliser is a proper subgroup $M$ of $G$. Look at $M$. What is the normaliser of that?
+Suppose that a Sylow subgroup $P$ is not normal. Then its normaliser is a proper subgroup $M$ of $G$. Look at $M$. What is the normaliser of that?
 
 Suppose that $g$ keeps $M$, that is, $gMg^{-1} = M$. It carries $P$ to $gPg^{-1}$, which is again in $M$, and which has the right order to be a Sylow subgroup of $M$. But $P$ is normal in $M$, so $M$ has no other Sylow subgroup for this prime. So $gPg^{-1} = P$, and $g$ was in $M$ already. The normaliser of $M$ is $M$. We went one step up, and there is no second step.
 
-What was used about $M$? That it contains $P$ and $gPg^{-1}$, and that inside $M$ we know how the two are related. In $M$ they are equal, but it would have been enough for them to be conjugate. So take any subgroup $H$ that contains the normaliser of $P$, and let $g$ keep $H$. Then $P$ and $gPg^{-1}$ are Sylow subgroups of $H$. So [some $h$ in $H$ brings the second back][^back]:
+What was used about $M$? That it contains the normaliser of $P$, that it contains $gPg^{-1}$ as well as $P$, and that inside $M$ we know how the two are related. In $M$ they are equal, but it would have been enough for them to be conjugate. So take any subgroup $H$ that contains the normaliser of $P$, and let $g$ keep $H$. Then $P$ and $gPg^{-1}$ are Sylow subgroups of $H$. So [some $h$ in $H$ brings the second back][^back]:
 
 $$h\,(gPg^{-1})\,h^{-1} = P .$$
 
@@ -83,18 +85,18 @@ Then $hg$ normalises $P$, so $hg$ is in $H$, and therefore $g$ is.
 [^back]: ![back]
   $g$ carries $P$ to another place in $H$. Something in $H$ carries it back. The round trip keeps $P$.
 
-:::atom grp.sylow.normaliser-self-normalising | Nothing above the normaliser moves
+:::atom grp.sylow.normaliser-self-normalising | Above the normaliser
 Let $P$ be a Sylow subgroup of a finite group $G$, and let $H$ be a subgroup that contains the normaliser of $P$. Then $H$ is its own normaliser.
 :::
 
 ::drills nothing-above
 
-So if some Sylow subgroup is not normal, there are proper subgroups that are their own normalisers, and one of them is maximal: take a maximal subgroup that contains $M$. Turn this round. If every maximal subgroup is normal, or if every proper subgroup is smaller than its normaliser, then all Sylow subgroups are normal, and $G$ is their product.
+So if some Sylow subgroup is not normal, there are proper subgroups that are their own normalisers, and one of them is *maximal*, that is, a proper subgroup with no other proper subgroup above it: take a maximal subgroup that contains $M$. Turn this round. If every maximal subgroup is normal, or if every proper subgroup is smaller than its normaliser, then all Sylow subgroups are normal, and $G$ is their product.
 
-And in a product it is so. In a group whose order is a power of a prime, every proper subgroup is smaller than its normaliser. When the orders of the $P_i$ have no common factors, a subgroup of $P_1 \times \dots \times P_k$ is [a product of subgroups of the factors][^split], and [it can grow][^grow] in one of them.
+And in a product it is so. In a group whose order is a power of a prime, every proper subgroup is smaller than its normaliser. When the orders of the $P_i$ have no common factors, a subgroup of $P_1 \times \dots \times P_k$ is [a product of subgroups of the factors][^split], and [its normaliser is larger][^grow] in at least one of them. So in a product every proper subgroup is smaller than its normaliser. In particular the normaliser of a maximal subgroup is the whole group, and the maximal subgroup is normal.
 
 [^grow]: ![grow]
-  On the left the eight symmetries of a square: from the two elements $e$ and $s$, where $s$ is a reflection, one climbs from normaliser to normaliser up to the whole group. On the right $S_3$: the subgroup $\lbrace e, (1\,2) \rbrace$ is its own normaliser, and the climb ends at once.
+  On the left the eight symmetries of a square: from the two elements $e$ and $s$, where $s$ is a reflection, one climbs from normaliser to normaliser up to the whole group. On the right $S_3$: the subgroup $\lbrace e, (1\,2) \rbrace$ is its own normaliser, and the climb never reaches the whole group. The numbers are the orders.
 
 [^split]: An element $(x_1, \dots, x_k)$ has among its powers $(x_1, e, \dots, e)$ and the others like it, because the orders have no common factor. So a subgroup contains the parts of its elements.
 
@@ -116,13 +118,13 @@ The word has a definition of its own, by a chain of subgroups that starts at the
 
 ## The same move in a normal subgroup
 
-We conjugated $P$ away and brought it back from inside. The inside was a subgroup $H$ with $gPg^{-1}$ in it. We had that because $g$ kept $H$. In a normal subgroup $N$ we have it for every $g$ in $G$, and for nothing.
+We conjugated $P$ away and brought it back from inside. The inside was a subgroup $H$ with $gPg^{-1}$ in it. We had that because $g$ kept $H$. In a normal subgroup $N$ we have it for every $g$ in $G$, without any further condition.
 
 So let $N$ be normal in $G$, and let $P$ be a Sylow subgroup of $N$; it need not be one of $G$. Take any $g$ in $G$. Then $gPg^{-1}$ lies in $N$ and is a Sylow subgroup of $N$. So some $h$ in $N$ brings it back, $hg$ normalises $P$, and
 
 $$g = h^{-1} \cdot (hg)$$
 
-is an element of $N$ times an element of the normaliser of $P$.
+is an element of $N$ times an element of the normaliser of $P$. We have also seen that $G$ carries $P$ only to Sylow subgroups of $N$, and that $N$ alone already carries $P$ to all of them. So their number is the index of the normaliser of $P$ in $G$.
 
 :::atom grp.sylow.frattini-argument | The Frattini argument
 Let $N$ be a normal subgroup of a finite group $G$, and let $P$ be a Sylow subgroup of $N$. Then
@@ -132,7 +134,7 @@ $$G = N \cdot N_G(P) ,$$
 and the number of Sylow subgroups of $N$ for that prime is the index of $N_G(P)$ in $G$.
 :::
 
-In $S_4$ take $N = A_4$ and let $P$ be generated by $(1\,2\,3)$. The normaliser of $P$ in $S_4$ consists of the six permutations that keep $4$. So every permutation of four things is an even one times one that keeps $4$. The use of such a statement is that it moves a question from $G$ to two smaller places, one of which we know, and the other of which has $P$ as a normal subgroup.
+In $S_4$ take $N = A_4$ and let $P$ be generated by $(1\,2\,3)$. The normaliser of $P$ in $S_4$ consists of the six permutations that keep $4$. So every permutation of four things is an even one times one that keeps $4$. The use of such a statement is that it moves a question from $G$ to two subgroups, $N$ and the normaliser of $P$. Often both are smaller than $G$, and in the second $P$ is normal.
 
 ::drills frattini
 
@@ -162,7 +164,7 @@ What did you want to know besides the two parts? Can you now say it in terms of 
 ## What to take with you
 
 - A finite group is the direct product of its Sylow subgroups exactly when all of them are normal.
-- To show that two normal subgroups with only $e$ in common commute, look at $xyx^{-1}y^{-1}$ and put the brackets in two ways.
+- To show that two normal subgroups with only $e$ in common commute with each other, look at $xyx^{-1}y^{-1}$ and put the brackets in two ways.
 - When $g$ has carried a Sylow subgroup to another place inside some subgroup, bring it back from inside. The element that makes the round trip normalises the Sylow subgroup.
 - When an argument works for one subgroup, ask what it used of it, and then look for the other subgroups that have that.
 - Two groups may agree at every prime and still differ. Ask how the part at one prime acts on the part at another.

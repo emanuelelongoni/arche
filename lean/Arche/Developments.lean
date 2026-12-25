@@ -203,6 +203,11 @@ import Arche.Developments.OtherNames.Claim2
 import Arche.Developments.OtherNames.Claim3
 import Arche.Developments.OtherNames.Claim4
 import Arche.Developments.OtherNames.Claim5
+import Arche.Developments.PaperRings.Claim1
+import Arche.Developments.PaperRings.Claim2
+import Arche.Developments.PaperRings.Claim3
+import Arche.Developments.PaperRings.Claim4
+import Arche.Developments.PaperRings.Claim5
 import Arche.Developments.ParabolaAndLines.Claim1
 import Arche.Developments.ParabolaAndLines.Claim2
 import Arche.Developments.ParabolaAndLines.Claim3

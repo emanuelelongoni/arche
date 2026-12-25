@@ -136,3 +136,46 @@ with Fig("two", 172) as f:
     sector(f, o, 50, -100, 100); sector(f, o, 66, 80, 280, "x")
     f.text(o[0] + 28, o[1] + 4, "first", size=12); f.text(o[0] - 96, o[1] + 4, "second", size=12)
     f.dot(*o, "a", 5)
+
+
+# ---------------------------------------------------------------- what do all local solutions together make
+page("dev.top.choices.classes.paper-rings")
+
+
+def band(f, o, r, w, a, b, squash=.5, k="wash"):
+    """A piece of a flat ring in perspective, from the angle a to b."""
+    at = lambda q, t: (o[0] + q * math.cos(math.radians(t)), o[1] - squash * q * math.sin(math.radians(t)))
+    n = 24
+    out = [at(r + w, a + (b - a) * i / n) for i in range(n + 1)] + [at(r - w, b - (b - a) * i / n) for i in range(n + 1)]
+    f.path("M" + "L".join(f"{x:.1f} {y:.1f}" for x, y in out) + "Z", k)
+    f.path("M" + "L".join(f"{x:.1f} {y:.1f}" for x, y in out) + "Z", "h")
+
+
+with Fig("ring", 176) as f:
+    o = (128, 88)
+    for i, a in enumerate((-30, 90, 210)):
+        band(f, o, 84, 20, a + 3, a + 117, .72)
+        t = math.radians(a + 60)
+        f.text(o[0] + 84 * math.cos(t), o[1] - .72 * 84 * math.sin(t) + 5, str(i))
+    for a in (-30, 90, 210):
+        t = math.radians(a)
+        f.line(o[0] + 62 * math.cos(t), o[1] - .72 * 62 * math.sin(t), o[0] + 106 * math.cos(t), o[1] - .72 * 106 * math.sin(t), "x")
+
+# Lines of equal reading on a strip: with a constant unit, and with one that doubles.
+with Fig("stretch", 200) as f:
+    for top, unit in ((14, lambda s: 7), (112, lambda s: 7 * 2 ** s)):
+        f.box(28, top, 200, 62, "wash", r=2)
+        for m in range(-4, 5):
+            pts = [(28 + 200 * i / 40, top + 31 - m * unit(i / 40)) for i in range(41)]
+            pts = [q for q in pts if top <= q[1] <= top + 62]
+            f.path("M" + "L".join(f"{x:.1f} {y:.1f}" for x, y in pts), "l" if m else "x")
+            if m % 2 == 0:
+                f.text(20, pts[0][1] + 4, minus(m), "end", 10.5)
+                if pts[-1][0] > 227:
+                    f.text(236, pts[-1][1] + 4, minus(m), "start", 10.5)
+
+# The strip whose ends fit only after a half turn.
+with Fig("mobius", 92) as f:
+    f.box(28, 22, 200, 48, "wash", r=2)
+    f.line(28, 22, 228, 22, "h"); f.line(28, 70, 228, 70, "h")
+    f.arrow(28, 74, 28, 18, 0, cut=(4, 4)); f.arrow(228, 18, 228, 74, 0, cut=(4, 4))

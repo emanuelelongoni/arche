@@ -1,0 +1,23 @@
+id: x.ana.integrate.few-good-fractions
+kind: problem
+cluster: ana-integrate
+status: draft
+title: Most numbers have few very good fractions
+gist: Show that fractions cannot come much closer to almost all numbers than a well-known bound says.
+body: |-
+  Let $\varepsilon>0$. Show that for almost every real number $x$ there are only finitely many pairs of whole numbers $p$ and $q\ge1$ with
+  $$\Bigl|x-\frac pq\Bigr|<\frac1{q^{2+\varepsilon}}.$$
+source:
+  path: docs/proposals/levels/units/10-analysis.yaml
+  original: true
+references: []
+requires:
+- atom: ana.measure.borel-cantelli
+  capability: read
+  reason: Know what follows from a finite total measure.
+exercises:
+- atom: ana.measure.borel-cantelli
+  capability: apply
+cue: unnamed
+difficulty:
+- idea

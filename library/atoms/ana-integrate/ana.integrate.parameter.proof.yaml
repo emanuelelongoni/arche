@@ -1,0 +1,58 @@
+id: ana.integrate.parameter.proof
+kind: proof
+cluster: ana-integrate
+status: draft
+title: The bound for the slopes bounds the quotients
+gist: By the mean value theorem a bound for the derivative at all parameters is a bound for all difference quotients.
+body: |-
+  *The idea*
+
+  A derivative is a limit of quotients. To take it under the integral one needs one bound for all these quotients. The assumption bounds the derivative, and the mean value theorem carries the bound over.
+
+  *The argument*
+
+  It is enough to follow sequences: a function on $J$ has the limit $c$ at $t$ if it does so along each sequence $t_n\to t$ with $t_n\ne t$.
+
+  *Step 1.* Part (a) holds. Let $t_n\to t$. For almost every $x$ we have $f(t_n,x)\to f(t,x)$ and $|f(t_n,x)|\le g(x)$. By [[ana.measure.dominated]] $F(t_n)\to F(t)$.
+
+  *Step 2.* Part (b) holds. Let $t_n\to t$ with $t_n\ne t$ in $J$, and let
+  $$q_n(x)=\frac{f(t_n,x)-f(t,x)}{t_n-t}.$$
+  For almost every $x$ this tends to $\frac{\partial f}{\partial t}(t,x)$, which is therefore equal almost everywhere to a measurable function. And $|q_n(x)|\le g(x)$, because $|\varphi(t_n)-\varphi(t)|\le|t_n-t|\sup|\varphi'|$ for differentiable $\varphi:J\to\mathbb C$: choose $w$ with $|w|=1$ such that $w(\varphi(t_n)-\varphi(t))\ge0$, and use the mean value theorem for the real part of $w\varphi$. By [[ana.measure.dominated]] $\int q_n\,d\mu$ tends to $\int\frac{\partial f}{\partial t}(t,x)\,d\mu(x)$. The left side is $\frac{F(t_n)-F(t)}{t_n-t}$. $\blacksquare$
+
+  *Remarks*
+
+  The bound has to hold for all $t\in J$, but $J$ may be small. Being continuous or differentiable in $t$ is a question about points close to $t$. So one may prove the claims on each of many small intervals, with a different $g$ for each.
+source:
+  path: docs/proposals/levels/units/10-analysis.yaml
+  original: true
+references: []
+proves: ana.integrate.parameter
+requires:
+- atom: ana.integrate.parameter
+  capability: read
+  reason: Know the claims.
+- atom: ana.measure.dominated
+  capability: apply
+  reason: Take the limit under the integral.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: Continuity
+- id: s2
+  output: Part (b) holds.
+  title: The derivative
+hypotheses:
+- hypothesis: There is one integrable bound for all parameters
+  used_in:
+  - s1
+  - s2
+- hypothesis: The derivative exists for all parameters in J, for almost every x
+  used_in:
+  - s2

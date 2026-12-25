@@ -1,0 +1,67 @@
+id: ana.integrate.measurable.proof
+kind: proof
+cluster: ana-integrate
+status: draft
+title: Conditions with rational numbers
+gist: Each condition on the new function is a countable combination of conditions on the old ones.
+body: |-
+  *The idea*
+
+  A statement such as $f(x)+g(x)>t$ speaks about two values at once. A rational number put between them splits it into two statements about one value each. As there are only countably many rational numbers, one gets a countable union.
+
+  *The argument*
+
+  *Step 1.* For measurable $f:X\to\mathbb R$ and an open set $O\subseteq\mathbb R$ the set $f^{-1}(O)$ is measurable. For real $t$ the sets $\{f>t\}$ and $\{f\le t\}$ are measurable, and so is $\{f<t\}=\bigcup_m\{f\le t-\frac1m\}$. So $\{a<f<b\}$ is measurable. An open set is a union of countably many intervals $(a,b)$.
+
+  *Step 2.* Part (a) holds. For $\varphi$ we have $\{\varphi\circ f>t\}=f^{-1}(O)$ with the open set $O=\varphi^{-1}((t,\infty))$. For the sum
+  $$\{f+g>t\}=\bigcup_{q\in\mathbb Q}\{f>q\}\cap\{g>t-q\},$$
+  because $f(x)>t-g(x)$ holds exactly if there is a rational number $q$ with $f(x)>q>t-g(x)$. The product is $fg=\frac14\bigl((f+g)^2-(f-g)^2\bigr)$. And $\{\max(f,g)>t\}=\{f>t\}\cup\{g>t\}$.
+
+  *Step 3.* Part (b) holds. We have $\{\sup f_n>t\}=\bigcup\{f_n>t\}$. The function $-f_n$ is measurable, since $\{-f_n>t\}=\{f_n<-t\}$, and $\inf f_n=-\sup(-f_n)$. Then $\limsup f_n=\inf_k\sup_{n\ge k}f_n$ and $\liminf f_n=\sup_k\inf_{n\ge k}f_n$. There is no limit exactly where a rational number $q$ satisfies $\liminf f_n(x)<q<\limsup f_n(x)$. This is a countable union of measurable sets.
+
+  *Step 4.* Part (c) holds. Let $s_n(x)=2^{-n}\lfloor2^nf(x)\rfloor$ if $f(x)<n$, and $s_n(x)=n$ otherwise. This function has finitely many values, each on a measurable set. We have $s_n\le s_{n+1}$: if $f(x)<n$, then twice the integer below $2^nf(x)$ is an integer below $2^{n+1}f(x)$, and if $f(x)\ge n$, then $s_{n+1}(x)\ge n$. Where $f(x)<n$, the error is smaller than $2^{-n}$. Where $f(x)=\infty$, $s_n(x)=n\to\infty$. If $f<m$ everywhere, the error is smaller than $2^{-n}$ everywhere for $n\ge m$. $\blacksquare$
+
+  *Remarks*
+
+  Only sequences are allowed. The supremum of a family that cannot be counted need not be measurable: every function with values $0$ and $1$ is the supremum of functions that are $1$ at one point only, or it is $0$.
+source:
+  path: docs/proposals/levels/units/10-analysis.yaml
+  original: true
+references: []
+proves: ana.integrate.measurable
+requires:
+- atom: ana.integrate.measurable
+  capability: read
+  reason: Know the three claims.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: For measurable $f:X\to\mathbb R$ and an open set $O\subseteq\mathbb R$ the set $f^{-1}(O)$ is measurable.
+  title: Inverse images of open sets
+- id: s2
+  output: Part (a) holds.
+  title: Finite operations
+  after:
+  - s1
+- id: s3
+  output: Part (b) holds.
+  title: Sequences
+- id: s4
+  output: Part (c) holds.
+  title: Simple functions from below
+hypotheses:
+- hypothesis: The functions are measurable
+  used_in:
+  - s1
+  - s2
+  - s3
+  - s4
+- hypothesis: $\varphi$ is continuous
+  used_in:
+  - s2

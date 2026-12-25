@@ -1,0 +1,21 @@
+id: x.ana.integrate.arctangent
+kind: problem
+cluster: ana-integrate
+status: draft
+title: A derivative that removes a denominator
+gist: Find an integral by differentiating it in a parameter.
+body: For real $t$ let $F(t)=\int_0^\infty e^{-x}\,\dfrac{\sin tx}x\,dx$. Find $F(t)$.
+source:
+  path: docs/proposals/levels/units/10-analysis.yaml
+  original: true
+references: []
+requires:
+- atom: ana.integrate.parameter
+  capability: read
+  reason: Know when one may differentiate under the integral.
+exercises:
+- atom: ana.integrate.parameter
+  capability: apply
+cue: unnamed
+difficulty:
+- idea

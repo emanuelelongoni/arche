@@ -1,0 +1,44 @@
+id: x.ana.integrate.quarter-of-pi.solution
+kind: solution
+cluster: ana-integrate
+status: draft
+title: Two orders and a sign
+gist: The inner integral is known in closed form, and exchanging the variables changes the sign.
+body: |-
+  *The answer*
+
+  (a) $\frac\pi4$ and $-\frac\pi4$.
+
+  (b) It is infinite.
+
+  *The argument*
+
+  *Step 1.* The first double integral is $\frac\pi4$ and the second is $-\frac\pi4$. For fixed $x$ the function $y\mapsto\frac y{x^2+y^2}$ has the derivative $\frac{x^2-y^2}{(x^2+y^2)^2}$. So the inner integral is $\frac1{x^2+1}$, and $\int_0^1\frac{dx}{1+x^2}=\frac\pi4$. As $f(y,x)=-f(x,y)$, the other order gives $-\frac\pi4$.
+
+  *Step 2.* The integral of $|f|$ is infinite. Otherwise part (c) of [[ana.measure.fubini]] would say that the two orders agree. Directly: for $0\le y\le\frac x2$ we have $f(x,y)\ge\frac{\frac34x^2}{(\frac54x^2)^2}=\frac{12}{25x^2}$, so $\int_0^1|f(x,y)|\,dy\ge\frac x2\cdot\frac{12}{25x^2}=\frac6{25x}$, and $\int_0^1\frac{dx}x=\infty$. $\blacksquare$
+source:
+  path: docs/proposals/levels/units/10-analysis.yaml
+  original: true
+references: []
+solves: x.ana.integrate.quarter-of-pi
+requires:
+- atom: x.ana.integrate.quarter-of-pi
+  capability: read
+  reason: Know the question.
+- atom: ana.measure.fubini
+  capability: apply
+  reason: Conclude that the function is not integrable.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The first double integral is $\frac\pi4$ and the second is $-\frac\pi4$.
+  title: Both orders
+- id: s2
+  output: The integral of $|f|$ is infinite.
+  title: The absolute value
+  after:
+  - s1

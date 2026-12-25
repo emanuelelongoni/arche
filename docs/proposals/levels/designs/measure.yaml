@@ -1,0 +1,201 @@
+title: How long is a set?
+question: What can be measured, and what cannot?
+answer: >-
+  Cover a set with countably many intervals, as cheaply as possible, and take the price as its length. Then the sets that cut every other set without loss have a length that adds up along sequences. All sets that arise from intervals by countably many steps are among them, a dust without a single interval too. The same construction makes a measure from any simple sets whose prices do not
+  contradict each other, and few values determine it. So in space there is only one volume that does not change when a set is moved, up to the choice of a unit, and a linear map must multiply it by one factor. Not all sets can take part. And among those of length zero there are still differences, which a dimension can measure.
+belongs: >-
+  A reading belongs if it asks which size a set has, or whether it has one. Functions and their integrals belong to *When may a limit pass through an integral?*, and what small balls know about a set or a function belongs to *When is a function recovered from its averages?* Chances are measures too; where they come from is asked in *What is a chance?*
+readings:
+  - id: what-length-for-complicated-set
+    question: What is length for a complicated set?
+    role: spine
+    answer: >-
+      The cheapest price of covering it with a sequence of intervals. With finitely many intervals the prices of two parts do not add up to the price of the whole. With sequences they do, at least for all sets that cut each test set without loss, and these are closed under complements and countable unions. So a dust that contains no interval has the length that its gaps leave to it.
+    opening: >-
+      Take a stick of length 1 and cut a piece of length $\frac14$ out of its middle. From each of the two rests cut $\frac1{16}$ out of the middle, from each of the four rests $\frac1{64}$, and go on for ever. Together the pieces cut out have the length $\frac12$. What is left is a dust. Between any two of its grains there is a gap, so not the smallest interval has survived. And still half of the stick
+      must be there. Where?
+    able:
+      - find the outer length of a set by giving a cheap cover and by showing that no cover is cheaper
+      - say why sequences of intervals are needed, and show what goes wrong with finitely many
+      - prove that a set cuts every test set without loss, and get new such sets from old ones
+      - calculate the length of a set that is a limit of simpler ones, and say when this may be done
+      - make a dust of any length between 0 and 1
+    needs:
+      line-gaps/how-many-ways-can-one: Finitely many of the open intervals that cover a closed one are enough. This is the only reason why an interval has no cheaper cover.
+      exchange/any-order-of-adding: Sums of numbers that are not negative may be taken in any order and in groups.
+    helps:
+      sizes/what-fits-into-list: Countable sets. The page says in the margin what is meant.
+      riemann-integral/why-area-slope-inverse-each: The integral by lower and upper sums, which has no value for the function that is 1 on the dust.
+      opens/what-open-sets-keep: Open and closed sets. On the line the page needs only that an open set is a union of countably many intervals.
+    atoms: [ana.length.dust, ana.lebesgue.existence, ana.lebesgue.caratheodory, ana.measure.continuity, ana.length.open-outside, ana.measure.cantor-set]
+    shows:
+      terms: [ana.measure.space, grp.order.topology-and-sigma-algebra]
+      proofs: [ana.length.dust.proof, ana.lebesgue.existence.proof, ana.lebesgue.caratheodory.proof, ana.measure.continuity.proof, ana.length.open-outside.proof, ana.measure.cantor-set.proof]
+      refutes: [ana.length.false-finite-covers]
+      examples: [ana.length.false-finite-covers.witness]
+    leads:
+      measure/how-few-sets-decide-a-measure: Two definitions of length that agree on intervals agree everywhere. Why?
+      measure/which-sets-have-no-length: Is there a set that cuts some test set with a loss?
+      limit-integral/what-if-one-cuts-the-values: The function that is 1 on the dust has no integral by lower and upper sums. With lengths of sets it has the integral $\frac12$.
+      averages/what-small-averages-say: The dust contains no interval, but near almost every one of its grains it fills nearly everything.
+      baire/why-can-small-sets-not: The dust is small in another sense, for it is closed and contains no interval. The line is not a union of countably many such sets, and still it is the union of a set of length zero with countably many of them.
+      chance-means/how-can-chance-zero-happen: The chance of an event about endless tosses is the length of a set of numbers, those whose binary digits show the event. So this page supplies all fair tosses.
+    note: >-
+      The dust carries the inquiry, so its picture stands at the opening, five steps deep, beside the Cantor set with gaps $3^{-n}$. The wrong turn is to cover with finitely many intervals. It breaks when the gaps are measured: they are dense, so finitely many intervals that cover them cover the whole stick up to finitely many points, price 1, and the dust has the price $\frac12$. Together that is more than the stick.
+      Then the price with sequences. First show with umbrellas that the fractions get the price 0, so that the reader fears that everything may be free. Only then comes the one place with real work, that $[a,b]$ costs $b-a$, and it comes from the promise *Cover* of the earlier page. Do dimension one in the text, and say in a margin note what a box is.
+      Carathéodory's condition has to be found and not given. Ask what a set $A$ must do so that prices add up, first for the test set $[0,1]$, then for all $T$, since after one cut the pieces are cut again. Step 2 of the proof is the heart: with a sequence of disjoint measurable sets one cuts $T$ by one after the other. Show that a half line cuts well, because it cuts each interval of a cover into two of the same total length. The theorem on closed and open sets
+      comes at the end, for readers who find the test sets strange: a set is measurable exactly if an open set fits as closely around it as one likes. State it, prove (1) to (2) for finite outer measure, and leave the rest to the atom. Problem: x.ana.length.two-kinds-of-small.
+
+  - id: how-few-sets-decide-a-measure
+    question: How few sets decide a measure?
+    role: spine
+    answer: >-
+      A system of simple sets is enough if with two sets it contains what they have in common. Two finite measures that agree on it, and on the whole, agree on everything that arises from it by countably many steps. If the simple sets even form an algebra, and their values add up along sequences, there is always a measure with these values. So a length that does not change under translations is known as soon as one knows the length of one interval.
+    opening: >-
+      Four boxes hold one kilogram of sand together. You may weigh the first two boxes together, and then the second and the third together. Each time the scales show half a kilogram. Do you know how much is in the second box? No. Each box may hold a quarter. Or the second and the fourth hold half a kilogram each, and the others nothing. You have weighed two sets, and you do not know what they have in common.
+    able:
+      - prove a statement about all Borel sets from the same statement about intervals
+      - decide whether a system of sets determines a measure, and give two measures if it does not
+      - build a measure from its values on simple sets, and say which condition needs work
+      - show that a measure is the usual volume by testing translations and one cube
+      - show that events are independent by testing simple events
+    needs:
+      measure/what-length-for-complicated-set: Measures, outer measures, and the limit of a rising sequence of sets.
+    helps:
+      subgroups/generate: The smallest subgroup that contains given elements is the intersection of all that do. The smallest system of sets closed under some operations is found in the same way.
+    atoms: [ana.measure.generator, ana.length.extension, ana.lebesgue.unique, ana.measure.regular]
+    shows:
+      terms: [grp.order.topology-and-sigma-algebra]
+      proofs: [ana.measure.generator.proof, ana.length.extension.proof, ana.lebesgue.unique.proof, ana.measure.regular.proof]
+      refutes: [ana.length.false-agreement, ana.length.false-one-extension]
+      examples: [grp.order.eg-topologies-and-sigma-algebras, ana.length.false-agreement.witness, ana.length.false-one-extension.witness]
+    leads:
+      measure/what-determinant-volume: After a linear map the volume of the image does not change under translations either. So it is the old volume times one factor.
+      limit-integral/may-one-integrate-either-order: Two ways to measure a set in the plane by its slices agree for rectangles, and so for all Borel sets.
+      independence/what-new-information-chance: Independence of two systems of events passes to all events made from them, by this theorem used twice.
+      compact-groups/average-over-all: On a compact group the measure that no translation changes, with the value 1 for the group, is unique too. There one has no cubes, and the proof takes averages over the group.
+    note: >-
+      The sand returns from the pages on chances. The wrong turn is the plan "the sets on which the two measures agree are closed under everything". Let the reader test it operation by operation: complements, disjoint unions and rising unions go well, intersections do not, and the four boxes show it. So one may ask for intersections only from the simple sets. That they then come for free for the smallest system is the proof to show in full, step 1 of [[ana.measure.generator.proof]]; it fixes one set and
+      moves the other, twice. Name the trick, since it returns with independent events and with Fubini. The finiteness is needed where a difference is taken; the counting of fractions once and twice shows what happens without it.
+      Then the existence in general, as a repetition of the page before with simple sets in the place of intervals; the reader should write it. The uniqueness of volume is the reward, with the picture of a cube cut into $2^n$ cubes. Regularity shows the same method with another property: prove it for closed sets, and show that the property is kept. Leave its part (c) for averages and differences. Problem: x.ana.length.independent-systems.
+
+  - id: which-sets-have-no-length
+    question: Which sets have no length?
+    role: spine
+    answer: >-
+      Sets that choose one number from each class of numbers with rational differences. If such a set had a length, countably many copies of it would fill the line, and neither zero nor a positive number can be the length of each copy. One can also see it from a single copy. A set of positive length has two points at each small enough distance, and here no distance is rational. So every set of positive length has parts without a length. None of them can be written down without a choice.
+    opening: >-
+      Cut a circle into countably many pieces of the same shape, each one a turned copy of the first. How long is one piece? If the length is zero, the whole circle has the length zero. If it is positive, the circle is infinitely long. So there can be no such cut. But there is one.
+    able:
+      - prove that no length for all sets adds up along sequences and is unchanged by translations
+      - show that a set of positive length contains all small distances, and use this for other sets than the one of the page
+      - show that an additive function that is measurable is a multiple of the variable
+      - say which of the four demands on a length can be kept together, and which one the theory gives up
+    needs:
+      measure/what-length-for-complicated-set: Outer length, and measurable sets with an open set around them and a Borel set inside.
+      measure/how-few-sets-decide-a-measure: Lengths of Borel sets are approximated by open sets.
+    helps:
+      maps/choose: What a choice from infinitely many sets at once means.
+      fibres/equal-cosets: The classes are the cosets of the fractions in the additive group of the numbers.
+    atoms: [set.size.vitali, ana.measure.crowded, ana.measure.steinhaus, ana.length.no-length-inside, ana.length.not-borel]
+    shows:
+      proofs: [set.size.vitali.proof, ana.measure.crowded.proof, ana.measure.steinhaus.proof-by-a-crowded-interval, ana.measure.steinhaus.proof-by-convolution, ana.length.no-length-inside.proof, ana.length.not-borel.proof]
+      compares: [ana.measure.steinhaus.comparison]
+    leads:
+      amenable/how-can-ball-cut-into: If only sums of finitely many pieces are asked for, all sets on the line can get a value that no motion changes. In space they cannot, for there a ball can be cut into finitely many pieces from which two balls are made. The group of motions decides it.
+      choice/what-choice-make-nobody-can: The proof makes a set by infinitely many choices at once. What would be lost without this right?
+      continuity/how-bad-can-function: Functions with $f(x+y)=f(x)+f(y)$ that are not multiples of $x$ exist by a choice of a basis over the fractions. By the theorem on distances none of them is measurable.
+      averages/what-small-averages-say: The crowded interval is a first case of a theorem on almost all points of a set.
+    note: >-
+      The four demands are: every set has a length, the unit interval has the length 1, translations do not change it, and lengths add up along sequences. The wrong turn is to give the set $V$ its outer length and to go on. It breaks at the sum over the copies. The circle of the opening is $[0,1)$ with addition modulo 1; say it at once, and use only rational turns.
+      The proof that teaches most is the one with the crowded interval, with the picture of two sets that each fill more than three quarters of nearly the same interval and must meet. It is a pigeonhole argument for lengths. The proof with the overlap $|A\cap(A+t)|$ is told in five lines and compared: it needs no interval, only that a small translation changes a set little. Then the second look at Vitali's set.
+      The set that is measurable and no Borel set uses the staircase, which is met properly only in the inquiry on averages. Tell it as a tangent at the end of the page, with a picture, and send the reader to the atom for the details. Problem: x.ana.length.two-dusts, whose part (c) says that a set can have all small distances and the length zero. The other problem is x.ana.measure.additive.
+
+  - id: what-determinant-volume
+    question: What does a determinant do to volume?
+    role: spine
+    answer: >-
+      Its size is the factor by which the linear map multiplies every volume. That there is one factor for all sets, however ragged, comes from the uniqueness of volume. That the factor is the size of the determinant can then be tested on simple maps, or on one round ball. A map without an inverse sends the whole space to a set of volume zero.
+    opening: >-
+      Push the top of a stack of paper sideways. The rectangle that one sees from the side becomes a slanted figure, longer and thinner, and its area is the same. For a rectangle one can cut off a triangle and put it back on the other side. But now draw a cat on the side of the stack. After the push the cat is slanted. Has its area changed? Nobody can cut a cat into triangles.
+    able:
+      - find the volume of an ellipsoid, a simplex and any linear image of a known set
+      - show that a rule about volumes holds for all Borel sets by testing it on one set
+      - explain in two ways why the factor is the determinant, and say what each explanation needs
+      - count the cosets of a lattice with a volume
+    needs:
+      measure/how-few-sets-decide-a-measure: Only multiples of the volume are unchanged by translations.
+      determinant/what-map-do-to-volume: The determinant of a map, and that it is multiplicative.
+      elimination/same-form: Every invertible matrix is a product of simple ones.
+    helps:
+      svd/which-axes-map-prefer: Every matrix is an orthogonal one, then a diagonal one, then an orthogonal one. The second proof uses this.
+      best-linear/how-volume-begins-to-change: How the factor changes when the map moves away from the identity.
+    atoms: [ana.lebesgue.linear]
+    shows:
+      proofs: [ana.lebesgue.linear.proof-by-elementary-matrices, ana.lebesgue.linear.proof-by-the-ball]
+      compares: [ana.lebesgue.linear.comparison]
+    leads:
+      averages/how-does-a-bent-map-move-volume: A bent map is nearly linear on a small cube. There the factor changes from place to place.
+      lattice-points/what-volume-force: The index of a lattice in the whole numbers is a volume, by a comparison of two tiles. The same comparison shows that a large set must meet its own translate.
+      isoperimetric/why-ball: Volumes and linear maps are the first tools there.
+    note: >-
+      The wrong turn is to cover the cat with small squares and to follow each one. It leads to a proof, but slanted squares are no boxes, and one has to compare covers of two kinds. The page takes the way round: do not calculate, ask what the new volume $\lambda(AE)$ still satisfies. It is unchanged by translations, so there is one number $c(A)$. Now $c(AB)=c(A)c(B)$ is free, and one test set is enough for each kind of map. This is the thought to take along, and the page should say so: uniqueness is a way to calculate.
+      Give the proof with elementary matrices in full, the shear by cutting a cube. Then the ball: a rotation does not change it, so $c=1$ without a picture and without a calculation. Then the ellipsoid. The page needs from linear algebra only that $\det$ is multiplicative and what it is for simple matrices. The sign is lost here; say where it lives, on the page on area with a sign.
+      Drills on simplices and on the index. Problems: x.ana.length.simplex and x.ana.length.count-by-volume. Pictures: the cat before and after; the sheared cube cut and refilled; two tiles for one lattice.
+
+  - id: how-large-set-measure-zero
+    question: How large is a set of measure zero?
+    role: tangent
+    answer: >-
+      Give a small piece not its diameter as price, but a power of it, with an exponent $s$. As $s$ grows, the total price of a set falls from infinity to zero, and it does so at one place, the dimension. For a set made of smaller copies of itself one can guess the place from an equation. To prove it one needs a mass on the set that no small piece can carry too much of, since such a mass speaks about all covers at once.
+    opening: >-
+      Make a photograph of a line segment three times as large, and it consists of three copies. A square gives nine, a cube twenty-seven: $3^1$, $3^2$, $3^3$. Now make the Cantor set three times as large. One gets two copies of it. So which dimension has it, if $3^s=2$?
+    able:
+      - find an upper bound for the dimension by a cover and a lower bound by a mass
+      - calculate the dimension of a self-similar set, and check the condition under which the formula holds
+      - use maps that do not stretch too much to compare dimensions
+      - say why the guess in the opening is no proof
+    needs:
+      measure/what-length-for-complicated-set: Outer measures, and the Cantor set.
+      measure/how-few-sets-decide-a-measure: A mass on the dust is given by its values on the pieces of each step.
+    helps:
+      contraction/when-law-change-fix-future: A set made of smaller copies of itself is the fixed point of a contraction, on a space whose points are sets.
+      chance-means/how-can-chance-zero-happen: The mass on the Cantor set is the law of endless tosses of a coin.
+    atoms: [ana.fractals.rules, ana.length.metric, ana.fractals.mass, ana.fractals.self-similar]
+    shows:
+      terms: [ana.fractals.measure]
+      proofs: [ana.fractals.rules.proof, ana.length.metric.proof, ana.fractals.mass.proof, ana.fractals.self-similar.proof]
+      examples: [ana.fractals.eg-cantor]
+      refutes: [ana.fractals.false-product]
+    leads:
+      measure/how-is-dimension-seen-from-below: Is there always a mass that proves the lower bound?
+      brownian/what-happens-when-starts-again: With probability one the times at which a random path is at zero form a closed set of length zero without an isolated point, so again a dust that cannot be counted.
+    note: >-
+      The wrong turn is the calculation of the opening, $H^s(3C)=3^sH^s(C)=2H^s(C)$, so $3^s=2$. It assumes that $H^s(C)$ is neither $0$ nor infinite. Ask what the same calculation says about the set of the finite decimal fractions in $[0,1)$, multiplied by ten: it consists of ten copies, so the equation gives $s=1$, but the set is countable and has the dimension 0. The upper bound comes from one cover. The lower bound speaks about all covers. This contrast is the idea of the page, and the mass resolves it.
+      The coin gives the mass. Show the proof for the Cantor set in full and the theorem of Moran and Hutchinson as a statement with the idea of cutting all branches at one scale. The theorem that Borel sets are measurable for $H^s$ is shown with its picture of rings, because it answers why $H^s$ is a measure at all. The curve of dimension $\frac{\ln4}{\ln3}$ is a good drill. Problems: x.ana.fractals.triangle, x.ana.fractals.connected.
+
+  - id: how-is-dimension-seen-from-below
+    question: Can one see how large a dust is from its shadows?
+    role: tangent
+    answer: >-
+      Almost always. If a set has a positive measure of some dimension, then it carries a mass that is spread out as this dimension asks. A mass that is spread out has a finite energy, and energies can be averaged over all directions. So in almost every direction the shadow of a plane set has the dimension of the set, or one if this is smaller. Single directions can be exceptions.
+    opening: >-
+      Take all points of the plane whose two coordinates are in the Cantor set. If the light comes from above, the shadow on the floor is a Cantor set, a dust again. Now turn the light by forty-five degrees. The shadow has no gap at all.
+    able:
+      - count boxes, and say when this gives too large a dimension
+      - find a spread mass on a set by moving mass away from places that have too much
+      - prove a statement for almost all directions by averaging
+    needs:
+      measure/how-large-set-measure-zero: Dimension, and the bound from a mass.
+      limit-integral/may-one-integrate-either-order: The energies of the shadows are integrated over the angle, and two integrals are exchanged.
+    helps:
+      network/why-largest-flow-smallest-cut: On a finite tree the largest mass that respects a bound at each branch is the smallest cut. The proof here moves mass in a similar way and then takes a limit.
+    atoms: [ana.fractals.box, ana.fractals.frostman, ana.fractals.projections]
+    shows:
+      proofs: [ana.fractals.box.proof, ana.fractals.frostman.proof, ana.fractals.projections.proof]
+    leads:
+      averages/what-small-averages-say: How much of a measure lies near a point? For the usual volume almost every point gives the same answer.
+      algebra-counts/when-polynomial-have-nonzero-value: Over a finite field a set that contains a line in each direction must have at least a fixed share of the space. This is proved there with polynomials.
+    note: >-
+      The two shadows are the picture. That the shadow at forty-five degrees is full is part (a) of x.ana.length.two-dusts, up to the scale: the sums of two points of the Cantor set fill $[0,2]$. The wrong turn is to count boxes of one size. It gives the fractions between 0 and 1 the dimension one. The proof that teaches most is the average over the angles, step 3 of [[ana.fractals.projections.proof]]; the
+      lemma of Frostman may be stated with the picture of the tree and proved in a fold. This page waits for the exchange of integrals.

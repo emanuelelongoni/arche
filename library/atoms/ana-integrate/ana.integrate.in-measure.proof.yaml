@@ -1,0 +1,58 @@
+id: ana.integrate.in-measure.proof
+kind: proof
+cluster: ana-integrate
+status: draft
+title: Make the bad sets summable
+gist: A subsequence whose bad sets have a finite total is good at almost every point.
+body: |-
+  *The idea*
+
+  A set of bad points that wanders about may hit every point again and again, even if it becomes small. If the sizes of the bad sets have a finite sum, almost every point is hit only finitely often.
+
+  *The argument*
+
+  *Step 1.* Part (a) holds. On the set $B=\{|f_n-f|>\varepsilon\}$ the function $|f_n-f|^p$ is larger than $\varepsilon^p$. So $\varepsilon^p\mu(B)\le\int|f_n-f|^p\,d\mu$.
+
+  *Step 2.* Part (b) holds. Choose $n_1<n_2<\cdots$ such that the set $B_k=\{|f_{n_k}-f|>2^{-k}\}$ has the measure $\mu(B_k)<2^{-k}$. As $\sum\mu(B_k)<\infty$, by [[ana.measure.borel-cantelli]] (a) almost every $x$ lies in only finitely many $B_k$. For such an $x$ we have $|f_{n_k}(x)-f(x)|\le2^{-k}$ from some $k$ on.
+
+  *Step 3.* Part (c) holds. Let $\varepsilon>0$ and $S_N=\{|f_n-f|>\varepsilon\text{ for some }n\ge N\}$. The sets $S_N$ decrease. At a point of their intersection $f_n$ does not tend to $f$. So the intersection has measure $0$. As $\mu(X)<\infty$, $\mu(S_N)\to0$ by [[ana.measure.continuity]]. And $\{|f_N-f|>\varepsilon\}\subseteq S_N$. $\blacksquare$
+
+  *Remarks*
+
+  In (c) the measure of $X$ must be finite. On $\mathbb R$ the functions $1_{[n,n+1]}$ tend to $0$ at every point, and not in measure.
+source:
+  path: docs/proposals/levels/units/10-analysis.yaml
+  original: true
+references: []
+proves: ana.integrate.in-measure
+requires:
+- atom: ana.integrate.in-measure
+  capability: read
+  reason: Know what convergence in measure means.
+- atom: ana.measure.borel-cantelli
+  capability: apply
+  reason: Almost every point lies in finitely many bad sets.
+- atom: ana.measure.continuity
+  capability: apply
+  reason: Follow the decreasing bad sets.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: From the mean to measure
+- id: s2
+  output: Part (b) holds.
+  title: A good subsequence
+- id: s3
+  output: Part (c) holds.
+  title: From points to measure
+hypotheses:
+- hypothesis: In (c) the whole space has finite measure
+  used_in:
+  - s3

@@ -1,0 +1,28 @@
+id: ana.integrate.riemann
+kind: statement
+cluster: ana-integrate
+status: draft
+title: The new integral agrees with the old one
+gist: Wherever lower and upper sums meet, the integral by measures has the same value.
+body: |-
+  Let $a<b$, and let $\lambda$ be the Lebesgue measure on the sets that are measurable for the outer measure $\lambda^*$.
+
+  (a) If a bounded function $f:[a,b]\to\mathbb R$ is Riemann integrable, it is measurable, and $\int_{[a,b]}f\,d\lambda$ is its Riemann integral.
+
+  (b) Let $f:[0,\infty)\to[0,\infty)$ be Riemann integrable on $[0,m]$ for every $m$. Then $\int_{[0,\infty)}f\,d\lambda=\lim_{m\to\infty}\int_0^mf(x)\,dx$, where both sides may be infinite.
+
+  (c) There is a function on $[0,1]$ with the Lebesgue integral $\frac12$ that is not Riemann integrable, and no change on a set of measure $0$ makes it so.
+source:
+  path: docs/proposals/levels/units/10-analysis.yaml
+  original: true
+references: []
+requires:
+- atom: ana.measure.space
+  capability: read
+  reason: Know the integral for a measure.
+- atom: ana.integral.riemann
+  capability: read
+  reason: Know lower and upper sums.
+- atom: ana.length.dust
+  capability: read
+  reason: Know a set of positive length without intervals.

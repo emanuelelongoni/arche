@@ -1,0 +1,22 @@
+id: ana.integrate.exactly-when
+kind: statement
+cluster: ana-integrate
+status: draft
+title: Exactly when the limit passes through the integral
+gist: On a space of finite measure one can say precisely what must not happen to the mass of the functions.
+body: |-
+  (Vitali) Let $\mu$ be a measure on $X$ with $\mu(X)<\infty$, let $f_1,f_2,\ldots:X\to\mathbb C$ be integrable, and let $f:X\to\mathbb C$ be measurable with $f_n\to f$ in measure. The following are equivalent.
+
+  (1) $f$ is integrable, and $\int|f_n-f|\,d\mu\to0$.
+
+  (2) For every $\varepsilon>0$ there is $M$ with $\int_{\{|f_n|>M\}}|f_n|\,d\mu<\varepsilon$ for all $n$.
+
+  A sequence with the property (2) is called *uniformly integrable*.
+source:
+  path: docs/proposals/levels/units/10-analysis.yaml
+  original: true
+references: []
+requires:
+- atom: ana.integrate.in-measure
+  capability: read
+  reason: Know convergence in measure.

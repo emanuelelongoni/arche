@@ -8,13 +8,13 @@ gist: >-
 body: |-
   *The idea*
 
-  If $x^{n-1}=e$ for all $x$, then $x^n=x$. The $n$-th power is the identity map, which is an injective homomorphism. So such a group satisfies both conditions, abelian or not. The number $3$ is special because $3-1=2$, and all groups of exponent $2$ are abelian.
+  If $x^{n-1}=e$ for all $x$, then $x^n=x$. The $n$-th power is the identity map, which is an injective homomorphism. So such a group satisfies both conditions, abelian or not. The number $3$ is special because $3-1=2$, and all groups in which every square is $e$ are abelian. For $-1$ the same holds, since $-1-1=-2$.
 
   *The argument*
 
   *Step 1.* Statement 1 implies statement 2. Let $x^{n-1}=e$ for all $x\in G$. Then $x^n=x$ for all $x$. So $(xy)^n=xy=x^ny^n$, and $x^n=e$ only for $x=e$. By 1 the group $G$ is abelian.
 
-  *Step 2.* Statement 2 implies statement 3. Suppose that $n$ is not one of the four numbers. Let $M=|n-1|$. Then $M=0$ or $M\ge3$. We look for a group that is not abelian and satisfies $x^M=e$ for all $x$. For $M=0$ take $S_3$. If $M\ge4$ is even, take the symmetries of a regular polygon with $M$ corners. The $M$-th power of each rotation is $e$, and so is that of each reflection, since $M$ is even. If $M\ge3$ is odd, take the matrices
+  *Step 2.* Statement 2 implies statement 3. Suppose that $n$ is not one of the four numbers. Let $M=|n-1|$. Then $M=0$ or $M\ge3$. We look for a group that is not abelian and satisfies $x^M=e$ for all $x$; this is the same as $x^{n-1}=e$. For $M=0$ take $S_3$. If $M\ge4$ is even, take the symmetries of a regular polygon with $M$ corners. The $M$-th power of each rotation is $e$, and so is that of each reflection, since $M$ is even. If $M\ge3$ is odd, take the matrices
   $$[a,b,c]=\begin{pmatrix}1&a&c\\0&1&b\\0&0&1\end{pmatrix}\qquad(a,b,c\in\mathbb Z/M).$$
   They form a group with $[a,b,c][a',b',c']=[a+a',\,b+b',\,c+c'+ab']$. It is not abelian, because $[1,0,0][0,1,0]=[1,1,1]$ and $[0,1,0][1,0,0]=[1,1,0]$. By induction $[a,b,c]^r=[ra,\,rb,\,rc+\tfrac{r(r-1)}2ab]$. For $r=M$ all three entries are $0$, since $\frac{M-1}2$ is an integer.
 
@@ -57,3 +57,8 @@ hypotheses:
     $(xy)^n=x^ny^n$ for all $x,y$
   used_in:
   - s3
+lean:
+  path: lean/Arche/Lessons/Illuminations/PowerExponents.lean
+  declaration: Arche.Lessons.Illuminations.PowerExponents.forces_tfae
+  scope: >-
+    The equivalence of the three statements for every integer n, where 1 and 2 quantify over the groups in the universe Type. The matrices of Step 2 are modelled by triples; Heis.toMatrix_mul and Heis.toMatrix_injective compare the two.

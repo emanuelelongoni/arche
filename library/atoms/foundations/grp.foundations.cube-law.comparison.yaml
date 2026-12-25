@@ -16,13 +16,13 @@ body: |-
 
   The answer for all exponents is [[grp.foundations.exponents-that-force-commutativity]]. A group with $x^{n-1}=e$ for all $x$ always satisfies the law for $n$, because then $x^n=x$. So the law can force a group to be abelian only if all groups with $x^{n-1}=e$ are abelian. This happens for $n-1=\pm1$ and $\pm2$. The number $3$ belongs to the cube law because groups in which every square is $e$ are abelian [[grp.foundations.exponent-two-abelian]].
 
-  The theorem on three consecutive exponents is of the same kind [[grp.foundations.three-consecutive-powers]]. If $n$, $n+1$ and $n+2$ belong to $E$, then so does $1$. The sums $n+1$ and $(n+1)+1$ show that all $n$-th and all $(n+1)$-th powers are central. So $x=x^{n+1}x^{-n}$ is central.
+  The theorem on three consecutive exponents is about one pair of elements [[grp.foundations.three-consecutive-powers]]. Its consequence for a whole group is of the same kind. Let $E$ be the set of integers $n$ with $(xy)^n=x^ny^n$ for all $x,y$, and suppose that $n$, $n+1$ and $n+2$ belong to $E$. The number $1$ always does. The sums $n+1$ and $(n+1)+1$ show that all $n$-th and all $(n+1)$-th powers are central. So $x=x^{n+1}x^{-n}$ is central.
 
   J. L. Alperin showed that for $n>1$ the groups with $(xy)^n=x^ny^n$ are exactly the quotients of subgroups of products $A\times B\times C$, where $A$ is abelian, $x^n=e$ in $B$, and $x^{n-1}=e$ in $C$ (Canadian Journal of Mathematics 21, 1969). The obvious examples generate all others.
 
   *Where it stops*
 
-  For other exponents one also has to exclude elements with $x^{n-1}=e$. If $x^n=e$ and $x^{n-1}=e$ hold only for $x=e$, the law for $n$ forces the group to be abelian [[grp.foundations.exponents-of-power-homomorphisms]].
+  For other exponents the condition on $x^n=e$ is not enough. It is enough to exclude also the elements $x\ne e$ with $x^{n-1}=e$: if $x^n=e$ and $x^{n-1}=e$ hold only for $x=e$, the law for $n$ forces the group to be abelian [[grp.foundations.exponents-of-power-homomorphisms]].
 source:
   path: docs/proposals/illuminating-proofs/records/2026-12-25-second-lane.md
   original: true
@@ -53,4 +53,4 @@ relations:
   reason: The reason why the exponent 3 has a cube law.
 - relation: illuminates
   target: grp.foundations.three-consecutive-powers
-  reason: It follows from the same rule for sums.
+  reason: If the laws hold for all pairs, it follows from the same rule for sums.

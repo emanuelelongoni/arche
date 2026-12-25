@@ -12,11 +12,11 @@ body: |-
 
   *The argument*
 
-  *Step 1.* Part 1 holds. The order of a permutation is the least common multiple of its cycle lengths [[grp.permutations.order-from-cycle-type]]. It is $3$ exactly if all cycles have length $1$ or $3$ and at least one has length $3$. The permutations of one cycle type form one conjugacy class [[grp.permutations.conjugacy-is-cycle-type]]. A $3$-cycle is even [[grp.permutations.sign-of-a-cycle]], so the elements of $D_k$ are even.
+  *Step 1.* Part 1 holds. The order of a permutation is the least common multiple of its cycle lengths [[grp.permutations.order-from-cycle-type]]. It is $3$ exactly if all cycles have length $1$ or $3$ and at least one has length $3$. The permutations of one cycle type form one conjugacy class [[grp.permutations.conjugacy-is-cycle-type]], and $D_k$ is not empty, because $3k\le n$. A $3$-cycle is even [[grp.permutations.sign-of-a-cycle]], so the elements of $D_k$ are even. If $n\le5$, then $3k\le n$ gives $k=1$, and the $3$-cycles are the only class of elements of order $3$.
 
-  *Step 2.* Part 2 holds. This is the formula of [[grp.permutations.count-by-cycle-type]] for $k$ cycles of length $3$ and $n-3k$ fixed points.
+  *Step 2.* Part 2 holds. This is the formula of [[grp.permutations.count-by-cycle-type]] for $k$ cycles of length $3$ and $n-3k$ fixed points. For $k=1$ it is $n(n-1)(n-2)/3$.
 
-  *Step 3.* Part 3 holds. This is [[grp.permutations.cycles-of-equal-length]] for $m=3$. It gives equality only for $k=2$ and $n=6$. For $n=6$ both sizes are $6\cdot5\cdot4/3=40$. The case in which $C_k$ is smaller has $m=2$ and does not occur here. In all other cases $D_k$ is larger. $\blacksquare$
+  *Step 3.* Part 3 holds. This is [[grp.permutations.cycles-of-equal-length]] for $m=3$. It gives equality only for $k=2$ and $n=6$. For $n=6$ both sizes are $6\cdot5\cdot4/3=40$. The case of that theorem in which the class with $k$ cycles is smaller has $m=2$ and does not occur here. In all other cases $D_k$ is larger. $\blacksquare$
 source:
   path: docs/proposals/illuminating-proofs/records/2026-12-25-second-lane.md
   original: true
@@ -60,8 +60,13 @@ hypotheses:
 - hypothesis: >-
     $n\ge 3$
   used_in:
-  - s1
+  - s2
 - hypothesis: >-
     $k\ge2$ in part 3
   used_in:
   - s3
+lean:
+  path: lean/Arche/Lessons/Illuminations/EqualCycles.lean
+  declaration: Arche.Lessons.Illuminations.EqualCycles.order_three
+  scope: >-
+    Step 3 only, which is part 3, for Perm (Fin n), k at least 2 and 3k at most n. Parts 1 and 2 are proved in Arche.Lessons.Permutations.AutOfSn.orderThreeClassSizes.

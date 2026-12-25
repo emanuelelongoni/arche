@@ -12,7 +12,7 @@ body: |-
 
   *The argument*
 
-  *Step 1.* Part (a) holds. Each $g\in C_k$ has exactly $k$ cycles of length $m$, so there are $k|C_k|$ pairs. Let $c\in C_1$. The elements $g\in C_k$ with the cycle $c$ are the products $ch$, where $h$ is a product of $k-1$ disjoint $m$-cycles on the $n-m$ points that $c$ fixes. There are $N$ of them, so there are $N|C_1|$ pairs.
+  *Step 1.* Part (a) holds. Each $g\in C_k$ has exactly $k$ cycles of length $m$, so there are $k|C_k|$ pairs. Let $c\in C_1$. The elements $g\in C_k$ with the cycle $c$ are the products $ch$, where $h$ is a product of $k-1$ disjoint $m$-cycles on the $n-m$ points that $c$ fixes. There are $N$ of them, so there are $N|C_1|$ pairs. Hence $k|C_k|=N|C_1|$. Since $n\ge m$, the set $C_1$ is not empty, and the second sentence of (a) follows.
 
   *Step 2.* If $n>mk$, then $N>k$. Put $j=k-1$. There are $n-m\ge mj+1$ points. Choose $mj+1$ of them. For each of the chosen points there is a product of $j$ disjoint $m$-cycles that moves exactly the other $mj$ chosen points. These products are different, so $N\ge mj+1\ge2j+1=k+j>k$.
 
@@ -93,3 +93,8 @@ hypotheses:
   - s1
   - s2
   - s3
+lean:
+  path: lean/Arche/Lessons/Illuminations/EqualCycles.lean
+  declaration: Arche.Lessons.Illuminations.EqualCycles.cycles_of_equal_length
+  scope: >-
+    Parts (a) to (c) for Perm (Fin n), m and k at least 2, mk at most n. Part (a) is the count of the pairs. The recursion of Step 3 is derived from it and Mathlib's number of m-cycles, not by following one point round its cycle. The remarks are not covered.

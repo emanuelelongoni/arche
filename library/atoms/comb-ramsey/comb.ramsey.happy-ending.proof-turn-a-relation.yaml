@@ -4,11 +4,11 @@ cluster: comb-ramsey
 status: draft
 title: Five points and the plane of their relations
 gist: >-
-  Two crossing segments with four different ends are the diagonals of a convex quadrilateral. A half turn in the plane of affine relations finds them without cases.
+  If two segments with four different ends meet, and no three of the ends are on a line, they are the diagonals of a convex quadrilateral. A half turn in the plane of affine relations finds them without cases.
 body: |-
   *The idea*
 
-  Four points are in convex position if two of the segments between them cross. Five points have a plane of affine relations. Turn one relation into its negative. On the way some relation has the signs $+,+,-,-$ and one $0$, and this is a crossing.
+  Four points, no three on a line, are in convex position if two of the segments between them without a common end meet. Five points have a plane of affine relations. Turn one relation into its negative. On the way some relation has the signs $+,+,-,-$ and one $0$, and this is a crossing.
 
   *The argument*
 
@@ -61,3 +61,9 @@ hypotheses:
   used_in:
   - s1
   - s2
+  - s3
+lean:
+  path: lean/Arche/Lessons/Illuminations/HalfTurn.lean
+  declaration: Arche.Lessons.Illuminations.HalfTurn.five_points
+  scope: >-
+    Step 1 only, which is part (a), for five points of the Euclidean plane, no three collinear. Steps 2 and 3 are not in this file; part (b) of the statement is certified in lean/Arche/Lessons/Ramsey/HappyEnding.lean by the older argument.

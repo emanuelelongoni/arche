@@ -1,5 +1,5 @@
 import Arche.Lessons.Next.N1Factoring.Quartic
-import Mathlib.FieldTheory.IsAlgClosed.AlgebraicClosure
+import Mathlib.FieldTheory.SplittingField.Construction
 import Mathlib.GroupTheory.Perm.Fin
 import Mathlib.LinearAlgebra.Determinant
 import Mathlib.NumberTheory.Padics.PadicVal.Basic
@@ -8,13 +8,14 @@ import Mathlib.Tactic
 /-!
 # When does a power minus a constant factor?
 
-The roots are adjoined one prime at a time. The determinant of a multiplication brings the question
-whether the last root is a power back to the smaller field.
+One induction on `n`, for all fields at once, takes out one prime at a time, the odd primes first. The
+determinant of a multiplication, or for `q = 2` a comparison of coefficients, brings the conditions on
+the root `β` back to the smaller field.
 -/
 
 namespace Arche.Lessons.Next.N1Factoring.Capelli
 
-open Polynomial IntermediateField Quartic
+open Polynomial Quartic
 
 /-! ## Step 1: the factorisations -/
 
@@ -125,7 +126,11 @@ theorem prime_exponent {a : K} {q : ℕ} (hq : q.Prime) (ha : ¬ ∃ b, a = b ^ 
 
 end Factorisations
 
-/-! ## Step 3: the root is not a power in the larger field -/
+/-! ## Step 3: an odd prime -/
+
+/-- The conditions (a) and (b) for `X ^ n - a` over `K`. -/
+def Conditions {K : Type*} [Field K] (a : K) (n : ℕ) : Prop :=
+  (∀ q : ℕ, q.Prime → q ∣ n → ¬ ∃ b, a = b ^ q) ∧ (4 ∣ n → ¬ ∃ b, a = -4 * b ^ 4)
 
 section Norm
 
@@ -158,21 +163,43 @@ theorem det_root {a : K} {β : L} {m : ℕ} (b : Module.Basis (Fin (m + 1)) K L)
     sign_finRotate]
   simp [c]
 
-/-- The odd case. If `β = γ ^ q`, then `a = N(γ) ^ q`. -/
-theorem odd_step {a : K} {β : L} {q : ℕ} (ho : Odd q) (b : Module.Basis (Fin q) K L)
-    (hb : ∀ i, b i = β ^ (i : ℕ)) (hβ : β ^ q = algebraMap K L a) (ha : ¬ ∃ x, a = x ^ q) :
-    ¬ ∃ γ : L, β = γ ^ q := by
-  rintro ⟨γ, hγ⟩
-  obtain ⟨m, rfl⟩ : ∃ m, q = m + 1 := ⟨q - 1, by have := ho.pos; omega⟩
-  have hm : Even m := by
-    rcases Nat.even_or_odd m with h | h
-    · exact h
-    · exact absurd ho (by rw [Nat.not_odd_iff_even]; exact h.add_one)
-  refine ha ⟨LinearMap.det (LinearMap.mulLeft K γ), ?_⟩
-  rw [← map_pow, LinearMap.pow_mulLeft, ← hγ, det_root b hb hβ, hm.neg_one_pow, one_mul]
+/-- An odd prime `q` is taken out of `n = q n'`: `β` satisfies both conditions for `n'` over `L`. Here `N(γ)`
+is the determinant of the multiplication by `γ`. -/
+theorem odd_step {a : K} {β : L} {q n' : ℕ} (ho : Odd q) (b : Module.Basis (Fin q) K L)
+    (hb : ∀ i, b i = β ^ (i : ℕ)) (hβ : β ^ q = algebraMap K L a) (ha : Conditions a (q * n')) :
+    Conditions β n' := by
+  obtain ⟨t, ht⟩ := ho
+  let N (γ : L) : K := LinearMap.det (LinearMap.mulLeft K γ)
+  have Nmul (γ δ : L) : N (γ * δ) = N γ * N δ := by
+    simp only [N, LinearMap.mulLeft_mul, LinearMap.det_comp]
+  have Npow (γ : L) (r : ℕ) : N (γ ^ r) = N γ ^ r := by
+    simp only [N, ← LinearMap.pow_mulLeft, map_pow]
+  have Nconst (c : K) : N (algebraMap K L c) = c ^ q := by
+    have e : LinearMap.mulLeft K (algebraMap K L c) = c • LinearMap.id := by
+      ext z; simp [Algebra.smul_def]
+    simp only [N]
+    rw [e, LinearMap.det_smul, LinearMap.det_id, mul_one, Module.finrank_eq_card_basis b,
+      Fintype.card_fin]
+  have Nβ : N β = a := by
+    subst ht
+    simp only [N]
+    rw [det_root b hb hβ, Even.neg_one_pow (by simp), one_mul]
+  refine ⟨?_, ?_⟩
+  · rintro r hr hd ⟨γ, hγ⟩
+    exact ha.1 r hr (hd.mul_left q) ⟨N γ, by rw [← Npow, ← hγ, Nβ]⟩
+  · rintro hd ⟨γ, hγ⟩
+    refine ha.2 (hd.mul_left q) ⟨2 ^ t * N γ, ?_⟩
+    have e : a = (-4) ^ q * N γ ^ 4 := by
+      rw [← Nβ, hγ, ← Npow, ← Nconst, ← Nmul, map_neg, map_ofNat]
+    have e4 : (-4 : K) ^ q = -4 * (2 ^ t) ^ 4 := by
+      have h16 : ((2 : K) ^ t) ^ 4 = ((-4) ^ 2) ^ t := by rw [← pow_mul, mul_comm t, pow_mul]; norm_num
+      rw [ht, pow_succ, pow_mul, h16, mul_comm]
+    rw [e, e4]; ring
 
-/-- The case `q = 2`. A square root of `β` or `-β` gives `a = -4 x ^ 4`. -/
-theorem two_step {a : K} {β : L} (b : Module.Basis (Fin 2) K L)
+/-! ## Step 4: a square root -/
+
+/-- A square root of `β` or `-β` gives `a = -4 x ^ 4`. -/
+theorem no_square {a : K} {β : L} (b : Module.Basis (Fin 2) K L)
     (hb : ∀ i, b i = β ^ (i : ℕ)) (hβ : β ^ 2 = algebraMap K L a) (ha : ¬ ∃ x, a = -4 * x ^ 4)
     {ε : K} (hε : ε ^ 2 = 1) : ¬ ∃ γ : L, algebraMap K L ε * β = γ ^ 2 := by
   rintro ⟨γ, hγ⟩
@@ -192,126 +219,154 @@ theorem two_step {a : K} {β : L} (b : Module.Basis (Fin 2) K L)
   have h2 : 4 * x ^ 2 * y ^ 2 = 1 := by linear_combination (2 * x * y + ε) * h1 + hε
   exact ha ⟨x, by linear_combination 4 * x ^ 2 * h0 - a * h2⟩
 
+/-- For a power `2 n'` of `2` with `n' ≥ 2`, `β` satisfies both conditions for `n'` over `L`. -/
+theorem two_step {a : K} {β : L} {n' k : ℕ} (hk : n' = 2 ^ k) (h2 : 2 ≤ n')
+    (b : Module.Basis (Fin 2) K L) (hb : ∀ i, b i = β ^ (i : ℕ)) (hβ : β ^ 2 = algebraMap K L a)
+    (ha : Conditions a (2 * n')) : Conditions β n' := by
+  have h4 : 4 ∣ 2 * n' := by
+    obtain ⟨j, rfl⟩ : ∃ j, k = j + 1 := Nat.exists_eq_succ_of_ne_zero (by rintro rfl; omega)
+    exact ⟨2 ^ j, by rw [hk, pow_succ]; ring⟩
+  have two {ε : K} (hε : ε ^ 2 = 1) := no_square b hb hβ (ha.2 h4) hε
+  refine ⟨?_, ?_⟩
+  · rintro r hr hd ⟨γ, hγ⟩
+    have : r = 2 := (Nat.prime_dvd_prime_iff_eq hr Nat.prime_two).1 (hr.dvd_of_dvd_pow (hk ▸ hd))
+    subst this
+    exact two (ε := 1) (by norm_num) ⟨γ, by rw [map_one, one_mul, hγ]⟩
+  · rintro - ⟨γ, hγ⟩
+    refine two (ε := -1) (by norm_num) ⟨2 * γ ^ 2, ?_⟩
+    rw [map_neg, map_one]; linear_combination -hγ
+
 end Norm
 
-/-! ## Step 4: a power of a prime -/
+/-! ## Step 5: the table of the powers `β ^ j α ^ r` -/
 
-section Tower
+/-- If `X ^ n' - β` is irreducible over `L`, its root `α` is a root of no polynomial over `K` of
+degree less than `q n'`, except `0`. -/
+theorem table {K L E : Type*} [Field K] [Field L] [Field E] [Algebra K L] [Algebra L E] [Algebra K E]
+    [IsScalarTower K L E] {q n' : ℕ} (hn : 1 ≤ n') {β : L} (b : Module.Basis (Fin q) K L)
+    (hb : ∀ i, b i = β ^ (i : ℕ)) (hi : Irreducible (X ^ n' - C β : L[X])) {α : E}
+    (hα : α ^ n' = algebraMap L E β) {p : K[X]} (hp : aeval α p = 0)
+    (hd : p.natDegree < q * n') : p = 0 := by
+  -- the brackets
+  let B (r : Fin n') : L := ∑ j : Fin q, p.coeff (r + n' * j) • b j
+  let P : L[X] := ∑ r : Fin n', C (B r) * X ^ (r : ℕ)
+  have hP : aeval α P = 0 := by
+    rw [aeval_eq_sum_range' hd, Finset.sum_range, ← finProdFinEquiv.sum_comp,
+      Fintype.sum_prod_type_right] at hp
+    rw [← hp]
+    simp only [P, B, map_sum, map_mul, aeval_C, aeval_X, map_pow]
+    refine Finset.sum_congr rfl fun r _ ↦ ?_
+    rw [Finset.sum_mul]
+    refine Finset.sum_congr rfl fun j _ ↦ ?_
+    rw [hb, Algebra.smul_def, map_mul, map_pow, ← hα, ← IsScalarTower.algebraMap_apply,
+      Algebra.smul_def, finProdFinEquiv_apply_val, pow_add, pow_mul]
+    ring
+  -- `α` is a root of the irreducible polynomial `X ^ n' - β`, and `P` has a smaller degree
+  have hm : (X ^ n' - C β : L[X]).Monic := monic_X_pow_sub_C β (by omega)
+  have hP0 : P = 0 := by
+    have e := minpoly.eq_of_irreducible_of_monic hi (x := α) (by simp [hα]) hm
+    refine eq_zero_of_dvd_of_degree_lt (e ▸ minpoly.dvd L α hP) ?_
+    rw [degree_X_pow_sub_C (by omega)]
+    exact degree_sum_fin_lt _
+  have hB (r : Fin n') : B r = 0 := by
+    have h := congrArg (fun f : L[X] ↦ f.coeff r) hP0
+    simpa [P, finsetSum_coeff, coeff_C_mul, coeff_X_pow, Fin.val_inj] using h
+  ext i
+  rw [coeff_zero]
+  rcases lt_or_ge i (q * n') with h | h
+  · have hc := Fintype.linearIndependent_iff.1 b.linearIndependent _ (hB ⟨i % n', Nat.mod_lt _ hn⟩)
+      ⟨i / n', (Nat.div_lt_iff_lt_mul hn).2 h⟩
+    simpa [Nat.mod_add_div] using hc
+  · exact coeff_eq_zero_of_natDegree_lt (hd.trans_le h)
 
-variable {K E : Type*} [Field K] [Field E] [Algebra K E]
+/-- If `X ^ n' - β` is irreducible over `L`, then `X ^ (q n') - a` is irreducible over `K`. -/
+theorem lift_irreducible {K L : Type*} [Field K] [Field L] [Algebra K L] {a : K} {β : L} {q n' : ℕ}
+    (hq : 1 ≤ q) (hn : 1 ≤ n') (b : Module.Basis (Fin q) K L) (hb : ∀ i, b i = β ^ (i : ℕ))
+    (hβ : β ^ q = algebraMap K L a) (hi : Irreducible (X ^ n' - C β : L[X])) :
+    Irreducible (X ^ (q * n') - C a : K[X]) := by
+  have hqn : 0 < q * n' := Nat.mul_pos hq hn
+  -- a root `α` in a larger field
+  have : Fact (Irreducible (X ^ n' - C β : L[X])) := ⟨hi⟩
+  let α := AdjoinRoot.root (X ^ n' - C β : L[X])
+  have hα : α ^ n' = algebraMap L _ β := by
+    have h := AdjoinRoot.eval₂_root (X ^ n' - C β : L[X])
+    rw [eval₂_sub, eval₂_X_pow, eval₂_C, sub_eq_zero] at h
+    exact h
+  have hαa : α ^ (q * n') = algebraMap K _ a := by
+    rw [mul_comm, pow_mul, hα, ← map_pow, hβ, ← IsScalarTower.algebraMap_apply]
+  refine irreducible_of_not_factors (monic_X_pow_sub_C a hqn.ne')
+    (by rwa [natDegree_X_pow_sub_C]) ?_
+  rintro ⟨g, h, hg, hh, e⟩
+  have hs := congrArg natDegree e
+  rw [natDegree_mul (ne_zero_of_natDegree_gt hg) (ne_zero_of_natDegree_gt hh),
+    natDegree_X_pow_sub_C] at hs
+  have h0 : aeval α g * aeval α h = 0 := by rw [← map_mul, ← e]; simp [hαa]
+  rcases mul_eq_zero.1 h0 with h1 | h1
+  · exact ne_zero_of_natDegree_gt hg (table hn b hb hi hα h1 (by omega))
+  · exact ne_zero_of_natDegree_gt hh (table hn b hb hi hα h1 (by omega))
 
-/-- If a root of `X ^ n - a` generates a field of degree at least `n`, then `X ^ n - a` is the
-irreducible polynomial of this root. -/
-theorem minpoly_eq {a : K} {α : E} {n : ℕ} (hn : 1 ≤ n) (hα : α ^ n = algebraMap K E a)
-    (h : n ≤ Module.finrank K K⟮α⟯) : Irreducible (X ^ n - C a : K[X]) := by
-  have hm : (X ^ n - C a : K[X]).Monic := monic_X_pow_sub_C a (by omega)
-  have hr : aeval α (X ^ n - C a : K[X]) = 0 := by simp [hα]
-  have hi : IsIntegral K α := ⟨_, hm, by simpa [aeval_def] using hr⟩
-  rw [adjoin.finrank hi] at h
-  have := eq_of_monic_of_dvd_of_natDegree_le (minpoly.monic hi) hm (minpoly.dvd K α hr)
-    (by rwa [natDegree_X_pow_sub_C])
-  rw [this]
-  exact minpoly.irreducible hi
+/-! ## Step 6: the induction on `n` -/
 
-theorem degree_of_irreducible {a : K} {α : E} {n : ℕ} (hn : 1 ≤ n)
-    (hα : α ^ n = algebraMap K E a) (h : Irreducible (X ^ n - C a : K[X])) :
-    IsIntegral K α ∧ minpoly K α = X ^ n - C a ∧ Module.finrank K K⟮α⟯ = n := by
-  have hm : (X ^ n - C a : K[X]).Monic := monic_X_pow_sub_C a (by omega)
-  have hr : aeval α (X ^ n - C a : K[X]) = 0 := by simp [hα]
-  have hi : IsIntegral K α := ⟨_, hm, by simpa [aeval_def] using hr⟩
-  have e := (minpoly.eq_of_irreducible_of_monic h hr hm).symm
-  exact ⟨hi, e, by rw [adjoin.finrank hi, e, natDegree_X_pow_sub_C]⟩
+/-- The end of Step 2: `L = K[X]/(X ^ q - a)` is a field with the basis `1, β, …, β ^ (q - 1)`. -/
+theorem quotient_basis {K : Type*} [Field K] {a : K} {q : ℕ} (hq : q ≠ 0) :
+    AdjoinRoot.root (X ^ q - C a : K[X]) ^ q = algebraMap K _ a ∧
+    ∃ b : Module.Basis (Fin q) K (AdjoinRoot (X ^ q - C a : K[X])),
+      ∀ i, b i = AdjoinRoot.root (X ^ q - C a : K[X]) ^ (i : ℕ) := by
+  constructor
+  · have h := AdjoinRoot.eval₂_root (X ^ q - C a : K[X])
+    rw [eval₂_sub, eval₂_X_pow, eval₂_C, sub_eq_zero] at h
+    exact h
+  · let P := AdjoinRoot.powerBasis' (monic_X_pow_sub_C a hq)
+    have hd : P.dim = q := natDegree_X_pow_sub_C (a := a)
+    refine ⟨P.basis.reindex (finCongr hd), fun i ↦ ?_⟩
+    rw [Module.Basis.reindex_apply, PowerBasis.basis_eq_pow]
+    rfl
 
-end Tower
-
-theorem exists_root {K : Type*} [Field K] (a : K) {n : ℕ} (hn : 1 ≤ n) :
-    ∃ α : AlgebraicClosure K, α ^ n = algebraMap K (AlgebraicClosure K) a :=
-  IsAlgClosed.exists_pow_nat_eq _ hn
-
-/-- Step 4. Induction on the exponent `k`, for all fields at once. -/
-theorem prime_power.{u} {q : ℕ} (hq : q.Prime) (k : ℕ) : ∀ (K : Type u) [Field K] (a : K),
-    (¬ ∃ b, a = b ^ q) → (q = 2 → 1 ≤ k → ¬ ∃ b, a = -4 * b ^ 4) →
-      Irreducible (X ^ q ^ (k + 1) - C a : K[X]) := by
-  induction k with
-  | zero => intro K _ a ha _; simpa using prime_exponent hq ha
-  | succ k ih =>
-    intro K _ a ha h4
-    obtain ⟨α, hα⟩ := exists_root a (Nat.one_le_pow (k + 1 + 1) q hq.pos)
-    set β := α ^ q ^ (k + 1) with hβα
-    have hβ : β ^ q = algebraMap K _ a := by rw [hβα, ← pow_mul, ← pow_succ, hα]
-    obtain ⟨hi, hmin, hfin⟩ := degree_of_irreducible hq.one_le hβ (prime_exponent hq ha)
-    -- The field `L = K(β)` with the basis `1, β, …, β ^ (q - 1)`.
-    let β' : K⟮β⟯ := AdjoinSimple.gen K β
-    have hβ' : β' ^ q = algebraMap K K⟮β⟯ a := Subtype.ext (by simpa [β'] using hβ)
-    have hdim : (adjoin.powerBasis hi).dim = q := by
-      rw [adjoin.powerBasis_dim, hmin, natDegree_X_pow_sub_C]
-    let b : Module.Basis (Fin q) K K⟮β⟯ := (adjoin.powerBasis hi).basis.reindex (finCongr hdim)
-    have hb (i : Fin q) : b i = β' ^ (i : ℕ) := by
-      simp [b, β', PowerBasis.coe_basis, adjoin.powerBasis_gen]
-    -- The hypotheses hold for `β` over `L`.
-    have two (h2 : q = 2) {ε : K} (hε : ε ^ 2 = 1) :
-        ¬ ∃ γ : K⟮β⟯, algebraMap K K⟮β⟯ ε * β' = γ ^ 2 := by
-      subst h2
-      exact two_step b hb hβ' (h4 rfl (by omega)) hε
-    have h1 : ¬ ∃ γ : K⟮β⟯, β' = γ ^ q := by
-      rcases hq.eq_two_or_odd' with h2 | ho
-      · have := two h2 (ε := 1) (by norm_num)
-        rw [h2]; simpa using this
-      · exact odd_step ho b hb hβ' ha
-    have h2 : q = 2 → 1 ≤ k → ¬ ∃ γ : K⟮β⟯, β' = -4 * γ ^ 4 := by
-      rintro h2 - ⟨γ, hγ⟩
-      refine two h2 (ε := -1) (by norm_num) ⟨2 * γ ^ 2, ?_⟩
-      rw [map_neg, map_one]; linear_combination -hγ
-    have hirr := ih K⟮β⟯ β' h1 h2
-    -- The degrees multiply.
-    have hα' : α ^ q ^ (k + 1) = algebraMap K⟮β⟯ (AlgebraicClosure K) β' := by
-      rw [← hβα]; rfl
-    obtain ⟨-, -, hfin'⟩ := degree_of_irreducible (Nat.one_le_pow _ q hq.pos) hα' hirr
-    have htower : Module.finrank K K⟮β⟯⟮α⟯ = q ^ (k + 1 + 1) := by
-      rw [← Module.finrank_mul_finrank K K⟮β⟯ K⟮β⟯⟮α⟯, hfin, hfin', pow_succ' q (k + 1)]
-    have heq : K⟮β⟯⟮α⟯.restrictScalars K = K⟮α⟯ := by
-      rw [adjoin_simple_adjoin_simple]
-      refine le_antisymm (adjoin_le_iff.2 ?_) (adjoin.mono _ _ _ (by simp))
-      rintro z (rfl | rfl)
-      · exact pow_mem (mem_adjoin_simple_self K α) _
-      · exact mem_adjoin_simple_self K _
-    refine minpoly_eq (Nat.one_le_pow _ q hq.pos) hα ?_
-    rw [← heq]
-    exact htower.ge
-
-/-! ## Step 5: the general exponent -/
-
-theorem irreducible_of {K : Type*} [Field K] {a : K} {n : ℕ} (hn : 1 ≤ n)
-    (ha : ∀ q : ℕ, q.Prime → q ∣ n → ¬ ∃ b, a = b ^ q) (h4 : 4 ∣ n → ¬ ∃ b, a = -4 * b ^ 4) :
+/-- Induction on `n`, for all fields at once: one prime at a time, the odd ones first. -/
+theorem irreducible_of.{u} (n : ℕ) : ∀ (K : Type u) [Field K] (a : K), 1 ≤ n → Conditions a n →
     Irreducible (X ^ n - C a : K[X]) := by
-  obtain ⟨α, hα⟩ := exists_root a hn
-  have hint : IsIntegral K α := Algebra.IsIntegral.isIntegral α
-  have : FiniteDimensional K K⟮α⟯ := adjoin.finiteDimensional hint
-  refine minpoly_eq hn hα (Nat.le_of_dvd Module.finrank_pos ?_)
-  refine (Nat.dvd_iff_prime_pow_dvd_dvd _ _).2 fun q k hq hk ↦ ?_
-  rcases k with _ | k
-  · simp
-  obtain ⟨m, rfl⟩ := hk
-  have hirr : Irreducible (X ^ q ^ (k + 1) - C a : K[X]) := by
-    refine prime_power hq k K a (ha q hq ((dvd_pow_self q k.succ_ne_zero).mul_right m)) ?_
-    rintro rfl hk
-    refine h4 (Dvd.dvd.mul_right ?_ m)
-    exact pow_dvd_pow 2 (by omega : 2 ≤ k + 1)
-  have hroot : (α ^ m) ^ q ^ (k + 1) = algebraMap K _ a := by rw [← pow_mul, mul_comm m, hα]
-  obtain ⟨-, -, hfin⟩ := degree_of_irreducible (Nat.one_le_pow _ q hq.pos) hroot hirr
-  rw [← hfin]
-  exact finrank_dvd_of_le_right (adjoin_simple_le_iff.2 (pow_mem (mem_adjoin_simple_self K α) m))
+  induction n using Nat.strong_induction_on with
+  | ind n ih =>
+    intro K _ a hn ha
+    rcases eq_or_ne n 1 with rfl | h1
+    · rw [pow_one]; exact irreducible_X_sub_C a
+    by_cases hp : n.Prime
+    · exact prime_exponent hp (ha.1 n hp dvd_rfl)
+    -- the prime `q`
+    obtain ⟨q, hq, ⟨n', rfl⟩, hcase⟩ : ∃ q : ℕ, q.Prime ∧ q ∣ n ∧
+        (Odd q ∨ q = 2 ∧ ∃ k, n = 2 ^ k) := by
+      by_cases ho : ∃ q : ℕ, q.Prime ∧ q ∣ n ∧ Odd q
+      · obtain ⟨q, hq, hd, ho⟩ := ho; exact ⟨q, hq, hd, .inl ho⟩
+      · have all {d : ℕ} (hd : d.Prime) (hdn : d ∣ n) : d = 2 :=
+          hd.eq_two_or_odd'.resolve_right fun h ↦ ho ⟨d, hd, hdn, h⟩
+        obtain ⟨d, hd, hdn⟩ := Nat.exists_prime_and_dvd h1
+        exact ⟨2, Nat.prime_two, all hd hdn ▸ hdn, .inr ⟨rfl, _,
+          Nat.eq_prime_pow_of_unique_prime_dvd (by omega) all⟩⟩
+    have hn' : 2 ≤ n' := by
+      rcases n' with _ | _ | n'
+      · omega
+      · exact absurd (by simpa using hq) hp
+      · omega
+    have : Fact (Irreducible (X ^ q - C a : K[X])) :=
+      ⟨prime_exponent hq (ha.1 q hq (dvd_mul_right q n'))⟩
+    obtain ⟨hβ, b, hb⟩ := quotient_basis (a := a) hq.ne_zero
+    refine lift_irreducible hq.one_le (by omega) b hb hβ
+      (ih n' (by nlinarith [hq.two_le]) _ _ (by omega) ?_)
+    rcases hcase with ho | ⟨rfl, k, hk⟩
+    · exact odd_step ho b hb hβ ha
+    · obtain ⟨j, rfl⟩ : ∃ j, k = j + 1 := Nat.exists_eq_succ_of_ne_zero (by rintro rfl; omega)
+      exact two_step (k := j) (by rw [pow_succ] at hk; omega) hn' b hb hβ ha
 
 theorem capelli_iff {K : Type*} [Field K] (a : K) {n : ℕ} (hn : 1 ≤ n) :
     Irreducible (X ^ n - C a : K[X]) ↔
       (∀ q : ℕ, q.Prime → q ∣ n → ¬ ∃ b, a = b ^ q) ∧ (4 ∣ n → ¬ ∃ b, a = -4 * b ^ 4) := by
-  refine ⟨fun h ↦ ⟨?_, ?_⟩, fun h ↦ irreducible_of hn h.1 h.2⟩
+  refine ⟨fun h ↦ ⟨?_, ?_⟩, irreducible_of n K a hn⟩
   · rintro q hq hd ⟨b, hb⟩
     exact not_irreducible_of_factors (factors_of_power hn hq hd hb) h
   · rintro hd ⟨b, hb⟩
     exact not_irreducible_of_factors (factors_of_four hn hd hb) h
 
-/-! ## Step 6: rational numbers -/
+/-! ## Step 7: rational numbers -/
 
 /-- If `2 ^ m` is a `q`th power of a rational number, then `q` divides the exponent `m`. -/
 theorem dvd_exponent {b : ℚ} {m q : ℕ} (h : (2 : ℚ) ^ m = b ^ q) : q ∣ m := by

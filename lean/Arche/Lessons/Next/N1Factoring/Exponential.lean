@@ -33,35 +33,29 @@ variable {p : ℕ} [hp : Fact p.Prime]
 theorem ord_coeff (i : ℕ) : (padic p).ord (1 / (i ! : ℚ)) = -(multiplicity p i ! : ℤ) := by
   rw [padic_ord p (fact_ne i), one_div, padicValRat.inv, padicValRat.of_nat]
 
-/-- The digits of `p ^ k` have the sum `1`. -/
-theorem digits_pow (k : ℕ) : (p.digits (p ^ k)).sum = 1 := by
-  have h := Nat.digits_base_pow_mul (k := k) hp.out.one_lt one_pos
-  rw [mul_one] at h
-  rw [h, Nat.digits_of_lt p 1 one_ne_zero hp.out.one_lt]
-  simp
+/-- Legendre's formula: for `i ≤ p ^ k` the terms with `j > k` are `0`. -/
+theorem legendre {k i : ℕ} (hi : i ≤ p ^ k) :
+    multiplicity p i ! = ∑ j ∈ Finset.Ico 1 (k + 1), i / p ^ j :=
+  multiplicity_factorial (Nat.lt_succ_of_le ((Nat.log_mono_right hi).trans_eq
+    (Nat.log_pow hp.out.one_lt k)))
 
 omit hp in
-/-- The digit sum of `i ≥ 1` is at least `1`. -/
-theorem one_le_digits {i : ℕ} (hi : 1 ≤ i) : 1 ≤ (p.digits i).sum := by
-  have h0 : i ≠ 0 := by omega
-  have h1 := Nat.getLast_digit_ne_zero p h0
-  have h2 := List.single_le_sum (l := p.digits i) (fun _ _ => Nat.zero_le _) _
-    (List.getLast_mem (Nat.digits_ne_nil_iff_ne_zero.2 h0))
-  omega
+/-- `p ^ k (1/p + ⋯ + 1/p ^ k) = p ^ (k - 1) + ⋯ + p + 1`. -/
+theorem sum_powers (k : ℕ) :
+    ∑ j ∈ Finset.Ico 1 (k + 1), p ^ (k - j) = ∑ j ∈ Finset.range k, p ^ j := by
+  rw [Finset.sum_Ico_eq_sum_range, Nat.add_sub_cancel, ← Finset.sum_range_reflect (fun j => p ^ j)]
+  exact Finset.sum_congr rfl fun j _ => by rw [Nat.sub_sub]
 
-/-- Step 1. `m = v(n!) = 1 + p + ⋯ + p^(k-1)` for `n = p ^ k`. -/
-theorem m_eq (k : ℕ) : (p - 1) * multiplicity p (p ^ k)! = p ^ k - 1 ∧
-    multiplicity p (p ^ k)! = ∑ j ∈ Finset.range k, p ^ j := by
-  have h1 : (p - 1) * multiplicity p (p ^ k)! = p ^ k - 1 := by
-    rw [hp.out.sub_one_mul_multiplicity_factorial, digits_pow]
-  refine ⟨h1, ?_⟩
-  have h2 : 0 < p - 1 := by have := hp.out.two_le; omega
-  rw [Nat.geomSum_eq hp.out.two_le, ← h1, Nat.mul_div_cancel_left _ h2]
+/-- Step 1. `m = v(n!) = p^(k-1) + ⋯ + p + 1` for `n = p ^ k`. -/
+theorem m_eq (k : ℕ) : multiplicity p (p ^ k)! = ∑ j ∈ Finset.range k, p ^ j := by
+  rw [legendre le_rfl, ← sum_powers]
+  refine Finset.sum_congr rfl fun j hj => Nat.pow_div ?_ hp.out.pos
+  have := (Finset.mem_Ico.1 hj).2; omega
 
 /-- Step 1. `m` is not divisible by `p`, so it is prime to `n`. -/
 theorem m_coprime {k : ℕ} (hk : 1 ≤ k) : Nat.gcd (multiplicity p (p ^ k)!) (p ^ k) = 1 := by
   apply Nat.Coprime.pow_right
-  rw [Nat.coprime_comm, hp.out.coprime_iff_not_dvd, (m_eq k).2]
+  rw [Nat.coprime_comm, hp.out.coprime_iff_not_dvd, m_eq k]
   obtain ⟨k, rfl⟩ := Nat.exists_eq_add_of_le' hk
   rw [Finset.sum_range_succ', pow_zero]
   intro h
@@ -69,23 +63,16 @@ theorem m_coprime {k : ℕ} (hk : 1 ≤ k) : Nat.gcd (multiplicity p (p ^ k)!) (
     Finset.dvd_sum fun j _ => dvd_pow_self p (by omega)
   exact hp.out.one_lt.ne' (Nat.dvd_one.1 ((Nat.dvd_add_right h1).1 h))
 
-/-- Step 2. `v(i!) ≤ m i / n` for `0 ≤ i ≤ n`, after multiplication by `n`. -/
+/-- Step 2. `v(i!) = ∑ ⌊i / p ^ j⌋ ≤ i ∑ 1 / p ^ j = m i / n` for `0 ≤ i ≤ n`, after multiplication
+by `n = p ^ k`. -/
 theorem step2 (k i : ℕ) (hi : i ≤ p ^ k) :
     multiplicity p i ! * p ^ k ≤ multiplicity p (p ^ k)! * i := by
-  rcases Nat.eq_zero_or_pos i with rfl | hi0
-  · have h : multiplicity p 0 ! = 0 := multiplicity_eq_zero_of_not_dvd fun h =>
-      hp.out.one_lt.ne' (Nat.dvd_one.1 h)
-    rw [h]; simp
-  have hp1 : 0 < p - 1 := by have := hp.out.two_le; omega
-  have hs := one_le_digits (p := p) hi0
-  refine Nat.le_of_mul_le_mul_left ?_ hp1
-  rw [← mul_assoc, ← mul_assoc, hp.out.sub_one_mul_multiplicity_factorial, (m_eq k).1]
-  -- the left side is `(i - s(i)) n`, the right side `(n - 1) i = i n - i`
-  have h1 : (i - (p.digits i).sum) * p ^ k ≤ (i - 1) * p ^ k :=
-    Nat.mul_le_mul_right _ (by omega)
-  refine h1.trans ?_
-  rw [Nat.sub_mul, Nat.sub_mul, one_mul, one_mul, mul_comm i]
-  omega
+  rw [legendre hi, m_eq, ← sum_powers, Finset.sum_mul, Finset.sum_mul]
+  refine Finset.sum_le_sum fun j hj => ?_
+  have hj : j ≤ k := by have := (Finset.mem_Ico.1 hj).2; omega
+  calc i / p ^ j * p ^ k = p ^ (k - j) * (i / p ^ j * p ^ j) := by
+        rw [← Nat.sub_add_cancel hj, pow_add, Nat.add_sub_cancel]; ring
+    _ ≤ p ^ (k - j) * i := Nat.mul_le_mul_left _ (Nat.div_mul_le_self i _)
 
 /-- Part (b). -/
 theorem prime_power {k : ℕ} (hk : 1 ≤ k) : Irreducible (E (p ^ k)) := by

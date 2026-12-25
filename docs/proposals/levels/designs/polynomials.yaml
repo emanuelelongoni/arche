@@ -28,7 +28,7 @@ readings:
       ring.reduction.binary: A quadratic over the field with two elements, a problem.
     leads:
       polynomials/what-content-polynomial-carry: The factors of $X^4+4$ have whole coefficients. Was that luck?
-      galois/what-all-eighth-roots-unity: The groupings of the roots of $X^4+1$ are the subgroups of a group.
+      galois/what-all-eighth-roots-unity: The three pairings of the roots of $X^4+1$ belong to the three subgroups with two elements of a group.
     note: >-
       The wrong turn is "no root, so no factor". Let the reader draw the roots of $X^4+4$ and of $X^4+1$, two squares, and join them in pairs in three ways. For $X^4+1$ the pairings need $\sqrt2$, $\sqrt{-2}$ and $\sqrt{-1}$. For $X^4+4$ one of them needs nothing. That these are the only cases is the proof to write out. Say that a complex polynomial is a product of lines and that this is used, not proved. End with the question which coefficients one admits.
 
@@ -92,7 +92,7 @@ readings:
       ring.poly.field-failure: Two letters over a field, in the place of $2$ and $X$. A sentence.
     leads:
       spectrum/what-open-sets-mean: What do all prime ideals of $\mathbb Z[X]$ look like together?
-      bezout/how-one-count-meeting-point: A curve falls into pieces because its equation factors in one way.
+      bezout/how-one-count-meeting-point: A curve falls into pieces when its equation factors, and the pieces are determined because the factorisation is unique.
     note: >-
       The wrong turn is to repeat the proof for the integers with "divide by the leading coefficient", which stops at $X$ divided by $2$. Working over the rational numbers instead loses the primes $2$ and $3$ in $6X^2+30X+36=2\cdot3\,(X+2)(X+3)$. Use this polynomial throughout. Draw the primes as vertical lines and the primitive irreducible polynomials as horizontal curves.
 
@@ -120,7 +120,7 @@ readings:
       ring.interpolation.lagrange: The formula for the polynomial with given values. Used in an example.
       ring.reduction.kronecker: The search written as a procedure. The page shows it on an example and says that it always ends.
     leads:
-      primes-first/which-classes-contain-infinitely-many: The polynomial $aX+b$ has infinitely many prime values if $a$ and $b$ are coprime. For $X^2+1$ nobody knows.
+      primes-first/which-classes-contain-infinitely-many: Which polynomials have infinitely many prime values? For some of the form $aX+b$ there is a short proof. For $X^2+1$ nobody knows.
       polynomials/what-reduction-modulo-prime-prove: The search is long. Is there a faster way for most polynomials?
     note: >-
       The wrong turn is "a prime value cannot come from a product". $(X-1)(X-5)$ has the values $5,-3,-3,5$ at $0,2,4,6$. A factor may be $\pm1$ just there, and the question becomes how often this can happen. The picture is the complex plane with the left half, a disc of radius less than $4$ and the number $10$ far outside. The page does base $10$ only, where every root that is not in the left half has $|\alpha|<4$. The finite search comes last, for $X^4-X^2+1$. Its values at $-1,0,1$ are all $1$, so up to the sign there are only four candidates. Any whole numbers may be used. Say that the search always ends and is hopeless for large degrees. The problem x.ring.factoring.values belongs here.
@@ -154,7 +154,7 @@ readings:
       ring.reduction.test: One prime with an irreducible remainder, for primitive polynomials.
     leads:
       polynomials/slopes: And if the prime divides nearly all coefficients?
-      frobenius/what-galois-group-know-modulo-p: If no factor is repeated modulo the prime, the degrees are the lengths of the cycles of a permutation of the roots.
+      frobenius/what-galois-group-know-modulo-p: If the leading coefficient is $1$ and no factor is repeated modulo the prime, the degrees are the lengths of the cycles of a permutation of the roots.
       polynomials/count-without-finding: How does one find the factors modulo a prime?
     note: >-
       The wrong turn is "with enough primes every polynomial can be settled". Draw a row for each prime with the degrees $0$ to $4$ and fill the allowed ones. The columns that are filled in every row remain. For $X^4+1$ the column $2$ stays filled for ever. The polynomial of the opening is irreducible modulo $11$, so one prime would do. For $X^4+8X+12$ no prime does it alone, by a theorem on its group, and the primes $5$ and $17$ do it together. Show with $(2X+1)(X+1)$ modulo $2$ what happens if the prime divides the leading coefficient. The proof that teaches most has one reason for all odd primes: every odd square is one more than a multiple of $8$. The first page then gives that one of $-1$, $2$, $-2$ is always a square. The problem x.ring.factoring.twelve belongs here.
@@ -252,12 +252,12 @@ readings:
     question: Can one see that a factor occurs twice without finding it?
     role: spine
     answer: >-
-      Yes. Compare the polynomial with its derivative. A factor that occurs twice divides both. In characteristic $0$ the quotient by the greatest common divisor contains each irreducible factor once. Over a finite field some factors can disappear, but then one sees a $p$th power and can take the root.
+      Yes. Compare the polynomial with its derivative. A factor that occurs twice divides both. In characteristic $0$ the quotient by the greatest common divisor contains each irreducible factor once. Over a finite field some factors can disappear. Divide the common divisor by the factors that were found, as often as possible. What is left is a $p$th power, and one can take the root.
     opening: >-
       For $X^5-X^4-3X^3+X^2+3X+1$ repeated division with remainder, begun with the polynomial and its derivative, finds $X^2-X-1$. So the golden ratio is a double root, and nobody has looked for a root. For whole numbers no fast way to find a square factor is known.
     able:
       - make a polynomial free of repeated factors over the rational numbers and over a finite field
-      - find for which $q$ the polynomial $X^3-3X+q$ has a double root
+      - find for which rational $q$ the polynomial $X^3-3X+q$ has a double root
       - give a field and an irreducible polynomial over it that has a double root in a larger field
     needs:
       polynomials/when-two-polynomials-share-root: A common divisor can be found without roots, and does not change in larger fields.
@@ -314,7 +314,7 @@ readings:
       - split a polynomial with an element that satisfies $a^p=a$
       - find the number and the degrees of the irreducible factors of $X^n-1$ over $\mathbb F_p$
     needs:
-      polynomials/how-repeated-factors-removed: How to get rid of repeated factors, and why $X^n-1$ has none if $p$ does not divide $n$.
+      polynomials/how-repeated-factors-removed: How to get rid of repeated factors, and how the derivative shows that there are none.
       split-ring/many-ideals: Coprime factors make the ring of remainders a product.
       dimension/what-equal-dimension-buy: The dimension of the solutions of linear equations.
       kill/adjoin-root: The remainders modulo an irreducible polynomial form a field.
@@ -328,7 +328,7 @@ readings:
     leads:
       finite-fields/what-orbits-frobenius-count: What else do the orbits of the $q$th power count?
       completion/when-factorisation-lift: From a factorisation into coprime factors modulo $p$ one gets one modulo every power of $p$. This is how factors over the integers are found in practice.
-      dimension-subgroups/how-code-correct-error: The multiples of $X^3+X+1$ among the remainders modulo $X^7-1$ form a code that corrects one error.
+      dimension-subgroups/how-code-correct-error: Modulo $2$, the multiples of $X^3+X+1$ among the remainders modulo $X^7-1$ form a code that corrects one error.
     note: >-
       The wrong turn is "$a^p=a$ holds for all $a$, by Fermat". It holds for the remainders modulo $p$. In a larger field the equation still has only $p$ solutions, and this is what counts. Write the page for $\mathbb F_p$ and leave larger finite fields to the atom. Say that for degree five one trial division would do, and that trials grow fast with the degree. Draw the ring as boxes of different sizes with the same small line in each. Work through both polynomials of the opening, and look at the derivative first, since $X^2$ modulo $2$ would be counted as one factor. For $X^7-1$ modulo $2$ let the reader follow $1,2,4$ and $3,6,5$ with a finger before the theorem is stated. The problem x.ring.factoring.one-piece belongs here, and it ends at an open question.
 
@@ -355,7 +355,7 @@ readings:
       ring.interpolation.unique: The case of one variable, known from the page on polynomials as choices.
       ring.interpolation.value: A value is the remainder of a division. Known.
       ring.poly.too-many: Too many roots in one variable. Known.
-      ring.poly.subfield: Values in a small field, for a polynomial with coefficients in a larger one. A problem.
+      ring.poly.subfield: Values in an infinite smaller field, for a polynomial with coefficients in a larger one. A problem.
     leads:
       coins-help/how-can-one-test-with: Is chance necessary here? For polynomials given by formulas nobody knows a fast method without it.
     note: >-

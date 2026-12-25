@@ -1,0 +1,156 @@
+owner: dev.ana.series.blocks.over-the-edge
+piles:
+- name: blocks
+  title: Past every bound?
+  show: 2
+  place: after "again and again"
+  note: '*Look for blocks.* To show that a sum passes every bound, find infinitely many blocks that are all worth at least
+    the same positive number. To show that it does not, name a bound.'
+  items:
+  - id: dev.ana.series.blocks.over-the-edge/past-every-bound
+    marks: {purpose: bounded-or-not, capability: recognise, about: [ana.series.harmonic], needs: [], world: numbers, load: 2,
+      belief: 'If the terms are tiny, the sum stays bounded.'}
+    form: choice
+    many: true
+    question: Which of these sums without end pass every bound?
+    options:
+    - $1 + \frac13 + \frac15 + \frac17 + \cdots$
+    - $\frac1{1000} + \frac1{2000} + \frac1{3000} + \cdots$
+    - $\frac12 + \frac14 + \frac18 + \frac1{16} + \cdots$
+    - $\frac1{10} + \frac1{100} + \frac1{1000} + \cdots$
+    notes:
+    - ''
+    - ''
+    - How much is missing to $1$ after each term?
+    - Write the partial sums as decimal numbers.
+    answer:
+    - 0
+    - 1
+    explanation: In the first, the terms are at least $\frac12, \frac14, \frac16, \dots$, the halves of $1, \frac12, \frac13,
+      \dots$ The second is $\frac1{1000}$ times $1 + \frac12 + \frac13 + \cdots$ Both pass every bound. The third stays
+      below $1$. The fourth is $0.1111\dots$, so it stays below $\frac19$.
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/OverTheEdge.lean
+      declaration: Arche.Drills.Items.OverTheEdge.past_every_bound
+      scope: To be written.
+  - id: dev.ana.series.blocks.over-the-edge/long-blocks
+    marks: {purpose: why-blocks, capability: explain, about: [ana.series.harmonic, ana.series.sum], needs: [], world: numbers,
+      load: 2, belief: 'If the blocks get longer and longer, the sum may still be bounded.'}
+    form: yesno
+    question: No term of a sum without end is negative. For every $m$ there is a $k > m$ such that the terms from number
+      $m + 1$ to number $k$ have together at least the value $\frac1{10}$. Must the sum pass every bound?
+    answer: true
+    explanation: After the first block comes another one, and after it another. Ten blocks are worth at least $1$, and $10N$
+      blocks at least $N$. How long the blocks are does not matter.
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/OverTheEdge.lean
+      declaration: Arche.Drills.Items.OverTheEdge.long_blocks
+      scope: To be written.
+- name: doubling
+  title: Doubled blocks
+  show: 2
+  place: after "at once"
+  note: '*Replace a block by its first term.* If the terms do not rise, $a_{2^k}$ stands for the $2^k$ terms that begin
+    with it. Which sum remains, and is it one of those that you know?'
+  items:
+  - id: dev.ana.series.blocks.over-the-edge/which-have-a-value
+    marks: {purpose: does-it-have-a-value, capability: apply, about: [ana.series.eg-powers, ana.series.comparison-test],
+      needs: [], world: numbers, load: 2, belief: 'If the terms go to 0, the sum has a value.'}
+    form: choice
+    many: true
+    question: Which of these sums have a value? In each of them $n$ runs through $1, 2, 3, \dots$
+    options:
+    - the sum of all $\dfrac1{n\sqrt n}$
+    - the sum of all $\dfrac1{\sqrt n}$
+    - the sum of all $\dfrac1{n^2 + n + 1}$
+    - the sum of all $\dfrac n{n^2 + 1}$
+    notes:
+    - ''
+    - Is $\frac1{\sqrt n}$ smaller or larger than $\frac1n$?
+    - ''
+    - What is the term about, if $n$ is large?
+    answer:
+    - 0
+    - 2
+    explanation: The first is the sum of all $\frac1{n^s}$ with $s = \frac32 > 1$. The terms of the third are smaller than
+      $\frac1{n^2}$. The second has $s = \frac12$. In the fourth the terms are at least $\frac1{2n}$, because $n^2 + 1 \le
+      2n^2$.
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/OverTheEdge.lean
+      declaration: Arche.Drills.Items.OverTheEdge.which_have_a_value
+      scope: To be written.
+  - id: dev.ana.series.blocks.over-the-edge/without-falling
+    marks: {purpose: why-falling-terms, capability: explain, about: [ana.series.condensation], needs: [], world: numbers,
+      load: 2, belief: 'The terms number 1, 2, 4, 8 and so on always decide.'}
+    form: yesno
+    question: Let $a_n \ge 0$ for all $n$, and let $a_1 + 2a_2 + 4a_4 + 8a_8 + \cdots$ have a value. Nothing is said about
+      the $a_n$ getting smaller. Must $a_1 + a_2 + a_3 + \cdots$ have a value too?
+    answer: false
+    explanation: The terms number $1, 2, 4, 8, \dots$ say nothing about the others. For example, let $a_n = 0$ if $n$ is
+      one of these numbers, and $a_n = 1$ otherwise. The first sum has the value $0$, the second passes every bound. If
+      the $a_n$ do not rise, the answer is yes.
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/OverTheEdge.lean
+      declaration: Arche.Drills.Items.OverTheEdge.without_falling
+      scope: To be written.
+- name: compare
+  title: With and without a value
+  show: 2
+  place: after "Sums that collapse"
+  note: '*What do you compare with?* The powers of a fixed $q < 1$, the numbers $\frac1{n^s}$, or a sum that collapses.
+    To see *whether* there is a value, look only at the terms from some place on.'
+  items:
+  - id: dev.ana.series.blocks.over-the-edge/find-the-value
+    marks: {purpose: value-of-a-sum, capability: apply, about: [ana.series.ratio-root, ana.series.telescoping], needs: [],
+      world: numbers, load: 2, belief: 'The value is never reached, so it is a little less.'}
+    form: numbers
+    question: Which value does the sum have?
+    rows:
+    - $\dfrac9{10} + \dfrac9{100} + \dfrac9{1000} + \cdots$
+    - $5 + 4 + \dfrac{16}5 + \dfrac{64}{25} + \cdots$, each term $\dfrac45$ of the one before
+    - $\dfrac{12}{3 \cdot 4} + \dfrac{12}{4 \cdot 5} + \dfrac{12}{5 \cdot 6} + \cdots$
+    answer:
+    - 1
+    - 25
+    - 4
+    explanation: The first is $0.999\dots = \frac9{10} \cdot \frac1{1 - \frac1{10}} = 1$. In the second every term is $\frac45$
+      of the one before, so the value is $5 \cdot \frac1{1 - \frac45} = 25$. The third is $12\left(\frac13 - \frac14 + \frac14
+      - \frac15 + \cdots\right) = 12 \cdot \frac13 = 4$.
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/OverTheEdge.lean
+      declaration: Arche.Drills.Items.OverTheEdge.find_the_value
+      scope: To be written.
+  - id: dev.ana.series.blocks.over-the-edge/what-is-enough
+    marks: {purpose: enough-for-a-value, capability: recognise, about: [ana.series.ratio-root, ana.series.comparison-test,
+        ana.series.harmonic], needs: [], world: numbers, load: 2, belief: It is enough that every term is smaller than the
+        one before.}
+    form: choice
+    many: true
+    question: Let $a_n > 0$ for all $n$. Which of these is enough for $a_1 + a_2 + a_3 + \cdots$ to have a value?
+    options:
+    - $a_{n + 1} \le \left(1 - \frac1{n + 1}\right)a_n$ for all $n$
+    - $a_{n + 1} \le 0.99\,a_n$ for all $n \ge 1000$
+    - $a_n \le \frac1n$ for all $n$
+    - $a_n \le \frac1{n^2}$ for all $n \ge 1000$
+    notes:
+    - Does one factor below $1$ serve for all $n$?
+    - ''
+    - Does $\frac1n$ itself fulfil this?
+    - ''
+    answer:
+    - 1
+    - 3
+    explanation: In the second case the terms lie, from number $1000$ on, under a multiple of the powers of $0.99$. In the
+      last they lie under $\frac1{n^2}$. A finite number of terms at the beginning does not matter. For the first and the
+      third take $a_n = \frac1n$. Because $1 - \frac1{n + 1} = \frac n{n + 1}$, it fulfils both, and the sum passes every
+      bound.
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/OverTheEdge.lean
+      declaration: Arche.Drills.Items.OverTheEdge.what_is_enough
+      scope: To be written.

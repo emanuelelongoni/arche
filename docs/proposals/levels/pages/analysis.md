@@ -109,8 +109,8 @@ When one of them is reached at one pace, in a complete space. Many statements of
    - *Afterwards the reader can* evaluate a double series by adding it in the other order
    - *Needs* [Does it matter which limit is taken first?](#exchange): The exchange of two limits, one of them uniform.
    - *Needs* [What if points come closer and closer, and there is nothing where they should meet?](#nearness): Absolutely convergent series of vectors in a complete space.
-   - *Needs* [Which tests decide?](#series): A series of positive numbers under a convergent one converges.
-   - *Helped by* [May the terms be moved?](#series): One series and its rearrangements, for numbers.
+   - *Needs* [How can one see whether an infinite sum has a value?](#series): A series of positive numbers under a convergent one converges.
+   - *Helped by* [May the terms of an infinite sum be moved?](#series): One series and its rearrangements, for numbers.
    - *Leads to* [May one differentiate a limit?](#exchange): Series of functions are differentiated term by term.
    - *Leads to* [What are the three theorems?](#limit-integral): One function with a finite integral bounds all others. This is the bound of this reading for integrals in the place of sums.
    - *Leads to* [May one integrate in either order?](#limit-integral): The same question for integrals over a rectangle.
@@ -332,14 +332,80 @@ Sort the positive fractions into those whose square is less than 2 and the other
 
 ### When does an infinite sum have a value, and may its terms be moved?
 
-1. **Which tests decide?** 7 atoms.
-2. **May the terms be moved?** 4 atoms.
-   - *Needs, traced:* [When can a wall be put between?](geometry.md#helly) · [Which tests decide?](#series)
+An infinite sum is the limit of its finite beginnings. If no term is negative, there are only two cases: the beginnings stay below a bound, and then there is a value, or they pass every bound. Which of the two it is can be found by comparing blocks of terms. If the sum of the sizes is finite, the terms may be moved and multiplied as in a finite sum. If it is not, a value can still exist, but it belongs to the order in which one adds, and another order gives another value.
+
+*What belongs here.* A reading belongs if it asks for the value of one series of numbers, or whether there is one, by means of its partial sums. Tables of numbers and series of functions are added in *Two limits, one after the other*. Series that are only calculated with, without asking for a value, stand with the counting of choices and in *Series as a memory*. The comparison of a sum with an area needs the integral and is made in *What does an integral add up?*
+
+1. **How can one see whether an infinite sum has a value?** **Exists:** `dev.ana.series.blocks.over-the-edge`. 6 atoms.
+   - *Answer:* Cut it into blocks. If no term is negative, the series has a value exactly if its partial sums stay below a bound, and for falling terms it is enough to look at the terms number 1, 2, 4, 8 and so on, each counted as often as its block is long. So $\sum\frac1n$ passes every bound, and $\sum\frac1{n^s}$ does not for $s>1$. A series whose terms shrink by a fixed factor lies under a geometric one. There is no slowest divergent series, so no single comparison decides every case.
+   - *Opening:* Lay a book on the edge of a table and push it out until it is about to fall, half a book. Put another below it and push both. With enough books, can the top one lie wholly beyond the edge? Four are enough. And two whole books beyond? Three? How far can it go? With $n$ books it is $\frac12\bigl(1+\frac12+\frac13+\cdots+\frac1n\bigr)$.
+   - *Afterwards the reader can* say what the value of an infinite sum is, and find it for sums that collapse and for geometric ones
+   - *Afterwards the reader can* show with blocks that a sum passes every bound, and say about how many terms are needed
+   - *Afterwards the reader can* decide by comparison, by doubling blocks or by ratios whether a series of positive numbers has a value
+   - *Afterwards the reader can* give a divergent series whose terms tend to 0, and a slower one for any that is given
+   - *Afterwards the reader can* use a series with a finite sum of sizes although its signs are not known
+   - *Needs* [What is missing between the fractions?](#line-gaps): A rising sequence under a ceiling has a limit.
+   - *Helped by* [In how many ways can one say that the line has no gaps?](#line-gaps): Cauchy sequences of numbers. The page recalls what it needs.
+   - *Helped by* [What if points come closer and closer, and there is nothing where they should meet?](#nearness): The same statement on short steps, for any complete space.
+   - *Leads to* [May the terms of an infinite sum be moved?](#series): Terms with different signs can help each other to a value. Then the order matters.
+   - *Leads to* [What is $e$?](#series): One series that a geometric one bounds, and the number it defines.
+   - *Leads to* [May one add infinitely many numbers in any order?](#exchange): A series of numbers over all rows of a table, or over all values of a function.
+   - *Leads to* [What can be calculated?](#riemann-integral): The blocks become areas under a curve.
+   - *Leads to* [Why do they never end?](numbers.md#primes-first): The sum of the reciprocals of the primes passes every bound, and so there are infinitely many primes.
+   - *Leads to* [Does it depend on the dimension?](probability.md#walks): Whether a walk comes back again and again is decided by the sum of the chances to be back after $n$ steps.
+   - *For the writer:* The books are the thread of the page. The centre of gravity is the only physics that is used, and it should be said in one sentence: a pile falls if its common centre lies beyond the edge that holds it. The $k$-th book from the top gives $\frac1{2k}$. Four books give $\frac{25}{24}$ of a book. For two whole books one needs 31, for three 227, and for ten 272,400,600. The model with one book in each layer is not the best one, and the page may say so. Ask before the answer whether the reach has a bound. The blocks of Oresme and the test of Cauchy are one proof, and the test should be found from the sum and not announced. The comparison test for terms of any sign uses Cauchy's criterion, or the splitting into positive and negative parts. The test with ratios must say *by a factor that stays below 1*, since the ratios of $\frac1n$ are less than 1 too. The proof by odd and even terms is the second proof, and the map of the page joins the two with the tests. Problem: x.ana.series.missing-digit (without the digit 9 the sum of the reciprocals is at most 80). Pictures: the pile of books; the blocks as rectangles of area one half.
+2. **May the terms of an infinite sum be moved?** 5 atoms.
+   - *Answer:* Yes, if the sizes of the terms have a finite sum. Then every order gives the same value, and two such series can be multiplied term by term. If a series of real numbers has a value but its sizes do not have a finite sum, then for every real number there is an order that gives this number. The positive terms alone pass every bound, and so do the negative ones, and one can steer between them.
+   - *Opening:* Take 1 and give back a half, take a third and give back a quarter, and so on. In the end you hold a certain amount, between a half and one. Now do the same with the same numbers, but take twice before you give back once: 1 and a third, then minus a half, a fifth and a seventh, then minus a quarter. Every number comes once, as before. In the end you hold exactly one and a half times as much.
+   - *Afterwards the reader can* show that a series with falling terms and changing signs has a value, and bound the error of a partial sum
+   - *Afterwards the reader can* prove that a series with a finite sum of sizes may be rearranged
+   - *Afterwards the reader can* steer a series that converges only by its signs to any given number
+   - *Afterwards the reader can* multiply two series, and say which of them must have a finite sum of sizes
+   - *Afterwards the reader can* tell which step fails if a statement about finite sums is carried over to infinite ones
+   - *Needs* [How can one see whether an infinite sum has a value?](#series): Series with positive terms, and comparison.
+   - *Leads to* [May one add infinitely many numbers in any order?](#exchange): A table has many orders, by rows, by columns or by growing squares. The same condition makes all of them agree.
+   - *Leads to* [What does a power series do at its border?](#series): Series that have a value only by their signs stand at the border of the circle.
+   - *Leads to* [How does one converge without counting?](topology.md#convergence): A sum that needs no order can be described by its finite parts alone, and these are not numbered.
+   - *Leads to* [What happens to objects when their series are multiplied?](combinatorics.md#series-memory): The same product of two series, where nobody asks for a value.
+   - *For the writer:* The opening is the witness of [[ana.series.false-rearrangement]]. Let the reader add the first terms before any proof. The value of the first order is $\ln2$, which is not needed and is named only in the margin. The theorem of Lévy and Steinitz is stated for the plane, with one example, and is not proved: in the plane the possible sums form a point, a line or the whole plane. Say that *absolutely convergent* means a finite sum of the sizes. Problem: x.ana.second-proofs.p-and-q-signs, whose solution compares with a logarithm; give the comparison. Picture: the walk of the partial sums that is steered to a given number, with its steps getting shorter.
 3. **What does a power series do at its border?** 5 atoms.
+   - *Answer:* Inside a circle a power series converges with a finite sum of sizes, and outside its terms are not bounded. On the circle everything can happen. If the series has a value at a point of the border, then the function tends to this value along the radius. The reverse is false, as $1-1+1-1+\cdots$ shows, where the function tends to one half. It is true again if the terms are small enough.
+   - *Opening:* Switch a lamp on, after half a minute off, after another quarter on, after an eighth off, and so on. Is it on or off after one minute? Grandi asked in 1703 for the value of $1-1+1-1+\cdots$ and found 0, and 1, and one half. The partial sums know no answer. But $1-x+x^2-x^3+\cdots$ has the value $\frac1{1+x}$ for every $x$ just below 1, and there the answer is one half.
+   - *Afterwards the reader can* find the circle of convergence of a power series, and test single points of its border
+   - *Afterwards the reader can* show that averages of a convergent sequence converge, and that the reverse is false
+   - *Afterwards the reader can* prove Abel's theorem with a weighted average of the partial sums
+   - *Afterwards the reader can* find the value of a series at the border from a function inside
+   - *Afterwards the reader can* say which extra condition leads from a value of the function back to a value of the series
+   - *Needs* [How can one see whether an infinite sum has a value?](#series): Comparison with a geometric series.
+   - *Needs* [May the terms of an infinite sum be moved?](#series): Series that converge only by their signs.
+   - *Helped by* [Does it matter which limit is taken first?](#exchange): The limit along the radius and the limit of the partial sums are taken in two orders.
+   - *Leads to* [How far can a divergent series be summed?](#series): If averages are allowed, more series have a value. How many, and is it always the same value?
+   - *Leads to* [May one differentiate a limit?](#exchange): Inside the circle a power series may be differentiated term by term.
+   - *For the writer:* One idea carries the page: a weighted average of the partial sums in which every single one loses its weight. For Cesàro the weights are $\frac1n$, for Abel $(1-x)x^n$. Say this before the second proof and draw both rows of weights. The lamp is a picture and has no answer in mathematics; do not claim that it is half on. The circle is meant in the plane of the complex numbers, and the page recalls that $|z|$ is the distance from 0. Pictures: the weights for three values of $x$; the border circle with points where the series converges.
 4. **What is $e$?** 4 atoms.
-   - *Needs, traced:* [What is missing between the fractions, and how is it added?](logic.md#numbers)
+   - *Answer:* The number that one coin becomes in a year at an interest of one hundred per cent, if the interest is paid at every moment. It is the limit of $\bigl(1+\frac1n\bigr)^n$, which rises, and of $\bigl(1+\frac1n\bigr)^{n+1}$, which falls. It is also $1+1+\frac12+\frac16+\frac1{24}+\cdots$, and this sum comes so fast to its value that no fraction can keep up with it.
+   - *Opening:* A bank pays one hundred per cent a year. One coin becomes two. If it pays fifty per cent twice a year, the coin becomes two and a quarter. With a twelfth every month it is 2.61, and every day 2.71. Every second, how much? The bank pays more and more often, and still the coin never becomes three.
+   - *Afterwards the reader can* show with the inequality of the means that the two sequences rise and fall
+   - *Afterwards the reader can* pass from the power to the series, and say where a limit is taken term by term
+   - *Afterwards the reader can* calculate $e$ to a given number of places and bound the error
+   - *Afterwards the reader can* prove that $e$ is not a fraction, and find other sums for which the same proof works
+   - *Afterwards the reader can* use $1+x\le e^x$
+   - *Needs* [What is missing between the fractions?](#line-gaps): A rising sequence under a ceiling has a limit.
+   - *Needs* [How can one see whether an infinite sum has a value?](#series): Comparison with a geometric series.
+   - *Helped by* [May one add infinitely many numbers in any order?](#exchange): The limit of the powers is a limit taken in every term of a series.
+   - *Leads to* [What can one do in a space whose points are maps?](#operators): The same series with a matrix in the place of the number.
+   - *Leads to* [When does a law of change fix the future?](#contraction): The function that grows as fast as it is large.
+   - *For the writer:* The proof with the means is the one to discover: the bank adds one more day on which it pays nothing, and spreading the interest evenly gives more. The inequality of the means is recalled and linked. The sum is bounded by $1+1+\frac12+\frac14+\cdots=3$. Do not use a logarithm or a derivative before the last section. Check what [[ana.ineq.exponential-tangent]] takes as the definition of $e^x$, and say it. Picture: the staircase of a coin that is paid interest $n$ times, for several $n$, under the curve.
 5. **How far can a divergent series be summed?** *(tangent)* 7 atoms.
-   - *Needs, traced:* [Can polynomials imitate every function?](#function-limits)
+   - *Answer:* As far as one gives up something else. A method of averages gives every convergent series its old value, if its weights are bounded in total, each single weight fades, and they add up to 1 in the limit. Averages of the partial sums reach fewer series than power series do. Whether one can go back, from a value by averages to a value of the series, depends on how slowly the terms change.
+   - *Opening:* What is $1+2+4+8+\cdots$? Call it $s$. Then $2s$ is the same without the first term, so $2s=s-1$, and $s=-1$. Everybody sees that this is nonsense. But $\frac1{1-x}$ has the value $-1$ at $x=2$. Which part of the calculation can be saved, and for which series?
+   - *Afterwards the reader can* decide whether a table of weights keeps all limits
+   - *Afterwards the reader can* sum a series by averages, and by powers, and compare
+   - *Afterwards the reader can* give a series that powers can sum and averages cannot
+   - *Afterwards the reader can* quote a theorem that leads back to convergence, and say what its condition on the terms prevents
+   - *Needs* [What does a power series do at its border?](#series): Averages of partial sums, and Abel's theorem.
+   - *Leads to* [How does analysis return to counting?](numbers.md#pnt): From the behaviour of a function at its border back to an average. This step gives the number of primes.
+   - *For the writer:* The page proves the easy direction of [[ana.tauberian.toeplitz]] and Frobenius' theorem, and quotes the ways back. Borel's method uses an integral over a ray, so this page waits for the integral if it shows more than the geometric series. The theorem on Dirichlet series is only named, as the step that leads to the prime numbers.
 
 <a id="continuity"></a>
 
@@ -514,7 +580,7 @@ The third channel.
 ### Why does one complex derivative on an open set give all the others?
 
 1. **What does complex differentiability say about directions?** 4 atoms.
-   - *Needs, traced:* [What does a power series do at its border?](#series) · [Which tests decide?](#series)
+   - *Needs, traced:* [What does a power series do at its border?](#series) · [How can one see whether an infinite sum has a value?](#series)
 2. **What does a circle know about its inside?** 5 atoms.
    - *Needs, traced:* [Why is uniform convergence the right notion?](#function-limits) · [What does complex differentiability say about directions?](#holomorphic)
 3. **How rigid is such a function?** 5 atoms.

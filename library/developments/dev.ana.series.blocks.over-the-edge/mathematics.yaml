@@ -1,0 +1,112 @@
+# The mathematics that the reading states in its own prose and that no atom holds, with its certificates (R16).
+- id: m1
+  place: The opening and 'What one more book gives'
+  claim: >
+    Books of length 1 and equal weight are numbered 1, 2, ..., n from the top. The right end of book k is 1/(2k) farther
+    right than that of book k+1, and that of book n is 1/(2n) to the right of the edge of the table. Then for every k from
+    1 to n the mean of the centres of the books 1, ..., k lies exactly at the right end of book k+1 (for k = n at the edge
+    of the table), and the right end of book 1 is (1/2)(1 + 1/2 + ... + 1/n) from the edge. Conversely, if the mean of the
+    centres of n-1 books is at the right end of book n, then the mean of all n centres is 1/(2n) to the left of that end.
+    For n = 1, 2, 3, 4 the reach is 1/2, 3/4, 11/12, 25/24.
+  lean:
+    path: lean/Arche/Developments/OverTheEdge/Claim1.lean
+    declaration: Arche.Developments.OverTheEdge.Claim1.certificate
+    scope: To be written.
+    status: open
+- id: m2
+  place: '''What one more book gives'', the two cases'
+  claim: >
+    For a real sequence with no negative term the partial sums either are bounded, and then converge, or tend to infinity.
+    The partial sums of 1/2 + 1/4 + 1/8 + ... are 1 - 1/2^n: every term is half of what is missing to 1. The sum 1 + q +
+    q^2 + ... has the value 1/(1-q) for 0 <= q < 1, and for q >= 1 its partial sums tend to infinity.
+  lean:
+    path: lean/Arche/Developments/OverTheEdge/Claim2.lean
+    declaration: Arche.Developments.OverTheEdge.Claim2.certificate
+    scope: To be written.
+    status: open
+- id: m3
+  place: '''Blocks'''
+  claim: >
+    Let H_n = 1 + 1/2 + ... + 1/n. For all k: H at 2^k is at least 1 + k/2, and H at 2^k - 1 is at most k. The least n for
+    which (1/2)H_n > 1, > 2, > 3 is 4, 31, 227. If (1/2)H_n >= 10, then n > 260,000,000.
+  lean:
+    path: lean/Arche/Developments/OverTheEdge/Claim3.lean
+    declaration: Arche.Developments.OverTheEdge.Claim3.certificate
+    scope: To be written.
+    status: open
+- id: m4
+  place: '''Only the numbers 1, 2, 4, 8'''
+  claim: >
+    Let a_1 >= a_2 >= ... >= 0. If the partial sums of a_1 + 2a_2 + 4a_4 + ... stay below B, so do those of the a_n. If
+    those of the a_n stay below B, then those of a_1 + 2a_2 + 4a_4 + ... stay below 2B. The sum of all 1/n^2 has a value,
+    and it is at most 2. For real s > 0 the sum of all 1/n^s has a value if and only if s > 1.
+  lean:
+    path: lean/Arche/Developments/OverTheEdge/Claim4.lean
+    declaration: Arche.Developments.OverTheEdge.Claim4.certificate
+    scope: To be written.
+    status: open
+- id: m5
+  place: The second proof for 1/n
+  claim: >
+    If the partial sums of 1 + 1/2 + 1/3 + ... converged to S, then 1/2 + 1/4 + ... would have the value S/2 and 1 + 1/3
+    + 1/5 + ... the value S/2 too, while the second value would be larger than the first by at least 1/2.
+  lean:
+    path: lean/Arche/Developments/OverTheEdge/Claim5.lean
+    declaration: Arche.Developments.OverTheEdge.Claim5.certificate
+    scope: To be written.
+    status: open
+- id: m6
+  place: '''Under a sum that is known'', either sign'
+  claim: >
+    Let |a_n| <= b_n for all n, real numbers, and let the sum of the b_n have a value. Then the sums of max(a_n,0) and of
+    max(-a_n,0) have values P and M, each at most the sum of the b_n, and the sum of the a_n has the value P - M. Whether
+    a series has a value does not depend on finitely many of its terms.
+  lean:
+    path: lean/Arche/Developments/OverTheEdge/Claim6.lean
+    declaration: Arche.Developments.OverTheEdge.Claim6.certificate
+    scope: To be written.
+    status: open
+- id: m7
+  place: The pause on n/(n+1)
+  claim: >
+    For a_n = 1/n every ratio a_(n+1)/a_n = n/(n+1) is less than 1, but for every q < 1 there is an N with a_(n+1)/a_n >
+    q for all n >= N.
+  lean:
+    path: lean/Arche/Developments/OverTheEdge/Claim7.lean
+    declaration: Arche.Developments.OverTheEdge.Claim7.certificate
+    scope: To be written.
+    status: open
+- id: m8
+  place: Exercise 'Slower still'
+  claim: >
+    Let a_n > 0 with S_n = a_1 + ... + a_n not bounded. For m < k the sum of a_n/S_n from m+1 to k is at least 1 - S_m/S_k.
+    The partial sums of a_n/S_n are not bounded. The partial sums of a_n/S_n^2 converge, and those from n = 2 on stay below
+    1/S_1. For a_n = 1 one gets a_n/S_n = 1/n, and for a_n = 1/n one gets 1/(n H_n), whose partial sums are not bounded.
+  lean:
+    path: lean/Arche/Developments/OverTheEdge/Claim8.lean
+    declaration: Arche.Developments.OverTheEdge.Claim8.certificate
+    scope: To be written.
+    status: open
+- id: m9
+  place: Problem 'The ant on the rope'
+  claim: >
+    In minute n (n >= 1) a rope has the length 100000 n centimetres; the ant moves 1 centimetre on it, then the rope and
+    the ant's position are stretched by the factor (n+1)/n. If p_n is the part of the rope behind the ant after its walk
+    in minute n, then p_n = H_n/100000. The least n with p_n >= 1 exists, and it is greater than 2^99999 and at most 2^200000.
+  lean:
+    path: lean/Arche/Developments/OverTheEdge/Claim9.lean
+    declaration: Arche.Developments.OverTheEdge.Claim9.certificate
+    scope: To be written.
+    status: open
+- id: m10
+  place: Problem 'Without the nine'
+  claim: >
+    For d >= 1 there are 8*9^(d-1) numbers with d decimal digits and no digit 9. The sum of the reciprocals of all positive
+    whole numbers without the digit 9 has a value, at most 80. The sum of the reciprocals of those with a digit 9 has no
+    value. Among the 9*10^(d-1) numbers with d digits the part without a 9 is (8/9)(9/10)^(d-1); it tends to 0, and for
+    d = 100 it is less than 1/30000.
+  lean:
+    path: lean/Arche/Developments/OverTheEdge/Claim10.lean
+    declaration: Arche.Developments.OverTheEdge.Claim10.certificate
+    scope: To be written.
+    status: open

@@ -2,8 +2,12 @@ id: lin.rail.length
 kind: definition
 cluster: rail
 status: draft
-body: The norm ‖v‖ is the nonnegative square root of ⟨v,v⟩. In particular ‖v‖² = ⟨v,v⟩ as a real
-  value.
+title: The length of a vector
+gist: The square root of the inner product of a vector with itself.
+body: |-
+  Let $V$ be an inner product space over $\mathbb R$ or $\mathbb C$. The *length*, or *norm*, of a vector $v\in V$ is
+  $$\|v\|=\sqrt{\langle v,v\rangle}.$$
+  The root is taken of a real number that is at least $0$, and $\|v\|$ is the root that is at least $0$. So $\|v\|^2=\langle v,v\rangle$, and $\|v\|=0$ only for $v=0$. For a number $a$ we have $\|av\|=|a|\,\|v\|$, because $\langle av,av\rangle=a\overline a\,\langle v,v\rangle$. A vector of length $1$ is called a *unit vector*.
 source:
   path: library/sources/L.p210-213.length.json
   part: length

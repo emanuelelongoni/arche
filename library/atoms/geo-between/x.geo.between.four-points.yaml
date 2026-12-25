@@ -1,0 +1,32 @@
+id: x.geo.between.four-points
+kind: problem
+cluster: geo-between
+status: draft
+title: Four points in a plane
+gist: Four points can form a quadrilateral whose diagonals cross, or one of them lies inside the triangle of the
+  others.
+body: |-
+  Let $P_1,P_2,P_3,P_4$ be four points of an affine plane over an ordered field, no three of them on one line. Show that exactly one of the following two statements is true.
+
+  (i) One of the four points lies in the convex hull of the other three.
+
+  (ii) The four points can be divided into two pairs such that the segments between the points of each pair have a common point.
+
+  Show also that in case (i) there is only one such point, and in case (ii) only one such division.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+requires:
+- atom: geo.between.convex
+  capability: read
+  reason: Know segments and hulls.
+- atom: geo.affine.independent
+  capability: read
+  reason: Know when points of a plane are independent.
+exercises:
+- atom: geo.between.hull
+  capability: apply
+cue: unnamed
+difficulty:
+- coordination

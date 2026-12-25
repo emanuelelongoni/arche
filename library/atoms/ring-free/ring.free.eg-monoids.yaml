@@ -1,0 +1,64 @@
+id: ring.free.eg-monoids
+kind: example
+cluster: ring-free
+status: draft
+title: Five kinds of exponents
+gist: Polynomials in one or many variables, Laurent polynomials, polynomials in variables that do not commute and
+  group rings differ only in the monoid.
+body: |-
+  Let $R$ be a ring with $1$. In each case $\varphi:R\to S$ is a ring homomorphism, and the elements chosen in $S$ have to commute with all $\varphi(r)$. Then their products commute with all $\varphi(r)$ too, and so do the inverses of invertible ones. By [[ring.free.monoid]] it remains to see what a homomorphism from the monoid to $S$ under multiplication is.
+
+  *One variable*
+
+  $M=\{1,X,X^2,\ldots\}$ with $X^iX^j=X^{i+j}$. Then $R[M]=R[X]$. A homomorphism $M\to S$ is the choice of one element $s$.
+
+  *Several variables*
+
+  $M$ consists of the products $X_1^{d_1}\cdots X_n^{d_n}$ with $d_i\ge0$, multiplied by adding exponents. Then $R[M]=R[X_1,\ldots,X_n]$. A homomorphism $M\to S$ is a choice of $n$ elements that commute with each other.
+
+  *Positive and negative powers*
+
+  $M=\{X^i:i\in\mathbb Z\}$ gives the *Laurent polynomials*, finite sums $\sum_ia_iX^i$ with $i\in\mathbb Z$. A homomorphism $M\to S$ is the choice of one invertible element $s$, since the image of $X^{-1}$ must be its inverse.
+
+  *Words*
+
+  $M$ consists of all finite words in the letters $x$ and $y$, multiplied by writing one behind the other, with the empty word as neutral element. In $R[M]$ we have $xy\ne yx$ if $1\ne0$ in $R$. A homomorphism $M\to S$ is a choice of two elements without any condition.
+
+  *Groups*
+
+  If $M=G$ is a group, a homomorphism $G\to S$ under multiplication has invertible values, so it is a homomorphism from $G$ to the group of invertible elements of $S$. Take $R=K$ a field and $S=\operatorname{End}_K(V)$ for a vector space $V$ over $K$, with $\varphi(c)$ the multiplication by $c$. Then the ring homomorphisms $K[G]\to\operatorname{End}_K(V)$ that extend $\varphi$ correspond to the actions of $G$ on $V$ by linear maps.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+requires:
+- atom: ring.free.monoid
+  capability: read
+  reason: Form the ring of a monoid and map out of it.
+relations:
+- relation: illuminates
+  target: ring.free.monoid
+  reason: Five monoids and the maps out of their rings.
+- relation: specialises
+  target: cat.adjunction.eg-words
+  reason: The words in letters form the free monoid.
+parts:
+- id: one-variable
+  title: One variable
+- id: several-variables
+  title: Several variables
+- id: positive-and-negative-powers
+  title: Positive and negative powers
+- id: words
+  title: Words
+- id: groups
+  title: Groups
+lean:
+  path: lean/Arche/Lessons/First/W6Polynomials/MonoidRing.lean
+  declaration: Arche.Lessons.First.W6Polynomials.MonoidRing.MonRing.egMonoids
+  scope: All five cases, with the ring of a monoid built in the same file. For the first three, isomorphisms with
+    the usual rings of polynomials and Laurent polynomials that keep the coefficients; for several variables over
+    a ring that is not commutative, the usual ring is Mathlib's ring of the additive monoid of exponents. For the
+    first four, both the homomorphisms from the monoid and the ring homomorphisms extending φ are described by the
+    chosen elements. For groups, the values are invertible, and the ring homomorphisms K[G] → End(V) extending φ
+    are in bijection with the actions by linear maps.

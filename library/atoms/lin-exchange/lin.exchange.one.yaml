@@ -1,0 +1,23 @@
+id: lin.exchange.one
+kind: statement
+cluster: lin-exchange
+status: draft
+title: Exchanging one vector
+gist: If a vector is reached only with the help of another, the two can change places.
+body: |-
+  Let $V$ be a vector space over a field $K$.
+
+  (a) Let $S\subseteq V$ and $u,v\in V$. If $v\in\langle S\cup\{u\}\rangle$ and $v\notin\langle S\rangle$, then $u\in\langle S\cup\{v\}\rangle$, and $\langle S\cup\{u\}\rangle=\langle S\cup\{v\}\rangle$.
+
+  (b) Let $(b_i)_{i\in I}$ be a basis of $V$ and let $v=\sum_ia_ib_i$. For an index $k$ replace $b_k$ by $v$. The new family is a basis if and only if $a_k\ne0$.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+requires:
+- atom: grp.linear.linear-span
+  capability: read
+  reason: Know the span of a set of vectors.
+- atom: lin.coords.basis
+  capability: read
+  reason: Know the coordinates of a vector in a basis.

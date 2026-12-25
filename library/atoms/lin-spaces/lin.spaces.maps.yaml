@@ -1,0 +1,28 @@
+id: lin.spaces.maps
+kind: statement
+cluster: lin-spaces
+status: draft
+title: Linear maps can be added, scaled, composed and inverted
+gist: The linear maps between two spaces form a space themselves, and composing them behaves like a product.
+body: |-
+  Let $V$, $Y$ and $Z$ be vector spaces over a field $K$.
+
+  (a) If $S,T\colon V\to Y$ are linear and $r\in K$, then $S+T$ and $rT$ are linear. So the linear maps $V\to Y$ form a subspace $L(V,Y)$ of the space of all functions $V\to Y$.
+
+  (b) If $T\colon V\to Y$ and $S\colon Y\to Z$ are linear, then $S\circ T\colon V\to Z$ is linear. For linear $T,T'\colon V\to Y$ and $S,S'\colon Y\to Z$ and $r\in K$
+  $$S\circ(T+T')=S\circ T+S\circ T',\quad(S+S')\circ T=S\circ T+S'\circ T,\quad S\circ(rT)=r(S\circ T)=(rS)\circ T.$$
+
+  (c) If a linear map $T\colon V\to Y$ is bijective, its inverse $Y\to V$ is linear.
+
+  A bijective linear map is called an *isomorphism*. If there is one from $V$ to $Y$, the spaces are called *isomorphic*, written $V\cong Y$.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+requires:
+- atom: lin.maps.linear
+  capability: read
+  reason: Know what has to be checked for each new map.
+- atom: lin.spaces.functions
+  capability: read
+  reason: Know how functions are added and scaled.

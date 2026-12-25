@@ -1,0 +1,68 @@
+# What the page states in its own words and no atom was found to hold, with its certificates (R16).
+- id: coprime
+  place: the claim
+  claim: 'If [G:H] and [G:K] are finite with no common divisor except 1, then HK = G and [G : H ∩ K] = [G:H][G:K].'
+  lean:
+    status: certified
+    path: lean/Arche/Drills/Claims/IndexOfIntersection.lean
+    declaration: Arche.Drills.Claims.IndexOfIntersection.coprime
+    scope: 'In every group, finite or not, if [G:H] and [G:K] are finite with no common divisor except 1, then HK
+      = G and [G : H ∩ K] = [G:H][G:K].'
+- id: four-and-six
+  place: the text
+  claim: 4Z meets exactly three of the six cosets of 6Z, those of the even remainders; 4Z ∩ 6Z = 12Z has index 3 in
+    4Z.
+  lean:
+    status: certified
+    path: lean/Arche/Drills/Claims/IndexOfIntersection.lean
+    declaration: Arche.Drills.Claims.IndexOfIntersection.four_and_six
+    scope: 6Z has index 6. 4Z meets r + 6Z exactly when r is even, and the cosets met are the three different ones
+      of 0, 2 and 4. 4Z ∩ 6Z = 12Z has index 3 in 4Z.
+- id: orbit-of-k
+  place: second proof
+  claim: For H acting on the left cosets of K by multiplication, the orbit of K is the set of the hK and its stabiliser
+    is H ∩ K. The orbits are the sets of left cosets inside one double coset HgK.
+  lean:
+    status: certified
+    path: lean/Arche/Drills/Claims/IndexOfIntersection.lean
+    declaration: Arche.Drills.Claims.IndexOfIntersection.orbit_of_k
+    scope: For every group and any subgroups H and K, H acting by h · gK = hgK, the orbit of K is the set of the hK
+      and its stabiliser consists of the elements of H ∩ K. The orbit of gK consists of exactly the left cosets of
+      K that lie in HgK.
+- id: normal-inside
+  place: problem
+  claim: A subgroup H of finite index in G contains a normal subgroup of G of finite index. If gH = g′H then gHg⁻¹
+    = g′Hg′⁻¹.
+  lean:
+    status: certified
+    path: lean/Arche/Drills/Claims/IndexOfIntersection.lean
+    declaration: Arche.Drills.Claims.IndexOfIntersection.normal_inside
+    scope: In every group, a subgroup of finite index contains a normal subgroup of finite index, and gH = g'H gives
+      gHg⁻¹ = g'Hg'⁻¹. That the solution's intersection of the conjugates is this subgroup is not stated.
+- id: subgroup-divides
+  place: neighbours, more general
+  claim: 'If HK is a subgroup and [G:K] is finite, then [H : H ∩ K] = [HK : K], and it divides [G:K].'
+  lean:
+    status: certified
+    path: lean/Arche/Drills/Claims/IndexOfIntersection.lean
+    declaration: Arche.Drills.Claims.IndexOfIntersection.subgroup_divides
+    scope: 'In every group, if HK is a subgroup, then [H : H ∩ K] = [HK : K] and [HK : K] times [G : HK] is [G:K].
+      If [G:K] is finite, [H : H ∩ K] is finite and divides it. Infinite indices count as 0 in the first two equations.'
+- id: remainders
+  place: neighbours, elsewhere
+  claim: If m and n are positive with no common divisor except 1, then mZ + nZ = Z, and every remainder modulo n is
+    that of a multiple of m.
+  lean:
+    status: certified
+    path: lean/Arche/Drills/Claims/IndexOfIntersection.lean
+    declaration: Arche.Drills.Claims.IndexOfIntersection.remainders
+    scope: For positive integers m and n with no common divisor except 1, every integer is a sum of a multiple of
+      m and a multiple of n, and every remainder from 0 to n - 1 is that of a multiple of m.
+- id: three-and-two
+  place: neighbours, easily confused
+  claim: 'In S3 with H = {e, (1 2)} and K = {e, (1 3)}, [H : H ∩ K] = 2 and [G:K] = 3.'
+  lean:
+    status: certified
+    path: lean/Arche/Drills/Claims/IndexOfIntersection.lean
+    declaration: Arche.Drills.Claims.IndexOfIntersection.three_and_two
+    scope: 'For the subgroups {e, (1 2)} and {e, (1 3)} of S3, [H : H ∩ K] = 2 and [G:K] = 3.'

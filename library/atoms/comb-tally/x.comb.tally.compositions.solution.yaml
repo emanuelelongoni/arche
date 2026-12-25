@@ -1,0 +1,49 @@
+id: x.comb.tally.compositions.solution
+kind: solution
+cluster: comb-tally
+status: draft
+title: Cuts in a row
+gist: A sum is a row of units with some cuts, and exchanging cuts and joints balances long sums against short ones.
+body: |-
+  *The answer*
+
+  (a) In $2^{n-1}$ ways. (b) They have $(n+1)\,2^{n-2}$ terms together, which is $1$ for $n=1$.
+
+  *The argument*
+
+  *Step 1.* The sums with total $n$ correspond to the subsets of $\{1,\ldots,n-1\}$. Write $n$ units in a row. Between them there are $n-1$ places. Cut at some of the places, and let the terms be the lengths of the pieces from left to right. Conversely, the sum $a_1+\cdots+a_k$ has its cuts at the places $a_1$, $a_1+a_2$, …, $a_1+\cdots+a_{k-1}$. By [[comb.tally.maps]] there are $2^{n-1}$ subsets.
+
+  *Step 2.* Let $T$ be the number of all terms in all sums; then $2T=(n+1)\,2^{n-1}$. A set $C$ of cuts gives $|C|+1$ terms. Match $C$ with the set of the places where there is no cut. This set gives $(n-1-|C|)+1$ terms, so the two sums have $n+1$ terms together. The matching is a bijection of the set of all sums with itself. So if one adds the number of terms of each sum and of its partner, over all $2^{n-1}$ sums, one gets $2T$ on the one hand and $(n+1)\,2^{n-1}$ on the other. $\blacksquare$
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+solves: x.comb.tally.compositions
+requires:
+- atom: comb.tally.maps
+  capability: apply
+  reason: The possible sets of cuts are the subsets of a set with one element fewer.
+- atom: comb.tally.rules
+  capability: apply
+  reason: Adding the numbers of terms over all sums, and over all partners, gives the same total.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The sums with total $n$ correspond to the subsets of $\{1,\ldots,n-1\}$.
+  title: The sums are sets of cuts
+- id: s2
+  output: Let $T$ be the number of all terms in all sums; then $2T=(n+1)\,2^{n-1}$.
+  title: The terms are counted by an exchange
+  after:
+  - s1
+lean:
+  path: lean/Arche/Lessons/First/W9Counting/Compositions.lean
+  declaration: Arche.Lessons.First.W9Counting.Compositions.compositions
+  scope: For every n ≥ 1 the lists of positive whole numbers with sum n number 2^(n−1), and their lengths add up
+    to (n+1)·2^(n−2), with an integer exponent so that n = 1 is included. As in the text, sums are matched with
+    the subsets of {1,…,n−1} by explicit cuts and pieces, and the terms are counted by exchanging cuts and joints;
+    the number of subsets of a finite set is taken from Mathlib.

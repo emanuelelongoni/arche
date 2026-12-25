@@ -2,8 +2,10 @@ import path from "node:path";
 import { existsSync, readFileSync } from "node:fs";
 import { parse } from "yaml";
 import { ROOT, hasAtom, listDir, loadAtom, type LeanRecord } from "./repo";
-import { atomBody, bodyUnderTitle, atomTitle, inline, md, shape, texText, escapeHtml } from "./render";
+import { atomBody, bodyUnderTitle, atomTitle, inline, md, plainText, shape, texText, escapeHtml } from "./render";
 import type { CheckView } from "./check";
+import { drillFigure, noteHtml, pileOf, teachHtml } from "./drills";
+import { isBrief, keyOf, type PileItem, type PileView } from "./drill";
 import { proofMap, type ProofMapSpec, type ProofMapView } from "./proofmap";
 
 export interface Development {
@@ -26,18 +28,31 @@ export type Block =
   /** An atom told in the words of the reading. Its link opens the atom itself. */
   | { type: "told"; id: string; kind: string; title: string; html: string }
   /** A question to stop at, with what there is to say about it folded away. */
-  | { type: "pause"; html: string; answer: string }
+  | { type: "pause"; html: string; answer: string; /** Where the question is one of yes or no: the right answer. */ yes?: boolean }
+  /** A note in the margin that hangs on no phrase. */
+  | { type: "note"; html: string }
+  /** Drills, one behind the other. Their note is a block before them. */
+  | { type: "pile"; pile: PileView }
+  /** A question to answer in writing, with hints and one good answer. */
+  | { type: "write"; id: string; name: string; size: "line" | "short" | "proof"; title: string; plain: string; html: string; hints: string[]; model: string; signs: string }
+  /** A statement that no atom holds, with its proof folded away. `name` is its entry in the page's mathematics. */
+  | { type: "claim"; name: string; title: string; html: string; proof: string }
+  /** The neighbours of the page's atom, or the techniques at work in it: only on the page of an atom (lib/pages.ts). */
+  | { type: "neighbours" | "techniques" }
+  /** What was written under `id`, shown again. */
+  | { type: "recall"; id: string; html: string }
   | { type: "proofs"; view: ProofMapView }
   | { type: "missing"; what: string }
   | { type: "check"; check: CheckView };
 
 const DIR = "library/developments";
-const DIRECTIVE = /^::(atom|problem|check|proofs)\s+(\S+)\s*$/;
+const DIRECTIVE = /^::(atom|problem|check|proofs|drills)\s+(\S+)\s*$/;
 /** `::live pairs group=z12 h=0 k=1`; a list is written `set=0,4,8`. */
 const LIVE = /^::live\s+([\w-]+)((?:\s+[\w-]+=\S+)*)\s*$/;
 const value = (v: string): unknown => (v.includes(",") ? v.split(",").map(value) : /^-?\d+$/.test(v) ? Number(v) : v);
-/** `:::atom <id> | <title>` and `:::pause`, each closed by a line `:::`. */
-const FENCE = /^:::(atom|pause)(?:\s+(\S+))?(?:\s*\|\s*(.+?))?\s*$/;
+const PLACE = /^::(neighbours|techniques)\s*$/;
+/** `:::atom <id> | <title>`, `:::claim <name> | <title>`, `:::pause`, `:::pause yes`, `:::note`, `:::write <name> <size> | <title>` and `:::recall <name>`, each closed by a line `:::`. */
+const FENCE = /^:::(atom|pause|note|write|recall|claim)(?:\s+([^\s|]+))?(?:\s+(line|short|proof))?(?:\s*\|\s*(.+?))?\s*$/;
 
 const g = globalThis as typeof globalThis & { __archeDevs?: Map<string, Development> };
 
@@ -81,32 +96,55 @@ const figure = (dev: string, name: string) => {
   return existsSync(file) ? readFileSync(file, "utf8").replace(/<\?xml[^>]*>\s*/, "") : null;
 };
 
+/** The figures of a reading, and those of the drills. */
+export const figures = (devs: string[]) => (name: string) => {
+  for (const d of devs) {
+    const f = figure(d, name);
+    if (f) return f;
+  }
+  return drillFigure(name);
+};
+
+/** The file of a map of proofs: a page has its own, and may show one of a reading that leads to it. */
+const mapFile = (devs: string[], name: string) =>
+  [...devs.map((d) => path.join(ROOT, DIR, d, "figures", `${name}.yaml`)), path.join(ROOT, "library", "pages", "figures", `${name}.yaml`)].find(existsSync);
+
+/** What is written in the form of a reading: a reading, or the page of an atom. */
+export interface Written {
+  id: string;
+  title: string;
+  source: string;
+  /** The readings whose figures it may use, if that is not itself. */
+  figuresOf?: string[];
+}
+
 /** A renderer that sets each note beside the phrase it belongs to, and the source without the notes. */
-function notesOf(dev: Development) {
+function notesOf(dev: Written) {
   const notes = new Map<string, string>();
+  const pic = figures(dev.figuresOf ?? [dev.id]);
   const source = dev.source.replace(NOTE, (_, name: string, text: string) => {
     notes.set(name, text.replace(/^ {2}/gm, ""));
     return "";
   });
-  // A note stands inside a paragraph, so it may hold no block of its own.
-  const flat = (html: string) => html.replace(/<p>/g, '<span class="aside__p">').replace(/<\/p>/g, "</span>");
-  const aside = (name: string) => {
+  const aside = (name: string, after = "") => {
     const text = notes.get(name);
-    if (text === undefined) return `<span class="aside">Missing note: ${escapeHtml(name)}</span>`;
-    const parts = text.split(/^!\[([\w-]+)\]\s*$/m);
-    const html = parts.map((p, i) => (i % 2 ? `<span class="aside__fig">${figure(dev.id, p) ?? `Missing figure: ${escapeHtml(p)}`}</span>` : p.trim() ? flat(md(p)) : "")).join("");
-    return `<span class="aside" role="note">${html}</span>`;
+    return `<span class="aside${after}" role="note">${text === undefined ? `Missing note: ${escapeHtml(name)}` : noteHtml(text, pic)}</span>`;
   };
   const render = (text: string) => {
-    const cues: string[] = [];
+    const cues: { phrase: string; name: string }[] = [];
     const held = text.replace(CUE, (_, phrase: string, name: string) => {
-      cues.push(`<label class="cue" for="note-${name}">${inline(phrase)}</label><input class="cue__box" type="checkbox" id="note-${name}" aria-label="Show the note">${aside(name)}`);
+      cues.push({ phrase, name });
       return `@@N${cues.length - 1}@@`;
     });
-    // The stop after the phrase goes with it, or an unfolded note would leave it alone on the next line.
-    return md(held).replace(/@@N(\d+)@@([.,:;?!]*)/g, (_, i: string, stop: string) =>
-      stop ? cues[Number(i)].replace("</label><input", `<span class="cue__stop">${stop}</span></label><input`) : cues[Number(i)],
-    );
+    // In the margin a note starts beside its phrase. Where there is no margin it follows the paragraph
+    // or the list, and does not cut the sentence in two. So it is written twice, and the style shows one.
+    return md(held)
+      .replace(/<(p|ul|ol)\b[\s\S]*?<\/\1>/g, (block) => block + [...block.matchAll(/@@N(\d+)@@/g)].map((m) => aside(cues[Number(m[1])].name, " aside--after")).join(""))
+      // The stop after the phrase goes with it, so that it cannot begin the next line.
+      .replace(/@@N(\d+)@@([.,:;?!]*)/g, (_, i: string, stop: string) => {
+        const { phrase, name } = cues[Number(i)];
+        return `<span class="cue">${inline(phrase)}${stop && `<span class="cue__stop">${stop}</span>`}</span>${aside(name)}`;
+      });
   };
   return { source, render };
 }
@@ -125,8 +163,9 @@ function sectionsIn(html: string, sections: Section[]): string {
   });
 }
 
-export function readingOf(dev: Development): { blocks: Block[]; sections: Section[] } {
+export function readingOf(dev: Written): { blocks: Block[]; sections: Section[] } {
   const { source, render } = notesOf(dev);
+  const pic = figures(dev.figuresOf ?? [dev.id]);
   const blocks: Block[] = [];
   const sections: Section[] = [];
   let prose: string[] = [];
@@ -145,12 +184,39 @@ export function readingOf(dev: Development): { blocks: Block[]; sections: Sectio
       const text = body.join("\n");
       if (f[1] === "pause") {
         const [ask, reply = ""] = text.split(/^\+\+\+$/m);
-        blocks.push({ type: "pause", html: render(ask), answer: render(reply) });
+        blocks.push({ type: "pause", html: render(ask), answer: render(reply), ...(f[2] === "yes" || f[2] === "no" ? { yes: f[2] === "yes" } : {}) });
+        continue;
+      }
+      if (f[1] === "note") {
+        blocks.push({ type: "note", html: teachHtml(text, pic) });
+        continue;
+      }
+      if (f[1] === "recall") {
+        blocks.push({ type: "recall", id: `${dev.id}/${f[2]}`, html: render(text) });
+        continue;
+      }
+      if (f[1] === "claim") {
+        const [says, proof = ""] = text.split(/^\+\+\+$/m);
+        blocks.push({ type: "claim", name: f[2] ?? "", title: inline(f[4] ?? ""), html: render(says), proof: render(proof) });
+        continue;
+      }
+      if (f[1] === "write") {
+        // The question, then hints after `+++ hint`, then one good answer after `+++`.
+        const [ask, ...rest] = text.split(/^(?=\+\+\+)/m);
+        const hints = rest.filter((t) => /^\+\+\+ hint/.test(t)).map((t) => render(t.replace(/^\+\+\+ hint/, "")));
+        const model = rest.filter((t) => !/^\+\+\+ hint/.test(t)).map((t) => render(t.replace(/^\+\+\+/, ""))).join("");
+        blocks.push({ type: "write", id: `${dev.id}/${f[2]}`, name: f[2], size: (f[3] as "line" | undefined) ?? "proof", title: inline(f[4] ?? ""), plain: plainText(f[4] ?? dev.title), html: render(ask), hints, model, signs: text });
         continue;
       }
       const a = f[2] ? loadAtom(f[2]) : null;
       if (!a) blocks.push({ type: "missing", what: f[2] ?? "an atom without a name" });
-      else blocks.push({ type: "told", id: f[2], kind: a.kind, title: inline(f[3] ?? ""), html: render(shape(text)) });
+      else blocks.push({ type: "told", id: f[2], kind: a.kind, title: inline(f[4] ?? ""), html: render(shape(text)) });
+      continue;
+    }
+    const place = PLACE.exec(lines[i]);
+    if (place) {
+      flush();
+      blocks.push({ type: place[1] as "neighbours" | "techniques" });
       continue;
     }
     const live = LIVE.exec(lines[i]);
@@ -171,9 +237,18 @@ export function readingOf(dev: Development): { blocks: Block[]; sections: Sectio
       blocks.push(check ? { type: "check", check } : { type: "missing", what: `the check ${name}` });
       continue;
     }
+    if (type === "drills") {
+      const pile = pileOf(dev.id, name, older);
+      if (!pile) blocks.push({ type: "missing", what: `the exercises ${name}` });
+      else {
+        if (pile.note) blocks.push({ type: "note", html: teachHtml(pile.note, pic) });
+        blocks.push({ type: "pile", pile });
+      }
+      continue;
+    }
     if (type === "proofs") {
-      const file = path.join(ROOT, DIR, dev.id, "figures", `${name}.yaml`);
-      blocks.push(existsSync(file) ? { type: "proofs", view: proofMap(parse(readFileSync(file, "utf8")) as ProofMapSpec, (f) => figure(dev.id, f)) } : { type: "missing", what: `the map of proofs ${name}` });
+      const file = mapFile(dev.figuresOf ?? [dev.id], name);
+      blocks.push(file ? { type: "proofs", view: proofMap(parse(readFileSync(file, "utf8")) as ProofMapSpec, pic) } : { type: "missing", what: `the map of proofs ${name}` });
       continue;
     }
     const a = loadAtom(name);
@@ -211,6 +286,29 @@ interface RawCheck {
   locate?: { proof: string; answer: string[] };
   order?: { items: string[]; answer: number[] };
 }
+
+/** An exercise of the older kind in a pile. A choice, a table and a number are set as drills are; the others keep their form. */
+export function older(id: string): { item: PileItem; lean?: LeanRecord } | null {
+  const [dev, name] = [id.slice(0, id.lastIndexOf(".")), id.slice(id.lastIndexOf(".") + 1)];
+  const file = path.join(ROOT, DIR, dev, "checks", `${name}.yaml`);
+  if (!existsSync(file)) return null;
+  const c = parse(readFileSync(file, "utf8")) as RawCheck;
+  const said = { id, question: md(c.question ?? ""), explanation: md(c.explanation ?? "") };
+  if (c.choice) {
+    const options = c.choice.options.map(String);
+    return { item: { type: "drill", drill: { ...said, form: "choice", options: options.map((o) => inline(o)), many: c.choice.multiple, brief: isBrief(options), answer: keyOf(c.choice.answer) } }, lean: c.lean };
+  }
+  if (c.table) {
+    const { columns, rows } = c.table;
+    const fields = rows.flatMap((r) => r.answers.map((_, j) => ({ label: inline(columns[j]), head: j ? undefined : inline(r.label) })));
+    return { item: { type: "drill", drill: { ...said, form: "numbers", rows: fields, answer: rows.flatMap((r) => r.answers) } }, lean: c.lean };
+  }
+  if (c.number) return { item: { type: "drill", drill: { ...said, form: "numbers", rows: [{ label: "Your answer" }], answer: [c.number.answer] } }, lean: c.lean };
+  // Each has a number of its own, by which the buttons of one question belong together.
+  const check = loadCheck(dev, name, 1000 + (piled += 1));
+  return check && { item: { type: "check", check }, lean: c.lean };
+}
+let piled = 0;
 
 const KEY: Record<string, string> = { "^{-1}": "⁻¹", "\\cap": "∩", "'": "′" };
 

@@ -1,0 +1,23 @@
+id: top.nearness.homeomorphism-tests
+kind: statement
+cluster: top-nearness
+status: draft
+title: How to recognise a homeomorphism
+gist: For a continuous bijection it is enough that it carries open sets to open sets, or closed sets to closed sets.
+body: |-
+  (a) Let $f:X\to Y$ be a continuous bijection between topological spaces. The following are equivalent: $f$ is a homeomorphism; $f$ is an open map; $f$ is a closed map.
+
+  (b) A bijection $f:X\to Y$ is a homeomorphism if and only if for every $U\subseteq X$ the set $U$ is open in $X$ exactly when $f(U)$ is open in $Y$.
+
+  (c) The identity of a space is a homeomorphism. The inverse of a homeomorphism and the composite of two homeomorphisms are homeomorphisms. So the homeomorphisms of a space to itself form a group under composition.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+requires:
+- atom: top.infinity.embedding
+  capability: read
+  reason: Know what a homeomorphism is.
+- atom: top.tube.closed-map
+  capability: read
+  reason: Know open maps and closed maps.

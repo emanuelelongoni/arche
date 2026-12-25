@@ -11,9 +11,9 @@ body: |-
 
   *The argument*
 
-  *Step 1.* Part (a) holds. Let $\frac x1=0$ in all $M_P$, and let $I=\{r\in R:rx=0\}$. For every maximal ideal $P$ there is $u\notin P$ with $ux=0$, so $I\not\subseteq P$. So $I=R$, and $x=1x=0$. If $M_P=0$ for all $P$, this holds for all $x\in M$.
+  *Step 1.* Part (a) holds. Let $\frac x1=0$ in all $M_P$, and let $I=\{r\in R:rx=0\}$. For every maximal ideal $P$ there is $u\notin P$ with $ux=0$, so $I\not\subseteq P$. By [[ring.maximal.above]] every proper ideal lies in a maximal ideal, so $I=R$ and $x=1x=0$. If $M_P=0$ for all $P$, this holds for all $x\in M$.
 
-  *Step 2.* Part (b) holds. By [[ring.comm.fractions-exact]] the kernel and the cokernel of $f_P$ are the modules of fractions of the kernel and the cokernel of $f$. Apply part (a) to these.
+  *Step 2.* Part (b) holds. By [[ring.comm.fractions-exact]] the kernel and the cokernel $N_P/f_P(M_P)$ of $f_P$ are the modules of fractions of the kernel and the cokernel $N/f(M)$ of $f$. Apply part (a) to these.
 
   *Step 3.* Part (c) holds. If $N_P=N_P'$ for all $P$, then $((N+N')/N)_P=0$ for all $P$, so $N'\subseteq N$. The other inclusion is proved in the same way. $\blacksquare$
 source:
@@ -22,6 +22,9 @@ source:
 references: []
 proves: ring.comm.local-zero
 requires:
+- atom: ring.maximal.above
+  capability: apply
+  reason: An ideal in no maximal ideal is the whole ring.
 - atom: ring.comm.fractions-exact
   capability: apply
   reason: Compute kernels and cokernels locally.

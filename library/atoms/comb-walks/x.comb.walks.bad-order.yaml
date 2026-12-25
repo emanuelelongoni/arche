@@ -1,0 +1,28 @@
+id: x.comb.walks.bad-order
+kind: problem
+cluster: comb-walks
+status: draft
+title: The order in which one colours
+gist: Colouring one vertex after another can be wasteful or perfect, depending only on the order.
+body: |-
+  The colours are $1,2,3,\ldots$ Colour the vertices of a graph one after another, and give each vertex the least colour that none of its neighbours has so far.
+
+  (a) Let $k\ge2$. A graph has the vertices $a_1,\ldots,a_k,b_1,\ldots,b_k$. The vertices $a_i$ and $b_j$ are neighbours if $i\ne j$, and there are no other edges. How many colours does it need? How many are used in the order $a_1,b_1,a_2,b_2,\ldots,a_k,b_k$?
+
+  (b) Show that for every graph there is an order in which this method uses only $\chi(G)$ colours.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+requires:
+- atom: comb.graphs.colouring
+  capability: read
+  reason: The first part of its proof colours one vertex after another.
+exercises:
+- atom: comb.graphs.colouring
+  capability: apply
+- atom: comb.graphs.bipartite
+  capability: recognise
+cue: unnamed
+difficulty:
+- idea

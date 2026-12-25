@@ -1,0 +1,24 @@
+# What the page states in its own words and no atom was found to hold, with its certificates (R16).
+- id: two-cuts
+  place: problem "Two cuts at once"
+  claim: For subgroups H, K of G and a, b in G, the intersection of aH and bK is empty or a left coset of H ∩ K. In
+    Z the intersection of 4Z and 6Z is 12Z, and a class modulo 4 and a class modulo 6 meet exactly when their remainders
+    are both even or both odd.
+  lean:
+    status: certified
+    path: lean/Arche/Drills/Claims/Actions.lean
+    declaration: Arche.Drills.Claims.Actions.two_cuts
+    scope: For any subgroups H, K of any group and any a, b, the intersection of aH and bK is empty or a left coset
+      of H ∩ K. In Z, 4Z ∩ 6Z = 12Z, and a + 4Z meets b + 6Z exactly when the two remainders are both even or both
+      odd. When they meet, they meet in one class modulo 12.
+- id: double-cosets-partition
+  place: '"Which proof carries over?"'
+  claim: For subgroups H, K of G, the group H × K acts on G by (h, k)·g = hgk⁻¹, the orbit of g is HgK, and so the
+    double cosets partition G. In S3 with H = K = {e, (1 2)} the double cosets have 2 and 4 elements.
+  lean:
+    status: certified
+    path: lean/Arche/Drills/Claims/Actions.lean
+    declaration: Arche.Drills.Claims.Actions.double_cosets_partition
+    scope: For any subgroups H, K of any group, (h, k)·g = hgk⁻¹ is an action of H × K, the orbit of g is HgK, and
+      the double cosets partition G. In S3 with H = K = {e, (1 2)} the double cosets are H, with 2 elements, and its
+      complement, with 4. That this proof needs the fewest changes is a judgement and is not certified.

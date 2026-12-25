@@ -1,0 +1,31 @@
+id: x.lin.spaces.positive-numbers
+kind: problem
+cluster: lin-spaces
+status: draft
+title: A space in which addition is multiplication
+gist: Unusual operations on the positive numbers, and what plays the role of zero.
+body: |-
+  Let $P$ be the set of the positive real numbers. For $u,v\in P$ and $r\in\mathbb R$ put
+  $$u\oplus v=uv,\qquad r\odot u=u^r.$$
+
+  (a) Show that $P$ with these operations is a vector space over $\mathbb R$. Which number is its zero vector, and what is the negative of $u$?
+
+  (b) Find a linear bijection from $P$ to $\mathbb R$ with its usual operations.
+
+  (c) Show that the vector $3$ is a multiple of the vector $2$ over $\mathbb R$, but not if only rational scalars are allowed.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+requires:
+- atom: lin.maps.vector-laws
+  capability: read
+  reason: Know the laws that have to be checked.
+exercises:
+- atom: lin.maps.vector-laws
+  capability: apply
+- atom: lin.maps.linear
+  capability: apply
+cue: named
+difficulty:
+- notation

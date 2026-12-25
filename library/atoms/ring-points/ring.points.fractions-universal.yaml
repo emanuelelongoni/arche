@@ -1,0 +1,31 @@
+id: ring.points.fractions-universal
+kind: statement
+cluster: ring-points
+status: draft
+title: A map out of a ring of fractions
+gist: To map a ring of fractions one maps the ring so that the denominators become invertible, and nothing remains
+  to be chosen.
+body: |-
+  Let $R$ be a commutative ring with $1$ and $S\subseteq R$ a multiplicative set. Let $j:R\to S^{-1}R$, $j(a)=\frac a1$. Let $f:R\to T$ be a homomorphism to a commutative ring $T$.
+
+  (a) There is a ring homomorphism $F:S^{-1}R\to T$ with $F\circ j=f$ if and only if $f(s)$ is invertible in $T$ for every $s\in S$. Then there is only one, namely $F\bigl(\frac as\bigr)=f(a)f(s)^{-1}$.
+
+  (b) $F$ exists and is an isomorphism if and only if the following three conditions hold: $f(s)$ is invertible for every $s\in S$; if $f(a)=0$, then $sa=0$ for some $s\in S$; every element of $T$ has the form $f(a)f(s)^{-1}$ with $a\in R$ and $s\in S$.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+requires:
+- atom: ring.localisation.arithmetic
+  capability: read
+  reason: Compute with fractions whose denominators lie in a multiplicative set.
+- atom: ring.spec.multiplicative
+  capability: state
+  reason: The denominators contain 1 and the products of their elements.
+relations:
+- relation: generalises
+  target: ring.fractions.smallest
+  reason: There the ring is a domain and all nonzero elements become invertible.
+- relation: same-idea-as
+  target: ring.free.universal
+  reason: Another ring that is described by the maps out of it.

@@ -1,0 +1,42 @@
+id: comb.genfun.eg-golden
+kind: example
+cluster: comb-genfun
+status: draft
+title: A whole number made of irrational ones
+gist: The Fibonacci numbers are the powers of the golden ratio, divided by the root of five and rounded.
+body: |-
+  *The roots*
+
+  The Fibonacci numbers are given by $F_0=0$, $F_1=1$ and $F_n=F_{n-1}+F_{n-2}$. The characteristic polynomial $T^2-T-1$ has the roots
+  $$\varphi=\frac{1+\sqrt5}2=1.618\ldots,\qquad\psi=\frac{1-\sqrt5}2=-0.618\ldots$$
+
+  *The constants*
+
+  By [[comb.genfun.solutions]] there are real numbers $u,v$ with $F_n=u\varphi^n+v\psi^n$. The initial values say $u+v=0$ and $u\varphi+v\psi=1$. Since $\varphi-\psi=\sqrt5$, we get $u=\frac1{\sqrt5}$ and $v=-\frac1{\sqrt5}$. So
+  $$F_n=\frac{\varphi^n-\psi^n}{\sqrt5}\qquad\text{for all }n\ge0.$$
+
+  *Rounding*
+
+  We have $|\psi|<1$ and $\sqrt5>2$, so the second term $\frac{\psi^n}{\sqrt5}$ is always smaller than $\frac12$ in absolute value. So $F_n$ is the whole number nearest to $\frac{\varphi^n}{\sqrt5}$. For $n=10$ this number is $55.0036\ldots$, and $F_{10}=55$.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+requires:
+- atom: comb.genfun.solutions
+  capability: apply
+  reason: The two roots of the characteristic polynomial give all solutions.
+parts:
+- id: the-roots
+  title: The roots
+- id: the-constants
+  title: The constants
+- id: rounding
+  title: Rounding
+lean:
+  path: lean/Arche/Lessons/First/W9Series/Golden.lean
+  declaration: Arche.Lessons.First.W9Series.Golden.golden
+  scope: 'The characteristic polynomial and its two roots, the closed formula from part (c) of comb.genfun.solutions
+    and the two initial values, the bound 1/2 for the second term, and that F_n is strictly nearer to φ^n/√5 than
+    every other whole number, for all n ≥ 0. The decimals are stated as bounds: φ between 1.618 and 1.619, ψ between
+    −0.619 and −0.618, φ^10/√5 between 55.0036 and 55.0037; F_10 = 55 is computed from the recurrence.'

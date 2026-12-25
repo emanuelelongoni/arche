@@ -1,0 +1,25 @@
+id: lin.spaces.zero-laws
+kind: statement
+cluster: lin-spaces
+status: draft
+title: What the laws of a vector space say about zero
+gist: Nothing times a vector, and a scalar times nothing, give nothing, and over a field there is no other way to
+  get nothing.
+body: |-
+  Let $V$ be a vector space over a field $K$, let $v,w\in V$ and $r,s\in K$. We write $0$ both for the scalar and for the vector.
+
+  (a) $0v=0$ and $r0=0$.
+
+  (b) $(-r)v=-(rv)=r(-v)$. In particular $(-1)v=-v$.
+
+  (c) If $rv=0$, then $r=0$ or $v=0$.
+
+  (d) If $rv=rw$ and $r\ne0$, then $v=w$. If $rv=sv$ and $v\ne0$, then $r=s$.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+requires:
+- atom: lin.maps.vector-laws
+  capability: read
+  reason: Know the laws from which these rules are derived.

@@ -1,0 +1,59 @@
+id: lin.exchange.eg-interpolation
+kind: example
+cluster: lin-exchange
+status: draft
+title: A polynomial through given points, without a formula
+gist: Comparing two dimensions shows that values at n points can be prescribed for polynomials of degree less than
+  n.
+body: |-
+  *The question*
+
+  Let $K$ be a field, let $a_1,\ldots,a_n$ be different elements of $K$, and let $y_1,\ldots,y_n\in K$ be any values. Is there a polynomial $p$ with $p(a_i)=y_i$ for all $i$?
+
+  *The map*
+
+  Let $P$ be the space of the polynomials of degree less than $n$ over $K$, the zero polynomial included. It has the basis $1,x,\ldots,x^{n-1}$, so $\dim P=n$. The map
+  $$T\colon P\to K^n,\qquad T(p)=(p(a_1),\ldots,p(a_n))$$
+  is linear.
+
+  *Injective, therefore surjective*
+
+  If $T(p)=0$, then $p$ has the $n$ different roots $a_1,\ldots,a_n$. A nonzero polynomial of degree less than $n$ has fewer than $n$ roots, by [[ring.poly.root-bound]]. So $p=0$, and $T$ is injective. Both spaces have dimension $n$, so by [[lin.dimension.injective-iff-surjective]] $T$ is surjective. So there is exactly one polynomial of degree less than $n$ with the given values.
+
+  *What was gained*
+
+  That two solutions are equal is easy to see. That there is a solution came for free, since the dimensions agree. A formula for $p$ exists too [[ring.interpolation.lagrange]], and here nobody had to find it.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+requires:
+- atom: lin.dimension.injective-iff-surjective
+  capability: apply
+  reason: Conclude that an injective map between spaces of equal dimension is surjective.
+- atom: ring.poly.root-bound
+  capability: apply
+  reason: Know that a nonzero polynomial has at most as many roots as its degree.
+- atom: lin.bases.staircase
+  capability: read
+  reason: Know the dimension of the space of polynomials of degree less than $n$.
+relations:
+- relation: same-idea-as
+  target: ring.interpolation.lagrange
+  reason: That statement gives the polynomial by a formula, and here only its existence is shown.
+parts:
+- id: the-question
+  title: The question
+- id: the-map
+  title: The map
+- id: injective-therefore-surjective
+  title: Injective, therefore surjective
+- id: what-was-gained
+  title: What was gained
+lean:
+  path: lean/Arche/Lessons/First/L1Dimension/Examples.lean
+  declaration: Arche.Lessons.First.L1Dimension.Examples.interpolation
+  scope: The basis 1, x, ..., x^(n-1) of P, its dimension n, the linear evaluation map, its injectivity by counting
+    roots, its surjectivity because the dimensions agree, and the existence and uniqueness of the polynomial. The
+    bound for the number of roots and the step from injective to surjective are taken from Mathlib, as the prose
+    cites them; Lagrange's formula, which the prose only mentions, is not used.

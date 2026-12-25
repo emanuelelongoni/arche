@@ -1,0 +1,49 @@
+id: geo.affine.map
+kind: definition
+cluster: geo-affine
+status: draft
+title: Affine maps
+gist: An affine map turns shifts into shifts in a linear way, and it need not know any origin.
+body: |-
+  *The linear part*
+
+  Let $X$ and $Y$ be affine spaces over the same field $K$, with the directions $V$ and $W$. A map $f:X\to Y$ is *affine* if there is a linear map $L:V\to W$ with
+  $$f(P+v)=f(P)+L(v)\qquad\text{for all }P\in X,\ v\in V.$$
+  The map $L$ is determined by $f$, since $L(v)=f(P+v)-f(P)$. It is called the *linear part* of $f$.
+
+  It is enough to know the equation for one point $O$ and all $v$. If $P=O+u$, then $f(P+v)=f(O)+L(u+v)=f(O)+L(u)+L(v)=f(P)+L(v)$. So one gets all affine maps by choosing a point $O$, its image $f(O)$ and a linear map $L$, each without restriction.
+
+  For $X=K^n$ and $Y=K^m$ the affine maps are the maps $x\mapsto Ax+b$ with an $m$ by $n$ matrix $A$ and a column $b$.
+
+  *Composition*
+
+  If $f:X\to Y$ and $g:Y\to Z$ are affine with the linear parts $L$ and $M$, then $g\circ f$ is affine with the linear part $M\circ L$, because $g(f(P+v))=g(f(P)+L(v))=g(f(P))+M(L(v))$.
+
+  *Examples*
+
+  The *translation* by $c\in V$ is the map $P\mapsto P+c$ of $X$ to itself. Its linear part is the identity. The *homothety* with the centre $C$ and the ratio $r\in K$, $r\ne0$, is the map $P\mapsto C+r(P-C)$. Its linear part is $v\mapsto rv$. A constant map is affine, with the linear part $0$.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+requires:
+- atom: geo.affine.space
+  capability: read
+  reason: Points have differences, and the map acts on these.
+- atom: lin.maps.linear
+  capability: read
+  reason: The action on the shifts must respect sums and multiples.
+relations:
+- relation: generalises
+  target: lin.maps.linear
+  reason: A linear map is an affine map between vector spaces that sends 0 to 0.
+- relation: illuminates
+  target: geo.coordinates.dilatation
+  reason: Translations and homotheties are the affine maps that keep every direction.
+parts:
+- id: the-linear-part
+  title: The linear part
+- id: composition
+  title: Composition
+- id: examples
+  title: Examples

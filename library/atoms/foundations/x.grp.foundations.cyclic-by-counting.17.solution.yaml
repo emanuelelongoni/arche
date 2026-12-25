@@ -11,9 +11,9 @@ body: |-
 
   elements, and $pq - (p + q - 1) = (p - 1)(q - 1) > 0$. So some element has order $pq$, and $G$ is cyclic by [[grp.foundations.order-of-cyclic-group]]. For $pq = 15$ the count is $1 + 2 + 4 = 7 < 15$. $\blacksquare$
 
-  *Second solution.* The hypothesis is condition 3 of [[grp.foundations.cyclic-iff-unique-subgroups]]: the divisors of $pq$ are $1, p, q, pq$; there is one subgroup of order $1$; at most one cyclic subgroup of each of the orders $p$ and $q$ by hypothesis; and a cyclic subgroup of order $pq$ is $G$ itself, so there is at most one.
+  *Second solution.* Use [[grp.foundations.cyclic-iff-unique-subgroups]]: it is enough that for every divisor $d$ of $pq$ there is at most one cyclic subgroup of order $d$. The divisors of $pq$ are $1, p, q, pq$; there is one subgroup of order $1$; at most one cyclic subgroup of each of the orders $p$ and $q$ by hypothesis; and a cyclic subgroup of order $pq$ is $G$ itself, so there is at most one.
 
-  Later theorems show that every group of order $15$ satisfies the hypothesis of (a) ([[grp.sylow.counting]], [[grp.sylow.order-pq]]), so every group of order $15$ is cyclic. For order $21$ the hypothesis can fail: there is a group of order $21$ with seven subgroups of order $3$ ([[grp.zoo.c7-c3]]).
+  It is known that every group of order $15$ satisfies the hypothesis of (a) ([[grp.sylow.order-pq]]), so every group of order $15$ is cyclic. For order $21$ the hypothesis can fail: there is a group of order $21$ with seven subgroups of order $3$ ([[grp.zoo.c7-c3]]).
 source:
   path: lessons/groups/foundations/14-cyclic-by-counting.md
   first: 894

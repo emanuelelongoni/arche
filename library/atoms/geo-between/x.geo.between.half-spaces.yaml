@@ -1,0 +1,26 @@
+id: x.geo.between.half-spaces
+kind: problem
+cluster: geo-between
+status: draft
+title: A convex set seen from outside
+gist: Instead of building a convex set from its points, one can cut it out of the space with half-spaces.
+body: |-
+  Let $n\ge1$.
+
+  (a) Show that every closed convex set $C$ in $\mathbb R^n$ is the intersection of all closed half-spaces that contain it. If there are none, their intersection is meant to be $\mathbb R^n$.
+
+  (b) Let $S\subseteq\mathbb R^2$ consist of the line $y=0$ and the point $(0,1)$. Find the intersection of all closed half-planes that contain $S$, and compare it with the convex hull of $S$.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+requires:
+- atom: geo.between.sides
+  capability: read
+  reason: Know what a closed half-space is.
+exercises:
+- atom: geo.between.separation
+  capability: apply
+cue: unnamed
+difficulty:
+- coordination

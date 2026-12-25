@@ -1,0 +1,77 @@
+id: geo.infinity.cross-ratio-kept.proof
+kind: proof
+cluster: geo-infinity
+status: draft
+title: The coordinates move with the points
+gist: A linear map carries the two vectors of the first three points to two vectors for their images, so the fourth
+  point keeps its coordinate.
+body: |-
+  *The idea*
+
+  The cross ratio is defined with linear combinations only. So it is kept by linear bijections.
+
+  *The argument*
+
+  *Step 1.* Part (a) holds. Let $f=\mathbb P(T)$ and $A=Ka$, $B=Kb$, $C=K(a+b)$. Then $f(A)=K\,T(a)$, $f(B)=K\,T(b)$ and $f(C)=K(T(a)+T(b))$. If $D=K(\lambda a+b)$, then $f(D)=K(\lambda T(a)+T(b))$. So both cross ratios are $\lambda$. If $D=A$, both are $\infty$. Central projections are projective maps by [[geo.infinity.projection]].
+
+  *Step 2.* Part (b) holds. Let $v=C-B$ and $D=B+tv$, so that $t=\frac{D-B}{C-B}$. By [[geo.infinity.height]] the vectors $b=(1,B-O)$ and $a=(0,v)$ belong to $B$ and $\infty_\ell$. The vector $a+b=(1,C-O)$ belongs to $C$, and $ta+b=(1,D-O)$ to $D$. So the cross ratio is $t$.
+
+  *Step 3.* Part (c) holds. Let $v\ne0$ be a vector in the direction of $\ell$, and let $B=A+\beta v$, $C=A+\gamma v$, $D=A+\delta v$. Then $\beta$, $\gamma$ and $\delta$ are not $0$, and $\beta\ne\gamma$. Let $a_1=(1,A-O)$ and $b_1=(1,B-O)$. The point $C$ is the average of $A$ and $B$ with the weights $\frac{\beta-\gamma}\beta$ and $\frac\gamma\beta$. So $a=(\beta-\gamma)a_1$ and $b=\gamma b_1$ are suitable vectors for $A,B,C$. The point $D$ belongs to the vector $(\beta-\delta)a_1+\delta b_1=\frac{\beta-\delta}{\beta-\gamma}a+\frac\delta\gamma b$. Divide by $\frac\delta\gamma$. The cross ratio is
+  $$\frac{(\beta-\delta)\gamma}{(\beta-\gamma)\delta}=\frac{\delta-\beta}{\gamma-\beta}\cdot\frac\gamma\delta,$$
+  as claimed.
+
+  *Step 4.* Part (d) holds. A projective map keeps cross ratios by Step 1. Let $f$ be a bijection that keeps them. Choose different points $A,B,C$ of $\ell$ and vectors $a,b$ as in the definition, and vectors $a',b'$ for the points $f(A),f(B),f(C)$. Let $T$ be the linear bijection with $T(a)=a'$ and $T(b)=b'$. Then $\mathbb P(T)$ agrees with $f$ at $A,B,C$. For every other point $D$ the points $f(D)$ and $\mathbb P(T)(D)$ have the same cross ratio with $f(A),f(B),f(C)$, namely $\operatorname{cr}(A,B,C,D)$. So they are equal, and $f=\mathbb P(T)$. $\blacksquare$
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+proves: geo.infinity.cross-ratio-kept
+requires:
+- atom: geo.infinity.cross-ratio
+  capability: apply
+  reason: Compute the number from two suitable vectors.
+- atom: geo.infinity.map
+  capability: apply
+  reason: A projective map comes from a linear bijection.
+- atom: geo.infinity.projection
+  capability: apply
+  reason: A central projection is a projective map.
+- atom: geo.infinity.height
+  capability: apply
+  reason: Write points of the affine line as vectors of height 1.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: Projective maps keep it
+- id: s2
+  output: Part (b) holds.
+  title: The first point at infinity
+- id: s3
+  output: Part (c) holds.
+  title: Four points of an affine line
+- id: s4
+  output: Part (d) holds.
+  title: The converse
+  after:
+  - s1
+hypotheses:
+- hypothesis: $A,B,C$ are different.
+  used_in:
+  - s1
+  - s2
+  - s3
+  - s4
+  note: Otherwise the two vectors do not exist or are not determined.
+lean:
+  path: lean/Arche/Lessons/First/G1Infinity/CrossRatio.lean
+  declaration: Arche.Lessons.First.G1Infinity.CrossRatio.cross_ratio_kept
+  scope: All four parts over any field, in the four steps of the prose. The cross ratio is defined by suitable vectors
+    a, b, a+b, ta+b with values in K and infinity, and is proved to exist and to be unique. In (a) the clause on
+    central projections is proved for two hyperplanes given as kernels of linear functions, by writing down the
+    linear bijection, where the prose cites the statement on projections. In (b) and (c) the affine space is completed
+    as K x V with any origin, and the ratios are the unique factors between the difference vectors.

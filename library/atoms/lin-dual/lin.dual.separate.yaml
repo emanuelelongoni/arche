@@ -1,0 +1,25 @@
+id: lin.dual.separate
+kind: statement
+cluster: lin-dual
+status: draft
+title: Functionals can tell a vector from a subspace
+gist: Whatever lies outside a subspace is detected by a measurement that gives zero on the subspace.
+body: |-
+  Let $V$ be a vector space over a field, of any dimension.
+
+  (a) If $W$ is a subspace of $V$ and $v\in V$ with $v\notin W$, then there is a linear functional $f$ on $V$ with $f(w)=0$ for all $w\in W$ and $f(v)=1$.
+
+  (b) Every subspace $W$ is the set of the common zeros of $W^0$, that is, $W=\{v\in V:f(v)=0\text{ for all }f\in W^0\}$.
+
+  (c) If $v\ne v'$, there is a functional with $f(v)\ne f(v')$.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+requires:
+- atom: lin.maps.functional
+  capability: read
+  reason: Know what a linear functional is.
+- atom: lin.maps.annihilator
+  capability: read
+  reason: Know the functionals that vanish on a subspace.

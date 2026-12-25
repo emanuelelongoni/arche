@@ -2,14 +2,14 @@
 
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { useState } from "react";
+import { useState, type ReactNode } from "react";
 import { Before, Standing } from "../account/Standing";
 import { Copy } from "./Copy";
 import { blank, isEmpty, newId, remove, save, useAll, type Paper } from "../../lib/study/store";
 import { wordsToHtml } from "../../lib/study/words";
 import { hrefOf, placesOf } from "./Board";
 import { Thumb } from "./Card";
-import { HandView } from "./MathField";
+import { HandView } from "./Pad";
 
 const when = (t: number) => new Date(t).toLocaleDateString("en-GB", { day: "numeric", month: "long" });
 
@@ -58,7 +58,7 @@ function Boards({ of, papers }: { of: Paper[]; papers: Paper[] }) {
 }
 
 /** Everything the reader has made or kept. */
-export function Desk() {
+export function Desk({ children }: { children?: ReactNode }) {
   const papers = useAll();
   const router = useRouter();
   if (!papers) return null;
@@ -76,6 +76,7 @@ export function Desk() {
     <div className="desk">
       <Standing link />
       <Before />
+      {children}
       <section>
         <h2 className="t-h2">Whiteboards</h2>
         <button type="button" className="btn" onClick={() => void make()}>

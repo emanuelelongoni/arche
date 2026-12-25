@@ -1,0 +1,146 @@
+title: Nothing left to choose
+question: Why does a universal property leave nothing to choose?
+answer: >-
+  Because it says that every competitor has exactly one arrow to the object, or from it. Two objects with the property then have an arrow each
+  way, and there and back must be the identity, since there is only one arrow. A product is the first case. The
+  greatest common divisor, the intersection and the pairs of elements are products, each in its own category. The object is
+  fixed up to one isomorphism, and it always comes with its arrows.
+belongs: >-
+  A reading belongs if it describes an object by the arrows into it or out of it and draws conclusions from this alone. How all limits are built from
+  a few belongs with matching, and functors that have a best approximation belong with adjoints.
+readings:
+  - id: product-by-its-arrows
+    question: What does a product know of its factors?
+    role: spine
+    exists: dev.cat.products.comparison.known-by-arrows
+    answer: >-
+      Taken with its two projections, a product knows exactly how things map into it: by one arrow to each factor. This decides it up to one isomorphism that
+      respects the projections. It decides that pairs of group elements are multiplied entry by entry and which sets of pairs are open. The factors can be
+      recovered from the projections, unless one of them is empty.
+    opening: >-
+      A number from 0 to 5 is known by its remainders by 2 and by 3. A number from 0 to 11 is not known by its remainders by 2 and by 6,
+      though there are twelve pairs for twelve numbers.
+    able:
+      - decide whether an object with two arrows is a product, and say whether existence or uniqueness fails
+      - find products among numbers, subsets, groups and spaces from the definition
+      - prove that two products are isomorphic in exactly one way that respects the projections, and say where each half of "exactly one" is used
+      - state the definition with all arrows reversed and find what it describes
+    atoms: [cat.products.comparison]
+    shows:
+      terms: [cat.pairing.product-of-sets, cat.products.binary]
+      proofs: [cat.products.comparison.proof-equations, cat.products.comparison.proof-terminal]
+    note: >-
+      What a category and an isomorphism are is recalled in the margin and not defined again (the owner, 24 December 2026). Once
+      the inquiry on what is seen through maps has written readings, name the one that introduces them under `needs`.
+    leads:
+      uniqueness/what-end-category: The second proof, made into a subject of its own.
+      opens/what-open-sets-keep: Open sets are maps to a space with two points. There too a thing is known by its maps.
+
+  - id: what-end-category
+    question: What is an end of a category?
+    role: spine
+    answer: >-
+      An object with exactly one arrow to every object, or from every object. Two such objects are isomorphic in exactly one way. In sets the ends
+      are the empty set and the sets with one element. For groups they coincide. Rings start with the integers. An order may have no
+      end, or many copies of one.
+    opening: >-
+      From the ring of integers there is exactly one homomorphism to any ring with identity. So the integers can be found among all rings without
+      mentioning a number.
+    able:
+      - find the initial and terminal objects of a given category, or prove that there are none
+      - prove uniqueness once for all constructions of this kind
+      - recognise when both ends coincide, and what this gives
+    helps:
+      uniqueness/product-by-its-arrows: The first object found in this way.
+    atoms: [cat.quotients.initial-iso, cat.terminal.closed-under-iso, cat.terminal.any-number, cat.terminal.trivial-group, cat.terminal.monic, cat.ends-examples.algebras,
+      cat.ends-examples.graph, cat.ends-examples.null-objects, cat.ends-examples.preorder]
+    shows:
+      terms: [cat.terminal.null]
+      proofs: [cat.quotients.initial-iso.proof, cat.ends-examples.algebras.proof]
+    leaves:
+      cat.cancel.empty: The case of sets, a line in the text.
+      cat.ends-examples.arrow-category: An exercise in the definition.
+      cat.ends-examples.sentences: A case of the ends of an order.
+      cat.quotients.compare-initial: The quotient of a set as an initial object, shown with quotients.
+      cat.quotients.comparison: Belongs with quotients.
+      cat.quotients.image-law: Belongs with quotients.
+      cat.terminal.arrows-to-initial: Arrows in the direction about which the definition says nothing. A line in the text.
+
+  - id: why-products-unique-what-sense
+    question: How does one calculate with products that nobody has built?
+    role: spine
+    answer: >-
+      By comparing composites with the projections. An arrow into a product is the pair of its components, pairs are composed component by component, and two
+      arrows are equal as soon as their components are. So the product of several factors does not depend on their order or on brackets, up to one isomorphism
+      each time, and the product of no factors is a terminal object.
+    opening: >-
+      $(X \times Y) \times Z$ and $X \times (Y \times Z)$ have not one element in common, if pairs are taken literally. Everyone writes $X \times Y \times Z$. By which right?
+    able:
+      - prove an identity between arrows into a product by checking components
+      - keep $\langle f, g \rangle$ and $f \times g$ apart
+      - pass from two factors to finitely many, and to none
+    needs:
+      uniqueness/product-by-its-arrows: The definition, and the comparison of two products.
+    helps:
+      uniqueness/what-end-category: The product of no factors.
+    atoms: [cat.pairing.components, cat.pairing.times-after-pair, cat.pairing.interchange, cat.products.copy, cat.products.crossed, cat.products.empty-terminal, cat.families.finite-products,
+      cat.families.regroup, cat.families.comparison]
+    shows:
+      terms: [cat.pairing.times, cat.families.product]
+      proofs: [cat.pairing.components.proof, cat.families.regroup.proof]
+      refutes: [cat.products.left-alone]
+    leaves:
+      cat.pairing.scheme-laws: The same for sets, by elements.
+      cat.closed.same-exponent: Belongs with exponentials.
+      cat.families.finite-coproducts: The same with arrows reversed, a line in the text.
+      cat.families.one-more-factor: A step in the passage to finitely many factors.
+      cat.product-examples.idempotents: One more example.
+      cat.products.order: The same as the exchange of the factors.
+      cat.terminal.point-twice: An exercise in components.
+
+  - id: what-product-look-like-twelve
+    question: What does a product look like in twelve places?
+    role: tangent
+    answer: >-
+      In sets with structure it is the set of pairs, with the structure that the projections force. In an order it is the greatest lower
+      bound, among sentences it is "and", and over a fixed object it is the set of matching pairs. Reversed, it is the disjoint union, the least upper bound, "or" and the sum
+      of numbers. In some categories it is missing.
+    opening: >-
+      "It rains and it is cold" follows from the same sentences as "it rains" and "it is cold" together. This is the definition of a product, word for word.
+    able:
+      - compute products and sums in a new category from the definition
+      - show that a category lacks a product
+    needs:
+      uniqueness/product-by-its-arrows: The definition, which is only translated here.
+    atoms: [cat.product-examples.disjoint-union, cat.product-examples.entailment, cat.product-examples.finite-ordinals, cat.product-examples.graphs, cat.product-examples.ordered-sets,
+      cat.product-examples.preorder, cat.product-examples.slice, cat.families.rings-and-spaces, cat.families.sets]
+    shows:
+      proofs: [cat.product-examples.slice.proof, cat.product-examples.entailment.proof]
+      examples: [cat.product-examples.missing]
+      refutes: [cat.product-examples.injections]
+    leaves:
+      cat.product-examples.box-product: Another product of graphs, which is not a product in this sense.
+
+  - id: what-can-pair-encode
+    question: What can a pair encode?
+    role: tangent
+    answer: >-
+      Two things in one, so that a function of two arguments becomes a function of one. Any code will do if both entries can be read off it. Single numbers can encode all pairs
+      of numbers, and sets can encode pairs of sets. The code itself has properties that nobody asked for, and no theorem should use them.
+    opening: >-
+      List all pairs of natural numbers along the diagonals, $(0,0), (0,1), (1,0), (0,2), \dots$ Each pair gets a number, and no number is left over.
+    able:
+      - compute the number of a pair and find the pair from its number
+      - tell which properties belong to the code and which to the pair
+      - replace a function of two arguments by one of one argument, and back
+    needs:
+      uniqueness/product-by-its-arrows: What is asked of a product, so that one sees what a code adds.
+    atoms: [cat.pairing.cantor, cat.pairing.kuratowski, cat.pairing.two-arguments, cat.pairing.diagonal-laws, cat.pairing.swap-natural, cat.pairing.precompose, cat.pairing.functor, cat.pairing.group-product]
+    shows:
+      terms: [cat.pairing.scheme]
+      proofs: [cat.pairing.cantor.proof]
+      examples: [cat.pairing.number-codes]
+    leaves:
+      cat.pairing.scheme-comparison: The comparison of two products, for sets.
+      cat.pairing.scheme-test: Three ways to say the definition, for sets.
+      cat.size.graph-codes: Belongs with the size of categories.

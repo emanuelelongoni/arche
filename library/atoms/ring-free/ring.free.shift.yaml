@@ -1,0 +1,31 @@
+id: ring.free.shift
+kind: statement
+cluster: ring-free
+status: draft
+title: Polynomials are the maps made from a shift
+gist: The polynomials form a ring because they can be realised as additive maps, where the laws of a ring hold by
+  themselves.
+body: |-
+  Let $R$ be a ring with $1$. Let $F$ be the abelian group of all sequences $c=(c_0,c_1,c_2,\ldots)$ in $R$ with only finitely many entries different from $0$, added entry by entry. For $a\in R$ let $\lambda_a:F\to F$ multiply every entry by $a$ from the left. Let $\sigma:F\to F$ be the shift $\sigma(c_0,c_1,\ldots)=(0,c_0,c_1,\ldots)$. Put $e=(1,0,0,\ldots)$.
+
+  (a) The additive maps of the form $\lambda_{a_0}+\lambda_{a_1}\sigma+\cdots+\lambda_{a_n}\sigma^n$ with $n\ge0$ and $a_i\in R$ form a subring $P$ of $\operatorname{End}(F)$: it contains sums, negatives and products of its elements, and the identity.
+
+  (b) The map $P\to F$, $T\mapsto T(e)$, is bijective. It sends $\lambda_{a_0}+\cdots+\lambda_{a_n}\sigma^n$ to $(a_0,\ldots,a_n,0,0,\ldots)$. It carries the product of $P$ to the product of sequences
+  $$(a_i)(b_j)=(c_k),\qquad c_k=\sum_{i+j=k}a_ib_j.$$
+
+  (c) So the finite sequences with this product form a ring. Writing the sequence $(a_0,a_1,\ldots)$ as $a_0+a_1X+a_2X^2+\cdots$, one has the polynomial ring $R[X]$. Here $X$ is the sequence $(0,1,0,0,\ldots)$, which belongs to the shift $\sigma$, and an element $r\in R$ is identified with the constant polynomial $(r,0,0,\ldots)$, which belongs to $\lambda_r$.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+requires:
+- atom: ring.poly.degree
+  capability: read
+  reason: Know how polynomials are added and multiplied by their coefficients.
+- atom: ring.seq.endomorphisms
+  capability: state
+  reason: The additive maps of an abelian group form a ring.
+relations:
+- relation: same-idea-as
+  target: mod.first.cayley
+  reason: A multiplication is understood by the maps it causes.

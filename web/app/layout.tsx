@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { JetBrains_Mono, Newsreader } from "next/font/google";
+import localFont from "next/font/local";
 import type { ReactNode } from "react";
 import "../../design/tokens.css";
 import "../../design/base.css";
@@ -10,8 +11,19 @@ import "./study.css";
 import { Study } from "../components/study/Study";
 import { SEARCH_ENGINES_MAY_LIST } from "../lib/site";
 
-const newsreader = Newsreader({ subsets: ["latin", "latin-ext"], style: ["normal", "italic"], axes: ["opsz"], variable: "--loaded-serif" });
-const mono = JetBrains_Mono({ subsets: ["latin", "latin-ext"], variable: "--loaded-mono" });
+// Only the files of `subsets` are fetched ahead; the browser gets those of other alphabets when a page needs them.
+const newsreader = Newsreader({ subsets: ["latin"], style: ["normal", "italic"], axes: ["opsz"], variable: "--loaded-serif" });
+const mono = JetBrains_Mono({ subsets: ["latin"], variable: "--loaded-mono" });
+// Every page says Archē, and Newsreader keeps its ē in two files of 90 KB. These hold that one letter of it.
+const macron = localFont({
+  src: [
+    { path: "./fonts/e-macron-upright.woff2", weight: "200 800", style: "normal" },
+    { path: "./fonts/e-macron-italic.woff2", weight: "200 800", style: "italic" },
+  ],
+  variable: "--loaded-macron",
+  adjustFontFallback: false,
+  declarations: [{ prop: "unicode-range", value: "U+0113" }],
+});
 
 export const metadata: Metadata = {
   title: { default: "Archē", template: "%s · Archē" },
@@ -22,7 +34,7 @@ export const viewport: Viewport = { themeColor: "#FAFCF7" };
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
-    <html lang="en-GB" className={`${newsreader.variable} ${mono.variable}`}>
+    <html lang="en-GB" className={`${macron.variable} ${newsreader.variable} ${mono.variable}`}>
       <body>
         {children}
         <Study />

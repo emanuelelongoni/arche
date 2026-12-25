@@ -4,8 +4,11 @@ import { notFound } from "next/navigation";
 import { Html } from "../../../components/Html";
 import { Header } from "../../../components/Mark";
 import { BuiltFrom, Joined, MemberLink } from "../../../components/Members";
+import { Answer } from "../../../components/study/Answer";
+import { assignments } from "../../../lib/assignments";
 import { inOrder, inquiry, inquiries, plan, type Member } from "../../../lib/inquiries";
 import { inline, md, plainText } from "../../../lib/render";
+import { signsIn } from "../../../lib/study/words";
 
 type Props = { params: Promise<{ name: string }> };
 
@@ -37,6 +40,7 @@ export default async function InquiryPage({ params }: Props) {
   const order = q.designed ? inOrder(q) : q.members;
   const spine = order.filter((m) => m.role === "spine");
   const side = order.filter((m) => m.role !== "spine");
+  const work = assignments(q.name);
   return (
     <>
       <Header home={q.designed ? `/?in=${q.name}` : "/"}>
@@ -52,7 +56,7 @@ export default async function InquiryPage({ params }: Props) {
           <Link href={`/plan/${q.tree}#${q.name}`}>{tree.title}</Link>
         </nav>
       </Header>
-      <main className="page">
+      <main className={work.length ? "page page--reading" : "page"}>
         <header className="page__head" style={{ marginBottom: 36 }}>
           <span className="atom__kind">Inquiry</span>
           <h1 className="t-h1" dangerouslySetInnerHTML={{ __html: inline(q.title) }} />
@@ -75,6 +79,34 @@ export default async function InquiryPage({ params }: Props) {
           <section className="links">
             <h2>Off the spine</h2>
             <Rows members={side} built={!q.designed} />
+          </section>
+        )}
+        {work.length > 0 && (
+          <section className="links alone" id="alone">
+            <h2>On your own</h2>
+            <p className="prose">These have no single right answer. Take the time they need, a day or a week, and any book you like.</p>
+            {work.map((a) => (
+              <section key={a.id} className="write">
+                <h3 dangerouslySetInnerHTML={{ __html: a.title }} />
+                {a.why && <div className="beside" dangerouslySetInnerHTML={{ __html: a.why }} />}
+                <Html className="prose" html={a.html} />
+                <Answer id={a.id} title={a.plain} signs={signsIn(a.source)} name="work" />
+                <details>
+                  <summary>What good work does</summary>
+                  <ul>
+                    {a.good.map((g) => (
+                      <li key={g} dangerouslySetInnerHTML={{ __html: g }} />
+                    ))}
+                  </ul>
+                </details>
+                {a.note && (
+                  <details>
+                    <summary>Something to check yourself against</summary>
+                    <Html html={a.note} />
+                  </details>
+                )}
+              </section>
+            ))}
           </section>
         )}
         {q.missing.length > 0 && (

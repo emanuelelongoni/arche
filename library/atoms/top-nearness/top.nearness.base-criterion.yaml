@@ -1,0 +1,23 @@
+id: top.nearness.base-criterion
+kind: statement
+cluster: top-nearness
+status: draft
+title: Which families are bases?
+gist: A family of sets is a base of a topology if it covers the set and leaves room inside the intersection of two
+  members.
+body: |-
+  Let $X$ be a set and $\mathcal B$ a family of subsets of $X$. There is a topology on $X$ of which $\mathcal B$ is a base if and only if
+
+  (a) each $x\in X$ lies in some $B\in\mathcal B$, and
+
+  (b) if $x\in B\cap B'$ with $B,B'\in\mathcal B$, there is $C\in\mathcal B$ with $x\in C\subseteq B\cap B'$.
+
+  There is only one such topology. Its open sets are the unions of members of $\mathcal B$, where the empty union is $\varnothing$.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+requires:
+- atom: top.base.lists
+  capability: read
+  reason: Know what a base of a given topology is.

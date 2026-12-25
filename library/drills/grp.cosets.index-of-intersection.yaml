@@ -1,0 +1,163 @@
+owner: grp.cosets.index-of-intersection
+piles:
+- name: bound
+  title: How many can one see?
+  show: 4
+  note: '*Think of the strips.* $K$ cuts $G$ into strips. $H$ reaches some of them, or all.'
+  items:
+  - id: grp.cosets.index-of-intersection/four-strips
+    marks:
+      purpose: bound-the-index
+      capability: explain
+      about:
+      - grp.cosets.index-of-intersection
+      needs:
+      - permutations
+      world: any
+      load: 2
+    form: choice
+    question: '$[G:K] = 4$. Which numbers cannot be $[H : H \cap K]$ for a subgroup $H$ of $G$?'
+    options:
+    - $1$
+    - $3$
+    - $4$
+    - $6$
+    notes:
+    - Take $H = K$.
+    - 'For a commutative group it would be impossible. In general it is not: let $S_4$ permute $1, 2, 3, 4$, let $K$
+      be the stabiliser of $4$, and let $H$ consist of the powers of $(2\,3\,4)$.'
+    - Take $H = G$.
+    - ''
+    many: true
+    answer:
+    - 3
+    explanation: 'It is at most $4$. $1$ occurs for $H = K$ and $4$ for $H = G$. $3$ occurs as well, for some groups:
+      the number need not divide $4$.'
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/IndexOfIntersection.lean
+      declaration: Arche.Drills.Items.IndexOfIntersection.four_strips
+      scope: 'In every group with [G:K] = 4, [H : H ∩ K] is at most 4 and so not 6, it is 1 for H = K and 4 for H
+        = G. In S4 the stabiliser of 4 has index 4 and the powers of (2 3 4) give 3. In a commutative group 3 cannot
+        occur.'
+  - id: grp.cosets.index-of-intersection/four-and-six
+    marks:
+      purpose: bound-the-index
+      capability: apply
+      about:
+      - grp.cosets.index-of-intersection
+      needs: []
+      world: Z
+      load: 1
+    form: numbers
+    question: In $\mathbb{Z}$ let $H = 4\mathbb{Z}$ and $K = 6\mathbb{Z}$.
+    rows:
+    - '$[H : H \cap K]$'
+    - '$[\mathbb{Z} : K]$'
+    answer:
+    - 3
+    - 6
+    explanation: $4\mathbb{Z} \cap 6\mathbb{Z} = 12\mathbb{Z}$, and it has the cosets $12\mathbb{Z}$, $4 + 12\mathbb{Z}$
+      and $8 + 12\mathbb{Z}$ in $4\mathbb{Z}$. So $4\mathbb{Z}$ meets three of the six cosets of $6\mathbb{Z}$, those
+      of the even remainders.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/IndexOfIntersection.lean
+      declaration: Arche.Drills.Items.IndexOfIntersection.four_and_six
+      scope: The indices are 3 and 6, and 4Z ∩ 6Z = 12Z. Each element of 4Z is in exactly one of 12Z, 4 + 12Z and
+        8 + 12Z, which lie in 4Z. 4Z meets three cosets of 6Z, and it meets r + 6Z exactly when r is even.
+  - id: grp.cosets.index-of-intersection/divides-commutative
+    marks:
+      purpose: bound-not-divisor
+      capability: explain
+      about:
+      - grp.cosets.index-of-intersection
+      needs: []
+      world: any
+      load: 2
+    form: yesno
+    question: '$G$ is commutative and $[G:K]$ is finite. Must $[H : H \cap K]$ divide $[G:K]$?'
+    answer: true
+    explanation: 'In a commutative group $HK$ is a subgroup. So $[H : H \cap K] = [HK : K]$, and by the tower law
+      this divides $[G:K]$.'
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/IndexOfIntersection.lean
+      declaration: Arche.Drills.Items.IndexOfIntersection.divides_commutative
+      scope: 'In every commutative group HK is a subgroup, [H : H ∩ K] = [HK : K], and [HK : K] times [G : HK] is
+        [G:K]. If [G:K] is finite, [H : H ∩ K] is finite and divides it.'
+  - id: grp.cosets.index-of-intersection/divides-in-general
+    marks:
+      purpose: bound-not-divisor
+      capability: explain
+      about:
+      - grp.cosets.index-of-intersection
+      needs:
+      - permutations
+      world: S3
+      load: 1
+      belief: A smaller index divides the larger one.
+    form: yesno
+    question: '$[G:K]$ is finite. Must $[H : H \cap K]$ divide $[G:K]$, for every group $G$?'
+    answer: false
+    explanation: 'In $S_3$ take $H = \lbrace e, (1\,2) \rbrace$ and $K = \lbrace e, (1\,3) \rbrace$. Then $[H : H
+      \cap K] = 2$ and $[G:K] = 3$.'
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/IndexOfIntersection.lean
+      declaration: Arche.Drills.Items.IndexOfIntersection.divides_in_general
+      scope: 'In S3 with H = {e, (1 2)} and K = {e, (1 3)}, [H : H ∩ K] = 2 and [G:K] = 3, and 2 does not divide 3.
+        So the general statement for finite [G:K] is false.'
+- name: use
+  title: Two subgroups at once
+  show: 4
+  note: '*From numbers to elements.* An index is only a number. See how much two of them can say about the subgroups.'
+  items:
+  - id: grp.cosets.index-of-intersection/two-and-three
+    marks:
+      purpose: indices-to-products
+      capability: apply
+      about:
+      - grp.cosets.index-of-intersection
+      needs: []
+      world: any
+      load: 2
+    form: numbers
+    question: $G$ is a group, perhaps infinite, with $[G:H] = 2$ and $[G:K] = 3$.
+    rows:
+    - '$[G : H \cap K]$'
+    - '$[H : H \cap K]$'
+    answer:
+    - 6
+    - 3
+    explanation: '$[G : H \cap K]$ is a multiple of $2$ and of $3$ and at most $2 \cdot 3$. So it is $6$, and $[H
+      : H \cap K] = 6 / 2 = 3$: $H$ meets all three left cosets of $K$.'
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/IndexOfIntersection.lean
+      declaration: Arche.Drills.Items.IndexOfIntersection.two_and_three
+      scope: 'In every group, finite or not, with [G:H] = 2 and [G:K] = 3, [G : H ∩ K] is 6, [H : H ∩ K] is 3, and
+        H meets every left coset of K. The subgroups 2Z and 3Z of Z have these indices.'
+  - id: grp.cosets.index-of-intersection/finitely-many
+    marks:
+      purpose: indices-to-products
+      capability: explain
+      about:
+      - grp.cosets.index-of-intersection
+      - grp.cosets.false-infinite-intersection-finite-index
+      needs: []
+      world: Z
+      load: 1
+    form: yesno
+    question: $H_1, H_2, H_3, \dots$ are infinitely many subgroups of $G$, each of finite index. Must their intersection
+      have finite index?
+    answer: false
+    explanation: In $\mathbb{Z}$ take $2\mathbb{Z}, 4\mathbb{Z}, 8\mathbb{Z}, \dots$ Only $0$ is in all of them, and
+      $\lbrace 0 \rbrace$ has infinite index. The bound can be used again and again, but only finitely often.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/IndexOfIntersection.lean
+      declaration: Arche.Drills.Items.IndexOfIntersection.finitely_many
+      scope: The subgroups 2Z, 4Z, 8Z, ... of Z are all different and of finite index, their intersection is {0},
+        and {0} has infinitely many cosets. In every group, finitely many subgroups of finite index meet in one of
+        finite index.

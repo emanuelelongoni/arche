@@ -1,0 +1,56 @@
+id: x.lin.factor.falling-ranks.solution
+kind: solution
+cluster: lin-factor
+status: draft
+title: The drops never grow
+gist: What a further factor destroys in a smaller image is at most what it destroyed in the larger one.
+body: |-
+  *The answer*
+
+  (c) $5,3,2,0,0$ is impossible, because the drops would be $2,1,2,0$. The list $5,3,1,0,0$ is possible.
+
+  *The argument*
+
+  *Step 1.* We have $r_k-r_{k+1}\ge r_{k+1}-r_{k+2}\ge0$ for all $k\ge0$. By [[lin.rank.product]] the rank of $A^{k+2}=A^{k+1}A$ is at most $r_{k+1}$. By [[lin.rank.frobenius]] for the product $A\cdot A^k\cdot A$ we have $\operatorname{rank}(A^{k+1})+\operatorname{rank}(A^{k+1})\le\operatorname{rank}(A^k)+\operatorname{rank}(A^{k+2})$.
+
+  *Step 2.* If $r_k=r_{k+1}$, then all later ranks are equal to $r_k$, and $r_n=r_{n+1}$. By the first step the drops after a drop $0$ are at most $0$ and at least $0$. If $r_n\ne r_{n+1}$, then all drops $r_0-r_1,\ldots,r_n-r_{n+1}$ would be at least $1$, and $r_{n+1}\le n-(n+1)<0$. This is impossible.
+
+  *Step 3.* The ranks cannot be $5,3,2,0,0$, and they can be $5,3,1,0,0$. The first list has the drops $2,1,2,0$, and $1<2$ contradicts the first step. For the second let $A$ send $e_1\mapsto e_2\mapsto e_3\mapsto0$ and $e_4\mapsto e_5\mapsto0$ in $K^5$. Then the images of $A$, $A^2$ and $A^3$ are spanned by $e_2,e_3,e_5$, by $e_3$, and by nothing. $\blacksquare$
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+solves: x.lin.factor.falling-ranks
+requires:
+- atom: lin.rank.frobenius
+  capability: apply
+  reason: Compare the drops of two consecutive powers.
+- atom: lin.rank.product
+  capability: apply
+  reason: Know that a further factor does not raise the rank.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: We have $r_k-r_{k+1}\ge r_{k+1}-r_{k+2}\ge0$ for all $k\ge0$.
+  title: The drops
+- id: s2
+  output: If $r_k=r_{k+1}$, then all later ranks are equal to $r_k$, and $r_n=r_{n+1}$.
+  title: Once equal, always equal
+  after:
+  - s1
+- id: s3
+  output: The ranks cannot be $5,3,2,0,0$, and they can be $5,3,1,0,0$.
+  title: Two lists of ranks
+  after:
+  - s1
+lean:
+  path: lean/Arche/Lessons/First/L1Rank/Examples.lean
+  declaration: Arche.Lessons.First.L1Rank.Examples.falling_ranks
+  scope: Parts (a), (b) and (c) over any field, by the three steps of the prose; Frobenius's inequality and the
+    rank of a product are taken from the certificates of lin.rank.frobenius and lin.rank.product. The first list
+    is refuted for square matrices of every size, and the matrix with the two chains is shown to have the images
+    named in the prose and the ranks 5, 3, 1, 0, 0.

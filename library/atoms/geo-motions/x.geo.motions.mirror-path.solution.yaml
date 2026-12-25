@@ -1,0 +1,70 @@
+id: x.geo.motions.mirror-path.solution
+kind: solution
+cluster: geo-motions
+status: draft
+title: Reflect one half of the way
+gist: The way from A over the line to B is as long as the way from A to the mirror image of B.
+body: |-
+  *The answer*
+
+  There is exactly one such point. It is the common point of $\ell$ and the segment from $A$ to the mirror image $B'$ of $B$ in $\ell$. The smallest value is $|AB'|$.
+
+  *The argument*
+
+  *Step 1.* Let $s$ be the reflection in $\ell$ and $B'=s(B)$. For $P\in\ell$ we have $|PB|=|s(P)s(B)|=|PB'|$. So $|AP|+|PB|=|AP|+|PB'|\ge|AB'|$.
+
+  *Step 2.* The segment $[A,B']$ meets $\ell$ in exactly one point $P_0$, and there the inequality is an equality. The midpoint of $B$ and $B'$ lies on $\ell$, and $B$ does not. So $B'$ lies on the other side of $\ell$ than $B$ and $A$. By [[geo.between.crossing]] the segment $[A,B']$ meets $\ell$ in exactly one point $P_0$. For $P_0$ the inequality in Step 1 is an equality, since $P_0$ lies on the segment.
+
+  *Step 3.* Let $P\in\ell$ with $|AP|+|PB'|=|AB'|$. With $v=P-A$ and $w=B'-P$ this says $|v+w|=|v|+|w|$. So $v\cdot w=|v||w|$, and
+  $$\bigl||w|v-|v|w\bigr|^2=2|v|^2|w|^2-2|v||w|\,v\cdot w=0.$$
+  So $|w|v=|v|w$. The vectors $v$ and $w$ are not $0$, because $A$ and $B'$ are not on $\ell$. Hence $w=\mu v$ with $\mu=\frac{|w|}{|v|}>0$ and $B'-A=(1+\mu)v$. So $P$ lies on $[A,B']$, and $P=P_0$. $\blacksquare$
+
+  *Remarks*
+
+  At the point $P_0$ the two parts of the way make equal angles with $\ell$, as a ray of light does at a mirror.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+solves: x.geo.motions.mirror-path
+requires:
+- atom: geo.motions.bisector
+  capability: apply
+  reason: The reflection keeps distances, fixes the line and exchanges its sides.
+- atom: geo.between.crossing
+  capability: apply
+  reason: A segment between two sides of a line meets the line in one point.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: Let $s$ be the reflection in $\ell$ and $B'=s(B)$.
+  title: The mirror image
+- id: s2
+  output: The segment $[A,B']$ meets $\ell$ in exactly one point $P_0$, and there the inequality is an equality.
+  title: The shortest way
+  after:
+  - s1
+- id: s3
+  output: Let $P\in\ell$ with $|AP|+|PB'|=|AB'|$.
+  title: There is only one
+  after:
+  - s2
+hypotheses:
+- hypothesis: $A$ and $B$ lie on the same side of $\ell$.
+  used_in:
+  - s2
+  note: If they lie on different sides, the straight way already meets the line.
+lean:
+  path: lean/Arche/Lessons/First/G1Motions/MirrorPath.lean
+  declaration: Arche.Lessons.First.G1Motions.MirrorPath.mirror_path
+  scope: 'For a line in a space of dimension 2 and two points on the same side: the segment from A to B'' meets
+    the line in exactly one point, this point is the only one with the smallest value, and the value is the distance
+    from A to B''. The three steps of the prose are separate lemmas, and the crossing point is computed in the file.
+    The remark is included, as equal inner products of the two unit vectors along the way with each vector of the
+    line.'

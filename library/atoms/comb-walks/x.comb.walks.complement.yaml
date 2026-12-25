@@ -1,0 +1,30 @@
+id: x.comb.walks.complement
+kind: problem
+cluster: comb-walks
+status: draft
+title: A graph or its missing lines
+gist: At least one of two complementary networks holds together.
+body: |-
+  Any two different cities of a country are connected directly either by train or by bus, and never by both. There is at least one city.
+
+  (a) Show that one can travel from every city to every other one by train only, or from every city to every other one by bus only, possibly with changes.
+
+  (b) In the case that the trains do not connect all cities, how often does one have to change at most when one travels by bus?
+
+  (c) Can both networks connect all cities? Find the numbers of cities for which this is possible.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+requires:
+- atom: comb.walks.maps
+  capability: read
+  reason: It defines the complement of a graph.
+exercises:
+- atom: comb.walks.connected
+  capability: apply
+- atom: comb.walks.maps
+  capability: apply
+cue: unnamed
+difficulty:
+- idea

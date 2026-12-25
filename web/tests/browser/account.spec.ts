@@ -167,10 +167,67 @@ test("a whiteboard thrown away goes everywhere, and deleting everything empties 
   await pad.goto("/account");
   await pad.getByRole("button", { name: "Delete everything I have written" }).click();
   await pad.getByRole("button", { name: "Delete all of it for good" }).click();
+  // The page loads itself again once the account is empty. Leaving before that would cross with it.
+  await expect(pad.getByRole("button", { name: "Delete all of it for good" })).toHaveCount(0);
   await expect(async () => {
     await look(mac);
     await expect(mac.locator(".boards__face")).toHaveCount(0, { timeout: 500 });
   }).toPass();
   await settled(pad);
   await expect(pad.locator(".boards__face")).toHaveCount(0);
+});
+
+test("answers to exercises are the same on every device, and leave with their reader", async ({ browser }) => {
+  const [pad, mac] = [await device(browser), await device(browser)];
+  const pile = (page: Page) => page.locator(".pile", { hasText: "Cosets by hand" });
+  const full = (page: Page) => expect(pile(page).locator(".pile__dots [data-done]"));
+  const showOne = (page: Page) => pile(page).getByRole("button", { name: "Show me", exact: true }).click();
+  // Answered before signing in: it is offered, and moved only then.
+  await pad.goto(READING);
+  await showOne(pad);
+  await full(pad).toHaveCount(1);
+  await signIn(pad, "drills");
+  await expect(pad.getByText("This browser also holds your answers to exercises")).toBeVisible();
+  await pad.goto(READING);
+  await full(pad).toHaveCount(0);
+  await pad.goto("/account");
+  await pad.getByRole("button", { name: "Move it into my account" }).click();
+  await expect(pad.getByText("It is in your account now.")).toBeVisible();
+  await settled(pad);
+  // There on the other device, also on a page that is open already.
+  await signIn(mac, "drills");
+  await mac.goto(READING);
+  await full(mac).toHaveCount(1);
+  await pad.goto(READING);
+  await full(pad).toHaveCount(1);
+  await showOne(pad);
+  await full(pad).toHaveCount(2);
+  await expect(async () => {
+    await look(mac);
+    await full(mac).toHaveCount(2, { timeout: 500 });
+  }).toPass();
+  // Signing out leaves nothing of it here.
+  await mac.goto("/account");
+  await mac.getByRole("button", { name: "Sign out" }).click();
+  await expect(mac.getByLabel("Your email address")).toBeVisible();
+  expect(await mac.evaluate(() => Object.keys(localStorage).filter((k) => /^arche-(drills|next)/.test(k)))).toEqual([]);
+  await mac.goto(READING);
+  await full(mac).toHaveCount(0);
+  await signIn(mac, "drills");
+  await mac.goto(READING);
+  await full(mac).toHaveCount(2);
+  // Deleting everything reaches the other device, and nothing there brings it back.
+  await pad.goto("/account");
+  await pad.getByRole("button", { name: "Delete everything I have written" }).click();
+  await pad.getByRole("button", { name: "Delete all of it for good" }).click();
+  // The page loads itself again once the account is empty. Leaving before that would cross with it.
+  await expect(pad.getByRole("button", { name: "Delete all of it for good" })).toHaveCount(0);
+  await expect(pad.getByRole("button", { name: "Delete everything I have written" })).toBeVisible();
+  await settled(mac);
+  await mac.goto(READING);
+  await full(mac).toHaveCount(0);
+  await settled(mac);
+  await settled(pad);
+  await pad.goto(READING);
+  await full(pad).toHaveCount(0);
 });

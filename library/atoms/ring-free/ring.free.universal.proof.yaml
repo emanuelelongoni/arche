@@ -1,0 +1,60 @@
+id: ring.free.universal.proof
+kind: proof
+cluster: ring-free
+status: draft
+title: The formula is forced, and it works when s commutes
+gist: Sums and products leave one possible value for each polynomial, and the products come out right because s
+  may pass the coefficients.
+body: |-
+  *The argument*
+
+  *Step 1.* If $\Phi$ exists, then $s$ commutes with each $\varphi(r)$, and $\Phi(\sum_ia_iX^i)=\sum_i\varphi(a_i)s^i$. In $R[X]$ we have $Xr=rX$. Applying $\Phi$ gives $s\varphi(r)=\varphi(r)s$. The formula follows since $\Phi$ respects sums and products.
+
+  *Step 2.* If $s$ commutes with all $\varphi(r)$, then the formula defines a ring homomorphism. A polynomial determines its coefficients, so $\Phi$ is well defined. It respects sums, because $\varphi$ does and by the distributive law. It sends $1$ to $\varphi(1)=1$. For products,
+  $$\Phi(aX^i)\Phi(bX^j)=\varphi(a)s^i\varphi(b)s^j=\varphi(a)\varphi(b)s^{i+j}=\varphi(ab)s^{i+j}=\Phi(aX^i\cdot bX^j).$$
+  Here $s^i$ has passed $\varphi(b)$. By the distributive laws this holds for all products of polynomials.
+
+  *Step 3.* If $(P,\iota,x)$ has the property in (b), then there is exactly one isomorphism $\theta:R[X]\to P$ with $\theta(r)=\iota(r)$ and $\theta(X)=x$. By (a) there is exactly one homomorphism $\theta$ with these values. By the property of $P$, applied to the inclusion $R\to R[X]$ and to $X$, there is a homomorphism $\eta:P\to R[X]$ with $\eta(\iota(r))=r$ and $\eta(x)=X$. The composite $\eta\theta:R[X]\to R[X]$ fixes $R$ and $X$, and so does the identity map. By the uniqueness in (a), $\eta\theta=\mathrm{id}$. The composite $\theta\eta:P\to P$ satisfies $\theta\eta\iota=\iota$ and $\theta\eta(x)=x$, and so does the identity map. By the uniqueness in the property of $P$, $\theta\eta=\mathrm{id}$. So $\theta$ is bijective. $\blacksquare$
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+proves: ring.free.universal
+requires:
+- atom: ring.poly.degree
+  capability: apply
+  reason: Multiply polynomials by their coefficients.
+- atom: ring.forced.map
+  capability: apply
+  reason: Compose homomorphisms and compare them on sums and products.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: If $\Phi$ exists, then $s$ commutes with each $\varphi(r)$, and $\Phi(\sum_ia_iX^i)=\sum_i\varphi(a_i)s^i$.
+  title: The condition is necessary, and the formula is forced
+- id: s2
+  output: If $s$ commutes with all $\varphi(r)$, then the formula defines a ring homomorphism.
+  title: The formula is a homomorphism
+- id: s3
+  output: If $(P,\iota,x)$ has the property in (b), then there is exactly one isomorphism $\theta:R[X]\to P$ with
+    $\theta(r)=\iota(r)$ and $\theta(X)=x$.
+  title: Two rings with the same property
+  after:
+  - s1
+  - s2
+hypotheses:
+- hypothesis: $s$ commutes with all $\varphi(r)$
+  used_in:
+  - s2
+- hypothesis: $x$ commutes with all $\iota(r)$ (in part b)
+  used_in:
+  - s3
+lean:
+  path: lean/Arche/Lessons/First/W6Polynomials/Universal.lean
+  declaration: Arche.Lessons.First.W6Polynomials.Universal.certificate
+  scope: Parts (a) and (b) and the remark on commutative S, for rings with 1 that need not be commutative, by the
+    three steps of the prose. The homomorphism is built from its formula, first for products of two terms and then
+    by the distributive laws; the evaluation maps of Mathlib are not used. In (b) the rings R and P lie in one universe,
+    and the property of P is assumed for the rings S of that universe.

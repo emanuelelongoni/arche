@@ -1,0 +1,25 @@
+id: lin.factor.same-loss
+kind: statement
+cluster: lin-factor
+status: draft
+title: When one map can be computed from another
+gist: The result of one map determines that of another exactly when the first loses nothing that the second keeps.
+body: |-
+  Let $T\colon V\to Y$ and $S\colon V\to Z$ be linear maps between vector spaces over a field, of any dimension. The following are equivalent.
+
+  (a) There is a linear map $R\colon Y\to Z$ with $S=R\circ T$.
+
+  (b) $\ker T\subseteq\ker S$.
+
+  The map $R$ is determined by $S$ and $T$ on $\operatorname{im}T$, and on a complement of $\operatorname{im}T$ it can be chosen freely.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+requires:
+- atom: lin.spaces.kernel-image
+  capability: read
+  reason: Know the kernel of a linear map.
+- atom: lin.spaces.maps
+  capability: read
+  reason: Compose linear maps.

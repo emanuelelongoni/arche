@@ -1,0 +1,205 @@
+owner: dev.ana.contract.banach.repeating-a-step
+piles:
+- name: walk
+  title: A few steps
+  show: 2
+  place: after "for otherwise we would not need the walk"
+  note: '*Walk before you think.* In the second question, look for a number that the step leaves alone, if there is
+    one, and then try a start beside it.'
+  items:
+  - id: dev.ana.contract.banach.repeating-a-step/first-steps
+    marks: {purpose: repeat-a-step, capability: apply, about: [ana.contract.contraction], needs: [], world: real line, load: 1, belief: Each step is applied to the starting number again.}
+    form: numbers
+    question: 'Halve and add $1$, starting from $18$.'
+    rows: ['After one step', 'After two steps', 'After three steps']
+    answer: [10, 6, 4]
+    explanation: '$9 + 1 = 10$, then $5 + 1 = 6$, then $3 + 1 = 4$. The distances from $2$ are $16, 8, 4, 2$: each step halves them.'
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/RepeatingAStep.lean
+      declaration: Arche.Drills.Items.RepeatingAStep.first_steps
+      scope: "The three places from 18 are 10, 6 and 4, their distances from 2 are as stated, and the step halves the distance from 2 at every real number."
+  - id: dev.ana.contract.banach.repeating-a-step/which-step-arrives
+    marks: {purpose: repeat-a-step, capability: recognise, about: [ana.contract.contraction], needs: [], world: real line, load: 2, belief: A step that has a fixed point leads to it.}
+    form: choice
+    question: 'Which of these steps leads to a solution of $x = T(x)$ from *every* real starting number?'
+    options: ['$T(x) = 2x - 6$', '$T(x) = 6 - x$', '$T(x) = 4 - \tfrac13x$', '$T(x) = x + \tfrac1{10}$']
+    notes: ['It leaves $6$ alone. Start at $7$.', 'It leaves $3$ alone. Start at $4$, and take two steps.', '', 'Which number does it leave alone?']
+    answer: 2
+    explanation: '$4 - \tfrac13x$ leaves $3$ alone and divides the distance from $3$ by three, changing sides each time. $6 - x$ keeps the distance from $3$, so from $4$ it jumps between $4$ and $2$ for ever. $2x - 6$ doubles the distance from $6$. The last has short steps, but leaves no number alone.'
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/RepeatingAStep.lean
+      declaration: Arche.Drills.Items.RepeatingAStep.which_step_arrives
+      scope: "Repeating 4 - x/3 converges to its only fixed point 3 from every real start. The other three steps fail from 7, from 4 and from every start, for the reasons given."
+- name: factor
+  title: One factor for all
+  show: 2
+  place: after "For the moment this looks like a detail"
+  note: '*Test pairs, not points.* Two points that do not come closer refute a contraction. Without such a pair, look for pairs that rule out one factor after another. To prove that a map is a contraction you need an argument for
+    all pairs. The word itself misleads a little: nothing has to come closer to zero.'
+  items:
+  - id: dev.ana.contract.banach.repeating-a-step/which-contract
+    marks: {purpose: test-a-contraction, capability: recognise, about: [ana.contract.contraction], needs: [], world: real line, load: 2, belief: A contraction makes numbers smaller.}
+    form: choice
+    many: true
+    question: 'Which of these are contractions of the real line?'
+    options: ['$5 - \tfrac12x$', '$|x|$', '$\tfrac12|x| + 100$', '$x^2$']
+    notes: ['', 'Compare $1$ and $2$.', '', 'Compare $1$ and $2$.']
+    answer: [0, 2]
+    explanation: 'The first multiplies every distance by $\tfrac12$. For the third, $\bigl||x| - |y|\bigr| \le |x - y|$, so $q = \tfrac12$ serves; that it moves $0$ to $100$ does not matter. $|x|$ keeps the distance of $1$ and $2$, and $x^2$ makes it $3$.'
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/RepeatingAStep.lean
+      declaration: Arche.Drills.Items.RepeatingAStep.which_contract
+      scope: "The first and third maps are contractions of the real line with factor 1/2. |x| and x^2 are not contractions, whatever the factor, as the points 1 and 2 show."
+  - id: dev.ana.contract.banach.repeating-a-step/may-merge
+    marks: {purpose: test-a-contraction, capability: explain, about: [ana.contract.contraction], needs: [], world: any, load: 1, belief: A contraction is one-to-one.}
+    form: yesno
+    question: 'May a contraction send two different points to the same point?'
+    answer: true
+    explanation: 'Then their distance becomes $0$, which is allowed. A map that sends everything to one point is a contraction with $q = 0$, and it arrives after one step.'
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/RepeatingAStep.lean
+      declaration: Arche.Drills.Items.RepeatingAStep.may_merge
+      scope: "Some contraction of the real line sends two different points to one point. In every metric space a constant map is a contraction with factor 0 and is at its only fixed point after one step."
+- name: length
+  title: The whole way
+  show: 2
+  place: after "crowd together"
+  note: '*Add up what is to come.* First use the bound. Then find out why it had to be a sum: the wrong proof in the second
+    question is an easy one to believe.'
+  items:
+  - id: dev.ana.contract.banach.repeating-a-step/way-to-go
+    marks: {purpose: bound-the-rest, capability: apply, about: [ana.contract.banach], needs: [], world: any, load: 1, belief: The bound uses the length of the first step only.}
+    form: numbers
+    question: 'A contraction with $q = \tfrac12$ moves the starting point $x$ by $8$. What does the bound $\frac{q^nc}{1-q}$ allow for the way still to go?'
+    rows: ['From the start', 'After two steps', 'After four steps']
+    answer: [16, 4, 1]
+    explanation: 'Here $c = 8$ and $\frac1{1-q} = 2$. So the bound is $16$ at the start, and each step halves it: $16, 8, 4, 2, 1$.'
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/RepeatingAStep.lean
+      declaration: Arche.Drills.Items.RepeatingAStep.way_to_go
+      scope: "In every metric space the bound holds for the sum of any number of later steps, for the distance to every later place and for the distance to a fixed point. For q = 1/2 and c = 8 it is 16, 4 and 1."
+  - id: dev.ana.contract.banach.repeating-a-step/small-steps
+    marks: {purpose: small-steps-prove-nothing, capability: explain, about: [ana.contract.banach], needs: [], world: real line, load: 2, belief: A sequence whose steps tend to zero is a Cauchy sequence.}
+    form: fault
+    question: 'Someone claims: *if $x_1, x_2, \dots$ are real numbers and $|x_{n+1} - x_n|$ tends to $0$, then the $x_n$ converge.* Which is the first line that does not follow?'
+    lines:
+    - 'Let $\varepsilon > 0$. From some $n$ on, each step is shorter than $\varepsilon$.'
+    - 'So from there on, any two places $x_m$ and $x_n$ are closer than $\varepsilon$.'
+    - 'So the $x_n$ form a Cauchy sequence.'
+    - 'The real numbers are complete, so the $x_n$ converge.'
+    answer: 1
+    explanation: 'Many short steps can lead far. Take $x_n = 1 + \tfrac12 + \cdots + \tfrac1n$. The steps tend to $0$, but the terms from $\tfrac1{n+1}$ to $\tfrac1{2n}$ alone add up to at least $\tfrac12$, so $x_{2n}$ and $x_n$ never come closer than that.'
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/RepeatingAStep.lean
+      declaration: Arche.Drills.Items.RepeatingAStep.small_steps
+      scope: "The first line holds for every real sequence whose steps tend to 0. The second fails, from every place on, for the sums 1 + 1/2 + ... + 1/n with epsilon = 1/2, and these do not converge. The third line follows from the second and the fourth from the third."
+- name: hole
+  title: Is there something there?
+  show: 1
+  place: after "both ends included"
+  note: '*The same step, another world.* The map does not change here, only the set on which it acts. Ask where the walk
+    wants to go, and whether that place belongs to the set.'
+  items:
+  - id: dev.ana.contract.banach.repeating-a-step/where-no-end
+    marks: {purpose: completeness-is-needed, capability: recognise, about: [ana.contract.banach], needs: [], world: real line, load: 1, belief: A contraction always has a fixed point.}
+    form: choice
+    question: 'The step $T(x) = \tfrac12x$ maps each of these sets into itself. On which of them has it no fixed point?'
+    options: ['all real numbers', 'the numbers with $0 \le x \le 1$', 'the numbers with $0 < x \le 1$', 'the set with the one element $0$']
+    notes: ['It contains $0$.', 'It contains $0$.', '', 'It contains $0$.']
+    answer: 2
+    explanation: 'The only number with $x = \tfrac12x$ is $0$. From $1$ the walk is $1, \tfrac12, \tfrac14, \dots$ In the third set its places crowd together, and the one point they could converge to is missing. That set is not complete.'
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/RepeatingAStep.lean
+      declaration: Arche.Drills.Items.RepeatingAStep.where_no_end
+      scope: "The step maps each of the four sets into itself and has a fixed point in all but the third. There the walk from 1 is a Cauchy sequence without a limit in the set, so that set is not complete."
+- name: weak
+  title: Where the proof breaks
+  show: 1
+  place: after "Coming closer is not enough"
+  note: '*Run the proof on the example that refutes it.* A counterexample tells you that a line is wrong. Finding the line
+    tells you what the hypothesis was for.'
+  items:
+  - id: dev.ana.contract.banach.repeating-a-step/which-line
+    marks: {purpose: what-one-factor-is-for, capability: explain, about: [ana.contract.false-weak, ana.contract.banach], needs: [], world: real line, load: 2, belief: The strict inequality gives a factor below one.}
+    form: fault
+    question: 'Let $X$ be complete, and let $d(Tx, Ty) < d(x, y)$ whenever $x \ne y$. Someone “proves” that a walk $x_0, x_1, x_2, \dots$ converges. We may suppose that $x_0 \ne x_1$. Which is the first line that does not follow?'
+    lines:
+    - 'No step is longer than the one before it.'
+    - 'Put $q = d(x_1, x_2)/d(x_0, x_1)$. Then $q < 1$.'
+    - 'So each step is at most $q$ times as long as the one before it.'
+    - 'So the steps still to come add up to at most $\frac{q^n}{1-q}\,d(x_0, x_1)$, and the $x_n$ form a Cauchy sequence.'
+    answer: 2
+    explanation: 'The number $q$ was found from the first two steps, and nothing says that it serves for the later ones. For $T(x) = x + \tfrac1x$ from $1$, the steps are $1, \tfrac12, \tfrac25, \dots$: the second is half the first, but the third is $\tfrac45$ of the second.'
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/RepeatingAStep.lean
+      declaration: Arche.Drills.Items.RepeatingAStep.which_line
+      scope: "The first two lines hold in every metric space, and the fourth follows from the third there. The third fails for x + 1/x on the complete space x >= 1 from 1, where the steps are 1, 1/2, 2/5 and the walk does not converge."
+- name: stop
+  title: When may one stop?
+  show: 2
+  place: after "however it was found"
+  note: '*An answer can vouch for itself.* One more step tells you how large the error can be, if you know $q$. Without $q$ a
+    short step tells you nothing, as the second question shows.'
+  items:
+  - id: dev.ana.contract.banach.repeating-a-step/vouch
+    marks: {purpose: error-from-one-step, capability: apply, about: [ana.contract.banach.proof-by-almost-fixed-points], needs: [], world: real line, load: 1, belief: The error is at most the length of the next step.}
+    form: numbers
+    question: 'A contraction with $q = \tfrac34$ moves the point $y$ by $2$. The fixed point is $p$.'
+    rows: ['$d(y, p)$ is at most']
+    answer: [8]
+    explanation: '$\frac{2}{1 - 3/4} = 8$. The error may be four times the step. This happens: $T(x) = \tfrac34x$ moves $8$ to $6$, by $2$, and the fixed point is $0$.'
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/RepeatingAStep.lean
+      declaration: Arche.Drills.Items.RepeatingAStep.vouch
+      scope: "In every metric space the distance to the fixed point is at most the step divided by 1 - q, which is 8 here. 3x/4 at the point 8 attains it, so no smaller number is right."
+  - id: dev.ana.contract.banach.repeating-a-step/tiny-step
+    marks: {purpose: error-from-one-step, capability: explain, about: [ana.contract.banach.proof-by-almost-fixed-points], needs: [], world: real line, load: 2, belief: If one more step changes little then the solution is near.}
+    form: yesno
+    question: '$T$ is a contraction of the real line, but nobody has told you $q$. It moves $y$ by less than $\tfrac1{1000}$. Can you be sure that the fixed point is less than $1$ away from $y$?'
+    answer: false
+    explanation: 'Take $T(x) = (1 - \tfrac1{10000})\,x$ and $y = 2$. It moves $2$ by $\tfrac2{10000}$, and the fixed point $0$ is at the distance $2$. When $q$ is near $1$, the factor $\frac1{1-q}$ is large.'
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/RepeatingAStep.lean
+      declaration: Arche.Drills.Items.RepeatingAStep.tiny_step
+      scope: "The conclusion fails for the contraction (1 - 1/10000)x at y = 2, which moves y by 2/10000 while its only fixed point 0 is at the distance 2. 1/(1 - q) grows beyond every bound as q approaches 1 from below."
+- name: beyond
+  title: Beyond the numbers
+  show: 2
+  place: after "determine what follows"
+  note: '*What was used?* The first question carries the walk into a space of functions. The second asks for a hypothesis
+    you may have added without being told.'
+  items:
+  - id: dev.ana.contract.banach.repeating-a-step/next-function
+    marks: {purpose: a-walk-of-functions, capability: apply, about: [ana.contract.banach, ana.contract.picard], needs: [], world: functions, load: 2, belief: The walk must begin at a good guess.}
+    form: choice
+    question: 'With $(Tf)(t) = 1 + \int_0^t f(s)\,ds$, begin at the function $0$ instead of $1$. Which functions come next, and where does this walk end for $0 \le t \le \tfrac12$?'
+    options: ['$1$, then $1 + t$, and it ends at the same function as before', '$1$, then $1 + t$, but it ends at a different function', '$0$ again, since the integral of $0$ is $0$', '$t$, then $\tfrac12t^2$, and it ends at $0$']
+    notes: ['', 'How many fixed points can $T$ have?', 'Do not forget the $1$ in front.', 'Do not forget the $1$ in front.']
+    answer: 0
+    explanation: 'The first step gives $1 + 0 = 1$, and from there on it is the walk of the text, one step late. It could not end anywhere else: a contraction has only one fixed point, and every walk leads to it.'
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/RepeatingAStep.lean
+      declaration: Arche.Drills.Items.RepeatingAStep.next_function
+      scope: "On the continuous functions on [0, 1/2], with the largest gap as distance, the step is a contraction with factor 1/2. From the function 0 it gives 1 and then 1 + t, the walk from 1 one step late. Every walk converges to the only fixed point, the exponential function. Each other option is refuted."
+  - id: dev.ana.contract.banach.repeating-a-step/must-be-continuous
+    marks: {purpose: every-second-step, capability: explain, about: [ana.contract.power], needs: [], world: real line, load: 3, belief: A map whose repetition converges is continuous.}
+    form: yesno
+    question: 'Let $T$ map the real line to itself, and suppose that $T \circ T$ is a contraction. Must $T$ be continuous?'
+    answer: false
+    explanation: 'Let $T(x) = 0$ if $x$ is a fraction, and $T(x) = 1$ if not. Then $T(T(x)) = 0$ for every $x$, a contraction with $q = 0$. But $T$ is continuous nowhere. All the same it has exactly one fixed point, $0$.'
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/RepeatingAStep.lean
+      declaration: Arche.Drills.Items.RepeatingAStep.must_be_continuous
+      scope: "The map that is 0 at the fractions and 1 elsewhere is continuous at no point, applied twice it is constantly 0, and so a contraction with factor 0, and its only fixed point is 0."

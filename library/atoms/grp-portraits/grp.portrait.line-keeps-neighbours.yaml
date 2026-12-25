@@ -1,0 +1,27 @@
+id: grp.portrait.line-keeps-neighbours
+kind: statement
+cluster: grp-portraits
+status: draft
+title: The infinite polygon keeps its neighbours
+gist: On the whole numbers every relabelling for the group of shifts and reflections is already in the group, and
+  up to conjugation in the group there is one more automorphism, which exchanges the whole numbers with the places
+  halfway between them.
+body: |-
+  Let $D_\infty$ be the group of the maps $x\mapsto\pm x+b$ with $b\in\mathbb Z$ ([[grp.zoo.infinite-dihedral]]), as permutations of $\mathbb Z$.
+
+  (a) A permutation $\pi$ of $\mathbb Z$ with $\pi D_\infty\pi^{-1}=D_\infty$ lies in $D_\infty$. So a relabelling carries neighbours $x,x+1$ to neighbours.
+
+  (b) Let $T$ be the group of the maps $x\mapsto\pm x+c$ of the real line with $2c\in\mathbb Z$. For every $t\in T$ the map $g\mapsto tgt^{-1}$ is an automorphism of $D_\infty$, where the elements of $D_\infty$ are extended to the real line by the same formulas. In this way $T$ is isomorphic to $\mathrm{Aut}(D_\infty)$.
+
+  (c) The automorphism given by $t\colon x\mapsto\pm x+c$ is visible on $\mathbb Z$ if and only if $c\in\mathbb Z$, and then it is inner. The automorphism given by $x\mapsto x+\frac12$ is not visible. It carries the reflection at $0$ to the reflection at $\frac12$, which fixes no whole number.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: grp.zoo.infinite-dihedral
+  capability: read
+  reason: The group of the maps $x\mapsto\pm x+b$ on the integers.
+- atom: grp.portrait.relabelling
+  capability: read
+  reason: Relabellings and visible automorphisms are determined here for the integer line.

@@ -71,22 +71,23 @@
     written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
 - id: m5
   place: '''A power series is an average'''
-  claim: >
-    Let the sum of the complex a_n have the value s, s_n the partial sums. For 0 <= x < 1, f(x) = sum a_n x^n = (1 - x)
-    sum s_n x^n, both sums converging absolutely; the weights (1-x) x^n are >= 0, add up to 1, and each tends to 0 for x
-    to 1; f(x) tends to s for x to 1 from below, derived from claim 3. The same along a radius: if sum c_n z^n has the value
-    s, then sum c_n (xz)^n tends to s.
+  claim: >-
+    Let the sum of the complex a_n have the value s, s_n the partial sums. For 0 <= x < 1, f(x) = sum a_n x^n = (1 - x) sum s_n x^n, both sums converging
+    absolutely; the weights (1-x) x^n are >= 0, add up to 1, and each tends to 0 for x to 1; f(x) tends to s for x to 1 from below, derived from claim 3.
+    The same along a radius: if sum c_n z^n has the value s, then sum c_n (xz)^n tends to s. The formula f(x) = (1 - x) sum s_n x^n, with both sums converging
+    absolutely, holds also if the partial sums s_n are only bounded. For the lamp, s = 1, 0, 1, 0, ..., the average with the weights (1-x) x^n is 1/(1+x)
+    for 0 <= x < 1, and it tends to 1/2 for x to 1 from below.
   lean:
     path: lean/Arche/Developments/FadingWeights/Claim5.lean
     declaration: Arche.Developments.FadingWeights.Claim5.certificate
-    scope: 'All parts, by the argument of the text: the theorem on fading weights is proved in the file and applied to the
-      weights (1 - x) x^n along every sequence of numbers x that goes to 1. Both sums converge absolutely, also along the
-      radius to a point z, for complex coefficients.'
+    scope: 'All parts, by the argument of the text: the theorem on fading weights is proved in the file and applied to the weights (1 - x) x^n along every
+      sequence of numbers x that goes to 1. Both sums converge absolutely, also along the radius to a point z, for complex coefficients. For every sequence
+      of complex terms with bounded partial sums the formula and the absolute convergence of both sums are proved, too, and the average of the lamp is computed.'
     status: certified
     axioms:
-    - propext
-    - Classical.choice
-    - Quot.sound
+      - propext
+      - Classical.choice
+      - Quot.sound
     written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
 - id: m6
   place: '''What the border gets from inside'''
@@ -161,4 +162,21 @@
     - propext
     - Classical.choice
     - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m10
+  place: '''A power series is an average'', the last remark, on other fading weights'
+  claim: >-
+    Fading weights need not agree on the lamp 1, 0, 1, 0, ... (the partial sums of 1 - 1 + 1 - ...). The weights w(n,k) = 1/(n+1) for k = 0, 2, ..., 2n
+    and 0 otherwise are >= 0, add up to 1 for every n, and tend to 0 for every k; every average of the lamp with them is 1, so the averages tend to 1 and
+    not to 1/2.
+  lean:
+    path: lean/Arche/Developments/FadingWeights/Claim10.lean
+    declaration: Arche.Developments.FadingWeights.Claim10.certificate
+    scope: All parts of the claim. Places are numbered from 0. 'Counts only the steps at which the lamp is on' is read as equal weights on the first n +
+      1 even places. That the equal weights and the weights (1-x) x^n give 1/2 is in the certificates of m1 and m5.
+    status: certified
+    axioms:
+      - propext
+      - Classical.choice
+      - Quot.sound
     written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer

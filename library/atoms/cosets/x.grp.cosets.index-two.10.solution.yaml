@@ -9,7 +9,7 @@ body: |-
 
   The three factors on the left lie in $Q$: $(gq)^2$ and $(g^{-1})^2$ are squares, and $q^{-1} \in Q$. So $g q g^{-1} \in Q$, which is condition 2 of [[grp.cosets.normal-subgroup]].
 
-  (b) A subgroup $H$ of index $2$ contains every square ([[grp.cosets.index-two-contains-squares]]), so it is normal by (a). This is not circular if the theorem on squares is proved by Proof C ([[grp.cosets.index-two-contains-squares.proof-powers-land]]), which uses only [[grp.cosets.power-lands-in-finite-index]], or by Proof A, which uses the parity rule; neither uses normality. Proof B of that theorem uses the quotient $G/H$, which needs normality, and could not be used here.
+  (b) A subgroup $H$ of index $2$ contains every square ([[grp.cosets.index-two-contains-squares]]), so it is normal by (a). This is not circular if the theorem on squares is proved by the finite-index proof ([[grp.cosets.index-two-contains-squares.proof-powers-land]]), which uses only [[grp.cosets.power-lands-in-finite-index]], or by the factor-counting proof, which uses the parity rule; neither uses normality. The order-2 quotient proof of that theorem uses the quotient $G/H$, which needs normality, and could not be used here.
 
   (c) No. In $C_3 = \lbrace e, c, c^2 \rbrace$ the trivial subgroup is normal, but $c = (c^2)^2$ is a square and is not in it. A normal subgroup $N$ contains every square exactly when every element of $G/N$ squares to the identity, since $(gN)^2 = g^2 N$.
 source:
@@ -33,7 +33,7 @@ annotations:
   - '[[tech.ask-for-the-converse]], in (c): the converse of (a) is tested on the smallest group where
     it could fail and refuted.'
   related_uses:
-  - The identity in (a) is a relative of the one in Proof C of the theorem on squares, $a^2 (a^{-1} b)^2
+  - The identity in (a) is a relative of the one in the finite-index proof of the theorem on squares, $a^2 (a^{-1} b)^2
     b^{-2} = a b a^{-1} b^{-1}$. A subgroup containing every square is the starting point of Exercise
     20, and the same kind of rewriting proves [[grp.cosets.quotient-inherits]] (a quotient is abelian
     when the subgroup contains every $a b a^{-1} b^{-1}$).

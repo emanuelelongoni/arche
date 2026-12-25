@@ -3,7 +3,7 @@ kind: proof
 cluster: pgroups
 status: draft
 body: |-
-  **Proof A of the classification (every such group is on the list): let an outside element act, then correct it.**
+  **Proof of the classification (every such group is on the list): let an outside element act, then correct it.**
 
   *Idea.* Take a generator $x$ of the cyclic subgroup and any $y_0$ outside it, with data $(r, s)$. The theorem on units leaves one kind of $r$ for odd $p$ and three for $p = 2$. Replacing $y_0$ by a power changes $r$; replacing it by $x^c y_0$ changes $s$ by $c\sigma$. In every case except $r = -1$ this is enough to reach $s = 0$.
 
@@ -17,7 +17,7 @@ body: |-
 
   since $2(n-2) \ge n - 1$ and $jk\,p^{n-2} \equiv p^{n-2} \pmod{p^{n-1}}$. Write the data of $(x, y_1)$ as $(r_1, s_1)$ with $r_1 = 1 + p^{n-2}$.
 
-  Step 2 (the $p$-th power). Admissibility gives $s_1 (r_1 - 1) = s_1 p^{n-2} \equiv 0 \pmod{p^{n-1}}$, so $p$ divides $s_1$; write $s_1 = pt$. As in Proof B of [[grp.pgroups.modular-group-properties]], $\sigma = 1 + r_1 + \cdots + r_1^{p-1} \equiv p \pmod{p^{n-1}}$, because $p$ is odd. So for every integer $c$
+  Step 2 (the $p$-th power). Admissibility gives $s_1 (r_1 - 1) = s_1 p^{n-2} \equiv 0 \pmod{p^{n-1}}$, so $p$ divides $s_1$; write $s_1 = pt$. As in the geometric-series proof of [[grp.pgroups.modular-group-properties]], $\sigma = 1 + r_1 + \cdots + r_1^{p-1} \equiv p \pmod{p^{n-1}}$, because $p$ is odd. So for every integer $c$
 
   $$(x^c y_1)^p = x^{c\sigma + s_1} = x^{p(c + t)} .$$
 

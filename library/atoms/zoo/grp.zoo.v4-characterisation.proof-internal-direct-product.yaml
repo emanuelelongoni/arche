@@ -3,11 +3,11 @@ kind: proof
 cluster: zoo
 status: draft
 body: |-
-  **Proof B of the characterisation: split $G$ as a product of two subgroups of order $2$.**
+  **Proof of the characterisation: split $G$ as a product of two subgroups of order $2$.**
 
   *Idea.* A group of exponent $2$ is abelian, and two different subgroups of order $2$ of an abelian group of order $4$ are the factors of an internal direct product.
 
-  Let $G$ have order $4$ and no element of order $4$. As in Proof A, Lagrange's theorem gives $g^2 = e$ for every $g \in G$, and then $G$ is abelian by [[grp.foundations.exponent-two-abelian]]. Choose $x \ne e$ and $y \notin \lbrace e, x \rbrace$, and put $H = \langle x \rangle = \lbrace e, x \rbrace$ and $L = \langle y \rangle = \lbrace e, y \rbrace$. Both are normal, since $G$ is abelian. Their intersection is $\lbrace e \rbrace$, since $y \ne x$. By the product formula ([[grp.cosets.product-formula]]) the set $HL$ has $|H||L| / |H \cap L| = 4$ elements, so $HL = G$. By [[grp.products.internal-direct-product]], $G \cong H \times L \cong C_2 \times C_2 = V_4$. The consequence follows as at the end of Proof A. $\blacksquare$
+  Let $G$ have order $4$ and no element of order $4$. As in the table proof, Lagrange's theorem gives $g^2 = e$ for every $g \in G$, and then $G$ is abelian by [[grp.foundations.exponent-two-abelian]]. Choose $x \ne e$ and $y \notin \lbrace e, x \rbrace$, and put $H = \langle x \rangle = \lbrace e, x \rbrace$ and $L = \langle y \rangle = \lbrace e, y \rbrace$. Both are normal, since $G$ is abelian. Their intersection is $\lbrace e \rbrace$, since $y \ne x$. By the product formula ([[grp.cosets.product-formula]]) the set $HL$ has $|H||L| / |H \cap L| = 4$ elements, so $HL = G$. By [[grp.products.internal-direct-product]], $G \cong H \times L \cong C_2 \times C_2 = V_4$. The consequence follows as at the end of the table proof. $\blacksquare$
 source:
   path: lessons/groups/zoo/02-klein-four-and-elementary-abelian.md
   first: 239

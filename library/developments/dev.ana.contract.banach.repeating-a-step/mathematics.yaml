@@ -74,3 +74,19 @@
     status: certified
     axioms: [propext, Classical.choice, Quot.sound]
     written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m7
+  place: The section 'Points that are not numbers', the last sentence
+  claim: >-
+    Let F(u) = 2 sqrt|u - 1|. There is no number L with |F(u) - F(v)| <= L |u - v| for all real u and v. The functions f(t) = 1 and f(t) = 1 + t^2 both
+    have f(0) = 1 and f'(t) = F(f(t)) for all t >= 0, and they differ at every t > 0.
+  lean:
+    path: lean/Arche/Developments/RepeatingAStep/Claim7.lean
+    declaration: Arche.Developments.RepeatingAStep.Claim7.certificate
+    scope: All parts of the claim, for all t >= 0 with the slope at 0 taken from the right. For t < 0 the function 1 + t^2 does not follow the law; the
+      reading takes 0 <= t <= 1/2. That there are further solutions is not said.
+    status: certified
+    axioms:
+      - propext
+      - Classical.choice
+      - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer

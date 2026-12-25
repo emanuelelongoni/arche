@@ -103,22 +103,23 @@
     written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
 - id: m7
   place: Problem 'When may one exchange a slope and a limit?'
-  claim: >
-    Let V be the functions on [0,1] with a continuous derivative (one-sided at the ends), ||f||_1 = max|f| + max|f'|. |f'(1)|
-    <= ||f||_1. If f_n in V, f_n -> f and f_n' -> g uniformly, then f has the derivative g. If the f_n' converge uniformly
-    to g and f_n(c) converges for one c in [0,1], then f_n converges uniformly to some f in V with f' = g. V with ||.||_1
-    is complete. The functions (1/n) sin(n^2 x) converge uniformly to 0 on [0,1] and their derivatives at 0 are n.
+  claim: >-
+    Let V be the functions on [0,1] with a continuous derivative (one-sided at the ends), ||f||_1 = max|f| + max|f'|. |f'(1)| <= ||f||_1. If f_n in V, f_n
+    -> f and f_n' -> g uniformly, then f has the derivative g. If the f_n' converge uniformly to g and f_n(c) converges for one c in [0,1], then f_n converges
+    uniformly to some f in V with f' = g. V with ||.||_1 is complete. The functions (1/n) sin(n^2 x) converge uniformly to 0 on [0,1] and their derivatives
+    at 0 are n. That the derivatives converge uniformly is not necessary: the functions log(1 + n^2 x^2)/(2n) converge uniformly to 0 on [0,1], and their
+    derivatives nx/(1 + n^2 x^2) converge to 0 at every point, but not uniformly, for at 1/n they are 1/2.
   lean:
     path: lean/Arche/Developments/HairsBreadth/Claim7.lean
     declaration: Arche.Developments.HairsBreadth.Claim7.certificate
-    scope: 'All parts of the claim, with one-sided derivatives at the ends. As in the text, the proof uses f(x) = f(0) +
-      the integral of f'' from 0 to x. Also proved: the length is a norm, and the derivatives of (1/n) sin(n^2 x) do not
-      converge uniformly on [0,1].'
+    scope: 'All parts of the claim, with one-sided derivatives at the ends. As in the text, the proof uses f(x) = f(0) + the integral of f'' from 0 to x.
+      Also proved: the length is a norm, and the derivatives of (1/n) sin(n^2 x) do not converge uniformly on [0,1]. For the last example it is proved that
+      the derivatives are continuous, that they converge to 0 at every real number, and that they converge uniformly on [0,1] to no function.'
     status: certified
     axioms:
-    - propext
-    - Classical.choice
-    - Quot.sound
+      - propext
+      - Classical.choice
+      - Quot.sound
     written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
 - id: m8
   place: Problem 'Integrate again and again'

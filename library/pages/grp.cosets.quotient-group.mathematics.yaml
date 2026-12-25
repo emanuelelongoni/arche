@@ -1,0 +1,102 @@
+# What the page states in its own words and no atom was found to hold, with its certificates (R16).
+- id: halve
+  place: the opening and its question
+  claim: If x and x′ are real numbers that differ by an integer, then 2x and 2x′ differ by an integer. The halves of the
+    numbers 1/4 + m, m an integer, lie in exactly two cosets of ℤ, those of 1/8 and 5/8, which differ by 1/2. The sum of
+    the cosets of 1/2 and 3/4 is the coset of 1/4.
+  lean:
+    status: certified
+    path: lean/Arche/Drills/Claims/QuotientGroup.lean
+    declaration: Arche.Drills.Claims.QuotientGroup.halve
+    scope: The whole claim, with ℝ/ℤ as the quotient of the additive group ℝ by the multiples of 1.
+- id: table
+  place: first table
+  claim: 'Up to isomorphism: ℝ/ℤ is the group of complex numbers of absolute value 1; ℤ/12ℤ is the group of residues modulo
+    12; for n ≥ 1 the invertible real n × n matrices modulo those of determinant 1 are the nonzero reals under multiplication,
+    by the determinant; the functions on ℝ with a continuous derivative modulo the constants are the continuous functions
+    under addition, by the derivative; for n ≥ 2 the permutations of n things modulo the even ones are {1, −1}, by the sign;
+    the symmetries of the square modulo the rotations are {1, −1}.'
+  lean:
+    status: certified
+    path: lean/Arche/Drills/Claims/QuotientGroup.lean
+    declaration: Arche.Drills.Claims.QuotientGroup.table
+    scope: 'The whole claim, line by line: each line has an isomorphism from the quotient, with a formula for where it sends
+      each coset (exp(2πix), the residue, the determinant, the derivative, the sign, the side that is up). The group of
+      the square is `DihedralGroup 4`; that these are the moves of the square is proved in `Arche.Drills.Claims.NormalSubgroup.square`,
+      not here.'
+- id: three-moves
+  place: how one works with it
+  claim: Let N be normal in G. The cosets aN and bN commute exactly when aba⁻¹b⁻¹ lies in N. If a homomorphism f on G sends
+    each element of N to e, then f(an) = f(a) for all a in G and n in N. Doubling sends ℤ into ℤ, and halving does not.
+  lean:
+    status: certified
+    path: lean/Arche/Drills/Claims/QuotientGroup.lean
+    declaration: Arche.Drills.Claims.QuotientGroup.three_moves
+    scope: 'The whole claim. The first two sentences are for every group and every normal subgroup, finite or not; “halving
+      does not” is read as: some integer has a half that is not an integer.'
+- id: tile
+  place: how one works with it
+  claim: In the group of the square the flips form one coset of the subgroup N of the rotations, and the product of any
+    two flips lies in N. Let H = {e, s} for a flip s and r a quarter turn. Then e and s lie in the coset H, er lies in rH,
+    sr = r⁻¹s lies in r⁻¹H, and rH ≠ r⁻¹H.
+  lean:
+    status: certified
+    path: lean/Arche/Drills/Claims/QuotientGroup.lean
+    declaration: Arche.Drills.Claims.QuotientGroup.tile
+    scope: The whole claim, for every flip s and for both quarter turns r. It is also proved that the products of two flips
+      make up all of N. The group of the square is `DihedralGroup 4`; that these are the moves of the square is proved in
+      `Arche.Drills.Claims.NormalSubgroup.square`, not here.
+- id: forced
+  place: the claim
+  claim: 'Let π : G → Q be a homomorphism onto a group Q with kernel N. Then N is normal, and there is exactly one map φ
+    : G/N → Q with φ(gN) = π(g) for all g. It is an isomorphism.'
+  lean:
+    status: certified
+    path: lean/Arche/Drills/Claims/QuotientGroup.lean
+    declaration: Arche.Drills.Claims.QuotientGroup.forced
+    scope: 'The whole claim for every group G, every group Q and every homomorphism from G onto Q. That φ is an isomorphism
+      is stated as: it is a bijection and respects products.'
+- id: attempts
+  place: second table
+  claim: If a homomorphism on G sends each element of a subgroup H to e, it sends the smallest normal subgroup containing
+    H to e. In S₃ the smallest normal subgroup that contains (1 2) is everything. Every coset of ℤ in ℝ has exactly one
+    member x with 0 ≤ x < 1, and 1/2 + 3/4 is not one of these numbers. In ℝ only 0 gives 0 when doubled, and in ℝ/ℤ the
+    coset of 1/2, which is not 0, gives 0 when doubled.
+  lean:
+    status: certified
+    path: lean/Arche/Drills/Claims/QuotientGroup.lean
+    declaration: Arche.Drills.Claims.QuotientGroup.attempts
+    scope: The whole claim. The first sentence is for every homomorphism between any two groups. In S₃ the three things
+      are numbered 0, 1, 2, so that (1 2) is the exchange of the first two.
+- id: no-half
+  place: first problem
+  claim: 'Every element of ℝ/ℤ is the double of exactly two elements. There is no homomorphism h : ℝ/ℤ → ℝ/ℤ with h(x) +
+    h(x) = x for every x.'
+  lean:
+    status: certified
+    path: lean/Arche/Drills/Claims/QuotientGroup.lean
+    declaration: Arche.Drills.Claims.QuotientGroup.no_half
+    scope: 'The whole claim: for each element the two different elements are given whose double it is, and no homomorphism
+      from ℝ/ℤ to itself has the property.'
+- id: fractions
+  place: second problem
+  claim: The element x + ℤ of ℝ/ℤ has finite order exactly when x is rational. These elements form a subgroup T, and in
+    (ℝ/ℤ)/T only the identity has finite order. In every abelian group A the elements of finite order form a subgroup T,
+    and in A/T only the identity has finite order.
+  lean:
+    status: certified
+    path: lean/Arche/Drills/Claims/QuotientGroup.lean
+    declaration: Arche.Drills.Claims.QuotientGroup.fractions
+    scope: The whole claim, for ℝ/ℤ and for every abelian group. That the subgroup T of ℝ/ℤ is ℚ/ℤ follows from the first
+      sentence and is not stated as an isomorphism.
+- id: neighbours
+  place: the neighbours
+  claim: No subgroup of ℤ has exactly two elements. Both ℤ/4 and ℤ/2 × ℤ/2 have a subgroup with two elements and a quotient
+    with two elements, and they are not isomorphic. If g has finite order, the order of gN divides it. In ℤ/4 with N = {0,
+    2} the double of each element outside N is 2, and in ℤ/2 × ℤ/2 every double is 0.
+  lean:
+    status: certified
+    path: lean/Arche/Drills/Claims/QuotientGroup.lean
+    declaration: Arche.Drills.Claims.QuotientGroup.neighbours
+    scope: The whole claim. The subgroup {0, 2} of ℤ/4 is the one used for both sentences about it, and the order of gN
+      is treated for every group and every normal subgroup.

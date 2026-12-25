@@ -127,7 +127,7 @@ $$g = g \circ (f \circ h) = (g \circ f) \circ h = h .$$
 They have found the same map. And we may take any left inverse for $g$ and any right inverse for $h$. So as soon as there is one of each kind, there is only one of each kind, and all the freedom is gone.
 
 :::note
-*Nothing about maps.* The line uses only that brackets may be moved, and that the identity changes nothing. So it holds for everything that can be combined in this way, such as [shuffles, turns and hours](/read/dev.grp.foundations.units-of-a-monoid.undo). Such things will be studied later, under the name *group*.
+*Nothing about maps.* The line uses only that brackets may be moved, and that the identity changes nothing. So it holds for everything that can be combined in this way, such as [shuffles, turns and hours](/read/dev.grp.foundations.units-of-a-monoid.undo). Where, as with these three, every step can also be undone, one speaks of a *group*. Groups will be studied later.
 :::
 
 :::atom grp.order.one-sided-inverses | When a map can be undone
@@ -218,7 +218,7 @@ What would you take with you? Say it to yourself in a few words, and then compar
 - To find a map, write down where its values are forced. If two different values are forced at one place, there is no such map. If nothing is forced there, there may be many.
 - Say what the target is before you ask whether everything is reached.
 - When one map undoes $f$ on the left and another on the right, put all three in a row and move the brackets.
-- An argument that counts ends where the finite ends.
+- If an argument has counted, ask whether the sets were finite. For infinite ones its conclusion may be false.
 :::
 
 ## Problems

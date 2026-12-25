@@ -7,7 +7,7 @@ gist: What has to follow a word so that the product becomes the neutral element 
 body: |-
   *The argument*
 
-  *Step 1.* For words $u$ and $v$ we have $u^{-1}W=v^{-1}W$ if and only if $\pi(u)=\pi(v)$. A word $w$ is in $u^{-1}W$ if and only if $\pi(u)\pi(w)=1$, that is, $\pi(w)=\pi(u)^{-1}$. So equal values give equal futures. Since $S$ generates $G$, every element of $G$ is a product of elements of $S\cup S^{-1}$. So there is a word $w$ with $\pi(w)=\pi(u)^{-1}$. If the futures are equal, then $w\in v^{-1}W$, so $\pi(w)=\pi(v)^{-1}$, and $\pi(u)=\pi(v)$.
+  *Step 1.* For words $u$ and $v$ we have $u^{-1}W=v^{-1}W$ if and only if $\pi(u)=\pi(v)$. Here $u^{-1}W$ is the set of all words $w$ with $uw\in W$, while $\pi(u)^{-1}$ is the inverse in the group. A word $w$ is in $u^{-1}W$ if and only if $\pi(u)\pi(w)=1$, that is, $\pi(w)=\pi(u)^{-1}$. So equal values give equal futures. Since $S$ generates $G$, every element of $G$ is a product of elements of $S\cup S^{-1}$. So there is a word $w$ with $\pi(w)=\pi(u)^{-1}$. If the futures are equal, then $w\in v^{-1}W$, so $\pi(w)=\pi(v)^{-1}$, and $\pi(u)=\pi(v)$.
 
   *Step 2.* There are exactly as many futures as elements of $G$, so $W$ is regular if and only if $G$ is finite, and then the smallest automaton has $|G|$ states. The map $\pi$ is surjective, so by Step 1 the languages $u^{-1}W$ correspond to the elements of $G$. Now use [[logic.automata.myhill-nerode]]. $\blacksquare$
 

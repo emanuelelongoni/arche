@@ -15,11 +15,11 @@ body: |-
 
   *The language is again $D$*
 
-  Modulo $3$ we have $2\cdot2=1$, so $2^{-j}=2^j$. The digit $a_j$ has the weight $2^{n-1-j}=2^{n-1}2^j$ in $[u]$. So $[u]=2^{n-1}\langle u\rangle$ modulo $3$ for $n\ge1$, and both are divisible by $3$ or neither is.
+  Modulo $3$ we have $2^{2j}=4^j=1$. So the weight $2^{n-1-j}$ of the digit $a_j$ in $[u]$ is equal to $2^{n-1-j}2^{2j}=2^{n-1}2^j$. So $[u]=2^{n-1}\langle u\rangle$ modulo $3$ for $n\ge1$, and both are divisible by $3$ or neither is.
 
   *Three are enough*
 
-  A word $w$ leads from $(r,e)$ to an accepting state if and only if $r+e\langle w\rangle=0$. Since $e\cdot e=1$, this means $\langle w\rangle=-re$. The number $\langle w\rangle$ takes all three remainders. So two states $(r,e)$ and $(r',e')$ have the same future if and only if $re=r'e'$. The pairs $(0,1),(0,2)$, the pairs $(1,1),(2,2)$ and the pairs $(1,2),(2,1)$ can each be put together. This gives an automaton with three states. The three pairs have different futures, so every automaton for $D$ has at least three states.
+  A word $w$ leads from $(r,e)$ to an accepting state if and only if $r+e\langle w\rangle=0$. Since $e\cdot e=1$, this means $\langle w\rangle=-re$. The number $\langle w\rangle$ takes all three remainders. So two states $(r,e)$ and $(r',e')$ have the same future if and only if $re=r'e'$. The pairs $(0,1),(0,2)$, the pairs $(1,1),(2,2)$ and the pairs $(1,2),(2,1)$ can each be put together. This gives an automaton with three states. The three pairs have different futures, so every automaton for $D$ has at least three states. With $s=re$ the letter $a$ leads from $s$ to $2(s+a)$. If the names $1$ and $2$ are exchanged, this is the automaton of [[logic.finite.eg-divisible-by-three]].
 source:
   path: docs/proposals/levels/units/15-computation.yaml
   original: true

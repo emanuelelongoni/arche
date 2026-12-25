@@ -9,7 +9,7 @@ body: |-
 
   *The automaton*
 
-  If one more digit $a$ is read, the number $[u]$ becomes $[ua]=2[u]+a$. So the remainder of $[ua]$ modulo $3$ is determined by the remainder of $[u]$ and by $a$. The automaton has the states $0,1,2$, the initial state $0$, the only accepting state $0$, and
+  If one more digit $a$ is read, the number $[u]$ becomes $[ua]=2[u]+a$. So the remainder of $[ua]$ modulo $3$ is determined by the remainder of $[u]$ and by $a$. The automaton has the states $0,1,2$, the initial state $0$, the only accepting state $0$. Write $x\cdot a$ for the state after the digit $a$, which is not a product of numbers. The rule is
   $$x\cdot0=2x,\qquad x\cdot1=2x+1$$
   modulo $3$. So $0$ goes to $0$ and $1$, state $1$ goes to $2$ and $0$, and state $2$ goes to $1$ and $2$, for the letters $0$ and $1$. After reading $u$ the state is the remainder of $[u]$, and the automaton accepts exactly $D$. For example $10101$ leads through $1,2,2,1,0$, and indeed $[10101]=21$.
 

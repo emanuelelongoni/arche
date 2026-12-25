@@ -294,4 +294,5 @@ import Arche.Drills.Items.SyrupAndWater
 import Arche.Drills.Items.HalfOfGlass
 import Arche.Drills.Items.HairsBreadth
 import Arche.Drills.Items.OnePicture
+import Arche.Drills.Items.FreeRides
 import Arche.Drills.Items.ImpossibleBrooch

@@ -1,0 +1,32 @@
+id: nt.places.primitive.proof
+kind: proof
+cluster: nt-places
+status: draft
+title: Scale first, then pass to a limit
+gist: A nonzero solution can be multiplied until its largest coordinate is a unit, and a limit of vectors with a
+  unit in a fixed place has a unit there.
+body: |-
+  *The argument*
+
+  *Step 1.* A nonzero zero gives such $y$ for every $n$. Let $x\ne0$ and $f(x)=0$. Multiply $x$ by a power of $p$ so that the largest of the $|x_i|_p$ is $1$. This keeps $f(x)=0$, because $f$ is homogeneous. By [[nt.padic.inverse-limit]] there is $y\in\mathbb Z^k$ with $y_i\equiv x_i\pmod{p^n}$ for all $i$. Then $f(y)\equiv f(x)=0\pmod{p^n}$. If $|x_i|_p=1$, then $p$ does not divide $y_i$, since $n\ge1$.
+
+  *Step 2.* Such $y$ for all $n$ give a nonzero zero. Let $y^{(n)}$ be a solution modulo $p^n$ with a coordinate that is not divisible by $p$. For some $i$ this is the $i$-th coordinate for infinitely many $n$. Among these $n$ choose, by [[nt.padic.inverse-limit]] applied to one coordinate after the other, a subsequence for which $y^{(n)}$ converges to some $x\in\mathbb Z_p^k$. As $|y^{(n)}_i|_p=1$ for all these $n$, we have $|x_i|_p=1$, and $x\ne0$. Polynomials are continuous, so $f(x)$ is the limit of $f(y^{(n)})$, which is $0$. $\blacksquare$
+source:
+  path: docs/proposals/levels/designs/hasse.yaml
+  original: true
+references: []
+proves: nt.places.primitive
+requires:
+- atom: nt.padic.inverse-limit
+  capability: apply
+  reason: Integers approximate p-adic integers, and every sequence of p-adic integers has a convergent subsequence.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: A nonzero zero gives such $y$ for every $n$.
+  title: From a zero to remainders
+- id: s2
+  output: Such $y$ for all $n$ give a nonzero zero.
+  title: From remainders to a zero

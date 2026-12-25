@@ -1,0 +1,49 @@
+id: x.top.choices.impossible-figure.solution
+kind: solution
+cluster: top-choices
+status: draft
+title: A class with constant factors, and none with continuous ones
+gist: The factors on the overlaps are a cocycle. With constant corrections its class can be different from one,
+  with continuous corrections it never is.
+body: |-
+  *The answer*
+
+  (b) If all three factors are greater than $1$, their product is not $1$, and the figure is not a picture of one solid object with these corners. (c) One can bend the bars, or cut one of them open.
+
+  *The argument*
+
+  *Step 1.* The enlarged distances $\lambda_ir_i$ and $\lambda_jr_j=\lambda_jd_{ij}r_i$ agree on $P_i\cap P_j$ if and only if $\lambda_i=\lambda_jd_{ij}$. This is (a). In the language of covers the numbers $d_{ij}$ are a cocycle with values in the sheaf of locally constant positive functions, with multiplication, since $d_{ij}d_{jk}=d_{ik}$ wherever three pieces meet. The question is whether it is a coboundary. With $b_i=\frac1{\lambda_i}$ the condition is $d_{ij}=\frac{b_j}{b_i}$.
+
+  *Step 2.* For three pieces the condition is $d_{12}d_{23}d_{31}=1$. If the $\lambda_i$ exist, the product is $\frac{\lambda_1}{\lambda_2}\cdot\frac{\lambda_2}{\lambda_3}\cdot\frac{\lambda_3}{\lambda_1}=1$. Conversely let $\lambda_1=1$, $\lambda_2=\frac1{d_{12}}$ and $\lambda_3=\frac1{d_{12}d_{23}}$. Then the conditions for the pairs $1,2$ and $2,3$ hold, and $\frac{\lambda_3}{\lambda_1}=\frac1{d_{12}d_{23}}=d_{31}$. If all three numbers are greater than $1$, so is their product. So no enlargements make the three corners fit, although each of them is possible, and any two of them fit together.
+
+  *Step 3.* With continuous factors the distances can be made equal to $1$: take $\lambda_i=\frac1{r_i}$. So all pieces are pictures of one surface, namely of a part of the sphere around the eye with the drawing on it. A model of the impossible triangle needs less. Leave two corners as they are and let the third bar bend along the lines of sight, so that seen from the eye it looks straight. Or cut the triangle open at one place, where the two ends lie one behind the other. From the eye they seem to touch. In the language of covers the first way uses continuous factors, for which every class is trivial, and the second changes the space, since the pieces $1$ and $3$ no longer have to agree. $\blacksquare$
+source:
+  path: docs/proposals/levels/designs/sheaves.yaml
+  original: true
+references: []
+solves: x.top.choices.impossible-figure
+requires:
+- atom: top.sheaves.cech
+  capability: apply
+  reason: It names the group in which the obstruction lives.
+- atom: top.sheaves.partition
+  capability: compare
+  reason: It gives the corrections in the general case. Here one can write them down.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The enlarged distances $\lambda_ir_i$ and $\lambda_jr_j=\lambda_jd_{ij}r_i$ agree on $P_i\cap P_j$ if
+    and only if $\lambda_i=\lambda_jd_{ij}$.
+  title: Enlarging
+- id: s2
+  output: For three pieces the condition is $d_{12}d_{23}d_{31}=1$.
+  title: Three pieces
+  after:
+  - s1
+- id: s3
+  output: 'With continuous factors the distances can be made equal to $1$: take $\lambda_i=\frac1{r_i}$.'
+  title: Deforming

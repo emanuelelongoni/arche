@@ -1,0 +1,26 @@
+id: nt.places.quartic-symbol
+kind: statement
+cluster: nt-places
+status: draft
+title: One sign says why it fails
+gist: At every place except 17 the number y of a local solution has the symbol 1 with 17, and at 17 it always has
+  the symbol -1.
+body: |-
+  Let $v$ be a place, and let $x,y,z\in\mathbb Q_v$, not all $0$, satisfy $2y^2=x^4-17z^4$ and $y\ne0$. Then
+  $$(y,17)_v=\begin{cases}1&\text{for }v\ne17,\\-1&\text{for }v=17.\end{cases}$$
+  So the product of these signs over all places is $-1$, whatever solutions one takes. For a rational number $y\ne0$ the product of the $(y,17)_v$ is $1$. This shows again that there is no rational solution.
+source:
+  path: docs/proposals/levels/designs/hasse.yaml
+  original: true
+references: []
+requires:
+- atom: nt.places.quartic
+  capability: read
+  reason: The statement is about the solutions of that equation at the single places.
+- atom: nt.quadratic.symbol
+  capability: read
+  reason: It defines the symbol.
+relations:
+- relation: same-idea-as
+  target: nt.places.quartic
+  reason: It gives a reason why there is no rational solution.

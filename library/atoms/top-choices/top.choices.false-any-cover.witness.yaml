@@ -1,0 +1,48 @@
+id: top.choices.false-any-cover.witness
+kind: witness
+cluster: top-choices
+status: draft
+title: The circle covered by one, two and three sets
+gist: One set sees nothing. Two arcs see the hole, but only because their overlap has two parts.
+body: |-
+  *The answer*
+
+  Let $X$ be the circle. For the cover by the single set $X$ the group is $0$. For a cover by two open arcs whose intersection consists of two disjoint open arcs it is $\mathbb Z$. An open interval covered by two open intervals that overlap has the same pattern as these two arcs, but the group is $0$. So both parts of the claim are false.
+
+  *The argument*
+
+  *Step 1.* For one set the group is $0$. A cochain of degree $1$ has only the entry $f_{11}$, which is $0$ by the definition of a cochain.
+
+  *Step 2.* For the two arcs $U_1$, $U_2$ the group is $\mathbb Z$. A cochain is given by $f_{12}\in\mathbb Z_X(U_1\cap U_2)$. The intersection has two connected parts, so $f_{12}$ is a pair $(a,b)$ of integers. There are no three different indices, so every cochain is a cocycle. The arcs are connected, so $g_1$ and $g_2$ are constants, and the coboundaries are the pairs $(g_2-g_1,\,g_2-g_1)$. So $(a,b)\mapsto a-b$ induces an isomorphism from the group to $\mathbb Z$.
+
+  *Step 3.* For two overlapping intervals the group is $0$. The intersection is an interval. So $f_{12}$ is one integer $a$, and it is the coboundary of $g_1=0$, $g_2=a$.
+
+  *What is true*
+
+  The group for a finer cover contains that of the coarser one, by [[top.choices.refine]]. If all sets of the cover and all their intersections are connected or empty, the pattern alone decides, by [[top.sheaves.nerve]].
+source:
+  path: docs/proposals/levels/designs/sheaves.yaml
+  original: true
+references: []
+refutes: top.choices.false-any-cover
+requires:
+- atom: top.sheaves.cech
+  capability: apply
+  reason: The three groups are computed from the definition.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+- id: what-is-true
+  title: What is true
+steps:
+- id: s1
+  output: For one set the group is $0$.
+  title: One set
+- id: s2
+  output: For the two arcs $U_1$, $U_2$ the group is $\mathbb Z$.
+  title: Two arcs
+- id: s3
+  output: For two overlapping intervals the group is $0$.
+  title: Two arcs of an interval

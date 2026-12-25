@@ -1,0 +1,32 @@
+id: x.nt.places.one-place
+kind: problem
+cluster: nt-places
+status: draft
+title: Failing at one place only
+gist: With three variables the places at which an equation fails come in pairs. With four variables this is no longer
+  so.
+body: |-
+  (a) Show that the equation $x^2+y^2=3z^2$ fails at exactly two places, and find them.
+
+  (b) At which places does $x^2+y^2+z^2=7w^2$ fail?
+
+  (c) Is there an equation $z^2=ax^2+by^2$ with rational $a,b\ne0$ that fails only at $3$?
+source:
+  path: docs/proposals/levels/designs/hasse.yaml
+  original: true
+references: []
+requires:
+- atom: nt.places.everywhere
+  capability: read
+  reason: It says what failing at a place means.
+- atom: nt.quadratic.product
+  capability: read
+  reason: It is needed in the first part.
+exercises:
+- atom: nt.quadratic.product
+  capability: apply
+- atom: nt.padic.squares
+  capability: apply
+cue: unnamed
+difficulty:
+- idea

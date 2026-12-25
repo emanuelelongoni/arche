@@ -1,0 +1,44 @@
+id: top.choices.continuous-section.proof
+kind: proof
+cluster: top-choices
+status: draft
+title: The error cannot move
+gist: The error of a section is a continuous function with values in a discrete set, so it stays what it is at the
+  identity.
+body: |-
+  *The argument*
+
+  *Step 1.* Fix $y\in Q$. The function $c(x)=s(x)\,s(y)\,s(xy)^{-1}$ is continuous on $Q$ and has its values in $N$. It is continuous, because $s$, multiplication by $y$, products and inverses are. And $p(c(x))=x\,y\,(xy)^{-1}=1$.
+
+  *Step 2.* It is constant with the value $1$. Since $N$ is discrete, the set $\{x\in Q:c(x)=1\}$ is open, and so is the set where $c(x)\ne1$. They are disjoint, and their union is $Q$. The first contains $1$, because $c(1)=s(1)\,s(y)\,s(y)^{-1}=1$. As $Q$ is connected, the second is empty. So $s(x)\,s(y)=s(xy)$ for all $x$, and $y$ was arbitrary. $\blacksquare$
+source:
+  path: docs/proposals/levels/designs/sheaves.yaml
+  original: true
+references: []
+proves: top.choices.continuous-section
+requires:
+- atom: top.groups.definition
+  capability: apply
+  reason: Products and inverses of continuous functions are continuous.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Fix $y\in Q$.
+  title: The error for a fixed second factor
+- id: s2
+  output: It is constant with the value $1$.
+  title: It is constant
+  after:
+  - s1
+hypotheses:
+- hypothesis: $N$ is discrete.
+  used_in:
+  - s2
+- hypothesis: $Q$ is connected.
+  used_in:
+  - s2
+- hypothesis: $s(1)=1$.
+  used_in:
+  - s2

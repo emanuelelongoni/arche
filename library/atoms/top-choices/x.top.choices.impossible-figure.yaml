@@ -1,0 +1,30 @@
+id: x.top.choices.impossible-figure
+kind: problem
+cluster: top-choices
+status: draft
+title: Is this a picture of a solid thing?
+gist: Three pieces of a drawing are correct pictures of corners. Find what decides whether they belong to one object.
+body: |-
+  A drawing on a sheet of paper is an open set $P$ of the plane, covered by open sets $P_1,\ldots,P_m$ such that each $P_i\cap P_j$ is connected or empty. Look at it with one eye from a fixed point. Suppose that each piece $P_i$ is a correct picture of an object. That is, there is a continuous function $r_i:P_i\to(0,\infty)$ that says how far away the object is that one sees at a point of $P_i$. If $P_i\cap P_j\ne\emptyset$, both objects have the same shape there, so there is a number $d_{ij}>0$ with $r_j=d_{ij}\,r_i$ on $P_i\cap P_j$. If an object is enlarged from the eye by a factor $\lambda>0$, its picture does not change, but $r_i$ becomes $\lambda r_i$.
+
+  (a) Show that the pieces can be enlarged so that all distances agree on the overlaps, if and only if there are numbers $\lambda_i>0$ with $d_{ij}=\frac{\lambda_i}{\lambda_j}$ for all $i,j$ with $P_i\cap P_j\ne\emptyset$.
+
+  (b) Let $m=3$, let any two pieces meet, and let no point lie in all three. Show that such $\lambda_i$ exist if and only if $d_{12}\,d_{23}\,d_{31}=1$. In a drawing of three bars that seem to form a triangle, each piece shows one corner, and $d_{12},d_{23},d_{31}$ are all greater than $1$. What follows?
+
+  (c) Now allow every object to be deformed along the lines of sight: $r_i$ may be replaced by $\lambda_ir_i$ with any continuous function $\lambda_i:P_i\to(0,\infty)$. Show that now the distances can always be made to agree. How can one build a model that looks like an impossible triangle from one point?
+
+  Roger Penrose found this use of cohomology (*On the cohomology of impossible figures*, Structural Topology 17 (1991), 11–16).
+source:
+  path: docs/proposals/levels/designs/sheaves.yaml
+  original: true
+references: []
+requires:
+- atom: top.sheaves.cech
+  capability: read
+  reason: The question leads to a cocycle.
+exercises:
+- atom: top.choices.classes
+  capability: reconstruct
+cue: hinted
+difficulty:
+- idea

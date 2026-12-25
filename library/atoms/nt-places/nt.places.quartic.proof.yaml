@@ -1,0 +1,67 @@
+id: nt.places.quartic.proof
+kind: proof
+cluster: nt-places
+status: draft
+title: Two is not a fourth power modulo seventeen
+gist: Every prime factor of y is a square modulo 17, so 2 would be a fourth power there. But no single place notices.
+body: |-
+  *The argument*
+
+  *Step 1.* There is no rational solution. If $(x,y,z)$ is one, so is $(tx,t^2y,tz)$ for $t\ne0$. If $x=z=0$, then $y=0$. So we may assume that $x$ and $z$ are integers without a common prime factor. Then $2y^2$ is an integer, and so is $y$. We have $y\ne0$, since otherwise $17$ would be the fourth power of a rational number, or $x=z=0$.
+
+  If $17$ divided $y$, it would divide $x$, so $17^4\mid x^4$ and $17^2\mid 2y^2$, so $17^2\mid17z^4$ and $17\mid z$, a contradiction. So $17$ does not divide $y$, and not $x$ either, since $2y^2\equiv x^4\pmod{17}$.
+
+  Let $q$ be an odd prime factor of $y$. Then $q\ne17$ and $x^4\equiv17z^4\pmod q$. If $q$ divided one of $x,z$, it would divide both. So $17$ is a square modulo $q$. As $17\equiv1\pmod4$, by [[nt.reciprocity.reciprocity]] $q$ is a square modulo $17$. Also $2\equiv6^2$ and $-1\equiv4^2\pmod{17}$. So $y$ is a product of squares modulo $17$, say $y\equiv c^2$ with $17\nmid c$. Then $2c^4\equiv x^4\pmod{17}$, and $2$ is a fourth power modulo $17$. But the fourth powers of $1,\ldots,16$ are only $1,4,13,16$.
+
+  *Step 2.* There is a solution in $\mathbb R$, in $\mathbb Q_2$, in $\mathbb Q_{17}$ and in $\mathbb Q_p$ for $p\equiv\pm1\pmod8$. In $\mathbb R$, $\mathbb Q_{17}$ and for $p\equiv\pm1\pmod8$ there is an $s$ with $s^2=2$: for $17$ since $6^2\equiv2$, and in the last case by [[nt.reciprocity.two]], both with [[nt.padic.squares]]. Then $(x,y,z)=(1,\frac1s,0)$ is a solution. For $p=2$ let $f=X^4-17$. Then $f(3)=64$ and $f'(3)=108$, so $|f(3)|_2=\frac1{64}<\frac1{16}=|f'(3)|_2^2$. By [[nt.padic.hensel]] there is $x\in\mathbb Z_2$ with $x^4=17$, and $(x,0,1)$ is a solution.
+
+  *Step 3.* There is a solution in $\mathbb Q_p$ for $p\equiv3\pmod8$. The $\frac{p+1}2$ remainders $u^2$ and the $\frac{p+1}2$ remainders $17+2y^2$ cannot all be different. So there are integers with $u^2\equiv17+2y^2\pmod p$. Since $-1$ is not a square modulo $p$, one of $u$ and $-u$ is a square modulo $p$. Replace $u$ by $-u$ if necessary. So there is an integer $x$ with $x^4\equiv17+2y^2\pmod p$. As $p\ne17$, not both $x$ and $y$ are divisible by $p$. If $p\nmid x$, the polynomial $X^4-17-2y^2$ has a root in $\mathbb Z_p$ by [[nt.padic.hensel]], since its derivative $4x^3$ at $x$ is a unit. If $p\nmid y$, the same holds for $2Y^2-x^4+17$ with the derivative $4y$. In both cases there is a solution with $z=1$.
+
+  *Step 4.* There is a solution in $\mathbb Q_p$ for $p\equiv5\pmod8$. Now $-1$ is a square modulo $p$ and $2$ is not. Units are squares in $\mathbb Z_p$ exactly if their remainders are squares, and the product of two units that are not squares is a square. If $17$ is not a square, then $-\frac{17}2$ is one, say $y^2$, and $(0,y,1)$ is a solution. Otherwise let $17=d^2$. If $d=x^2$ is a square, $(x,0,1)$ is a solution. If not, then $d=2e^2$ with a unit $e$, so $17=4e^4$. Let $i^2=-1$. Because $(1+i)^4=(2i)^2=-4$, for $x=e(1+i)$ and $z=1$ we get $x^4-17=-4e^4-4e^4=-8e^4=2\,(2ie^2)^2$. So $(e(1+i),2ie^2,1)$ is a solution. This completes (a), since every odd prime is $\pm1$ or $\pm3$ modulo $8$.
+
+  *Step 5.* The system in (c) has solutions at the same places as the equation in (a). From a solution of the equation one gets $(x',y',u,w)=(xz,y,x^2,z^2)$, and $u$, $w$ are not both $0$, because $x=z=0$ would give $y=0$. Conversely let $(x,y,u,w)$ be a rational solution of the system, not zero. If $w=0$, then $x=0$ and $2y^2=u^2$, so $y=u=0$, a contradiction. In the same way $u\ne0$, since $2y^2=-17w^2$ has only the solution $0$. So $x\ne0$, and $\frac uw=\bigl(\frac xw\bigr)^2$. With $r=\frac xw$ we get $2\bigl(\frac yw\bigr)^2=r^4-17$, against (b). By itself the first equation has the solution $u=5$, $y=2$, $w=1$, and the second has $u=w=x=1$. $\blacksquare$
+source:
+  path: docs/proposals/levels/designs/hasse.yaml
+  original: true
+references: []
+proves: nt.places.quartic
+requires:
+- atom: nt.reciprocity.reciprocity
+  capability: apply
+  reason: A prime modulo which 17 is a square is itself a square modulo 17.
+- atom: nt.reciprocity.two
+  capability: apply
+  reason: It says modulo which primes 2 is a square.
+- atom: nt.reciprocity.minus-one
+  capability: apply
+  reason: It says modulo which primes -1 is a square.
+- atom: nt.padic.hensel
+  capability: apply
+  reason: Approximate solutions become solutions.
+- atom: nt.padic.squares
+  capability: apply
+  reason: It says which units are squares.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: There is no rational solution.
+  title: No rational solution
+- id: s2
+  output: There is a solution in $\mathbb R$, in $\mathbb Q_2$, in $\mathbb Q_{17}$ and in $\mathbb Q_p$ for $p\equiv\pm1\pmod8$.
+  title: The places infinity, 2, 17 and the primes with 2 a square
+- id: s3
+  output: There is a solution in $\mathbb Q_p$ for $p\equiv3\pmod8$.
+  title: Primes that are 3 modulo 8
+- id: s4
+  output: There is a solution in $\mathbb Q_p$ for $p\equiv5\pmod8$.
+  title: Primes that are 5 modulo 8
+- id: s5
+  output: The system in (c) has solutions at the same places as the equation in (a).
+  title: The system
+  after:
+  - s1
+  - s2
+  - s3
+  - s4

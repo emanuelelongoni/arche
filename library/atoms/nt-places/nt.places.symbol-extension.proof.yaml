@@ -1,0 +1,46 @@
+id: nt.places.symbol-extension.proof
+kind: proof
+cluster: nt-places
+status: draft
+title: The square of a lift is b times a norm
+gist: A lift of the element of order two has the square N(c)b. It can be made one exactly if b is a norm.
+body: |-
+  *The argument*
+
+  *Step 1.* The rule in (a) defines a group. The map $c\mapsto\bar c$ is an automorphism of the ring $L$ whose square is the identity, and $\bar b=b$. Write $\bar d^{\,i}$ for $d$ if $i=0$ and for $\bar d$ if $i=1$, and let $f(i,j)=b$ for $i=j=1$ and $f(i,j)=1$ otherwise. The product is $(c\,\bar d^{\,i}f(i,j),\,i+j)$ with $i+j$ modulo $2$. Both ways to bracket $(c,i)(d,j)(g,k)$ give $c\,\bar d^{\,i}\,\bar g^{\,i+j}$ times $f(i,j)f(i+j,k)$ or $f(j,k)f(i,j+k)$. These two are equal: if one of $i,j,k$ is $0$, this is seen at once, and for $i=j=k=1$ both are $b$. The identity is $(1,0)$, the inverse of $(c,0)$ is $(c^{-1},0)$, and that of $(c,1)$ is $(\bar c^{-1}b^{-1},1)$. The map $(c,i)\mapsto i$ is a homomorphism onto the group with two elements with the kernel $L^\times$.
+
+  *Step 2.* There is $\sigma$ as in (b) if and only if $b=N(d)$ for some $d\in L^\times$. A homomorphism with $\sigma(1)=(c,1)$ exists exactly if $(c,1)^2=(1,0)$. Now $(c,1)^2=(c\bar cb,0)=(N(c)b,0)$. This is the identity exactly if $b=N(c)^{-1}=N(c^{-1})$.
+
+  *Step 3.* The equation has a nonzero solution if and only if $b$ is $N(d)$ for some $d\in L^\times$. If $b=N(z+x\alpha)=z^2-ax^2$, then $(x,1,z)$ is a solution. Conversely let $(x,y,z)$ be a nonzero solution. If $y\ne0$, then $b=N\bigl(\frac zy+\frac xy\alpha\bigr)$, and the element is a unit, since its norm is $b\ne0$. If $y=0$, then $z^2=ax^2$ with $x\ne0$, so $a=s^2$ with $s=\frac zx$. Then $N\bigl(\frac{b+1}2+\frac{b-1}{2s}\alpha\bigr)=\frac{(b+1)^2-(b-1)^2}4=b$. With Step 2 this proves (b).
+
+  *Step 4.* For $k=\mathbb Q$ it is enough to look at all places. By (b) for $\mathbb Q$ and for each $\mathbb Q_v$, statement (c) says that the equation has a nonzero rational solution if and only if it has a nonzero solution in every $\mathbb Q_v$. This is [[nt.quadratic.ternary]]. $\blacksquare$
+source:
+  path: docs/proposals/levels/designs/hasse.yaml
+  original: true
+references: []
+proves: nt.places.symbol-extension
+requires:
+- atom: nt.quadratic.ternary
+  capability: apply
+  reason: Conics with solutions at every place have rational solutions.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The rule in (a) defines a group.
+  title: A group
+- id: s2
+  output: There is $\sigma$ as in (b) if and only if $b=N(d)$ for some $d\in L^\times$.
+  title: Splitting means that b is a norm
+  after:
+  - s1
+- id: s3
+  output: The equation has a nonzero solution if and only if $b$ is $N(d)$ for some $d\in L^\times$.
+  title: Norms and the equation
+- id: s4
+  output: For $k=\mathbb Q$ it is enough to look at all places.
+  title: All places
+  after:
+  - s2
+  - s3

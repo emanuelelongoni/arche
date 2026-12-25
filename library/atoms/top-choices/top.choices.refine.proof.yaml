@@ -1,0 +1,41 @@
+id: top.choices.refine.proof
+kind: proof
+cluster: top-choices
+status: draft
+title: Being solvable does not depend on the cover
+gist: Read a class as a problem. The finer cover sees the same problem, and whether it has a solution is not a question
+  about covers.
+body: |-
+  *The idea*
+
+  One can prove this by computing with cocycles. But a class is the class of a torsor, and whether a torsor has a global section has nothing to do with a cover.
+
+  *The argument*
+
+  *Step 1.* If $f$ is the cocycle of $T$ for the choices $t_i\in T(U_i)$, then $\tau^*f$ is the cocycle of $T$ for the choices $t_{\tau(a)}|_{V_a}$. This is clear, since on $V_a\cap V_b$ the difference of $t_{\tau(b)}$ and $t_{\tau(a)}$ is $f_{\tau(a)\tau(b)}$.
+
+  *Step 2.* The map in (a) is well defined, does not depend on $\tau$, and is injective. By [[top.choices.classes]] (c) every class in $\check H^1(\mathcal U,F)$ is the class of a torsor $T$ as in (c), which is unique up to isomorphism. By Step 1 the class of $\tau^*f$ is the class of $T$ for $\mathcal V$. It depends only on $T$, by part (a) of that theorem. So it depends neither on the cocycle $f$ in its class nor on $\tau$, and (c) holds. As $f\mapsto\tau^*f$ respects sums, the map is a homomorphism. If the image is $0$, then $T(X)\ne\emptyset$ by [[top.choices.classes]] (b) for $\mathcal V$. By the same part for $\mathcal U$ the class of $T$ for $\mathcal U$ is $0$. $\blacksquare$
+source:
+  path: docs/proposals/levels/designs/sheaves.yaml
+  original: true
+references: []
+proves: top.choices.refine
+requires:
+- atom: top.choices.classes
+  capability: apply
+  reason: Classes are torsors, and the class is zero exactly if there is a global section.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: If $f$ is the cocycle of $T$ for the choices $t_i\in T(U_i)$, then $\tau^*f$ is the cocycle of $T$ for
+    the choices $t_{\tau(a)}|_{V_a}$.
+  title: The finer cover sees the same torsor
+- id: s2
+  output: The map in (a) is well defined, does not depend on $\tau$, and is injective.
+  title: The map is defined and injective
+  after:
+  - s1

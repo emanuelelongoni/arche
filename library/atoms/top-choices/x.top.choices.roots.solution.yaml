@@ -1,0 +1,47 @@
+id: x.top.choices.roots.solution
+kind: solution
+cluster: top-choices
+status: draft
+title: The last overlap carries the exponent
+gist: Two overlaps can be made to fit, and the third one shows the root of unity with the exponent n.
+body: |-
+  *The answer*
+
+  (b) With $r_k(e^{2\pi ix})=e^{2\pi inx/m}$ for $x$ in the interval of $U_k$, the differences are $1$ on $U_0\cap U_1$ and on $U_1\cap U_2$, and on $U_0\cap U_2$ it is $\frac{r_2}{r_0}=e^{2\pi in/m}$. (c) Exactly if $m$ divides $n$.
+
+  *The argument*
+
+  *Step 1.* $T$ is a torsor. Continuous functions with a property that is tested at each point form a sheaf of sets. A locally constant function $\zeta$ with values in $\mu_m$ acts by $r\mapsto r\zeta$. If $r,r'\in T(U)$, they have no zeros, and $\frac{r'}r$ is continuous with values in the finite set $\mu_m$. So it is locally constant, and it is the only $\zeta$ with $r'=r\zeta$. On an arc $e^{2\pi ix}$ with $x$ in an open interval of length at most $1$ the function $e^{2\pi inx/m}$ is a root.
+
+  *Step 2.* The differences are as stated. For a point of $U_0\cap U_1$ the numbers $x$ in the two intervals are equal, in $(\frac1{12},\frac14)$. For $U_1\cap U_2$ they are equal too, in $(\frac5{12},\frac7{12})$. For $U_0\cap U_2$ the number in the interval of $U_0$ lies in $(-\frac14,-\frac1{12})$, and the one for $U_2$ is greater by $1$. So $\frac{r_2}{r_0}=e^{2\pi in/m}$.
+
+  *Step 3.* The class is trivial if and only if $m$ divides $n$. The three arcs and their three intersections are connected, and all three have no common point. So the corrections are constants $\zeta_0,\zeta_1,\zeta_2\in\mu_m$. If they make all differences $1$, then $\frac{\zeta_1}{\zeta_0}=1$, $\frac{\zeta_2}{\zeta_1}=1$ and $e^{2\pi in/m}\,\frac{\zeta_2}{\zeta_0}=1$. So $e^{2\pi in/m}=1$, that is, $m$ divides $n$. In this case $r(z)=z^{n/m}$ is a root on the circle. $\blacksquare$
+source:
+  path: docs/proposals/levels/designs/sheaves.yaml
+  original: true
+references: []
+solves: x.top.choices.roots
+requires:
+- atom: top.choices.classes
+  capability: apply
+  reason: There is a global root exactly if the class is trivial.
+- atom: ana.cont.intermediate
+  capability: apply
+  reason: A continuous function on an arc with finitely many possible values is constant.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: $T$ is a torsor.
+  title: A torsor
+- id: s2
+  output: The differences are as stated.
+  title: The cocycle
+- id: s3
+  output: The class is trivial if and only if $m$ divides $n$.
+  title: The class
+  after:
+  - s2

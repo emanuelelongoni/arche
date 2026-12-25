@@ -1,0 +1,40 @@
+id: nt.places.selmer.proof
+kind: proof
+cluster: nt-places
+status: draft
+title: One of 3, 5, 5/3 and 15 is a cube
+gist: If the units modulo p have only three classes modulo cubes, a small list of solutions covers every case.
+body: |-
+  *The argument*
+
+  *Step 1.* Let $u$ be a unit of $\mathbb Z_p$. For $p\ne3$ it is a cube in $\mathbb Z_p$ if and only if its remainder is a cube modulo $p$. For $p\equiv2\pmod3$ every unit is a cube. For $p=3$ it is a cube if $u\equiv1\pmod9$. Let $f=X^3-u$. For $p\ne3$ and $c^3\equiv u\pmod p$ the derivative $3c^2$ is a unit, and [[nt.padic.hensel]] gives a root. For $p\equiv2\pmod3$ no remainder except $1$ has the third power $1$, because $3$ does not divide $p-1$. So cubing is injective on the nonzero remainders, and every one is a cube. For $p=3$ we have $|f(1)|_3\le\frac19$ and $|f'(1)|_3^2=\frac19$. This is not quite enough. But one of $1$, $4$, $7$, whose cubes are $1$, $64\equiv10$ and $343\equiv19$ modulo $27$, has $c^3\equiv u\pmod{27}$, and then $|f(c)|_3\le\frac1{27}<\frac19=|f'(c)|_3^2$.
+
+  *Step 2.* There is a solution in $\mathbb R$, in $\mathbb Q_3$ and in $\mathbb Q_p$ for all $p\equiv2\pmod3$. In $\mathbb R$ every number has a cube root. For $p=2$ the number $-\frac53$ is a unit, so it is $x^3$, and $(x,0,1)$ is a solution. For the other $p\equiv2\pmod3$ the number $-\frac43$ is a unit, also for $p=5$. So it is $x^3$, and $(x,1,0)$ is a solution. For $p=3$ we have $-5\equiv4\pmod9$, so $-\frac54\equiv1\pmod9$. It is a cube $y^3$, and $(0,y,1)$ is a solution.
+
+  *Step 3.* There is a solution in $\mathbb Q_p$ for all $p\equiv1\pmod3$. Then $p\ge7$, and $3$ and $5$ are units. The nonzero remainders modulo $p$ form a cyclic group whose order is divisible by $3$, so the cubes have the index $3$. If $3$ is a cube, say $3=c^3$, then $(c,-1,-1)$ is a solution, since $3\cdot3-4-5=0$. If $3$ is not a cube, then $5$, $\frac53$ or $\frac59$ is a cube, and in the last case so is $27\cdot\frac59=15$. If $5=c^3$, then $(-c,c,-1)$ is a solution, since $-3\cdot5+4\cdot5-5=0$. If $\frac53=c^3$, then $(c,0,-1)$ is a solution, since $3\cdot\frac53-5=0$. If $15=c^3$, then $(3c,5,-7)$ is a solution, since $3\cdot27\cdot15+4\cdot125-5\cdot343=1215+500-1715=0$. $\blacksquare$
+source:
+  path: docs/proposals/levels/designs/hasse.yaml
+  original: true
+references: []
+proves: nt.places.selmer
+requires:
+- atom: nt.padic.hensel
+  capability: apply
+  reason: It says when a unit is a cube.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Let $u$ be a unit of $\mathbb Z_p$.
+  title: Which units are cubes
+- id: s2
+  output: There is a solution in $\mathbb R$, in $\mathbb Q_3$ and in $\mathbb Q_p$ for all $p\equiv2\pmod3$.
+  title: The places infinity, 2, 3 and the primes that are 2 modulo 3
+  after:
+  - s1
+- id: s3
+  output: There is a solution in $\mathbb Q_p$ for all $p\equiv1\pmod3$.
+  title: The primes that are 1 modulo 3
+  after:
+  - s1

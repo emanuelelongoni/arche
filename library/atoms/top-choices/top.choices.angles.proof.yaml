@@ -1,0 +1,45 @@
+id: top.choices.angles.proof
+kind: proof
+cluster: top-choices
+status: draft
+title: Replace the stairs by ramps
+gist: Integers with the cocycle rule are always differences of real functions, and these functions agree modulo
+  one.
+body: |-
+  *The argument*
+
+  *Step 1.* The class of $(g_j-g_i)$ is well defined, and it gives a homomorphism from $M$ to $\check H^1(\mathcal U,\mathbb Z_X)$. On $U_i\cap U_j$ the function $g_j-g_i$ is continuous and has integer values, so it is locally constant. The cocycle rule is clear. Other functions $g_i'$ for the same $\theta$ are $g_i+n_i$ with continuous integer functions $n_i$ on $U_i$, that is, $n_i\in\mathbb Z_X(U_i)$. The cocycle changes by $n_j-n_i$. For $\theta+\theta'$ one can take $g_i+g_i'$.
+
+  *Step 2.* The kernel is $L$. If $\theta$ lies in $L$, take $g_i=g|_{U_i}$. Conversely let $g_j-g_i=n_j-n_i$ with $n_i\in\mathbb Z_X(U_i)$. The functions $g_i-n_i$ agree on the overlaps. So they are glued to a continuous function $g$ on $X$, and $\theta(x)=g(x)+\mathbb Z$.
+
+  *Step 3.* Every class occurs. Let $f_{ij}$ be a cocycle of integer functions. They are also continuous real functions. By [[top.sheaves.partition]] there are continuous $g_i:U_i\to\mathbb R$ with $f_{ij}=g_j-g_i$. Since the $f_{ij}$ have integer values, the maps $x\mapsto g_i(x)+\mathbb Z$ agree on the overlaps. They are glued to a continuous map $\theta:X\to\mathbb R/\mathbb Z$ in $M$, and its class is that of $f$. $\blacksquare$
+source:
+  path: docs/proposals/levels/designs/sheaves.yaml
+  original: true
+references: []
+proves: top.choices.angles
+requires:
+- atom: top.sheaves.partition
+  capability: apply
+  reason: Every cocycle of continuous real functions is a coboundary.
+- atom: top.sheaves.cech
+  capability: apply
+  reason: The isomorphism sends a map to the class of a cocycle.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The class of $(g_j-g_i)$ is well defined, and it gives a homomorphism from $M$ to $\check H^1(\mathcal
+    U,\mathbb Z_X)$.
+  title: The map to classes
+- id: s2
+  output: The kernel is $L$.
+  title: The kernel
+  after:
+  - s1
+- id: s3
+  output: Every class occurs.
+  title: Every class occurs
+  after:
+  - s1

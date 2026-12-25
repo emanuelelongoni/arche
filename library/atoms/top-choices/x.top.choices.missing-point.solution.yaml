@@ -1,0 +1,48 @@
+id: x.top.choices.missing-point.solution
+kind: solution
+cluster: top-choices
+status: draft
+title: Sort by monomials
+gist: A monomial is lost exactly if both exponents are negative.
+body: |-
+  *The answer*
+
+  (a) The first is, the second is not. (b) The classes of $x^{-a}y^{-b}$ with $a,b\ge1$. (c) The sets $D(x)$ and $D(y)$ do not cover the spectrum of $R$.
+
+  *The argument*
+
+  *Step 1.* The space $R_{xy}$ has the basis of all monomials $x^iy^j$ with $i,j\in\mathbb Z$. The subspace $R_x$ is spanned by those with $j\ge0$, and $R_y$ by those with $i\ge0$. So $R_x+R_y$ is spanned by the monomials with $i\ge0$ or $j\ge0$, and the classes of the other ones are a basis of the quotient. These are the $x^{-a}y^{-b}$ with $a,b\ge1$. This is (b).
+
+  *Step 2.* We have $\frac{(x+y)^2}{xy}=\frac xy+\left(\frac yx+2\right)$, with $\frac xy\in R_y$ and $\frac yx+2\in R_x$. The monomial $x^{-1}y^{-1}$ has two negative exponents, so its class is not $0$.
+
+  *Step 3.* The prime ideal $(x,y)$ contains $x$ and $y$, so it lies neither in $D(x)$ nor in $D(y)$. No combination of powers of $x$ and $y$ is $1$, since it is $0$ at the origin. On the open set $D(x)\cup D(y)$, the plane without the origin, the quotient is the group $\check H^1(\mathcal U,\mathcal O)$ of the cover by $D(x)$ and $D(y)$. $\blacksquare$
+source:
+  path: docs/proposals/levels/designs/sheaves.yaml
+  original: true
+references: []
+solves: x.top.choices.missing-point
+requires:
+- atom: top.choices.fractions
+  capability: compare
+  reason: It shows which hypothesis fails.
+- atom: top.sheaves.cech
+  capability: apply
+  reason: It names the quotient.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The space $R_{xy}$ has the basis of all monomials $x^iy^j$ with $i,j\in\mathbb Z$.
+  title: Monomials
+- id: s2
+  output: We have $\frac{(x+y)^2}{xy}=\frac xy+\left(\frac yx+2\right)$, with $\frac xy\in R_y$ and $\frac yx+2\in
+    R_x$.
+  title: The two fractions
+  after:
+  - s1
+- id: s3
+  output: The prime ideal $(x,y)$ contains $x$ and $y$, so it lies neither in $D(x)$ nor in $D(y)$.
+  title: The hypothesis

@@ -1,0 +1,122 @@
+# The mathematics that the reading states in its own prose and that no atom holds, with its certificates (R16).
+- id: m1
+  place: The opening
+  claim: Let B be a field with R inside it and y in B with y²+y+1 = 0. Then (2y+1)² = -3, the elements of B with square -1 are exactly (2y+1)/√3 and its
+    negative, and they are different. The solutions of Y²+Y+1 = 0 in B are y and -1-y, and 2(-1-y)+1 = -(2y+1).
+  lean:
+    path: lean/Arche/Developments/NoPreferredRoot/Claim1.lean
+    declaration: Arche.Developments.NoPreferredRoot.Claim1.certificate
+    scope: All parts of the claim, for every field that contains the real numbers and every element y in it with y²+y+1 = 0.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m2
+  place: '"Where can a root go?", the answer on x and -x'
+  claim: Let A be a field, R inside it, x in A with x² = -1, and every element of A of the form p+qx with real p, q. Then p+qx ↦ p-qx is an automorphism
+    of A over R, and for every polynomial f with real coefficients f(x) = 0 exactly if f(-x) = 0. A polynomial with real coefficients that vanishes at the
+    complex number z vanishes at its conjugate.
+  lean:
+    path: lean/Arche/Developments/NoPreferredRoot/Claim2.lean
+    declaration: Arche.Developments.NoPreferredRoot.Claim2.certificate
+    scope: All parts of the claim, for every field that consists of the numbers p+qx with real p, q and x² = -1. As in the reading, the automorphism comes
+      from the choice of the root -x. The last part is proved for complex numbers and all real polynomials, the zero polynomial included.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m3
+  place: '"One root after the other", the map that gets stuck'
+  claim: The automorphism of Q(√2) that sends √2 to -√2 is not the restriction of an automorphism of the real field Q(⁴√2), but it extends to an embedding
+    of this field into C. The complex roots of X⁴-2 are ±⁴√2 with the square √2, and ±i⁴√2 with the square -√2.
+  lean:
+    path: lean/Arche/Developments/NoPreferredRoot/Claim3.lean
+    declaration: Arche.Developments.NoPreferredRoot.Claim3.certificate
+    scope: All parts of the claim, with Q(√2) and Q(⁴√2) as fields of real numbers. It is also shown that Q(√2) has exactly one automorphism that sends
+      √2 to -√2, and that the four complex roots of X⁴-2 are different.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m4
+  place: '"All roots together"'
+  claim: If L is a splitting field of a nonconstant polynomial f over K and f splits over a field T with K ⊆ T ⊆ L, then T = L.
+  lean:
+    path: lean/Arche/Developments/NoPreferredRoot/Claim4.lean
+    declaration: Arche.Developments.NoPreferredRoot.Claim4.certificate
+    scope: 'The whole claim, for every field K, every extension L and every polynomial of degree at least 1. A splitting field is taken as in the reading:
+      f splits over L, and the roots of f generate L over K.'
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m5
+  place: '"What exactly is a matter of choice?", any kind of object'
+  claim: In any category let A and B be isomorphic objects. The isomorphisms from A to B are not empty, the automorphisms of A act on them by σ·τ = τ∘σ⁻¹,
+    and for any two τ, τ' there is exactly one σ with σ·τ = τ', namely σ = τ'⁻¹∘τ. Two sets with n elements have n! bijections. For a vector space V of
+    dimension n over K, the isomorphisms from K^n to V correspond to the bases of V with an order, and any two of these differ by exactly one invertible
+    matrix.
+  lean:
+    path: lean/Arche/Developments/NoPreferredRoot/Claim5.lean
+    declaration: Arche.Developments.NoPreferredRoot.Claim5.certificate
+    scope: All parts of the claim, for every category, for all finite sets, and for vector spaces of every finite dimension over every field. A basis with
+      an order is a list of n vectors that is linearly independent and generates V; the isomorphism K^n → V corresponds to the images of the unit vectors.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m6
+  place: '"What exactly is a matter of choice?", cube roots of 2'
+  claim: Let a, b be complex numbers with a³ = b³ = 2. Then b is the only root of X³-2 in Q(b), and there is exactly one isomorphism from Q(a) to Q(b) over
+    Q.
+  lean:
+    path: lean/Arche/Developments/NoPreferredRoot/Claim6.lean
+    declaration: Arche.Developments.NoPreferredRoot.Claim6.certificate
+    scope: All parts of the claim, for all complex cube roots a and b of 2, equal or not. It is also shown that the one isomorphism sends a to b.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m7
+  place: The problem "The same count for groups"
+  claim: For cyclic groups C, D of order n and a generator g of C, the map τ ↦ τ(g) is a bijection from the isomorphisms C → D to the generators of D. For
+    n = 8 there are four. There is exactly one isomorphism if and only if n = 1 or n = 2. For a generator h of D, h^k generates D exactly if k and n have
+    no common divisor except 1.
+  lean:
+    path: lean/Arche/Developments/NoPreferredRoot/Claim7.lean
+    declaration: Arche.Developments.NoPreferredRoot.Claim7.certificate
+    scope: All parts of the claim, for all cyclic groups of finite order n. It is also shown that a power h^k of a generator h, with k ≥ 0, is a generator
+      exactly if k and n have no common factor. The last two parts are proved by Euler's function φ(n), not by the inversion that the reading uses.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m8
+  place: The problem "Which roots come together?"
+  claim: A polynomial over Q that vanishes at 1+√2 vanishes at 1-√2. One that vanishes at √2+√3 vanishes at √2-√3, -√2+√3 and -√2-√3, and there is one whose
+    only complex roots are these four. X-(1+√2) over Q(√2) vanishes at 1+√2 and not at 1-√2.
+  lean:
+    path: lean/Arche/Developments/NoPreferredRoot/Claim8.lean
+    declaration: Arche.Developments.NoPreferredRoot.Claim8.certificate
+    scope: All parts of the claim. The polynomial whose only complex roots are the four numbers is X⁴-10X²+1; that it divides every rational polynomial
+      that vanishes at √2+√3 uses its irreducibility, which is proved for the reading 'What can one new element satisfy?'.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer

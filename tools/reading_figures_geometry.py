@@ -449,3 +449,133 @@ with Fig("lift", 190) as f:
     for t, s in ((first, ""), (second, "′")):
         for p, n, d in zip(t, ("_A_", "_B_", "_C_"), ((-14, 0), (14, 16 if s else -9), (18, 0))):
             f.dot(*p, "a", 3.6); label(f, p, n + s + ("₁" if n == "_C_" else ""), d[0], d[1] + 4)
+
+
+# ---------------------------------------------------------------- where do the numbers of a plane come from?
+page("dev.geo.affine.coordinates.nine-players")
+
+
+def through(f, p, q, before=.18, after=.18, k="h"):
+    f.line(*mix((1 + before, p), (-before, q)), *mix((1 + after, q), (-after, p)), k)
+
+
+# The fourth corner of a parallelogram.
+with Fig("corner", 134) as f:
+    A, B, D = (56, 104), (160, 104), (86, 36)
+    E = mix((1, B), (1, D), (-1, A))
+    through(f, A, B, .3, .3); through(f, D, E, .3, .3); through(f, A, D, .3, .3); through(f, B, E, .3, .3)
+    f.arrow(*A, *B); f.arrow(*D, *E)
+    for p, s, d, k in ((A, "_A_", (-6, 20), "a"), (B, "_B_", (10, 20), "a"), (D, "_D_", (-13, -7), "a"), (E, "_E_", (14, -7), "c")):
+        f.dot(*p, k); label(f, p, s, *d)
+
+# The two figures of Desargues: three parallels, and three lines through a point.
+with Fig("prism", 178) as f:
+    ys, T = (34, 76, 118), [(14, 34), (36, 76), (10, 118)]
+    U = [(p[0] + 66, p[1]) for p in T]
+    for y in ys:
+        f.line(2, y, 112, y, "h")
+    O = (134, 146)
+    V = [(158, 82), (188, 100), (180, 134)]
+    W = [mix((1 - 1.8, O), (1.8, p)) for p in V]
+    for p in W:
+        f.line(*O, *mix((-.12, O), (1.12, p)), "h")
+    f.dot(*O, "b"); label(f, O, "_O_", -4, 19)
+    for S, S2 in ((T, U), (V, W)):
+        for R, m in ((S, ""), (S2, "′")):
+            f.line(*R[0], *R[1]); f.line(*R[0], *R[2])
+            dashed(f, R[1], R[2])
+            for p in R:
+                f.dot(*p, "a", 3.6)
+    f.text(56, 170, "parallel lines", size=13); f.text(192, 170, "lines through _O_", size=13)
+
+# The nine players on the four evenings. Players with the same mark share a table.
+with Fig("grid", 236) as f:
+    names = "ABCDEFGHI"
+    rules = (("Monday", lambda x, y: y), ("Tuesday", lambda x, y: x), ("Wednesday", lambda x, y: (y - x) % 3), ("Thursday", lambda x, y: (y - 2 * x) % 3))
+    tables = {"Monday": "ABC DEF GHI", "Tuesday": "ADG BEH CFI", "Wednesday": "AEI BFG CDH", "Thursday": "AFH BDI CEG"}
+    for i, (day, rule) in enumerate(rules):
+        x0, y0 = 30 + 128 * (i % 2), 78 + 118 * (i // 2)
+        got = {}
+        for n, s in enumerate(names):
+            x, y = n % 3, n // 3
+            got.setdefault(rule(x, y), []).append(s)
+            f.dot(x0 + 32 * x, y0 - 30 * y, "abc"[rule(x, y)], 5)
+            f.text(x0 + 32 * x + 13, y0 - 30 * y + 5, f"_{s}_", size=13)
+        assert sorted("".join(t) for t in got.values()) == sorted(tables[day].split())
+        f.text(x0 + 32, y0 + 26, day, size=13)
+
+# The figure of Pappus.
+with Fig("pappus", 178) as f:
+    O, u, v = (18, 128), (1, -.02), (.8, -.6)
+    at = lambda w, t: (O[0] + t * w[0], O[1] + t * w[1])
+    a, h, k, c1 = 74, 1.55, 1.75, 62
+    A, B, C = at(u, a), at(u, a * h), at(u, a * h * k)
+    C1, B1, A1 = at(v, c1), at(v, c1 * k), at(v, c1 * k * h)
+    f.line(*O, 250, O[1] - .02 * 232, "h"); f.line(*O, *at(v, c1 * k * h * 1.1), "h")
+    f.line(*A, *B1); f.line(*B, *A1); f.line(*B, *C1); f.line(*C, *B1)
+    dashed(f, A, C1); dashed(f, C, A1)
+    f.dot(*O, "b"); label(f, O, "_O_", -4, 20)
+    for p, s in ((A, "_A_"), (B, "_B_"), (C, "_C_")):
+        f.dot(*p); label(f, p, s, 0, 20)
+    for p, s in ((A1, "_A_′"), (B1, "_B_′"), (C1, "_C_′")):
+        f.dot(*p); label(f, p, s, -12, -7)
+
+
+# ---------------------------------------------------------------- must a map that keeps straight lines be linear?
+page("dev.geo.affine.lines.where-did-it-go")
+R2 = math.sqrt(2)
+
+# Three points before and after, and the point that is looked for.
+with Fig("found", 150) as f:
+    A, B, C = (26, 112), (70, 112), (26, 68)
+    A1, B1, C1 = (148, 82), (192, 108), (170, 36)
+    f.line(8, 112, 112, 112, "h"); f.line(26, 126, 26, 34, "h")
+    through(f, A1, B1, .35, .75); through(f, A1, C1, .5, .5)
+    f.dot(*mix((1 - R2, A), (R2, B)), "c")
+    for p, s, d in ((A, "_A_", (-9, 17)), (B, "_B_", (-3, 18)), (C, "_C_", (-12, 0)), (A1, "_A_′", (-2, 21)), (B1, "_B_′", (-6, 20)), (C1, "_C_′", (-13, -2))):
+        f.dot(*p); label(f, p, s, *d)
+
+# Twice and half, with parallels only.
+with Fig("going", 152) as f:
+    at = lambda x, y: (38 + 88 * x, 118 - 88 * y)
+    f.line(*at(-.25, 0), *at(2.3, 0), "h"); f.line(*at(0, -.15), *at(0, 1.2), "h")
+    f.line(*at(-.1, 1), *at(1.3, 1), "h"); f.line(*at(1, -.15), *at(1, 1.2), "h")
+    f.line(*at(0, 0), *at(1, 1)); f.line(*at(0, 1), *at(1, 0)); f.line(*at(1, 1), *at(2, 0))
+    dashed(f, at(.5, .5), at(.5, 0))
+    for (x, y), s, d, k in (((0, 0), "_A_", (-11, 18), "a"), ((1, 0), "_B_", (11, 18), "a"), ((0, 1), "_C_", (-12, -6), "a"), ((1, 1), "_D_", (11, -7), "a"), ((.5, .5), "_M_", (0, -11), "a"), ((2, 0), "2", (0, 20), "c"), ((.5, 0), "½", (0, 20), "c")):
+        f.dot(*at(x, y), k); label(f, at(x, y), s, *d)
+
+# One rule for all directions.
+with Fig("same", 150) as f:
+    A, v, w, x = (34, 108), (76, 6), (40, -52), 1.72
+    p = lambda d, t: (A[0] + t * d[0], A[1] + t * d[1])
+    f.line(*A, *p(v, 2.2), "h"); f.line(*A, *p(w, 1.95), "h")
+    f.line(*p(v, 1), *p(w, 1)); f.line(*p(v, x), *p(w, x))
+    for q, s, d in ((A, "_A_", (-13, 4)), (p(v, 1), "_A_ + _v_", (0, 20)), (p(v, x), "_A_ + _xv_", (8, 20)), (p(w, 1), "_A_ + _w_", (-30, -4)), (p(w, x), "_A_ + _xw_", (-34, -4))):
+        f.dot(*q); label(f, q, s, *d)
+
+# Numbers a + b√2 between 0 and 1, and their images a - b√2.
+with Fig("torn", 150) as f:
+    pairs = [(a, b) for b in range(-3, 4) for a in range(-6, 7) if 0 <= a + b * R2 <= 1]
+    X = lambda t: 125 + 12.6 * t
+    f.line(4, 36, 246, 36, "h"); f.line(4, 112, 246, 112, "h")
+    Z = lambda t: 25 + 200 * t
+    for a, b in pairs:
+        s, t = a + b * R2, a - b * R2
+        f.line(Z(s), 36, X(t), 112, "h"); f.dot(Z(s), 36, "a", 3.6); f.dot(X(t), 112, "b", 3.6)
+    f.text(Z(0), 22, "0", size=13); f.text(Z(1), 22, "1", size=13)
+    for t in (-9, 0, 9):
+        f.text(X(t), 134, str(t).replace("-", "−"), size=13); f.line(X(t), 116, X(t), 120, "h")
+
+# The point R is caught by a line that meets the two others in different points.
+with Fig("caught", 180) as f:
+    P, Q, R, S, T = (150, 96), (170, 36), (60, 36), (100, 96), (400 / 3, 146)
+    f.line(4, 96, 246, 96); f.line(4, 36, 246, 36, "h")
+    f.line(*mix((1.3, Q), (-.3, P)), *mix((-1.2, Q), (2.2, P)))
+    f.line(*mix((1.3, R), (-.3, S)), *mix((1.2, T), (-.2, S)))
+    parallel = (R[0] - 26, R[1] + 78)
+    dashed(f, mix((1.25, R), (-.25, parallel)), parallel); dashed(f, mix((1.2, R), (-.2, P)), mix((1.45, P), (-.45, R)))
+    f.dot(*S, "b"); f.dot(*T, "b")
+    for p, s, d in ((P, "_P_", (15, -8)), (Q, "_Q_", (15, -7)), (R, "_R_", (-17, -8))):
+        f.dot(*p); label(f, p, s, *d)
+    label(f, (238, 96), "_ℓ_", 0, -8); label(f, (238, 36), "_m_", 0, -8)

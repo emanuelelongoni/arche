@@ -648,3 +648,209 @@ with Fig("four", 128) as f:
             f.line(*V[a], *V[b], "l")
     for n, (x, y) in V.items():
         f.dot(x, y, "a", 4.5); f.text(x, y + (22 if n in "ab" else -12), f"_{n}_")
+
+
+# ---------------------------------------------------------------- What does a part of a space inherit?
+reading("dev.top.built.patching.cut-and-join")
+
+# A good cut and a bad one.
+with Fig("cut", 196) as f:
+    f.line(16, 80, 240, 80, "h")
+    f.line(48, 10, 124, 80, "l"); f.line(132, 80, 208, 10, "l")
+    f.dot(124, 80, "a", 4); f.dot(132, 80, "a", 4)
+    f.line(16, 176, 240, 176, "h")
+    f.line(24, 176, 124, 176, "l"); f.line(132, 126, 232, 126, "l")
+    f.dot(124, 176, "c", 4); f.dot(132, 126, "a", 4)
+
+# The trace of an interval.
+with Fig("trace", 112) as f:
+    X = lambda t: 100 + 58 * t
+    f.line(4, 26, 252, 26, "h")
+    bar(f, X, 26, -1, 1, False, False)
+    f.line(X(0), 78, X(2), 78, "h"); f.dot(X(2), 78, "a", 3)
+    bar(f, X, 78, 0, 1, True, False)
+    dashed(f, X(0), 26, X(0), 74, "h"); dashed(f, X(1), 30, X(1), 74, "h")
+    for t in (0, 1, 2):
+        f.text(X(t), 102, str(t), size=13)
+    f.text(X(-1), 48, "−1", size=13)
+
+# Infinitely many closed pieces that crowd at 0.
+with Fig("zigzag", 124) as f:
+    X, Y = (lambda t: 20 + 216 * t), (lambda t: 96 - 78 * t)
+    f.line(X(0), Y(0), X(1), Y(0), "h")
+    pts = []
+    for n in range(1, 40):
+        a, b = 1 / (n + 1), 1 / n
+        pts += [(b, 0), ((a + b) / 2, 1)]
+    f.path("M" + "L".join(f"{n1(X(x))} {n1(Y(y))}" for x, y in pts), "l")
+    f.dot(X(0), Y(.5), "c", 4)
+    for t, s in ((1, "1"), (1 / 2, "½"), (1 / 3, "⅓"), (1 / 4, "¼"), (0, "0")):
+        f.text(X(t), 116, s, size=13)
+
+# Two walks in the time of one.
+with Fig("double", 150) as f:
+    f.path("M24 90C50 20 90 20 128 62", "l"); f.path("M128 62C160 100 200 90 232 30", "l")
+    for x, y, s, dx, dy in ((24, 90, "_q_", -10, -8), (128, 62, "_r_", 4, -12), (232, 30, "_s_", 10, -8)):
+        f.dot(x, y, "a", 4.5); f.text(x + dx, y + dy, s)
+    f.line(24, 120, 232, 120, "h")
+    for x, s in ((24, "0"), (128, "½"), (232, "1")):
+        f.line(x, 115, x, 125, "l"); f.text(x, 143, s, size=13)
+    f.text(76, 114, "_u_"); f.text(180, 114, "_v_")
+
+# ---------------------------------------------------------------- How many coordinates may an open set restrict?
+reading("dev.top.built.product-map.all-coordinates")
+
+# The gates 1/n.
+with Fig("bars", 172) as f:
+    X, Y = (lambda n: 26 + 25 * (n - 1)), (lambda t: 72 - 62 * t)
+    for n in range(1, 10):
+        f.line(X(n), Y(1 / n), X(n), Y(-1 / n), "l")
+        f.dot(X(n), Y(1 / n), "c", 3); f.dot(X(n), Y(-1 / n), "c", 3)
+        f.text(X(n), 158, str(n), size=13)
+    f.line(8, Y(0), 248, Y(0), "l")
+    dashed(f, 8, Y(.28), 248, Y(.28), "h")
+
+# A disc is a union of rectangles.
+with Fig("rectangles", 176) as f:
+    c, r = (92, 84), 66
+    ring(f, *c, r)
+    for t in (Q(1, 14), Q(1, 8), Q(5, 28), Q(3, 14)):
+        a = 2 * math.pi * float(t)
+        u, v = r * math.cos(a), r * math.sin(a)
+        f.raw(f'<rect class="wash" x="{n1(c[0] - u)}" y="{n1(c[1] - v)}" width="{n1(2 * u)}" height="{n1(2 * v)}"/>')
+        f.raw(f'<rect class="h" fill="none" x="{n1(c[0] - u)}" y="{n1(c[1] - v)}" width="{n1(2 * u)}" height="{n1(2 * v)}"/>')
+    f.line(184, 160, 250, 160, "h"); f.line(184, 160, 184, 20, "h")
+    f.line(204, 160, 236, 160, "l"); f.line(184, 60, 184, 104, "l")
+    f.raw('<rect class="wash" x="204" y="60" width="32" height="44"/>')
+    for x in (204, 236):
+        dashed(f, x, 160, x, 24, "h")
+    for y in (60, 104):
+        dashed(f, 184, y, 250, y, "h")
+    f.text(220, 174, "_U_", size=13); f.text(174, 87, "_V_", size=13)
+
+# A single 1 that moves to the right.
+with Fig("wandering", 176) as f:
+    for i in range(6):
+        for j in range(8):
+            f.dot(24 + 28 * j, 20 + 26 * i, "a" if i == j else "c", 4.5 if i == j else 3)
+    f.text(236, 164, "…"); f.text(24, 168, "⋮"); f.text(108, 168, "⋮"); f.text(192, 168, "⋮")
+
+# The values of xy/(x² + y²) on lines through the origin.
+with Fig("rose", 196) as f:
+    c = (128, 98)
+    for (x, y), s in (((1, 0), "0"), ((2, 1), "⅖"), ((1, 1), "½"), ((1, 2), "⅖"), ((0, 1), "0"), ((-1, 1), "−½")):
+        v = Q(x * y, x * x + y * y)
+        assert {"0": 0, "⅖": Q(2, 5), "½": Q(1, 2), "−½": Q(-1, 2)}[s] == v
+        d = math.hypot(x, y); u, w = x / d, y / d
+        for e in (1, -1):
+            f.line(c[0] + e * 7 * u, c[1] - e * 7 * w, c[0] + e * 68 * u, c[1] - e * 68 * w, "l")
+        f.text(c[0] + 82 * u, c[1] - 82 * w + 5, s, size=13)
+    f.dot(*c, "c", 4)
+
+# The shadow of xy = 1.
+with Fig("shadow", 204) as f:
+    c, k = (128, 88), 22
+    X, Y = (lambda x: c[0] + k * x), (lambda y: c[1] - k * y)
+    f.line(X(-5), Y(0), X(5), Y(0), "h"); f.line(X(0), Y(3.7), X(0), Y(-3.7), "h")
+    for e in (1, -1):
+        ts = [math.exp(s / 10 * math.log(3.6)) for s in range(-10, 11)] + [4.2, 5]
+        f.path("M" + "L".join(f"{n1(X(e * t))} {n1(Y(e / t))}" for t in ts), "l")
+        for t in (Q(1, 3), Q(1, 2), 1, 2):
+            t = float(t)
+            dashed(f, X(e * t), Y(e / t), X(e * t), 190, "h")
+    f.line(X(-5), 190, X(5), 190, "l"); f.dot(X(0), 190, "c", 4)
+
+
+# ---------------------------------------------------------------- How are points glued?
+reading("dev.top.built.quotient-map.the-superfluous-point")
+
+
+def arc(f, c, r, a, b, k="l"):
+    """The part of the circle from a to b turns, counted against the clock."""
+    P = lambda t: (c[0] + r * math.cos(2 * math.pi * t), c[1] - r * math.sin(2 * math.pi * t))
+    n = max(2, int(40 * abs(b - a)))
+    f.path("M" + "L".join(f"{n1(x)} {n1(y)}" for x, y in (P(a + (b - a) * i / n) for i in range(n + 1))), k)
+    return P(a), P(b)
+
+
+# The interval, bent more and more; every curve has the same length.
+with Fig("bend", 132) as f:
+    length = 126
+    f.line(65, 16, 65 + length, 16, "l")
+    for x, t in ((65, "0"), (65 + length, "1")):
+        f.dot(x, 16, "a", 4); f.text(x, 37, t, size=13)
+    for cx, turn in ((44, .5), (132, .85), (216, 1)):
+        r = length / (2 * math.pi * turn)
+        for p in arc(f, (cx, 124 - r), r, .75 - turn / 2, .75 + turn / 2):
+            f.dot(*p, "a", 4)
+
+# An open set around the glued point.
+with Fig("collar", 140) as f:
+    f.line(20, 70, 116, 70, "h")
+    f.line(20, 70, 42, 70, "l"); f.line(94, 70, 116, 70, "l")
+    f.dot(20, 70, "a", 4); f.dot(116, 70, "a", 4); f.dot(42, 70, "c", 4); f.dot(94, 70, "c", 4)
+    f.text(20, 94, "0", size=13); f.text(116, 94, "1", size=13)
+    f.arrow(134, 70, 158, 70, 0, "h")
+    c, r = (206, 70), 36
+    ring(f, *c, r)
+    t = 22 / 96
+    p, q = arc(f, c, r, -t, t)
+    f.dot(*p, "c", 4); f.dot(*q, "c", 4); f.dot(c[0] + r, c[1], "a", 4)
+    f.text(c[0] + r + 10, 58, "_p_", size=13)
+
+# The line above the circle.
+with Fig("spiral", 220) as f:
+    cx, rx, ry, base = 128, 56, 14, 192
+    P = lambda t: (cx + rx * math.cos(2 * math.pi * t), 150 - 38 * t - ry * math.sin(2 * math.pi * t))
+    pts = [P(i / 60) for i in range(-10, 201)]
+    f.path("M" + "L".join(f"{n1(x)} {n1(y)}" for x, y in pts), "l")
+    f.raw(f'<ellipse class="l" fill="none" cx="{cx}" cy="{base}" rx="{rx}" ry="{ry}"/>')
+    a = .87
+    x = cx + rx * math.cos(2 * math.pi * a)
+    y = base - ry * math.sin(2 * math.pi * a)
+    dashed(f, x, P(a + 2)[1] - 14, x, y, "h")
+    for k, s in ((0, "_t_"), (1, "_t_ + 1"), (2, "_t_ + 2")):
+        f.dot(*P(a + k), "a", 4); f.text(x + 34, P(a + k)[1] + 5, s, size=13)
+    f.dot(x, y, "a", 4)
+
+# The square with arrows, the tube and the ring.
+with Fig("square", 224) as f:
+    x0, y0, s = 80, 14, 92
+    f.path(f"M{x0} {y0}H{x0 + s}V{y0 + s}H{x0}Z", "l")
+    for x in (x0, x0 + s):
+        f.path(f"M{x - 5} {y0 + s / 2 + 4}L{x} {y0 + s / 2 - 4}L{x + 5} {y0 + s / 2 + 4}", "l")
+    for y in (y0, y0 + s):
+        for d in (-4, 4):
+            f.path(f"M{x0 + s / 2 + d - 4} {y - 5}L{x0 + s / 2 + d + 4} {y}L{x0 + s / 2 + d - 4} {y + 5}", "l")
+    f.raw('<ellipse class="l" fill="none" cx="58" cy="138" rx="24" ry="7"/>')
+    f.path("M34 138V204M82 138V204", "l"); f.path("M34 204A24 7 0 0 0 82 204", "l")
+    f.raw('<ellipse class="l" fill="none" cx="184" cy="170" rx="54" ry="32"/>')
+    f.path("M158 166Q184 186 210 166", "l"); f.path("M164 170Q184 156 204 170", "l")
+
+# ---------------------------------------------------------------- When do the orbits of a group form a good space?
+reading("dev.top.built.orbit-space.when-orbits-stay-apart")
+
+# The plane, folded along the diagonal.
+with Fig("fold", 196) as f:
+    X, Y = (lambda x: 128 + 26 * x), (lambda y: 98 - 26 * y)
+    f.raw(f'<path class="wash" d="M{X(-3.4)} {Y(-3.4)}L{X(3.4)} {Y(3.4)}L{X(-3.4)} {Y(3.4)}Z"/>')
+    f.line(X(-3.6), Y(0), X(3.6), Y(0), "h"); f.line(X(0), Y(-3.6), X(0), Y(3.6), "h")
+    f.line(X(-3.4), Y(-3.4), X(3.4), Y(3.4), "l")
+    for x, y in ((1, 3), (-2, 1)):
+        dashed(f, X(x), Y(y), X(y), Y(x), "h")
+        f.dot(X(x), Y(y), "a", 4); f.dot(X(y), Y(x), "c", 4)
+    f.dot(X(-2.4), Y(-2.4), "a", 4)
+
+# Pairs in one orbit: whole numbers, and fractions with denominators up to 5.
+with Fig("stripes", 146) as f:
+    from fractions import Fraction
+    a = 100
+    for x0, shifts in ((14, range(-2, 3)), (142, sorted({Fraction(p, q) for q in range(1, 6) for p in range(-3 * q, 3 * q + 1)}))):
+        f.path(f"M{x0} 14H{x0 + a}V{14 + a}H{x0}Z", "h")
+        for r in shifts:
+            r = float(r)   # the square shows 0 ≤ x, y ≤ 2.5
+            p = [(x, x + r) for x in (max(0, -r), min(2.5, 2.5 - r))]
+            if p[0][0] < p[1][0]:
+                (u, v), (w, z) = p
+                f.line(x0 + u * a / 2.5, 14 + a - v * a / 2.5, x0 + w * a / 2.5, 14 + a - z * a / 2.5, "l")
+    f.text(64, 136, "whole numbers", size=13); f.text(192, 136, "fractions", size=13)

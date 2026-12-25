@@ -324,3 +324,102 @@ if reading("dev.lin.bases.existence.always-a-basis"):
             f.path(f"M{x - 11} 52L{x - 16} 52L{x - 16} 128L{x - 11} 128M{x + 11} 52L{x + 16} 52L{x + 16} 128L{x + 11} 128", "l" if kept[k] else "h")
             for i, c in enumerate(v):
                 f.text(x, 71 + 24 * i, str(c), size=14)
+
+
+if reading("dev.lin.bases.maps.any-values"):
+    # Points (m + n sqrt 2, m) of an additive function with f(1) = 1 and f(sqrt 2) = 0.
+    with Fig("wild", 210) as f:
+        X, Y = (lambda x: 128 + 52 * x), (lambda y: 105 - 7.4 * y)
+        f.line(16, 105, 240, 105, "h"); f.line(128, 8, 128, 202, "h")
+        for m in range(-12, 13):
+            for n in range(-12, 13):
+                x = m + n * math.sqrt(2)
+                if abs(x) <= 2:
+                    f.dot(X(x), Y(m), "a" if (m, n) in ((0, 0), (1, 0), (0, 1)) else "b", 3)
+        for x in (-2, 2):
+            f.line(X(x), 8, X(x), 196, "h"); f.text(X(x), 208, str(x).replace("-", "\u2212"), size=12)
+
+    # A map of the plane given by the images of two basis vectors.
+    with Fig("grid", 150) as f:
+        def net(o, u, w, r=range(-1, 3)):
+            P = lambda x, y: (o[0] + x * u[0] + y * w[0], o[1] - x * u[1] - y * w[1])
+            for i in r:
+                f.line(*P(i, -1.2), *P(i, 2.2), "h"); f.line(*P(-1.2, i), *P(2.2, i), "h")
+            f.arrow(*P(0, 0), *P(1, 0), cut=(0, 1)); f.arrow(*P(0, 0), *P(0, 1), cut=(0, 1))
+            f.dot(*P(0, 0), "a", 3)
+            return P
+        P = net((42, 94), (26, 0), (0, 26)); Q = net((178, 92), (22, 4), (9, 21))
+        f.arrow(106, 128, 142, 128, cut=(0, 0)); f.text(124, 119, "_T_")
+        f.text(P(1, 0)[0] + 6, P(1, 0)[1] + 16, "_b_", size=13); f.text(P(0, 1)[0] - 9, P(0, 1)[1] - 2, "_c_", size=13)
+        f.text(Q(1, 0)[0] + 9, Q(1, 0)[1] + 16, "_T_(_b_)", size=13); f.text(Q(0, 1)[0] - 20, Q(0, 1)[1] - 2, "_T_(_c_)", size=13)
+
+    with Fig("cut", 144) as f:
+        u, (x0, y0) = 58, (41, 14)
+        f.box(x0, y0, 3 * u, 2 * u, "wash", r=0)
+        for x, y, w, h in ((0, 0, 3, 0), (0, 2, 3, 0), (0, 0, 0, 2), (3, 0, 0, 2), (2, 0, 0, 2), (2, 1, 1, 0)):
+            f.line(x0 + u * x, y0 + u * y, x0 + u * (x + w), y0 + u * (y + h))
+        f.path(f"M{x0} {y0 + u}L{x0 + 2 * u} {y0 + u}", "l", ' stroke-dasharray="2 5"')
+
+
+if reading("dev.lin.bases.matrix.two-tables"):
+    # The reflection in the line through (1, 2), over the rational numbers.
+    with Fig("mirror", 224) as f:
+        u = 44; P = lambda x, y: (104 + u * x, 128 - u * y)
+        T = lambda x, y: ((-3 * x + 4 * y) / 5, (4 * x + 3 * y) / 5)
+        assert all(abs(a - b) < 1e-9 for v, w in (((1, 2), (1, 2)), ((2, -1), (-2, 1))) for a, b in zip(T(*v), w))
+        f.line(*P(-1, -2), *P(1.3, 2.6), "l")
+        for v, name, d in (((1, 0), "(1, 0)", (22, 13)), ((2, -1), "_w_", (12, 8))):
+            t = T(*v)
+            f.line(*P(*v), *P(*t), "h")
+            f.arrow(*P(0, 0), *P(*v), cut=(0, 3)); f.arrow(*P(0, 0), *P(*t), cut=(0, 3))
+            f.dot(*P(*v), "b", 4); f.dot(*P(*t), "a", 4)
+            f.text(P(*v)[0] + d[0], P(*v)[1] + d[1], name, size=13)
+        f.text(P(-2, 1)[0] + 2, P(-2, 1)[1] - 10, "\u2212_w_", size=13); f.text(P(-.6, .8)[0] + 2, P(-.6, .8)[1] - 9, "_T_(1, 0)", size=13)
+        f.arrow(*P(0, 0), *P(1, 2), cut=(0, 3)); f.dot(*P(1, 2), "a", 4); f.text(P(1, 2)[0] + 13, P(1, 2)[1] + 8, "_u_", size=13)
+        f.dot(*P(0, 0), "a", 3)
+
+    with Fig("square", 170) as f:
+        A, B, C, D = (62, 30), (194, 30), (62, 138), (194, 138)
+        for (x, y), s in ((A, "old names"), (B, "old names"), (C, "new names"), (D, "new names")):
+            f.text(x, y + 5, s, size=13)
+        f.arrow(*A, *B, cut=(38, 38)); f.arrow(*C, *D, cut=(38, 38)); f.arrow(*C, *A, cut=(16, 14)); f.arrow(*B, *D, cut=(16, 14))
+        f.text(128, 21, "_A_"); f.text(128, 158, "_P_\u207b\u00b9_AP_"); f.text(48, 89, "_P_"); f.text(214, 89, "_P_\u207b\u00b9")
+
+
+if reading("dev.lin.dimension.size.changing-places"):
+    # The new vector v = 1 + x in the plane of 1 and x, and x^2 outside of it.
+    with Fig("swap", 196) as f:
+        O = (104, 112); e = {"_x_": (-62, 40), "1": (84, 16), "_x_\u00b2": (0, -92)}
+        P = lambda a, b, c=0: (O[0] + a * e["1"][0] + b * e["_x_"][0] + c * e["_x_\u00b2"][0], O[1] + a * e["1"][1] + b * e["_x_"][1] + c * e["_x_\u00b2"][1])
+        f.path("M" + "L".join(f"{x:.1f} {y:.1f}" for x, y in (P(-.25, -.25), P(1.35, -.25), P(1.35, 1.25), P(-.25, 1.25))) + "Z", "wash")
+        f.line(*P(1, 0), *P(1, 1), "h"); f.line(*P(0, 1), *P(1, 1), "h")
+        for q, n, d in ((P(1, 0), "1", (10, -4)), (P(0, 1), "_x_", (-9, -5)), (P(0, 0, 1), "_x_\u00b2", (14, 4)), (P(1, 1), "_v_", (12, 4))):
+            f.arrow(*O, *q, cut=(0, 1)); f.text(q[0] + d[0], q[1] + d[1], n)
+        f.dot(*O, "a", 3)
+
+    # Four chairs. In each row one more of the independent vectors sits down where an old vector was.
+    with Fig("places", 206) as f:
+        rows = [["w1", "w2", "w3", "w4"], ["w1", "u1", "w3", "w4"], ["u2", "u1", "w3", "w4"], ["u2", "u1", "w3", "u3"]]
+        sub_ = {"1": "\u2081", "2": "\u2082", "3": "\u2083", "4": "\u2084"}
+        X, Y = (lambda i: 44 + 56 * i), (lambda j: 26 + 50 * j)
+        for j, row in enumerate(rows):
+            assert len(set(row)) == 4 and (j == 0 or sum(a != b for a, b in zip(row, rows[j - 1])) == 1)
+            for i, n in enumerate(row):
+                f.box(X(i) - 19, Y(j) - 15, 38, 30, "wash" if n[0] == "u" else "l", r=6)
+                f.text(X(i), Y(j) + 5, f"_{n[0]}_{sub_[n[1]]}")
+                if j and rows[j - 1][i] != n:
+                    f.arrow(X(i), Y(j - 1) + 16, X(i), Y(j) - 16, cut=(1, 1))
+
+    # A network without round trips, a new road, and the way between its ends.
+    with Fig("roads", 158) as f:
+        T = {"a": (34, 118), "p": (70, 60), "q": (128, 36), "b": (196, 74), "r": (26, 36), "s": (170, 16), "t": (110, 92), "m": (226, 124)}
+        way = [("a", "p"), ("p", "q"), ("q", "b")]; rest = [("r", "p"), ("s", "q"), ("t", "p"), ("m", "b")]
+        assert len(way) + len(rest) == len(T) - 1
+        for x, y in rest:
+            f.line(*T[x], *T[y], "l")
+        for x, y in way:
+            f.line(*T[x], *T[y], "l")
+        f.path(f"M{T['a'][0]} {T['a'][1]}Q120 160 {T['b'][0]} {T['b'][1]}", "l", ' stroke-dasharray="5 4"')
+        for n, (x, y) in T.items():
+            f.dot(x, y, "a", 4)
+        f.text(22, 134, "_a_"); f.text(210, 72, "_b_")

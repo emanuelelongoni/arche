@@ -1,0 +1,263 @@
+owner: dev.ring.free.monoid.instead-of-exponents
+piles:
+- name: combine
+  title: Multiply and collect
+  show: 2
+  place: after "is the element $3 + 3g$"
+  note: '*Every term with every term.* First combine the letters by their own rule, and only then collect what is equal.
+    The order in which two letters stand may matter.'
+  items:
+  - id: dev.ring.free.monoid.instead-of-exponents/even-and-odd
+    marks: {purpose: multiply-in-a-monoid-ring, capability: apply, about: [ring.free.monoid], needs: [], world: group of
+        order 2, load: 1, belief: Powers of a sum always get more terms.}
+    form: numbers
+    question: Let $g$ be a letter with $g^2 = 1$, and consider the sums $p + qg$ with integers $p$ and $q$. Two such sums
+      are equal only if both coefficients are equal. Calculate $(2 + 3g)(1 + 4g) = a + bg$ and $(1 + g)^5 = c + dg$.
+    rows:
+    - $a$
+    - $b$
+    - $c$
+    - $d$
+    answer:
+    - 14
+    - 11
+    - 16
+    - 16
+    explanation: '$(2 + 3g)(1 + 4g) = 2 + 8g + 3g + 12g^2 = 14 + 11g$. Further $(1 + g)^2 = 2 + 2g = 2(1 + g)$. So each
+      further factor $1 + g$ doubles, and $(1 + g)^5 = 16(1 + g)$. In words: of the $32$ results of five coins half have
+      an even number of heads.'
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/InsteadOfExponents.lean
+      declaration: Arche.Drills.Items.InsteadOfExponents.even_and_odd
+      scope: In every ring with an element g such that g² = 1 and a + bg = c + dg only if a = c and b = d, the first product
+        is a + bg exactly for a = 14 and b = 11, and the fifth power is c + dg exactly for c = d = 16. Such a ring exists.
+        The steps (1 + g)² = 2(1 + g) and (1 + g)⁵ = 16(1 + g) are proved too, and that 16 of the 32 results of five coins
+        have an even number of heads.
+  - id: dev.ring.free.monoid.instead-of-exponents/letters-that-do-not-commute
+    marks: {purpose: multiply-in-a-monoid-ring, capability: recognise, about: [ring.free.eg-monoids], needs: [], world: words,
+      load: 2, belief: The formula for $x^2 - y^2$ holds in every ring.}
+    form: choice
+    question: The letters $x$ and $y$ form words, such as $xy$ and $yx$, which are different. Integers commute with the
+      letters. What is $(x + y)(x - y)$, if one multiplies out and collects only equal words?
+    options:
+    - $x^2 - y^2$
+    - $x^2 - xy + yx - y^2$
+    - $x^2 + xy - yx - y^2$
+    - $x^2 - 2xy + y^2$
+    notes:
+    - What became of $yx$ and $xy$?
+    - ''
+    - Which letter stands first in each product?
+    - Is there a term $yx$?
+    answer: 1
+    explanation: The four terms are $x \cdot x$, $x \cdot (-y)$, $y \cdot x$ and $y \cdot (-y)$. The two in the middle do
+      not cancel, since $xy$ and $yx$ are different words.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/InsteadOfExponents.lean
+      declaration: Arche.Drills.Items.InsteadOfExponents.letters_that_do_not_commute
+      scope: In the ring of finite sums of words in two letters with integer coefficients, xy and yx are different, (x +
+        y)(x - y) is x² - xy + yx - y², and it is different from each of the other three options.
+- name: maps-out
+  title: What may be put in?
+  show: 2
+  place: after "one comes to"
+  note: '*Which rules hold between the letters?* These rules have to hold for the images too. With integer coefficients
+    nothing more is needed. An element that has an inverse must go to an element that has one.'
+  items:
+  - id: dev.ring.free.monoid.instead-of-exponents/count-the-choices
+    marks: {purpose: maps-out-of-a-monoid-ring, capability: apply, about: [ring.free.monoid], needs: [], world: Z/8, load: 2,
+      belief: Only the number of letters matters.}
+    form: numbers
+    question: A ring homomorphism respects sums and products and sends $1$ to $1$. Let $\mathbb{Z}/8$ be the ring of remainders
+      on division by $8$. How many ring homomorphisms are there to $\mathbb{Z}/8$ from the ring of all finite sums, with
+      integer coefficients, of the following terms? Two sums are equal only if all coefficients are equal.
+    rows:
+    - the powers $1, X, X^2, \dots$
+    - the products $X^iY^j$ with $i, j \ge 0$, where $XY = YX$
+    - the powers $X^i$ with $i$ any integer
+    - $1$ and $g$, where $g^2 = 1$
+    answer:
+    - 8
+    - 64
+    - 4
+    - 4
+    explanation: The integers can be sent to $\mathbb{Z}/8$ in one way only. In the first case the image of $X$ is free.
+      In the second there are two free choices, which commute because the ring is commutative. In the third $X$ must go
+      to an element with an inverse, and these are $1, 3, 5, 7$. In the last $g$ must go to an element with the square $1$.
+      These are again $1, 3, 5, 7$, since $9$, $25$ and $49$ leave the remainder $1$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/InsteadOfExponents.lean
+      declaration: Arche.Drills.Items.InsteadOfExponents.count_the_choices
+      scope: There are 8, 64, 4 and 4 ring homomorphisms to ℤ/8 from the four rings of finite sums; in each ring the listed
+        powers or products count as different, and in the last g ≠ 1. The elements of ℤ/8 with an inverse are 1, 3, 5, 7,
+        and these are also the ones with the square 1. There is exactly one ring homomorphism from the integers to ℤ/8.
+  - id: dev.ring.free.monoid.instead-of-exponents/two-maps-for-two-letters
+    marks: {purpose: maps-out-of-a-monoid-ring, capability: recognise, about: [ring.free.eg-monoids], needs: [], world: plane
+        lattice, load: 2, belief: Two letters may be sent to any two elements.}
+    form: choice
+    many: true
+    question: Polynomials in $X$ and $Y$ have integer coefficients, and $XY = YX$. A ring homomorphism respects sums and
+      products and sends $1$ to $1$. Additive maps from pairs of integers to pairs of integers are added point by point,
+      and multiplied by doing one after the other. For which $s$ and $t$ is there a ring homomorphism from the polynomials
+      to these maps with $X \mapsto s$ and $Y \mapsto t$?
+    options:
+    - $s(x, y) = (y, x)$ and $t(x, y) = (2x, 2y)$
+    - $s(x, y) = (y, x)$ and $t(x, y) = (x, 0)$
+    - $s(x, y) = (x + y, y)$ and $t(x, y) = (x + 3y, y)$
+    - $s(x, y) = (-y, x)$ and $t(x, y) = (y, x)$
+    notes:
+    - ''
+    - Follow $(1, 0)$ in both orders.
+    - ''
+    - Follow $(1, 0)$ in both orders.
+    answer:
+    - 0
+    - 2
+    explanation: It is necessary and sufficient that $st = ts$. Doubling commutes with every additive map. In the third
+      case both products are $(x, y) \mapsto (x + 4y, y)$. In the second, $(1, 0)$ goes to $(0, 1)$ by $t$ and then $s$,
+      but to $(0, 0)$ by $s$ and then $t$. In the last, $(1, 0)$ goes to $(-1, 0)$ by $t$ and then $s$, but to $(1, 0)$
+      by $s$ and then $t$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/InsteadOfExponents.lean
+      declaration: Arche.Drills.Items.InsteadOfExponents.two_maps_for_two_letters
+      scope: For any two elements s and t of any ring there is a ring homomorphism, with 1 going to 1, from the polynomials
+        in X and Y with X ↦ s and Y ↦ t exactly if st = ts. It exists for the first and the third pair of maps and not for
+        the other two. That doubling commutes with every additive map, and the products and values in the explanation, are
+        proved too. The polynomials are taken as the finite sums of pairs of exponents.
+- name: highest
+  title: Find the largest
+  show: 2
+  place: after "also if negative exponents are allowed"
+  note: '*Begin at one end.* The largest result comes only from the two largest parts, and the smallest only from the two
+    smallest. This needs an order that is kept when both sides are combined with the same thing.'
+  items:
+  - id: dev.ring.free.monoid.instead-of-exponents/find-the-die
+    marks: {purpose: divide-from-the-top, capability: apply, about: [ring.free.ordered], needs: [], world: dice, load: 2,
+      belief: From the sums one cannot know the parts.}
+    form: numbers
+    question: A die with three faces shows $1$, $2$, $3$. It is thrown together with a secret die, which has three faces
+      with positive whole numbers. Among the $9$ cases the sums $2, 3, 4$ occur once each and the sums $5, 6, 7$ twice each.
+      Find the numbers on the secret die, the smallest first.
+    rows:
+    - smallest
+    - middle
+    - largest
+    answer:
+    - 1
+    - 4
+    - 4
+    explanation: 'The largest sum is $7 = 3 + 4$, and it occurs twice, so the largest number on the secret die is $4$, and
+      it stands there twice. These two faces give the sums $5, 6, 7$ twice each. What is left is $2, 3, 4$, once each, and
+      this belongs to the number $1$. With polynomials: $(X + X^2 + X^3)(X + 2X^4)$.'
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/InsteadOfExponents.lean
+      declaration: Arche.Drills.Items.InsteadOfExponents.find_the_die
+      scope: Three positive whole numbers in order of size give the sums 2, 3, 4 once each and 5, 6, 7 twice each together
+        with the die 1, 2, 3 exactly if they are 1, 4, 4. The product of the two polynomials is proved too.
+  - id: dev.ring.free.monoid.instead-of-exponents/which-can-be-ordered
+    marks: {purpose: orders-that-are-respected, capability: recognise, about: [ring.free.ordered], needs: [], world: monoids,
+      load: 2, belief: Whatever can be ordered can be ordered so that products respect it.}
+    form: choice
+    many: true
+    question: In which of these cases can the elements be put in an order, of two different ones always one the smaller,
+      such that $m < m^\prime$ always implies $mn < m^\prime n$? Here $mn$ stands for $m$ and $n$ combined.
+    options:
+    - the integers, combined by adding
+    - the hours $0, 1, 2, 3, 4$, combined by adding on a clock with five hours
+    - the positive fractions, combined by multiplying
+    - the numbers $0, 1, 2, \dots$, combined by multiplying
+    notes:
+    - ''
+    - Where does one come by adding $1$ five times?
+    - ''
+    - What does $0$ do to $1$ and to $2$?
+    answer:
+    - 0
+    - 2
+    explanation: The integers and the positive fractions have their usual order, and it is kept when one adds an integer
+      or multiplies by a positive fraction. On the clock let $h$ be the hour $1$. If $0 < h$, then adding $h$ again and
+      again gives $0 < 1 < 2 < 3 < 4 < 0$, and if $h < 0$, the same with all signs turned round. In the last case $1$ and
+      $2$ both become $0$ when they are multiplied by $0$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/InsteadOfExponents.lean
+      declaration: Arche.Drills.Items.InsteadOfExponents.which_can_be_ordered
+      scope: The integers under addition and the positive fractions under multiplication have such an order, namely the
+        usual one. For the five hours under addition and the numbers 0, 1, 2, … under multiplication no order whatever has
+        the property.
+- name: hidden
+  title: What is lost?
+  show: 2
+  place: after "It was still called open in 2026"
+  note: '*Look for a second factor.* Multiplying by $u$ loses something if $uv = 0$ for some $v \ne 0$. Whether there is
+    such a $v$ one finds out by setting the product equal to $0$ and solving for the coefficients.'
+  items:
+  - id: dev.ring.free.monoid.instead-of-exponents/which-dice-hide
+    marks: {purpose: averages-hide, capability: recognise, about: [ring.free.false-domain], needs: [], world: dice, load: 2,
+      belief: Only an ordinary die hides everything.}
+    form: choice
+    many: true
+    question: A known die is thrown together with a secret one, which also has six faces. You are told only how often each
+      remainder on division by $3$ occurs for the sum. With which known dice do you learn nothing about the numbers on the
+      secret die, whatever they are?
+    options:
+    - a die with $1, 2, 3, 4, 5, 6$
+    - a die with $1, 1, 2, 2, 3, 3$
+    - a die with $1, 2, 3, 4, 5, 5$
+    - a die with $1, 1, 2, 3, 3, 3$
+    notes:
+    - ''
+    - ''
+    - On how many faces is the remainder $2$?
+    - On how many faces is the remainder $0$?
+    answer:
+    - 0
+    - 1
+    explanation: On the first two dice each remainder stands on two faces. Then for each face of the secret die every remainder
+      of the sum occurs twice. On the third die the remainders $0, 1, 2$ stand on $1$, $2$ and $3$ faces, and on the last
+      on $3$, $2$ and $1$. If the secret die shows $3$ on all faces, one gets six times these numbers, and if it shows $1$
+      on all faces, they are moved by one place. So one can tell these two dice apart.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/InsteadOfExponents.lean
+      declaration: Arche.Drills.Items.InsteadOfExponents.which_dice_hide
+      scope: With the first two dice, any two secret dice with the same number of faces and positive whole numbers give
+        each remainder equally often, whatever that number of faces is. With the other two dice this fails for every number
+        of faces from 1 on, because the secret dice with only 3 and with only 1 can be told apart. The counts of the explanation,
+        for a secret die with six faces, are proved too.
+  - id: dev.ring.free.monoid.instead-of-exponents/which-divide-zero
+    marks: {purpose: zero-divisors-in-a-group-ring, capability: apply, about: [ring.free.false-domain], needs: [], world: group
+        of order 2, load: 3, belief: In a ring with zero divisors every element is one.}
+    form: choice
+    many: true
+    question: Let $g$ be a letter with $g^2 = 1$, and consider the sums $p + qg$ with integers $p$ and $q$. Two such sums
+      are equal only if both coefficients are equal. For which of these $u$ is there an element $v \ne 0$ of this kind with
+      $uv = 0$?
+    options:
+    - $1 + g$
+    - $2 - 2g$
+    - $1 + 2g$
+    - $3$
+    notes:
+    - ''
+    - ''
+    - Write $v = a + bg$ and multiply out.
+    - What is $3v$?
+    answer:
+    - 0
+    - 1
+    explanation: $(1 + g)(1 - g) = 1 - g^2 = 0$, and also $(2 - 2g)(1 + g) = 0$. For the third let $(1 + 2g)(a + bg) = (a
+      + 2b) + (2a + b)g = 0$. Then $a = -2b$ and $b = -2a$, so $a = 4a$, and $a = b = 0$. And $3(a + bg) = 0$ only if $a
+      = b = 0$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/InsteadOfExponents.lean
+      declaration: Arche.Drills.Items.InsteadOfExponents.which_divide_zero
+      scope: In every ring with an element g such that g² = 1 and a + bg = c + dg only if a = c and b = d, there is a sum
+        v = a + bg other than 0 with uv = 0 for u = 1 + g and u = 2 - 2g, and there is none for u = 1 + 2g and u = 3. Such
+        a ring exists. The products of the explanation are proved too.

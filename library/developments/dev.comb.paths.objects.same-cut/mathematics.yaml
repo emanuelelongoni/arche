@@ -1,0 +1,46 @@
+# The mathematics that the reading states in its own prose and that no atom holds, with its certificates (R16).
+- id: m1
+  place: '"The same cut in a polygon" and the pause after it'
+  claim: >-
+    Fix one side of a convex polygon with n + 3 corners. A set of diagonals that do not cross and cut the polygon into triangles, and a triple of an i with 0 <= i <= n, such a set for a polygon with i + 2 corners and one for a polygon with n - i + 2 corners, correspond to each other one to one, so that the cuts of polygons and the binary trees satisfy the same recursion and there is a bijection between the binary trees with n nodes and the cuts of a polygon with n + 2 corners.
+    Of the 15 partitions of {1, 2, 3, 4} exactly one has crossing blocks, the one with the blocks {1, 3} and {2, 4}.
+  lean:
+    path: lean/Arche/Developments/SameCut/Claim1.lean
+    declaration: Arche.Developments.SameCut.Claim1.certificate
+    scope: "The whole claim, for every n >= 0. A convex polygon is given by its corners in their order along the boundary, numbered from one end of the fixed side to the other, and two diagonals cross if their ends alternate in this order. That this describes diagonals in the plane is not proved. The bijection between trees and cuts is the one of the reading: cut, translate the two parts, put them together again."
+    status: certified
+    axioms: [propext, Classical.choice, Quot.sound]
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m2
+  place: '"One equation" and "The first mistake"'
+  claim: >-
+    Two power series over the rational numbers with the constant term 1 and the same square are equal. There is exactly one series C with C = 1 + X C^2, and it satisfies (1 - 2XC)^2 = 1 - 4X. The series sum binom(1/2, k) X^k has the square 1 + X, and the coefficient C_n is -1/2 binom(1/2, n+1) (-4)^(n+1) = (2n)! / (n! (n+1)!) = binom(2n, n) - binom(2n, n+1).
+  lean:
+    path: lean/Arche/Developments/SameCut/Claim2.lean
+    declaration: Arche.Developments.SameCut.Claim2.certificate
+    scope: "The whole claim, for power series over the rational numbers, n = 0 included. binom(1/2, k) is Mathlib's Ring.choose, and it is stated that this is the product 1/2 (1/2 - 1) ... (1/2 - k + 1) divided by k!. It is also stated that the coefficients of the one solution C are the numbers with C_0 = 1 and the recursion of the cut (Mathlib's catalan). The difference binom(2n, n) - binom(2n, n+1) is proved here by calculation, not by reflecting paths as in \"The first mistake\"; that these numbers count the balanced sequences is the atom comb.count.catalan."
+    status: certified
+    axioms: [propext, Classical.choice, Quot.sound]
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m3
+  place: 'The opening and the problem "What the turning tells"'
+  claim: >-
+    The five cuts of a pentagon into triangles arise from any one of them by turning. Let p >= 5 be a prime number. No cut of a regular polygon with p corners into triangles goes to itself under a turn by k steps with 0 < k < p, so that p divides the number of these cuts, and p divides C_(p-2) = binom(2p-4, p-2) / (p-1). For p = 5, 7, 11 this number is 5, 42, 4862.
+  lean:
+    path: lean/Arche/Developments/SameCut/Claim3.lean
+    declaration: Arche.Developments.SameCut.Claim3.certificate
+    scope: "The whole claim, with a polygon given by its corners in their order along the boundary and a turn as the addition of k modulo the number of corners. That this describes diagonals and turns of a regular polygon in the plane is not proved. It is also proved that the p turned cuts are all different, and that the turns of a cut of the pentagon by 0, 1, 2, 3, 4 steps give each of the five cuts exactly once."
+    status: certified
+    axioms: [propext, Classical.choice, Quot.sound]
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m4
+  place: '"Orders are more than brackets" and the problem "How many orders for one bracketing?"'
+  claim: >-
+    For a binary tree with n nodes let h(v) be the number of nodes in the part that begins with the node v, v included. The number of orders of the nodes in which every node comes after all other nodes of its part is n! divided by the product of all h(v). The sum of these numbers over all binary trees with n nodes is n!. For n = 3 the numbers are 2, 1, 1, 1, 1.
+  lean:
+    path: lean/Arche/Developments/SameCut/Claim4.lean
+    declaration: Arche.Developments.SameCut.Claim4.certificate
+    scope: "The whole claim, for every binary tree, the empty one included. An order is a bijection of the nodes with the moments 0, ..., n-1 in which a node has a later moment than every other node of its part, and h(v) is the number of nodes of the part of v; neither is defined by a formula. That the division leaves no remainder is stated too. For n = 3 the five trees are listed, and the 2 belongs to the tree of (ab)(cd). The formula and the sum are proved with the cut at the first node, as in the reading. The reason that the reading gives for the sum, that every order of the multiplications belongs to exactly one bracketing, is not stated as a bijection, and that brackets are the same thing as binary trees is left to the reader."
+    status: certified
+    axioms: [propext, Classical.choice, Quot.sound]
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer

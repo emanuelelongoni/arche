@@ -1,0 +1,187 @@
+owner: dev.comb.genfun.labelled.names-change
+piles:
+- name: share
+  title: Do the things have names?
+  show: 2
+  place: after the sentence on two rooms
+  note: '*Exchange two of them.* Take one thing from the first part and one from the second, and let them change places.
+    Is it another case, or the same one?'
+  items:
+  - id: dev.comb.genfun.labelled.names-change/which-have-names
+    marks: {purpose: names-or-only-sizes, capability: recognise, about: [comb.genfun.labelled], needs: [], world: things
+        to share out, load: 1, belief: Whatever is shared out in two parts needs a binomial coefficient.}
+    form: choice
+    many: true
+    question: Here $n \ge 2$ things are divided into a first and a second part. In which cases must one also say *which*
+      of the things go into the first part, and not only how many?
+    options:
+    - $n$ different books are given to Anna and Boris
+    - $n$ equal balls are put into a red and a blue box
+    - $n$ people stand in two queues, at the left and at the right door
+    - $n$ equal coins are divided between Anna and Boris
+    notes:
+    - ''
+    - Exchange a ball from the red box with one from the blue box. Is it another case?
+    - ''
+    - Exchange a coin of Anna with one of Boris. Is it another case?
+    answer:
+    - 0
+    - 2
+    explanation: 'The books and the people can be told apart, so for $k$ things in the first part there are $\binom nk$
+      choices. Equal balls and equal coins cannot be told apart: there the number $k$ says everything.'
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/NamesChange.lean
+      declaration: Arche.Drills.Items.NamesChange.which_have_names
+      scope: 'All four options, for every n >= 2: with the number of things in the first part fixed, different things (books,
+        people in the first queue) can still be chosen in more than one way, equal things (balls, coins) cannot. For k things
+        there are n-choose-k choices of different things and exactly one of equal things. For n < 2 the number always suffices,
+        so there no option would be right. That books and people have names, and equal balls and coins do not, is the reading
+        of the question.'
+  - id: dev.comb.genfun.labelled.names-change/two-queues
+    marks: {purpose: multiply-shares-out, capability: apply, about: [comb.genfun.labelled, comb.genfun.exponential], needs: [],
+      world: people at doors, load: 2, belief: The number of ways does not depend on what happens in the two parts.}
+    form: numbers
+    question: Four people go to a house with a left and a right door. It may happen that nobody goes to one of the doors.
+      How many ways are there
+    rows:
+    - if they form a queue at each door, and the order in it counts?
+    - if only who goes to which door counts?
+    answer:
+    - 120
+    - 16
+    explanation: A queue is an order, with the exponential series $\frac1{1 - X}$. Two of them have $\frac1{(1 - X)^2} =
+      \sum (n+1)X^n$, so there are $4! \cdot 5 = 120$ ways. Without order the series is $\exp(X)\exp(X) = \exp(2X)$, which
+      gives $2^4 = 16$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/NamesChange.lean
+      declaration: Arche.Drills.Items.NamesChange.two_queues
+      scope: Both numbers, where a way is a pair of lists that together contain each person once, or a map from the people
+        to the two doors. For n people there are n!(n+1) and 2^n ways. The series 1/(1-X), its square with the coefficients
+        n+1, and exp(X)exp(X) = exp(2X) are proved from these counts.
+- name: sets-of-things
+  title: What is it made of?
+  show: 2
+  place: after the pause on circles
+  note: '*Pieces without an order.* Say what one piece is, and in how many ways each number of people can form one.'
+  items:
+  - id: dev.comb.genfun.labelled.names-change/pairs-and-singles
+    marks: {purpose: exp-means-a-set-of, capability: apply, about: [comb.genfun.exponential, comb.genfun.labelled], needs: [],
+      world: dancing pairs, load: 3, belief: One may divide by the number of orders only if there are no names.}
+    form: numbers
+    question: Six people come to a dance.
+    rows:
+    - In how many ways can they form three pairs?
+    - In how many ways can they form pairs if any number of them, even all, may stay alone?
+    answer:
+    - 15
+    - 76
+    explanation: One pair has the exponential series $\frac{X^2}2$. A set of pairs has $\exp\bigl(\frac{X^2}2\bigr)$, and
+      $6!$ times the coefficient $\frac1{2^3 \cdot 3!}$ is $15$. If people may stay alone, a piece has the series $X + \frac{X^2}2$.
+      With $0, 1, 2, 3$ pairs there are $1 + 15 + 45 + 15 = 76$ ways.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/NamesChange.lean
+      declaration: Arche.Drills.Items.NamesChange.pairs_and_singles
+      scope: Both numbers, where a way is a partition of the set of the six people into blocks of size 2, or of size 1 or
+        2. With 0, 1, 2, 3 pairs there are 1, 15, 45, 15. For every number of people the exponential series are exp(X^2/2)
+        and exp(X + X^2/2), and the coefficient of X^6 in the first is 1/(2^3 * 3!).
+  - id: dev.comb.genfun.labelled.names-change/read-a-series
+    marks: {purpose: multiply-shares-out, capability: select, about: [comb.genfun.labelled, comb.genfun.exponential], needs: [],
+      world: queues, load: 2, belief: A product of series belongs to two structures on the same set.}
+    form: choice
+    question: Which structures on a set of $n$ named people have the exponential series $\dfrac{\exp(X)}{1 - X}$?
+    options:
+    - All of them stand in a queue
+    - All of them stand in a queue, and one of them is marked
+    - Some of them, perhaps none or all, stand in a queue
+    - They stand in two queues, a first and a second
+    notes:
+    - This is $\frac1{1 - X}$ alone.
+    - How many ways are there for two people? And in the series?
+    - ''
+    - What would the second factor be then?
+    answer: 2
+    explanation: 'The product divides the people into two parts. On one part nothing is to be chosen: these people stay
+      outside. The other part gets an order. The numbers are $1, 2, 5, 16, \dots$. For two people $a$ and $b$ the queues
+      are the empty one, $a$, $b$, $ab$ and $ba$.'
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/NamesChange.lean
+      declaration: Arche.Drills.Items.NamesChange.read_a_series
+      scope: Only the third option has the series exp(X)/(1-X), where the structures themselves are counted as lists. It
+        is proved that a queue of some people is a division into a part without a choice and a part in a queue, that the
+        numbers begin with 1, 2, 5, 16, and that the five queues for two people are those listed. The first option has 1/(1-X),
+        the second has 4 ways for two people instead of 5, and the fourth has two factors 1/(1-X).
+- name: blocks
+  title: Count the blocks
+  show: 3
+  place: after the note on two bases
+  note: '*Two ways to begin.* Add one element and ask where it can go. Or put in small numbers and see what they say.'
+  items:
+  - id: dev.comb.genfun.labelled.names-change/five-guests
+    marks: {purpose: add-one-element, capability: apply, about: [comb.genfun.bell-recursion], needs: [], world: tables,
+      load: 2, belief: Each new guest multiplies the number of ways by the number of tables.}
+    form: numbers
+    question: For $0, 1, 2, 3, 4$ guests there are $1, 1, 2, 5, 15$ ways to sit at tables, where only who sits with whom
+      counts. Now five guests come.
+    rows:
+    - In how many ways can they sit if the fifth guest sits alone?
+    - In how many ways if exactly one other guest sits with the fifth?
+    answer:
+    - 15
+    - 20
+    explanation: 'In the first case all four others sit among themselves, in one of $15$ ways. In the second there are $4$
+      choices for the one who joins the fifth guest, and the other three sit in one of $5$ ways: $4 \cdot 5 = 20$. With
+      all cases together there are $1 \cdot 1 + 4 \cdot 1 + 6 \cdot 2 + 4 \cdot 5 + 1 \cdot 15 = 52$ ways.'
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/NamesChange.lean
+      declaration: Arche.Drills.Items.NamesChange.five_guests
+      scope: Both numbers, counted as partitions of the set of the guests, and the given numbers 1, 1, 2, 5, 15 too. Sorted
+        by the number of those who do not sit with the fifth guest there are 1*1, 4*1, 6*2, 4*5 and 1*15 ways, and the fifth
+        guest sits alone exactly if these are all four others.
+  - id: dev.comb.genfun.labelled.names-change/two-tables-two-circles
+    marks: {purpose: add-one-element, capability: apply, about: [comb.count.stirling, comb.genfun.cycles], needs: [], world: groups
+        and circles, load: 2, belief: In a circle the order does not matter.}
+    form: numbers
+    question: Four people form exactly two groups, neither of them empty, and the groups have no order. How many ways are
+      there
+    rows:
+    - if only who is with whom counts?
+    - if each group stands in a circle, and it also counts who follows whom in it, clockwise?
+    answer:
+    - 7
+    - 11
+    explanation: 'There are $2^4 = 16$ ways to share them out between a first and a second group. Leave out the two with
+      an empty group and halve the rest: $7$. Of these $4$ have the sizes $3$ and $1$, and $3$ have the sizes $2$ and $2$.
+      Three people can form a circle in $2$ ways, and one or two people in one way. So there are $4 \cdot 2 + 3 = 11$ ways
+      with circles.'
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/NamesChange.lean
+      declaration: Arche.Drills.Items.NamesChange.two_tables_two_circles
+      scope: 'Both numbers: partitions of four people into exactly two blocks, and such partitions with a circle on each
+        block, where a circle says who follows whom. The 11 ways are also the number of permutations with exactly two cycles.
+        The steps of the explanation are proved: 16 divisions, 14 without an empty group, 4 partitions with the sizes 3
+        and 1, 3 with the sizes 2 and 2, and 2, 1, 1 circles for three, two and one people.'
+  - id: dev.comb.genfun.labelled.names-change/cube-in-falling-products
+    marks: {purpose: change-the-basis, capability: apply, about: [comb.count.stirling], needs: [], world: polynomials, load: 2,
+      belief: Powers and falling products have nothing to do with each other.}
+    form: numbers
+    question: There are numbers $u$ and $v$ with $x^3 = x(x-1)(x-2) + u\,x(x-1) + v\,x$ for all $x$.
+    rows:
+    - $u$
+    - $v$
+    answer:
+    - 3
+    - 1
+    explanation: 'Put $x = 1$: $1 = v$. Put $x = 2$: $8 = 2u + 2v$, so $u = 3$. There are $3$ ways to cut three things into
+      two blocks, and one way to leave them in one.'
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/NamesChange.lean
+      declaration: Arche.Drills.Items.NamesChange.cube_in_falling_products
+      scope: The equation holds for all real x exactly if u = 3 and v = 1, and the two values x = 1 and x = 2 already force
+        this. The numbers of partitions of three things into two blocks and into one block are proved to be 3 and 1.

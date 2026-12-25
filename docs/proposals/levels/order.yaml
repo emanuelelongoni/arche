@@ -1427,6 +1427,9 @@ categorical/which-theories-have-one-countable:
 categorical/what-cannot-told-apart:
   compactness/what-compactness-what-build: logic.types.indiscernibles uses logic.models.compactness
   ramsey/what-happens-infinite-sets: logic.types.indiscernibles uses comb.ramsey.hypergraph
+categorical/when-one-large-size-decides:
+  compactness/how-large-can-models: logic.types.strongly-minimal uses logic.models.lowenheim-skolem
+  sizes/what-fits-into-list: logic.types.strongly-minimal uses set.size.countable-union
 definable/which-properties-finite-graphs-have:
   categorical/how-one-go-back-forth: logic.models.random-graph uses logic.models.dense-orders
   compactness/what-compactness-what-build: logic.models.zero-one uses logic.models.compactness
@@ -1446,6 +1449,9 @@ real-algebra/what-certifies-inequalities-have-no:
   ordered/what-prevents-order: logic.real.seventeen uses logic.real.orders
   ordered/what-special-about-real-numbers: logic.real.positivstellensatz uses logic.real.closure, and 1 more
   real-algebra/which-statements-about-real-numbers: logic.real.positivstellensatz uses logic.real.transfer, and 1 more
+real-algebra/what-inequalities-draw:
+  ordered/what-prevents-order: logic.real.cells uses logic.real.closed
+  real-algebra/which-statements-about-real-numbers: logic.real.cells uses logic.real.elimination
 modal/what-box-say-provability:
   modal/what-true-all-frames: logic.modal.provability uses logic.modal.bisimulation
 modal/what-box-say-space:
@@ -1472,6 +1478,14 @@ degrees/there-problems-not-help-each:
 degrees/what-makes-single-sequence-random:
   degrees/there-problems-not-help-each: logic.degrees.randomness uses logic.degrees.trees
   one-argument/what-program-not-know-about: logic.diagonal.complexity-facts uses logic.diagonal.universal
+undecidable-math/which-sets-equations-describe:
+  continued/when-repeat: logic.diagonal.exponential-diophantine uses nt.approx.pell-all
+  fixed-points/beads: logic.diagonal.mrdp uses nt.modular.lucas
+  one-argument/what-can-theory-arithmetic-not: logic.diagonal.mrdp uses logic.diagonal.halting-listable
+  one-argument/what-program-not-know-about: logic.diagonal.mrdp uses logic.diagonal.halting, and 1 more
+undecidable-math/what-words-hide:
+  one-argument/what-can-theory-arithmetic-not: logic.diagonal.rewriting uses logic.diagonal.halting-listable
+  undecidable-math/which-sets-equations-describe: logic.diagonal.rewriting uses logic.diagonal.register-machine
 sizes/how-two-injections-turned-into:
   choice/how-many-forms-choice-appear: set.size.square uses grp.order.zorn
   line-gaps/what-missing-between-fractions: set.size.continuum uses ana.line.dense
@@ -1504,7 +1518,10 @@ forcing/what-martin-s-axiom-decide:
   forcing/what-dense-sets-ask-filter: logic.forcing.continuum uses logic.forcing.ccc, and 1 more
   measure/what-length-for-complicated-set: logic.forcing.null uses ana.lebesgue.existence
 forcing/how-condition-decide-formula:
-  forcing/what-dense-sets-ask-filter: logic.forcing.cohen uses logic.forcing.dense, and 1 more
+  forcing/what-dense-sets-ask-filter: logic.forcing.cohen uses logic.forcing.dense, and 2 more
+forcing/which-universe-is-smallest:
+  compactness/how-large-can-models: logic.sets.constructible-gch uses logic.models.lowenheim-skolem
+  sizes/how-two-injections-turned-into: logic.sets.constructible-gch uses set.size.square
 compact/why-products-compact-spaces-compact:
   choice/how-many-forms-choice-appear: top.compact.subbase uses grp.order.zorn, and 1 more
 compact/what-compactness-mean-for-distance:

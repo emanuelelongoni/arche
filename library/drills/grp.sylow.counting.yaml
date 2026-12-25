@@ -1,0 +1,158 @@
+owner: grp.sylow.counting
+piles:
+- name: sieve
+  title: Which numbers are left?
+  show: 3
+  note: '*First divide.* Take the whole power of $p$ out of the number of elements. Only then write down divisors. And ask
+    at the end whether the number that is left is known to occur, or only not excluded.'
+  items:
+  - id: grp.sylow.counting/order-eighty-four
+    marks: {purpose: which-counts-are-allowed, capability: apply, about: [grp.sylow.counting], needs: [], world: '84', load: 2,
+      belief: Any number that is $1$ modulo $p$ is allowed.}
+    form: choice
+    question: A group has $84 = 7 \cdot 12$ elements. Which numbers of Sylow $7$-subgroups does the theorem allow?
+    options:
+    - only $1$
+    - $1$ and $8$
+    - $1$ and $12$
+    - $1$, $8$ and $15$
+    answer: 0
+    explanation: The divisors of $12$ are $1, 2, 3, 4, 6, 12$. Only $1$ is $1$ modulo $7$. So every group with $84$ elements
+      has a normal subgroup with $7$ elements.
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/SylowCounting.lean
+      declaration: Arche.Drills.Items.SylowCounting.order_eighty_four
+      scope: To be written.
+  - id: grp.sylow.counting/order-seventy-two
+    marks: {purpose: which-counts-are-allowed, capability: apply, about: [grp.sylow.counting], needs: [], world: '72', load: 2,
+      belief: The count must be $1$ modulo $9$.}
+    form: choice
+    many: true
+    question: A group has $72 = 9 \cdot 8$ elements. Which numbers of Sylow $3$-subgroups does the theorem allow?
+    options:
+    - $1$
+    - $2$
+    - $4$
+    - $8$
+    answer:
+    - 0
+    - 2
+    explanation: The divisors of $8$ are $1, 2, 4, 8$. The numbers $2$ and $8$ leave the remainder $2$ modulo $3$. So $1$
+      and $4$ are left.
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/SylowCounting.lean
+      declaration: Arche.Drills.Items.SylowCounting.order_seventy_two
+      scope: To be written.
+  - id: grp.sylow.counting/order-forty-five
+    marks: {purpose: which-counts-are-allowed, capability: apply, about: [grp.sylow.counting], needs: [], world: '45', load: 2}
+    form: yesno
+    question: A group has $45$ elements. Must all its Sylow subgroups be normal?
+    answer: true
+    explanation: For $5$ the divisors of $9$ are $1, 3, 9$, and only $1$ is $1$ modulo $5$. For $3$ the divisors of $5$
+      are $1$ and $5$, and $5$ is $2$ modulo $3$. So there is one Sylow subgroup for each of the two primes.
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/SylowCounting.lean
+      declaration: Arche.Drills.Items.SylowCounting.order_forty_five
+      scope: To be written.
+- name: room
+  title: How many elements?
+  show: 2
+  note: '*Subgroups share $e$.* Before you multiply, ask what two different ones can have in common. The answer depends
+    on whether $p$ divides the number of elements of the group once or more often.'
+  items:
+  - id: grp.sylow.counting/six-times-four
+    marks: {purpose: from-subgroups-to-elements, capability: apply, about: [grp.sylow.counting], needs: [], world: '30',
+      load: 2, belief: Six subgroups with five elements have thirty elements.}
+    form: choice
+    question: A group with $30$ elements has six Sylow $5$-subgroups. How many elements of order $5$ has it?
+    options:
+    - $6$
+    - $24$
+    - $25$
+    - $30$
+    answer: 1
+    explanation: Each of the six has $5$ elements, and $4$ of them have order $5$. Two different ones have only $e$ in common.
+      So there are $6 \cdot 4 = 24$. (With so many there is no room for ten subgroups with three elements. In fact, no group
+      with $30$ elements has six Sylow $5$-subgroups.)
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/SylowCounting.lean
+      declaration: Arche.Drills.Items.SylowCounting.six_times_four
+      scope: To be written.
+  - id: grp.sylow.counting/from-elements-to-subgroups
+    marks: {purpose: from-subgroups-to-elements, capability: apply, about: [grp.sylow.counting], needs: [], world: '168',
+      load: 2, belief: There are as many subgroups as elements of order $3$.}
+    form: choice
+    question: A group with $168 = 8 \cdot 3 \cdot 7$ elements has $56$ elements of order $3$. How many Sylow $3$-subgroups
+      has it?
+    options:
+    - $7$
+    - $14$
+    - $28$
+    - $56$
+    answer: 2
+    explanation: The prime $3$ divides $168$ once. So each Sylow $3$-subgroup has two elements of order $3$, and each such
+      element lies in just one of them. $56 / 2 = 28$. Indeed $28$ divides $56$ and is $1$ modulo $3$.
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/SylowCounting.lean
+      declaration: Arche.Drills.Items.SylowCounting.from_elements_to_subgroups
+      scope: To be written.
+- name: careful
+  title: Is it allowed to conclude this?
+  show: 3
+  note: '*Which words are used?* The theorem speaks of Sylow subgroups, of one prime at a time, and it says what cannot
+    happen. Check for each conclusion that it uses no more than this.'
+  items:
+  - id: grp.sylow.counting/thirty-six
+    marks: {purpose: what-the-count-does-not-give, capability: explain, about: [grp.sylow.counting], needs: [permutations],
+      world: '36', load: 3, belief: Different Sylow $p$-subgroups meet only in $e$.}
+    form: fault
+    question: 'Someone wants to show: if a group with $36$ elements has four Sylow $3$-subgroups, then its Sylow $2$-subgroup
+      is normal. Find the first line that does not follow.'
+    lines:
+    - Since $36 = 9 \cdot 4$, each Sylow $3$-subgroup has $9$ elements.
+    - So each of the four has $8$ elements different from $e$.
+    - Together they have $4 \cdot 8 = 32$ elements different from $e$.
+    - So at most $36 - 32 = 4$ elements lie in no Sylow $3$-subgroup, or are $e$.
+    - A Sylow $2$-subgroup has $4$ elements, so it consists of just these. So there is only one, and it is normal.
+    answer: 2
+    explanation: 'Two different subgroups with $9$ elements can have three elements in common, not only $e$. This does happen:
+      take the pairs $(x, y)$ of an even permutation $x$ of four things and a remainder $y$ modulo $3$. All four Sylow $3$-subgroups
+      contain the pairs $(e, y)$. The claim itself is true, but it needs another proof.'
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/SylowCounting.lean
+      declaration: Arche.Drills.Items.SylowCounting.thirty_six
+      scope: To be written.
+  - id: grp.sylow.counting/allowed-but-impossible
+    marks: {purpose: what-the-count-does-not-give, capability: explain, about: [grp.sylow.counting], needs: [], world: '66',
+      load: 3, belief: What the theorem does not exclude does occur.}
+    form: yesno
+    question: For a group with $66 = 3 \cdot 22$ elements the theorem allows $22$ Sylow $3$-subgroups. Is there such a group?
+    answer: false
+    explanation: For $11$ the divisors of $6$ leave only $n_{11} = 1$. So there is a normal subgroup with $11$ elements.
+      Together with a subgroup with $3$ elements it gives a subgroup $K$ with $33$ elements, half of the group, and so normal.
+      An element of order $3$ lies in $K$, for its value in the quotient with two elements must be $e$. But in $K$ the number
+      of Sylow $3$-subgroups divides $11$ and is $1$ modulo $3$. So it is $1$.
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/SylowCounting.lean
+      declaration: Arche.Drills.Items.SylowCounting.allowed_but_impossible
+      scope: To be written.
+  - id: grp.sylow.counting/order-two-in-s4
+    marks: {purpose: what-the-count-does-not-give, capability: recognise, about: [grp.sylow.counting], needs: [permutations],
+      world: S4, load: 2, belief: The count is $1$ modulo $p$ for every subgroup of prime power size.}
+    form: yesno
+    question: Let $H$ be a subgroup with two elements in a finite group. Must the number of its conjugates be odd?
+    answer: false
+    explanation: It is so if $H$ is a Sylow $2$-subgroup. But take four things, and let $H$ consist of $e$ and the exchange
+      of the first two. Its conjugates belong to the exchanges of any two of the four, and there are six of these.
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/SylowCounting.lean
+      declaration: Arche.Drills.Items.SylowCounting.order_two_in_s4
+      scope: To be written.

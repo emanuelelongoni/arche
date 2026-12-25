@@ -81,7 +81,7 @@ A polynomial is an expression in an element of which nothing is known except tha
 
 *What belongs here.* A reading belongs if it asks what polynomials are, what can be put into them, or what remains when the exponents are changed. How polynomials factor belongs with factorisation, and how one makes a ring in which a polynomial has a root belongs with imposed equations.
 
-1. **What can be put in place of X?** 2 atoms.
+1. **What can be put in place of X?** **Exists:** `dev.ring.free.universal.what-goes-for-x`. 2 atoms.
    - *Answer:* Any element that commutes with the coefficients, in any ring that receives them. This is all there is to say about $X$, and it describes the ring of polynomials up to one isomorphism. That such a ring exists is seen by letting $X$ be the shift of a sequence by one place.
    - *Opening:* Divide $X^{10}$ by $X^2-X-1$. The remainder is $55X+34$, two neighbours in the sequence of Fibonacci. This one division computes the tenth power of the golden ratio, of the matrix $\begin{pmatrix}1&1\\1&0\end{pmatrix}$ and of $4$ modulo $11$.
    - *Afterwards the reader can* define a ring homomorphism out of a polynomial ring and prove that there is no other with the given values

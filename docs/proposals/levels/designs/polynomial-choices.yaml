@@ -11,6 +11,7 @@ readings:
   - id: what-can-replace-x
     question: What can be put in place of X?
     role: spine
+    exists: dev.ring.free.universal.what-goes-for-x
     answer: >-
       Any element that commutes with the coefficients, in any ring that receives them. This is all there is to say about $X$, and it describes the ring of polynomials up to one isomorphism. That such a ring exists is seen
       by letting $X$ be the shift of a sequence by one place.
@@ -34,8 +35,8 @@ readings:
       refutes: [ring.free.false-substitution]
     leads:
       kill/adjoin-root: Impose the equation $X^2=X+1$ on the polynomials, and the powers of $X$ are computed as here.
-      annihilate/why-operator-satisfy-own-polynomial: An operator is put in place of $X$. By [[mod.operator.structure]] this makes the vector space a module over the polynomials.
-      affine/averages-need-no-origin: Over a field the substitutions that can be undone form a group isomorphic to that of the affine maps of a line. This is the problem of the page, and it is a theorem.
+      annihilate/why-operator-satisfy-own-polynomial: A linear map of a vector space to itself is put in place of $X$. This makes the vector space a module over the polynomials.
+      affine/averages-need-no-origin: Over a field the substitutions that can be undone form a group isomorphic to that of the affine maps of a line. This is the last problem on the page.
       uniqueness/what-end-category: The same argument, there and back and then uniqueness, for all universal properties at once.
     note: >-
       Name the universal property, and say that it was met before for free modules. The written page kill/polynomial-ring treats the commutative case for its own purpose, so here the weight lies on the existence of the ring and on the commuting. Definition ring.poly.degree

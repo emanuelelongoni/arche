@@ -301,3 +301,81 @@ with Fig("anywhere", 126) as f:
         f.arrow(*at(0, 0), *at(1, 0), cut=(0, 3)); f.arrow(*at(0, 0), *at(0, 1), cut=(0, 3))
     f.text(26, 118, "_b_₁"); f.text(5, 92, "_b_₂"); f.text(156, 122, "_w_₁"); f.text(133, 80, "_w_₂")
     f.arrow(92, 62, 132, 62, cut=(4, 4)); f.text(112, 54, "_T_")
+
+
+# ---------------------------------------------------------------- What can be put in place of X?
+folder("dev.ring.free.universal.what-goes-for-x")
+
+with Fig("clock", 190) as f:
+    cx, cy, r = 128, 94, 68
+    walk = [pow(4, k, 11) for k in range(6)]
+    assert walk == [1, 4, 5, 9, 3, 1] and all((a + b - c) % 11 == 0 for a, b, c in zip(walk, walk[1:], walk[2:]))
+    at = lambda k, q=r: on(cx, cy, q, k, 11)
+    for a, b in zip(walk, walk[1:]):
+        f.arrow(*at(a), *at(b), cut=(6, 7))
+    for k in range(11):
+        f.dot(*at(k), "a" if k in walk else "b", 4.6 if k in walk else 3)
+        x, y = at(k, r + 15); f.text(x, y + 5, str(k), size=13)
+
+with Fig("bars", 140) as f:
+    al, s = (1 + 5 ** .5) / 2, 34
+    L = [al ** k for k in range(5)]
+    for k, w in enumerate(L):
+        y = 8 + 26 * k
+        if k < 2:
+            f.box(10, y, s * w - 2, 18, "wash", 5)
+        else:
+            assert abs(L[k - 1] + L[k - 2] - w) < 1e-9
+            f.box(10, y, s * L[k - 1] - 2, 18, "wash", 5)
+            f.box(10 + s * L[k - 1], y, s * L[k - 2] - 2, 18, "wash", 5)
+
+
+def row(f, x, y, vals, n, w=30, more=True):
+    """A row of n boxes, with the entries of vals from the left."""
+    for i in range(n):
+        f.box(x + w * i, y, w - 4, 24, "wash", 5)
+        if i < len(vals) and vals[i]:
+            f.text(x + w * i + w / 2 - 2, y + 17, vals[i], size=14)
+    if more:
+        f.text(x + w * n + 6, y + 15, "…")
+
+
+with Fig("shift", 140) as f:
+    for k in range(3):
+        row(f, 40, 8 + 48 * k, [""] * k + ["_a_₀", "_a_₁", "_a_₂"], 6)
+        if k:
+            f.text(20, 8 + 48 * k + 17, "_σ_" + ("²" if k > 1 else ""))
+        if k < 2:
+            for i in range(3):
+                x = 53 + 30 * (i + k); f.arrow(x, 34 + 48 * k, x + 30, 54 + 48 * k, cut=(1, 1), head=3.4)
+
+with Fig("product", 128) as f:
+    a, b = (2, 1), (3, 1)
+    rows = [[a[0] * x for x in b] + [0], [0] + [a[1] * x for x in b]]
+    tot = [x + y for x, y in zip(*rows)]
+    assert tot == [6, 5, 1]
+    for k, (t, v) in enumerate((("2(3 + _X_)", rows[0]), ("_X_(3 + _X_)", rows[1]), ("", tot))):
+        y = 6 + 34 * k + (12 if k == 2 else 0)
+        f.text(94, y + 17, t, "end", 14)
+        row(f, 108, y, [str(x) if x else "" for x in v], 4)
+    f.line(106, 79, 226, 79, "l")
+
+# Where (1, 0) and (0, 1) go under s, then c, and under c, then s.
+with Fig("order", 130) as f:
+    S, C = (lambda a: (a[1], 0)), (lambda a: (a[0], 0))
+    xs = (34, 128, 222)
+    for y, maps, names in ((40, (S, C), "sc"), (104, (C, S), "cs")):
+        q = (0, 1); pts = [q]
+        for m in maps:
+            q = m(q); pts.append(q)
+        for x, q in zip(xs, pts):
+            f.text(x, y + 5, f"({q[0]}, {q[1]})")
+        for x, z, n in zip(xs, xs[1:], names):
+            f.arrow(x, y, z, y, cut=(24, 25)); f.text((x + z) / 2, y - 10, f"_{n}_")
+
+with Fig("back", 120) as f:
+    f.box(14, 22, 76, 76); f.box(166, 22, 76, 76)
+    f.text(52, 116, "_R_[_X_]"); f.text(204, 116, "_P_")
+    f.dot(58, 60, "a"); f.dot(198, 60, "b")
+    f.text(46, 65, "_X_", "end"); f.text(210, 65, "_x_", "start")
+    f.arrow(58, 60, 198, 60, bend=-20, cut=(9, 10)); f.arrow(198, 60, 58, 60, bend=-20, cut=(9, 10))

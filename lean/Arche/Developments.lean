@@ -388,6 +388,13 @@ import Arche.Developments.ExactlyOneWay.Claim6
 import Arche.Developments.ExactlyOneWay.Claim7
 import Arche.Developments.ExactlyOneWay.Claim8
 import Arche.Developments.ExactlyOneWay.Claim9
+import Arche.Developments.WhatGoesForX.Claim1
+import Arche.Developments.WhatGoesForX.Claim2
+import Arche.Developments.WhatGoesForX.Claim3
+import Arche.Developments.WhatGoesForX.Claim4
+import Arche.Developments.WhatGoesForX.Claim5
+import Arche.Developments.WhatGoesForX.Claim6
+import Arche.Developments.WhatGoesForX.Claim7
 import Arche.Developments.EnoughOpens.Claim1
 import Arche.Developments.EnoughOpens.Claim2
 import Arche.Developments.EnoughOpens.Claim3

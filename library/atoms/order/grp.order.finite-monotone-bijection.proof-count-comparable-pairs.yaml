@@ -3,7 +3,7 @@ kind: proof
 cluster: order
 status: draft
 body: |-
-  **Proof B: count the comparable pairs.**
+  **Proof: count the comparable pairs.**
 
   *Idea.* $f$ sends the finite set of comparable pairs of $P$ injectively into that of $Q$. When the two sets have the same size the map is onto, so every comparable pair of values comes from a comparable pair.
 
@@ -36,3 +36,8 @@ requires:
 - atom: grp.order.order-isomorphism
   capability: apply
   reason: An order isomorphism is a bijection that preserves and reflects the order.
+lean:
+  path: lean/Arche/Lessons/GroupProofs/Order/FinitePosets.lean
+  declaration: Arche.Lessons.GroupProofs.Order.FinitePosets.monotone_bijection_equal_relations
+  scope: For finite posets with equally many comparable pairs, every monotone bijection is the map of an order isomorphism.
+    As in the prose, the induced injection on comparable pairs is onto by counting, so the map reflects the order.

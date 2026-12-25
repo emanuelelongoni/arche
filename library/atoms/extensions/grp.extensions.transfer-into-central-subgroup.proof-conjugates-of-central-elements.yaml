@@ -39,12 +39,20 @@ annotations:
 requires:
 - atom: grp.extensions.transfer
   capability: apply
-  reason: Read the correction factors for a central element lying in H and use multiplicativity to infer the
-    power map is a homomorphism.
+  reason: Read the correction factors for a central element lying in H and use multiplicativity to infer the power
+    map is a homomorphism.
 - atom: grp.extensions.transfer-cycle-formula
   capability: apply
-  reason: Express transfer as a product of conjugates inside H and replace them with their original powers
-    when H is central.
+  reason: Express transfer as a product of conjugates inside H and replace them with their original powers when
+    H is central.
 - atom: grp.solvable.abelian-quotient-criterion
   capability: apply
   reason: Identify H with its abelianisation when H is central.
+lean:
+  path: lean/Arche/Lessons/GroupProofs/ExtensionsTransfer2/CentralSubgroup.lean
+  declaration: Arche.Lessons.GroupProofs.ExtensionsTransfer2.CentralSubgroup.transfer_central
+  scope: 'For H of finite index n in any group G, with V computed from any left transversal: a central z in H has
+    V(z) = zⁿH''; if H is central, then H'' is trivial, gⁿ lies in H, V(g) is the class of gⁿ, and g ↦ gⁿ is a homomorphism
+    from G to H. The proof follows the text: every factor of a central element is the element itself, and for central
+    H each factor in the cycle formula equals the power g^{nⱼ}, so that the exponents add up to n. The identification
+    of H/H'' with H is expressed by the class of gⁿ in H/H'' and the triviality of H''.'

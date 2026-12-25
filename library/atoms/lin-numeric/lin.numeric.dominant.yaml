@@ -1,0 +1,25 @@
+id: lin.numeric.dominant
+kind: statement
+cluster: lin-numeric
+status: draft
+title: The methods of Jacobi and of Gauss and Seidel
+gist: If in every row the diagonal entry outweighs the rest, correcting one unknown after the other leads to the
+  solution.
+body: |-
+  Let $A=(a_{ij})$ be a complex $n$ by $n$ matrix, $n\ge1$, with nonzero diagonal entries, and $b\in\mathbb C^n$. *Jacobi's method* solves in each round the $i$th equation for the $i$th unknown and uses for the others the values of the round before. The *method of Gauss and Seidel* uses the new values as soon as they are there:
+  $$x_i'=\frac1{a_{ii}}\Bigl(b_i-\sum_{j\ne i}a_{ij}x_j\Bigr),\qquad x_i'=\frac1{a_{ii}}\Bigl(b_i-\sum_{j<i}a_{ij}x_j'-\sum_{j>i}a_{ij}x_j\Bigr).$$
+  Both are repetitions $x'=Gx+c$. For the first $A=M-H$ with the diagonal of $A$ as $M$, and for the second $M$ consists of the entries $a_{ij}$ with $j\le i$.
+
+  Let $\displaystyle q=\max_i\frac1{|a_{ii}|}\sum_{j\ne i}|a_{ij}|$, and let $\|x\|_\infty=\max_i|x_i|$. If $q<1$, then for both methods $\|Gx\|_\infty\le q\|x\|_\infty$ for every $x$. So $Ax=b$ has exactly one solution $x$, and from every start $x_0$
+  $$\|x_k-x\|_\infty\le q^k\,\|x_0-x\|_\infty.$$
+source:
+  path: docs/proposals/levels/units/15-computation.yaml
+  original: true
+references: []
+requires:
+- atom: lin.positive.dominant
+  capability: read
+  reason: The same condition on the rows makes the matrix invertible.
+- atom: lin.numeric.iteration
+  capability: read
+  reason: Both methods come from a splitting of the matrix.

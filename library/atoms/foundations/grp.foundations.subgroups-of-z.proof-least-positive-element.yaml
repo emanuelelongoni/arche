@@ -3,7 +3,7 @@ kind: proof
 cluster: foundations
 status: draft
 body: |-
-  **Proof A of the theorem on the subgroups of $\mathbb{Z}$: divide by the least positive member.**
+  **Proof of the theorem on the subgroups of $\mathbb{Z}$: divide by the least positive member.**
 
   *Idea.* A non-zero subgroup $H$ of $\mathbb{Z}$ has a least positive element $n$. Divide any member $m$ by $n$: the remainder $m - qn$ is again a member, non-negative and smaller than $n$, so it is $0$.
 
@@ -36,11 +36,16 @@ annotations:
 relations:
 - relation: same-idea-as
   target: grp.foundations.order-of-element.proof-divide-by-the-least-exponent
-  reason: The exponents k with g^k = e form a subgroup of Z, and the proof that |g| divides each of them
-    divides by the least positive one, exactly as Proof A divides each member of H by its least positive
-    member.
+  reason: The exponents k with g^k = e form a subgroup of Z, and the proof that |g| divides each of them divides
+    by the least positive one, exactly as the division proof divides each member of H by its least positive member.
 requires:
 - atom: grp.foundations.subgroup-tests
   capability: apply
-  reason: Check the difference criterion for multiples of n and take differences inside the subgroup being
-    classified.
+  reason: Check the difference criterion for multiples of n and take differences inside the subgroup being classified.
+lean:
+  path: lean/Arche/Lessons/GroupProofs/Foundations/SubgroupsOfZAndConsecutivePowers.lean
+  declaration: Arche.Lessons.GroupProofs.Foundations.SubgroupsOfZAndConsecutivePowers.subgroups_by_least_positive
+  scope: 'Both parts for all integers n and all subgroups of the integers, with n read off as 0 or the least positive
+    element, and the closing remark that the rationals have a subgroup that is not the set of multiples of one number.
+    The Lean follows the prose: the one-step test, induction for multiples of a member, and division with remainder
+    by the least positive member.'

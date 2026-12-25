@@ -53,7 +53,7 @@ function run(way, d, seed, days) {
     if (part === 1) m.at = now;
   };
   const log = [];
-  const s = { v: 1, from: null, far: Object.fromEntries(d.subjects.map((t) => [t.id, from])), focus: [], scope: null, lacks: [], began: null, ended: null, says: {}, later: {}, goal: null, set: {} };
+  const s = { v: 1, from: null, far: Object.fromEntries(d.subjects.map((t) => [t.id, from])), focus: [], scope: null, lacks: [], began: null, ended: null, says: {}, later: {}, goal: null, way: null, grounds: [], set: {} };
   let count = 0;
   const answer = (i, now, by) => {
     const there = random() < has(i, now);

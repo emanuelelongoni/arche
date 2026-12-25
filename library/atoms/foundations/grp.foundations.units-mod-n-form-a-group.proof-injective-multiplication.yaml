@@ -3,7 +3,7 @@ kind: proof
 cluster: foundations
 status: draft
 body: |-
-  **Proof B: multiplication by a coprime residue is a bijection.**
+  **Proof: multiplication by a coprime residue is a bijection.**
 
   *Idea.* When $\gcd(a, n) = 1$, multiplying by $[a]$ never sends two classes to the same class. A map from a finite set to itself that is injective is onto, so it reaches $[1]$. No inverse is ever written down.
 
@@ -35,8 +35,8 @@ annotations:
   - Unique factorisation of integers into primes, through the fact on divisors of a product; [[grp.foundations.eg-residues-under-addition]],
     [[grp.foundations.units-of-a-monoid]].
   packaging:
-  - Direct for the first half; the second half shows that an invertible $[a]$ would make $\mu$ injective,
-    and exhibits two classes that $\mu$ identifies.
+  - Direct for the first half; the second half shows that an invertible $[a]$ would make $\mu$ injective, and exhibits
+    two classes that $\mu$ identifies.
 requires:
 - atom: grp.foundations.eg-residues-under-addition
   capability: apply
@@ -47,3 +47,10 @@ requires:
 - atom: grp.foundations.units-of-a-monoid
   capability: apply
   reason: Turn the identified invertible residues into an abelian group under multiplication.
+lean:
+  path: lean/Arche/Lessons/GroupProofs/Foundations/UnitsOfMonoidsAndResidues.lean
+  declaration: Arche.Lessons.GroupProofs.Foundations.UnitsOfMonoidsAndResidues.units_mod_by_injective_multiplication
+  scope: 'The same claim as for the proof by Bezout, for every n at least 1: the criterion, the abelian group and
+    its order. Multiplication by a coprime class is shown injective by comparing prime exponents, and so reaches
+    1 by finiteness; for a common divisor d above 1 it sends the classes of n/d and 0 to 0, so the class has no
+    inverse. Unique factorisation comes from Mathlib.'

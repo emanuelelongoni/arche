@@ -1,0 +1,36 @@
+id: x.ana.plane.two-fixed-points.solution
+kind: solution
+cluster: ana-plane
+status: draft
+title: Move one of them to the centre
+gist: After a symmetry of the disc one fixed point is the centre, and the other shows that nothing is lost.
+body: |-
+  *The answer*
+
+  The map is the identity because in Schwarz's lemma equality holds at one point.
+
+  *The argument*
+
+  Let $\varphi$ be a symmetry of the disc with $\varphi(a)=0$, for example $\varphi_a$ from [[ana.complex.disc-automorphisms]]. Then $g=\varphi\circ f\circ\varphi^{-1}$ is a holomorphic map from $D$ to $D$ with $g(0)=0$. For $w=\varphi(b)$ we have $g(w)=w$, and $w\ne0$ because $b\ne a$. So $|g(w)|=|w|$. By [[ana.complex.schwarz]] $g(z)=cz$ for a number $c$, and $g(w)=w$ gives $c=1$. So $g$ is the identity, and so is $f$. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+solves: x.ana.plane.two-fixed-points
+requires:
+- atom: ana.complex.schwarz
+  capability: apply
+  reason: Equality at one point.
+- atom: ana.complex.disc-automorphisms
+  capability: apply
+  reason: A symmetry that moves a point to the centre.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+lean:
+  path: lean/Arche/Lessons/Next/CxPlane/TwoFixedPoints.lean
+  declaration: Arche.Lessons.Next.CxPlane.TwoFixedPoints.twoFixedPoints
+  scope: 'The full statement: a holomorphic map of the open unit disc into itself with two different fixed points
+    is the identity on the disc. The proof is that of the text, by the certificate of Schwarz''s lemma.'

@@ -119,3 +119,26 @@ function ideas(plan: Plan, readings: Placed[]): Step[] {
     });
   });
 }
+
+/** A path of library/paths: an idea that runs through several subjects. */
+export interface Course {
+  id: string;
+  title: string;
+  question: string;
+  about: string;
+  /** What it has to do with what a reader knows from elsewhere, by the names of `backgrounds`. */
+  for: Record<string, string>;
+  /** The places of the readings of each station. */
+  stations: { title: string; why: string; read: number[] }[];
+}
+export function courses(root: string, readings: { id: string }[]): { backgrounds: Record<string, string>; paths: Course[] } {
+  const f = path.join(root, "library", "paths", "ideas.yaml");
+  if (!existsSync(f)) return { backgrounds: {}, paths: [] };
+  const { backgrounds, paths } = parse(readFileSync(f, "utf8")) as { backgrounds: Record<string, string>; paths: (Omit<Course, "stations"> & { stations: { title: string; why: string; read: string[] }[] })[] };
+  const at = (id: string) => {
+    const i = readings.findIndex((r) => r.id === id);
+    if (i < 0) throw new Error(`library/paths: ${id} is not placed`);
+    return i;
+  };
+  return { backgrounds, paths: paths.map((p) => ({ ...p, for: p.for ?? {}, stations: p.stations.map((s) => ({ ...s, read: s.read.map(at) })) })) };
+}

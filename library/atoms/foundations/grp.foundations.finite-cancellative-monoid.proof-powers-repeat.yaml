@@ -3,7 +3,7 @@ kind: proof
 cluster: foundations
 status: draft
 body: |-
-  **Proof B: the powers of an element repeat.**
+  **Proof: the powers of an element repeat.**
 
   *Idea.* The powers $a, a^2, a^3, \dots$ cannot all be different in a finite monoid. Cancel the shorter power from an equation between two of them, and a power of $a$ equals $e$; one power lower is then an inverse.
 
@@ -28,5 +28,13 @@ annotations:
 requires:
 - atom: grp.foundations.powers-in-a-monoid
   capability: apply
-  reason: Split the longer power at the shorter one and multiply a by the preceding power to obtain both
-    inverse equations.
+  reason: Split the longer power at the shorter one and multiply a by the preceding power to obtain both inverse
+    equations.
+lean:
+  path: lean/Arche/Lessons/GroupProofs/Foundations/FiniteCancellation.lean
+  declaration: Arche.Lessons.GroupProofs.Foundations.FiniteCancellation.monoid_powers_repeat
+  scope: 'The same theorem, for both laws, for left cancellation alone and for right cancellation alone, by the
+    pigeonhole principle on the powers a, ..., a^(N+1): cancelling the shorter of two equal powers gives a^k = e
+    with k at least 1, and a^(k-1) is the inverse. Right cancellation is treated in the opposite monoid. The remarks
+    of the statement on dropping finiteness or the identity, which belong to other atoms, and the historical remark
+    are left out.'

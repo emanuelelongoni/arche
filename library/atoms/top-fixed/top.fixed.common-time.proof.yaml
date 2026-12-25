@@ -1,0 +1,44 @@
+id: top.fixed.common-time.proof
+kind: proof
+cluster: top-fixed
+status: draft
+title: Finitely many first steps, and finitely many points
+gist: For the first steps continuity is enough, and in a compact ball finitely many starts decide for all.
+body: |-
+  *The argument*
+
+  *Step 1.* If (U) holds, then $p$ is asymptotically stable. It is attracting by (U). Let $\varepsilon>0$ and take $N$ from (U). The maps $T^0,\ldots,T^{N-1}$ are continuous and fix $p$. So there is $\delta'$ with $0<\delta'\le\delta$ and $d(T^n(x),p)<\varepsilon$ for $d(x,p)<\delta'$ and $n<N$. For $n\ge N$ the same holds by (U).
+
+  *Step 2.* If $p$ is asymptotically stable and a closed ball around $p$ is compact, then (U) holds. A smaller closed ball is a closed subset of this one and is compact as well. So there is $\delta>0$ such that the ball $K$ of all $x$ with $d(x,p)\le\delta$ is compact and $T^n(x)\to p$ for all $x\in K$. Let $\varepsilon>0$, and let $\delta'>0$ belong to $\varepsilon$ in the definition of stability. For each $x\in K$ there is a time $n(x)$ with $d(T^{n(x)}(x),p)<\delta'$. By continuity this holds with the same time $n(x)$ for all points of an open set $U_x$ that contains $x$. Finitely many of the sets $U_x$ cover $K$. Let $N$ be the largest of their times. Then the orbit of each point of $K$ is at some time $k\le N$ closer than $\delta'$ to $p$, and from then on it is closer than $\varepsilon$. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: top.fixed.common-time
+requires:
+- atom: top.compact.sequential
+  capability: apply
+  reason: A compact ball is covered by finitely many of the open sets that cover it.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: If (U) holds, then $p$ is asymptotically stable.
+  title: A common time gives stability
+- id: s2
+  output: If $p$ is asymptotically stable and a closed ball around $p$ is compact, then (U) holds.
+  title: Compactness gives a common time
+hypotheses:
+- hypothesis: $T$ is continuous
+  used_in:
+  - s1
+  - s2
+- hypothesis: A closed ball around $p$ is compact
+  used_in:
+  - s2
+lean:
+  path: lean/Arche/Lessons/Next/N14Fixed/CommonTime.lean
+  declaration: Arche.Lessons.Next.N14Fixed.CommonTime.common_time
+  scope: 'Both parts, by the two steps of the prose: continuity of the first N iterates together with (U) for the
+    later ones, and a finite subcover of a compact closed ball by the open sets on which one time serves.'

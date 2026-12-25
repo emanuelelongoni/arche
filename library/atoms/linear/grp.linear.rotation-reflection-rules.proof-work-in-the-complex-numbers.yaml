@@ -3,7 +3,7 @@ kind: proof
 cluster: linear
 status: draft
 body: |-
-  **Proof B of (R1)–(R3): the plane as the complex numbers.**
+  **Proof of (R1)–(R3): the plane as the complex numbers.**
 
   *Idea.* Identify the point $(x_1, x_2)$ with the complex number $z = x_1 + i x_2$. Then a rotation is multiplication by a number of modulus $1$ and a reflection is complex conjugation followed by such a multiplication, and the rules become the laws of exponents.
 
@@ -22,8 +22,8 @@ scope_review: reconciled
 references: []
 annotations:
   uses_note:
-  - Nothing from the library; the arithmetic of complex numbers. The consequences follow from (R1)–(R3)
-    as in Proof A.
+  - Nothing from the library; the arithmetic of complex numbers. The consequences follow from (R1)–(R3) as in the
+    matrix proof.
   packaging:
   - Direct, in a model.
 requires:
@@ -31,3 +31,11 @@ requires:
   capability: interpret
   reason: Read the rotation and reflection operations on real coordinates before transferring them to the complex
     plane.
+lean:
+  path: lean/Arche/Lessons/CertFour/LinEuclidean/RulesComplex.lean
+  declaration: Arche.Lessons.CertFour.LinEuclidean.RulesComplex.complexRules
+  scope: The three rules for all real a, b, p, q, t, as identities between maps of the plane, Rot and Ref being
+    the maps of the matrices in cos and sin (definition CompositionRules in Shared). The point (x₁,x₂) is identified
+    with x₁ + i x₂; a rotation is multiplication by e^{iθ} and a reflection is conjugation followed by multiplication
+    by e^{2iφ}; the rules then follow from the laws of exponents and of conjugation. No matrix product is computed.
+    Mathlib supplies the complex exponential and conjugation.

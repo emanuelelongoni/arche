@@ -1,0 +1,16 @@
+id: lin.numeric.false-each-step
+kind: refuted-claim
+cluster: lin-numeric
+status: draft
+title: Does every step help if the repetition converges?
+gist: All eigenvalues are smaller than one, so one expects every vector to become shorter.
+body: Let $G$ be a real matrix all of whose eigenvalues have absolute values less than $1$. Then $\|Gx\|\le\|x\|$
+  for every $x$, with the usual length.
+source:
+  path: docs/proposals/levels/units/15-computation.yaml
+  original: true
+references: []
+requires:
+- atom: lin.numeric.iteration
+  capability: read
+  reason: Small eigenvalues are what convergence needs.

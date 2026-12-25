@@ -3,28 +3,33 @@ kind: proof
 cluster: foundations
 status: draft
 body: |-
-  **Proof B: a fixed multiple of every rational lies in $M$.**
+  **Proof: a fixed multiple of every rational lies in $M$.**
 
-  *Idea.* With $d$ as in Proof A, $d$ times every element of $\mathbb{Q}$ lies in $M$. But every rational is $d$ times a rational.
+  *Idea.* With $d$ as in the division proof, $d$ times every element of $\mathbb{Q}$ lies in $M$. But every rational is $d$ times a rational.
 
-  Suppose $M$ is maximal and $x \notin M$. As in Proof A, $\mathbb{Q} = M + \mathbb{Z}x$, and there is an integer $d \ge 2$ with $dx \in M$. Let $y \in \mathbb{Q}$ and write $y = m + kx$. Then $dy = dm + k(dx) \in M$. So $M$ contains $dy$ for every rational $y$. Every rational $q$ is $d \cdot (q/d)$, so $M$ contains every rational, and $M = \mathbb{Q}$. That contradicts $M \ne \mathbb{Q}$. $\blacksquare$
+  Suppose $M$ is maximal and $x \notin M$. As in the division proof, $\mathbb{Q} = M + \mathbb{Z}x$, and there is an integer $d \ge 2$ with $dx \in M$. Let $y \in \mathbb{Q}$ and write $y = m + kx$. Then $dy = dm + k(dx) \in M$. So $M$ contains $dy$ for every rational $y$. Every rational $q$ is $d \cdot (q/d)$, so $M$ contains every rational, and $M = \mathbb{Q}$. That contradicts $M \ne \mathbb{Q}$. $\blacksquare$
 source:
   path: lessons/groups/foundations/09-subgroup-lattice.md
   first: 421
   last: 432
 cited_uses:
 - atom: grp.foundations.maximal-subgroup
-  citation: The first two steps of Proof A, and [[grp.foundations.maximal-subgroup]].
+  citation: The first two steps of the division proof, and [[grp.foundations.maximal-subgroup]].
 references:
 - grp.foundations.maximal-subgroup
 annotations:
   uses_note:
-  - The first two steps of Proof A, and [[grp.foundations.maximal-subgroup]].
+  - The first two steps of the division proof, and [[grp.foundations.maximal-subgroup]].
   packaging:
   - Contradiction.
 proves: grp.foundations.q-no-maximal-subgroup
 requires:
 - atom: grp.foundations.maximal-subgroup
   capability: apply
-  reason: Adjoining the missing element generates all rationals and makes its cyclic
-    quotient simple.
+  reason: Adjoining the missing element generates all rationals and makes its cyclic quotient simple.
+lean:
+  path: lean/Arche/Lessons/GroupProofs/Foundations/RationalSubgroups.lean
+  declaration: Arche.Lessons.GroupProofs.Foundations.RationalSubgroups.no_maximal_by_multiples
+  scope: No proper subgroup of the additive rationals is maximal, that is, without a subgroup strictly between it
+    and the whole group. As in the prose, the first two steps are shared with the other proof, and then d times
+    every rational lies in M, so that M is everything.

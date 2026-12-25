@@ -3,7 +3,7 @@ kind: proof
 cluster: abelian
 status: draft
 body: |-
-  **Proof A of the double dual: separation of points, then a count.**
+  **Proof of the double dual: separation of points, then a count.**
 
   *Idea.* $\mathrm{ev}$ is a homomorphism with no choices in it; it is injective because characters separate points, and the two groups have the same size.
 
@@ -27,8 +27,15 @@ annotations:
 requires:
 - atom: grp.abelian.character-group-properties
   capability: apply
-  reason: The character group law is pointwise, making evaluation a character and the evaluation map a
-    homomorphism.
+  reason: The character group law is pointwise, making evaluation a character and the evaluation map a homomorphism.
 - atom: grp.abelian.character-extension
   capability: apply
   reason: Characters separate points and the group, dual and double dual all have equal order.
+lean:
+  path: lean/Arche/Lessons/CertFour/AbDual/DoubleDualSeparate.lean
+  declaration: Arche.Lessons.CertFour.AbDual.DoubleDualSeparate.doubleDual
+  scope: 'For finite abelian G there is a group isomorphism e from G onto the dual of its dual with e(g)(χ) = χ(g)
+    for all g and χ; that evaluation at g is a character is contained in the type. As in the atom: evaluation is
+    a homomorphism, injective because characters separate points, bijective because card(dual dual G) = card(dual
+    G) = card(G), both from the certificate of the extension theorem (one element at a time). The remarks on naturality
+    (Exercise 17) are left out.'

@@ -3,7 +3,7 @@ kind: proof
 cluster: abelian
 status: draft
 body: |-
-  **Proof B of the exponent theorem: assemble the exponent one order at a time.**
+  **Proof of the exponent theorem: assemble the exponent one order at a time.**
 
   *Idea.* The exponent is the least common multiple of finitely many element orders. Two commuting elements give an element of order the least common multiple of their orders, by the lemma; repeat along the list of orders.
 
@@ -30,9 +30,17 @@ annotations:
 requires:
 - atom: grp.abelian.maximal-order-and-exponent
   capability: apply
-  reason: The exponent is the least common multiple of the finitely many element orders, and attaining
-    it gives the other stated forms.
+  reason: The exponent is the least common multiple of the finitely many element orders, and attaining it gives
+    the other stated forms.
 - atom: grp.abelian.element-of-lcm-order
   capability: apply
-  reason: Each induction step constructs an element with order the least common multiple of two known
-    orders.
+  reason: Each induction step constructs an element with order the least common multiple of two known orders.
+lean:
+  path: lean/Arche/Lessons/CertFour/AbFinite/Exponent.lean
+  declaration: Arche.Lessons.CertFour.AbFinite.Exponent.by_assembling
+  scope: 'For a CommGroup G: if G is finite it has finite exponent; and if it has finite exponent, then a largest
+    element order m exists (all orders finite, m the greatest member of the set of orders), every element order
+    divides m, m = Monoid.exponent G, and some element has order exponent G. So the three forms are proved together.
+    Route of the atom: the exponent is the lcm of the finitely many orders (certified statement 1 of maximal-order-and-exponent),
+    an induction over this finite set of orders absorbs one order at a time with the certified lemma on elements
+    of lcm order, and statement 4 gives the other forms. The remark on S_3 is left out.'

@@ -3,7 +3,7 @@ kind: proof
 cluster: foundations
 status: draft
 body: |-
-  **Proof B of the finite subgroup test: left multiplication permutes $H$.**
+  **Proof of the finite subgroup test: left multiplication permutes $H$.**
 
   *Idea.* Multiplying every element of $H$ on the left by a fixed $a \in H$ maps the finite set $H$ into itself without collisions, so it is onto. Then $a$ itself, and $e$ too once it is known to lie in $H$, are values of the map.
 
@@ -50,3 +50,10 @@ requires:
 - atom: grp.foundations.subgroup-tests
   capability: apply
   reason: Use non-emptiness and closure under products and inverses to deduce the subgroup condition.
+lean:
+  path: lean/Arche/Lessons/GroupProofs/Foundations/FiniteOrderTests.lean
+  declaration: Arche.Lessons.GroupProofs.Foundations.FiniteOrderTests.finite_test_translation_injective
+  scope: 'A nonempty finite subset of a group that is closed under products is the underlying set of a subgroup,
+    by the route of the prose: left multiplication by a is an injective, hence surjective, map of H to itself, and
+    preimages of a and e give e and the inverse of a. The more general form for elements of finite order, which
+    the statement assigns to the other proof, and the remarks on dropping hypotheses are left out.'

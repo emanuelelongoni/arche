@@ -1,0 +1,62 @@
+id: lin.numeric.gauss-seidel.proof
+kind: proof
+cluster: lin-numeric
+status: draft
+title: A round that changes nothing has arrived
+gist: The energy of the error falls in each round, and on the unit sphere of the energy it falls by a fixed factor.
+body: |-
+  *The idea*
+
+  The value of $f$ is, up to a constant, the square of a length of the error. If a round does not lower it, then all equations were satisfied already.
+
+  *The argument*
+
+  Let $Ax_*=b$. This $x_*$ exists because $A$ is invertible. Put $|v|_A=\sqrt{\langle v,Av\rangle}$, which is a norm on $\mathbb R^n$. As $A$ is symmetric, $f(x)-f(x_*)=\frac12|x-x_*|_A^2$.
+
+  *Step 1.* Part (a) holds. We have $f(x+te_i)=f(x)-tr_i+\frac{t^2}2a_{ii}$, and $a_{ii}=\langle e_i,Ae_i\rangle>0$. This is least exactly for $t=\frac{r_i}{a_{ii}}$, and there it is $f(x)-\frac{r_i^2}{2a_{ii}}$. The $i$th entry of $b-A(x+te_i)$ is $r_i-ta_{ii}=0$.
+
+  *Step 2.* If $x\ne x_*$, one round leads from $x$ to a point $x'$ with $|x'-x_*|_A<|x-x_*|_A$. In the $i$th step of the round the $i$th unknown is changed so that the $i$th equation holds, which is the step in (a). So $f$ never grows. If it did not fall in any of the $n$ steps, then $r_i=0$ in each step, nothing would be changed, and all equations would hold for $x$. Then $x=x_*$.
+
+  *Step 3.* There is $q<1$ with $|x'-x_*|_A\le q|x-x_*|_A$ for all $x$, so the method converges. The error $v=x-x_*$ is changed by a round into $Gv$ with a fixed matrix $G$, since a round is of the form $x'=Gx+c$ and leaves $x_*$ where it is. The set of all $v$ with $|v|_A=1$ is closed and bounded, so the continuous function $|Gv|_A$ takes a greatest value $q$ on it. By the second step $q<1$. After $k$ rounds the error is at most $q^k$ times the first one. $\blacksquare$
+source:
+  path: docs/proposals/levels/units/15-computation.yaml
+  original: true
+references: []
+proves: lin.numeric.gauss-seidel
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: One coordinate
+- id: s2
+  output: If $x\ne x_*$, one round leads from $x$ to a point $x'$ with $|x'-x_*|_A<|x-x_*|_A$.
+  title: One round lowers the energy of the error
+  after:
+  - s1
+- id: s3
+  output: There is $q<1$ with $|x'-x_*|_A\le q|x-x_*|_A$ for all $x$, so the method converges.
+  title: A fixed factor
+  after:
+  - s2
+hypotheses:
+- hypothesis: A is symmetric
+  used_in:
+  - s1
+  - s2
+- hypothesis: A is positive definite
+  used_in:
+  - s1
+  - s2
+  - s3
+lean:
+  path: lean/Arche/Lessons/Next/C4Numeric/GaussSeidel.lean
+  declaration: Arche.Lessons.Next.C4Numeric.GaussSeidel.gaussSeidel
+  scope: 'Part (a), with the least value exactly at t = r_i/a_ii; that one round, defined by the formulas for the
+    entries, is the n steps along the axes in order; and convergence to the only solution from every real start.
+    The route is that of the prose: f - f(x_*) is half the squared A-length of the error, a round lowers it unless
+    the error is 0, and the greatest value on the compact set of A-length 1 gives the factor. The factor is taken
+    for the square of the A-length instead of the A-length.'

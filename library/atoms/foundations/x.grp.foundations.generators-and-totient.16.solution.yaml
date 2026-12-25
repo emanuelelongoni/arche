@@ -21,7 +21,7 @@ body: |-
 
   (d) Let $p_1, \dots, p_r$ be the distinct primes dividing $n$. By part 3 of [[grp.foundations.totient-multiplicative]], $\varphi(n) = n \prod_{i=1}^{r} (1 - 1/p_i)$. Multiplying out gives one term for each subset $S$ of $\lbrace 1, \dots, r \rbrace$, namely $(-1)^{|S|} n / e_S$ with $e_S = \prod_{i \in S} p_i$. As $S$ runs over the subsets, $e_S$ runs over the divisors of $n$ that are products of distinct primes, each once (by unique factorisation), and $(-1)^{|S|} = \mu(e_S)$. The divisors with a square factor do not occur, matching $\mu = 0$. This proves the rule.
 
-  *What else a reader might find.* The function $\mu$ is the Möbius function, and the rule is the case $f = \varphi$, $F(n) = n$ of Möbius inversion: if $F(n) = \sum_{d \mid n} f(d)$ for all $n$ then $f(n) = \sum_{e \mid n} \mu(e) F(n/e)$. A reader might also notice that $\sum_{e \mid n} \mu(e) = 0$ for every $n \ge 2$; that is the case $t = r \ge 1$ of the computation $(1 - 1)^t = 0$ in Proof B of [[grp.foundations.totient-multiplicative]], and it returns in Exercise 17.
+  *What else a reader might find.* The function $\mu$ is the Möbius function, and the rule is the case $f = \varphi$, $F(n) = n$ of Möbius inversion: if $F(n) = \sum_{d \mid n} f(d)$ for all $n$ then $f(n) = \sum_{e \mid n} \mu(e) F(n/e)$. A reader might also notice that $\sum_{e \mid n} \mu(e) = 0$ for every $n \ge 2$; that is the case $t = r \ge 1$ of the computation $(1 - 1)^t = 0$ in the sieve proof of [[grp.foundations.totient-multiplicative]], and it returns in Exercise 17.
 source:
   path: lessons/groups/foundations/12-generators-and-totient.md
   first: 831
@@ -41,6 +41,5 @@ annotations:
   - '[[tech.tabulate-and-guess]]: (a) and (b) tabulate cases, (c) states the pattern and tests it on new
     values before (d) proves it.'
   related_uses:
-  - Proof B of [[grp.foundations.totient-multiplicative]], which is the rule read the other way; Proof
-    C of [[grp.foundations.totient-sum]]; [[grp.actions.orbit-counting]], where counts of necklaces lead
+  - The sieve proof of [[grp.foundations.totient-multiplicative]], which is the rule read the other way; the multiplicativity proof of [[grp.foundations.totient-sum]]; [[grp.actions.orbit-counting]], where counts of necklaces lead
     to sums over divisors of the same kind.

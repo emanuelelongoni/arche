@@ -3,7 +3,7 @@ kind: proof
 cluster: order
 status: draft
 body: |-
-  **Proof A of Zorn's lemma: an upper bound of a maximal chain.**
+  **Proof of Zorn's lemma: an upper bound of a maximal chain.**
 
   Recall the statement ([[grp.order.zorn]]): a non-empty poset $P$ in which every chain has an upper bound has a maximal element. The axiom of choice is assumed, through Hausdorff's principle.
 
@@ -18,13 +18,13 @@ source:
   last: 316
 cited_uses:
 - atom: grp.order.bourbaki-witt
-  citation: '[[grp.order.hausdorff-maximality]] (and through Proof A of it, the axiom of choice and [[grp.order.bourbaki-witt]]),
+  citation: '[[grp.order.hausdorff-maximality]] (and through the tower proof of it, the axiom of choice and [[grp.order.bourbaki-witt]]),
     [[grp.order.chains-and-antichains]].'
 - atom: grp.order.chains-and-antichains
-  citation: '[[grp.order.hausdorff-maximality]] (and through Proof A of it, the axiom of choice and [[grp.order.bourbaki-witt]]),
+  citation: '[[grp.order.hausdorff-maximality]] (and through the tower proof of it, the axiom of choice and [[grp.order.bourbaki-witt]]),
     [[grp.order.chains-and-antichains]].'
 - atom: grp.order.hausdorff-maximality
-  citation: '[[grp.order.hausdorff-maximality]] (and through Proof A of it, the axiom of choice and [[grp.order.bourbaki-witt]]),
+  citation: '[[grp.order.hausdorff-maximality]] (and through the tower proof of it, the axiom of choice and [[grp.order.bourbaki-witt]]),
     [[grp.order.chains-and-antichains]].'
 proves: grp.order.zorn
 scope_review: reconciled
@@ -35,15 +35,22 @@ references:
 - grp.order.zorn
 annotations:
   uses_note:
-  - '[[grp.order.hausdorff-maximality]] (and through Proof A of it, the axiom of choice and [[grp.order.bourbaki-witt]]),
+  - '[[grp.order.hausdorff-maximality]] (and through the tower proof of it, the axiom of choice and [[grp.order.bourbaki-witt]]),
     [[grp.order.chains-and-antichains]].'
   packaging:
   - 'Contradiction: an element above the bound would enlarge a maximal chain.'
 requires:
 - atom: grp.order.hausdorff-maximality.proof-fixed-point-on-the-poset-of-chains
   capability: apply
-  reason: The proof from choice via the fixed-point theorem supplies a maximal chain without appealing
-    back to Zorn.
+  reason: The proof from choice via the fixed-point theorem supplies a maximal chain without appealing back to Zorn.
 - atom: grp.order.chains-and-antichains
   capability: apply
   reason: An element above an upper bound of a chain can be adjoined while preserving comparability.
+lean:
+  path: lean/Arche/Lessons/GroupProofs/Order/ZornsLemma.lean
+  declaration: Arche.Lessons.GroupProofs.Order.ZornsLemma.zorn_by_maximal_chain
+  scope: Zorn's lemma with chains nonempty, the strong form that every element lies below a maximal one, and the
+    remarks of the statement on the empty chain, the empty poset and the integers. The proof takes an upper bound
+    of a maximal chain, as in the prose; Hausdorff's principle is proved from the axiom of choice by the fixed-point
+    theorem of Bourbaki and Witt, and Mathlib's Zorn lemma is not used. The remark on the logical status of the
+    lemma is the subject of another atom.

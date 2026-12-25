@@ -29,9 +29,9 @@ annotations:
   uses_note:
   - '[[grp.actions.fixed-point-congruence]].'
   packaging:
-  - Direct, then induction on $k$ for the consequence. Exercise 13 reaches the consequence in one step,
-    with a group of order $p^k$ in place of $k$ steps with a group of order $p$; it lays the objects out
-    in rows, which are the columns here turned on their side.
+  - Direct, then induction on $k$ for the consequence. Exercise 13 reaches the consequence in one step, with a group
+    of order $p^k$ in place of $k$ steps with a group of order $p$; it lays the objects out in rows, which are the
+    columns here turned on their side.
 requires:
 - atom: grp.foundations.eg-residues-under-addition
   capability: apply
@@ -44,5 +44,11 @@ requires:
   reason: Characterise a subset fixed by a group as a union of whole orbits.
 - atom: grp.actions.fixed-point-congruence
   capability: apply
-  reason: Compare the number of all subsets of the prescribed size with the number consisting of whole
-    columns.
+  reason: Compare the number of all subsets of the prescribed size with the number consisting of whole columns.
+lean:
+  path: lean/Arche/Lessons/Catalogue/Actions/BinomialByRotatingColumns.lean
+  declaration: Arche.Lessons.Catalogue.Actions.BinomialByRotatingColumns.binomial_congruence
+  scope: For a prime p, the congruence of C(pa, pb) and C(a, b) for a ≥ b, the congruence of C(p^k m, p^k) and m
+    for m ≥ 1, and that this coefficient is prime to p when m is. The proof lets the residues modulo p rotate all
+    columns of a board, shows that the fixed subsets are the unions of b columns, and applies the fixed-point congruence,
+    taken from Mathlib; the consequence is by induction on k.

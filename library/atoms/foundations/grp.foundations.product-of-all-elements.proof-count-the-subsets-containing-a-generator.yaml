@@ -3,7 +3,7 @@ kind: proof
 cluster: foundations
 status: draft
 body: |-
-  **Proof B of the product theorem: write the elements with square $e$ as products of subsets of generators.**
+  **Proof of the product theorem: write the elements with square $e$ as products of subsets of generators.**
 
   *Idea.* After the pairing with inverses, what is left is a group $T$ in which every square is $e$. Its elements are the products of the subsets of $k$ generators, and each generator lies in exactly half of the subsets.
 
@@ -22,14 +22,14 @@ source:
   last: 284
 cited_uses:
 - atom: grp.foundations.exponent-two-order
-  citation: Steps 1 and 2 of Proof A; [[grp.foundations.exponent-two-order]].
+  citation: Steps 1 and 2 of the double-pairing proof; [[grp.foundations.exponent-two-order]].
 proves: grp.foundations.product-of-all-elements
 scope_review: reconciled
 references:
 - grp.foundations.exponent-two-order
 annotations:
   uses_note:
-  - Steps 1 and 2 of Proof A; [[grp.foundations.exponent-two-order]].
+  - Steps 1 and 2 of the double-pairing proof; [[grp.foundations.exponent-two-order]].
   packaging:
   - Direct, by cases on $k$.
 requires:
@@ -51,3 +51,12 @@ requires:
 - atom: grp.foundations.exponent-two-order
   capability: apply
   reason: Enumerate that subgroup by generator subsets and count its elements.
+lean:
+  path: lean/Arche/Lessons/GroupProofs/Foundations/ProductOfAllElements.lean
+  declaration: Arche.Lessons.GroupProofs.Foundations.ProductOfAllElements.product_by_counting_subsets
+  scope: For every finite abelian group, both cases of the theorem, the reformulation of the second case, and the
+    square of the product being the identity. As in the prose, inverse pairs cancel, the remaining elements are
+    the products over subsets of k generators, each generator occurs 2^(k-1) times, and the cases k = 0, k = 1 and
+    k at least 2 are read off. The cited description by subsets of generators is obtained from a basis over the
+    field with two elements, supplied by Mathlib. The remarks on why commutativity and finiteness are assumed are
+    left out.

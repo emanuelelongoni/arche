@@ -3,7 +3,7 @@ kind: proof
 cluster: foundations
 status: draft
 body: |-
-  **Proof A: conjugate the powers.**
+  **Proof: conjugate the powers.**
 
   *Idea.* In $(xgx^{-1})(xgx^{-1}) \cdots (xgx^{-1})$ every inner $x^{-1}x$ cancels, leaving $x g^k x^{-1}$; and $x g^k x^{-1} = e$ exactly when $g^k = e$.
 
@@ -24,16 +24,14 @@ source:
   last: 255
 cited_uses:
 - atom: grp.foundations.order-of-element
-  citation: '[[grp.foundations.order-of-element]] (the definition only), `grp.foundations.laws-of-exponents`,
-    `grp.foundations.inverse-of-product`.'
+  citation: '[[grp.foundations.order-of-element]] (the definition only), `grp.foundations.laws-of-exponents`, `grp.foundations.inverse-of-product`.'
 proves: grp.foundations.order-of-conjugate
 scope_review: reconciled
 references:
 - grp.foundations.order-of-element
 annotations:
   uses_note:
-  - '[[grp.foundations.order-of-element]] (the definition only), `grp.foundations.laws-of-exponents`,
-    `grp.foundations.inverse-of-product`.'
+  - '[[grp.foundations.order-of-element]] (the definition only), `grp.foundations.laws-of-exponents`, `grp.foundations.inverse-of-product`.'
   packaging:
   - Direct; part 1 by induction on $k \ge 0$, then the negative case.
 requires:
@@ -48,5 +46,12 @@ requires:
   reason: Convert the inverse of an integer power into the power with negated exponent.
 - atom: grp.foundations.order-of-element
   capability: recognise
-  reason: Compare the least positive identity exponents, with absence of any positive exponent representing
-    infinite order.
+  reason: Compare the least positive identity exponents, with absence of any positive exponent representing infinite
+    order.
+lean:
+  path: lean/Arche/Lessons/GroupProofs/Foundations/OrdersOfPowersAndConjugates.lean
+  declaration: Arche.Lessons.GroupProofs.Foundations.OrdersOfPowersAndConjugates.conjugates_and_inverses
+  scope: 'All three parts in any group: the power formula for every integer exponent, equal orders of g, its inverse
+    and its conjugates, and |ab| = |ba|. Orders are Mathlib''s orderOf with value 0 for infinite order, so each
+    equation covers both the finite and the infinite case. The induction, the negative exponents and the comparison
+    of positive exponents follow the prose.'

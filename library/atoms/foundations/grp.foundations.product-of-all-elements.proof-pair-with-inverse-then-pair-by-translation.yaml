@@ -3,7 +3,7 @@ kind: proof
 cluster: foundations
 status: draft
 body: |-
-  **Proof A of the product theorem: pair with inverses, then pair by a translation.**
+  **Proof of the product theorem: pair with inverses, then pair by a translation.**
 
   *Idea.* An element that is not its own inverse cancels against its inverse. What is left is the set $T$ of elements with $x^2 = e$, which is a subgroup. Inside $T$, multiplication by a fixed $a \ne e$ pairs the elements off again, each pair having product $a$; and this is so for every choice of $a$.
 
@@ -28,21 +28,17 @@ source:
   last: 200
 cited_uses:
 - atom: grp.foundations.cancellation
-  citation: '[[x.grp.foundations.binary-operations.15]] (a product in a commutative semigroup does not
-    depend on the order of the factors); [[grp.foundations.commuting-powers]]; [[grp.foundations.subgroup-tests]];
-    [[grp.foundations.cancellation]].'
+  citation: '[[x.grp.foundations.binary-operations.15]] (a product in a commutative semigroup does not depend on
+    the order of the factors); [[grp.foundations.commuting-powers]]; [[grp.foundations.subgroup-tests]]; [[grp.foundations.cancellation]].'
 - atom: grp.foundations.commuting-powers
-  citation: '[[x.grp.foundations.binary-operations.15]] (a product in a commutative semigroup does not
-    depend on the order of the factors); [[grp.foundations.commuting-powers]]; [[grp.foundations.subgroup-tests]];
-    [[grp.foundations.cancellation]].'
+  citation: '[[x.grp.foundations.binary-operations.15]] (a product in a commutative semigroup does not depend on
+    the order of the factors); [[grp.foundations.commuting-powers]]; [[grp.foundations.subgroup-tests]]; [[grp.foundations.cancellation]].'
 - atom: grp.foundations.subgroup-tests
-  citation: '[[x.grp.foundations.binary-operations.15]] (a product in a commutative semigroup does not
-    depend on the order of the factors); [[grp.foundations.commuting-powers]]; [[grp.foundations.subgroup-tests]];
-    [[grp.foundations.cancellation]].'
+  citation: '[[x.grp.foundations.binary-operations.15]] (a product in a commutative semigroup does not depend on
+    the order of the factors); [[grp.foundations.commuting-powers]]; [[grp.foundations.subgroup-tests]]; [[grp.foundations.cancellation]].'
 - atom: x.grp.foundations.binary-operations.15
-  citation: '[[x.grp.foundations.binary-operations.15]] (a product in a commutative semigroup does not
-    depend on the order of the factors); [[grp.foundations.commuting-powers]]; [[grp.foundations.subgroup-tests]];
-    [[grp.foundations.cancellation]].'
+  citation: '[[x.grp.foundations.binary-operations.15]] (a product in a commutative semigroup does not depend on
+    the order of the factors); [[grp.foundations.commuting-powers]]; [[grp.foundations.subgroup-tests]]; [[grp.foundations.cancellation]].'
 proves: grp.foundations.product-of-all-elements
 scope_review: reconciled
 references:
@@ -54,12 +50,11 @@ references:
 - tech.reindex-a-product-along-a-bijection
 annotations:
   uses_note:
-  - '[[x.grp.foundations.binary-operations.15]] (a product in a commutative semigroup does not depend
-    on the order of the factors); [[grp.foundations.commuting-powers]]; [[grp.foundations.subgroup-tests]];
-    [[grp.foundations.cancellation]].'
+  - '[[x.grp.foundations.binary-operations.15]] (a product in a commutative semigroup does not depend on the order
+    of the factors); [[grp.foundations.commuting-powers]]; [[grp.foundations.subgroup-tests]]; [[grp.foundations.cancellation]].'
   packaging:
-  - Direct, by cases on the size of $T$. The last case contains a short argument by contradiction for
-    the parity of $m$.
+  - Direct, by cases on the size of $T$. The last case contains a short argument by contradiction for the parity
+    of $m$.
 requires:
 - atom: grp.foundations.involution
   capability: apply
@@ -75,8 +70,15 @@ requires:
   reason: Expand the square of a product of two commuting square-one elements.
 - atom: grp.foundations.subgroup-tests
   capability: apply
-  reason: Use the identity and closure under products and inverses to show that square-one elements form
-    a subgroup.
+  reason: Use the identity and closure under products and inverses to show that square-one elements form a subgroup.
 - atom: grp.foundations.cancellation-right
   capability: apply
   reason: Rule out fixed points of left multiplication by a nonidentity member of the subgroup.
+lean:
+  path: lean/Arche/Lessons/GroupProofs/Foundations/ProductOfAllElements.lean
+  declaration: Arche.Lessons.GroupProofs.Foundations.ProductOfAllElements.product_by_pairing
+  scope: For every finite abelian group, both cases of the theorem, the reformulation of the second case, and the
+    square of the product being the identity. As in the prose, inverse pairs cancel, and in the subgroup of elements
+    with square the identity multiplication by a fixed non-identity element forms m pairs, which excludes odd m
+    when there are two elements of order 2. The pairs are removed one at a time by induction on the finite set.
+    The remarks on why commutativity and finiteness are assumed are left out.

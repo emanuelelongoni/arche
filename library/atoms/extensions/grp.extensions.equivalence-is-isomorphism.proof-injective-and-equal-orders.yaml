@@ -3,7 +3,7 @@ kind: proof
 cluster: extensions
 status: draft
 body: |-
-  **Proof B of the short five lemma, for finite groups only: injective between sets of the same size.**
+  **Proof of the short five lemma, for finite groups only: injective between sets of the same size.**
 
   *Idea.* Both middle groups have order $|N|\,|Q|$, so an injective map between them is bijective, and only injectivity needs an argument.
 
@@ -14,24 +14,22 @@ body: |-
   and in the same way $|G'| = |N|\,|Q|$. An injective map from a finite set to a set of the same size is surjective, so $\theta$ is a bijection. The inverse is a homomorphism, and $\theta\iota=\iota'$ and $\pi'\theta=\pi$ give $\theta^{-1}\iota'=\iota$ and $\pi\theta^{-1}=\pi'$. Thus $\theta$ is an isomorphism of extensions. $\blacksquare$
 
 
-  This proof does not extend to infinite groups. Injective homomorphisms from a group to an isomorphic group need not be surjective ($x \mapsto 2x$ on $\mathbb{Z}$), so something must be said about the image, and that is the surjectivity chase of Proof A.
+  This proof does not extend to infinite groups. Injective homomorphisms from a group to an isomorphic group need not be surjective ($x \mapsto 2x$ on $\mathbb{Z}$), so something must be said about the image, and that is the surjectivity chase of the element-chasing proof.
 source:
   path: lessons/groups/extensions/01-extension-problem.md
   first: 208
   last: 225
 cited_uses:
 - atom: grp.cosets.lagrange
-  citation: '[[grp.homs.first-isomorphism]], [[grp.cosets.lagrange]], and the injectivity half of Proof
-    A.'
+  citation: '[[grp.homs.first-isomorphism]], [[grp.cosets.lagrange]], and the injectivity half of the element-chasing proof.'
 - atom: grp.homs.first-isomorphism
-  citation: '[[grp.homs.first-isomorphism]], [[grp.cosets.lagrange]], and the injectivity half of Proof
-    A.'
+  citation: '[[grp.homs.first-isomorphism]], [[grp.cosets.lagrange]], and the injectivity half of the element-chasing proof.'
 references:
 - grp.cosets.lagrange
 - grp.homs.first-isomorphism
 annotations:
   uses_note:
-  - '[[grp.homs.first-isomorphism]], [[grp.cosets.lagrange]], and the injectivity half of Proof A.'
+  - '[[grp.homs.first-isomorphism]], [[grp.cosets.lagrange]], and the injectivity half of the element-chasing proof.'
   packaging:
   - 'Direct: the count replaces the surjectivity chase.'
 proves: grp.extensions.equivalence-is-isomorphism-finite

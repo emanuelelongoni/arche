@@ -3,7 +3,7 @@ kind: proof
 cluster: free
 status: draft
 body: |-
-  **Proof B of statement 1: use the whole group.**
+  **Proof of statement 1: use the whole group.**
 
   *Idea.* The same, with the set of all elements of $G$ in place of a chosen generating set; nothing has to be chosen.
 
@@ -34,3 +34,9 @@ requires:
 - atom: grp.homs.first-isomorphism
   capability: apply
   reason: Use the resulting surjection to identify the quotient by its kernel.
+lean:
+  path: lean/Arche/Lessons/GroupProofs/FreePresentations2/UnderlyingSet.lean
+  declaration: Arche.Lessons.GroupProofs.FreePresentations2.UnderlyingSet.quotient_of_free_on_underlying_set
+  scope: For any group G the map x_g ↦ g extends to exactly one homomorphism f from the free group on the underlying
+    set of G; f is onto, and wK ↦ f(w) is an isomorphism from the quotient by the kernel K of f to G. The proof
+    is that of the text; the universal property and the first isomorphism theorem are Mathlib's.

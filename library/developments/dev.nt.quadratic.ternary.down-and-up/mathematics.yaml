@@ -7,8 +7,14 @@
   lean:
     path: lean/Arche/Developments/DownAndUp/Claim1.lean
     declaration: Arche.Developments.DownAndUp.Claim1.certificate
-    scope: To be written.
-    status: open
+    scope: 'The whole claim: the solution 39, 1, 5, no solution with x and y from 0 to 4 for either equation, only the solution zero for the second one
+      in Q_2, in Q_23 and in Q, and a solution other than zero for the first one in R and in Q_p for every prime p.'
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
 - id: m2
   place: '"One step down": the square root'
   claim: Let p be a prime and a, b integers with p | b and p^2 not dividing b. If z^2 = a x^2 + b y^2 has a solution other than zero in Q_p, then a is a
@@ -17,16 +23,26 @@
   lean:
     path: lean/Arche/Developments/DownAndUp/Claim2.lean
     declaration: Arche.Developments.DownAndUp.Claim2.certificate
-    scope: To be written.
-    status: open
+    scope: The whole claim, for all integers a and b and every prime p, 2 included. If p divides a, then a counts as a square modulo p, namely 0.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
 - id: m3
   place: '"One step down": the size of the new number'
   claim: Let a, b, t, b' be integers with |a| <= |b|, |b| >= 2, 2|t| <= |b| and t^2 - a = b b'. Then |b'| < |b|.
   lean:
     path: lean/Arche/Developments/DownAndUp/Claim3.lean
     declaration: Arche.Developments.DownAndUp.Claim3.certificate
-    scope: To be written.
-    status: open
+    scope: The whole claim, for all integers a, b, t and b'.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
 - id: m4
   place: '"One step down" and "One step": b may be replaced by b'''
   claim: Let K be a field of characteristic other than 2, a, b, b', t in K with a, b, b' other than 0 and t^2 - a = b b'. Then z^2 = a x^2 + b y^2 has a
@@ -34,8 +50,13 @@
   lean:
     path: lean/Arche/Developments/DownAndUp/Claim4.lean
     declaration: Arche.Developments.DownAndUp.Claim4.certificate
-    scope: To be written.
-    status: open
+    scope: 'More than the claim: it is proved for every field, also of characteristic 2, and for every a, also 0.'
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
 - id: m5
   place: '"Down to the ground": the stairs, and "Up again"'
   claim: 20^2 - 46 = 59*6, 12^2 - 6 = 46*3, 3^2 - 6 = 3*1. For all elements a, b, b', t, X, Y, Z of a commutative ring with t^2 - a = b b' and Z^2 = a X^2
@@ -44,8 +65,13 @@
   lean:
     path: lean/Arche/Developments/DownAndUp/Claim5.lean
     declaration: Arche.Developments.DownAndUp.Claim5.certificate
-    scope: To be written.
-    status: open
+    scope: 'The whole claim: the three steps, the formula for the way up in every commutative ring, and its first use. That the new solution is not zero
+      is not part of the claim.'
+    status: certified
+    axioms:
+    - propext
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
 - id: m6
   place: '"From one solution to infinitely many"'
   claim: Let a, b be integers other than 0, a not a square. If there are rational numbers x, z with z^2 = a x^2 + b, then there are infinitely many such
@@ -53,5 +79,11 @@
   lean:
     path: lean/Arche/Developments/DownAndUp/Claim6.lean
     declaration: Arche.Developments.DownAndUp.Claim6.certificate
-    scope: To be written.
-    status: open
+    scope: 'The whole claim: the set of all pairs (x, z) of rational numbers that solve the equation is infinite if it has an element. The proof is the
+      one of the reading.'
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer

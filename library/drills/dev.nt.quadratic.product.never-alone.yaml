@@ -5,7 +5,7 @@ piles:
   show: 2
   place: after the picture of the board
   note: '*Only a few candidates.* Look at $\infty$, at $2$ and at the primes that occur in $a$ or $b$. For an odd prime
-    that divides one of them once, ask whether the other one is a square modulo this prime.'
+    that divides one of them once and does not divide the other, ask whether the other one is a square modulo this prime.'
   items:
   - id: dev.nt.quadratic.product.never-alone/minus-one-and-twenty-one
     marks: {purpose: find-the-places, capability: apply, about: [nt.quadratic.formulas], needs: [], world: equations of
@@ -26,12 +26,15 @@ piles:
     - 4
     explanation: The number $21$ is positive, so the equation does not fail at $\infty$. At $2$ it does not fail, since
       $21$ is $5$ times a square there and $1 = -4 + 5$. At $3$ and at $7$ it fails, since $-1$ is not a square modulo $3$
-      nor modulo $7$. At $5$ both numbers are units.
+      nor modulo $7$. The odd prime $5$ divides neither number, so the equation does not fail there.
     lean:
-      status: open
+      status: certified
       path: lean/Arche/Drills/Items/NeverAlone.lean
       declaration: Arche.Drills.Items.NeverAlone.minus_one_and_twenty_one
-      scope: To be written.
+      scope: 'The equation fails exactly at 3 and 7, among the five places and among all places. The reasons of the explanation
+        are proved, and also the rules for all integers: at ∞ an equation fails exactly if both numbers are negative, at
+        an odd prime that divides neither number it does not fail, and at an odd prime that divides one of them exactly
+        once and does not divide the other, it fails exactly if the other one is not a square modulo this prime.'
   - id: dev.nt.quadratic.product.never-alone/both-negative
     marks: {purpose: find-the-places, capability: apply, about: [nt.quadratic.formulas], needs: [], world: equations of
         degree two, load: 2, belief: An equation fails at every prime that divides one of its coefficients.}
@@ -50,19 +53,20 @@ piles:
     - 3
     explanation: At $\infty$ it fails, because both numbers are negative. At $3$ we ask whether $-5$ is a square modulo
       $3$. It is $1$, so the equation does not fail. At $5$ we ask whether $-3$ is a square modulo $5$. It is $2$, and the
-      squares are $1$ and $4$, so it fails. At $2$ the number $-3$ is $5$ times a square and $-5$ is $-5$, and $5 \cdot
-      1 - 5 \cdot 1 = 0$ gives a solution.
+      squares other than $0$ are $1$ and $4$, so it fails. At $2$ the number $-3$ is $5$ times a square and $-5$ is $-5$,
+      and $5 \cdot 1 - 5 \cdot 1 = 0$ gives a solution.
     lean:
-      status: open
+      status: certified
       path: lean/Arche/Drills/Items/NeverAlone.lean
       declaration: Arche.Drills.Items.NeverAlone.both_negative
-      scope: To be written.
+      scope: The equation fails exactly at ∞ and 5, among the four places and among all places. The remainders and squares
+        modulo 3 and 5 in the explanation are proved, and that -3 is 5 times a square in the 2-adic numbers.
 - name: use
   title: Use the law
   show: 2
   place: after the example with 101
-  note: '*Count the failures.* Their number is even. In the second question take the equation $z^2 = qx^2 + 101y^2$. Notice
-    that $101$ leaves the remainder $1$ modulo $4$.'
+  note: '*Count the failures.* Their number is finite and even. To learn whether an odd prime $q$ is a square modulo $101$,
+    take the equation $z^2 = qx^2 + 101y^2$. Notice that $101$ leaves the remainder $1$ modulo $4$.'
   items:
   - id: dev.nt.quadratic.product.never-alone/impossible-sets
     marks: {purpose: use-parity, capability: apply, about: [nt.quadratic.product], needs: [], world: equations of degree
@@ -86,10 +90,13 @@ piles:
       place, the set with three places and the infinite set. The equation $z^2 = 2x^2 + 3y^2$ fails exactly at $2$ and $3$,
       and $z^2 = x^2 + y^2$ fails nowhere.
     lean:
-      status: open
+      status: certified
       path: lean/Arche/Drills/Items/NeverAlone.lean
       declaration: Arche.Drills.Items.NeverAlone.impossible_sets
-      scope: To be written.
+      scope: No equation with fractions a, b other than 0 fails exactly at the places of the first, the third or the fifth
+        set. The equation with 2 and 3 fails exactly at 2 and 3, and the one with 1 and 1 fails nowhere. For all fractions
+        a, b other than 0 the number of places at which the equation fails is finite and even, and there are infinitely
+        many primes with the remainder 3 modulo 4.
   - id: dev.nt.quadratic.product.never-alone/squares-modulo-101
     marks: {purpose: use-reciprocity, capability: apply, about: [nt.reciprocity.reciprocity, nt.quadratic.product], needs: [],
       world: remainders, load: 2, belief: One has to compute the squares modulo 101.}
@@ -105,10 +112,13 @@ piles:
     - 0
     - 3
     explanation: Since $101$ leaves the remainder $1$ modulo $4$, an odd prime $q \ne 101$ is a square modulo $101$ exactly
-      if $101$ is a square modulo $q$. Modulo $5$ it is $1$. Modulo $7$ it is $3$, and the squares are $1$, $2$ and $4$.
-      Modulo $11$ it is $2$, and the squares are $1$, $3$, $4$, $5$ and $9$. Modulo $13$ it is $10 = 6^2 - 26$.
+      if $101$ is a square modulo $q$. Modulo $5$ it is $1$. Modulo $7$ it is $3$, and the squares other than $0$ are $1$,
+      $2$ and $4$. Modulo $11$ it is $2$, and the squares other than $0$ are $1$, $3$, $4$, $5$ and $9$. Modulo $13$ it
+      is $10 = 6^2 - 26$.
     lean:
-      status: open
+      status: certified
       path: lean/Arche/Drills/Items/NeverAlone.lean
       declaration: Arche.Drills.Items.NeverAlone.squares_modulo_101
-      scope: To be written.
+      scope: '5 and 13 are squares modulo 101, and 7 and 11 are not. The steps of the explanation are proved, with the law
+        for every odd prime q other than 101. So is the way of the note: the equation with q and 101 can fail only at q
+        and at 101, at q exactly if 101 is not a square modulo q, and at 101 exactly if q is not a square modulo 101.'

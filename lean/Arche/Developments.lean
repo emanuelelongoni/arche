@@ -60,6 +60,12 @@ import Arche.Developments.DeckOfCards.Claim4
 import Arche.Developments.DeckOfCards.Claim5
 import Arche.Developments.DeckOfCards.Claim6
 import Arche.Developments.DeckOfCards.Claim7
+import Arche.Developments.DownAndUp.Claim1
+import Arche.Developments.DownAndUp.Claim2
+import Arche.Developments.DownAndUp.Claim3
+import Arche.Developments.DownAndUp.Claim4
+import Arche.Developments.DownAndUp.Claim5
+import Arche.Developments.DownAndUp.Claim6
 import Arche.Developments.EightShuffles.Claim1
 import Arche.Developments.EightShuffles.Claim2
 import Arche.Developments.EightShuffles.Claim3
@@ -175,6 +181,12 @@ import Arche.Developments.NearEachPoint.Claim4
 import Arche.Developments.NearEachPoint.Claim5
 import Arche.Developments.NearEachPoint.Claim6
 import Arche.Developments.NearEachPoint.Claim7
+import Arche.Developments.NeverAlone.Claim1
+import Arche.Developments.NeverAlone.Claim2
+import Arche.Developments.NeverAlone.Claim3
+import Arche.Developments.NeverAlone.Claim4
+import Arche.Developments.NeverAlone.Claim5
+import Arche.Developments.NeverAlone.Claim6
 import Arche.Developments.OneAndAll.Claim1
 import Arche.Developments.OneAndAll.Claim2
 import Arche.Developments.OneAndAll.Claim3

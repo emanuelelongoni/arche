@@ -20,12 +20,15 @@ piles:
     - 13
     - 4
     explanation: We have $13^2 = 169 = 5 + 4 \cdot 41$. The other square root of $5$ modulo $41$ is $41 - 13 = 28$, which
-      is too large. So $41$ is replaced by $4$, a square, and the new equation has a solution at once.
+      is too large. So $z^2 = 5x^2 + 41y^2$ has a solution other than zero exactly if $z^2 = 5x^2 + 4y^2$ has one. And there
+      $x = 0$, $y = 1$, $z = 2$ is a solution.
     lean:
-      status: open
+      status: certified
       path: lean/Arche/Drills/Items/DownAndUp.lean
       declaration: Arche.Drills.Items.DownAndUp.five_and_forty_one
-      scope: To be written.
+      scope: 13 and 4 are the only integers with the properties in the question. The square roots of 5 modulo 41 are 13
+        and 28. The equation with 5 and 41 has a solution in integers that are not all 0 exactly if the one with 5 and 4
+        has one, and both have one.
 - name: decide
   title: Is there a solution?
   show: 1
@@ -56,16 +59,19 @@ piles:
       the solution zero in the real numbers. And $z^2 = 3x^2 + 7y^2$ has only the solution zero in $\mathbb{Q}_7$, since
       $3$ is not a square modulo $7$.
     lean:
-      status: open
+      status: certified
       path: lean/Arche/Drills/Items/DownAndUp.lean
       declaration: Arche.Drills.Items.DownAndUp.which_have_solutions
-      scope: To be written.
+      scope: The first, the third and the fifth equation have the solutions of the explanation, and the three others have
+        none, since they have only the solution zero in the 3-adic numbers, in the real numbers and in the 7-adic numbers.
+        For all integers a, b other than 0 it is proved that there is a solution exactly if the equation fails neither in
+        the real numbers nor at an odd prime that divides a or b.
 - name: climb
   title: One step up
   show: 1
   place: after the example at the bottom of the stairs
-  note: '*Put in and check.* The formulas give a solution in integers. If one of the three numbers comes out negative, its
-    sign does not matter for the equation.'
+  note: '*Put in and check.* The formulas give a solution in integers. Enter the three numbers with the signs that the formulas
+    give.'
   items:
   - id: dev.nt.quadratic.ternary.down-and-up/climb-one-step
     marks: {purpose: one-step-up, capability: apply, about: [nt.quadratic.ternary], needs: [], world: equations of degree
@@ -85,7 +91,9 @@ piles:
     explanation: Here $a = 3$, $b = -11$, $b^\prime = -2$ and $t = 5$. So $z = 5 + 3 = 8$, $x = 1 + 5 = 6$ and $y = -2$.
       Indeed $64 = 3 \cdot 36 - 11 \cdot 4$.
     lean:
-      status: open
+      status: certified
       path: lean/Arche/Drills/Items/DownAndUp.lean
       declaration: Arche.Drills.Items.DownAndUp.climb_one_step
-      scope: To be written.
+      scope: The formulas of the question are proved over every commutative ring. The given numbers satisfy the two conditions,
+        and the formulas give exactly x = 6, y = -2, z = 8. It is also proved that the signs of x, y and z do not matter
+        for the equation.

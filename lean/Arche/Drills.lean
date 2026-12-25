@@ -39,6 +39,7 @@ import Arche.Drills.Items.Coset
 import Arche.Drills.Items.CubeAndTetrahedron
 import Arche.Drills.Items.DeckOfCards
 import Arche.Drills.Items.Dedekind
+import Arche.Drills.Items.DownAndUp
 import Arche.Drills.Items.EightShuffles
 import Arche.Drills.Items.Equality
 import Arche.Drills.Items.EquationsOfASubspace
@@ -57,6 +58,7 @@ import Arche.Drills.Items.MakeItZero
 import Arche.Drills.Items.MissedPoints
 import Arche.Drills.Items.MoveTheList
 import Arche.Drills.Items.NearEachPoint
+import Arche.Drills.Items.NeverAlone
 import Arche.Drills.Items.OneAndAll
 import Arche.Drills.Items.OneEntryForEach
 import Arche.Drills.Items.OneInFive

@@ -159,7 +159,7 @@ The fraction $\frac{1024}{1025}$ from the beginning is one of the fractions $\fr
 The real numbers [fill the gaps](/read/dev.ana.line.supremum.the-missing-border) that the usual size sees between the fractions. The size at $p$ sees other gaps, and they are filled in the same way.
 
 :::atom nt.padic.numbers | The p-adic numbers
-Let $p$ be a prime. A sequence of fractions is a *Cauchy sequence* for the size at $p$ if for each $\varepsilon > 0$ all its terms from some term on have distances less than $\varepsilon$ from each other. The *$p$-adic numbers* are the classes of such sequences, where two sequences are in the same class if their difference tends to $0$. They can be added, multiplied and divided term by term, and form a field $\mathbb{Q}_p$. The size at $p$ extends to it, and in it every Cauchy sequence converges.
+Let $p$ be a prime. A sequence of fractions is a *Cauchy sequence* for the size at $p$ if for each $\varepsilon > 0$ all its terms from some term on have distances less than $\varepsilon$ from each other. The *$p$-adic numbers* are the classes of such sequences, where two sequences are in the same class if their difference tends to $0$. They can be added, multiplied and divided term by term, and form a field $\mathbb{Q}_p$. The size at $p$ extends to it, and in it every Cauchy sequence converges. We take these statements over without a proof.
 :::
 
 With the usual size the same construction gives the real numbers. For the $p$-adic numbers there is a way to write them, and it is nearly the one that you know.

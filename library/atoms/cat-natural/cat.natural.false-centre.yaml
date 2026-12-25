@@ -1,0 +1,18 @@
+id: cat.natural.false-centre
+kind: refuted-claim
+cluster: cat-natural
+status: draft
+title: Is the centre a functor?
+gist: Every group has a centre, so one may expect that homomorphisms carry centres along.
+body: There is a functor $F$ from the category of groups to itself such that $F(G)\cong Z(G)$ for every group $G$.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+requires:
+- atom: grp.cosets.centre
+  capability: read
+  reason: Know the centre $Z(G)$.
+- atom: cat.forget.functor
+  capability: read
+  reason: The claim is about a functor from groups to groups.

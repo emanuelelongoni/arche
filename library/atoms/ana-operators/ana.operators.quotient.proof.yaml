@@ -1,0 +1,73 @@
+id: ana.operators.quotient.proof
+kind: proof
+cluster: ana-operators
+status: draft
+title: Choose good representatives
+gist: Every class contains vectors that are almost as short as the class allows.
+body: |-
+  *The idea*
+
+  The class $x+U$ consists of all $x-u$ with $u\in U$, and $\|x+U\|$ is the greatest lower bound of their lengths. So for each $\varepsilon>0$ there is a representative $x'$ of the class with $\|x'\|<\|x+U\|+\varepsilon$.
+
+  *The argument*
+
+  *Step 1.* Part (a) holds. The set of the lengths of all vectors in the class depends only on the class. If the greatest lower bound is $0$, there are $u_n\in U$ with $u_n\to x$. As $U$ is closed, $x\in U$, so $x+U$ is the zero of $V/U$. For $t\ne0$ the class of $tx$ consists of the vectors $tx'$, where $x'$ runs through the class of $x$, so $\|tx+U\|=|t|\|x+U\|$, and for $t=0$ this is clear. For the triangle inequality choose representatives $x'$ and $y'$ with $\|x'\|<\|x+U\|+\varepsilon$ and $\|y'\|<\|y+U\|+\varepsilon$. Then $x'+y'$ is in the class of $x+y$, and $\|x'+y'\|<\|x+U\|+\|y+U\|+2\varepsilon$. This holds for all $\varepsilon>0$. Finally $\|q(x)\|\le\|x\|$, because $x$ itself is in its class.
+
+  *Step 2.* Part (b) holds. By [[lin.spaces.quotient-maps]] there is exactly one linear $\bar T$ with $\bar T(x+U)=Tx$. For every representative $x'$ of $x+U$ we have $\|\bar T(x+U)\|=\|Tx'\|\le\|T\|\|x'\|$. Take the greatest lower bound over all $x'$ to get $\|\bar T(x+U)\|\le\|T\|\|x+U\|$. So $\|\bar T\|\le\|T\|$. Conversely $\|Tx\|=\|\bar T(q(x))\|\le\|\bar T\|\|q(x)\|\le\|\bar T\|\|x\|$, so $\|T\|\le\|\bar T\|$.
+
+  *Step 3.* If $V$ is complete, so is $V/U$. By [[ana.near.absolute-series]] it is enough that every absolutely convergent series $\sum\xi_n$ in $V/U$ converges. Choose representatives $x_n$ of $\xi_n$ with $\|x_n\|\le\|\xi_n\|+2^{-n}$. Then $\sum\|x_n\|$ is finite, so $\sum x_n$ converges in $V$ to some $x$. As $q$ is linear and continuous, $\sum\xi_n=\sum q(x_n)$ converges to $q(x)$. $\blacksquare$
+
+  *Remarks*
+
+  If $U$ is not closed, the formula still gives a function on $V/U$ with the triangle inequality. But every class $x+U$ with $x$ in the closure of $U$ gets the length $0$. The attempt to divide by $U$ divides by its closure.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+proves: ana.operators.quotient
+requires:
+- atom: lin.spaces.quotient-maps
+  capability: apply
+  reason: Linear maps that kill the subspace pass through the quotient.
+- atom: ana.near.absolute-series
+  capability: apply
+  reason: Completeness can be tested with absolutely convergent series.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: The distance is a norm
+- id: s2
+  output: Part (b) holds.
+  title: Maps that kill the subspace
+  after:
+  - s1
+- id: s3
+  output: If $V$ is complete, so is $V/U$.
+  title: Completeness
+  after:
+  - s1
+hypotheses:
+- hypothesis: $U$ is closed
+  used_in:
+  - s1
+- hypothesis: $T$ vanishes on $U$
+  used_in:
+  - s2
+- hypothesis: $V$ is complete, in (c)
+  used_in:
+  - s3
+lean:
+  path: lean/Arche/Lessons/First/W5Operators/Quotient.lean
+  declaration: Arche.Lessons.First.W5Operators.Quotient.quotient
+  scope: 'All three parts over ℝ or ℂ, one lemma for each step, with representatives that are almost as short as
+    the class allows. The length of a class is defined as the greatest lower bound of the lengths of its vectors
+    and shown to be inf ‖x-u‖; Mathlib''s norm and completeness for quotients are not used, only the quotient vector
+    space with its universal property. The remarks on a subspace that is not closed are certified in the separate
+    theorem remarks of the same file, the last one as: the lengths are those of the quotient by the closure.'

@@ -30,5 +30,21 @@ import Arche.Lessons.First.W5Near.PowersOfTwo
 import Arche.Lessons.First.W5Near.SameLimits
 import Arche.Lessons.First.W5Near.Series
 import Arche.Lessons.First.W5Near.UnitBall
+import Arche.Lessons.First.W5Operators.ClosedKernel
+import Arche.Lessons.First.W5Operators.Continuous
+import Arche.Lessons.First.W5Operators.DualNorm
+import Arche.Lessons.First.W5Operators.Exponential
+import Arche.Lessons.First.W5Operators.FalseExponential
+import Arche.Lessons.First.W5Operators.FarFromZero
+import Arche.Lessons.First.W5Operators.FiniteDimension
+import Arche.Lessons.First.W5Operators.NotAttained
+import Arche.Lessons.First.W5Operators.NullSequences
+import Arche.Lessons.First.W5Operators.PointValue
+import Arche.Lessons.First.W5Operators.PolynomialSlope
+import Arche.Lessons.First.W5Operators.Quotient
+import Arche.Lessons.First.W5Operators.RowSums
+import Arche.Lessons.First.W5Operators.Space
+import Arche.Lessons.First.W5Operators.Transpose
+import Arche.Lessons.First.W5Operators.Volterra
 
 -- Certificates of lane w5 of docs/commissions/first-words. `tools/lean_accept.py --attach First_w5` writes the imports.

@@ -1,0 +1,29 @@
+id: ana.operators.continuous
+kind: statement
+cluster: ana-operators
+status: draft
+title: Continuous linear maps are the bounded ones
+gist: A linear map that is continuous at a single point stretches all vectors by at most a fixed factor.
+body: |-
+  Let $T:V\to W$ be a linear map between normed spaces over $K=\mathbb R$ or $\mathbb C$. The following are equivalent.
+
+  (a) $T$ is continuous.
+
+  (b) $T$ is continuous at $0$.
+
+  (c) $T$ is bounded.
+
+  (d) $T$ is a Lipschitz map.
+
+  If they hold, then $\|T\|$ is the least Lipschitz constant of $T$.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+requires:
+- atom: ana.operators.bounded
+  capability: read
+  reason: Bounded linear maps and their norm.
+- atom: ana.near.maps
+  capability: read
+  reason: Continuous maps and Lipschitz maps.

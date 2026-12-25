@@ -1,3 +1,5 @@
+import Mathlib.Analysis.Calculus.Deriv.Mul
+import Mathlib.Analysis.Calculus.Deriv.Pow
 import Mathlib.Analysis.Calculus.Deriv.Slope
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
@@ -10,7 +12,7 @@ namespace Arche.Developments.TwoCameras.Claim3
 
 /-!
 Certificate for the claim `m3` of `dev.ana.deriv.mean-value.two-cameras`, stated in
-the section "Calculating with errors" (the product and the chain).
+the section "Calculating with errors" (the product, the chain, and the simple rules).
 -/
 
 /-- The error `r` is small compared with the step: `r(h)/h` goes to 0 if `h` does. `S` is the set
@@ -67,8 +69,30 @@ theorem certificate :
       (∀ h, u * (g' * h + s h) + ρ (g' * h + s h) =
         u * g' * h + (u * s h + ρ (g' * h + s h))) ∧
       (∃ δ > 0, ∀ h ∈ S, h ≠ 0 → |h| < δ → |g' * h + s h| ≤ (|g'| + 1) * |h|) ∧
-      Small S fun h => u * s h + ρ (g' * h + s h)) := by
-  refine ⟨?_, ?_, ?_, ?_⟩
+      Small S fun h => u * s h + ρ (g' * h + s h)) ∧
+    -- the sum of two small errors, and a multiple of one, are small
+    (∀ (S : Set ℝ) (r s : ℝ → ℝ), Small S r → Small S s →
+      (Small S fun h => r h + s h) ∧ ∀ c : ℝ, Small S fun h => c * r h) ∧
+    -- sums, multiples, and continuity at the point, on any set `I`
+    (∀ (I : Set ℝ) (f g : ℝ → ℝ) (x f' g' : ℝ),
+      HasDerivWithinAt f f' I x → HasDerivWithinAt g g' I x →
+      HasDerivWithinAt (fun y => f y + g y) (f' + g') I x ∧
+      (∀ c : ℝ, HasDerivWithinAt (fun y => c * f y) (c * f') I x) ∧
+      ContinuousWithinAt f I x) ∧
+    -- the powers, for `n ≥ 1`; `x ^ 0` is constant
+    (∀ (n : ℕ) (x : ℝ), 1 ≤ n → HasDerivAt (fun y : ℝ => y ^ n) (n * x ^ (n - 1)) x) ∧
+    (∀ x : ℝ, HasDerivAt (fun y : ℝ => y ^ 0) 0 x) ∧
+    -- so every polynomial `a 0 + a 1 * x + ... + a n * x ^ n` has its slope term by term
+    ∀ (a : ℕ → ℝ) (n : ℕ) (x : ℝ),
+      HasDerivAt (fun y : ℝ => a 0 + ∑ k ∈ Finset.Icc 1 n, a k * y ^ k)
+        (∑ k ∈ Finset.Icc 1 n, a k * (k * x ^ (k - 1))) x := by
+  refine ⟨?_, ?_, ?_, ?_, fun S r s hr hs =>
+    ⟨by simpa [Small, add_div] using Tendsto.add hr hs,
+      fun c => by simpa [Small, mul_div_assoc] using Tendsto.const_mul c hr⟩,
+    fun I f g x f' g' hf hg =>
+    ⟨hf.add hg, fun c => hf.const_mul c, hf.continuousWithinAt⟩,
+    fun n x _ => hasDerivAt_pow n x, fun x => by simpa using hasDerivAt_const x (1 : ℝ),
+    fun a n x => (HasDerivAt.fun_sum fun k _ => (hasDerivAt_pow k x).const_mul (a k)).const_add _⟩
   · intro S r r0
     rw [small_iff]
     refine forall₂_congr fun ε _ => exists_congr fun δ => and_congr_right fun _ =>

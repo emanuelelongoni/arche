@@ -8,8 +8,16 @@
   lean:
     path: lean/Arche/Developments/TwoCameras/Claim1.lean
     declaration: Arche.Developments.TwoCameras.Claim1.certificate
-    scope: To be written.
-    status: open
+    scope: All parts of the claim, for functions on any interval with more than one point and any point of it, the ends
+      included. If c and d both do it, (c - d)h is the difference of the two errors, so it is small compared with h, and
+      c = d. The average speed is c + r(h)/h and goes to c. |x| has no slope at 0. If f is continuous at x, every c gives
+      an error that goes to 0. It is proved too that the slope of the reading is the usual derivative.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
 - id: m2
   place: '''The best line'', the pause'
   claim: >
@@ -18,21 +26,40 @@
   lean:
     path: lean/Arche/Developments/TwoCameras/Claim2.lean
     declaration: Arche.Developments.TwoCameras.Claim2.certificate
-    scope: To be written.
-    status: open
+    scope: 'All parts of the claim, for all real x and h where the fractions have a meaning: the equations for the square
+      and for 1/x, that both errors are small compared with h, and that the slopes are therefore 2x and, for x other than
+      0, -1/x^2.'
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
 - id: m3
-  place: '''Calculating with errors'', the product and the chain by errors'
+  place: '''The best line'', continuity, and ''Calculating with errors'', sums, products, the chain, and the formula for
+    powers'
   claim: >
     With f(x+h) = f + f'h + r(h), g(x+h) = g + g'h + s(h), r and s small compared with h, the product is fg + (f'g + f g')h
     + rest with rest = f'g'h^2 + (f + f'h)s + (g + g'h)r + r s, and rest is small compared with h. If k(h) = g'h + s(h)
     and rho(k) is small compared with k (rho(0) = 0), then f'(y) s(h) + rho(k(h)) is small compared with h, without any
     division by k. If f and g have slopes at x, then f + g has the slope f' + g', c f has c f', and f is continuous at x.
-    For a polynomial, x^n has the slope n x^(n-1).
+    For every whole n >= 1, x^n has the slope n x^(n-1), and so every polynomial has its slope term by term.
   lean:
     path: lean/Arche/Developments/TwoCameras/Claim3.lean
     declaration: Arche.Developments.TwoCameras.Claim3.certificate
-    scope: To be written.
-    status: open
+    scope: All parts of the claim, for real functions and any set of allowed steps, so for steps to one side as well. It
+      includes that 'r(h)/h goes to 0' means the same as '|r(h)| <= e|h| near 0' if r(0) = 0, that the slope is the number
+      whose error is small, and the bound |k| <= (|g'| + 1)|h| by which the chain is proved, without a division by k. The
+      sum of two small errors and a multiple of one are small. The rules for sums and multiples and the continuity are proved
+      at a point of any set of real numbers, so at the end of an interval as well. That x^n has the slope n x^(n-1) is proved
+      for every whole n >= 1 and every real x; x^0 is constant with the slope 0, and every polynomial has its slope term
+      by term. Other fields are not part of it.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
 - id: m4
   place: '''Calculating with errors'', the function that comes back'
   claim: >
@@ -41,8 +68,14 @@
   lean:
     path: lean/Arche/Developments/TwoCameras/Claim4.lean
     declaration: Arche.Developments.TwoCameras.Claim4.certificate
-    scope: To be written.
-    status: open
+    scope: All parts of the claim, and that the statement of ana.deriv.false-no-return fails for this function at 0. The
+      slope at 0 and the zeros 1/n are taken from the certificate of ana.deriv.false-no-return.witness.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
 - id: m5
   place: '''Calculating with errors'', the root'
   claim: >
@@ -50,8 +83,14 @@
   lean:
     path: lean/Arche/Developments/TwoCameras/Claim5.lean
     declaration: Arche.Developments.TwoCameras.Claim5.certificate
-    scope: To be written.
-    status: open
+    scope: The whole claim, for every real x > 0, from the slope 2x of the square and the certificate of ana.deriv.inverse,
+      as in the text.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
 - id: m6
   place: Exercise 'More than once'
   claim: >
@@ -60,8 +99,15 @@
   lean:
     path: lean/Arche/Developments/TwoCameras/Claim6.lean
     declaration: Arche.Developments.TwoCameras.Claim6.certificate
-    scope: To be written.
-    status: open
+    scope: All parts of the claim. The two formulas are proved at every point of any set of real numbers on which the functions
+      have two, or three, slopes, so on every interval. The hundredth slope comes from a formula for the m-th slope of x^2
+      e^x, proved by induction. The general rule with binomial coefficients is not part of it; it is the atom ana.deriv.leibniz.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
 - id: m7
   place: '''From a point to a road'', the second car'
   claim: >
@@ -71,8 +117,15 @@
   lean:
     path: lean/Arche/Developments/TwoCameras/Claim7.lean
     declaration: Arche.Developments.TwoCameras.Claim7.certificate
-    scope: To be written.
-    status: open
+    scope: All parts of the claim, by Rolle's theorem (its certificate) for s - l as in the text, and that there is exactly
+      one such line. For the car the time is counted in hours from the first camera and the distance in km from there. That
+      a position with a slope at every moment describes a car is left to judgement.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
 - id: m8
   place: Exercise 'A walk in the plane'
   claim: >
@@ -82,8 +135,15 @@
   lean:
     path: lean/Arche/Developments/TwoCameras/Claim8.lean
     declaration: Arche.Developments.TwoCameras.Claim8.certificate
-    scope: To be written.
-    status: open
+    scope: All parts of the claim, with the function of the hint, from the certificate of ana.deriv.mean-value.proof. For
+      the walk round the circle it is also proved that the velocity is never zero and that each coordinate for itself has
+      a moment inside with the slope 0.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
 - id: m9
   place: Problem 'Which moment?'
   claim: >
@@ -93,8 +153,15 @@
   lean:
     path: lean/Arche/Developments/TwoCameras/Claim9.lean
     declaration: Arche.Developments.TwoCameras.Claim9.certificate
-    scope: To be written.
-    status: open
+    scope: All parts of the claim. The first two points are shown to lie between a and b by the inequalities of the text;
+      that the other two do is added, by the mean value theorem. The order 2 < 2.25 < 2.5 < sqrt 7 and 2.64 < sqrt 7 < 2.65
+      are included.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
 - id: m10
   place: Problem 'How often do they meet?'
   claim: >
@@ -104,5 +171,12 @@
   lean:
     path: lean/Arche/Developments/TwoCameras/Claim10.lean
     declaration: Arche.Developments.TwoCameras.Claim10.certificate
-    scope: To be written.
-    status: open
+    scope: All parts of the claim. The zeros of the slope are found one between each two neighbouring zeros of the function.
+      The bound n + 1 is taken from the certificate of x.ana.deriv.exponential-and-polynomial.solution, and it is included
+      that the set of solutions is finite.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer

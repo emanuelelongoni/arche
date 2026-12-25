@@ -32,32 +32,35 @@ piles:
       size $|h|$. All these go to $0$. The second gives $\frac1{1000}$ for every $h$. It is small, but it does not become
       small compared with the step.
     lean:
-      status: open
+      status: certified
       path: lean/Arche/Drills/Items/TwoCameras.lean
       declaration: Arche.Drills.Items.TwoCameras.small_with_the_step
-      scope: To be written.
+      scope: 'The first, the third and the fourth error are small compared with h, the second is not. For every h other
+        than 0 the quotients are computed: h, 1/1000, a number of the size sqrt|h|, and a number of at most the size |h|.'
   - id: dev.ana.deriv.mean-value.two-cameras/which-slopes
     marks: {purpose: take-the-slope-at-the-right-place, capability: apply, about: [ana.deriv.chain, ana.deriv.inverse],
       needs: [], world: numbers, load: 3, belief: In the chain rule both slopes are taken at the same point.}
     form: numbers
     question: Two functions have slopes everywhere, $f$ takes no value twice, and $f(1) = 1$, $f'(1) = 1$, $f(2) = 5$, $f'(2)
-      = \frac12$, $g(1) = 2$, $g'(1) = 6$. Give these slopes.
+      = \frac13$, $g(1) = 2$, $g'(1) = 6$. Give these slopes.
     rows:
     - $f(x)\,g(x)$ at $1$
     - $f(g(x))$ at $1$
     - $f^{-1}$ at $5$
     answer:
     - 8
-    - 3
     - 2
+    - 3
     explanation: 'The product: $f''(1)g(1) + f(1)g''(1) = 2 + 6 = 8$. For $f(g(x))$ the function $f$ starts at $g(1) = 2$,
-      so its slope there counts: $f''(2) \cdot g''(1) = \frac12 \cdot 6 = 3$. The inverse of $f$ leads from $5$ back to
-      $2$, and the slope is the reciprocal of $f''(2) = \frac12$.'
+      so its slope there counts: $f''(2) \cdot g''(1) = \frac13 \cdot 6 = 2$. The inverse of $f$ leads from $5$ back to
+      $2$, and the slope is the reciprocal of $f''(2) = \frac13$.'
     lean:
-      status: open
+      status: certified
       path: lean/Arche/Drills/Items/TwoCameras.lean
       declaration: Arche.Drills.Items.TwoCameras.which_slopes
-      scope: To be written.
+      scope: For all functions f and g with the values of the drill that have slopes everywhere, f taking no value twice,
+        the three slopes are 8, 2 and 3, and such functions exist. The inverse may be any function that leads each value
+        of f back.
   - id: dev.ana.deriv.mean-value.two-cameras/slope-at-zero
     marks: {purpose: is-there-a-slope, capability: recognise, about: [ana.deriv.derivative], needs: [], world: numbers,
       load: 3, belief: 'Where a function has a slope, it must be smooth all around.'}
@@ -81,10 +84,12 @@ piles:
       and goes to $0$ as well, although the function jumps at every other point. For $|x|$ the quotient is $1$ on the right
       and $-1$ on the left. For the cube root it grows beyond every bound.
     lean:
-      status: open
+      status: certified
       path: lean/Arche/Drills/Items/TwoCameras.lean
       declaration: Arche.Drills.Items.TwoCameras.slope_at_zero
-      scope: To be written.
+      scope: The first and the last function have the slope 0 at 0, the second and the third have none. The quotients of
+        the explanation are computed, that of the cube root goes to plus infinity, and the last function is continuous at
+        0 and at no other point.
   - id: dev.ana.deriv.mean-value.two-cameras/comes-back
     marks: {purpose: when-may-one-divide, capability: explain, about: [ana.deriv.chain], needs: [], world: numbers, load: 3,
       belief: A slope at a point says nothing about the values near by.}
@@ -96,10 +101,12 @@ piles:
       than $0$ is, and it is not $0$. If a function has a slope at a point and comes back to its value there as near to
       the point as one likes, this slope is $0$.
     lean:
-      status: open
+      status: certified
       path: lean/Arche/Drills/Items/TwoCameras.lean
       declaration: Arche.Drills.Items.TwoCameras.comes_back
-      scope: To be written.
+      scope: The answer is yes, for a function on any set of real numbers, so also on an interval that begins at 0. For
+        small h other than 0 the quotient is closer to c than 0 is, so it is not 0. If a function has a slope at any point
+        and comes back to its value there as near to the point as one likes, this slope is 0.
 - name: road
   title: On a whole interval
   show: 4
@@ -111,8 +118,8 @@ piles:
     marks: {purpose: count-zeros-with-slopes, capability: apply, about: [ana.deriv.rolle], needs: [], world: numbers, load: 2,
       belief: A function has as many zeros as its derivative.}
     form: numbers
-    question: A function on the real line has a slope everywhere, and so has its slope $f'$. How many zeros can $f$ have
-      at most, if one knows the following?
+    question: A function on the real line has a slope everywhere, and so has its slope $f'$, whose slope is written $f''$.
+      How many zeros can $f$ have at most, if one knows the following?
     rows:
     - $f'$ is $0$ at exactly two points
     - $f''$ is $0$ nowhere
@@ -123,10 +130,12 @@ piles:
       In the first case this is $3$, and $x^3 - 3x$ has three. In the second $f'$ has at most one zero, so $f$ has at most
       two, like $x^2 - 1$.
     lean:
-      status: open
+      status: certified
       path: lean/Arche/Drills/Items/TwoCameras.lean
       declaration: Arche.Drills.Items.TwoCameras.how_many_zeros
-      scope: To be written.
+      scope: The largest possible numbers of zeros are 3 and 2, for all functions with two slopes everywhere; infinitely
+        many zeros are excluded too. Between two zeros of f there is a zero of f', and f has at most one zero more than
+        f'. The two examples have three and two zeros.
   - id: dev.ana.deriv.mean-value.two-cameras/two-runners
     marks: {purpose: compare-two-motions, capability: apply, about: [ana.deriv.rolle, ana.deriv.mean-value], needs: [],
       world: motions, load: 2, belief: The theorem speaks only about a comparison with constant speed.}
@@ -138,10 +147,12 @@ piles:
       moment, the difference of the two speeds. Between the start and the finish there is a moment at which this slope is
       $0$.
     lean:
-      status: open
+      status: certified
       path: lean/Arche/Drills/Items/TwoCameras.lean
       declaration: Arche.Drills.Items.TwoCameras.two_runners
-      scope: To be written.
+      scope: The answer is yes, for any two motions that are continuous from the start to the finish and have a speed at
+        every moment between, with the same place at the start and at the finish. The lead is 0 at both ends, its slope
+        is the difference of the speeds, and this is 0 at some moment between.
   - id: dev.ana.deriv.mean-value.two-cameras/what-can-be-spared
     marks: {purpose: which-condition-is-needed, capability: recognise, about: [ana.deriv.rolle], needs: [], world: numbers,
       load: 3, belief: The slope must be continuous.}
@@ -166,10 +177,13 @@ piles:
       Slopes at the ends are not needed, and the slope need not be continuous. In the first case take $|x|$. In the third
       take $f(x) = x$ inside and the value $0$ at both ends.
     lean:
-      status: open
+      status: certified
       path: lean/Arche/Drills/Items/TwoCameras.lean
       declaration: Arche.Drills.Items.TwoCameras.what_can_be_spared
-      scope: To be written.
+      scope: A point with the slope 0 is certain in the second and the fourth case. In the first |x| refutes it, in the
+        third the function x with the value 0 at both ends. Continuous on the whole interval with a slope at every point
+        inside is enough. The second case occurs, by sqrt(1 - x^2), and there is a function with equal values at the ends
+        and a slope everywhere whose slope is not continuous.
   - id: dev.ana.deriv.mean-value.two-cameras/how-far-in-five
     marks: {purpose: bound-the-change, capability: apply, about: [ana.deriv.mean-value], needs: [], world: numbers, load: 1,
       belief: To know a change one must know the slope at every point.}
@@ -185,7 +199,9 @@ piles:
     explanation: The average slope from $0$ to $5$ is a slope somewhere, so it is at least $-1$ and at most $2$. So $f(5)
       - 3$ is at least $-5$ and at most $10$. The straight lines $3 - x$ and $3 + 2x$ reach the two bounds.
     lean:
-      status: open
+      status: certified
       path: lean/Arche/Drills/Items/TwoCameras.lean
       declaration: Arche.Drills.Items.TwoCameras.how_far_in_five
-      scope: To be written.
+      scope: The smallest possible f(5) is -2 and the largest is 13, where the slopes -1 and 2 themselves are allowed. The
+        average slope from 0 to 5 is a slope at some point between, so f(5) - f(0) lies between -5 and 10. The lines 3 -
+        x and 3 + 2x reach the bounds.

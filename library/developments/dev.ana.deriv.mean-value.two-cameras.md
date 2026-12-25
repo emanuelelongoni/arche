@@ -113,7 +113,7 @@ Let $f$ be continuous for $a \le x \le b$ and take no value twice. Let $x$ be a 
 
 That $f^{-1}$ *has* a slope there needs [a short proof of its own](/atom/ana.deriv.inverse.proof). For example, for numbers that are not negative the square takes no value twice, and its slope is $2x$. So for $x > 0$ the root has at $x^2$ the slope $\frac1{2x}$.
 
-These are the rules. They ask for no idea, and a computer can apply them. For polynomials there is a formula, $x^n$ has the slope $nx^{n - 1}$, and it makes sense even where no number is small. [In every field](/read/dev.fld.embeddings.perfect.roots-coincide), that is, wherever one can calculate with the four operations, the rules still hold for it, and it tells which zeros of a polynomial are zeros more than once.
+These are the rules. They ask for no idea, and a computer can apply them. For polynomials there is a formula, $x^n$ has the slope $nx^{n - 1}$ for $n = 1, 2, 3, \dots$, and it makes sense even where no number is small. [In every field](/read/dev.fld.embeddings.perfect.roots-coincide), that is, wherever one can calculate with the four operations, the rules still hold for it, and it tells which zeros of a polynomial are zeros more than once.
 
 ::drills rules
 
@@ -215,7 +215,7 @@ Let $0 < a < b$. The mean value theorem gives a point between $a$ and $b$. Somet
 
 1. Which point is it for $f(x) = x^2$? And for $f(x) = \frac1x$?
 2. Show without the theorem that both lie between $a$ and $b$.
-3. So a function gives a *mean* of $a$ and $b$, a number between them. Which means come from $x^3$ and from $\sqrt x$? In which order do the four means stand for $a = 1$ and $b = 4$?
+3. If there is only one such point, the function gives a *mean* of $a$ and $b$, a number between them. Which means come from $x^3$ and from $\sqrt x$? In which order do the four means stand for $a = 1$ and $b = 4$?
 +++ hint
 $\frac1b - \frac1a = -\frac{b - a}{ab}$.
 +++

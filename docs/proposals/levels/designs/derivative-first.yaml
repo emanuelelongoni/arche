@@ -9,6 +9,7 @@ readings:
   - id: what-rules
     question: How does one calculate with slopes, and what do they force?
     role: spine
+    exists: dev.ana.deriv.mean-value.two-cameras
     answer: >-
       A function has the slope $c$ at a point if its change is $c$ times the step, up to an error that is small compared with the step. If one calculates with such errors, the rules for products and composites come out in one line each. That is why the slope of a composite is a product: two enlargements, one after the other. The rule that leads from single points to a whole interval is of another kind.
       A smooth path that returns to its height is level somewhere on the way, and so on every way the average slope is the slope at some moment.
@@ -36,11 +37,11 @@ readings:
       exchange/limit-and-slope: May one take the slope of an infinite sum term by term?
       separable/what-derivative-detect: The formula for the slope of a polynomial makes sense over any field, without a limit.
     note: >-
-      Two halves: calculating at a point, and passing from points to an interval. Say at the turn that nothing in the first half can give the second. The error is written $r(h)$ with $\frac{r(h)}h\to0$, and *small compared with the step* is the phrase of the page. The chain rule is found by putting one approximation into the other. Then show the short proof with its zero in the denominator, with $h^2\sin\frac\pi h$.
-      Leibniz' rule for higher derivatives is an exercise: the same rule of counting as for $(a+b)^n$. The mean value theorem for two functions is the first exercise after the theorem, a path in the plane whose velocity is somewhere parallel to its chord, or zero. Problem: x.ana.deriv.exponential-and-polynomial. Pictures: magnified pieces of a graph that become straight; the road with its chord and the parallel tangent. Map: rules on the left, highest point, Rolle and mean value on the right, both resting on the approximation.
+      Two halves: calculating at a point, and passing from points to an interval. Say at the turn that the rules alone do not give the second half. The error is written $r(h)$ with $\frac{r(h)}h\to0$, and *small compared with the step* is the phrase of the page. The chain rule is found by putting one approximation into the other. Then show the short proof with its zero in the denominator, with $h^2\sin\frac\pi h$.
+      Leibniz' rule for higher derivatives is an exercise: the same rule of counting as for $(a+b)^n$. The mean value theorem for two functions is the first exercise after the theorem, a path in the plane whose velocity is somewhere parallel to its chord, or zero. Problem: x.ana.deriv.exponential-and-polynomial. Pictures: magnified pieces of a graph that become straight; the road with its chord and the parallel tangent. Map: rules on the left, highest point, Rolle and mean value on the right, the rules resting on the approximation, the others on it and on the highest point.
 
   - id: what-sign-say
-    question: What does its sign say?
+    question: What does the sign of a slope say?
     role: spine
     answer: >-
       If the slope is nowhere negative on an interval, the function never falls, and if it is 0 everywhere, the function is constant. At a single point the sign says much less: a function can have the slope 1 at a point and still go up and down as near to it as one likes. The slope of the slope says how the graph bends. A slope need not change continuously, but it cannot skip a value.
@@ -70,14 +71,14 @@ readings:
       contraction/when-law-change-fix-future: The function that is its own slope is the first example.
     note: >-
       Begin with why. The theorem needs a line without gaps: on the fractions a function can have the slope 0 at every point and still jump, 0 below the square root of 2 and 1 above. This example is not an atom and is a claim of the page with a certificate. Then the four uses. The motion on a circle returns to its start with constant speed, so there is no moment with average velocity 0.
-      For vectors give the proof of [[ana.deriv.mean-inequality]] that creeps along with a little extra speed, and say that it is another proof, which needs no order. Problem: x.ana.deriv.own-derivative. Pictures: the function $x+2x^2\sin\frac1x$ between two parabolas; the chord that turns from one tangent into the other.
+      For vectors give the proof of [[ana.deriv.mean-inequality]] that creeps along with a little extra speed, and say that it is another proof, which needs no order among the values. Problem: x.ana.deriv.own-derivative. Pictures: the function $x+2x^2\sin\frac1x$ between two parabolas; the chord that turns from one tangent into the other.
 
   - id: how-well-polynomial-follow-function
     question: How well does a polynomial follow a function?
     role: spine
     answer: >-
       The polynomial of degree at most $n$ that has the same value and the same first $n$ derivatives at a point is the best one near this point. Its error is small compared with the $n$-th power of the distance, and it has the form of the next term, taken at a point in between, or of an integral over all points in between. For a fixed point and growing $n$ the error need not go to 0. There is a function that is not 0 and
-      whose derivatives at a point are all 0. If no derivative of a function is ever negative, the series gives the function near the point.
+      whose derivatives at a point are all 0. If on an open interval no derivative is negative at any point, the series at each of its points gives the function near this point.
     opening: >-
       Take a calculator that can only add, subtract, multiply and divide. How does it find the sine of one tenth? It writes $0.1-\frac{0.001}6$ and has nine correct digits after one more term. What must one know about the sine at the single point 0 to calculate it elsewhere, and how does one know which digits are right?
     able:
@@ -101,7 +102,7 @@ readings:
       refutes: [ana.deriv.false-taylor]
     leads:
       riemann-integral/how-sum-compared-with-integral: The same integration by parts, done with sums.
-      holomorphic/what-circle-know-about-inside: For functions with a complex slope the series always gives back the function near the point.
+      holomorphic/what-circle-know-about-inside: For functions of a complex variable that have a slope at every point near by, the series always gives back the function near the point.
       series-memory/what-names-change: The derivatives at one point can also be the answers to a question of counting.
     note: >-
       Move the centre: keep $x$ and let the centre $t$ walk from $a$ to $x$. The error as a function of $t$ has a derivative that collapses to one term. This one observation gives both forms of the error, by the mean value theorem and by the integral, and the map shows them side by side. Do not present them as two theorems.

@@ -73,49 +73,50 @@ theorem inverse_slope {f j : ℝ → ℝ} {x u : ℝ} (hf : Differentiable ℝ f
     (Ioo_subset_Icc_self hy)
   rw [hj, m.injective.injOn.leftInvOn_invFunOn hz]
 
-/-- `which-slopes`, for the values `f(1) = -1` and `f'(1) = 2`; the other values are those of the
-drill. The slopes are 1, 12 and 1/4, for all functions with these values, and `j` is any function
-that leads each value of `f` back. In the last part such functions are given. -/
+/-- `which-slopes`: the slopes are 8, 2 and 3, for all functions with the values of the drill. Here
+`j` is any function that leads each value of `f` back. In the last part such functions are given. -/
 theorem which_slopes :
     (∀ f g j : ℝ → ℝ, Differentiable ℝ f → Differentiable ℝ g → Function.Injective f →
       (∀ t, j (f t) = t) →
-      f 1 = -1 → deriv f 1 = 2 → f 2 = 5 → deriv f 2 = 4 → g 1 = 2 → deriv g 1 = 3 →
-      HasDerivAt (fun x => f x * g x) 1 1 ∧
-      HasDerivAt (fun x => f (g x)) 12 1 ∧
-      HasDerivAt j (1 / 4) 5) ∧
+      f 1 = 1 → deriv f 1 = 1 → f 2 = 5 → deriv f 2 = 1 / 3 → g 1 = 2 → deriv g 1 = 6 →
+      HasDerivAt (fun x => f x * g x) 8 1 ∧
+      HasDerivAt (fun x => f (g x)) 2 1 ∧
+      HasDerivAt j 3 5) ∧
     ∃ f g j : ℝ → ℝ, Differentiable ℝ f ∧ Differentiable ℝ g ∧ Function.Injective f ∧
       (∀ t, j (f t) = t) ∧
-      f 1 = -1 ∧ deriv f 1 = 2 ∧ f 2 = 5 ∧ deriv f 2 = 4 ∧ g 1 = 2 ∧ deriv g 1 = 3 := by
+      f 1 = 1 ∧ deriv f 1 = 1 ∧ f 2 = 5 ∧ deriv f 2 = 1 / 3 ∧ g 1 = 2 ∧ deriv g 1 = 6 := by
   constructor
   · intro f g j hf hg inj hj f1 d1 f2 d2 g1 e1
-    have F1 : HasDerivAt f 2 1 := d1 ▸ (hf 1).hasDerivAt
-    have F2 : HasDerivAt f 4 2 := d2 ▸ (hf 2).hasDerivAt
-    have G1 : HasDerivAt g 3 1 := e1 ▸ (hg 1).hasDerivAt
+    have F1 : HasDerivAt f 1 1 := by simpa only [d1] using (hf 1).hasDerivAt
+    have F2 : HasDerivAt f (1 / 3) 2 := d2 ▸ (hf 2).hasDerivAt
+    have G1 : HasDerivAt g 6 1 := e1 ▸ (hg 1).hasDerivAt
     refine ⟨?_, ?_, ?_⟩
     · have := F1.mul G1
       rw [f1, g1] at this
       convert this using 1
       norm_num
-    · have := HasDerivAt.comp (1 : ℝ) (g1.symm ▸ F2 : HasDerivAt f 4 (g 1)) G1
-      rwa [show (4 : ℝ) * 3 = 12 by norm_num] at this
+    · have := HasDerivAt.comp (1 : ℝ) (g1.symm ▸ F2 : HasDerivAt f (1 / 3) (g 1)) G1
+      rwa [show (1 / 3 : ℝ) * 6 = 2 by norm_num] at this
     · have := inverse_slope hf (rises hf inj (by rw [f1, f2]; norm_num)) hj F2 (by norm_num)
-      rwa [f2] at this
-  · let f : ℝ → ℝ := fun x => -1 + 2 * (x - 1) + 2 / 3 * (x - 1) ^ 3 +
-      100 * ((x - 1) ^ 3 / 3 - (x - 1) ^ 4 / 2 + (x - 1) ^ 5 / 5)
-    have df : ∀ x, HasDerivAt f (2 + 2 * (x - 1) ^ 2 + 100 * ((x - 1) * (2 - x)) ^ 2) x := by
+      rwa [f2, one_div_one_div] at this
+  · let f : ℝ → ℝ := fun x => 1 + (x - 1) - (x - 1) ^ 2 / (3 / 2) + (x - 1) ^ 3 / (9 / 2) +
+      310 / 3 * ((x - 1) ^ 3 / 3 - (x - 1) ^ 4 / 2 + (x - 1) ^ 5 / 5)
+    have df : ∀ x, HasDerivAt f
+        (1 / 3 + 2 / 3 * (x - 2) ^ 2 + 310 / 3 * ((x - 1) * (2 - x)) ^ 2) x := by
       intro x
       have p := (hasDerivAt_id' x).sub_const 1
-      convert (((p.const_mul 2).const_add (-1)).add ((p.pow 3).const_mul (2 / 3))).add
+      convert (((p.const_add 1).sub ((p.pow 2).div_const (3 / 2))).add
+        ((p.pow 3).div_const (9 / 2))).add
         ((((p.pow 3).div_const 3).sub ((p.pow 4).div_const 2)).add
-          ((p.pow 5).div_const 5) |>.const_mul 100) using 1
+          ((p.pow 5).div_const 5) |>.const_mul (310 / 3)) using 1
       norm_num
       ring
-    have dg : ∀ x, HasDerivAt (fun x : ℝ => 3 * x - 1) 3 x := by
+    have dg : ∀ x, HasDerivAt (fun x : ℝ => 6 * x - 4) 6 x := by
       intro x
-      simpa using ((hasDerivAt_id' x).const_mul 3).sub_const 1
+      simpa using ((hasDerivAt_id' x).const_mul 6).sub_const 4
     have inj : Function.Injective f := (strictMono_of_deriv_pos fun x => by
       rw [(df x).deriv]; positivity).injective
-    refine ⟨f, fun x => 3 * x - 1, Function.invFun f, fun x => (df x).differentiableAt,
+    refine ⟨f, fun x => 6 * x - 4, Function.invFun f, fun x => (df x).differentiableAt,
       fun x => (dg x).differentiableAt, inj, Function.leftInverse_invFun inj, ?_, ?_, ?_, ?_, ?_,
       (dg 1).deriv⟩
     · norm_num [f]
@@ -123,12 +124,6 @@ theorem which_slopes :
     · norm_num [f]
     · rw [(df 2).deriv]; norm_num
     · norm_num
-
-/-- No function has all the values `f(1) = 1`, `f'(1) = -1`, `f(2) = 5` if it has slopes everywhere
-and takes no value twice: from `f(1) < f(2)` it follows that `f` rises, so no slope is negative. -/
-theorem which_slopes_no_falling (f : ℝ → ℝ) (hf : Differentiable ℝ f)
-    (inj : Function.Injective f) (h : f 1 < f 2) (x : ℝ) : 0 ≤ deriv f x :=
-  (rises hf inj h).monotone.deriv_nonneg
 
 open Classical in
 /-- `x²` if `x` is a fraction of whole numbers, and `0` if not. -/
@@ -231,13 +226,15 @@ theorem slope_at_zero :
     exact hx (pow_eq_zero_iff (by norm_num : 2 ≠ 0) |>.1 (a.symm.trans b))
 
 /-- `comes-back`: yes. The function may be defined on any set `I`, for example an interval that
-begins at 0. If it comes back to its value at 0 as close to 0 as one likes, a slope there is 0. -/
+begins at 0. The last part is about any point `x`: if a function has a slope at `x` and comes back to
+its value there as near to `x` as one likes, this slope is 0. -/
 theorem comes_back (I : Set ℝ) (g : ℝ → ℝ) (c : ℝ) (hg : HasDerivWithinAt g c I 0) :
     (c ≠ 0 →
       (∃ δ > 0, ∀ h ∈ I, h ≠ 0 → |h| < δ → g h ≠ g 0) ∧
       ∃ δ > 0, ∀ h ∈ I, h ≠ 0 → |h| < δ →
         |(g h - g 0) / h - c| < |0 - c| ∧ (g h - g 0) / h ≠ 0) ∧
-    ((∀ δ > 0, ∃ h ∈ I, h ≠ 0 ∧ |h| < δ ∧ g h = g 0) → c = 0) := by
+    ∀ (J : Set ℝ) (f : ℝ → ℝ) (x d : ℝ), HasDerivWithinAt f d J x →
+      (∀ δ > 0, ∃ y ∈ J, y ≠ x ∧ |y - x| < δ ∧ f y = f x) → d = 0 := by
   have key : c ≠ 0 → ∃ δ > 0, ∀ h ∈ I, h ≠ 0 → |h| < δ →
       |(g h - g 0) / h - c| < |0 - c| ∧ (g h - g 0) / h ≠ 0 := by
     intro hc
@@ -251,11 +248,12 @@ theorem comes_back (I : Set ℝ) (g : ℝ → ℝ) (c : ℝ) (hg : HasDerivWithi
     intro hc
     obtain ⟨δ, pos, H⟩ := key hc
     exact ⟨δ, pos, fun h hI hh hδ e => (H h hI hh hδ).2 (by rw [e]; simp)⟩
-  refine ⟨fun hc => ⟨first hc, key hc⟩, fun back => ?_⟩
-  by_contra hc
-  obtain ⟨δ, pos, H⟩ := first hc
-  obtain ⟨h, hI, hh, hδ, e⟩ := back δ pos
-  exact H h hI hh hδ e
+  refine ⟨fun hc => ⟨first hc, key hc⟩, fun J f x d hd back => ?_⟩
+  by_contra h0
+  obtain ⟨δ, pos, H⟩ := Metric.eventually_nhds_iff.1
+    (eventually_nhdsWithin_iff.1 (hd.eventually_ne (c := f x) h0))
+  obtain ⟨y, hJ, hy, near, e⟩ := back δ pos
+  exact H (by rwa [Real.dist_eq]) ⟨hJ, hy⟩ e
 
 /-- A function with a slope everywhere has at most one zero more than its slope. -/
 theorem zeros_le {f : ℝ → ℝ} (hf : Differentiable ℝ f) :

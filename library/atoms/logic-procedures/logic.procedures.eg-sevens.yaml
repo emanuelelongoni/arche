@@ -14,12 +14,15 @@ body: |-
 
   *What is not known*
 
-  The proof does not say which of these programs is the right one. It uses nothing about $\pi$, not even that its digits can be computed. The same argument holds for every set $S\subseteq\mathbb N$ that contains with $n+1$ also $n$.
+  The proof does not say which of these programs is the right one. It uses nothing about $\pi$, not even that its digits can be computed. The same argument holds for every set $S\subseteq\mathbb N$ that contains with $n+1$ also $n$ [[logic.procedures.exceptions]].
 source:
   path: docs/proposals/levels/units/15-computation.yaml
   original: true
 references: []
 requires:
+- atom: logic.procedures.exceptions
+  capability: read
+  reason: The example is a case of part (b).
 - atom: logic.diagonal.computable
   capability: recognise
   reason: Decidable means that some program gives the right answers.

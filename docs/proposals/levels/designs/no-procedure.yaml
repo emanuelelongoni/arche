@@ -43,14 +43,16 @@ readings:
     needs:
       no-procedure/what-universal-machine: The list of programs, for the question about a single number.
       numbers/least: The least number that is missing in the set.
+    atoms: [logic.procedures.exceptions]
     shows:
+      proofs: [logic.procedures.exceptions.proof]
       examples: [logic.procedures.eg-sevens]
       refutes: [logic.procedures.false-single, logic.diagonal.false-subset]
     leads:
       no-procedure/can-one-know-in-advance: So one program for all numbers has to be asked for. Now the answer can be no.
       proofs-programs/what-term-compute: There a proof that something exists has to come with a way to find it.
     note: >-
-      Let the reader first search the digits. This stops if the row occurs and goes on for ever if it does not, so it is not the program that was asked for. The second wrong turn is to conclude that there is none. Then draw the set as a bar that begins at $0$. Either it goes on without end, or it stops somewhere. For each case there is a program, and one of the cases holds. Many readers feel cheated here. Take this seriously and say what the word decidable promises and what it does not. The refuted claim about a single number $e$ is the same thought once more, and it prevents the most common misunderstanding of the next page. The refuted claim about subsets shows that a part of an easy set can be hard. It quotes the next page for the set $K$, so the writer places it as an outlook at the end. Close with x.logic.procedures.one-by-one, where the reader needs the set $K$ from the page on whether names matter.
+      Let the reader first search the digits. This stops if the row occurs and goes on for ever if it does not, so it is not the program that was asked for. The second wrong turn is to conclude that there is none. Then draw the set as a bar that begins at $0$. Either it goes on without end, or it stops somewhere. For each case there is a program, and one of the cases holds. This is part (b) of the theorem, and part (a), that finitely many exceptions do not matter, is used on the next page. Many readers feel cheated here. Take this seriously and say what the word decidable promises and what it does not. The refuted claim about a single number $e$ is the same thought once more, and it prevents the most common misunderstanding of the next page. The refuted claim about subsets shows that a part of an easy set can be hard. It quotes the next page for the set $K$, so the writer places it as an outlook at the end. Close with x.logic.procedures.one-by-one, where the reader needs the set $K$ from the page on whether names matter.
 
   - id: can-one-know-in-advance
     question: Can one know in advance whether a program will stop?

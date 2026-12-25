@@ -23,6 +23,10 @@ requires:
 - atom: logic.diagonal.computable
   capability: apply
   reason: Constant functions are computable, and finite sets are decidable.
+relations:
+- relation: uses
+  target: logic.diagonal.halting
+  reason: No program is right for all numbers at once.
 parts:
 - id: finitely-many-questions
   title: Finitely many questions

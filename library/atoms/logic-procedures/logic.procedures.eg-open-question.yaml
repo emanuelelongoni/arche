@@ -27,6 +27,10 @@ requires:
 - atom: logic.diagonal.computable
   capability: apply
   reason: A search looks for the least number with a decidable property.
+relations:
+- relation: uses
+  target: logic.diagonal.halting
+  reason: No program answers all questions of this form.
 parts:
 - id: a-conjecture
   title: A conjecture

@@ -72,6 +72,11 @@ import Arche.Drills.Items.TwoSides
 import Arche.Drills.Items.WhichSurvive
 import Arche.Drills.Items.BackInside
 import Arche.Drills.Items.CutAndDivide
+import Arche.Drills.Items.UndoSteps
+import Arche.Drills.Items.EachOnce
+import Arche.Drills.Items.AnyBracketing
+import Arche.Drills.Items.HowLittle
+import Arche.Drills.Items.SomeOperation
 import Arche.Drills.Items.WhatIsKept
 import Arche.Drills.Items.WhichSubgroups
 import Arche.Drills.Items.DividingOut

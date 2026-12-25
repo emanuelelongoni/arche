@@ -76,3 +76,63 @@ with Fig("family", 120) as f:
         f.line(a, 98, b, 98)
         for x in (a, b):
             f.dot(x, 98, "c", 3.2)
+
+
+# ---------------------------------------------------------------- where is surjectivity lost
+page("dev.top.sheaves.exact.around-the-lamp")
+
+
+def sector(f, o, r, a, b, k="l"):
+    """The border of a sector: two short radial ends and an arc, angles in degrees."""
+    at = lambda q, t: (o[0] + q * math.cos(math.radians(t)), o[1] - q * math.sin(math.radians(t)))
+    (x, y), (u, v) = at(r, a), at(r, b)
+    f.path(f"M{x:.1f} {y:.1f}A{r} {r} 0 {int(b - a > 180)} 0 {u:.1f} {v:.1f}", k)
+    for t in (a, b):
+        (x, y), (u, v) = at(r - 5, t), at(r + 5, t)
+        f.line(x, y, u, v, k)
+
+
+FRIENDS = ((-75, 75), (45, 195), (165, 315))
+minus = lambda n: str(n).replace("-", "−")
+
+with Fig("lamp", 236) as f:
+    o = (128, 118)
+    at = lambda q, t: (o[0] + q * math.cos(math.radians(t)), o[1] - q * math.sin(math.radians(t)))
+    for i, (a, b) in enumerate(FRIENDS):
+        u, v = FRIENDS[(i + 1) % 3]
+        lo = u if u > a else u + 360          # the overlap with the next friend
+        assert b - lo == 30
+        (x, y), (p, q) = at(94, lo), at(94, b)
+        f.path(f"M{o[0]} {o[1]}L{x:.1f} {y:.1f}A94 94 0 0 0 {p:.1f} {q:.1f}Z", "wash")
+    for i, (a, b) in enumerate(FRIENDS):
+        r = 58 + 14 * i
+        sector(f, o, r, a, b, ("l", "x", "l")[i])
+        x, y = at((36, 52, 101)[i], (a + b) / 2)
+        f.text(x, y + 4, ("first", "second", "third")[i], size=12)
+    for t, words in ((60, ("60", "60")), (180, ("180", "180")), (300, ("300", "−60"))):
+        x, y = at(109, t)
+        f.text(x, y + 4, words[0] if words[0] == words[1] else " / ".join(words), size=12)
+    f.dot(*o, "a", 5)
+
+# The strip: places across, the written numbers upwards.
+with Fig("unrolled", 196) as f:
+    X, Y = (lambda t: 40 + (t + 75) * .5), (lambda n: 150 - (n + 75) * .33)
+    for t in (-60, 300):
+        f.line(X(t), 18, X(t), 164, "h")
+    f.line(X(-75), 164, X(315), 164, "h")
+    for i, (a, b) in enumerate(FRIENDS):
+        d = 5 * (i - 1)
+        f.line(X(a), Y(a) + d, X(b), Y(b) + d, ("l", "x", "l")[i])
+    for n in (-60, 300):
+        f.dot(X(n), Y(n) + (-5 if n < 0 else 5), "a", 4)
+    f.text(X(-60) + 9, Y(-60) + 10, "−60", "start", 12); f.text(X(300) - 9, Y(300) + 2, "300", "end", 12)
+    f.text(X(-60), 182, "same place", size=12); f.text(X(300), 182, "same place", size=12)
+
+with Fig("two", 172) as f:
+    o = (128, 86)
+    for a, b in ((80, 100), (260, 280)):
+        p, q = [(o[0] + 74 * math.cos(math.radians(t)), o[1] - 74 * math.sin(math.radians(t))) for t in (a, b)]
+        f.path(f"M{o[0]} {o[1]}L{p[0]:.1f} {p[1]:.1f}A74 74 0 0 0 {q[0]:.1f} {q[1]:.1f}Z", "wash")
+    sector(f, o, 50, -100, 100); sector(f, o, 66, 80, 280, "x")
+    f.text(o[0] + 28, o[1] + 4, "first", size=12); f.text(o[0] - 96, o[1] + 4, "second", size=12)
+    f.dot(*o, "a", 5)

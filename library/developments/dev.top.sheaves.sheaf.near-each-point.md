@@ -140,7 +140,7 @@ Let $\varphi \colon F \to G$ be a map between sheaves of abelian groups on $X$.
 
 ::drills maps
 
-The first two lines have a different form, and the third seems to put them together. If all $\varphi_a$ are onto, a section $t$ of $G$ has preimages $s_i$ on the sets of some cover. To join them, they would have to agree. If $\varphi$ is one-to-one as well, they do, and nothing is lost. You can show this below. If it is not, two preimages can differ by something that $\varphi$ sends to $0$. Can one always correct them so that they agree? For $e^g$ and the function $z$ one cannot, and the differences will tell us why.
+The first two lines have a different form, and the third seems to put them together. If all $\varphi_a$ are onto, a section $t$ of $G$ has preimages $s_i$ on the sets of some cover. To join them, they would have to agree. If $\varphi$ is one-to-one as well, they do, and nothing is lost. You can show this below. If it is not, two preimages can differ by something that $\varphi$ sends to $0$. Can one always correct them so that they agree? For $e^g$ and the function $z$ one cannot, and [the differences](/read/dev.top.sheaves.exact.around-the-lamp) will tell us why.
 
 ## Repairing a rule
 

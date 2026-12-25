@@ -31,6 +31,7 @@ import Arche.Drills.Items.AllSignsPlus
 import Arche.Drills.Items.AlternatingFour
 import Arche.Drills.Items.AlwaysABasis
 import Arche.Drills.Items.AnyValues
+import Arche.Drills.Items.AroundTheLamp
 import Arche.Drills.Items.AtMostThree
 import Arche.Drills.Items.BasketsAndPrices
 import Arche.Drills.Items.ChangingPlaces

@@ -24,6 +24,12 @@ import Arche.Developments.AnyValues.Claim4
 import Arche.Developments.AnyValues.Claim5
 import Arche.Developments.AnyValues.Claim6
 import Arche.Developments.AnyValues.Claim7
+import Arche.Developments.AroundTheLamp.Claim1
+import Arche.Developments.AroundTheLamp.Claim2
+import Arche.Developments.AroundTheLamp.Claim3
+import Arche.Developments.AroundTheLamp.Claim4
+import Arche.Developments.AroundTheLamp.Claim5
+import Arche.Developments.AroundTheLamp.Claim6
 import Arche.Developments.AtMostThree.Claim1
 import Arche.Developments.AtMostThree.Claim2
 import Arche.Developments.AtMostThree.Claim3

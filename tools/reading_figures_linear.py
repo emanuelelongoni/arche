@@ -1245,3 +1245,13 @@ if reading("dev.lin.nearest.best.three-points"):
         f.arrow(*O, *P, cut=(0, 0)); f.arrow(*O, *B, k="h", cut=(0, 0)); f.arrow(*P, *B, cut=(0, 0))
         f.path("M{} {}l-10 2v-10".format(P[0], P[1]), "h")
         f.text(60, 124, "0", size=14); f.text(170, 116, "_Ax_"); f.text(144, 24, "_b_"); f.text(192, 66, "_b_ \u2212 _Ax_", size=15)
+
+if reading("dev.lin.spectral.adjoint.tests-for-an-equation"):
+    # The image of T as a plane through 0, the line of the tests perpendicular to it, and one b in the plane.
+    with Fig("tests", 206) as f:
+        f.path("M14 158L84 88H246L176 158z", "wash"); f.path("M14 158L84 88H246L176 158z", "h")
+        O, B = (130, 123), (190, 104)
+        f.line(130, 14, *O); f.path("M130 123V158", "h", ' stroke-dasharray="3 4"'); f.line(130, 158, 130, 196)
+        f.arrow(*O, *B, cut=(0, 0)); f.arrow(*O, 206, 46, k="h", cut=(0, 0)); f.dot(*O, r=3.4)
+        f.path("M130 111L141 107.6V119.6", "h"); f.text(216, 44, "_b_\u2032")
+        f.text(118, 136, "0", size=14); f.text(200, 112, "_b_"); f.text(98, 32, "tests", size=14); f.text(58, 148, "all _Tv_", size=14)

@@ -253,6 +253,11 @@ import Arche.Developments.TenTimes.Claim4
 import Arche.Developments.TenTimes.Claim5
 import Arche.Developments.TenTimes.Claim6
 import Arche.Developments.TenTimes.Claim7
+import Arche.Developments.TestsForAnEquation.Claim1
+import Arche.Developments.TestsForAnEquation.Claim2
+import Arche.Developments.TestsForAnEquation.Claim3
+import Arche.Developments.TestsForAnEquation.Claim4
+import Arche.Developments.TestsForAnEquation.Claim5
 import Arche.Developments.ThousandRows.Claim1
 import Arche.Developments.ThousandRows.Claim2
 import Arche.Developments.ThousandRows.Claim3

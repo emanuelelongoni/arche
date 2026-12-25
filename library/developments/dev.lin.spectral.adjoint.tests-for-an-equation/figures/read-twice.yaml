@@ -1,0 +1,39 @@
+# One equation read from both sides. Every strut is a true dependence: what stands lower is used by what stands higher.
+alt: >-
+  One ground with two stems. The ground: the product of Tv and w is the product of v and T*w, for all v and w. Left stem: fix w and let v run; w is sent to 0 by T* exactly if it is perpendicular to the image of T. Above it: the image of T is the perpendicular space of the kernel of T*, so the tests are enough.
+  Right stem: fix v and let w run; v is sent to 0 by T exactly if it is perpendicular to the image of T*. Above it: T and T* have the same rank.
+caption: 'Read from the roots upwards. The same equation is read twice: on the left $w$ is fixed and $v$ runs through $V$, on the right $v$ is fixed and $w$ runs. Both steps to the top use that $\dim U^\perp = \dim V - \dim U$. The right one also uses $\dim \ker T + \operatorname{rank} T = \dim V$.'
+height: {wide: 640, narrow: 740}
+ground: {wide: 484, narrow: 570}
+rooms:
+  enough:
+    text: '$\operatorname{im} T = (\ker T^*)^\perp$<br>the tests are enough'
+    wide: [25, 52, 46, 88]
+    narrow: [26, 56, 49, 112]
+    tone: goal
+  rank:
+    text: '$T$ and $T^*$ have<br>the same rank'
+    wide: [75, 52, 44, 88]
+    narrow: [75, 56, 47, 112]
+    tone: goal
+  left:
+    text: '$\ker T^* = (\operatorname{im} T)^\perp$'
+    wide: [25, 280, 44, 84]
+    narrow: [26, 312, 49, 100]
+  right:
+    text: '$\ker T = (\operatorname{im} T^*)^\perp$'
+    wide: [75, 280, 44, 84]
+    narrow: [75, 312, 49, 100]
+  equation:
+    text: '$\langle Tv, w \rangle = \langle v, T^*w \rangle$<br>for all $v$ and $w$'
+    wide: [50, 566, 56, 84]
+    narrow: [50, 656, 88, 88]
+    tone: ground
+struts:
+  - [left, enough, 15, 0]
+  - [right, rank, 15, 0]
+  - [equation, left, 15, -30]
+  - [equation, right, 15, 30]
+routes:
+  - {text: $v$ runs, wide: [20, 410], narrow: [14, 462]}
+  - {text: $w$ runs, wide: [80, 410], narrow: [86, 462]}

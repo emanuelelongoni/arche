@@ -665,7 +665,7 @@ In finite dimension over the complex numbers, exactly those that commute with th
 
 *What belongs here.* A reading belongs if it is about one operator on a space with an inner product and its adjoint. Maps between two spaces with different bases belong with svd, and estimates of eigenvalues with perturb. Spaces of infinite dimension belong with compact-operators.
 
-1. **What is the adjoint of an operator?** 3 atoms.
+1. **What is the adjoint of an operator?** **Exists:** `dev.lin.spectral.adjoint.tests-for-an-equation`. 3 atoms.
    - *Answer:* The operator that does in the second place of the inner product what the given one does in the first. It exists in finite dimension because there every linear map to the numbers is the product with one fixed vector. In an orthonormal basis its matrix is the transpose with conjugated entries. Its kernel is perpendicular to the image of the operator, and this tells which equations have a solution.
    - *Opening:* Three numbers $b_1,b_2,b_3$ are given. Are there $x$ and $y$ with $x-y=b_1$, $2y=b_2$ and $x+y=b_3$? Subtracting the first two equations from the third leaves $0=b_3-b_1-b_2$. The coefficients of this test form a vector. Which vectors are tests, and are there enough of them?
    - *Afterwards the reader can* find the vector that represents a linear map to the numbers

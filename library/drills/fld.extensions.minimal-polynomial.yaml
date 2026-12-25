@@ -1,0 +1,221 @@
+owner: fld.extensions.minimal-polynomial
+piles:
+- name: read
+  title: Is it the shortest?
+  show: 3
+  place: after the table of examples
+  note: '*Two questions.* Does the polynomial vanish at the number? And does it split over the field in question? A number
+    may have a simpler form than the one in which it is given.'
+  items:
+  - id: fld.extensions.minimal-polynomial/which-are-minimal
+    marks: {purpose: does-it-split, capability: recognise, about: [fld.extensions.minimal-polynomial], needs: [], world: polynomials,
+      load: 2, belief: Every polynomial is the minimal polynomial of its roots.}
+    form: choice
+    many: true
+    question: Which of these polynomials are the minimal polynomial over $\mathbb{Q}$ of some complex number?
+    options:
+    - $X^2 - 9$
+    - $X^2 - 3$
+    - $X^3 - 8$
+    - $X^3 + X + 1$
+    - $X^4 + X^2$
+    notes:
+    - It is $(X - 3)(X + 3)$.
+    - ''
+    - It has the factor $X - 2$.
+    - ''
+    - It is $X^2(X^2 + 1)$.
+    answer:
+    - 1
+    - 3
+    explanation: A polynomial with leading coefficient $1$ is the minimal polynomial of each of its roots exactly when it
+      is irreducible. $X^3 + X + 1$ has degree $3$, and its only candidates for rational roots are $1$ and $-1$, which do
+      not fit. The others split.
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/ShortestEquation.lean
+      declaration: Arche.Drills.Items.ShortestEquation.which_are_minimal
+      scope: To be written.
+  - id: fld.extensions.minimal-polynomial/degree-of-a-number
+    marks: {purpose: find-the-shortest, capability: apply, about: [fld.extensions.minimal-polynomial], needs: [], world: number
+        fields, load: 2, belief: The degree can be read off from the number of roots signs.}
+    form: numbers
+    question: What is the degree of the minimal polynomial over $\mathbb{Q}$?
+    rows:
+    - $1 + \sqrt2$
+    - $\sqrt[3]5$
+    - $\sqrt{3 + 2\sqrt2}$
+    - $\sqrt2 \cdot \sqrt8$
+    answer:
+    - 2
+    - 3
+    - 2
+    - 1
+    explanation: They are $(X - 1)^2 - 2$, then $X^3 - 5$, then for $\sqrt{3 + 2\sqrt2} = 1 + \sqrt2$ again $(X - 1)^2 -
+      2$. The last number is $4$, with the polynomial $X - 4$.
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/ShortestEquation.lean
+      declaration: Arche.Drills.Items.ShortestEquation.degree_of_a_number
+      scope: To be written.
+  - id: fld.extensions.minimal-polynomial/conjugate
+    marks: {purpose: same-polynomial, capability: apply, about: [fld.extensions.minimal-polynomial], needs: [], world: number
+        fields, load: 2, belief: What holds for one number says nothing about another.}
+    form: yesno
+    question: Let $f$ be a polynomial with rational coefficients and $f(\sqrt2 + \sqrt3) = 0$. Is $f(\sqrt2 - \sqrt3) =
+      0$ as well?
+    answer: true
+    explanation: $f$ is a multiple of $X^4 - 10X^2 + 1$. And $(\sqrt2 - \sqrt3)^2 = 5 - 2\sqrt6$, so $\sqrt2 - \sqrt3$ is
+      a root of this polynomial too. Rational equations cannot tell the two numbers apart.
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/ShortestEquation.lean
+      declaration: Arche.Drills.Items.ShortestEquation.conjugate
+      scope: To be written.
+- name: calculate
+  title: Calculate with an unknown number
+  show: 3
+  place: after the pause on the sum of two roots
+  note: '*Do not look for the number.* Only the equation counts. Replace the highest power as often as it appears, and find
+    an inverse by writing the constant term alone on one side.'
+  items:
+  - id: fld.extensions.minimal-polynomial/golden-power
+    marks: {purpose: reduce, capability: apply, about: [fld.extensions.minimal-polynomial], needs: [], world: number fields,
+      load: 2, belief: One has to find $a$ first.}
+    form: numbers
+    question: Let $a^2 = a + 1$ for a real number $a$. Write the given number as $pa + q$ with whole numbers $p$ and $q$.
+    rows:
+    - $p$ for $a^6$
+    - $q$ for $a^6$
+    - $p$ for $\tfrac{1}{a^2}$
+    - $q$ for $\tfrac{1}{a^2}$
+    answer:
+    - 8
+    - 5
+    - -1
+    - 2
+    explanation: $a^5 = 5a + 3$, so $a^6 = 5a^2 + 3a = 8a + 5$. And $\tfrac1a = a - 1$, so $\tfrac{1}{a^2} = a^2 - 2a +
+      1 = 2 - a$. There is only one way to write them, since $1$ and $a$ are independent over $\mathbb{Q}$.
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/ShortestEquation.lean
+      declaration: Arche.Drills.Items.ShortestEquation.golden_power
+      scope: To be written.
+  - id: fld.extensions.minimal-polynomial/inverse
+    marks: {purpose: reduce, capability: apply, about: [fld.extensions.minimal-polynomial], needs: [], world: number fields,
+      load: 2, belief: An inverse needs a fraction.}
+    form: numbers
+    question: Let $b$ be a real number with $b^3 = b + 1$. Write $\tfrac1b$ as $u + vb + wb^2$ with rational $u, v, w$.
+    rows:
+    - $u$
+    - $v$
+    - $w$
+    answer:
+    - -1
+    - 0
+    - 1
+    explanation: From $b^3 - b = 1$ follows $b(b^2 - 1) = 1$. So $\tfrac1b = b^2 - 1$. The polynomial $X^3 - X - 1$ has
+      no rational root, so it is irreducible and there is no other way to write it.
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/ShortestEquation.lean
+      declaration: Arche.Drills.Items.ShortestEquation.inverse
+      scope: To be written.
+  - id: fld.extensions.minimal-polynomial/no-root
+    marks: {purpose: does-it-split, capability: explain, about: [fld.extensions.minimal-polynomial], needs: [], world: polynomials,
+      load: 2, belief: Without a root a polynomial is irreducible.}
+    form: fault
+    question: 'Someone claims: *the minimal polynomial of $a = \sqrt[4]{4}$ over $\mathbb{Q}$ is $X^4 - 4$.* Which is the
+      first line of the argument that does not follow?'
+    lines:
+    - The number $a$ is a root of $X^4 - 4$.
+    - This polynomial has no rational root, since no rational number has the square $2$ or $-2$.
+    - So it is irreducible over $\mathbb{Q}$.
+    - A polynomial with leading coefficient $1$ that is irreducible and vanishes at $a$ is the minimal polynomial of $a$.
+    answer: 2
+    explanation: In degree $4$ a polynomial can split into two factors of degree $2$. Here $X^4 - 4 = (X^2 - 2)(X^2 + 2)$.
+      Indeed $\sqrt[4]4 = \sqrt2$, and the minimal polynomial is $X^2 - 2$.
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/ShortestEquation.lean
+      declaration: Arche.Drills.Items.ShortestEquation.no_root
+      scope: To be written.
+- name: change
+  title: Change the field, or leave fields
+  show: 3
+  place: after the table of changes
+  note: '*What stays?* The shortest polynomial over a smaller field still vanishes when the field grows. And for a matrix
+    it still divides all the others. Ask in each case what may be lost.'
+  items:
+  - id: fld.extensions.minimal-polynomial/matrices
+    marks: {purpose: shortest-for-a-matrix, capability: apply, about: [fld.extensions.minimal-polynomial, lin.turn.minimal],
+      needs: [], world: matrices, load: 2, belief: An $n \times n$ matrix has a shortest polynomial of degree $n$.}
+    form: numbers
+    question: What is the degree of the shortest polynomial over $\mathbb{Q}$, not $0$, that gives the zero matrix when
+      the matrix is put in?
+    rows:
+    - the identity matrix with $3$ rows
+    - the diagonal matrix with entries $1, 2, 2$
+    - $\begin{pmatrix} 0 & 1 \\ 0 & 0 \end{pmatrix}$
+    - $\begin{pmatrix} 0 & -1 \\ 1 & 0 \end{pmatrix}$
+    answer:
+    - 1
+    - 2
+    - 2
+    - 2
+    explanation: The polynomials are $X - 1$, then $(X - 1)(X - 2)$, then $X^2$, then $X^2 + 1$. Only the first and the
+      last are irreducible. The size of the matrix does not say the degree.
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/ShortestEquation.lean
+      declaration: Arche.Drills.Items.ShortestEquation.matrices
+      scope: To be written.
+  - id: fld.extensions.minimal-polynomial/larger-field
+    marks: {purpose: over-which-field, capability: apply, about: [fld.extensions.minimal-polynomial, fld.extensions.larger-base,
+        fld.extensions.product-basis], needs: [], world: number fields, load: 3, belief: Over a larger field the degree
+        can become anything smaller.}
+    form: choice
+    many: true
+    question: A real number $a$ has a minimal polynomial of degree $6$ over $\mathbb{Q}$. Which of these can be the degree
+      of its minimal polynomial over $\mathbb{Q}(\sqrt2)$?
+    options:
+    - $2$
+    - $3$
+    - $4$
+    - $6$
+    notes:
+    - Then $\sqrt2$ and $a$ would generate a field of degree $4$, which would contain one of degree $6$.
+    - ''
+    - Then $\sqrt2$ and $a$ would generate a field of degree $8$. But $6$ does not divide $8$.
+    - ''
+    answer:
+    - 1
+    - 3
+    explanation: 'Let $k$ be this degree. The field that $\sqrt2$ and $a$ generate has degree $2k$ over $\mathbb{Q}$, since
+      degrees multiply. It contains $\mathbb{Q}(a)$, so $6$ divides $2k$, and $3$ divides $k$. Also $k \le 6$. Both cases
+      occur: $3$ for $\sqrt[6]2$, whose cube is $\sqrt2$, and $6$ for $\sqrt[6]3$.'
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/ShortestEquation.lean
+      declaration: Arche.Drills.Items.ShortestEquation.larger_field
+      scope: To be written.
+  - id: fld.extensions.minimal-polynomial/same-field
+    marks: {purpose: same-polynomial, capability: explain, about: [fld.extensions.minimal-polynomial, fld.extensions.false-same-polynomial],
+      needs: [complex-numbers], world: any, load: 2, belief: Isomorphic subfields are equal.}
+    form: fault
+    question: 'Someone claims: *if $a$ and $b$ in $L$ have the same minimal polynomial $p$ over $K$, then $K(a) = K(b)$.*
+      Which is the first line that does not follow?'
+    lines:
+    - Both $K(a)$ and $K(b)$ are copies of the ring of polynomials over $K$ modulo $p$.
+    - So there is an isomorphism from $K(a)$ to $K(b)$ that leaves every element of $K$ in its place.
+    - So $K(a)$ and $K(b)$ have the same elements.
+    - So $K(a) = K(b)$.
+    answer: 2
+    explanation: Two copies of one field can lie in $L$ in different places. The real cube root of $2$ and one that is not
+      real have the same minimal polynomial over $\mathbb{Q}$. The first generates a field of real numbers, the second does
+      not.
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/ShortestEquation.lean
+      declaration: Arche.Drills.Items.ShortestEquation.same_field
+      scope: To be written.

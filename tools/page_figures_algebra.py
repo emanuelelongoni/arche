@@ -97,3 +97,15 @@ with Fig("six-products", 136) as f:
         for i, s in enumerate(row):
             f.dot(50 + 78 * i, 28 + 56 * j, KIND[j], 4.6); f.text(50 + 78 * i, 49 + 56 * j, s)
     f.text(128, 130, "2 · 3 = 6", size=12)
+
+# The real roots of X^3 - 2X^2 + 1 = (X - 1)(X^2 - X - 1): 1 alone, the golden ratio with its partner.
+with Fig("three-roots", 112) as f:
+    roots = [(1 - 5 ** 0.5) / 2, 1.0, (1 + 5 ** 0.5) / 2]
+    assert all(abs(r ** 3 - 2 * r ** 2 + 1) < 1e-12 for r in roots)
+    at = lambda r: 98 + 76 * r
+    f.line(14, 62, 242, 62)
+    for t in (-1, 0, 1, 2):
+        f.line(at(t), 58, at(t), 66); f.text(at(t), 82, str(t).replace("-", "−"), size=11)
+    f.arrow(at(roots[0]), 56, at(roots[2]), 56, -44); f.arrow(at(roots[2]), 56, at(roots[0]), 56, 44)
+    f.dot(at(roots[0]), 62, "a"); f.dot(at(roots[2]), 62, "a"); f.dot(at(1), 62, "c", 5)
+    f.text(at(roots[0]), 102, "−0.618…", size=11); f.text(at(roots[2]), 102, "1.618…", size=11)

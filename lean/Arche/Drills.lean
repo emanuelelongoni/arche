@@ -37,6 +37,7 @@ import Arche.Drills.Items.IndexOfIntersection
 import Arche.Drills.Items.Lagrange
 import Arche.Drills.Items.MakeItZero
 import Arche.Drills.Items.OneAndAll
+import Arche.Drills.Items.OneInFive
 import Arche.Drills.Items.OneName
 import Arche.Drills.Items.OrbitStabiliser
 import Arche.Drills.Items.Partition
@@ -234,6 +235,7 @@ import Arche.Drills.Items.RootsCoincide
 import Arche.Drills.Items.WhichPermutations
 import Arche.Drills.Items.AsManyAsDegree
 import Arche.Drills.Items.WhatIsLeft
+import Arche.Drills.Items.OneCoordinateEach
 import Arche.Drills.Items.FewSets
 import Arche.Drills.Items.SameSpace
 import Arche.Drills.Items.ArrowsBetween
@@ -292,3 +294,4 @@ import Arche.Drills.Items.HalfOfGlass
 import Arche.Drills.Items.HairsBreadth
 import Arche.Drills.Items.OnePicture
 import Arche.Drills.Items.FreeRides
+import Arche.Drills.Items.ImpossibleBrooch

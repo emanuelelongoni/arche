@@ -88,6 +88,12 @@ import Arche.Developments.OneAndAll.Claim4
 import Arche.Developments.OneAndAll.Claim5
 import Arche.Developments.OneAndAll.Claim6
 import Arche.Developments.OneAndAll.Claim7
+import Arche.Developments.OneInFive.Claim1
+import Arche.Developments.OneInFive.Claim2
+import Arche.Developments.OneInFive.Claim3
+import Arche.Developments.OneInFive.Claim4
+import Arche.Developments.OneInFive.Claim5
+import Arche.Developments.OneInFive.Claim6
 import Arche.Developments.OneName.Claim1
 import Arche.Developments.OneName.Claim2
 import Arche.Developments.OneName.Claim3
@@ -757,6 +763,13 @@ import Arche.Developments.WhatIsLeft.Claim2
 import Arche.Developments.WhatIsLeft.Claim3
 import Arche.Developments.WhatIsLeft.Claim4
 import Arche.Developments.WhatIsLeft.Claim5
+import Arche.Developments.OneCoordinateEach.Claim1
+import Arche.Developments.OneCoordinateEach.Claim2
+import Arche.Developments.OneCoordinateEach.Claim3
+import Arche.Developments.OneCoordinateEach.Claim4
+import Arche.Developments.OneCoordinateEach.Claim5
+import Arche.Developments.OneCoordinateEach.Claim6
+import Arche.Developments.OneCoordinateEach.Claim7
 import Arche.Developments.FewSets.Claim1
 import Arche.Developments.FewSets.Claim2
 import Arche.Developments.FewSets.Claim3
@@ -1185,3 +1198,9 @@ import Arche.Developments.FreeRides.Claim5
 import Arche.Developments.FreeRides.Claim6
 import Arche.Developments.FreeRides.Claim7
 import Arche.Developments.FreeRides.Claim8
+import Arche.Developments.ImpossibleBrooch.Claim1
+import Arche.Developments.ImpossibleBrooch.Claim2
+import Arche.Developments.ImpossibleBrooch.Claim3
+import Arche.Developments.ImpossibleBrooch.Claim4
+import Arche.Developments.ImpossibleBrooch.Claim5
+import Arche.Developments.ImpossibleBrooch.Claim6

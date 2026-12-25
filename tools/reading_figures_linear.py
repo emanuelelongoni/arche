@@ -905,3 +905,18 @@ if reading("dev.lin.det.maps.same-factor"):
         f.box(x0 + s, y0 - s, a, s, "h", r=0); f.box(x0, y0 - s - b, s, b, "h", r=0); f.box(x0 + s, y0 - s - b, a, b, "h", r=0)
         f.text(x0 + s / 2, y0 + 17, "_v_"); f.text(x0 - 12, y0 - s / 2 + 4, "_w_")
         f.text(x0 + s + a / 2, y0 + 17, "_tTv_", size=13); f.text(x0 - 19, y0 - s - b / 2 + 4, "_tTw_", size=13)
+
+if reading("dev.lin.det.division.one-in-five"):
+    # The integer points of the plane; dark are those that are x(3,1) + y(1,2) with integers x, y.
+    with Fig("grid", 196) as f:
+        u, ox, oy = 23, 64, 142
+        Q = lambda x, y: (ox + u * x, oy - u * y)
+        reached = {(3 * x + y, x + 2 * y) for x in range(-9, 10) for y in range(-9, 10)}
+        c = [Q(0, 0), Q(3, 1), Q(4, 3), Q(1, 2)]
+        f.path("M" + "L".join(f"{n1(x)} {n1(y)}" for x, y in c) + "Z", "wash")
+        for x in range(-2, 7):
+            for y in range(-2, 7):
+                assert ((x, y) in reached) == ((2 * x - y) % 5 == 0)
+                if y < 7 and (oy - u * y) > 4 and (oy - u * y) < 192:
+                    f.dot(*Q(x, y), "d" if (x, y) in reached else "o", r=3.6 if (x, y) in reached else 1.8)
+        f.arrow(*Q(0, 0), *Q(3, 1), cut=(4, 5)); f.arrow(*Q(0, 0), *Q(1, 2), cut=(4, 5))

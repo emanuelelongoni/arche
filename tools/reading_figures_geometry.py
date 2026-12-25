@@ -1128,3 +1128,84 @@ with Fig("squares", 118) as f:
                 f.text(u + 16, v + 22, str(e))
         for i in range(4):
             f.line(x0 + 32 * i, 10, x0 + 32 * i, 106, "h"); f.line(x0, 10 + 32 * i, x0 + 96, 10 + 32 * i, "h")
+
+
+# ---------------------------------------------------------------- which groups can a figure have?
+page("dev.geo.motions.centre.impossible-brooch")
+
+
+def turn(c, degrees):
+    """The turn about c, against the clock in coordinates that point upwards."""
+    a = math.radians(degrees)
+    return lambda p: (c[0] + math.cos(a) * (p[0] - c[0]) - math.sin(a) * (p[1] - c[1]),
+                      c[1] + math.sin(a) * (p[0] - c[0]) + math.cos(a) * (p[1] - c[1]))
+
+
+def arrow(f, a, b, gap=0, k="l"):
+    d = math.dist(a, b); e = ((b[0] - a[0]) / d, (b[1] - a[1]) / d)
+    a, b = (a[0] + gap * e[0], a[1] + gap * e[1]), (b[0] - gap * e[0], b[1] - gap * e[1])
+    f.line(*a, *b, k)
+    for s in (1, -1):
+        f.line(*b, b[0] - 8 * e[0] - s * 4 * e[1], b[1] - 8 * e[1] + s * 4 * e[0], k)
+
+
+# The way of P under the four moves.
+with Fig("walk", 176) as f:
+    P, Q = (0, 0), (1, 0)
+    third, half = turn(P, -120), turn(Q, 180)
+    way = [P, half(P), third(half(P)), half(third(half(P)))]
+    at = lambda p: (62 + 40 * p[0], 90 - 40 * p[1])
+    for a, b in zip(way, way[1:]):
+        dashed(f, at(a), at(b))
+    arrow(f, at(way[0]), at(way[3]), 7)
+    f.dot(*at(P)); f.dot(*at(Q), "c")
+    for p in way[1:]:
+        f.dot(*at(p), "b", 4)
+    label(f, at(P), "_P_", -12, -6); label(f, at(Q), "_Q_", -4, -10)
+    for i, (dx, dy) in ((1, (14, 5)), (2, (-12, 14)), (3, (14, 5))):
+        label(f, at(way[i]), str(i), dx, dy, size=13)
+
+# What the customer ordered: all images of one small shape.
+with Fig("wish", 216) as f:
+    P, Q = (0, 0), (1, 0)
+    third, half = turn(P, 120), turn(Q, 180)
+    shape = [(.2, .1), (.97, 1.5), (.82, .1)]
+    seen, new = {}, [shape]
+    while new:
+        s = new.pop()
+        c = tuple(sum(p[i] for p in s) / 3 for i in (0, 1))
+        key = (round(c[0], 3), round(c[1], 3))
+        if key in seen or math.hypot(*c) > 9:
+            continue
+        seen[key] = s
+        new += [[third(p) for p in s], [half(p) for p in s]]
+    at = lambda p: (113 + 30 * p[0], 108 - 30 * p[1])
+    for s in seen.values():
+        q = [at(p) for p in s]
+        if all(4 < x < 252 and 4 < y < 212 for x, y in q):
+            poly(f, q, "wash"); poly(f, q, "l")
+    f.dot(*at(P)); f.dot(*at(Q), "c")
+
+# Footprints: each is the image of the one before under a glide.
+with Fig("feet", 96) as f:
+    dashed(f, (6, 48), (250, 48))
+    for i in range(6):
+        s = 1 if i % 2 else -1
+        x = 14 + 38 * i
+        t = lambda u, v: f"{x + u:.1f} {48 + s * v:.1f}"
+        f.path(f"M{t(0, 19)}C{t(-2, 10)} {t(8, 9)} {t(14, 12)}C{t(22, 14)} {t(30, 8)} {t(36, 12)}C{t(42, 18)} {t(36, 30)} {t(26, 28)}C{t(18, 27)} {t(2, 30)} {t(0, 19)}Z", "wash")
+        f.path(f"M{t(0, 19)}C{t(-2, 10)} {t(8, 9)} {t(14, 12)}C{t(22, 14)} {t(30, 8)} {t(36, 12)}C{t(42, 18)} {t(36, 30)} {t(26, 28)}C{t(18, 27)} {t(2, 30)} {t(0, 19)}Z", "l")
+
+# Five turns, without and with mirrors.
+with Fig("two", 136) as f:
+    c = (64, 68)
+    for i in range(5):
+        g = turn(c, 72 * i)
+        a, b, d = g(c), g((c[0], c[1] - 56)), g((c[0] + 27, c[1] - 34))
+        poly(f, (a, b, d), "wash"); poly(f, (a, b, d), "l")
+    c = (192, 72)
+    corner5 = [turn(c, 72 * i)((c[0], c[1] - 56)) for i in range(5)]
+    poly(f, corner5, "wash"); poly(f, corner5, "l")
+    for p in corner5:
+        q = mix((1.88, c), (-.88, p))
+        dashed(f, p, q)

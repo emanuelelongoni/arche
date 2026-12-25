@@ -1440,6 +1440,7 @@ import Arche.Developments.OneAfterAnother.Claim2
 import Arche.Developments.OneAfterAnother.Claim3
 import Arche.Developments.OneAfterAnother.Claim4
 import Arche.Developments.OneAfterAnother.Claim5
+import Arche.Developments.OneAfterAnother.Claim6
 import Arche.Developments.ThereAndBack.Claim1
 import Arche.Developments.ThereAndBack.Claim2
 import Arche.Developments.ThereAndBack.Claim3

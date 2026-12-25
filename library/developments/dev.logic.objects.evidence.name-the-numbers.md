@@ -109,7 +109,7 @@ One writes $\neg a$ for $a \to 0$.
 
 The last condition is the rule for "if" itself: *to get from $c$ to "if $a$, then $b$", take $a$ in addition, and get to $b$.* So $a \to b$ is the largest value that together with $a$ stays below $b$.
 
-The smallest new example has three values, $0 < \frac{1}{2} < 1$. There $a \land b$ is the smaller and $a \lor b$ the larger of the two. If $a \le b$, then every $c$ satisfies $c \land a \le b$, so $a \to b$ is $1$. If $a > b$, only the $c \le b$ do, so $a \to b$ is $b$.
+The smallest example with more than two values has three, $0 < \frac{1}{2} < 1$. There $a \land b$ is the smaller and $a \lor b$ the larger of the two. If $a \le b$, then every $c$ satisfies $c \land a \le b$, so $a \to b$ is $1$. If $a > b$, only the $c \le b$ do, so $a \to b$ is $b$.
 
 Give each variable of a formula a value, and calculate with $\land$, $\lor$, $\to$, and $0$ for $\bot$. Then the formula gets a value too.
 
@@ -214,9 +214,9 @@ In the second part move $g$ to the other side of $\le$.
 What would you take with you? Say it to yourself in a few words, and then compare.
 +++
 - A proof can be an object: for "and" a pair, for "or" a side with its proof, for "if" a function.
-- The rules of proof are the rules for making and using such objects.
+- The rules of proof, except the rule of contradiction, are the rules for making and using such objects.
 - "$P$ or not $P$" has no proof of this kind that is the same for all $P$, but nobody can refute it either.
-- To show that something has no proof, look for more values than two, such that no rule loses anything.
+- To show that something has no proof of this kind, look for more values than two, such that no rule loses anything and the statement does not get the value $1$.
 - Of a proof one may ask not only whether it convinces, but what one has in one's hand after it.
 :::
 

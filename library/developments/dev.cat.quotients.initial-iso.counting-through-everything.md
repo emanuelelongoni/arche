@@ -108,7 +108,7 @@ An object that is both initial and terminal is called a *null object*.
 A group is initial among all groups if and only if it has exactly one element, and terminal if and only if it has exactly one element.
 :::
 
-What does one gain if both ends meet? [An arrow between any two objects][^zero], without a choice: from $G$ to the null object, and on to $H$. For groups it is the homomorphism that sends everything to the neutral element. It does not matter which null object one takes, since between two of them there is only one arrow. With such an arrow one can ask, in the language of arrows, *what an arrow $f$ makes trivial*, and speak of its kernel. Among sets there is in general no such arrow. In a set with two or more elements none is distinguished, and from a non-empty set to the empty one there is no map at all.
+What does one gain if both ends meet? [An arrow between any two objects][^zero], without a choice: from $G$ to the null object, and on to $H$. For groups it is the homomorphism that sends everything to the neutral element. It does not matter which null object one takes. If $O'$ is another, go from $G$ to $O$, on to $O'$, and then to $H$. The first two arrows together are the only arrow $G \to O'$, and the last two together are the only arrow $O \to H$. So the ways through $O$ and through $O'$ are the same. With such an arrow one can ask, in the language of arrows, *what an arrow $f$ makes trivial*, and speak of its kernel. Among sets there is in general no such arrow. In a set with two or more elements none is distinguished, and from a non-empty set to the empty one there is no map at all.
 
 [^zero]: ![zero]
   The arrow $G \to O$ is the only one, and so is $O \to H$. The arrow drawn heavily is their composite. There may be others from $G$ to $H$.
@@ -130,7 +130,7 @@ This is how the theorem on initial objects is used. Someone describes a thing by
 :::pause
 Let $n \ge 1$. Find a condition on rings, as weak as you can, such that $\mathbb{Z}/n$ is initial among the rings that satisfy it.
 +++
-Among the rings in which $n \cdot 1 = 0$. From $\mathbb{Z}$ there is exactly one homomorphism to such a ring $R$, and it sends all multiples of $n$ to $0$. So it depends only on the remainder, and gives a homomorphism $\mathbb{Z}/n \to R$. There is no other, since each element of $\mathbb{Z}/n$ is a sum of ones.
+Among the rings in which $n \cdot 1 = 0$. From $\mathbb{Z}$ there is exactly one homomorphism to such a ring $R$, and it sends all multiples of $n$ to $0$. So it depends only on the remainder, and gives a homomorphism $\mathbb{Z}/n \to R$. There is no other, since each element of $\mathbb{Z}/n$ is a sum of ones. The ring $\mathbb{Z}/n$ satisfies the condition itself. And no weaker condition will do: a homomorphism $\mathbb{Z}/n \to R$ sends $n \cdot 1 = 0$ to $n \cdot 1_R$, so $n \cdot 1_R = 0$ in every ring $R$ to which there is one.
 :::
 
 ::drills change

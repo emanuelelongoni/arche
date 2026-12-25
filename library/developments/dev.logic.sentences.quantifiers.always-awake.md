@@ -12,7 +12,7 @@ assumes: []
 
 *Somebody is awake at every moment.*
 
-The same six words. The first is how people have kept a fire burning through the night for as long as there have been fires. The second, if it speaks of one and the same person, would kill whoever tried it.
+The same six words. The first is how people have kept a fire burning through the night for as long as there have been fires. The second, if it speaks of one and the same person, is more than anybody can do.
 
 :::write guess line
 What exactly is different? Try to say it without the words "every" and "some".
@@ -62,7 +62,7 @@ But it is not enough to see *that* a proof must fail. Let us try to prove it, an
 :::pause
 Which name in this proof hides something?
 +++
-$x_0$. When we said "call it $x_0$", the hour $y$ had already been given. In another hour we would have got another person. An honest name would have been $x_y$, or $g(y)$, and then the last sentence reads: "$g(y)$ is awake in the hour $y$, for every $y$". This is true, and it is not what was claimed.
+$x_0$. When we said "call it $x_0$", the hour $y$ had already been given. In another hour we might have got another person. An honest name would have been $x_y$, or $g(y)$, and then the last sentence reads: "$g(y)$ is awake in the hour $y$, for every $y$". This is true, and it is not what was claimed.
 :::
 
 ## The rota
@@ -130,7 +130,7 @@ Consider the numbers $x^n$ for $0 \le x < 1$. For each $x$ they become as small 
 
 *For every $x$ there is an $n$.* This is true. *There is an $n$ for every $x$*, one that serves for all, is false: whatever $n$ is, there are $x$ so near to $1$ that $x^n \ge \frac{1}{2}$. The rota $x \mapsto n$ exists, and it cannot be replaced by a constant one.
 
-If one can serve for all, one says that something happens *uniformly*. Cauchy, who taught us much about how to speak carefully about limits, [wrote in 1821](https://archive.org/details/coursdanalysedel00cauc) that the sum of a convergent series of continuous functions is continuous. Such a sum is a limit, the limit of its partial sums. Read as we read it today, this is false. Take our $x^n$, the partial sums of $x + (x^2 - x) + (x^3 - x^2) + \dots$, and admit $x = 1$ too: each $x^n$ is continuous, and the limit jumps from $0$ to $1$. The sentence becomes true if the convergence is uniform, and [here is why](/read/dev.ana.exchange.limits.syrup-and-water). It took decades until this was clear to everybody, and in the end it hangs on the order of two small words.
+If one can serve for all, one says that something happens *uniformly*. Cauchy, who taught us much about how to speak carefully about limits, [wrote in 1821](https://archive.org/details/coursdanalysedel00cauc) that the sum of a convergent series of continuous functions is continuous. Such a sum is a limit, the limit of its partial sums. Read as we read it today, Cauchy's sentence is false. Take our $x^n$, the partial sums of $x + (x^2 - x) + (x^3 - x^2) + \dots$, and admit $x = 1$ too: each $x^n$ is continuous, and the limit jumps from $0$ to $1$. His sentence becomes true if the convergence is uniform, and [here is why](/read/dev.ana.exchange.limits.syrup-and-water). It took decades until this was clear to everybody, and in the end it hangs on the order of two small words.
 
 But suppose that only the four numbers in the table are of interest. Then $n = 693$ serves for all of them. For once the swap was allowed! Why?
 

@@ -21,7 +21,7 @@ Which cards must you turn over to find out whether this is true of all four? Cho
 Write down the cards, and one line on why.
 :::
 
-The psychologist Peter Wason [first put this question to people in the 1960s](https://doi.org/10.1080/14640746808400161). Most of them got it wrong, and many chose the same wrong cards. We shall see what is so tempting about them, and what sentence they would be right for.
+The psychologist Peter Wason first put this question to people in the 1960s. [Most of them got it wrong](https://doi.org/10.1080/14640746808400161), and many chose the same wrong cards. We shall see what is so tempting about them, and what sentence they would be right for.
 
 ## Four tables
 
@@ -195,12 +195,12 @@ Suppose that a formula is built from $p$ and $q$ with $\land$, $\lor$ and $\to$ 
 +++
 Let $p$ and $q$ both be true. Then every formula built with these three signs is true, because each of them makes truth out of truth. But $\neg p$ is false. So no such formula, however long, can say "not".
 
-Here a table is not enough, for there are infinitely many formulas. What helps is something that *all of them have in common*.
+Here it is not enough to try formulas one after another, for there are infinitely many. What helps is something that *all of them have in common*.
 :::
 
-So none of these three can do it alone. But remember the wrong cards. They were the right ones for the sentence "not both". Write $p \mid q$ for it, so that $p \mid q$ is false only if $p$ and $q$ are both true. What does $p \mid p$ say? *Not both $p$ and $p$*, and this is simply $\neg p$. The sign has "not" in it, and it has a trace of "and" in it. The problem "One sign is enough" at the end finishes the thought: **every table, with any number of variables, is the table of a formula with this one sign.** All that can be said with "and", "or", "if" and "not" can be said with "not both".
+So none of these three can do it alone. But remember the wrong cards. They were the right ones for the sentence "not both". Write $p \mid q$ for it, so that $p \mid q$ is false only if $p$ and $q$ are both true. What does $p \mid p$ say? *Not both $p$ and $p$*, and this is simply $\neg p$. The sign has "not" in it, and it has a trace of "and" in it. The problem "One sign is enough" at the end finishes the thought: **every table, with one variable or more, is the table of a formula with this one sign.** All that can be said with "and", "or", "if" and "not" can be said with "not both".
 
-So the answer to our question is short. In mathematics each of the little words means a table, and nothing else. And a single table is enough, though it belongs to none of the four words. It is the table of "not both", the sentence for which the wrong cards would have been the right ones.
+So the answer to our question is short. In mathematics, definitions aside, each of the little words means a table, and nothing else. And a single table is enough, though it belongs to none of the four words. It is the table of "not both", the sentence for which the wrong cards would have been the right ones.
 
 :::recall guess
 These are the cards that you chose. The right ones are E and 7. If you chose E and 4, you were in good company, and it would have been right for another sentence.

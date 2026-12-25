@@ -4,9 +4,7 @@ piles:
   title: Which assumptions are open?
   show: 2
   place: after "no idea of what it is about"
-  note: '*Look at the left half.* An assumption is opened by "assume" or by "call it $x$". It is closed when the proof has
-    used it up: at the "so, if …, then", at the end of a case, at the contradiction, or when a claim is reached that no
-    longer speaks of this $x$.'
+  note: '*Look at the left half.* An assumption is opened by "assume" or by "call it $x$", and it stays open until a rule closes it, even in lines that do not mention it. Ask of each line: what still stands on its left?'
   items:
   - id: dev.logic.sentences.rules.every-number-is-zero/what-is-still-assumed
     marks: {purpose: open-assumptions, capability: recognise, about: [logic.sentences.rules], needs: [], world: a proof
@@ -193,7 +191,7 @@ piles:
     - 1
     explanation: What is derivable without assumptions is true in every structure. $\varphi$ is false in one, and $\neg
       \, \varphi$ is false in the other. So neither has a derivation. That it is true in the integers does not give it a
-      derivation, and nothing at all is said about other structures.
+      derivation, and it need not be false in every finite structure: "not every element is twice something" is true in the integers, false on this clock, and true on the clock with two hours.
     lean:
       status: certified
       path: lean/Arche/Drills/Items/EveryNumberIsZero.lean

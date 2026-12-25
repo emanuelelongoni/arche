@@ -109,3 +109,19 @@ with Fig("three-roots", 112) as f:
     f.arrow(at(roots[0]), 56, at(roots[2]), 56, -44); f.arrow(at(roots[2]), 56, at(roots[0]), 56, 44)
     f.dot(at(roots[0]), 62, "a"); f.dot(at(roots[2]), 62, "a"); f.dot(at(1), 62, "c", 5)
     f.text(at(roots[0]), 102, "−0.618…", size=11); f.text(at(roots[2]), 102, "1.618…", size=11)
+
+# Two ways to count: the first goes to the first, the next to the next.
+with Fig("two-counts", 132) as f:
+    for i, (a, b) in enumerate([("zero", "zero"), ("one", "uno"), ("two", "due"), ("three", "tre")]):
+        x = 28 + 58 * i
+        f.text(x, 18, a, size=12); f.text(x, 124, b, size=12)
+        f.dot(x, 34, "a"); f.dot(x, 102, "b"); f.arrow(x, 42, x, 94)
+        f.arrow(x + 8, 34, x + (50 if i < 3 else 22), 34); f.arrow(x + 8, 102, x + (50 if i < 3 else 22), 102)
+
+# u from P to Q, v back, and the arrow that changes nothing at P.
+with Fig("there-and-back", 112) as f:
+    f.dot(92, 66, "a"); f.dot(200, 66, "b")
+    f.text(92, 92, "_P_"); f.text(200, 92, "_Q_")
+    f.arrow(100, 60, 192, 60, -26); f.arrow(192, 72, 100, 72, -26)
+    f.text(146, 30, "_u_"); f.text(146, 106, "_v_")
+    f.loop(92, 66); f.text(40, 70, "1", size=12)

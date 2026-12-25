@@ -152,3 +152,74 @@ with Fig("spiral", 196) as f:
         f.dot(x, y, "a" if k in (0, 12) else "b", 4.6 if k in (0, 12) else 3.6)
     assert 0 < 12 * fifth - 7 < .02
     f.text(cx - 9, cy - 40, "0", "end", 11.5); x, y = at(12 * fifth, R(12 * fifth)); f.text(x + 8, y + 2, "12", "start", 11.5)
+
+
+# ------------------------------------------------- what can one still do when only remainders are kept?
+into("dev.nt.division.linear-congruence.what-remainders-keep")
+
+ray = lambda cx, cy, i, m, r: (cx + r * math.sin(2 * math.pi * i / m), cy - r * math.cos(2 * math.pi * i / m))
+
+with Fig("wound", 232) as f:
+    cx, cy, R = 128, 122, lambda t: 34 + 4.6 * t
+    f.path("M" + "L".join(f"{n1(x)} {n1(y)}" for x, y in (ray(cx, cy, k / 12, 5, R(k / 12)) for k in range(14 * 12 + 1))), "h")
+    for c in range(5):
+        x, y = ray(cx, cy, c, 5, 22)
+        f.line(x, y, *ray(cx, cy, c, 5, R(c + 10) + 5), "h")
+    for n in range(15):
+        x, y = ray(cx, cy, n, 5, R(n))
+        f.dot(x, y, "a" if n % 5 == 3 else "c", 4.4)
+        u, v = ray(0, 0, n + 1.25, 5, 12)
+        f.text(x + u, y + v + 4, str(n), size=11.5)
+
+with Fig("six", 236) as f:
+    cx, cy = 128, 118
+    at = [ray(cx, cy, i, 15, 88) for i in range(15)]
+    for k in range(5):
+        tri = [x for x in range(15) if x % 5 == k]
+        to = {6 * x % 15 for x in tri}
+        assert len(to) == 1 and to <= set(tri)
+        t = to.pop()
+        for x in tri:
+            if x != t:
+                f.arrow(*at[x], *at[t], bend=0, k="l" if k == 1 else "h")
+    for x in range(15):
+        f.dot(*at[x], "a" if x in {6 * y % 15 for y in range(15)} else "c", 4.8)
+        u, v = ray(cx, cy, x, 15, 105)
+        f.text(u, v + 4, str(x), size=12)
+
+
+def places(f, X=54, Y=22, W=44, H=38):
+    """The numbers from 0 to 14 by their remainders modulo 3 (rows, 0 below) and modulo 5 (columns)."""
+    P = lambda n: (X + W * (n % 5) + W / 2, Y + H * (2 - n % 3) + H / 2)
+    assert len({P(n) for n in range(15)}) == 15
+    for c in range(5):
+        f.text(X + W * c + W / 2, Y + 3 * H + 17, str(c), size=11.5)
+    for r in range(3):
+        f.text(X - 14, Y + H * (2 - r) + H / 2 + 4, str(r), size=11.5)
+    f.text(X + 5 * W / 2, Y + 3 * H + 34, "modulo 5", size=11.5)
+    f.text(20, Y - 8, "modulo 3", "start", 11.5)
+    return P
+
+
+with Fig("grid", 176) as f:
+    f.box(54, 22, 220 - 24, 38, "wash", r=6)
+    f.box(54 + 3 * 39.2, 22, 39.2, 114, "wash", r=6)
+    P = places(f, W=39.2)
+    assert [n for n in range(15) if n % 3 == 2 and n % 5 == 3] == [8]
+    x, y = P(8)
+    f.raw(f'<circle class="l" fill="none" cx="{n1(x)}" cy="{n1(y)}" r="13"/>')
+    for n in range(15):
+        x, y = P(n)
+        f.text(x, y + 5, str(n))
+
+with Fig("drop", 176) as f:
+    P = places(f, W=39.2)
+    for n in range(15):
+        x, y = P(n)
+        t = 6 * n % 15
+        assert P(t)[0] == x and t % 3 == 0
+        f.text(x, y + 5, str(n))
+        if n % 3 == 1:
+            f.arrow(x, y, *P(t), cut=(11, 12))
+        if n % 3 == 2:
+            f.arrow(x, y, *P(t), bend=-30, k="h", cut=(11, 12))

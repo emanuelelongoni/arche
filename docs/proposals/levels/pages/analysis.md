@@ -440,7 +440,7 @@ Continuity is a promise about each point and its surroundings: a small enough st
    - *Needs* [In how many ways can one say that the line has no gaps?](#line-gaps): Bounded sequences have convergent subsequences, and finitely many out of a covering are enough.
    - *Needs* [Why is no value skipped?](#continuity): Continuous functions on the line.
    - *Helped by* [What can be said with distances alone?](#nearness): Uniformly continuous maps between any two spaces with a distance.
-   - *Leads to* [How do local facts become finite ones?](topology.md#compact): The proof of the largest value by a covering uses open sets only, and it holds wherever finitely many out of every covering are enough. The one tolerance for all points also needs a distance.
+   - *Leads to* [Is there one margin for all points?](topology.md#compact): The proof of the largest value by a covering uses open sets only, and it holds wherever finitely many out of every covering are enough. The one tolerance for all points also needs a distance.
    - *Leads to* [Why has a real symmetric matrix an orthonormal basis of eigenvectors?](linear.md#spectral): The unit vectors form a closed and bounded set. The vector at which a symmetric matrix gives the largest product is an eigenvector, and that there is one is the theorem of this page in more dimensions.
    - *Leads to* [How does one calculate with slopes, and what do they force?](#derivative-first): At a largest value inside the interval a derivative, if there is one, is zero. This begins the proof of the mean value theorem.
    - *Leads to* [Why are area and slope inverse to each other?](#riemann-integral): One tolerance for all points makes the sums of thin strips agree.
@@ -1076,7 +1076,7 @@ Linear algebra with limits.
 ### What goes wrong in infinitely many dimensions?
 
 1. **What is no longer compact?** 4 atoms.
-   - *Needs, traced:* [Are there enough continuous linear measurements?](#banach) · [What does compactness mean for a distance?](topology.md#compact) · [Why are products of compact spaces compact?](topology.md#compact) · [In how many ways can one say that the line has no gaps?](#line-gaps)
+   - *Needs, traced:* [Are there enough continuous linear measurements?](#banach) · [What does compactness mean for a distance?](topology.md#compact) · [What does it cost that every product of compact spaces is compact?](topology.md#compact) · [In how many ways can one say that the line has no gaps?](#line-gaps)
 2. **What does completeness force on a family of operators?** 3 atoms.
    - *Needs, traced:* [What exists because most things are like it?](topology.md#baire)
 3. **Are there enough continuous linear measurements?** 8 atoms.
@@ -1101,7 +1101,7 @@ Linear algebra with limits.
 1. **Why is a spectrum never empty?** 4 atoms.
    - *Needs, traced:* [What can go wrong?](#fourier-converge) · [How much of such a function decides all of it?](#holomorphic) · [What does a circle know about its inside?](#holomorphic) · [What does an invertible derivative give?](#implicit)
 2. **What is a function of an operator?** 3 atoms.
-   - *Needs, traced:* [Why are products of compact spaces compact?](topology.md#compact) · [When must a sequence of functions have a convergent subsequence?](topology.md#function-spaces) · [Why is a spectrum never empty?](#spectral-ana)
+   - *Needs, traced:* [What does it cost that every product of compact spaces is compact?](topology.md#compact) · [When must a sequence of functions have a convergent subsequence?](topology.md#function-spaces) · [Why is a spectrum never empty?](#spectral-ana)
 3. **What is a self-adjoint operator when it is not bounded?** 6 atoms.
 4. **What does the spectral theorem say for all of them?** 3 atoms.
    - *Needs, traced:* [Are there enough continuous linear measurements?](#banach) · [Which operators are almost finite?](#compact-operators) · [Why do unitary motions come from self-adjoint operators?](#evolution) · [Can a function hide from all waves?](#fourier-series) · [May one integrate in either order?](#limit-integral) · [What is a self-adjoint operator when it is not bounded?](#spectral-ana)

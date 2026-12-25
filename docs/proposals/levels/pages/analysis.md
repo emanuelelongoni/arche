@@ -1251,12 +1251,12 @@ Equations and integrals with a very large or a very small number in them, and eq
 1. **Which place wins?** 2 atoms.
    - *Needs, traced:* [What is the Gamma function?](#continuation) · [What are the three theorems?](#limit-integral) · [Which areas can be calculated?](#riemann-integral)
 2. **What is left when almost everything cancels?** 3 atoms.
-   - *Needs, traced:* [How rigid is such a function?](#holomorphic) · [What does complex differentiability say about directions?](#holomorphic) · [What are the three theorems?](#limit-integral) · [Which areas can be calculated?](#riemann-integral)
+   - *Needs, traced:* [How much of such a function decides all of it?](#holomorphic) · [When does a round trip cost nothing?](#holomorphic) · [What are the three theorems?](#limit-integral) · [Which areas can be calculated?](#riemann-integral)
 3. **Which way leads through the pass?** 1 atoms.
    - *Needs, traced:* [What are the three theorems?](#limit-integral)
    - *Missing, statement:* For an integral of an analytic function along a path that can be moved through a simple saddle, so that the real part of the exponent is greatest only there, the first term of the asymptotic expansion is given by the saddle. The method of steepest descent joins the two methods before it.
 4. **What does a fast wave do in a medium that changes slowly?** 1 atoms.
-   - *Needs, traced:* [What does complex differentiability say about directions?](#holomorphic) · [What are the three theorems?](#limit-integral) · [Which areas can be calculated?](#riemann-integral)
+   - *Needs, traced:* [When does a round trip cost nothing?](#holomorphic) · [What are the three theorems?](#limit-integral) · [Which areas can be calculated?](#riemann-integral)
    - *Missing, statement:* A linear equation of second order with a large parameter and a positive smooth coefficient on a closed interval has two solutions given by the Liouville–Green formula, with a bounded relative error. The WKB method away from turning points.
 
 <a id="thin-layers"></a>

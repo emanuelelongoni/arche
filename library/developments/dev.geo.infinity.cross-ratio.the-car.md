@@ -52,7 +52,7 @@ This gives $\alpha = 3\gamma$ and $\delta = 60\gamma$, and so
 
 $$x = \frac{60\,s}{3 + s} .$$
 
-Only posts with $3 + s > 0$ are in front of the camera. If the road goes back far enough, the post with $s = -3$ is level with the lens and has no picture. Those with $3 + s < 0$ are behind it.
+Only posts with $3 + s > 0$ are in front of the camera. If the road goes back far enough, the post with $s = -3$ is neither in front of the lens nor behind it, and has no picture. Those with $3 + s < 0$ are behind it.
 
 :::pause
 Where is the car? And where does the road end in the picture, if it goes on for ever?
@@ -213,7 +213,7 @@ In the second part $a' = -b$.
 +++
 1. From $\frac1b = \frac1f - \frac1a = \frac{a - f}{af}$ we get $b = \dfrac{fa}{a - f}$. So $(1, a)$ goes to a multiple of $(a - f,\ fa)$, and the matrix is
 $$M_f = \begin{pmatrix} -f & 1 \\ 0 & f \end{pmatrix} .$$
-The point at infinity is $(0, 1)$ and goes to $(1, f)$, that is, to $b = f$. The point $a = f$ goes to infinity, and infinity goes to $b = f$. If $f > 0$, what is very far away is sharp at the distance $f$ behind the lens, and light from the focus, $a = f$, leaves the lens as parallel rays. If $f < 0$, the image of what is far away lies in front of the lens, and light that runs towards the point at the distance $|f|$ behind the lens leaves it as parallel rays.
+The point at infinity is $(0, 1)$ and goes to $(1, f)$, that is, to $b = f$. The point $a = f$ goes to infinity. If $f > 0$, what is very far away is sharp at the distance $f$ behind the lens, and light from the focus, $a = f$, leaves the lens as parallel rays. If $f < 0$, the image of what is far away lies in front of the lens, and light that runs towards the point at the distance $|f|$ behind the lens leaves it as parallel rays.
 
 2. The image lies behind the first lens at the distance $b$, and so behind the second one, too. So $a' = -b$. The change of sign has the matrix $N$ with the diagonal $1, -1$. We get
 $$\begin{aligned} M_g N M_f &= \begin{pmatrix} -g & 1 \\ 0 & g \end{pmatrix} \begin{pmatrix} -f & 1 \\ 0 & -f \end{pmatrix} \\ &= \begin{pmatrix} fg & -(f + g) \\ 0 & -fg \end{pmatrix} . \end{aligned}$$

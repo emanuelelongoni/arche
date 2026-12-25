@@ -123,6 +123,84 @@ theorem circle_const (f : (Fin 2 → ℝ) →ᵃ[ℝ] ℝ) {P : Fin 2 → ℝ} {
   rw [h, h, (mul_eq_zero.1 ha).resolve_right hr.ne', (mul_eq_zero.1 hb).resolve_right hr.ne']
   ring
 
+/-- A line can be described from each of its points. -/
+theorem line_from {P v X : Fin 2 → ℝ} (hX : X ∈ line P v) : line P v = line X v := by
+  obtain ⟨t, rfl⟩ := hX
+  ext p
+  constructor
+  · rintro ⟨s, rfl⟩
+    exact ⟨s - t, by module⟩
+  · rintro ⟨s, rfl⟩
+    exact ⟨t + s, by module⟩
+
+theorem line_convex (P v : Fin 2 → ℝ) : Convex ℝ (line P v) := by
+  rintro _ ⟨s, rfl⟩ _ ⟨t, rfl⟩ a b - - hab
+  refine ⟨a * s + b * t, ?_⟩
+  obtain rfl : b = 1 - a := by linarith
+  module
+
+/-- Two lines through `X` whose directions are multiples of each other are the same line. -/
+theorem line_eq {X v w : Fin 2 → ℝ} (hv : v ≠ 0) (hw : w ≠ 0) (h : v 0 * w 1 = v 1 * w 0) :
+    line X v = line X w := by
+  have key : ∀ {v w : Fin 2 → ℝ}, w ≠ 0 → v 0 * w 1 = v 1 * w 0 → line X v ⊆ line X w := by
+    rintro v w hw h _ ⟨t, rfl⟩
+    obtain ⟨k, rfl⟩ : ∃ k : ℝ, v = k • w := by
+      by_cases h0 : w 0 = 0
+      · have h1 : w 1 ≠ 0 := fun h1 => hw (by funext i; fin_cases i <;> assumption)
+        refine ⟨v 1 / w 1, ?_⟩
+        funext i
+        fin_cases i
+        · simpa [h0, h1] using h
+        · simp [div_mul_cancel₀ _ h1]
+      · refine ⟨v 0 / w 0, ?_⟩
+        funext i
+        fin_cases i
+        · simp [div_mul_cancel₀ _ h0]
+        · simp only [Fin.mk_one, Pi.smul_apply, smul_eq_mul]
+          field_simp
+          linarith
+    exact ⟨t * k, by module⟩
+  exact (key hw h).antisymm (key hv (by linarith))
+
+/-- Two different lines with a common point have no other common point. -/
+theorem lines_common {P v Q w X : Fin 2 → ℝ} (hv : v ≠ 0) (hw : w ≠ 0)
+    (hne : line P v ≠ line Q w) (hX : X ∈ line P v ∩ line Q w) : line P v ∩ line Q w = {X} := by
+  rw [line_from hX.1, line_from hX.2] at hne ⊢
+  refine Set.eq_singleton_iff_unique_mem.2 ⟨⟨⟨0, by simp⟩, ⟨0, by simp⟩⟩, ?_⟩
+  rintro _ ⟨⟨s, rfl⟩, t, h⟩
+  have h0 := congrFun h 0
+  have h1 := congrFun h 1
+  simp only [Pi.add_apply, Pi.smul_apply, smul_eq_mul, add_right_inj] at h0 h1
+  have hs : s * (v 0 * w 1 - v 1 * w 0) = 0 := by linear_combination w 1 * h0 - w 0 * h1
+  have hs := (mul_eq_zero.1 hs).resolve_right fun h => hne (line_eq hv hw (sub_eq_zero.1 h))
+  simp [hs]
+
+/-- Two different lines with a common point have no wall. -/
+theorem lines_no_wall {P v Q w : Fin 2 → ℝ} (hv : v ≠ 0) (hw : w ≠ 0)
+    (hne : line P v ≠ line Q w) (hX : (line P v ∩ line Q w).Nonempty)
+    (f : (Fin 2 → ℝ) →ᵃ[ℝ] ℝ) : ¬ IsWall f (line P v) (line Q w) := by
+  obtain ⟨X, hX⟩ := hX
+  rw [line_from hX.1, line_from hX.2] at hne ⊢
+  rintro ⟨⟨R, S, hRS⟩, h1, h2⟩
+  obtain ⟨a, b, c, h⟩ := Separation.affine_plane f
+  -- `f` is `0` in `X`; a step to each side along a line shows that `f` does not change there
+  have u0 := h1 X ⟨0, by simp⟩
+  have u1 := h1 _ ⟨1, rfl⟩
+  have u2 := h1 _ ⟨-1, rfl⟩
+  have w0 := h2 X ⟨0, by simp⟩
+  have w1 := h2 _ ⟨1, rfl⟩
+  have w2 := h2 _ ⟨-1, rfl⟩
+  rw [h] at u0 u1 u2 w0 w1 w2
+  simp only [Pi.add_apply, Pi.smul_apply, smul_eq_mul] at u1 u2 w1 w2
+  have ev : a * v 0 + b * v 1 = 0 := by linarith
+  have ew : a * w 0 + b * w 1 = 0 := by linarith
+  have hd : v 0 * w 1 - v 1 * w 0 ≠ 0 := fun h => hne (line_eq hv hw (sub_eq_zero.1 h))
+  have ha : a * (v 0 * w 1 - v 1 * w 0) = 0 := by linear_combination w 1 * ev - v 1 * ew
+  have hb : b * (v 0 * w 1 - v 1 * w 0) = 0 := by linear_combination v 0 * ew - w 0 * ev
+  refine hRS ?_
+  rw [h, h, (mul_eq_zero.1 ha).resolve_right hd, (mul_eq_zero.1 hb).resolve_right hd]
+  ring
+
 /-- The claim `m1`. -/
 theorem certificate :
     -- both sets are closed and convex, and they have no common point
@@ -143,8 +221,13 @@ theorem certificate :
     -- the line `y = 0` is a wall
     (∃ f, IsWall f sea garden ∧ {p | f p = 0} = {p : Fin 2 → ℝ | p 1 = 0}) ∧
     -- a point and a circle around it have no wall
-    ∀ (P : Fin 2 → ℝ) (r : ℝ), 0 < r →
-      ¬ ∃ f, IsWall f {P} (circle P r) ∨ IsWall f (circle P r) {P} := by
+    (∀ (P : Fin 2 → ℝ) (r : ℝ), 0 < r →
+      ¬ ∃ f, IsWall f {P} (circle P r) ∨ IsWall f (circle P r) {P}) ∧
+    -- two different lines that cross in a point `X` are convex, have only `X` in common, and have
+    -- no wall
+    ∀ P v Q w X : Fin 2 → ℝ, v ≠ 0 → w ≠ 0 → line P v ≠ line Q w → X ∈ line P v ∩ line Q w →
+      Convex ℝ (line P v) ∧ Convex ℝ (line Q w) ∧ line P v ∩ line Q w = {X} ∧
+      ¬ ∃ f, IsWall f (line P v) (line Q w) ∨ IsWall f (line Q w) (line P v) := by
   have meets : ∀ P v : Fin 2 → ℝ, v ≠ 0 → (line P v ∩ (sea ∪ garden)).Nonempty := fun P v hv =>
     let ⟨p, h1, h2⟩ := line_meets (P := P) hv
     ⟨p, h1, h2⟩
@@ -152,7 +235,8 @@ theorem certificate :
     garden_eq ▸ Gap.no_common⟩, fun P v hv => ?_, fun P v => line_horizontal, fun c hc p hp => ?_,
     fun c hc => ⟨⟨below_fence hc, half_lt_self hc⟩, on_fence hc, by simp⟩, meets, fun f hf => ?_,
     ⟨(LinearMap.proj 1 : (Fin 2 → ℝ) →ₗ[ℝ] ℝ).toAffineMap, ⟨⟨![0, 1], 0, by simp⟩,
-      fun p hp => hp, fun p hp => ?_⟩, rfl⟩, ?_⟩
+      fun p hp => hp, fun p hp => ?_⟩, rfl⟩, ?_,
+    fun P v Q w X hv hw hne hX => ⟨line_convex P v, line_convex Q w, lines_common hv hw hne hX, ?_⟩⟩
   · obtain ⟨p, hp, h0⟩ := line_height (P := P) hv 0
     exact ⟨p, hp, h0.le⟩
   · exact (show p 1 = c from hp).trans_le hc
@@ -164,5 +248,8 @@ theorem certificate :
     · exact hQR (circle_const f hr (h1 P rfl) h2 Q R)
     · refine hQR (neg_injective ?_)
       exact circle_const (-f) hr (by simpa using h2 P rfl) (fun p hp => by simpa using h1 p hp) Q R
+  · rintro ⟨f, h | h⟩
+    · exact lines_no_wall hv hw hne ⟨X, hX⟩ f h
+    · exact lines_no_wall hw hv hne.symm ⟨X, hX.symm⟩ f h
 
 end Arche.Developments.SeaAndGarden.Claim1

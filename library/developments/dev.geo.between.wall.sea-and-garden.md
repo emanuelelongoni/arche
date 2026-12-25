@@ -150,7 +150,7 @@ No. Suppose that $f(p) = l(p) + c$ with a linear $l$, and $f(0) = c \le 0$, and 
 One can still paint the space in two convex colours. But the border is no wall.
 :::
 
-That the sets are convex and have no common point was used, too. Without the first, think again of the point in the middle of a circle. Without the second, think of two lines that cross. Here are the other things. For each of them there is an example where the theorem fails without it, or at least the step.
+That the sets are convex and have no common point was used, too. Without the first, think again of the point in the middle of a circle in the plane. Without the second, think of two lines in the plane that cross. Here are the other things. For each of them there is an example where the theorem fails without it, or at least the step.
 
 | What was used | Where | Without it |
 |---|---|---|

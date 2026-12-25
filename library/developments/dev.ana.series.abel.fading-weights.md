@@ -14,7 +14,7 @@ Write $1$ for on and $0$ for off. To switch it on is $+1$, to switch it off is $
 
 $$1 - 1 + 1 - 1 + 1 - 1 + \cdots$$
 
-More than three hundred years ago the monk [Guido Grandi](https://archive.org/details/bub_gb_GmwxdGm37REC) thought about this sum. With brackets around each pair it is a sum of nothings, and so $0$. But he found $\frac12$. With the brackets one place later one gets $1$. Where does the $\frac12$ come from? For every $x$ between $0$ and $1$ we have a geometric sum,
+More than three hundred years ago the monk [Guido Grandi](https://archive.org/details/bub_gb_GmwxdGm37REC) thought about this sum. With brackets around each pair it is a sum of nothings, and so $0$. With the brackets one place later one gets $1$. But he found $\frac12$. Where does it come from? For every $x$ between $0$ and $1$ we have a geometric sum,
 
 $$1 - x + x^2 - x^3 + \cdots = \frac1{1 + x} .$$
 

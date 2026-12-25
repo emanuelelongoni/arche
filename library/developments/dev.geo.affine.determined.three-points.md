@@ -148,7 +148,7 @@ The first case covers the plan. If $L$ does keep some shift $v \neq 0$, the equa
 
 There is another way to the point $P$. Start anywhere in the hall, go to the place of this point on the plan, from there to *its* place on the plan, and so on. If one [repeats such a step](/read/dev.ana.contract.banach.repeating-a-step), one comes closer and closer to $P$, since each step makes the distance to $P$ shorter by the scale of the plan.
 
-Each proof tells something that the other does not. The steps show that $P$ lies in the hall, and not only somewhere on the endless floor. If the whole plan lies in the hall, they never leave the hall. The hall, with its edge, contains the limit $P$, and then $P = f(P)$ is also a point of the plan. The equation, on the other hand, needs distances only to see that no shift except $0$ is kept. So, in finite dimension, it also works for a map that makes every shift except $0$ longer.
+Each proof tells something that the other does not. The steps lead to $P$. If the whole plan lies in the hall, they never leave the hall. The hall, with its edge, contains the limit $P$, and then $P = f(P)$ is also a point of the plan. The equation, on the other hand, needs distances only to see that no shift except $0$ is kept. So, in finite dimension, it also works for a map that makes every shift except $0$ longer.
 
 ::drills fixed
 

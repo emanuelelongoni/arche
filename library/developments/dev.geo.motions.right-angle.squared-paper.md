@@ -149,7 +149,7 @@ Read the points as complex numbers. Then the inequality is one line, because
 
 $$(a - c)(b - d) = (a - b)(c - d) + (b - c)(a - d) ,$$
 
-and the absolute value of a sum is at most the sum of the absolute values. If the points lie on a circle in this order, then the quotient of the two products on the right is a positive number, and so nothing is lost. [The proof](/atom/geo.plane.ptolemy.proof-by-an-identity) writes the four points by their angles on the circle. Each difference is then a sine times a factor of absolute value $2$, and in the quotient these factors cancel. Four positive sines are left.
+and the absolute value of a sum is at most the sum of the absolute values. If the points lie on a circle in this order, then the quotient of the two products on the right is a positive number, and so nothing is lost. [The proof](/atom/geo.plane.ptolemy.proof-by-an-identity) first makes the radius $1$, and then writes the four points by their angles on the circle. Each difference is then a sine times a factor of absolute value $2$, and in the quotient these factors cancel. Four positive sines are left.
 
 :::pause
 Use the theorem for a rectangle whose sides have the lengths $3$ and $4$, and then for any rectangle. What do you get?

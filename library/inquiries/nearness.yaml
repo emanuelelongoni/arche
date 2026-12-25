@@ -1,0 +1,65 @@
+# What the reader works on alone at the end of the inquiry. The format is in README.md.
+- id: words
+  title: How far apart are two words?
+  question: |-
+    Take the finite words in the letters $a$ and $b$. We want a distance between words, and it is not given. You choose.
+
+    1. First count changes. One step exchanges one letter, puts one in, or takes one out. The distance of two words is the smallest number of steps from one to the other. Which laws of a distance hold, and why? Which sequences settle? What does the completion add?
+    2. Now let words be close if they *begin* alike. If they agree in exactly their first $n$ letters and are different, let the distance be $\frac1{2^n}$. Show that the triangle inequality holds in a stronger form. Which sequences settle now, and what are the new points?
+    3. Here are three machines. One puts an $a$ in front of a word. One turns a word round, so that the last letter comes first. One doubles every letter. Which of them can be continued to the new points? What do they do there?
+    4. Think of a book, a melody, or a sequence of moves in a game. Invent a distance that says what *you* mean by near. What are the missing points, and is it good to have them?
+    5. Which of your answers depend on the numbers $\frac1{2^n}$, and which would be the same with $\frac1{n + 1}$?
+  good:
+    - "The triangle inequality for the first distance is shown with steps, without cases."
+    - "The new points are described, and it is shown that no two sequences for one point are counted twice."
+    - "For a machine that cannot be continued there is a sequence that shows it."
+    - "The chosen distance is tested on two examples that ought to be near and two that ought to be far."
+  note: |-
+    For the machine that turns words round, look at a long row of $a$, and at the same row with one $b$ at the end. How far apart are the two words, before and after?
+
+    The machine that takes away the *first* letter can also be tried. It at most doubles distances of words that are not empty.
+  why: |-
+    *The distance is a decision.* It decides what is near, and with it what is missing.
+- id: sets
+  title: How far apart are two shapes?
+  question: |-
+    A screen can show only finitely many points. Still we say that it shows a circle. So a finite set can be close to a circle.
+
+    1. Let $A$ and $B$ be subsets of the plane. Say that $A$ *covers $B$ up to* $r$ if every point of $B$ has a point of $A$ at a distance of at most $r$. Make a distance between sets from this. Test it: a disc and its rim, two far points, a set and the same set without one point. For which sets do all laws of a distance hold? Collect the conditions one by one, each with an example that asks for it.
+    2. Take only the sets that are finite and not empty. Find a sequence of them that settles and has no finite limit. What does it converge to? Find three very different limits.
+    3. Take the closed and bounded sets that are not empty. Show that every sequence of them that settles has a limit. Which points belong to it?
+    4. So where do the finite sets live? What is their completion?
+    5. A machine makes from a set $A$ in the plane three copies, each half as large, and moves them to three corners of a triangle. It takes sets to sets. What does [the theorem on contractions](/read/dev.ana.contract.banach.repeating-a-step) say about it? With which set would you like to begin?
+    6. Is the length of a curve continuous for this distance? Is the area?
+  good:
+    - "Every condition on the sets has an example that shows what fails without it."
+    - "The limit in the third part is defined before it is known to be one, and it is shown that it is not empty."
+    - "It is shown that finite sets come as close as one likes to each of the sets of the third part."
+    - "For length and area there is an example, or a proof."
+  note: |-
+    You may use that every sequence in a closed and bounded part of the plane has a subsequence that converges in it.
+
+    Draw a staircase from one corner of a square to the opposite one, with more and more steps. Which set does it approach? How long is it? For the area, compare a square with a grid of points in it.
+  why: |-
+    *Things as points.* First points had a distance, then functions, now shapes. Each time the old theorems come along without a new proof.
+- id: ends
+  title: Where can one go if one never comes back?
+  question: |-
+    A completion adds points to a distance. But who chooses the distance? The line can get no end, one, or two. Now take a plane, a tree, and a group.
+
+    1. Give the plane a distance with the same convergent sequences and the same limits as the usual one, so that the completion adds exactly one point. Give another in which it adds one point for each direction. What does each picture tell a traveller?
+    2. Can the completion of the line, for some distance with the usual convergent sequences, add exactly three points? Try before you decide.
+    3. A tree begins with a root, and from every node two branches go up. Let two nodes be close if the way from the root to the one and the way to the other run together for a long time. Say it with a number. What is added? How many points are there? Do they fit into a list?
+    4. Two steps, *east* and *north*, and their opposites lead through a town whose streets form a grid. In another town no way ever closes: whoever does not turn back at once never comes to an old place again. Both towns are groups with two generators. Say what it should mean that two travellers go away *in the same direction for ever*, without using a drawing. How many directions has the first town, and how many the second?
+    5. Somebody uses other generators for the same group. The streets are different. Are your directions still the same?
+  good:
+    - "For each new distance it is shown that the same sequences converge as before."
+    - "The new points are described as things that one can point to, for example ways, directions, or a single place."
+    - "The definition of the fourth part speaks only of the group and its generators."
+    - "What is proved, what is only seen in a drawing, and what is a guess are kept apart."
+  note: |-
+    One possible definition for the fourth part: two ways that go off to infinity lead to *the same end* if, however large a ball round the beginning is closed, late places on the two can still be joined outside it. How many ends has the grid? Is this what you meant by a direction?
+
+    For the second part: three sequences that go to three different new points must go off somewhere. How many sides has the line? But look closely: must a sequence that goes off to the right settle?
+  why: |-
+    *Infinity is made.* The horizon belongs to the drawing. Another drawing of the same plain has another one.

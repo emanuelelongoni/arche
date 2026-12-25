@@ -11,11 +11,11 @@ assumes: []
 A straight road runs across a plain without end, and beside it stand lamps, all at the same distance from each other. You draw what you see. The lamps become smaller and smaller, and their feet [climb towards the horizon][^road]. If you do it with care, the foot of the first lamp is $1$ below the horizon, the foot of the second $\tfrac12$, of the third $\tfrac13$, and so on.
 
 [^road]: ![road]
-  Your eye is as high above the ground as the lamps are apart, and the sheet stands upright, just as far in front of you. The foot of the $n$th lamp then appears $\tfrac1n$ below the horizon, by similar triangles.
+  Your eye is as high above the ground as the lamps are apart. This height is our unit. The sheet stands upright at the distance $1$ in front of you, and the first lamp is at the distance $1$ too. The foot of the $n$th lamp then appears $\tfrac1n$ below the horizon, by similar triangles.
 
 On the sheet the lamps crowd at a point on the horizon. No lamp stands there. It has no number, and nobody ever comes to it along the road. But every painter puts the pencil on this point first.
 
-Forget the sheet, and keep only the lamps $1, 2, 3, \dots$ and their distances on the drawing, $d(m, n) = \left|\tfrac1m - \tfrac1n\right|$. This is a metric space, and it is [not complete][^complete]: the sequence $1, 2, 3, \dots$ settles, and it converges to no lamp.
+Forget the sheet, and keep only the lamps $1, 2, 3, \dots$ As the distance of two lamps we take how much higher one foot stands than the other on the drawing, $d(m, n) = \left|\tfrac1m - \tfrac1n\right|$. This is a metric space, and it is [not complete][^complete]: the sequence $1, 2, 3, \dots$ settles, and it converges to no lamp.
 
 [^complete]: [Complete](/read/dev.ana.near.nested.nowhere-to-meet) means that every sequence that settles converges to a point of the space. A sequence *settles* (it is a Cauchy sequence) if for each $\varepsilon > 0$ all its terms from some place on are closer than $\varepsilon$ to each other.
 
@@ -41,7 +41,7 @@ Could we add *two* different points $p$ and $q$, to both of which the same seque
 No. $d(p, q) \le d(p, x_n) + d(x_n, q)$, and both go to $0$. So $d(p, q) = 0$. This is only the old fact that a sequence has at most one limit.
 :::
 
-So a missing point is a *wish* with a complete list of its distances. Can the wish be granted, for all sequences at once? Two people answer.
+So let us call a sequence that settles a *wish*. It wishes for a point, and it brings with it the full list of the distances of this point. Can all wishes be granted at once? Two people answer.
 
 - The first says: *let the wish itself be the point.*
 - The second says: *let the list of the distances be the point.*
@@ -52,10 +52,12 @@ Both are right.
 
 As a new point we take the sequence $x_1, x_2, x_3, \dots$ itself. This is less strange than it sounds. When we write $1.4142\dots$, we also write down a sequence, and call it a number.
 
-But [two sequences can wish for the same place][^same]. The lamps $1, 2, 3, \dots$ and the lamps $2, 4, 6, \dots$ do. We can see this without the place: the distance between their $n$th terms goes to $0$. In this case let us count them as one point. And the distance of two new points, given by $x_1, x_2, \dots$ and $y_1, y_2, \dots$, is to be the limit of $d(x_n, y_n)$.
+But [two sequences can wish for the same place][^same]. The lamps $1, 2, 3, \dots$ and the lamps $2, 4, 6, \dots$ do. We can see this without the place: the distance between their $n$th terms goes to $0$. In this case let us count them as one point. And the distance of two new points, given by $x_1, x_2, \dots$ and $y_1, y_2, \dots$, is to be [the limit of $d(x_n, y_n)$][^moving].
 
 [^same]: ![same]
   Two sequences that settle at the same empty place.
+
+[^moving]: It exists, for $|d(x_m, y_m) - d(x_n, y_n)| \le d(x_m, x_n) + d(y_m, y_n)$, so these numbers settle. If $x_1', x_2', \dots$ wishes for the same place as $x_1, x_2, \dots$, then $d(x_n, y_n)$ and $d(x_n', y_n)$ differ by at most $d(x_n, x_n')$, which goes to $0$. So the limit is the same, and in the same way one may exchange $y_1, y_2, \dots$ And the triangle inequality holds for each $n$, so it holds in the limit.
 
 Where are the old points? The point $x$ is the wish $x, x, x, \dots$, which has been granted already. The distances of old points stay what they were.
 
@@ -70,7 +72,7 @@ So [beside each $\xi_k$ there is an old point][^beside] $a_k$ that is closer to 
 :::
 
 [^beside]: ![beside]
-  Large, new points. Small, an old point beside each. The old ones wish for the place that the new ones need.
+  Large, new points. Small, an old point beside each. The old ones wish for the empty place that the new ones need.
 
 One round is enough, because the old points are everywhere among the new ones. Let us give this a name. A subset of a metric space is *dense* if every point of the space is a limit of points of the subset.
 
@@ -79,7 +81,7 @@ For every metric space $X$ there are a complete metric space $Y$ and a map $i : 
 :::
 
 :::note
-*Only what is needed.* Complete says: nothing is missing. Dense says: nothing is superfluous.
+*All that is needed, and no more.* Complete says that nothing is missing. Dense says that nothing is superfluous.
 :::
 
 ## Let the distances be the point
@@ -91,21 +93,23 @@ Now the second answer. A point is to be the list of its distances. So look at an
 
 By the triangle inequality $|d(x, y) - d(x', y)| \le d(x, x')$ for each $y$. And at $y = x'$ the gap is $d(x, x')$. So the largest gap *is* the distance of the points. The space $X$ sits among the functions, with all its distances as they were.
 
-One thing must be mended. The function $d(x, y)$ may be unbounded, and for unbounded functions there need not be a largest gap. But only differences count. So choose a point $a$, and take $d(x, y) - d(a, y)$ in the place of $d(x, y)$. This lies between $-d(x, a)$ and $d(x, a)$, and all the gaps are the same as before.
+One thing must be mended. We need a space of functions in which *any* two have a distance. If $X$ is unbounded, our functions are unbounded too, and between two arbitrary unbounded functions the gaps may grow beyond every bound. So we want bounded functions. Only differences count. So [choose a point $a$][^empty], and take $d(x, y) - d(a, y)$ in the place of $d(x, y)$. This lies between $-d(x, a)$ and $d(x, a)$, and all the gaps are the same as before.
 
-And the bounded functions are a complete space, if the distance of $f$ and $g$ is [the least upper bound of all gaps][^sup] $|f(y) - g(y)|$. For if such functions settle, then at each $y$ their values settle, and the real line provides the limit.
+[^empty]: If $X$ has no point at all, there is nothing to add.
 
-[^sup]: A bounded function need not have a largest value, but it has a least upper bound. [That the space is complete](/atom/ana.exchange.bounded-functions) is shown as for [continuous functions with the largest gap](/read/dev.ana.near.nested.nowhere-to-meet), only shorter: nobody has to be continuous.
+And the bounded functions are a complete space, if the distance of $f$ and $g$ is [the least upper bound of all gaps][^sup] $|f(y) - g(y)|$. For if such functions settle, then at each $y$ their values settle, and the real line provides a limit there. One checks that these limits together are a bounded function, and that the gaps to it go to $0$ everywhere at once.
+
+[^sup]: A bounded function need not have a largest value, but it has a least upper bound. [That the space is complete](/atom/ana.exchange.bounded-functions) is shown much as for [continuous functions with the largest gap](/read/dev.ana.near.nested.nowhere-to-meet).
 
 So the limits that we miss are there, among the functions. We need not invent them. We take the set $Y$ of all limits of sequences of our points. It is [closed][^closed] in a complete space, so it is complete, and our points are dense in it.
 
-[^closed]: [Closed parts of a complete space are complete.](/atom/ana.near.closed)
+[^closed]: A limit of such limits is again a limit of our points: beside each of them there is one of our points, as close as we like. And [closed parts of a complete space are complete](/atom/ana.near.closed).
 
 ::proofs two-answers
 
 The first proof makes the missing points out of nothing but the space. The second finds them in a larger space that was complete already. Both take their strength from the same ground: in the end some *numbers* settle, and the real line catches them. So neither of them, as it stands, can be used [to make the real line][^reals].
 
-[^reals]: The first can be changed so that it can. It is one of the ways to [make the real numbers](/read/dev.ana.line.equivalent-forms.six-promises) from the fractions. One must then say what it means that two sequences come close to each other, with fractions $\varepsilon$ only.
+[^reals]: The first can be changed so that it can. It is one of the ways to make [the real numbers](/read/dev.ana.line.equivalent-forms.six-promises) from the fractions. One must then say what it means that two sequences come close to each other, with fractions $\varepsilon$ only.
 
 ::drills added
 
@@ -121,13 +125,13 @@ Is this $f$ continuous on the space of the lamps, with $d(m, n) = \left|\tfrac1m
 Yes, every $f$ is. The lamp $n$ has a positive distance from all others, at least $\tfrac1n - \tfrac1{n + 1}$. So if a point is closer to it than that, it is the lamp itself, and $f$ does not change at all.
 :::
 
-Each lamp is an island. Continuity asks at each lamp for itself, and there everything is in order. But it does not hear what happens on the way to the horizon, because the horizon is not one of its points.
+Each lamp is an island. Continuity is asked at each lamp separately, and there everything is in order. But it says nothing about the way to the horizon, because the horizon is not a point of the space.
 
 :::atom ana.near.false-extends | Is it enough to be bounded?
 Let $i : X \to Y$ be a completion of a metric space, and let $f$ be a bounded continuous function from $X$ to the real numbers. Then there is a continuous function $F$ on $Y$ with $F(i(x)) = f(x)$ for all $x$ in $X$.
 :::
 
-What helps is a promise with *one* $\delta$ for each $\varepsilon$, everywhere the same: that $f$ is [uniformly continuous][^uniform]. Then a sequence that settles is taken to a sequence that settles. If the values lie in a complete space, they converge there, and this is the value at the missing point.
+No. The lamps that are bright and dark in turn refute it. What helps is a promise with *one* $\delta$ for each $\varepsilon$, everywhere the same: that $f$ is [uniformly continuous][^uniform]. Then a sequence that settles is taken to a sequence that settles. If the values lie in a complete space, they converge there, and this is the value at the missing point.
 
 [^uniform]: For each $\varepsilon > 0$ there is a $\delta > 0$ such that $d(f(x), f(x')) < \varepsilon$ for *all* $x$ and $x'$ with $d(x, x') < \delta$. [We met this promise](/read/dev.ana.near.limits.distances-alone) when we asked which maps keep Cauchy sequences. (It is more than one needs. On the fractions $x^2$ is not uniformly continuous, and it can be continued to all real numbers.)
 
@@ -135,9 +139,9 @@ What helps is a promise with *one* $\delta$ for each $\varepsilon$, everywhere t
 Let $D$ be a dense subset of a metric space $X$, and let $f : D \to Z$ be a uniformly continuous map into a complete metric space. There is exactly one continuous map $F : X \to Z$ that agrees with $f$ on $D$. It is uniformly continuous. If $f$ keeps distances, so does $F$.
 :::
 
-*Proof.* Let $x$ be a point of $X$, and let $a_1, a_2, \dots$ in $D$ converge to $x$. A continuous $F$ must have the value $\lim f(a_n)$ at $x$. So there is at most one. Now take this as the definition of $F(x)$. The limit exists, as we have just seen. If $b_1, b_2, \dots$ in $D$ converges to $x$ as well, then $d(a_n, b_n)$ goes to $0$, and so does $d(f(a_n), f(b_n))$. So both give the same value.
+*Proof.* Let $x$ be a point of $X$, and let $a_1, a_2, \dots$ in $D$ converge to $x$. A continuous $F$ must have the value $\lim f(a_n)$ at $x$. So there is at most one. Now take this as the definition of $F(x)$. The limit exists, as we have just seen. If $b_1, b_2, \dots$ in $D$ converges to $x$ as well, then $d(a_n, b_n)$ goes to $0$, and so does $d(f(a_n), f(b_n))$. So both give the same value. For $x$ in $D$ we may take the sequence $x, x, x, \dots$, so $F(x) = f(x)$.
 
-Finally, let $\delta$ belong to $\varepsilon$ for $f$. If $x$ and $x'$ are closer than $\delta$, then so are $a_n$ and $a_n'$ for large $n$, if these converge to $x$ and $x'$. So their images are closer than $\varepsilon$, and in the limit $d(F(x), F(x')) \le \varepsilon$. In the same way $d(f(a_n), f(a_n')) = d(a_n, a_n')$ passes to the limit. $\blacksquare$
+Finally, let $\delta$ belong to $\varepsilon$ for $f$. If $x$ and $x'$ are closer than $\delta$, then so are $a_n$ and $a_n'$ for large $n$, if these converge to $x$ and $x'$. So their images are closer than $\varepsilon$, and in the limit $d(F(x), F(x')) \le \varepsilon$. And if $f$ keeps distances, then $d(f(a_n), f(a_n')) = d(a_n, a_n')$ for all $n$, and this passes to the limit. $\blacksquare$
 
 ::drills extend
 
@@ -157,7 +161,7 @@ The map $\psi \circ \varphi$ from $Y$ to itself is continuous, and it leaves all
 Let $i : X \to Y$ and $i' : X \to Y'$ be completions of a metric space $X$. There is exactly one continuous map $\varphi : Y \to Y'$ with $\varphi(i(x)) = i'(x)$ for all $x$ in $X$. It matches the points of $Y$ and $Y'$ one to one, and it keeps distances.
 :::
 
-So one may speak of *the* completion. Nobody needs to remember how it was made. What did we use about $Y$ and $Y'$? Only how maps from $X$ continue to them. This was no accident. It is all that there is to know:
+So one may speak of *the* completion. Nobody needs to remember how it was made. What did we use about $Y$ and $Y'$? Only that they are complete, that $i$ and $i'$ keep distances, and that maps out of $X$ can be continued to $Y$ and to $Y'$ in exactly one way, if they promise one $\delta$ for all and go into a complete space. This was no accident:
 
 :::atom ana.near.completion-arrows | Known by the maps out of it
 Let $X$ be a metric space, $Y$ a complete metric space, and let $i : X \to Y$ keep distances.
@@ -166,11 +170,13 @@ Let $X$ be a metric space, $Y$ a complete metric space, and let $i : X \to Y$ ke
 - Conversely, suppose that for every complete $Z$ and every $f : X \to Z$ that keeps distances there is exactly one continuous $F : Y \to Z$ with $F \circ i = f$. Then $i(X)$ is dense in $Y$.
 :::
 
-The first part is the theorem on dense parts, told for $Y$. The second is the surprise. Suppose somebody never shows us the points of $Y$, and tells us only that maps from $X$ into complete spaces continue to $Y$, each in *exactly one* way. Then $Y$ is the completion. If there were a point far from all of $X$, the maps [would be free there][^free], and there would be more than one way.
+The first part is the theorem on dense parts, told for $Y$. The second is the surprise. Suppose somebody never shows us the points of $Y$, and tells us only that $Y$ is complete, that $i$ keeps distances, and that every map that keeps distances, from $X$ into a complete space, continues in *exactly one* way to a continuous map on $Y$. Then $Y$ is the completion. If there were a point far from all of $X$, the maps [would be free there][^free], and there would be more than one way.
 
-[^free]: This is only the idea. The proof looks at the set $Y_0$ of all limits of points of $i(X)$. It is complete. So there is a map $r : Y \to Y_0$ that leaves $i(X)$ alone. Seen as a map into $Y$, it does the same as the identity on $i(X)$, so it *is* the identity. Hence $Y = Y_0$.
+[^free]: This is only the idea. The proof looks at the set $Y_0$ of all limits of points of $i(X)$. It is complete. So there is a continuous map $r : Y \to Y_0$ that leaves $i(X)$ alone. Seen as a map into $Y$, it does the same as the identity on $i(X)$, so it *is* the identity. Hence $Y = Y_0$.
 
-We have met things that are known by their maps before. [A product](/read/dev.cat.products.comparison.known-by-arrows) is known by the maps *into* it. The completion is known by the maps *out of* it, and so is [the quotient of a ring](/read/dev.ring.quotient.kill.maps-out), and a module [with a given basis](/read/dev.mod.free.basis.exactly-one-way). Each time the proof that there is only one has the same three lines: a map there, a map back, and nothing else can do what the identity does.
+So the completion [is known by the maps out of it][^others]. And look again at the proof that there is only one. It has three lines: a map there, a map back, and nothing else can do what the identity does. No line asks what the points of $Y$ are.
+
+[^others]: Other things are known in this way too: [the quotient of a ring](/read/dev.ring.quotient.kill.maps-out), and a module [with a given basis](/read/dev.mod.free.basis.exactly-one-way). [A product](/read/dev.cat.products.comparison.known-by-arrows) is known by the maps *into* it. The same three lines show each time that there is only one.
 
 ::drills arrows
 
@@ -178,28 +184,30 @@ We have met things that are known by their maps before. [A product](/read/dev.ca
 
 The dimmers of [the page before](/read/dev.ana.near.nested.nowhere-to-meet) were continuous curves, and the area was their distance. The switch was missing. Now we can add it, and everything else that is missing. But curves can also be added and multiplied by numbers. Can the new points?
 
-Let $V$ be [a vector space with a length][^norm], and $Y$ its completion. If $v_n \to y$ and $w_n \to z$, then $y + z$ can only be the limit of $v_n + w_n$. This limit exists, for if two sequences settle, so do their sums. And the laws? Take $y + z = z + y$. It holds for the $v_n$ and $w_n$. Both sides converge, and so it holds for $y$ and $z$.
+Let $V$ be [a vector space with a length][^norm], and $Y$ its completion. If $v_n \to y$ and $w_n \to z$, then $y + z$ can only be the limit of $v_n + w_n$. This limit exists, for if two sequences settle, so do their sums. Other sequences with the limits $y$ and $z$ give the same, for the sums differ by as little as we like. With multiples it is the same. The length of $y$ is its distance from $0$. And the laws? Take $y + z = z + y$. It holds for the $v_n$ and $w_n$. Both sides converge, and so it holds for $y$ and $z$. The laws of the length pass in the same way.
 
 [^norm]: A [norm](/read/dev.ana.near.unit-ball.no-dents) $\|v\|$, with the distance $\|v - w\|$.
 
-:::atom ana.near.completion-normed | What holds on a dense part holds everywhere
+:::atom ana.near.completion-normed | Sums and multiples move in too
 Let $V$ be a normed space over the real numbers and $i : V \to Y$ its completion. There is exactly one way to add the points of $Y$ and to multiply them by numbers such that $Y$ is a normed space with the given distance and $i$ respects sums and multiples.
 :::
 
 A complete normed space is called a *Banach space*. So every normed space lies densely in a Banach space.
 
-Every *equation* between continuous expressions passes from a dense part to the whole. So does every inequality with $\le$. Other statements need not.
+The laws have passed for a general reason. If two expressions are continuous *on the whole space* and equal on a dense part, they are equal everywhere. The same holds for $\le$ between numbers. Other statements need not pass.
 
 ::drills laws
 
-Every time a space is completed, something new comes into the world. The fractions with their usual distance become the real numbers. With the halving distance they become [another system of numbers](/atom/nt.padic.absolute-value), in which $1 + 4 + 16 + \cdots = -\tfrac13$. And the continuous curves with the area become a space in which one can speak of switches and much worse. What its points are, one can say more exactly, but that is another story.
+When a space with gaps is completed, something new comes into the world. The fractions with their usual distance become the real numbers. With [the halving distance][^halving] they become another system of numbers, in which $1 + 4 + 16 + \cdots = -\tfrac13$. And the continuous curves with the area become a space in which one can speak of switches and much worse. What its points are, one can say more exactly, but that is another story.
+
+[^halving]: [We met it for whole numbers.](/read/dev.ana.near.limits.distances-alone) For [two different fractions](/atom/nt.padic.absolute-value) write the difference as $2^v \cdot \tfrac ab$ with odd $a$ and $b$. The distance is $\tfrac1{2^v}$, and $v$ may be negative.
 
 :::recall guess
 The table is enough. The horizon is one point, and its distance from the lamp $n$ is $\tfrac1n$.
 :::
 
 :::note
-*Three lines.* There, back, and only one map can do what the identity does. You will need them again in other subjects.
+*Three lines.* There, back, and only one map can do what the identity does. You can use them wherever a thing is known by its maps.
 :::
 
 :::write whole-proof proof | Maps move along
@@ -209,7 +217,7 @@ Let $i : X \to Y$ and $i' : X' \to Y'$ be completions, and let $f : X \to X'$ be
 2. Let $g : X' \to X''$ be uniformly continuous too, and $i'' : X'' \to Y''$ a completion. Show that the map that belongs to $g \circ f$ is $\hat g \circ \hat f$.
 3. Suppose that $f$ is one to one and onto, and that the way back is uniformly continuous too. What can you say about $\hat f$? What if the way back is only continuous?
 +++ hint
-For the second part you need not calculate anything. Who can do what $\hat g \circ \hat f$ does?
+For the second part you need not calculate anything. Which maps agree with $\hat g \circ \hat f$ on the points $i(x)$?
 +++
 1. The map $i' \circ f$ from $X$ to $Y'$ is uniformly continuous, for $i'$ keeps distances. And $Y'$ is complete. So it continues in exactly one way to a continuous map on $Y$.
 2. The map $\hat g \circ \hat f$ is continuous, and it takes $i(x)$ to $\hat g(i'(f(x))) = i''(g(f(x)))$. The map that belongs to $g \circ f$ does so too, and there is only one.
@@ -223,9 +231,9 @@ What would you take with you? Say it to yourself in a few words, and then compar
 +++
 - A missing point has all its distances before it exists.
 - To add it, let the wish be the point, or let the list of distances be the point.
-- What happens on a dense part decides everything, if maps promise one $\delta$ for all.
+- What happens on a dense part decides everything, if a map promises one $\delta$ for all and its values lie in a complete space.
 - Two things that solve the same task of maps are matched in exactly one way: there, back, identity.
-- Equations pass to the limit.
+- Equations between continuous expressions pass to the limit. A $<$ may become an equality.
 :::
 
 ## Problems
@@ -237,9 +245,9 @@ Let $X = \{1, 2, 3, \dots\}$ with $d(m, n) = \left|\tfrac1m - \tfrac1n\right|$.
 2. Show that the numbers $1, \tfrac12, \tfrac13, \dots$ together with $0$, and the map $n \mapsto \tfrac1n$, are a completion.
 3. Which functions $f$ from $X$ to the real numbers can be continued to a continuous function on the completion?
 +++ hint
-If a sequence does not go beyond every number, then some number comes again and again in it.
+There are two cases. For every bound, all terms are larger from some place on. Or some number comes again and again.
 +++
-1. Exactly the sequences that finally exceed every number. If $x_n$ is such a sequence, then $\tfrac1{x_n} \to 0$. So it settles, and it converges to no $m$, because its distance from $m$ goes to $\tfrac1m$. If a sequence settles and is not of this kind, then infinitely many terms lie below some bound, so some $m$ occurs infinitely often. A subsequence converges to $m$, and hence the whole sequence.
+1. Exactly those in which, for every $N$, all terms from some place on are larger than $N$. If $x_n$ is such a sequence, then $\tfrac1{x_n} \to 0$. So it settles, and it converges to no $m$, because its distance from $m$ goes to $\tfrac1m$. If a sequence settles and is not of this kind, then infinitely many terms lie below some bound, so some $m$ occurs infinitely often. A subsequence converges to $m$, and hence the whole sequence.
 2. The map keeps distances. The set is closed on the line: each number outside has a positive distance from it. So it is complete. And $0$ is the limit of $\tfrac1n$, so the image is dense.
 3. Those for which $f(1), f(2), f(3), \dots$ converges. If $F$ is a continuation, then $f(n) = F\left(\tfrac1n\right) \to F(0)$. If $f(n) \to c$, put $F(0) = c$. This is continuous at $0$, and at each $\tfrac1n$ there is nothing to show, since this point has a positive distance from all others.
 
@@ -247,7 +255,7 @@ If a sequence does not go beyond every number, then some number comes again and 
 :::
 
 :::write horizons proof | How many ends has a line?
-Look at the real line with three distances: the usual one, the distance on [the strip][^ends], $d'(x, y) = |h(x) - h(y)|$ with $h(x) = \frac x{1 + |x|}$, and the distance on the circle,
+Look at the real line with three distances: the usual one, the distance on a strip, $d'(x, y) = |h(x) - h(y)|$ with $h(x) = \frac x{1 + |x|}$, and the distance on the circle,
 $$d''(x, y) = \frac{|x - y|}{\sqrt{1 + x^2}\,\sqrt{1 + y^2}} .$$
 All three have the same convergent sequences with the same limits. How many points does the completion add in each case?
 +++ hint
@@ -259,11 +267,13 @@ The line with the usual distance is complete.
 
 On the strip the line becomes all $u$ with $-1 < u < 1$. This set is dense in the set with the two ends, which is closed on the line and so complete.
 
-The points $c(x)$ lie on the circle with the centre $\left(0, \tfrac12\right)$ and the radius $\tfrac12$, for if $(u, v) = c(x)$, then $u^2 + v^2 = \frac{x^2 + x^4}{(1 + x^2)^2} = \frac{x^2}{1 + x^2} = v$. Every point of the circle except $N = (0, 1)$ is $c(x)$ for exactly one $x$, namely $x = \frac u{1 - v}$. And the distance of $c(x)$ and $c(y)$ in the plane is $d''(x, y)$. The circle is closed in the plane, so it is complete, and $N$ is a limit of the other points. So one point is added. On the circle one leaves on the right and comes back from the left.
+The points $c(x)$ lie on the circle with the centre $\left(0, \tfrac12\right)$ and the radius $\tfrac12$, for if $(u, v) = c(x)$, then $u^2 + v^2 = \frac{x^2 + x^4}{(1 + x^2)^2} = \frac{x^2}{1 + x^2} = v$. Every point of the circle except $N = (0, 1)$ is $c(x)$ for exactly one $x$, namely $x = \frac u{1 - v}$. The square of the distance of two points $p$ and $q$ of the plane is $|p|^2 + |q|^2 - 2(p_1q_1 + p_2q_2)$. Here $|c(x)|^2 = \frac{x^2}{1 + x^2}$. So the square of the distance of $c(x)$ and $c(y)$ is
+$$\frac{x^2(1 + y^2) + y^2(1 + x^2) - 2xy - 2x^2y^2}{(1 + x^2)(1 + y^2)} = \frac{(x - y)^2}{(1 + x^2)(1 + y^2)} .$$
+So $c$ keeps the distance $d''$. The circle is closed in the plane, so it is complete, and $N$ is a limit of the other points. So one point is added. On the circle [one leaves on the right and comes back from the left][^ends].
 :::
 
 [^ends]: ![ends]
-  The line on a strip, with two ends, and on a circle, with one. The point $x$ of the line goes to the point of the circle on the straight line from $N$ to $x$.
+  The line on a strip, with two ends, and on a circle, with one. The marks are whole numbers. The point $x$ of the line goes to the point of the circle on the straight line from $N$ to $x$.
 
 :::write nothing proof | Nothing to add
 Let $X$ be complete, and let $i : X \to Y$ be a completion of $X$. Show that $i(X) = Y$. What happens if one completes a completion?
@@ -272,5 +282,5 @@ Is $i(X)$ closed in $Y$?
 +++
 Let $y$ be a point of $Y$. Since $i(X)$ is dense, there are $x_n$ in $X$ with $i(x_n) \to y$. The $i(x_n)$ settle, and $i$ keeps distances, so the $x_n$ settle too. Since $X$ is complete, $x_n \to x$ for some $x$. Then $i(x_n) \to i(x)$. A sequence has only one limit, so $y = i(x)$.
 
-So a completion of a completion adds nothing. Who does it twice has done it once.
+So a completion of a completion adds nothing. To complete twice is the same as to complete once.
 :::

@@ -757,12 +757,15 @@ with Fig("beside", 120) as f:
         f.dot(x, y, "b", 4.4 if k < 4 else 3)
         a, b = x + r * math.cos(k), y + r * math.sin(k)
         f.line(x, y, a, b, "h"); f.dot(a, b, "a", 2)
+        if k < 4:
+            f.text(x + (11 if k != 3 else 9), y + (13 if y > 60 else -7), str(k + 1), size=11)
+    f.raw('<circle class="c" cx="128" cy="60" r="3.6"/>')
 
 with Fig("tents", 130) as f:
-    X, Y = lambda t: 128 + 24 * t, lambda v: 106 - 15 * v
+    X, Y = lambda t: 128 + 22 * t, lambda v: 106 - 22 * v
     f.line(6, Y(0), 250, Y(0), "h")
     for c, k in ((-1.2, "l"), (.8, "l")):
-        f.path(f"M{n1(X(-5))} {n1(Y(abs(-5 - c)))}L{n1(X(c))} {n1(Y(0))}L{n1(X(5))} {n1(Y(abs(5 - c)))}", k)
+        f.path(f"M{n1(X(c - 4.3))} {n1(Y(4.3))}L{n1(X(c))} {n1(Y(0))}L{n1(X(c + 4.3))} {n1(Y(4.3))}", k)
     f.line(X(.8), Y(0), X(.8), Y(2), "h"); f.dot(X(.8), Y(2), "b", 3); f.dot(X(-1.2), Y(0), "a", 3.4); f.dot(X(.8), Y(0), "a", 3.4)
     f.text(X(-1.2), 126, "_x_"); f.text(X(.8), 126, "_x_′")
 

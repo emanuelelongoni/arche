@@ -443,3 +443,12 @@ import Arche.Developments.WhatFixedPointsKnow.Claim10
 import Arche.Developments.WhatFixedPointsKnow.Claim11
 import Arche.Developments.WhatFixedPointsKnow.Claim12
 import Arche.Developments.WhatFixedPointsKnow.Claim13
+import Arche.Developments.PowersReturn.Claim1
+import Arche.Developments.PowersReturn.Claim2
+import Arche.Developments.PowersReturn.Claim3
+import Arche.Developments.PowersReturn.Claim4
+import Arche.Developments.PowersReturn.Claim5
+import Arche.Developments.PowersReturn.Claim6
+import Arche.Developments.PowersReturn.Claim7
+import Arche.Developments.PowersReturn.Claim8
+import Arche.Developments.PowersReturn.Claim9

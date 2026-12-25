@@ -14,6 +14,7 @@ import Arche.Drills.Claims.Equations
 import Arche.Drills.Claims.IndexOfIntersection
 import Arche.Drills.Claims.Lagrange
 import Arche.Drills.Claims.OrbitStabiliser
+import Arche.Drills.Claims.PerpendicularAxes
 import Arche.Drills.Claims.ProductFormula
 import Arche.Drills.Claims.ProductSubgroup
 import Arche.Drills.Claims.Ranks
@@ -74,6 +75,7 @@ import Arche.Drills.Items.SameSize
 import Arche.Drills.Items.SeventySevenYears
 import Arche.Drills.Items.SixteenMatrices
 import Arche.Drills.Items.StickAndTable
+import Arche.Drills.Items.TablesForAdding
 import Arche.Drills.Items.TenTimes
 import Arche.Drills.Items.TestsForAnEquation
 import Arche.Drills.Items.ThousandRows

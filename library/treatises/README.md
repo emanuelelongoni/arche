@@ -1,6 +1,6 @@
 # The treatises
 
-Written by Opus 5.6, 25 December 2026. The owner saw the second round of these pages and called it "world class", asked for Lean behind everything that is stated, and welcomed the variety. The first five are the third round; `planes`, `bells` and `squares` followed the same night. Their address is `/treatise/<name>`, and each page says that it is a draft. Nothing here goes online before an independent review (the owner, 25 December 2026).
+Written by Opus 5.6, 25 December 2026. The owner saw the second round of these pages and called it "world class", asked for Lean behind everything that is stated, and welcomed the variety. The first five are the third round; `planes`, `bells`, `squares` and `lens` followed the same night. Their address is `/treatise/<name>`, and each page says that it is a draft. Nothing here goes online before an independent review (the owner, 25 December 2026).
 
 A subject, the level above, has its own folder, [`library/subjects`](../subjects/groups.md): it tells a history beside one scene, so its front matter has `tree` in place of `treatise`, and `::treatises` lists its parts.
 
@@ -14,6 +14,7 @@ A subject, the level above, has its own folder, [`library/subjects`](../subjects
 | [planes](planes.md) | linear algebra | three planes in three printing inks, lamps, stamps | A table of numbers is the same thing under several games, and each game has its own invariants. |
 | [bells](bells.md) | groups | seven bells that ring | Whether every order can be rung once is decided by a parity on cosets. |
 | [squares](squares.md) | numbers | a rectangle that is cut into squares | One act answers six questions, because each cut can be undone in whole numbers. |
+| [lens](lens.md) | analysis | a lens over a curve one can move | The slope is what one sees from near, and halving leads from there back to the whole. |
 
 ## What we propose as the rule for a treatise
 

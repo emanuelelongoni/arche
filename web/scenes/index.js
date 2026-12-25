@@ -10,6 +10,7 @@ const SCENES = {
   planes: () => import("./planes.js"),
   bells: () => import("./bells.js"),
   squares: () => import("./squares.js"),
+  lens: () => import("./lens.js"),
   groups: () => import("./groups.js"),
 };
 

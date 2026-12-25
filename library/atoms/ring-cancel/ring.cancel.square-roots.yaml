@@ -1,0 +1,31 @@
+id: ring.cancel.square-roots
+kind: statement
+cluster: ring-cancel
+status: draft
+title: The square roots of one
+gist: In a domain at most two elements have the square one, and where two is invertible the solutions are the idempotents
+  in disguise.
+body: |-
+  (a) Let $R$ be an integral domain and $x\in R$. Then $x^2=1$ if and only if $x=1$ or $x=-1$.
+
+  (b) Let $R$ be a ring with identity, commutative or not, in which $2=1+1$ has an inverse. Then
+  $$x\longmapsto\tfrac12(1+x)$$
+  is a bijection from the set of all $x\in R$ with $x^2=1$ to the set of all idempotents $e\in R$, that is, of all $e$ with $e^2=e$. The inverse map is $e\mapsto2e-1$.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: ring.divisors.ring
+  capability: read
+  reason: The statement is about rings with identity, commutative or not.
+- atom: ring.forced.domain
+  capability: read
+  reason: Part (a) is about integral domains.
+- atom: ring.split.notation
+  capability: recognise
+  reason: Part (b) compares square roots of one with idempotents.
+relations:
+- relation: illuminates
+  target: ring.split.product
+  reason: A central idempotent cuts the ring into two factors.

@@ -208,7 +208,7 @@ Degrees, roots and what a drawing can reach.
 ### How can an irreducible polynomial have a repeated root?
 
 1. **What does the derivative detect?** 7 atoms.
-   - *Needs, traced:* [What is the characteristic?](rings.md#first-rings) · [How are repeated factors removed?](rings.md#polynomials)
+   - *Needs, traced:* [What does the number one know about addition?](rings.md#first-rings) · [When is the power of a sum the sum of the powers?](rings.md#first-rings) · [How are repeated factors removed?](rings.md#polynomials)
 2. **When is one element enough to generate an extension?** 2 atoms.
 3. **What replaces symmetry when there are no automorphisms?** *(tangent)* 6 atoms.
    - *Needs, traced:* [What does Kähler's differential measure?](rings.md#dimension-ring) · [What can one new element satisfy?](#seen-from-below) · [What does the derivative detect?](#separable) · [When is one element enough to generate an extension?](#separable) · [When are there as many symmetries as the degree?](#symmetric-extension)
@@ -281,7 +281,7 @@ Where one automorphism generates everything, and what continuity adds.
 ### Which finite fields are there, and how do they sit inside one another?
 
 1. **Why is there one field for every prime power?** 7 atoms.
-   - *Needs, traced:* [How do degrees multiply?](#adjoin) · [What is the characteristic?](rings.md#first-rings) · [What does a finite ring know by counting?](rings.md#first-rings) · [Why does the order of an element divide the order of a finite group?](groups.md#order-of-element)
+   - *Needs, traced:* [How do degrees multiply?](#adjoin) · [What does the number one know about addition?](rings.md#first-rings) · [What does a finite ring know by counting?](rings.md#first-rings) · [Why does the order of an element divide the order of a finite group?](groups.md#order-of-element)
 2. **Which contains which?** 5 atoms.
    - *Needs, traced:* [Why is there one field for every prime power?](#finite-fields)
 3. **What do the orbits of Frobenius count?** 3 atoms.

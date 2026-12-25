@@ -810,13 +810,6 @@ numerics/how-can-eigenvalues-found-at:
 numerics/how-large-system-solved-by:
   optimise/what-slope-promise: ana.optimisation.gradient uses ana.optimisation.bounds
   orthogonal-polys/where-should-one-sample-function: ana.optimisation.conjugate uses ana.approx.chebyshev
-first-rings/how-subring-identity-recognised:
-  first-rings/which-laws-survive-matrices-functions: ring.maps.corner uses ring.divisors.matrices, and 1 more
-first-rings/what-one-sided-inverse-allow:
-  first-rings/which-laws-survive-matrices-functions: ring.divisors.singular uses ring.divisors.matrices, and 2 more
-  group-laws/doing-and-undoing: ring.units.commutative uses grp.foundations.units-of-a-monoid, and 2 more
-first-rings/what-can-said-from-one:
-  first-rings/what-finite-ring-know-by: ring.divisors.mixed uses ring.residues.classes, and 1 more
 unique-factorisation/there-principal-ideal-domain-without:
   division/reached-from-two: ring.euclid.nineteen-principal uses ring.divisibility.combinations, and 1 more
 unique-factorisation/what-greatest-common-divisors-ideals:
@@ -829,7 +822,7 @@ polynomials/why-unique-factorisation-pass-polynomials:
 polynomials/when-two-polynomials-share-root:
   kill/polynomial-ring: ring.poly.field-independent uses ring.poly.induced, and 2 more
 polynomials/which-values-determine-polynomial:
-  first-rings/what-can-said-from-one: ring.interpolation.lagrange uses ring.divisors.field, and 1 more
+  first-rings/square-one: ring.interpolation.lagrange uses ring.divisors.field, and 1 more
   polynomial-choices/when-do-values-decide: ring.interpolation.value uses ring.poly.evaluation, and 2 more
   polynomials/what-can-divided-when-coefficients: ring.interpolation.lagrange uses ring.poly.product-degree, and 2 more
 polynomials/what-can-divided-when-coefficients:
@@ -841,13 +834,12 @@ polynomials/how-integer-polynomial-factored-by:
   unique-factorisation/how-division-with-remainder-make: ring.content.cubic-test uses ring.chains.integers, and 1 more
   unique-factorisation/why-principal-ideal-domains-factorial: ring.content.cubic-test uses ring.factors.pid-unique, and 1 more
 polynomials/how-repeated-factors-removed:
-  first-rings/what-characteristic: ring.multiple.order uses ring.characteristic.prime-power, and 1 more
   places-for-a-field/when-do-roots-coincide: ring.multiple.descent uses ring.multiple.support, and 1 more
   polynomials/when-two-polynomials-share-root: ring.multiple.remove uses ring.poly.field-independent, and 1 more
 gaussian/which-primes-stay-prime:
   unique-factorisation/what-prime-what-only-irreducible: ring.gauss.alternative uses ring.divisibility.positive-factors, and 5 more
 gaussian/which-quadratic-rings-allow-division:
-  first-rings/what-can-said-from-one: ring.quadratic.halves uses ring.divisors.field, and 1 more
+  first-rings/square-one: ring.quadratic.halves uses ring.divisors.field, and 1 more
 spectrum/which-functions-vanish-everywhere:
   spectrum/what-seen-at-prime: ring.nilradical.jacobson uses ring.spec.maximal, and 2 more
 spectrum/what-open-sets-mean:
@@ -919,7 +911,7 @@ completion/when-factorisation-lift:
   approximations/digits-to-the-left: nt.padic.hensel uses nt.padic.ultrametric, and 1 more
 completion/what-power-series-look-like:
   completion/what-completion: ring.completion.factorial uses ring.completion.noetherian
-  first-rings/what-rings-sequences-form: ring.completion.division uses ring.seq.series.unit, and 1 more
+  first-rings/sum-without-end: ring.completion.division uses ring.seq.series.unit, and 1 more
   holomorphic/what-circle-know-about-inside: ana.several-complex.preparation uses ana.complex.cauchy-formula
   polynomials/what-content-polynomial-carry: ring.completion.factorial uses ring.content.ufd
   polynomials/why-unique-factorisation-pass-polynomials: ring.completion.factorial uses ring.content.inheritance
@@ -1056,7 +1048,8 @@ constructible/which-polygons-can-drawn:
 constructible/what-can-one-tool-alone:
   constructible/what-each-stroke-pencil-solve: geo.constructions.poncelet-steiner uses fld.draw.circles, and 1 more
 separable/what-derivative-detect:
-  first-rings/what-characteristic: ring.multiple.characteristic-zero uses ring.characteristic.divisibility, and 3 more
+  first-rings/what-characteristic: ring.multiple.characteristic-zero uses ring.characteristic.divisibility, and 2 more
+  first-rings/wrong-formula: ring.multiple.finite uses ring.characteristic.prime-power, and 1 more
   polynomials/how-repeated-factors-removed: ring.multiple.finite uses ring.multiple.descent, and 1 more
 separable/what-replaces-symmetry-when-there:
   dimension-ring/what-kahler-s-differential-measure: ring.differentials.separable uses ring.differentials.kaehler
@@ -2489,7 +2482,7 @@ padic-analysis/what-bernoulli-numbers-know:
   cyclic/units-prime: nt.padic-analysis.von-staudt uses grp.foundations.units-mod-prime-cyclic
 local-global/what-all-local-fields:
   cyclic/units-prime: nt.local-fields.hensel uses grp.abelian.finite-subgroup-of-field-cyclic, and 1 more
-  first-rings/what-characteristic: nt.local-fields.hensel uses ring.characteristic.additive-power, and 1 more
+  first-rings/wrong-formula: nt.local-fields.hensel uses ring.characteristic.additive-power, and 1 more
 local-global/which-extensions-tame:
   local-global/what-all-local-fields: nt.local-fields.finitely-many uses nt.local-fields.expansion, and 5 more
   separable/what-derivative-detect: nt.local-fields.different uses ring.multiple.finite, and 1 more
@@ -2868,7 +2861,7 @@ lower/what-almost-all-functions-need:
 coins-help/how-can-one-test-with:
   cyclic/units-general: logic.complexity.miller-rabin uses grp.homs.units-mod-odd-prime-power
   division/what-powers-do: nt.computation.aks-exponents uses grp.cosets.fermat-euler
-  first-rings/what-characteristic: nt.computation.aks-exponents uses ring.characteristic.additive-power
+  first-rings/wrong-formula: nt.computation.aks-exponents uses ring.characteristic.additive-power
   order-of-element/come-back: nt.computation.aks-counting uses grp.foundations.distinct-powers
   polynomial-choices/when-do-values-decide: nt.computation.aks-counting uses ring.poly.root-bound
 coins-help/what-function-with-yes-no:
@@ -2890,7 +2883,7 @@ share-secret/why-decryption-give-message-back:
 share-secret/how-large-prime-found-certified:
   cyclic/units-prime: nt.computation.aks uses grp.abelian.finite-subgroup-of-field-cyclic, and 1 more
   division/what-powers-do: nt.computation.aks-exponents uses grp.cosets.fermat-euler, and 1 more
-  first-rings/what-characteristic: nt.computation.aks-exponents uses ring.characteristic.additive-power, and 1 more
+  first-rings/wrong-formula: nt.computation.aks-exponents uses ring.characteristic.additive-power, and 1 more
 convince/what-interactive-proof-add:
   polynomial-choices/when-do-values-decide: logic.lower-bounds.equality uses ring.poly.root-bound
   primes-first/what-binomial-coefficient-know-about: logic.lower-bounds.equality uses nt.primes.bertrand

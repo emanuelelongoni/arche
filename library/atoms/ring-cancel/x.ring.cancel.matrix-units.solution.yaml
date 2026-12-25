@@ -1,0 +1,66 @@
+id: x.ring.cancel.matrix-units.solution
+kind: solution
+cluster: ring-cancel
+status: draft
+title: The defect, moved along the diagonal
+gist: Products of the moved defects follow the rule for matrices with one entry, and their sums give larger and
+  larger projections.
+body: |-
+  *Answer*
+
+  (a) In the middle of $e_{ij}e_{kl}$ stands $ea^jb^ke$, which is $e$ if $j=k$ and $0$ otherwise. (b) The sum telescopes. (c) $f_{n+1}R$ contains $e_{nn}$, and $f_nR$ does not.
+
+  *The argument*
+
+  By [[ring.cancel.many-inverses]] we have $e\ne0$, $e^2=e$, $ae=0$ and $eb=0$.
+
+  *Step 1.* We have $e_{ij}e_{kl}=e_{il}$ if $j=k$, and $e_{ij}e_{kl}=0$ if $j\ne k$, and $e_{ij}\ne0$ for all $i,j$. The product is $b^i(ea^jb^ke)a^l$. If $j=k$, then $a^jb^k=1$ and the bracket is $e^2=e$. If $j>k$, then $a^jb^k=a^{j-k}$, and $a^{j-k}e=0$. If $j<k$, then $a^jb^k=b^{k-j}$, and $eb^{k-j}=0$. Finally $a^ie_{ij}b^j=(a^ib^i)e(a^jb^j)=e\ne0$, so $e_{ij}\ne0$.
+
+  *Step 2.* For $n\ge0$ the element $f_n=1-b^na^n$ is the sum of the $e_{ii}$ with $0\le i<n$, and it is idempotent. Since $e_{ii}=b^i(1-ba)a^i=b^ia^i-b^{i+1}a^{i+1}$, the sum is $b^0a^0-b^na^n=f_n$. By the first step the square of the sum is the sum of the squares $e_{ii}^2=e_{ii}$.
+
+  *Step 3.* For every $n\ge0$ the right ideal $f_nR$ is contained in $f_{n+1}R$ and different from it. By the first two steps $f_{n+1}f_n=f_n$, so $f_nr=f_{n+1}(f_nr)$ lies in $f_{n+1}R$. The element $e_{nn}=f_{n+1}e_{nn}$ lies in $f_{n+1}R$. If it were $f_nr$, then $f_ne_{nn}=f_nf_nr=f_nr=e_{nn}$. But $f_ne_{nn}=\sum_{i<n}e_{ii}e_{nn}=0$ and $e_{nn}\ne0$. So the chain never stops. If every increasing chain of right ideals of a ring stops, then $ba\ne1$ is impossible whenever $ab=1$. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+solves: x.ring.cancel.matrix-units
+requires:
+- atom: ring.cancel.many-inverses
+  capability: apply
+  reason: Use the four rules for the defect.
+parts:
+- id: answer
+  title: Answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: We have $e_{ij}e_{kl}=e_{il}$ if $j=k$, and $e_{ij}e_{kl}=0$ if $j\ne k$, and $e_{ij}\ne0$ for all $i,j$.
+  title: They multiply like matrices with one entry
+- id: s2
+  output: For $n\ge0$ the element $f_n=1-b^na^n$ is the sum of the $e_{ii}$ with $0\le i<n$, and it is idempotent.
+  title: Sums along the diagonal
+  after:
+  - s1
+- id: s3
+  output: For every $n\ge0$ the right ideal $f_nR$ is contained in $f_{n+1}R$ and different from it.
+  title: The chain does not stop
+  after:
+  - s1
+  - s2
+hypotheses:
+- hypothesis: $ab=1$
+  used_in:
+  - s1
+  - s2
+- hypothesis: $ba\ne1$
+  used_in:
+  - s1
+  note: It gives $e\ne0$.
+lean:
+  path: lean/Arche/Lessons/Next/N1Cancel/MatrixUnits.lean
+  declaration: Arche.Lessons.Next.N1Cancel.MatrixUnits.matrixUnits
+  scope: 'For every ring with identity: the product rule of the e_ij and that none is 0, the telescoping sum and
+    the idempotence of f_n, the strictly increasing right ideals f_n R, and the deduction for rings in which every
+    increasing sequence of right ideals stops. The proof follows steps 1 to 3. Right ideals are submodules of R
+    for the action from the right.'

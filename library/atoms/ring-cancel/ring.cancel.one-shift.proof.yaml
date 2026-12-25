@@ -1,0 +1,82 @@
+id: ring.cancel.one-shift.proof
+kind: proof
+cluster: ring-cancel
+status: draft
+title: Multiply until one coefficient is left
+gist: The defect, placed on both sides, kills every monomial but one, as a coordinate is read off.
+body: |-
+  *The argument*
+
+  Put $e=1-ba$. By [[ring.cancel.many-inverses]] we have $e\ne0$, $e^2=e$, $ae=0$ and $eb=0$. From $ab=1$ follows $a^mb^m=1$ for all $m\ge0$.
+
+  *Step 1.* For $j\ge j_0$ the product $a^jb^{j_0}e$ is $e$ if $j=j_0$ and $0$ if $j>j_0$, and for all $i,i_0\ge0$ the product $ea^{i_0}b^ie$ is $e$ if $i=i_0$ and $0$ otherwise. For the first, $a^jb^{j_0}=a^{j-j_0}$, and $a^{m}e=0$ for $m\ge1$. For the second, $a^{i_0}b^i$ is $a^{i_0-i}$ if $i\le i_0$ and $b^{i-i_0}$ if $i\ge i_0$. Now use $ae=0$ in the one case, $eb=0$ in the other, and $e^2=e$ if $i=i_0$.
+
+  *Step 2.* The elements $b^ia^j$ are linearly independent. Suppose that $\sum c_{ij}b^ia^j=0$ is a finite sum in which not all $c_{ij}$ are zero. Let $j_0$ be the least $j$ for which some $c_{ij}\ne0$, and choose $i_0$ with $c_{i_0j_0}\ne0$. Multiply by $b^{j_0}e$ on the right. By the first step only the terms with $j=j_0$ remain, and
+  $$\sum_ic_{ij_0}b^ie=0.$$
+  Multiply by $ea^{i_0}$ on the left. By the first step only one term remains, $c_{i_0j_0}e=0$. In the vector space $A$ this forces $c_{i_0j_0}=0$ or $e=0$, and both are false.
+
+  *Step 3.* The product $b^ia^j\cdot b^ka^l$ is $b^{i+k-j}a^l$ if $k\ge j$ and $b^ia^{j-k+l}$ if $k\le j$. Indeed $a^jb^k$ is $b^{k-j}$ in the first case and $a^{j-k}$ in the second. So products of linear combinations are linear combinations again, and $1=b^0a^0$ is one of them.
+
+  *Step 4.* There is exactly one $K$-linear ring homomorphism $T(a,b)\to T(a',b')$ with $a\mapsto a'$ and $b\mapsto b'$, and it is an isomorphism. It must send $b^ia^j$ to $b'^ia'^j$, and as it is linear, this determines it. By the second step the $b^ia^j$ are a basis of $T(a,b)$, so there is a linear map with these values. It respects products, because by the third step the products of basis elements follow the same rule on both sides. The $b'^ia'^j$ are a basis of $T(a',b')$ by the second step for $A'$, so the map is bijective.
+
+  *Step 5.* If $A$ has finite dimension over $K$, then $ab=1$ implies $ba=1$. Otherwise there would be infinitely many linearly independent elements by the second step. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: ring.cancel.one-shift
+requires:
+- atom: ring.cancel.many-inverses
+  capability: apply
+  reason: Use that the defect is idempotent and is killed from one side by each generator.
+- atom: grp.linear.linear-independence
+  capability: apply
+  reason: Show that all coefficients of a vanishing combination are zero.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: For $j\ge j_0$ the product $a^jb^{j_0}e$ is $e$ if $j=j_0$ and $0$ if $j>j_0$, and for all $i,i_0\ge0$
+    the product $ea^{i_0}b^ie$ is $e$ if $i=i_0$ and $0$ otherwise.
+  title: The defect reads coefficients
+- id: s2
+  output: The elements $b^ia^j$ are linearly independent.
+  title: Linear independence
+  after:
+  - s1
+- id: s3
+  output: The product $b^ia^j\cdot b^ka^l$ is $b^{i+k-j}a^l$ if $k\ge j$ and $b^ia^{j-k+l}$ if $k\le j$.
+  title: The rule for products
+- id: s4
+  output: There is exactly one $K$-linear ring homomorphism $T(a,b)\to T(a',b')$ with $a\mapsto a'$ and $b\mapsto
+    b'$, and it is an isomorphism.
+  title: The comparison
+  after:
+  - s2
+  - s3
+- id: s5
+  output: If $A$ has finite dimension over $K$, then $ab=1$ implies $ba=1$.
+  title: Finite dimension
+  after:
+  - s2
+hypotheses:
+- hypothesis: $ab=1$
+  used_in:
+  - s1
+  - s3
+- hypothesis: $ba\ne1$
+  used_in:
+  - s2
+  note: If $ba=1$ then $b^1a^1=b^0a^0$.
+- hypothesis: $K$ is a field.
+  used_in:
+  - s2
+  note: A coefficient that is not zero can be divided out.
+lean:
+  path: lean/Arche/Lessons/Next/N1Cancel/OneShift.lean
+  declaration: Arche.Lessons.Next.N1Cancel.OneShift.oneShift
+  scope: 'Over any field K and for any K-algebra: independence of the b^i a^j, infinite dimension, both cases of
+    the product rule, the subring T(a,b) as the span of the b^i a^j, exactly one K-linear ring homomorphism T(a,b)
+    -> T(a'',b'') with the given values, its bijectivity, and ab = 1 implies ba = 1 in finite dimension and for
+    n x n matrices. The proof follows steps 1 to 5; the homomorphism is the linear map between the two bases.'

@@ -1,0 +1,70 @@
+id: ring.cancel.corner.proof
+kind: proof
+cluster: ring-cancel
+status: draft
+title: Multiply by $e$ on both sides
+gist: Being unchanged by $e$ on both sides is the same as having the form $ere$.
+body: |-
+  *The argument*
+
+  *Step 1.* For $e^2=e$ the elements of the form $ere$ are exactly the $s\in R$ with $es=s=se$. We have $e(ere)=ere=(ere)e$. Conversely, if $es=s=se$, then $s=es=ese$.
+
+  *Step 2.* The set $eRe$ is closed under sums, negatives and products, and $e$ is an identity for it. If $es=s=se$ and $et=t=te$, then $e(s\pm t)=s\pm t=(s\pm t)e$, and $e(st)=st=(st)e$. It contains $0$ and $e$. The associative and distributive laws hold because they hold in $R$. And $es=s=se$ says that $e$ is the identity.
+
+  *Step 3.* If $S$ is closed under the operations and $e\in S$ is an identity for $S$, then $e^2=e$ and $S\subseteq eRe$. Take $s=e$ in $es=s$ to get $e^2=e$. Every $s\in S$ satisfies $es=s=se$, so it lies in $eRe$ by the first step.
+
+  *Step 4.* If $R$ is an integral domain, then $S=\{0\}$ or $e=1$. From $e^2=e$ we get $e(e-1)=0$, so $e=0$ or $e=1$. If $e=0$, every $s\in S$ is $es=0$. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: ring.cancel.corner
+requires:
+- atom: ring.divisors.laws
+  capability: apply
+  reason: Use the distributive laws on both sides.
+- atom: ring.forced.domain
+  capability: apply
+  reason: In a domain $e(e-1)=0$ has only two solutions.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: For $e^2=e$ the elements of the form $ere$ are exactly the $s\in R$ with $es=s=se$.
+  title: Two descriptions
+- id: s2
+  output: The set $eRe$ is closed under sums, negatives and products, and $e$ is an identity for it.
+  title: The part is a ring
+  after:
+  - s1
+- id: s3
+  output: If $S$ is closed under the operations and $e\in S$ is an identity for $S$, then $e^2=e$ and $S\subseteq
+    eRe$.
+  title: Every part with a one lies in such a part
+  after:
+  - s1
+- id: s4
+  output: If $R$ is an integral domain, then $S=\{0\}$ or $e=1$.
+  title: Domains
+  after:
+  - s3
+hypotheses:
+- hypothesis: $e^2=e$
+  used_in:
+  - s1
+  - s2
+  note: In (b) this is a conclusion.
+- hypothesis: $e$ lies in $S$ and is an identity there.
+  used_in:
+  - s3
+  - s4
+- hypothesis: $R$ is an integral domain.
+  used_in:
+  - s4
+  note: Only in (c).
+lean:
+  path: lean/Arche/Lessons/Next/N1Cancel/Corner.lean
+  declaration: Arche.Lessons.Next.N1Cancel.Corner.cornerParts
+  scope: All three parts in the four steps of the prose. A nonempty part closed under sums, negatives and products
+    is a non-unital subring; for eRe a ring structure with the operations of R and the identity e is constructed.

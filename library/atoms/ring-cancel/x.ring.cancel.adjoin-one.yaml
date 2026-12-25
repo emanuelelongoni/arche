@@ -1,0 +1,28 @@
+id: x.ring.cancel.adjoin-one
+kind: problem
+cluster: ring-cancel
+status: draft
+title: Giving a one to a ring that has none
+gist: A one can always be added from outside, and it does little if there was one already.
+body: |-
+  Let $N$ be an abelian group with a multiplication that satisfies the associative law and both distributive laws, but need not have an identity. On $N^+=\mathbb Z\times N$ take the sum in each coordinate and the product
+  $$(k,x)(l,y)=(kl,\;ky+lx+xy).$$
+
+  (a) Show that $N^+$ is a ring with identity, and that $x\mapsto(0,x)$ respects sums and products and is injective.
+
+  (b) Suppose that $N$ has an identity $e$. Show that $N^+$ is isomorphic to the ring $\mathbb Z\times N$ with products taken in each coordinate.
+
+  (c) Let $c_0$ be the set of all real sequences with limit $0$, which has no identity. Show that the sequences $t\mathbf 1+x$ with $t\in\mathbb R$ and $x\in c_0$, where $\mathbf 1$ is the sequence of ones, are exactly the convergent sequences, and that they form a ring with identity.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+exercises:
+- atom: ring.cancel.corner
+  capability: apply
+- atom: ring.seq.fades-identity
+  capability: apply
+cue: hinted
+difficulty:
+- idea
+- coordination

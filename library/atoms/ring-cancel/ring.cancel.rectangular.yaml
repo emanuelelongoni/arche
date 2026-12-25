@@ -1,0 +1,24 @@
+id: ring.cancel.rectangular
+kind: statement
+cluster: ring-cancel
+status: draft
+title: The same exchange for a column and a row
+gist: The inverse of a large matrix is found from the inverse of a small one, when the two differ from one by the
+  two products of the same factors.
+body: |-
+  Let $R$ be a ring with identity, commutative or not, and let $m,n\ge1$. Let $u$ be a matrix with $m$ rows and $n$ columns and $v$ a matrix with $n$ rows and $m$ columns, both with entries in $R$. If the $n\times n$ matrix $1-vu$ has an inverse $w$, then the $m\times m$ matrix $1-uv$ has the inverse
+  $$1+u\,w\,v.$$
+
+  So $1-uv$ is invertible if and only if $1-vu$ is.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: ring.divisors.matrices
+  capability: read
+  reason: Rows are multiplied with columns in the same way when the matrices are not square but their sizes match.
+relations:
+- relation: generalises
+  target: ring.noncomm.unit-one-minus
+  reason: For $m=n=1$ this is the statement about two elements of a ring.

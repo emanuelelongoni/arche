@@ -1,0 +1,68 @@
+id: x.ring.cancel.adjoin-one.solution
+kind: solution
+cluster: ring-cancel
+status: draft
+title: Write down what the brackets give
+gist: The product is what one gets by multiplying out sums of whole numbers and elements.
+body: |-
+  *Answer*
+
+  (a) The identity is $(1,0)$. (b) The map $(k,x)\mapsto(k,ke+x)$ is an isomorphism. (c) A sequence with limit $t$ is $t\mathbf 1$ plus a sequence with limit $0$.
+
+  *The argument*
+
+  *Step 1.* The set $N^+$ is a ring with the identity $(1,0)$, and $x\mapsto(0,x)$ is injective and respects sums and products. The product is what one obtains by multiplying out $(k+x)(l+y)$. It is additive in each factor, because $ky$, $lx$ and $xy$ are. We have $(1,0)(l,y)=(l,y)=(l,y)(1,0)$. For the associative law both ways to bracket $(k,x)(l,y)(m,z)$ give
+  $$(klm,\;klz+kmy+lmx+kyz+lxz+mxy+xyz).$$
+  Finally $(0,x)+(0,y)=(0,x+y)$ and $(0,x)(0,y)=(0,xy)$.
+
+  *Step 2.* If $e$ is an identity of $N$, then $\varphi(k,x)=(k,ke+x)$ is an isomorphism from $N^+$ to $\mathbb Z\times N$ with products in each coordinate. It is additive, with the inverse $(k,z)\mapsto(k,z-ke)$, and sends $(1,0)$ to $(1,e)$. It respects products, since
+  $$(ke+x)(le+y)=kle+ky+lx+xy.$$
+
+  *Step 3.* A real sequence converges if and only if it is $t\mathbf 1+x$ with $t\in\mathbb R$ and $x\in c_0$, and these sequences form a ring with the identity $\mathbf 1$. If $s$ has the limit $t$, then $s-t\mathbf 1$ has the limit $0$. Conversely $t\mathbf 1+x$ has the limit $t$. Sums, negatives and products of convergent sequences converge, and the constant sequence $\mathbf 1$ converges. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+solves: x.ring.cancel.adjoin-one
+requires:
+- atom: ring.divisors.ring
+  capability: apply
+  reason: Check the laws of a ring.
+- atom: ring.seq.fades-identity
+  capability: read
+  reason: The sequences with limit zero have no identity.
+parts:
+- id: answer
+  title: Answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The set $N^+$ is a ring with the identity $(1,0)$, and $x\mapsto(0,x)$ is injective and respects sums
+    and products.
+  title: The laws
+- id: s2
+  output: If $e$ is an identity of $N$, then $\varphi(k,x)=(k,ke+x)$ is an isomorphism from $N^+$ to $\mathbb Z\times
+    N$ with products in each coordinate.
+  title: If there was a one already
+  after:
+  - s1
+- id: s3
+  output: A real sequence converges if and only if it is $t\mathbf 1+x$ with $t\in\mathbb R$ and $x\in c_0$, and
+    these sequences form a ring with the identity $\mathbf 1$.
+  title: Convergent sequences
+hypotheses:
+- hypothesis: $N$ satisfies the associative and the distributive laws.
+  used_in:
+  - s1
+- hypothesis: $N$ has an identity $e$.
+  used_in:
+  - s2
+  note: Only in (b).
+lean:
+  path: lean/Arche/Lessons/Next/N1Cancel/Corner.lean
+  declaration: Arche.Lessons.Next.N1Cancel.Corner.adjoinOne
+  scope: All three parts. The ring laws of N^+ are checked by hand, the associative law through the common value
+    of both bracketings; (b) is the isomorphism (k,x) -> (k,ke+x); (c) identifies the convergent real sequences
+    with the sequences t1+x and shows that they are a subring containing 1. That the null sequences have no identity,
+    which the problem recalls, is proved as well.

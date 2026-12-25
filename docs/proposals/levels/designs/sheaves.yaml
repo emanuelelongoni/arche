@@ -11,6 +11,7 @@ readings:
   - id: what-sheaf
     question: Which properties can be checked near each point?
     role: spine
+    exists: dev.top.sheaves.sheaf.near-each-point
     answer: >-
       Those for which local pieces that agree on the overlaps always come from exactly one whole. A rule that gives each open set its functions of some kind, with restrictions, and has this property, is a sheaf. A section of a sheaf is known from its germs.
       A map of sheaves is called surjective if every section is an image near each point. A rule without the property can be repaired: take all families of germs that near each point come from one section.
@@ -41,6 +42,7 @@ readings:
   - id: where-surjectivity-lost
     question: Where is surjectivity lost?
     role: spine
+    exists: dev.top.sheaves.exact.around-the-lamp
     answer: >-
       Between near and everywhere. If each section of $H$ comes near each point from a section of $G$, choose such lifts on the sets of a cover. Their differences lie in the kernel $F$ and form a cocycle. The section comes from a section of $G$ on the whole space exactly if this cocycle is a difference of sections of $F$.
     opening: >-
@@ -60,7 +62,7 @@ readings:
       proofs: [top.sheaves.exact.proof]
       refutes: [top.sheaves.false-surjective]
     leads:
-      graph-means/when-differences-come-from-heights: Cover a finite graph by the stars of its vertices. Then the cocycles with values in an abelian group are the differences on the graph, and the differences that come from heights are those that can be corrected away. This is a theorem, proved in the reading on patterns of overlaps.
+      graph-means/when-differences-come-from-heights: Cover a finite graph without loops or double edges by the stars of its vertices. Then the cocycles with values in an abelian group are the differences on the graph, and the differences that come from heights are those that can be corrected away. This is a theorem, proved in the reading on patterns of overlaps.
       continuation/what-functions-with-given-zeros: For holomorphic functions without zeros the same three sectors show that $z$ has no holomorphic logarithm. On a disc every such function has one.
       loops-first/how-one-measure-angle-along: Along a path the angle can be followed without a jump, and after a closed path it has changed by a whole number of turns. Here an angle belongs to a place and not to a moment, and one compares fixed local angles.
     note: >-
@@ -71,6 +73,7 @@ readings:
   - id: what-local-choices-make
     question: What do all local solutions together make?
     role: spine
+    exists: dev.top.choices.classes.paper-rings
     answer: >-
       A torsor under the sheaf of their differences: near each point there are solutions, and any two differ by exactly one section. Torsors with solutions on the sets of a finite cover are the same, up to isomorphism, as classes in its first cohomology group. The class is zero exactly if there is a solution on the whole. Every cocycle belongs to such a problem.
     opening: >-

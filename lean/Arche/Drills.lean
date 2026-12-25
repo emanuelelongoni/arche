@@ -31,6 +31,7 @@ import Arche.Drills.Items.AllSignsPlus
 import Arche.Drills.Items.AlternatingFour
 import Arche.Drills.Items.AlwaysABasis
 import Arche.Drills.Items.AnyValues
+import Arche.Drills.Items.AroundTheLamp
 import Arche.Drills.Items.AtMostThree
 import Arche.Drills.Items.BasketsAndPrices
 import Arche.Drills.Items.ChangingPlaces
@@ -54,6 +55,7 @@ import Arche.Drills.Items.LedBack
 import Arche.Drills.Items.MakeItZero
 import Arche.Drills.Items.MissedPoints
 import Arche.Drills.Items.MoveTheList
+import Arche.Drills.Items.NearEachPoint
 import Arche.Drills.Items.OneAndAll
 import Arche.Drills.Items.OneEntryForEach
 import Arche.Drills.Items.OneInFive
@@ -61,6 +63,7 @@ import Arche.Drills.Items.OneMoreThanItself
 import Arche.Drills.Items.OneName
 import Arche.Drills.Items.OrbitStabiliser
 import Arche.Drills.Items.OtherNames
+import Arche.Drills.Items.PaperRings
 import Arche.Drills.Items.ParabolaAndLines
 import Arche.Drills.Items.Partition
 import Arche.Drills.Items.PerpToItself

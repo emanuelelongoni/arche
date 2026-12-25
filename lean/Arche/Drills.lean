@@ -273,5 +273,6 @@ import Arche.Drills.Items.EverySetDecided
 import Arche.Drills.Items.SettlingDown
 import Arche.Drills.Items.TheDogIsHome
 import Arche.Drills.Items.WhenIIsAdmitted
+import Arche.Drills.Items.NowhereToMeet
 import Arche.Drills.Items.SeaAndGarden
 import Arche.Drills.Items.NoNumberToDivide

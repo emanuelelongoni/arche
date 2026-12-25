@@ -1,0 +1,225 @@
+owner: dev.grp.actions.orbit-counting.commuting
+piles:
+- name: count-the-pairs
+  title: From classes to pairs
+  show: 1
+  place: after the classes of the square
+  note: '*First the classes.* For all permutations of $n$ things the classes are the possible lengths of the cycles, and
+    one can write them down. Pairs are ordered: $(x, y)$ and $(y, x)$ are different if $x \neq y$.'
+  items:
+  - id: dev.grp.actions.orbit-counting.commuting/pairs-that-commute
+    marks:
+      purpose: count-commuting-pairs
+      capability: apply
+      about:
+      - grp.actions.commuting-pairs
+      needs: []
+      world: several
+      load: 2
+      belief: One has to go through all pairs.
+    form: numbers
+    question: How many ordered pairs $(x, y)$ of elements of the group satisfy $xy = yx$?
+    rows:
+    - all permutations of four points
+    - all permutations of five points
+    - the residues modulo $10$ under addition
+    answer:
+    - 120
+    - 840
+    - 100
+    explanation: The number is the number of conjugacy classes, times the order. Two permutations of the same points are
+      conjugate exactly when their cycles have the same lengths. For four points the lengths can be $1{+}1{+}1{+}1$, $2{+}1{+}1$,
+      $2{+}2$, $3{+}1$ and $4$, so there are $5$ classes and $5 \cdot 24 = 120$ pairs. For five points there are $7$ ways
+      to write $5$ as a sum of positive integers, if the order does not matter and $5$ alone counts too, and so $7 \cdot
+      120 = 840$ pairs. In an abelian group with $10$ elements all $100$ pairs commute.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/Commuting.lean
+      declaration: Arche.Drills.Items.Commuting.pairs_that_commute
+      scope: 'The three numbers, for all permutations of four and of five points and for the residues modulo 10. Also the
+        reasons: pairs are classes times order in every group, two permutations are conjugate exactly if their cycles have
+        the same lengths, the five lists of lengths for four points, and 5 and 7 classes.'
+- name: the-gap
+  title: Use the bound
+  show: 2
+  place: after the square that is at most five eighths full
+  note: '*Full rows and other rows.* The bound is reached only if the centre is as large as it can be and every other row
+    is half full. The rows can be emptier. Then count them, one kind after the other.'
+  items:
+  - id: dev.grp.actions.orbit-counting.commuting/possible-chances
+    marks:
+      purpose: possible-chances-to-commute
+      capability: recognise
+      about:
+      - grp.cosets.commuting-probability
+      needs: []
+      world: several
+      load: 1
+      belief: Every fraction below one can occur.
+    form: choice
+    many: true
+    question: Two elements of a finite group are chosen at random, independently and each with the same chance. Which of
+      these numbers can be the chance that they commute?
+    options:
+    - $1$
+    - $\frac12$
+    - $\frac58$
+    - $\frac23$
+    - $\frac34$
+    notes:
+    - ''
+    - ''
+    - ''
+    - Is it larger than $\frac58$?
+    - Is it larger than $\frac58$?
+    answer:
+    - 0
+    - 1
+    - 2
+    explanation: In every abelian group the chance is $1$. In the group of the symmetries of a square it is $\frac58$, and
+      for the permutations of $1, 2, 3$ it is $\frac{3}{6} = \frac12$, for there are $3$ classes and $6$ elements. If the
+      group is not abelian, the chance is at most $\frac58$. So $\frac23$ and $\frac34$ are impossible, for they lie strictly
+      between $\frac58$ and $1$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/Commuting.lean
+      declaration: Arche.Drills.Items.Commuting.possible_chances
+      scope: 'The chances 1, 1/2 and 5/8 occur, and no finite group has the chance 2/3 or 3/4. Also proved: the chance is
+        1 for every abelian finite group and at most 5/8 for every other finite group, 3/6 for the permutations of three
+        points and 5/8 for the symmetries of a square. The chance is the number of commuting pairs divided by the number
+        of all pairs.'
+  - id: dev.grp.actions.orbit-counting.commuting/twenty-seven-elements
+    marks:
+      purpose: count-rows-by-kind
+      capability: apply
+      about:
+      - grp.cosets.commuting-probability
+      needs: []
+      world: any
+      load: 3
+      belief: Outside the centre every row is half full.
+    form: numbers
+    question: A group with $27$ elements is not abelian, and its centre, the set of the elements that commute with all,
+      has $3$ elements. Find these numbers.
+    rows:
+    - how many elements commute with a given element outside the centre
+    - how many ordered pairs $(x, y)$ satisfy $xy = yx$
+    - how many conjugacy classes there are
+    answer:
+    - 9
+    - 297
+    - 11
+    explanation: 'Let $x$ be outside the centre. The elements that commute with $x$ form a subgroup that contains the centre
+      and also $x$. So it has more than $3$ elements and fewer than $27$, and their number divides $27$: it is $9$. The
+      three elements of the centre have full rows. So there are $3 \cdot 27 + 24 \cdot 9 = 297$ pairs, and $297/27 = 11$
+      classes. The chance is $\frac{11}{27}$.'
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/Commuting.lean
+      declaration: Arche.Drills.Items.Commuting.twenty_seven_elements
+      scope: 'For every group with 27 elements that is not abelian and has a centre with 3 elements: 9 elements commute
+        with each element outside the centre, 297 pairs commute, there are 11 classes, and the chance is 11/27. There is
+        such a group.'
+- name: unit-fractions
+  title: Sums of fractions
+  show: 1
+  place: after the finitely many solutions
+  note: '*The largest fraction first.* Of two positive numbers with a given sum, the larger one is at least half of it.
+    This leaves only finitely many denominators to try.'
+  items:
+  - id: dev.grp.actions.orbit-counting.commuting/two-fractions
+    marks:
+      purpose: sums-of-unit-fractions
+      capability: apply
+      about:
+      - grp.actions.unit-fraction-equation-finite
+      needs: []
+      world: integers
+      load: 3
+      belief: There are infinitely many ways, since denominators can be as large as one likes.
+    form: numbers
+    question: Write the number as a sum $\frac1c + \frac1d$ with positive integers $c \le d$. In how many ways can this
+      be done, and what is the largest $d$ that occurs?
+    rows:
+    - the number of ways for $\frac14$
+    - the largest $d$ for $\frac14$
+    - the number of ways for $\frac16$
+    - the largest $d$ for $\frac16$
+    answer:
+    - 3
+    - 20
+    - 5
+    - 42
+    explanation: The fraction $\frac1c$ is less than the sum and at least half of it. For $\frac14$ this leaves $c = 5,
+      6, 7, 8$. Only $7$ fails, and the pairs are $(5, 20)$, $(6, 12)$, $(8, 8)$. For $\frac16$ it leaves $c = 7, \ldots,
+      12$. Only $11$ fails, and the pairs are $(7, 42)$, $(8, 24)$, $(9, 18)$, $(10, 15)$, $(12, 12)$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/Commuting.lean
+      declaration: Arche.Drills.Items.Commuting.two_fractions
+      scope: All pairs c ≤ d of positive integers for 1/4 and for 1/6, so the numbers 3 and 5 and the largest d, 20 and
+        42. Also that 1/c is less than the sum and at least half of it.
+- name: read-the-equation
+  title: Classes and chances
+  show: 2
+  place: after the largest denominators
+  note: '*Two different questions.* The number of classes bounds the order of a finite group. The chance that two elements
+    commute is this number divided by the order. Does the chance bound the order as well?'
+  items:
+  - id: dev.grp.actions.orbit-counting.commuting/read-the-denominators
+    marks:
+      purpose: read-the-denominators
+      capability: apply
+      about:
+      - grp.actions.finitely-many-groups-with-k-classes
+      needs: []
+      world: any
+      load: 2
+      belief: The largest class has the largest denominator.
+    form: numbers
+    question: Choose one element from each conjugacy class of a finite group, and count for each how many elements commute
+      with it. The numbers are $3, 3, 4, 12$. Find these numbers.
+    rows:
+    - the number of elements of the group
+    - the size of the largest class
+    - how many elements commute with all others
+    answer:
+    - 12
+    - 4
+    - 1
+    explanation: Everything commutes with $e$, so the largest of the four numbers is the order, $12$. The class of $x$ has
+      $12$ elements, divided by the number of those that commute with $x$. So the classes have $4, 4, 3, 1$ elements. An
+      element commutes with all others exactly when its number is $12$, and this happens only for $e$. The even permutations
+      of four points are such a group.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/Commuting.lean
+      declaration: Arche.Drills.Items.Commuting.read_the_denominators
+      scope: 'For every finite group and every choice of one element from each class with the numbers 3, 3, 4, 12: the order
+        is 12, the classes have 4, 4, 3 and 1 elements, and only e commutes with all others. The even permutations of four
+        points are such a group.'
+  - id: dev.grp.actions.orbit-counting.commuting/same-chance-many-groups
+    marks:
+      purpose: chance-does-not-bound
+      capability: recognise
+      about:
+      - grp.actions.finitely-many-groups-with-k-classes
+      needs: []
+      world: several
+      load: 2
+      belief: What bounds the order for a given number of classes also bounds it for a given chance.
+    form: yesno
+    question: Are there, up to isomorphism, only finitely many finite groups in which two elements, chosen at random, independently
+      and each with the same chance, commute with probability $\frac12$?
+    answer: false
+    explanation: Among the permutations of $1, 2, 3$ the chance is $\frac12$. Now take the pairs $(g, a)$ with such a permutation
+      $g$ and a residue $a$ modulo $n$, and multiply them entry by entry. Two pairs commute exactly when their first entries
+      do. So the chance is again $\frac12$, and the group has $6n$ elements. The number of classes grows along with the
+      order.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/Commuting.lean
+      declaration: Arche.Drills.Items.Commuting.same_chance_many_groups
+      scope: No finite list of groups contains, up to isomorphism, every finite group with the chance 1/2. For every positive
+        n the pairs of a permutation of 1, 2, 3 and a residue modulo n form a group with 6n elements, 3n classes and the
+        chance 1/2, and two pairs commute exactly when their first entries do.

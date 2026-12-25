@@ -70,3 +70,8 @@ import Arche.Drills.Items.JustBeforeEverything
 import Arche.Drills.Items.HiddenNames
 import Arche.Drills.Items.TwoSides
 import Arche.Drills.Items.WhichSurvive
+import Arche.Drills.Items.CountingOrbits
+import Arche.Drills.Items.Colourings
+import Arche.Drills.Items.Conjugates
+import Arche.Drills.Items.Commuting
+import Arche.Drills.Items.ClassesInNormal

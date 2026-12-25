@@ -32,6 +32,10 @@ So the eight three-cycles are one conjugacy class in $S_4$. But in $A_4$ they fa
 
 Other classes behave differently. The three permutations $(1\,2)(3\,4)$, $(1\,3)(2\,4)$ and $(1\,4)(2\,3)$ are a class in $S_4$, and they are still one class in $A_4$. What decides whether a class stays whole?
 
+:::write guess short | A guess
+Compare $(1\,2\,3)$ and $(1\,2)(3\,4)$. The class of the first falls into two when one passes from $S_4$ to $A_4$, and the class of the second does not. What could be the reason? Think of the elements that commute with each of them.
+:::
+
 ## A normal subgroup cuts evenly
 
 Let $N$ be a normal subgroup of $G$, and let $x$ be in $N$. Then all conjugates $gxg^{-1}$ lie in $N$. So the class of $x$ in $G$ is a subset of $N$. Now conjugate only by elements of $N$. Then one may get less, and the class of $G$ is a union of one or more classes of $N$. How large are they?
@@ -62,7 +66,14 @@ Let $Nx$ be the orbit of $x$ under $N$. For $n$ in $N$ we have $g \cdot (n \cdot
 Let $Ny$ be another orbit. As $G$ is transitive, there is a $g$ with $g \cdot x = y$. This $g$ carries $Nx$ to $Ny$. It moves the points by a bijection, so the two orbits have the same size.
 :::
 
+:::note
+![translate]
+The element $g$ carries the whole orbit $Nx$ to the whole orbit $Ny$, one point to one point.
+:::
+
 For the subgroup $\lbrace e, (1\,2) \rbrace$ the element $g = (1\,3)$ carries the orbit $\lbrace 1, 2 \rbrace$ to $\lbrace 3, 2 \rbrace$. That is an orbit too, but of another subgroup, of $\lbrace e, (2\,3) \rbrace$.
+
+::drills equal-orbits
 
 ## How many pieces?
 
@@ -81,6 +92,12 @@ Let $N$ be a normal subgroup of $G$, and let $x$ be in $N$. The class of $x$ in 
 The last sentence holds since $N\,C_G(x)$ lies between $N$ and $G$, so that $[G : N]$ is the product of $[G : N\,C_G(x)]$ and $[N\,C_G(x) : N]$.
 
 So elements of $N$ that commute with $x$ do not matter here. Only those outside $N$ can lower the number of pieces.
+
+:::recall guess
+Which elements commute with $(1\,2)(3\,4)$ and lie outside $A_4$? And which with $(1\,2\,3)$?
+:::
+
+::drills number-of-pieces
 
 This becomes very simple if the index of $N$ is a prime. For then there is no subgroup strictly between $N$ and $G$.
 
@@ -102,6 +119,11 @@ If some $c$ outside $H$ commutes with $x$, then $c$ is in $K$, and so $K = G$. T
 If $C_G(x)$ lies in $H$, then $K = H$. There are $[G : H] = p$ pieces.
 :::
 
+:::note
+![tower]
+The two cases. As the index is a prime, $K$ cannot stand between $H$ and $G$. On the left some element outside $H$ commutes with $x$, on the right none.
+:::
+
 Let $n \ge 2$, and let $x$ be an even permutation of $n$ points. Its class in $S_n$ stays whole in $A_n$, or it *splits*, that is, it falls into two classes. To decide this, look for an odd permutation that commutes with $x$. For $x = (1\,2)(3\,4)$ there is one, namely $(1\,2)$. For $x = (1\,2\,3)$ in $S_4$ there is none, since its class has eight elements, and so only $24/8 = 3$ elements commute with it: $e$, $x$ and $x^{-1}$.
 
 :::pause
@@ -109,6 +131,8 @@ Show that the class of $x$ in $S_n$ does not split in $A_n$ if $x$ has a cycle o
 +++
 A cycle of $x$ commutes with $x$. A cycle of even length is an odd permutation. In the second case, the transposition of the two points commutes with $x$, and it is odd.
 :::
+
+::drills all-or-nothing
 
 :::atom grp.actions.eg-splitting-in-dihedral | The turns of a polygon
 Let $n \ge 3$, let $D_n$ be the group of the symmetries of a regular polygon with $n$ corners, let $r$ be the turn by one corner, and let $R$ be the group of the turns. It has index $2$. A reflection conjugates $r^j$ into $r^{-j}$. So a reflection commutes with $r^j$ only if $r^j = r^{-j}$.
@@ -138,6 +162,8 @@ In the first part one uses the pause: $x = x^{-1}$ says $x^2 = e$, and in a grou
 
 So one can see from the classes whether the order is even. This is a small sign of how special the prime $2$ is.
 
+::drills odd-order
+
 ## Small normal subgroups
 
 If $N$ is a normal subgroup of a finite group $G$, it is a union of whole classes of $G$. One of them is $\lbrace e \rbrace$. If $N$ is small, there is little room for the others.
@@ -164,12 +190,31 @@ Take the maps $z \mapsto az + b$ of the residues modulo $7$, with $a$ in $\lbrac
 
 Here $7$ is not the smallest prime. The six maps $z \mapsto z + b$ with $b \neq 0$ fall into two classes with three elements each, $b = 1, 2, 4$ and $b = 3, 5, 6$, and $1 + 3 + 3 = 7$.
 
+:::note
+![seven]
+The residues modulo $7$. The arrows show the multiplication by $2$. The dark dots are one class of maps $z \mapsto z + b$, the light ones the other.
+:::
+
+::drills small-normal
+
 ## What to take with you
 
 - If a group moves everything to everything, a normal subgroup cuts the set into equal pieces. For other subgroups this can fail.
-- Whether a class splits is decided by whether elements outside the subgroup commute with its elements.
-- If the index is a prime, there is nothing between the subgroup and the group. So there are only two cases.
+- The elements that commute with $x$ decide into how many pieces its class falls: there are $[G : N\,C_G(x)]$.
+- If the index of $N$ is a prime, there is nothing between $N$ and $G$. So there are only two cases, and one element outside $N$ that commutes with $x$ keeps the class whole.
 - To show that something lies in the centre, show that its class has no room to be larger than one element.
+
+:::write whole-proof proof | Two proofs, with nothing in front of you
+(a) A group $G$ acts on a set and can carry each point to each other one. Let $N$ be a normal subgroup of $G$. Prove that all orbits of $N$ have the same size.
+
+(b) Let $p$ be the smallest prime that divides the order of a finite group $G$. Prove that every normal subgroup with $p$ elements lies in the centre of $G$.
++++ hint
+In (a) take $g$ with $g \cdot x = y$ and look at where it carries the orbit of $x$. In (b) ask which sizes a class of $G$ can have.
++++
+(a) Let $g \cdot x = y$. For $n$ in $N$ we have $g \cdot (n \cdot x) = (gng^{-1}) \cdot y$. As $n$ runs through $N$, so does $gng^{-1}$, because $gNg^{-1} = N$. So $g$ carries the orbit $Nx$ onto the orbit $Ny$. It moves the points by a bijection, so the two orbits have the same size.
+
+(b) Let $N$ be such a subgroup. It is normal, so with each element it contains the whole class of this element in $G$. The size of a class divides $|G|$, so it is $1$ or at least $p$. The class of $e$ is $\lbrace e \rbrace$. So a class of another element of $N$ has at most $p - 1$ elements, and therefore only one. This says that the element commutes with all of $G$.
+:::
 
 ## Problems
 

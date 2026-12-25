@@ -23,6 +23,10 @@ One can see it in [a table][^grid] with a mark for each pair that commutes. Ther
 
 If a finite group is abelian, the chance is $1$. Can one come nearer to $1$ than with the square, without reaching it? Can the chance be $90$ percent?
 
+:::write guess short | A guess
+What do you expect: do the possible chances come as near to $1$ as one likes, or is there a gap? Give a reason, even if it is only a feeling.
+:::
+
 ## Counting the pairs
 
 Let $G$ be a finite group. In the row of $x$ the marks stand at the elements that commute with $x$. They form the centraliser $C_G(x)$. So the number of commuting pairs is the sum of the orders of all centralisers.
@@ -46,6 +50,8 @@ Let $G$ act on itself by conjugation. The orbits are the $k$ classes. An element
 :::
 
 The symmetries of the square have five classes: $\lbrace e \rbrace$, the half turn, the two quarter turns, the two reflections in the diagonals, and the other two reflections. And $\frac{5 \cdot 8}{64} = \frac58$.
+
+::drills count-the-pairs
 
 :::atom grp.cosets.eg-commuting-fractions | Three small groups
 
@@ -91,13 +97,19 @@ The proof can be read from [a square][^bound]: at most a quarter of the rows is 
 [^bound]: ![bound]
   The largest part of the table that can have marks if the group is not abelian. The marks need not stand on the left, but there cannot be more of them.
 
-So a finite group cannot be nearly abelian in this sense. Between $\frac58$ and $1$ there is nothing.
+So a finite group that is not abelian cannot be nearly abelian in this sense. Between $\frac58$ and $1$ there is nothing.
+
+:::recall guess
+Did you expect a gap? There are two reasons for it. By Lagrange's theorem a centraliser that is not the whole group has at most half of the elements. And $G/Z(G)$ is not cyclic, so the centre has at most a quarter.
+:::
 
 :::pause
 Is there a group with a thousand times as many elements as the group of the square and with the same chance $\frac58$?
 +++
 Yes. Take the pairs $(g, a)$ with a symmetry $g$ of the square and an element $a$ of an abelian group with $1000$ elements. Two pairs commute exactly when their first entries commute. So the chance is the same.
 :::
+
+::drills the-gap
 
 ## Few classes
 
@@ -115,6 +127,11 @@ Find all ways to write $1$ as a sum $\frac1a + \frac1b + \frac1c$ with positive 
 The first fraction is the largest, so it is at least $\frac13$. And it is less than $1$. So $a$ is $2$ or $3$. If $a = 3$, all three are $\frac13$. If $a = 2$, the other two have the sum $\frac12$, so $\frac1b$ is at least $\frac14$ and less than $\frac12$. So $b$ is $3$ or $4$. This gives
 
 $$\frac12 + \frac13 + \frac16, \qquad \frac12 + \frac14 + \frac14, \qquad \frac13 + \frac13 + \frac13 .$$
+:::
+
+:::note
+![search]
+The search as a tree. At each step the largest of the remaining fractions is chosen, and there are only a few choices.
 :::
 
 The largest denominator is the order. So a finite group with three classes has $6$, $4$ or $3$ elements. The first sum belongs to [the group $S_3$][^fractions]. The second one belongs to no group. For the denominators $4$, $4$, $2$ say that two elements commute with everything. Then the centre has index $2$, which cannot happen, as we have seen.
@@ -145,6 +162,8 @@ has only finitely many solutions in positive integers.
 
 For $k = 1$ there is at most one solution. In general, the largest of the $k$ fractions is at least $\frac qk$. So its denominator is at most $\frac kq$, and there are only finitely many choices for it and for its place in the sum. Take this fraction away. What is left is an equation of the same kind with $k - 1$ fractions and another $q$. So one can argue by induction, and for this it is good that we have allowed every $q$ and not only $1$.
 
+::drills unit-fractions
+
 :::atom grp.actions.finitely-many-groups-with-k-classes | Finitely many groups
 For each $k \ge 1$ there are, up to isomorphism, only finitely many finite groups with exactly $k$ conjugacy classes.
 :::
@@ -171,8 +190,10 @@ For $k = 3$ the bound is reached, by $S_3$. For $k = 4$ it is far away. It is kn
 :::pause
 We have always said "finite". Where did we use it in this last part?
 +++
-We divided by $|G|$. For infinite groups the equation has no meaning. And there is no bound for the order: it is known that there are infinite groups in which all elements except $e$ are conjugate, so that there are only two classes.
+We divided by $|G|$. For infinite groups the equation has no meaning. And the conclusion fails: it is known that there are infinite groups in which all elements except $e$ are conjugate, so that there are only two classes.
 :::
+
+::drills read-the-equation
 
 ## What to take with you
 
@@ -180,6 +201,18 @@ We divided by $|G|$. For infinite groups the equation has no meaning. And there 
 - The number of conjugacy classes, divided by the order, tells how near a finite group is to being abelian.
 - Subgroups cannot be almost everything: a proper subgroup of a finite group has at most half of the elements. This is why the chance has a gap below $1$.
 - If $1$ is a sum of a given number of fractions with numerator $1$, begin with the largest one. It cannot be small.
+
+:::write whole-proof proof | Five eighths, with nothing in front of you
+Let $G$ be a finite group that is not abelian. Prove that at most $\frac58$ of all pairs $(x, y)$ of elements of $G$ satisfy $xy = yx$. You may use that $G/Z(G)$ is not cyclic, where $Z(G)$ is the centre.
++++ hint
+How many $y$ commute with $x$, if $x$ lies in the centre, and if it does not? How large can the centre be?
++++
+Let $n = |G|$ and $z = |Z(G)|$. If $x$ is in the centre, all $n$ elements $y$ commute with it. If not, those that commute with $x$ form a subgroup different from $G$, and by Lagrange's theorem it has at most $\frac n2$ elements. So there are at most
+$$zn + (n - z)\frac n2 = \frac n2 (n + z)$$
+pairs that commute.
+
+The group $G/Z(G)$ is not cyclic. Groups with $1$, $2$ or $3$ elements are cyclic, so $\frac nz \ge 4$ and $z \le \frac n4$. So the number of pairs is at most $\frac n2 \cdot \frac{5n}{4} = \frac58 n^2$.
+:::
 
 ## Problems
 

@@ -1,0 +1,257 @@
+owner: dev.grp.actions.orbit-counting.classes-in-a-normal-subgroup
+piles:
+- name: equal-orbits
+  title: Equal pieces
+  show: 1
+  place: after the orbits of a normal subgroup
+  note: '*Only sizes.* You know neither the group nor the subgroup. What do you know about the pieces, and what does this
+    say about the number of points in each?'
+  items:
+  - id: dev.grp.actions.orbit-counting.classes-in-a-normal-subgroup/sizes-of-orbits
+    marks:
+      purpose: orbits-of-a-normal-subgroup
+      capability: apply
+      about:
+      - grp.actions.normal-subgroup-orbits-equal-size
+      needs: []
+      world: any
+      load: 1
+      belief: Orbits of a subgroup may have any sizes that add up to the number of points.
+    form: choice
+    many: true
+    question: A group $G$ acts on a set with $12$ points and can carry each point to each other one. Let $N$ be a normal
+      subgroup of $G$. Which numbers can be the size of an orbit of $N$?
+    options:
+    - $1$
+    - $5$
+    - $6$
+    - $8$
+    - $12$
+    notes:
+    - ''
+    - How many points would be left over?
+    - ''
+    - How many points would be left over?
+    - ''
+    answer:
+    - 0
+    - 2
+    - 4
+    explanation: 'The orbits of $N$ all have the same size, and together they have $12$ points. So the size divides $12$.
+      This excludes $5$ and $8$. The others occur: let the residues modulo $12$ act on themselves by addition. Then the
+      subgroups $\lbrace 0 \rbrace$, $\lbrace 0, 2, 4, 6, 8, 10 \rbrace$ and the whole group are normal, and each has orbits
+      as large as itself.'
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/ClassesInNormal.lean
+      declaration: Arche.Drills.Items.ClassesInNormal.sizes_of_orbits
+      scope: For every transitive action on 12 points the orbits of a normal subgroup have equal size, which divides 12,
+        so 5 and 8 are impossible. The sizes 1, 6 and 12 occur for the three named subgroups of the residues modulo 12.
+- name: number-of-pieces
+  title: How many pieces
+  show: 1
+  place: after the number of pieces
+  note: '*Compare what commutes.* Elements of $N$ that commute with $x$ change nothing. So count first those in the whole
+    group, and then ask how many of them lie outside $N$.'
+  items:
+  - id: dev.grp.actions.orbit-counting.classes-in-a-normal-subgroup/count-the-pieces
+    marks:
+      purpose: number-of-pieces
+      capability: apply
+      about:
+      - grp.actions.class-splitting-in-normal-subgroup
+      needs: []
+      world: permutations
+      load: 2
+      belief: A class falls into as many pieces as the index of the subgroup.
+    form: numbers
+    question: Let $V = \lbrace e, (1\,2)(3\,4), (1\,3)(2\,4), (1\,4)(2\,3) \rbrace$. In each case $N$ is a normal subgroup
+      of $G$. Into how many conjugacy classes of $N$ does the conjugacy class of $x$ in $G$ fall?
+    rows:
+    - $G = S_4$, $N = V$, $x = (1\,2)(3\,4)$
+    - $G = S_4$, $N = A_4$, $x = (1\,2)(3\,4)$
+    - $G = S_3$, $N = A_3$, $x = (1\,2\,3)$
+    answer:
+    - 3
+    - 1
+    - 2
+    explanation: 'The group $V$ is abelian, so each class of $V$ has one element. All three elements of $V$ except $e$ are
+      conjugate in $S_4$, so there are $3$ pieces. In $A_4$ the class of $(1\,2)(3\,4)$ is the same set with three elements,
+      so it stays whole when one passes from $S_4$ to $A_4$: the transposition $(1\,2)$ lies outside $A_4$ and commutes
+      with it. In $S_3$ the elements $(1\,2\,3)$ and $(1\,3\,2)$ are conjugate, but $A_3$ is abelian, so each of them is
+      a class of its own there.'
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/ClassesInNormal.lean
+      declaration: Arche.Drills.Items.ClassesInNormal.count_the_pieces
+      scope: The numbers 3, 1 and 2, counted as the classes of N that lie in the class of x in G. Also that the subgroups
+        are normal, that V and A_3 are abelian, the classes themselves, and that (1 2) is odd and commutes with (1 2)(3
+        4).
+- name: all-or-nothing
+  title: Whole or split
+  show: 2
+  place: after the permutations that do not split
+  note: '*Look for a witness outside.* If the index is a prime, one element that commutes with $x$ and lies outside the
+    subgroup is enough to keep the class whole. To show that there is none, count all that commute with $x$.'
+  items:
+  - id: dev.grp.actions.orbit-counting.classes-in-a-normal-subgroup/which-classes-split
+    marks:
+      purpose: classes-that-split
+      capability: recognise
+      about:
+      - grp.actions.class-in-normal-subgroup-of-prime-index
+      needs: []
+      world: permutations
+      load: 3
+      belief: A class splits as soon as all its cycles have odd length.
+    form: choice
+    many: true
+    question: Let $S_8$ be the group of all permutations of $1, 2, \ldots, 8$, and $A_8$ the subgroup of the even ones.
+      For which of these even permutations does the conjugacy class in $S_8$ fall into two classes of $A_8$?
+    options:
+    - $(1\,2\,3)(4\,5\,6\,7\,8)$
+    - $(1\,2\,3\,4\,5)$
+    - $(1\,2\,3\,4)(5\,6\,7\,8)$
+    - $(1\,2\,3\,4\,5\,6\,7)$
+    - $(1\,2\,3)(4\,5\,6)$
+    notes:
+    - ''
+    - What happens to $6$ and $7$?
+    - Is a cycle of length $4$ even?
+    - ''
+    - Can one exchange the two cycles?
+    answer:
+    - 0
+    - 3
+    explanation: The class falls apart exactly when no odd permutation commutes with $x$. The second leaves $6$, $7$ and
+      $8$ where they are, so the transposition $(6\,7)$ commutes with it. The third commutes with its cycle $(1\,2\,3\,4)$,
+      which is odd. The last commutes with $(1\,4)(2\,5)(3\,6)$, which is odd and exchanges the two cycles. The first commutes
+      only with products of powers of its two cycles, $15$ in number, and these are all even. The fourth commutes only with
+      its $7$ powers, which are even too.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/ClassesInNormal.lean
+      declaration: Arche.Drills.Items.ClassesInNormal.which_classes_split
+      scope: The classes of the first and fourth permutation fall into two classes of A_8, the other three stay whole. Also
+        the criterion by odd commuting permutations for all of S_8, the three odd witnesses, and that exactly 15 products
+        of powers and exactly 7 powers commute with the first and the fourth.
+  - id: dev.grp.actions.orbit-counting.classes-in-a-normal-subgroup/index-five
+    marks:
+      purpose: only-two-cases
+      capability: apply
+      about:
+      - grp.actions.class-in-normal-subgroup-of-prime-index
+      needs: []
+      world: any
+      load: 2
+      belief: Every divisor is possible.
+    form: choice
+    many: true
+    question: A normal subgroup $N$ of a finite group $G$ has index $5$. An element $x$ of $N$ has $20$ conjugates in $G$.
+      Which of these numbers cannot be the number of its conjugates in $N$?
+    options:
+    - $20$
+    - $10$
+    - $5$
+    - $4$
+    - $2$
+    notes:
+    - Must the class fall apart?
+    - ''
+    - ''
+    - How large is one of five equal pieces?
+    - ''
+    answer:
+    - 1
+    - 2
+    - 4
+    explanation: As $5$ is a prime, there are only two cases. Either the class stays whole, and $x$ has $20$ conjugates
+      in $N$. Or it falls into five classes of $N$ of the same size, and $x$ has $4$. Two, four or ten pieces would need
+      a subgroup strictly between $N$ and $G$. Both cases occur. For $4$ take the maps $z \mapsto az + b$ of the residues
+      modulo $41$ with $a^{20} = 1$, let $N$ consist of those with $a^4 = 1$, and let $x$ be $z \mapsto z + 1$. For $20$
+      take the pairs $(h, c)$ of a permutation $h$ of five points and a residue $c$ modulo $5$, let $N$ consist of the pairs
+      with $c = 0$, and let $h$ be a three-cycle.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/ClassesInNormal.lean
+      declaration: Arche.Drills.Items.ClassesInNormal.index_five
+      scope: For every finite group and every normal subgroup of index 5, an element of N with 20 conjugates in G has 20
+        or 4 conjugates in N, so not 10, 5 or 2. Examples show that both 20 and 4 occur. No subgroup lies strictly between
+        N and G, and the number of pieces is the index of a subgroup that contains N.
+- name: odd-order
+  title: Conjugate to a power
+  show: 1
+  place: after the theorem on even and odd order
+  note: '*What exactly is excluded?* In a group of odd order $x$ is not conjugate to $x^{-1}$, unless $x = e$. Repeat the
+    argument with another power of $x$, and see how far it goes.'
+  items:
+  - id: dev.grp.actions.orbit-counting.classes-in-a-normal-subgroup/conjugate-to-the-square
+    marks:
+      purpose: conjugate-to-a-power
+      capability: recognise
+      about:
+      - grp.actions.self-inverse-classes
+      needs: []
+      world: affine
+      load: 3
+      belief: In a group of odd order no element is conjugate to another power of itself.
+    form: yesno
+    question: Let $G$ be a finite group of odd order. Can an element $x \neq e$ of $G$ be conjugate to its square $x^2$?
+    answer: true
+    explanation: Take the maps $z \mapsto az + b$ of the residues modulo $7$ with $a$ in $\lbrace 1, 2, 4 \rbrace$ and any
+      $b$. They form a group with $21$ elements. Let $x$ be $z \mapsto z + 1$ and $g$ be $z \mapsto 2z$. Then $gx$ and $x^2g$
+      are both $z \mapsto 2z + 2$, if the right factor is applied first. So $gxg^{-1} = x^2$. If $g$ turned $x$ into $x^{-1}$,
+      then $g^2$ would commute with $x$, and since the order of $g$ is odd, $g$ too. Here $g^2$ turns $x$ into $x^4$ and
+      does not commute with it, so nothing of this kind follows.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/ClassesInNormal.lean
+      declaration: Arche.Drills.Items.ClassesInNormal.conjugate_to_the_square
+      scope: The maps z -> az + b modulo 7 with a in {1, 2, 4} form a group with 21 elements in which z -> z + 1 is conjugate
+        to its square, with the calculation of the explanation. For every finite group of odd order, no x other than e is
+        conjugate to its inverse.
+- name: small-normal
+  title: Is there room?
+  show: 1
+  place: after the group with twenty-one elements
+  note: '*Count what is left beside the identity.* The other classes in the normal subgroup must share a small number of
+    elements, and the size of each divides the order of the whole group.'
+  items:
+  - id: dev.grp.actions.orbit-counting.classes-in-a-normal-subgroup/must-be-central
+    marks:
+      purpose: small-normal-subgroups
+      capability: apply
+      about:
+      - grp.actions.normal-of-smallest-prime-order-is-central
+      needs: []
+      world: any
+      load: 2
+      belief: A normal subgroup of prime order lies in the centre.
+    form: choice
+    many: true
+    question: A finite group $G$ has a normal subgroup $N$. In which cases must all elements of $N$ commute with all elements
+      of $G$?
+    options:
+    - $|G| = 12$ and $|N| = 2$
+    - $|G| = 12$ and $|N| = 3$
+    - $|G| = 45$ and $|N| = 3$
+    - $|G| = 20$ and $|N| = 5$
+    notes:
+    - ''
+    - Think of the turns of a hexagon.
+    - ''
+    - Think of the turns of a regular polygon.
+    answer:
+    - 0
+    - 2
+    explanation: If $|N|$ is the smallest prime that divides $|G|$, there is no room for a class with more than one element.
+      This settles the first and the third case. For $12$ and $3$ take the symmetries of a regular hexagon, for $20$ and
+      $5$ those of a regular polygon with ten corners. In each of them $N$ consists of turns, and a reflection turns each
+      of them into its inverse.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/ClassesInNormal.lean
+      declaration: Arche.Drills.Items.ClassesInNormal.must_be_central
+      scope: For every group with |G| = 12, |N| = 2 or |G| = 45, |N| = 3 the normal subgroup N is central, and so whenever
+        |N| is the smallest prime that divides |G|. The symmetries of the regular polygons with 6 and with 10 corners refute
+        the other two options. That the abstract dihedral groups are the symmetry groups of these polygons is taken as known.

@@ -18,7 +18,13 @@ Hold a ball by its centre, and consider all its rotations. They form a group $G$
 
 It is known that every rotation of a ball has an axis. So each element of $G$ lies in some conjugate of $H$. The conjugates of a rather small subgroup fill the whole group.
 
-Can this happen in a finite group? To answer this we have to know how many conjugates there are.
+Can this happen in a finite group?
+
+:::write guess short | A guess
+Let $H$ be a subgroup of a finite group $G$, but not all of $G$. Can the subgroups $gHg^{-1}$ together contain every element of $G$? Say what you expect, and what you would have to count to be sure.
+:::
+
+To answer this we have to know how many conjugates there are.
 
 ## Conjugates of an element
 
@@ -37,6 +43,11 @@ If $s$ is the reflection in a line and $g$ is a symmetry, then $gsg^{-1}$ is the
 
 So the class of $s$, the reflection in a diagonal, has two elements. The group has eight. Which $g$ satisfy $gsg^{-1} = s$? This says $gs = sg$. So these are the elements that commute with $s$. They form the *centraliser* $C_G(s)$. A symmetry $g$ does so exactly when it carries the diagonal to itself. There are four: $e$, the half turn, and the reflections in the two diagonals. And $8/4 = 2$.
 
+:::note
+![cosets]
+The eight symmetries, where $r$ is a quarter turn. The four in the left box commute with $s$. The four in the right box, a left coset of them, turn $s$ into the other reflection $r^2s$.
+:::
+
 :::atom grp.cosets.class-size-is-index | As many conjugates as cosets
 Let $x$ be an element of a group $G$. The map
 
@@ -51,13 +62,15 @@ Let $G$ act on itself by $g \cdot y = gyg^{-1}$. This is an action, since $g(hyh
 
 If $G$ is finite, the size of the class times the size of the centraliser is $|G|$. So each of the two numbers gives the other.
 
-Here is how one uses this. In $S_n$ the conjugate $g\,(a\ b \ldots)\,g^{-1}$ of a cycle is the cycle $(g(a)\ g(b) \ldots)$: one replaces each entry by its image under $g$. So two permutations are conjugate in $S_n$ exactly when their cycles have the same lengths.
+Here is how one uses this. In $S_n$, the group of all permutations of $1, \ldots, n$, the conjugate $g\,(a\ b \ldots)\,g^{-1}$ of a cycle is the cycle $(g(a)\ g(b) \ldots)$: one replaces each entry by its image under $g$. So conjugate permutations have cycles of the same lengths. Conversely, if two permutations have cycles of the same lengths, write the cycles of the one under those of the other, together with the points that stay, and let $g$ carry each entry to the one below it. So two permutations are conjugate in $S_n$ exactly when their cycles have the same lengths.
 
 :::pause
 How many elements of $S_4$ commute with $(1\,2)(3\,4)$?
 +++
 The conjugates of $(1\,2)(3\,4)$ are the products of two disjoint transpositions. There are three. So $24/3 = 8$ elements commute with it.
 :::
+
+::drills class-and-centraliser
 
 The size of a class divides the order of a finite group. This is a strong condition. For instance, the group $A_4$ has twelve elements, and eight of them are three-cycles. In $S_4$ these eight form one class.
 
@@ -98,7 +111,9 @@ Let $H$ be a subgroup of a group $G$. The map $g\,N_G(H) \mapsto gHg^{-1}$ is a 
 
 The reason is the same: $G$ acts on its subgroups by conjugation, and $N_G(H)$ is the stabiliser of $H$. As $H \le N_G(H) \le G$, the index of $H$ is the product $[G : N_G(H)]\,[N_G(H) : H]$.
 
-So $H$ has at most $[G : H]$ conjugates. A large subgroup has few of them.
+So $H$ has at most $[G : H]$ conjugates, if this index is finite. A large subgroup has few of them.
+
+::drills normaliser
 
 :::pause
 Let $G$ be finite with $|G| = 60$, and let $H$ be a subgroup with $12$ elements. Can the conjugates of $H$ together contain all $60$ elements?
@@ -118,6 +133,12 @@ So it is only [the one common element][^petals] that decides. If the conjugates 
 
 [^petals]: ![petals]
   Conjugates of a subgroup $H$ of a finite group $G$. All of them contain $e$, and two of them may have even more in common.
+
+:::recall guess
+What did you expect, and what did you want to count?
+:::
+
+::drills union
 
 ## Without fixed points
 
@@ -147,6 +168,8 @@ What has this to do with conjugates? Let $H$ be the stabiliser of a point $x$. T
 And one can go back too: each subgroup $H$ is the stabiliser of a point in a transitive action, namely of the coset $H$ among the left cosets of $H$.
 
 So we have two proofs of one fact. The first counts elements of subgroups and uses that $e$ is common to all. The second takes an average and uses that $e$ fixes too much. In both, the identity uses up more than its share: it is counted once for every conjugate, or for every point.
+
+::drills moves-everything
 
 ## Why the ball is different
 
@@ -180,6 +203,18 @@ This can happen only if the index is infinite. It is not enough that the group i
 - In a finite group, a small class means a large centraliser, and the other way round.
 - If several finite sets share an element, their union has fewer elements than their sizes add up to.
 - If the average of some of the numbers $0, 1, 2, \ldots$ is $1$ and one of them is larger, some other one is $0$.
+
+:::write whole-proof proof | Too few, with nothing in front of you
+Let $H$ be a subgroup of a finite group $G$ with $H \neq G$. Prove that some element of $G$ lies in no conjugate $gHg^{-1}$. Say where you use that $G$ is finite.
++++ hint
+How many conjugates are there at most? Which element do they all contain?
++++
+If $g' = gh$ with $h$ in $H$, then $g'Hg'^{-1} = ghHh^{-1}g^{-1} = gHg^{-1}$. So the conjugate depends only on the left coset $gH$, and there are at most $[G : H]$ conjugates.
+
+Each has $|H|$ elements, and one of them is $e$. So together they have at most $[G : H](|H| - 1) + 1 = |G| - [G : H] + 1$ elements. As $H \neq G$, the index is at least $2$, and this number is smaller than $|G|$.
+
+That $G$ is finite was used in the last step. Only for finite numbers is $|G| - [G : H] + 1$ smaller than $|G|$.
+:::
 
 ## Problems
 

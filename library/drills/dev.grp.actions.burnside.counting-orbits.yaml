@@ -1,0 +1,203 @@
+owner: dev.grp.actions.burnside.counting-orbits
+piles:
+- name: the-grid
+  title: Fill in the grid
+  show: 1
+  place: after the definition of the grid
+  note: '*Two ways to read one mark.* In a row the element is given, and you look for points. In a column the point is given,
+    and you look for elements. Count both, and compare the two totals.'
+  items:
+  - check: dev.grp.actions.burnside.counting-orbits.check-02
+    marks:
+      purpose: fill-a-grid-of-fixed-points
+      needs: []
+      world: permutations
+      load: 2
+- name: one-orbit
+  title: A column and an orbit
+  show: 1
+  place: after the sum over one orbit
+  note: '*Begin with one point.* The size of its orbit tells how many elements leave it alone. Then ask how this changes
+    from one point of the orbit to the next.'
+  items:
+  - id: dev.grp.actions.burnside.counting-orbits/weigh-an-orbit
+    marks:
+      purpose: sum-over-an-orbit
+      capability: apply
+      about:
+      - grp.actions.sum-of-stabilisers-on-an-orbit
+      needs: []
+      world: any
+      load: 2
+      belief: A larger orbit contributes more.
+    form: numbers
+    question: A group with $12$ elements acts on a finite set. For a point $x$ let $|G_x|$ be the number of elements that
+      leave $x$ alone. Find these numbers.
+    rows:
+    - $|G_x|$ for a point $x$ in an orbit with $4$ points
+    - the sum of $|G_x|$ over all points $x$ of this orbit
+    - the sum of $|G_x|$ over an orbit with $6$ points
+    - the sum of $|G_x|$ over the whole set, if there are $5$ orbits
+    answer:
+    - 3
+    - 12
+    - 12
+    - 60
+    explanation: The number $|G_x|$ is $12$ divided by the size of the orbit of $x$. In an orbit with $4$ points it is $3$
+      for every point, and the sum is $4 \cdot 3 = 12$. In an orbit with $6$ points it is $2$, and the sum is $6 \cdot 2
+      = 12$. So each orbit contributes $12$, whatever its size, and five orbits contribute $60$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/CountingOrbits.lean
+      declaration: Arche.Drills.Items.CountingOrbits.weigh_an_orbit
+      scope: 'For every group with 12 elements that acts on a finite set: 3 and 12 for an orbit with 4 points, 2 and 12
+        for one with 6 points, the sum 12 for an orbit of any size, and 60 for the whole set if there are 5 orbits. There
+        is such an action with 5 orbits, one of them with 4 points and one with 6.'
+- name: square
+  title: The colourings of a square
+  show: 1
+  place: at the beginning of the return to the square
+  note: '*Ask each turn, not each colouring.* When does a colouring look the same after a quarter turn? What must be equal,
+    and how many colours can then still be chosen freely?'
+  items:
+  - check: dev.grp.actions.burnside.counting-orbits.check-04
+    marks:
+      purpose: count-with-fixed-points
+      needs: []
+      world: square
+      load: 2
+- name: divide
+  title: Check the numbers
+  show: 2
+  place: after the case in between
+  note: '*What the numbers must obey.* Fixed points of different elements are not independent of each other. What $g$ leaves
+    alone, $g^2$ leaves alone as well. And what about $g$ and its inverse?'
+  items:
+  - id: dev.grp.actions.burnside.counting-orbits/exactly-when-to-divide
+    marks:
+      purpose: when-to-divide-by-the-group
+      capability: recognise
+      about:
+      - grp.actions.orbit-counting
+      needs: []
+      world: any
+      load: 2
+      belief: If the quotient is a whole number, it is the number of orbits.
+    form: choice
+    many: true
+    question: A finite group $G$ acts on a finite set $X$. Which of these conditions are necessary and sufficient for the
+      number of orbits to be $|X| / |G|$?
+    options:
+    - Only the identity leaves any point alone.
+    - $|G|$ divides $|X|$.
+    - Every point has the stabiliser $\lbrace e \rbrace$.
+    - Every orbit has $|G|$ points.
+    - All orbits have the same size.
+    notes:
+    - ''
+    - Colour the corners of a square with two colours, and let the four turns act.
+    - ''
+    - ''
+    - What if every element leaves every point alone?
+    answer:
+    - 0
+    - 2
+    - 3
+    explanation: The number of orbits is the average number of fixed points. The identity contributes $|X|$, so the average
+      is $|X| / |G|$ exactly when all other elements contribute $0$. This says that no stabiliser contains more than $e$,
+      or that every orbit has $|G|$ points. The four turns of a square act on the $16$ colourings of its corners in two
+      colours, and there are $6$ orbits, although $4$ divides $16$. If a group with two elements leaves both of two points
+      alone, the orbits are equally large, but there are two of them and not one.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/CountingOrbits.lean
+      declaration: Arche.Drills.Items.CountingOrbits.exactly_when_to_divide
+      scope: 'For every finite group and every finite set, also the empty one: options 0, 2 and 3 are each necessary and
+        sufficient; options 1 and 4 are necessary, and not sufficient. The counterexamples are those of the explanation,
+        the four turns of a square on 16 colourings with 6 orbits, and a group with two elements that leaves both of two
+        points alone.'
+  - id: dev.grp.actions.burnside.counting-orbits/possible-lists
+    marks:
+      purpose: possible-numbers-of-fixed-points
+      capability: apply
+      about:
+      - grp.actions.orbit-counting
+      needs: []
+      world: cyclic
+      load: 3
+      belief: It is enough that the sum can be divided by the order of the group.
+    form: choice
+    many: true
+    question: A group with the four elements $e, g, g^2, g^3$ acts on a finite set. Which lists can be the numbers of points
+      that $e, g, g^2, g^3$ leave alone, in this order?
+    options:
+    - $6, 0, 2, 0$
+    - $5, 1, 3, 1$
+    - $8, 3, 2, 3$
+    - $7, 1, 3, 1$
+    - $6, 2, 3, 1$
+    notes:
+    - ''
+    - What is the sum?
+    - Compare $g$ with $g^2$.
+    - ''
+    - Compare $g$ with $g^3$.
+    answer:
+    - 0
+    - 3
+    explanation: A quarter of the sum is the number of orbits. So the sum must be a multiple of $4$, and $5 + 1 + 3 + 1
+      = 10$ is not. Since $g^3$ is the inverse of $g$, it leaves the same points alone as $g$. This excludes $6, 2, 3, 1$.
+      What $g$ leaves alone, $g^2$ leaves alone too, and this excludes $8, 3, 2, 3$. The first list belongs to one orbit
+      with $4$ points and one with $2$. The fourth belongs to orbits with $4$, $2$ and $1$ points.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/CountingOrbits.lean
+      declaration: Arche.Drills.Items.CountingOrbits.possible_lists
+      scope: For every group with the four elements e, g, g², g³ and every finite set the lists 1, 2 and 4 are impossible,
+        with the reasons that the explanation gives. The lists 0 and 3 occur, for orbits with 4 and 2 points and for orbits
+        with 4, 2 and 1 points.
+- name: double-cosets
+  title: Count the parts
+  show: 1
+  place: after the formula for double cosets
+  note: '*Test the conjugates.* An element $h$ leaves $gK$ alone exactly if $g^{-1}hg$ lies in $K$. For permutations look
+    first at the lengths of the cycles, since these stay the same under conjugation.'
+  items:
+  - check: dev.grp.actions.burnside.counting-orbits.check-08
+    marks:
+      purpose: count-double-cosets
+      needs: []
+      world: S3
+      load: 3
+- name: without-finite
+  title: Without a finite group
+  show: 1
+  place: after the maps that are not a group
+  note: '*What does the formula see?* It asks only which points are left alone. So it cannot tell apart two elements that
+    move every point in the same way.'
+  items:
+  - id: dev.grp.actions.burnside.counting-orbits/an-infinite-group
+    marks:
+      purpose: replace-by-the-permutations
+      capability: recognise
+      about:
+      - grp.actions.orbit-counting
+      needs: []
+      world: any
+      load: 2
+      belief: For infinite groups nothing can be said about the number of orbits.
+    form: yesno
+    question: An infinite group $G$ acts on a finite set $X$. Is there always a finite group of permutations of $X$ that
+      has the same orbits?
+    answer: true
+    explanation: Each $g$ in $G$ permutes the points of $X$ in some way. The permutations that occur in this way form a
+      group, and it is finite, since a finite set has only finitely many permutations. It carries a point to the same points
+      as $G$ does. So one can count the orbits of $G$ by an average after all, taken over this finite group. For instance,
+      if an integer $n$ turns a square by $n$ quarter turns, only four different turns occur.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/CountingOrbits.lean
+      declaration: Arche.Drills.Items.CountingOrbits.an_infinite_group
+      scope: For every infinite group that acts on a finite set, the permutations by which its elements act form a finite
+        group with the same orbits, and the number of orbits is the average number of points that an element of this finite
+        group leaves alone. In the example the integers turn the corners of a square, and exactly four turns occur.

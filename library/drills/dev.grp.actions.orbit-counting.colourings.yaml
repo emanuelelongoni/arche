@@ -1,0 +1,285 @@
+owner: dev.grp.actions.orbit-counting.colourings
+piles:
+- name: cycles
+  title: Count the cycles
+  show: 1
+  place: after the count for one symmetry
+  note: '*Count the points that stay.* Cycle notation leaves out the points that do not move. But each of them is a cycle
+    too, and its colour can be chosen freely.'
+  items:
+  - id: dev.grp.actions.orbit-counting.colourings/unchanged-by-a-permutation
+    marks:
+      purpose: colourings-that-stay
+      capability: apply
+      about:
+      - grp.actions.colouring-count
+      needs: []
+      world: permutations
+      load: 2
+      belief: Only the cycles that are written count.
+    form: numbers
+    question: The points $1, 2, \ldots, 7$ are coloured, each with one of $3$ colours. How many colourings does each of
+      these permutations leave unchanged? Here $g = (1\,2\,3)(4\,5)$.
+    rows:
+    - $g$
+    - $g^2$
+    - $g^3$
+    - $(1\,2\,3\,4\,5\,6\,7)$
+    answer:
+    - 81
+    - 243
+    - 729
+    - 3
+    explanation: The cycles of $g$ are $(1\,2\,3)$, $(4\,5)$ and the single points $6$ and $7$. That makes $4$ cycles and
+      $3^4 = 81$ colourings. For $g^2 = (1\,3\,2)$ there are $5$ cycles, since $4$, $5$, $6$, $7$ stay, and for $g^3 = (4\,5)$
+      there are $6$. The cycle through all seven points leaves only the $3$ colourings in one colour unchanged.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/Colourings.lean
+      declaration: Arche.Drills.Items.Colourings.unchanged_by_a_permutation
+      scope: For every set of three colours, the four numbers of colourings that g, its square, its cube and the cycle through
+        all seven points leave unchanged, the numbers of cycles 4, 5, 6 and 1, and that the last one leaves exactly the
+        colourings in one colour unchanged. The points 1 to 7 are written 0 to 6.
+- name: necklaces
+  title: Turn the ring
+  show: 2
+  place: after the number for six beads
+  note: '*Common divisors decide.* After $m$ turns by $j$ places a bead is back at its place exactly if $mj$ is a multiple
+    of the number $n$ of beads. So look at what $j$ and $n$ have in common, not at the size of $j$.'
+  items:
+  - id: dev.grp.actions.orbit-counting.colourings/cycles-of-a-turn
+    marks:
+      purpose: cycles-of-a-turn
+      capability: apply
+      about:
+      - grp.actions.necklace-count
+      needs: []
+      world: Z/n
+      load: 1
+      belief: A turn by $j$ places has $j$ cycles.
+    form: numbers
+    question: Ten beads lie on a ring. How many cycles has the turn by the number of places given?
+    rows:
+    - $3$
+    - $4$
+    - $5$
+    - $0$
+    answer:
+    - 1
+    - 2
+    - 5
+    - 10
+    explanation: The turn by $3$ places comes to every bead before it returns, since $3$ and $10$ have no common divisor
+      except $1$. The turn by $4$ places visits $0, 4, 8, 2, 6$ and returns, so its cycles have $5$ beads and there are
+      $2$ of them. The turn by $5$ places exchanges opposite beads. The turn by $0$ places leaves every bead where it is.
+      In general the number of cycles of the turn by $j$ places is the greatest common divisor of $j$ and $10$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/Colourings.lean
+      declaration: Arche.Drills.Items.Colourings.cycles_of_a_turn
+      scope: 'The four numbers of cycles for ten beads, the way 0, 4, 8, 2, 6 of the turn by 4 places, and the general rule:
+        on a ring with n beads the turn by j places has gcd(n, j) cycles, each with n / gcd(n, j) beads.'
+  - id: dev.grp.actions.orbit-counting.colourings/count-necklaces
+    marks:
+      purpose: count-necklaces
+      capability: apply
+      about:
+      - grp.actions.necklace-count
+      needs: []
+      world: Z/n
+      load: 2
+      belief: One divides the number of colourings by the number of beads.
+    form: numbers
+    question: A *necklace* is a ring of beads, and each bead has one of the given colours. Not every colour has to be used.
+      Two necklaces are the same if one can be turned into the other, but a necklace may not be turned over. How many are
+      there?
+    rows:
+    - $4$ beads in $3$ colours
+    - $5$ beads in $3$ colours
+    - $9$ beads in $2$ colours
+    answer:
+    - 24
+    - 51
+    - 60
+    explanation: For four beads the turns by $0, 1, 2, 3$ places have $4, 1, 2, 1$ cycles, and $(81 + 3 + 9 + 3)/4 = 24$.
+      For five beads all turns except the one by $0$ places have one cycle, and $(243 + 4 \cdot 3)/5 = 51$. For nine beads
+      there are two turns with $3$ cycles and six with $1$, and $(512 + 2 \cdot 8 + 6 \cdot 2)/9 = 60$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/Colourings.lean
+      declaration: Arche.Drills.Items.Colourings.count_necklaces
+      scope: The three numbers of necklaces, for every set of three and every set of two colours, where not every colour
+        has to be used, and the numbers of cycles that the explanation gives. The necklaces are counted up to turning, not
+        turning over.
+- name: bracelets
+  title: Two kinds of axes
+  show: 1
+  place: after the table of necklaces and bracelets
+  note: '*Which beads lie on the axis?* Draw the ring and the line. The beads on the line are cycles by themselves, and
+    all others are exchanged in pairs.'
+  items:
+  - id: dev.grp.actions.orbit-counting.colourings/unchanged-by-a-reflection
+    marks:
+      purpose: colourings-that-a-reflection-leaves
+      capability: apply
+      about:
+      - grp.actions.bracelet-count
+      needs: []
+      world: D_n
+      load: 2
+      belief: All reflections of a ring leave equally many colourings unchanged.
+    form: numbers
+    question: The beads of a ring are black or white. How many colourings of the ring does the reflection leave unchanged?
+    rows:
+    - $8$ beads, the axis goes through two of them
+    - $8$ beads, the axis goes through none of them
+    - $7$ beads, the axis goes through one of them
+    answer:
+    - 32
+    - 16
+    - 16
+    explanation: With $8$ beads and an axis through two beads there are $2$ single beads and $3$ pairs, so $5$ cycles and
+      $2^5 = 32$ colourings. If the axis passes between the beads, there are $4$ pairs and $2^4 = 16$ colourings. With $7$
+      beads every axis goes through one bead. There are $3$ pairs, so $4$ cycles and $16$ colourings.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/Colourings.lean
+      declaration: Arche.Drills.Items.Colourings.unchanged_by_a_reflection
+      scope: For every reflection of a ring with 8 beads that leaves two beads or none where they are, and for every reflection
+        of a ring with 7 beads, the number of cycles and of colourings in two colours that stay unchanged. Every reflection
+        of the ring with 7 beads leaves exactly one bead where it is. That a bead lies on the axis is expressed by saying
+        that it stays.
+- name: solids
+  title: Another solid
+  show: 1
+  place: after the numbers for the cube
+  note: '*Hold it in your hand.* A regular tetrahedron has four faces, and opposite to each face is a corner. Sort its twelve
+    turns by their axes, and see for each what happens to the four faces.'
+  items:
+  - id: dev.grp.actions.orbit-counting.colourings/paint-a-tetrahedron
+    marks:
+      purpose: count-colourings-of-a-solid
+      capability: apply
+      about:
+      - grp.actions.colouring-count
+      needs: []
+      world: tetrahedron
+      load: 2
+      belief: A turn of higher order has fewer cycles.
+    form: numbers
+    question: 'A regular tetrahedron can be turned in $12$ ways: the identity, $8$ third turns about an axis through a corner
+      and the middle of the opposite face, and $3$ half turns about an axis through the middles of two opposite edges. Each
+      of its four faces gets one of the given colours, and not every colour has to be used. Find these numbers.'
+    rows:
+    - cycles of a third turn on the four faces
+    - cycles of a half turn on the four faces
+    - ways to paint the faces in $2$ colours, up to turning
+    - ways to paint the faces in $3$ colours, up to turning
+    answer:
+    - 2
+    - 2
+    - 5
+    - 15
+    explanation: A third turn leaves one face where it is and carries the other three round. A half turn exchanges the faces
+      in two pairs. So both kinds have $2$ cycles, and with $k$ colours there are $\frac{1}{12}(k^4 + 11k^2)$ kinds. For
+      $k = 2$ this is $60/12 = 5$, one for each number of faces, from $0$ to $4$, that have the first colour. For $k = 3$
+      it is $180/12 = 15$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/Colourings.lean
+      declaration: Arche.Drills.Items.Colourings.paint_a_tetrahedron
+      scope: The turns are the rotations of space that carry the regular tetrahedron to itself. It is proved that there
+        are 12, with 8 of order three and 3 of order two, that each of these has 2 cycles on the faces, and that there are
+        (k^4 + 11k^2)/12 ways to paint the faces in at most k colours up to turning, so 5 and 15. For two colours the kinds
+        correspond to the number of faces in one of the colours. The words for the axes in the question are not formalised.
+- name: plain-division
+  title: When one may simply divide
+  show: 1
+  place: after the count with different colours
+  note: '*Look at what is counted, not at the group.* One and the same symmetry can leave some colourings unchanged and
+    change others. The question is whether it leaves one of those unchanged that you want to count.'
+  items:
+  - id: dev.grp.actions.orbit-counting.colourings/division-is-enough
+    marks:
+      purpose: when-division-is-enough
+      capability: recognise
+      about:
+      - grp.actions.distinct-colourings
+      needs: []
+      world: several
+      load: 3
+      belief: One may divide only if all colours are different.
+    form: choice
+    many: true
+    question: For which of these counts, up to turning, is the number of kinds simply the number of colourings divided by
+      the number of turns, the identity included?
+    options:
+    - rings of six beads in six different colours, each used once
+    - rings of six beads, two black and four white
+    - cubes whose six faces have six different colours, each used once
+    - rings of seven beads, two black and five white
+    - rings of five beads, each black or white
+    notes:
+    - ''
+    - What if the black beads lie opposite to each other?
+    - ''
+    - ''
+    - What about the ring with five black beads?
+    answer:
+    - 0
+    - 2
+    - 3
+    explanation: 'This is so exactly when only the identity leaves any of the colourings in question unchanged. If all beads
+      have different colours, no other turn does: there are $720/6 = 120$ rings. The same holds for the cube: $720/24 =
+      30$. With seven beads a turn other than the identity has only one cycle, so it leaves only rings of one colour unchanged,
+      and there are $21/7 = 3$ rings with two black beads. But a ring of six beads with two opposite black ones looks the
+      same after half a turn, and so does a ring in one colour after every turn.'
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/Colourings.lean
+      declaration: Arche.Drills.Items.Colourings.division_is_enough
+      scope: 'For each of the five options, whether the number of kinds is the number of colourings divided by the number
+        of turns, with the 24 turns of the cube taken from the rotations of space. Also the general rule, for every finite
+        group acting on a finite set: one may divide exactly when only the identity leaves any of the colourings in question
+        unchanged. The numbers 120, 30 and 3 are proved too.'
+- name: inventory
+  title: Sort by the number of black beads
+  show: 1
+  place: after the four necklaces with three black beads
+  note: '*One factor for each cycle.* If a turn leaves the ring unchanged, each cycle of length $i$ is black as a whole
+    or white as a whole. So it adds $i$ black beads or none. For which turns can this give the right number?'
+  items:
+  - id: dev.grp.actions.orbit-counting.colourings/eight-beads-by-black
+    marks:
+      purpose: count-by-number-of-beads
+      capability: apply
+      about:
+      - grp.actions.polya-enumeration
+      needs: []
+      world: Z/n
+      load: 3
+      belief: The number of rings with $b$ black beads is the number of choices divided by the number of turns.
+    form: numbers
+    question: Eight beads lie on a ring, each black or white, and two rings are the same if one can be turned into the other.
+      How many rings are there with the number of black beads given?
+    rows:
+    - two
+    - three
+    - four
+    answer:
+    - 4
+    - 7
+    - 10
+    explanation: 'With two black beads there are $28$ colourings, and the turn by $4$ places leaves $4$ of them unchanged.
+      The others, except the identity, leave none unchanged, for their cycles have at least $4$ beads. So there are $(28
+      + 4)/8 = 4$. With three, no turn except the identity leaves one unchanged, since the cycles of each of the others
+      all have the same even length: $56/8 = 7$. With four, there are $70$ colourings. The turn by $4$ places has $4$ cycles
+      of length $2$, of which two are black, so it leaves $6$ unchanged. The turns by $2$ and $6$ places have $2$ cycles
+      of length $4$ and leave $2$ unchanged each. The turns with a single cycle leave none. This gives $(70 + 6 + 2 + 2)/8
+      = 10$.'
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/Colourings.lean
+      declaration: Arche.Drills.Items.Colourings.eight_beads_by_black
+      scope: The three numbers of rings up to turning, what each of the eight turns leaves unchanged for two, three and
+        four black beads, and that all cycles of a turn other than the identity have one and the same even length.

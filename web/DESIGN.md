@@ -6,7 +6,8 @@ What `web/` looks like and why. Written before the code, and corrected where bui
 
 | Page | What it is for |
 |---|---|
-| `/` | The page of the day, or the reader's own work, as they like. |
+| `/` | The page of the day, with what Archē is for a visitor, and with the next step and the way for somebody who studies here; or the reader's own work alone, as they like. |
+| `/about` | What Archē is, the same for everybody: what a visitor finds under the page of the day. |
 | `/day/<date>` | The page of a day that has been. |
 | `/map` | The crown: all of mathematics in the plan as one plant seen from above, from the seven questions down to a single reading. |
 | `/read/<development>` | One development, to be read like a chapter; or, while it is only gathered, its question and the atoms it will be built from. |
@@ -36,6 +37,16 @@ One thing to do, large, that opens a reading. A new one comes at midnight where 
 - **Midnight.** The server guesses the date from where a request comes from, and the browser puts it right. An open page turns by itself, unless somebody has touched it: then it offers to.
 
 **Focus.** A reader chooses what Archē opens with, at the foot of the front page: the page of the day, their own work first with the day's in one line below, or only their own work. The choice works without an account; with one it goes to all devices (`lib/study/door.ts`, the record `set:door`). With the first choice, one line under the picture leads back to where they were reading. The day never appears on a reading, nothing counts days seen or missed, and nobody is asked to sign in to see it. What was read last, and how far, is kept in this browser only (`lib/study/trail.ts`).
+
+## The front page for a visitor, and for somebody who studies here
+
+The picture of the day is the same for both. Below it the page answers a different question: "what is this?" or "what do I do now?".
+
+- **Who has begun.** Somebody with an account signed in, who has said something at `/next` or answered a question, or who has read three pages in this browser (`begun` in `lib/study/trail.ts`). Signing in alone does not divide the two, since everything works without it. A line in the head of the page decides before anything is drawn (`FIRST_LOOK`), so nothing jumps.
+- **A visitor sees the present**, not a promise (`components/Welcome.tsx`). One sentence on what this is and what the name means; then what can be used today, each shown by the thing itself: a question to answer on the spot, one theorem with its proofs side by side, what finds out where one stands, the desk. Subjects still to come have half a sentence. The numbers are counted at each build (`lib/welcome.ts`) and never written by hand. The page says that the texts are drafts written by AI (the owner, 25 December 2026). No praise from others, no pictures of people, no request to sign up before something has been read.
+- **Somebody who has begun** sees no advertisement (`components/days/Yours.tsx`): where they were reading, one next step with its reason and its time, and the way to what they chose, as a line of stations that ends in a golden fruit. The step is the one that `/next` proposes, never another. The picture is lower on a large screen, so that the step is seen without scrolling. Whoever has not said what they want is asked that, once, in this place.
+- **The way** is the path of `/next/path` (`lib/study/path.ts`), drawn from top to bottom, since the name of a station is often a whole question. Of its stations the front page shows the last one behind, where one is with its reason, the next two and the goal (`lib/study/near.ts`). Without a goal three are offered here, and one press chooses.
+- The choice of what Archē opens with (above, "Focus") is offered from the first page read.
 
 ## The crown
 

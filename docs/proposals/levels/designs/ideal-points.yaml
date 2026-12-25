@@ -42,6 +42,7 @@ readings:
   - id: when-are-ideals-points
     question: Can a space be found again in its ring of functions?
     role: spine
+    exists: dev.ring.points.functions.a-space-from-its-ring
     answer: >-
       In two cases its points are exactly the maximal ideals, for all functions from a finite set to a field, and for the continuous real functions on a closed bounded interval. In the first case an ideal is the set of functions that vanish on some set of points. In the second an ideal without a common zero contains a sum of squares that is positive
       everywhere, and compactness makes the sum finite. For all functions from an infinite set to a field there are maximal ideals that are not points.
@@ -53,7 +54,7 @@ readings:
       - find an ideal without a common zero when finiteness or compactness is missing
     needs:
       ideal-points/what-is-a-value: Maximal ideals as kernels of maps onto fields.
-      compact/how-local-facts-become-finite: From a cover by open sets finitely many suffice.
+      opens/when-there-enough-opens-tell: Compact sets. From a cover by open sets finitely many suffice.
     helps:
       split-ring/idempotent: The functions that are $1$ at one point and $0$ elsewhere.
     atoms: [ring.points.finite-functions, ring.points.continuous, ana.line.heine-borel, ring.maximal.above]
@@ -62,7 +63,7 @@ readings:
       refutes: [ring.points.false-only-points]
     leads:
       operator-algebras/when-algebra-come-from-functions: Gelfand's theorem finds a compact space in every commutative algebra of a certain kind. The case of the interval is the first instance.
-      compactness/how-ultraproduct-prove-again: The maximal ideals that are no points are the ultrafilters which are not given by one element.
+      compactness/how-ultraproduct-prove-again: In the ring of all sequences in a field, the maximal ideals that belong to no point correspond to the ultrafilters which are not given by one element.
       spectrum/what-open-sets-mean: The same idea for every commutative ring.
     note: >-
       Name the duality between spaces and rings of functions. Compactness is the statement of ana.line.heine-borel, that finitely many of the open sets that cover the interval suffice. A continuous map between spaces gives a ring homomorphism in the other direction, and this can be said in one sentence. Compactness is the passage from local to global, so say what is local here, one function for each point, and what is global, one

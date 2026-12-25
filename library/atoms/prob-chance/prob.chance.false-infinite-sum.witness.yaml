@@ -33,6 +33,9 @@ requires:
 - atom: ana.exchange.double-sum
   capability: apply
   reason: It says when the two sums may be exchanged, and here its hypothesis fails.
+- atom: prob.chance.discrete
+  capability: apply
+  reason: Expectations of finitely many variables can be added, and this settles the player with a limit.
 parts:
 - id: each-bet-is-fair
   title: Each bet is fair

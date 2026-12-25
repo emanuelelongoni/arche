@@ -91,8 +91,15 @@ requires:
   reason: An exponent killing a quotient generator also kills its lift because their orders agree.
 - atom: grp.products.internal-product-of-many
   capability: apply
-  reason: Uniqueness of the expression of the identity in the quotient forces every lifted factor into
-    the kernel.
+  reason: Uniqueness of the expression of the identity in the quotient forces every lifted factor into the kernel.
 - atom: grp.products.internal-direct-product
   capability: apply
   reason: The two subgroups cover the group and have trivial intersection.
+lean:
+  path: lean/Arche/Lessons/CertFour/AbFinite/MaximalOrderSplits.lean
+  declaration: Arche.Lessons.CertFour.AbFinite.MaximalOrderSplits.by_lifting_generators
+  scope: 'Same statement as for proof-extend-the-identity. Route of the atom: one strong induction on the order
+    proves together the splitting theorem and the existence of a decomposition into cyclic subgroups (the part of
+    the product theorem that is used); generators of A/⟨u⟩ are lifted to elements of the same order with the certified
+    part 2 of the lemma on roots, the products of their powers form X, which with ⟨u⟩ gives A and meets ⟨u⟩ trivially.
+    No structure theorem of Mathlib is used.'

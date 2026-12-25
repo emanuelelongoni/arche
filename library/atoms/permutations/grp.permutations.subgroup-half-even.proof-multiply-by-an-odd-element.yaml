@@ -14,14 +14,11 @@ source:
   last: 253
 cited_uses:
 - atom: grp.cosets.index-two-normal
-  citation: '[[grp.permutations.sign]], [[grp.permutations.alternating-group]] (that $A_n$ is a subgroup),
-    [[grp.cosets.index-two-normal]].'
+  citation: '[[grp.permutations.sign]], [[grp.permutations.alternating-group]] (that $A_n$ is a subgroup), [[grp.cosets.index-two-normal]].'
 - atom: grp.permutations.alternating-group
-  citation: '[[grp.permutations.sign]], [[grp.permutations.alternating-group]] (that $A_n$ is a subgroup),
-    [[grp.cosets.index-two-normal]].'
+  citation: '[[grp.permutations.sign]], [[grp.permutations.alternating-group]] (that $A_n$ is a subgroup), [[grp.cosets.index-two-normal]].'
 - atom: grp.permutations.sign
-  citation: '[[grp.permutations.sign]], [[grp.permutations.alternating-group]] (that $A_n$ is a subgroup),
-    [[grp.cosets.index-two-normal]].'
+  citation: '[[grp.permutations.sign]], [[grp.permutations.alternating-group]] (that $A_n$ is a subgroup), [[grp.cosets.index-two-normal]].'
 proves: grp.permutations.subgroup-half-even
 scope_review: reconciled
 references:
@@ -39,8 +36,16 @@ requires:
   reason: Describe the even part as the intersection with the alternating subgroup.
 - atom: grp.permutations.sign
   capability: apply
-  reason: Verify that multiplying by the fixed odd permutation or its inverse exchanges the even and odd
-    elements.
+  reason: Verify that multiplying by the fixed odd permutation or its inverse exchanges the even and odd elements.
 - atom: grp.cosets.index-two-normal
   capability: apply
   reason: Identify the subgroup as normal from its two cosets.
+lean:
+  path: lean/Arche/Lessons/CertFour/PermSign/AlternatingGroup.lean
+  declaration: Arche.Lessons.CertFour.PermSign.AlternatingGroup.halfEvenByMultiplication
+  scope: 'Statement for every subgroup H of Perm (Fin n): exactly one of ''H is in A_n'' and ''H has an odd element''
+    holds; in the second case twice the number of even elements is the order of H, H meet A_n is normal of index
+    2 in H, and for every odd h in H the odd elements of H are the coset h(H meet A_n). Proof as in the atom: for
+    an odd h in H the maps x -> hx and y -> h^-1 y exchange the even and the odd elements of H, so each set is half
+    of H; two cosets, so index 2 (Mathlib''s criterion index_eq_two_iff, with right multiplication by h), and index
+    2 gives normality (Mathlib''s theorem for the cited atom). The sign is Mathlib''s, identified with sgn.'

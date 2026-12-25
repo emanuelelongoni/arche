@@ -77,7 +77,7 @@ The polynomial $m$ gives $1\otimes m(a)=0$, and so do its multiples. A polynomia
 
 So over the new base nothing happens to the generator. It obeys the same equation as before. But the equation has come into a larger world, in which it may have factors. If no two of these have a common factor of positive degree, [the ring falls apart as the equation does][^crt].
 
-[^crt]: If $m=m_1\cdots m_r$ and any two of the factors are coprime, then $E[X]/(m)$ is the product of the rings $E[X]/(m_i)$: a polynomial is known modulo $m$ from its remainders modulo the $m_i$, and all lists of remainders occur. [When are many remainders independent?](/read/dev.ring.crt.family.many-ideals)
+[^crt]: If $m=m_1\cdots m_r$ and any two of the factors are coprime, then $E[X]/(m)$ is the product of the rings $E[X]/(m_i)$: a polynomial is known modulo $m$ from its remainders modulo the $m_i$, and all lists of remainders occur. [What do many coprime ideals give?](/read/dev.ring.crt.family.many-ideals)
 
 :::atom fld.symmetry.base-change | What becomes of a field when the base grows
 Let $m$ be the minimal polynomial of $a$ over $K$, and let $E$ be an extension of $K$. Then

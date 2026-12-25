@@ -16,14 +16,11 @@ source:
   last: 199
 cited_uses:
 - atom: grp.abelian.finite-subgroup-of-field-cyclic
-  citation: '[[grp.linear.centraliser-of-elementary-matrices]], [[grp.cosets.centre]], and for statement
-    3 [[grp.abelian.finite-subgroup-of-field-cyclic]].'
+  citation: '[[grp.linear.centraliser-of-elementary-matrices]], [[grp.cosets.centre]], and for statement 3 [[grp.abelian.finite-subgroup-of-field-cyclic]].'
 - atom: grp.cosets.centre
-  citation: '[[grp.linear.centraliser-of-elementary-matrices]], [[grp.cosets.centre]], and for statement
-    3 [[grp.abelian.finite-subgroup-of-field-cyclic]].'
+  citation: '[[grp.linear.centraliser-of-elementary-matrices]], [[grp.cosets.centre]], and for statement 3 [[grp.abelian.finite-subgroup-of-field-cyclic]].'
 - atom: grp.linear.centraliser-of-elementary-matrices
-  citation: '[[grp.linear.centraliser-of-elementary-matrices]], [[grp.cosets.centre]], and for statement
-    3 [[grp.abelian.finite-subgroup-of-field-cyclic]].'
+  citation: '[[grp.linear.centraliser-of-elementary-matrices]], [[grp.cosets.centre]], and for statement 3 [[grp.abelian.finite-subgroup-of-field-cyclic]].'
 proves: grp.linear.centre-of-gl
 scope_review: reconciled
 references:
@@ -48,3 +45,14 @@ requires:
 - atom: grp.abelian.finite-subgroup-of-field-cyclic
   capability: apply
   reason: Write each nonzero finite-field scalar as a power of one generator to count roots.
+lean:
+  path: lean/Arche/Lessons/CertFour/LinBasics/Centre.lean
+  declaration: Arche.Lessons.CertFour.LinBasics.Centre.byTransvections
+  scope: 'For every field F and n >= 1. (1) A is in the centre of GL_n(F) exactly when A = aI with a in F^*, and
+    aI -> a is an isomorphism of the centre onto F^*. (2) The matrices in the centre of SL_n(F) are exactly the
+    aI with a^n = 1, and A in SL_n(F) is central there exactly when it is central in GL_n(F). (3) For F finite with
+    q elements the centre of SL_n(F) is cyclic of order gcd(n, q-1). As in the atom: a central matrix commutes with
+    the elementary transvections, so it is scalar by the cited lemma, taken from Mathlib (mem_range_scalar_of_commute_transvectionStruct);
+    then the determinant a^n decides, and the solutions of a^n = 1 are the powers of gamma^m, m = (q-1)/gcd(n, q-1),
+    for a generator gamma of F^*. That F^* is cyclic is Mathlib''s. Mathlib''s own theorems on these centres are
+    not used. n = 1 is not treated apart.'

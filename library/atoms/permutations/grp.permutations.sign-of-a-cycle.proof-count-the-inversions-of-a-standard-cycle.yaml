@@ -21,14 +21,14 @@ source:
   last: 353
 cited_uses:
 - atom: grp.permutations.conjugacy-is-cycle-type
-  citation: '[[grp.permutations.conjugacy-is-cycle-type]], [[grp.permutations.sign.proof-count-inversions]]
-    (for $\operatorname{sgn} = (-1)^{\mathrm{inv}}$), [[grp.permutations.sign]].'
+  citation: '[[grp.permutations.conjugacy-is-cycle-type]], [[grp.permutations.sign.proof-count-inversions]] (for
+    $\operatorname{sgn} = (-1)^{\mathrm{inv}}$), [[grp.permutations.sign]].'
 - atom: grp.permutations.sign
-  citation: '[[grp.permutations.conjugacy-is-cycle-type]], [[grp.permutations.sign.proof-count-inversions]]
-    (for $\operatorname{sgn} = (-1)^{\mathrm{inv}}$), [[grp.permutations.sign]].'
+  citation: '[[grp.permutations.conjugacy-is-cycle-type]], [[grp.permutations.sign.proof-count-inversions]] (for
+    $\operatorname{sgn} = (-1)^{\mathrm{inv}}$), [[grp.permutations.sign]].'
 - atom: grp.permutations.sign.proof-count-inversions
-  citation: '[[grp.permutations.conjugacy-is-cycle-type]], [[grp.permutations.sign.proof-count-inversions]]
-    (for $\operatorname{sgn} = (-1)^{\mathrm{inv}}$), [[grp.permutations.sign]].'
+  citation: '[[grp.permutations.conjugacy-is-cycle-type]], [[grp.permutations.sign.proof-count-inversions]] (for
+    $\operatorname{sgn} = (-1)^{\mathrm{inv}}$), [[grp.permutations.sign]].'
 proves: grp.permutations.sign-of-a-cycle
 scope_review: reconciled
 references:
@@ -38,8 +38,8 @@ references:
 - grp.permutations.sign.proof-count-inversions
 annotations:
   uses_note:
-  - '[[grp.permutations.conjugacy-is-cycle-type]], [[grp.permutations.sign.proof-count-inversions]] (for
-    $\operatorname{sgn} = (-1)^{\mathrm{inv}}$), [[grp.permutations.sign]].'
+  - '[[grp.permutations.conjugacy-is-cycle-type]], [[grp.permutations.sign.proof-count-inversions]] (for $\operatorname{sgn}
+    = (-1)^{\mathrm{inv}}$), [[grp.permutations.sign]].'
   packaging:
   - 'Direct: reduce to one representative of a conjugacy class.'
 requires:
@@ -55,3 +55,12 @@ requires:
 - atom: grp.permutations.adjacent-length-is-inversions
   capability: apply
   reason: Choose an adjacent-transposition factorisation of the same length as the inversion count.
+lean:
+  path: lean/Arche/Lessons/CertFour/PermSign/SignOfCycle.lean
+  declaration: Arche.Lessons.CertFour.PermSign.SignOfCycle.byInversions
+  scope: 'Statement: for every non-empty list l of distinct points of Fin n, the cycle l.formPerm (Mathlib''s (a_1
+    ... a_k)) has sgn = (-1)^(k-1), where sgn is defined by factorisations; it is even for k odd and odd for k even;
+    transpositions are odd and 3-cycles even. Proof: sgn is invariant under conjugation; the cycle is conjugate
+    to the standard cycle with row 2 3 ... k 1 k+1 ... n (Mathlib''s Fin.cycleRange, and conjugacy by cycle type);
+    the inversions of that row are exactly the k-1 pairs (i,k); the word of that many adjacent transpositions from
+    the certificate AdjacentLength. Mathlib''s sign of cycleRange or of a cycle is not used.'

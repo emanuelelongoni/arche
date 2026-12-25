@@ -31,3 +31,11 @@ requires:
 - atom: tech.polynomial-root-bound
   capability: apply
   reason: The root bound gives at most d solutions of the d-th power equation in the field.
+lean:
+  path: lean/Arche/Lessons/CertFour/AbFinite/FieldCyclic.lean
+  declaration: Arche.Lessons.CertFour.AbFinite.FieldCyclic.by_counting
+  scope: 'For a field F: every finite subgroup of the unit group is cyclic; if F is finite the unit group is cyclic;
+    and for every prime p the group (ZMod p)ˣ is cyclic of order p - 1. As in the atom, the elements with x^d =
+    1 are roots of X^d - 1, so at most d of them, and the counting criterion for cyclic groups, which the atom cites,
+    is Mathlib''s isCyclic_of_card_pow_eq_one_le. The root bound is Mathlib''s Polynomial.card_roots''. Mathlib''s
+    theorem on subgroups of the units of a domain is not used.'

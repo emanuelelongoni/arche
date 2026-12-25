@@ -396,3 +396,12 @@ ISLE = [(24, 30), (74, 30), (24, 80), (74, 80)]
 write("islands", 118, box(8, 12, 82, 36, "h", 18), box(8, 62, 82, 36, "h", 18), [dot("a" if x < 50 else "c", x, y) for x, y in ISLE],
       bow(ISLE[0], ISLE[1], 7, 9), bow(ISLE[1], ISLE[0], 7, 9), bow(ISLE[2], ISLE[3], 7, 9), bow(ISLE[3], ISLE[2], 7, 9), arrow((49, 46), (49, 64), 1, "x"),
       T(140, 60, "≃"), dot("a", 200, 30), dot("a", 200, 80), arrow((200, 30), (200, 80), 9, "x"))
+
+# ------------------------------------------------ What makes a solution the best one?
+reading("dev.cat.universal.unique.whole-euros")
+
+FAN = [(222, 26), (222, 80), (222, 134)]
+write("fan", 160, T(26, 85, it("A")), T(124, 85, it("F") + "(" + it("X") + ")"), arrow((26, 80), (106, 80), 10, "x"), T(72, 75, it("u")),
+      [T(x + 8, y + 5, it("F") + "(" + it("B") + sub(str(k + 1)) + ")") for k, (x, y) in enumerate(FAN)],
+      [arrow((144, 80 + (y - 80) * 0.12), (x - 8, y), 8, "l", dashed=True) for x, y in FAN],
+      arrow((26, 80), (206, 22), 14), arrow((26, 80), (206, 138), 14), T(104, 36, it("f") + sub("1")), T(104, 136, it("f") + sub("3")))

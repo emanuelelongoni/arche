@@ -31,10 +31,12 @@ piles:
       the first and the last are multiplied by $4$ too. The second is only multiplied by $2$, and the third does not change.
       The first and the last also obey the triangle inequality, because $|a|$, $|b|$ and $|a + b|$ do.
     lean:
-      status: open
+      status: certified
       path: lean/Arche/Drills/Items/NoDents.lean
       declaration: Arche.Drills.Items.NoDents.which_come_from_a_length
-      scope: To be written.
+      scope: The first and the last distance come from a norm, and the other two do not. All four are distances and are
+        the same everywhere. If (a, b) is multiplied by 4, the first and the last are multiplied by 4, the second by 2,
+        and the third does not change.
   - id: dev.ana.near.unit-ball.no-dents/carry-over
     marks: {purpose: length-of-a-shift, capability: apply, about: [ana.near.norm-metric], needs: [], world: plane, load: 1,
       belief: One must know the whole distance to know one value.}
@@ -51,10 +53,12 @@ piles:
     explanation: From $(5, 1)$ to $(5, 7)$ goes the shift $(0, 6)$, which is $6$ times $(0, 1)$. So its length is $18$.
       The shift $(1, 1)$ is $(1, 0) + (0, 1)$, so its length is at most $2 + 3$. For the norm $2|x| + 3|y|$ it is $5$.
     lean:
-      status: open
+      status: certified
       path: lean/Arche/Drills/Items/NoDents.lean
       declaration: Arche.Drills.Items.NoDents.carry_over
-      scope: To be written.
+      scope: For every distance of the plane that comes from a norm and has the two given values, the distance from (5,
+        1) to (5, 7) is 18. The largest value from (0, 0) to (1, 1) among all such distances is 5, and the norm 2|x| + 3|y|
+        takes it.
   - id: dev.ana.near.unit-ball.no-dents/half-the-way
     marks: {purpose: two-demands, capability: explain, about: [ana.near.norm-metric], needs: [], world: real line, load: 1,
       belief: 'If all places are equal, half the way has half the length.'}
@@ -66,16 +70,18 @@ piles:
       it does not change if both points are shifted. But $d(0, 1) = 1$ and $d(0, \tfrac12) = \tfrac1{\sqrt2}$, which is
       more than $\tfrac12$.
     lean:
-      status: open
+      status: certified
       path: lean/Arche/Drills/Items/NoDents.lean
       declaration: Arche.Drills.Items.NoDents.half_the_way
-      scope: To be written.
+      scope: A distance on the real line that does not change under shifts need not give half the distance to half the way.
+        The example of the explanation is proved to be such a distance, with the values 1 and 1/√2, and 1/√2 is more than
+        1/2.
 - name: ball
   title: Read the shape
   show: 3
   place: after "We only quote this"
-  note: '*Blow it up.* To find the length of a vector, ask how many times the ball must be enlarged from $0$ until its edge
-    passes through the tip of the vector.'
+  note: '*Blow it up.* To find the length of a vector, ask by which factor the ball must be enlarged or shrunk from $0$
+    until the tip of the vector lies on its edge.'
   items:
   - id: dev.ana.near.unit-ball.no-dents/read-the-length
     marks: {purpose: shape-gives-length, capability: apply, about: [ana.near.unit-ball], needs: [], world: plane, load: 1,
@@ -92,10 +98,12 @@ piles:
     explanation: In the diamond $\tfrac{|x|}2 + |y| \le 1$, and this is the norm. For $(2, 1)$ it is $1 + 1 = 2$. Indeed
       the diamond of twice the size has the corners $(4, 0)$ and $(0, 2)$, and $(2, 1)$ is the middle between them.
     lean:
-      status: open
+      status: certified
       path: lean/Arche/Drills/Items/NoDents.lean
       declaration: Arche.Drills.Items.NoDents.read_the_length
-      scope: To be written.
+      scope: There is a norm whose unit ball is the full diamond with these corners. Every such norm is |x|/2 + |y|, so
+        the lengths are 2 and 3. The diamond of twice the size consists of the vectors of length at most 2, has the corners
+        (±4, 0) and (0, ±2), and (2, 1) is the middle between two of them.
   - id: dev.ana.near.unit-ball.no-dents/which-is-a-ball
     marks: {purpose: shape-of-a-length, capability: recognise, about: [ana.near.unit-ball], needs: [], world: plane, load: 2,
       belief: Every convex set is the unit ball of a norm.}
@@ -120,10 +128,12 @@ piles:
       The strip contains all $(t, 0)$. So $(1, 0)$ would have at most the length $\tfrac1t$ for each $t > 0$, that is, the
       length $0$.
     lean:
-      status: open
+      status: certified
       path: lean/Arche/Drills/Items/NoDents.lean
       declaration: Arche.Drills.Items.NoDents.which_is_a_ball
-      scope: To be written.
+      scope: The first and the last set are the unit balls of the two norms that the explanation names. The moved disc and
+        the strip are not the unit ball of any norm. The points that the explanation uses are in or outside these sets as
+        it says.
   - id: dev.ana.near.unit-ball.no-dents/larger-ball
     marks: {purpose: compare-by-balls, capability: explain, about: [ana.near.unit-ball, ana.near.norm], needs: [], world: plane,
       load: 1, belief: The larger ball belongs to the larger length.}
@@ -132,18 +142,21 @@ piles:
       most $1$. Can there be a vector whose second length is greater than its first?
     answer: false
     explanation: Let $v \ne 0$ have the first length $a$. Then $\tfrac va$ has the first length $1$, so its second length
-      is at most $1$. So the second length of $v$ is at most $a$. The larger ball belongs to the smaller length.
+      is at most $1$. So the second length of $v$ is at most $a$. For $v = 0$ both are $0$. The larger ball belongs to the
+      smaller length.
     lean:
-      status: open
+      status: certified
       path: lean/Arche/Drills/Items/NoDents.lean
       declaration: Arche.Drills.Items.NoDents.larger_ball
-      scope: To be written.
+      scope: 'For any two norms on a real vector space, in particular on the plane: if every vector whose first length is
+        at most 1 has a second length of at most 1, then no vector has a second length greater than its first. Also the
+        converse, so the first ball lies in the second exactly if the second length is nowhere greater.'
 - name: compare
   title: Do they agree?
   show: 3
   place: after "for which length?"
-  note: '*Finite or not.* With finitely many coordinates two lengths agree about every limit, though one may be much larger
-    than the other. For functions, look for something high and thin.'
+  note: '*Finite or not.* Ask first whether finitely many coordinates are enough. If they are, look for the vectors at which
+    one length is as large as it can be, compared with the other.'
   items:
   - id: dev.ana.near.unit-ball.no-dents/best-constants
     marks: {purpose: compare-by-balls, capability: apply, about: [ana.near.finite-dimension, ana.near.eg-three-lengths],
@@ -161,10 +174,11 @@ piles:
     explanation: Each of the three numbers is at most $|v|_\infty$, so $|v|_1 \le 3|v|_\infty$, and for $(1, 1, 1)$ both
       sides are $3$. The largest of the three is at most their sum, and for $(1, 0, 0)$ both are $1$.
     lean:
-      status: open
+      status: certified
       path: lean/Arche/Drills/Items/NoDents.lean
       declaration: Arche.Drills.Items.NoDents.best_constants
-      scope: To be written.
+      scope: 3 is the smallest C and 1 the largest c, for all vectors with three real coordinates. The values at (1, 1,
+        1) and (1, 0, 0) are included.
   - id: dev.ana.near.unit-ball.no-dents/hundred-coordinates
     marks: {purpose: finite-means-one-nearness, capability: apply, about: [ana.near.finite-dimension], needs: [], world: many
         coordinates, load: 2, belief: In many dimensions two lengths can disagree about limits.}
@@ -173,19 +187,22 @@ piles:
       Can all $v_k$ have a second length of at least $1000$?
     answer: false
     explanation: There is a number $C$ such that the second length is at most $C$ times the first. So the second length
-      of $v_k$ is at most $\tfrac Ck$, and for $k > C$ it is less than $1$. But $C$ may be very large, so the first many
-      $v_k$ may well be that long.
+      of $v_k$ is at most $\tfrac Ck$, and for $k > C$ it is less than $1$. But $C$ may be very large, so a great many of
+      the first $v_k$ may well be that long.
     lean:
-      status: open
+      status: certified
       path: lean/Arche/Drills/Items/NoDents.lean
       declaration: Arche.Drills.Items.NoDents.hundred_coordinates
-      scope: To be written.
+      scope: For any two norms on R^100 and any vectors v_k with the first length 1/k, not all v_k have a second length
+        of at least 1000. There is a C as in the explanation, and for every such C the second length of v_k is at most C/k,
+        and less than 1 for k > C. For each K there are also two norms and such vectors for which the first K vectors have
+        a second length of at least 1000.
   - id: dev.ana.near.unit-ball.no-dents/high-and-thin
     marks: {purpose: for-which-length, capability: apply, about: [ana.near.false-one-nearness], needs: [], world: functions,
       load: 2, belief: What is large in one sense cannot be small in the other.}
     form: choice
-    question: Let $f_n(x) = \sqrt n\,x^n$ for $0 \le x \le 1$. What happens to the largest value of $f_n$ and to the area
-      under its graph as $n$ grows?
+    question: For $n \ge 1$ let $f_n(x) = \sqrt n\,x^n$ for $0 \le x \le 1$. What happens to the largest value of $f_n$
+      and to the area under its graph as $n$ grows?
     options:
     - Both go to $0$.
     - The largest value grows beyond every bound, and the area goes to $0$.
@@ -196,9 +213,10 @@ piles:
     - The area under $x^n$ is $\tfrac1{n + 1}$.
     answer: 1
     explanation: The largest value is $f_n(1) = \sqrt n$. The area is $\frac{\sqrt n}{n + 1}$, which is less than $\frac1{\sqrt
-      n}$. So for the area the functions go to $0$, while for the height they are not even bounded.
+      n}$. So the areas go to $0$, while the largest values are not even bounded.
     lean:
-      status: open
+      status: certified
       path: lean/Arche/Drills/Items/NoDents.lean
       declaration: Arche.Drills.Items.NoDents.high_and_thin
-      scope: To be written.
+      scope: The largest value of f_n is f_n(1) = √n and grows beyond every bound. The area is √n/(n + 1), less than 1/√n
+        for n ≥ 1, and goes to 0. So the other two options are wrong. The area under x^n is 1/(n + 1).

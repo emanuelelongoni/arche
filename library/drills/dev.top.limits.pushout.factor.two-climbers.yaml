@@ -12,9 +12,9 @@ piles:
         ways, load: 3, belief: 'If both ways begin and end at the same heights, the climb is possible.'}
     form: choice
     many: true
-    question: Two climbers walk on two ways, each made of straight pieces with the heights named. Each starts at the first
-      point of their way and wants to get to the last one. They may turn back as often as they like, but at every moment
-      both must be at the same height. In which cases can they do it?
+    question: Two climbers walk on two ways, each made of straight pieces. The heights at the ends of the pieces are named.
+      Each starts at the first point of their way and wants to get to the last one. They may turn back as often as they
+      like, but at every moment both must be at the same height. In which cases can they do it?
     options:
     - $0, 2, 1, 3$ and $0, 3$
     - $0, 3, 2, 4$ and $0, 2, 1, 4$
@@ -32,15 +32,18 @@ piles:
     - 1
     - 3
     explanation: In the first and the fourth case the second climber has a way that only goes up, and can go to every height
-      that the first one reaches. In the second case the first one goes back down while the second one crosses the dip at
-      height $1$, and later the second one goes back while the first one crosses the dip at height $2$. In the third case
-      the first one has to pass the height $0$, and the second one is never lower than $1$. In the last case the second
-      one has to pass the height $3$, and the first one is never higher than $2$.
+      that the first one reaches. In the second case the first one goes back down while the second one goes down into the
+      dip at height $1$, and later the second one goes back while the first one goes down into the dip at height $2$. In
+      the third case the first one has to pass the height $0$, and the second one is never lower than $1$. In the last case
+      the second one has to pass the height $3$, and the first one is never higher than $2$.
     lean:
-      status: open
+      status: certified
       path: lean/Arche/Drills/Items/TwoClimbers.lean
       declaration: Arche.Drills.Items.TwoClimbers.which_climbs
-      scope: To be written.
+      scope: 'For each of the five pairs of ways it is proved whether two continuous maps from [0,1] to the ways exist,
+        with the right beginnings and ends and with equal heights throughout: they do in the first, the second and the fourth
+        case, and not in the others. A way is the function on [0,n] that is linear between the named heights at 0, 1, ...,
+        n. The reasons of the explanation are proved as well, for the second case with a walk.'
 - name: matching
   title: Count the matching pairs
   show: 1
@@ -66,10 +69,10 @@ piles:
       odd. This makes $2 \cdot 3 + 2 \cdot 3$ pairs. In the second case the value $0$ is taken once on each side, and $1$
       and $4$ twice, so there are $1 + 4 + 4$ pairs. In the third case no value is common.
     lean:
-      status: open
+      status: certified
       path: lean/Arche/Drills/Items/TwoClimbers.lean
       declaration: Arche.Drills.Items.TwoClimbers.count_pairs
-      scope: To be written.
+      scope: The three numbers 12, 9 and 0 are computed, with the counts of the explanation.
 - name: gluing
   title: Along the seam
   show: 2
@@ -105,10 +108,12 @@ piles:
       in the second both are $1$ on the rim. In the third they are $1$ and $0$ at $(1, 0)$. In the fourth $x^2 = 1 - y^2$
       on the rim. In the last they are $0$ and $1$ on the rim.
     lean:
-      status: open
+      status: certified
       path: lean/Arche/Drills/Items/TwoClimbers.lean
       declaration: Arche.Drills.Items.TwoClimbers.two_halves
-      scope: To be written.
+      scope: 'For all continuous real functions a and b on the disc: together they are a continuous function on the glued
+        space if and only if they agree on the rim. All five options follow from this, with the values that the explanation
+        names.'
   - id: dev.top.limits.pushout.factor.two-climbers/count-glued
     marks: {purpose: classes-along-a-seam, capability: apply, about: [top.limits.pushout], needs: [], world: finite sets,
       load: 2, belief: Points of the same piece are never glued to each other.}
@@ -129,7 +134,8 @@ piles:
       $2$ become one point, and $3$ and $5$ remain. In the last case $1$, $4$, $2$ and $5$ form a chain, and only $3$ remains
       beside it.
     lean:
-      status: open
+      status: certified
       path: lean/Arche/Drills/Items/TwoClimbers.lean
       declaration: Arche.Drills.Items.TwoClimbers.count_glued
-      scope: To be written.
+      scope: The four numbers of classes 5, 4, 3 and 2 for the smallest equivalence relation that contains the named pairs.
+        In each case it is also proved which points are glued.

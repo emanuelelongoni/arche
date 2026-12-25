@@ -9,8 +9,18 @@
   lean:
     path: lean/Arche/Developments/TwoClimbers/Claim1.lean
     declaration: Arche.Developments.TwoClimbers.Claim1.certificate
-    scope: To be written.
-    status: open
+    scope: 'The whole claim. The functions f and g are proved to have the named values and to be linear between. The broken
+      line is given on [0,5], linear between the six named points; it lies in P, and with it (0,0) and (3,3) are joined
+      by a path in P, and two continuous maps from [0,1] with the required ends and equal heights exist. Proved as well:
+      the two turns of each climber and the heights at which they happen, as in the pause, and that no point of P with s
+      > 5/4 and t < 7/4 is joined to (0,0) in P. The general theorem on mountain climbing, which the page states without
+      proof, is not covered.'
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
 - id: m2
   place: '"The space of matching pairs"'
   claim: 'For continuous f: X -> Z, g: Y -> Z and P = {(x,y): f(x) = g(y)} as a part of the product: for continuous a: W
@@ -21,8 +31,15 @@
   lean:
     path: lean/Arche/Developments/TwoClimbers/Claim2.lean
     declaration: Arche.Developments.TwoClimbers.Claim2.certificate
-    scope: To be written.
-    status: open
+    scope: 'The whole claim: the first and the last sentence for all topological spaces, sets and maps. For the remainders,
+      0 to 3 and 0 to 5, it is proved which pairs belong to a common integer, that there are 12, and that the numbers 0
+      to 11 correspond to them one to one.'
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
 - id: m3
   place: '"Two discs" and its pause'
   claim: Two copies of the disc D side by side, with each rim point of the first glued to the same rim point of the second,
@@ -33,8 +50,15 @@
   lean:
     path: lean/Arche/Developments/TwoClimbers/Claim3.lean
     declaration: Arche.Developments.TwoClimbers.Claim3.certificate
-    scope: To be written.
-    status: open
+    scope: 'The whole claim, with the two formulas for the discs and the formula of the purse; the homeomorphisms are the
+      maps given by these formulas. Proved as well: the purse is also the result of gluing one point and the disc along
+      the circle.'
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
 - id: m4
   place: '"Gluing along a map"'
   claim: 'For continuous f: Z -> X, g: Z -> Y let Q be the quotient of the disjoint union of X and Y by the smallest equivalence
@@ -43,8 +67,14 @@
   lean:
     path: lean/Arche/Developments/TwoClimbers/Claim4.lean
     declaration: Arche.Developments.TwoClimbers.Claim4.certificate
-    scope: To be written.
-    status: open
+    scope: 'The whole claim, for all topological spaces and continuous maps. Proved as well: the relation is the smallest
+      one, and a set in the glued space is open exactly if the parts of X and of Y behind it are.'
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
 - id: m5
   place: The three problems
   claim: '(1) The matching pairs of f: X -> Z and the inclusion of a part A of Z are homeomorphic to f^-1(A) by (x,z) ->
@@ -56,5 +86,14 @@
   lean:
     path: lean/Arche/Developments/TwoClimbers/Claim5.lean
     declaration: Arche.Developments.TwoClimbers.Claim5.certificate
-    scope: To be written.
-    status: open
+    scope: The whole claim. (1) holds for all spaces, with the fibre over one point. (2) holds for every homeomorphism h
+      of the circle; H is the only map with H(rz) = r h(z), and each point other than the centre is rz with exactly one
+      r > 0 and one z. (3) holds for all spaces and parts that cover them. In the example the natural map is proved not
+      to be a homeomorphism. The continuity of H is derived from the compactness of [0,1] x S and not by the argument of
+      the page.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer

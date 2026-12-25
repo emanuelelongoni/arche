@@ -869,6 +869,8 @@ with Fig("strips", 128) as f:
     f.dot(65, 40, "a", 4); f.dot(65, 88, "a", 4)
     f.raw(f'<rect class="wash" x="140" y="46" width="{a}" height="26"/>')
     f.line(140, 46, 140 + a, 46, "l"); f.line(140, 72, 140 + a, 72, "l")
+    f.raw('<rect class="wash" x="178" y="46" width="30" height="26"/>')
+    f.path("M178 46V72M208 46V72", "l")
 
 # Some of the roads, and the points (1/n, 1/n).
 with Fig("ants", 200) as f:

@@ -18,7 +18,7 @@ Every open set has a price. It makes it easier to leave, and harder to arrive.
 
 When we build a new space, which open sets should we buy? We have answered this question four times, [with four different rules][^four]. Were they four different ideas?
 
-[^four]: For a part, the cuts of the old open sets with the part. For a product, the unions of rectangles that restrict finitely many coordinates. For a disjoint union, the sets whose part in each piece is open. For a glued space, the sets of classes with an open set of points behind them.
+[^four]: For a part, what each old open set has in common with the part. For a product, the unions of rectangles that restrict finitely many coordinates. For a disjoint union, the sets whose part in each piece is open. For a glued space, the sets of classes with an open set of points behind them.
 
 ## Known through instruments
 
@@ -27,7 +27,7 @@ Let us go slowly. We forget that the plane has a topology. It is only a set of p
 For every open set $U$ of the line, the set of all points with $x$ in $U$. These are [vertical strips][^strips], wide or narrow, and unions of such strips. If we buy these and nothing more, the instrument is continuous, and the price for the maps in is as low as it can be.
 
 [^strips]: ![strips]
-  With one instrument only vertical strips and their unions are open. With two, a strip of each kind is open, and so is the rectangle in which they meet.
+  With one instrument the two points lie in the same open sets, for only vertical strips and their unions are open. With two instruments, a strip of each kind is open, and so is the rectangle in which they meet.
 
 The space that we get is strange. The points $(0, 0)$ and $(0, 1)$ lie in the same open sets. That is honest. The instrument cannot tell them apart, so neither can the topology.
 
@@ -35,7 +35,7 @@ Now add a second instrument, which shows $y$. Then horizontal strips are open to
 
 In general let $X$ be a set, and let some functions $f_i$ from $X$ to spaces $Y_i$ be given, one for each $i$ in some index set. The sets $f_i^{-1}(U)$ with $U$ open in $Y_i$ have to be open. They do not always form a topology by themselves, but they [generate one][^generate].
 
-[^generate]: Take all intersections of finitely many of the given sets, and then all unions of these. This is the topology with the fewest open sets that contains the given ones. To see that a map into the space is continuous, it is enough to look at the given sets. [How few open sets does one have to name?](/read/dev.top.nearness.base-criterion.a-few-sets)
+[^generate]: Take all intersections of finitely many of the given sets, and then all unions of these. The whole set counts as the intersection of no sets. This topology is contained in every other one that contains the given sets. To see that a map into the space is continuous, it is enough to look at the given sets. [How few open sets does one have to name?](/read/dev.top.nearness.base-criterion.a-few-sets)
 
 One topology is called *coarser* than another on the same set if all its open sets are open in the other one too. The other one is then *finer*. A topology counts as coarser and as finer than itself.
 
@@ -47,7 +47,7 @@ Let $X$ be a set, and for each $i$ let $f_i$ be a function from $X$ to a space $
 3. It is the only topology on $X$ with the second property.
 :::
 
-The first statement is the way we found it. For the second, $h$ is continuous if and only if the sets $h^{-1}(f_i^{-1}(U))$ are open. This is the set of all $w$ for which $f_i(h(w))$ lies in $U$. So we have asked exactly whether every $f_i \circ h$ is continuous.
+The first statement is the way we found it. For the second, $h$ is continuous if and only if all sets $h^{-1}(f_i^{-1}(U))$ are open. Such a set consists of all $w$ for which $f_i(h(w))$ lies in $U$. So we have asked exactly whether every $f_i \circ h$ is continuous. The third statement will come later.
 
 In words: something moves in $X$. It moves continuously if and only if every instrument shows a continuous reading. If you have only the given instruments, you could not ask for more.
 
@@ -56,7 +56,7 @@ A part $A$ of a space has one instrument, the map that sends each point of $A$ t
 :::pause
 A set $X$ is given with no instrument at all. Which topology does it get, and what does the second statement say?
 +++
-Only the empty set and the whole are open. The second statement says that every function into $X$ is continuous, because there is no condition to check.
+Only the empty set and the whole are open. There is no condition, so we buy nothing. The second statement says that every function into $X$ is continuous, because there is no condition to check.
 :::
 
 ::drills instruments
@@ -66,7 +66,7 @@ Only the empty set and the whole are open. The second statement says that every 
 Now the plane is again only a set of points, and there are no instruments. Instead there are roads that lead into it: all [horizontal and all vertical lines][^ants]. Each road is a copy of the real line, and it comes with a map into the plane. Imagine ants that can move on these roads and nowhere else.
 
 [^ants]: ![ants]
-  Some of the roads, and the points $(\frac 1n, \frac 1n)$. No road contains more than one of these points.
+  Some of the roads, and the points $(\frac 1n, \frac 1n)$. No road contains more than one of these points. The full dot is $(0, 0)$.
 
 Which sets should be open? We want the roads to be continuous. So if a set $U$ is open, then its part on every road has to be an open set of this road. This time the roads set us a limit, for they are maps *in*, and every open set makes it harder to arrive. Within this limit we buy everything. A set is open for the ants if its part on every road is open.
 
@@ -78,15 +78,15 @@ Let $X$ be a set, and for each $j$ let $g_j$ be a function from a space $Y_j$ to
 3. No other topology on $X$ has the second property.
 :::
 
-The first statement is again the way we found it, since $g_j^{-1}$ carries unions to unions and intersections to intersections. For the second, let $V$ be open in $Z$. The set $k^{-1}(V)$ is open if and only if all sets $g_j^{-1}(k^{-1}(V))$ are open, and this is the set of all $y$ for which $k(g_j(y))$ lies in $V$.
+The sets form a topology, since $g_j^{-1}$ carries unions to unions and intersections to intersections. It is the finest one, since the roads allow no other open sets. For the second, let $V$ be open in $Z$. The set $k^{-1}(V)$ is open if and only if all sets $g_j^{-1}(k^{-1}(V))$ are open, and this is the set of all $y$ for which $k(g_j(y))$ lies in $V$.
 
 A disjoint union has a road for each piece. A glued space has one road, the map that sends each point to its class. In both cases the final topology is the one that we know.
 
 And the ants? Does their plane have the usual topology? Take away from the plane all the points $(\frac 1n, \frac 1n)$ for $n = 1, 2, 3, \dots$ What remains is not open in the usual sense, since the points come near to $(0, 0)$, which remains. But on each road at most one point is missing. So for the ants the set is open.
 
-The ants do not notice that the diagonal leads anywhere. The map $t \mapsto (t, t)$ from the line to their plane is not continuous, for the numbers $\frac 1n$ converge to $0$, and the points $(\frac 1n, \frac 1n)$ do not converge to $(0, 0)$. On the other hand a function like
+The ants do not notice that the diagonal leads anywhere. The map $t \mapsto (t, t)$ from the line to their plane is not continuous. The set that we have just found is open for them. But the numbers $t$ that are sent into it are all but $1, \frac 12, \frac 13, \dots$, and these do not form an open set of the line, since $0$ is one of them. On the other hand a function like
 
-$$k(x, y) = \frac{xy}{x^2 + y^2}, \qquad k(0, 0) = 0,$$
+$$k(x, y) = \frac{xy}{x^2 + y^2} \;\text{ for } (x, y) \ne (0, 0), \qquad k(0, 0) = 0,$$
 
 [is continuous for them][^separately]. On each single road it is continuous. In the usual plane it is not: on the diagonal it has the value $\frac 12$ everywhere but at the origin.
 
@@ -98,21 +98,21 @@ So the same set, known through its coordinates or through its roads, deserves tw
 
 ## The two answers side by side
 
-Put the two statements next to each other. *Maps out* are given, take the *coarsest* topology, and you can test *maps in*. *Maps in* are given, take the *finest* topology, and you can test *maps out*. If one turns all arrows round, each statement becomes the other. This is called *duality*, and it is one of the best labour-saving devices in mathematics.
+Put the two statements next to each other. *Maps out* are given, take the *coarsest* topology, and you can test *maps in*. *Maps in* are given, take the *finest* topology, and you can test *maps out*. If one turns all arrows round and exchanges coarsest and finest, each statement becomes the other. This is called *duality*. Often it finds the second proof for you when you have the first.
 
-Watch it at work in the proof that there is no other topology with the test. Suppose that a topology $\tau$ on $X$ passes the test for the instruments $f_i$, and let $\sigma$ be the initial topology.
+Watch it at work in the proof of the third statement. Suppose that a topology $\tau$ on $X$ *passes the test* for the instruments $f_i$, that is, that it has the second property, and let $\sigma$ be the initial topology.
 
-- The map $x \mapsto x$ from $X$ with $\tau$ to $X$ with $\tau$ is continuous. By the test for $\tau$, all $f_i$ are continuous for $\tau$. So $\tau$ is finer than $\sigma$, the coarsest topology of this kind.
+- The map $x \mapsto x$ from $X$ with $\tau$ to $X$ with $\tau$ is continuous. By the test for $\tau$, all $f_i$ are continuous for $\tau$, since $f_i$ is this map followed by $f_i$. So $\tau$ is finer than $\sigma$, the coarsest topology of this kind.
 - All $f_i$ are continuous for $\sigma$. By the test for $\tau$, the map $x \mapsto x$ from $X$ with $\sigma$ to $X$ with $\tau$ is continuous. So every set that is open for $\tau$ is open for $\sigma$.
 
-The space has been tested on itself. That is the whole trick, and [you may have seen it][^itself] with groups or with sets.
+Hence $\tau = \sigma$. The space has been tested on itself. That is the whole trick, and [you may have seen it][^itself] with groups or with sets.
 
-[^itself]: A product of groups is known by the maps into it, up to exactly one isomorphism. There too one puts the object itself into its own test. [What does a product know of its factors?](/read/dev.cat.products.comparison.known-by-arrows)
+[^itself]: A product of groups, with its two projections, is known by the maps into it: between two products of the same groups there is exactly one isomorphism that respects the projections. There too one puts the object itself into its own test. [What does a product know of its factors?](/read/dev.cat.products.comparison.known-by-arrows)
 
 :::pause
 Turn the arrows round. How does the proof go for roads $g_j$ and the final topology $\sigma$?
 +++
-Let $\tau$ pass the test for maps out. The map $x \mapsto x$ from $X$ with $\tau$ to itself is continuous, so by the test all $g_j$ are continuous for $\tau$. Hence $\tau$ is coarser than $\sigma$, the finest topology of this kind. All $g_j$ are continuous for $\sigma$. So by the test for $\tau$ the map $x \mapsto x$ from $X$ with $\tau$ to $X$ with $\sigma$ is continuous, and every set that is open for $\sigma$ is open for $\tau$.
+Let $\tau$ pass the test for maps out. The map $x \mapsto x$ from $X$ with $\tau$ to itself is continuous, so by the test all $g_j$ are continuous for $\tau$. Hence $\tau$ is coarser than $\sigma$, the finest topology of this kind. All $g_j$ are continuous for $\sigma$. So by the test for $\tau$ the map $x \mapsto x$ from $X$ with $\tau$ to $X$ with $\sigma$ is continuous, and every set that is open for $\sigma$ is open for $\tau$. Hence $\tau = \sigma$.
 :::
 
 In one place the mirror has a crack. The final topology was written down at once, but the initial one had to be *generated*. Why?
@@ -131,7 +131,7 @@ Those that belong to both do. If some sets belong to $\tau$ and to $\tau'$, then
 Those that belong to at least one need not. On the set $\lbrace 1, 2, 3 \rbrace$ let $\varnothing$, $\lbrace 1 \rbrace$ and the whole be open for $\tau$, and $\varnothing$, $\lbrace 2 \rbrace$ and the whole for $\tau'$. Then $\lbrace 1 \rbrace$ and $\lbrace 2 \rbrace$ belong to one of them each, but $\lbrace 1, 2 \rbrace$ belongs to neither.
 :::
 
-That is the crack. An intersection of topologies is a topology, and a union of topologies still has to be completed.
+That is the crack. An intersection of topologies is a topology, and a union of topologies in general has to be completed.
 
 :::atom top.built.lattice | The topologies on one set
 Let topologies $\tau_i$ on a set $X$ be given, one for each $i$ in some index set.
@@ -141,16 +141,16 @@ Let topologies $\tau_i$ on a set $X$ be given, one for each $i$ in some index se
 3. A function into $X$ is continuous for the topology in 2 if and only if it is continuous for every $\tau_i$.
 :::
 
-The first two statements say what we have just seen, for any number of topologies. The third one is the test for instruments: let the $i$-th instrument be the map $x \mapsto x$ from $X$ to $X$ with the topology $\tau_i$.
+The first two statements hold for any number of topologies. If a topology is coarser than all $\tau_i$, its sets are open for all of them. If it is finer than all $\tau_i$, it contains their open sets, and so everything that these generate. The third one is the test for instruments: let the $i$-th instrument be the map $x \mapsto x$ from $X$ to $X$ with the topology $\tau_i$.
 
-So the topologies on a set, ordered from coarse to fine, have a least upper bound and a greatest lower bound for each family. You know another order with this property, [the subgroups of a group][^subgroups]. There too the intersection is for free, and the union has to be completed.
+So the topologies on a set, ordered from coarse to fine, have a least upper bound and a greatest lower bound for each family. You know another order with this property, [the subgroups of a group][^subgroups]. There too the intersection is for free, and the union in general has to be completed.
 
 [^subgroups]: The intersection of subgroups is a subgroup. The union of two subgroups generates one, and it is itself a subgroup only if one of the two contains the other. [What does a set of elements generate?](/read/dev.grp.foundations.generated-subgroup.what-you-can-reach)
 
 ::drills lattice
 
 :::write whole-proof proof | The test for maps in
-Let $X$ be a set with functions $f_i : X \to Y_i$ to spaces $Y_i$, and give $X$ the initial topology. Prove that a function $h : W \to X$ from a space $W$ is continuous if and only if all $f_i \circ h$ are continuous. Prove that no other topology on $X$ has this property.
+Without looking back: let $X$ be a set with functions $f_i : X \to Y_i$ to spaces $Y_i$, and give $X$ the initial topology. Prove that a function $h : W \to X$ from a space $W$ is continuous if and only if all $f_i \circ h$ are continuous. Prove that no other topology on $X$ has this property.
 +++ hint
 Which sets of $X$ generate the topology? What are their inverse images under $h$?
 +++ hint
@@ -170,7 +170,7 @@ What would you take with you? Say it to yourself in a few words, and then compar
 - If a set comes with maps out of it, give it the coarsest topology that makes them continuous. Then these maps test the maps in.
 - If a set comes with maps into it, give it the finest topology that makes them continuous. Then these maps test the maps out.
 - To show that a test determines the topology, let the space take its own test.
-- An intersection of topologies on a set is a topology. A union has to be completed.
+- An intersection of topologies on a set is a topology. A union in general has to be completed.
 :::
 
 ## Problems
@@ -190,17 +190,17 @@ So both topologies pass the same test: $h$ is continuous if and only if the two 
 :::
 
 :::write ants proof | The plane of the ants
-Call a set of the plane *open for the ants* if its part on each horizontal and on each vertical line is open in this line. Show that each set that is open in the usual sense is open for the ants. Show that a sequence of points $(x_n, y_n)$ converges to $(0, 0)$ for the ants if and only if it converges in the usual sense and, from some $n$ on, all its points lie on the two axes.
+Call a set of the plane *open for the ants* if its part on each horizontal and on each vertical line is open in this line. Show that each set that is open in the usual sense is open for the ants. Show that a sequence of points $(x_n, y_n)$ converges to $(0, 0)$ for the ants if and only if it converges in the usual sense and, from some $n$ on, each of its points lies on at least one of the two axes.
 +++ hint
-If infinitely many of the points do not lie on the axes, choose some of them and take them away from the plane.
+If infinitely many of the points lie on neither axis, choose some of them and take them away from the plane.
 +++ hint
 How many of the chosen points can lie on one line?
 +++
 The maps $x \mapsto (x, c)$ and $y \mapsto (c, y)$ from the line to the usual plane are continuous. So the part of an open set on each road is open.
 
-Let the sequence converge for the ants. A disc around $(0, 0)$ is open in the usual sense, so it is open for the ants, and it contains all points of the sequence from some $n$ on. So the sequence converges in the usual sense. Suppose that infinitely many of its points do not lie on the axes. Their coordinates are not $0$ and converge to $0$. So we can choose such points one after the other, later and later in the sequence, so that both coordinates of each are smaller in absolute value than both coordinates of all points chosen before. Then each road contains at most one chosen point. So the plane without the chosen points is open for the ants. It contains $(0, 0)$, but infinitely many points of the sequence do not lie in it. This is a contradiction.
+Let the sequence converge for the ants. A disc around $(0, 0)$ is open in the usual sense, so it is open for the ants, and it contains all points of the sequence from some $n$ on. So the sequence converges in the usual sense. Suppose that infinitely many of its points lie on neither axis. Their coordinates are not $0$ and converge to $0$. So we can choose such points one after the other, later and later in the sequence, so that both coordinates of each are smaller in absolute value than both coordinates of all points chosen before. Then each road contains at most one chosen point. So the plane without the chosen points is open for the ants. It contains $(0, 0)$, but infinitely many points of the sequence do not lie in it. This is a contradiction.
 
-Conversely let the sequence converge in the usual sense, and let its points lie on the axes from some $n$ on. Let $U$ be open for the ants and contain $(0, 0)$. The parts of $U$ on the two axes are open. So there is an $r > 0$ such that $U$ contains all points of the axes that are nearer than $r$ to $(0, 0)$. From some $n$ on the points of the sequence are among these.
+Conversely let the sequence converge in the usual sense, and let each of its points lie on an axis from some $n$ on. Let $U$ be open for the ants and contain $(0, 0)$. The parts of $U$ on the two axes are open. So there is an $r > 0$ such that $U$ contains all points of the axes that are nearer than $r$ to $(0, 0)$. From some $n$ on the points of the sequence are among these.
 :::
 
 :::write forth-and-back proof | Forth and back
@@ -210,5 +210,5 @@ For the last part you need two inclusions. Which topologies make $f$ continuous?
 +++
 The function $f$ is continuous if and only if $f^{-1}(U)$ belongs to $\tau$ for every $U$ in $\sigma$. The sets $U$ with $f^{-1}(U)$ in $\tau$ are the sets of $f_* \tau$. So this says that $\sigma$ is contained in $f_* \tau$. And the topology $f^* \sigma$ consists of the sets $f^{-1}(U)$ with $U$ in $\sigma$. So it says also that $\tau$ contains $f^* \sigma$.
 
-Write $\sigma = f_* \tau$. The second statement holds for $\tau$ and $\sigma$, so the third one does: $\tau$ contains $f^* \sigma$. If a topology on $X$ has fewer open sets, then so has its final topology on $Y$. So $f_* \tau$ contains $f_* f^* \sigma$. On the other hand the third statement holds for the topology $f^* \sigma$ on $X$ and $\sigma$, so the second one does: $\sigma$ is contained in $f_* f^* \sigma$. The two inclusions together give $f_* f^* f_* \tau = f_* \tau$.
+Write $\sigma = f_* \tau$. The second statement holds for $\tau$ and $\sigma$, so the third one does: $\tau$ contains $f^* \sigma$. If one topology on $X$ is contained in another, then its final topology on $Y$ is contained in that of the other. So $f_* \tau$ contains $f_* f^* \sigma$. On the other hand the third statement holds for the topology $f^* \sigma$ on $X$ and $\sigma$, so the second one does: $\sigma$ is contained in $f_* f^* \sigma$. The two inclusions together give $f_* f^* f_* \tau = f_* \tau$.
 :::

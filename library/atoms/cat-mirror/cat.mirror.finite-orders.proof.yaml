@@ -1,0 +1,90 @@
+id: cat.mirror.finite-orders.proof
+kind: proof
+cluster: cat-mirror
+status: draft
+title: The smallest question that p answers with yes
+gist: For each point one takes the intersection of all lower sets which it accepts, and shows that this set is everything
+  below one point.
+body: |-
+  *The argument*
+
+  *Step 1.* If $u$ is monotone and $U$ is a lower set of $Q$, then $u^{-1}(U)$ is a lower set of $P$, and (a) holds. Let $p\le q$ and $u(q)\in U$. Then $u(p)\le u(q)$, so $u(p)\in U$. Inverse images under any function respect unions, intersections, the empty set and the whole set, and $x\in(v\circ u)^{-1}(W)$ means $u(x)\in v^{-1}(W)$.
+
+  *Step 2.* For $h$ as in (b) and each $p\in P$ there is exactly one $q\in Q$ such that for all $U\in D(Q)$ we have $p\in h(U)$ if and only if $q\in U$. Let $U_p$ be the intersection of all $U\in D(Q)$ with $p\in h(U)$. One of them is $Q$, and there are finitely many. Since $h$ respects intersections, $p\in h(U_p)$. So $U_p$ is the smallest lower set $U$ with $p\in h(U)$. If $p\in h(U)$ and $U\subseteq V$, then $h(U)=h(U\cap V)=h(U)\cap h(V)$, so $p\in h(V)$. Hence $p\in h(U)$ if and only if $U_p\subseteq U$. For $q\in Q$ let ${\downarrow}q=\{r:r\le q\}$. The set $U_p$ is the union of the finitely many ${\downarrow}q$ with $q\in U_p$. Since $h$ respects unions and $h(\varnothing)=\varnothing$, there is a $q\in U_p$ with $p\in h({\downarrow}q)$. So $U_p\subseteq{\downarrow}q\subseteq U_p$, and $U_p={\downarrow}q$. A lower set contains ${\downarrow}q$ exactly if it contains $q$. If $q'$ has the property too, then $q\in{\downarrow}q'$ and $q'\in{\downarrow}q$, so $q=q'$.
+
+  *Step 3.* With $u(p)=q$ from step 2 the map $u:P\to Q$ is monotone and $h=u^{-1}$. That $h(U)=u^{-1}(U)$ is the property of $u(p)$. If $p\le p'$, then $p'\in h({\downarrow}u(p'))$. This is a lower set, so it contains $p$, and $u(p)\in{\downarrow}u(p')$.
+
+  *Step 4.* If $u^{-1}=w^{-1}$ on $D(Q)$, then $u=w$. For each $p$ the element $u(p)$ lies in ${\downarrow}w(p)$ because $w(p)$ does, and also the other way round. So $u(p)=w(p)$ by antisymmetry. This proves (b).
+
+  *Step 5.* The irreducible elements of $D(Q)$ are the sets ${\downarrow}q$, and they are ordered like $Q$. The set ${\downarrow}q$ contains $q$, so it is not empty. If ${\downarrow}q=U\cup V$, then $q$ lies in $U$ or in $V$, and this lower set then contains ${\downarrow}q$ and is equal to it. Conversely let $E$ be irreducible. It is the union of the finitely many ${\downarrow}q$ with $q\in E$, and it is not empty. Take a number of these sets, as small as possible, whose union is $E$. If there were more than one, $E$ would be the union of one of them and of the union of the others, so $E$ would be one of these two, against the choice. So $E={\downarrow}q$ for some $q$. If ${\downarrow}q\subseteq{\downarrow}q'$, then $q\in{\downarrow}q'$, so $q\le q'$. The converse holds because $\le$ is transitive. In particular ${\downarrow}q={\downarrow}q'$ only for $q=q'$. This proves (c).
+
+  *Step 6.* The correspondence in (d) sends a map to its inverse image on lower sets. The lower sets of $n$ points in a row are the $n+1$ sets of the first $j$ points, $0\le j\le n$, and they form a row under inclusion. In a row the union of two sets is the larger one and the intersection the smaller one, so a map between such rows respects both exactly if it is monotone. So by (a) and (b) the monotone maps from $m$ points to $k+1$ points correspond to the monotone maps from a row of $k+2$ sets to a row of $m+1$ sets that send the first to the first and the last to the last. These are given by the values at the $k$ sets in the middle, which may be any monotone list in the row of $m+1$ sets. $\blacksquare$
+
+  *Remarks*
+
+  Part (d) can be seen on squared paper. A walk of $m$ steps to the right and $k$ steps up is known from the heights of its steps to the right, which are $m$ numbers from $0$ to $k$ that do not fall. It is also known from the positions of its steps up, which are $k$ numbers from $0$ to $m$ that do not fall.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: cat.mirror.finite-orders
+requires:
+- atom: cat.examples.monotone-maps
+  capability: apply
+  reason: The map found is shown to respect the order.
+parts:
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: If $u$ is monotone and $U$ is a lower set of $Q$, then $u^{-1}(U)$ is a lower set of $P$, and (a) holds.
+  title: Inverse images
+- id: s2
+  output: For $h$ as in (b) and each $p\in P$ there is exactly one $q\in Q$ such that for all $U\in D(Q)$ we have
+    $p\in h(U)$ if and only if $q\in U$.
+  title: The smallest accepted set
+- id: s3
+  output: With $u(p)=q$ from step 2 the map $u:P\to Q$ is monotone and $h=u^{-1}$.
+  title: The map u gives h
+  after:
+  - s2
+- id: s4
+  output: If $u^{-1}=w^{-1}$ on $D(Q)$, then $u=w$.
+  title: Only one map
+- id: s5
+  output: The irreducible elements of $D(Q)$ are the sets ${\downarrow}q$, and they are ordered like $Q$.
+  title: The order found again
+- id: s6
+  output: The correspondence in (d) sends a map to its inverse image on lower sets.
+  title: Points in a row
+  after:
+  - s1
+  - s3
+  - s4
+hypotheses:
+- hypothesis: $Q$ is finite.
+  used_in:
+  - s2
+  - s5
+- hypothesis: $h$ respects unions and intersections of two sets and the two extreme sets.
+  used_in:
+  - s2
+- hypothesis: The orders are antisymmetric.
+  used_in:
+  - s2
+  - s4
+  - s5
+- hypothesis: $P$ is finite.
+  used_in: []
+  note: The argument does not need it.
+lean:
+  path: lean/Arche/Lessons/Next/N6Mirror/FiniteOrders.lean
+  declaration: Arche.Lessons.Next.N6Mirror.FiniteOrders.finite_orders
+  scope: 'All four parts, by the steps of the prose: the inverse image on lower sets; for each p the intersection
+    of all accepted lower sets, shown to be everything below one point; monotonicity; uniqueness; for (c) the smallest
+    number of sets ↓q with union E, from which one is split off (these lemmas are in Irreducible.lean); and for
+    (d) the lower sets of a row as a row with one more point and the k values in the middle. Only Q is assumed finite,
+    and only in (b) and (c). Birkhoff''s representation theorem is not used. The remark on walks on squared paper
+    is not formalised.'

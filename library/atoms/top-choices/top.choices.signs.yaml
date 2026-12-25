@@ -1,0 +1,21 @@
+id: top.choices.signs
+kind: statement
+cluster: top-choices
+status: draft
+title: Of a real gluing function only the sign counts
+gist: Over a metric space the real line bundles are given by locally constant signs on the overlaps.
+body: |-
+  Let $X$ be a metric space, $\mathcal U$ a finite open cover, $\mathcal C^*$ the sheaf of continuous functions $U\to\mathbb R\setminus\{0\}$ with multiplication, and $\{\pm1\}_X$ the constant sheaf. The inclusion of the signs in $\mathcal C^*$ induces an isomorphism
+  $$\check H^1(\mathcal U,\{\pm1\}_X)\;\cong\;\check H^1(\mathcal U,\mathcal C^*).$$
+  So the isomorphism classes of real line bundles that have frames over all $U_i$ correspond to the elements of $\check H^1(\mathcal U,\{\pm1\}_X)$. In particular, if the group on the left has only one element, every such line bundle is trivial.
+source:
+  path: docs/proposals/levels/designs/sheaves.yaml
+  original: true
+references: []
+requires:
+- atom: top.sheaves.line-bundles
+  capability: read
+  reason: It defines line bundles and the sheaf of functions without zeros, and describes line bundles by cocycles.
+- atom: top.sheaves.eg-functions
+  capability: read
+  reason: The signs are a constant sheaf.

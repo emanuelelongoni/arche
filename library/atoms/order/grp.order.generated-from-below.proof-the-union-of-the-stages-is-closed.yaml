@@ -45,8 +45,7 @@ annotations:
 requires:
 - atom: grp.order.closure-operator
   capability: apply
-  reason: The union of the stages is closed and least among closed sets containing A, identifying it with
-    the closure.
+  reason: The union of the stages is closed and least among closed sets containing A, identifying it with the closure.
 - atom: grp.foundations.subgroup
   capability: apply
   reason: The group operations and identity give the finitary rules for a subgroup.
@@ -56,3 +55,9 @@ requires:
 - atom: grp.order.generated-equivalence-by-zigzags
   capability: apply
   reason: The equivalence rules generate exactly the pairs related by finite zigzags.
+lean:
+  path: lean/Arche/Lessons/GroupProofs/Order/GenerationByStages.lean
+  declaration: Arche.Lessons.GroupProofs.Order.GenerationByStages.generated_from_below
+  scope: 'Statements 1 to 3 for any set of finitary rules, the remark on operations and constants, and the three
+    instances: subgroups and normal subgroups with their descriptions by products, and equivalence relations with
+    zigzags. The proof follows the prose; the zigzags, which the atom proves elsewhere, are proved here directly.'

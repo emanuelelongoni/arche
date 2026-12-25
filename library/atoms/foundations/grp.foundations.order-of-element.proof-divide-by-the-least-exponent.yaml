@@ -36,9 +36,15 @@ annotations:
 requires:
 - atom: grp.foundations.laws-of-exponents
   capability: apply
-  reason: Convert a multiple of the order into a power of the identity, subtract an exponent multiple,
-    and invert a negative exponent.
+  reason: Convert a multiple of the order into a power of the identity, subtract an exponent multiple, and invert
+    a negative exponent.
 - atom: grp.foundations.order-of-element
   capability: recognise
-  reason: Use the least positive exponent that gives the identity, or its absence, as the definition of
-    order.
+  reason: Use the least positive exponent that gives the identity, or its absence, as the definition of order.
+lean:
+  path: lean/Arche/Lessons/GroupProofs/Foundations/OrdersOfPowersAndConjugates.lean
+  declaration: Arche.Lessons.GroupProofs.Foundations.OrdersOfPowersAndConjugates.exponent_criterion
+  scope: Both cases of the criterion for every integer exponent, in any group. Only the definition of the order
+    as the least positive exponent is taken from Mathlib; the division with remainder and the argument with k and
+    -k are carried out as in the prose. The closing remark on a second packaging through subgroups of the integers
+    is not formalised.

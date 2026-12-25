@@ -1,0 +1,26 @@
+id: ring.gcd.false-bezout.witness-circle
+kind: witness
+cluster: ring-circle
+status: draft
+title: Two functions that share only constants
+gist: Two functions on the circle with a common zero can have only constant common divisors, because one zero is
+  not enough for a function.
+body: |-
+  In the ring $T$ of real trigonometric polynomials [[ring.circle.ring]] take $f=\cos t$ and $g=\cos t+\sin t-1$. Both have degree $1$, so they are irreducible by [[ring.circle.degree]]. They are not proportional, since $g$ vanishes at $t=0$ and $f$ does not. So a common divisor is a constant other than $0$, and $f$ and $g$ are relatively prime.
+
+  But at $t=\frac\pi2$ both functions are $0$. So every $xf+yg$ with $x,y\in T$ vanishes there, and it is never $1$.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+refutes: ring.gcd.false-bezout
+requires:
+- atom: ring.circle.degree
+  capability: apply
+  reason: Elements of degree one are irreducible, and units are constants.
+- atom: ring.circle.ring
+  capability: read
+  reason: The functions are taken from this ring.
+- atom: ring.gcd.relative
+  capability: read
+  reason: Relatively prime means that all common divisors are units.

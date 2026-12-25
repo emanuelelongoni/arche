@@ -11,7 +11,7 @@ body: |-
 
   *Step 2.* The ring $K[X,X^{-1}]$ is the ring of fractions of $K[X]$ whose denominators are powers of $X$. A sum $\sum_{k=-n}^nc_kX^k$ is $X^{-n}$ times a polynomial. By [[ring.euclid.polynomials]] division with remainder is possible in $K[X]$, so it is a principal ideal domain by [[ring.euclid.generator]], and the first step applies.
 
-  *Step 3.* For $K=\mathbb C$ the prime elements are, up to units, the $X-a$ with $a\ne0$. By [[ana.complex.fundamental-algebra]] every element other than $0$ is a constant times a power of $X$ times a product of such factors, and constants and powers of $X$ are units. So a prime element is up to a unit one of them. The multiples of $X-a$ are the kernel of the evaluation at $a$, which has values in the field $\mathbb C$. So $X-a$ is prime. $\blacksquare$
+  *Step 3.* For $K=\mathbb C$ the prime elements are, up to units, the $X-a$ with $a\ne0$. By [[ana.complex.fundamental-algebra]] and [[ring.poly.remainder]] every element other than $0$ is a constant times a power of $X$ times a product of such factors, and constants and powers of $X$ are units. So a prime element is up to a unit one of them. The multiples of $X-a$ are the kernel of the evaluation at $a$, which has values in the field $\mathbb C$. So $X-a$ is prime. $\blacksquare$
 source:
   path: docs/commissions/next-designs/README.md
   original: true
@@ -32,7 +32,10 @@ requires:
   reason: Every ideal of polynomials over a field has one generator.
 - atom: ana.complex.fundamental-algebra
   capability: apply
-  reason: Complex polynomials split into linear factors.
+  reason: A complex polynomial that is not constant has a zero.
+- atom: ring.poly.remainder
+  capability: apply
+  reason: A zero of a polynomial can be split off.
 parts:
 - id: argument
   title: The argument

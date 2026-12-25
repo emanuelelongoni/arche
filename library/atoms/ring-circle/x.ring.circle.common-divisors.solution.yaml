@@ -1,0 +1,47 @@
+id: x.ring.circle.common-divisors.solution
+kind: solution
+cluster: ring-circle
+status: draft
+title: Two points, one point, three points
+gist: Counting common zeros on the circle decides each case.
+body: |-
+  *Answer*
+
+  (a) $d=\sin t=\frac12f+g$. (b) $d=1$, and it is not of the form $xf+yg$. (c) There is none.
+
+  *The argument*
+
+  A function of degree $1$ has two zeros, and one of degree $2$ has four, by [[ring.circle.zeros]]. In all three cases they lie on the circle.
+
+  *Step 1.* In (a) $\sin t$ is a greatest common divisor, and it is $\frac12f+g$. We have $\frac12\sin2t+\sin t\,(1-\cos t)=\sin t\cos t+\sin t-\sin t\cos t=\sin t$. Since $\sin t$ divides $f$ and $g$, and every common divisor divides $\frac12f+g$, it is a greatest common divisor.
+
+  *Step 2.* In (b) $1$ is a greatest common divisor, and it is not of the form $xf+yg$. The zeros of $f$ are $\frac\pi2,\frac{3\pi}2$, and those of $g$ are $0,\frac\pi2$. The only common zero is $\frac\pi2$, once. By [[ring.circle.gcd]] there is a greatest common divisor. It has an even number of zeros and only common ones, so it has none and is a constant. All $xf+yg$ vanish at $\frac\pi2$.
+
+  *Step 3.* In (c) there is no greatest common divisor. The zeros of $f$ are $0,\pi,0,0$, and those of $g$ are $0,0,\frac\pi2,\pi$. The common zeros are $0$ twice and $\pi$ once. Their number is $3$, and they are not all equal, so [[ring.circle.gcd]] applies. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+solves: x.ring.circle.common-divisors
+requires:
+- atom: ring.circle.gcd
+  capability: apply
+  reason: The number and the position of the common zeros on the circle decide.
+- atom: ring.circle.zeros
+  capability: apply
+  reason: A function of degree n has 2n zeros.
+parts:
+- id: answer
+  title: Answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: In (a) $\sin t$ is a greatest common divisor, and it is $\frac12f+g$.
+  title: Two common zeros
+- id: s2
+  output: In (b) $1$ is a greatest common divisor, and it is not of the form $xf+yg$.
+  title: One common zero
+- id: s3
+  output: In (c) there is no greatest common divisor.
+  title: Three common zeros

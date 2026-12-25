@@ -1,0 +1,29 @@
+id: x.ring.circle.common-divisors
+kind: problem
+cluster: ring-circle
+status: draft
+title: Three pairs of functions
+gist: One pair has a greatest common divisor that is a combination, one has only constants, and one has no greatest
+  common divisor.
+body: |-
+  In the ring of real trigonometric polynomials [[ring.circle.ring]], decide for each pair whether it has a greatest common divisor $d$. If it has, find $d$, and say whether $d=xf+yg$ with $x$ and $y$ in the ring.
+
+  (a) $f=\sin2t$ and $g=\sin t\,(1-\cos t)$
+
+  (b) $f=\cos t$ and $g=\cos t+\sin t-1$
+
+  (c) $f=\sin t\,(1-\cos t)$ and $g=(1-\cos t)(1+\cos t-\sin t)$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: ring.circle.ring
+  capability: read
+  reason: All functions are elements of this ring.
+exercises:
+- atom: ring.circle.gcd
+  capability: apply
+cue: named
+difficulty:
+- coordination

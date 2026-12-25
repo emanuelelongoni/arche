@@ -1,0 +1,50 @@
+id: ring.factors.pid-prime.proof-combination
+kind: proof
+cluster: ring-circle
+status: draft
+title: One is a combination
+gist: If an irreducible element does not divide a factor, it generates the whole ring together with it, and multiplying
+  by the other factor finishes the proof.
+body: |-
+  *The argument*
+
+  *Step 1.* Every prime element is irreducible. This holds in every integral domain [[ring.factors.prime-is-irreducible]].
+
+  *Step 2.* If $p$ is irreducible and does not divide $a$, there are $x,y\in R$ with $px+ay=1$. The set of all $px+ay$ is an ideal, so by [[ring.ideals.pid]] it is $(d)$ for some $d$. Then $p=de$ for some $e$, and one of $d$ and $e$ is a unit, as $p$ is irreducible. If $e$ were a unit, $d$ would be a multiple of $p$, and so would be $a$, which is a multiple of $d$. So $d$ is a unit, and $1\in(d)$.
+
+  *Step 3.* If $p$ is irreducible and divides $ab$ but not $a$, then it divides $b$. Multiply $px+ay=1$ by $b$. In $b=pbx+aby$ both terms are multiples of $p$. As $p$ is neither $0$ nor a unit, it is prime. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: ring.factors.pid-prime
+requires:
+- atom: ring.ideals.pid
+  capability: apply
+  reason: The ideal of two elements has one generator.
+- atom: ring.factors.prime-is-irreducible
+  capability: apply
+  reason: One of the two directions holds in every domain.
+- atom: ring.content.criteria
+  capability: apply
+  reason: Test both properties on products.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Every prime element is irreducible.
+  title: Primes are irreducible
+- id: s2
+  output: If $p$ is irreducible and does not divide $a$, there are $x,y\in R$ with $px+ay=1$.
+  title: A combination that is one
+- id: s3
+  output: If $p$ is irreducible and divides $ab$ but not $a$, then it divides $b$.
+  title: The other factor
+  after:
+  - s2
+hypotheses:
+- hypothesis: Every ideal of $R$ has a single generator.
+  used_in:
+  - s2
+  note: Only for ideals with two generators.

@@ -12,7 +12,7 @@ body: |-
 
   *Step 1.* For an ideal $I$ of $T$ the set $I+iI$ is an ideal of $A$, it is mapped to itself by $h\mapsto h^*$, and $(I+iI)\cap T=I$. The first two claims are clear from $A=T+iT$ and $(f+ig)^*=f-ig$. If $f+ig$ with $f,g\in I$ lies in $T$, then $g=0$, and $f\in I$. Conversely, if an ideal $H$ of $A$ is mapped to itself by $h\mapsto h^*$, then $H=I+iI$ for $I=H\cap T$, since the two parts $\frac12(h+h^*)$ and $\frac1{2i}(h-h^*)$ of $h\in H$ lie in $H$.
 
-  *Step 2.* Each ideal $H\ne0$ of $A$ consists of $0$ and the functions with at least the zeros of a finite list $D$, and $D$ is determined by $H$. In $A$ the factor $u$ is a unit, and by [[ring.localisation.pid]] $H$ has a generator $h$. Up to a unit it is a product of factors $u-a$ with $a\ne0$, and these $a$ form the list $D$. A product $gh$ has at least these zeros, and a function with at least these zeros is divisible by all the factors. The generator $h_D=\prod(u-a)$ has only the zeros $D$, so $D$ is determined.
+  *Step 2.* Each ideal $H\ne0$ of $A$ consists of $0$ and the functions with at least the zeros of a finite list $D$, and $D$ is determined by $H$. By [[ring.circle.degree]] sending $X$ to $u$ is an isomorphism from $\mathbb C[X,X^{-1}]$ to $A$. So $u$ is a unit, and by [[ring.localisation.pid]] $H$ has a generator $h$. Up to a unit it is a product of factors $u-a$ with $a\ne0$, and these $a$ form the list $D$. A product $gh$ has at least these zeros, and a function with at least these zeros is divisible by all the factors. The generator $h_D=\prod(u-a)$ has only the zeros $D$, so $D$ is determined.
 
   *Step 3.* The ideals of $T$ other than $0$ are exactly the $I_D$ for symmetric lists $D$, and different lists give different ideals. Since $(u-a)^*$ is a unit times $u-1/\bar a$, the ideal $h_DA$ is mapped to itself by $h\mapsto h^*$ if and only if $D$ is symmetric. In this case $h_DA\cap T=I_D$. So the claim follows from the first two steps: $I\mapsto I+iI$ is a bijection between the ideals of $T$ and the ideals of $A$ that are mapped to themselves.
 
@@ -27,6 +27,9 @@ source:
 references: []
 proves: ring.circle.ideals
 requires:
+- atom: ring.circle.degree
+  capability: apply
+  reason: A complex trigonometric polynomial determines its coefficients.
 - atom: ring.circle.zeros
   capability: apply
   reason: Principal ideals correspond to the lists of zeros of functions.

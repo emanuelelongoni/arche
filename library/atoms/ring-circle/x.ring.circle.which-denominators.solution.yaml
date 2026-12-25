@@ -1,0 +1,40 @@
+id: x.ring.circle.which-denominators.solution
+kind: solution
+cluster: ring-circle
+status: draft
+title: Zeros still come in pairs, and three is a unit
+gist: In the first ring the number of zeros on the circle is still even, and in the second a quotient with twenty-one
+  elements shrinks to seven.
+body: |-
+  *The argument*
+
+  *Step 1.* Let $q=2-\cos t$. In $T[1/q]$ the function $\sin t$ is irreducible. All its multiples vanish at $t=0$, since $q$ does not, so it is not a unit. Let $\sin t=\frac g{q^i}\cdot\frac h{q^j}$ with $g,h\in T$. Then $gh=q^{i+j}\sin t$. As $q$ has no zeros on the circle, $g$ and $h$ together have the zeros $0$ and $\pi$ there, each once. By [[ring.circle.zeros]] each of them has an even number of zeros on the circle. So one of them, say $g$, has none. All its zeros are zeros of $q^{i+j}$, with at most the same order, so $g$ divides $q^{i+j}$ in $T$. Hence $g$ is a unit in $T[1/q]$.
+
+  *Step 2.* In $T[1/q]$ the function $\sin t$ is not prime. It divides $2\cos t\sin t=(\cos t+\sin t-1)(\cos t+\sin t+1)$. A multiple of $\sin t$ in $T[1/q]$ vanishes at $0$ and at $\pi$, because $q$ does not. But the first factor is $-2$ at $\pi$, and the second is $2$ at $0$.
+
+  *Step 3.* If $3$ is a unit, $1+2w$ and $1-2w$ are prime, and $21$ has one factorisation. Let $R$ be the ring of the numbers $a+bw$. As $(1+2w)(1-2w)=21$, the number $a+bw$ is a multiple of $1+2w$ in $R$ exactly if $(a+bw)(1-2w)=(a+10b)+(b-2a)w$ is divisible by $21$, that is, if $21$ divides $b-2a$: then $a+10b=21a+10(b-2a)$ is divisible by $21$, too. So $\frac{a+bw}{3^k}$ is a multiple of $1+2w$ in $R[\frac13]$ exactly if $21$ divides $3^j(b-2a)$ for some $j$, that is, if $7$ divides $b-2a$. Modulo $7$ the number $3$ has the square $2$, and so has $-5$. So $\frac{a+bw}{3^k}\mapsto\frac{a+3b}{3^k}$ is a ring homomorphism from $R[\frac13]$ onto the field $\mathbb Z/7$. Because of $a+3b=3(b-2a)+7a$ it sends exactly the multiples of $1+2w$ to $0$. So the quotient by $1+2w$ is a field, and $1+2w$ is prime. Conjugation gives the same for $1-2w$. Now $3$ is a unit and $7=\frac13(1+2w)(1-2w)$, so both sides of $21=3\cdot7=(1+2w)(1-2w)$ consist of the same two primes. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+solves: x.ring.circle.which-denominators
+requires:
+- atom: ring.circle.zeros
+  capability: apply
+  reason: The number of zeros on the circle is even, and divisibility is a comparison of zeros.
+- atom: ring.quadratic.norm
+  capability: apply
+  reason: The numbers a+bw form an integral domain with a multiplicative norm.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Let $q=2-\cos t$.
+  title: The sine is irreducible
+- id: s2
+  output: In $T[1/q]$ the function $\sin t$ is not prime.
+  title: The sine is not prime
+- id: s3
+  output: If $3$ is a unit, $1+2w$ and $1-2w$ are prime, and $21$ has one factorisation.
+  title: Division by three

@@ -1,8 +1,8 @@
 title: Factoring in one way
 question: When is there only one way to factor, and what is missing when there are several?
 answer: >-
-  Factorisation is unique exactly if splitting always stops and every element that cannot be split is prime. One generator for every ideal is enough for both. Among the functions made of $\cos t$ and $\sin t$ splitting stops, but $\sin2t$ has three factorisations, and one can see what is missing. A function has an even
-  number of zeros on the circle, so there is none that vanishes once at a single point. If one takes ideals for these missing factors, factorisation is unique again. And if one cuts the circle at one point, it becomes unique for the functions themselves.
+  In a ring without zero divisors factorisation is unique exactly if splitting always stops and every element that cannot be split is prime. One generator for every ideal is enough for both. Among the functions made of $\cos t$ and $\sin t$ splitting stops, but $\sin2t$ has three factorisations, and one can see what is missing.
+  A function other than $0$ has an even number of zeros on the circle, counted with multiplicity, so there is none whose only zero there is one simple zero. If one takes ideals for these missing factors, factorisation is unique again. And if one cuts the circle at one point, it becomes unique for the functions themselves.
 belongs: >-
   A reading belongs if it asks why the factors of an element are determined, or what takes the place of a factor that does not exist. That polynomials inherit unique factorisation belongs with polynomials, the sums of two squares with the Gaussian integers, and the count of the classes of ideals with the ideals of number fields.
 readings:
@@ -19,7 +19,7 @@ readings:
       - say where it is used that a nonzero element can be cancelled
     needs:
       first-rings/square-one: Units, zero divisors, and what it means to cancel.
-      ideal-points/what-is-a-value: What an ideal is.
+      ring-actions/what-one-element-generates: Ideals, and the ideal of all multiples of one element.
     helps:
       division/why-one-factorisation: The integers have one factorisation. There the units are only $1$ and $-1$, so one hardly notices them.
     atoms: [ring.factors.domain-strong, ring.ideals.divides, ring.factors.proper]
@@ -37,15 +37,15 @@ readings:
     leads:
       unique-factorisation/what-prime-what-only-irreducible: Once units are out of the way, can two factorisations still be different?
     note: >-
-      The wrong turn is "if $a$ and $b$ divide each other, they differ by a unit", said of any ring. The proof cancels $a$, and the reader should look for a ring in which this fails. Three functions on an interval, which vanish in the middle, do it. Draw them.
+      The wrong turn is "if $a$ and $b$ divide each other, they differ by a unit", said of any commutative ring. The proof cancels a nonzero element, and the reader should look for a ring in which this fails. Two functions on an interval that vanish on its middle third do it, with a multiplier that changes sign there. Draw them. For the opening, show with $|a^2-2b^2|$ that $3\pm\sqrt2$ cannot be split.
 
   - id: what-prime-what-only-irreducible
     question: What is a prime, and what is only irreducible?
     role: spine
     answer: >-
-      An irreducible element cannot be split. A prime cannot divide a product without dividing a factor. In a domain every prime is irreducible, but $\sin t$ cannot be split and is not prime. So $\sin2t$ has three factorisations, and no two of their six factors are proportional.
+      Both words are used for elements that are neither $0$ nor units. An irreducible element cannot be split. A prime cannot divide a product without dividing a factor. In a domain every prime is irreducible, but $\sin t$ cannot be split and is not prime. One sees it from $\sin2t$, which has three factorisations with six different factors.
     opening: >-
-      $\sin2t=2\sin t\cos t$. It is also $(\cos t+\sin t-1)(\cos t+\sin t+1)$, and it is $(1+\cos t-\sin t)(1-\cos t+\sin t)$. Which of these is the real factorisation?
+      $\sin2t=2\sin t\cos t$. It is also $(\cos t+\sin t-1)(\cos t+\sin t+1)$, and it is $(1+\cos t-\sin t)(1-\cos t+\sin t)$. Is one of them the true one, and do the others only hide it?
     able:
       - prove by a degree that an element cannot be split
       - show that an element is not prime by a product that it divides
@@ -54,6 +54,8 @@ readings:
     needs:
       unique-factorisation/what-mean-one-element-divides: Factorisations are compared up to units.
       ideal-points/what-is-a-value: What a prime ideal is.
+    helps:
+      polynomial-choices/when-do-values-decide: A polynomial other than $0$ has only finitely many zeros. So a function made of $\cos t$ and $\sin t$ determines its coefficients.
     atoms: [ring.circle.degree, ring.factors.prime-is-irreducible, ring.factors.prime-ideal]
     shows:
       terms: [ring.circle.ring, ring.content.criteria]
@@ -64,21 +66,21 @@ readings:
       ring.divisibility.positive-factors: For whole numbers the two words mean the same. The page says so and links the proof.
       ring.factors.stable: Units do not matter for either word. A line.
       ring.factors.four-atoms: The same failure at the number $21$. It returns on the page about denominators.
-      ring.gcd.irreducible: A reformulation with common divisors, used nowhere here.
+      ring.gcd.irreducible: A test for one product, used behind the scenes where greatest common divisors exist.
     leads:
       ideal-points/what-is-a-value: Prime elements are the generators of those nonzero prime ideals that have a single generator.
       unique-factorisation/when-greatest-common-divisor-exist: Each of the six factors vanishes at two of four points. There the points become the factors.
-      conics/how-many-points-fix-conic: Four points of the plane and the three pairs of lines through them. On the circle the products of the two lines are proportional, because the equations of the pairs differ by a multiple of that of the circle.
+      conics/how-many-points-fix-conic: Four points of the plane and the three pairs of lines through them. On the circle the three products are proportional. The identity is $(x+y-1)(x+y+1)=2xy+(x^2+y^2-1)$, and the same for the third pair with the opposite sign.
     note: >-
-      The wrong turn is "it cannot be split, so it occurs in every factorisation". Test it on $\sin t$ and the second product, at $t=0$ and $t=\pi$. The proof that teaches most is the one on degrees, since three lines give everything. The picture is a square in the circle with its two diagonals and its two pairs of sides.
+      Say at once which functions are allowed, those that one can write with real numbers, $\cos t$, $\sin t$, addition and multiplication. The wrong turn is "it cannot be split, so it occurs in every factorisation". Test it on $\sin t$ and the second product, at $t=0$ and $t=\pi$. The proof that teaches most is the one on degrees, since three lines give everything. The picture is a square in the circle with its two diagonals and its two pairs of sides.
 
   - id: why-principal-ideal-domains-factorial
     question: Why does one generator for every ideal make factorisation unique?
     role: spine
     answer: >-
-      Two things are needed, and one generator gives both. Splitting stops, because in a growing chain of ideals the generator of the union already lies in one member. And an irreducible $p$ that does not divide $a$ gives $1=px+ay$. If $p$ divides $ab$, multiply this by $b$ to see that $p$ divides $b$.
+      In a domain two things are needed, and one generator gives both. Splitting stops, because in a growing chain of ideals the generator of the union already lies in one member. And an irreducible $p$ that does not divide $a$ gives $1=px+ay$. If $p$ divides $ab$, multiply this by $b$ to see that $p$ divides $b$.
     opening: >-
-      Allow complex numbers as coefficients and put $u=e^{it}$. Then all three factorisations of $\sin2t$ go on, and they end in the same four factors $u-1$, $u+1$, $u-i$, $u+i$, up to units. What do the complex functions have that the real ones have not?
+      Allow complex numbers as coefficients and put $u=e^{it}$. Then all three factorisations of $\sin2t$ go on, and they end in the same four factors $u-1$, $u+1$, $u-i$, $u+i$, up to units, where $u$ itself is a unit. What do the complex functions have that the real ones have not?
     able:
       - prove both halves, and say what each of them uses
       - derive unique factorisation in a ring by finding one generator for each ideal
@@ -88,98 +90,166 @@ readings:
       ideal-points/what-does-a-fraction-need: Rings of fractions, for the complex functions.
     helps:
       division/why-one-factorisation: The proof for the integers, which this one repeats with ideals.
+      polynomial-choices/when-do-values-decide: A zero of a polynomial can be split off as a factor. That a complex polynomial has a zero is quoted.
     atoms: [ring.factors.pid-chain, ring.factors.pid-prime, ring.factors.matching, ring.factors.pid-unique, ring.localisation.pid]
     shows:
       terms: [ring.ideals.pid, ring.content.unique, ring.factors.decomposition]
-      proofs: [ring.factors.pid-chain.proof, ring.factors.pid-prime.proof, ring.factors.matching.proof, ring.factors.pid-unique.proof, ring.localisation.pid.proof]
+      proofs: [ring.factors.pid-chain.proof, ring.factors.pid-prime.proof-combination, ring.factors.matching.proof, ring.factors.pid-unique.proof, ring.localisation.pid.proof]
     leaves:
-      ring.factors.principal-chain: The same with a condition on principal ideals only. A drill.
+      ring.factors.principal-chain: Conversely, unique factorisation makes growing chains of principal ideals stop. A drill.
       ring.factors.proper-divisors: The chain condition in the language of divisors.
       ring.factors.factor-criteria: Three descriptions of unique factorisation. The page proves the part that it needs and links the rest.
     leads:
       noetherian/what-finite-generation-give: Growing chains of ideals stop exactly if every ideal has finitely many generators. Here one generator is enough to see the reason.
-      unique-factorisation/how-division-with-remainder-make: How does one get a single generator?
+      unique-factorisation/how-division-with-remainder-make: How does one get a single generator, and is there more than one way?
+      unique-factorisation/when-greatest-common-divisor-exist: Back to the real functions, where something is missing.
     note: >-
-      The wrong turn is "split until nothing can be split, that is all". The real functions of the last page do stop, and it does not help. So write the two halves as two columns, what exists and what is unique, and let the reader put each argument in its column. The picture is the staircase $(60)\subset(12)\subset(4)\subset(2)$.
-
-  - id: how-division-with-remainder-make
-    question: Must one be able to divide in order to have one generator?
-    role: spine
-    answer: >-
-      No. With division a smallest nonzero element of an ideal generates it. But the proof needs less: if $a$ does not divide $b$, some $ax+by$ is not zero and smaller than $a$. A ring has this weaker property, for some notion of size, exactly if each ideal has one generator. The ring made of $1$ and $\theta=\frac12(1+\sqrt{-19})$ has it, although no notion of size at all makes division work there.
-    opening: >-
-      Divide $\theta=\frac12(1+\sqrt{-19})$ by $2$, among the numbers $a+b\theta$ with whole $a$ and $b$. Every remainder is larger than $2$. But $\theta(1-\theta)-2\cdot2=1$.
-    able:
-      - turn a division with remainder into a generator for each ideal
-      - show that one notion of size fails, and that all of them fail
-      - use a smaller combination where there is no smaller remainder
-    needs:
-      unique-factorisation/why-principal-ideal-domains-factorial: One generator gives unique factorisation. The converse direction here counts prime factors.
-    helps:
-      division/reached-from-two: Division with remainder for the integers, and what one reaches with it.
-      whole-numbers/which-numbers-are-whole: Why the half in $\theta$ is allowed.
-    atoms: [ring.euclid.generator, ring.euclid.almost-iff-principal, ring.euclid.nineteen, ring.euclid.side-minimum, ring.euclid.nineteen-obstruction, ring.euclid.nineteen-principal]
-    shows:
-      terms: [ring.euclid.norm, ring.euclid.almost, ring.euclid.side]
-      proofs: [ring.euclid.generator.proof, ring.euclid.almost-iff-principal.proof, ring.euclid.side-minimum.proof, ring.euclid.nineteen-obstruction.proof]
-    leaves:
-      ring.euclid.algorithm: Repeated division, known from the integers.
-      ring.euclid.classification: Quotient and remainder are determined only in fields and in polynomials over a field. A good problem.
-      ring.euclid.discretise: Other values for the size. A list of variations of the definition, and none of the pages needs it.
-      ring.euclid.repair: A size without the first condition can be improved. The same.
-    leads:
-      ideals/how-many-classes-ideals-there: The numbers $n^2+n+5$ are prime for $n=0,1,2,3$, and by [[nt.ideals.rabinowitsch]] this is equivalent to one generator for each ideal of the ring of $\theta$.
-      gaussian/which-quadratic-rings-allow-division: The discs around the grid points cover the plane for some rings of this kind and leave gaps for others.
-    note: >-
-      The wrong turn is "the size was badly chosen, take another". It is refuted by looking only at units: a smallest nonunit $z$ would leave no remainders but $0$, $1$ and $-1$. Let the reader divide $2$ and $\theta$ by such a $z$. The picture is the grid of the numbers $a+b\theta$ with the discs of radius $1$ around them. They leave gaps, and $\frac\theta2$ lies in one of them. The proof of ring.euclid.nineteen-principal has several cases and stands behind a fold; show the case of the opening.
+      The wrong turn is "split until nothing can be split, that is all". The real functions of the last page do stop, and it does not help. So write the two halves as two columns, what exists and what is unique, and let the reader put each argument in its column. The picture is the staircase $(60)\subset(12)\subset(4)\subset(2)$. For the complex functions show in three lines that a polynomial of least degree generates an ideal of $\mathbb C[X]$. The general form comes two pages later. The page can prove uniqueness by ring.factors.matching, which is shorter than the last step of ring.factors.pid-unique.proof.
 
   - id: when-greatest-common-divisor-exist
     question: When does a greatest common divisor exist?
     role: spine
     answer: >-
-      Always, if factorisation is unique: take each prime with the smaller exponent. For two functions made of $\cos t$ and $\sin t$ it exists exactly if their common zeros on the circle are even in number or lie at one point. What always exists is the ideal of all functions with these common zeros. The ideals factor uniquely, and their prime factors on the circle are its points.
+      Always, if factorisation is unique: take each prime with the smaller exponent. Two functions made of $\cos t$ and $\sin t$, neither of them $0$, have one exactly if the number of their common zeros on the circle is even or all these zeros are at one point. Common zeros are counted with the smaller multiplicity.
+      The reason is that a function other than $0$ has an even number of zeros on the circle.
     opening: >-
-      $\sin t\cos t$ and $\sin t\,(\cos t+\sin t-1)$ vanish together at three points of the circle, $0$, $\frac\pi2$ and $\pi$. A greatest common divisor would vanish exactly there. No function made of $\cos t$ and $\sin t$ does.
+      $\sin t$ divides both $\sin t\cos t$ and $\sin t\,(\cos t+\sin t-1)$. What is left, $\cos t$ and $\cos t+\sin t-1$, has only constant common divisors. So $\sin t$ should be the greatest common divisor. But $\cos t+\sin t-1$ also divides both, and it does not divide $\sin t$.
     able:
       - find a greatest common divisor from exponents, and show that two elements have none
-      - describe an ideal of this ring by a set of points, and multiply ideals by collecting points
+      - read off from its complex zeros whether a function is divisible by another
+      - explain why a function made of $\cos t$ and $\sin t$ cannot change its sign exactly once around the circle
       - distinguish a greatest common divisor from an element of the form $ax+by$
     needs:
-      unique-factorisation/why-principal-ideal-domains-factorial: Complex functions in $u$ and $u^{-1}$ have one generator for every ideal.
       unique-factorisation/what-prime-what-only-irreducible: The functions made of $\cos t$ and $\sin t$, and their degree.
+      unique-factorisation/why-principal-ideal-domains-factorial: Complex functions are products of a constant, a power of $u$ and factors $u-a$.
     helps:
-      whole-numbers/when-factors-are-ideals: The same way out for the number $21$. There the ideals cannot be drawn.
-    atoms: [ring.factors.exponent-gcd, ring.circle.zeros, ring.circle.ideals, ring.circle.gcd, ring.circle.primes]
+      division/reached-from-two: Greatest common divisors of whole numbers, and how to write them as combinations.
+    atoms: [ring.factors.exponent-gcd, ring.circle.zeros, ring.circle.gcd]
     shows:
       terms: [ring.gcd.extrema]
-      proofs: [ring.factors.exponent-gcd.proof, ring.circle.zeros.proof, ring.circle.ideals.proof, ring.circle.gcd.proof]
+      proofs: [ring.factors.exponent-gcd.proof, ring.circle.zeros.proof, ring.circle.gcd.proof]
+      examples: [ring.gcd.false-bezout.witness-circle]
       refutes: [ring.gcd.false-bezout]
     leaves:
-      ring.gcd.incompatible: Whenever four different irreducible elements satisfy $xy=zw$, the elements $xy$ and $xz$ have no greatest common divisor. The general form of the opening.
+      ring.gcd.incompatible: Whenever four irreducible elements of a domain, no two of which differ by a unit, satisfy $xy=zw$, the elements $xy$ and $xz$ have no greatest common divisor. The general form of the opening.
       ring.gcd.primality: If greatest common divisors exist, irreducible elements are prime. It returns with unique factorisation.
       ring.factors.exponent-lcm: Take the greater exponent. A drill.
-      ring.gcd.pid-gcd: If the ideal of both has one generator, this is the greatest common divisor. A line.
+      ring.gcd.pid-gcd: If the ideal of two elements has one generator, this is a greatest common divisor. The atom says it for principal ideal domains, and the argument holds in every domain.
       ring.factors.gcd-existence: The statement in words, with the proof by exponents.
     leads:
-      k0/when-vector-bundle-module: Sections of the Möbius strip change their sign once around the circle, as the functions with one zero at a given point would do. For continuous functions the theorem of Swan [[top.bundles.swan]] turns bundles into modules. For the ring here it is a likeness.
+      unique-factorisation/what-stands-for-missing-divisor: Three common zeros, and no function has exactly these. What stands for the missing divisor?
+      k0/when-vector-bundle-module: A section of the Möbius strip is a function that has the opposite value after one turn, so if its zeros are simple, their number is odd. The functions here have an even number. That the two belong together is said there for continuous functions, by the theorem of Swan [[top.bundles.swan]].
+    note: >-
+      The opening is the wrong turn, to collect common factors until none is left. There are three dead ends, $\sin t$, $\cos t+\sin t-1$ and $1+\cos t-\sin t$. First finish it by degrees alone: a common multiple of all three that divides both functions would have degree $2$ and be proportional to both. Then ask for the reason and go to complex zeros. The new device is $h^*$, the function
+      with the conjugate values on the circle: a function is real there exactly if $h^*=h$. Say this before any formula. Its first use is that zeros which do not lie on the circle come in pairs $a$, $1/\bar a$, as for $2-\cos t$ with $2\pm\sqrt3$. The picture is the circle with beads, and double zeros are double beads. The part of ring.circle.gcd that speaks of $xf+yg$ is proved on the next page, except for the example.
+      The problem x.ring.circle.common-divisors closes the page.
+
+  - id: what-stands-for-missing-divisor
+    question: What stands in the place of a missing divisor?
+    role: spine
+    answer: >-
+      The ideal of all combinations $xf+yg$. It consists of the functions that have all common zeros of $f$ and $g$, the complex ones included, with at least the smaller multiplicity. All ideals other than $0$ are of this kind, so an ideal is a collection of points, and multiplying ideals collects the points. In this way ideals factor uniquely.
+      One function generates an ideal exactly if the number of its points on the circle is even.
+    opening: >-
+      No function has $0$, $\frac\pi2$ and $\pi$ as its only zeros on the circle, each once. But all functions that vanish at these three points are easy to write down, with only two of them as a beginning. Is that as good as a divisor?
+    able:
+      - describe an ideal of this ring by points, and multiply and add ideals in this way
+      - decide whether an ideal has one generator, and give two otherwise
+      - explain why the product of two ideals without a single generator has one
+    needs:
+      unique-factorisation/when-greatest-common-divisor-exist: A function is known by its complex zeros, and those on the circle are even in number.
+      unique-factorisation/why-principal-ideal-domains-factorial: Every ideal of complex functions has one generator.
+      ideal-points/what-is-a-value: Prime ideals.
+      split-ring/many-ideals: The product of two ideals.
+    helps:
+      whole-numbers/when-factors-are-ideals: The same way out for the number $21$. There an ideal is a grid inside a grid and not a set of points of a curve.
+    atoms: [ring.circle.ideals, ring.circle.gcd, ring.circle.primes]
+    shows:
+      proofs: [ring.circle.ideals.proof]
+    leads:
       ideals/when-ideals-restore-factorisation: Which rings have unique factorisation for ideals.
       unique-factorisation/how-many-factors: The number of factors does not change here. Is this always so?
+      unique-factorisation/what-denominators-repair: Can one do without ideals?
     note: >-
-      The wrong turn is to collect common factors until there are none left. From $\sin t$, from $\cos t+\sin t-1$ and from $1+\cos t-\sin t$ one cannot go on, and none of them divides another. Then the missing factor can be named: one point. The proof on ideals passes through complex functions and back, and this is the step to explain slowly. The picture is the circle on which a function is a set of points, an even number of them. The proof of ring.circle.primes stands behind a fold, or is left to the reader. The problem x.ring.circle.two-generators closes the page.
+      The proof goes up to the complex functions and comes back, and this is what to explain slowly. Up: from $I$ make $I+iI$. Nothing is lost, since a real function in it lies in $I$. Above, every ideal is a list of points. The list comes from below exactly if $h\mapsto h^*$ leaves it alone. The wrong turn is to forget the zeros that do not lie on the circle: for $f=g=2-\cos t$ there are no common zeros on the circle, and the ideal is
+      not the whole ring. Announce on this page that ideals of numbers, which one cannot draw as points, will be treated in the same way. The proof of ring.circle.primes stands behind a fold. The problem x.ring.circle.two-generators closes the page.
+
+  - id: how-division-with-remainder-make
+    question: Must one be able to divide in order to have one generator?
+    role: spine
+    answer: >-
+      No. With division a smallest nonzero element of an ideal generates it. But the proof needs less: if $a\ne0$ does not divide $b$, some $ax+by$ is not zero and smaller than $a$. An integral domain has this weaker property, for some notion of size with the values $0,1,2,\dots$, exactly if each ideal has one generator. The ring made of $1$ and $\theta=\frac12(1+\sqrt{-19})$ has it, although no size with such values makes division work there.
+    opening: >-
+      Divide $\theta=\frac12(1+\sqrt{-19})$ by $2$, among the numbers $a+b\theta$ with whole $a$ and $b$. Every remainder has an absolute value greater than $2$, so there is no division. But if one may also multiply $\theta$, one gets down to $1$ at once: $(1-\theta)\theta-2\cdot2=1$.
+    able:
+      - turn a division with remainder into a generator for each ideal
+      - show that one notion of size fails, and that all sizes with whole values fail
+      - use a smaller combination where there is no smaller remainder
+    needs:
+      unique-factorisation/why-principal-ideal-domains-factorial: One generator for each ideal gives unique factorisation. Here the number of prime factors is used as a size.
+      whole-numbers/which-numbers-are-whole: Why the half in $\theta$ is allowed.
+    helps:
+      division/reached-from-two: Division with remainder for the integers, and what one reaches with it.
+    atoms: [ring.euclid.generator, ring.euclid.almost-iff-principal, ring.euclid.nineteen, ring.euclid.side-minimum, ring.euclid.nineteen-obstruction, ring.euclid.nineteen-principal]
+    shows:
+      terms: [ring.euclid.norm, ring.euclid.almost, ring.euclid.side]
+      proofs: [ring.euclid.generator.proof, ring.euclid.almost-iff-principal.proof, ring.euclid.side-minimum.proof, ring.euclid.nineteen-obstruction.proof, ring.euclid.nineteen-principal.proof-double]
+    leaves:
+      ring.euclid.algorithm: Repeated division, known from the integers.
+      ring.euclid.classification: Quotient and remainder are determined only in fields and in polynomials over a field. A good problem.
+      ring.euclid.discretise: Real values of the size can be replaced by whole ones if below each bound only finitely many occur. No page needs it.
+      ring.euclid.repair: A size for which $ab$ may be smaller than $a$ can be improved. The proofs here do not use the condition, and the page says so.
+    leads:
+      unique-factorisation/what-denominators-repair: For $\sqrt{-5}$ the same discs and the same doubling work, but there the factor $2$ cannot be removed.
+      ideals/how-many-classes-ideals-there: The numbers $n^2+n+5$ are prime for $n=0,1,2,3$, and by [[nt.ideals.rabinowitsch]] this is equivalent to one generator for each ideal of the ring of $\theta$.
+      gaussian/which-quadratic-rings-allow-division: The discs around the grid points cover the plane for some rings of this kind and leave gaps for others.
+    note: >-
+      The wrong turn is "the size was badly chosen, take another". It is refuted by looking only at units: a smallest nonunit $z\ne0$ would leave no remainders but $0$, $1$ and $-1$. Let the reader divide $2$ and $\theta$ by such a $z$. The picture is the grid of the numbers $a+b\theta$ with the discs of radius $1$ around them. They leave gaps, and $\frac\theta2$ lies in one of them. The proof that every ideal has one generator belongs to this picture: where the disc fails, double the quotient, and it falls into a disc. The factor $2$ can be removed, because modulo $2$ this ring is a field. The older proof by cases stays a link. The problem x.ring.euclid.forty-three closes the page.
+
+  - id: what-denominators-repair
+    question: Can unique factorisation be repaired by admitting denominators?
+    role: spine
+    answer: >-
+      In both rings of this inquiry in which it fails, yes, and one denominator is enough. For the functions on the circle it may be any function other than $0$ that vanishes somewhere on the circle. The point where it vanishes no longer counts, and so it can be added to any odd number of points to make the number even. Among the numbers $a+b\sqrt{-5}$ division by $2$ does the same.
+    opening: >-
+      Among the numbers $a+b\sqrt{-5}$ we have $21=3\cdot7=(1+2\sqrt{-5})(1-2\sqrt{-5})$. Now allow division by $2$, and nothing else. Both sides fall apart into the same four primes, $1\pm\sqrt{-5}$ and $3\pm\sqrt{-5}$, up to units.
+    able:
+      - choose an element whose inverse repairs factorisation, and give a reason
+      - show that another denominator repairs nothing
+      - read the parametrisation of the circle by the lines through one of its points as a statement on rings
+    needs:
+      unique-factorisation/what-stands-for-missing-divisor: Ideals as points, and two ideals without a single generator whose product has one.
+      unique-factorisation/how-division-with-remainder-make: A smallest element of an ideal, and the doubled quotient.
+      ideal-points/what-does-a-fraction-need: Rings of fractions, and what becomes of $\mathbb Z/6$ if $2$ is made a unit.
+      whole-numbers/when-factors-are-ideals: Why the four factors of $21$ cannot be split, and the ideals that stand behind them.
+    atoms: [ring.circle.cut, ring.factors.five-half]
+    shows:
+      proofs: [ring.circle.cut.proof, ring.factors.five-half.proof]
+    leaves:
+      ring.factors.quadratic-descent: The failure at $21$, known from the inquiry on whole numbers.
+    leads:
+      diophantine/which-triples-pythagorean: The same projection from a point of the circle finds all points with rational coordinates.
+      local/which-properties-can-checked-at: What one sees after inverting much.
+      unique-factorisation/circle-and-sphere: What if one inverts a prime element?
+    note: >-
+      The two examples are one. Let $Q$ be the ideal of $2$ and $1+\sqrt{-5}$. Its square is generated by $2$, and $1\pm\sqrt{-5}$, $3\pm\sqrt{-5}$ generate the products of $Q$ with the four prime ideals over $3$ and $7$. They are chords from $Q$. If $2$ is a unit, $Q$ is the whole ring, and each chord generates the ideal of its other end. The wrong turn is "every point of the circle is bad, so one has to remove them all". Remove one and look at the chords
+      from it. This is the idea of the proof. The rest is that an odd number of points and the removed one are even. Say early what is not meant: if everything is inverted, nothing is left to factor. And say that one denominator is not enough in every ring. Among the holomorphic functions on the plane no function other than $0$ is, since other functions keep infinitely many zeros. The converse in ring.circle.cut, that a denominator without zeros on the circle does not help, is quoted here and proved on the
+      page about the sphere. In the problem x.ring.circle.which-denominators, which closes the page, the reader finds one case without it. The picture is the circle projected from its highest point to a line, beside the grid of the numbers $a+b\sqrt{-5}$ with discs of radius $1$ around the grid points and discs of radius $\frac12$ around the half points.
 
   - id: how-many-factors
     question: If the factors can differ, is at least their number the same?
     role: tangent
     answer: >-
-      For functions on the circle yes, since the number of factors is the degree. In general it depends on the classes of ideals. If ideals factor uniquely and there are at most two classes, the number of factors is always the same. If there are more and each class contains a prime ideal, it is not.
+      For functions on the circle yes, since the number of factors is the degree. Where ideals factor uniquely, it depends on the classes of ideals and on which of them contain prime ideals. With at most two classes the number of factors is always the same. If there are more, and each class contains a prime ideal, it is not.
     opening: >-
       Among the numbers $a+b\sqrt{-14}$ we have $81=3\cdot3\cdot3\cdot3$ and $81=(5+2\sqrt{-14})(5-2\sqrt{-14})$. No factor can be split. Four factors here, two there.
     able:
       - count the factorisations of a function on the circle by joining its zeros in pairs
       - translate a question on factors into one on sums in a group
-      - construct an element with factorisations of different length from a class of order three
+      - construct an element with factorisations of different length from prime ideals in a class of order three and in its inverse
     needs:
-      unique-factorisation/when-greatest-common-divisor-exist: Ideals as products of points, and when an ideal has one generator.
+      unique-factorisation/what-stands-for-missing-divisor: Ideals as products of points, and when an ideal has one generator.
+      whole-numbers/when-factors-are-ideals: Ideals of numbers, and the norm as a tool to show that a number cannot be split.
     helps:
       order-of-element/come-back: Multiples of an element of a group that return to $0$.
     atoms: [ring.circle.lengths, ring.factors.carlitz]
@@ -191,62 +261,61 @@ readings:
       ideals/how-many-classes-ideals-there: The number of classes is finite for the integers of a number field, and it can be computed.
       dedekind/which-rings-have-this-property: The rings in which ideals factor uniquely. The page uses them as a hypothesis.
     note: >-
-      The wrong turn is "the norm fixes the number of factors". It only bounds it: $3^8$ is $9\cdot9\cdot9\cdot9$ and also $81\cdot81$. The picture is a string of beads. White beads, the principal prime ideals, may stand alone, and black ones must be joined in pairs. With three colours, groups of two and of three are possible. That each class contains a prime ideal is a deep theorem for number fields, and the page says that it is assumed. The problems x.ring.circle.one-way and x.ring.factors.three-classes belong here.
+      The wrong turn is "the norm fixes the number of factors". It only bounds it: $3^8$ is $9\cdot9\cdot9\cdot9$ and also $81\cdot81$. The picture is a string of beads. White beads, the principal prime ideals, stand alone, and black ones must be joined in pairs. With three colours, groups of two and of three are possible. That each class contains a prime ideal is a deep theorem for number fields, and the page says that it is assumed. The problems x.ring.circle.one-way and x.ring.factors.three-classes belong here.
 
-  - id: what-denominators-repair
-    question: Can unique factorisation be repaired by admitting denominators?
-    role: spine
+  - id: enough-to-look-at-prime-ideals
+    question: Is it enough to look at the prime ideals?
+    role: tangent
     answer: >-
-      Yes, if one inverts the right element. Factorisation is unique exactly if every nonzero prime ideal contains a prime element. On the circle each point is an ideal without a prime element. But it is enough to admit one denominator that vanishes somewhere on the circle, and all points are repaired at once.
+      For two questions of this inquiry it is. If every prime ideal of a domain has one generator, every ideal has. And factorisation is unique exactly if every prime ideal other than $0$ contains a prime element. In both cases a counterexample can be made as large as possible, and then it is a prime ideal.
     opening: >-
-      Among the numbers $a+b\sqrt{-5}$ we have $21=3\cdot7=(1+2\sqrt{-5})(1-2\sqrt{-5})$. Now allow division by $2$, and nothing else. Both sides fall apart into the same four primes, $1\pm\sqrt{-5}$ and $3\pm\sqrt{-5}$, up to units.
+      To see that every ideal of a domain has one generator, one would have to look at all ideals. But suppose that you have looked only at the prime ideals. Can there still be an exception somewhere?
     able:
+      - prove a statement on all ideals by looking at a largest counterexample
       - prove that factorisation is unique by finding prime elements in prime ideals
-      - choose an element whose inverse repairs factorisation, and give a reason
-      - read the parametrisation of the circle by the lines through one of its points as a statement on rings
+      - say where a largest counterexample comes from, and that this uses the axiom of choice
     needs:
-      unique-factorisation/when-greatest-common-divisor-exist: Ideals as sets of points on the circle.
-      ideal-points/what-does-a-fraction-need: Rings of fractions.
-      ideal-points/when-are-ideals-points: A maximal ideal with a given property, and why it is prime.
-    atoms: [ring.factors.kaplansky, ring.circle.cut, ring.factors.five-half]
+      unique-factorisation/why-principal-ideal-domains-factorial: Unique factorisation, and why prime factors can be matched.
+      ideal-points/what-is-a-value: Prime ideals.
+      subgroups/maximal: Zorn's lemma, there for subgroups. Here it gives a largest counterexample.
+    atoms: [ring.gcd.prime-criterion, ring.spec.separation, ring.factors.kaplansky]
     shows:
-      proofs: [ring.factors.kaplansky.proof, ring.circle.cut.proof, ring.factors.five-half.proof]
+      proofs: [ring.gcd.prime-criterion.proof, ring.spec.separation.proof, ring.factors.kaplansky.proof]
     leaves:
-      ring.gcd.prime-criterion: If all prime ideals have one generator, all ideals have. It has the same idea of proof, and one sentence compares them.
-      ring.factors.quadratic-descent: The failure at $21$, known from the inquiry on whole numbers.
+      ring.gcd.max-counterexample: That there is a largest ideal without a single generator. A step in the text.
     leads:
-      diophantine/which-triples-pythagorean: The same projection from a point of the circle finds all points with rational coordinates.
-      local/which-properties-can-checked-at: What one sees after inverting much.
-      unique-factorisation/circle-and-sphere: Does it also help to invert a prime element?
+      spectrum/what-seen-at-prime: What else the prime ideals know about a ring.
+      noetherian/what-finite-generation-give: For ideals with finitely many generators the same argument works.
     note: >-
-      The wrong turn is "every point of the circle is bad, so one has to remove them all". Remove one, and look at the chord from it to another point: its function now vanishes at the other point only, because the first one no longer counts. That is the whole proof. The picture is the circle projected from its highest point to a line, beside the grid of the numbers $a+b\sqrt{-5}$ with discs around the grid points and small discs around the half points.
+      The wrong turn is to look for a counterexample among small ideals. Let the reader enlarge one instead. The proof that teaches most is ring.spec.separation: if $a$ and $b$ lie outside, both larger ideals hit the forbidden set, and so does the product. Write the two proofs side by side and mark the lines that agree.
 
   - id: circle-and-sphere
     question: Why is factorisation unique on the sphere and not on the circle?
     role: tangent
     answer: >-
-      On both, the question is whether $1$ minus the height is prime. With real coefficients it is prime for the sphere, and inverting a prime element cannot repair a failure. So one may invert it, and what remains is a ring of polynomials in two letters with one denominator. With complex coefficients circle and sphere exchange their roles.
+      With real coefficients the question on both is whether $1$ minus the height is prime. For the sphere it is. If splitting always stops, inverting a prime element cannot repair a failure. So one may invert it, and what remains is a ring of polynomials in two letters with one denominator. With complex coefficients circle and sphere exchange their roles.
     opening: >-
-      On the circle $x^2=(1-y)(1+y)$, and this is a failure of unique factorisation. On the sphere $x^2+y^2=(1-z)(1+z)$ looks just the same, and it is harmless.
+      Take polynomial functions with real coefficients. On the circle $x\cdot x=(1-y)(1+y)$, and these are two factorisations. On the sphere $x^2+y^2=(1-z)(1+z)$. Are these two as well?
     able:
       - use an inverted prime element to prove that factorisation is unique
       - explain why more numbers as coefficients can help or harm
     needs:
-      unique-factorisation/what-denominators-repair: Prime elements in prime ideals, and the projection from a point.
+      unique-factorisation/what-denominators-repair: The projection from a point of the circle, and what a denominator can repair.
+      unique-factorisation/enough-to-look-at-prime-ideals: Unique factorisation is kept when one admits denominators.
       polynomials/why-unique-factorisation-pass-polynomials: Polynomials in several letters factor uniquely.
     atoms: [ring.factors.nagata, ring.circle.sphere]
     shows:
       proofs: [ring.factors.nagata.proof, ring.circle.sphere.proof]
     leads:
-      bundles/how-twist-measured: On the circle there is the Möbius strip, and on the sphere every line bundle is trivial. It fits, but it is a likeness and not a proof.
+      bundles/how-twist-measured: On the circle there is the Möbius strip, and on the sphere every real line bundle is trivial, while there are complex ones that are not. This fits the table, but it is a likeness and not a proof.
     note: >-
-      The wrong turn is "more coefficients can only help", as they did for the circle. The table with circle and sphere, real and complex, refutes it. Leave it empty at the beginning. The proof that teaches most is the one that brings divisibility back from the fractions.
+      The wrong turn is "more coefficients can only help", as they did for the circle. Say in one sentence that $x$ and $y$ on the circle are $\cos t$ and $\sin t$. The table with circle and sphere, real and complex, refutes it. Leave it empty at the beginning. The proof that teaches most is the one that brings divisibility back from the fractions. It also settles what the page on denominators left open. That splitting stops on the sphere needs a line on degrees.
 
   - id: which-domains-have-elements-never
     question: Which domains have elements that never finish factoring?
     role: tangent
     answer: >-
-      For example the ring in which with $\sin t$ also $\sin\frac t2$, $\sin\frac t4$ and so on are admitted. There nothing is irreducible, and still any two elements have a greatest common divisor. Among the functions that are holomorphic on the plane, exactly those with infinitely many zeros have no factorisation. Where there is one, it is unique.
+      For example the ring in which with $\sin t$ also $\sin\frac t2$, $\sin\frac t4$ and so on are admitted. There nothing is irreducible, and still any two elements have a greatest common divisor. Among the functions that are holomorphic on the plane and neither $0$ nor units, exactly those with infinitely many zeros have no factorisation. Where there is one, it is unique.
     opening: >-
       $\sin t=2\sin\frac t2\cos\frac t2=4\sin\frac t4\cos\frac t4\cos\frac t2$, and so on without end.
     able:
@@ -254,17 +323,17 @@ readings:
       - decide by its zeros whether a function on the plane is a finite product
       - give an ideal that needs infinitely many generators
     needs:
-      unique-factorisation/when-greatest-common-divisor-exist: An ideal has one generator if it has an even number of points on the circle.
-      holomorphic/how-rigid-such-function: A function on the plane can be divided by $z-a$ if it vanishes at $a$. For the second example.
+      unique-factorisation/what-stands-for-missing-divisor: An ideal has one generator if it has an even number of points on the circle.
+      holomorphic/how-rigid-such-function: A function on the plane can be divided by $z-a$ if it vanishes at $a$. This is used for the ring of holomorphic functions.
     atoms: [ring.circle.half-angles, ring.factors.entire]
     shows:
       proofs: [ring.circle.half-angles.proof, ring.factors.entire.proof]
     leaves:
       ring.factors.no-atoms: A ring without irreducible elements, made from polynomials with fractional exponents. The same phenomenon.
-      ring.factors.square-tower: Roots of roots. The same again.
+      ring.factors.square-tower: Roots of roots, with one element that has no irreducible divisors. The ring may have irreducible elements elsewhere.
       ring.factors.rational-gcd: Greatest common divisors in such a ring.
       ring.factors.finite-divisors: Finitely many divisors up to units, a problem.
     leads:
       coverings/how-coverings-match-subgroups: Passing to the half angle winds the circle twice around itself. Each point then has two points above it, and this is why every number of zeros becomes even.
     note: >-
-      The wrong turn is "then this ring is worse than the first one". Count zeros: three common zeros become six when the angle is halved, so a greatest common divisor that was missing appears. The picture is the circle wound twice over itself.
+      Say which functions are allowed now, and that the first ring did not contain $\sin\frac t2$. The wrong turn is "then this ring is worse than the first one". Count zeros: three common zeros become six when the angle is halved, so a greatest common divisor that was missing appears. The picture is the circle wound twice over itself.

@@ -22,7 +22,7 @@ body: |-
   $$1+|a|^2-\bar au-au^{-1}=-\frac{\bar a}u\,(u-a)(u-1/\bar a).$$
   In both cases the left side shows that the function is in $T$, and the right side shows its zeros.
 
-  *Step 4.* If the order of $f$ is at most the order of $g$ at every $a$, then $f$ divides $g$ in $T$. Up to constants and powers of $u$, both are products of factors $u-a$. So $g=hf$ with $h\in A$. Then $h^*f=(hf)^*=g=hf$, and $h^*=h$ since $A$ has no zero divisors. So $h\in T$. Conversely, if $g=hf$, then the order of $g$ at $a$ is the sum of those of $h$ and $f$.
+  *Step 4.* If the order of $f$ is at most the order of $g$ at every $a$, then $f$ divides $g$ in $T$. Up to constants and powers of $u$, both are products of factors $u-a$. So $g=hf$ with $h\in A$. Then $h^*f=(hf)^*=g=hf$, and $h^*=h$, since $A$ has no zero divisors: up to powers of $u$ its elements are polynomials in $u$, and by [[ring.circle.degree]] their coefficients are determined. So $h\in T$. Conversely, if $g=hf$, then the order of $g$ at $a$ is the sum of those of $h$ and $f$.
 
   *Step 5.* Every symmetric list of $2n$ numbers is the list of the zeros of an $f\in T$ of degree $n$, unique up to a constant. The numbers with $|a|\ne1$ form pairs $a,1/\bar a$, so the number of the others is even, and we join them in pairs in any way. Multiply the $n$ functions of the third step. If $f$ and $g$ have the same zeros, each divides the other by the fourth step, and the quotient is a unit, which is a constant by [[ring.circle.degree]]. $\blacksquare$
 source:
@@ -33,7 +33,7 @@ proves: ring.circle.zeros
 requires:
 - atom: ana.complex.fundamental-algebra
   capability: apply
-  reason: A complex polynomial is a product of linear factors.
+  reason: A complex polynomial that is not constant has a zero.
 - atom: ring.poly.remainder
   capability: apply
   reason: A zero of a polynomial can be split off.

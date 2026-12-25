@@ -3,8 +3,8 @@ kind: proof
 cluster: ring-circle
 status: draft
 title: Which products of prime ideals have a single generator?
-gist: An irreducible element is a shortest product of prime ideals with trivial class, so the question is one about
-  sums in a group.
+gist: An irreducible element is a product of prime ideals with trivial class in which no proper part has trivial
+  class, so the question is one about sums in a group.
 body: |-
   *The idea*
 
@@ -16,7 +16,7 @@ body: |-
 
   *Step 1.* The classes form an abelian group. The product of ideals respects classes, and the class of $R$ is an identity. It contains exactly the principal ideals: if $\alpha I=\beta R$, then $\beta=\alpha\gamma$ with $\gamma\in I$, and $I=\gamma R$. If $0\ne\alpha\in I$, then $(\alpha)\subseteq I$, so $(\alpha)=IL$ for an ideal $L$ by [[ring.valuations.dedekind]], and the class of $L$ is inverse to that of $I$.
 
-  *Step 2.* Let $a$ be a nonzero nonunit and $(a)=P_1\cdots P_k$ with prime ideals. Then $a$ is irreducible if and only if no product of some but not all of the $P_i$, and at least one, is principal. If $a=bc$ with nonunits $b$ and $c$, then $(b)$ is such a product, since the factorisation of ideals is unique. Conversely, let $(b)$ be such a product. Then $b$ divides $a$, and $a=bc$, where $(c)$ is the product of the other $P_i$. Neither $b$ nor $c$ is a unit.
+  *Step 2.* Let $a$ be a nonzero nonunit and $(a)=P_1\cdots P_k$ with prime ideals. Then $a$ is irreducible if and only if no product of some but not all of the $P_i$, and at least one, is principal. If $a=bc$ with nonunits $b$ and $c$, then $(b)$ is such a product, since the factorisation of ideals is unique by [[ring.comm.dedekind]]. Conversely, let $(b)$ be such a product. Then $b$ divides $a$, and $a=bc$, where $(c)$ is the product of the other $P_i$. Neither $b$ nor $c$ is a unit.
 
   *Step 3.* If $G$ has at most two elements, the number of irreducible factors of $a$ is determined by $(a)$. Let $(a)$ have $r$ principal prime factors and $s$ others. If there are others, $G$ has two elements, and the product of two nonprincipal ideals is principal. So by the second step an irreducible element belongs either to one principal prime ideal or to a product of two nonprincipal ones. Hence each factorisation of $a$ has $r+\frac s2$ factors.
 
@@ -33,9 +33,12 @@ source:
 references: []
 proves: ring.factors.carlitz
 requires:
+- atom: ring.comm.dedekind
+  capability: apply
+  reason: The prime factors of an ideal are unique up to order.
 - atom: ring.valuations.dedekind
   capability: apply
-  reason: Ideals factor uniquely, and an ideal that contains another divides it.
+  reason: An ideal that contains another divides it.
 - atom: ring.content.criteria
   capability: apply
   reason: Test irreducibility on a product.

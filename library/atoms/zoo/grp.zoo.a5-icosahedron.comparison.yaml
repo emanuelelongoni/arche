@@ -1,0 +1,52 @@
+id: grp.zoo.a5-icosahedron.comparison
+kind: comparison
+cluster: zoo
+status: draft
+title: Twelve points, or fifteen half turns
+gist: One proof finds the five triples in coordinates, and the other finds them by asking which half turns commute.
+body: |-
+  *What each proof does*
+
+  [[grp.zoo.a5-icosahedron.proof-act-on-five-inscribed-cubes]] starts from twelve points in coordinates. It has to find the group and its axes, and then it checks which axes are perpendicular. It also proves things that the other does not: that the solid is there, and where the axes lie on it.
+
+  [[grp.zoo.five-triples.proof]] starts from a group of rotations with $60$ elements and the orders of its stabilisers. It holds for every such group. The five triples come from one count: $15$ half turns form one class, so $4$ elements commute with each. After that both proofs end in the same way, with the group acting on the five triples.
+
+  For the icosahedron the second proof can replace the search for triples. The group has $60$ elements, and none of order greater than $5$. So it cannot belong to one of the first two rows of the table of pole orders [[grp.linear.pole-counting-equation]], where some element would have order $30$ or $60$.
+
+  *How far it reaches*
+
+  The triples exist because commuting is an equivalence relation on the involutions of this group. This happens in a whole family of groups. In $SL_2(q)$ with $q$ a power of $2$, the involutions and $e$ that commute with a given one form a group with $q$ elements. There are $q^2-1$ involutions, so they fall into $q+1$ classes. The group permutes these classes as it permutes the $q+1$ points of the projective line. For $q=4$ this is our group with its five triples.
+
+  To study a group through the elements that commute with an involution is the plan by which the classification of finite simple groups was begun [[grp.small-simple.brauer-fowler]].
+
+  *Where it stops*
+
+  In the rotation group of the cube the argument fails. It has two classes of half turns, $3$ about the axes through the centres of faces and $6$ about the axes through the midpoints of edges. A half turn of the first kind commutes with $8$ elements, and it lies in two triples. Commuting is not an equivalence relation there.
+source:
+  path: docs/proposals/illuminating-proofs/records/2026-12-25-queue-two.md
+  original: true
+references: []
+compares:
+- grp.zoo.a5-icosahedron.proof-act-on-five-inscribed-cubes
+- grp.zoo.five-triples.proof
+parts:
+- id: what-each-proof-does
+  title: What each proof does
+- id: reach
+  title: How far it reaches
+- id: stops
+  title: Where it stops
+requires:
+- atom: grp.zoo.a5-icosahedron.proof-act-on-five-inscribed-cubes
+  capability: read
+  reason: The proof with coordinates.
+- atom: grp.zoo.five-triples.proof
+  capability: read
+  reason: The proof from commuting half turns.
+- atom: grp.linear.pole-counting-equation
+  capability: read
+  reason: The rows of the table of pole orders.
+relations:
+- relation: illuminates
+  target: grp.small-simple.brauer-fowler
+  reason: Both study a group through the centraliser of an involution.

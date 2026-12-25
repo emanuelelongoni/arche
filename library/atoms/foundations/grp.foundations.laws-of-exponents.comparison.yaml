@@ -1,0 +1,50 @@
+id: grp.foundations.laws-of-exponents.comparison
+kind: comparison
+cluster: foundations
+status: draft
+title: Several inductions, or one principle
+gist: One proof runs an induction for three of the laws, and the other proves once that a map on the integers is known
+  from its start and its step.
+body: |-
+  *What each proof does*
+
+  [[grp.foundations.laws-of-exponents.proof-shift-the-exponent-by-one]] first shows how a power changes when the exponent changes by $1$ in either direction. Then it runs an induction for each of the laws 1, 3 and 4. It treats negative exponents separately, with law 2 in the third law and with the inverse of a product in the fourth.
+
+  [[grp.foundations.laws-of-exponents.proof-same-start-same-step]] makes one induction, about any two maps with the same start and the same step. Laws 1 and 3 are then short checks, law 4 uses the principle twice, and law 2 follows from law 1. After the second step no law needs a separate case for negative exponents. One also sees where the assumption $ab=ba$ enters: only then does $a^nb^n$ take the step $ab$.
+
+  The first proof is easier to find for somebody who sees one law at a time. The second says why the laws hold together.
+
+  *How far it reaches*
+
+  The principle says that a map on $\mathbb Z$ is known from one value and from its step, and every invertible step is possible. So for each $a\in G$ there is exactly one homomorphism $\mathbb Z\to G$ with $1\mapsto a$. More generally an invertible map of a set to itself is the same thing as an action of the group $\mathbb Z$ on this set.
+
+  The same argument is used whenever two objects are shown to be equal because they start together and obey the same rule. Two sequences with the same first term and the same recursion $x_{n+1}=F(x_n)$ are equal. Two solutions of a differential equation are equal if they agree at one time and the equation satisfies a suitable condition [[ana.contract.picard]].
+
+  *Where it stops*
+
+  For exponents in $\mathbb Q$ there is no smallest step. One value and a rule for the step $1$ do not determine $a^{1/2}$. In some groups an element has no square root, and in others it has several.
+source:
+  path: docs/proposals/illuminating-proofs/records/2026-12-25-queue-two.md
+  original: true
+references: []
+compares:
+- grp.foundations.laws-of-exponents.proof-shift-the-exponent-by-one
+- grp.foundations.laws-of-exponents.proof-same-start-same-step
+parts:
+- id: what-each-proof-does
+  title: What each proof does
+- id: reach
+  title: How far it reaches
+- id: stops
+  title: Where it stops
+requires:
+- atom: grp.foundations.laws-of-exponents.proof-shift-the-exponent-by-one
+  capability: read
+  reason: The proof with several inductions.
+- atom: grp.foundations.laws-of-exponents.proof-same-start-same-step
+  capability: read
+  reason: The proof with one principle.
+relations:
+- relation: illuminates
+  target: ana.contract.picard
+  reason: There too a solution is known from its start and its rule.

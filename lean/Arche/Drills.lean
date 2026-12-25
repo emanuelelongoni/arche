@@ -331,3 +331,4 @@ import Arche.Drills.Items.TheGenerousBank
 import Arche.Drills.Items.HatsInALine
 import Arche.Drills.Claims.Maps
 import Arche.Drills.Items.CoinsAndDebts
+import Arche.Drills.Items.FadingWeights

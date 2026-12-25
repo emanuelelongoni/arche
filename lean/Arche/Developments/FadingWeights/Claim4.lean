@@ -13,7 +13,7 @@ open Filter Finset Topology
 
 /-!
 Certificate for the claim `m4` of `dev.ana.series.abel.fading-weights`, stated in the exercise
-"One quarter".
+"A wilder sum".
 -/
 
 /-- The terms of `1 - 2 + 3 - 4 + ...`; `term 0 = 1`. -/

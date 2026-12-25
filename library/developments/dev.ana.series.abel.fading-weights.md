@@ -46,7 +46,7 @@ $|c_nz^n| = |c_n|r^n \cdot \left(\frac{|z|}r\right)^n \le M \cdot \left(\frac{|z
 The power series converges absolutely if $|z| < R$. If $|z| > R$, its terms are not even bounded, and it has no value. (Here $R$ may be $0$, or infinite.)
 :::
 
-If $R$ is neither $0$ nor infinite, this is a circle around $0$ in the plane of the complex numbers, and $R$ is its *radius*. Inside all is well, outside nothing is. And on the circle? There the comparison with a geometric sum says nothing. Look at three series with the radius $1$:
+If $R$ is neither $0$ nor infinite, the points with $|z| = R$ form a circle around $0$ in the plane of the complex numbers, and $R$ is its *radius*. Inside all is well, outside nothing is. And on the circle? There the comparison with a geometric sum says nothing. Look at three series with the radius $1$:
 
 $$\sum_{n \ge 1} z^n, \qquad \sum_{n \ge 1} \frac{z^n}n, \qquad \sum_{n \ge 1} \frac{z^n}{n^2} .$$
 
@@ -140,7 +140,7 @@ The number $s_n$ has the weight $(1 - x)x^n$. No weight is negative. They add up
 [^weights]: ![weights]
   Weights for the numbers $s_0, s_1, s_2, \dots$ from left to right. In light green equal weights for the first ten. The lines are the weights $(1 - x)x^n$ for three values of $x$. The closer $x$ is to $1$, the lower and the wider they are.
 
-So [the value of a power series is an average of all the partial sums][^weights]. The proof is already done.
+So for $0 \le x < 1$ [the value of the power series is an average of all the partial sums][^weights]. The proof is already done.
 
 :::atom ana.series.abel | Abel's theorem
 Let $a_0 + a_1 + a_2 + \cdots$ have the value $s$. Then $a_0 + a_1x + a_2x^2 + \cdots$ goes to $s$ if $x$ goes to $1$ from below.
@@ -197,7 +197,7 @@ It is even enough that the numbers $n\,a_n$ [stay bounded][^littlewood].
 ::drills back
 
 :::recall guess
-It is an average of the partial sums. Whether one takes the first $n$ with equal weights or all of them with the weights $(1 - x)x^n$, the ones and the zeros balance in the end.
+It is the limit of averages of the partial sums. Whether one takes the first $n$ with equal weights or all of them with the weights $(1 - x)x^n$, the ones and the zeros balance in the end.
 :::
 
 ## What to take with you
@@ -207,7 +207,7 @@ What would you take with you? Say it to yourself in a few words, and then compar
 +++
 - Inside its circle a power series converges absolutely, outside its terms are not bounded. On the circle it may have a value at all points, at some, or at none.
 - Weights that are not negative, add up to $1$ and fade find every limit that is already there.
-- $a_0 + a_1x + a_2x^2 + \cdots$ is an average of the partial sums, with the weights $(1 - x)x^n$.
+- For $0 \le x < 1$ the number $a_0 + a_1x + a_2x^2 + \cdots$ is an average of the partial sums, with the weights $(1 - x)x^n$.
 - So if a sum has a value, the power series goes to it. This is Abel's theorem.
 - Averages also give numbers to some sums without a value. To come back one needs a further reason. It is enough that $n\,a_n$ goes to $0$.
 :::
@@ -241,5 +241,5 @@ $\sqrt k - \sqrt{k - 1} = \frac1{\sqrt k + \sqrt{k - 1}}$.
 +++
 1. They are not negative. In their sum everything cancels but $\frac{b_n - b_0}{b_n} = 1$. And if $k$ stays the same, the numerator does too, while $b_n$ passes every bound.
 2. The weighted average of the quotients is $\sum_{k \le n} \frac{b_k - b_{k - 1}}{b_n} \cdot \frac{a_k - a_{k - 1}}{b_k - b_{k - 1}} = \sum_{k \le n} \frac{a_k - a_{k - 1}}{b_n} = \frac{a_n}{b_n}$. So $\frac{a_n}{b_n}$ goes to $L$. This is the [theorem of Stolz and Cesàro](/atom/ana.series.stolz).
-3. Let $a_n$ be the sum above and $b_n = \sqrt n$. Then $\frac{a_k - a_{k - 1}}{b_k - b_{k - 1}} = \frac{\sqrt k + \sqrt{k - 1}}{\sqrt k} = 1 + \sqrt{1 - \frac1k}$, and this goes to $2$. So the sum, divided by $\sqrt n$, goes to $2$. For $n = 10\,000$ this suggests about $200$, and the sum is $198.5\dots$
+3. Let $a_n = 1 + \frac1{\sqrt2} + \cdots + \frac1{\sqrt n}$ and $a_0 = 0$, and $b_n = \sqrt n$. Then $\frac{a_k - a_{k - 1}}{b_k - b_{k - 1}} = \frac{\sqrt k + \sqrt{k - 1}}{\sqrt k} = 1 + \sqrt{1 - \frac1k}$, and this goes to $2$. So the sum, divided by $\sqrt n$, goes to $2$. For $n = 10\,000$ this suggests about $200$, and the sum is $198.5\dots$
 :::

@@ -3,7 +3,7 @@ piles:
 - name: circle
   title: Inside and outside
   show: 2
-  place: after "a stranger there"
+  place: after "what we want to see"
   note: '*Ask only whether the terms stay bounded.* At which distance from $0$ do they stop doing so? Further in the sum
     converges absolutely, further out it has no value. At this distance itself you must look at the single point.'
   items:
@@ -22,10 +22,13 @@ piles:
       3$, and pass every bound for $r \ge 3$. In the second the sizes are $\left(\frac r5\right)^{2n}$. They stay bounded
       for $r \le 5$ and for no larger $r$.
     lean:
-      status: open
+      status: certified
       path: lean/Arche/Drills/Items/FadingWeights.lean
       declaration: Arche.Drills.Items.FadingWeights.which_radius
-      scope: To be written.
+      scope: 'The radii of the two power series are 3 and 5, as the least upper bound of all distances at which the terms
+        are bounded; and for the two sums as written, absolute convergence inside and no value outside, for all complex
+        z. The sizes in the explanation are proved: n(r/3)^n goes to 0 for r < 3 and passes every bound for r >= 3, and
+        (r/5)^(2n) is bounded exactly for r <= 5.'
   - id: dev.ana.series.abel.fading-weights/what-is-sure
     marks: {purpose: what-one-point-tells, capability: explain, about: [ana.series.radius], needs: [], world: numbers, load: 2,
       belief: 'If a power series has a value at a point, it has one at the opposite point.'}
@@ -49,10 +52,13 @@ piles:
       The point $-3$ may lie on the circle: $\sum_{n \ge 1} \frac{(-1)^n}n \left(\frac z3\right)^n$ has a value at $3$,
       and none at $-3$ and $-5$. At $4$ the series has a value if $R$ is, for example, $5$, and none if $R = 3$.'
     lean:
-      status: open
+      status: certified
       path: lean/Arche/Drills/Items/FadingWeights.lean
       declaration: Arche.Drills.Items.FadingWeights.what_is_sure
-      scope: To be written.
+      scope: 'For every power series with complex coefficients that has a value at 3 and none at -5: the radius lies between
+        3 and 5, it has a value at -2 and none at 6. The two other options are refuted by examples that meet the hypotheses:
+        the series of the explanation has a value at 3 and none at -3 and -5, and the sum of (z/5)^n has a value at 3 and
+        at 4 and none at -5. A radius of 5 gives a value at 4, a radius of 3 gives none.'
 - name: weights
   title: Averages
   show: 2
@@ -77,10 +83,12 @@ piles:
       + 13}2 = 5$. In between, the sum of the first $n$ terms differs from $3n$, or from $5n$, only by a bounded amount,
       and divided by $n$ this goes to $0$.'
     lean:
-      status: open
+      status: certified
       path: lean/Arche/Drills/Items/FadingWeights.lean
       declaration: Arche.Drills.Items.FadingWeights.average_in_the_end
-      scope: To be written.
+      scope: 'The averages of the first n terms of the two sequences go to 3 and to 5. The argument of the explanation is
+        proved for every real sequence that repeats a block: after complete blocks the average is that of the block, and
+        the sum of the first n terms differs from n times it by a bounded amount.'
   - id: dev.ana.series.abel.fading-weights/which-keep-limits
     marks: {purpose: which-weights-fade, capability: recognise, about: [ana.tauberian.toeplitz], needs: [], world: numbers,
       load: 2, belief: Every average of the terms goes to the limit.}
@@ -106,10 +114,12 @@ piles:
       + 1}$ only, so every single place is left behind. In the second $a_1$ always keeps half of the weight. For $1, 0,
       0, 0, \dots$ it gives $\frac12$ for all $n \ge 2$.
     lean:
-      status: open
+      status: certified
       path: lean/Arche/Drills/Items/FadingWeights.lean
       declaration: Arche.Drills.Items.FadingWeights.which_keep_limits
-      scope: To be written.
+      scope: 'For real and for complex sequences: the first, third and fourth rule keep every limit, and the second does
+        not. The weights of the explanation are proved to be not negative, to add up to 1 and to go to 0 at every single
+        place; the second rule gives 1/2 for all n >= 2 from 1, 0, 0, 0, ..., and in general goes to (a_1 + a)/2.'
 - name: back
   title: There and back
   show: 2
@@ -142,10 +152,13 @@ piles:
       $1$. In the last only finitely many $a_n$ are not $0$, and the sum is $3$. All four functions have a limit for $x
       \to 1$.
     lean:
-      status: open
+      status: certified
       path: lean/Arche/Drills/Items/FadingWeights.lean
       declaration: Arche.Drills.Items.FadingWeights.has_the_sum_a_value
-      scope: To be written.
+      scope: Each of the four functions belongs to exactly one power series, also among those with complex coefficients.
+        For the second and the fourth the sum has the values 1 and 3; for the first and the third the terms are the ones
+        in the explanation, they do not go to 0, and the sum has no value. All four functions have a limit for x to 1 from
+        below (1/2, 1, 1/2, 3).
   - id: dev.ana.series.abel.fading-weights/which-condition
     marks: {purpose: what-leads-back, capability: explain, about: [ana.tauberian.tauber, ana.series.abel], needs: [], world: numbers,
       load: 3, belief: There is no way back from the function to the sum.}
@@ -172,7 +185,10 @@ piles:
       theorem. In the last $f$ is a polynomial, and $f(1)$ is the sum. The third is not enough: $1 - 1 + 1 - \cdots$ has
       bounded terms and no value, and there $f(x) = \frac1{1 + x}$ goes to $\frac12$.'
     lean:
-      status: open
+      status: certified
       path: lean/Arche/Drills/Items/FadingWeights.lean
       declaration: Arche.Drills.Items.FadingWeights.which_condition
-      scope: To be written.
+      scope: 'For all real a_n and all f and s as in the question: each of the conditions ''no a_n is negative'', ''n a_n
+        goes to 0'' (Tauber''s theorem) and ''a_n = 0 for n > 100'' gives the sum s. Bounded terms are not enough: 1 - 1
+        + 1 - ... belongs to 1/(1+x), which goes to 1/2, and has no value. The estimates of the explanation for terms that
+        are not negative, and that f is a polynomial with f(1) = s in the last case, are proved too.'

@@ -13,7 +13,7 @@ open Filter Finset Topology
 
 /-!
 Certificate for the claim `m9` of `dev.ana.series.abel.fading-weights`, stated in the problem
-"A sum of roots". As in the text, the theorem of Stolz and Cesàro is derived from the theorem on
+"A sum that grows like a root". As in the text, the theorem of Stolz and Cesàro is derived from the theorem on
 fading weights. The numbers `a n` are real or complex.
 -/
 

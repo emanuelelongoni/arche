@@ -8,8 +8,14 @@
   lean:
     path: lean/Arche/Developments/FadingWeights/Claim1.lean
     declaration: Arche.Developments.FadingWeights.Claim1.certificate
-    scope: To be written.
-    status: open
+    scope: All parts of the claim. The partial sums and their averages are computed for every n; the sum 1 - x + x^2 - ...
+      converges absolutely for 0 <= x < 1. The limit for x to 1 is the one from below.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
 - id: m2
   place: '''The circle'''
   claim: >
@@ -20,8 +26,15 @@
   lean:
     path: lean/Arche/Developments/FadingWeights/Claim2.lean
     declaration: Arche.Developments.FadingWeights.Claim2.certificate
-    scope: To be written.
-    status: open
+    scope: All parts of the claim, by the comparison with a geometric sum, for all complex c_n and z. Outside the circle
+      it is also proved that there is no value, and that the three series have the radius 1. That the sum of z^n/n has a
+      value for |z| = 1, z != 1 follows from the bound 2/|1 - z| by Dirichlet's test.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
 - id: m3
   place: '''Averages forgive'', averages and fading weights'
   claim: >
@@ -30,8 +43,15 @@
   lean:
     path: lean/Arche/Developments/FadingWeights/Claim3.lean
     declaration: Arche.Developments.FadingWeights.Claim3.certificate
-    scope: To be written.
-    status: open
+    scope: 'Both parts, for terms in any real Banach space, so for real and for complex numbers, by the argument of the
+      text: finitely many early terms lose their weight, and the late ones are close to the limit. The first part is derived
+      from the second, with the equal weights 1/n. The terms are numbered from 0 in Lean.'
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
 - id: m4
   place: Exercise 'A wilder sum'
   claim: >
@@ -41,8 +61,14 @@
   lean:
     path: lean/Arche/Developments/FadingWeights/Claim4.lean
     declaration: Arche.Developments.FadingWeights.Claim4.certificate
-    scope: To be written.
-    status: open
+    scope: All parts of the claim. The partial sums and the averages are numbered from 1, and the power series is taken
+      for real x. It is also proved that the averages themselves have no limit, as the solution of the exercise says.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
 - id: m5
   place: '''A power series is an average'''
   claim: >
@@ -53,8 +79,15 @@
   lean:
     path: lean/Arche/Developments/FadingWeights/Claim5.lean
     declaration: Arche.Developments.FadingWeights.Claim5.certificate
-    scope: To be written.
-    status: open
+    scope: 'All parts, by the argument of the text: the theorem on fading weights is proved in the file and applied to the
+      weights (1 - x) x^n along every sequence of numbers x that goes to 1. Both sums converge absolutely, also along the
+      radius to a point z, for complex coefficients.'
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
 - id: m6
   place: '''What the border gets from inside'''
   claim: >
@@ -63,8 +96,15 @@
   lean:
     path: lean/Arche/Developments/FadingWeights/Claim6.lean
     declaration: Arche.Developments.FadingWeights.Claim6.certificate
-    scope: To be written.
-    status: open
+    scope: All parts. The products are formed inside the circle, where all three series converge absolutely, and carried
+      to the border by Abel's theorem, which is taken from Mathlib, as is the series of the logarithm. 'Has the value' means
+      that the partial sums converge; absolute convergence on the border is not assumed.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
 - id: m7
   place: '''The way back'''
   claim: >
@@ -74,8 +114,15 @@
   lean:
     path: lean/Arche/Developments/FadingWeights/Claim7.lean
     declaration: Arche.Developments.FadingWeights.Claim7.certificate
-    scope: To be written.
-    status: open
+    scope: All the estimates one by one, for complex a_n, and Tauber's theorem derived from them as in the text. It is also
+      proved that x = 1 - 1/N lies between 0 and 1, that the sums in the estimate converge absolutely, and that s_N - f(1
+      - 1/N) goes to 0.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
 - id: m8
   place: Problem 'Another rhythm for the lamp'
   claim: >
@@ -87,16 +134,31 @@
   lean:
     path: lean/Arche/Developments/FadingWeights/Claim8.lean
     declaration: Arche.Developments.FadingWeights.Claim8.certificate
-    scope: To be written.
-    status: open
+    scope: All parts of the claim. The rhythms are numbered from 1. For the zeros, the n-th term of a sum of complex numbers
+      with a value moves to the place phi(n), where phi is strictly increasing, and every other place holds 0. It is also
+      proved that the rhythm 1, 0, 0 gives the partial sums of 1 - 1 + 0 + 1 - 1 + 0 + ...
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
 - id: m9
   place: Problem 'A sum that grows like a root'
   claim: >
     Let 0 = b_0 < b_1 < ... pass every bound. w(n,k) = (b_k - b_(k-1))/b_n for 1 <= k <= n and 0 otherwise (n >= 1) satisfy
     the conditions of claim 3. If a_0 = 0 and (a_k - a_(k-1))/(b_k - b_(k-1)) tends to L, then a_n/b_n tends to L. (1 +
-    1/sqrt 2 + ... + 1/sqrt n)/sqrt n tends to 2. For n = 10000 the sum lies between 198 and 200.
+    1/sqrt 2 + ... + 1/sqrt n)/sqrt n tends to 2. For n = 10000 the sum lies between 198 and 200 (198.5... is computed,
+    not proved).
   lean:
     path: lean/Arche/Developments/FadingWeights/Claim9.lean
     declaration: Arche.Developments.FadingWeights.Claim9.certificate
-    scope: To be written.
-    status: open
+    scope: 'All parts, for real or complex a_n, by the argument of the text: the theorem on fading weights is proved in
+      the file and gives the theorem of Stolz and Cesaro, and this gives the limit 2. The weights are taken for n >= 1.
+      The bounds 198 and 200 are strict; they come from 2 sqrt(n+1) - 2 <= sum <= 2 sqrt(n) - 1.'
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer

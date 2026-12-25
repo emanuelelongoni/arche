@@ -1,0 +1,34 @@
+id: geo.motions.bisector
+kind: statement
+cluster: geo-motions
+status: draft
+title: The mirror between two points
+gist: The points that are equally far from two given points form a hyperplane, and the reflection in it exchanges
+  the two points.
+body: |-
+  Let $A$ and $B$ be two different points of a Euclidean space $X$, let $M$ be their midpoint and $n=B-A$.
+
+  (a) For a point $P$ of $X$ we have
+  $$|PA|^2-|PB|^2=2\,n\cdot(P-M).$$
+  So the points with $|PA|=|PB|$ form the hyperplane $H=\{P:n\cdot(P-M)=0\}$. The points that are closer to $A$ than to $B$ form one of its open sides.
+
+  (b) The map
+  $$s(P)=P-2\,\frac{n\cdot(P-M)}{n\cdot n}\,n$$
+  is an isometry with $s\circ s=\mathrm{id}$. It fixes exactly the points of $H$, and $s(A)=B$.
+
+  The map $s$ is called the *reflection* in $H$, and $H$ is called the *perpendicular bisector* of $A$ and $B$. Every hyperplane $\{P:n\cdot(P-M)=0\}$ with a vector $n\ne0$ and a point $M$ is the perpendicular bisector of the points $M-\frac12n$ and $M+\frac12n$. In finite dimension all hyperplanes have this form.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+requires:
+- atom: geo.motions.space
+  capability: read
+  reason: Distances and perpendicular vectors are used.
+- atom: geo.between.sides
+  capability: read
+  reason: A hyperplane is the set where an affine function is 0, and it has two sides.
+relations:
+- relation: generalises
+  target: grp.linear.reflection-in-a-hyperplane
+  reason: There the hyperplane contains the point 0.

@@ -1,0 +1,49 @@
+family: relation
+title: Which properties hold?
+marks:
+  purpose: three-conditions
+  capability: explain
+  about:
+  - grp.cosets.coset.proof-equivalence-relation
+  needs_by_world:
+    Z/n:
+    - remainders
+  load: 2
+  belief: The three properties of an equivalence relation come together.
+form: choice
+many: true
+cases: n is 5 or 6, and S runs over the subsets of Z/n with 1 to 4 elements.
+slots:
+  n: n
+  S: the elements of S
+  refl: one sentence, see below
+  sym: one sentence
+  trans: one sentence
+slot_texts:
+- 'refl: "$0$ is in $S$, so each $a$ is related to itself." or "$0$ is not in $S$, so nothing is related to itself."'
+- 'sym: "$S$ contains the negative of each of its elements." or "$s$ is in $S$ and $-s = t$ is not: $0 \sim s$ but
+  not $s \sim 0$." with numbers'
+- 'trans: "$S$ is closed under addition." or "$s$ and $t$ are in $S$ and their sum $u$ is not." or, when s = t in every failure, "$s$ is in $S$ and $s + s = u$ is not."'
+variants: subgroup when all three hold, other when not
+options:
+- '$a \sim a$ for every $a$'
+- 'if $a \sim b$ then $b \sim a$'
+- 'if $a \sim b$ and $b \sim c$ then $a \sim c$'
+- none of these
+answer: the places of the properties that hold, or [3]
+question: 'In $\mathbb{Z}/{n}$ let $S = \lbrace {S} \rbrace$, and say that $a \sim b$ when $-a + b \in S$. Which
+  hold?'
+explanation:
+  subgroup: '{refl} {sym} {trans} So $S$ is a subgroup, and the classes are its cosets.'
+  other: '{refl} {sym} {trans}'
+correct: 'For every group G and subset S, with a ~ b when a^{-1}b is in S: ~ is reflexive exactly when e is in S,
+  symmetric exactly when S contains inverses, transitive exactly when S is closed under products.'
+lean:
+  status: certified
+  path: lean/Arche/Drills/Relation.lean
+  declaration: Arche.Drills.Relation.certificate
+  scope: 'For every group G and subset S: the relation is reflexive exactly when e is in S (and otherwise nothing
+    is related to itself), symmetric exactly when S contains inverses, transitive exactly when S is closed under
+    products; when all three hold, S is a subgroup and the classes are its left cosets. For each of the 86 rows
+    the key holds the places of the true options and no other, and the elements named in the explanation behave
+    as it says. The printed text of the rows is not part of the theorem.'

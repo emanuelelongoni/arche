@@ -1,0 +1,34 @@
+id: top.nearness.axioms
+kind: statement
+cluster: top-nearness
+status: draft
+title: Four rules for neighbourhoods give a topology
+gist: One may begin with the neighbourhoods of each point instead of the open sets, and nothing is gained or lost.
+body: |-
+  Let $X$ be a set. Suppose that a family $\mathcal N(x)$ of subsets of $X$ is given for each $x\in X$. Consider the following rules for all $x\in X$.
+
+  (N1) $\mathcal N(x)$ is not empty, and $x\in N$ for each $N\in\mathcal N(x)$.
+
+  (N2) If $N\in\mathcal N(x)$ and $N\subseteq N'\subseteq X$, then $N'\in\mathcal N(x)$.
+
+  (N3) If $N,N'\in\mathcal N(x)$, then $N\cap N'\in\mathcal N(x)$.
+
+  (N4) For each $N\in\mathcal N(x)$ there is $M\in\mathcal N(x)$ with $N\in\mathcal N(y)$ for all $y\in M$.
+
+  Then:
+
+  (a) In every topological space the neighbourhoods of the points satisfy these rules.
+
+  (b) If the families $\mathcal N(x)$ satisfy the rules, there is exactly one topology on $X$ for which $\mathcal N(x)$ is the family of all neighbourhoods of $x$, for every $x$. Its open sets are the sets $U$ with $U\in\mathcal N(x)$ for all $x\in U$.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+requires:
+- atom: top.nearness.neighbourhood
+  capability: read
+  reason: Know what the neighbourhoods in a given space are.
+relations:
+- relation: equivalent-to
+  target: top.limits.continuity
+  reason: Families of neighbourhoods with the four properties and families of open sets describe the same spaces.

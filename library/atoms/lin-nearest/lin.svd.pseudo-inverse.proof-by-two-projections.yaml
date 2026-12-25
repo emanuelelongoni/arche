@@ -1,0 +1,71 @@
+id: lin.svd.pseudo-inverse.proof-by-two-projections
+kind: proof
+cluster: lin-nearest
+status: draft
+title: Undo the map where it can be undone
+gist: On the vectors perpendicular to its kernel the map is injective, and the partner goes back from the image
+  to them.
+body: |-
+  *The idea*
+
+  Every matrix $A$ gives a bijective map from the space perpendicular to its kernel to its image. Go back along this map, after projecting onto the image.
+
+  *The argument*
+
+  Let $K$ be $\mathbb R$ or $\mathbb C$. Let $W\subseteq K^m$ be the image of $A$, let $N\subseteq K^n$ be its kernel, and let $P$ and $Q$ be the orthogonal projections onto $W$ and onto $N^\perp$.
+
+  *Step 1.* $A$ maps $N^\perp$ bijectively to $W$, and $Ax=AQx$ for every $x\in K^n$. The difference $x-Qx$ lies in $(N^\perp)^\perp=N$, so $Ax=AQx$. Hence every vector of $W$ is $Az$ with $z\in N^\perp$. If $Az=0$ and $z\in N^\perp$, then $z\in N\cap N^\perp=\{0\}$.
+
+  *Step 2.* There is a matrix $X$ with the four properties. For $b\in K^m$ let $Xb$ be the vector $z\in N^\perp$ with $Az=Pb$. This map is linear, because it is the projection $P$ followed by the inverse of a linear bijection. By definition $AX=P$. For $x\in K^n$ the vector $Ax$ lies in $W$, so $XAx$ is the vector $z\in N^\perp$ with $Az=Ax=AQx$. Hence $XA=Q$. Orthogonal projections satisfy $\langle Pv,w\rangle=\langle v,Pw\rangle$, so $P^*=P$ and $Q^*=Q$. Finally $AXA=PA=A$, and $XAX=QX=X$, because the values of $X$ lie in $N^\perp$. If $A$ is invertible, then $P$ and $Q$ are the identity, and $X=A^{-1}$.
+
+  *Step 3.* There is only one matrix with the four properties. Let $Y$ have them. The matrix $E=AY$ satisfies $E^2=AYAY=AY=E$ and $E^*=E$. Its image lies in $W$, and $EA=A$ shows that $Ew=w$ for $w\in W$. For $v\in K^m$ and $w\in W$ we get $\langle v-Ev,w\rangle=\langle v,w\rangle-\langle v,Ew\rangle=0$. So $E$ is the orthogonal projection $P$. In the same way $F=YA$ satisfies $F^2=F$, $F^*=F$, and its kernel is $N$, since $Fx=0$ gives $Ax=AFx=0$. For $h\in N$ we have $\langle Fx,h\rangle=\langle x,Fh\rangle=0$, so the values of $F$ lie in $N^\perp$. Now let $b\in K^m$. Then $Yb=YAYb=F(Yb)$ lies in $N^\perp$, and $AYb=Pb$. By step 1 there is only one such vector, so $Yb=Xb$.
+
+  *Step 4.* For $x=Xb$ the error $\|Ax-b\|$ is least, and every other $y$ with this property is longer. We have $AXb=Pb$, which is the point of $W$ nearest to $b$. If $y$ also has the least error, then $Ay=Pb$, because the nearest point is unique. So $h=y-Xb$ lies in $N$, while $Xb$ lies in $N^\perp$. Hence $\|y\|^2=\|Xb\|^2+\|h\|^2$, and this is larger than $\|Xb\|^2$ if $h\ne0$. $\blacksquare$
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+proves: lin.svd.pseudo-inverse
+requires:
+- atom: lin.nearest.projection
+  capability: apply
+  reason: Project onto a subspace, and split a space into a subspace and its perpendicular space.
+- atom: lin.rail.pythagoras
+  capability: apply
+  reason: Compare the lengths of the solutions.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: $A$ maps $N^\perp$ bijectively to $W$, and $Ax=AQx$ for every $x\in K^n$.
+  title: One bijection inside every map
+- id: s2
+  output: There is a matrix $X$ with the four properties.
+  title: The partner exists
+  after:
+  - s1
+- id: s3
+  output: There is only one matrix with the four properties.
+  title: The partner is unique
+  after:
+  - s1
+  - s2
+- id: s4
+  output: For $x=Xb$ the error $\|Ax-b\|$ is least, and every other $y$ with this property is longer.
+  title: The shortest best solution
+  after:
+  - s2
+lean:
+  path: lean/Arche/Lessons/First/L2Nearest/PseudoInverse.lean
+  declaration: Arche.Lessons.First.L2Nearest.PseudoInverse.pseudo_inverse
+  scope: 'The whole statement for an m by n matrix over ℝ or ℂ, m = 0 and n = 0 included: existence and uniqueness
+    of the matrix with the four properties, equality with any two-sided inverse, and Xb as the strictly shortest
+    of all vectors with the least error. The proof follows the four steps: A maps N^⊥ bijectively to W, X is the
+    projection P followed by the inverse of this bijection, so that AX = P and XA = Q, the products AY and YA of
+    any partner are compared with P and N^⊥, and the last step uses the unique nearest point and Pythagoras. Orthonormal
+    bases of W, N and N^⊥ are taken from Mathlib, and the properties of the projections from the certificate of
+    lin.nearest.projection. The steps are proved for linear maps between inner product spaces and carried over to
+    matrices at the end.'

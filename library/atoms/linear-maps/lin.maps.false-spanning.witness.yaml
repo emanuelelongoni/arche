@@ -2,9 +2,14 @@ id: lin.maps.false-spanning.witness
 kind: witness
 cluster: linear-maps
 status: draft
-body: Test a repeated instruction. Let e = (1, 0), n = (0, 1) and d = (1, 1). Every (x, y) equals
-  xe + yn. The nontrivial relation e + n − d = 0 makes the list dependent. Readings 2, 3 and
-  6 cannot extend because linearity gives T(d) = T(e) + T(n) = 5.
+title: The third value is already decided
+gist: A relation between the vectors must also hold between the values.
+body: |-
+  Let $v_1=(1,0)$, $v_2=(0,1)$ and $v_3=(1,1)$. They span $\mathbb Q^2$, because $(x,y)=xv_1+yv_2$. Prescribe the values $2$, $3$ and $6$. If $T$ is linear with $T(v_1)=2$ and $T(v_2)=3$, then $T(v_3)=T(v_1+v_2)=2+3=5$, and not $6$. So there is no such map.
+
+  *What is true*
+
+  There is at most one linear map with given values on a spanning list, because every vector is a combination of the list. There is one for all choices of values only if the list is independent [[lin.bases.free]]. Here the relation $v_1+v_2-v_3=0$ is the obstacle.
 source:
   path: library/sources/L.p113-116.directions.json
   part: false.witness
@@ -21,6 +26,10 @@ requires:
 - atom: lin.maps.linear
   capability: apply
   reason: Compare the height changes under addition and rational scaling.
+relations:
+- relation: contrasts-with
+  target: lin.bases.free
+  reason: That statement says exactly for which families every choice of values extends.
 steps:
 - id: diagonal
   output: The diagonal is the sum of the two axes.
@@ -31,5 +40,5 @@ steps:
 lean:
   path: lean/Arche/Lessons/Linear/BasisExtension.lean
   declaration: Arche.BasisExtension.obstruction
-  scope: Specific spanning formula, dependence relation and nonexistence of a rational linear
-    map with readings 2, 3 and 6.
+  scope: Specific spanning formula, dependence relation and nonexistence of a rational linear map with readings
+    2, 3 and 6.

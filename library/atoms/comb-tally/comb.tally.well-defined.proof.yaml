@@ -1,0 +1,63 @@
+id: comb.tally.well-defined.proof
+kind: proof
+cluster: comb-tally
+status: draft
+title: Take one element away on both sides
+gist: After an exchange the last element goes to the last place, and both can be removed.
+body: |-
+  *The idea*
+
+  If $m$ things have different places among $n$ places, take away the last thing and its place. Then $m-1$ things have different places among $n-1$ places. Go on until nothing is left to place.
+
+  *The argument*
+
+  *Step 1.* If $f:\{1,\ldots,m\}\to\{1,\ldots,n\}$ is injective, then $m\le n$. Use induction on $n$, for all $m$ at once. For $n=0$ there is no map from a nonempty set to the empty set, so $m=0$. Let $n\ge1$. If $m=0$, nothing is to be shown. Otherwise let $t$ be the bijection of $\{1,\ldots,n\}$ that exchanges $f(m)$ and $n$ and leaves all other numbers alone; if $f(m)=n$, it is the identity. Then $g=t\circ f$ is injective and $g(m)=n$. So $g$ sends the numbers $1,\ldots,m-1$ to different numbers that are not $n$. This is an injective map $\{1,\ldots,m-1\}\to\{1,\ldots,n-1\}$, and by induction $m-1\le n-1$.
+
+  *Step 2.* If $f:\{1,\ldots,m\}\to\{1,\ldots,n\}$ is surjective, then $m\ge n$. For $y\in\{1,\ldots,n\}$ let $h(y)$ be the least $x$ with $f(x)=y$. Since $f(h(y))=y$, different $y$ have different $h(y)$. So $h$ is an injective map in the other direction, and the first step gives $n\le m$.
+
+  *Step 3.* If a set has a count $c$ up to $m$ and a count $d$ up to $n$, then $m=n$. The map $d^{-1}\circ c:\{1,\ldots,m\}\to\{1,\ldots,n\}$ is bijective. By the first step $m\le n$, and by the second $m\ge n$. $\blacksquare$
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+proves: comb.tally.well-defined
+requires:
+- atom: comb.tally.number
+  capability: apply
+  reason: Two counts of one set give a bijection between two initial pieces of the numbers.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: If $f:\{1,\ldots,m\}\to\{1,\ldots,n\}$ is injective, then $m\le n$.
+  title: An injective map shows that there is room
+- id: s2
+  output: If $f:\{1,\ldots,m\}\to\{1,\ldots,n\}$ is surjective, then $m\ge n$.
+  title: A surjective map can be turned round
+  after:
+  - s1
+- id: s3
+  output: If a set has a count $c$ up to $m$ and a count $d$ up to $n$, then $m=n$.
+  title: Two counts end alike
+  after:
+  - s1
+  - s2
+hypotheses:
+- hypothesis: The first map is injective.
+  used_in:
+  - s1
+- hypothesis: The second map is surjective.
+  used_in:
+  - s2
+- hypothesis: The set has two counts.
+  used_in:
+  - s3
+lean:
+  path: lean/Arche/Lessons/First/W9Counting/Number.lean
+  declaration: Arche.Lessons.First.W9Counting.Number.well_defined
+  scope: 'Parts (a), (b), (c) for all m, n ≥ 0, with a count defined as a bijection from {1,…,n}. The proof is that
+    of the text: induction on n after exchanging f(m) and n, least preimages for a surjective map, then the map
+    d⁻¹∘c.'

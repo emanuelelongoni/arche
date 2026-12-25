@@ -1,0 +1,66 @@
+id: lin.bases.dependent.proof
+kind: proof
+cluster: lin-bases
+status: draft
+title: Divide by a coefficient that is not zero
+gist: One nonzero coefficient is enough to solve the relation for its vector.
+body: |-
+  *The idea*
+
+  In a relation one may move one vector to the other side. To have it there with the coefficient $1$, one divides.
+
+  *The argument*
+
+  *Step 1.* If $\sum_ic_ib_i=0$ and $c_k\ne0$, then $b_k=\sum_{i\ne k}(-c_k^{-1}c_i)b_i$. Subtract all terms with $i\ne k$ and multiply by $c_k^{-1}$.
+
+  *Step 2.* If $b_k=\sum_{i\ne k}a_ib_i$, then the family is not independent. The coefficients $1$ at $k$ and $-a_i$ at $i\ne k$ give the zero vector, and they are not all zero. With the first step this proves (a).
+
+  *Step 3.* In an independent family no vector is $0$ and no two are equal. If $b_k=0$, then $b_k$ is the empty combination of the others. If $b_k=b_l$ with $k\ne l$, then $b_k=1b_l$ is a combination of the others. The second step applies.
+
+  *Step 4.* A single vector $b\ne0$ is an independent family. If $rb=0$, then $r=0$ by [[lin.spaces.zero-laws]]. $\blacksquare$
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+proves: lin.bases.dependent
+requires:
+- atom: lin.coords.basis
+  capability: apply
+  reason: Use that independence allows only the zero coefficients for the zero vector.
+- atom: lin.spaces.zero-laws
+  capability: apply
+  reason: Know that $rb=0$ and $b\ne0$ give $r=0$.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: If $\sum_ic_ib_i=0$ and $c_k\ne0$, then $b_k=\sum_{i\ne k}(-c_k^{-1}c_i)b_i$.
+  title: From a relation to a combination
+- id: s2
+  output: If $b_k=\sum_{i\ne k}a_ib_i$, then the family is not independent.
+  title: From a combination to a relation
+- id: s3
+  output: In an independent family no vector is $0$ and no two are equal.
+  title: Zero and repeated vectors
+  after:
+  - s2
+- id: s4
+  output: A single vector $b\ne0$ is an independent family.
+  title: A single vector
+hypotheses:
+- hypothesis: $K$ is a field.
+  used_in:
+  - s1
+  - s4
+  note: Over the integers the family $2,3$ satisfies $3\cdot2-2\cdot3=0$, and neither number is a multiple of the
+    other.
+lean:
+  path: lean/Arche/Lessons/First/L1Bases/Families.lean
+  declaration: Arche.Lessons.First.L1Bases.Families.dependent
+  scope: Parts (a) and (b) for an arbitrary family over a field, with independence written out through settings
+    (finitely supported coefficients); a combination of the others is a setting that is 0 at k. The four steps of
+    the prose are followed in order; that rb=0 and b≠0 give r=0 is taken from Mathlib. The remark on the integers
+    is not formalised.

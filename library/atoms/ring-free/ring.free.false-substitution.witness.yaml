@@ -1,0 +1,49 @@
+id: ring.free.false-substitution.witness
+kind: witness
+cluster: ring-free
+status: draft
+title: X commutes with the coefficients, a matrix need not
+gist: In the polynomial ring X times c is c times X, and this equation is lost for two matrices.
+body: |-
+  Let $K$ be a field and $R=M_2(K)$, and take
+  $$s=\begin{pmatrix}0&1\\0&0\end{pmatrix},\qquad c=\begin{pmatrix}1&0\\0&0\end{pmatrix}.$$
+  Then $sc=0$ and $cs=s\ne0$. In $R[X]$ we have $Xc=cX$. A homomorphism $\Phi$ with the two properties would give $sc=\Phi(Xc)=\Phi(cX)=cs$, a contradiction.
+
+  *Where the argument breaks*
+
+  The formula $\Phi(\sum_ia_iX^i)=\sum_ia_is^i$ defines an additive map for every $s$. It respects the product $X\cdot c$ only if $sc=cs$.
+
+  *What is true*
+
+  By [[ring.free.universal]] such a homomorphism exists exactly if $s$ commutes with all elements of $R$. For a commutative ring this is no condition.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+refutes: ring.free.false-substitution
+requires:
+- atom: ring.free.false-substitution
+  capability: read
+  reason: Look for a relation that a homomorphism would have to respect.
+- atom: ring.divisors.matrices
+  capability: apply
+  reason: Multiply two by two matrices.
+relations:
+- relation: contrasts-with
+  target: ring.poly.left-evaluation
+  reason: Values can still be defined by a formula, but the value of a product need not be the product of the values.
+- relation: contrasts-with
+  target: ring.free.universal
+  reason: Substitution for elements that commute with the coefficients.
+parts:
+- id: where-the-argument-breaks
+  title: Where the argument breaks
+- id: what-is-true
+  title: What is true
+lean:
+  path: lean/Arche/Lessons/First/W6Polynomials/Universal.lean
+  declaration: Arche.Lessons.First.W6Polynomials.Universal.falseSubstitution
+  scope: 'For every field the two matrices of the prose with sc = 0 and cs = s ≠ 0, and the contradiction from Xc
+    = cX; also the negation of the claim itself. Also proved: for every ring and every s the formula defines an
+    additive map, which respects the product X·c exactly if sc = cs; the homomorphism exists exactly if s commutes
+    with all elements, and always over a commutative ring.'

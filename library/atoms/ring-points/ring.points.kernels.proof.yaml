@@ -1,0 +1,73 @@
+id: ring.points.kernels.proof
+kind: proof
+cluster: ring-points
+status: draft
+title: Divide by the ideal, then form fractions
+gist: The quotient by a prime ideal is a domain, and a domain lies in its field of fractions.
+body: |-
+  *The argument*
+
+  *Step 1.* The kernel of a homomorphism $f:R\to K$ to a field is a prime ideal. It is an ideal, and it does not contain $1$, since $f(1)=1\ne0$. If $f(a)f(b)=f(ab)=0$, then one of the factors is $0$, because $K$ is a field.
+
+  *Step 2.* A prime ideal $P$ is the kernel of the composite $R\to R/P\to K$, where $K$ is the field of fractions of $R/P$. By [[ring.spec.quotient-domain]] $R/P$ is a domain. By [[ring.fractions.inclusion]] the second map is injective. So an element goes to $0$ in $K$ exactly if its class in $R/P$ is $0$, that is, if it lies in $P$. This proves (a).
+
+  *Step 3.* An ideal $M$ is maximal exactly if it is the kernel of a surjective homomorphism to a field. If $M$ is maximal, then $R/M$ is a field by [[ring.maximal.field]], and $R\to R/M$ is surjective with the kernel $M$. Conversely let $f:R\to K$ be surjective with the kernel $M$. By [[ring.forced.descent]] $f$ gives a homomorphism $R/M\to K$. It is surjective, and it is injective since only the class of $M$ goes to $0$. So $R/M$ is a field and $M$ is maximal.
+
+  *Step 4.* $R$ is a domain exactly if it is isomorphic to a subring of a field. $R$ is a domain exactly if the ideal $\{0\}$ is prime. By Steps 1 and 2 this holds exactly if some homomorphism from $R$ to a field has the kernel $\{0\}$, that is, is injective. Then $R$ is isomorphic to its image. Conversely an isomorphism onto a subring of a field is such an injective map.
+
+  *Step 5.* Two surjective homomorphisms $f:R\to K$ and $g:R\to L$ to fields have the same kernel exactly if $g=\theta\circ f$ for an isomorphism $\theta:K\to L$. If $\theta$ exists, then $g(a)=0$ exactly if $f(a)=0$. Conversely let the kernels be equal. Then $f(a)=f(b)$ holds exactly if $a-b$ is in the kernel, and so exactly if $g(a)=g(b)$. Therefore $\theta(f(a))=g(a)$ defines an injective map on $K=f(R)$. It respects sums, products and $1$, since $f$ and $g$ do, and it is surjective since $g$ is. $\blacksquare$
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+proves: ring.points.kernels
+requires:
+- atom: ring.spec.quotient-domain
+  capability: apply
+  reason: R/P is a domain exactly if P is prime.
+- atom: ring.maximal.field
+  capability: apply
+  reason: R/M is a field exactly if M is maximal.
+- atom: ring.fractions.inclusion
+  capability: apply
+  reason: A domain is contained in its field of fractions.
+- atom: ring.forced.descent
+  capability: apply
+  reason: A ring map that kills an ideal descends to the quotient.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The kernel of a homomorphism $f:R\to K$ to a field is a prime ideal.
+  title: Kernels are prime
+- id: s2
+  output: A prime ideal $P$ is the kernel of the composite $R\to R/P\to K$, where $K$ is the field of fractions
+    of $R/P$.
+  title: Prime ideals are kernels
+- id: s3
+  output: An ideal $M$ is maximal exactly if it is the kernel of a surjective homomorphism to a field.
+  title: Surjective maps
+- id: s4
+  output: $R$ is a domain exactly if it is isomorphic to a subring of a field.
+  title: Subrings of fields
+  after:
+  - s1
+  - s2
+- id: s5
+  output: Two surjective homomorphisms $f:R\to K$ and $g:R\to L$ to fields have the same kernel exactly if $g=\theta\circ
+    f$ for an isomorphism $\theta:K\to L$.
+  title: Equal kernels
+hypotheses:
+- hypothesis: $R$ is commutative
+  used_in:
+  - s2
+  - s3
+lean:
+  path: lean/Arche/Lessons/First/W6Points/Kernels.lean
+  declaration: Arche.Lessons.First.W6Points.Kernels.kernels
+  scope: 'Parts (a) to (d) for every commutative ring, by the five steps of the prose: the field of fractions of
+    R/P, the bijective map R/M → K, the zero ideal for part (c), and the rule θ(f(a)) = g(a). In (a), (b) and (c)
+    the field is taken in the same universe as R, a point of set-theoretic size only; the lemmas on kernels hold
+    for a field in any universe. Taken from Mathlib, as the prose cites them, are the criteria for R/I to be a domain
+    or a field, the embedding of a domain in its field of fractions, and the descent of a map to the quotient.'

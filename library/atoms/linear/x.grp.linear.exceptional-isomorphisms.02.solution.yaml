@@ -3,13 +3,15 @@ kind: solution
 cluster: linear
 status: draft
 body: |-
-  *$p = 7$.* A Sylow $7$-subgroup has order $7$ and contains six elements of order $7$; two different subgroups of prime order meet only in the identity. So the $48$ elements of order $7$ lie in $48/6 = 8$ subgroups.
+  *$p = 7$.* A Sylow $7$-subgroup has order $7$ and contains six elements of order $7$. Two different subgroups of prime order have only the identity in common. So the $48$ elements of order $7$ lie in $48/6 = 8$ subgroups.
 
   *$p = 3$.* In the same way the $56$ elements of order $3$ lie in $56/2 = 28$ subgroups of order $3$.
 
-  *$p = 2$.* A Sylow $2$-subgroup has order $8$. One of them is the group $U$ of upper unitriangular matrices ([[grp.sylow.sylow-of-gl]]), which is the Heisenberg group over $\mathbb{F}_2$ and is dihedral of order $8$ ([[grp.linear.eg-heisenberg-over-f2-is-d4]]); it has exactly two elements of order $4$. All Sylow $2$-subgroups are conjugate ([[grp.sylow.conjugacy]]), so each has exactly two elements of order $4$. Every element of order $4$ generates a subgroup of order $4$, which lies in some Sylow $2$-subgroup ([[grp.sylow.containment]]). So the $42$ elements of order $4$ are covered by the Sylow $2$-subgroups, two at most from each: $n_2 \ge 21$. And $n_2$ divides $168/8 = 21$ ([[grp.sylow.counting]]). So $n_2 = 21$.
+  *$p = 2$.* A Sylow $2$-subgroup has order $8$. One of them is the group $U$ of the invertible upper triangular matrices. For their diagonal entries are $1$, and the three entries above the diagonal are free. Let $x$ and $y$ be the entries next to the diagonal and $z$ the one in the corner. Write such a matrix as $I + N$. Then $(I + N)^2 = I + N^2$, as $2 = 0$, and the only entry of $N^2$ that can be different from $0$ is the one in the corner, which is $xy$. So $(I + N)^2 \ne I$ exactly when $x = y = 1$. As $z$ is $0$ or $1$, there are two such matrices. Their order divides $8$ and is greater than $2$. It is $4$, since $(I + N)^4 = I + N^4$ and $N^4 = 0$.
 
-  Answer: $8$, $28$, $21$. (It follows that each element of order $4$ lies in exactly one Sylow $2$-subgroup.)
+  So $U$ has exactly two elements of order $4$. All Sylow $2$-subgroups are conjugate ([[grp.sylow.conjugacy]]), so each has exactly two. Every element of order $4$ generates a subgroup of order $4$, which lies in some Sylow $2$-subgroup ([[grp.sylow.containment]]). So the $42$ elements of order $4$ are covered by the Sylow $2$-subgroups, with two in each. Hence $n_2 \ge 21$. And $n_2$ divides $168/8 = 21$ ([[grp.sylow.counting]]). So $n_2 = 21$.
+
+  The numbers are $8$, $28$ and $21$. It follows that each element of order $4$ lies in exactly one Sylow $2$-subgroup.
 source:
   path: lessons/groups/linear/11-exceptional-isomorphisms.md
   first: 799

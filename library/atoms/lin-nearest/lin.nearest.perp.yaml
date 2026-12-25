@@ -1,0 +1,23 @@
+id: lin.nearest.perp
+kind: statement
+cluster: lin-nearest
+status: draft
+title: How large a perpendicular space is
+gist: For a nondegenerate form the dimensions add up without any positivity, but a subspace may meet what is perpendicular
+  to it.
+body: |-
+  Let $b$ be a symmetric or alternating bilinear form on a vector space $V$ of finite dimension over a field, and let $U$ be a subspace of $V$.
+
+  (a) $\dim U+\dim U^\perp=\dim V+\dim(U\cap V^\perp)$.
+
+  (b) If $b$ is nondegenerate, then $\dim U+\dim U^\perp=\dim V$ and $(U^\perp)^\perp=U$.
+
+  (c) $V=U\oplus U^\perp$ if and only if $U\cap U^\perp=\{0\}$, that is, if and only if $b$ is nondegenerate on $U$.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+requires:
+- atom: lin.nearest.form
+  capability: read
+  reason: Know perpendicular spaces for a symmetric or alternating form.

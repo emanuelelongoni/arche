@@ -1,0 +1,46 @@
+family: uniform
+title: Are the fibres of one size?
+marks:
+  purpose: check-the-fibres
+  capability: apply
+  about:
+  - grp.order.uniform-fibres
+  needs_by_world:
+    Z/n:
+    - remainders
+  load: 2
+  belief: A map with a tidy formula has equal fibres.
+form: yesno
+cases: 'Three kinds, for n from 5 to 12. square: x to x^2 on Z/n, also for n = 4 and 16. multiple: x to kx on Z/n,
+  k from 2 to 4. units: x to x^2 on the units of Z/n.'
+slots:
+  n: n
+  k: k (only for multiple)
+  fibres: 'the fibres in words, such as $0$ comes from $0, 3$; $1$ comes from $1, 4$'
+variants: square-yes, square-no, multiple, units
+answer: true when all non-empty fibres have the same size
+question:
+  square-yes: 'Look at the map $x \mapsto x^2$ on $\mathbb{Z}/{n}$. Do all its non-empty fibres have the same size?'
+  square-no: 'Look at the map $x \mapsto x^2$ on $\mathbb{Z}/{n}$. Do all its non-empty fibres have the same size?'
+  multiple: 'Look at the map $x \mapsto {k}x$ on $\mathbb{Z}/{n}$. Do all its non-empty fibres have the same size?'
+  units: 'Look at the map $x \mapsto x^2$ on the numbers in $1, \dots, {n}$ prime to ${n}$, multiplied modulo ${n}$.
+    Do all its non-empty fibres have the same size?'
+explanation:
+  square-yes: '{fibres}. No theorem promised this; one has to look.'
+  square-no: '{fibres}. Being given by a simple formula is no promise of equal fibres.'
+  multiple: '{fibres}. If $x$ is sent to $y$, then the others sent to $y$ are the $x + d$ with ${k}d = 0$. So every
+    fibre that is not empty is a copy of the one over $0$.'
+  units: '{fibres}. If $x$ is sent to $y$, then the others sent to $y$ are the $xd$ with $d^2 = 1$. So every fibre
+    that is not empty is a copy of the one over $1$.'
+correct: For every homomorphism from a finite group all non-empty fibres have the size of the kernel. For the squares
+  on Z/n, n from 4 to 12 and n = 16, the answer of each row holds.
+draw: variant
+lean:
+  status: certified
+  path: lean/Arche/Drills/Uniform.lean
+  declaration: Arche.Drills.Uniform.certificate
+  scope: For every homomorphism of groups, finite or not, each non-empty fibre is a coset of the kernel. The sizes
+    are compared as numbers, so that comparison says something only for finite fibres; here all are finite. Multiplication
+    by k on Z/n and squaring on the units of Z/n are homomorphisms, for all n and k. For each of the 42 rows the
+    listed fibres are the non-empty ones, and the key is true exactly when they all have the same size. Two rows
+    have the variant square-yes, n = 4 and n = 16. The printed text of the rows is not part of the theorem.

@@ -8,6 +8,118 @@ A loom: the threads are ways of counting, and the pattern is graphs, orders and 
 
 Without making a list.
 
+<a id="counting-means"></a>
+
+### What does it mean to count?
+
+To match a set with an initial piece of the whole numbers. The last number used does not depend on the matching, and that needs a proof. From then on one hardly ever counts one by one. One matches the set with another one, cuts it into pieces, maps it to something simpler and adds the fibres, or counts one table by rows and by columns. If pieces overlap, one adds and subtracts in turn until each element has been counted once.
+
+*What belongs here.* A reading belongs if it explains a way of finding a number of elements from maps between finite sets. Identities that are proved for their own sake, and sequences studied as a whole, belong to the inquiries that follow.
+
+1. **When have two collections the same number of elements?** 2 atoms.
+   - *Answer:* When they can be matched, element by element. A count matches a set with the numbers $1,\dots,n$, and two counts of the same finite set always end at the same $n$, because $n$ things do not fit into fewer places. Four rules follow: disjoint sets are added, a part of a finite set has fewer elements unless it is everything, a set is counted by the fibres of a map, and pairs are multiplied. For infinite sets the second rule is false.
+   - *Opening:* A thousand players enter a tournament. Two play in each game, there is no draw, and the loser goes home. The tournament ends when one player is left. How many games are played?
+   - *Afterwards the reader can* replace a count by a bijection, and say why the map is injective and why it is surjective
+   - *Afterwards the reader can* prove that the number of elements does not depend on the order of counting
+   - *Afterwards the reader can* count a set by the fibres of a map out of it
+   - *Afterwards the reader can* match an infinite set with a proper part of itself, and say why no finite set can be matched like that
+   - *Leads to* [In how many ways can one choose?](#counting-means): Fibres of equal size turn a sum into a product.
+   - *Leads to* [Why do all the cosets of a subgroup have the same size?](groups.md#fibres): The same rule of fibres, and now a group makes them equal. The theorem carries over word for word.
+   - *Leads to* [What does new information do to a chance?](probability.md#independence): If finitely many cases are equally likely, a probability is a quotient of two counts.
+   - *For the writer:* Used from elsewhere: maps, composition, injective, surjective and bijective maps, and induction. Lane w1 defines them in the first words of sets; link that reading once it is on the base branch, and until then say each in half a line. The picture has the map from three points to four places with the values 2, 1, 3. The places 3 and 4 are exchanged, and then the last point and the last place are taken away. The counts of a set are a torsor under the permutations of the numbers; say it in one sentence and lead to the reading on torsors. For infinite sets use the whole numbers with $n\mapsto n+1$, which matches them with a proper part, and not the group in the second half of the witness. The proof of the second rule breaks at its first sentence, "by a count of $B$": an infinite set has none. Of the technique show only its first section.
+2. **In how many ways can one choose?** 4 atoms.
+   - *Answer:* That depends on two questions: does the order matter, and may something be chosen twice? Words and arrangements are built letter by letter, and the numbers of possibilities are multiplied. If the order does not matter, one forgets it and divides by the size of the fibres. This is allowed only when all fibres have one size, so selections with repetition need another idea.
+   - *Opening:* Four words of two letters can be written with $a$ and $b$. Now forget the order. Two letters can be ordered in $2$ ways, so there should be $\frac42=2$ selections with repetition. But there are three: two $a$, two $b$, or one of each.
+   - *Afterwards the reader can* name the kind of choice in a question in words, and count it
+   - *Afterwards the reader can* say when one may divide by the number of orders, and show what goes wrong otherwise
+   - *Afterwards the reader can* count the words with prescribed letters in two ways
+   - *Afterwards the reader can* expand a power of a sum of commuting elements
+   - *Needs* [When have two collections the same number of elements?](#counting-means): The rule of fibres, which gives both the product and the division.
+   - *Leads to* [What happens to objects when their series are multiplied?](#series-memory): Words and selections of every length are counted at once.
+   - *Leads to* [How do two counts of one thing prove something?](#count-first): Identities between these numbers, each proved by counting one set twice.
+   - *Leads to* [How do you count orbits when the stabilisers differ?](groups.md#orbit-counting): When a group confuses things and the fibres differ in size, one takes the mean number of fixed points. The theorem repairs the failed division.
+   - *For the writer:* Used from elsewhere: commuting elements of a ring; numbers are enough at a first reading. Show comb.count.binomial after the count of arrangements, on which its formula rests, and leave out its last two sentences, on elements of a field. In stars and bars the letters $n$ and $k$ are exchanged against the selections; say so. The technique of successive choices needs that the number of possibilities does not depend on the earlier choices; the pairs $i<j$ from $1,2,3$ show it. Problems: x.comb.tally.letters, and x.comb.tally.compositions, whose second part is solved by matching a set with itself. The picture is a table with two rows and two columns, order or not and repetition or not, with the case of two letters drawn in each field, and with threads from the words to the selections that show the sizes 1, 2, 1.
+3. **What does one learn by counting the same thing twice?** 3 atoms.
+   - *Answer:* That a statement about rows is a statement about columns. The marks in a table have one total, however one goes through them. So two averages belong together. If every row has at least $a$ marks and every column at most $b$, the numbers of rows and columns are bound to each other. And some column has at least the average. If there are more objects than boxes, this last remark is the pigeonhole principle.
+   - *Opening:* At a ball every dance is danced by one of the 100 people who lead and one of the 100 who follow. Afterwards the leaders say that they danced with 7 different partners on average. The followers say 4. Nobody needs to be asked again: some of these answers are wrong.
+   - *Afterwards the reader can* find the table behind a question, and say what a mark in it means
+   - *Afterwards the reader can* compare the number of rows with the number of columns, from a bound for each
+   - *Afterwards the reader can* show that something exists because it is reached on average
+   - *Needs* [When have two collections the same number of elements?](#counting-means): The total is counted by the fibres of two maps.
+   - *Needs* [In how many ways can one choose?](#counting-means): Binomial coefficients, for the identity in which subsets are sorted by what they take from one part.
+   - *Leads to* [What is a graph, and when are two graphs the same?](#graph-means): In the table of points and lines each column has two marks.
+   - *Leads to* [Why must six people contain three?](#ramsey): The pigeonhole principle, used again and again, forces order.
+   - *Leads to* [What does an average guarantee?](#chance-exists): An average over a finite probability space proves that a thing exists. It is the same theorem with weights.
+   - *For the writer:* Problems: x.comb.tally.divisors, and x.comb.ramsey.same-number-of-friends, where the boxes must first be made one fewer. Of Vandermonde's identity show only parts (a) and (b), and leave out the remark on polynomials. Its second part uses that choosing $i$ people is choosing the $n-i$ who stay out. For the pigeonhole principle the rows are the objects, with one mark each, and the columns are the boxes. Its part (b) is about infinite collections, where the rule of sum replaces the average: finitely many finite sets have a finite union. The picture is a table with three leaders and three followers, with the sums 2, 1, 3 at the rows, 3, 2, 1 at the columns, and 6 at the corner.
+4. **How does one count what overlaps?** 4 atoms.
+   - *Answer:* Add the sizes, subtract the common parts of pairs, add those of triples, and so on. An element that lies in $d$ of the sets is counted once in the end, because a set with $d\ge1$ elements has as many even subsets as odd ones. If one stops early, one knows on which side one errs. The same numbers also say how many elements lie in exactly $m$ of the sets.
+   - *Opening:* Three sets have two elements each, and any two of them share exactly one. Draw each set as a line that joins two points. How large is the union? Three, says one person, and draws a triangle. Four, says another, and draws a star. Both are right, so the pairs do not tell everything.
+   - *Afterwards the reader can* count the elements outside several sets, and check the formula on a single element
+   - *Afterwards the reader can* bound a number by stopping early
+   - *Afterwards the reader can* count the primes up to a bound from a few small ones
+   - *Afterwards the reader can* recognise in a question the sets that overlap
+   - *Needs* [What does one learn by counting the same thing twice?](#counting-means): Elements and sets of indices are the rows and columns of a table.
+   - *Needs* [In how many ways can one choose?](#counting-means): The number of the sets of $j$ indices.
+   - *Leads to* [What does inclusion and exclusion undo?](#count-first): The alternating sum undoes a sum over subsets, and the same is true over any order in which each element has finitely many below it.
+   - *Leads to* [What does the simplest sieve give?](numbers.md#sieves): The primes strike out their multiples. The bounds from stopping early carry over as they stand.
+   - *For the writer:* The theorem counts what lies in none of the sets. For the union take $X$ to be the union itself, so that this number is $0$, and solve for $|X|$. Write the formula out for two sets before the general sum. Problem: x.comb.tally.primes. The other proof of inclusion and exclusion, by multiplying out, may follow as a tangent. Derangements are the hats: if $n$ people take a hat at random, all $n!$ ways are equally likely, and the chance $D_n/n!$ that nobody has the own one is 0.375 for four people and 0.3679 to four digits for ten and for ten thousand. The sum explains why it settles. That the limit is $1/e$ is a fact of analysis and only named. The picture shows the triangle and the star, and beside them the centre of the star with its weights $+3$, $-3$, $+1$.
+
+<a id="series-memory"></a>
+
+### What does a power series remember of a sequence?
+
+Everything, since the sequence is its list of coefficients. What one gains is an algebra. Adding series puts two families without common objects together, multiplying them forms pairs, and $\frac1{1-A}$ belongs to sequences of any length. A recurrence becomes an equation that one can solve. If the objects live on a set with names, one divides by factorials, and then the product shares out the names.
+
+*What belongs here.* A reading belongs if it translates between a way of building objects, a recurrence and an operation with formal power series, and uses it to count. How fast the coefficients grow, and series as functions of a number, belong to analysis. Partitions of numbers and the inversion of series belong to the inquiries that follow.
+
+1. **What happens to objects when their series are multiplied?** 3 atoms.
+   - *Answer:* They are paired. The coefficient of $X^n$ in a product collects all ways to share the size $n$ between two parts. So putting disjoint families together, forming pairs and stringing objects of positive size together become adding, multiplying and taking an inverse. And a question on objects may be answered by factoring a polynomial.
+   - *Opening:* Two dice carry the numbers 1, 2, 2, 3, 3, 4 and 1, 3, 4, 5, 6, 8. Throw both and add. Every sum from 2 to 12 is exactly as likely as with ordinary dice. How does one find such dice, and are there others with whole numbers from 1 upwards?
+   - *Afterwards the reader can* write the series of a family of objects with sizes, and read numbers off a series
+   - *Afterwards the reader can* translate union, pairs and finite sequences into sum, product and inverse, and check that no object has size zero
+   - *Afterwards the reader can* invert a series coefficient by coefficient, and say when this fails
+   - *Afterwards the reader can* turn a question on sums into a question on factors of a polynomial
+   - *Needs* [When have two collections the same number of elements?](#counting-means): The rules of sum and product, applied to the objects of each size.
+   - *Needs* [In how many ways can one choose?](#counting-means): Words and selections, which are the first examples.
+   - *Leads to* [What does a recurrence know about its solutions?](#series-memory): Rows of coins give a series with a denominator, and a denominator is a recurrence.
+   - *Leads to* [What does a diagram show?](#partitions): With coins of every value one pays with the parts of a partition, and the series is an infinite product.
+   - *For the writer:* Used from elsewhere: a commutative ring, for which the whole numbers and the fractions are enough at a first reading, and polynomials with their factors. Read "degree $n$" as "the coefficient of $X^n$". Say in one line what irreducible means and that a polynomial with whole coefficients has only one factorisation, up to order and signs. In the definition of series the letter is a small $x$; write $X$ throughout. Begin with two short polynomials, $(X+X^2)(X+X^3)$, multiplied term by term beside the table of the four pairs, before the general rule. The words with two letters come twice, as $\sum2^nX^n$ and as sequences of two objects of size 1. The dice open the reading and close it. Problem: x.comb.genfun.change, whose second part is counted by the Fibonacci numbers; the next reading finds a formula for them. The picture is the table of the 36 pairs for the strange dice, with equal sums joined, beside bars of the heights 1, 2, 3, 4, 5, 6, 5, 4, 3, 2, 1. Without the condition that the numbers begin at 1, the numbers 0 to 5 and 2 to 7 would do as well; say so.
+2. **What does a recurrence know about its solutions?** 2 atoms.
+   - *Answer:* How many there are and how two of them differ. The first $r$ terms may be chosen freely, and they determine the rest. Two solutions of a recurrence with an added term $d_n$ differ by a solution of the recurrence without it. If the characteristic polynomial has $r$ different roots, every solution of the latter is a sum of multiples of geometric sequences. If a root other than $0$ is repeated, powers of $n$ come in, and the series shows why.
+   - *Opening:* Take the golden ratio $\varphi=\frac{1+\sqrt5}2=1.618\ldots$ and divide $\varphi^{10}$ by $\sqrt5$. The result is $55.0036\ldots$ In the sequence 0, 1, 1, 2, 3, 5, 8, …, where each number is the sum of the two before, the place 10 has the number 55, counted from 0. Rounding gives the right number at every place. Why should whole numbers, made by adding, come from powers of an irrational number?
+   - *Afterwards the reader can* say how many solutions a linear recurrence has, and name coordinates for them
+   - *Afterwards the reader can* solve a recurrence with different roots from its initial values
+   - *Afterwards the reader can* remove a constant right side by a well chosen solution
+   - *Afterwards the reader can* recognise a repeated root, and say what the solutions are then
+   - *Needs* [What happens to objects when their series are multiplied?](#series-memory): The inverse of a series, for the fraction that belongs to a recurrence.
+   - *Leads to* [What is left of a group if we keep only how it moves itself?](groups.md#fibres): The solutions with a right side form a torsor. Choosing one of them as origin removes the right side.
+   - *Leads to* [What does an eigenvalue depend on?](linear.md#invariant): Forgetting the first term is a linear map of the space of solutions to itself, and the geometric sequences are its eigenvectors. The roots are the eigenvalues.
+   - *For the writer:* Used from elsewhere: a field, linear maps between spaces of finite dimension, and that an injective one between spaces of equal dimension is surjective. In small cases, $r=2$, one can solve the two equations by hand; do so for the Fibonacci numbers first. Say "torsor" only after the sentence on differences, and explain it there: a set on which a group acts so that exactly one element carries any given point to any other. In the theorem on fractions the polynomial $Q$ is the characteristic polynomial read backwards, so the $\lambda_i$ are its roots, provided that $c_r\ne0$. Take real or complex numbers for the field $K$. In the proof the rule of sums in Pascal's triangle is used once; say it. Putting a number for $X$ is allowed there after multiplying by the denominators, because then both sides are polynomials. Show it with $Q=(1-X)^2$ and the series $\sum(n+1)X^n$ before the general proof, whose third step needs partial fractions and dimension and may be folded. Problem: x.comb.genfun.push. The picture shows the plane of the two initial values $(a_0,a_1)$ for the recurrence of Fibonacci, with the two lines of geometric solutions in the directions $(1,\varphi)$ and $(1,\psi)$, and the point $(0,1)$ as $\frac1{\sqrt5}(1,\varphi)-\frac1{\sqrt5}(1,\psi)$.
+3. **What changes when the objects have names?** 4 atoms.
+   - *Answer:* The size $n$ is now a set of $n$ different elements, and a pair of objects must also share out the elements. There are $\binom nk$ ways to do this, and dividing the coefficients by $n!$ hides exactly these numbers in the product. The derivative adds one new element. In this way partitions into blocks and permutations are counted by short equations.
+   - *Opening:* Write 1. Begin each new row with the last number of the row before, and let each further number be its left neighbour plus the number above that neighbour. The rows are 1, then 1 2, then 2 3 5, then 5 7 10 15; each row is longer by one. The numbers 1, 1, 2, 5, 15 count something: in how many ways can 0, 1, 2, 3, 4 people sit down at tables, if only the company matters? What have the additions to do with it?
+   - *Afterwards the reader can* decide whether a question needs ordinary or exponential series
+   - *Afterwards the reader can* translate sharing out a set, and adding one element, into product and derivative
+   - *Afterwards the reader can* find the Bell numbers in three ways, by sorting, by the triangle and by the series
+   - *Afterwards the reader can* pass between powers, rising products and falling products with the two kinds of Stirling numbers
+   - *Needs* [What happens to objects when their series are multiplied?](#series-memory): Product and inverse of series, and what they count without names.
+   - *Needs* [In how many ways can one choose?](#counting-means): Binomial coefficients count the ways to choose the first part.
+   - *Needs* [How does one count what overlaps?](#counting-means): The number of surjective maps, by inclusion and exclusion.
+   - *Leads to* [What is a species?](#generating): A kind of structure, together with the way it is carried along when names change, is a species. Sum, product and derivative are defined for the structures themselves.
+   - *Leads to* [How is a series inverted?](#generating): Cutting a set into connected pieces is the exponential of a series, whatever the pieces are.
+   - *For the writer:* Used from elsewhere: partitions of a set, cycles of a permutation, and the derivative of a series, which is taken term by term. Say what each is in half a line. Give $\exp(A)=\sum\frac{A^n}{n!}$, for a series without constant term, before the definition. Before the theorem count the ways to divide three named elements into a first and a second part, either of which may be empty, and compare with the product of two ordinary series, which gives 4 and not 8. In the statement on Stirling numbers part (a) uses inclusion and exclusion from the inquiry before this one; show parts (b) and (c) first. The series of the Bell numbers uses $\exp(\exp X-1)$; write out its terms up to $X^3$. Problem: x.comb.genfun.bell-triangle, the triangle of the opening, so the reading ends on the second half of its first question; say so there, and recall Pascal's rule as a hint. The picture shows the fifteen partitions of four people, sorted by how many people do not sit with the last one, with the sums $1+3+3\cdot2+5$ of the recursion below.
+4. **Why do brackets, trees and polygons have the same numbers?** 2 atoms.
+   - *Answer:* Because each of them is cut in the same way into two smaller objects of its own kind. This gives one recursion with one beginning, and so one sequence. For the series it is a quadratic equation $C=1+XC^2$. The solution is found by completing a square, $1-2XC=\sqrt{1-4X}$, and the coefficients are $\frac1{n+1}\binom{2n}n$.
+   - *Opening:* A product of four factors is computed in three multiplications, and these can be done in $3!=6$ orders. But there are only five ways to set the brackets. Which two orders give the same brackets? And what else is counted by 1, 2, 5, 14?
+   - *Afterwards the reader can* find the cut that divides an object into two smaller ones, and prove that every pair arises exactly once
+   - *Afterwards the reader can* turn such a cut into a recursion and into an equation for the series
+   - *Afterwards the reader can* recognise the Catalan numbers in a new family of objects
+   - *Afterwards the reader can* compare a proof by an equation with one by a bijection
+   - *Needs* [What happens to objects when their series are multiplied?](#series-memory): A cut into a pair becomes a product of series.
+   - *Leads to* [What do words that never go below zero count?](#count-first): The same numbers count paths that never go below zero, and the rotation argument answers finer questions.
+   - *Leads to* [How is a series inverted?](#generating): Trees with any number of branches satisfy an equation of higher degree, and Lagrange's formula reads off its coefficients.
+   - *For the writer:* The comparison also speaks of a third proof, by rotation; it needs the ballot theorem and belongs to the reading on words that never go below zero. Used from elsewhere: a binary tree, which the statement on the four families defines by the cut itself, and the binomial coefficients $\binom{1/2}k$ with their rule of addition. For them say only that they are defined by the falling product and that the identity of Vandermonde, a polynomial identity, still holds. A balanced sequence has $n$ pairs of brackets, while a bracketing of $n+1$ factors as usually written has fewer, since the outermost pair is left out; say this before the refuted claim. The letter $t$ in the proof is our $X$. Show the recursion first and compute 1, 1, 2, 5, 14 from it; then the equation; then the formula. Of the four families take trees and polygons, and name the noncrossing partitions as the ones among all partitions that can be drawn on a circle without crossing. Problem: x.comb.genfun.handshakes. The picture shows the five bracketings of four factors, with the five trees and the five triangulated pentagons, matched by the cut: four sides of the pentagon carry the letters $a$, $b$, $c$, $d$, and the triangle at the fifth side is the last multiplication.
+
 <a id="count-first"></a>
 
 ### What can be counted without making a list?
@@ -51,7 +163,7 @@ Without making a list.
 2. **How does a determinant count tilings?** 7 atoms.
    - *Needs, traced:* [How many tableaux are there?](#tableaux)
 3. **How are two tilings joined?** 3 atoms.
-   - *Needs, traced:* [How is one basis exchanged for another?](linear.md#dimension)
+   - *Needs, traced:* [How much must two subspaces share?](linear.md#dimension)
 
 <a id="closed-forms"></a>
 
@@ -60,7 +172,7 @@ Without making a list.
 1. **How does a machine prove an identity?** 3 atoms.
    - *Needs, traced:* [How many solutions does a system of linear equations have?](linear.md#elimination) · [Which tests decide?](analysis.md#series)
 2. **Which are the classical sums?** 7 atoms.
-   - *Needs, traced:* [How do two counts of one thing prove something?](#count-first)
+   - *Needs, traced:* [What does one learn by counting the same thing twice?](#counting-means)
 
 ## Orders and inversion
 
@@ -73,7 +185,7 @@ What is comparable, and what is not.
 1. **What is the Möbius function of an order?** 3 atoms.
    - *Needs, traced:* [Why does the count not depend on the cutting?](topology.md#euler)
 2. **How wide is an order?** 4 atoms.
-   - *Needs, traced:* [Why must six people contain three?](#ramsey)
+   - *Needs, traced:* [What does one learn by counting the same thing twice?](#counting-means)
 
 <a id="matching-c"></a>
 
@@ -92,7 +204,7 @@ What is comparable, and what is not.
 
 1. **Why is the largest flow the smallest cut?** 5 atoms.
 2. **How many smallest cuts are there?** 3 atoms.
-   - *Needs, traced:* [What makes a graph a tree?](#graphs-first)
+   - *Needs, traced:* [How few lines hold everything together?](#graph-means)
 3. **When is a flow cheapest?** *(tangent)* 3 atoms.
    - *Needs, traced:* [What does equal dimension buy?](linear.md#dimension) · [Why does the count not depend on the cutting?](topology.md#euler) · [What certifies that there is none?](linear.md#inequalities)
 
@@ -108,6 +220,72 @@ What is comparable, and what is not.
 ## Graphs
 
 Points and lines, coloured, cut and drawn.
+
+<a id="graph-means"></a>
+
+### What is a graph?
+
+A finite set with a relation that is symmetric and never holds between a point and itself. One draws points and lines, but only the relation counts. Everything else is asked about this relation: when two graphs are the same, where one can go, how few lines hold everything together, when one can walk along every line once, and how many colours keep neighbours apart. A graph is also a space, and then "connected" keeps its meaning.
+
+*What belongs here.* A reading belongs if it explains a first property of finite graphs from walks and from maps between graphs. Counting the graphs of a kind, graphs in the plane, eigenvalues, and graphs with many edges belong to the inquiries that follow.
+
+1. **What is a graph, and when are two graphs the same?** 2 atoms.
+   - *Answer:* A graph says of any two points whether they are neighbours. For every question that does not mention the names of the points, two graphs are the same if a matching of their points respects neighbours and non-neighbours. To show that two graphs differ, one looks for a property that every such matching preserves. The numbers of lines at the points are one, and they are not enough. A graph with $n$ points can look like its complement exactly if $n$ or $n-1$ is divisible by 4.
+   - *Opening:* Draw a pentagon, and in another colour its five diagonals. The diagonals form a star. Follow the star with a pencil: it is a closed line through all five points, so it is a pentagon again. For which numbers of points can a figure and its missing lines have the same shape?
+   - *Afterwards the reader can* describe a graph as a relation, and pass to its complement
+   - *Afterwards the reader can* prove that two graphs are isomorphic by a map, and that they are not by a property
+   - *Afterwards the reader can* count edges by the ends at the points
+   - *Afterwards the reader can* say why a bijective map that respects neighbours need not be an isomorphism
+   - *Needs* [When have two collections the same number of elements?](#counting-means): Bijective maps and the rule of fibres.
+   - *Needs* [What does one learn by counting the same thing twice?](#counting-means): The sum of the degrees counts the ends of all edges.
+   - *Leads to* [When can one get from every point to every other?](#graph-means): The hexagon and the two triangles differ because in one of them one cannot go everywhere.
+   - *Leads to* [Why must six people contain three?](#ramsey): A graph and its complement colour all pairs with two colours. Six points are enough to force a triangle in one of them.
+   - *For the writer:* Used from elsewhere: relations and bijective maps. Of the definition of graphs show the first paragraph here, and walks, paths and cycles as far as the hexagon needs them; components and trees come in the two readings that follow. The same holds for the names: complete graph, path, cycle, clique and independent set now, forest and bipartite later. The lemma on the sum of degrees allows several edges between two points; say that our graphs are the case with at most one. Hide the sentence on the sum of the degrees in the first paragraph until the lemma has shown it. Before the hexagon say why a renaming preserves both properties: it sends walks to walks and triangles to triangles, and so does its inverse. There, "connected" means that a walk leads from each point to each other one. The exchanges in the last remark turn one graph into the other, which is another use of the word "connected". Problem: x.comb.walks.four-points. The picture shows the pentagon and its star, and beside them the four sets $A$, $B$, $C$, $D$ in a row, with cliques in the middle, and the arrows from $A$ to $B$ to $D$ to $C$ to $A$.
+2. **When can one get from every point to every other?** 3 atoms.
+   - *Answer:* When nothing separates them. A graph is connected if walks lead everywhere. Equivalently, every division of its points is crossed by a line, or, every function that does not change along lines is constant. The last form carries over to spaces: the space made of the lines is connected exactly if the graph is.
+   - *Opening:* Two white knights stand in the upper corners of a board with $3\times3$ cells, two black ones in the lower corners. A knight moves two cells straight and one sideways, to an empty cell. Can white and black change places? Trying moves on the board is confusing. Draw instead a line between any two cells that are one move apart, and pull the lines straight.
+   - *Afterwards the reader can* turn a puzzle with moves into a graph, and find something that no move changes
+   - *Afterwards the reader can* prove that a graph is connected in three ways, and that it is not by a division
+   - *Afterwards the reader can* shorten a walk to a path, and measure distance
+   - *Afterwards the reader can* if one knows open sets, say what the space of a graph is, and why an interval cannot be divided
+   - *Needs* [What is a graph, and when are two graphs the same?](#graph-means): Graphs, their complements and maps between them.
+   - *Leads to* [How few lines hold everything together?](#graph-means): Among the connected graphs with given points, the smallest ones are the trees.
+   - *Leads to* [What do powers of the matrix count?](#spectra): How many walks of a given length there are is read off the powers of a matrix.
+   - *For the writer:* Begin with the third paragraph of the definition of graphs, up to "exactly one component". The puzzle leads to the theorem in its last section: the positions form a second graph, and the order around the ring is a function that no move changes. Used from elsewhere: open sets of the real line; a set is open in $[0,1]$ if it is the part in $[0,1]$ of an open set of the line; continuous functions and the intermediate value theorem. Of the space of a graph show only its first paragraph up to the open sets; the graphs there may have several edges between two points and loops, ours have not. Our edges have no direction, so choose for each edge which end is its beginning. A reader who does not know spaces may skip the last theorem; say so. Equivalence relation in half a line. Problem: x.comb.walks.complement, whose last part needs the least number of edges of a connected graph; come back to it after the next reading, which proves it. The picture shows the board with the numbers and the ring beside it, with the four knights in their colours, and the cell 5 alone.
+3. **How few lines hold everything together?** 2 atoms.
+   - *Answer:* With $n$ points $n-1$ lines, and the graphs that achieve it are the trees. A line on a cycle is superfluous, and every other line is needed. So a tree is the least that connects, and at the same time the most that has no cycle. Between any two of its points there is exactly one path.
+   - *Opening:* Butane, a gas in lighters, has 4 carbon atoms. A carbon atom has four bonds, a hydrogen atom one. The atoms can be arranged as a chain or with a branch. In both cases there are 10 hydrogen atoms. Why does the shape not matter?
+   - *Afterwards the reader can* recognise a tree by any two of three properties
+   - *Afterwards the reader can* decide whether an edge can be removed without cutting the graph
+   - *Afterwards the reader can* find a spanning tree, and count how many edges are superfluous
+   - *Afterwards the reader can* use the sum of the degrees together with the number of edges
+   - *Needs* [When can one get from every point to every other?](#graph-means): Connected graphs, and shortening a walk to a path.
+   - *Leads to* [What makes a graph a tree?](#graphs-first): How many trees are there with $n$ named points, and how many spanning trees has a graph?
+   - *Leads to* [What is independence without vectors?](#matroids): Sets of edges without a cycle behave like linearly independent vectors, and spanning trees like bases.
+   - *For the writer:* The words component, tree, leaf, spanning tree and forest are shown again from the definitions of the first reading. In the theorem on trees $|E|$ is the number of edges. Show the second theorem first: its proof says why every walk can go round a line that lies on a cycle, and the first proof uses this in one word. Its third step, on two different paths, is the hardest; draw it. Say there that along a path only one new line is available at each point. That the degrees add up to $2n-2$ is the lemma of the first reading. Work out the first part of the problem in the text, for a molecule without rings: $2(k+h-1)=4k+h$, so $h=2k+2$. The problem x.comb.walks.alkanes then continues with rings. The picture shows the graph with seven points and the lines 12, 23, 31, 34, 45, 56, 64, 67, and beside it the spanning tree without 12 and 45, with the path 1, 3, 4, 6, 7 marked.
+4. **When can one walk along every line exactly once?** 2 atoms.
+   - *Answer:* A walk that passes through a point uses two of its lines. So only the ends can have an odd number of them. This condition is also enough in a connected graph: with no odd point there is a closed walk, and with $2k\ge2$ odd points one needs exactly $k$ walks. To visit every point once is a different question, and no such simple test is known.
+   - *Opening:* Draw the house of Santa Claus, a square with both diagonals and a roof, without lifting the pencil and without drawing a line twice. The crossing of the diagonals does not count as a point. Many children find a way. But nobody who began at the tip of the roof has ever succeeded. Why?
+   - *Afterwards the reader can* decide from the degrees how many strokes a drawing needs, and where they begin and end
+   - *Afterwards the reader can* construct a closed walk along every edge from a longest walk
+   - *Afterwards the reader can* turn a question on bridges, tiles or strokes into a graph
+   - *Afterwards the reader can* keep walks along every edge apart from cycles through every vertex
+   - *Needs* [When can one get from every point to every other?](#graph-means): Walks and connected graphs.
+   - *Needs* [What is a graph, and when are two graphs the same?](#graph-means): The number of points with an odd degree is even.
+   - *Leads to* [Can one walk along every edge, or through every point?](#graphs-first): A condition on the degrees that forces a cycle through all points.
+   - *For the writer:* The remark after the first proof is the case of two odd points and is contained in the second theorem; leave it out. In its third step a closed walk may be begun at any of its points; to find an unused line at a point of the walk, go from the walk to an unused line and stop at the first unused line on the way. In the house the degrees are 2 at the tip, 4 at the two upper corners and 3 at the two lower ones, so every way begins at one lower corner and ends at the other. Problem: x.comb.walks.dominoes. The picture shows the house with the degrees, and the town of Königsberg with a small point on each bridge, 4 and 7 points and 14 lines.
+5. **How few colours keep neighbours apart?** 3 atoms.
+   - *Answer:* A colouring is a map to a complete graph that respects neighbours. So a colouring of $H$ gives one of $G$ as soon as $G$ is mapped to $H$, and mutual neighbours need different colours. Two colours suffice exactly if there is no odd cycle. Coloured one after another, with at most $D$ neighbours each, the points need at most $D+1$ colours. But many colours may be needed although there is no large clique.
+   - *Opening:* Five committees share members as in a pentagon: each one with the next, the last with the first, and no others. Committees that share a member cannot meet at the same hour. No three committees exclude each other pairwise. Are two hours enough?
+   - *Afterwards the reader can* translate a timetable into a colouring
+   - *Afterwards the reader can* decide whether two colours suffice, and give a colouring or an odd cycle as proof
+   - *Afterwards the reader can* bound the number of colours from below by a clique and from above by the degrees
+   - *Afterwards the reader can* see a colouring as a map, and compose it with other maps
+   - *Needs* [What is a graph, and when are two graphs the same?](#graph-means): Maps of graphs, complete graphs and cliques.
+   - *Needs* [When can one get from every point to every other?](#graph-means): Components and walks, on which the colours alternate.
+   - *Leads to* [Can a graph need many colours without a reason one can see?](#colouring): Graphs without triangles that need as many colours as one likes.
+   - *Leads to* [What does the chromatic polynomial count?](#colouring): The number of colourings, as a function of the number of colours, is a polynomial.
+   - *For the writer:* Say that a graph is bipartite if two colours suffice, where one colour may stay unused. The theorem of Brooks and the graphs of Mycielski are only named. In the second part of the greedy theorem read: if every independent set has at most $a$ points, then $a\,\chi(G)\ge n$. In the proof on two colours the closed walk of odd length gives an odd cycle by the second step. Say once that a map of graphs is what the atoms call a homomorphism. Problem: x.comb.walks.bad-order. The picture shows the pentagon with the colours 1, 2, 1, 2, 3, mapped to the triangle, with the fibres $\{1,3\}$, $\{2,4\}$ and $\{5\}$ over the corners.
 
 <a id="graphs-first"></a>
 
@@ -127,17 +305,16 @@ Points and lines, coloured, cut and drawn.
 2. **Can a graph need many colours without a reason one can see?** 4 atoms.
    - *Needs, traced:* [What do greedy colours cost?](#colouring) · [What do combinatorial coverings of a sphere prove?](topology.md#degree) · [Why may expectations always be added?](probability.md#independence)
 3. **What does the chromatic polynomial count?** 4 atoms.
-   - *Needs, traced:* [What makes a graph a tree?](#graphs-first)
+   - *Needs, traced:* [How few lines hold everything together?](#graph-means)
 
 <a id="minors"></a>
 
 ### What does it mean that one graph is inside another?
 
 1. **What is a minor?** 3 atoms.
-   - *Needs, traced:* [What makes a graph a tree?](#graphs-first) · [Which are the only obstacles?](#planar)
-2. **How much is a graph like a tree?** 5 atoms.
-   - *Needs, traced:* [What makes a graph a tree?](#graphs-first)
-   - *Missing, statement:* The theorem of Robertson and Seymour (quoted) with the case of trees by Kruskal. logic-termination/3 proves the case of trees; the two trees of the library do not know each other.
+   - *Needs, traced:* [How few lines hold everything together?](#graph-means) · [Which are the only obstacles?](#planar)
+2. **How much is a graph like a tree?** 8 atoms.
+   - *Needs, traced:* [What is a minor?](#minors) · [Which orders have no infinite bad sequence?](logic.md#strength)
 
 <a id="planar"></a>
 
@@ -154,11 +331,9 @@ Points and lines, coloured, cut and drawn.
 
 1. **What do powers of the matrix count?** 5 atoms.
    - *Needs, traced:* [How does an extremal principle find an eigenvalue?](linear.md#perturb)
-2. **How well is a graph connected?** 3 atoms.
-   - *Needs, traced:* [How does an extremal principle find an eigenvalue?](linear.md#perturb) · [Why has a symmetric matrix an orthonormal basis of eigenvectors?](linear.md#spectral)
+2. **How well is a graph connected?** 7 atoms.
 3. **What does electricity know about spanning trees?** 4 atoms.
-   - *Needs, traced:* [What makes a graph a tree?](#graphs-first) · [How well is a graph connected?](#spectra)
-   - *Missing, example:* An explicit family of expanders (Margulis or a zig-zag product) with a bound for the gap. Expanders are used and none is shown.
+   - *Needs, traced:* [How few lines hold everything together?](#graph-means) · [How well is a graph connected?](#spectra)
 
 ## How much disorder is possible?
 

@@ -1,0 +1,29 @@
+id: ana.near.norm-metric
+kind: statement
+cluster: ana-near
+status: draft
+title: Which distances come from lengths
+gist: A distance between points comes from a length of vectors exactly when it does not change under shifts and
+  grows in proportion.
+body: |-
+  Let $K$ be $\mathbb R$ or $\mathbb C$, and let $X$ be an affine space over $K$ with the direction $V$. So for points $P,Q$ there is a vector $Q-P\in V$, and $P+(Q-P)=Q$.
+
+  (a) If $\|\cdot\|$ is a norm on $V$, then $d(P,Q)=\|Q-P\|$ is a distance on $X$ with
+
+  - $d(P+v,Q+v)=d(P,Q)$ for all points $P,Q$ and $v\in V$, and
+  - $d(P,P+tv)=|t|\,d(P,P+v)$ for all points $P$, $v\in V$ and $t\in K$.
+
+  (b) Every distance on $X$ with these two properties arises in this way from exactly one norm on $V$.
+
+  In particular $V$ itself is such an affine space. So a distance $d$ on a vector space comes from a norm if and only if $d(v+u,w+u)=d(v,w)$ and $d(tv,tw)=|t|\,d(v,w)$ for all vectors $u,v,w$ and scalars $t$.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+requires:
+- atom: ana.near.norm
+  capability: read
+  reason: A norm is a length for vectors.
+- atom: geo.affine.space
+  capability: read
+  reason: Points can be shifted by vectors, and two points have a vector as difference.

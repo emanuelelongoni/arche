@@ -1,0 +1,75 @@
+id: comb.tally.maps.proof
+kind: proof
+cluster: comb-tally
+status: draft
+title: One letter after another
+gist: Forgetting the last letter is a map whose fibres all have the same known size.
+body: |-
+  *The idea*
+
+  Write a word letter by letter. After the first letters are written, ask only how many ways there are to go on. For arrangements the letters that are still allowed depend on what was written, but their number does not.
+
+  *The argument*
+
+  *Step 1.* Part (a) holds. There is one word of length $0$. For $k\ge1$ send a word of length $k$ to the word of its first $k-1$ letters. The fibre over a word $w$ consists of the $n$ words that continue $w$ by one letter. By [[comb.tally.rules]] the number of words is multiplied by $n$ when the length grows by $1$.
+
+  *Step 2.* There are $n^{\underline k}$ arrangements of $k$ elements. For $k=0$ there is one. For $k\ge1$ forget the last letter again. An arrangement of $k-1$ letters can exist only if $k-1\le n$. It is then continued by one of the $n-(k-1)$ elements that it does not contain. So the number is multiplied by $n-k+1$. If $k-1>n$, there are no arrangements of $k-1$ or of $k$ elements, and $n^{\underline k}=0$.
+
+  *Step 3.* There are $n!$ permutations of $X$. An injective map from $\{1,\ldots,n\}$ to $X$ is bijective by [[grp.order.finite-injective-iff-surjective]], since both sets have $n$ elements: its image is a part of $X$ with $n$ elements, and so all of $X$. So by the second step there are $n!$ bijections $\{1,\ldots,n\}\to X$. Fix one of them, $c$. Then $s\mapsto s\circ c$ is a bijection from the permutations $s$ of $X$ to these maps, and its inverse is $f\mapsto f\circ c^{-1}$.
+
+  *Step 4.* Part (c) holds. Let $c$ be a count of $X$. Assign to a subset $A$ the word of length $n$ with the letters $0$ and $1$ whose $i$-th letter is $1$ exactly if $c(i)\in A$. This is a bijection from the subsets to the words, and by the first step there are $2^n$ of them. $\blacksquare$
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+proves: comb.tally.maps
+requires:
+- atom: comb.tally.rules
+  capability: apply
+  reason: Equal fibres turn the number of longer words into a product.
+- atom: grp.order.finite-injective-iff-surjective
+  capability: apply
+  reason: An arrangement of all elements of the set is a bijection.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: Words
+- id: s2
+  output: There are $n^{\underline k}$ arrangements of $k$ elements.
+  title: Arrangements
+- id: s3
+  output: There are $n!$ permutations of $X$.
+  title: Permutations
+  after:
+  - s2
+- id: s4
+  output: Part (c) holds.
+  title: Subsets
+  after:
+  - s1
+hypotheses:
+- hypothesis: The set has $n$ elements.
+  used_in:
+  - s1
+  - s2
+  - s3
+  - s4
+techniques:
+- atom: tech.count-by-successive-choices
+  citation: The words are built letter by letter
+  span:
+  - s1
+  - s2
+lean:
+  path: lean/Arche/Lessons/First/W9Counting/Words.lean
+  declaration: Arche.Lessons.First.W9Counting.Words.maps
+  scope: 'For a finite set with n elements: n^k words of length k, the falling product (k integer factors, so 0
+    for k > n) for injective words, n! permutations and 2^n subsets. As in the prose: fibres of forgetting the last
+    letter, including the case k-1 > n; bijections from {1,…,n} matched with permutations by composing with a fixed
+    one; subsets as words in 0 and 1. The equal-fibre rule is proved from Mathlib''s count of a disjoint union,
+    and that an injective map between equally large finite sets is bijective is taken from Mathlib.'

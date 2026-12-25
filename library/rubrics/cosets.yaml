@@ -1,0 +1,70 @@
+# What a reviewer of written answers is told about an exercise, besides its question and its good answer.
+# Written by Opus 5.6 on 24 December 2026. NOT REVIEWED. The form is explained in README.md.
+
+dev.grp.cosets.lagrange.equal-cosets/whole-proof:
+  must:
+  - The left cosets cover G.
+  - Two left cosets that share an element are equal, with a reason that uses the subgroup.
+  - Every left coset has |H| elements.
+  - The two facts are put together as a count.
+  - It says where it matters that H is a subgroup.
+  may_use: [the definition of a coset, the group axioms, the definition of an equivalence relation]
+  mistakes:
+  - Taking "different cosets do not overlap" as evident.
+  - Treating H as normal, or G/H as a group.
+
+grp.cosets.cosets-same-size/fixed-set:
+  must:
+  - The order of g is finite, with a reason that uses that S is finite and not empty.
+  - S is cut into pieces that do not overlap and that all have as many elements as the order of g.
+  may_use: [cosets of a subgroup partition the group, orbits of an action partition the set, the size of an orbit]
+  mistakes:
+  - Using left cosets sC of the powers of g, where S contains the right cosets Cs.
+  - Applying Lagrange's theorem to S, which need not be a subgroup.
+
+grp.cosets.lagrange/below-six:
+  must:
+  - The groups with 1, 2, 3 and 5 elements.
+  - The groups with 4 elements, in every case.
+  - What fails at six.
+  may_use: [Lagrange's theorem, the order of an element divides the order of the group, powers of one element commute]
+  mistakes:
+  - Forgetting elements of order 4 in a group with four elements.
+  - Believing that every group with six elements is commutative.
+
+x.grp.cosets.cosets.04:
+  must:
+  - The equation is solved for a.
+  - The reason why the solution lies in H.
+  may_use: [the subgroup axioms, two left cosets that share an element are equal]
+  mistakes:
+  - Stopping at a = h⁻¹ without saying why it lies in H.
+
+grp.cosets.left-cosets-partition/two-cuts:
+  must:
+  - Two pieces that meet, meet in exactly one left coset of the intersection. Both inclusions.
+  - In the integers, a class modulo 12 or nothing.
+  may_use: [two left cosets that share an element are equal, the intersection of subgroups is a subgroup]
+  mistakes:
+  - Forgetting that the two pieces may not meet.
+  - Taking 24 for the least common multiple of 4 and 6.
+
+grp.cosets.coset/left-is-right:
+  must:
+  - The subgroup K, and that gH = Kg.
+  - That K is a subgroup.
+  - That no other subgroup will do.
+  may_use: [the conjugate of a subgroup is a subgroup]
+  mistakes:
+  - Taking g⁻¹Hg for gHg⁻¹.
+  - Assuming gH = Hg.
+  - Leaving out that K is the only one.
+
+x.grp.cosets.normal-subgroups.03:
+  must:
+  - (a), (b) and (c) are false, each with a witness that is checked or well known.
+  - (d) is true, with a proof.
+  may_use: [every subgroup of the quaternion group is normal, a subgroup of index 2 is normal]
+  mistakes:
+  - Reading "normal" as "commutes with every element".
+  - Naming a group that is not a witness for (b).

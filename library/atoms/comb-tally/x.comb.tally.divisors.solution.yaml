@@ -1,0 +1,47 @@
+id: x.comb.tally.divisors.solution
+kind: solution
+cluster: comb-tally
+status: draft
+title: Ask each divisor for its multiples
+gist: It is easy to say how many numbers up to a bound a given number divides.
+body: |-
+  *The answer*
+
+  (a) The sum is $\lfloor\frac{100}1\rfloor+\lfloor\frac{100}2\rfloor+\cdots+\lfloor\frac{100}{100}\rfloor=482$, where $\lfloor x\rfloor$ is the largest whole number that is at most $x$. (b) The average is greater than $H_n-1$ and at most $H_n$.
+
+  *The argument*
+
+  *Step 1.* For $n\ge1$ we have $d(1)+\cdots+d(n)=\lfloor\frac n1\rfloor+\lfloor\frac n2\rfloor+\cdots+\lfloor\frac nn\rfloor$. Consider the pairs $(j,k)$ of numbers from $1$ to $n$ such that $j$ divides $k$. For given $k$ there are $d(k)$ of them. For given $j$ they are given by the multiples $j,2j,3j,\ldots$ up to $n$, and there are $\lfloor\frac nj\rfloor$ of these. By [[comb.tally.double-count]] the two sums are equal. For $n=100$ the terms with $j\le10$ are $100,50,33,25,20,16,14,12,11,10$ with the sum $291$. For $j>10$ count again by the value $q=\lfloor\frac{100}j\rfloor$, which is at most $9$: the number of $j>10$ with $\lfloor\frac{100}j\rfloor\ge q$ is $\lfloor\frac{100}q\rfloor-10$. The sum over $q=1,\ldots,9$ is $90+40+23+15+10+6+4+2+1=191$. Together this is $482$.
+
+  *Step 2.* The average is greater than $H_n-1$ and at most $H_n$. For every $j$ we have $\frac nj-1<\lfloor\frac nj\rfloor\le\frac nj$. Add this for $j=1,\ldots,n$. The sum lies above $nH_n-n$ and is at most $nH_n$. Divide by $n$. $\blacksquare$
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+solves: x.comb.tally.divisors
+requires:
+- atom: comb.tally.double-count
+  capability: apply
+  reason: The pairs of a divisor and a multiple are counted by rows and by columns.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: For $n\ge1$ we have $d(1)+\cdots+d(n)=\lfloor\frac n1\rfloor+\lfloor\frac n2\rfloor+\cdots+\lfloor\frac
+    nn\rfloor$.
+  title: Count by divisors
+- id: s2
+  output: The average is greater than $H_n-1$ and at most $H_n$.
+  title: Remove the brackets
+  after:
+  - s1
+lean:
+  path: lean/Arche/Lessons/First/W9Counting/Divisors.lean
+  declaration: Arche.Lessons.First.W9Counting.Divisors.divisors
+  scope: The identity between the sum of d(k) and the sum of the rounded quotients for every n, the value 482 for
+    n = 100, and for n ≥ 1 the bounds H_n - 1 < average ≤ H_n with rational harmonic numbers. The pairs (j,k) such
+    that j divides k are counted by the certified double count; 482 is 291 for j ≤ 10 plus 191, where the terms
+    with j > 10 are counted by their value q ≤ 9 as in the prose; the bounds are the sums of n/j - 1 < ⌊n/j⌋ ≤ n/j.

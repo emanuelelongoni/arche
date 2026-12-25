@@ -2,14 +2,18 @@ id: cat.bidual.invertible.proof
 kind: proof
 cluster: cat-bidual
 status: draft
-body: Take a finite basis B. Test E_V(bᵢ) on bⱼ*. Its value is one for i = j and zero otherwise,
-  just like bᵢ**. Agreement on B* identifies E_V(bᵢ) with bᵢ**. Agreement on B identifies E_V
-  with the composite of the two matchings. Each is invertible, hence so is the composite.
+title: Match twice
+gist: The dual basis of the dual basis consists of the evaluations at the basis vectors.
+body: Let $B=(b_1,\ldots,b_n)$. The value of $E_V(b_i)$ at $b_j^*$ is $b_j^*(b_i)$, which is $1$ for $i=j$ and $0$
+  otherwise. The dual vector $b_i^{**}$ of $b_i^*$ has the same values on the basis $B^*$ of $V^*$. So $E_V(b_i)=b_i^{**}=J_{B^*}(J_B(b_i))$
+  for all $i$. The linear maps $E_V$ and $J_{B^*}\circ J_B$ agree on the basis $B$, so they are equal. By [[cat.bidual.matching]]
+  both matchings are isomorphisms, and so is their composite. $\blacksquare$
 source:
   path: library/sources/S.p305-308.bidual.json
   part: invertible.proof
 references:
 - arche.bidual.challenge.answer
+proves: cat.bidual.invertible
 requires:
 - atom: cat.bidual.finite
   capability: apply
@@ -29,7 +33,9 @@ requires:
 - atom: cat.bidual.matching.proof
   capability: apply
   reason: Use the isomorphisms obtained by extending the basis assignments.
-proves: cat.bidual.invertible
+- atom: cat.bidual.matching
+  capability: apply
+  reason: Know that each of the two matchings is an isomorphism.
 steps:
 - id: choose
   output: Choose B and use its two successive dual bases.
@@ -48,5 +54,5 @@ steps:
 lean:
   declaration: Arche.Bidual.reversible
   path: lean/Arche/Lessons/Category/Bidual.lean
-  scope: twoMatches identifies the composite for any supplied finite basis. reversible chooses
-    a finite basis and uses both bijections.
+  scope: twoMatches identifies the composite for any supplied finite basis. reversible chooses a finite basis and
+    uses both bijections.

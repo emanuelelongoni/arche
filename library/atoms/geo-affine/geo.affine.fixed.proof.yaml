@@ -1,0 +1,63 @@
+id: geo.affine.fixed.proof
+kind: proof
+cluster: geo-affine
+status: draft
+title: A linear equation for the way to the fixed point
+gist: The shift from any chosen point to a fixed point solves a linear equation.
+body: |-
+  *The idea*
+
+  Look for a fixed point in the form $O+v$.
+
+  *The argument*
+
+  *Step 1.* The point $O+v$ is a fixed point if and only if $v-L(v)=f(O)-O$. Indeed $f(O+v)=f(O)+L(v)$. This is $O+v$ if and only if $f(O)-O=v-L(v)$. So (c) holds.
+
+  *Step 2.* Part (a) holds. The linear map $v\mapsto v-L(v)$ of $V$ to itself has the kernel $N=\{0\}$. Since $V$ has finite dimension, it is bijective by [[grp.linear.rank-nullity]]. So the equation of Step 1 has exactly one solution $v$.
+
+  *Step 3.* Part (b) holds. Let $f(P)=P$. Then $f(P+v)=P+L(v)$, and this is $P+v$ if and only if $L(v)=v$. $\blacksquare$
+
+  *Remarks*
+
+  Parts (b) and (c) do not need the finite dimension. In part (a) it cannot be left out. Let $V$ be the space of all polynomials in $x$ over $K$. The map $f(p)=p-xp+1$ has the linear part $p\mapsto p-xp$ with $N=\{0\}$. A fixed point would be a polynomial with $xp=1$.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+proves: geo.affine.fixed
+requires:
+- atom: geo.affine.map
+  capability: apply
+  reason: Compute the image of a point O + v.
+- atom: grp.linear.rank-nullity
+  capability: apply
+  reason: In finite dimension an injective linear map of a space to itself is surjective.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: The point $O+v$ is a fixed point if and only if $v-L(v)=f(O)-O$.
+  title: The equation
+- id: s2
+  output: Part (a) holds.
+  title: One fixed point
+  after:
+  - s1
+- id: s3
+  output: Part (b) holds.
+  title: All fixed points
+hypotheses:
+- hypothesis: $X$ has finite dimension.
+  used_in:
+  - s2
+lean:
+  path: lean/Arche/Lessons/First/G1Affine/Fixed.lean
+  declaration: Arche.Lessons.First.G1Affine.Fixed.fixed
+  scope: 'All three parts, by the equation v - L(v) = f(O) - O and by rank and nullity for v - L(v). The lemmas
+    part_b and part_c do not assume finite dimension. The theorem polynomials in the same file proves the remark:
+    on the space of all polynomials p - xp + 1 has N = 0 and no fixed point.'

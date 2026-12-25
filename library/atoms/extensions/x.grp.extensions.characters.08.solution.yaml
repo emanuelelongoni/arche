@@ -3,17 +3,17 @@ kind: solution
 cluster: extensions
 status: draft
 body: |-
-  (a) Let $\rho$ on $V$ afford $\chi$, and put $d = \chi(e)$. For $z \in Z$ the map $\rho(z)$ commutes with $\rho(g)$ for every $g \in G$, because $z$ commutes with $g$. So $\rho(z)$ is a homomorphism of representations from $V$ to itself, and since $V$ is irreducible, $\rho(z) = \mu(z)\,\mathrm{id}$ for a scalar $\mu(z)$ by part 2 of [[grp.extensions.schur-lemma]]. Then $|\chi(z)| = d$ by part 3 of [[grp.extensions.character-values]].
+  (a) Let $\rho$ be the representation on $V$ whose character is $\chi$, and put $d = \chi(e)$. For $z \in Z$ the map $\rho(z)$ commutes with $\rho(g)$ for every $g \in G$, because $z$ commutes with $g$. As $V$ is irreducible, $\rho(z)$ is a scalar $\mu(z)$. This is Schur's lemma ([[grp.extensions.schur-lemma]]): the linear map $\rho(z)$ has an eigenvalue $\mu(z)$, its eigenvectors for this eigenvalue, together with $0$, form a subspace that all $\rho(g)$ keep, and so this subspace is $V$. The scalar $\mu(z)$ is a root of unity, since $z$ has finite order. So $|\chi(z)| = |d\,\mu(z)| = d$.
 
-  By [[grp.extensions.character-orthogonality]], $\langle \chi, \chi \rangle = 1$, that is, $\sum_{g \in G}|\chi(g)|^2 = |G|$. Split the sum:
+  It is known that $\sum_{g \in G}|\chi(g)|^2 = |G|$ ([[grp.extensions.character-orthogonality]]). Split the sum:
 
-  $$|G| = \sum_{z \in Z}|\chi(z)|^2 + \sum_{g \notin Z}|\chi(g)|^2 = |Z|\,d^2 + \sum_{g \notin Z}|\chi(g)|^2 \ \ge\ |Z|\,d^2 .$$
+  $$\begin{aligned} |G| &= \sum_{z \in Z}|\chi(z)|^2 + \sum_{g \notin Z}|\chi(g)|^2 \\ &= |Z|\,d^2 + \sum_{g \notin Z}|\chi(g)|^2 \\ &\ge |Z|\,d^2 . \end{aligned}$$
 
   So $d^2 \le |G|/|Z| = [G : Z]$. The terms of the second sum are non-negative, so equality holds exactly when each of them is $0$.
 
-  (b) *Equality.* In $D_4$ the centre is $\lbrace e, r^2 \rbrace$, so $[G : Z] = 4 = 2^2$, and the character of degree $2$ has the values $2, -2$ on the centre and $0$ elsewhere (Exercise 2). The same holds for $Q_8$.
+  (b) *Equality.* In the group $D_4$ of the symmetries of a square let $r$ be a quarter turn. The centre is $\lbrace e, r^2 \rbrace$, so $[G : Z] = 4 = 2^2$. The character of degree $2$ has the values $2, -2$ on the centre and $0$ elsewhere. The same holds for the quaternion group $Q_8$, with the centre $\lbrace 1, -1 \rbrace$.
 
-  *Strict for every character.* $S_3$ has trivial centre, so $[G : Z] = 6$, and its irreducible characters have degrees $1, 1, 2$ with squares $1, 1, 4$, all less than $6$. (In any non-abelian group the inequality is strict for the characters of degree $1$, since $[G : Z] > 1$; in $S_3$ it is strict for the character of degree $2$ as well, and accordingly that character is not zero at the $3$-cycles.)
+  *Strict for every character.* $S_3$ has trivial centre, so $[G : Z] = 6$. Its irreducible characters have degrees $1, 1, 2$ with squares $1, 1, 4$, all less than $6$. (In any non-abelian group the inequality is strict for the characters of degree $1$, since $[G : Z] > 1$. In $S_3$ it is strict for the character of degree $2$ as well, and accordingly that character is not zero at the $3$-cycles.)
 source:
   path: lessons/groups/extensions/11-characters.md
   first: 936

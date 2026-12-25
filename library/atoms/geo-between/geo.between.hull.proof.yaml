@@ -1,0 +1,65 @@
+id: geo.between.hull.proof
+kind: proof
+cluster: geo-between
+status: draft
+title: Average two points at a time
+gist: An average of many points is found by going along one segment after another.
+body: |-
+  *The idea*
+
+  The definition of a convex set speaks of two points. An average of $n$ points lies on a segment from one of them to an average of the others.
+
+  *The argument*
+
+  *Step 1.* Part (a) holds. Use induction on $n$. For $n=1$ the average is $P_1$. Let $n>1$. If $\lambda_n=1$, the other weights are $0$, since they are at least $0$ and have the sum $0$. Then the average is $P_n$. If $\lambda_n=0$, leave out $P_n$ and use the induction hypothesis. Otherwise $\mu=1-\lambda_n$ is positive. Let $M$ be the average of $P_1,\ldots,P_{n-1}$ with the weights $\frac{\lambda_i}\mu$. These are at least $0$ and have the sum $1$, so $M\in C$ by the induction hypothesis. By [[geo.affine.grouping]] the average of all points is $\mu M+\lambda_nP_n$. This is a point of $[M,P_n]$, and so it lies in $C$.
+
+  *Step 2.* The set $H$ of all averages of points of $S$ with weights at least $0$ is convex. Let $P$ be the average of $P_1,\ldots,P_n$ with the weights $\lambda_i$ and $Q$ that of $Q_1,\ldots,Q_m$ with the weights $\mu_j$, and let $0\le t\le1$. Computed from any origin, $(1-t)P+tQ$ is the average of all $n+m$ points with the weights $(1-t)\lambda_i$ and $t\mu_j$. These are at least $0$, and their sum is $(1-t)+t=1$.
+
+  *Step 3.* Part (b) holds. A point of $S$ is an average of itself, so $S\subseteq H$. By Step 2 the set $H$ is convex. If $C$ is convex and $S\subseteq C$, then $H\subseteq C$ by Step 1. $\blacksquare$
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+proves: geo.between.hull
+requires:
+- atom: geo.affine.grouping
+  capability: apply
+  reason: Replace all points but one by their average.
+- atom: geo.between.convex
+  capability: apply
+  reason: Each step stays inside a segment between two points of the set.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: Averages stay inside
+- id: s2
+  output: The set $H$ of all averages of points of $S$ with weights at least $0$ is convex.
+  title: The averages form a convex set
+- id: s3
+  output: Part (b) holds.
+  title: The set of averages is the smallest one
+  after:
+  - s1
+  - s2
+hypotheses:
+- hypothesis: The weights are at least $0$.
+  used_in:
+  - s1
+  - s2
+- hypothesis: $C$ is convex.
+  used_in:
+  - s1
+  - s3
+lean:
+  path: lean/Arche/Lessons/First/G1Between/Hull.lean
+  declaration: Arche.Lessons.First.G1Between.Hull.certificate
+  scope: Parts (a) and (b) and the empty hull, for an affine space of any dimension over any linearly ordered field,
+    with segments, convex sets and hulls defined there as in the prose. Step 1 is the induction on the number of
+    points with the cases of a last weight 1, 0 or neither, the last by the certified grouping of averages; Step
+    2 is the average of all n+m points computed from one origin; Step 3 combines them. The case of one point is
+    not treated apart, since its weight is 1.

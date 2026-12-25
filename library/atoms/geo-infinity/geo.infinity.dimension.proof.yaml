@@ -1,0 +1,62 @@
+id: geo.infinity.dimension.proof
+kind: proof
+cluster: geo-infinity
+status: draft
+title: Count one dimension higher
+gist: The statement is the formula for the dimension of a sum of two subspaces, with 1 subtracted from every dimension.
+body: |-
+  *The idea*
+
+  All flats are given by subspaces, and the empty flat is given by $\{0\}$. So nothing special happens when two flats do not meet.
+
+  *The argument*
+
+  *Step 1.* Part (a) holds. A point $Kw$ lies in both flats exactly if $w\in U$ and $w\in U'$. A flat $\mathbb P(T)$ contains both exactly if $U\subseteq T$ and $U'\subseteq T$, that is, if $U+U'\subseteq T$.
+
+  *Step 2.* Part (b) holds. By [[lin.dimension.grassmann]] $\dim(U\cap U')+\dim(U+U')=\dim U+\dim U'$. The flats have dimensions smaller by $1$ than their subspaces. So $(s+1)+(j+1)=(d+1)+(d'+1)$.
+
+  *Step 3.* Part (c) holds. The join lies in $\mathbb P(W)$, so $j\le n$. Hence $s=d+d'-j\ge0$, and the intersection is not empty. For two lines in a plane $1+1\ge2$, and for a line and a hyperplane $1+(n-1)=n$. $\blacksquare$
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+proves: geo.infinity.dimension
+requires:
+- atom: geo.infinity.space
+  capability: apply
+  reason: Translate flats into subspaces.
+- atom: lin.dimension.grassmann
+  capability: apply
+  reason: It gives the dimension of a sum of two subspaces.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: Intersection and join
+- id: s2
+  output: Part (b) holds.
+  title: The formula
+  after:
+  - s1
+- id: s3
+  output: Part (c) holds.
+  title: Flats that meet
+  after:
+  - s2
+hypotheses:
+- hypothesis: The dimensions are finite.
+  used_in:
+  - s2
+  - s3
+lean:
+  path: lean/Arche/Lessons/First/G1Infinity/Dimension.lean
+  declaration: Arche.Lessons.First.G1Infinity.Dimension.dimension
+  scope: All three parts, for the projective space of any vector space over any field, by the three steps of the
+    prose. Flats are sets of points, a flat of dimension d belongs to a subspace of dimension d+1, and dimensions
+    are integers, so that the empty flat has the dimension -1. As in the prose, the formula for the dimension of
+    a sum of two subspaces is taken as known. Hyperplanes are given by kernels of non-zero linear functions, and
+    that they have the dimension n-1 is proved in the file.

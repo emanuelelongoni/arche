@@ -1,6 +1,6 @@
 <!-- made by tools/levels.py from the files in units/ and arcs.yaml; change those -->
 
-# Homological algebra, Lie algebras and their relatives
+# Algebras
 
 A row of young trees that share a root: linear algebra with extra structure.
 
@@ -51,7 +51,7 @@ Each is a set with named operations. This alone fixes what a part, a map, a quot
    - *Needs* [Which equivalence relations let the classes calculate?](#structures): Congruences, and the algebra of their classes.
    - *Helped by* [What does dividing out the kernel leave?](groups.md#homs): The same theorem with the kernel as a subgroup.
    - *Leads to* [Why do the isomorphism theorems hold everywhere?](#varieties): What is special about groups after all. Any two of their congruences permute, and one term with three places says so.
-   - *Leads to* [Why are products unique, and in what sense?](categories.md#uniqueness): A thing described by the maps out of it. Here it is a quotient, there a product, by the maps into it.
+   - *Leads to* [How does one calculate with products that nobody has built?](categories.md#uniqueness): A thing described by the maps out of it. Here it is a quotient, there a product, by the maps into it.
    - *For the writer:* Follow the clock beside each of the three theorems. A relation is treated as the set of its pairs from here on, so that one congruence can be contained in another. Say it. Name the universal property when it is met: a map out of $A/\alpha$ is a map out of $A$ that does not separate what $\alpha$ relates. Picture: the factorisation of $f$ through $A/\ker f$ as heaps of points over their values, drawn twice, once for a homomorphism of groups with heaps of one size and once for a map of chains with heaps of different sizes. The second theorem is seen in the same drawing: which heaps does the subset $B$ touch?
 4. **When do two quotients of a thing make up the whole?** 2 atoms.
    - *Answer:* When the two congruences share no pair except the trivial ones, and one step of the first followed by one step of the second leads from any element to any other. It is not enough that many steps do. Then each pair of classes meets in exactly one element.
@@ -64,7 +64,7 @@ Each is a set with named operations. This alone fixes what a part, a map, a quot
    - *Helped by* [Why need the isomorphism theorems be proved only once?](#structures): The homomorphism theorem says when the map to one quotient factors through another.
    - *Leads to* [Which pairs of remainders occur?](rings.md#split-ring): The case of rings, where two ideals must add up to everything.
    - *Leads to* [How does one recognise a direct product from inside?](groups.md#direct): The case of groups, where two normal subgroups take the place of the congruences.
-   - *Leads to* [Why are products unique, and in what sense?](categories.md#uniqueness): The property that decides what maps into a product are, taken as a definition.
+   - *Leads to* [How does one calculate with products that nobody has built?](categories.md#uniqueness): The property that decides what maps into a product are, taken as a definition.
    - *For the writer:* Begin with the residues modulo $12$, before the theorem. Say that $\alpha\circ\beta$ means first $\alpha$ and then $\beta$, unlike the composite of maps, and that a projection now goes to a factor. Picture: a rectangle of points, whose rows are the classes of one congruence and whose columns are those of the other. The elements of $A$ sit in some of the cells: at most one in each cell, or none empty, or both. For the refuted claim draw the chain of three points in a square of four cells. The tempting argument goes from $a$ to $c$ in a zigzag and forgets that surjectivity asks for one corner. The condition holds for groups as soon as the weaker one does, because their congruences permute.
 5. **Which algebras cannot be taken apart any further?** 3 atoms.
    - *Answer:* Those with a least identification: whatever one glues, one particular pair is glued too. Every algebra is made of such pieces, sitting inside their product with each component filled. For distributive lattices the only piece is the chain with two elements, and that is why one may calculate in them as with sets.
@@ -119,7 +119,7 @@ A law is a pair of written terms, and an algebra satisfies it if both have the s
    - *Afterwards the reader can* test an identity by looking at one algebra, the free one
    - *Needs* [Which statements pass from an algebra to its parts, images and products?](#laws): Laws hold in subalgebras and products, which puts the free algebra into its class.
    - *Needs* [Why need the isomorphism theorems be proved only once?](#structures): Terms are divided by a congruence.
-   - *Leads to* [Why are products unique, and in what sense?](categories.md#uniqueness): The same argument, there and back, for things described by maps into them.
+   - *Leads to* [How does one calculate with products that nobody has built?](categories.md#uniqueness): The same argument, there and back, for things described by maps into them.
    - *For the writer:* Begin with words, multiplicities and sets, before the general construction. The page may use from elsewhere that a product of several factors in a monoid needs no brackets. Picture: the words in $a,b$ of length at most $3$, first as a tree, then folded onto the points of a grid, then folded onto the three points $\{a\}$, $\{b\}$, $\{a,b\}$. Say that a class without the needed closure may have no free algebra, as for fields.
 4. **Can one see how many generators a free algebra has?** *(tangent)* 1 atoms.
    - *Answer:* Yes, if one member of the class is finite and has at least two elements: count the homomorphisms into it. Without such a member it can happen that the free algebras on one and on two elements are the same.
@@ -327,7 +327,7 @@ What a construction loses, and how to keep account of it.
 ### How long must a resolution be?
 
 1. **Why may one choose any resolution?** 4 atoms.
-   - *Needs, traced:* [Which projective modules are not free?](rings.md#k0) · [What are the maps and quotients of modules?](rings.md#modules-first)
+   - *Needs, traced:* [Which projective modules are not free?](rings.md#k0) · [What can one element generate?](rings.md#ring-actions)
 2. **What does the length measure?** 3 atoms.
    - *Needs, traced:* [What do Tor and Ext continue?](#extensions-modules) · [When does the chain of relations among relations stop?](rings.md#syzygies)
 
@@ -458,7 +458,7 @@ Clifford algebras, Hopf algebras and knots.
 ### How does a solution of the Yang–Baxter equation tie a knot?
 
 1. **What is a braiding?** 4 atoms.
-   - *Needs, traced:* [What do words that never go below zero count?](combinatorics.md#count-first)
+   - *Needs, traced:* [Why do brackets, trees and polygons have the same numbers?](combinatorics.md#series-memory)
 2. **How does a knot get a polynomial?** *(bridge)* 6 atoms.
    - *Needs, traced:* [What does it mean for an object to have a dual?](categories.md#monoidal) · [What is a braiding?](#yang-baxter)
    - Joins: [What do strands know that permutations forget?](groups.md#braids) · [How does one prove that a knot cannot be undone?](topology.md#knots) · [Why may brackets be ignored?](categories.md#monoidal)

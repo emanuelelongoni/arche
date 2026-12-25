@@ -3,9 +3,9 @@ kind: solution
 cluster: foundations
 status: draft
 body: |-
-  *First solution, with a theorem from a later cluster.* By Cauchy's theorem ([[grp.actions.cauchy]]), $G$ has an element $a$ of order $p$ and an element $b$ of order $q$. They commute and $\gcd(p, q) = 1$, so $|ab| = pq = |G|$ by [[grp.foundations.commuting-coprime-orders]], and $G = \langle ab \rangle$ by part 2 of [[grp.foundations.order-of-cyclic-group]]. $\blacksquare$
+  *First solution, with Cauchy's theorem.* By Cauchy's theorem ([[grp.actions.cauchy]]), $G$ has an element $a$ of order $p$ and an element $b$ of order $q$. They commute and $\gcd(p, q) = 1$, so $|ab| = pq = |G|$ by [[grp.foundations.commuting-coprime-orders]], and the powers of $ab$ are all of $G$. $\blacksquare$
 
-  *Second solution, by counting, with the results of this cluster only.* The order of every element divides $pq$ ([[grp.foundations.order-divides-group-order]]), so it is $1$, $p$, $q$ or $pq$. If some element has order $pq$, then $G$ is cyclic. If $G$ has an element of order $p$ and an element of order $q$, their product has order $pq$ as in the first solution. It remains to exclude the case that, for one prime $r \in \lbrace p, q \rbrace$, every element other than $e$ has order $r$; that is, $x^r = e$ for all $x \in G$.
+  *Second solution, by counting, without Cauchy's theorem.* The order of every element divides $pq$ ([[grp.foundations.order-divides-group-order]]), so it is $1$, $p$, $q$ or $pq$. If some element has order $pq$, then $G$ is cyclic. If $G$ has an element of order $p$ and an element of order $q$, their product has order $pq$ as in the first solution. It remains to exclude the case that, for one prime $r \in \lbrace p, q \rbrace$, every element other than $e$ has order $r$; that is, $x^r = e$ for all $x \in G$.
 
   *Claim: a finite abelian group $G$ with $x^r = e$ for all $x$, $r$ a prime, has order a power of $r$.* Build subgroups $H_0 \subset H_1 \subset \cdots$ with $|H_i| = r^i$, starting from $H_0 = \lbrace e \rbrace$. Suppose $H_i \le G$ with $|H_i| = r^i$ has been built. If $H_i = G$, stop. Otherwise choose $b \in G$ with $b \notin H_i$, and let
 

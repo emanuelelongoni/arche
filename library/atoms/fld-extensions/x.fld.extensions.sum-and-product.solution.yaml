@@ -1,0 +1,50 @@
+id: x.fld.extensions.sum-and-product.solution
+kind: solution
+cluster: fld-extensions
+status: draft
+title: A quadratic equation with algebraic coefficients
+gist: The two elements are the roots of a quadratic polynomial whose coefficients are their sum and product.
+body: |-
+  *Answer*
+
+  (a) Both are roots of $X^2-(a+b)X+ab$, whose coefficients are algebraic over $K$.
+
+  (b) No. In the field $L=K(t)$ of rational functions take $a=t$ and $b=-t$.
+
+  *The argument*
+
+  *Step 1.* If $a+b$ and $ab$ are algebraic over $K$, then so are $a$ and $b$. We have $(X-a)(X-b)=X^2-(a+b)X+ab$. The coefficients lie in the field $L_0$ of the elements of $L$ that are algebraic over $K$. So $a$ and $b$ are algebraic over $L_0$, and by [[fld.extensions.transitive]] they lie in $L_0$.
+
+  *Step 2.* In $L=K(t)$ the elements $a=t$ and $b=-t$ have the sum $0$, which is algebraic over $K$, and neither of them is algebraic over $K$. A nonzero polynomial $f$ over $K$ has $f(t)\ne0$ by the definition of the field of rational functions. If $f(-t)=0$, then $g(X)=f(-X)$ is a nonzero polynomial with $g(t)=0$, which is impossible. $\blacksquare$
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+solves: x.fld.extensions.sum-and-product
+requires:
+- atom: fld.extensions.transitive
+  capability: apply
+  reason: An element that is algebraic over the field of the algebraic elements is algebraic over $K$.
+parts:
+- id: answer
+  title: Answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: If $a+b$ and $ab$ are algebraic over $K$, then so are $a$ and $b$.
+  title: Both are algebraic
+- id: s2
+  output: In $L=K(t)$ the elements $a=t$ and $b=-t$ have the sum $0$, which is algebraic over $K$, and neither of
+    them is algebraic over $K$.
+  title: The sum alone is not enough
+hypotheses:
+- hypothesis: $a+b$ and $ab$ are algebraic over $K$, in part (a).
+  used_in:
+  - s1
+lean:
+  path: lean/Arche/Lessons/First/W7Extensions/Problems.lean
+  declaration: Arche.Lessons.First.W7Extensions.Problems.sum_and_product
+  scope: Part (a) for every extension of fields, by the quadratic polynomial over the field of the algebraic elements,
+    which is the one built in the proof by degrees. Part (b) for the field of rational functions over every field
+    K, with a=t and b=-t. That algebraic over algebraic is algebraic is taken from Mathlib.

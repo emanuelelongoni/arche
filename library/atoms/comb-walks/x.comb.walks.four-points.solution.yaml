@@ -1,0 +1,66 @@
+id: x.comb.walks.four-points.solution
+kind: solution
+cluster: comb-walks
+status: draft
+title: Eleven graphs
+gist: The number of edges and the degrees tell the graphs apart, and with three edges the degrees determine the
+  graph.
+body: |-
+  *The answer*
+
+  (a) There are $11$ graphs. With $0,1,2,3,4,5,6$ edges there are $1,1,2,3,2,1,1$ of them. (b) Only the path $P_4$.
+
+  *The argument*
+
+  Isomorphic graphs have equally many edges, and the same degrees up to the order. So we go through the numbers of edges.
+
+  *Step 1.* With $0$, $1$ and $2$ edges there are $1$, $1$ and $2$ graphs. This is clear for no edge and for one. Two edges either share a vertex or do not. The first graph has a vertex of degree $2$, and the second has none.
+
+  *Step 2.* With three edges there are $3$ graphs: a vertex joined to the three others, a triangle with a separate vertex, and the path $P_4$. If a vertex has degree $3$, all edges end there, and we have the first graph. Otherwise all degrees are at most $2$, and their sum is $6$. So they are $2,2,2,0$ or $2,2,1,1$. In the first case the three vertices of degree $2$ are neighbours of each other, and we have the triangle. In the second case let $x,y$ have degree $2$ and $u,v$ degree $1$. If $x$ and $y$ were not neighbours, both would be neighbours of $u$ and of $v$, and $u$ would have degree $2$. So $xy$ is an edge. Each of $x$ and $y$ has one more neighbour among $u,v$, and not the same one. This is a path. The three graphs have different degrees.
+
+  *Step 3.* With $4$, $5$ and $6$ edges there are $2$, $1$ and $1$ graphs. There are $6$ pairs of vertices, so the complement has $2$, $1$ or $0$ edges. Two graphs are isomorphic if and only if their complements are. Now use the first step.
+
+  *Step 4.* Exactly one of the graphs is isomorphic to its complement. Such a graph has $3$ edges. The complement of the path $a,b,c,d$ is the path $b,d,a,c$. A vertex joined to all others has no neighbour in the complement, so the first graph with three edges and the triangle with a separate vertex are complements of each other, and they are not isomorphic. $\blacksquare$
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+solves: x.comb.walks.four-points
+requires:
+- atom: comb.walks.maps
+  capability: apply
+  reason: Isomorphisms preserve the number of edges, the degrees and complements.
+- atom: comb.count.handshake
+  capability: apply
+  reason: The sum of the degrees is twice the number of edges.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: With $0$, $1$ and $2$ edges there are $1$, $1$ and $2$ graphs.
+  title: At most two edges
+- id: s2
+  output: 'With three edges there are $3$ graphs: a vertex joined to the three others, a triangle with a separate
+    vertex, and the path $P_4$.'
+  title: Three edges
+- id: s3
+  output: With $4$, $5$ and $6$ edges there are $2$, $1$ and $1$ graphs.
+  title: More than three edges
+  after:
+  - s1
+- id: s4
+  output: Exactly one of the graphs is isomorphic to its complement.
+  title: Equal to the complement
+  after:
+  - s2
+lean:
+  path: lean/Arche/Lessons/First/W9Graphs/FourPoints.lean
+  declaration: Arche.Lessons.First.W9Graphs.FourPoints.four_points
+  scope: 'Parts (a) and (b), for every set of four vertices: an explicit list of 11 graphs such that each graph
+    is isomorphic to exactly one of them, the numbers 1,1,2,3,2,1,1 for 0 to 6 edges, and the path as the only one
+    isomorphic to its complement. The proof follows the four steps of the text, with the degrees in the case of
+    three edges and the complement for more than three. Finite checks are used only for the eleven graphs themselves
+    and for names of the four vertices.'

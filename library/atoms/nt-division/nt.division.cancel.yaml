@@ -1,0 +1,23 @@
+id: nt.division.cancel
+kind: statement
+cluster: nt-division
+status: draft
+title: Dividing a congruence by a number
+gist: A common factor can be cancelled from a congruence if the modulus is divided by what it shares with that factor.
+body: |-
+  Let $m\ge1$ be an integer, let $a,b,c$ be integers, and let $d=\gcd(c,m)$. Then
+  $$ca\equiv cb\pmod m\quad\Longleftrightarrow\quad a\equiv b\pmod{\tfrac md}.$$
+  In particular $c$ may be cancelled without changing the modulus if $c$ and $m$ are coprime.
+
+  For example, $6a\equiv6b\pmod{15}$ means $a\equiv b\pmod5$.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+requires:
+- atom: nt.division.congruence
+  capability: read
+  reason: The statement compares two congruences with different moduli.
+- atom: nt.division.divides
+  capability: read
+  reason: The greatest common divisor of the factor and the modulus says how much the modulus shrinks.

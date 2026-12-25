@@ -1,0 +1,57 @@
+id: lin.annihilate.submodules.proof
+kind: proof
+cluster: lin-annihilate
+status: draft
+title: The constants and the variable are enough
+gist: To be closed under all polynomials it is enough to be closed under numbers and under the variable.
+body: |-
+  *The argument*
+
+  *Step 1.* A subset $U$ of $V$ is a submodule of $V_T$ exactly when it is a subspace with $T(U)\subseteq U$. A submodule is closed under addition, under the constants, which act as the numbers in $K$, and under $t$, which acts as $T$. Conversely, a subspace with $T(U)\subseteq U$ is closed under every $T^i$, and so under every $f(T)$. The multiples of $v$ are the vectors $f(T)v$ by definition.
+
+  *Step 2.* $V_T$ and $W_S$ are isomorphic exactly when some bijective linear $P$ satisfies $PT=SP$. By [[mod.operator.maps]] the maps $V_T\to W_S$ that are linear over $K[t]$ are the linear maps $P$ over $K$ with $PT=SP$. An isomorphism is a bijective one, and its inverse is again linear over $K[t]$.
+
+  *Step 3.* The modules of $A$ and $B$ on $K^n$ are isomorphic exactly when $A$ and $B$ are similar. A bijective linear map $K^n\to K^n$ is given by an invertible matrix $P$. The condition $PA=BP$ says $A=P^{-1}BP$.
+
+  *Step 4.* $V$ has finite dimension exactly when $V_T$ is finitely generated and some $f\ne0$ has $f(T)=0$. If $V$ has finite dimension, a basis generates $V_T$, and an equation exists because the space of operators has finite dimension. Conversely let $v_1,\ldots,v_m$ generate $V_T$, let $f(T)=0$ and let $d=\deg f$. Every element of $V$ is a sum of terms $g_j(T)v_j$, and $g_j$ may be replaced by its remainder after division by $f$. So the $md$ vectors $T^iv_j$ with $0\le i<d$ span $V$. $\blacksquare$
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+proves: lin.annihilate.submodules
+requires:
+- atom: mod.operator.maps
+  capability: apply
+  reason: Recognise the linear maps between two such modules.
+- atom: lin.cyclic.image
+  capability: apply
+  reason: Know that a cyclic subspace is spanned by the images of the vector under the powers.
+- atom: ring.content.polynomials
+  capability: apply
+  reason: Divide with remainder by a polynomial that annihilates everything.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: A subset $U$ of $V$ is a submodule of $V_T$ exactly when it is a subspace with $T(U)\subseteq U$.
+  title: Submodules
+- id: s2
+  output: $V_T$ and $W_S$ are isomorphic exactly when some bijective linear $P$ satisfies $PT=SP$.
+  title: Isomorphisms
+- id: s3
+  output: The modules of $A$ and $B$ on $K^n$ are isomorphic exactly when $A$ and $B$ are similar.
+  title: Matrices
+  after:
+  - s2
+- id: s4
+  output: $V$ has finite dimension exactly when $V_T$ is finitely generated and some $f\ne0$ has $f(T)=0$.
+  title: Finite dimension
+lean:
+  path: lean/Arche/Lessons/First/L2Annihilate/Submodules.lean
+  declaration: Arche.Lessons.First.L2Annihilate.Submodules.submodules
+  scope: 'Parts (a), (b), (c) and (d), for spaces of any dimension; V_T is Mathlib''s Module.AEval'' T, in which
+    f acts as f(T). The four steps follow the prose: closure under constants, t, powers and polynomials; the maps
+    over K[t] as the linear maps with PT = SP, proved here; the matrix of the isomorphism; the md vectors T^i v_j
+    with i < deg f, after division by f. In (d) the equation comes from the fact that K[t] has infinite dimension
+    and the space of operators a finite one, both taken from Mathlib.'

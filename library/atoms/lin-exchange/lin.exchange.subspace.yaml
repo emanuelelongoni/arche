@@ -1,0 +1,24 @@
+id: lin.exchange.subspace
+kind: statement
+cluster: lin-exchange
+status: draft
+title: Counting to the dimension is enough
+gist: In a space of known finite dimension one half of the definition of a basis implies the other, and a subspace
+  of full dimension is everything.
+body: |-
+  Let $V$ be a vector space of finite dimension $n$ over a field.
+
+  (a) Any $n$ independent vectors in $V$ form a basis. Any $n$ vectors that span $V$ form a basis.
+
+  (b) Every subspace $W$ of $V$ has a finite basis, and $\dim W\le n$. If $\dim W=n$, then $W=V$.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+requires:
+- atom: lin.systems.rank
+  capability: read
+  reason: Know the dimension of a space with a finite basis.
+- atom: lin.exchange.steinitz
+  capability: read
+  reason: Know that independent lists are not longer than spanning lists.

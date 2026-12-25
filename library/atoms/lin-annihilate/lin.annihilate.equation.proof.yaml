@@ -1,0 +1,65 @@
+id: lin.annihilate.equation.proof
+kind: proof
+cluster: lin-annihilate
+status: draft
+title: Divide the equation by a factor
+gist: If the smallest equation loses a factor, it fails at some vector, and this vector is the eigenvector.
+body: |-
+  *The argument*
+
+  Polynomials in $T$ commute with each other, and $(gh)(T)=g(T)h(T)$.
+
+  *Step 1.* Every eigenvalue of $T$ in $K$ is a root of $f$. If $Tv=\lambda v$ with $v\ne0$, then $T^iv=\lambda^iv$ for every $i\ge0$, and so $0=f(T)v=f(\lambda)v$. Hence $f(\lambda)=0$.
+
+  *Step 2.* If $f(0)\ne0$, then $T$ is bijective and its inverse is a polynomial in $T$. Write $f=c+t\,h$ with $c=f(0)$. Then $T\,h(T)=h(T)\,T=-c$. So $g=-c^{-1}h$ gives $T\,g(T)=g(T)\,T=1$. If $f$ is constant, then $h=0$ and $g=0$. Otherwise $\deg g=\deg f-1$.
+
+  *Step 3.* There is exactly one monic $\mu_T$ with the property in (c). Let $\mu_T$ be a monic polynomial of least degree with $\mu_T(T)=0$. If $\mu_T$ divides $h$, then $h(T)=0$. Conversely let $h(T)=0$ and divide: $h=q\mu_T+r$ with $r=0$ or $\deg r<\deg\mu_T$. Then $r(T)=0$. If $r$ were not $0$, dividing it by its leading coefficient would give a monic polynomial of smaller degree. So $r=0$. Two monic polynomials with the property divide each other, so they are equal.
+
+  *Step 4.* The eigenvalues of $T$ in $K$ are the roots of $\mu_T$ in $K$. By step 1, used for $f=\mu_T$, eigenvalues are roots. Let $\mu_T(\lambda)=0$. Then $\mu_T=(t-\lambda)q$ with $\deg q<\deg\mu_T$, so $q(T)\ne0$. Choose $u$ with $v=q(T)u\ne0$. Then $(T-\lambda)v=\mu_T(T)u=0$.
+
+  *Step 5.* The three conditions in (d) are equivalent. If $\mu_T(0)\ne0$, then $T$ is bijective by step 2. Let $\mu_T(0)=0$. Then $\mu_T=tq$ with $q(T)\ne0$, and $T\,q(T)=q(T)\,T=0$. The first product shows that $T$ sends every vector $q(T)u$ to $0$, and one of these is not $0$. So $T$ is not injective. The second shows that $q(T)$ is $0$ on the image of $T$. Since $q(T)\ne0$, the image is not all of $V$. $\blacksquare$
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+proves: lin.annihilate.equation
+requires:
+- atom: lin.cyclic.image
+  capability: apply
+  reason: Use that a product of polynomials becomes a composition of operators.
+- atom: ring.content.polynomials
+  capability: apply
+  reason: Divide polynomials over a field with remainder.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Every eigenvalue of $T$ in $K$ is a root of $f$.
+  title: Eigenvalues are roots
+- id: s2
+  output: If $f(0)\ne0$, then $T$ is bijective and its inverse is a polynomial in $T$.
+  title: The inverse
+- id: s3
+  output: There is exactly one monic $\mu_T$ with the property in (c).
+  title: The smallest equation
+- id: s4
+  output: The eigenvalues of $T$ in $K$ are the roots of $\mu_T$ in $K$.
+  title: Roots of the smallest equation are eigenvalues
+  after:
+  - s1
+  - s3
+- id: s5
+  output: The three conditions in (d) are equivalent.
+  title: Injective and surjective
+  after:
+  - s2
+  - s3
+lean:
+  path: lean/Arche/Lessons/First/L2Annihilate/Equation.lean
+  declaration: Arche.Lessons.First.L2Annihilate.Equation.equation
+  scope: 'Parts (a), (b), (c) and (d) for an operator with an equation f(T) = 0, f ≠ 0, in any dimension, the zero
+    space included, and the remark on finite dimension: the operators have dimension n², the powers of T are dependent,
+    and an equation exists. The proof follows the five steps: f(T)v = f(λ)v on an eigenvector, the inverse from
+    f = c + th, the monic polynomial of least degree with division by remainder, and the cofactor q with q(T) ≠
+    0 for the eigenvector and for (d).'

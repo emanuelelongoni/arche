@@ -1,0 +1,82 @@
+id: lin.volume.exchange.proof
+kind: proof
+cluster: lin-volume
+status: draft
+title: Expanding at a sum
+gist: The value at a sum in two places has four terms, and two of them are zero.
+body: |-
+  *The idea*
+
+  Put $v+w$ into two places at once. The value is $0$, and expanding it leaves the two values in which $v$ and $w$ stand in either order.
+
+  *The argument*
+
+  *Step 1.* If $f$ vanishes for equal neighbours, exchanging two neighbours changes the sign of $f$. Write only the two neighbouring arguments. Then
+  $$0=f(v+w,v+w)=f(v,v)+f(v,w)+f(w,v)+f(w,w)=f(v,w)+f(w,v).$$
+
+  *Step 2.* If $f$ vanishes for equal neighbours, it is alternating. Let $v_i=v_j$ with $i<j$. Exchange the argument at the place $j$ with its left neighbour, and repeat this until it stands at the place $i+1$. By step 1 each exchange only changes the sign. At the end two equal arguments are neighbours, so the last value is $0$. Hence the first value is $0$ as well. This is (a).
+
+  *Step 3.* If $f$ is alternating, exchanging any two arguments changes the sign of $f$. The computation of step 1 applies to any two places, because an alternating function vanishes when the arguments at these places are equal.
+
+  *Step 4.* If $f$ is alternating, then $f(v_{\sigma(1)},\ldots,v_{\sigma(k)})=\operatorname{sgn}(\sigma)f(v_1,\ldots,v_k)$. Write $\sigma$ as a product $\tau_1\tau_2\cdots\tau_m$ of exchanges. The list belonging to $\tau_1\cdots\tau_{i}$ arises from the list belonging to $\tau_1\cdots\tau_{i-1}$ by exchanging the entries at the two places that $\tau_i$ exchanges. So by step 3 the value is multiplied by $-1$ altogether $m$ times, and $(-1)^m=\operatorname{sgn}(\sigma)$.
+
+  *Step 5.* If exchanges change the sign and only $0$ is its own negative in $N$, then $f$ is alternating. Let $v_i=v_j$ with $i\ne j$, and let $x$ be the value of $f$. Exchanging the two arguments leaves the list as it is and changes the sign, so $x=-x$ and $x+x=0$. Hence $x=0$. $\blacksquare$
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+proves: lin.volume.exchange
+requires:
+- atom: grp.permutations.sign
+  capability: apply
+  reason: Write a permutation as a product of exchanges and read its sign from their number.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: If $f$ vanishes for equal neighbours, exchanging two neighbours changes the sign of $f$.
+  title: Neighbours change the sign
+- id: s2
+  output: If $f$ vanishes for equal neighbours, it is alternating.
+  title: Bring equal arguments together
+  after:
+  - s1
+- id: s3
+  output: If $f$ is alternating, exchanging any two arguments changes the sign of $f$.
+  title: Any two arguments change the sign
+- id: s4
+  output: If $f$ is alternating, then $f(v_{\sigma(1)},\ldots,v_{\sigma(k)})=\operatorname{sgn}(\sigma)f(v_1,\ldots,v_k)$.
+  title: Count the exchanges
+  after:
+  - s3
+- id: s5
+  output: If exchanges change the sign and only $0$ is its own negative in $N$, then $f$ is alternating.
+  title: A value that is its own negative
+hypotheses:
+- hypothesis: $f$ is linear in each argument.
+  used_in:
+  - s1
+  - s3
+- hypothesis: $f$ vanishes for equal neighbours, in (a).
+  used_in:
+  - s1
+  - s2
+- hypothesis: $f$ is alternating, in (b).
+  used_in:
+  - s3
+- hypothesis: Only $x=0$ satisfies $x+x=0$ in $N$, in (c).
+  used_in:
+  - s5
+- hypothesis: $R$ is commutative.
+  used_in: []
+  note: It is part of the setting and no step uses it.
+lean:
+  path: lean/Arche/Lessons/First/L2Volume/Basics.lean
+  declaration: Arche.Lessons.First.L2Volume.Basics.exchange
+  scope: Parts (a), (b) and (c) for a multilinear map with values in any module over a commutative ring, and any
+    number k of arguments (k = 0 is included). The proof expands at a sum in two places, moves equal arguments together
+    by exchanges of neighbours, and builds the permutation from exchanges; "neighbouring" means that the two places
+    differ by one.

@@ -1,0 +1,58 @@
+id: lin.dual.combination.proof
+kind: proof
+cluster: lin-dual
+status: draft
+title: The value depends only on the other values
+gist: All readings together form one map, and the last functional can be read off from its image.
+body: |-
+  *The idea*
+
+  Let $F(v)=(f_1(v),\ldots,f_k(v))\in K^k$. If two vectors have the same readings, then by (a) they have the same value under $f$. So $f(v)$ is a function of $F(v)$, and linear functions on $K^k$ are known.
+
+  *The argument*
+
+  *Step 1.* If (a) holds, then there is a linear map $g\colon K^k\to K$ with $f=g\circ F$. By (a) the kernel of $F$ is contained in the kernel of $f$. So such a map exists by [[lin.factor.same-loss]]: on the image of $F$ the rule $g(F(v))=f(v)$ makes sense, because two vectors with the same readings differ by a vector of $\ker F$, and $g$ is then extended to $K^k$.
+
+  *Step 2.* With $c_i=g(e_i)$ for the standard basis $e_1,\ldots,e_k$ of $K^k$ we have $f=\sum_ic_if_i$. For $v\in V$ we get $f(v)=g(F(v))=g\bigl(\sum_if_i(v)e_i\bigr)=\sum_if_i(v)c_i$.
+
+  *Step 3.* If $f=\sum_ic_if_i$, then $f$ is zero at every common zero of the $f_i$. This is seen by inserting $v$. $\blacksquare$
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+proves: lin.dual.combination
+requires:
+- atom: lin.factor.same-loss
+  capability: apply
+  reason: Compute one functional from the map of all readings.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: If (a) holds, then there is a linear map $g\colon K^k\to K$ with $f=g\circ F$.
+  title: A functional on the readings
+- id: s2
+  output: With $c_i=g(e_i)$ for the standard basis $e_1,\ldots,e_k$ of $K^k$ we have $f=\sum_ic_if_i$.
+  title: Its coefficients
+  after:
+  - s1
+- id: s3
+  output: If $f=\sum_ic_if_i$, then $f$ is zero at every common zero of the $f_i$.
+  title: The easy direction
+hypotheses:
+- hypothesis: There are finitely many functionals $f_1,\ldots,f_k$.
+  used_in:
+  - s2
+  note: For infinitely many the statement is false.
+- hypothesis: $V$ has finite dimension.
+  used_in: []
+  note: Not assumed.
+lean:
+  path: lean/Arche/Lessons/First/L1Dual/Functionals.lean
+  declaration: Arche.Lessons.First.L1Dual.Functionals.combination
+  scope: Both directions for any finite number k of functionals, k = 0 included, and any dimension of V. The map
+    of all readings, the functional g on K^k and the coefficients g(e_i) are those of the prose; the cited factorisation
+    is proved as a separate lemma from Mathlib's extension of linear maps.

@@ -1,0 +1,23 @@
+id: lin.factor.same-reach
+kind: statement
+cluster: lin-factor
+status: draft
+title: When one map can be steered through another
+gist: The results of one map can be produced with another exactly when the other reaches them all.
+body: |-
+  Let $T\colon V\to Y$ and $S\colon Z\to Y$ be linear maps between vector spaces over a field, of any dimension. The following are equivalent.
+
+  (a) There is a linear map $R\colon Z\to V$ with $S=T\circ R$.
+
+  (b) $\operatorname{im}S\subseteq\operatorname{im}T$.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+requires:
+- atom: lin.spaces.kernel-image
+  capability: read
+  reason: Know the image of a linear map.
+- atom: lin.spaces.maps
+  capability: read
+  reason: Compose linear maps.

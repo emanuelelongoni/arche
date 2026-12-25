@@ -1,0 +1,43 @@
+id: ana.near.false-nested.witness
+kind: witness
+cluster: ana-near
+status: draft
+title: Infinitely many points at distance one
+gist: If all points are equally far apart, every subset is closed and bounded, and a chain of subsets can run empty.
+body: |-
+  Let $X=\{1,2,3,\ldots\}$ with $d(m,n)=1$ for $m\ne n$ and $d(n,n)=0$. This is a distance. A Cauchy sequence is constant from some index on, because two different points never have a distance less than $1$. So $X$ is complete. Every subset of $X$ is closed, since a convergent sequence is also constant from some index on. Every subset is bounded, since no distance exceeds $1$.
+
+  Let $A_n=\{n,n+1,n+2,\ldots\}$. These sets are nonempty, closed and bounded, and each contains the next. The number $k$ is not in $A_{k+1}$. So no point lies in all of them.
+
+  *Where the argument breaks*
+
+  Points $x_n\in A_n$ can still be chosen, for instance $x_n=n$. But they need not form a Cauchy sequence if the diameters do not tend to $0$. Here every $A_n$ has the diameter $1$.
+
+  *What is true*
+
+  In $\mathbb R^m$ the claim holds, because bounded sequences there have convergent subsequences. In general it holds if the diameters tend to $0$, by [[ana.near.nested]].
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+refutes: ana.near.false-nested
+requires:
+- atom: ana.near.false-nested
+  capability: read
+  reason: Find bounded closed sets without a common point.
+relations:
+- relation: contrasts-with
+  target: ana.near.nested
+  reason: There the diameters tend to zero, and a common point exists.
+parts:
+- id: where-the-argument-breaks
+  title: Where the argument breaks
+- id: what-is-true
+  title: What is true
+lean:
+  path: lean/Arche/Lessons/First/W5Near/Nested.lean
+  declaration: Arche.Lessons.First.W5Near.Nested.false_nested
+  scope: The negation of the claim for all complete metric spaces, with the points 1, 2, 3, ... at mutual distance
+    1 and the sets {n, n+1, ...}. Also that these sets have the diameter 1, that the chosen points are not a Cauchy
+    sequence, and that the claim holds in R^m by convergent subsequences. The last remark, on diameters that tend
+    to 0, is Arche.Lessons.First.W5Near.Nested.nested.

@@ -12,6 +12,7 @@ readings:
   - id: a-space-with-a-product
     question: What does a small field see in a larger one?
     role: spine
+    exists: dev.fld.extensions.finite-domain.room-to-divide
     answer: >-
       A vector space, and for each element a linear map, the multiplication by it. If a ring that contains the small field has no zero divisors and only finitely many coordinates, this is
       enough to divide: a multiplication that loses nothing reaches everything. The space alone does not tell $\mathbb Q(\sqrt2)$ from $\mathbb Q(\sqrt3)$, the multiplications do. With two coordinates the larger field comes from one square root, at least when $1+1\ne0$.
@@ -51,6 +52,7 @@ readings:
   - id: one-equation-or-none
     question: What can one new element satisfy?
     role: spine
+    exists: dev.fld.extensions.one-element.one-equation-or-none
     answer: >-
       Either no polynomial equation over the small field, and then it generates a copy of the rational functions. Or exactly one irreducible monic equation, of which all others are multiples. Then the
       polynomials in the element already form a field, and the number of coordinates is the degree of that equation.
@@ -88,6 +90,7 @@ readings:
   - id: why-sums-stay-algebraic
     question: Why does the sum of two roots satisfy an equation too?
     role: spine
+    exists: dev.fld.extensions.algebraic-elements.sum-of-two-roots
     answer: >-
       Because both roots live in one extension of finite degree, and there every element has an equation: its powers have no room to be independent. The equation can be written down as well. Multiplication by the sum is a matrix
       over the small field, and its characteristic polynomial does it. So the algebraic elements form a field, and an element of the larger field that satisfies an equation with algebraic coefficients is algebraic itself.

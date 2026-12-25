@@ -1,0 +1,260 @@
+owner: dev.ring.points.fractions.in-a-denominator
+piles:
+- name: fractions
+  title: Which are equal?
+  show: 2
+  place: after the table of rings of fractions
+  note: '*Do not forget the factor.* First compare $at$ with $bs$. If they differ, there is still hope: a denominator may
+    kill the difference. In a domain without the denominator $0$ this cannot happen.'
+  items:
+  - id: dev.ring.points.fractions.in-a-denominator/equal-to-one
+    marks: {purpose: compare-fractions, capability: apply, about: [ring.localisation.relation], needs: [], world: Z/6, load: 2,
+      belief: Fractions are equal exactly if the cross products are.}
+    form: choice
+    many: true
+    question: For a commutative ring $R$ and a set $S$ of denominators, which contains $1$ and all products of its elements,
+      $\frac as = \frac bt$ means that $u(at - bs) = 0$ for some $u$ in $S$. Let $R = \mathbb{Z}/6$, the ring of remainders
+      on division by $6$, and $S = \lbrace 1, 2, 4 \rbrace$. Which of these fractions are equal to $\frac11$?
+    options:
+    - $\frac41$
+    - $\frac21$
+    - $\frac52$
+    - $\frac34$
+    notes:
+    - ''
+    - What is the difference of the cross products? Which $u$ could kill it?
+    - ''
+    - What is the difference of the cross products? Which $u$ could kill it?
+    answer:
+    - 0
+    - 2
+    explanation: For $\frac as$ and $\frac11$ one looks at $a - s$. For $\frac41$ and for $\frac52$ it is $3$, and $2 \cdot
+      3 = 6 = 0$. For $\frac21$ it is $1$, and for $\frac34$ it is $-1$. No $u$ in $S$ kills $1$ or $-1$, since $u \cdot
+      1 = u \ne 0$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/InADenominator.lean
+      declaration: Arche.Drills.Items.InADenominator.equal_to_one
+      scope: In ℤ/6 with the denominators 1, 2, 4, the fractions 4/1 and 5/2 are equal to 1/1, and 2/1 and 3/4 are not,
+        with equality as the question defines it. The differences are 3, 3, 1 and -1, 2 · 3 = 0, and no denominator kills
+        1 or -1.
+  - id: dev.ring.points.fractions.in-a-denominator/allowed-denominators
+    marks: {purpose: recognise-multiplicative-sets, capability: recognise, about: [ring.spec.multiplicative], needs: [],
+      world: integers, load: 1, belief: All elements outside an ideal are always closed under products.}
+    form: choice
+    many: true
+    question: Denominators are multiplied when fractions are, and $1$ should be allowed. Which of these sets of integers
+      contain $1$ and with any two elements their product?
+    options:
+    - the integers that are not divisible by $5$
+    - $1$ and all prime numbers
+    - the integers that are not divisible by $6$
+    - $1$ and $-1$
+    notes:
+    - ''
+    - Take two of them.
+    - Take $2$ and $3$.
+    - ''
+    answer:
+    - 0
+    - 3
+    explanation: The prime number $5$ divides a product only if it divides a factor, and a product of numbers from $1, -1$
+      is again one of them. But $2 \cdot 3 = 6$ is no prime number, and it is divisible by $6$, though $2$ and $3$ are not.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/InADenominator.lean
+      declaration: Arche.Drills.Items.InADenominator.allowed_denominators
+      scope: The integers that are not divisible by 5, and the set of 1 and -1, contain 1 and with any two elements their
+        product. The set of 1 and all prime numbers does not, and neither do the integers that are not divisible by 6, because
+        of 2 · 3 = 6. If 5 divides a product of integers, it divides a factor.
+- name: lost
+  title: What does it cost?
+  show: 2
+  place: after "a remainder on division by $3$"
+  note: '*Ask what the denominators kill.* If $s$ is a denominator, so are its powers, and a high power may kill more than
+    $s$ itself. What is left is the ring in which all this is $0$, with inverses added where they are missing.'
+  items:
+  - id: dev.ring.points.fractions.in-a-denominator/how-many-hours-are-left
+    marks: {purpose: compute-a-ring-of-fractions, capability: apply, about: [ring.localisation.embedding], needs: [], world: Z/12,
+      load: 3, belief: A ring of fractions is always larger.}
+    form: numbers
+    question: On a clock with $12$ hours one element $s$ is given an inverse. That is, one forms all fractions $\frac at$,
+      where $a$ is a remainder on division by $12$ and $t$ is one of the powers $1, s, s^2, \dots$, and $\frac at = \frac
+      b{t^\prime}$ means that some power of $s$ kills $at^\prime - bt$. How many different fractions are there for
+    rows:
+    - $s = 2$
+    - $s = 3$
+    - $s = 5$
+    - $s = 6$
+    answer:
+    - 3
+    - 4
+    - 12
+    - 1
+    explanation: The powers of $2$ kill the multiples of $3$, since $4 \cdot 3 = 0$, and no other elements. What is left
+      is $\mathbb{Z}/3$, where $2$ has an inverse. The powers of $3$ kill the multiples of $4$, and $\mathbb{Z}/4$ is left.
+      The element $5$ has an inverse already, as $5 \cdot 5 = 25 = 1$. And $6 \cdot 6 = 36 = 0$, so $0$ is a denominator,
+      and all fractions are equal.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/InADenominator.lean
+      declaration: Arche.Drills.Items.InADenominator.how_many_hours_are_left
+      scope: The rings of fractions of ℤ/12 with the powers of 2, 3, 5 and 6 below have 3, 4, 12 and 1 elements, with equality
+        as the question defines it. The powers of 2 kill exactly the multiples of 3, and those of 3 exactly the multiples
+        of 4. The first three rings are isomorphic to ℤ/3, ℤ/4 and ℤ/12, and in the last all fractions are equal.
+  - id: dev.ring.points.fractions.in-a-denominator/which-become-zero
+    marks: {purpose: compute-a-ring-of-fractions, capability: apply, about: [ring.localisation.embedding], needs: [], world: Z/30,
+      load: 2, belief: The element that gets an inverse becomes zero.}
+    form: choice
+    many: true
+    question: A ring homomorphism respects sums and products and sends $1$ to $1$. Let $f$ be a ring homomorphism from $\mathbb{Z}/30$,
+      the ring of remainders on division by $30$, to a commutative ring in which $f(6)$ has an inverse. Which of these elements
+      are sent to $0$ by every such $f$?
+    options:
+    - $5$
+    - $6$
+    - $15$
+    - $3$
+    notes:
+    - ''
+    - Can $f(6)$ be $0$ and have an inverse, if $1 \ne 0$?
+    - ''
+    - Take the remainder on division by $5$.
+    answer:
+    - 0
+    - 2
+    explanation: We have $6 \cdot 5 = 0$ and $6 \cdot 15 = 90 = 0$. So $f(6)f(5) = 0$, and one can multiply by the inverse
+      of $f(6)$. The remainder on division by $5$ is such an $f$, because $6$ goes to $1$. It sends $6$ to $1$ and $3$ to
+      $3$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/InADenominator.lean
+      declaration: Arche.Drills.Items.InADenominator.which_become_zero
+      scope: Every ring homomorphism from ℤ/30 to a commutative ring in which the image of 6 has an inverse sends 5 and
+        15 to 0. The remainder on division by 5 is such a homomorphism and sends neither 6 nor 3 to 0, but to 1 and 3.
+- name: maps
+  title: Where does a fraction go?
+  show: 2
+  place: after "At $2$ there is none"
+  note: '*Look only at the denominators.* A map can be extended to the fractions if the images of all denominators have
+    inverses. Then nothing is left to choose, and $\frac as$ goes to the image of $a$ times the inverse of the image of
+    $s$.'
+  items:
+  - id: dev.ring.points.fractions.in-a-denominator/values-of-fractions
+    marks: {purpose: values-of-fractions, capability: apply, about: [ring.points.fractions-universal], needs: [], world: residue
+        fields, load: 2, belief: 'One half is not a whole number, so it has no remainder.'}
+    form: numbers
+    question: For a prime $p$ the value of a fraction $\frac ab$ at $p$, where $p$ does not divide $b$, is $a$ times the
+      inverse of $b$ in $\mathbb{Z}/p$. Write it as one of $0, 1, \dots, p - 1$.
+    rows:
+    - $\frac13$ at $7$
+    - $\frac34$ at $5$
+    - $\frac13$ at $11$
+    - $\frac56$ at $13$
+    answer:
+    - 5
+    - 2
+    - 4
+    - 3
+    explanation: 'At $7$: $3 \cdot 5 = 15 = 1$. At $5$: $4 \cdot 4 = 16 = 1$, so the value is $3 \cdot 4 = 12 = 2$. At $11$:
+      $3 \cdot 4 = 12 = 1$. At $13$: $6 \cdot 11 = 66 = 1$, so the value is $5 \cdot 11 = 55 = 3$.'
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/InADenominator.lean
+      declaration: Arche.Drills.Items.InADenominator.values_of_fractions
+      scope: The values of 1/3 at 7, 3/4 at 5, 1/3 at 11 and 5/6 at 13 are 5, 2, 4 and 3, with the only inverse of the denominator
+        in ℤ/p. The calculations of the explanation hold.
+  - id: dev.ring.points.fractions.in-a-denominator/maps-from-odd-denominators
+    marks: {purpose: maps-out-of-fractions, capability: apply, about: [ring.points.fractions-universal], needs: [], world: fractions
+        with odd denominator, load: 2, belief: A ring with more elements has more maps out of it.}
+    form: choice
+    many: true
+    question: A ring homomorphism respects sums and products and sends $1$ to $1$. The fractions $\frac ab$ with integers
+      $a$ and $b$, where $b$ is odd, form a ring. To which of these rings is there a ring homomorphism from it? Here $\mathbb{Z}/n$
+      is the ring of remainders on division by $n$.
+    options:
+    - $\mathbb{Z}/2$
+    - $\mathbb{Z}/4$
+    - $\mathbb{Z}/3$
+    - $\mathbb{Q}$
+    notes:
+    - ''
+    - ''
+    - Where does $\frac13$ go?
+    - ''
+    answer:
+    - 0
+    - 1
+    - 3
+    explanation: For odd $b$ the ring contains $\frac1b$, so the image of $b$ must have an inverse. In $\mathbb{Z}/n$ the
+      image of an integer is its remainder. In $\mathbb{Z}/2$ and in $\mathbb{Z}/4$ the odd numbers become $1$, or $1$ and
+      $3$, and $3 \cdot 3 = 1$ in $\mathbb{Z}/4$. In $\mathbb{Q}$ every fraction stays what it is. But in $\mathbb{Z}/3$
+      the odd number $3$ becomes $0$, which has no inverse.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/InADenominator.lean
+      declaration: Arche.Drills.Items.InADenominator.maps_from_odd_denominators
+      scope: From the ring of the fractions with an odd denominator there is a ring homomorphism to ℤ/2, to ℤ/4 and to ℚ,
+        and none to ℤ/3. For every commutative ring T there is one to T exactly if every odd integer has an inverse in T.
+- name: equation
+  title: Impose an inverse
+  show: 2
+  place: after "everything becomes zero"
+  note: '*Multiply the equation.* From $sX = 1$ follows $s^nX^n = 1$. So every element that a power of $s$ kills becomes
+    $0$, and every sum $a_0 + a_1X + \dots + a_nX^n$ can be written with one denominator $s^n$.'
+  items:
+  - id: dev.ring.points.fractions.in-a-denominator/half-on-four-hours
+    marks: {purpose: impose-an-inverse, capability: apply, about: [ring.points.adjoin-inverse], needs: [], world: Z/4, load: 2,
+      belief: A new element makes the ring larger.}
+    form: choice
+    question: To $\mathbb{Z}/4$, the ring of remainders on division by $4$, one adds an element $X$ with $2X = 1$, and calculates
+      as in a commutative ring. How many different elements are there in the end?
+    options:
+    - $1$
+    - $2$
+    - $4$
+    - infinitely many
+    notes:
+    - ''
+    - Which two would be different? Square the equation.
+    - Is $2$ still different from $0$? Multiply the equation by $2$.
+    - Can the powers of $X$ be different? Square the equation.
+    answer: 0
+    explanation: From $2X = 1$ follows $1 = (2X)(2X) = 4X^2 = 0$. So every element $a = a \cdot 1$ is $0$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/InADenominator.lean
+      declaration: Arche.Drills.Items.InADenominator.half_on_four_hours
+      scope: The quotient of the polynomials over ℤ/4 by the multiples of 2X - 1 has exactly one element. In every commutative
+        ring with a homomorphism from ℤ/4 and an element X with 2X = 1, the steps 1 = (2X)(2X) = 4X² = 0 hold and every
+        element is 0.
+  - id: dev.ring.points.fractions.in-a-denominator/numbers-made-with-a-sixth
+    marks: {purpose: impose-an-inverse, capability: apply, about: [ring.points.adjoin-inverse], needs: [], world: rational
+        numbers, load: 2, belief: Only denominators that are powers of 6 in lowest terms are possible.}
+    form: choice
+    many: true
+    question: Which of these rational numbers can be written as $a_0 + a_1 \cdot \frac16 + \dots + a_n \cdot \left(\frac16\right)^n$
+      with some $n \ge 0$ and integers $a_0, \dots, a_n$?
+    options:
+    - $\frac14$
+    - $\frac59$
+    - $\frac1{10}$
+    - $\frac7{12}$
+    notes:
+    - ''
+    - ''
+    - Which primes divide a power of $6$?
+    - ''
+    answer:
+    - 0
+    - 1
+    - 3
+    explanation: Such a sum can be written with the denominator $6^n$. So a prime factor of the denominator in lowest terms
+      is $2$ or $3$, and $\frac1{10}$ is not possible. The others are $\frac14 = \frac9{36}$, $\frac59 = \frac{20}{36}$
+      and $\frac7{12} = \frac{21}{36}$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/InADenominator.lean
+      declaration: Arche.Drills.Items.InADenominator.numbers_made_with_a_sixth
+      scope: The numbers 1/4, 5/9 and 7/12 can be written as a sum of integers times powers of 1/6, and 1/10 cannot. Every
+        such sum has the form b/6ⁿ with an integer b, and a prime factor of its denominator in lowest terms is 2 or 3.

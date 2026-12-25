@@ -1,0 +1,192 @@
+owner: dev.lin.dimension.equal.two-for-one
+piles:
+- name: free
+  title: Is the second half free?
+  show: 2
+  place: before "What is lost, and what is left"
+  note: '*First look at the two spaces.* Which dimensions do they have? What must hold for them, so that nothing has to
+    be calculated? For the other cases look for a map that fails.'
+  items:
+  - id: dev.lin.dimension.equal.two-for-one/for-nothing
+    marks: {purpose: equal-dimension, capability: recognise, about: [lin.dimension.injective-iff-surjective], needs: [],
+      world: mixed, load: 1, belief: An injective linear map is surjective.}
+    form: choice
+    many: true
+    question: In each case $T$ is a linear map that is injective. When does it follow, without knowing more, that $T$ is
+      surjective? The scalars are the rational numbers.
+    options:
+    - $T$ goes from the space of all triples to itself.
+    - $T$ goes from the space of all pairs to the space of all triples.
+    - $T$ goes from the space of all polynomials to itself.
+    - $T$ goes from the polynomials of degree at most $3$ to the lists of four numbers.
+    answer:
+    - 0
+    - 3
+    explanation: The polynomials of degree at most $3$ have dimension $4$, as the lists of four numbers have. So the first
+      and the fourth map go between spaces of the same finite dimension. In the second case the image has dimension $2$
+      and not $3$. The space of all polynomials has infinite dimension, and $p \mapsto x\,p$ is injective and does not reach
+      $1$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/TwoForOne.lean
+      declaration: Arche.Drills.Items.TwoForOne.for_nothing
+      scope: Every injective linear map from the triples to the triples, and from the polynomials of degree at most 3 to
+        the lists of four numbers, is surjective; the last two spaces have dimension 4. An injective linear map from the
+        pairs to the triples exists and is never surjective, since its image has dimension 2. The space of all polynomials
+        has infinite dimension, and the map that sends p to xp is linear and injective and does not reach 1.
+  - id: dev.lin.dimension.equal.two-for-one/p-plus-derivative
+    marks: {purpose: equal-dimension, capability: apply, about: [lin.dimension.injective-iff-surjective], needs: [derivatives],
+      world: polynomials, load: 2}
+    form: numbers
+    question: There is exactly one polynomial $p = a + bx + cx^2$ with $p + p^\prime = x^2$, where $p^\prime$ is the derivative.
+      Find it.
+    rows:
+    - $a$
+    - $b$
+    - $c$
+    answer:
+    - 2
+    - -2
+    - 1
+    explanation: We have $p + p^\prime = (a + b) + (b + 2c)x + cx^2$. So $c = 1$, then $b = -2$, then $a = 2$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/TwoForOne.lean
+      declaration: Arche.Drills.Items.TwoForOne.p_plus_derivative
+      scope: Over every commutative ring p = a + bx + cx^2 satisfies p + p' = x^2 if and only if a = 2, b = -2 and c = 1,
+        and p + p' is given by the formula of the explanation. It is proved too that no other polynomial, of whatever degree,
+        is a solution.
+- name: balance
+  title: The account of a map
+  show: 2
+  place: before "The same space, up to names"
+  note: '*Keep an account.* Write down the dimension of the space where the map starts. Each part of it either goes to zero
+    or arrives. Which of the two parts do you know?'
+  items:
+  - id: dev.lin.dimension.equal.two-for-one/two-accounts
+    marks: {purpose: kernel-and-image, capability: apply, about: [grp.linear.rank-nullity], needs: [], world: any vector
+        space, load: 1}
+    form: numbers
+    question: Two linear maps between spaces of finite dimension over the same field.
+    rows:
+    - $T$ goes from a space of dimension $7$ onto a space of dimension $4$. What is the dimension of its kernel?
+    - $S$ goes from a space of dimension $5$ to a space of dimension $3$. What is the least dimension that its kernel can
+      have?
+    answer:
+    - 3
+    - 2
+    explanation: If $T$ is surjective, its image has dimension $4$, so the kernel has dimension $7 - 4 = 3$. The image of
+      $S$ is a subspace of a space of dimension $3$, so its dimension is at most $3$, and the kernel has at least dimension
+      $5 - 3 = 2$. This happens for $(x_1, \dots, x_5) \mapsto (x_1, x_2, x_3)$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/TwoForOne.lean
+      declaration: Arche.Drills.Items.TwoForOne.two_accounts
+      scope: Over every field, the kernel of each linear map from a space of dimension 7 onto a space of dimension 4 has
+        dimension 3, and such maps exist. For all spaces of dimensions 5 and 3, the least dimension of the kernel of a linear
+        map from the first to the second is 2, and the map that keeps the first three of five coordinates has such a kernel.
+  - id: dev.lin.dimension.equal.two-for-one/kernel-is-image
+    marks: {purpose: kernel-and-image, capability: apply, about: [grp.linear.rank-nullity], needs: [], world: any vector
+        space, load: 2, belief: Kernel and image of a map have only zero in common.}
+    form: choice
+    many: true
+    question: 'A linear map $T : V \to V$ has the same subspace as its kernel and as its image. Which dimensions can $V$
+      have?'
+    options:
+    - $2$
+    - $3$
+    - $4$
+    - $7$
+    - $10$
+    answer:
+    - 0
+    - 2
+    - 4
+    explanation: 'If $V$ has finite dimension, the two dimensions are equal, and their sum is $\dim V$. So $\dim V$ is even.
+      Every even number $2m$ occurs: let $b_1, \dots, b_m, c_1, \dots, c_m$ be a basis, and let $T$ send each $b_i$ to $c_i$
+      and each $c_i$ to $0$.'
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/TwoForOne.lean
+      declaration: Arche.Drills.Items.TwoForOne.kernel_is_image
+      scope: Over every field the dimensions 2, 4 and 10 occur, and 3 and 7 do not. For every space of finite dimension
+        it is proved that the two equal dimensions add up to its dimension, and that a linear map with the same kernel and
+        image exists if and only if the dimension is even. The map of the explanation has this property for every basis
+        b_1, ..., b_m, c_1, ..., c_m.
+- name: same
+  title: One number
+  show: 2
+  place: before "Where it stops"
+  note: '*Which scalars, which dimension?* Two answers are needed for each space. For the second one ask how many numbers
+    one can choose freely.'
+  items:
+  - id: dev.lin.dimension.equal.two-for-one/which-are-isomorphic
+    marks: {purpose: compare-dimensions, capability: apply, about: [lin.exchange.isomorphic], needs: [], world: mixed, load: 2,
+      belief: 'If two spaces both have infinitely many vectors, they are isomorphic.'}
+    form: choice
+    many: true
+    question: Which of these pairs of spaces are isomorphic?
+    options:
+    - 'Over the rational numbers: the polynomials of degree at most $3$ with rational coefficients, and the matrices with
+      two rows, two columns and rational entries'
+    - 'Over the real numbers: the complex numbers, and the real numbers'
+    - 'Over the rational numbers: all pairs, and all triples of rational numbers'
+    - 'Over the rational numbers: the sequences of rational numbers with $a_{n+2} = a_{n+1} + a_n$ for all $n$, and all
+      pairs of rational numbers'
+    answer:
+    - 0
+    - 3
+    explanation: In the first pair both spaces have dimension $4$. In the last pair both have dimension $2$, since $a_0$
+      and $a_1$ can be any two numbers and decide the sequence. In the second pair the dimensions are $2$ and $1$, and in
+      the third they are $2$ and $3$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/TwoForOne.lean
+      declaration: Arche.Drills.Items.TwoForOne.which_are_isomorphic
+      scope: The first and the last pair are isomorphic and the other two are not, with the dimensions that the explanation
+        names. The polynomials, the matrices and the sequences are taken with rational entries. For any two rational numbers
+        there is exactly one sequence of the last space that begins with them.
+  - id: dev.lin.dimension.equal.two-for-one/how-many-vectors
+    marks: {purpose: compare-dimensions, capability: apply, about: [lin.exchange.isomorphic], needs: [], world: finite field,
+      load: 1}
+    form: numbers
+    question: Two spaces over finite fields.
+    rows:
+    - How many vectors has a space of dimension $4$ over a field with $3$ elements?
+    - A space over a field with $2$ elements has $32$ vectors. What is its dimension?
+    answer:
+    - 81
+    - 5
+    explanation: In a basis of $4$ vectors each vector has $4$ coordinates, and for each there are $3$ possibilities. So
+      there are $3^4 = 81$ vectors. In the second case $2^n = 32$, and so $n = 5$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/TwoForOne.lean
+      declaration: Arche.Drills.Items.TwoForOne.how_many_vectors
+      scope: Every space of dimension 4 over a field with 3 elements has 81 vectors, and every space with 32 vectors over
+        a field with 2 elements has dimension 5. In general a space of dimension n over a field with q elements has q^n
+        vectors. Such fields and spaces exist.
+- name: infinite
+  title: From one side only
+  show: 1
+  place: before "What to take with you"
+  note: '*What does the equation say about each of the two maps?* One of them cannot lose anything, and the other must reach
+    everything. Then ask what kind of space it is.'
+  items:
+  - id: dev.lin.dimension.equal.two-for-one/one-sided-inverse
+    marks: {purpose: equal-dimension, capability: explain, about: [lin.dimension.injective-iff-surjective], needs: [], world: finite
+        dimension, load: 3, belief: An inverse on one side is never enough.}
+    form: yesno
+    question: Let $V$ have finite dimension, and let $S$ and $T$ be linear maps from $V$ to $V$ such that $S(T(v)) = v$
+      for all $v$. Must $T(S(v)) = v$ hold for all $v$?
+    answer: true
+    explanation: 'If $T(v) = 0$, then $v = S(T(v)) = 0$. So $T$ is injective, and since the dimension is finite, it is surjective.
+      So each $v$ has the form $v = T(u)$, and $T(S(v)) = T(S(T(u))) = T(u) = v$. In infinite dimension this can fail: for
+      sequences let $T$ put a $0$ in front, and let $S$ remove the first entry.'
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/TwoForOne.lean
+      declaration: Arche.Drills.Items.TwoForOne.one_sided_inverse
+      scope: 'For every space of finite dimension over any field, S(T(v)) = v for all v implies that T is injective and
+        surjective and that T(S(v)) = v for all v. Over every field this fails for the sequences with only finitely many
+        entries different from 0: T moves every entry one place on and puts 0 in front, and S leaves out the first entry.'

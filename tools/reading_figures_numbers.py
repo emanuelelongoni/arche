@@ -391,3 +391,110 @@ with Fig("order", 176) as f:
     third = [1 + 1 / (2 + 1 / c) for c in (1, 2, 3, 4)]
     assert third == sorted(third)
     ruler(144, 4 / 3, 1.5, (*third, 1.5), tuple(((a, b), str(i + 1)) for i, (a, b) in enumerate(zip(third, third[1:]))) + (((third[-1], 1.5), "..."),), ("4/3", "3/2"))
+
+
+# ------------------------------------------------- what happens if the digits go on to the left?
+into("dev.nt.digits.expansion.digits-to-the-left")
+
+with Fig("counter", 118) as f:
+    for y, digit in ((10, "0"), (70, "9")):
+        for i in range(6):
+            f.box(26 + 34 * i, y, 32, 38, "wash" if digit == "9" else "h", r=5)
+            f.raw(f'<rect class="l" fill="none" x="{26 + 34 * i}" y="{y}" width="32" height="38" rx="5"/>')
+            f.text(42 + 34 * i, y + 26, digit)
+
+with Fig("tree", 250) as f:
+    leaf = lambda path: sum(d * 3 ** (2 - i) for i, d in enumerate(path))  # the first digit chosen is the last one written
+    def at(path):
+        n = len(path)
+        first = sum(d * 3 ** (2 - i) for i, d in enumerate(path))
+        return 14 + 62 * n, 16 + 8.4 * (first + (3 ** (3 - n) - 1) / 2)
+    paths = [()]
+    for n in range(3):
+        paths += [p + (d,) for p in paths if len(p) == n for d in range(3)]
+    dark = {q[:n] for q in ((2, 1, 0), (2, 1, 1)) for n in range(4)}
+    for p in paths:
+        if p:
+            f.line(*at(p[:-1]), *at(p), "l")
+    for p in paths:
+        f.dot(*at(p), "a" if p in dark else "c", 4.2 if p in dark else 2.6)
+    for q in ((2, 1, 0), (2, 1, 1)):
+        x, y = at(q)
+        f.text(x + 8, y + (0 if q[2] == 0 else 9), "..." + "".join(map(str, reversed(q))), "start", 12)
+
+with Fig("pair", 112) as f:
+    for m in range(2):
+        f.text(24, 52 + 36 * m, str(m), size=13)
+        for k in range(5):
+            if m == 0:
+                f.text(60 + 40 * k, 20, str(k), size=13)
+            d = next(c for c in range(10) if c % 2 == m and c % 5 == k)
+            f.box(42 + 40 * k, 30 + 36 * m, 36, 32, "wash" if d in (5, 6) else "h", r=5)
+            f.raw(f'<rect class="l" fill="none" x="{42 + 40 * k}" y="{30 + 36 * m}" width="36" height="32" rx="5"/>')
+            f.text(60 + 40 * k, 51 + 36 * m, str(d))
+
+with Fig("root", 210) as f:
+    one, two = [], []
+    for start, out in ((3, one), (4, two)):
+        r = start
+        for n in range(1, 6):
+            out.append(r // 7 ** (n - 1))
+            r = next(r + 7 ** n * t for t in range(7) if (r + 7 ** n * t) ** 2 % 7 ** (n + 1) == 2)
+    assert one == [3, 1, 2, 6, 1] and two == [4, 5, 4, 0, 5]
+    X, Y = lambda d: 38 + 30 * d, lambda n: 34 + 40 * n
+    for d in range(7):
+        f.text(X(d), 14, str(d), size=12)
+    for digits, k in ((one, "a"), (two, "b")):
+        for n in range(4):
+            f.line(X(digits[n]), Y(n), X(digits[n + 1]), Y(n + 1), "l")
+    for n in range(5):
+        for d in range(7):
+            k = "a" if d == one[n] else "b" if d == two[n] else "c"
+            f.dot(X(d), Y(n), k, 5 if k != "c" else 2.8)
+
+
+# ------------------------------------------------- which numbers deserve to be called whole?
+into("dev.nt.whole.powers.which-numbers-are-whole")
+
+with Fig("powers", 176) as f:
+    for left, const in ((14, 1), (146, 0.5)):  # the square of the number is the number plus this constant
+        P = lambda x, y: (left + 30 * x, 160 - 30 * y)
+        for a in range(4):
+            f.line(*P(a, 0), *P(a, 5), "h")
+        for b in range(6):
+            f.line(*P(0, b), *P(3, b), "h")
+        x, y, seen = 1, 0, []
+        for _ in range(6):
+            seen.append((x, y))
+            x, y = const * y, x + y
+        assert all(float(c).is_integer() for pt in seen for c in pt) == (const == 1)
+        for pt in seen:
+            f.dot(*P(*pt), "a", 4.6)
+
+with Fig("square", 176) as f:
+    at = {"1": (62, 140), "√2": (194, 140), "√3": (62, 36), "√6": (194, 36)}
+    for a, b in (("1", "√2"), ("√3", "√6")):
+        f.line(at[a][0] + 9, at[a][1], at[b][0] - 9, at[b][1], "l")
+    for a, b in (("1", "√3"), ("√2", "√6")):
+        f.path(f"M{at[a][0]} {at[a][1] - 9}V{at[b][1] + 9}", "l", ' stroke-dasharray="4 4"')
+    for name, (x, y) in at.items():
+        f.dot(x, y, "a", 5.4)
+        f.text(x + (-20 if x < 128 else 22), y + 5, name)
+    f.text(128, 160, "times √2", size=13)
+    f.text(128, 24, "times √2", size=13)
+    f.text(70, 92, "times √3", "start", 13)
+    f.text(186, 92, "times √3", "end", 13)
+
+with Fig("missed", 210) as f:
+    s, X, Y = 40, 128, 104
+    f.line(8, Y, 248, Y, "l")
+    f.line(X, 8, X, 202, "l")
+    for u in range(-5, 6):
+        for v in range(-4, 5):
+            if (u - v) % 2 == 0:
+                assert (u * u - 5 * v * v) % 4 == 0
+                seen = u % 2 == 0
+                f.dot(X + s * u / 2, Y - s * v / 2, "a" if seen else "b", 5 if seen else 4.2)
+    f.text(X + s / 2 + 9, Y - s / 2 - 4, "_φ_", "start")
+    f.text(X + s + 2, Y + 19, "1", size=13)
+    f.text(X + 9, Y - s - 5, "√5", "start", 13)

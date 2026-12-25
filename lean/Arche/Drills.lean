@@ -2,9 +2,11 @@ import Arche.Drills.Apart
 import Arche.Drills.Claims.Actions
 import Arche.Drills.Claims.AddingAndScaling
 import Arche.Drills.Claims.AlternatingFour
+import Arche.Drills.Claims.Bases
 import Arche.Drills.Claims.Cosets
 import Arche.Drills.Claims.Counting
 import Arche.Drills.Claims.Dedekind
+import Arche.Drills.Claims.Dimensions
 import Arche.Drills.Claims.IndexOfIntersection
 import Arche.Drills.Claims.Lagrange
 import Arche.Drills.Claims.OrbitStabiliser
@@ -19,9 +21,11 @@ import Arche.Drills.Count
 import Arche.Drills.Items.AlternatingFour
 import Arche.Drills.Items.AlwaysABasis
 import Arche.Drills.Items.AnyValues
+import Arche.Drills.Items.ChangingPlaces
 import Arche.Drills.Items.Coset
 import Arche.Drills.Items.Dedekind
 import Arche.Drills.Items.Equality
+import Arche.Drills.Items.ForcedToShare
 import Arche.Drills.Items.IndexOfIntersection
 import Arche.Drills.Items.Lagrange
 import Arche.Drills.Items.MakeItZero
@@ -40,6 +44,7 @@ import Arche.Drills.Items.SameSize
 import Arche.Drills.Items.Torsor
 import Arche.Drills.Items.Tower
 import Arche.Drills.Items.Transversal
+import Arche.Drills.Items.TwoForOne
 import Arche.Drills.Items.TwoTables
 import Arche.Drills.Items.Uniform
 import Arche.Drills.Json
@@ -187,6 +192,8 @@ import Arche.Drills.Items.WhatGoesForX
 import Arche.Drills.Items.DoValuesDecide
 import Arche.Drills.Items.InsteadOfExponents
 import Arche.Drills.Items.WhatIsAValue
+import Arche.Drills.Items.InADenominator
+import Arche.Drills.Items.AroundAPrime
 import Arche.Drills.Items.EnoughOpens
 import Arche.Drills.Items.Stages
 import Arche.Drills.Items.TwoPointMaps
@@ -225,5 +232,16 @@ import Arche.Drills.Items.AllCoordinates
 import Arche.Drills.Items.NinePlayers
 import Arche.Drills.Items.OneFuture
 import Arche.Drills.Items.EuclidWritesDown
+import Arche.Drills.Items.OneProof
+import Arche.Drills.Items.SuperfluousPoint
+import Arche.Drills.Items.OrbitsApart
 import Arche.Drills.Items.WhereDidItGo
 import Arche.Drills.Items.NameForEveryNumber
+import Arche.Drills.Claims.WithoutOrigin
+import Arche.Drills.Items.TwoRails
+import Arche.Drills.Items.SameGraph
+import Arche.Drills.Items.EveryPoint
+import Arche.Drills.Items.DigitsToTheLeft
+import Arche.Drills.Items.WhichNumbersAreWhole
+import Arche.Drills.Items.DeservedTopology
+import Arche.Drills.Items.TwoClimbers

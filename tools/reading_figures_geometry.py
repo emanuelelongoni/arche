@@ -579,3 +579,41 @@ with Fig("caught", 180) as f:
     for p, s, d in ((P, "_P_", (15, -8)), (Q, "_Q_", (15, -7)), (R, "_R_", (-17, -8))):
         f.dot(*p); label(f, p, s, *d)
     label(f, (238, 96), "_ℓ_", 0, -8); label(f, (238, 36), "_m_", 0, -8)
+
+
+# ---------------------------------------------------------------- what is a point at infinity?
+page("dev.geo.infinity.height.two-rails")
+
+# Two rails on the glass: the ground point (x, y) is drawn at (x / y, 1 / y) below the horizon.
+with Fig("glass", 158) as f:
+    H = (125, 30)
+    at = lambda x, y: (H[0] + 88 * x / y, H[1] + 112 / y)
+    f.line(4, H[1], 246, H[1], "h")
+    for y in (1, 2, 3, 4, 5, 6, 7, 8):
+        f.line(*at(-1.25, y), *at(1.25, y))
+    for x in (-1, 1):
+        f.line(*at(x, .94), *H)
+    f.dot(*H, "b")
+
+# From the side: the eye, the ground and lines through the eye.
+with Fig("side", 132) as f:
+    O, g = (40, 34), 96
+    f.line(4, g, 246, g)
+    for y in (24, 72, 160):
+        f.line(*O, O[0] + y, g, "h"); f.dot(O[0] + y, g)
+    dashed(f, (4, O[1]), (246, O[1]))
+    f.dot(*O, "b"); label(f, O, "eye"); f.text(214, 24, "height 0", size=13); f.text(206, 117, "height 1", size=13)
+
+# Monday's tables with their host, and the table of the hosts.
+with Fig("host", 168) as f:
+    M = (206, 92)
+    for i, row in enumerate(("ABC", "DEF", "GHI")):
+        y = 40 + 52 * i
+        pts = [(26 + 44 * k, y) for k in range(3)]
+        f.path(f"M{pts[0][0]} {y}L{pts[2][0]} {y}Q170 {y} {M[0]} {M[1]}", "l")
+        for p, s in zip(pts, row):
+            f.dot(*p); label(f, p, f"_{s}_")
+    f.line(M[0], 14, M[0], 160)
+    for y in (24, 58, 126):
+        f.dot(M[0], y, "b")
+    f.dot(*M, "b"); label(f, M, "_M_", 15, 5)

@@ -384,3 +384,140 @@ if reading("dev.lin.bases.matrix.two-tables"):
             f.text(x, y + 5, s, size=13)
         f.arrow(*A, *B, cut=(38, 38)); f.arrow(*C, *D, cut=(38, 38)); f.arrow(*C, *A, cut=(16, 14)); f.arrow(*B, *D, cut=(16, 14))
         f.text(128, 21, "_A_"); f.text(128, 158, "_P_\u207b\u00b9_AP_"); f.text(48, 89, "_P_"); f.text(214, 89, "_P_\u207b\u00b9")
+
+
+if reading("dev.lin.dimension.size.changing-places"):
+    # The new vector v = 1 + x in the plane of 1 and x, and x^2 outside of it.
+    with Fig("swap", 196) as f:
+        O = (104, 112); e = {"_x_": (-62, 40), "1": (84, 16), "_x_\u00b2": (0, -92)}
+        P = lambda a, b, c=0: (O[0] + a * e["1"][0] + b * e["_x_"][0] + c * e["_x_\u00b2"][0], O[1] + a * e["1"][1] + b * e["_x_"][1] + c * e["_x_\u00b2"][1])
+        f.path("M" + "L".join(f"{x:.1f} {y:.1f}" for x, y in (P(-.25, -.25), P(1.35, -.25), P(1.35, 1.25), P(-.25, 1.25))) + "Z", "wash")
+        f.line(*P(1, 0), *P(1, 1), "h"); f.line(*P(0, 1), *P(1, 1), "h")
+        for q, n, d in ((P(1, 0), "1", (10, -4)), (P(0, 1), "_x_", (-9, -5)), (P(0, 0, 1), "_x_\u00b2", (14, 4)), (P(1, 1), "_v_", (12, 4))):
+            f.arrow(*O, *q, cut=(0, 1)); f.text(q[0] + d[0], q[1] + d[1], n)
+        f.dot(*O, "a", 3)
+
+    # Four chairs. In each row one more of the independent vectors sits down where an old vector was.
+    with Fig("places", 206) as f:
+        rows = [["w1", "w2", "w3", "w4"], ["w1", "u1", "w3", "w4"], ["u2", "u1", "w3", "w4"], ["u2", "u1", "w3", "u3"]]
+        sub_ = {"1": "\u2081", "2": "\u2082", "3": "\u2083", "4": "\u2084"}
+        X, Y = (lambda i: 44 + 56 * i), (lambda j: 26 + 50 * j)
+        for j, row in enumerate(rows):
+            assert len(set(row)) == 4 and (j == 0 or sum(a != b for a, b in zip(row, rows[j - 1])) == 1)
+            for i, n in enumerate(row):
+                f.box(X(i) - 19, Y(j) - 15, 38, 30, "wash" if n[0] == "u" else "l", r=6)
+                f.text(X(i), Y(j) + 5, f"_{n[0]}_{sub_[n[1]]}")
+                if j and rows[j - 1][i] != n:
+                    f.arrow(X(i), Y(j - 1) + 16, X(i), Y(j) - 16, cut=(1, 1))
+
+    # A network without round trips, a new road, and the way between its ends.
+    with Fig("roads", 158) as f:
+        T = {"a": (34, 118), "p": (70, 60), "q": (128, 36), "b": (196, 74), "r": (26, 36), "s": (170, 16), "t": (110, 92), "m": (226, 124)}
+        way = [("a", "p"), ("p", "q"), ("q", "b")]; rest = [("r", "p"), ("s", "q"), ("t", "p"), ("m", "b")]
+        assert len(way) + len(rest) == len(T) - 1
+        for x, y in rest:
+            f.line(*T[x], *T[y], "l")
+        for x, y in way:
+            f.line(*T[x], *T[y], "l")
+        f.path(f"M{T['a'][0]} {T['a'][1]}Q120 160 {T['b'][0]} {T['b'][1]}", "l", ' stroke-dasharray="5 4"')
+        for n, (x, y) in T.items():
+            f.dot(x, y, "a", 4)
+        f.text(22, 134, "_a_"); f.text(210, 72, "_b_")
+
+
+if reading("dev.lin.dimension.equal.two-for-one"):
+    # The polynomial of degree 4 through (0, 3), (1, 1), (2, 4), (3, 1), (4, 5).
+    with Fig("curve", 176) as f:
+        p = lambda x: x ** 4 - 47 / 6 * x ** 3 + 19 * x ** 2 - 85 / 6 * x + 3
+        pts = ((0, 3), (1, 1), (2, 4), (3, 1), (4, 5))
+        assert all(abs(p(x) - y) < 1e-9 for x, y in pts)
+        X, Y = (lambda x: 34 + 48 * x), (lambda y: 142 - 20 * y)
+        f.line(18, Y(0), 242, Y(0), "h"); f.line(X(0), 8, X(0), 154, "h")
+        f.path("M" + "L".join(f"{X(i / 40):.1f} {Y(p(i / 40)):.1f}" for i in range(-3, 164)), "l")
+        for x, y in pts:
+            f.dot(X(x), Y(y), "b", 4); f.line(X(x), 139, X(x), 145, "h"); f.text(X(x) - (0 if x else 8), 160, str(x), size=12)
+
+    # A basis of V in two parts: two vectors of the kernel, three added ones.
+    with Fig("parts", 164) as f:
+        for i in range(5):
+            x, ker = 26 + 38 * i + (6 * (i - 2) if i > 2 else 0), i < 2
+            f.box(x, 22, 32, 28, "wash" if ker else "l", r=6)
+            f.text(x + 16, 41, f"_b_{chr(0x2081 + i)}" if ker else f"_a_{chr(0x2081 + i - 2)}")
+            if ker:
+                f.arrow(x + 16, 52, 62, 116, cut=(0, 4))
+            else:
+                f.arrow(x + 16, 52, x + 16, 112, cut=(0, 2)); f.box(x - 2.5, 112, 37, 28, "l", r=6)
+                f.text(x + 16, 131, f"_T_(_a_{chr(0x2081 + i - 2)})", size=13)
+        f.text(62, 131, "0"); f.text(12, 41, "_V_"); f.text(12, 131, "_Y_")
+
+    with Fig("shift", 118) as f:
+        for j, row in enumerate((["_a_\u2080", "_a_\u2081", "_a_\u2082", "0", "\u2026"], ["0", "_a_\u2080", "_a_\u2081", "_a_\u2082", "\u2026"])):
+            for i, t in enumerate(row):
+                f.box(18 + 46 * i, 12 + 62 * j, 38, 30, "wash" if (i, j) == (0, 1) else "l", r=6); f.text(37 + 46 * i, 32 + 62 * j, t)
+        for i in range(4):
+            f.arrow(37 + 46 * i, 43, 83 + 46 * i, 73, cut=(2, 2))
+
+    # A plate: five inner cells, and the border cells beside them. Corners that no inner cell touches are left out.
+    with Fig("plate", 176) as f:
+        inner = {(1, 1), (2, 1), (3, 1), (2, 2), (3, 2)}
+        border = {(1, 0): 20, (2, 0): 30, (3, 0): 40, (0, 1): 10, (4, 1): 60, (1, 2): 0, (4, 2): 80, (2, 3): 10, (3, 3): 50}
+        near = {(x + a, y + b) for x, y in inner for a, b in ((1, 0), (-1, 0), (0, 1), (0, -1))} - inner
+        assert near == set(border)
+        u = 40; O = (28, 8)
+        for (x, y) in inner | set(border):
+            f.box(O[0] + u * x, O[1] + u * y, u, u, "l" if (x, y) in border else "wash", r=0)
+            if (x, y) in inner:
+                f.box(O[0] + u * x, O[1] + u * y, u, u, "l", r=0)
+            f.text(O[0] + u * x + u / 2, O[1] + u * y + u / 2 + 5, str(border.get((x, y), "?")), size=13)
+
+
+if reading("dev.lin.dimension.meeting.forced-to-share"):
+    poly = lambda ps: "M" + "L".join(f"{x:.1f} {y:.1f}" for x, y in ps) + "Z"
+    # Two planes through 0: a level one and an upright one, with the common line.
+    with Fig("planes", 184) as f:
+        O = (128, 98); a, b, c = (74, 14), (-46, 30), (0, -66)          # a: the common line, b: level, c: upright
+        P = lambda r, s, t: (O[0] + r * a[0] + s * b[0] + t * c[0], O[1] + r * a[1] + s * b[1] + t * c[1])
+        f.path(poly([P(-1, -1, 0), P(1, -1, 0), P(1, 1, 0), P(-1, 1, 0)]), "wash")
+        f.path(poly([P(-1, 0, -1), P(1, 0, -1), P(1, 0, 1), P(-1, 0, 1)]), "wash")
+        f.path(poly([P(-1, -1, 0), P(1, -1, 0), P(1, 1, 0), P(-1, 1, 0)]), "h")
+        f.path(poly([P(-1, 0, -1), P(1, 0, -1), P(1, 0, 1), P(-1, 0, 1)]), "h")
+        f.line(*P(-1.25, 0, 0), *P(1.25, 0, 0), "l"); f.dot(*O, "a", 4)
+
+    # dim U = 3, dim W = 4, dim of the intersection 2, dim of the sum 5: heights in steps of 34.
+    with Fig("diamond", 190) as f:
+        d = {"_U_ \u2229 _W_": (150, 2), "_U_": (84, 3), "_W_": (206, 4), "_U_ + _W_": (140, 5)}
+        Y = lambda k: 172 - 34 * (k - 1.4)
+        (i, u, w, s) = d
+        assert d[s][1] + d[i][1] == d[u][1] + d[w][1] and d[s][0] - d[w][0] == d[u][0] - d[i][0]
+        for k in range(2, 6):
+            f.line(34, Y(k), 240, Y(k), "h"); f.text(22, Y(k) + 5, str(k), size=13)
+        f.line(d[i][0], Y(2), d[w][0], Y(4)); f.line(d[u][0], Y(3), d[s][0], Y(5))
+        for p, q in ((i, u), (w, s)):
+            f.path(f"M{d[p][0]} {Y(d[p][1])}L{d[q][0]} {Y(d[q][1])}", "l", ' stroke-dasharray="5 4"')
+        for n, (x, k) in d.items():
+            f.dot(x, Y(k), "b", 5)
+            f.text(x + {i: 0, u: -16, w: 18, s: 0}[n], Y(k) + {i: 21, u: -6, w: 5, s: -10}[n], n)
+
+    with Fig("three", 150) as f:
+        u = 46; Q = lambda x, y: (128 + u * x, 78 - u * y)
+        for x, y, n, dx, dy in ((1, 0, "_U_", 12, 5), (0, 1, "_V_", 12, 2), (1, 1, "_W_", 12, 2)):
+            r = 1.9 if (x, y) == (1, 0) else 1.45
+            f.line(*Q(-r * x, -r * y), *Q(r * x, r * y)); f.text(Q(r * x, r * y)[0] + dx, Q(r * x, r * y)[1] + dy, n)
+        f.dot(*Q(0, 0), "a", 4)
+
+    with Fig("chain", 150) as f:
+        O = (124, 92); a, b, c = (70, 12), (-46, 28), (0, -62)
+        P = lambda r, s, t: (O[0] + r * a[0] + s * b[0] + t * c[0], O[1] + r * a[1] + s * b[1] + t * c[1])
+        f.path(poly([P(-1, -1, 0), P(1, -1, 0), P(1, 1, 0), P(-1, 1, 0)]), "wash")
+        f.line(*P(-1, 0, 0), *P(1, 0, 0)); f.arrow(*O, *P(0, 0, 1.2), k="h", cut=(0, 0)); f.dot(*O, "a", 4)
+        f.text(O[0] - 10, O[1] - 7, "0"); f.text(P(1, 0, 0)[0] + 17, P(1, 0, 0)[1] + 5, "1"); f.text(P(.55, .75, 0)[0], P(.55, .75, 0)[1], "2"); f.text(P(.8, 0, .9)[0], P(.8, 0, .9)[1], "3")
+
+    # Two patterns, with 4 and with 6 beats. They differ early, so that the picture does not answer the problem.
+    with Fig("beats", 190) as f:
+        p, q = (3, 1, 2, 1), (3, 1, 1, 2, 1, 1)
+        for j, r in enumerate((p, q)):
+            y = 82 + 84 * j
+            f.line(16, y, 244, y, "h")
+            for i in range(12):
+                h = 18 * r[i % len(r)]
+                f.box(20 + 18.6 * i, y - h, 12, h, "wash", r=0); f.box(20 + 18.6 * i, y - h, 12, h, "l" if i < len(r) else "h", r=0)

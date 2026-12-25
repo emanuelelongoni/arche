@@ -34,7 +34,7 @@ A product becomes a sum if one takes logarithms: $\ln n! = \ln 1 + \ln 2 + \cdot
 :::pause
 We want to compare $\int_0^1 f(x)\,dx$ with the half ends. Integrate by parts. As the function with the slope $1$ do not take $x$ but $x - c$. Which $c$ is the right one?
 +++
-$$\int_0^1 1 \cdot f(x)\,dx = (1 - c)\,f(1) + c\,f(0) - \int_0^1(x - c)\,f'(x)\,dx .$$
+$$\begin{aligned}\int_0^1 1 \cdot f(x)\,dx = {}& (1 - c)\,f(1) + c\,f(0) \\ &- \int_0^1(x - c)\,f'(x)\,dx .\end{aligned}$$
 
 For $c = \frac12$ the half ends appear. This is also the $c$ for which $x - c$ has the average $0$. So, if $f'$ does not change much, the last integral almost cancels itself.
 :::
@@ -152,7 +152,7 @@ So every step gives only a term at the two ends, with the number $b_j(0)$, and a
 :::atom ana.gamma.euler-maclaurin | The formula of Euler and Maclaurin
 Let $a < b$ be whole numbers, and let $f$ have $m \ge 1$ continuous derivatives from $a$ to $b$. Then
 
-$$\begin{aligned}\sum_{k = a + 1}^b f(k) = \int_a^b f(x)\,dx &+ \sum_{j = 1}^m\frac{(-1)^jB_j}{j!}\bigl(f^{(j - 1)}(b) - f^{(j - 1)}(a)\bigr) \\ &+ (-1)^{m + 1}\int_a^b b_m(x)\,f^{(m)}(x)\,dx ,\end{aligned}$$
+$$\begin{aligned}\sum_{k = a + 1}^b & f(k) = \int_a^b f(x)\,dx \\ &+ \sum_{j = 1}^m\frac{(-1)^jB_j}{j!}\bigl(f^{(j - 1)}(b) - f^{(j - 1)}(a)\bigr) \\ &+ (-1)^{m + 1}\int_a^b b_m(x)\,f^{(m)}(x)\,dx ,\end{aligned}$$
 
 where $b_m$ is repeated on every piece.
 :::

@@ -1,0 +1,53 @@
+id: x.comb.heights.camps.solution
+kind: solution
+cluster: comb-heights
+status: draft
+title: Count modulo two
+gist: With the group of two elements a camp is a height, and an enemy is a step of one.
+body: |-
+  *The answer*
+
+  (a) and (b) hold. (c) There is a fitting division in $2^{n-1}$ of the $2^m$ cases, and then there are exactly $2$.
+
+  *The argument*
+
+  *Step 1.* A fitting division exists if and only if every cycle has an even number of pairs of enemies. Let $A$ be the group with the two elements $0$ and $1$, in which $1+1=0$. Let $d(x,y)$ be $0$ for friends and $1$ for enemies. Since $-1=1$ in $A$, these are differences. Let $h$ be $0$ on the left camp and $1$ on the right one. The division fits if and only if $h(y)-h(x)=d(x,y)$ for all who know each other. So a fitting division exists if and only if $d$ comes from heights. By [[comb.heights.loops]] this is so if and only if the sum along every cycle is $0$. The sum along a cycle is $0$ if and only if the number of pairs of enemies on it is even.
+
+  *Step 2.* A graph can be coloured with two colours such that neighbours have different colours if and only if it has no cycle of odd length. Let all who know each other be enemies. Then a fitting division is such a colouring, and the number of pairs of enemies on a cycle is its length.
+
+  *Step 3.* Let the graph be connected with $n\ge1$ vertices. Then there is a fitting division in exactly $2^{n-1}$ cases, and in each of these there are exactly two. If there is one, then by [[comb.heights.loops]] there is exactly one for each camp of a chosen person, so there are two. Each of the $2^n$ divisions fits in exactly one case: those who know each other are friends if they are in the same camp, and enemies otherwise. So the number of cases with a fitting division is $2^n/2$. $\blacksquare$
+source:
+  path: docs/proposals/levels/designs/graph-means.yaml
+  original: true
+references: []
+solves: x.comb.heights.camps
+requires:
+- atom: comb.heights.loops
+  capability: apply
+  reason: It turns the existence of camps into a condition on cycles, and it says how many choices there are.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: A fitting division exists if and only if every cycle has an even number of pairs of enemies.
+  title: Camps are heights
+- id: s2
+  output: A graph can be coloured with two colours such that neighbours have different colours if and only if it
+    has no cycle of odd length.
+  title: Two colours
+- id: s3
+  output: Let the graph be connected with $n\ge1$ vertices.
+  title: Counting the cases
+  after:
+  - s1
+lean:
+  path: lean/Arche/Lessons/Heights/Camps.lean
+  declaration: Arche.Lessons.Heights.Camps.camps
+  scope: 'Part (a) with values in the group with two elements and the theorem on loops, for any number of people;
+    part (b) by letting all be enemies; part (c) on a connected graph with n people and m pairs: there are 2^m cases,
+    exactly 2^(n-1) of them have a fitting division, and each of these has exactly two, by counting pairs of a case
+    and a fitting division as in the prose. A case is a map from the edges to two values, and a division a map from
+    the people to two values.'

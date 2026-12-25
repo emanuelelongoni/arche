@@ -1,0 +1,25 @@
+id: comb.heights.tree
+kind: statement
+cluster: comb-heights
+status: draft
+title: How many round trips must be tested?
+gist: One for each edge outside a spanning tree, and fewer are never enough.
+body: |-
+  Let $G$ be a connected graph with $n\ge1$ vertices and $m$ edges, and let $T$ be a spanning tree. Outside of $T$ there are $r=m-n+1$ edges $x_1y_1,\ldots,x_ry_r$. Let $C_i$ be the closed walk that goes from $x_i$ to $y_i$ along this edge and returns along the path from $y_i$ to $x_i$ in $T$. Let $A$ be an abelian group.
+
+  (a) Differences on $G$ with values in $A$ come from heights if and only if their sums along $C_1,\ldots,C_r$ are $0$.
+
+  (b) For all $c_1,\ldots,c_r$ in $A$ there are differences on $G$ with the sum $c_i$ along $C_i$ for every $i$. If $d$ and $d'$ have the same sums along $C_1,\ldots,C_r$, then $d'-d$ comes from heights.
+
+  (c) Let $A\ne\{0\}$. If fewer than $r$ closed walks in $G$ are given, then there are differences with values in $A$ that have the sum $0$ along all these walks and do not come from heights.
+source:
+  path: docs/proposals/levels/designs/graph-means.yaml
+  original: true
+references: []
+requires:
+- atom: comb.heights.differences
+  capability: read
+  reason: The tests are sums of differences along closed walks.
+- atom: comb.graphs.tree
+  capability: read
+  reason: It gives a spanning tree and the number of its edges.

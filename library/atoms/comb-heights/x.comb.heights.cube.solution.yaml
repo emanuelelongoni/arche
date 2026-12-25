@@ -1,0 +1,62 @@
+id: x.comb.heights.cube.solution
+kind: solution
+cluster: comb-heights
+status: draft
+title: No single face can be wrong alone
+gist: Every edge is walked once in each direction, so one sum follows from the others.
+body: |-
+  *The answer*
+
+  (b) Four closed walks are never enough. (c) Exactly those with $s_1+\cdots+s_6=0$.
+
+  *The argument*
+
+  *Step 1.* The six sums add up to $0$. Every edge belongs to two faces. If both are walked counterclockwise as seen from outside, the edge is taken once in each direction. So in the sum of all six each $d(x,y)$ stands next to $d(y,x)=-d(x,y)$.
+
+  *Step 2.* If five of the sums are $0$, then $d$ comes from heights. By the first step all six are $0$. Let the corners be $0,1,2,3$ around the bottom and $0',1',2',3'$ above them. Let $h(0)=0$, and let $h(1),h(2),h(3)$ be the sums along $0,1$ and $0,1,2$ and $0,1,2,3$. Since the sum around the bottom is $0$, all four edges of the bottom are right. Let $h(i')=h(i)+d(i,i')$. Then the vertical edges are right. Each side face has four edges, of which three are now known to be right. The sum around it is $0$ for $d$ and for the differences of $h$. So its upper edge is right too.
+
+  *Step 3.* If $A\ne\{0\}$ and four closed walks are given, then some differences have the sum $0$ along all four and do not come from heights. The graph is connected and $12-8+1=5$. So this is the last part of [[comb.heights.tree]].
+
+  *Step 4.* There are differences with the sums $s_1,\ldots,s_6$ if and only if $s_1+\cdots+s_6=0$. The condition is necessary by the first step. For the converse let $F$ be one of the faces. For any other face $F'$ and any $s\in A$ there are differences with the sum $s$ around $F'$, $-s$ around $F$, and $0$ around the four others. If $F$ and $F'$ share an edge, let $d$ be $s$ on this edge, in the direction of the walk around $F'$, and $0$ elsewhere. If they are opposite faces, take a face $F''$ that shares an edge with both. Let $d$ be $s$ on the edge of $F'$ and $F''$, in the direction of the walk around $F'$, and $s$ on the edge of $F''$ and $F$, in the direction of the walk around $F''$, and $0$ elsewhere. Then the sum around $F''$ is $-s+s=0$. Add such differences for the five faces other than $F$, with their sums. They have the right sums around these five, and around $F$ minus the sum of the five, which is the right one by assumption. $\blacksquare$
+source:
+  path: docs/proposals/levels/designs/graph-means.yaml
+  original: true
+references: []
+solves: x.comb.heights.cube
+requires:
+- atom: comb.heights.differences
+  capability: apply
+  reason: An edge taken in both directions contributes nothing.
+- atom: comb.heights.tree
+  capability: apply
+  reason: It says that five tests are needed for this graph.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The six sums add up to $0$.
+  title: The six sums cancel
+- id: s2
+  output: If five of the sums are $0$, then $d$ comes from heights.
+  title: Five faces are enough
+  after:
+  - s1
+- id: s3
+  output: If $A\ne\{0\}$ and four closed walks are given, then some differences have the sum $0$ along all four
+    and do not come from heights.
+  title: Four closed walks are never enough
+- id: s4
+  output: There are differences with the sums $s_1,\ldots,s_6$ if and only if $s_1+\cdots+s_6=0$.
+  title: Which sums occur
+  after:
+  - s1
+lean:
+  path: lean/Arche/Lessons/Heights/Cube.lean
+  declaration: Arche.Lessons.Heights.Cube.cube_solution
+  scope: Parts (a), (b), (c) for the graph on the points of {0,1}^3, by the steps of the prose; that four closed
+    walks are never enough comes from part (c) of comb.heights.tree. That the six walks go counterclockwise as seen
+    from outside is the separate theorem outward, by cross products. In the last step the face F of the prose is
+    the bottom, and F'' is the front face.

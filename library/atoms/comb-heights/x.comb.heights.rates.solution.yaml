@@ -1,0 +1,57 @@
+id: x.comb.heights.rates.solution
+kind: solution
+cluster: comb-heights
+status: draft
+title: One currency measures all others
+gist: Measure every price in one currency, and each triangle through it tests one rate.
+body: |-
+  *The answer*
+
+  (a) The condition is necessary and sufficient. (b) There are $\frac{(n-1)(n-2)}2$ of them. (c) No.
+
+  *The argument*
+
+  *Step 1.* If $r(o,x)\,r(x,y)\,r(y,o)=1$ for any two different currencies $x,y$ other than $o$, then the rates come from prices. Let $p(o)=1$ and $p(x)=r(x,o)$ for $x\ne o$, the price of $x$ in the currency $o$. For $x\ne o$ we have $p(x)/p(o)=r(x,o)$ and $p(o)/p(x)=1/r(x,o)=r(o,x)$. For different $x,y$ other than $o$ the condition says $r(x,y)=\frac1{r(o,x)\,r(y,o)}=\frac{r(x,o)}{r(y,o)}=\frac{p(x)}{p(y)}$.
+
+  *Step 2.* If the rates come from prices, then $r(x,y)\,r(y,z)\,r(z,x)=1$ for any three different currencies. The product is $\frac{p(x)}{p(y)}\cdot\frac{p(y)}{p(z)}\cdot\frac{p(z)}{p(x)}$. Together with the first step this proves (a), and also the first half of (b).
+
+  *Step 3.* There are $\frac{(n-1)(n-2)}2$ tests in (b). A round trip $o,x,y,o$ and the opposite one $o,y,x,o$ belong to the same pair $\{x,y\}$ of currencies other than $o$.
+
+  *Step 4.* If fewer than $\frac{(n-1)(n-2)}2$ closed walks are given, there are rates that do not come from prices, although the product along each of these walks is $1$. The currencies are the vertices of a graph in which any two are neighbours. It has $n$ vertices and $m=\frac{n(n-1)}2$ edges, so $m-n+1=\frac{(n-1)(n-2)}2$. Let $A$ be the abelian group of positive numbers under multiplication, and $d(x,y)=r(y,x)$. Prices are heights with these differences, since $r(y,x)=p(y)/p(x)$. The product of the $r(x,y)$ along a closed walk is the inverse of the product of the $d(x,y)$. So the claim is the last part of [[comb.heights.tree]]. $\blacksquare$
+source:
+  path: docs/proposals/levels/designs/graph-means.yaml
+  original: true
+references: []
+solves: x.comb.heights.rates
+requires:
+- atom: comb.heights.tree
+  capability: apply
+  reason: It counts the tests that are needed, for the multiplicative group of positive numbers.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: If $r(o,x)\,r(x,y)\,r(y,o)=1$ for any two different currencies $x,y$ other than $o$, then the rates come
+    from prices.
+  title: Triangles through one currency are enough
+- id: s2
+  output: If the rates come from prices, then $r(x,y)\,r(y,z)\,r(z,x)=1$ for any three different currencies.
+  title: Prices give the product one
+- id: s3
+  output: There are $\frac{(n-1)(n-2)}2$ tests in (b).
+  title: The number of tests
+- id: s4
+  output: If fewer than $\frac{(n-1)(n-2)}2$ closed walks are given, there are rates that do not come from prices,
+    although the product along each of these walks is $1$.
+  title: Fewer tests are not enough
+lean:
+  path: lean/Arche/Lessons/Heights/Rates.lean
+  declaration: Arche.Lessons.Heights.Rates.rates
+  scope: All three parts for a finite set of n at least 3 currencies and real rates, with the prices r(x,o) of the
+    prose. In (b) the tests are all closed walks of three steps at o, counted up to direction as classes of an equivalence
+    relation, and their number is (n-1)(n-2)/2. Part (c) is deduced, as in the prose, from the certified last part
+    of comb.heights.tree for the complete graph and the multiplicative group of positive numbers; the fewer closed
+    walks may have any length and any beginning.

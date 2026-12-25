@@ -1,3 +1,6 @@
+import Arche.Lessons.ContinuousFunctions.ChangingPlaces
+import Arche.Lessons.ContinuousFunctions.MovingPair
+import Arche.Lessons.CoveringDimension.OppositePoints
 import Arche.Lessons.Permutations.AutByOrdersOfProducts
 import Arche.Lessons.Permutations.ProductsOfInvolutions
 import Arche.Lessons.Sylow.SameCountAsCyclic

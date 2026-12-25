@@ -1,0 +1,161 @@
+owner: dev.ring.near.fewest.hundred-columns
+piles:
+- name: table
+  title: Look at the table modulo two
+  show: 1
+  place: before "The shadow of a module"
+  note: '*Do not calculate with the numbers.* Replace each of them by $0$ or $1$ first. Then you have a small question about
+    a vector space.'
+  items:
+  - id: dev.ring.near.fewest.hundred-columns/which-columns-span
+    marks: {purpose: generate-modulo-m, capability: apply, about: [ring.near.minimal-generators], needs: [], world: fractions
+        with odd denominators, load: 1, belief: It is enough that the determinant is not zero.}
+    form: choice
+    many: true
+    question: Let $R$ be the ring of all fractions with an odd denominator. For which matrices is every column with two
+      entries from $R$ a combination of the columns, with coefficients from $R$?
+    options:
+    - $\begin{pmatrix} 3 & 2 \\ 4 & 5 \end{pmatrix}$
+    - $\begin{pmatrix} 2 & 1 \\ 1 & 2 \end{pmatrix}$
+    - $\begin{pmatrix} 1 & 1 \\ 1 & 1 \end{pmatrix}$
+    - $\begin{pmatrix} 1 & 3 \\ 3 & 1 \end{pmatrix}$
+    - $\begin{pmatrix} 2 & 1 & 0 \\ 4 & 1 & 1 \end{pmatrix}$
+    answer:
+    - 0
+    - 1
+    - 4
+    explanation: It is enough to look modulo $2$. The first two have the determinants $7$ and $3$, which are odd. Modulo
+      $2$ the columns of the last are $(0, 0)$, $(1, 1)$ and $(0, 1)$, and they span everything. The third has the determinant
+      $0$. The fourth has the determinant $-8$. It has an inverse with rational entries, but not over $R$, and modulo $2$
+      both columns are $(1, 1)$.
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/HundredColumns.lean
+      declaration: Arche.Drills.Items.HundredColumns.which_columns_span
+      scope: To be written.
+- name: chain
+  title: Everything is twice something
+  show: 2
+  place: before "A basis of the shadow"
+  note: '*Follow one element.* If it is twice another one, and this is twice a third one, ask whether the chain can go on
+    for ever inside the module.'
+  items:
+  - id: dev.ring.near.fewest.hundred-columns/twice-itself
+    marks: {purpose: nakayama-backwards, capability: recognise, about: [ring.comm.nakayama, ring.comm.false-nakayama], needs: [],
+      world: fractions with odd denominators, load: 2, belief: 'If every element of a module is twice an element, the module
+        is zero.'}
+    form: choice
+    many: true
+    question: Let $R$ be the ring of all fractions with an odd denominator. For which of these $R$-modules $M$ is every
+      element of $M$ twice an element of $M$?
+    options:
+    - $R$
+    - $\mathbb{Q}$
+    - $\mathbb{Z}/8$
+    - $\mathbb{Q}/R$
+    - all infinite sequences of rational numbers
+    answer:
+    - 1
+    - 3
+    - 4
+    explanation: Every rational number is twice a rational number. So this is true of $\mathbb{Q}$, of its quotient $\mathbb{Q}/R$,
+      and of all sequences of rational numbers. In $R$ the number $1$ is not twice an element of $R$, and in $\mathbb{Z}/8$
+      the class of $1$ is not twice another one. These two modules are finitely generated and not $0$, so by Nakayama’s
+      lemma it could not be otherwise. It follows that the other three are not finitely generated.
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/HundredColumns.lean
+      declaration: Arche.Drills.Items.HundredColumns.twice_itself
+      scope: To be written.
+  - id: dev.ring.near.fewest.hundred-columns/leaving-out-for-ever
+    marks: {purpose: nakayama-backwards, capability: explain, about: [ring.comm.nakayama, ring.comm.false-nakayama], needs: [],
+      world: any local ring, load: 2, belief: Every module has a set of generators from which nothing can be left out.}
+    form: fault
+    question: Let $R$ be a commutative ring with exactly one maximal ideal $\mathfrak{m}$, and let $M$ be an $R$-module
+      in which every element is a sum of products $ax$ with $a$ in $\mathfrak{m}$ and $x$ in $M$. Somebody claims that $M
+      = 0$, though for the rational numbers over the ring of fractions with odd denominators this is false. Which is the
+      first line that does not follow?
+    lines:
+    - There is a set $X$ of elements that generates $M$, for example all of $M$.
+    - We leave out elements as long as the rest still generates $M$, and come to a set $X$ from which nothing can be left
+      out.
+    - Suppose that $x$ is in this $X$. By the assumption $x$ is a combination of elements of $X$ with coefficients in $\mathfrak{m}$.
+    - If $a$ is the coefficient of $x$ in it, then $1 - a$ has an inverse. So one can solve for $x$, and $x$ is a combination
+      of the others.
+    - So $x$ could be left out. This is a contradiction, so $X$ is empty and $M = 0$.
+    answer: 1
+    explanation: From an infinite set of generators one can perhaps leave out one element after the other and never come
+      to an end. The rational numbers, over the fractions with odd denominators, have no set of generators from which nothing
+      can be left out. If finitely many elements generate $M$, one comes to an end, and then the proof is right.
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/HundredColumns.lean
+      declaration: Arche.Drills.Items.HundredColumns.leaving_out_for_ever
+      scope: To be written.
+- name: count
+  title: How many generators?
+  show: 1
+  place: before "Showing that something is not finite"
+  note: '*Count in the shadow.* Go over to the quotient by all multiples of $3$. There the least number of generators is
+    a dimension.'
+  items:
+  - id: dev.ring.near.fewest.hundred-columns/least-number
+    marks: {purpose: count-generators, capability: apply, about: [ring.near.minimal-generators], needs: [], world: fractions
+        without three in the denominator, load: 1, belief: A module of the form R to the third modulo one relation needs
+        two generators.}
+    form: numbers
+    question: Let $R$ be the ring of all fractions whose denominator is not divisible by $3$. Find the least number of generators
+      of these $R$-modules.
+    rows:
+    - $R^3$ modulo the multiples of $(3, 6, 0)$
+    - $R^2$ modulo the multiples of $(1, 2)$
+    - $\mathbb{Z}/9 \times \mathbb{Z}/3 \times \mathbb{Z}/27$
+    - $R/5R$
+    answer:
+    - 3
+    - 1
+    - 3
+    - 0
+    explanation: Modulo $3$ the vector $(3, 6, 0)$ is $0$, so all three dimensions are left. The vector $(1, 2)$ is not
+      $0$ modulo $3$, so one dimension of two is left. The three factors of the product each give one dimension. And $5$
+      has an inverse in $R$, so $R/5R = 0$, and it needs no generator.
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/HundredColumns.lean
+      declaration: Arche.Drills.Items.HundredColumns.least_number
+      scope: To be written.
+- name: functions
+  title: Functions that vanish at a point
+  show: 1
+  place: before the proof from memory
+  note: '*Look at the slope.* Among smooth functions only the derivative at the point is seen in the shadow. For continuous
+    functions there is nothing to be seen.'
+  items:
+  - id: dev.ring.near.fewest.hundred-columns/which-generate-the-ideal
+    marks: {purpose: smooth-germs, capability: recognise, about: [ring.near.germ-generators, ring.near.minimal-generators],
+      needs: [], world: smooth functions near zero, load: 2, belief: Every function whose only zero is at the point generates
+        the ideal.}
+    form: choice
+    many: true
+    question: We look at smooth real functions near $0$, where two functions count as equal if they agree on some interval
+      around $0$. Let $\mathfrak{m}$ be the ideal of those that are $0$ at $0$. For which $f$ is $\mathfrak{m}$ exactly
+      the set of all multiples of $f$?
+    options:
+    - $\sin x$
+    - $x^2$
+    - $e^x - 1$
+    - $1 - \cos x$
+    - $x + x^2$
+    - $e^x$
+    answer:
+    - 0
+    - 2
+    - 4
+    explanation: The function must be $0$ at $0$ and must have a derivative there that is not $0$. The derivatives at $0$
+      of $\sin x$, $e^x - 1$ and $x + x^2$ are $1$. Those of $x^2$ and $1 - \cos x$ are $0$, and so are those of all their
+      multiples. So $x$ is not among them. The function $e^x$ is not $0$ at $0$, and its multiples are all functions.
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/HundredColumns.lean
+      declaration: Arche.Drills.Items.HundredColumns.which_generate_the_ideal
+      scope: To be written.

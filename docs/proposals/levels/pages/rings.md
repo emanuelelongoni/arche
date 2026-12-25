@@ -848,7 +848,7 @@ They make a space in which one point can touch another. A prime ideal touches a 
 
 *What belongs here.* A reading belongs if it asks what the prime ideals of one commutative ring look like together, or what this shape says about the ring. What one point is belongs with ideals as points, what happens near one point belongs with local rings, and spaces glued from several rings belong with schemes. Sheaves have an inquiry of their own, and here is only the one step that they rest on.
 
-1. **Which primes touch a given set of primes?** 6 atoms.
+1. **Which primes touch a given set of primes?** **Exists:** `dev.ring.spec.touching.what-odd-primes-know`. 6 atoms.
    - *Answer:* The prime ideal $P$ touches a set $A$ if every ring element that is zero at all points of $A$ is zero at $P$. This obeys the four rules of closure, so the prime ideals form a space. The rule on the union of two sets holds because a prime ideal contains a product only if it contains a factor. Among the integers every prime touches the point $\{0\}$, and all points touch every infinite set of primes.
    - *Opening:* A whole number is divisible by $3$, $5$, $7$, $11$ and so on, by every odd prime number. Must it be even? Yes, because it is $0$. So all odd primes together know something about $2$. Finitely many of them do not, since $3\cdot5\cdot7$ is odd. When does a set of primes know something about another prime?
    - *Afterwards the reader can* find the closure of a set of primes in $\mathbb Z$ and in $\mathbb Z/n$

@@ -1,0 +1,205 @@
+owner: dev.ring.spec.touching.what-odd-primes-know
+piles:
+- name: know
+  title: What does a set of primes know?
+  show: 2
+  place: before "Is this a space?"
+  note: '*Look for a witness.* To show that a set of primes says nothing about another prime, one integer is enough: divisible
+    by all primes of the set, and not by the other one. If there is no such integer, ask why.'
+  items:
+  - id: dev.ring.spec.touching.what-odd-primes-know/says-something-about-seven
+    marks: {purpose: closure-of-a-set-of-primes, capability: apply, about: [ring.spec.touching, ring.spec.eg-integers],
+      needs: [], world: integers, load: 1, belief: A set of prime numbers says nothing about a prime outside it.}
+    form: choice
+    many: true
+    question: For which of these sets of prime numbers is it true that every integer which is divisible by all primes of
+      the set is also divisible by $7$?
+    options:
+    - $\lbrace 2, 3, 5 \rbrace$
+    - all primes greater than $1000$
+    - $\lbrace 5, 7 \rbrace$
+    - all primes less than $1000$ except $7$
+    - all primes except $7$
+    answer:
+    - 1
+    - 2
+    - 4
+    explanation: If the set is finite and does not contain $7$, the product of its primes is divisible by all of them and
+      not by $7$. This settles the first and the fourth. If the set is infinite, only $0$ is divisible by all its primes,
+      and $7$ divides $0$. And if $7$ itself is in the set, there is nothing to show.
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/WhatOddPrimesKnow.lean
+      declaration: Arche.Drills.Items.WhatOddPrimesKnow.says_something_about_seven
+      scope: To be written.
+  - id: dev.ring.spec.touching.what-odd-primes-know/only-zero
+    marks: {purpose: closure-of-a-set-of-primes, capability: apply, about: [ring.spec.touching, ring.spec.eg-integers],
+      needs: [], world: integers, load: 2, belief: 'If no ideal is given, then no integer lies in every one of them.'}
+    form: choice
+    many: true
+    question: The prime ideals of $\mathbb{Z}$ are $(0) = \lbrace 0 \rbrace$ and the sets $(p)$ of all multiples of a prime
+      number $p$. For which of these sets $A$ of prime ideals is $0$ the only integer that lies in every ideal of the set
+      $A$?
+    options:
+    - $\lbrace (2), (3) \rbrace$
+    - $\lbrace (0), (5) \rbrace$
+    - all $(p)$ with an odd prime $p$
+    - the empty set
+    - $\lbrace (0) \rbrace$
+    answer:
+    - 1
+    - 2
+    - 4
+    explanation: In the first case $6$ lies in both ideals. In the fourth there is no ideal in which an integer would have
+      to lie, so every integer satisfies the condition, for example $1$. If $(0)$ is in the set, only $0$ is allowed. And
+      only $0$ is divisible by all odd primes.
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/WhatOddPrimesKnow.lean
+      declaration: Arche.Drills.Items.WhatOddPrimesKnow.only_zero
+      scope: To be written.
+- name: primes-only
+  title: Where is "prime" used?
+  show: 1
+  place: before "One point can touch another"
+  note: '*Find the one step.* When a proof is about prime ideals, there should be a line that is false for other ideals.
+    Whoever can point to it knows why the theorem is true.'
+  items:
+  - id: dev.ring.spec.touching.what-odd-primes-know/first-wrong-line
+    marks: {purpose: where-prime-is-used, capability: explain, about: [ring.spec.touching], needs: [], world: ideals, load: 2,
+      belief: The rule on the union of two sets holds for all ideals.}
+    form: fault
+    question: Let $R$ be a commutative ring, let $P$ be an ideal of $R$ with $P \ne R$, and let $A$ and $B$ be sets of ideals
+      of $R$. Here is an attempt to prove the following. If every element that lies in all ideals of $A$ and in all ideals
+      of $B$ lies in $P$, then this holds already with $A$ alone or with $B$ alone. Which is the first line that does not
+      follow?
+    lines:
+    - Suppose that it holds neither with $A$ alone nor with $B$ alone.
+    - Then there is an $f$ that lies in all ideals of $A$ and not in $P$, and a $g$ that lies in all ideals of $B$ and not
+      in $P$.
+    - The product $fg$ lies in all ideals of $A$ and in all ideals of $B$.
+    - The product $fg$ does not lie in $P$.
+    - So not every element that lies in all ideals of $A$ and of $B$ lies in $P$.
+    answer: 3
+    explanation: 'The first three lines are right for all ideals: an ideal that contains $f$ or $g$ contains $fg$. The fourth
+      line is the definition of a prime ideal, and $P$ is not assumed to be one. For $P = (6)$, $f = 2$ and $g = 3$ in $\mathbb{Z}$
+      the product lies in $P$. The claim itself is false too, with $A = \lbrace (2) \rbrace$ and $B = \lbrace (3) \rbrace$.'
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/WhatOddPrimesKnow.lean
+      declaration: Arche.Drills.Items.WhatOddPrimesKnow.first_wrong_line
+      scope: To be written.
+- name: space
+  title: Points and closed sets
+  show: 2
+  place: before "Closed sets are what equations describe"
+  note: '*Inclusion, read backwards.* A large ideal is a small place, since many elements are zero there. So look for the
+    points that touch a given one among the larger prime ideals.'
+  items:
+  - id: dev.ring.spec.touching.what-odd-primes-know/touch-the-line
+    marks: {purpose: which-point-touches-which, capability: apply, about: [ring.spec.touching], needs: [], world: 'Z[X]',
+      load: 1, belief: The points that touch a prime ideal are the smaller prime ideals.}
+    form: choice
+    many: true
+    question: In $\mathbb{Z}[X]$, the polynomials with whole coefficients, all the ideals below are prime. Here $(X)$ consists
+      of the multiples of $X$, and $(p, X)$ of all sums $pf + Xg$. A prime ideal $P$ touches the set $\lbrace (X) \rbrace$
+      if every polynomial in $(X)$ lies in $P$. Which of them touch $\lbrace (X) \rbrace$?
+    options:
+    - $(0)$
+    - $(X)$
+    - $(2, X)$
+    - $(2)$
+    - $(5, X)$
+    - $(3, X - 1)$
+    answer:
+    - 1
+    - 2
+    - 4
+    explanation: $P$ touches $\lbrace (X) \rbrace$ exactly if $X$ lies in $P$. This is so for $(X)$, $(2, X)$ and $(5, X)$.
+      The polynomial $X$ is not a multiple of $2$, and it is not $0$. In $(3, X - 1)$ every polynomial has a value at $1$
+      that is divisible by $3$, and $X$ has the value $1$.
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/WhatOddPrimesKnow.lean
+      declaration: Arche.Drills.Items.WhatOddPrimesKnow.touch_the_line
+      scope: To be written.
+  - id: dev.ring.spec.touching.what-odd-primes-know/count-closed-sets
+    marks: {purpose: closed-sets-of-primes, capability: apply, about: [ring.spec.touching, ring.spec.eg-integers], needs: [],
+      world: Z/n, load: 2, belief: In a space with finitely many points every set is closed.}
+    form: numbers
+    question: 'The prime ideals of a commutative ring $R$ form a space. A set $A$ of them is closed if it contains every
+      prime ideal $P$ with this property: each element that lies in all ideals of $A$ lies in $P$. How many closed sets
+      are there, the empty set and the whole space included?'
+    rows:
+    - $R = \mathbb{Z}/60$
+    - $R = \mathbb{Q}$
+    - $R$ the ring of the fractions whose denominator in lowest terms is not divisible by $5$
+    answer:
+    - 8
+    - 2
+    - 3
+    explanation: The prime ideals of $\mathbb{Z}/60$ are the multiples of $2$, of $3$ and of $5$. None of them contains
+      another, and the product of the primes in a set is a witness against each of the others. So all $2^3 = 8$ sets are
+      closed. A field has only one prime ideal, so there are the empty set and the whole space. In the third ring the prime
+      ideals are $(0)$ and the multiples of $5$. The multiples of $5$ form a closed set, but a set that contains $(0)$ has
+      to contain everything. This gives three.
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/WhatOddPrimesKnow.lean
+      declaration: Arche.Drills.Items.WhatOddPrimesKnow.count_closed_sets
+      scope: To be written.
+- name: equations
+  title: A point or an equation
+  show: 2
+  place: after the statement on common zeros
+  note: '*Two searches at once.* Look for a point at which both are zero, and for a combination equal to $1$. Exactly one
+    of the two searches can succeed, and it helps to know this while one searches.'
+  items:
+  - id: dev.ring.spec.touching.what-odd-primes-know/no-common-zero
+    marks: {purpose: common-zero-or-equation, capability: apply, about: [ring.spec.cover], needs: [], world: 'Z[X]', load: 2,
+      belief: Two polynomials without a common root have no common zero among the prime ideals.}
+    form: choice
+    many: true
+    question: An element of a commutative ring is zero at a prime ideal if it lies in it. For which of these pairs in $\mathbb{Z}[X]$
+      is there no prime ideal at which both elements are zero?
+    options:
+    - $X$ and $X - 1$
+    - $2$ and $X$
+    - $X^2 + 1$ and $X - 2$
+    - $2X + 1$ and $2$
+    - $X^2 + 1$ and $X$
+    answer:
+    - 0
+    - 3
+    - 4
+    explanation: 'The first, the fourth and the fifth have a combination equal to $1$: $X - (X - 1) = 1$, then $(2X + 1)
+      - 2 \cdot X = 1$, and $(X^2 + 1) - X \cdot X = 1$. At a common zero $1$ would be zero. The other two pairs have common
+      zeros. Send $X$ to $0$ and take remainders modulo $2$, and both $2$ and $X$ go to $0$. Send $X$ to $2$ and take remainders
+      modulo $5$, and both $X^2 + 1$ and $X - 2$ go to $0$. The kernels of these maps to fields are prime ideals.'
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/WhatOddPrimesKnow.lean
+      declaration: Arche.Drills.Items.WhatOddPrimesKnow.no_common_zero
+      scope: To be written.
+  - id: dev.ring.spec.touching.what-odd-primes-know/where-they-meet
+    marks: {purpose: common-zero-or-equation, capability: apply, about: [ring.spec.cover], needs: [], world: 'Z[X]', load: 2,
+      belief: Two polynomials without a common root have no common zero modulo any prime.}
+    form: numbers
+    question: The two polynomials in each row have no common root in the complex numbers. But there is exactly one prime
+      number $p$ such that both are $0$ modulo $p$ for some integer in place of $X$. Find $p$.
+    rows:
+    - $X^2 + 1$ and $X - 4$
+    - $X^2 + X + 1$ and $X - 2$
+    - $X^2 - 3X + 2$ and $X - 3$
+    answer:
+    - 17
+    - 7
+    - 2
+    explanation: If $X - a$ becomes $0$ modulo $p$, then $X$ is $a$ modulo $p$, and the other polynomial has the value $f(a)$.
+      So $p$ divides $f(a)$. The three values are $4^2 + 1 = 17$, $2^2 + 2 + 1 = 7$ and $3^2 - 3 \cdot 3 + 2 = 2$. In each
+      case $f(a)$ is a combination of $f$ and $X - a$, because $X - a$ divides $f - f(a)$.
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/WhatOddPrimesKnow.lean
+      declaration: Arche.Drills.Items.WhatOddPrimesKnow.where_they_meet
+      scope: To be written.

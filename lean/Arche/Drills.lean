@@ -258,3 +258,4 @@ import Arche.Drills.Items.CloseEnough
 import Arche.Drills.Items.TheCar
 import Arche.Drills.Items.BoatInThePainting
 import Arche.Drills.Items.HaveWeFoundAll
+import Arche.Drills.Items.TheDogIsHome

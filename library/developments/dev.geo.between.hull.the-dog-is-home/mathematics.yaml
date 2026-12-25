@@ -3,13 +3,19 @@
   place: '"Between two points", prose after the box'
   claim: >-
     In an ordered field every square is at least 0, 1 > 0 and -1 < 0; the field of complex numbers has no order that makes it an ordered field. In an affine space
-    over an ordered field every flat (the empty one included) and every intersection of any collection of convex sets is convex. A ring {1 <= |x| <= 2} in the real
-    plane is not convex.
+    over an ordered field every flat, the empty set and every intersection of any collection of convex sets is convex. A ring {1 <= |x| <= 2} in the real plane is
+    not convex.
   lean:
     path: lean/Arche/Developments/TheDogIsHome/Claim1.lean
     declaration: Arche.Developments.TheDogIsHome.Claim1.certificate
-    scope: To be written.
-    status: open
+    scope: All parts of the claim. An ordered field is a field with a total order and the two laws of the box; it is also shown that this is the same as Mathlib's
+      notion of a strictly ordered ring on a field. The ring is the set of the points x with 1 <= |x| <= 2 in the Euclidean plane.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
 - id: m2
   place: '"A river has two sides", the example'
   claim: >-
@@ -18,8 +24,14 @@
   lean:
     path: lean/Arche/Developments/TheDogIsHome/Claim2.lean
     declaration: Arche.Developments.TheDogIsHome.Claim2.certificate
-    scope: To be written.
-    status: open
+    scope: All parts of the claim, in the plane K x K over every ordered field K, so in particular over the real numbers. It is also proved that f keeps averages
+      for any two points P and Q.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
 - id: m3
   place: '"The broken collar": the pause and the paragraph after it'
   claim: >-
@@ -30,8 +42,15 @@
   lean:
     path: lean/Arche/Developments/TheDogIsHome/Claim3.lean
     declaration: Arche.Developments.TheDogIsHome.Claim3.certificate
-    scope: To be written.
-    status: open
+    scope: All parts of the claim. The signs and the path are lists read cyclically. The statement on closed paths holds in every affine space over an ordered field,
+      for every hyperplane given by an affine function that is not constant, and it needs that no corner lies on the hyperplane. The path with n corners and m crossings
+      in the real plane is given for n >= 2, and its corners are different.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
 - id: m4
   place: '"Between many": the pause on the three trees'
   claim: >-
@@ -40,8 +59,14 @@
   lean:
     path: lean/Arche/Developments/TheDogIsHome/Claim4.lean
     declaration: Arche.Developments.TheDogIsHome.Claim4.certificate
-    scope: To be written.
-    status: open
+    scope: 'All parts of the claim, and more generally for any three points of any affine space over an ordered field, so also for points on one line. The hull is
+      the set of the averages with weights at least 0. The reason of the page is included: every point of the hull is between A and a point of the side BC.'
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
 - id: m5
   place: '"Between many": the table'
   claim: >-
@@ -51,8 +76,16 @@
   lean:
     path: lean/Arche/Developments/TheDogIsHome/Claim5.lean
     declaration: Arche.Developments.TheDogIsHome.Claim5.certificate
-    scope: To be written.
-    status: open
+    scope: 'All parts of the claim. For every affine space over every linearly ordered field: the intersection of all flats that contain a non-empty set S is the
+      set of all averages of points of S with weights of any sign, and it is itself a flat; the intersection of all convex sets that contain S is the set of averages
+      with weights at least 0, also for the empty set S. For every subset S of every group, the intersection of all subgroups that contain S is the set of finite
+      products of elements of S and their inverses, and the empty product 1 is one of them. As in the library, the empty set is not counted as a flat.'
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
 - id: m6
   place: The exercise "The hull from below and from above"
   claim: >-
@@ -61,8 +94,15 @@
   lean:
     path: lean/Arche/Developments/TheDogIsHome/Claim6.lean
     declaration: Arche.Developments.TheDogIsHome.Claim6.certificate
-    scope: To be written.
-    status: open
+    scope: 'All parts of the claim, for every set S in every affine space over every linearly ordered field: the averages of points of S with weights at least 0 form
+      a convex set that contains S and lies in every convex set that contains S. The proofs are taken from the certificate of geo.between.hull, which uses the same
+      steps as the solution on the page.'
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
 - id: m7
   place: '"Between many", last paragraph: photographs'
   claim: >-
@@ -72,8 +112,16 @@
   lean:
     path: lean/Arche/Developments/TheDogIsHome/Claim7.lean
     declaration: Arche.Developments.TheDogIsHome.Claim7.certificate
-    scope: To be written.
-    status: open
+    scope: 'All parts of the claim, for affine spaces of any dimension over every linearly ordered field, so in particular over the real numbers: the height h'' is
+      an affine function whose zeros are the points sent to infinity, and if it has no zero on [P, Q], then the image of [P, Q] is the segment between the images
+      of P and Q. In addition, if h'' has a zero on [P, Q], the image is not a segment of the affine space. The example of 1/x on the real line with its one point
+      at infinity is proved as stated. Only bijective projective maps are treated, so a photograph of a plane but not the projection of the whole space onto a picture.'
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
 - id: m8
   place: Problem "How many lamps does a screen need?"
   claim: >-
@@ -84,5 +132,14 @@
   lean:
     path: lean/Arche/Developments/TheDogIsHome/Claim8.lean
     declaration: Arche.Developments.TheDogIsHome.Claim8.certificate
-    scope: To be written.
-    status: open
+    scope: 'All three parts, for the mathematics of the solution. Part 1: the averages of R, G, B with weights at least 0 are exactly the points whose barycentric
+      coordinates are all at least 0. Part 2: the coordinates of D and their signs, also when u or v is 0; D is not in the hull, D and R are on different open sides
+      of the line GB, and the segment from D to R meets this line only in the mixture, a point of the side [G, B]. Part 3: the statement on the unit sphere in every
+      real inner product space; and no finite set of points of the real plane has a disc as its hull, for every centre and every radius greater than 0. The law of
+      mixing colours is the assumption of the problem and is not part of the theorem.'
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer

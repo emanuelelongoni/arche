@@ -11,6 +11,7 @@ readings:
   - id: when-same-graph
     question: What is a graph, and when are two graphs the same?
     role: spine
+    exists: dev.comb.graphs.maps.same-graph
     answer: >-
       A graph says of any two points whether they are neighbours. For every question that does not mention the names of the points, two graphs are the same if a matching of their points respects neighbours and
       non-neighbours. To show that two graphs differ, one looks for a property that every such matching preserves. The numbers of lines at the points are one, and they are not enough. A graph with $n$ points can look like its complement exactly if $n$ or $n-1$ is divisible by 4.
@@ -44,6 +45,7 @@ readings:
   - id: when-can-one-go
     question: When can one get from every point to every other?
     role: spine
+    exists: dev.comb.graphs.connected.every-point
     answer: >-
       When nothing separates them. A graph is connected if walks lead everywhere. Equivalently, every division of its points is crossed by a line, or, every function that does not change along lines is
       constant. The last form carries over to spaces: the space made of the lines is connected exactly if the graph is.

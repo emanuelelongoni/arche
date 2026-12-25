@@ -2,6 +2,7 @@ import Arche.Drills.Apart
 import Arche.Drills.Claims.Actions
 import Arche.Drills.Claims.AddingAndScaling
 import Arche.Drills.Claims.AlternatingFour
+import Arche.Drills.Claims.Bases
 import Arche.Drills.Claims.Cosets
 import Arche.Drills.Claims.Counting
 import Arche.Drills.Claims.Dedekind
@@ -19,6 +20,7 @@ import Arche.Drills.Count
 import Arche.Drills.Items.AlternatingFour
 import Arche.Drills.Items.AlwaysABasis
 import Arche.Drills.Items.AnyValues
+import Arche.Drills.Items.ChangingPlaces
 import Arche.Drills.Items.Coset
 import Arche.Drills.Items.Dedekind
 import Arche.Drills.Items.Equality
@@ -40,6 +42,7 @@ import Arche.Drills.Items.SameSize
 import Arche.Drills.Items.Torsor
 import Arche.Drills.Items.Tower
 import Arche.Drills.Items.Transversal
+import Arche.Drills.Items.TwoForOne
 import Arche.Drills.Items.TwoTables
 import Arche.Drills.Items.Uniform
 import Arche.Drills.Json
@@ -223,10 +226,13 @@ import Arche.Drills.Items.AllCoordinates
 import Arche.Drills.Items.NinePlayers
 import Arche.Drills.Items.OneFuture
 import Arche.Drills.Items.EuclidWritesDown
+import Arche.Drills.Items.OneProof
 import Arche.Drills.Items.SuperfluousPoint
 import Arche.Drills.Items.OrbitsApart
 import Arche.Drills.Items.WhereDidItGo
 import Arche.Drills.Items.NameForEveryNumber
+import Arche.Drills.Items.SameGraph
+import Arche.Drills.Items.EveryPoint
 import Arche.Drills.Items.DigitsToTheLeft
 import Arche.Drills.Items.DeservedTopology
 import Arche.Drills.Items.TwoClimbers

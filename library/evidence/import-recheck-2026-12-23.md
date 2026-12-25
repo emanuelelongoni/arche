@@ -77,3 +77,14 @@ with its declaration.
   TauCeti. Exit code 0 for each, and the axioms are among the three standard ones. Fourteen records renewed.
 
 Run by Opus 5.6.
+
+## One record renewed again after merging the linear lane, 25 December 2026
+
+The record of `cat.bidual.variance.proof` was renewed for the second inquiry of lane w3. The merge took the coverage file of the
+linear lane, so it is renewed here once more. The claim is the same.
+
+- Commit: `61059eda2e8be7ec3e35d27c97b610683ccd65b4`.
+- Comparison: the wording was read against the declaration that the record names.
+- Test: `tests/bidual.lean` was compiled again. Exit code 0, and the axioms are among the three standard ones.
+
+Run by Opus 5.6.

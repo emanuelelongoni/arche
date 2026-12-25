@@ -29,9 +29,11 @@ readings:
     shows:
       terms: [cat.pairing.product-of-sets, cat.products.binary]
       proofs: [cat.products.comparison.proof-equations, cat.products.comparison.proof-terminal]
+    needs:
+      through-maps/what-maps-must-do: What a category is.
+      through-maps/when-same: What an isomorphism is.
     note: >-
-      What a category and an isomorphism are is recalled in the margin and not defined again (the owner, 24 December 2026). Once
-      the inquiry on what is seen through maps has written readings, name the one that introduces them under `needs`.
+      What a category and an isomorphism are is recalled in the margin and not defined again (the owner, 24 December 2026).
     leads:
       uniqueness/what-end-category: The second proof, made into a subject of its own.
       opens/what-open-sets-keep: Open sets are maps to a space with two points. There too a thing is known by its maps.
@@ -39,13 +41,14 @@ readings:
   - id: what-end-category
     question: What is an end of a category?
     role: spine
+    exists: dev.cat.quotients.initial-iso.counting-through-everything
     answer: >-
       An object with exactly one arrow to every object, or from every object. Two such objects are isomorphic in exactly one way. In sets the ends
       are the empty set and the sets with one element. For groups they coincide. Rings start with the integers. An order may have no
       end, or many copies of one.
     opening: >-
-      From the ring of integers there is exactly one homomorphism to any ring with identity. So the integers can be found among all rings without
-      mentioning a number.
+      Name a start and a rule for the next step: Monday and the next day, or 1 and doubling. There is exactly one way from the counting numbers into this, since nought goes to the start and a step to a step. So the numbers can be told from all other
+      things with a start and a rule, and nobody has to say what a number is.
     able:
       - find the initial and terminal objects of a given category, or prove that there are none
       - prove uniqueness once for all constructions of this kind
@@ -69,6 +72,7 @@ readings:
   - id: why-products-unique-what-sense
     question: How does one calculate with products that nobody has built?
     role: spine
+    exists: dev.cat.families.regroup.brackets
     answer: >-
       By comparing composites with the projections. An arrow into a product is the pair of its components, pairs are composed component by component, and two
       arrows are equal as soon as their components are. So the product of several factors does not depend on their order or on brackets, up to one isomorphism

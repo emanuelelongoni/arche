@@ -556,7 +556,7 @@
   padding: 0;
   list-style: none;
 }
-.front :is(.ways, .front__turned, .door, .dateline, .mine, .front__quiet) {
+.front :is(.day-ways, .front__turned, .door, .dateline, .mine, .front__quiet) {
   padding-inline: clamp(16px, 2.6vw, 36px);
 }
 .dateline {
@@ -729,15 +729,15 @@
   text-underline-offset: 3px;
   cursor: pointer;
 }
-.ways {
+.day-ways {
   padding-block: clamp(34px, 4.4vw, 64px);
 }
-.ways ul {
+.day-ways ul {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 4px;
 }
-.ways a {
+.day-ways a {
   display: block;
   box-sizing: border-box;
   height: 100%;
@@ -745,34 +745,34 @@
   color: var(--ink);
   text-decoration: none;
 }
-.ways img {
+.day-ways img {
   display: block;
   width: 100%;
   height: auto;
 }
-.ways :is(small, h3, p) {
+.day-ways :is(small, h3, p) {
   display: block;
   margin: 0;
   padding-inline: 24px;
 }
-.ways small {
+.day-ways small {
   padding-top: 20px;
   font-size: 15.5px;
   color: var(--quiet, var(--ink-3));
 }
-.ways h3 {
+.day-ways h3 {
   padding-block: 6px 10px;
   font: italic 400 24px/1.18 var(--font-display);
   letter-spacing: -0.01em;
   text-wrap: balance;
 }
-.ways p {
+.day-ways p {
   padding-bottom: 28px;
   font-size: 17px;
   line-height: 1.45;
   color: var(--quiet, var(--ink-3));
 }
-.ways a:hover h3 {
+.day-ways a:hover h3 {
   text-decoration: underline;
   text-decoration-thickness: 1px;
   text-underline-offset: 0.2em;
@@ -1395,7 +1395,7 @@ html:is([data-door="work"], [data-door="only"]) .front:has(.front__mine) .front_
     margin-left: 0;
     width: 100%;
   }
-  .ways ul,
+  .day-ways ul,
   .library {
     grid-template-columns: minmax(0, 1fr);
   }

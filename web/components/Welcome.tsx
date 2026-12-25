@@ -107,7 +107,7 @@ export function Welcome({ facts: f, date, alone = false }: { facts: Facts; date:
 
       <footer>
         <p>
-          {word(f.subjects)} subjects, {many(f.readings)} readings, {many(f.atoms)} definitions, theorems, proofs, examples and problems. All of them are drafts, and they grow and are corrected from day to day.
+          {word(f.subjects)} subjects, {many(f.readings)} readings, {many(f.atoms)} definitions, theorems, proofs, examples and problems. All of them are drafts written by AI, and they grow and are corrected from day to day.
         </p>
         <p>
           Everything is free. <Link href="/account" prefetch={false}>With an account</Link>, which needs only an email address, what you write is on all your devices.

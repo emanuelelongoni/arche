@@ -201,7 +201,7 @@ export function DayPage({ date, home = false, hello, welcome }: { date: string; 
               </p>
             </div>
           )}
-          <section className="ways">
+          <section className="day-ways">
             <h2>From here into the library</h2>
             <ul>
               {shown.post.ways.map((w, n) => (
@@ -225,7 +225,7 @@ export function DayPage({ date, home = false, hello, welcome }: { date: string; 
         </Link>
         <div>
           <h2>The whole library</h2>
-          <p>All of it as one plant, seen from above. Open it when you want to see how things lie. The texts are drafts.</p>
+          <p>All of it as one plant, seen from above. Open it when you want to see how things lie. The texts are drafts written by AI.</p>
           <p>
             <Link href="/map" prefetch={false}>
               Open the map

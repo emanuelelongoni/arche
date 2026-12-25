@@ -6,6 +6,7 @@ test("a visitor is told what this place is, and can try a question", async ({ pa
   await page.goto("/");
   await expect(page.getByRole("heading", { name: "A free place to study seriously, for a lifetime." })).toBeVisible();
   await expect(page.locator(".yours")).toHaveCount(0);
+  await expect(page.getByText(/All of them are drafts written by AI/)).toBeVisible();
   const card = page.locator(".welcome__card");
   await card.scrollIntoViewIfNeeded();
   await card.getByRole("button").first().click();

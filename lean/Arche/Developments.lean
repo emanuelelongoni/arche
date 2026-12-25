@@ -752,6 +752,7 @@ import Arche.Developments.OneProof.Claim13
 import Arche.Developments.OneProof.Claim14
 import Arche.Developments.OneProof.Claim15
 import Arche.Developments.OneProof.Claim16
+import Arche.Developments.OneProof.Assignments
 import Arche.Developments.SuperfluousPoint.Claim1
 import Arche.Developments.SuperfluousPoint.Claim2
 import Arche.Developments.SuperfluousPoint.Claim3

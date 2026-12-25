@@ -1,0 +1,54 @@
+id: x.comb.moves.minus-one.solution
+kind: solution
+cluster: comb-moves
+status: draft
+title: One set alone or two
+gist: The map fixes the set of plus and minus one, and a second set exactly if minus one is a square, so the parity
+  of the number of sets decides.
+body: |-
+  *The answer*
+
+  (a) $\frac{p-1}2$. (b) The set $\{1,-1\}$, and also the set $\{i,-i\}$ if there is an $i$ with $i^2=-1$. (c) Exactly for those with $p\equiv1\pmod4$.
+
+  *The argument*
+
+  We calculate modulo $p$. A product is $0$ only if a factor is $0$, and every $x\ne0$ has an inverse.
+
+  *Step 1.* There are $\frac{p-1}2$ sets. If $x=-x$, then $2x=0$, and $x=0$, because $p$ is odd. So each set has two elements, and there are $p-1$ remainders other than $0$.
+
+  *Step 2.* The map leaves $\{1,-1\}$ alone, and exactly one further set if $-1$ is a square, and no other one. A set stays if $x^{-1}=x$ or $x^{-1}=-x$, that is, if $x^2=1$ or $x^2=-1$. In the first case $(x-1)(x+1)=0$, so $x=1$ or $x=-1$. In the second case let $i^2=-1$. Every $x$ with $x^2=-1$ satisfies $(x-i)(x+i)=0$, so $x=i$ or $x=-i$. The sets $\{1,-1\}$ and $\{i,-i\}$ are different, since $1\ne-1$.
+
+  *Step 3.* The number $-1$ is a square modulo $p$ if and only if $p\equiv1\pmod4$. By part (a) of [[comb.moves.cancel]] the number $\frac{p-1}2$ has the parity of the number of sets that stay. This is $2$ if $-1$ is a square and $1$ otherwise. So $-1$ is a square if and only if $\frac{p-1}2$ is even. $\blacksquare$
+
+  *Remarks*
+
+  The proof shows that a square root of $-1$ exists and does not say which number it is.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+solves: x.comb.moves.minus-one
+requires:
+- atom: comb.moves.cancel
+  capability: apply
+  reason: The number of all sets has the parity of the number of fixed ones.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: There are $\frac{p-1}2$ sets.
+  title: The number of sets
+- id: s2
+  output: The map leaves $\{1,-1\}$ alone, and exactly one further set if $-1$ is a square, and no other one.
+  title: The sets that stay
+- id: s3
+  output: The number $-1$ is a square modulo $p$ if and only if $p\equiv1\pmod4$.
+  title: The decision
+  after:
+  - s1
+  - s2

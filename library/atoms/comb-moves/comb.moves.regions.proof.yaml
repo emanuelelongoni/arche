@@ -1,0 +1,46 @@
+id: comb.moves.regions.proof
+kind: proof
+cluster: comb-moves
+status: draft
+title: Draw one chord after another
+gist: A new chord with c crossings on it creates c + 1 new regions, so in the end the regions are one more than
+  the chords and the crossings together, and crossings are sets of four points.
+body: |-
+  *The idea*
+
+  Do not count regions. Count how many a new chord adds.
+
+  *The argument*
+
+  *Step 1.* A new chord that meets the earlier chords in $c$ different points inside the circle increases the number of regions by $c+1$. The $c$ points divide the chord into $c+1$ open pieces. On a piece no earlier chord is crossed, so it lies in one of the old regions. Different pieces lie in different old regions, because between them an earlier chord is crossed, and a line crosses another line only once. An old region is an intersection of half planes with the disc, so it is convex and open. If the new chord meets it, the chord divides it into two parts, one on each side, and neither is empty. If the chord does not meet it, it stays as it is, because it lies on one side.
+
+  *Step 2.* The number of regions is $1+\binom n2+\binom n4$. Without chords there is one region. Draw the $\binom n2$ chords one after another. Every point inside the circle in which two chords meet is counted exactly once, for the later one of its two chords, because no third chord passes through it. So the number of regions is $1$, plus the number of chords, plus the number of these points. Two chords that meet inside the circle have four different ends. Conversely, of the three ways to divide four points on the circle into two pairs exactly one gives chords that meet inside. So these points correspond to the sets of four of the given points, and there are $\binom n4$.
+
+  *Step 3.* The second form holds for $n\ge1$. By part (b) of [[comb.count.pascal]] we have $\binom n2=\binom{n-1}1+\binom{n-1}2$ and $\binom n4=\binom{n-1}3+\binom{n-1}4$, and $\binom{n-1}0=1$. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: comb.moves.regions
+requires:
+- atom: comb.count.pascal
+  capability: apply
+  reason: The rule of addition turns two coefficients into four.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: A new chord that meets the earlier chords in $c$ different points inside the circle increases the number
+    of regions by $c+1$.
+  title: One more chord
+- id: s2
+  output: The number of regions is $1+\binom n2+\binom n4$.
+  title: Chords and crossings
+  after:
+  - s1
+- id: s3
+  output: The second form holds for $n\ge1$.
+  title: The second form

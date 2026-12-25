@@ -1,0 +1,49 @@
+id: x.comb.moves.mirror.solution
+kind: solution
+cluster: comb-moves
+status: draft
+title: Reflect every diagram
+gist: Reflection pairs the partitions that are not their own mirror image, and the others are as many as the partitions
+  into different odd parts.
+body: |-
+  *The answer*
+
+  $p(12)$ is odd.
+
+  *The argument*
+
+  *Step 1.* The numbers $p(n)$ and $q(n)$ are both even or both odd. Reflecting a diagram in its diagonal is a map from the set of partitions of $n$ to itself that undoes itself. By part (a) of [[comb.moves.cancel]] $p(n)$ has the parity of the number of partitions that are their own mirror image. By part (b) of [[comb.partitions.diagrams]] this number is $q(n)$.
+
+  *Step 2.* We have $q(12)=3$, so $p(12)$ is odd. A sum of different odd numbers that is $12$ has an even number of terms. With two terms it is $11+1$, $9+3$ or $7+5$. With four terms it is at least $1+3+5+7=16$. $\blacksquare$
+
+  *Remarks*
+
+  In fact $p(12)=77$. To find this number one has to do more than to reflect.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+solves: x.comb.moves.mirror
+requires:
+- atom: comb.moves.cancel
+  capability: apply
+  reason: The number of all elements has the parity of the number of fixed points.
+- atom: comb.partitions.diagrams
+  capability: apply
+  reason: Diagrams that are their own mirror image are bent into different odd parts.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: The numbers $p(n)$ and $q(n)$ are both even or both odd.
+  title: The general statement
+- id: s2
+  output: We have $q(12)=3$, so $p(12)$ is odd.
+  title: Twelve
+  after:
+  - s1

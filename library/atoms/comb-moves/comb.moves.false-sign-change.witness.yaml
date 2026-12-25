@@ -1,0 +1,34 @@
+id: comb.moves.false-sign-change.witness
+kind: witness
+cluster: comb-moves
+status: draft
+title: Two that go to the same place
+gist: One even and two odd elements, where both odd ones are sent to the even one.
+body: |-
+  *The example*
+
+  Let $X=\{a,b,c\}$, where $a$ is even and $b$ and $c$ are odd. Let $f(a)=b$, $f(b)=a$ and $f(c)=a$. Every value has the other kind. But there are one even element and two odd ones.
+
+  *Where the argument breaks*
+
+  One wants to match $x$ with $f(x)$. The element $a$ is matched with $b$, and $c$ wants to be matched with $a$ too. The way back from $f(c)=a$ leads to $b$ and not to $c$. With the condition $f(f(x))=x$ for all $x$ this cannot happen, and then the claim is true by part (b) of [[comb.moves.cancel]] with $w=1$ on the even and $w=-1$ on the odd elements, because no element is fixed.
+
+  *What is true*
+
+  It is enough that $f$ is injective. Then the even elements are sent to different odd ones and the odd elements to different even ones, so neither kind can be larger than the other.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+refutes: comb.moves.false-sign-change
+requires:
+- atom: comb.moves.cancel
+  capability: compare
+  reason: The map of the example does not undo itself.
+parts:
+- id: the-example
+  title: The example
+- id: where-the-argument-breaks
+  title: Where the argument breaks
+- id: what-is-true
+  title: What is true

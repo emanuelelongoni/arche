@@ -1,0 +1,59 @@
+id: comb.moves.time-behind.proof
+kind: proof
+cluster: comb-moves
+status: draft
+title: Tilt the circle
+gist: Add one step up, close the sequence to a circle and measure heights from a slightly rising line. Then the
+  steps up have different heights, and the number of steps below zero is a rank.
+body: |-
+  *The idea*
+
+  One more step up makes $n+1$ steps up. Any of them may be the additional one. We show that the $n+1$ choices give paths with $0,2,4,\ldots,2n$ steps below zero, each of them once.
+
+  *The argument*
+
+  *Step 1.* Below zero there are as many steps up as steps down, so part (a) holds. Between the heights $h$ and $h+1$ the path goes up as often as down, since it begins and ends at $0$. The steps below zero are those between $h$ and $h+1$ with $h<0$.
+
+  Let $m=2n+1$, and let $x_1,\ldots,x_m$ be a sequence of $n+1$ steps $1$ and $n$ steps $-1$. Continue it with $x_{i+m}=x_i$ for all integers $i$, and let $h(0)=0$ and $h(i)=h(i-1)+x_i$ for all integers $i$. Then $h(i+m)=h(i)+1$. Put $g(i)=h(i)-\frac im$.
+
+  *Step 2.* We have $g(i+m)=g(i)$ for all $i$, and for $j<i<j+m$ we have $g(i)<g(j)$ if and only if $h(i)\le h(j)$. The first claim follows from $h(i+m)=h(i)+1$. For the second one, $g(i)-g(j)=h(i)-h(j)-\frac{i-j}m$ with $0<\frac{i-j}m<1$, and $h(i)-h(j)$ is an integer. If this integer is at most $0$, the difference is negative, and if it is at least $1$, the difference is positive. In particular $g(i)\ne g(j)$.
+
+  Call $j$ with $0\le j<m$ an *up-place* if $x_{j+1}=1$. There are $n+1$ up-places. For an up-place $j$ leave out the step $x_{j+1}$, and let $w_j$ be the sequence $x_{j+2},\ldots,x_{j+m}$ of $n$ steps $1$ and $n$ steps $-1$.
+
+  *Step 3.* For each $k$ with $0\le k\le n$ there is exactly one up-place $j$ for which $w_j$ has exactly $k$ steps up below zero. The path of $w_j$ begins at the height $h(j+1)=h(j)+1$, which is its zero. A step up of it leads from $h(i)$ to $h(i)+1$ for some $i$ with $j<i<j+m$. It lies below zero if $h(i)<h(j)+1$, that is, if $g(i)<g(j)$ by the second step. Since $g$ has the period $m$, the number of these steps is the number of up-places $j'$ with $g(j')<g(j)$. The $n+1$ values of $g$ at the up-places are different. So these numbers are $0,1,\ldots,n$, each once.
+
+  *Step 4.* Part (b) holds. Count the pairs of a sequence $x$ with $n+1$ steps $1$ and $n$ steps $-1$ and an up-place $j$ of $x$ for which $w_j$ has $k$ steps up below zero. By the third step there is one for each $x$, so there are $\binom{2n+1}n$ pairs. On the other hand $x$ can be recovered from $j$ and $w_j$, and every $j$ with $0\le j<m$ and every sequence of $n$ steps $1$ and $n$ steps $-1$ occur. So there are $2n+1$ times as many pairs as sequences with $k$ steps up below zero, and by the first step these are the sequences with $2k$ steps below zero. Their number is
+  $$\frac1{2n+1}\binom{2n+1}n=\frac{(2n)!}{n!\,(n+1)!}=\frac1{n+1}\binom{2n}n.\qquad\blacksquare$$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: comb.moves.time-behind
+requires:
+- atom: comb.tally.rules
+  capability: apply
+  reason: Pairs are counted in two ways by the fibres of two maps.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Below zero there are as many steps up as steps down, so part (a) holds.
+  title: As many up as down below zero
+- id: s2
+  output: We have $g(i+m)=g(i)$ for all $i$, and for $j<i<j+m$ we have $g(i)<g(j)$ if and only if $h(i)\le h(j)$.
+  title: The tilted heights
+- id: s3
+  output: For each $k$ with $0\le k\le n$ there is exactly one up-place $j$ for which $w_j$ has exactly $k$ steps
+    up below zero.
+  title: The rank
+  after:
+  - s2
+- id: s4
+  output: Part (b) holds.
+  title: Counting pairs
+  after:
+  - s1
+  - s3

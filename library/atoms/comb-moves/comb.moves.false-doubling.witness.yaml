@@ -1,0 +1,35 @@
+id: comb.moves.false-doubling.witness
+kind: witness
+cluster: comb-moves
+status: draft
+title: The sixth point
+gist: Six points give 31 regions and not 32, since the numbers 1, 2, 4, 8, 16 come from a sum that has only five
+  terms.
+body: |-
+  *The example*
+
+  Let $n=6$. By [[comb.moves.regions]] there are $1+\binom62+\binom64=1+15+15=31$ regions, and $2^5=32$.
+
+  *Where the pattern comes from*
+
+  The number of regions is the sum of the $\binom{n-1}k$ with $k\le4$. For $n\le5$ there are no others that are not $0$, so this is the sum of a whole row of Pascal's triangle, $2^{n-1}$. For $n=6$ the term $\binom55=1$ is missing. For $n=10$ the sum is $1+45+210=256=2^8$, a power of two again but not $2^9$.
+
+  *Where the argument breaks*
+
+  One would like to say that a new point cuts every region in two. But its chords do not reach every region, and they cut some regions more than once. Up to five points the two errors balance. In a regular hexagon the three long diagonals meet in one point, so it does not satisfy the assumption. It has $30$ regions.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+refutes: comb.moves.false-doubling
+requires:
+- atom: comb.moves.regions
+  capability: apply
+  reason: The number of regions for six points is calculated.
+parts:
+- id: the-example
+  title: The example
+- id: where-the-pattern-comes-from
+  title: Where the pattern comes from
+- id: where-the-argument-breaks
+  title: Where the argument breaks

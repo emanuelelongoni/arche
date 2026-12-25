@@ -1,0 +1,24 @@
+id: comb.moves.eg-same-turns
+kind: example
+cluster: comb-moves
+status: draft
+title: Six places and three rotations
+gist: The rotations of a sequence can agree, and then one has to count starting places and not rotated sequences.
+body: |-
+  Let $A$ stand for $1$ and $B$ for $-1$. The sequence $AABAAB$ has the sum $2$. Its six starting places give only three different sequences,
+  $$AABAAB,\quad ABAABA,\quad BAABAA,$$
+  each of them twice. Only the first one has nothing but positive partial sums, $1,2,1,2,3,2$. It belongs to two of the six places. This is what [[comb.count.cycle-lemma]] says: the number of good *places* is the sum $2$. The number of good sequences on this circle is $1$.
+
+  So it would be wrong to say that the orders with four votes for $A$ and two for $B$ fall into circles of six sequences with two good ones on each. The $15$ orders do not even divide into sixes. There are two circles with six different sequences and one with three. The good ones are two on each of the first and one on the last, five of $15$ in all. For every circle this is one third. If one counts pairs of an order and a place, there is nothing to distinguish: $15\cdot6$ pairs, $15\cdot2$ of them good.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: comb.count.cycle-lemma
+  capability: read
+  reason: The lemma counts the starting places of a circle from which a walk stays positive.
+relations:
+- relation: example-of
+  target: comb.count.cycle-lemma
+  reason: A case in which different starting places give the same rotated sequence.

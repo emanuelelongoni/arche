@@ -1,0 +1,27 @@
+id: comb.moves.cancel
+kind: statement
+cluster: comb-moves
+status: draft
+title: What pairs of opposite sign leave over
+gist: If a map of a finite set to itself undoes itself and changes the sign of everything it moves, then the signed
+  count is the count over the points it does not move.
+body: |-
+  Let $X$ be a finite set, and let $\tau:X\to X$ be a map with $\tau(\tau(x))=x$ for all $x\in X$. Let $F$ be the set of all $x\in X$ with $\tau(x)=x$.
+
+  (a) The numbers $|X|$ and $|F|$ are both even or both odd.
+
+  (b) Let $w$ be a function from $X$ to an abelian group, written additively, with $w(\tau(x))=-w(x)$ for every $x\in X$ that does not lie in $F$. Then
+  $$\sum_{x\in X}w(x)=\sum_{x\in F}w(x).$$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: comb.tally.rules
+  capability: read
+  reason: A finite set is counted by dividing it into disjoint parts.
+relations:
+- relation: generalises
+  target: comb.count.even-odd
+  reason: There the set consists of all subsets, the map puts one element in or takes it out, and nothing is left
+    over.

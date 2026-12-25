@@ -1,0 +1,50 @@
+id: comb.moves.subsets.proof
+kind: proof
+cluster: comb-moves
+status: draft
+title: Only one set is not switched
+gist: Insert one formula into the other. The coefficient of each value is a sum of signs over the sets between two
+  given ones, and it is zero unless the two are equal.
+body: |-
+  *The argument*
+
+  *Step 1.* For $C\subseteq A\subseteq S$ the sums $\sum(-1)^{|A|-|B|}$ and $\sum(-1)^{|B|-|C|}$ over all $B$ with $C\subseteq B\subseteq A$ are $1$ if $C=A$ and $0$ otherwise. The sets $B$ are the sets $C\cup D$ with $D\subseteq A\setminus C$. The signs are $(-1)^{|A\setminus C|-|D|}$ and $(-1)^{|D|}$. If $A\setminus C$ is not empty, there are as many $D$ with an even as with an odd number of elements by [[comb.count.even-odd]], and both sums are $0$. If $C=A$, only $D=\varnothing$ occurs.
+
+  *Step 2.* If $f(A)=\sum_{B\subseteq A}g(B)$ for all $A$, then $g(A)=\sum_{B\subseteq A}(-1)^{|A|-|B|}f(B)$ for all $A$. Insert $f(B)=\sum_{C\subseteq B}g(C)$ on the right. Then $g(C)$ has the coefficient $\sum_{C\subseteq B\subseteq A}(-1)^{|A|-|B|}$. By the first step only $g(A)$ remains.
+
+  *Step 3.* If $g(A)=\sum_{B\subseteq A}(-1)^{|A|-|B|}f(B)$ for all $A$, then $f(A)=\sum_{B\subseteq A}g(B)$ for all $A$. Insert $g(B)=\sum_{C\subseteq B}(-1)^{|B|-|C|}f(C)$ on the right. Then $f(C)$ has the coefficient $\sum_{C\subseteq B\subseteq A}(-1)^{|B|-|C|}$. By the first step only $f(A)$ remains. $\blacksquare$
+
+  *Remarks*
+
+  Inclusion and exclusion is a case of this. Let $A_1,\ldots,A_n$ be subsets of a finite set $X$ and $S=\{1,\ldots,n\}$. For $B\subseteq S$ let $g(B)$ be the number of $x\in X$ for which $B$ is exactly the set of all $i$ with $x\notin A_i$. Then $f(A)=\sum_{B\subseteq A}g(B)$ is the number of $x$ that lie in $A_i$ for all $i\notin A$. The number $g(S)$ of elements that lie in none of the sets is the alternating sum of [[comb.count.inclusion-exclusion]].
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: comb.moves.subsets
+requires:
+- atom: comb.count.even-odd
+  capability: apply
+  reason: A set that is not empty has as many even subsets as odd ones.
+parts:
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: For $C\subseteq A\subseteq S$ the sums $\sum(-1)^{|A|-|B|}$ and $\sum(-1)^{|B|-|C|}$ over all $B$ with
+    $C\subseteq B\subseteq A$ are $1$ if $C=A$ and $0$ otherwise.
+  title: The signs between two sets
+- id: s2
+  output: If $f(A)=\sum_{B\subseteq A}g(B)$ for all $A$, then $g(A)=\sum_{B\subseteq A}(-1)^{|A|-|B|}f(B)$ for all
+    $A$.
+  title: From f to g
+  after:
+  - s1
+- id: s3
+  output: If $g(A)=\sum_{B\subseteq A}(-1)^{|A|-|B|}f(B)$ for all $A$, then $f(A)=\sum_{B\subseteq A}g(B)$ for all
+    $A$.
+  title: From g to f
+  after:
+  - s1

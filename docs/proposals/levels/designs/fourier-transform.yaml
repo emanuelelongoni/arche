@@ -1,0 +1,106 @@
+title: Waves on the line
+question: What becomes of the waves on the whole line?
+answer: >-
+  On a circle the frequencies are whole numbers. On the line every real number is a frequency, and the list of shares becomes a function, $\hat f(\xi)=\int f(x)e^{-2\pi ix\xi}dx$. The way back has the same form with the other sign. So a function and its transform are equals: do it twice and one has the mirror image, four times and one is back. Shifts become factors, slopes become multiplications, and wide becomes narrow. The circle and the line are bound together by one formula: the sum of a function over the whole numbers is the sum of its transform over the whole numbers.
+belongs: >-
+  A reading belongs if the waves run over the whole line or if it compares the line with the circle and with finite groups. How a function and its transform limit each other belongs to *Why can a function and its frequencies not both be concentrated?* The first two readings work with functions that fall faster than every power, together with all their derivatives. There every integral converges, and no measure is needed.
+readings:
+  - id: how-function-recovered-from-transform
+    question: How is a function recovered from its transform?
+    role: spine
+    answer: >-
+      By the same integral with the sign changed: $f(x)=\int\hat f(\xi)e^{2\pi ix\xi}d\xi$. One cannot prove it by putting one integral into the other, since the inner integral then has no value. Two ways lead through. One damps the integral with a wide bell, whose transform is a narrow bell, and lets the damping go. The other shows that going there and back commutes with $x$ and with $\frac d{dx}$, and that only multiples of the identity do this. The transform keeps lengths and angles, and it multiplies each Hermite function by a power of $-i$.
+    opening: >-
+      Here is an operation on functions. Whatever function you begin with, as long as it is smooth and falls fast enough, do it four times, and you have your function again. It is made of an integral over the whole line, and it changes nearly every function beyond recognition. But one it leaves alone: the bell $e^{-\pi x^2}$.
+    able:
+      - compute transforms with the rules instead of integrals
+      - explain why the direct proof fails and how the bell repairs it
+      - prove that a map which commutes with $x$ and with the derivative is a number
+      - use that the transform keeps the integral of $|f|^2$ to compute integrals
+      - find functions that are their own transform
+    needs:
+      fourier-series/why-coefficients-determine-function: Shares, a way back by a positive weight, and the sum of squares.
+      fourier-series/what-smoothness-coefficients: A derivative becomes a factor.
+      riemann-integral/what-can-calculated: The integral of the bell over the line is $1$, and integration by parts.
+      exchange/any-order-of-adding: When two integrals or sums may be exchanged.
+    helps:
+      invariant/which-lines-map-keep: Eigenvectors and eigenvalues.
+      nearest/how-shadow-vector-computed: Perpendicular functions.
+    atoms: [ana.transform.rules, ana.transform.inversion, ana.transform.plancherel, ana.transform.hermite]
+    shows:
+      proofs: [ana.transform.rules.proof, ana.transform.inversion.proof, ana.transform.inversion.proof-by-commuting, ana.transform.plancherel.proof, ana.transform.hermite.proof]
+      compares: [ana.transform.inversion.comparison]
+      terms: [ana.transform.schwartz]
+    leads:
+      fourier-transform/what-summing-over-integers-connect: On the line all frequencies, on the circle only the whole ones. What does one know of the other?
+      uncertainty/what-cost-narrow: What is made narrow becomes wide on the other side.
+      heat-wave/how-heat-spread: Each frequency fades at its own rate, now on the whole line, and the answer is an average with a bell.
+      measurement/why-can-position-momentum-not: Multiplication by $x$ and the derivative do not commute, and what commutes with both is a number.
+    note: >-
+      Work with Schwartz functions; say in the margin that for them all integrals exist and that the exchanges are allowed because $(1+x^2)|f(x)|$ is bounded. The wrong turn: insert the definition, exchange, and meet $\int e^{2\pi i(x-y)\xi}d\xi$. Let the reader see that it is not $0$ and not infinity but nothing. Physicists give it a name and calculate rightly with it; what they do is the damping. The proof to linger on is the second one: a function that is $0$ at $a$ is $(x-a)$ times another one of the same kind, so $(Sf)(a)$ depends only on $f(a)$. The bell is its own transform because it solves $\gamma'=-2\pi x\gamma$, and the
+      transform solves the same equation. Hermite functions as the last section: the eigenvalues are $1,-i,-1,i$, so four times is back. That they are a basis is stated with a link. Only part (a) of Plancherel is proved. Problem: $\int\bigl(\frac{\sin\pi x}{\pi x}\bigr)^2dx=1$ (x.ana.transform.sinc) needs the box, which is no Schwartz function; use part (b), quoted, or take another example, such as $\int\frac{dx}{(1+x^2)^2}=\frac\pi2$ by the pair $e^{-2\pi|x|}$. Pictures: a wide bell and its narrow transform; the first four Hermite functions.
+
+  - id: what-summing-over-integers-connect
+    question: What does summing over the integers connect?
+    role: spine
+    answer: >-
+      The line and the circle, and with them a function and its transform: $\sum f(n)=\sum\hat f(k)$. For if one adds up all shifts of $f$ by whole numbers, one gets a function on the circle, and its shares are the values of $\hat f$ at the whole numbers. So a sum that converges slowly becomes one that converges very fast. The same thought, read from the other side, says when the values at the whole numbers determine a function on the line: when it contains no frequencies above one half.
+    opening: >-
+      Add up $e^{-\pi n^2/100}$ over all whole numbers $n$, positive and negative. About twenty terms are of a size that one notices. The sum is $10$. Not exactly: but the first $135$ digits after the point are all $0$. Such a thing is no accident. What is the reason?
+    able:
+      - derive the summation formula by making a function periodic
+      - choose a function so that the formula speeds up a sum or finds its value
+      - explain why the sum in the opening is so near to $10$, and give the error
+      - say which frequencies cannot be told apart by values at the whole numbers
+      - rebuild a function from its samples, and say when this is allowed
+    needs:
+      fourier-transform/how-function-recovered-from-transform: The transform, its rules, and the bell.
+      fourier-series/what-smoothness-coefficients: Shares with a finite sum give the function back at every point.
+    helps:
+      operators/what-if-subspace-counts-as-zero: From the line to the circle one passes by counting whole numbers as nothing.
+    atoms: [ana.transform.poisson, ana.gamma.theta, ana.transform.sampling, ana.wavelets.aliasing, ana.wavelets.oversampling]
+    shows:
+      proofs: [ana.transform.poisson.proof, ana.gamma.theta.proof, ana.transform.sampling.proof, ana.wavelets.aliasing.proof]
+    leads:
+      fourier-transform/what-same-every-fourier-transform: A group, a subgroup, and the characters that are $1$ on it.
+      continuation/why-has-zeta-function-symmetry: The symmetry of $\theta$ becomes the symmetry of the zeta function.
+      lattice-points/how-many-lattice-points-there: The same formula counts points of a lattice.
+      sums-squares/how-many-ways: The square of $\theta$ counts the ways to write a number as a sum of two squares.
+    note: >-
+      The error in the opening: the sum is $10\sum_ke^{-100\pi k^2}$, so it exceeds $10$ by about $20e^{-100\pi}\approx7\cdot10^{-136}$. The wrong turn: a smooth function is surely determined by its values at the whole numbers, if one only asks that it is made of finitely many waves. But $\sin\pi x$ is $0$ at all of them, and $e^{2\pi ix}$ is $1$ like the constant. This is the wheel that seems to stand still in a film. For the sampling theorem let $\hat f$ be continuous and $0$ outside a smaller interval, so that the page needs no measure; the atom has the general form. Why music is sampled a little faster than twice the highest frequency: at exactly this rate small errors can add up without bound (atom on
+      oversampling); state it and link. Problem: $\sum\frac1{n^2+a^2}=\frac\pi a\coth\pi a$ from the pair $e^{-2\pi a|x|}$; say which of the conditions of the formula must be checked again, since this is no Schwartz function. Pictures: a bell and its shifts adding up to an almost constant function; two waves through the same points.
+
+  - id: what-same-every-fourier-transform
+    question: What is the same in every Fourier transform?
+    role: bridge
+    joins: [duality-ab, fourier-series, adeles]
+    answer: >-
+      There is a commutative group $G$ with a way to average or to add over it. The waves are the homomorphisms from $G$ to the circle. They form a group again, the dual one. A function on $G$ becomes a function on the dual group, a shift becomes a factor, a convolution a product, and the sum of squares stays. The dual of a finite group is again finite, that of the circle is $\mathbb Z$, and that of the line is the line. A subgroup of $G$ belongs to the waves that are $1$ on it, and summing over the one is summing over the other: this is Poisson's formula, for $\mathbb Z$ in $\mathbb R$ as well as for a subgroup of a finite group.
+    opening: >-
+      Three formulas. One is for a list of $n$ numbers, one for a function on a circle, one for a function on the line. In the first one adds and divides by $n$, in the second one integrates and gets a list, in the third one integrates and gets a function on the line. They were found for clocks, for heat and for light. Cover the names and the signs of summation: it is one formula. What must a thing have, so that this formula makes sense for it?
+    able:
+      - find the waves of a given commutative group from the condition alone
+      - translate a statement between the three cases, and say which part needs a new proof
+      - find the subgroup of waves that belongs to a subgroup
+      - derive the summation formula for a finite group in two lines, and see the one on the line in it
+      - say what replaces the waves if the group is not commutative
+    needs:
+      fourier-transform/what-summing-over-integers-connect: The summation formula on the line.
+      fourier-series/how-much-of-each-wave: The waves are what every shift only multiplies.
+      duality-ab/how-many-characters-has-finite: The characters of a finite commutative group.
+    helps:
+      duality-ab/what-orthogonality-relations-for: Characters are perpendicular to each other.
+      adeles/what-characters-adeles: A group that contains the rational numbers as $\mathbb R$ contains $\mathbb Z$.
+    atoms: [ana.finfourier.characters-basis, ana.finfourier.convolution, ana.finfourier.poisson, ana.fourier.parseval, ana.transform.plancherel, ana.transform.poisson, grp.abelian.double-dual, nt.adeles.characters, top.haar.peter-weyl]
+    shows:
+      proofs: [ana.finfourier.poisson.proof-by-inversion, ana.finfourier.poisson.proof-on-the-quotient, ana.finfourier.characters-basis.proof]
+      compares: [ana.finfourier.poisson.comparison]
+      terms: [ana.finfourier.transform]
+    leads:
+      duality-ab/why-double-dual-give-group: A group is the dual of its dual, and four times back to the function is a shadow of this.
+      adeles/what-characters-adeles: The same formula for the rational numbers in the adeles.
+      characters/why-characters-orthogonal: Without commutativity the waves are matrices, and only their traces remain functions.
+      uncertainty/what-happens-on-finite-group: What is concentrated on few points is spread over many waves.
+    note: >-
+      A table with four rows grows during the page: finite group, circle, whole numbers, line. Each column is a question: what are the waves, how does one add, how does one come back, what is the sum of squares. The reader fills the third row alone: the waves on $\mathbb Z$ are the points of the circle. The wrong turn: so everything can be proved once and for all from the finite case. The algebra can, the convergence cannot: on the circle continuous functions may have partial sums that run away, and on the line the way back needs an integral that converges. The adeles and the theorem of Peter and Weyl are stated with links and
+      not explained. Say that $\hat G$ is defined with *continuous* homomorphisms, and that on the line there are others. Problem: for the subgroup of the multiples of $d$ in $\mathbb Z/n$ write out Poisson's formula, and find the lists that are $1$ on a subgroup and $0$ elsewhere, up to a factor, as their own transforms. Pictures: the table; a subgroup of a clock and the waves that are $1$ on it.

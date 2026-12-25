@@ -831,15 +831,74 @@ Because a complex derivative forbids every distortion, and this makes walks roun
 
 ### What does an integral round a loop pick up?
 
+Only what sits in the holes. If a function is holomorphic but for some points, the integral round a loop is $2\pi i$ times a sum with one number for each hole, multiplied by how often the loop runs round it. This number is a single coefficient, the one of $\frac1{z-a}$; every other power has an antiderivative and costs nothing. So integrals can be computed without integrating. And because the way round a hole is counted in whole numbers, integrals can count: zeros, turns, and even dimensions.
+
+*What belongs here.* A reading belongs if a loop and a point that it surrounds are essential. What a holomorphic function is, and what a circle knows about its inside, is taken from *What is forced by one complex derivative?* How far a function can be continued, and what happens if one comes back with another value, belongs to *How far can a function be continued beyond its power series?*
+
 1. **What happens near a hole?** 2 atoms.
-   - *Needs, traced:* [How much of such a function decides all of it?](#holomorphic) · [What does a circle know about its inside?](#holomorphic)
+   - *Answer:* One of three things. If the function is bounded near the hole, there was no hole: one value makes it holomorphic. If $(z-a)^kf(z)$ is bounded for some $k$, the function is a sum of finitely many negative powers and a holomorphic function, and its size tends to infinity or stays bounded. Otherwise it comes near every number, on every small disc round the hole. In the second case a round trip costs $2\pi i$ times the coefficient of $\frac1{z-a}$, and nothing else.
+   - *Opening:* The function $\sin\frac1x$ stays between $-1$ and $1$. Yet no value at $0$ makes it continuous. On the line a bounded function can have a hole that cannot be mended. In the plane this never happens to a holomorphic function. And $\sin\frac1z$? It is holomorphic for $z\ne0$, and it is bounded on the line.
+   - *Afterwards the reader can* decide which of the three cases holds
+   - *Afterwards the reader can* mend a bounded function with a square
+   - *Afterwards the reader can* find the residue at a pole, simple or not
+   - *Afterwards the reader can* compute the integral round a disc with several poles
+   - *Afterwards the reader can* explain why only one coefficient counts
+   - *Needs* [How much of such a function decides all of it?](#holomorphic): A zero has a whole order, and one can divide by $(z-a)^m$.
+   - *Needs* [When does a round trip cost nothing?](#holomorphic): With an antiderivative only the ends count.
+   - *Needs* [What does a circle know about its inside?](#holomorphic): The function $\frac1{z-a}$ costs $2\pi i$.
+   - *Leads to* [How does an integral count zeros?](#residues): The quotient $\frac{f'}f$ has a pole at each zero, and its residue is a whole number.
+   - *Leads to* [What is a recursion as a function?](combinatorics.md#generating): The pole nearest to $0$ tells how fast a counting sequence grows.
+   - *Leads to* [What about $e$ and $\pi$?](numbers.md#irrational): Integrals that pick up whole numbers are a tool for such proofs (a likeness only).
+   - *For the writer:* The proof of the first case is the best of the page: $h(z)=(z-a)^2f(z)$ with $h(a)=0$ has the slope $0$ at $a$, so its power series begins with the square, and one divides. One multiplication makes the function tame, and the theorem on power series does the rest. The wrong turn: $\sin\frac1z$ is bounded on the line, so it is bounded near $0$. On the imaginary axis it grows like $\frac12e^{1/|y|}$. So the direction from which one comes decides, and by the third case it comes near every number. For the third case: if $f$ keeps away from $c$, then $\frac1{f-c}$ is bounded and can be mended. The residue theorem is proved for a disc by taking the negative powers away. First example: $\int_0^{2\pi}\frac{dt}{2+\cos t}=\frac{2\pi}{\sqrt3}$. Problem: the average of $\frac1{2+\cos t}$ over the $n$-th roots of unity, compared with the integral. Pictures: $|f|$ near the three kinds of hole, by level curves; a disc with three holes and small circles round them.
 2. **How does an integral count zeros?** 3 atoms.
-   - *Needs, traced:* [Why is no value skipped?](#continuity) · [How much of such a function decides all of it?](#holomorphic) · [What happens near a hole?](#residues)
-3. **Which definite integrals fall to residues?** *(tangent)* 6 atoms.
-   - *Needs, traced:* [What do functions with given zeros and poles look like?](#continuation) · [What is the Gamma function?](#continuation) · [What does a circle know about its inside?](#holomorphic) · [What happens near a hole?](#residues)
+   - *Answer:* Walk once round the edge of a disc and watch the value $f(z)$. It runs round $0$ as often as $f$ has zeros in the disc, each counted with its order. The integral of $\frac{f'}f$, divided by $2\pi i$, counts these turns. So the number of zeros can only change if a zero crosses the edge. If $g$ is smaller than $f$ all along the edge, $f$ and $f+g$ have equally many zeros inside.
+   - *Opening:* Somebody walks round a lamp post in the park, with a dog on a leash. The leash is always shorter than the distance from the walker to the post. At the end both are back where they began. The walker went round the post three times. How often did the dog go round? And what has this to do with the five roots of $z^5+3z+1$, of which exactly one is less than $1$ away from $0$?
+   - *Afterwards the reader can* count the zeros in a disc by the turns of the values on its edge
+   - *Afterwards the reader can* find how many roots of a polynomial lie in a given disc or ring
+   - *Afterwards the reader can* choose the part of the function that wins on the edge
+   - *Afterwards the reader can* show that zeros move little if the function changes little
+   - *Afterwards the reader can* explain why a whole number that changes continuously does not change
+   - *Needs* [What happens near a hole?](#residues): The integral picks up the residues.
+   - *Needs* [How much of such a function decides all of it?](#holomorphic): A zero has a whole order.
+   - *Needs* [In how many ways can one say that the line has no gaps?](#line-gaps): A continuous function with whole values on an interval is constant.
+   - *Helped by* [How does one measure the angle along a path?](topology.md#loops-first): The angle along a path.
+   - *Leads to* [How can an integral take only whole numbers as values?](#residues): Where else does an integral give only whole numbers?
+   - *Leads to* [How many zeros can a bounded function have?](#zeros): How the number of zeros in growing discs is bound to the growth of the function.
+   - *Leads to* [What does an eigenvalue depend on?](linear.md#invariant): The eigenvalues of a matrix move only a little if the entries do, because roots do.
+   - *Leads to* [Why can every simply connected region become a disc?](#conformal): A limit of injective functions is injective or constant.
+   - *For the writer:* The dog is the theorem of Rouché: the walker is $f(z)$, the dog $f(z)+g(z)$, the post $0$. Solve it first without integrals, by looking from the walker, and then prove it with the integral. The wrong turn: compare the sizes at the centre, or at one point of the edge. It must hold along the whole edge; $f=1$ and $g=-z^2\cdot4$ show what happens otherwise. On $|z|=1$ use $3z$, on $|z|=2$ use $z^5$ (problem x.ana.complex.zeros-in-discs). The fundamental theorem of algebra falls out in one line, with the number of roots. Hurwitz: zeros of a limit come from zeros; on the line this is false: $x^2+\frac1n$ has no zero and its limit has one. Pictures: the path of the values for a function with three zeros in the disc; walker, dog and post.
+3. **Which definite integrals fall to residues?** *(tangent)* 2 atoms.
+   - *Answer:* Those for which the line, or the piece of it, can be closed to a loop at little cost. The large arc must contribute nothing in the end, or a known multiple of what one looks for. So the art is to choose the function and the way. Then the value is read off from finitely many points that the line does not even contain. In the same way a sum over all whole numbers is an integral round a large circle, with a function that has a pole at each of them.
+   - *Opening:* The area under $\frac1{1+x^4}$ over the whole line is $\frac\pi{\sqrt2}$. To find it one may look for an antiderivative, and it is long. Or one looks at the two points $\frac{1+i}{\sqrt2}$ and $\frac{-1+i}{\sqrt2}$, which lie beside the line, and adds two numbers. How can a point that is not on the line know the area?
+   - *Afterwards the reader can* close a line by a half circle, and estimate the arc
+   - *Afterwards the reader can* choose an exponential that is small in the upper half plane
+   - *Afterwards the reader can* use a sector on whose second edge the function returns
+   - *Afterwards the reader can* sum a series over the whole numbers with a cotangent
+   - *Afterwards the reader can* notice an impossible result by a rough estimate
+   - *Needs* [What happens near a hole?](#residues): Residues at poles.
+   - *Needs* [Which areas can be calculated?](#riemann-integral): Integrals over the whole line as limits.
+   - *Helped by* [How is a sum compared with an integral?](#riemann-integral): A rough size for an integral before one computes it.
+   - *Leads to* [How is a function recovered from its transform?](#fourier-transform): The integral of $\frac{e^{itx}}{1+x^2}$ is the transform of a function, and it falls like $e^{-|t|}$ because the poles are at the distance $1$ from the line.
+   - *Leads to* [What is the Gamma function?](#continuation): The integral over a sector becomes $\Gamma(x)\Gamma(1-x)=\frac\pi{\sin\pi x}$.
+   - *Leads to* [What does the partial sum see?](#fourier-converge): The same sums over whole numbers, found from a Fourier series.
+   - *For the writer:* The wrong turn: for $\int\frac{\cos x}{1+x^2}dx$ take $\frac{\cos z}{1+z^2}$ and the half circle. The residue at $i$ gives $\pi\cosh1\approx4.85$. But $|\cos x|\le1$, so the integral is at most $\int\frac{dx}{1+x^2}=\pi$. The arc does not disappear, because $\cos z$ grows like $\frac12e^{|\operatorname{Im}z|}$. With $e^{iz}$ one finds $\frac\pi e\approx1.16$. Give the reader the rough estimate first, so that the mistake is noticed. The keyhole is one paragraph with a link. Problem: $\int_0^\infty\frac{dx}{1+x^n}=\frac{\pi/n}{\sin(\pi/n)}$ by a sector (x.ana.complex.wedge), and what it tends to for $n\to\infty$. Pictures: the half circle with the two points; the sector.
 4. **How can an integral take only whole numbers as values?** *(bridge)* 6 atoms.
-   - *Needs, traced:* [What can integrals of differential forms detect?](topology.md#cohomology) · [What can be known about an operator by counting solutions?](#compact-operators) · [What does the index count?](#compact-operators) · [Why is no value skipped?](#continuity) · [How much of such a function decides all of it?](#holomorphic) · [How does one measure the angle along a path?](topology.md#loops-first) · [What happens near a hole?](#residues)
+   - *Answer:* Because it measures how far one has gone on a circle, and at the end one is back where one began. Going round in the plane without $0$, the angle grows continuously, and the total is a whole number of turns. The integral of $\frac{dz}{2\pi iz}$ finds it. It does not change if the loop is bent, for a whole number cannot change a little. Up to antiderivatives there is no other such integral in the plane without a point. And the same number appears far away: as the dimension that an operator on functions on the circle gains or loses.
+   - *Opening:* An integral is a sum of very many very small numbers. It can have any value at all. Now take a closed wire in the plane that does not touch the point $0$, bent in any way, and integrate $\frac{x\,dy-y\,dx}{2\pi(x^2+y^2)}$ along it. The result is $0$, or $1$, or $-1$, or $2$. It is never $\frac12$. What rounds it?
+   - *Afterwards the reader can* compute a winding number by an integral, by a lift of the angle and by counting crossings of a ray
+   - *Afterwards the reader can* prove that the integral is whole
+   - *Afterwards the reader can* explain why it does not change under small changes
+   - *Afterwards the reader can* say in which sense the angular form is the only one
+   - *Afterwards the reader can* recognise the winding number in the index of an operator
+   - *Needs* [How does an integral count zeros?](#residues): The number of zeros as an integral.
+   - *Needs* [How does one measure the angle along a path?](topology.md#loops-first): The angle can be followed along a path, and loops on a circle are counted by whole numbers.
+   - *Helped by* [What does the index count?](#compact-operators): The index of an operator.
+   - *Helped by* [What can integrals of differential forms detect?](topology.md#cohomology): What integrals of forms measure.
+   - *Leads to* [How often does a map cover a sphere?](topology.md#degree): The same count for maps of spheres.
+   - *Leads to* [What can integrals of differential forms detect?](topology.md#cohomology): One hole, one form up to antiderivatives.
+   - *Leads to* [What does the index count?](#compact-operators): Two dimensions, neither of which is stable, and a difference that is.
    - Joins: [What does a loop remember after it is deformed?](topology.md#loops-first) · [What is gained by measuring cycles instead of counting them?](topology.md#cohomology) · [Which operators on a Hilbert space have enough eigenvectors?](#compact-operators)
+   - *For the writer:* Three proofs that it is whole: the function $(\gamma-a)e^{-\phi}$ has the slope $0$, so $e^{\phi}$ returns to $1$; the angle can be lifted, and both ends lie over the same point; for a circle and a function on the disc it counts zeros. Say what each of them uses. That the first two give the same number is one line. The wrong turn: a form without local cost has no cost at all; the angular form is closed. The bridge to operators: on the span of $1,z,z^2,\dots$ multiplication by $z^n$ followed by the projection loses $n$ dimensions; for a function without zeros one bends it to $z^n$ and nothing changes on the way. State this with a link and prove only the case $z^n$. Pictures: a bent loop with the ray and its crossings; the lifted angle as a graph.
 
 <a id="continuation"></a>
 
@@ -1002,27 +1061,150 @@ Think of a function that repeats after every full round of a circle. Among such 
 
 ### When does a Fourier series give the function back?
 
-1. **What does the partial sum see?** 4 atoms.
-   - *Needs, traced:* [What does a closed interval give?](#continuity) · [How much of each wave is in a function?](#fourier-series) · [May one integrate in either order?](#limit-integral)
+At a point where the function is only a little better than continuous, the partial sums come back to it. A slope is enough, and it is enough at this one point. Only the values near the point matter for this, although every share depends on the whole function. At a jump the sums tend to the middle, and beside it they rise too high by about nine hundredths of the jump, for ever. But continuity alone is not enough: there is a continuous function whose partial sums at one point are not bounded. The reason is always the same weight. Its integral over each interval stays small, and the integral of its absolute value does not.
+
+*What belongs here.* A reading belongs if it asks what the partial sums themselves do. What the shares know, and what their averages give, belongs to *Of which pure waves is a function made?* The first four readings speak of continuous functions and of functions that are continuous but for finitely many jumps, and need no measure. The last one asks about almost every point, and there the integral of Lebesgue is needed.
+
+1. **What does the partial sum see?** 5 atoms.
+   - *Answer:* Of the whole function only the piece near the point, in the end. If two functions agree near $x$, the difference of their partial sums at $x$ tends to $0$. And if a function has a slope at $x$, its partial sums tend to its value there. The proof is short: divide the function by $e_1-1$. Then the partial sum becomes a difference of two shares, and shares tend to $0$. In general it is enough that $f$ comes to its value fast enough for $\frac{|f(x+t)-f(x)|}{t}$ to have a finite integral.
+   - *Opening:* Take a function on a circle and change it on the far half of the circle, as wildly as you like, only keep it continuous. Every single share may change, since each is an integral over the whole circle. The partial sums at the point $x$ on our side are made from these shares. And yet: the old sums and the new ones come closer and closer to each other at $x$. How does the sum know what is near?
+   - *Afterwards the reader can* prove convergence at a point where there is a slope, without any kernel
+   - *Afterwards the reader can* decide from the behaviour near a point whether the series comes back there
+   - *Afterwards the reader can* replace a function by a simpler one that agrees with it near the point
+   - *Afterwards the reader can* find the value of a series by choosing a function and a point
+   - *Afterwards the reader can* use that fast waves average out
+   - *Needs* [Can a function hide from all waves?](#fourier-series): The partial sum is an average with a weight that has negative parts.
+   - *Needs* [What do the shares know about smoothness?](#fourier-series): With a continuous derivative everywhere the partial sums come back uniformly.
+   - *Needs* [How does one calculate with slopes, and what do they force?](#derivative-first): A slope at one point, and how one calculates with slopes.
+   - *Helped by* [Which areas can be calculated?](#riemann-integral): Integration by parts and substitution.
+   - *Leads to* [What happens at a jump?](#fourier-converge): Where the function jumps there is no value to come back to.
+   - *Leads to* [What is left when almost everything cancels?](#large-parameter): A fast wave leaves something only where the function has an edge.
+   - *Leads to* [What do functions with given zeros and poles look like?](#continuation): The series of $\cos2\pi ax$ at the point $\frac12$ is the cotangent as a sum over all its poles.
+   - *For the writer:* The central step for $x=0$ and $f(0)=0$: let $g=\frac f{e_1-1}$, which is continuous if it gets the value $\frac{f'(0)}{2\pi i}$ at $0$. Then $\hat f(n)=\hat g(n-1)-\hat g(n)$, and $S_Nf(0)=\hat g(-N-1)-\hat g(N)$. The wrong turn: so continuity is surely enough, for $f(x+t)-f(x)$ is small near $x$. But the weight near $x$ is as large as $N$, and the quotient need not be integrable. State the condition of Dini for continuous functions, with an integral that may be improper at one point; the atom has the general form. Problem: for $a$ that is not a whole number take $\cos2\pi ax$ on $|x|\le\frac12$, continued with period $1$. Its shares are $\frac{(-1)^n\sin\pi a}{\pi}\cdot\frac a{a^2-n^2}$, and at $x=\frac12$ one gets $\pi\cot\pi a=\frac1a+\sum_{n\ge1}\frac{2a}{a^2-n^2}$. A second problem crosses to groups of rotations: the weight $D_N$ at $t$ is the trace of the rotation by the angle $2\pi t$ in the irreducible representation of dimension $2N+1$ (only mention it, if that page exists). Pictures: two functions that agree on one half, with their partial sums; the weight $D_N$ times a function with a slope.
 2. **What happens at a jump?** 2 atoms.
-   - *Needs, traced:* [What does the partial sum see?](#fourier-converge) · [May one integrate in either order?](#limit-integral)
-3. **What can go wrong?** 4 atoms.
-   - *Needs, traced:* [What do small averages say?](#averages) · [When must a sequence of functions have a convergent subsequence?](topology.md#function-spaces) · [What are the three theorems?](#limit-integral)
+   - *Answer:* At the jump itself the partial sums tend to the mean of the two limits, whatever value the function has there. Beside the jump they rise too high, and this does not stop. For the saw that jumps from $-\frac12$ to $\frac12$ the highest value tends to $0.5895\dots$, and the place where it is taken moves towards the jump. The number is $\frac1\pi\int_0^\pi\frac{\sin u}u\,du$, the first arch of one curve. Every jump shows the same excess, in proportion to its height.
+   - *Opening:* Build a saw from waves. It should climb to $\frac12$ and never higher. With $5$ waves the sum reaches $0.504$. With more waves it should become better. With $10$ waves it reaches $0.543$, with $50$ waves $0.580$. It is getting worse! Does the sum tend to the saw or not?
+   - *Afterwards the reader can* say what the partial sums tend to at a jump
+   - *Afterwards the reader can* explain how a sum can tend to a function at every point while its largest error does not become small
+   - *Afterwards the reader can* compute the excess for any jump by subtracting a saw
+   - *Afterwards the reader can* see why the averages of the partial sums do not rise too high
+   - *Afterwards the reader can* use the test for functions that rise and fall a limited amount
+   - *Needs* [What does the partial sum see?](#fourier-converge): Convergence depends on the function near the point.
+   - *Needs* [Does it matter which limit is taken first?](#exchange): Convergence at each point and uniform convergence.
+   - *Needs* [What do the shares know about smoothness?](#fourier-series): A jump leaves shares of the size $\frac1n$.
+   - *Helped by* [May the terms of an infinite sum be moved?](#series): Sums with changing signs and falling terms.
+   - *Leads to* [What can go wrong?](#fourier-converge): The weight has a large absolute value. At a jump this costs nine hundredths. Can it cost more?
+   - *Leads to* [What does a wavelet do?](#wavelets): Waves run over the whole circle, so a jump disturbs all of them. Shorter building blocks feel it only nearby.
+   - *Leads to* [How is a sum compared with an integral?](#riemann-integral): The value at the top of the first arch is a sum of rectangles for the area under $\frac{\sin u}u$.
+   - *For the writer:* The saw is $w(x)=\frac12-x$ on $0<x<1$. Begin with the numbers, let the reader zoom in: at $x=\frac s{2N+1}$ the picture stands still as $N$ grows. The wrong turn: the sum tends to $w$ at every point, so its maximum tends to $\frac12$. It breaks at the word *point*: the place of the maximum is another one for each $N$. The exact value at $\frac1{2N+1}$ is a Riemann sum up to a term that tends to $0$. For the proof that nothing is higher than the first arch use the alternating pieces of the weight. The test of Jordan is stated for functions that are a difference of two increasing ones; its proof cuts an increasing function into steps, and that is the only idea of it worth showing. Problem: the general jump (x.ana.fourier-pointwise.jump). Second problem: why does a loudspeaker or a compressed picture show ringing at an edge? Take care to claim only what is computed. Pictures: the saw with $5$, $10$ and $50$ waves; the same three curves with $x$ measured in units of $\frac1{2N+1}$.
+3. **What can go wrong?** 3 atoms.
+   - *Answer:* For a continuous function the partial sums at one point can grow beyond all bounds. One can write such a function down, from pieces that hide a harmonic sum. And one can see without a formula that it must exist: the maps $f\mapsto S_Nf(0)$ have norms that grow like $\log N$, and in a complete space such maps cannot all stay bounded at every vector. One thing does not go wrong. If a series of waves converges to $0$ at every point, all its coefficients are $0$, even if it was never the series of a function.
+   - *Opening:* Take $\frac{e_{-1}}1+\frac{e_{-2}}2+\dots+\frac{e_{-n}}n$ and subtract $\frac{e_1}1+\frac{e_2}2+\dots+\frac{e_n}n$. The size of the result is never larger than $2\pi$, at any place and for any $n$. Now take away the second half. At $x=0$ there remains $1+\frac12+\dots+\frac1n$, which passes every bound. A small function can have large pieces. And a partial sum is a piece.
+   - *Afterwards the reader can* build a continuous function whose Fourier series is not bounded at a point
+   - *Afterwards the reader can* explain why the integral of the absolute value of the weight decides
+   - *Afterwards the reader can* use the principle that maps bounded at each vector are bounded together
+   - *Afterwards the reader can* tell a proof of existence from a construction, and say what each gives
+   - *Afterwards the reader can* distinguish a Fourier series from a series of waves that converges
+   - *Needs* [What does the partial sum see?](#fourier-converge): The weight $D_N$ and its bounded integrals.
+   - *Needs* [What happens at a jump?](#fourier-converge): The bound for the sums of $\frac{\sin2\pi kx}k$.
+   - *Needs* [How can one see whether an infinite sum has a value?](#series): The harmonic sum passes every bound.
+   - *Needs* [What if points come closer and closer, and there is nothing where they should meet?](#nearness): A sequence whose steps are small enough has a limit, if the space is complete.
+   - *Helped by* [What can one do in a space whose points are maps?](#operators): The norm of a linear map.
+   - *Leads to* [What if most frequencies are missing?](#fourier-converge): The bad function uses blocks of neighbouring frequencies. What if there are no neighbours?
+   - *Leads to* [What exists because most things are like it?](topology.md#baire): In a sense that can be made exact, most continuous functions behave as badly.
+   - *Leads to* [What does completeness force on a family of operators?](#banach): The same principle, for all complete spaces.
+   - *Leads to* [What is always larger?](logic.md#sizes): Cantor came to his sets from the question on how many points one may leave open in his theorem on series of waves.
+   - *For the writer:* Multiply the sum of the opening by $e_{2n}$. Then its two halves have the frequencies from $n$ to $2n-1$ and from $2n+1$ to $3n$, and the partial sum $S_{2n}$ keeps exactly the first. Add these pieces for $n_j=2^{j^3}$ with the weights $\frac1{j^2}$. The wrong turn: one bad point is an accident of this formula. The second proof shows why it is not. The theorem of Cantor uses Riemann's idea of integrating twice, and [[ana.fourier-pointwise.second-differences]]; one step of its proof uses the integral of Lebesgue (the terms tend to $0$ at each point, so the coefficients do), and the page says so. If the page grows too long, give only the statement of Cantor and the idea. The historical sentence on Cantor needs a source. Pictures: the size of the piece and of its half; the partial sums at $0$.
 4. **What if most frequencies are missing?** *(tangent)* 3 atoms.
-   - *Needs, traced:* [What do the shares know about smoothness?](#fourier-series)
+   - *Answer:* Then nothing can go wrong, and nothing can be hidden. If each frequency is at least $q>1$ times the one before, a continuous function made of such waves has shares with a finite sum, at most a multiple of its largest value. So the series converges uniformly. The waves behave almost as if they were independent of each other: for given directions of the shares there is one positive function that feels all of them at once.
+   - *Opening:* Use only the frequencies $1,3,9,27,\dots$ and give them the shares $1,\frac12,\frac13,\frac14,\dots$ The squares of these numbers have a finite sum. Is there a continuous function with these shares? If one may add other frequencies as one likes, there is one. With these frequencies alone there is none.
+   - *Afterwards the reader can* recognise a set of frequencies with large gaps
+   - *Afterwards the reader can* write a Riesz product and read off its shares
+   - *Afterwards the reader can* use a positive weight with total $1$ to bound a sum of absolute values
+   - *Afterwards the reader can* explain why repeated partial sums turn convergence of averages into convergence
+   - *Needs* [Can a function hide from all waves?](#fourier-series): A positive weight with total $1$ gives an average, and the averages of the partial sums stay below the largest value.
+   - *Needs* [What can go wrong?](#fourier-converge): What can happen if the frequencies lie close together.
+   - *Helped by* [How far can a divergent series be summed?](#series): Averages of partial sums.
+   - *Leads to* [Why does the average of coins converge?](probability.md#averages-settle): Waves with large gaps resemble coins that are thrown one after another. This is a likeness, and here only the theorem on the page is proved.
+   - *Leads to* [When is the sparse solution the only one?](probability.md#sparse): Few frequencies, and a function that detects them all.
+   - *For the writer:* The product is $\prod\bigl(1+\operatorname{Re}(u_ke_{\lambda_k})\bigr)$ with $|u_k|\le1$. Multiply out for three factors and frequencies $1,3,9$: all numbers from $-13$ to $13$ occur exactly once, which is the weighing with weights on both pans. Prove the theorem for quotients of at least $3$ and all frequencies in the list, and say how the general case is cut into classes. The wrong turn: large gaps make the function smooth. They do not: $\sum2^{-k}e_{2^k}$ is continuous and has a slope nowhere (quoted, if no page has it). That a continuous function with other frequencies and the given shares exists is a theorem that is not in the library; quote it with its source or leave the sentence out. Pictures: a Riesz product with three factors, its shares as bars.
 5. **Does the series converge at almost every point?** 4 atoms.
-   - *Needs, traced:* [How is a product of sums bounded?](#inequalities-ana) · [May one integrate in either order?](#limit-integral) · [What are the three theorems?](#limit-integral) · [How does one operator bound follow from two others?](#multipliers)
+   - *Answer:* For the averages of the partial sums yes, for every integrable function: they come back at almost every point. For the partial sums themselves it is a deep theorem, found only in 1966, if the square of the function is integrable. For functions that are only integrable it is false. All questions of this kind have one key: a bound for the size of the set where the largest partial sum is large.
+   - *Opening:* A continuous function can have a Fourier series that runs away at a point. It can do so at very many points. In 1913 Lusin asked whether it can do so on a set that has a positive length. For more than fifty years many expected the answer to be yes. It is no.
+   - *Afterwards the reader can* say exactly what "almost every point" allows and what it does not
+   - *Afterwards the reader can* prove convergence almost everywhere from a bound for the largest partial sum
+   - *Afterwards the reader can* tell convergence in the mean from convergence at points
+   - *Afterwards the reader can* say which part of the answer is proved here and which is quoted
+   - *Needs* [What can go wrong?](#fourier-converge): A continuous function whose series is not bounded at a point.
+   - *Needs* [What do small averages say?](#averages): At almost every point a function is the limit of its averages over small intervals.
+   - *Needs* [How close is almost everywhere to everywhere?](#limit-integral): Convergence almost everywhere, and in the mean.
+   - *Leads to* [Which averages along an orbit converge?](dynamics.md#ergodic): Averages along an orbit converge at almost every point, by a bound for the largest average.
+   - *Leads to* [What does the simplest singular integral do?](#multipliers): To cut off the frequencies at $N$ is, up to shifts of the frequencies, one and the same operation for all $N$.
+   - *Leads to* [Which events of the far future are certain?](probability.md#averages-settle): Statements that hold with probability one are proved by bounds for the largest deviation.
+   - *For the writer:* Carleson's theorem is quoted, as the atom says. The dates and the question of Lusin need a source on the page. The proof to show is the one from the maximal bound: the set where the oscillation is larger than $t$ is the same for $f$ and for $f-u$ with a finite sum of waves $u$, and $\|f-u\|$ is as small as one likes. This is the pattern *bound, easy case, approximation* of the page on heat, now for points. The wrong turn: convergence in the mean gives convergence at almost every point. It gives this only for a subsequence; the usual example of intervals that run round the circle and shrink slowly shows it. Pictures: these running intervals; the function $S^*f$ above $|f|$.
 
 <a id="fourier-transform"></a>
 
 ### What becomes of the waves on the whole line?
 
-1. **How is a function recovered from its transform?** 5 atoms.
-   - *Needs, traced:* [May one integrate in either order?](#limit-integral)
+On a circle the frequencies are whole numbers. On the line every real number is a frequency, and the list of shares becomes a function, $\hat f(\xi)=\int f(x)e^{-2\pi ix\xi}dx$. The way back has the same form with the other sign. So a function and its transform are equals: do it twice and one has the mirror image, four times and one is back. Shifts become factors, slopes become multiplications, and wide becomes narrow. The circle and the line are bound together by one formula: the sum of a function over the whole numbers is the sum of its transform over the whole numbers.
+
+*What belongs here.* A reading belongs if the waves run over the whole line or if it compares the line with the circle and with finite groups. How a function and its transform limit each other belongs to *Why can a function and its frequencies not both be concentrated?* The first two readings work with functions that fall faster than every power, together with all their derivatives. There every integral converges, and no measure is needed.
+
+1. **How is a function recovered from its transform?** 4 atoms.
+   - *Answer:* By the same integral with the sign changed: $f(x)=\int\hat f(\xi)e^{2\pi ix\xi}d\xi$. One cannot prove it by putting one integral into the other, since the inner integral then has no value. Two ways lead through. One damps the integral with a wide bell, whose transform is a narrow bell, and lets the damping go. The other shows that going there and back commutes with $x$ and with $\frac d{dx}$, and that only multiples of the identity do this. The transform keeps lengths and angles, and it multiplies each Hermite function by a power of $-i$.
+   - *Opening:* Here is an operation on functions. Whatever function you begin with, as long as it is smooth and falls fast enough, do it four times, and you have your function again. It is made of an integral over the whole line, and it changes nearly every function beyond recognition. But one it leaves alone: the bell $e^{-\pi x^2}$.
+   - *Afterwards the reader can* compute transforms with the rules instead of integrals
+   - *Afterwards the reader can* explain why the direct proof fails and how the bell repairs it
+   - *Afterwards the reader can* prove that a map which commutes with $x$ and with the derivative is a number
+   - *Afterwards the reader can* use that the transform keeps the integral of $|f|^2$ to compute integrals
+   - *Afterwards the reader can* find functions that are their own transform
+   - *Needs* [Can a function hide from all waves?](#fourier-series): Shares, a way back by a positive weight, and the sum of squares.
+   - *Needs* [What do the shares know about smoothness?](#fourier-series): A derivative becomes a factor.
+   - *Needs* [Which areas can be calculated?](#riemann-integral): The integral of the bell over the line is $1$, and integration by parts.
+   - *Needs* [May one add infinitely many numbers in any order?](#exchange): When two integrals or sums may be exchanged.
+   - *Helped by* [Which lines does a map keep?](linear.md#invariant): Eigenvectors and eigenvalues.
+   - *Helped by* [How is the shadow of a vector computed?](linear.md#nearest): Perpendicular functions.
+   - *Leads to* [What does summing over the integers connect?](#fourier-transform): On the line all frequencies, on the circle only the whole ones. What does one know of the other?
+   - *Leads to* [What does it cost to be narrow?](#uncertainty): What is made narrow becomes wide on the other side.
+   - *Leads to* [How does heat spread?](#heat-wave): Each frequency fades at its own rate, now on the whole line, and the answer is an average with a bell.
+   - *Leads to* [Why can position and momentum not both be sharp?](physics.md#measurement): Multiplication by $x$ and the derivative do not commute, and what commutes with both is a number.
+   - *For the writer:* Work with Schwartz functions; say in the margin that for them all integrals exist and that the exchanges are allowed because $(1+x^2)|f(x)|$ is bounded. The wrong turn: insert the definition, exchange, and meet $\int e^{2\pi i(x-y)\xi}d\xi$. Let the reader see that it is not $0$ and not infinity but nothing. Physicists give it a name and calculate rightly with it; what they do is the damping. The proof to linger on is the second one: a function that is $0$ at $a$ is $(x-a)$ times another one of the same kind, so $(Sf)(a)$ depends only on $f(a)$. The bell is its own transform because it solves $\gamma'=-2\pi x\gamma$, and the transform solves the same equation. Hermite functions as the last section: the eigenvalues are $1,-i,-1,i$, so four times is back. That they are a basis is stated with a link. Only part (a) of Plancherel is proved. Problem: $\int\bigl(\frac{\sin\pi x}{\pi x}\bigr)^2dx=1$ (x.ana.transform.sinc) needs the box, which is no Schwartz function; use part (b), quoted, or take another example, such as $\int\frac{dx}{(1+x^2)^2}=\frac\pi2$ by the pair $e^{-2\pi|x|}$. Pictures: a wide bell and its narrow transform; the first four Hermite functions.
 2. **What does summing over the integers connect?** 5 atoms.
-   - *Needs, traced:* [Can a function hide from all waves?](#fourier-series) · [How is a function recovered from its transform?](#fourier-transform)
+   - *Answer:* The line and the circle, and with them a function and its transform: $\sum f(n)=\sum\hat f(k)$. For if one adds up all shifts of $f$ by whole numbers, one gets a function on the circle, and its shares are the values of $\hat f$ at the whole numbers. So a sum that converges slowly becomes one that converges very fast. The same thought, read from the other side, says when the values at the whole numbers determine a function on the line: when it contains no frequencies above one half.
+   - *Opening:* Add up $e^{-\pi n^2/100}$ over all whole numbers $n$, positive and negative. About twenty terms are of a size that one notices. The sum is $10$. Not exactly: but the first $135$ digits after the point are all $0$. Such a thing is no accident. What is the reason?
+   - *Afterwards the reader can* derive the summation formula by making a function periodic
+   - *Afterwards the reader can* choose a function so that the formula speeds up a sum or finds its value
+   - *Afterwards the reader can* explain why the sum in the opening is so near to $10$, and give the error
+   - *Afterwards the reader can* say which frequencies cannot be told apart by values at the whole numbers
+   - *Afterwards the reader can* rebuild a function from its samples, and say when this is allowed
+   - *Needs* [How is a function recovered from its transform?](#fourier-transform): The transform, its rules, and the bell.
+   - *Needs* [What do the shares know about smoothness?](#fourier-series): Shares with a finite sum give the function back at every point.
+   - *Helped by* [What is the length of a vector if a subspace counts as zero?](#operators): From the line to the circle one passes by counting whole numbers as nothing.
+   - *Leads to* [What is the same in every Fourier transform?](#fourier-transform): A group, a subgroup, and the characters that are $1$ on it.
+   - *Leads to* [Why has the zeta function a symmetry?](#continuation): The symmetry of $\theta$ becomes the symmetry of the zeta function.
+   - *Leads to* [How many lattice points are there?](geometry.md#lattice-points): The same formula counts points of a lattice.
+   - *Leads to* [In how many ways?](numbers.md#sums-squares): The square of $\theta$ counts the ways to write a number as a sum of two squares.
+   - *For the writer:* The error in the opening: the sum is $10\sum_ke^{-100\pi k^2}$, so it exceeds $10$ by about $20e^{-100\pi}\approx7\cdot10^{-136}$. The wrong turn: a smooth function is surely determined by its values at the whole numbers, if one only asks that it is made of finitely many waves. But $\sin\pi x$ is $0$ at all of them, and $e^{2\pi ix}$ is $1$ like the constant. This is the wheel that seems to stand still in a film. For the sampling theorem let $\hat f$ be continuous and $0$ outside a smaller interval, so that the page needs no measure; the atom has the general form. Why music is sampled a little faster than twice the highest frequency: at exactly this rate small errors can add up without bound (atom on oversampling); state it and link. Problem: $\sum\frac1{n^2+a^2}=\frac\pi a\coth\pi a$ from the pair $e^{-2\pi a|x|}$; say which of the conditions of the formula must be checked again, since this is no Schwartz function. Pictures: a bell and its shifts adding up to an almost constant function; two waves through the same points.
 3. **What is the same in every Fourier transform?** *(bridge)* 9 atoms.
+   - *Answer:* There is a commutative group $G$ with a way to average or to add over it. The waves are the homomorphisms from $G$ to the circle. They form a group again, the dual one. A function on $G$ becomes a function on the dual group, a shift becomes a factor, a convolution a product, and the sum of squares stays. The dual of a finite group is again finite, that of the circle is $\mathbb Z$, and that of the line is the line. A subgroup of $G$ belongs to the waves that are $1$ on it, and summing over the one is summing over the other: this is Poisson's formula, for $\mathbb Z$ in $\mathbb R$ as well as for a subgroup of a finite group.
+   - *Opening:* Three formulas. One is for a list of $n$ numbers, one for a function on a circle, one for a function on the line. In the first one adds and divides by $n$, in the second one integrates and gets a list, in the third one integrates and gets a function on the line. They were found for clocks, for heat and for light. Cover the names and the signs of summation: it is one formula. What must a thing have, so that this formula makes sense for it?
+   - *Afterwards the reader can* find the waves of a given commutative group from the condition alone
+   - *Afterwards the reader can* translate a statement between the three cases, and say which part needs a new proof
+   - *Afterwards the reader can* find the subgroup of waves that belongs to a subgroup
+   - *Afterwards the reader can* derive the summation formula for a finite group in two lines, and see the one on the line in it
+   - *Afterwards the reader can* say what replaces the waves if the group is not commutative
+   - *Needs* [What does summing over the integers connect?](#fourier-transform): The summation formula on the line.
+   - *Needs* [How much of each wave is in a function?](#fourier-series): The waves are what every shift only multiplies.
+   - *Needs* [How many characters has a finite abelian group?](groups.md#duality-ab): The characters of a finite commutative group.
+   - *Helped by* [What are the orthogonality relations for?](groups.md#duality-ab): Characters are perpendicular to each other.
+   - *Helped by* [What are the characters of the adeles?](numbers.md#adeles): A group that contains the rational numbers as $\mathbb R$ contains $\mathbb Z$.
+   - *Leads to* [Why does the double dual give the group back?](groups.md#duality-ab): A group is the dual of its dual, and four times back to the function is a shadow of this.
+   - *Leads to* [What are the characters of the adeles?](numbers.md#adeles): The same formula for the rational numbers in the adeles.
+   - *Leads to* [Why are characters orthogonal?](groups.md#characters): Without commutativity the waves are matrices, and only their traces remain functions.
+   - *Leads to* [What happens on a finite group?](#uncertainty): What is concentrated on few points is spread over many waves.
    - Joins: [What do its maps to the circle know about an abelian group?](groups.md#duality-ab) · [Of which pure waves is a function made?](#fourier-series) · [What is gained by looking at all places at once?](numbers.md#adeles)
+   - *For the writer:* A table with four rows grows during the page: finite group, circle, whole numbers, line. Each column is a question: what are the waves, how does one add, how does one come back, what is the sum of squares. The reader fills the third row alone: the waves on $\mathbb Z$ are the points of the circle. The wrong turn: so everything can be proved once and for all from the finite case. The algebra can, the convergence cannot: on the circle continuous functions may have partial sums that run away, and on the line the way back needs an integral that converges. The adeles and the theorem of Peter and Weyl are stated with links and not explained. Say that $\hat G$ is defined with *continuous* homomorphisms, and that on the line there are others. Problem: for the subgroup of the multiples of $d$ in $\mathbb Z/n$ write out Poisson's formula, and find the lists that are $1$ on a subgroup and $0$ elsewhere, up to a factor, as their own transforms. Pictures: the table; a subgroup of a clock and the waves that are $1$ on it.
 
 <a id="uncertainty"></a>
 

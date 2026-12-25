@@ -1,0 +1,127 @@
+title: What a hole leaves behind
+question: What does an integral round a loop pick up?
+answer: >-
+  Only what sits in the holes. If a function is holomorphic but for some points, the integral round a loop is $2\pi i$ times a sum with one number for each hole, multiplied by how often the loop runs round it. This number is a single coefficient, the one of $\frac1{z-a}$; every other power has an antiderivative and costs nothing. So integrals can be computed without integrating. And because the way round a hole is counted in whole numbers, integrals can count: zeros, turns, and even dimensions.
+belongs: >-
+  A reading belongs if a loop and a point that it surrounds are essential. What a holomorphic function is, and what a circle knows about its inside, is taken from *What is forced by one complex derivative?* How far a function can be continued, and what happens if one comes back with another value, belongs to *How far can a function be continued beyond its power series?*
+readings:
+  - id: what-happens-near-hole
+    question: What happens near a hole?
+    role: spine
+    answer: >-
+      One of three things. If the function is bounded near the hole, there was no hole: one value makes it holomorphic. If $(z-a)^kf(z)$ is bounded for some $k$, the function is a sum of finitely many negative powers and a holomorphic function, and its size tends to infinity or stays bounded. Otherwise it comes near every number, on every small disc round the hole. In the second case a round trip costs $2\pi i$ times the coefficient of $\frac1{z-a}$, and nothing else.
+    opening: >-
+      The function $\sin\frac1x$ stays between $-1$ and $1$. Yet no value at $0$ makes it continuous. On the line a bounded function can have a hole that cannot be mended. In the plane this never happens to a holomorphic function. And $\sin\frac1z$? It is holomorphic for $z\ne0$, and it is bounded on the line.
+    able:
+      - decide which of the three cases holds
+      - mend a bounded function with a square
+      - find the residue at a pole, simple or not
+      - compute the integral round a disc with several poles
+      - explain why only one coefficient counts
+    needs:
+      holomorphic/how-rigid-such-function: A zero has a whole order, and one can divide by $(z-a)^m$.
+      holomorphic/when-does-a-round-trip-cost-nothing: With an antiderivative only the ends count.
+      holomorphic/what-circle-know-about-inside: The function $\frac1{z-a}$ costs $2\pi i$.
+    atoms: [ana.complex.removable, ana.complex.residue]
+    shows:
+      proofs: [ana.complex.removable.proof, ana.complex.residue.proof]
+      examples: [ana.complex.eg-residue]
+    leads:
+      residues/how-integral-count-zeros: The quotient $\frac{f'}f$ has a pole at each zero, and its residue is a whole number.
+      generating/what-recursion-as-function: The pole nearest to $0$ tells how fast a counting sequence grows.
+      irrational/what-about-e-pi: Integrals that pick up whole numbers are a tool for such proofs (a likeness only).
+    note: >-
+      The proof of the first case is the best of the page: $h(z)=(z-a)^2f(z)$ with $h(a)=0$ has the slope $0$ at $a$, so its power series begins with the square, and one divides. One multiplication makes the function tame, and the theorem on power series does the rest. The wrong turn: $\sin\frac1z$ is bounded on the line, so it is bounded near $0$. On the imaginary axis it grows like $\frac12e^{1/|y|}$. So the direction from which one comes decides, and by the third case it comes near every number. For the third case: if $f$ keeps away from $c$, then $\frac1{f-c}$ is bounded and can be mended. The residue theorem is proved for a disc by taking
+      the negative powers away. First example: $\int_0^{2\pi}\frac{dt}{2+\cos t}=\frac{2\pi}{\sqrt3}$. Problem: the average of $\frac1{2+\cos t}$ over the $n$-th roots of unity, compared with the integral. Pictures: $|f|$ near the three kinds of hole, by level curves; a disc with three holes and small circles round them.
+
+  - id: how-integral-count-zeros
+    question: How does an integral count zeros?
+    role: spine
+    answer: >-
+      Walk once round the edge of a disc and watch the value $f(z)$. It runs round $0$ as often as $f$ has zeros in the disc, each counted with its order. The integral of $\frac{f'}f$, divided by $2\pi i$, counts these turns. So the number of zeros can only change if a zero crosses the edge. If $g$ is smaller than $f$ all along the edge, $f$ and $f+g$ have equally many zeros inside.
+    opening: >-
+      Somebody walks round a lamp post in the park, with a dog on a leash. The leash is always shorter than the distance from the walker to the post. At the end both are back where they began. The walker went round the post three times. How often did the dog go round? And what has this to do with the five roots of $z^5+3z+1$, of which exactly one is less than $1$ away from $0$?
+    able:
+      - count the zeros in a disc by the turns of the values on its edge
+      - find how many roots of a polynomial lie in a given disc or ring
+      - choose the part of the function that wins on the edge
+      - show that zeros move little if the function changes little
+      - explain why a whole number that changes continuously does not change
+    needs:
+      residues/what-happens-near-hole: The integral picks up the residues.
+      holomorphic/how-rigid-such-function: A zero has a whole order.
+      line-gaps/how-many-ways-can-one: A continuous function with whole values on an interval is constant.
+    helps:
+      loops-first/how-one-measure-angle-along: The angle along a path.
+    atoms: [ana.complex.argument, ana.complex.rouche, ana.conformal.hurwitz]
+    shows:
+      proofs: [ana.complex.argument.proof, ana.complex.rouche.proof, ana.conformal.hurwitz.proof]
+    leads:
+      residues/why-integral-only-whole-numbers: Where else does an integral give only whole numbers?
+      zeros/how-many-zeros-can-bounded: How the number of zeros in growing discs is bound to the growth of the function.
+      invariant/what-eigenvalue-depend-on: The eigenvalues of a matrix move only a little if the entries do, because roots do.
+      conformal/why-can-every-simply-connected: A limit of injective functions is injective or constant.
+    note: >-
+      The dog is the theorem of Rouché: the walker is $f(z)$, the dog $f(z)+g(z)$, the post $0$. Solve it first without integrals, by looking from the walker, and then prove it with the integral. The wrong turn: compare the sizes at the centre, or at one point of the edge. It must hold along the whole edge; $f=1$ and $g=-z^2\cdot4$ show what happens otherwise. On $|z|=1$ use $3z$, on $|z|=2$ use $z^5$ (problem x.ana.complex.zeros-in-discs). The fundamental theorem of algebra falls out in one line, with the number of roots. Hurwitz: zeros of a limit come from zeros; on the line this is false: $x^2+\frac1n$ has no zero and its limit has one.
+      Pictures: the path of the values for a function with three zeros in the disc; walker, dog and post.
+
+  - id: which-definite-integrals-fall-residues
+    question: Which definite integrals fall to residues?
+    role: tangent
+    answer: >-
+      Those for which the line, or the piece of it, can be closed to a loop at little cost. The large arc must contribute nothing in the end, or a known multiple of what one looks for. So the art is to choose the function and the way. Then the value is read off from finitely many points that the line does not even contain. In the same way a sum over all whole numbers is an integral round a large circle, with a function that has a pole at each of them.
+    opening: >-
+      The area under $\frac1{1+x^4}$ over the whole line is $\frac\pi{\sqrt2}$. To find it one may look for an antiderivative, and it is long. Or one looks at the two points $\frac{1+i}{\sqrt2}$ and $\frac{-1+i}{\sqrt2}$, which lie beside the line, and adds two numbers. How can a point that is not on the line know the area?
+    able:
+      - close a line by a half circle, and estimate the arc
+      - choose an exponential that is small in the upper half plane
+      - use a sector on whose second edge the function returns
+      - sum a series over the whole numbers with a cotangent
+      - notice an impossible result by a rough estimate
+    needs:
+      residues/what-happens-near-hole: Residues at poles.
+      riemann-integral/what-can-calculated: Integrals over the whole line as limits.
+    helps:
+      riemann-integral/how-sum-compared-with-integral: A rough size for an integral before one computes it.
+    atoms: [ana.complex.residue-paths, ana.gamma.reflection]
+    shows:
+      proofs: [ana.complex.residue-paths.proof]
+      examples: [ana.complex.eg-line-integral, ana.complex.eg-fourier-integral, ana.complex.eg-integer-sum, ana.complex.eg-keyhole]
+    leads:
+      fourier-transform/how-function-recovered-from-transform: The integral of $\frac{e^{itx}}{1+x^2}$ is the transform of a function, and it falls like $e^{-|t|}$ because the poles are at the distance $1$ from the line.
+      continuation/what-gamma-function: The integral over a sector becomes $\Gamma(x)\Gamma(1-x)=\frac\pi{\sin\pi x}$.
+      fourier-converge/what-partial-sum-see: The same sums over whole numbers, found from a Fourier series.
+    note: >-
+      The wrong turn: for $\int\frac{\cos x}{1+x^2}dx$ take $\frac{\cos z}{1+z^2}$ and the half circle. The residue at $i$ gives $\pi\cosh1\approx4.85$. But $|\cos x|\le1$, so the integral is at most $\int\frac{dx}{1+x^2}=\pi$. The arc does not disappear, because $\cos z$ grows like $\frac12e^{|\operatorname{Im}z|}$. With $e^{iz}$ one finds $\frac\pi e\approx1.16$. Give the reader the rough estimate first, so that the mistake is noticed. The keyhole is one paragraph with a link. Problem: $\int_0^\infty\frac{dx}{1+x^n}=\frac{\pi/n}{\sin(\pi/n)}$ by a sector (x.ana.complex.wedge), and what it tends to for
+      $n\to\infty$. Pictures: the half circle with the two points; the sector.
+
+  - id: why-integral-only-whole-numbers
+    question: How can an integral take only whole numbers as values?
+    role: bridge
+    joins: [loops-first, cohomology, compact-operators]
+    answer: >-
+      Because it measures how far one has gone on a circle, and at the end one is back where one began. Going round in the plane without $0$, the angle grows continuously, and the total is a whole number of turns. The integral of $\frac{dz}{2\pi iz}$ finds it. It does not change if the loop is bent, for a whole number cannot change a little. Up to antiderivatives there is no other such integral in the plane without a point. And the same number appears far away: as the dimension that an operator on functions on the circle gains or loses.
+    opening: >-
+      An integral is a sum of very many very small numbers. It can have any value at all. Now take a closed wire in the plane that does not touch the point $0$, bent in any way, and integrate $\frac{x\,dy-y\,dx}{2\pi(x^2+y^2)}$ along it. The result is $0$, or $1$, or $-1$, or $2$. It is never $\frac12$. What rounds it?
+    able:
+      - compute a winding number by an integral, by a lift of the angle and by counting crossings of a ray
+      - prove that the integral is whole
+      - explain why it does not change under small changes
+      - say in which sense the angular form is the only one
+      - recognise the winding number in the index of an operator
+    needs:
+      residues/how-integral-count-zeros: The number of zeros as an integral.
+      loops-first/how-one-measure-angle-along: The angle can be followed along a path, and loops on a circle are counted by whole numbers.
+    helps:
+      compact-operators/what-index-count: The index of an operator.
+      cohomology/what-can-integrals-differential-forms: What integrals of forms measure.
+    atoms: [top.loops.circle, top.loops.winding, ana.forms.winding, ana.complex.argument, ana.complex.residue-paths, ana.fredholm.toeplitz]
+    shows:
+      proofs: [ana.complex.residue-paths.proof, ana.forms.winding.proof, ana.fredholm.toeplitz.proof]
+    leads:
+      degree/how-often-map-cover-sphere: The same count for maps of spheres.
+      cohomology/what-can-integrals-differential-forms: One hole, one form up to antiderivatives.
+      compact-operators/what-index-count: Two dimensions, neither of which is stable, and a difference that is.
+    note: >-
+      Three proofs that it is whole: the function $(\gamma-a)e^{-\phi}$ has the slope $0$, so $e^{\phi}$ returns to $1$; the angle can be lifted, and both ends lie over the same point; for a circle and a function on the disc it counts zeros. Say what each of them uses. That the first two give the same number is one line. The wrong turn: a form without local cost has no cost at all; the angular form is closed. The bridge to operators: on the span of $1,z,z^2,\dots$ multiplication by $z^n$ followed by the projection loses $n$ dimensions; for a function without zeros one bends it to $z^n$ and nothing changes on the way. State this
+      with a link and prove only the case $z^n$. Pictures: a bent loop with the ray and its crossings; the lifted angle as a graph.

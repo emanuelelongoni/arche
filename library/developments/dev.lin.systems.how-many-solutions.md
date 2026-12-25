@@ -16,7 +16,11 @@ Here are three equations for three unknown numbers.
 
 $$x + y + z = 3, \qquad y - z = 0, \qquad x + 2y = 3 .$$
 
-::check check-01
+:::pause
+Choose $z = 0$, then $z = 1$, then $z = 2$. Which solutions $(x, y, z)$ do you find?
++++
+The second equation says $y = z$, and then the first gives $x = 3 - 2z$. So one finds $(3, 0, 0)$, $(1, 1, 1)$ and $(-1, 2, 2)$. The third equation holds as well, since $(3 - 2z) + 2z = 3$.
+:::
 
 There is a solution for every value of $z$, and one goes from each to the next by $(-2, 1, 1)$. How is it possible that three equations leave so much freedom? Add the first two. You get $x + 2y = 3$, and that is the third. It tells us nothing new.
 
@@ -33,6 +37,10 @@ We changed only a right side, and went from infinitely many solutions to none. I
 No. We shall see that the right side decides whether there are solutions. How many there are, if there are any, it does not decide.
 :::
 
+:::write guess short | A guess
+We have met a system with infinitely many solutions and one with none. Which numbers of solutions can a system of linear equations with rational coefficients have? Can it have exactly two? Give a reason if you see one.
+:::
+
 ## Subtract two solutions
 
 Let $K$ be a field, for instance the rational numbers. [A system][^system] of $m$ equations for $n$ unknowns is one equation $Av = b$. Here $A$ is a matrix with $m$ rows and $n$ columns, $b$ is the column of the right sides, and the column $v$ is wanted.
@@ -47,7 +55,12 @@ Let $Av_0 = b$. Then the solutions of $Av = b$ are exactly the columns $v_0 + k$
 
 A system therefore has no solution, or as many as $N$ has elements. The set $N$ does not depend on $b$.
 
-::check check-02
+:::note
+![shift]
+The solutions of $x - 2y = 0$ are a line $N$ through $0$. The solutions of $x - 2y = 3$ are the same line, moved by one of them, $v$.
+:::
+
+::drills one-solution
 
 ## Can there be exactly two?
 
@@ -59,9 +72,20 @@ Let $u \neq v$ be solutions of one system over $K$. Then $u + t(v - u)$ is a sol
 
 Over the rational numbers there are infinitely many $t$. So a system there has no solution, or one, or infinitely many. Exactly two is impossible.
 
-But there are finite fields. If $p$ is a prime number, the remainders modulo $p$ form [a field with $p$ elements](/atom/ring.residues.prime-field), written $\mathbb{F}_p$. Over $\mathbb{F}_p$ there are only $p$ numbers $t$.
+:::recall guess
+Did you exclude two? What was your reason, and where does it use that the numbers are rational?
+:::
 
-::check check-03
+But there are finite fields. If $p$ is a prime number, the remainders modulo $p$ form [a field with $p$ elements](/atom/ring.residues.prime-field), written $\mathbb{F}_p$. Over $\mathbb{F}_p$ there are only $p$ numbers $t$, and so [a line has only $p$ points][^line].
+
+[^line]: ![line]
+  All pairs $(x, y)$ over $\mathbb{F}_5$. The five green ones solve $x + 2y = 1$.
+
+:::pause
+Take the equations $x + y + z = 0$, $\ y - z = 1$, $\ x + 2y = 1$ over $\mathbb{F}_p$. How many solutions are there?
++++
+There are $p$. The third equation is the sum of the first two. The second gives $y = z + 1$, and then the first gives $x = -2z - 1$. So there is one solution for each $z$ in $\mathbb{F}_p$. For $p = 2$ they are $(1, 1, 0)$ and $(1, 0, 1)$.
+:::
 
 So exactly two is possible after all. It happens where a line has only two points.
 
@@ -113,7 +137,7 @@ Let $R$ be a reduced matrix with $n$ columns, whose first $s$ rows are nonzero a
 - In that case the $n - s$ free unknowns can be chosen in any way, and each choice gives exactly one solution.
 :::
 
-::check check-04
+::drills read-off
 
 ## What the number of pivots means
 
@@ -133,7 +157,7 @@ In particular $r$ is at most the number of rows and at most the number of column
 
 This comes from two counts of $\dim N$. It is the number of free unknowns, which is $n$ minus the number of pivots. And it is $n - r$, because [the dimensions of $N$ and of the image add up to $n$](/atom/grp.linear.rank-nullity).
 
-::check check-05
+::drills rank
 
 If there are more unknowns than equations, then $r \le m < n$, and at least one unknown is free. So $Av = 0$ has a solution other than $0$.
 
@@ -150,13 +174,13 @@ Let $K$ have $q$ elements, and let $A$ have $m$ rows, $n$ columns and rank $r$. 
 [^sort]: ![piles]
   The three equations over $\mathbb{F}_2$. Below are the eight right sides $b_1 b_2 b_3$, and above each its solutions. Four are reached, by two columns each.
 
-::check check-06
-
 :::pause
 Take any matrix over a field with $q$ elements, and choose the right side at random. How many solutions are there on average?
 +++
 Each of the $q^n$ columns $v$ solves exactly one system, the one with the right side $Av$. So [the average is $q^n / q^m = q^{n-m}$](/atom/lin.systems.average-solutions), whatever the matrix is. With as many equations as unknowns it is $1$.
 :::
+
+::drills count
 
 ## How to show that there is no solution
 
@@ -174,7 +198,7 @@ If there is such a row, divide it by the number $\ell b$: now the equations add 
 
 [^record]: In $R = PA$ each row of $R$ is a combination of the rows of $A$. Its coefficients stand in the same row of $P$.
 
-::check check-07
+::drills contradiction
 
 ## As many equations as unknowns
 
@@ -186,7 +210,7 @@ The system $x + y = 0$, $x + y = 1$ has no solution. The system $x + y = 0$, $x 
 
 But something is true.
 
-::check check-08
+::drills square
 
 Everything depends on the rank. The set $N$ is $\lbrace 0 \rbrace$ exactly when $n - r = 0$. And the image is all of $K^n$ exactly when its dimension $r$ is $n$. With $n$ equations for $n$ unknowns, therefore, two things happen together or not at all: every right side has a solution, and none has a second one.
 
@@ -201,6 +225,20 @@ Division came in when we made a pivot equal to $1$. Modulo $12$ one cannot divid
 - Ask two questions, one after the other: is there a solution, and what may be added to it?
 - Count pivots, not equations.
 - To show that there is no solution, look for a combination of the equations that says $0 = 1$.
+
+:::write whole-proof proof | Two counts, with nothing in front of you
+Let $A$ be a matrix with $m$ rows and $n$ columns over a field $K$, and let $N$ be the set of all $k$ with $Ak = 0$.
+
+(a) Let $v_0$ be a solution of $Av = b$. Prove that the solutions of $Av = b$ are exactly the columns $v_0 + k$ with $k$ in $N$.
+
+(b) Let $K$ have $q$ elements. Prove that the average number of solutions of $Av = b$, taken over all $b$ in $K^m$, is $q^{n-m}$.
++++ hint
+In (a) subtract two solutions. In (b) do not ask how many solutions one $b$ has. Ask how many $b$ belong to one $v$.
++++
+(a) If $k$ is in $N$, then $A(v_0 + k) = Av_0 + Ak = b + 0 = b$. Conversely, let $Av = b$ and put $k = v - v_0$. Then $Ak = b - b = 0$, so $k$ is in $N$, and $v = v_0 + k$.
+
+(b) Each of the $q^n$ columns $v$ in $K^n$ solves exactly one of the systems, the one with the right side $b = Av$. So all systems together have $q^n$ solutions. There are $q^m$ right sides. So the average is $q^n / q^m = q^{n-m}$.
+:::
 
 ## Problems
 

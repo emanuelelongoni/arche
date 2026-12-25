@@ -42,11 +42,22 @@ The point is that one always subtracts rows that are already finished, that is, 
 An *LU factorisation* of a square matrix $A$ over a field is an equation $A = LU$. Here $L$ and $U$ are square of the same size, $L$ has ones on the diagonal and zeros above it, and $U$ has zeros below the diagonal.
 :::
 
+The three shapes that we shall meet are [these][^shapes].
+
+[^shapes]: ![shapes]
+  Only the shaded fields and the dots may hold any numbers, and the empty ones hold $0$. The diagonal matrix $D$ comes in later, and there $U$ too has ones on the diagonal.
+
 Now to the thousand right sides. Instead of $LUv = b$ solve first $Lw = b$ and then $Uv = w$. For $b = (4, 10, 24)$ the first system gives from top to bottom $w_1 = 4$, $w_2 = 10 - 2 \cdot 4 = 2$ and $w_3 = 24 - 4 \cdot 4 - 3 \cdot 2 = 2$. The second gives from bottom to top $v_3 = 1$, $v_2 = 1$, $v_1 = 1$.
+
+::drills multipliers
 
 With $n$ equations for $n$ unknowns the two triangular systems together take $n^2$ multiplications and divisions. The elimination takes about $\frac13 n^3$. For $n = 1000$ that is more than three hundred times as much, and it is done only once.
 
 ## Where it breaks down
+
+:::write guess short | A guess
+Can every invertible matrix be written as $LU$ in this way? If not, what could go wrong, and could one see it in the matrix before one begins?
+:::
 
 :::atom lin.pivot.blocked | An invertible matrix without factors
 The matrix $W = \begin{pmatrix} 0 & 1 \\ 1 & 0 \end{pmatrix}$ has no LU factorisation, over any field.
@@ -84,11 +95,17 @@ Conversely, let all $\Delta_k$ be different from $0$, and suppose that the first
 That there is only one pair $L$, $U$ will follow below, from three factors.
 :::
 
+:::recall guess
+What did you expect to go wrong? Would your test have noticed a zero that turns up only at the second step?
+:::
+
 :::pause
 For which $t$ does the matrix with the rows $(1, 2, 1)$, $(2, t, 3)$, $(1, 1, 1)$ have an LU factorisation? Its determinant is $1$ for every $t$.
 +++
 The minors are $1$, $t - 4$ and $1$. So it has one for all $t$ except $4$.
 :::
+
+::drills corner-blocks
 
 ## Exchange rows
 
@@ -126,6 +143,8 @@ Adding a multiple of one row to another leaves the determinant as it is. Exchang
 $$\det A = \pm \, u_{11} u_{22} \cdots u_{nn} ,$$
 
 with $+$ for an even number of exchanges and $-$ for an odd number. In the example with $t = 4$ there was one exchange, and $-(1 \cdot (-1) \cdot 1) = 1$.
+
+::drills exchanges
 
 ## Three factors
 
@@ -165,6 +184,8 @@ Let $A = LDU$ be such a factorisation of an $n$ by $n$ matrix, and let $d_1, \ld
 
 If $d_1, \ldots, d_{n-1}$ are not $0$, the proof above still works, because an entry off the diagonal always meets one of these. If $d_k = 0$ for some $k < n$, then row $k$ of $DU$ is zero. So it does not matter how often it is added to row $k + 1$, and $L$ can be changed there. For the last row there is no row below, and so $d_n$ does no harm.
 
+::drills how-many-ways
+
 ## With additions alone
 
 So far we have added multiples of higher rows to lower ones, and exchanged rows. Now allow adding a multiple of any row to any other row, and nothing else. How far does one get? The determinant cannot change. It turns out that this is the only limit.
@@ -181,12 +202,31 @@ $$(r, s) \to (r + s, s) \to (r + s, -r) \to (s, -r) .$$
 
 The rows are exchanged, and one of them has got a minus sign. It must, because the determinant has not changed.
 
+:::note
+![shears]
+The four stages for two rows in the plane. The black arrow is the first row and the red one the second. Each step moves the tip of one arrow parallel to the other arrow, so the area of the parallelogram stays the same.
+:::
+
+::drills additions
+
 ## What to take with you
 
 - If you do the same computation again and again, separate what is always the same from what changes, and keep a record of the first part.
 - Look for a quantity that the steps do not change. Here the determinants of the corner blocks tell in advance where the elimination will stop.
 - To show that factors are unique, bring them to different sides, and use that one matrix then has two shapes.
 - When a pivot is $0$, the matrix may still be a good one. Try the rows in another order.
+
+:::write whole-proof proof | Only one way, with nothing in front of you
+Let $A$ be an invertible matrix over a field, and let $A = LU = L'U'$. Here $L$ and $L'$ are lower triangular with ones on the diagonal, and $U$ and $U'$ are upper triangular. Prove that $L = L'$ and $U = U'$. You may use that products and inverses of triangular matrices of one kind are again of this kind, and that ones on the diagonal remain ones.
++++ hint
+Bring the lower triangular matrices to one side and the upper triangular ones to the other. Why may one do this?
++++
+The determinant of a triangular matrix is the product of its diagonal entries. So $L$ and $L'$ are invertible. Since $A$ is invertible, so are $U = L^{-1}A$ and $U' = L'^{-1}A$. From $LU = L'U'$ we get
+
+$$L'^{-1}L = U'U^{-1} .$$
+
+The left side is lower triangular with ones on the diagonal. The right side is upper triangular. So this matrix has zeros below and above the diagonal, and ones on it. It is the identity matrix. So $L = L'$ and $U = U'$.
+:::
 
 ## Problems
 

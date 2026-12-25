@@ -22,6 +22,10 @@ These are six linear equations for nine unknown numbers, so there seems to be pl
 
 We were lucky to see it. In a system of a hundred equations nobody sees such a thing. If the system has no solution, must there always be a contradiction that one can show?
 
+:::write guess short | A guess
+What do you expect? Suppose that a system of linear equations over the rational numbers has no solution. Can one always multiply the equations by suitable numbers and add them up, so that the result is $0 = 1$? Or can a system fail for another reason?
+:::
+
 ## What a contradiction looks like
 
 Write the system as $Av = b$. The matrix $A$ has $m$ rows and $n$ columns, with entries in a field $K$. To combine the equations, choose a number $y_i$ for each of them. Multiply the $i$-th equation by $y_i$, and add. If $y$ is the row $(y_1, \ldots, y_m)$, then the left sides give $yA$, applied to $v$, and the right sides give the number $yb$.
@@ -42,6 +46,8 @@ Keep the table, but let the last column have the sum $18$. Which combinations $y
 +++
 Let $y$ take the rows $p_1, p_2, p_3$ times and the columns $q_1, q_2, q_3$ times. The unknown in row $i$ and column $j$ is then counted $p_i + q_j$ times. This is $0$ for all $i$ and $j$ only if all $p_i$ are one number $p$ and all $q_j$ are $-p$. So up to a factor there is only one combination to test, rows minus columns. It gives $45 - 45 = 0$. So there is such a table, and we know this without having found one.
 :::
+
+::drills combine
 
 ## First proof: let elimination look for it
 
@@ -76,6 +82,12 @@ In this case let $y$ be that row of $P$. Then $yA$ is the zero row of $R$, and $
 
 This proof gives more than was asked. One does not have to test every $y$ with $yA = 0$. It is enough to test the rows of $P$ that stand beside the zero rows of $R$. If $A$ has rank $r$, there are $m - r$ of them, and they serve for every right side $b$.
 
+:::recall guess
+If you expected another reason, where would it have to show in the reduced matrix?
+:::
+
+::drills record
+
 ## Second proof: separate a point from a space
 
 Now forget the equations and look at the right sides. The columns $Av$ that are reached form a subspace $U$ of $K^m$, the image of $A$. A right side $b$ without a solution is [a point outside of $U$][^separate].
@@ -92,6 +104,8 @@ A linear function on columns is a row: $f(w) = yw$, where $y_i$ is the value of 
 :::
 
 In the small system $U$ consists of all $b$ with $b_3 = 2b_1 + b_2$, a plane. The row $(-2, -1, 1)$ is $0$ on this plane and nowhere else.
+
+::drills separate
 
 ## What does each proof give?
 
@@ -129,11 +143,15 @@ There is one value of the rank of $A$ for which every right side has a solution.
 The number $m$ of equations. The image is a subspace of $K^m$, and if it has dimension $m$, it is all of $K^m$. In terms of combinations: then $R$ has no zero row, so there is nothing to test.
 :::
 
+::drills two-ranks
+
 ## Why a field?
 
 The equation $2x = 1$ has no solution in the integers. Is there an integer combination that shows it? The only one with $2y = 0$ is $y = 0$, and this says $0 = 0$. So the theorem is false for integers.
 
 Both proofs show where division was used. The first makes each pivot equal to $1$. The second completes independent vectors to a basis, and among the integers the number $2$ is independent but cannot be completed to a basis. Take half of the equation instead: it says that $x = \frac12$. This is also a contradiction, but of another kind. An integer would be equal to a number that is not an integer.
+
+::drills larger-field
 
 ## What to take with you
 
@@ -141,6 +159,18 @@ Both proofs show where division was used. The first makes each pivot equal to $1
 - When you eliminate, write down what you do. The record is the proof.
 - Ask of a theorem that something exists whether its proof also finds it.
 - To separate a vector from a subspace, take a linear function that is $0$ on the subspace and not at the vector.
+
+:::write whole-proof proof | The only obstacle, with nothing in front of you
+Let $A$ be a matrix with $m$ rows over a field $K$, and let $b$ be in $K^m$. Prove that $Av = b$ has a solution exactly when every row $y$ with $yA = 0$ also satisfies $yb = 0$. Choose the proof that you like better. You may use that $PA$ is reduced for some invertible matrix $P$, or that independent vectors can be completed to a basis.
++++ hint
+One direction is a short calculation. For the other, suppose that there is no solution, and find a row $y$ with $yA = 0$ and $yb \neq 0$.
++++
+Let $Av = b$ and $yA = 0$. Then $yb = y(Av) = (yA)v = 0$.
+
+Conversely, suppose that $Av = b$ has no solution. Let $R = PA$ be reduced, with $P$ invertible. Then $Rv = Pb$ has no solution either, for a solution of it would also satisfy $Av = P^{-1}Rv = b$.
+
+If each zero row of $R$ had a $0$ beside it in $Pb$, there would be a solution: put $0$ for the unknowns without a pivot, and let each nonzero row give the value of its pivot unknown. So for some $i$ row $i$ of $R$ is zero, and the entry $c_i$ of $Pb$ is not. Let $y$ be row $i$ of $P$. Then $yA$ is row $i$ of $R$, which is zero, and $yb = c_i \neq 0$.
+:::
 
 ## Problems
 

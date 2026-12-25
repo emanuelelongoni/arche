@@ -1,0 +1,153 @@
+owner: dev.lin.systems.obstruction.no-solution
+piles:
+- name: combine
+  title: Find the combination
+  show: 1
+  place: after the table with the sum eighteen
+  note: '*Only the left sides matter at first.* Choose the numbers so that all unknowns cancel. After that there is no choice
+    left, and the right sides must be combined in the same way.'
+  items:
+  - id: dev.lin.systems.obstruction.no-solution/combine-three-equations
+    marks: {purpose: find-a-combination, capability: apply, about: [lin.systems.obstruction], needs: [], world: matrices,
+      load: 2, belief: 'If any two of the equations can be solved together, all three can.'}
+    form: numbers
+    question: Combine the three equations $x + y + z = 2$, $\ x - y = 1$, $\ 2x + z = 4$ so that all unknowns cancel. Take
+      the first equation once. Find these numbers.
+    rows:
+    - how often the second equation is taken
+    - how often the third equation is taken
+    - the number that then stands on the right
+    answer:
+    - 1
+    - -1
+    - -1
+    explanation: The unknown $y$ occurs in the first equation once and in the second with a minus sign. So the second is
+      taken once. The sum is $2x + z = 3$. Take away the third equation. On the left nothing remains, and on the right $2
+      + 1 - 4 = -1$. So the system has no solution.
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/NoSolution.lean
+      declaration: Arche.Drills.Items.NoSolution.combine_three_equations
+      scope: To be written.
+- name: record
+  title: How many tests
+  show: 1
+  place: after the first proof
+  note: '*Count the zero rows.* Each zero row of the reduced matrix gives one combination to be tested. How many there are
+    depends on the matrix, and not on the right side.'
+  items:
+  - id: dev.lin.systems.obstruction.no-solution/number-of-tests
+    marks: {purpose: count-the-conditions, capability: apply, about: [lin.systems.obstruction], needs: [], world: any, load: 1,
+      belief: There are as many conditions as equations.}
+    form: numbers
+    question: A matrix $A$ over a field is brought to reduced form. Each zero row of the reduced matrix gives one condition
+      on $b$, and $Av = b$ has a solution exactly when all these conditions hold. How many conditions are there?
+    rows:
+    - $5$ equations, $3$ unknowns, rank $2$
+    - $3$ equations, $5$ unknowns, rank $3$
+    - $4$ equations, $4$ unknowns, rank $3$
+    answer:
+    - 3
+    - 0
+    - 1
+    explanation: The number of nonzero rows is the rank, so the number of zero rows is the number of equations minus the
+      rank. This gives $5 - 2 = 3$, $3 - 3 = 0$ and $4 - 3 = 1$. In the second case every right side has a solution. The
+      number of unknowns plays no role.
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/NoSolution.lean
+      declaration: Arche.Drills.Items.NoSolution.number_of_tests
+      scope: To be written.
+- name: separate
+  title: A function that is zero on a space
+  show: 1
+  place: after the second proof
+  note: '*Test a basis.* A linear function is zero on a whole subspace as soon as it is zero on vectors that span it. At
+    the point outside it must not be zero.'
+  items:
+  - id: dev.lin.systems.obstruction.no-solution/separating-rows
+    marks: {purpose: separate-by-a-function, capability: apply, about: [lin.systems.obstruction], needs: [], world: plane
+        in space, load: 2, belief: It is enough that the function is not zero at the point outside.}
+    form: choice
+    many: true
+    question: In $\mathbb{Q}^3$ let $U$ be the space spanned by the columns with the entries $1, 1, 0$ and $0, 1, 1$, and
+      let $b$ be the column with the entries $1, 2, 3$. A row $y$ gives the function $w \mapsto yw$ on columns. Which rows
+      give a function that is $0$ on all of $U$, but not at $b$?
+    options:
+    - $(1, -1, 1)$
+    - $(1, -1, 0)$
+    - $(2, -2, 2)$
+    - $(0, 0, 0)$
+    - $(1, 1, -1)$
+    notes:
+    - ''
+    - What is its value at the second column?
+    - ''
+    - What is its value at $b$?
+    - What is its value at the first column?
+    answer:
+    - 0
+    - 2
+    explanation: The function of $y = (y_1, y_2, y_3)$ is $0$ on $U$ exactly when $y_1 + y_2 = 0$ and $y_2 + y_3 = 0$. So
+      $y$ is a multiple of $(1, -1, 1)$. At $b$ the row $(1, -1, 1)$ has the value $1 - 2 + 3 = 2$, and $(2, -2, 2)$ has
+      the value $4$. So $b$ does not lie in $U$. The zero row is $0$ everywhere and separates nothing.
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/NoSolution.lean
+      declaration: Arche.Drills.Items.NoSolution.separating_rows
+      scope: To be written.
+- name: two-ranks
+  title: Two ranks and the unknowns
+  show: 1
+  place: after the value of the rank that suffices
+  note: '*Compare twice.* First compare the two ranks with each other. Then compare the rank with the number of unknowns.
+    The first tells whether there is a solution, and the second how many there are.'
+  items:
+  - id: dev.lin.systems.obstruction.no-solution/exactly-one
+    marks: {purpose: ranks-and-solutions, capability: recognise, about: [lin.systems.rank-criterion], needs: [], world: any,
+      load: 2, belief: 'If the rank of $A$ is the number of unknowns, there is a solution.'}
+    form: choice
+    question: A system $Av = b$ over the rational numbers has $4$ equations and $3$ unknowns. Here $(A \mid b)$ is the matrix
+      $A$ with $b$ as a further column. In which case does the system have exactly one solution?
+    options:
+    - $A$ has rank $3$, and $(A \mid b)$ has rank $3$.
+    - $A$ has rank $3$, and $(A \mid b)$ has rank $4$.
+    - $A$ has rank $2$, and $(A \mid b)$ has rank $2$.
+    - $A$ has rank $2$, and $(A \mid b)$ has rank $3$.
+    notes:
+    - ''
+    - Is there a solution at all?
+    - How many unknowns are free?
+    - Is there a solution at all?
+    answer: 0
+    explanation: There is a solution exactly when both ranks are the same. This excludes the second and the last case. If
+      they are the same, the solutions form a space of dimension $3 - r$ moved to one solution, where $r$ is the rank of
+      $A$. For $r = 3$ there is only one. For $r = 2$ one unknown is free, and there are infinitely many.
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/NoSolution.lean
+      declaration: Arche.Drills.Items.NoSolution.exactly_one
+      scope: To be written.
+- name: larger-field
+  title: Look for more numbers
+  show: 1
+  place: at the end of the section on fields
+  note: '*Use the theorem twice.* A contradiction that has been found with some numbers remains a contradiction if more
+    numbers are allowed. What does this say about a system that can be solved with the larger supply?'
+  items:
+  - id: dev.lin.systems.obstruction.no-solution/real-and-rational
+    marks: {purpose: solutions-in-a-larger-field, capability: apply, about: [lin.systems.obstruction], needs: [], world: Q
+        and R, load: 2, belief: With more numbers more systems of linear equations can be solved.}
+    form: yesno
+    question: A system of linear equations has rational coefficients and rational right sides, and it has a solution in
+      real numbers. Must it have a solution in rational numbers?
+    answer: true
+    explanation: 'If there were no rational solution, some combination of the equations with rational factors would say
+      $0 = 1$. The same combination would contradict every real solution. For equations that are not linear this fails:
+      $x^2 = 2$ has a real solution and no rational one. And for integers in place of rational numbers it fails as well,
+      as $2x = 1$ shows.'
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/NoSolution.lean
+      declaration: Arche.Drills.Items.NoSolution.real_and_rational
+      scope: To be written.

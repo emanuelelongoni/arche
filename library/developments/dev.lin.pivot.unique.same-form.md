@@ -22,6 +22,10 @@ $$\begin{pmatrix} 1 & 0 & -1 \\ 0 & 1 & 2 \end{pmatrix} .$$
 
 Was that luck? There are infinitely many ways to go on, and nobody can try them all. If the end is always the same, it should be possible to describe it without the road. So let us look for something that no step changes, and then try to recover the reduced matrix from it.
 
+:::write guess short | A guess
+The rows change at each step. What stays the same? Name something that belongs to the matrix at the beginning and also to the matrix at the end.
+:::
+
 ## What do the steps not change?
 
 A step exchanges two rows, multiplies a row by a number other than $0$, or adds a multiple of one row to another. The rows change. But the new rows are combinations of the old ones, and since each step can be undone, the old rows are also combinations of the new ones.
@@ -36,6 +40,8 @@ Can you tell from the row space how many rows the matrix has?
 +++
 No. One can add a row of zeros, or repeat a row, and the space of combinations is the same. So we must compare matrices of one shape.
 :::
+
+::drills what-stays
 
 ## Find the pivots in the space
 
@@ -86,6 +92,12 @@ All further rows are zero in both matrices.
 
 Now go back to the two people. Their matrices have the same row space at every moment, so they must end with the same reduced matrix.
 
+:::recall guess
+Would the thing that you named also be enough to recover the reduced matrix?
+:::
+
+::drills from-the-space
+
 ## A second proof
 
 One can also compare the two matrices column by column.
@@ -112,6 +124,13 @@ Let $A$ and $B$ be matrices of the same shape with $m$ rows. Row operations can 
 
 For if $B = PA$, the rows of $B$ are combinations of the rows of $A$, and since $A = P^{-1}B$, also the other way round. So $A$ and $B$ have the same row space, and they can be brought to the same reduced matrix. Go down the road from $A$, and then back up the road from $B$.
 
+:::note
+![steps]
+The six invertible matrices with two rows over the field with two elements. A dark field is a $1$. A solid line adds one row to the other, a dashed line exchanges the rows. The shaded matrix is the reduced one, and every road can end there.
+:::
+
+::drills one-road
+
 If this is so, $A$ and $B$ are called *row equivalent*. To be row equivalent is an equivalence relation, so it sorts all matrices of one shape into classes. In each class one matrix stands out.
 
 :::atom ring.sets.row-representatives | One reduced matrix in each class
@@ -131,6 +150,8 @@ $$\begin{pmatrix} 1 & 2 & 3 \\ 2 & 4 & 7 \end{pmatrix}, \qquad \begin{pmatrix} 1
 Reduce them. The first two both end with the rows $(1, 2, 0)$ and $(0, 0, 1)$. The third ends with $(1, 0, 1)$ and $(0, 1, 1)$. So the first two can be turned into one another, and the third into neither of them. To get from the first to the second, reduce the first, and then go backwards along the road on which the second was reduced.
 :::
 
+::drills sort-matrices
+
 *Two matrices of the same shape and the same rank are row equivalent.* This is false. The matrices $(1 \;\; 0)$ and $(0 \;\; 1)$ have one row and rank $1$. Each of them is reduced, and they are different. Row operations see more than the rank.
 
 ## Which conditions were needed?
@@ -139,12 +160,24 @@ Suppose one stops earlier, as soon as each row begins further to the right than 
 
 The division by a pivot needs a field. Among the integers the matrix $(2)$ cannot be turned into $(1)$.
 
+::drills stop-early
+
 ## What to take with you
 
 - If a result seems not to depend on the way, look for something that no step changes, and describe the result by it.
 - A choice of *one* representative in each class turns the question "are these two equivalent?" into a computation: bring both to the chosen form and compare.
 - Ask what each condition in a definition is good for. The staircase fixes the pivot columns, and the lonely $1$ fixes the rows.
 - To prove that two things are equal, you may look at the first place where they differ.
+
+:::write whole-proof proof | One reduced matrix, with nothing in front of you
+Let $R$ and $S$ be reduced matrices of the same shape over a field, and suppose that the combinations of the rows of $R$ are the same vectors as the combinations of the rows of $S$. Prove that $R = S$.
++++ hint
+In which columns can a nonzero vector of this space have its first nonzero entry? What are the entries of a combination of the rows of $R$ in the pivot columns?
++++
+Let $R_1, \ldots, R_r$ be the nonzero rows of $R$, with the pivot columns $p_1 < \cdots < p_r$. Take a combination $c_1R_1 + \cdots + c_rR_r$ that is not zero, and let $i$ be the first index with $c_i \neq 0$. The rows below $R_i$ begin further to the right. So the combination begins in column $p_i$. And each row $R_i$ begins there itself. So the pivot columns are the places where nonzero vectors of the space begin. The same holds for $S$, so $R$ and $S$ have the same pivot columns, and the same number $r$ of nonzero rows.
+
+The pivot of $R_k$ is $1$ and is the only nonzero entry in its column. So $c_1R_1 + \cdots + c_rR_r$ has the entry $c_k$ in column $p_k$. Now $S_i$ is such a combination. In column $p_i$ it has a $1$, and in the other pivot columns a $0$. So $c_i = 1$, all other coefficients are $0$, and $S_i = R_i$. The other rows are zero in both matrices.
+:::
 
 ## Problems
 

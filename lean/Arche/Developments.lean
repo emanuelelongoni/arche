@@ -348,6 +348,15 @@ import Arche.Developments.CountableLists.Claim3
 import Arche.Developments.CountableLists.Claim4
 import Arche.Developments.CountableLists.Claim5
 import Arche.Developments.ProductsComplementHomomorphicSection.Claim1
+import Arche.Developments.OneFactorisation.Claim1
+import Arche.Developments.OneFactorisation.Claim2
+import Arche.Developments.OneFactorisation.Claim3
+import Arche.Developments.OneFactorisation.Claim4
+import Arche.Developments.OneFactorisation.Claim5
+import Arche.Developments.OneFactorisation.Claim6
+import Arche.Developments.OneFactorisation.Claim7
+import Arche.Developments.OneFactorisation.Claim8
+import Arche.Developments.OneFactorisation.Claim9
 import Arche.Developments.ThreePoints.Claim1
 import Arche.Developments.ThreePoints.Claim2
 import Arche.Developments.ThreePoints.Claim3

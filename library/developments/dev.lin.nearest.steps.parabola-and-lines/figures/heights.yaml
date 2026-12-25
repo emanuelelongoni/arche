@@ -1,0 +1,42 @@
+# From one step to Hadamard's bound. Every strut is a true dependence: what stands lower is used by what stands higher.
+alt: >-
+  One ground with three stems. The ground: each b_j is the column a_j minus its shadow on the earlier columns. First stem: only multiples of earlier columns were taken away, so det B = det A. Second stem: the b_j are perpendicular to each other, so
+  B*B is diagonal. These two together give that the absolute value of det A is the product of the lengths of the b_j. Third stem: by Pythagoras b_j is at most as long as a_j. Together with the product this gives Hadamard's inequality.
+caption: 'Read from the roots upwards. One construction is used three times: for the determinant, for the angles and for the lengths.'
+height: {wide: 640, narrow: 720}
+ground: {wide: 484, narrow: 552}
+rooms:
+  hadamard:
+    text: '$|\det A| \le \|a_1\| \cdots \|a_n\|$'
+    wide: [56, 48, 50, 80]
+    narrow: [54, 52, 80, 92]
+    tone: goal
+  product:
+    text: '$|\det A| = \|b_1\| \cdots \|b_n\|$'
+    wide: [31, 200, 50, 84]
+    narrow: [32, 208, 62, 96]
+  same:
+    text: '$\det B = \det A$'
+    wide: [16, 362, 28, 84]
+    narrow: [16, 396, 31, 100]
+  angles:
+    text: '$B^*B$ is<br>diagonal'
+    wide: [49, 362, 28, 84]
+    narrow: [50, 396, 29, 100]
+  shorter:
+    text: '$\|b_j\| \le \|a_j\|$<br>(Pythagoras)'
+    wide: [83, 362, 28, 84]
+    narrow: [84, 396, 30, 100]
+  step:
+    text: '$b_j$ is $a_j$ minus its shadow<br>on the earlier columns'
+    wide: [50, 566, 56, 84]
+    narrow: [50, 638, 88, 88]
+    tone: ground
+struts:
+  - [product, hadamard, 14, -20]
+  - [shorter, hadamard, 14, 20]
+  - [same, product, 14, -20]
+  - [angles, product, 14, 20]
+  - [step, same, 14, -30]
+  - [step, angles, 14, 0]
+  - [step, shorter, 14, 30]

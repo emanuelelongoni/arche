@@ -1206,3 +1206,23 @@ if reading("dev.lin.nearest.shadow.stick-and-table"):
         for q in (V, P, U):
             f.dot(*q, r=3.6)
         f.text(78, 24, "_v_"); f.text(92, 158, "_p_"); f.text(216, 158, "_u_"); f.text(28, 158, "_U_")
+
+if reading("dev.lin.nearest.steps.parabola-and-lines"):
+    # y = x^2 between -1 and 1, its best line y = 1/3, and some of the differences.
+    with Fig("parabola", 176) as f:
+        Q = lambda x, y: (128 + 92 * x, 140 - 112 * y)
+        f.line(*Q(-1.2, 0), *Q(1.2, 0), "h"); f.line(*Q(0, -0.1), *Q(0, 1.1), "h")
+        for k in range(-4, 5):
+            f.line(*Q(k / 4, k * k / 16), *Q(k / 4, 1 / 3), "h")
+        f.path("M" + "L".join("{:.1f} {:.1f}".format(*Q(k / 20, k * k / 400)) for k in range(-20, 21)), "l")
+        f.line(*Q(-1, 1 / 3), *Q(1, 1 / 3))
+        f.text(*(a + b for a, b in zip(Q(-1, 0), (0, 18))), "\u22121", size=13); f.text(*(a + b for a, b in zip(Q(1, 0), (0, 18))), "1", size=13)
+        f.text(Q(1, 1 / 3)[0] + 14, Q(0, 1 / 3)[1] + 5, "\u2153", size=15)
+
+    # A slanted box and the straight one with the same base and the same height.
+    with Fig("box", 168) as f:
+        O, A, h, s = (30, 132), (150, 132), 88, 62
+        f.raw(f'<path class="wash" d="M{O[0]} {O[1]}H{A[0]}V{O[1] - h}H{O[0]}z"/>')
+        f.line(*O, O[0], O[1] - h); f.line(O[0], O[1] - h, A[0], O[1] - h, "h"); f.line(*A, A[0], O[1] - h, "h")
+        f.line(*O, *A); f.line(*O, O[0] + s, O[1] - h); f.line(O[0] + s, O[1] - h, A[0] + s, O[1] - h, "h"); f.line(*A, A[0] + s, O[1] - h, "h")
+        f.text(90, 154, "_a_\u2081"); f.text(82, 92, "_a_\u2082"); f.text(15, 92, "_b_\u2082")

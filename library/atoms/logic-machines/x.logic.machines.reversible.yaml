@@ -1,0 +1,22 @@
+id: x.logic.machines.reversible
+kind: problem
+cluster: logic-machines
+status: draft
+title: A machine that can be run backwards
+gist: Whether a run can be caught in a cycle if no two configurations have the same successor.
+body: |-
+  Let $(C,s)$ be a system with a finite set $C$. Suppose that different configurations have different successors: if $s(c)$ and $s(c')$ are defined and equal, then $c=c'$. Let $c_0$ be a configuration that is not the successor of any configuration.
+
+  (a) Show that the run from $c_0$ stops.
+
+  (b) A house has finitely many rooms. Each door joins two different rooms, or a room and the garden, and no room has more than two doors. You go in from the garden through a door. In each room you leave by the other door, if there is one. Show that you never enter a room twice, and that you end in the garden or in a room with only one door.
+source:
+  path: docs/proposals/levels/units/15-computation.yaml
+  original: true
+references: []
+exercises:
+- atom: logic.machines.bounded-run
+  capability: apply
+cue: unnamed
+difficulty:
+- idea

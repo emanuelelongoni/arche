@@ -1,0 +1,82 @@
+id: logic.machines.tape-and-registers.proof
+kind: proof
+cluster: logic-machines
+status: draft
+title: Strokes one way, digits the other way
+gist: Adding one is a walk to the end of a row, and a move of the head is a division with remainder.
+body: |-
+  *The idea*
+
+  A mark on the tape has two sides, so there is room for two registers that never get in each other's way. In the other direction, cut the tape at the head. Each half is a number, and moving the head takes the last digit from one number and appends a digit to the other.
+
+  *The argument*
+
+  *Step 1.* Part (a) holds. The symbols are the blank, a stroke and a mark. For each line there is a state, and the configuration with the contents $x$ and $y$ is sent to the tape with $x$ strokes directly to the left of the mark, $y$ strokes directly to the right of it, and the head on the mark. To add $1$ to the first register the head goes left over the strokes to the first blank, writes a stroke there, and returns to the mark. To subtract, it goes one cell to the left. If this cell is blank, the register is $0$, and the head returns to the mark. Otherwise it goes on to the first blank, one cell back to the right, erases the last stroke, and returns to the mark. The second register is treated in the same way on the right side. Each of these walks needs a few states of its own, and at least one step. For the last line the table is empty. So [[logic.machines.simulation]] applies.
+
+  *Step 2.* A configuration of the machine with one tape is determined, up to the numbering of the cells, by its state $q$, the symbol $a$ under the head and two natural numbers $u$ and $v$, the numbers in base $b$ given by the cells to the left and to the right, with the last digit next to the head. All but finitely many cells contain the digit $0$, so the numbers are finite. Two tapes that differ only by a shift go on in the same way.
+
+  *Step 3.* With one empty additional register a register machine can replace a content $u$ by $bu+c$ for a fixed digit $c$, and it can replace $v$ by the quotient of the division by $b$ and find out the remainder. For the first, move $u$ to the empty register and add $b$ units there for each unit of $u$. Move the result back and add $1$ for $c$ times. For the second, subtract $b$ units from $v$ as often as possible and count the complete rounds in the empty register. If the content is used up after $i$ units of a round, $i$ is the remainder, and it is known by the line that is reached. Move the count back.
+
+  *Step 4.* Part (b) holds. The register machine has the contents $u$, $v$, $0$, and for each pair $(q,a)$ for which the table is not empty a piece of program. If the table says to write $a'$, to move to the right and to take the state $q'$, then the new numbers are $bu+a'$ and the quotient of $v$ by $b$, and the new symbol under the head is the remainder. By Step 3 the piece computes them, and it goes on to the beginning of the piece for $q'$ and this remainder. A move to the left is the same with $u$ and $v$ exchanged. The pairs $(q,a)$ for which the table is empty all lead to the last line. This takes at least one step for each step of the tape, and final configurations are sent to final ones. So [[logic.machines.simulation]] applies. $\blacksquare$
+source:
+  path: docs/proposals/levels/units/15-computation.yaml
+  original: true
+references: []
+proves: logic.machines.tape-and-registers
+requires:
+- atom: logic.machines.tape
+  capability: apply
+  reason: Walks of the head are written as states and entries of the table.
+- atom: logic.machines.simulation
+  capability: apply
+  reason: It is enough to imitate single steps, each by at least one step.
+- atom: logic.diagonal.register-machine
+  capability: apply
+  reason: Loops that multiply and divide by a fixed number are built from its lines.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: Strokes on a tape
+- id: s2
+  output: A configuration of the machine with one tape is determined, up to the numbering of the cells, by its state
+    $q$, the symbol $a$ under the head and two natural numbers $u$ and $v$, the numbers in base $b$ given by the
+    cells to the left and to the right, with the last digit next to the head.
+  title: A tape as two numbers
+- id: s3
+  output: With one empty additional register a register machine can replace a content $u$ by $bu+c$ for a fixed
+    digit $c$, and it can replace $v$ by the quotient of the division by $b$ and find out the remainder.
+  title: Multiply and divide by the base
+- id: s4
+  output: Part (b) holds.
+  title: One step of the tape
+  after:
+  - s2
+  - s3
+hypotheses:
+- hypothesis: The machine in (a) has only two registers
+  used_in:
+  - s1
+- hypothesis: All but finitely many cells are blank
+  used_in:
+  - s2
+- hypothesis: The base is at least 2
+  used_in:
+  - s2
+  - s3
+lean:
+  path: lean/Arche/Lessons/Next/N13Machines/TapeAndRegisters.lean
+  declaration: Arche.Lessons.Next.N13Machines.TapeAndRegisters.cert
+  scope: Both parts, each as a simulation (each step becomes at least one step, and the run from the image of a
+    final configuration stops), for tapes with one cell for each integer of which all but finitely many are blank.
+    Part (a) takes any well-formed program with two registers and follows the walks of Step 1 over the strokes on
+    the two sides of a mark, with two extra steps at the mark to change the state; part (b) gives a well-formed
+    program with three registers, first with named lines, by the loops of Step 3, for every reading of the symbols
+    as different digits below b with b at least 2 and the blank as 0. That state, symbol and the two numbers determine
+    the tape up to a shift, and that shifted tapes go on alike (Step 2), are the separate theorems determined and
+    shift in RegistersFromTape.lean; lines are numbered from 0, and the registers of a configuration are a function
+    on all natural numbers, of which only the first two or three are used.

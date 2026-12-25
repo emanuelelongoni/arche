@@ -25,7 +25,7 @@ Let us first look at a proof that is right. A post office sells only [stamps for
 [^payable]: ![payable]
   Dark: the amounts that can be paid with stamps for $3$ and $5$. From $8$ on there is no gap in the picture.
 
-It seems that from $8$ on everything can be paid. If we try the usual step, we are stuck: from stamps for $n$ one does not see how to get stamps for $n + 1$. But from stamps for $n - 3$ one does. One adds a stamp for $3$. So we should like to use the claim not for the number just before, but for an earlier one. May we?
+It seems that from $8$ on everything can be paid. If we try the usual step, we have to be clever: how does one get stamps for $n + 1$ from stamps for $n$? (It can be done. Change a stamp for $5$ into two for $3$, or three for $3$ into two for $5$.) From stamps for $n - 3$ it is easy. One adds a stamp for $3$. So we should like to use the claim not for the number just before, but for an earlier one. May we?
 
 :::atom set.numbers.least | Three ways to say it
 1. *Strong induction.* Let $P$ be a property of natural numbers such that the following holds for every $n$: if all $m < n$ have the property $P$, then $n$ has it too. Then every natural number has the property $P$.
@@ -138,7 +138,9 @@ So the red ones count first, and the blue ones only if the red ones are equal. I
 
 So strong induction works for bags: *if a claim is true for a bag whenever it is true for all bags below it, then it is true for all bags.* The proof is the one that you know. If the claim were false for some bag, it would be false for one below, and so on for ever.
 
-And now we can answer the question of the title. **A proof by induction can use everything that lies below. And "below" can mean anything, as long as nobody can go down for ever.** Numbers are only the first example. For formulas "below" are the parts of the formula, and for a finite tree its branches. [There are orders][^beyond] in which one can go up much further than all natural numbers, and still every way down comes to an end.
+And now we can answer the question of the title. **A proof by induction can use everything that lies below. And "below" can mean anything, as long as nobody can go down for ever.** [Numbers are only the first example.][^anything] For formulas "below" are the parts of the formula, and for a finite tree its branches. [There are orders][^beyond] in which one can go up much further than all natural numbers, and still every way down comes to an end.
+
+[^anything]: Where a claim fails, one goes down to a smaller place where it fails. For numbers and for bags a rule can say which one to take. For an arbitrary "below" one chooses again and again, and this needs a form of the axiom of choice.
 
 [^beyond]: Sets that are ordered so that each non-empty subset has a least element are called *well-ordered*. With the axiom of choice every set can be ordered in this way, and then induction reaches every element of it.
 
@@ -149,7 +151,7 @@ The first wrong sentence is "so all $n + 1$ have the same birthday", for $n = 1$
 :::
 
 :::write whole-proof proof | A least element, with nothing in front of you
-Put two proofs of this page into one. Use only ordinary induction, that of two different numbers one is smaller, and that $m < n + 1$ means $m \le n$. Prove that every non-empty set of natural numbers has a least element.
+Put two proofs of this page into one. Use only ordinary induction, that no number is smaller than $0$, that of two different numbers one is smaller, and that $m < n + 1$ means $m \le n$. Prove that every non-empty set of natural numbers has a least element.
 +++ hint
 Let $A$ be a set without a least element, and show that it is empty.
 +++ hint
@@ -215,7 +217,7 @@ In the third part begin with bags without red sweets.
 :::
 
 :::write unit-fractions proof | Fractions made of ones
-In old Egypt most fractions were written as sums of different fractions with the numerator $1$, for example $\frac{3}{4} = \frac{1}{2} + \frac{1}{4}$. Let $p$ and $q$ be natural numbers with $0 < p < q$. Take away from $\frac{p}{q}$ the largest fraction $\frac{1}{n}$ that is not larger than it. Do the same with what is left, and so on, until nothing is left.
+In ancient Egypt a fraction was written as a sum of [different fractions with the numerator $1$](https://mathcs.clarku.edu/~djoyce/ma105/2byn.html), for example $\frac{3}{4} = \frac{1}{2} + \frac{1}{4}$. Only $\frac{2}{3}$ was allowed beside them. Let $p$ and $q$ be natural numbers with $0 < p < q$. Take away from $\frac{p}{q}$ the largest fraction $\frac{1}{n}$ that is not larger than it. Do the same with what is left, and so on, until nothing is left.
 
 1. Do this with $\frac{4}{13}$.
 2. Show that it always comes to an end.

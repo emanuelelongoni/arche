@@ -1,0 +1,75 @@
+id: top.orbits.three-orbits.proof
+kind: proof
+cluster: top-orbits
+status: draft
+title: The times of return form a group
+gist: The times at which a point is back form a closed subgroup of the line, and there are three kinds of these.
+body: |-
+  *The argument*
+
+  *Step 1.* The set $G$ of all $t\in\mathbb R$ with $\varphi_t(x)=x$ is a closed subgroup of $\mathbb R$, and $\varphi_s(x)=\varphi_t(x)$ if and only if $s-t\in G$. Apply $\varphi_{-t}$ to both sides of $\varphi_s(x)=\varphi_t(x)$ to see the second claim. If $s,t\in G$, then $\varphi_s(x)=x=\varphi_t(x)$, so $s-t\in G$, and $0\in G$. If $\varphi_t(x)\ne x$, then the two points have disjoint neighbourhoods, and by continuity $\varphi_{t'}(x)\ne x$ for all $t'$ near $t$. So the complement of $G$ is open.
+
+  *Step 2.* Exactly one of these is true: $G=\mathbb R$, or $G=p\mathbb Z$ with a number $p>0$, or $G=\lbrace0\rbrace$. By [[nt.approx.line-subgroups]] $G=p\mathbb Z$ with $p\ge0$, or $G$ is dense in $\mathbb R$. A closed dense subset of $\mathbb R$ is $\mathbb R$. By Step 1 the three cases are those of the theorem.
+
+  *Step 3.* If $G=p\mathbb Z$ with $p>0$, the orbit is homeomorphic to a circle. By Step 1 the rule $t\mapsto\varphi_t(x)$ gives a bijection from the circle $\mathbb R/p\mathbb Z$ to the orbit. It is continuous because $\varphi$ is. The circle is compact and the orbit is a Hausdorff space, so by [[top.infinity.bijection]] it is a homeomorphism.
+
+  *Step 4.* Every point $y=\varphi_s(x)$ of the orbit has the same times of return as $x$. If $\varphi_t(x)=x$, then $\varphi_t(y)=\varphi_s(\varphi_t(x))=\varphi_s(x)=y$. As $x=\varphi_{-s}(y)$, the converse holds as well. $\blacksquare$
+
+  *Remarks*
+
+  In case (c) the orbit need not look like a line in $X$. On a torus, the product of two circles, the flow $\varphi_t(u,v)=(u+t,v+\alpha t)$ with an irrational $\alpha$ has orbits of this kind that come near every point of the torus.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: top.orbits.three-orbits
+requires:
+- atom: nt.approx.line-subgroups
+  capability: apply
+  reason: A subgroup of the line consists of the multiples of one number or is dense.
+- atom: top.infinity.bijection
+  capability: apply
+  reason: A continuous bijection from a circle to a Hausdorff space is a homeomorphism.
+parts:
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: The set $G$ of all $t\in\mathbb R$ with $\varphi_t(x)=x$ is a closed subgroup of $\mathbb R$, and $\varphi_s(x)=\varphi_t(x)$
+    if and only if $s-t\in G$.
+  title: The times of return
+- id: s2
+  output: 'Exactly one of these is true: $G=\mathbb R$, or $G=p\mathbb Z$ with a number $p>0$, or $G=\lbrace0\rbrace$.'
+  title: Three kinds of groups
+  after:
+  - s1
+- id: s3
+  output: If $G=p\mathbb Z$ with $p>0$, the orbit is homeomorphic to a circle.
+  title: The circle
+  after:
+  - s2
+- id: s4
+  output: Every point $y=\varphi_s(x)$ of the orbit has the same times of return as $x$.
+  title: All points of the orbit
+  after:
+  - s1
+hypotheses:
+- hypothesis: $X$ is a Hausdorff space
+  used_in:
+  - s1
+  - s3
+- hypothesis: $\varphi$ is continuous
+  used_in:
+  - s1
+  - s3
+lean:
+  path: lean/Arche/Lessons/Next/N14Orbits/ThreeOrbits.lean
+  declaration: Arche.Lessons.Next.N14Orbits.ThreeOrbits.three_orbits
+  scope: 'For a point x of a flow of the real line on a Hausdorff space: at least one of (a), (b), (c) holds and
+    no two hold together; in (b) the orbit with the subspace topology is homeomorphic to R/pZ; and x and every point
+    of its orbit are in the same case, in (b) with the same p. The four steps of the prose are followed: the closed
+    group of return times, the three kinds of closed subgroups (from Mathlib''s theorem that a subgroup of the line
+    is cyclic or dense, the cited fact), the continuous bijection from the compact circle, the return times of the
+    other points. The remark on the irrational flow on the torus is not formalised.'

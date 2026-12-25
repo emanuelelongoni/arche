@@ -137,7 +137,7 @@ What has become of blue and gold? One may still paint $\tfrac12$ gold. But the p
 So to be epic means that what one reaches is enough to decide the rest. For sets, nothing ever decides anything about another element. So there one has to reach everything. In other categories one has to look again.
 
 - A continuous function from the real numbers to the real numbers is decided [by its values at the fractions](/read/dev.top.base.construct.countable-lists). Here a small part is enough.
-- A linear map is decided by its values on [any set of vectors that spans the space](/read/dev.lin.bases.maps.any-values). But the image of a linear map is itself a subspace. If it spans the space, it is the space. So here again one has to reach everything.
+- The linear maps from a space to all other spaces are decided by their values on [a set of vectors](/read/dev.lin.bases.maps.any-values) exactly if this set spans the space. But the image of a linear map is itself a subspace. If it spans the space, it is the space. So here again one has to reach everything.
 - For groups the image $K$ of a homomorphism is closed under products and inverses. Do the elements of $K$ decide more than themselves? They do not: [for groups, epic arrows reach everything](/atom/cat.group.epis). But simple paint does not show it. One has to build [two homomorphisms that agree exactly on $K$][^cosets].
 
 [^cosets]: *The idea.* Let the group permute the left cosets of $K$, together with one more point that never moves. That is one homomorphism to a group of permutations. For the other, let this point and the coset $K$ first change places. An element $g$ acts in the same way both times exactly if $gK = K$, that is, if $g$ is in $K$.

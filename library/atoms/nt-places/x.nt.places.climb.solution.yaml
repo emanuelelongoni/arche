@@ -1,0 +1,52 @@
+id: x.nt.places.climb.solution
+kind: solution
+cluster: nt-places
+status: draft
+title: From 9 = 6 + 3 to 163
+gist: The three equations lead from the coefficients 46 and 59 to 6 and 1, and the product of two norms leads back.
+body: |-
+  *The answer*
+
+  (b) For example $163^2=46\cdot17^2+59\cdot15^2$. This is not the smallest one: $39^2=46\cdot1^2+59\cdot5^2$.
+
+  *The argument*
+
+  *Step 1.* The formula in (a) is the product of two norms. We have
+  $$(tZ+aX)^2-a(Z+tX)^2=(t^2-a)(Z^2-aX^2)=bb'\cdot b'Y^2=b\,(b'Y)^2.$$
+
+  *Step 2.* Begin with $a=6$ and the equation $Z^2=6X^2+1\cdot Y^2$, which has the solution $X=0$, $Y=Z=1$. With $t=3$, $b=3$, $b'=1$ we get $z=3$, $x=1$, $y=1$, and indeed $9=6+3$. So $Z=3$, $X=1$, $Y=1$ solve $Z^2=6X^2+3Y^2$. With $t=12$, $b=46$, $b'=3$ we get $z=42$, $x=15$, $y=3$. Divide by $3$: $14^2=6\cdot5^2+46\cdot1^2$. Now read this with $a=46$ and $b'=6$: $Z=14$, $X=1$, $Y=5$. With $t=20$, $b=59$ we get $z=280+46=326$, $x=14+20=34$, $y=30$. Divide by $2$: $163^2=46\cdot17^2+59\cdot15^2$, that is, $26569=13294+13275$.
+
+  *Step 3.* For $46$ and $61$ there is no solution in $\mathbb Q_{23}$. Suppose that there is one other than $(0,0,0)$. We may take $x,y,z\in\mathbb Z_{23}$, not all divisible by $23$. Modulo $23$ we get $z^2\equiv61y^2\equiv15y^2$. If $23\nmid y$, then $15$ is a square modulo $23$. The squares that are not $0$ are $1,2,3,4,6,8,9,12,13,16,18$, and $15$ is not one of them. So $23$ divides $y$ and $z$. Then $23^2$ divides $46x^2$, so $23$ divides $x$, a contradiction. $\blacksquare$
+source:
+  path: docs/proposals/levels/designs/hasse.yaml
+  original: true
+references: []
+solves: x.nt.places.climb
+requires:
+- atom: nt.padic.squares
+  capability: compare
+  reason: The argument modulo 23 is a statement about squares in the 23-adic numbers.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The formula in (a) is the product of two norms.
+  title: The formula
+- id: s2
+  output: Begin with $a=6$ and the equation $Z^2=6X^2+1\cdot Y^2$, which has the solution $X=0$, $Y=Z=1$.
+  title: Climbing
+  after:
+  - s1
+- id: s3
+  output: For $46$ and $61$ there is no solution in $\mathbb Q_{23}$.
+  title: The neighbour
+lean:
+  path: lean/Arche/Lessons/Places/Climb.lean
+  declaration: Arche.Lessons.Places.Climb.solution
+  scope: (a) is proved for all integers by the two norms, (b) contains the three identities and both solutions,
+    and (c) says that z² = 46x² + 61y² has only the rational solution zero. The theorem `climb` obtains 163² = 46·17²
+    + 59·15² from the formula in the three steps of the prose. For (c) the argument modulo 23 is carried out for
+    23-adic integers with a unit among them, so that there is no solution in ℚ_23 either (theorem `neighbour`).

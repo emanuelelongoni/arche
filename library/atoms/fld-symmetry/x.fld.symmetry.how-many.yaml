@@ -1,0 +1,30 @@
+id: x.fld.symmetry.how-many
+kind: problem
+cluster: fld-symmetry
+status: draft
+title: Which numbers of automorphisms are possible?
+gist: A problem on the number of automorphisms of an extension that is not Galois.
+body: |-
+  Let $L/K$ be a finite extension of fields and $G=\operatorname{Aut}(L/K)$.
+
+  (a) Show that $|G|$ divides $[L:K]$.
+
+  (b) Let $[L:K]=3$. Which values can $|G|$ have? Give an example over $\mathbb Q$ for each.
+
+  (c) Give an extension of $\mathbb Q$ of degree $4$ with exactly two automorphisms.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+requires:
+- atom: fld.symmetry.torsor
+  capability: apply
+  reason: The number of automorphisms is at most the degree.
+exercises:
+- atom: fld.symmetry.torsor
+  capability: apply
+- atom: fld.galois.artin
+  capability: apply
+cue: hinted
+difficulty:
+- idea

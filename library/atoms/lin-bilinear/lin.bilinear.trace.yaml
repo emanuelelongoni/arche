@@ -1,0 +1,27 @@
+id: lin.bilinear.trace
+kind: statement
+cluster: lin-bilinear
+status: draft
+title: The trace without a basis
+gist: Write an operator as a sum of functionals times vectors, and let each functional act on its own vector.
+body: |-
+  Let $V$ be a vector space of finite dimension over a field $K$. For $f\in V^*$ and $w\in V$ we read $f\otimes w$ as the operator $v\mapsto f(v)w$. So $V^*\otimes V$ is the space of all operators on $V$.
+
+  (a) There is exactly one linear map $\operatorname{tr}\colon V^*\otimes V\to K$ with $\operatorname{tr}(f\otimes w)=f(w)$ for all $f$ and $w$.
+
+  (b) For an operator $T$ the number $\operatorname{tr}(T)$ is the sum of the diagonal entries of the matrix of $T$, in every basis of $V$. It is called the *trace* of $T$.
+
+  (c) If $W$ has finite dimension too, and $T\colon V\to W$ and $S\colon W\to V$ are linear, then $\operatorname{tr}(ST)=\operatorname{tr}(TS)$.
+
+  (d) If $P$ is an operator on $V$ with $P^2=P$, then $\operatorname{tr}(P)=\dim(\operatorname{im}P)\cdot1$ in $K$.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+requires:
+- atom: lin.multilinear.tensor-basis
+  capability: read
+  reason: Know that tensors with the dual space are linear maps.
+- atom: cat.bidual.dual
+  capability: read
+  reason: Know the dual space.

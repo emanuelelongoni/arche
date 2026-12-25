@@ -1,0 +1,52 @@
+id: nt.whole.eg-gaussian-factor
+kind: example
+cluster: nt-whole
+status: draft
+title: Factoring a Gaussian integer by its norm
+gist: The norm tells over which prime numbers the factors lie, and a division decides between two conjugates.
+body: |-
+  Let $\alpha=11+7i$. Its norm is $121+49=170=2\cdot5\cdot17$. If $\rho$ is a Gaussian prime that divides $\alpha$, its norm divides $170$. By [[nt.whole.gaussian-table]] the norm of a Gaussian prime is a prime number or the square of one, and no square of a prime divides $170$. So $\alpha$ is a product of three Gaussian primes with the norms $2$, $5$ and $17$, times a unit.
+
+  *Over 2*
+
+  Only $1+i$ is possible, up to a unit: $\dfrac{11+7i}{1+i}=\dfrac{(11+7i)(1-i)}2=9-2i$.
+
+  *Over 5*
+
+  The candidates are $2+i$ and $2-i$. We have $\dfrac{9-2i}{2+i}=\dfrac{16-13i}5$, which is not a Gaussian integer. So the other one divides: $\dfrac{9-2i}{2-i}=\dfrac{20+5i}5=4+i$.
+
+  *The result*
+
+  The number $4+i$ has the norm $17$ and is a Gaussian prime. So
+  $$11+7i=(1+i)(2-i)(4+i).$$
+
+  *An integer*
+
+  For an integer one starts with its prime factors: $90=2\cdot3^2\cdot5=-i\,(1+i)^2\cdot3^2\cdot(2+i)(2-i)$. Here $3$ stays as it is, because $3\equiv3\pmod4$.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+requires:
+- atom: nt.whole.gaussian-table
+  capability: apply
+  reason: List the Gaussian primes over a prime number.
+- atom: ring.residues.gaussian-norm
+  capability: apply
+  reason: The norm of a product is the product of the norms.
+parts:
+- id: over-2
+  title: Over 2
+- id: over-5
+  title: Over 5
+- id: the-result
+  title: The result
+- id: an-integer
+  title: An integer
+lean:
+  path: lean/Arche/Lessons/First/W8Whole/GaussianExamples.lean
+  declaration: Arche.Lessons.First.W8Whole.GaussianExamples.gaussian_factor
+  scope: The norm 170, and that every factorisation of 11+7i into Gaussian primes has exactly three factors, with
+    the norms 2, 5 and 17; the candidates over 2 and over 5, the divisions as equations between complex numbers,
+    that 2+i does not divide 9-2i, the final product with its prime factors, and the factorisation of 90. That a
+    member of the two pairs has to be chosen is read off the imported table.

@@ -9,45 +9,7 @@ treatises:
     inquiries:
       - id: division
       - id: whole-numbers
-        question: Which numbers are whole in a larger field?
-        readings:
-          - id: which-numbers-are-whole
-            question: Which numbers deserve to be called whole?
-            role: spine
-            atoms:
-              - grp.chars.integers
-              - nt.ideals.integers
-          - id: what-norm-and-trace-tell
-            question: What do ordinary integers know about a larger number?
-            role: spine
-            atoms:
-              - nt.units.integers
-          - id: what-becomes-of-a-prime
-            question: What becomes of a prime when more numbers are admitted?
-            role: spine
-            atoms:
-              - ring.gauss.alternative
-              - nt.ideals.split
       - id: approximations
-        question: How is a number known from its approximations?
-        readings:
-          - id: what-euclid-writes-down
-            question: What do the quotients in Euclid's algorithm know?
-            role: spine
-            atoms:
-              - nt.approx.convergents
-          - id: name-for-every-number
-            question: How can every number be given a name in whole numbers?
-            role: spine
-            atoms:
-              - nt.continued-fractions.every-sequence
-              - nt.continued-fractions.closest
-          - id: digits-to-the-left
-            question: What happens if the digits go on to the left?
-            role: spine
-            atoms:
-              - nt.padic.expansion
-              - nt.padic.inverse-limit
   - id: congruences
     title: Remainders
     about: What can be decided by finitely many cases.
@@ -627,6 +589,21 @@ treatises:
               - nt.units.dirichlet
               - nt.units.real-quadratic
               - nt.units.pell-fraction
+          - id: when-ideals-restore-factorisation
+            question: Which properties of a ring let ideals factor where numbers do not?
+            role: bridge
+            joins:
+              - unique-factorisation
+              - dedekind
+              - whole-numbers
+            atoms:
+              - ring.comm.dedekind
+              - ring.comm.ufd-closed
+              - nt.ideals.factorisation
+              - ring.valuations.extension
+              - nt.ideals.class-finite
+            note: >-
+              The same theorem twice: for quadratic fields by the norm of an ideal, and for every Dedekind domain. The page asks which of the three conditions the norm hides. The class group is what is lost on the way back to numbers.
       - id: cyclotomic
         question: What do the roots of unity teach?
         readings:
@@ -671,6 +648,21 @@ treatises:
               - kind: proof
                 what: Chebotarev's density theorem for every Galois extension, by reduction to cyclic and cyclotomic ones
                 why: nt.frobenius.density states it without proof; the cyclotomic case is proved.
+          - id: what-galois-group-know-modulo-p
+            question: What does the group of an equation know about its factors modulo a prime?
+            role: bridge
+            joins:
+              - group-of-equation
+              - galois
+              - whole-numbers
+            atoms:
+              - ring.valuations.galois
+              - nt.frobenius.element
+              - nt.frobenius.cycle-type
+              - nt.frobenius.density
+              - nt.frobenius.quadratic
+            note: >-
+              A bridge between fields and numbers. Begin with the cubic polynomial whose four kinds of factorisation close the inquiry on whole numbers: three of them are the three cycle types of the symmetric group on three roots, and the fourth occurs for the one ramified prime.
       - id: zeta-fields
         question: What does the zeta function of a field count?
         readings:

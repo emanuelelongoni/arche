@@ -1,0 +1,21 @@
+id: lin.bilinear.exists
+kind: statement
+cluster: lin-bilinear
+status: draft
+title: Every bilinear map becomes linear
+gist: The tensor product turns each bilinear map into exactly one linear map.
+body: |-
+  Let $U$, $V$ and $W$ be vector spaces over a field $K$, and let $f\colon U\times V\to W$ be bilinear. There is exactly one linear map $\sigma\colon U\otimes V\to W$ with
+  $$\sigma(u\otimes v)=f(u,v)\qquad\text{for all }u\in U,\ v\in V.$$
+  So $U\otimes V$ with the map $(u,v)\mapsto u\otimes v$ has the universal property for bilinear maps.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+requires:
+- atom: lin.tensor.universal
+  capability: read
+  reason: Know the universal property for bilinear maps.
+- atom: lin.tensor.quotient
+  capability: read
+  reason: Know the construction of the tensor product as a quotient.

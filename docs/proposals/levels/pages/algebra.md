@@ -123,7 +123,7 @@ Lie algebras: linear algebra of infinitesimal symmetry.
 
 1. **What are its representations?** 5 atoms.
 2. **Where does it appear without being invited?** 2 atoms.
-   - *Needs, traced:* [What does averaging prove, and over what may one average?](groups.md#complete-reducibility) · [Why do the coefficients determine the function?](analysis.md#fourier-series) · [How is semisimplicity tested?](#lie-solvable) · [What does a determinant do to volume?](analysis.md#measure) · [Why has a symmetric matrix an orthonormal basis of eigenvectors?](linear.md#spectral)
+   - *Needs, traced:* [What does averaging prove, and over what may one average?](groups.md#complete-reducibility) · [Why do the coefficients determine the function?](analysis.md#fourier-series) · [How is semisimplicity tested?](#lie-solvable) · [What does a determinant do to volume?](analysis.md#measure) · [Which complex operators have an orthonormal basis of eigenvectors?](linear.md#spectral)
    - *Missing, statement:* The theorem of Jacobson and Morozov: every nilpotent element of a semisimple Lie algebra lies in a copy of $\mathfrak{sl}_2$. The question "why so much?" is answered by this.
    - *Missing, example:* The hard Lefschetz pattern: $\mathfrak{sl}_2$ acting on the subsets of a finite set, and a proof of Sperner's theorem from it. Bridge to combinatorics with a new proof of a theorem already held.
 

@@ -1,0 +1,27 @@
+id: lin.bilinear.scalars
+kind: statement
+cluster: lin-bilinear
+status: draft
+title: More numbers for the same space
+gist: A tensor product with a larger field makes a space over that field, with the same bases and the same matrices.
+body: |-
+  Let $K$ be a subfield of a field $L$, and let $V$ be a vector space over $K$. Then $L$ is a vector space over $K$ too. Put $V_L=L\otimes_KV$.
+
+  (a) $V_L$ is a vector space over $L$, with $b\,(a\otimes v)=(ba)\otimes v$ for $a,b\in L$ and $v\in V$.
+
+  (b) If $(v_i)_{i\in I}$ is a basis of $V$ over $K$, then $(1\otimes v_i)_{i\in I}$ is a basis of $V_L$ over $L$. So $\dim_LV_L=\dim_KV$.
+
+  (c) Let $W$ be a vector space over $L$, and let $f\colon V\to W$ be linear over $K$. There is exactly one map $F\colon V_L\to W$ that is linear over $L$ and satisfies $F(1\otimes v)=f(v)$ for all $v\in V$.
+
+  (d) For an operator $T$ on $V$ there is exactly one operator $T_L$ on $V_L$ over $L$ with $T_L(1\otimes v)=1\otimes Tv$. If $V\ne0$ has finite dimension, $T_L$ has in the basis $(1\otimes v_i)$ the same matrix as $T$ in the basis $(v_i)$. So $T$ and $T_L$ have the same determinant and the same characteristic polynomial.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+requires:
+- atom: lin.bilinear.maps
+  capability: read
+  reason: Know the tensor product of two linear maps.
+- atom: lin.multilinear.tensor-basis
+  capability: read
+  reason: Know that the products of basis vectors are a basis.

@@ -2,10 +2,11 @@ id: lin.coords.test
 kind: statement
 cluster: coordinates
 status: draft
-body: |-
-  For a family bᵢ in a K-vector space V, with K a field, spanning and
-  independence together are equivalent to having exactly one finitely
-  supported setting for every vector of V.
+title: A basis gives each vector one description
+gist: Spanning means at least one description, and independence means at most one.
+body: Let $(b_i)_{i\in I}$ be a family in a vector space $V$ over a field $K$. The family is a basis of $V$ if and
+  only if for every $v\in V$ there is exactly one family of coefficients $c_i\in K$, only finitely many of them
+  not zero, with $v=\sum_ic_ib_i$.
 source:
   path: library/sources/L.p049-052.settings.json
   part: test
@@ -20,5 +21,5 @@ requires:
 relations:
 - relation: illuminates
   target: lin.maps.coordinates
-  reason: This tests the uniqueness used when specifying values on a basis. Addition and scaling of
-    coordinates are separate laws.
+  reason: This tests the uniqueness used when specifying values on a basis. Addition and scaling of coordinates
+    are separate laws.

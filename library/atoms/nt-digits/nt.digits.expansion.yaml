@@ -1,0 +1,31 @@
+id: nt.digits.expansion
+kind: statement
+cluster: nt-digits
+status: draft
+title: Digits without an end on the left
+gist: Every sequence of digits is a number in this system, and the integers are the sequences that end in zeros
+  or in the greatest digit.
+body: |-
+  Let $g\ge2$ be an integer.
+
+  (a) For every $g$-adic integer $x$ with the remainders $r_n$ there is exactly one sequence $a_0,a_1,a_2,\ldots$ in $\{0,1,\ldots,g-1\}$ such that
+  $$r_n=a_0+a_1g+\cdots+a_{n-1}g^{n-1}\qquad\text{for all }n\ge0.$$
+  Every sequence in $\{0,1,\ldots,g-1\}$ belongs to exactly one $g$-adic integer. The $a_k$ are the *digits* of $x$, and we write $x=\ldots a_2a_1a_0$.
+
+  (b) $x$ is an integer $\ge0$ if and only if $a_k=0$ for all $k$ from some place on.
+
+  (c) $x$ is a negative integer if and only if $a_k=g-1$ for all $k$ from some place on.
+
+  For example $-1=\ldots999$ in base ten. If one adds $1$, every digit becomes $0$ and there is always a carry to the next place.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+requires:
+- atom: nt.digits.system
+  capability: read
+  reason: Know the g-adic integers and their remainders.
+relations:
+- relation: contrasts-with
+  target: nt.padic.expansion
+  reason: There all p-adic numbers have digits, also those with finitely many places to the right of the point.

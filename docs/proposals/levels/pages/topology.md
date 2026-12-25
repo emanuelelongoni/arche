@@ -439,7 +439,7 @@ Surfaces, manifolds, knots and bundles.
 ### What do the critical points of a function say about its domain?
 
 1. **What does a pass look like?** 4 atoms.
-   - *Needs, traced:* [How do local facts become finite ones?](#compact) · [What does an invertible derivative give?](analysis.md#implicit) · [What does a determinant do to volume?](analysis.md#measure) · [Why has a symmetric matrix an orthonormal basis of eigenvectors?](linear.md#spectral)
+   - *Needs, traced:* [How do local facts become finite ones?](#compact) · [What does an invertible derivative give?](analysis.md#implicit) · [What does a determinant do to volume?](analysis.md#measure) · [Why has a real symmetric matrix an orthonormal basis of eigenvectors?](linear.md#spectral)
 2. **How many critical points must there be?** 4 atoms.
    - *Needs, traced:* [Why does the count not depend on the cutting?](#euler) · [Why has a boundary no boundary?](#homology)
 3. **What happens to the shape when a critical height is passed?** 1 atoms.
@@ -476,7 +476,7 @@ Surfaces, manifolds, knots and bundles.
 2. **What does the long sequence compute?** 5 atoms.
    - *Needs, traced:* [What do maps between spheres count?](#fibrations)
 3. **What do maps between spheres count?** 2 atoms.
-   - *Needs, traced:* [How does a group of matrices become a vector space?](algebra.md#bracket) · [How often does a map cover a sphere?](#degree) · [What does equal dimension buy?](linear.md#dimension)
+   - *Needs, traced:* [How does a group of matrices become a vector space?](algebra.md#bracket) · [How often does a map cover a sphere?](#degree) · [How much must two subspaces share?](linear.md#dimension)
 4. **What do all the homotopy groups together know about a space?** 4 atoms.
    - *Needs, traced:* [What does chasing a diagram really prove?](algebra.md#exact) · [What does an exact sequence say?](algebra.md#exact) · [Why does the count not depend on the triangles?](#homology)
 

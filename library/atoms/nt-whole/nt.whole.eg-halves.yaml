@@ -1,0 +1,49 @@
+id: nt.whole.eg-halves
+kind: example
+cluster: nt-whole
+status: draft
+title: Two numbers with a two in the denominator
+gist: The golden number satisfies an equation without fractions, and the powers of its neighbour collect higher
+  and higher denominators.
+body: |-
+  Let $\varphi=\frac{1+\sqrt5}2$ and $\beta=\frac{1+\sqrt3}2$. Both are written with the denominator $2$.
+
+  *Their equations*
+
+  We have $\varphi^2=\varphi+1$ and $\beta^2=\beta+\frac12$. Both numbers are irrational, so $X^2-X-1$ and $X^2-X-\frac12$ are the minimal polynomials. By [[nt.whole.minimal]] $\varphi$ is an algebraic integer and $\beta$ is not.
+
+  *Their powers*
+
+  From $\varphi^2=\varphi+1$ we get $\varphi^3=2\varphi+1$, $\varphi^4=3\varphi+2$, $\varphi^5=5\varphi+3$. No fraction can appear. From $\beta^2=\beta+\frac12$ we get
+  $$\beta^3=\tfrac32\beta+\tfrac12,\qquad\beta^4=2\beta+\tfrac34,\qquad\beta^5=\tfrac{11}4\beta+1,\qquad\beta^6=\tfrac{15}4\beta+\tfrac{11}8.$$
+
+  *No denominator is enough for β*
+
+  We have $\beta^2=\frac{2+\sqrt3}2$, and so $\beta^{2k}=2^{-k}(x_k+y_k\sqrt3)$ with the integers $x_k,y_k$ given by $(2+\sqrt3)^k=x_k+y_k\sqrt3$. Multiplying by the same formula for $2-\sqrt3$ gives $x_k^2-3y_k^2=1$. If $x_k$ and $y_k$ were both even or both odd, the left side would be even. So $x_k-y_k$ is odd. Now $\sqrt3=2\beta-1$ gives
+  $$\beta^{2k}=\frac{x_k-y_k}{2^k}+\frac{2y_k}{2^k}\,\beta.$$
+  The first coordinate has the denominator $2^k$. For $k=3$ we have $(2+\sqrt3)^3=26+15\sqrt3$, and $\frac{26-15}8=\frac{11}8$.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+requires:
+- atom: nt.whole.powers
+  capability: apply
+  reason: Compare the denominators of the powers of two numbers.
+- atom: nt.whole.minimal
+  capability: apply
+  reason: Read the answer off the minimal polynomial.
+parts:
+- id: their-equations
+  title: Their equations
+- id: their-powers
+  title: Their powers
+- id: no-denominator-is-enough-for
+  title: No denominator is enough for β
+lean:
+  path: lean/Arche/Lessons/First/W8Whole/OneDenominator.lean
+  declaration: Arche.Lessons.First.W8Whole.OneDenominator.halves
+  scope: 'Every formula of the example: both equations and minimal polynomials, that the first number is an algebraic
+    integer and the second is not, all powers listed, and for every k the integers x_k, y_k with x_k² - 3y_k² =
+    1, an odd difference, and the coordinates of β^(2k), the first of which has the reduced denominator 2^k. That
+    no common denominator is enough for β is proved from these coordinates and not from nt.whole.powers.'

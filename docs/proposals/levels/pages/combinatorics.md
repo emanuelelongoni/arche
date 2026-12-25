@@ -163,7 +163,7 @@ Everything, since the sequence is its list of coefficients. What one gains is an
 2. **How does a determinant count tilings?** 7 atoms.
    - *Needs, traced:* [How many tableaux are there?](#tableaux)
 3. **How are two tilings joined?** 3 atoms.
-   - *Needs, traced:* [How is one basis exchanged for another?](linear.md#dimension)
+   - *Needs, traced:* [How much must two subspaces share?](linear.md#dimension)
 
 <a id="closed-forms"></a>
 
@@ -295,7 +295,7 @@ A finite set with a relation that is symmetric and never holds between a point a
 2. **Can one walk along every edge, or through every point?** 3 atoms.
    - *Needs, traced:* [What is a minor?](#minors)
 3. **How many friends must one have?** 3 atoms.
-   - *Needs, traced:* [Why has a symmetric matrix an orthonormal basis of eigenvectors?](linear.md#spectral)
+   - *Needs, traced:* [Why has a real symmetric matrix an orthonormal basis of eigenvectors?](linear.md#spectral)
 
 <a id="colouring"></a>
 

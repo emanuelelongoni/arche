@@ -1,0 +1,31 @@
+id: lin.spectral.isometry
+kind: statement
+cluster: lin-spectral
+status: draft
+title: Keeping lengths is keeping inner products
+gist: An operator that keeps the length of every vector keeps all inner products, and its adjoint is its inverse.
+body: |-
+  Let $T$ be an operator on an inner product space $V$ of finite dimension over $\mathbb R$ or $\mathbb C$. The following are equivalent.
+
+  (a) $\|Tv\|=\|v\|$ for all $v\in V$.
+
+  (b) $\langle Tv,Tw\rangle=\langle v,w\rangle$ for all $v,w\in V$.
+
+  (c) $T^*T=1$, that is, $T$ is unitary.
+
+  (d) $T$ maps every orthonormal basis of $V$ to an orthonormal basis.
+
+  (e) $T$ maps some orthonormal basis of $V$ to an orthonormal basis.
+
+  If they hold, every eigenvalue of $T$ has absolute value $1$, and so has $\det T$.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+requires:
+- atom: lin.spectral.unitary
+  capability: read
+  reason: Know unitary and orthogonal operators.
+- atom: lin.rail.length
+  capability: read
+  reason: Know the length of a vector.

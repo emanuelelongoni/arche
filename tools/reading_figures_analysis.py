@@ -725,3 +725,60 @@ with Fig("squeeze", 74) as f:
         f.text(X(x / (1 + abs(x))), 60, str(x).replace("-", "−"), size=12)
     for u in (-1, 1):
         f.raw(f'<circle class="c" cx="{n1(X(u))}" cy="34" r="3.6"/>')
+
+
+# ---------------------------------------------------------------- Can what is missing be added?
+reading("dev.ana.near.completion.the-horizon")
+
+with Fig("road", 176) as f:
+    H, U = 52, 104
+    N = (232, H)
+    f.line(6, H, 250, H, "h")
+    f.line(20, H + U, *N)
+    for n in range(1, 25):
+        x, y = N[0] - 212 / n, H + U / n
+        f.line(x, y, x, y - 1.35 * U / n)
+        if n < 9:
+            f.dot(x, y - 1.35 * U / n, "a", max(1, 4.2 / n ** .7))
+    f.raw(f'<circle class="c" cx="{N[0]}" cy="{H}" r="3.6"/>')
+    for n in (1, 2, 3):
+        f.text(N[0] - 212 / n + 10, H + U / n + 12, str(n), size=12)
+
+with Fig("same", 120) as f:
+    f.raw('<circle class="c" cx="128" cy="60" r="4"/>')
+    for k in range(9):
+        r = .7 ** k
+        f.dot(128 - 112 * r, 60 - 40 * r, "a", 3); f.dot(128 + 108 * r, 60 + 44 * r, "b", 3)
+
+with Fig("beside", 120) as f:
+    P = [(128 + 108 * .68 ** k * math.cos(1.9 * k + 2.9), 60 + 50 * .68 ** k * math.sin(1.9 * k + 2.9)) for k in range(7)]
+    for k, (x, y) in enumerate(P):
+        r = 17 / (k + 1)
+        f.dot(x, y, "b", 4.4 if k < 4 else 3)
+        a, b = x + r * math.cos(k), y + r * math.sin(k)
+        f.line(x, y, a, b, "h"); f.dot(a, b, "a", 2)
+
+with Fig("tents", 130) as f:
+    X, Y = lambda t: 128 + 24 * t, lambda v: 106 - 15 * v
+    f.line(6, Y(0), 250, Y(0), "h")
+    for c, k in ((-1.2, "l"), (.8, "l")):
+        f.path(f"M{n1(X(-5))} {n1(Y(abs(-5 - c)))}L{n1(X(c))} {n1(Y(0))}L{n1(X(5))} {n1(Y(abs(5 - c)))}", k)
+    f.line(X(.8), Y(0), X(.8), Y(2), "h"); f.dot(X(.8), Y(2), "b", 3); f.dot(X(-1.2), Y(0), "a", 3.4); f.dot(X(.8), Y(0), "a", 3.4)
+    f.text(X(-1.2), 126, "_x_"); f.text(X(.8), 126, "_x_′")
+
+with Fig("ends", 190) as f:
+    X = lambda u: 128 + 112 * u
+    f.line(X(-1), 18, X(1), 18)
+    for x in range(-12, 13):
+        f.line(X(x / (1 + abs(x))), 13, X(x / (1 + abs(x))), 23)
+    for u in (-1, 1):
+        f.raw(f'<circle class="c" cx="{n1(X(u))}" cy="18" r="3.6"/>')
+    S = 92.0
+    C = lambda u, v: (128 + S * u, 164 - S * v)
+    f.line(4, 164, 252, 164)
+    f.raw(f'<circle class="l" cx="128" cy="{n1(164 - S / 2)}" r="{n1(S / 2)}"/>')
+    for x in (-1, 0, 1, 2, 3, 5, 8, -2, -3, -5, -8):
+        f.dot(*C(x / (1 + x * x), x * x / (1 + x * x)), "a", 2.2)
+    f.line(*C(0, 1), *C(1.2, 0), "h"); f.dot(*C(1.2, 0), "b", 3); f.dot(*C(1.2 / 2.44, 1.44 / 2.44), "b", 3)
+    f.raw(f'<circle class="c" cx="128" cy="{n1(164 - S)}" r="3.6"/>')
+    f.text(128, 60, "_N_"); f.text(C(1.2, 0)[0], 182, "_x_")

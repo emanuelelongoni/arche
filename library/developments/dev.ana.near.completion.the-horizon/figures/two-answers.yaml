@@ -1,0 +1,48 @@
+# Two proofs that every metric space has a completion. Every strut is a true dependence: what stands lower is used by what
+# stands higher.
+alt: >-
+  Two proofs of one theorem, drawn as one body on one ground. Top: every metric space lies densely in a complete one. Ground: numbers that settle converge. On the left the sequences: from the ground, two sequences have a distance; from
+  this, beside each new point there is an old one, and so new points that settle converge. On the right the functions: from the ground, bounded functions are a complete space; the points become functions with the same distances, and their limits
+  form a complete part.
+caption: 'Read it from the bottom. On the left the wish is the point, on the right the list of distances. Both begin on the same ground. Only the left side makes the new points; on the right they are there already.'
+height: {wide: 640, narrow: 740}
+ground: {wide: 490, narrow: 570}
+rooms:
+  top:
+    text: 'Every space lies densely<br>in a complete one'
+    wide: [50, 60, 40, 108]
+    narrow: [50, 62, 66, 110]
+    tone: goal
+  diagonal:
+    text: 'New points that settle<br>have a limit'
+    wide: [22, 210, 34, 104]
+    narrow: [24, 232, 46, 104]
+  beside:
+    text: 'Beside each new point<br>there is an old one'
+    wide: [22, 320, 34, 104]
+    narrow: [24, 360, 46, 104]
+  limit:
+    text: 'Two sequences<br>have a distance'
+    wide: [22, 430, 32, 90]
+    narrow: [24, 482, 44, 94]
+  part:
+    text: 'The limits of our points<br>are a complete part<br>*points are functions<br>with the same distances*'
+    wide: [78, 235, 46, 112]
+    narrow: [76, 262, 58, 108]
+  functions:
+    text: 'Bounded functions<br>are a complete space'
+    wide: [78, 430, 34, 104]
+    narrow: [76, 482, 46, 102]
+  root:
+    text: 'Numbers that settle converge'
+    wide: [50, 575, 40, 112]
+    narrow: [50, 670, 56, 112]
+    tone: ground
+struts:
+  - [diagonal, top, 14, 20]
+  - [part, top, 14, -20]
+  - [beside, diagonal, 14, 0]
+  - [limit, beside, 14, 0]
+  - [functions, part, 14, 0]
+  - [root, limit, 14, -20]
+  - [root, functions, 14, 20]

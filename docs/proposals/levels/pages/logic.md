@@ -231,7 +231,7 @@ An element of a type. A statement is read as the type of its proofs. A proof of 
    - *Leads to* [What is left of distance when only the open sets are kept?](topology.md#opens): The open sets of any space form a Heyting algebra. The proof given for the line uses only unions and finite intersections, so it carries across.
    - *For the writer:* The proof in the opening is correct and names no numbers. This is the use of the excluded middle that the reading is about. Return to it after the theorem, whose text has two numbers that do the same. Put the table of rules beside the rules of `logic.sentences.rules`. The definition of Heyting algebras is for one purpose here: to show that something has no proof. The three values are enough for two of the formulas, and the open sets are needed for the third. The words partial order, greatest lower bound and least upper bound are explained in one line each; lane w2 defines them in general. Of the proof of completeness show the first step in full and of the second only the line about "if". The tempting claim is that a formula which is true for all truth values has a proof by these rules. It is refuted by the third value; `logic.lambda.false-classical` says the same with states of knowledge. Problem to use: `x.logic.typed.which`.
 2. **How does one prove something for every x, and what does it mean to have an example?** 1 atoms.
-   - *Answer:* By a function that gives for each x a proof of the statement about x. So the type of its value depends on the argument. An example is a pair: the thing, and a proof that it does what is asked. From a proof that every x has a y one can then simply read off a function that chooses y.
+   - *Answer:* By a function that gives for each x its own kind of answer: a proof of the statement about x. So the type of its value depends on the argument. An example is a pair: the thing, and a proof that it does what is asked. From a proof that every x has a y one can then simply read off a function that chooses y.
    - *Opening:* A function is asked for the birthday of a person and answers with a date. Another is asked for a natural number $n$ and answers with a list of exactly $n$ names. In which set do its answers lie?
    - *Afterwards the reader can* read a type with products and sums over types as a sentence with quantifiers
    - *Afterwards the reader can* write down the functions that prove simple laws for "every" and "some"
@@ -264,7 +264,7 @@ An element of a type. A statement is read as the type of its proofs. A proof of 
    - *Leads to* [Which orders have no infinite bad sequence?](#strength): Induction over trees with infinitely many branches is much stronger than induction over numbers.
    - *For the writer:* Answer the opening with the reading in which every type is empty or a point. All rules hold there, and zero and one are the same. Compare it with the circle in `numbers/counting-on`, on which induction holds as well. Then show what a universe adds. The first definition collects all rules, and here only the type of small types in it is new. The definition of inductive types is for having one rule instead of a new one for every type. The example with lists shows why the transport is needed in ordinary programs. Problem to use: `x.logic.typed.two`, whose second part surprises even people who write programs.
 5. **Is there a type of all types?** 1 atoms.
-   - *Answer:* No. If there were one, one could build a tree that has every tree as a branch, and so itself. But no tree is one of its own branches, as an induction shows. So there is a sequence of universes, each an element of the next.
+   - *Answer:* No. If there were one, one could build a tree that has every tree as a branch, and so itself. But no tree is one of its own branches, as an induction shows. One therefore works with a sequence of universes, each an element of the next.
    - *Opening:* A catalogue may list catalogues, and among them itself: one only has to print its own title. A tree is built from its branches. Can a tree be one of its own branches?
    - *Afterwards the reader can* say what a universe is for, and write a family of types as a function
    - *Afterwards the reader can* prove by induction that no tree is its own branch
@@ -301,8 +301,8 @@ What a sentence can and cannot see.
 
 ### What does the finiteness of proofs force on infinite structures?
 
-1. **What is compactness, and what does it build?** 4 atoms.
-   - *Needs, traced:* [Is there a normal form over every field?](linear.md#canonical) · [Is the compactness of logic the compactness of spaces?](#compactness) · [How does an ultraproduct prove it again?](#compactness)
+1. **What is compactness, and what does it build?** 3 atoms.
+   - *Needs, traced:* [Is the compactness of logic the compactness of spaces?](#compactness) · [How does an ultraproduct prove it again?](#compactness)
 2. **How does an ultraproduct prove it again?** 3 atoms.
    - *Needs, traced:* [In how many forms does choice appear?](#choice) · [Is the compactness of logic the compactness of spaces?](#compactness)
 3. **How large can models be?** 1 atoms.
@@ -310,7 +310,10 @@ What a sentence can and cannot see.
 4. **Why do injective polynomial maps hit everything?** *(bridge)* 3 atoms.
    - *Needs, traced:* [Is there a field where nothing is missing?](fields.md#adjoin) · [In how many forms does choice appear?](#choice) · [What is compactness, and what does it build?](#compactness) · [How are two injections turned into a bijection?](#sizes) · [Why does a consistent theory have a model?](#truth)
    - Joins: [How many free parameters does a field have?](fields.md#transcendence)
-5. **Is the compactness of logic the compactness of spaces?** *(bridge)* 8 atoms.
+5. **Which properties of a group are decided by its finitely generated subgroups, and which cannot be said in sentences?** *(bridge)* 2 atoms.
+   - *Needs, traced:* [Is there a normal form over every field?](linear.md#canonical) · [What is compactness, and what does it build?](#compactness)
+   - Joins: [What do the laws of a group already force?](groups.md#group-laws) · [Why does everything that is true in every structure have a proof?](#truth)
+6. **Is the compactness of logic the compactness of spaces?** *(bridge)* 8 atoms.
    - Joins: [What does compactness let one do?](topology.md#compact) · [What is left of distance when only the open sets are kept?](topology.md#opens) · [How much disorder is possible?](combinatorics.md#ramsey) · [When can everyone be matched?](combinatorics.md#matching-c) · [What does an infinite extension know that its finite parts do not?](fields.md#infinite-galois)
 
 <a id="categorical"></a>

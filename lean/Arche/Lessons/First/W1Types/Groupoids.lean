@@ -156,6 +156,92 @@ theorem groupoids :
   · exact ⟨Equiv.refl G, rfl, fun _ _ => rfl⟩
   · exact exists_ne (1 : G)
 
+/-! ### The example: the turns of a square -/
+
+lemma map_back {A : Type u} [Groupoid.{v} A] (B : A ⥤ Type w) {x y : A} (u : x ⟶ y) (b : B.obj y) :
+    B.map u (B.map (Groupoid.inv u) b) = b := by
+  rw [← CategoryTheory.comp_apply, ← B.map_comp, Groupoid.inv_comp]; simp
+
+/-- The family `(x, y, q) ↦ (B(x) → B(y))` over `E`. The arrow `(u, v)` carries `f` to
+`B(v) ∘ f ∘ B(u⁻¹)`. -/
+def maps {A : Type u} [Groupoid.{v} A] (B : A ⥤ Type w) : Triple A ⥤ Type w where
+  obj t := B.obj t.x → B.obj t.y
+  map f := TypeCat.ofHom fun g b => B.map (Square.v f) (g (B.map (Groupoid.inv (Square.u f)) b))
+  map_id t := by
+    ext g b
+    change B.map (𝟙 t.y) (g (B.map (Groupoid.inv (𝟙 t.x)) b)) = g b
+    rw [show Groupoid.inv (𝟙 t.x) = 𝟙 t.x by rw [Groupoid.inv_eq_inv, IsIso.inv_id]]
+    simp
+  map_comp {r s t} f f' := by
+    ext g b
+    change B.map (Square.v f ≫ Square.v f') (g (B.map (Groupoid.inv (Square.u f ≫ Square.u f')) b))
+      = B.map (Square.v f') (B.map (Square.v f) (g (B.map (Groupoid.inv (Square.u f))
+        (B.map (Groupoid.inv (Square.u f')) b))))
+    rw [Groupoid.inv_eq_inv, IsIso.inv_comp, ← Groupoid.inv_eq_inv, ← Groupoid.inv_eq_inv]
+    simp
+
+/-- Transport in this reading. As in `logic.typed.paths` it is the element of
+`(x, y, q) ↦ (B(x) → B(y))` which the rule J gives for `d(x) = id`: the only one with the value `id` at
+`(x, x, id_x)`. Its value at `(x, y, q)` is `B(q)`. -/
+theorem transport_eq {A : Type u} [Groupoid.{v} A] (B : A ⥤ Type w) :
+    IsElement (onDiagonal (maps B)) (fun _ b => b) ∧
+    ∀ c : ∀ t : Triple A, B.obj t.x → B.obj t.y,
+      (IsElement (maps B) c ∧ ∀ x, c ⟨x, x, 𝟙 x⟩ = fun b => b) ↔ c = fun t b => B.map t.q b := by
+  have hd : IsElement (onDiagonal (maps B)) (fun _ b => b) := by
+    intro x y u; funext b
+    exact map_back B u b
+  have val : (fun t : Triple A => (maps B).map (toTriple t) (fun b => b)) =
+      fun t b => B.map t.q b := by
+    funext t b
+    change B.map t.q (B.map (Groupoid.inv (𝟙 t.x)) b) = B.map t.q b
+    rw [Groupoid.inv_eq_inv, IsIso.inv_id]; simp
+  refine ⟨hd, fun c => ⟨fun h => ?_, ?_⟩⟩
+  · rw [← val]; exact funext fun t => forced (maps B) _ c h.1 h.2 t
+  · rintro rfl
+    have := allowed (maps B) _ hd
+    rw [val] at this
+    exact ⟨this.1, fun x => by funext b; simp⟩
+
+/-- The corners `(±1, ±1)` of a square with centre `(0, 0)` -/
+abbrev Corner : Type := ℤˣ × ℤˣ
+
+/-- The turn by a quarter: `(x, y) ↦ (-y, x)` -/
+def quarter (p : Corner) : Corner := (-p.2, p.1)
+
+/-- The group of the four turns; `k` stands for the turn by `k` quarters. -/
+abbrev Turn : Type := Multiplicative (ZMod 4)
+
+/-- The turn by `k` quarters: `k` times a quarter -/
+def turn (k : Turn) : Corner → Corner := quarter^[(Multiplicative.toAdd k).val]
+
+lemma turn_one : turn 1 = id := rfl
+lemma turn_mul : ∀ (k l : Turn) (p : Corner), turn (k * l) p = turn k (turn l p) := by decide
+
+/-- The family `B` with `B(*)` the set of the corners, on which each turn acts -/
+def corners : Pt.{0, 0} Turn ⥤ Type where
+  obj _ := Corner
+  map k := TypeCat.ofHom (turn k)
+  map_id _ := rfl
+  map_comp k l := by
+    apply ConcreteCategory.hom_ext; intro p; exact turn_mul l k p
+
+/-- The example of `logic.typed.groupoids`: `* = *` has four elements, and different ones move the
+corners differently. The rule J gives exactly one transport `c` in the family of the corners, and
+along `k` it is the turn `k`. The turn `refl_*` moves no corner, and some turn moves one; in fact every
+turn except `refl_*` moves all of them. -/
+theorem square :
+    Nat.card ((Pt.star : Pt.{0, 0} Turn) ⟶ .star) = 4 ∧ Function.Injective turn ∧
+    (∃ c : ∀ t : Triple (Pt.{0, 0} Turn), corners.obj t.x → corners.obj t.y,
+      (∀ c', (IsElement (maps corners) c' ∧ ∀ x, c' ⟨x, x, 𝟙 x⟩ = fun b => b) ↔ c' = c) ∧
+        ∀ k : Turn, c ⟨.star, .star, k⟩ = turn k) ∧
+    (∀ p : Corner, corners.map (𝟙 .star) p = p) ∧
+    (∃ (k : (Pt.star : Pt.{0, 0} Turn) ⟶ .star) (p : Corner), corners.map k p ≠ p) ∧
+    ∀ k : Turn, k ≠ 1 → ∀ p, turn k p ≠ p := by
+  refine ⟨Nat.card_zmod 4, by decide,
+    ⟨_, (transport_eq corners).2, fun _ => rfl⟩, fun _ => rfl, ?_, by decide⟩
+  · exact ⟨Multiplicative.ofAdd (1 : ZMod 4), (1, 1),
+      (by decide : turn (Multiplicative.ofAdd 1) (1, 1) ≠ (1, 1))⟩
+
 /-! ### A loop that is not trivial -/
 
 /-- The groupoid of the example: one object `*`, and `Hom(*, *) = {1, -1}` -/

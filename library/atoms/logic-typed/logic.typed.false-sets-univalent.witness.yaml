@@ -15,7 +15,7 @@ body: |-
 
   *A reading in which it is true*
 
-  Take, instead of all small sets, the groupoid whose objects are the subsets of $\mathbb N$ and whose arrows are the bijections between them. As in [[logic.typed.groupoids]] an equation $A=B$ is read as the set of arrows. So a proof of $A=B$ is a bijection from $A$ to $B$, and the transport along it for the family of the sets themselves is this bijection. For this collection of sets the equalities are exactly the equivalences. It is too small to be closed under forming types of functions, because there are more maps $\mathbb N\to\mathbb N$ than numbers. Voevodsky's model repairs this with much more work.
+  Take, instead of the set $\mathsf U$, the groupoid whose objects are the subsets of $\mathbb N$ and whose arrows are the bijections between them. As in [[logic.typed.groupoids]] an equation $A=B$ is read as the set of arrows. So a proof of $A=B$ is a bijection from $A$ to $B$, and the transport along it for the family of the sets themselves is this bijection. For this collection of sets the equalities are exactly the equivalences. It is too small to be closed under forming types of functions, because there are more maps $\mathbb N\to\mathbb N$ than numbers. Voevodsky's model repairs this with much more work.
 source:
   path: docs/commissions/first-words/README.md
   original: true
@@ -35,3 +35,17 @@ parts:
   title: Where the argument breaks
 - id: a-reading-in-which-it-is-true
   title: A reading in which it is true
+lean:
+  path: lean/Arche/Lessons/First/W1Types/SetsNotUnivalent.lean
+  declaration: Arche.Lessons.First.W1Types.SetsNotUnivalent.setsNotUnivalent
+  scope: All three parts. The reading by sets is the certified model of logic.lambda.set-model, with any closed
+    set W as the value of U, so also the smallest one; that a closed set exists is shown in Lean's next larger universe
+    of sets. The set for ∑n ∑m (n+m = s0) is the value of the formal type, lies in W and consists of the two pairs;
+    an equation A = B in U has exactly one element if A and B are the same set and none otherwise; its bijections
+    with itself are exactly the identity and the exchange; the set for A ≃ A, the value of the formal type with
+    both inverse functions and their proofs, has two different elements, and no function between the two sets is
+    a bijection. The claim is refuted for any choice of the functions from A = B to A ≃ B, so in particular for
+    eqv, whose formal term is not written out. {0} and {1} are in bijection and different. In the groupoid of the
+    subsets of ℕ transport along a bijection is this bijection, and the universe is univalent; it is too small for
+    function types, since no set of numbers is in bijection with the set of all maps ℕ→ℕ. The remark on Voevodsky's
+    model is not formalised.

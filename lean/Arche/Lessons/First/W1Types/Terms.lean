@@ -1,3 +1,4 @@
+import Arche.Lessons.Approximation.Logarithm
 import Arche.Lessons.Lambda.Kripke
 
 /-!
@@ -188,15 +189,42 @@ theorem no_proof_of_false : ¬ D ∅ F.bot := fun d =>
 def refuteBoth : Tm :=
   lam (pair (lam (app (var 1) (inl (var 0)))) (lam (app (var 1) (inr (var 0)))))
 
+/-! ### A proof of another kind -/
+
+/-- `c ^ √2 = √2 ^ 2 = 2` for `c = √2 ^ √2`. -/
+theorem power_of_power : ((√2 : ℝ) ^ (√2 : ℝ)) ^ (√2 : ℝ) = 2 := by
+  rw [← Real.rpow_mul (Real.sqrt_nonneg 2), Real.mul_self_sqrt (by norm_num), Real.rpow_two,
+    Real.sq_sqrt (by norm_num)]
+
+/-- There are irrational `a` and `b` with `a ^ b` rational, by asking whether `√2 ^ √2` is rational. -/
+theorem irrational_powers : ∃ a b : ℝ, Irrational a ∧ Irrational b ∧ ∃ r : ℚ, (r : ℝ) = a ^ b := by
+  by_cases h : ∃ r : ℚ, (r : ℝ) = (√2 : ℝ) ^ (√2 : ℝ)
+  · exact ⟨√2, √2, irrational_sqrt_two, irrational_sqrt_two, h⟩
+  · exact ⟨(√2 : ℝ) ^ (√2 : ℝ), √2, h, irrational_sqrt_two, 2, by rw [power_of_power]; norm_num⟩
+
+/-- The other proof names the numbers `√2` and `2 log₂ 3`. -/
+theorem named_powers : Irrational √2 ∧ Irrational (2 * Real.logb 2 3) ∧
+    (√2 : ℝ) ^ (2 * Real.logb 2 3) = 3 := by
+  have e : Real.logb 2 9 = 2 * Real.logb 2 3 := by
+    rw [show (9 : ℝ) = 3 ^ 2 by norm_num, Real.logb_pow]
+    norm_num
+  obtain ⟨_, h, k, l⟩ := Approximation.Logarithm.witness
+  exact ⟨h, e ▸ k, e ▸ l⟩
+
 /-- **logic.typed.proofs.proof.** For all types `A₁, …, Aₙ` and `B` there is a term `t` with
 `x₁ : A₁, …, xₙ : Aₙ ⊢ t : B` if and only if `|B|` can be deduced from `|A₁|, …, |Aₙ|` by the
 intuitionistic rules. There is no proof of `⊥`, and no term of type `0`, without assumptions. The term
-of the example has the type `¬(A + B) → ¬A × ¬B`. -/
+of the example has the type `¬(A + B) → ¬A × ¬B`. There are irrational `a` and `b` with `a ^ b`
+rational; `(√2 ^ √2) ^ √2 = 2`; and `√2` and `2 log₂ 3` are irrational with `√2 ^ (2 log₂ 3) = 3`. -/
 theorem proofs_are_elements :
     (∀ (Γ : List Ty) (B : Ty), (∃ t, Has Γ t B) ↔ D {x | x ∈ Γ.map form} (form B)) ∧
     (¬ D ∅ F.bot ∧ ¬ ∃ t, Has [] t zero) ∧
-    ∀ A B : Ty, Has [] refuteBoth (arr (sum A B).not (prod A.not B.not)) := by
-  refine ⟨term_iff_deduction, ⟨no_proof_of_false, ?_⟩, fun A B => ?_⟩
+    (∀ A B : Ty, Has [] refuteBoth (arr (sum A B).not (prod A.not B.not))) ∧
+    (∃ a b : ℝ, Irrational a ∧ Irrational b ∧ ∃ r : ℚ, (r : ℝ) = a ^ b) ∧
+    ((√2 : ℝ) ^ (√2 : ℝ)) ^ (√2 : ℝ) = 2 ∧
+    Irrational √2 ∧ Irrational (2 * Real.logb 2 3) ∧ (√2 : ℝ) ^ (2 * Real.logb 2 3) = 3 := by
+  refine ⟨term_iff_deduction, ⟨no_proof_of_false, ?_⟩, fun A B => ?_,
+    irrational_powers, power_of_power, named_powers⟩
   · intro h
     have d := (term_iff_deduction [] zero).mp h
     have e : forms [] = ∅ := by simp [forms]

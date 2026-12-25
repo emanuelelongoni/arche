@@ -23,7 +23,7 @@ body: |-
 
   Here $\lambda x.t$ is the function that sends $x$ to $t$, and $\operatorname{case}(c,x.t,y.u)$ is $t$ or $u$, according to the side from which $c$ comes.
 
-  *Computation.* What has been made and is then used can be computed. Let $t[a/x]$ be $t$ with $a$ inserted for $x$. Then
+  *Computation.* What has been made and is then used can be computed. Let $t[a/x]$ be $t$ with $a$ inserted for $x$. If a variable of $a$ would be caught by a $\lambda$ or a $\operatorname{case}$ in $t$, the bound variable is renamed first, as in formulas ([[logic.sentences.substitution]]). Then
   $$(\lambda x.t)\,a\equiv t[a/x],\qquad\pi_1(a,b)\equiv a,\qquad\pi_2(a,b)\equiv b,$$
   $$\operatorname{case}(\operatorname{inl}a,x.t,y.u)\equiv t[a/x],\qquad\operatorname{case}(\operatorname{inr}b,x.t,y.u)\equiv u[b/y].$$
 
@@ -39,3 +39,6 @@ requires:
 - atom: set.maps.pairs
   capability: recognise
   reason: Pairs of elements and their two members are known from sets.
+- atom: logic.sentences.substitution
+  capability: recognise
+  reason: Variables of an inserted term must not be caught.

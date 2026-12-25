@@ -39,3 +39,12 @@ steps:
   title: Three formulas without a proof
   after:
   - s1
+lean:
+  path: lean/Arche/Lessons/First/W1Types/Heyting.lean
+  declaration: Arche.Lessons.First.W1Types.Heyting.heyting_complete
+  scope: Parts (a), (b) and (c), and the consequence that P + ¬P has no term without assumptions for a basic type
+    P. A Heyting algebra is that of Lean's library, where "c ≤ a → b if and only if c ∧ a ≤ b" is an axiom. Part
+    (a) holds for algebras in every universe; part (b) asks for the value 1 only in the algebras of the lowest universe,
+    which contains the algebra of classes of formulas constructed in Step 2. For (c) the three values are 0 < 1
+    < 2, with the operations checked against the text, and the open sets of the real line are shown to be those
+    of the text. The route is that of the prose.

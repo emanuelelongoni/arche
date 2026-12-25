@@ -3,7 +3,8 @@ kind: definition
 cluster: logic-typed
 status: draft
 title: The type of proofs that two elements are equal
-gist: An equation is a type with one constructor, refl, and one rule, which says that it is enough to look at refl.
+gist: An equation is a type, refl is a proof that something equals itself, and one rule says that it is enough to
+  look at refl.
 body: |-
   Let $A$ be a type. For $a,a':A$ there is a type $a=_Aa'$, also written $a=a'$. Its elements are the *proofs* that $a$ and $a'$ are equal.
 
@@ -16,7 +17,7 @@ body: |-
 
   *A first use.* From $q:a=_Aa'$ we make an element of $a'=_Aa$. Which type should $C(x,y,q)$ be? What we want for $a$, $a'$ and $q$ is $a'=_Aa$. So let $C(x,y,q)$ be $y=_Ax$. For $y=x$ and $q=\operatorname{refl}_x$ this is $x=_Ax$, and there we have $d(x)=\operatorname{refl}_x$. So $J(d,q):a'=_Aa$.
 
-  *Two kinds of equality.* The sign $\equiv$ belongs to the rules: a computation decides it, and it has no proofs. The sign $=$ is a type, and an element of it can be the result of a long argument.
+  *Two kinds of equality.* The sign $\equiv$ belongs to the rules: it says that both sides can be computed to be the same, and there are no elements that prove it. The sign $=$ is a type, and an element of it can be the result of a long argument.
 source:
   path: docs/commissions/first-words/README.md
   original: true

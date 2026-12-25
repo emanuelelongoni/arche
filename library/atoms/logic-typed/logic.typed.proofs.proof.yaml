@@ -29,3 +29,15 @@ steps:
   after:
   - s1
   - s2
+lean:
+  path: lean/Arche/Lessons/First/W1Types/Terms.lean
+  declaration: Arche.Lessons.First.W1Types.Terms.proofs_are_elements
+  scope: 'The equivalence of (a) and (b) for every finite context and every type, with all the typing rules of logic.typed.types
+    and the intuitionistic deductions of the certificate of logic.lambda.kripke, together with the example term
+    and the fact that ⊥ has no proof and 0 no term without assumptions. Step 1 is an induction on the term and Step
+    2 one on the deduction, with explicit terms from A to |A| and back; these are applied already where an assumption
+    is used. Variables are written as positions in the context instead of names. The last paragraph of the statement
+    is included: irrational a and b with a^b rational exist, by the case distinction of the text; (√2^√2)^√2 = 2;
+    and √2 and 2·log₂3 are irrational with √2^(2·log₂3) = 3, from the certificate of nt.approx.false-power.witness.
+    Its remarks on what such a proof does not say are not formalised. The computation rules for terms play no part
+    and are not formalised, nor is the informal reading of proofs as pairs, choices and functions.'

@@ -41,3 +41,13 @@ parts:
   title: Where the argument breaks
 - id: an-old-acquaintance
   title: An old acquaintance
+lean:
+  path: lean/Arche/Lessons/First/W1Types/Trees.lean
+  declaration: Arche.Lessons.First.W1Types.Trees.false_constructors
+  scope: 'Lean refuses this inductive type, so the claim is written with an assumed type: for a list of constructors
+    with arbitrary argument types, a type with these constructors and functions defined by cases that compute on
+    them, while ⊥ has no element. For the one constructor c from D → ⊥ to D the function r with r(c f) = f is defined
+    by cases, and w(c w) is an element of ⊥, so the claim is refuted; the equation for r is not needed for this.
+    The endless computation is proved for terms with one variable: from w(c w) the only step leads to r(c w)(c w),
+    and from there the only step leads back. The rule for permitted constructors and the comparison with Russell''s
+    paradox are prose.'

@@ -104,6 +104,23 @@ lemma mem_two {W z : ZFSet.{v}} : z ∈ two W ↔ z = x₀ ∨ z = x₁ := by
 lemma mem_eqU (W A : ZFSet.{v}) {p : ZFSet} : p ∈ eqU W A A ↔ p = ∅ :=
   mem_eqSet.trans (and_iff_right rfl)
 
+/-- `A =_U B` has exactly one element if `A` and `B` are the same, and otherwise it is empty. -/
+lemma mem_eqU' (W A B : ZFSet.{v}) {p : ZFSet} : p ∈ eqU W A B ↔ A = B ∧ p = ∅ := mem_eqSet
+
+/-- No set of numbers is in bijection with the set of all maps `ℕ → ℕ` (Cantor's diagonal). -/
+lemma too_small (S : Set ℕ) : ¬ Nonempty (S ≃ (ℕ → ℕ)) := by
+  rintro ⟨e⟩
+  -- `F` lists all maps `ℕ → ℕ`; the map `n ↦ F n n + 1` is not on the list
+  classical
+  let F (n : ℕ) : ℕ → ℕ := if h : n ∈ S then e ⟨n, h⟩ else fun _ => 0
+  let n := e.symm fun k => F k k + 1
+  have h : F n.1 = fun k => F k k + 1 := by
+    change (if h : n.1 ∈ S then e ⟨n.1, h⟩ else fun _ => 0) = _
+    rw [dite_eq_left n.2]
+    exact e.apply_symm_apply _
+  have := congrFun h n.1
+  omega
+
 /-! ### The two bijections -/
 
 open Classical in
@@ -206,13 +223,15 @@ the exchange, `two W ≃ two W` has two different elements, and no function from
 bijective.
 Where the argument breaks: `{0}` and `{1}` are in bijection and different.
 The other reading: in the universe of the subsets of `ℕ`, where an equation `A = B` is a bijection, the
-transport along it for the sets themselves is this bijection, and the universe is univalent. -/
+transport along it for the sets themselves is this bijection, and the universe is univalent. It is too small for
+the type of the functions `ℕ → ℕ`. -/
 theorem setsNotUnivalent :
     (∃ W : ZFSet.{1}, Closed W) ∧
     (∀ W : ZFSet.{v}, Closed W →
       (∀ eqv : ∀ A B : Elts W, Elts (eqU W A.1 B.1) → Elts (eqvU W A.1 B.1),
         ¬ ∀ A B, IsEqv (eqv A B)) ∧
       two W ∈ W ∧ (∀ z, z ∈ two W ↔ z = x₀ ∨ z = x₁) ∧ x₀.{v} ≠ x₁ ∧
+      (∀ A B p, p ∈ eqU W A B ↔ A = B ∧ p = ∅) ∧
       (∀ p, p ∈ eqU W (two W) (two W) ↔ p = ∅) ∧
       ((∀ s : Elts (two W) → Elts (two W), Function.Bijective s ↔ s = id ∨ s = exMap W) ∧
         id ≠ exMap W) ∧
@@ -221,11 +240,12 @@ theorem setsNotUnivalent :
     (Nonempty (Elts {num.{v} 0} ≃ Elts {num.{v} 1}) ∧ ({num 0} : ZFSet.{v}) ≠ {num 1}) ∧
     ((∀ (A B : Set ℕ) (q : A ≃ B),
         SmallSets.reading.tr SmallSets.reading.elFam (A := A) (B := B) q = q) ∧
-      SmallSets.reading.Univalent) := by
+      SmallSets.reading.Univalent ∧ ∀ S : Set ℕ, ¬ Nonempty (S ≃ (ℕ → ℕ))) := by
   refine ⟨⟨_, closed_vonNeumann (κ := Cardinal.univ.{0, 1}) Cardinal.IsInaccessible.univ⟩,
-    fun W hW => ⟨fun eqv h => ?_, two_mem hW, fun z => mem_two, x_ne, fun p => mem_eqU W _,
+    fun W hW => ⟨fun eqv h => ?_, two_mem hW, fun z => mem_two, x_ne,
+      fun A B p => mem_eqU' W A B, fun p => mem_eqU W _,
       bijections W, ?_, fun F hF => no_bijection W F hF.2⟩, ⟨?_, ?_⟩,
-    fun A B q => Univalence.SmallSets.tr_eq q, Univalence.SmallSets.univalent⟩
+    fun A B q => Univalence.SmallSets.tr_eq q, Univalence.SmallSets.univalent, too_small⟩
   · obtain ⟨_, k, hk⟩ := h ⟨_, two_mem hW⟩ ⟨_, two_mem hW⟩
     exact no_bijection W _ fun e => ⟨k e, hk e⟩
   · obtain ⟨h1, h2, ne⟩ := two_equivalences W

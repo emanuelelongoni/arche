@@ -12,7 +12,7 @@ body: |-
 
   *Where the argument breaks*
 
-  To use the rule one has to name a type $C(x,y,q)$ for all $x$, $y$ and $q:x=_Ay$. The claim $q=\operatorname{refl}_x$ is such a type only if $x$ and $y$ are the same, since $\operatorname{refl}_x$ has the type $x=_Ax$ and $q$ the type $x=_Ay$. With both ends fixed at $a$ there is nothing to which the rule could be applied.
+  To use the rule one has to name a type $C(x,y,q)$ for all $x$, $y$ and $q:x=_Ay$. The claim $q=\operatorname{refl}_x$ is such a type only if $x$ and $y$ are the same, since $\operatorname{refl}_x$ has the type $x=_Ax$ and $q$ the type $x=_Ay$. So the claim cannot be written in the form that the rule needs. The rule can still be used for $q:a=_Aa$, for example to form $q^{-1}$, but then for a type $C(x,y,q)$ in which both ends may move.
 
   *A picture*
 
@@ -33,3 +33,11 @@ parts:
   title: Where the argument breaks
 - id: a-picture
   title: A picture
+lean:
+  path: lean/Arche/Lessons/First/W1Types/Groupoids.lean
+  declaration: Arche.Lessons.First.W1Types.Groupoids.false_one_proof
+  scope: 'The claim is stated for the readings of logic.typed.groupoids: a type is a groupoid, and the rule J is
+    the statement about families of sets proved there. It is refuted by the groupoid with one object and the arrows
+    1 and -1, for which the rule J is proved. A general notion of a reading of all types is not defined; a claim
+    about every reading contains this one. The sections on where the argument breaks and on the picture are not
+    formalised.'

@@ -120,6 +120,28 @@ theorem step2 {A B : R.U} (p : R.Id A B) (m : Op (R.El A)) (a a' : R.El A) :
   change R.tr (R.opFam R.elFam) (R.refl A) m (R.tr R.elFam _ a, R.tr R.elFam _ a') = R.tr R.elFam _ _
   rw [R.tr_refl (R.opFam R.elFam), R.tr_refl, R.tr_refl, R.tr_refl]
 
+/-- Step 2, the equation of (b) -/
+theorem step2_eq {A B : R.U} (m : Op (R.El A)) (e : Eqv (R.El A) (R.El B)) (p : R.Id A B)
+    (hp : ∀ a, R.tr R.elFam p a = e.f a) (a a' : R.El A) :
+    R.tr (R.opFam R.elFam) p m (e.f a, e.f a') = e.f (m (a, a')) := by
+  rw [← hp, ← hp, ← hp]
+  exact step2 p m a a'
+
+/-- Step 2, the commutative law: every element of `B` is some `f a`. -/
+theorem step2_comm {A B : R.U} (m : Op (R.El A)) (e : Eqv (R.El A) (R.El B)) (p : R.Id A B)
+    (hp : ∀ a, R.tr R.elFam p a = e.f a) (hm : ∀ a a', m (a, a') = m (a', a)) (b b' : R.El B) :
+    R.tr (R.opFam R.elFam) p m (b, b') = R.tr (R.opFam R.elFam) p m (b', b) := by
+  rw [← e.fh b, ← e.fh b', step2_eq m e p hp, hm, ← step2_eq m e p hp]
+
+/-- Step 2, the associative law -/
+theorem step2_assoc {A B : R.U} (m : Op (R.El A)) (e : Eqv (R.El A) (R.El B)) (p : R.Id A B)
+    (hp : ∀ a, R.tr R.elFam p a = e.f a)
+    (hm : ∀ a a' a'', m (m (a, a'), a'') = m (a, m (a', a''))) (b b' b'' : R.El B) :
+    R.tr (R.opFam R.elFam) p m (R.tr (R.opFam R.elFam) p m (b, b'), b'') =
+      R.tr (R.opFam R.elFam) p m (b, R.tr (R.opFam R.elFam) p m (b', b'')) := by
+  rw [← e.fh b, ← e.fh b', ← e.fh b'']
+  simp only [step2_eq m e p hp, hm]
+
 /-- The exchange of the two truth values, carried to a type with exactly the elements `tt`, `ff` -/
 def swap {T : Type v} (b : Bool ≃ T) : Eqv T T where
   f x := b (!b.symm x)
@@ -258,7 +280,7 @@ end SmallSets
 /-- `logic.typed.univalence.proof`. Let `R` be a univalent universe.
 (a) For each equivalence `e` from `A` to `B` there is `p : A = B` whose transport is `e`.
 (b) If the transport along `p` is `e`, it carries each operation `m` on `A` to an operation `m'` on `B`
-with `m' (e a, e a') = e (m (a, a'))`.
+with `m' (e a, e a') = e (m (a, a'))`. If `m` is associative or commutative, so is `m'`.
 (c) If `two` is in the universe, there is `p : two = two` that is different from `refl`, and so there
 are two different proofs of an equation.
 The last part says that there is a univalent universe that contains a type with two elements. -/
@@ -268,16 +290,20 @@ theorem univalence :
         ∃ p : R.Id A B, ∀ a, R.tr R.elFam p a = e.f a) ∧
       (∀ (A B : R.U) (m : Op (R.El A)) (e : Eqv (R.El A) (R.El B)) (p : R.Id A B),
         (∀ a, R.tr R.elFam p a = e.f a) →
-        ∀ a a', R.tr (R.opFam R.elFam) p m (e.f a, e.f a') = e.f (m (a, a'))) ∧
+        ∃ m' : Op (R.El B), m' = R.tr (R.opFam R.elFam) p m ∧
+          (∀ a a', m' (e.f a, e.f a') = e.f (m (a, a'))) ∧
+          ((∀ a a' a'', m (m (a, a'), a'') = m (a, m (a', a''))) →
+            ∀ b b' b'', m' (m' (b, b'), b'') = m' (b, m' (b', b''))) ∧
+          ((∀ a a', m (a, a') = m (a', a)) → ∀ b b', m' (b, b') = m' (b', b))) ∧
       (∀ two : R.U, Nonempty (Bool ≃ R.El two) →
         (∃ p : R.Id two two, p = R.refl two → False) ∧
         ¬ ∀ (A B : R.U) (p q : R.Id A B), p = q)) ∧
     ∃ R : Reading.{0, 0, 0, 0}, R.Univalent ∧ ∃ two : R.U, Nonempty (Bool ≃ R.El two) := by
   refine ⟨fun R ua => ⟨fun A B e => Reading.step1 ua e, ?_, ?_⟩,
     SmallSets.reading, SmallSets.univalent, ({0, 1} : Set ℕ), ⟨SmallSets.two⟩⟩
-  · intro A B m e p hp a a'
-    rw [← hp, ← hp, ← hp]
-    exact Reading.step2 p m a a'
+  · intro A B m e p hp
+    exact ⟨_, rfl, Reading.step2_eq m e p hp, Reading.step2_assoc m e p hp,
+      Reading.step2_comm m e p hp⟩
   · rintro two ⟨b⟩
     obtain ⟨p, _, hp⟩ := Reading.step3 ua two b
     exact ⟨⟨p, hp⟩, fun h => hp (h _ _ _ _)⟩

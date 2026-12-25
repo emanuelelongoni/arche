@@ -6,7 +6,7 @@ title: Types that depend on elements
 gist: A function may have values in types that change with the argument, and a pair may have a second member whose
   type depends on the first.
 body: |-
-  *A family.* Let $A$ be a type. A type $B(x)$ may contain a variable $x:A$, and then $B(a)$ is a type for every $a:A$. For example, let $L(n)$ be the type of lists of exactly $n$ names, for a natural number $n$. In a context $x_1:A_1,\ldots,x_n:A_n$ each type $A_i$ may now contain the variables before it. From now on $\bot$ is written for the empty type $\mathbf 0$.
+  *A family.* Let $A$ be a type. A type $B(x)$ may contain a variable $x:A$, and then $B(a)$ is a type for every $a:A$. If $a\equiv a'$, then $B(a)\equiv B(a')$. Types that are equal by computation have the same elements: if $t:A$ and $A\equiv A'$, then $t:A'$. For example, let $L(n)$ be the type of lists of exactly $n$ names, for a natural number $n$. In a context $x_1:A_1,\ldots,x_n:A_n$ each type $A_i$ may now contain the variables before it. From now on $\bot$ is written for the empty type $\mathbf 0$.
 
   *Functions.* $\displaystyle\prod_{x:A}B(x)$ is the type of functions $f$ with $f\,a:B(a)$ for every $a:A$. An element is made as before: $\lambda x.b(x)$, if $x:A\vdash b(x):B(x)$. And $(\lambda x.b(x))\,a\equiv b(a)$. If $B$ does not depend on $x$, this is $A\to B$. A function in $\prod_{n:\mathsf N}L(n)$ gives for each number $n$ a list of exactly $n$ names.
 

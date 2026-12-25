@@ -12,7 +12,7 @@ body: |-
 
   *The first element*
 
-  For ordinary lists there is no function to $A$ that gives the first element, since the empty list has none. Here
+  For ordinary lists one has to say what the first element of the empty list is, and if $A$ is empty there is no answer. Here
   $$\lambda n.\lambda v.\pi_1v\ :\ \prod_{n:\mathsf N}V(s\,n)\to A$$
   is one. The empty list does not have the type $V(s\,n)$, and so the question does not come up.
 
@@ -46,3 +46,12 @@ parts:
   title: Joining two lists
 - id: where-a-proof-is-needed
   title: Where a proof is needed
+lean:
+  path: lean/Arche/Lessons/First/W1Types/Inductive.lean
+  declaration: Arche.Lessons.First.W1Types.Inductive.eg_lists
+  scope: 'The types V(n) with their computation rules, the form of the elements of V(3), the first element as a
+    function on V(s n), the joined list with its two rules, its type and the order of its elements, and a proof
+    p of 0 + n = n for which the transport of the empty list joined to v is equal to v. That ordinary lists have
+    no first element is formalised as: no function gives an element of A for every type A and every list over A.
+    That V(0 + n) and V(n) are not equal by computation for a variable n is a statement about the syntax and is
+    not formalised here.'

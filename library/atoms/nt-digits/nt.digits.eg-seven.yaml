@@ -1,0 +1,52 @@
+id: nt.digits.eg-seven
+kind: example
+cluster: nt-digits
+status: draft
+title: A square root of two in base seven
+gist: The equation has no solution in integers, but it can be solved modulo every power of seven, and the solutions
+  fit together.
+body: |-
+  *The first digits*
+
+  Modulo $7$ the squares are $0,1,2,4$, and $x^2\equiv2$ has the solutions $3$ and $4$. We begin with $3$ and look for the next digit $t$: $(3+7t)^2=9+42t+49t^2\equiv2\pmod{49}$ means $7+42t\equiv0\pmod{49}$, so $1+6t\equiv0\pmod7$ and $t=1$. In this way one finds
+  $$3,\quad10,\quad108,\quad2166,\quad4567.$$
+  Indeed $10^2-2=2\cdot7^2$, $108^2-2=34\cdot7^3$, $2166^2-2=1954\cdot7^4$ and $4567^2-2=1241\cdot7^5$.
+
+  *Why it goes on for ever*
+
+  Suppose that $r^2\equiv2\pmod{7^n}$ with $n\ge1$. For $s=r+7^nt$ we have $s^2\equiv r^2+2r\cdot7^nt\pmod{7^{n+1}}$. Since $7$ does not divide $2r$, exactly one digit $t$ makes $s^2\equiv2\pmod{7^{n+1}}$. So the system can be continued in exactly one way. It is a $7$-adic integer $x$ with $x^2=2$ and the digits
+  $$x=\ldots16213.$$
+  The other solution is $-x=\ldots50454$. There is no third one, because a solution has the last digit $3$ or $4$, and each of the two can be continued in only one way. This is a special case of [[nt.padic.simple-root]].
+
+  *What this says about integers*
+
+  No integer and no fraction has the square $2$ [[nt.approx.root-two]]. So the ring of $7$-adic integers contains a number that is not a fraction. There is no $7$-adic integer with the square $3$, because $3$ is not a square modulo $7$.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+requires:
+- atom: nt.digits.system
+  capability: apply
+  reason: Put solutions modulo all powers of seven together to one number.
+- atom: nt.padic.simple-root
+  capability: apply
+  reason: A simple root modulo p extends in exactly one way to every power of p.
+- atom: nt.approx.root-two
+  capability: read
+  reason: No fraction has the square two.
+parts:
+- id: the-first-digits
+  title: The first digits
+- id: why-it-goes-on-for-ever
+  title: Why it goes on for ever
+- id: what-this-says-about-integers
+  title: What this says about integers
+lean:
+  path: lean/Arche/Lessons/First/W8Digits/Seven.lean
+  declaration: Arche.Lessons.First.W8Digits.Seven.seven
+  scope: The solution x with last digit 3, its existence and uniqueness, its remainders and last five digits, those
+    of -x, that x and -x are the only solutions, that x is not a fraction, and that 3 is not a square. The squares
+    modulo 7, the calculation of the second digit, the table of the five numbers and the continuation by exactly
+    one digit are the separate theorems `mod_seven`, `next_digit`, `table` and `continued`. That the square root
+    of 2 is irrational is taken from Mathlib.

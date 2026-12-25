@@ -1,0 +1,62 @@
+id: lin.factor.one-sided.proof
+kind: proof
+cluster: lin-factor
+status: draft
+title: Factor the identity
+gist: The identity can be computed from an injective map and steered through a surjective one.
+body: |-
+  *The idea*
+
+  Both claims are cases of the question when a map factors through another. The other map is the identity.
+
+  *The argument*
+
+  *Step 1.* There is a linear $R$ with $R\circ T=\mathrm{id}_V$ if and only if $T$ is injective. By [[lin.factor.same-loss]] with $S=\mathrm{id}_V$ such an $R$ exists exactly if $\ker T\subseteq\{0\}$.
+
+  *Step 2.* There is a linear $R$ with $T\circ R=\mathrm{id}_Y$ if and only if $T$ is surjective. By [[lin.factor.same-reach]] with $S=\mathrm{id}_Y$ such an $R$ exists exactly if $Y\subseteq\operatorname{im}T$.
+
+  *Step 3.* If $\dim V=\dim Y$ is finite, each of the two equations implies the other. If one of them holds, then $T$ is injective or surjective, so it is bijective by [[lin.dimension.injective-iff-surjective]]. Compose the equation with $T^{-1}$. It gives $R=T^{-1}$, and the other equation follows. $\blacksquare$
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+proves: lin.factor.one-sided
+requires:
+- atom: lin.factor.same-loss
+  capability: apply
+  reason: Write the identity of $V$ as a composite $R\circ T$.
+- atom: lin.factor.same-reach
+  capability: apply
+  reason: Write the identity of $Y$ as a composite $T\circ R$.
+- atom: lin.dimension.injective-iff-surjective
+  capability: apply
+  reason: Conclude that the map is bijective.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: There is a linear $R$ with $R\circ T=\mathrm{id}_V$ if and only if $T$ is injective.
+  title: Injective maps
+- id: s2
+  output: There is a linear $R$ with $T\circ R=\mathrm{id}_Y$ if and only if $T$ is surjective.
+  title: Surjective maps
+- id: s3
+  output: If $\dim V=\dim Y$ is finite, each of the two equations implies the other.
+  title: Equal finite dimensions
+  after:
+  - s1
+  - s2
+hypotheses:
+- hypothesis: The dimensions are finite and equal.
+  used_in:
+  - s3
+  note: Used only in (c). For the shift of sequences one equation holds and the other does not.
+lean:
+  path: lean/Arche/Lessons/First/L1Rank/Factor.lean
+  declaration: Arche.Lessons.First.L1Rank.Factor.one_sided
+  scope: Parts (a), (b) and (c). Parts (a) and (b) are the two factorisation theorems of the same file with the
+    identity as the other map; in (c) the map is bijective because the dimensions are finite and equal (from Mathlib),
+    and composing with the inverse gives R = T⁻¹ and then the other equation.

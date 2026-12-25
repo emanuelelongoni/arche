@@ -2,17 +2,18 @@ id: top.limits.pushout.factor.proof
 kind: proof
 cluster: top-limits
 status: draft
+title: Read a class on either piece
+gist: The two maps agree on the pairs that generate the gluing, so the value of a class does not depend on the representative.
 body: |-
-  Read a representative in its own piece. Apply a on the left and b on the
-  right. Compatibility gives agreement on each generating pair, so the rule
-  descends to classes. Its restrictions are the given maps, so the test gives
-  continuity. Any rival agrees on each class by taking a representative from
-  either piece.
+  On the disjoint union let $h$ be $a$ on $X$ and $b$ on $Y$. The relation "$h$ takes the same value at both points" is an equivalence relation. It holds for each generating pair, because $a(f(z))=b(g(z))$. So it contains the smallest equivalence relation with these pairs, and $h$ is constant on the classes. Hence there is a function $v:Q\to W$ that sends the class of a point $p$ to $h(p)$. We have $v\circ i_X=a$ and $v\circ i_Y=b$. By [[top.limits.pushout.test]] $v$ is continuous.
+
+  Every class has a representative in $X$ or in $Y$. So a function on $Q$ is determined by its composites with $i_X$ and $i_Y$, and there is only one such $v$. $\blacksquare$
 source:
   path: library/sources/B.p079-082.squares.json
   part: pushout.factor.proof
 references:
 - arche.topology.proofs
+proves: top.limits.pushout.factor
 requires:
 - atom: top.limits.pushout.test
   capability: apply
@@ -35,6 +36,4 @@ steps:
 lean:
   declaration: Arche.TopologyTests.pushDesc
   path: lean/Arche/Lessons/TopologyTests.lean
-  scope: Quot.lift with the generating identifications, both restrictions, continuity and uniqueness
-    by representatives.
-proves: top.limits.pushout.factor
+  scope: Quot.lift with the generating identifications, both restrictions, continuity and uniqueness by representatives.

@@ -1,0 +1,72 @@
+id: top.nearness.axioms.proof
+kind: proof
+cluster: top-nearness
+status: draft
+title: The points all around which a set lies
+gist: Out of a neighbourhood one takes the points of which it is a neighbourhood, and the fourth rule says that
+  these form an open set.
+body: |-
+  *The idea*
+
+  A neighbourhood $N$ of $x$ need not be open, but it should contain an open set around $x$. There is only one candidate that needs no choice. It consists of all points $y$ such that $N$ is a neighbourhood of $y$ too.
+
+  *The argument*
+
+  *Step 1.* In a topological space the neighbourhoods satisfy (N1) to (N4). The whole space is a neighbourhood of $x$, and (N1) and (N2) are clear from the definition. If $x\in U\subseteq N$ and $x\in U'\subseteq N'$ with $U,U'$ open, then $U\cap U'$ is open and $x\in U\cap U'\subseteq N\cap N'$. This is (N3). For (N4) let $x\in U\subseteq N$ with $U$ open, and take $M=U$. For each $y\in U$ the same $U$ shows that $N$ is a neighbourhood of $y$.
+
+  *Step 2.* If the rules hold, the sets $U$ with $U\in\mathcal N(x)$ for all $x\in U$ are the open sets of a topology. For the empty set there is nothing to check. By (N1) some $N$ lies in $\mathcal N(x)$, and by (N2) so does $X$. If $x$ lies in a union of such sets, it lies in one of them, say $U$. Then $U\in\mathcal N(x)$, and by (N2) the union lies in $\mathcal N(x)$. If $U$ and $V$ are such sets and $x\in U\cap V$, then $U\cap V\in\mathcal N(x)$ by (N3).
+
+  *Step 3.* For this topology a set $N$ is a neighbourhood of $x$ if and only if $N\in\mathcal N(x)$. If $x\in U\subseteq N$ with $U$ open, then $U\in\mathcal N(x)$, and $N\in\mathcal N(x)$ by (N2). Conversely let $N\in\mathcal N(x)$, and let $U$ be the set of all $y\in X$ with $N\in\mathcal N(y)$. Then $x\in U$, and $U\subseteq N$ by (N1). We show that $U$ is open. Let $y\in U$. By (N4) there is $M\in\mathcal N(y)$ with $N\in\mathcal N(z)$ for all $z\in M$. This says that $M\subseteq U$. So $U\in\mathcal N(y)$ by (N2).
+
+  *Step 4.* A topology is determined by its neighbourhoods. Indeed a set is open if and only if it is a neighbourhood of each of its points. So any topology with the neighbourhoods $\mathcal N(x)$ has exactly the open sets of Step 2. $\blacksquare$
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+proves: top.nearness.axioms
+requires:
+- atom: top.nearness.neighbourhood
+  capability: apply
+  reason: A set is open exactly if it is a neighbourhood of each of its points.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: In a topological space the neighbourhoods satisfy (N1) to (N4).
+  title: The rules hold in a space
+- id: s2
+  output: If the rules hold, the sets $U$ with $U\in\mathcal N(x)$ for all $x\in U$ are the open sets of a topology.
+  title: The new open sets form a topology
+- id: s3
+  output: For this topology a set $N$ is a neighbourhood of $x$ if and only if $N\in\mathcal N(x)$.
+  title: Its neighbourhoods are the given ones
+  after:
+  - s2
+- id: s4
+  output: A topology is determined by its neighbourhoods.
+  title: There is only one such topology
+hypotheses:
+- hypothesis: Rule (N1)
+  used_in:
+  - s2
+  - s3
+- hypothesis: Rule (N2)
+  used_in:
+  - s2
+  - s3
+- hypothesis: Rule (N3)
+  used_in:
+  - s2
+- hypothesis: Rule (N4)
+  used_in:
+  - s3
+lean:
+  path: lean/Arche/Lessons/First/W4Topology/Neighbourhoods.lean
+  declaration: Arche.Lessons.First.W4Topology.Neighbourhoods.axioms
+  scope: 'Both parts, for an arbitrary set: the neighbourhoods in a space satisfy (N1) to (N4); families with the
+    four rules are the neighbourhoods for exactly one topology, whose open sets are the sets U that belong to N(x)
+    for all x in U. The four steps of the prose are separate declarations, and the topology is built from the rules
+    without filters.'

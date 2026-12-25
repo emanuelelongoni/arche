@@ -2,8 +2,11 @@ id: lin.maps.existence
 kind: statement
 cluster: linear-maps
 status: draft
-body: Given a basis (bᵢ) of V and arbitrary vectors wᵢ in Y over the same field K, there is
-  a linear T with T(bᵢ) = wᵢ for every i and T(v) = ∑ aᵢwᵢ for every v with coordinates aᵢ.
+title: Any values on a basis belong to a linear map
+gist: The coordinates of a vector say how to combine the chosen values.
+body: Let $V$ and $Y$ be vector spaces over the same field $K$, and let $(b_i)_{i\in I}$ be a basis of $V$. For
+  arbitrary vectors $w_i\in Y$ there is a linear map $T\colon V\to Y$ with $T(b_i)=w_i$ for all $i$. It is given
+  by $T(v)=\sum_ia_iw_i$, where the $a_i$ are the coordinates of $v$.
 source:
   path: library/sources/L.p093-096.extension.json
   part: existence

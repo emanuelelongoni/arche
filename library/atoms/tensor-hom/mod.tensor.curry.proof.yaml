@@ -3,6 +3,8 @@ kind: proof
 cluster: tensor-hom
 status: draft
 proves: mod.tensor.curry
+title: Each rule becomes a rule
+gist: The balancing rule for two arguments becomes linearity for the first one.
 body: |-
   *Idea.* As functions of two variables, $\varphi$ and $\Lambda(\varphi)$ carry the same values. What has to be checked is that the rules match: each rule for $\varphi$ becomes one rule for $\Lambda(\varphi)$, and the balancing rule becomes linearity over $R$.
 
@@ -27,6 +29,8 @@ body: |-
   *Step 5: sums.* Let $\varphi, \varphi' \in \operatorname{Bal}_{R,S}(M \times N, P)$. The pointwise sum, the zero map and $-\varphi$ obey the same rules, because addition in $P$ is commutative and $p \mapsto ps$ is additive. So $\operatorname{Bal}_{R,S}(M \times N, P)$ is an abelian group. Both $\Lambda(\varphi + \varphi')(m)(n)$ and $(\Lambda(\varphi) + \Lambda(\varphi'))(m)(n)$ equal $\varphi(m, n) + \varphi'(m, n)$, so $\Lambda$ is additive. In the same way $\Upsilon(\psi + \psi')(m, n) = \psi(m)(n) + \psi'(m)(n)$, so $\Upsilon$ is additive. With step 4 this proves part 2.
 
   *Step 6: zero modules.* An additive map sends $0$ to $0$. So $\varphi(0, n) = 0$ and $\varphi(m, 0) = 0$, and if $M$ or $N$ is zero, every $\varphi$ is zero. If $P$ is zero, this is clear. The other group is isomorphic to this one by part 2, so it is zero too. $\blacksquare$
+
+  *Remarks*
 
   *Where each rule enters.* The bimodule law is used in step 1 only, to keep $\alpha r$ linear over $S$. The balancing rule for $\varphi$ and linearity over $R$ for $\psi$ are exchanged for each other in steps 2 and 3. No product of scalars is ever reversed, so neither ring has to be commutative.
 
@@ -75,9 +79,11 @@ steps:
 lean:
   path: lean/Arche/Lessons/Modules/TensorHom.lean
   declaration: Arche.Lessons.Modules.TensorHom.curry_iso
-  scope: >-
-    The full statement, for any two rings and independent universes. Step 1 is pre_linear, pre_mul and the
-    module instance on RightHom, where the action on the argument is written out. Step 2 is curry, step 3 is
-    uncurry, and step 4 is uncurry_curry and curry_uncurry. Step 5 is the group instance on Bal, uncurry_add
-    and curryEquiv. Step 6 is curry_zero. Right modules are modules over the opposite ring. That linear maps
-    form a group under pointwise addition is taken from Mathlib.
+  scope: The full statement, for any two rings and independent universes. Step 1 is pre_linear, pre_mul and the
+    module instance on RightHom, where the action on the argument is written out. Step 2 is curry, step 3 is uncurry,
+    and step 4 is uncurry_curry and curry_uncurry. Step 5 is the group instance on Bal, uncurry_add and curryEquiv.
+    Step 6 is curry_zero. Right modules are modules over the opposite ring. That linear maps form a group under
+    pointwise addition is taken from Mathlib.
+parts:
+- id: remarks
+  title: Remarks

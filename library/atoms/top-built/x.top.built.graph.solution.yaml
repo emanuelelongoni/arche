@@ -1,0 +1,54 @@
+id: x.top.built.graph.solution
+kind: solution
+cluster: top-built
+status: draft
+title: Project the graph back
+gist: The first projection undoes the map onto the graph, and the second one gives the function.
+body: |-
+  *The answer*
+
+  (c) No. An example is $f(x)=\frac1x$ for $x\ne0$ and $f(0)=0$.
+
+  *The argument*
+
+  *Step 1.* The function $f$ is continuous if and only if $\gamma$ is a homeomorphism. The map $\gamma$ is bijective, and its inverse is the restriction of the projection $X\times Y\to X$ to $\Gamma$. So the inverse is always continuous. By the tests for maps into a subspace and into a product, $\gamma$ is continuous exactly if $x\mapsto x$ and $f$ are continuous.
+
+  *Step 2.* If $Y$ is a Hausdorff space and $f$ is continuous, then $\Gamma$ is closed. Let $(x,y)\notin\Gamma$, so $y\ne f(x)$. There are disjoint open sets $V\ni f(x)$ and $V'\ni y$. The set $f^{-1}(V)\times V'$ is open and contains $(x,y)$. If $(x',f(x'))$ lay in it, then $f(x')\in V\cap V'$, which is impossible. So the complement of $\Gamma$ is open.
+
+  *Step 3.* The function with $f(x)=\frac1x$ for $x\ne0$ and $f(0)=0$ has a closed graph and is not continuous. Its graph is the union of $\{(x,y):xy=1\}$ and $\{(0,0)\}$. The first set is the inverse image of $\{1\}$ under the continuous map $(x,y)\mapsto xy$, so it is closed, and the second is closed too. The function is not continuous at $0$, because $f^{-1}\bigl((-1,1)\bigr)$ contains $0$ and none of the numbers $\frac1n$ with $n\ge1$, so it is not open. $\blacksquare$
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+solves: x.top.built.graph
+requires:
+- atom: top.limits.closed-test
+  capability: apply
+  reason: The hyperbola is the inverse image of a closed set under a continuous map.
+- atom: top.built.product-map
+  capability: apply
+  reason: A map into a product is tested by its coordinates, and projections are continuous.
+- atom: top.built.subspace-map
+  capability: apply
+  reason: A map into a subspace is tested in the whole space.
+- atom: top.sep.pairs
+  capability: apply
+  reason: Separate two different values.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The function $f$ is continuous if and only if $\gamma$ is a homeomorphism.
+- id: s2
+  output: If $Y$ is a Hausdorff space and $f$ is continuous, then $\Gamma$ is closed.
+- id: s3
+  output: The function with $f(x)=\frac1x$ for $x\ne0$ and $f(0)=0$ has a closed graph and is not continuous.
+lean:
+  path: lean/Arche/Lessons/First/W4Topology/Graphs.lean
+  declaration: Arche.Lessons.First.W4Topology.Graphs.graphs
+  scope: Parts (a), (b) and (c) in the three steps of the prose. The graph is a subset of the product with the subspace
+    topology. In (c) the graph is shown to be the hyperbola together with the origin, and the function fails to
+    be continuous at 0 by the values at 1/(n+1) for n = 0, 1, 2, ....

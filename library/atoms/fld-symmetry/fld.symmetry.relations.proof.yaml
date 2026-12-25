@@ -1,0 +1,54 @@
+id: fld.symmetry.relations.proof
+kind: proof
+cluster: fld-symmetry
+status: draft
+title: A map that is defined on expressions
+gist: Every element of the field is a polynomial in the roots, and condition (b) says exactly that applying the
+  permutation to the expression is well defined.
+body: |-
+  *The argument*
+
+  *Step 1.* (a) implies (b). If $\sigma$ is an automorphism as in (a), then $P(r_{\pi(1)},\ldots,r_{\pi(n)})=P(\sigma(r_1),\ldots,\sigma(r_n))=\sigma(P(r_1,\ldots,r_n))=\sigma(0)=0$, because $\sigma$ fixes the coefficients of $P$.
+
+  *Step 2.* Let (b) hold. Then there is a ring map $\sigma:L\to L$ with $\sigma(P(r_1,\ldots,r_n))=P(r_{\pi(1)},\ldots,r_{\pi(n)})$ for all $P\in K[X_1,\ldots,X_n]$. By [[fld.extensions.finite]] every element of $L$ is $P(r_1,\ldots,r_n)$ for some $P$. If $P$ and $Q$ give the same element, then $P-Q$ vanishes at $(r_1,\ldots,r_n)$, and by (b) also at $(r_{\pi(1)},\ldots,r_{\pi(n)})$. So $\sigma$ is well defined. It respects sums and products, because the substitution does.
+
+  *Step 3.* The map $\sigma$ is an automorphism of $L$ that fixes $K$ and sends $r_i$ to $r_{\pi(i)}$. Constant polynomials show that it fixes $K$, and the polynomial $X_i$ shows that $\sigma(r_i)=r_{\pi(i)}$. It is injective, because it is a ring map between fields with $\sigma(1)=1$ [[fld.choices.field-map]]. Its image is a field that contains $K$ and all roots, since $\pi$ is a permutation. So the image is $L$. $\blacksquare$
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+proves: fld.symmetry.relations
+requires:
+- atom: fld.extensions.finite
+  capability: apply
+  reason: Every element of $L$ is a polynomial in the roots with coefficients in $K$.
+- atom: fld.choices.field-map
+  capability: apply
+  reason: A ring map between fields is injective.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: (a) implies (b).
+  title: An automorphism preserves relations
+- id: s2
+  output: Let (b) hold.
+  title: A permutation that preserves relations gives a map
+- id: s3
+  output: The map $\sigma$ is an automorphism of $L$ that fixes $K$ and sends $r_i$ to $r_{\pi(i)}$.
+  title: This map is an automorphism
+  after:
+  - s2
+hypotheses:
+- hypothesis: The $r_i$ are all roots of $f$ in $L$, and they generate $L$ over $K$.
+  used_in:
+  - s2
+  - s3
+lean:
+  path: lean/Arche/Lessons/First/W7Symmetry/Relations.lean
+  declaration: Arche.Lessons.First.W7Symmetry.Relations.relations
+  scope: The equivalence of (a) and (b) for a splitting field of a nonconstant f, the list r_1, …, r_n of its different
+    roots and any permutation of the indices. As in the prose, the map P(r) ↦ P(r_π) is written out, shown to be
+    well defined and a ring map, and then an automorphism because its image contains K and all roots. The examples
+    over ℚ and ℝ in the statement atom are not formalised.

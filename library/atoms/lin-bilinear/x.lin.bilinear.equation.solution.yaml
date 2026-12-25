@@ -1,0 +1,66 @@
+id: x.lin.bilinear.equation.solution
+kind: solution
+cluster: lin-bilinear
+status: draft
+title: A column times a row
+gist: Eigenvectors of the two matrices give an eigenvector among the matrices of rank one, and a polynomial shows
+  that there are no other eigenvalues.
+body: |-
+  *The idea*
+
+  A matrix $X$ is a tensor in $\mathbb C^m\otimes\mathbb C^n$. The column $v$ times the row $w^{\mathsf T}$ is $v\otimes w$. On these $S$ is the operator $A\otimes1-1\otimes B^{\mathsf T}$.
+
+  *The argument*
+
+  *Step 1.* Every $\lambda-\mu$ is an eigenvalue of $S$. Let $Av=\lambda v$ with $v\ne0$. The matrices $B^{\mathsf T}-\mu$ and $B-\mu$ have the same determinant, so $\mu$ is an eigenvalue of $B^{\mathsf T}$ too [[lin.invariant.roots]]. So there is a $w\ne0$ with $w^{\mathsf T}B=\mu w^{\mathsf T}$. For $X=vw^{\mathsf T}\ne0$ we get $S(X)=Avw^{\mathsf T}-vw^{\mathsf T}B=(\lambda-\mu)X$.
+
+  *Step 2.* There are no other eigenvalues. Let $AX-XB=\nu X$ with $X\ne0$, and put $A'=A-\nu$. Then $A'X=XB$, so $A'^kX=XB^k$ for all $k$, and $p(A')X=Xp(B)$ for every polynomial $p$. Let $p(t)=(t-\mu_1)\cdots(t-\mu_n)$ be the characteristic polynomial of $B$. Then $p(B)=0$, so $p(A')X=0$. As $X\ne0$, the matrix $p(A')$ is not invertible, and neither is one of its factors $A-\nu-\mu_i$. So $\nu+\mu_i$ is an eigenvalue $\lambda$ of $A$, and $\nu=\lambda-\mu_i$.
+
+  *Step 3.* The statement in (b) holds. The operator $S$ acts on a space of finite dimension. So it is bijective if and only if it is injective, that is, if $0$ is not an eigenvalue. By the first two steps $0$ is an eigenvalue exactly when some $\lambda$ equals some $\mu$.
+
+  *Step 4.* The matrices in (c) are similar. Choose $X$ with $AX-XB=C$ by step 3. Then
+  $$\begin{pmatrix}1&-X\\0&1\end{pmatrix}\begin{pmatrix}A&0\\0&B\end{pmatrix}\begin{pmatrix}1&X\\0&1\end{pmatrix}=\begin{pmatrix}A&AX-XB\\0&B\end{pmatrix}=\begin{pmatrix}A&C\\0&B\end{pmatrix},$$
+  and the first factor is the inverse of the third. $\blacksquare$
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+solves: x.lin.bilinear.equation
+requires:
+- atom: lin.invariant.roots
+  capability: apply
+  reason: Know that the eigenvalues are the roots of the characteristic polynomial.
+- atom: lin.charpoly.cayley-hamilton
+  capability: apply
+  reason: Know that a matrix satisfies its characteristic polynomial.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Every $\lambda-\mu$ is an eigenvalue of $S$.
+  title: Differences are eigenvalues
+- id: s2
+  output: There are no other eigenvalues.
+  title: There are no others
+- id: s3
+  output: The statement in (b) holds.
+  title: The equation
+  after:
+  - s1
+  - s2
+- id: s4
+  output: The matrices in (c) are similar.
+  title: Similar matrices
+  after:
+  - s3
+lean:
+  path: lean/Arche/Lessons/First/L2Tensors/Equation.lean
+  declaration: Arche.Lessons.First.L2Tensors.Equation.solution
+  scope: 'For complex matrices of all sizes m and n (the case of size 0, which the problem excludes, is included):
+    (a) the eigenvalues of S are exactly the differences, (b) both directions, (c) similarity through an invertible
+    matrix, and the remark that S is the operator A x 1 - 1 x B^T on Mathlib''s TensorProduct. The steps are those
+    of the prose; the theorem of Cayley and Hamilton, the splitting of the characteristic polynomial and its equality
+    for B and its transpose are taken from Mathlib.'

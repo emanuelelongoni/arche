@@ -1301,7 +1301,7 @@ Linear groups through what they move: lines, flags, mirrors and lattices.
 1. **How are the shortest words found?** 5 atoms.
 2. **Which mirrors can meet?** 6 atoms.
 3. **What does the element that turns everything over do?** 3 atoms.
-   - *Needs, traced:* [How are the shortest words found?](#reflections) · [Which mirrors can meet?](#reflections) · [Why has a symmetric matrix an orthonormal basis of eigenvectors?](linear.md#spectral)
+   - *Needs, traced:* [How are the shortest words found?](#reflections) · [Which mirrors can meet?](#reflections) · [Why has a real symmetric matrix an orthonormal basis of eigenvectors?](linear.md#spectral)
    - *Missing, statement:* A Coxeter group acts faithfully on its Tits cone, so every Coxeter group is linear. The library proves the relations for finite groups; the infinite ones need this.
 
 <a id="integer-matrices"></a>

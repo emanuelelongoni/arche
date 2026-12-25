@@ -2,8 +2,11 @@ id: cat.bidual.square
 kind: statement
 cluster: cat-bidual
 status: draft
-body: For every linear f ∶ V → W over K, E_W ∘ f = f** ∘ E_V as maps V → W**. There is no dimension
-  restriction.
+title: Evaluation fits every linear map
+gist: Evaluating first and mapping afterwards gives the same as mapping first and evaluating afterwards.
+body: |-
+  Let $f\colon V\to W$ be a linear map between vector spaces over a field $K$, of any dimension, and let $f^{**}\colon V^{**}\to W^{**}$ be the dual map of $f^*\colon W^*\to V^*$. Then
+  $$E_W\circ f=f^{**}\circ E_V.$$
 source:
   path: library/sources/S.p305-308.bidual.json
   part: square

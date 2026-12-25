@@ -1,0 +1,18 @@
+id: lin.bilinear.only-one
+kind: statement
+cluster: lin-bilinear
+status: draft
+title: The universal property leaves no choice
+gist: Two spaces with the universal property are matched by exactly one isomorphism.
+body: |-
+  Let $U$ and $V$ be vector spaces over a field $K$. Suppose that $(X,s)$ and $(Y,t)$ both have the universal property for bilinear maps on $U\times V$. Then there is exactly one linear map $\varphi\colon X\to Y$ with $\varphi(s(u,v))=t(u,v)$ for all $u\in U$ and $v\in V$. This map is an isomorphism.
+
+  Conversely let $(X,s)$ have the universal property, and let $\varphi\colon X\to Y$ be an isomorphism. Then $Y$ with $t(u,v)=\varphi(s(u,v))$ has it too.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+requires:
+- atom: lin.tensor.universal
+  capability: read
+  reason: Know the universal property for bilinear maps.

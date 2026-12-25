@@ -1,0 +1,32 @@
+id: lin.bilinear.maps
+kind: statement
+cluster: lin-bilinear
+status: draft
+title: The tensor product of two linear maps
+gist: Two maps act on the two factors, and ranks, traces and determinants can be computed from the parts.
+body: |-
+  Let $f\colon U\to U'$ and $g\colon V\to V'$ be linear maps between vector spaces over a field $K$. There is exactly one linear map $f\otimes g\colon U\otimes V\to U'\otimes V'$ with
+  $$(f\otimes g)(u\otimes v)=f(u)\otimes g(v)\qquad\text{for all }u\in U,\ v\in V.$$
+
+  (a) $1\otimes1=1$, and $(f'\otimes g')(f\otimes g)=(f'f)\otimes(g'g)$ for linear maps $f'\colon U'\to U''$ and $g'\colon V'\to V''$.
+
+  (b) If $f$ and $g$ are injective, so is $f\otimes g$. If they are surjective, so is $f\otimes g$. If $f$ and $g$ have finite rank, then $\operatorname{rank}(f\otimes g)=\operatorname{rank}f\cdot\operatorname{rank}g$.
+
+  (c) Let the spaces have finite dimension. Let $f$ have the matrix $A=(a_{ki})$ in bases $(u_i)$ of $U$ and $(u_k')$ of $U'$, and let $g$ have the matrix $B=(b_{lj})$ in bases $(v_j)$ of $V$ and $(v_l')$ of $V'$. Then the coefficient of $(f\otimes g)(u_i\otimes v_j)$ at $u_k'\otimes v_l'$ is $a_{ki}b_{lj}$. If the products are listed in the order $u_1\otimes v_1,u_1\otimes v_2,\ldots$, the matrix of $f\otimes g$ is called the *Kronecker product* of $A$ and $B$.
+
+  (d) If $f$ is an operator on $U$ and $g$ one on $V$, with $\dim U=m\ge1$ and $\dim V=n\ge1$ finite, then
+  $$\operatorname{tr}(f\otimes g)=\operatorname{tr}f\cdot\operatorname{tr}g,\qquad\det(f\otimes g)=(\det f)^n(\det g)^m.$$
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+requires:
+- atom: lin.bilinear.exists
+  capability: read
+  reason: Know that bilinear maps become linear on the tensor product.
+- atom: lin.multilinear.tensor-basis
+  capability: read
+  reason: Know that the products of basis vectors are a basis.
+- atom: grp.linear.determinant-laws
+  capability: read
+  reason: Know the determinant of a linear operator.

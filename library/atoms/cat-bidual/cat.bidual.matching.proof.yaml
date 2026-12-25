@@ -2,13 +2,17 @@ id: cat.bidual.matching.proof
 kind: proof
 cluster: cat-bidual
 status: draft
-body: Reverse the matching. Since the coordinate functionals are a basis, extend bᵢ* ↦ bᵢ linearly
-  too. Both composites agree with the identity on the respective bases, hence everywhere.
+title: Match back
+gist: The map that sends each dual vector to its basis vector undoes the matching.
+body: The dual vectors $b_1^*,\ldots,b_n^*$ form a basis of $V^*$ [[cat.bidual.finite]]. So there is a linear map
+  $V^*\to V$ that sends $b_i^*$ to $b_i$ for all $i$. The composites of this map with $J_B$, in both orders, agree
+  with the identity on the basis $(b_i)$ of $V$ and on the basis $(b_i^*)$ of $V^*$. So both are the identity. $\blacksquare$
 source:
   path: library/sources/S.p305-308.bidual.json
   part: matching.proof
 references:
 - arche.bidual.unit.answer
+proves: cat.bidual.matching
 requires:
 - atom: cat.bidual.finite
   capability: apply
@@ -22,7 +26,6 @@ requires:
 - atom: cat.products.arrows
   capability: apply
   reason: Conclude that these linear maps are inverses.
-proves: cat.bidual.matching
 steps:
 - id: reverse
   output: Extend both basis assignments.

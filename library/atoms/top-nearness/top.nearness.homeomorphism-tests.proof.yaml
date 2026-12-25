@@ -1,0 +1,51 @@
+id: top.nearness.homeomorphism-tests.proof
+kind: proof
+cluster: top-nearness
+status: draft
+title: The inverse image under the inverse
+gist: For a bijection, pulling back along the inverse map is the same as pushing forward along the map.
+body: |-
+  *The argument*
+
+  *Step 1.* A continuous bijection $f$ is a homeomorphism if and only if it is open, and if and only if it is closed. Let $g=f^{-1}:Y\to X$ be the inverse function. For $U\subseteq X$ the inverse image of $U$ under $g$ is $\{y:g(y)\in U\}=f(U)$. So $g$ is continuous exactly if $f(U)$ is open for every open $U$. By [[top.limits.closed-test]] it is also continuous exactly if $f(C)$ is closed for every closed $C$.
+
+  *Step 2.* A bijection is a homeomorphism if and only if $U$ is open exactly when $f(U)$ is open. Let $f$ be a homeomorphism. If $U$ is open, so is $f(U)$ by Step 1. If $f(U)$ is open, so is $f^{-1}(f(U))=U$. Conversely, let the condition hold. It says that $f$ is open. And $f$ is continuous: for an open $V\subseteq Y$ let $U=f^{-1}(V)$. Then $f(U)=V$ is open, so $U$ is open. By Step 1 the map is a homeomorphism.
+
+  *Step 3.* Identities, inverses and composites of homeomorphisms are homeomorphisms. For the identity and the inverse this is clear from the definition. If $f:X\to Y$ and $h:Y\to Z$ are homeomorphisms, then $h\circ f$ is a continuous bijection, and its inverse $f^{-1}\circ h^{-1}$ is continuous. Composition of maps is associative. So the homeomorphisms $X\to X$ form a group. $\blacksquare$
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+proves: top.nearness.homeomorphism-tests
+requires:
+- atom: top.infinity.embedding
+  capability: apply
+  reason: Unfold continuity of the inverse function.
+- atom: top.limits.closed-test
+  capability: apply
+  reason: Continuity of the inverse can be read on closed sets too.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: A continuous bijection $f$ is a homeomorphism if and only if it is open, and if and only if it is closed.
+  title: Open and closed maps
+- id: s2
+  output: A bijection is a homeomorphism if and only if $U$ is open exactly when $f(U)$ is open.
+  title: The test on sets
+- id: s3
+  output: Identities, inverses and composites of homeomorphisms are homeomorphisms.
+  title: Composites and inverses
+hypotheses:
+- hypothesis: f is bijective
+  used_in:
+  - s1
+  - s2
+lean:
+  path: lean/Arche/Lessons/First/W4Topology/HomeomorphismTests.lean
+  declaration: Arche.Lessons.First.W4Topology.HomeomorphismTests.homeomorphism_tests
+  scope: 'Parts (a), (b) and (c) for arbitrary topological spaces, with a homeomorphism defined as in the prose:
+    a continuous map with a continuous two-sided inverse function. The proof follows the three steps: the inverse
+    image under the inverse is the image, then the test on sets, then identities, inverses and composites. The homeomorphisms
+    of a space are given as a subgroup of the group of its bijections.'

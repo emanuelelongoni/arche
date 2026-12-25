@@ -1,0 +1,59 @@
+id: lin.coords.adjoin.proof
+kind: proof
+cluster: coordinates
+status: draft
+title: Look at the coefficient of the new vector
+gist: A relation that uses the new vector can be solved for it, and one that does not is a relation among the old
+  vectors.
+body: |-
+  *The idea*
+
+  A relation in $J\cup\{v\}$ has some coefficient at $v$. If it is not zero, divide by it.
+
+  *The argument*
+
+  *Step 1.* If $v\notin\langle J\rangle$, then $J\cup\{v\}$ is independent. Let $av+a_1u_1+\cdots+a_mu_m=0$ with different $u_1,\ldots,u_m\in J$. If $a\ne0$, then $v=-a^{-1}(a_1u_1+\cdots+a_mu_m)$ lies in $\langle J\rangle$. So $a=0$. What is left is a relation in $J$, so all $a_i=0$.
+
+  *Step 2.* If $v\in\langle J\rangle$ and $v\notin J$, then $J\cup\{v\}$ is not independent. Write $v=a_1u_1+\cdots+a_mu_m$ with different $u_i\in J$. All $u_i$ are different from $v$. So $1v-a_1u_1-\cdots-a_mu_m=0$ is a relation between different vectors, and its coefficient at $v$ is not zero. $\blacksquare$
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+proves: lin.coords.adjoin
+requires:
+- atom: grp.linear.linear-independence
+  capability: apply
+  reason: Conclude that a relation among vectors of the old set has only zero coefficients.
+- atom: grp.linear.linear-span
+  capability: read
+  reason: Recognise an equation for the new vector as membership in the span.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: If $v\notin\langle J\rangle$, then $J\cup\{v\}$ is independent.
+  title: A vector outside the span can be added
+- id: s2
+  output: If $v\in\langle J\rangle$ and $v\notin J$, then $J\cup\{v\}$ is not independent.
+  title: A vector inside the span cannot
+hypotheses:
+- hypothesis: $J$ is independent.
+  used_in:
+  - s1
+- hypothesis: The scalars form a field.
+  used_in:
+  - s1
+  note: The coefficient of the new vector is inverted.
+- hypothesis: $v\notin J$.
+  used_in:
+  - s2
+  note: For $v\in J$ nothing is added.
+lean:
+  path: lean/Arche/Lessons/First/L1Bases/Selection.lean
+  declaration: Arche.Lessons.First.L1Bases.Selection.adjoin
+  scope: 'The full equivalence for an arbitrary independent set J over any field and v not in J, by the two steps
+    of the prose: dividing by the coefficient of v, and the relation with the coefficient 1 at v. Span and independence
+    of sets are Mathlib''s notions.'

@@ -1,0 +1,64 @@
+id: lin.dual.hyperplane.proof
+kind: proof
+cluster: lin-dual
+status: draft
+title: One vector outside is enough
+gist: With a vector on which the functional is one, every vector splits into a part in the kernel and a multiple
+  of that vector.
+body: |-
+  *The idea*
+
+  If $f(v_0)=1$, then $v=(v-f(v)v_0)+f(v)v_0$, and the first part is in $\ker f$. So $\ker f$ and one more vector give everything.
+
+  *The argument*
+
+  *Step 1.* If $H=\ker f$ with $f\ne0$, then $V/H$ has dimension $1$. The image of $f$ is a subspace of $K$ that is not $\{0\}$. If it contains $r\ne0$, it contains $(sr^{-1})r=s$ for every $s\in K$. So it is $K$, and $V/H\cong K$ by [[lin.spaces.isomorphism]]. So (i) gives (ii).
+
+  *Step 2.* If $V/H$ has dimension $1$, then $H\ne V$ and there is no subspace strictly between $H$ and $V$. Since $V/H\ne\{0\}$, we have $H\ne V$. Let $H\subsetneq U\subseteq V$ and $u\in U$ with $u\notin H$. The class $u+H$ is not zero, so it is a basis of $V/H$. For $v\in V$ there is $r\in K$ with $v+H=ru+H$. So $v-ru\in H\subseteq U$, and $v\in U$. Hence $U=V$. So (ii) gives (iii).
+
+  *Step 3.* If $H\ne V$ and there is no subspace strictly between $H$ and $V$, then $H=\ker f$ for some functional $f\ne0$. Take $v\notin H$. By [[lin.dual.separate]] there is a functional $f$ that is zero on $H$ with $f(v)=1$. Then $H\subseteq\ker f\subsetneq V$. By the assumption $\ker f=H$. So (iii) gives (i).
+
+  *Step 4.* If $\ker f=\ker g$, then $g=cf$ with $c\ne0$. Take $v_0$ with $f(v_0)=1$, which exists by the first step, and let $c=g(v_0)$. It is not $0$, because $v_0\notin\ker f=\ker g$. For $v\in V$ the vector $v-f(v)v_0$ is in $\ker f$, hence in $\ker g$. So $g(v)=f(v)g(v_0)=cf(v)$. Conversely $cf$ has the same kernel as $f$ if $c\ne0$. $\blacksquare$
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+proves: lin.dual.hyperplane
+requires:
+- atom: lin.spaces.isomorphism
+  capability: apply
+  reason: Identify the quotient by a kernel with the image.
+- atom: lin.dual.separate
+  capability: apply
+  reason: Find a functional that is zero on $H$ and not on $V$.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: If $H=\ker f$ with $f\ne0$, then $V/H$ has dimension $1$.
+  title: A kernel has a quotient of dimension one
+- id: s2
+  output: If $V/H$ has dimension $1$, then $H\ne V$ and there is no subspace strictly between $H$ and $V$.
+  title: Dimension one leaves no room between
+- id: s3
+  output: If $H\ne V$ and there is no subspace strictly between $H$ and $V$, then $H=\ker f$ for some functional
+    $f\ne0$.
+  title: No room between gives a kernel
+- id: s4
+  output: If $\ker f=\ker g$, then $g=cf$ with $c\ne0$.
+  title: Equal kernels
+hypotheses:
+- hypothesis: $f\ne0$.
+  used_in:
+  - s1
+  - s4
+  note: In the last step $g\ne0$ follows from $\ker g=\ker f$.
+lean:
+  path: lean/Arche/Lessons/First/L1Dual/Functionals.lean
+  declaration: Arche.Lessons.First.L1Dual.Functionals.hyperplane
+  scope: The equivalence of (i), (ii) and (iii), proved in the circle of the prose, and part (b) in both directions.
+    Dimension 1 is stated with Mathlib's finrank, which is 0 for infinite dimension, so the value 1 means dimension
+    1.

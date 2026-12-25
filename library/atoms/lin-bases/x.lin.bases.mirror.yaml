@@ -1,0 +1,28 @@
+id: x.lin.bases.mirror
+kind: problem
+cluster: lin-bases
+status: draft
+title: The matrix of a mirror
+gist: A reflection is easy to describe in one basis and is asked for in another.
+body: |-
+  Let $T\colon\mathbb Q^2\to\mathbb Q^2$ be the linear map that leaves $u=(1,2)$ where it is and sends $w=(2,-1)$ to $-w$. This is the reflection of the plane at the line through $0$ and $u$.
+
+  (a) Write down the matrix of $T$ in the basis $(u,w)$.
+
+  (b) Find the matrix of $T$ in the standard basis.
+
+  (c) Where does $T$ send $(1,0)$? Compute $T\circ T$ from each of the two matrices.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+requires:
+- atom: lin.bases.change
+  capability: read
+  reason: Know how the matrix of a map changes with the basis.
+exercises:
+- atom: lin.bases.change
+  capability: apply
+cue: hinted
+difficulty:
+- length

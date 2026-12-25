@@ -2,9 +2,12 @@ id: cat.bidual.split
 kind: statement
 cluster: cat-bidual
 status: draft
-body: Let φ_V and φ_W be linear isomorphisms from V and W to their respective duals. For linear
-  f ∶ V → W, if f* ∘ φ_W ∘ f = φ_V then f has a linear left inverse r ∶ W → V, meaning
-  r ∘ f = id_V.
+title: A matching that fits a map makes it injective
+gist: If identifications with the duals were compatible with a map, the map could be undone on one side.
+body: |-
+  Let $V$ and $W$ be vector spaces over a field, and let $\varphi_V\colon V\to V^*$ and $\varphi_W\colon W\to W^*$ be isomorphisms. Let $f\colon V\to W$ be linear with
+  $$f^*\circ\varphi_W\circ f=\varphi_V.$$
+  Then there is a linear map $r\colon W\to V$ with $r\circ f=\mathrm{id}_V$. In particular $f$ is injective.
 source:
   path: library/sources/S.p305-308.bidual.json
   part: split

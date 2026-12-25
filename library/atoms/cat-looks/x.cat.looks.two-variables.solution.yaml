@@ -1,0 +1,33 @@
+id: x.cat.looks.two-variables.solution
+kind: solution
+cluster: cat-looks
+status: draft
+title: Five substitutions
+gist: Substitutions of X, Y, X+Y, XY and 1 show all of the ring, and one variable alone does not, as a permutation
+  of a ring with eight elements shows.
+body: |-
+  *The argument*
+
+  *Step 1.* Let $\tau:\operatorname{Hom}(P,R)\to\operatorname{Hom}(P,S)$ satisfy $\tau(g\circ\varphi)=\tau(g)\circ\varphi$ for all $\varphi:P\to P$. Then there is exactly one homomorphism $j:R\to S$ with $\tau(g)=j\circ g$ for all $g$, and $\tau$ is bijective if and only if $j$ is an isomorphism. Write $g$ as the pair $(g(X),g(Y))$. The substitutions $(X,Y)\mapsto(X,X)$ and $(X,Y)\mapsto(Y,Y)$ show as for groups that $\tau(x,y)=(j(x),j(y))$ with one map $j$. The substitution $(X+Y,X+Y)$ gives $j(x+y)=j(x)+j(y)$, and $(XY,XY)$ gives $j(xy)=j(x)j(y)$. The substitution $(1,1)$ sends every pair to $(1,1)$, so $\tau(1,1)=(1,1)$ and $j(1)=1$. The rest is as for groups: two homomorphisms from $P$ with the same values at $X$ and $Y$ are equal, $j(x)$ is read off $\tau(x,x)$, and $(x,y)\mapsto(j(x),j(y))$ is bijective exactly if $j$ is.
+
+  *Step 2.* With $\mathbb Z[X]$ in place of $P$ the statement is false. A map $\tau$ is now a map $j:R\to S$, and the condition says $j(f(x))=f(j(x))$ for all $f\in\mathbb Z[X]$ and $x\in R$. Take $R=S=\mathbb F_2\times\mathbb F_2\times\mathbb F_2$. Here $x^2=x$ and $2x=0$, so $f(x)$ is one of $0$, $1$, $x$, $x+1$, and the condition says only that $j(0)=0$, $j(1)=1$ and $j(x+1)=j(x)+1$. The eight elements form four pairs $\{x,x+1\}$. Let $j$ exchange $(1,0,0)$ with $(0,1,1)$ and fix all other elements. Then $j$ has these three properties. But $(1,0,0)+(0,1,0)=(1,1,0)$, and $j$ gives $(0,1,1)+(0,1,0)=(0,0,1)\ne(1,1,0)$. So $j$ is not a homomorphism, and no homomorphism belongs to $\tau$. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+solves: x.cat.looks.two-variables
+requires:
+- atom: cat.looks.two-letters
+  capability: apply
+  reason: The steps of that proof are repeated with other substitutions.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Let $\tau:\operatorname{Hom}(P,R)\to\operatorname{Hom}(P,S)$ satisfy $\tau(g\circ\varphi)=\tau(g)\circ\varphi$
+    for all $\varphi:P\to P$.
+  title: Two variables
+- id: s2
+  output: With $\mathbb Z[X]$ in place of $P$ the statement is false.
+  title: One variable

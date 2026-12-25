@@ -1,0 +1,62 @@
+id: cat.looks.lemma.proof
+kind: proof
+cluster: cat-looks
+status: draft
+title: Every arrow is the identity, moved
+gist: An arrow h into A is the identity of A carried along h, so the value at the identity decides all values.
+body: |-
+  *The argument*
+
+  *Step 1.* For $x\in P(A)$ the maps $h\mapsto x\cdot h$ form a natural transformation. Let $h:S\to A$ and $w:S'\to S$. Since $P$ is a functor on the opposite category, $x\cdot(h\circ w)=(x\cdot h)\cdot w$. This is the condition of naturality for $w$.
+
+  *Step 2.* If $\alpha:y(A)\Rightarrow P$ is natural and $x=\alpha_A(1_A)$, then $\alpha=\hat x$, and no other element gives $\alpha$. For $h:S\to A$ we have $h=1_A\circ h=1_A\cdot h$, and naturality for $h$ gives
+  $$\alpha_S(h)=\alpha_S(1_A\cdot h)=\alpha_A(1_A)\cdot h=x\cdot h .$$
+  If $\hat x=\hat z$, then $x=x\cdot1_A=z\cdot1_A=z$. This proves (a).
+
+  *Step 3.* The rule $x\mapsto\hat x$ agrees with arrows of $\mathcal C$ and with natural transformations of presheaves. The first claim of (b) is $(x\cdot k)\cdot h=x\cdot(k\circ h)$. The second is $\beta_A(x)\cdot h=\beta_S(x\cdot h)$ for $h:S\to A$, which is the naturality of $\beta$.
+
+  *Step 4.* The arrows $A\to B$ correspond to the natural transformations $y(A)\Rightarrow y(B)$. For $P=y(B)$ part (a) says that they correspond to the elements $j$ of $y(B)(A)=\mathcal C(A,B)$, and $\hat\jmath(h)=j\cdot h=j\circ h$. The identity $1_A$ gives $h\mapsto h$. For $j:A\to B$ and $k:B\to D$ the composite $k\circ j$ gives $h\mapsto k\circ(j\circ h)$. If $j$ is an isomorphism, then the transformations of $j$ and $j^{-1}$ undo each other. If a transformation $\hat\jmath$ has the inverse $\beta$, then $\beta=\hat k$ for some $k:B\to A$, and $k\circ j$ and $1_A$ give the same transformation. By (a) $k\circ j=1_A$, and $j\circ k=1_B$ in the same way. This proves (c). $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: cat.looks.lemma
+requires:
+- atom: cat.yoneda.contravariant
+  capability: apply
+  reason: Composition with a fixed arrow is a functor in the source.
+- atom: cat.bidual.transformation
+  capability: apply
+  reason: Naturality is used for an arrow into the object, with the identity as input.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: For $x\in P(A)$ the maps $h\mapsto x\cdot h$ form a natural transformation.
+  title: An element gives a natural transformation
+- id: s2
+  output: If $\alpha:y(A)\Rightarrow P$ is natural and $x=\alpha_A(1_A)$, then $\alpha=\hat x$, and no other element
+    gives $\alpha$.
+  title: The identity gives the element back
+  after:
+  - s1
+- id: s3
+  output: The rule $x\mapsto\hat x$ agrees with arrows of $\mathcal C$ and with natural transformations of presheaves.
+  title: Two changes
+  after:
+  - s1
+- id: s4
+  output: The arrows $A\to B$ correspond to the natural transformations $y(A)\Rightarrow y(B)$.
+  title: Arrows between objects
+  after:
+  - s2
+  - s3
+hypotheses:
+- hypothesis: The arrows between two objects form a set.
+  used_in: []
+  note: It is needed only for the values of $y(A)$ to be sets.
+- hypothesis: $P$ respects identities and composition.
+  used_in:
+  - s1
+  - s2

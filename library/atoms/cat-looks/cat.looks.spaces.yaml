@@ -1,0 +1,23 @@
+id: cat.looks.spaces
+kind: statement
+cluster: cat-looks
+status: draft
+title: No set of spaces sees every topology, but two spaces do from outside
+gist: For any given set of test spaces there is a continuous bijection which all maps from them take for a homeomorphism,
+  while maps into two spaces with two points recognise every homeomorphism.
+body: |-
+  (a) Let $\mathcal P$ be a set of topological spaces. There are spaces $X$ and $Y$ and a continuous bijection $f:X\to Y$ that is not a homeomorphism, such that for every $P$ in $\mathcal P$ and every continuous map $g:P\to Y$ there is exactly one continuous map $h:P\to X$ with $f\circ h=g$.
+
+  (b) Let $S=\{0,1\}$ with the open sets $\varnothing$, $\{1\}$, $S$, and let $I=\{0,1\}$ with the open sets $\varnothing$, $I$. A continuous map $f:X\to Y$ is a homeomorphism if and only if for $T=S$ and for $T=I$ every continuous map $X\to T$ is $h\circ f$ for exactly one continuous map $h:Y\to T$.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: top.limits.continuity
+  capability: read
+  reason: Continuous maps and the discrete and indiscrete topology are used.
+relations:
+- relation: illuminates
+  target: cat.points.compare
+  reason: One point is enough to tell continuous maps apart, and this says how much it still misses.

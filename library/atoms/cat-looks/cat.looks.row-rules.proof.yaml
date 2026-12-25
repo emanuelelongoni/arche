@@ -1,0 +1,49 @@
+id: cat.looks.row-rules.proof
+kind: proof
+cluster: cat-looks
+status: draft
+title: Every table is the identity times itself
+gist: The table is put in the place of the operation on columns.
+body: |-
+  *The argument*
+
+  *Step 1.* For $M=\rho_n(I_n)$ we have $\rho_k(A)=MA$ for every $n\times k$ matrix $A$. This is the given equation with $I_n$ in the place of $A$ and $A$ in the place of $Q$:
+  $$\rho_k(A)=\rho_k(I_nA)=\rho_n(I_n)\,A=MA .$$
+  If also $\rho_k(A)=M'A$ for all $k$ and $A$, then $M=\rho_n(I_n)=M'I_n=M'$. This proves (a).
+
+  *Step 2.* Every sequence of elementary row operations is a rule of this kind with $m=n$. An elementary operation exchanges two rows, multiplies a row by a number other than $0$, or adds a multiple of one row to another. Row $i$ of $AQ$ is row $i$ of $A$ times $Q$. So the operation gives the same result if it is done before or after the multiplication by $Q$ from the right. The same is true for operations one after the other.
+
+  *Step 3.* If the sequence turns $A$ into $I_n$, it turns $I_n$ into $A^{-1}$. By steps 1 and 2 the sequence sends every matrix $B$ with $n$ rows to $MB$, where $M$ is its value at $I_n$. Each operation can be undone by one of the same kind. Undoing them in reverse order is again such a sequence and sends $B$ to $M'B$ for some $M'$. Doing first the one and then the other changes nothing, so $M'M=I_n$ and $MM'=I_n$. From $MA=I_n$ follows $A=M'$, so $M=A^{-1}$. This proves (b). $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: cat.looks.row-rules
+requires:
+- atom: lin.bases.matrix-laws
+  capability: apply
+  reason: The identity matrix and the associative law are used.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: For $M=\rho_n(I_n)$ we have $\rho_k(A)=MA$ for every $n\times k$ matrix $A$.
+  title: The rule is multiplication by M
+- id: s2
+  output: Every sequence of elementary row operations is a rule of this kind with $m=n$.
+  title: Row operations are such a rule
+- id: s3
+  output: If the sequence turns $A$ into $I_n$, it turns $I_n$ into $A^{-1}$.
+  title: The inverse
+  after:
+  - s1
+  - s2
+hypotheses:
+- hypothesis: The equation holds for all matrices $Q$, not only for invertible ones.
+  used_in:
+  - s1
+- hypothesis: $K$ is a field.
+  used_in: []
+  note: Part (a) and its proof hold over any ring with $1$. In part (b) a row may be multiplied by any element that
+    has an inverse.

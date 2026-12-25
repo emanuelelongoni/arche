@@ -1,0 +1,52 @@
+id: x.cat.looks.cut.solution
+kind: solution
+cluster: cat-looks
+status: draft
+title: A largest element is the object
+gist: A list with at most one element for each fraction is a lower set, it has an object exactly if it has a largest
+  element, and the others that are not extreme are the real numbers.
+body: |-
+  *The argument*
+
+  *Step 1.* The presheaves in (a) are, up to isomorphism, the subsets $D$ of $\mathbb Q$ that contain with $q$ all smaller fractions, and $D$ belongs to $y(q)$ exactly if $q$ is the largest element of $D$. If $p\le q$, then $P$ gives a map $P(q)\to P(p)$. So if $P(q)$ is not empty, $P(p)$ is not empty either. Conversely let $D$ be such a set. Let $P(q)$ have one element for $q\in D$ and none otherwise. The maps are forced, and they compose, because two maps into a set with one element are equal. For the same reason two such presheaves with the same $D$ are isomorphic. The set of $y(q)$ is $\{p:p\le q\}$, the sets with the largest element $q$.
+
+  *Step 2.* The set $D$ in (b) has no largest element, so it does not come from a fraction. If $p\le q$ and $q\in D$, then $p\le0$, or $0<p\le q$ and $p^2\le q^2<2$. So $D$ is a set as in (a). An element $q\le0$ is not the largest, since $1\in D$. Let $q>0$ and $q^2<2$, and put $q'=\frac{2q+2}{q+2}$. Then
+  $$q'-q=\frac{2-q^2}{q+2}>0,\qquad q'^2-2=\frac{2(q^2-2)}{(q+2)^2}<0 .$$
+  So $q'$ is in $D$ and is larger than $q$.
+
+  *Step 3.* For such a $D$ the lemma says that $q\in D$ if and only if $\{p:p\le q\}\subseteq D$. By [[cat.looks.lemma]] the elements of $P(q)$ correspond to the natural transformations $y(q)\Rightarrow P$. There is one, and then only one, exactly if every $p$ with $y(q)(p)\neq\varnothing$ has $P(p)\ne\varnothing$.
+
+  *Step 4.* The sets in (d) are the sets $\{q\in\mathbb Q:q<r\}$ with $r$ real. Such a set is not empty and not all of $\mathbb Q$, it contains with $q$ all smaller fractions, and it has no largest element, because between $q$ and $r$ there is another fraction. Conversely let $D$ be a set as in (d). A fraction $b\notin D$ is larger than all elements of $D$, since otherwise it would lie in $D$. So $D$ is bounded above and has a least upper bound $r$. If $q\in D$, then $q$ is not the largest element, so $q<q'\le r$ for some $q'\in D$. If $q<r$ is a fraction, then $q$ is no upper bound of $D$, so some element of $D$ is larger than $q$, and $q\in D$. Hence $D=\{q\in\mathbb Q:q<r\}$. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+solves: x.cat.looks.cut
+requires:
+- atom: cat.looks.lemma
+  capability: apply
+  reason: An element of the presheaf is the same as a natural transformation from the arrows into an object.
+- atom: cat.order.thin
+  capability: apply
+  reason: In an ordered set an arrow is a comparison.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The presheaves in (a) are, up to isomorphism, the subsets $D$ of $\mathbb Q$ that contain with $q$ all
+    smaller fractions, and $D$ belongs to $y(q)$ exactly if $q$ is the largest element of $D$.
+  title: Lower sets
+- id: s2
+  output: The set $D$ in (b) has no largest element, so it does not come from a fraction.
+  title: The border at the square root of two
+  after:
+  - s1
+- id: s3
+  output: For such a $D$ the lemma says that $q\in D$ if and only if $\{p:p\le q\}\subseteq D$.
+  title: The lemma
+  after:
+  - s1
+- id: s4
+  output: The sets in (d) are the sets $\{q\in\mathbb Q:q<r\}$ with $r$ real.
+  title: Real numbers

@@ -1,0 +1,48 @@
+id: cat.looks.false-powers.witness
+kind: witness
+cluster: cat-looks
+status: draft
+title: A dictionary with twenty-seven words
+gist: Two groups of order 27 are matched so that every power is translated correctly, though one is commutative
+  and the other is not.
+body: |-
+  *The example*
+
+  Let $G$ be the set of all triples $(a,b,c)$ of elements of $\mathbb Z/3$ with the product
+  $$(a,b,c)(a',b',c')=(a+a',\,b+b',\,c+c'+ab') .$$
+  This is the group $H(\mathbb F_3)$ of [[grp.linear.heisenberg-over-prime-fields]]. Let $H$ be the set of the same triples with addition entry by entry, and let $f:G\to H$ send $(a,b,c)$ to $(a,b,c+ab)$. This is a bijection, because $c$ can be found from $a$, $b$ and $c+ab$.
+
+  *The argument*
+
+  *Step 1.* For all $x\in G$ and all integers $n$ the element $f(x^n)$ is $n$ times $f(x)$. Let $n\ge0$ first. By the formula for powers $(a,b,c)^n=\bigl(na,nb,nc+\binom n2ab\bigr)$. So the third entry of $f(x^n)$ is $nc+\binom n2ab+n^2ab$, and the third entry of $n\,f(x)$ is $nc+nab$. Their difference is
+  $$\Bigl(\tbinom n2+n^2-n\Bigr)ab=3\tbinom n2\,ab=0\quad\text{in }\mathbb Z/3 .$$
+  For $n=3$ this says that $f(x^3)=0$, so $x^3$ is the neutral element. Therefore $x^n$ and $n\,f(x)$ depend only on the remainder of $n$ modulo $3$, and the claim holds for negative $n$ too.
+
+  *Step 2.* $G$ and $H$ are not isomorphic, because $H$ is commutative and $G$ is not. For example $(1,0,0)(0,1,0)=(1,1,1)$ and $(0,1,0)(1,0,0)=(1,1,0)$. $\blacksquare$
+
+  *Remarks*
+
+  The dictionary fails for products exactly where the group is not commutative. The third entry of $f(xy)-f(x)-f(y)$ is $2ab'+a'b=a'b-ab'$, and this is $0$ exactly if $xy=yx$.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+refutes: cat.looks.false-powers
+requires:
+- atom: grp.linear.heisenberg-over-prime-fields
+  capability: apply
+  reason: The formula for powers in this group is used, and that it is not commutative.
+parts:
+- id: the-example
+  title: The example
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: For all $x\in G$ and all integers $n$ the element $f(x^n)$ is $n$ times $f(x)$.
+  title: The dictionary keeps powers
+- id: s2
+  output: $G$ and $H$ are not isomorphic, because $H$ is commutative and $G$ is not.
+  title: The groups are not isomorphic

@@ -1,0 +1,33 @@
+id: x.cat.looks.which-places.solution
+kind: solution
+cluster: cat-looks
+status: draft
+title: Look for a map onto the integers
+gist: Three of the six groups have the integers as a quotient, and for the other three the identity and the trivial
+  map of the integers look alike.
+body: |-
+  *The argument*
+
+  *Step 1.* The groups in (b), (c) and (e) are separators. By [[cat.looks.places-for-groups]] it is enough to give a surjective homomorphism onto $\mathbb Z$. In (b) take $(n,c)\mapsto n$. In (c) send one letter to $1$ and the other to $0$. In (e) send $\pm2^k\frac ab$ with odd integers $a,b$ to $k$. For a product the exponents of $2$ are added, and $2$ goes to $1$.
+
+  *Step 2.* The groups in (a), (d) and (f) have only the trivial homomorphism to $\mathbb Z$, so they cannot tell the identity of $\mathbb Z$ from the trivial homomorphism. An element of finite order goes to $0$. This settles (a). In (f) the elements $b$ and $ab$ have finite order, and they generate the group, since $a=(ab)b^{-1}$. In (d) each real number $x$ is $n\cdot\frac xn$ for every $n\ge1$. So its image is divisible by every $n$ and is $0$. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+solves: x.cat.looks.which-places
+requires:
+- atom: cat.looks.places-for-groups
+  capability: apply
+  reason: A group is a separator exactly if it has a surjective homomorphism onto the integers.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The groups in (b), (c) and (e) are separators.
+  title: Three that are
+- id: s2
+  output: The groups in (a), (d) and (f) have only the trivial homomorphism to $\mathbb Z$, so they cannot tell
+    the identity of $\mathbb Z$ from the trivial homomorphism.
+  title: Three that are not

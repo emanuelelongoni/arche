@@ -1,0 +1,38 @@
+id: x.cat.looks.sequences.solution
+kind: solution
+cluster: cat-looks
+status: draft
+title: A sequence that stays outside
+gist: A set that is open in the source and not in the target would be missed by a sequence, and this sequence is
+  a map from the test space.
+body: |-
+  *The argument*
+
+  *Step 1.* If $U\subseteq X$ is open, then $f(U)$ is open in $Y$. Suppose that it is not. Then there is a point $y=f(x)$ with $x\in U$ such that no ball round $y$ lies in $f(U)$. For each $n\ge1$ choose $y_n\notin f(U)$ with distance less than $\frac1n$ from $y$. The map $g:N\to Y$ with $g(\frac1n)=y_n$ and $g(0)=y$ is continuous, since $y_n\to y$. By hypothesis $f^{-1}\circ g$ is continuous. Its value at $0$ is $x\in U$, so $f^{-1}(y_n)\in U$ for all large $n$. Then $y_n\in f(U)$, against the choice. So the inverse of $f$ is continuous. This proves (a).
+
+  *Step 2.* For (b): the target of the map in [[cat.looks.spaces]] is not a metric space if the space $N$ belongs to the given set. Otherwise part (a) of this problem would make that map a homeomorphism. One can also see it directly. A continuous map from $N$ to that target remains continuous for the discrete topology, so a sequence with the limit $\infty$ is equal to $\infty$ from some place on, although $\{\infty\}$ is not open. In a metric space this cannot happen. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+solves: x.cat.looks.sequences
+requires:
+- atom: cat.looks.spaces
+  capability: apply
+  reason: The target there has a point that no sequence of other points approaches.
+- atom: top.limits.continuity
+  capability: apply
+  reason: The inverse image of an open set under a continuous map is open.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: If $U\subseteq X$ is open, then $f(U)$ is open in $Y$.
+  title: The inverse map is continuous
+- id: s2
+  output: 'For (b): the target of the map in [[cat.looks.spaces]] is not a metric space if the space $N$ belongs
+    to the given set.'
+  title: Why there is no contradiction
+  after:
+  - s1

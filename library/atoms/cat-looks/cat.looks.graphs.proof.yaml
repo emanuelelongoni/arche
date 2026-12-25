@@ -1,0 +1,49 @@
+id: cat.looks.graphs.proof
+kind: proof
+cluster: cat-looks
+status: draft
+title: No edge may stand in the way, and no edge may be missing
+gist: A single graph that tells apart maps out of one vertex has no edges, and then it cannot see edges.
+body: |-
+  *The argument*
+
+  *Step 1.* An arrow $D\to X$ is the choice of a vertex of $X$, and an arrow $A\to X$ is the choice of an edge of $X$. The first holds because $D$ has no edge that would ask for anything. For the second, the edge of $A$ goes to an edge $k$ of $X$, and then the two vertices of $A$ must go to the source and to the target of $k$. If $k$ is a loop, both go to the same vertex. This proves (a).
+
+  *Step 2.* If $f\ne g$, then $D$ or $A$ shows it. The two homomorphisms differ at a vertex or at an edge of $X$. By step 1 this vertex or edge is an arrow $s$ from $D$ or from $A$, and $f\circ s$ and $g\circ s$ pick the two different images. This proves (b).
+
+  *Step 3.* A graph $S$ cannot be a separator. Suppose that it is one. Let $Y$ be the graph with two vertices and no edge. The two homomorphisms $D\to Y$ are different, so there must be an arrow $S\to D$. An edge of $S$ would go to an edge of $D$, and there is none. So $S$ has no edge. Now let $Z$ be the graph with two vertices $u,v$ and two edges from $u$ to $v$. There are two homomorphisms $A\to Z$ that send the first vertex to $u$ and the second to $v$, one for each edge. They agree on vertices. An arrow $s:S\to A$ is given by its values on vertices, since $S$ has no edges, so the two homomorphisms agree after $s$. This contradicts the choice of $S$ and proves (c). $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: cat.looks.graphs
+requires:
+- atom: cat.graphs.category
+  capability: apply
+  reason: A homomorphism is a map on vertices and a map on edges that keep source and target.
+- atom: cat.receipts.separator
+  capability: apply
+  reason: The property is tested on two chosen pairs of homomorphisms.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: An arrow $D\to X$ is the choice of a vertex of $X$, and an arrow $A\to X$ is the choice of an edge of
+    $X$.
+  title: Vertices and edges as arrows
+- id: s2
+  output: If $f\ne g$, then $D$ or $A$ shows it.
+  title: Together they separate
+  after:
+  - s1
+- id: s3
+  output: A graph $S$ cannot be a separator.
+  title: One graph cannot
+hypotheses:
+- hypothesis: Several edges may have the same source and target.
+  used_in:
+  - s3
+- hypothesis: Loops are allowed.
+  used_in: []
+  note: They are among the edges, and the argument treats them like the others.

@@ -1,0 +1,184 @@
+owner: dev.grp.products.cancellation.count-the-maps
+piles:
+- name: dividing
+  title: Read the factor off the product
+  show: 1
+  place: after the numbers for cyclic groups
+  note: '*A product of two counts.* The solutions of $x^n = e$ in a product are the pairs of solutions. So divide the number
+    for the product by the number for the factor that you know. Elements of order $n$ do not behave in this way, so count
+    solutions first.'
+  items:
+  - id: dev.grp.products.cancellation.count-the-maps/divide-the-counts
+    marks: {purpose: divide-the-counts, capability: apply, about: [grp.products.cancellation], needs: [], world: any, load: 2,
+      belief: The elements of order two in a product are pairs of elements of order two.}
+    form: numbers
+    question: Let $A$ be a finite group and $S_3$ the group of the permutations of three things. In $A \times S_3$ the equation
+      $x^2 = e$ has $16$ solutions, and $x^3 = e$ has $27$. How many elements has $A$ of each kind?
+    rows:
+    - solutions of $x^2 = e$
+    - elements of order $2$
+    - solutions of $x^3 = e$
+    - elements of order $3$
+    answer:
+    - 4
+    - 3
+    - 9
+    - 8
+    explanation: In $S_3$ the equation $x^2 = e$ has $4$ solutions, and $x^3 = e$ has $3$. A pair is a solution exactly
+      when both entries are. So $A$ has $\frac{16}{4} = 4$ and $\frac{27}{3} = 9$ solutions. One of them is $e$ each time,
+      and the others have order $2$ or $3$. There are such groups, for instance $C_6 \times C_6$, where $C_6$ is cyclic
+      with six elements.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/CountTheMaps.lean
+      declaration: Arche.Drills.Items.CountTheMaps.divide_the_counts
+      scope: Proves for every group A for which A x S3 has 16 solutions of x^2 = e and 27 of x^3 = e that the four numbers
+        for A are 4, 3, 9 and 8, and for all groups that a pair is a solution exactly when both entries are. The numbers
+        4 and 3 for S3, which is Equiv.Perm (Fin 3), are computed, and C6 x C6 is shown to be such a group.
+- name: sorting
+  title: From all maps to the injective ones
+  show: 2
+  place: after the proof that sorts by the kernel
+  note: '*What is divided out?* For each normal subgroup of the source, the homomorphisms with exactly this kernel are the
+    injective ones from the quotient. Begin with the large kernels, for there the quotient is small.'
+  items:
+  - id: dev.grp.products.cancellation.count-the-maps/sort-by-the-kernel
+    marks: {purpose: sort-by-the-kernel, capability: apply, about: [grp.products.hom-counts-determine-group.proof-count-injective-homomorphisms],
+      needs: [], world: D4, load: 2, belief: Most homomorphisms are injective.}
+    form: numbers
+    question: Let $V = \lbrace e, a, b, ab \rbrace$ be the group in which every square is $e$. There are $28$ homomorphisms
+      from $V$ to the group of the eight symmetries of a square, which has five elements of order two. How many of them
+      have a kernel of each size?
+    rows:
+    - four elements
+    - two elements
+    - one element
+    answer:
+    - 1
+    - 15
+    - 12
+    explanation: Only the trivial homomorphism has all of $V$ as its kernel. A kernel with two elements is one of the three
+      subgroups $\lbrace e, a \rbrace$, $\lbrace e, b \rbrace$, $\lbrace e, ab \rbrace$. The quotient has two elements,
+      and it has $5$ injective homomorphisms, one for each element of order two. This makes $3 \cdot 5 = 15$. What remains
+      is $28 - 1 - 15 = 12$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/CountTheMaps.lean
+      declaration: Arche.Drills.Items.CountTheMaps.sort_by_the_kernel
+      scope: Proves for every group V with four elements in which every square is e that there are 28 homomorphisms to the
+        group of the square, DihedralGroup 4, and that 1, 15 and 12 of them have a kernel with four, two and one elements.
+        V has three subgroups with two elements, each is the kernel of exactly 5 homomorphisms, and the group of the square
+        has five elements of order two.
+  - id: dev.grp.products.cancellation.count-the-maps/maps-in-both-directions
+    marks: {purpose: maps-in-both-directions, capability: recognise, about: [grp.products.hom-counts-determine-group], needs: [],
+      world: any, load: 2, belief: An injective and a surjective homomorphism are always enough.}
+    form: choice
+    many: true
+    question: Let $G$ and $H$ be finite groups. Which of these make sure that $G$ and $H$ are isomorphic?
+    options:
+    - There are injective homomorphisms from $G$ to $H$ and from $H$ to $G$.
+    - There are surjective homomorphisms from $G$ to $H$ and from $H$ to $G$.
+    - There is an injective homomorphism from $G$ to $H$ and a surjective one from $H$ to $G$.
+    - There is an injective homomorphism from $G$ to $H$ and a surjective one from $G$ to $H$.
+    notes:
+    - ''
+    - ''
+    - Let $G$ have only one element.
+    - ''
+    answer:
+    - 0
+    - 1
+    - 3
+    explanation: An injective homomorphism from $G$ to $H$ gives $|G| \le |H|$, a surjective one $|G| \ge |H|$. In the first
+      line both sizes are equal, so the injective homomorphisms are bijective. The same holds for surjective ones. In the
+      fourth line both homomorphisms go from $G$ to $H$, and again the sizes are equal. But the group with one element has
+      an injective homomorphism into every group, and every group has a surjective one onto it. That is all that the third
+      line says when $G$ has one element, and $H$ may have more.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/CountTheMaps.lean
+      declaration: Arche.Drills.Items.CountTheMaps.maps_in_both_directions
+      scope: Proves for all finite groups that the first, the second and the fourth line give an isomorphism, and that in
+        the first two all the injective or surjective homomorphisms are bijective. The third line is refuted by a group
+        with one element and one with two, and the two homomorphisms of the explanation are given for every group with one
+        element.
+- name: swallowing
+  title: Groups that swallow a factor
+  show: 1
+  place: after the infinite common factor
+  note: '*Room for one more?* To find an isomorphism, ask where the new entry could be put. To show that there is none,
+    look for a property that the new entry would bring with it.'
+  items:
+  - id: dev.grp.products.cancellation.count-the-maps/swallow-a-factor
+    marks: {purpose: swallow-a-factor, capability: recognise, about: [grp.products.false-cancellation-for-infinite-groups],
+      needs: [], world: sequences, load: 3, belief: Every infinite group swallows a small factor.}
+    form: choice
+    many: true
+    question: Let $C_2$ be a group with two elements. For which of these groups $G$, all under addition, is $C_2 \times
+      G$ isomorphic to $G$?
+    options:
+    - all sequences of residues modulo $2$
+    - the sequences of residues modulo $2$ with only finitely many ones
+    - the integers
+    - all sequences of integers
+    - all sequences of residues modulo $4$
+    - all rows of a hundred residues modulo $2$
+    notes:
+    - ''
+    - ''
+    - Is there an integer $x \neq 0$ with $x + x = 0$?
+    - Is there an element $x \neq 0$ with $x + x = 0$?
+    - Is every $x$ with $x + x = 0$ of the form $y + y$?
+    - Count the elements.
+    answer:
+    - 0
+    - 1
+    explanation: In the first two one can put the element of $C_2$ in front of the row. The integers and the rows of integers
+      have no element of order two, but $C_2 \times G$ has one. In the rows of residues modulo $4$ every element $x$ with
+      $2x = 0$ is $2y$ for some $y$, since its entries are $0$ or $2$. In $C_2 \times G$ this fails for $(1, 0)$, because
+      $2(z, y) = (0, 2y)$. In the last line the numbers of elements are different.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/CountTheMaps.lean
+      declaration: Arche.Drills.Items.CountTheMaps.swallow_a_factor
+      scope: Proves that C2 x G is isomorphic to G for the first two groups, by putting the element of C2 in front of the
+        row, and not for the four others, with the reasons of the explanation. C2 is the group of the residues modulo 2,
+        ZMod 2.
+- name: steps
+  title: A step and its powers
+  show: 1
+  place: after the groups with residues modulo eleven
+  note: '*What can a generator be?* The integers have only two generators, $1$ and $-1$. So a single infinite row of steps
+    leaves little freedom, and this is what tells the groups apart.'
+  items:
+  - id: dev.grp.products.cancellation.count-the-maps/which-steps-give-the-same-group
+    marks: {purpose: which-steps-give-the-same-group, capability: apply, about: [grp.products.false-infinite-cyclic-is-cancellable],
+      needs: [], world: Z/n, load: 3, belief: All generators of the same group of steps give the same group.}
+    form: choice
+    question: For a number $k$ not divisible by $11$ let $G_k$ be the set of the pairs $(x, j)$ of a residue $x$ modulo
+      $11$ and an integer $j$, with $(x, j)(x', j') = (x + k^jx', j + j')$. Here $k^{-1}$ is the residue with $k \cdot k^{-1}
+      = 1$ modulo $11$. For which of these $k$ is $G_k$ isomorphic to $G_3$?
+    options:
+    - $k = 2$
+    - $k = 4$
+    - $k = 5$
+    - $k = 9$
+    notes:
+    - What is $2^5$ modulo $11$, and what is $3^5$?
+    - ''
+    - It is $3^3$. Is it the inverse of $3$?
+    - It is $3^2$. Is it the inverse of $3$?
+    answer: 1
+    explanation: The pairs $(x, 0)$ are the elements of finite order, so an isomorphism carries them to each other. An element
+      $(y, j)$ that generates the group together with them has $j = 1$ or $j = -1$. It conjugates $(x, 0)$ to $(kx, 0)$
+      or to $(k^{-1}x, 0)$. So $G_k$ is isomorphic to $G_3$ only for $k = 3$ and $k = 3^{-1} = 4$ modulo $11$. And $(x,
+      j) \mapsto (x, -j)$ is an isomorphism from $G_3$ to $G_4$. The numbers $5$ and $9$ are powers of $3$ too, but this
+      is not enough.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/CountTheMaps.lean
+      declaration: Arche.Drills.Items.CountTheMaps.which_steps_give_the_same_group
+      scope: Proves for all k and l not divisible by 11 that G_k and G_l are isomorphic exactly when l is k or its inverse
+        modulo 11, so among the four only G_4 is isomorphic to G_3, by (x, j) -> (x, -j). The elements of finite order,
+        the conjugation and the images of (0, 1) are as the explanation says. The number k is given as an invertible residue
+        modulo 11.

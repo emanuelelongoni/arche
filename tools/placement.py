@@ -89,7 +89,7 @@ def check(root=ROOT):
                     errors.append(f"{r}: the key of {name} is not certified")
                 for b in needs - background:
                     errors.append(f"{r}: {b} is not in background.yaml")
-                words = c["question"] + str(c.get("options", "")) + str(c.get(c["form"], ""))
+                words = c["question"] + "".join(str(c.get(k, "")) for k in ("options", "rows", c["form"]))
                 if LEANS.search(c["question"]) and "say" not in q:
                     errors.append(f"{r}: the question of {name} leans on its page")
                 for b, sign in SPEAKS_OF.items():

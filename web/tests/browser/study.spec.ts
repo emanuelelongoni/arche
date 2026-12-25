@@ -314,3 +314,31 @@ test("on a sharp screen a canopy of the garden answers where it stands", async (
   await expect.poll(() => page.locator(".plant canvas").evaluate((c: HTMLElement) => c.style.cursor)).toBe("pointer");
   await context.close();
 });
+
+test("what is written just before the page is loaded again is kept, also if the database never got it", async ({ page }) => {
+  // As when the browser ends the page first: what is asked of the database while the page goes is dropped.
+  await page.addInitScript(() => {
+    let gone = false;
+    addEventListener("pagehide", () => (gone = true), true);
+    const put = IDBObjectStore.prototype.put;
+    IDBObjectStore.prototype.put = function (...x: Parameters<typeof put>) {
+      if (gone) this.transaction.abort();
+      return put.apply(this, x);
+    };
+  });
+  await page.goto("/inquiry/fibres");
+  const one = page.locator("#alone .write").last();
+  await one.getByText("Write your work").click();
+  for (const text of ["Turns of a square.", "Turns of a cube."]) {
+    await one.locator(".cm-content").fill(text);
+    await expect(one.getByText("Kept as you write.")).toBeVisible();
+    await page.reload();
+    await one.getByText("Your work", { exact: true }).click();
+    await expect(one.locator(".cm-content")).toContainText(text);
+  }
+  const left = () => page.evaluate(() => Object.keys(localStorage).filter((k) => k.includes(":left:")));
+  expect(await left()).toEqual([]);
+  // Nothing is made twice of it.
+  await page.goto("/desk");
+  await expect(page.getByText("Another solution")).toHaveCount(0);
+});

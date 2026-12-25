@@ -1,0 +1,58 @@
+id: nt.digits.units.proof
+kind: proof
+cluster: nt-digits
+status: draft
+title: Invert the remainders one by one
+gist: A remainder that p does not divide has an inverse modulo each power of p, and removing zeros at the right
+  end reaches this case.
+body: |-
+  *The argument*
+
+  Let $r_n$ be the remainder of $x$ modulo $p^n$.
+
+  *Step 1.* There is $z$ with $xz=1$ if and only if $a_0\ne0$. If $xz=1$, then modulo $p$ the product of $a_0$ and an integer is $1$, so $a_0\ne0$. Conversely let $a_0\ne0$ and $n\ge1$. Since $r_n\equiv a_0\pmod p$, $p$ does not divide $r_n$. So $r_n$ and $p^n$ are coprime, and by [[nt.division.linear-congruence]] there is exactly one $s_n$ with $0\le s_n<p^n$ and $r_ns_n\equiv1\pmod{p^n}$. From $r_{n+1}s_{n+1}\equiv1\pmod{p^{n+1}}$ we get $r_ns_{n+1}\equiv1\pmod{p^n}$, so $s_{n+1}\equiv s_n\pmod{p^n}$. With $s_0=0$ the $s_n$ form a $p$-adic integer $z$, and $xz=1$. This is (a).
+
+  *Step 2.* If $x\ne0$ and $a_v$ is the first digit that is not $0$, then $x=p^vu$ for a unit $u$. The number $u=\ldots a_{v+2}a_{v+1}a_v$ is a unit by the first step. Its remainder modulo $p^n$ is $\frac{r_{n+v}}{p^v}$. So $p^vu\equiv r_{n+v}\equiv r_n\equiv x\pmod{p^n}$ for all $n$.
+
+  *Step 3.* If $x=p^wu'$ with an integer $w\ge0$ and a unit $u'$, then $w=v$ and $u'=u$. The remainder of $p^wu'$ modulo $p^w$ is $0$. Modulo $p^{w+1}$ it is $p^w$ times the last digit of $u'$, which is not $0$. So exactly $w$ zeros stand at the right end of $x$, and $w=v$. From $p^vu=p^vu'$ we get that $p^{n+v}$ divides $p^v$ times the difference of the remainders of $u$ and $u'$ modulo $p^{n+v}$. So $u\equiv u'\pmod{p^n}$ for all $n$. This is (b).
+
+  *Step 4.* If $x\ne0$ and $y\ne0$, then $xy\ne0$. Write $x=p^vu$ and $y=p^wt$ with units $u$ and $t$. Then $xy=p^{v+w}ut$. The product $ut$ is a unit, because the product of the inverses is an inverse. By the argument of the third step the remainder of $xy$ modulo $p^{v+w+1}$ is not $0$. This is (c). $\blacksquare$
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+proves: nt.digits.units
+requires:
+- atom: nt.digits.expansion
+  capability: apply
+  reason: The digits determine the number, and the remainders are sums of digits times powers.
+- atom: nt.division.linear-congruence
+  capability: apply
+  reason: An integer that is coprime to the modulus has exactly one inverse class.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: There is $z$ with $xz=1$ if and only if $a_0\ne0$.
+  title: Units
+- id: s2
+  output: If $x\ne0$ and $a_v$ is the first digit that is not $0$, then $x=p^vu$ for a unit $u$.
+  title: Taking out powers of p
+- id: s3
+  output: If $x=p^wu'$ with an integer $w\ge0$ and a unit $u'$, then $w=v$ and $u'=u$.
+  title: The two factors are determined
+- id: s4
+  output: If $x\ne0$ and $y\ne0$, then $xy\ne0$.
+  title: No product is zero
+  after:
+  - s1
+  - s2
+  - s3
+hypotheses:
+- hypothesis: $p$ is a prime number
+  used_in:
+  - s1
+  - s2
+  - s3
+  - s4

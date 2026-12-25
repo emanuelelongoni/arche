@@ -1,0 +1,46 @@
+id: nt.digits.eg-euclid
+kind: example
+cluster: nt-digits
+status: draft
+title: The quotients of 1071 and 462
+gist: The quotients give the fraction in lowest terms, and the fraction before it solves a linear equation.
+body: |-
+  *The digits*
+
+  Euclid's algorithm for $1071$ and $462$ is
+  $$1071=2\cdot462+147,\qquad462=3\cdot147+21,\qquad147=7\cdot21.$$
+  So $\frac{1071}{462}=[2;3,7]=[2;3,6,1]$.
+
+  *The fractions on the way*
+
+  The recursion gives $\frac{p_0}{q_0}=\frac21$, $\frac{p_1}{q_1}=\frac73$ and $\frac{p_2}{q_2}=\frac{7\cdot7+2}{7\cdot3+1}=\frac{51}{22}$. The last one is $\frac{1071}{462}$ in lowest terms, because the greatest common divisor is $21$ and $1071=21\cdot51$, $462=21\cdot22$.
+
+  *A linear equation*
+
+  By [[nt.digits.matrix]] (c) $51\cdot3-7\cdot22=-1$. Multiply by $-21$:
+  $$462\cdot7-1071\cdot3=21.$$
+  So the last fraction but one gives the coefficients in Bézout's identity, and one need not go back through the algorithm.
+
+  *Backwards*
+
+  Reading the digits from the end gives $[7;3,2]=7+\frac1{3+\frac12}=\frac{51}7$. The numerator is again $51$, and the denominator is $p_1=7$.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+requires:
+- atom: nt.digits.euclid
+  capability: apply
+  reason: Read the digits off Euclid's algorithm.
+- atom: nt.digits.matrix
+  capability: apply
+  reason: Compute the convergents by the recursion and use the determinant.
+parts:
+- id: the-digits
+  title: The digits
+- id: the-fractions-on-the-way
+  title: The fractions on the way
+- id: a-linear-equation
+  title: A linear equation
+- id: backwards
+  title: Backwards

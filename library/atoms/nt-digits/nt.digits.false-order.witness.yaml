@@ -1,0 +1,33 @@
+id: nt.digits.false-order.witness
+kind: witness
+cluster: nt-digits
+status: draft
+title: The square root of two and the golden number
+gist: One number has the digits 1, 2, 2, 2 and so on, the other only ones, and the second is larger.
+body: |-
+  Let $\alpha=\sqrt2=[1;2,2,2,\ldots]$. Let $\beta=\frac{1+\sqrt5}2$. Since $\beta^2=\beta+1$, we have $\beta=1+\frac1\beta$, and $1<\beta<2$. So $\beta=[1;1,1,1,\ldots]$. Every partial quotient of $\alpha$ is at least as large as that of $\beta$. But $\sqrt2<1.5<\beta$, because $\sqrt5>2$.
+
+  *Where the argument breaks*
+
+  A digit at an odd place stands in a denominator. If it grows, the number becomes smaller.
+
+  *What is true*
+
+  The digits at even places work upwards and those at odd places downwards. So among the irrational numbers whose partial quotients are all $1$ or $2$, the largest is $[2;1,2,1,\ldots]=1+\sqrt3$ and the smallest is $[1;2,1,2,\ldots]=\frac{1+\sqrt3}2$. For the first number note that $x=2+\cfrac1{1+\frac1x}$ gives $x^2-2x-2=0$. The second is $1+\frac1x=\frac x2$.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+refutes: nt.digits.false-order
+requires:
+- atom: nt.digits.order
+  capability: apply
+  reason: Find the largest and the smallest number with prescribed digits.
+- atom: nt.approx.eg-root-two
+  capability: read
+  reason: The partial quotients of the square root of two are 1, 2, 2, 2 and so on.
+parts:
+- id: where-the-argument-breaks
+  title: Where the argument breaks
+- id: what-is-true
+  title: What is true

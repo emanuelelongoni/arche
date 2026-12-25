@@ -1,0 +1,49 @@
+id: nt.digits.order.proof
+kind: proof
+cluster: nt-digits
+status: draft
+title: Turning upside down reverses the order
+gist: Up to the first difference both numbers go through the same steps, and each step reverses the order once.
+body: |-
+  *The argument*
+
+  Let $\alpha_j$ and $\beta_j$ be the numbers in the definition of the continued fractions of $\alpha$ and $\beta$. So $\alpha_0=\alpha$, $a_j=\lfloor\alpha_j\rfloor$ and $\alpha_j=a_j+\frac1{\alpha_{j+1}}$ with $\alpha_{j+1}>1$, and the same for $\beta$.
+
+  *Step 1.* There is a smallest $k$ with $a_k\ne b_k$. Otherwise all partial quotients would agree, and $\alpha=\beta$ by [[nt.continued-fractions.every-sequence]] (c).
+
+  *Step 2.* If $a_j=b_j$, then $\alpha_j<\beta_j$ if and only if $\alpha_{j+1}>\beta_{j+1}$. For $\alpha_j<\beta_j$ means $\frac1{\alpha_{j+1}}<\frac1{\beta_{j+1}}$, and both numbers are positive.
+
+  *Step 3.* We have $\alpha<\beta$ if and only if $a_k<b_k$ for even $k$, and if and only if $a_k>b_k$ for odd $k$. Apply the second step for $j=0,1,\ldots,k-1$. For even $k$ it gives that $\alpha<\beta$ is equivalent to $\alpha_k<\beta_k$, and for odd $k$ to $\alpha_k>\beta_k$. As the integer parts $a_k$ and $b_k$ of $\alpha_k$ and $\beta_k$ are different, the larger number has the larger integer part. $\blacksquare$
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+proves: nt.digits.order
+requires:
+- atom: nt.approx.continued-fraction
+  capability: apply
+  reason: Each remaining number is its integer part plus the inverse of the next one.
+- atom: nt.continued-fractions.every-sequence
+  capability: apply
+  reason: Different irrational numbers have different partial quotients.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: There is a smallest $k$ with $a_k\ne b_k$.
+  title: There is a first difference
+- id: s2
+  output: If $a_j=b_j$, then $\alpha_j<\beta_j$ if and only if $\alpha_{j+1}>\beta_{j+1}$.
+  title: One step reverses the order
+- id: s3
+  output: We have $\alpha<\beta$ if and only if $a_k<b_k$ for even $k$, and if and only if $a_k>b_k$ for odd $k$.
+  title: The first difference decides
+  after:
+  - s1
+  - s2
+hypotheses:
+- hypothesis: $\alpha$ and $\beta$ are irrational and different
+  used_in:
+  - s1
+  - s3

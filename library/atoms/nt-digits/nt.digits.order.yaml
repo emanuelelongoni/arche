@@ -1,0 +1,27 @@
+id: nt.digits.order
+kind: statement
+cluster: nt-digits
+status: draft
+title: Comparing two numbers by their continued fractions
+gist: The first digit that differs decides which number is larger, but at every second place the larger digit belongs
+  to the smaller number.
+body: |-
+  Let $\alpha$ and $\beta$ be different irrational real numbers with the partial quotients $a_0,a_1,\ldots$ and $b_0,b_1,\ldots$ Then there is a smallest $k\ge0$ with $a_k\ne b_k$.
+
+  (a) If $k$ is even, then $\alpha<\beta$ if and only if $a_k<b_k$.
+
+  (b) If $k$ is odd, then $\alpha<\beta$ if and only if $a_k>b_k$.
+
+  With decimal digits the larger digit at the first difference always belongs to the larger number, if no number ends in nines for ever.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+requires:
+- atom: nt.approx.continued-fraction
+  capability: read
+  reason: Know the partial quotients of an irrational number.
+relations:
+- relation: uses
+  target: nt.continued-fractions.every-sequence
+  reason: Different irrational numbers have different sequences of partial quotients.

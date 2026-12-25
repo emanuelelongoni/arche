@@ -1,0 +1,32 @@
+id: nt.digits.matrix
+kind: statement
+cluster: nt-digits
+status: draft
+title: A continued fraction is a product of matrices
+gist: Each digit is a small matrix, and the product of these matrices holds the fraction and the one before it.
+body: |-
+  Let $a_0,a_1,\ldots$ be integers with $a_k\ge1$ for $k\ge1$. Define $p_k$ and $q_k$ by $p_{-1}=1$, $q_{-1}=0$, $p_0=a_0$, $q_0=1$ and
+  $$p_k=a_kp_{k-1}+p_{k-2},\qquad q_k=a_kq_{k-1}+q_{k-2}\qquad(k\ge1).$$
+  Let $n\ge0$.
+
+  (a) $\displaystyle\begin{pmatrix}a_0&1\\1&0\end{pmatrix}\begin{pmatrix}a_1&1\\1&0\end{pmatrix}\cdots\begin{pmatrix}a_n&1\\1&0\end{pmatrix}=\begin{pmatrix}p_n&p_{n-1}\\q_n&q_{n-1}\end{pmatrix}.$
+
+  (b) $[a_0;a_1,\ldots,a_n]=\dfrac{p_n}{q_n}$, and $q_n\ge1$.
+
+  (c) $p_nq_{n-1}-p_{n-1}q_n=(-1)^{n+1}$. So $p_n$ and $q_n$ are coprime, and the fraction in (b) is in lowest terms.
+
+  (d) For $n\ge1$ we have $\dfrac{q_n}{q_{n-1}}=[a_n;a_{n-1},\ldots,a_1]$. If $n\ge1$ and $a_0\ge1$, then $\dfrac{p_n}{p_{n-1}}=[a_n;a_{n-1},\ldots,a_0]$.
+
+  So reading the digits backwards gives a fraction with the same numerator.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+requires:
+- atom: nt.digits.finite
+  capability: read
+  reason: Know the value of a finite continued fraction.
+relations:
+- relation: generalises
+  target: nt.approx.convergents
+  reason: Its first part, for the digits of an irrational number, is the determinant of this product.

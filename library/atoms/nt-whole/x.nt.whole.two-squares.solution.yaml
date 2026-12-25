@@ -16,7 +16,10 @@ body: |-
 
   *Step 2.* There are exactly $32$ pairs of integers $(x,y)$, with any signs and in any order, such that $x^2+y^2=1105$. Each of the $8$ products can be multiplied by $4$ units, and $x+yi$ determines the pair.
 
-  *Step 3.* There are exactly $4$ pairs with $0\le x\le y$. The number $1105$ is not a square and not twice a square, so $x\ne0$, $y\ne0$ and $|x|\ne|y|$. So by changing signs and the order each pair gives $8$ different ones, and exactly one of these has $0<x<y$. This gives $\frac{32}8=4$ pairs. The four pairs in the answer are different, and $16+1089$, $81+1024$, $144+961$ and $529+576$ are all $1105$. $\blacksquare$
+  *Step 3.* There are exactly $4$ pairs with $0\le x\le y$. The number $1105$ is not a square and not twice a square, so $x\ne0$, $y\ne0$ and $|x|\ne|y|$. So by changing signs and the order each pair gives $8$ different ones, and exactly one of these has $0<x<y$. This gives $\frac{32}8=4$ pairs. To find them, multiply out:
+  $$(2+i)(3+2i)(4+i)=9+32i,\qquad(2+i)(3+2i)(4-i)=23+24i,$$
+  $$(2+i)(3-2i)(4+i)=33+4i,\qquad(2+i)(3-2i)(4-i)=31-12i.$$
+  The other four products are the conjugates of these. $\blacksquare$
 source:
   path: docs/commissions/first-words/README.md
   original: true

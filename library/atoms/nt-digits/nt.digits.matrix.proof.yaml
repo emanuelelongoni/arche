@@ -1,0 +1,61 @@
+id: nt.digits.matrix.proof
+kind: proof
+cluster: nt-digits
+status: draft
+title: Multiply on the right, read on the left, and transpose
+gist: Multiplying by one more matrix is the recursion, applying a matrix to a column is one step of the fraction,
+  and all factors are symmetric.
+body: |-
+  *The idea*
+
+  A continued fraction is evaluated from the last digit. The recursion for $p_k$ and $q_k$ begins with the first one. A product of matrices can be computed from either end, and this is why the two agree.
+
+  *The argument*
+
+  *Step 1.* With $A_k=\begin{pmatrix}a_k&1\\1&0\end{pmatrix}$ we have $A_0A_1\cdots A_n=\begin{pmatrix}p_n&p_{n-1}\\q_n&q_{n-1}\end{pmatrix}$ for every $n\ge0$. For $n=0$ this is the definition of $p_0,q_0,p_{-1},q_{-1}$. If it holds for $n-1$, multiply by $A_n$ on the right. The first column becomes $a_n$ times the first column plus the second one, which is the recursion, and the second column becomes the old first one. This is (a).
+
+  *Step 2.* We have $[a_0;a_1,\ldots,a_n]=\frac{p_n}{q_n}$ with $q_n\ge1$. Put $u_{n+1}=1$, $u_{n+2}=0$ and $u_k=a_ku_{k+1}+u_{k+2}$ for $k=n,n-1,\ldots,0$. Then $u_k$ is a positive integer for $k\ge1$. The column with the entries $u_k,u_{k+1}$ is $A_k$ times the column with the entries $u_{k+1},u_{k+2}$, so it is $A_k\cdots A_n$ times the column $1,0$. For $k=0$ the first step gives $u_0=p_n$ and $u_1=q_n$. So $q_n\ge1$. Moreover $\frac{u_n}{u_{n+1}}=a_n$, and for $k<n$ we have $\frac{u_k}{u_{k+1}}=a_k+\frac{u_{k+2}}{u_{k+1}}$. By induction from $k=n$ down to $0$ we get $\frac{u_k}{u_{k+1}}=[a_k;a_{k+1},\ldots,a_n]$. For $k=0$ this is (b).
+
+  *Step 3.* We have $p_nq_{n-1}-p_{n-1}q_n=(-1)^{n+1}$. The determinant of each of the $n+1$ factors is $-1$, and the determinant of a product is the product of the determinants. A common divisor of $p_n$ and $q_n$ divides $\pm1$. This is (c).
+
+  *Step 4.* Part (d) holds. Let $n\ge1$ and $a_0\ge1$. The $A_k$ are symmetric, so the transpose of $A_0\cdots A_n$ is $A_n\cdots A_0$. Its first column has the entries $p_n$ and $p_{n-1}$ by the first step. By the second step, for the digits $a_n,\ldots,a_0$, their quotient is $[a_n;\ldots,a_0]$. For the other equation let $a_0$ be any integer. From $A_0\cdots A_n=A_0(A_1\cdots A_n)$ one sees that the first row of $A_1\cdots A_n$ is the second row of the whole product, that is, $q_n,q_{n-1}$. Transpose $A_1\cdots A_n$ and argue in the same way. $\blacksquare$
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+proves: nt.digits.matrix
+requires:
+- atom: nt.digits.finite
+  capability: apply
+  reason: Peel off the first digit of a finite continued fraction.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: With $A_k=\begin{pmatrix}a_k&1\\1&0\end{pmatrix}$ we have $A_0A_1\cdots A_n=\begin{pmatrix}p_n&p_{n-1}\\q_n&q_{n-1}\end{pmatrix}$
+    for every $n\ge0$.
+  title: The recursion is a product
+- id: s2
+  output: We have $[a_0;a_1,\ldots,a_n]=\frac{p_n}{q_n}$ with $q_n\ge1$.
+  title: The value of the fraction
+  after:
+  - s1
+- id: s3
+  output: We have $p_nq_{n-1}-p_{n-1}q_n=(-1)^{n+1}$.
+  title: The determinant
+  after:
+  - s1
+- id: s4
+  output: Part (d) holds.
+  title: Reading backwards
+  after:
+  - s1
+  - s2
+hypotheses:
+- hypothesis: $a_k\ge1$ for $k\ge1$
+  used_in:
+  - s2
+  - s4

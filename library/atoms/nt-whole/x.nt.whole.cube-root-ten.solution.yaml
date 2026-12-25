@@ -1,0 +1,64 @@
+id: x.nt.whole.cube-root-ten.solution
+kind: solution
+cluster: nt-whole
+status: draft
+title: Three occurs, two and five do not
+gist: The norm excludes the denominators two and five, and the discriminant allows the denominator three only once.
+body: |-
+  *The answer*
+
+  An integral basis is $1,\ \theta,\ \frac{1+\theta+\theta^2}3$, and the discriminant is $-300$.
+
+  *The argument*
+
+  Let $M$ be the group of all $a+b\theta+c\theta^2$ with integers $a,b,c$, and let $f$ be its index in $\mathcal O_K$. By [[nt.whole.eg-cubic-fields]] $f$ divides $30$ and $3$ divides $f$. If a prime $p$ divides $f$, then by Cauchy's theorem the group $\mathcal O_K/M$ has an element of order $p$. So there are integers $a,b,c$, not all divisible by $p$, such that $\alpha=\frac{a+b\theta+c\theta^2}p$ is in $\mathcal O_K$.
+
+  *Step 1.* For rational $a,b,c$ we have $N(a+b\theta+c\theta^2)=a^3+10b^3+100c^3-30abc$. The matrix of the multiplication in the basis $1,\theta,\theta^2$ is
+  $$\begin{pmatrix}a&10c&10b\\b&a&10c\\c&b&a\end{pmatrix}.$$
+
+  *Step 2.* The prime $2$ does not divide $f$. Otherwise there is $\alpha$ as above with $p=2$. By adding an element of $M$ we may take $a,b,c\in\{0,1\}$, not all $0$. By the first step and [[nt.whole.norm-integral]] $8$ divides $a^3+10b^3+100c^3-30abc$. This number is even only if $a=0$. Then it is $10$, $100$ or $110$, and none of these is divisible by $8$.
+
+  *Step 3.* The prime $5$ does not divide $f$. Otherwise there is $\alpha$ as above with $p=5$, and $125$ divides $a^3+10b^3+100c^3-30abc$. So $5$ divides $a^3$, and hence $a$. Then $a^3$ and $30abc$ are divisible by $25$, so $25$ divides $10b^3$, and $5$ divides $b$. Now $a^3$, $10b^3$ and $30abc$ are divisible by $125$, so $125$ divides $100c^3$, and $5$ divides $c$. So all three are divisible by $5$, a contradiction.
+
+  *Step 4.* The numbers $1,\theta,\omega$ with $\omega=\frac{1+\theta+\theta^2}3$ are an integral basis, and $d_K=-300$. By the second and the third step $f=3$. Let $M'$ be the group of the integer combinations of $1,\theta,\omega$. It contains $M$, because $\theta^2=3\omega-1-\theta$. It is not $M$, because $\omega\notin M$. So the index of $M$ in $M'$ is a divisor of $3$ greater than $1$, that is $3$, and $M'=\mathcal O_K$. By [[nt.whole.index]] $-2700=3^2d_K$. $\blacksquare$
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+solves: x.nt.whole.cube-root-ten
+requires:
+- atom: nt.whole.index
+  capability: apply
+  reason: Only primes whose square divides the discriminant can be missing, and the discriminant is that of the
+    field times the square of the index.
+- atom: nt.whole.norm-integral
+  capability: apply
+  reason: The norm of an algebraic integer is an integer.
+- atom: nt.whole.eg-cubic-fields
+  capability: apply
+  reason: The discriminant of the powers of θ is −2700, and the index divides 30 and is divisible by 3.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: For rational $a,b,c$ we have $N(a+b\theta+c\theta^2)=a^3+10b^3+100c^3-30abc$.
+  title: The norm
+- id: s2
+  output: The prime $2$ does not divide $f$.
+  title: Two does not divide the index
+  after:
+  - s1
+- id: s3
+  output: The prime $5$ does not divide $f$.
+  title: Five does not divide the index
+  after:
+  - s1
+- id: s4
+  output: The numbers $1,\theta,\omega$ with $\omega=\frac{1+\theta+\theta^2}3$ are an integral basis, and $d_K=-300$.
+  title: The integral basis
+  after:
+  - s2
+  - s3

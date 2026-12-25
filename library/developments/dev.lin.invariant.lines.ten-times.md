@@ -32,7 +32,7 @@ $$T(1, 0) = \tfrac{10}{3}(1, 1) + \tfrac23(1, -2) = (4, 2) .$$
 Each further time the parts are multiplied by $5$ and by $2$ again. So $T^{10}(1, 0) = \frac23\,5^{10}\,(1, 1) + \frac13\,2^{10}\,(1, -2)$. Here $5^{10} = 9\,765\,625$ and $2^{10} = 1024$, and the result is $(6\,510\,758,\; 6\,509\,734)$.
 :::
 
-This points almost exactly along $(1, 1)$. The part along $(1, 1)$ has grown much faster than [the other one][^parts]. Every vector with a part along $(1, 1)$ comes as near to this line as one likes, on one side of $0$ or the other, if $T$ is applied often enough. Of the two special lines, the one with the larger factor wins in the end. Only the multiples of $(1, -2)$ do not come nearer to it.
+This points almost exactly along $(1, 1)$. The part along $(1, 1)$ has grown much faster than [the other one][^parts]. For every vector with a part along $(1, 1)$ the *direction* comes as near to that of this line as one likes, on one side of $0$ or the other, if $T$ is applied often enough. (The distance from the line need not become small. Here it doubles each time, but the length grows much faster.) Of the two special lines, the one with the larger factor wins in the end. Only the multiples of $(1, -2)$ have no part along $(1, 1)$, and they stay on their own line.
 
 [^parts]: ![parts]
   The vector $(1, 0)$ and its image $(4, 2)$. The dots show the parts: each vector is the sum of a part along $(1, 1)$ and a part along $(1, -2)$. The map multiplies the first part by $5$ and the second by $2$.

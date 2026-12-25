@@ -721,3 +721,12 @@ import Arche.Developments.NameForEveryNumber.Claim6
 import Arche.Developments.NameForEveryNumber.Claim7
 import Arche.Developments.NameForEveryNumber.Claim8
 import Arche.Developments.NameForEveryNumber.Claim9
+import Arche.Developments.TwoRails.Claim1
+import Arche.Developments.TwoRails.Claim2
+import Arche.Developments.TwoRails.Claim3
+import Arche.Developments.TwoRails.Claim4
+import Arche.Developments.TwoRails.Claim5
+import Arche.Developments.TwoRails.Claim6
+import Arche.Developments.TwoRails.Claim7
+import Arche.Developments.TwoRails.Claim8
+import Arche.Developments.TwoRails.Claim9

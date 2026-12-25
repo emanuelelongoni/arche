@@ -1,0 +1,160 @@
+# The mathematics that the reading states in its own prose and that no atom holds, with its certificates (R16).
+- id: m1
+  place: The opening and "Put the zero into the eye"
+  claim: >-
+    In R^3 with coordinates (h, x, y), eye 0, ground h = 1, glass y = 1: for y > 0 the line through 0 and (1, x, y) meets the glass exactly in (1/y, x/y, 1). A line
+    through 0 spanned by (h, x, y), not 0, meets the ground in exactly one point, (1, x/h, y/h), if h is not 0, and in no point if h = 0. For the rails x = 1 and
+    x = -1 the points on the glass tend to (0, 0, 1) as y tends to infinity, and the line through (0,0,1) does not meet the ground. The points at depth y of both
+    rails and the drawn sleepers at y = 1, 2, 3, ... are at height 1/y on the glass.
+  lean:
+    path: lean/Arche/Developments/TwoRails/Claim1.lean
+    declaration: Arche.Developments.TwoRails.Claim1.certificate
+    scope: All parts of the claim, in the real space with the coordinates (h, x, y). The line through 0 and a vector is the set of its multiples, and it is shown
+      that this set meets the glass or the ground in exactly the stated points. The sleeper at y = k is taken as the set of all points (1, x, k), for k = 1, 2, 3,
+      ...
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m2
+  place: '"Lines through zero as points", the paragraph on averages and heights'
+  claim: >-
+    In the notation of geo.infinity.height, with X an affine space over K, direction V, origin O: iota(P) = (1, P - O). For points P_i and weights l_i the vector
+    sum l_i iota(P_i) has the height sum l_i. If the sum is 1, it is iota of the average of the P_i with these weights; if it is 0, it is (0, sum l_i (P_i - O)),
+    and this shift does not depend on O. In K x V, [2:6:4] = [1:3:2] in P(R^3), the point x = 3, y = 2.
+  lean:
+    path: lean/Arche/Developments/TwoRails/Claim2.lean
+    declaration: Arche.Developments.TwoRails.Claim2.certificate
+    scope: All parts of the claim, over every field, for every affine space and every finite family of points with weights. The average is the one of the certificate
+      of geo.affine.combination, and it is shown to be the same from every origin. The equality [2:6:4] = [1:3:2] and the point x = 3, y = 2 are taken over the real
+      numbers.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m3
+  place: '"One end or two?", with the pause'
+  claim: >-
+    Lines of R^2, each with the two half-directions (a vector up to a positive factor) added as new points: two different lines that cross have exactly one common
+    point, two different parallel lines exactly two. With one new point for each direction Kv (any field, K^2) any two different lines have exactly one common point.
+    The half-lines from 0 in R^3 correspond to the points of the unit sphere.
+  lean:
+    path: lean/Arche/Developments/TwoRails/Claim3.lean
+    declaration: Arche.Developments.TwoRails.Claim3.certificate
+    scope: All parts of the claim. The lines with two new points are lines of the real plane, and two different lines are called parallel if they have no common point.
+      With one new point for each direction the statement is proved over every field. The half-lines from 0 are taken without the point 0, and each contains exactly
+      one point of the unit sphere.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m4
+  place: '"Equations lose their constant"'
+  claim: >-
+    Over the real numbers, for h not 0 the point (x/h, y/h) is on 3x + 2y = 7 iff 3x + 2y = 7h; for h = 0 the solutions of 3x + 2y = 0 are the multiples of (2, -3);
+    the two equations 3x + 2y = 7h and 3x + 2y = h have together exactly the solutions that are multiples of (0, 2, -3). The equation respects factors.
+  lean:
+    path: lean/Arche/Developments/TwoRails/Claim4.lean
+    declaration: Arche.Developments.TwoRails.Claim4.certificate
+    scope: All parts of the claim, over the real numbers. That the equation respects factors means that every multiple of a solution (h, x, y) is a solution, and
+      that a factor different from 0 changes nothing.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m5
+  place: '"A formula without exceptions"'
+  claim: >-
+    For two different lines in a three-dimensional affine space over any field K, with their completions in P(K x V): if they cross in a point, or are parallel, the
+    intersection of the completions is one point (s = 0) and the join a plane (j = 2), and the common point is at infinity iff they are parallel. If they are not
+    in one plane, the completions have no common point (s = -1), and the join is the whole space (j = 3).
+  lean:
+    path: lean/Arche/Developments/TwoRails/Claim5.lean
+    declaration: Arche.Developments.TwoRails.Claim5.certificate
+    scope: All parts of the claim, over every field and for every affine space of dimension 3. The certificate also shows that two different lines are in one plane
+      exactly if they cross or are parallel, so that the two cases of the claim are all cases.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m6
+  place: '"Thirteen players", with the pause'
+  claim: >-
+    The timetable of nine players of the page with four hosts, each at the three tables of one evening, and the table of the hosts: 13 people, 13 tables with four
+    people each, any two people at exactly one table, any two tables have exactly one person in common. For each of the 13 tables: if its four people are removed
+    from all other tables, 12 tables with three of the remaining nine people are left, any two of them meet at exactly one table, and two of the 12 tables that lost
+    the same person have nobody in common; they form four classes of three tables, each covering the nine people.
+  lean:
+    path: lean/Arche/Developments/TwoRails/Claim6.lean
+    declaration: Arche.Developments.TwoRails.Claim6.certificate
+    scope: 'All parts of the claim, for the timetable of the page, which is the one of the reading about nine players. The nine people left, the 12 tables of three,
+      and the four groups of three tables that cover the nine people are proved for every one of the 13 tables. In addition: two of the 12 tables that lost different
+      people still have exactly one person in common.'
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m7
+  place: The exercise "Any two lines meet"
+  claim: >-
+    In an affine plane with the three rules (project structure AffinePlane): being parallel (equal or no common point) is transitive. In the plane with one new point
+    for each class of parallels, added to the lines of the class, and one new line of all new points, any two different lines have exactly one common point.
+  lean:
+    path: lean/Arche/Developments/TwoRails/Claim7.lean
+    declaration: Arche.Developments.TwoRails.Claim7.certificate
+    scope: 'All parts of the claim, for every affine plane, finite or not. The lines of the new plane are sets of points: each old line with one new point, the class
+      of its parallels, and the set of all new points. In addition, being parallel is shown to be reflexive and symmetric.'
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m8
+  place: Problem "One sum, counted twice"
+  claim: >-
+    For a field with q elements the projective space of K^(n+1) has (q^(n+1) - 1)/(q - 1) points; q^n of them have height different from 0, the others form the projective
+    space of dimension n - 1 (n at least 1), so the number is 1 + q + ... + q^n. Two real polynomials in q that agree at all prime numbers are equal; so (q - 1)(1
+    + ... + q^n) = q^(n+1) - 1 for all real q. The limit of (q^(n+1) - 1)/(q - 1) for q to 1 is n + 1.
+  lean:
+    path: lean/Arche/Developments/TwoRails/Claim8.lean
+    declaration: Arche.Developments.TwoRails.Claim8.certificate
+    scope: All parts of the claim, for every finite field and every n from 0 on; for n = 0 there are no points of height 0. The bijection from the projective space
+      of K^n onto the points of height 0 and the unique vector (1, x_1, ..., x_n) of every other point are proved. The formula for all real q is derived from the
+      two counts at the prime numbers, as on the page.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m9
+  place: Problem "A game with symbols"
+  claim: >-
+    The seven cards 124, 235, 346, 457, 156, 267, 137: any two have exactly one symbol in common. The projective plane over the field with seven elements has 57 points
+    and 57 lines, each line has 8 points, any two different lines exactly one common point. If a finite family of different sets with k elements each has the property
+    that any two different ones have exactly one common element, and no element lies in all of them, then each element lies in at most k of them and there are at
+    most k^2 - k + 1 of them (for a family with at least one set).
+  lean:
+    path: lean/Arche/Developments/TwoRails/Claim9.lean
+    declaration: Arche.Developments.TwoRails.Claim9.certificate
+    scope: All parts of the claim. The lines of the projective plane are its flats of dimension 1, as sets of points, and the counts hold for every field with seven
+      elements; that there is one is shown. The bound is proved for every finite family of finite sets with the stated properties; the empty family is allowed.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer

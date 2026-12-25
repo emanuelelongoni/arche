@@ -9,10 +9,10 @@ assumes: []
 ---
 
 Add up the factorials: $1$, $1 + 2$, $1 + 2 + 6$, and so on. The sums are
-$$1, \; 3, \; 9, \; 33, \; 153, \; 873, \; 5913, \; 46233, \; 409113, \; 4037913, \; 43954713, \dots$$
+$$1, \; 3, \; 9, \; 33, \; 153, \; 873, \; 5913, \; 46233, \; 409113, \dots$$
 They grow faster and faster. Nobody would say that they settle down.
 
-But look at the ends of the numbers. From $33$ on the last digit is always $3$. From $409113$ on the last two digits are always $13$. If one goes on, a third digit from the right stops moving, then a fourth.
+But look at the ends of the numbers. From $33$ on the last digit is always $3$. From $409113$ on, with $4037913$ and $43954713$, the last two digits are always $13$. If one goes on, a third digit from the right stops moving, then a fourth.
 
 :::pause
 Why does each digit stop moving in the end? And what do you see if you look at the remainders on division by $7$ in place of the last digits?
@@ -32,34 +32,36 @@ On the line the numbers $1, 2, 3, \dots$ do not settle down. Now squeeze the lin
 
 [^squeeze]: A continuous map with a continuous inverse. [The line fits into an interval](/atom/top.nearness.squeeze)
 
-So a topology does not know what settles down. It says which points are close to $x$, for each $x$ on its own. It does not say whether $y$ is as close to $x$ as $y'$ is to $x'$. A distance knows this. But a distance says too much, for what is the distance of two integers, or of two pictures made of lamps?
+So a topology does not know what settles down. It says which points are close to $x$, for each $x$ on its own. It does not say whether $y$ is as close to $x$ as $y'$ is to $x'$. A distance knows this. But we have none that fits. Which number should say how close two integers are if a common divisor is all that we ask for?
 
 What we want is a list of degrees of closeness. For each degree we want to know [which pairs of points are close to that degree][^strips]. So a degree of closeness is nothing but **a set of pairs**.
 
 [^strips]: ![strips]
-  Pairs of points as points of a square. Left: pairs of real numbers with $\lvert x - y \rvert < r$ form a strip around the diagonal. Right: pairs of integers whose difference is divisible by $4$.
+  Pairs of points as points of a square. Left: the pairs of real numbers with $\lvert x - y \rvert < r$ form a strip around the diagonal. Right: pairs of integers. For the large dots the difference is divisible by $4$.
 
-Let $X$ be a set. If $E$ is a set of pairs of points of $X$, let us say that $x$ and $y$ are *$E$-close* if $(x, y)$ is in $E$. Which rules should hold? A distance has three. It is $0$ from each point to itself. It is the same there and back. And a way over a third point is not shorter: if $x$ is nearer than $\frac r2$ to $y$, and $y$ nearer than $\frac r2$ to $z$, then $x$ is nearer than $r$ to $z$. Each of them can be said without numbers.
+Let $X$ be a set. If $E$ is a set of pairs of points of $X$, let us say that $x$ and $y$ are *$E$-close* if $(x, y)$ is in $E$. The order counts for the moment. Which rules should hold? Three rules of a distance matter here. It is $0$ from each point to itself. It is the same there and back. And a way over a third point is not shorter: if $x$ is nearer than $\frac r2$ to $y$, and $y$ nearer than $\frac r2$ to $z$, then $x$ is nearer than $r$ to $z$. Each of them can be said without numbers.
 
 :::atom top.filters.uniformity | Uniform spaces
 A *uniformity* on a set $X$ is a filter on the set of all pairs of points of $X$ such that for each member $E$
 
 1. every point is $E$-close to itself;
-2. the pairs $(x, y)$ for which $y$ is $E$-close to $x$ form a member as well;
+2. the pairs $(x, y)$ for which $(y, x)$ is in $E$ form a member as well;
 3. there is a member $D$ such that $x$ and $z$ are $E$-close whenever some $y$ exists with $x$ and $y$ $D$-close and $y$ and $z$ $D$-close.
 
 A set with a uniformity is a *uniform space*, and the members of the uniformity are its *entourages*.
 :::
 
-"Filter" says that a coarser degree is again a degree, and that [two degrees can be asked for together][^filter]. The third rule is the triangle inequality. We shall say that $D$ is *half* of $E$. If one takes only the pairs that are $D$-close there and back, one gets a half of $E$ that is the same in both directions.
+"Filter" says that a coarser degree is again a degree, and that [two degrees can be asked for together][^filter]. The third rule is the triangle inequality. That different points have a positive distance is not asked for. Two points may be $E$-close for every $E$. We shall say that $D$ is *half* of $E$. If one takes only the pairs that are $D$-close there and back, one gets a half of $E$ that is the same in both directions.
 
 [^filter]: A filter is a non-empty family that contains with each set every larger one, and with any two sets their intersection. [What does a limit remember of a family?](/read/dev.top.filters.filters-suffice.close-enough) Often one names only some small members. The others are the sets that contain one of them.
 
 Three examples.
 
 - *A set with a distance.* For each $r > 0$ the pairs with a distance less than $r$, and all larger sets of pairs.
-- *The integers.* For each $k \ge 1$ the $k$-close pairs, and all larger sets. Two degrees $k$ and $l$ are asked for together by $kl$. Here each degree is its own half, for if $k$ divides $x - y$ and $y - z$, it divides $x - z$.
+- *The integers.* For each $k \ge 1$ the $k$-close pairs, and all larger sets. Two degrees $k$ and $l$ are asked for together by $kl$. Here $k$-closeness is its own half, for if $k$ divides $x - y$ and $y - z$, it divides $x - z$.
 - *Pictures.* There is a lamp for each real number, and a *picture* says which lamps are on. For each finite set $T$ of lamps take the pairs of pictures that agree on $T$, and all larger sets.
+
+A subset $S$ of a uniform space takes over the closeness of the whole: its entourages are the sets of pairs of points of $S$ that contain all $E$-close pairs in $S$, for some entourage $E$ of the space.
 
 ::drills degrees
 
@@ -69,15 +71,15 @@ Once we can say "close", we have neighbourhoods. For an entourage $E$ let $E[x]$
 Call a set $U$ open if for each $x$ in $U$ some $E[x]$ lies in $U$. This is a topology, and the [neighbourhoods][^neighbourhoods] of $x$ are exactly the sets $E[x]$.
 :::
 
-[^neighbourhoods]: The sets that contain an open set around $x$. For a distance the set $E[x]$ of the pairs nearer than $r$ is the ball around $x$ with the radius $r$.
+[^neighbourhoods]: The sets that contain an open set around $x$. If $E$ consists of the pairs with a distance less than $r$, then $E[x]$ is the ball around $x$ with the radius $r$.
 
-That it is a topology is quickly seen. The one thing to show is that $E[x]$ contains an open set around $x$. Take all points $y$ such that some $D[y]$ lies in $E[x]$. They lie in $E[x]$, and $x$ is among them. Do they form an open set? Let $D[y]$ lie in $E[x]$, and let $C$ be half of $D$. If $z$ is in $C[y]$, then $C[z]$ lies in $D[y]$, and so in $E[x]$. So all of $C[y]$ belongs to our set. That is what the third rule is for. Conversely every neighbourhood of $x$ contains some $E[x]$, and one can add pairs $(x, y)$ to $E$ until it is equal.
+That it is a topology is quickly seen. The one thing to show is that $E[x]$ contains an open set around $x$. Take all points $y$ such that some $D[y]$ lies in $E[x]$. They lie in $E[x]$, and $x$ is among them. Do they form an open set? Let $D[y]$ lie in $E[x]$, and let $C$ be half of $D$. If $z$ is in $C[y]$, then $C[z]$ lies in $D[y]$, and so in $E[x]$. So all of $C[y]$ belongs to our set. That is what the third rule is for. Conversely every neighbourhood of $x$ contains some $E[x]$, and one can add pairs $(x, y)$ to $E$ until $E[x]$ is this neighbourhood.
 
 ## The same measure everywhere
 
 There is a large class of spaces in which one can compare without a distance. On the line we say how $y$ lies to $x$ by the number $y - x$. In a [group][^torsor] we can do the same with the element that takes $x$ to $y$.
 
-[^torsor]: To know how two points lie to each other one needs no origin, only a group that moves the points. [What can one do with points when none of them is zero?](/read/dev.grp.actions.torsor.points-without-origin)
+[^torsor]: To know how two points lie to each other one needs no origin, if a group moves the points and exactly one of its elements takes the first to the second. [What can one do with points when none of them is zero?](/read/dev.grp.actions.torsor.points-without-origin)
 
 :::atom top.groups.definition | Topological groups
 A *topological group* is a group with a topology for which $(x, y) \mapsto xy$ and $x \mapsto x^{-1}$ are continuous.
@@ -99,7 +101,7 @@ Which rule of a group gives which rule of closeness? Take the three rules one af
 So the identity, the inverse and the product of a group stand for the three rules of a distance.
 :::
 
-The neighbourhood of $x$ that belongs to $U$ is $xU$. Multiplication by $x$ is a homeomorphism that takes $1$ to $x$, so these are exactly the old neighbourhoods. And if $f$ is a homomorphism, then $f(x)^{-1} f(y) = f(x^{-1} y)$. If $f$ is continuous at the identity, one $U$ will do for all pairs.
+The neighbourhood of $x$ that belongs to $U$ is $xU$. Multiplication by $x$ is a homeomorphism that takes $1$ to $x$, so these are exactly the old neighbourhoods. And if $f$ is a homomorphism, then $f(x)^{-1} f(y) = f(x^{-1} y)$. If $f$ is continuous, then for each neighbourhood $V$ of the identity in the target one $U$ will do for all pairs.
 
 ::drills measure
 
@@ -111,51 +113,55 @@ Now we can say what the sums of the factorials do.
 Let $X$ be a uniform space. A sequence $x_1, x_2, \dots$ is a *Cauchy sequence* if for each entourage $E$ there is some $N$ such that $x_m$ and $x_n$ are $E$-close for all $m, n \ge N$. A proper filter on $X$ is a *Cauchy filter* if for each entourage $E$ it contains a set in which any two points are $E$-close. The space is *complete* if every Cauchy filter on it converges.
 :::
 
-If a filter converges to $x$, it is a Cauchy filter: let $D$ be half of $E$, the same in both directions. Any two points of $D[x]$ are $E$-close, by way of $x$. The converse can fail, as with the integers. Complete spaces are those in which nothing is missing to which a family could settle down.
+If a proper filter [converges][^converges] to $x$, it is a Cauchy filter: let $D$ be half of $E$, the same in both directions. Any two points of $D[x]$ are $E$-close, by way of $x$. The converse can fail. For the sums $s_n$ of the factorials the sets $\lbrace s_n, s_{n + 1}, \dots \rbrace$ generate a Cauchy filter on the integers, and it has no limit. Complete spaces are those in which nothing is missing to which a family could settle down.
+
+[^converges]: A filter is *proper* if the empty set does not belong to it, and it *converges* to $x$ if every open set around $x$ does. A *filter base* is a non-empty family of non-empty sets such that the intersection of any two contains a third. The sets that contain one of them form a proper filter.
 
 :::pause
 Why filters again? Would it not be enough that every Cauchy *sequence* converges? Try the pictures with countably many lamps on.
 +++
 It would not be enough. Let $A$ be the set of all pictures with countably many lamps on. In a Cauchy sequence of such pictures each lamp finally stays on or finally stays off. So the sequence converges to a picture. A lamp that is on there is on in some picture of the sequence. So [only countably many are on][^lamps], and the limit is in $A$.
 
-Now take for each finite set $T$ of lamps the set of all pictures in $A$ in which the lamps of $T$ are on. Any two of these agree on $T$. So they generate a Cauchy filter on $A$. If it converged to a picture in $A$, every lamp would have to be on there. But this picture is not in $A$. So $A$ is not complete.
+Now take for each finite set $T$ of lamps the set of all pictures in $A$ in which the lamps of $T$ are on. It is not empty, and any two pictures in it agree on $T$. So these sets generate a Cauchy filter on $A$. If it converged to a picture in $A$, every lamp would have to be on there. But the real numbers cannot be listed, so this picture is not in $A$. So $A$ is not complete.
 
-If there is *a list* of entourages such that each entourage contains one of the list, as for a distance, then sequences are enough.
+If there is a list $E_1, E_2, \dots$ of entourages such that each entourage contains one of the list, as for a distance, then sequences [are enough][^enough].
 :::
+
+[^enough]: From a Cauchy filter choose sets $S_1 \supseteq S_2 \supseteq \dots$ such that any two points of $S_n$ are $E_n$-close, and a point in each. These points form a Cauchy sequence, and the filter converges to its limit.
 
 [^lamps]: A union of countably many countable sets is countable. [What can sequences see?](/read/dev.top.filters.first-countable.a-lamp-for-every-number)
 
 ## Two theorems that need it
 
-*On a compact space continuous means uniformly continuous.* The function $x \mapsto x^2$ is continuous on the line, but not uniformly. The farther out, the closer two points must be to have squares that are nearer than $1$. On a compact space this cannot happen.
+*On a compact uniform space continuous means uniformly continuous.* The function $x \mapsto x^2$ is continuous on the line, but not uniformly. However small $r$ is, far out there are points nearer than $r$ whose squares differ by more than $1$. On a compact space this cannot happen.
 
 :::atom top.filters.compact-uniform | Compact spaces
 Let $X$ and $Y$ be uniform spaces, and let $X$ be compact. Every continuous map $f : X \to Y$ is uniformly continuous.
 :::
 
-Let $E$ be an entourage of $Y$, and $D$ half of it, the same in both directions. For each point $p$ of $X$ there is an entourage $A_p$ of $X$ such that $f$ sends $A_p[p]$ into $D[f(p)]$. We need one entourage for all $p$. [Take halves][^third]: let $B_p$ be half of $A_p$. The space is compact, so finitely many of the sets $B_p[p]$ cover it. Let $B$ be the intersection of these finitely many $B_p$. If $x$ and $y$ are $B$-close, then $x$ lies in one of the chosen $B_p[p]$. So $p$ and $x$ are $B_p$-close, and $x$ and $y$ are too. So $x$ and $y$ both lie in $A_p[p]$. Then $f(x)$ and $f(y)$ both lie in $D[f(p)]$, and they are $E$-close.
+Let $E$ be an entourage of $Y$, and $D$ half of it, the same in both directions. For each point $p$ of $X$ there is an entourage $A_p$ of $X$ such that $f$ sends $A_p[p]$ into $D[f(p)]$. We need one entourage for all $p$. [Take halves][^third]: let $B_p$ be half of $A_p$. Each $B_p[p]$ contains an open set around $p$, and the space is compact. So finitely many of the sets $B_p[p]$ cover it. Let $B$ be the intersection of these finitely many $B_p$. If $x$ and $y$ are $B$-close, then $x$ lies in one of the chosen $B_p[p]$. So $p$ and $x$ are $B_p$-close, and $x$ and $y$ are too. So $y$ lies in $A_p[p]$, and $x$ does too, since it is close to itself. Then $f(x)$ and $f(y)$ both lie in $D[f(p)]$, and they are $E$-close.
 
 [^third]: ![third]
-  The point $p$ is a third point near both $x$ and $y$. If $x$ is in the inner disc and $y$ is close to $x$, both are in the outer one.
+  The inner disc is $B_p[p]$, the outer one $A_p[p]$. If $x$ is in the inner disc and $y$ is close to $x$, both are in the outer one.
 
-*A map can be extended from a dense part.* We know what $2^t$ is for a rational number $t$. What is $2^t$ for $t = \sqrt 2$? One takes rational numbers $t$ that come close to $\sqrt 2$, and looks where $2^t$ settles down. [The same happens][^pattern] wherever a map is given on a [dense][^dense] part.
+*A map can be extended from a dense part.* We know what $2^t$ is for a rational number $t$. What is $2^t$ for $t = \sqrt 2$? One takes rational numbers $t$ that come close to $\sqrt 2$, and looks where $2^t$ settles down. [The same can be done][^pattern] for every uniformly continuous map on a [dense][^dense] part, if nothing is missing in the target.
 
 [^dense]: A subset is dense if it meets every non-empty open set.
 
 [^pattern]: For rational $t$ between $-M$ and $M$ the map $t \mapsto 2^t$ is uniformly continuous, and the theorem gives its extension to all real $t$ between $-M$ and $M$. In the whole it is not uniformly continuous.
 
 :::atom top.filters.extend | Extending from a dense part
-Let $X$ be a uniform space and $D$ a dense subset. Let $Z$ be a complete uniform space that is a Hausdorff space, and let $f : D \to Z$ be uniformly continuous. Then there is exactly one continuous map $F : X \to Z$ that agrees with $f$ on $D$. It is uniformly continuous.
+Let $X$ be a uniform space and $S$ a dense subset. Let $Z$ be a complete uniform space that is a Hausdorff space, and let $f : S \to Z$ be uniformly continuous. Then there is exactly one continuous map $F : X \to Z$ that agrees with $f$ on $S$. It is uniformly continuous.
 :::
 
-*Where should $x$ go?* For each neighbourhood $N$ of $x$ take the set of all $f(d)$ with $d$ in $N \cap D$. It is not empty, since $D$ is dense. These sets form a filter base in $Z$. Is its filter a Cauchy filter? Let $E$ be an entourage of $Z$. Since $f$ is uniformly continuous, there is an entourage $A$ of $X$ such that $f(d)$ and $f(d')$ are $E$-close for all $A$-close $d$ and $d'$ in $D$. If $N$ is small enough, any two points of $N$ are $A$-close. So any two values are $E$-close. The filter settles down, and because $Z$ is complete, it has a limit. Because $Z$ is a Hausdorff space, it has only one. Let this be $F(x)$.
+*Where should $x$ go?* For each neighbourhood $N$ of $x$ take the set of all $f(s)$ with $s$ in $N \cap S$. It is not empty, since $S$ is dense. These sets form a filter base in $Z$. Is its filter a Cauchy filter? Let $E$ be an entourage of $Z$. Since $f$ is uniformly continuous, there is an entourage $A$ of $X$ such that $f(s)$ and $f(s')$ are $E$-close for all $A$-close $s$ and $s'$ in $S$. If $N$ is small enough, any two points of $N$ are $A$-close. So any two values are $E$-close. The filter settles down, and because $Z$ is complete, it has a limit. Because $Z$ is a Hausdorff space, it has only one. Let this be $F(x)$.
 
-*Does $F$ agree with $f$ on $D$?* Yes, because $f$ is continuous on $D$. *Is $F$ uniformly continuous?* Let $x$ and $x'$ be close. Choose $d$ in $D$ close to $x$ with $f(d)$ close to $F(x)$, and $d'$ in the same way for $x'$. Then $d$ and $d'$ are close, so $f(d)$ and $f(d')$ are, and so $F(x)$ and $F(x')$ are. (For each entourage one goes three steps here, so one takes half of a half.) *Is $F$ the only one?* Two continuous maps into a Hausdorff space that agree on a dense set [are equal][^equal].
+*Does $F$ agree with $f$ on $S$?* Yes, because $f$ is continuous on $S$. *Is $F$ uniformly continuous?* Let $x$ and $x'$ be close. Choose $s$ in $S$ close to $x$ with $f(s)$ close to $F(x)$, and $s'$ in the same way for $x'$. Then $s$ and $s'$ are close, so $f(s)$ and $f(s')$ are, and so $F(x)$ and $F(x')$ are. (For each entourage one goes three steps here, so one takes half of a half.) *Is $F$ the only one?* Two continuous maps into a Hausdorff space that agree on a dense set [are equal][^equal].
 
 [^equal]: The points where they differ form an open set, since different values have disjoint open sets around them. It does not meet the dense set, so it is empty.
 
 :::note
-*Fill the gaps once, and for all maps.* If $Z$ is complete and a Hausdorff space, then the uniformly continuous maps $X \to Z$ are the same as the uniformly continuous maps $D \to Z$. A complete Hausdorff space in which $D$ lies densely, with the closeness of $D$, is therefore determined by $D$, up to exactly one isomorphism that leaves the points of $D$ where they are. The real numbers are this for the rational ones. And the integers with $k$-closeness also have such a space. In it the sum of all factorials has a value.
+*Fill the gaps once, and for all maps.* If $Z$ is complete and a Hausdorff space, then the uniformly continuous maps $X \to Z$ are the same as the uniformly continuous maps $S \to Z$. A complete Hausdorff space in which $S$ lies densely, with the closeness of $S$, is called a *completion* of $S$. Any two completions are the same, up to exactly one isomorphism that leaves the points of $S$ where they are. (An isomorphism is a bijection that is uniformly continuous in both directions.) The real numbers are a completion of the rational ones. The integers with $k$-closeness have a completion too, as the last problem suggests. In it the sum of all factorials has a value.
 :::
 
 ::drills settle
@@ -163,7 +169,7 @@ Let $X$ be a uniform space and $D$ a dense subset. Let $Z$ be a complete uniform
 :::write whole-proof proof | One measure for a whole compact space
 Let $X$ and $Y$ be uniform spaces, $X$ compact, and $f : X \to Y$ continuous. Without looking back, show that $f$ is uniformly continuous. Where do you use that $X$ is compact?
 +++ hint
-For each point $p$ find a closeness $A_p$ such that points that are $A_p$-close to $p$ have values close to $f(p)$. What do you cover $X$ with?
+For each point $p$ find an entourage $A_p$ such that points that are $A_p$-close to $p$ have values close to $f(p)$. What do you cover $X$ with?
 +++ hint
 Two points $x$ and $y$ that are close to each other should both be close to the same $p$. So $x$ should be only half as far from $p$ as is allowed.
 +++
@@ -180,11 +186,11 @@ Let $x$ and $y$ be $B$-close. The point $x$ lies in $B_p[p]$ for some $p$ among 
 What would you take with you? Say it to yourself in a few words, and then compare.
 +++
 - A topology says what is close to one point. To compare the closeness of different pairs one needs more: a uniformity, which is a filter of sets of pairs.
-- Its three rules are those of a distance. The most useful one says that each degree of closeness has a half.
+- Its three rules come from those of a distance. The most useful one says that each degree of closeness has a half.
 - In a topological group $x$ and $y$ are compared by $x^{-1} y$, everywhere with the same neighbourhoods of the identity.
 - A Cauchy filter settles down. In a complete space it has a limit.
-- On a compact space every continuous map into a uniform space is uniformly continuous.
-- A uniformly continuous map into a complete Hausdorff space is known on the whole as soon as it is known on a dense part.
+- On a compact uniform space every continuous map into a uniform space is uniformly continuous.
+- A uniformly continuous map from a dense part into a complete Hausdorff space can be extended to the whole, and in one way only.
 :::
 
 ## Problems
@@ -221,7 +227,7 @@ For the third part: how does $f(x + h)$ differ from $f(x)$, and how does $f(p + 
 
 *Second part.* The continuous functions $f$ and $t \mapsto ct$ agree on the rational numbers, which are dense. So they are equal. A continuous homomorphism of the line into itself is thus a [linear map](/read/dev.lin.bases.maps.any-values), and one number describes it.
 
-*Third part.* Let $f$ be continuous at $p$, and $x$ any point. We have $f(x + h) - f(x) = f(h) = f(p + h) - f(p)$. If $\lvert f(p + h) - f(p) \rvert < \varepsilon$ for all $h$ with $\lvert h \rvert < \delta$, then the same $\delta$ will do at $x$. So $f$ is uniformly continuous. A group compares everywhere in the same way.
+*Third part.* Let $f$ be continuous at $p$, and $x$ any point. We have $f(x + h) - f(x) = f(h) = f(p + h) - f(p)$. If $\lvert f(p + h) - f(p) \rvert < \varepsilon$ for all $h$ with $\lvert h \rvert < \delta$, then the same $\delta$ will do at $x$. So $f$ is uniformly continuous, and the second part gives $f(t) = ct$ for all $t$. A group compares everywhere in the same way.
 :::
 
 :::write remainders proof | All remainders at once
@@ -229,7 +235,7 @@ Two integers are $k$-close if $k$ divides their difference. A sequence of intege
 
 1. Let $a_1, a_2, \dots$ be a Cauchy sequence, and let $r_k$ be the remainder on division by $k$ that its members finally have. Show that $r_{kl}$ and $r_k$ are $k$-close for all $k, l \ge 1$.
 2. Conversely let a remainder $r_k$ with $0 \le r_k < k$ be given for each $k \ge 1$, such that $r_{kl}$ and $r_k$ are always $k$-close. Find a Cauchy sequence that finally has these remainders.
-3. When do two Cauchy sequences have the same remainders? What would you call a "number" in a completion of the integers?
+3. When do two Cauchy sequences have the same remainders? What would you call a "number" in the completion of the integers?
 +++ hint
 For the second part try $a_n = r_{n!}$.
 +++

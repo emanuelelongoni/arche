@@ -4,8 +4,7 @@ piles:
   title: Is this a degree of closeness?
   show: 1
   place: after the three examples
-  note: '*One strip for the whole line.* Look for a single $r > 0$ that will do everywhere, near $0$ as well as far out.
-    If the pairs must come closer and closer together as one goes out, there is none.'
+  note: '*One strip for the whole line.* Look for a single $r > 0$ that will do everywhere, near $0$ as well as far out.'
   items:
   - id: dev.top.filters.extend.settling-down/which-contain-a-strip
     marks: {purpose: entourages, capability: recognise, about: [top.filters.uniformity], needs: [], world: real line, load: 3,
@@ -35,10 +34,12 @@ piles:
       out the pairs must be closer than any given $r$. In the third take $y = x + \tfrac r2$: then $y^2 - x^2 = rx + \tfrac{r^2}4$
       is large for large $x$.'
     lean:
-      status: open
+      status: certified
       path: lean/Arche/Drills/Items/SettlingDown.lean
       declaration: Arche.Drills.Items.SettlingDown.which_contain_a_strip
-      scope: To be written.
+      scope: 'For each of the five sets it is proved whether it contains all pairs with |x - y| < r for one r > 0: the first,
+        the fourth and the fifth do, the others do not. The reasons of the explanation are proved as well, and that these
+        sets are the entourages of the uniformity of the line.'
 - name: measure
   title: Carry the measure along
   show: 1
@@ -65,16 +66,17 @@ piles:
     explanation: With multiplication $x^{-1} y = \tfrac{110}{100}$, so one multiplies by $1.1$. With addition $-x + y =
       10$, so one adds $10$.
     lean:
-      status: open
+      status: certified
       path: lean/Arche/Drills/Items/SettlingDown.lean
       declaration: Arche.Drills.Items.SettlingDown.same_step
-      scope: To be written.
+      scope: In the group of the positive real numbers with multiplication 11 and 330, and in the real numbers with addition
+        20 and 310, are proved to be the only numbers that lie to 10 and to 300 as 110 lies to 100.
 - name: settle
   title: Does it settle down?
   show: 3
   place: after the note on completions
-  note: '*Closeness decides, not the open sets alone.* For remainders, see from which place on nothing changes. For maps
-    and spaces, look at the points far out and at the points that may be missing.'
+  note: '*Ask for all places at once.* From which term on does a remainder no longer change? Does one $\delta$ do for all
+    points, also far out? Is there a point missing to which something settles down?'
   items:
   - id: dev.top.filters.extend.settling-down/final-remainders
     marks: {purpose: cauchy-by-remainders, capability: apply, about: [top.filters.complete], needs: [], world: integers,
@@ -83,23 +85,24 @@ piles:
     question: Let $s_n = 1! + 2! + 3! + \dots + n!$. For each $k$ the remainder of $s_n$ on division by $k$ is the same
       for all large $n$. Find this remainder.
     rows:
-    - on division by $k = 2$
     - on division by $k = 3$
-    - on division by $k = 5$
-    - on division by $k = 10$
+    - on division by $k = 4$
+    - on division by $k = 6$
+    - on division by $k = 9$
     answer:
-    - 1
     - 0
+    - 1
     - 3
-    - 3
-    explanation: From $k!$ on all terms are multiples of $k$. So one needs only $s_1 = 1$ for $k = 2$, $s_2 = 3$ for $k
-      = 3$, and $s_4 = 33$ for $k = 5$. For $k = 10$ the terms from $5! = 120$ on are multiples of $10$, so $33$ is again
-      enough.
+    - 0
+    explanation: Once a term is a multiple of $k$, all later ones are. For $k = 3$ and $k = 6$ this begins with $3! = 6$,
+      so $s_2 = 3$ is enough. For $k = 4$ it begins with $4! = 24$, and $s_3 = 9$. For $k = 9$ it begins with $6! = 720$,
+      and $s_5 = 153 = 17 \cdot 9$.
     lean:
-      status: open
+      status: certified
       path: lean/Arche/Drills/Items/SettlingDown.lean
       declaration: Arche.Drills.Items.SettlingDown.final_remainders
-      scope: To be written.
+      scope: 'The four remainders 0, 1, 3 and 0 are proved, with the place from which on they stay. Proved as well: for
+        every k >= 1 the remainder is the same for all n >= k - 1, and the divisibilities that the explanation names.'
   - id: dev.top.filters.extend.settling-down/which-are-uniform
     marks: {purpose: uniform-continuity, capability: recognise, about: [top.filters.uniformity], needs: [], world: real
         line, load: 2, belief: Every continuous function on the line is uniformly continuous.}
@@ -128,10 +131,12 @@ piles:
       \varepsilon$. For $x^2$ and $x^3$ let $y = x + \tfrac\delta2$: the values differ by more than $1$ if $x$ is large,
       however small $\delta$ is.'
     lean:
-      status: open
+      status: certified
       path: lean/Arche/Drills/Items/SettlingDown.lean
       declaration: Arche.Drills.Items.SettlingDown.which_are_uniform
-      scope: To be written.
+      scope: 'For each of the five functions it is proved whether it is uniformly continuous on the line: 2x + 1, sin x
+        and |x| are, x^2 and x^3 are not. The values of delta in the explanation are proved, and that the values of x^2
+        and of x^3 at x and x + delta/2 differ by more than 1 for all large x.'
   - id: dev.top.filters.extend.settling-down/which-are-complete
     marks: {purpose: completeness, capability: recognise, about: [top.filters.complete], needs: [], world: real line, load: 2,
       belief: A set in which the points lie apart from each other cannot be complete.}
@@ -159,7 +164,10 @@ piles:
       ends: $\tfrac12, \tfrac13, \tfrac14, \dots$ settles down at $0$. The rational numbers lack $\sqrt2$. A Cauchy sequence
       of integers is constant from some place on. The last set contains the only point to which its other points come close.'
     lean:
-      status: open
+      status: certified
       path: lean/Arche/Drills/Items/SettlingDown.lean
       declaration: Arche.Drills.Items.SettlingDown.which_are_complete
-      scope: To be written.
+      scope: 'For each of the five sets it is proved whether every Cauchy sequence in it has a limit in it: this holds for
+        the line, the integers and the last set, and not for the interval and the rational numbers. Proved as well: a set
+        of real numbers is complete if and only if it is closed, and the reasons of the explanation. For the rational numbers
+        some sequence with the limit sqrt 2 is used, not the decimals of the note.'

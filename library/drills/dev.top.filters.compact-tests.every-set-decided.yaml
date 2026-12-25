@@ -35,10 +35,11 @@ piles:
       nor the odd ones. In the third $\lbrace 1, 2 \rbrace$ and $\lbrace 2, 3 \rbrace$ are members and their intersection
       is not. The last one contains neither $\lbrace 1 \rbrace$ nor $\lbrace 2, 3 \rbrace$.'
     lean:
-      status: open
+      status: certified
       path: lean/Arche/Drills/Items/EverySetDecided.lean
       declaration: Arche.Drills.Items.EverySetDecided.which_decide_everything
-      scope: To be written.
+      scope: 'For each of the five families it is proved whether it is an ultrafilter: the first and the fourth are, the
+        others are not. The reasons of the explanation are proved as well.'
   - id: dev.top.filters.compact-tests.every-set-decided/count-ultrafilters
     marks: {purpose: ultrafilters-on-finite-sets, capability: apply, about: [top.compact.ultrafilter], needs: [], world: finite
         sets, load: 2, belief: On a finite set there are as many ultrafilters as proper filters.}
@@ -57,14 +58,16 @@ piles:
     - 2
     - 0
     explanation: A proper filter on a finite set has a smallest member, the intersection of all its members, and consists
-      of all sets that contain it. There are $2^5 - 1$ non-empty subsets. If the smallest member $S$ has two elements, then
-      the set of one of them is undecided, so for an ultrafilter $S$ has one element. It lies in $\lbrace 1, 2 \rbrace$
-      in two cases. Two sets without a common element are never both members.
+      of all sets that contain it. There are $2^5 - 1$ non-empty subsets. If the smallest member $S$ has more than one element,
+      then the set of one of them is undecided. If it has one element, every set is decided. So there are five ultrafilters,
+      one for each element. For two of them this element lies in $\lbrace 1, 2 \rbrace$. Two sets without a common element
+      are never both members.
     lean:
-      status: open
+      status: certified
       path: lean/Arche/Drills/Items/EverySetDecided.lean
       declaration: Arche.Drills.Items.EverySetDecided.count_ultrafilters
-      scope: To be written.
+      scope: 'The four numbers 31, 5, 2 and 0 are proved. Proved as well, for every finite set: a proper filter consists
+        of all sets that contain its smallest member, and it is an ultrafilter exactly if this member has one element.'
 - name: find
   title: Who always finds a limit?
   show: 1
@@ -77,8 +80,10 @@ piles:
       load: 3, belief: Limits of ultrafilters exist only in Hausdorff spaces.}
     form: choice
     many: true
-    question: An ultrafilter on a space $X$ is a proper filter that contains each subset of $X$ or its complement. It converges
-      to $x$ if it contains every open set around $x$. In which spaces does every ultrafilter converge to at least one point?
+    question: A *proper filter* on a set $X$ is a non-empty family of non-empty subsets that contains with each set every
+      larger subset of $X$, and with any two sets their intersection. It is an *ultrafilter* if for each subset $A$ of $X$
+      it contains $A$ or $X \setminus A$. On a space $X$ it converges to $x$ if it contains every open set around $x$. In
+      which spaces does every ultrafilter converge to at least one point?
     options:
     - the numbers $t$ with $0 \le t \le 1$, with the usual open sets
     - the numbers $t$ with $0 < t < 1$, with the usual open sets
@@ -100,25 +105,29 @@ piles:
       open interval is covered by the $(\tfrac1n, 1)$, and no finitely many of them suffice. The integers are covered by
       their one-point sets.
     lean:
-      status: open
+      status: certified
       path: lean/Arche/Drills/Items/EverySetDecided.lean
       declaration: Arche.Drills.Items.EverySetDecided.where_all_converge
-      scope: To be written.
+      scope: 'For each of the five options it is proved whether every ultrafilter converges to at least one point: this
+        holds for the first, the third (for every finite space) and the fifth, and not for the others. Proved as well: these
+        are the compact spaces, and the two covers of the explanation have no finite part that covers.'
 - name: along
   title: Limits along an ultrafilter
   show: 1
   place: after the solution of the first problem
-  note: '*Only the large places count.* Find a set in the ultrafilter on which the sequence is constant, or converges in
-    the usual sense. What it does at the other places is of no importance.'
+  note: '*Only a large set of places counts.* Look for a set in the ultrafilter on which the sequence is constant, or converges
+    in the usual sense. If there is one, you have the limit. What it does at the other places is of no importance.'
   items:
   - id: dev.top.filters.compact-tests.every-set-decided/limits-along-fours
     marks: {purpose: limit-along-an-ultrafilter, capability: apply, about: [top.compact.ultrafilter], needs: [], world: sequences,
       load: 2, belief: A sequence that does not converge has no limit along an ultrafilter.}
     form: numbers
-    question: Let $\mathcal U$ be an ultrafilter on $\lbrace 1, 2, 3, \dots \rbrace$ that contains all sets with a finite
-      complement, and also the set of all multiples of $4$. The number $L$ is the limit of a sequence $x_n$ along $\mathcal
-      U$ if for every $\varepsilon > 0$ the set of all $n$ with $\lvert x_n - L \rvert < \varepsilon$ belongs to $\mathcal
-      U$. Find the limit.
+    question: A *proper filter* on a set $X$ is a non-empty family of non-empty subsets that contains with each set every
+      larger subset of $X$, and with any two sets their intersection. It is an *ultrafilter* if for each subset $A$ of $X$
+      it contains $A$ or $X \setminus A$. Let $\mathcal U$ be an ultrafilter on $\lbrace 1, 2, 3, \dots \rbrace$ that contains
+      all sets with a finite complement, and also the set of all multiples of $4$. The number $L$ is the limit of a sequence
+      $x_n$ along $\mathcal U$ if for every $\varepsilon > 0$ the set of all $n$ with $\lvert x_n - L \rvert < \varepsilon$
+      belongs to $\mathcal U$. Find the limit.
     rows:
     - $x_n = (-1)^n$
     - $x_n$ is the remainder of $n + 3$ on division by $4$
@@ -133,7 +142,8 @@ piles:
       the remainder $3$. The third sequence converges in the usual sense. In the last one the value at the multiples of
       $4$ is $2 + \tfrac1n$, and from some place on this is nearer than $\varepsilon$ to $2$.
     lean:
-      status: open
+      status: certified
       path: lean/Arche/Drills/Items/EverySetDecided.lean
       declaration: Arche.Drills.Items.EverySetDecided.limits_along_fours
-      scope: To be written.
+      scope: 'For every ultrafilter as in the drill it is proved that the four sequences have the limits 1, 3, 5 and 2 and
+        no others. Proved as well: such an ultrafilter exists.'

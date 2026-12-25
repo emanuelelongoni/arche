@@ -1098,8 +1098,8 @@ with Fig("strips", 132) as f:
 with Fig("third", 150) as f:
     c = (118, 76)
     disc(f, *c, 33); ring(f, *c, 66); ring(f, *c, 33)
-    x, y = (140, 58), (166, 46)
+    x, y = (140, 58), (161, 40)
     assert math.dist(c, x) < 33 and math.dist(x, y) < 33 and math.dist(c, y) < 66
     f.line(*c, *x, "l"); f.line(*x, *y, "l")
-    for (u, v), t, dx, dy in ((c, "_p_", -12, 4), (x, "_x_", 2, 17), (y, "_y_", 10, -4)):
+    for (u, v), t, dx, dy in ((c, "_p_", -12, 4), (x, "_x_", 2, 17), (y, "_y_", -9, -3)):
         f.dot(u, v, "a", 4); f.text(u + dx, v + dy, t, size=13)

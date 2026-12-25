@@ -203,6 +203,11 @@ import Arche.Drills.Items.FromOutside
 import Arche.Drills.Items.WithoutARuler
 import Arche.Drills.Items.RemaindersKeep
 import Arche.Drills.Items.WhatFixedPointsKnow
+import Arche.Drills.Items.NoPreferredRoot
+import Arche.Drills.Items.AllOrNone
+import Arche.Drills.Items.ConsistentChoices
+import Arche.Drills.Items.RootsCoincide
+import Arche.Drills.Items.WhichPermutations
 import Arche.Drills.Items.FewSets
 import Arche.Drills.Items.SameSpace
 import Arche.Drills.Items.ArrowsBetween

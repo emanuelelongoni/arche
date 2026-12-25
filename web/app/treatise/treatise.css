@@ -1,5 +1,19 @@
 /* The treatises. Each has its own paper, ink and type; the frame is the same: a scene that stands, and a text that moves. */
 @font-face {
+  font-family: Fell;
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(/treatise/im-fell-english-latin-400-normal.woff2) format("woff2");
+}
+@font-face {
+  font-family: Fell;
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  src: url(/treatise/im-fell-english-latin-400-italic.woff2) format("woff2");
+}
+@font-face {
   font-family: Bodoni;
   font-style: normal;
   font-weight: 400;
@@ -155,6 +169,12 @@
   --k: #E4002B;
   --ff: Hanken,sans-serif;
 }
+.treatise[data-style=bells] {
+  --b: #1C1712;
+  --c: #F1E7D2;
+  --k: #E3A53F;
+  --ff: Fell,serif;
+}
 .treatise[data-style=planes] {
   --b: #F5F1E6;
   --c: #1a1a1a;
@@ -189,7 +209,7 @@
   color: var(--c);
   background: none;
 }
-.treatise:is([data-style="waves"], [data-style="primes"]) .top {
+.treatise:is([data-style="waves"], [data-style="primes"], [data-style="bells"]) .top {
   --sign: var(--c);
 }
 .treatise .pin {
@@ -421,6 +441,7 @@
 .treatise[data-style=waves] .words button {
   border-radius: 99px;
 }
+.treatise[data-style=bells] .words strong,
 .treatise[data-style=waves] .words strong,
 .treatise[data-style=primes] .words strong {
   font-weight: 400;
@@ -436,6 +457,7 @@
 .treatise[data-style=loops] .words h1 {
   letter-spacing: -.025em;
 }
+.treatise[data-style=bells] .words,
 .treatise[data-style=film] .words {
   font-size: 21px;
   line-height: 1.48;

@@ -75,7 +75,7 @@ At the end of a lead the conductor decides. If there is silence, the lead ends p
 
 [[allp|All plain]] [[allb|All bobs]] [[flip|Change one room]] [[seek|Search]]
 
-[[#rooms]]One cannot choose freely. No lead may be reached twice. Suppose that $g$ is plain and leads to $h$. There is one other lead $g'$ that would come to $h$ by a bob, so $g'$ must be plain too. Go on from $g'$ in the same way. After five steps one is back at $g$, since "a plain, and a bob backwards" is once more a single circle of five. So the $360$ leads fall into $72$ *rooms* of five, and *all five in a room choose alike*. {rooms5}
+[[#rooms]]One cannot choose freely. No lead may be reached twice. Suppose that $g$ is plain and leads to $h$. There is one other lead $g'$ that would come to $h$ by a bob, so $g'$ must be plain too. Go on from $g'$ in the same way. After five steps one is back at $g$, since "a plain, and a bob backwards" is once more a single circle of five. So the $360$ leads fall into $72$ *rooms* of five, and *all five in a room choose alike*. {fives}
 
 That leaves $72$ switches, and $2^{72}$ ways to set them. No one will ever try them all. Press "Search", and watch the number of circles go down.
 
@@ -100,6 +100,8 @@ W. H. Thompson proved it in 1886, by looking at cases. R. A. Rankin saw in 1948 
 [[#single]]Then one needs a third call. At a *single* the last change exchanges two pairs in place of three. So it leads from an even row with bell $1$ in front to an odd one. After it the leads begin with odd rows. The changes of a bob are the same when they are read from the end. So a bob that is called there runs through the rows of one of the old bobs, backwards. A second single leads back to the even rows.
 
 So go round the large circle, and call a single at the end of its $357$th lead. Now ring the small circle backwards, with three bobs, and turn the last of them into the second single, at the end of the $360$th lead. **All $5040$ rows have been rung, each once, and the bells are at home.** {holt}
+
+[[ringend|Hear the last three leads, or stop]]
 
 On 7 July 1751, at St Margaret's in Westminster, John Holt had such a peal rung for the first time. His two singles, it is recorded, stand at the end of the $357$th lead and of the $360$th. He did not ring. He sat with the ringers and called from a paper. The one drawn here is not his. The search found it.
 

@@ -8,6 +8,7 @@ const SCENES = {
   primes: () => import("./primes.js"),
   film: () => import("./film.js"),
   planes: () => import("./planes.js"),
+  bells: () => import("./bells.js"),
 };
 
 export const start = async (name, el) => run((await SCENES[name]()).default, el);

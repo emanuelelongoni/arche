@@ -1,0 +1,78 @@
+# The mathematics that the reading states in its own prose and that no atom holds, with its certificates (R16).
+- id: m1
+  place: '"No detours"'
+  claim: >-
+    In a real inner product space of any dimension: for 0 <= t <= 1 and d = |PQ| the only point S with |PS| = t d and |SQ| = (1-t) d is (1-t)P + tQ, by the computation
+    v . w = t(1-t)d^2 and |(1-t)v - tw|^2 = 0. |PS| + |SQ| = |PQ| exactly if S lies on the segment. So a map f between two such spaces that keeps all distances respects
+    the averages (1-t)P + tQ for 0 <= t <= 1, and then for all real t.
+  lean:
+    path: lean/Arche/Developments/SevenTrees/Claim1.lean
+    declaration: Arche.Developments.SevenTrees.Claim1.certificate
+    scope: To be written.
+    status: open
+- id: m2
+  place: The exercise "The error is zero" and the sentences after it
+  claim: >-
+    For f as above and g(v) = f(O+v) - f(O): |g(v)| = |v|, |g(v) - g(w)| = |v - w|, g(v) . g(w) = v . w, g(v+w) - g(v) - g(w) = 0 and g(c v) - c g(v) = 0. So f is
+    affine with a linear part that keeps inner products; it is injective, and bijective if the two spaces are equal and of finite dimension.
+  lean:
+    path: lean/Arche/Developments/SevenTrees/Claim2.lean
+    declaration: Arche.Developments.SevenTrees.Claim2.certificate
+    scope: To be written.
+    status: open
+- id: m3
+  place: The pause on the king
+  claim: >-
+    The king needs max(|a|,|b|) moves from (0,0) to (a,b): state it as the distance in the graph of king moves on Z^2. With the length max(|a|,|b|) on R^2 the map
+    f(t) = (t,|t|) keeps all distances and is not affine; (0,0), (0,1) and (0,2) all have the distance 1 from (-1,1) and from (1,1), whose distance is 2.
+  lean:
+    path: lean/Arche/Developments/SevenTrees/Claim3.lean
+    declaration: Arche.Developments.SevenTrees.Claim3.certificate
+    scope: To be written.
+    status: open
+- id: m4
+  place: The exercise "One after the other"
+  claim: >-
+    In a real inner product space X of any dimension, for lists with |P_i P_j| = |Q_i Q_j|: the step of the proof (if g is an isometry with g(P_i) = Q_i for i < k
+    and g(P_k) is not Q_k, the reflection s that exchanges g(P_k) and Q_k fixes each Q_i with i < k, and s o g puts k points in place), and the conclusion: a composite
+    of at most m reflections sends each P_i to Q_i. (Reuse the certificates of geo.motions.bisector and geo.motions.congruence.)
+  lean:
+    path: lean/Arche/Developments/SevenTrees/Claim4.lean
+    declaration: Arche.Developments.SevenTrees.Claim4.certificate
+    scope: To be written.
+    status: open
+- id: m5
+  place: The pause "Why are three always enough" and the paragraph on turning the sheet over
+  claim: >-
+    In the Euclidean plane, for two lists of m points with equal distances: at most three reflections do it; if all points of the first list lie on one line, at most
+    two do it. If three points of the list are not on a line and Q_i = s(P_i) for a reflection s, then s is the only isometry with P_i -> Q_i; and s changes the sign
+    of det(P_2 - P_1, P_3 - P_1), while every isometry with a linear part of determinant 1 (turns and shifts) keeps this sign.
+  lean:
+    path: lean/Arche/Developments/SevenTrees/Claim5.lean
+    declaration: Arche.Developments.SevenTrees.Claim5.certificate
+    scope: To be written.
+    status: open
+- id: m6
+  place: '"A list with a hole"'
+  claim: >-
+    The square with side 5 and the quadrilateral (0,0),(5,0),(8,4),(3,4) have all four sides 5 and different diagonals, so no isometry sends the corners in order
+    to the corners. If P_1, P_2, P_3 are points of the plane that are not on a line, two points with the same distances from the three are equal. So for lists of
+    7 points in the plane, with P_1, P_2, P_3 not on a line, if the 15 distances (three among 1, 2, 3 and three for each other point) agree, all 21 agree. For two
+    different points A, B and given distances that can be realised there are at most two places, mirror images in the line AB.
+  lean:
+    path: lean/Arche/Developments/SevenTrees/Claim6.lean
+    declaration: Arche.Developments.SevenTrees.Claim6.certificate
+    scope: To be written.
+    status: open
+- id: m7
+  place: Problem "Three villages and a crossroads"
+  claim: >-
+    As in the solution: the four-point distance (1 from K to each village, 2 between villages) satisfies all triangle inequalities; no real inner product space of
+    any dimension has four points with these distances; for points of such a space g_ij = v_i . v_j and sum t_i t_j g_ij = |sum t_i v_i|^2 >= 0; for the crossroads
+    and t = (1,1,1) the sum is -3; four points with all distances 1 have three independent difference vectors, so they are not in a space of dimension 2; the four
+    points (1,0,0), (0,1,0), (0,0,1), (1,1,1) divided by sqrt 2 have all distances 1.
+  lean:
+    path: lean/Arche/Developments/SevenTrees/Claim7.lean
+    declaration: Arche.Developments.SevenTrees.Claim7.certificate
+    scope: To be written.
+    status: open

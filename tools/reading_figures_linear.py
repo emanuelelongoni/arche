@@ -1012,3 +1012,29 @@ if reading("dev.lin.invariant.lines.ten-times"):
         f.arrow(*Q((0, 0)), *Q((4, 2)), cut=(0, 3)); f.arrow(*Q((0, 0)), *Q((1, 0)), cut=(0, 3))
         for p in (a, b, A, B): f.dot(*Q(p), r=3)
         f.text(Q((1, 0))[0] + 22, Q((1, 0))[1] - 6, "(1, 0)", size=12); f.text(Q((4, 2))[0] + 12, Q((4, 2))[1] + 16, "(4, 2)", size=12)
+
+if reading("dev.lin.invariant.field.quarter-turn"):
+    # The plane over the field with five elements, and the four points that the quarter turn leads around.
+    with Fig("five", 214) as f:
+        P = lambda p: (40 + 38 * p[0], 188 - 38 * p[1])
+        turn = lambda p: (p[1] % 5, -p[0] % 5)
+        line = [(x, 2 * x % 5) for x in range(5)]
+        assert all(turn(p) in line for p in line)
+        for x in range(5):
+            for y in range(5):
+                f.dot(*P((x, y)), r=5 if (x, y) in line else 1.6)
+        p = (1, 2)
+        for _ in range(4):
+            q = turn(p)
+            f.arrow(*P(p), *P(q), cut=(9, 9))
+            p = q
+        assert p == (1, 2)
+    # The three axes, seen along (1, 1, 1), and P that sends each to the next.
+    with Fig("third", 200) as f:
+        import math
+        c = (116, 112)
+        S = lambda d, r: (c[0] + r * math.cos(math.radians(d)), c[1] - r * math.sin(math.radians(d)))
+        for d, n in ((210, "x"), (330, "y"), (90, "z")):
+            f.arrow(*c, *S(d, 76), cut=(3, 0)); f.text(*S(d, 90), n, size=13)
+            f.arrow(*S(d + 14, 60), *S(d + 106, 60), cut=(0, 0))
+        f.dot(*c, r=3)

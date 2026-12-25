@@ -1,0 +1,66 @@
+id: comb.heights.paving.proof
+kind: proof
+cluster: comb-heights
+status: draft
+title: Push the mistake onto a line
+gist: Differences that jump only on a line from the hole to the border have the same sums, and what is left has
+  none.
+body: |-
+  *The idea*
+
+  In a paved yard walk along the lowest row and then upwards. The squares guarantee, one after another, that the horizontal edges fit too. If one stone is missing, let everybody who crosses a line from the hole to the border jump by $s$. This has the same sums around all squares. So up to heights it is the whole truth.
+
+  *The argument*
+
+  *Step 1.* If the sum around every square is $0$, then $d$ comes from heights. Let $h(i,j)$ be the sum along the walk from $(0,0)$ to $(i,0)$ in the lowest row and then upwards to $(i,j)$. With these heights $d$ is right on all vertical edges and on the edges of the lowest row. Suppose it is right on the edge from $(i,j)$ to $(i+1,j)$, with $j<b$. Of the four edges of the square with the lower left corner $(i,j)$ three are then right. The sum around the square is $0$ for $d$ and also for the differences of $h$. So the fourth edge, between $(i,j+1)$ and $(i+1,j+1)$, is right as well. In this way one goes up from row to row.
+
+  *Step 2.* Let $(p,q)$ be the lower left corner of $Q$. Let $e$ be the differences with integer values that are $1$ from $(i,q)$ to $(i,q+1)$ for all $i>p$, $-1$ for the way back, and $0$ on all other edges. Then the sum of $e$ is $1$ around $Q$ and $0$ around every other square, and along a closed walk $W$ it is $w(W)$. The edges with $i>p$ between the rows $q$ and $q+1$ are exactly those that the line crosses. This gives the claim on $W$. Among the vertical edges of $Q$ only the right one is of this kind, and going around $Q$ one takes it upwards. A square to the right of $Q$ has two such edges. One is taken upwards and the other downwards. All other squares have none.
+
+  *Step 3.* If the sum of $d$ is $0$ around every square other than $Q$ and $s$ around $Q$, then the sum along every closed walk $W$ is $w(W)\,s$. The differences $d'(x,y)=d(x,y)-e(x,y)\,s$ have the sum $0$ around every square, by the second step. By the first step they come from heights. So their sum along $W$ is $0$ by [[comb.heights.loops]], and the sum of $d$ is that of $e(x,y)\,s$, which is $w(W)\,s$. If $s=0$, all sums are $0$ and $d$ comes from heights. If $s\ne0$, it does not, since the sum around $Q$ is not $0$.
+
+  *Step 4.* For every $s\in A$ there are differences with the sum $s$ around $Q$ and $0$ around every other square. Take $d(x,y)=e(x,y)\,s$. $\blacksquare$
+source:
+  path: docs/proposals/levels/designs/graph-means.yaml
+  original: true
+references: []
+proves: comb.heights.paving
+requires:
+- atom: comb.heights.loops
+  capability: apply
+  reason: Whatever comes from heights has the sum $0$ along closed walks.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: If the sum around every square is $0$, then $d$ comes from heights.
+  title: The paved yard
+- id: s2
+  output: Let $(p,q)$ be the lower left corner of $Q$.
+  title: The line
+- id: s3
+  output: If the sum of $d$ is $0$ around every square other than $Q$ and $s$ around $Q$, then the sum along every
+    closed walk $W$ is $w(W)\,s$.
+  title: One stone missing
+  after:
+  - s1
+  - s2
+- id: s4
+  output: For every $s\in A$ there are differences with the sum $s$ around $Q$ and $0$ around every other square.
+  title: Every number occurs
+  after:
+  - s2
+hypotheses:
+- hypothesis: The sum around every square other than $Q$ is $0$.
+  used_in:
+  - s3
+lean:
+  path: lean/Arche/Lessons/Heights/Paving.lean
+  declaration: Arche.Lessons.Heights.Paving.paving
+  scope: 'All three parts, for every grid and every abelian group, by the steps of the prose: heights along the
+    lowest row and then upwards, horizontal edges checked row by row, and the integer differences that are 1 across
+    the line. The number w(W) is defined by counting the steps of W that meet the half-line from the middle of Q
+    to the right, upwards minus downwards, and these edges are proved to be the ones named in the prose. The condition
+    that a and b are at least 1 is not needed.'

@@ -17,7 +17,7 @@ export default function PlanPage() {
     <>
       <Header>
         <nav className="crumbs" aria-label="Where you are">
-          <Link href="/">Back to the tree</Link>
+          <Link href="/map">The map</Link>
         </nav>
       </Header>
       <main className="page">

@@ -1,0 +1,78 @@
+id: grp.series.jordan-holder.proof-one-place-in-each-row
+kind: proof
+cluster: series
+status: draft
+title: One place in each row
+gist: Put the intersections of the two series into a table; each row and each column has exactly one place where
+  something is left, and this is the bijection.
+body: |-
+  *The idea*
+
+  Write the intersections $G_i\cap H_j$ into a table with a row for each factor of the first series and a column for each factor of the second. To each place belongs a small quotient. In row $i$ the series of the $H_j$ is pushed into the simple group $G_i/G_{i+1}$. There it can drop only once, from everything to nothing. So each row has exactly one place with a quotient that is not trivial. The same is true for the columns, and so the places are the bijection.
+
+  *The argument*
+
+  Let $0\le i<n$ and $0\le j<m$. Let $D_{ij}=G_i\cap H_j$, also for $i=n$ or $j=m$. The groups $D_{i+1,j}$ and $D_{i,j+1}$ are normal in $D_{ij}$, because $G_{i+1}$ is normal in $G_i$ and $H_{j+1}$ in $H_j$. Let
+  $$Q_{ij}=D_{ij}\,/\,D_{i+1,j}D_{i,j+1}.$$
+
+  *Step 1.* Fix $i$, and let $B_j$ be the image of $D_{ij}$ in $G_i/G_{i+1}$, for $0\le j\le m$. Then $B_{j+1}$ is normal in $B_j$ and $B_j/B_{j+1}\cong Q_{ij}$. The first claim holds because $D_{i,j+1}$ is normal in $D_{ij}$. For the second one, map $D_{ij}$ onto $B_j/B_{j+1}$. An element $x$ is mapped to the identity if $x=dg$ with $d\in D_{i,j+1}$ and $g\in G_{i+1}$. Then $g=d^{-1}x\in H_j$, so $g\in D_{i+1,j}$. So the kernel is contained in $D_{i,j+1}D_{i+1,j}$, and clearly it contains this product.
+
+  *Step 2.* For each $i$ there is exactly one $j$ with $Q_{ij}\ne1$, and for this $j$ we have $Q_{ij}\cong G_i/G_{i+1}$. We have $B_0=G_i/G_{i+1}$, since $H_0=G$, and $B_m=1$. Let $j$ be the largest index with $B_j=G_i/G_{i+1}$. Then $j<m$, because $G_i/G_{i+1}\ne1$. The group $B_{j+1}$ is normal in the simple group $B_j$ and is not all of it. So it is trivial, and so are all later ones. So $B_j/B_{j+1}\cong G_i/G_{i+1}$, and all other quotients $B_k/B_{k+1}$ are trivial.
+
+  *Step 3.* For each $j$ there is exactly one $i$ with $Q_{ij}\ne1$, and for this $i$ we have $Q_{ij}\cong H_j/H_{j+1}$. The definition of $Q_{ij}$ does not change if the two series are exchanged. So this is the second step with exchanged series.
+
+  *Step 4.* The theorem holds. For each $i$ let $\sigma(i)$ be the $j$ with $Q_{ij}\ne1$. By the third step $\sigma$ is a bijection from $\{0,\ldots,n-1\}$ to $\{0,\ldots,m-1\}$. So $n=m$, and
+  $$G_i/G_{i+1}\cong Q_{i\sigma(i)}\cong H_{\sigma(i)}/H_{\sigma(i)+1}.$$
+  This is the claim. $\blacksquare$
+source:
+  path: docs/proposals/illuminating-proofs/records/2026-12-25-queue-two.md
+  original: true
+references: []
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+proves: grp.series.jordan-holder
+steps:
+- id: s1
+  title: The table
+  output: The quotients $Q_{ij}$ of row $i$ are the factors of a series in $G_i/G_{i+1}$.
+- id: s2
+  title: Rows
+  output: Each row has exactly one $Q_{ij}\ne1$, and it is $G_i/G_{i+1}$.
+  after:
+  - s1
+- id: s3
+  title: Columns
+  output: Each column has exactly one $Q_{ij}\ne1$, and it is $H_j/H_{j+1}$.
+  after:
+  - s2
+- id: s4
+  title: The bijection
+  output: The theorem holds.
+  after:
+  - s2
+  - s3
+hypotheses:
+- hypothesis: Each $G_{i+1}$ is normal in $G_i$, and each $H_{j+1}$ in $H_j$.
+  used_in:
+  - s1
+- hypothesis: The factors of both series are simple.
+  used_in:
+  - s2
+  - s3
+  note: A larger factor could drop in several steps.
+requires:
+- atom: grp.series.composition-series
+  capability: apply
+  reason: The factors are simple, and simple groups are not trivial.
+lean:
+  path: lean/Arche/Lessons/Series/OnePlaceInEachRow.lean
+  declaration: Arche.Lessons.Series.OnePlaceInEachRow.onePlaceInEachRow
+  scope: 'The full theorem for an arbitrary group, finite or not. The two composition series are chains of subgroups
+    indexed by 0, …, n and 0, …, m, from G to 1, each term normal in the one before it with a simple quotient; the
+    conclusion is n = m and a bijection of the indices with isomorphic factors. The route of the prose: the groups
+    B_j in G_i/G_{i+1} and B_j/B_{j+1} ≅ Q_ij (place_equiv), the largest j with B_j equal to the whole group (drops_once,
+    row), the columns as the rows of the exchanged table, and the marked places as the bijection. Mathlib''s Jordan–Hölder
+    theorem is not used. The remark in the theorem on counting the factors by multiplicity is not formalised.'

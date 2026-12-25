@@ -1,15 +1,16 @@
 // What the page `/next` needs of the plan and of library/placement, worked out when the site is built.
-import { older } from "./developments";
-import { askers, background, drillNeeds, drillOf } from "./drills";
+import { developments, older } from "./developments";
+import { askers, background, drillMarks, drillOf, drillsOf } from "./drills";
 import type { DrillView } from "./drill";
 import { plan } from "./inquiries";
 import { placed, steps, type Asked, type Placed } from "./placed";
-import { inline, md, plainText } from "./render";
-import { hasAtom, ROOT } from "./repo";
+import { atomBody, inline, md, plainText, plainTitle } from "./render";
+import { hasAtom, incoming, loadAtom, ROOT } from "./repo";
+import { fromMemory } from "./review/exercise";
 import { opens } from "./study/known";
-import type { NextData } from "./study/next";
+import type { Asks, NextData, Placing, Rests } from "./study/next";
 
-const g = globalThis as typeof globalThis & { __archePlaced?: Placed[] };
+const g = globalThis as typeof globalThis & { __archePlaced?: Placed[]; __archeShown?: Map<string, number> };
 const all = () => (g.__archePlaced ??= placed(ROOT, plan()));
 /** The address of the questions of a reading, which has no slash. */
 const slug = (id: string) => id.replace("/", ".");
@@ -28,12 +29,55 @@ function guessOf(d: DrillView): number {
 }
 
 export const readingsAsked = () => all().map((r) => slug(r.id));
-export const questionsOf = (reading: string) => all().find((r) => slug(r.id) === reading)?.questions.map(questionOf) ?? null;
+/** So many statements of a reading are asked for from memory, in turn. */
+const FROM_MEMORY = 3;
+/** Everything that may be asked about a reading: in an assessment, when one comes back to it, and from memory. */
+export function questionsOf(reading: string): Asks | null {
+  const r = all().find((x) => slug(x.id) === reading);
+  if (!r) return null;
+  const ask = r.questions.map(questionOf);
+  const owners = [r.reading.exists, ...r.reading.atoms].filter((x) => x !== undefined);
+  const drills = [...new Set(owners.flatMap((o) => drillsOf(o).ids))].filter((id) => !ask.some((q) => q.id === id));
+  const marked = r.questions.map((q) => {
+    const m = drillMarks(q.check ?? q.drill!);
+    return { id: q.check ?? q.drill!, ...m, needs: [...new Set([...m.needs, ...(q.needs ?? [])])] };
+  });
+  return {
+    drills: [...ask, ...drills.map((id) => drillOf(id)!)],
+    pool: [...marked, ...drills.map((id) => ({ id, ...drillMarks(id) }))],
+    recall: r.reading.atoms
+      .filter((a) => fromMemory(a))
+      .slice(0, FROM_MEMORY)
+      .map((a) => ({
+        atom: a,
+        plain: plainTitle(a),
+        question: md(fromMemory(a)!.question),
+        statement: atomBody(loadAtom(a)!.body),
+        proof: atomBody(loadAtom(incoming(a).proofs[0])!.body),
+      })),
+  };
+}
+
+const words = (s: string) => s.split(/\s+/).length;
+/** Minutes for a reading, to the next five: its words at the pace of mathematics, and its exercises. */
+function minutesOf(r: Placed): number {
+  const dev = r.reading.exists ? developments().get(r.reading.exists) : null;
+  const text = dev ? dev.source : r.reading.atoms.flatMap((a) => [a, ...incoming(a).proofs.slice(0, 1)]).map((a) => loadAtom(a)?.body ?? "").join(" ");
+  return Math.min(60, Math.max(10, Math.round((words(text) / 110 + (dev ? 1.5 * drillsOf(dev.id).shown : 0)) / 5) * 5));
+}
 
 export function nextData(): NextData {
   const readings = all();
-  const opened = opens(readings);
-  const places = tree(readings);
+  const opened = opens(readings.map(({ id, needs }) => ({ id, needs })));
+  const subjects = plan()
+    .trees.filter((t) => readings.some((r) => r.tree === t.id))
+    .map(({ id, title }) => ({ id, title }));
+  // One picture for each subject.
+  const places: [number, number][] = [];
+  for (const { id } of subjects) {
+    const own = readings.flatMap((r, i) => (r.tree === id ? [i] : []));
+    tree(own.map((i) => ({ needs: readings[i].needs.flatMap((j) => (own.includes(j) ? [own.indexOf(j)] : [])) }))).forEach((at, k) => (places[own[k]] = at));
+  }
   const owner: Record<string, number> = {};
   const devs: Record<string, number> = {};
   readings.forEach((r, i) => {
@@ -46,9 +90,10 @@ export function nextData(): NextData {
   const used = new Set<string>();
   const list = readings.map((r, i) => {
     const questions = r.questions.map((q) => {
-      const needs = [...new Set([...(q.drill ? drillNeeds(q.drill) : []), ...(q.needs ?? [])])];
+      const m = drillMarks(q.check ?? q.drill!);
+      const needs = [...new Set([...m.needs, ...(q.needs ?? [])])];
       needs.forEach((n) => used.add(n));
-      return { id: q.check ?? q.drill!, guess: guessOf(questionOf(q)), needs };
+      return { id: q.check ?? q.drill!, guess: guessOf(questionOf(q)), needs, hard: m.hard };
     });
     return {
       id: r.id,
@@ -60,7 +105,10 @@ export function nextData(): NextData {
       inquiry: r.inquiry.id,
       role: r.reading.role,
       needs: r.needs,
+      tree: subjects.findIndex((t) => t.id === r.tree),
       opens: opened[i],
+      minutes: minutesOf(r),
+      recall: !!r.reading.exists && r.reading.atoms.some((a) => fromMemory(a)),
       questions,
       at: places[i],
     };
@@ -72,14 +120,37 @@ export function nextData(): NextData {
     return { ...s, id: to, href: to.includes("/") ? `/read/${written.get(to) ?? slug(to)}` : `/atom/${to}`, title: inline(ask), why: inline(why) };
   });
   const inquiries = [...new Map(readings.map((r) => [r.inquiry.id, r.inquiry.title ?? r.inquiry.question]))].map(([id, title]) => ({ id, title }));
-  return { readings: list, further, inquiries, owner, devs, background: [...used].map((id) => ({ id, title: names[id].title })) };
+  return { subjects, readings: list, further, inquiries, owner, devs, background: [...used].map((id) => ({ id, title: names[id].title })) };
+}
+
+/** What another page needs to tell what the reader has. */
+export function placing(): Placing {
+  const { subjects, readings, owner, devs } = nextData();
+  return { subjects, readings: readings.map(({ id, needs, tree, questions }) => ({ id, needs, tree, questions })), owner, devs };
+}
+
+/** The first placed reading that shows each atom: as its own statement, or else beside it. */
+function shown(): Map<string, number> {
+  if (g.__archeShown) return g.__archeShown;
+  const out = new Map<string, number>();
+  for (const list of ["atoms", "shows"] as const) all().forEach((r, i) => r.reading[list].forEach((a) => !out.has(a) && out.set(a, i)));
+  return (g.__archeShown = out);
+}
+/** What a proof needs: the places of the readings that show it, and how many statements no placed reading shows. Null without any of the first. */
+export function restsOn(proof: string): Rests | null {
+  const a = loadAtom(proof);
+  const needs = new Set((a?.requires ?? []).flatMap((r) => (r ? [loadAtom(r.atom)?.proves ?? r.atom] : [])));
+  needs.delete(a?.proves ?? "");
+  const at = [...needs].map((n) => shown().get(n));
+  const on = [...new Set(at.filter((i) => i !== undefined))];
+  return on.length ? { on, unseen: at.filter((i) => i === undefined).length } : null;
 }
 
 /**
  * Where the leaf of each reading stands, in a picture 1000 wide: the higher, the more has to come before it. Leaves
  * of one height are put near those they grow from.
  */
-function tree(readings: Placed[]): [number, number][] {
+function tree(readings: { needs: number[] }[]): [number, number][] {
   const level: number[] = [];
   readings.forEach((r, i) => (level[i] = r.needs.length ? 1 + Math.max(...r.needs.map((j) => level[j])) : 0));
   const rows: number[][] = [];
@@ -90,7 +161,7 @@ function tree(readings: Placed[]): [number, number][] {
   const spread = (row: number[]) => {
     // Kept in order and a leaf's breadth apart, as near as may be to where they want to be.
     row.sort((a, b) => x[a] - x[b]);
-    const gap = Math.min(150, 940 / row.length);
+    const gap = Math.min(150, 920 / Math.max(1, row.length - 1));
     for (let turn = 0; turn < 40; turn++)
       row.forEach((i, k) => {
         if (!k) return;
@@ -114,7 +185,11 @@ function tree(readings: Placed[]): [number, number][] {
       spread(row);
     }
   }
+  // The whole breadth is used, as far as leaves do not come to stand too far apart.
+  const [left, right] = [Math.min(...x), Math.max(...x)];
+  const wide = Math.min(2, 880 / Math.max(1, right - left));
+  x.forEach((v, i) => (x[i] = 500 + (v - (left + right) / 2) * Math.max(1, wide)));
   const top = rows.length - 1;
   // Neighbours in a row do not stand on one line.
-  return readings.map((_, i) => [Math.round(x[i]), Math.round(((top - level[i]) / top) * 640 + 40 + (rows[level[i]].indexOf(i) % 2 ? 11 : -11) * (rows[level[i]].length > 1 ? 1 : 0))]);
+  return readings.map((_, i) => [Math.round(x[i]), Math.round(((top - level[i]) / Math.max(1, top)) * 640 + 40 + (rows[level[i]].indexOf(i) % 2 ? 11 : -11) * (rows[level[i]].length > 1 ? 1 : 0))]);
 }

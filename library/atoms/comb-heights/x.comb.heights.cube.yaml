@@ -1,0 +1,31 @@
+id: x.comb.heights.cube
+kind: problem
+cluster: comb-heights
+status: draft
+title: Six walks around a cube
+gist: Each edge of a cube belongs to two faces, and this ties the six sums together.
+body: |-
+  The corners and edges of a cube form a graph with $8$ vertices and $12$ edges. Let $d$ be differences on it with values in an abelian group $A$. For each of the six faces walk around it once, counterclockwise as seen from outside, and let $s_1,\ldots,s_6$ be the six sums of $d$.
+
+  (a) Show that $s_1+s_2+\cdots+s_6=0$.
+
+  (b) Show that $d$ comes from heights as soon as five of the six sums are $0$. Are there four closed walks that would do instead, if $A\ne\{0\}$?
+
+  (c) For which $s_1,\ldots,s_6$ in $A$ are there differences with these sums?
+source:
+  path: docs/proposals/levels/designs/graph-means.yaml
+  original: true
+references: []
+requires:
+- atom: comb.heights.differences
+  capability: read
+  reason: Differences are given along the edges of a cube.
+exercises:
+- atom: comb.heights.tree
+  capability: apply
+- atom: comb.heights.loops
+  capability: apply
+cue: unnamed
+difficulty:
+- idea
+- coordination

@@ -11,15 +11,16 @@ const LEAF = "M0 0C9 -6 11 -17 0 -30C-11 -17 -9 -6 0 0Z";
  * seems to have, a bud what is proposed, an outline what comes later. It shows how things hang together and is no
  * measure: there is no number on it.
  */
-export function Grown({ data: d, belief: b, chosen }: { data: NextData; belief: Belief; chosen: number[] }) {
+export function Grown({ data: d, belief: b, chosen, tree }: { data: NextData; belief: Belief; chosen: number[]; tree: number }) {
   const height = 720;
+  const mine = (i: number) => d.readings[i].tree === tree;
   const kind = (i: number) => (chosen.includes(i) ? "next" : b.held[i] >= 0.75 ? "have" : b.held[i] >= 0.4 ? "perhaps" : "later");
   return (
     <figure className="grown">
-      <svg viewBox={`0 -20 1000 ${height}`} role="group" aria-label="The readings on groups, from the first at the bottom to the last at the top">
+      <svg viewBox={`0 -20 1000 ${height}`} role="group" aria-label={`${d.subjects[tree].title}: the readings, from the first at the bottom to the last at the top`}>
         <g aria-hidden="true">
           {d.readings.flatMap((r, i) =>
-            r.needs.map((j) => {
+            (mine(i) ? r.needs.filter(mine) : []).map((j) => {
               const [x, y] = r.at;
               const [u, v] = d.readings[j].at;
               const mid = (v + y) / 2;
@@ -29,6 +30,7 @@ export function Grown({ data: d, belief: b, chosen }: { data: NextData; belief: 
           )}
         </g>
         {d.readings.map((r, i) => {
+          if (!mine(i)) return null;
           const [x, y] = r.at;
           // No two leaves lean alike; the lean says nothing.
           const lean = (((i * 7919) % 61) - 30) * 0.9;

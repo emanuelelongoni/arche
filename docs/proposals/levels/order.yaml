@@ -39,21 +39,21 @@ wreath/what-largest-group-which-group:
   coset-actions/kernel: grp.products.holomorph-as-normaliser uses grp.permutations.cayley, and 1 more
   coset-actions/translations: grp.products.holomorph-as-normaliser uses grp.permutations.regular-representations-centralise, and 2 more
   homs/isomorphism: grp.products.holomorph-as-normaliser uses grp.homs.hom-preserves-structure, and 1 more
-cocycle/what-section-fail-by:
-  homs/isomorphism: grp.extensions.equivalence-is-isomorphism uses grp.homs.inverse-of-isomorphism, and 3 more
-cocycle/why-coprime-orders-always-split:
-  aut/which-subgroups-every-symmetry-keep: grp.solvable.schur-zassenhaus uses grp.homs.centre-characteristic, and 1 more
-  fibres/equal-cosets: grp.extensions.schur-zassenhaus-abelian-kernel uses grp.cosets.lagrange, and 1 more
-  fibres/product-size: grp.extensions.schur-zassenhaus-abelian-kernel uses grp.cosets.product-formula, and 1 more
-  homs/diamond: grp.solvable.schur-zassenhaus uses grp.homs.second-isomorphism, and 1 more
-  homs/subgroups-of-a-quotient: grp.solvable.schur-zassenhaus uses grp.homs.correspondence, and 1 more
-cocycle/which-groups-cover-given-group:
-  cocycle/what-section-fail-by: grp.extensions.c2-by-v4-quadratic-forms-classify-central-extensions uses grp.extensions.factor-set, and 3 more
-  cocycle/why-coprime-orders-always-split: grp.cohomology.multiplier uses grp.cohomology.order, and 1 more
+higher-cohomology/what-short-sequence-give:
+  cocycle/cyclic-quotient: grp.cohomology.cyclic uses grp.extensions.h1-of-cyclic
+  higher-cohomology/what-subgroup-know: grp.cohomology.cyclic uses grp.cohomology.shapiro
+higher-cohomology/what-subgroup-know:
+  fusion/what-transfer-map-compute: grp.cohomology.corestriction uses grp.extensions.transfer
+centre-commutators/when-few-commutators:
   complete-reducibility/what-can-commute-with-irreducible: grp.extensions.schur-centre-finite-index uses grp.extensions.commutators-depend-on-cosets, and 1 more
-  fibres/equal-cosets: grp.extensions.central-coprime-is-direct uses grp.cosets.lagrange, and 1 more
-  homs/dividing-out-the-kernel: grp.extensions.central-extensions-of-c2-by-v4 uses grp.homs.first-isomorphism, and 2 more
-  solvable/what-commutators-measure: grp.extensions.c2-by-v4-quadratic-forms-classify-central-extensions uses grp.solvable.commutator-identities, and 1 more
+  fibres/equal-cosets: grp.extensions.schur-finite-derived-order-and-exponent uses grp.cosets.lagrange
+  fixed-points/congruence: grp.extensions.finite-derived-finitely-generated uses grp.actions.orbit-stabiliser-index
+  free/what-subgroups-look-like-as: grp.extensions.schur-finite-derived-order-and-exponent uses grp.free.schreier-lemma
+  fusion/what-transfer-map-compute: grp.extensions.schur-finite-derived-order-and-exponent uses grp.extensions.transfer-into-central-subgroup
+  homs/dividing-out-the-kernel: grp.extensions.schur-finite-derived-order-and-exponent uses grp.homs.first-isomorphism
+  index/multiply-and-meet: grp.extensions.finite-derived-finitely-generated uses grp.cosets.poincare
+  quotient-group/centralisers-and-normalisers: grp.extensions.finite-derived-finitely-generated uses grp.cosets.centraliser-is-subgroup
+  solvable/what-commutators-measure: grp.extensions.schur-centre-finite-index uses grp.solvable.commutator-identities
 jordan-holder/how-two-series-refined-until:
   fibres/product-size: grp.series.butterfly-grid uses grp.cosets.product-is-subgroup, and 1 more
 jordan-holder/what-pieces-count:
@@ -148,11 +148,11 @@ solvable/for-which-sets-primes-group:
   cocycle/why-coprime-orders-always-split: grp.solvable.hall-existence uses grp.solvable.schur-zassenhaus-abelian-case, and 1 more
   fibres/equal-cosets: grp.solvable.hall-converse uses grp.cosets.index-multiplicative, and 1 more
   fibres/permute: grp.solvable.hall-containment uses grp.cosets.dedekind-law, and 1 more
-  fibres/product-size: grp.solvable.hall-containment uses grp.cosets.product-formula, and 5 more
-  homs/subgroups-of-a-quotient: grp.solvable.hall-containment uses grp.homs.correspondence, and 3 more
+  fibres/product-size: grp.solvable.hall-containment uses grp.cosets.product-formula, and 4 more
+  homs/subgroups-of-a-quotient: grp.solvable.hall-containment uses grp.homs.correspondence, and 2 more
   index/multiply-and-meet: grp.solvable.hall-converse uses grp.cosets.coprime-indices, and 1 more
   solvable/what-chief-factors-maximal-subgroups: grp.solvable.hall-containment uses grp.solvable.minimal-normal-elementary-abelian, and 3 more
-  solvable/which-groups-built-from-abelian: grp.solvable.hall-containment uses grp.solvable.closure-properties, and 3 more
+  solvable/which-groups-built-from-abelian: grp.solvable.hall-containment uses grp.solvable.closure-properties, and 2 more
   sylow/subgroups-and-quotients: grp.solvable.hall-converse uses grp.sylow.p-core, and 1 more
 solvable/what-mean-every-chief-factor:
   cyclic/every-divisor: grp.solvable.supersolvable-chief-factors uses grp.foundations.subgroups-of-cyclic, and 2 more
@@ -388,7 +388,7 @@ outer-six/when-automorphism-conjugation-by-permutation:
   cycles/when-two-permutations-conjugate: grp.permutations.automorphisms-preserving-point-stabilisers uses grp.permutations.conjugation-relabels, and 4 more
   homs/isomorphism: grp.permutations.automorphisms-preserving-three-cycles uses grp.homs.isomorphism-preserves-element-orders, and 1 more
 outer-six/how-six-points-give-six:
-  alternating/which-normal-subgroups-has-symmetric: grp.linear.s5-isomorphism-via-six-sylow-subgroups uses grp.permutations.unique-subgroup-of-index-two, and 4 more
+  alternating/which-normal-subgroups-has-symmetric: grp.linear.s5-isomorphism-via-six-sylow-subgroups uses grp.permutations.unique-subgroup-of-index-two, and 3 more
   aut/what-automorphism-without-fixed-points: grp.permutations.aut-of-a6 uses grp.homs.automorphisms-permute-classes, and 1 more
   coset-actions/every-transitive-action: grp.linear.s6-outer-automorphism-moves-stabiliser uses grp.actions.coset-action, and 1 more
   cycles/how-permutation-cut-into-cycles: grp.permutations.outer-automorphism-of-s6 uses grp.permutations.order-from-cycle-type, and 1 more
@@ -960,7 +960,7 @@ syzygies/how-long-must-resolution:
 invariants/why-there-finitely-many-generators:
   noetherian/why-one-more-variable-no: ring.invariants.hilbert uses ring.chains.hilbert
 invariants/how-invariants-counted:
-  cocycle/what-section-fail-by: ring.invariants.molien uses grp.extensions.fixed-space-dimension
+  characters/how-character-table-filled: ring.invariants.molien uses grp.extensions.fixed-space-dimension
   dimension-ring/what-one-equation: ring.invariants.chevalley uses ring.comm.dimension
   invariant/when-there-basis-eigenvectors: ring.invariants.chevalley uses lin.operator.finite-order, and 1 more
   invariants/why-there-finitely-many-generators: ring.invariants.chevalley uses ring.invariants.hilbert
@@ -1179,7 +1179,7 @@ extensions-modules/what-pair-extensions-add-up:
 extensions-modules/what-tor-ext-continue:
   exact/what-chasing-diagram-really-prove: mod.exact.long uses mod.exact.snake, and 2 more
 extensions-modules/what-common-extensions-modules-groups:
-  cocycle/what-section-fail-by: grp.cohomology.baer-sum uses grp.extensions.factor-set, and 1 more
+  cocycle/which-errors-build-group: grp.cohomology.baer-sum uses grp.extensions.factor-set, and 1 more
 resolutions/why-may-one-choose-any:
   k0/which-projective-modules-not-free: mod.exact.schanuel uses mod.exact.projective, and 1 more
   ring-actions/what-one-element-generates: mod.resolution.start uses mod.kernel.quotient

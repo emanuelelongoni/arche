@@ -51,18 +51,27 @@ export interface ProofView {
   id: string;
   title: string;
   gist: string;
+  /** What it uses beyond what the statement itself needs, those with a name first. */
+  needs: { id: string; title: string }[];
   techniques: Tie[];
   steps: { id: string; html: string; after: string }[];
   hypotheses: { html: string; steps: string }[];
 }
 const number = (s: string) => s.replace(/^s(\d+)$/, "$1");
+/** Whoever needs a proof is told the statement it proves. */
+const required = (a: Atom | null | undefined) => (a?.requires ?? []).flatMap((r) => (r && hasAtom(r.atom) ? [loadAtom(r.atom)?.proves ?? r.atom] : []));
 export function proofView(id: string): ProofView {
   const a = loadAtom(id)!;
   const steps = (a.steps ?? []).filter((s) => s?.output);
+  const known = new Set(a.proves ? required(loadAtom(a.proves)) : []);
   return {
     id,
     title: isUntitled(id) ? "" : titleHtml(id),
     gist: a.gist ? noLinks(inline(a.gist)) : "",
+    needs: [...new Set(required(a))]
+      .filter((n) => n !== a.proves && !known.has(n) && hasAtom(n))
+      .sort((x, y) => Number(isUntitled(x)) - Number(isUntitled(y)))
+      .map((n) => ({ id: n, title: noLinks(labelHtml(n)) })),
     techniques: (a.techniques ?? []).flatMap((t) => (t?.atom && hasAtom(t.atom) ? [{ id: t.atom, title: noLinks(titleHtml(t.atom)), reason: t.citation ? noLinks(inline(t.citation)) : "" }] : [])),
     // Where a step rests on something other than the one before it, that is worth saying.
     steps: steps.map((s, i) => {

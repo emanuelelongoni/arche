@@ -1,0 +1,32 @@
+id: x.grp.repairs.projection
+kind: problem
+cluster: grp-repairs
+status: draft
+title: Repair a projection by an average
+gist: Measure how far a projection is from commuting with a group, and remove the error by dividing by the order
+  of the group.
+body: |-
+  Let $G$ be a finite group that acts by linear maps on a vector space $V$ over a field $K$. Let $W$ be a subspace with $gW=W$ for all $g\in G$. Let $p\colon V\to V$ be a linear map with $p(v)\in W$ for all $v\in V$ and $p(w)=w$ for all $w\in W$. For $g\in G$ let
+  $$c(g)=g\,p\,g^{-1}-p .$$
+
+  (a) Show that $c(g)$ maps $V$ into $W$ and is $0$ on $W$.
+
+  (b) Show that $c(gh)=c(g)+g\,c(h)\,g^{-1}$ for all $g,h\in G$.
+
+  (c) Suppose that $|G|\ne0$ in $K$. Add up the equation in (b) over all $h$, and find a linear map $m$ from $V$ into $W$ with $m(w)=0$ for $w\in W$ such that $p+m$ commutes with every $g\in G$. What does this say about a complement of $W$?
+
+  (d) Let $K$ have two elements, let $V=K^2$, and let $G$ consist of $1$ and the map $g$ with $g(e_1)=e_1$ and $g(e_2)=e_1+e_2$. Let $W$ be the line of $e_1$. Show that no $m$ as in (c) makes $p+m$ commute with $g$, where $p(e_1)=e_1$ and $p(e_2)=0$.
+source:
+  path: docs/proposals/levels/designs/cocycle.yaml
+  original: true
+references: []
+requires:
+- atom: grp.extensions.derivation
+  capability: read
+  reason: The error in (b) satisfies the equation of a derivation.
+exercises:
+- atom: grp.extensions.order-kills-cohomology
+  capability: reconstruct
+cue: hinted
+difficulty:
+- idea

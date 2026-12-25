@@ -19,7 +19,7 @@ export default async function ShelfPage({ params }: Props) {
   if (!shelf) notFound();
   return (
     <>
-      <Header home={`/?in=${shelf.tree}`}>
+      <Header map={`/map?in=${shelf.tree}`}>
         <nav className="crumbs" aria-label="Where you are">
           <Link href={`/plan/${shelf.tree}`}>All of {shelf.title.toLowerCase()}</Link>
         </nav>

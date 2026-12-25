@@ -35,6 +35,10 @@ $$\frac12\left(1 + \frac12 + \frac13 + \cdots + \frac1n\right) .$$
 
 [^side]: Always one book on another. If two books may lie side by side on one, they can hold each other in balance, and fewer are enough: three books for one length instead of four.
 
+:::note
+*The same sum somewhere else.* The bracket is also [the average number of cycles](/read/dev.grp.permutations.average-number-of-cycles.hundred-boxes) of a permutation of $n$ things.
+:::
+
 So the question is about a sum without end. Every new book gives less than the last one, and what it gives goes to $0$. Is there a bound then?
 
 There can be one. The sum $\frac12 + \frac14 + \frac18 + \cdots$ never passes $1$, because every new term is only half of what is still missing. After $n$ terms $\frac1{2^n}$ is missing. So we cannot answer by looking at single terms. We must look at the sums.

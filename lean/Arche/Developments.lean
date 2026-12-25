@@ -885,6 +885,12 @@ import Arche.Developments.FromOutside.Claim3
 import Arche.Developments.FromOutside.Claim4
 import Arche.Developments.FromOutside.Claim5
 import Arche.Developments.FromOutside.Claim6
+import Arche.Developments.WhichSignIsWrong.Claim1
+import Arche.Developments.WhichSignIsWrong.Claim2
+import Arche.Developments.WhichSignIsWrong.Claim3
+import Arche.Developments.WhichSignIsWrong.Claim4
+import Arche.Developments.WhichSignIsWrong.Claim5
+import Arche.Developments.WhichSignIsWrong.Claim6
 import Arche.Developments.WithoutARuler.Claim1
 import Arche.Developments.WithoutARuler.Claim2
 import Arche.Developments.WithoutARuler.Claim3

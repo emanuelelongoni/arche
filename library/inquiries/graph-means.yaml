@@ -17,18 +17,19 @@
 - id: notes-in-a-group
   title: Notes that must fit together
   question: |-
-    Every line of a connected graph carries a note, and for the way back the opposite note. For heights the notes were numbers, and they fitted together exactly if the sum along each closed walk was $0$.
+    Every line of a connected graph carries a note, and for the way back the opposite note. If the notes are numbers, they [come from heights](/read/dev.comb.heights.loops.which-sign-is-wrong) exactly if the sum along each cycle is $0$.
 
-    1. At a bank each two of several currencies have a rate of exchange. Suppose first that the rate for the way back is always the reciprocal, so that the bank takes no fee. When does it happen that somebody can change money in a round and come home with more? Translate this into the heights of mountain huts. What changes if the bank does take a fee?
-    2. Nobody wants to test all closed walks. Find a small list of cycles such that it is enough to test these. How few are enough, and why are fewer never enough? What does your list look like if any two points are neighbours?
+    1. A bank changes any two of several currencies into each other and takes a fee, so whoever changes money there and back has less than before. When can one nevertheless get richer on a round trip? Show that nobody can, exactly if there are prices such that no exchange gives more than the prices allow. Which walks take the place of the one from the starting point, when you look for such prices?
+    2. Some of the notes are wrong, and nobody knows which. For which graphs can a single mistake always be located? And two mistakes? If hardly anything fits, which heights would you call the best ones, and why?
     3. Now let the notes be elements of a group that need not be commutative, for example turns of a cube. What should "fits together" mean? Which parts of the proof for heights survive, and where do you have to pay attention to the order?
     4. If the notes do not fit together, measure *how much* they fail. Which changes of the notes should count as harmless, and what is left when one no longer distinguishes notes that differ by a harmless change? Work this out for a ring first.
   good:
-    - "The smallest number of tests is found with a spanning tree, and for each smaller list there is an example of notes that pass it and still do not fit."
+    - "For the bank the condition is on round trips in both senses, and it is proved that it is enough."
+    - "For single mistakes there is a property of the graph, with a proof, and an example in which two different mistakes look the same."
     - "For groups the order of the factors is fixed once and kept."
     - "In the last part the answer for a ring is a clear description, and it is said what changes if the group is not commutative."
   note: |-
-    If any two points are neighbours, it is enough to test the triangles. For groups the condition for a triangle is $g_{xy}\,g_{yz} = g_{xz}$, together with $g_{yx} = g_{xy}^{-1}$, if one multiplies in the order of the walk. Compare the solutions with the heights, which are known only up to the choice of the height $0$.
+    For a bank with fees, compare the cheapest walks from a fixed currency to all others. For groups the condition for a triangle is $g_{xy}\,g_{yz} = g_{xz}$, together with $g_{yx} = g_{xy}^{-1}$, if one multiplies in the order of the walk. Compare the solutions with the heights, which are known only up to the choice of the height $0$.
 - id: another-target
   title: Colourings with another target
   question: |-

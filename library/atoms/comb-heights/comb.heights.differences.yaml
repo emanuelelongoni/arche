@@ -1,0 +1,21 @@
+id: comb.heights.differences
+kind: definition
+cluster: comb-heights
+status: draft
+title: Differences along edges, and heights
+gist: Numbers on the edges, with the opposite number for the way back, may or may not be differences of numbers
+  at the vertices.
+body: |-
+  Let $G$ be a graph with the vertex set $V$, and let $A$ be an abelian group, written with $+$. *Differences* on $G$ with values in $A$ are a function $d$ that gives every ordered pair $(x,y)$ of neighbours an element $d(x,y)$ of $A$, such that $d(y,x)=-d(x,y)$.
+
+  The *sum* of $d$ along a walk $v_0,v_1,\ldots,v_k$ is $d(v_0,v_1)+d(v_1,v_2)+\cdots+d(v_{k-1},v_k)$. For $k=0$ it is $0$. If the walk is read backwards, the sum changes its sign. If one walk is continued by another, the sums are added.
+
+  *Heights* are a function $h\colon V\to A$. They have the differences $h(y)-h(x)$. We say that $d$ *comes from heights* if there is such a function $h$ with $d(x,y)=h(y)-h(x)$ for all neighbours $x,y$. In this case the sum of $d$ along a walk from $x$ to $y$ is $h(y)-h(x)$, because everything between cancels.
+source:
+  path: docs/proposals/levels/designs/graph-means.yaml
+  original: true
+references: []
+requires:
+- atom: comb.graphs.graph
+  capability: read
+  reason: Differences are given for neighbours and are added up along walks.

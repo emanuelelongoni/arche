@@ -1,0 +1,28 @@
+id: x.grp.repairs.nine-products
+kind: problem
+cluster: grp-repairs
+status: draft
+title: How many of the nine products can be right?
+gist: Try to choose representatives that respect as many products as possible, in three groups of order eight.
+body: |-
+  Let $G$ be a group of order $8$ and $N=\{1,z\}$ a normal subgroup such that every element of $Q=G/N$ has the square $1$. Then $z$ commutes with every element of $G$, and $Q$ has three elements $x\ne1$. Choose for each of them an element $s(x)$ of $G$ over $x$, and let $s(1)=1$. There are nine products $s(x)\,s(y)$ with $x,y\ne1$. Call such a product *right* if $s(x)\,s(y)=s(xy)$.
+
+  (a) Let $G=D_4$ be the group of symmetries of a square, and let $z$ be the half turn. For which of the nine pairs $(x,y)$ is there a choice that makes the product right? Can all these products be right at the same time?
+
+  (b) How many of the nine products are right, for $D_4$ with the half turn $z$, and for the quaternion group $Q_8$ with $z=-1$? Show that the number does not depend on the choice.
+
+  (c) Now let $G=\mathbb Z/4\times\mathbb Z/2$ and $z=(2,0)$, with addition. Which numbers of right sums are possible?
+source:
+  path: docs/proposals/levels/designs/cocycle.yaml
+  original: true
+references: []
+requires:
+- atom: grp.extensions.section
+  capability: read
+  reason: The problem is about choices of representatives.
+exercises:
+- atom: grp.repairs.steps
+  capability: apply
+cue: unnamed
+difficulty:
+- idea

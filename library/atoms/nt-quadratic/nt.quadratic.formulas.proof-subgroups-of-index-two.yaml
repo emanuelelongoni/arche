@@ -1,0 +1,105 @@
+id: nt.quadratic.formulas.proof-subgroups-of-index-two
+kind: proof
+cluster: nt-quadratic
+status: draft
+title: A subgroup of index two, seen from outside
+gist: The numbers b with symbol 1 form a subgroup that contains enough elements to have index at most two, so the
+  symbol is multiplicative before any formula is known.
+body: |-
+  *The idea*
+
+  Fix $a$, not a square. The numbers $b$ with $(a,b)_v=1$ form a group $N_a$. Show a few elements of it. They leave room for at most two cosets. Then $b\mapsto(a,b)_v$ is multiplicative, whatever its values are. After that only a few values have to be computed.
+
+  *The argument*
+
+  Let $K=\mathbb Q_v$, and write $x\sim y$ if $\frac xy$ is a square in $K$. The symbol $(a,b)=(a,b)_v$ depends only on the classes of $a$ and $b$ for $\sim$, it is symmetric, and $(a,-a)=1$. By [[nt.padic.squares]] the classes are as follows. For odd $p$ there are four, $1,e,p,ep$, where $e$ is a unit whose remainder is not a square modulo $p$. For $p=2$ there are eight, the products of some of $-1,2,5$. For $v=\infty$ there are two, $1$ and $-1$.
+
+  *Step 1.* Let $a$ not be a square, and let $N_a$ be the set of all $z^2-ay^2$ with $(z,y)\ne(0,0)$. It is a subgroup of $K^\times$ that contains all nonzero squares, $-a$ and $1-a$, and $(a,b)=1$ if and only if $b\in N_a$. The product formula $(z^2-ay^2)(t^2-as^2)=(zt+ays)^2-a(zs+yt)^2$ shows that $N_a$ is closed under products, and $\frac1x=x\cdot\frac1{x^2}$ gives inverses. No element is $0$, since $a$ is not a square. If $z^2=ax^2+by^2$ has a solution that is not zero, then $y\ne0$, and $b=\bigl(\frac zy\bigr)^2-a\bigl(\frac xy\bigr)^2\in N_a$. Conversely $b=z^2-ay^2$ gives the solution $(y,1,z)$.
+
+  *Step 2.* If $a$ is not a square, $N_a$ has index at most $2$ in $K^\times$. It is enough to find enough classes in $N_a$. For $v=\infty$ there are only two classes. For odd $p$ one class different from $1$ is enough. If $a\sim p$ or $a\sim ep$, take $-a$, which is not a square, because $p$ divides $a$ to an odd power. If $a\sim e$, let $a=e$. The sets of all $z^2$ and of all $e+ey^2$ modulo $p$ have $\frac{p+1}2$ elements each. So they have a common element, and $z^2-ey^2\equiv e$ modulo $p$ for some integers $z,y$. This number lies in $N_e$, and it is $\sim e$.
+
+  For $p=2$ we need two classes $r,s$ in $N_a$ with $r\not\sim1$, $s\not\sim1$ and $r\not\sim s$. The seven classes of $a$ are:
+
+  | $a$ | $-1$ | $5$ | $-5$ | $2$ | $-2$ | $10$ | $-10$ |
+  |---|---|---|---|---|---|---|---|
+  | in $N_a$ | $2,\ 5$ | $-1,\ -5$ | $5,\ 6$ | $-1,\ -2$ | $2,\ 3$ | $-1,\ -10$ | $10,\ 11$ |
+
+  The numbers are $-a$ and $1-a$, with two exceptions: $5=2^2+1^2$ for $a=-1$, and $-1\sim-4=1-5$ for $a=5$. For $a=10$ we have $-1\sim-9$. In each column the two classes are different and not $1$, since $3\sim11\sim-5$ and $6\sim-10$.
+
+  *Step 3.* The first claim of (c) holds. If $a$ is not a square, $b\mapsto(a,b)$ is $1$ on $N_a$ and $-1$ outside. As $N_a$ has index at most $2$, the product of two elements outside $N_a$ lies in $N_a$. So $(a,bb')=(a,b)(a,b')$. If $a$ is a square, all $(a,b)$ are $1$. As the symbol is symmetric, it is multiplicative in both arguments.
+
+  *Step 4.* Part (a) holds. By the third step the values $(e,e)$, $(e,p)$ and $(p,p)$ determine everything. We have $(e,e)=1$ by the second step. If $p=z^2-ey^2$, let $p^k$ be the highest power that divides both $z$ and $y$, with $k\in\mathbb Z$. After division by $p^{2k}$ the right side is a unit, since $e$ is not a square modulo $p$. But $p^{1-2k}$ is not a unit. So $(e,p)=-1$, and $(u,p)=\bigl(\frac up\bigr)$ for each unit $u$. Last, $(p,p)=(p,-p)(p,-1)=\bigl(\frac{-1}p\bigr)=(-1)^{\frac{p-1}2}$ by [[nt.reciprocity.minus-one]]. Multiplying out $(p^\alpha u,p^\beta w)$ gives the formula.
+
+  *Step 5.* Part (b) holds. A unit $u$ of $\mathbb Z_2$ satisfies $u\sim(-1)^{\varepsilon(u)}5^{\omega(u)}$: this is true for $1,3,5,7$, since $3\sim-5$ and $7\sim-1$. So the six values on $-1,2,5$ determine everything. The second step gives $(-1,2)=(-1,5)=1$. So $(2,2)=(2,-2)(2,-1)=1$ and $(5,5)=(5,-5)(5,-1)=1$. The two other values are $-1$. In both cases a solution could be chosen in $\mathbb Z_2$ with $x,y,z$ not all even. For $(-1,-1)$ it would satisfy $x^2+y^2+z^2=0$. Squares are $0$ or $1$ modulo $4$, so all three would be even. For $(2,5)$ it would satisfy $2x^2=z^2-5y^2$. Then $z$ and $y$ are both odd or both even. If they are odd, the right side is $4$ modulo $8$, so $x^2\equiv2$ modulo $4$, which is impossible. If they are even, $2x^2$ is divisible by $4$, and $x$ is even too. So for $a=2^\alpha u$ and $b=2^\beta w$ the exponent of $-1$ is $\varepsilon(u)\varepsilon(w)+\alpha\omega(w)+\beta\omega(u)$.
+
+  *Step 6.* The second claim of (c) holds. For $p=2$ the formula gives $(a,5)=(-1)^\alpha$, $(a,-1)=(-1)^{\varepsilon(u)}$ and $(a,2)=(-1)^{\omega(u)}$. If all three are $1$, then $\alpha$ is even and $u\sim1$, so $a$ is a square. For odd $p$ we have $(a,e)=(-1)^\alpha$. If $\alpha$ is even, $(a,p)=\bigl(\frac up\bigr)$. If both are $1$, $a$ is a square. For $v=\infty$ and $a<0$ take $b=-1$. $\blacksquare$
+source:
+  path: docs/proposals/illuminating-proofs/records/2026-12-25-queue-two.md
+  original: true
+references: []
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+proves: nt.quadratic.formulas
+steps:
+- id: s1
+  title: A subgroup
+  output: $(a,b)=1$ if and only if $b$ lies in the subgroup $N_a$.
+- id: s2
+  title: Its index
+  output: $N_a$ has index at most $2$ if $a$ is not a square.
+  after:
+  - s1
+- id: s3
+  title: A pairing
+  output: The symbol is multiplicative in both arguments.
+  after:
+  - s1
+  - s2
+- id: s4
+  title: Odd primes
+  output: Part (a) holds.
+  after:
+  - s2
+  - s3
+- id: s5
+  title: The prime 2
+  output: Part (b) holds.
+  after:
+  - s2
+  - s3
+- id: s6
+  title: No element is lost
+  output: Part (c) holds.
+  after:
+  - s3
+  - s4
+  - s5
+hypotheses:
+- hypothesis: $a$ is not a square in the second claim of (c).
+  used_in:
+  - s6
+requires:
+- atom: nt.quadratic.symbol
+  capability: apply
+  reason: The definition of the symbol and its first properties.
+- atom: nt.padic.squares
+  capability: apply
+  reason: Which numbers are squares.
+- atom: nt.reciprocity.minus-one
+  capability: apply
+  reason: When -1 is a square modulo p.
+lean:
+  path: lean/Arche/Lessons/QuadraticForms/SubgroupsOfIndexTwo.lean
+  declaration: Arche.Lessons.QuadraticForms.SubgroupsOfIndexTwo.formulas
+  scope: 'The full statement, in the same form as the certificate of the first proof: the formula for odd primes
+    and for p = 2 with all integer exponents, and at every place (2 and infinity included) multiplicativity and
+    a partner with symbol -1 for every nonzero number that is not a square. The route of the prose: the group N_a,
+    defined as a subgroup of the units; index at most two (the companion theorem index), by counting classes modulo
+    squares, with the table for p = 2; multiplicativity from the index alone; then the values on e, p and on -1,
+    2, 5, and the partner from the formulas. From the files of the first proof only definitions and lemmas on squares,
+    remainders and the Legendre symbol are taken, none of its values of the symbol. The value of the Legendre symbol
+    of -1 comes from Mathlib. Small differences: solutions for (-1,-1) and (2,5) are excluded by checking all remainders
+    modulo 8, instead of by parity, and the two sets modulo p are shown to have at least (p+1)/2 elements.'

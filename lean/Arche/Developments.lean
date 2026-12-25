@@ -54,6 +54,12 @@ import Arche.Developments.DeckOfCards.Claim4
 import Arche.Developments.DeckOfCards.Claim5
 import Arche.Developments.DeckOfCards.Claim6
 import Arche.Developments.DeckOfCards.Claim7
+import Arche.Developments.EightShuffles.Claim1
+import Arche.Developments.EightShuffles.Claim2
+import Arche.Developments.EightShuffles.Claim3
+import Arche.Developments.EightShuffles.Claim4
+import Arche.Developments.EightShuffles.Claim5
+import Arche.Developments.EightShuffles.Claim6
 import Arche.Developments.EquationsOfASubspace.Claim1
 import Arche.Developments.EquationsOfASubspace.Claim2
 import Arche.Developments.EquationsOfASubspace.Claim3

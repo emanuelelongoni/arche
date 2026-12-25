@@ -785,3 +785,60 @@ with Fig("ends", 190) as f:
     f.line(*C(0, 1), *C(1.2, 0), "h"); f.dot(*C(1.2, 0), "b", 3); f.dot(*C(1.2 / 2.44, 1.44 / 2.44), "b", 3)
     f.raw(f'<circle class="c" cx="128" cy="{n1(164 - S)}" r="3.6"/>')
     f.text(128, 60, "_N_"); f.text(C(1.2, 0)[0], 182, "_x_")
+
+
+# ---------------------------------------------------------------- Does it matter which limit is taken first?
+reading("dev.ana.exchange.limits.syrup-and-water")
+
+# The table m/(m + n), row m at the height 1/m above the lower edge, column n at 1/n from the right edge.
+with Fig("square", 236) as f:
+    x0, y0, s = 22, 6, 210
+    X, Y = lambda n: x0 + s * (1 - .9 / n), lambda m: y0 + s * (1 - .9 / m)
+    cell = lambda k, P: (P(k) - s * .9 / (k * (k + 1)) * .5, s * .9 / (k * (k + 1)) * .92)
+    N = 14
+    for m in range(1, N):
+        for n in range(1, N):
+            u, v = (P(k) + s * .9 / k * 0 for k, P in ((n, X), (m, Y)))
+            w, h = (s * .9 / (k * (k + 1)) for k in (n, m))
+            f.raw(f'<rect class="a" style="stroke:none;fill-opacity:{m / (m + n):.2f}" x="{n1(u)}" y="{n1(v)}" width="{n1(w * .94)}" height="{n1(h * .94)}"/>')
+    f.line(x0 + s, y0 + s * .1, x0 + s, y0 + s - 5, "h")
+    f.line(x0 + s * .1, y0 + s, x0 + s - 5, y0 + s)
+    f.raw(f'<circle class="c" cx="{x0 + s}" cy="{y0 + s}" r="4"/>')
+    f.text(x0 + s + 12, y0 + s * .45, "0"); f.text(x0 + s * .45, y0 + s + 17, "1"); f.text(x0 + s + 13, y0 + s + 15, "?")
+
+with Fig("powers", 200) as f:
+    X, Y = lambda x: 26 + 200 * x, lambda y: 176 - 160 * y
+    f.line(X(0), Y(0), X(1.06), Y(0), "h"); f.line(X(0), Y(0), X(0), Y(1.06), "h")
+    for k in range(7):
+        curve(f, lambda x: x ** 2 ** k, X, Y, 0, 1, "h" if k < 6 else "l", 200)
+    f.dot(X(1), Y(1), "b", 4); f.raw(f'<circle class="c" cx="{X(1)}" cy="{Y(0)}" r="3.6"/>')
+    f.text(X(1), Y(0) + 18, "1"); f.text(X(0), Y(0) + 18, "0"); f.text(X(0) - 12, Y(1) + 5, "1")
+
+# The square of the three steps.
+with Fig("round", 178) as f:
+    A, B, C, D_ = (52, 34), (204, 34), (52, 130), (204, 130)
+    f.path(f"M{A[0] + 10} {A[1]}L{B[0] - 10} {B[1]}", "h")
+    for p, q in ((A, C), (C, D_), (D_, B)):
+        f.line(*p, *q)
+    for p, k in ((A, "b"), (C, "a"), (D_, "a"), (B, "b")):
+        f.dot(*p, k, 4)
+    f.text(A[0], 20, "_f_(_x_)"); f.text(B[0], 20, "_L_"); f.text(C[0], 156, "_f_ₙ(_x_)"); f.text(D_[0], 156, "_L_ₙ"); f.text(128, 28, "?")
+
+with Fig("strip", 218) as f:
+    X, Y = lambda x: 14 + 228 * x, lambda y: 62 - 34 * y
+    g = lambda x: math.sin(4.6 * x + .3)
+    P = [i / 60 for i in range(61)]
+    f.path("M" + "L".join(f"{n1(X(x))} {n1(Y(g(x) + .42))}" for x in P) + "L" + "L".join(f"{n1(X(x))} {n1(Y(g(x) - .42))}" for x in reversed(P)) + "Z", "wash")
+    curve(f, g, X, Y, 0, 1, "h", 60)
+    curve(f, lambda x: g(x) + .3 * math.sin(19 * x + 1), X, Y, 0, 1, "l", 120)
+    Y2 = lambda y: 206 - 62 * y
+    f.box(X(0), Y2(.42), 228, Y2(-.0) - Y2(.42), "wash", r=0)
+    f.line(X(0), Y2(0), X(1), Y2(0), "h")
+    for n in (2, 4, 8, 16):
+        f.path(f"M{n1(X(0))} {n1(Y2(0))}L{n1(X(1 / n))} {n1(Y2(1))}L{n1(X(2 / n))} {n1(Y2(0))}", "l" if n == 16 else "h")
+
+with Fig("waves", 150) as f:
+    for i, n in enumerate((1, 2, 4)):
+        X, Y = lambda x: 10 + 236 * x / 6.2832, lambda y: 32 + 48 * i - 22 * y
+        f.line(X(0), Y(0), X(6.2832), Y(0), "h")
+        curve(f, lambda x: math.sin(n * n * x) / n, X, Y, 0, 6.2832, "l", 320)

@@ -1,0 +1,101 @@
+# The mathematics that the reading states in its own prose and that no atom holds, with its certificates (R16).
+- id: m1
+  place: The opening and 'The value at the corner'
+  claim: >
+    For a(m,n) = m/(m+n), m, n >= 1: for each m the limit for n -> infinity is 0, for each n the limit for m -> infinity
+    is 1. For every real number t with 0 <= t <= 1 there are sequences m_k, n_k that both go to infinity with a(m_k, n_k)
+    -> t; for a rational t with 0 < t < 1 one can have a(m_k, n_k) = t for all k. There is no L such that for every eps
+    > 0 there is K with |a(m,n) - L| < eps for all m, n >= K.
+  lean:
+    path: lean/Arche/Developments/SyrupAndWater/Claim1.lean
+    declaration: Arche.Developments.SyrupAndWater.Claim1.certificate
+    scope: To be written.
+    status: open
+- id: m2
+  place: '''The same table in disguise'' and the pause on the choices'
+  claim: >
+    For 0 <= x < 1, x^n -> 0, and 1^n = 1; the limit function is not continuous at 1. For x = 0.9 the least n with x^n <
+    1/10 is 22; for x >= 0, x^22 > 9/10 implies x > 0.995; for x = 0.996 the least n with x^n < 1/10 is 575.
+  lean:
+    path: lean/Arche/Developments/SyrupAndWater/Claim2.lean
+    declaration: Arche.Developments.SyrupAndWater.Claim2.certificate
+    scope: To be written.
+    status: open
+- id: m3
+  place: The refutation 'Tents'
+  claim: >
+    For n >= 1 let f_n(x) = n x for 0 <= x <= 1/n, 2 - n x for 1/n <= x <= 2/n, 0 for x >= 2/n, on [0,1]. These are continuous,
+    converge pointwise to 0 on [0,1], take the value 1, and do not converge uniformly.
+  lean:
+    path: lean/Arche/Developments/SyrupAndWater/Claim3.lean
+    declaration: Arche.Developments.SyrupAndWater.Claim3.certificate
+    scope: To be written.
+    status: open
+- id: m4
+  place: The pause after the theorem
+  claim: >
+    On D = {x > 0} let f_1 = 0 and f_n(x) = sin(1/x) for n >= 2. This sequence converges uniformly, f_1 has a limit at 0,
+    and the limit function has none.
+  lean:
+    path: lean/Arche/Developments/SyrupAndWater/Claim4.lean
+    declaration: Arche.Developments.SyrupAndWater.Claim4.certificate
+    scope: To be written.
+    status: open
+- id: m5
+  place: '''A space made of maps'''
+  claim: >
+    Let D be a subset of a metric space, a in the closure of D, Y a metric space, and f, g : D -> Y with limits L and M
+    at a (along D). If d(f(x), g(x)) <= r for all x in D, then d(L, M) <= r. For continuous f, g : [0,1] -> R with |f -
+    g| <= r everywhere, the integrals over [0,1] differ by at most r. The functions (1/n) sin(n^2 x) converge uniformly
+    to 0 on the line and have the derivative n at 0.
+  lean:
+    path: lean/Arche/Developments/SyrupAndWater/Claim5.lean
+    declaration: Arche.Developments.SyrupAndWater.Claim5.certificate
+    scope: To be written.
+    status: open
+- id: m6
+  place: Exercise 'The other edge'
+  claim: >
+    Let a(m,n) be real, a(m,n) -> b_m for n -> infinity uniformly in m, and a(m,n) -> c_n for m -> infinity for each n.
+    Then there is L with b_m -> L, c_n -> L, for every eps > 0 there is K with |a(m,n) - L| < eps for all m, n >= K, and
+    a(m,n) -> c_n for m -> infinity uniformly in n. (The final remark: the table extends to a continuous function on the
+    square of {0} with {1/m} by b, c and L.)
+  lean:
+    path: lean/Arche/Developments/SyrupAndWater/Claim6.lean
+    declaration: Arche.Developments.SyrupAndWater.Claim6.certificate
+    scope: To be written.
+    status: open
+- id: m7
+  place: Problem 'The same on both edges'
+  claim: >
+    For a(m,n) = mn/(m^2+n^2): all row limits and all column limits are 0, there is no value at the corner, the limit for
+    n -> infinity is not uniform in m. The function xy/(x^2+y^2) with the value 0 at (0,0) is continuous in each variable
+    for each fixed value of the other and not continuous at (0,0).
+  lean:
+    path: lean/Arche/Developments/SyrupAndWater/Claim7.lean
+    declaration: Arche.Developments.SyrupAndWater.Claim7.certificate
+    scope: To be written.
+    status: open
+- id: m8
+  place: Problem 'When the point moves too'
+  claim: >
+    Let f_n, f be real functions on [0,1], f continuous. If f_n -> f uniformly and s_n -> s then f_n(s_n) -> f(s). If f_n(s_n)
+    -> f(s) for every sequence s_n in [0,1] with s_n -> s, for every s in [0,1], then f_n -> f uniformly. On (0,1] the tents
+    satisfy the condition for sequences and do not converge uniformly.
+  lean:
+    path: lean/Arche/Developments/SyrupAndWater/Claim8.lean
+    declaration: Arche.Developments.SyrupAndWater.Claim8.certificate
+    scope: To be written.
+    status: open
+- id: m9
+  place: Problem 'How far from the jump?'
+  claim: >
+    For 0 < q < 1, x^n -> 0 uniformly on [0,q]; not uniformly on [0,1), and (1 - 1/n)^n >= 1/4 for n >= 2. On [0,q] the
+    sums 1 + x + ... + x^n converge uniformly to the sum of the series, with error at most q^(n+1)/(1-q). A function on
+    [0,1) that is continuous on [0,q] for every q < 1 is continuous. 1/(1-x) is bounded and uniformly continuous on each
+    [0,q] and neither on [0,1).
+  lean:
+    path: lean/Arche/Developments/SyrupAndWater/Claim9.lean
+    declaration: Arche.Developments.SyrupAndWater.Claim9.certificate
+    scope: To be written.
+    status: open

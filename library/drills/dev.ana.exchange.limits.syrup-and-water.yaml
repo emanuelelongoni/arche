@@ -1,0 +1,214 @@
+owner: dev.ana.exchange.limits.syrup-and-water
+piles:
+- name: table
+  title: Two edges and a corner
+  show: 2
+  place: after "two ways to it"
+  note: '*What is still moving?* For the inner limit the other number stands still, like any other number. Only when the
+    inner limit is done does it begin to move.'
+  items:
+  - id: dev.ana.exchange.limits.syrup-and-water/both-orders
+    marks: {purpose: both-orders, capability: apply, about: [ana.exchange.limits, ana.exchange.false-iterated], needs: [],
+      world: tables, load: 1, belief: The order never matters.}
+    form: numbers
+    question: Calculate the limits in the given order.
+    rows:
+    - '$\frac{2m + n}{m + n}$: first $n \to \infty$, then $m \to \infty$'
+    - '$\frac{2m + n}{m + n}$: first $m \to \infty$, then $n \to \infty$'
+    - '$\frac{3mn}{mn + m + n}$: first $n \to \infty$, then $m \to \infty$'
+    - '$\frac{3mn}{mn + m + n}$: first $m \to \infty$, then $n \to \infty$'
+    answer:
+    - 1
+    - 2
+    - 3
+    - 3
+    explanation: 'In the first table the columns move first: for a fixed $m$ the share $\frac{2m + n}{m + n}$ goes to $1$
+      if $n$ grows, and then nothing changes any more. In the other order it goes to $2$. In the second table the inner
+      limit is $\frac{3m}{m + 1}$ or $\frac{3n}{n + 1}$, and both go to $3$.'
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/SyrupAndWater.lean
+      declaration: Arche.Drills.Items.SyrupAndWater.both_orders
+      scope: To be written.
+  - id: dev.ana.exchange.limits.syrup-and-water/along-a-way
+    marks: {purpose: ways-to-the-corner, capability: apply, about: [ana.exchange.false-iterated], needs: [], world: tables,
+      load: 1, belief: 'If both numbers grow, the limit is determined.'}
+    form: numbers
+    question: With $m$ parts of syrup and $n$ parts of water the share of syrup is $\frac m{m + n}$. Now both grow. What
+      does the share tend to, in per cent?
+    rows:
+    - $n = 4m$
+    - $n = m + 100$
+    - $n = m^2$
+    - $m = n^2$
+    answer:
+    - 20
+    - 50
+    - 0
+    - 100
+    explanation: With $n = 4m$ the share is always $\frac15$. With $n = m + 100$ it is $\frac m{2m + 100}$, and a fixed
+      amount of $100$ does not matter in the end. With $n = m^2$ it is $\frac1{1 + m}$. With $m = n^2$ it is $\frac n{n
+      + 1}$.
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/SyrupAndWater.lean
+      declaration: Arche.Drills.Items.SyrupAndWater.along_a_way
+      scope: To be written.
+- name: strip
+  title: At one pace
+  show: 2
+  place: after "can be sure"
+  note: '*Look for the worst point.* Fix $n$ and ask how large the error can be at any point. If the worst errors go to
+    $0$, the convergence is uniform. If not, there is a point to run along with.'
+  items:
+  - id: dev.ana.exchange.limits.syrup-and-water/how-late
+    marks: {purpose: how-long-to-wait, capability: apply, about: [ana.exchange.uniform, ana.exchange.false-pointwise], needs: [],
+      world: functions, load: 1, belief: 'If every point arrives, all arrive after some common time.'}
+    form: numbers
+    question: The functions $x^n$ go to $0$ for $0 \le x < 1$. From which $n$ on is $x^n < \frac1{10}$? (Use a calculator.)
+    rows:
+    - $x = 0.5$
+    - $x = 0.9$
+    - $x = 0.99$
+    answer:
+    - 4
+    - 22
+    - 230
+    explanation: $\left(\frac12\right)^3 = 0.125$ and $\left(\frac12\right)^4 = 0.0625$. For $x = 0.9$ the powers $21$ and
+      $22$ are about $0.109$ and $0.098$. For $x = 0.99$ the powers $229$ and $230$ are about $0.1001$ and $0.0991$. The
+      closer $x$ is to $1$, the longer one must wait, and no $n$ will do for all $x$.
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/SyrupAndWater.lean
+      declaration: Arche.Drills.Items.SyrupAndWater.how_late
+      scope: To be written.
+  - id: dev.ana.exchange.limits.syrup-and-water/which-uniform
+    marks: {purpose: find-the-worst-point, capability: recognise, about: [ana.exchange.uniform, ana.exchange.along-sequences],
+      needs: [], world: functions, load: 2, belief: 'If a limit exists at every point and is continuous, the convergence
+        is uniform.'}
+    form: choice
+    many: true
+    question: All these sequences of functions on $0 \le x \le 1$ go to $0$ at every point. Which of them do so uniformly?
+    options:
+    - $\frac xn$
+    - $\frac{\sin(nx)}n$
+    - $\frac{nx}{1 + n^2x^2}$
+    - $n\,x^n(1 - x)$
+    notes:
+    - ''
+    - ''
+    - What is the value at $x = \frac1n$?
+    - What is the value at $x = \frac n{n + 1}$?
+    answer:
+    - 0
+    - 1
+    explanation: $\frac xn$ and $\frac{\sin(nx)}n$ are never larger than $\frac1n$. The third has the value $\frac12$ at
+      $x = \frac1n$, for every $n$. The fourth has its largest value at $x = \frac n{n + 1}$. There it is $\left(\frac n{n
+      + 1}\right)^{n + 1}$, which is at least $\frac14$. The worst point runs away to the right.
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/SyrupAndWater.lean
+      declaration: Arche.Drills.Items.SyrupAndWater.which_uniform
+      scope: To be written.
+- name: bridge
+  title: Who chooses first?
+  show: 2
+  place: after "for x^n"
+  note: '*Say it as a game.* Somebody gives the error that is allowed. Then you choose, one thing after the other. Whatever
+    is chosen later may use what was chosen before, and nothing else.'
+  items:
+  - id: dev.ana.exchange.limits.syrup-and-water/who-first
+    marks: {purpose: order-of-choices, capability: explain, about: [ana.exchange.continuous.proof, ana.exchange.limits.proof],
+      needs: [], world: metric spaces, load: 2, belief: The order in which one chooses is a matter of style.}
+    form: choice
+    question: The maps $f_n$ converge uniformly to $f$, and each $f_n$ is continuous at $a$. Somebody gives an $\varepsilon
+      > 0$. In which order are the choices made in the proof that $f$ is continuous at $a$?
+    options:
+    - first $\delta$, then $n$, then $x$
+    - first $n$, then $\delta$, then $x$
+    - first $x$, then $n$, then $\delta$
+    notes:
+    - To which map does this $\delta$ belong?
+    - ''
+    - Then $n$ depends on $x$. What if $x$ moves?
+    answer: 1
+    explanation: First comes one late $n$, which is good for all points together. This is where uniform convergence is used.
+      Then $\delta$ is chosen for this one map $f_n$. Only then somebody may name a point $x$ closer than $\delta$ to $a$.
+      If $n$ were chosen after $x$, one would need a $\delta$ for infinitely many maps at once.
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/SyrupAndWater.lean
+      declaration: Arche.Drills.Items.SyrupAndWater.who_first
+      scope: To be written.
+  - id: dev.ana.exchange.limits.syrup-and-water/better-limit
+    marks: {purpose: what-is-kept, capability: explain, about: [ana.exchange.continuous], needs: [], world: functions, load: 2,
+      belief: A uniform limit of functions with jumps has jumps.}
+    form: yesno
+    question: Functions $f_1, f_2, f_3, \dots$ on the real line converge uniformly to $f$. No $f_n$ is continuous at any
+      point. Can $f$ be continuous everywhere?
+    answer: true
+    explanation: Let $f_n$ be $\frac1n$ at the fractions and $0$ at all other points. Then $f_n$ jumps everywhere, but only
+      by $\frac1n$. The limit is $0$. The theorem says that nothing good is lost in a uniform limit. It does not say that
+      nothing bad is lost.
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/SyrupAndWater.lean
+      declaration: Arche.Drills.Items.SyrupAndWater.better_limit
+      scope: To be written.
+- name: corner
+  title: What passes to the limit?
+  show: 2
+  place: after "a page of its own"
+  note: '*Measure the operation.* It makes a number from a function. How much can this number change if no value of the
+    function changes by more than $r$?'
+  items:
+  - id: dev.ana.exchange.limits.syrup-and-water/slope-and-area
+    marks: {purpose: area-passes-slope-does-not, capability: apply, about: [ana.exchange.uniform, ana.exchange.continuous],
+      needs: [derivatives], world: functions, load: 1, belief: 'If the functions converge uniformly, so do their slopes.'}
+    form: numbers
+    question: Let $f_n(x) = \frac{x^n}n$ for $0 \le x \le 1$. What are the limits for $n \to \infty$?
+    rows:
+    - the largest value of $f_n$
+    - the area under $f_n$
+    - the slope of $f_n$ at $x = 1$
+    answer:
+    - 0
+    - 0
+    - 1
+    explanation: The largest value is $\frac1n$, so $f_n \to 0$ uniformly. The area is $\frac1{n(n + 1)}$. It cannot be
+      larger than the largest value, so it had to go to $0$, the area of the limit. The slope is $x^{n - 1}$, and at $x
+      = 1$ it is always $1$. But the limit function $0$ has the slope $0$ there.
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/SyrupAndWater.lean
+      declaration: Arche.Drills.Items.SyrupAndWater.slope_and_area
+      scope: To be written.
+  - id: dev.ana.exchange.limits.syrup-and-water/which-corner
+    marks: {purpose: value-at-the-corner, capability: recognise, about: [ana.exchange.limits, x.ana.exchange.table], needs: [],
+      world: tables, load: 2, belief: 'If the limits in both orders agree, the table has a value at the corner.'}
+    form: choice
+    many: true
+    question: Which of these tables have a value at the corner? (That is a number to which the entries come as close as
+      you like as soon as $m$ and $n$ are *both* large enough.)
+    options:
+    - $\frac1{m + n}$
+    - $\frac m{m + n}$
+    - $1$ if $m = n$, and $0$ otherwise
+    - $\frac{m + n}{mn}$
+    notes:
+    - ''
+    - Compare $n = m$ and $n = 2m$.
+    - What stands on the diagonal?
+    - ''
+    answer:
+    - 0
+    - 3
+    explanation: If $m$ and $n$ are at least $K$, then $\frac1{m + n} \le \frac1{2K}$ and $\frac{m + n}{mn} = \frac1m +
+      \frac1n \le \frac2K$. So both have the value $0$. For the second table $n = m$ gives $\frac12$ and $n = 2m$ gives
+      $\frac13$. In the third stands $1$ on the diagonal and $0$ everywhere else. Its two limits are both $0$, and still
+      the corner has no value.
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/SyrupAndWater.lean
+      declaration: Arche.Drills.Items.SyrupAndWater.which_corner
+      scope: To be written.

@@ -84,7 +84,7 @@ When one of them is reached at one pace, in a complete space. Many statements of
 
 *What belongs here.* A reading belongs if its theorems exchange two limits by means of uniform convergence, or of one finite part that serves for all, for functions with values in a metric space or a Banach space. How rich the uniform limits of polynomials are, and how bad a limit can be, is asked in *What survives when functions converge, and what is lost?* What can be done with much less than uniform convergence, for the integral of Lebesgue, is asked in *When may a limit pass through an integral?*
 
-1. **Does it matter which limit is taken first?** 4 atoms.
+1. **Does it matter which limit is taken first?** **Exists:** `dev.ana.exchange.limits.syrup-and-water`. 4 atoms.
    - *Answer:* In general it does. It does not if one of the two limits is uniform, the other exists for each member of the sequence, and the values lie in a complete space. Then one member of the sequence, chosen late enough, stands for all later ones at all points together, and the other limit can be taken for this one member. So a uniform limit of continuous maps is continuous, and the bounded maps into a complete space form a complete space.
    - *Opening:* Take a glass with one part of syrup and three parts of water. Pour in more and more water, and the share of syrup tends to 0. Pour in more and more syrup, and the share tends to 1. What is the share of syrup if there is infinitely much of both? With $m$ parts of syrup and $n$ parts of water the share is $\frac m{m+n}$, and this has no answer until one says which quantity grows first.
    - *Afterwards the reader can* find both iterated limits of a table of numbers, and give a table where they differ

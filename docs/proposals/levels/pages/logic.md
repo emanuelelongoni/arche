@@ -185,7 +185,7 @@ A sentence is built from fixed symbols by fixed rules, and it says nothing until
    - *Needs* [What does a choice function give?](#maps): Choosing one element for each of infinitely many others is the axiom of choice.
    - *Leads to* [When does repeating a step lead to a solution?](analysis.md#contraction): Uniform statements are what makes limits behave. There a single factor less than one serves for all points.
    - *For the writer:* Problem to use: `x.logic.sentences.orders`, whose sentences return in the next reading. The picture for the two sentences is a table of zeros and ones: in every column there is a one, or there is a row that has only ones. The false claim breaks where the map $g$ is taken to be constant. Continuity is defined in the text of the example, and nothing more about it is needed here.
-4. **What can a language say about the elements of a structure?** 2 atoms.
+4. **What can a language say about the elements of a structure?** **Exists:** `dev.logic.sentences.symmetry.which-hand`. 2 atoms.
    - *Answer:* Nothing that a symmetry destroys. If a bijection respects the symbols, it respects the truth of every formula. So a set that some symmetry moves has no definition. The converse is false: the ordered natural numbers have no symmetry but the identity, and yet more subsets than there are formulas.
    - *Opening:* You talk by telephone with someone who knows the complex numbers only by their sums and products. Try to explain to them which of the two square roots of $-1$ you call $i$.
    - *Afterwards the reader can* show that two structures are not isomorphic by one sentence
@@ -198,7 +198,7 @@ A sentence is built from fixed symbols by fixed rules, and it says nothing until
    - *Leads to* [What is compactness, and what does it build?](#compactness): The converse fails. There are structures with the same true sentences as the natural numbers that are not isomorphic to them.
    - *Leads to* [What is left of a group if we keep only how it moves itself?](groups.md#fibres): A point that no symmetry can move is special, and where a symmetry moves every point none is. The affine line has no origin for the same reason as the ordered integers have no zero.
    - *For the writer:* Answer the telephone question with complex conjugation. The complex numbers may be used here as pairs of real numbers with the usual product. If the reader has not met them, take the ordered integers and ask for the number $0$. This is one of the ideas that return everywhere: the symmetries of a structure and what can be said in it determine each other as far as they can. In the false claim the counting argument is the one by which Cantor showed that there are more sets of numbers than numbers. The theorem on four squares is quoted.
-5. **What is a proof?** 1 atoms.
+5. **What is a proof?** **Exists:** `dev.logic.sentences.rules.every-number-is-zero`. 1 atoms.
    - *Answer:* A finite chain of lines, each obtained from earlier ones by a rule. For each sign there are rules to prove a statement with it and rules to use one, and there is the proof by contradiction. They are the steps that everybody makes in proofs. Each leads from true lines to true lines in every structure. So one structure in which a sentence fails shows that it has no proof.
    - *Opening:* Assume that $x$ is zero. Then $x$ is zero. As $x$ was arbitrary, every number is zero. Which word is wrong?
    - *Afterwards the reader can* write a short derivation, and say in words what each step does

@@ -951,3 +951,64 @@ if reading("dev.lin.det.clever.seventy-seven-years"):
             f.text(x0 + u * k + 9, y0 - 7, str(k + 1), size=12)
             f.text(x1 - 11, y1 + u * k + 13, str(k + 1), size=12)
         f.text(x0 + 2.5 * u - 2, y0 + 2 * u + 16, "_A_"); f.text(x1 + u - 2, y1 + 5 * u + 14, "_B_")
+
+if reading("dev.lin.det.permanent.all-signs-plus"):
+    # Three persons, three tasks, the seven allowed pairs; one matching drawn strongly.
+    with Fig("graph", 150) as f:
+        table = ((1, 1, 0), (1, 1, 1), (0, 1, 1)); way = {0: 1, 1: 0, 2: 2}
+        P = lambda i: (78, 28 + 46 * i)
+        Q = lambda j: (188, 28 + 46 * j)
+        assert sum(map(sum, table)) == 7 and all(table[i][j] for i, j in way.items())
+        for i in range(3):
+            for j in range(3):
+                if table[i][j]: f.line(*P(i), *Q(j), "l" if way[i] == j else "h")
+        for i, name in enumerate(("Ada", "Ben", "Cleo")):
+            f.dot(*P(i)); f.dot(*Q(i)); f.text(P(i)[0] - 34, P(i)[1] + 5, name, size=13); f.text(Q(i)[0] + 20, Q(i)[1] + 5, str(i + 1), size=13)
+
+    # All tilings of a board with two rows and three columns, found by trying.
+    with Fig("tilings", 78) as f:
+        def tile(free):
+            if not free: return [[]]
+            s = min(free); out = []
+            for t in ((s[0], s[1] + 1), (s[0] + 1, s[1])):
+                if t in free: out += [[(s, t)] + rest for rest in tile(free - {s, t})]
+            return out
+        ways = tile(frozenset((a, b) for a in range(2) for b in range(3)))
+        assert len(ways) == 3
+        u = 24
+        for k, w in enumerate(ways):
+            x, y = 4 + 83 * k, 14
+            for a in range(2):
+                for b in range(3):
+                    if (a + b) % 2 == 0: f.box(x + u * b, y + u * a, u, u, "wash", r=0)
+            for (a, b), (c, d) in w:
+                f.box(x + u * b + 2, y + u * a + 2, u * (d - b + 1) - 4, u * (c - a + 1) - 4, "l", r=5)
+
+if reading("dev.lin.rank.minors.root-in-the-answer"):
+    # Rows 1 and 3 and columns 2 and 5 of a matrix with four rows and six columns; the crossings form a part.
+    with Fig("part", 126) as f:
+        u, x0, y0 = 28, 38, 8
+        for i in range(4):
+            for j in range(6):
+                on = (i in (0, 2)) + (j in (1, 4))
+                if on: f.box(x0 + u * j, y0 + u * i, u, u, "wash", r=0)
+        for i in range(4):
+            for j in range(6):
+                both = i in (0, 2) and j in (1, 4)
+                f.dot(x0 + u * j + 14, y0 + u * i + 14, "d" if both else "o", r=5 if both else 1.8)
+
+if reading("dev.lin.invariant.lines.ten-times"):
+    # The vector (1, 0) and its image (4, 2), each as a sum along the lines of (1, 1) and (1, -2).
+    with Fig("parts", 230) as f:
+        u, ox, oy = 44, 34, 158
+        Q = lambda p: (ox + u * p[0], oy - u * p[1])
+        a, b = (2 / 3, 2 / 3), (1 / 3, -2 / 3)
+        A, B = (10 / 3, 10 / 3), (2 / 3, -4 / 3)
+        T = lambda p: (4 * p[0] + p[1], 2 * p[0] + 3 * p[1])
+        near = lambda p, q: abs(p[0] - q[0]) + abs(p[1] - q[1]) < 1e-9
+        assert near(T(a), A) and near(T(b), B) and near(T((1, 0)), (4, 2))
+        f.line(*Q((-0.5, -0.5)), *Q((3.55, 3.55)), "h"); f.line(*Q((-0.3, 0.6)), *Q((0.8, -1.6)), "h")
+        f.line(*Q(A), *Q((4, 2)), "h"); f.line(*Q(B), *Q((4, 2)), "h"); f.line(*Q(a), *Q((1, 0)), "h"); f.line(*Q(b), *Q((1, 0)), "h")
+        f.arrow(*Q((0, 0)), *Q((4, 2)), cut=(0, 3)); f.arrow(*Q((0, 0)), *Q((1, 0)), cut=(0, 3))
+        for p in (a, b, A, B): f.dot(*Q(p), r=3)
+        f.text(Q((1, 0))[0] + 22, Q((1, 0))[1] - 6, "(1, 0)", size=12); f.text(Q((4, 2))[0] + 12, Q((4, 2))[1] + 16, "(4, 2)", size=12)

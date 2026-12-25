@@ -5,6 +5,7 @@ import Arche.Drills.Claims.AlternatingFour
 import Arche.Drills.Claims.Bases
 import Arche.Drills.Claims.Cosets
 import Arche.Drills.Claims.Counting
+import Arche.Drills.Claims.Determinants
 import Arche.Drills.Claims.Dedekind
 import Arche.Drills.Claims.Dimensions
 import Arche.Drills.Claims.Duals
@@ -21,6 +22,7 @@ import Arche.Drills.Claims.Tower
 import Arche.Drills.Claims.Transversal
 import Arche.Drills.Count
 import Arche.Drills.Items.AllLampsOn
+import Arche.Drills.Items.AllSignsPlus
 import Arche.Drills.Items.AlternatingFour
 import Arche.Drills.Items.AlwaysABasis
 import Arche.Drills.Items.AnyValues
@@ -49,10 +51,12 @@ import Arche.Drills.Items.ProductFormula
 import Arche.Drills.Items.ProductSubgroup
 import Arche.Drills.Items.Reading
 import Arche.Drills.Items.ReadingShare
+import Arche.Drills.Items.RootInTheAnswer
 import Arche.Drills.Items.SameFactor
 import Arche.Drills.Items.SameSize
 import Arche.Drills.Items.SeventySevenYears
 import Arche.Drills.Items.SixteenMatrices
+import Arche.Drills.Items.TenTimes
 import Arche.Drills.Items.ThousandRows
 import Arche.Drills.Items.ThreeHeights
 import Arche.Drills.Items.Torsor
@@ -294,6 +298,8 @@ import Arche.Drills.Items.SyrupAndWater
 import Arche.Drills.Items.HalfOfGlass
 import Arche.Drills.Items.HairsBreadth
 import Arche.Drills.Items.OnePicture
+import Arche.Drills.Items.OneAfterAnother
+import Arche.Drills.Items.ThereAndBack
 import Arche.Drills.Items.TheWayBack
 import Arche.Drills.Items.QuestionsAtADistance
 import Arche.Drills.Items.WhichKeys
@@ -301,3 +307,6 @@ import Arche.Drills.Items.FreeRides
 import Arche.Drills.Items.ImpossibleBrooch
 import Arche.Drills.Items.WhatAMapForgets
 import Arche.Drills.Items.KnownInPieces
+import Arche.Drills.Items.OverTheEdge
+import Arche.Drills.Items.ThreePentagons
+import Arche.Drills.Items.TheHeadStart

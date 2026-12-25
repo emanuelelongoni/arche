@@ -1,0 +1,161 @@
+title: Sums without end
+question: When does an infinite sum have a value, and may its terms be moved?
+answer: >-
+  An infinite sum is the limit of its finite beginnings. If no term is negative, there are only two cases: the beginnings stay below a bound, and then there is a value, or they pass every bound. Which of the two it is can be found by comparing blocks of terms. If the sum of the sizes is finite, the terms
+  may be moved and multiplied as in a finite sum. If it is not, a value can still exist, but it belongs to the order in which one adds, and another order gives another value.
+belongs: >-
+  A reading belongs if it asks for the value of one series of numbers, or whether there is one, by means of its partial sums. Tables of numbers and series of functions are added in *Two limits, one after the other*. Series that are only calculated with, without asking for a value, stand with the counting of choices and in *Series as a memory*. The comparison of a sum with an area
+  needs the integral and is made in *What does an integral add up?*
+readings:
+  - id: which-tests-decide
+    question: How can one see whether an infinite sum has a value?
+    role: spine
+    exists: dev.ana.series.blocks.over-the-edge
+    answer: >-
+      Cut it into blocks. If no term is negative, the series has a value exactly if its partial sums stay below a bound, and for falling terms it is enough to look at the terms number 1, 2, 4, 8 and so on, each counted as often as its block is long. So $\sum\frac1n$ passes every bound, and $\sum\frac1{n^s}$ does not for $s>1$. A series whose terms shrink by a fixed factor lies under a geometric one.
+      There is no slowest divergent series, so comparing with one of them does not find all the others.
+    opening: >-
+      Lay a book on the edge of a table and push it out until it is about to fall, half a book. Put another below it and push both. With enough books, can the top one lie wholly beyond the edge? Four are enough. And two whole books beyond? Three? How far can it go? With $n$ books, one on another, it is $\frac12\bigl(1+\frac12+\frac13+\cdots+\frac1n\bigr)$.
+    able:
+      - say what the value of an infinite sum is, and find it for sums that collapse and for geometric ones
+      - show with blocks that a sum passes every bound, and say about how many terms are needed
+      - decide by comparison, by doubling blocks or by ratios whether a series of positive numbers has a value
+      - give a divergent series whose terms tend to 0, and a slower one for any that is given
+      - use a series with a finite sum of sizes although its signs are not known
+    needs:
+      line-gaps/what-missing-between-fractions: A rising sequence under a ceiling has a limit.
+    helps:
+      line-gaps/how-many-ways-can-one: Cauchy sequences of numbers. The page recalls what it needs.
+      nearness/what-is-complete: The same statement on short steps, for any complete space.
+    atoms: [ana.series.harmonic, ana.series.condensation, ana.series.comparison-test, ana.series.ratio-root, ana.series.telescoping, ana.series.no-slowest]
+    shows:
+      terms: [ana.series.sum]
+      proofs: [ana.series.harmonic.proof-by-blocks, ana.series.harmonic.proof-by-odd-and-even-terms, ana.series.condensation.proof, ana.series.comparison-test.proof, ana.series.ratio-root.proof, ana.series.telescoping.proof, ana.series.no-slowest.proof]
+      examples: [ana.series.eg-powers]
+      compares: [ana.series.harmonic.comparison]
+    leads:
+      series/may-terms-moved: Terms with different signs can help each other to a value. Then the order matters.
+      series/what-e: One series that a geometric one bounds, and the number it defines.
+      exchange/any-order-of-adding: All the numbers in an endless table are added.
+      riemann-integral/what-can-calculated: The blocks become areas under a curve.
+      primes-first/why-they-never-end: The sum of the reciprocals of all primes passes every bound, and so there are infinitely many primes.
+      walks/depend-on-dimension: Whether a random walk comes back again and again is decided by the sum of the chances to be back after $n$ steps.
+    note: >-
+      The books are the thread of the page. The centre of gravity is the only physics that is used, and it should be said in one sentence: a pile falls if its common centre lies beyond the edge that holds it. The $k$-th book from the top gives $\frac1{2k}$. Four books give $\frac{25}{24}$ of a book. For two whole books one needs 31, for three 227, and for ten 272,400,600. All this holds for one book in each layer. With counterweights fewer are enough, three for one length, and the page must say so.
+      Ask before the answer whether the reach has a bound. The blocks of Oresme and the test of Cauchy are one proof, and the test should be found from the sum and not announced. The comparison test for terms of any sign uses Cauchy's criterion, or the splitting into positive and negative parts. The test with ratios must say *by a factor that stays below 1*, since the ratios of $\frac1n$ are less than 1 too. The proof by odd and even terms is the second proof, and the map of the page joins the two with the tests.
+      Problem: x.ana.series.missing-digit (without the digit 9 the sum of the reciprocals is at most 80). Pictures: the pile of books; the blocks as rectangles of area one half.
+
+  - id: may-terms-moved
+    question: May the terms of an infinite sum be moved?
+    role: spine
+    exists: dev.ana.series.rearrangement.the-head-start
+    answer: >-
+      Yes, if the sizes of the terms have a finite sum. Then every order gives the same value, and two such series can be multiplied by taking every term of the one with every term of the other. If a series of real numbers has a value but its sizes do not have a finite sum, then for every real number there is an order that gives this number. The positive terms alone
+      pass every bound, and so do the negative ones, and one can steer between them.
+    opening: >-
+      Take 1 and give back a half, take a third and give back a quarter, and so on. In the end you hold a certain amount, between a half and one. Now do the same with the same numbers, but take twice before you give back once: 1 and a third, then minus a half, a fifth and a seventh, then minus a quarter. Every number comes once, as before. In the end you hold exactly one and a half times as much.
+    able:
+      - show that a series with alternating signs and terms that fall to 0 has a value, and bound the error of a partial sum
+      - prove that a series with a finite sum of sizes may be rearranged
+      - steer a series that converges only by its signs to any given number
+      - multiply two series, and say which of them must have a finite sum of sizes
+      - tell which step fails if a statement about finite sums is carried over to infinite ones
+    needs:
+      series/which-tests-decide: Series with positive terms, and comparison.
+    atoms: [ana.series.dirichlet-test, ana.series.rearrangement, ana.second-proofs.rearrangement, ana.series.cauchy-product, ana.second-proofs.levy-steinitz]
+    shows:
+      terms: [ana.series.sum]
+      proofs: [ana.series.dirichlet-test.proof, ana.series.rearrangement.proof, ana.second-proofs.rearrangement.proof, ana.series.cauchy-product.proof]
+      refutes: [ana.series.false-rearrangement, ana.series.false-product]
+    leads:
+      exchange/any-order-of-adding: A table has many orders, by rows, by columns or by growing squares. The same condition makes all of them agree.
+      series/what-power-series-at-border: Series that have a value only by their signs stand at the border of the circle.
+      convergence/how-does-one-converge-without-counting: A sum that needs no order can be described by its finite parts alone, and these are not numbered.
+      series-memory/when-series-multiply: The same product of two series, where nobody asks for a value.
+    note: >-
+      The opening is the witness of [[ana.series.false-rearrangement]]. Let the reader add the first terms before any proof. The value of the first order is $\ln2$, which is not needed and is named only in the margin. The theorem of Lévy and Steinitz is stated for the plane, with one example, and is not proved: in the plane the possible sums form a point, a line or the whole plane. Say that *absolutely convergent* means a finite sum of the sizes.
+      Problem: x.ana.second-proofs.p-and-q-signs, whose solution compares with a logarithm; give the comparison. Picture: the walk of the partial sums that is steered to a given number, with its steps getting shorter.
+
+  - id: what-power-series-at-border
+    question: What does a power series do at its border?
+    role: spine
+    answer: >-
+      Inside its circle a power series converges with a finite sum of sizes, and outside its terms are not bounded. (The circle may be a point or the whole plane.) On the circle it may converge at every point, at none, or at some. If the series has a value at a point of the border, then the function tends to this value along the radius. The reverse is false, as $1-1+1-1+\cdots$ shows, where the function tends to one half. It is true again if the terms
+      are small enough.
+    opening: >-
+      Switch a lamp on, after half a minute off, after another quarter on, after an eighth off, and so on. Is it on or off after one minute? Grandi asked in 1703 for the value of $1-1+1-1+\cdots$ and found 0, and 1, and one half. The partial sums know no answer. But $1-x+x^2-x^3+\cdots$ has the value $\frac1{1+x}$ for every $x$ just below 1, and this tends to one half.
+    able:
+      - find the circle of convergence of a power series, and test single points of its border
+      - show that averages of a convergent sequence converge, and that the reverse is false
+      - prove Abel's theorem with a weighted average of the partial sums
+      - find the value of a series at the border from a function inside
+      - say which extra condition leads from a value of the function back to a value of the series
+    needs:
+      series/which-tests-decide: Comparison with a geometric series.
+      series/may-terms-moved: Series that converge only by their signs.
+    helps:
+      exchange/which-limit-first: The limit along the radius and the limit of the partial sums are taken in two orders.
+    atoms: [ana.series.radius, ana.series.cesaro, ana.series.abel, ana.series.stolz, ana.tauberian.tauber]
+    shows:
+      terms: [ana.series.sum]
+      proofs: [ana.series.radius.proof, ana.series.cesaro.proof, ana.series.abel.proof, ana.series.stolz.proof, ana.tauberian.tauber.proof]
+      refutes: [ana.series.false-cesaro]
+    leads:
+      series/how-far-can-divergent-series: If averages are allowed, more series have a value. How many, and is it always the same value?
+      exchange/limit-and-slope: Inside the circle a power series may be differentiated term by term.
+    note: >-
+      One idea carries the page: a weighted average of the partial sums in which every single one loses its weight. For Cesàro the weights are $\frac1n$, for Abel $(1-x)x^n$. Say this before the second proof and draw both rows of weights. The lamp is a picture and has no answer in mathematics; do not claim that it is half on. The circle is meant in the plane of the complex numbers, and the page recalls that $|z|$ is the distance from 0.
+      Pictures: the weights for three values of $x$; the border circle with points where the series converges.
+
+  - id: what-e
+    question: What is $e$?
+    role: spine
+    answer: >-
+      The number that one coin becomes in a year at an interest of one hundred per cent, if the interest is paid at every moment. It is the limit of $\bigl(1+\frac1n\bigr)^n$, which rises, and of $\bigl(1+\frac1n\bigr)^{n+1}$, which falls. It is also $1+1+\frac12+\frac16+\frac1{24}+\cdots$, and after the term $\frac1{n!}$ so little is missing that $e$ cannot be a fraction.
+    opening: >-
+      A bank pays one hundred per cent a year. One coin becomes two. If it pays fifty per cent twice a year, the coin becomes two and a quarter. With a twelfth every month it is 2.61, and every day 2.71. Every second, how much? The bank pays more and more often, and still the coin never becomes three.
+    able:
+      - show with the inequality of the means that the two sequences rise and fall
+      - pass from the power to the series, and say where a limit is taken term by term
+      - calculate $e$ to a given number of places and bound the error
+      - prove that $e$ is not a fraction, and find other sums for which the same proof works
+      - use $1+x\le e^x$
+    needs:
+      line-gaps/what-missing-between-fractions: A rising sequence under a ceiling has a limit.
+      series/which-tests-decide: Comparison with a geometric series.
+    helps:
+      exchange/any-order-of-adding: The limit of the powers is a limit taken in every term of a series.
+    atoms: [ana.series.compound-interest, ana.series.e-limit, ana.ineq.exponential-tangent, nt.approx.e]
+    shows:
+      terms: [ana.series.sum]
+      proofs: [ana.series.compound-interest.proof-by-means, ana.series.compound-interest.proof-by-bernoulli, ana.series.e-limit.proof, nt.approx.e.proof]
+      compares: [ana.series.compound-interest.comparison]
+    leads:
+      operators/maps-as-points: The same series with a matrix in the place of the number.
+      contraction/when-law-change-fix-future: The function that grows as fast as it is large.
+    note: >-
+      The proof with the means is the one to discover: the bank adds one more day on which it pays nothing, and spreading the interest evenly gives more. The inequality of the means is recalled and linked. The sum is bounded by $1+1+\frac12+\frac14+\cdots=3$. Do not use a logarithm or a derivative before the last section. Check what [[ana.ineq.exponential-tangent]] takes as the definition of $e^x$, and say it.
+      Picture: the staircase of a coin that is paid interest $n$ times, for several $n$, under the curve.
+
+  - id: how-far-can-divergent-series
+    question: How far can a divergent series be summed?
+    role: tangent
+    answer: >-
+      As far as one gives up something else. A method of averages gives every convergent series its old value, if its weights are bounded in total, each single weight fades, and they add up to 1 in the limit. Averages of the partial sums reach fewer series than power series do. Whether one can go back, from a value by averages to a value of the series,
+      depends on how small the terms are, or how far apart those that are not 0.
+    opening: >-
+      What is $1+2+4+8+\cdots$? Call it $s$. Then $2s$ is the same without the first term, so $2s=s-1$, and $s=-1$. Everybody sees that this is nonsense. But $\frac1{1-x}$ has the value $-1$ at $x=2$. Which part of the calculation can be saved, and for which series?
+    able:
+      - decide whether a table of weights keeps all limits
+      - sum a series by averages, and by powers, and compare
+      - give a series that powers can sum and averages cannot
+      - quote a theorem that leads back to convergence, and say what its condition on the terms prevents
+    needs:
+      series/what-power-series-at-border: Averages of partial sums, and Abel's theorem.
+    atoms: [ana.tauberian.toeplitz, ana.tauberian.cesaro, ana.tauberian.borel, ana.tauberian.littlewood, ana.tauberian.gaps, ana.tauberian.karamata, ana.tauberian.dirichlet-series]
+    shows:
+      refutes: [ana.tauberian.false-converse]
+    leads:
+      pnt/how-analysis-return-counting: From the behaviour of a function at its border back to an average. This step gives the number of primes.
+    note: >-
+      The page proves the easy direction of [[ana.tauberian.toeplitz]] and Frobenius' theorem, and quotes the ways back. Borel's method uses an integral over a ray, so this page waits for the integral if it shows more than the geometric series. The theorem on Dirichlet series is only named, as the step that leads to the prime numbers.

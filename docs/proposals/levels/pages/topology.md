@@ -379,7 +379,7 @@ A net, which is a family of points whose stages are compared and not counted, or
 
 1. **Why can small sets not fill a complete space?** 8 atoms.
 2. **What exists because most things are like it?** 3 atoms.
-   - *Needs, traced:* [Can polynomials imitate every function?](analysis.md#function-limits) · [When must a sequence of functions have a convergent subsequence?](#function-spaces) · [In how many ways can one say that the line has no gaps?](analysis.md#line-gaps) · [Which tests decide?](analysis.md#series)
+   - *Needs, traced:* [Can polynomials imitate every function?](analysis.md#function-limits) · [When must a sequence of functions have a convergent subsequence?](#function-spaces) · [In how many ways can one say that the line has no gaps?](analysis.md#line-gaps) · [How can one see whether an infinite sum has a value?](analysis.md#series)
 
 <a id="recognise"></a>
 

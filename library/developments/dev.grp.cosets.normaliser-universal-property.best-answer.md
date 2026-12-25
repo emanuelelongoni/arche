@@ -32,6 +32,10 @@ These four symmetries [form a subgroup][^axis], and $H$ is normal in it. No othe
 
 Is there always one? It could happen that $H$ is normal in two subgroups $K$ and $L$, and that one has to choose between them.
 
+:::write guess short | A guess
+What do you expect? Is there always one largest subgroup of $G$ in which $H$ is normal? And is there always one largest subgroup of $G$ that is abelian?
+:::
+
 ## The best answer
 
 $H$ is normal in $K$ exactly when $H \le K$ and $kHk^{-1} = H$ for each $k$ in $K$. So look at all elements that are allowed.
@@ -57,6 +61,8 @@ So $N_G(H)$ is the largest subgroup of $G$ in which $H$ is normal. And $H$ is no
 :::
 
 For $h$ in $H$ we have $hHh^{-1} = H$. So $H$ lies in its normaliser. The rest is the definition.
+
+::drills the-largest
 
 ## What $H$ does not notice
 
@@ -101,9 +107,14 @@ Let $H$ have two elements. What can you say about $N_G(H)$ and $C_G(H)$?
 They are equal. An automorphism of $H$ leaves $e$ in its place, and so it leaves the other element in its place too. So $\operatorname{Aut}(H)$ has one element. In particular, a normal subgroup with two elements lies in the centre.
 :::
 
+::drills how-it-moves
+
 ## Products of subgroups
 
-The product $HK$ of two subgroups is the set of all $hk$. In general it is not a subgroup. In $S_3$ the product of $\lbrace e, (1\,2) \rbrace$ and $\lbrace e, (1\,3) \rbrace$ has four elements, and $4$ does not divide $6$. To have a subgroup, one must be able to bring $hk \cdot h'k'$ into the form $h''k''$.
+The product $HK$ of two subgroups is the set of all $hk$. In general it is not a subgroup. In $S_3$ the product of $\lbrace e, (1\,2) \rbrace$ and $\lbrace e, (1\,3) \rbrace$ has [four elements][^four], and $4$ does not divide $6$. To have a subgroup, one must be able to bring $hk \cdot h'k'$ into the form $h''k''$.
+
+[^four]: ![four]
+  The six elements of $S_3$. The filled ones are the products $hk$, with $e$ and $(1\,2)$ for $h$ in the rows, and $e$ and $(1\,3)$ for $k$ in the columns. The hollow ones are not reached.
 
 :::atom grp.cosets.normalising-product | One normalises the other
 Let $H$ and $K$ be subgroups of $G$, and let $K \le N_G(H)$. Then $HK = KH$ is a subgroup of $G$, and $H$ is normal in it.
@@ -135,6 +146,8 @@ If the orders have no common divisor except $1$, then $N \cap M$ has one element
 
 It is not enough that one of them is normal. In $S_3$ the subgroups $\lbrace e, (1\,2\,3), (1\,3\,2) \rbrace$ and $\lbrace e, (1\,2) \rbrace$ meet only in $e$, and the first one is normal. But $(1\,2)$ and $(1\,2\,3)$ do not commute.
 
+::drills products
+
 ## Calculating with generators
 
 The elements that commute with $g$ form a subgroup $C_G(g)$. So if $g$ commutes with generators of a subgroup $H$, it commutes with all of $H$. This shortens the search for a centraliser. For $H = G$ it gives the centre.
@@ -155,6 +168,8 @@ So the centre is $\lbrace e \rbrace$ if $n$ is odd, and it consists of $e$ and [
 
 [^half]: ![half]
   From each corner a dotted line goes through the middle. In the hexagon it ends at the opposite corner, in the pentagon in the middle of a side. So only the hexagon has a half turn.
+
+::drills commuting
 
 ## Equal to its own centraliser
 
@@ -182,12 +197,30 @@ A maximal abelian subgroup $A$ contains the centre $\lbrace e, r^2 \rbrace$. The
 
 So *maximal* does not mean that there is only one. For the normaliser there was a single best answer. Here there are three, and none contains another.
 
+:::recall guess
+Both questions ask for something largest. The elements that carry $H$ to itself can all be allowed together. Two elements that commute with $r^2$ need not commute with each other.
+:::
+
+::drills several-answers
+
 ## What to take with you
 
 - If you look for the largest thing with some property, collect all elements that are allowed, and see whether they are allowed together.
 - One way to show that a subgroup is normal is to find a homomorphism whose kernel it is.
 - The element $nmn^{-1}m^{-1}$ measures how far $n$ and $m$ are from commuting. Bracket it in two ways.
 - To find a centraliser, test the generators.
+
+:::write whole-proof proof | Two proofs from memory
+(a) Let $H$ be a subgroup of $G$, and let $N_G(H)$ consist of the $g$ in $G$ with $gHg^{-1} = H$. Prove that this is a subgroup, that $H$ is normal in it, and that it contains every subgroup $K$ of $G$ in which $H$ is normal.
+
+(b) Let $N$ and $M$ be normal subgroups of $G$ with $N \cap M = \lbrace e \rbrace$. Prove that $nm = mn$ for all $n$ in $N$ and $m$ in $M$.
++++ hint
+In (a) the word *normal* gives you the last two claims almost at once. In (b) look at $nmn^{-1}m^{-1}$.
++++
+(a) $N_G(H)$ contains $e$. If $g$ and $k$ lie in it, then $(gk)H(gk)^{-1} = g(kHk^{-1})g^{-1} = gHg^{-1} = H$. Conjugate $gHg^{-1} = H$ by $g^{-1}$, and get $H = g^{-1}Hg$. So it is a subgroup. For $h$ in $H$ we have $hHh^{-1} = H$, so it contains $H$. Each of its elements carries $H$ to itself, so $H$ is normal in it. If $H$ is normal in $K$, then $kHk^{-1} = H$ for each $k$ in $K$. So $K$ lies in $N_G(H)$.
+
+(b) The element $(nmn^{-1})\,m^{-1}$ lies in $M$, since $M$ is normal. The same element is $n\,(mn^{-1}m^{-1})$, and this lies in $N$, since $N$ is normal. So it lies in $N \cap M$, and it is $e$. From $nmn^{-1}m^{-1} = e$ follows $nm = mn$.
+:::
 
 ## Problems
 

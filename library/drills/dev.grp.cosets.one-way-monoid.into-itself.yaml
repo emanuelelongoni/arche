@@ -1,0 +1,230 @@
+owner: dev.grp.cosets.one-way-monoid.into-itself
+piles:
+- name: who-passes
+  title: Who passes?
+  show: 2
+  place: after a test that is not a subgroup
+  note: '*What happens to one shift?* Conjugate the shift by $1$, and look at the length of the new shift. For products
+    do it in two steps, and ask after each step whether you are still inside.'
+  items:
+  - id: dev.grp.cosets.one-way-monoid.into-itself/scale-and-shift
+    marks: {purpose: who-passes, capability: apply, about: [grp.cosets.one-way-test], needs: [], world: line, load: 2, belief: A
+        map passes if it carries integers to integers.}
+    form: choice
+    many: true
+    question: 'Let $H$ consist of the shifts $t \mapsto t + m$ of the real line by integers $m$. For which maps $x$ does
+      $xhx^{-1}$ lie in $H$ for every $h$ in $H$? Here $xhx^{-1}$ means: first $x^{-1}$, then $h$, then $x$.'
+    options:
+    - $x(t) = 3t$
+    - $x(t) = \frac t3$
+    - $x(t) = -t$
+    - $x(t) = \frac{3t}2$
+    - $x(t) = t + \frac12$
+    notes:
+    - ''
+    - What becomes of the shift by $1$?
+    - ''
+    - What becomes of the shift by $1$?
+    - ''
+    answer:
+    - 0
+    - 2
+    - 4
+    explanation: If $x(t) = at + b$, then $xhx^{-1}$ is the shift by $am$, whatever $b$ is. These shifts all lie in $H$
+      exactly when $a$ is an integer. So $3t$, $-t$ and $t + \frac12$ pass. For $\frac t3$ and $\frac{3t}2$ the shift by
+      $1$ becomes the shift by $\frac13$ and by $\frac32$.
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/IntoItself.lean
+      declaration: Arche.Drills.Items.IntoItself.scale_and_shift
+      scope: To be written.
+  - id: dev.grp.cosets.one-way-monoid.into-itself/which-products-pass
+    marks: {purpose: products-of-elements-that-pass, capability: apply, about: [grp.cosets.one-way-monoid], needs: [], world: any,
+      load: 2, belief: What is closed under products is closed under inverses.}
+    form: choice
+    many: true
+    question: Let $H$ be a subgroup of a group $G$, and say that $g$ passes if $gHg^{-1} \subseteq H$. The elements $x$
+      and $y$ pass, and $h$ lies in $H$. Which elements are sure to pass?
+    options:
+    - $xy$
+    - $x^{-1}$
+    - $hx$
+    - $x^{-1}y$
+    - $x^2y^3$
+    notes:
+    - ''
+    - Try doubling, and the shifts by integers.
+    - ''
+    - What if $y = e$?
+    - ''
+    answer:
+    - 0
+    - 2
+    - 4
+    explanation: Products of elements that pass pass, and each element of $H$ passes. This gives $xy$, $hx$ and $x^2y^3$.
+      Inverses need not pass. Take the maps $t \mapsto 2^kt + b$ of the real line with an integer $k$ and a rational number
+      $b$, and let $H$ consist of the shifts by integers. Then $x(t) = 2t$ and $y(t) = t$ pass, but $x^{-1}$ carries the
+      shift by $1$ to the shift by $\frac12$, and $x^{-1}y = x^{-1}$.
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/IntoItself.lean
+      declaration: Arche.Drills.Items.IntoItself.which_products_pass
+      scope: To be written.
+- name: there-and-back
+  title: There and back
+  show: 1
+  place: after the normaliser of the shifts
+  note: '*Ask twice.* An element lies in the normaliser if it passes and its inverse passes too. If you know what an element
+    does to each member of $H$, look also at what undoes it.'
+  items:
+  - id: dev.grp.cosets.one-way-monoid.into-itself/normaliser-of-the-shifts
+    marks: {purpose: normaliser-of-the-shifts, capability: apply, about: [grp.cosets.normaliser, grp.cosets.one-way-inverse],
+      needs: [], world: line, load: 2, belief: What carries H into H lies in the normaliser.}
+    form: choice
+    many: true
+    question: In the group of the maps $t \mapsto at + b$ of the real line with rational numbers $a \ne 0$ and $b$, let
+      $H$ consist of the shifts by integers. For which maps $x$ is $xHx^{-1} = H$?
+    options:
+    - $x(t) = 3t$
+    - $x(t) = -t$
+    - $x(t) = t + \frac12$
+    - $x(t) = -t + \frac53$
+    - $x(t) = \frac t2$
+    notes:
+    - It passes. Does its inverse?
+    - ''
+    - ''
+    - ''
+    - Does the shift by $\frac12$ lie in $H$?
+    answer:
+    - 1
+    - 2
+    - 3
+    explanation: Conjugation by $x(t) = at + b$ carries the shift by $m$ to the shift by $am$. So $xHx^{-1}$ consists of
+      the shifts by the multiples of $a$. These are all integers exactly when $a = 1$ or $a = -1$. For $3t$ one gets only
+      the multiples of $3$, and for $\frac t2$ one gets more than the integers.
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/IntoItself.lean
+      declaration: Arche.Drills.Items.IntoItself.normaliser_of_the_shifts
+      scope: To be written.
+- name: sides
+  title: Which coset lies in which?
+  show: 1
+  place: after a left coset inside a right coset
+  note: '*Multiply the inclusion.* An inclusion of sets stays true if you multiply both sides by the same element, on the
+    same side. See which inclusions you can reach like this, and test the others on an example.'
+  items:
+  - id: dev.grp.cosets.one-way-monoid.into-itself/inclusions-of-cosets
+    marks: {purpose: inclusions-of-cosets, capability: apply, about: [grp.cosets.one-way-sides], needs: [], world: any,
+      load: 2, belief: An inclusion between a left and a right coset can be turned round.}
+    form: choice
+    many: true
+    question: Let $H$ be a subgroup of $G$, and let $x$ in $G$ satisfy $xHx^{-1} \subseteq H$. Which statements follow?
+      ($HxH$ is the set of all $hxh'$ with $h$ and $h'$ in $H$.)
+    options:
+    - $xH \subseteq Hx$
+    - $Hx \subseteq xH$
+    - $Hx^{-1} \subseteq x^{-1}H$
+    - $x^{-1}H \subseteq Hx^{-1}$
+    - $HxH = Hx$
+    notes:
+    - ''
+    - Try the shifts by integers and doubling.
+    - ''
+    - Multiply it by $x$ on both sides. What do you get?
+    - ''
+    answer:
+    - 0
+    - 2
+    - 4
+    explanation: Multiply $xHx^{-1} \subseteq H$ by $x$ on the right, and get $xH \subseteq Hx$. Multiply this by $x^{-1}$
+      on both sides, and get $Hx^{-1} \subseteq x^{-1}H$. And $HxH \subseteq H \cdot Hx = Hx$, where the other inclusion
+      is clear. The second and the fourth statement say that $x^{-1}$ passes too. This fails for the shifts by integers
+      and $x(t) = 2t$ among the maps $t \mapsto at + b$ of the real line. There $xH$ consists of the maps $2t + 2m$, and
+      $Hx$ of the maps $2t + m$.
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/IntoItself.lean
+      declaration: Arche.Drills.Items.IntoItself.inclusions_of_cosets
+      scope: To be written.
+- name: safe
+  title: Is one way enough?
+  show: 1
+  place: after three ways to be safe
+  note: '*Does the inverse pass?* It does if it is a product of elements that pass. So look for a power of $x$ that comes
+    back into $H$. Otherwise try the shifts by integers, and doubling.'
+  items:
+  - id: dev.grp.cosets.one-way-monoid.into-itself/when-one-inclusion-is-enough
+    marks: {purpose: when-one-inclusion-is-enough, capability: apply, about: [grp.order.conjugates-form-antichain], needs: [],
+      world: any, load: 3, belief: A subgroup generated by one element cannot shrink.}
+    form: choice
+    many: true
+    question: Let $H$ be a subgroup of $G$ and let $x$ be in $G$ with $xHx^{-1} \subseteq H$. Which further condition, by
+      itself, is enough to conclude that $xHx^{-1} = H$?
+    options:
+    - $x^{10} = e$
+    - $H$ is generated by one element.
+    - $x^{10}$ lies in $H$.
+    - $G$ is abelian.
+    - $H$ is infinite.
+    notes:
+    - ''
+    - The shifts by integers are generated by one shift.
+    - ''
+    - ''
+    - Try the shifts by integers and doubling.
+    answer:
+    - 0
+    - 2
+    - 3
+    explanation: If $x^{10} = e$, then $x^{-1} = x^9$ passes, as a product of elements that pass. If $x^{10}$ is an element
+      $h$ of $H$, then $x^{-1} = h^{-1}x^9$, and this passes too. If $G$ is abelian, then $xhx^{-1} = h$ for every $h$.
+      For the other two take the maps $t \mapsto 2^kt + b$ of the real line with an integer $k$ and a rational number $b$,
+      and $x(t) = 2t$. The shifts by integers are generated by the shift by $1$, and there are infinitely many of them.
+      Conjugation by $x$ carries them onto the shifts by even integers.
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/IntoItself.lean
+      declaration: Arche.Drills.Items.IntoItself.when_one_inclusion_is_enough
+      scope: To be written.
+- name: repair
+  title: Repair the test
+  show: 1
+  place: after generators with their inverses
+  note: '*What is missing?* Two generators passed, and nothing is known of their inverses. Ask of each condition whether
+    it brings the inverses back, or makes them superfluous.'
+  items:
+  - id: dev.grp.cosets.one-way-monoid.into-itself/what-repairs-the-test
+    marks: {purpose: repair-the-test, capability: apply, about: [grp.cosets.one-way-generators], needs: [], world: any,
+      load: 3, belief: 'If generators pass, everything passes.'}
+    form: choice
+    many: true
+    question: A group $G$ is generated by $t$ and $u$, and $H$ is a subgroup with $tHt^{-1} \subseteq H$ and $uHu^{-1} \subseteq
+      H$. Which further condition, by itself, is enough to conclude that $H$ is normal in $G$?
+    options:
+    - $H$ is finite.
+    - $H$ is abelian.
+    - $t^2 = u^2 = e$
+    - $tu = ut$
+    - $H$ is generated by one element.
+    notes:
+    - ''
+    - Look at the shifts by integers.
+    - ''
+    - ''
+    - Look at the shifts by integers.
+    answer:
+    - 0
+    - 2
+    - 3
+    explanation: If $H$ is finite, then $tHt^{-1}$ has as many elements as $H$, so the two are equal, and the same holds
+      for $u$. If $t^2 = u^2 = e$, each of the two is its own inverse. If $tu = ut$, then $G$ is abelian, and all its subgroups
+      are normal. For the other two let $t$ be the map $q \mapsto 2q$ and $u$ the map $q \mapsto q + 1$ of the real line,
+      let $G$ be the group that they generate, and let $H$ consist of the powers of $u$. Then $H$ is abelian and generated
+      by one element. But $t^{-1}ut$ is the shift by $\frac12$, which does not lie in $H$.
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/IntoItself.lean
+      declaration: Arche.Drills.Items.IntoItself.what_repairs_the_test
+      scope: To be written.

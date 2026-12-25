@@ -33,6 +33,10 @@ $d^{-1}h_md$ is the shift by $\frac m2$. So $H$ becomes the group of the shifts 
 
 This looks strange. Conjugation by $d$ matches the elements of $H$ one to one with those of $dHd^{-1}$, and it respects products. So the part is a perfect copy of the whole.
 
+:::write guess short | A guess
+What makes this possible? Could it happen in a finite group? Suppose that you have an example, with a subgroup $H$ and an element $x$ for which $xHx^{-1}$ lies in $H$ and does not fill it. What do you expect of $H$, and of $x$?
+:::
+
 ## A test that is not fair to inverses
 
 :::atom grp.cosets.one-way-test | Passing the test
@@ -44,8 +48,11 @@ So $d$ passes, and $d^{-1}$ does not.
 :::pause
 Which of the maps $x(t) = 2^kt + b$ pass for the shifts by integers?
 +++
-We have $x^{-1}(t) = 2^{-k}(t - b)$. So $x h_m x^{-1}$ sends $t$ to $2^k\left(2^{-k}(t - b) + m\right) + b = t + 2^km$. It is the shift by $2^km$, and the number $b$ does not matter. If $k \ge 0$, all these shifts lie in $H$. If $k < 0$, the shift by $2^k$ does not. So $x$ passes exactly when $k \ge 0$.
+We have $x^{-1}(t) = 2^{-k}(t - b)$. So $x h_m x^{-1}$ sends $t$ to $2^k\left(2^{-k}(t - b) + m\right) + b = t + 2^km$. It is the shift by $2^km$, and the number $b$ does not matter. If $k \ge 0$, all these shifts lie in $H$. If $k < 0$, the shift by $2^k$ does not. So $x$ passes exactly when [$k \ge 0$][^exponents].
 :::
+
+[^exponents]: ![exponents]
+  The exponents $k$. The maps with a dark or a light exponent pass. For the dark one, the inverse passes as well.
 
 If $x$ and $y$ pass, then $xy$ passes. In our example this is clear, since the exponents $k$ are added. It is so in every group. A set with an associative multiplication and an identity is called a *monoid*. Inverses are not required.
 
@@ -62,6 +69,8 @@ $M(H)$ need not contain the inverse of each of its elements. In the example abov
 :::
 
 This is why one must be careful with generators. If generators of $G$ pass, all their products pass. But an element of $G$ may need inverses of the generators too.
+
+::drills who-passes
 
 ## If both ways are open
 
@@ -90,6 +99,8 @@ What is the normaliser of the shifts by integers in our group?
 $x(t) = 2^kt + b$ and its inverse both pass exactly when $k \ge 0$ and $-k \ge 0$. So $k = 0$. The normaliser consists of the shifts $t \mapsto t + b$, where $b$ is any fraction whose denominator is a power of two.
 :::
 
+::drills there-and-back
+
 ## The same thing in cosets
 
 Normality can be said with cosets: $xH = Hx$ for all $x$. How does one say that $x$ passes?
@@ -111,6 +122,8 @@ So a left coset [can lie properly inside][^sides] a right coset of the same subg
 [^sides]: ![sides]
   The maps $t \mapsto 2t + c$ in the two cosets, one dot for each $c$.
 
+::drills sides
+
 ## When it cannot happen
 
 When does $xHx^{-1} \subseteq H$ force the two to be equal?
@@ -124,6 +137,14 @@ Let $H \le G$ and $x \in G$ with $xHx^{-1} \subseteq H$. If $H$ is finite, or if
 *If $H$ has finite index*, then $xHx^{-1}$ has the same index, for conjugation by $x$ carries the left cosets of $H$ to those of $xHx^{-1}$. As $xHx^{-1}$ lies in $H$, its index is $[G : H]$ times its index in $H$. As $[G : H]$ is finite, one may divide by it. So the index in $H$ is $1$.
 
 *If $x$ has finite order $n$*, use that products pass. $x$ and $e$ pass, so $x^{n-1}$ passes. And $x^{n-1} = x^{-1}$. So both $x$ and its inverse pass.
+
+The first two proofs count, once elements and once cosets. The third does not count. It finds the inverse among the products.
+
+:::recall guess
+Three ways to be safe. So in an example $H$ is infinite and has infinite index, and $x$ has infinite order.
+:::
+
+::drills safe
 
 :::atom grp.order.false-conjugate-inside-is-equal | Without an assumption
 *"If $xHx^{-1} \subseteq H$, then $xHx^{-1} = H$."*
@@ -154,11 +175,31 @@ Let $t$ be in $T$. Then $t$ and $t^{-1}$ pass, so $tHt^{-1} = H$, and $t$ lies i
 
 If someone has tested only the generators and not their inverses, look for one of the three assumptions: $H$ finite, or of finite index, or each generator of finite order. If one of them holds, nothing is missing.
 
+::drills repair
+
 ## What to take with you
 
 - From $xHx^{-1} \subseteq H$ one may not conclude that the two are equal. One may if $H$ is finite, or has finite index, or if $x$ has finite order.
 - The elements that pass a test may be closed under products and still not contain their inverses. Then they form only a monoid. Its units form a group.
 - To repair a test on generators, add the inverses of the generators.
+
+:::write whole-proof proof | A proof from memory
+Let $H$ be a subgroup of a group $G$. Say that $x$ in $G$ passes if $xHx^{-1} \subseteq H$.
+
+(a) Prove that $xy$ passes if $x$ and $y$ do.
+
+(b) Prove that $xHx^{-1} = H$ holds exactly when $x$ and $x^{-1}$ both pass.
+
+(c) Let $T$ generate $G$, let it contain the inverse of each of its elements, and let every $t$ in $T$ pass. Prove that $H$ is normal in $G$.
++++ hint
+For (b) conjugate the inclusion for $x^{-1}$ by $x$. For (c) every element of $G$ is a product of elements of $T$.
++++
+(a) We have $(xy)H(xy)^{-1} = x(yHy^{-1})x^{-1} \subseteq xHx^{-1} \subseteq H$.
+
+(b) Let both pass. Then $x^{-1}Hx \subseteq H$. Conjugate by $x$, and get $H \subseteq xHx^{-1}$. With $xHx^{-1} \subseteq H$ this gives equality. Conversely let $xHx^{-1} = H$. Then $x$ passes. Conjugate the equation by $x^{-1}$, and get $H = x^{-1}Hx$. So $x^{-1}$ passes too.
+
+(c) Every element of $G$ is a product of elements of $T$ and their inverses. These inverses lie in $T$ as well. So every element of $G$ is $e$ or a product of elements that pass, and by (a) it passes. So $xHx^{-1} \subseteq H$ for all $x$ in $G$, and $H$ is normal.
+:::
 
 ## Problems
 

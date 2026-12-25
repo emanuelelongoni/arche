@@ -243,7 +243,7 @@ They are ordered by inclusion. Any two have a largest subgroup inside both, thei
    - *Needs* [How large is a product of two subgroups?](#fibres): The size of a product of two subgroups.
    - *Needs* [One theorem, two uses: abelian groups and operators](rings.md#pid-modules): A finitely generated abelian group that is not cyclic has a quotient $C_p \times C_p$.
    - *Needs* [What does a set of elements generate?](#subgroups): What commutes with the generators commutes with everything they generate.
-   - *Leads to* [Which pictures are forbidden?](algebra.md#lattices): In every lattice such laws can be read from small pictures that must not occur.
+   - *Leads to* [Which pictures are forbidden?](algebra.md#lattices): Whether a lattice obeys this law can be read from two small pictures that must not occur in it.
    - *For the writer:* The proof first puts two intersections into the centraliser of $a$. Say there that the elements which commute with $a$ form a subgroup.
 6. **Which families of subgroups are closed under intersection and join?** *(tangent)* **Exists:** `dev.grp.order.normal-subgroup-lattice.which-survive`. 4 atoms.
    - *Answer:* The normal subgroups are, for any number of them, and so are the subgroups that a given set of automorphisms carries onto themselves. The subgroups of finite index are for finitely many at a time, at least one. Finite subgroups and abelian ones survive intersection but not the join: two of them can generate a group that is infinite, or not abelian.

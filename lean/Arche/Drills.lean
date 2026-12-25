@@ -108,6 +108,9 @@ import Arche.Drills.Items.DividingOut
 import Arche.Drills.Items.ComplementTransversal
 import Arche.Drills.Items.HomomorphicSection
 import Arche.Drills.Items.ConjugationTwist
+import Arche.Drills.Items.WhichMaps
+import Arche.Drills.Items.TwoTranslations
+import Arche.Drills.Items.PiecesOfActions
 import Arche.Drills.Items.FullPower
 import Arche.Drills.Items.ConjugateAndCounted
 import Arche.Drills.Items.ProductOfSylows
@@ -125,6 +128,11 @@ import Arche.Drills.Items.CentreAndClasses
 import Arche.Drills.Items.WhichN
 import Arche.Drills.Items.WhichRemaindersOccur
 import Arche.Drills.Items.OneElement
+import Arche.Drills.Items.WhatElseIsZero
+import Arche.Drills.Items.MapsOut
+import Arche.Drills.Items.PolynomialRing
+import Arche.Drills.Items.AdjoinRoot
+import Arche.Drills.Items.UnitsCarried
 import Arche.Drills.Items.OnePrimeEach
 import Arche.Drills.Items.LeftAlone
 import Arche.Drills.Items.WhichRules

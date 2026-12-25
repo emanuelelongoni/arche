@@ -1690,58 +1690,61 @@ html[data-begun] .front:has(.front__day) :is(.welcome, .hello) {
 .yours .yours__go {
   margin-top: 8px;
 }
-.yours__way > p {
-  color: var(--ink);
-}
-.yours__way ul {
-  margin-bottom: 20px;
-}
-.yours__way ul li {
-  flex: none;
-  padding: 7px 0 7px 26px;
-}
-.yours__next--new {
+.yours__next[data-alone] {
   grid-column: 1 / -1;
   max-width: 36em;
 }
-.yours__way > p small {
-  display: block;
+.yours__way h3 {
+  margin: 0;
+  font: italic 26px var(--font-display);
+  line-height: 1.25;
 }
-.yours__way ol {
-  display: flex;
-  margin: 26px 0 0;
+.yours__way h3 small {
+  display: block;
+  margin-bottom: 4px;
+  font-family: var(--font-body);
+  font-weight: 400;
+}
+.yours__way :is(ol, ul) {
+  margin: 20px 0;
   padding: 0;
   list-style: none;
 }
+/* A line from top to bottom, since the name of a station is often a whole question. */
 .yours__way ol li {
   --dot: 15px;
   position: relative;
-  flex: 1 1 0;
-  min-width: 0;
-  padding: 40px 12px 0 0;
-  font-size: 17px;
-  line-height: 1.25;
+  min-height: 46px;
+  padding: 0 0 18px 42px;
+  line-height: 1.35;
+}
+.yours__way ol li:last-child {
+  min-height: 0;
+  padding-bottom: 0;
 }
 .yours__way ol li::before {
   content: "";
   position: absolute;
-  top: 13px;
-  left: 0;
-  width: 100%;
-  border-top: 1.5px solid var(--rule-strong);
+  top: 12px;
+  left: 12px;
+  height: 100%;
+  border-left: 1.5px solid var(--rule-strong);
 }
 .yours__way li[data-state="behind"]::before {
-  border-top: 3px solid var(--canopy);
-  top: 12px;
+  border-left: 3px solid var(--canopy);
+}
+.yours__way li[data-gap]::before {
+  border-left-style: dotted;
+  border-left-width: 3px;
 }
 .yours__way ol li:last-child::before {
   display: none;
 }
-.yours__way li::after {
+.yours__way ol li::after {
   content: "";
   position: absolute;
-  top: calc(14px - var(--dot) / 2);
-  left: 0;
+  top: calc(12px - var(--dot) / 2);
+  left: calc(13px - var(--dot) / 2);
   width: var(--dot);
   height: var(--dot);
   box-sizing: border-box;
@@ -1753,54 +1756,55 @@ html[data-begun] .front:has(.front__day) :is(.welcome, .hello) {
   border-color: var(--canopy);
   background: var(--canopy);
 }
-.yours__way li[data-state="now"] {
+.yours__way li:is([data-state="now"], [data-goal]) {
   --dot: 26px;
-}
-.yours__way li[data-state="now"]::after {
-  border: 4px solid var(--canopy);
 }
 .yours__way li[data-goal]::after {
   border-color: var(--fruit);
   background: var(--fruit);
 }
-.yours__way li a {
+.yours__way li[data-state="now"]::after {
+  border: 4px solid var(--canopy);
+}
+.yours__way li > a {
   color: var(--ink-3);
   text-decoration: none;
 }
-.yours__way li:is([data-state="now"], [data-goal]) a {
+.yours__way li:is([data-state="now"], [data-goal]) > a {
   color: var(--ink);
 }
-.yours__way li a:hover {
+.yours__way li > a:hover {
   text-decoration: underline;
+}
+.yours__way li > p {
+  margin: 4px 0 0;
+  max-width: 34em;
+  font-size: 16px;
 }
 .yours__way li small {
   display: block;
 }
+.yours__way ul li {
+  padding: 12px 0;
+  border-top: var(--hairline) solid var(--rule-strong);
+}
+.yours__way ul button {
+  padding: 0;
+  border: 0;
+  background: none;
+  font: italic 21px / 1.3 var(--font-display);
+  color: var(--ink);
+  text-align: left;
+  cursor: pointer;
+}
+.yours__way ul button:hover {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
+}
 @media (max-width: 900px) {
   .yours__day {
     grid-template-columns: minmax(0, 1fr);
-  }
-  .yours__way ol {
-    display: block;
-  }
-  .yours__way ol li {
-    min-height: 46px;
-    padding: 3px 0 0 42px;
-  }
-  .yours__way li::before,
-  .yours__way li[data-state="behind"]::before {
-    top: 14px;
-    left: 12px;
-    width: 0;
-    height: 100%;
-    border-top: 0;
-    border-left: 1.5px solid var(--rule-strong);
-  }
-  .yours__way li[data-state="behind"]::before {
-    border-left: 3px solid var(--canopy);
-  }
-  .yours__way li::after {
-    left: calc(13px - var(--dot) / 2);
   }
 }
 .library p a + a {

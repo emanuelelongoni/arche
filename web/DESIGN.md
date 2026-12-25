@@ -16,6 +16,7 @@ What `web/` looks like and why. Written before the code, and corrected where bui
 | `/plan`, `/plan/<tree>` | The whole plan: every subject with its treatises and inquiries, designed or only outlined, the ideas that run through several subjects, and the seven questions. |
 | `/library/<subject>` | What the library has of a subject, in the order of chapters; a page for each chapter. Only ring theory has one. |
 | `/next` | What to do now, for 15, 30 or 60 minutes: what comes back, how to go on, a step deeper or across. Assessments of each subject, and where one is. |
+| `/next/path` | Where one wants to go: four goals proposed, one's own words, or the whole list. Then the path in at most nine stations, and three ways to compare. |
 | `/find` | The whole library: by name, by another name, by a formula or by a question. The crown holds what the plan has thought about; this and the next are the ways to the rest. |
 | `/library` | All subjects, each with its families, which are the clusters of the catalogue. |
 | `/family/<cluster>` | One family: its definitions and statements, each after what it needs, then its examples, false claims and exercises, folded. |
@@ -44,7 +45,7 @@ The picture of the day is the same for both. Below it the page answers a differe
 - **Who has begun.** Somebody with an account signed in, who has said something at `/next` or answered a question, or who has read three pages in this browser (`begun` in `lib/study/trail.ts`). Signing in alone does not divide the two, since everything works without it. A line in the head of the page decides before anything is drawn (`FIRST_LOOK`), so nothing jumps.
 - **A visitor sees the present**, not a promise (`components/Welcome.tsx`). One sentence on what this is and what the name means; then what can be used today, each shown by the thing itself: a question to answer on the spot, one theorem with its proofs side by side, what finds out where one stands, the desk. Subjects still to come have half a sentence. The numbers are counted at each build (`lib/welcome.ts`) and never written by hand. The page says that the texts are drafts. No praise from others, no pictures of people, no request to sign up before something has been read.
 - **Somebody who has begun** sees no advertisement (`components/days/Yours.tsx`): where they were reading, one next step with its reason and its time, and the way to what they chose, as a line of stations that ends in a golden fruit. The step is the one that `/next` proposes, never another. The picture is lower on a large screen, so that the step is seen without scrolling. Whoever has not said what they want is asked that, once, in this place.
-- **The way** comes from `lib/study/stations.ts`, at most seven stations. It is a stand-in until the engine of `/next` gives a whole path by goal and background.
+- **The way** is the path of `/next/path` (`lib/study/path.ts`), drawn from top to bottom, since the name of a station is often a whole question. Of its stations the front page shows the last one behind, where one is with its reason, the next two and the goal (`lib/study/near.ts`). Without a goal three are offered here, and one press chooses.
 - The choice of what Archē opens with (above, "Focus") is offered from the first page read.
 
 ## The crown

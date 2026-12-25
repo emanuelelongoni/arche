@@ -36,3 +36,14 @@ test("somebody who studies here has their next step and their way, and no advert
   await page.setViewportSize({ width: 390, height: 844 });
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(390);
 });
+test("without a goal some are offered, and one press lays the way there", async ({ page }) => {
+  await page.goto("/about");
+  await page.evaluate(() => localStorage.setItem("arche-next", JSON.stringify({ v: 1, far: { groups: 0.3 }, focus: ["groups"], began: 1, ended: 2 })));
+  await page.goto("/");
+  const way = page.getByRole("navigation", { name: "Your way" });
+  await expect(way.getByRole("button")).toHaveCount(3);
+  await way.getByRole("button").first().click();
+  await expect(way.locator("[data-goal]")).toHaveCount(1);
+  await page.reload();
+  await expect(way.locator("[data-goal]")).toHaveCount(1);
+});

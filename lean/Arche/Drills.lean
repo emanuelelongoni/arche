@@ -82,6 +82,7 @@ import Arche.Drills.Items.SameFactor
 import Arche.Drills.Items.SameSize
 import Arche.Drills.Items.SeventySevenYears
 import Arche.Drills.Items.SixteenMatrices
+import Arche.Drills.Items.SquareRoots
 import Arche.Drills.Items.StickAndTable
 import Arche.Drills.Items.TablesForAdding
 import Arche.Drills.Items.TenTimes

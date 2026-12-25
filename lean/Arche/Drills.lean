@@ -259,6 +259,7 @@ import Arche.Drills.Items.WhatOrdinaryIntegersKnow
 import Arche.Drills.Items.SequencesSee
 import Arche.Drills.Items.CloseEnough
 import Arche.Drills.Items.TheCar
+import Arche.Drills.Items.SixPromises
 import Arche.Drills.Items.ManyEarlyStages
 import Arche.Drills.Items.NoFirstTerm
 import Arche.Drills.Items.BoatInThePainting

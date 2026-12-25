@@ -165,3 +165,108 @@ XX = (128, 22)
 AA, BB = (48, 112), (208, 112)
 write("matched", 150, dot("a", *XX), dot("a", *AA), dot("a", *BB), T(128, 13, it("X"), size=14), T(30, 117, it("A")), T(226, 117, it("B")),
       arrow(XX, AA, 10), arrow(XX, BB, 10), T(76, 62, it("u")), T(180, 62, it("v")), bow(AA, BB, 14, 10, "x"), bow(BB, AA, 14, 10, "x"), T(128, 92, it("f")), T(130, 140, it("f") + '<tspan dy="-5" font-size="11">−1</tspan>'))
+
+# ------------------------------------------------ Can one see without elements that a map is injective?
+reading("dev.cat.cancel.iso-criteria.what-decides")
+
+parts = []
+for m in range(1, 6):
+    for n in range(1, 7):
+        x, y = 24 + (n - 1) * 41, 22 + (m - 1) * 28
+        if math.gcd(m, n) == 1:
+            if n == 1:
+                parts += [box(x - 13, y - 13, 26, 26, "wash", 13), T(x, y + 5, m)]
+            else:
+                parts.append(T(x, y + 5, f"{m}/{n}", size=13))
+write("decide", 150, parts)
+
+
+def pair(p, q, c="l"):
+    return [bow(p, q, 12, 12, c), bow(p, q, -12, 12, c)]
+
+
+X0, A0, B0 = (36, 40), (128, 40), (220, 40)
+write("fork", 74, [dot("a", *p) for p in (X0, A0, B0)], pair(X0, A0), arrow(A0, B0, 12), T(20, 45, it("X")), T(128, 64, it("A")), T(236, 45, it("B")),
+      T(82, 18, it("u")), T(82, 70, it("v")), T(174, 32, it("f")))
+write("mirror", 178, [dot("a", *p) for p in (X0, A0, B0)], pair(X0, A0), arrow(A0, B0, 12), T(20, 45, it("X")), T(128, 64, it("A")), T(236, 45, it("B")),
+      T(82, 18, it("u")), T(82, 70, it("v")), T(174, 32, it("f")), line("h", (8, 90), (248, 90), dashed=True),
+      [dot("a", x, 136) for x in (36, 128, 220)], pair((128, 136), (36, 136)), arrow((220, 136), (128, 136), 12), T(20, 141, it("X")), T(128, 160, it("A")), T(236, 141, it("B")),
+      T(82, 114, it("u") + "*"), T(82, 166, it("v") + "*"), T(174, 128, it("f") + "*"))
+
+LEFT = [(40, y) for y in (34, 70, 106)]
+RIGHT = [(128, y) for y in (24, 58, 92, 126)]
+parts = [dot("a", *p) for p in LEFT] + [arrow(a, b, 9) for a, b in zip(LEFT, (RIGHT[0], RIGHT[1], RIGHT[1]))]
+parts += [dot("b", *p, 6) for p in RIGHT[:2]] + [dot("c", *p, 6) for p in RIGHT[2:]]
+parts += [box(110, 6, 36, 138), T(40, 150, it("A")), T(162, 80, it("B")), dot("b", 196, 50, 6), T(208, 55, "blue", an="start", size=13), dot("c", 196, 104, 6), T(208, 109, "gold", an="start", size=13)]
+write("paint", 158, parts)
+
+# ------------------------------------------------ Do all the maps into a thing together determine it?
+reading("dev.cat.maps.known-by-maps.ask-the-identity")
+
+# Each group with eight elements as its elements and squares, computed.
+import itertools
+
+
+def product(*sizes):
+    els = list(itertools.product(*[range(n) for n in sizes]))
+    return els, lambda a, b: tuple((x + y) % n for x, y, n in zip(a, b, sizes))
+
+
+def two_step(square):
+    """Pairs (i, j) for r^i s^j with r^4 = 1, s r = r^-1 s and s^2 = r^square."""
+    els = [(i, j) for i in range(4) for j in range(2)]
+    return els, lambda a, b: ((a[0] + (-b[0] if a[1] else b[0]) + (square if a[1] and b[1] else 0)) % 4, (a[1] + b[1]) % 2)
+
+
+GROUPS = (("cyclic", product(8)), ("4 times 2", product(4, 2)), ("2 times 2 times 2", product(2, 2, 2)), ("square", two_step(0)), ("quaternions", two_step(2)))
+parts = []
+for row, (name, (els, mul)) in enumerate(GROUPS):
+    y = 20 + 27 * row
+    one = next(e for e in els if all(mul(e, x) == x for x in els))
+    good = sum(mul(x, x) == one for x in els)
+    parts.append(T(112, y + 5, name, an="end", size=13))
+    parts += [dot("a" if k < good else "c", 128 + 13 * k, y, 4.5) for k in range(8)]
+    parts.append(T(244, y + 5, good))
+write("five", 142, parts)
+
+YY, XW, AW = (30, 106), (128, 106), (128, 30)
+write("walk", 136, dot("a", *YY), dot("a", *XW), dot("a", *AW), arrow(YY, XW), arrow(XW, AW), arrow(YY, AW, c="x"), T(14, 111, it("Y")), T(146, 111, it("X")), T(146, 34, it("A")),
+      T(79, 124, it("h")), T(138, 74, it("x"), an="start"), T(66, 60, it("x") + " ∘ " + it("h"), an="end"))
+
+AL, BL = (64, 72), (196, 72)
+parts = [arrow((64 + 44 * math.cos(math.radians(t)), 72 - 44 * math.sin(math.radians(t))), AL, 0, "h", end=9) for t in (150, 195, 240, 285)]
+parts += [arrow((196 + 44 * math.cos(math.radians(t)), 72 - 44 * math.sin(math.radians(t))), BL, 0, "h", end=9) for t in (30, 345, 300, 255)]
+parts += [dot("a", *AL), dot("a", *BL), loop(*AL, 90, 30, "x"), arrow(AL, BL, 10, "x"), T(64, 38, "1" + it("A"), size=13), T(130, 64, it("j")), T(82, 94, it("A")), T(180, 94, it("B")), T(14, 58, it("x")), T(250, 44, it("j") + "∘" + it("x"), size=12, an="end")]
+write("list", 128, parts)
+
+AF, BF = (74, 56), (182, 56)
+write("four", 112, dot("a", *AF), dot("a", *BF), loop(*AF, 180, 34), loop(*BF, 0, 34), bow(AF, BF, 18, 10), bow(BF, AF, 18, 10), T(74, 84, it("A")), T(182, 84, it("B")), T(128, 34, it("s")), T(128, 88, it("s")), T(18, 61, "1" + it("A"), size=13), T(238, 61, "1" + it("B"), size=13))
+
+# ------------------------------------------------ What is a group, seen from further away?
+reading("dev.cat.maps.isomorphisms-torsor.which-does-nothing")
+
+parts = []
+for k, places in enumerate(itertools.permutations(range(3))):
+    x0, y0 = 24 + 84 * (k % 3), 16 + 74 * (k // 3)
+    parts += [arrow((x0 + 20 * i, y0), (x0 + 20 * j, y0 + 42), 7) for i, j in enumerate(places)]
+    parts += [dot("a", x0 + 20 * i, y0, 4) for i in range(3)] + [dot("c", x0 + 20 * i, y0 + 42, 4) for i in range(3)]
+write("six", 148, parts)
+
+# The cells of the frame one after the other round the ring, and the tiles in them; 0 is the empty cell.
+RING = ((0, 0), (1, 0), (1, 1), (0, 1))
+tiles, parts = [0, 1, 2, 3], []
+for k in range(5):
+    x0 = 6 + 51 * k
+    for (cx, cy), t in zip(RING, tiles):
+        x, y = x0 + 20 * cx, 10 + 20 * cy
+        parts.append(box(x, y, 20, 20, "h", 2))
+        if t:
+            parts += [box(x + 1.5, y + 1.5, 17, 17, "wash", 2), T(x + 10, y + 15, t, size=13)]
+    e = k % 4
+    tiles[e], tiles[(e + 1) % 4] = tiles[(e + 1) % 4], 0
+write("frame", 60, parts)
+
+CORNERS = [(128 + 62 * math.cos(math.radians(t)), 88 - 62 * math.sin(math.radians(t))) for t in (90, 210, 330)]
+parts = [dot("a", *p) for p in CORNERS] + [loop(*p, t, 26) for p, t in zip(CORNERS, (90, 210, 330))]
+parts += [bow(p, q, 13, 12) for p in CORNERS for q in CORNERS if p != q]
+write("eighteen", 160, parts)

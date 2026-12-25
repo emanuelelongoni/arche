@@ -1,0 +1,84 @@
+# The mathematics that the reading states in its own prose and that no atom holds, with its certificates (R16).
+- id: m1
+  place: The opening
+  claim: If F is a function from the positive rational numbers to the integers with F(xy) = F(x) + F(y), then F(m/n) = F(m)
+    - F(n) for all positive integers m, n; two such functions that agree at the positive integers are equal. If F(2) = 1
+    and F(3) = 5, then F(3/4) = 3. There is such a function with F(2) = 1 and F(3) = 5.
+  lean:
+    path: lean/Arche/Developments/WhatDecides/Claim1.lean
+    declaration: Arche.Developments.WhatDecides.Claim1.certificate
+    scope: The whole claim, for all functions from the positive rational numbers to the integers with F(xy) = F(x) + F(y).
+      The function with F(2) = 1 and F(3) = 5 is built from the exponents of 2 and 3.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m2
+  place: '"What is still missing for an isomorphism?"'
+  claim: In the category of monoids the inclusion i of the positive integers in the positive rational numbers (both with
+    multiplication) is monic and epic, and there is neither a homomorphism r with r o i = 1 nor a homomorphism s with i
+    o s = 1.
+  lean:
+    path: lean/Arche/Developments/WhatDecides/Claim2.lean
+    declaration: Arche.Developments.WhatDecides.Claim2.certificate
+    scope: The whole claim in the category of monoids. That the inclusion is monic and epic is also proved for test monoids
+      in any universe.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m3
+  place: The answer to "The even numbers"
+  claim: 'The inclusion of the even integers in the integers is monic in the category of groups. No homomorphism r from
+    the integers to the even integers satisfies r o i = 1. It is not epic: the homomorphism to {1,-1} that sends all integers
+    to 1 and the one that sends n to (-1)^n agree on the even integers and differ.'
+  lean:
+    path: lean/Arche/Developments/WhatDecides/Claim3.lean
+    declaration: Arche.Developments.WhatDecides.Claim3.certificate
+    scope: The whole claim in the category of groups, written with +, so that {1,-1} with multiplication appears as its
+      additive copy. Monic is also proved for test groups in any universe. The two homomorphisms are the ones of the text.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m4
+  place: The answer to "The fractions among the real numbers"
+  claim: 'Two continuous maps from the real numbers to a metric space that agree at all rational numbers are equal, so the
+    inclusion of the rational numbers is epic in the category of metric spaces and continuous maps. In the category of all
+    topological spaces and continuous maps it is not epic: every map to the space with two points whose only open sets are
+    the empty set and the whole is continuous.'
+  lean:
+    path: lean/Arche/Developments/WhatDecides/Claim4.lean
+    declaration: Arche.Developments.WhatDecides.Claim4.certificate
+    scope: The whole claim. Maps to every metric space are covered, with the argument by sequences of the text, and the
+      inclusion is epic in the category of metric spaces (of the lowest universe, that of the real numbers) and continuous
+      maps. In the category of topological spaces it is not epic, by the two paintings of the text, and every map from every
+      space to the space with two points is continuous.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m5
+  place: The margin note on groups
+  claim: Let K be a subgroup of a group H, X the set of left cosets of K with one more point, l(y) the permutation of X
+    that sends xK to yxK and fixes the extra point, and m(y) = t l(y) t^{-1}, where t exchanges the extra point and the
+    coset K. Then l and m are homomorphisms from H to the permutations of X, and l(y) = m(y) if and only if y lies in K.
+  lean:
+    path: lean/Arche/Developments/WhatDecides/Claim5.lean
+    declaration: Arche.Developments.WhatDecides.Claim5.certificate
+    scope: The whole claim, for every group H and every subgroup K, normal or not, finite or not. The values of l and of
+      the exchange t are stated on all points, and m is t l t^{-1}.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer

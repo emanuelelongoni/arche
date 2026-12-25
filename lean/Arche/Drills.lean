@@ -304,3 +304,6 @@ import Arche.Drills.Items.FreeRides
 import Arche.Drills.Items.ImpossibleBrooch
 import Arche.Drills.Items.OverTheEdge
 import Arche.Drills.Items.ThreePentagons
+import Arche.Drills.Items.WhatDecides
+import Arche.Drills.Items.AskTheIdentity
+import Arche.Drills.Items.WhichDoesNothing

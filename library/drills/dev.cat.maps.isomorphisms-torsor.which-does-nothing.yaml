@@ -1,0 +1,197 @@
+owner: dev.cat.maps.isomorphisms-torsor.which-does-nothing
+piles:
+- name: matchings
+  title: How many ways to match?
+  show: 2
+  place: after "no isomorphism is preferred"
+  note: '*First ask whether there is one.* If there is none, you are done. If there is one, count the symmetries of the
+    side that you know better.'
+  items:
+  - id: dev.cat.maps.isomorphisms-torsor.which-does-nothing/count-matchings
+    marks: {purpose: one-gives-all, capability: apply, about: [cat.maps.isomorphisms-torsor], needs: [], world: groups and
+        orders, load: 2, belief: Between isomorphic things there is one isomorphism.}
+    form: numbers
+    question: Write $C_n$ for a cyclic group with $n$ elements. In each line count the isomorphisms from the first thing
+      to the second.
+    rows:
+    - Two groups $C_5$ and $C_5$, with isomorphisms of groups
+    - Two groups $C_2 \times C_2$ and $C_2 \times C_2$
+    - The groups $C_4$ and $C_2 \times C_2$
+    - The divisors of $6$ and the divisors of $10$, with maps that respect divisibility
+    answer:
+    - 4
+    - 6
+    - 0
+    - 2
+    explanation: If there is one isomorphism, there are as many as symmetries of the first thing. A symmetry of $C_5$ sends
+      a generator to one of $4$ generators. A symmetry of $C_2 \times C_2$ permutes the three elements that are not neutral,
+      and all $6$ permutations respect products. In $C_4$ some element has order $4$, in $C_2 \times C_2$ none. The divisors
+      of $6$ and of $10$ are $1, 2, 3, 6$ and $1, 2, 5, 10$. Here $1$ goes to $1$ and $6$ to $10$, and the two primes can
+      go to the two primes in $2$ ways.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/WhichDoesNothing.lean
+      declaration: Arche.Drills.Items.WhichDoesNothing.count_matchings
+      scope: 'For all cyclic groups with 5, 2 and 4 elements, and for the two lists of divisors with divisibility respected
+        in both directions, the numbers are 4, 6, 0 and 2. Also the reasons: in every category, if there is one isomorphism
+        from A to B, there are as many as symmetries of A; a cyclic group with 5 elements has 4 generators; each permutation
+        of C2 x C2 that keeps the neutral element respects products; and C4 has an element of order 4, C2 x C2 has none.'
+  - id: dev.cat.maps.isomorphisms-torsor.which-does-nothing/which-exchange
+    marks: {purpose: carry-a-symmetry-over, capability: apply, about: [cat.maps.isomorphisms-torsor], needs: [], world: cups
+        and saucers, load: 2, belief: Exchanging the first two cups is the same as exchanging the first two saucers.}
+    form: choice
+    question: A map $j$ puts three cups $a, b, c$ on three saucers $1, 2, 3$, namely $j(a) = 2$, $j(b) = 3$ and $j(c) =
+      1$. Let $s$ exchange $a$ and $b$. Which exchange $t$ of two saucers satisfies $t \circ j = j \circ s$?
+    options:
+    - Exchange $1$ and $2$
+    - Exchange $1$ and $3$
+    - Exchange $2$ and $3$
+    - No exchange of two saucers
+    notes:
+    - Where does $j$ put $a$ and $b$?
+    - Which cup does $j$ put on $1$?
+    - ''
+    - Compute $j \circ s$ for each cup.
+    answer: 2
+    explanation: The map $j \circ s$ puts $a$ on $3$, $b$ on $2$ and $c$ on $1$. From $t \circ j = j \circ s$ one gets $t
+      = j \circ s \circ j^{-1}$, and this exchanges $j(a) = 2$ and $j(b) = 3$. The exchange of $1$ and $2$ would be right
+      if $j$ put $a$ and $b$ on $1$ and $2$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/WhichDoesNothing.lean
+      declaration: Arche.Drills.Items.WhichDoesNothing.which_exchange
+      scope: For the cups as they stand, the exchange of the saucers 2 and 3 gives the same result, and the other two exchanges
+        do not, so the last option is wrong too. For every way j to put the three cups on the three saucers, exactly the
+        exchange of j(a) and j(b) does it, and this is j s j^{-1}. The question is asked for the map j of the text.
+- name: one-object
+  title: Can every arrow be undone?
+  show: 1
+  place: after "if and only if every arrow is an isomorphism"
+  note: '*Look for the neutral element first.* Then ask of each arrow whether some arrow, composed with it on either side,
+    gives the neutral one. One arrow that cannot be undone is enough to say no.'
+  items:
+  - id: dev.cat.maps.isomorphisms-torsor.which-does-nothing/which-are-groups
+    marks: {purpose: groups-as-categories, capability: apply, about: [cat.group.invertible], needs: [], world: one object,
+      load: 2, belief: A category with one object is a group.}
+    form: choice
+    many: true
+    question: Each line gives the arrows of a category with a single object, and the composition. In which of these categories
+      is every arrow an isomorphism?
+    options:
+    - The integers, with addition
+    - The integers, with multiplication
+    - All maps from $\{1, 2\}$ to itself, one after the other
+    - The fractions other than $0$, with multiplication
+    - The subsets of a set $S$, where $U \circ V$ consists of what lies in exactly one of $U$ and $V$
+    notes:
+    - ''
+    - What undoes $2$?
+    - Can every such map be undone?
+    - ''
+    - ''
+    answer:
+    - 0
+    - 3
+    - 4
+    explanation: Integers are undone by their negatives, fractions other than $0$ by their reciprocals. For whole numbers
+      with multiplication nothing undoes $2$. Among the maps from $\{1, 2\}$ to itself nothing undoes one that sends both
+      numbers to $1$. For subsets of $S$ the empty set is neutral, and each subset undoes itself.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/WhichDoesNothing.lean
+      declaration: Arche.Drills.Items.WhichDoesNothing.which_are_groups
+      scope: 'In the category with a single object and the given composition every arrow is an isomorphism for options 0,
+        3 and 4, the last for every set S, and not for options 1 and 2. Also the reasons of the explanation: negatives,
+        reciprocals, nothing undoes 2, nothing undoes the map that sends both numbers to 1, and each subset undoes itself.'
+- name: puzzle
+  title: Which orders can be reached?
+  show: 1
+  place: after "belongs to that group"
+  note: '*Follow the empty cell.* Every step can be undone, and a step followed by the step back can be left out. What is
+    left of a long way?'
+  items:
+  - id: dev.cat.maps.isomorphisms-torsor.which-does-nothing/ring-of-five
+    marks: {purpose: count-from-one-object, capability: apply, about: [cat.maps.groupoid], needs: [], world: sliding tiles,
+      load: 3, belief: All arrangements of the tiles can be reached.}
+    form: numbers
+    question: Five cells form a ring, with four tiles $1, 2, 3, 4$ in them. One cell is empty. In one move a tile next to
+      the empty cell slides into it. An arrangement says which tile lies in which cell. Count.
+    rows:
+    - How many moves in the same direction bring the empty cell back for the first time?
+    - How many arrangements with the empty cell in its first place can be reached?
+    - How many arrangements can be reached in all?
+    - How many moves in the same direction bring everything back for the first time?
+    answer:
+    - 5
+    - 4
+    - 20
+    - 20
+    explanation: With each move the empty cell goes one place on. After $5$ moves in the same direction it is back. Three
+      tiles have gone one cell on, and the one that was moved first and last has gone two. So the four tiles have changed
+      places in a circle. After $4$ rounds, that is $20$ moves, all are home. So there are $4$ arrangements for one place
+      of the empty cell, and $5 \cdot 4 = 20$ in all.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/WhichDoesNothing.lean
+      declaration: Arche.Drills.Items.WhichDoesNothing.ring_of_five
+      scope: 'The moves themselves are modelled: a tile next to the empty cell slides into it and nothing else changes.
+        From every arrangement, and in both directions, the empty cell is back for the first time after 5 moves and everything
+        after 20; 4 arrangements with the empty cell in its first place can be reached, 20 in all. Also, after 5 moves the
+        tile that was moved first has gone two cells on and the three others one.'
+- name: orbits
+  title: How many arrows?
+  show: 1
+  place: after "k\,G_x\,k^{-1}"
+  note: '*Count in two ways.* All arrows together are easy to count. For the arrows from one point to another ask first
+    whether there is any.'
+  items:
+  - id: dev.cat.maps.isomorphisms-torsor.which-does-nothing/square-and-centre
+    marks: {purpose: action-as-groupoid, capability: apply, about: [cat.maps.action-groupoid], needs: [], world: a square,
+      load: 2, belief: There are as many arrows as elements of the group.}
+    form: numbers
+    question: The four rotations of a square, by $0$, $90$, $180$ and $270$ degrees, move its corners and its centre. Take
+      these five points as objects, and for each rotation $g$ and each point $x$ one arrow from $x$ to $g \cdot x$. How
+      many arrows are there?
+    rows:
+    - In all
+    - From one corner to the next one
+    - From the centre to itself
+    - From the centre to a corner
+    answer:
+    - 20
+    - 1
+    - 4
+    - 0
+    explanation: There is one arrow for each of the $4$ rotations and each of the $5$ points. Exactly one rotation carries
+      a given corner to a given corner. All four leave the centre where it is, and none carries it to a corner. This gives
+      $16$ arrows between corners and $4$ at the centre, together $20$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/WhichDoesNothing.lean
+      declaration: Arche.Drills.Items.WhichDoesNothing.square_and_centre
+      scope: For the four rotations acting on the four corners and the centre, checked against the rotation by 90 degrees
+        in coordinates, the action groupoid has 20 arrows, one from each corner to the next and to every other corner, 4
+        from the centre to itself and none from the centre to a corner. There are 16 arrows between corners.
+- name: symmetries
+  title: Do the symmetries decide?
+  show: 1
+  place: after "and choose them equal"
+  note: '*Do you want to prove or to refute?* To refute a claim one example is enough. To prove it one needs a reason that
+    covers every case.'
+  items:
+  - id: dev.cat.maps.isomorphisms-torsor.which-does-nothing/smallest-sets
+    marks: {purpose: symmetries-do-not-decide, capability: apply, about: [cat.maps.false-symmetries], needs: [], world: finite
+        sets, load: 2, belief: For sets the group of permutations tells the number of elements.}
+    form: yesno
+    question: Two finite sets have isomorphic groups of permutations. Must they have equally many elements?
+    answer: false
+    explanation: 'The empty set has one permutation, and so has a set with one element. For sets that are not empty the
+      answer would be yes: a set with $n \ge 1$ elements has $n!$ permutations, and the numbers $1, 2, 6, 24, \dots$ are
+      all different.'
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/WhichDoesNothing.lean
+      declaration: Arche.Drills.Items.WhichDoesNothing.smallest_sets
+      scope: 'The claim that finite sets with isomorphic groups of permutations have equally many elements is false: the
+        empty set and any set with one element are a counterexample. For finite sets that are not empty it is true. A set
+        with n elements has n! permutations, and these numbers are all different for n >= 1.'

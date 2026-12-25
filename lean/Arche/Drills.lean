@@ -108,6 +108,9 @@ import Arche.Drills.Items.DividingOut
 import Arche.Drills.Items.ComplementTransversal
 import Arche.Drills.Items.HomomorphicSection
 import Arche.Drills.Items.ConjugationTwist
+import Arche.Drills.Items.WhichMaps
+import Arche.Drills.Items.TwoTranslations
+import Arche.Drills.Items.PiecesOfActions
 import Arche.Drills.Items.FullPower
 import Arche.Drills.Items.ConjugateAndCounted
 import Arche.Drills.Items.ProductOfSylows

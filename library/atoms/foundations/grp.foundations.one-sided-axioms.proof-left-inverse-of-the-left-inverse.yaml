@@ -44,8 +44,16 @@ techniques:
 requires:
 - atom: grp.foundations.semigroup
   capability: apply
-  reason: Reassociate the product containing the two left inverse equations and ensure the reversed operation
-    is associative.
+  reason: Reassociate the product containing the two left inverse equations and ensure the reversed operation is
+    associative.
 - atom: grp.foundations.neutral-element
   capability: apply
   reason: Simplify products with e on the left before proving that e also acts as identity on the right.
+lean:
+  path: lean/Arche/Lessons/GroupProofs/Foundations/ExponentsAndOneSidedAxioms.lean
+  declaration: Arche.Lessons.GroupProofs.Foundations.ExponentsAndOneSidedAxioms.oneSidedAxioms_leftInverseOfLeftInverse
+  scope: The left-hand and the right-hand theorem for any semigroup, the converse with the resulting equivalence,
+    and a two-element semigroup with a left identity and right inverses that is not a group. The Lean evaluates
+    (cb)(ab) in two ways as in the prose, and gets the right-hand version from the reversed operation. That the
+    semigroup is a group is stated as the existence of a group structure with the same product and with identity
+    e.

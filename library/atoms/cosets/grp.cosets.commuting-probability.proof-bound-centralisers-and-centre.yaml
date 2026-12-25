@@ -53,8 +53,8 @@ references:
 - x.grp.cosets.centre-and-centralisers.17
 annotations:
   uses_note:
-  - '[[grp.cosets.class-size-is-index]], [[grp.cosets.conjugate]], [[grp.cosets.centraliser-sandwich]],
-    [[grp.cosets.lagrange]], [[grp.cosets.central-quotient-not-prime]], [[grp.cosets.index-multiplicative]].'
+  - '[[grp.cosets.class-size-is-index]], [[grp.cosets.conjugate]], [[grp.cosets.centraliser-sandwich]], [[grp.cosets.lagrange]],
+    [[grp.cosets.central-quotient-not-prime]], [[grp.cosets.index-multiplicative]].'
   packaging:
   - 'Direct: a count of one set in two ways, then two estimates.'
 techniques:
@@ -84,3 +84,10 @@ requires:
 - atom: grp.cosets.index-multiplicative
   capability: apply
   reason: In the equality case the index 4 factors through the centraliser of a non-central element.
+lean:
+  path: lean/Arche/Lessons/GroupProofs/Cosets/IndexOfTheCentre.lean
+  declaration: Arche.Lessons.GroupProofs.Cosets.IndexOfTheCentre.commuting_pairs
+  scope: 'The whole statement for a finite non-abelian group, in rational numbers: both counts of the commuting
+    pairs, both bounds, the bound on the number of classes, the two equality criteria and the probability bound.
+    The proof counts by first coordinate and by classes, and bounds central and noncentral elements as in the prose.
+    The class size formula, which the prose cites, is derived from Mathlib''s orbit-stabiliser theorem.'

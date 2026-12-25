@@ -51,8 +51,7 @@ annotations:
   - '[[grp.homs.units-mod-n-decomposition]], [[grp.homs.units-mod-odd-prime-power]], [[grp.homs.units-mod-power-of-two]],
     [[grp.foundations.subgroups-of-cyclic]], [[grp.homs.isomorphism-invariants]].'
   packaging:
-  - The forward direction case by case; the converse by contraposition, exhibiting two elements of order
-    $2$.
+  - The forward direction case by case; the converse by contraposition, exhibiting two elements of order $2$.
 techniques:
 - atom: tech.distinguish-by-an-invariant
   citation: The number of elements of order 2 decides. A cyclic group has at most one, but for every n outside the
@@ -62,8 +61,7 @@ techniques:
 requires:
 - atom: grp.homs.units-mod-power-of-two
   capability: apply
-  reason: Use cyclicity for modulus four and exhibit distinct involutions when the power of two is at least
-    eight.
+  reason: Use cyclicity for modulus four and exhibit distinct involutions when the power of two is at least eight.
 - atom: grp.homs.units-mod-odd-prime-power
   capability: apply
   reason: Use cyclicity of the unit groups of odd prime powers for the listed moduli.
@@ -81,3 +79,12 @@ requires:
 - atom: grp.homs.aut-of-cyclic
   capability: apply
   reason: Transfer the criterion to the automorphism group of the cyclic group.
+lean:
+  path: lean/Arche/Lessons/GroupProofs/Homomorphisms/CyclicUnitGroups.lean
+  declaration: Arche.Lessons.GroupProofs.Homomorphisms.CyclicUnitGroups.cyclic_unit_groups
+  scope: 'The criterion for every n ≥ 1, its form for the automorphism group of any cyclic group of order n, and
+    the convention for n = 1. The proof is that of the prose: the listed moduli are treated one by one, and for
+    the others two different elements of order 2 are exhibited in the product over the prime powers in each of the
+    three cases. The decomposition, the cyclicity for 4 and for odd prime powers, the bound on solutions of x² =
+    1 in a cyclic group and the isomorphism of the units with the automorphism group are cited in the prose and
+    taken from Mathlib.'

@@ -31,8 +31,8 @@ source:
   last: 317
 cited_uses:
 - atom: grp.foundations.eg-residues-under-addition
-  citation: Arithmetic of residue classes ([[grp.foundations.eg-residues-under-addition]]) and Euclid's
-    lemma for a prime.
+  citation: Arithmetic of residue classes ([[grp.foundations.eg-residues-under-addition]]) and Euclid's lemma for
+    a prime.
 proves: grp.foundations.root-bound-mod-p
 scope_review: reconciled
 references:
@@ -40,8 +40,7 @@ references:
 - tech.polynomial-root-bound
 annotations:
   uses_note:
-  - Arithmetic of residue classes ([[grp.foundations.eg-residues-under-addition]]) and Euclid's lemma
-    for a prime.
+  - Arithmetic of residue classes ([[grp.foundations.eg-residues-under-addition]]) and Euclid's lemma for a prime.
   packaging:
   - Induction on the degree. The technique that the rest of the lesson builds on it is [[tech.polynomial-root-bound]].
 techniques:
@@ -54,3 +53,12 @@ requires:
 - atom: grp.foundations.eg-residues-under-addition
   capability: apply
   reason: Interpret equality and multiplication of classes modulo p when counting roots as residue classes.
+lean:
+  path: lean/Arche/Lessons/GroupProofs/Foundations/RootBoundShiftedLaw.lean
+  declaration: Arche.Lessons.GroupProofs.Foundations.RootBoundShiftedLaw.root_bound_mod_p
+  scope: 'For every prime p, integer coefficients with the leading one not divisible by p, and every degree d including
+    0: at most d classes are roots, being a root depends only on the class, and the case X^d - 1; also the same
+    bound in any commutative ring without zero divisors. The induction splits off one root through f(x) - f(r) =
+    (x - r) q(x) with explicit coefficients of q, as in the prose, but is carried out in that general ring and then
+    applied to the residues mod p, where Mathlib supplies that a product of nonzero classes is nonzero (Euclid''s
+    lemma). The remarks that the bound fails mod 8 and in the quaternions, which are other atoms, are left out.'

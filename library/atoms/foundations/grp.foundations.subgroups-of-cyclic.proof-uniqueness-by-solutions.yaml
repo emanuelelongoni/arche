@@ -49,7 +49,8 @@ techniques:
 relations:
 - relation: same-idea-as
   target: grp.foundations.cyclic-by-counting
-  reason: Both turn the bound 'x^d = e has at most d solutions' into a statement about subgroups; the solution-counting proof uses it to show a subgroup of order d is unique, the counting criterion to show the group is cyclic.
+  reason: Both turn the bound 'x^d = e has at most d solutions' into a statement about subgroups; the solution-counting
+    proof uses it to show a subgroup of order d is unique, the counting criterion to show the group is cyclic.
 requires:
 - atom: grp.foundations.subgroups-of-cyclic-are-cyclic
   capability: apply
@@ -66,3 +67,9 @@ requires:
 - atom: tech.compare-sizes-to-force-equality
   capability: apply
   reason: Identify the subgroup with the common solution set by comparing their sizes.
+lean:
+  path: lean/Arche/Lessons/GroupProofs/Foundations/SubgroupsOfCyclicGroups.lean
+  declaration: Arche.Lessons.GroupProofs.Foundations.SubgroupsOfCyclicGroups.subgroups_by_solutions
+  scope: 'The full finite classification: orders of subgroups divide n, and for each positive divisor d the powers
+    of g^(n/d), which are the solutions of x^d = 1, form the only subgroup of order d. As in the prose, a subgroup
+    of order d lies in the set of solutions, which has gcd(d,n) elements and so at most d, and therefore fills it.'

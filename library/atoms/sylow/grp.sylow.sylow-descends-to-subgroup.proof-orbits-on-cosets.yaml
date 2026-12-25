@@ -22,17 +22,17 @@ source:
   last: 301
 cited_uses:
 - atom: grp.actions.coset-action
-  citation: '[[grp.actions.coset-action]], [[grp.actions.orbits-partition]], [[grp.actions.orbit-stabiliser]],
-    [[grp.cosets.lagrange]]. Not the existence theorem: a subgroup $P$ of order $p^n$ is a hypothesis.'
+  citation: '[[grp.actions.coset-action]], [[grp.actions.orbits-partition]], [[grp.actions.orbit-stabiliser]], [[grp.cosets.lagrange]].
+    Not the existence theorem: a subgroup $P$ of order $p^n$ is a hypothesis.'
 - atom: grp.actions.orbit-stabiliser-finite-count
   citation: '[[grp.actions.coset-action]], [[grp.actions.orbits-partition]], [[grp.actions.orbit-stabiliser-finite-count]],
     [[grp.cosets.lagrange]]. Not the existence theorem: a subgroup $P$ of order $p^n$ is a hypothesis.'
 - atom: grp.actions.orbits-partition
-  citation: '[[grp.actions.coset-action]], [[grp.actions.orbits-partition]], [[grp.actions.orbit-stabiliser]],
-    [[grp.cosets.lagrange]]. Not the existence theorem: a subgroup $P$ of order $p^n$ is a hypothesis.'
+  citation: '[[grp.actions.coset-action]], [[grp.actions.orbits-partition]], [[grp.actions.orbit-stabiliser]], [[grp.cosets.lagrange]].
+    Not the existence theorem: a subgroup $P$ of order $p^n$ is a hypothesis.'
 - atom: grp.cosets.lagrange
-  citation: '[[grp.actions.coset-action]], [[grp.actions.orbits-partition]], [[grp.actions.orbit-stabiliser]],
-    [[grp.cosets.lagrange]]. Not the existence theorem: a subgroup $P$ of order $p^n$ is a hypothesis.'
+  citation: '[[grp.actions.coset-action]], [[grp.actions.orbits-partition]], [[grp.actions.orbit-stabiliser]], [[grp.cosets.lagrange]].
+    Not the existence theorem: a subgroup $P$ of order $p^n$ is a hypothesis.'
 proves: grp.sylow.sylow-descends-to-subgroup
 scope_review: reconciled
 references:
@@ -55,9 +55,8 @@ techniques:
 relations:
 - relation: same-idea-as
   target: grp.sylow.conjugacy.proof-fixed-coset
-  reason: Both let a subgroup act on the left cosets of a subgroup of order p^n and take a coset in an
-    orbit of size prime to p; for a p-subgroup that orbit is a single coset, and the descent becomes containment
-    in a conjugate.
+  reason: Both let a subgroup act on the left cosets of a subgroup of order p^n and take a coset in an orbit of
+    size prime to p; for a p-subgroup that orbit is a single coset, and the descent becomes containment in a conjugate.
 requires:
 - atom: grp.actions.coset-action
   capability: apply
@@ -71,3 +70,9 @@ requires:
 - atom: grp.cosets.lagrange
   capability: apply
   reason: The stabiliser is also a subgroup of a p-group, hence its order is a power of p.
+lean:
+  path: lean/Arche/Lessons/Catalogue/Sylow/DescentToSubgroup.lean
+  declaration: Arche.Lessons.Catalogue.Sylow.DescentToSubgroup.sylow_descends_to_subgroup
+  scope: 'The whole statement for a given subgroup P of order p^n, with the Sylow subgroup of H, the case of a p-subgroup
+    H, and the example of two subgroups of order 2 of S_3. The proof is that of the prose: H acts on the left cosets
+    of P and one orbit has size prime to p. The example is a finite check.'

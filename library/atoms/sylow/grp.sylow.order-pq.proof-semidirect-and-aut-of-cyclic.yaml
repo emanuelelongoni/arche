@@ -124,5 +124,12 @@ requires:
   reason: Each presentation with a residue of order p gives a nonabelian group of order pq.
 - atom: grp.sylow.affine-group-of-order-pq
   capability: apply
-  reason: The affine group of the same order is nonabelian, so it has the single nonabelian isomorphism
-    type.
+  reason: The affine group of the same order is nonabelian, so it has the single nonabelian isomorphism type.
+lean:
+  path: lean/Arche/Lessons/Catalogue/Sylow/OrderPQSemidirect.lean
+  declaration: Arche.Lessons.Catalogue.Sylow.OrderPQSemidirect.classification
+  scope: The same full classification for primes p < q, with C_q and C_p as the residues under addition. As in the
+    prose, a group of order pq is the internal semidirect product of its normal subgroup of order q by one of order
+    p, the trivial action gives a cyclic group, and two non-trivial actions have the same image in the cyclic group
+    Aut(C_q), so they differ by an automorphism of C_p, which gives the isomorphism (x, y) to (x, s(y)). The presented
+    and affine groups are then recognised as non-abelian groups of order pq.

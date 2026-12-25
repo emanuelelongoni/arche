@@ -24,23 +24,23 @@ source:
   last: 293
 cited_uses:
 - atom: grp.foundations.distinct-powers
-  citation: The pull-back proof of [[grp.foundations.subgroups-of-cyclic]], [[grp.foundations.subgroup-tests]], [[grp.foundations.distinct-powers]],
-    [[grp.foundations.subgroups-of-z]], [[grp.foundations.lattice-of-z]], [[grp.foundations.order-isomorphism-preserves-bounds]].
+  citation: The pull-back proof of [[grp.foundations.subgroups-of-cyclic]], [[grp.foundations.subgroup-tests]],
+    [[grp.foundations.distinct-powers]], [[grp.foundations.subgroups-of-z]], [[grp.foundations.lattice-of-z]], [[grp.foundations.order-isomorphism-preserves-bounds]].
 - atom: grp.foundations.lattice-of-z
-  citation: The pull-back proof of [[grp.foundations.subgroups-of-cyclic]], [[grp.foundations.subgroup-tests]], [[grp.foundations.distinct-powers]],
-    [[grp.foundations.subgroups-of-z]], [[grp.foundations.lattice-of-z]], [[grp.foundations.order-isomorphism-preserves-bounds]].
+  citation: The pull-back proof of [[grp.foundations.subgroups-of-cyclic]], [[grp.foundations.subgroup-tests]],
+    [[grp.foundations.distinct-powers]], [[grp.foundations.subgroups-of-z]], [[grp.foundations.lattice-of-z]], [[grp.foundations.order-isomorphism-preserves-bounds]].
 - atom: grp.foundations.order-isomorphism-preserves-bounds
-  citation: The pull-back proof of [[grp.foundations.subgroups-of-cyclic]], [[grp.foundations.subgroup-tests]], [[grp.foundations.distinct-powers]],
-    [[grp.foundations.subgroups-of-z]], [[grp.foundations.lattice-of-z]], [[grp.foundations.order-isomorphism-preserves-bounds]].
+  citation: The pull-back proof of [[grp.foundations.subgroups-of-cyclic]], [[grp.foundations.subgroup-tests]],
+    [[grp.foundations.distinct-powers]], [[grp.foundations.subgroups-of-z]], [[grp.foundations.lattice-of-z]], [[grp.foundations.order-isomorphism-preserves-bounds]].
 - atom: grp.foundations.subgroup-tests
-  citation: The pull-back proof of [[grp.foundations.subgroups-of-cyclic]], [[grp.foundations.subgroup-tests]], [[grp.foundations.distinct-powers]],
-    [[grp.foundations.subgroups-of-z]], [[grp.foundations.lattice-of-z]], [[grp.foundations.order-isomorphism-preserves-bounds]].
+  citation: The pull-back proof of [[grp.foundations.subgroups-of-cyclic]], [[grp.foundations.subgroup-tests]],
+    [[grp.foundations.distinct-powers]], [[grp.foundations.subgroups-of-z]], [[grp.foundations.lattice-of-z]], [[grp.foundations.order-isomorphism-preserves-bounds]].
 - atom: grp.foundations.subgroups-of-cyclic
-  citation: The pull-back proof of [[grp.foundations.subgroups-of-cyclic]], [[grp.foundations.subgroup-tests]], [[grp.foundations.distinct-powers]],
-    [[grp.foundations.subgroups-of-z]], [[grp.foundations.lattice-of-z]], [[grp.foundations.order-isomorphism-preserves-bounds]].
+  citation: The pull-back proof of [[grp.foundations.subgroups-of-cyclic]], [[grp.foundations.subgroup-tests]],
+    [[grp.foundations.distinct-powers]], [[grp.foundations.subgroups-of-z]], [[grp.foundations.lattice-of-z]], [[grp.foundations.order-isomorphism-preserves-bounds]].
 - atom: grp.foundations.subgroups-of-z
-  citation: The pull-back proof of [[grp.foundations.subgroups-of-cyclic]], [[grp.foundations.subgroup-tests]], [[grp.foundations.distinct-powers]],
-    [[grp.foundations.subgroups-of-z]], [[grp.foundations.lattice-of-z]], [[grp.foundations.order-isomorphism-preserves-bounds]].
+  citation: The pull-back proof of [[grp.foundations.subgroups-of-cyclic]], [[grp.foundations.subgroup-tests]],
+    [[grp.foundations.distinct-powers]], [[grp.foundations.subgroups-of-z]], [[grp.foundations.lattice-of-z]], [[grp.foundations.order-isomorphism-preserves-bounds]].
 proves: grp.foundations.subgroup-lattice-of-cyclic
 scope_review: reconciled
 references:
@@ -65,8 +65,8 @@ techniques:
 requires:
 - atom: grp.foundations.subgroup-tests
   capability: apply
-  reason: Show that exponents mapping into a subgroup and powers of exponents in an additive subgroup
-    again form subgroups.
+  reason: Show that exponents mapping into a subgroup and powers of exponents in an additive subgroup again form
+    subgroups.
 - atom: grp.foundations.laws-of-exponents
   capability: apply
   reason: Use addition and subtraction of exponents for products and inverses.
@@ -85,3 +85,10 @@ requires:
 - atom: grp.foundations.order-isomorphism-preserves-bounds
   capability: apply
   reason: Carry the join from subgroups of the integers containing nℤ to the subgroup lattice of G.
+lean:
+  path: lean/Arche/Lessons/GroupProofs/Foundations/LatticeOfCyclicGroup.lean
+  declaration: Arche.Lessons.GroupProofs.Foundations.LatticeOfCyclicGroup.lattice_by_pulling_back
+  scope: The same full claim, all four parts and both order isomorphisms. As in the prose, the subgroups of G are
+    matched, by their sets of exponents, with the subgroups of the integers that contain nZ, and containment, intersections
+    and joins are read off there; the orders follow from the order n/c of the subgroup generated by g^c for a divisor
+    c of n.

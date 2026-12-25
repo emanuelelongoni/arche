@@ -16,17 +16,17 @@ source:
   last: 340
 cited_uses:
 - atom: grp.cosets.index
-  citation: '[[grp.cosets.index-of-intersection]], [[grp.cosets.index]], [[grp.cosets.index-two-normal]],
-    and for the finite form [[grp.cosets.lagrange]].'
+  citation: '[[grp.cosets.index-of-intersection]], [[grp.cosets.index]], [[grp.cosets.index-two-normal]], and for
+    the finite form [[grp.cosets.lagrange]].'
 - atom: grp.cosets.index-of-intersection
-  citation: '[[grp.cosets.index-of-intersection]], [[grp.cosets.index]], [[grp.cosets.index-two-normal]],
-    and for the finite form [[grp.cosets.lagrange]].'
+  citation: '[[grp.cosets.index-of-intersection]], [[grp.cosets.index]], [[grp.cosets.index-two-normal]], and for
+    the finite form [[grp.cosets.lagrange]].'
 - atom: grp.cosets.index-two-normal
-  citation: '[[grp.cosets.index-of-intersection]], [[grp.cosets.index]], [[grp.cosets.index-two-normal]],
-    and for the finite form [[grp.cosets.lagrange]].'
+  citation: '[[grp.cosets.index-of-intersection]], [[grp.cosets.index]], [[grp.cosets.index-two-normal]], and for
+    the finite form [[grp.cosets.lagrange]].'
 - atom: grp.cosets.lagrange
-  citation: '[[grp.cosets.index-of-intersection]], [[grp.cosets.index]], [[grp.cosets.index-two-normal]],
-    and for the finite form [[grp.cosets.lagrange]].'
+  citation: '[[grp.cosets.index-of-intersection]], [[grp.cosets.index]], [[grp.cosets.index-two-normal]], and for
+    the finite form [[grp.cosets.lagrange]].'
 proves: grp.cosets.index-two-meets-subgroup
 scope_review: reconciled
 references:
@@ -36,8 +36,8 @@ references:
 - grp.cosets.lagrange
 annotations:
   uses_note:
-  - '[[grp.cosets.index-of-intersection]], [[grp.cosets.index]], [[grp.cosets.index-two-normal]], and
-    for the finite form [[grp.cosets.lagrange]].'
+  - '[[grp.cosets.index-of-intersection]], [[grp.cosets.index]], [[grp.cosets.index-two-normal]], and for the finite
+    form [[grp.cosets.lagrange]].'
   packaging:
   - Direct.
 techniques:
@@ -56,3 +56,10 @@ requires:
 - atom: grp.cosets.lagrange
   capability: apply
   reason: Converts index two into the finite cardinal formula.
+lean:
+  path: lean/Arche/Lessons/GroupProofs/Cosets/IndexTwoParityRule.lean
+  declaration: Arche.Lessons.GroupProofs.Cosets.IndexTwoParityRule.meets_by_injecting_cosets
+  scope: Exactly one of the two cases holds, for arbitrary groups, and in case (b) the intersection is normal in
+    K, both products are the whole group, K without H is the coset of each of its elements, and the orders are halved
+    when K is finite. The proof builds the injection of the cosets of the intersection into those of H and applies
+    the certified theorem on index two inside K, as the prose does. Lagrange's theorem in K comes from Mathlib.

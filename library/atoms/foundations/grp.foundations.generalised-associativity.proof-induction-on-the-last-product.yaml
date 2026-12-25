@@ -33,10 +33,10 @@ annotations:
   uses_note:
   - '[[grp.foundations.semigroup]] (the associative law, once in each step of the lemma).'
   packaging:
-  - 'Two inductions: on $n - k$ for the lemma, then strong induction on $n$. The statement proved, that
-    each bracketing equals one fixed bracketing, is equivalent to "any two bracketings agree", since $L(a_1,
-    \dots, a_n)$ is itself a bracketing. It is not stronger; what the choice of a fixed bracketing gives
-    the induction is a definite value for each half, which the lemma then joins.'
+  - 'Two inductions: on $n - k$ for the lemma, then strong induction on $n$. The statement proved, that each bracketing
+    equals one fixed bracketing, is equivalent to "any two bracketings agree", since $L(a_1, \dots, a_n)$ is itself
+    a bracketing. It is not stronger; what the choice of a fixed bracketing gives the induction is a definite value
+    for each half, which the lemma then joins.'
 techniques:
 - atom: tech.rewrite-to-a-normal-form
   citation: Two bracketings are not compared with each other. Each is brought by the associative law into one fixed
@@ -47,3 +47,11 @@ requires:
 - atom: grp.foundations.associativity
   capability: apply
   reason: Reassociate the last factor in the induction that joins two left-normed products.
+lean:
+  path: lean/Arche/Lessons/GroupProofs/Foundations/GeneralisedAssociativity.lean
+  declaration: Arche.Lessons.GroupProofs.Foundations.GeneralisedAssociativity.induction_on_the_last_product
+  scope: 'The same full claim for any semigroup and any nonempty finite sequence, given as a list: equality of all
+    bracketed products, equality with the left-normed product, joining of consecutive parts, and the cases of three
+    and four factors. The lemma joins two left-normed products by induction on the number of factors of the second,
+    using associativity once in each step, and an induction on the bracketing, in place of strong induction on n,
+    gives the theorem.'

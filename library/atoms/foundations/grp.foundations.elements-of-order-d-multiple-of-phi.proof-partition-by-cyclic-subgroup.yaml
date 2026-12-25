@@ -49,3 +49,10 @@ requires:
 - atom: grp.foundations.generators-of-cyclic
   capability: apply
   reason: Count each fibre by the number of generators of its order-d cyclic subgroup.
+lean:
+  path: lean/Arche/Lessons/GroupProofs/Foundations/CyclicSubgroupCounts.lean
+  declaration: Arche.Lessons.GroupProofs.Foundations.CyclicSubgroupCounts.elements_by_cyclic_subgroup
+  scope: For a finite group and d at least 1, the number of elements of order d is phi(d) times the number of cyclic
+    subgroups of order d, hence a multiple of phi(d), and even for d at least 3. As in the prose, the elements are
+    sorted into the fibres of the map from x to the subgroup it generates, and each fibre is counted as the set
+    of generators of one subgroup. That each fibre has phi(d) elements is stated for infinite groups too.

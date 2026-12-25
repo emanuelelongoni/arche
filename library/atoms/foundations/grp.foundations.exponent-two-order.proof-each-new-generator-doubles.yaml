@@ -63,8 +63,8 @@ annotations:
   - '[[grp.foundations.exponent-two-abelian]]; [[grp.foundations.finite-subgroup-test]]; [[grp.foundations.cancellation-left]];
     [[grp.foundations.isomorphic-groups]].'
   packaging:
-  - Direct, with a construction that stops because $G$ is finite, and induction on $j$ for the uniqueness
-    in part 2.
+  - Direct, with a construction that stops because $G$ is finite, and induction on $j$ for the uniqueness in part
+    2.
 techniques:
 - atom: tech.iterate-until-the-chain-stabilises
   citation: From $\{e\}$ on, an element outside the subgroup reached so far is added, and this doubles the subgroup.
@@ -80,8 +80,16 @@ requires:
   reason: Check that multiplication by the new generator is injective on the previous subgroup.
 - atom: grp.foundations.finite-subgroup-test
   capability: apply
-  reason: Recognise that the union of the previous subgroup with its translate is a subgroup once closure
-    is shown.
+  reason: Recognise that the union of the previous subgroup with its translate is a subgroup once closure is shown.
 - atom: tech.reindex-a-product-along-a-bijection
   capability: apply
   reason: Bring repeated generators together when multiplying two subset products.
+lean:
+  path: lean/Arche/Lessons/GroupProofs/Foundations/TrivialSquaresDoubling.lean
+  declaration: Arche.Lessons.GroupProofs.Foundations.TrivialSquaresDoubling.trivial_squares_theorem
+  scope: 'All four parts for a finite group, including the uniqueness of k and the isomorphism of any two such groups
+    of equal order. The proof follows the prose: the doubling step, induction on the number of chosen elements for
+    the unique names, the count of subsets, the symmetric difference rule and the isomorphism that matches names.
+    The union of H and its translate is seen to be closed under inverses because each element is its own inverse,
+    instead of by the finite subgroup test; the remarks on infinite groups, on exponents 3 and 4, and on the bound
+    for a group with n generators are left out.'

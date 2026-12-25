@@ -20,17 +20,13 @@ source:
   last: 398
 cited_uses:
 - atom: grp.cosets.centraliser
-  citation: '[[grp.cosets.normaliser]], [[grp.cosets.centraliser]], [[grp.homs.conjugation-automorphism]],
-    [[grp.homs.first-isomorphism]].'
+  citation: '[[grp.cosets.normaliser]], [[grp.cosets.centraliser]], [[grp.homs.conjugation-automorphism]], [[grp.homs.first-isomorphism]].'
 - atom: grp.cosets.normaliser
-  citation: '[[grp.cosets.normaliser]], [[grp.cosets.centraliser]], [[grp.homs.conjugation-automorphism]],
-    [[grp.homs.first-isomorphism]].'
+  citation: '[[grp.cosets.normaliser]], [[grp.cosets.centraliser]], [[grp.homs.conjugation-automorphism]], [[grp.homs.first-isomorphism]].'
 - atom: grp.homs.conjugation-automorphism
-  citation: '[[grp.cosets.normaliser]], [[grp.cosets.centraliser]], [[grp.homs.conjugation-automorphism]],
-    [[grp.homs.first-isomorphism]].'
+  citation: '[[grp.cosets.normaliser]], [[grp.cosets.centraliser]], [[grp.homs.conjugation-automorphism]], [[grp.homs.first-isomorphism]].'
 - atom: grp.homs.first-isomorphism
-  citation: '[[grp.cosets.normaliser]], [[grp.cosets.centraliser]], [[grp.homs.conjugation-automorphism]],
-    [[grp.homs.first-isomorphism]].'
+  citation: '[[grp.cosets.normaliser]], [[grp.cosets.centraliser]], [[grp.homs.conjugation-automorphism]], [[grp.homs.first-isomorphism]].'
 proves: grp.homs.n-over-c
 scope_review: reconciled
 references:
@@ -43,9 +39,8 @@ annotations:
   uses_note:
   - '[[grp.cosets.normaliser]], [[grp.cosets.centraliser]], [[grp.homs.conjugation-automorphism]], [[grp.homs.first-isomorphism]].'
   packaging:
-  - Direct. One idea, the first isomorphism theorem for $\gamma$; checking by hand that $g C_G(H) \mapsto
-    \gamma_g$ is a well-defined injective homomorphism is the same idea unpacked. Its use is the technique
-    [[tech.act-on-normal-subgroup-by-automorphisms]].
+  - Direct. One idea, the first isomorphism theorem for $\gamma$; checking by hand that $g C_G(H) \mapsto \gamma_g$
+    is a well-defined injective homomorphism is the same idea unpacked. Its use is the technique [[tech.act-on-normal-subgroup-by-automorphisms]].
 techniques:
 - atom: tech.act-on-normal-subgroup-by-automorphisms
   citation: The normaliser of H acts on H by conjugation, which gives a homomorphism into Aut(H). Its kernel is
@@ -58,8 +53,8 @@ requires:
   reason: Use the normaliser as the subgroup of conjugators taking H onto itself.
 - atom: grp.homs.conjugation-automorphism
   capability: apply
-  reason: Restrict conjugations preserving H to automorphisms of H and compose them using multiplication of
-    their conjugating elements.
+  reason: Restrict conjugations preserving H to automorphisms of H and compose them using multiplication of their
+    conjugating elements.
 - atom: grp.cosets.centraliser
   capability: apply
   reason: Identify the kernel as the elements that fix every element of H under conjugation.
@@ -69,3 +64,11 @@ requires:
 - atom: grp.homs.first-isomorphism
   capability: apply
   reason: Identify the quotient by the centraliser with the image inside the automorphisms of H.
+lean:
+  path: lean/Arche/Lessons/GroupProofs/Homomorphisms/NormalSubgroupsAndAutomorphisms.lean
+  declaration: Arche.Lessons.GroupProofs.Homomorphisms.NormalSubgroupsAndAutomorphisms.n_over_c
+  scope: 'For any subgroup of any group: conjugation by an element of the normaliser maps H onto H, the resulting
+    map to Aut H is a homomorphism whose kernel is the centraliser, and the quotient is isomorphic to its image,
+    with the cases of normal H and of H = G. The automorphisms and the kernel are worked out as in the prose, and
+    the first isomorphism theorem is taken from Mathlib; for H = G it is applied directly to the map from G to its
+    conjugations. The remark that the image need not be all of Aut H is left out.'

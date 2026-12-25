@@ -53,8 +53,7 @@ techniques:
 requires:
 - atom: grp.foundations.generated-subgroup
   capability: apply
-  reason: Use minimality to recognise a power as a generator exactly when its subgroup contains the original
-    generator.
+  reason: Use minimality to recognise a power as a generator exactly when its subgroup contains the original generator.
 - atom: grp.foundations.laws-of-exponents
   capability: apply
   reason: Combine the nested powers into the product ku of the two integer exponents.
@@ -67,3 +66,11 @@ requires:
 - atom: grp.foundations.generating-set
   capability: apply
   reason: Match the generators with the corresponding singleton sets.
+lean:
+  path: lean/Arche/Lessons/GroupProofs/Foundations/WordsAndGenerators.lean
+  declaration: Arche.Lessons.GroupProofs.Foundations.WordsAndGenerators.generators_by_bezout
+  scope: Both parts for every cyclic group, with the criterion for all integers k, the list without repetition,
+    the counts phi(n) and 2, and the one-element generating sets. As in the prose, g^k generates exactly when g
+    = g^(ku) for some u, which is settled by Bezout for order n and by ku = 1 for infinite order. The rule for equality
+    of powers and Bezout's identity come from Mathlib; the final listing and count is a lemma shared with the other
+    proof.

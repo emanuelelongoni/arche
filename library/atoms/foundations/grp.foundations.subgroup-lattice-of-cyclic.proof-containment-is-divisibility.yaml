@@ -91,3 +91,11 @@ requires:
 - atom: grp.foundations.order-isomorphism-preserves-bounds
   capability: apply
   reason: Transport the gcd and lcm of divisors through both subgroup indexings.
+lean:
+  path: lean/Arche/Lessons/GroupProofs/Foundations/LatticeOfCyclicGroup.lean
+  declaration: Arche.Lessons.GroupProofs.Foundations.LatticeOfCyclicGroup.lattice_by_divisibility
+  scope: All four parts for a cyclic group with a generator of finite order n, with both order isomorphisms from
+    the divisors of n under divisibility and the replacement of an exponent by its gcd with n. As in the prose,
+    exponents are replaced by divisors of n, containment becomes divisibility, and meets and joins are carried over
+    from the gcd and lcm of divisors. That order isomorphisms preserve meets and joins, which the prose cites, comes
+    from Mathlib.

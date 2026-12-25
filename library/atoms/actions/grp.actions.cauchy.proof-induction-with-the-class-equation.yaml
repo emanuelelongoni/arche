@@ -66,8 +66,8 @@ techniques:
 relations:
 - relation: uses
   target: grp.actions.class-equation
-  reason: If no proper centraliser has order divisible by p, then p divides every index [G:C_G(a)] in
-    the class equation, so p divides |Z(G)|.
+  reason: If no proper centraliser has order divisible by p, then p divides every index [G:C_G(a)] in the class
+    equation, so p divides |Z(G)|.
 requires:
 - atom: grp.cosets.centraliser-is-subgroup
   capability: apply
@@ -87,3 +87,9 @@ requires:
 - atom: grp.foundations.order-of-cyclic-group
   capability: apply
   reason: Turn the resulting element into a subgroup of order p.
+lean:
+  path: lean/Arche/Lessons/Catalogue/Actions/CauchyByClassEquation.lean
+  declaration: Arche.Lessons.Catalogue.Actions.CauchyByClassEquation.cauchy
+  scope: The full statement, with the cyclic subgroup of order p. The strong induction has the two cases of the
+    prose; the class equation is taken from Mathlib, and the centre is handled by the abelian case, certified in
+    the file CauchyAbelian.

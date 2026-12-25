@@ -50,11 +50,20 @@ techniques:
 requires:
 - atom: grp.zoo.dn
   capability: apply
-  reason: Use the polygon action, the order of the dihedral group and the triangle normal form to evaluate
-    and count the corner permutations.
+  reason: Use the polygon action, the order of the dihedral group and the triangle normal form to evaluate and count
+    the corner permutations.
 - atom: grp.homs.injective-iff-trivial-kernel
   capability: apply
   reason: Convert the fact that a symmetry fixing every corner is the identity into injectivity.
 - atom: grp.homs.hom-preserves-structure
   capability: apply
   reason: Evaluate the image of the triangle normal form by moving powers through the corner homomorphism.
+lean:
+  path: lean/Arche/Lessons/GroupProofs/Homomorphisms/PolygonCorners.lean
+  declaration: Arche.Lessons.GroupProofs.Homomorphisms.PolygonCorners.polygon_corner_maps
+  scope: Both parts, for the group of plane isometries that map the corner set of the standard regular n-gon onto
+    itself, so that corners go to corners by definition; the corners 1, 2, 3 of the triangle are written 0, 1, 2.
+    As in the prose, the corner map is a homomorphism, a symmetry fixing three corners is the identity because a
+    point is determined by its distances from three points not on one line, and the orders 6 = 3! and 2n < n! decide
+    the rest. The order 2n, the normal form and the relations, which the prose cites from the definition of the
+    dihedral group, are proved in the same file.

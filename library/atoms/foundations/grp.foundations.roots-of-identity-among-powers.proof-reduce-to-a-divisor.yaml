@@ -20,14 +20,14 @@ source:
   last: 245
 cited_uses:
 - atom: grp.foundations.distinct-powers
-  citation: '`grp.foundations.laws-of-exponents`, Bézout''s identity, [[grp.foundations.order-of-element]],
-    [[grp.foundations.order-of-power]], [[grp.foundations.distinct-powers]].'
+  citation: '`grp.foundations.laws-of-exponents`, Bézout''s identity, [[grp.foundations.order-of-element]], [[grp.foundations.order-of-power]],
+    [[grp.foundations.distinct-powers]].'
 - atom: grp.foundations.order-of-element
-  citation: '`grp.foundations.laws-of-exponents`, Bézout''s identity, [[grp.foundations.order-of-element]],
-    [[grp.foundations.order-of-power]], [[grp.foundations.distinct-powers]].'
+  citation: '`grp.foundations.laws-of-exponents`, Bézout''s identity, [[grp.foundations.order-of-element]], [[grp.foundations.order-of-power]],
+    [[grp.foundations.distinct-powers]].'
 - atom: grp.foundations.order-of-power
-  citation: '`grp.foundations.laws-of-exponents`, Bézout''s identity, [[grp.foundations.order-of-element]],
-    [[grp.foundations.order-of-power]], [[grp.foundations.distinct-powers]].'
+  citation: '`grp.foundations.laws-of-exponents`, Bézout''s identity, [[grp.foundations.order-of-element]], [[grp.foundations.order-of-power]],
+    [[grp.foundations.distinct-powers]].'
 proves: grp.foundations.roots-of-identity-among-powers
 scope_review: reconciled
 references:
@@ -59,3 +59,10 @@ requires:
 - atom: grp.foundations.distinct-powers
   capability: apply
   reason: List each of its d powers once.
+lean:
+  path: lean/Arche/Lessons/GroupProofs/Foundations/SubgroupsOfCyclicGroups.lean
+  declaration: Arche.Lessons.GroupProofs.Foundations.SubgroupsOfCyclicGroups.roots_by_reduction_to_a_divisor
+  scope: The same full claim, for an element of finite order n in any group and any integer m. As in the prose,
+    Bezout's identity replaces m by d = gcd(m,n), and for the divisor d the equation is solved by dividing the exponent;
+    the counts are then read off from the order of g^(n/d), which comes from Mathlib. The closing remark about the
+    whole group is left out.

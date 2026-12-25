@@ -2,9 +2,9 @@ id: grp.cosets.centraliser-normal-in-normaliser.proof-kernel-of-conjugation
 kind: proof
 cluster: cosets
 status: draft
-body: Conjugation on H gives a homomorphism from N_G(H) to Aut(H). Its kernel consists precisely of the
-  elements commuting with all members of H. Every such element normalises H, so this kernel is the full
-  C_G(H). Kernels are normal.
+body: Conjugation on H gives a homomorphism from N_G(H) to Aut(H). Its kernel consists precisely of the elements
+  commuting with all members of H. Every such element normalises H, so this kernel is the full C_G(H). Kernels are
+  normal.
 source:
   path: migration/source/groups/cosets/plan.yaml
 references: []
@@ -23,3 +23,9 @@ requires:
   capability: apply
 proves: grp.cosets.centraliser-normal-in-normaliser
 scope_review: reconciled
+lean:
+  path: lean/Arche/Lessons/GroupProofs/Cosets/ConjugationAndCommutators.lean
+  declaration: Arche.Lessons.GroupProofs.Cosets.ConjugationAndCommutators.centraliser_normal_in_normaliser
+  scope: For every subgroup H of any group, the centraliser lies in the normaliser and is normal there. The theorem
+    also states that conjugation is a homomorphism from the normaliser to Aut(H) with the centraliser as kernel.
+    The homomorphism is Mathlib's; its kernel is computed in the file.

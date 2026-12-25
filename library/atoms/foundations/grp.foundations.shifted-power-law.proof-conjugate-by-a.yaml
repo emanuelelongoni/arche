@@ -18,14 +18,11 @@ source:
   last: 273
 cited_uses:
 - atom: grp.foundations.cancellation
-  citation: '[[grp.foundations.order-of-conjugate]] (statement 1), [[grp.foundations.laws-of-exponents]],
-    [[grp.foundations.cancellation]].'
+  citation: '[[grp.foundations.order-of-conjugate]] (statement 1), [[grp.foundations.laws-of-exponents]], [[grp.foundations.cancellation]].'
 - atom: grp.foundations.laws-of-exponents
-  citation: '[[grp.foundations.order-of-conjugate]] (statement 1), [[grp.foundations.laws-of-exponents]],
-    [[grp.foundations.cancellation]].'
+  citation: '[[grp.foundations.order-of-conjugate]] (statement 1), [[grp.foundations.laws-of-exponents]], [[grp.foundations.cancellation]].'
 - atom: grp.foundations.order-of-conjugate
-  citation: '[[grp.foundations.order-of-conjugate]] (statement 1), [[grp.foundations.laws-of-exponents]],
-    [[grp.foundations.cancellation]].'
+  citation: '[[grp.foundations.order-of-conjugate]] (statement 1), [[grp.foundations.laws-of-exponents]], [[grp.foundations.cancellation]].'
 proves: grp.foundations.shifted-power-law
 scope_review: reconciled
 references:
@@ -50,11 +47,16 @@ requires:
   reason: Carry the integer power of ba through conjugation by a.
 - atom: grp.foundations.laws-of-exponents
   capability: apply
-  reason: Multiply the conjugated power by ab to advance its exponent and expose the outer factors of
-    aⁿbⁿ.
+  reason: Multiply the conjugated power by ab to advance its exponent and expose the outer factors of aⁿbⁿ.
 - atom: grp.foundations.cancellation-left
   capability: apply
   reason: Cancel the common initial a in the claimed equivalence.
 - atom: grp.foundations.cancellation-right
   capability: apply
   reason: Cancel the common final b in the claimed equivalence.
+lean:
+  path: lean/Arche/Lessons/GroupProofs/Foundations/RootBoundShiftedLaw.lean
+  declaration: Arche.Lessons.GroupProofs.Foundations.RootBoundShiftedLaw.shifted_by_conjugation
+  scope: The shifted law for all a and b in any group and every integer n, and the equivalence that follows from
+    it. As in the prose, conjugation by a carries the powers of ba to those of ab, then both sides are multiplied
+    by ab. That conjugation respects integer powers, which the prose cites, comes from Mathlib.

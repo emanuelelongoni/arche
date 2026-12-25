@@ -47,8 +47,8 @@ references:
 - tech.separate-existence-completeness-distinctness
 annotations:
   uses_note:
-  - '[[grp.sylow.order-pq-structure]], [[grp.sylow.order-pq-relation]], [[grp.sylow.roots-of-one-mod-q]],
-    [[grp.sylow.order-pq-presentation]], [[grp.sylow.nonabelian-order-pq-is-affine]].'
+  - '[[grp.sylow.order-pq-structure]], [[grp.sylow.order-pq-relation]], [[grp.sylow.roots-of-one-mod-q]], [[grp.sylow.order-pq-presentation]],
+    [[grp.sylow.nonabelian-order-pq-is-affine]].'
   packaging:
   - Direct, as three separate claims.
 techniques:
@@ -78,5 +78,15 @@ requires:
   reason: The complementary prime-order subgroups give the semidirect product description.
 - atom: grp.sylow.order-pq.proof-semidirect-and-aut-of-cyclic
   capability: apply
-  reason: The semidirect product uniqueness calculation shows that every nontrivial action gives the same
-    isomorphism class.
+  reason: The semidirect product uniqueness calculation shows that every nontrivial action gives the same isomorphism
+    class.
+lean:
+  path: lean/Arche/Lessons/Catalogue/Sylow/OrderPQPresented.lean
+  declaration: Arche.Lessons.Catalogue.Sylow.OrderPQPresented.classification
+  scope: 'The full classification for primes p < q: every group of order pq is cyclic if p does not divide q - 1,
+    and otherwise there is exactly one further group, isomorphic to every presented group G_t with t of order p
+    modulo q, to the group of maps x to cx + d with c^p = 1, and to every semidirect product of C_q by C_p for a
+    non-trivial action, with the counts of subgroups and elements. As in the prose, the relations bound the presented
+    group by pq, so it is isomorphic to any non-abelian group of order pq, and a power of b changes G_s into G_t.
+    The affine group and the semidirect products are identified by this completeness, as non-abelian groups of order
+    pq, and not by the action on cosets or by comparing two actions.'

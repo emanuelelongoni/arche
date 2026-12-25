@@ -58,3 +58,10 @@ requires:
 - atom: grp.cosets.index-multiplicative
   capability: apply
   reason: Because the core lies in H, the index of the core is a multiple of n.
+lean:
+  path: lean/Arche/Lessons/GroupProofs/Order/FiniteIndexSubgroups.lean
+  declaration: Arche.Lessons.GroupProofs.Order.FiniteIndexSubgroups.core_index_divides_factorial
+  scope: For every group and every subgroup of finite index n, the core, defined as the intersection of all conjugates,
+    is normal, lies in H, and has a finite index divisible by n and dividing n!. The core is computed to be the
+    kernel of the action on the left cosets, as in the prose; the lemma on kernels is proved for any action on a
+    finite set. The first isomorphism theorem, Lagrange's theorem and the tower law come from Mathlib.

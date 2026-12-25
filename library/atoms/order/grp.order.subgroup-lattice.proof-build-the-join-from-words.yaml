@@ -23,12 +23,10 @@ source:
 cited_uses:
 - atom: grp.foundations.subgroup
   citation: '[[grp.foundations.subgroup]] (the subgroup test). It is an instance of [[grp.order.generated-from-below]],
-    with the operations product and inverse, where one stage is enough once products of any length are
-    allowed.'
+    with the operations product and inverse, where one stage is enough once products of any length are allowed.'
 - atom: grp.order.generated-from-below
   citation: '[[grp.foundations.subgroup]] (the subgroup test). It is an instance of [[grp.order.generated-from-below]],
-    with the operations product and inverse, where one stage is enough once products of any length are
-    allowed.'
+    with the operations product and inverse, where one stage is enough once products of any length are allowed.'
 proves: grp.order.subgroup-lattice
 scope_review: reconciled
 references:
@@ -37,8 +35,7 @@ references:
 annotations:
   uses_note:
   - '[[grp.foundations.subgroup]] (the subgroup test). It is an instance of [[grp.order.generated-from-below]],
-    with the operations product and inverse, where one stage is enough once products of any length are
-    allowed.'
+    with the operations product and inverse, where one stage is enough once products of any length are allowed.'
   packaging:
   - Direct; the supremum is constructed from below.
 techniques:
@@ -57,3 +54,11 @@ requires:
 - atom: grp.foundations.intersection-of-subgroups
   capability: apply
   reason: The intersection supplies infima of nonempty families, with G the empty infimum.
+lean:
+  path: lean/Arche/Lessons/GroupProofs/Order/SubgroupLatticeAndProducts.lean
+  declaration: Arche.Lessons.GroupProofs.Order.SubgroupLatticeAndProducts.build_the_join_from_words
+  scope: For every group and every family of subgroups, empty or not, the infimum and the supremum are identified
+    as in the statement, every set of subgroups has both, and the trivial subgroup and the whole group are least
+    and greatest. The supremum is built as the set of all finite products of elements of the members, as in the
+    prose. The closing remark that suprema of subgroups are usually not unions refers to another atom and is left
+    out.

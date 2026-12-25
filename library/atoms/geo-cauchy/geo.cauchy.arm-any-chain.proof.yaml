@@ -1,0 +1,130 @@
+id: geo.cauchy.arm-any-chain.proof
+kind: proof
+cluster: geo-cauchy
+status: draft
+title: Extend two sides until they meet
+gist: The side between the first two corners is cut off by extending its neighbours. One triangle and one shorter polygon
+  remain, and the triangle inequality joins them.
+body: |-
+  *The idea*
+
+  On the sphere any two great circles meet. Extend the side $p_np_1$ beyond $p_1$ and the side $p_3p_2$ beyond $p_2$ until they meet in a point $N$. Now $p_1$ lies on the arc from $N$ to $p_n$, so
+  $$|p_1p_n|=|Np_n|-|Np_1|.$$
+  Opening the arm at $p_2$ brings $p_1$ nearer to $N$. Opening it at the other joints moves $p_n$ away from $N$: this is the same lemma for the polygon $N,p_3,\ldots,p_n$, which has one corner less. In the new chain the three points need not lie on one arc, but there the triangle inequality is all we need.
+
+  *The argument*
+
+  We use induction on $n$.
+
+  *Step 1.* If two sides of a spherical triangle are fixed, with lengths strictly between $0$ and $\pi$, the third side is a strictly increasing function of the angle between them. Let $x,y,z$ be unit vectors in $E$ and $\varphi\in[0,\pi]$ the angle at $y$. By the law of cosines, which holds in every dimension,
+  $$\cos|xz|=\cos|xy|\cos|yz|+\sin|xy|\sin|yz|\cos\varphi,$$
+  and both sines are positive.
+
+  Consecutive corners of a convex spherical polygon are linearly independent, so the lengths $|p_ip_{i+1}|$ lie strictly between $0$ and $\pi$. For $n=3$ the claim is Step 1. Let $n\ge4$, and suppose that the claim holds for $n-1$. Write $a=p_1$, $p=p_2$, $q=p_3$ and $b=p_n$.
+
+  *Step 2.* There are a unit vector $N$ and positive numbers $\lambda,\mu,c,d$ with $N=\lambda a-\mu b=dp-cq$. The four vectors $a,p,q,b$ of $\mathbb R^3$ satisfy
+  $$\det(p,q,b)\,a-\det(a,q,b)\,p+\det(a,p,b)\,q-\det(a,p,q)\,b=0.$$
+  All four determinants are positive, because $1<2<3<n$. So the vector
+  $$M=\det(p,q,b)\,a-\det(a,p,q)\,b=\det(a,q,b)\,p-\det(a,p,b)\,q$$
+  has the required form. It is not $0$, since $a$ and $b$ are linearly independent. Divide it by its length.
+
+  *Step 3.* We have $|p_1p_n|=|Np_n|-|Np_1|$. By Step 2 $a=\frac1\lambda(N+\mu b)$ is a combination of $N$ and $b$ with positive coefficients. So $a$ lies on the shorter great arc from $N$ to $b$, and $|Na|+|ab|=|Nb|$.
+
+  *Step 4.* The list $N,p_3,\ldots,p_n$ is a convex spherical polygon with $n-1$ corners, and its angle at $p_3$ is $\alpha_3$. The determinants without $N$ are positive by assumption. Write $[x,y]=\det(N,x,y)$. For $3<k\le n$ we have
+  $$[q,p_k]=d\det(p,q,p_k)>0,$$
+  and for $3\le j<n$ we have
+  $$[p_j,b]=\lambda\det(a,p_j,b)>0.$$
+  Now let $3<j<k<n$. The relation of Step 2 for the vectors $q,p_j,p_k,b$ is
+  $$\det(p_j,p_k,b)\,q-\det(q,p_k,b)\,p_j+\det(q,p_j,b)\,p_k-\det(q,p_j,p_k)\,b=0.$$
+  Apply the linear map $x\mapsto[x,p_k]$. Then
+  $$\det(q,p_k,b)\,[p_j,p_k]=\det(p_j,p_k,b)\,[q,p_k]+\det(q,p_j,p_k)\,[p_k,b].$$
+  The right side is positive, and so is $\det(q,p_k,b)$. Hence $[p_j,p_k]>0$.
+
+  Finally $N=dp-cq$ with $d>0$. So the great arcs from $q$ to $N$ and to $p$ start in the same direction, and the angle at $q=p_3$ has not changed.
+
+  *Step 5.* The vector $N'=dp'_2-cp'_3$ has length $1$, and $|N'p'_1|\le|Np_1|$ and $|N'p'_n|\ge|Np_n|$. The inner product of $p'_2$ and $p'_3$ is that of $p$ and $q$. So $N'$ is as long as $N$, and it has the same distances from $p'_2$ and $p'_3$ as $N$ from $p$ and $q$.
+
+  As $c>0$, the vectors $N$ and $p_2$ are linearly independent, so $0<|p_2N|<\pi$. Consider the triangles $p_1p_2N$ and $p'_1p'_2N'$. They agree in the two sides at $p_2$ and $p'_2$. The arc from $p_2$ to $N$ starts in the direction opposite to that of the arc to $p_3$, because $c>0$. So the angle of the first triangle at $p_2$ is $\pi-\alpha_2$. In the same way that of the second at $p'_2$ is $\pi-\alpha'_2$, which is not larger. Step 1 gives the first inequality.
+
+  The chain $N',p'_3,\ldots,p'_n$ has sides as long as those of the polygon $N,p_3,\ldots,p_n$, the last one excepted. As in Step 4 its angle at $p'_3$ is $\alpha'_3$. So the claim for $n-1$ gives the second inequality.
+
+  *Step 6.* The claim holds for $n$. By the triangle inequality, Step 5 and Step 3
+  $$|p'_1p'_n|\ge|N'p'_n|-|N'p'_1|\ge|Np_n|-|Np_1|=|p_1p_n|.$$
+  If $|p'_1p'_n|=|p_1p_n|$, both inequalities of Step 5 are equalities. The first one gives $\alpha_2=\alpha'_2$ by Step 1, and the second one gives $\alpha_i=\alpha'_i$ for $3\le i\le n-1$ by the claim for $n-1$. $\blacksquare$
+
+  *Remarks*
+
+  Convexity of $p_1,\ldots,p_n$ is used for the lengths of the sides in Step 1 and for the signs in Steps 2 and 4. About the new chain nothing is assumed except its sides and angles. An angle $\alpha'_i=\pi$ is allowed.
+source:
+  path: docs/proposals/illuminating-proofs/records/2026-12-25-second-lane.md
+  original: true
+references: []
+proves: geo.cauchy.arm-any-chain
+techniques:
+- atom: tech.strengthen-the-statement-to-induct
+  citation: The second chain need not be convex, nor lie on the same sphere. This claim is stronger than the lemma,
+    and it passes to the chain with one corner less, for which convexity would be hard to show.
+  distance: 1
+  span: whole
+requires:
+- atom: geo.cauchy.polygon
+  capability: apply
+  reason: Use the signs of the determinants of a convex polygon, and its angles.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: If two sides of a spherical triangle are fixed, with lengths strictly between $0$ and $\pi$, the third side
+    is a strictly increasing function of the angle between them.
+  title: One triangle
+- id: s2
+  output: There are a unit vector $N$ and positive numbers $\lambda,\mu,c,d$ with $N=\lambda a-\mu b=dp-cq$.
+  title: The two extended sides meet
+- id: s3
+  output: We have $|p_1p_n|=|Np_n|-|Np_1|$.
+  title: The old distance as a difference
+  after:
+  - s2
+- id: s4
+  output: The list $N,p_3,\ldots,p_n$ is a convex spherical polygon with $n-1$ corners, and its angle at $p_3$ is $\alpha_3$.
+  title: The shorter polygon is convex
+  after:
+  - s2
+- id: s5
+  output: The vector $N'=dp'_2-cp'_3$ has length $1$, and $|N'p'_1|\le|Np_1|$ and $|N'p'_n|\ge|Np_n|$.
+  title: The same point for the new chain
+  after:
+  - s1
+  - s2
+  - s4
+- id: s6
+  output: The claim holds for $n$.
+  title: The triangle inequality
+  after:
+  - s1
+  - s3
+  - s5
+hypotheses:
+- hypothesis: The first polygon is convex
+  used_in:
+  - s1
+  - s2
+  - s4
+- hypothesis: The sides $p_ip_{i+1}$ and $p'_ip'_{i+1}$ are equally long for $i\le n-1$
+  used_in:
+  - s1
+  - s5
+- hypothesis: $\alpha_i\le\alpha'_i$ for $2\le i\le n-1$
+  used_in:
+  - s1
+  - s5
+lean:
+  path: lean/Arche/Lessons/Illuminations/ArmAnyChain.lean
+  declaration: Arche.Lessons.Illuminations.ArmAnyChain.arm_any_chain
+  scope: The whole statement, the inequality and the case of equality, for every n ≥ 3 and a second chain of unit
+    vectors in any real inner product space, also of infinite dimension. The proof follows the six steps.

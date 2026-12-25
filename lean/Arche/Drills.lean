@@ -44,9 +44,11 @@ import Arche.Drills.Items.Coset
 import Arche.Drills.Items.CubeAndTetrahedron
 import Arche.Drills.Items.DeckOfCards
 import Arche.Drills.Items.Dedekind
+import Arche.Drills.Items.DownAndUp
 import Arche.Drills.Items.EightShuffles
 import Arche.Drills.Items.Equality
 import Arche.Drills.Items.EquationsOfASubspace
+import Arche.Drills.Items.EverySecondNumber
 import Arche.Drills.Items.FallingRanks
 import Arche.Drills.Items.FiveChairs
 import Arche.Drills.Items.ForcedToShare
@@ -64,6 +66,8 @@ import Arche.Drills.Items.MakeItZero
 import Arche.Drills.Items.MissedPoints
 import Arche.Drills.Items.MoreThanTwo
 import Arche.Drills.Items.MoveTheList
+import Arche.Drills.Items.NearEachPoint
+import Arche.Drills.Items.NeverAlone
 import Arche.Drills.Items.NeverAgain
 import Arche.Drills.Items.NineAtMost
 import Arche.Drills.Items.NearEachPoint
@@ -126,6 +130,10 @@ import Arche.Drills.Items.TwoTables
 import Arche.Drills.Items.TwoTurns
 import Arche.Drills.Items.TwoWitnesses
 import Arche.Drills.Items.Uniform
+import Arche.Drills.Items.WhatWillLast
+import Arche.Drills.Items.WhichPairs
+import Arche.Drills.Items.WhichSignIsWrong
+import Arche.Drills.Items.WhoPays
 import Arche.Drills.Items.WhatOddPrimesKnow
 import Arche.Drills.Items.WhichPairs
 import Arche.Drills.Items.WhichSignIsWrong

@@ -25,20 +25,16 @@ source:
 cited_uses:
 - atom: grp.foundations.coprime-factorisation
   citation: '[[grp.foundations.order-of-power]], [[grp.foundations.order-of-element]], [[grp.foundations.pairwise-coprime-orders-product]],
-    [[grp.foundations.coprime-factorisation]]; Bézout''s identity and the fact that pairwise coprime divisors
-    multiply.'
+    [[grp.foundations.coprime-factorisation]]; Bézout''s identity and the fact that pairwise coprime divisors multiply.'
 - atom: grp.foundations.order-of-element
   citation: '[[grp.foundations.order-of-power]], [[grp.foundations.order-of-element]], [[grp.foundations.pairwise-coprime-orders-product]],
-    [[grp.foundations.coprime-factorisation]]; Bézout''s identity and the fact that pairwise coprime divisors
-    multiply.'
+    [[grp.foundations.coprime-factorisation]]; Bézout''s identity and the fact that pairwise coprime divisors multiply.'
 - atom: grp.foundations.order-of-power
   citation: '[[grp.foundations.order-of-power]], [[grp.foundations.order-of-element]], [[grp.foundations.pairwise-coprime-orders-product]],
-    [[grp.foundations.coprime-factorisation]]; Bézout''s identity and the fact that pairwise coprime divisors
-    multiply.'
+    [[grp.foundations.coprime-factorisation]]; Bézout''s identity and the fact that pairwise coprime divisors multiply.'
 - atom: grp.foundations.pairwise-coprime-orders-product
   citation: '[[grp.foundations.order-of-power]], [[grp.foundations.order-of-element]], [[grp.foundations.pairwise-coprime-orders-product]],
-    [[grp.foundations.coprime-factorisation]]; Bézout''s identity and the fact that pairwise coprime divisors
-    multiply.'
+    [[grp.foundations.coprime-factorisation]]; Bézout''s identity and the fact that pairwise coprime divisors multiply.'
 proves: grp.foundations.primary-factorisation-of-element
 scope_review: reconciled
 references:
@@ -50,12 +46,11 @@ references:
 annotations:
   uses_note:
   - '[[grp.foundations.order-of-power]], [[grp.foundations.order-of-element]], [[grp.foundations.pairwise-coprime-orders-product]],
-    [[grp.foundations.coprime-factorisation]]; Bézout''s identity and the fact that pairwise coprime divisors
-    multiply.'
+    [[grp.foundations.coprime-factorisation]]; Bézout''s identity and the fact that pairwise coprime divisors multiply.'
   packaging:
-  - Existence direct; uniqueness by induction on the number $r$ of factors. Splitting an element into
-    its parts of prime power order is the move of [[tech.argue-one-prime-at-a-time]], made on one element
-    instead of on a whole abelian group.
+  - Existence direct; uniqueness by induction on the number $r$ of factors. Splitting an element into its parts
+    of prime power order is the move of [[tech.argue-one-prime-at-a-time]], made on one element instead of on a
+    whole abelian group.
 techniques:
 - atom: tech.split-the-one
   citation: Each $e_i$ is 1 modulo $q_i$ and 0 modulo the other factors of N, so $e_1+\cdots+e_r$ is 1 modulo N.
@@ -70,8 +65,8 @@ techniques:
 requires:
 - atom: grp.foundations.laws-of-exponents
   capability: apply
-  reason: Add the proposed exponents when multiplying powers and identify an exponent congruent to one
-    with the original element.
+  reason: Add the proposed exponents when multiplying powers and identify an exponent congruent to one with the
+    original element.
 - atom: grp.foundations.exponent-divisibility-criterion
   capability: apply
   reason: Convert divisibility of the sum of exponents minus one into an identity power.
@@ -84,3 +79,12 @@ requires:
 - atom: grp.foundations.coprime-factorisation-exists-unique
   capability: apply
   reason: Identify the first factor and the product of the remaining factors in any competing decomposition.
+lean:
+  path: lean/Arche/Lessons/GroupProofs/Foundations/PowersAndPrimaryParts.lean
+  declaration: Arche.Lessons.GroupProofs.Foundations.PowersAndPrimaryParts.primary_factorisation
+  scope: 'Existence and uniqueness of the tuple, the formula for each factor with every integer exponent satisfying
+    the two congruences, the existence of such exponents, the case of powers of distinct primes, and the exponents
+    15, 10, 6 for 30. The Lean proof follows the prose: Bézout exponents, the sum of the exponents minus one divisible
+    by N, orders by a greatest common divisor, uniqueness by induction splitting off the first factor. The induction
+    starts at zero factors instead of one, and the two cited results on products of coprime orders are proved as
+    lemmas.'

@@ -47,8 +47,15 @@ requires:
   reason: The property N_G(S) = S is the one being characterised.
 - atom: grp.sylow.counting
   capability: apply
-  reason: The number of Sylow conjugates is the index of the normaliser, and the Sylow subgroup has index
-    m.
+  reason: The number of Sylow conjugates is the index of the normaliser, and the Sylow subgroup has index m.
 - atom: grp.cosets.index-multiplicative
   capability: apply
   reason: That index equals m exactly when the Sylow subgroup has index one in its normaliser.
+lean:
+  path: lean/Arche/Lessons/Catalogue/Sylow/SelfNormalisingSylow.lean
+  declaration: Arche.Lessons.Catalogue.Sylow.SelfNormalisingSylow.countTheConjugates
+  scope: 'For a finite group of order p^n m with p not dividing m: a Sylow p-subgroup S equals its normaliser exactly
+    when the number of Sylow p-subgroups is [G : S] = m; if this holds for one it holds for all; and that number
+    divides m, so the condition says that it has its largest possible value. As in the prose, [G : S] is factored
+    as the number of conjugates times the index of S in its normaliser; that the first factor counts the Sylow subgroups
+    is taken from Mathlib.'

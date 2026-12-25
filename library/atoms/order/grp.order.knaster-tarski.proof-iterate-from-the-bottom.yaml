@@ -26,14 +26,14 @@ source:
   last: 351
 cited_uses:
 - atom: grp.order.chain-conditions
-  citation: '[[grp.order.complete-lattice]] (least and greatest elements), [[grp.order.order-preserving-map]],
-    [[grp.order.chain-conditions]] (for infinite $L$).'
+  citation: '[[grp.order.complete-lattice]] (least and greatest elements), [[grp.order.order-preserving-map]], [[grp.order.chain-conditions]]
+    (for infinite $L$).'
 - atom: grp.order.complete-lattice
-  citation: '[[grp.order.complete-lattice]] (least and greatest elements), [[grp.order.order-preserving-map]],
-    [[grp.order.chain-conditions]] (for infinite $L$).'
+  citation: '[[grp.order.complete-lattice]] (least and greatest elements), [[grp.order.order-preserving-map]], [[grp.order.chain-conditions]]
+    (for infinite $L$).'
 - atom: grp.order.order-preserving-map
-  citation: '[[grp.order.complete-lattice]] (least and greatest elements), [[grp.order.order-preserving-map]],
-    [[grp.order.chain-conditions]] (for infinite $L$).'
+  citation: '[[grp.order.complete-lattice]] (least and greatest elements), [[grp.order.order-preserving-map]], [[grp.order.chain-conditions]]
+    (for infinite $L$).'
 proves: grp.order.fixed-points-by-iteration
 scope_review: reconciled
 references:
@@ -42,15 +42,14 @@ references:
 - grp.order.order-preserving-map
 annotations:
   uses_note:
-  - '[[grp.order.complete-lattice]] (least and greatest elements), [[grp.order.order-preserving-map]],
-    [[grp.order.chain-conditions]] (for infinite $L$).'
+  - '[[grp.order.complete-lattice]] (least and greatest elements), [[grp.order.order-preserving-map]], [[grp.order.chain-conditions]]
+    (for infinite $L$).'
   packaging:
   - Induction on $n$, then the pigeonhole principle (Case 1) or a limit (Case 2).
 requires:
 - atom: grp.order.complete-lattice
   capability: apply
-  reason: The least and greatest elements initialise the iteration, and suprema or infima of its terms
-    exist.
+  reason: The least and greatest elements initialise the iteration, and suprema or infima of its terms exist.
 - atom: grp.order.order-preserving-map
   capability: apply
   reason: The iterates are increasing from below and stay beneath every fixed point, with the dual inequalities
@@ -58,3 +57,12 @@ requires:
 - atom: grp.order.chain-conditions
   capability: apply
   reason: The appropriate chain condition gives eventual constancy of the monotone sequence.
+lean:
+  path: lean/Arche/Lessons/GroupProofs/Order/FixedPointsOfMonotoneMaps.lean
+  declaration: Arche.Lessons.GroupProofs.Order.FixedPointsOfMonotoneMaps.fixed_points_by_iteration
+  scope: 'The whole statement: under the ascending chain condition or preservation of suprema of increasing sequences
+    the supremum of the iterates of 0 is the least fixed point, under the chain condition or for a finite lattice
+    the iterates reach it, and dually from the top. The proof follows the prose: the iterates climb below every
+    fixed point, a repetition in a finite lattice or the chain condition stops them, and otherwise the supremum
+    is fixed because the map preserves it; the dual half is the same lemma in the dual lattice. The examples that
+    follow the proof are left out.'

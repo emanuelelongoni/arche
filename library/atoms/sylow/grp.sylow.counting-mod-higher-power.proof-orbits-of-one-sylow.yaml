@@ -55,5 +55,12 @@ requires:
   reason: The orbit of R has size equal to the index of that intersection in S.
 - atom: grp.cosets.lagrange
   capability: apply
-  reason: Each orbit size is a power of p and is divisible by the prescribed power when its index is at
-    least that power.
+  reason: Each orbit size is a power of p and is divisible by the prescribed power when its index is at least that
+    power.
+lean:
+  path: lean/Arche/Lessons/Catalogue/Sylow/ContainmentAndOrbits.lean
+  declaration: Arche.Lessons.Catalogue.Sylow.ContainmentAndOrbits.congruence
+  scope: The size of each orbit, the formula for the number of Sylow subgroups as a sum over any choice of one representative
+    of each orbit, the congruence modulo p^j for j at least 1, and that its hypothesis always holds for j = 1. It
+    follows the prose; the lemma on p-subgroups that normalise a Sylow subgroup is taken from Mathlib. The remark
+    that the converse of part 2 fails, which the statement refers to another atom, is not included.

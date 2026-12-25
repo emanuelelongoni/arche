@@ -89,5 +89,12 @@ requires:
   reason: Compose one exponent map with the inverse of another to match specified generators.
 - atom: grp.foundations.isomorphism-preserves-order
   capability: apply
-  reason: Carry every power of the specified generator to the corresponding power of its image to prove
-    uniqueness.
+  reason: Carry every power of the specified generator to the corresponding power of its image to prove uniqueness.
+lean:
+  path: lean/Arche/Lessons/GroupProofs/Foundations/CyclicModels.lean
+  declaration: Arche.Lessons.GroupProofs.Foundations.CyclicModels.classification
+  scope: 'All three parts: the exponent maps from the integers and from the residues modulo n, the consequences
+    for isomorphism, and the unique isomorphism sending g to h. Equality of powers is cited from Mathlib as the
+    prose cites it, and the maps are built and composed as in the prose. Equal order is stated as both infinite,
+    or both finite with the same number of elements; for generators, order 0 stands for infinite order. The closing
+    remark on groups that are not cyclic is left out.'

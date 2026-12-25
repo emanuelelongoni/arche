@@ -40,5 +40,13 @@ techniques:
 requires:
 - atom: grp.order.complete-lattice
   capability: apply
-  reason: Existence of all infima gives a complete lattice and expresses its suprema as infima of upper
-    bounds.
+  reason: Existence of all infima gives a complete lattice and expresses its suprema as infima of upper bounds.
+lean:
+  path: lean/Arche/Lessons/GroupProofs/Order/LatticeLaws.lean
+  declaration: Arche.Lessons.GroupProofs.Order.LatticeLaws.intersection_structure
+  scope: Statements 1 to 3 for an intersection-closed family of subsets of any set, with the unfolding of the definition
+    for the empty subfamily and the remark that for a finite family the whole set and pairwise intersections suffice.
+    As in the prose, the intersection of a subfamily is shown to be its infimum, and the supremum is the infimum
+    of the upper bounds; Mathlib supplies only that last general fact, the cited theorem on complete lattices. The
+    two remarks that point to false statements (joins need not be unions, pairwise intersections do not suffice
+    for infinite families) are left out.

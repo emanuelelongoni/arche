@@ -9,7 +9,9 @@ body: |-
 
   The cosets $g^0 H, g^1 H, \dots, g^n H$ are $n + 1$ elements of $G/H$, a set with $n$ elements, so two of them are equal: $g^i H = g^j H$ for some $0 \le i < j \le n$. By [[grp.cosets.coset-equality]] this means $(g^i)^{-1} g^j = g^{j-i} \in H$. Put $k = j - i$; then $1 \le k \le n$ and $g^k \in H$.
 
-  Since $k \le n$, the number $k$ divides $n!$. A subgroup is closed under products ([[grp.foundations.subgroup]]), so $g^{n!} = (g^k)^{n!/k} \in H$. $\blacksquare$
+  Since $k \le n$, the number $k$ divides $n!$. A subgroup is closed under products ([[grp.foundations.subgroup]]), so $g^{n!} = (g^k)^{n!/k} \in H$.
+
+  For the exact set of exponents, let $d$ be the least $k \ge 1$ with $g^k \in H$; then $1 \le d \le n$. Write an integer $k$ as $k = qd + r$ with $0 \le r < d$. Since $g^k = (g^d)^q g^r$ and $(g^d)^q \in H$, the power $g^k$ lies in $H$ if and only if $g^r$ does, and by the choice of $d$ this happens only for $r = 0$. So the exponents $k$ with $g^k \in H$ are exactly the multiples of $d$. By [[grp.cosets.coset-equality]], $g^i H = g^j H$ if and only if $g^{j-i} \in H$, that is, if and only if $d$ divides $j - i$. So $H, gH, \dots, g^{d-1}H$ are different, every $g^i H$ is one of them, and $d$ is the number of distinct cosets among $H, gH, g^2H, \dots$. $\blacksquare$
 source:
   path: lessons/groups/cosets/03-index.md
   first: 225
@@ -39,3 +41,10 @@ requires:
 - atom: grp.cosets.coset-equality
   capability: apply
   reason: Converts the repeated coset among n+1 powers into a positive power in H.
+lean:
+  path: lean/Arche/Lessons/GroupProofs/Cosets/IntersectionsAndPowers.lean
+  declaration: Arche.Lessons.GroupProofs.Cosets.IntersectionsAndPowers.power_lands_by_pigeonhole
+  scope: 'The whole statement for a subgroup of finite index in any group. The first two claims follow the prose:
+    two of n + 1 cosets agree, and the resulting exponent divides the factorial of n. The description of all good
+    exponents and the count of cosets follow by dividing an exponent by the least good one. The remark about the
+    index as exponent is proved by an example in the symmetric group on three points.'

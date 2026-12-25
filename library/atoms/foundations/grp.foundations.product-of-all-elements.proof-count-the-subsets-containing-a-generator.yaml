@@ -62,3 +62,12 @@ requires:
 - atom: grp.foundations.exponent-two-order
   capability: apply
   reason: Enumerate that subgroup by generator subsets and count its elements.
+lean:
+  path: lean/Arche/Lessons/GroupProofs/Foundations/ProductOfAllElements.lean
+  declaration: Arche.Lessons.GroupProofs.Foundations.ProductOfAllElements.product_by_counting_subsets
+  scope: For every finite abelian group, both cases of the theorem, the reformulation of the second case, and the
+    square of the product being the identity. As in the prose, inverse pairs cancel, the remaining elements are
+    the products over subsets of k generators, each generator occurs 2^(k-1) times, and the cases k = 0, k = 1 and
+    k at least 2 are read off. The cited description by subsets of generators is obtained from a basis over the
+    field with two elements, supplied by Mathlib. The remarks on why commutativity and finiteness are assumed are
+    left out.

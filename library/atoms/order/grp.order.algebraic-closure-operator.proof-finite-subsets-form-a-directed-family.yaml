@@ -47,5 +47,12 @@ requires:
   reason: Closed sets are the fixed sets of the closure, and the closed family determines the operator.
 - atom: grp.order.generated-from-below
   capability: apply
-  reason: Each derived element depends on finitely many original elements, giving algebraicity for finitary
-    rules.
+  reason: Each derived element depends on finitely many original elements, giving algebraicity for finitary rules.
+lean:
+  path: lean/Arche/Lessons/GroupProofs/Order/ClosureAndCompleteLattices.lean
+  declaration: Arche.Lessons.GroupProofs.Order.ClosureAndCompleteLattices.algebraic_closure_operators
+  scope: For every closure operator on the subsets of a set, (a), (b) and (c) are equivalent and each implies (d),
+    and every nonempty chain is directed. The implications are those of the prose; for (c) to (a) the cited fact
+    on finitary rules is proved in place, by showing that the union of the closures of finite subsets is closed
+    under the rules. The remarks on subgroups, on operators that are not algebraic and on the converse from (d)
+    are left out.

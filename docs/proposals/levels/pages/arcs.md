@@ -258,7 +258,7 @@ A turn asks one question of everything. The atlas is then read from another root
 
 ### By what is approximated
 
-*What is this the limit of, and what survives the passage?* From [What does it mean that the line has no gaps?](analysis.md#line-gaps) through [When does repeating a step lead to a solution?](analysis.md#contraction), [What can be solved in power series that could not be solved before?](rings.md#completion), [What survives when functions converge, and what is lost?](analysis.md#function-limits), [How well can a fraction imitate an irrational number?](numbers.md#continued), [What does compactness let one do?](topology.md#compact), [What does an infinite extension know that its finite parts do not?](fields.md#infinite-galois), [What does a random walk look like from far away?](probability.md#brownian), [What does rounding do to an answer?](linear.md#numerics).
+*What is this the limit of, and what survives the passage?* From [What does it mean that the line has no gaps?](analysis.md#line-gaps) through [When does repeating a step lead to a solution?](analysis.md#contraction), [What can be solved in power series that could not be solved before?](rings.md#completion), [What survives when functions converge, and what is lost?](analysis.md#function-limits), [How well can a fraction imitate an irrational number?](numbers.md#continued), [What does compactness let one do?](topology.md#compact), [What does an infinite extension know that its finite parts do not?](fields.md#infinite-galois), [What does a random walk look like from far away?](probability.md#brownian), [Can an answer be trusted when every step was rounded?](computation.md#numerics).
 
 ### By which list appears
 

@@ -50,8 +50,15 @@ requires:
   reason: List the elements of the finitely generated group.
 - atom: grp.foundations.generated-subgroup
   capability: apply
-  reason: Adjoin one element at a time and use generator minimality to rule out the union being all of
-    G.
+  reason: Adjoin one element at a time and use generator minimality to rule out the union being all of G.
 - atom: grp.foundations.union-of-chain
   capability: apply
   reason: Use the increasing union as a subgroup containing all accepted elements.
+lean:
+  path: lean/Arche/Lessons/GroupProofs/Foundations/FinitelyGenerated.lean
+  declaration: Arche.Lessons.GroupProofs.Foundations.FinitelyGenerated.has_maximal_enumerate
+  scope: Every proper subgroup H of a finitely generated group lies in a maximal subgroup, a nontrivial finitely
+    generated group has a maximal subgroup, and every proper subgroup of a finite group lies in a maximal one. The
+    recursive construction, the properness and the maximality of the union follow the prose. The list of elements
+    is an infinite sequence that may repeat elements, so finite groups need no separate reading; the cited countability
+    of G is proved through words.

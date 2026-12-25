@@ -25,9 +25,7 @@ It means that a distance is small, and a distance is any function of two points 
    - *Afterwards the reader can* decide whether two distances on a set have the same limits
    - *Leads to* [When does a distance come from a length?](#nearness): Some distances come from a length of vectors.
    - *Leads to* [What is left of distance when only the open sets are kept?](topology.md#opens): Two distances with the same limits have the same open sets. What remains if one keeps the open sets and forgets the distance?
-   - *Leads to* [How many ways are there to say how large a fraction is?](numbers.md#hasse): The halving distance, with any prime in the place of 2, leads to new numbers.
-   - *Leads to* [Why do all the cosets of a subgroup have the same size?](groups.md#fibres): The balls of the halving distance are cosets. Why can each element of a coset name it?
-   - *Leads to* [What is a $p$-adic number?](numbers.md#hasse): Call two whole numbers close if their difference can be divided by $2$ many times. With a prime $p$ in the place of $2$, one gets the distance from which the $p$-adic numbers are made.
+   - *Leads to* [How many ways are there to say how large a fraction is?](numbers.md#hasse): Call two whole numbers close if their difference can be divided by $2$ many times. With a prime $p$ in the place of $2$, one gets the distance from which the $p$-adic numbers are made.
    - *Leads to* [Why do all the cosets of a subgroup have the same size?](groups.md#fibres): If two whole numbers are close when their difference can be halved often, every ball is a coset, such as $5 + 8\mathbb{Z}$. Each point of the ball is its centre, because each element of a coset can name it.
    - *Leads to* [When does repeating a step lead to a solution?](#contraction): A step that shortens all distances by one factor leads to a solution, if the space is complete.
    - *Leads to* [What inside a ring shows that it is a product?](rings.md#split-ring): Square $5$ again and again: $5, 25, 625, \dots$ The last digits settle, and lead to a number $e$ with endless digits and $e^2 = e$, neither $0$ nor $1$. Such an element splits a commutative ring into a product.
@@ -73,8 +71,7 @@ It means that a distance is small, and a distance is any function of two points 
    - *Needs* [What can be said with distances alone?](#nearness): Uniformly continuous maps keep Cauchy sequences.
    - *Helped by* [What does a product know of its factors?](categories.md#uniqueness): A completion is known by the maps out of it, a product by the maps into it. The proof that there is only one is the same: a map there, a map back, and only the identity does what the identity does.
    - *Helped by* [What is missing between the fractions?](#line-gaps): The rational numbers are the oldest example.
-   - *Leads to* [How many ways are there to say how large a fraction is?](numbers.md#hasse): Complete the rational numbers for the distance at a prime.
-   - *Leads to* [What is a $p$-adic number?](numbers.md#hasse): Let two fractions be close if the numerator of their difference, in lowest terms, is divisible by a high power of a prime $p$. The completion of the fractions for this distance is the field of $p$-adic numbers.
+   - *Leads to* [How many ways are there to say how large a fraction is?](numbers.md#hasse): Let two fractions be close if the numerator of their difference, in lowest terms, is divisible by a high power of a prime $p$. The completion of the fractions for this distance is the field of $p$-adic numbers.
    - *Leads to* [What does it mean to be free on something?](categories.md#free-forget): By [[ana.near.completion-arrows]] the completion is known by the maps out of it, as a free group is.
    - *Leads to* [How close is almost everywhere to everywhere?](#limit-integral): The continuous functions with the integral as norm are completed there by functions one can describe.
    - *For the writer:* Two ideas are met here. The first is the universal property. A completion is known up to one isometry by the maps out of it, and [[ana.near.completion-arrows]] (b) says that for a distance-preserving map into a complete space this property forces the image to be dense. The second is that every step of the construction is a choice that does not matter in the end. The proof with functions embeds a space into bounded functions, which form a complete space, as its first step shows. Explain "dense" by sequences: every point is a limit of points of the subset. Words such as "category" are not needed. Say that the first proof assumes the real numbers, so it does not make them out of nothing. Problem: x.ana.near.one-point, which is also the opening. Picture: the points $1,\frac12,\frac13,\ldots$ on a line with an empty circle at 0, and a second line with the graph of a function that jumps at $\sqrt2$.
@@ -443,7 +440,7 @@ Continuity is a promise about each point and its surroundings: a small enough st
    - *Needs* [In how many ways can one say that the line has no gaps?](#line-gaps): Bounded sequences have convergent subsequences, and finitely many out of a covering are enough.
    - *Needs* [Why is no value skipped?](#continuity): Continuous functions on the line.
    - *Helped by* [What can be said with distances alone?](#nearness): Uniformly continuous maps between any two spaces with a distance.
-   - *Leads to* [How do local facts become finite ones?](topology.md#compact): The proof of the largest value by a covering uses open sets only, and it holds wherever finitely many out of every covering are enough. The one tolerance for all points also needs a distance.
+   - *Leads to* [Is there one margin for all points?](topology.md#compact): The proof of the largest value by a covering uses open sets only, and it holds wherever finitely many out of every covering are enough. The one tolerance for all points also needs a distance.
    - *Leads to* [Why has a real symmetric matrix an orthonormal basis of eigenvectors?](linear.md#spectral): The unit vectors form a closed and bounded set. The vector at which a symmetric matrix gives the largest product is an eigenvector, and that there is one is the theorem of this page in more dimensions.
    - *Leads to* [How does one calculate with slopes, and what do they force?](#derivative-first): At a largest value inside the interval a derivative, if there is one, is zero. This begins the proof of the mean value theorem.
    - *Leads to* [Why are area and slope inverse to each other?](#riemann-integral): One tolerance for all points makes the sums of thin strips agree.
@@ -548,11 +545,10 @@ When the step brings any two points closer by one common factor below 1, and not
    - *Needs* [When does repeating a step lead to a solution?](#contraction): The one theorem that is used each time.
    - *Helped by* [How does Newton's method find a root?](#contraction): The step is a simplified form of Newton's.
    - *Helped by* [When does a law of change fix the future?](#contraction): The first case in which the points are functions.
-   - *Leads to* [How many ways are there to say how large a fraction is?](numbers.md#hasse): The roots modulo all powers of $p$ fit together to one new number.
-   - *Leads to* [What is a $p$-adic number?](numbers.md#hasse): Modulo each power of $7$ exactly one solution of $x^2 = 2$ has the remainder $4$ modulo $7$. These solutions fit together, and all of them at once are one number of a new kind, a $7$-adic root of $2$.
+   - *Leads to* [How many ways are there to say how large a fraction is?](numbers.md#hasse): Modulo each power of $7$ exactly one solution of $x^2 = 2$ has the remainder $4$ modulo $7$. These solutions fit together, and all of them at once are one number of a new kind, a $7$-adic root of $2$.
    - *Leads to* [What can one do in a space whose points are maps?](#operators): Matrices were points here. Linear maps of any normed space can be.
    - *Leads to* [What if points come closer and closer, and there is nothing where they should meet?](#nearness): Why nothing was missing had a different reason each time.
-   - Joins: [When can an equation be solved for some of its variables?](#implicit) · [What can be solved in power series that could not be solved before?](rings.md#completion) · [What dimension has a set that repeats itself?](dynamics.md#fractals) · [What does rounding do to an answer?](linear.md#numerics)
+   - Joins: [When can an equation be solved for some of its variables?](#implicit) · [What can be solved in power series that could not be solved before?](rings.md#completion) · [What dimension has a set that repeats itself?](dynamics.md#fractals) · [Can an answer be trusted when every step was rounded?](computation.md#numerics)
    - *For the writer:* Of the statement on self-similar sets only the existence and uniqueness of the set belong here, not its dimension.
 
 ## The derivative
@@ -1080,7 +1076,7 @@ Linear algebra with limits.
 ### What goes wrong in infinitely many dimensions?
 
 1. **What is no longer compact?** 4 atoms.
-   - *Needs, traced:* [Are there enough continuous linear measurements?](#banach) · [What does compactness mean for a distance?](topology.md#compact) · [Why are products of compact spaces compact?](topology.md#compact) · [In how many ways can one say that the line has no gaps?](#line-gaps)
+   - *Needs, traced:* [Are there enough continuous linear measurements?](#banach) · [What does compactness mean for a distance?](topology.md#compact) · [What does it cost that every product of compact spaces is compact?](topology.md#compact) · [In how many ways can one say that the line has no gaps?](#line-gaps)
 2. **What does completeness force on a family of operators?** 3 atoms.
    - *Needs, traced:* [What exists because most things are like it?](topology.md#baire)
 3. **Are there enough continuous linear measurements?** 8 atoms.
@@ -1105,7 +1101,7 @@ Linear algebra with limits.
 1. **Why is a spectrum never empty?** 4 atoms.
    - *Needs, traced:* [What can go wrong?](#fourier-converge) · [How much of such a function decides all of it?](#holomorphic) · [What does a circle know about its inside?](#holomorphic) · [What does an invertible derivative give?](#implicit)
 2. **What is a function of an operator?** 3 atoms.
-   - *Needs, traced:* [Why are products of compact spaces compact?](topology.md#compact) · [When must a sequence of functions have a convergent subsequence?](topology.md#function-spaces) · [Why is a spectrum never empty?](#spectral-ana)
+   - *Needs, traced:* [What does it cost that every product of compact spaces is compact?](topology.md#compact) · [When must a sequence of functions have a convergent subsequence?](topology.md#function-spaces) · [Why is a spectrum never empty?](#spectral-ana)
 3. **What is a self-adjoint operator when it is not bounded?** 6 atoms.
 4. **What does the spectral theorem say for all of them?** 3 atoms.
    - *Needs, traced:* [Are there enough continuous linear measurements?](#banach) · [Which operators are almost finite?](#compact-operators) · [Why do unitary motions come from self-adjoint operators?](#evolution) · [Can a function hide from all waves?](#fourier-series) · [May one integrate in either order?](#limit-integral) · [What is a self-adjoint operator when it is not bounded?](#spectral-ana)
@@ -1255,12 +1251,12 @@ Equations and integrals with a very large or a very small number in them, and eq
 1. **Which place wins?** 2 atoms.
    - *Needs, traced:* [What is the Gamma function?](#continuation) · [What are the three theorems?](#limit-integral) · [Which areas can be calculated?](#riemann-integral)
 2. **What is left when almost everything cancels?** 3 atoms.
-   - *Needs, traced:* [How rigid is such a function?](#holomorphic) · [What does complex differentiability say about directions?](#holomorphic) · [What are the three theorems?](#limit-integral) · [Which areas can be calculated?](#riemann-integral)
+   - *Needs, traced:* [How much of such a function decides all of it?](#holomorphic) · [When does a round trip cost nothing?](#holomorphic) · [What are the three theorems?](#limit-integral) · [Which areas can be calculated?](#riemann-integral)
 3. **Which way leads through the pass?** 1 atoms.
    - *Needs, traced:* [What are the three theorems?](#limit-integral)
    - *Missing, statement:* For an integral of an analytic function along a path that can be moved through a simple saddle, so that the real part of the exponent is greatest only there, the first term of the asymptotic expansion is given by the saddle. The method of steepest descent joins the two methods before it.
 4. **What does a fast wave do in a medium that changes slowly?** 1 atoms.
-   - *Needs, traced:* [What does complex differentiability say about directions?](#holomorphic) · [What are the three theorems?](#limit-integral) · [Which areas can be calculated?](#riemann-integral)
+   - *Needs, traced:* [When does a round trip cost nothing?](#holomorphic) · [What are the three theorems?](#limit-integral) · [Which areas can be calculated?](#riemann-integral)
    - *Missing, statement:* A linear equation of second order with a large parameter and a positive smooth coefficient on a closed interval has two solutions given by the Liouville–Green formula, with a bounded relative error. The WKB method away from turning points.
 
 <a id="thin-layers"></a>

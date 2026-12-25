@@ -46,3 +46,11 @@ requires:
 - atom: grp.actions.orbit-counting
   capability: apply
   reason: Average the fixed-colouring count, whose only nonzero contribution comes from the identity.
+lean:
+  path: lean/Arche/Lessons/Catalogue/Actions/DistinctColourings.lean
+  declaration: Arche.Lessons.Catalogue.Actions.DistinctColourings.by_averaging
+  scope: For a faithful action of a finite group on n points and k ≥ n colours, the action on the injective colourings
+    is free, the number of orbits is k(k-1)...(k-n+1) divided by the order of the group, and for k = n the injective
+    colourings are the bijective ones, with n! divided by the order as number of orbits. The orbits are counted
+    by averaging the numbers of fixed colourings, as in the prose. The number of injective colourings is taken from
+    Mathlib.

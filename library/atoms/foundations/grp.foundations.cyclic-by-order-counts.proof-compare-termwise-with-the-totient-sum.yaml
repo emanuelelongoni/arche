@@ -37,8 +37,8 @@ annotations:
   uses_note:
   - '[[grp.foundations.order-divides-group-order]], [[grp.foundations.totient-sum]], [[grp.foundations.order-of-cyclic-group]].'
   packaging:
-  - 'Direct. The technique is [[tech.squeeze-a-sum]]: termwise inequalities between two sums with equal
-    totals are all equalities.'
+  - 'Direct. The technique is [[tech.squeeze-a-sum]]: termwise inequalities between two sums with equal totals are
+    all equalities.'
 techniques:
 - atom: tech.count-elements-by-order
   citation: The $n$ elements are sorted by their order $d$. The class of $d$ has at most $\varphi(d)$ elements,
@@ -58,3 +58,11 @@ requires:
 - atom: grp.foundations.order-of-cyclic-group
   capability: apply
   reason: Use the element with order equal to the group order to generate the group.
+lean:
+  path: lean/Arche/Lessons/GroupProofs/Foundations/CyclicByRootCounts.lean
+  declaration: Arche.Lessons.GroupProofs.Foundations.CyclicByRootCounts.squeeze
+  scope: For a finite group of order n with at most phi(d) elements of each order d dividing n, equality holds for
+    every d, phi(n) is at least 1, there are phi(n) elements of order n, and the group is cyclic. The elements are
+    sorted by order and the two sums are compared termwise, as in the prose; Mathlib supplies the totient identity
+    and the divisibility of the group order by element orders. The remarks on infinite groups and on prime divisors
+    are left out.

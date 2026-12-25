@@ -26,7 +26,7 @@ body: |-
   by the laws of exponents, then $(2)$, then the laws of exponents, then $(1)$. Cancelling $b^n$ on the left gives $ba = ab$. The second sentence of the theorem follows by applying the first to every pair. $\blacksquare$
 
 
-  The proof uses nothing about $a$ and $b$ except the three equations, so it works for any integer $n$, negative or not. With only two consecutive exponents it stops at $(1)$: every $b^n$ commutes with $a$, and no more ([[grp.foundations.false-two-consecutive-powers]]).
+  The proof uses nothing about $a$ and $b$ except the three equations, so it works for any integer $n$, negative or not. With only two consecutive exponents $n$ and $n + 1$ it stops at $(1)$: for this one $n$, $b^n$ commutes with $a$, which does not force $ab = ba$ ([[grp.foundations.false-two-consecutive-powers]]).
 source:
   path: lessons/groups/foundations/05-exponents.md
   first: 310
@@ -68,3 +68,10 @@ requires:
 - atom: grp.foundations.cancellation-right
   capability: apply
   reason: Remove the final b when comparing the expansion at consecutive exponents.
+lean:
+  path: lean/Arche/Lessons/GroupProofs/Foundations/SubgroupsOfZAndConsecutivePowers.lean
+  declaration: Arche.Lessons.GroupProofs.Foundations.SubgroupsOfZAndConsecutivePowers.three_consecutive_powers
+  scope: The theorem for one pair in any group and any integer n, the consequence that the group is abelian, and
+    an example in the symmetric group on three symbols showing that two consecutive exponents do not suffice. The
+    two evaluations of the power n+1 and the cancellations are those of the prose; the remark after the proof on
+    what two exponents give is left out.

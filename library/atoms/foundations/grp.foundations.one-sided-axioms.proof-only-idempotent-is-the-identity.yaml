@@ -42,3 +42,10 @@ requires:
 - atom: grp.foundations.neutral-element
   capability: apply
   reason: Simplify left multiplication by e to prove that ab is idempotent and that ae = a.
+lean:
+  path: lean/Arche/Lessons/GroupProofs/Foundations/ExponentsAndOneSidedAxioms.lean
+  declaration: Arche.Lessons.GroupProofs.Foundations.ExponentsAndOneSidedAxioms.oneSidedAxioms_onlyIdempotent
+  scope: 'The same full statement as for the first proof: both one-sided versions, the converse with the equivalence,
+    and the example with mismatched sides. The Lean follows the second proof: the only element equal to its own
+    square is e, and ab is equal to its own square when ba = e. The passage to the reversed operation is a lemma
+    shared with the first proof.'

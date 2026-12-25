@@ -1,0 +1,39 @@
+# Mathematics that the page states in its own words and that no atom holds, with certificates by Opus 5.6 subagents.
+- id: m1
+  place: Counting orbits
+  claim: In S_6 let A = {e,(12)(34),(13)(24),(14)(23)} and B = {e,(12)(34),(12)(56),(34)(56)}. Both are subgroups
+    of order 4 and index 180. Every element of S_6 fixes as many left cosets of A as of B. A and B are not conjugate.
+  lean:
+    path: lean/Arche/Developments/Levels/UniformFibres.lean
+    declaration: Arche.Developments.Levels.UniformFibres.m1
+    scope: The whole claim.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+- id: m2
+  place: The index
+  claim: A group of order 36 that acts transitively on four points contains an element other than e that moves none
+    of them. (As in index.)
+  lean:
+    path: lean/Arche/Developments/Levels/UniformFibres.lean
+    declaration: Arche.Developments.Levels.UniformFibres.m2
+    scope: The whole claim, for every such group and set.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+- id: m3
+  place: Fixed points
+  claim: A group of order 9 that acts on 20 points fixes at least two of them.
+  lean:
+    path: lean/Arche/Developments/Levels/UniformFibres.lean
+    declaration: Arche.Developments.Levels.UniformFibres.m3
+    scope: The whole claim, for every such group and set.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound

@@ -1,18 +1,19 @@
 ---
 level: treatise
 unit: uniform-fibres
-way: argument
 title: The same number over every point
 question: How little need one know of a group that moves things about?
 ---
 Everything, one would think. In fact one can give away almost all of it, a little at a time, and something can be proved with what is left at every stage. There are five stages, and each is an inquiry.
+
+Think of a cube that is turned, and of the colour on top. The turns that bring up one colour are the *fibre* over it. The colours are points that the group moves, and all that follows is about such points.
 
 ::ladder
 
 ## Fibres: we know who does it
 
 @ fibres
-At first nothing is hidden. We know the group, the subgroup, and which element carries which point where. So we can say *why* the same number stands over every point: one group moves every fibre. It is the only stage at which one can point at the elements themselves.
+At first nothing is hidden. We know the group, the subgroup, and which element carries which point where. So we can say *why* the same number stands over every point: one group moves every fibre. It is the only stage at which one can name an element and a point, and say where the one carries the other.
 
 ## Coset actions: we forget the names
 
@@ -31,12 +32,12 @@ $$\begin{gathered}
 \lbrace e,\ (1\,2)(3\,4),\ (1\,2)(5\,6),\ (3\,4)(5\,6)\rbrace .
 \end{gathered}$$
 
-Each time there are $180$ cosets, and every element of $S_6$ leaves exactly as many of them alone in the first action as in the second. But the two actions are not the same. The first subgroup never moves $5$ and $6$, the second leaves no number alone, so they are not conjugate. The numbers cannot tell the difference, for they depend only on how many products of two swaps each subgroup contains, and both contain three.
+Each time there are $180$ cosets, and every element of $S_6$ leaves exactly as many of them alone in the first action as in the second. But the two actions are not the same. The first subgroup never moves $5$ and $6$, the second leaves no number alone, so they are not conjugate. The numbers cannot tell the difference. For how many cosets an element leaves alone depends only on how many of its conjugates lie in the subgroup, and in both subgroups there are the identity and three products of two swaps, which are all conjugate in $S_6$.
 
 ## The index: we forget the elements
 
 @ index
-Of all these numbers keep one, that of the identity, which leaves everything alone. So we know only *how many* points there are. What can that say? That there is little room. A group of order $36$ that moves four points about, and can carry each to each, has only $24$ ways to do it. So some of its elements other than the identity do nothing at all, and they form a normal subgroup that nobody had asked for. The smaller the index, the more is forced.
+Of all these numbers keep one, that of the identity, which leaves everything alone. So we know only *how many* points there are. What can that say? That there is little room. A group of order $36$ that moves four points about, and can carry each to each, has only $24$ ways to do it. So some of its elements other than the identity do nothing at all, and together with the identity all such elements form a normal subgroup that nobody had asked for. The smaller the index, the more is forced.
 
 ## Fixed points: we forget even the number
 
@@ -45,7 +46,7 @@ At last keep only what remains when the number is divided by a prime $p$. If the
 
 ## Going down is not getting weaker
 
-Read from top to bottom, less is known at each step. Read for what can be done with it, each step reaches further. A reason that needs the names of the elements helps only someone who has the elements. A remainder can be known when nothing else is, and that is how one proves that a thing exists before anyone has seen it. So the last inquiry finds a fixed point in a set of which it knows only the size, and the first could not have begun.
+Read from top to bottom, less is known at each step. Read for what can be done with it, each step reaches further. A reason that needs the names of the elements helps only someone who has the elements. A remainder can be known when nothing else is, and that is how one proves that a thing exists before anyone has seen it. So the last inquiry finds a fixed point in a set of which it knows only the size, where the first, which asks what each element does to each point, would have nothing to work with.
 
 ## Around it
 

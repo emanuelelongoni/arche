@@ -1,16 +1,15 @@
 ---
 level: subject
 unit: groups
-way: history
 title: Groups
 question: What does a group act on?
 ---
-The answer has changed again and again in a hundred and forty years, and many parts of the subject began with one of the changes.
+To each element of a group belongs a way of moving something about, and one says that the group *acts* on it. What is this something? The answer has changed again and again in a hundred and forty years, and many parts of the subject began with one of the changes.
 
 ## 1771 | On the roots of an equation
 
 @ uniform-fibres
-Lagrange permutes the roots of an equation and counts how many values an expression takes. There is no group yet. There is only a number, and the discovery that it divides $1 \cdot 2 \cdots n$.[^lagrange]
+Lagrange permutes the roots of an equation and counts how many values an expression takes. For four roots, $x_1x_2 + x_3x_4$ takes three. There is no group yet. There is only a number, and the discovery that it divides $1 \cdot 2 \cdots n$.[^lagrange]
 
 [^lagrange]: J.-L. Lagrange, *Réflexions sur la résolution algébrique des équations*, art. 97, Œuvres III, pp. 370–371. [The volume](https://archive.org/details/oeuvresdelagrang03lagr)
 
@@ -49,9 +48,9 @@ Camille Jordan gives a whole treatise to groups of substitutions. To each equati
 ## 1897 and 1911 | On vectors
 
 @ representations matrices
-In the same preface Burnside explains why his book says much about permutations and nothing about groups of matrices: "it would be difficult to find a result that could be most directly obtained by the consideration of groups of linear transformations".
+In the same preface Burnside explains why his book often represents a group by permutations, and never by matrices: "it would be difficult to find a result that could be most directly obtained by the consideration of groups of linear transformations".
 
-Fourteen years later he writes a new preface. The reason he gave, he says, "no longer holds good. In fact it is now more true to say that for further advances in the abstract theory one must look largely to the representation of a group as a group of linear substitutions."[^b1911] Frobenius had founded the theory of characters, which attaches a number to every element of such a group, in 1896, a year before the first preface. Between the two editions he carried it further, and Burnside came to its main results by a way of his own. The second edition has five chapters on it.
+Fourteen years later he writes a new preface. The reason he gave, he says, "no longer holds good. In fact it is now more true to say that for further advances in the abstract theory one must look largely to the representation of a group as a group of linear substitutions."[^b1911] Frobenius had founded the theory of characters, which is about groups of matrices, in 1896, a year before the first preface. Between the two editions he carried it further, and Burnside came to its main results by a way of his own. The second edition has five chapters on it.
 
 It is rare that an author takes a sentence back so plainly, at the front of the same book.
 
@@ -59,7 +58,7 @@ It is rare that an author takes a sentence back so plainly, at the front of the 
 
 ## What the changes have in common
 
-One could think that the things a group moves are its applications, and that the group itself is the table. Cayley's paper allows one to think so. But more than once a question about the group itself was first answered by giving the group something new to move: its own subsets, or vectors. The table says what a group is. To find out something about it, one lets it act.
+One could think that the things a group moves are its applications, and that the group itself is the table. Cayley's paper allows one to think so. But more than once a question about the group itself was answered by giving the group something new to move: its own subsets, or vectors. The table says what a group is. To find out something about it, one lets it act.
 
 ## What is not told here
 
@@ -68,6 +67,13 @@ Three parts of the subject have no place in this account: how groups are put tog
 
 ## Around it
 
-- **Where it came from.** Equations and their fields. `fields`
-- **What it met on the way.** Matrices and vectors. `linear`
-- **Where it was already at work, unnamed.** Remainders of powers, in Euler's paper of 1758. `numbers`
+Groups are always found in somebody else's house. With each neighbour they share something, and with each there is a point where the likeness stops.
+
+- **Numbers.** The remainders $1, \dots, p-1$ on division by a prime form a group under multiplication, and for it Lagrange's theorem is Fermat's. But remainders can be added too, and how the two operations meet, a group cannot see. `division`
+- **Fields.** Between a field and the larger one that all the roots of a polynomial generate, if they are all different, the fields match the subgroups of a finite group, one to one. Whether every finite group occurs, if one starts from the rational numbers, nobody knows. `galois`
+- **Linear algebra.** The solutions of a system of equations, if there are any, are a coset. But every subspace has a partner that fills up the rest without overlapping it, and a subgroup need not have one. `complements`
+- **Geometry.** The shifts of a plane are a group, and the plane is a copy of it with no first point. Of a figure, the group knows only what is symmetric about it. `plane-motions`
+- **Topology.** Loops in a space move the sheets that lie above a point. Whether the group then tells everything depends on the space near each point, and of this it knows nothing. `coverings`
+- **Combinatorics.** As soon as one asks which necklaces are the same, a group has entered. It says how many there are, and gives no list. `orbit-counting`
+- **Logic.** A group can be given by finitely many letters and laws, and there is one for which no procedure decides which words the laws make equal to one. `undecidable-words`
+- **Categories.** A group is a category with one object in which every arrow can be undone. What is true of all categories says little about the number sixty. `arrows`

@@ -54,6 +54,12 @@ import Arche.Developments.LagrangeEqualCosets.Claim4
 import Arche.Developments.LagrangeEqualCosets.Claim5
 import Arche.Developments.LagrangeEqualCosets.Claim6
 import Arche.Developments.LagrangeEqualCosets.Claim7
+import Arche.Developments.Levels.CosetActions
+import Arche.Developments.Levels.Fibres
+import Arche.Developments.Levels.FixedPoints
+import Arche.Developments.Levels.Index
+import Arche.Developments.Levels.OrbitCounting
+import Arche.Developments.Levels.UniformFibres
 import Arche.Developments.MakeItZero.Claim1
 import Arche.Developments.MakeItZero.Claim2
 import Arche.Developments.MakeItZero.Claim3

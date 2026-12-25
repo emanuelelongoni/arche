@@ -1,0 +1,176 @@
+owner: dev.lin.det.maps.same-factor
+piles:
+- name: factor
+  title: One factor
+  show: 2
+  place: before "The map was a multiplication"
+  note: '*One example is enough.* If you know the factor for the area of one parallelogram that is not flat, you know it
+    for all. And where no matrix is given, choose a basis that suits the map.'
+  items:
+  - id: dev.lin.det.maps.same-factor/one-parallelogram-tells
+    marks: {purpose: one-factor, capability: apply, about: [lin.volume.scaling], needs: [], world: the plane, load: 1, belief: How
+        a map changes an area depends on the parallelogram.}
+    form: numbers
+    question: All areas in this question have a sign. A linear map $T$ from the real plane to itself sends the sides of
+      one parallelogram of area $2$ to the sides of a parallelogram of area $-6$.
+    rows:
+    - What is $\det T$?
+    - What is the area after $T$, if it was $5$ before?
+    answer:
+    - -3
+    - -15
+    explanation: All areas are multiplied by one factor, the determinant. From $2$ to $-6$ it is $-3$. So $5$ becomes $-15$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/SameFactor.lean
+      declaration: Arche.Drills.Items.SameFactor.one_parallelogram_tells
+      scope: For every linear map T of the real plane to itself that sends the sides of one parallelogram of area 2 to the
+        sides of one of area -6, det T is -3 and every parallelogram of area 5 becomes one of area -15; and there is such
+        a T. It is proved too that every linear T multiplies all areas with a sign by det T, so that one parallelogram that
+        is not flat gives det T.
+  - id: dev.lin.det.maps.same-factor/without-a-matrix
+    marks: {purpose: determinant-without-a-matrix, capability: apply, about: [lin.volume.scaling], needs: [], world: small
+        real spaces, load: 2}
+    form: numbers
+    question: Find the determinants of three linear maps on real vector spaces.
+    rows:
+    - The reflection of the plane in a line through $0$
+    - The projection of the plane onto a line through $0$, at right angles
+    - 'On the polynomials of degree at most $2$: the map that sends $p(X)$ to $p(2X)$'
+    answer:
+    - -1
+    - 0
+    - 8
+    explanation: 'For the reflection take a basis with one vector on the line and one at right angles to it: the first stays,
+      the second changes its sign. The projection sends a vector other than $0$ to $0$; put it into a basis. In the basis
+      $1, X, X^2$ the third map has the diagonal $1, 2, 4$ and zeros elsewhere.'
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/SameFactor.lean
+      declaration: Arche.Drills.Items.SameFactor.without_a_matrix
+      scope: In every real inner product space of dimension 2 the reflection in a line through 0 has the determinant -1
+        and the projection onto the line at right angles has the determinant 0; the map p(X) to p(2X) on the real polynomials
+        of degree at most 2 has the determinant 8. It is proved too that there is a basis with one vector on the line and
+        one at right angles to it, that the reflection fixes the first and changes the sign of the second, that a linear
+        map which sends a vector other than 0 to 0 has the determinant 0, and that the third map has the diagonal 1, 2,
+        4 and zeros elsewhere in the basis 1, X, X^2.
+- name: product
+  title: Maps in a row
+  show: 1
+  place: before "One vector at a time"
+  note: '*Follow a box.* Let the maps act one after the other, and watch by which factor the volume of a box has been multiplied
+    in the end. And remember how many vectors span a box in this space.'
+  items:
+  - id: dev.lin.det.maps.same-factor/factors-in-a-row
+    marks: {purpose: product-rule, capability: apply, about: [lin.volume.scaling], needs: [], world: dimension 3, load: 1,
+      belief: 'If a map is doubled, its determinant is doubled.'}
+    form: numbers
+    question: Let $S$ and $T$ be invertible linear maps of a real space of dimension $3$ to itself, with $\det S = 2$ and
+      $\det T = -3$.
+    rows:
+    - What is $\det(ST)$?
+    - What is $\det(TST^{-1})$?
+    - What is $\det(2S)$?
+    answer:
+    - -6
+    - 2
+    - 16
+    explanation: 'The factors are multiplied: $2 \cdot (-3) = -6$. In $TST^{-1}$ the factors $-3$ and $-\frac13$ cancel.
+      And $2S$ makes each of the three sides twice as long as $S$ does, so the factor is $2^3 \cdot 2 = 16$.'
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/SameFactor.lean
+      declaration: Arche.Drills.Items.SameFactor.factors_in_a_row
+      scope: For all linear maps S and T of a real space of dimension 3 to itself with det S = 2 and det T = -3, T has exactly
+        one inverse, and the three determinants are -6, 2 and 16; on every such space there are such S and T. It is proved
+        too that determinants are multiplied, that the inverse of T has the determinant -1/3, and that det(cS) is c^3 det
+        S for every real c.
+- name: trace
+  title: The trace
+  show: 2
+  place: before "Two different spaces"
+  note: '*Add up the diagonal, in a basis that you like.* The trace is the same in every basis. In a product of two maps
+    the order does not matter for the trace. With three maps be careful, and test it with small matrices.'
+  items:
+  - id: dev.lin.det.maps.same-factor/three-traces
+    marks: {purpose: trace-without-a-matrix, capability: apply, about: [lin.volume.trace], needs: [], world: small real
+        spaces, load: 1}
+    form: numbers
+    question: The trace of a linear map is the sum of the diagonal entries of its matrix, in any basis. Find the traces
+      of three linear maps on real vector spaces.
+    rows:
+    - The projection of space onto a plane through $0$, at right angles
+    - The derivative, on the polynomials of degree at most $3$
+    - 'On the polynomials of degree at most $2$: the map that sends $p(X)$ to $p(2X)$'
+    answer:
+    - 2
+    - 0
+    - 7
+    explanation: 'For the projection take two basis vectors in the plane and one at right angles: the diagonal is $1, 1,
+      0$. The derivative sends $1$ to $0$ and $X^k$ to $kX^{k-1}$ for $k \ge 1$, so the whole diagonal is $0$ in the basis
+      $1, X, X^2, X^3$. The third map has the diagonal $1, 2, 4$ in the basis $1, X, X^2$.'
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/SameFactor.lean
+      declaration: Arche.Drills.Items.SameFactor.three_traces
+      scope: In every real inner product space of dimension 3 the projection onto a plane through 0 at right angles has
+        the trace 2; the derivative on the real polynomials of degree at most 3 has the trace 0; the map p(X) to p(2X) on
+        those of degree at most 2 has the trace 7. It is proved too that the trace is the sum of the diagonal entries in
+        any basis, that there is a basis with two vectors in the plane and one at right angles, and that the diagonals in
+        the bases of the explanation are 1, 1, 0, then 0, 0, 0, 0, and 1, 2, 4.
+  - id: dev.lin.det.maps.same-factor/three-factors
+    marks: {purpose: trace-of-a-product, capability: explain, about: [lin.volume.trace], needs: [], world: real matrices,
+      load: 2, belief: Under the trace one may put the factors in any order.}
+    form: yesno
+    question: The trace of a square matrix is the sum of its diagonal entries. Is $\operatorname{tr}(ABC) = \operatorname{tr}(BAC)$
+      for all real matrices $A, B, C$ with $2$ rows and $2$ columns?
+    answer: false
+    explanation: Take $A = \begin{pmatrix} 0 & 1 \\ 0 & 0 \end{pmatrix}$, $B = \begin{pmatrix} 0 & 0 \\ 1 & 0 \end{pmatrix}$
+      and $C = \begin{pmatrix} 1 & 0 \\ 0 & 0 \end{pmatrix}$. Then $ABC = C$ has the trace $1$, and $BAC = 0$. What is true
+      is $\operatorname{tr}(MN) = \operatorname{tr}(NM)$ for two factors. With $M = A$ and $N = BC$ it gives $\operatorname{tr}(ABC)
+      = \operatorname{tr}(BCA)$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/SameFactor.lean
+      declaration: Arche.Drills.Items.SameFactor.three_factors
+      scope: 'It is refuted that tr(ABC) = tr(BAC) for all real 2 by 2 matrices: for the three matrices of the explanation
+        ABC = C has the trace 1 and BAC = 0. It is proved too that tr(ABC) = tr(BCA) for all real 2 by 2 matrices A, B,
+        C, and that tr(MN) = tr(NM) for any two.'
+- name: spaces
+  title: Which numbers have a meaning?
+  show: 1
+  place: before the proof from memory
+  note: '*Change the ruler.* Take another basis in one of the two spaces, for example with one vector doubled. Which of
+    these things feel it, and which do not?'
+  items:
+  - id: dev.lin.det.maps.same-factor/what-does-not-depend
+    marks: {purpose: what-needs-a-unit, capability: explain, about: [lin.volume.false-two-spaces], needs: [], world: two
+        spaces of dimension 3, load: 2, belief: The determinant of a linear map between two spaces does not depend on the
+        bases.}
+    form: choice
+    many: true
+    question: 'Let $V$ and $W$ be two real vector spaces of dimension $3$, and $T : V \to W$ a linear map. For each basis
+      of $V$ and each basis of $W$ one gets a matrix of $T$. Which of these are the same for all choices of the two bases,
+      for every such $T$?'
+    options:
+    - the rank of the matrix
+    - the determinant of the matrix
+    - whether the determinant of the matrix is $0$
+    - the trace of the matrix
+    answer:
+    - 0
+    - 2
+    explanation: 'The rank is the dimension of the image, and no basis occurs in it. The determinant is $0$ exactly if the
+      rank is less than $3$. But if a basis vector of $W$ is doubled, a row of the matrix is halved, and so is the determinant,
+      and for an invertible $T$ it is not $0$. The trace changes too: for an invertible $T$ one can choose bases with the
+      identity matrix, trace $3$, and then double a basis vector of $V$. This gives the trace $4$.'
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/SameFactor.lean
+      declaration: Arche.Drills.Items.SameFactor.what_does_not_depend
+      scope: For all real spaces V and W of dimension 3 and every linear T from V to W, the rank of the matrix, and whether
+        its determinant is 0, are the same for all choices of the two bases; the determinant and the trace are not the same
+        for every T. It is proved too that the rank is the dimension of the image, that the determinant is 0 exactly if
+        the rank is less than 3, that doubling a basis vector of W halves a row of the matrix and the determinant, and that
+        an invertible T has the identity matrix in suitable bases, with the trace 3, which becomes 4 if a basis vector of
+        V is doubled.

@@ -33,7 +33,7 @@ Which sequences converge to which points and which maps are continuous, but not 
    - *Afterwards the reader can* tell what changes when the other point is the open one
    - *Afterwards the reader can* find a map to two points that detects a given failure of continuity
    - *Needs* [What is left of distance when only the open sets are kept?](#opens): The space with two points, and the bijection.
-3. **What do countable lists buy?** 6 atoms.
+3. **What do countable lists buy?** **Exists:** `dev.top.base.construct.countable-lists`. 6 atoms.
    - *Answer:* That sequences and countable choices are enough. In a space with a distance each point has a countable list of balls that suffices around it. For the whole space one countable list of open sets suffices exactly when some countable set of points comes near every point. Without a distance the two are no longer equivalent.
    - *Opening:* The open sets of the real line are more than anyone could list. But every one of them is a union of intervals with rational ends, and those can be listed.
    - *Afterwards the reader can* build a countable base from a countable dense set in a metric space, and the other way round

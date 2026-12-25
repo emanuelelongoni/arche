@@ -1,0 +1,99 @@
+# The mathematics that the reading states in its own prose and that no atom holds, with its certificates (R16).
+- id: m1
+  place: The opening, "A list of points" and its pause
+  claim: 'No sequence of real numbers contains every real number. If f, g : X -> R are continuous on a topological space
+    X and agree on a dense set, then f = g. The set of points where f and g differ is open. In particular a continuous f
+    : R -> R is determined by its values at the rational numbers. On the real numbers with the distance 1 between any two
+    different points every function to R (and to any space) is continuous, and for every countable set C of points there
+    are two different continuous functions to R that agree on C; the only dense subset is the whole. In the space S = {0,1}
+    with the open sets {}, {1}, S the set {1} is dense, the identity and the constant map 1 are continuous S -> S and agree
+    on {1}, and they are different; the set where they differ is {0}, which is not open.'
+  lean:
+    path: lean/Arche/Developments/CountableLists/Claim1.lean
+    declaration: Arche.Developments.CountableLists.Claim1.certificate
+    scope: The whole claim. The dust is the set of real numbers with the distance 1 between different points, and maps from
+      it to every topological space are treated. The space S is a set with the two points 0 and 1 and exactly the three
+      open sets named.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m2
+  place: '"A list of open sets"'
+  claim: 'The sets {x : x < a}, a real, are open and different for different a. For every open U in R and x in U there are
+    rational a < x < b with all numbers between a and b in U; these intervals form a countable base of R. So U is the union
+    of the intervals with rational ends that it contains. The set of all open intervals of R is an uncountable base of R.'
+  lean:
+    path: lean/Arche/Developments/CountableLists/Claim2.lean
+    declaration: Arche.Developments.CountableLists.Claim2.certificate
+    scope: The whole claim, for intervals with ends a < b. The remark that balls with rational centre and radius are not
+      needed is not a mathematical statement and is left out; the proof uses only intervals with rational ends.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m3
+  place: '"When there is no distance", and the margin note with the star'
+  claim: Let X be the real numbers, and call a set open if it is empty or contains 0. This is a topology. {0} is dense.
+    For every x the set {0, x} is open, is contained in every open set that contains x, and belongs to every base. So no
+    base is countable, and no distance on X has these open sets. The set {0} is open and does not contain x if x is not
+    0. For x different from 0 the subspace {0, x} has exactly the open sets {}, {0} and {0, x}.
+  lean:
+    path: lean/Arche/Developments/CountableLists/Claim3.lean
+    declaration: Arche.Developments.CountableLists.Claim3.certificate
+    scope: The whole claim. That the sets which are empty or contain 0 form a topology is proved where the space is defined.
+      The open sets of the subspace {0, x} are the intersections of open sets with it. A distance is a metric, and its open
+      sets are those that contain a ball around each of their points.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m4
+  place: '"A list around one point"'
+  claim: Let p be a point of a space with a countable local base V_1, V_2, ... (open sets that contain p, such that each
+    open set that contains p contains one of them), and let A be a set that meets every open set that contains p. If x_n
+    lies in A and in V_1, ..., V_n for every n, then x_n converges to p, and such a sequence exists. In a space with a distance
+    the balls B(p, 1/n) are a local base at p. In a space with a countable base the members that contain p are a countable
+    local base at p. On the real numbers with the distance 1 between different points {{x}} is a local base at x, every
+    base contains every {x}, and there is no countable base.
+  lean:
+    path: lean/Arche/Developments/CountableLists/Claim4.lean
+    declaration: Arche.Developments.CountableLists.Claim4.certificate
+    scope: The whole claim. The countable local base is given as an infinite sequence in which members may be repeated,
+      so finite ones are included. Convergence to p means that every open set that contains p contains all terms from some
+      place on.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m5
+  place: The three problems
+  claim: '(1) In a space with a countable dense subset every family of non-empty open sets, no two of which have a point
+    in common, is countable. If f : R -> R satisfies f(x) <= f(y) for x <= y, then the set of the points p for which there
+    are u < v with f(x) <= u for all x < p and f(x) >= v for all x > p is countable. (2) If a space with a countable base
+    is the union of a family of open sets, it is the union of countably many of them. For the real numbers with the distance
+    1 between different points the family of the sets {x} has no proper subfamily with the union X. (3) On infinite sequences
+    of zeros and ones let d(s,s) = 0 and d(s,t) = 1/k, where k = 1, 2, ... is the first place at which s and t differ. Then
+    d is a metric and d(s,t) is at most the larger one of d(s,u) and d(u,t). The ball B(s, 1/n) consists of the sequences
+    with the same first n digits as s. The sequences with only zeros from some place on form a countable dense set. The
+    sets of all sequences with a given beginning of n >= 1 digits form a countable base. The set of all sequences is uncountable.'
+  lean:
+    path: lean/Arche/Developments/CountableLists/Claim5.lean
+    declaration: Arche.Developments.CountableLists.Claim5.certificate
+    scope: The whole claim. In (1) the family is indexed by any set, and the set of indices is shown to be countable. In
+      (2) the family of the sets {x} in the dust is also shown to be uncountable. In (3) Lean counts the digits from 0,
+      so the index i stands for the place i + 1.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer

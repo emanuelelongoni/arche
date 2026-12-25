@@ -1,0 +1,220 @@
+owner: dev.nt.division.linear-equation.reached-from-two
+piles:
+- name: euclid
+  title: Exchanging a pair
+  show: 3
+  place: after "a way to walk and end where one began"
+  note: '*What may be exchanged?* Taking one number away from the other loses nothing, since it can be put back. Test every
+    other exchange in the same way: is there a road back, with integer multiples only?'
+  items:
+  - id: dev.nt.division.linear-equation.reached-from-two/smaller-pair
+    marks: {purpose: pairs-that-reach-the-same, capability: explain, about: [nt.division.euclid], needs: [], world: integers,
+      load: 2, belief: Any two combinations of a and b reach the same numbers as a and b.}
+    form: choice
+    many: true
+    question: Let $a$ and $b$ be integers. From a pair one reaches all sums of integer multiples of its two members. Which
+      pairs reach the same numbers as $a, b$, whatever $a$ and $b$ are?
+    options:
+    - $a + b,\ \ b$
+    - $a + b,\ \ a - b$
+    - $b - 3a,\ \ a$
+    - $2a,\ \ b$
+    notes:
+    - ''
+    - Try $a = b = 1$.
+    - ''
+    - Try $a = 1$, $b = 2$.
+    answer:
+    - 0
+    - 2
+    explanation: From $a + b,\ b$ one gets $a = (a + b) - b$ back, and from $b - 3a,\ a$ one gets $b = (b - 3a) + 3a$. So
+      the old pair reaches the new one, and the new one the old. The other two may lose something. For $a = b = 1$ the pair
+      $a + b,\ a - b$ is $2, 0$, and for $a = 1$, $b = 2$ the pair $2a,\ b$ is $2, 2$. Both reach even numbers only.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/ReachedFromTwo.lean
+      declaration: Arche.Drills.Items.ReachedFromTwo.smaller_pair
+      scope: 'For all integers a and b, the pairs a + b, b and b - 3a, a reach the same numbers as a, b. The pairs a + b,
+        a - b and 2a, b do not always: for a = b = 1 and for a = 1, b = 2 they are 2, 0 and 2, 2 and reach exactly the even
+        numbers, while the old pairs reach every integer.'
+  - id: dev.nt.division.linear-equation.reached-from-two/ledger
+    marks: {purpose: gcd-as-a-combination, capability: apply, about: [nt.division.euclid], needs: [], world: integers, load: 2,
+      belief: The signs can be ignored on the way back.}
+    form: numbers
+    question: Euclid's algorithm for $99$ and $78$ begins with $99 = 1 \cdot 78 + 21$, $78 = 3 \cdot 21 + 15$ and $21 =
+      1 \cdot 15 + 6$. Write the last remainder as $6 = 99x + 78y$ by going through these lines. Then finish the algorithm.
+    rows:
+    - $x$
+    - $y$
+    - $\gcd(99, 78)$
+    answer:
+    - 4
+    - -5
+    - 3
+    explanation: Each line is the line two places above it, minus the quotient times the line just above. This gives $21
+      = 99 - 78$, then $15 = 78 - 3 \cdot 21 = -3 \cdot 99 + 4 \cdot 78$, and $6 = 21 - 15 = 4 \cdot 99 - 5 \cdot 78$. Then
+      $15 = 2 \cdot 6 + 3$ and $6 = 2 \cdot 3 + 0$, so the greatest common divisor is $3$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/ReachedFromTwo.lean
+      declaration: Arche.Drills.Items.ReachedFromTwo.ledger
+      scope: The five divisions are right, the ledger that starts with (1, 0) and (0, 1) and follows the quotients 1, 3,
+        1 has the lines (1, -1), (-3, 4), (4, -5), these are the coefficients of 21, 15 and 6, and the greatest common divisor
+        of 99 and 78 is 3. Other integers x and y also give 6; the key is the pair that the ledger gives.
+  - id: dev.nt.division.linear-equation.reached-from-two/two-checks
+    marks: {purpose: certificate-for-a-gcd, capability: explain, about: [nt.division.euclid], needs: [], world: integers,
+      load: 2, belief: A prime that divides both numbers is their greatest common divisor.}
+    form: choice
+    question: Somebody claims that $\gcd(2021, 1763) = 43$. Which of these facts are enough to conclude it, for any two
+      integers in the place of $2021$ and $1763$?
+    options:
+    - $43$ divides $2021$ and $1763$.
+    - $7 \cdot 2021 - 8 \cdot 1763 = 43$
+    - Both of these facts together
+    - $43$ is a prime number and divides $2021$ and $1763$.
+    notes:
+    - Could $86$ divide them both? Which of the facts says no?
+    - Does this show that $43$ divides either of them?
+    - ''
+    - The prime $2$ divides $4$ and $8$. Is it their greatest common divisor?
+    answer: 2
+    explanation: Since $43 = 7 \cdot 2021 - 8 \cdot 1763$, every common divisor of the two numbers divides $43$, so none
+      is larger. And $43$ is a common divisor. Each fact gives one half. The first alone leaves open that a larger multiple
+      of $43$, such as $86$, divides both numbers, and the second alone leaves open that the greatest common divisor is
+      $1$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/ReachedFromTwo.lean
+      declaration: Arche.Drills.Items.ReachedFromTwo.two_checks
+      scope: 'Both facts hold for 2021 and 1763, 43 is prime, and the greatest common divisor is 43. For any two integers
+        in their place, both facts together prove that it is 43, because every common divisor then divides 43, and none
+        of the other three answers is enough: 86 and 86 have the first and the fourth property, and 13 and 6, with the greatest
+        common divisor 1, have the second.'
+- name: solutions
+  title: All solutions from one
+  show: 3
+  place: after "it reaches $c + c - c$"
+  note: '*First the way back.* Two solutions differ by a way back to $0$. So look for the shortest way back before you do
+    anything else. The factor that the two coefficients have in common makes it shorter than one may think.'
+  items:
+  - family: euclid
+  - id: dev.nt.division.linear-equation.reached-from-two/next-solution
+    marks: {purpose: all-solutions-of-a-linear-equation, capability: apply, about: [nt.division.linear-equation], needs: [],
+      world: integers, load: 2, belief: The next solution is found by adding b to x and taking a from y.}
+    form: numbers
+    question: One solution of $12x + 18y = 30$ in integers is $x = 1$, $y = 1$. Let $(x, y)$ be the solution with the next
+      larger $x$.
+    rows:
+    - $x$
+    - $y$
+    - How many solutions have $-10 \le x \le 10$?
+    answer:
+    - 4
+    - -1
+    - 7
+    explanation: The greatest common divisor of $12$ and $18$ is $6$, so the shortest way back to $0$ with a positive first
+      number is $(3, -2)$, and not $(18, -12)$. All solutions are $(1 + 3k,\ 1 - 2k)$. The values of $x$ with $-10 \le x
+      \le 10$ are $-8, -5, -2, 1, 4, 7, 10$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/ReachedFromTwo.lean
+      declaration: Arche.Drills.Items.ReachedFromTwo.next_solution
+      scope: 'The solutions of 12x + 18y = 30 in integers are exactly (1 + 3k, 1 - 2k), the smallest x > 1 is 4, with y
+        = -1 only, and exactly seven solutions have an x from -10 to 10, with the values listed. The greatest common divisor
+        of 12 and 18 is 6, and the ways back to 0 are the multiples of (3, -2). So (18, -12) is one of them but not the
+        shortest: 3 is the smallest positive first member.'
+  - id: dev.nt.division.linear-equation.reached-from-two/divides-a-product
+    marks: {purpose: why-coprime-is-needed, capability: explain, about: [nt.division.coprime-divisor], needs: [], world: integers,
+      load: 2, belief: Not dividing a number is the same as being coprime to it.}
+    form: fault
+    question: 'Somebody claims: *if an integer $d > 1$ divides $ab$ and does not divide $a$, then $d$ divides $b$.* Which
+      is the first line that does not follow?'
+    lines:
+    - Let $d$ divide $ab$, and suppose that $d$ does not divide $a$.
+    - Then $d$ and $a$ are coprime.
+    - So there are integers $x$ and $y$ with $dx + ay = 1$.
+    - Multiplying by $b$ gives $b = d(xb) + (ab)y$.
+    - Both terms are multiples of $d$, so $d$ divides $b$.
+    answer: 1
+    explanation: If $d$ does not divide $a$, the two may still have a common divisor larger than $1$. For $d = 4$, $a =
+      2$ and $b = 6$ the claim is false. If $d$ is a prime number, the second line is right, because a prime has only the
+      positive divisors $1$ and itself. Each of the other lines follows from those before it.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/ReachedFromTwo.lean
+      declaration: Arche.Drills.Items.ReachedFromTwo.divides_a_product
+      scope: The claim is false, and the second line does not follow from the first, both by d = 4, a = 2, b = 6. The third,
+        fourth and fifth line follow from the lines before them, for all integers. If d is a prime number, its only positive
+        divisors are 1 and itself, and the second line and the claim are right.
+- name: coins
+  title: Paying without change
+  show: 3
+  place: after "$11 - 1 = 10$ coins of $101$"
+  note: '*Test the hypotheses.* The theorem speaks of two kinds of coins whose values are coprime. Take away the one condition
+    and then the other, and see what is left of the symmetry.'
+  items:
+  - id: dev.nt.division.linear-equation.reached-from-two/two-coins
+    marks: {purpose: two-coins, capability: apply, about: [nt.division.coins], needs: [], world: integers, load: 2, belief: The
+        largest amount that cannot be paid is found only by trying.}
+    form: numbers
+    question: There are coins of value $7$ and of value $10$, as many as one likes, and no change is given.
+    rows:
+    - The largest whole amount that cannot be paid
+    - The number of whole amounts from $0$ on that cannot be paid
+    - Of $7$ and one other amount, exactly one can be paid, and the two add up to the first number above. Which amount is
+      it?
+    answer:
+    - 53
+    - 27
+    - 46
+    explanation: 'Two amounts with the sum $7 \cdot 10 - 7 - 10 = 53$ are partners: exactly one of them can be paid. Since
+      $0$ can be paid, $53$ cannot, and every larger amount can, because its partner is negative. The $54$ amounts from
+      $0$ to $53$ form $27$ pairs. The partner of $7$ is $46$. As $7$ can be paid, $46$ cannot.'
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/ReachedFromTwo.lean
+      declaration: Arche.Drills.Items.ReachedFromTwo.two_coins
+      scope: With coins of 7 and 10 the largest amount that cannot be paid is 53, exactly 27 amounts from 0 on cannot be
+        paid, 7 can be paid and 46 = 53 - 7 cannot. For every integer n exactly one of n and 53 - n can be paid, and the
+        two are different. The amount 0 can be paid, and no negative amount can.
+  - id: dev.nt.division.linear-equation.reached-from-two/common-divisor
+    marks: {purpose: two-coins, capability: apply, about: [nt.division.coins], needs: [], world: integers, load: 2, belief: With
+        a common divisor nothing can be said.}
+    form: numbers
+    question: Stamps of value $6$ and of value $10$ are to give exact amounts. Odd amounts are impossible. Among the *even*
+      amounts from $0$ on,
+    rows:
+    - which is the largest that cannot be reached?
+    - how many cannot be reached?
+    answer:
+    - 14
+    - 4
+    explanation: Divide everything by $2$. Then the stamps have the values $3$ and $5$, which are coprime, and the amounts
+      that cannot be paid are $1, 2, 4, 7$. So for $6$ and $10$ the even ones are $2, 4, 8, 14$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/ReachedFromTwo.lean
+      declaration: Arche.Drills.Items.ReachedFromTwo.common_divisor
+      scope: With stamps of 6 and 10 no odd amount can be reached, and the even amounts from 0 on that cannot be reached
+        are exactly 2, 4, 8, 14, so the largest is 14 and there are four. An amount 2n can be reached with 6 and 10 if and
+        only if n can be paid with 3 and 5, where exactly 1, 2, 4, 7 cannot be paid.
+  - id: dev.nt.division.linear-equation.reached-from-two/third-coin
+    marks: {purpose: symmetry-of-the-gaps, capability: explain, about: [nt.division.coins], needs: [], world: integers,
+      load: 2, belief: What holds for two kinds of coins holds for any number of kinds.}
+    form: yesno
+    question: There are three kinds of coins with different whole values, and the three values have no common divisor except
+      $1$ and $-1$. Not all whole amounts can be paid. Is it always so that exactly half of the amounts from $0$ to the
+      largest one that cannot be paid are impossible?
+    answer: false
+    explanation: Take $3$, $4$ and $5$. Only $1$ and $2$ cannot be paid, and of the three amounts $0, 1, 2$ this is more
+      than half. With three kinds of coins one half is still possible, as for $4$, $5$ and $6$, where $1, 2, 3, 7$ are missing
+      up to $7$. But for two kinds with coprime values larger than $1$ it is certain.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/ReachedFromTwo.lean
+      declaration: Arche.Drills.Items.ReachedFromTwo.third_coin
+      scope: 'It is not so for all coins of three different positive values without a common divisor except 1 and -1 that
+        half of the amounts from 0 to the largest one that cannot be paid are impossible: with 3, 4 and 5 exactly 1 and
+        2 cannot be paid, two of the three amounts 0, 1, 2. With 4, 5 and 6 exactly 1, 2, 3, 7 cannot be paid, half of the
+        eight amounts from 0 to 7. For any two coprime values larger than 1 there is a largest amount m that cannot be paid,
+        m is not negative, and exactly half of the amounts from 0 to m cannot be paid.'

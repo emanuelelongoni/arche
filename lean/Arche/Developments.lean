@@ -81,6 +81,7 @@ import Arche.Developments.BurnsideCountingOrbits.Check09
 import Arche.Developments.BurnsideCountingOrbits.Claim1
 import Arche.Developments.BurnsideCountingOrbits.Claim2
 import Arche.Developments.BurnsideCountingOrbits.Claim3
+import Arche.Developments.BurnsideCountingOrbits.Claim4
 import Arche.Developments.ActionsCauchyRotatingTuples.Check01
 import Arche.Developments.ActionsCauchyRotatingTuples.Check02
 import Arche.Developments.ActionsCauchyRotatingTuples.Check03
@@ -325,3 +326,16 @@ import Arche.Developments.AddingAndScaling.Claim5
 import Arche.Developments.AddingAndScaling.Claim6
 import Arche.Developments.AddingAndScaling.Claim7
 import Arche.Developments.AddingAndScaling.Claim8
+import Arche.Developments.ReachedFromTwo.Claim1
+import Arche.Developments.ReachedFromTwo.Claim2
+import Arche.Developments.ReachedFromTwo.Claim3
+import Arche.Developments.ReachedFromTwo.Claim4
+import Arche.Developments.ReachedFromTwo.Claim5
+import Arche.Developments.ReachedFromTwo.Claim6
+import Arche.Developments.ReachedFromTwo.Claim7
+import Arche.Developments.CountableLists.Claim1
+import Arche.Developments.CountableLists.Claim2
+import Arche.Developments.CountableLists.Claim3
+import Arche.Developments.CountableLists.Claim4
+import Arche.Developments.CountableLists.Claim5
+import Arche.Developments.ProductsComplementHomomorphicSection.Claim1

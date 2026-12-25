@@ -1,0 +1,234 @@
+owner: dev.grp.actions.fixed-point-congruence.modulo-p
+piles:
+- name: what-stays
+  title: What must stay?
+  show: 2
+  place: after the congruence
+  note: '*Orbits first.* Write down which sizes an orbit can have. To leave few points over, let those of more than one
+    point fill as much of the set as they can. Then count what is left.'
+  items:
+  - id: dev.grp.actions.fixed-point-congruence.modulo-p/fewest-fixed-points
+    marks: {purpose: fewest-fixed-points, capability: apply, about: [grp.actions.fixed-point-congruence], needs: [], world: any,
+      load: 2, belief: A larger set has more fixed points.}
+    form: numbers
+    question: A group with the given number of elements acts on a set of the given size. What is the largest number of points
+      that are sure to be left in their places by the whole group, whatever the group and the action are?
+    rows:
+    - $9$ elements, $20$ points
+    - $25$ elements, $24$ points
+    - $16$ elements, $17$ points
+    - $8$ elements, $12$ points
+    answer:
+    - 2
+    - 4
+    - 1
+    - 0
+    explanation: 'In each row the order of the group is a power of a prime $p$, namely of $3$, $5$, $2$ and $2$. The number
+      of these points leaves the same remainder as the size of the set: $20$ leaves $2$ modulo $3$, $24$ leaves $4$ modulo
+      $5$, $17$ leaves $1$ modulo $2$, and $12$ leaves $0$ modulo $2$. So there are at least that many. There need not be
+      more: let a cyclic group act through a permutation that consists of cycles of length $p$ and leaves only the remaining
+      points in their places.'
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/ModuloP.lean
+      declaration: Arche.Drills.Items.ModuloP.fewest_fixed_points
+      scope: 'The four numbers 2, 4, 1 and 0. For every group with the given number of elements, every action on a set of
+        the given size leaves at least so many points in their places, and every such group has an action that leaves exactly
+        so many; it is made of copies of the cosets of a subgroup of index p and of single points, and not written as a
+        permutation. Also proved for every prime p: the congruence, and that the least number is the remainder of the size
+        of the set when the order is a power of p other than 1.'
+  - check: dev.grp.actions.fixed-point-congruence.modulo-p.check-01
+    marks: {purpose: sizes-of-orbits, needs: [], world: permutations, load: 2}
+- name: which-modulus
+  title: The right modulus
+  show: 2
+  place: after what the congruence needs
+  note: '*Look at the orbits, not at the formula.* The difference between the size of the set and the number of fixed points
+    is made of the orbits with more than one point. Ask in each case which sizes they can have.'
+  items:
+  - id: dev.grp.actions.fixed-point-congruence.modulo-p/multiple-of-the-order
+    marks: {purpose: multiple-of-the-order, capability: apply, about: [grp.actions.orbit-equation], needs: [], world: any,
+      load: 2, belief: The congruence holds modulo the order of the group.}
+    form: choice
+    question: A group $G$ with $9$ elements acts on a finite set. We want to be sure that the number of points that move
+      is a multiple of $9$, and not only of $3$. (A point moves if some element of $G$ does not leave it in its place.)
+      Which of these conditions is sufficient?
+    options:
+    - The group is cyclic.
+    - Every element except $e$ moves every moving point.
+    - The number of points in the set is a multiple of $9$.
+    - All orbits with more than one point have the same size.
+    notes:
+    - A cyclic group with $9$ elements has a subgroup with $3$ elements. Which orbit belongs to it?
+    - ''
+    - Can $9$ points consist of orbits with $3$ points and single points?
+    - Which size could that be?
+    answer: 1
+    explanation: If only $e$ leaves a moving point in its place, then its stabiliser has one element and its orbit has nine
+      points. So the moving points come in nines. The other conditions allow orbits of three points. For instance a cyclic
+      group with $9$ elements acts on $9$ points through the powers of $(1\,2\,3)(4\,5\,6)$, and six points move. Through
+      the powers of $(1\,2\,3)$ it acts on three points in a single orbit.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/ModuloP.lean
+      declaration: Arche.Drills.Items.ModuloP.multiple_of_the_order
+      scope: 'For every action of a group with 9 elements on a finite set, the second condition makes the number of moving
+        points a multiple of 9; each of the other three is refuted. Also proved: this number is always a multiple of 3,
+        under the second condition a moving point has a trivial stabiliser and an orbit as large as the group, and every
+        cyclic group with 9 elements acts on 9 points of which 6 move, in orbits of 3, and on 3 points in a single orbit.
+        These two actions are built from cosets of a subgroup of index 3, and not from the permutations that the explanation
+        names.'
+  - check: dev.grp.actions.fixed-point-congruence.modulo-p.check-02
+    marks: {purpose: is-it-a-counterexample, needs: [], world: several, load: 2}
+- name: a-fixed-point
+  title: Is there one, are there more?
+  show: 2
+  place: after when there must be a fixed point
+  note: '*Two facts together.* The number of fixed points has a known remainder, and sometimes one also knows that it is
+    not zero. Ask what the two facts say together.'
+  items:
+  - check: dev.grp.actions.fixed-point-congruence.modulo-p.check-03
+    marks: {purpose: must-there-be-a-fixed-point, needs: [], world: any, load: 1}
+  - id: dev.grp.actions.fixed-point-congruence.modulo-p/one-is-known
+    marks: {purpose: one-is-known, capability: apply, about: [grp.actions.fixed-point-exists], needs: [], world: any, load: 2,
+      belief: If one fixed point is known there are always at least $p$.}
+    form: numbers
+    question: A group with the given number of elements acts on a set of the given size. One point is known that the whole
+      group leaves in its place. How many such points are there at least, the known one included?
+    rows:
+    - $27$ elements, $60$ points
+    - $32$ elements, $17$ points
+    - $25$ elements, $35$ points
+    - $49$ elements, $52$ points
+    answer:
+    - 3
+    - 1
+    - 5
+    - 3
+    explanation: Let $p$ be the prime. The number is at least $1$, and it leaves the same remainder modulo $p$ as the size
+      of the set. $60$ is a multiple of $3$, so there are at least $3$. $17$ is odd, so one is enough. $35$ is a multiple
+      of $5$, so there are at least $5$. $52$ leaves the remainder $3$ modulo $7$, so there are at least $3$. In each case
+      an action exists with exactly this number.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/ModuloP.lean
+      declaration: Arche.Drills.Items.ModuloP.one_is_known
+      scope: 'The four numbers 3, 1, 5 and 3. For every group with the given number of elements and every action on a set
+        of the given size in which the whole group leaves some point in its place, at least so many points stay, and every
+        such group has such an action in which exactly so many stay. Also proved in general: for a group whose order is
+        a power of a prime p other than 1, the least number is the least positive number that leaves the same remainder
+        modulo p as the size of the set.'
+- name: which-side
+  title: Which side do you know?
+  show: 2
+  place: after the third reading
+  note: '*Two numbers, one prime.* The size of the set, the number of fixed points and the prime are tied together. Two
+    of them say something about the third.'
+  items:
+  - check: dev.grp.actions.fixed-point-congruence.modulo-p.check-04
+    marks: {purpose: which-side-is-known, needs: [], world: any, load: 2}
+  - id: dev.grp.actions.fixed-point-congruence.modulo-p/which-primes
+    marks: {purpose: which-primes, capability: apply, about: [grp.actions.fixed-point-congruence], needs: [], world: any,
+      load: 2, belief: The prime must divide the size of the set.}
+    form: choice
+    many: true
+    question: A group whose order is a power of a prime $p$, and which has more than one element, acts on a set with $50$
+      points. Exactly $8$ points are left in their places by the whole group. Which primes are possible?
+    options:
+    - $2$
+    - $3$
+    - $5$
+    - $7$
+    - $11$
+    notes:
+    - ''
+    - ''
+    - $5$ divides $50$. Does it divide the number of points that move?
+    - ''
+    - How many points move?
+    answer:
+    - 0
+    - 1
+    - 3
+    explanation: 'The difference $50 - 8 = 42 = 2 \cdot 3 \cdot 7$ must be a multiple of $p$. So $p$ is $2$, $3$ or $7$.
+      All three occur: divide the $42$ points into cycles of length $p$, and let a cyclic group with $p$ elements turn them.'
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/ModuloP.lean
+      declaration: Arche.Drills.Items.ModuloP.which_primes
+      scope: The primes for which such an action exists are exactly 2, 3 and 7, so 5 and 11 are impossible. For each of
+        the three primes, every group whose order is a power of it other than 1 has an action on 50 points in which exactly
+        8 stay.
+- name: one-by-one
+  title: One element at a time
+  show: 2
+  place: after two actions that look alike
+  note: '*Who speaks for the group?* A point that a single element leaves in its place need not stay under the others. Write
+    down which points each element leaves in their places, and compare.'
+  items:
+  - check: dev.grp.actions.fixed-point-congruence.modulo-p.check-05
+    marks: {purpose: count-for-each-element, needs: [], world: V4, load: 2}
+  - id: dev.grp.actions.fixed-point-congruence.modulo-p/one-by-one-cyclic
+    marks: {purpose: one-by-one-cyclic, capability: apply, about: [grp.actions.false-elementwise-fixed-points-give-common-one.witness],
+      needs: [], world: any, load: 1, belief: 'If each element leaves a point in its place, this never says anything about
+        the group.'}
+    form: yesno
+    question: A cyclic group with $8$ elements acts on a finite set. Each of its elements leaves at least one point in its
+      place. Is there sure to be a point that the whole group leaves in its place?
+    answer: true
+    explanation: Let $g$ generate the group, and let $x$ be a point that $g$ leaves in its place. Then every power of $g$
+      leaves $x$ in its place too, and these are all the elements. In the group $\lbrace e, a, b, c \rbrace$ with $a^2 =
+      b^2 = c^2 = e$ and $ab = c$ no single element speaks for the others. This is why it can happen there that each leaves
+      a point in its place, and all together none.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/ModuloP.lean
+      declaration: Arche.Drills.Items.ModuloP.one_by_one_cyclic
+      scope: 'The claim for every cyclic group with 8 elements, and more generally for every cyclic group and every set,
+        finite or not: a point that a generator leaves in its place is left there by all. For every group with four different
+        elements e, a, b, c, a² = b² = c² = e and ab = c there is an action on six points in which each element leaves a
+        point in its place and all together none.'
+- name: large-stabiliser
+  title: A large stabiliser
+  show: 2
+  place: after a stabiliser with the full power of p
+  note: '*One prime at a time.* For each prime ask first whether it divides the size of the set. Then ask which sizes of
+    orbits can add up to the size of the set.'
+  items:
+  - check: dev.grp.actions.fixed-point-congruence.modulo-p.check-06
+    marks: {purpose: what-must-a-stabiliser-contain, needs: [], world: any, load: 2}
+  - id: dev.grp.actions.fixed-point-congruence.modulo-p/two-primes-at-once
+    marks: {purpose: two-primes-at-once, capability: apply, about: [grp.actions.orbit-of-size-prime-to-p], needs: [], world: any,
+      load: 3, belief: What holds for two primes holds for one and the same point.}
+    form: choice
+    many: true
+    question: A group with $360 = 2^3 \cdot 3^2 \cdot 5$ elements acts on a set with $14$ points. For which of these numbers
+      is it sure that some point has a stabiliser whose order is a multiple of it?
+    options:
+    - $8$
+    - $9$
+    - $5$
+    - $45$
+    - $7$
+    notes:
+    - $14 = 2 + 2 + \dots$
+    - ''
+    - ''
+    - Can $14$ be a sum of the sizes of two orbits, one for each prime?
+    - Which primes divide the order of a subgroup?
+    answer:
+    - 1
+    - 2
+    explanation: 'The primes $3$ and $5$ do not divide $14$. So there is a point whose stabiliser has an order divisible
+      by $9$, and one whose stabiliser has an order divisible by $5$. They need not be the same: a cyclic group with $360$
+      elements can act with an orbit of $9$ points and one of $5$. The stabilisers then have $40$ and $72$ elements, and
+      $45$ divides neither. The prime $2$ divides $14$, and the same group can act with seven orbits of $2$ points, whose
+      stabilisers have $180$ elements, and $8$ does not divide $180$. The number $7$ does not divide $360$.'
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/ModuloP.lean
+      declaration: Arche.Drills.Items.ModuloP.two_primes_at_once
+      scope: 'For every action of a group with 360 elements on 14 points, 9 divides the order of the stabiliser of some
+        point, 5 divides that of some point, and 7 divides none. For 8, 45 and 7 it is refuted that they are sure to divide
+        one. Every cyclic group with 360 elements has the two actions of the explanation: seven orbits of 2 points with
+        stabilisers of 180 elements, and orbits of 9 and 5 points with stabilisers of 40 and 72 elements.'

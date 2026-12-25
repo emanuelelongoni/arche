@@ -181,7 +181,7 @@ $$f(1) + f(2) + \cdots + f(n) - \int_1^n f(x)\,dx$$
 has a limit between $0$ and $f(1)$. So $\sum f(n)$ has a value if and only if the areas $\int_1^n f(x)\,dx$ stay below a bound.
 :::
 
-For $\frac1x$ the limit is called [Euler's constant][^gamma], $0.5772\dots$ So $1 + \frac12 + \cdots + \frac1n$ is close to $\ln n + 0.5772$. For $n = 1000$ this gives $7.485$, and all three decimals are right. And now one can answer a question about [a pile of books][^books] that nobody could answer by adding: it needs $272\,400\,600$ books to reach ten lengths over the edge, because $e^{20 - 0.5772\dots}$ is about $272\,400\,600$.
+For $\frac1x$ the limit is called [Euler's constant][^gamma], $0.5772\dots$ So $1 + \frac12 + \cdots + \frac1n$ is close to $\ln n + 0.5772$. For $n = 1000$ this gives $7.485$, and all three decimals are right. And now one can answer a question about [a pile of books][^books] that nobody wants to answer by adding: it needs $272\,400\,600$ books to reach ten lengths over the edge, because $e^{20 - 0.5772\dots}$ is about $272\,400\,600$.
 
 [^gamma]: Nobody knows whether it is a fraction.
 

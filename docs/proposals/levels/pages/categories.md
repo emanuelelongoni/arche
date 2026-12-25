@@ -16,9 +16,9 @@ Nothing that differs between isomorphic things. And if all maps into a thing are
 
 *What belongs here.* A reading belongs if it needs no more than objects, arrows and composition, and shows what a familiar notion becomes in this language. Maps between categories belong to the next inquiry, and objects described by a best map belong to the one after it.
 
-1. **What must maps do before one can reason with nothing else?** 5 atoms.
+1. **What must maps do before one can reason with nothing else?** **Exists:** `dev.cat.products.arrows.one-after-another`. 5 atoms.
    - *Answer:* They must have ends, one must be able to put them after one another without brackets mattering, and each thing needs a map that changes nothing. That is a category. For sets with structure two checks are enough, and most subjects begin with such a category. But the arrows may also be matrices, relations or the comparisons of an order. How arrows are composed is part of the data and cannot be read off a list of arrows.
-   - *Opening:* Two tables of numbers could be multiplied entry by entry. Everyone multiplies rows by columns, a rule that nobody would guess. Read a table with $n$ rows and $m$ columns as a machine that turns columns of $m$ numbers into columns of $n$ numbers, and put one machine after another.
+   - *Opening:* A birthday takes 2 cakes and 1 loaf, a cake takes 3 eggs and a loaf 1. How many eggs does a birthday take? Whoever answers has multiplied rows by columns, a rule that nobody would guess. It says which one table does the work of two, one after the other.
    - *Afterwards the reader can* decide whether given objects and arrows form a category, and name the condition that fails if they do not
    - *Afterwards the reader can* turn an order into a category, and say what its composition and identities are
    - *Afterwards the reader can* give two categories with the same objects, arrows and identities that differ in one composite
@@ -29,9 +29,9 @@ Nothing that differs between isomorphic things. And if all maps into a thing are
    - *Leads to* [Why does every road lead to the same reduced matrix?](linear.md#elimination): An invertible matrix is an isomorphism between two numbers.
    - *Leads to* [What is a group, seen from further away?](#through-maps): What is a category with a single object?
    - *For the writer:* Facts from elsewhere that the page may use: functions between sets and their composition, what a homomorphism of groups is, and that a matrix acts on columns. For matrices take real numbers. The atom allows a commutative ring, a word that belongs to rings. Relations are composed through a middle element. The picture: three columns of points joined by lines, where a way through the middle column gives one line of the composite. Problems: x.cat.maps.is-it-a-category, and x.cat.group.one-object as a first look ahead, for which the word monoid is defined here. Of the statement on concrete categories the page shows only the first part. The other parts speak of functors, which come in the next inquiry. Leave the size of the collection of objects to one sentence with a link to the inquiry on size.
-2. **When are two things the same?** 5 atoms.
+2. **When are two things the same?** **Exists:** `dev.cat.iso.concrete.there-and-back`. 5 atoms.
    - *Answer:* When an arrow between them can be undone on both sides. For sets and groups a bijective arrow is enough. For spaces and orders it is not, because the inverse function need not be allowed. A round trip that ends well in one direction only proves less.
-   - *Opening:* Bend the interval from $0$ to $1$, without its right end, round a circle. Each point of the circle is hit exactly once, and nothing was torn. Yet the way back tears the circle. Can this happen to groups?
+   - *Opening:* Send the divisors 1, 2, 3, 6 of 6 to the divisors 1, 2, 4, 8 of 8. Every divisor is reached once, and whatever divides goes to what divides. Are the two orders the same? The way back sends 2 and 4 to 2 and 3. Can this happen to groups?
    - *Afterwards the reader can* prove that an arrow with a left inverse and a right inverse is an isomorphism, and that the inverse is unique
    - *Afterwards the reader can* decide whether a bijective arrow is an isomorphism in a given category of sets with structure
    - *Afterwards the reader can* explain why homomorphisms need no condition on the inverse, and continuous maps do

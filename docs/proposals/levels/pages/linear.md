@@ -332,7 +332,7 @@ One number, the dimension of the image. With suitable bases the map sends the fi
    - *Needs* [How much must two subspaces share?](#dimension): The formula for two subspaces.
    - *Leads to* [What do the powers of a nilpotent matrix show?](#annihilate): The drops in the ranks of the powers of a matrix with a power zero say how long its chains are.
    - *For the writer:* The claim of the opening is settled by the problem x.lin.factor.falling-ranks. The other problem is x.lin.rank.idempotent. The refuted claim is tempting because $AB$ and $BA$ have the same sum of diagonal entries. It breaks because the image of one factor can lie in the kernel of the other in one order only. Picture: three spaces in a row with images that get narrower, and the part lost at each step shaded.
-5. **How does the rank show without any choice?** *(tangent)* 2 atoms.
+5. **How does the rank show without any choice?** *(tangent)* **Exists:** `dev.lin.rank.minors.root-in-the-answer`. 2 atoms.
    - *Answer:* In the determinants of the square parts of the matrix: the rank is the size of the largest square part whose determinant is not zero. Determinants are computed from the entries alone, so the rank does not change if one allows more scalars. If $Av=0$ has rational coefficients and a nonzero real solution, it has a nonzero rational one.
    - *Opening:* The equations $Av=0$ have rational coefficients, and someone has found a solution with $\sqrt2$ in it. Then there is one with fractions only, other than zero. The number $\sqrt2$ helped to find something that was there without it.
    - *Afterwards the reader can* find the rank of a small matrix from determinants
@@ -407,14 +407,14 @@ By how much a linear map multiplies volume, with a sign. In a space of dimension
    - *Leads to* [What does electricity know about spanning trees?](combinatorics.md#spectra): The formula of Cauchy and Binet turns a determinant into a count of spanning trees.
    - *Leads to* [Which triangles can be reached?](#invariant): A block of zeros below a square block on the diagonal is an invariant subspace, seen in a matrix.
    - *For the writer:* The picture shows an $m$ by $n$ matrix with one of its choices of $m$ columns marked. The formula of Cauchy and Binet for $m>n$ says that the determinant is zero, which is lin.volume.size once more. The proof of the determinant of Vandermonde by division needs unique factorisation of polynomials. The page takes the other proof and mentions this one. Interpolation is proved on the page: the matrix that sends coefficients to values is the matrix of Vandermonde.
-6. **What if all the signs are plus?** *(tangent)* 2 atoms.
+6. **What if all the signs are plus?** *(tangent)* **Exists:** `dev.lin.det.permanent.all-signs-plus`. 2 atoms.
    - *Answer:* The sum is called the permanent. It counts the ways to pair two sets along allowed pairs, and it is still linear in each column but not zero for two equal columns. So it is not multiplied when matrices are, and slides can change it. For some patterns one can put factors such as $1$ and $i$ on the entries, so that a determinant counts all the same.
    - *Opening:* Three people and three tasks, and a list of who can do what. In how many ways can the tasks be given out? The answer is the formula for a determinant with every minus sign changed to plus.
    - *Afterwards the reader can* count perfect matchings of a small bipartite graph with a permanent
    - *Afterwards the reader can* say which step of the proofs about determinants fails when the signs are gone
    - *Needs* [Why are all volumes multiples of one?](#determinant): The sum over permutations.
    - *Helped by* [What does a linear map do to every volume?](#determinant): The rule for products, which fails here.
-   - *Leads to* [What does electricity know about spanning trees?](combinatorics.md#spectra): Another count of parts of a graph, where the signs do help.
+   - *Leads to* [What does electricity know about spanning trees?](combinatorics.md#spectra): Another count in a graph, where the signs do help.
    - *For the writer:* The page explains domino tilings of a board coloured in two colours, and what a bipartite graph is. It tells that no fast way to compute permanents is known. It quotes this and proves nothing about it.
 
 ## One operator
@@ -429,7 +429,7 @@ An operator is a linear map from a space to itself, so it can be repeated. A lin
 
 *What belongs here.* A reading belongs if it is about subspaces that one operator maps into themselves, and lines above all. Polynomials that vanish at the operator belong with annihilate, the forms that remain when there are too few eigenvectors with canonical, several operators at once with several, and perpendicular eigenvectors with spectral.
 
-1. **Which lines does a map keep?** 2 atoms.
+1. **Which lines does a map keep?** **Exists:** `dev.lin.invariant.lines.ten-times`. 2 atoms.
    - *Answer:* Those of the vectors that the map only multiplies by a number. To find them, look for the numbers first. In finite dimension a number is an eigenvalue exactly when subtracting it from the operator destroys invertibility, and the determinant turns this into a polynomial equation. Eigenvectors for different numbers are independent, so there are at most as many numbers as the dimension.
    - *Opening:* A map of the plane doubles the vector $(1,-2)$ and multiplies $(1,1)$ by 5. Where does it send $(1,0)$? And where does the map end after it is applied ten times? Both answers are quick once $(1,0)$ is written with the two given vectors.
    - *Afterwards the reader can* find the eigenvalues and eigenvectors of a small matrix, and use them to compute its powers

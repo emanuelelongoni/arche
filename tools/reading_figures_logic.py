@@ -1,0 +1,264 @@
+"""Draw the figures of the readings on logic and sets. What a figure asserts is computed from the maps themselves.
+
+    python3 tools/reading_figures_logic.py
+"""
+import drill_figures as df
+
+READINGS = df.HERE.parents[2] / "library/developments"
+Fig, n1 = df.Fig, df.n1
+
+
+def into(reading):
+    df.HERE = READINGS / reading / "figures"
+    df.HERE.mkdir(parents=True, exist_ok=True)
+
+
+def faint(f, x, y, u, v, bend=0):
+    """An arrow that could also be another one: dashed."""
+    start = len(f.out)
+    f.arrow(x, y, u, v, bend)
+    f.out[start] = f.out[start].replace("/>", ' stroke-dasharray="3 4"/>')
+
+
+def injective(m):
+    return len(set(m.values())) == len(m)
+
+
+# ------------------------------------------------- when can a map be undone?
+into("dev.set.maps.composite.the-way-back")
+
+with Fig("halves", 156) as f:
+    X = lambda n: 24 + 34.6 * n
+    top, bottom = 34, 122
+    for n in range(7):
+        f.text(X(n), top - 14, str(n), size=13)
+        f.text(X(n), bottom + 24, str(n), size=13)
+    for n in range(4):                                  # doubling, and halving on the even numbers
+        assert (2 * n) // 2 == n
+        if n == 0:
+            f.arrow(X(0) - 3, top, X(0) - 3, bottom); f.arrow(X(0) + 3, bottom, X(0) + 3, top)
+        else:
+            f.arrow(X(n), top, X(2 * n), bottom, -7); f.arrow(X(2 * n), bottom, X(n), top, -7)
+    for n in range(7):
+        f.dot(X(n), top, "a"); f.dot(X(n), bottom, "a" if n % 2 == 0 else "c")
+
+with Fig("columns", 214) as f:
+    maps = [("neither", 3, {0: 0, 1: 0, 2: 2}), ("injective", 4, {0: 0, 1: 2, 2: 3}),
+            ("surjective", 2, {0: 0, 1: 0, 2: 1}), ("bijective", 3, {0: 1, 1: 0, 2: 2})]
+    for i, (name, m, g) in enumerate(maps):
+        onto = set(g.values()) == set(range(m))
+        assert name == {(0, 0): "neither", (1, 0): "injective", (0, 1): "surjective", (1, 1): "bijective"}[(injective(g), onto)]
+        cx, cy = 64 + 128 * (i % 2), 14 + 108 * (i // 2)
+        at = lambda k, n: cx + 27 * (k - (n - 1) / 2)
+        for a, b in g.items():
+            f.arrow(at(a, 3), cy, at(b, m), cy + 56)
+        for a in range(3):
+            f.dot(at(a, 3), cy, "a")
+        for b in range(m):
+            f.dot(at(b, m), cy + 56, "b" if b in g.values() else "c")
+        f.text(cx, cy + 82, name, size=13)
+
+with Fig("free", 124) as f:
+    g = {0: 0, 1: 2}
+    top, bottom = [(92, 22), (164, 22)], [(38 + 60 * k, 100) for k in range(4)]
+    assert 2 ** (4 - len(g)) == 4
+    for a, b in g.items():
+        f.arrow(*bottom[b], *top[a])
+    for b in range(4):
+        if b not in g.values():
+            for a in range(2):
+                faint(f, *bottom[b], *top[a])
+    for a in range(2):
+        f.dot(*top[a], "a")
+    for b in range(4):
+        f.dot(*bottom[b], "a" if b in g.values() else "c")
+    f.text(14, 27, "_X_"); f.text(14, 105, "_Y_")
+
+with Fig("choose", 142) as f:
+    pick = {0: 0, 1: 3, 2: 4, 3: 7}
+    X = lambda m: 20 + 31 * m
+    for n in range(4):
+        assert pick[n] // 2 == n
+        cx = (X(2 * n) + X(2 * n + 1)) / 2
+        for m in (2 * n, 2 * n + 1):
+            f.line(X(m), 34, cx, 106, "l" if m == pick[n] else "h")
+        for m in (2 * n, 2 * n + 1):
+            f.dot(X(m), 34, "a" if m == pick[n] else "c"); f.text(X(m), 18, str(m), size=13)
+        f.dot(cx, 106, "b"); f.text(cx, 130, str(n), size=13)
+
+with Fig("accident", 134) as f:
+    f.arrow(100, 14, 70, 64); f.arrow(70, 64, 100, 114); f.arrow(130, 64, 100, 114)
+    f.dot(100, 14, "a"); f.dot(70, 64, "a"); f.dot(130, 64, "c"); f.dot(100, 114, "a")
+    f.text(70, 38, "_f_"); f.text(70, 98, "_g_"); f.text(130, 98, "_g_")
+    f.text(176, 19, "_X_"); f.text(176, 69, "_Y_"); f.text(176, 119, "_Z_")
+
+
+# ------------------------------------------------- what does a map do to subsets?
+into("dev.set.maps.there-and-back.questions-at-a-distance")
+
+with Fig("squares", 130) as f:
+    X = Y = lambda n: 128 + 28 * n
+    f.box(X(-3) - 13, 24, X(-1) - X(-3) + 26, 24, r=12); f.box(X(1) - 13, 24, X(3) - X(1) + 26, 24, r=12)
+    for n in range(-4, 5):
+        f.line(X(n), 41, Y(abs(n)), 100, "l" if 1 <= abs(n) <= 3 else "h")
+    for n in range(-4, 5):
+        f.dot(X(n), 36, "c" if abs(n) in (0, 4) else "a" if n < 0 else "b"); f.text(X(n), 18, str(n).replace("-", "−"), size=13)
+    for m in range(5):
+        f.dot(Y(m), 104, "a" if 1 <= m <= 3 else "c"); f.text(Y(m), 126, str(m * m), size=13)
+
+with Fig("question", 170) as f:
+    g, B = {0: 0, 1: 0, 2: 1, 3: 2, 4: 3}, {0, 2}
+    xs, ys, zs = [40 + 36 * k for k in range(5)], [50 + 41 * k for k in range(4)], {1: 82, 0: 142}
+    for a, b in g.items():
+        f.arrow(xs[a], 20, ys[b], 82)
+    for b in range(4):
+        f.arrow(ys[b], 82, zs[int(b in B)], 142)
+    for a, b in g.items():
+        f.dot(xs[a], 20, "a" if b in B else "c")
+    for b in range(4):
+        f.dot(ys[b], 82, "a" if b in B else "c")
+    f.dot(zs[1], 142, "a"); f.dot(zs[0], 142, "c")
+    f.text(zs[1], 165, "1"); f.text(zs[0], 165, "0")
+    f.text(236, 25, "_X_"); f.text(236, 87, "_Y_"); f.text(240, 56, "_f_"); f.text(240, 118, "_χ_"); f.text(249, 122, "_B_", size=10)
+
+with Fig("round", 118) as f:
+    # squares: {3} -> {9} -> {-3, 3}, and {4, 5} -> {-2, 2} -> {4}
+    assert {n for n in range(-9, 10) if n * n == 9} == {-3, 3} and {n for n in range(-9, 10) if n * n in (4, 5)} == {-2, 2}
+    f.dot(24, 34, "b"); f.dot(74, 34, "a"); f.dot(49, 86, "b")
+    f.line(24, 40, 46, 81, "h"); f.line(74, 40, 52, 81)
+    f.text(24, 20, "−3", size=13); f.text(74, 20, "3", size=13); f.text(49, 110, "9", size=13)
+    f.dot(150, 34, "b"); f.dot(200, 34, "b"); f.dot(175, 86, "a"); f.dot(225, 86, "a")
+    f.line(150, 40, 172, 81); f.line(200, 40, 178, 81)
+    f.text(150, 20, "−2", size=13); f.text(200, 20, "2", size=13); f.text(175, 110, "4", size=13); f.text(225, 110, "5", size=13)
+
+
+# ------------------------------------------------- what does a map forget?
+into("dev.set.maps.quotient.what-a-map-forgets")
+
+
+def blocks(xs, g):
+    return [[x for x in xs if g(x) == v] for v in dict.fromkeys(map(g, xs))]
+
+
+with Fig("sorted", 128) as f:
+    for x in range(-3, 9):
+        r, k = x % 3, (x + 3) // 3
+        f.dot(74 + 46 * k, 22 + 42 * r, "abc"[r]); f.text(74 + 46 * k + (11 if x < 0 else 9), 27 + 42 * r, str(x).replace("-", "−"), at="start", size=13)
+    for r in range(3):
+        f.text(22, 27 + 42 * r, str(r)); f.line(40, 10 + 42 * r, 40, 34 + 42 * r, "h")
+
+with Fig("five", 334) as f:
+    sortings = [{0: 0, 1: 1, 2: 2}, {0: 0, 1: 0, 2: 1}, {0: 0, 1: 1, 2: 0}, {0: 0, 1: 1, 2: 1}, {0: 0, 1: 0, 2: 0}]
+    every = {tuple(sorted(map(tuple, blocks(range(3), lambda x: g[x])))) for g in ({0: a, 1: b, 2: c} for a in range(3) for b in range(3) for c in range(3))}
+    assert len(every) == 5 == len({tuple(sorted(map(tuple, blocks(range(3), g.get)))) for g in sortings})
+    for i, g in enumerate(sortings):
+        y = 38 + 66 * i
+        at = [(18, y + 13), (40, y - 17), (62, y + 13)]
+        for a in range(3):
+            for b in range(a):
+                if g[a] == g[b]:
+                    f.line(*at[a], *at[b])
+        for a in range(3):
+            f.dot(*at[a], "a")
+        for a in range(3):
+            for b in range(3):
+                f.dot(110 + 15 * b, y - 15 + 15 * a, "a" if g[a] == g[b] else "c", 3.4)
+        n = len(set(g.values()))
+        for a in range(3):
+            f.arrow(188 + 22 * a, y - 17, 210 + 22 * (g[a] - (n - 1) / 2), y + 15, cut=(6, 6), head=3.4)
+        for a in range(3):
+            f.dot(188 + 22 * a, y - 17, "a", 4)
+        for b in range(n):
+            f.dot(210 + 22 * (b - (n - 1) / 2), y + 15, "b", 4)
+
+with Fig("triangle", 122) as f:
+    f.text(44, 28, "_X_"); f.text(44, 108, "_X_/~"); f.text(206, 28, "_Y_")
+    f.arrow(44, 22, 206, 22, cut=(16, 14)); f.arrow(44, 28, 44, 98, cut=(8, 8)); f.arrow(44, 104, 206, 28, cut=(30, 14))
+    f.text(122, 15, "_f_"); f.text(32, 68, "_π_"); f.text(142, 84, "_f_"); f.line(138, 71, 147, 71)
+
+with Fig("stages", 236) as f:
+    g = lambda x: x * x % 10
+    X = lambda n: 20 + 24 * n
+    cl = blocks(range(10), g); assert len(cl) == 6 and sum(map(len, cl)) == 10
+    C = {g(c[0]): 20 + 43.2 * i for i, c in enumerate(cl)}
+    for x in range(10):
+        f.line(X(x), 32, C[g(x)], 86, "l"); f.text(X(x), 14, str(x), size=13)
+    for v, x in C.items():
+        f.arrow(x, 90, x, 152)
+        f.line(x, 158, X(v), 206, "h"); f.text(x + 9, 164, str(v), at="start", size=12)
+    for x in range(10):
+        f.dot(X(x), 28, "a"); f.dot(X(x), 210, "b" if x in C else "c"); f.text(X(x), 232, str(x), size=13)
+    for x in C.values():
+        f.dot(x, 90, "a"); f.dot(x, 158, "b")
+
+with Fig("lamp", 124) as f:
+    X = lambda n: 32 + 32 * n
+    assert 6 - 4 == 2
+    f.arrow(X(0), 62, X(6), 62, -76); f.arrow(X(6), 62, X(2), 62, -52)
+    for n in range(7):
+        f.dot(X(n), 62, "a" if n in (0, 2, 6) else "c")
+    f.text(X(3), 14, "+6", size=13); f.text(X(4), 106, "−4", size=13)
+    f.text(X(0), 84, "0", size=13); f.text(X(2) - 4, 84, "2", size=13); f.text(X(6), 84, "6", size=13)
+
+
+# ------------------------------------------------- how is a map known by its parts?
+into("dev.set.maps.by-parts.known-in-pieces")
+
+with Fig("papers", 196) as f:
+    f.box(62, 6, 66, 122, r=14); f.box(96, 68, 66, 122, r=14)
+    f.box(62, 6, 66, 122, "h", 14); f.box(96, 68, 66, 122, "h", 14)
+    north, south = {0, 1, 2, 3}, {2, 3, 4, 5}
+    X, Y = {0: 84, 1: 84, 2: 112, 3: 112, 4: 140, 5: 140}, lambda t: 22 + 30.5 * t
+    for t in range(6):
+        both = t in north & south
+        assert (62 < X[t] < 128 and 6 < Y(t) < 128) == (t in north) and (96 < X[t] < 162 and 68 < Y(t) < 190) == (t in south)
+        f.dot(X[t], Y(t), "a" if both else "b")
+    f.text(44, 40, "_N_"); f.text(180, 168, "_S_")
+
+with Fig("side", 176) as f:
+    f.box(40, 14, 112, 34, r=17); f.box(104, 14, 112, 34, r=17)
+    f.box(40, 14, 112, 34, "h", 17); f.box(104, 14, 112, 34, "h", 17)
+    A, B = [60, 92 + 24, 92 + 48], [116, 140, 196]
+    assert set(A) & set(B) == {116, 140}
+    for x in sorted(set(A) | set(B)):
+        f.dot(x, 31, "a" if x in A and x in B else "b")
+    f.box(4, 108, 116, 34, r=17); f.box(136, 108, 116, 34, r=17)
+    for i, S in enumerate((A, B)):
+        for x in S:
+            u = x - (38 if i == 0 else -34)
+            f.line(u, 119, x, 37, "h"); f.dot(u, 125, "a" if x in A and x in B else "b")
+    f.text(62, 164, "1", size=13); f.text(194, 164, "2", size=13)
+
+with Fig("dual", 132) as f:
+    for s, (top, mid) in enumerate((("_S_", "_X_₁×_X_₂"), ("_S_", "_X_₁⊔_X_₂"))):
+        cx = 62 + 132 * s
+        f.text(cx, 18, top); f.text(cx, 72, mid); f.text(cx - 36, 126, "_X_₁"); f.text(cx + 36, 126, "_X_₂")
+        go = (lambda x, y, u, v, b=0: f.arrow(x, y, u, v, b, cut=(3, 3))) if s == 0 else (lambda x, y, u, v, b=0: f.arrow(u, v, x, y, -b, cut=(3, 3)))
+        go(cx, 24, cx, 56); go(cx - 8, 78, cx - 30, 110); go(cx + 8, 78, cx + 30, 110)
+        f.text(cx + 10, 45, "_a_" if s == 0 else "_b_", size=13)
+        go(cx - 10, 20, cx - 44, 110, 34); go(cx + 10, 20, cx + 44, 110, -34)
+
+with Fig("columns", 176) as f:
+    size, pick = [3, 1, 4, 2, 3], [1, 0, 2, 0, 1]
+    X, Y = lambda i: 36 + 42 * i, lambda k: 108 - 26 * k
+    assert all(0 <= p < s for p, s in zip(pick, size))
+    for i in range(4):
+        f.line(X(i), Y(pick[i]), X(i + 1), Y(pick[i + 1]))
+    for i, n in enumerate(size):
+        for k in range(n):
+            f.dot(X(i), Y(k), "a" if k == pick[i] else "c")
+        f.dot(X(i), 162, "b")
+    f.line(20, 162, 220, 162, "h")
+    f.arrow(236, 100, 236, 154); f.text(236, 78, "_E_"); f.text(236, 172, "_I_"); f.text(248, 130, "_p_")
+
+with Fig("table", 164) as f:
+    X, Y = lambda b: 78 + 40 * b, lambda a: 52 + 30 * a
+    f.box(X(0) - 18, Y(2) - 19, 156, 27, r=13)
+    for b in range(4):
+        f.text(X(b), 22, str(b), size=13)
+    for a in range(4):
+        f.text(38, Y(a), str(a), size=13)
+        for b in range(4):
+            f.text(X(b), Y(a), str(a * b))
+    f.line(54, 10, 54, 156, "h"); f.line(24, 31, 222, 31, "h")
+    f.text(30, 24, "_a_", size=13); f.text(46, 14, "_b_", size=13)

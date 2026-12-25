@@ -1,5 +1,26 @@
 /* The treatises. Each has its own paper, ink and type; the frame is the same: a scene that stands, and a text that moves. */
 @font-face {
+  font-family: Caslon;
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(/treatise/libre-caslon-text-latin-400-normal.woff2) format("woff2");
+}
+@font-face {
+  font-family: Caslon;
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  src: url(/treatise/libre-caslon-text-latin-400-italic.woff2) format("woff2");
+}
+@font-face {
+  font-family: Caslon;
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url(/treatise/libre-caslon-text-latin-700-normal.woff2) format("woff2");
+}
+@font-face {
   font-family: Alegreya;
   font-style: normal;
   font-weight: 400;
@@ -163,20 +184,6 @@
 @font-face {
   font-family: Alegreya;
   font-style: normal;
-  font-weight: 400;
-  font-display: swap;
-  src: url(/treatise/alegreya-latin-400-normal.woff2) format("woff2");
-}
-@font-face {
-  font-family: Alegreya;
-  font-style: italic;
-  font-weight: 400;
-  font-display: swap;
-  src: url(/treatise/alegreya-latin-400-italic.woff2) format("woff2");
-}
-@font-face {
-  font-family: Alegreya;
-  font-style: normal;
   font-weight: 500;
   font-display: swap;
   src: url(/treatise/alegreya-latin-500-normal.woff2) format("woff2");
@@ -284,6 +291,12 @@
   --c: #1D1736;
   --k: #C4311E;
   --ff: Brygada,serif;
+}
+.treatise[data-style=horizon] {
+  --b: #BCD9E4;
+  --c: #13263A;
+  --k: #A33A22;
+  --ff: Caslon,serif;
 }
 .treatise[data-style=roots] {
   --b: #231338;
@@ -657,4 +670,8 @@
 }
 .treatise[data-style=groups] .words h2 {
   font-weight: 600;
+}
+/* This face joins s and t like a print of the eighteenth century, which is hard to read here. */
+.treatise[data-style=horizon] :is(.words, h1, h2, p, em) {
+  font-feature-settings: "kern", "liga" 0, "onum";
 }

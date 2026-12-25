@@ -11,6 +11,7 @@ const SCENES = {
   bells: () => import("./bells.js"),
   roots: () => import("./roots.js"),
   squares: () => import("./squares.js"),
+  horizon: () => import("./horizon.js"),
   lens: () => import("./lens.js"),
   game: () => import("./game.js"),
   groups: () => import("./groups.js"),

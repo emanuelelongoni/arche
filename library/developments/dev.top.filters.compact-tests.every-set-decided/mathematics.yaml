@@ -1,0 +1,90 @@
+# The mathematics that the reading states in its own prose and that no atom holds, with its certificates (R16).
+- id: m1
+  place: The opening with its pause, and "Large and small"
+  claim: Suppose lim is a function from the bounded real sequences to R that gives a convergent sequence its usual limit
+    and respects sums and products. Then the limit L of 0,1,0,1,... is 0 or 1, and the limit of 1,0,1,0,... is 1 - L. For
+    a set A of positive integers the limit of its indicator sequence is 0 or 1, and the sets with the limit 1 form an ultrafilter
+    that contains all sets with a finite complement.
+  lean:
+    path: lean/Arche/Developments/EverySetDecided/Claim1.lean
+    declaration: Arche.Developments.EverySetDecided.Claim1.certificate
+    scope: To be written.
+    status: open
+- id: m2
+  place: '"Deciding one set after the other", with the three tests and the note on ideals'
+  claim: 'If F is a proper filter on X and A a subset, then A meets every set of F and the sets that contain some A n F
+    form a proper filter, or the complement of A is in F. If any finitely many members of a family S of subsets of a non-empty
+    set X have a common point, some ultrafilter contains S; so some ultrafilter on {1,2,3,...} contains all sets with a
+    finite complement. The subsets of {1,2,3,...} are not countable. For a proper filter U are equivalent: U is an ultrafilter;
+    no proper filter is larger; if A u B is in U, then A or B is. The image of an ultrafilter is an ultrafilter. The complements
+    of the sets of a proper filter F form an ideal in the ring of all subsets of X (sum = symmetric difference, product
+    = intersection), and F is an ultrafilter iff this ideal is prime, iff it is maximal.'
+  lean:
+    path: lean/Arche/Developments/EverySetDecided/Claim2.lean
+    declaration: Arche.Developments.EverySetDecided.Claim2.certificate
+    scope: To be written.
+    status: open
+- id: m3
+  place: '"Asking the way to the limit" and the proof "A limit for every decision"'
+  claim: Every ultrafilter on [0,1] converges. An ultrafilter on (0,1) that contains all (0,1/n) converges to no point of
+    (0,1), and there is one. A space X is compact iff every ultrafilter on X converges to at least one point. If a finite
+    union of sets is in an ultrafilter, one of the sets is. On a compact Hausdorff space every ultrafilter converges to
+    exactly one point. If U is an ultrafilter on {1,2,3,...} and x_n a bounded real sequence, there is exactly one L such
+    that for every e > 0 the set of all n with |x_n - L| < e is in U.
+  lean:
+    path: lean/Arche/Developments/EverySetDecided/Claim3.lean
+    declaration: Arche.Developments.EverySetDecided.Claim3.certificate
+    scope: To be written.
+    status: open
+- id: m4
+  place: '"And without ultrafilters?" with its pause'
+  claim: 'For a space X are equivalent: X is compact; every ultrafilter converges to at least one point; every proper filter
+    has a cluster point; every net has a cluster point; every net has a subnet that converges. In the space of all functions
+    from R to {0,1} with the product topology, which is compact, let x_n(t) be the n-th binary digit of t for 0 <= t < 1
+    (the expansion that does not end in ones) and 0 otherwise. The sequence x_n has a cluster point and no convergent subsequence;
+    the limit of x_n along an ultrafilter U is the function that is 1 at t iff {n : x_n(t) = 1} is in U. A metric space
+    that is compact is sequentially compact.'
+  lean:
+    path: lean/Arche/Developments/EverySetDecided/Claim4.lean
+    declaration: Arche.Developments.EverySetDecided.Claim4.certificate
+    scope: To be written.
+    status: open
+- id: m5
+  place: '"The limit as an operation"'
+  claim: 'For compact Hausdorff spaces X, Y: x is in the closure of A iff x = lim U for some ultrafilter U that contains
+    A; f : X -> Y is continuous iff f(lim U) = lim f_*U for every ultrafilter U on X.'
+  lean:
+    path: lean/Arche/Developments/EverySetDecided/Claim5.lean
+    declaration: Arche.Developments.EverySetDecided.Claim5.certificate
+    scope: To be written.
+    status: open
+- id: m6
+  place: The problem "A limit for every bounded sequence"
+  claim: For an ultrafilter U on {1,2,3,...} that contains all sets with finite complement the limit along U of bounded
+    sequences extends the usual limit and respects sums and products. There is no limit for all bounded sequences that extends
+    the usual one, respects sums and products and is unchanged when x_1, x_2, ... is replaced by x_2, x_3, .... The limit
+    along U of the averages (x_1+...+x_n)/n extends the usual limit, respects sums, is unchanged by this shift, and gives
+    0,1,0,1,... the value 1/2.
+  lean:
+    path: lean/Arche/Developments/EverySetDecided/Claim6.lean
+    declaration: Arche.Developments.EverySetDecided.Claim6.certificate
+    scope: To be written.
+    status: open
+- id: m7
+  place: The problem "Two colours, infinitely many points"
+  claim: If the pairs of distinct positive integers are coloured with two colours, there is an infinite set of positive
+    integers all of whose pairs have the same colour.
+  lean:
+    path: lean/Arche/Developments/EverySetDecided/Claim7.lean
+    declaration: Arche.Developments.EverySetDecided.Claim7.certificate
+    scope: To be written.
+    status: open
+- id: m8
+  place: The problem "Products of compact spaces"
+  claim: Any product of compact spaces is compact. The product of infinitely many spaces with two points and all sets open,
+    with the topology whose open sets are generated by all boxes, is not compact, since each point is open.
+  lean:
+    path: lean/Arche/Developments/EverySetDecided/Claim8.lean
+    declaration: Arche.Developments.EverySetDecided.Claim8.certificate
+    scope: To be written.
+    status: open

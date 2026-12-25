@@ -806,3 +806,65 @@ with Fig("nearest", 170) as f:
     e = ((O[0] - p[0]) / math.dist(O, p) * 8, (O[1] - p[1]) / math.dist(O, p) * 8); g = (d[0] / math.hypot(*d) * 8, d[1] / math.hypot(*d) * 8)
     f.path(f"M{n1(p[0] + e[0])} {n1(p[1] + e[1])}L{n1(p[0] + e[0] + g[0])} {n1(p[1] + e[1] + g[1])}L{n1(p[0] + g[0])} {n1(p[1] + g[1])}", "l")
     f.dot(*O, "c"); f.dot(*p, "b"); label(f, O, "0", -10, 8); label(f, p, "_p_", 13, 4); f.text(162, 84, "_M_")
+
+
+# ---------------------------------------------------------------- which maps keep distances?
+page("dev.geo.motions.isometry.seven-trees")
+
+
+def reflect(p, a, b):
+    """The image of p in the mirror between a and b."""
+    n = (b[0] - a[0], b[1] - a[1]); m = ((a[0] + b[0]) / 2, (a[1] + b[1]) / 2)
+    k = 2 * (n[0] * (p[0] - m[0]) + n[1] * (p[1] - m[1])) / (n[0] ** 2 + n[1] ** 2)
+    return (p[0] - k * n[0], p[1] - k * n[1])
+
+
+with Fig("plan", 176) as f:
+    trees = [(70, 60), (176, 38), (214, 104), (150, 150), (52, 138), (118, 98), (24, 88)]
+    for i in range(7):
+        for j in range(i):
+            f.line(*trees[i], *trees[j], "h")
+    for i, p in enumerate(trees):
+        f.dot(*p, "a", 3.6)
+        d = ((-4, -11), (4, -11), (13, 2), (6, 18), (-4, 18), (12, 16), (-12, 2))[i]
+        f.text(p[0] + d[0], p[1] + d[1] + 4, str(i + 1), size=13)
+
+with Fig("king", 150) as f:
+    O, k = (125, 122), 46
+    for x in range(-2, 3):
+        f.line(O[0] + k * x, 16, O[0] + k * x, 136, "h")
+    for y in range(0, 3):
+        f.line(18, O[1] - k * y, 232, O[1] - k * y, "h")
+    f.path(f"M{O[0] - 100} {O[1] - 100}L{O[0]} {O[1]}L{O[0] + 100} {O[1] - 100}", "l")
+    for x, y in ((-1, 1), (0, 0), (1, 1)):
+        f.dot(O[0] + k * x, O[1] - k * y, "a")
+    for x, y in ((0, 1), (0, 2)):
+        f.dot(O[0] + k * x, O[1] - k * y, "c")
+
+with Fig("mirrors", 206) as f:
+    P, c, w = [(24, 128), (74, 146), (30, 70)], (178, 118), math.radians(70)
+    turn = lambda x, y: (c[0] + math.cos(w) * x - math.sin(w) * y, c[1] + math.sin(w) * x + math.cos(w) * y)
+    Q = [turn(-(p[0] - P[0][0]), p[1] - P[0][1]) for p in P]
+    now = P; poly(f, now, "l")
+    for i in range(3):
+        m = mix((.5, now[i]), (.5, Q[i])); n = (Q[i][0] - now[i][0], Q[i][1] - now[i][1]); l = math.hypot(*n)
+        assert l > 10 and all(abs(math.dist(q, now[i]) - math.dist(q, Q[i])) < 1e-6 for q in Q[:i])
+        o = Q[0] if i else m; e = (-n[1] / l, n[0] / l)
+        u, v = [(o[0] + k * e[0], o[1] + k * e[1]) for k in (-74, 74)]
+        f.line(*u, *v, "h"); t = min(u, v, key=lambda p: p[1]); f.text(t[0] + 6, t[1] + 2, str(i + 1), size=12)
+        now = [reflect(p, now[i], Q[i]) for p in now]
+        if i < 2:
+            dashed(f, now[0], now[1]); dashed(f, now[1], now[2]); dashed(f, now[2], now[0])
+    assert all(math.dist(a, b) < 1e-6 for a, b in zip(now, Q))
+    poly(f, Q, "wash"); poly(f, Q, "l")
+    for i, d, g in ((0, (-10, 14), (-14, 10)), (1, (4, 18), (-15, -4)), (2, (0, -9), (10, -8))):
+        f.dot(*P[i], "a"); f.dot(*Q[i], "b")
+        f.text(P[i][0] + d[0], P[i][1] + d[1], "P" + "₁₂₃"[i], size=13); f.text(Q[i][0] + g[0], Q[i][1] + g[1], "Q" + "₁₂₃"[i], size=13)
+
+with Fig("pushed", 132) as f:
+    k = 13
+    for x0, pts in ((14, ((0, 0), (5, 0), (5, 5), (0, 5))), (112, ((0, 0), (5, 0), (8, 4), (3, 4)))):
+        q = [(x0 + k * x, 104 - k * y) for x, y in pts]
+        poly(f, q, "wash"); poly(f, q, "l")
+        for p, n, d in zip(q, "ABCD", ((-3, 16), (3, 16), (5, -8), (-5, -8))):
+            f.dot(*p, "a"); label(f, p, f"_{n}_", *d)

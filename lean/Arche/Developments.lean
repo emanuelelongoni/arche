@@ -1082,3 +1082,10 @@ import Arche.Developments.NoNumberToDivide.Claim5
 import Arche.Developments.NoNumberToDivide.Claim6
 import Arche.Developments.NoNumberToDivide.Claim7
 import Arche.Developments.NoNumberToDivide.Claim8
+import Arche.Developments.SevenTrees.Claim1
+import Arche.Developments.SevenTrees.Claim2
+import Arche.Developments.SevenTrees.Claim3
+import Arche.Developments.SevenTrees.Claim4
+import Arche.Developments.SevenTrees.Claim5
+import Arche.Developments.SevenTrees.Claim6
+import Arche.Developments.SevenTrees.Claim7

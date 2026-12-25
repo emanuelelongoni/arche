@@ -76,7 +76,7 @@ Those that satisfy an equation with integer coefficients and leading coefficient
 
 *What belongs here.* A reading belongs if it is about the whole numbers of one field of finite degree over the rational numbers, and if it can be read before the class group. How ideals replace numbers in general, how many units there are, and which primes split in a given field have inquiries of their own.
 
-1. **Which numbers deserve to be called whole?** 4 atoms.
+1. **Which numbers deserve to be called whole?** **Exists:** `dev.nt.whole.powers.which-numbers-are-whole`. 4 atoms.
    - *Answer:* The roots of polynomials with integer coefficients and leading coefficient 1. For a given number a single polynomial decides, the minimal one. The meaning of the condition shows in the powers: for a whole number no power needs a new denominator, and for every other algebraic number the denominators have no common bound. Every algebraic number becomes whole after multiplication by a positive integer.
    - *Opening:* Compare $\frac{1+\sqrt5}2$ and $\frac{1+\sqrt3}2$. Both seem to be halves. Multiply each by itself again and again. The first never produces a new fraction: its powers are $\varphi+1$, $2\varphi+1$, $3\varphi+2$, ... The second needs the denominators 2, 2, 4, 4, 8, ... Which of the two is a whole number?
    - *Afterwards the reader can* decide from the minimal polynomial whether an algebraic number is an algebraic integer

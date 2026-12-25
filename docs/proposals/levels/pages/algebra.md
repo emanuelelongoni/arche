@@ -88,7 +88,7 @@ A law is a pair of written terms, and an algebra satisfies it if both have the s
 
 *What belongs here.* A reading belongs if it is about written terms and their values. What the operations alone give, without any law, is in the inquiry before. Which classes can be described by laws is Birkhoff's theorem and has its own inquiry.
 
-1. **What does a formula need besides its symbols?** 2 atoms.
+1. **What does a formula need besides its symbols?** **Exists:** `dev.alg.laws.unique-reading.open-places`. 2 atoms.
    - *Answer:* Only the number of places of each symbol, if symbols are written before their arguments. Counting the places that are still open shows where each argument ends, so a term can be read in only one way and has one value. The values of all terms at some elements are exactly what these elements generate.
    - *Opening:* Someone types "plus, 2, times, 3, 4" into a calculator, without brackets, and gets $14$. Someone else types "times, plus, 2, 3, 4" and gets $20$. How does the machine know?
    - *Afterwards the reader can* write a term in prefix form and cut a given word into its arguments by counting
@@ -98,7 +98,7 @@ A law is a pair of written terms, and an algebra satisfies it if both have the s
    - *Needs* [What does one have to name before one can speak of a part?](#structures): Signatures, algebras, homomorphisms and subalgebras.
    - *Helped by* [What does a set of elements generate?](groups.md#subgroups): The powers of one element, as the values of the terms in one variable.
    - *For the writer:* Show the part "Terms and identities" of the definition, up to the evaluation, and the two readings of $2+3\cdot4$ before the proof. That there is at most one homomorphism with given values at the variables follows from alg.structures.homomorphisms (d). Picture: the two trees for $2+3\cdot4$, with values rising from the leaves, and below them the two words with a small staircase of the weights. The first cut in the word is where the staircase first comes one step down. The page may use from elsewhere: words over an alphabet, induction on the length, and that a countable union of countable sets is countable.
-2. **Which statements pass from an algebra to its parts, images and products?** 1 atoms.
+2. **Which statements pass from an algebra to its parts, images and products?** **Exists:** `dev.alg.laws.preserved.none-and-some`. 1 atoms.
    - *Answer:* Every identity does. In a subalgebra it speaks of fewer elements, in an image the values can be lifted, and in a product everything happens in each component. A rule with a hypothesis, such as cancellation, can be lost in an image, because the hypothesis need not lift.
    - *Opening:* From $x+z=y+z$ one may conclude $x=y$ in the natural numbers. Now distinguish only "none" and "some", so that some and some is some. The equations $x+y=y+x$ and $x+0=x$ still hold. Does the rule hold too?
    - *Afterwards the reader can* decide whether an identity holds in an algebra, and give an insertion where it fails
@@ -110,7 +110,7 @@ A law is a pair of written terms, and an algebra satisfies it if both have the s
    - *Leads to* [Why do the isomorphism theorems hold everywhere?](#varieties): Birkhoff's theorem says that nothing else survives all three. A class closed under them is described by identities.
    - *Leads to* [Why does a consistent theory have a model?](logic.md#truth): Sentences with "there is" and "not" survive less. There other constructions take the place of images.
    - *For the writer:* Show from the definition the words identity, holds and variety. Problem: x.alg.laws.which-classes, which goes through seven familiar classes. The page may use the axioms of a field, a lattice (grp.order.lattice) and a monoid. Picture: the natural numbers folded onto two points, "none" and "some". The tempting argument lifts values, as for identities, and overlooks that two equal values may lift to different ones.
-3. **What is the freest algebra with given laws?** 3 atoms.
+3. **What is the freest algebra with given laws?** **Exists:** `dev.alg.laws.free-unique.nothing-equal-without-reason`. 3 atoms.
    - *Answer:* The one in which two terms are equal only if the laws make them equal in every algebra. Its generators can be sent anywhere, and everything else follows. This determines it, however it is built: as words, as polynomials, as finite sets, or as terms modulo laws.
    - *Opening:* Write down all nonempty words in the letters $a$ and $b$. Then agree that the order does not matter. Then agree that repetitions do not matter. What is left at each stage?
    - *Afterwards the reader can* check whether a given algebra is free on given elements in a given class
@@ -121,7 +121,7 @@ A law is a pair of written terms, and an algebra satisfies it if both have the s
    - *Needs* [Why need the isomorphism theorems be proved only once?](#structures): Terms are divided by a congruence.
    - *Leads to* [How does one calculate with products that nobody has built?](categories.md#uniqueness): The same argument, there and back, for things described by maps into them.
    - *For the writer:* Begin with words, multiplicities and sets, before the general construction. The page may use from elsewhere that a product of several factors in a monoid needs no brackets. Picture: the words in $a,b$ of length at most $3$, first as a tree, then folded onto the points of a grid, then folded onto the three points $\{a\}$, $\{b\}$, $\{a,b\}$. Say that a class without the needed closure may have no free algebra, as for fields.
-4. **Can one see how many generators a free algebra has?** *(tangent)* 1 atoms.
+4. **Can one see how many generators a free algebra has?** *(tangent)* **Exists:** `dev.alg.laws.rank.one-equals-two`. 1 atoms.
    - *Answer:* Yes, if one member of the class is finite and has at least two elements: count the homomorphisms into it. Without such a member it can happen that the free algebras on one and on two elements are the same.
    - *Opening:* Take the free group on two letters and the free group on three. Both are infinite, and each can be found inside the other. How do you prove that they are different?
    - *Afterwards the reader can* recover the number of free generators by counting maps into a finite algebra
@@ -129,7 +129,7 @@ A law is a pair of written terms, and an algebra satisfies it if both have the s
    - *Afterwards the reader can* code pairs by single elements and write down the laws that this obeys
    - *Needs* [What is the freest algebra with given laws?](#laws): Free algebras and their homomorphisms.
    - *For the writer:* Answer the opening first: there are $4$ and $8$ homomorphisms to $\mathbb Z/2$. Only finite sets are needed for it. The case of infinite sets may be left to the end of the page; it uses that an infinite set $Y$ has as many elements as $Y\times Y$. That a free group on three letters sits inside one on two is only told here. Picture for the refuted claim: a bijection from pairs of natural numbers to natural numbers, drawn as a path through the grid.
-5. **How does one show that an equation does not follow?** 1 atoms.
+5. **How does one show that an equation does not follow?** **Exists:** `dev.alg.laws.derivation.rock-scissors-paper`. 1 atoms.
    - *Answer:* By one algebra in which the given equations hold and this one fails. Such an algebra always exists if the equation cannot be derived: the terms modulo derivable equality are one. So derivation and counterexample cover all cases, although nothing says in advance which one to look for.
    - *Opening:* Rock beats scissors, scissors beat paper, paper beats rock. Let the product of two moves be the winner. The product is commutative and $xx=x$. Must it be associative?
    - *Afterwards the reader can* derive an equation from others by a chain of replacements, and name the inserted terms
@@ -140,7 +140,7 @@ A law is a pair of written terms, and an algebra satisfies it if both have the s
    - *Needs* [Which equivalence relations let the classes calculate?](#structures): Derivable equality is a congruence, tested in one place at a time.
    - *Leads to* [Why does a consistent theory have a model?](logic.md#truth): The same theorem for sentences with "and", "not" and "for all". There, too, a model is made from the written expressions.
    - *For the writer:* Problem: x.alg.laws.follows. Its first part is the opening, and the page gives the answer with the two products of rock, scissors and paper. Show the example before the theorem. Picture: a chain of trees in which at each step one marked branch is exchanged for another. The page may use the laws of a lattice for the example.
-6. **Which operations can be composed from given ones?** *(tangent)* 2 atoms.
+6. **Which operations can be composed from given ones?** *(tangent)* **Exists:** `dev.alg.laws.boolean-operations.box-of-gates`. 2 atoms.
    - *Answer:* Those that are values of terms. With $n$ places they form the free algebra on $n$ elements of the laws of this one algebra. For zero and one a single operation gives everything, and minimum with maximum gives exactly the maps that respect the order and are not constant.
    - *Opening:* A box of parts holds only "and" gates and "or" gates, as many as you like. Can you build a "not"?
    - *Afterwards the reader can* write a given map on zero and one as a term in one operation
@@ -158,7 +158,7 @@ When a comparison on one side can always be exchanged for a comparison on the ot
 
 *What belongs here.* A reading belongs if it asks what orders, closures and pairs of maps between orders do for algebra. Subgroup lattices and Galois groups have inquiries of their own, and maps between categories take the same idea further.
 
-1. **When does every set have a best bound?** 1 atoms.
+1. **When does every set have a best bound?** **Exists:** `dev.grp.order.complete-lattice.wall-of-lamps`. 1 atoms.
    - *Answer:* In a complete lattice. It is enough that every subset has a greatest lower bound, the empty subset included: the least upper bound is then the greatest lower bound of all upper bounds.
    - *Opening:* A nonempty set of positive integers has common divisors, and among them one that all others divide. Has the set of all squares $1,4,9,16,\ldots$ a least common multiple among the positive integers? And what if $0$ is allowed?
    - *Afterwards the reader can* find suprema and infima in a given order, or show that one is missing
@@ -168,7 +168,7 @@ When a comparison on one side can always be exchanged for a comparison on the ot
    - *Needs* [What does one have to name before one can speak of a part?](#structures): Orders and lattices are defined there.
    - *Helped by* [What does the pattern of subgroups remember of the group?](groups.md#subgroups): The subgroups of a group, as an order in which all bounds exist.
    - *For the writer:* Draw the divisors of $12$ as in the inquiry on algebras of every kind, and the bounds of a pair in it. No positive integer is a multiple of all squares, and $0$ is one, so the squares have a least common multiple in the natural numbers and none among the positive integers. The empty set deserves a minute: every element is a lower bound of it.
-2. **When is there a smallest closed set around every set?** 2 atoms.
+2. **When is there a smallest closed set around every set?** **Exists:** `dev.grp.order.closure-operator.rubber-band`. 2 atoms.
    - *Answer:* When intersections of closed sets are closed, and the whole set is closed. Then the intersection of all closed sets around a set is the smallest one, and closing is an operation that makes sets larger, respects inclusion, and does nothing the second time. Each of the two, the family and the operation, gives back the other.
    - *Opening:* Around finitely many points in the plane one can stretch a rubber band. What it encloses lies in every convex set that contains the points. Is there also a disc around a square that lies in every other disc around it?
    - *Afterwards the reader can* decide whether a family of subsets has a closure operator
@@ -177,7 +177,7 @@ When a comparison on one side can always be exchanged for a comparison on the ot
    - *Needs* [When does every set have a best bound?](#two-orders): Infima and complete lattices.
    - *Helped by* [What does a set of elements generate?](groups.md#subgroups): Generated subgroups, as the closure of a set of elements.
    - *For the writer:* Problem: x.alg.closure.which, first only the question whether a closure exists. From the statement on closure operators show the parts on sets, and of the example only its first two points here. The group in the witness has the elements $e,a,b,ab$ with $a^2=b^2=e$ and $ab=ba$. Picture: three points, the segments between them and the triangle, for the closure "convex hull".
-3. **Which closures come from operations?** 4 atoms.
+3. **Which closures come from operations?** **Exists:** `dev.grp.order.algebraic-closure-operator.who-is-responsible`. 4 atoms.
    - *Answer:* Those in which every new element is there because of finitely many old ones. All generating by operations is of this kind, and every closure of this kind can be made by operations on the same set. Congruences are an example: they are the subalgebras of an algebra of pairs.
    - *Opening:* In a group each element of the subgroup generated by $S$ is a product of finitely many elements of $S$ and inverses of such. The number $0$ is a limit of the numbers $\frac1n$. Does it come from finitely many of them?
    - *Afterwards the reader can* test whether a closure operator is algebraic
@@ -189,7 +189,7 @@ When a comparison on one side can always be exchanged for a comparison on the ot
    - *Needs* [Which equivalence relations let the classes calculate?](#structures): Congruences, tested in one place at a time.
    - *Leads to* [Which pictures are forbidden?](#lattices): The lattice of congruences of a group is modular. Its pictures are special.
    - *For the writer:* Problem: x.alg.closure.which, now with the question on finitely many elements. Of the statement on stages show the definition of a rule and the last claim. Begin with the limit of the numbers $\frac1n$, which the problem settles. The example on joins gives an operation for one closure and a chain for two congruences: show both before the general proofs. Picture: pairs as cells of a square; the diagonal is reflexivity, the mirror image is symmetry, and transitivity completes three corners to a rectangle.
-4. **What happens if one asks for everything that fits, and then asks back?** 2 atoms.
+4. **What happens if one asks for everything that fits, and then asks back?** **Exists:** `dev.alg.closure.from-relation.who-speaks-what`. 2 atoms.
    - *Answer:* One gets a closure. Asking a third time brings nothing new, and the closed sets on both sides correspond, with the larger on one side answering the smaller on the other. Each such pair of maps between sets of subsets comes from a table of what fits what.
    - *Opening:* Which numbers are divisible by $4$ and by $6$? The multiples of $12$. Which numbers divide all of these? Now $1$, $2$, $3$ and $12$ have joined $4$ and $6$. Ask once more: does the answer change?
    - *Afterwards the reader can* write down the two maps of a relation and work out both composites in small cases
@@ -199,7 +199,7 @@ When a comparison on one side can always be exchanged for a comparison on the ot
    - *Needs* [When is there a smallest closed set around every set?](#two-orders): Closure operators.
    - *Leads to* [What does any relation between two sets give?](categories.md#adjoint-order): The same two maps read as a pair of functors between orders.
    - *For the writer:* Picture: a table with rows and columns and marks where row and column fit. A closed pair is a full rectangle that cannot be enlarged, after moving rows and columns together. Say that $\lambda\rho$ means first $\rho$. Work through divisors first, then perpendicular lines, then the bounds of fractions.
-5. **When can a map be undone as well as possible?** *(tangent)* 1 atoms.
+5. **When can a map be undone as well as possible?** *(tangent)* **Exists:** `dev.alg.closure.adjoint-exists.how-many-coffees`. 1 atoms.
    - *Answer:* If every set has a supremum where the map starts, exactly if the map turns suprema into suprema. The best answer to "which $x$ has $f(x)$ at most $y$?" is then the supremum of all that fit, and this one fits as well.
    - *Opening:* Three euros buy one coffee. How many coffees can you buy for $y$ euros? The map from coffees to prices cannot be inverted, but the question has a best answer for each $y$.
    - *Afterwards the reader can* find the upper adjoint of a map between orders, or show that there is none
@@ -208,7 +208,7 @@ When a comparison on one side can always be exchanged for a comparison on the ot
    - *Needs* [When does every set have a best bound?](#two-orders): Suprema of arbitrary sets.
    - *Needs* [What happens if one asks for everything that fits, and then asks back?](#two-orders): The order-preserving form of a Galois connection.
    - *For the writer:* Begin with the coffees. The supremum of the empty set has to be preserved too, and an extra charge for each order destroys this. The example with $\sqrt2$ shows why every set must have a supremum on the side where the map starts.
-6. **Which laws hold in all models of given laws, and which models have all laws of given ones?** 1 atoms.
+6. **Which laws hold in all models of given laws, and which models have all laws of given ones?** **Exists:** `dev.alg.closure.models-laws.two-lists`. 1 atoms.
    - *Answer:* On the side of laws those that can be derived, and on the side of models the images of subalgebras of products. So sets of laws closed under derivation and varieties are the same information, read in opposite directions.
    - *Opening:* Two people compare laws. One lists $xy=yx$ and $x^4=1$ for the rotations of a square. The other claims to know one more law that these two do not imply. Can that be? And which other groups have the same laws?
    - *Afterwards the reader can* describe the two closures for laws and algebras
@@ -220,7 +220,7 @@ When a comparison on one side can always be exchanged for a comparison on the ot
    - *Leads to* [Why do the isomorphism theorems hold everywhere?](#varieties): Birkhoff's theorem and what laws say about congruences.
    - *Leads to* [Why does a consistent theory have a model?](logic.md#truth): Sentences instead of equations. The two closures are again deduction and a construction of models.
    - *For the writer:* The example answers the opening, in additive notation. Show it first. Say that classes of algebras do not form a set and that only the first formula of a Galois connection is used.
-7. **Is there always a reason why an operation cannot be built?** *(tangent)* 1 atoms.
+7. **Is there always a reason why an operation cannot be built?** *(tangent)* **Exists:** `dev.alg.closure.pol-inv.a-reason-for-every-no`. 1 atoms.
    - *Answer:* On a finite set, yes: a relation that all available operations respect and the wanted one does not. Its members are the tables of values of all operations that can be built. On infinite sets relations with finitely many places see too little.
    - *Opening:* With "and" and "or" alone one cannot build "not", since raising an input never lowers the output. Whenever a gate cannot be built, is there such a reason?
    - *Afterwards the reader can* check whether an operation preserves a relation

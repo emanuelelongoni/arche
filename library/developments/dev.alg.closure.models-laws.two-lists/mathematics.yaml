@@ -1,0 +1,105 @@
+# The mathematics that the reading states in its own prose and that no atom holds, with its certificates (R16).
+- id: m1
+  place: '"Every law can be brought to the first list"'
+  claim: >-
+    Let k_1, ..., k_n be integers. If k_1 x_1 + ... + k_n x_n = 0 holds in Z/4 for all values, then 4 divides every k_i, and the equation holds for all values in
+    every commutative group in which 4x = 0 for all x. So a commutative group satisfies all laws of Z/4 if and only if 4x = 0 for all its elements x.
+  lean:
+    path: lean/Arche/Developments/TwoLists/Claim1.lean
+    declaration: Arche.Developments.TwoLists.Claim1.certificate
+    scope: 'All parts of the claim, for commutative groups of any size. Laws are pairs of terms in +, - and 0; satisfying the laws of Z/4 in the variables x₀, x₁,
+      … is proved equivalent to 4x = 0, and then the laws in any other variables hold too. Also proved: the laws of Z/4 are exactly those that can be derived from
+      the laws of commutative groups and x + x + x + x ≈ 0.'
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m2
+  place: '"Laws and models", the side of the algebras'
+  claim: >-
+    Let K be a class of algebras of one signature, and let A be an algebra in which every identity (with any variables) holds that holds in all members of K. Then
+    there are a family of members of K, a subalgebra U of their product, and a surjective homomorphism from U to A. Conversely every image of a subalgebra of a product
+    of members of K satisfies all identities of K.
+  lean:
+    path: lean/Arche/Developments/TwoLists/Claim2.lean
+    declaration: Arche.Developments.TwoLists.Claim2.certificate
+    scope: 'Both directions, for every signature and every class, by the argument of the page with one letter for each element of A. Identities with variables in
+      the set A are enough. Also proved: the identities over one infinite set of variables decide about those over any other set. Algebras, the class and the family
+      of factors may be empty.'
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m3
+  place: '"Laws and models", the side of the laws'
+  claim: >-
+    Let E be a set of identities over a set X of variables. An identity over X that holds in every algebra in which all identities of E hold is derivable from E,
+    and every identity that is derivable from E holds in all these algebras.
+  lean:
+    path: lean/Arche/Developments/TwoLists/Claim3.lean
+    declaration: Arche.Developments.TwoLists.Claim3.certificate
+    scope: Both directions, for every signature and every set of variables, finite or infinite. The algebra made of the terms is one model of E in which exactly the
+      derivable identities hold. For the first direction the algebras need only range over the size of the algebra of terms; the second holds for algebras of any
+      size.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m4
+  place: '"All groups with the laws of the square"'
+  claim: >-
+    Z/2 is a quotient of Z/4 and isomorphic to the subgroup {0,2}; Z/4 x Z/2 is isomorphic to a subgroup of Z/4 x Z/4. In Z/8 not every x satisfies 4x = 0. The symmetry
+    group of the square is not commutative. In Z/2 the law 2x = 0 holds and in Z/4 it does not.
+  lean:
+    path: lean/Arche/Developments/TwoLists/Claim4.lean
+    declaration: Arche.Developments.TwoLists.Claim4.certificate
+    scope: 'All parts of the claim, with the remainder modulo 2 as the map onto Z/2 and the pairs whose second entry is 0 or 2 as the subgroup. No reflection of the
+      square commutes with a rotation by 90°. Also proved: which of these groups satisfy all laws of Z/4, and that Z/4 does not satisfy all laws of Z/2. The symmetries
+      of the square are Mathlib''s dihedral group with eight elements; the figure itself is not formalised.'
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m5
+  place: Problem "Two elements know all semilattices"
+  claim: >-
+    Every identity that holds in the semilattice {0,1} with the minimum holds in every semilattice. Every semilattice is isomorphic to a subalgebra of a product of
+    copies of {0,1}. The lattice of divisors of 12 with the greatest common divisor embeds into a product of three copies of {0,1} and not into a product of two.
+  lean:
+    path: lean/Arche/Developments/TwoLists/Claim5.lean
+    declaration: Arche.Developments.TwoLists.Claim5.certificate
+    scope: All parts of the claim, with the homomorphisms h_s of the solution, for semilattices of any size. An identity holds in {0,1} exactly if the same letters
+      occur on both sides, and exactly if it can be derived from the three laws (this last for the variables x₀, x₁, …). The three answers "does 2, 4, 3 divide d?"
+      embed the six divisors of 12, and two copies have only four elements.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m6
+  place: Problem "Six permutations"
+  claim: >-
+    In the group S of the permutations of three things x^2 y^2 = y^2 x^2 and x^6 = e hold for all x, y. Z/6 is isomorphic to a subgroup of S x S. In Z/4 the law 6x
+    = 0 fails; in the symmetry group of the square x^2 y^2 = y^2 x^2 holds and x^6 = e fails. A group with at most five elements satisfies x^6 = e if and only if
+    it has 1, 2 or 3 elements or is isomorphic to Z/2 x Z/2, and these groups are isomorphic to subgroups of S or S x S.
+  lean:
+    path: lean/Arche/Developments/TwoLists/Claim6.lean
+    declaration: Arche.Developments.TwoLists.Claim6.certificate
+    scope: 'All parts of the claim, for all groups with at most five elements. Also proved: the squares in S are e and the two permutations that move all three things,
+      Z/6 satisfies all laws of S, and the groups with at most five elements that satisfy all laws of S are exactly those with 1, 2 or 3 elements and Z/2 x Z/2. The
+      symmetries of the square are Mathlib''s dihedral group with eight elements.'
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer

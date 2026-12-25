@@ -1,0 +1,182 @@
+owner: dev.alg.closure.adjoint-exists.how-many-coffees
+piles:
+- name: answer
+  title: Is there a greatest one?
+  show: 2
+  place: after the remark on rounding down
+  note: '*For each $y$ a question of its own.* Is any $x$ allowed at all? And if some are, is there a greatest one among
+    them, or do they go on for ever?'
+  items:
+  - id: dev.alg.closure.adjoint-exists.how-many-coffees/best-below-fifty
+    marks: {purpose: find-best-answer, capability: apply, about: [alg.closure.eg-best-answers], needs: [], world: whole
+        numbers, load: 1, belief: One solves the equation $f(x) = 50$.}
+    form: numbers
+    question: Which is the greatest $x$ among $0, 1, 2, \dots$ with $f(x) \le 50$?
+    rows:
+    - $f(x) = 3x$
+    - $f(x) = x^2$
+    - $f(x) = 2^x$
+    answer:
+    - 16
+    - 7
+    - 5
+    explanation: $3 \cdot 16 = 48$ and $3 \cdot 17 = 51$. $7^2 = 49$ and $8^2 = 64$. $2^5 = 32$ and $2^6 = 64$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/HowManyCoffees.lean
+      declaration: Arche.Drills.Items.HowManyCoffees.best_below_fifty
+      scope: 'The greatest x is 16, 7 and 5 in the three rows, among all natural numbers. Also proved: the values on both
+        sides of 50 that the explanation names.'
+  - id: dev.alg.closure.adjoint-exists.how-many-coffees/one-for-every-y
+    marks: {purpose: find-best-answer, capability: apply, about: [alg.closure.eg-best-answers], needs: [], world: whole
+        numbers, load: 2, belief: 'If $f$ respects the order, there is a best answer.'}
+    form: choice
+    many: true
+    question: Let $f$ be a map from $\{0, 1, 2, \dots\}$ to itself. For which of these maps is there, for *every* $y = 0,
+      1, 2, \dots$, a greatest $x$ with $f(x) \le y$?
+    options:
+    - $f(x) = x^2$
+    - $f(x) = x + 1$
+    - $f(x) = 2^x$
+    - $f(x)$ is $\frac{x}{2}$, rounded down
+    - $f(x) = 0$
+    - $f(x)$ is the smaller of $x$ and $5$
+    notes:
+    - ''
+    - Take $y = 0$.
+    - Take $y = 0$.
+    - ''
+    - Which $x$ are allowed?
+    - Take $y = 5$.
+    answer:
+    - 0
+    - 3
+    explanation: For $x^2$ it is the root of $y$, rounded down. In the fourth, $f(x) \le y$ holds for $x \le 2y + 1$. For
+      $x + 1$ and for $2^x$ no $x$ is allowed if $y = 0$. In the last two all $x$ are allowed if $y$ is large enough, and
+      there is no greatest one.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/HowManyCoffees.lean
+      declaration: Arche.Drills.Items.HowManyCoffees.one_for_every_y
+      scope: 'Exactly the first and the fourth map have a greatest x with f(x) <= y for every y. Also proved: the answer
+        for x^2 is the root of y, rounded down; the fourth map gives x <= 2y + 1; for x + 1 and 2^x nothing is allowed if
+        y = 0; for the map 0 with every y, and for the last map with y >= 5, all x are allowed and there is no greatest
+        one.'
+- name: suprema
+  title: Does it respect suprema?
+  show: 2
+  place: after the pause on the fractions
+  note: '*Test three kinds of sets.* First the empty one, then two elements, then infinitely many. Each kind can go wrong
+    for a reason of its own.'
+  items:
+  - id: dev.alg.closure.adjoint-exists.how-many-coffees/unions-into-unions
+    marks: {purpose: test-suprema, capability: apply, about: [alg.closure.adjoint-exists], needs: [], world: subsets, load: 2,
+      belief: It is enough to test two sets at a time.}
+    form: choice
+    many: true
+    question: A map $f$ sends subsets of $\mathbb{N}$ to subsets of $\mathbb{N}$. Which of these maps turn every union into
+      the union of the images, for any number of sets, and also satisfy $f(\varnothing) = \varnothing$?
+    options:
+    - $f(A)$ consists of all $2a$ with $a$ in $A$
+    - $f(A)$ consists of the even numbers in $A$
+    - $f(A) = A \cup \{0\}$
+    - $f(A) = \mathbb{N} \setminus A$
+    - $f(A) = \varnothing$ if $A$ is finite, and $f(A) = \mathbb{N}$ otherwise
+    - $f(A)$ consists of all numbers that are at most as large as some number in $A$
+    notes:
+    - ''
+    - ''
+    - Test the empty set.
+    - Test the empty set.
+    - Test infinitely many sets.
+    - ''
+    answer:
+    - 0
+    - 1
+    - 5
+    explanation: In the first, second and last each element of $f(A)$ is there because of one element of $A$, so unions
+      are respected. The third gives $\{0\}$ for $\varnothing$, and the fourth gives $\mathbb{N}$. The fifth sends each
+      set with one element to $\varnothing$, but the union of all these sets to $\mathbb{N}$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/HowManyCoffees.lean
+      declaration: Arche.Drills.Items.HowManyCoffees.unions_into_unions
+      scope: 'Exactly the first, second and last map respect the union of every collection of sets, finite or infinite,
+        and the empty set. Also proved: for these three f(A) is the union of the f({a}) with a in A; the values of the third
+        and fourth map at the empty set; and that the fifth passes the tests with the empty set and with two sets, but fails
+        for the union of all sets with one element.'
+  - id: dev.alg.closure.adjoint-exists.how-many-coffees/count-the-maps
+    marks: {purpose: test-suprema, capability: apply, about: [alg.closure.adjoint-exists], needs: [], world: small orders,
+      load: 2, belief: Every map that respects the order has such a partner.}
+    form: numbers
+    question: 'Let $f$ be a map from $L$ to $Q$. How many of these maps have the following property: there is a map $g$
+      from $Q$ to $L$ such that $f(x) \le y$ holds exactly when $x \le g(y)$, for all $x$ in $L$ and $y$ in $Q$?'
+    rows:
+    - $L = \{0, 1\}$ and $Q = \{0, 1, 2\}$
+    - $L = Q = \{0, 1, 2\}$
+    answer:
+    - 3
+    - 6
+    explanation: All subsets of $L$ have a supremum, so there is such a $g$ exactly when $f$ respects suprema. For these
+      small orders, in which any two elements can be compared, this means that $f(0) = 0$ and that $f$ respects the order.
+      In the first case one chooses $f(1)$ freely. In the second one needs $f(1) \le f(2)$, and there are $6$ such pairs.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/HowManyCoffees.lean
+      declaration: Arche.Drills.Items.HowManyCoffees.count_the_maps
+      scope: 'The numbers 3 and 6, with the usual order on the numbers. Also proved, for any two sets {0, ..., m} and {0,
+        ..., k}: every subset has a supremum, and f has such a g exactly when it respects suprema, and exactly when f(0)
+        = 0 and f respects the order. The counts of the explanation, one map for each f(1) and 6 pairs, are proved too.'
+- name: known
+  title: The largest set
+  show: 2
+  place: after the remark on if and then
+  note: '*Ask each element alone.* May it belong to the set without spoiling the condition? Here the condition can be tested
+    for each element, so the largest set consists of all that do no harm.'
+  items:
+  - id: dev.alg.closure.adjoint-exists.how-many-coffees/largest-with-small-preimage
+    marks: {purpose: best-answers-for-sets, capability: apply, about: [alg.closure.eg-best-answers], needs: [], world: small
+        sets, load: 1, belief: An element that is not hit cannot belong to the answer.}
+    form: numbers
+    question: A map $h$ from $\{1, 2, 3, 4, 5\}$ to $\{p, q, r, s\}$ has the values $h(1) = h(2) = p$, $h(3) = h(4) = q$
+      and $h(5) = r$. Find the largest subset $C$ of $\{p, q, r, s\}$ with $h^{-1}(C) \subseteq A$. How many elements has
+      it?
+    rows:
+    - $A = \{1, 2, 3\}$
+    - $A = \varnothing$
+    - $A = \{1, 2, 5\}$
+    answer:
+    - 2
+    - 1
+    - 3
+    explanation: An element may belong to $C$ if everything that is sent to it lies in $A$. For $s$ this is always true,
+      since nothing is sent to it. So $C$ is $\{p, s\}$, then $\{s\}$, then $\{p, r, s\}$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/HowManyCoffees.lean
+      declaration: Arche.Drills.Items.HowManyCoffees.largest_with_small_preimage
+      scope: 'The largest C is {p, s}, {s} and {p, r, s}, with 2, 1 and 3 elements. Also proved: for every A, C is allowed
+        exactly when everything that is sent to an element of C lies in A, and nothing is sent to s.'
+  - id: dev.alg.closure.adjoint-exists.how-many-coffees/largest-with-small-overlap
+    marks: {purpose: best-answers-for-sets, capability: apply, about: [alg.closure.eg-best-answers], needs: [], world: small
+        sets, load: 1, belief: The answer is always $B$.}
+    form: numbers
+    question: Let $A$ and $B$ be subsets of $\{1, 2, 3, 4, 5, 6\}$. Find the largest subset $C$ with $C \cap A \subseteq
+      B$. How many elements has it?
+    rows:
+    - $A = \{1, 2, 3, 4\}$, $B = \{3, 4, 5\}$
+    - $A = \varnothing$, $B = \varnothing$
+    - $A = \{1, 2, 3, 4, 5, 6\}$, $B = \{2\}$
+    answer:
+    - 4
+    - 6
+    - 1
+    explanation: An element may belong to $C$ if it is outside $A$ or in $B$. In the first case $C = \{3, 4, 5, 6\}$. If
+      $A$ is empty, there is no condition. In the last case nothing is outside $A$, and $C = B$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/HowManyCoffees.lean
+      declaration: Arche.Drills.Items.HowManyCoffees.largest_with_small_overlap
+      scope: 'The largest C is {3, 4, 5, 6}, the whole set and {2}, with 4, 6 and 1 elements. Also proved, for all subsets
+        A and B of {1, ..., 6}: the largest C consists of the elements outside A or in B; there is no condition if A is
+        empty; and C = B if A is the whole set.'

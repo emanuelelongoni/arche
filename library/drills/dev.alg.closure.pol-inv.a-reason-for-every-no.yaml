@@ -1,0 +1,194 @@
+owner: dev.alg.closure.pol-inv.a-reason-for-every-no
+piles:
+- name: preserve
+  title: Apply it to the columns
+  show: 2
+  place: after the remark on what a reason is
+  note: '*Look for rows that break it.* One bad choice of rows is enough to show that an operation does not preserve a relation.
+    If you find none, look for a reason.'
+  items:
+  - id: dev.alg.closure.pol-inv.a-reason-for-every-no/never-both
+    marks: {purpose: test-invariance, capability: apply, about: [alg.closure.invariant], needs: [], world: two values, load: 2,
+      belief: 'If an operation respects the order, it preserves every relation.'}
+    form: choice
+    many: true
+    question: 'An operation $f$ *preserves* a set $\varrho$ of rows if the following holds: whenever one writes rows of
+      $\varrho$ one below the other, as many as $f$ has places, and applies $f$ to each column, the new row belongs to $\varrho$.
+      Which of these operations on $\{0, 1\}$ preserve the set of the three rows $(0, 0)$, $(0, 1)$ and $(1, 0)$?'
+    options:
+    - the smaller of $x$ and $y$
+    - the larger of $x$ and $y$
+    - '"not": $1 - x$'
+    - the constant $0$, as an operation with one place
+    - the value that at least two of $x$, $y$, $z$ have
+    - $x + y$ modulo $2$
+    notes:
+    - ''
+    - Take $(0, 1)$ and $(1, 0)$.
+    - Take $(0, 0)$.
+    - ''
+    - ''
+    - Take $(0, 1)$ and $(1, 0)$.
+    answer:
+    - 0
+    - 3
+    - 4
+    explanation: 'The set forbids only the row $(1, 1)$. From $(0, 1)$ and $(1, 0)$ both the larger number and the sum give
+      $(1, 1)$, and "not" makes it from $(0, 0)$. The smaller number gives $1$ in a place only if both rows have $1$ there,
+      so the new row is one of the old ones or $(0, 0)$. The constant always gives $(0, 0)$. For the value that at least
+      two have: to get $(1, 1)$, two of three rows must have $1$ in the first place and two of them in the second. Then
+      some row would have $1$ in both.'
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/ReasonForEveryNo.lean
+      declaration: Arche.Drills.Items.ReasonForEveryNo.never_both
+      scope: 'The first, fourth and fifth operation preserve the three rows, and the other three do not. Also proved: only
+        the row (1, 1) is missing, the examples of the notes, and the reasons that the explanation gives for the smaller
+        number and for the majority.'
+  - id: dev.alg.closure.pol-inv.a-reason-for-every-no/maps-of-three
+    marks: {purpose: test-invariance, capability: apply, about: [alg.closure.invariant], needs: [], world: three values,
+      load: 1, belief: A map that preserves one relation preserves all.}
+    form: numbers
+    question: Let $f$ be a map from $\{0, 1, 2\}$ to itself. How many of the $27$ maps have the property?
+    rows:
+    - $f$ sends the numbers $0$ and $1$ to $0$ or $1$
+    - from $x \le y$ follows $f(x) \le f(y)$
+    - from $x \neq y$ follows $f(x) \neq f(y)$
+    answer:
+    - 12
+    - 10
+    - 6
+    explanation: 'In the first case $f(0)$ and $f(1)$ each have two possible values and $f(2)$ has three. In the second
+      one counts the growing lists of three numbers from $0, 1, 2$: three constant ones, six with two different values,
+      and $0, 1, 2$. In the third $f$ sends different elements to different elements, so it is a permutation.'
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/ReasonForEveryNo.lean
+      declaration: Arche.Drills.Items.ReasonForEveryNo.maps_of_three
+      scope: 'The three numbers, out of 27 maps. Also proved: of the growing lists three have one value, six have two values
+        and one has three, and the third property says that f is a permutation.'
+- name: reason
+  title: The list that is a reason
+  show: 2
+  place: after the remark on operations and relations
+  note: '*Two tests for a reason.* All that is given must preserve the relation, and the operation you wish for must not.
+    One of the two alone says nothing.'
+  items:
+  - id: dev.alg.closure.pol-inv.a-reason-for-every-no/rows-of-the-list
+    marks: {purpose: build-the-relation, capability: apply, about: [alg.closure.pol-inv], needs: [], world: two values,
+      load: 1, belief: From one operation with two places one can compose all others.}
+    form: numbers
+    question: An operation $f$ on $\{0, 1\}$ with two places can be written as a row with four entries, $f(0,0), f(0,1),
+      f(1,0), f(1,1)$. How many different rows does one get from all operations with two places that can be composed from
+      the given ones, if $x$ and $y$ themselves count too?
+    rows:
+    - no operation is given
+    - given is $x \wedge y$, the smaller of the two
+    - given is "not", $1 - x$
+    answer:
+    - 2
+    - 3
+    - 4
+    explanation: If nothing is given, there are only $x$ and $y$. From the smaller number one gets $x$, $y$ and $x \wedge
+      y$, and then nothing new. From "not" one gets $x$, $y$, $1 - x$ and $1 - y$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/ReasonForEveryNo.lean
+      declaration: Arche.Drills.Items.ReasonForEveryNo.rows_of_the_list
+      scope: 'The three numbers, for everything that can be composed, however long the composition is. Also proved: which
+        operations they are in each case, and that different operations have different rows.'
+  - id: dev.alg.closure.pol-inv.a-reason-for-every-no/which-is-a-reason
+    marks: {purpose: build-the-relation, capability: apply, about: [alg.closure.pol-inv], needs: [], world: two values,
+      load: 2, belief: Every relation that the wish does not preserve is a reason.}
+    form: choice
+    many: true
+    question: 'An operation $f$ *preserves* a set $\varrho$ of rows if the following holds: whenever one writes rows of
+      $\varrho$ one below the other, as many as $f$ has places, and applies $f$ to each column, the new row belongs to $\varrho$.
+      Given is only $g(x, y, z) = x + y + z$ modulo $2$ on $\{0, 1\}$. Which of these sets of rows show that $x \wedge y$,
+      the smaller of the two, cannot be composed from $g$?'
+    options:
+    - the set of the one row $(0)$, with one place
+    - the rows $(a, b)$ with $a \le b$
+    - the rows $(a, b, c)$ with $a + b + c$ even
+    - the rows $(a, b)$ with $a \neq b$
+    - all rows $(a, b)$
+    notes:
+    - Does $\wedge$ preserve it?
+    - Does $g$ preserve it?
+    - ''
+    - ''
+    - Every operation preserves it.
+    answer:
+    - 2
+    - 3
+    explanation: 'A reason must be preserved by $g$ and not by $\wedge$. If one adds three rows with an even sum, the new
+      row has an even sum. But $(1, 1, 0)$ and $(1, 0, 1)$ give $(1, 0, 0)$ with $\wedge$. If in three rows the two entries
+      are different, then so are the two sums modulo $2$: in each row the entries differ by $1$ or $-1$, and three such
+      numbers have an odd sum. But $(0, 1)$ and $(1, 0)$ give $(0, 0)$ with $\wedge$. The first set and the last one are
+      preserved by both. The second is not preserved by $g$: from $(0, 1)$, $(0, 1)$, $(1, 1)$ one gets $(1, 1)$, but from
+      $(0, 0)$, $(0, 1)$, $(1, 1)$ one gets $(1, 0)$.'
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/ReasonForEveryNo.lean
+      declaration: Arche.Drills.Items.ReasonForEveryNo.which_is_a_reason
+      scope: 'The third and the fourth set are preserved by g and not by the smaller of the two; the other three sets are
+        not such reasons. Also proved: such a set does show that x ∧ y cannot be composed from g, every operation preserves
+        the last set, and all rows of the explanation. If in three rows the two entries are different, the two sums are
+        proved to differ by an odd number, not always by 3.'
+- name: infinite
+  title: Through a window
+  show: 2
+  place: after the remark on the window
+  note: '*Finitely many places at a time.* On an infinite set ask whether an operation looks, at any finitely many elements,
+    like one that can be composed.'
+  items:
+  - id: dev.alg.closure.pol-inv.a-reason-for-every-no/doubling
+    marks: {purpose: finite-window, capability: apply, about: [alg.closure.false-pol-inv], needs: [], world: whole numbers,
+      load: 2, belief: What cannot be composed is always forbidden by some relation.}
+    form: yesno
+    question: A relation with $k$ places on $\mathbb{N}$ is a set of rows with $k$ numbers. A map *preserves* it if, applied
+      to all entries of a row of the relation, it always gives a row of the relation. Is there a $k$ and a relation with
+      $k$ places that is preserved by every map $\mathbb{N} \to \mathbb{N}$ that moves only finitely many numbers, but not
+      by the map $a \mapsto 2a$?
+    answer: false
+    explanation: Let $(a_1, \dots, a_k)$ be a row of the relation. The map that doubles $a_1, \dots, a_k$ and leaves all
+      other numbers where they are moves only finitely many. So it preserves the relation, and $(2a_1, \dots, 2a_k)$ belongs
+      to it. The same argument works for every map $\mathbb{N} \to \mathbb{N}$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/ReasonForEveryNo.lean
+      declaration: Arche.Drills.Items.ReasonForEveryNo.doubling
+      scope: 'There is no such relation, for any number of places. Also proved: the same for every map from the natural
+        numbers to themselves in the place of the doubling, because on finitely many numbers it agrees with a map that moves
+        only finitely many.'
+  - id: dev.alg.closure.pol-inv.a-reason-for-every-no/seen-as-a-shift
+    marks: {purpose: finite-window, capability: recognise, about: [alg.closure.false-pol-inv], needs: [], world: whole numbers,
+      load: 2, belief: On an infinite set one is always deceived.}
+    form: choice
+    many: true
+    question: A map $h$ from $\mathbb{Z}$ to $\mathbb{Z}$ *looks like a shift* if for any finitely many numbers $a_1, \dots,
+      a_k$ there is one $c$ in $\mathbb{Z}$ with $h(a_i) = a_i + c$ for all of them. Which of these maps look like a shift?
+    options:
+    - $h(a) = a + 5$
+    - $h(a) = -a$
+    - $h(a) = 2a$
+    - $h(a) = 0$
+    - $h(a) = a$
+    notes:
+    - ''
+    - Take $0$ and $1$.
+    - Take $0$ and $1$.
+    - Take $0$ and $1$.
+    - ''
+    answer:
+    - 0
+    - 4
+    explanation: It is enough to look at two numbers at a time. If $h(0) = 0 + c$, then for each $a$ the pair $0, a$ needs
+      the same $c$, so $h(a) = a + c$. Hence only the shifts look like a shift. Here the window with two places sees everything,
+      though the set is infinite.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/ReasonForEveryNo.lean
+      declaration: Arche.Drills.Items.ReasonForEveryNo.seen_as_a_shift
+      scope: 'The first and the last map look like a shift, and the other three do not, as 0 and 1 show. Also proved: exactly
+        the shifts look like a shift, and for this it is enough to look at the pairs 0, a.'

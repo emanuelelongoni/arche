@@ -64,6 +64,8 @@ import Arche.Drills.Claims.EverydayChoices
 import Arche.Drills.Items.ManyIdeals
 import Arche.Drills.Items.LocalPieces
 import Arche.Drills.Items.ThreeTheorems
+import Arche.Drills.Items.AddingAndScaling
+import Arche.Drills.Items.WhenFlatsMeet
 import Arche.Drills.Items.ReachedFromTwo
 import Arche.Drills.Euclid
 import Arche.Drills.Items.CountableLists
@@ -169,3 +171,6 @@ import Arche.Drills.Items.RotatingTuples
 import Arche.Drills.Items.ConjugatingItself
 import Arche.Drills.Items.RingsOfBeads
 import Arche.Drills.Items.OneFactorisation
+import Arche.Drills.Items.ThreePoints
+import Arche.Drills.Items.WhatIsReached
+import Arche.Drills.Items.DistancesAlone

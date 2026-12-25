@@ -1,0 +1,20 @@
+id: lin.spectral.false-isometry
+kind: refuted-claim
+cluster: lin-spectral
+status: draft
+title: Is an operator that keeps lengths invertible?
+gist: In infinite dimension an operator can keep all lengths and still miss some vectors.
+body: Let $T$ be an operator on a real inner product space $V$ with $\|Tv\|=\|v\|$ for all $v\in V$. Then $T$ is
+  invertible.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+requires:
+- atom: lin.rail.length
+  capability: read
+  reason: Know the length of a vector.
+relations:
+- relation: contrasts-with
+  target: lin.spectral.isometry
+  reason: There the space has finite dimension.

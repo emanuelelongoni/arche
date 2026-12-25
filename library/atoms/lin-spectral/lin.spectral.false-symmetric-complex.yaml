@@ -1,0 +1,20 @@
+id: lin.spectral.false-symmetric-complex
+kind: refuted-claim
+cluster: lin-spectral
+status: draft
+title: Can every complex symmetric matrix be made diagonal?
+gist: Over the complex numbers the transpose alone is not enough.
+body: Let $A$ be a complex $n$ by $n$ matrix with $A^{\mathsf T}=A$. Then $\mathbb C^n$ has a basis of eigenvectors
+  of $A$.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+requires:
+- atom: lin.turn.eigen
+  capability: read
+  reason: Know eigenvectors of an operator.
+relations:
+- relation: contrasts-with
+  target: lin.spectral.real-spectral
+  reason: There the entries are real.

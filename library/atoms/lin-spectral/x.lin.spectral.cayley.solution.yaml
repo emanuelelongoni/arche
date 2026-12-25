@@ -1,0 +1,71 @@
+id: x.lin.spectral.cayley.solution
+kind: solution
+cluster: lin-spectral
+status: draft
+title: A fraction that is its own inverse
+gist: Solving the formula for the antisymmetric matrix gives the same formula again.
+body: |-
+  *The answer*
+
+  (d) For $A=\begin{pmatrix}0&-t\\t&0\end{pmatrix}$ one gets
+  $$Q=\frac1{1+t^2}\begin{pmatrix}1-t^2&2t\\-2t&1-t^2\end{pmatrix}.$$
+  With $t=\frac12$ the entries are $\frac35$, $\frac45$, $-\frac45$ and $\frac35$.
+
+  *The argument*
+
+  All matrices here are built from one matrix by sums, products and inverses, so they commute with each other.
+
+  *Step 1.* We have $\langle Ax,x\rangle=0$ for all $x$, and $I+A$ and $I-A$ are invertible. The transpose moves to the other side, so $\langle Ax,x\rangle=\langle x,A^{\mathsf T}x\rangle=-\langle x,Ax\rangle=-\langle Ax,x\rangle$. If $(I+A)x=0$, then $0=\langle x+Ax,x\rangle=\|x\|^2$, so $x=0$. The matrix $-A$ is antisymmetric as well, so $I-A$ is invertible too.
+
+  *Step 2.* The matrix $Q$ has the properties in (b). The transpose of $I-A$ is $I+A$. So
+  $$Q^{\mathsf T}Q=(I-A)^{-1}(I+A)(I-A)(I+A)^{-1}=I.$$
+  A matrix and its transpose have the same determinant, so $\det(I-A)=\det(I+A)$ and $\det Q=1$. Suppose that $Qx=-x$, and put $x=(I+A)y$. Then $(I-A)y=-(I+A)y$, so $2y=0$ and $x=0$.
+
+  *Step 3.* For an orthogonal matrix $Q$ without the eigenvalue $-1$ there is exactly one such $A$. The matrix $I+Q$ is invertible. If $Q=(I-A)(I+A)^{-1}$, then $Q+QA=I-A$, so $(I+Q)A=I-Q$ and $A=(I+Q)^{-1}(I-Q)$. Conversely define $A$ by this formula. Then $I+A=2(I+Q)^{-1}$ and $I-A=2(I+Q)^{-1}Q$, so $(I-A)(I+A)^{-1}=Q$. From $Q^{\mathsf T}=Q^{-1}$ we get
+  $$A^{\mathsf T}=(I+Q^{-1})^{-1}Q^{-1}\cdot Q(I-Q^{-1})=(Q+I)^{-1}(Q-I)=-A.$$
+
+  *Step 4.* For $n=2$ the matrix $Q$ is the one in the answer. An antisymmetric matrix has zeros on the diagonal, so it is given by one number $t$. Here $I-A=\begin{pmatrix}1&t\\-t&1\end{pmatrix}$, and $(I+A)^{-1}$ is this matrix divided by $1+t^2$. Its square divided by $1+t^2$ is $Q$. For rational $t$ the entries are rational. $\blacksquare$
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+solves: x.lin.spectral.cayley
+requires:
+- atom: lin.spectral.unitary
+  capability: apply
+  reason: Use that the transpose of an orthogonal matrix is its inverse.
+- atom: lin.spectral.adjoint
+  capability: apply
+  reason: Move a matrix to the other side of the inner product.
+- atom: grp.linear.determinant-laws
+  capability: apply
+  reason: Compare the determinants of a matrix and its transpose.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: We have $\langle Ax,x\rangle=0$ for all $x$, and $I+A$ and $I-A$ are invertible.
+  title: The product with itself
+- id: s2
+  output: The matrix $Q$ has the properties in (b).
+  title: The matrix Q
+  after:
+  - s1
+- id: s3
+  output: For an orthogonal matrix $Q$ without the eigenvalue $-1$ there is exactly one such $A$.
+  title: The way back
+- id: s4
+  output: For $n=2$ the matrix $Q$ is the one in the answer.
+  title: Two dimensions
+  after:
+  - s2
+lean:
+  path: lean/Arche/Lessons/First/L2Spectral/Cayley.lean
+  declaration: Arche.Lessons.First.L2Spectral.Cayley.cayley
+  scope: Parts (a), (b), (c) and (d), for real matrices over any finite index set, by the four steps of the prose;
+    an eigenvalue -1 means a nonzero x with Qx = -x. In (c) there is exactly one A, and it is (I+Q)⁻¹(I-Q). In (d)
+    the antisymmetric 2 by 2 matrices are those given by one number t, Q is the matrix displayed, it has rational
+    entries for rational t, and t = 1/2 gives the orthogonal matrix with the entries 3/5, 4/5, -4/5, 3/5.

@@ -12,7 +12,7 @@ Somebody has filmed a stone that is let go beside a measuring rod. You have the 
 
 It gets faster, so it will be more than one foot. Here are two answers that sound reasonable. The first says: in each round of ten pictures one foot more than in the round before, so $1, 2, 3, 4$ feet. The second says: in each round twice as much, so $1, 2, 4, 8$ feet.
 
-One can show that both are wrong, [without letting go of a single stone][^candidates].
+Both can be refuted [without letting go of a single stone][^candidates], if one is ready to assume one thing about nature.
 
 [^candidates]: ![candidates]
   The two answers. The marks on the rod show where the stone is after each round of ten pictures.
@@ -64,7 +64,7 @@ There is one single way to grow by equal amounts, and it is the [odd numbers][^g
 Let positive distances $d_1, d_2, \dots$ satisfy the principle. If they grow by equal amounts, they are to each other as $1, 1, 1, \dots$ or as $1, 3, 5, 7, \dots$ If each is the same multiple of the one before, they are all equal. The odd numbers do satisfy the principle.
 :::
 
-Eight years before that letter Galileo had published the odd numbers as [the law of falling bodies][^groove]. He had measured. The boy in Holland says that nothing else was to be expected.
+Eight years before that letter Galileo had published the odd numbers as [the law of falling bodies][^groove]. He had measured. The boy in Holland writes that if there is an order in the fall at all, he believes it is this one.
 
 [^groove]: *Reported.* In the [*Two New Sciences*](https://archive.org/details/dialoguesconcern00galiuoft) of 1638, pages 178 and 179 of the English edition of 1914, a bronze ball rolls down a smooth groove, and the time is weighed as water that has run out of a vessel. The distances were "as the squares of the times", in trials "repeated a full hundred times". This was rolling, not falling. Rolling is slow enough to be timed.
 
@@ -84,7 +84,7 @@ Try the distances for which the whole way after $n$ rounds is $n^3$. Do they fai
 They pass. The whole ways are $1, 8, 27, 64$, so the distances are $1, 7, 19, 37$. Joined in pairs they are $8$ and $56$, and $1$ is to $7$ as $8$ is to $56$. In general $\frac{(nk)^3}{k^3} = n^3$. So the cubes have the property as well, and the claim in the box is false.
 :::
 
-The same calculation works for $S(n) = n^p$ with any number $p > 0$. His letter had shown less than he thought: the odd numbers are the only answer *among those that grow by equal amounts*. But now a new question can be asked. Are these all?
+The same calculation works for $S(n) = n^p$ with any number $p > 0$. What he believed went further than what he had shown: the odd numbers are the only answer *among those that grow by equal amounts*. But now a new question can be asked. Are these all?
 
 Write $f(n) = \frac{S(n)}{S(1)}$. The principle becomes very short:
 
@@ -106,7 +106,7 @@ And if we look at the film between the rounds? Fractions of a round are no troub
 Let the way $s(t) > 0$ be defined for all $t > 0$ and never fall when $t$ grows. If for each whole number $n$ the ratio of $s(nt)$ to $s(t)$ is the same for all $t$, then there is exactly one number $p$ with $s(t) = s(1)\,t^p$ for all $t > 0$, and $p \ge 0$.
 :::
 
-So the film without a clock knows a great deal. Of all the ways in which a stone could fall, a single number is left open, the exponent $p$. To find it, one look at the film is enough: how many times as long as the first round is the way of two rounds? That is $2^p$.
+So the film without a clock knows a great deal. Apart from the length of the first round a single number is left open, the exponent $p$. To find it, one look at the film is enough: how many times as long as the first round is the way of two rounds? That is $2^p$.
 
 :::recall guess
 This was your guess about what is wrong with $1, 2, 3, 4$.
@@ -136,17 +136,17 @@ Try the thread on this bench first. Then tie a second one with the nuts at equal
 *How good is the ear?* On the Earth the clicks at the four heights are $0.14$ seconds apart. A nut that is tied half a centimetre too high comes less than four thousandths of a second late. The slowness of your hand does not matter: all the nuts start together.
 :::
 
-What you hear does not depend on $g$. On the Moon the clicks would be slower and just as even. So the thread measures nothing but the exponent.
+Whether the clicks are even does not depend on $g$. On the Moon the nuts would arrive more slowly and just as evenly, though without air you would not hear them. So the thread tests nothing but the exponent.
 
 ::drills thread
 
 ## Where a fall has a time of its own
 
-Now take a paper case for a small cake, or a coffee filter, and let it fall. It is fast at once, and then it no longer gets faster. If you film this, a stranger can tell from the film alone whether you play it at the right speed. For there is a mark in it, the moment at which the paper has practically reached its final speed. The principle is false here. The paper feels the air, and with the air something has come in that has a time of its own: the [final speed divided by $g$][^filter]. For the paper it is about a tenth of a second. For the nuts it is several seconds, and so within half a second one does not notice it.
+Now take a paper case for a small cake, or a coffee filter, and let it fall. It is fast at once, and then it no longer gets faster. If you film this with two cameras, a stranger can tell from the pictures alone how many times faster one camera was than the other. For there is a mark in the film, the moment at which the paper has practically reached its final speed, and one can count the pictures up to it. The principle is false here. The paper feels the air, and with the air something has come in that has a time of its own: the [final speed divided by $g$][^filter]. For the paper it is about a tenth of a second. For small nuts it is two seconds or more, and so within half a second one hardly notices it.
 
 [^filter]: *Estimated.* A filter of one gram, fifteen centimetres wide, falls in the end with about one metre per second, and $1/9.8$ is about $0.1$ seconds. This time is made of $g$ and a speed, as [units allow](/read/dev.phys.observers.one-constant.keys-on-a-string).
 
-A law without a preferred time is a power. The converse helps just as much: *if a motion does not follow a power, look for the time that hides in it.*
+A law without a preferred time is a power. Read backwards, the same sentence helps just as much: *if a motion does not follow a power, look for the time that hides in it.*
 
 ::drills hidden
 
@@ -164,10 +164,10 @@ For $x = 0$ the equation holds as well. A body that moves with a constant speed 
 
 | | |
 |---|---|
-| **Assumed** | The body starts at the time $0$, from rest or not. Nothing in the fall marks a special length of time. |
+| **Assumed** | The film begins when the body is let go. The body never climbs back. Nothing in the motion marks a special length of time. |
 | **Follows** | The way is a constant times a power $t^p$. If the ways in successive rounds grow by equal amounts, then $p = 2$. |
-| **Measured** | That $p = 2$: by Galileo's groove, and by your own ear. |
-| **Ends where** | something brings a time with it. The air does, and so does a push at the beginning. |
+| **Measured** | $p = 2$ for a ball that rolls in a groove, by Galileo. For falling nuts, what your own ear has told you. |
+| **Ends where** | something brings a time with it. The air does, and so does a push at the beginning if the body also falls. |
 
 Why $2$, and not $3$? The unit of time has told us all it can. The number $2$ comes from somewhere else, and for this one has to [go below the deck of a ship](/read/dev.phys.observers.free-fall.below-decks).
 

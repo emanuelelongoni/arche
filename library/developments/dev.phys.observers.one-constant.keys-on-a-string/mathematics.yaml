@@ -7,8 +7,14 @@
   lean:
     path: lean/Arche/Developments/KeysOnAString/Claim1.lean
     declaration: Arche.Developments.KeysOnAString.Claim1.certificate
-    scope: To be written.
-    status: open
+    scope: For every law f with positive values that satisfies the scaling equation for all positive numbers, f(l, m, g) = C √(l/g) with C = f(1, 1, 1)
+      > 0, and four times the length gives twice the time. The same is proved with a further argument α of any kind, with C(α) = f(1, 1, 1, α).
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
 - id: m2
   place: '"Two quantities, with nothing in front of you" and the pause on two lengths'
   claim: If f(λl, μt) = λ μ^(-1) f(l, t) for all positive l, t, λ, μ, then f(l, t) = f(1,1) l/t. If f(λl, λd, μt) = λ μ^(-1) f(l, d, t) for all positive
@@ -17,8 +23,14 @@
   lean:
     path: lean/Arche/Developments/KeysOnAString/Claim2.lean
     declaration: Arche.Developments.KeysOnAString.Claim2.certificate
-    scope: To be written.
-    status: open
+    scope: The two formulas for a speed determined by one length and a time, and by two lengths and a time, are proved. For every function F with positive
+      values the function (l/t) F(d/l) is such a law. The function l + d scales like a length and is not a constant times l.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
 - id: m3
   place: '"Waves at sea"'
   claim: If a positive function f of L, g, ρ satisfies f(λL, λμ^(-2) g, νλ^(-3) ρ) = λμ^(-1) f(L, g, ρ) for all positive numbers, then f(L, g, ρ) = C √(gL)
@@ -27,8 +39,14 @@
   lean:
     path: lean/Arche/Developments/KeysOnAString/Claim3.lean
     declaration: Arche.Developments.KeysOnAString.Claim3.certificate
-    scope: To be written.
-    status: open
+    scope: 'All three forms of the speed of a wave: C √(gL) with C = f(1, 1, 1) and twice the speed for four times the wavelength; C(h/L) √(gL) with a further
+      length h; and C √(gh) if the speed does not depend on L. That real waves follow such laws is not proved.'
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
 - id: m4
   place: '"A famous theorem from units"'
   claim: Let a, b, c be the legs and the hypotenuse of a right-angled triangle in the Euclidean plane. The foot H of the height from the right angle C lies
@@ -38,8 +56,15 @@
   lean:
     path: lean/Arche/Developments/KeysOnAString/Claim4.lean
     declaration: Arche.Developments.KeysOnAString.Claim4.certificate
-    scope: To be written.
-    status: open
+    scope: 'For a triangle with a right angle at C, in the plane or in any Euclidean space: the foot of the height exists, is unique and lies strictly between
+      A and B, the two small triangles have right angles there, and both have the acute angle α. From the scaling of F and the sum of the two values of
+      F follows a² + b² = c². That the areas of the small triangles add up is a hypothesis on F, as in the claim.'
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
 - id: m5
   place: '"How many pure numbers can one make"'
   claim: Let n quantities have the dimensions given by the rows of a real matrix with n rows and 3 columns, of rank r, and let W be the span of its columns
@@ -48,8 +73,14 @@
   lean:
     path: lean/Arche/Developments/KeysOnAString/Claim5.lean
     declaration: Arche.Developments.KeysOnAString.Claim5.certificate
-    scope: To be written.
-    status: open
+    scope: 'For every n and every real matrix with n rows and 3 columns: the product of powers is unchanged under all changes of units exactly if the list
+      of exponents is orthogonal to the span W of the columns, and these lists form a subspace of dimension n - r. Also dim W = r.'
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
 - id: m6
   place: '"Ask the thread": errors'
   claim: If T > 0 is measured with a relative error of at most 1/100, that is |T' - T| <= T/100, then g = 4π² l / T² is found with a relative error of at
@@ -57,5 +88,11 @@
   lean:
     path: lean/Arche/Developments/KeysOnAString/Claim6.lean
     declaration: Arche.Developments.KeysOnAString.Claim6.certificate
-    scope: To be written.
-    status: open
+    scope: A relative error of at most 1/100 in T gives one of at most 21/1000 in 4π² l / T², for all positive l and T. The unit of time of u seconds in
+      which 9.8 becomes 1 is exactly √(1/9.8), which lies between 0.319 and 0.320.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer

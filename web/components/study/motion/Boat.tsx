@@ -88,7 +88,7 @@ export function Boat({ state, onChange }: { state?: Partial<BoatState>; onChange
         <path className="l" d="M2 52H298" />
         {Array.from({ length: 15 }, (_, i) => {
           const x = (((i * 22 - s * boat * 22) % 330) + 330) % 330;
-          return <path key={i} className="h" d={`M${x - 15} 52l-5 7`} />;
+          return x > 8 && x < 298 && <path key={i} className="h" d={`M${x} 52l-5 7`} />;
         })}
         <circle className="a" cx={at[0]} cy={52 - r[0]} r={r[0]} />
         <circle className="b" cx={at[1]} cy={52 - r[1]} r={r[1]} />

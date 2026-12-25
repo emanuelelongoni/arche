@@ -41,7 +41,7 @@ Two lightnings strike, one at the front and one at the back of the train. You at
 If the lightnings strike *at the same time*, both of you find the same distance between them, because $tw$ is the same for both and cancels. The sandwiches were eaten at the same place for you. For the other person there were $180$ kilometres between them. So whether two events *at different times* happened at the same place is not a question about the events. It has no answer until you say who is asking.
 :::
 
-Draw the events of a line, [the time upwards and the place to the side][^slant]. A body is a curve in this picture. If it moves uniformly, the curve is a straight line. A change of observer slides each horizontal line along itself, the higher the farther, like a pack of cards that is pushed. Straight lines stay straight, but upright ones become slanted. Which line stands upright, is a matter of who draws.
+Draw the events of a line, [the time upwards and the place to the side][^slant]. A body is a curve in this picture. If it moves uniformly, the curve is a straight line. A change of observer slides each horizontal line along itself, the higher the farther, like a pack of cards that is pushed. Straight lines stay straight, but if $w$ is not $0$, upright ones become slanted. Which line stands upright, is a matter of who draws.
 
 [^slant]: ![slant]
   The same three bodies for two observers. Time runs upwards. One body rests for the first observer, another one for the second. The third gets faster: its curve is bent for both.
@@ -50,7 +50,7 @@ Draw the events of a line, [the time upwards and the place to the side][^slant].
 All observers who are connected by steady changes find the same time between two events, and the same shift between two events that happen at the same time. For two events at different times any shift is right for some observer. A uniform motion with the velocity $v$ becomes one with the velocity $v + w$. So the difference of two velocities is the same for all, and for each uniform motion there is an observer for whom the body rests. The acceleration of a body at an event is the same for all.
 :::
 
-A velocity is like [a moment, a place or a temperature on a scale without a zero][^velocities]: two of them have a difference, and none of them is zero in itself. That a velocity *changes*, on the other hand, everybody sees alike. This is why you spill your coffee when the train brakes, and not when it is fast.
+A velocity is like [a moment, a place or a temperature on a scale without a zero][^velocities]: two of them have a difference, and none of them is zero in itself. That a velocity *changes*, on the other hand, all steady observers see alike. This is why you spill your coffee when the train brakes, and not when it is fast.
 
 [^velocities]: The velocities form [a torsor](/atom/grp.actions.torsor): one can go from any velocity to any other by adding exactly one $w$, and no velocity is marked as rest.
 
@@ -62,7 +62,7 @@ A velocity is like [a moment, a place or a temperature on a scale without a zero
 
 So far nothing has been said about nature. We have only translated one description into another. What Galileo says is more than that. He says that *things happen according to the same laws* for the person in the train and for the one outside. The same drop, the same fish, the same butterfly. No experiment below decks tells you whether you move.
 
-Mathematics cannot prove this. It could be false. It would be false if there were something in the world that marks who is at rest, as [the air does for a person on the open deck][^deck]. We take it as an assumption, and we call it the *principle of the ship*. For which observers does it hold? Not for one who turns round in circles, or in a train that brakes. We ask it of the *steady* ones: those for whom [a body that is left alone moves uniformly][^free].
+Mathematics cannot prove this. It could be false. It would be false if the laws were different for one who moves, so that even below decks some experiment came out differently. (That one can move against something, like [the air on the open deck][^deck], is not enough for this.) We take it as an assumption, and we call it the *principle of the ship*. For which observers does it hold? Not for one who turns round in circles, or in a train that brakes. We ask it of the *steady* ones: those for whom [a body that is left alone moves uniformly][^free].
 
 [^deck]: Galileo notes this himself. On the open deck the smoke stays behind, because it goes with the air. That is why he locks you up below, where the air travels with you.
 
@@ -91,11 +91,11 @@ Look at this equation for a while. What happens if one exchanges $t$ and $h$?
 On the left nothing changes, and $s(t) + s(h)$ does not change either. So what is left must not change: $h\,v(t) = t\,v(h)$, for all $t$ and $h$. Hence $\frac{v(t)}t = \frac{v(h)}h$. This quotient is always the same number.
 :::
 
-The velocity grows in proportion to the time. No measurement has told us so. It is forced on the stone, because it does not matter whether we first wait $t$ and then $h$ or the other way round. Write $v(t) = 2ct$. Then
+The velocity grows in proportion to the time. No measurement has told us so. If the assumption is right, no other fall is possible, because it does not matter whether we first wait $t$ and then $h$ or the other way round. Write $v(t) = 2ct$. Then
 
 $$s(t + h) = s(t) + 2c\,th + s(h),$$
 
-and $c\,t^2$ solves this, because $(t + h)^2 = t^2 + 2th + h^2$. Is there anything else? Let $r(t) = s(t) - c\,t^2$ be what is left over. For it the middle term is gone: $r(t + h) = r(t) + r(h)$. So $r(t)$ is $n$ times $r\bigl(\tfrac tn\bigr)$. A stone that is let go from rest falls in a very short time only [a very small part of that time][^rest], and so $n$ times $r\bigl(\tfrac tn\bigr)$ is as small as we like if $n$ is large. Nothing is left over.
+and $c\,t^2$ solves this, because $(t + h)^2 = t^2 + 2th + h^2$. Is there anything else? Let $r(t) = s(t) - c\,t^2$ be what is left over. For it the middle term is gone: $r(t + h) = r(t) + r(h)$. So $r(t)$ is $n$ times $r\bigl(\tfrac tn\bigr)$. For a stone that is let go from rest, the way in a very short time, [divided by this time, is very small][^rest], and so $n$ times $r\bigl(\tfrac tn\bigr)$ is as small as we like if $n$ is large. Nothing is left over.
 
 [^rest]: This is what "from rest" means: $\frac{s(h)}h$ tends to $0$ as $h$ does. The same holds for $\frac{r(h)}h$. So $n\,r\bigl(\tfrac tn\bigr) = t \cdot \frac{r(t/n)}{t/n}$ tends to $0$.
 
@@ -105,9 +105,9 @@ $$s(t + h) = s(t) + h\,v(t) + s(h)$$
 for all $t, h \ge 0$. Then there is exactly one $c$ with $s(t) = c\,t^2$ and $v(t) = 2ct$ for all $t \ge 0$. Here $s$, $v$ and $c$ may be numbers, or shifts in space.
 :::
 
-So this is where the $2$ comes from, and with it the odd numbers $1, 3, 5, 7$. The film had left all powers open. The ship leaves only one. We did not even need the film: the square came out of the ship alone.
+So this is where the $2$ comes from, and with it the odd numbers $1, 3, 5, 7$. The film had left all powers open. Now only one is left. We did not even need the film: the square came out of the ship, together with the assumption that the pull is the same for the lift as for the hand.
 
-What one still has to measure is the number $c$. It is half of $g$, the rate at which the stone gets faster, about $4.9$ metres per second, per second.
+What one still has to measure is the number $c$. The stone gets faster by $g$, about $9.8$ metres per second in every second, and $c$ is half of this, about $4.9$.
 
 ::drills again
 
@@ -115,7 +115,7 @@ What one still has to measure is the number $c$. It is half of $g$, the rate at 
 This was your guess about the ball in the train.
 :::
 
-And the path as seen from beside the track? In the train the ball falls by $c\,t^2$. To this the observer outside adds the uniform motion $tw$ to the side. So it goes $tw$ sideways and $c\,t^2$ down, and this is a parabola. Every throw is a fall, seen by somebody who moves.
+And the path as seen from beside the track? In the train the ball falls by $c\,t^2$. To this the observer outside adds the uniform motion $tw$ to the side. So it goes $tw$ sideways and $c\,t^2$ down. This is a parabola, unless $w$ is $0$. Every throw is a fall, seen by somebody who moves.
 
 ## What we have asked of nature
 
@@ -131,9 +131,9 @@ A passenger who goes down with the leaf sees it at rest. But for this passenger 
 
 For a stone that falls some metres all these assumptions are [very nearly true][^nearly], and that is something one can only find out by looking.
 
-[^nearly]: *Reported.* At the height of $400$ kilometres the pull is about an eighth weaker than on the ground, and over a tower one needs very good instruments to see the difference. At speeds that come near to that of light even the change of observer needs [another formula](/atom/geo.spacetime.velocities).
+[^nearly]: *Reported.* At the height of $400$ kilometres the pull is about a ninth weaker than on the ground, and over a tower one needs very good instruments to see the difference. At speeds that come near to that of light even the change of observer needs [another formula](/atom/geo.spacetime.velocities).
 
-*Try it.* Walk quickly along a straight line and let a ball fall from your hand while you keep on walking. Put a mark on the ground where you let go. Most people expect the ball to stay behind. Ask a friend to film you from the side with a phone. At $1.2$ metres a second, from the height of $1.2$ metres, the ball falls for about half a second and lands about $60$ centimetres *beyond* the mark, at your side. In the film put one finger on your hand and one on the ball.
+*Try it.* Put a mark on the ground. Walk over it at your usual pace, let a ball fall from your hand when the hand is above the mark, and keep on walking. Most people expect the ball to stay behind. Ask a friend to film you from the side with a phone. At $1.2$ metres a second, from the height of $1.2$ metres, the ball falls for about half a second and lands about $60$ centimetres *beyond* the mark, at your side. In the film put one finger on your hand and one on the ball: they stay one above the other.
 
 :::write whole-proof proof | The square, with nothing in front of you
 Let $s$ and $v$ be real functions for $t \ge 0$ with $s(t + h) = s(t) + h\,v(t) + s(h)$ for all $t, h \ge 0$, and let $\frac{s(h)}h \to 0$ for $h \to 0$. Prove that $s(t) = s(1)\,t^2$ for all $t \ge 0$. Say in a sentence what the equation means for a falling stone.
@@ -154,7 +154,7 @@ The equation says: for an observer who goes on steadily with the velocity that t
 | | |
 |---|---|
 | **Assumed** | All steady observers find the same laws. The pull on the stone is the same at every height, at every time and at every speed. The air does not matter. Time is the same for all. |
-| **Follows** | $s(t) = c\,t^2$, and the ways in equal times are as $1, 3, 5, 7$. A throw is a parabola. |
+| **Follows** | $s(t) = c\,t^2$, and the ways in equal times are as $1, 3, 5, 7$. A throw that does not go straight up or down is a parabola. |
 | **Measured** | $c$ is about $4.9$ metres per second, per second. The ball at your feet. |
 | **Ends where** | there is air, the fall is very long, or the speeds come near to that of light. |
 
@@ -188,7 +188,7 @@ Subtract the ways, and see what is left of the squares.
 +++ hint
 How does the ball move, as seen from the apple?
 +++
-Let $t \ge 1$ be the time in seconds since the first stone was let go. The stones have fallen $ct^2$ and $c(t - 1)^2$. The difference is $c(2t - 1)$, which grows by $2c$ in every second. So the distance grows uniformly, at $2c$, about $9.8$ metres per second.
+Let $t \ge 1$ be the time in seconds since the first stone was let go. The stones have fallen $ct^2$ and $c(t - 1)^2$. The difference is $c(2t - 1)$, which grows by $2c$ in every second. So the distance grows uniformly. Seen from the first stone, the second one moves upwards at $2c$, about $9.8$ metres per second, as long as both are falling.
 
 Let the ball start at $P$ with the velocity $u$, and the apple at $A$ from rest. After the time $t$ the ball is at $P + tu + t^2c$ and the apple at $A + t^2c$, where $c$ is the same shift downwards for both. Seen from the apple, the ball is at $P - A + tu$. It moves uniformly, on a straight line. As $u$ points from $P$ to $A$, we have $A - P = Tu$ for some $T > 0$, and at the time $T$ they meet.
 

@@ -4,8 +4,8 @@ piles:
   title: Do they agree?
   show: 1
   place: after what all observers agree on
-  note: '*Put yourself into two trains.* A sentence that names a place at two different times, or a speed, needs somebody
-    who says it. A sentence about one moment, or about a change of velocity, does not.'
+  note: '*Put yourself into two trains.* Take each sentence and let somebody say it who sits in the other train. Add the
+    same velocity to everything, and see whether the sentence is still true.'
   items:
   - id: dev.phys.observers.free-fall.below-decks/on-what-they-agree
     marks: {purpose: what-observers-share, capability: recognise, about: [phys.observers.galilei], needs: [], world: trains,
@@ -27,14 +27,19 @@ piles:
     - 4
     explanation: 'If one observer finds an event at $x$ at the time $t$, the other finds it at $x + tw + b$. Between two
       events at the same time the shift is the same for both, in particular whether it is $0$. At two different times $tw$
-      differs, so "the same place" is lost. A speed changes with the observer: of two bodies with the velocities $1$ and
-      $2$ the first is the faster one for somebody for whom they are $-3$ and $-2$. A change of velocity is a difference,
-      in which $w$ cancels. A ball that falls straight down for one observer flies in a curve for another.'
+      differs, if the observers move relative to each other, so "the same place" is lost. A speed changes with the observer:
+      of two bodies with the velocities $1$ and $2$ the first is the faster one for somebody for whom they are $-3$ and
+      $-2$. A change of velocity is a difference, in which $w$ cancels. A ball that falls straight down for one observer
+      flies in a curve for another.'
     lean:
-      status: open
+      status: certified
       path: lean/Arche/Drills/Items/BelowDecks.lean
       declaration: Arche.Drills.Items.BelowDecks.on_what_they_agree
-      scope: To be written.
+      scope: 'In every real normed space with two independent directions, so in the plane and in space, two observers with
+        the same clock whose places differ by t w + b always agree on the options 1, 2 and 4, and not always on 0, 3 and
+        5. Proved too: the shifts between two events differ by the time between them times w, the example with the velocities
+        1 and 2, and that a straight fall becomes a curve. That steady observers are connected in this way is the model,
+        and is not proved.'
 - name: again
   title: Let it fall once more
   show: 1
@@ -63,7 +68,9 @@ piles:
       metres per second. From the lift the stone falls in one second as it did in its first second, $5$ metres. The sum
       is $20 + 20 + 5 = 45 = 5\cdot3^2$.
     lean:
-      status: open
+      status: certified
       path: lean/Arche/Drills/Items/BelowDecks.lean
       declaration: Arche.Drills.Items.BelowDecks.three_parts
-      scope: To be written.
+      scope: 'From a way proportional to the square of the time with 5 metres in the first second, and a lift that keeps
+        the velocity of the stone at the end of the second second, the four ways are 20, 20, 5 and 45. Proved too: the way
+        5t², the velocity 10t as its derivative, and that seen from the lift the stone falls as it did at first.'

@@ -6,8 +6,13 @@
   lean:
     path: lean/Arche/Developments/FromABoat/Claim1.lean
     declaration: Arche.Developments.FromABoat.Claim1.certificate
-    scope: To be written.
-    status: open
+    scope: 'The whole claim, for every rule R on pairs of real numbers. Also proved: the exchange is such a rule, so the two conditions can be met.'
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
 - id: m2
   place: '"When the balls are not equal"'
   claim: For the masses 3 and 1 with the velocities 1, -1 before and 0, 2 after, the sum of mass times speed is 4 before and 2 after; if 1 is added to all
@@ -15,8 +20,13 @@
   lean:
     path: lean/Arche/Developments/FromABoat/Claim2.lean
     declaration: Arche.Developments.FromABoat.Claim2.certificate
-    scope: To be written.
-    status: open
+    scope: The whole claim, all eight numbers.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
 - id: m3
   place: '"Everything turns round in the right boat"'
   claim: Let m_1, m_2 > 0 and v_1, v_2 be real and c the common velocity (m_1 v_1 + m_2 v_2)/(m_1 + m_2). It is the only u such that m_1 (v_1 - u) + m_2
@@ -25,8 +35,13 @@
   lean:
     path: lean/Arche/Developments/FromABoat/Claim3.lean
     declaration: Arche.Developments.FromABoat.Claim3.certificate
-    scope: To be written.
-    status: open
+    scope: The whole claim, for all masses greater than 0. The map is given as a linear map of the plane.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
 - id: m4
   place: '"Momentum, with nothing in front of you"'
   claim: Let finitely many masses m_i > 0 and velocities v_i, v'_i in the reals be given. If the sums of m_i (v_i + u)²/2 and m_i (v'_i + u)²/2 agree for
@@ -34,8 +49,13 @@
   lean:
     path: lean/Arche/Developments/FromABoat/Claim4.lean
     declaration: Arche.Developments.FromABoat.Claim4.certificate
-    scope: To be written.
-    status: open
+    scope: The whole claim, for any finite number of bodies. That the masses are positive is not needed and not assumed.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
 - id: m5
   place: '"The tennis ball" with loss'
   claim: Let 0 < m, 0 < M. After the bounce the big ball has the velocity a v with a > 0 and the small one -v, with v > 0. If momentum is kept and the relative
@@ -44,8 +64,14 @@
   lean:
     path: lean/Arche/Developments/FromABoat/Claim5.lean
     declaration: Arche.Developments.FromABoat.Claim5.certificate
-    scope: To be written.
-    status: open
+    scope: The whole claim. The two conditions hold exactly for the given velocity of the small ball and one velocity of the big one. The bounds for the
+      two squares are proved.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
 - id: m6
   place: '"Who paid for the fuel?"'
   claim: For a car of 1000 kilograms the kinetic energy grows by 600000 joules from 20 to 40 metres per second, and by 200000 from 0 to 20. If the Earth
@@ -54,10 +80,15 @@
   lean:
     path: lean/Arche/Developments/FromABoat/Claim6.lean
     declaration: Arche.Developments.FromABoat.Claim6.certificate
-    scope: To be written.
-    status: open
+    scope: The whole claim. For every observer the energy of car and Earth together grows by 600000 + 20000²/(2M).
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
 - id: m7
-  place: '"Thirty-one clicks"'
+  place: '"Counting clicks"'
   claim: Let 0 < m, 0 < M, θ = arctan √(m/M). Start with the velocities V = -1, v = 0. While v > V the two bodies collide, and the pair (V, v) is reflected
     in the common velocity; while v < 0 (and v <= V) the small one meets the wall, and v becomes -v; if 0 <= v <= V there is no further collision. In the
     plane with the point (√M V, √m v) the first is the reflection in the line of angle θ, the second the reflection in the first axis. The n-th collision
@@ -65,5 +96,12 @@
   lean:
     path: lean/Arche/Developments/FromABoat/Claim7.lean
     declaration: Arche.Developments.FromABoat.Claim7.certificate
-    scope: To be written.
-    status: open
+    scope: 'The whole claim, for all masses greater than 0: both reflections as orthogonal reflections of the plane, the n-th collision exactly if nθ <
+      π, and the counts 3 and 31. Which collision comes next is taken from the velocities by the rule of the claim; it is not derived from the places of
+      the bodies.'
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer

@@ -436,3 +436,7 @@ import Arche.Drills.Items.TwoAltimeters
 import Arche.Drills.Items.FogOnTheMountain
 import Arche.Drills.Items.FourCorners
 import Arche.Drills.Items.PercentsAdd
+import Arche.Drills.Items.KeysOnAString
+import Arche.Drills.Items.FilmWithoutAClock
+import Arche.Drills.Items.BelowDecks
+import Arche.Drills.Items.FromABoat

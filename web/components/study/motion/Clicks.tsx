@@ -94,9 +94,6 @@ export function Clicks({ state, onChange }: { state?: Partial<ClicksState>; onCh
           </text>
         ))}
         <path className="h" d="M112 120H290" />
-        <text x={112} y={146}>
-          let go
-        </text>
         {times.map((s, i) => (
           <g key={i} opacity={clock.t !== null && t >= s ? 1 : 0.22}>
             <path className="l" style={{ strokeWidth: 3 }} d={`M${x(s)} 96V120`} />
@@ -106,8 +103,8 @@ export function Clicks({ state, onChange }: { state?: Partial<ClicksState>; onCh
           </g>
         ))}
         {clock.t !== null && <path className="x" d={`M${x(Math.min(t, last))} 100V126`} />}
-        <text x={290} y={146} textAnchor="end">
-          seconds between the clicks
+        <text x={112} y={146}>
+          seconds from click to click
         </text>
       </svg>
       <p className="motion__do">

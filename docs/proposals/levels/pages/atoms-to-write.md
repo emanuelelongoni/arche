@@ -2,7 +2,7 @@
 
 # Atoms still to be written
 
-69 atoms that the proposed readings need and the library does not hold: 51 statement, 8 definition, 1 example, 6 proof, 1 construction, 2 comparison.
+68 atoms that the proposed readings need and the library does not hold: 50 statement, 8 definition, 1 example, 6 proof, 1 construction, 2 comparison.
 
 They are grouped by the iteration that needs them first. Nobody has checked the wording but its author: check each statement before an atom is written from it.
 
@@ -48,7 +48,7 @@ They are grouped by the iteration that needs them first. Nobody has checked the 
 
 ## Later
 
-61 atoms.
+60 atoms.
 
 ### Groups
 
@@ -147,6 +147,5 @@ They are grouped by the iteration that needs them first. Nobody has checked the 
 | Kind | What | For | Why |
 |---|---|---|---|
 | statement | The Legendre transform carries the Lagrangian equations to Hamilton's | What is phase space? | Both sides are held and the passage is not. |
-| statement | The Lorentz group as the isometries of the form $t^2 - x^2 - y^2 - z^2$, its components, and its double cover by $\mathrm{SL}_2(\mathbb{C})$ | What follows if light has the same speed for everyone? | Forms, spinors and Möbius maps are held; the example that joins them is absent. |
-| statement | Addition of velocities, time dilation and the reversed triangle inequality | What follows if light has the same speed for everyone? | The physical content. |
+| statement | The four components of the Lorentz group in space and time, and its double cover by $\mathrm{SL}_2(\mathbb{C})$ | What follows if light has the same speed for everyone? | The motions of one line and time are held in geo.spacetime.lorentz, and forms, spinors and Möbius maps too; the example that joins them in four dimensions is absent. |
 | definition | A connection on a vector bundle, its curvature, and Maxwell's equations as $dF = 0$, $d{\star}F = J$ | What does parallel transport measure? | The question of the inquiry. |

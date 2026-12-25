@@ -8,7 +8,7 @@ mathematics: dev.phys.observers.elastic.from-a-boat/mathematics.yaml
 assumes: []
 ---
 
-Hold a basketball at the height of your hip, and lay a tennis ball on top of it. Let go of both at the same moment. If you have done it well, you will have to look for the tennis ball. It shoots up, [far above the place from which it fell][^balls], and the basketball hardly bounces at all.
+Hold a basketball at the height of your knee, outdoors, and lay a tennis ball on top of it. Keep your face out of the way, and let go of both at the same moment. If you have done it well, you will have to look for the tennis ball. It shoots up, [far above the place from which it fell][^balls], and the basketball bounces much less than it does alone.
 
 [^balls]: ![balls]
   Before the fall and after it. The heights are to scale for balls that lose nothing.
@@ -46,7 +46,7 @@ Two equal balls have the velocities $7$ and $1$. What are they after the collisi
 Take the boat from which both have the same speed. It has the velocity $4$, the mean of the two. From there one sees $3$ and $-3$, and afterwards $-3$ and $3$. Back on the bank these are $1$ and $7$. The balls have exchanged their velocities.
 :::
 
-So for equal balls that lose nothing one collision and the [principle of the ship](/read/dev.phys.observers.free-fall.below-decks) decide all collisions on a line: the balls exchange their velocities. This boat is not our invention. Huygens let a man in a boat hold two balls on threads, and another man on the bank of a Dutch canal [take hold of the same threads][^huygens].
+So for equal balls that lose nothing the collisions with equal and opposite speeds, together with the [principle of the ship](/read/dev.phys.observers.free-fall.below-decks), decide all others on a line: the balls exchange their velocities. This boat is not our invention. Huygens imagined a man in a boat who holds two balls on threads, and another man on the bank of the river who [takes hold of the same threads][^huygens].
 
 [^huygens]: *Read in the original.* [*De motu corporum ex percussione*](https://dbnl.org/tekst/huyg003oeuv16_01/huyg003oeuv16_01_0002.php), printed in 1703 after his death. The third hypothesis is the principle of the ship. Proposition I is the collision with a ball at rest.
 
@@ -54,7 +54,7 @@ So for equal balls that lose nothing one collision and the [principle of the shi
 
 If one ball is heavier, the mirror does not help any more. We need something else to hold on to. In a collision much changes in a very short time. Is there something that is the same before and after?
 
-Descartes had proposed the *amount of motion*: the mass times the speed, added up over all bodies.
+Descartes had proposed the *amount of motion*: the size of a body, we would say its mass, times its speed, added up over all bodies.
 
 :::atom phys.observers.false-amount | Is the amount of motion kept?
 If two bodies with the masses $m_1$ and $m_2$ collide on a line and nothing is lost, then $m_1|v_1| + m_2|v_2|$ is the same before and after.
@@ -68,7 +68,7 @@ One body has the mass $3$ and the velocity $1$, the other the mass $1$ and the v
 Before it is $3 + 1 = 4$, afterwards $0 + 2 = 2$. Half of it is gone, and so the claim in the box is false. From the boat the velocities are $2$ and $0$ before, $1$ and $3$ afterwards. The amount of motion is $6$ before and $3 + 3 = 6$ afterwards. *There* it is kept! So it is not a property of the collision at all. It depends on who is looking.
 :::
 
-This is the test. Whatever a collision keeps, it must keep for every steady observer. Otherwise a sailor could find out whether the ship moves, by letting balls collide.
+This is the test. What *every* collision keeps, as a law, it must keep for every steady observer. Otherwise a sailor could find out whether the ship moves, by letting balls collide.
 
 A better proposal comes from the fall. A ball with the speed $w$ can climb [to a height that is proportional to $w^2$][^climb]. So let us count for each body
 
@@ -86,7 +86,7 @@ Let any number of bodies meet. Before, they have the masses $m_i$ and the veloci
 
 Someone in another boat adds the same velocity $u$ to all velocities. This gives the energy
 
-$$\sum_i \tfrac12 m_i(v_i + u)^2 = \sum_i\tfrac12m_iv_i^2 \;+\; u\sum_im_iv_i \;+\; \tfrac12u^2\sum_im_i .$$
+$$\begin{aligned}\sum_i \tfrac12 m_i(v_i + u)^2 ={}& \sum_i\tfrac12m_iv_i^2\\ &+ u\sum_im_iv_i + \tfrac12u^2\sum_im_i .\end{aligned}$$
 
 :::pause
 Write the same for the bodies afterwards, and subtract. The difference must be the same for *all* $u$. What follows?
@@ -94,7 +94,7 @@ Write the same for the bodies afterwards, and subtract. The difference must be t
 The difference is a constant plus $u\,(P - P')$ plus $\frac12u^2(M - M')$. Here $M$ and $M'$ are the total masses, and $P = \sum m_iv_i$ and $P' = \sum m'_jv'_j$. A polynomial in $u$ that takes the same value for all $u$ has no term with $u$ and none with $u^2$. So $M = M'$ and $P = P'$.
 :::
 
-We asked for one thing and got three. The mass is kept. And the sum $P$ is kept, in which [each velocity counts with its direction][^vector]. It is called the *momentum*. We did not have to know anything about the collision, not even whether something was lost in it.
+We asked for one thing and got two. The mass is kept. And the sum $P$ is kept, in which [each velocity counts with its direction][^vector]. It is called the *momentum*. We did not have to know anything about the collision, not even whether something was lost in it.
 
 [^vector]: In the plane or in space $u$ and $v$ are shifts, and $u\cdot v$ is a scalar product. The calculation is the same. The result is an equation for each direction.
 
@@ -123,7 +123,7 @@ From the boat it is $v - c$, afterwards $c - v$, and on the bank $c + (c - v) = 
 :::
 
 :::atom phys.observers.elastic | A collision without loss is a reflection
-Two bodies on a line with the velocities $v_1$ and $v_2$ collide, and momentum and kinetic energy are kept. Then either both velocities are the same as before, or they are $2c - v_1$ and $2c - v_2$. In the second case the relative velocity is reversed. If the bodies come back with the velocities with which they left, they leave with those with which they first came. Equal masses exchange their velocities.
+Two bodies on a line with the velocities $v_1$ and $v_2$ collide, and momentum and kinetic energy are kept. Then either both velocities are the same as before, or they are $2c - v_1$ and $2c - v_2$. In the second case the relative velocity is reversed. If the bodies come back with the opposite velocities, they leave with the opposites of those with which they first came. Equal masses exchange their velocities.
 :::
 
 Take the mean of the velocity before and the velocity after: it is $c$, for [both bodies][^reflect]. That is the whole law. You can calculate each collision in your head: first $c$, then twice $c$ minus what was there.
@@ -156,13 +156,13 @@ Upwards is positive. We have $c \approx v$, and the tennis ball has $-v$. It lea
 This was your guess about the limit.
 :::
 
-It is never quite nine, because $c$ is always a little less than $v$. A tennis ball has about $58$ grams and a basketball about $600$. For these masses the factor is $7$. The energy comes from the basketball, which now [hardly rises][^three].
+It is never quite nine, because $c$ is always a little less than $v$. A tennis ball has about $58$ grams and a basketball about $600$. For these masses the factor is $7$. The energy comes from the basketball, which now [rises to less than half its height][^three].
 
 [^three]: The big ball would stop altogether if it had three times the mass of the small one. Then the small one has all the energy, and flies four times as high. The last of the problems proves all this.
 
-*Try it.* Real balls lose something. A basketball dropped alone comes back to a bit more than half of its height, and so does a tennis ball. Take this into account, and [about three or four times the height remains][^loss]. Drop the balls from knee height, outdoors or where nothing can break, and keep your face out of the way. Film it against a wall with a mark at the height from which the *tennis ball* fell. Then change the order, with the tennis ball below. What do you expect?
+*Try it.* Real balls lose something. A basketball dropped alone comes back to a bit more than half of its height, and so does a tennis ball. Take this into account, and [about three or four times the height remains][^loss]. Drop the balls from knee height, outdoors, and keep your face out of the way. Film it against a wall. How far has the tennis ball fallen, and how far does it rise? Measure both from the place where it is when the basketball stands on the ground. Then change the order, with the tennis ball below. What do you expect?
 
-[^loss]: *Estimated.* If the speed after the bounce on the floor is $0.75$ of the speed before, and the relative velocity between the balls is multiplied by $0.8$, the factor comes out as about $3.5$. The two numbers vary from ball to ball. Measure them for yours: drop each ball alone, and take the square root of the ratio of the heights.
+[^loss]: *Estimated.* If the speed after the bounce on the floor is $0.75$ of the speed before, and the relative velocity between the balls is multiplied by $0.8$, the factor comes out as about $3.5$. The two numbers vary from ball to ball. You can measure the first: drop the basketball alone, and take the square root of the ratio of the heights. The second you can then find from the flight of the tennis ball.
 
 ::drills towers
 
@@ -180,7 +180,7 @@ Multiplying out, the terms $\frac12m_iu^2$ are the same on both sides. The equat
 So two values are enough: two observers who move relative to each other, and who both find that no energy was lost. The number $u$ is the velocity that the second observer adds to all velocities.
 :::
 
-The masses are kept as well, says the box. This is an excellent rule for balls, and it is not quite true. When the nucleus of a uranium atom breaks, the parts together have [about a thousandth less mass][^mass] than what was there before. What we assumed is wrong there: velocities do not simply add, and $\frac12mv^2$ is only the beginning of a longer formula. But the thought survives. If one uses the [right way to change observers](/atom/geo.spacetime.lorentz) and asks again for an energy that everyone finds kept, momentum comes out again, and energy and mass can no longer be told apart.
+The masses are kept as well, says the box. This is an excellent rule for balls, and it is not quite true. When the nucleus of a uranium atom breaks, the parts together have [about a thousandth less mass][^mass] than what was there before. What we assumed is wrong there: velocities do not simply add, and $\frac12mv^2$ is only the beginning of a longer formula. But the thought survives. If one uses the [right way to change observers](/atom/geo.spacetime.lorentz) and asks again for an energy that everyone finds kept, momentum comes out again, and the sum of the masses is no longer kept by itself. Mass counts as a part of the energy.
 
 [^mass]: *Reported.* About $200$ million electron volts are set free, and the nucleus with the neutron that hits it has a mass that corresponds to about $220$ thousand million.
 
@@ -202,13 +202,13 @@ What would you take with you? Say it to yourself in a few words, and then compar
 - What is said to be kept must be kept for everybody. Test proposals with a moving boat.
 - If an expression is the same for all $u$, compare the terms with $u$ and with $u^2$.
 - Two bodies that lose nothing turn round their common velocity: $2c - v$.
-- A thing that arrives at a moving wall leaves with twice the speed of the wall added.
+- A thing that meets a heavy wall coming towards it, and loses nothing, leaves with its own speed plus twice that of the wall.
 :::
 
 ## Problems
 
 :::write car short | Who paid for the fuel?
-A car of $1000$ kilograms goes from $20$ to $40$ metres per second. Calculate how much its kinetic energy has grown. Now calculate the same for somebody who drives beside it at a steady $20$ metres per second. Both cars burn the same fuel for this. How can the two numbers be so different?
+A car of $1000$ kilograms goes from $20$ to $40$ metres per second. Calculate how much its kinetic energy has grown. Now calculate the same for somebody who drives beside it at a steady $20$ metres per second. Both see the same fuel burnt. How can the two numbers be so different?
 +++ hint
 What does the car push against?
 +++
@@ -217,7 +217,7 @@ From the road it is $\frac12\cdot1000\,(1600 - 400) = 600\,000$ joules. For the 
 The car is not alone. It pushes the Earth backwards. If the car gains the momentum $1000\cdot20$, the Earth loses as much. From the road the Earth is practically at rest, and its energy hardly changes. For the other driver the Earth, with the huge mass $M$, moves with the velocity $-20$. If its velocity changes by the tiny $-\frac{20\,000}M$, its energy grows by about $M\cdot20\cdot\frac{20\,000}M = 400\,000$ joules. So both find $600\,000$ joules altogether, as the theorem says. The kinetic energy of one body is not a property of this body. It depends on who is looking.
 :::
 
-:::write digits proof | Thirty-one clicks
+:::write digits proof | Counting clicks
 A small body of mass $m$ rests between a wall and a large body of mass $M$, which slides towards it. All collisions are without loss, also those with the wall, where the small one turns back with the same speed. Let $V$ and $v$ be the velocities, away from the wall counted as positive. Draw the point $\bigl(\sqrt M\,V, \sqrt m\,v\bigr)$ in the plane, and [follow it from collision to collision][^clicks]. Show that each collision is a reflection in one of two lines, and that the angle $\theta$ between the lines satisfies $\tan\theta = \sqrt{m/M}$. Show that the $n$-th collision takes place exactly if $n\theta < 180°$. How many collisions are there for $M = m$, and for $M = 100\,m$?
 +++ hint
 The energy says that the point stays on a circle. For which points do the two bodies have the same velocity?
@@ -228,11 +228,11 @@ The energy is half the square of the distance of the point from the origin, so t
 
 At the beginning $V < 0$ and $v = 0$, so the angle is $180°$. The reflection in $\ell$ takes an angle $\varphi$ to $2\theta - \varphi$, and that in the axis takes it to $-\varphi$. Both together take $\varphi$ to $\varphi - 2\theta$. So after $2j$ collisions the angle is $180° - 2j\theta$, and after $2j + 1$ it is $(2j + 2)\theta - 180°$.
 
-The bodies meet again as long as $v > V$. For a point above the axis this means that its angle is greater than $\theta$, so $180° - 2j\theta > \theta$, that is, $(2j + 1)\theta < 180°$. The small one meets the wall again as long as $v < 0$, so $(2j + 2)\theta < 180°$. Together: the $n$-th collision takes place exactly if $n\theta < 180°$.
+The bodies meet again as long as $v > V$. For a point above the axis, or on it at $180°$, this means that its angle is greater than $\theta$, so $180° - 2j\theta > \theta$, that is, $(2j + 1)\theta < 180°$. The small one meets the wall again as long as $v < 0$, so $(2j + 2)\theta < 180°$. Together: the $n$-th collision takes place exactly if $n\theta < 180°$.
 
 For $M = m$ we have $\theta = 45°$, and there are $3$ collisions. For $M = 100\,m$ we have $\tan\theta = \frac1{10}$, so $\theta$ is about $5.711°$. Since $31\cdot5.711 < 180 < 32\cdot5.711$, there are $31$.
 
-Three, thirty-one: go on with $M = 10\,000\,m$, and you get $314$. For small angles $\theta$ is nearly $\sqrt{m/M}$, measured by the arc, and $180°$ is $\pi$. Two reflections make a rotation, and the bodies [count how often a small angle fits into a half turn][^pi].
+Three, thirty-one: go on with $M = 10\,000\,m$, and you get $314$. For small angles $\theta$ is nearly $\sqrt{m/M}$, measured by the arc, and $180°$ is $\pi$. Two reflections make a rotation, and the bodies [count how often a small angle fits into a half turn][^pi]. (If it fits exactly, the last time does not count.)
 :::
 
 [^clicks]: ![clicks]

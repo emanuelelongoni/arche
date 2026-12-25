@@ -8,8 +8,14 @@
   lean:
     path: lean/Arche/Developments/FilmWithoutAClock/Claim1.lean
     declaration: Arche.Developments.FilmWithoutAClock.Claim1.certificate
-    scope: To be written.
-    status: open
+    scope: 'All parts: the sums in pairs, the equation for x with exactly the solutions 0 and 2a, the cubes and their differences, and for every real p
+      > 0 the property of n^p and the positive differences.'
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
 - id: m2
   place: '"Is that really all?": the two bounds'
   claim: 3^12 = 531441 lies between 2^19 and 2^20. Let f be a function from the positive integers to the positive reals with f(nk) = f(n) f(k) that never
@@ -18,8 +24,15 @@
   lean:
     path: lean/Arche/Developments/FilmWithoutAClock/Claim2.lean
     declaration: Arche.Developments.FilmWithoutAClock.Claim2.certificate
-    scope: To be written.
-    status: open
+    scope: 'All parts, for every positive function on the positive integers that turns products into products and never falls: the bounds for the twelfth
+      powers, the bounds for all powers of f(3)/3^p, and f(n) = n^p. Separately, a positive number whose powers all lie between two positive bounds is 1.
+      The Lean proof gets the bounds for f(3)/3^p from the general result, not in the order of the reading.'
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
 - id: m3
   place: '"Listen to the exponent"'
   claim: If s(t) = a t^p with a, p > 0, the time in which the way h is covered is (h/a)^(1/p). For the heights b k² with k = 1, 2, 3, 4 these times are
@@ -29,8 +42,14 @@
   lean:
     path: lean/Arche/Developments/FilmWithoutAClock/Claim3.lean
     declaration: Arche.Developments.FilmWithoutAClock.Claim3.certificate
-    scope: To be written.
-    status: open
+    scope: The time for each way h > 0 is (h/a)^(1/p) and nothing else. For the heights b k² with all k ≥ 1 the times are proportional to k^(2/p), and the
+      gaps are equal for p = 2, strictly growing for p < 2 and strictly falling for p > 2. The numbers for g = 9.8 are proved.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
 - id: m4
   place: '"A film that is lawful at half speed"'
   claim: Let s(t) = t² (1 + (1/5) sin(2π log2 t)) for t > 0. Then s(2t) = 4 s(t) for all t > 0, s is strictly increasing on (0, ∞), and there are no a,
@@ -39,8 +58,14 @@
   lean:
     path: lean/Arche/Developments/FilmWithoutAClock/Claim4.lean
     declaration: Arche.Developments.FilmWithoutAClock.Claim4.certificate
-    scope: To be written.
-    status: open
+    scope: 'All parts: s(2t) = 4 s(t), s grows strictly, s is no constant times a power, and s(3t)/s(t) is not constant. Every positive function of t >
+      0 that never falls and has constant ratios for n = 2 and n = 3 is s(1) t^p with p ≥ 0.'
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
 - id: m5
   place: '"If the stone may climb back"'
   claim: For every choice of positive real numbers c_q for the primes q there is exactly one function S from the positive integers to the positive reals
@@ -49,5 +74,11 @@
   lean:
     path: lean/Arche/Developments/FilmWithoutAClock/Claim5.lean
     declaration: Arche.Developments.FilmWithoutAClock.Claim5.certificate
-    scope: To be written.
-    status: open
+    scope: For every choice of positive values at the primes there is exactly one list with the stated properties. For the value 4 at 2 and 1 at the other
+      primes the first eight values are proved, and that the list is not n^p for any real p.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer

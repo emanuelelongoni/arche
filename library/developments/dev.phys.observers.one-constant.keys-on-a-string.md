@@ -17,7 +17,7 @@ Tie your keys to a thread and let them swing, not too far to either side. Count 
 What does twice the weight do to the time of a swing? What does four times the length do? Guess before you try it, and say what makes you think so.
 :::
 
-The keys will tell you, and later on this page we shall ask them. But one can know both answers before. No law of motion is needed for it, and no calculation with forces. It is enough that nature has never heard of the metre.
+The keys will tell you, and later on this page we shall ask them. But one can know both answers before. No law of motion is needed for it, and no calculation with forces. It is enough to know what the time can depend on, and that nature has never heard of the metre.
 
 ## A formula that only Ann can use
 
@@ -107,7 +107,7 @@ $$T = C(\alpha)\sqrt{\frac lg} .$$
 
 Does the angle matter? Units do not know. We shall have to look.
 
-And there is more that we did not mention: the thickness $d$ of the bunch of keys, the density $\varrho$ of the air. If $d$ belongs on the list, then $\frac dl$ is a second pure number, and $C$ may depend on it too. So the following is a trap.
+And there is more that we did not mention: the thickness $d$ of the bunch of keys, the density $\varrho$ of the air. If $d$ belongs on the list, then $\frac dl$ is a second pure number, and $C$ may depend on it too. With the density of the air a second quantity knows of the kilogram, and even the mass may matter again. So the following is a trap.
 
 :::atom phys.observers.false-any-formula | Does one fitting formula settle the law?
 If some product of powers of the given quantities has the dimension of $q$, then every law independent of units makes $q$ a constant times this product.
@@ -130,7 +130,7 @@ How many pure numbers can one make from a given list? Take logarithms. A list of
 Let the dimensions of $n$ quantities span a space of dimension $r$. Then there are $n - r$ pure numbers, products of powers of the quantities, such that every relation independent of units is a relation between these pure numbers, and between nothing else. They can take any positive values, independently of each other.
 :::
 
-This is usually called [Buckingham's theorem][^buckingham]. For the swing with $T$, $l$, $g$, $m$ and $d$ there are $5 - 3 = 2$ of them, for instance $T\sqrt{g/l}$ and $\frac dl$. An experiment with a thin thread and small keys has to find out one function of one number. Without the theorem it would have to vary four quantities.
+This is usually called [Buckingham's theorem][^buckingham]. For the swing with $T$, $l$, $g$, $m$ and $d$ there are $5 - 3 = 2$ of them, for instance $T\sqrt{g/l}$ and $\frac dl$. If the angle is always the same, an experiment has to find out only one function of one number, $\frac dl$. Without the theorem it would have to vary four quantities.
 
 [^buckingham]: *Reported.* Edgar Buckingham gave it this form in 1914, in the paper [*On physically similar systems*](https://doi.org/10.1103/PhysRev.4.345). The way of thinking is older.
 
@@ -145,9 +145,9 @@ Now we need the thread. You can find out four things with it: whether the mass r
 *What to do.* Let it swing a few times. Start the clock at the lowest point, count *ten* full swings, and stop. Do this for at least three lengths, the longest about four times the shortest.
 
 :::pause
-Why ten swings and not one? Your finger is late or early by perhaps two tenths of a second.
+Why ten swings and not one? Starting and stopping together are wrong by perhaps two tenths of a second.
 +++
-The finger makes the same error whether you wait for one swing or for ten. After ten swings it is spread over ten. So the time of one swing is wrong by about $0.02$ seconds instead of $0.2$. For a swing of two seconds this is one part in a hundred instead of one in ten.
+The error is the same whether you wait for one swing or for ten. After ten swings it is spread over ten. So the time of one swing is wrong by about $0.02$ seconds instead of $0.2$. For a swing of two seconds this is one part in a hundred instead of one in ten. For a short thread, with a swing of one second, it is two in a hundred.
 :::
 
 Enter what you have found. The picture shows the logarithms of the lengths and times. If $T$ is a constant times a power of $l$, your points lie on a line, and the power is its slope. Units promise the slope $\frac12$.
@@ -155,15 +155,15 @@ Enter what you have found. The picture shows the logarithms of the lengths and t
 ::live swings
 
 :::note
-*What the slope can tell.* A slope near $\frac12$ does not prove the law. A slope of $0.6$, with errors of one part in a hundred, would show that something was forgotten.
+*What the slope can tell.* A slope near $\frac12$ does not prove the law. A slope of $0.6$, with errors of one part in a hundred, would show that something was forgotten, or that the lengths were measured to the wrong point.
 :::
 
 If you take on trust that $C = 2\pi$ for small swings, then each measurement gives $g = 4\pi^2\frac l{T^2}$. You have weighed the pull of the Earth with a bunch of keys. An error of one part in a hundred in $T$ makes about two parts in a hundred in $g$, because $T$ is squared.
 
-Then take twice the weight. And at last pull the thread aside until it is nearly level, and count again. This time you should find [a difference][^wide].
+Then take twice the weight. And at last pull the thread aside until it is nearly level, and count again. This time you should find [a difference][^wide]. (Tie the keys firmly for this, let them swing through the door and not towards its posts, and keep faces and glass out of the way.)
 
 [^wide]: ![wide]
-  *Calculated from the law of motion, not measured.* The factor by which a wide swing takes longer than a narrow one. At $30$ degrees it is less than two parts in a hundred, at $90$ degrees about $18$.
+  *Calculated from the law of motion, not measured.* The factor by which a wide swing takes longer than a narrow one. At $30$ degrees it is less than two parts in a hundred, at $90$ degrees about $18$. In air a wide swing soon gets narrower, so over ten swings you will find less than this.
 
 ## Look at the extremes
 
@@ -195,7 +195,7 @@ A theorem rests on its hypotheses. A statement about keys rests on more, and it 
 | **On trust** | $C = 2\pi$ for small swings, and the curve for wide ones. |
 | **Ends where** | something else matters: a thick bunch of keys on a short thread, a feather in air, a heavy rope instead of a thread. |
 
-If the keys had disobeyed, the theorem would not have been wrong. The list would have been incomplete, and this too is worth knowing.
+If the keys had disobeyed, the theorem would not have been wrong. Either the measurement was, or the list was incomplete, and this too is worth knowing.
 
 ## What to take with you
 
@@ -206,18 +206,18 @@ What would you take with you? Say it to yourself in a few words, and then compar
 - Before you calculate, ask what the answer can depend on, and count the units.
 - Use the freedom you have to make things equal to $1$. What cannot be made equal to $1$ is what the question is about.
 - A quantity whose unit occurs nowhere else has no influence.
-- Units find the form of a law and never its pure numbers.
+- Units find a law up to a constant, or up to a function of the pure numbers. They never find this constant or this function.
 - Test a formula at the extremes, where you know the answer.
 :::
 
 ## Problems
 
 :::write waves short | Waves at sea
-Far out at sea the speed $v$ of a long wave is determined by its wavelength $L$, by $g$ and perhaps by the density $\varrho$ of the water, a mass for each volume. What can you say about $v$? Which waves reach the coast first after a distant storm, the long or the short ones? Near the coast the depth $h$ of the water matters too. What can you say now?
+Far out at sea the speed $v$ of the crest of a wave is determined by its wavelength $L$, by $g$ and perhaps by the density $\varrho$ of the water, a mass for each volume. What can you say about $v$? Which waves reach the coast first after a distant storm, the long or the short ones? Near the coast the depth $h$ of the water matters too. What can you say now?
 +++ hint
 Which of the quantities know of the kilogram?
 +++
-The dimensions of $L$, $g$ and $\varrho$ are $(1,0,0)$, $(1,-2,0)$ and $(-3,0,1)$, and they are independent. A speed is $(1,-1,0) = \tfrac12(1,0,0) + \tfrac12(1,-2,0)$. So $v = C\sqrt{gL}$, and the density has no influence. Waves four times as long are twice as fast, so the long swell arrives first.
+The dimensions of $L$, $g$ and $\varrho$ are $(1,0,0)$, $(1,-2,0)$ and $(-3,0,1)$, and they are independent. A speed is $(1,-1,0) = \tfrac12(1,0,0) + \tfrac12(1,-2,0)$. So $v = C\sqrt{gL}$, and the density has no influence. The crests of waves four times as long are twice as fast. A whole group of waves does not travel as fast as its crests. But if its speed too is determined by $L$, $g$ and $\varrho$, then it is $C'\sqrt{gL}$ with another constant, and so the long swell arrives first.
 
 With the depth there is the pure number $\frac hL$, and $v = C\bigl(\tfrac hL\bigr)\sqrt{gL}$ with some function $C$. Units cannot tell which function. (If the water is so shallow that the wavelength no longer matters, then only $g$ and $h$ are left, and $v = C\sqrt{gh}$.)
 :::

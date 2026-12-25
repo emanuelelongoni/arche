@@ -4,8 +4,8 @@ piles:
   title: For every observer?
   show: 1
   place: after energy for everyone
-  note: '*Add before you judge.* Masses and momenta before, masses and momenta after. The energy may shrink or even grow:
-    something may stick together, or a spring may go off.'
+  note: '*Add before you judge.* Masses and momenta before, masses and momenta after. Leave the energy aside at first. What
+    must be the same, so that everybody finds the same change?'
   items:
   - id: dev.phys.observers.elastic.from-a-boat/which-are-possible
     marks: {purpose: energy-for-everyone, capability: apply, about: [phys.observers.energy-momentum], needs: [], world: collisions,
@@ -31,10 +31,12 @@ piles:
       $5$ afterwards, although for the observer who gives these numbers the energy is $\frac{25}2$ both times. In the last
       case it is $4$ before and $3$ afterwards.
     lean:
-      status: open
+      status: certified
       path: lean/Arche/Drills/Items/FromABoat.lean
       declaration: Arche.Drills.Items.FromABoat.which_are_possible
-      scope: To be written.
+      scope: 'In the cases 0, 1 and 3 all observers on the line find the same change of the kinetic energy, in the cases
+        2 and 4 they do not. Proved too: for all masses and velocities the change is the same for everybody exactly if the
+        momentum is kept, and all numbers of the explanation.'
 - name: turn
   title: Reflect
   show: 1
@@ -47,7 +49,7 @@ piles:
       load: 2, belief: The bodies exchange their velocities also when the masses differ.}
     form: numbers
     question: A body with the mass $3$ and the velocity $4$ collides on a line with a body with the mass $2$ and the velocity
-      $-1$. The total momentum is kept.
+      $-1$. The total momentum is kept, and the bodies do not pass through each other.
     rows:
     - velocity of the first body afterwards, if no kinetic energy is lost
     - velocity of the second body afterwards, if no kinetic energy is lost
@@ -62,10 +64,13 @@ piles:
       in it: $4 - 4 = 0$ and $4 + 1 = 5$. If the bodies stick together, both have the velocity $2$. The energy is $\frac12(48
       + 2) = 25$ before and $\frac12\cdot5\cdot4 = 10$ afterwards, so $15$ are lost.'
     lean:
-      status: open
+      status: certified
       path: lean/Arche/Drills/Items/FromABoat.lean
       declaration: Arche.Drills.Items.FromABoat.three_and_two
-      scope: To be written.
+      scope: If momentum and kinetic energy are kept, either nothing has changed or the velocities are 0 and 5, and the
+        second holds exactly if the first body has not passed through the other. If the bodies stick together, both have
+        the velocity 2 and the energy falls from 25 to 10. That the bodies do not pass through each other is taken from
+        the word collide.
 - name: towers
   title: A moving wall
   show: 1
@@ -92,7 +97,9 @@ piles:
     explanation: For the driver the ball comes with $2 + 10 = 12$ and leaves with $12$. For somebody at the roadside it
       then has $10 + 12 = 22$ in the direction of the truck, its own $2$ and twice the $10$ of the truck.
     lean:
-      status: open
+      status: certified
       path: lean/Arche/Drills/Items/FromABoat.lean
       declaration: Arche.Drills.Items.FromABoat.truck
-      scope: To be written.
+      scope: 'If the ball leaves as fast as it came, seen from the truck, and stays in front of the truck, the three speeds
+        are 12, 12 and 22. Proved too, for a truck with the speed T and a ball with the speed q that meets it: afterwards
+        the ball has q + 2T.'

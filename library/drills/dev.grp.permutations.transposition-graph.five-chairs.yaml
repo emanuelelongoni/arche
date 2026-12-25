@@ -1,0 +1,281 @@
+owner: dev.grp.permutations.transposition-graph.five-chairs
+piles:
+- name: sorting
+  title: Go there and come back
+  show: 2
+  place: before "Draw what is allowed"
+  note: '*Follow the points.* The factor on the right acts first. Which two points does it send to 1 and 2? Where are they
+    sent at the end?'
+  items:
+  - id: dev.grp.permutations.transposition-graph.five-chairs/go-there-come-back
+    marks: {purpose: conjugate-an-exchange, capability: apply, about: [grp.permutations.conjugation-relabels], needs: [],
+      world: S5, load: 1, belief: It does not matter on which side the inverse stands.}
+    form: choice
+    question: Let $r = (1\,2\,3\,4\,5)$ and $s = (1\,2)$. Which permutation is $r^{-1}s\,r$? (In a product the factor on
+      the right acts first.)
+    options:
+    - $(1\,5)$
+    - $(2\,3)$
+    - $(1\,2)$
+    - $(4\,5)$
+    notes:
+    - ''
+    - This is $r\,s\,r^{-1}$, the other direction.
+    - Then $r$ and $s$ would commute. But $rs$ sends $2$ to $2$, and $sr$ sends $2$ to $3$.
+    - This is $r^3s\,r^{-3}$.
+    answer: 0
+    explanation: 'Conjugating renames the points: $r^{-1}s\,r$ exchanges $r^{-1}(1) = 5$ and $r^{-1}(2) = 1$. So it is $(1\,5)$.
+      The exchange $(2\,3)$ is $r\,s\,r^{-1}$, with the inverse on the other side.'
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/FiveChairs.lean
+      declaration: Arche.Drills.Items.FiveChairs.go_there_come_back
+      scope: 'The permutation asked for is $(1\,5)$, and it is none of the other three options. For permutations of any
+        set, the conjugate of an exchange exchanges the images of the two points. The notes are proved too: which options
+        are $r\,s\,r^{-1}$ and $r^3s\,r^{-3}$, and that $r^{-1}s\,r = s$ would mean that $r$ and $s$ commute, which they
+        do not.'
+  - id: dev.grp.permutations.transposition-graph.five-chairs/one-is-enough
+    marks: {purpose: one-generator, capability: explain, about: [grp.permutations.generators-of-sn], needs: [], world: small
+        sets, load: 1, belief: A long enough cycle reaches everything.}
+    form: choice
+    many: true
+    question: For which $n$ is there a permutation of $n$ points such that every permutation of these points is one of its
+      powers?
+    options:
+    - $1$
+    - $2$
+    - $3$
+    - $4$
+    - $5$
+    answer:
+    - 0
+    - 1
+    explanation: For $n = 1$ the identity is the only permutation. For $n = 2$ there are two, the exchange and its square.
+      For $n \ge 3$ there are permutations that do not commute, such as $(1\,2)$ and $(2\,3)$, but powers of one permutation
+      always commute.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/FiveChairs.lean
+      declaration: Arche.Drills.Items.FiveChairs.one_is_enough
+      scope: 'For every finite set, one permutation has all permutations of the set among its powers exactly when the set
+        has at most two points, which decides each option. Also proved: the lists of permutations for one and for two points,
+        that $(a\,b)$ and $(b\,c)$ do not commute for three different points, and that powers of one permutation commute.'
+- name: drawing
+  title: Read the drawing
+  show: 3
+  place: before "Back to the four chairs"
+  note: '*Draw first.* Make a point for each number and a line for each exchange. Then find the pieces, those of a single
+    point too. Within a piece everything can happen, and between two pieces nothing.'
+  items:
+  - id: dev.grp.permutations.transposition-graph.five-chairs/how-many-are-made
+    marks: {purpose: pieces-of-the-drawing, capability: apply, about: [grp.permutations.transposition-graph], needs: [],
+      world: S6, load: 2, belief: The number of exchanges on the list decides how much is reached.}
+    form: numbers
+    question: Which permutations of the points $1$ to $6$ can be made from the given exchanges, one after the other, as
+      often as one likes? Find their number. An *exchange* $(a\,b)$ exchanges the points $a$ and $b$ and leaves all others.
+    rows:
+    - $(1\,2), (2\,3), (1\,3)$
+    - $(1\,2), (3\,4), (5\,6)$
+    - $(1\,2), (2\,3), (4\,5), (5\,6)$
+    - $(1\,4), (2\,4), (3\,4), (4\,5), (5\,6)$
+    answer:
+    - 6
+    - 8
+    - 36
+    - 720
+    explanation: Draw the lines and find the pieces. In the first case they have $3, 1, 1, 1$ points, which gives $3! =
+      6$. In the second they have $2, 2, 2$ points, which gives $2 \cdot 2 \cdot 2 = 8$. In the third they have $3$ and
+      $3$, which gives $6 \cdot 6 = 36$. In the last one the drawing is connected, which gives $6! = 720$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/FiveChairs.lean
+      declaration: Arche.Drills.Items.FiveChairs.how_many_are_made
+      scope: The four numbers, counted among all products of the given exchanges, and the numbers of points in the pieces
+        of the four drawings. For every finite set of points and every set of exchanges, the number of permutations that
+        can be made is the product of the factorials of the numbers of points in the pieces.
+  - id: dev.grp.permutations.transposition-graph.five-chairs/which-lists-suffice
+    marks: {purpose: connected-drawing, capability: apply, about: [grp.permutations.transposition-graph, grp.permutations.false-any-n-minus-one-transpositions],
+      needs: [], world: S5, load: 2, belief: Any four different exchanges are enough for five points.}
+    form: choice
+    many: true
+    question: From which of these lists can every permutation of the points $1$ to $5$ be made, using the exchanges on the
+      list as often as one likes? An *exchange* $(a\,b)$ exchanges the points $a$ and $b$ and leaves all others.
+    options:
+    - $(1\,2), (1\,3), (1\,4), (1\,5)$
+    - $(1\,2), (2\,3), (1\,3), (4\,5)$
+    - $(1\,3), (3\,5), (2\,5), (2\,4)$
+    - $(1\,2), (3\,4), (4\,5), (2\,3)$
+    - $(1\,2), (2\,3), (3\,4), (1\,4)$
+    answer:
+    - 0
+    - 2
+    - 3
+    explanation: Draw a line for each exchange. In the first, the third and the fourth case one can go from every point
+      to every other. In the second the points $4$ and $5$ are cut off from the others. In the last one no line leads to
+      $5$. Both have four exchanges, but a closed way wastes one.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/FiveChairs.lean
+      declaration: Arche.Drills.Items.FiveChairs.which_lists_suffice
+      scope: Every permutation can be made from the three keyed lists and not from the other two. For every finite set of
+        points and every set of exchanges, all permutations can be made exactly when the drawing leads from every point
+        to every other. The points that are cut off are those named in the explanation, and in each of the two short lists
+        one exchange can be left out without loss.
+  - id: dev.grp.permutations.transposition-graph.five-chairs/sets-of-three
+    marks: {purpose: connected-drawing, capability: apply, about: [grp.permutations.transposition-graph], needs: [], world: S4,
+      load: 2, belief: Any three exchanges of four points are enough.}
+    form: numbers
+    question: There are six exchanges of two among four points. In how many ways can one choose three of them, so that every
+      permutation of the four points can be made from the three?
+    answer: 16
+    explanation: There are $\tfrac{6 \cdot 5 \cdot 4}{3 \cdot 2 \cdot 1} = 20$ ways to choose three lines among the six.
+      Three lines connect the four points unless they form a triangle, which leaves one point alone. There are $4$ triangles,
+      one for each point that is left alone. So there are $20 - 4 = 16$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/FiveChairs.lean
+      declaration: Arche.Drills.Items.FiveChairs.sets_of_three
+      scope: There are 6 exchanges, 20 sets of three, and 16 of them give every permutation. The other 4 are exactly the
+        triangles, and for each point there is exactly one that leaves it alone.
+- name: table
+  title: Which exchanges are good?
+  show: 3
+  place: before "Rounds of three"
+  note: '*Steps from one chair to the other.* Ask whether steps of this length meet all chairs. If they do not, look for
+    the pattern that is kept.'
+  items:
+  - id: dev.grp.permutations.transposition-graph.five-chairs/six-chairs
+    marks: {purpose: greatest-common-divisor-decides, capability: apply, about: [grp.permutations.transposition-and-n-cycle],
+      needs: [], world: a round table, load: 2, belief: One exchange and one round always reach everything.}
+    form: choice
+    many: true
+    question: 'Six chairs with the numbers $1$ to $6$ stand round a table, with a person on each. Two moves are allowed:
+      all move on by one chair, or the persons on the chairs $1$ and $b$ exchange. For which $b$ can every one of the $720$
+      seatings be reached?'
+    options:
+    - $2$
+    - $3$
+    - $4$
+    - $5$
+    - $6$
+    answer:
+    - 0
+    - 4
+    explanation: $b - 1$ and $6$ must have no common divisor except $1$. For $b = 2, 3, 4, 5, 6$ the differences are $1,
+      2, 3, 4, 5$, and only $1$ and $5$ are good. The chairs $1$ and $6$ are neighbours too. For $b = 4$ whoever sits opposite
+      somebody stays opposite, and for $b = 3$ and $5$ two persons an even number of chairs apart stay so.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/FiveChairs.lean
+      declaration: Arche.Drills.Items.FiveChairs.six_chairs
+      scope: For any six persons in any first seating there are 720 seatings, and all can be reached from it exactly when
+        $b - 1$ and $6$ have no common divisor except $1$, which decides each option. For $b = 4$ persons who sit opposite
+        each other stay so, and for $b = 3$ and $5$ two persons an even number of chairs apart stay so.
+  - id: dev.grp.permutations.transposition-graph.five-chairs/a-proof-that-shows-too-much
+    marks: {purpose: renaming-both, capability: explain, about: [grp.permutations.false-any-transposition-with-an-n-cycle,
+        grp.permutations.eg-generators-square], needs: [], world: S4, load: 2, belief: Any exchange with any cycle through
+        all points gives everything.}
+    form: fault
+    question: Somebody wants to show that every permutation of the points $1, 2, 3, 4$ can be made from $s = (1\,3)$ and
+      $r = (1\,2\,3\,4)$. Which is the first line that is wrong?
+    lines:
+    - Let $f = (2\,3)$. Then $f s f^{-1} = (1\,2)$.
+    - And $f r f^{-1}$ is a cycle through all four points.
+    - If $f s f^{-1}$ and $f r f^{-1}$ give all permutations, then $s$ and $r$ do too.
+    - The exchange $(1\,2)$ and any cycle through all four points give all permutations.
+    - So $s$ and $r$ give all permutations.
+    answer: 3
+    explanation: With four points, the exchange must be of two points that are neighbours on the cycle. After the renaming,
+      the cycle is $(1\,3\,2\,4)$, and on it $1$ and $2$ are not neighbours. From $s$ and $r$ only $8$ permutations can
+      be made, the symmetries of a square with the corners $1, 2, 3, 4$ in this order.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/FiveChairs.lean
+      declaration: Arche.Drills.Items.FiveChairs.a_proof_that_shows_too_much
+      scope: 'The first three lines are true, the third for all permutations of any finite set. The fourth is refuted by
+        the cycle $(1\,3\,2\,4)$, and the conclusion is false: exactly 8 permutations can be made, those that send neighbouring
+        corners of the square to neighbouring corners. For four points, an exchange and a cycle through all points give
+        everything exactly when the two points are neighbours on the cycle. That the fourth is the first faulty line is
+        read off from this.'
+  - id: dev.grp.permutations.transposition-graph.five-chairs/cannot-choose-badly
+    marks: {purpose: prime-number-of-points, capability: apply, about: [grp.permutations.transposition-and-n-cycle], needs: [],
+      world: a round table, load: 2, belief: It is enough that $n$ is odd.}
+    form: choice
+    many: true
+    question: Around a table stand $n$ chairs with the numbers $1$ to $n$, with a person on each. All may move on by one
+      chair, and the persons on two chosen chairs $a$ and $b$ may exchange. For which $n$ can all seatings be reached, *whichever*
+      two chairs are chosen?
+    options:
+    - $3$
+    - $4$
+    - $5$
+    - $6$
+    - $7$
+    - $9$
+    answer:
+    - 0
+    - 2
+    - 4
+    explanation: Let $a < b$. The difference $b - a$ can be each number from $1$ to $n - 1$. Each of these must have no
+      common divisor with $n$ except $1$. For $n \ge 2$ this is so exactly when $n$ is a prime number. For $n = 4$, $6$
+      and $9$ one can choose two chairs whose numbers differ by $2$, $2$ and $3$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/FiveChairs.lean
+      declaration: Arche.Drills.Items.FiveChairs.cannot_choose_badly
+      scope: For every $n \ge 2$ and every first seating, all seatings can be reached whichever two chairs are chosen exactly
+        when $n$ is prime, which decides each option. For two given chairs it holds exactly when their difference and $n$
+        have no common divisor except $1$. The bad choices for 4, 6 and 9 are those of the explanation.
+- name: threes
+  title: Rounds of three
+  show: 2
+  place: after "So the sign is the only thing"
+  note: '*Follow the points, and count.* Two products can look alike and differ. Take each point in turn, and let the factor
+    on the right act first.'
+  items:
+  - id: dev.grp.permutations.transposition-graph.five-chairs/two-exchanges-as-rounds
+    marks: {purpose: products-of-three-cycles, capability: apply, about: [grp.permutations.an-generated-by-3-cycles], needs: [],
+      world: S4, load: 2, belief: There is only one way to write a permutation as a product of cycles of length three.}
+    form: choice
+    many: true
+    question: Which of these products are equal to $(1\,2)(3\,4)$? (In a product the factor on the right acts first.)
+    options:
+    - $(1\,3\,2)(1\,3\,4)$
+    - $(1\,2\,3)(2\,3\,4)$
+    - $(1\,2\,3)(1\,2\,4)$
+    - $(1\,2\,3)(1\,3\,4)$
+    - $(1\,4\,2)(1\,4\,3)$
+    answer:
+    - 0
+    - 1
+    - 4
+    explanation: Follow the points. $(1\,2)(3\,4)$ exchanges $1$ and $2$, and also $3$ and $4$. The first, the second and
+      the last product do this too. The third sends $1$ to $3$, and the fourth leaves $1$ in its place.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/FiveChairs.lean
+      declaration: Arche.Drills.Items.FiveChairs.two_exchanges_as_rounds
+      scope: The first, the second and the fifth product are equal to $(1\,2)(3\,4)$, and the other two are not. The images
+        of the points that the explanation names are proved as well.
+  - id: dev.grp.permutations.transposition-graph.five-chairs/one-odd-more
+    marks: {purpose: above-the-even-ones, capability: explain, about: [grp.permutations.an-generated-by-3-cycles, grp.permutations.alternating-group],
+      needs: [], world: Sn, load: 2, belief: It depends on the shape of the odd permutation.}
+    form: choice
+    question: Let $n \ge 3$. A group $H$ of permutations of $n$ points contains all cycles of length $3$, and also a permutation
+      that is odd, that is, a product of an odd number of exchanges of two points. What is $H$?
+    options:
+    - It consists of the even permutations and this one odd permutation.
+    - It consists of all permutations.
+    - It depends on which odd permutation it contains.
+    answer: 1
+    explanation: The cycles of length $3$ give all even permutations. Let $\tau$ be an odd permutation in $H$, and $\sigma$
+      any odd permutation. Then $\sigma\tau^{-1}$ is even, so it is in $H$, and so is $\sigma = (\sigma\tau^{-1})\tau$.
+      So $H$ contains the odd permutations too.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/FiveChairs.lean
+      declaration: Arche.Drills.Items.FiveChairs.one_odd_more
+      scope: 'For every finite set with at least three points, a group of permutations that contains all cycles of length
+        3 and an odd permutation contains all permutations. So the other two options are wrong: it is more than the even
+        ones and one odd one, and two such groups are equal. Each step of the explanation is proved, and there is an odd
+        permutation on every such set.'

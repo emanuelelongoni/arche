@@ -213,3 +213,57 @@ if reading("dev.grp.permutations.sign.twenty-five-exchanges"):
                 f.text(x0 + c * s + s / 2, y0 + r * s + s / 2 + 5, str(tiles[i]))
         for k in range(5):
             f.line(x0, y0 + k * s, x0 + 4 * s, y0 + k * s, "h"); f.line(x0 + k * s, y0, x0 + k * s, y0 + 4 * s, "h")
+
+
+def both(f, p, q, bend=0.0, k="l"):
+    """Two things that exchange: an arrow in each direction."""
+    f.arrow(*p, *q, bend, k=k); f.arrow(*q, *p, -bend if bend else 0, k=k)
+
+
+if reading("dev.grp.permutations.transposition-graph.five-chairs"):
+    with Fig("table", 142) as f:
+        for cx, name in ((58, "exchange"), (198, "on")):
+            pts = [place(i, 5, cx, 74, 38) for i in range(5)]
+            if name == "on":
+                for i in range(5):
+                    f.arrow(*pts[i], *pts[(i + 1) % 5], -16)
+            else:
+                both(f, pts[0], pts[1], -10)
+            for i in range(5):
+                f.dot(*pts[i], "c" if name == "exchange" and i > 1 else "a")
+                x, y = place(i, 5, cx, 74, 53); f.text(x, y + 5, str(i + 1))
+
+    with Fig("drawing", 116) as f:
+        for x0, lines in ((30, [(0, 1), (1, 2), (1, 3)]), (158, [(0, 1), (1, 2), (0, 2)])):
+            pts = [(x0, 28), (x0 + 68, 28), (x0, 88), (x0 + 68, 88)]
+            for a, b in lines:
+                f.line(*pts[a], *pts[b])
+            for i, p in enumerate(pts):
+                f.dot(*p, "a"); f.text(p[0] + (-13 if i % 2 == 0 else 13), p[1] + 5, str(i + 1))
+
+    with Fig("opposite", 132) as f:
+        for cx, people in ((56, "ABCD"), (194, "DABC")):
+            pts = [place(i, 4, cx, 66, 38) for i in range(4)]
+            for a, b in ((0, 2), (1, 3)):
+                f.line(*pts[a], *pts[b], "l" if "A" in (people[a], people[b]) else "h")
+            for i in range(4):
+                f.dot(*pts[i], "a" if people[i] in "AC" else "c")
+                x, y = place(i, 4, cx, 66, 52); f.text(x, y + 5, f"_{people[i]}_")
+
+    with Fig("star", 136) as f:
+        for cx, n in ((56, 5), (188, 4)):
+            pts = [place(i, n, cx, 72, 40) for i in range(n)]
+            i, seen = 0, set()
+            while i not in seen:
+                seen.add(i); f.arrow(*pts[i], *pts[(i + 2) % n], -9 if n == 4 else 0); i = (i + 2) % n
+            for j in range(n):
+                f.dot(*pts[j], "a" if j in seen else "c")
+                x, y = place(j, n, cx, 72, 54); f.text(x, y + 5, str(j + 1))
+
+    with Fig("tree", 104) as f:
+        pts = [(48, 24), (48, 82), (100, 53), (156, 53), (208, 24), (208, 82)]
+        for a, b in ((0, 2), (1, 2), (2, 3), (3, 4), (3, 5)):
+            f.line(*pts[a], *pts[b])
+        for i, p in enumerate(pts):
+            f.dot(*p, "a")
+            f.text(p[0] + (-14 if p[0] < 60 else 14 if p[0] > 200 else 0), p[1] + (5 if p[0] < 60 or p[0] > 200 else -11), str(i + 1))

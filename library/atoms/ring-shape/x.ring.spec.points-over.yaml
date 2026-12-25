@@ -1,0 +1,27 @@
+id: x.ring.spec.points-over
+kind: problem
+cluster: ring-shape
+status: draft
+title: How many points over each number?
+gist: Find the points over each prime of the integers for one ring, meet a smaller bijection that tears the space
+  apart, and say when the image comes near every point.
+body: |-
+  (a) Let $S=\mathbb Z[X]/(6X)$ and consider the map $\mathbb Z\to S$. Show that there is exactly one point of $\operatorname{Spec}S$ over $(0)$ and over each prime number other than $2$ and $3$. Show that there is more than one over $2$ and over $3$.
+
+  (b) Let $R$ be the ring of the rational numbers with a denominator that is not divisible by $5$, and let $\varphi:R\to\mathbb Q\times\mathbb Z/5$ send $r$ to $r$ and its remainder modulo $5$. Show that $\varphi^*$ is a bijection of the points and not a homeomorphism.
+
+  (c) Let $\varphi:R\to S$ be a homomorphism of commutative rings. Show that every nonempty open set of $\operatorname{Spec}R$ contains a point of the image of $\varphi^*$ if and only if each element of $\ker\varphi$ is nilpotent.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: ring.spec.map
+  capability: apply
+  reason: Closed subsets and closures of images are read from kernels.
+- atom: ring.spec.fibre
+  capability: apply
+  reason: The points over a prime are the primes of a ring.
+cue: named
+difficulty:
+- coordination

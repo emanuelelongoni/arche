@@ -1,0 +1,55 @@
+id: x.ring.spec.points-over.solution
+kind: solution
+cluster: ring-shape
+status: draft
+title: One ring for each point
+gist: Over most primes the variable has to be zero, over two of them it is free, and the image comes near every
+  point if the kernel lies in all primes.
+body: |-
+  *The argument*
+
+  *Step 1.* We begin with (a). By part (b) of [[ring.spec.fibre]] the points over a prime number $p$ are those of $S/pS=\mathbb F_p[X]/(6X)$. If $p$ does not divide $6$, this ring is $\mathbb F_p[X]/(X)\cong\mathbb F_p$, which has one prime ideal. By part (a) there the points over $(0)$ are those of $\mathbb Q[X]/(6X)\cong\mathbb Q$. This is again one.
+
+  *Step 2.* For $p=2$ and $p=3$ we have $6X=0$ in $\mathbb F_p[X]$. So the ring is $\mathbb F_p[X]$. It has the two prime ideals $(0)$ and $(X)$, and others.
+
+  *Step 3.* We solve (b). The prime ideals of $R$ are $(0)$ and $(5)$ by [[ring.spec.eg-integers]]. A prime ideal of $\mathbb Q\times\mathbb Z/5$ contains $(1,0)$ or $(0,1)$, because their product is $0$, and not both. So the prime ideals are $0\times\mathbb Z/5$ and $\mathbb Q\times0$. Their inverse images are $(0)$ and $(5)$. So $\varphi^*$ is a bijection.
+
+  *Step 4.* In the space of $\mathbb Q\times\mathbb Z/5$ both points are closed, since both prime ideals are maximal. In $\operatorname{Spec}R$ the point $(0)$ is not closed. So $\varphi^*$ is no homeomorphism.
+
+  *Step 5.* We solve (c). Every nonempty open set contains a point of the image exactly if the closure of the image is $\operatorname{Spec}R$. By part (d) of [[ring.spec.map]] this closure is $V(\ker\varphi)$. It is the whole space exactly if every prime ideal contains $\ker\varphi$. By [[ring.spec.powers]] and [[ring.spec.radical]] this means that all elements of $\ker\varphi$ are nilpotent. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+solves: x.ring.spec.points-over
+requires:
+- atom: ring.spec.powers
+  capability: apply
+  reason: A nilpotent element lies in every prime ideal.
+- atom: ring.spec.radical
+  capability: apply
+  reason: An element of every prime ideal is nilpotent.
+- atom: ring.spec.eg-integers
+  capability: apply
+  reason: The primes of the ring in part (b) are found there.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: We begin with (a).
+  title: One point
+- id: s2
+  output: For $p=2$ and $p=3$ we have $6X=0$ in $\mathbb F_p[X]$.
+  title: More than one point
+- id: s3
+  output: We solve (b).
+  title: A bijection
+- id: s4
+  output: In the space of $\mathbb Q\times\mathbb Z/5$ both points are closed, since both prime ideals are maximal.
+  title: No homeomorphism
+  after:
+  - s3
+- id: s5
+  output: We solve (c).
+  title: The image comes near every point

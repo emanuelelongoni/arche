@@ -1,0 +1,48 @@
+id: ring.spec.cover.proof
+kind: proof
+cluster: ring-shape
+status: draft
+title: A proper ideal has a point
+gist: If the elements generate a proper ideal, then a maximal ideal above it is a common zero.
+body: |-
+  *The argument*
+
+  *Step 1.* Let $\sum_{i\in J}r_if_i=1$. A prime ideal that contained all $f_i$ would contain $1$. So each prime ideal misses some $f_i$, and the sets $D(f_i)$ cover the space.
+
+  *Step 2.* Let $K$ be the ideal of all finite sums $\sum r_if_i$. If $1\notin K$, then $K$ is proper. By [[ring.maximal.above]] it lies in a maximal ideal, which is prime by [[ring.spec.maximal]]. This point lies in no $D(f_i)$. So if the $D(f_i)$ cover the space, then $1\in K$.
+
+  *Step 3.* For an ideal that lies in no prime ideal apply Step 2 to the family of all its elements. Then $1$ lies in it.
+
+  *Step 4.* The sum in the example gives the cover by Step 1. The numbers $36$ and $100$ are both $0$ at $(2)$, the numbers $36$ and $225$ at $(3)$, and $100$ and $225$ at $(5)$. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: ring.spec.cover
+requires:
+- atom: ring.maximal.above
+  capability: apply
+  reason: Every proper ideal lies in a maximal ideal.
+- atom: ring.spec.maximal
+  capability: apply
+  reason: A maximal ideal is prime.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Let $\sum_{i\in J}r_if_i=1$.
+  title: From the sum to the cover
+- id: s2
+  output: Let $K$ be the ideal of all finite sums $\sum r_if_i$.
+  title: From the cover to the sum
+- id: s3
+  output: For an ideal that lies in no prime ideal apply Step 2 to the family of all its elements.
+  title: Ideals
+  after:
+  - s2
+- id: s4
+  output: The sum in the example gives the cover by Step 1.
+  title: The example
+  after:
+  - s1

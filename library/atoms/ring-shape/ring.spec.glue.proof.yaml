@@ -7,7 +7,7 @@ gist: Choose common denominators, write one as a combination of them, and use th
 body: |-
   *The argument*
 
-  *Step 1.* Let $g_i=f_i^{K}$ with a number $K\ge1$. A prime ideal contains $g_i$ exactly if it contains $f_i$. So no prime ideal contains all $g_i$, and by [[ring.spec.closed]] there are $c_i\in R$ with $\sum_ic_ig_i=1$.
+  *Step 1.* Let $g_i=f_i^{K}$ with a number $K\ge1$. By [[ring.spec.powers]] a prime ideal contains $g_i$ exactly if it contains $f_i$. So no prime ideal contains all $g_i$, and by [[ring.spec.cover]] there are $c_i\in R$ with $\sum_ic_ig_i=1$.
 
   *Step 2.* We may write $s_i=\frac{b_i}{g_i}$ with $g_i=f_i^K$ such that $b_ig_j=b_jg_i$ for all $i,j$. First write $s_i=\frac{a_i}{f_i^N}$ with one exponent $N\ge1$ for all $i$. That $s_i$ and $s_j$ agree in $R_{f_if_j}$ means that $(f_if_j)^M(a_if_j^N-a_jf_i^N)=0$ for some $M$, by [[ring.localisation.relation]]. There are finitely many pairs, so one $M$ serves all. Put $K=N+M$ and $b_i=a_if_i^M$. Then $s_i=\frac{b_i}{f_i^K}$ and
   $$b_ig_j-b_jg_i=(f_if_j)^M(a_if_j^N-a_jf_i^N)=0 .$$
@@ -26,9 +26,12 @@ requires:
 - atom: ring.localisation.relation
   capability: apply
   reason: Two fractions are equal if the cross products agree after multiplication by a denominator.
-- atom: ring.spec.closed
+- atom: ring.spec.cover
   capability: apply
-  reason: Elements without a common zero generate the whole ring.
+  reason: Elements without a common zero have a combination equal to one.
+- atom: ring.spec.powers
+  capability: apply
+  reason: A prime ideal that contains a power of an element contains the element.
 parts:
 - id: argument
   title: The argument

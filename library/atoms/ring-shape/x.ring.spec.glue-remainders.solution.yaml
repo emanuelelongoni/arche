@@ -2,40 +2,52 @@ id: x.ring.spec.glue-remainders.solution
 kind: solution
 cluster: ring-shape
 status: draft
-title: One as a sum, and nothing to compare
-gist: Three powers without a common prime divisor have a combination equal to one, and modulo 6 the overlap is empty.
+title: First the powers, then the sum
+gist: One is a combination of high powers of the denominators, and before it is used on the numerators the fractions
+  have to be rewritten.
 body: |-
   *The argument*
 
-  *Step 1.* We begin with (a). No prime number divides all of $6^{10},10^{10},15^{10}$. So there are integers $u,v,w$ with $u6^{10}+v10^{10}+w15^{10}=1$, and $r=u(6^{10}r)+v(10^{10}r)+w(15^{10}r)$ is an integer.
+  *Step 1.* We solve (a). In the expansion of $1=(X+(1-X))^9$ each term contains $X^5$ or $(1-X)^5$. So $1=uX^5+v(1-X)^5$ with the polynomials
+  $$u=\sum_{k=5}^{9}\binom9kX^{k-5}(1-X)^{9-k},\qquad v=\sum_{k=0}^{4}\binom9kX^k(1-X)^{4-k}.$$
+  Hence $r=u\cdot X^5r+v\cdot(1-X)^5r$ is a polynomial.
 
-  *Step 2.* No condition is superfluous. The number $\frac12$ satisfies the first two, $\frac13$ the first and the third, and $\frac15$ the last two, but none of them is an integer.
+  *Step 2.* We solve (b). If $2$ becomes invertible in $\mathbb Z/6$, then $3=0$ because $2\cdot3=0$, and in $\mathbb Z/3$ the number $2$ is invertible. So the first ring is $\mathbb Z/3$. In the same way the second is $\mathbb Z/2$. On the overlap $6=0$ would be invertible, so the ring there is the zero ring, and any two elements agree in it. Every prime ideal of $\mathbb Z/6$ misses $2$ or $3$. So the theorem says that for each remainder modulo $3$ and each remainder modulo $2$ there is exactly one class modulo $6$ with these remainders. This is the Chinese remainder theorem for the moduli $3$ and $2$.
 
-  *Step 3.* We solve (b). In $\mathbb Z/6$ the powers of $2$ are $1,2,4$. If $2$ becomes invertible, then $3=0$ because $2\cdot3=0$, and in $\mathbb Z/3$ the number $2$ is invertible. So the first ring is $\mathbb Z/3$. In the same way the second is $\mathbb Z/2$. On the overlap $6=0$ would be invertible, so the ring there is the zero ring, and any two elements agree in it. Every prime ideal of $\mathbb Z/6$ misses $2$ or $3$. So the theorem says that for each remainder modulo $3$ and each remainder modulo $2$ there is exactly one class modulo $6$ with these remainders. This is the Chinese remainder theorem.
+  *Step 3.* We begin with (c). By [[ring.localisation.relation]] the fractions $\frac X2$ and $\frac03$ are equal in $R_6$ if some power of $6$ kills $3\cdot X-2\cdot0=3X$. Since $6X=0$, the factor $6$ does.
 
-  *Step 4.* We solve (c). If $n$ is $1$ at all odd prime numbers, then $n-1$ is divisible by all of them, so $n=1$. But $1$ is not $0$ at $2$. For finitely many primes [[grp.products.crt-congruences]] gives such an integer. $\blacksquare$
+  *Step 4.* The element $-X$ is not $0$ in $R_3$. This would mean that $3^kX$ is a multiple of $6X$ in $\mathbb Z[X]$ for some $k\ge0$, but $3^k$ is odd. So $-X$ does not belong to $\frac03$.
+
+  *Step 5.* We rewrite the fractions as $\frac{2X}4$ and $\frac09$. Now $9\cdot2X-4\cdot0=18X=0$ without a further factor. From $1=(-2)\cdot4+1\cdot9$ we get $s=(-2)\cdot2X+1\cdot0=-4X=2X$. Indeed $3s=6X=0$, so $s=0$ in $R_3$. Moreover $2(2s-X)=6X=0$, so $s=\frac X2$ in $R_2$. By [[ring.spec.glue]] $s$ is the only such element. $\blacksquare$
 source:
   path: docs/commissions/next-designs/README.md
   original: true
 references: []
 solves: x.ring.spec.glue-remainders
 requires:
-- atom: grp.products.crt-congruences
+- atom: ring.localisation.relation
   capability: apply
-  reason: An integer with given remainders modulo coprime numbers exists.
+  reason: Fractions are compared after multiplication by a denominator.
 parts:
 - id: argument
   title: The argument
 steps:
 - id: s1
-  output: We begin with (a).
-  title: The three powers
+  output: We solve (a).
+  title: Two powers
 - id: s2
-  output: No condition is superfluous.
-  title: No condition is superfluous
-- id: s3
   output: We solve (b).
   title: Fractions modulo 6
+- id: s3
+  output: We begin with (c).
+  title: The two fractions agree
 - id: s4
-  output: We solve (c).
-  title: Values at all primes
+  output: The element $-X$ is not $0$ in $R_3$.
+  title: The first attempt
+  after:
+  - s3
+- id: s5
+  output: We rewrite the fractions as $\frac{2X}4$ and $\frac09$.
+  title: The element
+  after:
+  - s3

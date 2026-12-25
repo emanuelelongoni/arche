@@ -8,7 +8,7 @@ gist: The two polynomials generate an ideal that contains an integer other than 
 body: |-
   *The argument*
 
-  *Step 1.* We prove (a). The map $h\mapsto h(a)$ from $\mathbb Z[X]$ to $\mathbb Z$ is onto, and its kernel is the ideal $(X-a)$. By [[ring.quotient.ideals]] the prime ideals that contain $X-a$ are the inverse images of the prime ideals of $\mathbb Z$. These are $(X-a)$, from $(0)$, and $(p,X-a)$, from $(p)$. The polynomial $f$ lies in the inverse image of an ideal exactly if $f(a)$ lies in the ideal. If $f(a)\ne0$, this excludes $(0)$ and leaves the $p$ that divide $f(a)$. If $f(a)=0$, it always holds.
+  *Step 1.* We prove (a). The map $h\mapsto h(a)$ from $\mathbb Z[X]$ to $\mathbb Z$ is onto, and its kernel is the ideal $(X-a)$. By part (b) of [[ring.spec.map]] the prime ideals that contain $X-a$ are the inverse images of the prime ideals of $\mathbb Z$. These are $(X-a)$, from $(0)$, and $(p,X-a)$, from $(p)$. The polynomial $f$ lies in the inverse image of an ideal exactly if $f(a)$ lies in the ideal. If $f(a)\ne0$, this excludes $(0)$ and leaves the $p$ that divide $f(a)$. If $f(a)=0$, it always holds.
 
   *Step 2.* We begin with (b). If $f=0$, then $g$ is a common divisor, so $g=\pm1$ and no prime ideal contains $g$. The same holds for $g=0$. Let both be different from $0$. They have no common divisor of positive degree in $\mathbb Q[X]$. Otherwise, by [[ring.content.descend]], some polynomial of positive degree in $\mathbb Z[X]$ would divide both. By [[ring.poly.bezout]] there are $u,v\in\mathbb Q[X]$ with $uf+vg=1$. Multiplying by a common denominator $m\ge1$ of all coefficients we get $U,V\in\mathbb Z[X]$ with $Uf+Vg=m$.
 
@@ -22,9 +22,9 @@ requires:
 - atom: ring.primary.eg-integer-polynomials
   capability: apply
   reason: Over a prime number p lie the primes of the polynomials with coefficients modulo p.
-- atom: ring.quotient.ideals
+- atom: ring.spec.map
   capability: apply
-  reason: Ideals that contain a kernel are the ideals of the quotient.
+  reason: The primes that contain a kernel are the primes of the quotient.
 - atom: ring.poly.bezout
   capability: apply
   reason: Polynomials over a field without a common factor have a combination equal to one.

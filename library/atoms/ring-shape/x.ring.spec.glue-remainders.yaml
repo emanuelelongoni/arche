@@ -2,15 +2,17 @@ id: x.ring.spec.glue-remainders
 kind: problem
 cluster: ring-shape
 status: draft
-title: Two gluings
-gist: Use a sum that equals one for a rational number with three known multiples, and for the remainders modulo
-  6.
+title: Three gluings
+gist: Glue a rational function that is a polynomial after two multiplications, two remainders, and two fractions
+  for which the first attempt fails.
 body: |-
-  (a) Let $r$ be a rational number and let $6^{10}r$, $10^{10}r$ and $15^{10}r$ be integers. Show that $r$ is an integer. Is one of the three conditions superfluous?
+  (a) Let $K$ be a field and let $r$ be a rational function in $X$ over $K$ such that $X^5r$ and $(1-X)^5r$ are polynomials. Show that $r$ is a polynomial. Write $r$ as a combination of the two given polynomials.
 
   (b) In the ring $\mathbb Z/6$ describe the rings of fractions with the powers of $2$ and with the powers of $3$ as denominators. What does [[ring.spec.glue]] say for $f_1=2$ and $f_2=3$?
 
-  (c) Why is it impossible to find an integer that is $1$ at every odd prime number and $0$ at $2$, although one can prescribe its values at any finite number of primes?
+  (c) Let $R=\mathbb Z[X]/(6X)$. The fraction $\frac X2$ is given on $D(2)$ and the fraction $\frac03$ on $D(3)$. Show that they agree on $D(6)$. Somebody uses $1=(-1)\cdot2+1\cdot3$ and glues them to $(-1)\cdot X+1\cdot0=-X$. Show that this is wrong. Find the element that belongs to the two fractions.
+
+  *Hint for (a).* Expand $(X+(1-X))^9$.
 
   *Hint for (b).* Where is $6$ invertible?
 source:

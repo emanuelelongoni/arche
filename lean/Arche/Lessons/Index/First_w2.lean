@@ -23,6 +23,17 @@ import Arche.Lessons.First.W2Laws.Rank
 import Arche.Lessons.First.W2Laws.Reading
 import Arche.Lessons.First.W2Laws.Values
 import Arche.Lessons.First.W2Laws.WhichClasses
+import Arche.Lessons.First.W2Sequences.Clocks
+import Arche.Lessons.First.W2Sequences.Coprime
+import Arche.Lessons.First.W2Sequences.Ends
+import Arche.Lessons.First.W2Sequences.Graph
+import Arche.Lessons.First.W2Sequences.Ladder
+import Arche.Lessons.First.W2Sequences.Missing
+import Arche.Lessons.First.W2Sequences.Networks
+import Arche.Lessons.First.W2Sequences.Sections
+import Arche.Lessons.First.W2Sequences.Short
+import Arche.Lessons.First.W2Sequences.ShortFive
+import Arche.Lessons.First.W2Sequences.Splice
 import Arche.Lessons.First.W2Structures.Basic
 import Arche.Lessons.First.W2Structures.Clock
 import Arche.Lessons.First.W2Structures.Cycle

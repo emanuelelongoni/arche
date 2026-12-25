@@ -9,6 +9,7 @@ treatises:
       - id: structures
       - id: laws
       - id: two-orders
+      - id: sequences
   - id: homological
     title: Exactness and its failure
     about: What a construction loses, and how to keep account of it.
@@ -17,7 +18,7 @@ treatises:
         question: What is lost when an exact sequence passes through a construction?
         readings:
           - id: what-exact-sequence-say
-            question: What does an exact sequence say?
+            question: What do maps and tensor products keep of an exact sequence?
             role: spine
             atoms:
               - mod.exact.euler
@@ -467,6 +468,24 @@ treatises:
             atoms:
               - logic.models.stone
               - logic.models.boolean-ultrafilter
+          - id: are-proofs-calculations
+            question: Is a proof with "and", "or" and "not" a calculation in an algebra?
+            role: bridge
+            joins:
+              - laws
+              - truth
+            atoms:
+              - logic.models.propositional
+              - logic.models.completeness
+              - logic.models.boolean-ultrafilter
+              - logic.models.stone
+              - alg.laws.derivation
+              - alg.laws.boolean-operations
+              - alg.structures.distributive
+            missing:
+              - kind: statement
+                what: 'The Lindenbaum–Tarski algebra: the propositional formulas up to provable equivalence form the free Boolean algebra on the variables, and a formula is provable exactly if it equals 1 there'
+                why: 'The bridge is on this theorem. Completeness then says that the algebra with two elements satisfies no law that is not derivable.'
           - id: which-lattices-have-dimension
             question: Which lattices have a dimension?
             role: tangent

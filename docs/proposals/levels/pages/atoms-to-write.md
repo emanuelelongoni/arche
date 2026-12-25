@@ -4,6 +4,7 @@
 
 96 atoms that the proposed readings need and the library does not hold: 68 statement, 14 definition, 4 example, 6 proof, 1 construction, 1 refuted-claim, 2 comparison.
 89 atoms that the proposed readings need and the library does not hold: 65 statement, 12 definition, 1 example, 7 proof, 1 construction, 2 comparison, 1 explanation.
+90 atoms that the proposed readings need and the library does not hold: 66 statement, 12 definition, 1 example, 7 proof, 1 construction, 2 comparison, 1 explanation.
 
 They are grouped by the iteration that needs them first. Nobody has checked the wording but its author: check each statement before an atom is written from it.
 
@@ -59,6 +60,7 @@ They are grouped by the iteration that needs them first. Nobody has checked the 
 
 81 atoms.
 78 atoms.
+79 atoms.
 
 ### Groups
 
@@ -99,6 +101,12 @@ They are grouped by the iteration that needs them first. Nobody has checked the 
 | statement | The principal series and cuspidal pattern for $\mathrm{GL}_n(\mathbb{F}_q)$: every irreducible lies in the induction of a cuspidal of a Levi subgroup | Which do not? | Says what of the $2\times2$ case is general. |
 | definition | Blocks of a group algebra and the defect group | How do the modules fall into blocks? | The last step of the inquiry: how the modules are linked. |
 | statement | Brauer's first main theorem | How do the modules fall into blocks? | What the defect groups are for. |
+
+### Algebras
+
+| Kind | What | For | Why |
+|---|---|---|---|
+| statement | The Lindenbaum–Tarski algebra: the propositional formulas up to provable equivalence form the free Boolean algebra on the variables, and a formula is provable exactly if it equals 1 there | Is a proof with "and", "or" and "not" a calculation in an algebra? | The bridge is on this theorem. Completeness then says that the algebra with two elements satisfies no law that is not derivable. |
 
 ### Category theory
 

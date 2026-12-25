@@ -186,3 +186,33 @@ with Fig("ring", 124) as f:
     f.line(66, 62, 112, 62); f.text(88, 56, "_r_")
     f.path("M138 58h108l-6 8h-96z", "wash"); f.path("M144 66h96", "l")
     f.text(192, 86, "2π_r_"); f.text(192, 50, "2π(_r_ + _h_)")
+
+# A lamp that goes on: the moment of the change belongs to the time before or to the time after.
+with Fig("lamp", 112) as f:
+    for y, first in ((34, False), (86, True)):
+        f.line(14, y, 242, y, "h")
+        f.path(f"M14 {y}H128", "l", THICK); f.path(f"M128 {y}H242", "x", THICK)
+        f.text(66, y - 10, "off", size=13); f.text(190, y - 10, "on", size=13)
+        if not first:
+            f.dot(128, y, "a", 4.4)
+        else:
+            f.path(f"M128 {y}h.01", "x", ' style="stroke-width:9;stroke-linecap:round"')
+
+# Open sets that lead from one point to another.
+with Fig("stepping-stones", 124) as f:
+    stones = ((40, 82, 30), (80, 62, 26), (120, 70, 27), (160, 48, 28), (204, 44, 30))
+    for x, y, r in ((70, 104, 18), (120, 22, 20), (186, 92, 24)):
+        f.raw(f'<circle class="h" cx="{x}" cy="{y}" r="{r}"/>')
+    for x, y, r in stones:
+        f.raw(f'<circle class="wash" cx="{x}" cy="{y}" r="{r}"/>')
+    for x, y, r in stones:
+        f.raw(f'<circle class="l" cx="{x}" cy="{y}" r="{r}"/>')
+    f.dot(32, 88, "a", 3.4); f.dot(214, 40, "a", 3.4)
+    f.text(32, 78, "_x_"); f.text(214, 30, "_y_")
+
+# The curve y = sin(1/x), and the wall that it comes near to.
+with Fig("wall", 116) as f:
+    at = lambda x, y: (20 + 210 * x, 58 - 44 * y)
+    ts = [1.9 + (150 - 1.9) * (i / 4000) for i in range(4001)]
+    curve(f, [at(1.9 / t, math.sin(t)) for t in ts], "l", ' style="stroke-width:.8"')
+    f.path(f"M20 {58 - 44}V{58 + 44}", "x", ' style="stroke-width:3"')

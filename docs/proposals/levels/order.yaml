@@ -2615,9 +2615,9 @@ graphs-first/can-one-walk-along-every:
 graphs-first/how-many-friends-must-one:
   spectral/why-has-symmetric-matrix-orthonormal: comb.graphs.moore uses lin.spectral.real-spectral
 colouring/can-graph-need-many-colours:
+  averages-settle/what-variance-promise: comb.graphs.girth uses prob.finite.markov-chebyshev
   colouring/what-greedy-colours-cost: comb.graphs.girth uses comb.graphs.colouring
   degree/what-combinatorial-coverings-sphere-prove: comb.topological.schrijver uses comb.topological.gale, and 1 more
-  independence/why-may-expectations-always-added: comb.graphs.girth uses prob.finite.markov-chebyshev
 colouring/what-chromatic-polynomial-count:
   graph-means/what-holds-together: comb.graphs.chromatic-polynomial uses comb.graphs.tree
 minors/what-minor:
@@ -2643,6 +2643,7 @@ ramsey/which-patterns-survive-every-colouring:
 chance-exists/what-average-guarantee:
   independence/why-may-expectations-always-added: comb.probabilistic.alteration uses prob.finite.expectation, and 2 more
 chance-exists/what-else-can-chance-made:
+  averages-settle/what-variance-promise: comb.probabilistic.subset-sums uses prob.finite.markov-chebyshev
   independence/why-may-expectations-always-added: comb.probabilistic.crossing uses prob.finite.expectation, and 2 more
   thresholds/how-critical-point-found: comb.probabilistic.janson uses prob.percolation.harris
 designs/what-orthogonal-squares:
@@ -2655,11 +2656,8 @@ games/why-every-impartial-game-heap:
 games/what-invariant-forbid:
   cycles/what-sign: comb.games.fifteen uses grp.permutations.sign
 together-c/what-makes-honesty-pay:
-  independence/why-may-expectations-always-added: comb.cooperation.jury uses prob.finite.markov-chebyshev
+  averages-settle/what-variance-promise: comb.cooperation.jury uses prob.finite.markov-chebyshev
   limit-integral/may-one-integrate-either-order: comb.cooperation.revenue uses ana.measure.fubini
-independence/what-new-information-chance:
-  continuation/what-gamma-function: prob.statistics.bayes uses ana.gamma.beta
-  limit-integral/may-one-integrate-either-order: prob.statistics.bayes uses ana.measure.fubini
 averages-settle/what-variance-promise:
   independence/why-may-expectations-always-added: prob.finite.markov-chebyshev uses prob.finite.expectation
   inequalities-ana/how-product-sums-bounded: prob.finite.second-moment uses ana.ineq.cauchy-schwarz
@@ -2696,7 +2694,6 @@ chains/what-look-like-backwards:
   spectral/why-has-symmetric-matrix-orthonormal: prob.chains.reversible uses lin.spectral.real-spectral
 chains/how-long-take:
   chains/what-look-like-backwards: prob.mixing.conductance uses prob.chains.reversible, and 1 more
-  independence/why-may-expectations-always-added: prob.chains.shuffle uses prob.finite.coupons, and 1 more
 chains/how-can-one-sample-from:
   chains/how-long-take: prob.mixing.hypercube uses prob.mixing.distance, and 1 more
   chains/what-look-like-backwards: prob.mixing.colourings uses lin.positive.detailed-balance, and 1 more
@@ -2746,17 +2743,20 @@ gaussian-vectors/what-moments-count:
   gaussian-vectors/what-characterises: prob.gaussian.wick uses prob.gaussian.vector
   series-memory/what-last-step-tells: prob.gaussian.isserlis-graph uses comb.count.catalan
 concentration/how-single-changes-bounded:
+  averages-settle/what-variance-promise: prob.finite.azuma uses prob.finite.markov-chebyshev, and 1 more
   fair-games/what-martingale: prob.concentration.variance uses prob.martingales.conditional
-  independence/why-may-expectations-always-added: prob.finite.azuma uses prob.finite.markov-chebyshev, and 1 more
+  independence/why-may-expectations-always-added: prob.finite.hoeffding uses prob.finite.expectation
   limit-integral/may-one-integrate-either-order: prob.concentration.differences uses ana.measure.fubini, and 1 more
 concentration/what-special-about-gaussian-case:
   limit-integral/what-three-theorems: prob.gaussian.concentration uses ana.measure.dominated, and 2 more
 concentration/what-large-random-matrix-look:
+  averages-settle/what-variance-promise: prob.concentration.wigner-moments uses prob.finite.markov-chebyshev
   concentration/how-single-changes-bounded: prob.concentration.random-matrix uses prob.concentration.differences
   function-spaces/when-must-sequence-functions-have: prob.concentration.semicircle uses top.compact.stone-weierstrass
-  independence/why-may-expectations-always-added: prob.concentration.wigner-moments uses prob.finite.markov-chebyshev
   limit-integral/how-close-almost-everywhere-everywhere: prob.concentration.wigner-moments uses ana.measure.borel-cantelli
   series-memory/what-last-step-tells: prob.concentration.wigner-moments uses comb.count.catalan
+thresholds/when-random-graph-hold-together:
+  averages-settle/what-variance-promise: prob.graphs.giant uses prob.finite.markov-chebyshev, and 1 more
 thresholds/how-critical-point-found:
   fair-games/when-must-converge: prob.percolation.harris uses prob.limits.martingale
   measure/what-length-for-complicated-set: prob.percolation.harris uses ana.measure.generator
@@ -2776,8 +2776,8 @@ entropy/how-entropy-count:
   entropy/how-uncertainty-measured: prob.finite.shearer uses prob.finite.entropy
   noisy/what-shannon-promise: prob.entropy.permanent uses prob.codes.information
 noisy/what-shannon-promise:
+  averages-settle/what-variance-promise: prob.codes.noisy-channel uses prob.finite.markov-chebyshev
   entropy/how-uncertainty-measured: prob.codes.information uses prob.finite.entropy
-  independence/why-may-expectations-always-added: prob.codes.noisy-channel uses prob.finite.markov-chebyshev
   noisy/what-limits-code: prob.codes.noisy-channel uses prob.codes.ball
 statistics/how-well-can-parameter-estimated:
   limit-integral/what-three-theorems: prob.statistics.cramer-rao uses ana.measure.dominated, and 1 more
@@ -2787,15 +2787,15 @@ statistics/when-evidence-count-against-hypothesis:
   limit-integral/what-three-theorems: prob.statistics.affinity uses ana.measure.monotone
   measure/what-length-for-complicated-set: prob.statistics.neyman-pearson uses ana.measure.continuity
 statistics/what-should-one-believe-after:
+  averages-settle/what-variance-promise: prob.statistics.de-finetti uses prob.finite.markov-chebyshev
   continuation/what-gamma-function: prob.statistics.bayes uses ana.gamma.beta
-  independence/why-may-expectations-always-added: prob.statistics.de-finetti uses prob.finite.markov-chebyshev
   limit-integral/may-one-integrate-either-order: prob.statistics.bayes uses ana.measure.fubini, and 1 more
   limit-integral/what-three-theorems: prob.statistics.de-finetti uses ana.measure.dominated
   statistics/when-evidence-count-against-hypothesis: prob.statistics.bayes-consistent uses prob.statistics.affinity
 statistics/can-three-unrelated-guesses-help:
   limit-integral/may-one-integrate-either-order: prob.statistics.stein-lemma uses ana.measure.fubini, and 1 more
 learning/what-class-finite-dimension-allow:
-  independence/why-may-expectations-always-added: prob.learning.epsilon-net uses prob.finite.markov-chebyshev, and 2 more
+  averages-settle/what-variance-promise: prob.learning.epsilon-net uses prob.finite.markov-chebyshev, and 1 more
   limit-integral/may-one-integrate-either-order: prob.learning.epsilon-net uses ana.measure.fubini, and 1 more
 learning/how-weak-rules-made-strong:
   concentration/how-single-changes-bounded: prob.learning.rademacher uses prob.concentration.differences

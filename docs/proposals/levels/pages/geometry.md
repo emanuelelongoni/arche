@@ -314,7 +314,7 @@ Curvature, seen from outside and from inside.
 4. **What does curvature say about the whole space?** 5 atoms.
    - *Needs, traced:* [What can be lifted?](topology.md#coverings) · [What does carrying a direction round a loop do to it?](#riemannian) · [What do neighbouring geodesics do?](#riemannian) · [When can every two points be joined?](#riemannian)
 5. **What can be heard of a shape?** *(tangent)* 5 atoms.
-   - *Needs, traced:* [What is a weak derivative worth?](analysis.md#distributions) · [When does a weak solution exist?](analysis.md#distributions) · [Why do the coefficients determine the function?](analysis.md#fourier-series) · [How is a function recovered from its transform?](analysis.md#fourier-transform)
+   - *Needs, traced:* [What is a weak derivative worth?](analysis.md#distributions) · [When does a weak solution exist?](analysis.md#distributions) · [Can a function hide from all waves?](analysis.md#fourier-series) · [How is a function recovered from its transform?](analysis.md#fourier-transform)
 
 <a id="hyperbolic"></a>
 
@@ -422,7 +422,7 @@ Lines shrink to segments, and flats become convex sets, of which there are very 
 ### Which shape encloses the most?
 
 1. **Why the circle?** 3 atoms.
-   - *Needs, traced:* [What does smoothness do to coefficients?](analysis.md#fourier-series) · [Why do the coefficients determine the function?](analysis.md#fourier-series) · [What do needles know about length?](#isoperimetric) · [What does a determinant do to volume?](analysis.md#measure)
+   - *Needs, traced:* [What do the shares know about smoothness?](analysis.md#fourier-series) · [Can a function hide from all waves?](analysis.md#fourier-series) · [What do needles know about length?](#isoperimetric) · [What does a determinant do to volume?](analysis.md#measure)
 2. **Why the ball?** 5 atoms.
    - *Needs, traced:* [May one integrate in either order?](analysis.md#limit-integral)
 3. **What do needles know about length?** *(tangent)* 8 atoms.
@@ -479,7 +479,6 @@ Shapes given by polynomials.
 1. **Why is the addition associative?** 3 atoms.
    - *Needs, traced:* [How does one count a meeting point?](#bezout) · [What do many common points force?](#bezout)
 2. **What do doubly periodic functions have to do with it?** *(bridge)* 5 atoms.
-   - *Needs, traced:* [What does a circle know about its inside?](analysis.md#holomorphic)
    - Joins: [Which functions repeat in two directions?](analysis.md#elliptic-functions)
 3. **Which curves can be drawn by a formula?** *(tangent)* 3 atoms.
    - *Needs, traced:* [Can fractions help to factor an integer polynomial?](rings.md#polynomials) · [What does a small field see in a larger one?](fields.md#seen-from-below) · [Is every field between $k$ and $k(t)$ again a field of rational functions?](fields.md#transcendence)
@@ -489,12 +488,13 @@ Shapes given by polynomials.
 ### How many functions have only the poles one allows?
 
 1. **What does one complex coordinate force on a surface?** 4 atoms.
-   - *Needs, traced:* [How rigid is such a function?](analysis.md#holomorphic) · [What does an invertible derivative give?](analysis.md#implicit) · [Why does unique factorisation survive one more variable?](rings.md#polynomials) · [What happens near a hole?](analysis.md#residues)
+   - *Needs, traced:* [How much of such a function decides all of it?](analysis.md#holomorphic) · [What does an invertible derivative give?](analysis.md#implicit) · [Why does unique factorisation survive one more variable?](rings.md#polynomials) · [What happens near a hole?](analysis.md#residues)
 2. **What does counting branch points give?** 5 atoms.
    - *Needs, traced:* [How do coverings match subgroups?](topology.md#coverings) · [What can be lifted?](topology.md#coverings) · [What does one complex coordinate force on a surface?](#riemann-surfaces)
 3. **What corrects the first count of functions with given poles?** 3 atoms.
    - *Needs, traced:* [How do complex coordinates split the holes?](#harmonic-forms) · [What happens near a hole?](analysis.md#residues) · [What does counting branch points give?](#riemann-surfaces) · [What does one complex coordinate force on a surface?](#riemann-surfaces)
 4. **Which points can be the zeros and poles of one function?** 2 atoms.
+   - *Needs, traced:* [Where can such a function be largest?](analysis.md#holomorphic) · [What does an invertible derivative give?](analysis.md#implicit) · [What happens near a hole?](analysis.md#residues) · [What corrects the first count of functions with given poles?](#riemann-surfaces) · [What does counting branch points give?](#riemann-surfaces) · [What does one complex coordinate force on a surface?](#riemann-surfaces)
    - *Needs, traced:* [How do complex coordinates split the holes?](#harmonic-forms) · [How rigid is such a function?](analysis.md#holomorphic) · [What does an invertible derivative give?](analysis.md#implicit) · [What happens near a hole?](analysis.md#residues) · [What corrects the first count of functions with given poles?](#riemann-surfaces) · [What does counting branch points give?](#riemann-surfaces) · [What does one complex coordinate force on a surface?](#riemann-surfaces)
 
 <a id="schemes"></a>

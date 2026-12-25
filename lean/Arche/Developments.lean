@@ -153,6 +153,12 @@ import Arche.Developments.DoubleCosetsCount.Check05
 import Arche.Developments.DoubleCosetsCount.Check06
 import Arche.Developments.DoubleCosetsCount.Check07
 import Arche.Developments.DoubleCosetsCount.Check08
+import Arche.Developments.RootInTheAnswer.Claim1
+import Arche.Developments.RootInTheAnswer.Claim2
+import Arche.Developments.RootInTheAnswer.Claim3
+import Arche.Developments.RootInTheAnswer.Claim4
+import Arche.Developments.RootInTheAnswer.Claim5
+import Arche.Developments.RootInTheAnswer.Claim6
 import Arche.Developments.SameFactor.Claim1
 import Arche.Developments.SameFactor.Claim2
 import Arche.Developments.SameFactor.Claim3

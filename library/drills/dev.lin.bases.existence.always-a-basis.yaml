@@ -1,0 +1,160 @@
+owner: dev.lin.bases.existence.always-a-basis
+piles:
+- name: keep
+  title: Which are new?
+  show: 2
+  place: before "When the list has no end"
+  note: '*Only look to the left.* For each vector ask whether the ones before it reach it. What comes later does not matter
+    yet. A vector that was left out reaches nothing that the others do not.'
+  items:
+  - id: dev.lin.bases.existence.always-a-basis/go-through-a-list
+    marks: {purpose: select-a-basis, capability: apply, about: [lin.bases.finite-selection], needs: [], world: columns,
+      load: 2, belief: The first vector of a list is always kept.}
+    form: choice
+    many: true
+    question: Go through this list of vectors with rational entries from the first to the last. Keep a vector if it is not
+      a combination of the ones before it. Which are kept?
+    options:
+    - $(0, 0, 0)$
+    - $(1, 2, 0)$
+    - $(2, 4, 0)$
+    - $(0, 1, 1)$
+    - $(1, 0, 0)$
+    - $(1, 3, 1)$
+    answer:
+    - 1
+    - 3
+    - 4
+    explanation: The first is the zero vector, which is the empty sum, so it is left out. $(1, 2, 0)$ is new. $(2, 4, 0)$
+      is twice this vector. $(0, 1, 1)$ is not a multiple of $(1, 2, 0)$, so it is new. If $(1, 0, 0) = a(1, 2, 0) + b(0,
+      1, 1)$, then $b = 0$ from the last entry, and then $a = 1$ and $2a = 0$ contradict each other. So it is new. Now three
+      vectors are kept, and $(1, 3, 1)$ is the sum of two of them.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/AlwaysABasis.lean
+      declaration: Arche.Drills.Items.AlwaysABasis.go_through_a_list
+      scope: For the six vectors with rational entries, exactly the second, the fourth and the fifth are not a combination
+        of the ones before them. The reasons of the explanation are proved too, and that the kept vectors reach what the
+        whole list reaches.
+  - id: dev.lin.bases.existence.always-a-basis/other-order
+    marks: {purpose: select-a-basis, capability: explain, about: [lin.bases.finite-selection], needs: [], world: any vector
+        space, load: 1, belief: The needed vectors of a list are determined by the list as a set.}
+    form: yesno
+    question: A list of vectors spans a space. One goes through it from the first to the last and keeps each vector that
+      is not a combination of the ones before it. Then one does the same with the list in the opposite order. Are the same
+      vectors always kept both times?
+    answer: false
+    explanation: Take rational entries. In the list $(1, 0), (2, 0)$ the first vector is kept, and the second is left out.
+      In the opposite order $(2, 0)$ comes first and is kept. Both times one gets a basis of the same line, but not the
+      same basis.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/AlwaysABasis.lean
+      declaration: Arche.Drills.Items.AlwaysABasis.other_order
+      scope: With rational scalars, from the list (1, 0), (2, 0) one keeps (1, 0), and in the opposite order (2, 0). So
+        the same vectors are not always kept, but for the list (1, 0), (0, 1) they are. For every finite list over every
+        field, the kept vectors are independent and reach what the list reaches, both times.
+- name: enlarge
+  title: Can it be enlarged?
+  show: 2
+  place: before "Can one climb to the top?"
+  note: '*Look for something that is missing.* If one vector cannot be reached, the set can be enlarged by it and stays
+    independent. If nothing is missing, no vector can be added.'
+  items:
+  - id: dev.lin.bases.existence.always-a-basis/one-value-is-different
+    marks: {purpose: enlarge-an-independent-set, capability: apply, about: [lin.coords.adjoin], needs: [], world: columns,
+      load: 2}
+    form: numbers
+    question: The scalars are the rational numbers. For exactly one number $t$ the three vectors $(1, 0, 1)$, $(0, 1, 1)$
+      and $(1, t, 3)$ are dependent. Which one?
+    rows:
+    - $t$
+    answer:
+    - 2
+    explanation: The first two are independent. So the three are dependent exactly when the third is a combination of the
+      first two. From the first two entries, it can only be $1 \cdot (1, 0, 1) + t \cdot (0, 1, 1) = (1, t, 1 + t)$. So
+      $1 + t = 3$ and $t = 2$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/AlwaysABasis.lean
+      declaration: Arche.Drills.Items.AlwaysABasis.one_value_is_different
+      scope: For every rational number t the three vectors are dependent exactly when t = 2. It is proved too that the first
+        two are independent, that the three are dependent exactly when the third is a combination of the first two, and
+        that this combination can only have the numbers 1 and t and gives (1, t, 1 + t).
+  - id: dev.lin.bases.existence.always-a-basis/cannot-be-enlarged
+    marks: {purpose: maximal-independent-is-a-basis, capability: recognise, about: [lin.coords.maximal], needs: [], world: polynomials,
+      load: 2, belief: An infinite independent set cannot be enlarged.}
+    form: choice
+    many: true
+    question: All these sets of polynomials with rational coefficients are independent. To which of them can no polynomial
+      be added so that the set stays independent?
+    options:
+    - $1, x, x^2, x^3, \dots$
+    - $x, x^2, x^3, \dots$
+    - $1,\ 1 + x,\ 1 + x + x^2,\ 1 + x + x^2 + x^3, \dots$
+    - $1, x^2, x^4, x^6, \dots$
+    - $1, x, x^2, \dots, x^{100}$
+    answer:
+    - 0
+    - 2
+    explanation: No polynomial can be added exactly when the set reaches every polynomial. The first and the third set contain
+      one polynomial of each degree, so they do. From $x, x^2, x^3, \dots$ one cannot reach $1$. From the even powers one
+      cannot reach $x$. The last set reaches only polynomials of degree at most $100$, and so $x^{101}$ can be added.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/AlwaysABasis.lean
+      declaration: Arche.Drills.Items.AlwaysABasis.cannot_be_enlarged
+      scope: All five sets of rational polynomials are independent. No polynomial can be added to the first and to the third,
+        and one can be added to each of the others. In every vector space, no vector can be added to an independent set
+        exactly when it reaches every vector. The degrees and the missing polynomials 1, x and the 101st power of x are
+        proved as the explanation names them.
+- name: climb
+  title: What the union inherits
+  show: 1
+  place: before "Why not from above?"
+  note: '*Finitely many at a time.* Ask of a property: if it fails for the union, does it fail already for finitely many
+    vectors? Since each set is contained in the next, these lie together in one of the sets.'
+  items:
+  - id: dev.lin.bases.existence.always-a-basis/union-that-spans
+    marks: {purpose: unions-of-chains, capability: apply, about: [lin.coords.gather], needs: [], world: polynomials, load: 2,
+      belief: What holds for every set of a chain holds for the union.}
+    form: yesno
+    question: Let $J_0 \subseteq J_1 \subseteq J_2 \subseteq \dots$ be sets of vectors in a space $V$, each contained in
+      the next. None of them spans $V$. Can their union span $V$?
+    answer: true
+    explanation: Let $V$ be the space of all polynomials, and let $J_n$ consist of $1, x, \dots, x^n$. Each $J_n$ reaches
+      only polynomials of degree at most $n$. But their union reaches all. So not to span is not inherited by the union,
+      while to be independent is.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/AlwaysABasis.lean
+      declaration: Arche.Drills.Items.AlwaysABasis.union_that_spans
+      scope: Over every field, the sets of the powers of x up to the n-th grow with n, each reaches exactly the polynomials
+        of degree at most n, and their union reaches all polynomials. For all growing sequences of sets in every vector
+        space, finitely many vectors of the union lie together in one of the sets, and the union is independent if all the
+        sets are.
+- name: above
+  title: Leaving out
+  show: 1
+  place: before "What a basis gives at once"
+  note: '*Is there room to go on for ever?* When sets that span become smaller and smaller, a vector may need a new combination
+    again and again, and at the end have none. Ask whether that can happen here.'
+  items:
+  - id: dev.lin.bases.existence.always-a-basis/finite-space
+    marks: {purpose: intersections-of-chains, capability: apply, about: [lin.coords.between], needs: [], world: finite space,
+      load: 2, belief: Spanning is never inherited by intersections.}
+    form: yesno
+    question: Let $V$ be a vector space that has only finitely many vectors. Let $S_1 \supseteq S_2 \supseteq S_3 \supseteq
+      \dots$ be sets that all span $V$, each contained in the one before. Does the set of the vectors that lie in all $S_n$
+      span $V$?
+    answer: true
+    explanation: The sets are finite, so they can become smaller only finitely often. From some place on they are all the
+      same set $S$. Then $S$ is what they have in common, and it spans $V$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/AlwaysABasis.lean
+      declaration: Arche.Drills.Items.AlwaysABasis.finite_space
+      scope: For every vector space with finitely many vectors and every such sequence of spanning sets, all sets are the
+        same from some place on, this set is what they have in common, and it spans the space. An example over the field
+        with three elements shows that the sets can really become smaller. In the rational numbers the sets of all whole
+        numbers from n on show that the claim can fail in an infinite space.

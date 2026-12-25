@@ -16,6 +16,7 @@ const chain = (t: string, tree: number, n: number, from: number, first: number[]
     inquiry: `${t}${Math.floor(i / 3)}`,
     role: "spine" as const,
     needs: i ? [from + i - 1] : first,
+    because: (i ? [from + i - 1] : first).map((j) => `reason ${j}`),
     tree,
     opens: n - i - 1,
     minutes: 20,
@@ -32,11 +33,13 @@ const d: NextData = {
   readings,
   further: [],
   inquiries: [],
+  ideas: [],
+  grounds: [],
   owner: Object.fromEntries(readings.flatMap((r, i) => r.questions.map((q) => [q.id, i]))),
   devs: {},
   background: [],
 };
-const said = (more: Partial<Said> = {}): Said => ({ v: 1, from: null, far: {}, focus: [], scope: null, lacks: [], began: null, ended: null, says: {}, later: {}, goal: null, set: {}, ...more });
+const said = (more: Partial<Said> = {}): Said => ({ v: 1, from: null, far: {}, focus: [], scope: null, lacks: [], began: null, ended: null, says: {}, later: {}, goal: null, way: null, grounds: [], set: {}, ...more });
 const now = Date.UTC(2026, 11, 25, 12);
 const log = (drill: string, days: number, result: Logged["result"] = "right", by?: "next"): Logged => ({ drill, result, given: null, at: now - days * DAY, ...(by ? { by } : {}) });
 const names = (among: boolean[]) => among.flatMap((x, i) => (x ? [readings[i].id] : [])).join(" ");

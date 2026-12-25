@@ -706,6 +706,15 @@ import Arche.Developments.TwoTurns.Claim2
 import Arche.Developments.TwoTurns.Claim3
 import Arche.Developments.TwoTurns.Claim4
 import Arche.Developments.TwoTurns.Claim5
+import Arche.Developments.WhatWillLast.Claim1
+import Arche.Developments.WhatWillLast.Claim2
+import Arche.Developments.WhatWillLast.Claim3
+import Arche.Developments.WhatWillLast.Claim4
+import Arche.Developments.WhatWillLast.Claim5
+import Arche.Developments.WhatWillLast.Claim6
+import Arche.Developments.WhatWillLast.Claim7
+import Arche.Developments.WhatWillLast.Claim8
+import Arche.Developments.WhatWillLast.Claim9
 import Arche.Developments.WhenFlatsMeet.Claim1
 import Arche.Developments.WhenFlatsMeet.Claim2
 import Arche.Developments.WhenFlatsMeet.Claim3

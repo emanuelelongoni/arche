@@ -57,3 +57,27 @@ with Fig("rays", 222) as f:
     for n in (1, 2, 4, 8, 16):
         f.text(X(n), 101, str(n), size=11)
     f.text(24, 130, "size at 2", "start", 12); f.text(24, 24, "a power of the usual size", "start", 12)
+
+
+# ---------------------------------------------------------------- when an approximate root becomes a root
+page("dev.nt.padic.hensel.what-will-last")
+
+with Fig("stem", 262) as f:
+    lives, x, y = 1, 128, 236
+    f.dot(x, y, "a", 3.4); f.text(x + 12, y + 4, "1", "start", 13); f.text(16, y + 4, "mod 8", "start", 11)
+    for n in range(4, 9):
+        m, up = 2 ** n, y - 42
+        pair = [lives, lives + m // 2]
+        assert all((r * r - 17) % m == 0 for r in pair)
+        good = [r for r in pair if (r * r - 17) % (2 * m) == 0]
+        assert len(good) == 1
+        for i, r in enumerate(pair):
+            to = x + (-26 if i == 0 else 26)
+            f.line(x, y, to, up, "l" if r in good else "h")
+            if r in good:
+                f.dot(to, up, "a", 3.4); nxt = to
+            else:
+                f.line(to - 3.5, up - 3.5, to + 3.5, up + 3.5, "l"); f.line(to - 3.5, up + 3.5, to + 3.5, up - 3.5, "l")
+            f.text(to + (-10 if i == 0 else 10), up + 4, str(r), "end" if i == 0 else "start", 13)
+        f.text(16, up + 4, f"mod {m}", "start", 11)
+        lives, x, y = good[0], nxt, up

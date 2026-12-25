@@ -1,0 +1,346 @@
+owner: dev.geo.projective.moulton.half-of-glass
+piles:
+- name: glass
+  title: Lines that bend
+  show: 3
+  place: after the pause on the rules
+  note: '*Stop at the axis.* Follow the line to the place where $x = 0$, and start again from there. On the way ask first
+    whether the line falls. If it does not, nothing happens.'
+  items:
+  - id: dev.geo.projective.moulton.half-of-glass/height-at-the-glass
+    marks: {purpose: calculate-with-bent-lines, capability: apply, about: [geo.projective.moulton], needs: [], world: glass
+        plane, load: 2, belief: The line is the straight one through the two points.}
+    form: numbers
+    question: 'In the *glass plane* the lines are the vertical lines, the lines with a slope $m \ge 0$, and the falling
+      lines, bent at the vertical axis: the slope is $m < 0$ for $x \le 0$ and $2m$ for $x > 0$. A line of this plane goes
+      through $(-2, 5)$ and $(3, -3)$. What are its heights at $x = 0$ and at $x = 1$?'
+    rows:
+    - height at $x = 0$
+    - height at $x = 1$
+    answer:
+    - 3
+    - 1
+    explanation: 'The line falls by $8$. Let it fall by $t$ for each step to the left of the axis, and by $2t$ to the right.
+      Then $2t + 3 \cdot 2t = 8$, so $t = 1$. At $x = 0$ the height is $5 - 2 = 3$, and at $x = 1$ it is $3 - 2 = 1$. Test:
+      $3 - 6 = -3$.'
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/HalfOfGlass.lean
+      declaration: Arche.Drills.Items.HalfOfGlass.height_at_the_glass
+      scope: Exactly one line of the glass plane goes through the two points, and its only point with x = 0 has the height
+        3 and its only point with x = 1 the height 1. The equation of the explanation has the only solution 1.
+  - id: dev.geo.projective.moulton.half-of-glass/which-are-in-line
+    marks: {purpose: calculate-with-bent-lines, capability: recognise, about: [geo.projective.moulton], needs: [], world: glass
+        plane, load: 2, belief: Every line is bent at the axis.}
+    form: choice
+    many: true
+    question: 'In the *glass plane* the lines are the vertical lines, the lines with a slope $m \ge 0$, and the falling
+      lines, bent at the vertical axis: the slope is $m < 0$ for $x \le 0$ and $2m$ for $x > 0$. Which of these triples
+      of points lie on one line of the glass plane?'
+    options:
+    - $(-1, 1),\ (0, 0),\ (1, -1)$
+    - $(-1, 1),\ (0, 0),\ (1, -2)$
+    - $(-1, -1),\ (0, 0),\ (1, 1)$
+    - $(1, 2),\ (2, 0),\ (3, -2)$
+    - $(-1, -2),\ (0, 0),\ (1, 4)$
+    notes:
+    - How steep is this line after the axis?
+    - ''
+    - ''
+    - ''
+    - Does this line fall?
+    answer:
+    - 1
+    - 2
+    - 3
+    explanation: The line through $(-1, 1)$ and $(0, 0)$ falls with the slope $-1$ and goes on with the slope $-2$. So it
+      contains $(1, -2)$ and not $(1, -1)$. The third triple lies on a rising line. The points of the fourth all have $x
+      > 0$. They lie on the line that has the slope $-1$ to the left of the axis and $-2$ to the right. In the last triple
+      the line rises with the slope $2$ and is not bent, so it goes through $(1, 2)$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/HalfOfGlass.lean
+      declaration: Arche.Drills.Items.HalfOfGlass.which_are_in_line
+      scope: The second, third and fourth triple lie on one line of the glass plane, and the first and the last do not.
+        The lines that the explanation names are checked.
+  - id: dev.geo.projective.moulton.half-of-glass/where-they-meet
+    marks: {purpose: calculate-with-bent-lines, capability: apply, about: [geo.projective.moulton], needs: [], world: glass
+        plane, load: 2, belief: One may calculate with the slopes on the left side.}
+    form: numbers
+    question: 'In the *glass plane* the lines are the vertical lines, the lines with a slope $m \ge 0$, and the falling
+      lines, bent at the vertical axis: the slope is $m < 0$ for $x \le 0$ and $2m$ for $x > 0$. One line goes through $(0,
+      0)$ and $(-1, -1)$, another one through $(0, 3)$ and $(-1, 4)$. In which point do they meet?'
+    rows:
+    - $x$
+    - $y$
+    answer:
+    - 1
+    - 1
+    explanation: The first rises with the slope $1$ and is $y = x$ everywhere. The second falls with the slope $-1$ to the
+      left of the axis, so for $x > 0$ it is $y = 3 - 2x$. From $x = 3 - 2x$ we get $x = 1$ and $y = 1$. The straight lines
+      would meet at $x = \frac32$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/HalfOfGlass.lean
+      declaration: Arche.Drills.Items.HalfOfGlass.where_they_meet
+      scope: Each of the two pairs of points has exactly one line of the glass plane, and (1, 1) is the only common point
+        of these lines. The equations of the explanation are proved, also that the straight lines would meet at x = 3/2.
+- name: bend
+  title: What a broken figure shows
+  show: 2
+  place: after the sentence on the plane without numbers
+  note: '*One figure is enough to say no.* A theorem speaks of all figures of its kind. One that fails refutes it, and a
+    thousand that hold prove nothing. Then ask what the theorem was a consequence of.'
+  items:
+  - id: dev.geo.projective.moulton.half-of-glass/all-on-the-left
+    marks: {purpose: use-a-counterexample, capability: recognise, about: [geo.projective.moulton], needs: [], world: glass
+        plane, load: 2, belief: In a plane without the theorem of Desargues no such figure closes.}
+    form: choice
+    question: 'In the *glass plane* the lines are the vertical lines, the lines with a slope $m \ge 0$, and the falling
+      lines, bent at the vertical axis: the slope is $m < 0$ for $x \le 0$ and $2m$ for $x > 0$. Two triangles $ABC$ and
+      $A''B''C''$ are such that $AA''$, $BB''$ and $CC''$ are three different lines through a point $O$, and corresponding
+      sides lie on different lines and meet in the points $P$, $Q$ and $R$. All corners, $O$, $P$, $Q$ and $R$ are different
+      points with $x \le 0$. Is there a line of the glass plane that contains $P$, $Q$ and $R$?'
+    options:
+    - Yes, always
+    - No, never
+    - It depends on the figure
+    notes:
+    - ''
+    - How do the lines of this plane differ from the usual ones where $x \le 0$?
+    - Which lines of the figure are bent between two of its points?
+    answer: 0
+    explanation: The part of a line of the glass plane with $x \le 0$ is the same part of a line of the usual plane. All
+      incidences of the figure take place there. So the figure is a figure of the usual plane, where the theorem of Desargues
+      says that $P$, $Q$, $R$ lie on a line. The line of the glass plane with the same left part contains them, too.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/HalfOfGlass.lean
+      declaration: Arche.Drills.Items.HalfOfGlass.all_on_the_left
+      scope: Every figure of Desargues in the glass plane whose ten points have x at most 0 closes. There is such a figure
+        with ten different points, so the two other answers are wrong. The left parts of the lines are those of the usual
+        lines, and a figure with only one point on the right that does not close shows that the condition is needed.
+  - id: dev.geo.projective.moulton.half-of-glass/what-follows
+    marks: {purpose: use-a-counterexample, capability: recognise, about: [geo.projective.moulton], needs: [], world: plane,
+      load: 2, belief: 'If one figure does not close, no figure does.'}
+    form: choice
+    question: 'In a certain projective plane there is one figure of Desargues that does not close: two triangles are seen
+      from a point, and the common points of the three pairs of corresponding sides do not lie on a line. Which of these
+      statements follows?'
+    options:
+    - No figure of Desargues in this plane closes
+    - In this plane there are two points with more than one line
+    - The points do not have coordinates from a field in which every line has an equation $ax + by + cz = 0$
+    - The plane has infinitely many points
+    notes:
+    - Does one figure say something about all others?
+    - What is a projective plane?
+    - ''
+    - Could one not have such a figure among finitely many points?
+    answer: 2
+    explanation: Over a field the theorem of Desargues holds for every figure. So the points of this plane cannot be named
+      by coordinates from a field in such a way that the lines are given by equations $ax + by + cz = 0$. Other figures
+      may close, as many do in the plane whose falling lines are bent at the vertical axis. Two points have one line in
+      every projective plane. And there are such planes with finitely many points, the smallest of them with $91$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/HalfOfGlass.lean
+      declaration: Arche.Drills.Items.HalfOfGlass.what_follows
+      scope: 'If a figure of Desargues in a projective plane does not close, then its points have no coordinates from a
+        field in which every line has an equation ax + by + cz = 0. The three other statements do not follow: the glass
+        plane with its points at infinity has a figure that fails and one that closes, two points have one line in every
+        projective plane, and a projective plane with 91 points has a figure that fails. That no smaller plane has one is
+        known from the literature and is not proved here.'
+- name: order
+  title: Numbers that cannot be exchanged
+  show: 3
+  place: after the pause with quaternions
+  note: '*Keep the order.* When factors may not be exchanged, write down from which side each of them comes, and do not
+    tidy up. Test a law that you want to use on two numbers for which the order matters.'
+  items:
+  - id: dev.geo.projective.moulton.half-of-glass/same-direction
+    marks: {purpose: calculate-without-exchanging, capability: apply, about: [ring.noncomm.simple-module], needs: [], world: quaternions,
+      load: 2, belief: A quotient of two numbers does not depend on the side.}
+    form: choice
+    question: 'The quaternions have the units $i, j, k$ with $i^2 = j^2 = k^2 = -1$, $ij = k = -ji$, $jk = i = -kj$ and
+      $ki = j = -ik$. Vectors are multiplied by numbers from the left: $\lambda(x, y) = (\lambda x, \lambda y)$. Which of
+      these vectors is a multiple of $(i, j)$?'
+    options:
+    - $(1, k)$
+    - $(1, -k)$
+    - $(-k, 1)$
+    - $(j, i)$
+    notes:
+    - From which side did you multiply $j$?
+    - ''
+    - By which number must one multiply $j$ to get $1$, and what does it make of $i$?
+    - If $\lambda i = j$, what is $\lambda$, and what is $\lambda j$?
+    answer: 1
+    explanation: To get $1$ in the first place, one multiplies by $-i$ from the left, since $-i \cdot i = 1$. This gives
+      $(1, -ij) = (1, -k)$. From the right one would get $j \cdot (-i) = k$, and this is the wrong side. For $1$ in the
+      second place multiply by $-j$. This gives $(-ji, 1) = (k, 1)$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/HalfOfGlass.lean
+      declaration: Arche.Drills.Items.HalfOfGlass.same_direction
+      scope: Of the four vectors only (1, -k) is a multiple of (i, j) from the left. The rules for i, j, k and the calculations
+        of the explanation and the notes are proved, also that (k, 1) is the multiple with 1 in the second place.
+  - id: dev.geo.projective.moulton.half-of-glass/which-laws-can-fail
+    marks: {purpose: calculate-without-exchanging, capability: recognise, about: [ring.noncomm.simple-module], needs: [],
+      world: division ring, load: 2, belief: Without the commutative law one cannot calculate with vectors.}
+    form: choice
+    many: true
+    question: A division ring satisfies all rules of a field except perhaps $\lambda\mu = \mu\lambda$. Let $\lambda, \mu$
+      be numbers different from $0$ from a division ring, and $a, b$ vectors with coordinates in it, multiplied by numbers
+      from the left. Which of these rules can fail?
+    options:
+    - $\lambda(\mu a) = \mu(\lambda a)$
+    - $\lambda(a + b) = \lambda a + \lambda b$
+    - $(\lambda + \mu)a = \mu a + \lambda a$
+    - $(\lambda\mu)^{-1} = \lambda^{-1}\mu^{-1}$
+    - If $\lambda a = 0$, then $a = 0$
+    notes:
+    - ''
+    - What is exchanged here?
+    - What is exchanged here, two sums or two products?
+    - ''
+    - By what can you multiply?
+    answer:
+    - 0
+    - 3
+    explanation: 'For $a = (1, 0)$ the first rule says $\lambda\mu = \mu\lambda$. The fourth can fail, because the inverse
+      of $\lambda\mu$ is $\mu^{-1}\lambda^{-1}$: in the product $\lambda\mu\mu^{-1}\lambda^{-1}$ the inner factors cancel
+      first. With the quaternions $\lambda = i$, $\mu = j$ both rules are false. The others need no exchange. For the last
+      one, multiply $\lambda a = 0$ by $\lambda^{-1}$ from the left.'
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/HalfOfGlass.lean
+      declaration: Arche.Drills.Items.HalfOfGlass.which_laws_can_fail
+      scope: The second, third and fifth rule hold over every division ring, for vectors with any number of coordinates.
+        The first and the fourth fail for the quaternions i and j, the first with the vector (1, 0). Over every division
+        ring, the first rule for (1, 0) and the fourth each say that the two numbers can be exchanged.
+  - id: dev.geo.projective.moulton.half-of-glass/close-the-figure
+    marks: {purpose: read-a-product-in-a-figure, capability: apply, about: [geo.plane.pappus], needs: [], world: coordinates,
+      load: 1, belief: Parallel lines cut off equal pieces.}
+    form: numbers
+    question: In the plane over the real numbers let $A = (1, 0)$, $B = (2, 0)$, $C = (6, 0)$ and $C' = (0, 1)$. The points
+      $B' = (0, b')$ and $A' = (0, a')$ are such that $BC'$ is parallel to $CB'$ and $AB'$ is parallel to $BA'$. Find $b'$
+      and $a'$.
+    rows:
+    - $b'$
+    - $a'$
+    answer:
+    - 3
+    - 6
+    explanation: 'The stretching from $0$ that sends $B$ to $C$ has the factor $3$. It sends the line $BC''$ to a parallel
+      through $C$, so it sends $C''$ to $B''$, and $b'' = 3$. The stretching that sends $A$ to $B$ has the factor $2$ and
+      sends $B''$ to $A''$, so $a'' = 6$. Now $AC''$ and $CA''$ are parallel, too: on both axes we have multiplied by $6$,
+      once as $3 \cdot 2$ and once as $2 \cdot 3$.'
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/HalfOfGlass.lean
+      declaration: Arche.Drills.Items.HalfOfGlass.close_the_figure
+      scope: The two pairs of lines are parallel exactly for b' = 3 and a' = 6, and then AC' and CA' are parallel, too.
+        The stretchings of the explanation, with the factors 3, 2 and 6, are checked.
+- name: four
+  title: Where one and one is zero
+  show: 3
+  place: after the paragraph on parallelograms
+  note: '*Which numbers are these?* Before you calculate with a field, find out what $1 + 1$ is in it. A field with $q$
+    elements has $q = p^n$ for a prime number $p$, and the sum of $p$ ones is $0$.'
+  items:
+  - id: dev.geo.projective.moulton.half-of-glass/which-fields
+    marks: {purpose: recognise-one-plus-one, capability: recognise, about: [geo.projective.quadrilateral], needs: [], world: plane,
+      load: 2, belief: This happens only in the plane with seven points.}
+    form: choice
+    many: true
+    question: 'In a projective plane over a field take four points, no three on a line, and pair them in the three possible
+      ways. Each way gives a diagonal point: the common point of the line through one pair and the line through the other.
+      For which of these fields do the three diagonal points lie on one line?'
+    options:
+    - The field with $2$ elements
+    - The field with $3$ elements
+    - The field with $4$ elements
+    - The rational numbers
+    - The field with $8$ elements
+    - The field with $9$ elements
+    notes:
+    - ''
+    - What is $1 + 1$ here?
+    - ''
+    - What is $1 + 1$ here?
+    - ''
+    - What is $1 + 1 + 1$ here?
+    answer:
+    - 0
+    - 2
+    - 4
+    explanation: They lie on one line exactly if $1 + 1 = 0$. In a field with $q = p^n$ elements this is so for $p = 2$.
+      These are the fields with $2$, $4$ and $8$ elements. In the rational numbers $1 + 1 = 2 \neq 0$, and in fields with
+      $3$ and $9$ elements $1 + 1 + 1 = 0$, so $1 + 1 = -1 \neq 0$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/HalfOfGlass.lean
+      declaration: Arche.Drills.Items.HalfOfGlass.which_fields
+      scope: For four points of the projective plane over any field, no three on a line, the three diagonal points lie on
+        a line exactly if 1 + 1 = 0. This is so for the fields with 2, 4 and 8 elements, and not for those with 3 and 9
+        elements and the rational numbers. Such points and such fields exist, and in a field with p^n elements 1 + 1 = 0
+        exactly if p = 2.
+  - id: dev.geo.projective.moulton.half-of-glass/two-diagonals
+    marks: {purpose: recognise-one-plus-one, capability: apply, about: [geo.projective.quadrilateral], needs: [], world: coordinates,
+      load: 2, belief: The diagonals of a parallelogram always meet.}
+    form: choice
+    question: Let $K$ be a field with $1 + 1 = 0$, for example the one with four elements, and let $p$ and $q$ be linearly
+      independent vectors of $K^2$. The points $0$, $p$, $p + q$, $q$ are the corners of a parallelogram. How do its two
+      diagonals lie, the line through $0$ and $p + q$ and the line through $p$ and $q$?
+    options:
+    - They meet in one point
+    - They are parallel and have no common point
+    - They are the same line
+    notes:
+    - By which number must one divide to find it?
+    - ''
+    - Is $p$ a multiple of $p + q$?
+    answer: 1
+    explanation: The diagonals have the directions $p + q$ and $q - p$. As $1 + 1 = 0$, we have $-p = p$, so both directions
+      are the same. The lines are different, since $p$ is not a multiple of $p + q$. So they are parallel and have no common
+      point. The calculation of the midpoint $\frac{p + q}{1 + 1}$ is not possible here.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/HalfOfGlass.lean
+      declaration: Arche.Drills.Items.HalfOfGlass.two_diagonals
+      scope: Over every field with 1 + 1 = 0, for example one with four elements, the two diagonals are parallel, have no
+        common point and are different lines. The reasons of the explanation are proved. Where 1 + 1 is not 0, they have
+        exactly one common point, (p + q)/(1 + 1).
+  - id: dev.geo.projective.moulton.half-of-glass/which-numbers
+    marks: {purpose: translate-figures-into-laws, capability: recognise, about: [geo.plane.pappus, geo.projective.quadrilateral],
+      needs: [], world: plane, load: 2, belief: All these planes look the same.}
+    form: choice
+    many: true
+    question: For a projective plane over a division ring $K$ two things are known. In the affine plane $K^2$ the figure
+      of Pappus always closes, which says that $\lambda\mu = \mu\lambda$ for all numbers. And there are four points, no
+      three on a line, whose three diagonal points do not lie on a line, which says that $1 + 1 \neq 0$. Which of these
+      can be $K$?
+    options:
+    - The rational numbers
+    - The quaternions
+    - The field with $4$ elements
+    - The field with $5$ elements
+    notes:
+    - ''
+    - Can one exchange any two quaternions?
+    - What is $1 + 1$ here?
+    - ''
+    answer:
+    - 0
+    - 3
+    explanation: The rational numbers and the field with $5$ elements satisfy both. In the quaternions $ij \neq ji$. In
+      the field with $4$ elements $1 + 1 = 0$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/HalfOfGlass.lean
+      declaration: Arche.Drills.Items.HalfOfGlass.which_numbers
+      scope: Over every division ring K, the figure of Pappus on two lines through 0 of the plane of pairs always closes
+        exactly if any two numbers can be exchanged, and there are four points with diagonal points not on a line exactly
+        if 1 + 1 is not 0. The rational numbers and every field with 5 elements satisfy both. The quaternions fail the first
+        and every field with 4 elements the second.

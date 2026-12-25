@@ -1,0 +1,91 @@
+owner: dev.lin.svd.polar.hidden-turn
+piles:
+- name: factors
+  title: Two factors
+  show: 2
+  place: before "The nearest map without stretching"
+  note: '*First the stretch.* Calculate $A^{\mathsf T}A$ and take its positive root $P$. If $P$ is invertible, the other
+    factor is $AP^{-1}$.'
+  items:
+  - id: dev.lin.svd.polar.hidden-turn/find-the-stretch
+    marks: {purpose: calculate-the-stretch, capability: apply, about: [lin.svd.polar], needs: [], world: polar decomposition,
+      load: 1}
+    form: numbers
+    question: Write $A = \begin{pmatrix} 0 & -3 \\ 2 & 0 \end{pmatrix}$ as $UP$ with $U^{\mathsf T}U = I$ and a symmetric
+      $P$ whose eigenvalues are positive. $P$ is diagonal. Which numbers stand on its diagonal?
+    rows:
+    - first
+    - second
+    answer:
+    - 2
+    - 3
+    explanation: $A^{\mathsf T}A = \begin{pmatrix} 4 & 0 \\ 0 & 9 \end{pmatrix}$, and its positive root has $2$ and $3$
+      on the diagonal. The other factor is $\begin{pmatrix} 0 & -1 \\ 1 & 0 \end{pmatrix}$, a quarter turn.
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/HiddenTurn.lean
+      declaration: Arche.Drills.Items.HiddenTurn.find_the_stretch
+      scope: To be written.
+  - id: dev.lin.svd.polar.hidden-turn/when-is-the-turn-determined
+    marks: {purpose: when-the-turn-is-determined, capability: explain, about: [lin.svd.polar], needs: [], world: polar decomposition,
+      load: 2, belief: Both factors are always determined.}
+    form: choice
+    many: true
+    question: For which of these real matrices $A$ is there exactly one matrix $U$ with $U^{\mathsf T}U = I$ and $A = UP$
+      for a positive $P$?
+    options:
+    - $\begin{pmatrix} 1 & 5 \\ 0 & 1 \end{pmatrix}$
+    - $\begin{pmatrix} 1 & 1 \\ 1 & 1 \end{pmatrix}$
+    - $\begin{pmatrix} 0 & 0 \\ 0 & 0 \end{pmatrix}$
+    - $\begin{pmatrix} -1 & 0 \\ 0 & -1 \end{pmatrix}$
+    answer:
+    - 0
+    - 3
+    explanation: $U$ is determined if $A$ is invertible. If $A$ is not invertible, some vector $v \ne 0$ satisfies $Pv =
+      0$. One can change $U$ on the kernel of $P$, for example by a sign, and $UP$ stays the same. The first and the fourth
+      matrix are invertible, the others are not.
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/HiddenTurn.lean
+      declaration: Arche.Drills.Items.HiddenTurn.when_is_the_turn_determined
+      scope: To be written.
+- name: nearest
+  title: The nearest one
+  show: 2
+  place: before the last proof
+  note: '*Each axis for itself.* On an axis that is stretched by $\sigma$ the nearest vector of length one has the distance
+    $|\sigma-1|$. Add the squares over the axes.'
+  items:
+  - id: dev.lin.svd.polar.hidden-turn/nearest-orthogonal
+    marks: {purpose: nearest-orthogonal-matrix, capability: apply, about: [lin.svd.polar], needs: [], world: polar decomposition,
+      load: 2, belief: The nearest one is always a rotation.}
+    form: choice
+    question: Which matrix $Q$ with $Q^{\mathsf T}Q = I$ is nearest to $\begin{pmatrix} 3 & 0 \\ 0 & -\frac12 \end{pmatrix}$,
+      if the distance is measured by the sum of the squares of the differences of the entries?
+    options:
+    - $I$
+    - $\begin{pmatrix} 1 & 0 \\ 0 & -1 \end{pmatrix}$
+    - $-I$
+    - $\begin{pmatrix} 0 & 1 \\ 1 & 0 \end{pmatrix}$
+    answer: 1
+    explanation: The stretch $P$ has $3$ and $\frac12$ on the diagonal, and $A = UP$ with $1$ and $-1$ on the diagonal of
+      $U$. The sum of the squares is $(3 - 1)^2 + (\frac12 - 1)^2 = \frac{17}4$. For $I$ it is $4 + \frac94$.
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/HiddenTurn.lean
+      declaration: Arche.Drills.Items.HiddenTurn.nearest_orthogonal
+      scope: To be written.
+  - id: dev.lin.svd.polar.hidden-turn/least-distance
+    marks: {purpose: distance-to-orthogonal-matrices, capability: apply, about: [lin.svd.polar], needs: [], world: polar
+        decomposition, load: 2}
+    form: numbers
+    question: A real matrix $A$ of size three has the singular values $4$, $1$ and $0$. What is the smallest sum of the
+      squares of the entries of $A - Q$, for all $Q$ with $Q^{\mathsf T}Q = I$?
+    answer: 10
+    explanation: It is $(4 - 1)^2 + (1 - 1)^2 + (0 - 1)^2 = 10$. It is reached for each $Q$ with $Qv_1 = u_1$ and $Qv_2
+      = u_2$. There are two of them.
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/HiddenTurn.lean
+      declaration: Arche.Drills.Items.HiddenTurn.least_distance
+      scope: To be written.

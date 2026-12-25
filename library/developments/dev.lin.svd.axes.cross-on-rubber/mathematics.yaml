@@ -1,0 +1,37 @@
+# The mathematics that the reading states in its own prose and that no atom holds, with its certificates (R16).
+- id: m1
+  place: The opening
+  claim: For every real matrix A of size 2 there are perpendicular unit vectors v, w with <Av, Aw> = 0. With v(t) = (cos t, sin t) and w(t) = v(t + pi/2)
+    the function f(t) = <Av(t), Aw(t)> is continuous and f(t + pi/2) = -f(t).
+  lean:
+    path: lean/Arche/Developments/CrossOnRubber/Claim1.lean
+    declaration: Arche.Developments.CrossOnRubber.Claim1.certificate
+    scope: To be written.
+    status: open
+- id: m2
+  place: '"Not the eigenvalues"'
+  claim: The matrix (1 100; 0 1) has the only eigenvalue 1, s_1 > 100 and s_2 < 1/100. For every square complex matrix each eigenvalue l satisfies |l| <=
+    s_1. If the matrix has an orthonormal basis of eigenvectors, its singular values are the numbers |l| with multiplicity.
+  lean:
+    path: lean/Arche/Developments/CrossOnRubber/Claim2.lean
+    declaration: Arche.Developments.CrossOnRubber.Claim2.certificate
+    scope: To be written.
+    status: open
+- id: m3
+  place: The problem "Which numbers can occur together?"
+  claim: 'For a complex matrix of size 2: |l_1||l_2| = s_1 s_2 and s_2 <= |l_i| <= s_1. For real s_1 >= l_1 >= l_2 >= s_2 >= 0 with l_1 l_2 = s_1 s_2 the
+    matrix (l_1 x; 0 l_2) with x^2 = s_1^2 + s_2^2 - l_1^2 - l_2^2 >= 0 has the singular values s_1, s_2.'
+  lean:
+    path: lean/Arche/Developments/CrossOnRubber/Claim3.lean
+    declaration: Arche.Developments.CrossOnRubber.Claim3.certificate
+    scope: To be written.
+    status: open
+- id: m4
+  place: The problem "The same up to turning"
+  claim: Two real m by n matrices A, B satisfy B = Q A R^(-1) with orthogonal Q, R if and only if they have the same singular values. If m = n and the singular
+    values are different and not 0, exactly 2^n pairs (Q, R) satisfy QA = AR.
+  lean:
+    path: lean/Arche/Developments/CrossOnRubber/Claim4.lean
+    declaration: Arche.Developments.CrossOnRubber.Claim4.certificate
+    scope: To be written.
+    status: open

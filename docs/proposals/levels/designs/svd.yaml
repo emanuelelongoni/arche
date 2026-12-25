@@ -1,0 +1,122 @@
+title: The axes of a map
+question: What does a linear map do to the unit sphere?
+answer: >-
+  It makes an ellipsoid of it, which may be flat. There are perpendicular directions whose images are perpendicular again, and the lengths of the half axes are numbers that depend only on the map. They say how much the map stretches, how far it is from maps of smaller rank, and which few numbers of a large table are worth keeping.
+belongs: >-
+  A reading belongs if it uses two orthonormal bases, one before the map and one after it. One basis for both sides belongs with spectral. The nearest point of a subspace belongs with nearest, the errors of a calculation with numerics, and the eigenvalues of a matrix that moves with perturb.
+readings:
+  - id: which-axes-map-prefer
+    exists: dev.lin.svd.axes.cross-on-rubber
+    question: Which axes does a map prefer?
+    role: spine
+    answer: >-
+      Some orthonormal basis goes to vectors that are perpendicular to each other. One finds it by looking for the vector of length one with the longest image, and then going on among the vectors perpendicular to it. The lengths of the images are the singular values. They depend only on the map, and their squares are the largest eigenvalues of $A^*A$. They are not the absolute values of the eigenvalues of $A$.
+    opening: >-
+      Draw a cross of two perpendicular lines on a sheet of rubber, and pull the sheet in any linear way. The angle changes. But one can turn the cross before pulling so that it is a right angle afterwards. Why is there always such a position?
+    able:
+      - find the two orthonormal bases and the singular values of a small matrix
+      - say how much a map stretches at most, and on which vectors
+      - explain why eigenvalues do not show how much a matrix stretches
+      - decide when two matrices differ only by maps that keep all lengths
+    needs:
+      nearest/what-gram-schmidt-s-procedure: Orthonormal bases, and how to complete one.
+      spectral/why-has-symmetric-matrix-orthonormal: A symmetric matrix has an orthonormal basis of eigenvectors, and the proof by a maximum.
+      spectral/what-adjoint-operator: The adjoint moves a map to the other side of an inner product.
+    atoms: [lin.svd.existence, lin.svd.norm, lin.svd.uniqueness]
+    shows:
+      proofs: [lin.svd.existence.proof-by-maximising, lin.svd.norm.proof, lin.svd.uniqueness.proof]
+      examples: [lin.svd.false-absolute-eigenvalues.witness]
+      refutes: [lin.svd.false-absolute-eigenvalues]
+      compares: [lin.svd.existence.comparison]
+    leaves:
+      lin.singular.choices: Which bases one matrix of rank one allows. A small example in a private notation.
+      lin.singular.classify: The same matrix. The page has its own examples.
+      lin.singular.line: The same matrix.
+      lin.singular.response: The same matrix.
+      lin.singular.tensor: The same matrix, as a product of two vectors.
+      lin.singular.integer: The same matrix on integer vectors.
+      lin.singular.repairs: The same matrix on integer vectors.
+    leads:
+      tensors/how-many-products-tensor-need: For two factors the decomposition writes a tensor as a sum of products of perpendicular vectors. For three factors there is in general no such sum.
+      compact-operators/which-operators-almost-finite: A compact operator between Hilbert spaces has such axes too, and its singular values tend to zero.
+      coset-actions/pieces: Two matrices are related if one is the other multiplied on both sides by maps that keep lengths. This is an action of a group, and the list of singular values names its orbits.
+    note: >-
+      The picture shows a circle with a cross and its image, an ellipse with a cross. The opening is proved for the plane by turning the cross through a right angle: the inner product of the images changes its sign. This proof does not reach dimension three, and the longest image takes its place. The wrong turn is to read the stretching from the eigenvalues; the matrix with rows $1,100$ and $0,1$ has only the eigenvalue one. The spectral theorem is not needed for existence, only for the uniqueness and for calculating.
+
+  - id: how-turning-stretching-told-apart
+    exists: dev.lin.svd.polar.hidden-turn
+    question: How can turning and stretching be told apart?
+    role: spine
+    answer: >-
+      Every square matrix is $A=UP$, where $P$ stretches along perpendicular axes and $U$ keeps all lengths. The stretching $P$ is the positive root of $A^*A$, and there is no other. If $A$ is invertible, $U$ is determined too, and among all maps that keep lengths it is the one nearest to $A$.
+    opening: >-
+      A shear moves every point of the plane along horizontal lines, and nobody would say that it turns. But it is a stretch along two perpendicular axes, followed by a turn through about $26.6$ degrees. How can one see the turn?
+    able:
+      - calculate the two factors of a small invertible matrix
+      - find the map without stretching that is nearest to a given matrix
+      - say when the two factors commute
+      - move every invertible matrix through invertible matrices to one that keeps lengths
+    needs:
+      svd/which-axes-map-prefer: The two bases and the singular values.
+      spectral/what-square-root-positive-operator: A positive operator has exactly one positive root.
+      spectral/what-orthogonal-map-look-like: Maps that keep lengths.
+    atoms: [lin.svd.polar]
+    shows:
+      proofs: [lin.svd.polar.proof]
+    leads:
+      loops-first/what-can-turning-number-prove: The factor $P$ can be drawn back to the identity through positive matrices. So a closed path of real matrices of size two with positive determinant can be moved to a closed path of rotations, and it has a turning number.
+      complete-reducibility/what-averaging-buy: For a finite group of matrices $g$ the average of all $g^*g$ is positive, and its root $P$ makes every $PgP^{-1}$ keep lengths.
+    note: >-
+      For matrices of size one this is $z=re^{i\varphi}$, and the page begins from there. The wrong turn is to read the turn from the image of one vector. In the picture a square goes to a rectangle first and is then turned. The proof that $U$ is nearest compares the images of $v_1,\ldots,v_n$ one by one.
+
+  - id: how-well-can-matrix-compressed
+    exists: dev.lin.svd.compress.fifty-terms
+    question: How well can a matrix be compressed?
+    role: spine
+    answer: >-
+      As well as its singular values fall. Among all matrices of rank at most $k$ the first $k$ terms of the decomposition come nearest, and the distance is the next singular value. No cleverer choice of rows, columns or products does better, because the kernel of a matrix of small rank must meet the directions that $A$ stretches strongly.
+    opening: >-
+      A photograph of a thousand by a thousand points is a table of a million numbers. If the table is a sum of fifty products of a column and a row, a hundred thousand numbers are enough. The table of a photograph is not such a sum. How near does one come?
+    able:
+      - write a matrix as a sum of products of a column and a row, ordered by size
+      - give the distance of a matrix to the matrices of rank at most $k$, and prove that nothing is nearer
+      - say how near an invertible matrix is to one without inverse, and why the determinant does not show it
+      - recognise tables that compress well and tables that do not
+    needs:
+      svd/which-axes-map-prefer: The two bases, the singular values and the norm.
+      rank/when-map-computed-from-another: Rank as the smallest dimension through which a map passes.
+      dimension/how-two-subspaces-meet: Two subspaces whose dimensions are too large must share a vector.
+    atoms: [lin.svd.low-rank]
+    shows:
+      proofs: [lin.svd.low-rank.proof]
+    leads:
+      numerics/how-errors-enlarged: The distance to the nearest matrix without inverse, compared with the norm, says how much an equation with this matrix enlarges errors.
+      series/what-e: The table of the values $e^{xy}$ for many $x$ and $y$ between $0$ and $1$ is near to a table of small rank, because each term of the exponential series is a product of a function of $x$ and a function of $y$.
+      svd/can-few-products-show-matrix: How one finds an approximation without calculating the decomposition.
+    note: >-
+      The wrong turn is the determinant as a measure of the distance to the matrices without inverse. The triangular matrix with $1$ on the diagonal and $-1$ above it has the determinant one, and a change of one entry by $2^{2-n}$ takes its inverse away. The problem proves the statement for the sum of the squares of the entries, from the statement for the norm. The picture shows the singular values as falling bars, with the first $k$ marked.
+
+  - id: can-few-products-show-matrix
+    exists: dev.lin.svd.random.black-box
+    question: Can a few products show a whole matrix?
+    role: tangent
+    answer: >-
+      Nearly always. If a matrix has rank $k$, then its products with $k$ random vectors span its whole image with probability one. If it is only near to a matrix of rank $k$, some more random vectors find a subspace that is on average nearly as good as the best one. One must choose the vectors at random, because every fixed choice fails for some matrix.
+    opening: >-
+      A matrix with a million rows and a million columns is hidden in a box. You may give the box a vector, and it gives back the product. You are told that the rank is ten. How many questions do you need to know the image?
+    able:
+      - find the image of a matrix of small rank from a few products
+      - bound the error of a projection by comparing it with one good combination
+      - say why random questions are better than clever ones that are fixed in advance
+      - test a product of two large matrices without multiplying them
+    needs:
+      svd/how-well-can-matrix-compressed: The best approximation and its error.
+      nearest/how-shadow-vector-computed: The nearest point of a subspace.
+    atoms: [ana.sparse.matrix, ana.sparse.matrix-mean]
+    shows:
+      proofs: [ana.sparse.matrix.proof]
+    leads:
+      concentration/what-large-random-matrix-look: The error is large only if the random matrix has a row that is nearly a combination of the others. How rare this is, is a question about random matrices.
+      coins-help/how-can-one-test-with: A product of matrices can be tested with a random vector, which is quicker than any known way to calculate it.
+    note: >-
+      The theorem on the average, ana.sparse.matrix-mean, is quoted, and the page says so. It needs normal distributions, because their law does not change when the coordinates are turned. The wrong turn is to ask with the vectors of the standard basis.

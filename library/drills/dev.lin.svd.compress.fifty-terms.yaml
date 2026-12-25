@@ -1,0 +1,101 @@
+owner: dev.lin.svd.compress.fifty-terms
+piles:
+- name: distance
+  title: Rank and distance
+  show: 2
+  place: before "Nearly without an inverse"
+  note: '*Count one further.* The distance to the matrices of rank at most $k$ is the singular value with the number $k
+    + 1$. The one with the number $k$ is still in use.'
+  items:
+  - id: dev.lin.svd.compress.fifty-terms/read-the-distances
+    marks: {purpose: distance-to-small-rank, capability: apply, about: [lin.svd.low-rank], needs: [], world: approximation
+        by small rank, load: 1}
+    form: numbers
+    question: The norm $\|M\|$ is the greatest length of $Mv$ for vectors $v$ of length $1$. A matrix $A$ of size four has
+      the singular values $7, 4, 4, 1$. What is the smallest value of $\|A - B\|$ for matrices $B$ of rank at most $1$,
+      at most $2$ and at most $3$?
+    rows:
+    - rank at most $1$
+    - rank at most $2$
+    - rank at most $3$
+    answer:
+    - 4
+    - 4
+    - 1
+    explanation: The distance for rank $k$ is $\sigma_{k+1}$. So it is $\sigma_2 = 4$, $\sigma_3 = 4$ and $\sigma_4 = 1$.
+      With rank $2$ one comes no nearer than with rank $1$.
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/FiftyTerms.lean
+      declaration: Arche.Drills.Items.FiftyTerms.read_the_distances
+      scope: To be written.
+  - id: dev.lin.svd.compress.fifty-terms/not-only-one
+    marks: {purpose: several-best-approximations, capability: explain, about: [lin.svd.low-rank], needs: [], world: approximation
+        by small rank, load: 2, belief: There is only one best approximation.}
+    form: choice
+    many: true
+    question: The norm $\|M\|$ is the greatest length of $Mv$ for vectors $v$ of length $1$. Let $A = \begin{pmatrix} 3
+      & 0 \\ 0 & 2 \end{pmatrix}$. For which of these matrices $B$ of rank at most $1$ is $\|A - B\|$ as small as possible?
+    options:
+    - $\begin{pmatrix} 3 & 0 \\ 0 & 0 \end{pmatrix}$
+    - $\begin{pmatrix} \frac52 & 0 \\ 0 & 0 \end{pmatrix}$
+    - $\begin{pmatrix} 0 & 0 \\ 0 & 2 \end{pmatrix}$
+    - $\begin{pmatrix} 0 & 0 \\ 0 & 0 \end{pmatrix}$
+    answer:
+    - 0
+    - 1
+    explanation: The smallest value is $\sigma_2 = 2$. The matrix $A - B$ is diagonal, and its norm is the greater absolute
+      value on the diagonal. For the first $B$ these are $0$ and $2$, for the second $\frac12$ and $2$, for the third $3$
+      and $0$, for the last $3$ and $2$. So in this norm there may be several best ones.
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/FiftyTerms.lean
+      declaration: Arche.Drills.Items.FiftyTerms.not_only_one
+      scope: To be written.
+- name: singular
+  title: Near to no inverse
+  show: 2
+  place: before the last proof
+  note: '*Look for a vector that becomes short.* If some vector of length one has a very short image, a matrix without inverse
+    is near. The determinant alone says nothing.'
+  items:
+  - id: dev.lin.svd.compress.fifty-terms/distance-to-singular
+    marks: {purpose: distance-to-no-inverse, capability: apply, about: [lin.svd.low-rank], needs: [], world: approximation
+        by small rank, load: 1}
+    form: numbers
+    question: The norm $\|M\|$ is the greatest length of $Mv$ for vectors $v$ of length $1$. Let $A = \begin{pmatrix} 0
+      & 0 & 6 \\ -2 & 0 & 0 \\ 0 & 5 & 0 \end{pmatrix}$. What is the smallest value of $\|A - B\|$ for matrices $B$ without
+      an inverse?
+    answer: 2
+    explanation: $A$ sends the three vectors of the standard basis to perpendicular vectors of the lengths $2$, $5$ and
+      $6$. So these are its singular values, and the smallest is $2$.
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/FiftyTerms.lean
+      declaration: Arche.Drills.Items.FiftyTerms.distance_to_singular
+      scope: To be written.
+  - id: dev.lin.svd.compress.fifty-terms/what-shows-it
+    marks: {purpose: signs-of-near-singularity, capability: explain, about: [lin.svd.low-rank], needs: [], world: approximation
+        by small rank, load: 2, belief: A small determinant means that a matrix without inverse is near.}
+    form: choice
+    many: true
+    question: The norm $\|M\|$ is the greatest length of $Mv$ for vectors $v$ of length $1$. Let $A$ be a real square matrix
+      with an inverse and $\|A\| = 1$. Which of these facts shows that some matrix $B$ without an inverse satisfies $\|A
+      - B\| \le \frac1{100}$?
+    options:
+    - $\det A = 2^{-100}$
+    - Some vector $x \ne 0$ satisfies $\|Ax\| \le \frac1{100}\|x\|$.
+    - Some vector $y \ne 0$ satisfies $\|A^{-1}y\| = 200\|y\|$.
+    - Some entry of $A$ is at most $\frac1{100}$ in absolute value.
+    answer:
+    - 1
+    - 2
+    explanation: 'The distance is $\sigma_n$. If a vector $x$ has an image of length at most $\frac1{100}\|x\|$, then $\sigma_n
+      \le \frac1{100}$. If $\|A^{-1}y\| = 200\|y\|$, take $x = A^{-1}y$: its image $y$ has the length $\frac1{200}\|x\|$.
+      A small determinant shows nothing, for example for the diagonal matrix of size $101$ with one entry $1$ and all others
+      $\frac12$. One small entry shows nothing either, as the identity has entries $0$.'
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/FiftyTerms.lean
+      declaration: Arche.Drills.Items.FiftyTerms.what_shows_it
+      scope: To be written.

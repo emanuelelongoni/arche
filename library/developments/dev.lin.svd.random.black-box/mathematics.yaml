@@ -1,0 +1,35 @@
+# The mathematics that the reading states in its own prose and that no atom holds, with its certificates (R16).
+- id: m1
+  place: '"Which questions?"'
+  claim: If A is a real matrix of rank k and x_1, ..., x_k are independent vectors with standard Gaussian entries, then A x_1, ..., A x_k are independent
+    with probability 1. For fixed vectors that do not span the space there is a matrix, not 0, that sends all of them to 0.
+  lean:
+    path: lean/Arche/Developments/BlackBox/Claim1.lean
+    declaration: Arche.Developments.BlackBox.Claim1.certificate
+    scope: To be written.
+    status: open
+- id: m2
+  place: The last proof
+  claim: If A O has the same rank as A, the columns of A O span the image of A. If the columns of Q are an orthonormal basis of the image, A = Q Q^T A.
+  lean:
+    path: lean/Arche/Developments/BlackBox/Claim2.lean
+    declaration: Arche.Developments.BlackBox.Claim2.certificate
+    scope: To be written.
+    status: open
+- id: m3
+  place: The problem "One question"
+  claim: 'For A = diag(1, s), 0 < s < 1, x = (cos t, sin t) and P the projection onto the line of Ax: the sum of the squares of the entries of A - PA is
+    s^2/(cos^2 t + s^2 sin^2 t). Its average over t in [0, 2 pi] is s.'
+  lean:
+    path: lean/Arche/Developments/BlackBox/Claim3.lean
+    declaration: Arche.Developments.BlackBox.Claim3.certificate
+    scope: To be written.
+    status: open
+- id: m4
+  place: The problem "Testing a product"
+  claim: Let D be a matrix of size n over the field with two elements, not 0. At most 2^(n-1) of the 2^n vectors x satisfy Dx = 0.
+  lean:
+    path: lean/Arche/Developments/BlackBox/Claim4.lean
+    declaration: Arche.Developments.BlackBox.Claim4.certificate
+    scope: To be written.
+    status: open

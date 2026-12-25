@@ -1441,3 +1441,37 @@ if reading("dev.lin.canonical.squares.a-few-zeros"):
             s = -1 if j % 2 == 0 else 1
             f.path(f"M{a + 5} {42 + 7 * s}Q{(a + b) / 2} {42 + 36 * s} {b - 5} {42 + 7 * s}", "l")
         for j, x in enumerate(xs): f.dot(x, 42, "a" if j % 2 == 0 else "b")
+
+if reading("dev.lin.svd.axes.cross-on-rubber"):
+    # The matrix (3 0; 4 5) / 5: its cross (1, 1), (1, -1) goes to (3, 9), (3, -1).
+    with Fig("cross", 150) as f:
+        A, r = ((0.6, 0.0), (0.8, 1.0)), 38
+        for cx, m in ((58, ((1, 0), (0, 1))), (190, A)):
+            at = lambda x, y: (cx + r * (m[0][0] * x + m[0][1] * y), 74 - r * (m[1][0] * x + m[1][1] * y))
+            pts = [at(math.cos(math.pi * k / 40), math.sin(math.pi * k / 40)) for k in range(81)]
+            f.path("M" + "L".join(f"{x:.1f} {y:.1f}" for x, y in pts), "h")
+            h = math.sqrt(0.5)
+            f.line(*at(h, h), *at(-h, -h)); f.line(*at(h, -h), *at(-h, h))
+            f.dot(*at(h, h)); f.dot(*at(h, -h), "b")
+        f.arrow(106, 74, 146, 74)
+
+if reading("dev.lin.svd.polar.hidden-turn"):
+    with Fig("steps", 96) as f:
+        def frame(cx, a, b, turn):
+            c, s = math.cos(turn), math.sin(turn)
+            at = lambda x, y: (cx + c * x + s * y, 48 - (c * y - s * x))
+            q = [at(a, b), at(-a, b), at(-a, -b), at(a, -b)]
+            f.path("M" + "L".join(f"{x:.1f} {y:.1f}" for x, y in q) + "Z", "h")
+            f.line(*at(0, 0), *at(a, 0)); f.line(*at(0, 0), *at(0, b))
+            f.dot(*at(a, 0)); f.dot(*at(0, b), "b")
+        frame(36, 20, 20, 0); frame(124, 34, 12, 0); frame(218, 34, 12, 0.6)
+        f.arrow(60, 48, 88, 48); f.arrow(160, 48, 186, 48)
+        f.text(74, 36, "_P_"); f.text(173, 36, "_U_")
+
+if reading("dev.lin.svd.compress.fifty-terms"):
+    with Fig("bars", 122) as f:
+        for i, v in enumerate((82, 55, 40, 19, 11, 7, 4)):
+            x = 30 + 30 * i
+            f.raw(f'<rect class="{"a" if i < 3 else "b"}" x="{x}" y="{96 - v}" width="16" height="{v}"/>')
+            if i in (0, 3): f.text(x + 8, 115, "_σ_₁" if i == 0 else "_σ_₄")
+        f.line(20, 96, 236, 96, "h")

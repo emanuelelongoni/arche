@@ -2,14 +2,15 @@ id: cat.arrows.reversible
 kind: statement
 cluster: cat-arrows
 status: draft
+title: Bijective homomorphisms can be undone
+gist: For a bijective homomorphism of groups the inverse function preserves products by itself.
 body: |-
-  For a homomorphism f from a group G to a group H, these are equivalent.
+  Let $f$ be a homomorphism from a group $G$ to a group $H$. The following are equivalent.
 
-  1. The underlying function of f is bijective.
-  2. There is a homomorphism r from H to G such that
-     r ∘ f = id_G and f ∘ r = id_H.
+  1. The function $f$ is bijective.
+  2. There is a homomorphism $r$ from $H$ to $G$ such that $r\circ f=\mathrm{id}_G$ and $f\circ r=\mathrm{id}_H$.
 
-  Allow every group homomorphism in the return direction.
+  In the second condition it is not assumed that $r$ is the inverse function of $f$. The two equations force it.
 source:
   path: library/sources/S.p029-032.arrows.json
   part: reversible

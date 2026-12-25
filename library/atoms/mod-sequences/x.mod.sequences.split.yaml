@@ -1,0 +1,28 @@
+id: x.mod.sequences.split
+kind: problem
+cluster: mod-sequences
+status: draft
+title: Split it, and say in how many ways
+gist: For four short exact sequences decide whether there is a section and count all of them.
+body: |-
+  Which of these short exact sequences of abelian groups split? Give all sections of those that do.
+
+  (a) $0\to2\mathbb Z\to\mathbb Z\to\mathbb Z/2\to0$, with inclusion and projection.
+
+  (b) $0\to\mathbb Z/4\xrightarrow{1\mapsto3}\mathbb Z/12\to\mathbb Z/3\to0$, where the second map is the remainder modulo $3$.
+
+  (c) $0\to\mathbb Z\xrightarrow f\mathbb Z^2\xrightarrow g\mathbb Z\to0$ with $f(a)=(2a,3a)$ and $g(x,y)=3x-2y$.
+
+  (d) $0\to\mathbb Z/2\to\mathbb Z/2\oplus\mathbb Z/2\to\mathbb Z/2\to0$ with $a\mapsto(a,0)$ and $(x,y)\mapsto y$.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+exercises:
+- atom: mod.sequences.sections
+  capability: apply
+- atom: mod.sequences.coprime
+  capability: apply
+cue: named
+difficulty:
+- length

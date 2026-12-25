@@ -1,0 +1,31 @@
+id: logic.sentences.values
+kind: definition
+cluster: logic-sentences
+status: draft
+title: Truth values of combined statements
+gist: The value of a statement built with and, or, if and not depends only on the values of its parts.
+body: |-
+  *Propositional formulas* are built from variables $p_1,p_2,p_3,\ldots$ and the sign $\bot$ (false) with $\land$ (and), $\lor$ (or) and $\to$ (if … then). If $A$ and $B$ are formulas, so are $(A\land B)$, $(A\lor B)$ and $(A\to B)$. One writes $\neg A$ (not $A$) for $(A\to\bot)$. Outer brackets are left out, and so are the brackets in $A\land B\land C$ and $A\lor B\lor C$. The two ways to put them give equivalent formulas.
+
+  A *valuation* $v$ gives each variable one of the values $1$ (true) and $0$ (false). It gives every formula a value by the rules $v(\bot)=0$ and
+
+  | $v(A)$ | $v(B)$ | $v(A\land B)$ | $v(A\lor B)$ | $v(A\to B)$ |
+  |---|---|---|---|---|
+  | 1 | 1 | 1 | 1 | 1 |
+  | 1 | 0 | 0 | 1 | 0 |
+  | 0 | 1 | 0 | 1 | 1 |
+  | 0 | 0 | 0 | 0 | 1 |
+
+  So $v(\neg A)=1$ exactly if $v(A)=0$. A formula with the value $1$ for every valuation is a *tautology*. Two formulas with the same value for every valuation are *equivalent*, written $A\equiv B$.
+
+  *Why "if" is defined like this.* Everybody agrees that "if $n$ is divisible by $4$, then $n$ is even" is true for every number $n$. For $n=4$ both parts are true, for $n=2$ only the second, and for $n=1$ neither. So in these three cases "if … then" must have the value $1$. Only a true first part with a false second part contradicts it.
+
+  *Or* is meant to include the case that both are true.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+requires:
+- atom: set.numbers.recursion
+  capability: recognise
+  reason: Formulas are built step by step, and values are defined along the way.

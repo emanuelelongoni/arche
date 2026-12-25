@@ -1,0 +1,52 @@
+id: x.cat.natural.which-are-functors.solution
+kind: solution
+cluster: cat-natural
+status: draft
+title: Test the group with one element
+gist: Two rules go along with every homomorphism, and the third one has nowhere to send an element.
+body: |-
+  *Answer*
+
+  (a) Yes. (b) No, whatever one does with the homomorphisms. (c) Yes, with images of subgroups. For the opposite category take inverse images.
+
+  *The argument*
+
+  *Step 1.* For a homomorphism $f:G\to H$ the map $x\mapsto f(x)$ sends $T(G)$ to $T(H)$. From $x^2=e$ follows $f(x)^2=f(x^2)=e$. These maps are restrictions of the homomorphisms, so they keep identities and composites.
+
+  *Step 2.* No functor has the sets $E(G)$ as values. Let $C$ be a group with two elements and $1$ a group with one element. Then $E(C)$ has one element and $E(1)$ is empty. There is a homomorphism $C\to1$. A functor would send it to a map $E(C)\to E(1)$, and there is no map from a set with one element to the empty set.
+
+  *Step 3.* The rules $K\mapsto f(K)$ and $L\mapsto f^{-1}(L)$ both keep identities and composites. For a homomorphism $f:G\to H$ the image of a subgroup of $G$ is a subgroup of $H$, and the inverse image of a subgroup of $H$ is a subgroup of $G$. For the identity homomorphism both rules change nothing. For $g:H\to M$ we have $(g\circ f)(K)=g(f(K))$ and $(g\circ f)^{-1}(L)=f^{-1}(g^{-1}(L))$. The first rule is a functor on groups. The second one reverses the arrows and is a functor on the opposite category. $\blacksquare$
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+solves: x.cat.natural.which-are-functors
+requires:
+- atom: cat.forget.functor
+  capability: apply
+  reason: Check identities and composites.
+- atom: cat.square.opposite
+  capability: read
+  reason: A functor on the opposite category reverses arrows.
+parts:
+- id: answer
+  title: Answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: For a homomorphism $f:G\to H$ the map $x\mapsto f(x)$ sends $T(G)$ to $T(H)$.
+  title: The solutions of an equation
+- id: s2
+  output: No functor has the sets $E(G)$ as values.
+  title: Elements of order two
+- id: s3
+  output: The rules $K\mapsto f(K)$ and $L\mapsto f^{-1}(L)$ both keep identities and composites.
+  title: Subgroups
+lean:
+  path: lean/Arche/Lessons/First/W3Natural/WhichFunctors.lean
+  declaration: Arche.Lessons.First.W3Natural.WhichFunctors.whichAreFunctors
+  scope: 'All three answers by the steps of the prose, for groups in any universe: the functor T by restriction,
+    no functor with the values E(G), and the functors of subgroups by images and, on the opposite category, by inverse
+    images. In (b) it is excluded even that the values of the functor are only in bijection with the sets E(G).
+    In (a) and (c) the values are equal to the sets of the problem, and the maps are stated.'

@@ -1,0 +1,33 @@
+id: cat.universal.false-represented.witness
+kind: witness
+cluster: cat-universal
+status: draft
+title: Elements of finite order
+gist: An element of finite order cannot be sent to elements of larger order.
+body: |-
+  For a group $B$ let $F(B)$ be the set of its elements of finite order. If $b^n=e$ and $f:B\to C$ is a homomorphism, then $f(b)^n=e$. So homomorphisms carry elements of finite order to such elements, and $F$ is a functor.
+
+  Suppose that $(X,x)$ is a universal element of $F$. Then $x$ has finite order $n\ge1$. Let $C$ be a cyclic group with $n+1$ elements and $c$ a generator. Then $c\in F(C)$, so there is a homomorphism $h:X\to C$ with $h(x)=c$. From $x^n=e$ follows $c^n=e$. But $c$ has the order $n+1$. This is a contradiction.
+
+  For each fixed $n$ the elements $b$ with $b^n=e$ do have a universal element, the class of $1$ in $\mathbb Z/n$ [[cat.universal.eg-questions]]. No single group works for all $n$ at once.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+refutes: cat.universal.false-represented
+requires:
+- atom: cat.universal.eg-questions
+  capability: read
+  reason: For a fixed exponent there is a universal element.
+- atom: cat.universal.element
+  capability: apply
+  reason: Test the property with one cyclic group.
+- atom: grp.foundations.order-of-element
+  capability: apply
+  reason: Know the order of an element.
+lean:
+  path: lean/Arche/Lessons/First/W3Universal/Questions.lean
+  declaration: Arche.Lessons.First.W3Universal.Questions.falseRepresented
+  scope: The functor of the elements of finite order, with b^n = e for some n ≥ 1, has no universal element, by
+    the argument of the prose with a cyclic group of n+1 elements; hence the claim for all functors is false. The
+    remark that for each fixed n ≥ 1 the class of 1 in ℤ/n is a universal element is included.

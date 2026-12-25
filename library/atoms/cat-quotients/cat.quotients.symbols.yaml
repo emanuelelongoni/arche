@@ -2,8 +2,14 @@ id: cat.quotients.symbols
 kind: definition
 cluster: cat-quotients
 status: draft
-body: Write ∀ for every, ∃ for there exists, ∃! for there exists exactly one. Quantifiers apply in the
-  order written. Inclusion ⊆ allows equality, as does Aluffi’s ⊂. Natural numbers start at zero.
+title: Symbols for every, some and exactly one
+gist: The order in which quantifiers are written decides what may depend on what.
+body: |-
+  We write $\forall$ for "for every", $\exists$ for "there exists" and $\exists!$ for "there exists exactly one". Quantifiers apply in the order in which they are written. For natural numbers $m$ and $n$, the sentence $\forall m\,\exists n\;m<n$ is true: for each $m$ take $n=m+1$. The sentence $\exists n\,\forall m\;m<n$ is false, since it asks for one $n$ that is larger than every number.
+
+  To deny a sentence that begins with a quantifier, one exchanges $\forall$ with $\exists$ and denies the rest. "Not every $x$ has the property $P$" says that some $x$ does not have it. A sentence $\forall x\in\varnothing\;P(x)$ is true, whatever $P$ is, because no element of $\varnothing$ violates it.
+
+  Inclusion $A\subseteq B$ allows equality. Some authors, Aluffi among them, write $A\subset B$ for the same thing. Natural numbers start at zero.
 source:
   path: library/sources/A.p025-028.symbols.json
   part: symbols

@@ -1,0 +1,23 @@
+id: mod.sequences.sections
+kind: statement
+cluster: mod-sequences
+status: draft
+title: How many ways to split?
+gist: Two sections of a split sequence differ by a map from the quotient to the submodule, and over a free quotient
+  there is always a section.
+body: |-
+  Let $0\to A\xrightarrow fB\xrightarrow gC\to0$ be a short exact sequence of left $R$-modules. A *section* is a linear map $s:C\to B$ with $gs=\mathrm{id}_C$.
+
+  (a) If $s$ is a section, then $h\mapsto s+fh$ is a bijection from the set of all linear maps $h:C\to A$ to the set of all sections.
+
+  (b) For each section $s$ the module $B$ is the direct sum of $f(A)$ and $s(C)$: each $b\in B$ can be written in exactly one way as $f(a)+s(c)$.
+
+  (c) If $C$ has a basis, the sequence splits.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+requires:
+- atom: mod.exact.split
+  capability: read
+  reason: Know what a section of a short exact sequence is.

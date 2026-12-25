@@ -2,15 +2,19 @@ id: grp.order.eg-choice-by-a-rule
 kind: example
 cluster: order
 status: draft
+title: Choices that a rule makes
+gist: Where one element of each set can be described, no axiom is needed to choose.
 body: |-
-  **Example (choice functions given by a rule).** In each of these families a choice function is defined outright, so no axiom is needed.
+  In each of these families a choice function is written down, so no axiom is needed.
 
-  - *Non-empty sets of natural numbers.* Every non-empty subset of $\mathbb{N}$ has a least element ([[grp.order.chain-conditions]]), and $A \mapsto \min A$ is a choice function on all of them at once. The same works for any set with a known well-ordering, which is why (W) gives (AC).
-  - *A family of groups.* For a family $(G_i)_{i \in I}$ of groups, the identity elements give a choice function $(e_{G_i})_{i \in I}$. So a product of groups is never empty, and its identity is that family.
-  - *Closed bounded intervals.* Each non-empty interval $[u, v]$ of $\mathbb{R}$ contains its left end $u$.
-  - *Finite sets of rationals.* A non-empty finite subset of $\mathbb{Q}$ has a least element in the usual order.
+  - *Non-empty sets of natural numbers.* Every non-empty set $A$ of natural numbers has a least element ([[grp.order.chain-conditions]]), and $A\mapsto\min A$ chooses from all of them at once. The same works for every set with a known well-ordering.
+  - *A family of groups.* For a family $(G_i)_{i\in I}$ of groups the identity elements give the choice function $(e_{G_i})_{i\in I}$. So a product of groups is never empty.
+  - *Closed bounded intervals.* Each interval $[u,v]$ of $\mathbb R$ with $u\le v$ contains its left end $u$.
+  - *Finite sets of rational numbers.* Each has a least element, if it is not empty.
 
-  Against these: for the non-empty subsets of $\mathbb{R}$, or for the cosets of $\mathbb{Q}$ in $\mathbb{R}$ (the pair), no rule is known, and the existence of a choice function cannot be proved in ZF (the result quoted in the pair). The usual image for the difference: from infinitely many pairs of shoes one can choose all the left shoes, but from infinitely many pairs of socks, in which the two of a pair cannot be told apart, a choice of one sock from each pair needs the axiom.
+  *Where no rule is known.* For the family of all non-empty subsets of $\mathbb R$, no rule is known that chooses an element from each. That there is a choice function for this family cannot be proved without the axiom of choice. This fact is quoted here and not proved.
+
+  *Shoes and socks.* From infinitely many pairs of shoes one can choose all the left shoes. For infinitely many pairs of socks there is no such word, because nothing in a pair says which sock is meant. This is a picture and not a theorem. It stands for a family of sets with two elements each for which no rule is given.
 source:
   path: lessons/groups/order/08-zorn-equivalents.md
   first: 461

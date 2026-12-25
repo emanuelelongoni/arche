@@ -1,0 +1,78 @@
+id: set.numbers.rationals-work.proof
+kind: proof
+cluster: set-numbers
+status: draft
+title: Multiply by the denominators
+gist: Equations between fractions become equations between integers, where a factor other than zero can be cancelled.
+body: |-
+  *Step 1.* The relation is an equivalence relation. It is reflexive and symmetric by its form. Let $ad=cb$ and $cf=ed$ with $b,d,f\ne0$. Then $(af)d=(ad)f=(cb)f=(cf)b=(ed)b=(eb)d$. So $(af-eb)d=0$. Since $d\ne0$, this gives $af=eb$.
+
+  *Step 2.* The sum and the product of classes are well defined. The product $bd$ of two denominators is not $0$. Let $ab'=a'b$. Then $(ad+cb)(b'd)=ab'd^2+cbb'd=a'bd^2+cbb'd=(a'd+cb')(bd)$, so the sum does not change when $(a,b)$ is replaced by $(a',b')$. Also $(ac)(b'd)=(a'c)(bd)$, so the product does not change. Both rules are symmetric in the two fractions.
+
+  *Step 3.* $\mathbb Q$ is a field. The class $\frac01$ is the zero element, $\frac11$ is the element $1$, and $-\frac ab=\frac{-a}b$. They are different because $0\cdot1\ne1\cdot1$. For the laws of sums, write the fractions that occur with one common denominator, which is possible since $\frac ab=\frac{ad}{bd}$. Then $\frac ab+\frac cb=\frac{(a+c)b}{bb}=\frac{a+c}b$, and the laws for sums and the distributive law follow from those in $\mathbb Z$. The laws for products hold in the numerator and in the denominator. If $\frac ab\ne0$, then $a\ne0$, and $\frac ab\cdot\frac ba=\frac{ab}{ab}=1$.
+
+  *Step 4.* The order is well defined and makes $\mathbb Q$ an ordered field. Take all denominators positive. Let $ab'=a'b$ and $ad\le cb$. Multiplying by $b'>0$ gives $a'bd=ab'd\le cbb'$, and cancelling $b>0$ gives $a'd\le cb'$. For the second fraction one argues in the same way. For fractions with the same positive denominator, $\frac ab\le\frac cb$ says $a\le c$. After writing them with a common positive denominator, the laws of the order follow from those in $\mathbb Z$. If $0\le\frac ab$ and $0\le\frac cd$, then $a,c\ge0$, and so $0\le\frac{ac}{bd}$.
+
+  *Step 5.* The integers sit in $\mathbb Q$ with their sum, product and order, and every rational number is less than some natural number. If $\frac a1=\frac c1$, then $a=c$. The other claims on $a\mapsto\frac a1$ are read off from the rules. Let $x=\frac ab$ with $b>0$, so $b\ge1$. If $a\le0$, then $x\le0<1$. If $a>0$, then $a\le ab<(a+1)b$, so $x<a+1$.
+
+  *Step 6.* Every ordered field contains $\mathbb Q$ in exactly one way. In $K$ we have $1=1\cdot1>0$: otherwise $-1>0$ and then $1=(-1)(-1)>0$. For $n\in\mathbb N$ let $j(n)$ be the sum of $n$ terms $1$ in $K$, and $j(-n)=-j(n)$. This respects sums and products of natural numbers, by induction on the second number, and then also those of integers. Moreover $j(n)>0$ for $n\ge1$. So $j(b)\ne0$ for every integer $b\ne0$, and we may put $j\left(\frac ab\right)=j(a)j(b)^{-1}$. If $ad=cb$, then $j(a)j(d)=j(c)j(b)$, so the value does not depend on the fraction. The map respects sums and products, because the rules of calculation for quotients are the same in every field. If $x<y$, then $y-x=\frac ab$ with $a,b>0$, so $j(y)-j(x)=j(a)j(b)^{-1}>0$. In particular $j$ is injective. The conditions leave no choice. They force $j(0)=0$, hence the values at the natural numbers, at their negatives, and at quotients. $\blacksquare$
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+proves: set.numbers.rationals-work
+requires:
+- atom: set.numbers.integers-work
+  capability: apply
+  reason: A product of integers is zero only if a factor is, so factors other than zero can be cancelled.
+- atom: grp.order.well-defined-map
+  capability: apply
+  reason: A rule stated with fractions gives a map on classes if equivalent fractions give equivalent results.
+steps:
+- id: s1
+  output: The relation is an equivalence relation.
+  title: The relation
+- id: s2
+  output: The sum and the product of classes are well defined.
+  title: Sum and product
+  after:
+  - s1
+- id: s3
+  output: $\mathbb Q$ is a field.
+  title: The laws of a field
+  after:
+  - s2
+- id: s4
+  output: The order is well defined and makes $\mathbb Q$ an ordered field.
+  title: The order
+  after:
+  - s1
+  - s2
+- id: s5
+  output: The integers sit in $\mathbb Q$ with their sum, product and order, and every rational number is less than
+    some natural number.
+  title: Integers among the fractions
+  after:
+  - s4
+- id: s6
+  output: Every ordered field contains $\mathbb Q$ in exactly one way.
+  title: Inside every ordered field
+  after:
+  - s3
+hypotheses:
+- hypothesis: denominators are not zero
+  used_in:
+  - s1
+  - s2
+  - s3
+- hypothesis: $K$ is an ordered field
+  used_in:
+  - s6
+lean:
+  path: lean/Arche/Lessons/First/W1Numbers/Rationals.lean
+  declaration: Arche.Lessons.First.W1Numbers.Rationals.rationals_work
+  scope: 'All parts, for the set of classes of pairs of integers with nonzero second entry and the sum, product
+    and order of set.numbers.rationals; the integers are Lean''s. The order is compared on pairs with positive denominators,
+    as defined there. Two differences from the prose: the laws are checked directly on fractions and not after passing
+    to a common denominator, and that the integers embed in an ordered field K with their sum, product and order
+    is taken from Mathlib. In (d), K is any ordered field.'

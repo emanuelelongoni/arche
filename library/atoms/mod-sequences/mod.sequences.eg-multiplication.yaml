@@ -1,0 +1,55 @@
+id: mod.sequences.eg-multiplication
+kind: example
+cluster: mod-sequences
+status: draft
+title: Twice on four hours
+gist: Doubling on the group with four elements kills exactly what doubling reaches, and with other numbers this
+  can fail in either direction.
+body: |-
+  *A sequence without an end*
+
+  Let $\mathbb Z/n$ be the group of the remainders $0,1,\ldots,n-1$ with addition modulo $n$. On $\mathbb Z/4$ let every arrow be multiplication by $2$:
+  $$\cdots\xrightarrow2\mathbb Z/4\xrightarrow2\mathbb Z/4\xrightarrow2\mathbb Z/4\xrightarrow2\cdots$$
+  The image of $2$ is $\{0,2\}$, and the elements with $2x=0$ are $0$ and $2$. So the sequence is exact at every place.
+
+  *Two numbers in turn*
+
+  Let $n=ab$ with $a,b\ge1$. On $\mathbb Z/n$ we have $ax=0$ exactly if $x$ is a multiple of $b$, since $ab$ divides $ax$ exactly if $b$ divides $x$. So the image of multiplication by $b$ is the kernel of multiplication by $a$, and the sequence in which $a$ and $b$ alternate is exact. For $n=6$ one can take $2$ and $3$.
+
+  *Where it fails*
+
+  - On $\mathbb Z/8$ with all arrows $2$ the composite of two arrows is $4$, which is not $0$. The image $\{0,2,4,6\}$ is larger than the kernel $\{0,4\}$.
+  - On $\mathbb Z/8$ with all arrows $4$ the composite is $16=0$. But the image $\{0,4\}$ is smaller than the kernel $\{0,2,4,6\}$. Something is killed that was not reached. What is left over is the quotient of the kernel by the image, with two elements.
+
+  *Kernel and cokernel*
+
+  Multiplication by $8$ on $\mathbb Z/12$ has the kernel $\{0,3,6,9\}$ and the image $\{0,4,8\}$. So there is an exact sequence
+  $$0\to\mathbb Z/4\xrightarrow{3}\mathbb Z/12\xrightarrow8\mathbb Z/12\to\mathbb Z/4\to0,$$
+  where the first map sends $1$ to $3$ and the last one is the remainder modulo $4$.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+requires:
+- atom: mod.exact.sequence
+  capability: apply
+  reason: Compare an image with a kernel.
+- atom: mod.sequences.ends
+  capability: apply
+  reason: Complete a map to an exact sequence by its kernel and cokernel.
+parts:
+- id: a-sequence-without-an-end
+  title: A sequence without an end
+- id: two-numbers-in-turn
+  title: Two numbers in turn
+- id: where-it-fails
+  title: Where it fails
+- id: kernel-and-cokernel
+  title: Kernel and cokernel
+lean:
+  path: lean/Arche/Lessons/First/W2Sequences/Ends.lean
+  declaration: Arche.Lessons.First.W2Sequences.Ends.eg_multiplication
+  scope: 'All four parts: doubling on ℤ/4, the alternating sequence of a and b on ℤ/ab for all a, b ≥ 1 with places
+    indexed by the integers, the two failures on ℤ/8 with the left-over quotient of two elements, and the exact
+    sequence of multiplication by 8 on ℤ/12. Images and kernels in the numerical examples are checked by enumeration
+    in the kernel of Lean.'

@@ -1,0 +1,23 @@
+id: x.logic.typed.pairs
+kind: problem
+cluster: logic-typed
+status: draft
+title: When are two pairs equal?
+gist: An equation between pairs is a pair of equations, but the second one only makes sense after a transport.
+body: |-
+  Let $B(x)$ be a type for $x:A$. Let $a,a':A$, $b:B(a)$ and $b':B(a')$.
+
+  (a) Why is $b=b'$ in general not a type?
+
+  (b) Give functions in both directions between the types
+  $$(a,b)=(a',b')\qquad\text{and}\qquad\sum_{p:a=_Aa'}p_*b=b'.$$
+  The equation on the left is one in the type $\sum_{x:A}B(x)$.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+requires:
+- atom: logic.typed.paths
+  capability: apply
+  reason: The transport along a proof of equality is needed to state the answer.
+cue: hinted

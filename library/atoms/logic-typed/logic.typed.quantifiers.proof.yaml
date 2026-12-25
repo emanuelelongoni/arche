@@ -1,0 +1,46 @@
+id: logic.typed.quantifiers.proof
+kind: proof
+cluster: logic-typed
+status: draft
+title: Write the functions down
+gist: Each function takes apart what it is given and puts the parts together again, and the types agree by computation.
+body: |-
+  *Step 1.* The functions for (a) are $f\mapsto\lambda x.\lambda y.f(x,y)$ and $g\mapsto\lambda p.g(\pi_1p)(\pi_2p)$. For $f$ in the first type, $f(x,y)$ has the type $C(\pi_1(x,y),\pi_2(x,y))$. By computation this is $C(x,y)$. For $g$ in the second type and a pair $p$ we have $\pi_1p:A$ and $\pi_2p:B(\pi_1p)$. So $g(\pi_1p)(\pi_2p)$ has the type $C(\pi_1p,\pi_2p)$.
+
+  *Step 2.* The functions for (b) are $h\mapsto\bigl(\lambda x.\pi_1(h\,x),\ \lambda x.\pi_2(h\,x)\bigr)$ and $k\mapsto\lambda x.\bigl((\pi_1k)\,x,\ (\pi_2k)\,x\bigr)$. In the first, $\pi_2(h\,x)$ has the type $R(x,\pi_1(h\,x))$, and this is $R(x,f\,x)$ for $f=\lambda x.\pi_1(h\,x)$, by computation. In the second, $(\pi_2k)\,x$ has the type $R(x,(\pi_1k)\,x)$.
+
+  *Step 3.* The functions for (c) are those of (a), with $\bot$ for every $C(x,y)$. The two types of (a) are then the two types of (c).
+
+  *Step 4.* The function for (d) is $q\mapsto\lambda f.(\pi_2q)(f(\pi_1q))$. For $f:\prod_{x:A}B(x)$ we have $f(\pi_1q):B(\pi_1q)$, and $\pi_2q:B(\pi_1q)\to\bot$. $\blacksquare$
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+proves: logic.typed.quantifiers
+requires:
+- atom: logic.typed.families
+  capability: apply
+  reason: Each term is checked by the rules for functions and pairs.
+steps:
+- id: s1
+  output: The functions for (a) are $f\mapsto\lambda x.\lambda y.f(x,y)$ and $g\mapsto\lambda p.g(\pi_1p)(\pi_2p)$.
+  title: Pairs and two arguments
+- id: s2
+  output: The functions for (b) are $h\mapsto\bigl(\lambda x.\pi_1(h\,x),\ \lambda x.\pi_2(h\,x)\bigr)$ and $k\mapsto\lambda
+    x.\bigl((\pi_1k)\,x,\ (\pi_2k)\,x\bigr)$.
+  title: Choice
+- id: s3
+  output: The functions for (c) are those of (a), with $\bot$ for every $C(x,y)$.
+  title: No example
+  after:
+  - s1
+- id: s4
+  output: The function for (d) is $q\mapsto\lambda f.(\pi_2q)(f(\pi_1q))$.
+  title: A counterexample
+lean:
+  path: lean/Arche/Lessons/First/W1Types/Quantifiers.lean
+  declaration: Arche.Lessons.First.W1Types.Quantifiers.quantifiers
+  scope: 'Parts (a) to (d) in the system of logic.lambda.dependent-types itself: the seven λ-terms of the proof
+    are written down as syntax, and the claimed type of each is derived with the rules, in an arbitrary context
+    and with or without the type of small types. The first function of (b) is taken from the certificate of logic.lambda.eg-dependent-types.
+    The remark that the converse of (d) is missing, and the reading in words, are not formalised.'

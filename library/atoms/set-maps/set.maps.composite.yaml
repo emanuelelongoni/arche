@@ -1,0 +1,27 @@
+id: set.maps.composite
+kind: statement
+cluster: set-maps
+status: draft
+title: What a composite says about its factors
+gist: Injectivity of a composite is decided by the map applied first, surjectivity by the map applied last.
+body: |-
+  Let $f:X\to Y$ and $g:Y\to Z$ be maps, so that $g\circ f:X\to Z$ is the map $x\mapsto g(f(x))$.
+
+  (a) If $f$ and $g$ are injective, so is $g\circ f$. If both are surjective, so is $g\circ f$. If both are bijective, so is $g\circ f$.
+
+  (b) If $g\circ f$ is injective, then $f$ is injective. If $g\circ f$ is surjective, then $g$ is surjective.
+
+  (c) If $g\circ f$ is injective and $f$ is surjective, then $g$ is injective. If $g\circ f$ is surjective and $g$ is injective, then $f$ is surjective.
+
+  The composite says nothing more. For $X=\{0\}$, $Y=\{0,1\}$, $Z=\{0\}$, $f(0)=0$ and the only map $g$, the composite is bijective, $f$ is not surjective and $g$ is not injective.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+requires:
+- atom: cat.quotients.maps
+  capability: read
+  reason: The statement is about the composite of two maps, the right one applied first.
+- atom: cat.quotients.bijection
+  capability: read
+  reason: Each part transfers one of these three properties.

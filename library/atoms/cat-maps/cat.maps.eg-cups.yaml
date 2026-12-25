@@ -1,0 +1,38 @@
+id: cat.maps.eg-cups
+kind: example
+cluster: cat-maps
+status: draft
+title: Cups and saucers
+gist: Three cups fit on three saucers in six ways, and no way is the one that does nothing.
+body: |-
+  *Three cups and three saucers*
+
+  Let $A$ be a set of three cups and $B$ a set of three saucers. In the category of sets the isomorphisms $A\to B$ are the ways to put one cup on each saucer. There are six. There are also six permutations of the cups and six permutations of the saucers. Among the permutations of the cups one does nothing. Among the six ways to put cups on saucers none is marked in this way.
+
+  Choose one way $j$. By [[cat.maps.isomorphisms-torsor]] each other way is reached from it by first permuting the cups, and also by permuting the saucers afterwards. For example let $a$ exchange the first two cups. Then $j\circ a=b\circ j$ with $b=j\circ a\circ j^{-1}$. This $b$ exchanges the two saucers that carry the first two cups under $j$. With another $j$ the same exchange of cups may correspond to another exchange of saucers. This happens exactly if the first two cups then stand on another pair of saucers.
+
+  *Two groups of order five*
+
+  Let $A$ and $B$ be cyclic groups of order $5$ with generators $x$ and $y$. An isomorphism $A\to B$ sends $x$ to one of the four generators $y,y^2,y^3,y^4$ of $B$, and each choice gives one. The group $\operatorname{Aut}(A)$ has four elements too, $x\mapsto x^k$ for $k=1,2,3,4$. The isomorphism with $x\mapsto y$ looks simplest. But it is marked only by the names $x$ and $y$. If $y^2$ is taken as the generator of $B$, another one looks simplest.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+requires:
+- atom: cat.maps.isomorphisms-torsor
+  capability: read
+  reason: Read the two actions on the set of all matchings.
+parts:
+- id: three-cups-and-three-saucers
+  title: Three cups and three saucers
+- id: two-groups-of-order-five
+  title: Two groups of order five
+lean:
+  path: lean/Arche/Lessons/First/W3Maps/Groupoids.lean
+  declaration: Arche.Lessons.First.W3Maps.Groupoids.eg_cups
+  scope: 'Both examples: the three counts of six, the two ways to reach every other matching, the exchange of two
+    cups and of the saucers that carry them, and the four isomorphisms and four automorphisms for groups of order
+    five. That no matching is marked is read as: none is fixed by all permutations of the cups, and none by all
+    permutations of the saucers. For the sentences on another j it is proved only that some other j gives another
+    exchange of saucers and some other j gives the same one. The words on which isomorphism looks simplest are formalised
+    only as: y² is a generator too, and x ↦ y² is another isomorphism than x ↦ y.'

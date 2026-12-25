@@ -2,8 +2,14 @@ id: cat.bidual.equivalence
 kind: definition
 cluster: cat-bidual
 status: draft
-body: An equivalence of C with D is given by functors F ∶ C → D and G ∶ D → C with natural isomorphisms
-  comparing GF and FG to the respective identities.
+title: Equivalences of categories, by two functors
+gist: There are functors in both directions, and both round trips are naturally isomorphic to the identity.
+body: |-
+  An *equivalence* between the categories $\mathcal C$ and $\mathcal D$ is given by functors $F:\mathcal C\to\mathcal D$ and $G:\mathcal D\to\mathcal C$ and natural isomorphisms
+  $$G\circ F\cong1_{\mathcal C},\qquad F\circ G\cong1_{\mathcal D}.$$
+  The functor $F$ is then also called an equivalence. The categories are called *equivalent* if there is one.
+
+  It is not required that $G(F(A))$ is equal to $A$. It has to be isomorphic to $A$, in a natural way.
 source:
   path: library/sources/S.p333-336.equivalence.json
   part: equivalence

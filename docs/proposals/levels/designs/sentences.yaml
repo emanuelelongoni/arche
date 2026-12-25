@@ -1,0 +1,181 @@
+title: Sentences and truth
+question: What is a sentence, and when is it true?
+answer: >-
+  A sentence is built from fixed symbols by fixed rules, and it says nothing until a structure gives the symbols a
+  meaning. Then its truth can be computed from the truth of its parts. The same sentence may be true in one structure
+  and false in another. What two structures with the same shape have in common, every sentence shares. And a proof is
+  a chain of rules that lead from true sentences to true ones, whatever the structure is.
+belongs: >-
+  A reading belongs if it says what formulas, truth or proofs are, or what follows directly from these definitions.
+  That every sentence without a counterexample has a proof belongs to the inquiry on truth and provability, and what
+  can be built from the finiteness of proofs to the one on compactness.
+readings:
+  - id: true-or-false
+    question: What do "and", "or", "if" and "not" mean?
+    role: spine
+    answer: >-
+      Each is a table. The value of a combined statement depends only on the values of its parts. An implication is
+      false only if its first part is true and its second false, and so it is not the same as its converse. Whatever
+      table one writes down, "and", "or" and "not" are enough to express it, and even a single sign is.
+    opening: >-
+      Four cards lie on the table: E, K, 4, 7. Each has a letter on one side and a number on the other. Someone says
+      "if there is a vowel on one side, there is an even number on the other". Which cards must be turned to check this?
+    able:
+      - compute the value of a formula, and show by a table that two formulas are equivalent
+      - deny an implication, and tell it from its converse
+      - find a formula for a given table
+    atoms: [logic.sentences.normal-form]
+    shows:
+      terms: [logic.sentences.values]
+      proofs: [logic.sentences.normal-form.proof]
+      refutes: [logic.sentences.false-converse]
+    helps:
+      maps/there-and-back: A statement about the elements of a set is a map to the set with the two truth values.
+    leads:
+      truth/what-rules-proof: >-
+        For formulas without quantifiers a table decides what is true. The surprising theorem is that a few axioms and
+        one rule produce exactly these formulas.
+    note: >-
+      Return to the cards after the table for "if": only E and 7 can refute the claim, since only a true first part
+      with a false second part does. The definition of "if" is for saying "for every n: if … then" with one meaning in
+      all cases. Name the laws of De Morgan for the denial of "and" and "or", and let the reader check them by tables.
+      Problem to use: `x.logic.sentences.one-sign`. The tempting step from an implication to its converse breaks in the
+      row where the first part is false. That this is the most frequent error in proofs may be said.
+
+  - id: language
+    question: When is a sentence true?
+    role: spine
+    answer: >-
+      When the structure in which it is read makes it true. A language fixes the symbols, terms name elements, and
+      formulas are statements about them. A structure gives the symbols a meaning, and truth is defined along the way in
+      which the formula is built. It depends only on the variables that are free. A term may be put in place of a
+      variable, if none of its variables gets caught.
+    opening: >-
+      "There is a number whose square is two." True or false? It is the wrong question, and saying why takes the whole
+      page.
+    able:
+      - read a formula, and tell its free variables from its bound ones
+      - decide whether a sentence is true in a given structure by following the definition
+      - insert a term into a formula without changing what is said
+    needs:
+      sentences/true-or-false: Formulas are combined with the same signs, by the same tables.
+      numbers/least: Proofs about all formulas are strong inductions on the number of steps.
+    atoms: [logic.sentences.free-variables, logic.sentences.substitution]
+    shows:
+      terms: [logic.sentences.language, logic.sentences.truth]
+      proofs: [logic.sentences.free-variables.proof, logic.sentences.substitution.proof]
+      refutes: [logic.sentences.false-substitution]
+    leads:
+      group-laws/doing-and-undoing: The laws of a group are three sentences, and a group is a structure in which they are true.
+    note: >-
+      Draw one formula as a tree, with the terms at the leaves, and compute its truth from the leaves to the root. The
+      signs $+$ in a formula and $+$ on the real numbers are different things: one is a mark on paper, the other a map.
+      Say this once, clearly. The definition of truth looks as if it said nothing, since "and" is explained by "and". What
+      it gives is that sentences become objects about which one can prove theorems. The two theorems have proofs of the
+      same kind. Show the first in full and of the second only the step in which the condition is used. The integral
+      with a caught variable is an example of the same accident that readers have met.
+
+  - id: quantifiers
+    question: What changes if "every" and "some" change places?
+    role: spine
+    answer: >-
+      Everything. "For each there is one" lets the second thing depend on the first, so it gives a map. "There is one
+      for all" gives a map that is constant. Only the step from the second to the first is allowed. A denial exchanges
+      every "every" with a "some" and moves inwards.
+    opening: >-
+      Every person has a mother. There is a mother of every person. Two sentences with nearly the same words. Now
+      compare "the distance may be chosen for each point" with "one distance must serve for all points". In this form the confusion lasted for decades in the nineteenth century.
+    able:
+      - deny a sentence with several quantifiers without thinking about its meaning
+      - find the map that a sentence of the form "for every there is" gives
+      - write properties of an order as sentences
+    needs:
+      sentences/language: The meaning of the two quantifiers is defined there.
+      maps/choose: Choosing one element for each of infinitely many others is the axiom of choice.
+    atoms: [logic.sentences.quantifiers]
+    shows:
+      proofs: [logic.sentences.quantifiers.proof]
+      refutes: [logic.sentences.false-swap]
+    leads:
+      contraction/why-has-contraction-fixed-point: Uniform statements are what makes limits behave. There a single factor less than one serves for all points.
+    note: >-
+      Problem to use: `x.logic.sentences.orders`, whose sentences return in the next reading. The picture for the two
+      sentences is a table of zeros and ones: in every column there is a one, or there is a row that has only ones. The
+      false claim breaks where the map $g$ is taken to be constant. Continuity is defined in the text of the example, and
+      nothing more about it is needed here.
+
+  - id: what-is-seen
+    question: What can a language say about the elements of a structure?
+    role: spine
+    answer: >-
+      Nothing that a symmetry destroys. If a bijection respects the symbols, it respects the truth of every formula. So
+      a set that some symmetry moves has no definition. The converse is false: the ordered natural numbers have no
+      symmetry but the identity, and yet more subsets than there are formulas.
+    opening: >-
+      You talk by telephone with someone who knows the complex numbers only by their sums and products. Try to explain
+      to them which of the two square roots of $-1$ you call $i$.
+    able:
+      - show that two structures are not isomorphic by one sentence
+      - define a set by a formula, or show by a symmetry that no formula defines it
+      - explain why there are sets that no formula defines, even without any symmetry
+    needs:
+      sentences/language: Truth in a structure is what the symmetry respects.
+      sentences/quantifiers: The defining formulas use several quantifiers.
+    helps:
+      maps/undo: A symmetry is a bijection of the structure with itself.
+    atoms: [logic.sentences.isomorphism, logic.sentences.invariant]
+    shows:
+      terms: [logic.sentences.definable]
+      proofs: [logic.sentences.isomorphism.proof, logic.sentences.invariant.proof]
+      examples: [logic.sentences.eg-symmetries]
+      refutes: [logic.sentences.false-invariant]
+    leads:
+      homs/isomorphism: Isomorphic groups satisfy the same sentences. The theorem carries across without change.
+      compactness/what-compactness-what-build: >-
+        The converse fails. There are structures with the same true sentences as the natural numbers that are not
+        isomorphic to them.
+      fibres/origin: >-
+        A point that no symmetry can move is special, and where a symmetry moves every point none is. The affine line
+        has no origin for the same reason as the ordered integers have no zero.
+    note: >-
+      Answer the telephone question with complex conjugation. The complex numbers may be used here as pairs of real
+      numbers with the usual product. If the reader has not met them, take the ordered integers and ask for the number
+      $0$. This is one of the ideas that return everywhere: the symmetries of a structure and what can be said in it
+      determine each other as far as they can. In the false claim the counting argument is the one by which Cantor
+      showed that there are more sets of numbers than numbers. The theorem on four squares is quoted.
+
+  - id: rules
+    question: What is a proof?
+    role: spine
+    answer: >-
+      A finite chain of lines, each obtained from earlier ones by a rule. For each sign there are rules to
+      prove a statement with it and rules to use one, and there is the proof by contradiction. They are the steps that everybody makes in proofs. Each leads from
+      true lines to true lines in every structure. So one structure in which a sentence fails shows that it has no
+      proof.
+    opening: >-
+      Assume that $x$ is zero. Then $x$ is zero. As $x$ was arbitrary, every number is zero. Which word is wrong?
+    able:
+      - write a short derivation, and say in words what each step does
+      - name the condition on variables that a wrong proof violates
+      - show that a sentence cannot be derived, by giving a structure
+    needs:
+      sentences/language: The rules for quantifiers insert terms, and soundness speaks of truth in structures.
+      sentences/quantifiers: The example derives one order of the quantifiers from the other.
+    atoms: [logic.sentences.soundness]
+    shows:
+      terms: [logic.sentences.rules]
+      proofs: [logic.sentences.soundness.proof]
+      examples: [logic.sentences.eg-derivation]
+      refutes: [logic.sentences.false-generalise]
+    leads:
+      truth/what-rules-proof: >-
+        Are there enough rules? For formulas without quantifiers the inquiry on truth proves that whatever is true in all
+        cases can be derived.
+      truth/why-consistent-theory-have-model: The same for sentences with quantifiers is Gödel's completeness theorem.
+    note: >-
+      Put each rule beside the sentence that one writes in a proof: "assume", "let x be arbitrary", "there is such an x,
+      call it c", "we distinguish two cases". The rules are for checking a proof without understanding it, and for
+      proving theorems about all proofs. The opening is the false claim. It breaks at "arbitrary": something had been
+      assumed about $x$. The completeness theorem is stated and not proved. Problem to use:
+      `x.logic.sentences.derivable`. Its third sentence is a famous one: in every room with somebody in it there is a
+      person such that, if this person wears a hat, everybody does.

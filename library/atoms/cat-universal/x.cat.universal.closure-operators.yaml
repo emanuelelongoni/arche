@@ -1,0 +1,24 @@
+id: x.cat.universal.closure-operators
+kind: problem
+cluster: cat-universal
+status: draft
+title: Closure operators and families of closed sets
+gist: Three rules for forming closures say the same as a family that is closed under intersections.
+body: |-
+  Let $S$ be a set. A *closure operator* on $S$ gives for each subset $M$ of $S$ a subset $\overline M$ of $S$ such that for all subsets $M$ and $L$
+
+  $$M\subseteq\overline M,\qquad M\subseteq L\ \Rightarrow\ \overline M\subseteq\overline L,\qquad\overline{\overline M}=\overline M.$$
+
+  (a) Let $\mathcal K$ be a family of subsets of $S$ that contains $S$ and the intersection of any non-empty collection of its members, and let $\overline M$ be the smallest member of $\mathcal K$ that contains $M$. Show that this is a closure operator.
+
+  (b) Show that every closure operator on $S$ comes in this way from exactly one family $\mathcal K$.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+exercises:
+- atom: cat.universal.closure
+  capability: apply
+cue: hinted
+difficulty:
+- length

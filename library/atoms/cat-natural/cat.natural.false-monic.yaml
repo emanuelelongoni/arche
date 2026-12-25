@@ -1,0 +1,18 @@
+id: cat.natural.false-monic
+kind: refuted-claim
+cluster: cat-natural
+status: draft
+title: Does a functor keep monic arrows?
+gist: Functors keep isomorphisms, so one may expect that they also keep what can be cancelled.
+body: If $F:\mathcal C\to\mathcal D$ is a functor and $f$ is a monic arrow of $\mathcal C$, then $F(f)$ is monic.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+requires:
+- atom: cat.forget.functor
+  capability: read
+  reason: The claim is about all functors.
+- atom: cat.cancel.mono
+  capability: read
+  reason: The claim is about monic arrows.

@@ -1,0 +1,50 @@
+id: logic.typed.groupoids.proof
+kind: proof
+cluster: logic-typed
+status: draft
+title: Every triple is joined to a trivial one
+gist: The arrow q itself leads from the triple with the identity to the triple with q, and so the value there is
+  forced.
+body: |-
+  *Step 1.* For every triple $(x,y,q)$ the pair $(\operatorname{id}_x,q)$ is an arrow of $E$ from $(x,x,\operatorname{id}_x)$ to $(x,y,q)$. The condition is $q\circ\operatorname{id}_x=q\circ\operatorname{id}_x$.
+
+  *Step 2.* There is at most one element $c$ as in (a), namely $c(x,y,q)=C(\operatorname{id}_x,q)(d(x))$. An element of a family is respected by the maps of all arrows. We use this for the arrow of Step 1 and $c(x,x,\operatorname{id}_x)=d(x)$.
+
+  *Step 3.* The formula of Step 2 defines an element $c$ of $C$ with $c(x,x,\operatorname{id}_x)=d(x)$. The last equation holds, since $(\operatorname{id}_x,\operatorname{id}_x)$ is the identity of $(x,x,\operatorname{id}_x)$. Let $(u,v)$ be an arrow from $(x,y,q)$ to $(x',y',q')$. From $v\circ q=q'\circ u$ we get
+  $$(u,v)\circ(\operatorname{id}_x,q)=(u,\,v\circ q)=(u,\,q'\circ u)=(\operatorname{id}_{x'},q')\circ(u,u).$$
+  Here $(u,u)$ is an arrow from $(x,x,\operatorname{id}_x)$ to $(x',x',\operatorname{id}_{x'})$, and its map carries $d(x)$ to $d(x')$, because $d$ is an element of its family. So $C(u,v)$ carries $c(x,y,q)$ to $C(\operatorname{id}_{x'},q')(d(x'))=c(x',y',q')$.
+
+  *Step 4.* Statement (b) holds. A group is a groupoid with one object, since its product is associative and has a neutral element and inverses. The elements of $*=*$ are the elements of $G$, and $\operatorname{refl}_*$ is the neutral element. $\blacksquare$
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+proves: logic.typed.groupoids
+steps:
+- id: s1
+  output: For every triple $(x,y,q)$ the pair $(\operatorname{id}_x,q)$ is an arrow of $E$ from $(x,x,\operatorname{id}_x)$
+    to $(x,y,q)$.
+  title: An arrow to each triple
+- id: s2
+  output: There is at most one element $c$ as in (a), namely $c(x,y,q)=C(\operatorname{id}_x,q)(d(x))$.
+  title: The value is forced
+  after:
+  - s1
+- id: s3
+  output: The formula of Step 2 defines an element $c$ of $C$ with $c(x,x,\operatorname{id}_x)=d(x)$.
+  title: The value is allowed
+  after:
+  - s2
+- id: s4
+  output: Statement (b) holds.
+  title: A group as an example
+lean:
+  path: lean/Arche/Lessons/First/W1Types/Groupoids.lean
+  declaration: Arche.Lessons.First.W1Types.Groupoids.groupoids
+  scope: 'Parts (a) and (b), by the four steps of the prose: the groupoid E of triples is constructed, a family
+    of sets is a functor to sets, and there is exactly one element c with the given values on the diagonal; a group
+    gives a groupoid with one object whose arrows are its elements. The example is the companion theorem square:
+    the four turns act on the four corners (±1, ±1) by powers of (x, y) ↦ (-y, x), the transport given by the rule
+    J is the turn, refl moves no corner and every other turn moves all; that these are all turns of the plane that
+    keep the square is not proved. Only the definitions of groupoid and functor come from Mathlib. The quoted theorem
+    of Hofmann and Streicher, that all rules can be read in groupoids, is not formalised.'

@@ -1,0 +1,19 @@
+id: mod.sequences.false-ends
+kind: refuted-claim
+cluster: mod-sequences
+status: draft
+title: Do the ends determine the middle?
+gist: A submodule and the quotient by it might be thought to say what the whole module is.
+body: Let $0\to A\to B\to C\to0$ and $0\to A\to B'\to C\to0$ be short exact sequences of modules. Then $B\cong B'$.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+requires:
+- atom: mod.exact.sequence
+  capability: read
+  reason: Know what a short exact sequence is.
+relations:
+- relation: illuminates
+  target: mod.exact.extensions
+  reason: There all possible middle modules for given ends are sorted.

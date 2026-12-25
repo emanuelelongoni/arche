@@ -1,0 +1,43 @@
+id: mod.sequences.eg-clocks
+kind: example
+cluster: mod-sequences
+status: draft
+title: Twelve hours come apart and eight do not
+gist: A clock with twelve hours can be read off from two smaller clocks, and for eight hours the second clock tells
+  nothing new.
+body: |-
+  *Twelve*
+
+  Divide $\mathbb Z/12$ by the subgroup $\{0,3,6,9\}$. The quotient is $\mathbb Z/3$, and the class of a number is its remainder modulo $3$. The number $4$ has the remainder $1$, and $3\cdot4=0$ in $\mathbb Z/12$. So $c\mapsto4c$ is a section. It sends $0,1,2$ to $0,4,8$. Each hour is a sum of one number from $\{0,3,6,9\}$ and one from $\{0,4,8\}$, in exactly one way, for example $11=3+8$ and $7=3+4$.
+
+  In other words, an hour is known from its remainders modulo $4$ and modulo $3$. The part in $\{0,4,8\}$ has the remainder $0$ modulo $4$, and the part in $\{0,3,6,9\}$ has the remainder $0$ modulo $3$.
+
+  *Eight*
+
+  Divide $\mathbb Z/8$ by the subgroup $\{0,2,4,6\}$. The quotient is $\mathbb Z/2$. A section would send $1$ to an odd number $b$ with $2b=0$ in $\mathbb Z/8$. But $2b=0$ only for $b=0$ and $b=4$, and these are even. So there is no section.
+
+  The remainder modulo $4$ already tells the remainder modulo $2$. So these two remainders together distinguish only four of the eight hours. No pair of smaller clocks does better: the order of each element of $\mathbb Z/a\oplus\mathbb Z/b$ with $ab=8$ and $a,b>1$ divides $4$, and $1\in\mathbb Z/8$ has order $8$.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+requires:
+- atom: mod.sequences.coprime
+  capability: apply
+  reason: Decide by the greatest common divisor.
+- atom: mod.sequences.sections
+  capability: apply
+  reason: Write each element as a sum of two parts.
+parts:
+- id: twelve
+  title: Twelve
+- id: eight
+  title: Eight
+lean:
+  path: lean/Arche/Lessons/First/W2Sequences/Clocks.lean
+  declaration: Arche.Lessons.First.W2Sequences.Clocks.eg_clocks
+  scope: 'All claims: the quotients Z/3 and Z/2 with the remainder as the map, the section c -> 4c and its values,
+    the unique sums (from the certified theorem on sections), injectivity of the remainders modulo 4 and 3, and
+    the absence of a section for Z/8 by the argument with 2b = 0. That no pair of smaller clocks does better is
+    stated as: for ab = 8 and a, b > 1 all orders in Z/a + Z/b divide 4, each homomorphism from Z/8 to it has at
+    most four values, and it is not isomorphic to Z/8.'

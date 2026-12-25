@@ -2,8 +2,10 @@ id: cat.forget.laws.proof
 kind: proof
 cluster: cat-forget
 status: draft
-body: Read the assigned tables. At x an identity returns x, and g after f returns g(f(x)). These
-  are precisely the values required in Set.
+title: Compare the values
+gist: A homomorphism and the function under it have the same values.
+body: |-
+  Both equations are between functions, so it is enough to compare values. At $x\in U(G)$ the function $U(1_G)$ has the value $x$, as the identity function does. The function $U(g\circ f)$ has the value $g(f(x))$ at $x$, and this is the value of $U(g)\circ U(f)$ at $x$. $\blacksquare$
 source:
   path: library/sources/S.p254-257.underlying.json
   part: laws.proof

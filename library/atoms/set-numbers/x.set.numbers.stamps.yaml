@@ -1,0 +1,22 @@
+id: x.set.numbers.stamps
+kind: problem
+cluster: set-numbers
+status: draft
+title: Which amounts can be paid with threes and fives?
+gist: Three amounts in a row are enough to pay all larger ones.
+body: |-
+  A natural number $n$ is called *payable* if $n=3a+5b$ with $a,b\in\mathbb N$.
+
+  (a) Show that every $n\ge8$ is payable.
+
+  (b) Which numbers are not payable?
+
+  (c) Someone proves (a) by strong induction: "Let $n\ge8$, and let all smaller numbers from $8$ on be payable. Then $n-3$ is payable, so $n$ is payable." What is missing?
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+requires:
+- atom: set.numbers.least
+  capability: apply
+  reason: Strong induction reaches back by three.

@@ -1,0 +1,27 @@
+id: cat.maps.isomorphisms-torsor
+kind: statement
+cluster: cat-maps
+status: draft
+title: The isomorphisms between two objects
+gist: One isomorphism gives all the others, by composing with the symmetries of either end.
+body: |-
+  Let $A$ and $B$ be objects of a category in which the arrows between any two objects form a set. Let $\operatorname{Iso}(A,B)$ be the set of the isomorphisms from $A$ to $B$.
+
+  (a) The rule $b\cdot j=b\circ j$ is a free action of the group $\operatorname{Aut}(B)$ on $\operatorname{Iso}(A,B)$, and $j\cdot a=j\circ a$ is a free right action of $\operatorname{Aut}(A)$. If $A\cong B$, both are transitive. Then $\operatorname{Iso}(A,B)$ is a torsor under $\operatorname{Aut}(B)$ and a right torsor under $\operatorname{Aut}(A)$ [[grp.actions.torsor]].
+
+  (b) Every $j\in\operatorname{Iso}(A,B)$ gives an isomorphism of groups
+  $$c_j:\operatorname{Aut}(A)\to\operatorname{Aut}(B),\qquad c_j(a)=j\circ a\circ j^{-1}.$$
+  For $b\in\operatorname{Aut}(B)$ one has $c_{b\circ j}(a)=b\circ c_j(a)\circ b^{-1}$. So another choice of $j$ changes $c_j$ by a conjugation.
+
+  (c) If $A\cong B$ and $\operatorname{Aut}(A)$ is finite, then $\operatorname{Aut}(A)$, $\operatorname{Aut}(B)$ and $\operatorname{Iso}(A,B)$ have the same number of elements.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+requires:
+- atom: cat.maps.groupoid
+  capability: read
+  reason: Know the automorphism group of an object and the order of its multiplication.
+- atom: grp.actions.torsor
+  capability: read
+  reason: Know what it means that a set is a torsor under a group, from the left and from the right.

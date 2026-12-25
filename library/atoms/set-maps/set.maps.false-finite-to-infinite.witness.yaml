@@ -1,0 +1,43 @@
+id: set.maps.false-finite-to-infinite.witness
+kind: witness
+cluster: set-maps
+status: draft
+title: Products of sets with two elements
+gist: Each finite product of two-element sets is finite, and the product of a sequence of them is not.
+body: |-
+  *The example*
+
+  Let $X_n=\{0,1\}$ for every $n\ge1$. Consider the statement "the product is a finite set". It is true for $X_1\times\cdots\times X_n$, which has $2^n$ elements. The product $\prod_{n\ge1}X_n$ is the set of all sequences of zeros and ones. For $k\ge1$ let $e_k$ be the sequence with $1$ at the place $k$ and $0$ elsewhere. For $k\ne l$ the sequences $e_k$ and $e_l$ differ at the place $k$. So the product has infinitely many elements.
+
+  *Where the argument breaks*
+
+  Induction gives a statement about each natural number $n$. The set of all indices of the sequence is not one of these numbers, and no step of the induction arrives at it. After any number of steps only finitely many factors have been taken.
+
+  *What this means for choosing*
+
+  One can choose an element from each of $n$ nonempty sets, for every $n$, and this is proved by induction ([[grp.order.finite-choice]]). For an infinite sequence of nonempty sets the same argument proves nothing. If a rule names an element of each set, as for the sets $\{0,1\}$, there is a choice. In general its existence is an axiom of its own.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+refutes: set.maps.false-finite-to-infinite
+requires:
+- atom: grp.order.cartesian-product
+  capability: apply
+  reason: An element of the infinite product is a sequence, and sequences are compared entry by entry.
+- atom: grp.order.finite-choice
+  capability: recognise
+  reason: The statement that holds for finitely many factors.
+parts:
+- id: the-example
+  title: The example
+- id: where-the-argument-breaks
+  title: Where the argument breaks
+- id: what-this-means-for-choosing
+  title: What this means for choosing
+lean:
+  path: lean/Arche/Lessons/First/W1Maps/Gluing.lean
+  declaration: Arche.Lessons.First.W1Maps.Gluing.finite_to_infinite_false
+  scope: 'The refuted claim is stated for every property of sets and every sequence of factors, and shown false
+    for finiteness and factors {0,1}: 2^n elements for n factors, infinitely many sequences e_k for the whole product.
+    The finite choice by induction is proved; that infinite choice is an axiom of its own is not formalised.'

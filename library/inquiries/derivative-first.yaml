@@ -1,0 +1,63 @@
+# What the reader works on alone at the end of the inquiry. The format is in README.md.
+- id: slopes-without-limits
+  title: Slopes without limits
+  question: |-
+    The slope of a sum is the sum of the slopes, and $(fg)' = f'g + fg'$. Forget where these rules come from, and take them as a definition. Let a *derivation* be a rule $D$ that gives to every object of some kind another one, with $D(a + b) = D(a) + D(b)$ and $D(ab) = D(a)\,b + a\,D(b)$.
+
+    1. Find all derivations on the polynomials with real coefficients that send every number to $0$. How much freedom is there?
+    2. What must a derivation do to $1$? To the whole numbers? To the fractions?
+    3. Now drop the rule for sums, and keep the rule for products. Then there are such rules that give to every positive whole number a whole number that is not negative. Take the one with $D(p) = 1$ for every prime number $p$, and put $D(0) = 0$. Calculate $D(n)$ up to $n = 30$. Which numbers have $D(n) = n$? What happens if one repeats $D$ again and again?
+    4. Which theorems on slopes survive without limits, and which do not? Try the rule for quotients, for powers, for a function inside another one, the theorem that slope $0$ means constant, and the mean value theorem.
+    5. Find or invent another place where derivations live.
+  good:
+    - "The first part has a complete answer, with a proof that there are no others."
+    - "Every rule in the fourth part is proved from the definition, or there is an example in which it fails, or it is said which word in it has no meaning any more."
+    - "For the prime numbers there is a proof of at least one general statement, and not only a table."
+    - "The new place in the last part is tested on the two rules."
+  note: |-
+    What is $D(1 \cdot 1)$? And if you know $D(x)$, what is $D(x^2)$?
+
+    In the third part look at the numbers in your table with $D(n) = n$. What do they have in common? Simple questions about this rule are open, for example whether a number can come back to itself after two steps and not after one. So say what you proved and what you only saw. (You may look up V. Ufnarovski and B. Åhlander, *How to differentiate a number*.)
+  why: |-
+    *From a calculation to a definition.* A list of rules that was proved for one kind of object can be taken as the beginning for others. Then one sees which theorems need limits and which are only calculation.
+- id: which-are-slopes
+  title: Which functions are slopes?
+  question: |-
+    Every continuous function on an interval is the slope of another one. Some functions that are not continuous are slopes too, and some are not. Try to find out how wild a slope can be.
+
+    1. Collect examples of functions that are slopes at every point of an interval and are not continuous. Can such a slope be unbounded? Can it be discontinuous at two points, at infinitely many?
+    2. A slope skips no value. Is every function that skips no value a slope? Look for sums: is the sum of two functions that skip no value again one? And the sum of two slopes?
+    3. Is the product of two slopes a slope? Is the square of a slope one? Experiment with $\cos\frac1x$ near $0$.
+    4. Let a sequence of slopes $f_n'$ converge at every point. When is the limit a slope? Give a condition that is enough, and an example without this condition in which the limit is no slope.
+    5. Write a page with the title "How to recognise a slope": what you can prove, what you believe, and what a complete answer would have to look like.
+  good:
+    - "Each question of the first two parts that can be answered with yes or no is decided by a proof or by an example."
+    - "In the third part the average of a function near $0$ is used and not only its values."
+    - "The page at the end keeps apart what is proved and what is believed."
+  note: |-
+    The function that is $\cos\frac1x$ for $x \ne 0$ and $c$ at $0$ is a slope for exactly one number $c$. Which one? Look at the slope of $x^2\sin\frac1x$. And what is the average of $\cos^2$?
+
+    To get many bad points, put small copies of one example side by side, and make them smaller and smaller. Check the slope separately at the point where they pile up. How flat must the copies be?
+  why: |-
+    *An answer by conditions.* "Which functions are slopes?" is a short question without a short answer. One learns to give necessary conditions, sufficient conditions, and examples in between.
+- id: glue
+  title: Glue
+  question: |-
+    The function $e^{-1/x^2}$, with the value $0$ at $0$, has there only derivatives that are $0$. So one can glue it there to the function $0$. Make a workshop out of this.
+
+    1. Build a function with derivatives of all orders on the whole line that is $0$ outside of the numbers from $0$ to $1$ and positive between them. Then build one that is $0$ up to $0$, is $1$ from $1$ on, and never falls.
+    2. Let $f$ and $g$ have derivatives of all orders on the whole line. Glue them: find a function that is $f$ up to $0$ and $g$ from $1$ on. What can you say about the size of its slope in between?
+    3. Cut the function $1$ into infinitely many pieces: functions with derivatives of all orders that are never negative, each $0$ outside of an interval of the length $2$, with the sum $1$ at every point. What is this good for?
+    4. Given are any numbers $c_0, c_1, c_2, \dots$, however fast they grow. Is there a function with derivatives of all orders and $f^{(k)}(0) = c_k$ for all $k$? Begin with finitely many.
+    5. Which of these things can polynomials do? Which can sums of power series do? Explain the difference in one sentence.
+  good:
+    - "The functions of the first part are given by formulas, and it is proved that all derivatives exist at the seams."
+    - "In the third part it is proved that the sum is $1$ and that near each point only finitely many pieces count."
+    - "The fourth part names the difficulty, and says how the pieces are made small."
+    - "The last sentence speaks about what one point or one small piece knows about the whole."
+  note: |-
+    Multiply two flat functions that look in opposite directions. If you have a function with one hump, its integral climbs from one level to another.
+
+    In the fourth part each term $\frac{c_kx^k}{k!}$ may be cut off outside of a small interval. How small must it be, so that the sum still has derivatives?
+  why: |-
+    *Local and global.* With glue one proves something for small pieces and puts the pieces together. Much of geometry is made in this way.

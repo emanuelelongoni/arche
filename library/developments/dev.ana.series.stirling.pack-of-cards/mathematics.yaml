@@ -7,8 +7,14 @@
   lean:
     path: lean/Arche/Developments/PackOfCards/Claim1.lean
     declaration: Arche.Developments.PackOfCards.Claim1.certificate
-    scope: To be written.
-    status: open
+    scope: 'All parts, with tighter bounds: 52! lies between 8.065e67 and 8.066e67, the value of the formula between 8.052e67
+      and 8.053e67. So both roundings of the text, 8.07 and 8.05, are covered.'
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
 - id: m2
   place: '''A sum with half ends'''
   claim: >
@@ -18,8 +24,15 @@
   lean:
     path: lean/Arche/Developments/PackOfCards/Claim2.lean
     declaration: Arche.Developments.PackOfCards.Claim2.certificate
-    scope: To be written.
-    status: open
+    scope: All parts of the claim, for every n >= 1, every f with a continuous slope (one-sided at the ends) and every c.
+      The sum comes from the formula of Euler and Maclaurin with m = 1 in the certificate of ana.gamma.euler-maclaurin,
+      which is integration by parts on every piece, as in the reading.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
 - id: m3
   place: '''Up to one number'' and the exercise ''The rest settles down'''
   claim: >
@@ -30,8 +43,15 @@
   lean:
     path: lean/Arche/Developments/PackOfCards/Claim3.lean
     declaration: Arche.Developments.PackOfCards.Claim3.certificate
-    scope: To be written.
-    status: open
+    scope: 'All parts of the claim, along the steps of the exercise; the integral is taken up to whole numbers n and falls
+      strictly, and the quotient is strictly larger than C. Also proved: q has the slope s except at the whole numbers;
+      for n = 52 the quotient is less than 1.003 C; and 2.39 < C < 2.72.'
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
 - id: m4
   place: '''Equally many heads'', the chance'
   claim: >
@@ -40,8 +60,15 @@
   lean:
     path: lean/Arche/Developments/PackOfCards/Claim4.lean
     declaration: Arche.Developments.PackOfCards.Claim4.certificate
-    scope: To be written.
-    status: open
+    scope: 'All parts of the claim. A row of throws is a map from the 2n places to heads or tails. Also proved: a row has
+      n heads exactly if it has equally many heads and tails, and the share of these rows is (2n)!/(n! n! 4^n). That the
+      share is the chance (a fair coin, independent throws) is left to judgement.'
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
 - id: m5
   place: Exercise 'Powers of the sine'
   claim: >
@@ -50,8 +77,14 @@
   lean:
     path: lean/Arche/Developments/PackOfCards/Claim5.lean
     declaration: Arche.Developments.PackOfCards.Claim5.certificate
-    scope: To be written.
-    status: open
+    scope: 'All parts of the claim, along the steps of the exercise. The recursion, by integration by parts, comes from
+      the certificate of ana.series.wallis. Also proved: the integrals do not grow with m.'
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
 - id: m6
   place: '''Equally many heads'', the end'
   claim: >
@@ -60,8 +93,15 @@
   lean:
     path: lean/Arche/Developments/PackOfCards/Claim6.lean
     declaration: Arche.Developments.PackOfCards.Claim6.certificate
-    scope: To be written.
-    status: open
+    scope: 'All parts of the claim, from the claims m3, m4 and m5 as in the reading, without Mathlib''s formulas of Stirling
+      and Wallis. Also proved: sqrt(2 pi) is the limit of n!/(sqrt(n) (n/e)^n), and the only positive number that can be
+      it.'
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
 - id: m7
   place: '''A smoother and smoother saw'''
   claim: >
@@ -71,8 +111,14 @@
   lean:
     path: lean/Arche/Developments/PackOfCards/Claim7.lean
     declaration: Arche.Developments.PackOfCards.Claim7.certificate
-    scope: To be written.
-    status: open
+    scope: All parts of the claim, for all polynomials with real coefficients and all whole numbers n >= 0. The sum of the
+      cubes is proved by induction, not from the formula of Euler and Maclaurin.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
 - id: m8
   place: Problem 'Two averages'
   claim: >
@@ -81,8 +127,15 @@
   lean:
     path: lean/Arche/Developments/PackOfCards/Claim8.lean
     declaration: Arche.Developments.PackOfCards.Claim8.certificate
-    scope: To be written.
-    status: open
+    scope: 'All parts of the claim, for every real r. Also proved: (n+1)/2 is the arithmetic average of 1, ..., n, and for
+      all large n the geometric average is smaller. For the series the terms are compared with n^(1/2 - r) by the bounds
+      1 and e for the quotient n!/(sqrt(n) (n/e)^n), not by its limit.'
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
 - id: m9
   place: Problem 'Ten terms are enough'
   claim: >
@@ -92,5 +145,12 @@
   lean:
     path: lean/Arche/Developments/PackOfCards/Claim9.lean
     declaration: Arche.Developments.PackOfCards.Claim9.certificate
-    scope: To be written.
-    status: open
+    scope: 'All parts of the claim, by the formula of Euler and Maclaurin with m = 4 and b_4 = x^2(1-x)^2/24 - 1/720, as
+      in the reading, with the certificate of ana.gamma.euler-maclaurin. All inequalities are strict. Also proved: the sum
+      of the first ten terms lies between 1.549767 and 1.549768.'
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer

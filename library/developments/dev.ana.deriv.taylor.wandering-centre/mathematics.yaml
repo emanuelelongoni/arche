@@ -7,8 +7,15 @@
   lean:
     path: lean/Arche/Developments/WanderingCentre/Claim1.lean
     declaration: Arche.Developments.WanderingCentre.Claim1.certificate
-    scope: To be written.
-    status: open
+    scope: 'All parts of the claim. The ten equal digits are proved as equal whole parts after multiplication by 10^10.
+      Also proved: the three terms are the Taylor polynomials of the degrees 5 and 6 at 1, and the sine of 1 lies between
+      0.84147 and 0.841471. The bounds come from Taylor''s theorem with the cosine at a point in between, as on the page.'
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
 - id: m2
   place: '''What one point knows'''
   claim: >
@@ -17,8 +24,16 @@
   lean:
     path: lean/Arche/Developments/WanderingCentre/Claim2.lean
     declaration: Arche.Developments.WanderingCentre.Claim2.certificate
-    scope: To be written.
-    status: open
+    scope: All parts of the claim, for every function, every centre a and every n. The polynomial is also written out in
+      powers of x - a, and for every polynomial the k-th derivative at a is k! times the coefficient of (x - a)^k, which
+      is the calculation of the pause. The proof does not need that f has the n derivatives; this is only needed to read
+      the numbers f^(k)(a) as derivatives.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
 - id: m3
   place: '''The centre goes for a walk'', the slope of the error'
   claim: >
@@ -27,8 +42,15 @@
   lean:
     path: lean/Arche/Developments/WanderingCentre/Claim3.lean
     declaration: Arche.Developments.WanderingCentre.Claim3.certificate
-    scope: To be written.
-    status: open
+    scope: 'All parts of the claim, for every open interval, bounded or not, and every n >= 0. The proof is the walk of
+      the page: every new term cancels what the one before has left. The cases n = 1 and n = 2 of the pause are contained
+      in it.'
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
 - id: m4
   place: Exercise 'Two ways to say it'
   claim: >
@@ -38,8 +60,15 @@
   lean:
     path: lean/Arche/Developments/WanderingCentre/Claim4.lean
     declaration: Arche.Developments.WanderingCentre.Claim4.certificate
-    scope: To be written.
-    status: open
+    scope: Both parts, for a on either side of x, on an open interval, bounded or not. Part 1 comes from the area under
+      the slope of E, part 2 from the mean value theorem for E and (x - t)^(n+1), as in the exercise. An interval that ends
+      at a or x, with one-sided derivatives there, is not covered.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
 - id: m5
   place: '''When the polynomials never arrive'', the sine and e^x'
   claim: >
@@ -48,8 +77,14 @@
   lean:
     path: lean/Arche/Developments/WanderingCentre/Claim5.lean
     declaration: Arche.Developments.WanderingCentre.Claim5.certificate
-    scope: To be written.
-    status: open
+    scope: All parts of the claim, for every real x. Included are the reason of the footnote (the factor |x|/(n+1) from
+      one step to the next is less than 1/2 from some step on) and the series of the sine with its odd powers written out.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
 - id: m6
   place: '''When the polynomials never arrive'', the flat function'
   claim: >
@@ -59,8 +94,16 @@
   lean:
     path: lean/Arche/Developments/WanderingCentre/Claim6.lean
     declaration: Arche.Developments.WanderingCentre.Claim6.certificate
-    scope: To be written.
-    status: open
+    scope: 'All parts of the claim. The 43 zeros are proved as 10^(-44) < e^(-100) < 10^(-43), with f(0.1) = e^(-100). The
+      negative derivative is found by the argument of the pause: with 0 in the place of f on the left the function is smooth,
+      and Bernstein''s theorem would make it 0. That each derivative is a sum of terms c/x^k e^(-1/x^2) is not stated here;
+      it is a step in the certificate of ana.deriv.false-taylor, which this one uses.'
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
 - id: m7
   place: Exercise 'Why the signs are enough'
   claim: >
@@ -70,8 +113,15 @@
   lean:
     path: lean/Arche/Developments/WanderingCentre/Claim7.lean
     declaration: Arche.Developments.WanderingCentre.Claim7.certificate
-    scope: To be written.
-    status: open
+    scope: All parts of the claim, for a bounded interval (a, b), together with the integral of the second part and the
+      bound of the third. On the left of c the point x has to lie in (a, b), too. The substitution and the step to the left
+      come from the certificate of ana.second-proofs.bernstein.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
 - id: m8
   place: Problem 'Is e a fraction?'
   claim: >
@@ -80,8 +130,14 @@
   lean:
     path: lean/Arche/Developments/WanderingCentre/Claim8.lean
     declaration: Arche.Developments.WanderingCentre.Claim8.certificate
-    scope: To be written.
-    status: open
+    scope: All parts of the claim, by the proof of the page. That the terms up to 1/n! become whole numbers after the multiplication
+      by n!, and that the sum of the halves is 2, is included. That e < 3 is taken from Mathlib.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
 - id: m9
   place: Problem 'Peak, valley or neither?'
   claim: >
@@ -91,5 +147,13 @@
   lean:
     path: lean/Arche/Developments/WanderingCentre/Claim9.lean
     declaration: Arche.Developments.WanderingCentre.Claim9.certificate
-    scope: To be written.
-    status: open
+    scope: All parts of the claim, by the proof of the page. It is enough that the derivatives up to the order m exist and
+      are continuous near 0, so functions with continuous derivatives of all orders are included. For odd m every neighbourhood
+      of 0 contains a point with a smaller and one with a larger value than f(0). What the problem says about e^(-1/x^2)
+      is not part of this certificate.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer

@@ -103,7 +103,7 @@ The first form is easy to remember: the error looks like the next term, but with
 ::proofs walk
 
 :::pause
-Which digits of the sine of $1$ are sure? The sum $1 - \frac16 + \frac1{120}$ is a Taylor polynomial at $x = 1$. Of which degree?
+Which digits of the sine of $1$ are sure? The sum $1 - \frac16 + \frac1{120}$ is the value at $x = 1$ of a Taylor polynomial of the sine with the centre $0$. Of which degree?
 +++
 It is $T_5(1)$. But the sixth derivative of the sine is $0$ at $0$, so it is also $T_6(1)$, and this is better. The seventh derivative is $-\cos$. So the error is $-\frac{\cos\xi}{5040}$ with $0 < \xi < 1$. Here $\cos\xi$ is positive and less than $1$. So the error is negative, and its size is less than $0.0002$. So the sine of $1$ lies between $0.84146$ and $0.84167$. Three digits after the point are sure, and the guess is too large.
 :::
@@ -120,13 +120,13 @@ Too large, by less than $\frac1{5040}$. The true value is $0.841470\dots$
 
 ## When the polynomials never arrive
 
-For a fixed $x$ take more and more terms. For the sine and for $e^x$ the error goes to $0$ for every $x$. For between $0$ and $x$ all their derivatives stay below one bound, and $n!$ wins against [every power][^wins]. So the function is the sum of an infinite series:
+For a fixed $x$ take more and more terms. For the sine and for $e^x$ the error goes to $0$ for every $x$. The reason: between $0$ and $x$ the size of all their derivatives stays below one bound, and $n!$ wins against [every power][^wins]. So the function is the sum of an infinite series:
 
 $$\sin x = x - \frac{x^3}{3!} + \frac{x^5}{5!} - \cdots$$
 
 [^wins]: From $\frac{|x|^n}{n!}$ to the next one the factor is $\frac{|x|}{n + 1}$, and from some step on it is less than $\frac12$. [How can one see whether an infinite sum has a value?](/read/dev.ana.series.blocks.over-the-edge)
 
-Such a series, with the coefficients $\frac{f^{(k)}(a)}{k!}$, is called the *Taylor series* of $f$ at $a$.
+The series with the terms $\frac{f^{(k)}(a)}{k!}(x - a)^k$ for $k = 0, 1, 2, \dots$ is called the *Taylor series* of $f$ at $a$.
 
 So the sine at the single point $0$ knows the sine everywhere! Is it always like this?
 
@@ -219,7 +219,7 @@ How large is $n!\,\frac{e^\xi}{(n + 1)!}$?
 :::write extrema proof | Peak, valley or neither?
 Let $f$ have derivatives of all orders, and $f'(0) = 0$. A *valley* at $0$ means that $f(x) > f(0)$ for all $x \ne 0$ near $0$, and a *peak* that $f(x) < f(0)$ for all these $x$.
 
-1. Suppose that some derivative is not $0$ at $0$, and let $f^{(m)}$ be the first one. When does $f$ have a peak at $0$, when a valley, and when neither?
+1. Suppose that $f^{(k)}(0) \ne 0$ for some $k \ge 1$, and let $m$ be the smallest such $k$. When does $f$ have a peak at $0$, when a valley, and when neither?
 2. What does this rule say about $e^{-1/x^2}$? Has it a valley at $0$?
 +++ hint
 $f(x) = f(0) + \frac{f^{(m)}(\xi)}{m!}x^m$. Which sign has $f^{(m)}(\xi)$ if $x$ is small?

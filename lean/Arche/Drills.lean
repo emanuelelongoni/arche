@@ -385,3 +385,5 @@ import Arche.Drills.Items.UnderTheBell
 import Arche.Drills.Items.AskOneGroup
 import Arche.Drills.Items.WriteItOnce
 import Arche.Drills.Items.NoBestClock
+import Arche.Drills.Items.WanderingCentre
+import Arche.Drills.Items.PackOfCards

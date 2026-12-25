@@ -161,53 +161,81 @@ theorem another_centre :
     norm_num [Nat.factorial]
     ring
 
+/-- The product rule, used `k` times: if `h` has derivatives of all orders on an open set, then the
+`k`-th derivative of `xᵐ⁺ᵏ h(x)` still has the factor `xᵐ` there. -/
+theorem factor_stays {s : Set ℝ} (hs : IsOpen s) (k : ℕ) :
+    ∀ (m : ℕ) (h : ℝ → ℝ), ContDiffOn ℝ ∞ h s → ∃ g : ℝ → ℝ, ContDiffOn ℝ ∞ g s ∧
+      ∀ x ∈ s, iteratedDeriv k (fun x => x ^ (m + k) * h x) x = x ^ m * g x := by
+  induction k with
+  | zero => exact fun m h hh => ⟨h, hh, fun x _ => by simp⟩
+  | succ k ih =>
+    intro m h hh
+    obtain ⟨g, hg, e⟩ := ih (m + 1) h hh
+    refine ⟨fun x => (m + 1) * g x + x * deriv g x,
+      (contDiffOn_const.mul hg).add (contDiffOn_id.mul (hg.deriv_of_isOpen hs (by simp))),
+      fun x hx => ?_⟩
+    have e' : iteratedDeriv k (fun x => x ^ (m + (k + 1)) * h x) =ᶠ[𝓝 x]
+        fun x => x ^ (m + 1) * g x := by
+      filter_upwards [hs.mem_nhds hx] with y hy
+      rw [← e y hy, show m + (k + 1) = m + 1 + k by ring]
+    have dg : HasDerivAt g (deriv g x) x :=
+      ((hg.differentiableOn (by simp)).differentiableAt (hs.mem_nhds hx)).hasDerivAt
+    have dm : HasDerivAt (fun x => x ^ (m + 1) * g x) _ x := (hasDerivAt_pow (m + 1) x).mul dg
+    rw [iteratedDeriv_succ, e'.deriv_eq, dm.deriv]
+    push_cast
+    ring
+
 /-- Drill `dev.ana.deriv.taylor.wandering-centre/without-differentiating`. The sixth derivative of
-`1 / (1 - x²)` at `0` is `720`. For `|x| < 1` the function is the sum of `1 + x² + x⁴ + ⋯`. What comes
-after `x⁶` is small compared with `x⁶` near `0`, and every polynomial of degree at most `6` that comes so
-close is `1 + x² + x⁴ + x⁶`; its coefficient of `x⁶` is the sixth derivative divided by `720`. -/
+`1 / (1 - x²)` at `0` is `720`. The function is `1 + x² + x⁴ + x⁶ + x⁸/(1 - x²)` wherever `1 - x²` is not `0`.
+The first seven derivatives of the last term have a factor `x` between `-1` and `1`, and so are `0` at
+`0`. So the sixth derivative at `0` is that of the polynomial, `6! · 1`. -/
 theorem without_differentiating :
     iteratedDeriv 6 (fun x : ℝ => 1 / (1 - x ^ 2)) 0 = 720 ∧
-    (∀ x : ℝ, |x| < 1 → HasSum (fun k : ℕ => x ^ (2 * k)) (1 / (1 - x ^ 2))) ∧
-    ((fun x : ℝ => 1 / (1 - x ^ 2) - (1 + x ^ 2 + x ^ 4 + x ^ 6)) =o[𝓝 0] fun x : ℝ => x ^ 6) ∧
-    ∀ p : ℝ[X], p.natDegree ≤ 6 →
-      ((fun x : ℝ => 1 / (1 - x ^ 2) - p.eval x) =o[𝓝 0] fun x : ℝ => x ^ 6) →
-      p = 1 + X ^ 2 + X ^ 4 + X ^ 6 ∧
-        p.coeff 6 = iteratedDeriv 6 (fun x : ℝ => 1 / (1 - x ^ 2)) 0 / 720 := by
-  have hs : ContDiffOn ℝ (6 : ℕ) (fun x : ℝ => 1 / (1 - x ^ 2)) (Ioo (-1) 1) :=
-    contDiffOn_const.div (contDiffOn_const.sub (contDiffOn_id.pow 2)) fun x hx => by
-      have : x ^ 2 < 1 := by nlinarith [hx.1, hx.2]
-      linarith
-  have close : (fun x : ℝ => 1 / (1 - x ^ 2) - (1 + x ^ 2 + x ^ 4 + x ^ 6)) =o[𝓝 0]
-      fun x : ℝ => x ^ 6 := by
-    have h0 : Tendsto (fun x : ℝ => x ^ 2 / (1 - x ^ 2)) (𝓝 0) (𝓝 0) := by
-      have : ContinuousAt (fun x : ℝ => x ^ 2 / (1 - x ^ 2)) 0 :=
-        ContinuousAt.div (f := fun x : ℝ => x ^ 2) (g := fun x : ℝ => 1 - x ^ 2)
-        (by fun_prop) (by fun_prop) (by norm_num)
-      simpa [ContinuousAt] using this
-    refine (((Asymptotics.isLittleO_one_iff ℝ).2 h0).mul_isBigO
-      (Asymptotics.isBigO_refl (fun x : ℝ => x ^ 6) (𝓝 0))).congr' ?_ (by simp)
-    filter_upwards [Metric.ball_mem_nhds (0 : ℝ) one_pos] with x hx
-    have hx := abs_lt.1 (mem_ball_zero_iff.1 hx)
-    have : 1 - x ^ 2 ≠ 0 := by nlinarith [hx.1, hx.2]
+    (∀ x : ℝ, 1 - x ^ 2 ≠ 0 →
+      1 / (1 - x ^ 2) = 1 + x ^ 2 + x ^ 4 + x ^ 6 + x ^ 8 / (1 - x ^ 2)) ∧
+    (∀ k : ℕ, k ≤ 7 →
+      (∃ g : ℝ → ℝ, ContDiffOn ℝ ∞ g (Ioo (-1) 1) ∧ ∀ x ∈ Ioo (-1 : ℝ) 1,
+        iteratedDeriv k (fun x : ℝ => x ^ 8 / (1 - x ^ 2)) x = x * g x) ∧
+      iteratedDeriv k (fun x : ℝ => x ^ 8 / (1 - x ^ 2)) 0 = 0) ∧
+    iteratedDeriv 6 (fun x : ℝ => 1 / (1 - x ^ 2)) 0 =
+      iteratedDeriv 6 (fun x : ℝ => 1 + x ^ 2 + x ^ 4 + x ^ 6) 0 ∧
+    iteratedDeriv 6 (fun x : ℝ => 1 + x ^ 2 + x ^ 4 + x ^ 6) 0 = (6 ! : ℝ) * 1 := by
+  have h0 : (0 : ℝ) ∈ Ioo (-1 : ℝ) 1 := by norm_num
+  have ne : ∀ x ∈ Ioo (-1 : ℝ) 1, 1 - x ^ 2 ≠ 0 := fun x hx => by nlinarith [hx.1, hx.2]
+  have hi : ContDiffOn ℝ ∞ (fun x : ℝ => 1 / (1 - x ^ 2)) (Ioo (-1) 1) :=
+    contDiffOn_const.div (contDiffOn_const.sub (contDiffOn_id.pow 2)) ne
+  have split : ∀ x : ℝ, 1 - x ^ 2 ≠ 0 →
+      1 / (1 - x ^ 2) = 1 + x ^ 2 + x ^ 4 + x ^ 6 + x ^ 8 / (1 - x ^ 2) := fun x hx => by
     field_simp
     ring
-  let q : ℝ[X] := 1 + X ^ 2 + X ^ 4 + X ^ 6
-  have hq : q.natDegree ≤ 6 := by simp only [q]; compute_degree
-  have hq6 : q.coeff 6 = 1 := by simp [q, Polynomial.coeff_one, Polynomial.coeff_X_pow]
-  have hqe : ∀ x, q.eval x = 1 + x ^ 2 + x ^ 4 + x ^ 6 := fun x => by simp [q]
-  have six := coeff_of_close one_pos hs hq (by simpa only [hqe] using close) le_rfl
-  have f6 : ((6 ! : ℕ) : ℝ) = 720 := by norm_num [Nat.factorial]
-  rw [hq6, f6] at six
-  refine ⟨by linarith, fun x hx => ?_, close, fun p hp h => ⟨?_, ?_⟩⟩
-  · have := hasSum_geometric_of_lt_one (sq_nonneg x) ((sq_lt_one_iff_abs_lt_one x).2 hx)
-    simpa only [pow_mul, one_div] using this
-  · refine sub_eq_zero.1 (eq_zero_of_isLittleO (n := 6)
-      ((Polynomial.natDegree_sub_le p q).trans (max_le hp hq)) ?_)
-    refine (close.sub h).congr_left fun x => ?_
-    rw [eval_sub, hqe]
-    ring
-  · rw [← f6]
-    exact coeff_of_close one_pos hs hp h le_rfl
+  have rest : ∀ k : ℕ, k ≤ 7 →
+      (∃ g : ℝ → ℝ, ContDiffOn ℝ ∞ g (Ioo (-1) 1) ∧ ∀ x ∈ Ioo (-1 : ℝ) 1,
+        iteratedDeriv k (fun x : ℝ => x ^ 8 / (1 - x ^ 2)) x = x * g x) ∧
+      iteratedDeriv k (fun x : ℝ => x ^ 8 / (1 - x ^ 2)) 0 = 0 := fun k hk => by
+    obtain ⟨g, hg, e⟩ := factor_stays isOpen_Ioo k 1 (fun x => x ^ (7 - k) * (1 / (1 - x ^ 2)))
+      ((contDiffOn_id.pow _).mul hi)
+    have same : (fun x : ℝ => x ^ (1 + k) * (x ^ (7 - k) * (1 / (1 - x ^ 2)))) =
+        fun x => x ^ 8 / (1 - x ^ 2) := funext fun x => by
+      rw [← mul_assoc, ← pow_add, show 1 + k + (7 - k) = 8 by omega, mul_one_div]
+    simp only [same, pow_one] at e
+    exact ⟨⟨g, hg, e⟩, by rw [e 0 h0, zero_mul]⟩
+  have poly : iteratedDeriv 6 (fun x : ℝ => 1 + x ^ 2 + x ^ 4 + x ^ 6) 0 = (6 ! : ℝ) * 1 := by
+    let q : ℝ[X] := 1 + X ^ 2 + X ^ 4 + X ^ 6
+    have hq : q.natDegree ≤ 6 := by simp only [q]; compute_degree
+    have hq6 : q.coeff 6 = 1 := by simp [q, Polynomial.coeff_one, Polynomial.coeff_X_pow]
+    have := coeff_of_close (f := fun x : ℝ => 1 + x ^ 2 + x ^ 4 + x ^ 6) one_pos
+      (by fun_prop) hq (by simp [q]) le_rfl
+    rw [hq6, eq_div_iff (by positivity)] at this
+    linarith
+  have eq : iteratedDeriv 6 (fun x : ℝ => 1 / (1 - x ^ 2)) 0 =
+      iteratedDeriv 6 (fun x : ℝ => 1 + x ^ 2 + x ^ 4 + x ^ 6) 0 := by
+    have near : (fun x : ℝ => 1 / (1 - x ^ 2)) =ᶠ[𝓝 0]
+        (fun x : ℝ => 1 + x ^ 2 + x ^ 4 + x ^ 6) + fun x => x ^ 8 / (1 - x ^ 2) := by
+      filter_upwards [isOpen_Ioo.mem_nhds h0] with x hx using split x (ne x hx)
+    have sr : ContDiffAt ℝ (6 : ℕ) (fun x : ℝ => x ^ 8 / (1 - x ^ 2)) 0 :=
+      ContDiffAt.div (by fun_prop) (by fun_prop) (by norm_num)
+    rw [near.iteratedDeriv_eq, iteratedDeriv_add (by fun_prop) sr, (rest 6 (by norm_num)).2, add_zero]
+  exact ⟨by rw [eq, poly]; norm_num [Nat.factorial], split, rest, eq, poly⟩
 
 /-! ### A value with a guarantee -/
 
@@ -315,7 +343,7 @@ polynomials at `0`. For all `x > 0` the polynomial is not larger than the functi
 `cos x`; for `ln(1 + x)` and for `sin x` it is larger at every `x > 0`. To the right of the centre the sign of
 the error is the sign of the next derivative at a point in between. For `cos x` this derivative is `cos` and
 takes both signs, but the difference is `0` at `0` and has the slope `x - sin x ≥ 0`. The slope of
-`ln(1 + x)` falls. -/
+`ln(1 + x)` falls. The difference `x - sin x` is `0` at `0` and has the slope `1 - cos x ≥ 0`. -/
 theorem which_is_sure :
     (∀ x : ℝ, T Real.exp 2 0 x = 1 + x + x ^ 2 / 2 ∧ T (fun x => Real.log (1 + x)) 1 0 x = x ∧
       T Real.cos 2 0 x = 1 - x ^ 2 / 2 ∧ T Real.cos 3 0 x = 1 - x ^ 2 / 2 ∧ T Real.sin 1 0 x = x) ∧
@@ -330,10 +358,14 @@ theorem which_is_sure :
       (∀ x : ℝ, HasDerivAt (fun x => Real.cos x - (1 - x ^ 2 / 2)) (x - Real.sin x) x) ∧
       ∀ x : ℝ, 0 ≤ x → 0 ≤ x - Real.sin x) ∧
     ((∀ x : ℝ, 0 ≤ x → HasDerivAt (fun x => Real.log (1 + x)) (1 / (1 + x)) x) ∧
-      StrictAntiOn (fun x : ℝ => 1 / (1 + x)) (Ici 0)) := by
+      StrictAntiOn (fun x : ℝ => 1 / (1 + x)) (Ici 0)) ∧
+    ((0 : ℝ) - Real.sin 0 = 0 ∧ (∀ x : ℝ, HasDerivAt (fun x => x - Real.sin x) (1 - Real.cos x) x) ∧
+      ∀ x : ℝ, 0 ≤ 1 - Real.cos x) := by
   refine ⟨taylor_polynomials, fun x hx => Real.quadratic_le_exp_of_nonneg hx.le, fun x hx => ?_,
     fun x _ => Real.one_sub_sq_div_two_le_cos, fun x hx => Real.sin_lt hx, ?_,
-    ⟨?_, Real.cos_one_pos, by simp⟩, ⟨by simp, fun x => ?_, fun x hx => ?_⟩, fun x hx => ?_, ?_⟩
+    ⟨?_, Real.cos_one_pos, by simp⟩, ⟨by simp, fun x => ?_, fun x hx => ?_⟩, ⟨fun x hx => ?_, ?_⟩,
+    ⟨by simp, fun x => (hasDerivAt_id' x).sub (Real.hasDerivAt_sin x),
+      fun x => sub_nonneg.2 (Real.cos_le_one x)⟩⟩
   · have := Real.log_lt_sub_one_of_pos (x := 1 + x) (by linarith) (by linarith)
     linarith
   · intro f hf n a x hx
@@ -578,22 +610,42 @@ theorem signs_of_derivatives :
   have := sub_pos.2 hx.2
   positivity
 
-/-- Drill `dev.ana.deriv.taylor.wandering-centre/converges-to-the-wrong`. Yes: there is a function with
-derivatives of all orders whose Taylor series at `0` converges for every `x`, with a sum at `1` other than
-`f(1)`. For `e^(-1/x²)` with the value `0` at `0` all derivatives at `0` are `0`, the series has the sum `0`
-everywhere, and `f(1) = 1/e`. -/
+/-- The function of the drill `converges-to-the-wrong`: `eˣ + e^(-1/x²)` for `x ≠ 0`, and `1` at `0`. -/
+noncomputable def expFlat (x : ℝ) : ℝ :=
+  if x = 0 then 1 else Real.exp x + Real.exp (-(1 / x ^ 2))
+
+/-- Drill `dev.ana.deriv.taylor.wandering-centre/converges-to-the-wrong`. No: the function
+`f(x) = eˣ + e^(-1/x²)`, `f(0) = 1`, has derivatives of all orders on the whole line, and its Taylor series
+at `0` converges for every `x`, but the sum at `1` is not `f(1)`. The second part has at `0` only
+derivatives that are `0`, so `f` has at `0` the derivatives of `eˣ`. The sum of the series is `eˣ` for every
+`x`, so it is `e` at `1`, and `f(1) = e + 1/e`. -/
 theorem converges_to_the_wrong :
-    (∃ f : ℝ → ℝ, ContDiff ℝ ∞ f ∧
-      (∀ x : ℝ, Summable fun k : ℕ => iteratedDeriv k f 0 / (k ! : ℝ) * x ^ k) ∧
-      ∑' k : ℕ, iteratedDeriv k f 0 / (k ! : ℝ) * 1 ^ k ≠ f 1) ∧
-    ContDiff ℝ ∞ flat ∧ (flat = fun x => if x = 0 then 0 else Real.exp (-(1 / x ^ 2))) ∧
+    ContDiff ℝ ∞ expFlat ∧
+    (∀ x : ℝ, Summable fun k : ℕ => iteratedDeriv k expFlat 0 / (k ! : ℝ) * x ^ k) ∧
+    ∑' k : ℕ, iteratedDeriv k expFlat 0 / (k ! : ℝ) * 1 ^ k ≠ expFlat 1 ∧
+    (expFlat = fun x => Real.exp x + flat x) ∧
     (∀ k, iteratedDeriv k flat 0 = 0) ∧
-    (∀ x : ℝ, HasSum (fun k : ℕ => iteratedDeriv k flat 0 / (k ! : ℝ) * x ^ k) 0) ∧
-    flat 1 = 1 / Real.exp 1 := by
-  refine ⟨⟨flat, flat_smooth, fun x => (witness.2.1 x).summable, ?_⟩, flat_smooth, rfl,
-    fun k => (witness.1 k).2, witness.2.1, ?_⟩
-  · rw [(witness.2.1 1).tsum_eq]
-    exact (witness.2.2.1 1 one_ne_zero).ne
-  · simp [flat, Real.exp_neg]
+    (∀ k, iteratedDeriv k expFlat 0 = iteratedDeriv k Real.exp 0) ∧
+    (∀ x : ℝ, HasSum (fun k : ℕ => iteratedDeriv k expFlat 0 / (k ! : ℝ) * x ^ k) (Real.exp x)) ∧
+    expFlat 1 = Real.exp 1 + 1 / Real.exp 1 := by
+  have parts : expFlat = Real.exp + flat := funext fun x => by
+    by_cases hx : x = 0 <;> simp [expFlat, flat, hx]
+  have zero : ∀ k, iteratedDeriv k flat 0 = 0 := fun k => (witness.1 k).2
+  have same : ∀ k, iteratedDeriv k expFlat 0 = iteratedDeriv k Real.exp 0 := fun k => by
+    rw [parts, iteratedDeriv_add (Real.contDiff_exp.contDiffAt)
+      (flat_smooth.contDiffAt.of_le (nat_le k)), zero, add_zero]
+  have sum : ∀ x : ℝ,
+      HasSum (fun k : ℕ => iteratedDeriv k expFlat 0 / (k ! : ℝ) * x ^ k) (Real.exp x) := fun x => by
+    have h := NormedSpace.expSeries_div_hasSum_exp (𝔸 := ℝ) x
+    rw [← Real.exp_eq_exp_ℝ] at h
+    refine h.congr_fun fun k => ?_
+    rw [same, iteratedDeriv_eq_iterate, Real.iter_deriv_exp, Real.exp_zero]
+    ring
+  have one : expFlat 1 = Real.exp 1 + 1 / Real.exp 1 := by simp [expFlat, Real.exp_neg]
+  refine ⟨parts ▸ Real.contDiff_exp.add flat_smooth, fun x => (sum x).summable, ?_, parts, zero,
+    same, sum, one⟩
+  rw [(sum 1).tsum_eq, one]
+  have : 0 < 1 / Real.exp 1 := by positivity
+  linarith
 
 end Arche.Drills.Items.WanderingCentre

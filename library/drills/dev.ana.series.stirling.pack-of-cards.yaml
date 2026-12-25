@@ -13,15 +13,19 @@ piles:
     form: numbers
     question: For $f(x) = x^2$ and the whole numbers from $0$ to $60$ one adds $\frac{f(0)}2 + f(1) + f(2) + \cdots + f(59)
       + \frac{f(60)}2$. By how much is this larger than $\int_0^{60}x^2\,dx$?
+    rows:
+    - the difference
     answer: 10
     explanation: On the piece from $k$ to $k + 1$ the difference is $\int_0^1\left(u - \frac12\right) \cdot 2(k + u)\,du$.
       The part with $k$ is $0$, because $u - \frac12$ has the average $0$. What remains is $2\left(\frac13 - \frac14\right)
       = \frac16$, on every piece the same. Sixty pieces give $10$.
     lean:
-      status: open
+      status: certified
       path: lean/Arche/Drills/Items/PackOfCards.lean
       declaration: Arche.Drills.Items.PackOfCards.sixty_pieces
-      scope: To be written.
+      scope: For x^2 from 0 to 60 the sum with half ends is larger than the integral by exactly 10. On every piece from
+        k to k + 1 (k any real number) the difference is the integral of the explanation, its part with k is 0, and the
+        rest is 2(1/3 - 1/4) = 1/6.
   - id: dev.ana.series.stirling.pack-of-cards/above-or-below
     marks: {purpose: see-the-sign-of-the-gap, capability: recognise, about: [ana.gamma.euler-maclaurin], needs: [], world: numbers,
       load: 2, belief: 'For a rising function the sum is too large, for a falling one it is too small.'}
@@ -46,16 +50,20 @@ piles:
       and for $\frac1x$, whose slope $-\frac1{x^2}$ rises although the function falls. The slopes of $\sqrt x$ and of $\ln
       x$ fall, and so the chords lie below the graph.
     lean:
-      status: open
+      status: certified
       path: lean/Arche/Drills/Items/PackOfCards.lean
       declaration: Arche.Drills.Items.PackOfCards.above_or_below
-      scope: To be written.
+      scope: Over the whole numbers from 1 to 10 the sum with half ends is larger than the area exactly for x^3 and 1/x,
+        and smaller for the square root and ln x. The slopes of the first two rise and their graphs lie strictly below their
+        chords, the slopes of the other two fall and the chords lie below the graph; 1/x falls and has the slope -1/x^2.
+        The rule is proved for every continuous function with a rising or a falling slope between two whole numbers.
   - id: dev.ana.series.stirling.pack-of-cards/a-longer-piece
     marks: {purpose: choose-the-antiderivative, capability: apply, about: [ana.integral.parts], needs: [], world: numbers,
       load: 2, belief: The weights are always one half.}
     form: numbers
-    question: On the piece from $0$ to $6$ we write $\int_0^6 f(x)\,dx = w_1f(6) + w_0f(0) - \int_0^6(x - c)\,f'(x)\,dx$,
-      by parts. For which $c$ has $x - c$ the average $0$ on this piece? And how large are $w_1$ and $w_0$ then?
+    question: On the piece from $0$ to $6$ we write, for a function $f$ with a continuous slope, $\int_0^6 f(x)\,dx = w_1f(6)
+      + w_0f(0) - \int_0^6(x - c)\,f'(x)\,dx$, by parts. For which $c$ has $x - c$ the average $0$ on this piece? And how
+      large are $w_1$ and $w_0$ then?
     rows:
     - $c$
     - $w_1$
@@ -67,26 +75,28 @@ piles:
     explanation: 'The average of $x$ from $0$ to $6$ is $3$, so $c = 3$. By parts the ends give $(6 - c)f(6) - (0 - c)f(0)$,
       that is, $3f(6) + 3f(0)$. This is the area under the chord: the width $6$ times the average of the two heights.'
     lean:
-      status: open
+      status: certified
       path: lean/Arche/Drills/Items/PackOfCards.lean
       declaration: Arche.Drills.Items.PackOfCards.a_longer_piece
-      scope: To be written.
+      scope: c = 3, w1 = 3, w0 = 3 are the only numbers for which x - c has the average 0 from 0 to 6 and the formula holds
+        for every f with a continuous slope. For every c the ends give (6 - c)f(6) - (0 - c)f(0), and 3f(6) + 3f(0) is the
+        area under the chord.
 - name: cards
   title: Large factorials
   show: 3
-  place: after "The circle comes in through the powers of the sine"
-  note: '*What cancels, and what remains?* Put the formula in, and look at the largest powers first. A quotient that goes
-    to $1$ says how large something is in proportion, and nothing more.'
+  place: after "are the chances of equally many heads and tails"
+  note: '*What cancels, and what remains?* Put the formula for large factorials in, and look at the largest powers first.
+    Then try the claim on one number that you know.'
   items:
   - id: dev.ana.series.stirling.pack-of-cards/more-throws
     marks: {purpose: use-the-chance-of-a-tie, capability: apply, about: [ana.series.stirling], needs: [], world: chances,
       load: 2, belief: A hundred times as many throws make the chance a hundred times smaller.}
     form: numbers
-    question: One throws a coin very often, an even number of times. The chance of equally many heads and tails is small.
-      By about which factor does it become smaller if one throws $100$ times as often? And how many times as often must
-      one throw to make it half as large?
+    question: One throws a fair coin very often, an even number of times. The chance of equally many heads and tails is
+      small. By about which number is it divided if one throws $100$ times as often? And how many times as often must one
+      throw to make it half as large?
     rows:
-    - the factor
+    - divided by
     - how many times as often
     answer:
     - 10
@@ -94,10 +104,13 @@ piles:
     explanation: With $2n$ throws the chance is about $\frac1{\sqrt{\pi n}}$. If $n$ becomes $100$ times as large, the root
       becomes $10$ times as large. For half the chance the root must double, so $n$ must become $4$ times as large.
     lean:
-      status: open
+      status: certified
       path: lean/Arche/Drills/Items/PackOfCards.lean
       declaration: Arche.Drills.Items.PackOfCards.more_throws
-      scope: To be written.
+      scope: For a fair coin, with the chance defined by counting the rows of 2n throws, the chance of a tie divided by
+        1/sqrt(pi n) goes to 1, and the chance goes to 0. With 100 times as many throws the factor goes to 10. The chance
+        becomes half as large in the limit if and only if the number of throws grows by a factor that goes to 4. All statements
+        are limits; 'about' is read in this sense.
   - id: dev.ana.series.stirling.pack-of-cards/who-wins
     marks: {purpose: compare-growth, capability: recognise, about: [ana.series.stirling], needs: [], world: numbers, load: 3,
       belief: A power with a large base grows faster than the factorial.}
@@ -117,15 +130,17 @@ piles:
     answer:
     - 1
     - 3
-    explanation: $n!$ is about $\left(\frac ne\right)^n$ times a small factor of the size of $\sqrt n$. The quotient by
-      $c^n \cdot n^n$ is about $\left(\frac1{ec}\right)^n\sqrt{2\pi n}$. It goes to $0$ for $c = 1$ and for $c = \frac12$,
-      since $e > 2$. For $c = \frac13$ it grows without a bound, since $e < 3$. And $1000^n$ loses, because the factors
-      of $n!$ are in the end larger than $1000$.
+    explanation: $n!$ is about $\left(\frac ne\right)^n$ times a factor of the size of $\sqrt n$, which is small in comparison.
+      The quotient by $c^n \cdot n^n$ is about $\left(\frac1{ec}\right)^n\sqrt{2\pi n}$. It goes to $0$ for $c = 1$ and
+      for $c = \frac12$, since $e > 2$. For $c = \frac13$ it grows without a bound, since $e < 3$. And $1000^n$ loses, because
+      the factors of $n!$ are in the end larger than $1000$.
     lean:
-      status: open
+      status: certified
       path: lean/Arche/Drills/Items/PackOfCards.lean
       declaration: Arche.Drills.Items.PackOfCards.who_wins
-      scope: To be written.
+      scope: n! divided by the number goes to 0 exactly for n^n and (n/2)^n; for 1000^n and (n/3)^n the quotient grows without
+        a bound. For every c > 0 the quotient by c^n n^n is about (1/(ec))^n sqrt(2 pi n), that is, the quotient of the
+        two goes to 1, and 2 < e < 3. From n to n + 1 the quotient by 1000^n is multiplied by (n + 1)/1000.
   - id: dev.ana.series.stirling.pack-of-cards/quotient-and-difference
     marks: {purpose: relative-is-not-absolute, capability: explain, about: [ana.series.stirling], needs: [], world: numbers,
       load: 2, belief: 'If the quotient goes to 1, the difference goes to 0.'}
@@ -133,14 +148,16 @@ piles:
     question: The quotient of $n!$ and $S_n = \sqrt{2\pi n}\left(\frac ne\right)^n$ goes to $1$. Does the difference $n!
       - S_n$ go to $0$?
     answer: false
-    explanation: Already for the cards, $n = 52$, the difference is larger than $10^{65}$. The quotient is about $1 + \frac1{12n}$,
-      so the difference is about $\frac{n!}{12n}$, and this grows without a bound. The error is small in proportion, and
-      not small as a number.
+    explanation: Already for $n = 52$, the number of cards in a pack, the difference is larger than $10^{65}$. A finer calculation
+      shows that the quotient is about $1 + \frac1{12n}$. So the difference is about $\frac{n!}{12n}$, and this grows without
+      a bound. The error is small in proportion, and not small as a number.
     lean:
-      status: open
+      status: certified
       path: lean/Arche/Drills/Items/PackOfCards.lean
       declaration: Arche.Drills.Items.PackOfCards.quotient_and_difference
-      scope: To be written.
+      scope: 'n!/S_n goes to 1, but n! - S_n does not go to 0: it grows without a bound, and for n = 52 it is larger than
+        10^65. The distance of the quotient from 1, multiplied by 12n, goes to 1, the difference divided by n!/(12n) goes
+        to 1, and n!/(12n) grows without a bound.'
 - name: corrections
   title: Corrections at the ends
   show: 3
@@ -152,26 +169,31 @@ piles:
     marks: {purpose: sum-powers, capability: apply, about: [ana.gamma.euler-maclaurin, ana.gamma.bernoulli], needs: [],
       world: numbers, load: 3, belief: For each power one has to guess a new formula.}
     form: numbers
-    question: There are whole numbers $p$, $q$, $r$, $s$ with $1^4 + 2^4 + \cdots + n^4 = \dfrac{n^5}p + \dfrac{n^4}q +
-      \dfrac{n^3}r - \dfrac ns$ for all $n \ge 1$. Find them.
+    question: There are whole numbers $a$, $b$, $c$, $d$ with $1^4 + 2^4 + \cdots + n^4 = \dfrac{n^5}a + \dfrac{n^4}b +
+      \dfrac{n^3}c - \dfrac nd$ for all $n \ge 1$. Find them.
     rows:
-    - $p$
-    - $q$
-    - $r$
-    - $s$
+    - $a$
+    - $b$
+    - $c$
+    - $d$
     answer:
     - 5
     - 2
     - 3
     - 30
-    explanation: Take $f(x) = x^4$ from $0$ to $n$. The integral is $\frac{n^5}5$, and the half ends give $\frac{n^4}2$.
-      $f' = 4x^3$ gives $\frac{4n^3}{12} = \frac{n^3}3$. $f''' = 24x$ gives $-\frac{24n}{720} = -\frac n{30}$. The next
-      derivatives are the same at both ends. For $n = 1$ the test is $\frac15 + \frac12 + \frac13 - \frac1{30} = 1$.
+    explanation: The sum is the integral, plus the half ends, plus $\frac1{12}$ of the change of $f'$, minus $\frac1{720}$
+      of the change of $f'''$, and so on. Take $f(x) = x^4$ from $0$ to $n$. The integral is $\frac{n^5}5$, and the half
+      ends give $\frac{n^4}2$. $f' = 4x^3$ gives $\frac{4n^3}{12} = \frac{n^3}3$. $f''' = 24x$ gives $-\frac{24n}{720} =
+      -\frac n{30}$. The next derivatives are the same at both ends. For $n = 1$ the test is $\frac15 + \frac12 + \frac13
+      - \frac1{30} = 1$.
     lean:
-      status: open
+      status: certified
       path: lean/Arche/Drills/Items/PackOfCards.lean
       declaration: Arche.Drills.Items.PackOfCards.fourth_powers
-      scope: To be written.
+      scope: Among all whole numbers a, b, c, d, negative ones included, exactly 5, 2, 3, 30 make the formula true for all
+        n >= 1. The integral, the half ends and the corrections with f' and f''' have the values of the explanation, and
+        all derivatives from the fourth on are the same at both ends. That these terms come from the formula of Euler and
+        Maclaurin is not part of the statement.
   - id: dev.ana.series.stirling.pack-of-cards/when-no-rest
     marks: {purpose: know-when-the-formula-is-exact, capability: recognise, about: [ana.gamma.euler-maclaurin], needs: [],
       world: numbers, load: 3, belief: A formula with an integral can only be approximately true for a sum.}
@@ -197,10 +219,13 @@ piles:
       next correction $-\frac{f'''(n) - f'''(1)}{720} = -\frac{n - 1}{30}$ is not $0$. For $2^x$ and $n = 2$ the left side
       is the whole number $6$, and the right side is $\frac2{\ln 2} + 3 + \frac{\ln 2}6$, about $6.0009$.
     lean:
-      status: open
+      status: certified
       path: lean/Arche/Drills/Items/PackOfCards.lean
       declaration: Arche.Drills.Items.PackOfCards.when_no_rest
-      scope: To be written.
+      scope: The formula is true for all n >= 1 for x^2 and x^3, and not for x^4 and 2^x. For every f with three continuous
+        derivatives on the line what is missing is the integral of b_3 f''', with b_3 = x^3/6 - x^2/4 + x/12 repeated on
+        every piece, whose average on every piece is 0. For x^4 what is missing is -(n - 1)/30; for 2^x and n = 2 the left
+        side is 6 and the right side 2/ln 2 + 3 + (ln 2)/6, within 0.00005 of 6.0009.
   - id: dev.ana.series.stirling.pack-of-cards/keep-the-average
     marks: {purpose: smooth-the-saw-once-more, capability: apply, about: [ana.gamma.bernoulli], needs: [], world: numbers,
       load: 2, belief: The constant of an antiderivative does not matter.}
@@ -213,11 +238,13 @@ piles:
     answer:
     - 2
     - 0
-    explanation: 'The integral of the first from $0$ to $1$ is $4 - 6 + c$, so $c = 2$. The integral of the second is $1
-      - 2 + \frac c2 + d = d$, so $d = 0$. These are $24$ times the functions $b_2$ and $b_3$: $b_2(0) = \frac1{12}$ and
-      $b_3(0) = 0$. So there is no correction with $f''''$.'
+    explanation: The integral of the first from $0$ to $1$ is $4 - 6 + c$, so $c = 2$. The integral of the second is $1
+      - 2 + \frac c2 + d = d$, so $d = 0$. Divided by $24$ these are the functions with which one integrates by parts when
+      a sum is compared with an integral. The second one is $0$ at both ends, and so there is no correction with $f''$.
     lean:
-      status: open
+      status: certified
       path: lean/Arche/Drills/Items/PackOfCards.lean
       declaration: Arche.Drills.Items.PackOfCards.keep_the_average
-      scope: To be written.
+      scope: Both functions have the average 0 from 0 to 1 if and only if c = 2 and d = 0; the second has the first as its
+        slope for all c and d. The two integrals of the explanation are proved. The functions are then 24 b_2 and 24 b_3,
+        with b_2(0) = 1/12 and b_3 = 0 at both ends. That therefore no correction with f'' appears is left to the reader.

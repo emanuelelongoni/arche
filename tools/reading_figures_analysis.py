@@ -1345,7 +1345,7 @@ with Fig("chords", 158) as f:
 # The saw, the function q with this slope and 0 at whole numbers, and the one with average 0 after it.
 with Fig("saw", 190) as f:
     X = lambda x: 40 + 68 * x
-    rows = ((34, 48, lambda u: u - 0.5, "_s_"), (92, 200, lambda u: u * (u - 1) / 2, "_q_"), (156, 200, lambda u: u * (u - 1) / 2 + 1 / 12, ""))
+    rows = ((34, 48, lambda u: u - 0.5, "_s_"), (92, 200, lambda u: u * (u - 1) / 2, "_q_"), (156, 200, lambda u: u * (u - 1) / 2 + 1 / 12, "_b_₂"))
     for y0, k, g, name in rows:
         f.line(X(0) - 6, y0, X(3) + 6, y0, "h")
         for i in range(3):

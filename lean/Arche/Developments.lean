@@ -1082,6 +1082,7 @@ import Arche.Developments.NoNumberToDivide.Claim5
 import Arche.Developments.NoNumberToDivide.Claim6
 import Arche.Developments.NoNumberToDivide.Claim7
 import Arche.Developments.NoNumberToDivide.Claim8
+import Arche.Developments.TheHorizon.Assignments
 import Arche.Developments.TheHorizon.Claim1
 import Arche.Developments.TheHorizon.Claim2
 import Arche.Developments.TheHorizon.Claim3

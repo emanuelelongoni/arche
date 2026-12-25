@@ -8,11 +8,14 @@
     python3 tools/shape.py conventions     # atoms that use one convention and require an atom with the other
     python3 tools/shape.py transport       # likenesses across subjects: which carry their needs along, which do not
     python3 tools/shape.py elsewhere       # readings with more links to another tree than to their own
+    python3 tools/shape.py ready           # invented readers: how often the first proof listed needs what they lack
+    python3 tools/shape.py cuts            # for each circle, the fewest statements to move so that it opens
 
 Everything follows the links that were written down (`requires`, `proves`, `relations`). A missing link is not
 seen, so a small number may mean a thin record. It reports and never fails: nothing here is a rule.
 """
 import collections
+import random
 import re
 import sys
 
@@ -173,10 +176,82 @@ def elsewhere(trees, needs):
     return links, sum(tree[a] != tree[b] for a, b in links), out
 
 
+def homes(trees):
+    """atom -> the reading that shows it. A spine reading comes before a tangent, and that before a bridge."""
+    out = {}
+    rows = [(r["role"], levels.name(q, r), r) for *_, q in levels.walk(trees) for r in q["readings"]]
+    for role in ("spine", "tangent", "bridge"):
+        for _, n, r in (e for e in rows if e[0] == role):
+            shown = [a for v in (r.get("shows") or {}).values() for a in v]
+            for a in [*r["atoms"], *shown]:
+                out.setdefault(a, n)
+    return out
+
+
+def lacking(atoms, home, has, proof):
+    """The readings that show what this proof needs and that the reader does not have. Needs without a home are not seen."""
+    me = atoms[proof]["proves"]
+    needs = {atoms[r].get("proves", r) for r in required(atoms[proof]) if r in atoms} - {me}
+    return {home[r] for r in needs if r in home} - has - {home[me]}
+
+
+def reader(needs, rng):
+    """An invented reader: a random number of readings, each open one equally likely, a tenth of them forgotten."""
+    after = collections.defaultdict(list)
+    for n, before in needs.items():
+        for m in before:
+            after[m].append(n)
+    has, open_now = set(), [n for n, before in needs.items() if not before]
+    for _ in range(rng.randrange(len(needs) // 2)):
+        if not open_now:
+            break
+        n = open_now.pop(rng.randrange(len(open_now)))
+        has.add(n)
+        open_now += [u for u in after[n] if needs[u] <= has]
+    return {n for n in has if rng.random() > .1}
+
+
+def ready(atoms, proofs, home, needs, people):
+    """Theorems with several proofs, each met in a reader's next reading, and how the choice of the first proof turns out.
+
+    A page lists proofs by name, so "first" is the first by name.
+    """
+    several = [s for s, ps in proofs.items() if len(ps) > 1 and s in home and all(required(atoms[p]) for p in ps)]
+    out = collections.Counter(theorems=len(several))
+    for has in people:
+        for s in several:
+            if home[s] in has or not needs[home[s]] <= has:
+                continue
+            lacks = [bool(lacking(atoms, home, has, p)) for p in proofs[s]]
+            out["met"] += 1
+            out["first not ready"] += lacks[0]
+            out["none ready"] += all(lacks)
+    return out
+
+
+def cuts(one, two, proofs, library):
+    """The smallest sets of statements that, moved between two readings, leave one that needs nothing of the other.
+
+    Each statement may use any of its proofs. Both readings keep at least two statements. Only links inside the pair count.
+    """
+    names = [*one, *(s for s in two if s not in one)]
+    at = {s: 1 << n for n, s in enumerate(names)}
+    ways = [[sum(at[c] for c in library[p][2] if c in at and c != s) for p in proofs.get(s, [])] or [0] for s in names]
+    everything, start = (1 << len(names)) - 1, sum(at[s] for s in one)
+    found = collections.defaultdict(set)
+    for first in range(1, everything):
+        if not 2 <= first.bit_count() <= len(names) - 2:
+            continue
+        if all(any(not w & ~first for w in ways[n]) for n in range(len(names)) if first >> n & 1):
+            for moved in (first ^ start, first ^ start ^ everything):
+                found[moved.bit_count()].add(tuple(s for s in names if at[s] & moved))
+    return sorted(found[min(found)]) if found else None
+
+
 def main(argv):
     sys.stdout.reconfigure(errors="replace")
     what = argv[1] if len(argv) > 1 else None
-    if what not in {None, "routes", "uncompared", "circles", "conventions", "transport", "elsewhere"}:
+    if what not in {None, "routes", "uncompared", "circles", "conventions", "transport", "elsewhere", "ready", "cuts"}:
         print(__doc__)
         return 2
     atoms = load()
@@ -208,6 +283,24 @@ def main(argv):
         print(f"transport: {len(found)} needs have a counterpart across a likeness, {sum(e[4] for e in found)} are needed there too")
         for a, b, u, images, kept in found if what else []:
             print(f"  {'kept' if kept else 'open'}: {a} is like {b}; {u} becomes {' or '.join(images)}")
+    if what == "ready":
+        trees, plan = levels.load()
+        needs = {levels.name(q, r): set() for *_, q in levels.walk(trees) for r in q["readings"]}
+        needs.update((n, set(to)) for n, to in levels.needs(trees, plan).items())
+        rng = random.Random(7)
+        got = ready(atoms, proofs, homes(trees), needs, [reader(needs, rng) for _ in range(150)])
+        met, first, none = got["met"], got["first not ready"], got["none ready"]
+        print(f"ready: {got['theorems']} theorems, {met} meetings of a theorem and an invented reader. The first proof is not ready "
+              f"in {100 * first / met:.1f}%, no proof is in {100 * none / met:.1f}%")
+    if what == "cuts":
+        trees, _ = levels.load()
+        library = levels.atoms()
+        atoms_of = {levels.name(q, r): r["atoms"] for *_, q in levels.walk(trees) for r in q["readings"]}
+        found = [(a, b, cuts(atoms_of[a], atoms_of[b], proofs, library)) for a, b in levels.order(trees, library)[1]]
+        sizes = collections.Counter("none" if c is None else len(c[0]) for *_, c in found)
+        print("cuts: " + ", ".join(f"{n} circles open with {k} statements moved" for k, n in sorted(sizes.items(), key=str)))
+        for a, b, c in found:
+            print(f"  {a} and {b}: " + ("no cut" if c is None else " or ".join(", ".join(m) or "nothing" for m in c)))
     if what in (None, "circles", "elsewhere"):
         trees, plan = levels.load()
         if what != "elsewhere":

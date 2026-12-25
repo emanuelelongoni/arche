@@ -1,0 +1,158 @@
+# The mathematics that the reading states in its own prose and that no atom holds, with its certificates (R16).
+- id: m1
+  place: The opening, and "This answers the first question"
+  claim: >-
+    In an affine space of dimension 3 over a field, two different planes with a common point have at least a line in common, and exactly a line; two planes without
+    a common point have the same direction. In K^4, with points (x1, y1, x2, y2), the sets {x1 = a, y1 = b} and {x2 = c, y2 = d} are flats of dimension 2 for all
+    a, b, c, d, and they have exactly one common point, (a, b, c, d).
+  lean:
+    path: lean/Arche/Developments/WhenFlatsMeet/Claim1.lean
+    declaration: Arche.Developments.WhenFlatsMeet.Claim1.certificate
+    scope: 'All parts of the claim, over every field, for every affine space of dimension 3 and for K^4: the two sets of states are flats of dimension 2, and (a,
+      b, c, d) is their only common point.'
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m2
+  place: '"One point, moved along a subspace"'
+  claim: >-
+    Let F = P + W be a flat of an affine space. If Q is in F, then F = Q + W. And W is the set of all differences R - Q of points of F. A flat with direction W is
+    the coset of W by P if the space is a vector space.
+  lean:
+    path: lean/Arche/Developments/WhenFlatsMeet/Claim2.lean
+    declaration: Arche.Developments.WhenFlatsMeet.Claim2.certificate
+    scope: All parts of the claim, over every field, for every affine space and every subspace W. In a vector space the flat is shown to be both the set of all sums
+      P + w and the class of P in the quotient by W.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m3
+  place: '"Recognising a flat"'
+  claim: >-
+    Over a field with an element m other than 0 and 1, O + v + w is the average with the weights m and 1 - m of O + (1/m)v and O + (1/(1-m))w. If 2 is not 0, it is
+    the midpoint of O + 2v and O + 2w. A field without such an m has exactly two elements, and over it the line through two different points A, B is {A, B}. Over
+    it every set contains the line through any two of its different points, but no three different points of a plane are a flat.
+  lean:
+    path: lean/Arche/Developments/WhenFlatsMeet/Claim3.lean
+    declaration: Arche.Developments.WhenFlatsMeet.Claim3.certificate
+    scope: All parts of the claim, over every field and in every affine space. For a field without such an m the certificate also shows that a plane has four points.
+      The line through A and B is the set of all A + t(B - A).
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m4
+  place: '"One shift decides", the pause and the note'
+  claim: >-
+    Let U and W be subgroups of a commutative group A that acts on a set X so that from each point to each there is exactly one shift. P + U and Q + W have a common
+    point if and only if Q - P is in U + W, and if R is a common point, the common points are R + (U meet W). If P' is in P + U and Q' is in Q + W, then Q' - P' is
+    in U + W if and only if Q - P is. For whole numbers r, s there is an x with x - r divisible by 4 and x - s divisible by 6 if and only if r - s is even, and 4Z
+    + 6Z = 2Z.
+  lean:
+    path: lean/Arche/Developments/WhenFlatsMeet/Claim4.lean
+    declaration: Arche.Developments.WhenFlatsMeet.Claim4.certificate
+    scope: All parts of the claim, for every commutative group A that acts on a non-empty set with exactly one shift between any two points, and for the numbers 4
+      and 6.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m5
+  place: '"Two tracks that cross"'
+  claim: >-
+    The tracks {(t, t)} and {(6 - t, 2t)}, t real, cross in the plane in the single point (4, 4), which the first reaches at t = 4 and the second at t = 2. The lines
+    {(t, t, t)} and {(6 - t, 2t, t)} of R^3 have no common point, neither direction contains the other, and (6, 0, 0) is not a(1, 1, 1) + b(-1, 2, 1) for any a, b.
+    If U + W = V, any two flats with the directions U and W meet. In dimension 2 two lines with different directions have U + W = V. In dimension 3 so have a plane
+    and a line whose direction is not contained in that of the plane, and two planes with different directions. In dimension 3 two subspaces of dimension 1 never
+    have U + W = V.
+  lean:
+    path: lean/Arche/Developments/WhenFlatsMeet/Claim5.lean
+    declaration: Arche.Developments.WhenFlatsMeet.Claim5.certificate
+    scope: All parts of the claim. The two tracks and the two lines are real; the sentences about U + W are proved over every field, and the first of them in every
+      dimension. The certificate also shows that the two sets of R^3 are the flats through (0, 0, 0) and (6, 0, 0) with the directions (1, 1, 1) and (-1, 2, 1).
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m6
+  place: '"How much room do two flats need?" and "Where does the extra one come from?"'
+  claim: >-
+    Let F = P + U and G = Q + W be flats in a vector space V over a field, U and W of finite dimension, and let F^ be the span of {(p, 1) : p in F} in V x K, and
+    G^ likewise. Then dim F^ = dim U + 1, the vectors of F^ with the second entry 0 are the (u, 0) with u in U, and F^ + G^ is the span of {(p, 1) : p in J}, where
+    J is the smallest flat that contains F and G. A vector of F^ meet G^ with second entry h not 0, divided by h, is (R, 1) with R in F and G. If F and G meet, F^
+    meet G^ is the span of {(R, 1) : R in F and G} and has dimension dim(U meet W) + 1. If they do not, F^ meet G^ = {(v, 0) : v in U meet W}. From this follows dim
+    J = dim U + dim W - dim(U meet W) in the first case, and one more in the second (stated without subtraction, if you like).
+  lean:
+    path: lean/Arche/Developments/WhenFlatsMeet/Claim6.lean
+    declaration: Arche.Developments.WhenFlatsMeet.Claim6.certificate
+    scope: All parts of the claim, over every field, for U and W of finite dimension in a vector space of any dimension. The two formulas for dim J are derived from
+      the formula for a sum of two subspaces, and are written with sums instead of differences. The existence of the smallest flat J is taken from the certificate
+      of geo.affine.meet.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m7
+  place: '"Every flat has equations"'
+  claim: >-
+    Let F be a flat with direction U in K^n, and H the set of solutions of one linear equation in which not all coefficients are 0, with direction W. H is a flat
+    of dimension n - 1. If U is not contained in W, F and H meet and dim(U meet W) + 1 = dim U. If U is contained in W and F, H meet, then F is contained in H. Otherwise
+    they have no common point. If two flats of K^n of the dimensions d and e have a common point, their intersection has at least the dimension d + e - n.
+  lean:
+    path: lean/Arche/Developments/WhenFlatsMeet/Claim7.lean
+    declaration: Arche.Developments.WhenFlatsMeet.Claim7.certificate
+    scope: All parts of the claim, over every field and for every n. Dimensions are written with sums, so that nothing is subtracted. In the first case the certificate
+      also shows U + W = K^n. The last part counts equations, with those that the certificate of geo.affine.equations provides.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m8
+  place: Problem "The sailor's rule"
+  claim: >-
+    Let d, v, w be vectors of a real vector space, d not 0. There is a real t with d = t(v - w) if and only if d is a multiple of v - w. If t1 > 0, 0 < c < 1 and
+    d - t1(v - w) = c d, then at the time t = t1/(1 - c), which is greater than t1, d - t(v - w) = 0, and this is the only such time.
+  lean:
+    path: lean/Arche/Developments/WhenFlatsMeet/Claim8.lean
+    declaration: Arche.Developments.WhenFlatsMeet.Claim8.certificate
+    scope: All parts of the claim, in every real vector space. The certificate also shows that d - t(v - w) is the shift from the first ship to the second at the
+      time t, so that the ships are at the same place exactly when d = t(v - w).
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m9
+  place: Problem "Two by two is not enough"
+  claim: >-
+    There are three lines in the real plane of which any two have a common point, but not all three. Let a, b, c be positive whole numbers and r, s, t whole numbers.
+    If any two of the sets r + aZ, s + bZ, t + cZ have a common element, all three have one. gcd(lcm(a, b), c) = lcm(gcd(a, c), gcd(b, c)). For subgroups U, W, Z
+    of the whole numbers (U meet W) + Z = (U + Z) meet (W + Z). For three different lines U, W, Z through 0 in a plane the left side is Z and the right side is the
+    whole plane.
+  lean:
+    path: lean/Arche/Developments/WhenFlatsMeet/Claim9.lean
+    declaration: Arche.Developments.WhenFlatsMeet.Claim9.certificate
+    scope: All parts of the claim. The three lines are x = 0, y = 0 and x + y = 1. The three different lines through 0 are taken in a plane over any field.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer

@@ -64,3 +64,4 @@ import Arche.Drills.Claims.EverydayChoices
 import Arche.Drills.Items.ManyIdeals
 import Arche.Drills.Items.LocalPieces
 import Arche.Drills.Items.ThreeTheorems
+import Arche.Drills.Items.WhenFlatsMeet

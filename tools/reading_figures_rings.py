@@ -555,3 +555,26 @@ with Fig("half", 184) as f:
             if here:
                 f.text(x + 9, 157 - 11 * v, str(v), "start", 12)
         f.text(x, 174, str(p), size=13)
+
+
+# ---------------------------------------------------------------- What is left if one looks only near a prime ideal?
+folder("dev.ring.points.near.around-a-prime")
+
+with Fig("lens", 130) as f:
+    f.path("M14 60H250", "h")
+    for i, p in enumerate((2, 3, 5, 7, 11, 13)):
+        x = 28 + 40 * i
+        f.dot(x, 60, "a" if p == 5 else "c", 5 if p == 5 else 3)
+        f.text(x, 82 if p != 5 else 80, str(p), size=13)
+    f.path("M80 60H136", "l")
+    f.path("M80 60A28 28 0 1 0 136 60A28 28 0 1 0 80 60", "l")
+    f.path("M128 80L148 104", "l")
+    f.text(250, 50, "{0}", "end", 13)
+
+with Fig("plane", 150) as f:
+    f.path("M20 80H240", "l")
+    f.path("M176 14V140", "h")
+    f.dot(110, 80, "a", 5)
+    f.path("M82 80A28 28 0 1 0 138 80A28 28 0 1 0 82 80", "h")
+    f.text(30, 72, "_Y_ = 0", "start", 13)
+    f.text(184, 28, "_X_ = 1", "start", 13)

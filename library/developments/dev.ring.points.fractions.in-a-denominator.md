@@ -13,15 +13,15 @@ Suppose that somebody insists. They add a new element $h$ to $\mathbb{Z}/6$ and 
 
 $$3 = 3 \cdot 1 = 3 \cdot 2 \cdot h = 6h = 0 .$$
 
-So three hours have become none, and the clock has only three hours left: $0$, $1$ and $2$. And there the question has an answer that we need not invent, for $2 \cdot 2 = 4 = 1$. One half is $2$.
+So three hours have become none, and the clock has at most three hours left: $0$, $1$ and $2$. And there the question has an answer that we need not invent, for $2 \cdot 2 = 4 = 1$. One half is $2$.
 
-We asked for a new element, and we got it, but we had to pay. Something else became zero.
+We asked for one half and we got it, but we had to pay. Something else became zero.
 
 :::write guess line
 Guess. What becomes of the clock with six hours if one insists on one third? And what becomes of an arbitrary commutative ring if one insists on $\frac10$?
 :::
 
-Nobody pays such a price for the fractions that we know from school. There one insists on $\frac1n$ for every integer $n \ne 0$, and no integer becomes zero. What is the difference? And for which elements may one insist?
+Nobody pays such a price for the fractions that we know from school. There one insists on $\frac1n$ for every integer $n \ne 0$, and no integer other than $0$ becomes zero. What is the difference? And for which elements may one insist?
 
 ## When are two fractions equal?
 
@@ -38,12 +38,12 @@ At school $\frac as = \frac bt$ means $at = bs$. Let us try this on the clock wi
 :::pause
 Compare $\frac31$ with $\frac02$, then $\frac02$ with $\frac01$, and then $\frac31$ with $\frac01$. What is wrong?
 +++
-$3 \cdot 2 = 0 = 0 \cdot 1$, so the first two are equal. $0 \cdot 1 = 0 \cdot 2$, so the next two are equal. But $3 \cdot 1 \ne 0 \cdot 1$, so the last two are not. [That is no equality](/atom/ring.points.false-cross): two things that are equal to a third should be equal to each other.
+$3 \cdot 2 = 0 = 0 \cdot 1$, so the first two are equal. $0 \cdot 1 = 0 \cdot 2$, so the next two are equal. But $3 \cdot 1 \ne 0 \cdot 1$, so the last two are not. [This cannot serve as equality](/atom/ring.points.false-cross): two things that are equal to a third should be equal to each other.
 :::
 
-The opening tells us what to do. There $3$ became $0$ because $2 \cdot 3 = 0$, and $2$ has an inverse. In general, if $u$ has an inverse, then $u(at - bs) = 0$ implies $at - bs = 0$. As all elements of $S$ are to have inverses, we have no choice but to call two fractions equal already when some $u$ in $S$ [kills the difference][^transitive].
+The opening tells us what to do. There $3$ became $0$ because $2 \cdot 3 = 0$, and $2$ has an inverse. In general, if $u$ has an inverse, then $u(at - bs) = 0$ implies $at - bs = 0$. As all elements of $S$ are to have inverses, we have no choice but to call two fractions equal already when some $u$ in $S$ kills the difference, that is, when $u(at - bs) = 0$. [This is an equality][^transitive].
 
-[^transitive]: This is an equality at last. If $u(at - bs) = 0$ and $v(br - ct) = 0$ with $u, v$ in $S$, multiply the first by $vr$ and the second by $us$, and add. The terms with $b$ cancel, and $uvt(ar - cs) = 0$ is left. As $uvt$ is in $S$, this says $\frac as = \frac cr$.
+[^transitive]: If $u(at - bs) = 0$ and $v(br - ct) = 0$ with $u, v$ in $S$, multiply the first by $vr$ and the second by $us$, and add. The terms with $b$ cancel, and $uvt(ar - cs) = 0$ is left. As $uvt$ is in $S$, this says $\frac as = \frac cr$. One also has to check that sums and products do not depend on how the fractions are written. We leave this out.
 
 :::atom ring.localisation.arithmetic | The ring of fractions
 Let $R$ be a commutative ring and $S$ a multiplicative subset. Let $\frac as = \frac bt$ mean that
@@ -69,20 +69,22 @@ In $S^{-1}R$ [every $s$ in $S$ has an inverse](/atom/ring.localisation.units), f
 
 An element $a$ of $R$ becomes $\frac a1$. This is a homomorphism, and it tells us the price: $\frac a1 = \frac01$ holds if and only if $ua = 0$ for some $u$ in $S$. *What the denominators kill becomes zero, [and nothing else does](/atom/ring.localisation.embedding).*
 
-In a [domain][^domain] nothing is lost, as long as $0$ is not a denominator. This is why school fractions are free of charge.
+In a [domain][^domain] nothing is lost, as long as $0$ is not a denominator. This is why the fractions at school cost nothing.
 
 [^domain]: A commutative ring with $1 \ne 0$ in which $ua = 0$ only if $u = 0$ or $a = 0$.
 
 And if $0$ is in $S$, then $u = 0$ kills everything. So all fractions are equal, and $S^{-1}R$ is the ring with one element. One may divide by zero, but then there is only one number.
 
+And one third on the clock with six hours? With $3h = 1$ we get $2 = 2 \cdot 3h = 0$. A clock with two hours is left, and there $3 = 1$, so one third is $1$.
+
 :::recall guess
-Compare with your guess. What did you say about one third, and about $\frac10$?
+Compare with your guess. Did you expect that the two questions have to do with each other?
 :::
 
-There is a way to [see the price][^six]. We have read the elements of a ring as functions, whose [places][^place] are the homomorphisms to fields. The clock with six hours can be read at the primes $2$ and $3$, and an hour is known from its two values. The number $2$ has the value $0$ at the first place and $2$ at the second. In a field $0$ has no inverse. So if $2$ is to have an inverse, the first place has to go. What is left is a function with one value, a remainder on division by $3$.
+There is a way to [see the price][^six]. We have read the elements of a ring as functions, whose [places][^place] are the homomorphisms to fields. The clock with six hours can be read at the primes $2$ and $3$, and an hour is known from its two values. The number $2$ has the value $0$ at the first place and $2$ at the second. In a field $0$ has no inverse. So if $2$ is to have an inverse, the first place has to go. What is left are functions on one place, the remainders on division by $3$.
 
 [^six]: ![six]
-  On the left each hour stands in the column of its value at $2$ and in the row of its value at $3$. If $2$ gets an inverse, the columns fall together, and the rows are left.
+  On the left each hour stands in the column of its value at $2$ and in the row of its value at $3$. The numbers at the edge are the values. If $2$ gets an inverse, the columns fall together, and the rows are left.
 
 [^place]: A *place* of a commutative ring $R$ is [a ring homomorphism $\varphi$ from $R$ to a field](/read/dev.ring.points.first.what-is-a-value). The value of $a$ is $\varphi(a)$.
 
@@ -90,7 +92,7 @@ There is a way to [see the price][^six]. We have read the elements of a ring as 
 
 ## Maps out
 
-Let $f : R \to T$ be a homomorphism of commutative rings. When does it have a meaning for fractions? Where $f(s)$ has an inverse for every $s$ in $S$, we can send $\frac as$ to $f(a)f(s)^{-1}$, and there we have to.
+Let $f : R \to T$ be a homomorphism of commutative rings. When does it extend to the fractions? In $S^{-1}R$ every $s$ has an inverse, and a homomorphism sends inverses to inverses. So $f(s)$ must have an inverse for every $s$ in $S$. If this is so, we can send $\frac as$ to $f(a)f(s)^{-1}$, and we have no other choice. That this does not depend on how the fraction is written has to be checked. You will do it below.
 
 :::atom ring.points.fractions-universal | A map out of a ring of fractions
 Let $S$ be a multiplicative subset of a commutative ring $R$, and let $f : R \to T$ be a homomorphism of commutative rings.
@@ -100,9 +102,11 @@ There is a ring homomorphism $F : S^{-1}R \to T$ with $F(\frac a1) = f(a)$ for a
 It is an isomorphism if and only if, in addition, $f(a) = 0$ holds only for elements $a$ that some $u$ in $S$ kills, and every element of $T$ has the form $f(a)f(s)^{-1}$.
 :::
 
+The last part is quickly seen. $F(\frac as) = 0$ means $f(a) = 0$, and $\frac as = 0$ means that some $u$ kills $a$. So the first condition says that $F$ is injective, and the second that it is surjective.
+
 It is the same kind of statement as [for polynomials](/read/dev.ring.free.universal.what-goes-for-x). There one was free to choose an element for $X$. Here [nothing is left to choose][^choice].
 
-[^choice]: So either there is no map or there is one. Such a statement describes the new ring up to one isomorphism: two rings that both answer the question map to each other, and there and back again is the only map from the ring to itself that fixes the elements of $R$.
+[^choice]: So either there is no map or there is one. Such a statement describes the new ring up to one isomorphism: two rings that both have this property map to each other, and there and back again is the only map from the ring to itself that fixes every $\frac a1$.
 
 :::pause
 Use the last part to prove that for $R = \mathbb{Z}/6$ and $S = \lbrace 1, 2, 4 \rbrace$ the ring of fractions is $\mathbb{Z}/3$, as we said.
@@ -110,16 +114,16 @@ Use the last part to prove that for $R = \mathbb{Z}/6$ and $S = \lbrace 1, 2, 4 
 Let $f : \mathbb{Z}/6 \to \mathbb{Z}/3$ take remainders on division by $3$. The denominators $1, 2, 4$ go to $1, 2, 1$, and these have inverses. Only $0$ and $3$ go to $0$, and $2$ kills both. And every element of $\mathbb{Z}/3$ is already an $f(a)$.
 :::
 
-Now take a field for $T$. A place $\varphi$ of $R$ extends to the fractions exactly if no $\varphi(s)$ is $0$, and then in only one way. So *the places of $S^{-1}R$ are the places of $R$ at which no denominator is zero*. This is what we saw on the clock. And a fraction is a function too. [One half][^half] has a value at every prime except $2$, and the value is not $0.5$ but an inverse of $2$.
+Now take a field for $T$. A place $\varphi$ of $R$ extends to the fractions exactly if no $\varphi(s)$ is $0$, and then in only one way. So *the places of $S^{-1}R$ are the places of $R$ at which no denominator is zero*. And a fraction is a function too. [One half][^half] has a value at every prime except $2$, and the value is not $0.5$ but the inverse of $2$ in $\mathbb{Z}/p$.
 
 [^half]: ![half]
-  Above each prime $p$ stand the elements of $\mathbb{Z}/p$. Dark: the value of $\frac12$. It is $2$ at $3$, then $3$ at $5$, $4$ at $7$ and so on. At $2$ there is none.
+  Above each prime $p$ stand the elements of $\mathbb{Z}/p$, with $0$ at the bottom. Dark: the value of $\frac12$. It is $2$ at $3$, then $3$ at $5$, $4$ at $7$ and so on. At $2$ there is none.
 
 ::drills maps
 
 ## One denominator, one equation
 
-If only one element $s$ is to have an inverse, its powers $S = \lbrace 1, s, s^2, \dots \rbrace$ will do. But there is a second way to get what we want, and it was the way of the opening. Add a new element $X$, and impose $sX = 1$. This is the quotient of $R[X]$ by the ideal $(sX - 1)$ of all multiples of $sX - 1$.
+If we insist on an inverse for one element $s$, its powers $S = \lbrace 1, s, s^2, \dots \rbrace$ will do. But there is a second way to get what we want, and it was the way of the opening. Add a new element $X$, and impose $sX = 1$. This is the quotient of $R[X]$ by the ideal $(sX - 1)$ of all multiples of $sX - 1$.
 
 :::atom ring.points.adjoin-inverse | An inverse by an equation
 Let $s$ be an element of a commutative ring $R$, and let $S = \lbrace 1, s, s^2, \dots \rbrace$. There is exactly one isomorphism
@@ -132,28 +136,28 @@ that sends $\frac a1$ to the class of $a$ for every $a$ in $R$. It sends $\frac1
 :::pause
 How can one find maps in both directions, without calculating with multiples of $sX - 1$?
 +++
-In the quotient the class of $s$ has an inverse, the class of $X$. So the last statement gives a map from the fractions to the quotient.
+In the quotient the class of $s$ has an inverse, the class of $X$, and so have its powers. So the last statement gives a map from the fractions to the quotient.
 
 For the other direction, put $\frac1s$ in place of $X$. This sends $sX - 1$ to $\frac s1 \cdot \frac1s - 1 = 0$, and so it is a map from the quotient.
 
 There and back, $\frac a1$ goes to itself, and there is only one such map from $S^{-1}R$ to itself. In the other order the class of each $a$ and the class of $X$ go to themselves, and they generate the quotient.
 :::
 
-The two sides are useful for different things. On the right it is clear how to calculate. But who can see from the equation $sX = 1$ which elements of $R$ become $0$? On the left we know it: those that a power of $s$ kills. In particular [everything becomes zero][^zero] if and only if $s^n = 0$ for some $n$.
+The two sides are useful for different things. On the right it is clear what a map out of the ring is: a map $f$ on $R$, and an element $x$ with $f(s)x = 1$ to put in place of $X$. But who can see from the equation $sX = 1$ which elements of $R$ become $0$? On the left we know it: those that a power of $s$ kills. For example, [everything][^zero] becomes $0$ if and only if some power of $s$ is $0$.
 
 [^zero]: Everything is $0$ if and only if $1$ is. And $s^n \cdot 1 = 0$ means $s^n = 0$.
 
 ::drills equation
 
-This pays a debt. An element with a power equal to $0$ is zero at every place. We had said, and not proved, that the converse is true: *an element $s$ of a commutative ring $R$ that is zero at every place has a power that is $0$.*
+This pays a debt. An element with a power equal to $0$ is zero at every place. [Earlier](/read/dev.ring.points.first.what-is-a-value) we said, and did not prove, that the converse is true: *an element $s$ of a commutative ring $R$ that is zero at every place has a power that is $0$.*
 
 Suppose that no power of $s$ is $0$. Then the ring of fractions with the powers of $s$ as denominators is not the zero ring. So it has a place, because a commutative ring with $1 \ne 0$ has [a maximal ideal][^maximal], and the quotient is a field. At this place $s$ has an inverse, so its value is not $0$. But a place of the ring of fractions is a place of $R$. So $s$ is not zero at every place.
 
 [^maximal]: An ideal $M \ne R$ such that no ideal lies strictly between $M$ and $R$. We quote that there is [one above every ideal other than $R$](/atom/ring.maximal.above). Its proof uses Zorn's lemma.
 
-*To show that something is zero, make it invertible and see that everything collapses.* This trick has a long life in algebra.
+*To show that some power of an element is zero, make the element invertible and see that everything collapses.* This trick returns when one asks which polynomials are zero at all common zeros of some others.
 
-:::write whole-proof proof | A map for fractions, from memory
+:::write whole-proof proof | The map that is forced
 Let $S$ be a multiplicative subset of a commutative ring $R$, and let $f : R \to T$ be a homomorphism of commutative rings such that $f(s)$ has an inverse for every $s$ in $S$. Prove that there is exactly one ring homomorphism $F : S^{-1}R \to T$ with $F(\frac a1) = f(a)$ for all $a$ in $R$.
 +++ hint
 What must $F(\frac as) \cdot f(s)$ be?
@@ -177,34 +181,34 @@ And $\frac a1$ goes to $f(a)$, since $f(1) = 1$.
 What would you take with you? Say it to yourself in a few words, and then compare.
 +++
 - One may insist on inverses for any elements of a commutative ring. The question is what it costs.
-- An element becomes zero exactly if some denominator kills it. In a domain with no denominator $0$ nothing does.
+- An element becomes zero exactly if some denominator kills it. In a domain with no denominator $0$ only $0$ does.
 - If a rule that you know fails, ask what the new situation forces. Here it forced the factor $u$.
-- To make $s$ invertible is to leave out the places at which $s$ is zero.
-- A new object can be made of its elements, as fractions, or by an equation. The maps out of it show that both are the same, and each side answers questions that are hard for the other.
+- If $s$ is made invertible, the places that remain are those at which $s$ is not zero.
+- With one denominator $s$, the fractions and the equation $sX = 1$ give the same ring. That can be seen from the maps out of the two, and what is hard to see on one side may be easy on the other.
 :::
 
 ## Problems
 
 :::write digit-sum proof | The digit sum does not see the point
-A number and its digit sum leave the same remainder on division by $9$. For decimals too there is such a test: $1.2 \cdot 3.45 = 4.14$, the digit sums are $3$, $12$ and $9$, and $3 \cdot 12 = 36$ and $9$ leave the same remainder $0$. Let $T$ be the ring of finite decimals, that is, of the fractions $\frac a{10^k}$ with $a$ in $\mathbb{Z}$ and $k \ge 0$.
+A natural number and its digit sum leave the same remainder on division by $9$. For decimals too there is such a test: $1.2 \cdot 3.45 = 4.14$, the digit sums are $3$, $12$ and $9$, and $3 \cdot 12 = 36$ and $9$ leave the same remainder $0$. Let $D$ be the ring of finite decimals, that is, of the fractions $\frac a{10^k}$ with $a$ in $\mathbb{Z}$ and $k \ge 0$.
 
-(a) Show that there is exactly one ring homomorphism $T \to \mathbb{Z}/9$, and that it sends a decimal $x \ge 0$ to the remainder of its digit sum. Why does the position of the point not matter?
+(a) Show that there is exactly one ring homomorphism $D \to \mathbb{Z}/9$, and that it sends a decimal $x \ge 0$ to the remainder of its digit sum. Why does the position of the point not matter?
 
 (b) Do the same for $\mathbb{Z}/11$. Which sum of digits does one need now, and where does the point come in? Somebody writes $1.2 \cdot 3.45 = 4.41$. Which of the two tests finds the mistake?
 
-(c) For which $n \ge 1$ is there a ring homomorphism from $T$ to $\mathbb{Z}/n$?
+(c) For which $n \ge 1$ is there a ring homomorphism from $D$ to $\mathbb{Z}/n$?
 +++ hint
 What is the inverse of $10$ in $\mathbb{Z}/9$, and in $\mathbb{Z}/11$?
 +++
-(a) $T$ is the ring of fractions of $\mathbb{Z}$ with the denominators $1, 10, 100, \dots$. There is exactly one homomorphism $\mathbb{Z} \to \mathbb{Z}/9$, and it sends $10$ to $1$, which has an inverse. So there is exactly one homomorphism on $T$, and it sends $\frac1{10}$ to $1^{-1} = 1$. A decimal is a sum of its digits times powers of $10$ with positive, negative or zero exponents. All these powers go to $1$, on both sides of the point. So only the sum of the digits is left.
+(a) $D$ is the ring of fractions of $\mathbb{Z}$ with the denominators $1, 10, 100, \dots$. There is exactly one homomorphism $\mathbb{Z} \to \mathbb{Z}/9$, and it sends $10$ to $1$, which has an inverse. So there is exactly one homomorphism on $D$, and it sends $\frac1{10}$ to $1^{-1} = 1$. A decimal is a sum of its digits times powers of $10$ with positive, negative or zero exponents. All these powers go to $1$, on both sides of the point. So only the sum of the digits is left.
 
 (b) In $\mathbb{Z}/11$ we have $10 = -1$, and this is its own inverse. So there is again exactly one homomorphism, and $10^k$ goes to $1$ if $k$ is even, and to $-1$ if $k$ is odd. One has to add the digits with alternating signs, beginning with $+$ at the units and going both ways from there. So the point matters.
 
 The digit sum of $4.41$ is $9$ like that of $4.14$, so the first test finds nothing. For the second, $1.2$ goes to $1 - 2 = -1$, and $3.45$ to $3 - 4 + 5 = 4$, so the product goes to $-4$. But $4.41$ goes to $4 - 4 + 1 = 1$, and $1 \ne -4$ in $\mathbb{Z}/11$. The mistake is found. For $4.14$ one gets $4 - 1 + 4 = 7 = -4$.
 
-(c) There is only one homomorphism $\mathbb{Z} \to \mathbb{Z}/n$. It extends to $T$ if and only if $10$ has an inverse in $\mathbb{Z}/n$. This is so if and only if $n$ is divisible neither by $2$ nor by $5$.
+(c) There is only one homomorphism $\mathbb{Z} \to \mathbb{Z}/n$. It extends to $D$ if and only if $10$ has an inverse in $\mathbb{Z}/n$. This is so if and only if $n$ is divisible neither by $2$ nor by $5$.
 :::
 
-The last problem finds all rings between the integers and the rational numbers. Each of them is a ring of fractions, and one can see from a set of primes which.
+The last problem finds all rings between the integers and the rational numbers.
 
 ::problem x.ring.points.between

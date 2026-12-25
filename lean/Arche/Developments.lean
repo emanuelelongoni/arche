@@ -482,6 +482,13 @@ import Arche.Developments.InADenominator.Claim4
 import Arche.Developments.InADenominator.Claim5
 import Arche.Developments.InADenominator.Claim6
 import Arche.Developments.InADenominator.Claim7
+import Arche.Developments.AroundAPrime.Claim1
+import Arche.Developments.AroundAPrime.Claim2
+import Arche.Developments.AroundAPrime.Claim3
+import Arche.Developments.AroundAPrime.Claim4
+import Arche.Developments.AroundAPrime.Claim5
+import Arche.Developments.AroundAPrime.Claim6
+import Arche.Developments.AroundAPrime.Claim7
 import Arche.Developments.EnoughOpens.Claim1
 import Arche.Developments.EnoughOpens.Claim2
 import Arche.Developments.EnoughOpens.Claim3

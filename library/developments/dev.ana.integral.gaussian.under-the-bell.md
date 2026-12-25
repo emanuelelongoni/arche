@@ -207,7 +207,7 @@ What would you take with you? Say it to yourself in a few words, and then compar
 - To find an area, guess a function with the given slope. The product rule and the chain rule, read backwards, turn one area into another.
 - For a continuous function on a closed rectangle the order of two integrations does not matter.
 - The bell $e^{-x^2}$ has no simple formula for its area up to $x$. But the product of two bells is round, and so the whole area is $\sqrt\pi$.
-- If the terms never rise and are not negative, their sum is at least the area under the curve, and larger by at most the first term. So the infinite sum has a value exactly if the area is bounded.
+- If a function never rises and is not negative, the sum of its values at $1, 2, \dots, n$ is at least the area under its curve from $1$ to $n$, and larger by at most the first value. So the infinite sum has a value exactly if these areas stay below a bound.
 - An area can be known exactly even if no formula gives a function with that slope. For the bell it helped to cut in another direction.
 :::
 

@@ -72,7 +72,7 @@ In the usual plane the three points lie on the straight line $y = \frac72 - \fra
 Take the points of $\mathbb R^2$. As lines take the vertical lines and, for all real numbers $m$ and $b$, the graphs of the functions that are $b + mx$ everywhere if $m \ge 0$, and $b + mx$ for $x \le 0$ and $b + 2mx$ for $x > 0$ if $m < 0$. This is an affine plane. The theorem of Desargues is false in it and in the projective plane that belongs to it.
 :::
 
-Forest Ray Moulton found this plane in 1902. Now think of what it means. Could one give new names $[x : y : z]$ to the points of the glass plane, with numbers from some field, so that its lines get equations $ax + by + cz = 0$? No, for then the theorem would be true. *No field has the numbers for this plane.* The bend at the axis was only our way to describe it. What one sees without any description is the figure that does not close.
+Forest Ray Moulton [found this plane](https://archive.org/details/sim_american-mathematical-society-transactions_1902-04_3_2) in 1902. Now think of what it means. Could one give new names $[x : y : z]$ to the points of the glass plane, with numbers from some field, so that its lines get equations $ax + by + cz = 0$? No, for then the theorem would be true. *No field has the numbers for this plane.* The bend at the axis was only our way to describe it. What one sees without any description is the figure that does not close.
 
 ::drills bend
 

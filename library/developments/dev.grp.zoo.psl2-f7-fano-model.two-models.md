@@ -274,7 +274,7 @@ So the image has $168$ elements. This is the number of elements of $GL_3(\mathbb
 
 ## Problems
 
-In the first problem the *Sylow $p$-subgroups* are the subgroups whose order is the largest power of $p$ that divides $168$, and $n_p$ is their number. It is known that they are all conjugate, that $n_p$ divides $\frac{168}{p^a}$, where $p^a$ is their order, and that every subgroup whose order is a power of $p$ lies in one of them ([[grp.sylow.conjugacy]]). In the second, $P^2(\mathbb{F}_2)$ is the Fano plane, $P^1(\mathbb{F}_7)$ is the projective line with eight points, and $A_n$ is the group of the even permutations of $n$ points. In the last, a vector is written without brackets and commas, so that $100$ stands for $e_1$.
+In the first problem the *Sylow $p$-subgroups* are the subgroups whose order is the largest power of $p$ that divides $168$, and $n_p$ is their number. It is known that they are all conjugate ([[grp.sylow.conjugacy]]), that $n_p$ divides $\frac{168}{p^a}$, where $p^a$ is their order ([[grp.sylow.counting]]), and that every subgroup whose order is a power of $p$ lies in one of them ([[grp.sylow.containment]]). In the second, $P^2(\mathbb{F}_2)$ is the Fano plane, $P^1(\mathbb{F}_7)$ is the projective line with eight points, and $A_n$ is the group of the even permutations of $n$ points. In the last, a vector is written without brackets and commas, so that $100$ stands for $e_1$.
 
 ::problem x.grp.linear.exceptional-isomorphisms.02
 

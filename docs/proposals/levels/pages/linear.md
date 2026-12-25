@@ -798,7 +798,7 @@ Pairings without length: squares, signs and symplectic pairs.
 ### What are the symmetries of a form made of?
 
 1. **How many mirrors does a symmetry need?** 4 atoms.
-   - *Needs, traced:* [What does equal dimension buy?](#dimension) · [How many invertible matrices are there?](groups.md#gl) · [How is a form made diagonal?](#quadratic) · [When may a part be cancelled?](#witt)
+   - *Needs, traced:* [What does a determinant say where one cannot divide?](#determinant) · [What does equal dimension buy?](#dimension) · [How is a form made diagonal?](#quadratic) · [When may a part be cancelled?](#witt)
 2. **In which algebra does a vector square to its own length?** *(bridge)* 5 atoms.
    - Joins: [What algebra does a quadratic form generate?](algebra.md#clifford) · [What survives when circles may become lines?](geometry.md#circles)
 

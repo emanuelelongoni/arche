@@ -3,7 +3,7 @@ kind: proof
 cluster: series
 status: draft
 body: |-
-  **Proof C of part 1, for finite groups: two minimal normal subgroups.**
+  **Proof of part 1, for finite groups: two minimal normal subgroups.**
 
   *Idea.* Induct on the order. Two chief series with the same bottom term $M$ are compared in $G/M$. If the bottom terms $M \ne N$ differ, build two further chief series that agree above $MN$ and end $MN > M > 1$ and $MN > N > 1$; their last two factors are the same up to a swap, because $MN/M \cong_G N$ and $MN/N \cong_G M$.
 
@@ -24,7 +24,7 @@ body: |-
   Now $\mathcal{G}$ and $\mathcal{T}_M$ have the same bottom term $M$, so they are $G$-equivalent by Step 2; likewise $\mathcal{H}$ and $\mathcal{T}_N$. $G$-equivalence of series is transitive, since bijections and $G$-isomorphisms can be composed. So $\mathcal{G}$, $\mathcal{T}_M$, $\mathcal{T}_N$, $\mathcal{H}$ are all $G$-equivalent. $\blacksquare$
 
 
-  **The three proofs compared.** Proofs A and B are one idea, Schreier's refinement of each series by the other; Proof A quotes it in the generality of groups with operators, and Proof B carries it out for normal series, where the only new point is Step 1: the isomorphism of the second isomorphism theorem commutes with conjugation when all four subgroups are normal. Both work for every group that has a chief series, and Proof A also gives part 2. Proof C is a different idea. It never refines anything; it compares two series only at their bottom ends and lets induction do the rest, so it needs finiteness (or at least induction on something), and it proves only part 1. What it shows that the others hide is where the reordering of factors comes from: a single exchange $MN > M > 1$ against $MN > N > 1$ inside the direct product $M \times N$. It is the proof for composition series by two maximal normal subgroups ([[grp.series.two-maximal-normal-subgroups]]) turned upside down, with minimal normal subgroups for maximal ones and the product $MN$ for the intersection. Proof A generalises furthest, to any set of operators.
+  **The three proofs compared.** The operator and refinement proofs are one idea, Schreier's refinement of each series by the other; the operator proof quotes it in the generality of groups with operators, and the refinement proof carries it out for normal series, where the only new point is Step 1: the isomorphism of the second isomorphism theorem commutes with conjugation when all four subgroups are normal. Both work for every group that has a chief series, and the operator proof also gives part 2. The minimal-subgroup proof is a different idea. It never refines anything; it compares two series only at their bottom ends and lets induction do the rest, so it needs finiteness (or at least induction on something), and it proves only part 1. What it shows that the others hide is where the reordering of factors comes from: a single exchange $MN > M > 1$ against $MN > N > 1$ inside the direct product $M \times N$. It is the proof for composition series by two maximal normal subgroups ([[grp.series.two-maximal-normal-subgroups]]) turned upside down, with minimal normal subgroups for maximal ones and the product $MN$ for the intersection. The operator proof generalises furthest, to any set of operators.
 source:
   path: lessons/groups/series/09-chief-series.md
   first: 367

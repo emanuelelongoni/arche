@@ -487,6 +487,8 @@ import Arche.Drills.Items.RankNullityPage
 import Arche.Drills.Items.ShortestEquation
 import Arche.Drills.Claims.RankNullityPageA
 import Arche.Drills.Claims.RankNullityPageB
+import Arche.Drills.Items.KilometreNobodyRan
+import Arche.Drills.Items.FastestKilometre
 import Arche.Drills.Items.QuotientPage
 import Arche.Drills.Claims.QuotientPageA
 import Arche.Drills.Claims.QuotientPageB

@@ -1114,3 +1114,15 @@ if reading("dev.lin.annihilate.equation.one-more-than-itself"):
         x, y = P(0, b); f.text(x - 26, y + 2, "v − Pv", size=13)
         x, y = P(142, 0); f.text(x - 6, y + 20, "image", size=12)
         x, y = P(0, 104); f.text(x + 28, y + 8, "kernel", size=12)
+
+if reading("dev.lin.annihilate.own.four-zeros"):
+    # The equations between coefficients for size three, after multiplying: equal terms with opposite signs are joined.
+    with Fig("cancel", 164) as f:
+        rows = [("A³B₂", "", "A³"), ("A²B₁", "− A³B₂", "c₂A²"), ("AB₀", "− A²B₁", "c₁A"), ("", "− AB₀", "c₀I")]
+        X, Y = (40, 100, 180), lambda i: 24 + 34 * i
+        for i in range(3):
+            f.line(X[0] + 22, Y(i) + 2, X[1] - 4, Y(i + 1) - 16)
+        for i, (a, b, c) in enumerate(rows):
+            for x, s in zip((X[0], X[1], 142, X[2]), (a, b, "=", c)):
+                if s:
+                    f.text(x, Y(i), s, size=15)

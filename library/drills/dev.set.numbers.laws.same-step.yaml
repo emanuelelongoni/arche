@@ -1,0 +1,217 @@
+owner: dev.set.numbers.laws.same-step
+piles:
+- name: sums
+  title: Beginning and step
+  show: 2
+  place: after "that a point may be taken from the beginning"
+  note: '*Two things to compare.* What is the value at $0$? What happens to the value if $n$ goes one step on? If both agree,
+    the maps are the same.'
+  items:
+  - id: dev.set.numbers.laws.same-step/same-order
+    marks: {purpose: beginning-and-step, capability: apply, about: [set.numbers.recursion, set.numbers.arithmetic], needs: [],
+      world: natural numbers, load: 1, belief: Equal steps are enough.}
+    form: choice
+    many: true
+    question: The map $f$ on the natural numbers has $f(0) = 5$, and $f(n + 1) = f(n) + 2$ for all $n$. Which of these are
+      $f(n)$ for every $n$?
+    options:
+    - $5 + 2 \cdot n$
+    - $5 + 5 \cdot n$
+    - $7 + 2 \cdot n$
+    - $(n + 2) + (n + 3)$
+    notes:
+    - ''
+    - What is the step?
+    - What is the value at $0$?
+    - ''
+    answer:
+    - 0
+    - 3
+    explanation: The first and the fourth begin with $5$, and grow by $2$ when $n$ grows by $1$. The second begins with
+      $5$ but grows by $5$. The third grows by $2$ but begins with $7$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/SameStep.lean
+      declaration: Arche.Drills.Items.SameStep.same_order
+      scope: For every map with this beginning and this step, the first and the fourth expression are its value for every
+        n, and the second and the third are not. Such a map exists, and the beginning and the step of all four expressions
+        are as the explanation says.
+  - id: dev.set.numbers.laws.same-step/which-is-given
+    marks: {purpose: definition-or-theorem, capability: recognise, about: [set.numbers.arithmetic], needs: [], world: natural
+        numbers, load: 2, belief: All simple rules for sums are part of the definition.}
+    form: choice
+    many: true
+    question: Sums of natural numbers are defined by $m + 0 = m$ and $m + s(n) = s(m + n)$, where $s(n)$ is the number after
+      $n$. Which of these equations hold by the definition alone, without a proof by induction?
+    options:
+    - $0 + n = n$ for all $n$
+    - $m + 0 = m$ for all $m$
+    - $m + s(s(n)) = s(s(m + n))$ for all $m$ and $n$
+    - $s(m) + n = s(m + n)$ for all $m$ and $n$
+    notes:
+    - You can prove it for $n = 0$, then for $n = 1$. What is needed to reach all $n$?
+    - ''
+    - ''
+    - Which of the two numbers goes one step on here?
+    answer:
+    - 1
+    - 2
+    explanation: The second is the first line of the definition. The third follows by using the second line twice. For the
+      first, the definition gives the beginning $0 + 0 = 0$ and the step $0 + s(n) = s(0 + n)$. To conclude $0 + n = n$
+      for all $n$ one needs induction. In the last, the number on the left goes one step on, and the definition speaks only
+      of steps on the right. This needs induction too.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/SameStep.lean
+      declaration: Arche.Drills.Items.SameStep.which_is_given
+      scope: The second and the third equation hold in every set with 0, s and + that satisfies the two lines, without induction.
+        The first and the last both fail in one such set, in which moreover 0 is no next element and s is injective; with
+        induction they follow, and all four hold for the natural numbers. That "by the definition alone" means "in every
+        system that satisfies the two lines" is a reading of the question.
+- name: products
+  title: One more bag
+  show: 2
+  place: after "so s(n) le m"
+  note: '*What does one step add?* Let one number go up by $1$ and ask by how much each side grows. That is most of the
+    proof, and the beginning is the rest.'
+  items:
+  - id: dev.set.numbers.laws.same-step/one-more
+    marks: {purpose: laws-of-arithmetic, capability: apply, about: [set.numbers.laws], needs: [], world: natural numbers,
+      load: 2, belief: One more in each factor adds one to the product.}
+    form: numbers
+    question: Let $m$ and $n$ be natural numbers with $m \cdot n = 84$ and $m + n = 20$. Without finding $m$ and $n$, compute
+      these numbers.
+    rows:
+    - $(m + 1) \cdot (n + 1)$
+    - $m \cdot (n + 2) + 2 \cdot n$
+    - $m \cdot (m + n) + n \cdot (m + n)$
+    answer:
+    - 105
+    - 124
+    - 400
+    explanation: By the laws for brackets, $(m + 1) \cdot (n + 1) = m \cdot n + m + n + 1 = 105$. Next, $m \cdot (n + 2)
+      + 2 \cdot n = m \cdot n + 2 \cdot (m + n) = 124$. Last, $m \cdot (m + n) + n \cdot (m + n) = (m + n) \cdot (m + n)
+      = 400$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/SameStep.lean
+      declaration: Arche.Drills.Items.SameStep.one_more
+      scope: For all natural numbers m and n with product 84 and sum 20 the three numbers are 105, 124 and 400, by the equations
+        of the explanation, which hold for all m and n. Such numbers exist.
+  - id: dev.set.numbers.laws.same-step/needs-more
+    marks: {purpose: laws-with-conditions, capability: explain, about: [set.numbers.laws], needs: [], world: natural numbers,
+      load: 1, belief: One may always cancel a factor.}
+    form: fault
+    question: Which is the first line that does not follow from the lines before? It is to be shown that $k \cdot m = k
+      \cdot n$ implies $m = n$, for natural numbers $k$, $m$ and $n$.
+    lines:
+    - Let $k \cdot m = k \cdot n$.
+    - Of the numbers $m$ and $n$ one is smaller, or they are equal.
+    - Suppose that $m < n$. The case $n < m$ is the same with the letters exchanged.
+    - Then $k \cdot m < k \cdot n$, and this contradicts the first line.
+    - So $m = n$.
+    answer: 3
+    explanation: For $k = 0$ the products are both $0$, whatever $m$ and $n$ are. So the claim is false for $k = 0$, and
+      the proof must break somewhere. From $m < n$ follows only $k \cdot m \le k \cdot n$. The strict inequality needs $k
+      \ne 0$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/SameStep.lean
+      declaration: Arche.Drills.Items.SameStep.needs_more
+      scope: 'The case distinction in the second line is true and the exchange of letters in the third is allowed. The strict
+        inequality in the fourth line does not follow from the lines before: it fails for k = 0 and only there, and the
+        claim is false for k = 0 and true for every other k. That this makes the fourth line the first fault is read off
+        from these facts.'
+- name: powers
+  title: What goes over
+  show: 3
+  place: after "that are special"
+  note: '*Test small numbers, zero too.* A false law with powers is often refuted by $0$, $1$ or $2$. If a law survives,
+    compare the beginning and the step.'
+  items:
+  - id: dev.set.numbers.laws.same-step/laws-of-powers
+    marks: {purpose: laws-of-powers, capability: recognise, about: [set.numbers.false-powers, set.numbers.laws], needs: [],
+      world: natural numbers, load: 2, belief: A power of a sum is the sum of the powers.}
+    form: choice
+    many: true
+    question: Which of these hold for all natural numbers $k, m, n$? Here $m^0 = 1$ for every $m$, also for $m = 0$.
+    options:
+    - $k^{m + n} = k^m \cdot k^n$
+    - $k^{m \cdot n} = k^m \cdot k^n$
+    - $(k^m)^n = k^{m \cdot n}$
+    - $(k + m)^n = k^n + m^n$
+    - $(k \cdot m)^n = k^n \cdot m^n$
+    notes:
+    - ''
+    - Try $m = n = 1$ and $k = 2$.
+    - ''
+    - Try $k = m = 1$ and $n = 2$.
+    - ''
+    answer:
+    - 0
+    - 2
+    - 4
+    explanation: 'The first and the third are proved by comparing the beginning and the step in $n$, and so is the last,
+      where one uses that factors may be exchanged. For the second take $m = n = 1$ and $k = 2$: the left side is $2$, and
+      the right side is $4$. For the fourth take $k = m = 1$ and $n = 2$: the left side is $4$, and the right side is $2$.'
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/SameStep.lean
+      declaration: Arche.Drills.Items.SameStep.laws_of_powers
+      scope: The first, third and fifth law hold for all natural numbers, zero included, and the second and fourth fail
+        for the numbers in the explanation. For the three true laws the beginning and the step in n of both sides are proved
+        to agree.
+  - id: dev.set.numbers.laws.same-step/tower-of-powers
+    marks: {purpose: laws-of-powers, capability: apply, about: [set.numbers.false-powers], needs: [], world: natural numbers,
+      load: 1, belief: In a tower of powers brackets do not matter.}
+    form: numbers
+    question: For natural numbers $m$ and $n$ let $m^0 = 1$ and $m^{n + 1} = m^n \cdot m$. Compute.
+    rows:
+    - What is $(2^3)^2$?
+    - What is $2^{(3^2)}$?
+    - What is $5^0$?
+    - What is $0^5$?
+    answer:
+    - 64
+    - 512
+    - 1
+    - 0
+    explanation: 'First, $(2^3)^2 = 8^2 = 64$, and this is $2^{3 \cdot 2} = 2^6$. Next, $2^{(3^2)} = 2^9 = 512$. The last
+      two show that $m^n$ and $n^m$ may differ already for $n = 0$: $5^0 = 1$ by definition, and $0^5 = 0^4 \cdot 0 = 0$.'
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/SameStep.lean
+      declaration: Arche.Drills.Items.SameStep.tower_of_powers
+      scope: Every operation on the natural numbers that satisfies the two lines for powers gives 64, 512, 1 and 0, and
+        the usual power is one. The intermediate steps of the explanation are proved too.
+  - id: dev.set.numbers.laws.same-step/one-thing-repeated
+    marks: {purpose: repeat-one-thing, capability: apply, about: [set.numbers.laws], needs: [], world: maps of a set to
+        itself, load: 2, belief: The laws of powers hold for products of two things.}
+    form: choice
+    many: true
+    question: Let $a$ and $b$ be bijective maps from a set to itself, and let $a^n$ mean "do $a$, $n$ times one after the
+      other". Which of these equations hold for all such $a$ and $b$ and all sets?
+    options:
+    - $a^3 \circ a^5 = a^5 \circ a^3$
+    - $a \circ b = b \circ a$
+    - $(a^2)^3 = (a^3)^2$
+    - $(a \circ b)^2 = a^2 \circ b^2$
+    notes:
+    - ''
+    - Think of two exchanges with one thing in common.
+    - ''
+    - Think of two exchanges with one thing in common.
+    answer:
+    - 0
+    - 2
+    explanation: 'Repetitions of one map can be exchanged: both sides of the first are $a^8$. In the third both sides are
+      $a^6$. The other two need $a \circ b = b \circ a$. Take three things in a row, let $a$ exchange the first two and
+      $b$ the last two. Then $a \circ b \ne b \circ a$. And $a^2 \circ b^2$ changes nothing, while $a \circ b$ done twice
+      changes the order.'
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/SameStep.lean
+      declaration: Arche.Drills.Items.SameStep.one_thing_repeated
+      scope: The first and the third equation hold for every bijective map of every set to itself, finite or infinite. The
+        second and the fourth fail for the two exchanges of three things in the explanation, and for bijective maps the
+        fourth holds exactly if the two maps can be exchanged.

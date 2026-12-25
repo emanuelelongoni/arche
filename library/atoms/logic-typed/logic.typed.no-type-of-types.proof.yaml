@@ -7,7 +7,7 @@ gist: No tree is one of its own branches, by induction, and the tree whose branc
 body: |-
   *Step 1.* No tree is one of its own branches. For trees $x$ and $y$ let $x\in y$ be the type that is given for $y=\operatorname{node}(a,f)$ by
   $$\bigl(x\in\operatorname{node}(a,f)\bigr)\equiv\sum_{e:\operatorname{El}(a)}f(e)=x.$$
-  It is defined by the rule for trees, with a universe that is large enough. We show $\neg(y\in y)$ by induction. Let $y=\operatorname{node}(a,f)$, and suppose that $\neg(f(e)\in f(e))$ for all $e$. An element of $y\in y$ is an $e$ with a proof of $f(e)=y$. Transport along this proof carries the element of $\neg(f(e)\in f(e))$ to an element of $\neg(y\in y)$. Together with the given element of $y\in y$ this is an element of $\bot$.
+  Here a type is defined by recursion on trees. We show $\neg(y\in y)$ by induction. Let $y=\operatorname{node}(a,f)$, and suppose that $\neg(f(e)\in f(e))$ for all $e$. An element of $y\in y$ is an $e$ with a proof of $f(e)=y$. Transport along this proof carries the element of $\neg(f(e)\in f(e))$ to an element of $\neg(y\in y)$. Together with the given element of $y\in y$ this is an element of $\bot$.
 
   *Step 2.* For $t$, $i$ and $j$ as in the statement every tree is a branch of $R=\operatorname{node}(t,i)$. For a tree $x$ take $e=j\,x$. Then $i(e)=x$.
 

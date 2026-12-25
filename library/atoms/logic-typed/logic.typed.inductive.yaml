@@ -5,7 +5,7 @@ status: draft
 title: Types given by their constructors
 gist: Say how the elements are made, and the rule for using them follows, which is recursion and induction in one.
 body: |-
-  An *inductive type* $T$ is given by a list of *constructors*. A constructor is a function with values in $T$. Each of its arguments has a type that is known already, or the type $T$, or the type $K\to T$ for a known type $K$. The arguments of the last two kinds are called *recursive*.
+  An *inductive type* $T$ is given by a list of *constructors*. A constructor is a function with values in $T$. Each of its arguments has a type that is known already, or the type $T$, or the type $K\to T$ for a known type $K$, which may depend on the arguments before it. The arguments of the last two kinds are called *recursive*.
 
   *The rule for using an element.* Let $C(t)$ be a type for $t:T$. To give an element of $C(t)$ for every $t:T$, it is enough to do the following for each constructor: give an element of $C(t)$ for the $t$ that it makes, where one may use the arguments and, for each recursive argument, the elements already found for it. The function obtained in this way computes on each constructor as it was given.
 

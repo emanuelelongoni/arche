@@ -3,8 +3,8 @@ question: What is a proof, when it is itself an object?
 answer: >-
   An element of a type. A statement is read as the type of its proofs. A proof of "and" is a pair, a proof of "or"
   names a side, and a proof of "if" is a function. "For every" becomes a function whose values lie in changing types,
-  and "there is" a pair that contains the example. An equation is a type too, and it may have more than one element.
-  To check a proof means to compute whether a term has a type. And one may ask of two proofs whether they are equal.
+  and "there is" a pair that contains the example. An equation is a type too, and it may have more than one element. So one
+  may ask of two proofs whether they are equal.
 belongs: >-
   A reading belongs if it explains a kind of type or what its elements prove. That typed computations end, and what
   this says about proofs, belongs to the inquiry on proofs and programs, and spaces read as types to topology.
@@ -31,7 +31,6 @@ readings:
     shows:
       terms: [logic.typed.types, logic.typed.heyting]
       proofs: [logic.typed.proofs.proof, logic.typed.heyting-complete.proof]
-      refutes: [logic.lambda.false-classical]
     leads:
       cut/what-intuitionistic-proof-give: >-
         There the values are replaced by states of knowledge that grow, and it is proved that every proof of an
@@ -43,13 +42,13 @@ readings:
         intersections, so it carries across.
     note: >-
       The proof in the opening is correct and names no numbers. This is the use of the excluded middle that the reading
-      is about. Say at the end that another proof names them, for example $\sqrt2$ and $2\log_2 3$, with
-      $\sqrt2^{\,2\log_23}=3$. Put the table of rules beside the rules of `logic.sentences.rules`. The definition of
+      is about. Return to it after the theorem, whose text has two numbers that do the same. Put the table of rules beside the rules of `logic.sentences.rules`. The definition of
       Heyting algebras is for one purpose here: to show that something has no proof. The three values are enough for
       two of the formulas, and the open sets are needed for the third. The words partial order, greatest lower bound
       and least upper bound are explained in one line each; lane w2 defines them in general. Of the proof of
-      completeness show the first step in full and of the second only the line about "if". Say that the refuted claim
-      uses two states, which is the same as the three values. Problem to use: `x.logic.typed.which`.
+      completeness show the first step in full and of the second only the line about "if". The tempting claim is that a formula which is
+      true for all truth values has a proof by these rules. It is refuted by the third value; `logic.lambda.false-classical`
+      says the same with states of knowledge. Problem to use: `x.logic.typed.which`.
 
   - id: dependent
     question: How does one prove something for every x, and what does it mean to have an example?
@@ -60,7 +59,7 @@ readings:
       a y one can then simply read off a function that chooses y.
     opening: >-
       A function is asked for the birthday of a person and answers with a date. Another is asked for a natural number
-      $n$ and answers with a list of exactly $n$ names. What is the set of its values?
+      $n$ and answers with a list of exactly $n$ names. In which set do its answers lie?
     able:
       - read a type with products and sums over types as a sentence with quantifiers
       - write down the functions that prove simple laws for "every" and "some"
@@ -73,18 +72,15 @@ readings:
       maps/choose: There a choice needs an axiom, and here the examples are part of what is given.
     atoms: [logic.typed.quantifiers]
     shows:
-      terms: [logic.lambda.dependent-types]
+      terms: [logic.typed.families]
       proofs: [logic.typed.quantifiers.proof]
-      examples: [logic.lambda.eg-dependent-types]
     leads:
       proofs-programs/what-proof-checker-checks: These rules, with a few more, are what the program checks that has checked the proofs of this library.
       cut/what-intuitionistic-proof-give: A theorem there says that a proof of existence without assumptions always contains an example.
     note: >-
-      The definition is long. Show here only the four kinds of judgements, the types of functions and of pairs, and the
-      type of natural numbers, and say that the types of equations and the small types follow in the next readings. Of
-      the example show addition and choice; the parts on equality return in the next reading. The set of values in the
-      opening is a disjoint union of the sets of lists of length $n$, and the function chooses one element in each
-      part. That a proof of "not all" gives no example is the point at which this logic and the classical one differ.
+      The definition answers the opening: each answer lies in its own set, and the pairs of a number and its list form one
+      set for all. Say that a proof for every number is a function on the numbers, and that induction is the rule for such
+      functions. That a proof of "not all" gives no example is the point at which this logic and the classical one differ.
 
   - id: identity
     question: In how many ways can two things be equal?
@@ -94,8 +90,8 @@ readings:
       that they are equal. From it follow symmetry, transitivity and the replacement of equals by equals. It does not
       follow that two proofs of the same equation are equal. The proofs may form any group.
     opening: >-
-      Paste the ends of a strip of paper together, with a twist or without. In both cases the end is glued to the
-      beginning. Is "the end is the beginning" the same fact both times?
+      Put a finger on one corner of a square sheet of paper. Turn the sheet by a quarter: it lies where it lay before.
+      Leave it alone: it lies where it lay before. Is this the same fact both times? Your finger says no.
     able:
       - prove a law for equations with the rule J, by naming the type C and the element d
       - carry an element along a proof of equality, and say why this may depend on the proof
@@ -105,7 +101,8 @@ readings:
       group-laws/doing-and-undoing: Groups give the examples in which an equation has many proofs.
     atoms: [logic.typed.paths, logic.typed.groupoids]
     shows:
-      terms: [logic.lambda.dependent-types]
+      terms: [logic.typed.equations]
+      examples: [logic.lambda.eg-dependent-types]
       proofs: [logic.typed.paths.proof, logic.typed.groupoids.proof]
       refutes: [logic.typed.false-one-proof]
     leads:
@@ -113,9 +110,9 @@ readings:
         The laws of paths are the laws for joining paths in a space, up to deformation. This is more than a picture,
         but the theorem that spaces are a model is not proved here.
     note: >-
-      Show now the part of the definition that was left out, the type of equations. The strip of paper is a family
-      over a circle: carried once around, the two edges change places or not. So the transport depends on the path. The
-      groupoid has its first name here, and lane w3 treats it among the categories. The false claim breaks at a precise
+      The sheet of paper is the example after the theorem on groupoids: the proofs that the place is the same are the four
+      turns, and the transport of a corner depends on the turn. The groupoid has its first name here, and lane w3 treats it
+      among the categories. Of the example with addition show the three parts in this order: equality, addition, choice. The false claim breaks at a precise
       place: the type C cannot be written down. Show this first, and the loop afterwards. In the proof of the laws do
       one case in full, the inverse, and say that the others have the same form. Problem to use: `x.logic.typed.pairs`.
 
@@ -128,8 +125,8 @@ readings:
       elements is not part of the rule. It can be proved if there is a type whose elements are types, and without one
       it cannot be proved.
     opening: >-
-      The rules tell you how to add, and you can prove that $0+n=n$. Try to prove that $0\ne1$. You will not succeed
-      with the rules so far, and one can see why.
+      With the rules for functions, pairs, equations and numbers you can define addition and prove that $0+n=n$. Try to
+      prove that $0\ne1$. You will not succeed, and one can see why.
     able:
       - write down the rule for using a type from the list of its constructors
       - separate two constructors by a family that is full for one and empty for the other
@@ -139,7 +136,7 @@ readings:
       numbers/counting-on: Recursion for the natural numbers is the first case.
     atoms: [logic.typed.disjoint, logic.typed.one-point]
     shows:
-      terms: [logic.typed.inductive]
+      terms: [logic.lambda.dependent-types, logic.typed.inductive]
       proofs: [logic.typed.disjoint.proof, logic.typed.one-point.proof]
       examples: [logic.typed.eg-lists]
       refutes: [logic.typed.false-constructors]
@@ -148,7 +145,8 @@ readings:
     note: >-
       Answer the opening with the reading in which every type is empty or a point. All rules hold there, and zero and
       one are the same. Compare it with the circle in `numbers/counting-on`, on which induction holds as well. Then
-      show what a universe adds. The definition of inductive types is for having one rule instead of a new one for
+      show what a universe adds. The first definition collects all rules, and here only the type of small types in it
+      is new. The definition of inductive types is for having one rule instead of a new one for
       every type. The example with lists shows why the transport is needed in ordinary programs. Problem to use:
       `x.logic.typed.two`, whose second part surprises even people who write programs.
 
@@ -159,8 +157,8 @@ readings:
       No. If there were one, one could build a tree that has every tree as a branch, and so itself. But no tree is one
       of its own branches, as an induction shows. So there is a sequence of universes, each an element of the next.
     opening: >-
-      A library catalogue lists all catalogues. Does it list itself? Nothing prevents this. Now replace catalogues by
-      trees, which are built from their branches. What changes?
+      A catalogue may list catalogues, and among them itself: one only has to print its own title. A tree is built from
+      its branches. Can a tree be one of its own branches?
     able:
       - say what a universe is for, and write a family of types as a function
       - prove by induction that no tree is its own branch
@@ -184,13 +182,13 @@ readings:
     question: What if equivalent types were equal?
     role: spine
     answer: >-
-      Then everything that is proved of one could be carried to the other, by a function and without a further proof. The
+      Then whatever is proved of one could be carried to the other by a function. The
       axiom of univalence says that the proofs of an equality between types are exactly the equivalences. It forces
       equations with several proofs, since the type with two elements can be exchanged with itself. In the reading by
       sets the axiom is false.
     opening: >-
       You prove something about the natural numbers written with strokes. A friend uses the binary system. Does your
-      proof hold for them? Of course. And which theorem says so?
+      proof hold for them? Of course, you will say. Which theorem says so, and what is left for the friend to prove?
     able:
       - state the axiom of univalence, and say what the function in it does to the trivial proof
       - carry an operation from one type to an equivalent one

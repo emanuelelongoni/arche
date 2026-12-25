@@ -14,9 +14,11 @@ body: |-
 
   *How to read it.* A proof of "$A$ and $B$" is a pair of proofs. A proof of "$A$ or $B$" is a proof of one of them, with the information which one it is. A proof of "if $A$ then $B$" is a function that makes a proof of $B$ from a proof of $A$. There is no proof of $\bot$, and $\neg A$ is $A\to\mathbf 0$: a function that would turn a proof of $A$ into something impossible.
 
-  *Example.* "If $A$ or $B$ is refuted, then both are": the term
+  *Example.* If "$A$ or $B$" is refuted, then $A$ is refuted and $B$ is refuted. The term
   $$\lambda f.\bigl(\lambda x.f(\operatorname{inl}x),\ \lambda y.f(\operatorname{inr}y)\bigr)\ :\ \neg(A+B)\to\neg A\times\neg B$$
   is the proof.
+
+  *A proof of another kind.* There are irrational numbers $a$ and $b$ for which $a^b$ is rational. For if $c=\sqrt2^{\sqrt2}$ is rational, take $a=b=\sqrt2$, and otherwise take $a=c$ and $b=\sqrt2$, since $c^{\sqrt2}=\sqrt2^{\,2}=2$. This proof uses that $c$ is rational or not, and it does not say which. So it does not name the numbers. No rule in the table gives such an alternative without one of its sides. Another proof does name two numbers: $a=\sqrt2$ and $b=2\log_23$, with $a^b=3$.
 source:
   path: docs/commissions/first-words/README.md
   original: true

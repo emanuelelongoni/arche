@@ -7,7 +7,7 @@ gist: A universe is a type whose elements are types, and since it cannot contain
 body: |-
   A *universe* is a type $\mathsf U$ whose elements stand for types: to each $a:\mathsf U$ belongs a type $\operatorname{El}(a)$. One asks that it is closed under the ways to form types. If $a:\mathsf U$ and $b(x):\mathsf U$ for $x:\operatorname{El}(a)$, there are elements of $\mathsf U$ that stand for
   $$\prod_{x:\operatorname{El}(a)}\operatorname{El}(b(x)),\qquad\sum_{x:\operatorname{El}(a)}\operatorname{El}(b(x)),\qquad x=y\ \text{ for }x,y:\operatorname{El}(a),$$
-  and there are elements for $\bot$, $\mathbf 1$, $\mathbf 2$ and $\mathsf N$. One usually writes $a$ also for the type $\operatorname{El}(a)$.
+  and there are elements for $\bot$, $\mathbf 1$, $\mathbf 2$ and $\mathsf N$, and for the inductive types formed from types in $\mathsf U$, such as the types of trees. One usually writes $a$ also for the type $\operatorname{El}(a)$.
 
   *What it is for.* A family of types over $A$ is now a function $A\to\mathsf U$, and such a function can be defined by recursion. One can also speak of all types in $\mathsf U$ at once. For example
   $$\sum_{A:\mathsf U}\bigl(A\times A\to A\bigr)$$

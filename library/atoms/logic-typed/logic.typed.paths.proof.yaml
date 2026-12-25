@@ -11,14 +11,14 @@ body: |-
   $$\operatorname{refl}_x=\operatorname{refl}_x,\qquad\operatorname{refl}_x=\operatorname{refl}_x,\qquad\operatorname{refl}_x=\operatorname{refl}_x,\qquad q\cdot r=q\cdot r.$$
   Each of them has the element $\operatorname{refl}$. In the last case $C(x,y,p)$ begins with $\prod$ over $c$, $d$, $q$ and $r$, since the type of $q$ contains $y$.
 
-  *Step 3.* The transport exists and has the properties in (c). Apply the rule J with $C(x,y,p)=(B(x)\to B(y))$ and $d(x)=\lambda u.u$. For the equation apply it to $p$ once more. For $p=\operatorname{refl}_x$ both sides compute to $q_*u$. $\blacksquare$
+  *Step 3.* The transport exists and has the properties in (c). Apply the rule J with $C(x,y,p)=(B(x)\to B(y))$ and $d(x)=\lambda u.u$. For the equation apply the rule to $p$ once more, with a type $C(x,y,p)$ that begins with $\prod$ over $c$, over $q:y=_Ac$ and over $u:B(x)$. For $p=\operatorname{refl}_x$ both sides compute to $q_*u$. $\blacksquare$
 source:
   path: docs/commissions/first-words/README.md
   original: true
 references: []
 proves: logic.typed.paths
 requires:
-- atom: logic.lambda.dependent-types
+- atom: logic.typed.equations
   capability: apply
   reason: The rule J is applied once for each claim.
 steps:

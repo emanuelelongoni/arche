@@ -15,7 +15,7 @@ body: |-
 
   *A reading in which it is true*
 
-  Read the universe as the groupoid whose objects are the subsets of $\mathbb N$ and whose arrows are the bijections between them. As in [[logic.typed.groupoids]] an equation $A=B$ is read as the set of arrows. So a proof of $A=B$ is a bijection from $A$ to $B$, and the transport along it for the family of the sets themselves is this bijection. For this universe of sets the equalities are exactly the equivalences.
+  Take, instead of all small sets, the groupoid whose objects are the subsets of $\mathbb N$ and whose arrows are the bijections between them. As in [[logic.typed.groupoids]] an equation $A=B$ is read as the set of arrows. So a proof of $A=B$ is a bijection from $A$ to $B$, and the transport along it for the family of the sets themselves is this bijection. For this collection of sets the equalities are exactly the equivalences. It is too small to be closed under forming types of functions, because there are more maps $\mathbb N\to\mathbb N$ than numbers. Voevodsky's model repairs this with much more work.
 source:
   path: docs/commissions/first-words/README.md
   original: true
@@ -25,6 +25,9 @@ requires:
 - atom: logic.lambda.set-model
   capability: apply
   reason: In this reading an equation has at most one proof.
+- atom: logic.typed.groupoids
+  capability: recognise
+  reason: There an equation is read as a set of arrows.
 parts:
 - id: the-example
   title: The example

@@ -66,6 +66,9 @@ import Arche.Drills.Claims.EverydayChoices
 import Arche.Drills.Items.ManyIdeals
 import Arche.Drills.Items.LocalPieces
 import Arche.Drills.Items.ThreeTheorems
+import Arche.Drills.Items.RoomToDivide
+import Arche.Drills.Items.OneEquationOrNone
+import Arche.Drills.Items.SumOfTwoRoots
 import Arche.Drills.Items.AddingAndScaling
 import Arche.Drills.Items.WhenFlatsMeet
 import Arche.Drills.Items.ReachedFromTwo

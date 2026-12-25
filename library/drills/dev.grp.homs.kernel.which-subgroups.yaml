@@ -1,0 +1,209 @@
+owner: dev.grp.homs.kernel.which-subgroups
+piles:
+- name: products
+  title: Homomorphism or not?
+  show: 1
+  place: after the guess
+  note: '*First the quick test.* A homomorphism sends the identity to the identity. A map that fails this is out at once.
+    A map that passes must still be tested on products of two elements.'
+  items:
+  - check: dev.grp.homs.kernel.which-subgroups.check-01
+    marks: {purpose: map-keeps-products, needs: [], world: several, load: 2}
+- name: two-subgroups
+  title: Count both
+  show: 1
+  place: after kernel and image
+  note: '*Two sets, in two places.* The kernel lies in the group where the map starts, and the image lies in the group where
+    it ends. Find the kernel by solving one equation. Before you count the image, ask how many elements share each value.'
+  items:
+  - id: dev.grp.homs.kernel.which-subgroups/kernel-and-image
+    marks: {purpose: kernel-and-image, capability: apply, about: [grp.homs.kernel-image-subgroups], needs: [], world: several,
+      load: 2, belief: The image has as many elements as the group in which the values lie.}
+    form: numbers
+    question: How many elements are there? The residues are taken under addition.
+    rows:
+    - in the kernel of $x \mapsto 6x$ from $\mathbb{Z}/15$ to itself
+    - in the image of the same map
+    - in the kernel of $(x, y) \mapsto x$, defined on the pairs with $x$ in $\mathbb{Z}/4$ and $y$ in $\mathbb{Z}/6$
+    - in the kernel of the sign, on the permutations of four things
+    answer:
+    - 3
+    - 5
+    - 6
+    - 12
+    explanation: $6x$ is a multiple of $15$ exactly when $x$ is a multiple of $5$. So the kernel is $\lbrace 0, 5, 10 \rbrace$.
+      The values are $0, 6, 12, 3, 9$. A pair goes to $0$ exactly when it is $(0, y)$, and there are six of these. And half
+      of the $24$ permutations of four things are even.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/WhichSubgroups.lean
+      declaration: Arche.Drills.Items.WhichSubgroups.kernel_and_image
+      scope: 'Proves the four numbers 3, 5, 6 and 12, and the sets behind the first three: the kernel {0, 5, 10} and the
+        image {0, 6, 12, 3, 9} of x ↦ 6x modulo 15, and the pairs (0, y). Also proves that 15 divides 6x exactly when 5
+        divides x, and that there are 24 permutations of four things.'
+- name: one-fibre
+  title: From one solution to all
+  show: 2
+  place: after the fibres in the picture
+  note: '*Compare with linear equations.* There, one solution and all solutions of the equation with zero on the right give
+    every solution. Here the equation is $f(x) = c$. What takes the place of the equation with zero?'
+  items:
+  - id: dev.grp.homs.kernel.which-subgroups/from-one-solution
+    marks: {purpose: all-from-one-solution, capability: apply, about: [grp.homs.fibres-of-homomorphism], needs: [], world: Z/n,
+      load: 1, belief: Without a formula for the map one cannot say where it takes the same value.}
+    form: choice
+    many: true
+    question: A homomorphism $f$ is defined on $\mathbb{Z}/20$, and its kernel is $\lbrace 0, 5, 10, 15 \rbrace$. Which
+      of these elements have the same value as $3$?
+    options:
+    - $8$
+    - $6$
+    - $13$
+    - $15$
+    - $18$
+    notes:
+    - ''
+    - Take the difference with $3$. Does it lie in the kernel?
+    - ''
+    - This one lies in the kernel. Does $3$?
+    - ''
+    answer:
+    - 0
+    - 2
+    - 4
+    explanation: The elements with the same value as $3$ are $3 + 0$, $3 + 5$, $3 + 10$ and $3 + 15$. So they are $3, 8,
+      13, 18$. One need not know the values of $f$, or the group in which they lie.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/WhichSubgroups.lean
+      declaration: Arche.Drills.Items.WhichSubgroups.from_one_solution
+      scope: For every homomorphism from the residues modulo 20 to any group, with kernel {0, 5, 10, 15}, proves that the
+        elements with the same value as 3 are exactly 3, 8, 13 and 18, so that 6 and 15 are wrong. Also proves the two notes,
+        and that such a homomorphism exists.
+  - id: dev.grp.homs.kernel.which-subgroups/number-of-solutions
+    marks: {purpose: size-of-a-fibre, capability: apply, about: [grp.homs.fibres-of-homomorphism], needs: [], world: any,
+      load: 2, belief: The number of solutions depends on the value.}
+    form: choice
+    many: true
+    question: The kernel of a homomorphism $f \colon G \to H$ has $6$ elements, and $c$ is an element of $H$. Which numbers
+      can be the number of solutions $x$ of $f(x) = c$?
+    options:
+    - $0$
+    - $1$
+    - $3$
+    - $6$
+    - $12$
+    notes:
+    - ''
+    - ''
+    - ''
+    - ''
+    - ''
+    answer:
+    - 0
+    - 3
+    explanation: 'If there is a solution $a$, then the solutions are the elements $ak$ with $k$ in the kernel, and these
+      are six different ones. If $c$ is not a value of $f$, there is none. Both happen: send each pair $(x, y)$ with $x$
+      in $\mathbb{Z}/6$ and $y$ in $\mathbb{Z}/2$ to $2y$ in $\mathbb{Z}/4$. Then $0$ has six solutions and $1$ has none.'
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/WhichSubgroups.lean
+      declaration: Arche.Drills.Items.WhichSubgroups.number_of_solutions
+      scope: For every homomorphism of groups whose kernel has 6 elements, finite groups or not, proves that the equation
+        has no solution or exactly the 6 elements ak, so never 1, 3 or 12. The homomorphism of the explanation is shown
+        to have a kernel of 6 elements, to take the value 0 six times and the value 1 never.
+- name: one-value-once
+  title: Another fibre
+  show: 1
+  place: after the numbers without inverses
+  note: '*Not the one over the identity.* The test for injectivity looks at the elements that go to $e$. Suppose that you
+    know a different fibre instead. Try to carry what you know from there to the kernel.'
+  items:
+  - id: dev.grp.homs.kernel.which-subgroups/a-value-taken-once
+    marks: {purpose: injective-from-one-fibre, capability: apply, about: [grp.homs.injective-iff-trivial-kernel, grp.homs.fibres-of-homomorphism],
+      needs: [], world: any, load: 2, belief: Only the fibre of the identity tells whether a homomorphism is injective.}
+    form: yesno
+    question: Let $f \colon G \to H$ be a homomorphism of groups, and suppose that some element $c$ of $H$ is the value
+      of $f$ at exactly one element of $G$. Must $f$ be injective?
+    answer: true
+    explanation: Let $a$ be the one element with $f(a) = c$. For each $k$ in the kernel $f(ak) = c$ too. So $ak = a$, and
+      $k = e$. The kernel is trivial, and $f$ is injective. For a map that is no homomorphism one value says nothing about
+      the others.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/WhichSubgroups.lean
+      declaration: Arche.Drills.Items.WhichSubgroups.a_value_taken_once
+      scope: For all groups, proves that a homomorphism which takes some value exactly once has trivial kernel and is injective,
+        by the step f(ak) = c of the explanation. A map on three residues, no homomorphism, takes a value exactly once and
+        is not injective.
+- name: recognise
+  title: Kernel, or only a subgroup?
+  show: 2
+  place: after the subgroups that are images
+  note: '*Two ways to decide.* To show that a subgroup is a kernel, name a homomorphism. To show that it is not one, find
+    one element of it and one conjugate that lies outside.'
+  items:
+  - id: dev.grp.homs.kernel.which-subgroups/kernels-in-the-square
+    marks: {purpose: recognise-a-kernel, capability: recognise, about: [grp.homs.kernel-normal, grp.homs.false-every-subgroup-is-a-kernel],
+      needs: [], world: D4, load: 2, belief: Every subgroup is the kernel of the map to its cosets.}
+    form: choice
+    many: true
+    question: In the group of the eight symmetries of a square let $r$ be a quarter turn and $s$ a reflection, so that $sr
+      = r^{-1}s$. Which of these subgroups are kernels of homomorphisms defined on this group?
+    options:
+    - $\lbrace e, r^2 \rbrace$
+    - $\lbrace e, s \rbrace$
+    - $\lbrace e, r, r^2, r^3 \rbrace$
+    - $\lbrace e, r^2, s, r^2s \rbrace$
+    - $\lbrace e, rs \rbrace$
+    notes:
+    - ''
+    - What is $rsr^{-1}$?
+    - ''
+    - ''
+    - What is $r(rs)r^{-1}$?
+    answer:
+    - 0
+    - 2
+    - 3
+    explanation: A subgroup is the kernel of a homomorphism if and only if it is normal. Send each rotation to $1$ and each
+      reflection to $-1$. This is a homomorphism, and the rotations are its kernel. The half turn $r^2$ commutes with everything,
+      so $\lbrace e, r^2 \rbrace$ is normal. A subgroup with four of the eight elements has only two cosets on each side,
+      itself and the rest, and so it is normal. But $rsr^{-1} = r^2s$, and $r(rs)r^{-1} = r^3s$. So the second and the last
+      subgroup are not normal, and they are not kernels.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/WhichSubgroups.lean
+      declaration: Arche.Drills.Items.WhichSubgroups.kernels_in_the_square
+      scope: For either quarter turn r and any reflection s, proves that the first, third and fourth subgroup are kernels,
+        and that the second and fifth are not normal and are the kernel of no homomorphism to any group. Also proves the
+        calculations of the explanation, that the rotations are the kernel of the map to 1 and -1, that a subgroup of index
+        2 is normal, and that the kernels are the normal subgroups.
+  - id: dev.grp.homs.kernel.which-subgroups/kernel-in-a-kernel
+    marks: {purpose: kernel-of-which-group, capability: apply, about: [grp.homs.kernel-normal], needs: [], world: D4, load: 3,
+      belief: A kernel inside a kernel is a kernel of the whole group.}
+    form: yesno
+    question: Let $N$ be the kernel of a homomorphism defined on a group $G$, and let $K$ be the kernel of a homomorphism
+      defined on $N$. Must $K$ be the kernel of some homomorphism defined on $G$?
+    answer: false
+    explanation: A subgroup is a kernel if and only if it is normal. In the group of the eight symmetries of a square let
+      $r$ be a quarter turn and $s$ a reflection. The subgroup $N = \lbrace e, r^2, s, r^2s \rbrace$ has four of the eight
+      elements, so it is normal in $G$, and it is a kernel. It is abelian, so its subgroup $K = \lbrace e, s \rbrace$ is
+      normal in $N$ and is a kernel too. But $rsr^{-1} = r^2s$ is not in $K$. So $K$ is not normal in $G$, and it is not
+      the kernel of a homomorphism defined on $G$. In $N$ one only conjugates by elements of $N$, in $G$ by more.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/WhichSubgroups.lean
+      declaration: Arche.Drills.Items.WhichSubgroups.kernel_in_a_kernel
+      scope: 'Refutes the general claim with the example of the explanation, for either quarter turn r and any reflection
+        s: N has index 2, is commutative and is a kernel, K is the kernel of a homomorphism defined on N, and K is not normal
+        in G and is the kernel of no homomorphism from G to any group.'
+- name: cuts
+  title: Could a homomorphism have done it?
+  show: 1
+  place: after the question on parts
+  note: '*Look first at the part that contains the identity.* Which subgroup must it be? And if it is right, are you done,
+    or must the other parts be looked at as well?'
+  items:
+  - check: dev.grp.homs.kernel.which-subgroups.check-09
+    marks: {purpose: cuts-from-homomorphisms, needs: [], world: several, load: 3}

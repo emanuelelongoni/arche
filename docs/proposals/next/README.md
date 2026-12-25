@@ -20,7 +20,11 @@ Everything you answer in the drills and exercises of a reading changes the pictu
 
 ## What it covers now
 
-44 readings on groups: the 36 that are written, and 8 that they need and that are only gathered so far. They have 86 questions. 67 come from the exercises that exist, 2 from the drills on cosets, and 17 are new, for the foundations. Every key has a Lean certificate. Two readings have one question only.
+91 readings on groups, with two questions each. Since 25 December 2026 most of the questions are drills of the readings, chosen from those that their writers proposed. Some questions of the first version remain. Every key has a Lean certificate.
+
+Left out are the readings on groups that need a reading with no questions yet: *every set a group*, *maximal subgroups*, *the distributive lattice*, and four on simple groups. They wait for readings on choice, on sizes, on modules and others that are not written.
+
+Readings on rings and on linear algebra have their questions in files of their own. The page does not use them yet.
 
 ## Why it is made so
 
@@ -49,23 +53,23 @@ The proposal is the reading that is most probably on the edge, weighed by how mu
 
 ## How well it finds the edge
 
-On 160 invented learners of each kind (`node scripts/simulate-placement.mjs 160`), after 12 questions. "Fits" means that the first proposal is new to the learner and everything it needs is there.
+With the 91 readings, on 160 invented learners of each kind (`node scripts/simulate-placement.mjs 160`), after 12 questions. "Fits" means that the first proposal is new to the learner and everything it needs is there.
 
 | Way of asking | Learners as the calculation expects: judged rightly | fits | Learners with holes, who are careless and guess: judged rightly | fits |
 |---|---|---|---|---|
-| No questions, only what they say | 77% | 13% | 63% | 13% |
-| Questions at random | 90% | 35% | 78% | 27% |
-| The same 12 questions for everybody | 91% | 36% | 81% | 34% |
-| The most uncertain reading | 94% | 77% | 84% | 47% |
-| **The edge** | 94% | 76% | 84% | 53% |
-| The edge, as the page does it, with 12 to 15 questions | 95% | 79% | 85% | 57% |
+| No questions, only what they say | 76% | 11% | 65% | 11% |
+| Questions at random | 90% | 40% | 78% | 28% |
+| The same 12 questions for everybody | 90% | 33% | 79% | 31% |
+| The most uncertain reading | 93% | 72% | 82% | 44% |
+| **The edge** | 93% | 72% | 80% | 53% |
+| The edge, as the page does it, with 14 to 16 questions | 94% | 85% | 82% | 58% |
 
-So choosing the questions makes the first proposal fit about twice as often for the first kind of learner, and half as often again for the second. Between the last two ways of choosing there is no difference that 160 learners could show; the saving that the paper reports is not confirmed here. Where the first proposal does not fit, the learner mostly has it already: everything it needs was there for 89% and 83%. That is why *I know this* stands beside it. These learners are invented, and real ones will do worse.
+So choosing the questions makes the first proposal fit 1.7 to 2.2 times as often as the same questions for everybody. The edge and the most uncertain reading do equally well for the first kind. For the second the edge is ahead by nine points, which 160 learners suggest and do not prove. With all its questions, the page proposes first a reading for which the learner has everything needed in 94% and 79% of the cases. Some of these the learner has already, and that is why *I know this* stands beside each. These learners are invented, and real ones will do worse.
 
 ## What comes next
 
 1. **Use it.** The owner tries it, and says where a proposal or a question was foolish.
-2. **Keep it in the account.** Now it is in one browser. The answers are a list that only grows, so two devices can be joined without loss.
+2. **Keep it in the account.** Done on 24 December 2026: for a reader who is signed in the answers are the same on all devices.
 3. **Two questions with every new reading.** It is now a rule for writers, and the page grows with the plan. Linear algebra and rings follow when they have readings enough. Then one placement crosses subjects: a reader without determinants is sent there first.
 4. **A day.** The desk opens with one reading, what comes back, and a problem, in the proportion the reader likes. This is stage 4 of the strategy.
 5. **Written proofs.** An answer that is only chosen shows little about proving. When the review of written answers is ready, a gap or an error that the reader accepts can already guide what to read. "No fault found" counts for nothing until the reviewer has been measured on answers with known faults.
@@ -75,5 +79,5 @@ So choosing the questions makes the first proposal fit about twice as often for 
 
 - The 50 steps in `library/placement/steps/groups.yaml`: whether each `why` is true as it stands, and whether the target answers its question. An Opus 5.6 subagent, briefed by the writer, read a first version and found 12 sentences to correct and 15 steps that led nowhere new. The corrections and the nine steps that came in for those, have been read by the writer only. Nobody independent has read any of it.
 - The 17 new questions in `library/drills/placement.yaml`, their explanations, and the theorems in `lean/Arche/Drills/Items/Placement{Laws,Quotients}.lean`. An Opus 5.6 subagent wrote the theorems and gave the questions a first read. A Codex review on GitHub (model not stated) read 16 of them and `library/placement/groups.yaml`; its one finding, an exercise that did not name its theorem, was answered with `every-subgroup-of-index-three`, which nobody independent has read.
-- Whether each question in `library/placement/groups.yaml` asks for its reading, and whether its words stand alone.
+- Whether each question in `library/placement/groups.yaml` asks for its reading, whether its words stand alone, and whether `needs` names all that it uses. The questions and these marks were chosen by Opus 5.6 alone, on 25 December 2026.
 - The needs in the plan. They now decide what is proposed.

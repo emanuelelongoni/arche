@@ -27,6 +27,9 @@ requires:
 - atom: ring.comm.fractions
   capability: apply
   reason: Modules of fractions are calculated for a group of rational numbers.
+- atom: ring.comm.local-zero
+  capability: compare
+  reason: Zero elements and equal submodules can be recognised locally, and isomorphic modules cannot.
 relations:
 - relation: example-of
   target: ring.comm.fractions
@@ -39,3 +42,10 @@ parts:
   title: Near one prime number
 - id: altogether
   title: Altogether
+lean:
+  path: lean/Arche/Lessons/Next/N1Near/Squarefree.lean
+  declaration: Arche.Lessons.Next.N1Near.Squarefree.example_squarefree
+  scope: 'The whole example: the group M, 5/6 and 1/4, the equality M_(p) = (1/p) Z_(p) of sets of rational numbers,
+    the isomorphism of Z_(p) with the module of fractions M_(p) by multiplication by 1/p, the common denominator
+    b with 1/q not a combination, M not finitely generated and not isomorphic to Z. The last remark is formalised
+    as: no linear map from Z to M is bijective near all maximal ideals.'

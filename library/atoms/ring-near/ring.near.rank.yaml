@@ -8,7 +8,7 @@ gist: The rank of a matrix over a commutative ring can only drop when one goes t
 body: |-
   Let $A$ be a matrix over a commutative ring $R$. For a prime ideal $P$ let $r_A(P)$ be the rank of the image of $A$ over the field $k(P)=R_P/PR_P$. For $r\ge1$ an *$r$-minor* of $A$ is the determinant of a matrix that one gets by choosing $r$ rows and $r$ columns.
 
-  (a) For $r\ge1$ we have $r_A(P)\ge r$ if and only if some $r$-minor of $A$ does not lie in $P$. So $\{P:r_A(P)\ge r\}$ is the union of the open sets $D(d)$ for the $r$-minors $d$.
+  (a) For $r\ge1$ we have $r_A(P)\ge r$ if and only if some $r$-minor of $A$ does not lie in $P$. So $\{P:r_A(P)\ge r\}$ is the union of the sets $D(d)=\{P:d\notin P\}$ for the $r$-minors $d$, which are open [[ring.spec.closed]].
 
   (b) If $Q\subseteq P$ are prime ideals, then $r_A(Q)\ge r_A(P)$.
 
@@ -24,6 +24,9 @@ requires:
 - atom: ring.points.local-prime
   capability: read
   reason: The residue field of a prime ideal is where the entries take their values.
+- atom: ring.spec.closed
+  capability: read
+  reason: The sets of the prime ideals that miss one element are open.
 relations:
 - relation: illuminates
   target: ring.near.spread

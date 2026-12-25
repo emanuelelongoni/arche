@@ -12,7 +12,7 @@ body: |-
   $$(1+16(T-1))(1+6(T-1))=(16T-15)(6T-5)=96T^2-170T+75=6T^2+10T+15 .$$
   The coefficient $15$ is $1$ modulo $2$ and $0$ modulo $3$ and $5$. So by [[ring.near.rank-idempotents]] the rank is $0$ modulo $2$. In the same way $10$ is $1$ modulo $3$ only, and the rank is $1$ there. The number $6$ is $1$ modulo $5$ only, and the rank is $2$ there.
 
-  *Step 2.* We solve (b). By the Chinese remainder theorem the image is the product of the images modulo $2$, $3$ and $5$. They have $1$, $3$ and $25$ elements. So there are $75$.
+  *Step 2.* We solve (b). By the Chinese remainder theorem [[grp.products.crt-congruences]] the image is the product of the images modulo $2$, $3$ and $5$. They have $1$, $3$ and $25$ elements. So there are $75$.
 
   *Step 3.* We solve (c). Let $P$ be a maximal ideal. By [[ring.near.idempotent]] there are $f\notin P$ and $W$ over $R_f$ with $W^{-1}EW=0$. So $E=0$ over $R_f$ and also over $R_P$. By [[ring.comm.local-zero]] all entries of $E$ are $0$. The matrix $(2)$ over $\mathbb Z/4$ has the rank $0$ at the only prime ideal and is not $0$. $\blacksquare$
 source:
@@ -27,6 +27,9 @@ requires:
 - atom: ring.near.idempotent
   capability: apply
   reason: Near each point the matrix is similar to a diagonal one.
+- atom: grp.products.crt-congruences
+  capability: apply
+  reason: The integers modulo 30 are a product of three fields.
 - atom: ring.comm.local-zero
   capability: apply
   reason: An element is zero if it is zero near every maximal ideal.
@@ -45,3 +48,11 @@ steps:
 - id: s3
   output: We solve (c).
   title: Rank zero everywhere
+lean:
+  path: lean/Arche/Lessons/Next/N1Near/RankThirty.lean
+  declaration: Arche.Lessons.Next.N1Near.RankThirty.rank_modulo_thirty
+  scope: (a) E^2 = E, the determinant 6T^2 + 10T + 15 and the ranks 0, 1, 2 over the fields Z/2, Z/3, Z/5, read
+    from the coefficients 15, 10, 6. (b) the image has 75 elements, as the product of the images modulo 2, 3 and
+    5 with 2^0, 3^1 and 5^2 elements. (c) E = 0 for every commutative ring and every size, through R_f and R_P with
+    ring.near.idempotent; and (2) over Z/4, which has exactly one prime ideal, has the rank 0 there and is not 0.
+    That an element is 0 if it is 0 in all localizations at maximal ideals is taken from Mathlib.

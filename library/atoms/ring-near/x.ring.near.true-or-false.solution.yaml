@@ -2,9 +2,9 @@ id: x.ring.near.true-or-false.solution
 kind: solution
 cluster: ring-near
 status: draft
-title: Given things and things to be found
-gist: Claims about given elements and submodules hold everywhere if they hold near each point, and claims that something
-  exists do not.
+title: Two that pass, and two that do not
+gist: That there are no nilpotent elements and that one submodule lies in another can be checked near each maximal
+  ideal. That one generator is enough, or that a module is finite, cannot.
 body: |-
   *The argument*
 
@@ -43,3 +43,9 @@ steps:
 - id: s4
   output: (d) is false.
   title: Finite modules
+lean:
+  path: lean/Arche/Lessons/Next/N1Near/TrueOrFalse.lean
+  declaration: Arche.Lessons.Next.N1Near.TrueOrFalse.solution
+  scope: '(a) and (c) for every commutative ring, (b) and (d) refuted over Z, with the routes of the prose: N''
+    and N + N'' agree near each P in (c), the group of ring.near.eg-squarefree in (b), and the direct sum of the
+    groups Z/p in (d), with an isomorphism of M_(p) with Z/p for every prime number p.'

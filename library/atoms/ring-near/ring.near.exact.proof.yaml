@@ -2,17 +2,15 @@ id: ring.near.exact.proof
 kind: proof
 cluster: ring-near
 status: draft
-title: First the composite, then two submodules
-gist: Near every point the composite is zero, so it is zero, and then the image and the kernel are two submodules
-  that agree near every point.
+title: The image and the kernel are two submodules
+gist: Localising carries the image to the image and the kernel to the kernel, and two submodules that agree at every
+  maximal ideal are equal.
 body: |-
   *The argument*
 
   *Step 1.* If $\operatorname{im}f=\ker g$, then $\operatorname{im}f_P=\ker g_P$ for every prime ideal $P$ by [[ring.comm.fractions-exact]].
 
-  *Step 2.* Conversely let $\operatorname{im}f_P=\ker g_P$ for every maximal ideal $P$. For $a\in A$ the element $\frac{g(f(a))}1=g_P(f_P(\frac a1))$ of $C_P$ is $0$ for every maximal ideal $P$. By part (a) of [[ring.comm.local-zero]] $g(f(a))=0$. So $\operatorname{im}f\subseteq\ker g$.
-
-  *Step 3.* By [[ring.comm.fractions-exact]] we have $(\operatorname{im}f)_P=\operatorname{im}f_P$ and $(\ker g)_P=\ker g_P$ inside $B_P$. So these two submodules of $B$ agree near every maximal ideal. By part (c) of [[ring.comm.local-zero]] they are equal. $\blacksquare$
+  *Step 2.* Conversely let $\operatorname{im}f_P=\ker g_P$ for every maximal ideal $P$. By [[ring.comm.fractions-exact]] we have $(\operatorname{im}f)_P=\operatorname{im}f_P$ and $(\ker g)_P=\ker g_P$ inside $B_P$. So these two submodules of $B$ agree near every maximal ideal. By part (c) of [[ring.comm.local-zero]] they are equal. $\blacksquare$
 source:
   path: docs/commissions/next-designs/README.md
   original: true
@@ -24,7 +22,7 @@ requires:
   reason: Fractions keep exact sequences, kernels and images.
 - atom: ring.comm.local-zero
   capability: apply
-  reason: An element is zero, and two submodules are equal, if this holds near every maximal ideal.
+  reason: Two submodules are equal if they are so after localising at every maximal ideal.
 parts:
 - id: argument
   title: The argument
@@ -34,12 +32,11 @@ steps:
   title: From everywhere to near
 - id: s2
   output: Conversely let $\operatorname{im}f_P=\ker g_P$ for every maximal ideal $P$.
-  title: The composite
-  after:
-  - s1
-- id: s3
-  output: By [[ring.comm.fractions-exact]] we have $(\operatorname{im}f)_P=\operatorname{im}f_P$ and $(\ker g)_P=\ker
-    g_P$ inside $B_P$.
   title: Image and kernel
-  after:
-  - s2
+lean:
+  path: lean/Arche/Lessons/Next/N1Near/Exact.lean
+  declaration: Arche.Lessons.Next.N1Near.Exact.exact_iff_near
+  scope: The equivalence for all modules over every commutative ring, and Step 1 for every prime ideal. The proof
+    follows the three steps and uses the certified theorems that the prose cites (fractions preserve exact sequences;
+    an element and equality of submodules can be checked near the maximal ideals); Mathlib's local criterion for
+    exactness is not used.

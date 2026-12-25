@@ -1,0 +1,288 @@
+import Arche.Lessons.Next.N1Circle.Degree
+import Arche.Lessons.Next.N1Near.TraceOne
+import Mathlib.Analysis.InnerProductSpace.Projection.Basic
+import Mathlib.Analysis.InnerProductSpace.PiL2
+
+/-!
+# The line at half the angle
+
+`T` is the ring `Trig` of the real trigonometric polynomials, and `value t f` is the real number
+`f(t)`.
+-/
+
+namespace Arche.Lessons.Next.N1Near.TwistedCircle
+
+open Matrix Filter Topology
+open Arche.Lessons.Next.N1Circle
+
+noncomputable section
+
+/-- The value of a real trigonometric polynomial at the real number `t`. -/
+def value (t : ℝ) : Trig →+* ℝ where
+  toFun f := (val t f).re
+  map_one' := by simp
+  map_zero' := by simp
+  map_add' f g := by simp
+  map_mul' f g := by
+    apply Complex.ofReal_injective
+    rw [Complex.ofReal_mul, val_real, val_real, val_real, Subalgebra.coe_mul, map_mul]
+
+@[simp] theorem value_cos (t : ℝ) : value t (cos 1) = Real.cos t := by
+  change (val t (cos 1)).re = _
+  rw [val_cos, Complex.ofReal_re, Int.cast_one, one_mul]
+
+@[simp] theorem value_sin (t : ℝ) : value t (sin 1) = Real.sin t := by
+  change (val t (sin 1)).re = _
+  rw [val_sin, Complex.ofReal_re, Int.cast_one, one_mul]
+
+@[simp] theorem value_const (t r : ℝ) : value t (algebraMap ℝ Trig r) = r := by
+  change (val t (algebraMap ℝ Trig r : Trig)).re = _
+  rw [algebraMap_coe, val_C, Complex.ofReal_re]
+
+theorem value_ext {f g : Trig} (h : ∀ t, value t f = value t g) : f = g :=
+  trig_ext fun t => by
+    rw [← val_real t f, ← val_real t g]
+    exact congrArg Complex.ofReal (h t)
+
+/-- An element of `T` is a continuous function. -/
+theorem value_continuous (f : Trig) : Continuous fun t => value t f := by
+  have h (t : ℝ) := congrArg (fun g : Trig => (val t g).re) (Degree.eq_real f)
+  simp only [Degree.val_real_sum, Complex.ofReal_re] at h
+  have h' : (fun t => value t f) = _ := funext h
+  rw [h']
+  fun_prop
+
+/-- An element of `T` has the period `2π`. -/
+theorem value_periodic (f : Trig) (t : ℝ) : value (t + 2 * Real.pi) f = value t f := by
+  have : val (t + 2 * Real.pi) = val t := by
+    unfold val
+    congr 1
+    push_cast
+    rw [add_mul, Complex.exp_add, Complex.exp_two_pi_mul_I, mul_one]
+  change (val (t + 2 * Real.pi) f).re = (val t f).re
+  rw [this]
+
+/-- The number one half, in `T`. -/
+def half : Trig := algebraMap ℝ Trig (1 / 2)
+
+theorem two_half : 2 * half = 1 := value_ext fun t => by
+  rw [map_mul, map_ofNat, map_one, half, value_const]
+  norm_num
+
+/-- The matrix `E` of the statement. -/
+def E : Matrix (Fin 2) (Fin 2) Trig :=
+  !![half * (1 + cos 1), half * sin 1; half * sin 1, half * (1 - cos 1)]
+
+/-- The vector `(cos(t/2), sin(t/2))`. -/
+def v (t : ℝ) : EuclideanSpace ℝ (Fin 2) := !₂[Real.cos (t / 2), Real.sin (t / 2)]
+
+/-! ## Part (a) -/
+
+/-- Step 1. The formulas of the half angle. -/
+theorem half_angle (t : ℝ) : 1 + Real.cos t = 2 * Real.cos (t / 2) ^ 2 ∧
+    1 - Real.cos t = 2 * Real.sin (t / 2) ^ 2 ∧
+    Real.sin t = 2 * Real.sin (t / 2) * Real.cos (t / 2) := by
+  have h1 := Real.cos_sq (t / 2)
+  have h2 := Real.sin_sq_add_cos_sq (t / 2)
+  have h3 := Real.sin_two_mul (t / 2)
+  rw [mul_div_cancel₀ t two_ne_zero] at h1 h3
+  exact ⟨by linarith, by linarith, h3⟩
+
+/-- Step 1. `E(t) = v vᵀ`. -/
+theorem outer (t : ℝ) : E.map (value t) = vecMulVec (v t) (v t) := by
+  obtain ⟨h1, h2, h3⟩ := half_angle t
+  ext i j
+  fin_cases i <;> fin_cases j <;> simp [E, v, half, vecMulVec_apply, h1, h2, h3] <;> ring
+
+theorem v_norm (t : ℝ) : ‖v t‖ = 1 := by
+  rw [EuclideanSpace.norm_eq, Real.sqrt_eq_one]
+  simp [v, Fin.sum_univ_two]
+
+/-- Step 1. `E(t)` is the orthogonal projection to the line spanned by `v(t)`. -/
+theorem projection (t : ℝ) (x : EuclideanSpace ℝ (Fin 2)) :
+    WithLp.toLp 2 (E.map (value t) *ᵥ x.ofLp) = (ℝ ∙ v t).starProjection x := by
+  rw [Submodule.starProjection_unit_singleton ℝ (v_norm t), outer]
+  ext i
+  fin_cases i <;>
+    simp [v, vecMulVec_apply, mulVec, dotProduct, Fin.sum_univ_two, PiLp.inner_apply] <;> ring
+
+/-- Step 1. If `t` grows by `2π`, then `v` becomes `-v`. -/
+theorem v_turn (t : ℝ) : v (t + 2 * Real.pi) = -v t := by
+  have h : (t + 2 * Real.pi) / 2 = t / 2 + Real.pi := by ring
+  ext i
+  fin_cases i <;> simp [v, h, Real.cos_add_pi, Real.sin_add_pi]
+
+theorem E_turn (t : ℝ) : E.map (value (t + 2 * Real.pi)) = E.map (value t) := by
+  ext i j
+  exact value_periodic _ t
+
+/-! ## Part (b) -/
+
+/-- The ideal `(1 + cos t, sin t)`. -/
+def I : Ideal Trig := Ideal.span {1 + cos 1, sin 1}
+
+theorem trace : half * (1 + cos 1) + half * (1 - cos 1) = 1 := by
+  linear_combination two_half
+
+theorem det : half * (1 + cos 1) * (half * (1 - cos 1)) = half * sin 1 * (half * sin 1) :=
+  value_ext fun t => by
+    simp only [map_mul, map_add, map_sub, map_one, value_cos, value_sin]
+    linear_combination (-(value t half) ^ 2) * Real.sin_sq_add_cos_sq t
+
+theorem corner_ne_zero : half * (1 + cos 1) ≠ 0 := fun h => by
+  have := congrArg (value 0) h
+  simp [half] at this
+
+/-- Step 2. The ideal generated by the first row of `E` is `I`. -/
+theorem row_ideal : Ideal.span {half * (1 + cos 1), half * sin 1} = I := by
+  have hu : IsUnit half := IsUnit.of_mul_eq_one 2 (by rw [mul_comm, two_half])
+  have : Ideal.span {half * (1 + cos 1), half * sin 1} = Ideal.span {half} * I := by
+    rw [I, Ideal.span_mul_span, Set.singleton_mul, Set.image_pair]
+  rw [this, Ideal.span_singleton_eq_top.mpr hu, Ideal.top_mul]
+
+/-- Step 2. The image of `E` is isomorphic to `I`. -/
+theorem image_iso : Nonempty (LinearMap.range E.mulVecLin ≃ₗ[Trig] I) := by
+  obtain ⟨φ, -⟩ := TraceOne.image_iso trace det fun h => corner_ne_zero h.1
+  rw [row_ideal] at φ
+  exact ⟨φ⟩
+
+/-- Step 3. A generator `g` of `I` is `0` exactly where `cos t = -1`. -/
+theorem generator_zero {g : Trig} (hg : I = Ideal.span {g}) (t : ℝ) :
+    value t g = 0 ↔ Real.cos t = -1 := by
+  constructor
+  · intro h
+    obtain ⟨k, hk⟩ : g ∣ 1 + cos 1 :=
+      Ideal.mem_span_singleton.mp (hg ▸ Ideal.subset_span (by simp))
+    have := congrArg (value t) hk
+    rw [map_mul, h, zero_mul, map_add, map_one, value_cos] at this
+    linarith
+  · intro h
+    obtain ⟨p, q, hpq⟩ := Ideal.mem_span_pair.mp (hg ▸ Ideal.mem_span_singleton_self g : g ∈ I)
+    have hs : Real.sin t = 0 := by
+      have := Real.sin_sq_add_cos_sq t
+      rw [h] at this
+      exact pow_eq_zero_iff two_ne_zero |>.mp (by linarith)
+    rw [← hpq]
+    simp [h, hs]
+
+/-- Step 4. A generator `g` of `I` is `w sin t` near `π`, where `w` has one sign near `π`. So `g`
+has opposite signs at `π - ε` and `π + ε`, for some `ε` between `0` and `π`. -/
+theorem changes_sign {g : Trig} (hg : I = Ideal.span {g}) :
+    ∃ ε, 0 < ε ∧ ε < Real.pi ∧ value (Real.pi - ε) g * value (Real.pi + ε) g < 0 := by
+  obtain ⟨p, q, hpq⟩ := Ideal.mem_span_pair.mp (hg ▸ Ideal.mem_span_singleton_self g : g ∈ I)
+  obtain ⟨k, hk⟩ : g ∣ sin 1 := Ideal.mem_span_singleton.mp (hg ▸ Ideal.subset_span (by simp))
+  -- the continuous function `w`
+  let w : ℝ → ℝ := fun t => value t p * Real.sin t / (1 - Real.cos t) + value t q
+  have hcosπ : 1 - Real.cos Real.pi ≠ 0 := by
+    rw [Real.cos_pi]
+    norm_num
+  have hcos : ∀ᶠ t in 𝓝 Real.pi, 1 - Real.cos t ≠ 0 :=
+    (continuous_const.sub Real.continuous_cos).continuousAt.eventually_ne hcosπ
+  have hw : ContinuousAt w Real.pi := by
+    refine ContinuousAt.add (ContinuousAt.div ?_ ?_ hcosπ) (value_continuous q).continuousAt
+    · exact ((value_continuous p).mul Real.continuous_sin).continuousAt
+    · exact (continuous_const.sub Real.continuous_cos).continuousAt
+  have hgw : ∀ᶠ t in 𝓝 Real.pi, value t g = w t * Real.sin t := by
+    filter_upwards [hcos] with t ht
+    have h1 : 1 + Real.cos t = Real.sin t ^ 2 / (1 - Real.cos t) := by
+      rw [eq_div_iff ht, Real.sin_sq]
+      ring
+    rw [← hpq, map_add, map_mul, map_mul, map_add, map_one, value_cos, value_sin, h1]
+    simp only [w]
+    ring
+  -- `wk = 1` near `π` except perhaps at `π`, and so also at `π`
+  have hsin : ∀ᶠ t in 𝓝[≠] Real.pi, Real.sin t ≠ 0 := by
+    have h : ∀ᶠ t in 𝓝 Real.pi, t ∈ Set.Ioo 0 (2 * Real.pi) :=
+      Ioo_mem_nhds Real.pi_pos (by linarith [Real.pi_pos])
+    filter_upwards [h.filter_mono nhdsWithin_le_nhds, self_mem_nhdsWithin] with t ht hne h0
+    rcases lt_or_gt_of_ne hne with h1 | h1
+    · exact (Real.sin_pos_of_pos_of_lt_pi ht.1 h1).ne' h0
+    · have := Real.sin_pos_of_pos_of_lt_pi (x := t - Real.pi) (by linarith) (by linarith [ht.2])
+      rw [Real.sin_sub_pi, h0] at this
+      simp at this
+  have hwk : ∀ᶠ t in 𝓝[≠] Real.pi, w t * value t k = 1 := by
+    filter_upwards [hsin, hgw.filter_mono nhdsWithin_le_nhds] with t ht hgt
+    have h := congrArg (value t) hk
+    rw [map_mul, value_sin, hgt] at h
+    exact mul_right_cancel₀ ht (by linear_combination -h)
+  have hwπ : w Real.pi * value Real.pi k = 1 := by
+    have h1 : Tendsto (fun t => w t * value t k) (𝓝[≠] Real.pi) (𝓝 (w Real.pi * value Real.pi k)) :=
+      (hw.mul (value_continuous k).continuousAt).tendsto.mono_left nhdsWithin_le_nhds
+    exact tendsto_nhds_unique h1 (tendsto_const_nhds.congr' (hwk.mono fun _ h => h.symm))
+  have hw0 : w Real.pi ≠ 0 := left_ne_zero_of_mul_eq_one hwπ
+  -- `w` has one sign near `π`
+  have hsign : ∀ᶠ t in 𝓝 Real.pi, 0 < w t * w Real.pi :=
+    (hw.mul continuousAt_const).eventually (lt_mem_nhds (mul_self_pos.mpr hw0))
+  obtain ⟨δ, hδ, hball⟩ := Metric.eventually_nhds_iff.mp (hsign.and hgw)
+  have hm : 0 < min δ Real.pi := lt_min hδ Real.pi_pos
+  have hmδ := min_le_left δ Real.pi
+  have hmπ := min_le_right δ Real.pi
+  refine ⟨min δ Real.pi / 2, by linarith, by linarith [Real.pi_pos], ?_⟩
+  set ε := min δ Real.pi / 2 with hε
+  obtain ⟨a1, a2⟩ := hball (y := Real.pi - ε) (by
+    rw [Real.dist_eq, sub_sub_cancel_left, abs_neg, abs_of_pos (by linarith)]; linarith)
+  obtain ⟨b1, b2⟩ := hball (y := Real.pi + ε) (by
+    rw [Real.dist_eq, add_sub_cancel_left, abs_of_pos (by linarith)]; linarith)
+  have hs : 0 < Real.sin ε := Real.sin_pos_of_pos_of_lt_pi (by linarith) (by linarith)
+  rw [a2, b2, Real.sin_pi_sub, add_comm, Real.sin_add_pi]
+  rw [add_comm] at b1
+  have h1 : 0 < w (Real.pi - ε) * w (ε + Real.pi) := by
+    have h := mul_pos a1 b1
+    have h2 : 0 < w Real.pi ^ 2 := by positivity
+    exact pos_of_mul_pos_left (b := w Real.pi ^ 2) (by linarith) h2.le
+  have := mul_pos h1 (mul_pos hs hs)
+  linarith
+
+/-- Step 5. A generator has one sign on the interval from `-π` to `π`. -/
+theorem one_sign {g : Trig} (hg : I = Ideal.span {g}) {s t : ℝ}
+    (hs : s ∈ Set.Ioo (-Real.pi) Real.pi) (ht : t ∈ Set.Ioo (-Real.pi) Real.pi) :
+    0 < value s g * value t g := by
+  by_contra h
+  have h0 : (0 : ℝ) ∈ Set.uIcc (value s g) (value t g) := by
+    rw [Set.mem_uIcc]
+    rcases mul_nonpos_iff.mp (not_lt.mp h) with h | h
+    · exact Or.inr ⟨h.2, h.1⟩
+    · exact Or.inl h
+  obtain ⟨r, hr, hr0⟩ := intermediate_value_uIcc (value_continuous g).continuousOn h0
+  have hr' := Set.ordConnected_Ioo.uIcc_subset hs ht hr
+  have hcos := (generator_zero hg r).mp hr0
+  have habs : |r| < Real.pi := abs_lt.mpr hr'
+  have := Real.strictAntiOn_cos ⟨abs_nonneg r, habs.le⟩ ⟨Real.pi_pos.le, le_rfl⟩ habs
+  rw [Real.cos_abs, hcos, Real.cos_pi] at this
+  exact lt_irrefl _ this
+
+/-- Step 5. `I` is not generated by one element: by the period `2π` a generator has the same sign
+on both sides of `π`, against Step 4. -/
+theorem not_principal (g : Trig) : I ≠ Ideal.span {g} := by
+  intro hg
+  obtain ⟨ε, h0, hπ, h⟩ := changes_sign hg
+  have h1 := one_sign hg (s := Real.pi - ε) (t := Real.pi + ε - 2 * Real.pi)
+    ⟨by linarith, by linarith⟩ ⟨by linarith, by linarith⟩
+  rw [← value_periodic g (Real.pi + ε - 2 * Real.pi), sub_add_cancel] at h1
+  exact lt_asymm h h1
+
+/-- Certifies `ring.near.twisted-circle.proof`. The first line says that `E` has the values of the
+statement. (a) `E(t)` is the orthogonal projection of the plane to the line spanned by
+`v(t) = (cos(t/2), sin(t/2))`. It returns after one turn, while `v` returns as its negative.
+(b) The image of `E` is isomorphic to the ideal `I = (1 + cos t, sin t)`, and this ideal is not
+generated by one element. -/
+theorem twistedCircle :
+    (∀ t : ℝ, E.map (value t) =
+      (1 / 2 : ℝ) • !![1 + Real.cos t, Real.sin t; Real.sin t, 1 - Real.cos t]) ∧
+    ((∀ (t : ℝ) (x : EuclideanSpace ℝ (Fin 2)),
+        WithLp.toLp 2 (E.map (value t) *ᵥ x.ofLp) = (ℝ ∙ v t).starProjection x) ∧
+      ∀ t : ℝ, E.map (value (t + 2 * Real.pi)) = E.map (value t) ∧
+        v (t + 2 * Real.pi) = -v t ∧ v t ≠ 0) ∧
+    Nonempty (LinearMap.range E.mulVecLin ≃ₗ[Trig] I) ∧
+    ¬ ∃ g : Trig, I = Ideal.span {g} := by
+  refine ⟨fun t => ?_, ⟨projection, fun t => ⟨E_turn t, v_turn t, fun h => ?_⟩⟩, image_iso,
+    fun ⟨g, hg⟩ => not_principal g hg⟩
+  · ext i j
+    fin_cases i <;> fin_cases j <;> simp [E, half]
+  · have := v_norm t
+    rw [h, norm_zero] at this
+    exact zero_ne_one this
+
+end
+
+end Arche.Lessons.Next.N1Near.TwistedCircle

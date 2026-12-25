@@ -10,14 +10,21 @@ body: |-
 
   *Step 1.* We solve (a). Multiples of $2$ and of $1+\sqrt{-5}$ have this property: $(u+v\sqrt{-5})(1+\sqrt{-5})=(u-5v)+(u+v)\sqrt{-5}$, and $u-5v\equiv u+v\pmod2$. Sums keep it. Conversely $u+v\sqrt{-5}=(u-v)+v(1+\sqrt{-5})$ lies in $I$ if $u-v$ is even. The ideal $(1000,1+\sqrt{-5})$ is contained in $I$. It contains $(1+\sqrt{-5})(1-\sqrt{-5})=6$ and $1000$, so it contains $1000-166\cdot6=4$ and $6-4=2$. So it is $I$.
 
-  *Step 2.* We solve (b). As $6=(1-\sqrt{-5})(1+\sqrt{-5})$, we have $(6,1+\sqrt{-5})=(1+\sqrt{-5})$. This ideal has a single generator and is not $I$. Take $b=3+\sqrt{-5}\in I$. The ideal $(6,b)$ contains $6$ and $b(3-\sqrt{-5})=14$, so it contains $14-2\cdot6=2$. It also contains $b-2=1+\sqrt{-5}$. So $(6,b)=I$.
+  *Step 2.* We solve (b). As $6=(1-\sqrt{-5})(1+\sqrt{-5})$, we have $(6,1+\sqrt{-5})=(1+\sqrt{-5})$. This ideal has a single generator, so it is not $I$ by [[ring.projective.eg-minus-five]]. Take $b=3+\sqrt{-5}\in I$. The ideal $(6,b)$ contains $6$ and $b(3-\sqrt{-5})=14$, so it contains $14-2\cdot6=2$. It also contains $b-2=1+\sqrt{-5}$. So $(6,b)=I$.
 
-  *Step 3.* We solve (c). By the Chinese remainder theorem there is an odd integer $k$ that is $1$ modulo $5$ and $0$ modulo every other odd prime number that divides $n$. Put $b=k+\sqrt{-5}$. As $k$ is odd, $b\in I$. The ideal $(n,b)$ contains $n$ and $b(k-\sqrt{-5})=k^2+5$. No odd prime divisor of $n$ divides $k^2+5$. For $5$ the remainder is $1$, and for the others it is that of $5$, which is not $0$. As $k$ is odd, $k^2+5\equiv6\pmod8$, so $2$ divides $k^2+5$ exactly once. Hence the greatest common divisor of $n$ and $k^2+5$ is $2$, and $2\in(n,b)$. Also $b-(k-1)=1+\sqrt{-5}$ lies in $(n,b)$, because $k-1$ is even. So $(n,b)=I$. $\blacksquare$
+  *Step 3.* We solve (c). By the Chinese remainder theorem [[grp.products.crt-congruences]] there is an odd integer $k$ that is $1$ modulo $5$ and $0$ modulo every other odd prime number that divides $n$. Put $b=k+\sqrt{-5}$. As $k$ is odd, $b\in I$. The ideal $(n,b)$ contains $n$ and $b(k-\sqrt{-5})=k^2+5$. No odd prime divisor of $n$ divides $k^2+5$. For $5$ the remainder is $1$, and for the others it is that of $5$, which is not $0$. As $k$ is odd, $k^2+5\equiv6\pmod8$, so $2$ divides $k^2+5$ exactly once. Hence the greatest common divisor of $n$ and $k^2+5$ is $2$, and $2\in(n,b)$. Also $b-(k-1)=1+\sqrt{-5}$ lies in $(n,b)$, because $k-1$ is even. So $(n,b)=I$. $\blacksquare$
 source:
   path: docs/commissions/next-designs/README.md
   original: true
 references: []
 solves: x.ring.near.complete-the-pair
+requires:
+- atom: grp.products.crt-congruences
+  capability: apply
+  reason: An integer with prescribed remainders exists.
+- atom: ring.projective.eg-minus-five
+  capability: read
+  reason: The ideal has no single generator.
 parts:
 - id: argument
   title: The argument
@@ -33,3 +40,10 @@ steps:
   title: Any even number
   after:
   - s1
+lean:
+  path: lean/Arche/Lessons/Next/N1Near/CompletePair.lean
+  declaration: Arche.Lessons.Next.N1Near.CompletePair.solution
+  scope: All of (a), (b) and (c), by the computations of the prose, in the ring of the numbers u + v sqrt(-5) with
+    integers u, v. In (c) the number k exists for every even n other than 0, and every k with the stated remainders
+    satisfies gcd(n, k^2 + 5) = 2 and I = (n, k + sqrt(-5)). The remark of the problem that I has no single generator
+    is proved too, by norms.

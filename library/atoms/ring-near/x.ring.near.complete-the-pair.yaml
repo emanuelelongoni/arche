@@ -5,7 +5,7 @@ status: draft
 title: Find the second generator
 gist: For an ideal with two generators and a given even number find a second generator that completes it.
 body: |-
-  Let $R=\mathbb Z[\sqrt{-5}]$ and $I=(2,1+\sqrt{-5})$. This ideal has no single generator.
+  Let $R=\mathbb Z[\sqrt{-5}]$ and $I=(2,1+\sqrt{-5})$. This ideal has no single generator [[ring.projective.eg-minus-five]].
 
   (a) Show that $I$ consists of the numbers $u+v\sqrt{-5}$ with $u\equiv v\pmod2$, and that $I=(1000,1+\sqrt{-5})$.
 
@@ -20,6 +20,9 @@ requires:
 - atom: ring.near.one-and-a-half
   capability: apply
   reason: It promises a second generator for every nonzero element of the ideal.
+- atom: ring.projective.eg-minus-five
+  capability: read
+  reason: The ideal there has no single generator.
 cue: named
 difficulty:
 - idea

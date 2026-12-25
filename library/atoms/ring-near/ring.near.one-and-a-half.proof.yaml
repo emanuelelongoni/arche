@@ -8,7 +8,7 @@ gist: Modulo the first element only finitely many maximal ideals are left, and a
 body: |-
   *The argument*
 
-  *Step 1.* If $a$ lies in no maximal ideal, then $a$ is a unit. So $I=R=(a,0)$. From now on let $P_1,\dots,P_k$ be the maximal ideals that contain $a$, with $k\ge1$.
+  *Step 1.* If $a$ lies in no maximal ideal, then $a$ is a unit by [[ring.maximal.above]]. So $I=R=(a,0)$. From now on let $P_1,\dots,P_k$ be the maximal ideals that contain $a$, with $k\ge1$.
 
   *Step 2.* Let $P$ be a maximal ideal. The elements outside $P$ are invertible in the field $R/P$. So they act invertibly on $I/PI$, and by [[ring.comm.fractions-exact]] $I/PI\cong I_P/PI_P$. As $I_P$ has one generator, $\dim_{R/P}I/PI\le1$.
 
@@ -25,12 +25,15 @@ requires:
 - atom: ring.comm.fractions-exact
   capability: apply
   reason: Quotients can be formed before or after passing to fractions.
+- atom: ring.maximal.above
+  capability: apply
+  reason: An element that is not a unit lies in a maximal ideal.
 parts:
 - id: argument
   title: The argument
 steps:
 - id: s1
-  output: If $a$ lies in no maximal ideal, then $a$ is a unit.
+  output: If $a$ lies in no maximal ideal, then $a$ is a unit by [[ring.maximal.above]].
   title: The element is a unit
 - id: s2
   output: Let $P$ be a maximal ideal.
@@ -40,3 +43,9 @@ steps:
   title: One more generator
   after:
   - s2
+lean:
+  path: lean/Arche/Lessons/Next/N1Near/OneAndAHalf.lean
+  declaration: Arche.Lessons.Next.N1Near.OneAndAHalf.oneAndAHalf
+  scope: The whole statement, by the three steps of the prose, with the two steps of ring.near.finitely-many-points
+    applied over R/aR. I/aR is the image of I in R/aR. In Step 2 the bound dim I/PI <= 1 is proved directly with
+    fractions, by inverting the elements outside P modulo P; the isomorphism of I/PI with I_P/PI_P is not stated.

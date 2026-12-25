@@ -1,0 +1,62 @@
+id: fld.between.middle-symmetries.proof
+kind: proof
+cluster: fld-between
+status: draft
+title: Every embedding is the shadow of a symmetry
+gist: Restrictions of automorphisms already give as many embeddings of the middle field as its degree allows, and
+  conjugation decides which of them lead back to the field.
+body: |-
+  *The argument*
+
+  *Step 1.* Part (a) holds. Let $\sigma,\tau\in G$. They agree on $M$ exactly if $\tau^{-1}\sigma$ fixes $M$, so exactly if $\tau^{-1}\sigma\in H$ by [[fld.galois.correspondence]], that is, $\sigma H=\tau H$. So the map is well defined and injective, and there are at least $[G:H]=[M:K]$ embeddings of $M$ into $L$ over $K$. By [[fld.embeddings.count]] there are not more.
+
+  *Step 2.* Part (b) holds. By [[fld.galois.normal-subgroups]] $\sigma(L^H)$ is the field of $\sigma H\sigma^{-1}$. So if $H'=\sigma H\sigma^{-1}$, then $\sigma$ gives an isomorphism from $L^H$ to $L^{H'}$ over $K$. Conversely let $\varphi:L^H\to L^{H'}$ be an isomorphism over $K$. By (a) it is the restriction of some $\sigma\in G$. So $L^{H'}=\sigma(L^H)$, and $H'=\sigma H\sigma^{-1}$, because a subgroup is determined by its field.
+
+  *Step 3.* Part (c) holds. We have $\sigma(M)=M$ exactly if $\sigma H\sigma^{-1}=H$, for the same reason. So restriction to $M$ is a homomorphism $N\to\operatorname{Aut}(M/K)$. Its kernel is $H$, since $H\subseteq N$ contains all elements of $G$ that fix $M$. It is surjective by (a), because an automorphism of $M$ over $K$ is an embedding $M\to L$ with the image $M$.
+
+  *Step 4.* Part (d) holds. The fields $\sigma(M)$ and $\tau(M)$ are equal exactly if $\tau^{-1}\sigma(M)=M$, that is, $\sigma N=\tau N$. So there are $[G:N]$ of them. Together with (c)
+  $$[M:K]=[G:H]=[N:H]\,[G:N]=|\operatorname{Aut}(M/K)|\cdot[G:N] .\ \blacksquare$$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: fld.between.middle-symmetries
+requires:
+- atom: fld.galois.correspondence
+  capability: apply
+  reason: The degree of the middle field is the index of its group.
+- atom: fld.embeddings.count
+  capability: apply
+  reason: There are at most as many embeddings as the degree.
+- atom: fld.galois.normal-subgroups
+  capability: apply
+  reason: An automorphism carries the field of a subgroup to the field of a conjugate subgroup.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: Embeddings are cosets
+- id: s2
+  output: Part (b) holds.
+  title: Isomorphic fields
+  after:
+  - s1
+- id: s3
+  output: Part (c) holds.
+  title: The automorphisms of the middle field
+  after:
+  - s1
+- id: s4
+  output: Part (d) holds.
+  title: The number of copies
+  after:
+  - s3
+lean:
+  path: lean/Arche/Lessons/Next/N3Between/MiddleSymmetries.lean
+  declaration: Arche.Lessons.Next.N3Between.MiddleSymmetries.middle_symmetries
+  scope: 'Parts (a) to (d) for every finite Galois extension L/K and every subgroup H, in the four steps of the
+    text: cosets inject into the embeddings and a count gives all of them, then the conjugate groups, the restriction
+    from N to Aut(M/K) with the kernel H, and the count of the fields σ(M). The Galois correspondence and the formula
+    for the group of σ(M) are the certified atoms; the bound on the number of embeddings is Mathlib''s.'

@@ -1069,3 +1069,27 @@ with Fig("weights", 150) as f:
     for x in (0.7, 0.8, 0.9):
         curve(f, lambda k: (1 - x) * x ** k, X, Y, 0, 29, "l", n=29)
         f.text(X(0) - 7, Y(1 - x) + 4, f"_x_ = {x}", "end", 11)
+
+
+# ---------------------------------------------------------------- How far can a divergent series be summed?
+reading("dev.ana.tauberian.methods.doubling-for-ever")
+
+# Three methods inside each other, with one series for each ring.
+with Fig("reach", 176) as f:
+    f.raw('<ellipse class="wash" cx="128" cy="88" rx="122" ry="84" style="opacity:.45"/>')
+    f.raw('<ellipse class="wash" cx="128" cy="104" rx="94" ry="60" style="opacity:.6"/>')
+    f.raw('<ellipse class="wash" cx="128" cy="124" rx="66" ry="36"/>')
+    for cy, rx, ry in ((88, 122, 84), (104, 94, 60), (124, 66, 36)):
+        f.raw(f'<ellipse class="l" cx="128" cy="{cy}" rx="{rx}" ry="{ry}"/>')
+    f.text(128, 30, "1 − 2 + 3 − 4 + …", size=12)
+    f.text(128, 72, "1 − 1 + 1 − 1 + …", size=12)
+    f.text(128, 128, "1 + ½ + ¼ + …", size=12)
+
+# The weights e^-t t^n / n! for three values of t.
+with Fig("hump", 140) as f:
+    X, Y = (lambda n: 12 + 5.9 * n), (lambda w: 126 - 540 * w)
+    f.line(8, 126, 250, 126, "h")
+    for t in (4, 12, 24):
+        g = lambda n: math.exp(-t + n * math.log(t) - math.lgamma(n + 1))
+        curve(f, g, X, Y, 0, 40, "l", n=40)
+        f.text(X(t) + 2, Y(g(t)) - 7, f"_t_ = {t}", "middle", 11)

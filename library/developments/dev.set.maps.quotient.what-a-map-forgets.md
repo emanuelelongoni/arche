@@ -143,7 +143,7 @@ The first is the projection $x \mapsto [x]$, which is surjective. The second is 
 [^stages]: ![stages]
   A digit is sent to the last digit of its square. From above: ten digits, six classes, six values, and the values among all ten digits. The hollow ones are not values.
 
-So all that a map forgets, it forgets in the first step. In the second nothing happens but a change of names, and in the third the values are only seen as elements of $Y$. The sentence returns wherever sets carry calculations, for example [when a subspace is made zero](/read/dev.lin.spaces.quotient.make-it-zero). If $f$ respects the calculations, then one can calculate with classes by means of representatives, because the class of the result depends only on the classes. With these calculations all three maps respect them.
+So all that a map forgets, it forgets in the first step. In the second nothing happens but a change of names, and in the third the values are only seen as elements of $Y$. The sentence returns wherever sets carry calculations, for example [when a subspace is made zero](/read/dev.lin.spaces.quotient.make-it-zero). If $f$ respects the calculations, then one can calculate with classes by means of representatives, because the class of the result depends only on the classes. Then all three maps respect the calculations.
 
 ::drills factor
 

@@ -17,6 +17,8 @@ import Arche.Drills.Claims.Tower
 import Arche.Drills.Claims.Transversal
 import Arche.Drills.Count
 import Arche.Drills.Items.AlternatingFour
+import Arche.Drills.Items.AlwaysABasis
+import Arche.Drills.Items.AnyValues
 import Arche.Drills.Items.Coset
 import Arche.Drills.Items.Dedekind
 import Arche.Drills.Items.Equality
@@ -38,6 +40,7 @@ import Arche.Drills.Items.SameSize
 import Arche.Drills.Items.Torsor
 import Arche.Drills.Items.Tower
 import Arche.Drills.Items.Transversal
+import Arche.Drills.Items.TwoTables
 import Arche.Drills.Items.Uniform
 import Arche.Drills.Json
 import Arche.Drills.Members
@@ -180,6 +183,8 @@ import Arche.Drills.Items.RingsOfBeads
 import Arche.Drills.Items.WhatARingDoes
 import Arche.Drills.Items.OneGenerator
 import Arche.Drills.Items.ExactlyOneWay
+import Arche.Drills.Items.WhatGoesForX
+import Arche.Drills.Items.DoValuesDecide
 import Arche.Drills.Items.EnoughOpens
 import Arche.Drills.Items.Stages
 import Arche.Drills.Items.TwoPointMaps
@@ -196,6 +201,9 @@ import Arche.Drills.Items.FromOutside
 import Arche.Drills.Items.WithoutARuler
 import Arche.Drills.Items.RemaindersKeep
 import Arche.Drills.Items.WhatFixedPointsKnow
+import Arche.Drills.Items.FewSets
+import Arche.Drills.Items.SameSpace
+import Arche.Drills.Items.ArrowsBetween
 import Arche.Drills.Items.PowersReturn
 import Arche.Drills.Items.MassesAndWater
 import Arche.Drills.Items.WhatWasDropped
@@ -203,3 +211,9 @@ import Arche.Drills.Items.RecurrenceKnows
 import Arche.Drills.Items.SeriesMultiply
 import Arche.Drills.Items.NamesChange
 import Arche.Drills.Items.SameCut
+import Arche.Drills.Items.CutAndJoin
+import Arche.Drills.Items.AllCoordinates
+import Arche.Drills.Items.NinePlayers
+import Arche.Drills.Items.OneFuture
+import Arche.Drills.Items.EuclidWritesDown
+import Arche.Drills.Items.NameForEveryNumber

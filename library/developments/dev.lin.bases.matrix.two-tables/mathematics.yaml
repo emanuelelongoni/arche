@@ -1,0 +1,111 @@
+# The mathematics that the reading states in its own prose and that no atom holds, with its certificates (R16).
+- id: m1
+  place: 'The opening: the mirror'
+  claim: 'In the plane R^2 (with the usual inner product) the reflection in the line spanned by (1, 2) is linear, sends (1, 0) to (-3/5, 4/5) and (0, 1)
+    to (4/5, 3/5), fixes u = (1, 2) and sends w = (2, -1) to -w. With P = (1 2; 2 -1) and D = (1 0; 0 -1): P P = 5, P^-1 = P/5, and P D P^-1 = (-3/5 4/5;
+    4/5 3/5). The square of this matrix is the identity.'
+  lean:
+    path: lean/Arche/Developments/TwoTables/Claim1.lean
+    declaration: Arche.Developments.TwoTables.Claim1.certificate
+    scope: All parts of the claim. The plane is the space of pairs of real numbers with the usual inner product, and the mirror is the orthogonal reflection
+      in the line spanned by (1, 2). The equation P P = 5 means 5 times the identity matrix.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m2
+  place: '"Why are matrices multiplied like that?"'
+  claim: The j-th column of a product AB of matrices over a field is A times the j-th column of B, and the i-th row of AB is the combination of the rows
+    of B with the entries of the i-th row of A. There are two 2 by 2 matrices with AB different from BA.
+  lean:
+    path: lean/Arche/Developments/TwoTables/Claim2.lean
+    declaration: Arche.Developments.TwoTables.Claim2.certificate
+    scope: All parts of the claim, over every field, for matrices of all sizes that fit together. The two matrices with AB different from BA are given over
+      every field.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m3
+  place: The pause on two turns
+  claim: 'With R(a) = (cos a, -sin a; sin a, cos a): R(a) R(b) = R(a + b). Comparing the first columns gives the addition formulas for cos(a + b) and sin(a
+    + b).'
+  lean:
+    path: lean/Arche/Developments/TwoTables/Claim3.lean
+    declaration: Arche.Developments.TwoTables.Claim3.certificate
+    scope: 'All parts of the claim, for all real angles: the product of the two matrices, the first columns of both sides, and the two addition formulas.
+      The proof takes the addition formulas from the library Mathlib and derives the product from them; that the two turns together are the turn by the
+      sum of the angles is not derived from geometry.'
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m4
+  place: '"What belongs to the map?"'
+  claim: If P is invertible and A' = P^-1 A P, then A'^2 = P^-1 A^2 P. So A^2 = 0 implies A'^2 = 0, A^2 = A implies A'^2 = A', and A^2 = 1 implies A'^2
+    = 1. The map T(x, y) = (y, 0) on K^2, for any field K, has no basis b in which [T]_{b,b} is a diagonal matrix, with any entries on the diagonal. In
+    the bases (0,1),(1,0) of the source and (1,0),(0,1) of the target its matrix is (1 0; 0 0). The reflection of the opening has over the rational numbers
+    no basis in which its matrix is diagonal with entries 0 and 1 only.
+  lean:
+    path: lean/Arche/Developments/TwoTables/Claim4.lean
+    declaration: Arche.Developments.TwoTables.Claim4.certificate
+    scope: All parts of the claim. The statements on squares hold for square matrices of every size over every field, and those on T(x, y) = (y, 0) over
+      every field. The reflection over the rational numbers is given by its matrix in the standard basis.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m5
+  place: '"No basis is the first"'
+  claim: For two ordered bases b, b' of a vector space with n vectors each there is exactly one n by n matrix P with b'_j = sum_i p_ij b_i for all j, and
+    it is invertible. An n by n matrix over K is invertible iff its columns are a basis of K^n; so the ordered bases of K^n indexed by 1..n correspond one
+    to one to the invertible n by n matrices.
+  lean:
+    path: lean/Arche/Developments/TwoTables/Claim5.lean
+    declaration: Arche.Developments.TwoTables.Claim5.certificate
+    scope: All parts of the claim, over every field and for every n, also n = 0. The correspondence sends an ordered basis of K^n to the matrix that has
+      its vectors as columns.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m6
+  place: The problem "Two mirrors"
+  claim: Let S(a) = (cos 2a, sin 2a; sin 2a, -cos 2a). S(a) is the matrix of the orthogonal reflection in the line spanned by (cos a, sin a). S(a) = R(a)
+    D R(-a) = R(2a) D with D = (1 0; 0 -1). S(a) S(b) = R(2(a - b)). S(a) S(b) = S(b) S(a) iff the two lines are equal or perpendicular.
+  lean:
+    path: lean/Arche/Developments/TwoTables/Claim6.lean
+    declaration: Arche.Developments.TwoTables.Claim6.certificate
+    scope: All parts of the claim, for all real angles a and b. The plane is the space of pairs of real numbers with the usual inner product, and a line
+      is the set of all multiples of (cos a, sin a).
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m7
+  place: The problem "Far out in the Fibonacci numbers"
+  claim: 'With A = (1 1; 1 0) and n >= 1: A^n = (F_(n+1) F_n; F_n F_(n-1)). For m, n >= 1: F_(m+n) = F_(m+1) F_n + F_m F_(n-1), and F_(2n) = F_n (F_(n+1)
+    + F_(n-1)), so F_n divides F_(2n). 1000 = 512 + 256 + 128 + 64 + 32 + 8.'
+  lean:
+    path: lean/Arche/Developments/TwoTables/Claim7.lean
+    declaration: Arche.Developments.TwoTables.Claim7.certificate
+    scope: All parts of the claim, for the sequence of natural numbers that is given by F_0 = 0, F_1 = 1 and the rule. How many multiplications are needed
+      for the power 1000 is not part of the claim; only the sum of powers of 2 is checked.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer

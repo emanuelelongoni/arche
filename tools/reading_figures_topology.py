@@ -474,3 +474,288 @@ with Fig("bars", 236) as f:
                     f.dot(X(q[1] + j / 10), y, "a", 1.5)
     for t in range(6):
         f.text(X(t), 226, str(t), size=13)
+
+
+# ---------------------------------------------------------------- How few open sets does one have to name?
+reading("dev.top.nearness.base-criterion.a-few-sets")
+
+# Remainders of the factorials.
+with Fig("clocks", 188) as f:
+    X, Y = (lambda n: 52 + 30 * n), (lambda d: 36 + 27 * (d - 2))
+    for n in range(1, 7):
+        f.text(X(n) - 8, 14, f"{math.factorial(n)}", size=12)
+    for d in range(2, 7):
+        f.text(20, Y(d) + 5, f"by {d}", size=12)
+        first = next(n for n in range(1, 9) if all(math.factorial(m) % d == 0 for m in range(n, 9)))
+        f.raw(f'<rect class="wash" x="{X(first) - 22}" y="{Y(d) - 11}" width="{X(6) - X(first) + 28}" height="22" rx="4"/>')
+        for n in range(1, 7):
+            f.text(X(n) - 8, Y(d) + 5, str(math.factorial(n) % d))
+    f.text(140, 176, "zeros from some place on", size=12)
+
+# Two combs and their common teeth.
+with Fig("combs", 176) as f:
+    X = lambda t: 128 + 14 * t
+    rows = [(2, 1), (3, 1), (6, 1)]
+    for i, (d, a) in enumerate(rows):
+        y = 40 + 48 * i
+        f.line(X(-8.4), y, X(8.4), y, "h" if i < 2 else "l")
+        for t in range(-8, 9):
+            if (t - a) % d == 0:
+                f.line(X(t), y, X(t), y - 20, "l")
+                f.dot(X(t), y - 20, "a", 3)
+    for t in range(-8, 9):
+        if (t - 1) % 6 == 0:
+            dashed(f, X(t), 20, X(t), 112, "h")
+            f.text(X(t), 156, str(t).replace("-", "−"), size=13)
+
+# Room in the intersection, and none.
+with Fig("room", 128) as f:
+    for x0, ok in ((66, True), (192, False)):
+        disc(f, x0 - 18, 56, 38); disc(f, x0 + 18, 56, 38)
+        ring(f, x0 - 18, 56, 38); ring(f, x0 + 18, 56, 38)
+        if ok:
+            f.raw(f'<circle class="l" fill="none" cx="{x0}" cy="56" r="13"/>')
+        f.dot(x0, 56, "a", 3.5)
+        f.text(x0 + (0 if ok else 8), 82 if ok else 61, "_x_", size=13)
+        f.text(x0, 120, "room" if ok else "no room", size=13)
+
+# The three combs of step three.
+with Fig("slices", 132) as f:
+    X = lambda t: 128 + 16 * t
+    for r in range(3):
+        y = 24 + 34 * r
+        f.line(X(-7.4), y, X(7.4), y, "h")
+        for t in range(-7, 8):
+            if t % 3 == r:
+                f.dot(X(t), y, "a" if r == 0 else "c", 4)
+    f.text(X(0), 124, "0", size=13); f.text(X(3), 124, "3", size=13); f.text(X(-3), 124, "−3", size=13)
+
+# Two rays.
+with Fig("rays", 118) as f:
+    a, b = 84, 172
+    for y in (22, 50, 82):
+        f.line(8, y, 248, y, "h")
+    bar(f, lambda t: t, 22, a, 246, False, None)
+    bar(f, lambda t: t, 50, 10, b, None, False)
+    bar(f, lambda t: t, 82, a, b, False, False)
+    f.text(a, 106, "_a_"); f.text(b, 106, "_b_")
+
+# ---------------------------------------------------------------- When are two spaces the same?
+reading("dev.top.nearness.homeomorphism-tests.the-same-space")
+
+# The line above the interval.
+with Fig("squeeze", 140) as f:
+    X, Y = (lambda t: 128 + 36 * t), (lambda t: 128 + 100 * t / (1 + abs(t)))
+    f.line(4, 32, 252, 32, "l")
+    f.line(Y(0) - 100, 104, Y(0) + 100, 104, "l")
+    for t in range(-3, 4):
+        f.line(X(t), 32, Y(t), 104, "h")
+        f.dot(X(t), 32, "a", 3.5); f.dot(Y(t), 104, "a", 3.5)
+        f.text(X(t), 20, str(t).replace("-", "−"), size=13)
+    f.dot(28, 104, "c", 4); f.dot(228, 104, "c", 4)
+    f.text(28, 128, "−1", size=13); f.text(228, 128, "1", size=13); f.text(128, 128, "0", size=13)
+
+# Winding the interval without its right end.
+with Fig("wind", 188) as f:
+    f.line(28, 24, 228, 24, "l")
+    f.dot(28, 24, "a", 4); f.dot(228, 24, "c", 4)
+    c, r = (128, 112), 60
+    ring(f, *c, r)
+    P = lambda t: (c[0] + r * math.cos(2 * math.pi * t), c[1] - r * math.sin(2 * math.pi * t))
+    for q in (Q(1, 2), Q(2, 3), Q(3, 4), Q(4, 5), Q(5, 6), Q(6, 7), Q(7, 8)):
+        f.dot(28 + 200 * float(q), 24, "a", 2.5); f.dot(*P(float(q)), "a", 2.5)
+    f.dot(*P(0), "a", 4.5)
+    f.text(28, 46, "0", size=13); f.text(228, 46, "1", size=13); f.text(206, 117, "0", size=13)
+
+# Gates.
+with Fig("gates", 96) as f:
+    f.line(8, 24, 248, 24, "l")
+    f.line(48, 72, 208, 72, "l")
+    for i in range(7):
+        f.dot(26 + 34 * i, 24, "a", 4)
+    for i in range(6):
+        f.dot(48 + 32 * i, 72, "c" if i in (0, 5) else "a", 4)
+
+# Bending the interval so that p goes to q.
+with Fig("bend", 190) as f:
+    S = lambda x, y: (52 + 150 * x, 160 - 150 * y)
+    p, q = .3, .7
+    f.path("M52 160H202V10H52Z", "h")
+    f.line(*S(0, 0), *S(p, q), "l"); f.line(*S(p, q), *S(1, 1), "l")
+    dashed(f, *S(p, 0), *S(p, q), "h"); dashed(f, *S(0, q), *S(p, q), "h")
+    for t in ((0, 0), (p, q), (1, 1)):
+        f.dot(*S(*t), "a", 4)
+    f.text(S(p, 0)[0], 180, "_p_"); f.text(38, S(0, q)[1] + 5, "_q_")
+    f.text(52, 180, "0", size=13); f.text(202, 180, "1", size=13)
+
+# ---------------------------------------------------------------- What is a topology on a finite set?
+reading("dev.top.nearness.preorders.arrows-between-points")
+
+# The nine shapes on three points. A shape is (classes with place and size, lines, number).
+with Fig("nine", 268) as f:
+    shapes = [([(-20, 0, 1), (0, 0, 1), (20, 0, 1)], []), ([(-12, 14, 1), (-12, -14, 1), (14, 14, 1)], [(0, 1)]),
+              ([(0, 14, 1), (-16, -14, 1), (16, -14, 1)], [(0, 1), (0, 2)]), ([(0, -14, 1), (-16, 14, 1), (16, 14, 1)], [(1, 0), (2, 0)]),
+              ([(0, 22, 1), (0, 0, 1), (0, -22, 1)], [(0, 1), (1, 2)]), ([(-16, 0, 1), (14, 0, 2)], []),
+              ([(0, 14, 1), (0, -14, 2)], [(0, 1)]), ([(0, -14, 1), (0, 14, 2)], [(1, 0)]), ([(0, 0, 3)], [])]
+    import itertools
+
+    def ways(parts, lines):
+        """Count the preorders on 1, 2, 3 of this shape."""
+        seen = set()
+        for order in itertools.permutations((1, 2, 3)):
+            it, cl = iter(order), []
+            for _, _, n in parts:
+                cl.append([next(it) for _ in range(n)])
+            rel = {(a, b) for c in cl for a in c for b in c} | {(a, b) for i, j in lines for a in cl[i] for b in cl[j]}
+            rel |= {(a, d) for a, b in rel for c, d in rel if b == c}
+            seen.add(frozenset(rel))
+        return len(seen)
+
+    total = 0
+    for i, (parts, lines) in enumerate(shapes):
+        cx, cy = 46 + 82 * (i % 3), 36 + 88 * (i // 3)
+        for a, b in lines:
+            f.line(cx + parts[a][0], cy + parts[a][1], cx + parts[b][0], cy + parts[b][1], "l")
+        for x, y, n in parts:
+            if n > 1:
+                w = 8 * n + 4
+                f.raw(f'<rect class="wash" x="{n1(cx + x - w)}" y="{n1(cy + y - 9)}" width="{2 * w}" height="18" rx="9"/>')
+            for j in range(n):
+                f.dot(cx + x + 14 * (j - (n - 1) / 2), cy + y, "a", 4)
+        total += ways(parts, lines)
+        f.text(cx, cy + 46, str(ways(parts, lines)), size=13)
+    assert total == 29
+
+# An open set goes up.
+with Fig("up", 168) as f:
+    P = {"a": (60, 140), "b": (150, 140), "c": (60, 76), "d": (150, 76), "e": (106, 18)}
+    f.path("M44 84Q36 66 54 60L94 10Q106 -2 120 10L166 62Q176 82 156 92Q146 96 134 80Q106 60 80 82Q58 98 44 84Z", "wash")
+    for a, b in (("a", "c"), ("b", "c"), ("b", "d"), ("c", "e"), ("d", "e")):
+        f.line(*P[a], *P[b], "l")
+    for x, y in P.values():
+        f.dot(x, y, "a", 4.5)
+    f.text(76, 145, "_x_"); f.text(50, 66, "_y_"); f.text(204, 60, "open", size=13)
+
+# The circle and the space with four points.
+with Fig("four", 128) as f:
+    c, r = (64, 62), 40
+    f.path(f"M{c[0] - r} {c[1]}A{r} {r} 0 0 1 {c[0] + r} {c[1]}A{r} {r} 0 0 1 {c[0] - r} {c[1]}", "l")
+    f.dot(c[0] - r, c[1], "a", 4.5); f.dot(c[0] + r, c[1], "a", 4.5)
+    f.text(10, 67, "_a_"); f.text(118, 67, "_b_"); f.text(64, 15, "_c_"); f.text(64, 122, "_d_")
+    V = {"a": (166, 96), "b": (226, 96), "c": (166, 32), "d": (226, 32)}
+    for a in "ab":
+        for b in "cd":
+            f.line(*V[a], *V[b], "l")
+    for n, (x, y) in V.items():
+        f.dot(x, y, "a", 4.5); f.text(x, y + (22 if n in "ab" else -12), f"_{n}_")
+
+
+# ---------------------------------------------------------------- What does a part of a space inherit?
+reading("dev.top.built.patching.cut-and-join")
+
+# A good cut and a bad one.
+with Fig("cut", 196) as f:
+    f.line(16, 80, 240, 80, "h")
+    f.line(48, 10, 124, 80, "l"); f.line(132, 80, 208, 10, "l")
+    f.dot(124, 80, "a", 4); f.dot(132, 80, "a", 4)
+    f.line(16, 176, 240, 176, "h")
+    f.line(24, 176, 124, 176, "l"); f.line(132, 126, 232, 126, "l")
+    f.dot(124, 176, "c", 4); f.dot(132, 126, "a", 4)
+
+# The trace of an interval.
+with Fig("trace", 112) as f:
+    X = lambda t: 100 + 58 * t
+    f.line(4, 26, 252, 26, "h")
+    bar(f, X, 26, -1, 1, False, False)
+    f.line(X(0), 78, X(2), 78, "h"); f.dot(X(2), 78, "a", 3)
+    bar(f, X, 78, 0, 1, True, False)
+    dashed(f, X(0), 26, X(0), 74, "h"); dashed(f, X(1), 30, X(1), 74, "h")
+    for t in (0, 1, 2):
+        f.text(X(t), 102, str(t), size=13)
+    f.text(X(-1), 48, "−1", size=13)
+
+# Infinitely many closed pieces that crowd at 0.
+with Fig("zigzag", 124) as f:
+    X, Y = (lambda t: 20 + 216 * t), (lambda t: 96 - 78 * t)
+    f.line(X(0), Y(0), X(1), Y(0), "h")
+    pts = []
+    for n in range(1, 40):
+        a, b = 1 / (n + 1), 1 / n
+        pts += [(b, 0), ((a + b) / 2, 1)]
+    f.path("M" + "L".join(f"{n1(X(x))} {n1(Y(y))}" for x, y in pts), "l")
+    f.dot(X(0), Y(.5), "c", 4)
+    for t, s in ((1, "1"), (1 / 2, "½"), (1 / 3, "⅓"), (1 / 4, "¼"), (0, "0")):
+        f.text(X(t), 116, s, size=13)
+
+# Two walks in the time of one.
+with Fig("double", 150) as f:
+    f.path("M24 90C50 20 90 20 128 62", "l"); f.path("M128 62C160 100 200 90 232 30", "l")
+    for x, y, s, dx, dy in ((24, 90, "_q_", -10, -8), (128, 62, "_r_", 4, -12), (232, 30, "_s_", 10, -8)):
+        f.dot(x, y, "a", 4.5); f.text(x + dx, y + dy, s)
+    f.line(24, 120, 232, 120, "h")
+    for x, s in ((24, "0"), (128, "½"), (232, "1")):
+        f.line(x, 115, x, 125, "l"); f.text(x, 143, s, size=13)
+    f.text(76, 114, "_u_"); f.text(180, 114, "_v_")
+
+# ---------------------------------------------------------------- How many coordinates may an open set restrict?
+reading("dev.top.built.product-map.all-coordinates")
+
+# The gates 1/n.
+with Fig("bars", 172) as f:
+    X, Y = (lambda n: 26 + 25 * (n - 1)), (lambda t: 72 - 62 * t)
+    for n in range(1, 10):
+        f.line(X(n), Y(1 / n), X(n), Y(-1 / n), "l")
+        f.dot(X(n), Y(1 / n), "c", 3); f.dot(X(n), Y(-1 / n), "c", 3)
+        f.text(X(n), 158, str(n), size=13)
+    f.line(8, Y(0), 248, Y(0), "l")
+    dashed(f, 8, Y(.28), 248, Y(.28), "h")
+
+# A disc is a union of rectangles.
+with Fig("rectangles", 176) as f:
+    c, r = (92, 84), 66
+    ring(f, *c, r)
+    for t in (Q(1, 14), Q(1, 8), Q(5, 28), Q(3, 14)):
+        a = 2 * math.pi * float(t)
+        u, v = r * math.cos(a), r * math.sin(a)
+        f.raw(f'<rect class="wash" x="{n1(c[0] - u)}" y="{n1(c[1] - v)}" width="{n1(2 * u)}" height="{n1(2 * v)}"/>')
+        f.raw(f'<rect class="h" fill="none" x="{n1(c[0] - u)}" y="{n1(c[1] - v)}" width="{n1(2 * u)}" height="{n1(2 * v)}"/>')
+    f.line(184, 160, 250, 160, "h"); f.line(184, 160, 184, 20, "h")
+    f.line(204, 160, 236, 160, "l"); f.line(184, 60, 184, 104, "l")
+    f.raw('<rect class="wash" x="204" y="60" width="32" height="44"/>')
+    for x in (204, 236):
+        dashed(f, x, 160, x, 24, "h")
+    for y in (60, 104):
+        dashed(f, 184, y, 250, y, "h")
+    f.text(220, 174, "_U_", size=13); f.text(174, 87, "_V_", size=13)
+
+# A single 1 that moves to the right.
+with Fig("wandering", 176) as f:
+    for i in range(6):
+        for j in range(8):
+            f.dot(24 + 28 * j, 20 + 26 * i, "a" if i == j else "c", 4.5 if i == j else 3)
+    f.text(236, 164, "…"); f.text(24, 168, "⋮"); f.text(108, 168, "⋮"); f.text(192, 168, "⋮")
+
+# The values of xy/(x² + y²) on lines through the origin.
+with Fig("rose", 196) as f:
+    c = (128, 98)
+    for (x, y), s in (((1, 0), "0"), ((2, 1), "⅖"), ((1, 1), "½"), ((1, 2), "⅖"), ((0, 1), "0"), ((-1, 1), "−½")):
+        v = Q(x * y, x * x + y * y)
+        assert {"0": 0, "⅖": Q(2, 5), "½": Q(1, 2), "−½": Q(-1, 2)}[s] == v
+        d = math.hypot(x, y); u, w = x / d, y / d
+        for e in (1, -1):
+            f.line(c[0] + e * 7 * u, c[1] - e * 7 * w, c[0] + e * 68 * u, c[1] - e * 68 * w, "l")
+        f.text(c[0] + 82 * u, c[1] - 82 * w + 5, s, size=13)
+    f.dot(*c, "c", 4)
+
+# The shadow of xy = 1.
+with Fig("shadow", 204) as f:
+    c, k = (128, 88), 22
+    X, Y = (lambda x: c[0] + k * x), (lambda y: c[1] - k * y)
+    f.line(X(-5), Y(0), X(5), Y(0), "h"); f.line(X(0), Y(3.7), X(0), Y(-3.7), "h")
+    for e in (1, -1):
+        ts = [math.exp(s / 10 * math.log(3.6)) for s in range(-10, 11)] + [4.2, 5]
+        f.path("M" + "L".join(f"{n1(X(e * t))} {n1(Y(e / t))}" for t in ts), "l")
+        for t in (Q(1, 3), Q(1, 2), 1, 2):
+            t = float(t)
+            dashed(f, X(e * t), Y(e / t), X(e * t), 190, "h")
+    f.line(X(-5), 190, X(5), 190, "l"); f.dot(X(0), 190, "c", 4)

@@ -81,7 +81,7 @@ A polynomial is an expression in an element of which nothing is known except tha
 
 *What belongs here.* A reading belongs if it asks what polynomials are, what can be put into them, or what remains when the exponents are changed. How polynomials factor belongs with factorisation, and how one makes a ring in which a polynomial has a root belongs with imposed equations.
 
-1. **What can be put in place of X?** 2 atoms.
+1. **What can be put in place of X?** **Exists:** `dev.ring.free.universal.what-goes-for-x`. 2 atoms.
    - *Answer:* Any element that commutes with the coefficients, in any ring that receives them. This is all there is to say about $X$, and it describes the ring of polynomials up to one isomorphism. That such a ring exists is seen by letting $X$ be the shift of a sequence by one place.
    - *Opening:* Divide $X^{10}$ by $X^2-X-1$. The remainder is $55X+34$, two neighbours in the sequence of Fibonacci. This one division computes the tenth power of the golden ratio, of the matrix $\begin{pmatrix}1&1\\1&0\end{pmatrix}$ and of $4$ modulo $11$.
    - *Afterwards the reader can* define a ring homomorphism out of a polynomial ring and prove that there is no other with the given values
@@ -91,11 +91,11 @@ A polynomial is an expression in an element of which nothing is known except tha
    - *Needs* [What does it mean that a ring acts?](#ring-actions): Rings, their homomorphisms, and the ring of additive maps of a group.
    - *Helped by* [When does a module have a basis?](#ring-actions): The images of a basis are free to choose, and so is the image of $X$ among the elements that commute with the coefficients.
    - *Leads to* [How does one adjoin a root?](#kill): Impose the equation $X^2=X+1$ on the polynomials, and the powers of $X$ are computed as here.
-   - *Leads to* [Why does an operator satisfy its own polynomial?](linear.md#annihilate): An operator is put in place of $X$. By [[mod.operator.structure]] this makes the vector space a module over the polynomials.
-   - *Leads to* [What can one do with points when none of them is zero?](geometry.md#affine): Over a field the substitutions that can be undone form a group isomorphic to that of the affine maps of a line. This is the problem of the page, and it is a theorem.
+   - *Leads to* [Why does an operator satisfy its own polynomial?](linear.md#annihilate): A linear map of a vector space to itself is put in place of $X$. This makes the vector space a module over the polynomials.
+   - *Leads to* [What can one do with points when none of them is zero?](geometry.md#affine): Over a field the substitutions that can be undone form a group isomorphic to that of the affine maps of a line. This is the last problem on the page.
    - *Leads to* [What is an end of a category?](categories.md#uniqueness): The same argument, there and back and then uniqueness, for all universal properties at once.
    - *For the writer:* Name the universal property, and say that it was met before for free modules. The written page kill/polynomial-ring treats the commutative case for its own purpose, so here the weight lies on the existence of the ring and on the commuting. Definition ring.poly.degree also introduces the degree of $0$, which is needed only on the next page. The opening divides with remainder by a monic polynomial, as at school. The picture is a row of boxes that a shift moves one place to the right. The problem x.ring.free.substitutions closes the page. It uses that degrees add over a field (ring.poly.product-degree), which is shown on the next page, so give it in one line.
-2. **Do its values determine a polynomial?** 5 atoms.
+2. **Do its values determine a polynomial?** **Exists:** `dev.ring.free.values.do-values-decide`. 5 atoms.
    - *Answer:* Over a field with infinitely many elements they do, since a nonzero polynomial has at most as many roots as its degree. Over a finite field with $q$ elements the values determine a polynomial only up to multiples of $X^q-X$, and every function is given by a polynomial. No other commutative ring with $1\ne0$ has this last property.
    - *Opening:* On the numbers $0,1,2$ modulo $3$ there are $27$ functions. Each of them, however arbitrary, has a formula $aX^2+bX+c$. Modulo $4$ even the function that is $1$ at $0$ and $0$ elsewhere has no polynomial formula.
    - *Afterwards the reader can* find the polynomial with given values, and all others with the same values

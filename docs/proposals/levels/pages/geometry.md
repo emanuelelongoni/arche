@@ -77,7 +77,7 @@ The study of what everybody finds, wherever they put zero. Differences of points
    - *Afterwards the reader can* say what happens when a sum of masses is 0
    - *Needs* [What can one do with points when none of them is zero?](#affine): Averages step by step.
    - *Helped by* [What can be measured without a ruler?](#affine): What the ratios on the sides mean.
-6. **Where do the numbers of a plane come from?** 5 atoms.
+6. **Where do the numbers of a plane come from?** **Exists:** `dev.geo.affine.coordinates.nine-players`. 5 atoms.
    - *Answer:* From its shifts. Suppose only that two points lie on one line, that there is one parallel through each point, and that Desargues's theorem holds. Then the shifts form a commutative group that carries any point to any other in one way, and the maps of this group that keep every direction form a division ring. With it the plane has coordinates. The numbers commute exactly when Pappus's theorem holds.
    - *Opening:* Four points, and all six pairs of them as lines. Each line has exactly one parallel through each point outside it. Which numbers does this plane have?
    - *Afterwards the reader can* construct shifts by parallelograms

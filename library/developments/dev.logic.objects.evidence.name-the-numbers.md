@@ -14,7 +14,7 @@ Look at the number $c = \sqrt{2}^{\sqrt{2}}$. If $c$ is rational, we are done, s
 
 $$c^{\sqrt{2}} = \sqrt{2}^{\,\sqrt{2} \cdot \sqrt{2}} = \sqrt{2}^{\,2} = 2 .$$
 
-This is rational, and we are done as well.
+This is rational, and we are done as well. (The proof is usually credited to [a short note by Dov Jarden](https://oeis.org/A078333) from 1953.)
 
 Very well. *Now name the two numbers.*
 
@@ -164,7 +164,7 @@ So "$P$ or not $P$" cannot be proved here for a basic type $P$. Can it be *refut
 
 A merchant offers you a closed box. "In it," he says, "is either a piece of gold, or a voucher. And on the voucher it says: *whoever brings me a piece of gold gets the moon.*" You know that he cannot give anybody the moon. You also know that he has no idea whether there is any gold in this country. And still he offers you the box without hesitation. How can he be so sure of himself?
 
-You open the box: a voucher. You travel for years, and one day you have a piece of gold. You go to the merchant and ask for the moon. He looks at the gold, takes it, and says: "I see that I have made a mistake. In the box *was* a piece of gold. Here it is." And he hands you your own gold.
+You open the box: a voucher. You travel for years, and one day you have a piece of gold. You go to the merchant and ask for the moon. He looks at the gold, takes it, and says: "I see that I have made a mistake. In the box *was* a piece of gold. Here it is." And he hands you your own gold. (Philip Wadler [tells such a story](https://homepages.inf.ed.ac.uk/wadler/papers/dual/dual.pdf) of the devil and a billion dollars, and says that Peter Selinger tells a similar one.)
 
 Gold is $P$, and the moon is $\mathbf{0}$. The merchant's trick is a term:
 

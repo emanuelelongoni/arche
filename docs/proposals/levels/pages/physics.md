@@ -15,7 +15,7 @@ Paths that make something stationary.
 1. **What does the equation of Euler and Lagrange say of a falling body?** 4 atoms.
    - *Needs, traced:* [Is there a best one at all?](analysis.md#best-function) · [What equation must a best function satisfy?](analysis.md#best-function) · [When does a law of change fix the future?](analysis.md#contraction) · [How is a product of sums bounded?](analysis.md#inequalities-ana) · [Which areas can be calculated?](analysis.md#riemann-integral)
 2. **What is phase space?** 4 atoms.
-   - *Needs, traced:* [When does a law of change fix the future?](analysis.md#contraction) · [What does an invertible derivative give?](analysis.md#implicit) · [What does a determinant do to volume?](analysis.md#measure) · [What do symplectic matrices preserve?](linear.md#symplectic)
+   - *Needs, traced:* [When does a law of change fix the future?](analysis.md#contraction) · [What does an invertible derivative give?](analysis.md#implicit) · [What does a determinant do to volume?](analysis.md#measure) · [Why has a symplectic space no local shape?](geometry.md#phase-space)
    - *Missing, statement:* The Legendre transform carries the Lagrangian equations to Hamilton's. Both sides are held and the passage is not.
 
 <a id="conserved"></a>

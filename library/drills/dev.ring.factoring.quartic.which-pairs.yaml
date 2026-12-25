@@ -1,0 +1,181 @@
+owner: dev.ring.factoring.quartic.which-pairs
+piles:
+- name: roots
+  title: Group the roots
+  show: 3
+  place: before "Over any field"
+  note: '*Two roots, one factor.* The factor with leading coefficient $1$ and the roots $r$ and $s$ is $X^2 - (r + s)X +
+    rs$. So look at the sum and at the product, and ask whether both lie in the field.'
+  items:
+  - id: dev.ring.factoring.quartic.which-pairs/two-equal-ends
+    marks: {purpose: factor-the-quartic, capability: apply, about: [ring.factoring.quartic], needs: [], world: polynomials,
+      load: 1}
+    form: numbers
+    question: Find whole numbers $a, b, c, d > 0$ with $X^4 + 64 = (X^2 - aX + b)(X^2 + aX + b)$ and $X^4 + 324 = (X^2 -
+      cX + d)(X^2 + cX + d)$.
+    rows:
+    - $a$
+    - $b$
+    - $c$
+    - $d$
+    answer:
+    - 4
+    - 8
+    - 6
+    - 18
+    explanation: The right side is $(X^2 + b)^2 - a^2X^2$. So $b^2 = 64$ and $2b = a^2$, which gives $b = 8$ and $a = 4$.
+      In the same way $d^2 = 324$ and $2d = c^2$, so $d = 18$ and $c = 6$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/WhichPairs.lean
+      declaration: Arche.Drills.Items.WhichPairs.two_equal_ends
+      scope: 'For whole numbers a, b, c, d > 0 the two equations hold exactly for a = 4, b = 8, c = 6, d = 18. Also proved:
+        the right side is (X^2 + b)^2 - a^2 X^2.'
+  - id: dev.ring.factoring.quartic.which-pairs/which-groups
+    marks: {purpose: group-the-roots, capability: recognise, about: [ring.factoring.quartic], needs: [], world: polynomials,
+      load: 1, belief: Each group of roots gives a rational factor.}
+    form: choice
+    many: true
+    question: The polynomial $f = (X^2 + 1)(X^2 - 2)$ has the roots $i$, $-i$, $\sqrt2$ and $-\sqrt2$. For which of these
+      groups does the product of the factors $X - r$, one for each root $r$ of the group, have rational coefficients?
+    options:
+    - $i$ and $-i$
+    - $\sqrt2$ and $-\sqrt2$
+    - $i$ and $\sqrt2$
+    - $i$, $-i$ and $\sqrt2$
+    - all four
+    answer:
+    - 0
+    - 1
+    - 4
+    explanation: $(X - i)(X + i) = X^2 + 1$ and $(X - \sqrt2)(X + \sqrt2) = X^2 - 2$, and all four together give $f$. For
+      $i$ and $\sqrt2$ the sum of the roots is not rational, and it is the coefficient at $X$, up to the sign. For $i$,
+      $-i$ and $\sqrt2$ the sum is $\sqrt2$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/WhichPairs.lean
+      declaration: Arche.Drills.Items.WhichPairs.which_groups
+      scope: The complex roots of f are the four different numbers of the drill. The product of the X - r has rational coefficients
+        for the first, the second and the last group and not for the two others. The two products, the coefficient at X
+        for i and sqrt 2, and that i + sqrt 2 and sqrt 2 are not rational are proved too.
+  - id: dev.ring.factoring.quartic.which-pairs/split-over-rationals
+    marks: {purpose: root-test, capability: recognise, about: [ring.reduction.cubic, ring.factoring.quartic], needs: [],
+      world: polynomials, load: 1, belief: A polynomial without a rational root does not split.}
+    form: choice
+    many: true
+    question: Which of these polynomials split over the rational numbers? A polynomial *splits* over a field if it is a
+      product of two polynomials of positive degree with coefficients in this field.
+    options:
+    - $X^2 - 2$
+    - $X^3 - 2$
+    - $X^4 + 4$
+    - $X^4 - 4$
+    - $X^4 + 1$
+    - $X^3 - X^2 + X - 1$
+    answer:
+    - 2
+    - 3
+    - 5
+    explanation: $X^4 + 4 = (X^2 - 2X + 2)(X^2 + 2X + 2)$, and $X^4 - 4 = (X^2 - 2)(X^2 + 2)$, and $X^3 - X^2 + X - 1 =
+      (X - 1)(X^2 + 1)$. The first two have degree $2$ and $3$ and no rational root, so they do not split. $X^4 + 1$ does
+      not split either. It has no rational root, since $x^4 + 1 \ge 1$. And its roots are $\tfrac1{\sqrt2}(\pm1 \pm i)$,
+      and no two of them have both a rational sum and a rational product.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/WhichPairs.lean
+      declaration: Arche.Drills.Items.WhichPairs.split_over_rationals
+      scope: 'Each of the six polynomials is decided over the rational numbers, with splitting as the drill defines it.
+        Also proved: the three factorisations, that the first two polynomials have no rational root, the four complex roots
+        of X^4 + 1, and that no two different ones among them have a rational sum and a rational product.'
+- name: fields
+  title: Another field, another answer
+  show: 3
+  place: before "One polynomial, two fields, from memory"
+  note: '*First degree one, then degree two.* Over a finite field one can try all elements as roots. If there is none, the
+    smallest possible factors have degree $2$.'
+  items:
+  - id: dev.ring.factoring.quartic.which-pairs/which-constants
+    marks: {purpose: decide-over-a-field, capability: apply, about: [ring.factoring.quartic], needs: [], world: finite fields,
+      load: 2}
+    form: choice
+    many: true
+    question: Let $\mathbb{F}_5$ be the field of the remainders $0, 1, 2, 3, 4$ modulo $5$. For which of these $c$ does
+      $X^4 + c$ split over $\mathbb{F}_5$? A polynomial *splits* over a field if it is a product of two polynomials of positive
+      degree with coefficients in this field.
+    options:
+    - $c = 1$
+    - $c = 2$
+    - $c = 3$
+    - $c = 4$
+    answer:
+    - 0
+    - 3
+    explanation: $X^4 + 1 = X^4 - 4 = (X^2 - 2)(X^2 + 2)$, and $X^4 + 4 = X^4 - 1 = (X^2 - 1)(X^2 + 1)$. In general $X^4
+      + c$ splits only if $-c$ is a square or $c = 4b^4$. The squares are $0$, $1$ and $4$. For $c = 2$ and $c = 3$ the
+      element $-c$ is $3$ or $2$, which is no square. And $b^4$ is $0$ or $1$, so $4b^4$ is $0$ or $4$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/WhichPairs.lean
+      declaration: Arche.Drills.Items.WhichPairs.which_constants
+      scope: 'Over the field with five elements X^4 + c splits for c = 1 and c = 4 and not for c = 2 and c = 3. Also proved:
+        the two factorisations, the list of squares, the values of b^4 and 4b^4, and the rule for X^4 + c over every field.'
+  - id: dev.ring.factoring.quartic.which-pairs/which-fields
+    marks: {purpose: decide-over-a-field, capability: recognise, about: [ring.factoring.quartic], needs: [], world: number
+        fields, load: 2, belief: 'A polynomial splits or does not split, whatever the field is.'}
+    form: choice
+    many: true
+    question: Over which of these fields does $X^4 + 1$ split? $\mathbb{Q}(\sqrt d)$ is the field of all numbers $x + y\sqrt
+      d$ with rational $x$ and $y$. A polynomial *splits* over a field if it is a product of two polynomials of positive
+      degree with coefficients in this field.
+    options:
+    - $\mathbb{Q}$
+    - $\mathbb{Q}(\sqrt2)$
+    - $\mathbb{Q}(\sqrt{-1})$
+    - $\mathbb{R}$
+    - $\mathbb{Q}(\sqrt3)$
+    - $\mathbb{C}$
+    answer:
+    - 1
+    - 2
+    - 3
+    - 5
+    explanation: $X^4 + 1$ is the product of $X^2 - \sqrt2X + 1$ and $X^2 + \sqrt2X + 1$, and also of $X^2 - i$ and $X^2
+      + i$. So it splits over each field that contains $\sqrt2$ or $i = \sqrt{-1}$. In general one of $-1$, $2$, $-2$ must
+      be a square. In $\mathbb{Q}$ and in $\mathbb{Q}(\sqrt3)$ negative numbers are not squares. And $(x + y\sqrt3)^2 =
+      2$ would give $xy = 0$, so $x^2 = 2$ or $3y^2 = 2$, which has no rational solution.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/WhichPairs.lean
+      declaration: Arche.Drills.Items.WhichPairs.which_fields
+      scope: 'X^4 + 1 splits over Q(sqrt 2), Q(sqrt -1), the real and the complex numbers and not over Q and Q(sqrt 3),
+        where Q(sqrt d) is the field of all x + y sqrt d with rational x and y. Also proved: the two factorisations and
+        the rule with -1, 2, -2 over every field, and that none of these three is a square in Q or in Q(sqrt 3).'
+  - id: dev.ring.factoring.quartic.which-pairs/no-root-and-split
+    marks: {purpose: root-test, capability: apply, about: [ring.reduction.cubic], needs: [], world: finite fields, load: 2,
+      belief: Without a root nothing splits.}
+    form: choice
+    many: true
+    question: Let $\mathbb{F}_2$ be the field with the elements $0$ and $1$, where $1 + 1 = 0$. Which of these polynomials
+      have no root in $\mathbb{F}_2$ and split all the same? A polynomial *splits* over a field if it is a product of two
+      polynomials of positive degree with coefficients in this field.
+    options:
+    - $X^4 + X^2 + 1$
+    - $X^4 + X + 1$
+    - $X^2 + X + 1$
+    - $X^3 + X + 1$
+    - $X^4 + 1$
+    - $X^5 + X^4 + 1$
+    answer:
+    - 0
+    - 5
+    explanation: $(X^2 + X + 1)^2 = X^4 + X^2 + 1$, since $2 = 0$. And $(X^2 + X + 1)(X^3 + X + 1) = X^5 + X^4 + 1$. Neither
+      has a root, since the values at $0$ and $1$ are $1$. In degree $2$ and $3$ a polynomial without a root does not split.
+      $X^4 + 1$ has the root $1$. And $X^4 + X + 1$ has no root, and the only polynomial of degree $2$ without a root is
+      $X^2 + X + 1$, whose square is another polynomial.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/WhichPairs.lean
+      declaration: Arche.Drills.Items.WhichPairs.no_root_and_split
+      scope: 'For each of the six polynomials over the field with two elements it is proved whether it has a root and whether
+        it splits. Also proved: the two factorisations, the root test in degree 2 and 3 over every field, and that X^2 +
+        X + 1 is the only polynomial of degree 2 without a root and has another square than X^4 + X + 1.'

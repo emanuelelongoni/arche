@@ -171,6 +171,9 @@ import Arche.Drills.Items.ModuloP
 import Arche.Drills.Items.RotatingTuples
 import Arche.Drills.Items.ConjugatingItself
 import Arche.Drills.Items.RingsOfBeads
+import Arche.Drills.Items.WhatARingDoes
+import Arche.Drills.Items.OneGenerator
+import Arche.Drills.Items.ExactlyOneWay
 import Arche.Drills.Items.EnoughOpens
 import Arche.Drills.Items.Stages
 import Arche.Drills.Items.TwoPointMaps

@@ -269,3 +269,183 @@ with Fig("plan", 172) as f:
         f.path("M" + "L".join(f"{n1(g(p)[0])} {n1(g(p)[1])}" for p in room), "h", ' fill="none"')
         f.dot(*g((0, 0)), "b", 3.6)
     f.dot(*hall(P)); label(f, hall(P), "_P_", 9, 15)
+
+
+# ---------------------------------------------------------------- what can be measured without a ruler?
+page("dev.geo.affine.thales.without-a-ruler")
+
+
+def upright(f, x, ground, height, shadow, tree=False, k="l", wide=1):
+    """A stick or a tree with its foot at x, its shadow, and the ray from its top to the tip of the shadow."""
+    top = ground - height
+    if tree:
+        r = height * .27
+        f.raw(f'<ellipse class="wash" cx="{n1(x)}" cy="{n1(top + r)}" rx="{n1(r * wide)}" ry="{n1(r)}"/>')
+    f.line(x, top, x + shadow, ground, "h")
+    f.line(x, ground, x, top, k)
+    f.dot(x, top, "a", 3.4)
+    f.dot(x + shadow, ground, "b", 3.4)
+
+
+# The stick and the tree. One pace is 17 wide, the stick 25 high.
+with Fig("shadows", 164) as f:
+    y, pace, high = 132, 17, 25
+    f.line(2, y, 254, y, "h")
+    for x, n in ((12, 2), (90, 9)):
+        upright(f, x, y, high * n / 2, pace * n, n == 9)
+        f.line(x, y, x + pace * n, y)
+        for i in range(n + 1):
+            f.line(x + pace * i, y, x + pace * i, y + 5, "h")
+        f.text(x + pace * n / 2, y + 24, str(n))
+
+# The same scene, pulled upwards.
+with Fig("stretch", 172) as f:
+    y, pace = 150, 8
+    for x0, high in ((6, 15), (134, 30)):
+        f.line(x0 - 4, y, x0 + 118, y, "h")
+        for x, n in ((x0 + 2, 2), (x0 + 38, 9)):
+            upright(f, x, y, high * n / 2, pace * n, n == 9, wide=15 / high)
+            f.line(x, y, x + pace * n, y)
+            f.text(x + pace * n / 2, y + 18, str(n), size=13)
+
+# Two ways from the foot to the tip.
+with Fig("ways", 136) as f:
+    foot, top, tip = (62, 108), (62, 22), (196, 108)
+    f.arrow(*foot, *top); f.arrow(*foot, *tip); f.arrow(*top, *tip, k="h")
+    f.dot(*foot); f.dot(*top); f.dot(*tip, "b")
+    label(f, mix((.5, foot), (.5, top)), "_u_", -14, 5); label(f, mix((.5, foot), (.5, tip)), "_s_", 0, 22); label(f, mix((.5, top), (.5, tip)), "_s_ − _u_", 26, -6)
+
+# Three parallels across two lines, and the line that is left if one looks along them.
+with Fig("forget", 168) as f:
+    ys = (132, 92, 28)
+    one = lambda y: (30 + .22 * (150 - y), y)
+    two = lambda y: (164 - .55 * (150 - y), y)
+    f.line(*one(150), *one(8)); f.line(*two(150), *two(8)); f.line(228, 150, 228, 8)
+    for y, s, k in zip(ys, "ABC", "abc"):
+        f.line(14, y, 180, y, "h"); dashed(f, (180, y), (222, y))
+        f.dot(*one(y), k); f.dot(*two(y), k); f.dot(228, y, k)
+        label(f, one(y), f"_{s}_", -11, -7); label(f, two(y), f"_{s}_′", 15, -7)
+    f.text(one(150)[0] - 2, 165, "_ℓ_", size=14); f.text(two(150)[0] + 2, 165, "_ℓ_′", size=14)
+
+# The stick in the shadow of the tree.
+with Fig("tips", 158) as f:
+    y, O = 128, (236, 128)
+    t = 3
+    A, Ap = (174, y), (174, y - 32)
+    h = lambda p: mix((1 - t, O), (t, p))
+    B, Bp = h(A), h(Ap)
+    f.raw(f'<circle class="wash" cx="{n1(Bp[0])}" cy="{n1(Bp[1] + 26)}" r="26"/>')
+    f.line(*mix((1.08, Bp), (-.08, O)), *O, "h"); f.line(B[0] - 16, y, *O, "h")
+    f.line(*A, *Ap); f.line(*B, *Bp)
+    for p, s, dx, dy, k in ((A, "_A_", 0, 20, "a"), (Ap, "_A_′", 6, -9, "a"), (B, "_B_", 0, 20, "a"), (Bp, "_B_′", 14, -5, "a"), (O, "_O_", 2, 20, "b")):
+        f.dot(*p, k); label(f, p, s, dx, dy)
+
+# Two fences with equal ratios.
+with Fig("fences", 128) as f:
+    at = lambda p: (28 + 50 * p[0], 104 - 76 * p[1])
+    f.line(*at((-.3, 0)), *at((2.4, 0)), "h"); f.line(*at((-.3, 1)), *at((4.4, 1)), "h")
+    for i, k in enumerate("abc"):
+        p, q = at((i, 0)), at((2 * i, 1))
+        f.line(*p, *q); f.dot(*p, k); f.dot(*q, k)
+
+# One rope in two units.
+with Fig("units", 92) as f:
+    x, w, y = 22, 212, 46
+    f.path(f"M{x} {y}L{x + w} {y}", "l")
+    for n, s in ((4, -1), (3, 1)):
+        for i in range(n):
+            f.arrow(x + w * i / n, y + 17 * s, x + w * (i + 1) / n, y + 17 * s, 0, "l" if i == 0 else "h", cut=(1, 1))
+            f.text(x + w * (i + .5) / n, y + (17 * s) + (-8 if s < 0 else 19), str(i + 1), size=13)
+
+
+# ---------------------------------------------------------------- when do three lines meet?
+page("dev.geo.affine.ceva.masses-and-water")
+
+
+def weights(T, *m):
+    """The balance point of the masses m in the corners of T."""
+    return mix(*((w / sum(m), p) for w, p in zip(m, T)))
+
+
+def corners(f, T, at=((0, -10), (-12, 14), (12, 14)), names=("_A_", "_B_", "_C_")):
+    for p, s, d in zip(T, names, at):
+        f.dot(*p); label(f, p, s, *d)
+
+
+BIG = [(152, 22), (18, 176), (238, 176)]
+DEF = [weights(BIG, *m) for m in ((0, 2, 1), (1, 0, 2), (2, 1, 0))]
+PQT = [weights(BIG, *m) for m in ((1, 4, 2), (2, 1, 4), (4, 2, 1))]
+SIDE = ((0, 20), (16, 0), (-13, 0))
+
+# The three lines that just miss each other.
+with Fig("miss", 204) as f:
+    poly(f, PQT, "wash"); poly(f, BIG, "h")
+    for p, q in zip(BIG, DEF):
+        f.line(*p, *q)
+    corners(f, BIG)
+    for p, s, d in zip(DEF, "DEF", SIDE):
+        f.dot(*p, "b"); label(f, p, f"_{s}_", *d)
+
+# Two masses are put together, then the third.
+with Fig("together", 204) as f:
+    D, S = DEF[0], weights(BIG, 2, 2, 1)
+    poly(f, BIG, "h"); f.line(*BIG[0], *D)
+    for p, m, d, s in zip(BIG, (2, 2, 1), ((0, -14), (-2, 26), (2, 24)), ("_a_", "2", "1")):
+        f.dot(*p, "a", 4 + 1.6 * m); label(f, p, s, *d)
+    f.dot(*D, "b", 8); label(f, D, "3", 0, 26); label(f, D, "_D_", 16, -7); f.dot(*S, "c")
+
+# Three masses with the sum 0.
+with Fig("parallel", 190) as f:
+    T = [(122, 92), (66, 146), (196, 126)]
+    D = weights(T, 0, 1, 1); E = mix((2, T[0]), (-1, T[2])); F = mix((2, T[0]), (-1, T[1]))
+    poly(f, T, "wash"); poly(f, T, "h")
+    dashed(f, T[0], E); dashed(f, T[0], F)
+    for p, q in zip(T, (D, E, F)):
+        a, b = (mix((1.25, p), (-.25, q)), mix((1.25, q), (-.25, p))) if p is not T[0] else (mix((1.9, p), (-.9, q)), mix((1.9, q), (-.9, p)))
+        f.line(*a, *b)
+    corners(f, T, ((-13, 0), (-12, 14), (13, 12)))
+    for p, s, d in zip((D, E, F), "DEF", ((13, 14), (-12, -4), (13, 2))):
+        f.dot(*p, "b"); label(f, p, f"_{s}_", *d)
+
+# The three triangles of two sevenths and the one in the middle.
+with Fig("sevenths", 204) as f:
+    P, Q, T = PQT
+    A, B, C = BIG
+    for t in ((A, B, P), (B, C, Q), (C, A, T)):
+        poly(f, t, "l")
+    poly(f, PQT, "wash"); poly(f, PQT, "l")
+    corners(f, BIG)
+    for p, s, d in zip(PQT, "PQT", ((-2, 19), (13, 6), (-12, -4))):
+        f.dot(*p, "b"); label(f, p, f"_{s}_", *d)
+    for t in ((A, B, P), (B, C, Q), (C, A, T)):
+        label(f, weights(t, 1, 1, 1), "2", 0, 5, size=14)
+    label(f, weights(PQT, 1, 1, 1), "1", 0, 5, size=14)
+
+# A triangle dipped into water. The heights of the corners decide where the sides cut the surface.
+with Fig("water", 172) as f:
+    y = 78
+    T = [(92, 22), (24, 156), (136, 112)]
+    h = [y - p[1] for p in T]
+    cut = lambda i, j: mix((h[j] / (h[j] - h[i]), T[i]), (-h[i] / (h[j] - h[i]), T[j]))
+    D, E, F = cut(1, 2), cut(2, 0), cut(0, 1)
+    f.path(f"M0 {y}H256V172H0Z", "wash"); f.line(0, y, 256, y)
+    poly(f, T, "l"); dashed(f, T[2], D)
+    for p in T:
+        dashed(f, p, (p[0], y))
+    corners(f, T, ((0, -9), (-13, 6), (12, 14)))
+    for p, s, d in zip((D, E, F), "DEF", ((6, -10), (12, -9), (-13, -8))):
+        f.dot(*p, "b"); label(f, p, f"_{s}_", *d)
+
+# Two planes across three edges from O.
+with Fig("lift", 190) as f:
+    O = (128, 12)
+    ends = [(38, 168), (120, 184), (214, 150)]
+    first = [mix((1 - t, O), (t, e)) for t, e in zip((.62, .42, .66), ends)]
+    second = [mix((1 - t, O), (t, e)) for t, e in zip((.8, .92, .84), ends)]
+    for e in ends:
+        f.line(*O, *e, "h")
+    poly(f, second, "wash"); poly(f, first, "wash"); poly(f, second, "l"); poly(f, first, "l")
+    f.dot(*O, "b"); label(f, O, "_O_", 14, 6)
+    for t, s in ((first, ""), (second, "′")):
+        for p, n, d in zip(t, ("_A_", "_B_", "_C_"), ((-14, 0), (14, 16 if s else -9), (18, 0))):
+            f.dot(*p, "a", 3.6); label(f, p, n + s + ("₁" if n == "_C_" else ""), d[0], d[1] + 4)

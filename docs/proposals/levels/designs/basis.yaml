@@ -9,6 +9,7 @@ readings:
   - id: when-family-give-every-vector
     question: When does a family give every vector exactly one name?
     role: spine
+    exists: dev.lin.bases.basis.one-name
     answer: >-
       When it spans, so that there is at least one name, and is independent, so that there is at most one. The name is the list of coefficients, and only finitely many of them are not zero. A family is dependent exactly if one of its vectors can be reached from the others. Taking
       coordinates is an isomorphism with a space of lists.
@@ -37,7 +38,7 @@ readings:
       lin.coords.tracks: A single case, told in the same room.
       lin.coords.empty: That the empty family is a basis of the zero space is said in the definition.
     leads:
-      ring-actions/what-ring-has-a-basis: The definitions make sense with integers as scalars, but the first theorem fails. In $2\cdot3-3\cdot2=0$ neither of the numbers 2 and 3 is an integer multiple of the other.
+      ring-actions/what-ring-has-a-basis: The definitions make sense with integers as scalars, but a dependent family need not contain a vector that is a combination of the others. In $2\cdot3-3\cdot2=0$ neither of the numbers 2 and 3 is an integer multiple of the other.
       dual/which-basis-measures-basis: Each coordinate is a linear map to the scalars, and one asks what these maps are among all such maps.
     note: >-
       What the definition is for: with a basis one can compute with numbers. Say early that a family may have infinitely many members and that each sum is finite. Settings are the word of the older atom for a list of coefficients with finitely many nonzero entries. The page may say "coefficients". Facts from elsewhere that the page may use: polynomials over a

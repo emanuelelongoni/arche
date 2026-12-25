@@ -188,3 +188,101 @@ with Fig("less", 52) as f:
         f.arrow(a, 30, b, 30, bend=-13, cut=(6, 6), head=3.4)
     for x, s in zip(xs, ("_x_", "_Tx_", "", "", "")):
         f.dot(x, 30, "a", 3.8); f.text(x, 48, s, size=13)
+
+
+# ---------------------------------------------------------------- How does Newton's method find a root?
+reading("dev.ana.deriv.newton.what-was-dropped")
+
+# A square of side 1, two strips of width 1/2, and the corner: together a square of side 3/2.
+with Fig("corner", 190) as f:
+    s, x, y = 104, 40, 176
+    f.box(x, y - s, s, s, "wash", r=0)
+    for u, v, w, h in ((x + s, y - s, s / 2, s), (x, y - 1.5 * s, s, s / 2)):
+        f.box(u, v, w, h, "l", r=0)
+    f.path(f"M{x + s} {n1(y - 1.5 * s)}h{n1(s / 2)}v{n1(s / 2)}", "h")
+    f.text(x + s / 2, y - s / 2 + 5, "1"); f.text(x + 1.25 * s, y - s / 2 + 5, "½"); f.text(x + s / 2, y - 1.25 * s + 5, "½")
+    f.text(x + 1.25 * s, y - 1.25 * s + 5, "¼")
+    f.text(x - 14, y - .75 * s + 5, "3/2")
+
+# A square from which two strips are cut that overlap in a corner.
+with Fig("cut", 172) as f:
+    s, h, x, y = 140, 30, 50, 162
+    f.box(x, y - s + h, s - h, s - h, "wash", r=0)
+    f.box(x, y - s, s, s, "l", r=0)
+    f.line(x + s - h, y - s, x + s - h, y); f.line(x, y - s + h, x + s, y - s + h)
+    f.path(f"M{x + s - h} {y - s + h}L{x + s} {y - s}M{x + s - h} {y - s + h / 2}L{x + s - h / 2} {y - s}M{x + s - h / 2} {y - s + h}L{x + s} {y - s + h / 2}", "h")
+    f.text(x + (s - h) / 2, y - (s - h) / 2 + 5, "17/12")
+    f.text(x + s + 24, y - s + h / 2 + 5, "twice", size=12); f.text(x + s / 2, y - s - 6 + 0, "3/2", size=12)
+
+# y = x^2 - 2 near its zero, with one step of the method from x = 2.6.
+with Fig("tangent", 176) as f:
+    X, Y = (lambda x: 20 + (x - .9) * 112), (lambda y: 134 - 23 * y)
+    g, x = (lambda x: x * x - 2), 2.6
+    u = x - g(x) / (2 * x)
+    f.line(12, Y(0), 246, Y(0), "h")
+    curve(f, g, X, Y, .95, 2.72)
+    f.line(X(u - .2), Y(-.2 * 2 * x), X(2.7), Y(g(x) + .1 * 2 * x), "h")
+    f.line(X(x), Y(0), X(x), Y(g(x)), "h"); f.line(X(u), Y(0), X(u), Y(g(u)))
+    f.dot(X(x), Y(0), "a", 3.8); f.dot(X(u), Y(0), "a", 3.8); f.dot(X(x), Y(g(x)), "a", 3.8); f.dot(X(2 ** .5), Y(0), "c", 4.4)
+    f.text(X(x), Y(0) + 20, "_x_"); f.text(X(u) + 4, Y(0) + 20, "_x_′"); f.text(X(2 ** .5) - 2, Y(0) + 20, "_z_")
+
+# The remainders modulo 7, the seven that continue 3 modulo 49, the seven that continue 10 modulo 343.
+with Fig("nest", 150) as f:
+    rows = [list(range(7)), [3 + 7 * t for t in range(7)], [10 + 49 * t for t in range(7)]]
+    X = lambda i: 24 + 34.5 * i
+    good = [[c for c in r if (c * c - 2) % 7 ** (k + 1) == 0] for k, r in enumerate(rows)]
+    assert good == [[3, 4], [10], [108]]
+    for k, r in enumerate(rows):
+        y = 20 + 52 * k
+        for i, c in enumerate(r):
+            if c == (3, 10, 108)[k]:
+                f.box(X(i) - 16, y - 13, 32, 24, "wash", r=8)
+                if k < 2:
+                    f.line(X(i), y + 11, X(0) - 12, y + 37, "h"); f.line(X(i), y + 11, X(6) + 12, y + 37, "h")
+            f.text(X(i), y + 5, str(c), size=12)
+
+# Newton's method for (z - a)(z - b) in the plane, with the line in the middle and two walks.
+with Fig("halves", 170) as f:
+    a, b = complex(-1, -.35), complex(1, .35)
+    P = lambda z: (128 + 62 * z.real, 85 - 62 * z.imag)
+    m, d = (a + b) / 2, (b - a) * 1j / abs(b - a)
+    e = 1.45
+    q = [P(m + d * e), P(m - d * e)]
+    f.line(*q[0], *q[1], "h")
+    for z in (complex(-.75, 1.1), complex(1.5, -1.1)):
+        k = 0
+        while min(abs(z - a), abs(z - b)) > .03 and k < 6:
+            w = z - (z - a) * (z - b) / (2 * z - a - b)
+            if abs(w - z) > .16:
+                f.arrow(*P(z), *P(w), cut=(5, 6), head=3.6)
+            f.dot(*P(z), "c" if k == 0 else "b", 4.2 if k == 0 else 3); z = w; k += 1
+    for z, s, t in ((a, "_a_", -14), (b, "_b_", 14)):
+        f.dot(*P(z), "a", 5); f.text(P(z)[0] + t, P(z)[1] + 5, s)
+
+# z^3 = 1: every start on a grid, in the tone of the root that the walk has reached.
+with Fig("three", 256) as f:
+    roots = [complex(1, 0), complex(-.5, 3 ** .5 / 2), complex(-.5, -3 ** .5 / 2)]
+    N, R = 128, 1.6
+
+    def basin(z):
+        for _ in range(60):
+            if z == 0:
+                return None
+            z = z - (z ** 3 - 1) / (3 * z * z)
+        k = min(range(3), key=lambda i: abs(z - roots[i]))
+        return k if abs(z - roots[k]) < 1e-6 else None
+    tone, d = {0: .06, 1: .2, 2: .5}, ["", "", ""]
+    for j in range(N):
+        row = [basin(complex(-R + (i + .5) * 2 * R / N, R - (j + .5) * 2 * R / N)) for i in range(N)]
+        i = 0
+        while i < N:
+            k = i
+            while k < N and row[k] == row[i]:
+                k += 1
+            if row[i] is not None:
+                d[row[i]] += f"M{2 * i} {2 * j}h{2 * (k - i)}v2h{-2 * (k - i)}z"
+            i = k
+    for r in (0, 1, 2):
+        f.raw(f'<path class="wash" style="fill:currentColor;fill-opacity:{tone[r]};stroke:none" d="{d[r]}"/>')
+    for z in roots:
+        f.dot(128 + 80 * z.real, 128 - 80 * z.imag, "a", 4)

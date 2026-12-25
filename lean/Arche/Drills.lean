@@ -1,5 +1,6 @@
 import Arche.Drills.Apart
 import Arche.Drills.Claims.Actions
+import Arche.Drills.Claims.AddingAndScaling
 import Arche.Drills.Claims.AlternatingFour
 import Arche.Drills.Claims.Cosets
 import Arche.Drills.Claims.Counting
@@ -21,7 +22,9 @@ import Arche.Drills.Items.Dedekind
 import Arche.Drills.Items.Equality
 import Arche.Drills.Items.IndexOfIntersection
 import Arche.Drills.Items.Lagrange
+import Arche.Drills.Items.MakeItZero
 import Arche.Drills.Items.OneAndAll
+import Arche.Drills.Items.OneName
 import Arche.Drills.Items.OrbitStabiliser
 import Arche.Drills.Items.Partition
 import Arche.Drills.Items.PlacementLaws
@@ -65,6 +68,9 @@ import Arche.Drills.Claims.EverydayChoices
 import Arche.Drills.Items.ManyIdeals
 import Arche.Drills.Items.LocalPieces
 import Arche.Drills.Items.ThreeTheorems
+import Arche.Drills.Items.RoomToDivide
+import Arche.Drills.Items.OneEquationOrNone
+import Arche.Drills.Items.SumOfTwoRoots
 import Arche.Drills.Items.AddingAndScaling
 import Arche.Drills.Items.WhenFlatsMeet
 import Arche.Drills.Items.ReachedFromTwo
@@ -171,6 +177,9 @@ import Arche.Drills.Items.ModuloP
 import Arche.Drills.Items.RotatingTuples
 import Arche.Drills.Items.ConjugatingItself
 import Arche.Drills.Items.RingsOfBeads
+import Arche.Drills.Items.WhatARingDoes
+import Arche.Drills.Items.OneGenerator
+import Arche.Drills.Items.ExactlyOneWay
 import Arche.Drills.Items.EnoughOpens
 import Arche.Drills.Items.Stages
 import Arche.Drills.Items.TwoPointMaps
@@ -180,6 +189,11 @@ import Arche.Drills.Items.OneFactorisation
 import Arche.Drills.Items.ThreePoints
 import Arche.Drills.Items.WhatIsReached
 import Arche.Drills.Items.DistancesAlone
+import Arche.Drills.Items.AllAround
+import Arche.Drills.Items.FromOutside
+import Arche.Drills.Items.WithoutARuler
 import Arche.Drills.Items.RemaindersKeep
 import Arche.Drills.Items.WhatFixedPointsKnow
 import Arche.Drills.Items.PowersReturn
+import Arche.Drills.Items.MassesAndWater
+import Arche.Drills.Items.WhatWasDropped

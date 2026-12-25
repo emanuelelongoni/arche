@@ -14,6 +14,14 @@ import Arche.Developments.LagrangeEqualCosets.Claim4
 import Arche.Developments.LagrangeEqualCosets.Claim5
 import Arche.Developments.LagrangeEqualCosets.Claim6
 import Arche.Developments.LagrangeEqualCosets.Claim7
+import Arche.Developments.MakeItZero.Claim1
+import Arche.Developments.MakeItZero.Claim2
+import Arche.Developments.MakeItZero.Claim3
+import Arche.Developments.MakeItZero.Claim4
+import Arche.Developments.MakeItZero.Claim5
+import Arche.Developments.MakeItZero.Claim6
+import Arche.Developments.MakeItZero.Claim7
+import Arche.Developments.MakeItZero.Claim8
 import Arche.Developments.OneAndAll.Claim1
 import Arche.Developments.OneAndAll.Claim2
 import Arche.Developments.OneAndAll.Claim3

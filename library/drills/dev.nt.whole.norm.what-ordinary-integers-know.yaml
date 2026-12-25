@@ -1,0 +1,236 @@
+owner: dev.nt.whole.norm.what-ordinary-integers-know
+piles:
+- name: matrix
+  title: Multiplication as a matrix
+  show: 2
+  place: after the pause on the powers of 1 + sqrt 2
+  note: '*Multiply the basis.* What the number does to each element of a basis gives one column of the matrix. The absolute
+    value of the determinant says how much an area grows, or a volume in degree $3$.'
+  items:
+  - id: dev.nt.whole.norm.what-ordinary-integers-know/norm-and-trace
+    marks: {purpose: norm-from-matrix, capability: apply, about: [nt.whole.norm], needs: [], world: real numbers, load: 1,
+      belief: The norm of $x + y\sqrt d$ is $x^2 + dy^2$.}
+    form: numbers
+    question: Multiplication by $\alpha = 5 - 2\sqrt3$ is a linear map of $\mathbb Q(\sqrt3)$ to itself, over $\mathbb Q$.
+      Find its trace and its determinant.
+    rows:
+    - Trace
+    - Determinant
+    answer:
+    - 10
+    - 13
+    explanation: In the basis $1, \sqrt3$ we have $\alpha \cdot 1 = 5 - 2\sqrt3$ and $\alpha \cdot \sqrt3 = -6 + 5\sqrt3$.
+      The matrix is $\begin{pmatrix} 5 & -6\\ -2 & 5 \end{pmatrix}$, with the trace $10$ and the determinant $25 - 12 =
+      13$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/WhatOrdinaryIntegersKnow.lean
+      declaration: Arche.Drills.Items.WhatOrdinaryIntegersKnow.norm_and_trace
+      scope: The linear map x -> (5 - 2 sqrt 3) x of Q(sqrt 3) over Q has the trace 10 and the determinant 13. The two products
+        of the explanation hold, 1, sqrt 3 is a basis, and in it the matrix is the one that is given.
+  - id: dev.nt.whole.norm.what-ordinary-integers-know/how-many-reached
+    marks: {purpose: determinant-counts, capability: recognise, about: [nt.whole.norm], needs: [], world: real numbers,
+      load: 2, belief: Multiplication by a number other than zero reaches every grid point.}
+    form: choice
+    question: Multiply every number $a + b\sqrt2$ with integers $a$ and $b$ by $3 + \sqrt2$. Which of these numbers are
+      reached?
+    options:
+    - All of them.
+    - For each $b$, those with every third $a$.
+    - For each $b$, those with every seventh $a$.
+    - Only finitely many.
+    notes:
+    - The number $1$ is not reached.
+    - The factor $3$ alone does not decide.
+    - ''
+    - All multiples of $7$ are reached.
+    answer: 2
+    explanation: The number $a + b\sqrt2$ is reached if $\frac{a + b\sqrt2}{3 + \sqrt2} = \frac{(3a - 2b) + (3b - a)\sqrt2}7$
+      has integer coordinates. This holds exactly if $a - 3b$ is divisible by $7$. So for each $b$ every seventh $a$ is
+      right. The determinant is $9 - 2 = 7$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/WhatOrdinaryIntegersKnow.lean
+      declaration: Arche.Drills.Items.WhatOrdinaryIntegersKnow.how_many_reached
+      scope: For integers a and b the number a + b sqrt 2 is reached exactly if 7 divides a - 3b. So for each b the right
+        a form one class modulo 7, and for no b one class modulo 3; not all numbers are reached (1 is not) and infinitely
+        many are. The quotient of the explanation, the determinant 7, and that all multiples of 7 are reached are proved
+        too.
+- name: units
+  title: Who has a whole inverse?
+  show: 2
+  place: after "1 + theta does not divide 5"
+  note: '*Go to the integers.* Units have the norm $1$ or $-1$. If one whole number divides another in a field, its norm
+    there divides the norm of the other. So a norm can show that a division fails.'
+  items:
+  - id: dev.nt.whole.norm.what-ordinary-integers-know/which-units
+    marks: {purpose: units-by-norm, capability: apply, about: [nt.whole.norm-integral], needs: [], world: real numbers,
+      load: 2, belief: The inverse of a number larger than one is never whole.}
+    form: choice
+    many: true
+    question: A complex number is whole if it is a root of a polynomial with integer coefficients and leading coefficient
+      $1$. For which of these numbers is the inverse whole too?
+    options:
+    - $2 + \sqrt3$
+    - $3 + \sqrt2$
+    - $\frac{1 + \sqrt5}2$
+    - $1 + \sqrt3$
+    - $5 + 2\sqrt6$
+    notes:
+    - ''
+    - The inverse is $\frac{3 - \sqrt2}7$.
+    - ''
+    - The inverse is $\frac{\sqrt3 - 1}2$, a root of $X^2 + X - \frac12$.
+    - ''
+    answer:
+    - 0
+    - 2
+    - 4
+    explanation: Take each norm in the field of the root that occurs, such as $\mathbb Q(\sqrt3)$. The norms are $4 - 3
+      = 1$, $9 - 2 = 7$, $\frac{1 - 5}4 = -1$, $1 - 3 = -2$ and $25 - 24 = 1$. A whole number has a whole inverse exactly
+      if its norm is $1$ or $-1$. The inverses are $2 - \sqrt3$, $\frac{\sqrt5 - 1}2$ and $5 - 2\sqrt6$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/WhatOrdinaryIntegersKnow.lean
+      declaration: Arche.Drills.Items.WhatOrdinaryIntegersKnow.which_units
+      scope: 'All five numbers are whole; the inverses of the first, the third and the fifth are whole and those of the
+        second and the fourth are not. The five inverses, the equation in the notes and the five norms, each in the field
+        of its own square root, are proved. So is the rule for every number field: a whole number other than 0 has a whole
+        inverse exactly if its norm is 1 or -1.'
+  - id: dev.nt.whole.norm.what-ordinary-integers-know/does-it-divide
+    marks: {purpose: divisibility-by-norm, capability: apply, about: [nt.whole.norm-integral], needs: [], world: real numbers,
+      load: 2, belief: One can only decide a division by carrying it out.}
+    form: yesno
+    question: A complex number is whole if it is a root of a polynomial with integer coefficients and leading coefficient
+      $1$. Let $\theta = \sqrt[3]2$. The norm of $a + b\theta + c\theta^2$ in $\mathbb Q(\theta)$ is $a^3 + 2b^3 + 4c^3
+      - 6abc$ for rational $a, b, c$. Is $\frac{7}{1 + \theta}$ whole?
+    answer: false
+    explanation: If it were whole, its norm would be an integer. But the norm of $1 + \theta$ is $3$ and that of $7$ is
+      $7^3 = 343$, so the norm of the quotient is $\frac{343}3$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/WhatOrdinaryIntegersKnow.lean
+      declaration: Arche.Drills.Items.WhatOrdinaryIntegersKnow.does_it_divide
+      scope: For the real cube root theta of 2 the number 7/(1 + theta) is not whole. The formula for the norm in Q(theta),
+        the norms 3, 343 and 343/3, and that the norm of a whole number in any number field is an integer are proved too.
+- name: images
+  title: All images together
+  show: 2
+  place: after "Is this what you proposed for 1 + theta?"
+  note: '*Send the root to every root.* Take all complex roots of the minimal polynomial of the generator. If the number
+    lies in a smaller field, each of its images occurs several times.'
+  items:
+  - id: dev.nt.whole.norm.what-ordinary-integers-know/three-images
+    marks: {purpose: norm-from-images, capability: apply, about: [nt.whole.conjugates], needs: [], world: complex numbers,
+      load: 2, belief: One must calculate with the complex roots themselves.}
+    form: numbers
+    question: Let $\theta = \sqrt[3]5$ and $\alpha = 2 - \theta$. The images of $\alpha$ in $\mathbb C$ are the three numbers
+      $2 - r$, where $r$ runs through the complex numbers with $r^3 = 5$. Find their sum and their product.
+    rows:
+    - Sum
+    - Product
+    answer:
+    - 6
+    - 3
+    explanation: 'The three numbers $r$ are the roots of $X^3 - 5$, so their sum is $0$, and $X^3 - 5 = (X - r_1)(X - r_2)(X
+      - r_3)$. The sum of the images is $6$. For the product put $X = 2$: it is $8 - 5 = 3$. These are the trace and the
+      norm of $\alpha$.'
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/WhatOrdinaryIntegersKnow.lean
+      declaration: Arche.Drills.Items.WhatOrdinaryIntegersKnow.three_images
+      scope: For the real cube root theta of 5 there are exactly three complex numbers r with r^3 = 5; the numbers 2 - r
+        have the sum 6 and the product 3. The sum of the r is 0, X^3 - 5 is the product of the X - r, each r belongs to
+        exactly one homomorphism of Q(theta) to C, and 2 - theta has the trace 6 and the norm 3.
+  - id: dev.nt.whole.norm.what-ordinary-integers-know/field-matters
+    marks: {purpose: norm-depends-on-field, capability: recognise, about: [nt.whole.norm, nt.whole.conjugates], needs: [],
+      world: real numbers, load: 2, belief: The norm depends on the number only.}
+    form: choice
+    question: In $\mathbb Q(\sqrt3)$ the norm of $\sqrt3$ over $\mathbb Q$ is $-3$. The field $\mathbb Q(\sqrt2, \sqrt3)$
+      has the degree $4$. What is the norm of $\sqrt3$ there?
+    options:
+    - $-3$
+    - $9$
+    - $-9$
+    - $3$
+    notes:
+    - This is the norm in the field of degree $2$.
+    - ''
+    - The square of the smaller norm is positive.
+    - The absolute value alone is not the norm.
+    answer: 1
+    explanation: Each of the two images $\sqrt3$ and $-\sqrt3$ belongs to two of the four embeddings. So the norm is $(-3)^2
+      = 9$. In a basis $1, \sqrt3, \sqrt2, \sqrt6$ the matrix has two equal blocks, each with the determinant $-3$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/WhatOrdinaryIntegersKnow.lean
+      declaration: Arche.Drills.Items.WhatOrdinaryIntegersKnow.field_matters
+      scope: The field Q(sqrt 2, sqrt 3) has the degree 4, and there the norm of sqrt 3 is 9 and none of the other options;
+        in Q(sqrt 3) it is -3. Each of sqrt 3 and -sqrt 3 is the image under exactly two of the four homomorphisms to C,
+        and in the basis 1, sqrt 3, sqrt 2, sqrt 6 the matrix has two equal blocks with the determinant -3. The norm is
+        9 in every field of degree 4 that contains a square root of 3.
+- name: blind
+  title: What the norm does not see
+  show: 2
+  place: after "One needs all the coefficients"
+  note: '*First ask if the number is whole.* For a whole number the norm says much about inverses. For any other number
+    an integer as norm may be the result of cancelling.'
+  items:
+  - id: dev.nt.whole.norm.what-ordinary-integers-know/norm-one
+    marks: {purpose: norm-one-not-whole, capability: recognise, about: [nt.whole.norm-integral, nt.whole.false-norm], needs: [],
+      world: complex numbers, load: 2, belief: A number whose norm is an integer is whole.}
+    form: choice
+    many: true
+    question: A complex number is whole if it is a root of a polynomial with integer coefficients and leading coefficient
+      $1$. An element $\alpha$ of a field of finite degree over $\mathbb Q$ has the norm $1$ over $\mathbb Q$. Which claims
+      must be true?
+    options:
+    - $\alpha$ is whole.
+    - $\frac1\alpha$ has the norm $1$.
+    - $\frac1\alpha$ is whole.
+    - If $\alpha$ is whole, then so is $\frac1\alpha$.
+    notes:
+    - A denominator can cancel in the norm.
+    - ''
+    - This needs that $\alpha$ is whole.
+    - ''
+    answer:
+    - 1
+    - 3
+    explanation: Norms respect products, so $\frac1\alpha$ has the norm $1$. If $\alpha$ is whole, its equation gives a
+      whole inverse. But $\frac{3 + 4i}5$ in $\mathbb Q(i)$ has the norm $1$ and is not whole, and its inverse $\frac{3
+      - 4i}5$ is not whole either.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/WhatOrdinaryIntegersKnow.lean
+      declaration: Arche.Drills.Items.WhatOrdinaryIntegersKnow.norm_one
+      scope: 'In every number field, if alpha has the norm 1, then 1/alpha has the norm 1, and if alpha is whole then 1/alpha
+        is whole. The other two claims are false: (3 + 4i)/5 in Q(i) has the norm 1, and neither it nor its inverse (3 -
+        4i)/5 is whole.'
+  - id: dev.nt.whole.norm.what-ordinary-integers-know/trace-and-norm
+    marks: {purpose: all-coefficients, capability: recognise, about: [nt.whole.norm-integral, nt.whole.false-norm], needs: [],
+      world: complex numbers, load: 2, belief: Norm and trace decide whether a number is whole.}
+    form: choice
+    question: A complex number is whole if it is a root of a polynomial with integer coefficients and leading coefficient
+      $1$. A number $\alpha$ has degree $3$ over $\mathbb Q$. In $\mathbb Q(\alpha)$ its trace is $2$ and its norm is $5$.
+      Is $\alpha$ whole?
+    options:
+    - Yes.
+    - No.
+    - This cannot be decided from the trace and the norm.
+    notes:
+    - In degree $2$ this would be right.
+    - A root of $X^3 - 2X^2 - 5$ is whole.
+    - ''
+    answer: 2
+    explanation: 'The minimal polynomial is $X^3 - 2X^2 + cX - 5$ with a rational $c$, and $\alpha$ is whole exactly if
+      $c$ is an integer. Both cases occur: for $c = 0$ and for $c = \frac12$ the polynomial has no rational root, so it
+      is irreducible.'
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/WhatOrdinaryIntegersKnow.lean
+      declaration: Arche.Drills.Items.WhatOrdinaryIntegersKnow.trace_and_norm
+      scope: There are numbers of degree 3 with the trace 2 and the norm 5 that are whole, and others that are not. For
+        every such number the minimal polynomial is X^3 - 2X^2 + cX - 5 with a rational c, and the number is whole exactly
+        if c is an integer; for c = 0 and c = 1/2 the polynomial has no rational root and is irreducible. The note on degree
+        2 is proved too.

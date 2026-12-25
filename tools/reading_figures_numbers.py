@@ -498,3 +498,37 @@ with Fig("missed", 210) as f:
     f.text(X + s / 2 + 9, Y - s / 2 - 4, "_φ_", "start")
     f.text(X + s + 2, Y + 19, "1", size=13)
     f.text(X + 9, Y - s - 5, "√5", "start", 13)
+
+
+# ------------------------------------------------- what do ordinary integers know about a larger number?
+into("dev.nt.whole.norm.what-ordinary-integers-know")
+
+with Fig("area", 168) as f:
+    s = 23
+    for left, (a, b), size in ((10, (1, 1), 1), (152, (2, 1), 2)):  # multiplication by a + b√2
+        P = lambda x, y: (left + s * x, 126 - s * y)
+        one, root = (a, b), (2 * b, a)  # the images of 1 and of √2
+        assert abs(one[0] * root[1] - one[1] * root[0]) == size
+        both = (one[0] + root[0], one[1] + root[1])
+        f.raw('<path class="wash" d="M' + "L".join(f"{n1(u)} {n1(v)}" for u, v in (P(0, 0), P(*one), P(*both), P(*root))) + 'Z"/>')
+        for u, v in (((0, 0), one), (one, both), (both, root), (root, (0, 0))):
+            f.line(*P(*u), *P(*v), "l")
+        for u, v in (((0, 0), (1, 0)), ((1, 0), (1, 1)), ((1, 1), (0, 1)), ((0, 1), (0, 0))):
+            f.line(*P(*u), *P(*v), "h")
+        for x in range(5):
+            for y in range(5):
+                hit = (a * x - 2 * b * y) % size == 0 and (a * y - b * x) % size == 0
+                f.dot(*P(x, y), "a" if hit else "c", 4 if hit else 3)
+        f.text(left + 2 * s, 156, f"times {a} + √2", size=13)
+
+with Fig("three", 190) as f:
+    r, X, Y = 72, 118, 96
+    f.line(10, Y, 246, Y, "h")
+    f.raw(f'<circle class="h" fill="none" cx="{X}" cy="{Y}" r="{r}"/>')
+    for k, name in enumerate(("_θ_", "_ωθ_", "_ω_²_θ_")):
+        x, y = X + r * math.cos(2 * math.pi * k / 3), Y - r * math.sin(2 * math.pi * k / 3)
+        f.line(X, Y, x, y, "l")
+        f.dot(x, y, "a", 5.4)
+        f.text(x + (10 if k == 0 else -8), y + (-8 if k < 2 else 18), name, "start" if k == 0 else "end")
+    f.dot(X, Y, "c", 3)
+    f.text(X + 8, Y + 17, "0", "start", 13)

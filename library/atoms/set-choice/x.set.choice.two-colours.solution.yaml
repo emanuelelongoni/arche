@@ -49,3 +49,14 @@ steps:
 - id: s4
   output: Part (c) holds.
   title: Sets of four
+lean:
+  path: lean/Arche/Lessons/Next/N8Choice/TwoColours.lean
+  declaration: Arche.Lessons.Next.N8Choice.TwoColours.two_colours
+  scope: 'All parts, for graphs with any number of vertices in one universe. For (a) it is proved that a given choice
+    of one vertex in every component yields a good colouring by the parity of walks, and that one vertex is enough
+    for a connected graph; that the usual proof needs this choice is an observation about the proof and not a theorem.
+    (b) and (c) follow Steps 2 to 4: the graph of a family of pairs has no cycle, each component has exactly two
+    good colourings, and one is chosen from each by the hypothesis. The two principles are explicit hypotheses,
+    and only they make infinitely many choices; Lean''s logic contains the axiom of choice, so "without the axiom
+    of choice" is not certified. That closed walks are even if all cycles are, and that colours alternate along
+    walks, is imported from the certificate of comb.graphs.bipartite.'

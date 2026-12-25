@@ -25,7 +25,7 @@ requires:
   reason: Walks and components.
 - atom: grp.order.zorn
   capability: apply
-  reason: It gives a largest set of edges without a cycle.
+  reason: It gives a set of edges without a cycle that cannot be enlarged.
 - atom: grp.order.zorn-equivalents
   capability: apply
   reason: Zorn's lemma follows from the axiom of choice.
@@ -41,3 +41,13 @@ steps:
 - id: s2
   output: Statement (a) implies (b).
   title: From choices to trees
+lean:
+  path: lean/Arche/Lessons/Next/N8Choice/SpanningTree.lean
+  declaration: Arche.Lessons.Next.N8Choice.SpanningTree.spanning_tree
+  scope: 'Both implications, for graphs with any number of vertices in one universe. From trees to choices: the
+    graph with capital, towns and stations, and the first station on the only path from a town to the capital, so
+    that only the hypothesis on spanning trees makes the infinitely many choices. From choices to trees: a maximal
+    set of edges without a cycle, from Zorn''s lemma as an explicit hypothesis, and the edge between two components
+    as in the prose. The cited step from the axiom of choice to Zorn''s lemma is Mathlib''s theorem, which uses
+    the choice in Lean''s logic and not the hypothesis; for the same reason "without the axiom of choice" is not
+    certified.'

@@ -17,7 +17,7 @@ body: |-
 
   *Remarks*
 
-  This was proved by Blair in 1977.
+  That (b) implies (a) was proved by Blair in 1977.
 source:
   path: docs/commissions/next-designs/README.md
   original: true
@@ -50,3 +50,12 @@ steps:
 - id: s4
   output: Statement (b) implies (a).
   title: The walk
+lean:
+  path: lean/Arche/Lessons/Next/N8Choice/Baire.lean
+  declaration: Arche.Lessons.Next.N8Choice.Baire.baire
+  scope: 'The equivalence for the sets and metric spaces of one universe, by the steps of the prose: dependent choice
+    applied to the triples (n,x,ϱ), and in the other direction Baire''s theorem applied to the space of all sequences
+    with the distance 2^(-k), whose triangle inequality and completeness are proved, with the least-index rule for
+    the walk. "Complete" means that every Cauchy sequence has a limit. Each principle is an explicit hypothesis,
+    and only it makes the infinitely many choices of the construction; Lean''s logic contains the axiom of choice,
+    so "without the axiom of choice" is not certified by Lean. The remark on Blair is not formalised.'

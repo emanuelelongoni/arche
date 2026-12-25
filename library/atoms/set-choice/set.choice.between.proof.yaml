@@ -35,3 +35,13 @@ steps:
 - id: s2
   output: Part (b) holds.
   title: From a walk to a list of choices
+lean:
+  path: lean/Arche/Lessons/Next/N8Choice/Between.lean
+  declaration: Arche.Lessons.Next.N8Choice.Between.between
+  scope: 'Part (a) for one set X with a choice function on its non-empty subsets, its consequence "choice implies
+    dependent choice", and part (b) "dependent choice implies countable choice", for the sets of one universe, by
+    the steps of the prose: the sequence x_{n+1} = c({y : x_n R y}), and dependent choice applied to the finite
+    lists ordered by "one more entry at the end". Lean''s logic contains the axiom of choice, so in general it cannot
+    certify that a proof avoids it; each principle is an explicit hypothesis, and in this file the axiom report
+    of Lean does not list the axiom of choice either. The quoted remark that neither implication can be reversed
+    is not formalised.'

@@ -22,7 +22,7 @@ body: |-
 
   *Remarks*
 
-  The first three steps show a general fact. Choices give a fair rule exactly if every possible system of choices has symmetries with a common fixed element.
+  Steps 1 and 4 show a general fact. Choices give a fair rule exactly if every possible system of choices has symmetries with a common fixed element.
 source:
   path: docs/commissions/next-designs/README.md
   original: true
@@ -61,3 +61,12 @@ steps:
 - id: s4
   output: Part (c) holds.
   title: The rule
+lean:
+  path: lean/Arche/Lessons/Next/N8Choice/Six.lean
+  declaration: Arche.Lessons.Next.N8Choice.Six.six
+  scope: All three parts, by the four steps of the prose; the set {1,2,3,4} is written {0,1,2,3}, and the theorems
+    of Lagrange and Cauchy are taken from Mathlib. In (c) the choices for pairs and for triples are explicit hypotheses
+    about all families of one universe; besides them only finitely many choices are made, one system and one fixed
+    element for each type, by the certified theorem on finite choice, and the element of each set is then determined
+    uniquely. Lean's logic contains the axiom of choice, so "without the axiom of choice" is not certified. The
+    general fact in the remarks is not formalised.

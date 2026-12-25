@@ -2,16 +2,15 @@ id: set.choice.one-function.proof
 kind: proof
 cluster: set-choice
 status: draft
-title: Two rules for the climb
-gist: Take the chosen element of what is left, or the chosen element above everything so far.
+title: Always go upwards
+gist: Take the chosen element above everything so far, and the climb can end only at a chain with nothing above
+  it.
 body: |-
   *The argument*
 
-  *Step 1.* Part (a) holds. Let $f(A)=c(X\setminus A)$ for $A\ne X$, and let $f(X)=c(X)$. Let $W$ be the set of [[set.choice.climb]] for this $f$. If $W\ne X$, then $f(W)$ lies in $X\setminus W$, against $f(W)\in W$. So $W=X$. And $x=f(W_{<x})=c(X\setminus W_{<x})$ for every $x$.
+  *Step 1.* Let $f(A)$ be the element that $c$ chooses from the set $A^+$ of all $y\in X$ with $y>a$ for every $a\in A$, if this set is not empty, and let $f(A)=c(X)$ otherwise; then the set $W$ of the climb is a non-empty chain. Every element of $X$ is larger than all elements of the empty set, so $f(\varnothing)=c(X)$. This is the first element of $W$. Any other $x\in W$ is different from $c(X)$. As $x=f(W_{<x})$, it was chosen from the set of all elements above $W_{<x}$. So each element of $W$ is larger, for the order $\le$, than all earlier ones.
 
-  *Step 2.* For (b) let $f(A)$ be the element that $c$ chooses from the set $A^+$ of all $y\in X$ with $y>a$ for every $a\in A$, if this set is not empty, and let $f(A)=c(X)$ otherwise; then the set $W$ of the climb is a non-empty chain. Every element of $X$ is larger than all elements of the empty set, so $f(\varnothing)=c(X)$. This is the first element of $W$. Any other $x\in W$ is different from $c(X)$. As $x=f(W_{<x})$, it was chosen from the set of all elements above $W_{<x}$. So each element of $W$ is larger, for the order $\le$, than all earlier ones.
-
-  *Step 3.* Part (b) holds. By assumption the chain $W$ has an upper bound $u$. Suppose that $u$ is not maximal, say $y>u$. Then $y>a$ for all $a\in W$. So $W^+$ is not empty, and $f(W)$ is larger than all elements of $W$. But $f(W)\in W$. $\blacksquare$
+  *Step 2.* There is a maximal element. By assumption the chain $W$ has an upper bound $u$. Suppose that $u$ is not maximal, say $y>u$. Then $y>a$ for all $a\in W$. So $W^+$ is not empty, and $f(W)$ is larger than all elements of $W$. But $f(W)\in W$. $\blacksquare$
 
   *Remarks*
 
@@ -32,13 +31,16 @@ parts:
   title: Remarks
 steps:
 - id: s1
-  output: Part (a) holds.
-  title: Take what is left
-- id: s2
-  output: For (b) let $f(A)$ be the element that $c$ chooses from the set $A^+$ of all $y\in X$ with $y>a$ for every
-    $a\in A$, if this set is not empty, and let $f(A)=c(X)$ otherwise; then the set $W$ of the climb is a non-empty
-    chain.
+  output: Let $f(A)$ be the element that $c$ chooses from the set $A^+$ of all $y\in X$ with $y>a$ for every $a\in
+    A$, if this set is not empty, and let $f(A)=c(X)$ otherwise; then the set $W$ of the climb is a non-empty chain.
   title: Go upwards
-- id: s3
-  output: Part (b) holds.
+- id: s2
+  output: There is a maximal element.
   title: The top
+lean:
+  path: lean/Arche/Lessons/Next/N8Choice/OneFunction.lean
+  declaration: Arche.Lessons.Next.N8Choice.OneFunction.one_function
+  scope: For every given choice function c on the non-empty subsets of a non-empty partially ordered set whose chains
+    are bounded, by the rule of the prose and the climb, without Mathlib's Zorn lemma; then Zorn's lemma with the
+    axiom of choice. That no other form of choice is used cannot be certified, since Lean's logic contains choice;
+    the remark on increasing sequences is not formalised.

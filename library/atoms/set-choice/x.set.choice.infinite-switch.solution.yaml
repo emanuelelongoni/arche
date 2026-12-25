@@ -21,7 +21,7 @@ body: |-
 
   *Remarks*
 
-  So already the choice from pairs gives sets that have no probability. As with the socks made of numbers, one cannot name such a wiring by a rule that deals only with events.
+  So already the choice from pairs gives sets that have no probability. As with the socks made of numbers, every rule that names such a wiring names a set that is no event.
 source:
   path: docs/commissions/next-designs/README.md
   original: true
@@ -58,3 +58,14 @@ steps:
 - id: s4
   output: Part (b) holds.
   title: Independent of itself
+lean:
+  path: lean/Arche/Lessons/Next/N8Choice/Switches.lean
+  declaration: Arche.Lessons.Next.N8Choice.Switches.infinite_switch
+  scope: All three parts, with switches numbered from 0. (a) Each class of positions that differ at finitely many
+    switches has exactly two wirings, every choice of one of the two for each class gives a perfect wiring, and
+    so there is one; (b) for every probability on the sequences that gives 2⁻ⁿ to each word of length n (there is
+    one), the set of positions with the lamp on is not an event, even up to a part of an event of probability 0;
+    (c) with n switches the perfect wirings are the even and the odd one, and they are different. The four steps
+    are those of the prose, with the certified theorem on two measures that agree on a generator, and the invariance
+    under a flip from the certificate for endless tossing. The choice from the pairs is an explicit input in (a),
+    but Lean cannot certify that no more choice is used; the closing remark is not formalised.

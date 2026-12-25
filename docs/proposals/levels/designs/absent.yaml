@@ -1,0 +1,128 @@
+title: What is not there
+question: What does a sentence say about something that is not there?
+answer: >-
+  There is no agreed answer, and it can be said exactly where the answers part. "The present king of France is bald" can
+  be false, because it claims that there is such a king. It can be neither true nor false, because the question does not
+  arise. One can agree on something that takes the place of the king. Or one looks at what a speaker has in mind. Each
+  answer keeps something and gives something up, and what it gives up can be proved. Which of them describes English is
+  a question about people, which has been put to people, and is still open.
+belongs: >-
+  A reading belongs if it follows one answer to the end, in the words of those who gave it, and shows its price. The
+  king of France is carried from the first page to the last. What proper names mean, and whether there are objects that
+  do not exist, are inquiries of their own. The pages show the positions and do not decide between them.
+readings:
+  - id: "false"
+    exists: dev.phil.absent.denial.two-ways-not-bald
+    question: Is it false that the king of France is bald?
+    role: spine
+    answer: >-
+      Russell said yes. He took "the" apart into three claims: there is one, there is no other, and it has the property.
+      Then "the king of France is not bald" is two sentences. One says that there is exactly one king and that he has hair,
+      and it is false too. The other denies the whole, and it is true. The two agree exactly if there is one king and no
+      other.
+    opening: >-
+      France has no king. Is the sentence "the present king of France is bald" true, false, or neither? And "the present
+      king of France is not bald"? Write down both answers before you read on.
+    able:
+      - write a sentence with "the" as three claims, and say of each situation whether it is true
+      - tell the two denials of such a sentence apart, in words and with quantifiers
+      - say what Russell argued against, and what his answer costs
+    needs:
+      sentences/quantifiers: The three claims are written with "for every" and "there is", and the two denials differ in the place of "not".
+    helps:
+      sentences/true-or-false: That a sentence or its denial is true is the table for "not".
+    atoms: [logic.descriptions.denials]
+    shows:
+      terms: [logic.descriptions.the]
+      proofs: [logic.descriptions.denials.proof]
+      refutes: [logic.descriptions.false-middle]
+    leads:
+      absent/neither: >-
+        Russell called the sentence "plainly false". Is it? Strawson said that the question does not even arise, and later
+        somebody asked thirty-three people.
+    note: >-
+      Sources read: Russell 1905, whole; Meinong 1904, p. 8 f., and 1907, p. 16; Frege, Grundgesetze I, § 11. The puzzle is
+      Russell's second, with the wig. Mathematics gives the same two denials: "the real solution of x² = a is not positive".
+
+  - id: neither
+    exists: dev.phil.absent.gap.thirty-three-people
+    question: Can a sentence be neither true nor false?
+    role: spine
+    answer: >-
+      Frege and Strawson thought so. A sentence and its denial can both require something, and if this is missing, neither
+      is true. If both really require it, a sentence that is always true or false leaves no room for the requirement. When
+      thirty-three people were asked about the king of France, most answered "false", and many changed their mind when "not"
+      came in. The experiment bears on the theories, but each can make room for it.
+    opening: >-
+      Thirty-three people were asked whether the king of France is bald. They could answer "true", "false" or "can't say".
+      Which answer was the most frequent?
+    able:
+      - say what it is for a sentence to presuppose something, and prove that a sentence without gaps presupposes nothing that can fail
+      - read a table of answers, and say which prediction of which theory it touches
+      - give Strawson's reason and Russell's reply in their own words
+    needs:
+      absent/false: The sentence, its two denials and Russell's answer are what the gap is compared with.
+    atoms: [logic.descriptions.presupposed]
+    shows:
+      terms: [logic.descriptions.gap]
+      proofs: [logic.descriptions.presupposed.proof]
+    leads:
+      absent/stand-in: Whoever wants to calculate cannot use a sentence without a value. So put something in the empty place.
+    note: >-
+      The data are open: Abrusán and Szendrői 2013. Strawson 1950 is quoted through von Fintel 2004, since it was not found
+      in the open. Do not say that the experiment refutes anybody.
+
+  - id: stand-in
+    exists: dev.phil.absent.stand-in.root-of-one
+    question: What if we simply put something in its place?
+    role: spine
+    answer: >-
+      Then every sentence gets a value and one can calculate, and this is what Frege did in his own symbolic language and what
+      proof assistants do when they say that 1/0 is 0. Where there is exactly one, nothing changes. Elsewhere the value
+      depends on the agreement, and "the F is F" can fail. The condition does not disappear. It moves from the grammar into
+      the theorems.
+    opening: >-
+      A computer that checks proofs is asked what one divided by nought is. It answers, without a complaint, 0.
+    able:
+      - say which sentences about "the F" do not depend on the agreement
+      - find the place in a calculation at which the condition is needed after all
+      - explain why 1/0 = 0 contradicts no theorem of arithmetic
+    needs:
+      absent/false: The stand-in is compared with Russell's reading.
+    helps:
+      absent/neither: The stand-in fills the gap that is described there.
+    atoms: [logic.descriptions.stand-ins]
+    shows:
+      terms: [logic.descriptions.stand-in]
+      proofs: [logic.descriptions.stand-ins.proof]
+      refutes: [logic.descriptions.false-is-itself]
+    leads:
+      absent/wrong-words: So far nobody was there. What if somebody is there, and the words do not fit?
+    note: >-
+      Frege, Grundgesetze I, § 11, lets the extension of the concept stand in, which agrees with what Russell reports. His
+      warning about the definite article belongs on the page. Buzzard's list of questions and two objections to it are open.
+
+  - id: wrong-words
+    exists: dev.phil.absent.pointing.the-murderer
+    question: Can the wrong words point at the right person?
+    role: spine
+    answer: >-
+      They do it every day. Whether the sentence is then true is disputed. Donnellan distinguished two uses of a
+      description. Kripke separated what the words mean from what a speaker means by them. Devitt holds that pointing with
+      "the" is so regular that it belongs to the meaning, and Bach answers that a regular use need not be a meaning.
+    opening: >-
+      Smith has been murdered. In court a man behaves so strangely that somebody says "the murderer of Smith is insane".
+      Later it turns out that this man did not do it. Was the sentence about him?
+    able:
+      - tell the sentence about whoever fits from the sentence about a certain one, and find a property that separates them
+      - state the disagreement of Devitt and Bach so that both would accept it
+      - test an argument about meaning with a case of one's own
+    needs:
+      absent/false: The sentence about whoever fits the words is the one that is taken apart there.
+    atoms: [logic.descriptions.pointing]
+    shows:
+      proofs: [logic.descriptions.pointing.proof]
+    leads: {}
+    note: >-
+      Donnellan 1966 and Kripke 1977 were not found in the open and are marked as read through others. Devitt and Bach 2007
+      were read whole.

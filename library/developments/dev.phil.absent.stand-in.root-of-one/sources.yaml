@@ -1,0 +1,237 @@
+# What this page takes from texts. docs/proposals/philosophy/README.md explains the fields; tools/sources.py checks them.
+works:
+- id: buzzard-2020
+  work: 'Kevin Buzzard, "Division by zero in type theory: a FAQ", Xena Project blog, 5 July 2020, with comments of 5 and
+    6 July 2020'
+  url: https://xenaproject.wordpress.com/2020/07/05/division-by-zero-in-type-theory-a-faq/
+  copy: xena.txt
+  access: direct
+  opened: &id001 2026-12-25
+  rights: A public blog; short quotations.
+  passages:
+  - place: the article, end
+    quote: In other words, the problem simply shows up at a different point in the argument.
+    says: A forbidden division is noticed when a theorem with a condition is used, not when the division is written.
+    stance: asserts
+    used: '"In other words, the problem simply shows up at a different point in the argument."'
+    second_reader:
+      verdict: agrees
+      by: Opus 5.6 subagent that saw the source, the quotation and the page, but not the paraphrase
+  - place: the article, second answer
+    quote: No. It just means that Lean’s / symbol doesn’t mean mathematical division.
+    says: The sign / in Lean stands for another function than the division of mathematics.
+    stance: asserts
+    used: '"It just means that Lean''s / symbol doesn''t mean mathematical division."'
+    second_reader:
+      verdict: agrees
+      by: Opus 5.6 subagent that saw the source, the quotation and the page, but not the paraphrase
+  - place: the article, on 2017
+    quote: Of course, the way I had set things up, every time I used the symbol I had to supply a proof that what I was
+      taking the square root of was non-negative.
+    says: Tells of the first set-up, in which every root needed a proof.
+    stance: reports
+    used: Then every time he wrote a root, he had to add a proof
+    second_reader:
+      verdict: agrees
+      by: Opus 5.6 subagent that saw the source, the quotation and the page, but not the paraphrase
+  - place: the article, on 2017
+    quote: The idiomatic way to do it is to allow garbage inputs like negative numbers into your square root function, and
+      return garbage outputs. It is in the theorems where one puts the non-negativity hypotheses.
+    says: Tells what he was shown instead.
+    stance: reports
+    used: The idiomatic way to do it is to allow garbage inputs
+    second_reader:
+      verdict: corrected after the second reader
+      by: Opus 5.6 subagent that saw the source, the quotation and the page, but not the paraphrase
+  - place: the article, "So you’re saying this crazy way is actually better?"
+    quote: No, not really. I’m saying that it is (a) mathematically equivalent to what we mathematicians currently do and
+      (b) simply more convenient when formalising mathematics in dependent type theory.
+    says: Claims equivalence and convenience, and not that the agreement is better in itself.
+    stance: asserts
+    used: The two ways are "mathematically equivalent", and this one is "simply more convenient"
+    second_reader:
+      verdict: agrees
+      by: Opus 5.6 subagent that saw the source, the quotation and the page, but not the paraphrase
+  - place: comment by Martin Escardó, 5 July 2020, 7:24 pm
+    quote: Also, this is an example where you make a definition for technological reasons to adapt to computer programs
+      rather than for conceptual mathematical reasons.
+    says: Objects that the definition has technical reasons only.
+    stance: asserts
+    used: A definition is made here for technical reasons and not for mathematical ones
+    second_reader:
+      verdict: agrees
+      by: Opus 5.6 subagent that saw the source, the quotation and the page, but not the paraphrase
+  - place: the same comment
+    quote: The formalization of mathematics should be as close as possible to the way we think about it, not a new way of
+      doing it better adapted to currently available support. If you want to save 10 characters, *the computer* should offer
+      better support.
+    says: Wants the program to be changed and not the definition.
+    stance: asserts
+    used: '"The formalization of mathematics should be as close as possible to the way we think about it".'
+    second_reader:
+      verdict: agrees
+      by: Opus 5.6 subagent that saw the source, the quotation and the page, but not the paraphrase
+  - place: comment by Sebastian Reichelt, 5 July 2020, 7:17 pm
+    quote: 'IMHO, “1 / 0 = 0” is actually the least harmful of such statements. “0 – 1 = 0” and “1 / 2 = 0” are much worse,
+      for two reasons:'
+    says: Finds other agreements worse than the one on 1/0.
+    stance: asserts
+    used: For Sebastian Reichelt $1/0 = 0$ is "actually the least harmful" case.
+    second_reader:
+      verdict: corrected after the second reader
+      by: Opus 5.6 subagent that saw the source, the quotation and the page, but not the paraphrase
+  - place: the same comment
+    quote: that increases the chance that some formalized definition or theorem does not say what it is intended to say.
+    says: Fears that a formal text says something other than was meant.
+    stance: asserts
+    used: '"does not say what it is intended to say"'
+    second_reader:
+      verdict: agrees
+      by: Opus 5.6 subagent that saw the source, the quotation and the page, but not the paraphrase
+  - place: comment by Neel Krishnaswami, 6 July 2020
+    quote: FWIW, truncating subtraction is the mathematically correct definition of subtraction on the natural numbers,
+      since that is the definition which is adjoint to addition
+    says: Defends the subtraction with 0 for natural numbers by its relation to addition.
+    stance: asserts
+    used: For the natural numbers it is the "mathematically correct definition"
+    second_reader:
+      verdict: agrees
+      by: Opus 5.6 subagent that saw the source, the quotation and the page, but not the paraphrase
+  - place: the same comment
+    quote: you should be wary when you find yourself making choices to please the machine rather than the mathematician.
+    says: Agrees with Escardó in this warning.
+    stance: asserts
+    used: But he too warns against choices that please the machine rather than the mathematician.
+    second_reader:
+      verdict: agrees
+      by: Opus 5.6 subagent that saw the source, the quotation and the page, but not the paraphrase
+  - place: Buzzard’s answer, 5 July 2020, 7:40 pm
+    quote: We could set it up the mathematical way, and have 1/0 literally not make sense.
+    says: Grants that the other set-up is possible.
+    stance: asserts
+    used: '"and have 1/0 literally not make sense"'
+    second_reader:
+      verdict: agrees
+      by: Opus 5.6 subagent that saw the source, the quotation and the page, but not the paraphrase
+- id: frege-1893
+  work: Gottlob Frege, Grundgesetze der Arithmetik, volume 1, Jena 1893, § 11
+  url: https://archive.org/details/bub_gb_LZ5tAAAAMAAJ
+  copy: gga.txt
+  access: direct
+  opened: *id001
+  rights: Public domain. The translation is ours.
+  passages:
+  - place: p. 19
+    quote: Hierin haben wir einen Ersatz für den bestimmten Artikel der Sprache
+    says: The new function takes the place of "the".
+    stance: asserts
+    used: '"Hierin haben wir einen Ersatz für den bestimmten Artikel der Sprache"'
+    translation: In this we have a substitute for the definite article of language.
+    second_reader:
+      verdict: agrees
+      by: Opus 5.6 subagent that saw the source, the quotation and the page, but not the paraphrase
+  - place: p. 19
+    quote: weil unter den Begriff Quadratwurzel aus 1 nicht nur ein einziger Gegenstand fällt.
+    says: For the square root of 1 the function gives the extension itself, since more than one object falls under the concept.
+    stance: asserts
+    used: This is Frege's own example.
+    found_as: weil unter den Begriff Quadrattvurgel aus 1 nicht nur ein einziger Gegenstand fällt.
+    translation: because not only a single object falls under the concept square root of 1.
+    second_reader:
+      verdict: agrees
+      by: Opus 5.6 subagent that saw the source, the quotation and the page, but not the paraphrase
+  - place: p. 19
+    quote: weil 2 der einzige Gegenstand ist, der unter den Begriff was um 3 vermehrt 5 ergiebt fällt
+    says: Where one object falls under the concept, the function gives this object.
+    stance: asserts
+    used: '"the thing that gives 5 when it is increased by 3" stands for 2'
+    translation: because 2 is the only object that falls under the concept what gives 5 when increased by 3
+    second_reader:
+      verdict: agrees
+      by: Opus 5.6 subagent that saw the source, the quotation and the page, but not the paraphrase
+  - place: p. 20
+    quote: so hätte diese keinen Zusammenhang mit seiner Bildung, und es dürfte nicht geschlossen werden, dass sie eine
+      positive Quadratwurzel aus 2 wäre, und doch wären wir nur zu geneigt, das zu folgern.
+    says: A name that is given something to stand for need not stand for something that has the property in the name, and
+      we would be inclined to think so.
+    stance: asserts
+    used: '"then this would have no connection with the way in which the name was formed'
+    translation: then this would have no connection with the way in which the name was formed, and one could not infer that
+      it was a positive square root of 2, and yet we would be only too inclined to infer it.
+    second_reader:
+      verdict: corrected after the second reader
+      by: Opus 5.6 subagent that saw the source, the quotation and the page, but not the paraphrase
+  - place: p. 20
+    quote: Diese Gefahr des bestimmten Artikels ist hier nun ganz vermieden
+    says: Claims that his function avoids the danger, since it always gives something.
+    stance: asserts
+    used: In his own language, he adds, this danger is entirely avoided.
+    translation: This danger of the definite article is now entirely avoided here
+    second_reader:
+      verdict: corrected after the second reader
+      by: Opus 5.6 subagent that saw the source, the quotation and the page, but not the paraphrase
+- id: russell-1905
+  work: Bertrand Russell, "On Denoting", Mind 14 (1905), 479-493
+  url: https://en.wikisource.org/wiki/On_Denoting
+  copy: ondenoting.txt
+  access: direct
+  opened: *id001
+  rights: Public domain.
+  passages:
+  - place: criticism of Frege
+    quote: Thus 'the King of France', is to denote the null-class; 'the only son of Mr. So-and-so' (who has a fine family
+      of ten), is to denote the class of all his sons; and so on.
+    says: Reports Frege’s agreement with two examples of his own.
+    stance: reports
+    used: He tells it with the king of France, who is to be the empty class
+    second_reader:
+      verdict: agrees
+      by: Opus 5.6 subagent that saw the source, the quotation and the page, but not the paraphrase
+  - place: criticism of Frege
+    quote: But this procedure, though it may not lead to actual logical error, is plainly artificial, and does not give
+      an exact analysis of the matter.
+    says: Grants that it may be free of error and rejects it as an analysis.
+    stance: rejects
+    used: '"But this procedure, though it may not lead to actual logical error, is plainly artificial'
+    second_reader:
+      verdict: agrees
+      by: Opus 5.6 subagent that saw the source, the quotation and the page, but not the paraphrase
+- id: sep-russell-paradox
+  work: Article "Russell's Paradox", Stanford Encyclopedia of Philosophy
+  url: https://plato.stanford.edu/entries/russell-paradox/
+  copy: rp_new.txt
+  access: direct
+  opened: *id001
+  rights: Short quotations.
+  passages:
+  - place: introduction
+    quote: In a letter to Gottlob Frege, Russell outlined the problem as it affects Frege’s major work Grundgesetze der
+      Arithmetik.
+    says: Says that Russell’s contradiction affects the system of the Grundgesetze.
+    stance: reports
+    used: In a letter Bertrand Russell showed him that the system of this work runs into a contradiction
+    second_reader:
+      verdict: agrees
+      by: Opus 5.6 subagent that saw the source, the quotation and the page, but not the paraphrase
+- id: sep-free-logic
+  work: Article "Free Logic", Stanford Encyclopedia of Philosophy
+  url: https://plato.stanford.edu/entries/logic-free/
+  copy: fl_new.txt
+  access: direct
+  opened: *id001
+  rights: Short quotations.
+  passages:
+  - place: section 5.1
+    quote: The chosen-object theory is due to Frege, the formulation used is due to Carnap (Carnap 1964)
+    says: Ascribes the theory to Frege and the form with one chosen object to Carnap.
+    stance: reports
+    used: 'The *Encyclopedia* credits it to Frege, and says that it follows a formulation by Rudolf Carnap'
+    second_reader:
+      verdict: corrected after the second reader
+      by: Opus 5.6 subagent that saw the source, the quotation and the page, but not the paraphrase
+examples:
+- the number $x$ with $x \cdot 0 = a$
+- the solution of $x \cdot x = -1$ is equal to $0$
+- the positive square root of 2
+- the thing that gives 5 when it is increased by 3
+- 'Division by zero in type theory: a FAQ'

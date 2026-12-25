@@ -2320,6 +2320,7 @@ import Arche.Lessons.Index.Next_n14
 import Arche.Lessons.Index.Next_c4
 import Arche.Lessons.Index.Next_cx
 import Arche.Lessons.Index.Illuminating
+import Arche.Lessons.Descriptions
 import Arche.Lessons.Index.Cert_3
 import Arche.Lessons.Index.CatalogueSmallGroups
 import Arche.Lessons.Index.SecondLane

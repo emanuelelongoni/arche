@@ -1,0 +1,30 @@
+id: logic.descriptions.false-middle.witness
+kind: witness
+cluster: logic-descriptions
+status: draft
+title: The square roots of minus one, and of one
+gist: With no element, or with two, both sentences are false.
+body: |-
+  *The example*
+
+  In $\mathbb Z$ let $F(x)$ be $x\cdot x=-1$ and let $G(x)$ be "$x$ is positive". No integer is $F$, so both sentences are false. Let now $F(x)$ be $x\cdot x=1$. Then $1$ and $-1$ are $F$, so it is not so that exactly one integer is $F$, and again both sentences are false.
+
+  *Where the argument breaks*
+
+  That an element is $G$ or not $G$ is true of every element. But a phrase that fits no element, or two, does not hand one over, and so there is nothing of which the law could be used.
+source:
+  path: docs/proposals/philosophy/README.md
+  original: true
+references: []
+refutes: logic.descriptions.false-middle
+parts:
+- id: the-example
+  title: The example
+- id: where-the-argument-breaks
+  title: Where the argument breaks
+lean:
+  path: lean/Arche/Lessons/Descriptions.lean
+  declaration: Arche.Lessons.Descriptions.false_middle
+  scope: The claim is false; both examples in the integers with every assertion made about them; and on every type
+    both sentences are false for every G if no element is F or if two different ones are. The remark on where the
+    argument breaks is not a formal statement.

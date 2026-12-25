@@ -1,0 +1,71 @@
+# The mathematics that the reading states in its own prose and that no atom holds, with its certificates (R16).
+- id: m1
+  place: '"What yes and no both need": the two ways out'
+  claim: >-
+    Let S and T be sentences with gaps on a set of situations, and P a set of situations that is not the set of all. If P holds in every situation in which S is true
+    and in every situation in which T is true, then S has a gap, or T is not the denial of S. For the sentences "exactly one is king and he is bald" and "exactly
+    one is king and he is not bald" in Russell's reading, both false or true in every situation, P "exactly one is king" holds wherever one of them is true, and they
+    are not denials of each other in a situation without a king. The denial of the first is true there.
+  lean:
+    path: lean/Arche/Developments/ThirtyThreePeople/Claim1.lean
+    declaration: Arche.Developments.ThirtyThreePeople.Claim1.certificate
+    scope: The two ways out are proved for all sentences with gaps S and T and every P that is not everything. For all situations and people, both of Russell's sentences
+      have no gap and are true only where exactly one is king; in a situation without a king both are false, the denial of the first is true, and neither is the denial
+      of the other. That an English sentence is heard in one way or the other is not part of it.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m2
+  place: The problem "Answers and people"
+  claim: >-
+    33 people judge 8 sentences each, so there are 264 answers. If 50 of the answers are of a certain kind, then at least 7 and at most 33 people gave an answer of
+    this kind, and both numbers are possible.
+  lean:
+    path: lean/Arche/Developments/ThirtyThreePeople/Claim2.lean
+    declaration: Arche.Developments.ThirtyThreePeople.Claim2.certificate
+    scope: There are 264 answers, and any set of 50 of them comes from at least 7 and at most 33 people. Both numbers occur, with the examples of the text, and six
+      people give at most 48 answers.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m3
+  place: The problem "If there is one"
+  claim: >-
+    Let A be a sentence without a gap, P the set of the situations in which it is true, and B a sentence that presupposes P. Infectious rule: the whole has the value
+    * if A or B has it, and otherwise the value of the implication. Rule from left to right for "if X, then Y": * if X has the value *, true if X is false, the value
+    of Y if X is true. In a situation in which A is false and B is *, "if A, then B" has the value * by the first rule and is true by the second. If B has the value
+    * only outside P, "if A, then B" has no gap by the second rule. In a situation in which B is *, "if B, then A" has the value * by the second rule.
+  lean:
+    path: lean/Arche/Developments/ThirtyThreePeople/Claim3.lean
+    declaration: Arche.Developments.ThirtyThreePeople.Claim3.certificate
+    scope: Both rules are defined as in the text, and all three statements are proved for every set of situations, every A without a gap and every B that presupposes
+      P. An example meets all the assumptions and has a situation in which A is false.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m4
+  place: '"Three buttons": the percentages of the drawing'
+  claim: >-
+    In each of the four lines (3.1, 19.1, 77.8), (21.3, 33.9, 44.9), (45.6, 28.0, 26.4), (71.8, 9.7, 18.5) the sum of the three numbers differs from 100 by at most
+    0.1. In the first line "false" is more than three quarters. In the second line "can't say" is more than a third and less than 34 percent.
+  lean:
+    path: lean/Arche/Developments/ThirtyThreePeople/Claim4.lean
+    declaration: Arche.Developments.ThirtyThreePeople.Claim4.certificate
+    scope: 'All parts, for the percentages as printed, as rational numbers. Also proved: "can''t say" in the second line is more than a third, in the first line it
+      is between 19 and 20 percent, "true" rises from line to line, and in no line is "can''t say" the most frequent answer. That the numbers are those of the article
+      is not part of it.'
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer

@@ -1,0 +1,28 @@
+id: logic.descriptions.stand-ins
+kind: statement
+cluster: logic-descriptions
+status: draft
+title: What a stand-in changes and what it does not
+gist: With a stand-in every sentence about the F gets a truth value. It is the right one if there is exactly one
+  F. Otherwise it depends on the agreement, unless G holds of everything or of nothing.
+body: |-
+  Let $e$ be a choice of stand-ins on $M$, and let $F$ and $G$ be properties of the elements of $M$.
+
+  (a) If exactly one element is $F$, then $G(e(F))$ is true if and only if "the $F$ is $G$" is true in Russell's reading.
+
+  (b) One of the sentences $G(e(F))$ and $\neg G(e(F))$ is true, and only one, whether an element is $F$ or not.
+
+  (c) If "the $F$ is $G$" is true in Russell's reading, then $G(e(F))$ is true. The converse can fail.
+
+  (d) Suppose that it is not so that exactly one element is $F$, that some element is $G$ and that some element is not. Then there are choices of stand-ins $e_1$ and $e_2$ such that $G(e_1(F))$ is true and $G(e_2(F))$ is false.
+source:
+  path: docs/proposals/philosophy/README.md
+  original: true
+references: []
+requires:
+- atom: logic.descriptions.stand-in
+  capability: state
+  reason: A choice of stand-ins is defined there.
+- atom: logic.descriptions.the
+  capability: state
+  reason: It is compared with the reading that is defined there.

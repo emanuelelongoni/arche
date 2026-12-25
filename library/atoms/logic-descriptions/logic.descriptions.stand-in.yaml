@@ -1,0 +1,22 @@
+id: logic.descriptions.stand-in
+kind: definition
+cluster: logic-descriptions
+status: draft
+title: A stand-in for the missing one
+gist: One may agree on an object for every description, also for those that fit nothing or too much.
+body: |-
+  Let $M$ be a set. *A choice of stand-ins* on $M$ is a map $e$ that gives every property $F$ of elements of $M$ an element $e(F)\in M$, such that this holds: if exactly one element is $F$, then $e(F)$ is this element.
+
+  For the other properties, those that no element has and those that several have, nothing is demanded. There $e(F)$ is called a *stand-in*.
+
+  If $M$ is not empty, there are choices of stand-ins: fix a $d\in M$, and let $e(F)$ be the only element that is $F$, if there is exactly one, and $d$ otherwise.
+
+  *Example.* Division is often treated like this in computer programs for proofs. For rational numbers $a$ and $b$, $a/b$ is to be the rational number $x$ with $x\cdot b=a$. For $b\ne 0$ there is exactly one. For $b=0$ one agrees on a value, for instance $0$.
+source:
+  path: docs/proposals/philosophy/README.md
+  original: true
+references: []
+requires:
+- atom: logic.descriptions.the
+  capability: read
+  reason: 'Exactly one element is F: the phrase is explained there.'

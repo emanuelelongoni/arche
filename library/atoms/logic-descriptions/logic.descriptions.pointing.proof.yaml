@@ -1,0 +1,38 @@
+id: logic.descriptions.pointing.proof
+kind: proof
+cluster: logic-descriptions
+status: draft
+title: Test with the property of being this one
+gist: The property "is equal to a" already shows every difference.
+body: |-
+  *Step 1.* Statement (a) holds. If $a$ is the only element that is $F$, then "exactly one element is $F$ and it is $G$" says that $a$ is $G$.
+
+  *Step 2.* Statement (b) holds. Let $G(x)$ be $x=a$. Then $G(a)$ is true. If $S_G$ were true, exactly one element would be $F$ and it would be equal to $a$. Then $a$ would be the only element that is $F$, which was excluded.
+
+  *Step 3.* Statement (c) holds. Let $b$ be the only element that is $F$, and $b\neq a$. By Step 1, used for $b$, the sentence $S_G$ says that $b$ is $G$. So one needs a property for each choice of truth values at the two different elements $a$ and $b$. Take these four: every element, no element, only $a$, only $b$. $\blacksquare$
+source:
+  path: docs/proposals/philosophy/README.md
+  original: true
+references: []
+proves: logic.descriptions.pointing
+requires:
+- atom: logic.descriptions.the
+  capability: apply
+  reason: What the sentence needs, exactly one element that is F, is used in each step.
+steps:
+- id: s1
+  output: Statement (a) holds.
+  title: The same one
+- id: s2
+  output: Statement (b) holds.
+  title: A property that tells them apart
+- id: s3
+  output: Statement (c) holds.
+  title: Four combinations
+  after:
+  - s1
+lean:
+  path: lean/Arche/Lessons/Descriptions.lean
+  declaration: Arche.Lessons.Descriptions.pointing
+  scope: All of (a), (b) and (c) for every property F on any type and every element a. In (b) the property is the
+    one of the proof, being equal to a.

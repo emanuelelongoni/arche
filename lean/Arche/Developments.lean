@@ -275,6 +275,12 @@ import Arche.Developments.SixteenMatrices.Claim3
 import Arche.Developments.SixteenMatrices.Claim4
 import Arche.Developments.SixteenMatrices.Claim5
 import Arche.Developments.SixteenMatrices.Claim6
+import Arche.Developments.SquareRoots.Claim1
+import Arche.Developments.SquareRoots.Claim2
+import Arche.Developments.SquareRoots.Claim3
+import Arche.Developments.SquareRoots.Claim4
+import Arche.Developments.SquareRoots.Claim5
+import Arche.Developments.SquareRoots.Claim6
 import Arche.Developments.StickAndTable.Claim1
 import Arche.Developments.StickAndTable.Claim2
 import Arche.Developments.StickAndTable.Claim3

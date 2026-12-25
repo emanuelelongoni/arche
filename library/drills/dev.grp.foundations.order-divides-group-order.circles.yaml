@@ -1,0 +1,235 @@
+owner: dev.grp.foundations.order-divides-group-order.circles
+piles:
+- name: cut-into-circles
+  title: How many circles?
+  show: 2
+  place: after the steps on a clock
+  note: '*Length first, then number.* Begin at the identity to see how long its circle is. Then ask whether another circle
+    can be longer or shorter, and count the elements of the group.'
+  items:
+  - id: dev.grp.foundations.order-divides-group-order.circles/count-the-circles
+    marks: {purpose: count-the-circles, capability: apply, about: [grp.foundations.order-divides-group-order], needs: [],
+      world: Z/n, load: 1, belief: The number of circles is the order of the element.}
+    form: numbers
+    question: Let $g$ be an element of a finite group. Draw an arrow from each $x$ to $gx$, or to $g + x$ if the operation
+      is addition. Into how many circles do the arrows cut the group?
+    rows:
+    - the residues modulo $25$ under addition, $g = 10$
+    - the residues modulo $14$ under addition, $g = 6$
+    - the residues $1, 2, 4, 7, 8, 11, 13, 14$ modulo $15$ under multiplication, $g = 4$
+    - a group with $60$ elements, $g$ of order $5$
+    answer:
+    - 5
+    - 2
+    - 4
+    - 12
+    explanation: The number of circles is the number of elements divided by the order of $g$. Modulo $25$ the residue $10$
+      has order $5$, and $25/5 = 5$. Modulo $14$ the residue $6$ has order $7$, and $14/7 = 2$. Modulo $15$ we have $4 \cdot
+      4 = 16 = 1$, so $4$ has order $2$, and $8/2 = 4$. And $60/5 = 12$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/Circles.lean
+      declaration: Arche.Drills.Items.Circles.count_the_circles
+      scope: The four numbers, the last one for every group with 60 elements and every element of order 5 in it. In every
+        finite group all elements lie on circles, each circle has as many elements as the order of g says, and the number
+        of circles is the number of elements divided by this order.
+  - id: dev.grp.foundations.order-divides-group-order.circles/from-the-left-and-from-the-right
+    marks: {purpose: circles-from-both-sides, capability: explain, about: [grp.foundations.order-divides-group-order], needs: [],
+      world: any, load: 2, belief: 'Everything is the same on both sides, or nothing is.'}
+    form: choice
+    many: true
+    question: Let $g$ be an element of a finite group. Draw the circles of $x \mapsto gx$ in one picture and those of $x
+      \mapsto xg$ in another. What holds, whatever the group and $g$ are?
+    options:
+    - All circles in both pictures have the same number of elements.
+    - There are equally many circles in both pictures.
+    - The identity has the same circle in both pictures.
+    - Each element has the same circle in both pictures.
+    notes:
+    - ''
+    - ''
+    - ''
+    - Take a $g$ of order $2$, and an element that does not commute with it.
+    answer:
+    - 0
+    - 1
+    - 2
+    explanation: Let $n$ be the order of $g$. From $g^ix = x$ and from $xg^i = x$ one gets $g^i = e$ by cancelling. So in
+      both pictures all circles have $n$ elements, and there are equally many. The circle of $e$ consists of the powers
+      of $g$ in both. But take the permutations of $1, 2, 3$, and read products from right to left. Let $a$ exchange $1$
+      and $2$ and leave $3$ where it is, and let $c$ send $1$ to $2$, $2$ to $3$ and $3$ to $1$. For $g = a$ the circle
+      of $c$ is $\lbrace c, ac \rbrace$ in one picture and $\lbrace c, ca \rbrace$ in the other, and $ac \neq ca$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/Circles.lean
+      declaration: Arche.Drills.Items.Circles.from_the_left_and_from_the_right
+      scope: In every finite group and for every g the first three statements hold, and the circle of e consists of the
+        powers of g in both pictures. For two permutations of three points an element has different circles in the two pictures,
+        as in the explanation. If g has the square e, an element has the same circle in both exactly when it commutes with
+        g; in general it can have the same circle without commuting.
+- name: arrows-with-tails
+  title: Circles or tails?
+  show: 1
+  place: after the walks with a tail
+  note: '*Look at the ends of the arrows.* From each element one arrow starts. Is there an element where two arrows end,
+    or none? In a finite set this is the only thing that can spoil the circles.'
+  items:
+  - id: dev.grp.foundations.order-divides-group-order.circles/only-circles
+    marks: {purpose: only-circles-or-tails, capability: recognise, about: [grp.foundations.translations-are-bijections],
+      needs: [], world: Z/n, load: 2, belief: Every rule on a finite set gives circles.}
+    form: choice
+    many: true
+    question: Each of these rules sends every residue modulo $10$ to a residue modulo $10$. Draw an arrow from each $x$
+      to its image. In which pictures does every residue lie on a circle? A single point with an arrow to itself counts
+      as a circle.
+    options:
+    - $x \mapsto 3x$
+    - $x \mapsto 4x$
+    - $x \mapsto x + 4$
+    - $x \mapsto x^2$
+    - $x \mapsto 7 - x$
+    notes:
+    - ''
+    - Where do the arrows from $0$ and from $5$ end?
+    - ''
+    - Where do the arrows from $1$ and from $9$ end?
+    - ''
+    answer:
+    - 0
+    - 2
+    - 4
+    explanation: 'If a rule can be undone, exactly one arrow ends at each residue, and then all walks close up. The rule
+      $3x$ is undone by $7x$, since $21 = 1$. The rule $x + 4$ is undone by $x - 4$, and $7 - x$ undoes itself. A residue
+      at which no arrow ends lies on no circle. Now $4x$ is always even, so no arrow of the second rule ends at $1$ or at
+      $5$. And $2$ is no square, so no arrow of the fourth rule ends at $2$. The circles need not be equally long: $3x$
+      leaves $0$ where it is, but $1$ goes to $3$, $9$, $7$ and back.'
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/Circles.lean
+      declaration: Arche.Drills.Items.Circles.only_circles
+      scope: For each of the five rules whether every residue modulo 10 lies on a circle, with the reasons of the explanation.
+        In every finite set all elements lie on circles exactly when one and only one arrow ends at each element.
+- name: large-powers
+  title: Large powers
+  show: 1
+  place: after a remainder without the order
+  note: '*How large is the group?* Which residues have only $1$ as a common positive divisor with the number by which one
+    divides? They form a group. Count them. Then the exponent can be made small, and a short calculation is left.'
+  items:
+  - id: dev.grp.foundations.order-divides-group-order.circles/three-remainders
+    marks: {purpose: large-powers, capability: apply, about: [grp.foundations.order-divides-group-order], needs: [], world: Z/n,
+      load: 2, belief: One may replace the exponent by its remainder on division by the modulus.}
+    form: numbers
+    question: What is the remainder?
+    rows:
+    - $2^{50}$ divided by $11$
+    - $5^{20}$ divided by $14$
+    - $10^{21}$ divided by $13$
+    answer:
+    - 1
+    - 11
+    - 12
+    explanation: Modulo $11$ the residues $1, \dots, 10$ form a group under multiplication, so $2^{10} = 1$ and $2^{50}
+      = (2^{10})^5 = 1$. Modulo $14$ the $6$ residues $1, 3, 5, 9, 11, 13$ form one. So $5^6 = 1$, and $20 = 3 \cdot 6 +
+      2$ gives $5^{20} = 25 = 11$. Modulo $13$ the residues $1, \dots, 12$ form one, so $10^{12} = 1$ and $10^{21} = 10^9$.
+      As $10 = -3$ and $27 = 1$, this is $-(3^3)^3 = -1 = 12$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/Circles.lean
+      declaration: Arche.Drills.Items.Circles.three_remainders
+      scope: The three remainders, the residues that have an inverse in each case and their number, and the steps of the
+        explanation. In every finite group the power of an element with the number of elements as exponent is e.
+- name: two-facts-one-order
+  title: Two facts, one order
+  show: 1
+  place: after the groups of prime order
+  note: '*The order divides both.* The size of the group restricts the order. An equation for the element restricts it too.
+    Put both facts together before you calculate anything.'
+  items:
+  - id: dev.grp.foundations.order-divides-group-order.circles/orders-from-size-and-equation
+    marks: {purpose: order-from-two-facts, capability: apply, about: [grp.foundations.order-divides-group-order], needs: [],
+      world: any, load: 2, belief: The order of an element is only bounded by the size of the group.}
+    form: numbers
+    question: A group with identity $e$ has the number of elements given, and $g \neq e$ is one of them. What is the order
+      of $g$?
+    rows:
+    - $35$ elements, $g^{10} = e$
+    - $17$ elements
+    - $9$ elements, $g^6 = e$
+    - $28$ elements, $g^{49} = e$
+    answer:
+    - 5
+    - 17
+    - 3
+    - 7
+    explanation: The order divides the number of elements, and it divides every $k$ with $g^k = e$. So in the first line
+      it divides $35$ and $10$, and so $5$. In the second line it divides the prime number $17$. In the third line it divides
+      $9$ and $6$, and so $3$. In the last line it divides $28$ and $49$, and so $7$. It is never $1$, since $g \neq e$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/Circles.lean
+      declaration: Arche.Drills.Items.Circles.orders_from_size_and_equation
+      scope: In every group with the given number of elements, every element other than e that satisfies the given equation
+        has the order stated. In each line there are such a group and such an element.
+- name: what-the-size-says
+  title: What the size says
+  show: 2
+  place: after the theorem of Cauchy
+  note: '*Exclude or guarantee?* The size alone excludes every order that does not divide it. It guarantees much less. For
+    each claim try to think of a group in which it fails.'
+  items:
+  - id: dev.grp.foundations.order-divides-group-order.circles/twelve-elements
+    marks: {purpose: what-size-says-of-orders, capability: recognise, about: [grp.foundations.order-divides-group-order,
+        grp.foundations.false-element-of-group-order], needs: [], world: any, load: 2, belief: Every divisor of the size
+        is the order of some element.}
+    form: choice
+    many: true
+    question: Which statements hold in every group with exactly $12$ elements and identity $e$?
+    options:
+    - No element has order $5$.
+    - Some element has order $12$.
+    - $g^{12} = e$ for every element $g$.
+    - Some element has order $4$.
+    - Every element except $e$ has an order greater than $1$.
+    notes:
+    - ''
+    - Think of pairs of residues.
+    - ''
+    - Think of pairs of residues.
+    - ''
+    answer:
+    - 0
+    - 2
+    - 4
+    explanation: Each order divides $12$, so $5$ does not occur, and $g^{12} = e$ for every $g$. Only $e$ has the order
+      $1$. The other two statements fail for the pairs $(x, y)$ of a residue modulo $2$ and a residue modulo $6$, with addition
+      in each place. There $6(x, y) = 0$ for every pair, so every order divides $6$, and neither $12$ nor $4$ occurs.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/Circles.lean
+      declaration: Arche.Drills.Items.Circles.twelve_elements
+      scope: In every group with exactly 12 elements the first, third and fifth statements hold. In the group of pairs of
+        a residue modulo 2 and a residue modulo 6 every order divides 6, so the second and the fourth statement fail there.
+  - id: dev.grp.foundations.order-divides-group-order.circles/smallest-size
+    marks: {purpose: size-from-orders, capability: apply, about: [grp.foundations.order-divides-group-order], needs: [],
+      world: any, load: 2, belief: The size is at least the product of the orders.}
+    form: numbers
+    question: A finite group contains elements of the orders given. What is the least number of elements that it can have?
+    rows:
+    - $4$ and $6$
+    - $5$ and $7$
+    - $8$ and $12$
+    answer:
+    - 12
+    - 35
+    - 24
+    explanation: 'The number of elements is a multiple of both orders, and so of their least common multiple. This number
+      is reached: in the residues modulo $n$ under addition there is an element of order $d$ for each positive divisor $d$
+      of $n$, namely $n/d$.'
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/Circles.lean
+      declaration: Arche.Drills.Items.Circles.smallest_size
+      scope: The three least numbers, among all finite groups with elements of the two orders. For any two positive orders
+        the least number is their least common multiple, and in the residues modulo n under addition n/d has the order d
+        for each positive divisor d of n.

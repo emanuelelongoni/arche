@@ -55,7 +55,7 @@ A vector space whose vectors can also be multiplied. If its dimension is finite,
    - *Afterwards the reader can* give an algebraic extension that is not finite, and say what goes wrong in the attempt to prove that there is none
    - *Needs* [What can one new element satisfy?](#seen-from-below): Algebraic means that the element generates an extension of finite degree.
    - *Needs* [What does a small field see in a larger one?](#seen-from-below): Degrees multiply in a tower.
-   - *Leads to* [How do degrees multiply?](#adjoin): The degree used as an obstruction.
+   - *Leads to* [Does a root of one equation help with another?](#adjoin): The degree used as an obstruction.
    - *Leads to* [Which lengths are out of reach?](#constructible): The first famous use. A length that ruler and compass reach has a power of 2 as its degree.
    - *Leads to* [Why does an operator satisfy its own polynomial?](linear.md#annihilate): An operator satisfies its characteristic polynomial. Here this gives the equation of a number, and the theorem itself is used.
    - *For the writer:* The passage from the finite degree to an infinite extension is where a closure is met: inside a fixed larger field, the elements that are algebraic over the algebraic elements are algebraic, so taking them twice gives nothing new. Name the idea of a closure operator here. Lane w2 defines the word. The picture is the grid of the products $a^ib^j$ with an arrow for multiplication by $a$ to the right and one for $b$ upwards, and with the last column and the last row folded back by the two equations. For $\sqrt2$ and $\sqrt[3]3$ it has six points. The second proof and the matrix need determinants, the adjugate matrix and eigenvalues. The page recalls each in one sentence, and a reader without determinants can leave this part out. Eisenstein's criterion is stated in the refuted claim. Trace and norm are the trace and the determinant of the matrix $M_a$. Lane w8 defines them, and this page should not. The problems are x.fld.extensions.coprime and x.fld.extensions.sum-and-product.
@@ -182,14 +182,73 @@ Degrees, roots and what a drawing can reach.
 
 ### What does it cost to give a polynomial a root?
 
-1. **How do degrees multiply?** 7 atoms.
-   - *Needs, traced:* [When does a family give every vector exactly one name?](linear.md#basis)
-2. **What does one algebraic number generate?** 5 atoms.
-   - *Needs, traced:* [Do its values determine a polynomial?](rings.md#polynomial-choices) · [Can X itself be a product?](rings.md#polynomials) · [How many elements does a basis have?](rings.md#ring-actions)
-3. **When are two ways of adding the roots the same?** 10 atoms.
-   - *Needs, traced:* [What does one algebraic number generate?](#adjoin) · [Do its values determine a polynomial?](rings.md#polynomial-choices)
-4. **Is there a field where nothing is missing?** 5 atoms.
-   - *Needs, traced:* [What does one algebraic number generate?](#adjoin) · [When are two ways of adding the roots the same?](#adjoin) · [In how many forms does choice appear?](logic.md#choice) · [Do its values determine a polynomial?](rings.md#polynomial-choices) · [Do two polynomials share a root, if nobody can find the roots?](rings.md#polynomials) · [Can X itself be a product?](rings.md#polynomials) · [Why does one generator for every ideal make factorisation unique?](rings.md#unique-factorisation)
+A price is a degree. All roots of one polynomial of degree $n$ together cost at most $n!$, and less if the roots satisfy equations among themselves. All roots of all real polynomials cost $2$, because one square root of $-1$ is enough. Over the rational numbers no finite price buys everything, but one round is enough: an algebraic extension with one root of each rational polynomial already contains every root of every polynomial over itself.
+
+*What belongs here.* A reading belongs if it asks what one purchase of a root gives besides this root: for another polynomial, for the other roots, for all polynomials. How one root is made is known from the inquiry on imposed equations. Which numbers ruler and compass reach, when one element generates everything, and the group of an equation are inquiries of their own.
+
+1. **Does a root of one equation help with another?** 1 atoms.
+   - *Answer:* Not if the degrees of the two irreducible polynomials have no common divisor. Then each stays irreducible when a root of the other is adjoined. If there is help, it is mutual in one precise sense: each polynomial falls into the same number of pieces over the field of the other, and the degrees of matching pieces have the ratio of the two degrees.
+   - *Opening:* The polynomial $X^6+108$ does not factor over the rational numbers. Now allow one more number, $c$ with $c^3=2$. At once it is a product of three quadratic polynomials, $$(X^2+3c^2)(X^2+3cX+3c^2)(X^2-3cX+3c^2) .$$ Multiply out and use $27c^6=108$. Who would have looked for this? Try the opposite question. Give the rational numbers one root of $X^6+108$. How many cube roots of $2$ do they have now?
+   - *Afterwards the reader can* prove without calculation that a polynomial stays irreducible over a larger field
+   - *Afterwards the reader can* list the degrees into which a polynomial can fall when a root of another one is adjoined
+   - *Afterwards the reader can* replace a difficult factorisation by an easy one with the roles exchanged
+   - *Needs* [What can one new element satisfy?](#seen-from-below): The minimal polynomial, and the field of a root as a quotient of the polynomials.
+   - *Needs* [Why does the sum of two roots satisfy an equation too?](#seen-from-below): The degree of an element divides the degree of the extension.
+   - *Needs* [How does one adjoin a root?](rings.md#kill): A quotient by several equations may be formed in any order.
+   - *Needs* [What is the value of a ring element at a point?](rings.md#ideal-points): Maximal ideals and the fields that belong to them.
+   - *Helped by* [What does an extension look like from inside itself?](#symmetric-extension): The same ring appears there as a tensor product of two fields.
+   - *Helped by* [What do many coprime ideals give?](rings.md#split-ring): Different irreducible factors give different pieces of a ring.
+   - *Leads to* [What do all the roots cost together?](#adjoin): One root of $X^6+108$ brings all roots of $X^3-2$. What do all roots of one polynomial cost together?
+   - *Leads to* [In how many ways can an element of a double coset be written?](groups.md#index): If the roots are separable, take the group of a field that contains them all. The pieces of $f$ over $K(b)$ and those of $g$ over $K(a)$ are both the double cosets of two subgroups. The correspondence of Galois carries this across as a theorem, and the exponents, which are all $1$ then, are not seen by it.
+   - *For the writer:* The wrong turn is to read mutual as "if $c$ comes from $a$, then $a$ comes from $c$". It breaks at the degrees, $6$ inside $3$. What agrees is the number of pieces, $1+1+1$ and $2+2+2$. A second one is that a common divisor of the degrees already means help. $X^2-2$ and $X^2-3$ refute it. The proof that teaches most is the first three steps of the reciprocity: one ring, read twice, in which nobody says how the two roots are related. Do it for the opening, then in general. The exponents can be folded away, since they are $1$ in characteristic $0$. The picture is a table with six rows for the roots of the sextic and three columns for those of the cubic. Two cells have the same colour if the two pairs satisfy the same rational equations. There are three colours, each once in every row and twice in every column. Close with x.fld.adjoin.easy-side, whose first part is the best use of the theorem.
+2. **What do all the roots cost together?** 3 atoms.
+   - *Answer:* In a ring the calculation $n(n-1)\cdots1=n!$ is right for every polynomial. It stops being right when one insists on a field, because then equations between the roots may hold that nobody asked for. A splitting field is what is left when a largest possible set of such equations has been accepted. All these sets differ only in the numbering of the roots. So the splitting field is unique up to isomorphism, and its degree says how many numberings obey the same equations.
+   - *Opening:* Let $x=1.68250\ldots$ be the largest root of $X^5+X^4-4X^3-3X^2+3X+1$. Square it and subtract $2$. You get $0.83083$. Do it again: $-1.30972$, then $-0.28463$, then $-1.91899$, and then $1.68250$ once more. These are all five roots. Buy one, and four are free. For $X^5-2$ the five roots cost $20$. The first root costs $5$ each time. What decides about the rest?
+   - *Afterwards the reader can* find the degree of a splitting field in simple cases, and give an equation that explains a discount
+   - *Afterwards the reader can* describe the ring of all roots of a polynomial by a basis
+   - *Afterwards the reader can* prove that two splitting fields are isomorphic, without extending maps step by step
+   - *Needs* [Does a root of one equation help with another?](#adjoin): A root of one polynomial can bring several roots of another.
+   - *Needs* [Why is there no preferred square root of minus one?](#places-for-a-field): What a splitting field is, and that it need not be isomorphic to another one in only one way.
+   - *Needs* [In how many ways does a field embed?](#places-for-a-field): An extension has at most as many embeddings as its degree.
+   - *Needs* [How does one adjoin a root?](rings.md#kill): Division with remainder by a monic polynomial works over every commutative ring, so the quotient has the powers below the degree as a basis.
+   - *Needs* [What do many coprime ideals give?](rings.md#split-ring): The quotient by an intersection of different maximal ideals is a product of fields.
+   - *Needs* [What does an extension look like from inside itself?](#symmetric-extension): The tensor product of two fields is a ring that contains both.
+   - *Helped by* [What does a product know of its factors?](categories.md#uniqueness): Two objects with the same maps out of them are the same.
+   - *Leads to* [What does the cubic show?](#group-of-equation): The permutations that keep one maximal ideal of the ring of all roots are the group of the equation. For different roots this follows from the theorem here.
+   - *Leads to* [Which polynomials survive every permutation?](rings.md#invariants): Take letters for the coefficients. Then the ring of all roots is the ring of polynomials in the roots, and the theorem says that the $n!$ products are a basis of it over the polynomials in the coefficients. This is a case of the theorem itself.
+   - *Leads to* [Why does one square root pay for all real equations?](#adjoin): Roots exist somewhere, before one knows where. This is used to find those of real polynomials.
+   - *For the writer:* The wrong turn is the calculation $n$, then $n-1$, and so on. It breaks at the second root, because the quotient by $X-x$ may have roots in $K(x)$ already. The repair is the surprise of the page. Do not insist on a field, and it is right. Show first that a splitting field exists (ring.splitting.one). Earlier pages took this for granted. Then the refuted claim, the ring with its basis, and the uniqueness. The proof that teaches most is that of uniqueness. Two candidates lie in one field, and there a polynomial has one list of roots. Contrast this with $X^2-1=(X-1)(X+1)=(X-3)(X+3)$ modulo $8$ (ring.splitting.false-lists). The counting in part (c) may be a last section. It uses that an extension has at most as many automorphisms as its degree, and gives equality as a present. The picture is six dots for the numberings of three roots. For $X^3-2$ they form one island and for $X^3-3X+1$ two islands of three. The price $20$ of $X^5-2$ is part (a) of the closing problem x.fld.adjoin.prices. The remark that the five roots are $2\cos\frac{2\pi k}{11}$, and that the rule doubles the angle, comes after the reader has wondered.
+3. **Why does one square root pay for all real equations?** 2 atoms.
+   - *Answer:* Real polynomials of odd degree have a real root, and complex numbers have complex square roots. Nothing else about the numbers is needed. If the degree is even, one asks for the sum and the product of two roots first. They satisfy real equations whose degree contains the factor $2$ one time less. So after finitely many steps the degree is odd. The roots may be used in the calculation before one knows where they are.
+   - *Opening:* The polynomial $X^4+X+1$ has no real root. Suppose that it has four roots somewhere, and nobody tells you where. Then the sum $y$ of two of them satisfies $y^6-4y^2-1=0$. This equation does have a real solution, about $1.4543$. So two roots that nobody has ever seen could have a real sum that you know. Is this enough to catch them?
+   - *Afterwards the reader can* factor a real polynomial of degree four into real quadratic ones
+   - *Afterwards the reader can* say which two facts about real and complex numbers the theorem needs, and why they fail for the rational numbers
+   - *Afterwards the reader can* use roots in a proof before one knows where they lie
+   - *Needs* [What do all the roots cost together?](#adjoin): Every polynomial has all its roots in some extension.
+   - *Needs* [When are there as many symmetries as the degree?](#symmetric-extension): In a splitting field in characteristic $0$ an element that no automorphism moves lies in the small field.
+   - *Needs* [Why is no value skipped?](analysis.md#continuity): A real polynomial of odd degree changes its sign, so it has a real root.
+   - *Helped by* [Which expressions survive when the roots are permuted?](#group-of-equation): That a symmetric expression in the roots has its value in the small field can also be shown by a calculation with letters.
+   - *Leads to* [Which lines does a map keep?](linear.md#invariant): Every operator on a complex vector space of finite dimension greater than $0$ has an eigenvector. This is the theorem of this page, applied to the characteristic polynomial.
+   - *Leads to* [What is special about the real numbers among all fields?](#ordered): The same proof works in every ordered field in which positive elements have square roots and polynomials of odd degree have roots. There the group of the equation does the work of the sums of roots.
+   - *Leads to* [Is there a field where nothing is missing?](#adjoin): Over the rational numbers no finite price is enough. Is there a field at all in which nothing is missing?
+   - *For the writer:* The wrong turn is that a real sum of two roots is enough. The two roots solve $X^2-sX+p=0$, but $p$ need not be real or complex so far. The numbers $1+i$ and $-1-i$ are roots of $X^4+4$ with the real sum $0$ and the product $-2i$. The repair is to ask for $x_j+x_k+t\,x_jx_k$ with many integers $t$. There are finitely many pairs, so one pair serves two values of $t$, and then sum and product are both complex. Do degree $4$ first, with the example, then the descent from $2^mu$ to $2^{m-1}u(d-1)$. The proof that teaches most is this descent. The picture is a staircase with the degrees $4$, $6$, $15$, which contain the factor $2$ twice, once and not at all. Beside it stand the four roots of the opening in the plane, with the midpoints of the six pairs, two of which lie on the real line away from $0$. Tell in two lines that Gauss objected in 1799 to proofs which calculated with roots whose existence nobody had shown, and that the page before answers him. The last section is the contrast with the rational numbers, fld.adjoin.never-finite. Close with x.fld.adjoin.real-factors.
+4. **Is there a field where nothing is missing?** 3 atoms.
+   - *Answer:* Every field $K$ lies in one, and to make it one round is enough. If an algebraic extension contains one root of each nonconstant polynomial over $K$, then all polynomials over the extension fall into factors of degree $1$. Any two such fields are isomorphic over $K$, but in general no isomorphism is preferred.
+   - *Opening:* Give the rational numbers a root of every rational polynomial, one root for each, all at once. Now there are new numbers and with them new equations, such as $X^2=\sqrt2$ or $X^5-\sqrt2X+\sqrt[3]3=0$. Must one start again, and then again? For the first one there is no need: $(X^2-\sqrt2)(X^2+\sqrt2)=X^4-2$, so its roots are roots of a rational polynomial. But of that polynomial you were given only one root, and perhaps it is a root of the other factor. Are the other roots there too?
+   - *Afterwards the reader can* decide whether an extension is an algebraic closure by looking at polynomials over the small field only
+   - *Afterwards the reader can* find a rational polynomial of which a given polynomial with algebraic coefficients is a factor
+   - *Afterwards the reader can* say where a choice is used in the construction, and avoid it for a countable field
+   - *Needs* [Does a root of one equation help with another?](#adjoin): A root of $X^6+108$ brings all cube roots of $2$.
+   - *Needs* [What do all the roots cost together?](#adjoin): Splitting fields, and two fields inside a quotient of their tensor product.
+   - *Needs* [Why does the sum of two roots satisfy an equation too?](#seen-from-below): What is algebraic over algebraic elements is algebraic.
+   - *Needs* [Why is there no preferred square root of minus one?](#places-for-a-field): Embeddings extend to a splitting field.
+   - *Needs* [Can a space be found again in its ring of functions?](rings.md#ideal-points): Every proper ideal lies in a maximal one.
+   - *Needs* [How much must two subspaces share?](linear.md#dimension): Subspaces, and what they have in common.
+   - *Helped by* [Why are the units modulo a prime cyclic?](groups.md#cyclic): The nonzero elements of a finite field are the powers of one of them. Only the case of finite fields uses it.
+   - *Leads to* [What is compactness, and what does it build?](logic.md#compactness): That finitely many of the equations can be satisfied, and so all of them at once, is the pattern of the compactness theorem of logic. The theorem gives such a field directly.
+   - *Leads to* [What do all algebraically closed fields have in common?](#transcendence): An algebraic closure is unique. What can differ between two algebraically closed fields that are not closures of the same field?
+   - *Leads to* [Why is a topology needed?](#infinite-galois): The automorphisms of such a field over the small one are infinitely many in general. What is left of the finite theory?
+   - *For the writer:* The wrong turn is a good observation with a false conclusion. The field $\mathbb Q(\sqrt[3]2)$ has one root of $X^3-2$ and not the others, so one root each seems too little. It breaks at the word each: the root of $X^6+108$ is among the gifts too. For a general proof one would like a number $\theta$ that generates the whole splitting field $L$. If the reader has met such numbers, one line is enough. The proof here does without. Every element of $L$ is sent into $E$ by some embedding, there are finitely many embeddings, and so finitely many subspaces fill $L$. Then one of them is $L$. This is the proof that teaches most, and lin.dimension.union is shown for it. The picture is a plane covered by finitely many lines through $0$, which is impossible, so that one of the lines must have been the whole plane. A second wrong turn is to take the union of all algebraic extensions. They do not lie in one set, nor in one field. The ring with one letter for each polynomial is the repair. The uniqueness repeats the proof of the page on all roots, with all polynomials in the place of one. Say this. Close with x.fld.adjoin.towards-closure. The names Gilmer and Isaacs belong to the theorem on one root each, but no source has been checked, so leave them out or check them.
 
 <a id="constructible"></a>
 
@@ -281,7 +340,7 @@ Where one automorphism generates everything, and what continuity adds.
 ### Which finite fields are there, and how do they sit inside one another?
 
 1. **Why is there one field for every prime power?** 7 atoms.
-   - *Needs, traced:* [How do degrees multiply?](#adjoin) · [What does the number one know about addition?](rings.md#first-rings) · [What does a finite ring know by counting?](rings.md#first-rings) · [Why does the order of an element divide the order of a finite group?](groups.md#order-of-element)
+   - *Needs, traced:* [Does a root of one equation help with another?](#adjoin) · [What does the number one know about addition?](rings.md#first-rings) · [What does a finite ring know by counting?](rings.md#first-rings) · [Why does the order of an element divide the order of a finite group?](groups.md#order-of-element)
 2. **Which contains which?** 5 atoms.
    - *Needs, traced:* [Why is there one field for every prime power?](#finite-fields)
 3. **What do the orbits of Frobenius count?** 3 atoms.
@@ -315,7 +374,7 @@ Free parameters, orders, valuations.
 3. **Is every field between $k$ and $k(t)$ again a field of rational functions?** 2 atoms.
    - *Needs, traced:* [Can fractions help to factor an integer polynomial?](rings.md#polynomials) · [What does a small field see in a larger one?](#seen-from-below)
 4. **What do derivations see?** 2 atoms.
-   - *Needs, traced:* [When are two ways of adding the roots the same?](#adjoin) · [In how many ways does a field embed?](#places-for-a-field) · [What does a small field see in a larger one?](#seen-from-below) · [What is algebraic independence?](#transcendence)
+   - *Needs, traced:* [What do all the roots cost together?](#adjoin) · [In how many ways does a field embed?](#places-for-a-field) · [What does a small field see in a larger one?](#seen-from-below) · [What is algebraic independence?](#transcendence)
 5. **Which integrals have no formula?** *(tangent)* 3 atoms.
    - *Needs, traced:* [When are there as many symmetries as the degree?](#symmetric-extension)
 
@@ -328,7 +387,7 @@ Free parameters, orders, valuations.
 2. **What is special about the real numbers among all fields?** 3 atoms.
    - *Needs, traced:* [Is there a field where nothing is missing?](#adjoin) · [In how many forms does choice appear?](logic.md#choice) · [Which polynomials survive every permutation?](rings.md#invariants) · [What is missing between the fractions, and how is it added?](logic.md#numbers) · [What prevents an order?](#ordered) · [Which statements about real numbers can be decided?](logic.md#real-algebra) · [When is one element enough to generate an extension?](#separable)
 3. **When is a function that is never negative a sum of squares?** 3 atoms.
-   - *Needs, traced:* [Is there a field where nothing is missing?](#adjoin) · [In how many forms does choice appear?](logic.md#choice) · [What can be defined with addition, multiplication and order?](logic.md#definable) · [What prevents an order?](#ordered) · [What is special about the real numbers among all fields?](#ordered)
+   - *Needs, traced:* [Why does one square root pay for all real equations?](#adjoin) · [In how many forms does choice appear?](logic.md#choice) · [What can be defined with addition, multiplication and order?](logic.md#definable) · [What prevents an order?](#ordered) · [What is special about the real numbers among all fields?](#ordered)
 
 ## Division algebras
 

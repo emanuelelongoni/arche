@@ -1,0 +1,28 @@
+id: fld.adjoin.never-finite.proof
+kind: proof
+cluster: fld-adjoin
+status: draft
+title: A root of too high a degree
+gist: The polynomial that is x to the nth minus 2 is irreducible for every n, and its roots have degree n.
+body: |-
+  *The argument*
+
+  Let $n>[E:\mathbb Q]$. The polynomial $X^n-2$ is irreducible over $\mathbb Q$ by Eisenstein's criterion for the prime number $2$. If it had a root $\alpha$ in $E$, then $\mathbb Q(\alpha)$ would be a subspace of $E$ of dimension $n>[E:\mathbb Q]$ by [[fld.extensions.one-element]]. This is impossible. $\blacksquare$
+
+  *Remarks*
+
+  The same proof works for every field $K$ over which there are irreducible polynomials of arbitrarily large degree, for example for every finite field.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: fld.adjoin.never-finite
+requires:
+- atom: fld.extensions.one-element
+  capability: apply
+  reason: A root of an irreducible polynomial of degree n generates a field of degree n.
+parts:
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks

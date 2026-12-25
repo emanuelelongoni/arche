@@ -1,0 +1,27 @@
+id: x.fld.adjoin.towards-closure
+kind: problem
+cluster: fld-adjoin
+status: draft
+title: What one round contains
+gist: Polynomials with algebraic coefficients are traced back to rational ones, a hypothesis is tested, and a closure
+  of a countable field is built without a maximal ideal.
+body: |-
+  (a) Find a nonconstant polynomial with rational coefficients that is divisible by $X^2-\sqrt2X+1$.
+
+  (b) Let $C$ be an algebraic closure of $\mathbb Q$ and let $E=C(t)$ be the field of rational functions over $C$. Show that every nonconstant polynomial over $\mathbb Q$ has a root in $E$, and that $E$ is not algebraically closed. Why is this no contradiction?
+
+  (c) Let $K$ be a countable field, and let $f_1,f_2,\dots$ be a list of all nonconstant polynomials over $K$. Let $K_0=K$, and let $K_n$ be the field generated over $K_{n-1}$ by one root of $f_n$. Show that the union of all $K_n$ is an algebraic closure of $K$.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: fld.adjoin.one-root-each
+  capability: apply
+  reason: One root of each polynomial over the small field is enough.
+exercises:
+- atom: fld.adjoin.one-root-each
+  capability: apply
+cue: hinted
+difficulty:
+- idea

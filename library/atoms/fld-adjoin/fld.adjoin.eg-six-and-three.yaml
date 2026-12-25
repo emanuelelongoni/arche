@@ -1,0 +1,58 @@
+id: fld.adjoin.eg-six-and-three
+kind: example
+cluster: fld-adjoin
+status: draft
+title: Three pieces there, three pieces here
+gist: The sextic that is x to the sixth plus 108 becomes a product of three quadratics once a cube root of 2 is
+  present, because its own root brings all three cube roots of 2.
+body: |-
+  *Two polynomials*
+
+  Let $f=X^6+108$ and $g=X^3-2$ over $\mathbb Q$. Let $c$ be a root of $g$ in $\mathbb C$, let $s$ be a complex number with $s^2=-3$, and put $a=cs$. Then
+  $$a^3=2\cdot s^3=-6s,\qquad a^4=c^4s^4=18c,\qquad a^6=-108 .$$
+
+  *The sextic is irreducible*
+
+  The polynomial $X^3-2$ has no rational root, so $\mathbb Q(c)$ has degree $3$. The number $s$ is not in $\mathbb Q(c)$, because its degree $2$ does not divide $3$. So $\mathbb Q(c,s)$ has degree $6$. The two equations for $a^3$ and $a^4$ show that $s$ and $c$ lie in $\mathbb Q(a)$. Hence $\mathbb Q(a)=\mathbb Q(c,s)$ has degree $6$, and $f$ is the minimal polynomial of $a$.
+
+  *The cubic over the field of the sextic*
+
+  The field $\mathbb Q(a)$ contains $\omega=\frac{-1+s}2$, a root of $X^2+X+1$. So it contains the three roots $c,\omega c,\omega^2c$ of $g$. In terms of $a$ they are
+  $$\frac{a^4}{18},\qquad-\frac{a^4}{36}+\frac a2,\qquad-\frac{a^4}{36}-\frac a2 .$$
+  So $g$ has three factors of degree $1$ over $\mathbb Q(a)$.
+
+  *The sextic over the field of the cubic*
+
+  By [[fld.adjoin.reciprocity]] $f$ has three factors over $\mathbb Q(c)$, each of degree $6\cdot1/3=2$. They are
+  $$X^6+108=(X^2+3c^2)(X^2+3cX+3c^2)(X^2-3cX+3c^2) .$$
+  The product of the last two is $X^4-3c^2X^2+9c^4$. Multiplied by $X^2+3c^2$ this is $X^6+27c^6=X^6+108$.
+
+  *Each polynomial over its own field*
+
+  For $f=g=X^3-2$ the theorem compares a polynomial with itself. Over $\mathbb Q(c)$ the factors have the degrees $1$ and $2$, on both sides.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: fld.adjoin.reciprocity
+  capability: apply
+  reason: The number of factors on one side gives the number on the other side.
+- atom: fld.extensions.product-basis
+  capability: apply
+  reason: Degrees multiply along a tower.
+relations:
+- relation: illuminates
+  target: fld.adjoin.reciprocity
+  reason: Both factorisations are written out, and the degrees of the pieces have the ratio two to one.
+parts:
+- id: two-polynomials
+  title: Two polynomials
+- id: the-sextic-is-irreducible
+  title: The sextic is irreducible
+- id: the-cubic-over-the-field-of-the-sextic
+  title: The cubic over the field of the sextic
+- id: the-sextic-over-the-field-of-the-cubic
+  title: The sextic over the field of the cubic
+- id: each-polynomial-over-its-own-field
+  title: Each polynomial over its own field

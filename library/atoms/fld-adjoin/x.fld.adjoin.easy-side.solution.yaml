@@ -1,0 +1,50 @@
+id: x.fld.adjoin.easy-side.solution
+kind: solution
+cluster: fld-adjoin
+status: draft
+title: Quadratic equations decide
+gist: A quadratic polynomial over a real field without real roots is easy to judge, and the number of its factors
+  is that of the difficult polynomial.
+body: |-
+  *The answer*
+
+  (a) See the first step. (b) One factor of degree $6$, or two factors of degree $3$, or the square of one factor of degree $3$. (c) Two factors of degree $2$.
+
+  *The argument*
+
+  *Step 1.* An irreducible $f$ with a real root $a$ stays irreducible over $\mathbb Q(\sqrt{-d})$ for every positive rational $d$. Let $g=X^2+d$. It has no real root, so it is irreducible over $\mathbb Q$. The field $\mathbb Q(a)$ lies in $\mathbb R$, so $g$ is irreducible over $\mathbb Q(a)$ too. It has one factor there, with exponent $1$. By [[fld.adjoin.reciprocity]] $f$ has one factor over $\mathbb Q(\sqrt{-d})$, with exponent $1$.
+
+  *Step 2.* In (b) every factor has a degree divisible by $3$. Here $n=6$ and $m=4$, so $\frac n{\gcd(m,n)}=3$. The degrees, counted with exponents, have the sum $6$. This leaves $6$, $3+3$ with two different factors, and the square of a factor of degree $3$.
+
+  *Step 3.* In (c) there are two factors of degree $2$. The field $\mathbb Q(\sqrt2+\sqrt3)$ contains $\sqrt2$: its degree is $4$, and it lies in $\mathbb Q(\sqrt2,\sqrt3)$, which has degree at most $4$. So $g=X^2-2$ has two factors of degree $1$ over it. By [[fld.adjoin.reciprocity]] $f$ has two factors over $\mathbb Q(\sqrt2)$, and their degrees are $4\cdot1/2=2$. $\blacksquare$
+
+  *Remarks*
+
+  The factors in (c) are $X^2-2\sqrt2X-1$ and $X^2+2\sqrt2X-1$.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+solves: x.fld.adjoin.easy-side
+requires:
+- atom: fld.adjoin.reciprocity
+  capability: apply
+  reason: The numbers of factors agree on both sides, and the degrees are proportional.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: An irreducible $f$ with a real root $a$ stays irreducible over $\mathbb Q(\sqrt{-d})$ for every positive
+    rational $d$.
+  title: A real root and a negative square root
+- id: s2
+  output: In (b) every factor has a degree divisible by $3$.
+  title: Degree six and degree four
+- id: s3
+  output: In (c) there are two factors of degree $2$.
+  title: The biquadratic polynomial

@@ -664,7 +664,7 @@ One rarely has to find the factors. A factor is a choice of roots that belong to
    - *Needs* [What does a linear map do to every volume?](linear.md#determinant): The determinant of a product is the product of the determinants.
    - *Helped by* [What if a prime divides almost all coefficients?](#polynomials): Many cases follow from the drawing alone.
    - *Leads to* [Which extensions are made of $n$th roots?](fields.md#kummer): Which fields come from adjoining an $n$th root?
-   - *Leads to* [How do degrees multiply?](fields.md#adjoin): The table of the products of powers at the end of the proof is a general rule about degrees.
+   - *Leads to* [Does a root of one equation help with another?](fields.md#adjoin): The table of the products of powers at the end of the proof is a general rule about degrees.
    - *For the writer:* The exponent $4$ is settled by the first page, and so is the wrong turn "check that $a$ is not a power". So begin with $X^9-2$ and take the root in two steps, $\beta^3=2$ and then $\alpha^3=\beta$. The new wrong turn is "if $a$ is no power, its root is none in the larger field". But $2i=(1+i)^2$, with $a=-4$. If the square root $\beta$ of $a$ is a square $(x+y\beta)^2$, then $a=-4x^4$, and so $-4$ is found and not guessed. For odd primes the determinant of the multiplication by $\beta$ decides. Say early that the theorem has to be proved for all fields at once, because the proof changes the field. This is the hardest page of the inquiry. The problem x.ring.factoring.sixty-four belongs here, and also the question why $\sqrt[3]4$ is a square in the field that it generates.
 8. **Do two polynomials share a root, if nobody can find the roots?** 6 atoms.
    - *Answer:* Division with remainder tells. It finds the greatest common divisor with the given coefficients, and this does not change in any larger field. For two polynomials with whole coefficients one number, the resultant, says modulo which primes they meet, apart from the primes that divide a leading coefficient.
@@ -1188,7 +1188,7 @@ Existence theorems turned into procedures.
 ### How are the real roots of a polynomial counted?
 
 1. **What do signs of coefficients show?** 4 atoms.
-   - *Needs, traced:* [Is there a field where nothing is missing?](fields.md#adjoin)
+   - *Needs, traced:* [Why does one square root pay for all real equations?](fields.md#adjoin)
 2. **Where do the roots of the derivative lie?** 1 atoms.
 3. **Why is Fermat's equation easy for polynomials?** *(tangent)* 2 atoms.
 

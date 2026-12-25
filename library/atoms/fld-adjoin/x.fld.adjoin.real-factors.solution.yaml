@@ -1,0 +1,44 @@
+id: x.fld.adjoin.real-factors.solution
+kind: solution
+cluster: fld-adjoin
+status: draft
+title: A cubic equation with the root 4
+gist: The square of the sum of two roots satisfies a cubic equation, here with the root 4.
+body: |-
+  *The answer*
+
+  (a) $(X^2+2X+2)(X^2-2X+3)$. (b) See the second step. (c) Odd degree does not give a root, as $X^3-2$ shows, and not every element of $\mathbb Q(i)$ is a square there, for example $2$.
+
+  *The argument*
+
+  *Step 1.* The polynomial $X^4+X^2+2X+6$ is $(X^2+2X+2)(X^2-2X+3)$. To find this, put it equal to $(X^2-yX+u)(X^2+yX+v)$. Then $u+v=1+y^2$, $y(u-v)=2$ and $uv=6$. So $24=(1+y^2)^2-\frac4{y^2}$, and $z=y^2$ satisfies
+  $$z^3+2z^2-23z-4=0 .$$
+  The number $z=4$ is a solution, since $64+32-92-4=0$. With $y=-2$ we get $u+v=5$ and $u-v=-1$, so $u=2$ and $v=3$.
+
+  *Step 2.* Every irreducible polynomial $f$ over $\mathbb R$ has degree $1$ or $2$. By [[ana.complex.fundamental-algebra]] $f$ has a root $z\in\mathbb C$. If $z$ is real, then $X-z$ divides $f$. Otherwise $\bar z\ne z$ is a root too, and the real polynomial $(X-z)(X-\bar z)$ divides $f$. In both cases $f$ is a constant multiple of this divisor.
+
+  *Step 3.* For $\mathbb Q$ and $\mathbb Q(i)$ both facts are false. The polynomial $X^3-2$ has odd degree and no rational root. A square root of $2$ in $\mathbb Q(i)$ would generate a field of degree $2$ over $\mathbb Q$, so it would generate $\mathbb Q(i)$. But $(a+bi)^2=2$ with rational $a$ and $b$ gives $ab=0$ and $a^2-b^2=2$. Then $a^2=2$ or $-b^2=2$, and neither has a rational solution. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+solves: x.fld.adjoin.real-factors
+requires:
+- atom: ana.complex.fundamental-algebra
+  capability: apply
+  reason: Every nonconstant polynomial has a complex root.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The polynomial $X^4+X^2+2X+6$ is $(X^2+2X+2)(X^2-2X+3)$.
+  title: The quartic
+- id: s2
+  output: Every irreducible polynomial $f$ over $\mathbb R$ has degree $1$ or $2$.
+  title: Irreducible real polynomials
+- id: s3
+  output: For $\mathbb Q$ and $\mathbb Q(i)$ both facts are false.
+  title: The rational numbers

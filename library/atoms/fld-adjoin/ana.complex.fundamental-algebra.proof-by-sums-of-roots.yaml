@@ -1,0 +1,64 @@
+id: ana.complex.fundamental-algebra.proof-by-sums-of-roots
+kind: proof
+cluster: fld-adjoin
+status: draft
+title: Sums and products of roots that nobody has seen
+gist: The roots exist in some splitting field, and an equation for sums and products of pairs of them has a degree
+  with one factor 2 less, until the degree is odd.
+body: |-
+  *The idea*
+
+  A polynomial of degree $d$ has $\frac{d(d-1)}2$ pairs of roots. If $d$ is even, this number contains the factor $2$ one time less than $d$ does. So one asks for the sum of two roots before one asks for a root. The argument goes back to Laplace.
+
+  *The argument*
+
+  *Step 1.* Every polynomial of degree $2$ over $\mathbb C$ is a product of two factors of degree $1$ over $\mathbb C$. The formula for its roots needs only a square root, and $re^{i\varphi}$ with $r\ge0$ has the square root $\sqrt r\,e^{i\varphi/2}$.
+
+  *Step 2.* Every polynomial $f$ of degree $d\ge1$ with real coefficients has a root in $\mathbb C$. We may assume that $f$ is monic. Write $d=2^mu$ with $u$ odd, and use induction on $m$. For $m=0$ there is a real root by [[ana.cont.odd-degree]]. Let $m\ge1$. Let $L$ be a splitting field of $(X^2+1)f$ over $\mathbb R$, which exists by [[ring.splitting.one]]. It contains a copy of $\mathbb C=\mathbb R(i)$, and we write $\mathbb C\subseteq L$. Let $x_1,\dots,x_d$ be the roots of $f$ in $L$, each as often as it occurs. For an integer $t$ put
+  $$g_t=\prod_{j<k}\bigl(X-(x_j+x_k+t\,x_jx_k)\bigr) .$$
+  An automorphism of $L$ over $\mathbb R$ permutes the list $x_1,\dots,x_d$. So it permutes the factors of $g_t$, and it fixes the coefficients of $g_t$. The extension $L/\mathbb R$ is normal, and it is separable because the characteristic is $0$. So the coefficients of $g_t$ are real by [[fld.symmetry.torsor]].
+
+  The degree of $g_t$ is $\frac{d(d-1)}2=2^{m-1}u(d-1)$, and $u(d-1)$ is odd. By induction $g_t$ has a root in $\mathbb C$. So for each $t$ there is a pair $j<k$ with $x_j+x_k+t\,x_jx_k\in\mathbb C$. There are infinitely many $t$ and finitely many pairs. So one pair serves two different integers $t$ and $t'$. The difference is $(t-t')x_jx_k$, so $x_jx_k\in\mathbb C$, and then $x_j+x_k\in\mathbb C$. So $x_j$ is a root of $X^2-(x_j+x_k)X+x_jx_k$, a polynomial over $\mathbb C$. By the first step $x_j\in\mathbb C$.
+
+  *Step 3.* Every polynomial $p$ of degree at least $1$ over $\mathbb C$ has a root in $\mathbb C$. Let $\bar p$ be the polynomial with the conjugate coefficients. The polynomial $p\bar p$ is equal to its conjugate, so it has real coefficients. By the second step it has a root $z\in\mathbb C$. If $p(z)\ne0$, then $\bar p(z)=0$, and so $p(\bar z)=\overline{\bar p(z)}=0$. $\blacksquare$
+
+  *Remarks*
+
+  The sums $x_j+x_k$ alone are not enough. The numbers $1+i$ and $-1-i$ are roots of $X^4+4$. Their sum $0$ is real, and their product $-2i$ is not. Of the real numbers only two facts are used: a polynomial of odd degree has a root, and a positive number has a square root, which is behind the first step.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: ana.complex.fundamental-algebra
+requires:
+- atom: ring.splitting.one
+  capability: apply
+  reason: A real polynomial has all its roots in some extension, before anything is known about complex numbers.
+- atom: ana.cont.odd-degree
+  capability: apply
+  reason: A real polynomial of odd degree has a real root, which starts the induction.
+- atom: fld.symmetry.torsor
+  capability: apply
+  reason: An element of a splitting field that no automorphism moves is a real number.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: Every polynomial of degree $2$ over $\mathbb C$ is a product of two factors of degree $1$ over $\mathbb
+    C$.
+  title: Quadratic equations
+- id: s2
+  output: Every polynomial $f$ of degree $d\ge1$ with real coefficients has a root in $\mathbb C$.
+  title: Real polynomials
+  after:
+  - s1
+- id: s3
+  output: Every polynomial $p$ of degree at least $1$ over $\mathbb C$ has a root in $\mathbb C$.
+  title: Complex polynomials
+  after:
+  - s2

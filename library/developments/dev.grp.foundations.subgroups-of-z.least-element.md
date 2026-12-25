@@ -27,7 +27,11 @@ Try to pay one unit with the three coins.
 For instance $1 = 6 + 10 - 15$. So every amount can be paid. But with any two of the three coins this is impossible: $6$ and $10$ are both even, $6$ and $15$ are both multiples of $3$, and $10$ and $15$ are both multiples of $5$.
 :::
 
-The amounts that can be paid form a subgroup of the integers $\mathbb{Z}$ under addition. If two amounts can be paid, so can their sum and their difference. Both times it consisted of all multiples of one number, $2$ in the first country and $1$ in the second. Is there a subgroup of another kind?
+The amounts that can be paid form a subgroup of the integers $\mathbb{Z}$ under addition. If two amounts can be paid, so can their sum and their difference; a negative amount is one that the seller pays to the buyer. Both times it consisted of all multiples of one number, $2$ in the first country and $1$ in the second. Is there a subgroup of another kind?
+
+:::write guess short | A guess
+Can a subgroup of $\mathbb{Z}$ be anything else than the set of all multiples of one number? If you think so, describe one. If not: somebody gives you a subgroup about which you know nothing. How would you find that number?
+:::
 
 ## The least positive element
 
@@ -35,13 +39,16 @@ Write $n\mathbb{Z}$ for the set of all multiples of $n$. It is a subgroup for ev
 
 Let $H$ be any subgroup of $\mathbb{Z}$. If it is $n\mathbb{Z}$ with a positive $n$, then $n$ must be the least positive element of $H$. So let us look at this element.
 
-:::pause
-Suppose that $6$ is the least positive element of $H$, and somebody claims that $20$ is in $H$. What do you answer?
+:::pause no
+Suppose that $6$ is the least positive element of $H$. Can $20$ be in $H$?
 +++
 Then $20 - 6 - 6 - 6 = 2$ would be in $H$ too. This is positive and less than $6$, a contradiction.
 :::
 
-What we have subtracted is the largest multiple of $6$ below $20$, and what is left is the remainder.
+If $20$ were in $H$, then so would be $20 - 18 = 2$, which is too small. Here $18$ is [the largest multiple of $6$ below $20$][^steps], and $2$ is the remainder.
+
+[^steps]: ![steps]
+  From $20$ one goes back by steps of $6$ and stays in $H$. The last step ends at $2$, between $0$ and $6$. Dark: the multiples of $6$. Light: $20$ and what is reached from it.
 
 :::atom grp.foundations.subgroups-of-z | The subgroups of the integers
 Every subgroup of $\mathbb{Z}$ is $n\mathbb{Z}$ for exactly one integer $n \ge 0$. If the subgroup is not $\lbrace 0 \rbrace$, then $n$ is its least positive element.
@@ -57,13 +64,22 @@ Conversely, let $m$ be in $H$. Divide: $m = qn + r$ with $0 \le r < n$. Then $r 
 The number $n$ is determined by $H$: it is $0$ if $H = \lbrace 0 \rbrace$, and otherwise the least positive element.
 :::
 
-The proof does not compute $n$. It says only that among the positive elements there is a least one. This is a special property of the integers.
+The proof does not compute $n$. It says only that among the positive elements there is a least one. Every set of positive integers that is not empty has a least element. For positive fractions this fails, as we shall see. To take an extreme element and see what it forces is a common way to begin when nothing else is given.
+
+:::recall guess
+Compare this with the proof. Did you think of the least positive element?
+:::
+
+::drills one-number
 
 :::atom grp.foundations.false-subgroups-of-q-are-multiples | And the fractions?
 *"Every subgroup of the rational numbers under addition consists of the integer multiples of one number."*
 
-Take all of $\mathbb{Q}$. If it consisted of the multiples of $r$, then $r \neq 0$, and $\frac{r}{2}$ would have to be an integer multiple of $r$. A smaller example is the group of all fractions whose denominator is a power of $2$. With each positive element it contains half of it, so there is no least one.
+Take all of $\mathbb{Q}$. If it consisted of the multiples of $r$, then $r \neq 0$, and $\frac{r}{2}$ would have to be an integer multiple of $r$. A smaller example is the group of all fractions whose denominator is a power of $2$. With each positive element it contains [half of it][^halves], so there is no least one. But among the multiples of a number $r \neq 0$ there is a least positive one, $r$ or $-r$.
 :::
+
+[^halves]: ![halves]
+  Dark: $1$ and its repeated halves. Between $0$ and any positive fraction in the group lies its half. They come as close to $0$ as one likes, and never reach it.
 
 ## Divisors become subgroups
 
@@ -71,15 +87,18 @@ Which of the two subgroups $4\mathbb{Z}$ and $12\mathbb{Z}$ contains the other? 
 
 $$12\mathbb{Z} \subseteq 4\mathbb{Z} .$$
 
-In general $n\mathbb{Z} \subseteq m\mathbb{Z}$ exactly when $m$ divides $n$. For $n$ itself must be a multiple of $m$, and this is enough. To contain is to divide. If neither number divides the other, as with $4$ and $6$, neither subgroup contains the other.
+In general $n\mathbb{Z} \subseteq m\mathbb{Z}$ exactly when $m$ divides $n$. For $n$ itself must be a multiple of $m$, and this is enough. [To contain is to divide][^twelve]. If neither number divides the other, as with $4$ and $6$, neither subgroup contains the other.
 
-Now take [two subgroups][^two] $m\mathbb{Z}$ and $n\mathbb{Z}$. From them one can make two more: their intersection, and the set $m\mathbb{Z} + n\mathbb{Z}$ of all sums $am + bn$. The second is the set of the amounts that can be paid with coins of $m$ and of $n$. The sum and the difference of two such amounts are again of this form.
+[^twelve]: ![twelve]
+  The subgroups that contain $12\mathbb{Z}$. A number $m$ stands for $m\mathbb{Z}$, and a line goes up to a larger subgroup if none lies in between.
+
+Now take [two subgroups][^two] $m\mathbb{Z}$ and $n\mathbb{Z}$. From them one can make two subgroups, which need not be new: their intersection, and the set $m\mathbb{Z} + n\mathbb{Z}$ of all sums $am + bn$. The second is the set of the amounts that can be paid with coins of $m$ and of $n$. The sum and the difference of two such amounts are again of this form. And if two numbers lie in both subgroups, so do their sum and their difference.
 
 [^two]: ![two]
-  From above: $4\mathbb{Z}$, $6\mathbb{Z}$, their intersection, and $4\mathbb{Z} + 6\mathbb{Z}$, each from $0$ to $12$.
+  From top to bottom: $4\mathbb{Z}$, $6\mathbb{Z}$, their intersection, and $4\mathbb{Z} + 6\mathbb{Z}$, each from $0$ to $12$.
 
 :::pause
-Both are subgroups of $\mathbb{Z}$, so each consists of the multiples of one number. Let $m$ and $n$ be positive. Which number belongs to the intersection? And let $m\mathbb{Z} + n\mathbb{Z} = d\mathbb{Z}$. What do you know about $d$?
+Both are subgroups of $\mathbb{Z}$, so each consists of the multiples of one number. Let $m$ and $n$ be positive. Which number belongs to the intersection? And let $m\mathbb{Z} + n\mathbb{Z} = d\mathbb{Z}$ with $d \ge 0$. What do you know about $d$?
 +++
 The intersection consists of the common multiples of $m$ and $n$. The number that belongs to it is the least positive one, the least common multiple.
 
@@ -87,7 +106,7 @@ Since $m$ and $n$ are in $d\mathbb{Z}$, the number $d$ divides both. And $d$ its
 :::
 
 :::atom grp.foundations.lattice-of-z | Divisors and subgroups
-Let $m$ and $n$ be non-negative integers.
+Let $m$ and $n$ be non-negative integers. If one of them is $0$, put $\gcd(m, 0) = m$ and $\operatorname{lcm}(m, 0) = 0$.
 
 1. $n\mathbb{Z} \subseteq m\mathbb{Z}$ exactly when $m$ divides $n$.
 2. $m\mathbb{Z} \cap n\mathbb{Z} = \operatorname{lcm}(m, n)\,\mathbb{Z}$.
@@ -98,7 +117,9 @@ In particular there are integers $a$ and $b$ with $\gcd(m, n) = am + bn$.
 
 Two things have come out on the way that are not obvious. The greatest common divisor is a sum of multiples of $m$ and $n$. And every common divisor *divides* the greatest one, while the definition says only that it is not larger. In the same way every common multiple is a multiple of the least one.
 
-What happens if one of the numbers is $0$? The subgroups tell us. We have $m\mathbb{Z} + 0\mathbb{Z} = m\mathbb{Z}$ and $m\mathbb{Z} \cap 0\mathbb{Z} = 0\mathbb{Z}$. So we must put $\gcd(m, 0) = m$ and $\operatorname{lcm}(m, 0) = 0$. In the order of divisibility $0$ is the largest number, for every number divides it.
+What happens if one of the numbers is $0$? The subgroups tell us. We have $m\mathbb{Z} + 0\mathbb{Z} = m\mathbb{Z}$ and $m\mathbb{Z} \cap 0\mathbb{Z} = 0\mathbb{Z}$. So we had to put $\gcd(m, 0) = m$ and $\operatorname{lcm}(m, 0) = 0$, also for $m = 0$. In the order of divisibility $0$ is the largest number, for every number divides it.
+
+::drills divide-and-contain
 
 :::atom grp.foundations.eg-generated-subgroups-of-z | Several coins
 Let $a_1, \ldots, a_r$ be integers that are not all $0$. The subgroup that they generate is $d\mathbb{Z}$, where $d$ is their greatest common divisor.
@@ -111,16 +132,20 @@ So $6$, $10$ and $15$ generate all of $\mathbb{Z}$, but no two of them do.
 :::pause
 Which subgroup do $84$, $120$ and $-150$ generate? You need not find the prime factors.
 +++
-Subtract multiples of one number from another; the subgroup does not change. From $84$ and $120$ we get $36$, then $84 - 2 \cdot 36 = 12$, and $36$ is a multiple of $12$. So $84$ and $120$ generate $12\mathbb{Z}$. From $12$ and $150$ we get $150 - 12 \cdot 12 = 6$. So the subgroup is $6\mathbb{Z}$.
+Subtract multiples of one number from another; the subgroup does not change. From $84$ and $120$ we get $36$, then $84 - 2 \cdot 36 = 12$, and $36$ is a multiple of $12$. So $84$ and $120$ generate $12\mathbb{Z}$. The numbers $-150$ and $150$ generate the same subgroup. From $12$ and $150$ we get $150 - 12 \cdot 12 = 6$, and $12$ is a multiple of $6$. So the subgroup is $6\mathbb{Z}$.
 :::
+
+::drills one-more-coin
 
 ## In other groups
 
-Let $g$ be an element of a group whose powers are all different. Then $k \mapsto g^k$ matches the integers with the powers of $g$, and sums with products. So we know the subgroups of $\langle g \rangle$ as well.
+Let $g$ be an element of a group, and let all its powers be different. Then $k \mapsto g^k$ matches the integers with the powers of $g$, and sums with products. So we know the subgroups of $\langle g \rangle$ as well.
 
-:::atom grp.foundations.subgroups-of-infinite-cyclic | One generator of infinite order
-Let $g$ have infinite order. The subgroups of $\langle g \rangle$ are the $\langle g^m \rangle$ for $m \ge 0$, and they are all different. For $m \ge 1$ each of them is again a group with one generator of infinite order. The subgroup $\langle g^j \rangle$ is contained in $\langle g^k \rangle$ exactly when $k$ divides $j$.
+:::atom grp.foundations.subgroups-of-infinite-cyclic | Generated by one element of infinite order
+Let $g$ have infinite order. The subgroups of $\langle g \rangle$ are the $\langle g^m \rangle$ for $m \ge 0$, and they are all different. For $m \ge 1$ each of them is again generated by one element of infinite order. The subgroup $\langle g^j \rangle$ is contained in $\langle g^k \rangle$ exactly when $k$ divides $j$.
 :::
+
+In the same way $\langle g^j \rangle \cap \langle g^k \rangle$ is generated by $g^{\operatorname{lcm}(j, k)}$, and $g^j$ and $g^k$ together generate the same subgroup as $g^{\gcd(j, k)}$.
 
 So a group in which some element has infinite order has infinitely many subgroups. This gives a surprising conclusion.
 
@@ -134,16 +159,34 @@ No element has infinite order. So for every $g$ the subgroup $\langle g \rangle$
 A group with only finitely many subgroups is finite.
 :::
 
+The converse is easier. A finite group has only finitely many subsets, and so only finitely many subgroups.
+
+::drills in-other-groups
+
 ## What to take with you
 
-- To describe all elements of a set of integers that is closed under subtraction, take the least positive one and divide by it with remainder.
-- To show that a remainder is $0$, show that it belongs to the set and is too small.
+- Let a set of integers contain $0$, some other number, and the difference of any two of its elements. To describe all its elements, take the least positive one and divide by it with remainder.
+- To show that a remainder is $0$, show that it belongs to the set and is less than the least positive element.
 - Translate a statement on divisors into one on subgroups: to divide is to contain. A sum or an intersection of subgroups needs no computation to exist, and it gives the greatest common divisor and the least common multiple.
 - When a definition is unclear in an extreme case, such as $0$, ask what the general statement demands there.
 
+:::write whole-proof proof | The theorem from memory
+(a) Prove that every subgroup of $\mathbb{Z}$ consists of all multiples of one number $n \ge 0$.
+
+(b) Let $m$ and $n$ be positive integers. Deduce that there is a common divisor $d$ of $m$ and $n$ of the form $d = am + bn$ with integers $a$ and $b$, and that every common divisor of $m$ and $n$ divides $d$.
++++ hint
+In (a) treat $\lbrace 0 \rbrace$ first. In any other subgroup look at the least positive element, and divide an arbitrary element by it.
++++ hint
+In (b) apply (a) to the set of all $am + bn$.
++++
+(a) Let $H$ be a subgroup. If $H = \lbrace 0 \rbrace$, take $n = 0$. Otherwise $H$ contains some $m \neq 0$ and also $-m$, so it has a positive element. Let $n$ be the least one. All multiples of $n$ are in $H$. Conversely, let $m$ be in $H$ and write $m = qn + r$ with $0 \le r < n$. Then $r = m - qn$ is in $H$. As $r < n$, it is not positive. So $r = 0$, and $m$ is a multiple of $n$.
+
+(b) The numbers $am + bn$ form a subgroup, for $0$ is one of them, and the difference of two such numbers is again one. By (a) it is $d\mathbb{Z}$ for some $d \ge 0$. It contains $m$ and $n$, so $d$ divides both. And $d$ lies in it, so $d = am + bn$ for some $a$ and $b$. If $c$ divides $m$ and $n$, then $c$ divides $am + bn = d$.
+:::
+
 ## Problems
 
-A group is *cyclic* if one element generates it, and *infinite cyclic* if this element has infinite order. Two groups are *isomorphic* if the elements of one can be matched with those of the other so that products go to products. The subgroup generated by $A$ and $B$ together is written $A \vee B$ and called their *join*.
+A group is *cyclic* if one element generates it, and *infinite cyclic* if this element has infinite order. Two groups are *isomorphic* if the elements of one can be matched with those of the other so that products go to products. For subgroups $A$ and $B$ of a group, the subgroup generated by both together is written $A \vee B$ and called their *join*.
 
 ::problem x.grp.foundations.subgroups-of-cyclic.08
 

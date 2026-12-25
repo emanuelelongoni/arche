@@ -178,6 +178,10 @@ There are different views about this too.
 
 [^diagnostic]: *Read.* Page 295. "The right theory of presupposition will most likely be the one that best explains patterns of presupposition projection". *Projection* is the technical word for this behaviour. The two examples are ours.
 
+[Florian Schwarz][^slow] brought in evidence of another kind: the time that people need. They took longer to call a sentence with "the" false, when the thing does not exist, than to reject a sentence that said outright that there is such a thing. He argues that this speaks for a presupposition that belongs to the meaning of "the". How much times can show about meanings is a question again.
+
+[^slow]: *Abstract only.* "False but Slow: Evaluating Statements with Non-referring Definites", *Journal of Semantics*, [here](https://doi.org/10.1093/jos/ffu019). The article is not open, so we cannot say how large the difference was.
+
 We leave it here. What one can take along is where the positions part. The theorem says what goes with what. The numbers say what people do. Between them lies the question what our judgments are judgments *of*.
 
 ## What to take with you

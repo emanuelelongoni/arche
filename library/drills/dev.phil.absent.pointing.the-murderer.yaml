@@ -1,0 +1,145 @@
+owner: dev.phil.absent.pointing.the-murderer
+piles:
+- name: apart
+  title: Two sentences, one form
+  show: 3
+  place: after the remark on when the two sentences are never apart
+  note: '*Two people to look at.* One is whoever fits the words. The other is the one who is meant. Settle for each of them
+    whether the property holds.'
+  items:
+  - id: dev.phil.absent.pointing.the-murderer/tired
+    marks: {purpose: whoever-fits-or-this-one, capability: apply, about: [logic.descriptions.pointing], needs: [], world: people
+        with a property, load: 1, belief: The sentence is about the one who is looked at.}
+    form: choice
+    many: true
+    question: 'Ann, Bob and Carl sit in a room, and only Ann has the key. Somebody looks at Bob and says: "The one with
+      the key is tired." Let $S$ be the sentence "exactly one person in the room has the key, and this person is tired".
+      For which lists of all the tired people is $S$ true, while "Bob is tired" is false?'
+    options:
+    - Ann
+    - Ann and Carl
+    - Bob
+    - Ann and Bob
+    notes:
+    - ''
+    - ''
+    - Who has the key?
+    - Is "Bob is tired" false here?
+    answer:
+    - 0
+    - 1
+    explanation: $S$ is about Ann, since only she has the key. So Ann must be on the list and Bob must not. Carl may be
+      on it or not. He plays no part in either of the two sentences.
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/TheMurderer.lean
+      declaration: Arche.Drills.Items.TheMurderer.tired
+      scope: To be written.
+  - id: dev.phil.absent.pointing.the-murderer/how-often
+    marks: {purpose: whoever-fits-or-this-one, capability: apply, about: [logic.descriptions.pointing], needs: [], world: four
+        people, load: 2, belief: The two sentences nearly always agree.}
+    form: numbers
+    question: There are four people. Exactly one of them, $b$, has the property $F$, and $a$ is another one. A property
+      $G$ is given by the set of those who have it. Let $S_G$ be the sentence "exactly one person is $F$, and this person
+      is $G$".
+    rows:
+    - How many such sets are there?
+    - For how many do $S_G$ and "$a$ is $G$" have the same truth value?
+    - For how many is $S_G$ true and "$a$ is $G$" false?
+    answer:
+    - 16
+    - 8
+    - 4
+    explanation: A set of people out of four can be chosen in $2^4 = 16$ ways. $S_G$ is true if and only if $b$ is in the
+      set. The two truth values agree if both $a$ and $b$ are in it or neither is. For the other two people there are $4$
+      choices, so $2 \cdot 4 = 8$. That $b$ is in it and $a$ is not leaves the $4$ choices for the other two.
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/TheMurderer.lean
+      declaration: Arche.Drills.Items.TheMurderer.how_often
+      scope: To be written.
+  - id: dev.phil.absent.pointing.the-murderer/always-together
+    marks: {purpose: find-a-property-that-separates, capability: apply, about: [logic.descriptions.pointing], needs: [],
+      world: properties of people, load: 2, belief: Agreement in all cases says nothing about F.}
+    form: choice
+    many: true
+    question: Let $S_G$ be the sentence "exactly one person is $F$, and this person is $G$". For *every* property $G$ the
+      sentences $S_G$ and "$a$ is $G$" have the same truth value. What follows?
+    options:
+    - $a$ is $F$.
+    - Nobody other than $a$ is $F$.
+    - $a$ has every property.
+    - Everybody is $F$.
+    notes:
+    - ''
+    - ''
+    - Could $G$ be a property that $a$ does not have?
+    - What would $S_G$ be if two people were $F$?
+    answer:
+    - 0
+    - 1
+    explanation: 'Take for $G$ the property of being $a$. Then "$a$ is $G$" is true, so $S_G$ is true: exactly one person
+      is $F$, and this is $a$. The other two do not follow. If $F$ holds of $a$ alone, the two sentences agree for every
+      $G$, whatever other properties $a$ has and however many other people there are.'
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/TheMurderer.lean
+      declaration: Arche.Drills.Items.TheMurderer.always_together
+      scope: To be written.
+- name: evidence
+  title: What does it show?
+  show: 2
+  place: after the remark on dead metaphors
+  note: '*Take the claim literally.* What does it forbid? Only a case of that kind speaks against it. What it allows is
+    no evidence against it, however often it occurs.'
+  items:
+  - id: dev.phil.absent.pointing.the-murderer/said-or-meant
+    marks: {purpose: said-and-meant, capability: apply, about: [logic.descriptions.pointing], needs: [], world: thieves,
+      load: 1, belief: A sentence is true if and only if what the speaker means is true.}
+    form: choice
+    question: Somebody says "The thief is tall" and means Dan. Dan is innocent and short. There is exactly one thief, Eve,
+      and she is tall. Let what is *said* be that there is exactly one thief and that the thief is tall. Let what is *meant*
+      be that Dan is tall. What is true?
+    options:
+    - What is said and what is meant
+    - Only what is said
+    - Only what is meant
+    - Neither
+    notes:
+    - Is Dan tall?
+    - ''
+    - Who is the thief?
+    - Is the one thief tall?
+    answer: 1
+    explanation: What is said is about Eve, because she is the one thief, and she is tall. What is meant is about Dan, and
+      he is short. So something true is said, and something false is meant. What is said is true by accident.
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/TheMurderer.lean
+      declaration: Arche.Drills.Items.TheMurderer.said_or_meant
+      scope: To be written.
+  - id: dev.phil.absent.pointing.the-murderer/what-refutes
+    marks: {purpose: what-counts-against-a-claim, capability: apply, about: [logic.descriptions.pointing], needs: [], world: words
+        and uses, load: 1, belief: Any exception in which uses and meanings differ in number refutes the claim.}
+    form: choice
+    question: 'Somebody claims: "Whenever a word is regularly used in two ways, it has two meanings." Which observation
+      would refute the claim, if it could be made for certain?'
+    options:
+    - a word with two meanings that is regularly used in one way only
+    - a word with one meaning that is regularly used in two ways
+    - a word with one meaning that is regularly used in one way only
+    - a word with two meanings that is regularly used in both ways
+    notes:
+    - Does the claim say anything about such words?
+    - ''
+    - Is this word regularly used in two ways?
+    - This is just what the claim expects.
+    answer: 1
+    explanation: The claim speaks only of words that are regularly used in two ways. It is refuted by such a word if it
+      does not have two meanings. A word with two meanings that is used in only one way does not touch it, for the claim
+      does not say that two meanings need two regular uses. The other two observations agree with it.
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/TheMurderer.lean
+      declaration: Arche.Drills.Items.TheMurderer.what_refutes
+      scope: To be written.

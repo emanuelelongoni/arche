@@ -34,3 +34,12 @@ steps:
   output: The number of antichains is decided by the longest chain, and a large antichain need not meet every longest
     chain.
   title: What goes wrong
+lean:
+  path: lean/Arche/Lessons/Next/N8Order/LargestFirst.lean
+  declaration: Arche.Lessons.Next.N8Order.LargestFirst.largest_first
+  scope: Both steps. The rule "take a largest antichain, then one of the rest" is defined for every finite set in
+    a partial order; for the six numbers {3,4,5,14} is the only largest antichain, the rule always gives three antichains,
+    and {2,3,5}, {4,14,30} are two, so the claim is false. 2, 30 is a longest chain that the first set misses, and
+    in every partially ordered set each longest finite chain that is not empty contains a minimal element. That
+    the longest chain decides the least number of antichains is the theorem on levels, certified with its own atom
+    and not repeated.

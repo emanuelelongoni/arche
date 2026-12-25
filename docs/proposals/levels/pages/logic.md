@@ -657,45 +657,60 @@ Nothing, if a rule does it. A rule may use everything that is there, but no name
 
 ### What can be said when things are only compared?
 
-Often a whole number, and often that something must happen. The longest chain says how many rounds a work needs. Every order is what some rankings agree on, and the least number of rankings is its dimension. A rule that respects a complete order leaves something as it is. And in some orders one cannot go on for ever naming things that lie above nothing named before.
+Often a whole number, and often that something must happen. If everything that is ready can be done at once, the longest chain says how many rounds a finite work needs. Every order is what some rankings agree on, and the least number of rankings is its dimension. In some orders one cannot go on for ever naming things that are neither equal to nor above anything named before. And a rule that respects a complete order leaves something as it is.
 
-*What belongs here.* A reading belongs if it starts from nothing but "below". Best bounds and closures come before, in *Two orders that answer each other*, and are used here. How many chains cover an order is told in *Orders first*, with the matchings that its proof needs. Orders of words and trees come with the strength of theories.
+*What belongs here.* A reading belongs if "below" does the work in it, even where hours or places are given besides. Best bounds and closures come before, in *Two orders that answer each other*, and are used here. How many chains cover an order is told in *Orders first*. Orders of words and trees come with the strength of theories.
 
 1. **How many rounds does it take if some things must wait for others?** 3 atoms.
-   - *Answer:* As many as the longest chain has members, if everything that is ready can be done at once. Give each thing the length of the longest chain that ends with it. Things with equal numbers never wait for each other. Fewer rounds are impossible, since the members of a chain need different ones.
-   - *Opening:* Divide the numbers from 1 to 100 into groups so that in no group one number divides another. How many groups do you need?
+   - *Answer:* As many as the longest chain has members, if everything that is ready can be done at once. Give each thing the number of members of the longest chain that ends with it. Things with equal numbers never wait for each other. Fewer rounds are impossible, since the members of a chain need different ones.
+   - *Opening:* Divide the numbers from 1 to 100 into groups so that in no group one number divides another. How many groups do you need? Think of the groups as rounds, in which a number has to wait for its divisors.
    - *Afterwards the reader can* find the least number of rounds for a finite order, and prove that fewer are not enough
    - *Afterwards the reader can* draw a finite order with as few lines as possible
    - *Afterwards the reader can* say which jobs must not be late
-   - *Needs* [Which equivalence relations let the classes calculate?](algebra.md#structures): What a partial order is.
-   - *Needs* [What can a proof by induction use?](#numbers): A finite set of numbers that is not empty has a least and a largest member.
+   - *Needs* [What does one have to name before one can speak of a part?](algebra.md#structures): What a partial order is.
+   - *Needs* [What can a proof by induction use?](#numbers): Every non-empty set of natural numbers has a least member.
    - *Leads to* [Can one more worker make the work last longer?](#order-laws): What if only three things can be done at once?
    - *Leads to* [How wide is an order?](combinatorics.md#orders-first): Exchange the words chain and antichain. The sentence remains true for finite orders, but the proof given here does not carry over.
    - *For the writer:* The wrong turn is to take the largest group first. For the numbers 2, 3, 4, 5, 14, 30 it gives three groups where two are enough. The proof that teaches most is that heights rise along the order. The picture shows the numbers to 100 on seven floors, with the staircase 1, 2, 4, up to 64. Close with x.set.order.no-slack.
 2. **Can one more worker make the work last longer?** *(tangent)* 1 atoms.
    - *Answer:* Yes, if everybody takes the next job from a fixed list. But no plan in which nobody waits without need lasts twice as long as the best one.
-   - *Opening:* Three workers do nine jobs in twelve hours. A fourth one comes, just as good as the others, and now the work takes fifteen. Nobody is ever idle while there is something that could be begun.
+   - *Opening:* Nine jobs stand on a list, some long and some short, and some must wait for others. Whoever is free takes the first job on the list that may begin. Three workers need twelve hours. A fourth one comes, just as good as the others, and with the same list the work takes fifteen.
    - *Afterwards the reader can* follow a list of jobs and draw the plan
    - *Afterwards the reader can* find the chain that is to blame for the idle hours
    - *Afterwards the reader can* bound the length of a plan from below in two ways
    - *Needs* [How many rounds does it take if some things must wait for others?](#order-laws): The longest chain, and that a finite order has minimal elements.
-   - *Leads to* [What makes honesty pay?](combinatorics.md#together-c): There too each step is sensible by itself, and the whole is not.
+   - *Leads to* [Why is the largest flow the smallest cut?](combinatorics.md#network): Here two simple bounds hold for every plan, and the best plan need not reach them. There a simple bound is always reached.
    - *For the writer:* Let the reader draw both plans as bars on squared paper, four rows and fifteen columns, before anything is said. The wrong turn is the sentence "more help cannot do harm". The proof that teaches most goes back from the last job and asks whom it waited for. Close with x.set.order.last-job.
 3. **Can every order be made from rankings, and how many does it take?** 3 atoms.
-   - *Answer:* Every order is exactly what all its rankings agree on. Often a few are enough. Two rankings give the orders that can be drawn in the plane with "right of and above". The subsets of a set with $n$ elements need $n$ rankings.
-   - *Opening:* Put the numbers 2, 3, 5, 6, 10, 15 as points on a sheet of paper. If one number divides another, the point of the second must lie further right and higher. If not, it must not. Five of them are easy.
+   - *Answer:* Every order is exactly what all its rankings agree on. Often a few are enough. For a finite order two are enough exactly if it can be drawn in the plane with "at least as far right and at least as high". The subsets of a set with $n\ge1$ elements need $n$ rankings.
+   - *Opening:* Put the numbers 2, 3, 6, 10, 15 as points on a sheet of paper. The point of a multiple must lie at least as far right and at least as high as the point of its divisor, and for two numbers of which none divides the other this must not happen. That can be done. Now add the 5.
    - *Afterwards the reader can* complete an order to a ranking without running into a circle
-   - *Afterwards the reader can* draw an order in the plane, or prove that this is impossible
+   - *Afterwards the reader can* draw an order in the plane, or show by three crossed pairs, where there are such, that it cannot be done
    - *Afterwards the reader can* find the dimension of the divisors of a number
    - *Needs* [How many rounds does it take if some things must wait for others?](#order-laws): Partial orders, chains and their pictures.
    - *Needs* [In how many forms does choice appear?](#choice): Zorn's lemma, for infinite sets only.
    - *Needs* [Why can a number not be factored in two ways?](numbers.md#division): The divisors of a number are read from the exponents of its prime factors.
    - *Leads to* [Can votes be added up fairly?](combinatorics.md#together-c): To follow the voters only where all agree always gives an order, but seldom a ranking. What does it cost to demand a ranking?
-   - *Leads to* [Must it end if nobody may name anything above what was named before?](#order-laws): For which infinite orders has every ranking a first element in each part?
-   - *For the writer:* The wrong turn is to decide freely for each incomparable pair. Then 10 before 3 and 15 before 2 give a circle, and the same circle is the proof that teaches most, since it says why no ranking can turn two of the pairs round. The picture shows the three pairs 2 and 15, 3 and 10, 5 and 6 as crossed threads. Name one open question. Has every finite order that is not a chain two elements such that the one comes before the other in at least a third and at most two thirds of all rankings? Kislitsyn asked this in 1968. Close with x.set.order.light.
-4. **What must a rule leave unchanged if it respects an order?** 2 atoms.
+   - *Leads to* [Must it end if nobody may name anything equal to or above what was named before?](#order-laws): For which infinite orders has every ranking a first element in each part that is not empty?
+   - *For the writer:* The wrong turn is to decide freely for each incomparable pair. Then 10 before 3 and 15 before 2 give a circle, and the same circle is the proof that teaches most, since it says why no ranking can turn two of the pairs round. The picture shows the three pairs 2 and 15, 3 and 10, 5 and 6 as crossed threads. Name one open question. Has every finite order that is not a chain two elements such that the one comes before the other in at least a third and at most two thirds of all rankings? Kislitsyn asked this in 1968. Do finite orders completely before the infinite ones, which can be folded away. Say that three crossed pairs are a reason and not the only one. Close with x.set.order.light.
+4. **Must it end if nobody may name anything equal to or above what was named before?** 3 atoms.
+   - *Answer:* Exactly if there is neither an endless descent nor an infinite set of incomparable things. These are also the orders all of whose rankings are well-orders. Pairs of natural numbers have this property, and so have triples and longer lists. That it ends does not mean that anyone can say when.
+   - *Opening:* We take turns in naming whole numbers with no prime factors but 2 and 3, and no number may be a multiple of an earlier one. You begin with 6. Must it end? Can you say beforehand when?
+   - *Afterwards the reader can* decide whether the game with a given order must end
+   - *Afterwards the reader can* find the finitely many minimal members of a set of pairs of numbers
+   - *Afterwards the reader can* tell "it ends" from "I know when"
+   - *Needs* [Can every order be made from rankings, and how many does it take?](#order-laws): Every order has a ranking.
+   - *Needs* [How does one go on after infinitely many steps?](#choice): What a well-order is.
+   - *Needs* [If one can always take one more step, can one walk for ever?](#choice): Endless walks need dependent choice.
+   - *Needs* [What can a proof by induction use?](#numbers): No descending sequence of natural numbers is endless.
+   - *Leads to* [Why does one more variable do no harm?](rings.md#noetherian): There every ideal is generated by finitely many polynomials. For ideals generated by monomials this is Dickson's lemma.
+   - *Leads to* [What is division by several polynomials?](rings.md#groebner): The orders of monomials used there are rankings of divisibility, and so they are well-orders.
+   - *Leads to* [Which orders have no infinite bad sequence?](#strength): Words and trees in place of pairs of numbers.
+   - *Leads to* [When has a game a winner before it begins?](combinatorics.md#games): If two players see everything and one of them must win in the end, one of them can force it. The usual proof counts backwards from a bound for the number of moves. Here there is no bound.
+   - *For the writer:* The wrong turn is to look for one number that gets smaller with every move. After the 6 there is no number of moves that remain, since the next player may say $2^{1000}$. A pair of numbers does go down, as with the bag of red and blue sweets in *The numbers*, but with ten prime factors nobody wants to find the right list. The proof that teaches most is that of Dickson's lemma by sequences. One keeps a part of the sequence whose first exponents never fall, and then a part of this part whose second exponents never fall. The picture is the quarter plane, from which each move cuts away all that lies to the right of a point and above it. For practice, the numbers $2^a3^b$ from 100 on that are multiples of no other one are 108, 128, 144, 162, 192, 243. Close with x.set.order.poisoned.
+5. **What must a rule leave unchanged if it respects an order?** 2 atoms.
    - *Answer:* At least one thing, if every set of things has a least upper bound. There are a smallest and a largest thing that the rule does not change. The largest one is the least upper bound of everything that the rule raises or keeps. Neither continuity nor a distance is needed.
-   - *Opening:* A hundred people. The first goes to the square in any case, the second if one other person is there, the third if two are there, and so on. All hundred come. Now the second one wants to see two others before going. How many come?
+   - *Opening:* A hundred people. The square is empty. The first person goes there in any case, the second as soon as at least one other is there, the third as soon as there are two, and so on. All hundred come. Now the second one wants to see two others before going. How many come? And who would leave if all hundred were there?
    - *Afterwards the reader can* find the smallest and the largest state at rest for a rule on subsets
    - *Afterwards the reader can* say when repeating a rule is enough, and when it is not
    - *Afterwards the reader can* recognise a definition of the form "the smallest set such that" as a fixed point
@@ -703,22 +718,8 @@ Often a whole number, and often that something must happen. The longest chain sa
    - *Needs* [When is there a smallest closed set around every set?](algebra.md#two-orders): The smallest closed set around a set.
    - *Helped by* [When does repeating a step lead to a solution?](analysis.md#contraction): Another reason for fixed points, from distances.
    - *Leads to* [How are two injections turned into a bijection?](#sizes): The bijection made from two injections comes from a set that a rule leaves unchanged.
-   - *Leads to* [When does repeating a step lead to a solution?](analysis.md#contraction): There a map that shortens distances has just one fixed point. Here there can be many, and no distance is needed.
-   - *For the writer:* The wrong turn is to begin with nobody, to repeat, and to take what comes out. For finitely many people this is right. With infinitely many people Zoe, who waits for infinitely many others, never comes in any round. The proof that teaches most has four lines, and at each inequality one should ask which hypothesis it uses. The picture is the unit square with an increasing curve that has jumps. Quote the theorem of Davis from 1955. If every order-preserving map of a lattice to itself has a fixed point, the lattice is complete. Close with x.set.order.two-rules.
-5. **Must it end if nobody may name anything above what was named before?** 3 atoms.
-   - *Answer:* Exactly if there is neither an endless descent nor an infinite set of incomparable things. These are also the orders all of whose rankings are well-orders. Pairs of natural numbers have this property, and so have triples and longer lists. That it ends does not mean that anyone can say when.
-   - *Opening:* We take turns in naming whole numbers with no prime factors but 2 and 3, and no number may be a multiple of an earlier one. You begin with 6. How long can this last?
-   - *Afterwards the reader can* decide whether the game with a given order must end
-   - *Afterwards the reader can* find the finitely many smallest members of a set of pairs of numbers
-   - *Afterwards the reader can* tell "it ends" from "I know when"
-   - *Needs* [Can every order be made from rankings, and how many does it take?](#order-laws): Every order has a ranking, and an order with more pairs can be ranked too.
-   - *Needs* [How does one go on after infinitely many steps?](#choice): What a well-order is.
-   - *Needs* [If one can always take one more step, can one walk for ever?](#choice): Endless walks need dependent choice.
-   - *Needs* [What can a proof by induction use?](#numbers): No descending sequence of natural numbers is endless.
-   - *Leads to* [Why does one more variable do no harm?](rings.md#noetherian): Among the monomials of an ideal finitely many divide all the others.
-   - *Leads to* [Which orders have no infinite bad sequence?](#strength): Words and trees in place of pairs of numbers.
-   - *Leads to* [When has a game a winner before it begins?](combinatorics.md#games): A game that must end has a winner before it begins.
-   - *For the writer:* The wrong turn is to look for a number that gets smaller with every move. After the 6 there is no number of moves that remain, since the next player may say $2^{1000}$. The proof that teaches most is that of Dickson's lemma by sequences. One keeps a part of the sequence that never falls in the first place, and then a part of this part. The picture is the quarter plane, from which each move cuts a corner. Close with x.set.order.poisoned.
+   - *Leads to* [When does repeating a step lead to a solution?](analysis.md#contraction): There a map that shortens all distances by a common factor below 1, in a complete space that is not empty, has just one fixed point. Here there can be many, and no distance is needed.
+   - *For the writer:* Say early that the rule makes a set of people out of a set of people, and that these sets are compared by inclusion. Use the theorem on repetition for finite sets of people only, where no word on chains is needed. The wrong turn is to begin with nobody, to repeat, and to take what comes out. For finitely many people this is right. With infinitely many people Zoe, who waits for infinitely many others, never comes in any round. The proof that teaches most has four lines, and at each inequality one should ask which hypothesis it uses. The picture is the unit square with an increasing curve that has jumps. Quote the theorem of Davis from 1955. If every order-preserving map of a lattice to itself has a fixed point, the lattice is complete. Close with x.set.order.two-rules.
 
 <a id="ordinals"></a>
 

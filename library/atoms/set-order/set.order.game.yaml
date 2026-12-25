@@ -27,7 +27,8 @@ references: []
 requires:
 - atom: ring.groebner.dickson
   capability: apply
-  reason: Every set of pairs of natural numbers has finitely many members below all others.
+  reason: Every set of pairs of natural numbers has finitely many members such that each member has one of them
+    below it or equal to it.
 relations:
 - relation: illuminates
   target: ring.groebner.dickson
@@ -41,3 +42,11 @@ parts:
   title: With the prime factors $2$ and $3$ it ends
 - id: nobody-can-say-when
   title: Nobody can say when
+lean:
+  path: lean/Arche/Lessons/Next/N8Order/NoMultiples.lean
+  declaration: Arche.Lessons.Next.N8Order.NoMultiples.game
+  scope: 'All parts: nothing can be named after 1; the prime numbers in turn are a game without end; with the numbers
+    2^a 3^b no game goes on for ever, by the criterion for divisibility and Dickson''s lemma, imported from its
+    certificate, as in the prose; after 6 only powers of 2 and of 3 remain; after 6 and 2^1000 the 999 numbers 2^999,
+    …, 2 can follow; and for each bound B there is a power of 2 after which more than B further numbers can follow.
+    A game is a sequence of moves; who makes a move plays no part here.'

@@ -2,9 +2,9 @@ id: set.order.eg-jumps
 kind: example
 cluster: set-order
 status: draft
-title: An increasing function crosses the diagonal, whatever its jumps
-gist: An increasing function from an interval to itself has a fixed point even if it is nowhere continuous, and
-  a decreasing one need not have one.
+title: An increasing function meets the diagonal, whatever its jumps
+gist: An increasing function from an interval to itself has a fixed point, however many jumps it has, and a decreasing
+  one need not have one.
 body: |-
   *Increasing functions*
 
@@ -36,3 +36,12 @@ parts:
   title: What jumps can do
 - id: decreasing-functions
   title: Decreasing functions
+lean:
+  path: lean/Arche/Lessons/Next/N8Order/Jumps.lean
+  declaration: Arche.Lessons.Next.N8Order.Jumps.jumps
+  scope: 'All parts. Suprema and infima in [0,1], and the largest fixed point as the supremum of all x with x ≤
+    f(x), with the theorem of Knaster and Tarski taken from its own certificate. The sentences on jumps are made
+    precise: at an inner point c both one-sided limits exist and f(c) lies between them; if there are points on
+    or above the diagonal arbitrarily near to c on the left and points on or below it arbitrarily near on the right,
+    then f(c) and both limits equal c, so there is no jump; and a step function at 1/2, not in the prose, passes
+    from below to above. The decreasing function of the prose has no fixed point.'

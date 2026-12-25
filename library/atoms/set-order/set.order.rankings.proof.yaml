@@ -41,3 +41,11 @@ steps:
 - id: s3
   output: The three statements hold.
   title: The three statements
+lean:
+  path: lean/Arche/Lessons/Next/N8Order/Rankings.lean
+  declaration: Arche.Lessons.Next.N8Order.Rankings.rankings
+  scope: 'Parts (a), (b), (c) for every set with a partial order, given as a relation, by Steps 1 to 3 of the prose:
+    the order ≤'' with one new pair, the union of a chain of partial orders, a maximal one from Zorn''s lemma (cited
+    from Mathlib), and the two cases of (b). Mathlib''s theorem that extends a partial order to a total one is not
+    used. The way for finite sets, Step 1 finitely often without Zorn''s lemma, is the separate theorem `exists_ranking_finite`;
+    Lean''s logic contains choice, so that finite sets need no choice is not certified.'

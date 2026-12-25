@@ -35,7 +35,7 @@ requires:
 relations:
 - relation: illuminates
   target: set.order.busy-plan
-  reason: Four small changes that should help, and each of them does harm.
+  reason: Three small changes that should help, and each of them does harm.
 parts:
 - id: the-jobs
   title: The jobs
@@ -47,3 +47,12 @@ parts:
   title: Other help that does harm
 - id: what-it-shows
   title: What it shows
+lean:
+  path: lean/Arche/Lessons/Next/N8Order/FourthWorker.lean
+  declaration: Arche.Lessons.Next.N8Order.FourthWorker.fourth_worker
+  scope: 'The four plans of 12, 15, 13 and 16 hours, with their starting times: each is what a small simulation
+    of "whoever is free takes the first job in the list that may begin" gives, and each is a busy plan of the stated
+    length (checked by evaluation in the kernel). The longest chain, of the jobs 1 and 9, has 12 hours, and every
+    busy plan for nine or more workers has this length. "This cannot happen" is proved for all finite sets of jobs:
+    with at least as many workers as jobs, a busy plan does not become longer if hours are shortened, conditions
+    dropped or workers added. That job 9 begins "too late" is seen only from its starting times 3, 6, 5 and 7.'

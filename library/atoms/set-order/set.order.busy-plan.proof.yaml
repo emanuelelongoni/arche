@@ -13,7 +13,7 @@ body: |-
 
   *Step 1.* Every plan has a length of at least $L$ and at least $\frac Sm$. The jobs of a chain are done one after another. And in each hour at most $m$ hours of work are done.
 
-  *Step 2.* In a busy plan of length $T$ there is a chain such that in every hour in which fewer than $m$ jobs are worked at, some job of the chain is worked at. Call such hours idle. Let $j_1$ be a job that ends at the time $T$. If there is no idle hour before the start of $j_1$, stop. Otherwise take the last idle hour before the start of $j_1$, say the hour after the time $t$. As $j_1$ has not begun at $t$ and somebody is idle, some job before $j_1$ is not finished at $t$. Let $j_2$ be a minimal one of these jobs. All jobs before $j_2$ are finished at $t$. So $j_2$ is worked at in this hour, because the plan is busy. Between this hour and the start of $j_1$ no hour is idle. Go on with $j_2$ in place of $j_1$. The starting times become smaller, so this ends. The jobs $j_1>j_2>\cdots$ form a chain. Every idle hour before $T$ falls into the time of one of them.
+  *Step 2.* In a busy plan of length $T$ there is a chain such that in every hour before $T$ in which fewer than $m$ jobs are worked at, some job of the chain is worked at. Call such hours idle. Let $j_1$ be a job that ends at the time $T$. If there is no idle hour before the start of $j_1$, stop. Otherwise take the last idle hour before the start of $j_1$, say the hour after the time $t$. As $j_1$ has not begun at $t$ and somebody is idle, some job before $j_1$ is not finished at $t$. Let $j_2$ be a minimal one of these jobs. All jobs before $j_2$ are finished at $t$. So $j_2$ is worked at in this hour, because the plan is busy. Between this hour and the start of $j_1$ no hour is idle. Go on with $j_2$ in place of $j_1$. The starting times become smaller, so this ends. The jobs $j_1>j_2>\cdots$ form a chain. Every idle hour before $T$ falls into the time of one of them.
 
   *Step 3.* Parts (a) and (b) hold. Let $q$ be the number of idle hours. By Step 2 $q\le L$, and in each idle hour at least one and at most $m-1$ jobs are worked at. So at most $m-1$ workers are idle there. Counting the hours of all workers gives $mT\le S+(m-1)q\le S+(m-1)L$. This is the bound in (a). If another plan has the length $T'$, then $S\le mT'$ and $L\le T'$, so $T\le\left(1+\frac{m-1}m\right)T'$.
 
@@ -43,8 +43,8 @@ steps:
   output: Every plan has a length of at least $L$ and at least $\frac Sm$.
   title: Two lower bounds
 - id: s2
-  output: In a busy plan of length $T$ there is a chain such that in every hour in which fewer than $m$ jobs are
-    worked at, some job of the chain is worked at.
+  output: In a busy plan of length $T$ there is a chain such that in every hour before $T$ in which fewer than $m$
+    jobs are worked at, some job of the chain is worked at.
   title: A chain for the idle hours
 - id: s3
   output: Parts (a) and (b) hold.
@@ -52,3 +52,11 @@ steps:
 - id: s4
   output: Part (c) holds.
   title: Many workers
+lean:
+  path: lean/Arche/Lessons/Next/N8Order/BusyPlan.lean
+  declaration: Arche.Lessons.Next.N8Order.BusyPlan.busy_plan
+  scope: 'Parts (a), (b) and (c) for every finite non-empty set of jobs with a strict partial order, positive whole
+    hours and m ≥ 1 workers, with plan, busy plan, length, L and S defined as in the statement. The proof follows
+    Steps 1 to 4: counting hours, the chain found by going back from the last job through the last idle hour and
+    a minimal unfinished job, then mT ≤ S + (m-1)L, and for (c) that every hour falls into the time of a job of
+    the chain. The remark that the factor 2 - 1/m cannot be made smaller is not formalised.'

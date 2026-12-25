@@ -3,7 +3,7 @@ kind: proof
 cluster: set-order
 status: draft
 title: Turn an antichain into a descent
-gist: The members of an infinite antichain can be put in a row downwards, and a ranking of the new order is no well-order.
+gist: Everything below an infinite antichain comes first, then the antichain backwards, then the rest.
 body: |-
   *The argument*
 
@@ -13,7 +13,7 @@ body: |-
 
   *Step 3.* From (a) follows (c). Suppose that a ranking is no well-order. Then some non-empty subset has no first element in it, and so there is a sequence in which each $x_{i+1}$ comes before $x_i$ in the ranking. By (a) there are $i<j$ with $x_i\le x_j$. Then $x_i=x_j$ or $x_i$ comes before $x_j$ in the ranking, a contradiction.
 
-  *Step 4.* From (c) follows (b). A sequence $x_1>x_2>\cdots$ descends in every ranking, and there is a ranking by [[set.order.rankings]]. So (c) excludes it. Let now $a_1,a_2,\ldots$ be different members of an antichain. Write $x\le'y$ if $x\le y$, or if there are $i\le j$ with $x\le a_j$ and $a_i\le y$. This relation contains $\le$, and $a_j\le'a_i$ for $i\le j$. It is transitive. The only case that needs a reason is $x\le a_j$, $a_i\le y\le a_l$, $a_k\le z$ with $i\le j$ and $k\le l$. Then $a_i\le a_l$ gives $i=l$. So $k\le j$, and $x\le'z$. It is antisymmetric. Let $x\le'y\le'x$. If both are old, then $x=y$. If only one is new, say $x\le a_j$, $a_i\le y$ and $y\le x$, then $a_i\le a_j$, so $i=j$ and $x=y=a_i$. If both are new, with $y\le a_l$ and $a_k\le x$ in addition, then $a_i\le a_l$ and $a_k\le a_j$. So $i=l$ and $k=j$, and with $i\le j$ and $k\le l$ all four are equal. Then $x=y=a_i$. So $\le'$ is a partial order. A ranking of it is also a ranking of $\le$. In it $a_2$ comes before $a_1$, $a_3$ before $a_2$, and so on. So it is no well-order. $\blacksquare$
+  *Step 4.* From (c) follows (b). A sequence $x_1>x_2>\cdots$ descends in every ranking, and there is a ranking by [[set.order.rankings]]. So (c) excludes it. Let now $a_1,a_2,\ldots$ be different members of an antichain, and let $A$ be the set of these. Let $L$ be the set of all $x$ with $x<a$ for some $a\in A$, and let $U$ be the set of all elements that lie neither in $L$ nor in $A$. No element of $A$ lies in $L$, because $A$ is an antichain. Rank $L$ and $U$ by [[set.order.rankings]]. Put the elements of $L$ first, then $\ldots,a_3,a_2,a_1$, and then the elements of $U$. This is a total order. It contains $\le$. For let $x<y$. If $y$ lies in $L$ or in $A$, then $x$ lies in $L$, and $x$ comes before $y$. If $y$ lies in $U$, then $x$ lies in an earlier block, or in $U$ and is ranked there. In this ranking the set $A$ has no first element. So it is no well-order. $\blacksquare$
 
   *Remarks*
 
@@ -26,7 +26,7 @@ proves: set.order.wqo-rankings
 requires:
 - atom: set.order.rankings
   capability: apply
-  reason: A ranking of an order with more pairs.
+  reason: Both the part below the antichain and the rest have rankings.
 - atom: grp.order.acc-iff-maximal-condition
   capability: apply
   reason: Without an endless descent every non-empty subset has a minimal element.
@@ -47,4 +47,14 @@ steps:
   title: Rankings descend no better
 - id: s4
   output: From (c) follows (b).
-  title: A row downwards
+  title: Three blocks
+lean:
+  path: lean/Arche/Lessons/Next/N8Order/AllRankings.lean
+  declaration: Arche.Lessons.Next.N8Order.AllRankings.wqo_rankings
+  scope: 'The equivalence of (a), (b) and (c) for every partially ordered set, by Steps 1 to 4: sequences without
+    i < j and x_i ≤ x_j, the finitely many minimal elements of the set of terms, the descent in a ranking that is
+    no well-order, and the ranking in three blocks, first what lies below the antichain, then the antichain backwards,
+    then the rest, where the first and the last block have rankings by the cited theorem. The dual of the chain
+    condition theorem is imported from the certificate of grp.order.acc-iff-maximal-condition, and the existence
+    of rankings, which the prose cites, is Mathlib''s theorem; Mathlib''s theory of well-quasi-orders is not used.
+    The closing remark on the axiom of choice and dependent choice is not formalised.'

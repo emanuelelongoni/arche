@@ -7,7 +7,7 @@ gist: Before the last job begins nobody is idle, and this bounds its start.
 body: |-
   *The answer*
 
-  (b) By the factor $\frac43-\frac1{3m}$ at most. (c) It takes $7$ hours, and the best plan takes $6$. This is just the factor of (b) for two workers.
+  (c) It takes $7$ hours, and the best plan takes $6$. This is just the factor of (b) for two workers.
 
   *The argument*
 
@@ -19,7 +19,7 @@ body: |-
 
   *Remarks*
 
-  Graham proved in 1969 that the factor of (b) holds for every plan that begins with the longest jobs, however long the last one is.
+  Graham proved in 1969 that the factor of (b) holds for every plan in which whoever is free takes a longest job that has not begun, however long the last one is.
 source:
   path: docs/commissions/next-designs/README.md
   original: true
@@ -46,3 +46,13 @@ steps:
 - id: s3
   output: Part (c) holds.
   title: Five jobs
+lean:
+  path: lean/Arche/Lessons/Next/N8Order/LastJob.lean
+  declaration: Arche.Lessons.Next.N8Order.LastJob.last_job
+  scope: 'Parts (a) and (b) for all finite non-empty sets of jobs without order conditions and every last job j,
+    by Steps 1 and 2 of the prose, where T'' is the least length of a plan and S ≤ mT'' is taken from set.order.busy-plan.
+    Part (c): a small simulation of two workers who follow the list 3,3,2,2,2 gives the starting times 0,0,3,3,5,
+    a busy plan of 7 hours, and the end is 7 in whichever order equally long jobs are taken; 6 is the least length
+    of a plan, and 7/6 is the factor of (b) for m = 2. The simulation is evaluated by the kernel. That the factor
+    of (b) is attained is shown for two workers only, as in the prose, and Graham''s theorem of 1969 in the remark
+    is not formalised.'

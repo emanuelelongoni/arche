@@ -430,7 +430,7 @@ export function Next({ data: d }: { data: NextData }) {
         </p>
       </section>
       <p className="quiet next__foot">
-        This is a guess from few answers, made in your browser and kept there. Answers to the exercises in the readings change it too. Nothing is closed to you, and nothing is counted.
+        This is a guess from few answers, made in your browser. Answers to the exercises in the readings change it too. Nothing is closed to you, and nothing is counted.
       </p>
     </div>
   );

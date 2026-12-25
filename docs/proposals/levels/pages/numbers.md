@@ -263,7 +263,7 @@ Exactly if it has one over the real numbers and over the $p$-adic numbers for ev
 
 *What belongs here.* A reading belongs if it compares rational solutions of an equation with solutions at the single places. Digits that go on to the left, and the $p$-adic integers, come before, in *Approximations*. Which numbers are sums of squares has its own inquiry. The classification of forms belongs with quadratic forms.
 
-1. **How many ways are there to say how large a fraction is?** 4 atoms.
+1. **How many ways are there to say how large a fraction is?** **Exists:** `dev.nt.places.approximation.who-pays`. 4 atoms.
    - *Answer:* One for each prime and the usual one, up to powers and apart from the size that is $1$ for every fraction except $0$. Each has its own completion: the real numbers, and the $p$-adic numbers for each prime $p$. At finitely many of these places a fraction can be prescribed freely, up to any error. At all places together it cannot, since the product of all sizes of a fraction other than $0$ is $1$. These ways are called places.
    - *Opening:* Look for a fraction that is close to $1$ and at the same time, in the sense of the prime $2$, close to $0$. The fraction $\frac{1024}{1025}$ is closer to $1$ than one thousandth, and it is divisible by $2$ ten times. Is there one that is also close to $1$ in the sense of $5$? Such wishes seem to cost nothing. Who pays?
    - *Afterwards the reader can* compute the size of a fraction at every place, and find the last one from the others

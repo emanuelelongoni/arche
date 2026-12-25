@@ -1,0 +1,108 @@
+title: Adding up what changes
+question: What does an integral add up?
+answer: >-
+  Values, each counted as long as it lasts. If a quantity changes all the time, one cuts the time into pieces and encloses the total between a sum that is too small and one that is too large. If the two can be brought as close as one likes, the number between them is the integral. The total, seen as a function of its end, has as its slope the quantity itself. So an area can be found by guessing
+  a function with a given slope. The rules for slopes, read backwards, become rules for areas, and a sum over whole numbers can be compared with an integral, with corrections that come only from the two ends.
+belongs: >-
+  A reading belongs if it encloses, calculates or uses the integral of a function on a closed interval of real numbers, or a limit of such integrals. Sets that are no intervals, and limits under the integral in general, belong to *What can be measured, and what cannot?* and the inquiry after it. Integrals along paths in the plane belong to the functions of a complex variable.
+readings:
+  - id: why-area-slope-inverse-each
+    question: Why are area and slope inverse to each other?
+    role: spine
+    answer: >-
+      Let the right end of a region under a graph move. In a short step the area grows by a strip, and this strip is about as high as the graph at this place. So the slope of the area is the height. The other direction adds up small changes: the change of a function on a short piece is its slope somewhere on the piece, times the length of the piece. The first needs a graph without a jump at this place,
+      the second a slope that can be integrated. So every continuous function is the slope of another one, and two such functions differ by a constant.
+    opening: >-
+      The milometer of a car is broken, but the needle for the speed works. A passenger writes down the speed every minute. At the end of the trip, do they know how far they have come? Not exactly. But they can say a number that is surely too small, and one that is surely too large. Now they look every second.
+    able:
+      - enclose an area between lower and upper sums and make the difference small
+      - give a bounded function that has no integral, and one with infinitely many jumps that has one
+      - prove both halves of the theorem that joins area and slope, and say what each of them assumes
+      - find an antiderivative of any continuous function, and say which of them has a given value at a given point
+      - estimate an integral without calculating it
+    needs:
+      derivative-first/what-rules: The derivative as a best line, and the mean value theorem.
+      derivative-first/what-sign-say: A function with the slope 0 on an interval is constant.
+      line-gaps/what-missing-between-fractions: Least upper and greatest lower bounds.
+    helps:
+      line-gaps/how-many-ways-can-one: On a closed interval a continuous function varies little on all short pieces at once.
+    atoms: [ana.integral.continuous, ana.integral.rules, ana.integral.mean-value, ana.integral.fundamental-one, ana.integral.antiderivative, ana.integral.fundamental-two]
+    nearby: [ana.forms.no-retraction]
+    shows:
+      terms: [ana.integral.riemann]
+      proofs: [ana.integral.continuous.proof, ana.integral.rules.proof, ana.integral.mean-value.proof, ana.integral.fundamental-one.proof, ana.integral.antiderivative.proof, ana.integral.fundamental-two.proof]
+      examples: [ana.integral.eg-popcorn]
+      refutes: [ana.integral.false-bounded]
+    leads:
+      riemann-integral/what-can-calculated: The rules for slopes, read backwards.
+      derivative-first/how-well-polynomial-follow-function: Repeat the theorem on the slope of the slope, and so on.
+      exchange/limit-and-slope: May a limit be taken under the integral?
+      best-linear/what-same-derivative-means: All functions with one slope form a set without a preferred member.
+      contraction/when-law-change-fix-future: A law of change is written as an integral, and then it is a contraction.
+      measure/what-length-for-complicated-set: The function that is 1 on the fractions has no integral here. With another idea of length it has one.
+    note: >-
+      Lower and upper sums are the two numbers of the passenger. Show that a further point in the partition never makes the lower sum smaller, because any lower sum lies below any upper sum for this reason only. For a rising function the gap is one stack of boxes, height of the whole rise times one width: the picture that carries the proof, and it needs no theorem on continuity.
+      The two halves of the main theorem are two readings of one picture, the strip. The map shows which of the two needs the mean value theorem and which does not. Say that a function that grows by its slope needs an integrable slope, and that slopes exist that are not. Pictures: the stack of boxes; the strip. The meeting of area, slope and border in higher dimensions is only named.
+
+  - id: what-can-calculated
+    question: What can be calculated?
+    role: spine
+    answer: >-
+      Everything whose antiderivative one can guess, and more. The product rule and the chain rule, read backwards, turn one integral into another. An area that is symmetric can be known without an antiderivative. A volume can be cut in two directions, and the two results agree. In this way even the area under the bell curve is found, which is the square root of $\pi$, although its antiderivative has no formula.
+      Often a comparison is enough: a sum of falling terms has a value exactly if the area under the curve has a bound.
+    opening: >-
+      Archimedes was proud of a bound: the number $\pi$ is a little less than twenty-two sevenths. He needed polygons with ninety-six sides. Here is a proof in one line. The function $\frac{x^4(1-x)^4}{1+x^2}$ is positive between 0 and 1. Its area is exactly $\frac{22}7-\pi$.
+    able:
+      - turn an integral into a simpler one by parts or by a change of the variable
+      - find an integral from a symmetry
+      - change the order of two integrations, and say why this is allowed for continuous functions
+      - find the area under the bell curve in two ways and compare the ideas
+      - decide with an area whether a sum has a value
+    needs:
+      riemann-integral/why-area-slope-inverse-each: The integral, and how it is found from an antiderivative.
+      derivative-first/what-rules: The product rule and the chain rule.
+      series/which-tests-decide: Sums and blocks.
+    helps:
+      exchange/which-limit-first: Two limits may change places if one of them is uniform.
+    atoms: [ana.integral.parts, ana.integral.fubini, ana.integral.gaussian, ana.integral.integral-test]
+    shows:
+      terms: [ana.integral.riemann]
+      proofs: [ana.integral.parts.proof, ana.integral.fubini.proof, ana.integral.gaussian.proof-by-polar-coordinates, ana.integral.gaussian.proof-by-a-parameter, ana.integral.gaussian.proof-by-wallis, ana.integral.integral-test.proof]
+      examples: [ana.integral.eg-twenty-two-sevenths]
+      compares: [ana.integral.gaussian.comparison]
+    leads:
+      riemann-integral/how-sum-compared-with-integral: The sum and the area differ by a number that settles down. How can the difference be calculated?
+      limit-integral/may-one-integrate-either-order: The same exchange for functions that are not continuous, and where it fails.
+      residues/which-definite-integrals-fall-residues: Some areas on the line are found by a walk through the complex plane.
+    note: >-
+      The bell curve is the centre. Give the proof by a parameter in full, because it stays on the line and uses only what the reader has. The proof by polar coordinates uses areas in the plane that are not yet founded; show its picture, say what is missing, and let the map show that both come from the same triangle. Integrals over the whole line are limits, and the page defines them in a sentence.
+      The change of the order needs only that a continuous function on a rectangle varies little on all small boxes. Problem: x.ana.integral.mirror. Pictures: the staircase of a falling function; the hill over the plane, cut in slices and in rings.
+
+  - id: how-sum-compared-with-integral
+    question: How is a sum compared with an integral?
+    role: spine
+    answer: >-
+      Between two whole numbers the difference is an integral of the slope, with a weight that is a saw. Integrating by parts again and again, one finds corrections that depend only on the two ends, and a rest that can be bounded. The corrections contain one sequence of fractions, the numbers of Bernoulli, and the same numbers give the formulas for the sums of powers. With $\ln$ in the place of the function one finds how
+      large $n!$ is: about $\bigl(\frac ne\bigr)^n\sqrt{2\pi n}$. The number under the root comes from a product that Wallis found.
+    opening: >-
+      How many digits has the number of orders of a pack of 52 cards? Multiplying takes time. A little formula gives 68 at once, and gives the number itself with an error of less than two in a thousand. In it stand $e$ and $\pi$. What have cards to do with a circle?
+    able:
+      - compare a sum with an integral and bound the difference
+      - find formulas for sums of powers with the Bernoulli numbers
+      - calculate a slowly converging sum to many digits from its first few terms
+      - derive the growth of $n!$ and say where $\pi$ enters
+    needs:
+      riemann-integral/what-can-calculated: Integration by parts, and the integral test.
+      derivative-first/how-well-polynomial-follow-function: Errors that have the form of an integral.
+      series/what-e: The number $e$ as a limit.
+    atoms: [ana.gamma.bernoulli, ana.gamma.euler-maclaurin, ana.series.wallis, ana.series.stirling, ana.gamma.stirling]
+    shows:
+      proofs: [ana.gamma.bernoulli.proof, ana.gamma.euler-maclaurin.proof, ana.series.wallis.proof, ana.series.stirling.proof, ana.gamma.stirling.proof]
+      examples: [ana.gamma.eg-euler-constant]
+    leads:
+      continuation/what-gamma-function: A function that has the value $n!$ at the whole numbers.
+      pnt/how-analysis-return-counting: Sums over primes are compared with integrals in the same way.
+      walks/depend-on-dimension: How often is a random walk back at its start? The formula for $n!$ decides it.
+    note: >-
+      Begin with the saw: $\{x\}-\frac12$ is an antiderivative of 1 on each piece, chosen with mean 0. Choose the next antiderivative again with mean 0, and so on. So the polynomials of Bernoulli are found and not defined first. The series of corrections does not converge in general: say that one stops where the terms are smallest. The proof of Stirling's formula by the falling quotients uses no Bernoulli number; the other one does.
+      The map has both ways, and Wallis at the end of both. Check that the page asks for the constant before it gives it. Problem: x.ana.gamma.raabe. Pictures: the saw and its smooth relatives; the gap between the staircase and the curve, pushed together into one box.

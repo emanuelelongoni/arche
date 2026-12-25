@@ -1085,3 +1085,15 @@ if reading("dev.lin.invariant.diagonal.twice-is-nothing"):
         for k in range(3):
             f.dot(*Q(k, 1), r=3.2); f.dot(*Q(k, 0), r=2.4); f.text(Q(k, 0)[0], Q(k, 0)[1] + 34, str(k), size=12)
         f.text(Q(-0.45, 1)[0] - 9, Q(0, 1)[1] + 4, "1", size=12)
+
+if reading("dev.lin.invariant.flag.point-line-plane"):
+    # A point on a line on a plane, and one step out of the plane.
+    with Fig("flag", 150) as f:
+        a, b, c, d = (20, 126), (150, 126), (206, 66), (76, 66)
+        for p, q in ((a, b), (b, c), (c, d), (d, a)):
+            f.line(*p, *q, "h")
+        o = (113, 96)
+        f.line(48, 96 + 65 * 0.3, 178, 96 - 65 * 0.3)
+        f.dot(*o, r=4)
+        f.arrow(*o, 113, 20, cut=(4, 0))
+        f.text(104, 112, "0", size=12)

@@ -1,0 +1,162 @@
+owner: dev.lin.invariant.flag.point-line-plane
+piles:
+- name: ladder
+  title: What a triangle says
+  show: 2
+  place: before "One step at a time"
+  note: '*Read one column at a time.* Write down what each column says about the image of a basis vector. For a product
+    of operators follow one vector on its way, factor by factor.'
+  items:
+  - id: dev.lin.invariant.flag.point-line-plane/one-step-down
+    marks: {purpose: reading-a-triangle, capability: apply, about: [lin.invariant.flag], needs: [], world: three basis vectors,
+      load: 2, belief: Every basis vector of a triangular matrix is an eigenvector.}
+    form: choice
+    many: true
+    question: A square matrix is called upper triangular if all entries below the diagonal are $0$. Let $T$ be a linear
+      map of a vector space to itself. Let its matrix in the basis $v_1, v_2, v_3$ be upper triangular, with $d_1, d_2,
+      d_3$ on the diagonal. (Column $j$ holds the coordinates of $Tv_j$, and a number also stands for that multiple of the
+      identity.) Which statements are always true?
+    options:
+    - $Tv_2 - d_2v_2$ is a multiple of $v_1$.
+    - $Tv_2$ is a multiple of $v_2$.
+    - $(T - d_1)(T - d_2)(T - d_3) = 0$
+    - $T$ maps the span of $v_1$ and $v_2$ into itself.
+    - $T$ maps the span of $v_2$ and $v_3$ into itself.
+    answer:
+    - 0
+    - 2
+    - 3
+    explanation: The second column says $Tv_2 = c\,v_1 + d_2v_2$. So $(T - d_2)v_2 = c\,v_1$, and $v_2$ is an eigenvector
+      only if $c = 0$. The spans of $v_1$ and of $v_1, v_2$ are kept. The span of $v_2, v_3$ is not kept if $Tv_2$ or $Tv_3$
+      contains $v_1$. The product of the three factors sends the whole space down to $0$ in three steps.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/PointLinePlane.lean
+      declaration: Arche.Drills.Items.PointLinePlane.one_step_down
+      scope: 'Over every field, in every space with a basis of three vectors: the three keyed statements hold for every
+        T with an upper triangular matrix, with the three steps down to 0. For every diagonal there is a T for which both
+        other options fail. v_2 is an eigenvector only if c = 0, and the span of v_2, v_3 is kept only if neither image
+        contains v_1.'
+  - id: dev.lin.invariant.flag.point-line-plane/zeros-on-the-diagonal
+    marks: {purpose: stepping-down, capability: apply, about: [lin.invariant.flag], needs: [], world: real matrices, load: 2}
+    form: numbers
+    question: A square matrix is called upper triangular if all entries below the diagonal are $0$. Consider all real upper
+      triangular $4$ by $4$ matrices $A$ with only zeros on the diagonal. What is the smallest $m$ for which $A^m = 0$ holds
+      for all of them? And how many different eigenvalues does such a matrix have?
+    rows:
+    - the smallest $m$
+    - the number of different eigenvalues
+    answer:
+    - 4
+    - 1
+    explanation: 'Let $v_1, \dots, v_4$ be the standard basis. $A$ sends each of these vectors into the span of the earlier
+      ones. So after four steps everything is $0$. Three steps are not always enough: if $Av_4 = v_3$, $Av_3 = v_2$, $Av_2
+      = v_1$ and $Av_1 = 0$, then $A^3v_4 = v_1$. The eigenvalues are the entries on the diagonal, so $0$ is the only one.'
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/PointLinePlane.lean
+      declaration: Arche.Drills.Items.PointLinePlane.zeros_on_the_diagonal
+      scope: 4 is the least m with A^m = 0 for all these real matrices, and the matrix of the explanation has A^3 v_4 =
+        v_1. Each such matrix has exactly one eigenvalue, the number 0, also among the complex numbers.
+- name: reach
+  title: Can it be reached?
+  show: 2
+  place: before "Powers without roots"
+  note: '*Ask the characteristic polynomial.* For two by two it is $t^2 - (\operatorname{tr})\,t + \det$. To build the triangle,
+    begin with an eigenvector, and write the image of the second vector in the new basis.'
+  items:
+  - id: dev.lin.invariant.flag.point-line-plane/which-can
+    marks: {purpose: deciding, capability: apply, about: [lin.charpoly.triangular, lin.invariant.flag], needs: [], world: real
+        matrices, load: 2, belief: 'If a matrix of size 3 or more has one real eigenvalue, it can be brought to a triangle.'}
+    form: choice
+    many: true
+    question: A square matrix is called upper triangular if all entries below the diagonal are $0$. Which of these real
+      matrices $A$ can be brought to an upper triangular form $P^{-1}AP$ with a real invertible matrix $P$?
+    options:
+    - $\begin{pmatrix} 1 & -2 \\ 1 & -1 \end{pmatrix}$
+    - $\begin{pmatrix} 4 & 1 \\ -1 & 2 \end{pmatrix}$
+    - $\begin{pmatrix} 1 & 2 \\ 3 & 4 \end{pmatrix}$
+    - $\begin{pmatrix} 0 & 0 & 1 \\ 1 & 0 & 0 \\ 0 & 1 & 0 \end{pmatrix}$
+    answer:
+    - 1
+    - 2
+    explanation: This is possible exactly if the characteristic polynomial is a product of real factors of degree $1$. For
+      the first it is $t^2 + 1$. For the second it is $(t - 3)^2$. For the third it is $t^2 - 5t - 2$, with the discriminant
+      $33 > 0$, so there are two real roots. For the fourth it is $t^3 - 1$, which has only one real root, and this one
+      only once.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/PointLinePlane.lean
+      declaration: Arche.Drills.Items.PointLinePlane.which_can
+      scope: All four options are decided, for a real invertible P. The criterion of the explanation is proved for real
+        matrices of every size, with the four characteristic polynomials, the two different real roots of the third, and
+        1 as the only real root of t^3 - 1, of multiplicity 1.
+  - id: dev.lin.invariant.flag.point-line-plane/build-a-triangle
+    marks: {purpose: building-a-triangle, capability: apply, about: [lin.charpoly.triangular], needs: [], world: real matrices,
+      load: 1}
+    form: numbers
+    question: The real matrix $A = \begin{pmatrix} 5 & -1 \\ 1 & 3 \end{pmatrix}$ has the eigenvector $v_1 = (1, 1)$, with
+      $Av_1 = 4v_1$. Take $v_2 = (1, 0)$ as the second basis vector, and write $Av_2 = a\,v_1 + b\,v_2$. Find $a$ and $b$.
+    rows:
+    - $a$
+    - $b$
+    answer:
+    - 1
+    - 4
+    explanation: $Av_2 = (5, 1) = (1, 1) + 4\,(1, 0)$. So in the new basis the matrix is $\begin{pmatrix} 4 & 1 \\ 0 & 4
+      \end{pmatrix}$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/PointLinePlane.lean
+      declaration: Arche.Drills.Items.PointLinePlane.build_a_triangle
+      scope: v_1 is an eigenvector for 4, Av_2 = (5,1), and Av_2 = a v_1 + b v_2 holds exactly for a = 1 and b = 4. The
+        matrix in the new basis is the one of the explanation.
+- name: powers
+  title: Sums of powers
+  show: 2
+  place: before the proof from memory
+  note: '*Do not look for the roots.* For $t^2 + at + b$ the sum of the roots is $-a$, and the product is $b$. For powers
+    use the equation that every root satisfies, or the trace of a power of a matrix.'
+  items:
+  - id: dev.lin.invariant.flag.point-line-plane/without-the-roots
+    marks: {purpose: power-sums, capability: apply, about: [lin.charpoly.trace-sum], needs: [], world: a quadratic equation,
+      load: 1}
+    form: numbers
+    question: 'Let $\lambda$ and $\mu$ be the two solutions of $t^2 - 3t + 1 = 0$. Find:'
+    rows:
+    - $\lambda + \mu$
+    - $\lambda^2 + \mu^2$
+    - $\lambda^3 + \mu^3$
+    answer:
+    - 3
+    - 7
+    - 18
+    explanation: '$t^2 - 3t + 1 = (t - \lambda)(t - \mu)$, so the sum is $3$. Each solution satisfies $t^2 = 3t - 1$ and
+      $t^3 = 3t^2 - t$. Add the equations for $\lambda$ and $\mu$: the sum of the squares is $3 \cdot 3 - 2 = 7$, and the
+      sum of the cubes is $3 \cdot 7 - 3 = 18$.'
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/PointLinePlane.lean
+      declaration: Arche.Drills.Items.PointLinePlane.without_the_roots
+      scope: Any two different solutions, in the real or complex numbers or any other commutative ring without zero divisors,
+        have the sums 3, 7 and 18; the factorisation and the two equations of the explanation hold. There are exactly two
+        real solutions.
+  - id: dev.lin.invariant.flag.point-line-plane/trace-of-a-power
+    marks: {purpose: power-sums, capability: apply, about: [lin.charpoly.trace-sum, lin.charpoly.triangular], needs: [],
+      world: real matrices, load: 1, belief: For the trace of a power one needs a basis of eigenvectors.}
+    form: numbers
+    question: 'A real $3$ by $3$ matrix $A$ has the characteristic polynomial $(t - 1)^2(t - 3)$. Find:'
+    rows:
+    - $\operatorname{tr}(A^2)$
+    - $\det(A^3)$
+    answer:
+    - 11
+    - 27
+    explanation: The eigenvalues, each as often as it is a root, are $1, 1, 3$. So $\operatorname{tr}(A^2) = 1 + 1 + 9 =
+      11$ $\det A = 1 \cdot 1 \cdot 3 = 3$, and $\det(A^3) = 3^3 = 27$. It does not matter whether $A$ has a basis of eigenvectors.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/PointLinePlane.lean
+      declaration: Arche.Drills.Items.PointLinePlane.trace_of_a_power
+      scope: Every real 3 by 3 matrix with this characteristic polynomial has tr(A^2) = 11, det A = 3 and det(A^3) = 27.
+        There is such a matrix with a basis of eigenvectors and one without.

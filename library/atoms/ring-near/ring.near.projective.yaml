@@ -1,0 +1,29 @@
+id: ring.near.projective
+kind: statement
+cluster: ring-near
+status: draft
+title: Projective means free near every point, on finitely many pieces
+gist: A module is finitely generated and projective exactly if finitely many pieces cover everything and the module
+  has a finite basis on each of them.
+body: |-
+  Let $R$ be a commutative ring with $1$ and $M$ an $R$-module. The following are equivalent.
+
+  (a) $M$ is finitely generated and projective.
+
+  (b) There are $f_1,\dots,f_k\in R$ that generate the ideal $R$ such that for each $i$ the module $M_{f_i}$ has a finite basis over $R_{f_i}$.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: mod.exact.projective
+  capability: read
+  reason: Projective modules are the direct summands of free modules.
+- atom: ring.comm.fractions
+  capability: read
+  reason: The module is considered after inverting one element.
+relations:
+- relation: illuminates
+  target: top.bundles.swan
+  reason: There vector bundles on a space are the finitely generated projective modules over its ring of continuous
+    functions.

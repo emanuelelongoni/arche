@@ -1,0 +1,40 @@
+id: x.ring.near.counting-generators.solution
+kind: solution
+cluster: ring-near
+status: draft
+title: Calculate modulo the maximal ideal
+gist: The first module needs two generators, a power of the ideal is counted by monomials of one degree, and injective
+  maps cannot be recognised modulo the maximal ideal.
+body: |-
+  *The argument*
+
+  *Step 1.* We solve (a). The ring $R$ is local with $\mathfrak m=3R$ and $R/\mathfrak m=\mathbb F_3$ by [[ring.points.local-prime]]. Modulo $3$ the two generators of $N$ are $(0,0,0)$ and $(1,2,0)$. So $M/\mathfrak mM=\mathbb F_3^3/\langle(1,2,0)\rangle$ has the dimension $2$, and $M$ needs exactly two generators. In this space the class of the first unit vector is $-2$ times that of the second. So the classes of the second and the third unit vector form a basis, and these two generate $M$.
+
+  *Step 2.* We solve (b). By [[ring.points.local-prime]] $R$ is local, with the maximal ideal $\mathfrak m=(x,y)$ and $R/\mathfrak m=k$. The $n+1$ products $x^iy^{n-i}$ generate $\mathfrak m^n$. By [[ring.near.minimal-generators]] we have to show that they are independent modulo $\mathfrak m^{n+1}$. Let $\sum_ic_ix^iy^{n-i}\in\mathfrak m^{n+1}$ with $c_i\in k$. After multiplication by some $g\in k[x,y]$ with $g(0,0)\ne0$ this is a polynomial in which every term has a degree of at least $n+1$. Its part of degree $n$ is $g(0,0)\sum_ic_ix^iy^{n-i}$. So all $c_i$ are $0$.
+
+  *Step 3.* We solve (c). It is not true. Over the ring in (a) let $f:R\to R/9R$ send $1$ to the class of $1$. Modulo $3$ this is the identity of $\mathbb F_3$. But $f(9)=0$. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+solves: x.ring.near.counting-generators
+requires:
+- atom: ring.points.local-prime
+  capability: apply
+  reason: Rings of fractions at a prime ideal are local.
+- atom: ring.near.minimal-generators
+  capability: apply
+  reason: Generators are the same as spanning sets modulo the maximal ideal.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: We solve (a).
+  title: A quotient of a free module
+- id: s2
+  output: We solve (b).
+  title: Powers of an ideal
+- id: s3
+  output: We solve (c).
+  title: Injective maps

@@ -317,7 +317,7 @@ What a construction loses, and how to keep account of it.
 ### In how many ways can two modules be stuck together?
 
 1. **What does a pair of extensions add up to?** 3 atoms.
-   - *Needs, traced:* [What does chasing a diagram really prove?](#exact) · [Are there enough objects that catch every map?](categories.md#factorise) · [What is needed to do linear algebra without vectors?](categories.md#factorise) · [Which projective modules are not free?](rings.md#k0)
+   - *Needs, traced:* [What does chasing a diagram really prove?](#exact) · [Are there enough objects that catch every map?](categories.md#factorise) · [What is needed to do linear algebra without vectors?](categories.md#factorise) · [What can a matrix with $E^2=E$ look like?](rings.md#local)
 2. **What do Tor and Ext continue?** 6 atoms.
    - *Needs, traced:* [What does chasing a diagram really prove?](#exact)
 3. **What is common to extensions of modules and of groups?** *(bridge)* 5 atoms.
@@ -330,7 +330,7 @@ What a construction loses, and how to keep account of it.
 ### How long must a resolution be?
 
 1. **Why may one choose any resolution?** 4 atoms.
-   - *Needs, traced:* [Which projective modules are not free?](rings.md#k0) · [What can one element generate?](rings.md#ring-actions)
+   - *Needs, traced:* [What can a matrix with $E^2=E$ look like?](rings.md#local) · [What can one element generate?](rings.md#ring-actions)
 2. **What does the length measure?** 3 atoms.
    - *Needs, traced:* [What do Tor and Ext continue?](#extensions-modules) · [When does the chain of relations among relations stop?](rings.md#syzygies)
 
@@ -343,7 +343,7 @@ What a construction loses, and how to keep account of it.
 2. **How is a total complex read by its rows?** *(tangent)* 5 atoms.
    - *Needs, traced:* [What does dividing out the kernel leave?](groups.md#homs) · [Which subgroups are kernels?](groups.md#homs) · [How do the cosets form a group?](groups.md#quotient-group)
 3. **What remains of complexes when only their homology counts?** 4 atoms.
-   - *Needs, traced:* [What do Tor and Ext continue?](#extensions-modules) · [Are there enough objects that catch every map?](categories.md#factorise) · [What is needed to do linear algebra without vectors?](categories.md#factorise) · [Which properties can be checked at each point?](rings.md#local)
+   - *Needs, traced:* [What do Tor and Ext continue?](#extensions-modules) · [Are there enough objects that catch every map?](categories.md#factorise) · [What is needed to do linear algebra without vectors?](categories.md#factorise) · [What may be checked near each point?](rings.md#local)
 
 <a id="spectral-sequences"></a>
 

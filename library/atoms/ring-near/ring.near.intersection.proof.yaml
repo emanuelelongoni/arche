@@ -1,0 +1,44 @@
+id: ring.near.intersection.proof
+kind: proof
+cluster: ring-near
+status: draft
+title: The ideal of possible denominators
+gist: The denominators that clear a given fraction form an ideal, and if it lies in no maximal ideal, then one is
+  a denominator.
+body: |-
+  *The argument*
+
+  *Step 1.* We prove (a). Clearly $R$ is contained in the intersection. Let $x\in K$ lie in $R_P$ for every maximal ideal $P$. The set $I=\{r\in R:rx\in R\}$ is an ideal of $R$. For each maximal $P$ we have $x=\frac as$ with $s\notin P$, so $s\in I$ and $I\not\subseteq P$. By [[ring.maximal.above]] $I=R$. So $1\in I$ and $x\in R$.
+
+  *Step 2.* We begin with (b). Let all $R_P$ be integrally closed, and let $x\in K$ be integral over $R$. Then $x$ satisfies the same equation over each $R_P$. So $x\in R_P$ for every maximal ideal $P$, and $x\in R$ by (a).
+
+  *Step 3.* Conversely let $R$ be integrally closed, and let $x\in K$ be integral over $R_P$. In the equation of [[ring.comm.integral]] we write the coefficients with one denominator $s\in R\setminus P$, so
+  $$x^n+\frac{a_1}sx^{n-1}+\dots+\frac{a_n}s=0,\qquad a_i\in R .$$
+  Multiplying by $s^n$ gives $(sx)^n+a_1(sx)^{n-1}+a_2s(sx)^{n-2}+\dots+a_ns^{n-1}=0$. So $sx$ is integral over $R$ and lies in $R$. Hence $x=\frac{sx}s\in R_P$. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: ring.near.intersection
+requires:
+- atom: ring.maximal.above
+  capability: apply
+  reason: Every proper ideal lies in a maximal ideal.
+- atom: ring.comm.integral
+  capability: apply
+  reason: Integrality is tested with one equation.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: We prove (a).
+  title: The intersection
+- id: s2
+  output: We begin with (b).
+  title: Integrally closed from the local rings
+  after:
+  - s1
+- id: s3
+  output: Conversely let $R$ be integrally closed, and let $x\in K$ be integral over $R_P$.
+  title: The local rings of an integrally closed domain

@@ -1,0 +1,41 @@
+id: ring.near.rank.proof
+kind: proof
+cluster: ring-near
+status: draft
+title: A minor that is not zero
+gist: A determinant is calculated before or after passing to the residue field with the same result, so the rank
+  is large where some minor is not zero.
+body: |-
+  *The argument*
+
+  *Step 1.* The determinant is a sum of products of entries. So the $r$-minors of the image of $A$ over $k(P)$ are the images of the $r$-minors of $A$. The image of $d\in R$ in $k(P)$ is not $0$ exactly if $d\notin P$. So (a) follows from [[lin.rank.minors]].
+
+  *Step 2.* If $d\notin P$ and $Q\subseteq P$, then $d\notin Q$. So (b) follows from (a).
+
+  *Step 3.* We prove (c) with $R=\mathbb Z$. At the prime ideal $(0)$ the field is $\mathbb Q$, and at $(p)$ it is $\mathbb F_p$. By (b) the rank modulo $p$ is at most $r$. For $r=0$ there is nothing more to prove. For $r\ge1$ some $r$-minor $d$ is not $0$. If $p$ does not divide $d$, then the rank modulo $p$ is at least $r$. Only finitely many prime numbers divide $d$. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: ring.near.rank
+requires:
+- atom: lin.rank.minors
+  capability: apply
+  reason: The rank is at least r exactly if some square part with r rows has a determinant other than zero.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The determinant is a sum of products of entries.
+  title: Minors at a point
+- id: s2
+  output: If $d\notin P$ and $Q\subseteq P$, then $d\notin Q$.
+  title: Smaller prime ideals
+  after:
+  - s1
+- id: s3
+  output: We prove (c) with $R=\mathbb Z$.
+  title: Integer matrices
+  after:
+  - s1

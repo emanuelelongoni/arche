@@ -1,0 +1,45 @@
+id: ring.near.exact.proof
+kind: proof
+cluster: ring-near
+status: draft
+title: First the composite, then two submodules
+gist: Near every point the composite is zero, so it is zero, and then the image and the kernel are two submodules
+  that agree near every point.
+body: |-
+  *The argument*
+
+  *Step 1.* If $\operatorname{im}f=\ker g$, then $\operatorname{im}f_P=\ker g_P$ for every prime ideal $P$ by [[ring.comm.fractions-exact]].
+
+  *Step 2.* Conversely let $\operatorname{im}f_P=\ker g_P$ for every maximal ideal $P$. For $a\in A$ the element $\frac{g(f(a))}1=g_P(f_P(\frac a1))$ of $C_P$ is $0$ for every maximal ideal $P$. By part (a) of [[ring.comm.local-zero]] $g(f(a))=0$. So $\operatorname{im}f\subseteq\ker g$.
+
+  *Step 3.* By [[ring.comm.fractions-exact]] we have $(\operatorname{im}f)_P=\operatorname{im}f_P$ and $(\ker g)_P=\ker g_P$ inside $B_P$. So these two submodules of $B$ agree near every maximal ideal. By part (c) of [[ring.comm.local-zero]] they are equal. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: ring.near.exact
+requires:
+- atom: ring.comm.fractions-exact
+  capability: apply
+  reason: Fractions keep exact sequences, kernels and images.
+- atom: ring.comm.local-zero
+  capability: apply
+  reason: An element is zero, and two submodules are equal, if this holds near every maximal ideal.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: If $\operatorname{im}f=\ker g$, then $\operatorname{im}f_P=\ker g_P$ for every prime ideal $P$ by [[ring.comm.fractions-exact]].
+  title: From everywhere to near
+- id: s2
+  output: Conversely let $\operatorname{im}f_P=\ker g_P$ for every maximal ideal $P$.
+  title: The composite
+  after:
+  - s1
+- id: s3
+  output: By [[ring.comm.fractions-exact]] we have $(\operatorname{im}f)_P=\operatorname{im}f_P$ and $(\ker g)_P=\ker
+    g_P$ inside $B_P$.
+  title: Image and kernel
+  after:
+  - s2

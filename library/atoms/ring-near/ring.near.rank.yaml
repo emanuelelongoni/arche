@@ -1,0 +1,30 @@
+id: ring.near.rank
+kind: statement
+cluster: ring-near
+status: draft
+title: The rank of a matrix at each prime ideal
+gist: The rank of a matrix over a commutative ring can only drop when one goes to a special prime ideal, and an
+  integer matrix keeps its rank modulo almost all prime numbers.
+body: |-
+  Let $A$ be a matrix over a commutative ring $R$. For a prime ideal $P$ let $r_A(P)$ be the rank of the image of $A$ over the field $k(P)=R_P/PR_P$. For $r\ge1$ an *$r$-minor* of $A$ is the determinant of a matrix that one gets by choosing $r$ rows and $r$ columns.
+
+  (a) For $r\ge1$ we have $r_A(P)\ge r$ if and only if some $r$-minor of $A$ does not lie in $P$. So $\{P:r_A(P)\ge r\}$ is the union of the open sets $D(d)$ for the $r$-minors $d$.
+
+  (b) If $Q\subseteq P$ are prime ideals, then $r_A(Q)\ge r_A(P)$.
+
+  (c) Let $A$ be an integer matrix of rank $r$ over $\mathbb Q$. Then its rank modulo $p$ is at most $r$ for every prime number $p$, and equal to $r$ for all but finitely many $p$.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: lin.rank.minors
+  capability: read
+  reason: Over a field the rank is found from the determinants of square parts.
+- atom: ring.points.local-prime
+  capability: read
+  reason: The residue field of a prime ideal is where the entries take their values.
+relations:
+- relation: illuminates
+  target: ring.near.spread
+  reason: The quotient of the free module by the columns needs few generators exactly where the rank is large.

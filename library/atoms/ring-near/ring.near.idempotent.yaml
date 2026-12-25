@@ -1,0 +1,26 @@
+id: ring.near.idempotent
+kind: statement
+cluster: ring-near
+status: draft
+title: Near every point an idempotent matrix is diagonal
+gist: An idempotent matrix over a commutative ring becomes diagonal with ones and zeros on a neighbourhood of each
+  prime ideal, so its rank is constant near each point.
+body: |-
+  Let $R$ be a commutative ring with $1$ and $E$ an $n\times n$ matrix over $R$ with $E^2=E$. Let $P$ be a prime ideal and $r$ the rank of $E$ over the field $k(P)=R_P/PR_P$. Then there are $f\in R\setminus P$ and an invertible matrix $W$ over the ring $R_f$ of fractions with the powers of $f$ as denominators such that
+  $$W^{-1}EW=\operatorname{diag}(\underbrace{1,\dots,1}_{r},0,\dots,0).$$
+
+  (a) The rank of $E$ is $r$ over $k(Q)$ for every prime ideal $Q$ with $f\notin Q$.
+
+  (b) If $R$ has exactly one maximal ideal, then every finitely generated projective $R$-module has a finite basis.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: ring.points.local-prime
+  capability: read
+  reason: The rank is taken over the residue field of a prime ideal.
+relations:
+- relation: illuminates
+  target: top.bundles.projections
+  reason: A continuous family of projections has locally constant rank for the same reason.

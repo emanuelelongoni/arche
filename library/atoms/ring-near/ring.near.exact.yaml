@@ -1,0 +1,22 @@
+id: ring.near.exact
+kind: statement
+cluster: ring-near
+status: draft
+title: Exactness can be checked near each point
+gist: A sequence of modules over a commutative ring is exact if and only if it is exact after localising at every
+  maximal ideal.
+body: |-
+  Let $R$ be a commutative ring with $1$, and let $f:A\to B$ and $g:B\to C$ be linear maps of $R$-modules. Then
+  $$\operatorname{im}f=\ker g\quad\Longleftrightarrow\quad\operatorname{im}f_P=\ker g_P\ \text{ for every maximal ideal }P\text{ of }R .$$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: ring.comm.fractions
+  capability: read
+  reason: Modules of fractions and the maps between them are used in the statement.
+relations:
+- relation: illuminates
+  target: ring.comm.local-zero
+  reason: That a map is injective or surjective is exactness at one place, so part (b) there is a case of this.

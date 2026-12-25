@@ -1,0 +1,41 @@
+id: ring.near.eg-squarefree
+kind: example
+cluster: ring-near
+status: draft
+title: Near every prime number like the integers
+gist: The fractions with squarefree denominators have one generator near every prime number and no finite set of
+  generators altogether.
+body: |-
+  *The group*
+
+  Let $M$ be the set of all rational numbers $\frac ab$ with an integer $a$ and a denominator $b\ge1$ that is not divisible by the square of a prime number. The least common multiple of two such denominators is again of this kind. So $M$ is closed under sums, and it is a module over $\mathbb Z$. For example $\frac56\in M$ and $\frac14\notin M$.
+
+  *Near one prime number*
+
+  Let $p$ be a prime number and $\mathbb Z_{(p)}$ the ring of the fractions with a denominator that $p$ does not divide. Then
+  $$M_{(p)}=\frac1p\,\mathbb Z_{(p)} .$$
+  Indeed $\frac1p\in M$. Conversely $p$ divides the denominator of an element of $M$ at most once, so $p$ times this element lies in $\mathbb Z_{(p)}$. So $M_{(p)}$ has one generator, and multiplication by $\frac1p$ is an isomorphism from $\mathbb Z_{(p)}$ to $M_{(p)}$.
+
+  *Altogether*
+
+  Finitely many elements of $M$ have a common denominator $b$. If the prime number $q$ does not divide $b$, then $\frac1q$ is not a combination of them. So $M$ is not finitely generated. In particular $M\not\cong\mathbb Z$, although $M_{(p)}\cong\mathbb Z_{(p)}$ for every prime number $p$. There is no contradiction to [[ring.comm.local-zero]], because the isomorphisms do not come from one map between $\mathbb Z$ and $M$.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: ring.comm.fractions
+  capability: apply
+  reason: Modules of fractions are calculated for a group of rational numbers.
+relations:
+- relation: example-of
+  target: ring.comm.fractions
+  reason: A group of rational numbers is a module over the integers, and all its localisations are inside the rational
+    numbers.
+parts:
+- id: the-group
+  title: The group
+- id: near-one-prime-number
+  title: Near one prime number
+- id: altogether
+  title: Altogether

@@ -497,7 +497,7 @@ Near each point there are solutions, and two of them differ by a section of a sh
 
 *What belongs here.* A reading belongs if it puts together local solutions of one problem, or says why this fails. How spaces themselves are glued belongs to *New spaces from old*. Differences on a graph belong to *What a graph can mean*; here they are one case. Choices of representatives in a group belong to *What a choice leaves behind*. Cohomology in higher degrees belongs to *How can algebra count holes?* and to its successors.
 
-1. **Which properties can be checked near each point?** 2 atoms.
+1. **Which properties can be checked near each point?** **Exists:** `dev.top.sheaves.sheaf.near-each-point`. 2 atoms.
    - *Answer:* Those for which local pieces that agree on the overlaps always come from exactly one whole. A rule that gives each open set its functions of some kind, with restrictions, and has this property, is a sheaf. A section of a sheaf is known from its germs. A map of sheaves is called surjective if every section is an image near each point. A rule without the property can be repaired: take all families of germs that near each point come from one section.
    - *Opening:* Take the function $x$ on the interval from $-n$ to $n$, for $n=1,2,3,\ldots$. Each of these functions is bounded, and any two agree where both are defined. Put them together, and the result is not bounded. With *continuous* instead of *bounded* this cannot happen. What is the difference between the two words?
    - *Afterwards the reader can* decide whether a rule for functions can be glued, and say whether existence or uniqueness fails

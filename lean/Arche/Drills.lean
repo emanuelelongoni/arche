@@ -54,6 +54,7 @@ import Arche.Drills.Items.LedBack
 import Arche.Drills.Items.MakeItZero
 import Arche.Drills.Items.MissedPoints
 import Arche.Drills.Items.MoveTheList
+import Arche.Drills.Items.NearEachPoint
 import Arche.Drills.Items.OneAndAll
 import Arche.Drills.Items.OneEntryForEach
 import Arche.Drills.Items.OneInFive

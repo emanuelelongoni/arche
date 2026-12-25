@@ -6,6 +6,7 @@ import Arche.Drills.Claims.Bases
 import Arche.Drills.Claims.Cosets
 import Arche.Drills.Claims.Counting
 import Arche.Drills.Claims.Dedekind
+import Arche.Drills.Claims.Dimensions
 import Arche.Drills.Claims.IndexOfIntersection
 import Arche.Drills.Claims.Lagrange
 import Arche.Drills.Claims.OrbitStabiliser
@@ -24,6 +25,7 @@ import Arche.Drills.Items.ChangingPlaces
 import Arche.Drills.Items.Coset
 import Arche.Drills.Items.Dedekind
 import Arche.Drills.Items.Equality
+import Arche.Drills.Items.ForcedToShare
 import Arche.Drills.Items.IndexOfIntersection
 import Arche.Drills.Items.Lagrange
 import Arche.Drills.Items.MakeItZero
@@ -190,6 +192,8 @@ import Arche.Drills.Items.WhatGoesForX
 import Arche.Drills.Items.DoValuesDecide
 import Arche.Drills.Items.InsteadOfExponents
 import Arche.Drills.Items.WhatIsAValue
+import Arche.Drills.Items.InADenominator
+import Arche.Drills.Items.AroundAPrime
 import Arche.Drills.Items.EnoughOpens
 import Arche.Drills.Items.Stages
 import Arche.Drills.Items.TwoPointMaps
@@ -211,6 +215,8 @@ import Arche.Drills.Items.AllOrNone
 import Arche.Drills.Items.ConsistentChoices
 import Arche.Drills.Items.RootsCoincide
 import Arche.Drills.Items.WhichPermutations
+import Arche.Drills.Items.AsManyAsDegree
+import Arche.Drills.Items.WhatIsLeft
 import Arche.Drills.Items.FewSets
 import Arche.Drills.Items.SameSpace
 import Arche.Drills.Items.ArrowsBetween
@@ -231,10 +237,18 @@ import Arche.Drills.Items.SuperfluousPoint
 import Arche.Drills.Items.OrbitsApart
 import Arche.Drills.Items.WhereDidItGo
 import Arche.Drills.Items.NameForEveryNumber
+import Arche.Drills.Claims.WithoutOrigin
+import Arche.Drills.Items.TwoRails
 import Arche.Drills.Items.SameGraph
 import Arche.Drills.Items.EveryPoint
 import Arche.Drills.Items.DigitsToTheLeft
+import Arche.Drills.Items.HoldTogether
+import Arche.Drills.Items.LineOnce
+import Arche.Drills.Items.HowFewColours
+import Arche.Drills.Items.NoDents
+import Arche.Drills.Items.WhichNumbersAreWhole
 import Arche.Drills.Items.DeservedTopology
 import Arche.Drills.Items.TwoClimbers
 import Arche.Drills.Items.SequencesSee
 import Arche.Drills.Items.CloseEnough
+import Arche.Drills.Items.TheCar

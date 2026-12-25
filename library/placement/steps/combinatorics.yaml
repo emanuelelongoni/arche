@@ -1,0 +1,18 @@
+# Steps that go deeper into a reading the reader has, or from it into another subject. The form is in ../README.md.
+# `ask` never gives away the answer, and `why` says what the reader has already that leads there.
+deepen:
+  counting-means/how-count-overlaps:
+    - to: comb.order.mobius
+      ask: 'You know the sums of a function over all smaller elements of an ordered set. How do you get the function back?'
+      why: 'For finitely many finite sets, the sizes of the common parts give the number of elements that lie in exactly the sets one has chosen. That is this question for the subsets of a finite set, ordered by inclusion.'
+      needs: [groups]
+  series-memory/what-last-step-tells:
+    - to: comb.paths.barriers
+      ask: 'A path goes up or down by $1$ in each step. How many paths of a given length stay strictly between two walls?'
+      why: 'Balanced brackets are paths that never go below their beginning and return to it. There is one wall, and it is below.'
+expand:
+  graph-means/when-every-line-once:
+    - to: logic.complexity.hamilton-cycle
+      in: Logic
+      ask: 'How hard is it to decide whether a graph has a round trip that visits every vertex exactly once?'
+      why: 'In a connected graph the degrees decide whether a closed walk uses every edge exactly once. For the round trip through all vertices they do not decide.'

@@ -469,3 +469,55 @@ if reading("dev.lin.dimension.equal.two-for-one"):
             if (x, y) in inner:
                 f.box(O[0] + u * x, O[1] + u * y, u, u, "l", r=0)
             f.text(O[0] + u * x + u / 2, O[1] + u * y + u / 2 + 5, str(border.get((x, y), "?")), size=13)
+
+
+if reading("dev.lin.dimension.meeting.forced-to-share"):
+    poly = lambda ps: "M" + "L".join(f"{x:.1f} {y:.1f}" for x, y in ps) + "Z"
+    # Two planes through 0: a level one and an upright one, with the common line.
+    with Fig("planes", 184) as f:
+        O = (128, 98); a, b, c = (74, 14), (-46, 30), (0, -66)          # a: the common line, b: level, c: upright
+        P = lambda r, s, t: (O[0] + r * a[0] + s * b[0] + t * c[0], O[1] + r * a[1] + s * b[1] + t * c[1])
+        f.path(poly([P(-1, -1, 0), P(1, -1, 0), P(1, 1, 0), P(-1, 1, 0)]), "wash")
+        f.path(poly([P(-1, 0, -1), P(1, 0, -1), P(1, 0, 1), P(-1, 0, 1)]), "wash")
+        f.path(poly([P(-1, -1, 0), P(1, -1, 0), P(1, 1, 0), P(-1, 1, 0)]), "h")
+        f.path(poly([P(-1, 0, -1), P(1, 0, -1), P(1, 0, 1), P(-1, 0, 1)]), "h")
+        f.line(*P(-1.25, 0, 0), *P(1.25, 0, 0), "l"); f.dot(*O, "a", 4)
+
+    # dim U = 3, dim W = 4, dim of the intersection 2, dim of the sum 5: heights in steps of 34.
+    with Fig("diamond", 190) as f:
+        d = {"_U_ \u2229 _W_": (150, 2), "_U_": (84, 3), "_W_": (206, 4), "_U_ + _W_": (140, 5)}
+        Y = lambda k: 172 - 34 * (k - 1.4)
+        (i, u, w, s) = d
+        assert d[s][1] + d[i][1] == d[u][1] + d[w][1] and d[s][0] - d[w][0] == d[u][0] - d[i][0]
+        for k in range(2, 6):
+            f.line(34, Y(k), 240, Y(k), "h"); f.text(22, Y(k) + 5, str(k), size=13)
+        f.line(d[i][0], Y(2), d[w][0], Y(4)); f.line(d[u][0], Y(3), d[s][0], Y(5))
+        for p, q in ((i, u), (w, s)):
+            f.path(f"M{d[p][0]} {Y(d[p][1])}L{d[q][0]} {Y(d[q][1])}", "l", ' stroke-dasharray="5 4"')
+        for n, (x, k) in d.items():
+            f.dot(x, Y(k), "b", 5)
+            f.text(x + {i: 0, u: -16, w: 18, s: 0}[n], Y(k) + {i: 21, u: -6, w: 5, s: -10}[n], n)
+
+    with Fig("three", 150) as f:
+        u = 46; Q = lambda x, y: (128 + u * x, 78 - u * y)
+        for x, y, n, dx, dy in ((1, 0, "_U_", 12, 5), (0, 1, "_V_", 12, 2), (1, 1, "_W_", 12, 2)):
+            r = 1.9 if (x, y) == (1, 0) else 1.45
+            f.line(*Q(-r * x, -r * y), *Q(r * x, r * y)); f.text(Q(r * x, r * y)[0] + dx, Q(r * x, r * y)[1] + dy, n)
+        f.dot(*Q(0, 0), "a", 4)
+
+    with Fig("chain", 150) as f:
+        O = (124, 92); a, b, c = (70, 12), (-46, 28), (0, -62)
+        P = lambda r, s, t: (O[0] + r * a[0] + s * b[0] + t * c[0], O[1] + r * a[1] + s * b[1] + t * c[1])
+        f.path(poly([P(-1, -1, 0), P(1, -1, 0), P(1, 1, 0), P(-1, 1, 0)]), "wash")
+        f.line(*P(-1, 0, 0), *P(1, 0, 0)); f.arrow(*O, *P(0, 0, 1.2), k="h", cut=(0, 0)); f.dot(*O, "a", 4)
+        f.text(O[0] - 10, O[1] - 7, "0"); f.text(P(1, 0, 0)[0] + 17, P(1, 0, 0)[1] + 5, "1"); f.text(P(.55, .75, 0)[0], P(.55, .75, 0)[1], "2"); f.text(P(.8, 0, .9)[0], P(.8, 0, .9)[1], "3")
+
+    # Two patterns, with 4 and with 6 beats. They differ early, so that the picture does not answer the problem.
+    with Fig("beats", 190) as f:
+        p, q = (3, 1, 2, 1), (3, 1, 1, 2, 1, 1)
+        for j, r in enumerate((p, q)):
+            y = 82 + 84 * j
+            f.line(16, y, 244, y, "h")
+            for i in range(12):
+                h = 18 * r[i % len(r)]
+                f.box(20 + 18.6 * i, y - h, 12, h, "wash", r=0); f.box(20 + 18.6 * i, y - h, 12, h, "l" if i < len(r) else "h", r=0)

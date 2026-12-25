@@ -2,7 +2,7 @@ id: grp.invertible.commuting-matrices
 kind: statement
 cluster: grp-invertible
 status: draft
-title: What commutes with a matrix moves its cyclic vectors in exactly one way
+title: Between two cyclic vectors there is exactly one commuting matrix
 gist: If one vector and its images under a matrix span the space, then a commuting matrix is known from where it
   sends that vector, and the invertible ones carry each such vector to each other in exactly one way.
 body: |-
@@ -10,12 +10,11 @@ body: |-
 
   (a) If $v$ is a cyclic vector and $w\in F^n$ is any vector, then exactly one matrix $h$ satisfies $hg=gh$ and $hv=w$.
 
-  (b) If $v$ is a cyclic vector and $h\in C(g)$, then $hv$ is a cyclic vector. If $v$ and $w$ are cyclic vectors, then exactly one $h\in C(g)$ satisfies $hv=w$.
+  (b) If $v$ is a cyclic vector and $h\in C(g)$, then $hv$ is a cyclic vector. If $v$ and $w$ are cyclic vectors, then exactly one $h\in C(g)$ satisfies $hv=w$. So if $F$ is finite, the group $C(g)$ has as many elements as $g$ has cyclic vectors, for every $n$.
 
   (c) Let $n=2$, let $F$ have $q$ elements, and let $g$ be any matrix that is not scalar. Then $g$ has a cyclic vector, the number $r$ of the lines through $0$ in $F^2$ that $g$ maps into themselves is $0$, $1$ or $2$, and
   $$|C(g)|=q^2-1-r(q-1).$$
-
-  So by (b) the group $C(g)$ has as many elements as $g$ has cyclic vectors.
+  A line that $g$ sends to $0$ counts among the $r$ lines.
 source:
   path: docs/commissions/next-designs/README.md
   original: true

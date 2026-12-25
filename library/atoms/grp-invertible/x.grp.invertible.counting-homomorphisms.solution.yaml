@@ -1,0 +1,48 @@
+id: x.grp.invertible.counting-homomorphisms.solution
+kind: solution
+cluster: grp-invertible
+status: draft
+title: As many as there are for the field
+gist: Homomorphisms from the matrices correspond to homomorphisms from the multiplicative group of the field, which
+  is cyclic, and only size two over the field with two elements behaves otherwise.
+body: |-
+  *Part (a)*
+
+  For instance
+  $$\begin{pmatrix}1&1\\0&1\end{pmatrix}\begin{pmatrix}1&0\\1&1\end{pmatrix}\begin{pmatrix}1&2\\0&1\end{pmatrix}\begin{pmatrix}1&0\\3&1\end{pmatrix}
+  =\begin{pmatrix}2&1\\1&1\end{pmatrix}\begin{pmatrix}7&2\\3&1\end{pmatrix}=\begin{pmatrix}17&5\\10&3\end{pmatrix},$$
+  and modulo $5$ this is the given matrix. It is possible because $2\cdot3=1$ in this field.
+
+  *Part (b)*
+
+  There are two if $q$ is odd, one if $q$ is even, and two in the exceptional case $n=q=2$.
+
+  Leave the exceptional case aside. By [[grp.invertible.abelian-image]] every homomorphism is $g\mapsto\psi(\det g)$ for exactly one homomorphism $\psi\colon F^\ast\to\{1,-1\}$, and every such $\psi$ gives one. The group $F^\ast$ is cyclic of order $q-1$ ([[grp.abelian.finite-subgroup-of-field-cyclic]]). So $\psi$ is known from the image $z$ of a generator, and every $z$ with $z^{q-1}=1$ is allowed. For odd $q$ both $1$ and $-1$ are. For even $q$ only $1$ is.
+
+  For $n=q=2$ the group $GL_2(F)$ permutes the three non-zero vectors in all six ways. A homomorphism to $\{1,-1\}$ sends conjugate elements to the same value, so it has one value on the three exchanges of two vectors. The exchanges generate the group. So there are at most two homomorphisms, and there are two, the constant one and the sign.
+
+  *Part (c)*
+
+  There are $q-1$. Outside the exceptional case they correspond as before to the homomorphisms $F^\ast\to F^\ast$. A generator may go to any of the $q-1$ elements $z$ of $F^\ast$, because each satisfies $z^{q-1}=1$. For $n=q=2$ the group $F^\ast$ has one element, so there is one homomorphism, and $q-1=1$ is right here too.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+solves: x.grp.invertible.counting-homomorphisms
+requires:
+- atom: grp.invertible.abelian-image
+  capability: apply
+  reason: The homomorphisms are the functions $\psi(\det g)$.
+- atom: grp.abelian.finite-subgroup-of-field-cyclic
+  capability: apply
+  reason: The multiplicative group of a finite field is cyclic.
+- atom: grp.homs.homs-from-cyclic
+  capability: apply
+  reason: A homomorphism from a cyclic group is known from the image of a generator.
+parts:
+- id: part-a
+  title: Part (a)
+- id: part-b
+  title: Part (b)
+- id: part-c
+  title: Part (c)

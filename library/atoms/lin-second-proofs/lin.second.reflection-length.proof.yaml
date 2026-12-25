@@ -1,0 +1,90 @@
+id: lin.second.reflection-length.proof
+kind: proof
+cluster: lin-second-proofs
+status: draft
+title: Reduce what moves by one dimension
+gist: A reflection in a suitable difference Tv-v lowers the dimension by one, and only two lines can be bad choices.
+body: |-
+  *The idea*
+
+  Let $w=Tv-v$. If $q(w)\ne0$, the reflection $r_w$ carries $Tv$ back to $v$. So $r_wT$ fixes $v$ and everything that $T$ fixes, and what moves has one dimension less. This can go on until $q$ is $0$ on all that still moves. We show that a good choice of $w$ avoids this end, unless $q$ is $0$ on $W$ from the start. In that case one extra reflection leads back to the good case.
+
+  *The argument*
+
+  Let $b$ be the bilinear form of $q$, let $D=T-1$, and let $F$ be the space of the vectors fixed by $T$.
+
+  *Step 1.* $W=F^\perp$, and (a) holds. For $u\in F$ we have $b(Dv,u)=b(Tv,Tu)-b(v,u)=0$. So $W\subseteq F^\perp$, and both have the dimension $n-\dim F$. A product of $k$ reflections in $u_1,\ldots,u_k$ fixes all vectors orthogonal to all $u_i$. So $\dim F\ge n-k$ and $k\ge d$.
+
+  *Step 2.* Let $w=Dv$ with $q(w)\ne0$. Then the space $W'$ that belongs to $r_wT$ is $W\cap v^\perp$, and it has the dimension $d-1$. We have $q(Tv)=q(v)$, so $b(w,Tv+v)=0$, and $r_w(Tv)=r_w\bigl(\frac12(Tv+v)+\frac12w\bigr)=v$. So $r_wT$ fixes $v$. It fixes $F$ as well, since $w\in W=F^\perp$. As $v\notin F$, it fixes a space of dimension at least $n-d+1$. If it fixed a larger one, $T=r_w(r_wT)$ would fix a space of a dimension greater than $n-d$. So it fixes exactly $F+Kv$, and by the first step $W'=(F+Kv)^\perp=W\cap v^\perp$.
+
+  *Step 3.* If $q$ is $0$ on $W$, then $d$ is even, $2d\le n$ and $\det T=1$. Expanding $q(v+Dv)=q(v)$ gives $b(v,Dv)=0$ for all $v$. So $\beta(v,v')=b(v,Dv')$ is an alternating bilinear form on $V$. We have $\beta(v,v')=0$ for all $v$ exactly if $v'\in F$. So $\beta$ gives a nondegenerate alternating form on $V/F$, whose dimension is $d$, and $d$ is even [[lin.forms.alternating]]. Moreover $W\subseteq W^\perp=F$. So $2d\le n$ and $D^2=0$, and $\det(1+D)=1$.
+
+  *Step 4.* Part (b) holds. Use induction on $d$. For $d=0$ we have $T=1$. For $d=1$ choose $v$ with $q(Dv)\ne0$; by the second step $r_wT=1$. Let $d\ge2$. It is enough to find $w=Dv$ with $q(w)\ne0$ such that $q$ is not $0$ everywhere on $W\cap v^\perp$. Then $r_wT$ is a product of $d-1$ reflections. For $d=2$ every $w$ is suitable, because by the third step the odd number $d-1=1$ is not possible. Let $d\ge3$, and suppose that $w_0=Dv_0$ is not suitable. So $q$ is $0$ on the hyperplane $U=W\cap v_0^\perp$ of $W$. Hence on $W$ the form $q$ is a product $\ell m$ of two linear functions that are not $0$, and the zeros of $\ell$ are $U$. So $q$ is $0$ on at most two hyperplanes of $W$, namely the zeros of $\ell$ and of $m$. The line $Kw$ is determined by $W\cap v^\perp$: this space determines $v$ up to a factor and up to an element of $W^\perp=F$. So at most two lines $Kw$ are not suitable. But at least three lines contain vectors with $q\ne0$. As $\dim U\ge2$, there is $u\ne0$ in $U$ with $b(w_0,u)=0$. Then $w_0$, $w_0+u$ and $w_0-u$ lie on three different lines, and $q$ has the value $q(w_0)\ne0$ on each of them.
+
+  *Step 5.* Part (c) holds. By the third step $d$ is even, so $d\ge2$ and $d+2\le2d\le n$. Choose $u$ with $q(u)\ne0$. Then $u\notin W$. If $r_uTv=v$, then $Dv=r_uv-v$ is a multiple of $u$ in $W$, so it is $0$. So $r_uT$ fixes exactly $F\cap u^\perp$, and its space of differences is $W+Ku$, of the dimension $d+1$. It contains $u$, so by (b) $r_uT$ is a product of $d+1$ reflections, and $T$ is a product of $d+2$. Now let $T$ be a product of $k$ reflections in $u_1,\ldots,u_k$. By (a) $k\ge d$. If $k=d$, all vectors orthogonal to the $u_i$ lie in $F$, and both spaces have the dimension $n-d$. So $W$ is spanned by the $u_i$, which contradicts $q(u_i)\ne0$. If $k=d+1$, then $\det T=(-1)^{d+1}=-1$, against the third step. $\blacksquare$
+source:
+  path: docs/proposals/illuminating-proofs/records/2026-12-25-queue-one.md
+  original: true
+references: []
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+proves: lin.second.reflection-length
+steps:
+- id: s1
+  title: What moves
+  output: $W=F^\perp$, and part (a) holds.
+- id: s2
+  title: One reflection
+  output: If $q(w)\ne0$ for $w=Tv-v$, then $r_wT$ has the space of differences $W\cap v^\perp$, of dimension $d-1$.
+  after:
+  - s1
+- id: s3
+  title: The exceptional case
+  output: If $q=0$ on $W$, then $d$ is even, $2d\le n$ and $\det T=1$.
+  after:
+  - s1
+- id: s4
+  title: At most two bad lines
+  output: Part (b) holds.
+  after:
+  - s2
+  - s3
+- id: s5
+  title: Two more
+  output: Part (c) holds.
+  after:
+  - s1
+  - s3
+  - s4
+hypotheses:
+- hypothesis: $q$ is nondegenerate.
+  used_in:
+  - s1
+  - s2
+  - s3
+  - s4
+  - s5
+- hypothesis: $1+1\ne0$ in $K$.
+  used_in:
+  - s2
+  - s3
+  - s4
+  - s5
+requires:
+- atom: lin.forms.alternating
+  capability: apply
+  reason: A nondegenerate alternating form exists only in even dimension.
+lean:
+  path: lean/Arche/Lessons/LinearSecond/ReflectionLength.lean
+  declaration: Arche.Lessons.LinearSecond.ReflectionLength.reflectionLength
+  scope: 'Parts (a), (b) and (c) in full, and W = F^⊥, over every field with 1 + 1 ≠ 0, isotropic spaces, finite
+    fields and dimension 0 included. The quadratic form is given as q(v) = B(v,v) for a symmetric nondegenerate
+    B; "not 0 on all of W" is read as "not identically 0 on W". All five steps are followed. Two small departures:
+    in step 3 the alternating form is taken on a complement of F instead of on V/F, and in step 4 the three lines
+    are written down as those of w₀, w₀ + u and w₀ - u for a vector u ≠ 0 of U orthogonal to w₀, instead of being
+    counted. The remarks after the statement are the separate theorems definite (case (c) does not occur if q is
+    0 only at 0) and rotation (dimension 3, determinant 1, T not the identity, q anisotropic: d = 2, and two reflections
+    are enough).'

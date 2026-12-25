@@ -1,0 +1,63 @@
+id: grp.small-simple.order-formula.proof
+kind: proof
+cluster: grp-small-simple
+status: draft
+title: Two involutions that are not conjugate have a third one between them
+gist: The product of the two has even order, and the involution among its powers commutes with both.
+body: |-
+  *The idea*
+
+  Count the pairs of a conjugate of $x$ and a conjugate of $y$ in two ways. Each pair points to exactly one involution, and this one commutes with both.
+
+  *The argument*
+
+  *Step 1.* If $u$ and $v$ are involutions that are not conjugate, exactly one involution $z$ is a power of $uv$, and $u,v\in C_G(z)$. Let $g=uv$. Then $ugu=vu=g^{-1}$. If $g$ had an odd order $2k-1$, then $g=g^{2k}$, and
+  $$g^{k}vg^{-k}=g^{2k}v=gv=u,$$
+  because $vg^{-k}=g^{k}v$. So $u$ and $v$ would be conjugate. Hence $g$ has an even order, and exactly one power $z$ of $g$ has the order $2$. As $u$ carries $g$ to $g^{-1}$, it carries $z$ to $z^{-1}=z$. The same holds for $v$.
+
+  *Step 2.* The formula holds. There are $\frac{|G|}{|C_G(x)|}\cdot\frac{|G|}{|C_G(y)|}$ pairs $(u,v)$ in which $u$ is conjugate to $x$ and $v$ to $y$ [[grp.actions.class-size-is-centraliser-index]]. In no pair are $u$ and $v$ conjugate. By the first step each pair is counted by $a(z)$ for exactly one involution $z$. Conjugate involutions $z$ have the same $a(z)$, and $z_i$ has $\frac{|G|}{|C_G(z_i)|}$ conjugates. So
+  $$\frac{|G|^2}{|C_G(x)|\,|C_G(y)|}=\sum_{i=1}^k\frac{|G|}{|C_G(z_i)|}\,a(z_i).$$
+  Multiply by $\frac{|C_G(x)|\,|C_G(y)|}{|G|}$. $\blacksquare$
+source:
+  path: docs/proposals/illuminating-proofs/records/2026-12-25-queue-one.md
+  original: true
+references: []
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+proves: grp.small-simple.order-formula
+steps:
+- id: s1
+  title: The involution in between
+  output: Two involutions that are not conjugate have exactly one involution among the powers of their product,
+    and it commutes with both.
+- id: s2
+  title: Count the pairs
+  output: The formula holds.
+  after:
+  - s1
+hypotheses:
+- hypothesis: $G$ is finite.
+  used_in:
+  - s1
+  - s2
+- hypothesis: $x$ and $y$ are not conjugate.
+  used_in:
+  - s2
+requires:
+- atom: grp.actions.class-size-is-centraliser-index
+  capability: apply
+  reason: Count the conjugates of an involution.
+lean:
+  path: lean/Arche/Lessons/SmallSimple/OrderFormula.lean
+  declaration: Arche.Lessons.SmallSimple.OrderFormula.orderFormula
+  scope: 'The full statement for a finite group G and involutions x, y that are not conjugate. The classes of involutions
+    are given by any finite family that contains exactly one member of each class, and the formula is stated in
+    the rational numbers. The route of the prose: if uv had an odd order, a power of uv would conjugate v to u;
+    so exactly one involution is a power of uv, and u and v commute with it; then the pairs are counted by this
+    involution, sorted by its class. The class size is taken from the certificate of the theorem of Brauer and Fowler.
+    The example in S4 (the two classes, the centralisers of orders 4 and 8, the one pair and the four pairs, the
+    value 24) is checked by computation. The remark that the order can be computed from the centralisers is covered
+    only by the formula and by the fact that the counted pairs lie in the centraliser of z.'

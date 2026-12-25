@@ -1,0 +1,87 @@
+id: grp.permutations.aut-of-an.proof-by-orders-of-products
+kind: proof
+cluster: permutations
+status: draft
+title: Multiply two conjugate elements
+gist: The product of two 3-cycles never has the order 4 or 6, and for every other class of elements of order 3 some
+  such product has, unless the degree is 6.
+body: |-
+  *The idea*
+
+  An automorphism can send a $3$-cycle only to an element of order $3$, so to a product of $k$ disjoint $3$-cycles. To see that $k=1$, multiply. A product of two $3$-cycles moves few points, so its order is small. If $k\ge2$ and there is a seventh point, one finds two conjugate elements whose product has the order $4$ or $6$. That never happens for two $3$-cycles.
+
+  *The argument*
+
+  Permutations are composed from right to left. For $s\in S_n$ let $r(s)$ be the conjugation by $s$ on $A_n$. We begin with part 2, so let $n\ge4$, $n\ne6$, and let $\varphi$ be an automorphism of $A_n$.
+
+  *Step 1.* The product of two $3$-cycles has one of the orders $1,2,3,5$. If they have no common point, it has the order $3$. Otherwise it is an even permutation that moves at most $5$ points. So its cycles have the lengths $5$, or $3$, or $2$ and $2$, or it is $e$.
+
+  *Step 2.* Let $x$ be a product of $k\ge2$ disjoint $3$-cycles, and $n\ge7$. Then there is $g\in A_n$ such that $x\cdot gx^{-1}g^{-1}$ has the order $4$ or $6$. Let $(1\,2\,3)$ and $(4\,5\,6)$ be two of the cycles of $x$, let $7$ be another point, and $j=x(7)$. Put $g=(1\,4)(2\,7)$. Then
+  $$x\,g\,x^{-1}\cdot g^{-1}=(2\,5)(3\,j)\cdot(1\,4)(2\,7).$$
+  If $x$ fixes $7$, then $j=7$, and this is $(1\,4)$ times the product of $(2\,5)(3\,7)$ and $(2\,7)$, which is a cycle on the points $2,3,5,7$. The order is $4$. If $x$ moves $7$, then $j$ is an eighth point, and the product is $(1\,4)(3\,j)$ times a cycle on $2,5,7$. The order is $6$.
+
+  *Step 3.* $\varphi$ carries $3$-cycles to $3$-cycles. Let $s$ be a $3$-cycle. Then $x=\varphi(s)$ has the order $3$. So it is a product of $k\ge1$ disjoint $3$-cycles. Suppose $k\ge2$. Then $n\ge6$, so $n\ge7$. Take $g$ from the second step and $h\in A_n$ with $\varphi(h)=g$. Then $\varphi$ carries $s\cdot hs^{-1}h^{-1}$ to $x\cdot gx^{-1}g^{-1}$. The first is a product of two $3$-cycles and has one of the orders $1,2,3,5$. The second has the order $4$ or $6$. An automorphism does not change orders, so this is a contradiction.
+
+  *Step 4.* Parts 1 and 2 hold. For $n\ge4$ only the identity of $S_n$ commutes with all of $A_n$ [[grp.permutations.centraliser-of-an-in-sn]], so $r$ is injective. If $n\ne6$, the third step and [[grp.permutations.automorphisms-preserving-three-cycles]] give $\sigma\in S_n$ with $\varphi=r(\sigma)$. So $r$ is an isomorphism, and $|\mathrm{Aut}(A_n)|=n!$. The inner automorphisms are the $r(s)$ with $s\in A_n$, and $A_n$ has index $2$ in $S_n$. As $r$ is injective, $r(s)$ is not inner for odd $s$.
+
+  *Step 5.* Part 3 holds. The group $A_3$ is cyclic of order $3$ and has two automorphisms, the identity and the exchange of $(1\,2\,3)$ and $(1\,3\,2)$, which is $r((1\,2))$. As $A_3$ is abelian, it lies in the kernel of $r$, and $(1\,2)$ does not. So the kernel is $A_3$. For $n\le2$ the group $A_n$ is trivial. $\blacksquare$
+source:
+  path: docs/proposals/illuminating-proofs/records/2026-12-25-queue-one.md
+  original: true
+references: []
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+proves: grp.permutations.aut-of-an
+steps:
+- id: s1
+  title: Two 3-cycles
+  output: The product of two $3$-cycles has the order $1$, $2$, $3$ or $5$.
+- id: s2
+  title: Other elements of order 3
+  output: For $k\ge2$ and $n\ge7$ some product $x\cdot gx^{-1}g^{-1}$ has the order $4$ or $6$.
+- id: s3
+  title: 3-cycles are recognised
+  output: Every automorphism of $A_n$ carries $3$-cycles to $3$-cycles.
+  after:
+  - s1
+  - s2
+- id: s4
+  title: Degree 4 and more
+  output: Parts 1 and 2 hold.
+  after:
+  - s3
+- id: s5
+  title: Small degrees
+  output: Part 3 holds.
+hypotheses:
+- hypothesis: $n\ne6$ in part 2
+  used_in:
+  - s3
+  - s4
+  note: For $n=6$ there is no seventh point.
+- hypothesis: $n\ge4$ in parts 1 and 2
+  used_in:
+  - s4
+requires:
+- atom: grp.permutations.order-from-cycle-type
+  capability: apply
+  reason: Read the order of a permutation from the lengths of its cycles.
+- atom: grp.permutations.automorphisms-preserving-three-cycles
+  capability: apply
+  reason: An automorphism that carries 3-cycles to 3-cycles is a conjugation.
+- atom: grp.permutations.centraliser-of-an-in-sn
+  capability: apply
+  reason: Only the identity commutes with all even permutations.
+lean:
+  path: lean/Arche/Lessons/Permutations/AutAnByOrdersOfProducts.lean
+  declaration: Arche.Lessons.Permutations.AutAnByOrdersOfProducts.byOrdersOfProducts
+  scope: 'Parts 1 to 3 for alternatingGroup (Fin n), with the same statement as the certificate of the theorem.
+    Steps 1 to 4 follow the prose: productOfTwo gives the orders 1, 2, 3, 5; someLongProduct gives an even g with
+    a product of order 4 or 6 when there are at least two 3-cycles and n is at least 7; threeCyclesKept compares
+    them. Three results are taken from earlier certificates: only the identity commutes with all even permutations,
+    an automorphism that carries 3-cycles to 3-cycles is a conjugation, and the whole of part 3 (degrees at most
+    3), which is quoted from AutByThreeCycles.lean and not proved again. The remark that r is not onto for n = 6
+    is not in the file.'

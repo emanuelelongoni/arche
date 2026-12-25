@@ -113,7 +113,7 @@ The description is a YAML file of rooms and struts; the body is computed when th
 
 ## A theorem
 
-The name of a statement in a reading opens a page with everything there is about it (`app/atom/[id]`, `lib/theorem.ts`). From the top: the statement as it stands; its proofs, with their steps, what each uses and how they differ; its neighbours; examples; what is false nearby; exercises; what it rests on and what rests on it; the readings that tell it.
+The name of a statement in a reading opens a page with everything there is about it (`app/atom/[id]`, `lib/theorem.ts`). From the top: the statement as it stands; its proofs, with their steps, what each uses and how they differ, which is folded; how far the idea of a proof reaches and where it stops, which is not folded, because it is for everybody (`lib/reach.ts`); its neighbours; examples; what is false nearby; exercises; what it rests on and what rests on it; the readings that tell it.
 
 An atom that much rests on has a page that teaches, written in [library/pages](../library/pages/README.md) (`lib/pages.ts`). It is set as a reading, with drills, notes and pictures in the margin, and its neighbours are listed by kind, each with a word on how far the likeness goes. What the library lists stands below it, without what the page has named already.
 

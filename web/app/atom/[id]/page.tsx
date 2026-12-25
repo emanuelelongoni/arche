@@ -13,6 +13,7 @@ import { entriesOf } from "../../../lib/chapters";
 import { developments, shownIn } from "../../../lib/developments";
 import { gathered } from "../../../lib/inquiries";
 import { pageOf } from "../../../lib/pages";
+import { REACH, splitReach } from "../../../lib/reach";
 import { atomBody, bodyUnderTitle, inline, isUntitled, labelHtml, plainTitle } from "../../../lib/render";
 import { hasAtom, incoming, kindName, loadAtom } from "../../../lib/repo";
 import { familyTitle } from "../../../lib/subjects";
@@ -130,6 +131,9 @@ export default async function AtomPage({ params, searchParams }: Props) {
   }
   const proofs = near.proofs.map(proofView);
   const comparisons = near.proofs.flatMap((p) => incoming(p).comparisons).filter((c, i, all) => all.indexOf(c) === i);
+  const compared = comparisons.map((c) => ({ id: c, ...splitReach(loadAtom(c)?.body ?? "") }));
+  const differ = compared.filter((c) => c.differ);
+  const reach = compared.filter((c) => c.reach);
   const problems = problemsOf(id).filter((p) => !page?.named.has(p.id));
   const uses = usesOf(id);
   const back = reading ? `/read/${reading.id}#${id}` : crown;
@@ -147,6 +151,7 @@ export default async function AtomPage({ params, searchParams }: Props) {
   const parts = [
     ...(page?.sections ?? []),
     proofs.length && { id: "proofs", html: page ? `The proof${proofs.length > 1 ? "s" : ""}, step by step` : proofs.length > 1 ? "Proofs" : "The proof" },
+    reach.length && { id: "reach", html: REACH },
     ties.stronger.length + ties.weaker.length + ties.same.length + ties.apart.length + ties.light.length && { id: "neighbours", html: page ? "Other neighbours" : "Its neighbours" },
     near.examples.length && { id: "examples", html: "Examples" },
     near.falseClaims.length && { id: "false", html: "False claims nearby" },
@@ -227,14 +232,23 @@ export default async function AtomPage({ params, searchParams }: Props) {
                 <Proof key={p.id} p={p} open={proofs.length === 1 && !page} named={proofs.length > 1} />
               ))}
             </div>
-            {comparisons.length > 0 && (
+            {differ.length > 0 && (
               <details className="apart">
                 <summary>{proofs.length > 1 ? "How they differ" : "Compared with other proofs"}</summary>
-                {comparisons.map((c) => (
-                  <Html key={c} className="atom__body" html={atomBody(loadAtom(c)?.body ?? "")} />
+                {differ.map((c) => (
+                  <Html key={c.id} className="atom__body" html={atomBody(c.differ)} />
                 ))}
               </details>
             )}
+          </section>
+        )}
+
+        {reach.length > 0 && (
+          <section className="folio__part" id="reach">
+            <h2>{REACH}</h2>
+            {reach.map((c) => (
+              <Html key={c.id} className="atom__body" html={atomBody(c.reach)} />
+            ))}
           </section>
         )}
 

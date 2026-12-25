@@ -1,0 +1,62 @@
+id: ring.quadratic.discs.proof
+kind: proof
+cluster: ring-gaussian
+status: draft
+title: Two neighbouring rows
+gist: If a point were too far from both neighbouring rows of the grid, the rows would be farther apart than they
+  are.
+body: |-
+  *The argument*
+
+  *Step 1.* Put $h=\frac{\sqrt m}2$, the distance of neighbouring rows of the grid. Put $v_0=\frac{m-1}{4\sqrt m}$ and $\rho=\frac{m+1}{4\sqrt m}$. Then $v_0\ge0$, $v_0+\rho=h$ and
+  $$\rho^2-v_0^2=\frac{(m+1)^2-(m-1)^2}{16m}=\frac14 .$$
+
+  *Step 2.* We prove (a). The rows are the lines on which the imaginary part is $jh$ with an integer $j$. On a row the grid points have distance $1$, and neighbouring rows are shifted by $\frac12$. After a translation by an element of $R$ we may assume that $z$ has the imaginary part $v$ with $0\le v\le h$. Let $x\in[0,\frac12]$ be the distance from the real part of $z$ to the nearest integer. Then $\frac12-x$ is the horizontal distance to the nearest point of the row with $j=1$. The squared distances from $z$ to the nearest points of the two rows are
+  $$x^2+v^2\quad\text{and}\quad(\tfrac12-x)^2+(h-v)^2 .$$
+  Suppose that both are greater than $\rho^2$. As $\rho\ge\frac12$, the roots exist in
+  $$h=v+(h-v)>\sqrt{\rho^2-x^2}+\sqrt{\rho^2-(\tfrac12-x)^2}=g(x).$$
+  The function $g$ is concave on $[0,\frac12]$, since the root is increasing and concave and $\rho^2-x^2$ is concave. By Step 1 it has the value $\rho+\sqrt{\rho^2-\frac14}=\rho+v_0=h$ at both ends. So $g(x)\ge h$, a contradiction.
+
+  *Step 3.* We prove (b). Let $z=\frac12+v_0i$. A grid point on the row $j=0$ has the horizontal distance at least $\frac12$ and the vertical distance $v_0$, so the squared distance is at least $\frac14+v_0^2=\rho^2$. On the row $j=1$ the vertical distance is $h-v_0=\rho$. On all other rows the vertical distance is at least $v_0+h\ge\rho$ or at least $2h-v_0\ge\rho$. Finally $z=\frac{2m+(m-1)\,i\sqrt m}{4m}$, and $i\sqrt m=2w-1\in R$.
+
+  *Step 4.* We prove (c). Let $\rho<1$ and let $a\ne0$ and $b$ be in $R$. By (a) there is $q\in R$ with $|\frac ba-q|<1$, so $N(b-qa)<N(a)$. Moreover $N(ab)=N(a)N(b)\ge N(a)$ for nonzero $a,b$, because $N$ has positive integers as values there. So the norm has the two properties. Let $\rho\ge1$. Write the point in (b) as $\frac ba$. Then $N(b-qa)\ge N(a)$ for every $q\in R$, so division fails. Now $\rho<1$ means $(m+1)^2<16m$, or $m^2-14m+1<0$. For $m=3,7,11$ the left side is $-32,-48,-32$. For $m\ge15$ it is $m(m-14)+1>0$. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: ring.quadratic.discs
+requires:
+- atom: ring.quadratic.halves
+  capability: apply
+  reason: The numbers x+yw with integers x and y form a ring.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Put $h=\frac{\sqrt m}2$, the distance of neighbouring rows of the grid.
+  title: The height of the worst point
+- id: s2
+  output: We prove (a).
+  title: Two rows
+  after:
+  - s1
+- id: s3
+  output: We prove (b).
+  title: The bound is reached
+  after:
+  - s1
+- id: s4
+  output: We prove (c).
+  title: Division
+  after:
+  - s2
+  - s3
+lean:
+  path: lean/Arche/Lessons/Next/N1Gaussian/Discs.lean
+  declaration: Arche.Lessons.Next.N1Gaussian.Discs.discs
+  scope: 'All of (a), (b) and (c) for every natural number m that is 3 modulo 4, by the four steps of the prose:
+    the two rows with the concave sum of two roots, the point of (b) as a quotient and its distance from each row,
+    and division from the two bounds. R is the ring of pairs x + yw, and the theorem states its injective map into
+    the complex numbers with image Z + Zw, on which the norm is the squared absolute value. (c) is stated for the
+    definition of ring.euclid.norm, that is for both properties of the norm.'

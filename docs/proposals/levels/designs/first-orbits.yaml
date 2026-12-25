@@ -16,14 +16,14 @@ readings:
     role: spine
     answer: >-
       In a finite set every point comes back to a place where it was before, but perhaps not to the start. The orbit is a tail that is
-      walked once and then a cycle, and two times show the same point exactly if both lie on the cycle and differ by a
+      walked once and then a cycle, and two different times show the same point exactly if both lie on the cycle and differ by a
       multiple of its length. If the map never joins two points, there is no tail.
     opening: >-
       Divide $1$ by $7$ by hand. The digits $142857$ come again and again, from the very first one. Divide $1$ by $12$ and you get $0.08333\ldots$ Here
       the digits $0$ and $8$ come once and never again. What will happen with $1$ divided by $56$, and can one know it before one divides?
     able:
       - find the tail and the cycle of a point, and prove that both exist in a finite set
-      - decide from the lengths of the tail and the cycle whether two times show the same point
+      - decide from the lengths of the tail and the cycle whether two different times show the same point
       - predict the tail and the cycle of a fraction under doubling, and the digits of a fraction in base ten
       - show that a map of a finite set to itself has only cycles exactly if it is injective
     needs:
@@ -38,7 +38,7 @@ readings:
       proofs: [top.orbits.tail-and-cycle.proof, top.orbits.no-tail.proof, top.orbits.fractions.proof]
     leads:
       first-orbits/same-motion: Two maps can have the same tails and cycles under different names. When are they the same?
-      order-of-element/come-back: Let a group element act on the group by multiplication. This step is injective, so there is no tail, and the multiples of $p$ in the theorem are the exponents that give the identity.
+      order-of-element/come-back: Let a group element act on the group by multiplication. This step is injective, so there is no tail. If the element has finite order, the multiples of $p$ in the theorem are the exponents that give the identity.
       proof-objects/evidence: That every point of a finite set comes back somewhere is proved without showing where. The two runners of the last problem turn this proof into a procedure.
     note: >-
       The wrong turn is that the first point to be met twice is the start. The digits of $\frac1{12}$ break it, and in the smallest form
@@ -58,7 +58,7 @@ readings:
       each number of steps how many points are back.
     opening: >-
       Find all numbers $t$ with $c(c(c(t)))=t$, where $c(t)=2t^2-1$. This is an equation of degree eight. Its solutions can all
-      be written down in one line, if one notices that $c$ is a motion you know already, seen under other names.
+      be written down in one line. Read $t$ as the cosine of an angle. What does $c$ do to the angle?
     able:
       - check that a map respects the steps, and use it to carry periodic points from one system to another
       - show that two systems are not conjugate, by a tail, a period or a number of returns
@@ -66,7 +66,7 @@ readings:
       - solve an equation by passing to a system in which it is easy
     needs:
       first-orbits/tail-and-cycle: Orbits, and the lengths of the tail and of the cycle.
-      maps/there-and-back: A bijection and its inverse.
+      maps/undo: A bijection and its inverse.
     helps:
       cycles/when-two-permutations-conjugate: For permutations of the same points a conjugacy is a renaming.
       through-maps/what-maps-must-do: Maps of systems are the maps that respect a structure, here one step.
@@ -78,10 +78,10 @@ readings:
     leads:
       first-orbits/where-to: If the points form a space, the maps between systems have to be continuous. What does continuity say about an orbit that never repeats?
       numbers-cat/what-natural-numbers-object: Part (a) of the first theorem is the property by which the natural numbers are known among all sets with a point and a step. The same theorem is the definition there.
-      symbols/when-two-shifts-same: For infinite systems the numbers of returns are still kept by a conjugacy, but they no longer decide.
+      symbols/when-two-shifts-same: For infinite systems the numbers of returns are still kept by a conjugacy, but they no longer decide. Counting from $0$ upwards and counting through all integers have no returns at all, and only one of them can be undone.
     note: >-
       The wrong turn is to compare finite systems by counting points and returns. It is right for bijections. Let the reader find the two systems on three
-      points in which it fails. For the opening take $t=\cos2\pi x$. Then $c$ is doubling, and the equation says that $8x$ is $x$ or $-x$ modulo $1$. The solution is
+      points in which it fails. For the opening take $t=\cos2\pi x$. Then doubling $x$ becomes $c$. This is a map of systems and not a conjugacy, since $x$ and $-x$ have the same image. So the equation says that $8x$ is $x$ or $-x$ modulo $1$. Remind the reader of $\cos2\varphi=2\cos^2\varphi-1$. The solution is
       x.top.orbits.equation-of-degree-eight. Let the reader finish it, and do on the page the smaller case $c(c(t))=t$, with the four solutions
       $1$, $-\frac12$, $\cos\frac{2\pi}5$, $\cos\frac{4\pi}5$. It shows a cycle, and a period that becomes smaller: on the circle $\frac15$ has the least period $4$, and its image has the least period $2$. The picture is a square of arrows,
       and beside it the circle that is projected to its diameter. Say what a disjoint union of cycles is, since the last proof matches them one by one.
@@ -94,8 +94,8 @@ readings:
       empty, the step maps it onto itself, and the orbit approaches it. If it is finite, it is one cycle. If the orbit
       converges, the limit is a fixed point. But an orbit whose steps tend to zero need not converge.
     opening: >-
-      Take the number $0.5$, square it, subtract the result from $1$, and do the same with what you get, again and again: $0.5$, $0.75$, $0.4375$, $0.8086$, $0.3462$, $0.8801\ldots$ The numbers never
-      repeat, and they do not settle either. Two places draw them in, by turns. Which ones, and must there always be such places?
+      Take the number $0.5$, square it, subtract the result from $1$, and do the same with what you get, again and again: $0.5$, $0.75$, $0.4375$, $0.8086$, $0.3462$, $0.8802$, $0.2253$, $0.9492\ldots$ The numbers never
+      repeat, and they do not settle either. What becomes of them? Start with $2$, and they run away for ever. If they cannot run away, must there be places near which they come again and again?
     able:
       - find the limit set of an orbit in simple cases, and say what it forgets
       - prove that in a compact space the limit set is not empty and is mapped onto itself
@@ -103,7 +103,9 @@ readings:
       - give an orbit in a compact space whose steps tend to zero and that does not converge
     needs:
       first-orbits/tail-and-cycle: Cycles, and why an orbit inside a finite set ends in one.
-      nearness/what-distances-say: Distance, convergence, closed sets and continuous maps.
+      nearness/what-distances-say: Distance, convergence and continuous maps.
+      nearness/what-is-complete: Closed sets.
+      line-gaps/what-missing-between-fractions: A sequence of numbers that falls and stays above a bound has a limit.
       compact/what-compactness-mean-for-distance: In a compact metric space every sequence has a convergent subsequence.
     helps:
       contraction/why-has-contraction-fixed-point: There every orbit converges, because the steps shrink like a geometric series.
@@ -123,7 +125,8 @@ readings:
       the geometric series. In the opening the limit set is $\lbrace0,1\rbrace$. Prove it by hand: two steps are the map $x\mapsto2x^2-x^4$, which is less than $x$ for $0<x\le\frac12$ and
       keeps this interval, so every second number falls, and its limit is a fixed point, which can only be $0$. Say in a line that a cluster point of a sequence is the
       same idea without a map, and that continuity is what makes the set invariant. The proof that teaches most is the one that $T$ maps the limit set onto itself: one
-      goes one step back along the times and passes to a subsequence once more. The existing atom top.dynamics.system calls only a compact Hausdorff space
+      goes one step back along the times and passes to a subsequence once more. For the finite limit set show how the nearest point follows the map, and fold the last step, which finds the starting point. Close with x.top.orbits.short-steps,
+      which repairs the wrong turn: with finitely many fixed points the short steps are enough. The existing atom top.dynamics.system calls only a compact Hausdorff space
       with a continuous map a dynamical system. This page is where that restriction gets its reason, so mention the name here.
 
   - id: what-is-kept
@@ -135,7 +138,7 @@ readings:
       converges to a fixed point. A quantity that is kept then says which one.
     opening: >-
       Take $1$ and $2$. Replace them by their ordinary mean and by twice their product divided by their sum: $\frac32$ and $\frac43$. Do it
-      again: $\frac{17}{12}$ and $\frac{24}{17}$. Once more: $\frac{577}{408}$ and $\frac{816}{577}$. Both come close to one number very fast. Which one is it? Multiply the two numbers of each pair.
+      again: $\frac{17}{12}$ and $\frac{24}{17}$. Once more: $\frac{577}{408}$ and $\frac{816}{577}$. Both come close to one number very fast. Which one is it? Something about the pair has not changed since the start.
     able:
       - look for a quantity that is kept and one that falls, and find the limit of an orbit from them
       - prove convergence without a formula for the orbit
@@ -149,8 +152,8 @@ readings:
       proofs: [top.orbits.watched-quantity.proof, top.orbits.two-means.proof]
     leads:
       first-orbits/one-orbit-everywhere: If no continuous quantity but a constant one is kept, an orbit has more room. How much of the space can one orbit see?
-      contraction/how-newton-s-method-find: The first number of each pair follows Newton's method for the square root of $2$. The two pages prove the same convergence, there with a derivative and here with a product.
-      positive-matrices/when-chain-settle: The numbers round a table are multiplied by one matrix again and again. Its powers settle, and the theorem there says for which matrices this happens.
+      contraction/how-newton-s-method-find: The first number of each pair follows Newton's method for the square root of $2$. The two pages prove the same convergence, there from the method for a quadratic polynomial and here with a product.
+      positive-matrices/when-chain-settle: In part (a) of the round table the numbers are multiplied by one matrix again and again. Its powers settle, and the theorem there gives a condition under which this happens.
     note: >-
       The wrong turn is that a quantity which never grows is enough for convergence. In part (b) of the closing problem, x.top.orbits.round-table, the sum of the squares never
       grows, and $1,0,1,0$ goes back and forth. What is needed is that it falls wherever the point still moves. Do the two means as the main example, in the
@@ -164,12 +167,11 @@ readings:
     question: Can one orbit come near every place?
     role: spine
     answer: >-
-      Yes, for a map as simple as doubling. In a complete space with a countable dense set such an orbit exists as soon as one can get from every region to every other. The proof names no orbit. In a space without isolated points the
+      Yes, for a map as simple as doubling. In a nonempty complete space with a countable dense set such an orbit exists as soon as one can get from every region to every other. The proof names no orbit. In a space without isolated points the
       converse holds.
     opening: >-
       Write $0$, $1$, $00$, $01$, $10$, $11$, $000$ and so on, all finite words of zeros and ones, one after another behind a point:
-      $0.0100011011000\ldots$ Read this as a number in base two and double it again and again modulo $1$. Doubling only shifts the digits. So sooner or later the number begins with any word you
-      choose.
+      $0.0100011011000\ldots$ Read this as a number in base two and double it again and again, always dropping the whole part. What does doubling do to the digits? Can you find a moment at which the number lies between $0.625$ and $0.75$? And is there an interval that it never visits?
     able:
       - build a number whose orbit under doubling is dense
       - prove with Baire's theorem that a dense orbit exists, and say where completeness is used
@@ -186,35 +188,34 @@ readings:
       proofs: [top.orbits.one-orbit-everywhere.proof, top.dynamics.doubling.proof]
       refutes: [top.orbits.false-dense-orbit]
     leads:
-      first-orbits/predict: Orbits that go everywhere sit close to orbits that repeat. What does this do to a prediction?
+      first-orbits/predict: Under doubling, orbits that go everywhere sit close to orbits that repeat. What does this do to a prediction?
       ergodic/which-digits-typical: An orbit under doubling is dense if every word occurs among the digits. One can also ask how often each word occurs.
       baire/what-exists-because-most-things: The orbit was not built. The points that miss some region are few, and something remains. The same argument finds continuous functions without a derivative anywhere.
     note: >-
       The wrong turn is that one dense orbit makes all orbits dense. Under doubling $0$ rests, and near every point there are points that end at $0$ and points in cycles. A second one is
       in the refuted claim, with two points: an orbit may have seen a region and never come back to it. Begin with the number of the opening and prove that its orbit is dense. A number in base two
-      begins with a word of length $n$ exactly if it lies in a certain interval of the length $2^{-n}$, up to one end point. Then ask what was used, and find that it was only that one can get from any interval to any other. That is
+      begins with a word of length $n$ exactly if it lies in a certain interval of the length $2^{-n}$, up to one end point. The interval of the question belongs to the word $101$. Then ask what was used, and find that it was only that one can get from any interval to any other. That is
       the step to the theorem. In the proof say aloud that each region is one wish, that a wish holds on a dense open set, and that there are countably many wishes. The picture shows an arc
-      that doubles until it covers the circle.
+      that doubles until it covers the circle. Prove here once, in a line, that the points which a continuous map sends into an open set form an open set. The next page uses it too.
 
   - id: predict
     question: Can one predict a motion whose rule one knows exactly?
     role: spine
     answer: >-
-      Not always. Under doubling the distance of two near points doubles, so a small error at the start grows until it is a quarter of the circle. More generally,
+      Not always. Under doubling the distance of two near points doubles, so a small error at the start grows until it is at least a quarter of the circle. More generally,
       if one can get from every region to every other and there are cycles in every region of an infinite space, then near every start there is another one whose orbit is
       far away at some later time. A dense orbit alone is not enough.
     opening: >-
-      Double one tenth again and again, and always drop the whole part: $0.1$, $0.2$, $0.4$, $0.8$, $0.6$, $0.2$, and so on in a cycle for ever. Now let a computer do it, with the usual sixteen digits. After $55$ steps it says $0$, and it
-      stays there. It has made no error in any of the $55$ steps. What went wrong?
+      Double one tenth again and again, and always drop the whole part: $0.1$, $0.2$, $0.4$, $0.8$, $0.6$, $0.2$, and so on in a cycle for ever. Now let a computer do it. It writes numbers in base two and keeps $53$ digits. After $55$ steps it says $0$, and it
+      stays there. Each of the $55$ doublings was carried out without any error. What went wrong?
     able:
       - follow the size of an error under doubling, and say after how many steps a measurement is worthless
       - prove that a map depends sensitively on the start, from cycles in every region
       - tell a map that is unpredictable from one whose orbits only look disorderly
     needs:
       first-orbits/one-orbit-everywhere: That one can get from every region to every other, and that the cycles of doubling are dense.
-      first-orbits/tail-and-cycle: The cycle of a fraction under doubling. A fraction with a power of two as denominator ends at $0$.
-    helps:
-      spread/they-come-near-every-place: The multiples of an irrational number come near every point of the circle. The refuted claim uses this, and the page states it.
+      first-orbits/tail-and-cycle: The cycle of a fraction under doubling. The orbits of all other fractions.
+      spread/they-come-near-every-place: The multiples of an irrational number come near every point of the circle. The refuted claim uses this.
     atoms: [top.orbits.doubling-separates, top.orbits.dense-cycles]
     shows:
       terms: [top.orbits.sensitive]
@@ -223,25 +224,24 @@ readings:
       refutes: [top.orbits.false-unpredictable]
     leads:
       first-orbits/flow: So far time has come in steps. What if it runs?
-      numerics/how-errors-enlarged: For a linear system too the answer can be far off although every step of the calculation is nearly exact. There the matrix enlarges an error once, by a bounded factor, and here repetition enlarges it without end.
+      numerics/how-errors-enlarged: For a linear system too the answer can be far off although every step of the calculation is nearly exact. There the matrix enlarges an error once, by a bounded factor, and here every repetition enlarges it again, until it is as large as the circle allows.
       circle/where-irrational-rotation-send-point: A rotation keeps every error as small as it was. Its orbits go everywhere and can still be predicted.
       hyperbolic-dyn/why-chaos-survive-small-changes: Although no single orbit can be computed for long, the whole pattern of orbits may be stable.
     note: >-
       The wrong turn is that an orbit which goes everywhere cannot be predicted. The irrational rotation breaks it. Before the opening is resolved let the reader look for the error in the steps, where there is none. The number that the
       computer stores for $0.1$ is not $\frac1{10}$, and the orbit it shows is the true orbit of the stored number. The picture for the general theorem has three orbits:
-      the one of $x$, a neighbour that is home at regular times, and a neighbour that is led to a distant cycle. Fix the
+      the one of $x$, a neighbour that is home at regular times, and a neighbour that is led to a distant cycle. That doubling fulfils both conditions comes from top.dynamics.doubling, whose part (b) sends every arc onto the circle. Two cycles with a common point are equal, which deserves a line. Part (c) of top.orbits.doubling-separates is a drill. When the computer says $0$, the true orbit is at $\frac45$, at the distance $\frac15$, so do not say that the error has reached a quarter then. Fix the
       constants $4c$, $c$ and $2c$ in the picture before writing the proof. Say that in the last proof the two neighbours are compared with each other and not with $x$. The theorem was found by Banks, Brooks, Cairns, Davis and Stacey in 1992: until then sensitive dependence stood as a third condition in Devaney's
-      definition of chaos, and it follows from the other two. Source: On Devaney's definition of chaos, American Mathematical Monthly 99 (1992), 332 to 334.
+      definition of chaos, and in an infinite space it follows from the other two. Source: On Devaney's definition of chaos, American Mathematical Monthly 99 (1992), 332 to 334. One margin note is enough for this. Close with x.top.orbits.no-cycle-without-stretching.
 
   - id: flow
     question: What changes when time does not come in steps?
     role: spine
     answer: >-
       There are no tails, and an orbit is a point, a circle or a line that never meets itself, because the times at which a point is
-      back form a closed subgroup of the real numbers. Seen in steps, a flow has roots of every order, and its cycles never come alone. So not every step that can be undone belongs to a flow.
+      back form a closed subgroup of the real numbers. Seen in steps, a flow has roots of every order, and its cycles with at least two points never come alone. So not every step that can be undone belongs to a flow.
     opening: >-
-      A lamp moves in some way that repeats itself in the sense of a flow: where it goes next depends only on where it is. You take three photographs, now, after one second and after $\sqrt2$ seconds. On all three the lamp is at the same place. What did it do
-      in between? Nothing at all. It stood still. How can three photographs prove this?
+      A lamp moves without jumps and by a fixed rule: where it goes next depends only on where it is, and not on the time. Three photographs, now, after one second and after $\sqrt2$ seconds, show it at the same place. If time came in steps, the lamp could have been elsewhere in between. Here it cannot have moved at all. Why?
     able:
       - determine from a few times of return what a point does at all times
       - prove that there are three kinds of orbits, and say which theorem on subgroups of the line is used
@@ -251,17 +251,17 @@ readings:
       first-orbits/tail-and-cycle: The case of time in steps, which is compared throughout.
       continuity/why-no-value-skipped: A continuous path from one side of $0$ to the other passes through $0$.
       gluing-spaces/how-points-are-glued: The circle as the line with $t$ and $t+p$ glued.
-    helps:
-      nearness/what-distances-say: Open and closed sets. A reader who knows only metric spaces may read Hausdorff space as metric space.
+      nearness/what-is-complete: Closed sets. A reader who knows only metric spaces may read Hausdorff space as metric space.
+      spread/they-come-near-every-place: A subgroup of the line consists of the multiples of one number or is dense.
     atoms: [top.orbits.three-orbits, top.orbits.step-of-a-flow]
     shows:
       terms: [top.orbits.flow]
       proofs: [top.orbits.three-orbits.proof, top.orbits.step-of-a-flow.proof]
       refutes: [top.orbits.false-every-step]
     leads:
-      fixed/what-eigenvalues-promise: Near a point that rests a flow is nearly linear. What do the eigenvalues say about it?
+      fixed/what-eigenvalues-promise: Near a point that rests, the flow of a differentiable law is nearly linear. What do the eigenvalues say about it?
       exponential/how-linear-law-change-solved: The linear flows of a finite-dimensional space are the maps $e^{tA}$. For them the rule for sums of times is the rule for exponents.
-      conserved/why-symmetry-conserve-something: A symmetry that can be carried out little by little is a flow too. For the motions of mechanics each such symmetry gives a quantity that is kept.
+      conserved/why-symmetry-conserve-something: A flow can also consist of symmetries. If it leaves the Lagrange function of a motion unchanged, it gives a quantity that is kept.
       coverings/what-can-lifted: The third step of the proof wraps the line round a circle. The theorem on coverings goes the other way and unwinds every path on the circle.
     note: >-
       The wrong turn is that every step which can be undone can be filled in to a flow. The step $x\mapsto-x$ on the line breaks it,

@@ -9,7 +9,7 @@ body: |-
 
   Double the number $\frac1{10}$ modulo $1$, again and again. The true orbit is
   $$\tfrac1{10},\ \tfrac15,\ \tfrac25,\ \tfrac45,\ \tfrac35,\ \tfrac15,\ldots$$
-  It has a tail of the length $1$ and a cycle of the length $4$, as [[top.orbits.fractions]] says for $m=2\cdot5$. A computer with ordinary floating point numbers finds after some fifty steps numbers that have nothing to do with these, and after $55$ steps exactly $0$. It stays there.
+  It has a tail of the length $1$ and a cycle of the length $4$, as [[top.orbits.fractions]] says for $m=2\cdot5$. A computer with ordinary floating point numbers finds after some fifty steps numbers that are visibly wrong, and after $55$ steps exactly $0$. It stays there.
 
   *Why*
 
@@ -19,7 +19,7 @@ body: |-
 
   *What one learns*
 
-  The one error was made at the start. It is less than $10^{-17}$, and it doubles in every step. The computed orbit is a true orbit, but of another point. All numbers that such a computer can store are fractions with a power of two in the denominator, so for this map it finds $0$ at the end whatever the start is.
+  The one error was made at the start. It is less than $10^{-17}$, and it doubles in each of the $55$ steps. At the end the true orbit is at $\frac45$ and the computer at $0$. The computed orbit is a true orbit, but of another point. All numbers that such a computer can store are fractions with a power of two in the denominator, so for this map it finds $0$ at the end whatever the start is.
 source:
   path: docs/commissions/next-designs/README.md
   original: true

@@ -11,10 +11,12 @@ import Arche.Lessons.Next.N14Orbits.FalseUnpredictable
 import Arche.Lessons.Next.N14Orbits.FiniteLimitSet
 import Arche.Lessons.Next.N14Orbits.Fractions
 import Arche.Lessons.Next.N14Orbits.LimitSetBasics
+import Arche.Lessons.Next.N14Orbits.NoStretching
 import Arche.Lessons.Next.N14Orbits.NoTail
 import Arche.Lessons.Next.N14Orbits.OneOrbitEverywhere
 import Arche.Lessons.Next.N14Orbits.OrbitAsMap
 import Arche.Lessons.Next.N14Orbits.RoundTable
+import Arche.Lessons.Next.N14Orbits.ShortSteps
 import Arche.Lessons.Next.N14Orbits.StepOfAFlow
 import Arche.Lessons.Next.N14Orbits.TailAndCycle
 import Arche.Lessons.Next.N14Orbits.ThreeOrbits

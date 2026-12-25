@@ -1,0 +1,28 @@
+id: x.top.orbits.short-steps
+kind: problem
+cluster: top-orbits
+status: draft
+title: Short steps and few resting places
+gist: An orbit whose steps tend to zero is considered once more, for a map with finitely many fixed points.
+body: |-
+  Let $X$ be a compact metric space and $T:X\to X$ continuous with only finitely many fixed points. Let $x\in X$ with $d(T^n(x),T^{n+1}(x))\to0$ for $n\to\infty$.
+
+  (a) Show that the orbit of $x$ converges.
+
+  (b) On a cylinder a point can be carried round the rim for ever by steps that tend to zero, as in [[top.orbits.false-small-steps]]. Which hypothesis of this problem fails there?
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: top.orbits.finite-limit-set
+  capability: apply
+  reason: Look at the limit set.
+exercises:
+- atom: top.orbits.limit-set-basics
+  capability: apply
+- atom: top.orbits.finite-limit-set
+  capability: apply
+cue: unnamed
+difficulty:
+- idea

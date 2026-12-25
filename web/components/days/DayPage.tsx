@@ -24,6 +24,7 @@ const SHOWS: Record<PostId, ComponentType<PostProps>> = {
 /** The special readings. A day may do without one. */
 const STORIES: Partial<Record<PostId, ComponentType>> = {
   whole: dynamic(() => import("./stories/Whole")),
+  isle: dynamic(() => import("./stories/Isle")),
 };
 const hrefOf = (date: string, today: string) => (date === today ? "/" : `/day/${date}`);
 

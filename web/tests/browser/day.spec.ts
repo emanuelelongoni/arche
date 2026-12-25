@@ -125,3 +125,16 @@ test("the first day tells its story, and what can be tried in it works", async (
   await expect(page.locator(".ways li")).toHaveCount(3);
   await expect(page.locator(".ways a").first()).toHaveAttribute("href", /^\/read\//);
 });
+
+test("on the second day a key pressed often enough forgets where it began", async ({ page }) => {
+  await at(page, "2026-12-26T10:00:00");
+  await page.goto("/");
+  const row = page.locator(".cosine li");
+  for (const start of ["3", "-1987"]) {
+    await page.getByLabel("Any number").fill(start);
+    for (let i = 0; i < 7; i++) await page.getByRole("button", { name: "ten times" }).click();
+    await expect(row.last()).toHaveText(/70\s*0\.739085133/);
+  }
+  await page.getByLabel("Any number").fill("x");
+  await expect(page.getByRole("button", { name: "ten times" })).toBeDisabled();
+});

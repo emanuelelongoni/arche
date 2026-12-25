@@ -7,7 +7,7 @@ reading:
   - id: dev.fld.embeddings.splitting-unique.no-preferred-root
     says: What the equation cannot say, namely which of its roots is meant.
   - id: dev.lin.annihilate.equation.one-more-than-itself
-    says: The same idea for linear maps, where the equation may split.
+    says: The same idea for linear maps.
 says: |-
   Let $K \subseteq L$ be fields and let $a \in L$. Suppose that some polynomial with coefficients in $K$, not $0$, vanishes at $a$.
   Let $p$ be a polynomial over $K$ with leading coefficient $1$ and $p(a) = 0$. Then these say the same:
@@ -19,7 +19,9 @@ says: |-
 
   Exactly one $p$ is of this kind. It is the *minimal polynomial* of $a$ over $K$.
 needs: 'Division of polynomials with remainder, over a field. A polynomial of degree at least $1$ is *irreducible* over $K$ if it is not a
-  product of two polynomials over $K$ of smaller degree. $K(a)$ is the smallest field that contains $K$ and $a$, and $[K(a):K]$ is its
+  product of two polynomials over $K$ of smaller degree. On this page such a polynomial, if it is not irreducible,
+  *splits*. (Elsewhere the word often means more: into factors of degree $1$.) Two polynomials $f$ and $p$ without a common factor of degree
+  at least $1$ satisfy $uf + vp = 1$ for some polynomials $u, v$. $K(a)$ is the smallest field that contains $K$ and $a$, and $[K(a):K]$ is its
   dimension as a vector space over $K$.'
 techniques:
   - name: Calculate with remainders
@@ -29,7 +31,7 @@ techniques:
     says: 'Find any polynomial with leading coefficient $1$ that vanishes at $a$. Find $[K(a):K]$ in some other way. If the degree is the same, you are done, and you
       also know that the polynomial is irreducible.'
   - name: Invert with the equation
-    says: 'If $a \ne 0$, the constant term of the minimal polynomial is not $0$. Bring it to the other side and divide by $a$. This gives
+    says: 'If $a \ne 0$, the constant term of the minimal polynomial is not $0$. Bring it to the other side, and divide by $a$ and by this constant. This gives
       $\tfrac1a$ as a polynomial in $a$.'
 neighbours:
   stronger:
@@ -68,10 +70,11 @@ neighbours:
         says: 'A way to find $[K(a):K]$ without looking at a polynomial.'
       - atom: fld.extensions.quadratic
         name: Fields of degree two
-        says: 'If $2 \ne 0$ in $K$, they are exactly the fields that arise by adjoining a square root.'
+        says: 'If $2 \ne 0$ in $K$, they are exactly the fields that arise by adjoining a square root of an element of $K$ that is not a square in $K$.'
       - atom: fld.embeddings.count
         name: Counting embeddings
-        says: 'A map that starts at $K(a)$ and leaves $K$ as it is must send $a$ to a root of the same polynomial.'
+        says: 'A homomorphism of fields that starts at $K(a)$ and leaves each element of $K$ in its place must send $a$ to a root of the same
+          polynomial.'
 ---
 
 ## A number that keeps its name to itself
@@ -90,10 +93,12 @@ $$X^3 - 2X^2 + 1 = (X - 1)(X^2 - X - 1) .$$
 
 :::note
 ![three-roots]
-*The three numbers that fit $b$.* Rational equations can tell the dot on its own from the other two. They cannot tell those two apart.
+*The three numbers that fit $b$.* Rational equations can tell the hollow dot from the two full ones. They cannot tell the two that the arrows join apart.
 :::
 
-This is the difference that matters. An equation that *splits* leaves open which factor is meant. An equation that does not split leaves nothing open that rational equations could decide. It is all that polynomials with rational coefficients can say about the number.
+This is the difference that matters. An equation that splits into *different* irreducible factors leaves open which of them is meant. An equation that does not split leaves nothing open that rational equations could decide. It is all that polynomials with rational coefficients can say about the number.
+
+On this page an equation is *short* if its degree is small.
 
 | The element | over the field | its minimal polynomial |
 | --- | --- | --- |
@@ -111,7 +116,7 @@ This is the difference that matters. An equation that *splits* leaves open which
 ## What one can do with it
 
 :::note
-*Two numbers in place of infinitely many.* A polynomial in $a$ may be as long as it likes. If $a^2 = a + 1$, it can be written $p + qa$.
+*Two numbers are enough.* A polynomial in $a$ with rational coefficients may be as long as it likes. If $a^2 = a + 1$, it can be written $u + va$ with rational $u$ and $v$.
 :::
 
 Replacing high powers again and again is division with remainder. Write $f = q \cdot p + r$, where the degree of $r$ is smaller than that of $p$. Put in $a$. Then $f(a) = r(a)$, since $p(a) = 0$.
@@ -122,12 +127,12 @@ Let $p$ be the minimal polynomial of $a$ over $K$, and let $f$ and $g$ be polyno
 If the remainders are the same, $f(a)$ and $g(a)$ are the value of this remainder at $a$. Conversely, let $r$ and $s$ be the two remainders and let $r(a) = s(a)$. Then $r - s$ vanishes at $a$, and its degree is smaller than that of $p$. So $r - s = 0$.
 :::
 
-And how does one find $p$? The four properties are four tests. In practice one finds *some* polynomial that vanishes at $a$, and then uses the test that is cheapest.
+And how does one find $p$? The four properties are four tests, since each of them implies the others. (The proof is at the end of the page.) In practice one finds *some* polynomial that vanishes at $a$, and then uses the test that is cheapest.
 
 | One knows | The test |
 | --- | --- |
 | that $p$ has degree $2$ or $3$ | Has $p$ a root in $K$? If not, it is irreducible. |
-| a prime number that fits | [Eisenstein’s criterion](/atom/ring.reduction.eisenstein) over $\mathbb{Q}$, for polynomials such as $X^5 - 2$ |
+| that $p$ has integer coefficients, and a prime number fits | [Eisenstein’s criterion](/atom/ring.reduction.eisenstein), for example for $X^5 - 2$. It excludes integer factors, and [then there are no rational ones](/atom/ring.content.transfer) either. |
 | the degree of $K(a)$ | Is it the degree of $p$? |
 
 From degree $4$ on it is not enough that there is no root. $X^4 + 4$ has no real root at all, and yet
@@ -137,7 +142,7 @@ $$X^4 + 4 = (X^2 + 2X + 2)(X^2 - 2X + 2) .$$
 :::pause
 Let $s = \sqrt2 + \sqrt3$. Then $s^2 = 5 + 2\sqrt6$, so $(s^2 - 5)^2 = 24$, and $s$ is a root of $X^4 - 10X^2 + 1$. Why is this irreducible over $\mathbb{Q}$?
 +++
-Count. We have $\tfrac1s = \sqrt3 - \sqrt2$. So $\mathbb{Q}(s)$ contains $\sqrt3 = \tfrac12 \bigl(s + \tfrac1s\bigr)$ and $\sqrt2 = \tfrac12 \bigl(s - \tfrac1s\bigr)$. So it is the field $\mathbb{Q}(\sqrt2, \sqrt3)$, and this has degree $4$, because $\sqrt3$ is not in $\mathbb{Q}(\sqrt2)$. The polynomial has degree $4$ too. By the fourth property it is the minimal polynomial, and by the third it is irreducible.
+Count. We have $\tfrac1s = \sqrt3 - \sqrt2$. So $\mathbb{Q}(s)$ contains $\sqrt3 = \tfrac12 \bigl(s + \tfrac1s\bigr)$ and $\sqrt2 = \tfrac12 \bigl(s - \tfrac1s\bigr)$. So it is the field $\mathbb{Q}(\sqrt2, \sqrt3)$, and this has degree $2 \cdot 2$, because [degrees multiply](/atom/fld.extensions.product-basis) and $\sqrt3$ is not in $\mathbb{Q}(\sqrt2)$. (From $\sqrt3 = x + y\sqrt2$ with rational $x, y$ one gets $xy = 0$ by squaring. Then $\sqrt3$ or $\sqrt6$ would be rational.) The polynomial has degree $4$ too. By the fourth property it is the minimal polynomial, and by the third it is irreducible.
 :::
 
 ::drills calculate
@@ -154,19 +159,19 @@ Which part of this belongs to fields? Only one step. Take the matrix
 
 $$a = \begin{pmatrix} 1 & 0 \\ 0 & 2 \end{pmatrix} .$$
 
-It satisfies $(a - 1)(a - 2) = 0$, where $1$ and $2$ stand for the multiples of the identity matrix. Neither factor is $0$. Its shortest polynomial is $(X - 1)(X - 2)$, and it splits.
+It satisfies $(a - 1)(a - 2) = 0$, where $1$ and $2$ stand for the multiples of the identity matrix. Neither factor is $0$. No polynomial $X - c$ vanishes at $a$, since $a$ is not a multiple of the identity matrix. So its shortest polynomial is $(X - 1)(X - 2)$, and it splits.
 
 :::claim field-or-not | What irreducible means for what one can calculate
 Let $K$ be a field and $A$ a ring with $1 \ne 0$ that contains $K$, such that the elements of $K$ commute with all elements of $A$. Let $a \in A$, and let some polynomial over $K$, not $0$, vanish at $a$. Let $p$ be one of smallest degree, with leading coefficient $1$. Then the polynomials over $K$ that vanish at $a$ are exactly the multiples of $p$. And the ring $K[a]$ of all $f(a)$ is a field exactly when $p$ is irreducible.
 +++
-*Multiples.* Let $f(a) = 0$. Write $f = qp + r$ with $r$ of smaller degree than $p$. Then $r(a) = 0$, so $r = 0$.
+*Multiples.* Let $f(a) = 0$. Write $f = qp + r$ with $r$ of smaller degree than $p$. Then $r(a) = 0$, so $r = 0$. Conversely, $q(a)p(a) = 0$ for every $q$.
 
 *If $p$ splits.* Let $p = gh$ with factors of smaller degree. Then $g(a)$ and $h(a)$ are not $0$, but their product is. In a field this does not happen.
 
 *If $p$ is irreducible.* The ring $K[a]$ is commutative. Let $f(a) \ne 0$. Then $p$ does not divide $f$. As $p$ is irreducible, the two have no common factor of degree at least $1$, and so there are polynomials $u, v$ with $uf + vp = 1$. Put in $a$: $u(a) f(a) = 1$. So $f(a)$ has an inverse in $K[a]$.
 :::
 
-So the riddle at the beginning was typical. If the equation does not split, one can divide by everything that is not $0$, without knowing more. If it splits, there are expressions of which one cannot say whether they are $0$.
+So the riddle at the beginning was typical. If the equation does not split, one can divide by everything that is not $0$, without knowing more. If the shortest polynomial of a matrix splits, there are expressions that are not $0$ and by which one cannot divide. And if a number satisfies an equation with two different irreducible factors, one cannot say from the equation alone which of the two vanishes.
 
 | What if … | What one gets |
 | --- | --- |

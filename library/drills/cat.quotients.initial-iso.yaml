@@ -4,8 +4,8 @@ piles:
   title: Is there a first one?
   show: 3
   place: after the table of initial objects
-  note: '*Try the smallest test objects.* An object with two arrows to some other object is out at once. So is one with
-    no arrow at all to some object. Look for the test object that does the harm.'
+  note: '*Try the smallest test objects.* An object with two arrows to some object, itself included, is out at once. So
+    is one with no arrow at all to some object. Look for the test object that does the harm.'
   items:
   - id: cat.quotients.initial-iso/which-are-initial
     marks: {purpose: find-the-first, capability: recognise, about: [cat.quotients.initial-iso], needs: [], world: sets and
@@ -15,28 +15,30 @@ piles:
     question: Which of these objects are initial?
     options:
     - a set with one element, among sets and maps
-    - $\mathbb{Z}$, among rings with $1$ and homomorphisms with $1 \mapsto 1$
+    - $\mathbb{Z}/6$, among rings with $1$ and homomorphisms with $1 \mapsto 1$
     - the empty set, among the subsets of $\mathbb{R}$, with one arrow from $A$ to $B$ if $A \subseteq B$
     - the group with one element, among groups and homomorphisms
     - the group $\mathbb{Z}$, among groups and homomorphisms
     notes:
     - How many maps go to a set with two elements?
-    - ''
+    - Is there an arrow to $\mathbb{Z}$?
     - ''
     - ''
     - How many homomorphisms go from $\mathbb{Z}$ to $\mathbb{Z}$?
     answer:
-    - 1
     - 2
     - 3
-    explanation: 'For the first take a set with two elements: there are two maps to it. For the last take $\mathbb{Z} \to
+    explanation: 'For the first take a set with two elements: there are two maps to it. From $\mathbb{Z}/6$ there is no
+      arrow to $\mathbb{Z}$, since $6 \cdot 1$ is $0$ in the one and not in the other. For the last take $\mathbb{Z} \to
       \mathbb{Z}$ with $n \mapsto n$ and $n \mapsto 2n$. In the third there is an arrow from $\emptyset$ to every subset,
       and never more than one.'
     lean:
-      status: open
+      status: certified
       path: lean/Arche/Drills/Items/OneIsomorphism.lean
       declaration: Arche.Drills.Items.OneIsomorphism.which_are_initial
-      scope: To be written.
+      scope: 'The empty subset of ℝ and every group with one element are initial; no set with one element is, the ring ℤ/6
+        is not, since it has no homomorphism to ℤ, and the group ℤ is not. The notes are covered: there are two maps to
+        a set with two elements, and n ↦ n and n ↦ 2n are different homomorphisms from ℤ to ℤ.'
   - id: cat.quotients.initial-iso/count-arrows
     marks: {purpose: find-the-first, capability: apply, about: [cat.quotients.initial-iso], needs: [], world: sets and rings,
       load: 2, belief: From a small object there are few arrows.}
@@ -56,10 +58,11 @@ piles:
       elements. For rings the image of $1$ is prescribed. The empty map is the only map from the empty set, and a map from
       a set with one element picks one of the $5$.
     lean:
-      status: open
+      status: certified
       path: lean/Arche/Drills/Items/OneIsomorphism.lean
       declaration: Arche.Drills.Items.OneIsomorphism.count_arrows
-      scope: To be written.
+      scope: The four numbers 6, 1, 1, 5, for every group with 6 elements and all sets of the stated sizes. A homomorphism
+        from the group ℤ to any group is given by the image of 1, which can be any element.
   - id: cat.quotients.initial-iso/one-arrow-back
     marks: {purpose: find-the-first, capability: explain, about: [cat.quotients.initial-iso], needs: [], world: groups,
       load: 2, belief: One arrow each way makes an isomorphism.}
@@ -68,13 +71,14 @@ piles:
       be initial too?
     answer: false
     explanation: Take groups and homomorphisms. The group with one element is initial, and from *every* group there is exactly
-      one homomorphism to it. An initial object is known by the arrows that go out of it to all objects, not by one that
-      comes in.
+      one homomorphism to it. But $\mathbb{Z}$, for example, has two homomorphisms to itself. An initial object is known
+      by the arrows that go out of it to all objects, not by one that comes in.
     lean:
-      status: open
+      status: certified
       path: lean/Arche/Drills/Items/OneIsomorphism.lean
       declaration: Arche.Drills.Items.OneIsomorphism.one_arrow_back
-      scope: To be written.
+      scope: Among groups, every group with one element is initial and receives exactly one homomorphism from every group,
+        while no group with two different elements is initial; both kinds exist. So the answer is no.
 - name: only-way
   title: Use that there is only one
   show: 2
@@ -103,10 +107,12 @@ piles:
     explanation: There is only one arrow from $\mathbb{Z}$ to $R$, and by the theorem it is an isomorphism. That it is one
       to one and onto comes for free, and so does the inverse.
     lean:
-      status: open
+      status: certified
       path: lean/Arche/Drills/Items/OneIsomorphism.lean
       declaration: Arche.Drills.Items.OneIsomorphism.nothing_to_check
-      scope: To be written.
+      scope: If R is initial among rings with 1, then every homomorphism f from ℤ to R is an isomorphism, with nothing more
+        assumed. That it is one to one and onto and that there is a homomorphism from R to ℤ, which is the inverse of f,
+        are proved as consequences.
   - id: cat.quotients.initial-iso/at-least-one
     marks: {purpose: the-only-arrow, capability: explain, about: [cat.quotients.initial-iso], needs: [], world: any, load: 2,
       belief: It is enough that there is an arrow.}
@@ -123,16 +129,18 @@ piles:
       the non-empty sets every object has an arrow to every object. But a set with one element is not a copy of a set with
       two.
     lean:
-      status: open
+      status: certified
       path: lean/Arche/Drills/Items/OneIsomorphism.lean
       declaration: Arche.Drills.Items.OneIsomorphism.at_least_one
-      scope: To be written.
+      scope: 'The arrows of the first line exist in any category, and the second line composes them. The third line and
+        the claim fail for non-empty sets: for P with two different elements and Q with one, v ∘ u is never the identity
+        of P, and there is no bijection. That the third line is the first fault is read off from this.'
 - name: data
   title: With what is it unique?
   show: 3
   place: after the table of changes
-  note: '*Say what an arrow must respect.* The more it has to carry along, the fewer arrows there are. Count first without
-    the data and then with them, and see what the data do.'
+  note: '*Say what an arrow must respect.* More to carry along never gives more arrows, and often gives fewer. Count first
+    without the data and then with them, and see what the data do.'
   items:
   - id: cat.quotients.initial-iso/count-isomorphisms
     marks: {purpose: carry-the-data, capability: apply, about: [cat.quotients.initial-iso], needs: [], world: sets and groups,
@@ -153,10 +161,11 @@ piles:
       from the group $\mathbb{Z}$ to itself sends $1$ to a generator, to $1$ or $-1$. If $1 \mapsto 1$ is required, only
       $n \mapsto n$ is left, and if $1 \mapsto -1$, only $n \mapsto -n$.
     lean:
-      status: open
+      status: certified
       path: lean/Arche/Drills/Items/OneIsomorphism.lean
       declaration: Arche.Drills.Items.OneIsomorphism.count_isomorphisms
-      scope: To be written.
+      scope: The four numbers 6, 2, 1, 1, the first for any two sets with 3 elements. An isomorphism from ℤ to itself sends
+        1 to 1 or −1, and is then n ↦ n or n ↦ −n.
   - id: cat.quotients.initial-iso/which-count
     marks: {purpose: carry-the-data, capability: recognise, about: [cat.quotients.initial-iso], needs: [], world: counting,
       load: 3, belief: Any infinite set with a start and a step will do.}
@@ -183,10 +192,12 @@ piles:
       from $0$, and its image can be chosen in several ways. The third has no arrow to the counting numbers: the image of
       $-1$ would have to be a number whose next one is $0$. The last has none either, since its step does not move.'
     lean:
-      status: open
+      status: certified
       path: lean/Arche/Drills/Items/OneIsomorphism.lean
       declaration: Arche.Drills.Items.OneIsomorphism.which_count
-      scope: To be written.
+      scope: Options 0 and 3 have exactly one arrow to every system; options 1, 2 and 4 are not initial. In option 1 the
+        number 1 is never reached, and for every system and every element of it some arrow sends 1 there; options 2 and
+        4 have no arrow to the counting numbers.
   - id: cat.quotients.initial-iso/follow-the-arrow
     marks: {purpose: carry-the-data, capability: apply, about: [cat.quotients.initial-iso], needs: [remainders], world: counting,
       load: 2, belief: An arrow from the numbers must keep them apart.}
@@ -203,7 +214,8 @@ piles:
     explanation: 'In the first two rows $f(n)$ is the remainder of $3^n$: $1, 3, 2, 6, 4, 5, 1$. In the last the step does
       nothing, so every number goes to the first element. The arrow exists although it forgets nearly everything.'
     lean:
-      status: open
+      status: certified
       path: lean/Arche/Drills/Items/OneIsomorphism.lean
       declaration: Arche.Drills.Items.OneIsomorphism.follow_the_arrow
-      scope: To be written.
+      scope: In both systems there is exactly one arrow from the counting numbers, and it has the values 4, 1 and 5. In
+        the first it is n ↦ 3ⁿ modulo 7, with the seven values listed in the explanation; in the second it is constant.

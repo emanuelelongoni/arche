@@ -24,8 +24,8 @@ techniques:
     says: 'If a property speaks of a thing *with* something, a group with an element or a set with two maps, take the thing together with
       these data as one object. Often the property then says that this object is initial, or, with all arrows turned round, terminal.'
   - name: Never check that it is one to one
-    says: 'If two constructions have the same universal property, the arrow between them is an isomorphism. One need not look at a
-      single element.'
+    says: 'If two constructions have the same universal property, the only arrow between them that respects the data is an isomorphism. One need not
+      look at a single element.'
 neighbours:
   same:
     items:
@@ -53,20 +53,21 @@ neighbours:
           data.'
       - name: '$P$ and $Q$ are isomorphic'
         says: 'This says less. Two sets with three elements are isomorphic in six ways, and none of them is better than the others.'
-      - atom: cat.universal.false-free-field
-        name: Every kind of thing has an initial object
-        says: 'False. There is no initial field, since no field has an arrow both to a field in which $1 + 1 = 0$ and to one in which $1 + 1 + 1 = 0$.'
+      - name: Every kind of thing has an initial object
+        says: 'False. There is no [free field](/atom/cat.universal.false-free-field) on one element, and not even an initial field, since no field has an arrow both to a field in which $1 + 1 = 0$ and to one in which $1 + 1 + 1 = 0$.'
   next:
     items:
       - atom: cat.limits.limit
         name: Limits
-        says: 'Products, equations and gluing under one definition, and all unique in the sense of this page.'
+        says: 'Products and solution sets of equations under one definition. Each is terminal among its competitors, and so unique in the
+          sense of this page.'
       - atom: cat.adjoint.unit-counit
         name: Adjunctions
-        says: 'When there is a best solution for each object, and these fit together.'
+        says: 'When there is a best solution for each object. Then these fit together by themselves.'
       - atom: cat.yoneda.core
         name: Yoneda’s lemma
-        says: 'An object is known up to one isomorphism as soon as one knows all arrows out of it, with their composition.'
+        says: 'It follows from it that the arrows out of an object, with their composition, determine the object. If those out of $A$ and
+          out of $B$ correspond in this way, exactly one isomorphism gives the correspondence.'
 ---
 
 ## Are your numbers the same as mine?
@@ -84,7 +85,7 @@ Now I have three apples, and you have three pears. Here too one can match them. 
 
 The numbers and the fruit differ in one point. One often reads that something is *unique up to isomorphism*. That is said of both. For the numbers more is true: they are unique up to **one** isomorphism. That is why one can say *the* number three, whatever words are used, and not *the* first apple.
 
-Where does this come from? Let a *system* be a set $X$ with a first element $x_0$ and a map $s$ from $X$ to $X$, the step. An arrow between systems is a map that sends the first to the first and the next to the next. From the counting numbers there is exactly one arrow to every system: $n$ goes to where one is after $n$ steps from $x_0$. That is all one needs to know.
+Where does this come from? Let a *system* be a set $X$ with a first element $x_0$ and a map $s$ from $X$ to $X$, the step. An arrow to a second system, with the step $t$, is a map $f$ that sends the first to the first and the next to the next: $f(s(x)) = t(f(x))$. From the counting numbers there is exactly one arrow to every system. For $0$ must go to the first element, and as soon as one knows where $n$ goes, $n + 1$ must go one step further. So $n$ goes to where one is after $n$ steps. That is all one needs to know.
 
 | The objects, and the arrows | An initial object | The only arrow from it |
 | --- | --- | --- |
@@ -95,6 +96,8 @@ Where does this come from? Let a *system* be a set $X$ with a first element $x_0
 | rings with $1$, and homomorphisms with $1 \mapsto 1$ | $\mathbb{Z}$ | $n \mapsto n \cdot 1$ |
 | the numbers $1, 2, 3, \dots$, with one arrow from $a$ to $b$ if $a$ divides $b$ | $1$ | the one that is there |
 | fields, and homomorphisms with $1 \mapsto 1$ | none | |
+
+Here $g$ is the chosen element, and $n \cdot 1$ is a sum of $n$ ones in the ring, or for negative $n$ the opposite of such a sum.
 
 ::drills first
 
@@ -131,20 +134,20 @@ The group $\mathbb{Z}$ has two isomorphisms to itself, $n \mapsto n$ and $n \map
 
 In the table stands $\mathbb{Z}$ *with the element $1$*. An arrow between groups with a chosen element has to send the chosen one to the chosen one. The map $n \mapsto -n$ sends $1$ to $-1$. So it is an isomorphism of groups, and no arrow of this category from $(\mathbb{Z}, 1)$ to itself.
 
-This is how the theorem is meant nearly everywhere. The product of two sets is not a set. It is a set *with two maps*, the projections. A quotient is not a group, it is a group *with a map onto it*. If one forgets the maps, one gets other isomorphisms. The one that respects them is the only one.
+This is how the theorem is meant nearly everywhere. The product of two sets is not only a set. It is a set *with two maps*, the projections. A quotient of a group is not only a group, it is a group *with a map onto it*. If one forgets the maps, there can be other isomorphisms. The one that respects them is the only one.
 
 :::claim chosen-element | As many copies as chosen elements that fit
 Let $G$ be a group and $g \in G$. The group $G$ with the chosen element $g$ is initial among the groups with a chosen element exactly when $G$ is infinite and $g$ generates it. For $G = \mathbb{Z}$ this is so for $g = 1$ and $g = -1$, and the only arrow from $(\mathbb{Z}, 1)$ to $(\mathbb{Z}, -1)$ is $n \mapsto -n$.
 +++
-$(\mathbb{Z}, 1)$ is initial: a homomorphism with $1 \mapsto h$ must send $n$ to $h^n$, and this is a homomorphism. So by the theorem, and since copies of initial objects are initial, $(G, g)$ is initial exactly when $n \mapsto g^n$ is an isomorphism from $\mathbb{Z}$ to $G$. It is onto when $g$ generates $G$. It is then one to one when $G$ is infinite.
+$(\mathbb{Z}, 1)$ is initial: a homomorphism with $1 \mapsto h$ must send $n$ to $h^n$, and this is a homomorphism. So by the theorem, and since copies of initial objects are initial, $(G, g)$ is initial exactly when $n \mapsto g^n$ is an isomorphism from $\mathbb{Z}$ to $G$. It is onto exactly when $g$ generates $G$. If it is one to one, $G$ is infinite. If it is onto and not one to one, then $g^k = e$ for some $k > 0$, and $G$ has at most $k$ elements. And in $\mathbb{Z}$ only $1$ and $-1$ generate.
 :::
 
 So the symmetry $n \mapsto -n$ has not disappeared. It is the only isomorphism between two *different* initial objects with the same group.
 
 | What if one asks … | What one gets |
 | --- | --- |
-| only for *at least one* arrow from $P$ to each object | Too little. From every non-empty set there is a map to every non-empty set. They are not all copies of each other. |
-| only for *at most one* arrow from $P$ to each object | Too little. From the field with $2$ elements there is at most one homomorphism to any field, and the same holds for the field with $3$ elements. |
+| only for *at least one* arrow from $P$ to each object | Too little. Among the *non-empty* sets every object has an arrow to every object. But they are not all copies of each other. |
+| only for *at most one* arrow from $P$ to each object | Too little. From the field with $2$ elements there is at most one homomorphism to any field, and the same holds for the field with $3$ elements. But there is no arrow between these two. |
 | that the only arrow from $P$ to $P$ is $1_P$ | Too little. The field $\mathbb{Q}$ has this property among the rings with $1$. But it has no arrow to $\mathbb{Z}$, so it is not initial. |
 | for exactly one arrow from every object *to* $P$ | The same theorem, with all arrows turned round. Such an object is called *terminal*. Among sets these are the sets with one element. |
 
@@ -165,9 +168,11 @@ Let $A$ and $B$ be sets. Take as objects all $(S, a, b)$ with a set $S$ and maps
 +++ hint
 Where must $u$ send an element $s$ of $S$?
 +++
-Let $u : S \to A \times B$ be an arrow and $s \in S$. The first entry of $u(s)$ must be $a(s)$ and the second $b(s)$. So $u(s) = (a(s), b(s))$, and there is at most one arrow. And this map is one.
+Let $u : S \to A \times B$ be an arrow and $s \in S$. The first entry of $u(s)$ must be $a(s)$ and the second $b(s)$. So $u(s) = (a(s), b(s))$, and there is at most one arrow. And this map is an arrow: followed by the first projection it gives $a$, followed by the second $b$.
 
 The theorem, with all arrows turned round, says: if $(T, c, d)$ is terminal as well, there is exactly one map $u : T \to A \times B$ that respects the maps to $A$ and $B$, and it is a bijection. It is $t \mapsto (c(t), d(t))$. As a set alone, $A \times B$ can have many more bijections to $T$.
 :::
+
+For the next problem: a *pointed set* is a set with a chosen element, and a pointed map sends the chosen element to the chosen element. An arrow $m$ is *monic* if $m \circ f = m \circ g$ implies $f = g$.
 
 ::problem x.cat.terminal.arrows-to-initial

@@ -116,7 +116,7 @@ with Fig("two-counts", 132) as f:
         x = 28 + 58 * i
         f.text(x, 18, a, size=12); f.text(x, 124, b, size=12)
         f.dot(x, 34, "a"); f.dot(x, 102, "b"); f.arrow(x, 42, x, 94)
-        f.arrow(x + 8, 34, x + (50 if i < 3 else 22), 34); f.arrow(x + 8, 102, x + (50 if i < 3 else 22), 102)
+        f.arrow(x + 8, 34, x + (50 if i < 3 else 26), 34); f.arrow(x + 8, 102, x + (50 if i < 3 else 26), 102)
 
 # u from P to Q, v back, and the arrow that changes nothing at P.
 with Fig("there-and-back", 112) as f:
@@ -124,4 +124,4 @@ with Fig("there-and-back", 112) as f:
     f.text(92, 92, "_P_"); f.text(200, 92, "_Q_")
     f.arrow(100, 60, 192, 60, -26); f.arrow(192, 72, 100, 72, -26)
     f.text(146, 30, "_u_"); f.text(146, 106, "_v_")
-    f.loop(92, 66); f.text(40, 70, "1", size=12)
+    f.loop(92, 66); f.text(72, 50, "1_P_", size=12)

@@ -148,7 +148,7 @@ Only shifts, turns, reflections and glides. A map that keeps distances is affine
    - *Afterwards the reader can* find the five cases by a count of corners, edges and faces
    - *Afterwards the reader can* match the solids with the groups of rotations
    - *Needs* [Which groups can a figure in the plane have?](#plane-motions): Finite groups of isometries.
-   - Joins: [Which groups can be the symmetries of a pattern or a solid?](groups.md#rotations) · [How can someone inside a surface know that it is curved?](#inside-surface) · [What does an alternating sum know about a space?](topology.md#euler)
+   - Joins: [Which groups can turn a sphere or a pattern into itself?](groups.md#rotations) · [How can someone inside a surface know that it is curved?](#inside-surface) · [What does an alternating sum know about a space?](topology.md#euler)
 
 <a id="triangle"></a>
 

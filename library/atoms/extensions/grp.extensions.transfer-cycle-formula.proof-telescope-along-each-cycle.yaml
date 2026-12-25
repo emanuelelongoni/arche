@@ -38,8 +38,16 @@ annotations:
 requires:
 - atom: grp.extensions.transfer
   capability: apply
-  reason: Use the left coset action and the defining correction factors to telescope the product along one
-    cycle.
+  reason: Use the left coset action and the defining correction factors to telescope the product along one cycle.
 - atom: grp.solvable.abelian-quotient-criterion
   capability: apply
   reason: Ignore conjugation by elements of H and reorder factors after passing to its abelian quotient.
+lean:
+  path: lean/Arche/Lessons/GroupProofs/ExtensionsTransfer2/CycleTelescope.lean
+  declaration: Arche.Lessons.GroupProofs.ExtensionsTransfer2.CycleTelescope.cycle_formula
+  scope: 'For H of finite index in any group G, an element g and one element xⱼ for each cycle of g on the left
+    cosets: the cycle lengths add up to the index, xⱼ⁻¹ g^{nⱼ} xⱼ lies in H, and V(g), computed from any left transversal,
+    is the product of the classes of these elements in H/H''. The proof follows the text: for an arbitrary transversal
+    the factors along a cycle telescope by induction, their product in the order opposite to the cycle is a conjugate
+    of g^{nⱼ}, and the change to xⱼ is a conjugation in H. Independence of the transversal is not used; a further
+    lemma in the file identifies V with Mathlib''s transfer.'

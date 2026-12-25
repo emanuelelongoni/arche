@@ -52,3 +52,12 @@ requires:
 - atom: tech.compare-sizes-to-force-equality
   capability: apply
   reason: Use the two injections of finite groups to make either one bijective.
+lean:
+  path: lean/Arche/Lessons/GroupProofs/ProductsDirect3/CountInjective.lean
+  declaration: Arche.Lessons.GroupProofs.ProductsDirect3.CountInjective.hom_counts_determine_group
+  scope: 'Two finite groups G and H with equally many homomorphisms from every finite group L of order at most max(the
+    order of G, the order of H) are isomorphic; this is the stronger form of the statement, and the one with all
+    finite L follows at once. The proof follows the text: homomorphisms are sorted by their kernels, strong induction
+    on the order of L gives equal numbers of injective homomorphisms, and the identity maps give injections both
+    ways. The test groups L range over one universe of types, which may be any; a copy of G and of H in it is used
+    in the last step.'

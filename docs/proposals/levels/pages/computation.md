@@ -387,3 +387,54 @@ Number theory at work.
 
 1. **What does one question instead of many mean?** 2 atoms.
    - *Missing, statement:* Shor's algorithm: period finding by the Fourier transform on $\mathbb{Z}/N$ and the reduction from factoring. The finite Fourier transform and continued fractions are held; the algorithm everyone asks for is absent.
+
+## Calculating with real numbers
+
+A machine keeps finitely many digits and takes finitely many steps. What can still be promised?
+
+<a id="large-systems"></a>
+
+### How does a machine solve a large linear system?
+
+1. **Where do the digits go?** 1 atoms.
+   - *Needs, traced:* [Which axes does a map prefer?](linear.md#svd)
+   - *Missing, statement:* Solving a linear system by orthogonal triangularisation in floating point gives the exact solution of a nearby system. Backward stability separates the fault of the method from the difficulty of the problem.
+2. **Can one solve a system without changing the matrix?** 1 atoms.
+   - *Needs, traced:* [Where should one sample a function?](analysis.md#orthogonal-polys)
+   - *Missing, statement:* A splitting iteration converges from every start exactly if the spectral radius of its matrix is below one; the methods of Jacobi and of Gauss and Seidel converge for strictly diagonally dominant matrices. The stationary methods, of which conjugate gradients are the improvement.
+3. **How does a machine find all eigenvalues at once?** 1 atoms.
+   - *Needs, traced:* [What do the powers of a matrix do in the long run?](linear.md#exponential)
+   - *Missing, statement:* The unshifted QR algorithm converges to triangular form for an invertible matrix whose eigenvalues have different absolute values and whose inverse matrix of eigenvectors has nonzero leading minors. The method that every program uses, explained as the power method on all subspaces at once.
+
+<a id="small-steps"></a>
+
+### How can a motion be calculated in steps?
+
+1. **Do many small errors stay small?** 1 atoms.
+   - *Missing, statement:* A one-step method that is consistent of order p, with an increment that is Lipschitz in the state, converges with order p on a bounded time interval. Euler, Runge and Kutta in one theorem.
+2. **Why can a more exact rule give nonsense?** 0 atoms.
+   - *Missing, statement:* Dahlquist's equivalence: a linear multistep method converges for all Lipschitz equations and all starting values that converge exactly if it is consistent and satisfies the root condition. The first place where accuracy and stability part.
+3. **Why must some steps be tiny although nothing happens?** 0 atoms.
+   - *Missing, statement:* No explicit Runge–Kutta method is stable in the whole left half-plane. Stiff equations force implicit methods.
+
+<a id="grid"></a>
+
+### When may a grid replace the space?
+
+1. **What must be proved besides exactness?** 1 atoms.
+   - *Missing, statement:* Lax's equivalence theorem: for a well-posed linear initial value problem and a consistent scheme, stability is the same as convergence. The principle of uniform boundedness at work.
+2. **How fast must a grid pass on the news?** 1 atoms.
+   - *Needs, traced:* [Why are area and slope inverse to each other?](analysis.md#riemann-integral)
+   - *Missing, statement:* An explicit scheme for the transport equation can converge for all smooth initial values only if its domain of dependence contains that of the equation in the limit. The condition of Courant, Friedrichs and Lewy.
+3. **What if one calculates with waves instead of points?** 2 atoms.
+
+<a id="finite-pieces"></a>
+
+### How good is the best answer made of simple pieces?
+
+1. **Why is the calculated answer nearly the best one?** 1 atoms.
+   - *Needs, traced:* [Are there enough continuous linear measurements?](analysis.md#banach) · [When does repeating a step lead to a solution?](analysis.md#contraction)
+   - *Missing, statement:* Céa's lemma: the Galerkin solution is, up to the quotient of the two constants of the form, as near to the solution as anything in the chosen subspace. It turns an equation into a question of approximation.
+2. **How does the error fall when the pieces shrink?** 1 atoms.
+   - *Needs, traced:* [What is a distribution?](analysis.md#distributions)
+   - *Missing, statement:* For piecewise linear functions on triangulations of a convex polygon without thin angles, the energy error for Poisson's equation is at most a constant times the mesh width. The first error estimate of the finite element method.

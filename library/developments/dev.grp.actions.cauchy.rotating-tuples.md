@@ -7,8 +7,7 @@ checks: dev.grp.actions.cauchy.rotating-tuples/checks/
 purpose: >-
   In a group of even order one finds an element of order 2 by pairing each element with its inverse. The
   same idea, said with products equal to the identity, works for every prime p: rotate the p-tuples whose
-  product is e, and count those that do not change. This proves Cauchy's theorem, and it also counts the
-  elements of order p.
+  product is e, and count those that do not change. This proves Cauchy's theorem, and it also gives the number of elements of order p modulo p.
 assumes:
   - {atom: grp.actions.fixed-point-exists, capability: apply}
   - {atom: grp.foundations.order-of-element, capability: apply}
@@ -41,7 +40,7 @@ $$abc = e ,$$
 and [turn them][^ring]: send $(a, b, c)$ to $(b, c, a)$. A triple that does not change has $a = b = c$, and then $a^3 = e$. That is what we want to find, with an $a$ other than $e$.
 
 :::recall guess
-Families of three had to come from somewhere. Here a family is one ring, read from each of its three entries. What is left over are the rings with three equal entries.
+Families of three had to come from somewhere. Here a family is one triple together with the triples that one gets by turning it. What is left over are the triples with three equal entries.
 :::
 
 But are we allowed to turn? The group need not be commutative, and we may not reorder a product as we please.

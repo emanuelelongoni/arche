@@ -26,6 +26,7 @@ import Arche.Drills.Claims.Tower
 import Arche.Drills.Claims.Transversal
 import Arche.Drills.Claims.WhatTensorsMeasure
 import Arche.Drills.Count
+import Arche.Drills.Items.ASumThatStops
 import Arche.Drills.Items.AllLampsOn
 import Arche.Drills.Items.AllSignsPlus
 import Arche.Drills.Items.AlternatingFour
@@ -53,6 +54,7 @@ import Arche.Drills.Items.Lagrange
 import Arche.Drills.Items.LedBack
 import Arche.Drills.Items.MakeItZero
 import Arche.Drills.Items.MissedPoints
+import Arche.Drills.Items.MoreThanTwo
 import Arche.Drills.Items.MoveTheList
 import Arche.Drills.Items.OneAndAll
 import Arche.Drills.Items.OneEntryForEach

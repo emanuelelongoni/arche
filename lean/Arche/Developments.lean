@@ -1,3 +1,10 @@
+import Arche.Developments.ASumThatStops.Claim1
+import Arche.Developments.ASumThatStops.Claim2
+import Arche.Developments.ASumThatStops.Claim3
+import Arche.Developments.ASumThatStops.Claim4
+import Arche.Developments.ASumThatStops.Claim5
+import Arche.Developments.ASumThatStops.Claim6
+import Arche.Developments.ASumThatStops.Claim7
 import Arche.Developments.AllLampsOn.Claim1
 import Arche.Developments.AllLampsOn.Claim2
 import Arche.Developments.AllLampsOn.Claim3
@@ -147,6 +154,12 @@ import Arche.Developments.MissedPoints.Claim3
 import Arche.Developments.MissedPoints.Claim4
 import Arche.Developments.MissedPoints.Claim5
 import Arche.Developments.MissedPoints.Claim6
+import Arche.Developments.MoreThanTwo.Claim1
+import Arche.Developments.MoreThanTwo.Claim2
+import Arche.Developments.MoreThanTwo.Claim3
+import Arche.Developments.MoreThanTwo.Claim4
+import Arche.Developments.MoreThanTwo.Claim5
+import Arche.Developments.MoreThanTwo.Claim6
 import Arche.Developments.MoveTheList.Claim1
 import Arche.Developments.MoveTheList.Claim2
 import Arche.Developments.MoveTheList.Claim3

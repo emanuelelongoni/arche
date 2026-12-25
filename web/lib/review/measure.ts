@@ -141,7 +141,7 @@ export function report(about: { name?: string; context?: boolean; model: string;
   const times = results.map((r) => r.seconds).sort((a, b) => a - b);
   const read = results.filter((r) => ["missed", "objected", "elsewhere", "undecided"].includes(r.found)).sort((a, b) => a.found.localeCompare(b.found) || a.id.localeCompare(b.id) || a.run - b.run);
   const said = (r: Result) => ("failed" in r.said ? `No review: ${r.said.failed}` : r.said.remarks.map((x) => `- **${x.kind}** ${x.quote ? `“${x.quote}”: ` : ""}${x.kind === "slip" ? `should be “${x.fix}”` : x.text}`).join("\n") || "No remark.");
-  return `# ${about.name ? `${about.name}: ` : ""}${about.model}, effort ${about.effort}${about.repair ? ", asked to repair" : ""}${about.facts ? ", facts first" : ""}${about.context ? ", with the text before the exercise" : ""}, ${about.when.slice(0, 10)}
+  return `# ${about.name ? `${about.name}: ` : ""}${about.model}, effort ${about.effort}${about.repair ? ", asked to repair" : ""}${about.facts === false ? ", without the check of facts" : ""}${about.context ? ", with the text before the exercise" : ""}, ${about.when.slice(0, 10)}
 
 ${results.length} of ${about.asked} reviews${about.stopped ? `, stopped early (${about.stopped})` : ""}. $${about.spent.toFixed(2)} in all, ${((100 * about.spent) / results.length).toFixed(2)} cents a review; the middle one took ${times[Math.floor(times.length / 2)].toFixed(0)} seconds.
 

@@ -2,7 +2,7 @@
 //   node scripts/eval-review.mjs                      says what would be sent and what it may cost; asks no model
 //   node scripts/eval-review.mjs --go                 asks Claude, with ANTHROPIC_API_KEY or the sign-in of `ant auth login`
 //     --set cases|harder|slips|all  --only <exercises or answers, with commas>  --runs 3
-//     --model claude-haiku-5-5  --effort low|medium|high  --repair  --context  --facts
+//     --model claude-haiku-5-5  --effort low|medium|high  --repair  --context  --without-facts
 //     --most 5 (dollars: nothing new is asked once that is spent)
 //   node scripts/eval-review.mjs --compare --go       the ways of asking in WAYS, one after the other, stops at $10
 // The reports go to .evals/, which git ignores.
@@ -18,7 +18,7 @@ const web = path.join(import.meta.dirname, "..");
 process.chdir(web);
 const { values: o } = parseArgs({
   options: {
-    go: { type: "boolean" }, compare: { type: "boolean" }, repair: { type: "boolean" }, context: { type: "boolean" }, facts: { type: "boolean" },
+    go: { type: "boolean" }, compare: { type: "boolean" }, repair: { type: "boolean" }, context: { type: "boolean" }, "without-facts": { type: "boolean" },
     model: { type: "string", default: MODEL }, effort: { type: "string", default: "medium" }, set: { type: "string", default: "all" },
     runs: { type: "string" }, only: { type: "string" }, most: { type: "string" },
   },
@@ -27,17 +27,16 @@ const runs = Number(o.runs ?? (o.compare ? 2 : 3));
 const most = Number(o.most ?? (o.compare ? 10 : 5));
 if (!(Number.isInteger(runs) && runs > 0 && most > 0 && ["low", "medium", "high"].includes(o.effort) && ["cases", "harder", "slips", "all"].includes(o.set))) throw new Error("--runs, --most, --effort or --set makes no sense");
 
-/** False facts that the learner says are not proved: Sonnet 5.6 asked for the proof and passed over the falsehood in half the runs of the first. */
+/** False facts that the learner says are not proved. Without the check of facts Sonnet 5.6 asks for the proof of the first and passes over the falsehood in most runs. */
 const HIDDEN = "below-six-wrong-list,hidden-squares-modulo-eight,hidden-gaussian-primes,hidden-union-of-closed";
 /** What --compare tries. The first is what the site does now. */
 const WAYS = [
-  { name: "as on the site now, hidden false facts", only: HIDDEN, runs: 5 },
-  { name: "facts first, hidden false facts", only: HIDDEN, runs: 5, facts: true },
-  { name: "effort high, hidden false facts", only: HIDDEN, runs: 5, effort: "high" },
-  { name: "Opus 5.6, hidden false facts", only: HIDDEN, runs: 5, model: "claude-opus-5-6" },
-  { name: "facts first, everything", facts: true },
+  { name: "as on the site now" },
+  { name: "as on the site now, false facts said to be unproved", only: HIDDEN, runs: 5 },
+  { name: "without the check of facts", facts: false },
+  { name: "Opus 5.6, the harder answers", set: "harder", model: "claude-opus-5-6" },
 ];
-const ways = (o.compare ? WAYS.map((w) => ({ set: "all", ...w })) : [{ name: "", set: o.set, repair: o.repair, facts: o.facts, context: o.context, model: o.model, effort: o.effort }]).map((w) => ({ model: MODEL, effort: "medium", runs, only: o.only, ...w }));
+const ways = (o.compare ? WAYS.map((w) => ({ set: "all", ...w })) : [{ name: "", set: o.set, repair: o.repair, facts: !o["without-facts"], context: o.context, model: o.model, effort: o.effort }]).map((w) => ({ model: MODEL, effort: "medium", runs, only: o.only, ...w }));
 
 const read = (set) => parse(readFileSync(`../docs/proposals/ai-review/${set}.yaml`, "utf8")).flatMap((c) => c.answers.map((a) => ({ ...a, exercise: c.exercise })));
 const sets = { cases: read("cases"), harder: read("harder"), slips: read("slips") };
@@ -55,7 +54,7 @@ for (const w of ways) {
 }
 const all = ways.flatMap((w) => w.jobs);
 if (!all.length) throw new Error("There is no such answer.");
-for (const w of ways) if (w.jobs.length) console.log(`${w.jobs.length} reviews by ${w.model}, effort ${w.effort}${w.name ? `, ${w.name}` : [w.repair && ", asked to repair", w.facts && ", facts first", w.context && ", with the text before the exercise"].filter(Boolean).join("")}: about $${w.guess.toFixed(2)}`);
+for (const w of ways) if (w.jobs.length) console.log(`${w.jobs.length} reviews by ${w.model}, effort ${w.effort}${w.name ? `, ${w.name}` : [w.repair && ", asked to repair", w.facts === false && ", without the check of facts", w.context && ", with the text before the exercise"].filter(Boolean).join("")}: about $${w.guess.toFixed(2)}`);
 console.log(`${all.length} reviews in all: about $${ways.reduce((n, w) => n + w.guess, 0).toFixed(2)}, and never much more than $${most}.`);
 if (!o.go) {
   if (!o.compare) console.log(`\nThe first request, without the rules:\n\n${askFor(all[0].x, all[0].text, ways[0].context)}`);
@@ -90,7 +89,7 @@ async function run(w) {
     }
   };
   await Promise.all(Array.from({ length: 8 }, worker));
-  const about = { name: w.name, model: w.model, effort: w.effort, repair: !!w.repair, facts: !!w.facts, context: !!w.context, asked: w.jobs.length, spent: spent - before, stopped, when: new Date().toISOString() };
+  const about = { name: w.name, model: w.model, effort: w.effort, repair: !!w.repair, facts: w.facts ?? true, context: !!w.context, asked: w.jobs.length, spent: spent - before, stopped, when: new Date().toISOString() };
   return { about, results };
 }
 
@@ -106,7 +105,7 @@ function save(name) {
   return table;
 }
 const at = new Date().toISOString().slice(0, 16).replace(":", "");
-const name = o.compare ? `${at}-compare` : `${at}-${o.model.replaceAll("/", "-")}-${o.effort}${o.repair ? "-repair" : ""}${o.context ? "-context" : ""}${o.facts ? "-facts" : ""}`;
+const name = o.compare ? `${at}-compare` : `${at}-${o.model.replaceAll("/", "-")}-${o.effort}${o.repair ? "-repair" : ""}${o.context ? "-context" : ""}${o["without-facts"] ? "-without-facts" : ""}`;
 let table;
 for (const w of ways) {
   if (!w.jobs.length || stopped) continue;

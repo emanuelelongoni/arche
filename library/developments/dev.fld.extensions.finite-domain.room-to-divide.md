@@ -38,7 +38,7 @@ Look at $L$ with the eyes of the rational numbers. Its elements can be added to 
 Let $L$ be a field, and let $K$ be a subset of it that is a field with the same sums and products. Then $L$ is called an *extension* of $K$, written $L/K$. It is a vector space over $K$. If it has [a basis][^basis] with finitely many elements, their number is the *degree* of the extension, written $[L:K]$, and the extension is called *finite*.
 :::
 
-[^basis]: A family of vectors such that every vector is a combination of them in exactly one way: the coefficients are its *coordinates*. If one basis has $n$ elements, so has every other, and $n$ is the dimension of the space. [More about bases](/atom/lin.coords.basis).
+[^basis]: A family of vectors such that every vector is a combination of them in exactly one way: the coefficients are its *coordinates*. If one basis has $n$ elements, so has every other, and $n$ is the dimension of the space. [When does a family give every vector exactly one name?](/read/dev.lin.bases.basis.one-name)
 
 For example, every complex number is $a+bi$ for exactly one pair of real numbers. So $1,i$ is a basis of $\mathbb{C}$ over $\mathbb{R}$, and $[\mathbb{C}:\mathbb{R}]=2$. What is finite is the number of coordinates, not the number of elements.
 
@@ -61,7 +61,7 @@ To find an inverse of $a$ is to solve $av=1$. So the question is whether this ma
 
 When does a linear map from a space to itself reach everything? If the dimension is finite, there is a simple test. It is enough that the map [loses nothing][^loses]: that it never sends two different vectors to the same one.
 
-[^loses]: Let $T$ be such a map and $v_1,\dots,v_n$ a basis. If $c_1Tv_1+\dots+c_nTv_n=0$, then $T$ sends $c_1v_1+\dots+c_nv_n$ to $0$, as it does with the vector $0$. So all $c_i$ are $0$. The $n$ vectors $Tv_i$ are independent, and in a space of dimension $n$ they are a basis. So every vector is a combination of them, and it is reached. [The theorem](/atom/lin.dimension.injective-iff-surjective).
+[^loses]: Let $T$ be such a map and $v_1,\dots,v_n$ a basis. If $c_1Tv_1+\dots+c_nTv_n=0$, then $T$ sends $c_1v_1+\dots+c_nv_n$ to $0$, as it does with the vector $0$. So all $c_i$ are $0$. The $n$ vectors $Tv_i$ are independent, and in a space of dimension $n$ they are a basis. So every vector is a combination of them, and it is reached. [What does equal dimension buy?](/read/dev.lin.dimension.equal.two-for-one)
 
 For a multiplication this is quickly seen. If $av=aw$, then $a(v-w)=0$. A product of real numbers is $0$ only if one of the factors is. So if $a\ne0$, then $v=w$.
 

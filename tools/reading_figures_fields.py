@@ -359,7 +359,53 @@ def which_permutations():
     save(me, "pentagon", 124, parts)
 
 
-FIGURES = {"room-to-divide": room_to_divide, "one-equation-or-none": one_equation_or_none, "sum-of-two-roots": sum_of_two_roots, "no-preferred-root": no_preferred_root, "all-or-none": all_or_none, "consistent-choices": consistent_choices, "roots-coincide": roots_coincide, "which-permutations": which_permutations}
+def as_many_as_the_degree():
+    me = "dev.fld.symmetry.torsor.as-many-as-the-degree"
+    # Doubling an angle: 40, 80, 160, 320 degrees, with their cosines on the axis.
+    ox, oy, R = 128, 100, 82
+    parts = [circle(ox, oy, R), path("h", (ox - R - 14, oy), (ox + R + 14, oy))]
+    P = {d: (ox + R * math.cos(math.radians(d)), oy - R * math.sin(math.radians(d))) for d in (40, 80, 160, 320)}
+    for d, (x, y) in P.items():
+        parts += [path("l", (x, y), (x, oy), dashed=True)]
+    for d, (x, y) in P.items():
+        parts += [dot("c" if d == 320 else "a", x, y), dot("b", x, oy, 4) if d != 320 else ""]
+        parts += [text(ox + (R + (28 if d == 320 else 20)) * math.cos(math.radians(d)), oy - (R + (24 if d == 320 else 14)) * math.sin(math.radians(d)) + 5, f"{d}°", size=13)]
+    save(me, "doubling", 200, [q for q in parts if q])
+    # Embeddings as dots; those with the same image are joined.
+    parts = []
+    for y, groups, name in ((30, [[40, 92, 144, 196]], "ℚ(√2, √3)"), (92, [[40, 92], [144, 196]], "ℚ(∜2)"), (154, [[40], [92], [144]], "ℚ(∛2)")):
+        for g in groups:
+            parts += [box(g[0] - 14, y - 14, g[-1] - g[0] + 28, 28, "wash", 14)]
+            parts += [path("l", (a, y), (b, y)) for a, b in zip(g, g[1:])] + [dot("a", x, y) for x in g]
+        parts += [text(26, y + 31, name, size=13, anchor="start")]
+    save(me, "rows", 192, parts)
+
+
+def what_is_left():
+    me = "dev.fld.symmetry.larger-base.what-is-left"
+    # The square of the roots with the axis that a real base leaves.
+    c, u, ox, oy = 2 ** 0.25, 62, 128, 98
+    P = [(ox + u * c * math.cos(k * math.pi / 2), oy - u * c * math.sin(k * math.pi / 2)) for k in range(4)]
+    names = [("c", 12, -8, "start"), ("ic", 12, 0, "start"), ("−c", -12, -8, "end"), ("−ic", 12, 10, "start")]
+    parts = [path("h", P[k], P[(k + 1) % 4]) for k in range(4)] + [path("l", (12, oy), (244, oy))]
+    parts += [arrow(*P[1], *P[3], 12), head(P[1][0], P[1][1] + 12, 0, -1)]
+    parts += [dot("b" if k % 2 == 0 else "a", *p) for k, p in enumerate(P)] + [text(p[0] + n[1], p[1] + n[2], n[0], "i", n[3]) for p, n in zip(P, names)]
+    save(me, "square", 194, parts)
+    # The parallelogram of the fields, with equal marks on the sides that have the same group.
+    A, B, C, D = (128, 26), (58, 86), (198, 118), (128, 178)
+    parts = [path("l", A, B), path("l", A, C), path("l", B, D), path("l", C, D)]
+    for p, q in ((A, C), (B, D)):
+        d = math.hypot(q[0] - p[0], q[1] - p[1])
+        ex, ey = (q[0] - p[0]) / d, (q[1] - p[1]) / d
+        for t in (-3, 3):
+            mx, my = (p[0] + q[0]) / 2 + t * ex, (p[1] + q[1]) / 2 + t * ey
+            parts += [path("l", (mx - 7 * ey, my + 7 * ex), (mx + 7 * ey, my - 7 * ex))]
+    parts += [dot("a", *v) for v in (A, B, C)] + [dot("b", *D)]
+    parts += [text(128, 14, "LE", "i"), text(44, 91, "L", "i", "end"), text(212, 123, "E", "i", "start"), text(128, 201, "L ∩ E", "i")]
+    save(me, "diamond", 210, parts)
+
+
+FIGURES = {"room-to-divide": room_to_divide, "one-equation-or-none": one_equation_or_none, "sum-of-two-roots": sum_of_two_roots, "no-preferred-root": no_preferred_root, "all-or-none": all_or_none, "consistent-choices": consistent_choices, "roots-coincide": roots_coincide, "which-permutations": which_permutations, "as-many-as-the-degree": as_many_as_the_degree, "what-is-left": what_is_left}
 
 if __name__ == "__main__":
     for name in sys.argv[1:] or FIGURES:

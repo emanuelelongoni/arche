@@ -1,0 +1,110 @@
+title: Rules for the rate
+question: How does one read the future from a rule for the rate?
+answer: >-
+  Often without a formula. If the rate depends on the state alone, one asks *when* a place is reached, and not where the thing is at a given time, and the answer is an area. If the state is pulled towards something that changes, it is an average of the past in which recent times count more. And near a lowest point nearly every pull is in proportion to the distance, so nearly everything swings in the same way.
+  In each case one finds more than one motion. One finds what the beginning decides, and what is forgotten.
+belongs: >-
+  A reading belongs if one number, or a number and its rate, change by a rule, and if one can say what happens with first-year calculus. Systems with many numbers stand in *How is a linear law of change solved?* That a rule has exactly one future is proved in *Repeating a step*. Heat and waves have a rule for each point of a line and stand in *How does heat forget, and how does a wave remember?*
+readings:
+  - id: what-rate-by-state-alone
+    question: What happens if the rate depends on the state alone?
+    role: spine
+    answer: >-
+      On a line there is no turning back: the state rests, or it moves in one direction for ever. The time from one place to another is the area under 1/f. If this area is finite up to infinity, the future ends on a date.
+    opening: >-
+      In 1960 three engineers published in *Science* the day on which the number of people on Earth would be infinite: Friday, 13 November 2026. The day has passed. They had made no slip in the calculation. What had they calculated, and how does a law come to have a last day?
+    able:
+      - find the time between two states as an area, and tell whether it is finite
+      - read the whole future of a state from the signs of its rate
+      - tell exponential growth from growth that ends on a date, by looking at the reciprocal
+      - test such a law with data, and say where it stopped
+    needs:
+      riemann-integral/why-area-slope-inverse-each: An area with a moving end has the height as its slope.
+      derivative-first/what-sign-say: A slope of one sign means one direction.
+    helps:
+      contraction/when-law-change-fix-future: Why a rule has only one future, and when it has more.
+    atoms: [ana.rates.travel-time, ana.rates.one-way]
+    shows:
+      proofs: [ana.rates.travel-time.proof, ana.rates.one-way.proof]
+      refutes: [ana.rates.false-arrive]
+    leads:
+      first-equations/what-past-weighs: The rate may also depend on the time.
+      law-of-force/how-high-the-hill: The energy turns a law of force into a rule for the rate.
+      fixed/what-law-says-at-rest: Places of rest in more than one dimension.
+    note: >-
+      Data - von Foerster, Mora and Amiot, Science 132 (1960), 1291 to 1295, only reported from its abstract and title; population from Our World in Data. The product of the population and the time that is left was nearly 200 billion years for about three centuries. The paper does not explain why, and neither may the page. The bucket of the witness is the one of the reading "one future", so point there and do not open with it.
+
+  - id: what-past-weighs
+    question: How much of the past does a thing remember?
+    role: spine
+    answer: >-
+      If a thing is pulled towards its surroundings in proportion to the gap, its state is an average of what the surroundings have been, and the weight halves in equal times. So it follows a slow change closely, and a quick one little and late, but never by more than a quarter of a period.
+    opening: >-
+      Go down into an old cellar in July, and it is cold. Go down in October, and it is warmer than in July, though outside the summer is long over. When is the cellar warmest, and what does it know of the hottest day of the year?
+    able:
+      - solve a linear equation of first order by turning one side into one slope
+      - read the solution as an average with weights, and bound it without calculating it
+      - find the lag and the loss of height of a wave with one angle
+      - estimate the rate from a lag, or from a half-life
+    needs:
+      first-equations/what-rate-by-state-alone: The case in which the surroundings do not change.
+    atoms: [ana.rates.memory, ana.rates.lag]
+    shows:
+      proofs: [ana.rates.memory.proof, ana.rates.lag.proof]
+    leads:
+      exponential/how-linear-law-change-solved: The same with many numbers and a matrix.
+      to-algebra/how-sudden-push: The weights are the answer to one sudden push.
+      heat-wave/how-heat-spread: The ground above a cellar is not one number. There every depth has its own lag.
+    note: >-
+      Experiment - a thermometer in a glass of water that is carried from a warm room to a cold one, and the times at which the gap has halved. A real cellar lies under soil, in which heat spreads, and then the lag can be more than a quarter of a year. Say so on the page. The problem on doses (x.ana.rates.doses) belongs here, and no advice on medicines may be read from them.
+
+  - id: why-nearly-everything-swings
+    question: Why does nearly everything swing in the same way?
+    role: spine
+    answer: >-
+      Near a lowest point only the second derivative of the energy counts, and then the pull is in proportion to the distance. Such a motion is the shadow of a point that goes round on a circle. So its period does not depend on the width, and the number 2π comes from the circle.
+    opening: >-
+      A car on its springs, a ship, a wine glass, keys on a thread. Push any of them a little, and it goes to and fro, twice as wide if you push twice as hard, but not more slowly. What do they have in common? And where does the 2π in the time of a swing come from, although nothing goes round?
+    able:
+      - see a swing as the shadow of a rotation, and read width and beginning as an arrow
+      - prove with a sum of squares that place and velocity fix the motion
+      - find the period of small swings from a second derivative
+      - say what is not covered - wide swings, and lowest points with second derivative 0
+    needs:
+      before-forces/what-units-know: There the 2π was left open.
+      riemann-integral/why-area-slope-inverse-each: A function with slope 0 is constant.
+    helps:
+      contraction/when-law-change-fix-future: Place and velocity fix the future of such a motion.
+    atoms: [ana.rates.swing, ana.rates.small-swings]
+    shows:
+      proofs: [ana.rates.swing.proof, ana.rates.small-swings.proof]
+    leads:
+      first-equations/what-push-in-time: What happens if somebody goes on pushing.
+      conserved/how-coupled-things-oscillate: Several swings at once.
+      two-ends/which-tones: Comparing the zeros of two equations is Sturm's idea.
+    note: >-
+      Experiment - a spoon or a ruler with a coin at the edge of a table, or keys on an elastic band, whose period one predicts from how far the band is stretched at rest. The rubber band is not exactly linear, which must be said. Problems x.ana.rates.taps and x.phys.force.tunnel.
+
+  - id: what-push-in-time
+    question: How can a breath move a hammer?
+    role: spine
+    answer: >-
+      Because small pushes add up if they come in the rhythm of the thing itself. Without friction the width grows in proportion to the time, and in any other rhythm it stays bounded. With friction the beginning is forgotten, and what remains is a swing in the rhythm of the push, whose width shows how little friction there is.
+    opening: >-
+      Hang a heavy hammer on a string and blow at it. It hardly moves. Go on blowing, always when it swings away from you, and after a minute it swings as far as your hand is wide. You have not blown harder. What did you do that a storm in the wrong rhythm does not?
+    able:
+      - add taps as arrows, and find when they cancel
+      - solve the pushed swing in its own rhythm and in another
+      - use one complex number for the width and the delay of an answer
+      - find the friction from the width of a resonance
+    needs:
+      first-equations/why-nearly-everything-swings: The motion that is pushed.
+      first-equations/what-past-weighs: Friction makes a thing forget its beginning.
+    atoms: [ana.rates.push, ana.rates.push-damped]
+    shows:
+      proofs: [ana.rates.push.proof, ana.rates.push-damped.proof]
+    leads:
+      fourier-series/what-can-built-from-waves: Any push is a sum of waves, and each has its own answer.
+      to-algebra/how-sudden-push: The answer to one tap knows the answer to everything.
+    note: >-
+      Galileo speaks in the *Two New Sciences* of setting a heavy pendulum in motion by breath. Read the passage before it is quoted. Do not tell the collapse of the bridge at Tacoma as an example of resonance - the usual story is disputed by engineers. The experiment has not been done by us. Problem x.ana.rates.taps.

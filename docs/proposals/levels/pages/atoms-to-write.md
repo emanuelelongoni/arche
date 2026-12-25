@@ -2,7 +2,7 @@
 
 # Atoms still to be written
 
-126 atoms that the proposed readings need and the library does not hold: 108 statement, 8 definition, 1 example, 6 proof, 1 construction, 2 comparison.
+127 atoms that the proposed readings need and the library does not hold: 109 statement, 7 definition, 2 example, 6 proof, 1 construction, 2 comparison.
 
 They are grouped by the iteration that needs them first. Nobody has checked the wording but its author: check each statement before an atom is written from it.
 
@@ -48,7 +48,7 @@ They are grouped by the iteration that needs them first. Nobody has checked the 
 
 ## Later
 
-118 atoms.
+119 atoms.
 
 ### Groups
 
@@ -134,6 +134,8 @@ They are grouped by the iteration that needs them first. Nobody has checked the 
 
 | Kind | What | For | Why |
 |---|---|---|---|
+| example | The polar planimeter measures the area of a region that does not contain its pole | What does a walk round a field know about its inside? | The opening promises it, and the page has to prove it. |
+| statement | In empty space each component of a solution of Maxwell's equations satisfies the wave equation | How do four laws about edges give a wave? | The library holds Maxwell's equations as forms, without the wave. |
 | statement | Taylor's formula of order two for a real function on an open set of a normed space, with an error smaller than the square of the step | What does the second derivative decide? | The library has the formula in one variable and the symmetry of the second derivative, but not this step between them. |
 | statement | At a critical point of a twice differentiable function on an open set of n-space, a positive definite second derivative gives a strict local minimum, a negative definite one a strict local maximum, and an indefinite one neither | What does the second derivative decide? | The test by the Hessian matrix is in every first course on several variables. |
 | statement | A twice differentiable function on an open convex set of n-space is convex exactly if its second derivative is positive semidefinite at every point | When is a lowest point nearby the lowest of all? | The test in one variable is here; the test in several is used by the pages on descent. |
@@ -216,4 +218,3 @@ They are grouped by the iteration that needs them first. Nobody has checked the 
 |---|---|---|---|
 | statement | The Legendre transform carries the Lagrangian equations to Hamilton's | What is phase space? | Both sides are held and the passage is not. |
 | statement | The four components of the Lorentz group in space and time, and its double cover by $\mathrm{SL}_2(\mathbb{C})$ | What follows if light has the same speed for everyone? | The motions of one line and time are held in geo.spacetime.lorentz, and forms, spinors and Möbius maps too; the example that joins them in four dimensions is absent. |
-| definition | A connection on a vector bundle, its curvature, and Maxwell's equations as $dF = 0$, $d{\star}F = J$ | What does parallel transport measure? | The question of the inquiry. |

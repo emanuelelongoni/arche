@@ -33,11 +33,11 @@ The order follows the ideas, not the history and not the usual order of courses.
 | Part | The question | Beside it | Mathematics it needs | State of the physics |
 |---|---|---|---|---|
 | 1. Measuring motion | What is settled before any force is named? | [8.012](https://ocw.mit.edu/courses/8-012-physics-i-classical-mechanics-fall-2008/), [8.01SC](https://ocw.mit.edu/courses/8-01sc-classical-mechanics-fall-2016/) | logarithms, linear equations, polynomials | **written**: `before-forces`, four readings |
-| 2. Laws of force | What does a law of force decide, and what does it leave to the beginning? | 8.012, 8.01SC | first differential equations; derivative | to be designed: `law-of-force` |
-| 3. Oscillation | Why does nearly everything swing? | [8.03SC](https://ocw.mit.edu/courses/8-03sc-physics-iii-vibrations-and-waves-fall-2016/) | linear equations of second order, eigenvectors, then Fourier series | outline: `conserved/how-coupled-things-oscillate` |
+| 2. Laws of force | What does a law of force decide, and what does it leave to the beginning? | 8.012, 8.01SC | first differential equations; derivative | designed: `law-of-force`, four readings |
+| 3. Oscillation | Why does nearly everything swing? | [8.03SC](https://ocw.mit.edu/courses/8-03sc-physics-iii-vibrations-and-waves-fall-2016/) | linear equations of second order, eigenvectors, then Fourier series | designed: two readings of `first-equations`; outline: `conserved/how-coupled-things-oscillate` |
 | 4. Planets | Why ellipses? | 8.012 | conics, conserved quantities | atoms held; outline: `conserved` |
 | 5. The best path | Why does a motion make its action stationary? | [8.09](https://ocw.mit.edu/courses/8-09-classical-mechanics-iii-fall-2014/) | calculus of variations, dual spaces | atoms held; outline: `action` |
-| 6. Fields and waves | What fills the space between two charges? | [8.07](https://ocw.mit.edu/courses/8-07-electromagnetism-ii-fall-2012/) | vector calculus, differential forms, the wave equation | **missing**: nothing on charges, and no Maxwell equations |
+| 6. Fields and waves | What fills the space between two charges? | [8.07](https://ocw.mit.edu/courses/8-07-electromagnetism-ii-fall-2012/) | vector calculus, differential forms, the wave equation | Maxwell's equations are held as an equation for forms (`ana.forms.maxwell`), and the field of one charge as a problem. Four readings designed in `flux`. The wave in empty space is missing |
 | 7. Light for everyone | What follows if light has the same speed for everyone? | [8.033](https://ocw.mit.edu/courses/8-033-relativity-fall-2006/) | forms that are not positive, groups that keep them | atoms held for one line and time; outline: `relativity` |
 | 8. Small things | What can a measurement find? | [8.04](https://ocw.mit.edu/courses/8-04-quantum-physics-i-spring-2016/) | Hilbert spaces, spectral theorem, Fourier transform | atoms held; outline: `measurement`, `entangled`, `spin` |
 | 9. Many things | How does heat arise from motion that can be reversed? | [8.044](https://ocw.mit.edu/courses/8-044-statistical-physics-i-spring-2013/) | probability, entropy, large deviations | atoms held; outline: `heat` |
@@ -52,12 +52,12 @@ A reader who has done parts 1 to 9 with their problems has met the main ideas of
 | Needed for | Inquiry | State | Who |
 |---|---|---|---|
 | all parts | `derivative-first`, `best-linear`, `riemann-integral`, `rank`, `nearest`, `spectral`, `dual`, `affine`, `plane-motions` | written | |
-| 2 | first differential equations: one-dimensional motion, separation, linear equations, phase line | designed in this branch as `first-equations`; atoms partly held in `ana.ode` | this course |
+| 2 | first differential equations: one-dimensional motion, separation, linear equations, phase line | designed: `first-equations`, four readings; atoms in `ana.rates` and `ana.ode` | this course |
 | 2 | `contraction/when-law-change-fix-future`: a law and a beginning fix one future | written | |
-| 3 | linear equations of second order, resonance | atoms to be written | this course |
+| 3 | linear equations of second order, resonance | atoms in `ana.rates`, readings designed in `first-equations` | this course |
 | 3, 6, 8 | Fourier series and transform | outline `fourier-series`, `fourier-transform` | thread on complex analysis and Fourier series |
 | 5 | calculus of variations | statements held in `ana.variations`; no inquiry in the first years | this course |
-| 6 | vector calculus: work, flux, divergence, curl, and the theorems of Gauss and Stokes in space | to be designed as `flux` | this course |
+| 6 | vector calculus: work, flux, divergence, curl, and the theorems of Gauss and Stokes in space | designed: `flux`, four readings; atoms in `ana.flux` and `ana.forms` | this course |
 | 7, 8 | groups of matrices, spinors | outline | lanes on smooth groups |
 | 9 | probability, `heat-wave` | outline | coverage of a BSc and MSc |
 | 10 | `manifolds`, `riemannian` | outline | coverage of a BSc and MSc |

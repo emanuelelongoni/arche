@@ -299,7 +299,7 @@ Curvature, seen from outside and from inside.
 3. **What is a straight path, and when is it shortest?** 4 atoms.
    - *Needs, traced:* [When does a law of change fix the future?](analysis.md#contraction) · [What does an invertible derivative give?](analysis.md#implicit) · [What does carrying a direction round a loop do to it?](#riemannian)
 4. **What does the total curvature know?** 4 atoms.
-   - *Needs, traced:* [How often does a map cover a sphere?](topology.md#degree) · [How is bending measured?](#inside-surface)
+   - *Needs, traced:* [How often does a map cover a sphere?](topology.md#degree) · [What does a walk round a field know about its inside?](analysis.md#flux) · [How is bending measured?](#inside-surface)
 
 <a id="riemannian"></a>
 
@@ -441,7 +441,7 @@ Lines shrink to segments, and flats become convex sets, of which there are very 
 ### How tightly can balls be packed?
 
 1. **How is a packing bounded from above?** 4 atoms.
-   - *Needs, traced:* [How does one take the mean over infinitely many elements?](groups.md#compact-groups) · [What does a determinant do to volume?](analysis.md#measure) · [How does orthogonality make a recursion?](analysis.md#orthogonal-polys) · [Which lattices are best?](#packing)
+   - *Needs, traced:* [How does one take the mean over infinitely many elements?](groups.md#compact-groups) · [Why does the Earth pull as if it were a point?](analysis.md#flux) · [What does a determinant do to volume?](analysis.md#measure) · [How does orthogonality make a recursion?](analysis.md#orthogonal-polys) · [Which lattices are best?](#packing)
 2. **Which lattices are best?** 5 atoms.
 
 ## Equations
@@ -540,7 +540,7 @@ Where mechanics, complex analysis and algebra give a manifold its structure.
 ### Which form represents a hole best?
 
 1. **Why does every class contain exactly one harmonic form?** 1 atoms.
-   - *Needs, traced:* [What can integrals of differential forms detect?](topology.md#cohomology) · [What does chasing a diagram really prove?](algebra.md#exact) · [How are local functions added up?](topology.md#functions-enough) · [Why does the count not depend on the triangles?](topology.md#homology) · [What does a determinant do to volume?](analysis.md#measure)
+   - *Needs, traced:* [What can integrals of differential forms detect?](topology.md#cohomology) · [What does chasing a diagram really prove?](algebra.md#exact) · [When does the work depend on the way?](analysis.md#flux) · [How are local functions added up?](topology.md#functions-enough) · [Why does the count not depend on the triangles?](topology.md#homology) · [What does a determinant do to volume?](analysis.md#measure)
    - *Missing, statement:* Hodge's theorem: on a closed oriented Riemannian manifold every class of closed forms contains one harmonic form. The method of the nearest point, for cohomology.
 2. **How do complex coordinates split the holes?** 1 atoms.
    - *Needs, traced:* [When do families of functions have limits?](analysis.md#conformal) · [What does a circle know about its inside?](analysis.md#holomorphic)

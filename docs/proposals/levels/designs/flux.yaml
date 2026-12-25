@@ -1,0 +1,102 @@
+title: Inside and edge
+question: What does the edge know about the inside?
+answer: >-
+  The sum of what is created inside is what crosses the edge. This holds on a line, where it is the theorem on slope and area, for a loop and a surface in it, and for a closed surface and the space in it. So a field that looks the same from all sides can be found by counting what passes through a sphere, and the Earth pulls as if all of it sat at its centre.
+belongs: >-
+  A reading belongs if it calculates something about a region from its border, or a border from its region, with arrows in the plane and in space. Forms on manifolds and what they detect stand in *What can integrals of differential forms detect?* Functions of a complex number stand in the inquiry on residues.
+readings:
+  - id: when-does-way-matter
+    question: When does the work depend on the way?
+    role: spine
+    answer: >-
+      It does not if the arrows are the slope of a hill, and only then. Then every closed walk brings the work 0, and one can build the hill by walking. To look at each small piece is not enough: round a hole the pieces can all be right and the whole wrong.
+    opening: >-
+      Cycle round a lake and come back to your door. The road has gone up exactly as much as it has gone down. The wind owes you no such balance: with bad luck you have it in your face all the way round. What is the difference between the slope and the wind?
+    able:
+      - calculate the work of a field along a path
+      - build the hill of a field, or show that there is none
+      - tell a condition on small pieces from a condition on closed ways
+    needs:
+      law-of-force/how-high-the-hill: On a line every continuous force has a hill.
+      riemann-integral/why-area-slope-inverse-each: The slope adds up to the change.
+    atoms: [ana.flux.work, ana.forms.poincare]
+    shows:
+      proofs: [ana.flux.work.proof]
+      refutes: [ana.forms.false-exact]
+    leads:
+      flux/what-loop-surrounds: How much is missing on a closed way.
+      cohomology/what-can-integrals-differential-forms: What the holes of a region do to this question.
+    note: >-
+      Begin the definition of the integral along a path here. It is in no other reading.
+
+  - id: what-loop-surrounds
+    question: What does a walk round a field know about its inside?
+    role: spine
+    answer: >-
+      Its area, for one thing. The work round a loop is the sum of all the small circulations inside, because along every inner line two neighbours cancel. A planimeter uses this and measures an area by running along its border.
+    opening: >-
+      There is an instrument with two arms and a small wheel. You lead a pin once round a lake on a map, and the wheel shows the area of the lake. The pin has never been inside. How does the wheel know?
+    able:
+      - calculate an area from its border
+      - prove Green's theorem for a rectangle and pass to other regions
+      - explain a planimeter
+    needs:
+      flux/when-does-way-matter: Work along a path.
+    atoms: [ana.forms.green]
+    leads:
+      flux/what-closed-surface-counts: The same one dimension higher.
+      cohomology/what-can-integrals-differential-forms: One theorem for all dimensions.
+    missing:
+      - kind: example
+        what: The polar planimeter measures the area of a region that does not contain its pole
+        why: The opening promises it, and the page has to prove it.
+    note: >-
+      The reader can build a crude planimeter, the hatchet planimeter of Prytz, from a bent wire. It measures only approximately, so say how well.
+
+  - id: what-closed-surface-counts
+    question: Why does the Earth pull as if it were a point?
+    role: spine
+    answer: >-
+      Because the pull that passes through a sphere depends only on the mass inside, and because all points of the sphere are alike. So a hollow ball does not pull at all on what is inside, and in a mine only what lies below counts.
+    opening: >-
+      An apple falls 4.9 metres in the first second. The nearest stone of the Earth is a metre away from it, and the farthest nearly thirteen thousand kilometres. Newton calculated with the distance to the centre alone, about 6371 kilometres. By what right?
+    able:
+      - find a field that looks the same from all sides by counting its flux
+      - calculate the pull in a mine, in a hollow ball and outside of a star
+      - tell what is proved from the symmetry and what is assumed
+    needs:
+      flux/what-loop-surrounds: Neighbours cancel, and the edge is left.
+    atoms: [ana.forms.divergence, ana.flux.shell]
+    shows:
+      proofs: [ana.flux.shell.proof]
+    leads:
+      flux/what-light-is-made-of: The same counting for charges.
+      heat-wave/what-boundary-know-about-inside: Where nothing is created, the edge decides everything.
+      conserved/why-planets-move-on-ellipses: There the Sun is a point.
+    note: >-
+      The real Earth is denser inside, so the pull first grows a little on the way down. Newton's own theorem is in the *Principia*, book I, propositions 70 and 71. Read them before quoting. Problems x.ana.forms.point-charge and x.phys.force.tunnel.
+
+  - id: what-light-is-made-of
+    question: How do four laws about edges give a wave?
+    role: spine
+    answer: >-
+      Each of Maxwell's laws says what a surface or a loop counts. Where there are no charges, each of the two fields is created by the change of the other, and together they obey the equation of a wave. Its speed is fixed by two numbers that are measured on a table with charges and currents, and it is the speed of light.
+    opening: >-
+      In 1862 one could measure the force between charges and the force between wires with a current. Two numbers, found with things that do not shine. Maxwell calculated a speed from them, and it was the speed of light. How can two numbers from a table know anything about light?
+    able:
+      - read each of the four laws as a statement about an edge
+      - derive the equation of a wave where there are no charges
+      - explain why a change of the electric field had to be added to one of the laws
+    needs:
+      flux/what-closed-surface-counts: The flux through a closed surface.
+      flux/what-loop-surrounds: The work round a loop.
+    atoms: [ana.forms.maxwell]
+    leads:
+      relativity/why-velocities-not-add: These equations have one speed in them, and no observer to whom it belongs.
+      gauge/what-parallel-transport-measure: The same field as a curvature.
+    missing:
+      - kind: statement
+        what: In empty space each component of a solution of Maxwell's equations satisfies the wave equation
+        why: The library holds Maxwell's equations as forms, without the wave.
+    note: >-
+      The laws themselves are measured and not proved. The date and the numbers are from memory and must be read in Maxwell's *On Physical Lines of Force* before the page is written.

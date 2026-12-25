@@ -705,7 +705,7 @@ In finite dimension over the complex numbers, exactly those that commute with th
    - *Leads to* [What are the orthogonality relations for?](groups.md#duality-ab): The matrices that commute with a cyclic shift are normal and commute with each other. Their common eigenvectors are the waves of the finite Fourier transform.
    - *Leads to* [How many characters has a finite abelian group?](groups.md#duality-ab): Commuting operators of finite order have a common basis of eigenvectors, and the eigenvalues are characters.
    - *For the writer:* The picture shows a triangular matrix as a table, with the first column and the first row marked. For a normal operator both have the same length. Problem x.lin.spectral.squares belongs here. The word normal has nothing to do with normal subgroups, and the page says so.
-4. **What does an orthogonal map look like?** 3 atoms.
+4. **What does an orthogonal map look like?** **Exists:** `dev.lin.spectral.orthogonal.two-turns`. 3 atoms.
    - *Answer:* It is made of turns in planes that are perpendicular to each other, together with lines on which it does nothing or changes the sign. An operator that keeps all lengths keeps all inner products, and in finite dimension its adjoint is its inverse. In space, if its determinant is $1$, the points of at least one line stay where they are, so every rotation has an axis.
    - *Opening:* Turn a ball about one axis, and then about another. The result is a turn about a single axis. Why is there one, and how is it found?
    - *Afterwards the reader can* recognise an orthogonal matrix by its columns

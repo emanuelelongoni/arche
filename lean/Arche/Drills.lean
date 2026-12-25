@@ -86,6 +86,7 @@ import Arche.Drills.Items.TwiceIsNothing
 import Arche.Drills.Items.TwoForOne
 import Arche.Drills.Items.TwoSquares
 import Arche.Drills.Items.TwoTables
+import Arche.Drills.Items.TwoTurns
 import Arche.Drills.Items.Uniform
 import Arche.Drills.Json
 import Arche.Drills.Members

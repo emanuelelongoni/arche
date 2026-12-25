@@ -612,6 +612,11 @@ import Arche.Developments.TwoTables.Claim4
 import Arche.Developments.TwoTables.Claim5
 import Arche.Developments.TwoTables.Claim6
 import Arche.Developments.TwoTables.Claim7
+import Arche.Developments.TwoTurns.Claim1
+import Arche.Developments.TwoTurns.Claim2
+import Arche.Developments.TwoTurns.Claim3
+import Arche.Developments.TwoTurns.Claim4
+import Arche.Developments.TwoTurns.Claim5
 import Arche.Developments.WhenFlatsMeet.Claim1
 import Arche.Developments.WhenFlatsMeet.Claim2
 import Arche.Developments.WhenFlatsMeet.Claim3

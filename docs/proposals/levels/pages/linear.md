@@ -350,7 +350,7 @@ By how much a linear map multiplies volume, with a sign. In a space of dimension
 
 *What belongs here.* A reading belongs if it treats the determinant as an alternating function or as a factor of volume, or computes it by these rules. Exterior powers, which hold the volumes of smaller lists of vectors, belong with grassmann. The measure of sets in real space belongs with measure, and the roots of $\det(t-A)$ with invariant.
 
-1. **Why must an area have a sign?** 1 atoms.
+1. **Why must an area have a sign?** **Exists:** `dev.lin.det.sign.two-squares`. 1 atoms.
    - *Answer:* Because areas over a common side are to be added. Then a side and its opposite must enclose areas that cancel. Two rules, that stretching a side stretches the area and that sliding a side along the other changes nothing, already force the area to be additive and fix it up to one factor. The next page does the same for $n$ vectors in $n$ dimensions.
    - *Opening:* On the unit side $(1,0)$ stand two unit squares, one with the side $(0,1)$ and one with the side $(0,-1)$. The sides add up to zero. If areas add up as the sides do, one of the squares has the area $-1$.
    - *Afterwards the reader can* turn a parallelogram into a rectangle by slides and read off its area, with the sign

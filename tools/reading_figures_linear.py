@@ -784,3 +784,47 @@ if reading("dev.lin.rank.products.falling-ranks"):
             if k:
                 f.line(x - 22, base - u * r, x, base - u * r, "h"); f.line(x - 22, base, x, base, "h")
             f.text(x + 17, base + 19, ("_I_", "_A_", "_A_\u00b2", "_A_\u00b3")[k])
+
+if reading("dev.lin.det.sign.two-squares"):
+    det = lambda p, q: p[0] * q[1] - p[1] * q[0]
+    plus = lambda *ps: tuple(map(sum, zip(*ps)))
+
+    def para(f, o, u, p, v, w, k="wash", names=("_v_", "_w_")):
+        """The parallelogram with the sides v and w at the point p; o is the origin on paper."""
+        Q = lambda q: (o[0] + u * q[0], o[1] - u * q[1])
+        c = [Q(p), Q(plus(p, v)), Q(plus(p, v, w)), Q(plus(p, w))]
+        f.path("M" + "L".join(f"{n1(x)} {n1(y)}" for x, y in c) + "Z", k)
+        f.arrow(*c[0], *c[3], cut=(0, 0)); f.arrow(*c[0], *c[1], cut=(0, 0))
+        n = max(math.dist(c[0], c[3]), 1); h = math.dist(c[0], c[1])
+        s = 1 if det(v, w) > 0 else -1
+        f.text((c[0][0] + c[1][0]) / 2, (c[0][1] + c[1][1]) / 2 + 4 + 12 * s, names[0], size=13)
+        f.text((c[0][0] + c[3][0]) / 2 - 11, (c[0][1] + c[3][1]) / 2 + 3, names[1], size=13)
+
+    # Two parallelograms over v on top of each other, and the one over v and w + w'.
+    with Fig("add", 168) as f:
+        v, w, w2 = (3, 0), (.9, 1.4), (-.5, 2.2)
+        assert abs(det(v, plus(w, w2)) - det(v, w) - det(v, w2)) < 1e-9
+        para(f, (22, 142), 30, (0, 0), v, w); para(f, (22, 142), 30, w, v, w2, names=("", "_w_\u2032"))
+        para(f, (152, 142), 30, (0, 0), v, plus(w, w2), names=("_v_", ""))
+        f.text(188, 88, "_w_ + _w_\u2032", size=13)
+
+    # (3,1), (1,2), and the two slides to a rectangle.
+    with Fig("slides", 236) as f:
+        v, w = (3, 1), (1, 2)
+        w1 = (w[0] - v[0] / 3, w[1] - v[1] / 3); v1 = (v[0] - .6 * w1[0], v[1] - .6 * w1[1])
+        assert abs(w1[0]) < 1e-9 and abs(v1[1]) < 1e-9 and all(abs(d - 5) < 1e-9 for d in (det(v, w), det(v, w1), det(v1, w1)))
+        para(f, (22, 100), 27, (0, 0), v, w); para(f, (150, 100), 27, (0, 0), v, w1, names=("_v_", "_w_\u2032")); para(f, (86, 212), 27, (0, 0), v1, w1, names=("_v_\u2032", "_w_\u2032"))
+
+    # The level lines of w -> D(v, w).
+    with Fig("sides", 186) as f:
+        v, u, o = (2, .6), 30, (104, 118)
+        Q = lambda q: (o[0] + u * q[0], o[1] - u * q[1])
+        step = (-.6 / det(v, (-.6, 2)) * 2.4, 2 / det(v, (-.6, 2)) * 2.4)
+        d = det(v, step)
+        for c in (-1, 0, 1, 2):
+            m = (c * step[0], c * step[1])
+            assert abs(det(v, m) - c * d) < 1e-9
+            a, b = -1.45, 1.75
+            p, q = Q((m[0] + a * v[0], m[1] + a * v[1])), Q((m[0] + b * v[0], m[1] + b * v[1]))
+            f.line(*p, *q, "l" if c == 0 else "h"); f.text(q[0] + 13, q[1] + 3, ("\u22121", "0", "1", "2")[c + 1], size=13)
+        f.arrow(*Q((0, 0)), *Q(v), cut=(0, 0)); f.dot(*Q((0, 0)), "a", 4); f.text(Q(v)[0] - 6, Q(v)[1] + 17, "_v_")

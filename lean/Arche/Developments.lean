@@ -454,6 +454,11 @@ import Arche.Developments.TwoForOne.Claim4
 import Arche.Developments.TwoForOne.Claim5
 import Arche.Developments.TwoForOne.Claim6
 import Arche.Developments.TwoForOne.Claim7
+import Arche.Developments.TwoSquares.Claim1
+import Arche.Developments.TwoSquares.Claim2
+import Arche.Developments.TwoSquares.Claim3
+import Arche.Developments.TwoSquares.Claim4
+import Arche.Developments.TwoSquares.Claim5
 import Arche.Developments.TwoTables.Claim1
 import Arche.Developments.TwoTables.Claim2
 import Arche.Developments.TwoTables.Claim3

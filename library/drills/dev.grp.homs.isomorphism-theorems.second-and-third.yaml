@@ -1,0 +1,143 @@
+owner: dev.grp.homs.isomorphism-theorems.second-and-third
+piles:
+- name: sides
+  title: Fill in the diamond
+  show: 1
+  place: after the general diamond
+  note: '*Draw it.* Put $HN$ at the top, $H$ and $N$ at the sides, and $H \cap N$ at the bottom. Write down the sizes that
+    you know. Then go once round, and use that opposite sides are equal.'
+  items:
+  - id: dev.grp.homs.isomorphism-theorems.second-and-third/go-round-the-diamond
+    marks: {purpose: sides-of-the-diamond, capability: apply, about: [grp.homs.second-isomorphism], needs: [], world: any,
+      load: 2, belief: The size of $HN$ is the product of the sizes of $H$ and $N$.}
+    form: numbers
+    question: A group $G$ has $240$ elements. It has a normal subgroup $N$ with $12$ elements and a subgroup $H$ with $10$
+      elements, and $H \cap N$ has $2$. Find these numbers.
+    rows:
+    - the order of $HN/N$
+    - the order of $HN$
+    - the index of $H$ in $HN$
+    - the index of $HN$ in $G$
+    answer:
+    - 5
+    - 60
+    - 6
+    - 4
+    explanation: The groups $HN/N$ and $H/(H \cap N)$ are isomorphic, and the second has $10/2 = 5$ elements. So $HN$ consists
+      of $5$ cosets of $N$ and has $60$ elements. Then $H$ has index $60/10 = 6$ in $HN$, the same as $H \cap N$ in $N$.
+      And $240/60 = 4$. In $\mathbb{Z}/240$ the subgroups with $12$ and with $10$ elements are an example.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/SecondAndThird.lean
+      declaration: Arche.Drills.Items.SecondAndThird.go_round_the_diamond
+      scope: The four numbers for every group with 240 elements and all subgroups with the given sizes, the isomorphism
+        of HN/N with H/(H ∩ N), and that H ∩ N has index 6 in N. In ℤ/240 subgroups with 12 and with 10 elements exist,
+        and any two such have 2 elements in common.
+- name: cancel
+  title: What may be lost
+  show: 2
+  place: after the case in which cancelling is allowed
+  note: '*Look at what is shared.* The elements that $H$ has in common with $N$ go to the identity of the quotient. For
+    a finite $H$ it is enough to compare the sizes, since the quotient is an image of $H$. For an infinite one look at the
+    groups themselves.'
+  items:
+  - check: dev.grp.homs.isomorphism-theorems.second-and-third.check-03
+    marks: {purpose: when-cancelling-works, needs: [], world: several, load: 2}
+  - id: dev.grp.homs.isomorphism-theorems.second-and-third/a-copy-inside
+    marks: {purpose: quotient-as-a-subgroup, capability: apply, about: [grp.homs.complement-copies-quotient], needs: [],
+      world: integers, load: 2, belief: A quotient of $G$ can always be found inside $G$.}
+    form: yesno
+    question: Let $N$ be a normal subgroup of a group $G$. Must $G$ have a subgroup that is isomorphic to $G/N$?
+    answer: false
+    explanation: Take $G = \mathbb{Z}$ and $N = 2\mathbb{Z}$. The quotient has two elements. But a subgroup of $\mathbb{Z}$
+      with an element $x \neq 0$ contains $x, 2x, 3x, \dots$ and is infinite. If there is a subgroup $H$ with $H \cap N
+      = \lbrace e \rbrace$ and $HN = G$, then $H$ is a copy of $G/N$. In this example no such $H$ exists.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/SecondAndThird.lean
+      declaration: Arche.Drills.Items.SecondAndThird.a_copy_inside
+      scope: 'Not every group G has, for every normal subgroup N, a subgroup isomorphic to G/N: ℤ has none isomorphic to
+        ℤ/2ℤ, because a subgroup with an element other than 0 is infinite. For every group a subgroup H with H ∩ N = {e}
+        and HN = G is a copy of G/N, and in the example there is no such H.'
+- name: any-two
+  title: No subgroup is normal
+  show: 1
+  place: after what holds for any two subgroups
+  note: '*Which part was only counting?* Send the coset $h(H \cap K)$ to $hK$. This uses no quotient group. But it says
+    nothing about the cosets of $K$ that $H$ does not meet.'
+  items:
+  - id: dev.grp.homs.isomorphism-theorems.second-and-third/what-always-holds
+    marks: {purpose: without-normal-subgroups, capability: recognise, about: [grp.homs.diamond-indices], needs: [], world: any,
+      load: 2, belief: Without a normal subgroup nothing of the theorem is left.}
+    form: choice
+    many: true
+    question: Let $H$ and $K$ be subgroups of a finite group $G$. Neither of them need be normal. What always holds? By
+      $HK$ we mean the set of all products $hk$ with $h \in H$ and $k \in K$.
+    options:
+    - $HK$ is a subgroup of $G$.
+    - '$HK$ consists of $[H : H \cap K]$ left cosets of $K$.'
+    - '$|HK| = |H| \cdot [K : H \cap K]$'
+    - '$[H : H \cap K]$ divides $[G : K]$.'
+    - '$[H : H \cap K] \le [G : K]$'
+    notes:
+    - Take two different subgroups of order two in $S_3$.
+    - ''
+    - ''
+    - Take two different subgroups of order two in $S_3$.
+    - ''
+    answer:
+    - 1
+    - 2
+    - 4
+    explanation: 'The left cosets of $K$ that lie in $HK$ are the $hK$, and $hK = h''K$ says that $h$ and $h''$ lie in the
+      same left coset of $H \cap K$. So there are $[H : H \cap K]$ of them, each with $|K|$ elements, and $|HK| = |H| \cdot
+      |K| / |H \cap K|$. They are some of the left cosets of $K$ in $G$, and so there are at most $[G : K]$. In $S_3$ let
+      $H$ and $K$ be generated by $(1\,2)$ and by $(1\,3)$. Then $HK$ has four elements and is no subgroup, and $[H : H
+      \cap K] = 2$ does not divide $[G : K] = 3$.'
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/SecondAndThird.lean
+      declaration: Arche.Drills.Items.SecondAndThird.what_always_holds
+      scope: 'For any two subgroups of any finite group the second, third and fifth statements hold; the first and the fourth
+        do not always hold. The reasons are proved too: the left cosets of K in HK are the hK, two of them are equal exactly
+        if h and h'' lie in the same left coset of H ∩ K, and each has |K| elements. In S₃ the subgroups generated by (1
+        2) and (1 3) give the numbers 4, 2 and 3 of the explanation.'
+- name: twice
+  title: Divide again
+  show: 1
+  place: after the third isomorphism theorem
+  note: '*Go back to the first group.* Ask which elements of the first group become the identity in the end. If a subgroup
+    of a quotient is given by a generator, find its preimage in the first group.'
+  items:
+  - id: dev.grp.homs.isomorphism-theorems.second-and-third/divide-twice
+    marks: {purpose: quotient-of-a-quotient, capability: apply, about: [grp.homs.third-isomorphism], needs: [], world: several,
+      load: 2, belief: The generator itself says by how much one divides.}
+    form: numbers
+    question: How many elements has the quotient?
+    rows:
+    - $(\mathbb{Z}/60\mathbb{Z}) \big/ (12\mathbb{Z}/60\mathbb{Z})$
+    - $\mathbb{Z}/60\mathbb{Z}$ modulo the subgroup generated by the coset of $8$
+    - $\mathbb{Z}/45\mathbb{Z}$ modulo the subgroup generated by the coset of $6$
+    answer:
+    - 12
+    - 4
+    - 3
+    explanation: By the third isomorphism theorem the first quotient is a copy of $\mathbb{Z}/12\mathbb{Z}$. In the second,
+      $60$ and $8$ become zero, and so do all multiples of their greatest common divisor $4$. The quotient is a copy of
+      $\mathbb{Z}/4\mathbb{Z}$. In the same way $45$ and $6$ have the greatest common divisor $3$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/SecondAndThird.lean
+      declaration: Arche.Drills.Items.SecondAndThird.divide_twice
+      scope: The three numbers for the actual quotients, and that these are copies of ℤ/12ℤ, ℤ/4ℤ and ℤ/3ℤ. In the second
+        line exactly the multiples of 4 become zero, in the third exactly the multiples of 3. The same theorem also treats
+        a case in S₄ that is not asked here.
+- name: one-map
+  title: Kernel and image
+  show: 1
+  place: after the two maps from one projection
+  note: '*Learn the maps, not the formulas.* For each map ask from which group it starts. The kernel lies in that group.
+    So the group where a map starts already excludes some of the answers.'
+  items:
+  - check: dev.grp.homs.isomorphism-theorems.second-and-third.check-09
+    marks: {purpose: kernels-of-projections, needs: [], world: any, load: 2}

@@ -1,0 +1,228 @@
+owner: dev.grp.foundations.units-of-a-monoid.undo
+piles:
+- name: two-steps
+  title: One map after the other
+  show: 1
+  place: after the order of two steps
+  note: '*Which one is first?* The map that stands next to the element acts first. So one follows an element from the right
+    end of the product to the left. Do this for one element at a time.'
+  items:
+  - id: dev.grp.foundations.units-of-a-monoid.undo/follow-an-element
+    marks: {purpose: compose-two-maps, capability: apply, about: [grp.foundations.eg-bijections-of-a-set], needs: [], world: permutations,
+      load: 1, belief: In a product the left map acts first.}
+    form: numbers
+    question: Let $f$ send $1$ to $2$, $2$ to $3$ and $3$ to $1$, and let $g$ exchange $1$ and $2$ and leave $3$ where it
+      is. In $fg$ the map $g$ acts first. Where does $fg$ send these elements?
+    rows:
+    - $1$
+    - $2$
+    - $3$
+    answer:
+    - 3
+    - 2
+    - 1
+    explanation: '$g$ sends $1$ to $2$, and $f$ sends $2$ to $3$. In the same way $2$ goes to $1$ and then to $2$, and $3$
+      stays and then goes to $1$. In the other order the result is different: $gf$ sends $1$ to $1$.'
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/UndoSteps.lean
+      declaration: Arche.Drills.Items.UndoSteps.follow_an_element
+      scope: The three images under fg, for all maps with the given values, and that such permutations exist. In the other
+        order 1 goes to 1, so gf is a different map.
+- name: undo-a-map
+  title: Can it be undone?
+  show: 1
+  place: after bijections
+  note: '*Two questions for each map.* Do two elements have the same image? Is some element of the set no image at all?
+    The same rule can behave differently on different sets of numbers.'
+  items:
+  - id: dev.grp.foundations.units-of-a-monoid.undo/maps-with-a-way-back
+    marks: {purpose: which-maps-can-be-undone, capability: recognise, about: [grp.foundations.eg-bijections-of-a-set], needs: [],
+      world: numbers, load: 2, belief: 'A rule can be undone or not, whatever set it is used on.'}
+    form: choice
+    many: true
+    question: Which of these maps from a set of numbers to itself can be undone by a map from this set to itself?
+    options:
+    - $x \mapsto x + 5$ on the integers
+    - $x \mapsto 2x$ on the integers
+    - $x \mapsto 2x$ on the rational numbers
+    - $x \mapsto |x|$ on the integers
+    - $x \mapsto 1 - x$ on the integers
+    notes:
+    - ''
+    - Which number is sent to $3$?
+    - ''
+    - Which numbers are sent to $1$?
+    - ''
+    answer:
+    - 0
+    - 2
+    - 4
+    explanation: To undo $x \mapsto x + 5$, subtract $5$. To undo $x \mapsto 2x$, halve. This is possible for rational numbers,
+      but for integers the odd numbers are no images. The map $x \mapsto |x|$ sends $1$ and $-1$ to the same number. And
+      $x \mapsto 1 - x$ undoes itself, for $1 - (1 - x) = x$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/UndoSteps.lean
+      declaration: Arche.Drills.Items.UndoSteps.maps_with_a_way_back
+      scope: 'For each of the five maps whether a map of the same set to itself undoes it, on both sides. Also the reasons
+        given: the maps that lead back, that the images of doubling on the integers are the even numbers, and that exactly
+        1 and -1 are sent to 1 by the absolute value.'
+- name: test-the-laws
+  title: Go through the laws
+  show: 2
+  place: after the definition of a group
+  note: '*One law at a time.* Does the operation stay in the set? May brackets be moved? Is there an identity? Only when
+    it is found can one ask for inverses. The identity need not be $0$ or $1$.'
+  items:
+  - id: dev.grp.foundations.units-of-a-monoid.undo/the-larger-of-two
+    marks: {purpose: which-law-fails, capability: apply, about: [grp.foundations.group], needs: [], world: integers, load: 2,
+      belief: 'If something is not a group, brackets or identity must be at fault.'}
+    form: choice
+    many: true
+    question: On the integers $1, 2, 3, \dots$ let $x * y$ be the larger of $x$ and $y$, and let $x * x = x$. What is true?
+    options:
+    - The operation leads from two elements of the set to an element of the set.
+    - $(x * y) * z = x * (y * z)$ for all $x$, $y$, $z$.
+    - There is an identity.
+    - Every element has an inverse.
+    notes:
+    - ''
+    - ''
+    - ''
+    - What is the identity? Can $2 * y$ be equal to it?
+    answer:
+    - 0
+    - 1
+    - 2
+    explanation: Both $(x * y) * z$ and $x * (y * z)$ are the largest of the three. The identity is $1$, because no number
+      in the set is smaller. But $2 * y$ is at least $2$, so it is never $1$, and $2$ has no inverse. So this is not a group,
+      and only the last law fails.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/UndoSteps.lean
+      declaration: Arche.Drills.Items.UndoSteps.the_larger_of_two
+      scope: On the integers from 1 on the operation stays in the set, is associative and has an identity, which is 1 and
+        nothing else, but 2 has no inverse. So the first three statements are true and the fourth is false.
+  - id: dev.grp.foundations.units-of-a-monoid.undo/sum-and-one-more
+    marks: {purpose: is-it-a-group, capability: apply, about: [grp.foundations.group], needs: [], world: integers, load: 2,
+      belief: The identity must be 0 or 1.}
+    form: yesno
+    question: On the set of all integers let $x * y = x + y + 1$. Is this a group?
+    answer: true
+    explanation: Both $(x * y) * z$ and $x * (y * z)$ are $x + y + z + 2$. The identity is $-1$, for $x * (-1) = x - 1 +
+      1 = x$, and in the same way on the other side. And $-2 - x$ is the inverse of $x$, because $x + (-2 - x) + 1 = -1$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/UndoSteps.lean
+      declaration: Arche.Drills.Items.UndoSteps.sum_and_one_more
+      scope: There is a group structure on the integers with the product x + y + 1, the identity -1 and the inverse -2 -
+        x, and the computations of the explanation hold on both sides.
+- name: in-the-other-order
+  title: Undo three steps
+  show: 1
+  place: after the inverse of a product
+  note: '*Use the rule twice.* A product of three elements is a product of two, one of which is again a product. At the
+    end multiply your result by the element itself and see whether everything cancels.'
+  items:
+  - id: dev.grp.foundations.units-of-a-monoid.undo/undo-there-and-back
+    marks: {purpose: undo-a-product, capability: apply, about: [grp.foundations.inverse-of-product], needs: [], world: any,
+      load: 1, belief: One inverts each factor and keeps the order.}
+    form: choice
+    question: Let $a$ and $b$ be elements of a group. Which of these is the inverse of $aba^{-1}$, whatever the group and
+      the elements are?
+    options:
+    - $a^{-1}b^{-1}a$
+    - $ab^{-1}a^{-1}$
+    - $a^{-1}ba$
+    - $b^{-1}$
+    notes:
+    - Each factor is inverted here. What happened to the order?
+    - ''
+    - Multiply this by $aba^{-1}$. Does $b$ disappear?
+    - This would be right if $a$ and $b$ could be exchanged.
+    answer: 1
+    explanation: $(aba^{-1})^{-1} = (a^{-1})^{-1}b^{-1}a^{-1} = ab^{-1}a^{-1}$. And indeed $(aba^{-1})(ab^{-1}a^{-1}) =
+      ab(a^{-1}a)b^{-1}a^{-1} = abb^{-1}a^{-1} = e$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/UndoSteps.lean
+      declaration: Arche.Drills.Items.UndoSteps.undo_there_and_back
+      scope: In every group the keyed element is the inverse on both sides. For two permutations of three points none of
+        the other three options is the inverse, and the last option is right exactly when ab = ba.
+- name: leaves-the-set
+  title: From the product to its factors
+  show: 1
+  place: after the elements with an inverse
+  note: '*Now backwards.* If two elements can be undone, so can their product. Here one knows something about the product,
+    and asks about a factor. Write down what it says that $ab$ has an inverse, and see how the brackets can be moved.'
+  items:
+  - id: dev.grp.foundations.units-of-a-monoid.undo/a-factor-of-an-invertible
+    marks: {purpose: factor-of-an-invertible, capability: apply, about: [grp.foundations.units-of-a-monoid], needs: [],
+      world: any, load: 2, belief: What holds for the factors tells nothing in the other direction.}
+    form: yesno
+    question: A set has an associative operation with an identity $e$, and $xy = yx$ for all $x$ and $y$. The product $ab$
+      has an inverse. Must $a$ have an inverse?
+    answer: true
+    explanation: 'Let $c$ be the inverse of $ab$. Then $a(bc) = (ab)c = e$. As the order does not matter, also $(bc)a =
+      e$. So $bc$ is the inverse of $a$. The argument uses that the order does not matter: without it one has only $a(bc)
+      = e$, and nothing for the other side.'
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/UndoSteps.lean
+      declaration: Arche.Drills.Items.UndoSteps.a_factor_of_an_invertible
+      scope: In every set with an associative commutative operation and an identity, bc is an inverse of a if c is one of
+        ab. Without commutativity a(bc) = e still holds, but an example with maps of the natural numbers shows that a need
+        not have an inverse, not even one from the left.
+- name: residues-with-inverse
+  title: Which residues, and what inverse?
+  show: 2
+  place: after the inverse of seven modulo thirty
+  note: '*First whether, then what.* Common divisors tell which residues have an inverse. To find it, look for a multiple
+    of $n$ that becomes a multiple of $a$ when $1$ is added.'
+  items:
+  - id: dev.grp.foundations.units-of-a-monoid.undo/how-many-can-be-undone
+    marks: {purpose: count-the-invertible, capability: apply, about: [grp.foundations.units-mod-n-form-a-group], needs: [],
+      world: Z/n, load: 2, belief: Every residue except 0 has an inverse.}
+    form: numbers
+    question: How many residues modulo $n$ have an inverse for multiplication?
+    rows:
+    - $n = 8$
+    - $n = 9$
+    - $n = 7$
+    - $n = 15$
+    answer:
+    - 4
+    - 6
+    - 6
+    - 8
+    explanation: One counts the numbers from $1$ to $n$ that have only $1$ as a common positive divisor with $n$. Modulo
+      $8$ these are $1, 3, 5, 7$. Modulo $9$ they are $1, 2, 4, 5, 7, 8$. Modulo $7$ all residues except $0$. Modulo $15$
+      they are $1, 2, 4, 7, 8, 11, 13, 14$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/UndoSteps.lean
+      declaration: Arche.Drills.Items.UndoSteps.how_many_can_be_undone
+      scope: The four numbers of residues with an inverse, and the lists of the explanation. For every n, a residue has
+        an inverse exactly when 1 is the only common positive divisor of the number and n.
+  - id: dev.grp.foundations.units-of-a-monoid.undo/find-the-inverse
+    marks: {purpose: invert-a-residue, capability: apply, about: [grp.foundations.units-mod-n-form-a-group], needs: [],
+      world: Z/n, load: 2, belief: 'The inverse of a residue is a fraction, so it is no residue.'}
+    form: numbers
+    question: Find the number between $0$ and $n - 1$ whose product with $a$ has the residue $1$ modulo $n$.
+    rows:
+    - $a = 3$, $n = 10$
+    - $a = 5$, $n = 16$
+    - $a = 7$, $n = 11$
+    answer:
+    - 7
+    - 13
+    - 8
+    explanation: $3 \cdot 7 = 21 = 2 \cdot 10 + 1$, and $5 \cdot 13 = 65 = 4 \cdot 16 + 1$, and $7 \cdot 8 = 56 = 5 \cdot
+      11 + 1$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/UndoSteps.lean
+      declaration: Arche.Drills.Items.UndoSteps.find_the_inverse
+      scope: In each row the number given is the only one between 0 and n - 1 whose product with a has the residue 1 modulo
+        n, and the three calculations hold.

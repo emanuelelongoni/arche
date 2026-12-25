@@ -1,0 +1,259 @@
+owner: dev.grp.foundations.order-of-power.come-back
+piles:
+- name: which-powers-agree
+  title: Which powers agree?
+  show: 2
+  place: after the exponents that give the identity
+  note: '*Bring it to one power.* An equation between two powers says that one power is the identity. Write it in this form
+    before you decide anything. Negative exponents are treated in the same way as positive ones.'
+  items:
+  - id: dev.grp.foundations.order-of-power.come-back/smaller-exponents
+    marks: {purpose: reduce-the-exponent, capability: apply, about: [grp.foundations.distinct-powers], needs: [], world: any,
+      load: 1, belief: Negative powers are no powers with a positive exponent.}
+    form: numbers
+    question: An element $g$ of a group has order $7$. Write each element as $g^r$ with $0 \le r \le 6$. What is $r$?
+    rows:
+    - $g^{100}$
+    - $g^{-3}$
+    - $g^{21}g^5$
+    - $(g^4)^5$
+    answer:
+    - 2
+    - 4
+    - 5
+    - 6
+    explanation: Only the remainder on division by $7$ counts. $100 = 14 \cdot 7 + 2$ and $-3 = -7 + 4$. Then $g^{21}g^5
+      = g^{26}$ with $26 = 3 \cdot 7 + 5$, and $(g^4)^5 = g^{20}$ with $20 = 2 \cdot 7 + 6$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/ComeBack.lean
+      declaration: Arche.Drills.Items.ComeBack.smaller_exponents
+      scope: In every group, for an element g of order 7, each of the four elements is g^r with 0 ≤ r ≤ 6 for exactly one
+        r, and it is 2, 4, 5 and 6. Two powers of g are equal exactly when the exponents leave the same remainder on division
+        by 7. The computations of the explanation are checked too.
+  - id: dev.grp.foundations.order-of-power.come-back/two-powers-are-equal
+    marks: {purpose: equal-powers-say, capability: apply, about: [grp.foundations.distinct-powers, grp.foundations.exponent-divisibility-criterion],
+      needs: [], world: any, load: 2, belief: Two equal powers give the order at once.}
+    form: choice
+    many: true
+    question: Let $g$ be an element of a group with identity $e$, and let $g^{10} = g^{25}$. What follows, whatever the
+      group and the element are?
+    options:
+    - $g^5 = e$
+    - $g^{15} = e$
+    - The order of $g$ divides $15$.
+    - The order of $g$ is $15$.
+    - $g^{40} = g^{10}$
+    notes:
+    - Try an element of order $3$.
+    - ''
+    - ''
+    - Could the order be smaller?
+    - ''
+    answer:
+    - 1
+    - 2
+    - 4
+    explanation: 'Multiplying by $g^{-10}$ gives $g^{15} = e$. So the order is finite and divides $15$: it is $1$, $3$,
+      $5$ or $15$. And $g^{40} = g^{10}(g^{15})^2 = g^{10}$. But if the order is $3$, then $g^5 = g^2$ is not $e$. An example
+      of order $3$ is the residue $1$ modulo $3$ under addition, and there the order is not $15$ either.'
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/ComeBack.lean
+      declaration: Arche.Drills.Items.ComeBack.two_powers_are_equal
+      scope: In every group g^10 = g^25 gives g^15 = e, an order that is finite and divides 15, and g^40 = g^10. An element
+        of order 3, such as the residue 1 modulo 3 under addition, satisfies the equation, and for it g^5 is not e and the
+        order is not 15. Each of the orders 1, 3, 5 and 15 does occur.
+- name: pin-down-the-order
+  title: Find the order
+  show: 1
+  place: after the test with prime divisors
+  note: '*First above, then below.* One power with a positive exponent that is the identity leaves only some numbers for
+    the order. A power that is not the identity can remove more of them. Stop as soon as a single number is left.'
+  items:
+  - id: dev.grp.foundations.order-of-power.come-back/orders-from-a-few-powers
+    marks: {purpose: order-from-one-power, capability: apply, about: [grp.foundations.exponent-divisibility-criterion],
+      needs: [], world: any, load: 2, belief: The smallest exponent in sight that gives the identity is the order.}
+    form: numbers
+    question: In each line one element $g$ of a group with identity $e$ is described. What is its order?
+    rows:
+    - $g^{30} = e$, and $g^{15}, g^{10}, g^6$ are not $e$
+    - $g^9 = e$ and $g^6 \neq e$
+    - $g^8 = e$ and $g^4 \neq e$
+    - $g^{14} = e$, $g^{20} = e$ and $g \neq e$
+    answer:
+    - 30
+    - 9
+    - 8
+    - 2
+    explanation: In the first line the order divides $30$, and it does not divide $15$, $10$ or $6$. Every divisor of $30$
+      except $30$ divides one of these. In the second line it divides $9$. As $1$ and $3$ divide $6$, only $9$ is left.
+      In the third line it divides $8$ but not $4$. In the last line it divides $14$ and $20$, so it divides $2$, and it
+      is not $1$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/ComeBack.lean
+      declaration: Arche.Drills.Items.ComeBack.orders_from_a_few_powers
+      scope: In every group each of the four descriptions holds exactly for the elements of order 30, 9, 8 and 2, and such
+        elements exist. Every positive divisor of 30 except 30 divides 15, 10 or 6.
+- name: finite-order-or-not
+  title: How many come back?
+  show: 1
+  place: after infinite groups in which every element comes back
+  note: '*Between two extremes.* In some infinite groups only the identity comes back, and in others every element does.
+    There is much in between. Ask in each group what the equation $g^k = e$ says for $k \ge 1$.'
+  items:
+  - id: dev.grp.foundations.order-of-power.come-back/count-finite-orders
+    marks: {purpose: elements-of-finite-order, capability: apply, about: [grp.foundations.torsion, grp.foundations.finite-group-is-torsion],
+      needs: [], world: numbers, load: 2, belief: In an infinite group only the identity has finite order.}
+    form: numbers
+    question: How many elements of finite order has each of these groups?
+    rows:
+    - the integers under addition
+    - the rational numbers except $0$ under multiplication
+    - the pairs $(x, y)$ of an integer $x$ and a residue $y$ modulo $3$, with addition in each place
+    - the residues modulo $9$ under addition
+    answer:
+    - 1
+    - 2
+    - 3
+    - 9
+    explanation: If $kx = 0$ for an integer $x$ and some $k \ge 1$, then $x = 0$. If $x^k = 1$ for a rational number $x$
+      and some $k \ge 1$, then $|x| = 1$, so $x$ is $1$ or $-1$, and both have finite order. A pair $(x, y)$ has finite
+      order exactly when $x = 0$, and then there are three choices for $y$. In a finite group every element has finite order.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/ComeBack.lean
+      declaration: Arche.Drills.Items.ComeBack.count_finite_orders
+      scope: 'The numbers 1, 2, 3 and 9 for the four groups, and which elements they are: 0; 1 and -1; the pairs with first
+        entry 0; all residues. Also the reasons given for the integers and the rational numbers, and that every element
+        of a finite group has finite order.'
+- name: longer-steps
+  title: Powers of a power
+  show: 2
+  place: after the same places in other steps
+  note: '*One number decides.* The exponent itself matters little. What matters is the greatest common divisor that it has
+    with the order. Find it first, and then answer.'
+  items:
+  - id: dev.grp.foundations.order-of-power.come-back/orders-of-four-powers
+    marks: {purpose: order-of-a-power, capability: apply, about: [grp.foundations.order-of-power], needs: [], world: any,
+      load: 1, belief: The order of the k-th power is n divided by k.}
+    form: numbers
+    question: An element $g$ of a group has order $30$. What are the orders of these powers?
+    rows:
+    - $g^{12}$
+    - $g^{-9}$
+    - $g^{25}$
+    - $g^7$
+    answer:
+    - 5
+    - 10
+    - 6
+    - 30
+    explanation: The order of $g^k$ is $30/\gcd(30, k)$. The greatest common divisors are $6$, $3$, $5$ and $1$. The sign
+      of the exponent does not matter, for $g^{-9}$ is the inverse of $g^9$, and an element and its inverse have the same
+      order.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/ComeBack.lean
+      declaration: Arche.Drills.Items.ComeBack.orders_of_four_powers
+      scope: In every group, for an element g of order 30, the four powers have the orders 5, 10, 6 and 30, and g^k has
+        the order 30/gcd(30, k) for every integer k. The four greatest common divisors are 6, 3, 5 and 1. An element and
+        its inverse always have the same order.
+  - id: dev.grp.foundations.order-of-power.come-back/the-same-set-of-powers
+    marks: {purpose: same-set-of-powers, capability: apply, about: [grp.foundations.powers-of-a-power], needs: [], world: any,
+      load: 2, belief: Different exponents give different sets of powers.}
+    form: choice
+    many: true
+    question: An element $g$ of a group has order $20$. Which of these elements have exactly the same set of powers as $g^6$?
+    options:
+    - $g^2$
+    - $g^8$
+    - $g^{14}$
+    - $g^{15}$
+    - $g^{-2}$
+    notes:
+    - ''
+    - How many different powers has this element?
+    - ''
+    - How many different powers has this element?
+    - ''
+    answer:
+    - 0
+    - 2
+    - 4
+    explanation: Since $\gcd(20, 6) = 2$, the powers of $g^6$ are the powers of $g^2$. This holds for all exponents that
+      have the greatest common divisor $2$ with $20$, and so for $2$, $14$ and $-2$. For $8$ it is $4$, and for $15$ it
+      is $5$. So $g^8$ has only $5$ powers and $g^{15}$ has $4$, but $g^6$ has $10$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/ComeBack.lean
+      declaration: Arche.Drills.Items.ComeBack.the_same_set_of_powers
+      scope: In every group, for an element g of order 20, the powers of g^k and of g^6 form the same set exactly when gcd(20,
+        k) = 2. So this holds for g^2, g^14 and g^(-2) and fails for g^8 and g^15. The elements g^8, g^15 and g^6 have 5,
+        4 and 10 different powers.
+- name: how-many-solutions
+  title: Solutions among the powers
+  show: 1
+  place: after the equations in a whole group
+  note: '*Count without a list.* The exponent in the equation may share a divisor greater than $1$ with the order, or only
+    $1$, or it may be a multiple of the order. One rule covers all these cases.'
+  items:
+  - id: dev.grp.foundations.order-of-power.come-back/count-the-solutions
+    marks: {purpose: solutions-among-the-powers, capability: apply, about: [grp.foundations.roots-of-identity-among-powers],
+      needs: [], world: any, load: 2, belief: An equation with a large exponent has many solutions.}
+    form: numbers
+    question: An element $g$ of a group with identity $e$ has order $18$. For how many powers $x$ of $g$ does each equation
+      hold?
+    rows:
+    - $x^{12} = e$
+    - $x^5 = e$
+    - $x^{-9} = e$
+    - $x^{36} = e$
+    answer:
+    - 6
+    - 1
+    - 9
+    - 18
+    explanation: The number is the greatest common divisor of the exponent and $18$. For $x^{12} = e$ it is $6$, and the
+      solutions are $e, g^3, g^6, g^9, g^{12}, g^{15}$. The equation $x^5 = e$ has only the solution $e$. For $-9$ one gets
+      $9$. And $36$ is a multiple of $18$, so every power of $g$ is a solution.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/ComeBack.lean
+      declaration: Arche.Drills.Items.ComeBack.count_the_solutions
+      scope: In every group, for an element g of order 18, exactly gcd(m, 18) powers x of g satisfy x^m = e, for every integer
+        m. This gives 6, 1, 9 and 18. The six solutions for the exponent 12 are those listed, the only one for 5 is e, and
+        for 36 every power of g is one.
+- name: for-all-at-once
+  title: One exponent for all
+  show: 1
+  place: after the exponent and the orders
+  note: '*All elements together.* One looks for the least $n \ge 1$ that works for every element. Collect the orders that
+    occur, or find a few elements that together decide.'
+  items:
+  - id: dev.grp.foundations.order-of-power.come-back/least-exponent-for-all
+    marks: {purpose: exponent-of-a-group, capability: apply, about: [grp.foundations.exponent-and-element-orders], needs: [],
+      world: Z/n, load: 2, belief: The least common exponent is the number of elements.}
+    form: numbers
+    question: For each group find the least $n \ge 1$ such that $x^n$ is the identity for every element $x$. If the group
+      is written additively, read $nx$ for $x^n$.
+    rows:
+    - the residues modulo $10$ under addition
+    - the pairs $(x, y)$ of a residue modulo $4$ and a residue modulo $6$, with addition in each place
+    - the residues $1, 3, 5, 7$ modulo $8$ under multiplication
+    answer:
+    - 10
+    - 12
+    - 2
+    explanation: Modulo $10$ the residue $1$ has order $10$, and $10x = 0$ for all $x$. For the pairs, $n(1, 0)$ is zero
+      only if $4$ divides $n$, and $n(0, 1)$ only if $6$ divides $n$. The least common multiple is $12$, and it works for
+      all pairs. Modulo $8$ the squares of $1, 3, 5, 7$ are $1, 9, 25, 49$, and all of these are $1$. And $n = 1$ is not
+      enough, since $3$ is not $1$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/ComeBack.lean
+      declaration: Arche.Drills.Items.ComeBack.least_exponent_for_all
+      scope: 'For each of the three groups the number 10, 12 or 2 works for all elements and no smaller n ≥ 1 does. Also
+        the reasons given: 1 has order 10 modulo 10, n(1, 0) is zero exactly if 4 divides n and n(0, 1) exactly if 6 does,
+        and the squares of 1, 3, 5, 7 modulo 8 are 1.'

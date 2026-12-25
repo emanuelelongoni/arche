@@ -1,0 +1,143 @@
+owner: dev.grp.classification.simple-up-to-200.which-resist
+piles:
+- name: tests
+  title: Run the last test
+  show: 1
+  place: after the four tests
+  note: '*Allowed numbers first.* For one prime, write down all allowed numbers $k > 1$ of Sylow subgroups. If the order
+    divides $\frac{k!}{2}$ for none of them, the order is excluded.'
+  items:
+  - id: dev.grp.classification.simple-up-to-200.which-resist/factorial-test
+    marks: {purpose: too-few-to-move, capability: apply, about: [grp.classification.simple-order-filters], needs: [], world: integers,
+      load: 2, belief: An order that passes the test belongs to a simple group.}
+    form: choice
+    many: true
+    question: For which of these orders $n$ is there a prime $p$ dividing $n$ such that $n$ does not divide $\frac{k!}{2}$
+      for any number $k > 1$ of Sylow $p$-subgroups that Sylow's theorem allows?
+    options:
+    - $72$
+    - $56$
+    - $96$
+    - $60$
+    - $160$
+    notes:
+    - ''
+    - What is $\frac{7!}{2}$?
+    - ''
+    - What is $\frac{5!}{2}$?
+    - ''
+    answer:
+    - 0
+    - 2
+    - 4
+    explanation: For $72$ and $p = 3$ only $k = 4$ is allowed, and $\frac{4!}{2} = 12$. For $96$ and $p = 2$ only $k = 3$.
+      For $160$ and $p = 2$ only $k = 5$, and $\frac{5!}{2} = 60$. For $56$ there are $k = 7$ and $k = 8$, and $56$ divides
+      $2520$ and $20160$. For $60$ the numbers $k = 5$, $10$ and $6$ for the primes $2$, $3$ and $5$ pass the test.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/WhichResist.lean
+      declaration: Arche.Drills.Items.WhichResist.factorial_test
+      scope: 'Proved: 72, 96 and 160 are each excluded by some prime, and 56 and 60 by none, with the allowed numbers and
+        the values of k!/2 that the explanation gives. For every finite simple group that is not abelian it is proved that
+        its order passes the test for each prime that divides it.'
+- name: inside-a-larger
+  title: Ask the larger group
+  show: 1
+  place: after the question on the index
+  note: '*Turn the question round.* The larger group is simple and permutes the cosets of the smaller one. So the index
+    cannot be too small. Compare the order of the larger group with $\frac{k!}{2}$.'
+  items:
+  - id: dev.grp.classification.simple-up-to-200.which-resist/subgroups-of-a6
+    marks: {purpose: indices-of-a-simple-group, capability: apply, about: [grp.permutations.small-index-in-an], needs: [],
+      world: permutations, load: 2, belief: A number that divides the order can be the order of a subgroup.}
+    form: choice
+    many: true
+    question: The group $A_6$ of the even permutations of six things is simple and has $360$ elements. Which of these numbers
+      is the order of a subgroup of $A_6$?
+    options:
+    - $60$
+    - $72$
+    - $90$
+    - $120$
+    - $180$
+    notes:
+    - ''
+    - What is the index?
+    - What is the index?
+    - What is the index?
+    - What is the index?
+    answer:
+    - 0
+    explanation: The indices are $6$, $5$, $4$, $3$ and $2$. A subgroup of index $k > 1$ gives an injective homomorphism
+      from $A_6$ to $S_k$, because $A_6$ is simple. So $360$ divides $k!$, and $k$ is at least $6$. The even permutations
+      that keep one of the six things form a subgroup with $60$ elements.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/WhichResist.lean
+      declaration: Arche.Drills.Items.WhichResist.subgroups_of_a6
+      scope: 'Proved: the group of the even permutations of six things is simple with 360 elements, the even permutations
+        that keep one of the six form a subgroup with 60 elements, and no subgroup has 72, 90, 120 or 180. For each subgroup
+        of index k > 1 the homomorphism to the permutations of the k cosets is injective, 360 divides k!, and k is at least
+        6.'
+- name: overlap
+  title: What normalises the overlap?
+  show: 3
+  place: after the order 144
+  note: '*Both groups lie in the normaliser.* If the two subgroups are abelian, each normalises what they share. Then the
+    normaliser contains all products of an element of one and an element of the other.'
+  items:
+  - id: dev.grp.classification.simple-up-to-200.which-resist/products-of-two
+    marks: {purpose: size-of-a-product, capability: apply, about: [grp.cosets.product-formula], needs: [], world: any, load: 1,
+      belief: Different pairs give different products.}
+    form: numbers
+    question: Let $P$ and $Q$ be two subgroups of a finite group and $D = P \cap Q$. How many different products $xy$ with
+      $x$ in $P$ and $y$ in $Q$ are there?
+    rows:
+    - $|P| = |Q| = 9$, $|D| = 3$
+    - $|P| = |Q| = 4$, $|D| = 2$
+    - $|P| = |Q| = 25$, $|D| = 5$
+    answer:
+    - 27
+    - 8
+    - 125
+    explanation: 'Each product is written in $|D|$ ways, since $xy = (xd)(d^{-1}y)$ for $d$ in $D$. So the number is $\frac{|P|
+      \cdot |Q|}{|D|}$: $\frac{81}{3}$, $\frac{16}{2}$ and $\frac{625}{5}$.'
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/WhichResist.lean
+      declaration: Arche.Drills.Items.WhichResist.products_of_two
+      scope: 'Proved for all subgroups P and Q of every finite group: the three numbers are 27, 8 and 125. In general the
+        number of products times |D| is |P| times |Q|, and each product xy is written in exactly |D| ways, as (xd)(d⁻¹y)
+        with d in D. That subgroups with the given orders exist is not part of the theorem.'
+  - id: dev.grp.classification.simple-up-to-200.which-resist/generated-by-two
+    marks: {purpose: normalise-the-overlap, capability: apply, about: [grp.classification.eg-order-144], needs: [], world: any,
+      load: 2, belief: The intersection of two subgroups is normal only if one of them is.}
+    form: yesno
+    question: A group $G$ is generated by two abelian subgroups $P$ and $Q$ together. Must $P \cap Q$ be normal in $G$?
+    answer: true
+    explanation: An element of $P \cap Q$ commutes with everything in $P$, and with everything in $Q$. So it commutes with
+      all products of such elements, that is, with all of $G$. So $P \cap Q$ lies in the centre of $G$, and it is normal.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/WhichResist.lean
+      declaration: Arche.Drills.Items.WhichResist.generated_by_two
+      scope: 'Proved for every group, finite or not, that is generated by two abelian subgroups P and Q: the intersection
+        lies in the centre and is normal.'
+  - id: dev.grp.classification.simple-up-to-200.which-resist/ten-of-order-nine
+    marks: {purpose: count-with-overlap, capability: recognise, about: [grp.sylow.false-sylow-subgroups-meet-trivially],
+      needs: [], world: any, load: 2, belief: Different Sylow subgroups share only $e$.}
+    form: yesno
+    question: A group with $180$ elements has ten subgroups of order $9$. Must they contain $10 \cdot 8 = 80$ different
+      elements besides $e$?
+    answer: false
+    explanation: They may share more than $e$. Take the pairs of an even permutation of five things and an element of a
+      group $C$ of order $3$. The subgroups of order $9$ consist of the pairs with first entry in a subgroup of order $3$,
+      and there are ten of these. All ten contain the pairs with first entry $e$. So together they have $21 \cdot 3 = 63$
+      elements, $e$ among them.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/WhichResist.lean
+      declaration: Arche.Drills.Items.WhichResist.ten_of_order_nine
+      scope: 'Proved for the pairs of an even permutation of five things and an element of a group of order 3: the group
+        has 180 elements and ten subgroups of order 9, these consist of the pairs with first entry in a subgroup of order
+        3, and all contain the pairs with first entry e. Together they have 63 elements, that is 62 besides e and not 80.'

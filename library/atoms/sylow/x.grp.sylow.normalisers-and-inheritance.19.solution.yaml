@@ -3,7 +3,7 @@ kind: solution
 cluster: sylow
 status: draft
 body: |-
-  (a) From [[grp.sylow.eg-inheritance-in-s4]], Exercise 1, and Exercise 8, as triples $(n_p(N), n_p(G/N), n_p(G))$:
+  (a) As triples $(n_p(N), n_p(G/N), n_p(G))$:
 
   | $G$, $N$ | $p = 2$ | $p = 3$ |
   |---|---|---|
@@ -12,15 +12,17 @@ body: |-
   | $D_6$, centre | $(1, 3, 3)$ | $(1, 1, 1)$ |
   | $S_3$, $A_3$ | $(1, 1, 3)$ | $(1, 1, 1)$ |
 
-  (b) Not always: for $S_4$ and $V_4$ with $p = 3$, $1 \cdot 1 \ne 4$. In every row the product $n_p(N) \, n_p(G/N)$ divides $n_p(G)$. Conjecture: $n_p(N) \, n_p(G/N)$ divides $n_p(G)$. The script checks it for every normal subgroup of fourteen groups of order at most $60$.
+  For $S_4$ see [[grp.sylow.eg-inheritance-in-s4]].
 
-  (c) Let $P \in \operatorname{Syl}_p(G)$ and $Q = P \cap N \in \operatorname{Syl}_p(N)$. By the counting theorem and Exercise 15,
+  (b) Not always: for $S_4$ and $V_4$ with $p = 3$, $1 \cdot 1 \ne 4$. In every row the product $n_p(N) \, n_p(G/N)$ divides $n_p(G)$. Conjecture: $n_p(N) \, n_p(G/N)$ divides $n_p(G)$.
 
-  $$n_p(G) = [G : N_G(P)] = [G : N \, N_G(P)] \, [N \, N_G(P) : N_G(P)] = n_p(G/N) \, [N \, N_G(P) : N_G(P)] .$$
+  (c) Let $P \in \operatorname{Syl}_p(G)$ and $Q = P \cap N \in \operatorname{Syl}_p(N)$. By the counting theorem $n_p(G/N)$ is the index of the normaliser of $PN/N$ in $G/N$. This normaliser is the image of $N_G(P)$: if $gN$ normalises $PN/N$, then $P$ and $gPg^{-1}$ are Sylow $p$-subgroups of $PN$, so $gPg^{-1} = xPx^{-1}$ with $x \in PN$, and even with $x \in N$, since $P$ normalises $P$. Then $x^{-1}g \in N_G(P)$ and $gN$ is its coset. Clearly the image of $N_G(P)$ normalises $PN/N$. So $n_p(G/N) = [G : N \, N_G(P)]$, and
+
+  $$\begin{aligned} n_p(G) &= [G : N_G(P)] \\ &= [G : N \, N_G(P)] \, [N \, N_G(P) : N_G(P)] \\ &= n_p(G/N) \, [N \, N_G(P) : N_G(P)] . \end{aligned}$$
 
   By the product formula, $[N \, N_G(P) : N_G(P)] = |N| / |N \cap N_G(P)| = [N : N_N(P)]$. An element of $N$ that normalises $P$ normalises $P \cap N = Q$, so $N_N(P) \le N_N(Q)$, and
 
-  $$[N : N_N(P)] = [N : N_N(Q)] \, [N_N(Q) : N_N(P)] = n_p(N) \, [N_N(Q) : N_N(P)] ,$$
+  $$\begin{aligned} [N : N_N(P)] &= [N : N_N(Q)] \, [N_N(Q) : N_N(P)] \\ &= n_p(N) \, [N_N(Q) : N_N(P)] , \end{aligned}$$
 
   by the counting theorem in $N$. Altogether
 
@@ -28,7 +30,7 @@ body: |-
 
   so $n_p(N) \, n_p(G/N)$ divides $n_p(G)$.
 
-  (d) Equality holds exactly when $N_N(P \cap N) = N_N(P)$: every element of $N$ that normalises $P \cap N$ normalises $P$. In $S_4$ with $N = V_4$ and $p = 3$, $P \cap N$ is trivial, so $N_N(P \cap N) = V_4$, while $N_N(P) = V_4 \cap N_{S_4}(P)$ is trivial, since $N_{S_4}(P)$ is the copy of $S_3$ fixing a point and meets $V_4$ only in $e$; the extra factor is $4$. Equality holds when $P \le N$, because then $P \cap N = P$. It also holds when $N \le P$, for instance when $N$ is a $p$-group ([[grp.sylow.p-core]]): then $P \cap N = N$, so $N_N(P \cap N) = N$, and $N \le P \le N_G(P)$ gives $N_N(P) = N$ as well. A reader may also find that $n_p(N)$ and $n_p(G/N)$ separately divide $n_p(G)$, which is parts (c) of the two theorems, or look for the analogous statement for an arbitrary subgroup $H$ and find that it fails ([[grp.sylow.false-sylow-count-divides]]).
+  (d) Equality holds exactly when $N_N(P \cap N) = N_N(P)$: every element of $N$ that normalises $P \cap N$ normalises $P$. In $S_4$ with $N = V_4$ and $p = 3$, $P \cap N$ is trivial, so $N_N(P \cap N) = V_4$, while $N_N(P) = V_4 \cap N_{S_4}(P)$ is trivial, since $N_{S_4}(P)$ is the copy of $S_3$ fixing a point and meets $V_4$ only in $e$; the extra factor is $4$. Equality holds when $P \le N$, because then $P \cap N = P$. It also holds when $N \le P$, for instance when $N$ is a $p$-group ([[grp.sylow.p-core]]): then $P \cap N = N$, so $N_N(P \cap N) = N$, and $N \le P \le N_G(P)$ gives $N_N(P) = N$ as well. For a subgroup $H$ that is not normal, $n_p(H)$ need not divide $n_p(G)$ ([[grp.sylow.false-sylow-count-divides]]).
 source:
   path: lessons/groups/sylow/04-normalisers-and-inheritance.md
   first: 953

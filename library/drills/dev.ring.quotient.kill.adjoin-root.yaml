@@ -1,0 +1,229 @@
+owner: dev.ring.quotient.kill.adjoin-root
+piles:
+- name: normal
+  title: Reduce
+  show: 2
+  place: after an example with integers
+  note: '*Use the equation as often as you need.* It replaces the highest power by lower ones. To count elements, count
+    the normal forms. One need not know what ring it is.'
+  items:
+  - id: dev.ring.quotient.kill.adjoin-root/powers-of-x
+    marks: {purpose: reduce-to-normal-form, capability: apply, about: [ring.quotient.linear], needs: [], world: polynomials,
+      load: 1, belief: Powers of $x$ cannot be simplified.}
+    form: numbers
+    question: In $\mathbb{Z}[X]/(X^2 - X - 1)$ let $x$ be the coset of $X$. Find the integers in $x^3 = a + bx$ and in $x^5
+      = c + dx$.
+    rows:
+    - $a$
+    - $b$
+    - $c$
+    - $d$
+    answer:
+    - 1
+    - 2
+    - 3
+    - 5
+    explanation: 'We have $x^2 = 1 + x$. So $x^3 = x + x^2 = 1 + 2x$. Then $x^4 = x + 2x^2 = 2 + 3x$, and $x^5 = 2x + 3x^2
+      = 3 + 5x$. The numbers $1, 2, 3, 5$ are Fibonacci numbers, and it goes on in this way: from $a + bx$ one gets $b +
+      (a + b)x$ when one multiplies by $x$.'
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/AdjoinRoot.lean
+      declaration: Arche.Drills.Items.AdjoinRoot.powers_of_x
+      scope: In ℤ[X]/(X² − X − 1) the integers 1, 2, 3, 5 satisfy the two equations, and no others do. Also x² = 1 + x and
+        x⁴ = 2 + 3x, the rule (a + bx)x = b + (a + b)x for all integers, and that the coefficients of every power of x are
+        consecutive Fibonacci numbers.
+  - id: dev.ring.quotient.kill.adjoin-root/how-many-elements
+    marks: {purpose: count-by-normal-form, capability: apply, about: [ring.poly.division], needs: [], world: Z/n, load: 2,
+      belief: The number of elements is the size of the ring times the degree.}
+    form: numbers
+    question: How many elements has the quotient ring?
+    rows:
+    - $(\mathbb{Z}/3)[X]/(X^2 + 1)$
+    - $(\mathbb{Z}/2)[X]/(X^3 + X + 1)$
+    - $(\mathbb{Z}/5)[X]/(X + 2)$
+    - $(\mathbb{Z}/4)[X]/(X^2 + 1)$
+    answer:
+    - 9
+    - 8
+    - 5
+    - 16
+    explanation: The leading coefficients are $1$, so each coset contains exactly one polynomial of degree smaller than
+      that of the divisor, or $0$. For degree two over $\mathbb{Z}/3$ these are the $a + bX$, and there are $3 \cdot 3$.
+      For degree three over $\mathbb{Z}/2$ there are $2^3$. For degree one only the constants are left. In the last line
+      there are $4 \cdot 4$. Here it does not matter that $\mathbb{Z}/4$ is no field.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/AdjoinRoot.lean
+      declaration: Arche.Drills.Items.AdjoinRoot.how_many_elements
+      scope: The four numbers. Over every commutative ring with 1 ≠ 0, if the leading coefficient of f is 1, each coset
+        contains exactly one polynomial that is 0 or of smaller degree than f, so over a finite ring with m elements there
+        are mⁿ cosets, where n is the degree of f. Also that ℤ/4 is no field.
+- name: field
+  title: Can one divide?
+  show: 2
+  place: after four elements
+  note: '*Look for a factor first.* A polynomial of degree two over a field splits into factors of degree one if and only
+    if it has a root. Over a small field one can try all elements.'
+  items:
+  - id: dev.ring.quotient.kill.adjoin-root/is-it-a-field
+    marks: {purpose: field-or-not, capability: apply, about: [ring.splitting.quotient], needs: [], world: several, load: 2,
+      belief: Adjoining a root always gives a field.}
+    form: choice
+    many: true
+    question: Which of these quotient rings are fields?
+    options:
+    - $(\mathbb{Z}/3)[X]/(X^2 + 1)$
+    - $(\mathbb{Z}/5)[X]/(X^2 + 1)$
+    - $(\mathbb{Z}/2)[X]/(X^2 + 1)$
+    - $\mathbb{Q}[X]/(X^2 - 2)$
+    - $(\mathbb{Z}/7)[X]/(X^2 - 2)$
+    - $\mathbb{R}[X]/(X^2 + X + 1)$
+    notes:
+    - ''
+    - What is $2^2 + 1$ modulo $5$?
+    - What is $1^2 + 1$ modulo $2$?
+    - ''
+    - What is $3^2 - 2$ modulo $7$?
+    - ''
+    answer:
+    - 0
+    - 3
+    - 5
+    explanation: If $f$ has degree two and is a product of polynomials of smaller degree, these have degree one, and $f$
+      has a root. In $\mathbb{Z}/3$ the squares are $0$ and $1$, so $X^2 + 1$ has no root. In $\mathbb{Z}/5$ we have $2^2
+      = -1$, in $\mathbb{Z}/2$ we have $1^2 = -1$, and in $\mathbb{Z}/7$ we have $3^2 = 2$. There the polynomial splits,
+      and a product of two factors that are not $0$ is $0$. Without a root it is irreducible, and the quotient is a field.
+      The square root of $2$ is not rational. And $X^2 + X + 1 = (X + \frac12)^2 + \frac34$ is positive at every real number.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/AdjoinRoot.lean
+      declaration: Arche.Drills.Items.AdjoinRoot.is_it_a_field
+      scope: All six quotients are decided. Over every field, a polynomial of degree two without a root is irreducible and
+        its quotient is a field; one with a root is a product of two factors of degree one, and in its quotient two elements
+        other than 0, possibly equal, have the product 0. Also the squares in ℤ/3, the roots modulo 5, 2 and 7, that 2 has
+        no rational square root, and that X² + X + 1 is positive at every real number.
+  - id: dev.ring.quotient.kill.adjoin-root/inverses-with-nine-elements
+    marks: {purpose: invert-in-a-quotient, capability: apply, about: [ring.poly.bezout], needs: [], world: polynomials,
+      load: 2, belief: The inverse of $1 + x$ is $1 - x$.}
+    form: numbers
+    question: In $(\mathbb{Z}/3)[X]/(X^2 + 1)$ let $x$ be the coset of $X$. Write the inverse of $1 + x$ as $a + bx$ and
+      the inverse of $x$ as $c + dx$. Find $a, b, c, d$ among $0, 1, 2$.
+    rows:
+    - $a$
+    - $b$
+    - $c$
+    - $d$
+    answer:
+    - 2
+    - 1
+    - 0
+    - 2
+    explanation: We have $x^2 = -1$. So $(1 + x)(1 - x) = 1 - x^2 = 2$, and $2 \cdot 2 = 4 = 1$. So the inverse of $1 +
+      x$ is $2(1 - x) = 2 - 2x = 2 + x$. And $x \cdot (-x) = 1$, so the inverse of $x$ is $-x = 2x$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/AdjoinRoot.lean
+      declaration: Arche.Drills.Items.AdjoinRoot.inverses_with_nine_elements
+      scope: The numbers 2, 1, 0, 2 give the two inverses, and no other choice from ℤ/3 does. Also each calculation of the
+        explanation, and that 1 − x is not the inverse of 1 + x.
+- name: roots
+  title: What has a root now?
+  show: 1
+  place: after both roots at once
+  note: '*One field, many polynomials.* This field was made for one equation. But all its elements are at hand, and others
+    may be solved as well. The powers of $x$ are quickly found.'
+  items:
+  - id: dev.ring.quotient.kill.adjoin-root/roots-among-four
+    marks: {purpose: roots-in-the-new-field, capability: apply, about: [ring.splitting.quotient, ring.quotient.binary],
+      needs: [], world: small, load: 2, belief: The new field has roots only for the polynomial it was made from.}
+    form: choice
+    many: true
+    question: Let $F$ be the field $(\mathbb{Z}/2)[X]/(X^2 + X + 1)$ with the four elements $0$, $1$, $x$ and $x + 1$. Which
+      of these polynomials have a root in $F$ other than $0$ and $1$?
+    options:
+    - $T^2 + T + 1$
+    - $T^3 + 1$
+    - $T^2 + 1$
+    - $T^3 + T + 1$
+    - $T^4 + T$
+    notes:
+    - ''
+    - ''
+    - What is $(T + 1)^2$ over $\mathbb{Z}/2$?
+    - Put in $x$ and $x + 1$.
+    - ''
+    answer:
+    - 0
+    - 1
+    - 4
+    explanation: We have $x^2 = x + 1$ and $x^3 = x^2 + x = 1$. So $x$ is a root of the first and of the second polynomial,
+      and $x^4 = x$, so it is a root of the fifth. Since $T^2 + 1 = (T + 1)^2$, only $1$ is a root of the third. For the
+      fourth, $x^3 + x + 1 = x$, and $(x + 1)^3 + (x + 1) + 1 = 1 + x$. Neither is $0$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/AdjoinRoot.lean
+      declaration: Arche.Drills.Items.AdjoinRoot.roots_among_four
+      scope: F is a field with exactly the four different elements 0, 1, x, x + 1. The first, second and fifth polynomial
+        have a root other than 0 and 1, the third and fourth have none. Also the powers of x, that T² + 1 = (T + 1)² has
+        only the root 1, and the values of the fourth polynomial at x and x + 1.
+- name: same
+  title: Can one tell them apart?
+  show: 2
+  place: after the three cube roots
+  note: '*What do equations see?* Equations with coefficients in the smaller field cannot distinguish two roots of the same
+    irreducible polynomial. But not every statement is such an equation.'
+  items:
+  - id: dev.ring.quotient.kill.adjoin-root/exchange-the-roots
+    marks: {purpose: same-equations-for-both-roots, capability: apply, about: [ring.maps.shifted-evaluation], needs: [],
+      world: real, load: 2, belief: A polynomial can vanish at one of the two roots only.}
+    form: yesno
+    question: Let $p$ be a polynomial with rational coefficients and $p(1 + \sqrt2) = 0$. Must $p(1 - \sqrt2) = 0$ too?
+    answer: true
+    explanation: 'Both numbers are roots of $X^2 - 2X - 1$. It has no rational root, so it is irreducible over $\mathbb{Q}$.
+      If $p(1 + \sqrt2) = 0$, then $p$ is a multiple of it, and so $p(1 - \sqrt2) = 0$. Another way: exchange $a + b\sqrt2$
+      and $a - b\sqrt2$ for rational $a$ and $b$. This respects sums and products, and it leaves the rational numbers as
+      they are.'
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/AdjoinRoot.lean
+      declaration: Arche.Drills.Items.AdjoinRoot.exchange_the_roots
+      scope: 'For every polynomial with rational coefficients, p(1 + √2) = 0 gives p(1 − √2) = 0. Both reasons are proved:
+        X² − 2X − 1 has both roots, is irreducible over ℚ and divides every such p; and the exchange of a + b√2 and a −
+        b√2 for rational a and b is well defined, respects sums and products and fixes the rational numbers.'
+  - id: dev.ring.quotient.kill.adjoin-root/real-and-not-real
+    marks: {purpose: same-equations-for-both-roots, capability: apply, about: [ring.splitting.quotient], needs: [complex-numbers],
+      world: numbers, load: 2, belief: The two roots have all properties in common.}
+    form: choice
+    many: true
+    question: Let $a = \sqrt[3]{2}$ be the real cube root of $2$, and let $b$ be one of the two other complex cube roots.
+      Each statement is true of $a$. Which are also true if $b$ is put in the place of $a$?
+    options:
+    - $a^4 = 2a$
+    - $a$ is a real number.
+    - $(1 + a)(1 - a + a^2) = 3$
+    - $a$ is not a rational number.
+    - $|a - 1| < 1$
+    notes:
+    - ''
+    - Is this an equation with rational coefficients?
+    - ''
+    - ''
+    - How far are the other cube roots from $1$?
+    answer:
+    - 0
+    - 2
+    - 3
+    explanation: The polynomial $X^3 - 2$ is irreducible over $\mathbb{Q}$. Let $\mathbb{Q}(a)$ be the set of all values
+      $p(a)$ of polynomials with rational coefficients. There is an isomorphism from $\mathbb{Q}(a)$ to $\mathbb{Q}(b)$
+      that sends $a$ to $b$ and leaves the rational numbers as they are. It carries the first, the third and the fourth
+      statement along. If $b$ were rational, $a$ would be the same rational number. The other two speak of the place in
+      the plane, and this is not carried along.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/AdjoinRoot.lean
+      declaration: Arche.Drills.Items.AdjoinRoot.real_and_not_real
+      scope: For the real cube root a of 2 and every other complex cube root b, all five statements are true of a, and of
+        b exactly the first, third and fourth. Also that X³ − 2 is irreducible over ℚ, that an isomorphism from ℚ(a) to
+        ℚ(b) fixes ℚ and sends a to b, that a and b are roots of the same rational polynomials, and that there is one real
+        cube root and exactly two others.

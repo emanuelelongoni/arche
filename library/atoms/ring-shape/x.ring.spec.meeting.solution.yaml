@@ -18,6 +18,10 @@ source:
   original: true
 references: []
 solves: x.ring.spec.meeting
+requires:
+- atom: ring.spec.curves-meet
+  capability: apply
+  reason: The common points of two lines are read from one value.
 parts:
 - id: argument
   title: The argument

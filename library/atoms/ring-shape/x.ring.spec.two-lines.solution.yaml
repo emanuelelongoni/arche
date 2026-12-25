@@ -26,6 +26,12 @@ requires:
 - atom: ring.spec.map
   capability: apply
   reason: The primes that contain a kernel are the primes of the quotient.
+- atom: ring.spec.minimal
+  capability: apply
+  reason: It says which elements are killed by a nonzero element.
+- atom: ring.spec.pieces
+  capability: apply
+  reason: A ring with only the idempotents 0 and 1 is no product.
 parts:
 - id: argument
   title: The argument

@@ -24,6 +24,13 @@ source:
   original: true
 references: []
 solves: x.ring.spec.idempotents-modulo
+requires:
+- atom: ring.primary.spectrum-topology
+  capability: apply
+  reason: Each set of points that is open and closed has exactly one idempotent.
+- atom: grp.products.crt-congruences
+  capability: apply
+  reason: A number with given remainders modulo 8, 9 and 5 exists.
 parts:
 - id: argument
   title: The argument

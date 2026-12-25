@@ -1,0 +1,54 @@
+id: top.symbols.itinerary.proof
+kind: proof
+cluster: top-symbols
+status: draft
+title: Finitely many letters leave a compact set of points
+gist: The points that agree with the first letters form a decreasing sequence of nonempty compact sets, and these
+  have a common point.
+body: |-
+  *The argument*
+
+  *Step 1.* Part (a) holds. As the sets $P_i$ cover $X$, each $x\in X$ has at least one sequence $a$ with $T^n(x)\in P_{a_n}$ for all $n$. So $\Sigma$ is not empty. If $x$ belongs to $a$ in this way, then $T(x)$ belongs to $\sigma(a)$. So $\sigma(\Sigma)\subseteq\Sigma$. Let $a$ be a limit of members of $\Sigma$, and define $K_N(a)$ for it as above. This set is closed, because $T$ is continuous and the parts are closed. It is not empty, because some member of $\Sigma$ has the same first $N$ letters as $a$. The sets $K_1(a)\supseteq K_2(a)\supseteq\ldots$ are compact, so they have a common point $x$, and $x$ shows that $a\in\Sigma$.
+
+  *Step 2.* Under the assumption of (b) the map $\pi$ is defined and surjective, and $\pi\circ\sigma=T\circ\pi$. For $a\in\Sigma$ the points in question are the common points of all $K_N(a)$. There is one, as $a\in\Sigma$, and there are not two, because the diameters tend to $0$. By Step 1 each $x\in X$ belongs to some $a\in\Sigma$, so $x=\pi(a)$. The point $T(\pi(a))$ belongs to $\sigma(a)$, so it is $\pi(\sigma(a))$.
+
+  *Step 3.* The map $\pi$ is continuous. Let $a\in\Sigma$ and $\varepsilon>0$. Choose $N$ such that $K_N(a)$ has a diameter below $\varepsilon$. If $b\in\Sigma$ has the same first $N$ letters as $a$, then $\pi(b)\in K_N(b)=K_N(a)$. So the distance of $\pi(a)$ and $\pi(b)$ is less than $\varepsilon$. $\blacksquare$
+
+  *Remarks*
+
+  A point whose orbit meets two parts at once has several sequences. If the parts have no point in common, $\pi$ is injective.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: top.symbols.itinerary
+requires:
+- atom: top.symbolic.subshift
+  capability: read
+  reason: Two sequences are close if they agree on a long beginning.
+parts:
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: The set of sequences is closed
+- id: s2
+  output: Under the assumption of (b) the map $\pi$ is defined and surjective, and $\pi\circ\sigma=T\circ\pi$.
+  title: The letters determine a point
+  after:
+  - s1
+- id: s3
+  output: The map $\pi$ is continuous.
+  title: The map is continuous
+  after:
+  - s2
+hypotheses:
+- hypothesis: $X$ is compact
+  used_in:
+  - s1
+- hypothesis: $T$ is continuous
+  used_in:
+  - s1

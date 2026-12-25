@@ -1,0 +1,30 @@
+id: top.symbols.itinerary
+kind: statement
+cluster: top-symbols
+status: draft
+title: How a motion writes a sequence
+gist: If a compact space is covered by finitely many closed parts, the sequences of parts that the points visit
+  form a closed set, and if the letters determine the point, the motion is a factor of the shift on this set.
+body: |-
+  Let $X$ be a nonempty compact metric space, $T:X\to X$ continuous, and $X=P_1\cup\ldots\cup P_k$ with closed sets $P_1,\ldots,P_k$, which may have points in common. Let $\Sigma$ be the set of all sequences $a\in\{1,\ldots,k\}^{\mathbb N}$ for which there is a point $x\in X$ with
+  $$T^n(x)\in P_{a_n}\qquad\text{for all }n\ge0.$$
+  For $a\in\Sigma$ and $N\ge1$ let $K_N(a)$ be the set of all $x\in X$ with $T^n(x)\in P_{a_n}$ for $0\le n<N$.
+
+  (a) $\Sigma$ is closed in $\{1,\ldots,k\}^{\mathbb N}$ and not empty, and $\sigma(\Sigma)\subseteq\Sigma$.
+
+  (b) Suppose that for every $a\in\Sigma$ the diameter of $K_N(a)$ tends to $0$ for $N\to\infty$. Then for each $a\in\Sigma$ there is exactly one such point $x$. Call it $\pi(a)$. The map $\pi:\Sigma\to X$ is continuous and surjective, and $\pi\circ\sigma=T\circ\pi$. So $T$ is a factor of the shift on $\Sigma$.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: top.symbolic.subshift
+  capability: read
+  reason: Know the shift and the distance of sequences.
+- atom: top.orbits.map-of-systems
+  capability: read
+  reason: Know what a factor is.
+relations:
+- relation: generalises
+  target: top.dynamics.shift
+  reason: There the space is the circle, the motion is doubling and the parts are two half circles.

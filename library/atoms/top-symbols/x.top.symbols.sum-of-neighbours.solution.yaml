@@ -1,0 +1,40 @@
+id: x.top.symbols.sum-of-neighbours.solution
+kind: solution
+cluster: top-symbols
+status: draft
+title: Ask the constant sequence
+gist: A block code sends constant sequences to constant ones, and the sum of neighbours of a constant sequence is
+  zero.
+body: |-
+  *Answer*
+
+  (c) It is continuous, but it does not commute with the shift.
+
+  *The argument*
+
+  *Step 1.* Part (a) holds. The letter $\varphi(x)_i$ depends on $x_ix_{i+1}$ only, so $\varphi$ is a block code with $r=1$. Let $y$ be given. For each choice of $x_0$ the conditions $x_{i+1}=y_i+x_i$ determine $x_i$ for $i>0$, and the conditions $x_i=y_i+x_{i+1}$ determine it for $i<0$. So there are exactly two sources.
+
+  *Step 2.* Part (b) holds. Let $\psi$ be such a block code, and let $y$ be the sequence of ones. As $\sigma(y)=y$, by [[top.symbolic.hedlund]] $\sigma(\psi(y))=\psi(\sigma(y))=\psi(y)$. So $\psi(y)$ is constant, and $\varphi(\psi(y))$ is the sequence of zeros and not $y$.
+
+  *Step 3.* Part (c) holds. For the choice with $x_0=0$ the letter $x_i$ depends on finitely many letters of $y$, but on more and more of them if $|i|$ grows. So the choice is continuous. By Step 2 it is not a block code, so by [[top.symbolic.hedlund]] it does not commute with the shift. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+solves: x.top.symbols.sum-of-neighbours
+requires:
+- atom: top.symbolic.hedlund
+  capability: apply
+  reason: A block code commutes with the shift.
+parts:
+- id: answer
+  title: Answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds.
+- id: s2
+  output: Part (b) holds.
+- id: s3
+  output: Part (c) holds.

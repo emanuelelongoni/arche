@@ -1,0 +1,29 @@
+id: x.top.symbols.rabbits
+kind: problem
+cluster: top-symbols
+status: draft
+title: A sequence that writes itself
+gist: The rule that replaces 0 by 01 and 1 by 0 produces a sequence whose share of zeros is irrational, so it never
+  becomes periodic.
+body: |-
+  Let $\zeta(0)=01$ and $\zeta(1)=0$, and let $\varphi=\frac{1+\sqrt5}2$.
+
+  (a) Show that there is exactly one $x\in\{0,1\}^{\mathbb N}$ with $\zeta(x)=x$. How long is the word $\zeta^n(0)$?
+
+  (b) Compute the frequencies of the letters in $x$, and show that $x$ is not periodic from any place on.
+
+  (c) The substitution with $\eta(0)=01$ and $\eta(1)=01$ is primitive too. What does it produce?
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: top.symbolic.substitution
+  capability: apply
+  reason: Compute frequencies from the matrix of a substitution.
+exercises:
+- atom: top.symbolic.substitution
+  capability: apply
+cue: named
+difficulty:
+- coordination

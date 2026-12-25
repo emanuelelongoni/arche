@@ -164,7 +164,7 @@ That every solution comes from it, and in exactly one way. The closure of a set,
    - *Needs* [When are two things the same?](#through-maps): Isomorphisms.
    - *Helped by* [What does a set of elements generate?](groups.md#subgroups): Among the subgroups that contain a given set, the one that the set generates is the best: it lies in all the others. This is a universal arrow in an ordered set, where best means smallest.
    - *Helped by* [What must maps do before one can reason with nothing else?](#through-maps): Ordered sets as categories.
-   - *Helped by* [Which maps does a free group allow?](groups.md#free): The best group with two marked elements is the free group with generators $a$ and $b$: for any elements $x$ and $y$ of any group, exactly one homomorphism sends $a$ to $x$ and $b$ to $y$.
+   - *Helped by* [What may one choose freely?](groups.md#free): The best group with two marked elements is the free group with generators $a$ and $b$: for any elements $x$ and $y$ of any group, exactly one homomorphism sends $a$ to $x$ and $b$ to $y$.
    - *Leads to* [Which questions about all groups does one group answer?](#best-solution): A task can also be a question whose answers are elements.
    - *Leads to* [What does a product know of its factors?](#uniqueness): The same with arrows into the best object, for two objects at once.
    - *Leads to* [What does it mean to be free on something?](#free-forget): A best solution for every object at once. This is an adjoint functor.

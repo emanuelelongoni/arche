@@ -1,0 +1,25 @@
+id: lin.canonical.split-cyclic
+kind: statement
+cluster: lin-canonical
+status: draft
+title: A largest cyclic piece can be split off
+gist: A vector that needs the whole minimal polynomial spans a piece with an invariant complement, and so the space
+  falls into cyclic pieces.
+body: |-
+  Let $T$ be an operator on a vector space $V$ of finite dimension over a field $K$. For $v\in V$ let $\mu_v$ be the monic polynomial of least degree with $\mu_v(T)v=0$.
+
+  (a) If $\mu_v=\mu_T$, then the cyclic subspace $U$ of $v$ has a complement that is invariant under $T$: there is a subspace $W$ with $V=U\oplus W$ and $T(W)\subseteq W$.
+
+  (b) If $V\ne\{0\}$, then $V$ is a direct sum of cyclic subspaces of vectors $u_1,\ldots,u_k$ whose polynomials $f_i=\mu_{u_i}$ satisfy
+  $$f_1\mid f_2\mid\cdots\mid f_k=\mu_T,\qquad f_1\ne1.$$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: lin.annihilate.vector
+  capability: read
+  reason: Know the polynomial of one vector, and that some vector needs the whole minimal polynomial.
+- atom: lin.cyclic.image
+  capability: read
+  reason: Know the cyclic subspace of a vector.

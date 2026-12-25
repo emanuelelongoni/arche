@@ -40,3 +40,12 @@ requires:
 - atom: grp.linear.order-of-gl
   capability: apply
   reason: Substitute the general linear group order and cancel the factor q minus one.
+lean:
+  path: lean/Arche/Lessons/CertFour/LinBasics/OrderSLByIndex.lean
+  declaration: Arche.Lessons.CertFour.LinBasics.OrderSLByIndex.order
+  scope: 'For every finite field F with q = Nat.card F and n >= 1: (q-1) times the order of SL_n(F) is the order
+    of GL_n(F), so the order is that of GL_n(F) divided by q - 1; it equals q^(n(n-1)/2) times the product over
+    2 <= i <= n of q^i - 1; and for n = 1 the group is trivial. SL_n(F) is Mathlib''s SpecialLinearGroup, identified
+    with the subgroup of GL_n(F). As in the atom: the index q - 1 from the certificate of sl-normal-in-gl, Lagrange
+    from Mathlib, and the second form of the order of GL_n(F) from the certificate of its proof by ordered bases. Mathlib''s card_SL
+    is not used. The statement OrderOfSL is in Shared.lean.'

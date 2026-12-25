@@ -1,0 +1,52 @@
+id: x.phys.observers.planets.solution
+kind: solution
+cluster: phys-observers
+status: draft
+title: The square of the time and the cube of the distance
+gist: Two powers of the radius multiply.
+body: |-
+  *Answer*
+
+  (b) $\frac{T^2}{r^3}$ is the same for both. (c) About $6.6$ times the radius of the Earth.
+
+  *The argument*
+
+  *Step 1.* The dimensions of $r$ and $g_r$ are $(1,0)$ and $(1,-2)$ in metres and seconds. They are linearly independent, and $(0,1)=\frac12(1,0)-\frac12(1,-2)$. By [[phys.observers.one-constant]] $T=C\sqrt{r/g_r}$, with one constant $C$.
+
+  *Step 2.* With $g_r=\frac k{r^2}$ this is $T=\frac C{\sqrt k}\,r^{3/2}$. So $\frac{T^2}{r^3}=\frac{C^2}k$ for all bodies round the same heavy one.
+
+  *Step 3.* Let $R$ be the radius of the Earth. The satellite's radius $r$ satisfies $\left(\frac r{60R}\right)^3=\left(\frac1{27.3}\right)^2$. So $r=\frac{60R}{27.3^{2/3}}$. Since $27.3^2=745.29$ lies between $9^3=729$ and $9.1^3=753.571$, the number $\frac r R$ lies between $\frac{60}{9.1}>6.59$ and $\frac{60}9<6.67$. $\blacksquare$
+source:
+  path: docs/proposals/physics/README.md
+  original: true
+references: []
+solves: x.phys.observers.planets
+requires:
+- atom: phys.observers.one-constant
+  capability: apply
+  reason: The period is a constant times the only product with the right dimension.
+parts:
+- id: answer
+  title: Answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: $T=C\sqrt{r/g_r}$.
+  title: Units
+- id: s2
+  output: $\frac{T^2}{r^3}$ is the same for all bodies round the same heavy one.
+  title: The attraction gets weaker
+  after:
+  - s1
+- id: s3
+  output: The radius is between $6.59$ and $6.67$ times that of the Earth.
+  title: From the Moon to a satellite
+  after:
+  - s2
+lean:
+  path: lean/Arche/Lessons/Physics/Units.lean
+  declaration: Arche.Lessons.Physics.Units.planets
+  scope: 'All three parts, by the three steps of the prose: the formula for the period from the theorem on independent
+    dimensions, the equal quotients T²/r³ = C²/k, and r = 60R/27.3^(2/3) with 6.59 < r/R < 6.67. The physical assumptions
+    of the problem are hypotheses, and the numbers 60 and 27.3 are taken as exact.'

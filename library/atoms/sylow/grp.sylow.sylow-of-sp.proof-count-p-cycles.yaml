@@ -60,5 +60,11 @@ requires:
   reason: Two different subgroups of prime order meet trivially, so the cycles are counted once.
 - atom: grp.sylow.counting
   capability: apply
-  reason: The normaliser size follows from the count of Sylow subgroups, and the congruence gives Wilson's
-    theorem.
+  reason: The normaliser size follows from the count of Sylow subgroups, and the congruence gives Wilson's theorem.
+lean:
+  path: lean/Arche/Lessons/Catalogue/Sylow/SymmetricGroupOfPrimeDegree.lean
+  declaration: Arche.Lessons.Catalogue.Sylow.SymmetricGroupOfPrimeDegree.by_counting_cycles
+  scope: 'All four parts for the group of permutations of Z/p, by the route of the prose: the elements of order
+    p are the p-cycles, the Sylow subgroups share the (p-1)! of them out in sets of p - 1, the quotient gives n_p
+    and then the order of the normaliser, which the affine maps fill. The number of p-cycles is taken from Mathlib''s
+    count of permutations of a given cycle type.'

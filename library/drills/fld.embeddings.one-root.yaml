@@ -1,0 +1,196 @@
+owner: fld.embeddings.one-root
+piles:
+- name: count
+  title: How many pictures?
+  show: 3
+  place: after the table of homomorphisms
+  note: '*Find the polynomial first.* It must be the shortest one for the generator. Then look for its roots in the field
+    into which the map goes, and in no other.'
+  items:
+  - id: fld.embeddings.one-root/how-many
+    marks: {purpose: count-the-roots, capability: apply, about: [fld.embeddings.one-root], needs: [], world: number fields,
+      load: 2, belief: There are as many as the degree.}
+    form: numbers
+    question: How many homomorphisms are there? (They leave the rational numbers in their place by themselves.)
+    rows:
+    - from $\mathbb{Q}(\sqrt5)$ to $\mathbb{R}$
+    - from $\mathbb{Q}(\sqrt[5]2)$ to $\mathbb{R}$
+    - from $\mathbb{Q}(\sqrt[5]2)$ to $\mathbb{C}$
+    - from $\mathbb{Q}(i)$ to $\mathbb{R}$
+    answer:
+    - 2
+    - 1
+    - 5
+    - 0
+    explanation: The polynomials are $X^2 - 5$, $X^5 - 2$ and $X^2 + 1$. The equation $x^5 = 2$ has one real solution and
+      five complex ones. There is no real number with the square $-1$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/ChooseARoot.lean
+      declaration: Arche.Drills.Items.ChooseARoot.how_many
+      scope: The four numbers are proved for homomorphisms of rings, with the three minimal polynomials, the numbers of
+        real and complex solutions of x⁵ = 2, and that no real number has the square −1.
+  - id: fld.embeddings.one-root/where-can-it-go
+    marks: {purpose: count-the-roots, capability: recognise, about: [fld.embeddings.one-root], needs: [complex-numbers],
+      world: number fields, load: 2, belief: A generator can be sent to any other generator.}
+    form: choice
+    many: true
+    question: Let $a = \sqrt[3]2$ and let $\omega = e^{2\pi i/3}$. To which of these numbers can a homomorphism from $\mathbb{Q}(a)$
+      to $\mathbb{C}$ send $a$?
+    options:
+    - $\sqrt[3]2$
+    - $-\sqrt[3]2$
+    - $\omega\sqrt[3]2$
+    - $\sqrt[3]4$
+    - $2\sqrt[3]2$
+    notes:
+    - ''
+    - Its cube is $-2$.
+    - ''
+    - Its cube is $4$.
+    - Its cube is $16$.
+    answer:
+    - 0
+    - 2
+    explanation: To the numbers with the cube $2$, and to no others. Each of them has a homomorphism. The cubes of the others
+      are $-2$, $4$ and $16$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/ChooseARoot.lean
+      declaration: Arche.Drills.Items.ChooseARoot.where_can_it_go
+      scope: A homomorphism of rings can send the real cube root of 2 to z in ℂ exactly when z³ = 2. The two keyed numbers
+        are possible, the three others are not, and their cubes are −2, 4 and 16.
+  - id: fld.embeddings.one-root/to-itself
+    marks: {purpose: count-the-roots, capability: apply, about: [fld.embeddings.one-root], needs: [], world: number fields,
+      load: 2, belief: A field has only one homomorphism to itself.}
+    form: numbers
+    question: How many homomorphisms are there from the field to itself?
+    rows:
+    - $\mathbb{Q}(\sqrt2)$
+    - $\mathbb{Q}(\sqrt[3]2)$
+    - $\mathbb{Q}(\sqrt2, \sqrt3)$
+    answer:
+    - 2
+    - 1
+    - 4
+    explanation: In the first $\sqrt2$ can go to $\sqrt2$ or $-\sqrt2$. In the second there is only one root in the field.
+      In the third the signs of $\sqrt2$ and $\sqrt3$ can be chosen, each for itself, since $X^2 - 3$ has no root in $\mathbb{Q}(\sqrt2)$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/ChooseARoot.lean
+      declaration: Arche.Drills.Items.ChooseARoot.to_itself
+      scope: The three numbers are proved for homomorphisms of rings. For ℚ(√2, √3) each choice of the two signs belongs
+        to exactly one homomorphism and there are no others; X² − 3 has no root in ℚ(√2).
+- name: exchange
+  title: Exchange the root
+  show: 3
+  place: after the claim on nearly whole numbers
+  note: '*What can be said?* Sums, products, quotients and rational numbers are carried along, and with them every equation.
+    Ask of each statement whether it is made of these.'
+  items:
+  - id: fld.embeddings.one-root/other-power
+    marks: {purpose: carry-equations, capability: apply, about: [fld.embeddings.one-root], needs: [], world: number fields,
+      load: 2, belief: The second power has to be calculated anew.}
+    form: numbers
+    question: $(1 + \sqrt2)^3 = p + q\sqrt2$ and $(1 - \sqrt2)^3 = r + s\sqrt2$ with integers $p, q, r, s$.
+    rows:
+    - $p$
+    - $q$
+    - $r$
+    - $s$
+    answer:
+    - 7
+    - 5
+    - 7
+    - -5
+    explanation: '$(1 + \sqrt2)^2 = 3 + 2\sqrt2$, and times $1 + \sqrt2$ this is $7 + 5\sqrt2$. The second needs no calculation:
+      exchange $\sqrt2$ for $-\sqrt2$.'
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/ChooseARoot.lean
+      declaration: Arche.Drills.Items.ChooseARoot.other_power
+      scope: The two cubes are calculated, and it is proved that no other integers p, q, r, s are possible.
+  - id: fld.embeddings.one-root/positive
+    marks: {purpose: carry-equations, capability: explain, about: [fld.embeddings.one-root], needs: [], world: number fields,
+      load: 2, belief: A homomorphism respects the order.}
+    form: yesno
+    question: 'Let $\tau : \mathbb{Q}(\sqrt2) \to \mathbb{R}$ be a homomorphism, and let $x > 0$ be in $\mathbb{Q}(\sqrt2)$.
+      Must $\tau(x)$ be positive?'
+    answer: false
+    explanation: With $\tau(\sqrt2) = -\sqrt2$ the positive number $\sqrt2$ goes to a negative one. In $\mathbb{R}$ every
+      positive number is a square, and squares go to squares. But $\sqrt2$ is not a square in $\mathbb{Q}(\sqrt2)$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/ChooseARoot.lean
+      declaration: Arche.Drills.Items.ChooseARoot.positive
+      scope: There is a homomorphism with √2 ↦ −√2, so positive numbers need not go to positive ones. Every positive real
+        number is a square, squares go to squares, and √2 is not a square in ℚ(√2).
+  - id: fld.embeddings.one-root/greater-than-one
+    marks: {purpose: carry-equations, capability: explain, about: [fld.embeddings.one-root], needs: [], world: number fields,
+      load: 2, belief: What is true of one root is true of the other.}
+    form: fault
+    question: 'Someone claims: *$-\sqrt2 > 1$.* Which is the first line of the argument that does not follow?'
+    lines:
+    - There is a homomorphism $\tau$ from $\mathbb{Q}(\sqrt2)$ to $\mathbb{R}$ with $\tau(\sqrt2) = -\sqrt2$.
+    - Every equation between sums and products of rational numbers and $\sqrt2$ remains true if $\sqrt2$ is replaced by
+      $-\sqrt2$.
+    - So with $\sqrt2 > 1$ also $-\sqrt2 > 1$ is true.
+    answer: 2
+    explanation: The homomorphism carries equations made of sums, products and rational numbers. An inequality is not of
+      this kind, and no such equation can say the same, since it would be true for $-\sqrt2$ too.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/ChooseARoot.lean
+      declaration: Arche.Drills.Items.ChooseARoot.greater_than_one
+      scope: The first two lines are proved, the second for equations f(√2) = g(√2) between polynomials with rational coefficients.
+        The third does not follow, since √2 > 1 is true and −√2 > 1 is false. What the explanation says about inequalities
+        in general is not part of the theorem.
+- name: change
+  title: Which roots, and over which field?
+  show: 2
+  place: after the table of changes
+  note: '*Say what is already fixed.* Before you choose a root, ask what the map does with the coefficients, and whether
+    there is a shorter polynomial than the one you see.'
+  items:
+  - id: fld.embeddings.one-root/fourth-root
+    marks: {purpose: one-step-after-the-other, capability: apply, about: [fld.embeddings.one-root], needs: [], world: number
+        fields, load: 3, belief: Every map of the smaller field can be extended.}
+    form: numbers
+    question: Let $a = \sqrt[4]2 > 0$, so $a^2 = \sqrt2$. How many homomorphisms from $\mathbb{Q}(a)$ are of the given kind?
+    rows:
+    - to $\mathbb{R}$, with $\sqrt2 \mapsto \sqrt2$
+    - to $\mathbb{R}$, with $\sqrt2 \mapsto -\sqrt2$
+    - to $\mathbb{C}$, with $\sqrt2 \mapsto -\sqrt2$
+    answer:
+    - 2
+    - 0
+    - 2
+    explanation: If $\sqrt2 \mapsto \sqrt2$, then $a$ goes to a number with the square $\sqrt2$, and there are two real
+      ones. If $\sqrt2 \mapsto -\sqrt2$, the square has to be $-\sqrt2$. No real number has this square, and two complex
+      numbers have it.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/ChooseARoot.lean
+      declaration: Arche.Drills.Items.ChooseARoot.fourth_root
+      scope: The three numbers are proved for homomorphisms of rings, with a² = √2 and the numbers of real and complex square
+        roots of √2 and −√2 that the explanation uses.
+  - id: fld.embeddings.one-root/too-long
+    marks: {purpose: count-the-roots, capability: explain, about: [fld.embeddings.one-root], needs: [complex-numbers], world: number
+        fields, load: 2, belief: Any polynomial that vanishes at the generator will do.}
+    form: fault
+    question: 'Someone claims: *let $\omega \ne 1$ be a complex number with $\omega^3 = 1$. Then there are three homomorphisms
+      from $\mathbb{Q}(\omega)$ to $\mathbb{C}$.* Which is the first line of the argument that does not follow?'
+    lines:
+    - $\omega$ is a root of $X^3 - 1$, and this polynomial has three different roots in $\mathbb{C}$.
+    - Each homomorphism sends $\omega$ to one of these three.
+    - For each of the three roots there is a homomorphism that sends $\omega$ to it.
+    - So there are three homomorphisms.
+    answer: 2
+    explanation: The number $1$ is a root, but $\omega \mapsto 1$ is not possible, since $\omega$ and $1$ would both go
+      to $1$. The minimal polynomial of $\omega$ is $X^2 + X + 1$. It has two roots, so there are two homomorphisms.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/ChooseARoot.lean
+      declaration: Arche.Drills.Items.ChooseARoot.too_long
+      scope: 'Proved for every complex z ≠ 1 with z³ = 1: the first two lines are true, and the third fails because no homomorphism
+        sends z to 1. The minimal polynomial is X² + X + 1, it has two complex roots, and there are two homomorphisms.'

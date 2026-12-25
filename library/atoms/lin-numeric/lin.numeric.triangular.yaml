@@ -1,0 +1,24 @@
+id: lin.numeric.triangular
+kind: statement
+cluster: lin-numeric
+status: draft
+title: Solving a triangular system with rounding
+gist: The calculated answer solves exactly a triangular system whose entries differ from the given ones by small
+  relative errors.
+body: |-
+  Let $T=(t_{ij})$ be a real upper triangular $n$ by $n$ matrix with $n\ge1$ and nonzero diagonal entries, and $b\in\mathbb R^n$. Let $nu<1$ and $\gamma_n=\frac{nu}{1-nu}$. For $i=n,n-1,\ldots,1$ calculate, with the accuracy $u$,
+  $$s:=b_i,\qquad s:=s-t_{ij}y_j\ \text{ for }j=i+1,\ldots,n\text{ in this order},\qquad y_i:=s/t_{ii}.$$
+  Then there is an upper triangular matrix $E$ with
+  $$(T+E)\,y=b\qquad\text{and}\qquad|e_{ij}|\le\gamma_n|t_{ij}|\ \text{ for all }i,j.$$
+  For lower triangular matrices the same holds with $i=1,2,\ldots,n$ and $j=1,\ldots,i-1$.
+source:
+  path: docs/proposals/levels/units/15-computation.yaml
+  original: true
+references: []
+requires:
+- atom: lin.numeric.floating
+  capability: read
+  reason: Every operation is made with the accuracy u.
+- atom: lin.numeric.many-roundings
+  capability: read
+  reason: The bound is one of the numbers introduced there.

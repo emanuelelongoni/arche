@@ -7,10 +7,12 @@ import Arche.Drills.Claims.Cosets
 import Arche.Drills.Claims.Counting
 import Arche.Drills.Claims.Determinants
 import Arche.Drills.Claims.Dedekind
+import Arche.Drills.Claims.DegreesMultiply
 import Arche.Drills.Claims.Dimensions
 import Arche.Drills.Claims.Duals
 import Arche.Drills.Claims.Eigenvalues
 import Arche.Drills.Claims.Equations
+import Arche.Drills.Claims.EveryAndSome
 import Arche.Drills.Claims.IndexOfIntersection
 import Arche.Drills.Claims.Lagrange
 import Arche.Drills.Claims.OrbitStabiliser
@@ -388,6 +390,7 @@ import Arche.Drills.Items.Brackets
 import Arche.Drills.Items.TheGenerousBank
 import Arche.Drills.Items.HatsInALine
 import Arche.Drills.Claims.Maps
+import Arche.Drills.Claims.NaturalRules
 import Arche.Drills.Claims.Sentences
 import Arche.Drills.Items.TwelvePlaces
 import Arche.Drills.Items.OneNumber
@@ -423,6 +426,7 @@ import Arche.Drills.Items.AskOneGroup
 import Arche.Drills.Items.WriteItOnce
 import Arche.Drills.Items.NoBestClock
 import Arche.Drills.Claims.ProofObjects
+import Arche.Drills.Claims.QuotientRings
 import Arche.Drills.Items.NameTheNumbers
 import Arche.Drills.Items.EachItsOwn
 import Arche.Drills.Items.FingerOnTheCorner
@@ -433,12 +437,16 @@ import Arche.Drills.Items.WanderingCentre
 import Arche.Drills.Items.PackOfCards
 import Arche.Drills.Items.StairsAndDiagonal
 import Arche.Drills.Items.Carousel
+import Arche.Drills.Items.DegreesMultiply
+import Arche.Drills.Items.EveryAndSome
 import Arche.Drills.Items.StickInTheDark
 import Arche.Drills.Items.StepThatVanished
 import Arche.Drills.Items.TwoAltimeters
 import Arche.Drills.Items.FogOnTheMountain
 import Arche.Drills.Items.FourCorners
+import Arche.Drills.Items.NaturalRules
 import Arche.Drills.Items.PercentsAdd
+import Arche.Drills.Items.QuotientRings
 import Arche.Drills.Claims.ContinuousMaps
 import Arche.Drills.Items.ContinuousMaps
 import Arche.Drills.Claims.CompactSpaces

@@ -57,8 +57,8 @@ references:
 - grp.solvable.derived-length-and-abelian-series
 annotations:
   uses_note:
-  - '[[grp.homs.second-isomorphism]], [[grp.homs.quotient-universal-property]], [[grp.homs.correspondence]],
-    [[grp.homs.third-isomorphism]], [[grp.series.subnormal-subgroup]], and (F2) for the derived lengths.'
+  - '[[grp.homs.second-isomorphism]], [[grp.homs.quotient-universal-property]], [[grp.homs.correspondence]], [[grp.homs.third-isomorphism]],
+    [[grp.series.subnormal-subgroup]], and (F2) for the derived lengths.'
   packaging:
   - 'Direct: an explicit series is built in each part.'
 requires:
@@ -77,3 +77,12 @@ requires:
 - atom: grp.solvable.derived-length-and-abelian-series
   capability: apply
   reason: Convert the resulting abelian series lengths into the claimed bounds on derived length.
+lean:
+  path: lean/Arche/Lessons/Solvable/ClosureByAbelianSeries.lean
+  declaration: Arche.Lessons.Solvable.ClosureByAbelianSeries.closure_properties
+  scope: 'The whole statement for an arbitrary group, finite or not: subgroups, images under homomorphisms to any
+    group, quotients, extensions, the equivalence, and all bounds on derived length. As in the text, an abelian
+    series is intersected with H (second isomorphism theorem), projected, or spliced from series of G/N and N, and
+    its length bounds the derived length. Solvable is Mathlib''s condition that some term of the derived series
+    is trivial; its equivalence with the existence of an abelian series, which the text cites, is proved in the
+    same file (solvable_iff, derivedLength_le, exists_abSeries).'

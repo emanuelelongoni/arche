@@ -32,11 +32,10 @@ annotations:
   - '[[grp.solvable.hall-existence]], [[grp.solvable.p-complement]], [[grp.cosets.product-is-subgroup]].'
   packaging:
   - 'Direct. In the language of actions: $N$ acts transitively by conjugation on the set of Hall $\pi$-subgroups
-    of $N$, which $G$ permutes, so $G = N G_H$ with $G_H = N_G(H)$ the stabiliser; this is the same idea,
-    the move recorded as [[tech.frattini-argument]]. The proof used solvability of $N$ only through conjugacy,
-    so the conclusion holds for every normal subgroup $N$ whose Hall $\pi$-subgroups are conjugate in
-    $N$; for $\pi = \lbrace p \rbrace$ that is every $N$, and the statement is the Frattini argument for
-    Sylow subgroups ([[grp.sylow.frattini-argument]]).'
+    of $N$, which $G$ permutes, so $G = N G_H$ with $G_H = N_G(H)$ the stabiliser; this is the same idea, the move
+    recorded as [[tech.frattini-argument]]. The proof used solvability of $N$ only through conjugacy, so the conclusion
+    holds for every normal subgroup $N$ whose Hall $\pi$-subgroups are conjugate in $N$; for $\pi = \lbrace p \rbrace$
+    that is every $N$, and the statement is the Frattini argument for Sylow subgroups ([[grp.sylow.frattini-argument]]).'
 requires:
 - atom: grp.solvable.p-complement
   capability: apply
@@ -44,3 +43,10 @@ requires:
 - atom: grp.solvable.hall-existence
   capability: apply
   reason: Conjugate the moved Hall subgroup back to H by an element of the solvable normal subgroup.
+lean:
+  path: lean/Arche/Lessons/Solvable/HallInduction.lean
+  declaration: Arche.Lessons.Solvable.HallInduction.hall_frattini_argument
+  scope: For a finite group G, a solvable normal subgroup N and a Hall subgroup H of N, every element of G is a
+    product of an element of N and one of the normaliser of H; G itself is not assumed solvable. The proof is that
+    of the text and takes conjugacy in N from the certificate of Hall's theorem by the Schur-Zassenhaus proof. The
+    remark that solvability cannot be dropped belongs to another atom and is not formalised.

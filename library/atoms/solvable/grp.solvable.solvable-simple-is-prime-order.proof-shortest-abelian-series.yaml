@@ -43,3 +43,11 @@ requires:
 - atom: grp.solvable.abelian-quotient-criterion
   capability: apply
   reason: Use triviality of the derived subgroup to show a cyclic group of prime order is solvable.
+lean:
+  path: lean/Arche/Lessons/Solvable/SimpleSolvable.lean
+  declaration: Arche.Lessons.Solvable.SimpleSolvable.simple_solvable_by_series
+  scope: A simple group, finite or not, is solvable exactly when it is cyclic of prime order. As in the text, an
+    abelian series without repeated terms has its first term below G equal to 1, so G is its single factor and is
+    abelian; that a simple abelian group is cyclic of prime order is cited in the text and taken from Mathlib here.
+    The abelian series is the derived series. The remark that a group of prime order is simple is in the same file,
+    not in this theorem.

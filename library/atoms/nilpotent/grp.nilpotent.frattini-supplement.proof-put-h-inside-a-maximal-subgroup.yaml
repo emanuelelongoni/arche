@@ -18,21 +18,17 @@ source:
   last: 287
 cited_uses:
 - atom: grp.cosets.product-is-subgroup
-  citation: '[[grp.nilpotent.frattini-subgroup-definition]], [[grp.cosets.product-is-subgroup]]. Techniques:
-    [[tech.put-it-inside-a-maximal-subgroup]] in part 1 and [[tech.supplement-a-maximal-subgroup]] in
-    part 2.'
+  citation: '[[grp.nilpotent.frattini-subgroup-definition]], [[grp.cosets.product-is-subgroup]]. Techniques: [[tech.put-it-inside-a-maximal-subgroup]]
+    in part 1 and [[tech.supplement-a-maximal-subgroup]] in part 2.'
 - atom: grp.nilpotent.frattini-subgroup-definition
-  citation: '[[grp.nilpotent.frattini-subgroup-definition]], [[grp.cosets.product-is-subgroup]]. Techniques:
-    [[tech.put-it-inside-a-maximal-subgroup]] in part 1 and [[tech.supplement-a-maximal-subgroup]] in
-    part 2.'
+  citation: '[[grp.nilpotent.frattini-subgroup-definition]], [[grp.cosets.product-is-subgroup]]. Techniques: [[tech.put-it-inside-a-maximal-subgroup]]
+    in part 1 and [[tech.supplement-a-maximal-subgroup]] in part 2.'
 - atom: tech.put-it-inside-a-maximal-subgroup
-  citation: '[[grp.nilpotent.frattini-subgroup-definition]], [[grp.cosets.product-is-subgroup]]. Techniques:
-    [[tech.put-it-inside-a-maximal-subgroup]] in part 1 and [[tech.supplement-a-maximal-subgroup]] in
-    part 2.'
+  citation: '[[grp.nilpotent.frattini-subgroup-definition]], [[grp.cosets.product-is-subgroup]]. Techniques: [[tech.put-it-inside-a-maximal-subgroup]]
+    in part 1 and [[tech.supplement-a-maximal-subgroup]] in part 2.'
 - atom: tech.supplement-a-maximal-subgroup
-  citation: '[[grp.nilpotent.frattini-subgroup-definition]], [[grp.cosets.product-is-subgroup]]. Techniques:
-    [[tech.put-it-inside-a-maximal-subgroup]] in part 1 and [[tech.supplement-a-maximal-subgroup]] in
-    part 2.'
+  citation: '[[grp.nilpotent.frattini-subgroup-definition]], [[grp.cosets.product-is-subgroup]]. Techniques: [[tech.put-it-inside-a-maximal-subgroup]]
+    in part 1 and [[tech.supplement-a-maximal-subgroup]] in part 2.'
 proves: grp.nilpotent.frattini-supplement
 scope_review: reconciled
 references:
@@ -52,5 +48,14 @@ requires:
   reason: Every maximal subgroup contains the Frattini subgroup.
 - atom: grp.cosets.product-is-subgroup
   capability: apply
-  reason: A normal subgroup together with any subgroup has a product subgroup, so escaping a maximal subgroup
-    forces that product to be all of G.
+  reason: A normal subgroup together with any subgroup has a product subgroup, so escaping a maximal subgroup forces
+    that product to be all of G.
+lean:
+  path: lean/Arche/Lessons/Nilpotent/FrattiniSubgroup.lean
+  declaration: Arche.Lessons.Nilpotent.FrattiniSubgroup.putHInsideAMaximalSubgroup
+  scope: 'Parts 1 and 2 for a finite group, by the prose''s argument with a maximal subgroup. Also proved, as the
+    remarks of the statement say: both parts hold in every group whose proper subgroups all lie in maximal ones,
+    finitely generated groups and groups with the maximal condition on subgroups are of this kind, and a normal
+    subgroup outside Phi(G) has a proper supplement in every group. The remark on finitely generated Phi(G) is certified
+    with the proof that discards the generators of Phi(G), and the failure for the additive group Q belongs to another
+    atom and is not formalised here.'

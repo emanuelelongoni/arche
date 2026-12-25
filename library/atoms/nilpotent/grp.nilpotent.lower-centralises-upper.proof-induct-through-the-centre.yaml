@@ -45,8 +45,8 @@ annotations:
   - '[[grp.nilpotent.upper-central-series]], [[grp.nilpotent.lower-central-series]], [[grp.nilpotent.series-terms-characteristic]],
     (C1) to (C4).'
   packaging:
-  - Induction on $i$, with a statement about all groups, so that the hypothesis can be used for $G$ and
-    for $G/Z(G)$ in the same step.
+  - Induction on $i$, with a statement about all groups, so that the hypothesis can be used for $G$ and for $G/Z(G)$
+    in the same step.
 requires:
 - atom: grp.nilpotent.series-terms-characteristic
   capability: apply
@@ -56,5 +56,11 @@ requires:
   reason: An upper term in the quotient by the centre corresponds to the next upper term in the group.
 - atom: grp.nilpotent.lower-central-series-properties
   capability: apply
-  reason: Generators of the next lower term are commutators of elements of the preceding lower term and
-    the group.
+  reason: Generators of the next lower term are commutators of elements of the preceding lower term and the group.
+lean:
+  path: lean/Arche/Lessons/Nilpotent/LowerSeriesAgainstUpper.lean
+  declaration: Arche.Lessons.Nilpotent.LowerSeriesAgainstUpper.induct_through_the_centre
+  scope: 'Both assertions for every group: elements of γ_i and Z_i commute, and [γ_i, Z_j] ≤ Z_{j-i} for j ≥ i ≥
+    1. The first is the lemma lower_centralises_upper of the file UpperAndLowerSeries, which follows the prose step
+    by step through G/Z(G) and the conjugation of [a, g] by x; the second applies it to G/Z_{j-i}, using a proof
+    of Z_i(G/Z_k) = Z_{i+k}/Z_k.'

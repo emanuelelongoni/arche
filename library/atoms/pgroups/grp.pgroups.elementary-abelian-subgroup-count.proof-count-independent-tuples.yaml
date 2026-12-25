@@ -46,5 +46,14 @@ requires:
   reason: Subgroups are subspaces, and an independent tuple spans a unique subspace.
 - atom: grp.pgroups.elementary-abelian-automorphisms
   capability: apply
-  reason: The number of ordered bases of each k-dimensional subspace is the order of the corresponding
-    invertible matrix group.
+  reason: The number of ordered bases of each k-dimensional subspace is the order of the corresponding invertible
+    matrix group.
+lean:
+  path: lean/Arche/Lessons/PGroups/CountingSubspaces.lean
+  declaration: Arche.Lessons.PGroups.CountingSubspaces.count_independent_tuples
+  scope: 'The whole theorem for every prime p and every n: each subgroup of C_p^n has order p^k with k at most n,
+    the number of those of order p^k is given by both forms of the Gaussian binomial coefficient (as rational numbers),
+    it is 1 modulo p, and the number of subgroups of order p is (p^n - 1)/(p - 1). The formula is proved as in the
+    prose, by counting the independent k-tuples by the subspace that they span; the number of independent tuples
+    is taken from Mathlib. The congruence and the case k = 1 are not in the prose of this proof; they are read off
+    from the formula in lemmas shared with the orbit proof.'

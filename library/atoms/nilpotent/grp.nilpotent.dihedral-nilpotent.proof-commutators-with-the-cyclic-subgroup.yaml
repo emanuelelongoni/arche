@@ -46,8 +46,8 @@ annotations:
   - '[[grp.solvable.derived-subgroup]], [[grp.foundations.order-of-power]], [[grp.pgroups.dihedral-quaternion-semidihedral]]
     for the three families.'
   packaging:
-  - 'Direct computation, with an induction on $i$. Technique: [[tech.commute-down-a-normal-subgroup]],
-    with $A$ written additively so that commuting with $s$ is multiplication by $u - 1$.'
+  - 'Direct computation, with an induction on $i$. Technique: [[tech.commute-down-a-normal-subgroup]], with $A$
+    written additively so that commuting with $s$ is multiplication by $u - 1$.'
 requires:
 - atom: grp.foundations.order-of-power
   capability: apply
@@ -61,3 +61,12 @@ requires:
 - atom: grp.nilpotent.lower-central-series-properties
   capability: apply
   reason: Bracketing successive cyclic subgroups with the whole group computes the lower series and class.
+lean:
+  path: lean/Arche/Lessons/Nilpotent/DihedralLowerSeries.lean
+  declaration: Arche.Lessons.Nilpotent.DihedralLowerSeries.commutators_with_the_cyclic_subgroup
+  scope: 'The whole theorem: the formula for the lower central series (proved without assuming G finite), Consequence
+    1 for all n at least 1 with the nilpotency criterion and the classes, D_1 included, and Consequence 2 with the
+    orders of the terms and the class n-1. The steps are those of the prose. The dihedral and quaternion groups
+    are the library''s models; the semidihedral group is any group of order 2^n with a pair of generators satisfying
+    its defining data, and one such group is constructed for each n at least 4, but its uniqueness up to isomorphism
+    is not proved here.'

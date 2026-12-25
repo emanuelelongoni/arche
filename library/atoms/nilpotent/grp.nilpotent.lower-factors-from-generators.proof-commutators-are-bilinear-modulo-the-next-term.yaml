@@ -51,19 +51,25 @@ annotations:
   - '[[grp.solvable.commutator]], [[grp.nilpotent.lower-central-series]], [[grp.nilpotent.commutators-of-series-terms]],
     [[grp.foundations.generated-subgroup]].'
   packaging:
-  - 'Direct for part 1; induction on $i$ for part 2. Techniques: [[tech.expand-a-commutator-of-products]],
-    [[tech.check-on-generators]]. No second proof is given; the writer knows none that does not pass through
-    the same multiplicativity.'
+  - 'Direct for part 1; induction on $i$ for part 2. Techniques: [[tech.expand-a-commutator-of-products]], [[tech.check-on-generators]].
+    No second proof is given; the writer knows none that does not pass through the same multiplicativity.'
 requires:
 - atom: grp.nilpotent.lower-central-series-properties
   capability: apply
-  reason: The lower factors are central in the appropriate quotient, and their commutators give the next
-    lower factor.
+  reason: The lower factors are central in the appropriate quotient, and their commutators give the next lower factor.
 - atom: grp.nilpotent.commutators-of-series-terms
   capability: apply
   reason: The stronger commutator estimate makes changing representatives leave the induced bilinear commutator
     unchanged.
 - atom: grp.foundations.generated-subgroup
   capability: apply
-  reason: Multilinearity and generation of the preceding factors reduce the spanning set to iterated brackets
-    of the original generators.
+  reason: Multilinearity and generation of the preceding factors reduce the spanning set to iterated brackets of
+    the original generators.
+lean:
+  path: lean/Arche/Lessons/Nilpotent/LowerSeriesFactors.lean
+  declaration: Arche.Lessons.Nilpotent.LowerSeriesFactors.bilinear_modulo_the_next_term
+  scope: 'Both parts for every group and every i ≥ 1, with nothing assumed finite: the factor is central and abelian;
+    the map β_i exists on pairs of cosets with the stated values, is a homomorphism in each variable, and its image
+    generates; and for any generating set X the cosets of the left-normed commutators of length i in elements of
+    X generate γ_i/γ_{i+1}. The steps are those of the prose, with [γ_i, γ_2] ≤ γ_{i+2} taken from the certified
+    theorem on commutators of series terms. The remark that the image of β_i need not be a subgroup is not formalised.'

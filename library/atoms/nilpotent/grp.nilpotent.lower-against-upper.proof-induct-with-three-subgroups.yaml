@@ -53,8 +53,7 @@ annotations:
 requires:
 - atom: grp.nilpotent.lower-central-series-properties
   capability: apply
-  reason: A lower series step is a commutator with the whole group, giving the triple commutator to be
-    bounded.
+  reason: A lower series step is a commutator with the whole group, giving the triple commutator to be bounded.
 - atom: grp.nilpotent.upper-central-series-properties
   capability: apply
   reason: Taking a commutator with G decreases the upper index by one.
@@ -64,3 +63,10 @@ requires:
 - atom: grp.nilpotent.three-subgroups-lemma
   capability: apply
   reason: The two bounds obtained by rotating a triple commutator imply the third bound.
+lean:
+  path: lean/Arche/Lessons/Nilpotent/LowerSeriesAgainstUpper.lean
+  declaration: Arche.Lessons.Nilpotent.LowerSeriesAgainstUpper.induct_with_three_subgroups
+  scope: The inclusion for every group and all i ≥ 1, j ≥ 0, split into the case j ≥ i and the case j ≤ i where
+    the commutator subgroup is trivial, together with the special case of equal indices and the statement that Z_2
+    centralises G'. The proof is the induction on i, for all j at once, with the three subgroups lemma. The second
+    proof sketched at the end of the text is not formalised.

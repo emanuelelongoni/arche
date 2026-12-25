@@ -37,5 +37,10 @@ requires:
   reason: An element of the second upper term has all its commutators in the centre.
 - atom: grp.solvable.derived-subgroup
   capability: apply
-  reason: Every homomorphism to an abelian group kills the derived subgroup, which is the entire perfect
-    group.
+  reason: Every homomorphism to an abelian group kills the derived subgroup, which is the entire perfect group.
+lean:
+  path: lean/Arche/Lessons/Nilpotent/LowerSeriesAgainstUpper.lean
+  declaration: Arche.Lessons.Nilpotent.LowerSeriesAgainstUpper.commutator_map_is_a_homomorphism
+  scope: 'For every group with G = G'': Z_2(G) = Z(G), the centre of G/Z(G) is trivial, and Z_i(G) = Z(G) for all
+    i ≥ 1. As in the prose, g ↦ [x, g] is built as a homomorphism to the centre for x in Z_2(G), its kernel contains
+    G'', and stalling of the upper series gives the last assertion.'

@@ -666,7 +666,7 @@ Cubic curves and functions with many symmetries.
 2. **What are the points of finite order?** 3 atoms.
    - *Needs, traced:* [What is the group of a cubic?](#elliptic-curves) · [Which primes stay prime?](rings.md#gaussian)
 3. **Why do finitely many points generate all?** 5 atoms.
-   - *Needs, traced:* [What is the group of a cubic?](#elliptic-curves) · [What are the points of finite order?](#elliptic-curves) · [One theorem, two uses: abelian groups and operators](rings.md#pid-modules)
+   - *Needs, traced:* [What is the group of a cubic?](#elliptic-curves) · [What are the points of finite order?](#elliptic-curves) · [How does a matrix describe an abelian group?](groups.md#fg-abelian)
 4. **How many points are there modulo a prime?** 2 atoms.
    - *Needs, traced:* [What is the group of a cubic?](#elliptic-curves) · [Why is there one field for every prime power?](fields.md#finite-fields) · [Can fractions help to factor an integer polynomial?](rings.md#polynomials)
 

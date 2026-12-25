@@ -312,8 +312,7 @@ Because it says that every competitor has exactly one arrow to the object, or fr
 ### How is something made by setting things equal?
 
 1. **What does it cost to force an agreement?** 8 atoms.
-   - *Needs, traced:* [When are two objects the same?](#forgetting) · [Which subgroups are kernels?](groups.md#homs)
-   - *Needs, traced:* [Which subgroups are kernels?](groups.md#homs) · [When are two things the same?](#through-maps) · [Why do the isomorphism theorems hold everywhere?](algebra.md#varieties)
+   - *Needs, traced:* [Which subgroups are kernels?](groups.md#homs) · [When are two things the same?](#through-maps)
 2. **What is glued along what?** 8 atoms.
    - *Needs, traced:* [How are all colimits built?](#gluing-cats) · [What does it cost to force an agreement?](#gluing-cats)
 3. **How are all colimits built?** 9 atoms.

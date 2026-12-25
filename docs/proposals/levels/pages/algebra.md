@@ -25,7 +25,7 @@ Each is a set with named operations. This alone fixes what a part, a map, a quot
    - *Afterwards the reader can* show that two homomorphisms are equal by comparing them on a few elements
    - *Helped by* [How does one recognise a subgroup?](groups.md#subgroups): The first case in which one asks which subsets are parts.
    - *Helped by* [How little must one assume to have a group?](groups.md#group-laws): How much of the structure of a group must be named.
-   - *Leads to* [What are arrows allowed to be?](categories.md#arrows-first): There the maps are given and nothing is said of elements. Composition is all that is kept.
+   - *Leads to* [What must maps do before one can reason with nothing else?](categories.md#through-maps): There the maps are given and nothing is said of elements. Composition is all that is kept.
    - *Leads to* [Why does a consistent theory have a model?](logic.md#truth): Relations are named beside the operations, and sentences are built from both.
    - *For the writer:* Show only the part "Algebras" of the definition, with $0\in\mathbb Z$ as the example of an operation with no place. Of the order and the lattice show the definition alone: the page needs them for its examples. Terms come in the next inquiry and congruences in the next reading. The page may use from elsewhere: sets, maps, injective, surjective, bijective, image and inverse image, the product of a family of sets (lane w1; the library has them as grp.order.cartesian-product and grp.order.family), and the axioms of a group and a ring. A subalgebra may be empty if no element is named. Say it, since it surprises. Picture: $\mathbb Z$ as a row of points, with the arrows of $+$ and of $-$. The points to the right of $0$ are closed under one kind of arrow and not under the other. The refuted claim is about orders: the tempting argument applies the inverse map to the output of an operation, and a comparison has no output.
 2. **Which equivalence relations let the classes calculate?** 3 atoms.
@@ -474,11 +474,8 @@ Algebra that does not say which algebra it is.
 
 ### Which classes of structures can be defined by equations?
 
-1. **Why do the isomorphism theorems hold everywhere?** 7 atoms.
-   - *Needs, traced:* [Which subgroups are kernels?](groups.md#homs) · [What does a map forget?](logic.md#maps) · [How do the cosets form a group?](groups.md#quotient-group)
-   - *Missing, statement:* Birkhoff's theorem: varieties are the classes closed under homomorphic images, subalgebras and products. The inquiry has no theorem.
-   - *Missing, statement:* Mal'cev's condition for permuting congruences. The atlas asks what commuting congruences mean; groups are the example held.
 1. **Why do the isomorphism theorems hold everywhere?** 11 atoms.
+   - *Needs, traced:* [What does a map forget?](logic.md#maps)
 
 <a id="lattices"></a>
 

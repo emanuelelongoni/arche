@@ -2,10 +2,7 @@
 
 # Atoms still to be written
 
-96 atoms that the proposed readings need and the library does not hold: 68 statement, 14 definition, 4 example, 6 proof, 1 construction, 1 refuted-claim, 2 comparison.
-89 atoms that the proposed readings need and the library does not hold: 65 statement, 12 definition, 1 example, 7 proof, 1 construction, 2 comparison, 1 explanation.
-90 atoms that the proposed readings need and the library does not hold: 66 statement, 12 definition, 1 example, 7 proof, 1 construction, 2 comparison, 1 explanation.
-99 atoms that the proposed readings need and the library does not hold: 73 statement, 10 definition, 4 example, 7 proof, 1 construction, 1 refuted-claim, 2 comparison, 1 explanation.
+71 atoms that the proposed readings need and the library does not hold: 53 statement, 8 definition, 1 example, 6 proof, 1 construction, 2 comparison.
 
 They are grouped by the iteration that needs them first. Nobody has checked the wording but its author: check each statement before an atom is written from it.
 
@@ -35,8 +32,7 @@ They are grouped by the iteration that needs them first. Nobody has checked the 
 
 ## Iteration 4: The first treatises
 
-5 atoms.
-8 atoms.
+4 atoms.
 
 ### Groups in iteration 4
 
@@ -54,10 +50,7 @@ They are grouped by the iteration that needs them first. Nobody has checked the 
 
 ## Later
 
-81 atoms.
-78 atoms.
-79 atoms.
-85 atoms.
+61 atoms.
 
 ### Groups
 
@@ -104,33 +97,6 @@ They are grouped by the iteration that needs them first. Nobody has checked the 
 | Kind | What | For | Why |
 |---|---|---|---|
 | statement | The Lindenbaum–Tarski algebra: the propositional formulas up to provable equivalence form the free Boolean algebra on the variables, and a formula is provable exactly if it equals 1 there | Is a proof with "and", "or" and "not" a calculation in an algebra? | The bridge is on this theorem. Completeness then says that the algebra with two elements satisfies no law that is not derivable. |
-
-### Category theory
-
-| Kind | What | For | Why |
-|---|---|---|---|
-| definition | A Grothendieck universe, and what each convention on size allows | Which collections are too large to be sets? | cat.size proves the obstructions; the choice of convention is explained nowhere. |
-| statement | Kan extensions as adjoints, and induction, coinduction and geometric realisation as three examples | What is the best way to extend a functor beyond where it was defined? | The library has the pointwise formula only, and three trees need the examples. |
-| definition | An elementary topos, with sets, $G$-sets, graphs and sheaves on a space as examples | What logic lives inside a category? | cat.power-objects.give-exponentials names it in passing and no atom shows a second example. |
-| statement | The slice of a topos is a topos; the fundamental theorem | What logic lives inside a category? | First theorem about them. |
-| definition | A model category, and the homotopy category of simplicial sets | When do two worlds have the same homotopy theory? | The atlas's "what survives when some arrows are declared invertible?". |
-| statement | Quillen's equivalence between spaces and simplicial sets (statement and the two adjoint functors with their unit) | When do two worlds have the same homotopy theory? | cat-simplicial/5 has the adjunction. |
-| definition | A two-category, with categories, functors and natural transformations as the example, and the interchange law | What lies between two functors? | Several atoms use the law; none states the structure. |
-### Logic and sets
-
-| Kind | What | For | Why |
-|---|---|---|---|
-| statement | Morley's theorem on categoricity in one uncountable cardinal (statement, and the proof for strongly minimal theories) | When does one uncountable size decide all the others? | The question continues past the countable case and the library stops. |
-| statement | Cell decomposition for semialgebraic sets, and finiteness of the number of components | What can finitely many inequalities draw? | The inquiry "wild sets" needs the tame picture in more than one dimension. |
-| statement | Dependent types: the rules for $\Pi$, $\Sigma$ and identity types, with $\mathbb{N}$ as an inductive type | What does a proof checker check? | The question "when are two things equal?" and "what must one trust when a machine accepts a proof?" need them; every certificate of the library rests on them. |
-| explanation | What the Lean kernel checks, and what a certificate of an atom does and does not establish | What does a proof checker check? | Joins the subject to the way this library is verified. |
-| statement | Gentzen's proof of the consistency of arithmetic by induction up to $\varepsilon_0$ | Which processes end for a reason that arithmetic cannot give? | The library measures functions by ordinals; the theory itself is not measured. |
-| proof | Goodstein's theorem is not provable in Peano arithmetic (from the growth of its function) | Which processes end for a reason that arithmetic cannot give? | logic.termination.unprovable quotes it. Both halves of the comparison are held and the conclusion is not. |
-| statement | Gödel's second incompleteness theorem, with the derivability conditions | What can a theory of arithmetic not prove about itself? | Löb's theorem is held in modal form; the arithmetic is missing. |
-| statement | Diophantine sets are exactly the listable sets (Davis, Putnam, Robinson, Matiyasevich) | Which ordinary mathematical questions admit no procedure? | The library has all solutions of Pell's equation, which is the main tool; the theorem is absent. |
-| statement | Post's correspondence problem is undecidable, with two reductions from it (matrices, grammars) | Which ordinary mathematical questions admit no procedure? | The common source of undecidability in other trees. |
-| statement | The forcing theorem over a countable transitive model, and the consistency of the failure of the continuum hypothesis | How does a condition decide a formula? | The library has forcing without models; the result everyone comes for is absent. |
-| statement | Gödel's constructible universe satisfies choice and the continuum hypothesis | Which universe holds nothing that it need not hold? | The atlas's "smallest universe". |
 
 ### Geometry
 

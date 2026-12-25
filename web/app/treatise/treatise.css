@@ -1,5 +1,26 @@
 /* The treatises. Each has its own paper, ink and type; the frame is the same: a scene that stands, and a text that moves. */
 @font-face {
+  font-family: Vollkorn;
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(/treatise/vollkorn-latin-400-normal.woff2) format("woff2");
+}
+@font-face {
+  font-family: Vollkorn;
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  src: url(/treatise/vollkorn-latin-400-italic.woff2) format("woff2");
+}
+@font-face {
+  font-family: Vollkorn;
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url(/treatise/vollkorn-latin-600-normal.woff2) format("woff2");
+}
+@font-face {
   font-family: Bricolage;
   font-style: normal;
   font-weight: 400;
@@ -189,6 +210,12 @@
   --k: #E3A53F;
   --ff: Fell,serif;
 }
+.treatise[data-style=squares] {
+  --b: #123A32;
+  --c: #F7EEDB;
+  --k: #F0B94A;
+  --ff: Vollkorn,serif;
+}
 .treatise[data-style=groups] {
   --b: #F0CB6B;
   --c: #17130C;
@@ -229,7 +256,7 @@
   color: var(--c);
   background: none;
 }
-.treatise:is([data-style="waves"], [data-style="primes"], [data-style="bells"]) .top {
+.treatise:is([data-style="waves"], [data-style="primes"], [data-style="bells"], [data-style="squares"]) .top {
   --sign: var(--c);
 }
 .treatise .pin {

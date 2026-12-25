@@ -1,0 +1,25 @@
+id: grp.repairs.steps
+kind: definition
+cluster: grp-repairs
+status: draft
+title: The steps of a section
+gist: Multiply a representative by a chosen lift of a generator, and compare with the representative of the product.
+body: |-
+  Let $N$ be a normal subgroup of a group $G$, let $Q=G/N$ and let $\pi\colon G\to Q$ be the projection. Let the elements $t_j$ with $j\in J$ generate $Q$, and choose for each $j$ an element $u_j\in G$ with $\pi(u_j)=t_j$. Let $s\colon Q\to G$ be a *normalised section*, that is, $\pi(s(x))=x$ for all $x\in Q$ and $s(1)=1$.
+
+  The *step of $s$ at $x$ along $t_j$* is
+  $$d_j(x)=s(x)\,u_j\,s(xt_j)^{-1}.$$
+  It lies in $N$, because $\pi$ sends it to $x\,t_j\,(xt_j)^{-1}=1$. All steps are $1$ if and only if $s(xt_j)=s(x)\,u_j$ for all $x\in Q$ and $j\in J$.
+
+  Consider a word $t_{j_1}^{\varepsilon_1}\cdots t_{j_k}^{\varepsilon_k}$ with $\varepsilon_i\in\{1,-1\}$. Reading it from left to right one walks through the places $x_0=1$ and $x_i=x_{i-1}t_{j_i}^{\varepsilon_i}$. The word is *closed* if $x_k=1$, that is, if its value in $Q$ is $1$. The *total* of the steps along the word is the product $\delta_1\delta_2\cdots\delta_k$ in this order, where $\delta_i=d_{j_i}(x_{i-1})$ if $\varepsilon_i=1$, and $\delta_i=d_{j_i}(x_i)^{-1}$ if $\varepsilon_i=-1$. The total along the empty word is $1$.
+source:
+  path: docs/proposals/levels/designs/cocycle.yaml
+  original: true
+references: []
+requires:
+- atom: grp.extensions.section
+  capability: read
+  reason: A normalised section chooses one element in each coset and the identity in the subgroup.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: The places are the elements of the quotient group.

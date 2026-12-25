@@ -1,0 +1,49 @@
+id: grp.repairs.false-near.witness
+kind: witness
+cluster: grp-repairs
+status: draft
+title: Square roots on the circle
+gist: Halving the angle respects products of small angles, but no choice of square roots respects all products.
+body: |-
+  Let $T$ be the group of complex numbers of absolute value $1$, and let $p\colon T\to T$ be the map $p(z)=z^2$. It is a surjective homomorphism with the kernel $\{1,-1\}$. Every element of $T$ is $e^{i\theta}$ with exactly one $\theta$ such that $-\pi<\theta\le\pi$. Let $s(e^{i\theta})=e^{i\theta/2}$ for this $\theta$. This is a section with $s(1)=1$.
+
+  *Right near 1.* Let $U$ be the set of all $e^{i\theta}$ with $-\pi/2<\theta<\pi/2$. On $U$ the function $s$ is continuous. For $x=e^{i\theta}$ and $y=e^{i\varphi}$ in $U$ we have $-\pi<\theta+\varphi<\pi$, so $s(xy)=e^{i(\theta+\varphi)/2}=s(x)\,s(y)$.
+
+  *Where it is wrong.* In general let $-\pi<\theta,\varphi\le\pi$. If $-\pi<\theta+\varphi\le\pi$, then $s(x)\,s(y)=s(xy)$. Otherwise the angle of $xy$ is $\theta+\varphi-2\pi$ or $\theta+\varphi+2\pi$, and $s(x)\,s(y)=-s(xy)$. For example $s(-1)\,s(-1)=i\cdot i=-1$, but $s\big((-1)(-1)\big)=s(1)=1$.
+
+  *Why it cannot be repaired.* Let $r\colon T\to T$ be any function with $r(z)^2=z$ for all $z$. If $r$ were a homomorphism, then $r(-1)\,r(-1)=r(1)=1$. But $r(-1)^2=-1$.
+
+  *There is not even a continuous choice*
+
+  Suppose that $r$ is continuous and $r(z)^2=z$ for all $z$. Replace $r$ by $-r$ if $r(1)=-1$. Then $r(1)=1$. For $0\le\theta\le\pi$ let $g(\theta)=r(e^{i\theta})^2\,r(e^{2i\theta})^{-1}$. This is a continuous function, and its square is $e^{2i\theta}\,e^{-2i\theta}=1$. So its only possible values are $1$ and $-1$. By [[ana.cont.intermediate]] it does not take both, since it would have to take the value $0$ too. So $g(\pi)=g(0)=1$. But $g(\pi)=r(-1)^2\,r(1)^{-1}=-1$, a contradiction.
+
+  *What is true*
+
+  If a homomorphism $\sigma\colon Q\to G$ lifts each element of a set of generators, it is a section. So one may look only at generators, but then every relation between them has to hold for the lifts too. Here the relation $(-1)^2=1$ holds for neither of the two lifts $i$ and $-i$ of $-1$.
+source:
+  path: docs/proposals/levels/designs/cocycle.yaml
+  original: true
+references: []
+refutes: grp.repairs.false-near
+requires:
+- atom: grp.extensions.section
+  capability: read
+  reason: A choice of square roots is a section of the squaring map.
+- atom: ana.cont.intermediate
+  capability: apply
+  reason: A continuous function on an interval with no values but $1$ and $-1$ is constant.
+parts:
+- id: there-is-not-even-a-continuous-choice
+  title: There is not even a continuous choice
+- id: what-is-true
+  title: What is true
+lean:
+  path: lean/Arche/Lessons/Repairs/FalseNear.lean
+  declaration: Arche.Lessons.Repairs.FalseNear.witness
+  scope: 'The claim is stated as written (`Claim`, groups that carry some topology) and refuted, and also for topological
+    groups and a continuous homomorphism (`TopologicalClaim`). As in the text s halves the angle in (-π, π]: it
+    is continuous and multiplicative on U, and s(x)s(y) = s(xy) holds exactly if the sum of the angles lies in (-π,
+    π], with the opposite sign otherwise. No choice of square roots is a homomorphism (by the value at -1) or continuous
+    (by g(θ) = r(e^{iθ})² r(e^{2iθ})⁻¹ and Mathlib''s intermediate value theorem for its real part). The example
+    s(-1) = i and the closing remarks on generators and relations are the separate lemmas `minus_one`, `generators`,
+    `relations` and `lifts_of_minus_one`.'

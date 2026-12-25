@@ -1,0 +1,70 @@
+id: x.grp.repairs.projection.solution
+kind: solution
+cluster: grp-repairs
+status: draft
+title: The sum of the errors is the repair, up to a factor
+gist: Adding the equation over the last variable shows that the order of the group times the error is removable.
+body: |-
+  *The answer*
+
+  (c) $m=\frac1{|G|}\sum_{h\in G}c(h)$. The kernel of $p+m$ is a complement of $W$ that every element of $G$ maps to itself.
+
+  *The argument*
+
+  *Step 1.* The map $c(g)$ sends $V$ into $W$ and is $0$ on $W$. Since $gW=W$, the map $g\,p\,g^{-1}$ sends $V$ into $W$. For $w\in W$ also $g^{-1}w\in W$, so $g\,p\,g^{-1}w=g\,g^{-1}w=w=p(w)$. This is (a).
+
+  *Step 2.* For all $g,h$ the equation $c(gh)=c(g)+g\,c(h)\,g^{-1}$ holds. The right side is $g\,p\,g^{-1}-p+g\,h\,p\,h^{-1}g^{-1}-g\,p\,g^{-1}=(gh)\,p\,(gh)^{-1}-p$. This is (b).
+
+  *Step 3.* With $m=\frac1{|G|}\sum_hc(h)$ the map $p+m$ commutes with $G$. For fixed $g$ the products $gh$ run through $G$ once. So adding (b) over all $h$ gives $|G|\,m=|G|\,c(g)+|G|\,g\,m\,g^{-1}$. We divide by $|G|$, which is not $0$ in $K$, and get $c(g)=m-g\,m\,g^{-1}$. Hence $g(p+m)g^{-1}=p+c(g)+g\,m\,g^{-1}=p+m$. By Step 1 the map $m$ sends $V$ into $W$ and is $0$ on $W$.
+
+  *Step 4.* The kernel $L$ of $p+m$ is a complement of $W$ with $gL=L$ for all $g$. The map $q=p+m$ has values in $W$ and is the identity on $W$. So every $v$ is the sum of $q(v)\in W$ and $v-q(v)\in L$, and a vector $w\in W\cap L$ is $w=q(w)=0$. If $v\in L$, then $q(gv)=g\,q(v)=0$. So $gL\subseteq L$ for all $g$, and with $g^{-1}$ we get equality. This is (c).
+
+  *Step 5.* In the example there is no such $m$. Here $g^{-1}=g$. A linear map $m$ into $W$ with $m(e_1)=0$ has $m(e_2)=\lambda e_1$. Then $g\,m\,g^{-1}(e_2)=g\,m(e_1+e_2)=g(\lambda e_1)=\lambda e_1$ and $g\,m\,g^{-1}(e_1)=0$, so $g\,m\,g^{-1}=m$. If $p+m$ commuted with $g$, then $c(g)=g\,p\,g^{-1}-p=m-g\,m\,g^{-1}=0$. But $c(g)(e_2)=g\,p(e_1+e_2)-p(e_2)=g(e_1)-0=e_1$. This is (d). The order of $G$ is $2$, which is $0$ in $K$. $\blacksquare$
+source:
+  path: docs/proposals/levels/designs/cocycle.yaml
+  original: true
+references: []
+solves: x.grp.repairs.projection
+requires:
+- atom: grp.extensions.derivation
+  capability: apply
+  reason: It names the equation that is added up.
+relations:
+- relation: same-idea-as
+  target: grp.extensions.maschke.proof-average-a-projection
+  reason: The map $p+m$ is the average of the conjugates of $p$.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The map $c(g)$ sends $V$ into $W$ and is $0$ on $W$.
+  title: Values of the error
+- id: s2
+  output: For all $g,h$ the equation $c(gh)=c(g)+g\,c(h)\,g^{-1}$ holds.
+  title: The equation
+- id: s3
+  output: With $m=\frac1{|G|}\sum_hc(h)$ the map $p+m$ commutes with $G$.
+  title: Adding up
+  after:
+  - s1
+  - s2
+- id: s4
+  output: The kernel $L$ of $p+m$ is a complement of $W$ with $gL=L$ for all $g$.
+  title: The complement
+  after:
+  - s3
+- id: s5
+  output: In the example there is no such $m$.
+  title: Two elements
+  after:
+  - s1
+lean:
+  path: lean/Arche/Lessons/Repairs/Projection.lean
+  declaration: Arche.Lessons.Repairs.Projection.solution
+  scope: All four parts, by the five steps of the prose. In (c) the group is finite and its order is not 0 in the
+    field, V may have any dimension, m is the sum of the errors divided by |G|, and the kernel of p + m is a complement
+    of W that every element of G maps onto itself. Part (d) is for every field with two elements and the group {1,
+    g} of linear automorphisms of K², whose hypotheses are checked too.

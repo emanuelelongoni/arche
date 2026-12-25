@@ -1,0 +1,42 @@
+id: top.built.product-map
+kind: statement
+cluster: top-built
+status: draft
+title: Maps into a product are families of maps
+gist: A map into a product is continuous exactly if its coordinates are, and no other topology on the product has
+  this property.
+body: |-
+  Let $P=\prod_{i\in I}X_i$ be a product of topological spaces with the projections $p_i$.
+
+  (a) The sets $\prod_iU_i$, where each $U_i\subseteq X_i$ is open and $U_i=X_i$ for all but finitely many $i$, form a base of the product topology.
+
+  (b) The projections are continuous. If $W$ is a topological space, a function $f:W\to P$ is continuous if and only if $p_i\circ f$ is continuous for every $i$.
+
+  (c) The product topology is the only topology on the set $P$ for which (b) holds for all spaces $W$ and all functions $f:W\to P$.
+
+  (d) Each projection is an open map.
+
+  (e) A sequence $(x^{(n)})$ in $P$ converges to $x$ if and only if $x_i^{(n)}$ converges to $x_i$ for every $i$.
+
+  (f) If $X_1,\dots,X_n$ are metric spaces with $n\ge1$, then $d(x,y)=\max_kd(x_k,y_k)$ is a metric on $X_1\times\dots\times X_n$ that gives the product topology.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+requires:
+- atom: top.built.product
+  capability: read
+  reason: Know the open sets of a product.
+- atom: top.tube.closed-map
+  capability: read
+  reason: Know what an open map is.
+- atom: top.infinity.tail
+  capability: read
+  reason: Part (e) is about the convergence of sequences.
+relations:
+- relation: generalises
+  target: top.limits.quoted-product
+  reason: There the product has two factors and the test for maps is quoted.
+- relation: same-idea-as
+  target: cat.families.rings-and-spaces
+  reason: There the same fact is said with arrows only.

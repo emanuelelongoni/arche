@@ -1,0 +1,39 @@
+id: top.built.quotient-map
+kind: statement
+cluster: top-built
+status: draft
+title: Maps out of a quotient
+gist: A continuous map out of a glued space is a continuous map out of the old space that does not notice the gluing.
+body: |-
+  (a) Let $X$ be a topological space and $q:X\to S$ a surjective function onto a set. The quotient topology is a topology on $S$. It is the finest topology for which $q$ is continuous.
+
+  Now let $q:X\to Y$ be a quotient map and $Z$ a topological space.
+
+  (b) A function $g:Y\to Z$ is continuous if and only if $g\circ q$ is continuous.
+
+  (c) Let $f:X\to Z$ be continuous, with $f(x)=f(x')$ whenever $q(x)=q(x')$. There is exactly one function $g:Y\to Z$ with $g\circ q=f$, and it is continuous.
+
+  (d) A continuous surjective map that is an open map or a closed map is a quotient map.
+
+  (e) The composite of two quotient maps is a quotient map.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+requires:
+- atom: top.built.quotient
+  capability: read
+  reason: Know quotient maps.
+- atom: top.tube.closed-map
+  capability: read
+  reason: Part (d) is about open maps and closed maps.
+relations:
+- relation: generalises
+  target: top.limits.quoted-quotient
+  reason: The test for maps is quoted there and proved here.
+- relation: same-idea-as
+  target: mod.kernel.quotient
+  reason: A linear map out of a quotient module is a linear map that kills the submodule.
+- relation: same-idea-as
+  target: cat.coequalisers.spaces
+  reason: There the same fact is said with arrows only.

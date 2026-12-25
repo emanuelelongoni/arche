@@ -1,0 +1,39 @@
+id: top.built.false-union-topologies.witness
+kind: witness
+cluster: top-built
+status: draft
+title: One open point for each topology
+gist: An open set of the first and one of the second have a union that belongs to neither.
+body: |-
+  Let $X=\{1,2,3\}$, let $\tau$ have the open sets $\varnothing,\{1\},X$, and let $\tau'$ have the open sets $\varnothing,\{2\},X$. Both are topologies. The sets that are open for one of them are $\varnothing,\{1\},\{2\},X$. The union $\{1,2\}$ of two of these sets is not among them.
+
+  *Where the argument breaks*
+
+  The rules concern sets that are open for one and the same topology. A set of $\tau$ and a set of $\tau'$ are not covered by them.
+
+  *What is true*
+
+  The union generates a topology, here with the open sets $\varnothing,\{1\},\{2\},\{1,2\},X$. The sets that are open for both topologies always form a topology.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+refutes: top.built.false-union-topologies
+requires:
+- atom: top.built.false-union-topologies
+  capability: read
+  reason: Find two small topologies.
+- atom: top.limits.continuity
+  capability: apply
+  reason: Check the rules for open sets.
+parts:
+- id: where-the-argument-breaks
+  title: Where the argument breaks
+- id: what-is-true
+  title: What is true
+lean:
+  path: lean/Arche/Lessons/First/W4Topology/LatticeOfTopologies.lean
+  declaration: Arche.Lessons.First.W4Topology.LatticeOfTopologies.false_union_topologies
+  scope: 'The two topologies on {1, 2, 3} are built, the sets open for one of them are listed, {1, 2} is not among
+    them, and the claim is refuted. Both remarks under "What is true" are proved: the five open sets of the generated
+    topology, and that the sets open for both of any two topologies form a topology.'

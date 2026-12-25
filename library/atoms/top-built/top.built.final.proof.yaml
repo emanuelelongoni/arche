@@ -1,0 +1,51 @@
+id: top.built.final.proof
+kind: proof
+cluster: top-built
+status: draft
+title: The definition is the test
+gist: A set is open if all its inverse images are, and this is what continuity of all composites says.
+body: |-
+  *The argument*
+
+  *Step 1.* The sets $U$ with all $g_j^{-1}(U)$ open form the finest topology for which all $g_j$ are continuous. They form a topology because $g_j^{-1}(\varnothing)=\varnothing$ and $g_j^{-1}(X)=Y_j$, and inverse images respect unions and intersections. All $g_j$ are continuous for it. If all $g_j$ are continuous for some topology, each of its open sets $U$ has open inverse images $g_j^{-1}(U)$, so it is open in the final topology.
+
+  *Step 2.* A function $k:X\to Z$ is continuous if and only if all $k\circ g_j$ are continuous. For an open $V\subseteq Z$ the set $k^{-1}(V)$ is open in the final topology exactly if all $g_j^{-1}(k^{-1}(V))=(k\circ g_j)^{-1}(V)$ are open.
+
+  *Step 3.* A topology $\tau$ on $X$ with the property (b) is the final topology $\sigma$. The identity from $(X,\tau)$ to $(X,\tau)$ is continuous. By (b) for $\tau$ all $g_j$ are continuous for $\tau$, so $\sigma$ contains $\tau$ by Step 1. All $g_j$ are continuous for $\sigma$. So by (b) for $\tau$ the identity from $(X,\tau)$ to $(X,\sigma)$ is continuous, and $\tau$ contains $\sigma$.
+
+  *Step 4.* The quotient topology and the topology of a disjoint union are final. In both cases the definitions say the same, for one surjective function and for the maps $i_j$ into the disjoint union. $\blacksquare$
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+proves: top.built.final
+requires:
+- atom: top.limits.continuity
+  capability: apply
+  reason: Inverse images respect unions and intersections.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The sets $U$ with all $g_j^{-1}(U)$ open form the finest topology for which all $g_j$ are continuous.
+  title: The finest topology
+- id: s2
+  output: A function $k:X\to Z$ is continuous if and only if all $k\circ g_j$ are continuous.
+  title: Maps out
+- id: s3
+  output: A topology $\tau$ on $X$ with the property (b) is the final topology $\sigma$.
+  title: Uniqueness
+  after:
+  - s1
+  - s2
+- id: s4
+  output: The quotient topology and the topology of a disjoint union are final.
+  title: Two cases
+lean:
+  path: lean/Arche/Lessons/First/W4Topology/InitialFinal.lean
+  declaration: Arche.Lessons.First.W4Topology.InitialFinal.final
+  scope: All three parts and the two cases of Step 4, for any index set, in the four steps of the prose; the topology
+    is built from its definition. The test spaces in (b) lie in an arbitrary universe; in (c) the property is assumed
+    only for test spaces in the universe of X. Step 4 says that a surjective map is a quotient map exactly if its
+    target has the final topology, and that Mathlib's topology of a disjoint union is the final one.

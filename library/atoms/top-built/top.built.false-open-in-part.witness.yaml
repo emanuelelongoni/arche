@@ -1,0 +1,38 @@
+id: top.built.false-open-in-part.witness
+kind: witness
+cluster: top-built
+status: draft
+title: An interval seen from inside
+gist: An end point of the part has points outside the part as near as one likes, and the part does not see them.
+body: |-
+  Let $X=\mathbb R$ and $A=[0,2]$. The set $V=[0,1)$ is equal to $(-1,1)\cap A$, so it is open in $A$. It is not open in $\mathbb R$, because every interval around $0$ contains negative numbers.
+
+  *Where the argument breaks*
+
+  There is an open set $U$ of $X$ with $V=U\cap A$. The set $U$ is open in $X$, but $U\cap A$ need not be. It is open if $A$ is open too, and here $A=[0,2]$ is not open in $\mathbb R$.
+
+  *What is true*
+
+  If $A$ is open in $X$, the open sets of $A$ are open in $X$, by [[top.built.subspace-map]] (d).
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+refutes: top.built.false-open-in-part
+requires:
+- atom: top.built.false-open-in-part
+  capability: read
+  reason: Find a part and one of its boundary points.
+- atom: top.built.subspace-map
+  capability: state
+  reason: Know for which parts the claim is true.
+parts:
+- id: where-the-argument-breaks
+  title: Where the argument breaks
+- id: what-is-true
+  title: What is true
+lean:
+  path: lean/Arche/Lessons/First/W4Topology/Subspaces.lean
+  declaration: Arche.Lessons.First.W4Topology.Subspaces.false_open_in_part
+  scope: The set [0,1) = (−1,1) ∩ [0,2], open in [0,2] and not open in ℝ, the refutation of the general claim, the
+    fact that [0,2] is not open in ℝ, and the section "What is true" for every open part of every space.

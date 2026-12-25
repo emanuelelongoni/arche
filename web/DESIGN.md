@@ -13,7 +13,7 @@ What `web/` looks like and why. Written before the code, and corrected where bui
 | `/plan`, `/plan/<tree>` | The whole plan: every subject with its treatises and inquiries, designed or only outlined, the ideas that run through several subjects, and the seven questions. |
 | `/library/<subject>` | What the library has of a subject, in the order of chapters; a page for each chapter. Only ring theory has one. |
 | `/next` | What to do now, for 15, 30 or 60 minutes: what comes back, how to go on, a step deeper or across. Assessments of each subject, and where one is. |
-| `/find` | The whole library by name. The garden holds three subjects so far, and the library many more; this and the next are the ways to the rest. An atom without a title is not found here. |
+| `/find` | The whole library: by name, by another name, by a formula or by a question. The garden holds three subjects so far, and the library many more; this and the next are the ways to the rest. |
 | `/library` | All subjects, each with its families, which are the clusters of the catalogue. |
 | `/family/<cluster>` | One family: its definitions and statements, each after what it needs, then its examples, false claims and exercises, folded. |
 

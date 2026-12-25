@@ -1,16 +1,29 @@
-// Puts the atoms, the plan and the index of the connector into web/.pack, for a server that has no library beside it.
-// See lib/repo.ts, lib/inquiries.ts and lib/mcp/look.ts.
+// Puts the atoms, the plan and the index of the search into web/.pack, for a server that has no library beside it.
+// See lib/repo.ts, lib/inquiries.ts and lib/search.
 import "./hooks.mjs";
-import { writeFileSync } from "node:fs";
+import { rmSync, writeFileSync } from "node:fs";
 import path from "node:path";
 
 const { readPlan } = await import("../lib/plan.ts");
 const { PACK, ROOT, writePack } = await import("../lib/repo.ts");
-const { LOOK, packed } = await import("../lib/mcp/look.ts");
+const { FILES, make, packed } = await import("../lib/search/index.ts");
+const { packMeaning } = await import("../lib/search/pack-meaning.ts");
 
+rmSync(PACK, { recursive: true, force: true });
 const { atoms, bytes } = writePack();
 const plan = JSON.stringify(readPlan(ROOT));
 writeFileSync(path.join(PACK, "plan.json"), plan);
-const look = packed();
-writeFileSync(LOOK, look);
-console.log(`${atoms} atoms packed, ${(bytes / 1e6).toFixed(1)} MB; the plan, ${(plan.length / 1e6).toFixed(1)} MB; the index, ${(look.length / 1e6).toFixed(1)} MB`);
+const index = make();
+let size = 0;
+for (const [part, data] of Object.entries(packed(index))) {
+  writeFileSync(FILES[part], data);
+  size += data.length;
+}
+console.log(`${atoms} atoms packed, ${(bytes / 1e6).toFixed(1)} MB; the plan, ${(plan.length / 1e6).toFixed(1)} MB; the index of ${index.docs.length} pages, ${(size / 1e6).toFixed(1)} MB`);
+try {
+  // Vercel keeps .next/cache from one build to the next, so only new texts are read by the model.
+  const { all, fresh } = await packMeaning(index.docs, path.join(import.meta.dirname, "..", ".next", "cache", "meaning"));
+  console.log(`search by meaning: ${all} texts, ${fresh} of them new or changed`);
+} catch (e) {
+  console.warn(`WARNING: the search will go by words and formulas alone, because the model for meaning could not be had. ${e}`);
+}

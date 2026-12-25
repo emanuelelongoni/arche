@@ -46,3 +46,12 @@ steps:
   title: The number of steps
   after:
   - s1
+lean:
+  path: lean/Arche/Lessons/Next/N13Machines/AddOne.lean
+  declaration: Arche.Lessons.Next.N13Machines.AddOne.solution
+  scope: The table of the prose as a machine with one tape and three states. For every natural number x, 0 included,
+    with n digits and exactly z digits 9 at the end, and the first digit in any cell, the run stops after exactly
+    n+z+2 steps, and then the tape has the digits of x+1, the last one where that of x was, and blanks in all other
+    cells. The proof follows the walk to the blank, the turn and the carrying (an induction over the digits from
+    the last). For 199 the configurations after 3 and 4 steps are given, and the stop after 7 steps with 200. That
+    the digits used are the usual ones (value x, no 0 in front unless x = 0) is the lemma dig_usual.

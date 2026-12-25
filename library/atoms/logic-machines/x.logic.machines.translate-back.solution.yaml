@@ -40,3 +40,11 @@ steps:
   output: There are surjective maps $\nu,\mu:\mathbb N\to\{0,1\}$ with a computable translation $h$ in the one direction
     and none in the other.
   title: Many names for two things
+lean:
+  path: lean/Arche/Lessons/Next/N13Machines/TranslateBack.lean
+  declaration: Arche.Lessons.Next.N13Machines.TranslateBack.solution
+  scope: 'Part (a) for all surjective ν and bijective μ into any type and every computable h with μ(h(n))=ν(n):
+    g(m) is the least n with h(n)=m, found by an unbounded search that ends because ν is surjective and μ injective,
+    and g is computable with ν(g(m))=μ(m). Part (b) as in the prose, with the parity and the characteristic function
+    of K = {e : φ_e(e) is defined}, as maps onto Fin 2; no_way_back proves the same for every undecidable set, with
+    the h of the prose. Computable is Mathlib''s notion.'

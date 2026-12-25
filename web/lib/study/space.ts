@@ -1,5 +1,5 @@
 // Where things written stand. A space turns a point of the screen into a place that lasts: beside a
-// passage of a page, over a canopy of the tree, or at a point of a whiteboard.
+// passage of a page, over the crown, or at a point of a whiteboard.
 
 export interface Matrix {
   x: number;
@@ -104,13 +104,13 @@ export function pageSpace(box: HTMLElement): Space {
   };
 }
 
-/** What the tree must tell for one to write on it. */
+/** What the crown must tell for one to write on it. */
 export interface Garden {
   anchors(): { key: string; quote: string; x: number; y: number }[];
   scale(): number;
   onFrame: (() => void) | null;
 }
-/** The tree: a place is measured from the middle of the nearest canopy, and moves with it. */
+/** The crown: a place is measured from the middle of the nearest inquiry, and moves with it. */
 export function gardenSpace(stage: HTMLElement, garden: () => Garden | undefined): Space {
   return {
     anchorAt(x, y) {

@@ -1,0 +1,26 @@
+id: x.ring.cancel.fermat
+kind: problem
+cluster: ring-cancel
+status: draft
+title: Fermat's little theorem in one line
+gist: Taking powers respects sums in prime characteristic, and every residue is a sum of ones.
+body: |-
+  Let $p$ be a prime.
+
+  (a) Use that $a\mapsto a^p$ respects sums in every commutative ring of characteristic $p$ to show that $k^p=k$ for every $k\in\mathbb Z/p$.
+
+  (b) Let $F$ be a finite field of characteristic $p$. Show that $a\mapsto a^p$ is an isomorphism of rings from $F$ to $F$. For which $a$ is $a^p=a$?
+
+  (c) Find two $2\times2$ matrices $A$ and $B$ over $\mathbb Z/2$ with $(A+B)^2\ne A^2+B^2$. Where does the proof of the formula break?
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+exercises:
+- atom: ring.characteristic.additive-power
+  capability: apply
+- atom: ring.residues.finite-domain
+  capability: apply
+cue: hinted
+difficulty:
+- idea

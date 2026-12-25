@@ -288,6 +288,22 @@ A finite set with a relation that is symmetric and never holds between a point a
    - *Leads to* [Can a graph need many colours without a reason one can see?](#colouring): Graphs without triangles that need as many colours as one likes.
    - *Leads to* [What does the chromatic polynomial count?](#colouring): The number of colourings, as a function of the number of colours, is a polynomial.
    - *For the writer:* Say that a graph is bipartite if two colours suffice, where one colour may stay unused. The theorem of Brooks and the graphs of Mycielski are only named. In the second part of the greedy theorem read: if every independent set has at most $a$ points, then $a\,\chi(G)\ge n$. In the proof on two colours the closed walk of odd length gives an odd cycle by the second step. Say once that a map of graphs is what the atoms call a homomorphism. Problem: x.comb.walks.bad-order. The picture shows the pentagon with the colours 1, 2, 1, 2, 3, mapped to the triangle, with the fibres $\{1,3\}$, $\{2,4\}$ and $\{5\}$ over the corners.
+6. **When do differences come from heights?** **Exists:** `dev.comb.heights.loops.which-sign-is-wrong`. 3 atoms.
+   - *Answer:* Exactly when they add up to zero along every cycle. In a connected graph with $n$ points and $m$ lines it is enough to test $m-n+1$ round trips, one for each line outside a spanning tree, and fewer are never enough if there is more than one value. On a yard paved with stones the round trips about the single stones are enough, and if one stone is missing, a single value remains that no choice of heights removes.
+   - *Opening:* Four flights of stairs run around a tower, and a sign on each says "4 steps up". Every corner can be built, and whoever walks around has climbed 16 steps and is back at the beginning. Which sign is wrong?
+   - *Afterwards the reader can* decide whether given differences come from heights, and find the heights by walking
+   - *Afterwards the reader can* find one wrong sign from round trips that overlap, and say when that is impossible
+   - *Afterwards the reader can* choose the round trips that must be tested with a spanning tree, and say why fewer do not suffice
+   - *Afterwards the reader can* see colourings with two colours, prices and times as heights with values in other groups
+   - *Needs* [When can one get from every point to every other?](#graph-means): Walks, closed walks, and that a function with the same value at neighbours is constant on a connected graph.
+   - *Needs* [How few lines hold everything together?](#graph-means): Spanning trees and the number of their edges.
+   - *Helped by* [How few colours keep neighbours apart?](#graph-means): The theorem on odd cycles is the case of a group with two elements.
+   - *Helped by* [What prevents a system from being solvable?](linear.md#elimination): Heights are the solutions of a system of linear equations, and a bad round trip is a combination that contradicts itself.
+   - *Helped by* [What can one do with points when none of them is zero?](geometry.md#affine): Heights are determined up to the choice of a zero.
+   - *Leads to* [What does a section fail by?](groups.md#cocycle): There a value is given for every pair of elements of a group, and one asks whether it comes from a function of single elements. Again a choice can be improved, and what no choice removes is the answer.
+   - *Leads to* [How does one measure the angle along a path?](topology.md#loops-first): The angle along a path is a sum of small differences, and around a hole it need not return to its beginning.
+   - *Leads to* [Where is surjectivity lost?](topology.md#sheaves): Heights exist near every place and are fixed up to a constant. What the constants do on the way around decides whether they fit together.
+   - *For the writer:* Asked for in issue 1582 as the first reading for the page of the day "right everywhere, wrong as a whole". The problem on mountain huts in the reading on trees proves the first theorem for closed walks and numbers. New here are cycles, any abelian group, the number of tests with its sharpness, and the hole. Values in a group that is not abelian are left to the assignment "Notes that must fit together". Problems: x.comb.heights.rates, x.comb.heights.camps, x.comb.heights.cube.
 
 <a id="graphs-first"></a>
 
@@ -323,7 +339,7 @@ A finite set with a relation that is symmetric and never holds between a point a
 ### When can a graph be drawn without crossings?
 
 1. **What does Euler's formula forbid?** 4 atoms.
-   - *Needs, traced:* [What is the sign?](groups.md#cycles) · [What does a closed curve do to the plane?](topology.md#fixed-hex)
+   - *Needs, traced:* [What is the sign of a permutation?](groups.md#cycles) · [What does a closed curve do to the plane?](topology.md#fixed-hex)
 2. **Which are the only obstacles?** 6 atoms.
    - *Needs, traced:* [What does Euler's formula forbid?](#planar)
 
@@ -401,7 +417,7 @@ Designs, codes, squares.
 2. **Why is every impartial game a heap?** 3 atoms.
    - *Needs, traced:* [Do they come near every place?](numbers.md#spread)
 3. **What does an invariant forbid?** *(tangent)* 3 atoms.
-   - *Needs, traced:* [What is the sign?](groups.md#cycles)
+   - *Needs, traced:* [What is the sign of a permutation?](groups.md#cycles)
 
 <a id="together-c"></a>
 

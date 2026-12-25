@@ -1,0 +1,31 @@
+id: ring.factoring.count
+kind: statement
+cluster: ring-factoring
+status: draft
+title: Count the factors before finding any
+gist: For a polynomial without repeated factors over a finite field the number of irreducible factors is the dimension
+  of a space of solutions of linear equations.
+body: |-
+  Let $F$ be a field with $q$ elements, and let $f\in F[X]$ be a polynomial of degree $n\ge1$ that is not divisible by the square of a polynomial of positive degree. Let $A=F[X]/(f)$, a vector space of dimension $n$ over $F$.
+
+  (a) The map $a\mapsto a^q$ of $A$ is $F$-linear, and the dimension of $B=\{a\in A:a^q=a\}$ is the number of irreducible factors of $f$, counted up to constants.
+
+  (b) Let $h\in F[X]$ be a polynomial whose class lies in $B$. If $f$ has the leading coefficient $1$, then
+  $$f=\prod_{c\in F}\gcd(f,h-c).$$
+  If $1\le\deg h<n$, then no factor on the right is $f$, so $f$ is split.
+
+  For example let $F=\mathbb F_2$. For $f=X^5+X+1$ the space $B$ has the basis $1$, $h=X^4+X^3+X$, and
+  $$\gcd(f,h)=X^3+X^2+1,\qquad\gcd(f,h+1)=X^2+X+1.$$
+  For $f=X^5+X^2+1$ we have $B=\{0,1\}$, and $f$ is irreducible.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: ring.content.criteria
+  capability: read
+  reason: Irreducible polynomials over a field are meant.
+relations:
+- relation: illuminates
+  target: ring.crt.family-product
+  reason: The remainders modulo $f$ form a product of fields.

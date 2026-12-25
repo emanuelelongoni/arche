@@ -185,11 +185,11 @@ Degrees, roots and what a drawing can reach.
 1. **How do degrees multiply?** 7 atoms.
    - *Needs, traced:* [When does a family give every vector exactly one name?](linear.md#basis)
 2. **What does one algebraic number generate?** 5 atoms.
-   - *Needs, traced:* [Do its values determine a polynomial?](rings.md#polynomial-choices) · [How many elements does a basis have?](rings.md#ring-actions)
+   - *Needs, traced:* [Do its values determine a polynomial?](rings.md#polynomial-choices) · [Can X itself be a product?](rings.md#polynomials) · [How many elements does a basis have?](rings.md#ring-actions)
 3. **When are two ways of adding the roots the same?** 10 atoms.
    - *Needs, traced:* [What does one algebraic number generate?](#adjoin) · [Do its values determine a polynomial?](rings.md#polynomial-choices)
 4. **Is there a field where nothing is missing?** 5 atoms.
-   - *Needs, traced:* [What does one algebraic number generate?](#adjoin) · [When are two ways of adding the roots the same?](#adjoin) · [In how many forms does choice appear?](logic.md#choice) · [Do its values determine a polynomial?](rings.md#polynomial-choices) · [When do two polynomials share a root?](rings.md#polynomials) · [What is a prime, and what is only irreducible?](rings.md#unique-factorisation) · [Why are principal ideal domains factorial?](rings.md#unique-factorisation)
+   - *Needs, traced:* [What does one algebraic number generate?](#adjoin) · [When are two ways of adding the roots the same?](#adjoin) · [In how many forms does choice appear?](logic.md#choice) · [Do its values determine a polynomial?](rings.md#polynomial-choices) · [Do two polynomials share a root, if nobody can find the roots?](rings.md#polynomials) · [Can X itself be a product?](rings.md#polynomials) · [Why does one generator for every ideal make factorisation unique?](rings.md#unique-factorisation)
 
 <a id="constructible"></a>
 
@@ -208,7 +208,7 @@ Degrees, roots and what a drawing can reach.
 ### How can an irreducible polynomial have a repeated root?
 
 1. **What does the derivative detect?** 7 atoms.
-   - *Needs, traced:* [What is the characteristic?](rings.md#first-rings) · [How are repeated factors removed?](rings.md#polynomials)
+   - *Needs, traced:* [What does the number one know about addition?](rings.md#first-rings) · [When is the power of a sum the sum of the powers?](rings.md#first-rings) · [Can one see that a factor occurs twice without finding it?](rings.md#polynomials) · [Can X itself be a product?](rings.md#polynomials)
 2. **When is one element enough to generate an extension?** 2 atoms.
 3. **What replaces symmetry when there are no automorphisms?** *(tangent)* 6 atoms.
    - *Needs, traced:* [What does Kähler's differential measure?](rings.md#dimension-ring) · [What can one new element satisfy?](#seen-from-below) · [What does the derivative detect?](#separable) · [When is one element enough to generate an extension?](#separable) · [When are there as many symmetries as the degree?](#symmetric-extension)
@@ -235,9 +235,9 @@ Reversal: small group, large field.
 
 1. **What does the cubic show?** 9 atoms.
 2. **How can the group be found without finding the roots?** 3 atoms.
-   - *Needs, traced:* [What generates the symmetric group?](groups.md#cycles) · [Why do all the cosets of a subgroup have the same size?](groups.md#fibres) · [What is the Frobenius element of a prime?](numbers.md#frobenius) · [Why is nothing lost in either direction?](#galois) · [Why are they all conjugate?](groups.md#sylow) · [When are there as many symmetries as the degree?](#symmetric-extension)
+   - *Needs, traced:* [Which few permutations give all of them?](groups.md#cycles) · [Why do all the cosets of a subgroup have the same size?](groups.md#fibres) · [What is the Frobenius element of a prime?](numbers.md#frobenius) · [Why is nothing lost in either direction?](#galois) · [Why are they all conjugate?](groups.md#sylow) · [When are there as many symmetries as the degree?](#symmetric-extension)
 3. **Which expressions survive when the roots are permuted?** 3 atoms.
-   - *Needs, traced:* [What does the action on cosets forget?](groups.md#coset-actions) · [Which polynomials survive every permutation?](rings.md#invariants) · [When do two polynomials share a root?](rings.md#polynomials) · [What does a small field see in a larger one?](#seen-from-below) · [What remains of the symmetry when the base grows?](#symmetric-extension) · [What is algebraic independence?](#transcendence)
+   - *Needs, traced:* [What does the action on cosets forget?](groups.md#coset-actions) · [Which polynomials survive every permutation?](rings.md#invariants) · [Do two polynomials share a root, if nobody can find the roots?](rings.md#polynomials) · [What does a small field see in a larger one?](#seen-from-below) · [What remains of the symmetry when the base grows?](#symmetric-extension) · [What is algebraic independence?](#transcendence)
 
 <a id="radicals"></a>
 
@@ -246,13 +246,13 @@ Reversal: small group, large field.
 1. **What does a radical step look like in the group?** 5 atoms.
    - *Needs, traced:* [Why is nothing lost in either direction?](#galois) · [Which subgroups are kernels?](groups.md#homs) · [What does an extension look like from inside itself?](#symmetric-extension)
 2. **Why does the fifth degree fail?** 3 atoms.
-   - *Needs, traced:* [Why is no value skipped?](analysis.md#continuity) · [How does one calculate with slopes, and what do they force?](analysis.md#derivative-first) · [Why is nothing lost in either direction?](#galois) · [How small must a primitive group be?](groups.md#primitive) · [What does a radical step look like in the group?](#radicals) · [What do commutators measure?](groups.md#solvable) · [Which groups are built from abelian layers?](groups.md#solvable) · [When are there as many symmetries as the degree?](#symmetric-extension)
+   - *Needs, traced:* [Why is no value skipped?](analysis.md#continuity) · [How does one calculate with slopes, and what do they force?](analysis.md#derivative-first) · [Why is nothing lost in either direction?](#galois) · [What if a prime divides almost all coefficients?](rings.md#polynomials) · [How small must a primitive group be?](groups.md#primitive) · [What does a radical step look like in the group?](#radicals) · [What do commutators measure?](groups.md#solvable) · [Which groups are built from abelian layers?](groups.md#solvable) · [When are there as many symmetries as the degree?](#symmetric-extension)
 3. **Why must cubic equations with real roots pass through complex numbers?** *(tangent)* 4 atoms.
    - *Needs, traced:* [What does the cubic show?](#group-of-equation) · [When are there as many symmetries as the degree?](#symmetric-extension)
 4. **Which equations of prime degree can be solved?** *(tangent)* 2 atoms.
    - *Needs, traced:* [How does turning a word round prove Cauchy's theorem?](groups.md#fixed-points) · [Why is nothing lost in either direction?](#galois) · [How can the group be found without finding the roots?](#group-of-equation) · [What becomes of a conjugacy class that lies in a normal subgroup?](groups.md#orbit-counting) · [Why does the fifth degree fail?](#radicals) · [Which groups are built from abelian layers?](groups.md#solvable)
 5. **What do the roots do when the coefficients go round a loop?** 4 atoms.
-   - *Needs, traced:* [What can be lifted?](topology.md#coverings) · [What does an invertible derivative give?](analysis.md#implicit) · [When do two polynomials share a root?](rings.md#polynomials) · [Why does the fifth degree fail?](#radicals)
+   - *Needs, traced:* [What can be lifted?](topology.md#coverings) · [What does an invertible derivative give?](analysis.md#implicit) · [Can one see that a factor occurs twice without finding it?](rings.md#polynomials) · [Why does the fifth degree fail?](#radicals)
 
 <a id="kummer"></a>
 
@@ -263,7 +263,7 @@ Reversal: small group, large field.
 2. **What can be said about an element of norm one?** 3 atoms.
    - *Needs, traced:* [What does dividing out the kernel leave?](groups.md#homs) · [Why is a topology needed?](#infinite-galois) · [What does an extension look like from inside itself?](#symmetric-extension)
 3. **Which fields are made of roots of unity?** 6 atoms.
-   - *Needs, traced:* [What does the content of a polynomial carry?](rings.md#polynomials)
+   - *Needs, traced:* [Can fractions help to factor an integer polynomial?](rings.md#polynomials)
 
 <a id="inverse-galois"></a>
 
@@ -281,11 +281,11 @@ Where one automorphism generates everything, and what continuity adds.
 ### Which finite fields are there, and how do they sit inside one another?
 
 1. **Why is there one field for every prime power?** 7 atoms.
-   - *Needs, traced:* [How do degrees multiply?](#adjoin) · [What is the characteristic?](rings.md#first-rings) · [What does a finite ring know by counting?](rings.md#first-rings) · [Why does the order of an element divide the order of a finite group?](groups.md#order-of-element)
+   - *Needs, traced:* [How do degrees multiply?](#adjoin) · [What does the number one know about addition?](rings.md#first-rings) · [What does a finite ring know by counting?](rings.md#first-rings) · [Why does the order of an element divide the order of a finite group?](groups.md#order-of-element)
 2. **Which contains which?** 5 atoms.
    - *Needs, traced:* [Why is there one field for every prime power?](#finite-fields)
 3. **What do the orbits of Frobenius count?** 3 atoms.
-   - *Needs, traced:* [What does Möbius undo?](numbers.md#arithmetic-functions) · [Why does unique factorisation pass to polynomials?](rings.md#polynomials) · [When are there as many symmetries as the degree?](#symmetric-extension)
+   - *Needs, traced:* [What does Möbius undo?](numbers.md#arithmetic-functions) · [Why does unique factorisation survive one more variable?](rings.md#polynomials) · [When are there as many symmetries as the degree?](#symmetric-extension)
 4. **Why is a finite division ring commutative?** *(bridge)* 6 atoms.
 
 <a id="infinite-galois"></a>
@@ -313,7 +313,7 @@ Free parameters, orders, valuations.
 2. **What do all algebraically closed fields have in common?** 4 atoms.
    - *Needs, traced:* [Is there a field where nothing is missing?](#adjoin) · [In how many forms does choice appear?](logic.md#choice) · [What is compactness, and what does it build?](logic.md#compactness) · [How are two injections turned into a bijection?](logic.md#sizes) · [What is algebraic independence?](#transcendence) · [Why does a consistent theory have a model?](logic.md#truth)
 3. **Is every field between $k$ and $k(t)$ again a field of rational functions?** 2 atoms.
-   - *Needs, traced:* [What does the content of a polynomial carry?](rings.md#polynomials) · [What does a small field see in a larger one?](#seen-from-below)
+   - *Needs, traced:* [Can fractions help to factor an integer polynomial?](rings.md#polynomials) · [What does a small field see in a larger one?](#seen-from-below)
 4. **What do derivations see?** 2 atoms.
    - *Needs, traced:* [When are two ways of adding the roots the same?](#adjoin) · [In how many ways does a field embed?](#places-for-a-field) · [What does a small field see in a larger one?](#seen-from-below) · [What is algebraic independence?](#transcendence)
 5. **Which integrals have no formula?** *(tangent)* 3 atoms.

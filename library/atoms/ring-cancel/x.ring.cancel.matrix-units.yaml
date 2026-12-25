@@ -1,0 +1,27 @@
+id: x.ring.cancel.matrix-units
+kind: problem
+cluster: ring-cancel
+status: draft
+title: Matrices of every size inside the shift
+gist: The defect of a one-sided inverse can be moved to infinitely many places.
+body: |-
+  Let $R$ be a ring with identity, $ab=1$, $ba\ne1$ and $e=1-ba$. For $i,j\ge0$ put $e_{ij}=b^iea^j$.
+
+  (a) Show that $e_{ij}e_{kl}$ is $e_{il}$ if $j=k$ and $0$ otherwise, and that no $e_{ij}$ is $0$.
+
+  (b) Put $f_n=1-b^na^n$. Show that $f_n=e_{00}+e_{11}+\dots+e_{n-1,n-1}$ and $f_n^2=f_n$ for $n\ge0$.
+
+  (c) Show that the right ideals $f_nR=\{f_nr:r\in R\}$ form an infinite strictly increasing chain. Deduce that in a ring in which every increasing chain of right ideals comes to a stop, $ab=1$ implies $ba=1$.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+exercises:
+- atom: ring.cancel.many-inverses
+  capability: apply
+- atom: ring.cancel.one-shift
+  capability: reconstruct
+cue: hinted
+difficulty:
+- idea
+- coordination

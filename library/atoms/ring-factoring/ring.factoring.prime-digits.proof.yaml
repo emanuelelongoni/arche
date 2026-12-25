@@ -1,0 +1,68 @@
+id: ring.factoring.prime-digits.proof
+kind: proof
+cluster: ring-factoring
+status: draft
+title: The roots stay away from the base
+gist: Every complex root has a distance greater than one from b, so each factor is greater than one at b.
+body: |-
+  *The argument*
+
+  As $r\ge b$, we have $n\ge1$.
+
+  *Step 1.* Let $\alpha$ be a complex root of $f$ with positive real part and $\rho=|\alpha|>1$. Then $\rho(\rho-1)<b-1$. Divide $f(\alpha)=0$ by $\alpha^n$. The real part of $\frac1\alpha$ is positive, so $a_n+\frac{a_{n-1}}\alpha$ has a real part of at least $1$. Hence
+  $$1\le\Bigl|a_n+\frac{a_{n-1}}\alpha\Bigr|=\Bigl|\sum_{k=2}^na_{n-k}\alpha^{-k}\Bigr|<(b-1)\sum_{k=2}^\infty\rho^{-k}=\frac{b-1}{\rho(\rho-1)}.$$
+
+  *Step 2.* Every complex root $\alpha$ of $f$ satisfies $|b-\alpha|>1$. If the real part of $\alpha$ is not positive, the distance from $b$ is at least $b$. Otherwise it is enough to show that $\rho=|\alpha|<b-1$. This is clear for $\rho\le1$. For $\rho\ge b-1$ we would have $\rho(\rho-1)\ge(b-1)(b-2)\ge b-1$, because $b\ge3$. This contradicts the first step.
+
+  *Step 3.* Suppose $f=gh$ in $\mathbb Z[X]$ and neither factor is $\pm1$. If $g$ is constant, it divides $f(b)=r$, so $g=\pm r$, as $g\ne\pm1$. It also divides $a_n$, which is impossible as $0<a_n<b\le r$. The same holds for $h$. So both have positive degree. By [[ana.complex.fundamental-algebra]] and [[ring.poly.remainder]], used repeatedly, $g$ is its leading coefficient, a whole number other than $0$, times the product of the $X-\alpha$ for some of the roots $\alpha$ of $f$. By the second step $|g(b)|>1$, and in the same way $|h(b)|>1$. But $g(b)h(b)=r$ is prime, a contradiction.
+
+  The polynomial $X^3+3$ is irreducible by [[ring.factoring.one-edge]] with the prime $3$. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: ring.factoring.prime-digits
+requires:
+- atom: ana.complex.fundamental-algebra
+  capability: apply
+  reason: Every complex polynomial that is not constant has a root.
+- atom: ring.poly.remainder
+  capability: apply
+  reason: A root splits off a linear factor.
+- atom: ring.factoring.one-edge
+  capability: apply
+  reason: It shows that the polynomial in the last example is irreducible.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Let $\alpha$ be a complex root of $f$ with positive real part and $\rho=|\alpha|>1$.
+  title: Where the roots are
+- id: s2
+  output: Every complex root $\alpha$ of $f$ satisfies $|b-\alpha|>1$.
+  title: Their distance from the base
+  after:
+  - s1
+- id: s3
+  output: Suppose $f=gh$ in $\mathbb Z[X]$ and neither factor is $\pm1$.
+  title: Two factors
+  after:
+  - s2
+hypotheses:
+- hypothesis: $b\ge3$.
+  used_in:
+  - s2
+  note: For $b=2$ the estimate is too weak. The theorem is still true, with a different proof.
+- hypothesis: The coefficients lie between $0$ and $b-1$.
+  used_in:
+  - s1
+  note: $X^2-6X+5$ has the prime value $5$ at $6$ and factors.
+lean:
+  path: lean/Arche/Lessons/Next/N1Factoring/Digits.lean
+  declaration: Arche.Lessons.Next.N1Factoring.Digits.primeDigits
+  scope: 'The theorem for every base b ≥ 3, in the three steps of the prose: the estimate ρ(ρ-1) < b-1 with the
+    geometric series, the distance of every complex root from b, and the values of the factors at b. The digits
+    are a function a on 0, ..., n with the stated bounds and sum. The examples 2027 and X^3+3 with 1003 = 17·59
+    are included; the irreducibility of X^3+3 uses Mathlib''s Eisenstein criterion with the prime 3 in place of
+    ring.factoring.one-edge.'

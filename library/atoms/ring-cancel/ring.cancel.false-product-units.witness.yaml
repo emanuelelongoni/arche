@@ -1,0 +1,29 @@
+id: ring.cancel.false-product-units.witness
+kind: witness
+cluster: ring-cancel
+status: draft
+title: Integrate first
+gist: Differentiation after integration is the identity, and integration after differentiation forgets the constants.
+body: |-
+  In the ring of linear maps of the real polynomials to themselves let $a=D$ be differentiation and $b=J$ integration from $0$. Then $ab=DJ=1$ is a unit. But $ba=JD$ sends the constant polynomial $1$ to $0$, so it is not injective and has no inverse.
+
+  There is no conflict with [[ring.noncomm.unit-one-minus]]. Its proof writes $abu=u-1$, which comes from the $1$ in $(1-ab)u=1$. For real $\lambda\ne0$ one may divide by $\lambda$ and gets that $\lambda-ab$ and $\lambda-ba$ are units together. For $\lambda=0$ this is not possible.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+refutes: ring.cancel.false-product-units
+requires:
+- atom: ring.cancel.eg-calculus
+  capability: apply
+  reason: Use the two maps on polynomials.
+- atom: ring.noncomm.unit-one-minus
+  capability: apply
+  reason: Compare the claim about ab and ba with the true one about 1-ab and 1-ba.
+lean:
+  path: lean/Arche/Lessons/Next/N1Cancel/OneSided.lean
+  declaration: Arche.Lessons.Next.N1Cancel.OneSided.falseProductUnits
+  scope: DJ = 1 is a unit, JD sends the constant 1 to 0, so it is not injective and not a unit, and the general
+    claim is refuted. For real r other than 0, r - ab and r - ba are units together in every real algebra, by dividing
+    by r; the cited theorem on 1 - ab is taken from TauCeti. The comment on where the proof of that theorem uses
+    the 1 is not formalised.

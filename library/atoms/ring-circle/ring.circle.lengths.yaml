@@ -1,0 +1,31 @@
+id: ring.circle.lengths
+kind: statement
+cluster: ring-circle
+status: draft
+title: The number of factors is the degree
+gist: On the circle factorisations are not unique, but the number of factors is, and one can count the factorisations
+  by joining points in pairs.
+body: |-
+  Let $f$ be a real trigonometric polynomial [[ring.circle.ring]] of degree $n\ge1$.
+
+  (a) Every factorisation of $f$ into irreducible factors has exactly $n$ factors.
+
+  (b) Up to order and units, the factorisations of $f$ correspond to the ways of joining the zeros of $f$ on the circle in pairs. Here a multiple zero counts as several points that cannot be told apart.
+
+  (c) If all $2n$ zeros lie on the circle and are different, there are
+  $$1\cdot3\cdot5\cdots(2n-1)$$
+  factorisations. For example $\sin2t$ has $3$ and $\sin3t$ has $15$.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: ring.circle.ring
+  capability: read
+  reason: The ring and the degree are defined there.
+- atom: ring.circle.primes
+  capability: read
+  reason: The irreducible functions are those of degree one.
+- atom: ring.factors.decomposition
+  capability: read
+  reason: Factorisations are compared up to order and associates.

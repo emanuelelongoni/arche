@@ -1,0 +1,122 @@
+# The mathematics that the reading states in its own prose and that no atom holds, with its certificates (R16).
+- id: m1
+  place: '''Two walks and a landscape'', the tent'
+  claim: >
+    f = xy/(x^2 + y^2), f(0,0) = 0: at (r cos t, r sin t), r > 0, the value is cos t sin t = (sin 2t)/2; it is 0 on the
+    axes, 1/2 on y = x, -1/2 on y = -x (outside 0). Both partial derivatives exist at every point of the plane, at (0,0)
+    they are 0; f is not continuous at (0,0); so the statement of the block is false.
+  lean:
+    path: lean/Arche/Developments/FogOnTheMountain/Claim1.lean
+    declaration: Arche.Developments.FogOnTheMountain.Claim1.certificate
+    scope: All parts of the claim, for the height xy/(x^2 + y^2) on the whole plane and every angle, together with the fact
+      that there is no derivative at (0,0). That the height keeps its value on a ray right up to the tent is contained in
+      the formula for every r > 0.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m2
+  place: '''Two walks and a landscape'', the formula'
+  claim: >
+    If f from an open part of the plane to a real normed space is differentiable at (a, b), both partial derivatives exist
+    there and Df(a,b)(h,k) = h p + k q with p, q the partial derivatives.
+  lean:
+    path: lean/Arche/Developments/FogOnTheMountain/Claim2.lean
+    declaration: Arche.Developments.FogOnTheMountain.Claim2.certificate
+    scope: All parts of the claim, for values in any real normed space. The derivative at a point of an open set does not
+      depend on the values outside the set, so the map is taken on the whole plane.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m3
+  place: Exercise 'Two edges, two errors'
+  claim: >
+    Both partial derivatives exist on the open set U of the plane and are continuous at (a, b): for every e > 0 and all
+    small h, k the two edge estimates of the text hold with e|k| and e|h|, and f is differentiable at (a, b) with derivative
+    (h, k) -> h p + k q. Values in any real normed space.
+  lean:
+    path: lean/Arche/Developments/FogOnTheMountain/Claim3.lean
+    declaration: Arche.Developments.FogOnTheMountain.Claim3.certificate
+    scope: All parts of the claim, for every open set U of the plane and values in any real normed space, by the two edges
+      of the text. Included are that the two edges lie in U for small h and k, and the bound e(|h| + |k|) for the sum of
+      the two errors.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m4
+  place: '''Along the edges'', the tent again'
+  claim: >
+    For the function of the tent the partial derivative in x at (0, y), y != 0, is 1/y; so it is not bounded near (0,0)
+    and not continuous there.
+  lean:
+    path: lean/Arche/Developments/FogOnTheMountain/Claim4.lean
+    declaration: Arche.Developments.FogOnTheMountain.Claim4.certificate
+    scope: All parts of the claim, with the difference quotient y/(t^2 + y^2) of the text. The partial derivative in x is
+      taken as a function on the whole plane; it passes every bound in every disc around (0,0), and it is not continuous
+      there. The partial derivative in y is not part of the claim.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m5
+  place: Margin note on the sine
+  claim: >
+    x^2 sin(1/x) with the value 0 at 0 has a slope everywhere, 0 at 0 and 2x sin(1/x) - cos(1/x) elsewhere, and this has
+    no limit at 0.
+  lean:
+    path: lean/Arche/Developments/FogOnTheMountain/Claim5.lean
+    declaration: Arche.Developments.FogOnTheMountain.Claim5.certificate
+    scope: All parts of the claim, together with the conclusion that the slope is not continuous at 0. That there is no
+      limit is proved along two sequences of points on which the slope is -1 and 1.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m6
+  place: Problem 'How much may one forget?'
+  claim: >
+    If the partial derivative in y exists on U and is continuous at (a, b), and the one in x exists at (a, b), then f is
+    differentiable at (a, b). In R^n: it is enough that all partial derivatives except one exist near a and are continuous
+    at a, and that the last one exists at a.
+  lean:
+    path: lean/Arche/Developments/FogOnTheMountain/Claim6.lean
+    declaration: Arche.Developments.FogOnTheMountain.Claim6.certificate
+    scope: 'All parts of the claim, for values in any real normed space, with the formula for the derivative. In R^n any
+      one of the n coordinates may be the exceptional one, and the way begins with its edge. Part 3 of the problem is included:
+      for the tent both partial derivatives exist everywhere and there is no continuity and no derivative at (0,0).'
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m7
+  place: Problem 'Linear on every line through 0'
+  claim: >
+    f : V -> W with f(tx) = t f(x) for all real t: the slope at 0 along v is f(v); f is differentiable at 0 if and only
+    if it is linear and bounded. x^3/(x^2 + y^2) with 0 at 0 has the partial derivatives 1 and 0 at 0, is continuous there
+    and not differentiable there.
+  lean:
+    path: lean/Arche/Developments/FogOnTheMountain/Claim7.lean
+    declaration: Arche.Developments.FogOnTheMountain.Claim7.certificate
+    scope: All parts of the claim, for all real normed spaces V and W, of infinite dimension too. Differentiable means with
+      a bounded linear map as derivative, as in the definition of the library. For the example the bound |f(x, y)| <= |x|
+      and the failure of additivity at (1,0) and (0,1) are included.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer

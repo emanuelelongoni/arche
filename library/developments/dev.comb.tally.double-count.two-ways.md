@@ -47,6 +47,8 @@ The difficult part is not the theorem. It is to see a table where nobody has dra
 
 :::note
 *If you know groups.* Let a finite group act on a finite set. The rows are the elements of the group, the columns the points of the set, and a mark says that the element leaves the point where it is. To read this table in both directions is the first step in [counting orbits](/read/dev.grp.actions.burnside.counting-orbits).
+
+Take all permutations of $n \ge 1$ points. Each column has $(n-1)!$ marks, so there are $n!$ marks for $n!$ permutations. *On average a permutation leaves exactly one point where it is.* In the same way one finds [how many cycles it has on average](/read/dev.grp.permutations.average-number-of-cycles.hundred-boxes).
 :::
 
 ## When one knows only bounds

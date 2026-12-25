@@ -43,7 +43,7 @@ Six beads lie on a ring, numbered $0$ to $5$. Turn the ring by two places. Which
 Each bead must have the colour of the bead two places before it. If one goes on from bead to bead in this way, one comes back after three steps. So beads $0$, $2$, $4$ must have one colour, and beads $1$, $3$, $5$ must have one colour. With $k$ colours there are $k^2$ such colourings.
 :::
 
-A permutation divides the points into *cycles*. A point that does not move is a cycle by itself. Let $c(g)$ be the number of cycles of $g$ on $X$, all of them counted.
+A permutation divides the points into [*cycles*](/read/dev.grp.permutations.cycle-decomposition.eight-shuffles). A point that does not move is a cycle by itself. Let $c(g)$ be the number of cycles of $g$ on $X$, all of them counted.
 
 :::atom grp.actions.colouring-count | One colour for each cycle
 Let a finite group $G$ act on a finite set $X$, and let there be $k$ colours.

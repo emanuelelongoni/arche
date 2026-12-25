@@ -1,0 +1,52 @@
+id: grp.solvable.hall-existence.comparison
+kind: comparison
+cluster: solvable
+status: draft
+title: Six cases, or one layer at a time
+gist: The two older proofs divide an induction into cases, and the third passes from a quotient to the group in one
+  way.
+body: |-
+  *What each proof does*
+
+  [[grp.solvable.hall-existence.proof-minimal-normal-subgroup-and-schur-zassenhaus]] and [[grp.solvable.hall-existence.proof-minimal-normal-subgroup-and-frattini-argument]] use induction on the order of $G$ and divide it: the prime of the normal subgroup lies in $\pi$ or not, the preimage $L$ is smaller than $G$ or not, and existence and conjugacy are treated separately.
+
+  [[grp.solvable.hall-existence.proof-climb-a-chief-series]] has the same ingredients in another order. It first treats one layer, $M$ with a $\pi$-group above it. It then uses this inside $L$, whether $L$ is smaller than $G$ or not. The order of $L$ plays no part, so these cases disappear. What is left of the first distinction is one line in the first step.
+
+  In the older proofs only one situation is hard, and in all of them it is the same: an abelian normal $p$-subgroup $M$ with $p\notin\pi$ and a $\pi$-group above it. The first proof and the third quote the theorem of Schur and Zassenhaus here. The second avoids it. It uses Sylow's theorems, for the existence together with the Frattini argument, and Hall's theorem for smaller groups. So its hard case, together with the induction, proves the theorem of Schur and Zassenhaus for a normal $p$-subgroup $M$ of a solvable group with an index prime to $p$. It does not use that $M$ is abelian.
+
+  *How far it reaches*
+
+  The climb needs of a layer only that the first step holds for it. If each layer is a $\pi$-group or has an order without prime factors in $\pi$, existence still follows, from the general theorem of Schur and Zassenhaus. Groups with such layers are called *$\pi$-separable*. Conjugacy is clear for a layer that is a $\pi$-group. For a layer $M$ whose order has no prime factor in $\pi$, the known proof uses in addition that $M$ or the $\pi$-group $L/M$ above it is solvable. Their orders are coprime, so one of them is odd, and by the theorem of Feit and Thompson that groups of odd order are solvable this is always true.
+
+  *Where it stops*
+
+  A chief factor that is not abelian, and whose order has prime factors in $\pi$ and others outside, cannot be climbed in this way. For $\pi=\{3,5\}$ and $\pi=\{2,5\}$ the group $A_5$ is such a layer, and it has no subgroup with $15$ or $20$ elements. For $\pi=\{2,3\}$ it is such a layer too, and there $A_4$ is a Hall subgroup, but the climb does not find it. Which simple groups have which Hall subgroups has to be studied group by group in the list of simple groups.
+source:
+  path: docs/proposals/illuminating-proofs/records/2026-12-25-queue-two.md
+  original: true
+references: []
+compares:
+- grp.solvable.hall-existence.proof-minimal-normal-subgroup-and-schur-zassenhaus
+- grp.solvable.hall-existence.proof-minimal-normal-subgroup-and-frattini-argument
+- grp.solvable.hall-existence.proof-climb-a-chief-series
+parts:
+- id: what-each-proof-does
+  title: What each proof does
+- id: reach
+  title: How far it reaches
+- id: stops
+  title: Where it stops
+requires:
+- atom: grp.solvable.hall-existence.proof-minimal-normal-subgroup-and-schur-zassenhaus
+  capability: read
+  reason: The first of the two older proofs.
+- atom: grp.solvable.hall-existence.proof-minimal-normal-subgroup-and-frattini-argument
+  capability: read
+  reason: The second of the two older proofs.
+- atom: grp.solvable.hall-existence.proof-climb-a-chief-series
+  capability: read
+  reason: The proof that climbs a chief series.
+relations:
+- relation: uses
+  target: grp.solvable.false-hall-subgroups-exist-in-every-group
+  reason: The group with 60 elements shows where the climb stops.

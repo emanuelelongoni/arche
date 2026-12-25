@@ -131,88 +131,36 @@ treatises:
                 why: The centre is held as a witness; the lamplighter group, which two readings on groups from afar need,
                   is not.
       - id: cocycle
-        question: What does a choice of representatives leave behind when it is not a homomorphism?
+      - id: higher-cohomology
+        question: What comes after fixed elements, homomorphic sections and classes of extensions?
         readings:
-          - id: what-section-fail-by
-            question: What does a section fail by?
+          - id: what-short-sequence-give
+            question: What does a short sequence of modules give?
             role: spine
             atoms:
-              - grp.extensions.factor-set
-              - grp.extensions.free-quotient-splits
-              - grp.extensions.equivalence-is-isomorphism
-              - grp.extensions.split-iff-class-zero
-              - grp.extensions.fixed-space-dimension
-              - grp.extensions.cyclic-extension-lift-and-norm-formulas
-              - grp.sections.action
-              - grp.sections.change
-              - grp.sections.cocycle
-              - grp.sections.sign
-            nearby:
-              - grp.carry.change
-              - grp.extensions.count-classes-on-a-middle-group
-              - grp.extensions.group-from-cocycle
-              - grp.extensions.outer-action
-              - grp.extensions.split-iff-complement
-              - grp.extensions.twisted-classes
-          - id: when-may-better-choice-made
-            question: When may a better choice be made?
-            role: spine
-            atoms:
-              - grp.extensions.commuting-maps-common-eigenvector
-              - grp.extensions.finite-derived-finitely-generated
-              - grp.extensions.complements-and-h1
-              - grp.extensions.h1-of-cyclic
-              - grp.products.crossed-homomorphisms-parametrise-complements
-            nearby:
-              - grp.extensions.first-cohomology-from-derivations
-          - id: why-coprime-orders-always-split
-            question: Why do coprime orders always split?
-            role: spine
-            atoms:
-              - grp.extensions.schur-zassenhaus-abelian-kernel
-              - grp.extensions.normalised-cochains-compute-second-cohomology
-              - grp.solvable.schur-zassenhaus
-              - grp.solvable.schur-zassenhaus-abelian-case
-              - grp.solvable.schur-zassenhaus-conjugacy
-              - grp.cohomology.order
-            nearby:
-              - grp.extensions.order-kills-cohomology
-              - grp.solvable.complement-of-normal-hall-subgroup-by-order
-          - id: what-group-law-cohomology-add
-            question: What does the group law of cohomology add up?
-            role: spine
-            atoms:
-              - grp.cohomology.long-sequence
               - grp.cohomology.complex
-              - grp.cohomology.corestriction
-              - grp.cohomology.shapiro
+              - grp.cohomology.long-sequence
               - grp.cohomology.cyclic
-              - grp.extensions.h2-of-cyclic
-              - grp.extensions.normal-two-complement-for-cyclic-sylow
-          - id: which-groups-cover-given-group
-            question: Which groups cover a given group centrally?
+          - id: what-subgroup-know
+            question: What does a subgroup know about the cohomology of the group?
             role: spine
             atoms:
-              - grp.extensions.central-coprime-is-direct
-              - grp.extensions.central-extensions-of-c2-by-v4
-              - grp.extensions.central-extensions-of-cyclic
-              - grp.extensions.c2-by-v4-quadratic-forms-classify-central-extensions
+              - grp.cohomology.shapiro
+              - grp.cohomology.corestriction
+              - grp.cohomology.order
+      - id: centre-commutators
+        question: How far do the centre and the commutators determine each other?
+        readings:
+          - id: when-few-commutators
+            question: When does a large centre leave few commutators?
+            role: spine
+            atoms:
               - grp.extensions.schur-centre-finite-index
               - grp.extensions.schur-finite-derived-order-and-exponent
-              - grp.extensions.split-central-is-direct
-              - grp.cohomology.multiplier
+              - grp.extensions.finite-derived-finitely-generated
             nearby:
-              - grp.extensions.commutator-pairing
               - grp.extensions.commutator-power-shortens
               - grp.extensions.derived-exponent-divides-index
-              - grp.extensions.retraction-gives-direct-product
-            missing:
-              - kind: statement
-                what: Universal central extensions exist exactly for perfect groups, and the kernel is the Schur multiplier
-                why: The last reading stops at examples without it.
-              - kind: statement
-                what: The formula of Hopf for the second homology of a group given by a presentation
-                why: Joins extensions to presentations; the bridge is drawn in the atlas and nothing carries it.
   - id: apart
     title: Taking apart
     about: Series, their factors, and what the factors do and do not decide.
@@ -1130,81 +1078,6 @@ treatises:
     about: Cycles, signs, blocks, and the groups that move points as they like.
     inquiries:
       - id: cycles
-        question: What does the shape of a permutation decide?
-        readings:
-          - id: how-permutation-cut-into-cycles
-            question: How is a permutation cut into cycles?
-            role: spine
-            atoms:
-              - grp.permutations.cycle-decomposition
-              - grp.permutations.cycle-of-a-point-has-uniform-length
-              - grp.permutations.cycle-power-length-and-count
-              - grp.permutations.orbits-of-a-permutation
-              - grp.permutations.order-from-cycle-type
-              - grp.permutations.power-of-a-cycle
-              - grp.permutations.disjoint-permutations-commutation
-              - grp.permutations.disjoint-permutations-commute
-              - grp.permutations.squares-in-sn
-            nearby:
-              - grp.permutations.conjugate-to-coprime-powers
-              - grp.permutations.cycle-type-of-a-translation
-              - grp.permutations.embeds-in-alternating-and-linear-groups
-          - id: when-two-permutations-conjugate
-            question: When are two permutations conjugate?
-            role: spine
-            atoms:
-              - grp.permutations.conjugacy-is-cycle-type
-              - grp.permutations.conjugation-relabels
-              - grp.permutations.count-by-cycle-type
-              - grp.permutations.centraliser-order-from-cycle-type
-              - grp.permutations.centraliser-of-permutation
-              - grp.permutations.centraliser-distinct-cycle-lengths
-              - grp.permutations.centraliser-of-n-cycle
-              - grp.permutations.number-of-classes-of-sn
-          - id: what-sign
-            question: What is the sign?
-            role: spine
-            atoms:
-              - grp.permutations.sign
-              - grp.permutations.sign-formulas
-              - grp.permutations.sign-is-unique
-              - grp.permutations.sign-of-a-cycle
-              - grp.permutations.alternating-group
-              - grp.permutations.an-has-no-subgroup-of-index-two
-              - grp.permutations.adjacent-length-is-inversions
-              - grp.permutations.minimal-transposition-length
-              - grp.permutations.cycle-transposition-formulas
-              - grp.permutations.transposition-merges-or-splits
-              - grp.permutations.cycle-as-transpositions
-              - grp.permutations.standard-transpositions-generate-sn
-            nearby:
-              - grp.permutations.a4-not-simple
-              - grp.permutations.alternating-exact-transitivity
-              - grp.permutations.alternating-moves-large-subsets
-              - grp.permutations.commutators-in-sn
-              - grp.permutations.finite-group-embeds-in-alternating-of-double-degree
-              - grp.permutations.homomorphic-images-of-sn
-              - grp.permutations.parity-reduces-to-the-identity
-              - grp.permutations.sign-on-a-finite-set
-              - grp.permutations.splitting-by-centraliser
-              - grp.permutations.subgroup-half-even
-          - id: what-generates-symmetric-group
-            question: What generates the symmetric group?
-            role: spine
-            atoms:
-              - grp.permutations.generators-of-sn
-              - grp.permutations.transposition-and-n-cycle
-              - grp.permutations.transposition-graph
-              - grp.permutations.two-standard-generators-for-sn
-              - grp.permutations.smaller-generating-sets-of-an
-              - grp.permutations.an-generated-by-3-cycles
-          - id: how-many-cycles-has-permutation
-            question: How many cycles has a permutation on average?
-            role: spine
-            atoms:
-              - grp.permutations.average-number-of-cycles
-              - grp.permutations.involution-recurrence
-              - prob.finite.fixed-points
       - id: alternating
         question: Why is the alternating group simple?
         readings:

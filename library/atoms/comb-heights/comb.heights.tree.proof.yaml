@@ -1,0 +1,89 @@
+id: comb.heights.tree.proof
+kind: proof
+cluster: comb-heights
+status: draft
+title: Make the tree flat
+gist: Subtract heights that are right on a spanning tree, and only the edges outside the tree still say something.
+body: |-
+  *The idea*
+
+  On a tree nothing can go wrong. So choose heights that are right on the tree, and subtract their differences. Now everything is $0$ on the tree. What remains stands on the $r$ other edges, and each $C_i$ reads off one of them.
+
+  *The argument*
+
+  *Step 1.* For all differences $d$ on $G$ there are heights $h$ with $d(x,y)=h(y)-h(x)$ for every edge $xy$ of $T$. The tree $T$ has no cycle, so the condition on cycles in [[comb.heights.loops]] holds for $d$ on $T$.
+
+  *Step 2.* The differences $d$ come from heights if and only if the sums along $C_1,\ldots,C_r$ are $0$. If $d$ comes from heights, all sums along closed walks are $0$. For the converse take $h$ from the first step, and let $d'(x,y)=d(x,y)-(h(y)-h(x))$. Then $d'$ is $0$ on all edges of $T$, and along closed walks $d$ and $d'$ have the same sums. The sum of $d'$ along $C_i$ is $d'(x_i,y_i)$. So if all these sums are $0$, then $d'=0$, and $d$ comes from the heights $h$.
+
+  *Step 3.* For all $c_1,\ldots,c_r$ there are differences with the sum $c_i$ along $C_i$, and two with the same sums differ by something that comes from heights. Let $d$ be $0$ on the edges of $T$, and let $d(x_i,y_i)=c_i$ and $d(y_i,x_i)=-c_i$. For the second claim apply the second step to $d'-d$, which has the sums $0$.
+
+  *Step 4.* For every closed walk $W$ there are integers $N_1,\ldots,N_r$ such that all differences $d$ that are $0$ on $T$, with $d(x_i,y_i)=c_i$, have the sum $N_1c_1+\cdots+N_rc_r$ along $W$. Let $N_i$ say how often $W$ goes from $x_i$ to $y_i$ along this edge, minus how often it goes from $y_i$ to $x_i$.
+
+  *Step 5.* If $A\ne\{0\}$ and closed walks $W_1,\ldots,W_k$ with $k<r$ are given, then some differences have the sum $0$ along all of them and do not come from heights. By the fourth step it is enough to find $c_1,\ldots,c_r$ in $A$, not all $0$, that satisfy $k$ equations $N_{j1}c_1+\cdots+N_{jr}c_r=0$ with integers $N_{ji}$. The differences that are $0$ on $T$ and have these values on the other edges then have the sum $c_i$ along $C_i$, so by the second step they do not come from heights.
+
+  Take $a\ne0$ in $A$. If no multiple $za$ with an integer $z\ne0$ is $0$, solve the equations with rational numbers. There are more unknowns than equations, so by the first step of [[lin.exchange.steinitz.proof-by-equations]] there is a solution that is not zero. Multiply it by a common denominator, and it consists of integers $z_1,\ldots,z_r$. Let $c_i=z_ia$. If some multiple of $a$ is $0$, let $N>1$ be the least positive integer with $Na=0$, let $p$ be a prime divisor of $N$, and $b=\frac Npa$. Then $b\ne0$ and $pb=0$. Solve the equations in the field with $p$ elements. Again there is a solution that is not zero. Let $z_i$ be integers that represent it, and $c_i=z_ib$. Then all equations hold, and $c_i\ne0$ whenever $p$ does not divide $z_i$. $\blacksquare$
+source:
+  path: docs/proposals/levels/designs/graph-means.yaml
+  original: true
+references: []
+proves: comb.heights.tree
+requires:
+- atom: comb.heights.loops
+  capability: apply
+  reason: It gives heights on the tree, which has no cycle, and sums $0$ along closed walks for whatever comes from
+    heights.
+- atom: comb.graphs.tree
+  capability: apply
+  reason: The spanning tree has $n-1$ edges, so $m-n+1$ are left.
+- atom: lin.exchange.steinitz.proof-by-equations
+  capability: apply
+  reason: Its first step finds a solution that is not zero if there are more unknowns than homogeneous equations
+    over a field.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: For all differences $d$ on $G$ there are heights $h$ with $d(x,y)=h(y)-h(x)$ for every edge $xy$ of $T$.
+  title: Heights on the tree
+- id: s2
+  output: The differences $d$ come from heights if and only if the sums along $C_1,\ldots,C_r$ are $0$.
+  title: The tests decide
+  after:
+  - s1
+- id: s3
+  output: For all $c_1,\ldots,c_r$ there are differences with the sum $c_i$ along $C_i$, and two with the same sums
+    differ by something that comes from heights.
+  title: Every value occurs
+  after:
+  - s2
+- id: s4
+  output: For every closed walk $W$ there are integers $N_1,\ldots,N_r$ such that all differences $d$ that are $0$
+    on $T$, with $d(x_i,y_i)=c_i$, have the sum $N_1c_1+\cdots+N_rc_r$ along $W$.
+  title: What any closed walk sees
+- id: s5
+  output: If $A\ne\{0\}$ and closed walks $W_1,\ldots,W_k$ with $k<r$ are given, then some differences have the
+    sum $0$ along all of them and do not come from heights.
+  title: Fewer tests are not enough
+  after:
+  - s2
+  - s4
+hypotheses:
+- hypothesis: $G$ is connected and has at least one vertex.
+  used_in:
+  - s1
+  note: Otherwise there is no spanning tree.
+- hypothesis: $A$ is not $\{0\}$ (for the last part).
+  used_in:
+  - s5
+lean:
+  path: lean/Arche/Lessons/Heights/Tree.lean
+  declaration: Arche.Lessons.Heights.Tree.tree
+  scope: The number m-n+1 of edges outside a spanning tree T of a finite graph G and the parts (a), (b), (c), for
+    every numbering of these edges and every abelian group, by the five steps of the prose, with the case of an
+    element without torsion (rational numbers, common denominator) and the case of an element of prime order (field
+    with p elements). That G is connected follows from the existence of T; that every connected G has a spanning
+    tree is taken from Mathlib, and that a tree has n-1 edges too. That a numbering exists is the separate theorem
+    numbering.

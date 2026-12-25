@@ -1,0 +1,87 @@
+id: grp.foundations.laws-of-exponents.proof-same-start-same-step
+kind: proof
+cluster: foundations
+status: draft
+title: Two maps with the same start and the same step
+gist: Both sides of laws 1, 3 and 4 are maps on the integers that start at the same element and take the same step,
+  so they agree everywhere.
+body: |-
+  *The idea*
+
+  Fix everything in law 1, 3 or 4 except one exponent $n$. Both sides become maps from $\mathbb Z$ to $G$. They agree at $n=0$, and going from $n$ to $n+1$ does the same to both. Then they are equal. Nothing has to be said about signs, because a step can also be taken back.
+
+  *The argument*
+
+  *Step 1.* Let $c\in G$, and let $f,g:\mathbb Z\to G$ satisfy $f(0)=g(0)$, $f(n+1)=f(n)c$ and $g(n+1)=g(n)c$ for all $n\in\mathbb Z$. Then $f=g$. Let $M$ be the set of all $n$ with $f(n)=g(n)$. It contains $0$. If $f(n)=g(n)$, then $f(n+1)=g(n+1)$. If $f(n+1)=g(n+1)$, then $f(n)c=g(n)c$, and cancelling $c$ gives $f(n)=g(n)$. So $M$ contains with a number also the next one and the one before, and $M=\mathbb Z$.
+
+  *Step 2.* For every $a\in G$ and $n\in\mathbb Z$ we have $a^na=a^{n+1}$. For $n\ge0$ this is the definition of the powers. For $n=-k$ with $k\ge1$ we have $a^{-k}=(a^{-1})^k=(a^{-1})^{k-1}a^{-1}$, so $a^{-k}a=(a^{-1})^{k-1}=a^{-(k-1)}$. This is the only place where the definition of negative powers is needed.
+
+  *Step 3.* Law 1 holds. Fix $m$. The maps $n\mapsto a^ma^n$ and $n\mapsto a^{m+n}$ both have the value $a^m$ at $0$. By the second step both are multiplied by $a$ on the right when $n$ grows by $1$.
+
+  *Step 4.* Law 2 holds. By law 1 $a^na^{-n}=a^0=e$.
+
+  *Step 5.* Law 3 holds. Fix $m$. The maps $n\mapsto(a^m)^n$ and $n\mapsto a^{mn}$ have the value $e$ at $0$. The first is multiplied by $a^m$ in each step, by the second step for the element $a^m$. The second is multiplied by $a^m$ too, since $a^{m(n+1)}=a^{mn}a^m$ by law 1.
+
+  *Step 6.* Law 4 holds. Let $ab=ba$. First, $ab^n=b^na$ for all $n$: both sides are $a$ for $n=0$, and both are multiplied by $b$ in each step, since $b^nab=b^nba=b^{n+1}a$. Now $(ab)^n$ and $a^nb^n$ are $e$ for $n=0$. The first is multiplied by $ab$ in each step, and so is the second, since $a^nb^n\cdot ab=a^na\,b^nb=a^{n+1}b^{n+1}$. $\blacksquare$
+source:
+  path: docs/proposals/illuminating-proofs/records/2026-12-25-queue-two.md
+  original: true
+references: []
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+proves: grp.foundations.laws-of-exponents
+steps:
+- id: s1
+  title: Same start, same step
+  output: Two maps on $\mathbb Z$ with the same value at $0$ and the same step are equal.
+- id: s2
+  title: The step of a power
+  output: $a^na=a^{n+1}$ for all integers $n$.
+- id: s3
+  title: Law 1
+  output: $a^ma^n=a^{m+n}$.
+  after:
+  - s1
+  - s2
+- id: s4
+  title: Law 2
+  output: $(a^n)^{-1}=a^{-n}$.
+  after:
+  - s3
+- id: s5
+  title: Law 3
+  output: $(a^m)^n=a^{mn}$.
+  after:
+  - s1
+  - s2
+  - s3
+- id: s6
+  title: Law 4
+  output: $(ab)^n=a^nb^n$.
+  after:
+  - s1
+  - s2
+hypotheses:
+- hypothesis: $G$ is a group.
+  used_in:
+  - s1
+  - s2
+  note: The step can be taken back because every element can be cancelled.
+- hypothesis: $ab=ba$ in law 4
+  used_in:
+  - s6
+requires:
+- atom: grp.foundations.integer-powers
+  capability: apply
+  reason: The definition of the powers with integer exponents.
+lean:
+  path: lean/Arche/Lessons/Foundations/SameStartSameStep.lean
+  declaration: Arche.Lessons.Foundations.SameStartSameStep.lawsOfExponents
+  scope: 'The full statement for every group: the four laws for all integers, that any two powers of one element
+    commute, and two permutations of three objects for which law 4 fails with n = 2. The route of the prose: sameMap
+    is the principle of the first step, step is the second, and the laws follow from them. The powers are Mathlib''s;
+    negative proves that they agree with the definition of the library, where a negative power is a power of the
+    inverse. Mathlib''s laws for integer exponents are not used.'

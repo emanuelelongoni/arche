@@ -1,0 +1,52 @@
+id: x.ring.euclid.forty-three.solution
+kind: solution
+cluster: ring-circle
+status: draft
+title: Only two and three could be smallest
+gist: A smallest nonunit would leave only the remainders zero and plus or minus one, and it would have to divide
+  numbers whose norms are 11 or 13.
+body: |-
+  *The argument*
+
+  *Step 1.* For $z=a+b\eta$ let $N(z)=|z|^2=a^2+ab+11b^2$. The only units are $\pm1$, and no element has the norm $2$ or $3$. We have $4N(z)=(2a+b)^2+43b^2$, so $N(z)\ge11$ if $b\ne0$, and $N(z)=a^2$ if $b=0$. The norm is multiplicative with positive whole values for $z\ne0$, so a unit has the norm $1$.
+
+  *Step 2.* Suppose that $\delta$ makes division possible, and let $z$ have the least value $\delta(z)$ among the elements that are neither $0$ nor units. Then for every $c\in R$ one of $c$, $c-1$, $c+1$ is a multiple of $z$. Divide $c$ by $z$. The remainder is $0$ or has a smaller size than $z$, and in this case it is a unit, that is, $1$ or $-1$. Such a $z$ exists, since for example $2$ is neither $0$ nor a unit.
+
+  *Step 3.* There is no such $z$. For $c=2$ we see that $z$ divides $2$, $1$ or $3$. It is not a unit, so it divides $2$ or $3$, and its norm divides $4$ or $9$. It is not $1$, $2$ or $3$, so it is $4$ or $9$. For $c=\eta$ we see that $z$ divides $\eta$, $\eta-1$ or $\eta+1$. These have the norms $11$, $11$ and $13$, and neither $4$ nor $9$ divides one of them. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+solves: x.ring.euclid.forty-three
+requires:
+- atom: ring.euclid.nineteen-obstruction
+  capability: compare
+  reason: The same test with two dividends.
+- atom: ring.euclid.side-minimum
+  capability: compare
+  reason: Why the smallest nonunit leaves only units and zero as remainders.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: For $z=a+b\eta$ let $N(z)=|z|^2=a^2+ab+11b^2$.
+  title: The norm
+- id: s2
+  output: Suppose that $\delta$ makes division possible, and let $z$ have the least value $\delta(z)$ among the
+    elements that are neither $0$ nor units.
+  title: Remainders of a smallest nonunit
+  after:
+  - s1
+- id: s3
+  output: There is no such $z$.
+  title: Two dividends
+  after:
+  - s2
+lean:
+  path: lean/Arche/Lessons/Next/N1Circle/Quadratic.lean
+  declaration: Arche.Lessons.Next.N1Circle.Quadratic.forty_three
+  scope: 'The problem as stated, for every function from the nonzero elements to the natural numbers, with the three
+    steps of the prose: units and small norms, an element of least size among those that are neither 0 nor units,
+    and the norms 4, 9 against 11, 11, 13. R is given by the coordinates a, b, with its inclusion in the complex
+    numbers, where N is the square of the absolute value.'

@@ -1,0 +1,54 @@
+id: x.ring.circle.one-way.solution
+kind: solution
+cluster: ring-circle
+status: draft
+title: At most one zero may stand apart
+gist: Two pairs with different ends can be exchanged, and this is possible unless all zeros on the circle but one
+  are equal.
+body: |-
+  *Answer*
+
+  (a) There are two: $\sin t\cdot\sin t$ and $(1-\cos t)(1+\cos t)$.
+
+  (b) Exactly those for which all zeros on the circle, counted with multiplicity, are at one point, or all but one. This includes the functions of degree at least $1$ with no zeros on the circle.
+
+  *The argument*
+
+  *Step 1.* The function $\sin^2t$ has the zeros $0,0,\pi,\pi$, and they can be paired in two ways. Either both pairs are $\{0,\pi\}$, which gives $\sin t\cdot\sin t$. Or they are $\{0,0\}$ and $\{\pi,\pi\}$, which gives $1-\cos t$ and $1+\cos t$. By [[ring.circle.lengths]] these are all factorisations.
+
+  *Step 2.* If it is not true that all zeros on the circle except at most one are equal, there are two factorisations. Let $p$ be a zero on the circle of the greatest order, and suppose that at least two zeros on the circle, $q$ and $r$, are different from $p$. If they can only be chosen equal, $q=r$, then $p$ has at least the order $2$, too. The pairs $\{p,p\},\{q,q\}$ and the pairs $\{p,q\},\{p,q\}$ use the same zeros. Now let $q\ne r$. If $p$ has at least the order $2$, compare $\{p,p\},\{q,r\}$ with $\{p,q\},\{p,r\}$. If $p$ has the order $1$, then all zeros on the circle are different, and as their number is even, there is a fourth one, $s$. Compare $\{p,q\},\{r,s\}$ with $\{p,r\},\{q,s\}$. In all cases join the remaining zeros in the same way on both sides. This gives two different pairings.
+
+  *Step 3.* If all zeros on the circle except at most one are equal to $p$, there is one factorisation. If there is an exception $q$, it must be joined with $p$, and all other pairs are $\{p,p\}$. If there is none, all pairs are $\{p,p\}$. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+solves: x.ring.circle.one-way
+requires:
+- atom: ring.circle.lengths
+  capability: apply
+  reason: Count the pairings of the zeros on the circle.
+parts:
+- id: answer
+  title: Answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The function $\sin^2t$ has the zeros $0,0,\pi,\pi$, and they can be paired in two ways.
+  title: The square of the sine
+- id: s2
+  output: If it is not true that all zeros on the circle except at most one are equal, there are two factorisations.
+  title: Two pairings
+  after:
+  - s1
+- id: s3
+  output: If all zeros on the circle except at most one are equal to $p$, there is one factorisation.
+  title: One pairing
+lean:
+  path: lean/Arche/Lessons/Next/N1Circle/Lengths.lean
+  declaration: Arche.Lessons.Next.N1Circle.Lengths.one_way
+  scope: 'Both parts: the set of factorisations of sin^2 t consists of exactly the two named, which are different,
+    and f ≠ 0 has exactly one factorisation if and only if for some p at most one zero on the circle, with multiplicity,
+    differs from p. The cases {p,p,q,q}, {p,p,q,r}, {p,q,r,s} of Step 2 are those of the prose (file Pairings.lean).
+    Functions without zeros on the circle, units included, are stated separately.'

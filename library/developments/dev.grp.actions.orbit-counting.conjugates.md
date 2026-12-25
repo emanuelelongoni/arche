@@ -62,7 +62,7 @@ Let $G$ act on itself by $g \cdot y = gyg^{-1}$. This is an action, since $g(hyh
 
 If $G$ is finite, the size of the class times the size of the centraliser is $|G|$. So each of the two numbers gives the other.
 
-Here is how one uses this. In $S_n$, the group of all permutations of $1, \ldots, n$, the conjugate $g\,(a\ b \ldots)\,g^{-1}$ of a cycle is the cycle $(g(a)\ g(b) \ldots)$: one replaces each entry by its image under $g$. And the conjugate of a product is the product of the conjugates. So conjugate permutations have cycles of the same lengths. Conversely, if two permutations have cycles of the same lengths, write the cycles of the one under those of the other, together with the points that stay, and let $g$ carry each entry to the one below it. So two permutations are conjugate in $S_n$ exactly when their cycles have the same lengths.
+Here is how one uses this. In $S_n$, the group of all permutations of $1, \ldots, n$, the conjugate $g\,(a\ b \ldots)\,g^{-1}$ of a cycle is the cycle $(g(a)\ g(b) \ldots)$: one replaces each entry by its image under $g$. And the conjugate of a product is the product of the conjugates. So conjugate permutations have cycles of the same lengths. Conversely, if two permutations have cycles of the same lengths, write the cycles of the one under those of the other, together with the points that stay, and let $g$ carry each entry to the one below it. So two permutations are [conjugate in $S_n$](/read/dev.grp.permutations.conjugacy-is-cycle-type.other-names) exactly when their cycles have the same lengths.
 
 :::pause
 How many elements of $S_4$ commute with $(1\,2)(3\,4)$?

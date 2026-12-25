@@ -158,3 +158,38 @@ readings:
     note: >-
       Say that a graph is bipartite if two colours suffice, where one colour may stay unused. The theorem of Brooks and the graphs of Mycielski are only named. In the second part of the greedy theorem read: if every independent set has at most $a$ points, then $a\,\chi(G)\ge n$. In the proof on two colours the closed walk of odd length gives an odd cycle by the second step. Say once that a map of graphs is what the atoms call a homomorphism. Problem: x.comb.walks.bad-order. The picture shows the pentagon with the colours 1, 2, 1, 2, 3, mapped to the triangle, with
       the fibres $\{1,3\}$, $\{2,4\}$ and $\{5\}$ over the corners.
+
+  - id: when-differences-come-from-heights
+    question: When do differences come from heights?
+    role: spine
+    exists: dev.comb.heights.loops.which-sign-is-wrong
+    answer: >-
+      Exactly when they add up to zero along every cycle. In a connected graph with $n$ points and $m$ lines it is enough to test $m-n+1$ round trips, one for each line outside a spanning tree, and fewer are never enough if there is
+      more than one value. On a yard paved with stones the round trips about the single stones are enough, and if one stone is missing, a single value remains that no choice of heights removes.
+    opening: >-
+      Four flights of stairs run around a tower, and a sign on each says "4 steps up". Every corner can be built, and whoever walks around has climbed 16 steps and is back at the beginning. Which sign is wrong?
+    able:
+      - decide whether given differences come from heights, and find the heights by walking
+      - find one wrong sign from round trips that overlap, and say when that is impossible
+      - choose the round trips that must be tested with a spanning tree, and say why fewer do not suffice
+      - see colourings with two colours, prices and times as heights with values in other groups
+    needs:
+      graph-means/when-can-one-go: Walks, closed walks, and that a function with the same value at neighbours is constant on a connected graph.
+      graph-means/what-holds-together: Spanning trees and the number of their edges.
+    helps:
+      graph-means/how-few-colours: The theorem on odd cycles is the case of a group with two elements.
+      elimination/no-solution: Heights are the solutions of a system of linear equations, and a bad round trip is a combination that contradicts itself.
+      affine/averages-need-no-origin: Heights are determined up to the choice of a zero.
+    atoms: [comb.heights.loops, comb.heights.tree, comb.heights.paving]
+    shows:
+      terms: [comb.heights.differences]
+      proofs: [comb.heights.loops.proof, comb.heights.tree.proof, comb.heights.paving.proof]
+      refutes: [comb.heights.false-near]
+      examples: [comb.heights.false-near.witness, comb.heights.eg-misprint]
+    leads:
+      cocycle/what-section-fail-by: There a value is given for every pair of elements of a group, and one asks whether it comes from a function of single elements. Again a choice can be improved, and what no choice removes is the answer.
+      loops-first/how-one-measure-angle-along: The angle along a path is a sum of small differences, and around a hole it need not return to its beginning.
+      sheaves/where-surjectivity-lost: Heights exist near every place and are fixed up to a constant. What the constants do on the way around decides whether they fit together.
+    note: >-
+      Asked for in issue 1582 as the first reading for the page of the day "right everywhere, wrong as a whole". The problem on mountain huts in the reading on trees proves the first theorem for closed walks and numbers. New here are cycles, any abelian group, the number of tests with its sharpness, and the hole.
+      Values in a group that is not abelian are left to the assignment "Notes that must fit together". Problems: x.comb.heights.rates, x.comb.heights.camps, x.comb.heights.cube.

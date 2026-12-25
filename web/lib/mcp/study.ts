@@ -7,7 +7,7 @@ import { beliefOf, choose, due, type Said } from "../study/next";
 import type { Paper } from "../study/store";
 import { SITE } from "./tell";
 
-const NOTHING: Said = { v: 1, from: null, lacks: [], began: null, ended: null, says: {}, later: {}, goal: null, set: {} };
+const NOTHING: Said = { v: 1, from: null, far: null, focus: [], scope: null, lacks: [], began: null, ended: null, says: {}, later: {}, goal: null, way: null, grounds: [], set: {} };
 const day = (at: number) => new Date(at).toISOString().slice(0, 10);
 const cut = (s: string, n: number) => (s.length > n ? `${s.slice(0, n)}…` : s);
 

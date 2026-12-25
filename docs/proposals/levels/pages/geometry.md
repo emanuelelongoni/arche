@@ -327,7 +327,7 @@ Curvature, seen from outside and from inside.
 3. **What are its motions?** 4 atoms.
    - *Needs, traced:* [Why does an operator satisfy its own polynomial?](linear.md#annihilate) · [Which maps of the sphere are these?](#circles) · [What does the hyperbolic plane look like from inside?](#hyperbolic)
 4. **Which triangles tile which surface?** *(tangent)* 6 atoms.
-   - *Needs, traced:* [What generates the symmetric group?](groups.md#cycles) · [What does not change when a surface is bent?](#inside-surface) · [What is the largest group that obeys given relations?](groups.md#presentations)
+   - *Needs, traced:* [Which few permutations give all of them?](groups.md#cycles) · [What does not change when a surface is bent?](#inside-surface) · [What is the largest group that obeys given relations?](groups.md#presentations)
 
 ## Convexity
 
@@ -414,7 +414,7 @@ Lines shrink to segments, and flats become convex sets, of which there are very 
 1. **Is equal area enough?** 2 atoms.
    - *Needs, traced:* [What is a face?](#polytopes)
 2. **When does a frame stand still?** 4 atoms.
-   - *Needs, traced:* [Which values determine a polynomial?](rings.md#polynomials) · [How does the rank show without any choice?](linear.md#rank) · [Why is the row rank the column rank?](linear.md#rank)
+   - *Needs, traced:* [How does one check a factorisation in many variables without multiplying out?](rings.md#polynomials) · [How does the rank show without any choice?](linear.md#rank) · [Why is the row rank the column rank?](linear.md#rank)
 3. **Can a closed surface move?** 3 atoms.
    - *Needs, traced:* [When does a frame stand still?](#cut-and-paste) · [Why does the count not depend on the cutting?](topology.md#euler) · [What does an invertible derivative give?](analysis.md#implicit) · [What is a face?](#polytopes) · [Which counts are possible?](#polytopes)
 
@@ -459,7 +459,7 @@ Shapes given by polynomials.
    - *Needs, traced:* [What does one equation do?](rings.md#dimension-ring) · [Which primes lie over a given one?](rings.md#integral) · [Why are maximal ideals points?](rings.md#nullstellensatz) · [What is a variety?](#varieties-dict)
 3. **What space do all the lines form?** 2 atoms.
 4. **Why are there twenty-seven lines?** 4 atoms.
-   - *Needs, traced:* [How does one count a meeting point?](#bezout) · [When do two polynomials share a root?](rings.md#polynomials)
+   - *Needs, traced:* [How does one count a meeting point?](#bezout) · [Do two polynomials share a root, if nobody can find the roots?](rings.md#polynomials)
 5. **Which classical curves and surfaces should one know?** *(tangent)* 4 atoms.
    - *Needs, traced:* [Which curves can be drawn by a formula?](#cubic-group) · [How does the group act on lines?](groups.md#gl) · [How is a form made diagonal?](linear.md#quadratic) · [What is a variety?](#varieties-dict)
 
@@ -483,14 +483,14 @@ Shapes given by polynomials.
    - *Needs, traced:* [What does a circle know about its inside?](analysis.md#holomorphic)
    - Joins: [Which functions repeat in two directions?](analysis.md#elliptic-functions)
 3. **Which curves can be drawn by a formula?** *(tangent)* 3 atoms.
-   - *Needs, traced:* [What does a small field see in a larger one?](fields.md#seen-from-below) · [Is every field between $k$ and $k(t)$ again a field of rational functions?](fields.md#transcendence)
+   - *Needs, traced:* [Can fractions help to factor an integer polynomial?](rings.md#polynomials) · [What does a small field see in a larger one?](fields.md#seen-from-below) · [Is every field between $k$ and $k(t)$ again a field of rational functions?](fields.md#transcendence)
 
 <a id="riemann-surfaces"></a>
 
 ### How many functions have only the poles one allows?
 
 1. **What does one complex coordinate force on a surface?** 4 atoms.
-   - *Needs, traced:* [How rigid is such a function?](analysis.md#holomorphic) · [What does an invertible derivative give?](analysis.md#implicit) · [Why does unique factorisation pass to polynomials?](rings.md#polynomials) · [What happens near a hole?](analysis.md#residues)
+   - *Needs, traced:* [How rigid is such a function?](analysis.md#holomorphic) · [What does an invertible derivative give?](analysis.md#implicit) · [Why does unique factorisation survive one more variable?](rings.md#polynomials) · [What happens near a hole?](analysis.md#residues)
 2. **What does counting branch points give?** 5 atoms.
    - *Needs, traced:* [How do coverings match subgroups?](topology.md#coverings) · [What can be lifted?](topology.md#coverings) · [What does one complex coordinate force on a surface?](#riemann-surfaces)
 3. **What corrects the first count of functions with given poles?** 3 atoms.
@@ -503,7 +503,7 @@ Shapes given by polynomials.
 ### What is gained by treating every ring as a space of functions?
 
 1. **What is an affine scheme?** 6 atoms.
-   - *Needs, traced:* [What is a sheaf?](topology.md#sheaves)
+   - *Needs, traced:* [Which properties can be checked near each point?](topology.md#sheaves)
 2. **What is a scheme known by?** 4 atoms.
    - *Needs, traced:* [What is an affine scheme?](#schemes)
 3. **What replaces Hausdorff and compact?** 2 atoms.

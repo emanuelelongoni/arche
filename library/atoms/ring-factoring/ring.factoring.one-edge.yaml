@@ -1,0 +1,32 @@
+id: ring.factoring.one-edge
+kind: statement
+cluster: ring-factoring
+status: draft
+title: One straight edge without a whole point
+gist: If all valuations lie on or above the line from the first to the last, and this line meets no whole point
+  in between, the polynomial does not factor.
+body: |-
+  Let $K$ be a field with a valuation $v:K\to\mathbb Z\cup\{\infty\}$, and let $f=\sum_{i=0}^na_iX^i\in K[X]$ with $n\ge1$ and $a_0,a_n\ne0$. Put $m=v(a_0)-v(a_n)$. Suppose that $m$ and $n$ have no common divisor greater than $1$, and that
+  $$v(a_i)\ge v(a_n)+\frac{m(n-i)}n\qquad(0\le i\le n).$$
+  Then $f$ is irreducible in $K[X]$.
+
+  (a) If $p$ is a prime, $p\nmid a_n$, $p\mid a_i$ for $i<n$ and $p^2\nmid a_0$ for whole numbers $a_i$, then $f$ is irreducible in $\mathbb Q[X]$. This is Eisenstein's criterion.
+
+  (b) If $c\ne0$ in $K$ and $v(c)$ is prime to $n$, then $X^n+c$ is irreducible in $K[X]$. For example $X^n+4$ is irreducible in $\mathbb Q[X]$ for all odd $n$.
+
+  (c) Let $k$ be a field and $m,n\ge1$. The polynomial $X^n-Y^m$ is irreducible in $k[X,Y]$ if and only if $m$ and $n$ have no common divisor greater than $1$.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: ring.factoring.weights
+  capability: read
+  reason: Valuations with whole values and weights are explained there.
+relations:
+- relation: illuminates
+  target: ring.reduction.element
+  reason: For whole numbers and a prime, Eisenstein's criterion is the case of a line that descends by one.
+- relation: illuminates
+  target: nt.padic-analysis.newton-polygon
+  reason: Over a larger field in which the polynomial splits, one edge means that all roots have the same size.

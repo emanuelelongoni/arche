@@ -1,0 +1,201 @@
+owner: dev.lin.tensors.maps.in-and-out
+piles:
+- name: measure
+  title: Through one number
+  show: 2
+  place: before "Lead the output back"
+  note: '*How much gets through?* Let $f$ be linear and $w$ a fixed vector. In the map $v \mapsto f(v)w$ everything passes
+    through one number, and in a sum of $r$ such maps through $r$ numbers. What must one know about $v$ to say where it
+    goes?'
+  items:
+  - id: dev.lin.tensors.maps.in-and-out/matrix-of-one-product
+    marks: {purpose: maps-as-tensors, capability: apply, about: [lin.multilinear.tensor-basis], needs: [], world: matrices,
+      load: 1}
+    form: numbers
+    question: Let $f$ be the linear function on $\mathbb{R}^2$ with $f(x, y) = 2x - y$, and let $w = (1, 3)$ in $\mathbb{R}^2$.
+      Find the second row $(a, b)$ of the matrix of the linear map that sends $v$ to $f(v)w$.
+    rows:
+    - $a$
+    - $b$
+    answer:
+    - 6
+    - -3
+    explanation: The first basis vector goes to $2w = (2, 6)$ and the second to $-w = (-1, -3)$. These are the columns.
+      So the second row is $6, -3$. It is $3$ times the row $2, -1$ of $f$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/LedBack.lean
+      declaration: Arche.Drills.Items.LedBack.matrix_of_one_product
+      scope: For f(x, y) = 2x - y and w = (1, 3) the second row of the matrix of v ↦ f(v)w is 6, -3. It is proved too that
+        the columns are (2, 6) and (-1, -3), the images of the two basis vectors, and that the second row is 3 times the
+        row 2, -1 of f.
+  - id: dev.lin.tensors.maps.in-and-out/which-are-finite-sums
+    marks: {purpose: maps-as-tensors, capability: explain, about: [lin.multilinear.tensor-basis], needs: [], world: polynomials,
+      load: 2, belief: Every linear map is a finite sum of such maps.}
+    form: choice
+    many: true
+    question: Let $V$ be the space of all real polynomials. Which of these linear maps $T$ from $V$ to $V$ can be written
+      as a finite sum $T(q) = f_1(q)w_1 + \dots + f_r(q)w_r$, with linear functions $f_k$ from $V$ to $\mathbb{R}$ and polynomials
+      $w_k$?
+    options:
+    - $T(q) = q(0) + q(1)\,x$
+    - $T(q) = q^\prime$, the derivative
+    - $T(q) = \left(\int_0^1 q(t)\,dt\right)x^2$
+    - $T(q) = q(-x)$
+    - $T(q) =$ the part of $q$ of degree at most $2$
+    answer:
+    - 0
+    - 2
+    - 4
+    explanation: These are the maps with an image of finite dimension. The first has the form $f_1(q) \cdot 1 + f_2(q) \cdot
+      x$ with $f_1(q) = q(0)$ and $f_2(q) = q(1)$. The third is one number times $x^2$. For the last, the numbers $q(0)$,
+      $q^\prime(0)$ and $q^{\prime\prime}(0)$ are enough. Every polynomial is a derivative, and every polynomial is $q(-x)$
+      for some $q$. So the images of the other two are the whole space.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/LedBack.lean
+      declaration: Arche.Drills.Items.LedBack.which_are_finite_sums
+      scope: On the space of all real polynomials every linear map given by the formula of the first, the third or the last
+        option is a finite sum of the form in the question, and the derivative and q ↦ q(-x) are not; all five maps exist.
+        It is proved too that over every field the finite sums are exactly the linear maps with an image of finite dimension,
+        that the derivative and q ↦ q(-x) reach every polynomial, and that q(0), q'(0) and q''(0) give the part of degree
+        at most 2.
+- name: trace
+  title: No matrix needed
+  show: 3
+  place: before "One argument after the other"
+  note: '*Let each function act on its own vector.* If an operator is given as a sum of terms, a number that depends linearly
+    on $v$ times a fixed vector, you can find its trace without a matrix. Otherwise choose a basis in which the diagonal
+    is easy to see.'
+  items:
+  - id: dev.lin.tensors.maps.in-and-out/three-traces
+    marks: {purpose: trace-from-functionals, capability: apply, about: [lin.bilinear.trace], needs: [], world: polynomials,
+      load: 1}
+    form: numbers
+    question: Let $V$ be the space of the real polynomials of degree at most $3$. Find the trace of each of these operators
+      on $V$.
+    rows:
+    - $q \mapsto q(2)\,x$
+    - $q \mapsto x\,q^\prime$
+    - $q \mapsto q(0) + q(1)\,x^2$
+    answer:
+    - 2
+    - 6
+    - 2
+    explanation: The first measures $q$ at $2$ and multiplies the polynomial $x$ by the result, so its trace is the value
+      of $x$ at $2$. The second sends $x^k$ to $k\,x^k$, so the diagonal is $0, 1, 2, 3$. The third is a sum of two terms.
+      The first contributes the value of $1$ at $0$, and the second the value of $x^2$ at $1$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/LedBack.lean
+      declaration: Arche.Drills.Items.LedBack.three_traces
+      scope: On the space of the real polynomials of degree at most 3 the three operators exist and have the traces 2, 6
+        and 2. It is proved too that the trace of v ↦ f(v)w is f(w) on every real space of finite dimension, with the values
+        used in the explanation, and that the second operator sends x^k to k x^k for k = 0, 1, 2, 3.
+  - id: dev.lin.tensors.maps.in-and-out/which-orders-may-change
+    marks: {purpose: trace-of-products, capability: explain, about: [lin.bilinear.trace], needs: [], world: matrices, load: 2,
+      belief: The factors under a trace may be put into any order.}
+    form: choice
+    many: true
+    question: Let $S$ be any real matrix with $2$ rows and $5$ columns, and $T$ any real matrix with $5$ rows and $2$ columns.
+      Let $A, B, C$ be any real matrices with $5$ rows and $5$ columns. Which of these equations always hold?
+    options:
+    - $\operatorname{tr}(ST) = \operatorname{tr}(TS)$
+    - $\det(ST) = \det(TS)$
+    - $\operatorname{tr}(STST) = \operatorname{tr}(TSTS)$
+    - $\operatorname{tr}(ABC) = \operatorname{tr}(CAB)$
+    - $\operatorname{tr}(ABC) = \operatorname{tr}(BAC)$
+    answer:
+    - 0
+    - 2
+    - 3
+    explanation: 'In the first both sides are the sum of all products $s_{ij}t_{ji}$. The third is the same rule for $STS$
+      and $T$. The fourth is the rule for $AB$ and $C$. The second fails: $TS$ has at most the rank $2$, so its determinant
+      is $0$, but $ST$ can be the identity matrix of size two. In the last, two neighbours have changed places. For $A =
+      E_{12}$, $B = E_{21}$ and $C = E_{11}$, where $E_{ij}$ has a single $1$ in row $i$ and column $j$, the traces are
+      $1$ and $0$.'
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/LedBack.lean
+      declaration: Arche.Drills.Items.LedBack.which_orders_may_change
+      scope: For all real matrices of the given sizes the first, the third and the fourth equation hold, and the second
+        and the last do not always hold. It is proved too that TS always has rank at most 2 and determinant 0, that ST can
+        be the identity matrix, and that the matrices of the explanation give the traces 1 and 0.
+  - id: dev.lin.tensors.maps.in-and-out/trace-of-a-projection
+    marks: {purpose: trace-of-a-projection, capability: apply, about: [lin.bilinear.trace], needs: [], world: matrices,
+      load: 1}
+    form: numbers
+    question: A real matrix $P$ with $7$ rows and $7$ columns satisfies $P^2 = P$. The sum of its diagonal entries is $3$.
+      Find the dimension of the image of $P$, and the dimension of its kernel.
+    rows:
+    - the image
+    - the kernel
+    answer:
+    - 3
+    - 4
+    explanation: For $P^2 = P$ the trace is the dimension of the image, so this is $3$. The dimensions of the image and
+      of the kernel add up to $7$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/LedBack.lean
+      declaration: Arche.Drills.Items.LedBack.trace_of_a_projection
+      scope: For every real matrix P with 7 rows and 7 columns, P² = P and the diagonal sum 3 the image has the dimension
+        3 and the kernel the dimension 4, and such a matrix exists. It is proved too that for every real square matrix with
+        P² = P the trace is the dimension of the image, and that the two dimensions add up to 7 for every real 7 by 7 matrix.
+- name: one-by-one
+  title: One argument at a time
+  show: 2
+  place: before "The trace from one rule"
+  note: '*Fill in one argument, and see what is left.* A bilinear map with its first argument filled in is a linear map
+    of the second. If the spaces have finite dimension, count how many numbers describe each object.'
+  items:
+  - id: dev.lin.tensors.maps.in-and-out/vector-for-a-measurement
+    marks: {purpose: bilinear-forms-as-maps, capability: apply, about: [lin.bilinear.curry], needs: [], world: plane, load: 1}
+    form: numbers
+    question: For $u = (a, b)$ and $v = (x, y)$ in $\mathbb{R}^2$ let $\beta(u, v) = 2ax + ay + bx + by$. For which $u =
+      (a, b)$ is $\beta(u, v) = x$ for all $v = (x, y)$?
+    rows:
+    - $a$
+    - $b$
+    answer:
+    - 1
+    - -1
+    explanation: With $u$ filled in, $\beta(u, v) = (2a + b)x + (a + b)y$. This is $x$ for all $v$ exactly if $2a + b =
+      1$ and $a + b = 0$. So $a = 1$ and $b = -1$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/LedBack.lean
+      declaration: Arche.Drills.Items.LedBack.vector_for_a_measurement
+      scope: For real a and b the equation β(u, v) = x holds for all v = (x, y) exactly if a = 1 and b = -1. The rewritten
+        form of β and the two equations 2a + b = 1 and a + b = 0 of the explanation are proved too.
+  - id: dev.lin.tensors.maps.in-and-out/which-have-dimension-24
+    marks: {purpose: two-arguments-one-by-one, capability: explain, about: [lin.bilinear.curry], needs: [], world: dimension,
+      load: 2, belief: Linear maps on the space of pairs are the same as bilinear maps.}
+    form: choice
+    many: true
+    question: Let $U$, $V$ and $W$ be real vector spaces of dimension $2$, $3$ and $4$. Let $\operatorname{Hom}(X, Y)$ be
+      the space of all linear maps from $X$ to $Y$. Which of these spaces have the dimension $24$?
+    options:
+    - the bilinear maps $U \times V \to W$
+    - $\operatorname{Hom}(U \times V, W)$, the linear maps on the space of all pairs $(u, v)$
+    - $\operatorname{Hom}(U, \operatorname{Hom}(V, W))$
+    - the space of all pairs of a linear map $U \to V$ and a vector in $W$
+    - $\operatorname{Hom}(U, V \otimes W)$
+    answer:
+    - 0
+    - 2
+    - 4
+    explanation: A bilinear map is known from its values on the $2 \cdot 3$ pairs of basis vectors, and these may be chosen
+      freely. Each has $4$ coordinates. This gives $24$. If one fills in the first argument, a bilinear map becomes an element
+      of the third space, and back. So this has the dimension $24$ too. In the last we have $2 \cdot (3 \cdot 4)$ again.
+      A linear map on the space of pairs $(u, v)$, which has dimension $2 + 3$, is known from its values on $5$ basis vectors,
+      and these may be chosen freely, so the second has the dimension $5 \cdot 4 = 20$. The fourth has dimension $6 + 4
+      = 10$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/LedBack.lean
+      declaration: Arche.Drills.Items.LedBack.which_have_dimension_24
+      scope: For all real vector spaces U, V, W of the dimensions 2, 3, 4 the five spaces have the dimensions 24, 20, 24,
+        10 and 24. It is proved too that the first and the third are isomorphic by filling in the first argument, that the
+        values of a bilinear map on the pairs of basis vectors may be chosen freely and decide the map, and that the space
+        of pairs (u, v) has dimension 5.

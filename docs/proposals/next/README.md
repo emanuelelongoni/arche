@@ -1,30 +1,47 @@
 # What next: finding the edge of what a reader knows, and building on it
 
-Proposal and first version, 24 December 2026, by Opus 5.6. It can be tried at `/next`. The content of the questions is in [library/placement](../../../library/placement/README.md).
+Proposal and first version, 24 December 2026, by Opus 5.6; all subjects, sessions, checks and new reviews since 25 December. What it rests on, with measurements, is in [evidence.md](evidence.md). It can be tried at `/next`. The content of the questions is in [library/placement](../../../library/placement/README.md).
 
 The owner asked for the part of Math Academy they like, a proactive recommendation of what to do, "paired with a robust assessment system that finds the edge of my knowledge and builds up (while giving me the freedom to read everything)".
 
 ## What it does
 
-1. **Two questions about yourself.** How far have you come with groups, and which of permutations, remainders and matrices do you know? No later question uses what you lack.
-2. **At most 16 questions.** Each is chosen because its answer would say most about where your edge is: the readings you do not have although you have everything they need. *Not sure* is an answer. Nothing is said about right and wrong until the end; then all answers are there with explanations.
-3. **Up to four kinds of step, each with its reason.**
-   - *Go on*: the next reading, and two others behind a fold. If you name something you want to reach, such as Sylow's theorems, they lie on the way there.
-   - *Go deeper*: a question about something you have. Does the converse hold, what if a hypothesis goes?
-   - *Look across*: the same idea in another subject, such as rings, order or linear algebra.
-   - *Keep*: the questions that come back.
-4. **Questions that come back** after about 3, 10, 30, 90 and 240 days, for what you had. After a miss, the next day.
-5. **A picture of the plant**, with what you seem to have, what is proposed and what comes later. You can correct every leaf, and every page opens at any time.
+1. **What you say about yourself.** For each of twelve subjects: how far have you come, and do you want to study it now? Also which of permutations, remainders, matrices and the like you know. No later question uses what you lack.
+2. **An assessment**, of the things you said you have met or want to study. Each question is chosen because its answer would say most about where your edge is: the readings you do not have although you have everything they need. It ends when the best question left would tell little. *Not sure* is an answer. Nothing is said about right and wrong until the end; then all answers are there with explanations, and in words how far you seem to have come and what lies within your reach.
+3. **A session for 15, 30 or 60 minutes**, in this order:
+   - *Coming back*: one question each about what you are about to lose, first what the next reading needs, from changing subjects;
+   - *Some questions*, if a check is due;
+   - *Go on*: the next reading, with its reason, and two others behind a fold;
+   - with an hour, *From memory*: write a statement with its proof without looking, compare, and judge yourself or ask for a review;
+   - with an hour, *Go deeper* or *Look across*: does the converse hold, what if a hypothesis goes, where is the same idea in another subject?
+4. **Two forms to compare**: the session as a list, or one thing at a time.
+5. **A picture of the plant** for each subject, with what you seem to have, what is proposed and what comes later. You can correct every leaf, and every page opens at any time.
 
 Everything you answer in the drills and exercises of a reading changes the picture too, with half the weight, because the page has just explained it.
 
+Since 25 December there is also **a path to something one wants**: [paths.md](paths.md).
+
+## When one is assessed
+
+| When | What is asked | Questions |
+|---|---|---|
+| At first | the subjects you have met or want to study, with what they need of others | 6 to 24 |
+| Before you begin a subject, if it builds on others | only what its first readings need, and whether they are new to you | 2 to 6 |
+| After 6 readings, or two weeks in which you read any | what you have read in the subject with the most doubt, and what stands next to it | 2 to 6 |
+| When you name something you want to reach, if you ask | the way there | 3 to 10 |
+| Whenever you want | one subject | 5 to 12 |
+
+So the interval is counted in work, and not in days. Whoever does not study is asked nothing. All of these are offered, and none has to be taken. Simulated, checks raise the share of proposals that fit from 29 to 47%; when exactly they come matters little ([evidence.md](evidence.md)).
+
+## How things come back
+
+After about 3, 10, 30, 90 and 240 days, for what you had; after a miss, the next day. A good answer about a reading counts one quarter for the readings it needs, so what you use rests longer.
+
+**You are never sent to read a page again.** You get a question, out of all that are written for the reading (for half of the readings seven or more). After one that went well it asks for another purpose, and for something harder. After a miss you see the explanation, and then the same thing is asked in other words. Only then is there a link to the page, for whoever wants it.
+
 ## What it covers now
 
-91 readings on groups, with two questions each. Since 25 December 2026 most of the questions are drills of the readings, chosen from those that their writers proposed. Some questions of the first version remain. Every key has a Lean certificate.
-
-Left out are the readings on groups that need a reading with no questions yet: *every set a group*, *maximal subgroups*, *the distributive lattice*, and four on simple groups. They wait for readings on choice, on sizes, on modules and others that are not written.
-
-Readings on rings and on linear algebra have their questions in files of their own. The page does not use them yet.
+310 readings in twelve subjects, with two questions each for an assessment, and 80 steps deeper or across. Most of the questions are drills of the readings. Every key of a drill has a Lean certificate.
 
 ## Why it is made so
 
@@ -36,47 +53,33 @@ Readings on rings and on linear algebra have their questions in files of their o
 | A proposal and not an order | In a randomised study with 530 students ([Meyer and Friege, 2026](https://doi.org/10.3389/feduc.2026.1894519)) those who could overrule the recommendation learned no measurably less, and liked it. About 84% of the recommendations were followed. Only 229 records were complete. |
 | Adapting at all | In a randomised trial in ten high schools ([arXiv 2608.16907](https://arxiv.org/abs/2608.16907)) choosing the next programming problem for each student gave 0.15 standard deviations more in an exam than a fixed order. Beginners gained, and students with experience did not. |
 | Old things come back at growing intervals | Spacing helps in mathematics: 0.28 standard deviations over 27 studies (Murray, Horner and Göbel, 2025; read in a summary only). |
-| **No credit for an old reading because a later one went well** | Math Academy gives such credit, but withholds it very often in proof-based courses, and no study tests it for proofs. So a reading comes back until it was answered itself. |
+| A quarter of the credit for an old reading when a later one went well | Measured on public answers from school mathematics: 0.28 of an answer about the thing itself. Math Academy gives such credit too, but withholds it very often in proof-based courses, and no study tests it for proofs. |
 | No score, no streak, no time | Rulings R6 and R8 of the [vision](../../vision/vision.md). |
 
 No study found here tested any of this with adults who learn mathematics by proofs. The nearest are school mathematics and first programming. What works for one reader has to be seen from that reader's answers.
 
 ## How the calculation goes
 
-`web/lib/study/known.ts` keeps 1500 possible states of knowledge, each a set of readings one may have. A state is likely when each reading in it stands on what it needs, and when it reaches about as far as the reader said. Each answer makes some states likelier: somebody who has a reading is taken to answer its question rightly in 88 of 100 cases, and somebody who has not, as often as guessing allows. The next question is the one after which, on average, least doubt is left about the edge. It stops when the best question would tell little, or after 16.
+`web/lib/study/known.ts` keeps 1200 possible states of knowledge, each a set of readings one may have. A state is likely when each reading in it stands on what it needs, and when it reaches in each subject about as far as the reader said. Each answer makes some states likelier: somebody who has a reading is taken to answer an easy question about it rightly in 93 of 100 cases and a hard one in 78, and somebody who has not, as often as guessing allows. An old answer says less than a new one, so doubt comes back by itself. The next question is the one after which, on average, least doubt is left about the edge.
 
-The proposal is the reading that is most probably on the edge, weighed by how much stands on it, by the inquiry begun last, and by the aim. It runs in the browser and nothing is sent.
+The proposal is the reading that is most probably on the edge, weighed by how much stands on it, by the inquiry begun last, and by the subjects worked on lately. If you named an aim or subjects to study now, it comes from there as long as anything is open there. It runs in the browser and nothing is sent.
 
-**The numbers 88, 0.05 for a loose link, and the intervals are guesses.** With each answer the page stores how probable a right answer seemed before. After a few hundred answers one can see whether 70% means 70%, and set them right.
+**Many of these numbers are guesses.** With each answer the page stores how probable a right answer seemed before. After a few hundred answers one can see whether 70% means 70%, and set them right. Which are measured and which are not is in [evidence.md](evidence.md).
 
-**Deeper and across.** 50 steps are written by hand in [library/placement/steps](../../../library/placement/README.md), 36 deeper and 14 into another subject, and the plan's arcs give 2 more. One is offered only when every reading it starts from is held with a probability of at least 0.7, and never when it uses what you lack. Readings answered lately or on the way to your aim count more, and the day decides among equals, so that all have their turn. *I know this* and *Not this week* work here too. There is no search by similar text: measured on the plan, the ten nearest texts contain only 16% of its steps between subjects, and similar is not what a reader who wants to understand more needs. The numbers are guesses, as above.
-
-## How well it finds the edge
-
-With the 91 readings, on 160 invented learners of each kind (`node scripts/simulate-placement.mjs 160`), after 12 questions. "Fits" means that the first proposal is new to the learner and everything it needs is there.
-
-| Way of asking | Learners as the calculation expects: judged rightly | fits | Learners with holes, who are careless and guess: judged rightly | fits |
-|---|---|---|---|---|
-| No questions, only what they say | 76% | 11% | 65% | 11% |
-| Questions at random | 90% | 40% | 78% | 28% |
-| The same 12 questions for everybody | 90% | 33% | 79% | 31% |
-| The most uncertain reading | 93% | 72% | 82% | 44% |
-| **The edge** | 93% | 72% | 80% | 53% |
-| The edge, as the page does it, with 14 to 16 questions | 94% | 85% | 82% | 58% |
-
-So choosing the questions makes the first proposal fit 1.7 to 2.2 times as often as the same questions for everybody. The edge and the most uncertain reading do equally well for the first kind. For the second the edge is ahead by nine points, which 160 learners suggest and do not prove. With all its questions, the page proposes first a reading for which the learner has everything needed in 94% and 79% of the cases. Some of these the learner has already, and that is why *I know this* stands beside each. These learners are invented, and real ones will do worse.
+**Deeper and across.** Most of the 80 steps are written by hand in [library/placement/steps](../../../library/placement/README.md), and the plan's arcs give the others. One is offered only when every reading it starts from is held with a probability of at least 0.7, and never when it uses what you lack. Readings answered lately or on the way to your aim count more, and the day decides among equals, so that all have their turn. *I know this* and *Not this week* work here too. There is no search by similar text: measured on the plan, the ten nearest texts contain only 16% of its steps between subjects, and similar is not what a reader who wants to understand more needs. The numbers are guesses, as above.
 
 ## What comes next
 
 1. **Use it.** The owner tries it, and says where a proposal or a question was foolish.
 2. **Keep it in the account.** Done on 24 December 2026: for a reader who is signed in the answers are the same on all devices.
-3. **Two questions with every new reading.** It is now a rule for writers, and the page grows with the plan. Linear algebra and rings follow when they have readings enough. Then one placement crosses subjects: a reader without determinants is sent there first.
-4. **A day.** The desk opens with one reading, what comes back, and a problem, in the proportion the reader likes. This is stage 4 of the strategy.
+3. **Two questions with every new reading.** It is a rule for writers, and the page grows with the plan. One assessment crosses subjects.
+4. **A day.** Done on 25 December 2026 as the session. The owner compares its two forms.
 5. **Written proofs.** An answer that is only chosen shows little about proving. When the review of written answers is ready, a gap or an error that the reader accepts can already guide what to read. "No fault found" counts for nothing until the reviewer has been measured on answers with known faults.
-6. **Set the numbers right** from real answers, as above.
+6. **Set the numbers right** from real answers, as above. How hard each question is comes first: three to ten answers for each already help more than anything else we measured.
 
 ## What a reviewer should check
 
+- Questions that come back are taken from the drills of a reading by their form and words alone (`drillsOf` in `web/lib/drills.ts`). Whether each of them stands alone has been checked by a pattern and by nobody.
 - The 50 steps in `library/placement/steps/groups.yaml`: whether each `why` is true as it stands, and whether the target answers its question. An Opus 5.6 subagent, briefed by the writer, read a first version and found 12 sentences to correct and 15 steps that led nowhere new. The corrections and the nine steps that came in for those, have been read by the writer only. Nobody independent has read any of it.
 - The 17 new questions in `library/drills/placement.yaml`, their explanations, and the theorems in `lean/Arche/Drills/Items/Placement{Laws,Quotients}.lean`. An Opus 5.6 subagent wrote the theorems and gave the questions a first read. A Codex review on GitHub (model not stated) read 16 of them and `library/placement/groups.yaml`; its one finding, an exercise that did not name its theorem, was answered with `every-subgroup-of-index-three`, which nobody independent has read.
 - Whether each question in `library/placement/groups.yaml` asks for its reading, whether its words stand alone, and whether `needs` names all that it uses. The questions and these marks were chosen by Opus 5.6 alone, on 25 December 2026.

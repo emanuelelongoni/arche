@@ -1,0 +1,26 @@
+id: x.ring.circle.two-generators
+kind: problem
+cluster: ring-circle
+status: draft
+title: Two chords for one point
+gist: The functions that vanish at one point of the circle have two generators, and no ideal needs more.
+body: |-
+  Let $T$ be the ring of real trigonometric polynomials [[ring.circle.ring]].
+
+  (a) Let $a$ be a point of the unit circle. Find two functions $f,g\in T$ of degree $1$ such that $xf+yg$ with $x,y\in T$ gives exactly the functions that vanish at $a$. Do it for the point $(1,0)$, and write $1-\cos t$ as $xf+yg$ with your functions.
+
+  (b) Show that every ideal of $T$ has two generators or fewer.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: ring.circle.ring
+  capability: read
+  reason: The generators are functions in this ring.
+exercises:
+- atom: ring.circle.ideals
+  capability: apply
+cue: named
+difficulty:
+- idea

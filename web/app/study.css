@@ -148,6 +148,23 @@
   line-height: 1.45;
   color: var(--ink-3);
 }
+.route > summary > .route__needs {
+  display: block;
+  margin-top: 8px;
+  max-width: 34rem;
+  font-size: 15px;
+  line-height: 1.45;
+  color: var(--ink-3);
+}
+.page .route__needs a {
+  color: inherit;
+  text-decoration-color: var(--ink-5);
+}
+.route > summary > .route__ready {
+  display: block;
+  margin-top: 8px;
+  color: var(--canopy);
+}
 .route__in {
   display: grid;
   grid-template-columns: minmax(0, 40rem) minmax(0, 1fr);
@@ -490,10 +507,10 @@ body {
 [data-writing] :is(a, summary, label, p, h1, h2, h3) {
   cursor: inherit;
 }
-[data-writing] .plant__stage canvas {
+[data-writing] .crown__stage canvas {
   cursor: crosshair !important;
 }
-[data-writing="hand"] .plant__stage canvas {
+[data-writing="hand"] .crown__stage canvas {
   cursor: grab !important;
 }
 
@@ -593,6 +610,19 @@ body {
     justify-content: center;
     width: 344px;
     row-gap: 0;
+  }
+}
+
+/* Over the crown they give way to the levels and to the panel. */
+body:has(.crown) .case:not(.case--shut) {
+  bottom: 74px;
+}
+@media (max-width: 720px) {
+  body:has(.crown) .case {
+    bottom: 68px;
+  }
+  body:has(.side) .case {
+    bottom: calc(46dvh + 12px);
   }
 }
 
@@ -1736,26 +1766,28 @@ ul.finder {
 }
 
 /* ── Finding ─────────────────────────────────────────────────────────────────────────────── */
-.search {
-  margin-top: 28px;
-}
-.search .input {
-  width: 100%;
-  box-sizing: border-box;
-  font-size: 18px;
-}
-.search .quiet {
-  min-height: 1.6em;
-  margin: 10px 0;
-}
 /* Beside the contents of a page a phone has no room for it. */
 @media (max-width: 720px) {
   body:has(.way) .own [href="/find"] {
     display: none;
   }
 }
-@media (max-width: 380px) {
-  body:has(.way) .top__home span {
+/* What is too long for its place in the header is cut, and in a narrow one the sign says enough without the name. */
+.top .crumbs {
+  flex: 1 1 0;
+}
+.top .crumbs a:last-of-type {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+@media (max-width: 720px) {
+  .top:has(.crumbs) .top__home svg + svg {
+    display: none;
+  }
+}
+/* Beside "Contents" a phone has no room for it at all. The map opens at the same place. */
+@media (max-width: 480px) {
+  body:has(.way) .top .crumbs {
     display: none;
   }
 }
@@ -1803,6 +1835,7 @@ ul.finder {
 .next__offers [data-first] {
   border-top: 0;
 }
+.next__one[data-first] .next__title,
 .next__offers [data-first] .next__title {
   font-size: 34px;
   line-height: 1.15;
@@ -1824,6 +1857,7 @@ ul.finder {
 .page .next__goal {
   margin-top: 26px;
 }
+.next__subjects select,
 .next__goal select {
   max-width: 100%;
   min-height: 42px;
@@ -1840,6 +1874,97 @@ ul.finder {
 .next .next__acts .rows__let {
   margin-left: 0;
   min-height: 34px;
+}
+.page .next__subjects {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.next__subjects li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto auto;
+  align-items: center;
+  gap: 4px 18px;
+  margin: 0;
+  padding: 7px 0;
+  border-bottom: var(--hairline) solid var(--rule);
+}
+.next__subjects .opt {
+  margin: 0;
+}
+@media (max-width: 560px) {
+  .next__subjects li {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+  .next__subjects li > span {
+    grid-column: 1 / -1;
+  }
+}
+.next__form {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 28px;
+}
+.page .next__form h2 {
+  margin: 0 auto 0 0;
+}
+.next__pick {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 14px;
+}
+.next__pick button {
+  min-height: 34px;
+  padding: 0;
+  font: inherit;
+  font-size: 16.5px;
+  color: var(--ink-3);
+  background: none;
+  border: 0;
+  border-bottom: 1.5px solid transparent;
+  cursor: pointer;
+}
+.next__pick button[aria-pressed="true"] {
+  color: var(--ink);
+  border-color: var(--canopy);
+}
+.page .next__plan {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.next__plan > li {
+  margin: 22px 0 0;
+}
+.page .next__plan h3,
+.page .next__one > .quiet {
+  margin: 0;
+  font-size: 17px;
+  font-style: normal;
+  font-weight: 400;
+  color: var(--ink-3);
+}
+.page .next__what {
+  margin: 0;
+}
+.next__one {
+  margin-top: 26px;
+}
+.next__one > * + * {
+  margin-top: 12px;
+}
+.next__one .next__what {
+  font-size: 23px;
+  font-style: italic;
+}
+.next__plan [data-done] .next__what {
+  color: var(--ink-3);
+}
+.next__compare {
+  margin-top: 18px;
+  padding-left: 18px;
+  border-left: 2px solid var(--moss);
 }
 .next__all {
   margin-top: 18px;
@@ -1862,6 +1987,149 @@ ul.finder {
   margin-top: 40px;
   font-size: 16px;
 }
+/* A path: stations on one line, from what lies behind to where one wants to be. */
+.page .path {
+  margin: 18px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.path > li {
+  position: relative;
+  margin: 0;
+  padding: 0 0 26px 38px;
+}
+.path > li::before {
+  content: "";
+  position: absolute;
+  left: 8px;
+  top: 20px;
+  bottom: -10px;
+  border-left: 2px solid var(--rule-strong);
+}
+.path > li[data-state="behind"]::before {
+  border-color: var(--moss);
+}
+.path > li:last-child::before {
+  display: none;
+}
+.path > li::after {
+  content: "";
+  position: absolute;
+  left: 2px;
+  top: 8px;
+  width: 11px;
+  height: 11px;
+  background: var(--air);
+  border: 1.5px solid var(--sage);
+  border-radius: 1px 50%;
+}
+.path > li[data-state="behind"]::after {
+  background: var(--canopy);
+  border-color: var(--canopy);
+}
+.path > li[data-state="now"]::after {
+  left: 0;
+  top: 7px;
+  width: 15px;
+  height: 15px;
+  background: var(--mastery-learning);
+  border-color: var(--canopy);
+}
+.page .path h3 {
+  margin: 0;
+  font-size: 23px;
+  font-style: italic;
+  font-weight: 400;
+  line-height: 1.25;
+}
+.path > li[data-state="now"] h3 {
+  font-size: 30px;
+  line-height: 1.15;
+}
+.path > li[data-state="behind"] h3 {
+  color: var(--ink-3);
+}
+.page .path p {
+  max-width: var(--measure);
+  margin: 6px 0 0;
+  font-size: 17px;
+}
+.path details {
+  margin-top: 6px;
+  font-size: 17px;
+}
+.path summary {
+  color: var(--ink-3);
+  cursor: pointer;
+}
+.path[data-short] > li {
+  padding-bottom: 10px;
+}
+.page .path[data-short] h3 {
+  font-size: 19px;
+}
+.page .path[data-short] > li[data-state="now"] h3 {
+  font-size: 23px;
+}
+.ways {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+  margin-top: 22px;
+}
+.ways button {
+  padding: 12px 16px;
+  font: inherit;
+  font-size: 16.5px;
+  line-height: 1.4;
+  text-align: left;
+  color: var(--ink-2);
+  background: none;
+  border: var(--hairline) solid var(--rule-strong);
+  border-radius: var(--r-md);
+  cursor: pointer;
+}
+.ways button[aria-pressed="true"] {
+  color: var(--ink);
+  border-color: var(--canopy);
+  box-shadow: inset 0 0 0 1px var(--canopy);
+}
+.ways b {
+  display: block;
+  font-size: 19px;
+  font-style: italic;
+  font-weight: 400;
+}
+.aims__words input {
+  width: 100%;
+  min-height: 46px;
+  padding: 6px 14px;
+  font: inherit;
+  color: var(--ink);
+  background: var(--air-2);
+  border: var(--hairline) solid var(--rule-strong);
+  border-radius: var(--r-md);
+}
+.aims .next__title {
+  padding: 0;
+  font-family: inherit;
+  color: var(--ink);
+  text-align: left;
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+.aims .next__title:is(:hover, :focus-visible) {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
+}
+@media (max-width: 720px) {
+  .ways {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
 .grown {
   margin: 0;
 }

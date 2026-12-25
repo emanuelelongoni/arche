@@ -1,6 +1,7 @@
 // The repository as data: atoms by id, and what points at them.
 import { existsSync, mkdirSync, openSync, readFileSync, readSync, readdirSync, writeFileSync } from "node:fs";
 import path from "node:path";
+import { deflateRawSync, inflateRawSync } from "node:zlib";
 import { parse } from "yaml";
 
 /** The checkout this app stands in. Set ARCHE_ROOT when `web/` is run from elsewhere. */
@@ -74,11 +75,14 @@ const ATOMS = path.join(ROOT, "library", "atoms");
 /**
  * The catalogue in two files, for a server that has no `library/atoms`: the texts of all atoms one
  * after another, and an index with the place of each and what the scan of the links finds.
- * On Vercel a function would otherwise have to carry and read some 30,000 files.
+ * On Vercel a function would otherwise have to carry and read some 30,000 files, and may weigh 250 MB:
+ * so each text is packed small by itself, and may assume the words of some atoms at the beginning of the file.
  */
+const ASSUMED = 32768;
 export const PACK = path.join(/*turbopackIgnore: true*/ process.cwd(), ".pack");
 interface Pack {
   file: number;
+  assumed: Buffer;
   places: Map<string, [from: number, length: number]>;
 }
 interface PackIndex {
@@ -90,17 +94,21 @@ interface PackIndex {
 /** Writes the pack. Run by `npm run build`, before the pages are made. */
 export function writePack(): { atoms: number; bytes: number } {
   const places: PackIndex["places"] = [];
-  const texts: Buffer[] = [];
-  let from = 0;
-  for (const [id, file] of atomPaths()) {
-    const text = readFileSync(file);
+  const files = [...atomPaths()];
+  // Some atoms from all over the library, so that every kind and subject lends its usual words.
+  const dictionary = Buffer.concat(files.filter((_, i) => i % Math.ceil(files.length / 24) === 0).map(([, file]) => readFileSync(file).subarray(0, 2000))).subarray(0, ASSUMED);
+  const assumed = Buffer.concat([dictionary, Buffer.alloc(ASSUMED - dictionary.length, " ")]);
+  const texts: Buffer[] = [assumed];
+  let from = ASSUMED;
+  for (const [id, file] of files) {
+    const text = deflateRawSync(readFileSync(file), { level: 9, dictionary: assumed });
     places.push([id, from, text.length]);
     texts.push(text);
     from += text.length;
   }
   const links = [...scanLinks()].map(([id, x]): PackIndex["links"][number] => [id, Object.fromEntries(Object.entries(x).filter(([, l]) => l.length))]);
   mkdirSync(PACK, { recursive: true });
-  writeFileSync(path.join(PACK, "atoms.txt"), Buffer.concat(texts));
+  writeFileSync(path.join(PACK, "atoms.bin"), Buffer.concat(texts));
   writeFileSync(path.join(PACK, "index.json"), JSON.stringify({ places, titled: store.titled!, links } satisfies PackIndex));
   return { atoms: places.length, bytes: from };
 }
@@ -113,7 +121,10 @@ function pack(): Pack | null {
       const index = JSON.parse(readFileSync(path.join(PACK, "index.json"), "utf8")) as PackIndex;
       store.titled = index.titled;
       store.links = new Map(index.links.map(([id, x]) => [id, { ...none(), ...x }]));
-      store.pack = { file: openSync(path.join(PACK, "atoms.txt"), "r"), places: new Map(index.places.map(([id, from, length]) => [id, [from, length]])) };
+      const file = openSync(path.join(PACK, "atoms.bin"), "r");
+      const assumed = Buffer.alloc(ASSUMED);
+      readSync(file, assumed, 0, ASSUMED, 0);
+      store.pack = { file, assumed, places: new Map(index.places.map(([id, from, length]) => [id, [from, length]])) };
     }
   }
   return store.pack;
@@ -126,7 +137,7 @@ function atomText(id: string): string | null {
     if (!place) return null;
     const text = Buffer.alloc(place[1]);
     readSync(packed.file, text, 0, place[1], place[0]);
-    return text.toString("utf8");
+    return inflateRawSync(text, { dictionary: packed.assumed }).toString("utf8");
   }
   const file = atomPaths().get(id);
   return file ? readFileSync(file, "utf8") : null;
@@ -135,6 +146,23 @@ function atomText(id: string): string | null {
 /** Every atom as it is written, for whoever looks through all of them and not into one. */
 export function* atomTexts(): Generator<[id: string, text: string]> {
   for (const id of (pack()?.places ?? atomPaths()).keys()) yield [id, atomText(id)!];
+}
+
+const HEAD = new Set(["kind", "cluster", "title", "gist", "body", "refutes", "details", "parts"]);
+/**
+ * What an atom says of itself, without what it says about others: the lists of links are most of a file, and
+ * whoever reads all atoms would wait half a minute for them. It is not kept.
+ */
+export function atomHead(id: string): Pick<Atom, "kind" | "cluster" | "title" | "gist" | "body" | "refutes" | "details" | "parts"> | null {
+  const text = atomText(id);
+  if (text === null) return null;
+  const some = text.split(/^(?=[a-z_]+:)/m).filter((part) => HEAD.has(part.slice(0, part.indexOf(":"))));
+  try {
+    const raw = parse(some.join("")) as Partial<Atom>;
+    return { ...raw, kind: raw.kind ?? "atom", cluster: raw.cluster ?? "", body: raw.body ?? "" };
+  } catch {
+    return null;
+  }
 }
 
 function atomPaths(): Map<string, string> {

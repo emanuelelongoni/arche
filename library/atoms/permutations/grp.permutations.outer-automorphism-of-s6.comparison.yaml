@@ -1,0 +1,56 @@
+id: grp.permutations.outer-automorphism-of-s6.comparison
+kind: comparison
+cluster: permutations
+status: draft
+title: Counting classes, or multiplying two elements
+gist: One proof compares the sizes of the classes, and the other looks at products of two elements of one class.
+body: |-
+  *What each proof does*
+
+  Both proofs compose two automorphisms that are not inner and find an inner one. They differ in how they learn what such an automorphism does.
+
+  [[grp.permutations.outer-automorphism-of-s6.proof-index-two-by-composing]] counts. The transpositions can only go to a class of $15$ involutions, and there are two such classes. For the elements of order $3$ it uses a second theorem, that an automorphism preserving $3$-cycles is inner. That the two classes with $15$ elements exist looks like an accident of numbers.
+
+  [[grp.permutations.outer-automorphism-of-s6.proof-multiply-two-involutions]] multiplies. Products of two transpositions have order at most $3$. This leaves only one other class, and one sees in the hexagon why it behaves in the same way. The exchange of the elements of order $3$ follows from the same picture.
+
+  The first proof is shorter if one has the table of class sizes. The second shows how two transpositions with a common point become two divisions into pairs without a common pair.
+
+  *How far it reaches*
+
+  In every other degree every automorphism is inner. In another class of involutions some product of two elements has an order that is too large. Only degree $4$ is different: there the products of two elements of the class of $(1\,2)(3\,4)$ have the orders $1$ and $2$, and the order $3$ is missing [[grp.permutations.aut-of-sn.proof-transpositions-by-orders-of-products]]. Degree $6$ is the only one where a second class gives the same orders as the transpositions.
+
+  A class of involutions that generates a group, and in which two elements always have a product of order at most $3$, is called a class of *$3$-transpositions*. So $S_6$ has two of them. Bernd Fischer asked which finite groups have such a class. The search led him to three sporadic simple groups, now named after him. So the small observation of this proof is the starting point of a part of the classification of finite simple groups.
+
+  The $15$ pairs and the $15$ divisions into pairs form a geometry of points and lines, and $\varphi$ exchanges points and lines.
+
+  *Where it stops*
+
+  The orders of products decide whether an automorphism can be there. They do not produce it. That $S_6$ has an automorphism that is not inner needs a construction, and both proofs take it from elsewhere.
+source:
+  path: docs/proposals/illuminating-proofs/records/2026-12-25-queue-two.md
+  original: true
+references: []
+compares:
+- grp.permutations.outer-automorphism-of-s6.proof-index-two-by-composing
+- grp.permutations.outer-automorphism-of-s6.proof-multiply-two-involutions
+parts:
+- id: what-each-proof-does
+  title: What each proof does
+- id: reach
+  title: How far it reaches
+- id: stops
+  title: Where it stops
+requires:
+- atom: grp.permutations.outer-automorphism-of-s6.proof-index-two-by-composing
+  capability: read
+  reason: The proof that compares the sizes of the classes.
+- atom: grp.permutations.outer-automorphism-of-s6.proof-multiply-two-involutions
+  capability: read
+  reason: The proof that multiplies two involutions.
+relations:
+- relation: uses
+  target: grp.permutations.aut-of-sn.proof-transpositions-by-orders-of-products
+  reason: The same question in the other degrees.
+- relation: same-idea-as
+  target: grp.permutations.aut-of-an.proof-by-orders-of-products
+  reason: There 3-cycles are recognised by the products of two of them.

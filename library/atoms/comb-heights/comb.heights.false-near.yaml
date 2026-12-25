@@ -1,0 +1,16 @@
+id: comb.heights.false-near
+kind: refuted-claim
+cluster: comb-heights
+status: draft
+title: Is it enough that everything fits near each place?
+gist: At each vertex one looks only at the vertex and its neighbours, and hopes that this is enough.
+body: Let $d$ be differences on a connected graph $G$. Suppose that for each vertex $x$ there are heights for $x$
+  and its neighbours that have the given differences on all edges between these vertices. Then $d$ comes from heights.
+source:
+  path: docs/proposals/levels/designs/graph-means.yaml
+  original: true
+references: []
+requires:
+- atom: comb.heights.differences
+  capability: read
+  reason: The claim is about differences that come from heights near each vertex.

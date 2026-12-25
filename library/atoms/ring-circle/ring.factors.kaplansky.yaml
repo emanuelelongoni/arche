@@ -1,0 +1,23 @@
+id: ring.factors.kaplansky
+kind: statement
+cluster: ring-circle
+status: draft
+title: Unique factorisation seen from prime ideals
+gist: Factorisation is unique exactly if every nonzero prime ideal contains a prime element.
+body: Let $R$ be an integral domain. Then $R$ is a unique factorisation domain [[ring.content.unique]] if and only
+  if every prime ideal other than $0$ contains a prime element.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: ring.content.unique
+  capability: read
+  reason: Unique factorisation is meant as there.
+- atom: ring.spec.prime
+  capability: read
+  reason: Prime ideals are defined there.
+relations:
+- relation: illuminates
+  target: ring.gcd.prime-criterion
+  reason: There, too, a condition is tested on prime ideals only.

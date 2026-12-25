@@ -1,0 +1,56 @@
+id: nt.quadratic.formulas.comparison
+kind: comparison
+cluster: nt-quadratic
+status: draft
+title: Formulas first, or the pairing first
+gist: One proof computes all values and then sees that they are multiplicative; the other shows this first and needs
+  only a few values.
+body: |-
+  *What each proof does*
+
+  [[nt.quadratic.formulas.proof]] goes through the classes of units and computes the symbol for each kind of pair. When all formulas are known, one sees that they are multiplicative. That this must be so remains a surprise.
+
+  [[nt.quadratic.formulas.proof-subgroups-of-index-two]] first asks how large the group $N_a$ of the numbers $z^2-ay^2$ is. A few elements are enough to see that its index is at most $2$. So the symbol is multiplicative before one value $-1$ is known. For the prime $2$ it is then determined by six values, and only two of them need a computation modulo $4$ or $8$.
+
+  For the prime $2$ both proofs go through classes modulo $8$. In the first this computes the symbol for each kind of pair. In the second a table shows that $N_a$ is large, and its first column also gives two of the six values.
+
+  The group $N_a$ is already used in the first proof. What is added is the question of its index.
+
+  *How far it reaches*
+
+  The group $N_a$ consists of the norms from $K(\sqrt a)$, and its index is the degree of this extension. The same is true for every finite Galois extension $L$ of $\mathbb Q_p$ with a cyclic group: the norms of $L$ form a subgroup of $\mathbb Q_p^\times$ whose index is the degree $[L:\mathbb Q_p]$ [[nt.lcf.norm-index]]. For an abelian group the local reciprocity law says more: the quotient by the norms is isomorphic to the Galois group [[nt.lcf.reciprocity]]. The symbol is the case of degree $2$, and both claims of (c) together show that different quadratic extensions have different groups of norms.
+
+  *Where it stops*
+
+  Over $\mathbb Q$ the numbers $z^2-ay^2$ form a subgroup of infinite index if $a$ is not a square. So the symbol defined by solutions in rational numbers is not multiplicative. For example $3$, $7$ and $21$ are not sums of two rational squares. Whether there is a rational solution is decided by the symbols of all places together [[nt.quadratic.hasse-minkowski]].
+source:
+  path: docs/proposals/illuminating-proofs/records/2026-12-25-queue-two.md
+  original: true
+references: []
+compares:
+- nt.quadratic.formulas.proof
+- nt.quadratic.formulas.proof-subgroups-of-index-two
+parts:
+- id: what-each-proof-does
+  title: What each proof does
+- id: reach
+  title: How far it reaches
+- id: stops
+  title: Where it stops
+requires:
+- atom: nt.quadratic.formulas.proof
+  capability: read
+  reason: The proof that computes the formulas.
+- atom: nt.quadratic.formulas.proof-subgroups-of-index-two
+  capability: read
+  reason: The proof that starts with the subgroup.
+relations:
+- relation: illuminates
+  target: nt.quadratic.hasse-minkowski
+  reason: It joins the symbols of all places.
+- relation: illuminates
+  target: nt.lcf.norm-index
+  reason: The index of the norms in every cyclic extension of local fields.
+- relation: illuminates
+  target: nt.lcf.reciprocity
+  reason: The quotient by the norms is the Galois group.

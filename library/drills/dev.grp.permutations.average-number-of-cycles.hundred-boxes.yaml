@@ -1,0 +1,237 @@
+owner: dev.grp.permutations.average-number-of-cycles.hundred-boxes
+piles:
+- name: plan
+  title: Follow the boxes
+  show: 2
+  place: before "The cycle of one person"
+  note: '*Walk until the way closes.* Count the boxes that are opened, and not the steps between them. The box in which
+    the number is found counts too. Write the ways as cycles.'
+  items:
+  - id: dev.grp.permutations.average-number-of-cycles.hundred-boxes/how-many-boxes
+    marks: {purpose: walk-along-a-cycle, capability: apply, about: [grp.permutations.cycle-decomposition], needs: [], world: boxes,
+      load: 1}
+    form: numbers
+    question: In the boxes $1, 2, \dots, 8$ lie, in this order, the numbers $3, 7, 5, 8, 1, 6, 2, 4$. The persons $1$ to
+      $8$ look for their own numbers. Each begins with the box that has their own number, and always goes on to the box
+      whose number they have just found. How many boxes are opened, the last one included, until the number is found?
+    rows:
+    - by person $1$
+    - by person $6$
+    - by person $8$
+    answer:
+    - 3
+    - 1
+    - 2
+    explanation: Person $1$ finds $3$, then $5$, then $1$, in three boxes. Person $6$ finds $6$ at once. Person $8$ finds
+      $4$ in box $8$, and in box $4$ the number $8$. The arrangement is the permutation $(1\,3\,5)(2\,7)(4\,8)(6)$, and
+      each needs as many boxes as their cycle has points.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/HundredBoxes.lean
+      declaration: Arche.Drills.Items.HundredBoxes.how_many_boxes
+      scope: Persons 1, 6 and 8 open 3, 1 and 2 boxes, the last one included, and the arrangement is $(1\,3\,5)(2\,7)(4\,8)(6)$.
+        In every arrangement of finitely many numbers, each person opens exactly as many boxes as their cycle has points.
+  - id: dev.grp.permutations.average-number-of-cycles.hundred-boxes/when-do-all-find
+    marks: {purpose: no-long-cycle, capability: apply, about: [grp.permutations.cycle-decomposition], needs: [], world: boxes,
+      load: 1}
+    form: choice
+    many: true
+    question: Six persons and six boxes have the numbers $1$ to $6$, and in each box lies the number of one person. Each
+      person may open three boxes. Each begins with the box that has their own number, and always goes on to the box whose
+      number they have just found. The arrangement is written as a permutation that sends each box to the number in it.
+      With which arrangements do all find their own number?
+    options:
+    - $(1\,2\,3)(4\,5\,6)$
+    - $(1\,2\,3\,4)(5\,6)$
+    - $(1\,2)(3\,4)(5\,6)$
+    - $(1\,3\,5)(2\,4)(6)$
+    - $(1\,6\,2\,5\,3\,4)$
+    answer:
+    - 0
+    - 2
+    - 3
+    explanation: Each person needs as many boxes as their cycle has points. So no cycle may be longer than $3$. The second
+      arrangement has a cycle of length $4$, and the last one a cycle of length $6$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/HundredBoxes.lean
+      declaration: Arche.Drills.Items.HundredBoxes.when_do_all_find
+      scope: In the first, the third and the fourth arrangement all six find their number within three boxes, and in the
+        other two not all do; these have a cycle of length 4 and one of length 6. For every arrangement of finitely many
+        numbers, all succeed with $m$ boxes exactly when no cycle has more than $m$ points.
+- name: one-point
+  title: The cycle through one point
+  show: 2
+  place: before "The long cycles"
+  note: '*Look at one point and forget the others.* How often does each length of its cycle occur? Then ask which lengths
+    are meant, and add.'
+  items:
+  - id: dev.grp.permutations.average-number-of-cycles.hundred-boxes/lengths-through-one
+    marks: {purpose: uniform-length, capability: apply, about: [grp.permutations.cycle-of-a-point-has-uniform-length], needs: [],
+      world: S5, load: 1, belief: 'Long cycles through a point are more frequent, because there are more of them.'}
+    form: numbers
+    question: There are $120$ permutations of the points $1, 2, 3, 4, 5$. A point that stays in its place counts as a cycle
+      of length $1$. In how many of them does the point $1$ lie on a cycle
+    rows:
+    - of length $4$?
+    - of length at least $3$?
+    answer:
+    - 24
+    - 72
+    explanation: Each length from $1$ to $5$ occurs equally often, in $4! = 24$ permutations. At least $3$ means $3$, $4$
+      or $5$, so $3 \cdot 24 = 72$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/HundredBoxes.lean
+      declaration: Arche.Drills.Items.HundredBoxes.lengths_through_one
+      scope: Of the 120 permutations, 24 have the point 1 on a cycle of length 4 and 72 on one of length at least 3. For
+        $n$ points and a given point, each length from 1 to $n$ occurs in $(n-1)!$ permutations.
+  - id: dev.grp.permutations.average-number-of-cycles.hundred-boxes/on-one-cycle
+    marks: {purpose: same-cycle-half, capability: explain, about: [grp.permutations.cycle-of-a-point-has-uniform-length,
+        grp.permutations.transposition-merges-or-splits], needs: [], world: S6, load: 3, belief: In a large set two points
+        seldom lie on the same cycle.}
+    form: numbers
+    question: There are $720$ permutations of the points $1$ to $6$. In how many of them do the points $1$ and $2$ lie on
+      the same cycle?
+    answer: 360
+    explanation: An exchange cuts a cycle that contains both its points, and joins two cycles that contain one each. So
+      multiply by $(1\,2)$. If $1$ and $2$ lie on one cycle, it is cut and they lie on two. If they lie on two, these are
+      joined. Doing it twice brings the permutation back. So the permutations fall into pairs, one of each kind, and it
+      is one half of $720$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/HundredBoxes.lean
+      declaration: Arche.Drills.Items.HundredBoxes.on_one_cycle
+      scope: The number is 360. For any two different points of a finite set, multiplying by their exchange (on the right)
+        cuts their common cycle in two or joins their two cycles, and doing it twice brings the permutation back, so the
+        two points lie on the same cycle in one half of all permutations.
+- name: average
+  title: Average or chance?
+  show: 3
+  place: before "Round tables"
+  note: '*First the cycles, then the permutations.* How many cycles of one length there are in all permutations together
+    is one question. How many permutations have such a cycle is another. When do both have the same answer?'
+  items:
+  - id: dev.grp.permutations.average-number-of-cycles.hundred-boxes/all-cycles-of-four
+    marks: {purpose: count-pairs, capability: apply, about: [grp.permutations.average-number-of-cycles, grp.permutations.eg-cycle-statistics-of-s4],
+      needs: [], world: S4, load: 2}
+    form: numbers
+    question: Write down all $24$ permutations of four points as products of disjoint cycles. A point that stays in its
+      place counts as a cycle of length $1$. How many cycles of each length have you written, in all permutations together?
+    rows:
+    - length $1$
+    - length $2$
+    - length $3$
+    - length $4$
+    answer:
+    - 24
+    - 12
+    - 8
+    - 6
+    explanation: 'For each $k$ from $1$ to $4$, each point lies on a cycle of length $k$ in $3! = 6$ permutations. For the
+      four points these are $24$ pairs, and each cycle is counted $k$ times. So there are $\tfrac{24}k$ cycles. Those of
+      length $2$: six permutations have one, and three have two, together $12$.'
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/HundredBoxes.lean
+      declaration: Arche.Drills.Items.HundredBoxes.all_cycles_of_four
+      scope: All 24 permutations together have 24, 12, 8 and 6 cycles of length 1, 2, 3 and 4, and each point lies on a
+        cycle of each length in 6 of them. Six permutations have one cycle of length 2, and three have two. For $1 \le k
+        \le n$, all permutations of $n$ points together have $n!/k$ cycles of length $k$.
+  - id: dev.grp.permutations.average-number-of-cycles.hundred-boxes/average-or-chance
+    marks: {purpose: average-is-not-a-chance, capability: explain, about: [grp.permutations.average-number-of-cycles], needs: [],
+      world: S10, load: 2, belief: An average number of cycles is always a chance.}
+    form: choice
+    many: true
+    question: A permutation of $10$ points is chosen at random, all being equally likely. On average it has $\tfrac1k$ cycles
+      of length $k$. For which $k$ is $\tfrac1k$ also the chance that there is *at least one* cycle of length $k$?
+    options:
+    - $3$
+    - $5$
+    - $6$
+    - $8$
+    - $10$
+    answer:
+    - 2
+    - 3
+    - 4
+    explanation: If there can be at most one cycle of length $k$, the average is the chance. This is so when two of them
+      do not fit into $10$ points, that is, for $k > 5$. For $k = 5$ there are permutations with two such cycles. They count
+      twice in the average and only once in the chance, so the chance is smaller. For $k = 3$ there can be two or even three
+      such cycles, so there too the chance is smaller.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/HundredBoxes.lean
+      declaration: Arche.Drills.Items.HundredBoxes.average_or_chance
+      scope: For 10 points and every $k$ from 1 to 10 the average is $1/k$, and the chance of at least one cycle of length
+        $k$ is $1/k$ for $k > 5$ and smaller for $k \le 5$. So 6, 8 and 10 are right, and 3 and 5 are wrong. For $k > 5$
+        no permutation has two such cycles, and for $k \le 5$ some permutation has.
+  - id: dev.grp.permutations.average-number-of-cycles.hundred-boxes/six-people
+    marks: {purpose: no-long-cycle, capability: apply, about: [grp.permutations.average-number-of-cycles], needs: [], world: boxes,
+      load: 2}
+    form: numbers
+    question: Six persons and six boxes have the numbers $1$ to $6$, and in each box lies the number of one person. Each
+      person may open three boxes. Each begins with the box that has their own number, and always goes on to the box whose
+      number they have just found. With how many of the $720$ arrangements do all find their own number?
+    answer: 276
+    explanation: Somebody fails exactly when there is a cycle of length $4$, $5$ or $6$. Of such cycles there can be only
+      one, and there are $\tfrac{720}4 = 180$, $\tfrac{720}5 = 144$ and $\tfrac{720}6 = 120$ arrangements with one. So $720
+      - 180 - 144 - 120 = 276$ remain.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/HundredBoxes.lean
+      declaration: Arche.Drills.Items.HundredBoxes.six_people
+      scope: All find their number in 276 of the 720 arrangements. Somebody fails exactly when there is a cycle of length
+        4, 5 or 6, there is never more than one such cycle, and 180, 144 and 120 arrangements have one of these lengths.
+- name: tables
+  title: How many tables?
+  show: 2
+  place: before "The game, from memory"
+  note: '*Add small chances.* For each newcomer ask how large the chance of a new table is, and add these numbers. For large
+    numbers think of how slowly such a sum grows.'
+  items:
+  - id: dev.grp.permutations.average-number-of-cycles.hundred-boxes/expected-tables
+    marks: {purpose: harmonic-average, capability: apply, about: [grp.permutations.average-number-of-cycles], needs: [],
+      world: round tables, load: 2, belief: The average number of cycles is a fixed part of the number of points.}
+    form: choice
+    question: A thousand people come into a room one after another. Each either begins a new round table or sits down directly
+      to the left of somebody who is there already, and all these possibilities are equally likely. How many tables are
+      there on average at the end?
+    options:
+    - about $2$
+    - about $7.5$
+    - about $32$
+    - $500$
+    answer: 1
+    explanation: Whoever comes in as number $m$ has $m$ possibilities, and one of them is a new table. So on average there
+      are $1 + \tfrac12 + \dots + \tfrac1{1000}$ tables, which is about $7.5$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/HundredBoxes.lean
+      declaration: Arche.Drills.Items.HundredBoxes.expected_tables
+      scope: The average over all ways to come in is $1 + \tfrac12 + \dots + \tfrac1{1000}$, which lies between 7.485 and
+        7.486, so 7.5 is the nearest of the four options. The same sum is proved for every number of people, with the person
+        who comes as number $m$ beginning a new table in one of $m$ ways. A table is a cycle of the permutation that sends
+        each person to the one on their left.
+  - id: dev.grp.permutations.average-number-of-cycles.hundred-boxes/who-is-alone
+    marks: {purpose: build-a-permutation, capability: apply, about: [grp.permutations.average-number-of-cycles, grp.permutations.eg-cycle-statistics-of-s4],
+      needs: [], world: round tables, load: 2}
+    form: numbers
+    question: Four people come into a room one after another. Each either begins a new round table or sits down directly
+      to the left of somebody who is there already, and all these possibilities are equally likely. There are $24$ ways
+      in which this can go.
+    rows:
+    - In how many does the last person begin a new table?
+    - In how many are there exactly two tables at the end?
+    answer:
+    - 6
+    - 11
+    explanation: The last one comes to a new table in $1 \cdot 2 \cdot 3 = 6$ cases. For exactly two tables, one of the
+      persons $2$, $3$, $4$ begins the second table, and each of the two others sits down beside somebody. Person $m$ has
+      $m - 1$ possibilities for this. These are $2 \cdot 3 + 1 \cdot 3 + 1 \cdot 2 = 11$ cases.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/HundredBoxes.lean
+      declaration: Arche.Drills.Items.HundredBoxes.who_is_alone
+      scope: There are 24 ways; in 6 the last person begins a new table, and in 11 there are exactly two tables at the end.
+        If person 2, 3 or 4 begins the second table, there are 6, 3 and 2 ways.

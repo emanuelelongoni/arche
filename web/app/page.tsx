@@ -1,64 +1,22 @@
-import Link from "next/link";
-import { MemberLink } from "../components/Members";
-import { Plant } from "../components/Plant";
-import { designed, inOrder, trees } from "../lib/inquiries";
-import { plantData } from "../lib/plant/data";
-import { plainText } from "../lib/render";
+import { headers } from "next/headers";
+import { DayPage } from "../components/days/DayPage";
+import { Hello, Welcome } from "../components/Welcome";
+import { Header } from "../components/Mark";
+import { dateAt } from "../lib/days/days";
+import { FIRST_LOOK } from "../lib/study/trail";
+import { facts } from "../lib/welcome";
 
-export default function Home() {
-  const data = plantData();
+/** The front page: what was chosen for this day, and under it, for a visitor what this place is, and for a reader their own day. */
+export default async function Home() {
+  // Vercel says where a request comes from. The browser puts it right if that was a wrong guess.
+  const zone = (await headers()).get("x-vercel-ip-timezone");
+  const now = Date.now();
+  const date = dateAt(now, zone ?? "Europe/Rome");
   return (
-    <main>
-      <h1 className="sr">Archē, an open mathematical library</h1>
-      <Plant data={data}>
-        {trees().map((t, i) => (
-          <section key={t.id} className="listing__tree">
-            <h2 className="t-h1">{t.title}</h2>
-            <p className="quiet">The texts are drafts.</p>
-            {data.trees[i].chapters && (
-              <p>
-                <Link href={data.trees[i].chapters.href}>{data.trees[i].chapters.label}</Link>
-              </p>
-            )}
-            {designed()
-              .filter((q) => q.tree === t.id)
-              .map((q) => (
-                <article key={q.name}>
-                  <h3 className="t-h2">
-                    <Link href={`/inquiry/${q.name}`} prefetch={false}>
-                      {q.title}
-                    </Link>
-                  </h3>
-                  <p className="quiet">{plainText(q.question)}</p>
-                  <ol>
-                    {inOrder(q).map((m) => (
-                      <li key={m.handle} data-role={m.role}>
-                        <MemberLink m={m} />
-                        {m.role !== "spine" && <span className="tag">{m.role}</span>}
-                      </li>
-                    ))}
-                  </ol>
-                </article>
-              ))}
-          </section>
-        ))}
-        <section className="listing__tree">
-          <h2 className="t-h1">
-            <Link href="/plan" prefetch={false}>
-              The whole plan
-            </Link>
-          </h2>
-          <p className="quiet">Every subject with its questions, most of them still outlines.</p>
-        </section>
-        <section className="listing__tree">
-          <h2 className="t-h1">
-            <Link href="/library" prefetch={false}>
-              All subjects
-            </Link>
-          </h2>
-          <p className="quiet">The whole library, with what stands on no tree yet.</p>
-        </section>
-      </Plant>
-    </main>
+    <>
+      <script dangerouslySetInnerHTML={{ __html: FIRST_LOOK }} />
+      <Header />
+      <DayPage home date={date} hello={<Hello />} welcome={<Welcome facts={facts()} date={date} />} />
+    </>
   );
 }

@@ -1,0 +1,26 @@
+id: ring.circle.sphere
+kind: statement
+cluster: ring-circle
+status: draft
+title: Circle and sphere behave in opposite ways
+gist: With real coefficients the polynomial functions on the sphere factor in one way and those on the circle do
+  not, and with complex coefficients it is the reverse.
+body: |-
+  For a field $K$ let
+  $$C_K=K[x,y]/(x^2+y^2-1),\qquad S_K=K[x,y,z]/(x^2+y^2+z^2-1).$$
+  The rings $S_{\mathbb R}$ and $C_{\mathbb C}$ have unique factorisation, and the rings $C_{\mathbb R}$ and $S_{\mathbb C}$ do not.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: ring.content.unique
+  capability: read
+  reason: The table says where factorisation is unique.
+- atom: ring.circle.ring
+  capability: read
+  reason: Polynomial functions on the circle are trigonometric polynomials.
+relations:
+- relation: contrasts-with
+  target: ring.content.inheritance
+  reason: One more letter keeps unique factorisation, one more equation may destroy or restore it.

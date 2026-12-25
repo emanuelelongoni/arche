@@ -1,0 +1,90 @@
+# The mathematics that the reading states in its own prose and that no atom holds, with its certificates (R16).
+- id: m1
+  place: '"You can choose any of them"'
+  claim: On a cycle with four vertices let the integer differences be 4 around, in one direction, and add corrections c1, c2, c3, c4 to the four signs.
+    The corrected signs come from heights if and only if c1 + c2 + c3 + c4 = -16. In particular each single sign can be changed to -12.
+  lean:
+    path: lean/Arche/Developments/WhichSignIsWrong/Claim1.lean
+    declaration: Arche.Developments.WhichSignIsWrong.Claim1.certificate
+    scope: 'The whole claim, for all integer corrections. Also proved: if only one sign is changed, whichever it is, then -12 is the only value that fits.'
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m2
+  place: '"The first two parts become clear"'
+  claim: Let G be a graph and d, d' differences on G with values in an abelian group. If h are any heights, then d minus the differences of h has the same
+    sum as d along every closed walk. And d, d' have the same sum along every closed walk if and only if d' - d comes from heights.
+  lean:
+    path: lean/Arche/Developments/WhichSignIsWrong/Claim2.lean
+    declaration: Arche.Developments.WhichSignIsWrong.Claim2.certificate
+    scope: The whole claim, for every graph, finite or not, connected or not, and every abelian group.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m3
+  place: '"Then the sum around the whole yard is 0 as well"'
+  claim: Let a rectangle be divided into a times b squares by a grid (a, b >= 1), and let d be differences on the graph of its corners and edges. The sum
+    of d along the border, counterclockwise, is the sum over all squares of the sum of d counterclockwise around the square. So it is 0 if all these are
+    0.
+  lean:
+    path: lean/Arche/Developments/WhichSignIsWrong/Claim3.lean
+    declaration: Arche.Developments.WhichSignIsWrong.Claim3.certificate
+    scope: The whole claim, for all a, b ≥ 1 and every abelian group. The walk along the border begins at the lower left corner.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m4
+  place: '"In the village it is 8 - 5 + 1 = 4", and "Are four sums of 0 also enough"'
+  claim: The graph of the four villages and the hut has 5 vertices and 8 edges. Differences on it with values in an abelian group come from heights if the
+    sums around the four triangles are 0. For no three closed walks is this true of all differences with values in an abelian group that has more than one
+    element.
+  lean:
+    path: lean/Arche/Developments/WhichSignIsWrong/Claim4.lean
+    declaration: Arche.Developments.WhichSignIsWrong.Claim4.certificate
+    scope: 'The whole claim: the numbers 5 and 8, that the four triangles are enough for every abelian group, and that no three closed walks are enough
+      for any abelian group with more than one element.'
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m5
+  place: '"Two camps"'
+  claim: Let A be the group with the two elements 0 and 1. On every graph the constant 1 is a family of differences with values in A. It comes from heights
+    if and only if the graph can be coloured with two colours such that neighbours have different colours. Its sum along a walk is the length of the walk
+    modulo 2.
+  lean:
+    path: lean/Arche/Developments/WhichSignIsWrong/Claim5.lean
+    declaration: Arche.Developments.WhichSignIsWrong.Claim5.certificate
+    scope: The whole claim, for every graph, finite or not. The group is the integers modulo 2.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m6
+  place: '"With one stone missing, one element of A"'
+  claim: Consider the differences on the grid with values in A that have the sum 0 around every square but one, Q. (Around Q the sum may be anything, also
+    0.) Two of them differ by something that comes from heights if and only if their sums around Q are equal, and every element of A is the sum around Q
+    for one of them.
+  lean:
+    path: lean/Arche/Developments/WhichSignIsWrong/Claim6.lean
+    declaration: Arche.Developments.WhichSignIsWrong.Claim6.certificate
+    scope: The whole claim, for every grid, every square Q in it and every abelian group A.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer

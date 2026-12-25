@@ -23,13 +23,12 @@ for (const q of inquiries)
     if (!r.exists) continue;
     if (!devs.has(r.exists)) errors.push(`${q.id}/${r.id}: ${r.exists} is not written`);
     if (home.has(r.exists)) errors.push(`${r.exists} stands in ${home.get(r.exists)} and in ${q.id}/${r.id}`);
-    if (!q.designed) errors.push(`${q.id}: holds ${r.exists} and is not designed, so the garden does not show it`);
+    if (!q.designed) errors.push(`${q.id}: holds ${r.exists} and is not designed, so its reading has no page in the plan`);
     home.set(r.exists, `${q.id}/${r.id}`);
   }
 for (const d of devs) if (!home.has(d)) errors.push(`${d} is written and stands in no inquiry`);
 
 for (const q of designed) if (!q.title) errors.push(`${q.id}: designed, and without a title`);
-for (const name of Object.keys(garden.places)) if (!designed.some((q) => q.id === name)) errors.push(`places: there is no designed inquiry "${name}"`);
 for (const s of garden.shelves) {
   if (!plan.trees.some((t) => t.id === s.tree)) errors.push(`shelves: there is no tree "${s.tree}"`);
   if (!existsSync(path.join(root, "library/index", s.index, "edition.json"))) errors.push(`shelves: there is no index "${s.index}"`);

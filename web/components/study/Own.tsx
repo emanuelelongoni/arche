@@ -5,7 +5,7 @@ import { usePathname } from "next/navigation";
 import { titleOf } from "../../lib/study/space";
 import { blank, remove, save, useHas } from "../../lib/study/store";
 
-const KIND: [string, string][] = [["/read/", "Reading"], ["/atom/", "Statement"], ["/inquiry/", "Inquiry"]];
+const KIND: [string, string][] = [["/read/", "Reading"], ["/atom/", "Statement"], ["/inquiry/", "Inquiry"], ["/day/", "Page of the day"]];
 
 /** In the header of every page: to keep the page, and the way to the desk. */
 export function Own() {
@@ -26,13 +26,6 @@ export function Own() {
             <path d="M7 4h10v16l-5-4.2L7 20z" />
           </svg>
         </button>
-      )}
-      {path !== "/find" && (
-        <Link href="/find" prefetch={false} aria-label="Find something in the library" title="Find">
-          <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
-            <path d="M16.5 10.5a6 6 0 1 1-12 0a6 6 0 0 1 12 0M15 15l5 5" />
-          </svg>
-        </Link>
       )}
       {path !== "/desk" && (
         <Link href="/desk" prefetch={false} aria-label="Your desk" title="Your desk">

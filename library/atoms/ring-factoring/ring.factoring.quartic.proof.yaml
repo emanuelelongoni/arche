@@ -1,0 +1,56 @@
+id: ring.factoring.quartic.proof
+kind: proof
+cluster: ring-factoring
+status: draft
+title: Two quadratics with opposite middle terms
+gist: The missing cubic, quadratic and linear terms leave only two possibilities for a product of two quadratics.
+body: |-
+  *The argument*
+
+  *Step 1.* The two identities hold. The first is a difference of two squares, and so is the second, since $(X^2+2b^2)^2-(2bX)^2=X^4+4b^4$.
+
+  *Step 2.* If $X^4+c$ has a factor of degree $1$, then (a) holds. By [[ring.poly.remainder]] there is a root $r\in K$, and $c=-(r^2)^2$.
+
+  *Step 3.* If $X^4+c$ is a product of two quadratic polynomials, then (a) or (b) holds. Dividing by constants we may take both with leading coefficient $1$. The coefficient of $X^3$ is $0$, so
+  $$X^4+c=(X^2+uX+v)(X^2-uX+w)$$
+  and comparing the other coefficients gives $v+w=u^2$, $u(w-v)=0$ and $vw=c$. If $u=0$, then $w=-v$ and $c=-v^2$. If $u\ne0$, then $w=v$, so $2v=u^2\ne0$. Hence $2\ne0$ in $K$, and with $b=\frac u2$ we get $v=2b^2$ and $c=v^2=4b^4$. By [[ring.poly.product-degree]] there are no other cases.
+
+  *Step 4.* The polynomial $X^4+1$ factors exactly if $-1$, $2$ or $-2$ is a square. The first condition of the statement says that $-1$ is a square. If $1=4b^4$, then $(2b^2-1)(2b^2+1)=0$, so $2b^2=\pm1$, and $(2b)^2=4b^2$ is $2$ or $-2$. Conversely let $s^2=2$ or $s^2=-2$. If $2=0$ in $K$, then $-1=1$ is a square. Otherwise put $b=\frac s2$. Then $4b^4=\frac{s^4}4=1$. In $\mathbb Q$ none of the three numbers is a square. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: ring.factoring.quartic
+requires:
+- atom: ring.poly.remainder
+  capability: apply
+  reason: A linear factor gives a root.
+- atom: ring.poly.product-degree
+  capability: apply
+  reason: Degrees add, so the two factors have the degrees one and three, or two and two.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The two identities hold.
+  title: The two identities
+- id: s2
+  output: If $X^4+c$ has a factor of degree $1$, then (a) holds.
+  title: A linear factor
+- id: s3
+  output: If $X^4+c$ is a product of two quadratic polynomials, then (a) or (b) holds.
+  title: Two quadratic factors
+- id: s4
+  output: The polynomial $X^4+1$ factors exactly if $-1$, $2$ or $-2$ is a square.
+  title: The case of one
+  after:
+  - s1
+  - s2
+  - s3
+lean:
+  path: lean/Arche/Lessons/Next/N1Factoring/Quartic.lean
+  declaration: Arche.Lessons.Next.N1Factoring.Quartic.quartic
+  scope: 'Everything, by the four steps of the prose: the two identities, a root gives (a), the comparison of coefficients
+    in two quadratic factors gives (a) or (b), and the case c = 1 with the three squares, over every field and also
+    when 2 = 0. The two statements over the rational numbers are included.'

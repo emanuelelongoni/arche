@@ -29,6 +29,7 @@ One lane is one tree of the plan. It writes the readings of the designed inquiri
 | `combinatorics` | `12-combinatorics` | w9 |
 | `linear` | `02-linear` | l1 and l2 |
 | `geometry` | `09-geometry` | g1, with `affine` |
+| `cycles` | in `01-groups` the inquiry `cycles` only | its design of 25 December |
 
 `groups` is written by the sessions that write it now. Bridges between two trees, `arcs.yaml`, and the joins of older pages belong to the *keeper of the joins* (below).
 

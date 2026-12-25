@@ -1,0 +1,95 @@
+id: cat.maps.isomorphisms-torsor.proof
+kind: proof
+cluster: cat-maps
+status: draft
+title: Compare two isomorphisms by going back along one of them
+gist: Two isomorphisms from A to B differ by the arrow that goes back along the first and forth along the second.
+body: |-
+  *The idea*
+
+  Let $j$ and $k$ be two isomorphisms from $A$ to $B$. Going back along $j$ and then forth along $k$ is an automorphism of $B$. It is the only thing that has to be known besides $j$ in order to know $k$.
+
+  *The argument*
+
+  *Step 1.* The rule $b\cdot j=b\circ j$ is a free action of $\operatorname{Aut}(B)$ on $\operatorname{Iso}(A,B)$. The arrow $b\circ j$ is an isomorphism from $A$ to $B$ [[cat.iso.closure]]. The laws of an action are the laws of the category: $1_B\circ j=j$ and $(b\circ b')\circ j=b\circ(b'\circ j)$. If $b\circ j=j$, compose with $j^{-1}$ on the right. This gives $b=1_B$. So only the neutral element leaves some $j$ where it is.
+
+  *Step 2.* If $A\cong B$, this action is transitive. The set $\operatorname{Iso}(A,B)$ is then not empty. For $j$ and $k$ in it put $b=k\circ j^{-1}$. This is an automorphism of $B$, and $b\circ j=k$. With the first step $\operatorname{Iso}(A,B)$ is a torsor under $\operatorname{Aut}(B)$.
+
+  *Step 3.* The rule $j\cdot a=j\circ a$ is a free right action of $\operatorname{Aut}(A)$ on $\operatorname{Iso}(A,B)$, and it is transitive if $A\cong B$. We have $j\circ1_A=j$ and $(j\circ a)\circ a'=j\circ(a\circ a')$. If $j\circ a=j$, compose with $j^{-1}$ on the left and get $a=1_A$. For given $j$ and $k$ the automorphism $a=j^{-1}\circ k$ satisfies $j\circ a=k$. This completes part (a).
+
+  *Step 4.* For every $j\in\operatorname{Iso}(A,B)$ the map $c_j$ is an isomorphism of groups, and $c_{b\circ j}(a)=b\circ c_j(a)\circ b^{-1}$. The arrow $j\circ a\circ j^{-1}$ is an isomorphism from $B$ to $B$. In the product of two such arrows the middle cancels:
+  $$(j\circ a\circ j^{-1})\circ(j\circ a'\circ j^{-1})=j\circ(a\circ a')\circ j^{-1}.$$
+  So $c_j$ is a homomorphism. The map $b\mapsto j^{-1}\circ b\circ j$ undoes it on both sides. Since $(b\circ j)^{-1}=j^{-1}\circ b^{-1}$, we get $c_{b\circ j}(a)=b\circ j\circ a\circ j^{-1}\circ b^{-1}$, as claimed.
+
+  *Step 5.* If $A\cong B$ and $\operatorname{Aut}(A)$ is finite, the three sets have the same number of elements. Choose one $j\in\operatorname{Iso}(A,B)$. By the third step $a\mapsto j\circ a$ is a bijection from $\operatorname{Aut}(A)$ to $\operatorname{Iso}(A,B)$. By the first two steps $b\mapsto b\circ j$ is a bijection from $\operatorname{Aut}(B)$ to $\operatorname{Iso}(A,B)$. $\blacksquare$
+
+  *Remarks*
+
+  Part (a) for one of the two groups does not need the other. Only the choice of $j$ in part (b) connects them, and this choice is seen in the result unless $\operatorname{Aut}(B)$ is commutative.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+proves: cat.maps.isomorphisms-torsor
+requires:
+- atom: cat.maps.groupoid
+  capability: read
+  reason: Use that automorphisms form a group with composition as multiplication.
+- atom: cat.iso.closure
+  capability: apply
+  reason: A composite of isomorphisms is an isomorphism, with the inverses in the opposite order.
+- atom: grp.actions.torsor
+  capability: read
+  reason: A torsor is a set with a free and transitive action.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: The rule $b\cdot j=b\circ j$ is a free action of $\operatorname{Aut}(B)$ on $\operatorname{Iso}(A,B)$.
+  title: The left action is free
+- id: s2
+  output: If $A\cong B$, this action is transitive.
+  title: The left action is transitive
+  after:
+  - s1
+- id: s3
+  output: The rule $j\cdot a=j\circ a$ is a free right action of $\operatorname{Aut}(A)$ on $\operatorname{Iso}(A,B)$,
+    and it is transitive if $A\cong B$.
+  title: The right action
+- id: s4
+  output: For every $j\in\operatorname{Iso}(A,B)$ the map $c_j$ is an isomorphism of groups, and $c_{b\circ j}(a)=b\circ
+    c_j(a)\circ b^{-1}$.
+  title: Conjugation carries one group to the other
+- id: s5
+  output: If $A\cong B$ and $\operatorname{Aut}(A)$ is finite, the three sets have the same number of elements.
+  title: The count
+  after:
+  - s1
+  - s2
+  - s3
+hypotheses:
+- hypothesis: The arrows between two objects form a set.
+  used_in:
+  - s1
+  - s3
+  - s4
+- hypothesis: $A\cong B$, for the transitivity and in part (c).
+  used_in:
+  - s2
+  - s3
+  - s5
+- hypothesis: $\operatorname{Aut}(A)$ is finite, in part (c).
+  used_in:
+  - s5
+lean:
+  path: lean/Arche/Lessons/First/W3Maps/Groupoids.lean
+  declaration: Arche.Lessons.First.W3Maps.Groupoids.isomorphisms_torsor
+  scope: 'Parts (a), (b) and (c) for two objects of any category, by the five steps of the prose. Mathlib''s Aut
+    multiplies as the prose does: ab is first b, then a; the right action of Aut(A) is written as an action of the
+    opposite group. The remark that c_j is independent of j exactly if Aut(B) is commutative is the separate theorem
+    conj_independent_iff.'

@@ -2,16 +2,34 @@ id: cat.products.arrows
 kind: definition
 cluster: cat-products
 status: draft
+title: Categories
+gist: Objects, arrows between them and a composition with two laws are all that the general arguments use.
 body: |-
-  A category has objects, arrows with specified sources and targets,
-  identity arrows and associative composition. If u goes from S to P
-  and p from P to X, then p ∘ u goes from S to X. Inserting a matching
-  identity on either side leaves the arrow unchanged. An isomorphism
-  f from P to Q admits a g from Q to P with g ∘ f = id_P and f ∘ g = id_Q.
+  *The data*
 
-  We use sets with functions as our running category. A function assigns
-  one output to every input. Two functions with the same source and target
-  agree when their outputs agree at each input.
+  A *category* consists of
+
+  - *objects* $A,B,C,\ldots$,
+  - *arrows*, each with one object as its *source* and one object as its *target*. We write $f:A\to B$ for an arrow with source $A$ and target $B$. Arrows are also called *morphisms*.
+  - for each object $A$ an *identity arrow* $1_A:A\to A$, also written $\mathrm{id}_A$,
+  - for each pair of arrows $u:S\to P$ and $p:P\to X$, where the second begins at the object at which the first ends, a *composite* $p\circ u:S\to X$. It is read "first $u$, then $p$".
+
+  *The two laws*
+
+  - *Associativity.* If $u:S\to P$, $p:P\to X$ and $q:X\to Y$, then $q\circ(p\circ u)=(q\circ p)\circ u$.
+  - *Identities.* If $f:A\to B$, then $1_B\circ f=f=f\circ1_A$. So inserting a matching identity on either side leaves an arrow unchanged.
+
+  *Isomorphisms*
+
+  An *isomorphism* $f$ from $P$ to $Q$ is an arrow $f:P\to Q$ for which there is an arrow $g:Q\to P$ with $g\circ f=1_P$ and $f\circ g=1_Q$.
+
+  *The first example*
+
+  Sets are the objects of a category whose arrows are the functions. A function assigns one output to every input. Its source and target are part of it. Two functions with the same source and target are equal if their outputs agree at each input. The composite is given by $(p\circ u)(s)=p(u(s))$, and the identity function sends each element to itself. In the same way one takes groups with their homomorphisms.
+
+  *What the definition does not ask*
+
+  The objects need not be sets, and the arrows need not be functions. Nothing is said about elements. What can be proved from the two laws alone holds in every category.
 source:
   path: library/evidence/pair-codes.md
   original: true

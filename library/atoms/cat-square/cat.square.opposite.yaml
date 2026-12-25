@@ -2,11 +2,13 @@ id: cat.square.opposite
 kind: definition
 cluster: cat-square
 status: draft
+title: The opposite category
+gist: Every category has a mirror image, in which the same arrows run the other way.
 body: |-
-  In Cᵒᵖ keep the objects of C and view f : A → B as f★ : B → A.
-  Identities remain identities. If g : B → D, put f★ ∘ g★ = (g ∘ f)★. We
-  mark the change of category explicitly. This construction asks for no
-  inverse of f.
+  Let $C$ be a category. The *opposite category* $C^{op}$ has the same objects. For each arrow $f:A\to B$ of $C$ it has one arrow $f^\star:B\to A$, and no others. The identities are the $(1_A)^\star$. If $g:B\to D$ is an arrow of $C$, then
+  $$f^\star\circ g^\star=(g\circ f)^\star .$$
+
+  The arrow $f^\star$ is $f$ itself, read in the other direction. It is not an inverse of $f$, and the construction does not ask that $f$ has one. The star reminds us in which category an arrow is composed.
 source:
   path: library/sources/S.p071-074.paths.json
   part: opposite

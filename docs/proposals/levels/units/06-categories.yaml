@@ -2,6 +2,11 @@ id: categories
 title: Category theory
 shape: A turntable. It has few theorems of its own at the start; other trees are placed on it and turned.
 treatises:
+  - id: cat-first
+    title: First words
+    about: Categories, functors and universal properties, from the beginning.
+    inquiries:
+      - id: through-maps
   - id: arrows
     title: Arrows
     about: Thinking with arrows only.
@@ -9,43 +14,6 @@ treatises:
       - id: arrows-first
         question: Is an object anything more than the arrows into it?
         readings:
-          - id: what-arrows-allowed
-            question: What are arrows allowed to be?
-            role: spine
-            atoms:
-              - cat.arrows.composite
-              - cat.arrows.idle
-              - cat.arrows.laws
-              - cat.arrows.regroup
-              - cat.arrows.reversible
-              - cat.examples.concrete-laws
-              - cat.examples.matrices
-              - cat.examples.orders
-              - cat.examples.partial-functions
-              - cat.examples.relations
-              - cat.examples.rings-and-boolean-algebras
-              - cat.order.thin
-            nearby:
-              - cat.examples.choices-of-groups
-              - cat.examples.entailment
-              - cat.examples.operations
-              - cat.order.antisymmetry
-          - id: what-can-cancelled
-            question: What can be cancelled?
-            role: spine
-            atoms:
-              - cat.cancel.epic-rules
-              - cat.cancel.injective
-              - cat.cancel.iso-criteria
-              - cat.cancel.loop
-              - cat.cancel.monic-rules
-              - cat.cancel.retraction
-              - cat.cancel.surjective
-              - cat.cancel.thin-arrows
-              - cat.cancel.unbalanced-functions
-            nearby:
-              - cat.cancel.edges
-              - cat.cancel.set
           - id: points-see-everything
             question: Do points see everything?
             role: spine
@@ -81,26 +49,6 @@ treatises:
       - id: forgetting
         question: What does a category forget about its objects?
         readings:
-          - id: when-two-objects-same
-            question: When are two objects the same?
-            role: spine
-            atoms:
-              - cat.iso.concrete
-              - cat.iso.equivalence-relation
-              - cat.iso.hom-bijections
-              - cat.iso.identity-unique
-              - cat.iso.inverse-unique
-              - cat.iso.isomorphic-examples
-              - cat.forget.conservative
-              - cat.forget.faithful
-              - cat.forget.laws
-            nearby:
-              - cat.forget.marked
-              - cat.forget.paths
-              - cat.forget.routes
-              - cat.forget.unit
-              - cat.iso.arrows-only-equivalent
-              - cat.iso.closure
           - id: when-two-categories-same
             question: When are two categories the same?
             role: spine
@@ -112,17 +60,12 @@ treatises:
               - cat.bidual.undo
             nearby:
               - cat.examples.atoms
-          - id: group-category
-            question: Is a group a category?
-            role: spine
-            atoms:
-              - cat.group.functors
-              - cat.group.invertible
-              - cat.group.monoid
-              - cat.group.one-object
-              - cat.graphs.category
-              - cat.graphs.underlying
-              - grp.actions.action-as-functor
+              - cat.forget.faithful
+              - cat.forget.laws
+              - cat.forget.marked
+              - cat.forget.paths
+              - cat.forget.routes
+              - cat.forget.unit
           - id: what-turning-all-arrows-round
             question: What does turning all the arrows round prove?
             role: tangent

@@ -783,6 +783,14 @@ import Arche.Developments.NameForEveryNumber.Claim6
 import Arche.Developments.NameForEveryNumber.Claim7
 import Arche.Developments.NameForEveryNumber.Claim8
 import Arche.Developments.NameForEveryNumber.Claim9
+import Arche.Developments.SameCut.Claim5
+import Arche.Developments.SameGraph.Claim1
+import Arche.Developments.SameGraph.Claim2
+import Arche.Developments.SameGraph.Claim3
+import Arche.Developments.EveryPoint.Claim1
+import Arche.Developments.EveryPoint.Claim2
+import Arche.Developments.EveryPoint.Claim3
+import Arche.Developments.EveryPoint.Claim4
 import Arche.Developments.DigitsToTheLeft.Claim1
 import Arche.Developments.DigitsToTheLeft.Claim2
 import Arche.Developments.DigitsToTheLeft.Claim3

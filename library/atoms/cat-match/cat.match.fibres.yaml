@@ -1,0 +1,29 @@
+id: cat.match.fibres
+kind: statement
+cluster: cat-match
+status: draft
+title: Pulling back copies the fibres
+gist: The fibre of a pulled back map over x is the fibre of the old map over the image of x, so the properties of
+  all fibres pass on.
+body: |-
+  Let $f:X\to Z$ and $g:Y\to Z$ be functions, let $P=\{(x,y)\in X\times Y:f(x)=g(y)\}$, and let $p:P\to X$ be the first projection.
+
+  (a) For each $x\in X$ the map $(x,y)\mapsto y$ is a bijection from $p^{-1}(x)$ to $g^{-1}(f(x))$.
+
+  (b) If $g$ is surjective, or injective, or bijective, then $p$ has the same property. If each fibre of $g$ has $n$ elements, then so has each fibre of $p$.
+
+  (c) If $X$, $Y$ and $Z$ are finite, then $|P|=\sum_{z\in Z}|f^{-1}(z)|\cdot|g^{-1}(z)|$.
+
+  (d) If $f$ and $g$ are homomorphisms of groups, then $P$ is a subgroup of $X\times Y$, and $\ker p$ is isomorphic to $\ker g$.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: cat.pullback.book
+  capability: read
+  reason: The pullback of sets consists of the matching pairs.
+relations:
+- relation: illuminates
+  target: cat.pullback-laws.sets
+  reason: An inverse image is the case of an inclusion, whose fibres have at most one element.

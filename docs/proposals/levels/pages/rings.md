@@ -663,7 +663,7 @@ One rarely has to find the factors. A factor is a choice of roots that belong to
    - *Needs* [What does a linear map do to every volume?](linear.md#determinant): The determinant of a product is the product of the determinants.
    - *Helped by* [What if a prime divides almost all coefficients?](#polynomials): Many cases follow from the drawing alone.
    - *Leads to* [Which extensions are made of $n$th roots?](fields.md#kummer): Which fields come from adjoining an $n$th root?
-   - *Leads to* [How do degrees multiply?](fields.md#adjoin): The table of the products of powers at the end of the proof is a general rule about degrees.
+   - *Leads to* [Does a root of one equation help with another?](fields.md#adjoin): The table of the products of powers at the end of the proof is a general rule about degrees.
    - *For the writer:* The exponent $4$ is settled by the first page, and so is the wrong turn "check that $a$ is not a power". So begin with $X^9-2$ and take the root in two steps, $\beta^3=2$ and then $\alpha^3=\beta$. The new wrong turn is "if $a$ is no power, its root is none in the larger field". But $2i=(1+i)^2$, with $a=-4$. If the square root $\beta$ of $a$ is a square $(x+y\beta)^2$, then $a=-4x^4$, and so $-4$ is found and not guessed. For odd primes the determinant of the multiplication by $\beta$ decides. Say early that the theorem has to be proved for all fields at once, because the proof changes the field. This is the hardest page of the inquiry. The problem x.ring.factoring.sixty-four belongs here, and also the question why $\sqrt[3]4$ is a square in the field that it generates.
 8. **Do two polynomials share a root, if nobody can find the roots?** 6 atoms.
    - *Answer:* Division with remainder tells. It finds the greatest common divisor with the given coefficients, and this does not change in any larger field. For two polynomials with whole coefficients one number, the resultant, says modulo which primes they meet, apart from the primes that divide a leading coefficient.
@@ -675,7 +675,7 @@ One rarely has to find the factors. A factor is a choice of roots that belong to
    - *Needs* [What does a determinant say where one cannot divide?](linear.md#determinant): A matrix times its adjugate is the determinant times the unit matrix.
    - *Helped by* [What do the remainders of a polynomial say about its factors?](#polynomials): Reducing coefficients modulo a prime.
    - *Leads to* [How does one count a meeting point?](geometry.md#bezout): With polynomials in $Y$ as coefficients the resultant finds the points where two curves meet.
-   - *Leads to* [What does the derivative detect?](fields.md#separable): What do a polynomial and its derivative have in common?
+   - *Leads to* [When can two roots of an irreducible polynomial coincide?](fields.md#places-for-a-field): What do a polynomial and its derivative have in common?
    - *For the writer:* The wrong turn is "in a larger field the two may get a new common factor". They get new factors, but the equation $uf+vg=1$ stays true wherever one goes. Over the integers there may be another number in the place of $1$. For $X^2+1$ and $X^3-X-1$ it is $5$, and modulo $5$ both have the root $2$. Say why a second method is needed at all: repeated division answers for one field at a time, and the determinant for all primes at once. Show the matrix of $(u,v)\mapsto uf+vg$ once with whole numbers and once modulo $5$, where its rank drops.
 9. **Can one see that a factor occurs twice without finding it?** 6 atoms.
    - *Answer:* Yes. Compare the polynomial with its derivative. A factor that occurs twice divides both. In characteristic $0$ the quotient by the greatest common divisor contains each irreducible factor once. Over a finite field some factors can disappear. Divide the common divisor by the factors that were found, as often as possible. What is left is a $p$th power, and one can take the root.
@@ -685,7 +685,7 @@ One rarely has to find the factors. A factor is a choice of roots that belong to
    - *Afterwards the reader can* give a field and an irreducible polynomial over it that has a double root in a larger field
    - *Needs* [Do two polynomials share a root, if nobody can find the roots?](#polynomials): A common divisor can be found without roots, and does not change in larger fields.
    - *Needs* [When is the power of a sum the sum of the powers?](#first-rings): In characteristic $p$ the $p$th power of a sum is the sum of the $p$th powers.
-   - *Leads to* [What does the derivative detect?](fields.md#separable): What happens over fields in which not every element is a $p$th power?
+   - *Leads to* [How often can a root of an irreducible polynomial be repeated?](fields.md#separable): What happens over fields in which not every element is a $p$th power?
    - *Leads to* [Why is Fermat's equation easy for polynomials?](#real-roots): Counting what $f$ and $f'$ have in common proves Fermat's theorem for polynomials.
    - *Leads to* [Can one count the factors modulo a prime before finding any?](#polynomials): Without repeated factors one can count the factors.
    - *For the writer:* The wrong turn is "only constants have the derivative $0$, so dividing by the common divisor always works". For $X^2+1$ over $\mathbb F_2$ the common divisor is everything, and what remains is $1$. The place where it fails is the factor $m$ in $m(X-a)^{m-1}$. The derivative is defined by its rule here, without limits. The picture is a real graph that touches the axis. State the characteristic in each sentence of this page.
@@ -1100,7 +1100,7 @@ A module over a commutative ring can be looked at in four ways, at a point, near
 4. **Are fractional exponents enough?** *(tangent)* 2 atoms.
    - *Needs, traced:* [When does a factorisation lift?](#completion)
 5. **What does a complete ring contain?** *(tangent)* 2 atoms.
-   - *Needs, traced:* [When does a factorisation lift?](#completion) · [What does the derivative detect?](fields.md#separable)
+   - *Needs, traced:* [When does a factorisation lift?](#completion) · [How often can a root of an irreducible polynomial be repeated?](fields.md#separable)
 
 <a id="depth"></a>
 
@@ -1186,7 +1186,7 @@ Existence theorems turned into procedures.
 ### How are the real roots of a polynomial counted?
 
 1. **What do signs of coefficients show?** 4 atoms.
-   - *Needs, traced:* [Is there a field where nothing is missing?](fields.md#adjoin)
+   - *Needs, traced:* [Why does one square root pay for all real equations?](fields.md#adjoin)
 2. **Where do the roots of the derivative lie?** 1 atoms.
 3. **Why is Fermat's equation easy for polynomials?** *(tangent)* 2 atoms.
 

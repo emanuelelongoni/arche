@@ -33,5 +33,13 @@ annotations:
 requires:
 - atom: grp.pgroups.cyclic-index-p-normal-form
   capability: apply
-  reason: The normal-form power formula reduces the answer to an exponent obtained by summing a finite
-    geometric series.
+  reason: The normal-form power formula reduces the answer to an exponent obtained by summing a finite geometric
+    series.
+lean:
+  path: lean/Arche/Lessons/PGroups/ModularGroupProperties.lean
+  declaration: Arche.Lessons.PGroups.ModularGroupProperties.sum_a_geometric_series
+  scope: The statement proved is the power formula, grp.pgroups.modular-group-power-formula, for every integer a
+    and every b at least 0, in every group of order p^n (n at least 3) with the pair (x, y) of the prose. As in
+    the prose, the power formula of the normal form gives an exponent which is a geometric series, summed modulo
+    p^(n-1) by the binomial theorem. For p = 2 the Lean theorem does not need n at least 4, so it also covers n
+    = 3.

@@ -37,5 +37,16 @@ import Arche.Lessons.Next.N2Self.Pentagon
 import Arche.Lessons.Next.N2Self.Q8ByRotations
 import Arche.Lessons.Next.N2Self.ThreeQuarters
 import Arche.Lessons.Next.N2Self.Translations
+import Arche.Lessons.Next.N2Sums.Coins
+import Arche.Lessons.Next.N2Sums.CountLattices
+import Arche.Lessons.Next.N2Sums.ExponentSplits
+import Arche.Lessons.Next.N2Sums.FalseTypes
+import Arche.Lessons.Next.N2Sums.MinusOne
+import Arche.Lessons.Next.N2Sums.MissingEdge
+import Arche.Lessons.Next.N2Sums.Random
+import Arche.Lessons.Next.N2Sums.Ring
+import Arche.Lessons.Next.N2Sums.Sizes
+import Arche.Lessons.Next.N2Sums.Surjections
+import Arche.Lessons.Next.N2Sums.TurnedOver
 
 -- Certificates of lane n2 of docs/commissions/next-designs. `tools/lean_accept.py --attach Next_n2` writes the imports.

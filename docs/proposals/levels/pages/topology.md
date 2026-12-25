@@ -588,3 +588,37 @@ Surfaces, manifolds, knots and bundles.
    - *Needs, traced:* [What does colouring a diagram prove?](#knots)
 4. **Why have the two presentations of the trefoil the same group?** *(bridge)* 3 atoms.
    - *Needs, traced:* [What is the largest group that obeys given relations?](groups.md#presentations) · [When are two presentations the same group?](groups.md#presentations) · [What does a set of elements generate?](groups.md#subgroups)
+
+## Shapes in data, in dimension three, and after suspending
+
+Three subjects of a master's course that begin with homology.
+
+<a id="persist"></a>
+
+### Which holes in a cloud of points are real?
+
+1. **What does it mean that a hole lasts?** 2 atoms.
+   - *Needs, traced:* [What do Tor and Ext continue?](algebra.md#extensions-modules) · [Why has a boundary no boundary?](#homology) · [Which matrices are equivalent over the integers?](rings.md#pid-modules)
+   - *Missing, statement:* A filtered finite complex has, over a field, a homology that splits into intervals in one way. The structure theorem over a principal ideal domain, read as a bar code.
+   - *Missing, statement:* The bar codes of two functions on a finite complex are no further apart than the functions. Stability makes the picture usable for data with errors.
+
+<a id="three-dim"></a>
+
+### Along which surfaces does a three-dimensional space come apart?
+
+1. **Why can every closed three-dimensional space be cut into two simple halves?** 1 atoms.
+   - *Needs, traced:* [What do all the homotopy groups together know about a space?](#fibrations) · [How are local functions added up?](#functions-enough) · [How does a vector field move points?](#manifolds) · [What does a pass look like?](#morse)
+   - *Missing, statement:* Every closed orientable triangulated three-manifold has a Heegaard splitting. The first general statement about three-manifolds.
+2. **What are the prime pieces?** 0 atoms.
+   - *Missing, statement:* Every closed orientable three-manifold is a connected sum of finitely many prime ones (Kneser), in one way up to order (Milnor). May have to be quoted in part.
+
+<a id="suspend-for-ever"></a>
+
+### What remains after suspending for ever?
+
+1. **When do homotopy groups stop changing?** 1 atoms.
+   - *Needs, traced:* [What do all the homotopy groups together know about a space?](#fibrations) · [Why does the count not depend on the triangles?](#homology)
+   - *Missing, statement:* Freudenthal's suspension theorem. It makes the stable groups possible.
+2. **What does cohomology know beyond its product?** 1 atoms.
+   - *Needs, traced:* [How are holes computed from two halves?](#homology)
+   - *Missing, statement:* The Steenrod squares: existence and the rules that determine them. They show that some maps of spheres are essential after every suspension.

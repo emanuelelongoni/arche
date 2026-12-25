@@ -1,0 +1,36 @@
+id: logic.machines.false-idle-steps.witness
+kind: witness
+cluster: logic-machines
+status: draft
+title: Everything becomes one point
+gist: An endless run whose steps are all sent to waiting looks finished from outside.
+body: |-
+  Let $C=\mathbb N$ with the step $n\mapsto n+1$. Let $D$ have a single configuration, which is final. Let $r$ be the only map $C\to D$. If $s(n)=n+1$, then $r(n)=r(n+1)$, so the run from $r(n)$ reaches $r(n+1)$ after $0$ steps. No configuration of $C$ is final, so the second condition asks for nothing. But no run in $C$ stops, and the run in $D$ stops at once.
+
+  *What is true*
+
+  If the run from $c$ stops, then so does the run from $r(c)$, also when standing still is allowed. The other direction needs that no infinite run is sent to finitely many steps. This is guaranteed if each step becomes at least one step.
+source:
+  path: docs/proposals/levels/units/15-computation.yaml
+  original: true
+references: []
+refutes: logic.machines.false-idle-steps
+requires:
+- atom: logic.machines.system
+  capability: apply
+  reason: Both small systems are read directly from the definition.
+relations:
+- relation: contrasts-with
+  target: logic.machines.simulation
+  reason: There each step takes time, and the conclusion holds.
+parts:
+- id: what-is-true
+  title: What is true
+lean:
+  path: lean/Arche/Lessons/Next/N13Machines/Simulation.lean
+  declaration: Arche.Lessons.Next.N13Machines.Simulation.idleSteps
+  scope: The step n↦n+1 on the natural numbers and the system with one final configuration satisfy the two weakened
+    conditions, no run of the first stops, the run of the second stops after 0 steps, and so the claim is false.
+    From "What is true", the direction that survives is idleSteps_true, and idleSteps_converse gives the other one
+    when the images of an endless run are reached after arbitrarily many steps; that one step or more suffices is
+    the theorem on simulations.

@@ -1,0 +1,23 @@
+id: logic.machines.bounded-run
+kind: statement
+cluster: logic-machines
+status: draft
+title: With bounded memory a run stops soon or never
+gist: A run that stays among finitely many configurations can be decided by watching it for a known time.
+body: |-
+  (a) If a configuration occurs twice in a run, then the run never stops. From the first of the two places on it repeats the same finite list of configurations for ever.
+
+  (b) If only $N$ different configurations occur in a run, then it stops after $N-1$ steps, or it never stops and one of its configurations $c_0,\ldots,c_N$ occurs twice among them.
+
+  (c) Let a register machine have $l$ lines, of which the last one says *stop*, and $k$ registers. If in a run all contents of registers are smaller than $B$, then the run stops after at most $(l-1)B^k$ steps, or it never stops.
+source:
+  path: docs/proposals/levels/units/15-computation.yaml
+  original: true
+references: []
+requires:
+- atom: logic.machines.system
+  capability: read
+  reason: Know configurations, the step and what it means that a run stops.
+- atom: logic.diagonal.register-machine
+  capability: read
+  reason: Part (c) speaks of the lines and registers of such a machine.

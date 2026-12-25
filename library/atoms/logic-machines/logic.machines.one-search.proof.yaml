@@ -1,0 +1,63 @@
+id: logic.machines.one-search.proof
+kind: proof
+cluster: logic-machines
+status: draft
+title: Let the clock run beside the machine
+gist: The configuration after a given number of steps is found without any search, and one searches only for the
+  time.
+body: |-
+  *The idea*
+
+  To say where a run is after $t$ steps one does not have to wait for anything. One carries out $t$ steps. Only the question how many steps are needed asks for a search, and it is asked once.
+
+  *The argument*
+
+  *Step 1.* The line $L(x,t)$ and the contents $R_1(x,t),\ldots,R_k(x,t)$ after $t$ steps are primitive recursive functions of $(x,t)$, if the machine is started with $x$ and we let it stand still in the last line. At the time $0$ they are $1$, the numbers $x_1,\ldots,x_n$, and $0$. The values at the time $t+1$ are found from those at the time $t$ by distinguishing finitely many cases, namely which line is the current one and whether the register in question is $0$. In each case the new values are the old ones, or the old ones with $1$ added or subtracted, or a constant. So one step is primitive recursive. We put the $k+1$ values together into one number by pairs, so that one recursion on $t$ gives all of them.
+
+  *Step 2.* Let $l$ be the last line. The functions $g(x,t)=l-L(x,t)$ and $u(x,t)=R_{n+1}(x,t)$ have the properties (a) and (b). The number $l-L(x,t)$ is not negative, and it is $0$ exactly if the machine has reached the last line by the time $t$. This happens for some $t$ if and only if $f(x)$ is defined. The machine then stands still, so it remains true later, and $R_{n+1}$ contains $f(x)$.
+
+  *Step 3.* Every computable partial function is of the form $x\mapsto u(x,t(x))$, where $t(x)$ is the least $t$ with $g(x,t)=0$ and $g,u$ are primitive recursive. By [[logic.diagonal.register-machine]] it is computed by a register machine, and Step 2 applies. Here a single search occurs. $\blacksquare$
+
+  *Remarks*
+
+  The search cannot be avoided altogether, since a function that is made without search is total. It cannot be avoided for all total functions either: Ackermann's function is computable and not primitive recursive [[logic.diagonal.ackermann]].
+source:
+  path: docs/proposals/levels/units/15-computation.yaml
+  original: true
+references: []
+proves: logic.machines.one-search
+requires:
+- atom: logic.diagonal.register-machine
+  capability: apply
+  reason: The step from one configuration to the next is read from the lines.
+- atom: logic.diagonal.computable
+  capability: apply
+  reason: Pairs, distinctions of cases and recursion on the time are primitive recursive.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: The line $L(x,t)$ and the contents $R_1(x,t),\ldots,R_k(x,t)$ after $t$ steps are primitive recursive
+    functions of $(x,t)$, if the machine is started with $x$ and we let it stand still in the last line.
+  title: The configuration at a given time ;
+- id: s2
+  output: Let $l$ be the last line.
+  title: The search for the time
+  after:
+  - s1
+- id: s3
+  output: Every computable partial function is of the form $x\mapsto u(x,t(x))$, where $t(x)$ is the least $t$ with
+    $g(x,t)=0$ and $g,u$ are primitive recursive.
+  title: Every computable function
+  after:
+  - s2
+hypotheses:
+- hypothesis: A register machine computes the function
+  used_in:
+  - s1
+  - s2

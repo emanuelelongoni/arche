@@ -1,0 +1,37 @@
+id: x.logic.machines.double.solution
+kind: solution
+cluster: logic-machines
+status: draft
+title: One more in, one more out
+gist: A fast machine passes the last unit through without noticing it.
+body: |-
+  *The answer*
+
+  (a) Otherwise $2(x+1)$ would be $2x+1$. (b) Yes.
+
+  *The argument*
+
+  *Step 1.* A machine that doubles makes more than $x$ steps for every $x$. Suppose that for some $x$ it stops after at most $x$ steps, with $2x$ in $R_1$. By [[logic.machines.shift]] it stops for $x+1$ with $2x+1$ in $R_1$. But it should be $2x+2$.
+
+  *Step 2.* A machine with $1000$ lines that add $1$ to $R_1$ and a last line stops with $x+1000$ after $1000$ steps. This is more than $x$ only for $x<1000$. $\blacksquare$
+source:
+  path: docs/proposals/levels/units/15-computation.yaml
+  original: true
+references: []
+solves: x.logic.machines.double
+requires:
+- atom: logic.machines.shift
+  capability: apply
+  reason: If the run is short, the content of the first register grows by one with the input.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: A machine that doubles makes more than $x$ steps for every $x$.
+  title: Doubling ;
+- id: s2
+  output: A machine with $1000$ lines that add $1$ to $R_1$ and a last line stops with $x+1000$ after $1000$ steps.
+  title: Adding a constant ;

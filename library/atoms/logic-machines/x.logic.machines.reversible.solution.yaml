@@ -1,0 +1,54 @@
+id: x.logic.machines.reversible.solution
+kind: solution
+cluster: logic-machines
+status: draft
+title: The first repetition has no beginning
+gist: Going back from a first repeated configuration leads to an earlier one, until nothing is left before the start.
+body: |-
+  *The answer*
+
+  (a) The run stops, because it cannot repeat a configuration. (b) The first room that is entered twice leads to one that was entered twice before.
+
+  *The argument*
+
+  *Step 1.* No configuration occurs twice in the run from $c_0$. Suppose that $c_i=c_j$ with $i<j$, and choose such a pair with the smallest $i$. If $i=0$, then $c_0=c_j$ is the successor of $c_{j-1}$, which was excluded. If $i>0$, then $c_{i-1}$ and $c_{j-1}$ have the same successor, so they are equal, and $i$ was not the smallest.
+
+  *Step 2.* The run from $c_0$ stops. Otherwise by [[logic.machines.bounded-run]] a configuration would occur twice, since $C$ is finite. This proves (a).
+
+  *Step 3.* In the house one never enters a room twice, and the walk ends in the garden or in a room with one door. Suppose that some room is entered a second time, and let $R$ be the first room to which this happens. On the first visit one came in by a door $D$ and went out by the other door $D'$. The second time one comes in by $D$ or by $D'$, from the room $Q$ on the other side, and up to then $Q$ was entered only once.
+
+  If one comes in by $D'$, then $Q$ is the room that was entered through $D'$ after the first visit to $R$. This was the only visit to $Q$, and one did not leave $Q$ by the same door $D'$. So one cannot come in by $D'$ now. If one comes in by $D$, then one has left $Q$ by $D$ twice, before the first and before the second visit to $R$. So $Q$ was entered twice, a contradiction. If the garden is on the other side of $D$, one cannot come in by $D$ either, since the walk ends as soon as one is in the garden.
+
+  So each room is entered at most once. There are finitely many rooms, so the walk ends. It can only end in the garden or in a room without another door. $\blacksquare$
+
+  *Remarks*
+
+  The house is the picture of (a). A pair of a room and the door by which one came in determines the pair before it, because one can walk back.
+source:
+  path: docs/proposals/levels/units/15-computation.yaml
+  original: true
+references: []
+solves: x.logic.machines.reversible
+requires:
+- atom: logic.machines.bounded-run
+  capability: apply
+  reason: In a finite set a run that never stops repeats a configuration.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: No configuration occurs twice in the run from $c_0$.
+  title: No repetition ;
+- id: s2
+  output: The run from $c_0$ stops.
+  title: The run stops
+  after:
+  - s1
+- id: s3
+  output: In the house one never enters a room twice, and the walk ends in the garden or in a room with one door.
+  title: The house ;

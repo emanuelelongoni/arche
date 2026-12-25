@@ -1,0 +1,72 @@
+id: logic.machines.bounded-run.proof
+kind: proof
+cluster: logic-machines
+status: draft
+title: The second visit is like the first
+gist: Since a configuration determines everything that follows it, a run that comes back once comes back for ever.
+body: |-
+  *The idea*
+
+  A configuration contains everything on which the future depends. So the same configuration has the same future, also if it is met later.
+
+  *The argument*
+
+  *Step 1.* If $c_i=c_j$ with $i<j$, then the run never stops, and $c_{n+(j-i)}=c_n$ for all $n\ge i$. The run goes on from $c_i$ at least to $c_j$, so for $j-i$ steps. Since $c_j=c_i$, it goes on from $c_j$ in the same way for $j-i$ steps, and it arrives at the same configuration again. By induction this never ends, and the configurations between $c_i$ and $c_{j-1}$ return in the same order. This is (a).
+
+  *Step 2.* If only $N$ different configurations occur in the run, then it stops after $N-1$ steps, or $c_0,\ldots,c_N$ exist and two of them are equal. If the run stops after $t$ steps, then $c_0,\ldots,c_t$ are different by Step 1. They are all configurations of the run, so $t+1=N$. If the run never stops, then $c_0,\ldots,c_N$ exist. These are $N+1$ entries with at most $N$ different values. This is (b).
+
+  *Step 3.* If all contents in a run of the register machine are smaller than $B$ and the run makes more than $(l-1)B^k$ steps, then it never stops. A configuration from which a step is made is in one of the first $l-1$ lines. With contents smaller than $B$ there are $(l-1)B^k$ such configurations. If more steps are made, two of the configurations from which they are made are equal, and by Step 1 the run never stops. This is (c). $\blacksquare$
+
+  *Remarks*
+
+  To use (c) one must know that $B$ is a bound for the whole run. A run without such a bound may go on for ever without a repetition.
+source:
+  path: docs/proposals/levels/units/15-computation.yaml
+  original: true
+references: []
+proves: logic.machines.bounded-run
+requires:
+- atom: logic.machines.system
+  capability: apply
+  reason: The step is a map, so equal configurations have equal successors.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: If $c_i=c_j$ with $i<j$, then the run never stops, and $c_{n+(j-i)}=c_n$ for all $n\ge i$.
+  title: A repeated configuration ;
+- id: s2
+  output: If only $N$ different configurations occur in the run, then it stops after $N-1$ steps, or $c_0,\ldots,c_N$
+    exist and two of them are equal.
+  title: Finitely many configurations
+  after:
+  - s1
+- id: s3
+  output: If all contents in a run of the register machine are smaller than $B$ and the run makes more than $(l-1)B^k$
+    steps, then it never stops.
+  title: The count for registers
+  after:
+  - s1
+hypotheses:
+- hypothesis: The step is a partial map, so that a configuration determines the next one
+  used_in:
+  - s1
+  - s2
+  - s3
+- hypothesis: Only N configurations occur in the run
+  used_in:
+  - s2
+- hypothesis: All contents stay smaller than B
+  used_in:
+  - s3
+techniques:
+- atom: tech.pigeonhole-on-powers
+  citation: More moments than configurations
+  span:
+  - s2
+  - s3

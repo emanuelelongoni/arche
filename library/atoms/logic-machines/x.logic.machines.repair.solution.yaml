@@ -1,0 +1,43 @@
+id: x.logic.machines.repair.solution
+kind: solution
+cluster: logic-machines
+status: draft
+title: The repaired list is again a list
+gist: Each repair ends in the situation in which one began.
+body: |-
+  *The answer*
+
+  The lists $F'$ and $G$ exist, and both miss a total computable function.
+
+  *The argument*
+
+  *Step 1.* The function $F'$ with $F'(0,n)=d(n)$ and $F'(e+1,n)=F(e,n)$ is total and computable, and it misses a total computable function. It is defined by distinguishing two cases with computable functions. Its functions are $d$ and all the $F_e$. Part (b) of [[logic.machines.total-language]] holds for every total computable list, so also for $F'$.
+
+  *Step 2.* The function $G$ with $G(\langle i,e\rangle,n)=F^{(i)}(e,n)$ is total and computable, where $\langle i,e\rangle$ is the number of a pair, and it misses a total computable function. To compute $F^{(i)}(e,n)$ follow the rules
+  $$F^{(0)}(e,n)=F(e,n),\quad F^{(i+1)}(0,n)=F^{(i)}(n,n)+1,\quad F^{(i+1)}(e+1,n)=F^{(i)}(e,n).$$
+  Each application lowers $i$ by $1$, so one arrives at a value of $F$ after $i$ applications. This is one procedure for all $i$, $e$ and $n$. A pair gives $i$ and $e$ by computable functions. So $G$ is total and computable, and all the functions in all the lists are among the $G_e$. By [[logic.machines.total-language]] it misses the function $n\mapsto G(n,n)+1$. $\blacksquare$
+source:
+  path: docs/proposals/levels/units/15-computation.yaml
+  original: true
+references: []
+solves: x.logic.machines.repair
+requires:
+- atom: logic.machines.total-language
+  capability: apply
+  reason: It holds for every total computable list, also for the repaired ones.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The function $F'$ with $F'(0,n)=d(n)$ and $F'(e+1,n)=F(e,n)$ is total and computable, and it misses a
+    total computable function.
+  title: One repair ;
+- id: s2
+  output: The function $G$ with $G(\langle i,e\rangle,n)=F^{(i)}(e,n)$ is total and computable, where $\langle i,e\rangle$
+    is the number of a pair, and it misses a total computable function.
+  title: Infinitely many repairs
+  after:
+  - s1

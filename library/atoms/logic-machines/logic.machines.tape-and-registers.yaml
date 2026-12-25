@@ -1,0 +1,26 @@
+id: logic.machines.tape-and-registers
+kind: statement
+cluster: logic-machines
+status: draft
+title: A tape and registers can do the same
+gist: Two registers are two rows of strokes on a tape, and a tape is two numbers that touch at the head.
+body: |-
+  (a) Every register machine with two registers is simulated by a machine with one tape.
+
+  (b) Every machine with one tape is simulated by a register machine with three registers.
+
+  In (a) the contents $x$ and $y$ of the registers are written as $x$ strokes to the left and $y$ strokes to the right of a mark. In (b) let the symbols be the digits $0,\ldots,b-1$ with $b\ge2$, where $0$ is the blank. The cells to the left of the head are read as a number in base $b$ whose last digit is next to the head, the cells to the right likewise, and the third register is empty.
+source:
+  path: docs/proposals/levels/units/15-computation.yaml
+  original: true
+references: []
+requires:
+- atom: logic.machines.tape
+  capability: read
+  reason: Know the configurations and steps of a machine with one tape.
+- atom: logic.machines.simulation
+  capability: read
+  reason: The theorem gives a simulation in both directions.
+- atom: logic.diagonal.register-machine
+  capability: read
+  reason: Know the machines with registers.

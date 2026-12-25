@@ -1,0 +1,38 @@
+id: x.logic.machines.odometer.solution
+kind: solution
+cluster: logic-machines
+status: draft
+title: Up is cheap, up and down is not
+gist: Use the sum of the digits for the way up, and stand at a long step for the rest.
+body: |-
+  *The answer*
+
+  (a) $1111104$. (b) Go to and fro between $2^k-1$ and $2^k$.
+
+  *The argument*
+
+  *Step 1.* From $000000$ to $999999$ there are $1111104$ moves. The digits of $999999$ have the sum $54$. By [[logic.machines.counter-cost]] with $b=10$ the number is
+  $$999999+\frac{999999-54}{9}=999999+111105=1111104.$$
+
+  *Step 2.* Between $2^k-1$ and $2^k$ all of the last $k+1$ digits change in each direction. The number $2^k-1$ is written with $k$ digits $1$, and $2^k$ with one digit $1$ and $k$ zeros. So $m$ steps to and fro change $m(k+1)$ digits. If one may also go down, the costs of the long steps cannot be shared among short ones. $\blacksquare$
+source:
+  path: docs/proposals/levels/units/15-computation.yaml
+  original: true
+references: []
+solves: x.logic.machines.odometer
+requires:
+- atom: logic.machines.counter-cost
+  capability: apply
+  reason: The number of changed digits from zero to a given number is known.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: From $000000$ to $999999$ there are $1111104$ moves.
+  title: The way up ;
+- id: s2
+  output: Between $2^k-1$ and $2^k$ all of the last $k+1$ digits change in each direction.
+  title: To and fro ;

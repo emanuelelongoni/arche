@@ -1,0 +1,53 @@
+id: logic.machines.shift.proof
+kind: proof
+cluster: logic-machines
+status: draft
+title: The register is never found empty
+gist: Two runs whose first registers differ by one go through the same lines until one of them meets zero.
+body: |-
+  *The idea*
+
+  In each step a register loses at most $1$. A register that began with $x$ is not empty before $x$ steps are over.
+
+  *The argument*
+
+  *Step 1.* If the run from $x$ stops after $t\le x$ steps, then for each $i\le t$ the run from $x+1$ is after $i$ steps in the same line, with the same contents except that $R_1$ contains $1$ more. This holds for $i=0$. Let it hold for some $i<t$. After $i$ steps the run from $x$ has at least $x-i\ge x-t+1\ge1$ in $R_1$. So in both runs $R_1$ is not empty. The other registers are the same. So both runs go to the same next line and make the same change. For $i=t$ both runs are in the last line. This is (a).
+
+  *Step 2.* A machine that finds out whether $x$ is even, in the way described in (b), makes more than $x$ steps. If it stopped after at most $x$ steps, then by Step 1 it would give the same answer in $R_2$ for $x+1$. But exactly one of $x$ and $x+1$ is even. $\blacksquare$
+
+  *Remarks*
+
+  The number $x$ has about $\log_{10}x$ digits. So for a number with thirty digits the machine needs more than $10^{29}$ steps, whatever its program is. One who reads the digits looks at the last one.
+source:
+  path: docs/proposals/levels/units/15-computation.yaml
+  original: true
+references: []
+proves: logic.machines.shift
+requires:
+- atom: logic.diagonal.register-machine
+  capability: apply
+  reason: A line depends on a register only through the question whether it is zero.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: If the run from $x$ stops after $t\le x$ steps, then for each $i\le t$ the run from $x+1$ is after $i$
+    steps in the same line, with the same contents except that $R_1$ contains $1$ more.
+  title: The same lines ;
+- id: s2
+  output: A machine that finds out whether $x$ is even, in the way described in (b), makes more than $x$ steps.
+  title: Parity
+  after:
+  - s1
+hypotheses:
+- hypothesis: The run makes at most x steps
+  used_in:
+  - s1
+- hypothesis: The machine answers correctly for x and for x + 1
+  used_in:
+  - s2

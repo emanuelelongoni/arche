@@ -1,0 +1,46 @@
+id: x.logic.machines.which-sets.solution
+kind: solution
+cluster: logic-machines
+status: draft
+title: Gaps, a full tail, and a product
+gist: Look for a period, or show that every period leads out of the set.
+body: |-
+  *The answer*
+
+  Only for (b).
+
+  *The argument*
+
+  By [[logic.machines.one-register]] we have to find out which sets are eventually periodic.
+
+  *Step 1.* The set of the squares is not eventually periodic. Let $N\ge0$ and $d\ge1$ be given. Choose $m$ with $m\ge N$ and $m\ge d$. Then $m^2\ge N$, and $m^2<m^2+d<(m+1)^2$. So $m^2$ is a square and $m^2+d$ is not.
+
+  *Step 2.* The set $S$ of the sums $6a+10b+15c$ contains all $x\ge30$. We have
+  $$30=5\cdot6,\quad31=6+10+15,\quad32=2\cdot6+2\cdot10,\quad33=3\cdot6+15,\quad34=4\cdot6+10,\quad35=2\cdot10+15.$$
+  These are six numbers in a row, and with $x$ also $x+6$ is in $S$. So $S$ is eventually periodic with $N=30$ and $d=1$.
+
+  *Step 3.* The set of the primes is not eventually periodic. Let $N\ge0$ and $d\ge1$ be given, and choose a prime $p\ge N$. If the set had the period $d$ from $N$ on, then $p,p+d,p+2d,\ldots$ would all be prime. But $p+pd=p(1+d)$ is not prime. $\blacksquare$
+source:
+  path: docs/proposals/levels/units/15-computation.yaml
+  original: true
+references: []
+solves: x.logic.machines.which-sets
+requires:
+- atom: logic.machines.one-register
+  capability: apply
+  reason: The question becomes whether the set is eventually periodic.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The set of the squares is not eventually periodic.
+  title: The squares ;
+- id: s2
+  output: The set $S$ of the sums $6a+10b+15c$ contains all $x\ge30$.
+  title: The sums ;
+- id: s3
+  output: The set of the primes is not eventually periodic.
+  title: The primes ;

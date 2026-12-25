@@ -1,0 +1,43 @@
+id: x.logic.machines.clock.solution
+kind: solution
+cluster: logic-machines
+status: draft
+title: Replace the search by the bound
+gist: If one knows how long to wait, one does not have to search.
+body: |-
+  *The answer*
+
+  (a) $f(x)=u(x,T(x))$ with the function $u$ of [[logic.machines.one-search]]. (b) This follows from (a).
+
+  *The argument*
+
+  *Step 1.* If the machine stops for every $x$ after at most $T(x)$ steps with $T$ primitive recursive, then $f$ is primitive recursive. In the proof of [[logic.machines.one-search]] the function $u(x,t)$ is the content of the register $R_{n+1}$ after $t$ steps, where the machine stands still once it has stopped. It is primitive recursive. At the time $T(x)$ the machine has stopped, so $f(x)=u(x,T(x))$. This is a composition of primitive recursive functions.
+
+  *Step 2.* No primitive recursive function of $(m,n)$ bounds the number of steps of a machine that computes $A$. Otherwise $A$ would be primitive recursive by Step 1. It is not, by [[logic.diagonal.ackermann]]. $\blacksquare$
+source:
+  path: docs/proposals/levels/units/15-computation.yaml
+  original: true
+references: []
+solves: x.logic.machines.clock
+requires:
+- atom: logic.machines.one-search
+  capability: apply
+  reason: The value can be read at any time after the machine has stopped.
+- atom: logic.diagonal.ackermann
+  capability: apply
+  reason: Ackermann's function is not primitive recursive.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: If the machine stops for every $x$ after at most $T(x)$ steps with $T$ primitive recursive, then $f$ is
+    primitive recursive.
+  title: No search ;
+- id: s2
+  output: No primitive recursive function of $(m,n)$ bounds the number of steps of a machine that computes $A$.
+  title: Ackermann's function
+  after:
+  - s1

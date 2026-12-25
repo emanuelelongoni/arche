@@ -325,3 +325,5 @@ import Arche.Drills.Claims.MirrorsAndStrips
 import Arche.Drills.Items.TheHeadStart
 import Arche.Drills.Items.HatsInALine
 import Arche.Drills.Claims.Maps
+import Arche.Drills.Items.FourCards
+import Arche.Drills.Items.Postman

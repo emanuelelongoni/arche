@@ -1367,3 +1367,16 @@ import Arche.Developments.HatsInALine.Claim3
 import Arche.Developments.HatsInALine.Claim4
 import Arche.Developments.HatsInALine.Claim5
 import Arche.Developments.HatsInALine.Claim6
+import Arche.Developments.FourCards.Claim1
+import Arche.Developments.FourCards.Claim2
+import Arche.Developments.FourCards.Claim3
+import Arche.Developments.FourCards.Claim4
+import Arche.Developments.FourCards.Claim5
+import Arche.Developments.FourCards.Claim6
+import Arche.Developments.Postman.Claim1
+import Arche.Developments.Postman.Claim2
+import Arche.Developments.Postman.Claim3
+import Arche.Developments.Postman.Claim4
+import Arche.Developments.Postman.Claim5
+import Arche.Developments.Postman.Claim6
+import Arche.Developments.Postman.Claim7

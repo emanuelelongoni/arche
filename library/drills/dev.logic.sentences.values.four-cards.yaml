@@ -25,10 +25,12 @@ piles:
       $p \lor q$ has the value $1$ and $r$ the value $0$, so $(p \lor q) \to r$ has the value $0$. Last, $p \to q$ has the
       value $0$, and an implication with a false first part is true.
     lean:
-      status: open
+      status: certified
       path: lean/Arche/Drills/Items/FourCards.lean
       declaration: Arche.Drills.Items.FourCards.three_letters
-      scope: To be written.
+      scope: For the given values of p, q and r the three formulas have the values 1, 0 and 1, computed from the four tables,
+        and the brackets have the values that the explanation names. An implication whose first part has the value 0 has
+        the value 1.
   - id: dev.logic.sentences.values.four-cards/strange-but-true
     marks: {purpose: compute-value, capability: apply, about: [logic.sentences.values], needs: [], world: truth values,
       load: 1, belief: An implication needs a connection between its parts.}
@@ -52,10 +54,11 @@ piles:
     explanation: In the first and in the last sentence the first part is false, so nothing was promised, and they are true.
       The second has a true first part and a false second one. In the third one part is true, and this is enough for "or".
     lean:
-      status: open
+      status: certified
       path: lean/Arche/Drills/Items/FourCards.lean
       declaration: Arche.Drills.Items.FourCards.strange_but_true
-      scope: To be written.
+      scope: The first, the third and the last sentence are true and the second is false, with the reasons of the explanation.
+        "Or" and "if … then" are read as in mathematics, as the question says.
 - name: cards
   title: Other claims, other cards
   show: 2
@@ -82,10 +85,13 @@ piles:
       The second can be broken only by an even number without a vowel, so one turns 4 and K. In the third, whatever one
       sees, the other side decides, so all four must be turned.
     lean:
-      status: open
+      status: certified
       path: lean/Arche/Drills/Items/FourCards.lean
       declaration: Arche.Drills.Items.FourCards.how_many_cards
-      scope: To be written.
+      scope: For any set of letters in which E is a vowel and K is not, and any whole numbers from 0 on. Cards chosen before
+        the first is turned are sure to settle the question, whatever is on the backs, exactly if K and 7, K and 4, or all
+        four cards are among them. Also, if the sentence is in fact true of all four cards, nothing less settles it, even
+        if one turns them one after another.
   - id: dev.logic.sentences.values.four-cards/deny-the-promise
     marks: {purpose: deny, capability: apply, about: [logic.sentences.values], needs: [], world: everyday sentences, load: 1,
       belief: The denial of "if A then B" is "if A then not B".}
@@ -106,10 +112,13 @@ piles:
     explanation: 'An "if … then" is false in one case only: the first part is true and the second is false. The second and
       the third sentence are true in this case, but in other cases too. The last is true only in another case.'
     lean:
-      status: open
+      status: certified
       path: lean/Arche/Drills/Items/FourCards.lean
       declaration: Arche.Drills.Items.FourCards.deny_the_promise
-      scope: To be written.
+      scope: With "if … then" read as in mathematics, and all four cases of rain and cancellation possible, the first sentence
+        is true exactly if the given one is false, and for each of the others this fails in some case. The notes and the
+        explanation are proved too. That the everyday sentences are statements about one match, each true or false, is taken
+        from the question.
 - name: turned
   title: The same, or another sentence?
   show: 2
@@ -143,10 +152,12 @@ piles:
       formula are false in exactly this case. The third and the fourth are false only if $p$ and $q$ are both true. They
       are equivalent to each other, but not to $\neg p \to q$.
     lean:
-      status: open
+      status: certified
       path: lean/Arche/Drills/Items/FourCards.lean
       declaration: Arche.Drills.Items.FourCards.same_as_if
-      scope: To be written.
+      scope: 'The first, the second and the last formula are equivalent to ¬p → q, and the third and the fourth are not.
+        Proved from the tables, with the only case in which each of the six formulas is false: p and q both false for ¬p
+        → q and the three equivalent ones, p and q both true for the other two, which are equivalent to each other.'
   - id: dev.logic.sentences.values.four-cards/wrong-way
     marks: {purpose: converse, capability: explain, about: [logic.sentences.false-converse], needs: [], world: whole numbers,
       load: 2, belief: Whoever has shown one direction has shown the other.}
@@ -163,10 +174,13 @@ piles:
       in the last line is true, but it does not follow. One could prove the contrapositive: if $n = 2k$, then $5n + 1 =
       10k + 1$ is odd.'
     lean:
-      status: open
+      status: certified
       path: lean/Arche/Drills/Items/FourCards.lean
       declaration: Arche.Drills.Items.FourCards.wrong_way
-      scope: To be written.
+      scope: For all whole numbers, positive or not, the second and the third line are right and prove "if n is odd, then
+        5n + 1 is even". The last line is taken for every whole number n, as it says. From a sentence of this form its converse
+        does not follow, by a counterexample with other statements. The claim itself is true, and the proof of the contrapositive
+        is right. That "does not follow" means this step from a sentence to its converse is left to judgement.
 - name: tables
   title: From the table to the formula
   show: 2
@@ -197,10 +211,11 @@ piles:
       they are different: $\neg p \lor q$ is false only for $p$ true and $q$ false, and $p \lor \neg q$ only for $p$ false
       and $q$ true. The other two are true exactly if the values are different.'
     lean:
-      status: open
+      status: certified
       path: lean/Arche/Drills/Items/FourCards.lean
       declaration: Arche.Drills.Items.FourCards.both_or_neither
-      scope: To be written.
+      scope: The first and the third formula are true exactly if p and q have the same value, and the second and the fourth
+        exactly if the values are different. The lines named in the explanation are proved too.
   - id: dev.logic.sentences.values.four-cards/count-tables
     marks: {purpose: count-tables, capability: apply, about: [logic.sentences.normal-form], needs: [], world: truth values,
       load: 2, belief: There are as many tables as lines.}
@@ -221,7 +236,8 @@ piles:
       lines can be chosen in $\frac{8 \cdot 7}{2} = 28$ ways. If the value of $r$ does not matter, the table is given by
       a table for $p$ and $q$ with $4$ lines, and there are $2^4 = 16$ of these.
     lean:
-      status: open
+      status: certified
       path: lean/Arche/Drills/Items/FourCards.lean
       declaration: Arche.Drills.Items.FourCards.count_tables
-      scope: To be written.
+      scope: The four numbers 8, 256, 28 and 16, for tables as maps from the lines to the values 0 and 1, and the calculation
+        of the explanation.

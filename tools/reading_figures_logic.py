@@ -353,3 +353,78 @@ with Fig("sixteen", 236) as f:
                 if t >> (3 - j) & 1:
                     f.raw(f'<rect class="a" x="{n1(x)}" y="{n1(y)}" width="13" height="13"/>')
                 f.raw(f'<rect class="l" x="{n1(x)}" y="{n1(y)}" width="13" height="13"/>')
+
+
+# ------------------------------------------------- what are the natural numbers, if all we know is what comes next?
+into("dev.set.numbers.recursion.postman")
+
+
+def closure(start, sign):
+    seen = [start]
+    while sign[seen[-1]] not in seen:
+        seen.append(sign[seen[-1]])
+    return seen
+
+
+def house(f, x, y, k="b"):
+    f.path(f"M{n1(x - 9)} {n1(y - 1)}L{n1(x)} {n1(y - 10)}L{n1(x + 9)} {n1(y - 1)}")
+    f.raw(f'<rect class="{k}" x="{n1(x - 7)}" y="{n1(y - 1)}" width="14" height="12"/>')
+
+
+with Fig("street", 84) as f:
+    X = lambda n: 20 + 45 * n
+    for n in range(5):
+        house(f, X(n), 32, "a" if n == 0 else "b"); f.text(X(n), 70, str(2 ** n))
+        f.arrow(X(n) + 4, 32, X(n + 1) - 4, 32)
+    f.text(X(5) - 4, 38, "…")
+
+with Fig("faults", 262) as f:
+    ring = {0: 1, 1: 2, 2: 0}
+    assert 0 in ring.values() and len(set(ring.values())) == 3 and len(closure(0, ring)) == 3
+    P = [(60, 40), (128, 40), (196, 40)]
+    for k, (x, y) in enumerate(P):
+        house(f, x, y, "a" if k == 0 else "b"); f.text(x, y + 30, str(2 ** k), size=13)
+    f.arrow(64, 40, 124, 40); f.arrow(132, 40, 192, 40); f.arrow(196, 28, 60, 28, 34, cut=(6, 6))
+    rho = {0: 1, 1: 2, 2: 3, 3: 4, 4: 2}
+    assert 0 not in rho.values() and len(set(rho.values())) < len(rho) and len(closure(0, rho)) == 5
+    P = [(24, 130), (76, 130), (128, 130), (180, 130), (232, 130)]
+    for k, (x, y) in enumerate(P):
+        house(f, x, y, "a" if k == 0 else "b"); f.text(x, y + 30, str(2 ** k), size=13)
+        if k < 4:
+            f.arrow(x + 4, y, P[k + 1][0] - 4, y)
+    f.arrow(232, 118, 128, 118, 26, cut=(6, 6))
+    P = [(24, 226), (76, 226), (128, 226)]
+    for k, (x, y) in enumerate(P):
+        house(f, x, y, "a" if k == 0 else "b"); f.text(x, y + 30, str(2 ** k), size=13); f.arrow(x + 4, y, x + 48, y)
+    f.text(178, 232, "…"); house(f, 226, 226, "c"); f.loop(226, 224)
+
+with Fig("pairs", 208) as f:
+    X, Y = lambda n: 62 + 50 * n, lambda y: 172 - 17.5 * y
+    R = {(0, 1)}
+    while max(n for n, _ in R) < 3:
+        R |= {(n + 1, 2 * y) for n, y in R}
+    assert R == {(0, 1), (1, 2), (2, 4), (3, 8)}
+    for n in range(4):
+        for y in range(9):
+            f.dot(X(n), Y(y), "a" if (n, y) in R else "c", 4.6 if (n, y) in R else 2.2)
+        f.text(X(n), 200, str(n), size=13)
+    for n in range(3):
+        f.arrow(X(n), Y(2 ** n), X(n + 1), Y(2 ** (n + 1)))
+    for y in (1, 2, 4, 8):
+        f.text(30, Y(y) + 5, str(y), size=13)
+
+with Fig("follow", 170) as f:
+    sign = {0: 1, 1: 2, 2: 3, 3: 4, 4: 2}
+    X = lambda n: 14 + 30 * n
+    spot = {0: (28, 134), 1: (84, 134), 2: (140, 134), 3: (208, 112), 4: (208, 156)}
+    at = 0
+    for n in range(8):
+        f.line(X(n), 26, *spot[at], "h"); f.dot(X(n), 26, "a" if n == 0 else "b"); f.text(X(n), 12, str(n), size=13)
+        if n < 7:
+            f.arrow(X(n), 26, X(n + 1), 26, cut=(6, 6), head=3.4)
+        at = sign[at]
+    f.text(X(7) + 20, 30, "…")
+    for a, b in sign.items():
+        f.arrow(*spot[a], *spot[b], {3: 0, 4: 0}.get(a, 0))
+    for k, p in spot.items():
+        f.dot(*p, "a" if k == 0 else "b")

@@ -102,7 +102,7 @@ So with an origin a torsor is the group again. Two people with different origins
 
 Could a torsor have a point that is better than the others, if one looked closely enough? The action does not show one. After an origin is chosen, take any $b$ in $G$ and send the point with the coordinate $g$ to the point with the coordinate $gb$. This map [respects all the moves][^respects], since $(g'g)b = g'(gb)$. And with a suitable $b$ it carries the origin wherever we like. What the action says of one point, it says of all.
 
-[^respects]: One may first move a point by $g'$ and then apply the map, or the other way round. The maps that respect the moves in this way form [a group too](/atom/grp.actions.equivariant-automorphisms-act-regularly), if one does them one after another. It acts on $X$, and exactly one of its maps carries any given point to any other. So $X$ is a torsor in a second way.
+[^respects]: One may first move a point by $g'$ and then apply the map, or the other way round. The maps that respect the moves in this way form [a group too](/atom/grp.actions.equivariant-automorphisms-act-regularly), if one does them one after another. It acts on $X$, and exactly one of its maps carries any given point to any other. So $X$ is a torsor for this group as well. If $G$ is abelian, these maps are the moves of $G$ themselves, and nothing new appears.
 
 ## Where you have met them
 

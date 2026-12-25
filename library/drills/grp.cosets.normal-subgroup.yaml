@@ -1,0 +1,217 @@
+owner: grp.cosets.normal-subgroup
+piles:
+- name: chairs
+  title: Normal or not?
+  show: 4
+  note: '*Stand somewhere else.* Ask what the words that describe the subgroup mention: a side, a point, an axis, a name.
+    If someone else would mention another one, look for a conjugate that falls outside.'
+  items:
+  - id: grp.cosets.normal-subgroup/tile-sets
+    marks: {purpose: normal-or-not, capability: recognise, about: [grp.cosets.normal-subgroup], needs: [], world: D4, load: 2,
+      belief: 'A subgroup is normal because it is small, or because it is abelian.'}
+    form: choice
+    many: true
+    question: A square tile is moved so that it comes back to its place; there are eight such moves, four of them turning
+      it over. Which of these subgroups are normal in the group of all eight?
+    options:
+    - $e$ and the half turn
+    - $e$ and turning it over so that left and right change places
+    - $e$, the half turn, and the two ways to turn it over that exchange left with right, or near with far
+    - $e$ and turning it over about one diagonal
+    answer:
+    - 0
+    - 2
+    explanation: The half turn is the same move from every side of the table. And from the next side “left and right” is
+      “near and far”, so the third set stays as it is. Looking from below changes nothing in this. But from the next side
+      the exchange of left and right becomes the exchange of near and far, and one diagonal becomes the other.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/NormalSubgroup.lean
+      declaration: Arche.Drills.Items.NormalSubgroup.tile_sets
+      scope: The moves of the tile are modelled as the eight permutations of its corners that keep opposite corners opposite.
+        The first and third subgroup are normal, the second and fourth are not, and the conjugates that the explanation
+        names are computed. That these permutations describe the tile is left to the reader.
+  - id: grp.cosets.normal-subgroup/without-rivals
+    marks: {purpose: normal-or-not, capability: recognise, about: [grp.cosets.normal-subgroup], needs: [], world: any, load: 2}
+    form: yesno
+    question: A group, perhaps infinite, has exactly one subgroup with $5$ elements. Must this subgroup be normal?
+    answer: true
+    explanation: For every $g$ the set $gHg^{-1}$ is a subgroup with $5$ elements. There is only one, so $gHg^{-1} = H$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/NormalSubgroup.lean
+      declaration: Arche.Drills.Items.NormalSubgroup.without_rivals
+      scope: 'Proved for every group, finite or infinite: each gHg⁻¹ is a subgroup with as many elements as H, so an only
+        subgroup with 5 elements equals all its conjugates and is normal. The cyclic group with 5 elements shows that the
+        hypothesis can be met; no infinite example is given.'
+  - id: grp.cosets.normal-subgroup/leaves-four-alone
+    marks: {purpose: normal-or-not, capability: recognise, about: [grp.cosets.normal-subgroup], needs: [permutations], world: S4,
+      load: 1}
+    form: yesno
+    question: In $S_4$ take the subgroup of all permutations that leave $4$ where it is. Is it normal in $S_4$?
+    answer: false
+    explanation: 'It contains $(1\,2)$. Give the things other names, by $g = (1\,4)$: then $g\,(1\,2)\,g^{-1} = (2\,4)$,
+      and this moves $4$.'
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/NormalSubgroup.lean
+      declaration: Arche.Drills.Items.NormalSubgroup.leaves_four_alone
+      scope: In S₄ the stabiliser of 4 contains (1 2), its conjugate by (1 4) is (2 4), which moves 4, and the subgroup
+        is not normal.
+  - id: grp.cosets.normal-subgroup/plus-minus-one
+    marks: {purpose: normal-or-not, capability: recognise, about: [grp.cosets.normal-subgroup], needs: [determinants], world: GL2,
+      load: 1}
+    form: yesno
+    question: The real $2 \times 2$ matrices with determinant $1$ or $-1$ form a subgroup of all the invertible ones. Is
+      it normal?
+    answer: true
+    explanation: A conjugate $PAP^{-1}$ has the determinant $\det P \cdot \det A \cdot (\det P)^{-1} = \det A$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/NormalSubgroup.lean
+      declaration: Arche.Drills.Items.NormalSubgroup.plus_minus_one
+      scope: The invertible real 2 × 2 matrices with determinant 1 or -1 form a subgroup, and it is normal. The formula
+        for the determinant of PAP⁻¹ is proved for all invertible P and A.
+- name: across
+  title: What comes out on the other side?
+  show: 4
+  note: '*Follow one element.* Insert something and its inverse where you want to pass. Then read off what has happened
+    to the element of $N$, and whether it is still one.'
+  items:
+  - id: grp.cosets.normal-subgroup/which-conjugate
+    marks: {purpose: carry-past-a-normal-subgroup, capability: apply, about: [grp.cosets.normal-subgroup, grp.cosets.move-past-normal],
+      needs: [], world: any, load: 1, belief: An element of a normal subgroup can be moved past everything without change.}
+    form: choice
+    question: 'Let $N$ be a normal subgroup of $G$, let $n \in N$ and $a, b \in G$. In $anb$ the element $n$ is to be moved
+      to the right end: $anb = ab\,x$. What is $x$?'
+    options:
+    - $n$
+    - $b^{-1}nb$
+    - $bnb^{-1}$
+    - $a^{-1}na$
+    answer: 1
+    explanation: From $nb = b\,x$ one gets $x = b^{-1}nb$. The factor $a$ stands on the other side and is not touched.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/NormalSubgroup.lean
+      declaration: Arche.Drills.Items.NormalSubgroup.which_conjugate
+      scope: In every group anb = abx holds exactly for x = b⁻¹nb, and this lies in N. One example, the even permutations
+        in S₄, shows that each of the other three options fails as a general formula.
+  - id: grp.cosets.normal-subgroup/equal-or-only-inside
+    marks: {purpose: carry-past-a-normal-subgroup, capability: recognise, about: [grp.cosets.normal-subgroup, grp.cosets.move-past-normal],
+      needs: [permutations], world: any, load: 1, belief: $gN = Ng$ says that $g$ commutes with each element of $N$.}
+    form: yesno
+    question: Let $N$ be a normal subgroup of $G$, and let $n \in N$ and $g \in G$. Must $gn = ng$?
+    answer: false
+    explanation: 'What holds is $gn = n''g$ with $n'' = gng^{-1}$ in $N$. In $S_3$ take $n = (1\,2\,3)$ and $g = (1\,2)$:
+      then $gng^{-1} = (1\,3\,2)$, another element of the normal subgroup $\lbrace e, (1\,2\,3), (1\,3\,2) \rbrace$.'
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/NormalSubgroup.lean
+      declaration: Arche.Drills.Items.NormalSubgroup.equal_or_only_inside
+      scope: In every group gn = (gng⁻¹)g with gng⁻¹ in N. In S₃ the set {e, (1 2 3), (1 3 2)} is a normal subgroup, the
+        conjugate of (1 2 3) by (1 2) is (1 3 2), and the two elements do not commute.
+  - id: grp.cosets.normal-subgroup/two-elements
+    marks: {purpose: carry-past-a-normal-subgroup, capability: explain, about: [grp.cosets.normal-subgroup, grp.cosets.move-past-normal],
+      needs: [], world: any, load: 2}
+    form: yesno
+    question: A normal subgroup of $G$ has just two elements, $e$ and $z$. Must $z$ commute with every element of $G$?
+    answer: true
+    explanation: The conjugate $gzg^{-1}$ lies in the subgroup, and it is not $e$, since $z$ is not. So it is $z$, which
+      says $gz = zg$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/NormalSubgroup.lean
+      declaration: Arche.Drills.Items.NormalSubgroup.two_elements
+      scope: 'Proved for every group: if the normal subgroup is {e, z} with z ≠ e, then gzg⁻¹ lies in it, is not e, is z,
+        and gz = zg.'
+  - id: grp.cosets.normal-subgroup/which-in-the-coset
+    marks: {purpose: carry-past-a-normal-subgroup, capability: apply, about: [grp.cosets.normal-subgroup, grp.cosets.move-past-normal],
+      needs: [], world: any, load: 2, belief: Up to $N$ the order of all factors does not matter.}
+    form: choice
+    many: true
+    question: Let $N$ be a normal subgroup of $G$, let $a, b \in G$ and $m, n \in N$. Which of these lie in $abN$ for every
+      such choice?
+    options:
+    - $am\,bn$
+    - $mn\,ab$
+    - $bn\,am$
+    - $am\,an\,a^{-1}b$
+    answer:
+    - 0
+    - 1
+    - 3
+    explanation: In $am\,bn$ and $mn\,ab$ the elements of $N$ can be carried to the right end, and $ab$ is left in front.
+      In the last one they leave $a\,a\,a^{-1}b = ab$. In $bn\,am$ they leave $ba$. That lies in $abN$ only if $b^{-1}a^{-1}ba
+      \in N$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/NormalSubgroup.lean
+      declaration: Arche.Drills.Items.NormalSubgroup.which_in_the_coset
+      scope: In every group the first, second and fourth product lie in abN. The third lies in baN, and in abN exactly when
+        b⁻¹a⁻¹ba lies in N; in S₃ with N = {e} it does not.
+- name: words
+  title: Which word matters?
+  show: 3
+  note: '*For every, and in which group.* Most mistakes with normal subgroups come from one of these two. Say each time
+    which elements you are allowed to conjugate by.'
+  items:
+  - id: grp.cosets.normal-subgroup/passes-up
+    marks: {purpose: what-each-word-does, capability: explain, about: [grp.cosets.normal-subgroup], needs: [], world: any,
+      load: 2, belief: Normality passes along a chain of subgroups.}
+    form: fault
+    question: 'Someone wants to show: if $K$ is normal in $N$ and $N$ is normal in $G$, then $K$ is normal in $G$. Find
+      the first line that does not follow.'
+    lines:
+    - Let $k \in K$ and $g \in G$.
+    - Since $k \in N$ and $N$ is normal in $G$, $gkg^{-1} \in N$.
+    - Since $K$ is normal in $N$, $nkn^{-1} \in K$ for every $n \in N$.
+    - So $gkg^{-1} \in K$.
+    - This holds for all $k$ and $g$, so $K$ is normal in $G$.
+    answer: 3
+    explanation: In line 3 the elements that conjugate come from $N$. In line 4 one comes from $G$. It is known only that
+      $gkg^{-1}$ lies in $N$. The claim is false. Take the eight moves that bring a square tile back to its place. Turning
+      it over so that left and right change places forms with $e$ a subgroup that is normal in a normal subgroup with four
+      elements, but not in the group of all eight.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/NormalSubgroup.lean
+      declaration: Arche.Drills.Items.NormalSubgroup.passes_up
+      scope: 'In every group lines 2 and 3 follow from the hypotheses, and line 5 follows from line 4. Line 4 does not follow:
+        for the moves of the tile, e and the exchange of left and right form a normal subgroup of a normal subgroup with
+        four elements, but some conjugate falls outside it and it is not normal in the whole group.'
+  - id: grp.cosets.normal-subgroup/in-between
+    marks: {purpose: what-each-word-does, capability: apply, about: [grp.cosets.normal-subgroup], needs: [], world: any,
+      load: 1}
+    form: choice
+    question: Let $N$ be normal in $G$, and let $H$ be a subgroup of $G$ that contains $N$. What follows?
+    options:
+    - $N$ is normal in $H$
+    - $H$ is normal in $G$
+    - both
+    - neither need hold
+    answer: 0
+    explanation: 'To be normal in $H$ asks for fewer conjugates than to be normal in $G$: only those by elements of $H$.
+      Nothing is known about $H$ itself. With $N = \lbrace e \rbrace$ it could be any subgroup.'
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/NormalSubgroup.lean
+      declaration: Arche.Drills.Items.NormalSubgroup.in_between
+      scope: 'In every group, if N is normal in G and lies in H, then N is normal in H. The other options fail: {e} is normal
+        and lies in every subgroup, and the group of the tile has a subgroup that is not normal.'
+  - id: grp.cosets.normal-subgroup/finite-and-one
+    marks: {purpose: what-each-word-does, capability: explain, about: [grp.cosets.normal-subgroup], needs: [], world: any,
+      load: 2, belief: Inclusion of one conjugate never gives equality.}
+    form: yesno
+    question: Let $H$ be a finite subgroup of $G$, and let $g$ be one element with $gHg^{-1} \subseteq H$. Must $gHg^{-1}
+      = H$?
+    answer: true
+    explanation: 'Conjugation by $g$ can be undone, so $gHg^{-1}$ has as many elements as $H$. A subset of a finite set
+      with as many elements is the whole set. For infinite $H$ this argument fails, and the claim can be false: let $H$
+      be the shifts of $\mathbb{Q}$ by whole numbers, and let $g$ double each number.'
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/NormalSubgroup.lean
+      declaration: Arche.Drills.Items.NormalSubgroup.finite_and_one
+      scope: 'In every group gHg⁻¹ and H have equally many elements, and for finite H one inclusion gHg⁻¹ ⊆ H gives equality.
+        For infinite H it can fail: the shifts of the rational numbers by whole numbers, with g the doubling.'

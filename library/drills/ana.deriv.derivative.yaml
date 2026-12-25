@@ -1,0 +1,194 @@
+owner: ana.deriv.derivative
+piles:
+- name: speed
+  title: Is there a speed now?
+  show: 2
+  note: '*Come from both sides.* A derivative at a point is one number that serves for steps in every direction in which
+    one can go, and for all steps that are small enough. Test the function with several kinds of small steps.'
+  items:
+  - id: ana.deriv.derivative/overtake
+    marks: {purpose: find-the-slope, capability: apply, about: [ana.deriv.derivative], needs: [], world: R, load: 2, belief: A
+        car with exactly your speed also overtakes you.}
+    form: choice
+    question: You have gone $t^2$ metres after $t$ seconds, for $t \ge 0$. A car on the next lane has the steady speed of
+      $b$ metres per second and is level with you at the moment $t = 3$. For which $b$ is it behind you at all moments shortly
+      before, and ahead of you at all moments shortly after?
+    options:
+    - exactly for $b \ge 6$
+    - exactly for $b > 6$
+    - exactly for $b > 3$
+    - exactly for $b > 9$
+    notes:
+    - With $b = 6$ the car is behind you shortly before *and* shortly after.
+    - ''
+    - In the first $3$ seconds you went $3$ metres per second on average. At the end you are faster. With $b = 4$ you overtake
+      the car.
+    - You are $9$ metres from the start. Your speed is another number.
+    answer: 1
+    explanation: At the time $3 + h$ you are at $9 + 6h + h^2$, and the car is at $9 + bh$. The car is ahead by $(b - 6)h
+      - h^2 = h\,(b - 6 - h)$. For $b > 6$ and small $h$ this has the sign of $h$. For $b = 6$ it is $-h^2$, so the car
+      is behind you before and after.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/DerivativeOfAFunction.lean
+      declaration: Arche.Drills.Items.DerivativeOfAFunction.overtake
+      scope: 'The car is behind you at all moments shortly before 3 and ahead at all moments shortly after exactly for b
+        > 6, and none of the other three conditions says the same. Also proved: the lead h(b − 6 − h), the car with b =
+        6 that is behind on both sides, the average speed 3, and that with b = 4 you overtake the car.'
+  - id: ana.deriv.derivative/at-zero
+    marks: {purpose: find-the-slope, capability: recognise, about: [ana.deriv.derivative], needs: [real-numbers], world: R,
+      load: 2, belief: A function that oscillates infinitely often near a point has no derivative there.}
+    form: choice
+    many: true
+    question: Which of these functions have a derivative at $0$? (The functions with a sine get the value $0$ at $0$.)
+    options:
+    - $x\,|x|$
+    - $|x|$
+    - $x \sin \frac1x$
+    - $x^2 \sin \frac1x$
+    notes:
+    - ''
+    - The quotient is $1$ for $h > 0$ and $-1$ for $h < 0$.
+    - The quotient is $\sin \frac1h$. It takes the values $1$ and $-1$ for steps as small as one likes.
+    - ''
+    answer:
+    - 0
+    - 3
+    explanation: Divide the value at $h$ by $h$. For $x\,|x|$ one gets $|h|$, which tends to $0$. For $x^2 \sin \frac1x$
+      one gets $h \sin \frac1h$, which is at most $|h|$ in absolute value. So both derivatives are $0$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/DerivativeOfAFunction.lean
+      declaration: Arche.Drills.Items.DerivativeOfAFunction.at_zero
+      scope: x|x| and x² sin(1/x) have the derivative 0 at 0; |x| and x sin(1/x) have none. All quotients in the notes and
+        the explanation are proved, also that sin(1/h) takes the values 1 and −1 for steps as small as one likes.
+- name: line
+  title: Calculate with the line
+  show: 3
+  note: '*Only two numbers count.* Of each function you need its value and its slope at the point. Write value plus slope
+    times $h$, multiply out, and read off what stands before $h$.'
+  items:
+  - id: ana.deriv.derivative/product-numbers
+    marks: {purpose: calculate-with-lines, capability: apply, about: [ana.deriv.derivative], needs: [], world: R, load: 2,
+      belief: The derivative of a product is the product of the derivatives.}
+    form: numbers
+    question: At the point $5$ the functions $f$ and $g$ have the values $f(5) = 2$, $g(5) = 4$ and the derivatives $f'(5)
+      = 3$, $g'(5) = -1$. Find the derivatives at $5$.
+    rows:
+    - of $f(x)\,g(x)$
+    - of $x\,f(x)$
+    - of $f(x)^2$
+    answer:
+    - 10
+    - 17
+    - 12
+    explanation: Up to errors that are small compared with $h$, multiply out $(2 + 3h)(4 - h) = 8 + 10h - 3h^2$, and $(5
+      + h)(2 + 3h) = 10 + 17h + 3h^2$, and $(2 + 3h)^2 = 4 + 12h + 9h^2$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/DerivativeOfAFunction.lean
+      declaration: Arche.Drills.Items.DerivativeOfAFunction.product_numbers
+      scope: For all functions on any interval that has more than one point and contains 5, with the given values and derivatives
+        at 5, the three derivatives are 10, 17 and 12, and no other numbers. Such functions exist, and the three products
+        in the explanation are right.
+  - id: ana.deriv.derivative/smallest-at-end
+    marks: {purpose: calculate-with-lines, capability: explain, about: [ana.deriv.derivative], needs: [], world: R, load: 1,
+      belief: At a smallest value the derivative is always zero.}
+    form: yesno
+    question: A function $f$ is defined for $0 \le x \le 1$ and has a derivative at $0$. Its smallest value is $f(0)$. Must
+      $f'(0) = 0$?
+    answer: false
+    explanation: Take $f(x) = x$. At the end $0$ one can go only to the right. So one learns only $f'(0) \ge 0$. If one
+      can go from the point to both sides, the derivative must be $0$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/DerivativeOfAFunction.lean
+      declaration: Arche.Drills.Items.DerivativeOfAFunction.smallest_at_end
+      scope: The function x on the numbers from 0 to 1 has its smallest value at 0 and the derivative 1 there. In general
+        the derivative at the end 0 is at least 0, and every number c ≥ 0 occurs. If the function is defined on both sides
+        of the point, the derivative at a smallest value is 0.
+  - id: ana.deriv.derivative/chain-gap
+    marks: {purpose: calculate-with-lines, capability: explain, about: [ana.deriv.derivative], needs: [], world: R, load: 3,
+      belief: 'If a formula cancels correctly, the proof is correct.'}
+    form: fault
+    question: Let $g$ have a derivative at $x$, and let $f$ have one at $g(x)$; both are defined on the whole line. Somebody
+      proves the chain rule. Which is the first line that does not follow?
+    lines:
+    - For $h \ne 0$ let $y = g(x)$ and $k = g(x + h) - g(x)$. Then $k \to 0$ for $h \to 0$.
+    - For all small $h \ne 0$ we have $\frac{f(g(x + h)) - f(g(x))}h = \frac{f(y + k) - f(y)}k \cdot \frac kh$.
+    - The first factor tends to $f'(y)$, since $k \to 0$.
+    - The second factor tends to $g'(x)$. So the product tends to $f'(g(x))\,g'(x)$.
+    answer: 1
+    explanation: It can happen that $k = 0$ for steps $h$ as small as one likes, for instance if $g$ is constant. Then one
+      divides by $0$. The rule itself is right. Write $f(y + k) = f(y) + f'(y)\,k + r(k)$ in place of the quotient, and
+      nothing has to be divided by $k$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/DerivativeOfAFunction.lean
+      declaration: Arche.Drills.Items.DerivativeOfAFunction.chain_gap
+      scope: 'The first line follows. The second does not: k = 0 can happen for steps as small as one likes, for every constant
+        g and also for x² sin(1/x) at 0. If k ≠ 0 for all small h ≠ 0, the second line holds and the last two follow; the
+        chain rule and the repair with r(k) are proved without that assumption. That a quotient with the denominator 0 has
+        no meaning is left to the reader, since Lean gives it the value 0.'
+- name: words
+  title: Small, and small compared with the step
+  show: 3
+  note: '*Two sizes of small.* Ask of each error not only how large it is, but how large beside what. Try the simplest functions
+    first: a line, a corner, a square.'
+  items:
+  - id: ana.deriv.derivative/error-goes
+    marks: {purpose: judge-the-error, capability: recognise, about: [ana.deriv.derivative], needs: [], world: R, load: 1,
+      belief: A line approximates a function if the error tends to zero.}
+    form: yesno
+    question: 'Let $f : \mathbb R \to \mathbb R$, and let $x$ and $c$ be numbers with $f(x + h) - f(x) - c\,h \to 0$ for
+      $h \to 0$. Must $f''(x) = c$?'
+    answer: false
+    explanation: Take $f(x) = x$ and $c = 7$. Then the error is $-6h$, which tends to $0$. For the derivative the error
+      divided by $h$ must tend to $0$, and here it is always $-6$. The condition only says that $f$ is continuous at $x$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/DerivativeOfAFunction.lean
+      declaration: Arche.Drills.Items.DerivativeOfAFunction.error_goes
+      scope: For f(x) = x and c = 7 the error is −6h at every point and tends to 0, divided by h it is −6, and the derivative
+        is not 7. For every f, x and c the condition holds exactly if f is continuous at x, and c is the derivative exactly
+        if the error divided by h tends to 0.
+  - id: ana.deriv.derivative/which-says-it
+    marks: {purpose: judge-the-error, capability: recognise, about: [ana.deriv.derivative], needs: [], world: R, load: 2}
+    form: choice
+    question: 'A function $f : \mathbb R \to \mathbb R$, a point $x$ and a number $c$ are given. Let $r(h) = f(x + h) -
+      f(x) - c\,h$. Which condition is necessary and sufficient for $f''(x) = c$?'
+    options:
+    - $r(h) \to 0$ for $h \to 0$
+    - $|r(h)| \le h^2$ for all small $h$
+    - for each $\varepsilon > 0$ one has $|r(h)| \le \varepsilon |h|$ for all small $h$
+    - $r(h) = 0$ for all small $h$
+    notes:
+    - For $f(x) = x$ this holds for every $c$.
+    - 'This is enough, but it is not necessary: for $f(x) = 2x^2$, $x = 0$ and $c = 0$ it fails.'
+    - ''
+    - 'This is enough, but it is not necessary: for $f(x) = x^2$, $x = 0$ and $c = 0$ it fails.'
+    answer: 2
+    explanation: Dividing by $h$ gives $\frac{f(x + h) - f(x)}h = c + \frac{r(h)}h$. So the quotient tends to $c$ exactly
+      if $\frac{r(h)}h$ tends to $0$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/DerivativeOfAFunction.lean
+      declaration: Arche.Drills.Items.DerivativeOfAFunction.which_says_it
+      scope: For every f, x and c the condition with ε is necessary and sufficient for f′(x) = c. The first condition is
+        not sufficient, by f(x) = x with any c. The conditions with h² and with r(h) = 0 are sufficient and not necessary,
+        by 2x² at 0. The formula for the quotient is proved.
+  - id: ana.deriv.derivative/symmetric
+    marks: {purpose: judge-the-error, capability: explain, about: [ana.deriv.derivative], needs: [real-numbers], world: R,
+      load: 2, belief: The symmetric quotient is only another way to calculate the derivative.}
+    form: yesno
+    question: 'Let $f : \mathbb R \to \mathbb R$ be continuous, and let $\frac{f(h) - f(-h)}{2h}$ tend to a limit for $h
+      \to 0$. Must $f$ have a derivative at $0$?'
+    answer: false
+    explanation: For $f(x) = |x|$ the quotient is always $0$, and there is no derivative at $0$. The symmetric quotient
+      never looks at $f(0)$, and a corner that is the same on both sides escapes it.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/DerivativeOfAFunction.lean
+      declaration: Arche.Drills.Items.DerivativeOfAFunction.symmetric
+      scope: '|x| is continuous, its symmetric quotient at 0 is 0 for every step, and it has no derivative at 0. Two functions
+        that agree everywhere except at 0 have the same symmetric quotient. The words about the corner are left to judgement.'

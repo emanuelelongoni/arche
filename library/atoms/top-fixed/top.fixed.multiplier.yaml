@@ -1,0 +1,37 @@
+id: top.fixed.multiplier
+kind: statement
+cluster: top-fixed
+status: draft
+title: One number decides, unless it is one in size
+gist: If the derivative at a fixed point is smaller than one in absolute value, the orbits that start near the point
+  come in at a geometric rate, and if it is larger, all of them except that of the point itself are at first pushed
+  away.
+body: |-
+  Let $f:\mathbb R\to\mathbb R$ be a function with $f(p)=p$ that is differentiable at $p$. The number $\lambda=f'(p)$ is called the *multiplier* of $p$.
+
+  (a) Let $|\lambda|<s<1$. There is $r>0$ such that $|f^n(x)-p|\le s^n|x-p|$ for all $x$ with $|x-p|<r$ and all $n\ge0$. So $p$ is asymptotically stable.
+
+  (b) Let $|\lambda|>s>1$. There is $r>0$ such that $|f(x)-p|\ge s|x-p|$ for all $x$ with $|x-p|<r$. So $p$ is repelling, and it is not stable.
+
+  (c) If $|\lambda|<1$ and $f^n(x)\to p$, and if $f^n(x)\ne p$ for all $n$, then
+  $$\frac{f^{n+1}(x)-p}{f^n(x)-p}\to\lambda.$$
+
+  Nothing is asked of $f$ at other points, not even continuity.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: top.fixed.words
+  capability: read
+  reason: Know stable, attracting and repelling fixed points.
+- atom: ana.deriv.derivative
+  capability: read
+  reason: Know the derivative at a point.
+relations:
+- relation: specialises
+  target: top.fixed.eigenvalues
+  reason: The same in higher dimension, with eigenvalues.
+- relation: contrasts-with
+  target: top.fixed.false-one
+  reason: What the number one leaves open.

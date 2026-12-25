@@ -1,0 +1,55 @@
+id: x.top.finite.tiles.solution
+kind: solution
+cluster: top-finite
+status: draft
+title: All arrangements, right or wrong, form a compact space
+gist: Each common edge is one closed condition on the arrangements, and finitely many edges lie in one large square.
+body: |-
+  *The answer*
+
+  (b) For $n=0,1,2,\dots$ let the tile $t_n$ have the colour $n$ on the left edge, $n+1$ on the right edge and one fixed colour on the other two.
+
+  (c) No.
+
+  *The argument*
+
+  *Step 1.* Let $X$ be the set of all maps from the set of cells to $T$; it is a compact space, and for each edge $e$ the set $X_e$ of all arrangements that show the same colour on both sides of $e$ is closed. A map puts a tile into each cell, and nothing is demanded of the colours. So $X$ is a product of copies of the finite discrete space $T$, one for each cell. It is compact by [[top.compact.tychonoff]]. Whether an arrangement lies in $X_e$ depends only on the two cells beside $e$. So $X_e$ and its complement are unions of sets that prescribe the tiles in two cells, and these are open.
+
+  *Step 2.* If all squares of $n\times n$ cells can be tiled, then all sets $X_e$ have a common point. Take finitely many edges. All cells beside them lie in some square of $n\times n$ cells. Tile this square, and put any tiles into the other cells. There is at least one tile, because a square with one cell can be tiled. This arrangement lies in the finitely many chosen sets. By [[top.tube.fip]] some arrangement lies in all $X_e$. It is a tiling of the plane.
+
+  *Step 3.* With the tiles of (b) all squares can be tiled and the plane cannot. Put $t_0,t_1,\dots,t_{n-1}$ from left to right into each row of a square. In a tiling of the plane let $t_n$ lie in some cell. Its left neighbour must have the colour $n$ on its right edge, so it is $t_{n-1}$. After $n$ steps to the left one comes to $t_0$. Its left neighbour would need the colour $0$ on its right edge, and no tile has it.
+
+  *Step 4.* A tiling of a square need not continue. Let $T$ consist of a tile with the colour $1$ on all edges and a tile with the colour $2$ on the left and $3$ on the other three edges. The first one tiles the plane, so every square can be tiled. The second one tiles a square of one cell. No tile has the colour $2$ on the right edge, so this tiling has no continuation to the left. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+solves: x.top.finite.tiles
+requires:
+- atom: top.compact.tychonoff
+  capability: apply
+  reason: The space of all arrangements of finitely many kinds of tiles is compact.
+- atom: top.tube.fip
+  capability: apply
+  reason: Closed conditions of which any finitely many can be met can be met together.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Let $X$ be the set of all maps from the set of cells to $T$; it is a compact space, and for each edge
+    $e$ the set $X_e$ of all arrangements that show the same colour on both sides of $e$ is closed.
+  title: One condition for each edge
+- id: s2
+  output: If all squares of $n\times n$ cells can be tiled, then all sets $X_e$ have a common point.
+  title: All conditions together
+  after:
+  - s1
+- id: s3
+  output: With the tiles of (b) all squares can be tiled and the plane cannot.
+  title: Infinitely many kinds
+- id: s4
+  output: A tiling of a square need not continue.
+  title: A square without continuation

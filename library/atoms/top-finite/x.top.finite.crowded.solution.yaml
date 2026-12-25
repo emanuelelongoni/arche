@@ -1,0 +1,46 @@
+id: x.top.finite.crowded.solution
+kind: solution
+cluster: top-finite
+status: draft
+title: Finitely many points near each point would be finitely many in all
+gist: The first and the last family are ideals, and the last one turned round gives the point where a set accumulates.
+body: |-
+  *The answer*
+
+  (a) The families 1 and 4 are ideals, 2 and 3 in general are not.
+
+  (c) The sets on which the function $x\mapsto\frac1x$ is bounded.
+
+  *The argument*
+
+  *Step 1.* The families 1 and 4 are always ideals, and 2 and 3 are not. On the empty set every function is bounded. If $|f|\le M$ on $A$ and $|f|\le M'$ on $B$, then $|f|$ is at most the larger of $M$ and $M'$ on $A\cup B$, and $|f|\le M$ on every subset of $A$. If $A\cap S$ and $B\cap S$ are finite, so are $(A\cup B)\cap S$ and the intersection of $S$ with any subset of $A$. For the second family take $f(x)=x$. It has a largest value on $[0,1]$ and none on the nonempty subset $[0,1)$. For the third family take the sets $[0,\frac12]$ and $[\frac12,1]$. Their union lies in no interval of length $\frac12$.
+
+  *Step 2.* In a compact space every infinite set $S$ has a point as in (b). Suppose that there is none. Then each $x\in X$ has an open set around it that contains only finitely many points of $S$. The sets $A\subseteq X$ for which $A\cap S$ is finite form an ideal, for the reason given in Step 1. By [[top.finite.induction]] it contains $X$. So $S=X\cap S$ is finite, a contradiction.
+
+  *Step 3.* The family in (c) is an ideal of the required kind. It is an ideal by Step 1. Each $x\in(0,1)$ lies in the open set $(\frac x2,1)$, where $\frac1y<\frac2x$. On the whole of $(0,1)$ the function $\frac1x$ is not bounded. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+solves: x.top.finite.crowded
+requires:
+- atom: top.finite.induction
+  capability: apply
+  reason: The family of sets that meet S in finitely many points is tested on a compact space.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The families 1 and 4 are always ideals, and 2 and 3 are not.
+  title: The four families
+- id: s2
+  output: In a compact space every infinite set $S$ has a point as in (b).
+  title: A point of accumulation
+  after:
+  - s1
+- id: s3
+  output: The family in (c) is an ideal of the required kind.
+  title: The open interval

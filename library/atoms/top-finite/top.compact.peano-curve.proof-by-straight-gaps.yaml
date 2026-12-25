@@ -1,0 +1,69 @@
+id: top.compact.peano-curve.proof-by-straight-gaps
+kind: proof
+cluster: top-finite
+status: draft
+title: Walk straight across the gaps
+gist: The two shuffled digit sequences are defined on a closed set of times, and across each gap between these times
+  one walks in a straight line.
+body: |-
+  *The idea*
+
+  At the times whose digits in base three are only $0$ and $2$ the digits themselves say where to be. The other times lie in gaps. In a gap one walks straight from the place at its beginning to the place at its end. The only thing to check is that short gaps give short walks.
+
+  *The argument*
+
+  Let $S=\{0,1\}^{\mathbb N}$ be the space of all sequences $a=(a_1,a_2,\dots)$ of zeros and ones. It is compact by [[top.compact.countable-product]].
+
+  *Step 1.* The map $c(a)=\sum_{n\ge1}2a_n3^{-n}$ is a homeomorphism from $S$ to a closed subset $C$ of $[0,1]$ that contains $0$ and $1$. If $a$ and $b$ agree in the first $n$ places, then $|c(a)-c(b)|\le3^{-n}$. So $c$ is continuous. If they differ first at the place $n$, then $|c(a)-c(b)|\ge2\cdot3^{-n}-3^{-n}>0$. So $c$ is injective. The set $C=c(S)$ is compact, hence closed in $[0,1]$. By [[top.infinity.bijection]] the inverse map $C\to S$ is continuous. The constant sequences give $c=0$ and $c=1$.
+
+  *Step 2.* The map $h(a)=\bigl(\sum_na_{2n-1}2^{-n},\ \sum_na_{2n}2^{-n}\bigr)$ from $S$ to the square $[0,1]^2$ is continuous and surjective. If $a$ and $b$ agree in the first $2n$ places, both coordinates differ by at most $2^{-n}$. Each number in $[0,1]$ has an expansion in base two, and the digits of the two coordinates can be prescribed independently.
+
+  *Step 3.* The map $g=h\circ c^{-1}:C\to[0,1]^2$ extends to a map $g:[0,1]\to[0,1]^2$ that is linear on each gap. Let $x\in[0,1]\setminus C$. Since $C$ is closed and contains $0$ and $1$, there are a largest point $u$ of $C$ below $x$ and a smallest point $v$ of $C$ above $x$. Let
+  $$g(x)=g(u)+\frac{x-u}{v-u}\bigl(g(v)-g(u)\bigr).$$
+  This is a point of the segment from $g(u)$ to $g(v)$, so it lies in the square.
+
+  *Step 4.* The extended map $g$ is continuous, so it is a continuous surjective map $[0,1]\to[0,1]^2$. On the gap between $u$ and $v$ it is given by one linear formula, so it is continuous at each point of $[0,1]\setminus C$. Let $t\in C$ and $\varepsilon>0$. We look at points to the right of $t$. If $C$ contains no point of $(t,t+\delta)$ for some $\delta>0$ with $t+\delta\le1$, then a gap begins at $t$, and the linear formula of this gap has the value $g(t)$ at $t$. So $g(x)$ is close to $g(t)$ for $x>t$ close to $t$. Otherwise $t=1$, or $C$ has points to the right of $t$ as close to $t$ as one likes. In the second case, since $g$ is continuous on $C$, there is $t'\in C$ with $t'>t$ such that $|g(s)-g(t)|<\varepsilon$ for all $s\in C$ with $t\le s\le t'$. Let $t<x<t'$. If $x\notin C$, then the ends $u$ and $v$ of its gap satisfy $t\le u<x<v\le t'$. Both $g(u)$ and $g(v)$ lie in the disc of radius $\varepsilon$ around $g(t)$, and so does the segment between them. Hence $|g(x)-g(t)|<\varepsilon$. To the left of $t$ the argument is the same. The map is surjective, since $h$ is. $\blacksquare$
+
+  *Remarks*
+
+  The first proof of this theorem uses Tietze's theorem on the extension of functions. For a closed subset of an interval it is not needed, because the complement consists of gaps.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: top.compact.peano-curve
+requires:
+- atom: top.compact.countable-product
+  capability: apply
+  reason: The space of all sequences of zeros and ones is compact, and closeness means that many entries at the
+    beginning agree.
+- atom: top.infinity.bijection
+  capability: apply
+  reason: A continuous bijection from a compact space to a Hausdorff space has a continuous inverse.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: The map $c(a)=\sum_{n\ge1}2a_n3^{-n}$ is a homeomorphism from $S$ to a closed subset $C$ of $[0,1]$ that
+    contains $0$ and $1$.
+  title: Times given by digits
+- id: s2
+  output: The map $h(a)=\bigl(\sum_na_{2n-1}2^{-n},\ \sum_na_{2n}2^{-n}\bigr)$ from $S$ to the square $[0,1]^2$
+    is continuous and surjective.
+  title: Points given by digits
+- id: s3
+  output: The map $g=h\circ c^{-1}:C\to[0,1]^2$ extends to a map $g:[0,1]\to[0,1]^2$ that is linear on each gap.
+  title: The walk across the gaps
+  after:
+  - s1
+  - s2
+- id: s4
+  output: The extended map $g$ is continuous, so it is a continuous surjective map $[0,1]\to[0,1]^2$.
+  title: The walk has no jump
+  after:
+  - s3

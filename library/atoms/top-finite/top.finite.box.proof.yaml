@@ -1,0 +1,48 @@
+id: top.finite.box.proof
+kind: proof
+cluster: top-finite
+status: draft
+title: The late coordinates together are small
+gist: If the squares of the edges have a finite sum, all but finitely many coordinates contribute little at once,
+  and if not, the box contains points of any length.
+body: |-
+  *The idea*
+
+  Finitely many coordinates are no problem, since a box in $\mathbb R^N$ can be covered by finitely many small balls. The remaining coordinates have to be small all together, and not only one by one.
+
+  *The argument*
+
+  *Step 1.* The box $Q$ is complete. The space $\ell^2$ is complete; this well-known fact is quoted. If points $x^{(k)}$ of $Q$ tend to $x$ in $\ell^2$, then $x^{(k)}_n\to x_n$ for each $n$, so $0\le x_n\le a_n$. Hence $Q$ is closed in $\ell^2$, and by [[ana.near.closed]] it is complete.
+
+  *Step 2.* If $\sum a_n^2<\infty$, then $Q$ is totally bounded. Let $\varepsilon>0$. Choose $N$ with $\sum_{n>N}a_n^2<\frac{\varepsilon^2}4$. Divide each of the intervals $[0,a_1],\dots,[0,a_N]$ into finitely many pieces that are so short that two points of $\mathbb R^N$ with their coordinates in the same pieces have a distance less than $\frac\varepsilon2$. So the box $[0,a_1]\times\dots\times[0,a_N]$ is a union of finitely many small boxes. Choose a point $p$ in each of them, and let $\bar p\in Q$ be the sequence $(p_1,\dots,p_N,0,0,\dots)$. For $x\in Q$ let $p$ be the point in the small box of $(x_1,\dots,x_N)$. Then
+  $$|x-\bar p|^2=\sum_{n\le N}(x_n-p_n)^2+\sum_{n>N}x_n^2<\frac{\varepsilon^2}4+\frac{\varepsilon^2}4<\varepsilon^2 .$$
+  So the balls of radius $\varepsilon$ around the finitely many points $\bar p$ cover $Q$. With Step 1 and [[top.compact.three-forms]] $Q$ is compact.
+
+  *Step 3.* If $Q$ is compact, then $\sum a_n^2<\infty$. By [[top.compact.three-forms]] $Q$ is covered by finitely many balls of radius $1$. So there is a number $R$ with $|x|\le R$ for all $x\in Q$. For every $N$ the sequence $(a_1,\dots,a_N,0,0,\dots)$ lies in $Q$. So $a_1^2+\dots+a_N^2\le R^2$ for all $N$, and the series converges. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: top.finite.box
+requires:
+- atom: top.compact.three-forms
+  capability: apply
+  reason: Compactness is checked as completeness together with total boundedness.
+- atom: ana.near.closed
+  capability: apply
+  reason: A closed subset of a complete space is complete.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The box $Q$ is complete.
+  title: The box is complete
+- id: s2
+  output: If $\sum a_n^2<\infty$, then $Q$ is totally bounded.
+  title: The box is totally bounded
+- id: s3
+  output: If $Q$ is compact, then $\sum a_n^2<\infty$.
+  title: A compact box has a finite sum

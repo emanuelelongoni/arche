@@ -1,0 +1,57 @@
+id: top.family.tube.proof-by-induction
+kind: proof
+cluster: top-finite
+status: draft
+title: The good parts of the compact set
+gist: A subset of the compact set is good if one neighbourhood of the point serves for all of it, and two good subsets
+  together are good.
+body: |-
+  *The idea*
+
+  Fix the point $z$ and ask for which parts of $K$ the claim is true. It passes to smaller parts and to unions of two parts. For a single point it is the definition of the product topology.
+
+  *The argument*
+
+  Let $K$ be a compact subset of $X$, let $z\in Z$, and let $O$ be open in $X\times Z$ with $K\times\{z\}\subseteq O$. Call $A\subseteq X$ good if there are open sets $V\subseteq X$ and $W\subseteq Z$ with $A\subseteq V$, $z\in W$ and $V\times W\subseteq O$.
+
+  *Step 1.* The good sets form an ideal of subsets of $X$. For $A=\varnothing$ take $V=\varnothing$ and $W=Z$. The sets that serve for $A$ serve for its subsets. If $V,W$ serve for $A$ and $V',W'$ for $A'$, then $V\cup V'$ and $W\cap W'$ serve for $A\cup A'$. They are open, $z\in W\cap W'$, and every point of $(V\cup V')\times(W\cap W')$ lies in $V\times W$ or in $V'\times W'$.
+
+  *Step 2.* Every point $x\in K$ has a good open set around it. The point $(x,z)$ lies in the open set $O$. So there are open sets $V$ around $x$ and $W$ around $z$ with $V\times W\subseteq O$. The set $V$ is good.
+
+  *Step 3.* The set $K$ is good. This is [[top.finite.induction]]. It says that there are open sets $V\supseteq K$ and $W\ni z$ with $V\times W\subseteq O$. $\blacksquare$
+
+  *Remarks*
+
+  In Step 1 two neighbourhoods of $z$ are intersected. For infinitely many this would fail, and here compactness is needed.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: top.family.tube
+requires:
+- atom: top.finite.induction
+  capability: apply
+  reason: It passes from single points of the compact set to the whole of it.
+- atom: top.built.product
+  capability: apply
+  reason: Around a point of an open set of the product there is an open rectangle inside the set.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: The good sets form an ideal of subsets of $X$.
+  title: The good sets form an ideal
+- id: s2
+  output: Every point $x\in K$ has a good open set around it.
+  title: Every point has a good set around it
+- id: s3
+  output: The set $K$ is good.
+  title: The compact set is good
+  after:
+  - s1
+  - s2

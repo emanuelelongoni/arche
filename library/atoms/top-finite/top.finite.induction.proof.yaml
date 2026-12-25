@@ -1,0 +1,50 @@
+id: top.finite.induction.proof
+kind: proof
+cluster: top-finite
+status: draft
+title: The sets that finitely many members cover
+gist: The union of finitely many good sets is good, and conversely the sets covered by finitely many members of
+  a covering are an ideal.
+body: |-
+  *The idea*
+
+  Being good is passed from finitely many sets to their union. Compactness says that finitely many are enough. For the other direction one takes the most natural ideal that a covering offers, the sets that finitely many of its members cover.
+
+  *The argument*
+
+  A set is open in the space $K$ if it is the trace $U\cap K$ of an open set $U$ of $X$. So $K$ is compact exactly if every family of open sets of $X$ whose union contains $K$ has finitely many members whose union contains $K$.
+
+  *Step 1.* If $K$ is compact, then (b) holds. Let $\mathcal P$ be an ideal of subsets, and for each $x\in K$ let $U_x\in\mathcal P$ be an open set around $x$. Finitely many of these sets, say $U_{x_1},\dots,U_{x_n}$, cover $K$. Their union belongs to $\mathcal P$. For $n=0$ it is empty, and for $n\ge1$ one unites them one after another. As $K$ is a subset of this union, $K\in\mathcal P$.
+
+  *Step 2.* If (b) holds, then $K$ is compact. Let $\mathcal C$ be a family of open sets whose union contains $K$. Let $\mathcal P$ consist of all sets $A\subseteq X$ that are covered by finitely many members of $\mathcal C$. The empty set is covered by none at all. A subset of $A$ is covered by the same sets as $A$. If finitely many sets cover $A$ and finitely many cover $B$, then all of them together cover $A\cup B$. So $\mathcal P$ is an ideal. Each point $x\in K$ lies in some $U\in\mathcal C$, and $U\in\mathcal P$, since $U$ covers itself. By (b) $K\in\mathcal P$. This says that finitely many members of $\mathcal C$ cover $K$. $\blacksquare$
+
+  *Remarks*
+
+  No point has to be chosen in the second step. In the first step the choice of the sets $U_x$ can be avoided too, by taking all open members of $\mathcal P$ as the covering.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: top.finite.induction
+requires:
+- atom: top.compact.sequential
+  capability: apply
+  reason: The finite choice from a covering is used in one direction and proved in the other.
+- atom: top.built.subspace
+  capability: apply
+  reason: A covering of K by open sets of X and a covering of the space K by its own open sets are the same thing
+    up to traces.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: If $K$ is compact, then (b) holds.
+  title: From compactness to ideals
+- id: s2
+  output: If (b) holds, then $K$ is compact.
+  title: From ideals to compactness

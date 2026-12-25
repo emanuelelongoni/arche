@@ -1,0 +1,42 @@
+id: top.finite.eg-plane-colouring
+kind: example
+cluster: top-finite
+status: draft
+title: Colouring the plane when distance one is forbidden
+gist: Three colours are too few because of seven points, nine colours are enough because of small squares, and what
+  happens in between is decided by finite sets.
+body: |-
+  Colour the points of the plane so that two points at distance exactly $1$ never have the same colour. How many colours does one need?
+
+  *Three are not enough*
+
+  Let $u$ and $v$ be vectors of length $1$ whose difference also has length $1$. From a point $A$ go to $B=A+u$, $C=A+v$ and $D=A+u+v$. The distances $AB$, $AC$, $BC$, $BD$ and $CD$ are $1$, and $AD=\sqrt3$. Turn this figure about $A$ until the image $D'$ of $D$ has the distance $1$ from $D$. This is possible, since for a rotation by the angle $\theta$ the distance is $2\sqrt3\sin\frac\theta2$, and it takes all values from $0$ to $2\sqrt3$. Let $B'$ and $C'$ be the images of $B$ and $C$. We have seven points $A,B,C,D,B',C',D'$ and eleven pairs at distance $1$, namely five in each figure and $DD'$.
+
+  Suppose the seven points are coloured with three colours. The points $A,B,C$ have three different colours, and so have $B,C,D$. So $D$ has the colour of $A$. For the same reason $D'$ has the colour of $A$. But $D$ and $D'$ have the distance $1$.
+
+  *Nine are enough*
+
+  Cut the plane into squares with side $\frac35$. The square with the numbers $(i,j)$ consists of all $(x,y)$ with $\frac35i\le x<\frac35(i+1)$ and $\frac35j\le y<\frac35(j+1)$. Its colour is given by the remainders of $i$ and $j$ on division by $3$. Two points of one square have a distance of at most $\frac35\sqrt2<1$. Let two points of the same colour lie in different squares. Then their numbers $i$ or their numbers $j$ differ by at least $3$, so one coordinate differs by more than $2\cdot\frac35>1$. So points at distance $1$ have different colours. With regular hexagons in place of squares seven colours are enough; this is quoted.
+
+  *Finite sets decide*
+
+  Take the points of the plane as the vertices of a graph, and join two of them if their distance is $1$. By [[logic.models.colouring]] the plane can be coloured with $k$ colours if every finite set of points can. So if $k$ colours are too few for the plane, then they are too few for some finite set. For $k=3$ seven points are such a set. For $k=4$ one had to exist as well, if four colours are too few, but nobody knew whether they are. In 2018 Aubrey de Grey found one with $1581$ points (*The chromatic number of the plane is at least 5*).
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: logic.models.colouring
+  capability: apply
+  reason: A graph can be coloured with k colours if all its finite parts can.
+relations:
+- relation: example-of
+  target: logic.models.colouring
+  reason: The graph has all points of the plane as vertices and joins points at distance one.
+parts:
+- id: three-are-not-enough
+  title: Three are not enough
+- id: nine-are-enough
+  title: Nine are enough
+- id: finite-sets-decide
+  title: Finite sets decide

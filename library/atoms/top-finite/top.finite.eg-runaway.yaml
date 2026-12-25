@@ -1,0 +1,36 @@
+id: top.finite.eg-runaway
+kind: example
+cluster: top-finite
+status: draft
+title: A solution that runs away
+gist: The equation ax = 1 can be solved for every number a near zero but not for zero, and it is the unbounded unknown
+  that makes this possible.
+body: |-
+  Let $C=\{(a,x)\in\mathbb R^2:ax=1\}$. It is closed in the plane, because $(a,x)\mapsto ax$ is continuous and the set $\{1\}$ is closed. The projection $(a,x)\mapsto a$ sends $C$ to the set of all $a$ for which the equation $ax=1$ has a solution. This is $\mathbb R\setminus\{0\}$, and it is not closed. For $a=\frac1{10},\frac1{100},\frac1{1000},\dots$ the solutions are $10,100,1000,\dots$ They grow beyond all bounds, and at the limit $a=0$ there is none.
+
+  *A bounded unknown*
+
+  Now allow only solutions with $-10\le x\le10$. If $ax=1$ with such an $x$, then $1=|a||x|\le10|a|$, so $|a|\ge\frac1{10}$. Conversely, if $|a|\ge\frac1{10}$, then $x=\frac1a$ is allowed. So the equation can be solved exactly for the numbers $a$ with $|a|\ge\frac1{10}$. This set is closed.
+
+  The restriction has removed solutions. It has made the set of good parameters smaller, and closed. For $a\ne0$ close to $0$ the equation is now unsolvable already, and the limit $a=0$ is no surprise.
+
+  *An unknown between open ends*
+
+  If one allows only $-10<x<10$, then the good parameters are those with $|a|>\frac1{10}$, and this set is not closed. For $a\to\frac1{10}$ from the right the solutions tend to $10$, which is missing. So it is not enough that the unknown is bounded.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: top.tube.projection
+  capability: recognise
+  reason: With a bounded unknown the projection of a closed set is closed, and here one sees it.
+relations:
+- relation: example-of
+  target: top.tube.unrestricted
+  reason: The projection of a closed subset of the plane that is not closed, with all details.
+parts:
+- id: a-bounded-unknown
+  title: A bounded unknown
+- id: an-unknown-between-open-ends
+  title: An unknown between open ends

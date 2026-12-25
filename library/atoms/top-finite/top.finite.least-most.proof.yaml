@@ -1,0 +1,49 @@
+id: top.finite.least-most.proof
+kind: proof
+cluster: top-finite
+status: draft
+title: Extend in one direction and collapse in the other
+gist: Limits along ultrafilters give the first map, and sending all new points to one point gives the second.
+body: |-
+  *The argument*
+
+  *Step 1.* There is a continuous surjective map $\beta D\to Y$ that fixes the points of $D$. By [[top.metrisation.ultrafilters]] (c) the inclusion $D\to Y$ extends to a continuous map $\beta D\to Y$. Its image is compact, hence closed in $Y$, and it contains the dense set $D$. So it is $Y$.
+
+  *Step 2.* For $x\in D$ the set $\{x\}$ is open in $Y$. Since $D$ is a discrete subspace, there is an open set $W$ of $Y$ with $W\cap D=\{x\}$. The set $W\setminus\{x\}$ is open too, because points are closed in a Hausdorff space. It contains no point of $D$, and $D$ is dense. So it is empty, and $W=\{x\}$.
+
+  *Step 3.* The map $q:Y\to D^*$ that fixes the points of $D$ and sends all other points to $\infty$ is continuous and surjective. An open set of $D^*$ is a subset of $D$, or it is $D^*\setminus F$ with a finite set $F\subseteq D$, because the compact subsets of a discrete space are the finite ones. The preimage of a subset of $D$ is the same set, which is open by Step 2. The preimage of $D^*\setminus F$ is $Y\setminus F$, which is open because $F$ is finite. So $q$ is continuous. If $Y$ had no point outside $D$, then $D$ would be compact and infinite and discrete, which is impossible. So $\infty$ is a value of $q$.
+
+  *Step 4.* There are no other continuous maps of this kind. Two continuous maps to a Hausdorff space that agree on a dense subset are equal. The set $D$ is dense in $\beta D$ and in $Y$, and $Y$ and $D^*$ are Hausdorff spaces. The space $D^*$ is one by [[top.finite.new-point]] (b), since each point of $D$ is a compact neighbourhood of itself.
+
+  The new points of $Y$ are the images of points of $\beta D$ outside $D$. So there is at least one, and there are at most as many as in $\beta D$. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: top.finite.least-most
+requires:
+- atom: top.metrisation.ultrafilters
+  capability: apply
+  reason: The inclusion of the discrete space in Y extends to all ultrafilters.
+- atom: top.finite.new-point
+  capability: apply
+  reason: The open sets of the space with one new point are known.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: There is a continuous surjective map $\beta D\to Y$ that fixes the points of $D$.
+  title: The map from the ultrafilters
+- id: s2
+  output: For $x\in D$ the set $\{x\}$ is open in $Y$.
+  title: The points of D are open
+- id: s3
+  output: The map $q:Y\to D^*$ that fixes the points of $D$ and sends all other points to $\infty$ is continuous
+    and surjective.
+  title: The map to the space with one new point
+  after:
+  - s2
+- id: s4
+  output: There are no other continuous maps of this kind.
+  title: No other maps

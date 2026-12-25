@@ -1,0 +1,72 @@
+id: top.finite.new-point.proof
+kind: proof
+cluster: top-finite
+status: draft
+title: What a neighbourhood of the missing point must be
+gist: In a compact Hausdorff space the complement of an open set around the missing point is compact, and this leaves
+  no choice.
+body: |-
+  *The idea*
+
+  Suppose $X$ lies in a compact Hausdorff space with one more point $p$. If $V$ is an open set around $p$, its complement is closed in a compact space, so it is a compact subset of $X$. If $K\subseteq X$ is compact, it is closed in the larger space, so its complement is an open set around $p$. So the definition is read off from the wish.
+
+  *The argument*
+
+  By [[top.sep.compact]] every compact subset of a Hausdorff space is closed. A closed subset of a compact set is compact.
+
+  *Step 1.* Part (a) holds. We have $X^*=X^*\setminus\varnothing$, and $\varnothing$ is open in $X$. Let $U,U'$ be open in $X$ and let $K,K'\subseteq X$ be compact. Then $U\cap(X^*\setminus K)=U\setminus K$ is open in $X$, since $K$ is closed in $X$, and $(X^*\setminus K)\cap(X^*\setminus K')=X^*\setminus(K\cup K')$, where $K\cup K'$ is compact. So intersections of two open sets are open. A union of open subsets of $X$ is open in $X$. A union in which some $X^*\setminus K$ occurs is $X^*\setminus C$, where $C$ is the set of all points of $K$ that lie in none of the sets of the union. This $C$ is an intersection of $K$ with closed subsets of $X$, so it is a closed subset of $K$ and compact. So we have a topology. A subset of $X$ is open in $X^*$ exactly if it is open in $X$, and the traces $X\setminus K$ are open in $X$. So $X$ is an open subspace. In an open covering of $X^*$ some member contains $\infty$ and is $X^*\setminus K$. Finitely many members cover $K$, because it is compact. Together with this one they cover $X^*$.
+
+  *Step 2.* Part (b) holds. Two points of $X$ have disjoint open sets around them in $X$, and these are open in $X^*$. If $x\in X$ has a compact neighbourhood $K$ that contains the open set $U$ around $x$, then $U$ and $X^*\setminus K$ are disjoint open sets around $x$ and $\infty$. Conversely let $U\ni x$ and $V\ni\infty$ be disjoint and open in $X^*$. Then $V=X^*\setminus K$ with a compact $K\subseteq X$, and $U\subseteq K$. So $K$ is a compact neighbourhood of $x$.
+
+  *Step 3.* Part (c) holds. The set $X$ is not dense exactly if some nonempty open set of $X^*$ contains no point of $X$. This set can only be $\{\infty\}$, and $\{\infty\}=X^*\setminus X$ is open exactly if $X$ is compact.
+
+  *Step 4.* Part (d) holds. Let $h:X^*\to Y$ be the map described there. It is a bijection. Let $V\subseteq Y$ be open. If $p\notin V$, then $h^{-1}(V)=j^{-1}(V)$ is open in $X$. If $p\in V$, then $Y\setminus V$ is a closed subset of the compact space $Y$, so it is compact, and it lies in $j(X)$. Since $j$ is a homeomorphism to its image, $K=j^{-1}(Y\setminus V)$ is compact, and $h^{-1}(V)=X^*\setminus K$ is open. So $h$ is continuous. By Step 1 the space $X^*$ is compact, and $Y$ is a Hausdorff space. By [[top.infinity.bijection]] $h$ is a homeomorphism.
+
+  *Step 5.* Part (e) holds. The open sets around $\infty$ are the sets $X^*\setminus K$. So a sequence in $X$ converges to $\infty$ exactly if for each compact $K$ all terms from some index on lie outside $K$. This means that only finitely many lie in $K$. The extended function is continuous at the points of $X$, because $X$ is an open subspace. It is continuous at $\infty$ exactly if for every $\varepsilon>0$ some open set around $\infty$ is mapped into the interval from $L-\varepsilon$ to $L+\varepsilon$. This is the condition stated. $\blacksquare$
+
+  *Remarks*
+
+  Compactness, density and part (e) hold without the condition in (b). Only the separation of $\infty$ from the old points needs it.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: top.finite.new-point
+requires:
+- atom: top.sep.compact
+  capability: apply
+  reason: In a Hausdorff space compact sets are closed.
+- atom: top.infinity.bijection
+  capability: apply
+  reason: A continuous bijection from a compact space to a Hausdorff space is a homeomorphism.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: A compact topology
+- id: s2
+  output: Part (b) holds.
+  title: Separation
+  after:
+  - s1
+- id: s3
+  output: Part (c) holds.
+  title: Density
+  after:
+  - s1
+- id: s4
+  output: Part (d) holds.
+  title: No other topology
+  after:
+  - s1
+- id: s5
+  output: Part (e) holds.
+  title: Sequences and functions
+  after:
+  - s1

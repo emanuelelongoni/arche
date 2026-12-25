@@ -1,0 +1,61 @@
+id: x.top.finite.best-answer.solution
+kind: solution
+cluster: top-finite
+status: draft
+title: The value moves gently and the answer jumps
+gist: One tube around a single parameter bounds the greatest value from above, and one best answer bounds it from
+  below.
+body: |-
+  *The answer*
+
+  (d) No. For $x>0$ the only best answer is $1$, for $x<0$ it is $-1$.
+
+  *The argument*
+
+  *Step 1.* The function $g$ has a largest value. Suppose not. Call $A\subseteq Y$ good if there is $z\in Y$ with $g(y)<g(z)$ for all $y\in A$. The empty set is good, because $Y$ is not empty. Subsets of good sets are good. If $z$ serves for $A$ and $z'$ for $A'$, then the one of them with the larger value serves for $A\cup A'$. For $y\in Y$ there is $z$ with $g(y)<g(z)$, since $g(y)$ is not the largest value. The set of all points with a value less than $g(z)$ is open, contains $y$ and is good. By [[top.finite.induction]] $Y$ is good. So there is $z\in Y$ with $g(z)<g(z)$, a contradiction.
+
+  *Step 2.* The function $M$ is continuous at every $x_0\in X$. Let $\varepsilon>0$. Let $y_0$ be a best answer to $x_0$. The function $x\mapsto f(x,y_0)$ is continuous, so there is an open set $W_1$ around $x_0$ with $M(x)\ge f(x,y_0)>M(x_0)-\varepsilon$ for all $x\in W_1$. For the other bound let $O$ be the set of all $(x,y)$ with $f(x,y)<M(x_0)+\varepsilon$. It is open and contains $\{x_0\}\times Y$. By [[top.family.tube]], with $Y$ as the compact set and $x_0$ as the point, there is an open set $W_2$ around $x_0$ with $W_2\times Y\subseteq O$. For $x\in W_2$ all values $f(x,y)$ are less than $M(x_0)+\varepsilon$, and so is the largest of them. For $x\in W_1\cap W_2$ we get $|M(x)-M(x_0)|<\varepsilon$.
+
+  *Step 3.* The pairs with a best answer form a closed set. The function $(x,y)\mapsto f(x,y)-M(x)$ is continuous on $X\times Y$ by Step 2. The set in question is where it has the value $0$.
+
+  *Step 4.* In (d) no continuous function $b$ exists. Here $M(x)=|x|$. For $x>0$ we have $xy=x$ only for $y=1$, and for $x<0$ we have $xy=-x$ only for $y=-1$. So $b(\frac1n)=1$ and $b(-\frac1n)=-1$ for all $n\ge1$. If $b$ were continuous at $0$, then $b(0)$ would be both $1$ and $-1$. $\blacksquare$
+
+  *Remarks*
+
+  At $x=0$ every $y$ is a best answer. The closed set of pairs in (d) consists of two horizontal segments and one vertical one. One can walk along it without a jump, but not as the graph of a function of $x$.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+solves: x.top.finite.best-answer
+requires:
+- atom: top.finite.induction
+  capability: apply
+  reason: The sets on which g stays below one of its own values form an ideal unless there is a largest value.
+- atom: top.family.tube
+  capability: apply
+  reason: An inequality that holds for one parameter and all answers holds for all parameters nearby and all answers.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: The function $g$ has a largest value.
+  title: A largest value exists
+- id: s2
+  output: The function $M$ is continuous at every $x_0\in X$.
+  title: The greatest value is continuous
+  after:
+  - s1
+- id: s3
+  output: The pairs with a best answer form a closed set.
+  title: Pairs with a best answer
+  after:
+  - s2
+- id: s4
+  output: In (d) no continuous function $b$ exists.
+  title: The answer to the last question

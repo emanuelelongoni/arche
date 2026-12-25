@@ -945,6 +945,14 @@ import Arche.Developments.TheCar.Claim4
 import Arche.Developments.TheCar.Claim5
 import Arche.Developments.TheCar.Claim6
 import Arche.Developments.TheCar.Claim7
+import Arche.Developments.BoatInThePainting.Claim1
+import Arche.Developments.BoatInThePainting.Claim2
+import Arche.Developments.BoatInThePainting.Claim3
+import Arche.Developments.BoatInThePainting.Claim4
+import Arche.Developments.BoatInThePainting.Claim5
+import Arche.Developments.BoatInThePainting.Claim6
+import Arche.Developments.BoatInThePainting.Claim7
+import Arche.Developments.BoatInThePainting.Claim8
 import Arche.Developments.HaveWeFoundAll.Claim1
 import Arche.Developments.HaveWeFoundAll.Claim2
 import Arche.Developments.HaveWeFoundAll.Claim3

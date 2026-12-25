@@ -81,3 +81,6 @@ import Arche.Drills.Items.DividingOut
 import Arche.Drills.Items.ComplementTransversal
 import Arche.Drills.Items.HomomorphicSection
 import Arche.Drills.Items.ConjugationTwist
+import Arche.Drills.Items.ComeBack
+import Arche.Drills.Items.Circles
+import Arche.Drills.Items.TwoOrders

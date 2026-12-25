@@ -554,3 +554,14 @@ import Arche.Developments.WhatWasDropped.Claim10
 import Arche.Developments.WhatWasDropped.Claim11
 import Arche.Developments.WhatWasDropped.Claim12
 import Arche.Developments.WhatWasDropped.Claim13
+import Arche.Developments.NinePlayers.Claim1
+import Arche.Developments.NinePlayers.Claim2
+import Arche.Developments.NinePlayers.Claim3
+import Arche.Developments.NinePlayers.Claim4
+import Arche.Developments.NinePlayers.Claim5
+import Arche.Developments.NinePlayers.Claim6
+import Arche.Developments.NinePlayers.Claim7
+import Arche.Developments.NinePlayers.Claim8
+import Arche.Developments.NinePlayers.Claim9
+import Arche.Developments.NinePlayers.Claim10
+import Arche.Developments.NinePlayers.Claim11

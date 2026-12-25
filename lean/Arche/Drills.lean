@@ -196,3 +196,4 @@ import Arche.Drills.Items.RemaindersKeep
 import Arche.Drills.Items.WhatFixedPointsKnow
 import Arche.Drills.Items.MassesAndWater
 import Arche.Drills.Items.WhatWasDropped
+import Arche.Drills.Items.NinePlayers

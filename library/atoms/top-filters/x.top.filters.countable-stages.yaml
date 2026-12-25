@@ -1,0 +1,29 @@
+id: x.top.filters.countable-stages
+kind: problem
+cluster: top-filters
+status: draft
+title: A net that has to arrive
+gist: Study increasing nets of numbers, and nets whose stages are countable sets.
+body: |-
+  (a) Let $(x_i)$ be a net of real numbers such that $x_i\le x_j$ whenever $i\le j$, and let $M$ be an upper bound of all $x_i$. Show that the net converges to the least upper bound of its values.
+
+  (b) Let $I$ be the set of all countable subsets of $\mathbb R$, ordered by inclusion. Finite sets and the empty set count as countable. Show that $I$ is directed. Let $(x_C)_{C\in I}$ be a net of real numbers that converges to $x$. Show that $x_C=x$ from some stage on.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+requires:
+- atom: top.net.limits
+  capability: read
+  reason: Know when a net converges to a number.
+- atom: top.net.stages
+  capability: read
+  reason: Check that the stages form a directed set.
+exercises:
+- atom: top.net.stages
+  capability: recognise
+- atom: top.net.limits
+  capability: apply
+cue: unnamed
+difficulty:
+- idea

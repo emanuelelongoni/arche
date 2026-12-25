@@ -1,0 +1,56 @@
+id: top.filters.limit-map.proof
+kind: proof
+cluster: top-filters
+status: draft
+title: Enlarge every filter to an ultrafilter
+gist: The facts about filters remain true for ultrafilters, because a larger filter converges at least to the same
+  points.
+body: |-
+  *The argument*
+
+  *Step 1.* Part (a) holds. In a Hausdorff space no proper filter converges to two different points. Conversely, if $X$ is not a Hausdorff space, some proper filter converges to two different points. An ultrafilter that contains it converges to both. The second claim follows, because $X$ is compact exactly if every ultrafilter converges.
+
+  *Step 2.* Part (b) holds. If $x\in\overline A$, some proper filter that contains $A$ converges to $x$. An ultrafilter that contains this filter contains $A$ and converges to $x$. The converse is [[top.filters.filters-suffice]] (a).
+
+  *Step 3.* Part (c) holds. If $f$ is continuous and $\mathcal U$ converges to $x$, then $f_*\mathcal U$ converges to $f(x)$. It is an ultrafilter by [[top.filters.ultra]] (c), so this is its limit. Conversely suppose that $f$ is not continuous at $x$. There is an open $V$ around $f(x)$ such that $f^{-1}(V)$ is not a neighbourhood of $x$. So every neighbourhood $N$ of $x$ meets $X\setminus f^{-1}(V)$. Any finitely many members of the family that consists of the neighbourhoods of $x$ and the set $X\setminus f^{-1}(V)$ have a common point. Let $\mathcal U$ be an ultrafilter that contains this family. Then $\lim\mathcal U=x$, but $V\notin f_*\mathcal U$. So $\lim f_*\mathcal U\ne f(x)$. $\blacksquare$
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+proves: top.filters.limit-map
+requires:
+- atom: top.filters.ultra
+  capability: apply
+  reason: The image of an ultrafilter is an ultrafilter, so it has a limit.
+- atom: top.filters.filters-suffice
+  capability: apply
+  reason: Closure, continuity and separation are known for all proper filters.
+- atom: top.compact.ultrafilter
+  capability: apply
+  reason: Each proper filter is contained in an ultrafilter.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: Separation
+- id: s2
+  output: Part (b) holds.
+  title: Closure
+- id: s3
+  output: Part (c) holds.
+  title: Continuity
+hypotheses:
+- hypothesis: X and Y are compact Hausdorff spaces (in parts b and c)
+  used_in:
+  - s2
+  - s3
+  note: Otherwise the limits need not exist or need not be unique.
+lean:
+  path: lean/Arche/Lessons/First/W4Topology/UltrafilterLimits.lean
+  declaration: Arche.Lessons.First.W4Topology.UltrafilterLimits.limit_map
+  scope: All three parts by the steps of the prose; the point lim U is defined from existence and uniqueness, and
+    (b) and (c) are stated with it. That a space is compact exactly if every ultrafilter converges, and the extension
+    to ultrafilters, are cited from the certificate of top.compact.ultrafilter. Ultrafilters are families of sets,
+    not Mathlib's type.

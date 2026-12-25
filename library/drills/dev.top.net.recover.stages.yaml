@@ -1,0 +1,187 @@
+owner: dev.top.net.recover.stages
+piles:
+- name: directed
+  title: A common later one?
+  show: 1
+  place: after the definition of a directed set
+  note: '*Take the two worst stages.* The first rule is usually plain. For the second, choose two stages that have as little
+    to do with each other as possible, and try to find one that is later than both.'
+  items:
+  - id: dev.top.net.recover.stages/which-are-directed
+    marks: {purpose: find-a-common-later-stage, capability: recognise, about: [top.net.stages], needs: [], world: several,
+      load: 2, belief: Any two elements of a directed set can be compared.}
+    form: choice
+    many: true
+    question: A relation $i \le j$ on a non-empty set, in which every element is $\le$ itself and from $i \le j$ and $j
+      \le k$ follows $i \le k$, is called *directed* if for any two elements $i$ and $j$ there is an element $k$ with $i
+      \le k$ and $j \le k$. Which of these are directed?
+    options:
+    - the finite sets of real numbers, where $F \le G$ means $F \subseteq G$
+    - the whole numbers $1, 2, 3, \dots$, where $m \le n$ is to mean that $m$ divides $n$
+    - the subsets of $\lbrace 1, 2, 3 \rbrace$ with at most two elements, where $F \le G$ means $F \subseteq G$
+    - the whole numbers $2, 3, 4, \dots$, where $m \le n$ is to mean that $n$ divides $m$
+    - the positive real numbers, where $r \le s$ is to mean that $s$ is not larger than $r$
+    notes:
+    - ''
+    - ''
+    - What contains $\lbrace 1, 2 \rbrace$ and $\lbrace 2, 3 \rbrace$?
+    - Take $m = 2$ and $m = 3$.
+    - ''
+    answer:
+    - 0
+    - 1
+    - 4
+    explanation: Two finite sets lie in their union, which is finite. Two whole numbers divide their product. And of two
+      positive numbers the smaller one can serve as $k$, for here "$\le$" goes towards $0$. In the third case $\lbrace 1,
+      2 \rbrace$ and $\lbrace 2, 3 \rbrace$ do not both lie in a set with two elements. In the fourth, no whole number greater
+      than $1$ divides $2$ and $3$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/Stages.lean
+      declaration: Arche.Drills.Items.Stages.which_are_directed
+      scope: 'For each of the five sets the relation is reflexive and transitive, as the question asks, and the set is not
+        empty. The first, the second and the fifth are directed, by the union, the product and the smaller of two numbers.
+        The third and the fourth are not: no allowed set contains {1, 2} and {2, 3}, and no whole number greater than 1
+        divides 2 and 3.'
+- name: pairs
+  title: Two numbers at once
+  show: 1
+  place: after the proof that there is at most one limit
+  note: '*Every later stage counts.* It is not enough to follow one road through the pairs. Let one of the two numbers run
+    far ahead of the other, and see whether the values still obey.'
+  items:
+  - id: dev.top.net.recover.stages/nets-on-pairs
+    marks: {purpose: converge-along-pairs, capability: apply, about: [top.net.limits], needs: [], world: pairs of numbers,
+      load: 2, belief: 'If the values converge along the pairs with equal entries, the family converges.'}
+    form: choice
+    many: true
+    question: Let the stages be the pairs $(m, n)$ of positive whole numbers, where $(m', n')$ is later than $(m, n)$ if
+      $m' \ge m$ and $n' \ge n$. A family of real numbers $x_{m,n}$ converges to $c$ if for each $\varepsilon > 0$ there
+      is a stage from which on, that is, at all later stages, the values differ from $c$ by less than $\varepsilon$. Which
+      of these families converge to some number?
+    options:
+    - $\dfrac1m + \dfrac1n$
+    - $\dfrac{m}{m + n}$
+    - $\dfrac1m$
+    - $\dfrac{(-1)^m}{n}$
+    notes:
+    - ''
+    - Compare $m = n$ with $n = 3m$.
+    - ''
+    - ''
+    answer:
+    - 0
+    - 2
+    - 3
+    explanation: For the first, from $(k, k)$ on the values are at most $\tfrac2k$. For the third the value does not depend
+      on $n$, and from $(k, 1)$ on it is at most $\tfrac1k$. For the fourth the absolute value is $\tfrac1n$. The second
+      is $\tfrac12$ at all stages $(k, k)$, but at $(k, 3k)$ it is $\tfrac14$. After every stage there are stages of both
+      kinds, so the values settle nowhere.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/Stages.lean
+      declaration: Arche.Drills.Items.Stages.nets_on_pairs
+      scope: The first, the third and the fourth family converge to 0, and the second converges to no real number. The bounds
+        2/k and 1/k, the absolute value 1/n, and the values 1/2 at (k, k) and 1/4 at (k, 3k), which occur after every stage,
+        are proved as in the explanation.
+- name: record
+  title: In or not in?
+  show: 2
+  place: after the definition of the record
+  note: '*From some place on.* A set belongs to the record of a sequence if it contains the terms at all places with finitely
+    many exceptions. What the set contains besides, and whether it is open, does not matter.'
+  items:
+  - id: dev.top.net.recover.stages/sets-in-the-record
+    marks: {purpose: what-the-record-holds, capability: recognise, about: [top.net.record], needs: [], world: real line,
+      load: 1, belief: A set that is met again and again belongs to the record.}
+    form: choice
+    many: true
+    question: Which of these sets contain all terms of the sequence $0, 1, 0, \tfrac12, 0, \tfrac13, 0, \tfrac14, \dots$
+      from some place on?
+    options:
+    - $\lbrace 0 \rbrace$
+    - $0$ together with all $\tfrac1n$ for $n \ge 5$
+    - all $\tfrac1n$ for $n \ge 1$
+    - all $x$ with $0 \le x \le 1$
+    - all $x$ with $0 < x < \tfrac1{100}$
+    notes:
+    - Where are the other terms?
+    - ''
+    - Is $0$ in it?
+    - ''
+    - Is $0$ in it?
+    answer:
+    - 1
+    - 3
+    explanation: The set $\lbrace 0 \rbrace$ misses every second term. So does the set of all $\tfrac1n$, which does not
+      contain $0$. The second set misses only the four terms $1, \tfrac12, \tfrac13, \tfrac14$. The fourth contains all
+      terms, and that it contains much more does no harm. The last misses $0$, however often it comes.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/Stages.lean
+      declaration: Arche.Drills.Items.Stages.sets_in_the_record
+      scope: The second and the fourth set contain all terms from some place on, and the other three do not. The sequence
+        is 0 at the odd places and 1/k at the place 2k. It is also proved that the second set misses exactly the terms 1,
+        1/2, 1/3 and 1/4 and that the fourth contains all terms.
+  - id: dev.top.net.recover.stages/same-record
+    marks: {purpose: what-the-record-holds, capability: apply, about: [top.net.record], needs: [], world: finite set, load: 2,
+      belief: Every value of a sequence leaves a trace in the record.}
+    form: choice
+    question: The *record* of a sequence consists of all sets that contain all its terms from some place on. Which of these
+      sequences has the record whose only member is the whole set $\lbrace 1, 2, 3 \rbrace$, among the subsets of $\lbrace
+      1, 2, 3 \rbrace$?
+    options:
+    - $1, 2, 3, 3, 3, 3, \dots$
+    - $1, 2, 3, 2, 3, 2, 3, \dots$
+    - $1, 2, 3, 1, 2, 3, 1, 2, 3, \dots$
+    - $2, 1, 3, 1, 3, 1, 3, \dots$
+    notes:
+    - What comes again and again?
+    - How often does $1$ come?
+    - ''
+    - How often does $2$ come?
+    answer: 2
+    explanation: Since only three numbers occur, a set belongs to the record exactly if it contains every number that comes
+      again and again without end. In the third sequence these are all three numbers, so only the whole set is left. In
+      the first only $3$ comes without end, and the record contains $\lbrace 3 \rbrace$. In the second it contains $\lbrace
+      2, 3 \rbrace$, and in the fourth $\lbrace 1, 3 \rbrace$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/Stages.lean
+      declaration: Arche.Drills.Items.Stages.same_record
+      scope: Among the subsets of {1, 2, 3} the record of the third sequence is {1, 2, 3} alone, and the records of the
+        other three are different. For each of the four sequences a set belongs to the record exactly if it contains every
+        number that comes without end, and these numbers are determined.
+- name: recover
+  title: Count the stages
+  show: 1
+  place: after the note on stages that are later than each other
+  note: '*Write them down.* A small filter has few pairs. List them, and draw an arrow to every later one. Then follow the
+    values along the arrows, and see where they finally are.'
+  items:
+  - id: dev.top.net.recover.stages/stages-of-a-small-filter
+    marks: {purpose: net-of-a-filter, capability: apply, about: [top.net.recover], needs: [], world: finite set, load: 2,
+      belief: Two different stages cannot each be later than the other.}
+    form: numbers
+    question: On the set $\lbrace 1, 2, 3 \rbrace$ let $\mathcal F$ consist of $\lbrace 1, 2 \rbrace$ and $\lbrace 1, 2,
+      3 \rbrace$. The stages are the pairs $(S, a)$ with $S$ in $\mathcal F$ and $a$ in $S$, and $(T, b)$ counts as later
+      than $(S, a)$ if $T \subseteq S$, so each stage is later than itself. At the stage $(S, a)$ the value is $a$.
+    rows:
+    - How many stages are there?
+    - How many of them are later than every stage?
+    - How many subsets of $\lbrace 1, 2, 3 \rbrace$ contain all values from some stage on?
+    answer:
+    - 5
+    - 2
+    - 2
+    explanation: There are two pairs with $S = \lbrace 1, 2 \rbrace$ and three with $S = \lbrace 1, 2, 3 \rbrace$. The pairs
+      $(\lbrace 1, 2 \rbrace, 1)$ and $(\lbrace 1, 2 \rbrace, 2)$ are later than all stages, also than each other. From
+      either of them on, the values are $1$ and $2$. So the sets that contain all values from some stage on are $\lbrace
+      1, 2 \rbrace$ and $\lbrace 1, 2, 3 \rbrace$, which is $\mathcal F$ again.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/Stages.lean
+      declaration: Arche.Drills.Items.Stages.stages_of_a_small_filter
+      scope: The numbers are 5, 2 and 2. The stages are counted from the definition, two over {1, 2} and three over {1,
+        2, 3}; the two latest stages are named, each is later than the other, and the sets that contain all values from
+        some stage on are the two members of the family again.

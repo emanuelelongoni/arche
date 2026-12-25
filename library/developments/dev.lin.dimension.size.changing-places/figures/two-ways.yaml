@@ -1,0 +1,47 @@
+# The two proofs that an independent list is not longer than a spanning one, side by side. Every strut is a true
+# dependence: what stands lower is used by what stands higher.
+alt: >-
+  Two stems that rise from one root and meet at the top. Root: one can divide by every scalar that is not zero. Left
+  stem: one vector is exchanged for another; from this, each newcomer takes the place of an old vector. Right stem: one
+  equation removes at most one unknown; from this, a system with more unknowns than equations has a solution other than zero.
+  At the top both arrive at: independent lists are not longer than spanning lists.
+caption: 'Read it from the bottom: what stands lower is used by what stands higher. Both ways need the same thing at the root, and both take one step for each vector of the spanning list, or fewer.'
+height: {wide: 580, narrow: 620}
+ground: {wide: 424, narrow: 456}
+rooms:
+  goal:
+    text: 'Independent lists are not<br>longer than spanning lists'
+    wide: [50, 46, 46, 72]
+    narrow: [50, 44, 74, 72]
+    tone: goal
+  chairs:
+    text: 'Each newcomer takes the<br>place of an old vector'
+    wide: [22, 196, 38, 84]
+    narrow: [25, 190, 49, 104]
+  one:
+    text: 'If $v$ needs $u$, then $v$<br>and the others give $u$'
+    wide: [22, 344, 38, 84]
+    narrow: [25, 354, 49, 104]
+  many:
+    text: 'More unknowns than equations:<br>a solution that is not $0$'
+    wide: [78, 196, 40, 84]
+    narrow: [76, 190, 47, 122]
+  solve:
+    text: 'One equation removes<br>at most one unknown'
+    wide: [78, 344, 38, 84]
+    narrow: [76, 354, 47, 104]
+  root:
+    text: 'One can divide by every scalar<br>that is not $0$'
+    wide: [50, 506, 52, 84]
+    narrow: [50, 542, 86, 96]
+    tone: ground
+struts:
+  - [chairs, goal, 15, -30]
+  - [many, goal, 15, 30]
+  - [one, chairs, 14, 0]
+  - [solve, many, 14, 0]
+  - [root, one, 17, -60]
+  - [root, solve, 17, 60]
+routes:
+  - {text: with<br> chairs, wide: [9, 430], narrow: [14, 440]}
+  - {text: with<br> equations, wide: [92, 430], narrow: [88, 440]}

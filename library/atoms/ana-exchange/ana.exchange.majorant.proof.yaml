@@ -1,0 +1,70 @@
+id: ana.exchange.majorant.proof
+kind: proof
+cluster: ana-exchange
+status: draft
+title: One bound for all remainders
+gist: What is missing after n terms is at most what is missing from the series of numbers.
+body: |-
+  *The idea*
+
+  The remainder of the series at the point $s$ is bounded by the remainder of $\sum M_k$, in which $s$ does not occur.
+
+  *The argument*
+
+  *Step 1.* For each $s$ the series $\sum_kf_k(s)$ converges absolutely. By comparison $\sum_k\|f_k(s)\|\le\sum_kM_k<\infty$, and in a Banach space absolutely convergent series converge by [[ana.near.absolute-series]].
+
+  *Step 2.* The remainder after $n$ terms has at most the length $\sum_{k>n}M_k$ at every point. It is the sum of the absolutely convergent series $f_{n+1}(s)+f_{n+2}(s)+\cdots$, and by [[ana.near.absolute-series]] its length is at most $\sum_{k>n}\|f_k(s)\|\le\sum_{k>n}M_k$. This bound does not depend on $s$ and tends to $0$. So the partial sums converge uniformly.
+
+  *Step 3.* If all $f_k$ are continuous, so is the sum. The partial sums are continuous, and they converge uniformly. Use [[ana.exchange.continuous]]. $\blacksquare$
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+proves: ana.exchange.majorant
+requires:
+- atom: ana.near.absolute-series
+  capability: apply
+  reason: Absolutely convergent series in a Banach space converge, and the sum is at most the sum of the lengths.
+- atom: ana.series.comparison-test
+  capability: apply
+  reason: Compare the series of the lengths with the series of the bounds.
+- atom: ana.exchange.continuous
+  capability: apply
+  reason: A uniform limit of continuous maps is continuous.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: For each $s$ the series $\sum_kf_k(s)$ converges absolutely.
+  title: Convergence at each point
+- id: s2
+  output: The remainder after $n$ terms has at most the length $\sum_{k>n}M_k$ at every point.
+  title: The remainders are small everywhere
+  after:
+  - s1
+- id: s3
+  output: If all $f_k$ are continuous, so is the sum.
+  title: Continuity of the sum
+  after:
+  - s2
+hypotheses:
+- hypothesis: The bounds $M_k$ do not depend on $s$
+  used_in:
+  - s2
+- hypothesis: $\sum M_k$ is finite
+  used_in:
+  - s1
+  - s2
+- hypothesis: $V$ is complete
+  used_in:
+  - s1
+lean:
+  path: lean/Arche/Lessons/First/W5Exchange/Majorant.lean
+  declaration: Arche.Lessons.First.W5Exchange.Majorant.majorant
+  scope: 'All three parts, for maps from an arbitrary set into a complete normed group, by the three steps of the
+    prose: comparison of the lengths with the bounds, the remainder as an absolutely convergent series of its own,
+    and the uniform limit of continuous partial sums (Mathlib''s theorem, for the cited atom on continuity). Terms
+    are numbered from 0, and the scalars play no role; that the bounds are at least 0 is not needed as a hypothesis.'

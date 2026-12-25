@@ -1,0 +1,47 @@
+id: ana.linearise.false-partials.witness
+kind: witness
+cluster: ana-linearise
+status: draft
+title: A function that sees only the angle
+gist: Along each ray through the origin the function is constant, and not all rays have the same constant.
+body: |-
+  Let $f(x,y)=\dfrac{xy}{x^2+y^2}$ for $(x,y)\ne(0,0)$ and $f(0,0)=0$.
+
+  *Partial derivatives exist everywhere*
+
+  Away from the origin $f$ is a quotient of polynomials without a zero in the denominator. On both axes $f$ is $0$, so both partial derivatives at the origin are $0$.
+
+  *Not continuous*
+
+  On the line $y=x$ we have $f(x,x)=\frac12$ for $x\ne0$. So $f$ is not continuous at the origin. On the ray with the angle $\varphi$ the value of $f$ is $\cos\varphi\sin\varphi=\frac12\sin2\varphi$.
+
+  *Where the argument breaks*
+
+  The partial derivatives at the origin know $f$ only on the two axes. Near the origin $\partial_xf(0,y)=\frac1y$ for $y\ne0$, so the partial derivatives are not bounded there, and [[ana.linearise.partials]] does not apply.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+refutes: ana.linearise.false-partials
+requires:
+- atom: ana.linearise.false-partials
+  capability: read
+  reason: Find a discontinuous function with partial derivatives everywhere.
+relations:
+- relation: contrasts-with
+  target: ana.linearise.partials
+  reason: If the partial derivatives are continuous, the function is differentiable.
+parts:
+- id: partial-derivatives-exist-everywhere
+  title: Partial derivatives exist everywhere
+- id: not-continuous
+  title: Not continuous
+- id: where-the-argument-breaks
+  title: Where the argument breaks
+lean:
+  path: lean/Arche/Lessons/First/W5Linearise/FalsePartials.lean
+  declaration: Arche.Lessons.First.W5Linearise.FalsePartials.refuted
+  scope: 'The claim is stated as a proposition and refuted by xy/(x² + y²): both partial derivatives exist at every
+    point and are 0 at the origin, and the value 1/2 on the diagonal makes f discontinuous there. The value on the
+    ray with angle φ is in on_ray, ∂ₓf(0,y) = 1/y in partial_on_axis, and that ∂ₓf is unbounded near the origin
+    and not continuous there in unbounded and partial_not_continuousAt.'

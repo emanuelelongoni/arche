@@ -1,0 +1,43 @@
+# How the parts of the proof hang together that every independent set lies in a basis. Every strut is a true
+# dependence: what stands lower is used by what stands higher.
+alt: >-
+  Two stems that rise from one root and meet at the top. Root: a relation uses finitely many vectors, with numbers that
+  are not zero. Left stem: an independent set that cannot be enlarged spans; here one divides by a scalar. Right stem:
+  the union of a chain of independent sets is independent; from this Zorn's lemma puts every independent
+  set into one that cannot be enlarged.
+  At the top both arrive at: every independent set lies in a basis.
+caption: 'Read it from the bottom: what stands lower is used by what stands higher. In italics, what is needed besides. The left stem says what to look for, the right one that it exists.'
+height: {wide: 580, narrow: 620}
+ground: {wide: 424, narrow: 456}
+rooms:
+  goal:
+    text: 'Every independent set<br>lies in a basis'
+    wide: [50, 46, 40, 72]
+    narrow: [50, 44, 66, 72]
+    tone: goal
+  spans:
+    text: 'An independent set that<br>cannot be enlarged spans<br>*one divides by a scalar*'
+    wide: [22, 262, 38, 112]
+    narrow: [25, 268, 49, 142]
+  top:
+    text: 'Every independent set lies in<br>one that cannot be enlarged<br>*Zorn''s lemma*'
+    wide: [79, 186, 36, 110]
+    narrow: [76, 186, 47, 112]
+  union:
+    text: 'A union of a chain of<br>independent sets<br>is independent'
+    wide: [79, 344, 36, 108]
+    narrow: [76, 354, 47, 122]
+  root:
+    text: 'A relation uses finitely many vectors,<br>with numbers that are not $0$'
+    wide: [50, 506, 60, 84]
+    narrow: [50, 542, 94, 96]
+    tone: ground
+struts:
+  - [spans, goal, 15, -30]
+  - [top, goal, 15, 40]
+  - [union, top, 14, 0]
+  - [root, spans, 17, -60]
+  - [root, union, 17, 60]
+routes:
+  - {text: what to<br> look for, wide: [9, 400], narrow: [16, 424]}
+  - {text: that it<br> exists, wide: [93, 436], narrow: [88, 452]}

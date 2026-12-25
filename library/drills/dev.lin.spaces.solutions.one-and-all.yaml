@@ -1,0 +1,262 @@
+owner: dev.lin.spaces.solutions.one-and-all
+piles:
+- name: all
+  title: One, and then all
+  show: 2
+  place: before "You have met this before"
+  note: '*Try the dullest candidate first.* If there is a list that stands still, one small equation finds it. After that,
+    look only at how far the others are from it.'
+  items:
+  - id: dev.lin.spaces.solutions.one-and-all/stand-still
+    marks: {purpose: solutions-are-a-shifted-kernel, capability: apply, about: [lin.spaces.solutions], needs: [], world: sequences,
+      load: 2, belief: One has to calculate all the terms in between.}
+    form: numbers
+    question: A list of numbers $a_0, a_1, a_2, \dots$ obeys the rule $a_{n+1} = 3a_n - 10$ for all $n \ge 0$.
+    rows:
+    - Which constant list obeys the rule?
+    - What is $a_4$, if $a_0 = 6$?
+    answer:
+    - 5
+    - 86
+    explanation: A constant $c$ must satisfy $c = 3c - 10$, so $c = 5$. The distance from $5$ is multiplied by $3$ in each
+      step. It is $1$ at the beginning and $3^4 = 81$ after four steps. So $a_4 = 5 + 81 = 86$. The list is $6, 8, 14, 32,
+      86$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/OneAndAll.lean
+      declaration: Arche.Drills.Items.OneAndAll.stand_still
+      scope: In every field of characteristic zero, so for rational, real and complex numbers, the constant list obeys the
+        rule exactly for 5, and a list with this rule that begins with 6 is 6, 8, 14, 32, 86. That the distance from 5 is
+        multiplied by 3 in each step is proved for every list with this rule.
+  - id: dev.lin.spaces.solutions.one-and-all/possible-shapes
+    marks: {purpose: shape-of-a-solution-set, capability: recognise, about: [lin.spaces.solutions], needs: [], world: space,
+      load: 2, belief: Any set can be the set of solutions of a linear equation.}
+    form: choice
+    many: true
+    question: 'Let $T : \mathbb{R}^3 \to \mathbb{R}^3$ be a linear map and $b$ a vector. Which of these can be the set of
+      all solutions of $T(v) = b$, for a suitable choice of $T$ and $b$?'
+    options:
+    - The empty set
+    - A plane that does not pass through $0$
+    - Exactly two points
+    - A single point
+    - A sphere of radius $1$
+    notes:
+    - ''
+    - ''
+    - Take the difference of the two. What about its multiples?
+    - ''
+    - Take two points on it, and their difference.
+    answer:
+    - 0
+    - 1
+    - 3
+    explanation: The set is empty or a shifted copy of the kernel, which is a subspace. A plane is one, wherever it lies,
+      and a single point is a copy of $\{0\}$. If there are two solutions $v \neq v^\prime$, then every $v + r(v^\prime
+      - v)$ is a solution, so there are never just two. And a sphere does not contain the whole line through two of its
+      points. The other three do occur. For $T(x, y, z) = (x, 0, 0)$ the right side $(1, 0, 0)$ gives the plane $x = 1$,
+      and $(0, 1, 0)$ gives nothing. For the identity there is always a single point.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/OneAndAll.lean
+      declaration: Arche.Drills.Items.OneAndAll.possible_shapes
+      scope: 'For linear maps from three-dimensional real space to itself, the empty set, every plane (also those that do
+        not pass through 0) and every single point are the set of all solutions of some equation. No set of exactly two
+        points and no sphere of radius 1, wherever its centre is, is one. The three reasons of the explanation are proved
+        too: empty or a shifted kernel, the whole line through two solutions, and no such line on a sphere.'
+- name: elsewhere
+  title: In other places
+  show: 2
+  place: before "No solution is the first"
+  note: '*Two questions, not one.* First ask whether there is a solution at all. If there is, forget the right side and
+    count what is sent to zero.'
+  items:
+  - id: dev.lin.spaces.solutions.one-and-all/fifteen-remainders
+    marks: {purpose: solutions-are-a-shifted-kernel, capability: apply, about: [lin.spaces.solutions], needs: [], world: remainders,
+      load: 2, belief: The number of solutions depends on the right side in a complicated way.}
+    form: numbers
+    question: Calculate with the remainders $0, 1, \dots, 14$ on division by $15$. How many of them satisfy
+    rows:
+    - $6x = 0$?
+    - $6x = 9$?
+    - $6x = 10$?
+    answer:
+    - 3
+    - 3
+    - 0
+    explanation: '$6x$ is divisible by $15$ exactly for $x = 0, 5, 10$. So wherever there is a solution, there are three.
+      For $9$ one finds $x = 4$, since $24 = 15 + 9$, and then $9$ and $14$. For $10$ there is none: $6x$ and $15$ are divisible
+      by $3$, so the remainder of $6x$ is too, and $10$ is not.'
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/OneAndAll.lean
+      declaration: Arche.Drills.Items.OneAndAll.fifteen_remainders
+      scope: 'By going through all 15 remainders: 6x = 0 has the solutions 0, 5, 10, 6x = 9 has the solutions 4, 9, 14,
+        and 6x = 10 has none. For every right side there are three solutions or none, and the remainder of 6x is always
+        divisible by 3.'
+  - id: dev.lin.spaces.solutions.one-and-all/three-pieces
+    marks: {purpose: solutions-are-a-shifted-kernel, capability: apply, about: [lin.spaces.solutions], needs: [derivatives],
+      world: functions, load: 2, belief: Two functions with the same derivative differ by one constant.}
+    form: numbers
+    question: Consider the functions $f$ that are defined for all real numbers except $0$ and $1$, and have there the derivative
+      $f^\prime(x) = 2x$. Each of them is found from $x^2$ by adding constants, not always the same one everywhere. How
+      many constants can one choose, independently of each other?
+    rows:
+    - The number of constants
+    answer:
+    - 3
+    explanation: 'A function with the derivative $0$ is constant on each piece of the set on which it is defined. There
+      are three pieces: the numbers below $0$, those between $0$ and $1$, and those above $1$. On each of them the constant
+      can be another one.'
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/OneAndAll.lean
+      declaration: Arche.Drills.Items.OneAndAll.three_pieces
+      scope: The functions with the derivative 2x on the real numbers except 0 and 1 are exactly x² plus one constant below
+        0, one between 0 and 1 and one above 1, and each choice of the three constants gives another function. The functions
+        with the derivative 0 form a space of dimension 3, so three independent constants describe them and no other number
+        does. That they are constant on each piece is proved too.
+- name: parts-of-b
+  title: What may be combined?
+  show: 2
+  place: before "When is there never more than one?"
+  note: '*Watch the right side.* If you add solutions or multiply them by numbers, the same happens to their right sides.
+    So such a combination solves some equation. The question is which.'
+  items:
+  - id: dev.lin.spaces.solutions.one-and-all/combine-solutions
+    marks: {purpose: combine-solutions, capability: apply, about: [lin.spaces.solutions], needs: [], world: any vector space,
+      load: 1, belief: Sums of solutions are solutions.}
+    form: choice
+    many: true
+    question: Let $T$ be a linear map between vector spaces over the rational numbers, and let $b \neq 0$. Let $T(v) = b$
+      and $T(w) = b$. Which of these are then always solutions of $T(x) = b$ too?
+    options:
+    - $v + w$
+    - $\tfrac12(v + w)$
+    - $2v - w$
+    - $v - w$
+    - $3v$
+    answer:
+    - 1
+    - 2
+    explanation: The right sides are combined like the solutions. For $v + w$ one gets $2b$, for $v - w$ one gets $0$, and
+      for $3v$ one gets $3b$. For $\tfrac12(v + w)$ and for $2v - w$ one gets $b$. In general $rv + sw$ solves the equation
+      exactly when $r + s = 1$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/OneAndAll.lean
+      declaration: Arche.Drills.Items.OneAndAll.combine_solutions
+      scope: 'For every linear map between vector spaces over the rational numbers and every b that is not 0: half of v
+        + w and 2v - w always solve the equation, and v + w, v - w and 3v never do; their right sides are 2b, 0 and 3b.
+        For rational r and s, rv + sw solves it exactly when r + s = 1. An example with two different solutions is given.'
+  - id: dev.lin.spaces.solutions.one-and-all/growing-catch
+    marks: {purpose: solutions-are-a-shifted-kernel, capability: apply, about: [lin.spaces.solutions], needs: [], world: sequences,
+      load: 3, belief: Without a constant solution the method does not work.}
+    form: numbers
+    question: A list of numbers obeys $a_{n+1} = 2a_n + n$ for all $n \ge 0$. One such list has the form $a_n = pn + q$
+      with numbers $p$ and $q$.
+    rows:
+    - $p$
+    - $q$
+    - What is $a_5$ for the list with $a_0 = 0$?
+    answer:
+    - -1
+    - -1
+    - 26
+    explanation: 'Put it in: $p(n + 1) + q = 2(pn + q) + n$ for all $n$. Compare what stands with $n$: $p = 2p + 1$, so
+      $p = -1$. Compare the rest: $p + q = 2q$, so $q = p = -1$. All lists with this rule are $-n - 1 + c \cdot 2^n$. For
+      $a_0 = 0$ we need $c = 1$, and $a_5 = -6 + 32 = 26$. The list is $0, 0, 1, 4, 11, 26$.'
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/OneAndAll.lean
+      declaration: Arche.Drills.Items.OneAndAll.growing_catch
+      scope: In every field of characteristic zero, so for rational, real and complex numbers, the list pn + q obeys the
+        rule exactly for p = q = -1, and the lists with this rule are exactly -n - 1 + c times the n-th power of 2. The
+        list that begins with 0 has c = 1 and is 0, 0, 1, 4, 11, 26.
+- name: injective
+  title: Is anything lost?
+  show: 1
+  place: before "Maps can be added too"
+  note: '*Ask only about zero.* You need not compare two lists. Look for a list that is not the zero list and is sent to
+    it, or show that there is none.'
+  items:
+  - id: dev.lin.spaces.solutions.one-and-all/maps-of-lists
+    marks: {purpose: kernel-decides-injectivity, capability: apply, about: [lin.spaces.kernel-image], needs: [], world: sequences,
+      load: 2, belief: To be sure one has to compare any two lists.}
+    form: choice
+    many: true
+    question: These maps send lists $a_0, a_1, a_2, \dots$ of rational numbers to such lists. Which of them send different
+      lists to different lists?
+    options:
+    - Leave out the first term
+    - Put a $0$ in front
+    - At each place $n$ write $a_{n+1} - 2a_n$
+    - At each place $n$ write $(n + 1)\,a_n$
+    - At each place $n$ write $a_0 + a_1 + \dots + a_n$
+    notes:
+    - Can one tell afterwards what the first term was?
+    - ''
+    - What becomes of $1, 2, 4, 8, \dots$?
+    - ''
+    - ''
+    answer:
+    - 1
+    - 3
+    - 4
+    explanation: All five are linear, so it is enough to ask which lists go to $0, 0, 0, \dots$. The first sends $1, 0,
+      0, \dots$ there, and the third sends $1, 2, 4, \dots$ there. For the other three only the zero list goes to $0$. In
+      the last case $a_0 = 0$, then $a_0 + a_1 = 0$, so $a_1 = 0$, and so on.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/OneAndAll.lean
+      declaration: Arche.Drills.Items.OneAndAll.maps_of_lists
+      scope: For all lists of rational numbers, the second, fourth and fifth map send different lists to different lists,
+        and the first and third do not. It is proved too that all five are linear, that 1, 0, 0, ... and 1, 2, 4, ... are
+        sent to the zero list by the first and the third map, and that the other three send only the zero list there.
+- name: shifts
+  title: Calculating with maps
+  show: 2
+  place: before "Is it enough to respect sums?"
+  note: '*First one, then the other.* The composite of two maps takes the place of a product. Before you use a rule that
+    you know from numbers, try it on a list and watch the first terms.'
+  items:
+  - id: dev.lin.spaces.solutions.one-and-all/look-back-twice
+    marks: {purpose: factor-a-recurrence, capability: apply, about: [lin.spaces.maps], needs: [], world: sequences, load: 3,
+      belief: A rule that looks back two steps has no formula.}
+    form: numbers
+    question: Consider the lists of numbers with $a_{n+2} = a_{n+1} + 6a_n$ for all $n \ge 0$.
+    rows:
+    - The larger number $\lambda$ for which $1, \lambda, \lambda^2, \dots$ obeys the rule
+    - The smaller one
+    - What is $a_5$, if the list starts with $2, 1$?
+    answer:
+    - 3
+    - -2
+    - 211
+    explanation: The list of the powers of $\lambda$ obeys the rule exactly when $\lambda^2 = \lambda + 6$, that is $(\lambda
+      - 3)(\lambda + 2) = 0$. So all $p \cdot 3^n + q \cdot (-2)^n$ obey it. For the start $2, 1$ we need $p + q = 2$ and
+      $3p - 2q = 1$, so $p = q = 1$. Then $a_5 = 243 - 32 = 211$. The list is $2, 1, 13, 19, 97, 211$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/OneAndAll.lean
+      declaration: Arche.Drills.Items.OneAndAll.look_back_twice
+      scope: For real numbers, the list of the powers of λ obeys the rule exactly for 3 and -2. The lists with this rule
+        are exactly p times the powers of 3 plus q times the powers of -2. The start 2, 1 needs p = q = 1, and the list
+        is 2, 1, 13, 19, 97, 211.
+  - id: dev.lin.spaces.solutions.one-and-all/there-and-back
+    marks: {purpose: composites-depend-on-order, capability: explain, about: [lin.spaces.maps], needs: [], world: sequences,
+      load: 2, belief: 'If one map undoes the other, the other undoes it too.'}
+    form: yesno
+    question: Let $V$ be the space of all lists $a_0, a_1, a_2, \dots$ of numbers. Let $R$ put a $0$ in front of a list,
+      and let $L$ leave out its first term. Is $L \circ R = R \circ L$? (On the right one first applies $L$, then $R$.)
+    answer: false
+    explanation: 'First $R$, then $L$ gives every list back. First $L$, then $R$ replaces the first term by $0$. So composites
+      depend on the order. This example shows more: $L \circ R$ is the identity, and still neither of the two maps is bijective.
+      $L$ loses the first term, and $R$ does not reach the list $1, 0, 0, \dots$.'
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/OneAndAll.lean
+      declaration: Arche.Drills.Items.OneAndAll.there_and_back
+      scope: 'For lists of elements of any field, the two composites are different: first R and then L gives every list
+        back, and first L and then R replaces the first term by 0. It is proved too that both maps are linear and that neither
+        is bijective, with the reasons of the explanation.'

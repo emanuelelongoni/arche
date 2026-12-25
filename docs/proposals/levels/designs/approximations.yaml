@@ -1,0 +1,113 @@
+title: Numbers from their approximations
+question: How is a number known from its approximations?
+answer: >-
+  A number can be given by a list of whole numbers that describe it better and better. The quotients in Euclid's algorithm are such a list for a fraction. If the list never ends, it names an irrational number, and each irrational number has exactly one name. The fractions one gets
+  by stopping are the best ones for their size, if the denominator is taken into account. One can also approximate by remainders instead of distances: a number is then known modulo 10, modulo 100, and so on. For a prime base this gives a new system of numbers which can be completed to a field, as the fractions are completed to the real numbers.
+belongs: >-
+  A reading belongs if it says what a list of digits determines, for one of the two kinds of approximation. How small the error can be made in general, which numbers resist, periods, and equations over the $p$-adic numbers have inquiries of their own.
+readings:
+  - id: what-euclid-writes-down
+    question: What do the quotients in Euclid's algorithm know?
+    role: spine
+    exists: dev.nt.digits.euclid.what-euclid-writes-down
+    answer: >-
+      Everything about the fraction except a common factor of its two terms. They are the digits of a finite continued fraction. Every fraction has exactly two such expansions, and they differ only at the end. Each digit is a small matrix, and the product of the matrices holds the
+      fraction in lowest terms and, beside it, the solution of a linear equation. If the first digit is positive too, the digits can be read backwards, and this gives a fraction with the same numerator.
+    opening: >-
+      Cut squares from a rectangle of 1071 by 462, always the largest possible: 2, then 3, then 7. A rectangle of 51 by 22 gives the same three numbers. Do the numbers 2, 3, 7 determine the shape? And what is the shape for 7, 3, 2?
+    able:
+      - write a fraction as a continued fraction, and calculate its value from either end
+      - find a solution of $ax+by=\gcd(a,b)$ from the last fraction but one, and say how the second expansion changes the signs
+      - say why there are exactly two expansions
+      - explain by transposed matrices what happens when the digits are read backwards
+    needs:
+      division/reached-from-two: Euclid's algorithm, and that it finds the greatest common divisor as a combination.
+    helps:
+      determinant/why-there-only-one-alternating: The determinant of a product of matrices, for matrices with two rows.
+    atoms: [nt.digits.euclid, nt.digits.matrix]
+    shows:
+      terms: [nt.digits.finite]
+      proofs: [nt.digits.euclid.proof, nt.digits.matrix.proof]
+      examples: [nt.digits.eg-euclid]
+    leaves:
+      comb.algorithms.euclid: How many divisions are needed at most. The digits 1 give the slowest case.
+    leads:
+      approximations/name-for-every-number: What if the list of digits does not end?
+    note: >-
+      The picture is the rectangle cut into squares, with the digits written in the squares. For the backwards question draw the rectangle of 51 by 7. A matrix with two rows is used only as a rule to calculate with; recall the product and that the determinant of a product is the product of the determinants. The digits are called $c_1,c_2,\ldots$ in the first theorem, after the divisions, and $a_0,a_1,\ldots$ in the second; say so where one passes from one to the other. The use of the second expansion: $[2;3,7]$ gives $462\cdot7-1071\cdot3=21$, and $[2;3,6,1]$ has the last fraction but one $\frac{44}{19}$ and gives $1071\cdot19-462\cdot44=21$.
+
+  - id: name-for-every-number
+    question: How can every number be given a name in whole numbers?
+    role: spine
+    exists: dev.nt.approx.convergents.name-for-every-number
+    answer: >-
+      Split off the integer part, turn the rest upside down, and repeat. The process stops exactly for the fractions. For an irrational number it gives an endless list of digits, every list with positive digits after the first occurs, and no two numbers share one. If one stops, one gets a fraction that no fraction with a smaller
+      denominator can beat, if the denominator is taken into account. The names can be compared like words, but at every second place the order is reversed.
+    opening: >-
+      Why does everybody know $\frac{22}7$ for $\pi$, and why is $\frac{355}{113}$ so good that it is right to six places after the point? The digits of $\pi$ are 3, 7, 15, 1, 292, ... The answer is the number 292.
+    able:
+      - calculate the first digits and convergents of an irrational number, and of $\sqrt2$ and similar numbers all of them
+      - bound the error of a convergent by the next denominator
+      - reconstruct a number from its digits, and show that different digits give different numbers
+      - compare two numbers from their digits
+      - say in which sense a convergent is the best fraction below the next denominator, and why another fraction can be closer
+    needs:
+      approximations/what-euclid-writes-down: Finite continued fractions, and the matrices with determinant 1 or $-1$.
+    atoms: [nt.approx.convergents, nt.continued-fractions.error, nt.continued-fractions.every-sequence, nt.continued-fractions.closest, nt.digits.order]
+    shows:
+      terms: [nt.approx.continued-fraction]
+      proofs: [nt.approx.convergents.proof, nt.continued-fractions.error.proof, nt.continued-fractions.every-sequence.proof, nt.continued-fractions.closest.proof, nt.digits.order.proof]
+      examples: [nt.approx.eg-root-two, nt.continued-fractions.eg-pi, nt.digits.false-order.witness]
+      refutes: [nt.digits.false-order]
+    leaves:
+      nt.approx.criterion: Irrational numbers are those with infinitely many good fractions. It follows here from the error, and it belongs with the question of how good fractions can be.
+      nt.units.half-square: The converse, that a very good fraction must be a convergent. Needed for Pell's equation.
+      nt.continued-fractions.best: The two meanings of best, with all intermediate fractions. The page gives one of them and names the other.
+    leads:
+      approximations/digits-to-the-left: Another way to come closer and closer, by remainders.
+      continued/which-numbers-resist: The digits decide how well a number can be approximated. The golden number, with ones only, is among the worst.
+      continued/when-repeat: The digits of $\sqrt2$ repeat. Lagrange's theorem says for which numbers this happens.
+      spread/they-come-near-every-place: The fractions close to $\alpha$ tell when a point that jumps round a circle comes back near its start.
+    note: >-
+      The first picture is the line with the convergents of $\sqrt2$ on both sides, each inside the interval of the two before it. The second is the grid of integer points with the line $y=\alpha x$: the convergents are the points nearest to the line, alternately on its two sides. Limits are used in the theorem on all sequences: nested intervals whose lengths tend to 0 contain exactly one number, a property of the
+      real numbers that the page states, and a limit may be taken in $a_0+\frac1x$. Partial quotients and digits are the same thing, and a complete quotient is the number $\alpha_k$ that remains after $k$ steps; the page chooses the word digits. That $\pi$ is irrational is taken as known. The page needs nothing on periods; the statement on all sequences mentions them only as a look ahead. For the bound on $\pi$ take the value of $\pi$ to some decimal places as known. Of the example on $\pi$ show the digits, the convergents and the large digit; the part on intermediate fractions belongs to nt.continued-fractions.best. Two meanings of best must be kept apart: $\frac{22}7$ has the smallest $|q\pi-p|$ for all $q\le100$, but $\frac{311}{99}$ is closer to $\pi$. Problem: x.nt.digits.calendar, where the closest fraction is not a convergent.
+
+  - id: digits-to-the-left
+    question: What happens if the digits go on to the left?
+    role: spine
+    exists: dev.nt.digits.expansion.digits-to-the-left
+    answer: >-
+      One gets numbers that are known by their remainders modulo $g$, $g^2$, $g^3$ and so on. They can be added and multiplied, and the integers are among them, the negative ones too. For a prime base $p$ one can divide by every number whose last digit is not 0, no product of two numbers other than 0 is 0, and some equations without a rational solution can be solved.
+      For base ten the first two statements are false.
+    opening: >-
+      Add 1 to $\ldots9999$. Every place becomes 0, and the carry moves on for ever. So $\ldots9999$ behaves like $-1$. Now square 90625: the result is 8212890625 and ends in 90625. Is there a number with infinitely many digits to the left that is equal to its own square? There is, and it is not 0 or 1.
+    able:
+      - calculate with numbers whose digits go on to the left, and find the digits of a negative integer and of a fraction
+      - decide which $p$-adic integers have an inverse, and calculate the last digits of the inverse
+      - solve an equation like $x^2=2$ digit by digit, and see why the next digit is determined
+      - say what is lost if the base is not a prime number
+      - explain in which sense high powers of $p$ are small
+    needs:
+      division/what-remainders-keep: Remainders can be added and multiplied, an integer coprime to the modulus has an inverse class, and remainders for coprime moduli can be prescribed.
+      division/why-one-factorisation: The exponent of a prime in an integer or a fraction.
+    helps:
+      approximations/name-for-every-number: The same question for real numbers, which digits determine a number.
+    atoms: [nt.digits.expansion, nt.digits.units, nt.padic.ultrametric, nt.padic.inverse-limit, nt.padic.simple-root]
+    shows:
+      terms: [nt.digits.system, nt.padic.absolute-value, nt.padic.numbers]
+      proofs: [nt.digits.expansion.proof, nt.digits.units.proof, nt.padic.ultrametric.proof, nt.padic.inverse-limit.proof]
+      examples: [nt.digits.false-ten.witness, nt.padic.eg-one-third, nt.digits.eg-seven]
+      refutes: [nt.digits.false-ten]
+    leaves:
+      nt.padic.expansion: Digits for all $p$-adic numbers, and that the fractions are those whose digits repeat. It belongs to the inquiry on equations of degree two, where the fractions are needed.
+      nt.padic.hensel: The theorem on roots that are not simple modulo $p$.
+    leads:
+      hasse/what-p-adic-number: The field of $p$-adic numbers, and all ways to measure the size of a fraction.
+      hasse/when-approximate-root-become-root: The digit by digit solution, as a theorem on every polynomial.
+      completion/what-completion: The same construction for a ring and an ideal in place of the integers and $p$. Power series are the case of a variable.
+      opens/what-open-sets-keep: Two $p$-adic integers are close if many of their last digits agree. A set given by the last $n$ digits is open there, and so is its complement.
+      split-ring/idempotent: A number equal to its square takes a ring apart into two factors. In base ten the factors are the 2-adic and the 5-adic integers.
+    note: >-
+      Calculate first, in base ten, as in school. The definition by remainders comes after the reader has seen why a rule for the last $n$ digits is enough: the last $n$ digits of a sum and of a product depend only on the last $n$ digits. The picture is the tree with $p$ branches at each point, whose endless paths are the $p$-adic integers; two numbers are
+      close if their paths part late. For $x=p^vu$ with a unit $u$ the size $p^{-v}$ measures this, and it is defined in this way before any field is mentioned. Of the example on one third show the search for the digits, and check it by $3x=1$; the series is a look back once convergence is explained. The square root of 2 is found by hand, and the theorem on simple roots is named at the end, without its proof, as the general rule.
+      The field $\mathbb Q_p$ comes last. Its definition by Cauchy sequences is told as a second way to the same numbers: the reader first sees that the last digits of $3,10,108,\ldots$ settle down, which is what a Cauchy sequence is for this size. The theorem on remainders then shows that the elements of size at most 1 are the systems of this page. Its part on compactness is not needed. The older definition ring.residues.tower gives the same systems for a prime base, with classes in place of remainders. Of nt.padic.ultrametric the page needs parts (a) and (b), for the tree, and of nt.padic.absolute-value only the second paragraph. Problems: x.nt.division.endings, x.nt.digits.left-and-right.

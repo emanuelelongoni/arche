@@ -1,0 +1,153 @@
+# The mathematics that the reading states in its own prose and that no atom holds, with its certificates (R16).
+- id: m1
+  place: The opening
+  claim: >-
+    Let two lines in a real plane be given, and a direction parallel to neither. The projection from the first line to the second along this direction is affine;
+    so it sends midpoints to midpoints and a third of the way to a third of the way. The projection from a point need not send midpoints to midpoints: give an example
+    with two lines and a centre on neither.
+  lean:
+    path: lean/Arche/Developments/ThreePoints/Claim1.lean
+    declaration: Arche.Developments.ThreePoints.Claim1.certificate
+    scope: All parts of the claim, in every real affine space of dimension 2. The projection is shown to be a bijection of the two lines, to be the restriction of
+      an affine map of the plane, and to respect all averages of finitely many points. The example has the centre (0, 0) and the lines through (1, 0), (1, 1) and
+      through (2, 0), (0, 2).
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m2
+  place: '"The same three weights", and the note on the linear part'
+  claim: >-
+    (5, 4) = 1/6 (2, 1) + 1/3 (8, 4) + 1/2 (4, 5), with the sum of weights 1, and this is the only such triple. 1/6 (0, 0) + 1/3 (6, 0) + 1/2 (0, 4) = (2, 2). The
+    only affine map with (0,0) to (2,1), (6,0) to (8,4), (0,4) to (4,5) is f(x, y) = (2 + x + y/2, 1 + x/2 + y); its linear part sends (6,0) to (6,3) and (0,4) to
+    (2,4).
+  lean:
+    path: lean/Arche/Developments/ThreePoints/Claim2.lean
+    declaration: Arche.Developments.ThreePoints.Claim2.certificate
+    scope: All parts of the claim, over the real numbers.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m3
+  place: '"Which maps are there?"'
+  claim: >-
+    Let A, B, C be points of a plane over a field that do not lie on one line. The barycentric triple of (1 - t)P + tQ is (1 - t) times the triple of P plus t times
+    that of Q, and the same holds for any average of finitely many points. For any A', B', C' in an affine space the map aA + bB + cC to aA' + bB' + cC' respects
+    averages. If the target is a plane, it is bijective if and only if A', B', C' do not lie on one line; if they lie on a line, all values lie on it.
+  lean:
+    path: lean/Arche/Developments/ThreePoints/Claim3.lean
+    declaration: Arche.Developments.ThreePoints.Claim3.certificate
+    scope: All parts of the claim, over every field. The target may be any affine space; only the sentence on bijective maps takes a plane as the target.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m4
+  place: The pause on two marked corners
+  claim: >-
+    Let A, B be different points of a plane over a field, A', B' points of a plane. If P is on the line AB, all affine maps with A to A', B to B' agree at P. If P
+    is not on this line, then for every point R of the second plane there is an affine map with A to A', B to B', P to R.
+  lean:
+    path: lean/Arche/Developments/ThreePoints/Claim4.lean
+    declaration: Arche.Developments.ThreePoints.Claim4.certificate
+    scope: All parts of the claim, over every field. The second space may have any dimension, not only 2.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m5
+  place: '"And a fourth corner?"'
+  claim: >-
+    If f is affine, f(B + C - A) = f(B) + f(C) - f(A). For points A, B, C not on one line and D = B + C - A, and any points A', B', C', D', there is an affine map
+    with A to A', B to B', C to C', D to D' if and only if D' = B' + C' - A'.
+  lean:
+    path: lean/Arche/Developments/ThreePoints/Claim5.lean
+    declaration: Arche.Developments.ThreePoints.Claim5.certificate
+    scope: All parts of the claim, over every field. The first sentence is proved in every dimension, and the points A', B', C', D' may lie in any affine space. B
+      + C - A is defined as C + (B - A) and shown to be the average with the weights -1, 1, 1.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m6
+  place: '"Every triangle is every other triangle", with the pause'
+  claim: >-
+    Affine maps with an inverse send lines to lines and, over the real numbers, the midpoint of two points to the midpoint of the images. For the triangle with three
+    equal sides (choose one in the real plane) the reflection in one median keeps the triangle and that median and exchanges the other two medians, so the common
+    point of these two lies on the first. For any two ordered triangles of the plane there is exactly one affine map with an inverse that sends the first to the second.
+    It follows that in every triangle the three medians have a common point. In the real plane with its scalar product, there is an affine map with an inverse that
+    sends an equilateral triangle to a triangle such that the image of some altitude is not an altitude.
+  lean:
+    path: lean/Arche/Developments/ThreePoints/Claim6.lean
+    declaration: Arche.Developments.ThreePoints.Claim6.certificate
+    scope: All parts of the claim. The statements on lines and on the unique map hold over every field, the one on the medians in every real affine space of dimension
+      2. The triangle with equal sides has the corners (0, sqrt 3), (-1, 0), (1, 0) in the real plane with its usual scalar product, and the image of its altitude
+      from the first corner is shown to be none of the three altitudes of the image triangle.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m7
+  place: '"Split a map in two"'
+  claim: >-
+    Let f be an affine map of an affine space to itself with linear part L, O a point. Then f is O + v to O + L(v), followed by the shift by f(O) - O, and this is
+    the only way to write f as a map of the form O + v to O + M(v) with M linear followed by a shift. For the quarter turn of the real plane about a point C the shift
+    f(O) - O is 0 if and only if O = C.
+  lean:
+    path: lean/Arche/Developments/ThreePoints/Claim7.lean
+    declaration: Arche.Developments.ThreePoints.Claim7.certificate
+    scope: All parts of the claim, the first over every field and in every dimension. The quarter turns are those of the real plane with coordinates, in both directions.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m8
+  place: '"Does any point stay?"'
+  claim: >-
+    Let f be an affine map of a finite dimensional real normed (or Euclidean) space to itself whose linear part L satisfies |L(v)| = r|v| for all v with a fixed r,
+    0 <= r < 1. Then f has exactly one fixed point P, and for every point Q the points f(f(...f(Q))) converge to P. If H is a non-empty closed set with f(H) contained
+    in H, then P lies in H. In a vector space of finite dimension over a field a linear map with kernel 0 is bijective. A shift by a vector other than 0 has no fixed
+    point, and a reflection of the plane in a line has all points of the line as fixed points.
+  lean:
+    path: lean/Arche/Developments/ThreePoints/Claim8.lean
+    declaration: Arche.Developments.ThreePoints.Claim8.certificate
+    scope: All parts of the claim, for every real normed space of finite dimension; Euclidean spaces are a special case. The sentence on shifts holds in every dimension.
+      For the reflection the certificate also shows that no other points are fixed.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m9
+  place: Problem "A plane with four points"
+  claim: >-
+    In the plane over the field with 2 elements no three different points are on one line, the affine group has 24 elements, and every permutation of the four points
+    is affine. Over the field with 3 elements the affine group of the plane has 432 elements, 9! = 362880, and the permutation that exchanges two points and keeps
+    the other seven is not affine.
+  lean:
+    path: lean/Arche/Developments/ThreePoints/Claim9.lean
+    declaration: Arche.Developments.ThreePoints.Claim9.certificate
+    scope: All parts of the claim. The planes are pairs of numbers modulo 2 and modulo 3. The affine groups are counted by counting ordered triangles, and it is shown
+      for any two of the nine points that the permutation that exchanges them and keeps the other seven is not affine.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer

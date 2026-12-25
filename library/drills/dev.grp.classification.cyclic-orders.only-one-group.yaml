@@ -1,0 +1,185 @@
+owner: dev.grp.classification.cyclic-orders.only-one-group
+piles:
+- name: a-second-group
+  title: Build a second one
+  show: 1
+  place: after the group with forty-two elements
+  note: '*A product of cyclic groups can be cyclic.* It depends on the common divisors of the two orders. Before you use
+    a product as a second group, look for an element that generates everything.'
+  items:
+  - id: dev.grp.classification.cyclic-orders.only-one-group/products-with-hundred
+    marks: {purpose: when-a-product-is-cyclic, capability: recognise, about: [grp.classification.cyclic-orders], needs: [],
+      world: Z/n, load: 1, belief: A product of two cyclic groups is never cyclic.}
+    form: choice
+    many: true
+    question: $C_n$ is a cyclic group with $n$ elements. Which of these groups with $100$ elements are not cyclic?
+    options:
+    - $C_4 \times C_{25}$
+    - $C_2 \times C_{50}$
+    - $C_{10} \times C_{10}$
+    - $C_{20} \times C_5$
+    notes:
+    - Do $4$ and $25$ have a common divisor?
+    - ''
+    - ''
+    - ''
+    answer:
+    - 1
+    - 2
+    - 3
+    explanation: If $m$ and $n$ have no common divisor except $1$, then $C_m \times C_n$ is cyclic, and this is so for $4$
+      and $25$. In $C_2 \times C_{50}$ and in $C_{10} \times C_{10}$ and in $C_{20} \times C_5$ every element $x$ has $x^{50}
+      = e$, $x^{10} = e$ and $x^{20} = e$ in turn. So no element has order $100$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/OnlyOneGroup.lean
+      declaration: Arche.Drills.Items.OnlyOneGroup.products_with_hundred
+      scope: 'For all cyclic groups with the orders named: the four products have 100 elements, C_4 x C_25 is cyclic and
+        the three others are not. In these every x has x^50 = e, x^10 = e and x^20 = e in turn, and no element has order
+        100. A product of two finite cyclic groups is cyclic exactly if the two orders have no common divisor except 1.'
+- name: decide
+  title: Decide from the factors
+  show: 3
+  place: after the neighbours
+  note: '*Factorise first.* The size of the number does not matter. A prime that occurs twice, or a prime that divides another
+    one less $1$, decides at once. For the greatest common divisor calculate $\varphi$ from the prime factors.'
+  items:
+  - id: dev.grp.classification.cyclic-orders.only-one-group/common-divisors-with-phi
+    marks: {purpose: order-and-totient, capability: apply, about: [grp.classification.cyclic-orders], needs: [], world: Z/n,
+      load: 1, belief: $\varphi(n)$ is $n - 1$.}
+    form: numbers
+    question: Let $\varphi(n)$ be the number of residues modulo $n$ that have no common divisor with $n$ except $1$. What
+      is the greatest common divisor of $n$ and $\varphi(n)$?
+    rows:
+    - $n = 65$
+    - $n = 57$
+    - $n = 85$
+    - $n = 63$
+    answer:
+    - 1
+    - 3
+    - 1
+    - 9
+    explanation: $\varphi(65) = 4 \cdot 12 = 48$, $\varphi(57) = 2 \cdot 18 = 36$, $\varphi(85) = 4 \cdot 16 = 64$ and $\varphi(63)
+      = 6 \cdot 6 = 36$. The greatest common divisor is $1$ exactly for those $n$ for which there is only one group with
+      $n$ elements up to isomorphism. For $57$ the prime $3$ divides $19 - 1$. For $63$ the square of $3$ divides $n$, and
+      $3$ also divides $7 - 1$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/OnlyOneGroup.lean
+      declaration: Arche.Drills.Items.OnlyOneGroup.common_divisors_with_phi
+      scope: The four greatest common divisors, the four values of phi with the factors shown, and that phi(n) counts the
+        residues as the question says. For every positive n the greatest common divisor is 1 exactly if there is only one
+        group with n elements up to isomorphism. The divisibilities named for 57 and 63 are checked.
+  - id: dev.grp.classification.cyclic-orders.only-one-group/three-prime-factors
+    marks: {purpose: orders-with-one-group, capability: recognise, about: [grp.classification.cyclic-orders], needs: [],
+      world: any, load: 2, belief: It is enough that the prime factors are different.}
+    form: choice
+    many: true
+    question: For which of these numbers is every group with that many elements cyclic?
+    options:
+    - $435 = 3 \cdot 5 \cdot 29$
+    - $165 = 3 \cdot 5 \cdot 11$
+    - $1001 = 7 \cdot 11 \cdot 13$
+    - $147 = 3 \cdot 7^2$
+    - $273 = 3 \cdot 7 \cdot 13$
+    notes:
+    - ''
+    - Compare $5$ and $11$.
+    - ''
+    - Is a prime repeated?
+    - Compare $3$ and $7$.
+    answer:
+    - 0
+    - 2
+    explanation: In $435$ the primes less $1$ are $2$, $4$ and $28$, and none of them is divisible by $3$, $5$ or $29$.
+      In $1001$ they are $6$, $10$ and $12$, and none is divisible by $7$, $11$ or $13$. In $165$ the prime $5$ divides
+      $11 - 1$. In $147$ the square of $7$ occurs. And in $273$ the prime $3$ divides $7 - 1$ and also $13 - 1$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/OnlyOneGroup.lean
+      declaration: Arche.Drills.Items.OnlyOneGroup.three_prime_factors
+      scope: Every group with 435 or 1001 elements is cyclic, and for each of 165, 147 and 273 there is a group that is
+        not. The factors shown are primes, and the divisibilities of the explanation are checked.
+  - id: dev.grp.classification.cyclic-orders.only-one-group/commutative-is-weaker
+    marks: {purpose: commutative-or-cyclic, capability: recognise, about: [grp.pgroups.order-p-squared-classification],
+      needs: [], world: any, load: 1, belief: 'If all groups with $n$ elements are commutative, they are all cyclic.'}
+    form: yesno
+    question: Suppose that every group with $n$ elements is commutative. Must any two groups with $n$ elements be isomorphic?
+    answer: false
+    explanation: For $n = 4$ every group is commutative, but there are two of them. One is cyclic, and in the other every
+      square is $e$. For the square of any prime $p$ there are two groups as well, both commutative. In the one that is
+      not cyclic every $p$-th power is $e$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/OnlyOneGroup.lean
+      declaration: Arche.Drills.Items.OnlyOneGroup.commutative_is_weaker
+      scope: 'The answer no is proved, with n = 4. For every prime p each group with p^2 elements is commutative, and up
+        to isomorphism there are exactly two: the cyclic one, and C_p x C_p, which is not cyclic and in which every p-th
+        power is e.'
+- name: too-many-elements
+  title: Room in the group
+  show: 2
+  place: after the second reading of the proof
+  note: '*Which step carries the weight?* The proof collects facts about a group that does not exist. Groups that do exist
+    share some of these facts. With them one can test each step on its own.'
+  items:
+  - id: dev.grp.classification.cyclic-orders.only-one-group/room-for-conjugates
+    marks: {purpose: room-for-conjugates, capability: apply, about: [grp.classification.cyclic-orders.proof-minimal-counterexample],
+      needs: [], world: any, load: 2, belief: All conjugates of a subgroup together are few elements.}
+    form: numbers
+    question: A group has $n$ elements, and $M$ is a subgroup with $m$ elements. Suppose that $gMg^{-1} = M$ holds only
+      for $g$ in $M$, and that any two different conjugates of $M$ have only $e$ in common. How many elements other than
+      $e$ do the conjugates of $M$ contain together?
+    rows:
+    - $n = 21$, $m = 3$
+    - $n = 12$, $m = 3$
+    - $n = 20$, $m = 4$
+    - $n = 42$, $m = 6$
+    answer:
+    - 14
+    - 8
+    - 15
+    - 35
+    explanation: There are $\frac nm$ conjugates, one for each left coset of $M$, and each contains $m - 1$ elements other
+      than $e$. This gives $7 \cdot 2$, $4 \cdot 2$, $5 \cdot 3$ and $7 \cdot 5$. In general it is $n - \frac nm$. For $m
+      \ge 2$ this is at least half of $n$. So a group has no room for two such families, from subgroups with at least two
+      elements each, that share no element but $e$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/OnlyOneGroup.lean
+      declaration: Arche.Drills.Items.OnlyOneGroup.room_for_conjugates
+      scope: In every group with n elements and for every such subgroup with m elements there are n/m conjugates, and they
+        contain n/m (m - 1) = n - n/m elements other than e. This gives 14, 8, 15 and 35; for m at least 2 it is at least
+        half of n, and two such families always share an element other than e. All four pairs occur.
+  - id: dev.grp.classification.cyclic-orders.only-one-group/without-the-condition
+    marks: {purpose: find-the-fault, capability: explain, about: [grp.classification.cyclic-orders.proof-minimal-counterexample],
+      needs: [], world: any, load: 3, belief: 'If all smaller subgroups are cyclic, the group is nearly cyclic.'}
+    form: fault
+    question: 'Someone claims: *let $G$ be a finite group with more than one element in which every subgroup except perhaps
+      $G$ is cyclic. Then an element other than $e$ commutes with all elements of $G$.* For a proof they suppose that only
+      $e$ does so. Which is the first line that does not follow?'
+    lines:
+    - $G$ is not commutative, so it is not cyclic. Each element lies in a maximal subgroup, and every maximal subgroup is
+      cyclic.
+    - If $x$ lies in two different maximal subgroups, it commutes with all elements of both, and these generate $G$. So
+      $x = e$.
+    - A maximal subgroup $M$ with $m$ elements is not normal. So it has $\frac nm$ conjugates, where $n$ is the order of
+      $G$.
+    - These contain at least $\frac n2$ elements other than $e$, but not all $n - 1$. The conjugates of another maximal
+      subgroup give as many again. This is too much.
+    answer: 2
+    explanation: A maximal subgroup can be normal, and then it has only one conjugate. The permutations of three things
+      refute the claim. All smaller subgroups are cyclic, and only $e$ commutes with everything. But the three permutations
+      that move all things or none form a maximal subgroup that is normal. If $n$ and $\varphi(n)$ have no common divisor
+      except $1$, one can show that a smallest non-cyclic group of such an order has no normal subgroup besides $\lbrace
+      e \rbrace$ and itself. But $6$ and $\varphi(6) = 2$ have the common divisor $2$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/OnlyOneGroup.lean
+      declaration: Arche.Drills.Items.OnlyOneGroup.without_the_condition
+      scope: 'For every group as supposed the first two lines are proved. The third fails for the permutations of three
+        things: the three that move all things or none form a maximal subgroup that is normal and has one conjugate, and
+        the claim fails for this group too. If no maximal subgroup is normal, the contradiction of the fourth line follows;
+        no group as supposed has an order n that has no common divisor with phi(n) except 1. That a line does not follow
+        is read as: there is a group as supposed in which it is false.'

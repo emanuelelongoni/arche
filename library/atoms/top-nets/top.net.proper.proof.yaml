@@ -2,26 +2,31 @@ id: top.net.proper.proof
 kind: proof
 cluster: top-nets
 status: draft
-body: Combine two waiting times. X works from any stage. Keep the start when enlarging the target.
-  For two listed sets bound the two starting stages and use transitivity to see both promises hold
-  thereafter. The starting reading itself prevents any tail lying in ∅.
+title: Wait for the later of two stages
+gist: Two promises that hold from two stages on both hold from a common later stage on.
+body: |-
+  The whole set $X$ belongs to $E(\eta)$, since every stage will do and $I$ is not empty. If $\eta(j)\in U$ for all $j\ge i$ and $U\subseteq V$, then $\eta(j)\in V$ for all $j\ge i$.
+
+  Let $U,V\in E(\eta)$, with stages $i$ and $k$. Let $l$ be a stage with $i\le l$ and $k\le l$. By transitivity every $j\ge l$ satisfies $j\ge i$ and $j\ge k$. So $\eta(j)\in U\cap V$ for all $j\ge l$, and $U\cap V\in E(\eta)$.
+
+  The empty set does not belong to $E(\eta)$, because $i\ge i$ and $\eta(i)\notin\varnothing$. $\blacksquare$
 source:
   path: library/sources/B.x3.5.json
   part: proper.proof
 references:
 - arche.net.law
+proves: top.net.proper
 requires:
 - atom: top.net.stages
   capability: apply
-  reason: At start use inhabitation, at combine take a common upper bound and apply transitivity,
-    and at exclude use reflexivity.
+  reason: At start use inhabitation, at combine take a common upper bound and apply transitivity, and at exclude use
+    reflexivity.
 - atom: top.net.record
   capability: apply
   reason: Identify a starting time for each set.
 - atom: top.net.filter
   capability: apply
   reason: Check each law and properness.
-proves: top.net.proper
 steps:
 - id: start
   output: The record contains X.

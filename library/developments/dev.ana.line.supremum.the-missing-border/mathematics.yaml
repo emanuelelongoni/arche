@@ -1,0 +1,217 @@
+# The mathematics that the reading states in its own prose and that no atom holds, with its certificates (R16).
+- id: m1
+  place: 'The opening: sheets of paper'
+  claim: >
+    297/210 = 99/70 and 210/(297/2) = 140/99; (99/70)^2 > 2 > (140/99)^2. For a sheet with sides q < p < 2q (positive reals),
+    r = p/q: the half has the sides q and p/2, q is the longer, and q/(p/2) = 2/r. For real r > 0: r = 2/r iff r^2 = 2;
+    r^2 > 2 iff (2/r)^2 < 2; r^2 < 2 iff (2/r)^2 > 2.
+  lean:
+    path: lean/Arche/Developments/MissingBorder/Claim1.lean
+    declaration: Arche.Developments.MissingBorder.Claim1.certificate
+    scope: All parts of the claim, for every sheet with real sides q < p < 2q and for every real ratio r > 0.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m2
+  place: '''A sheet that cannot exist'': cutting'
+  claim: >
+    If P, Q are positive integers with P^2 = 2Q^2 then Q < P < 2Q, and P' = 2Q-P, Q' = P-Q are positive integers with P'^2
+    = 2Q'^2 and Q' < Q. By this descent (no parity, no unique factorisation) there are no such P, Q. For all integers (2Q-P)^2
+    - 2(P-Q)^2 = -(P^2 - 2Q^2).
+  lean:
+    path: lean/Arche/Developments/MissingBorder/Claim2.lean
+    declaration: Arche.Developments.MissingBorder.Claim2.certificate
+    scope: All parts of the claim. That there is no such sheet is proved by the descent of the text, without parity and
+      without factorisation.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m3
+  place: '''A sheet that cannot exist'': growing'
+  claim: >
+    For all integers (p+2q)^2 - 2(p+q)^2 = -(p^2 - 2q^2). Iterating (p,q) -> (p+2q,p+q) from (1,1) gives (3,2), (7,5), (17,12),
+    (41,29), (99,70); the numbers p^2 - 2q^2 are alternately -1 and 1 for ever; both sides grow beyond every bound, and
+    p/q tends to sqrt 2.
+  lean:
+    path: lean/Arche/Developments/MissingBorder/Claim3.lean
+    declaration: Arche.Developments.MissingBorder.Claim3.certificate
+    scope: 'All parts of the claim. Beyond it, for every sheet with positive whole sides: growing only changes the sign
+      of p^2 - 2q^2, both sides grow beyond every bound, and the ratio tends to the root of 2.'
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m4
+  place: '''Two crowds and nobody between them'': the step'
+  claim: >
+    For positive p, q and r = p/q, growing gives (r+2)/(r+1), and 2 divided by it is r' = (2r+2)/(r+2). For r > 0: r'-r
+    = (2-r^2)/(r+2), r'^2-2 = 2(r^2-2)/(r+2)^2; r^2 < 2 implies r' > r and r'^2 < 2; r^2 > 2 implies 0 < r' < r and r'^2
+    > 2; and |r'^2-2| <= |r^2-2|/2, strictly if r^2 != 2.
+  lean:
+    path: lean/Arche/Developments/MissingBorder/Claim4.lean
+    declaration: Arche.Developments.MissingBorder.Claim4.certificate
+    scope: All parts of the claim, in any ordered field, so for the fractions and for the real numbers.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m5
+  place: '''Two crowds and nobody between them'': no border among the fractions'
+  claim: >
+    Among the positive rational numbers let L be those with r^2 < 2 and U the others. Every element of U has r^2 > 2; every
+    l in L is less than every u in U; L has no largest and U no smallest element; the rational upper bounds of L are exactly
+    the elements of U; so L has no least upper bound among the rationals. For every e > 0 there are l in L, u in U with
+    u - l < e.
+  lean:
+    path: lean/Arche/Developments/MissingBorder/Claim5.lean
+    declaration: Arche.Developments.MissingBorder.Claim5.certificate
+    scope: 'All parts of the claim, by the argument of the text: the step shows that nobody is the last below or the first
+      above, and going on with it brings the two crowds as close as one likes.'
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m6
+  place: '''One demand'': the paper'
+  claim: >
+    Let K be any ordered field in which every nonempty set with an upper bound has a least one. Then S = {x > 0 : x^2 <
+    2} contains 1, has the upper bound 2, and s = sup S satisfies s^2 = 2. The proof is to be by the step s' = (2s+2)/(s+2)
+    as in the text. For real a > 1 and s > 0, s' = a(s+1)/(s+a) has s'-s = (a-s^2)/(s+a) and s'^2-a = a(a-1)(s^2-a)/(s+a)^2,
+    and the same argument gives a root of a; for 0 < a < 1 the inverse of a root of 1/a is a root of a.
+  lean:
+    path: lean/Arche/Developments/MissingBorder/Claim6.lean
+    declaration: Arche.Developments.MissingBorder.Claim6.certificate
+    scope: All parts of the claim, in any ordered field that meets the demand, by moving the bound with the step of the
+      text. That such a field exists is not part of it, as in the text.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m7
+  place: '''What else follows'': infinitely large elements'
+  claim: >
+    There is a linearly ordered field with an element larger than every natural number. In any such field the set of natural
+    numbers is nonempty, has an upper bound and has no least upper bound.
+  lean:
+    path: lean/Arche/Developments/MissingBorder/Claim7.lean
+    declaration: Arche.Developments.MissingBorder.Claim7.certificate
+    scope: All parts of the claim. The example of such a field is that of the hyperreal numbers; the second part holds in
+      every such field and follows the argument of the text.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m8
+  place: '''There are fractions everywhere'': known by the fractions below'
+  claim: >
+    Two real numbers with the same rational numbers strictly below them are equal, and every real x is the least upper bound
+    of the rational numbers below it.
+  lean:
+    path: lean/Arche/Developments/MissingBorder/Claim8.lean
+    declaration: Arche.Developments.MissingBorder.Claim8.certificate
+    scope: All parts of the claim.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m9
+  place: '''What rises under a ceiling comes to rest'': two rules'
+  claim: >
+    With x_1 = sqrt 2, x_(n+1) = sqrt(2+x_n) the first four terms are 1.4142, 1.8478, 1.9616, 1.9904 to within 0.00005.
+    With y_1 = 1, y_(n+1) = 2y_n+1: s = 2s+1 has the only solution -1, the terms are 1, 3, 7, 15, ... and are unbounded,
+    so the sequence does not converge.
+  lean:
+    path: lean/Arche/Developments/MissingBorder/Claim9.lean
+    declaration: Arche.Developments.MissingBorder.Claim9.certificate
+    scope: 'All parts of the claim. Beyond it: the nth term of the second sequence is 2^n - 1. That the first sequence converges
+      to 2 is not proved here; the text cites an atom for it.'
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m10
+  place: '''Intervals inside each other hold on to something'''
+  claim: >
+    Let r_1 = 1, r_(n+1) = (2r_n+2)/(r_n+2). So r_2 = 4/3, r_3 = 7/5, with halves 2, 3/2, 10/7. The intervals [r_n, 2/r_n]
+    are nested, each inside the one before, all r_n and 2/r_n are rational, no rational number lies in all of them, and
+    sqrt 2 is the only real number that does.
+  lean:
+    path: lean/Arche/Developments/MissingBorder/Claim10.lean
+    declaration: Arche.Developments.MissingBorder.Claim10.certificate
+    scope: All parts of the claim, with the root of 2 as the root of the real numbers in the library. The lengths are shown
+      to tend to 0 with the step of the text.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m11
+  place: 'The last proof: 3 in the place of 2'
+  claim: >
+    A sheet of ratio r cut across the long side into three equal parts, each part having the sides 1 and r/3, has 1 : r/3
+    = 3/r. For r > 0 and r' = (3r+3)/(r+3): r'-r = (3-r^2)/(r+3), r'^2-3 = 6(r^2-3)/(r+3)^2. The real s = sup{x > 0 : x^2
+    < 3} has s^2 = 3, by the argument of the text.
+  lean:
+    path: lean/Arche/Developments/MissingBorder/Claim11.lean
+    declaration: Arche.Developments.MissingBorder.Claim11.certificate
+    scope: All parts of the claim, by the argument of the text, and that s > 0. That a part has the sides 1 and r/3 is taken
+      as given.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m12
+  place: Problem 'A gap before 1?'
+  claim: >
+    The set {1 - 1/10^n : n >= 1} has the least upper bound 1 in the reals, and no real b < 1 is an upper bound of it.
+  lean:
+    path: lean/Arche/Developments/MissingBorder/Claim12.lean
+    declaration: Arche.Developments.MissingBorder.Claim12.certificate
+    scope: All parts of the claim, and that the set contains 0.9, 0.99 and 0.999.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m13
+  place: Problem 'Every cut has a border'
+  claim: >
+    If the reals are divided into two nonempty sets L, U with l < u for all l in L, u in U, then exactly one of these holds:
+    L has a largest element; U has a smallest element. For the rationals never both hold, and each of the three cases (only
+    the first, only the second, neither) occurs.
+  lean:
+    path: lean/Arche/Developments/MissingBorder/Claim13.lean
+    declaration: Arche.Developments.MissingBorder.Claim13.certificate
+    scope: All parts of the claim, by the arguments of the text. That never both ends exist is proved in every ordered field.
+      The cut of the fractions with neither is that of the sheets of paper, with 0 and the negative fractions put into the
+      lower crowd.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer

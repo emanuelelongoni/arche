@@ -1,0 +1,56 @@
+id: top.built.eg-circle
+kind: example
+cluster: top-built
+status: draft
+title: The circle, glued from an interval and from the line
+gist: Gluing the ends of an interval and rolling up the whole line give the same space.
+body: |-
+  Let $S^1\subset\mathbb R^2$ be the circle with radius $1$ around the origin and $e(t)=(\cos2\pi t,\sin2\pi t)$. The map $e:\mathbb R\to S^1$ is continuous. It is surjective, and $e(t)=e(t')$ if and only if $t-t'$ is an integer, because a point of the circle determines its angle up to multiples of $2\pi$.
+
+  *From the interval*
+
+  Let $e_0$ be the restriction of $e$ to $[0,1]$. It is continuous and surjective. For $t\ne t'$ in $[0,1]$ we have $e_0(t)=e_0(t')$ exactly if $\{t,t'\}=\{0,1\}$. The interval is compact, and the circle is a Hausdorff space, as two different points of the plane have disjoint balls around them. By [[top.built.recognise]] $e_0$ is a quotient map, and the interval with its two ends glued is homeomorphic to $S^1$.
+
+  *From the line*
+
+  Let $t\sim t'$ if $t-t'$ is an integer. The quotient space is written $\mathbb R/\mathbb Z$. It is homeomorphic to $S^1$. To see this we show that $e$ is a quotient map. Let $V\subseteq S^1$ and let $e^{-1}(V)$ be open in $\mathbb R$. Then $e_0^{-1}(V)=e^{-1}(V)\cap[0,1]$ is open in $[0,1]$. Since $e_0$ is a quotient map, $V$ is open. Now use [[top.built.recognise]] (a).
+
+  *What lies above a point*
+
+  Let $t$ be a point of the line above a given point of the circle. The others are $t\pm1,t\pm2,\dots$ An integer $n$ acts by the shift $t\mapsto t+n$. For any two points above the same point of the circle exactly one integer takes the first to the second. So these points form a torsor under $\mathbb Z$, see [[grp.actions.torsor]].
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+requires:
+- atom: top.built.recognise
+  capability: apply
+  reason: A quotient map shows what its source becomes after gluing, and from the compact interval to the circle
+    a continuous surjection is one.
+- atom: ana.line.heine-borel
+  capability: apply
+  reason: Closed bounded intervals are compact.
+- atom: grp.actions.torsor
+  capability: recognise
+  reason: Shifts by integers act on the points of the line above one point of the circle.
+relations:
+- relation: illuminates
+  target: top.compact.eg-circle
+  reason: There the half-open interval is wound around the circle, and the inverse is not continuous. The gluing
+    named at its end is proved here.
+parts:
+- id: from-the-interval
+  title: From the interval
+- id: from-the-line
+  title: From the line
+- id: what-lies-above-a-point
+  title: What lies above a point
+lean:
+  path: lean/Arche/Lessons/First/W4Topology/GluedCircle.lean
+  declaration: Arche.Lessons.First.W4Topology.GluedCircle.circle
+  scope: The circle is the set a²+b²=1 in the product ℝ×ℝ and e(t) is the pair (cos 2πt, sin 2πt). Formalised are
+    the properties of e, both gluings with homeomorphisms induced by e (for the interval the smallest equivalence
+    relation with 0 ∼ 1, for the line integer differences), the passage of the quotient property from the interval
+    to the line as in the prose, and the free and transitive action of the integers by shifts on the points above
+    each point. The two parts of top.built.recognise that are used are proved as auxiliary lemmas, the second with
+    Mathlib's theorem that a continuous map from a compact space to a Hausdorff space is closed.

@@ -1,0 +1,155 @@
+# The mathematics that the reading states in its own prose and that no atom holds, with its certificates (R16).
+- id: m1
+  place: 'The opening: evenings with a dimmer'
+  claim: >
+    For n >= 1 let f_n on [0,1] be 0 up to 1/2, then grow linearly to 1 on [1/2, 1/2+1/(n+1)], then stay 1. For m >= n the
+    integral of |f_m - f_n| over [0,1] is at most 1/(n+1) (f_m and f_n differ only on [1/2, 1/2+1/(n+1)], by at most 1).
+    There is no continuous f on [0,1] with integral |f_n - f| -> 0.
+  lean:
+    path: lean/Arche/Developments/NowhereToMeet/Claim1.lean
+    declaration: Arche.Developments.NowhereToMeet.Claim1.certificate
+    scope: 'All parts of the claim, with the time in hours from half past seven: the shape of each evening''s curve, that
+      two evenings differ only strictly between 1/2 and 1/2 + 1/(n+1) and by at most 1, the bound for the integral, and
+      that no function continuous on [0,1] is a limit, by the argument of the text (0 up to eight, 1 from every later moment
+      on). That each curve is continuous is also proved.'
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m2
+  place: The margin note on a walk that hesitates
+  claim: >
+    The partial sums of 1 - 1/2 + 1/3 - 1/4 + ... converge, and the sum of the lengths 1 + 1/2 + 1/3 + ... is infinite.
+  lean:
+    path: lean/Arche/Developments/NowhereToMeet/Claim2.lean
+    declaration: Arche.Developments.NowhereToMeet.Claim2.certificate
+    scope: 'Both parts: the partial sums converge, and the sums of the lengths of the steps grow beyond every bound. The
+      value of the limit is not computed.'
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m3
+  place: '''Four walls and no gap'': the height above the floor'
+  claim: >
+    Let b_1, ..., b_n be a basis of a real normed space, H_i the span of the b_j with j != i, and delta_i the distance of
+    b_i from H_i. The distance of v = t_1 b_1 + ... + t_n b_n from H_i is |t_i| delta_i, and it is at most ||v||.
+  lean:
+    path: lean/Arche/Developments/NowhereToMeet/Claim3.lean
+    declaration: Arche.Developments.NowhereToMeet.Claim3.certificate
+    scope: The claim, with 'distance from H_i' as the greatest lower bound of the distances from its points. Proved for
+      every field with a multiplicative size, the real numbers included. It does not say that delta_i is positive; that
+      is m4.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m4
+  place: '''Four walls and no gap'': the way up, with complete scalars only'
+  claim: >
+    Let K be a field with a nontrivial absolute value that is complete, and V a normed space over K with a finite basis
+    b_1, ..., b_n. Then each b_i has a distance delta_i > 0 from the span of the others, |t_i| <= ||v||/delta_i for the
+    coordinates, a sequence in V converges iff all its coordinates do, and V is complete. Proof by induction on n as in
+    the text.
+  lean:
+    path: lean/Arche/Developments/NowhereToMeet/Claim4.lean
+    declaration: Arche.Developments.NowhereToMeet.Claim4.certificate
+    scope: 'All parts of the claim, by the induction of the text: walls are complete, so closed, so delta_i > 0, so settled
+      vectors have settled coordinates. Of the scalars only completeness is used, and the absolute value may even be trivial.
+      The case of no basis vector is included.'
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m5
+  place: 'After the map: another ground'
+  claim: >
+    There is a field with a nontrivial absolute value that is complete and has a bounded sequence without a convergent subsequence.
+    (So the first proof fails there and the second holds.)
+  lean:
+    path: lean/Arche/Developments/NowhereToMeet/Claim5.lean
+    declaration: Arche.Developments.NowhereToMeet.Claim5.certificate
+    scope: 'The claim, for the completion of the algebraic closure of the 3-adic numbers: square roots taken again and again,
+      beginning with -1, all have the size 1 and any two of them have a distance of at least 1. That the second proof holds
+      over this field is m4; that the first proof fails there is left to judgement.'
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m6
+  place: 'The recalled guess: the largest gap'
+  claim: >
+    For the ramps f_n of the opening and m+1 >= 2(n+1) the largest value of |f_m - f_n| on [0,1] is at least 1/2; so they
+    are no Cauchy sequence for the distance max |f - g|.
+  lean:
+    path: lean/Arche/Developments/NowhereToMeet/Claim6.lean
+    declaration: Arche.Developments.NowhereToMeet.Claim6.certificate
+    scope: 'All parts of the claim, for the evenings of m1, by the argument of the text: at the moment when the nth evening
+      has the light 1/2 the mth has the light 1. Also proved: the distance used is attained as the largest gap.'
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m7
+  place: Problem 'Measured by the largest gap'
+  claim: >
+    The continuous functions on [0,1] with the distance max |f - g| are a complete metric space.
+  lean:
+    path: lean/Arche/Developments/NowhereToMeet/Claim7.lean
+    declaration: Arche.Developments.NowhereToMeet.Claim7.certificate
+    scope: 'The claim, by the solution of the text: a limit at each point, one N for all points, and three steps for the
+      continuity. Also proved: the largest gap is attained.'
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m8
+  place: Problem 'A complete interval without ends'
+  claim: >
+    For -1 < u < 1 let k(u) = u/(1-|u|), and d'(u,w) = |k(u)-k(w)|. This is a metric on the open interval, it has the same
+    convergent sequences with the same limits as the usual one, the interval is complete for d', and it is not complete
+    for the usual distance.
+  lean:
+    path: lean/Arche/Developments/NowhereToMeet/Claim8.lean
+    declaration: Arche.Developments.NowhereToMeet.Claim8.certificate
+    scope: All parts of the claim, by the solution of the text, and also that k takes the interval one to one onto the line.
+      The sequence 1/2, 2/3, 3/4, ... shows that the interval is not complete for the usual distance.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m9
+  place: 'Exercise ''A point inside all fences'': no condition can be spared'
+  claim: >
+    Sets A_1, A_2, ... of points of a metric space X, for which exactly one of five conditions fails (X complete; A_(n+1)
+    in A_n; all A_n closed in X; none empty; diameters go to 0) and no point lies in all A_n: X = Q, A_n = {x in Q : |x
+    - sqrt 2| <= 1/n}; X = R, A_n = {n}; X = R, A_n = {x : 0 < x < 1/n}; X = R, all A_n empty; X = R, A_n = {x : x >= n}
+    (infinite diameter).
+  lean:
+    path: lean/Arche/Developments/NowhereToMeet/Claim9.lean
+    declaration: Arche.Developments.NowhereToMeet.Claim9.certificate
+    scope: 'All parts of the claim, for the sets A_1, A_2, ...: in each of the five examples the named condition fails,
+      the four others hold, and no point lies in all sets. The diameter may be infinite, and in the last example it is infinite
+      for every n: the sets have no bound.'
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer

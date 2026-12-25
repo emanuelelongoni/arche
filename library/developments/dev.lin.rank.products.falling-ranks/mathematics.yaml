@@ -1,0 +1,90 @@
+# The mathematics that the reading states in its own prose and that no atom holds, with its certificates (R16).
+- id: m1
+  place: The opening and "What a map kills in a subspace"
+  claim: For a linear map A on a space and a subspace U of finite dimension, dim U - dim A(U) = dim(U intersect ker A). If a square matrix A over a field
+    has rank 3 and A^2 has rank 2, then A^3 has rank at least 1, and A^3 of rank 1 and of rank 2 both occur.
+  lean:
+    path: lean/Arche/Developments/FallingRanks/Claim1.lean
+    declaration: Arche.Developments.FallingRanks.Claim1.certificate
+    scope: All parts of the claim, over every field. The formula for the loss is proved for every linear map between two vector spaces, which may be infinite-dimensional,
+      and every subspace of finite dimension. The two examples, with a cube of rank 1 and of rank 2, are matrices with 4 rows and columns.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m2
+  place: '"The ranks of the powers"'
+  claim: Let r_k be the rank of A^k for a square matrix A over a field. Then r_(k+1) - r_(k+2) <= r_k - r_(k+1) for all k, and if r_k = r_(k+1) then r_l
+    = r_k for all l >= k. Over every field no 5 by 5 matrix has the ranks 5,3,2,0,0 of I, A, A^2, A^3, A^4, and the map e_1 -> e_2 -> e_3 -> 0, e_4 -> e_5
+    -> 0 has the ranks 5,3,1,0,0. A 5 by 5 matrix with the ranks 5,3,2,1 of I, A, A^2, A^3 exists.
+  lean:
+    path: lean/Arche/Developments/FallingRanks/Claim2.lean
+    declaration: Arche.Developments.FallingRanks.Claim2.certificate
+    scope: All parts of the claim, over every field and for square matrices of every size. The matrix with the ranks 5, 3, 2, 1 that is given has a fourth
+      power of rank 0.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m3
+  place: '"Two factors", the pause on equality'
+  claim: For an m by n matrix A and an n by p matrix B over a field, rank B - rank(AB) = dim(im B intersect ker A), and rank A + rank B - n = rank(AB) if
+    and only if ker A is contained in im B. For n by n matrices with AB = 0 one has rank A + rank B <= n.
+  lean:
+    path: lean/Arche/Developments/FallingRanks/Claim3.lean
+    declaration: Arche.Developments.FallingRanks.Claim3.certificate
+    scope: All parts of the claim, over every field and for all sizes, 0 included. The image of B and the kernel of A are those of the maps v -> Bv and
+      v -> Av.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m4
+  place: '"A sum", the distance and the changed entry'
+  claim: 'd(A,B) = rank(A - B) is a distance on the m by n matrices over a field: it is 0 exactly if A = B, d(A,B) = d(B,A), and d(A,C) <= d(A,B) + d(B,C).
+    Changing one entry of a matrix changes its rank by at most 1.'
+  lean:
+    path: lean/Arche/Developments/FallingRanks/Claim4.lean
+    declaration: Arche.Developments.FallingRanks.Claim4.certificate
+    scope: All parts of the claim, over every field and for all sizes. The changed entry is stated for two matrices that agree in all places but at most
+      one.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m5
+  place: The problem "Clubs in a town"
+  claim: Let F be a family of subsets of a set with n elements. If every member has an odd number of elements and any two different members have an even
+    number of common elements, then F has at most n members, and n is possible. If every member has an even number of elements and any two different members
+    have an even number of common elements, then F has at most 2^(floor(n/2)) members, and for even n the number 2^(n/2) is possible.
+  lean:
+    path: lean/Arche/Developments/FallingRanks/Claim5.lean
+    declaration: Arche.Developments.FallingRanks.Claim5.certificate
+    scope: All parts of the claim, for every finite set, the empty one included. A family is a set of subsets, so its members are different.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m6
+  place: The problem "A matrix equal to its square"
+  claim: For an n by n matrix A over a field, A^2 = A if and only if rank A + rank(I - A) = n. If A^2 = A, then Av = v for every v in the image of A.
+  lean:
+    path: lean/Arche/Developments/FallingRanks/Claim6.lean
+    declaration: Arche.Developments.FallingRanks.Claim6.certificate
+    scope: All parts of the claim, over every field and for every size.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer

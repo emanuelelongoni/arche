@@ -1,0 +1,36 @@
+id: top.built.sum-map
+kind: statement
+cluster: top-built
+status: draft
+title: Maps out of a disjoint union are families of maps
+gist: One may prescribe a continuous map on each piece, and a space that falls into disjoint open pieces is their
+  disjoint union.
+body: |-
+  Let $S=\bigsqcup_{j\in J}X_j$ with the maps $i_j:X_j\to S$.
+
+  (a) Each $i_j$ is an embedding, and its image is open and closed in $S$.
+
+  (b) Let $Z$ be a topological space. A function $k:S\to Z$ is continuous if and only if $k\circ i_j$ is continuous for every $j$. So continuous maps $k_j:X_j\to Z$, one for each $j$, come from exactly one continuous map $k:S\to Z$ with $k\circ i_j=k_j$.
+
+  (c) Let a space $X$ be the union of open subsets $A_j$ with $A_j\cap A_k=\varnothing$ for $j\ne k$, each with the subspace topology. Then $(j,x)\mapsto x$ is a homeomorphism from $\bigsqcup_jA_j$ to $X$.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+requires:
+- atom: top.built.subspace
+  capability: read
+  reason: In part (c) the pieces are subspaces.
+- atom: top.built.sum
+  capability: read
+  reason: Know the open sets of a disjoint union.
+- atom: top.infinity.embedding
+  capability: read
+  reason: The pieces are embedded.
+relations:
+- relation: generalises
+  target: top.limits.quoted-sum
+  reason: There two pieces are treated and the test is quoted.
+- relation: same-idea-as
+  target: cat.cocomplete.disjoint-unions
+  reason: There the same fact is said with arrows only.

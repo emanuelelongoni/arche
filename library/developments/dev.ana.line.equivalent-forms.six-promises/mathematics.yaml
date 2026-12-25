@@ -1,0 +1,255 @@
+# The mathematics that the reading states in its own prose and that no atom holds, with its certificates (R16).
+- id: m1
+  place: 'The opening: one family breaks six promises'
+  claim: >
+    Among the rationals let r_1 = 1, r_(n+1) = (2r_n+2)/(r_n+2) (so 1, 4/3, 7/5, 24/17, with 2/r_n = 2, 3/2, 10/7, 17/12).
+    Then: (1) {r_n} has upper bounds and no least one; (2) r_n rises, is bounded and has no rational limit; (3) the intervals
+    [r_n, 2/r_n] are nested and have no common rational point; (4) r_n is a Cauchy sequence; (5) no subsequence of r_n converges
+    to a rational, though 1 <= r_n <= 2; (6) the rays below r_n and the rays above 2/r_n cover all rationals in [1,2], but
+    no finitely many of them do.
+  lean:
+    path: lean/Arche/Developments/SixPromises/Claim1.lean
+    declaration: Arche.Developments.SixPromises.Claim1.certificate
+    scope: 'All parts of the claim, among the fractions and with limits and open sets measured by fractions. Also: the rows
+      begin as printed, the upper row rises strictly, the lower one falls strictly and their distance becomes as small as
+      one likes; the rays are open, and what finitely many of them miss is even a number of the upper row. So the fractions
+      keep none of the six promises.'
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m2
+  place: '''Once round'': Border, Rise, Nest'
+  claim: >
+    In every ordered field K: if every nonempty set with an upper bound has a least one, every increasing sequence with
+    an upper bound converges; if every increasing sequence with an upper bound converges, then K is Archimedean and nested
+    closed bounded intervals have a common point.
+  lean:
+    path: lean/Arche/Developments/SixPromises/Claim2.lean
+    declaration: Arche.Developments.SixPromises.Claim2.certificate
+    scope: 'Both parts, for every ordered field, by the argument of the text: the limit is the least upper bound; the left
+      ends converge to a common point; and 2, 3, 4, ... would converge both to s and to s + 1. A rising sequence may have
+      equal neighbours.'
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m3
+  place: '''Once round'': Nest to Select, by halving'
+  claim: >
+    In every Archimedean ordered field K in which nested closed bounded intervals have a common point, every sequence with
+    terms in [a,b] has a convergent subsequence. Proof by halving as in the text.
+  lean:
+    path: lean/Arche/Developments/SixPromises/Claim3.lean
+    declaration: Arche.Developments.SixPromises.Claim3.certificate
+    scope: 'The claim, for every ordered field in which nobody is infinitely large and nested closed intervals have a common
+      point, by halving as in the text. More exactly: it is enough that infinitely many terms lie between a and b, the limit
+      lies there too, and the kth selected term is at most (b - a)/2^k away from it.'
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m4
+  place: '''Once round'': Select to Settle'
+  claim: >
+    In every ordered field K in which every sequence between two bounds has a convergent subsequence, K is Archimedean and
+    every Cauchy sequence converges.
+  lean:
+    path: lean/Arche/Developments/SixPromises/Claim4.lean
+    declaration: Arche.Developments.SixPromises.Claim4.certificate
+    scope: 'The claim, for every ordered field, by the argument of the text. Also stated for every ordered field: a sequence
+      that settles stays between two bounds, and if a subsequence of it converges, all its terms converge to the same place.'
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m5
+  place: '''Once round'': Settle to Border, by halving'
+  claim: >
+    In every Archimedean ordered field K in which every Cauchy sequence converges, every nonempty set with an upper bound
+    has a least one. Proof by halving as in the text.
+  lean:
+    path: lean/Arche/Developments/SixPromises/Claim5.lean
+    declaration: Arche.Developments.SixPromises.Claim5.certificate
+    scope: The claim, for every ordered field in which nobody is infinitely large and every sequence that settles converges,
+      by halving between a left end that is not an upper bound and a right end that is one.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m6
+  place: '''There and back'': Border to Cover'
+  claim: >
+    In every ordered field K in which every nonempty set with an upper bound has a least one: if open sets (U is open if
+    for each x in U there is e > 0 in K with all y, |y-x| < e, in U) cover {x : a <= x <= b}, finitely many of them cover
+    it. Proof by creeping as in the text.
+  lean:
+    path: lean/Arche/Developments/SixPromises/Claim6.lean
+    declaration: Arche.Developments.SixPromises.Claim6.certificate
+    scope: The claim, for every ordered field that keeps Border and for any family of open sets, by creeping from the left
+      as in the text. It includes a = b.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m7
+  place: '''There and back'': Cover to Border'
+  claim: >
+    In every ordered field K in which every cover of a closed interval {x : a <= x <= b} by open sets has a finite subcover,
+    every nonempty set with an upper bound has a least one. Proof by the rays as in the text. (Rays are open. If S has no
+    least upper bound, a in S and b an upper bound, then the rays below the y in S and above the upper bounds u of S cover
+    [a,b], and no finite number of them does.)
+  lean:
+    path: lean/Arche/Developments/SixPromises/Claim7.lean
+    declaration: Arche.Developments.SixPromises.Claim7.certificate
+    scope: 'The claim, for every ordered field, by the rays of the text. The certificate also states the step in between:
+      if S has no least upper bound, the rays are open and cover everything from a to b, and of any finitely many of them
+      there is a point of S from a to b that they miss.'
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m8
+  place: The six promises say the same
+  claim: >
+    For every ordered field K the six are equivalent: Border; Rise; Archimedean and Nest; Archimedean and Settle; Select;
+    Cover.
+  lean:
+    path: lean/Arche/Developments/SixPromises/Claim8.lean
+    declaration: Arche.Developments.SixPromises.Claim8.certificate
+    scope: The six are equivalent in every ordered field, Nest and Settle with their companion, which is the Archimedean
+      property. The real numbers keep all six. That Nest or Settle alone is not enough is not part of it.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m9
+  place: 'The margin note: elsewhere they part'
+  claim: >
+    In the real line every Cauchy sequence converges, and the sequence 1, 2, 3, ... has no convergent subsequence. In the
+    plane R^2 every sequence in a bounded set has a convergent subsequence.
+  lean:
+    path: lean/Arche/Developments/SixPromises/Claim9.lean
+    declaration: Arche.Developments.SixPromises.Claim9.certificate
+    scope: All parts of the claim. The line has the usual distance and the plane is the Euclidean plane, with any bounded
+      set in it. That bounded sequences in the plane have convergent subsequences is taken from Mathlib.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m10
+  place: '''Does anybody get wet?'''
+  claim: >
+    Let q_1, q_2, ... be any list of the rationals in [0,1], and let U_n be the open interval of the length 2^(1-n)/1000
+    with the middle q_n. The lengths have the sum 2/1000. Every closed interval of the length 2/1000 contains a real number
+    outside all U_n. Every rational in [0,1] is in some U_n. Finitely many of the U_n never contain all rationals of [0,1].
+  lean:
+    path: lean/Arche/Developments/SixPromises/Claim10.lean
+    declaration: Arche.Developments.SixPromises.Claim10.certificate
+    scope: All parts of the claim, for every list of the fractions from 0 to 1, with repetitions allowed, and that there
+      are such lists. The closed interval of the length 2/1000 may lie anywhere on the line. The umbrellas are counted from
+      0 instead of from 1. That short intervals cannot cover a long one is taken from the certificate of ana.line.length-cover.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m11
+  place: '''Only one'': the fractions below a sum'
+  claim: >
+    In an Archimedean ordered field K, a rational r is less than x+y iff r = s+t with rationals s < x, t < y; for x, y >
+    0 a positive rational r is less than xy iff r = st with positive rationals s < x, t < y.
+  lean:
+    path: lean/Arche/Developments/SixPromises/Claim11.lean
+    declaration: Arche.Developments.SixPromises.Claim11.certificate
+    scope: All parts of the claim, for every Archimedean ordered field.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m12
+  place: '''Only one'': squares'
+  claim: >
+    In an ordered field with least upper bounds, x != 0 is positive iff x = z^2 for some z. So every map between two such
+    fields that is bijective and respects sums and products respects the order and fixes the rationals.
+  lean:
+    path: lean/Arche/Developments/SixPromises/Claim12.lean
+    declaration: Arche.Developments.SixPromises.Claim12.certificate
+    scope: All parts of the claim, for all ordered fields with least upper bounds. The root of a positive element is constructed
+      as a least upper bound, and the map respects the order by the argument of the text.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m13
+  place: Problem 'Who sees the sea?'
+  claim: >
+    Every sequence in a linear order has a subsequence x_(n_1) >= x_(n_2) >= ... or a subsequence x_(n_1) <= x_(n_2) <=
+    ... By this alone Rise implies Select, in every ordered field.
+  lean:
+    path: lean/Arche/Developments/SixPromises/Claim13.lean
+    declaration: Arche.Developments.SixPromises.Claim13.certificate
+    scope: 'All parts of the claim, by the argument of the text: the first for every linear order, the second for every
+      ordered field, with Rise and Select as in the table of the text.'
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m14
+  place: Problem 'The wet points'
+  claim: >
+    With the U_n of the text: the points of [0,1] outside all U_n contain no interval of positive length, and they are not
+    countable.
+  lean:
+    path: lean/Arche/Developments/SixPromises/Claim14.lean
+    declaration: Arche.Developments.SixPromises.Claim14.certificate
+    scope: All parts of the claim, for every list of the fractions from 0 to 1, by the argument of the text. The wet points
+      contain not even an interval without its ends, and for every list of real numbers there is a wet point that is not
+      in it.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m15
+  place: Problem 'No other way to look at it'
+  claim: >
+    If f : R -> R satisfies f(x+y) = f(x)+f(y), f(xy) = f(x)f(y) and is not 0 everywhere, then f(x) = x for all x. Complex
+    conjugation is a map of C with f(x+y) = f(x)+f(y), f(xy) = f(x)f(y) that is neither 0 nor the identity.
+  lean:
+    path: lean/Arche/Developments/SixPromises/Claim15.lean
+    declaration: Arche.Developments.SixPromises.Claim15.certificate
+    scope: All parts of the claim, by the argument of the text. That the real numbers from 0 on are squares is taken from
+      Mathlib.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer

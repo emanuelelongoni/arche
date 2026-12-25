@@ -1,0 +1,82 @@
+# The mathematics that the reading states in its own prose and that no atom holds, with its certificates (R16).
+- id: m1
+  place: The opening, "Two squares on one line" and "Stretch and slide"
+  claim: 'With D((a,b),(c,d)) = ad - bc on the real plane: for v = (1,0), w = (0,1), w'' = (0,-1) the values |D(v,w)| and |D(v,w'')| are 1 and |D(v,w+w'')|
+    is 0. For v = (3,1), w = (1,2) one has w - v/3 = (0,5/3), v - (3/5)(0,5/3) = (3,0), and D(v,w) = 5 = 3 * 5/3.'
+  lean:
+    path: lean/Arche/Developments/TwoSquares/Claim1.lean
+    declaration: Arche.Developments.TwoSquares.Claim1.certificate
+    scope: All parts of the claim, for D((a,b),(c,d)) = ad - bc on pairs of real numbers. That the size of D is the area of the parallelogram is not proved
+      here.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m2
+  place: '"One area up to a factor"'
+  claim: Let V be a plane over a field with basis e_1, e_2, and let D, D' be maps V x V -> K with the rules of stretching and sliding, both not 0. Then
+    D'= c D with some c other than 0. If D(v',w') is not 0, then D'(v',w') is not 0 and D(v,w)/D(v',w') = D'(v,w)/D'(v',w'). D(v,w) = 0 if and only if v
+    and w are dependent. For v other than 0 the map w -> D(v,w) is a linear functional whose kernel is the line of v. Over the real numbers, if D(v,w) and
+    D(v,w') are both positive, then so is D(v,u) for every u on the segment from w to w'; if one is positive and the other negative, the segment meets the
+    line of v.
+  lean:
+    path: lean/Arche/Developments/TwoSquares/Claim2.lean
+    declaration: Arche.Developments.TwoSquares.Claim2.certificate
+    scope: All parts of the claim, for every field K and every vector space with a basis of two vectors. The maps D and D' are assumed to have the rules
+      of stretching (every factor in K, negative ones and 0 included) and of sliding, and nothing else. The line of v is the span of v, and the statement
+      on segments is proved over the real numbers for v other than 0.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m3
+  place: '"Which rule for more vectors?"'
+  claim: Let f be linear in each of two arguments over a field. If f(v,v) = 0 for all v, then f(w,v) = -f(v,w). If 2 is not 0 in the field, the converse
+    holds. Over the field with two elements f(x,y) = xy satisfies f(x,y) = -f(y,x) and f(1,1) = 1.
+  lean:
+    path: lean/Arche/Developments/TwoSquares/Claim3.lean
+    declaration: Arche.Developments.TwoSquares.Claim3.certificate
+    scope: All parts of the claim, for maps that are linear in each argument with values in any vector space over the field, for example in the field itself.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m4
+  place: The problem "A triangle on squared paper"
+  claim: For points P, Q, R of the real plane D(Q-P, R-P) = D(P,Q) + D(Q,R) + D(R,P), with D((a,b),(c,d)) = ad - bc. If P, Q, R have integer coordinates,
+    then D(Q-P, R-P) is an integer. No three different points with integer coordinates in the plane have equal distances from each other. In space (1,0,0),
+    (0,1,0), (0,0,1) have the distance sqrt 2 from each other.
+  lean:
+    path: lean/Arche/Developments/TwoSquares/Claim4.lean
+    declaration: Arche.Developments.TwoSquares.Claim4.certificate
+    scope: All parts of the claim, with the usual distance in the plane and in space. The three points in the plane need only be different and have equal
+      distances. That half of the size of D is the area of the triangle is not proved here.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m5
+  place: The problem "Another rule for stretching"
+  claim: 'Let K be a field and chi : K -> K with chi(ab) = chi(a)chi(b) and chi(0) = 0. The maps D : K^2 x K^2 -> K with D(v,w+cv) = D(v,w) = D(v+cw,w)
+    and D(cv,w) = chi(c)D(v,w) = D(v,cw) for all v, w, c are exactly the maps chi(ad-bc) r with r in K, and r = D(e_1,e_2) if chi is not 0. For K the real
+    numbers and chi(c) = |c| none of them with r other than 0 is linear in the second argument. The map A -> chi(det A) on square matrices respects products.'
+  lean:
+    path: lean/Arche/Developments/TwoSquares/Claim5.lean
+    declaration: Arche.Developments.TwoSquares.Claim5.certificate
+    scope: All parts of the claim, for every field K. The statement on products of matrices is proved for square matrices of every finite size, with the
+      product rule for determinants taken from Mathlib. For the absolute value it is proved that for r other than 0 the map is not linear in the second
+      argument for every v; the failure is shown at v = (1, 0).
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer

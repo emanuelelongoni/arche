@@ -35,7 +35,8 @@ for (const width of [1280, 390])
     expect(n).toBeGreaterThanOrEqual(6);
     expect((await log(page)).every((l) => l.by === "next" && l.result === "helped" && l.p! > 0 && l.p! < 1)).toBe(true);
     await expect(page.locator("[data-first] .next__title")).toHaveAttribute("href", /group-laws|grp\.foundations/);
-    await expect(page.locator(".next__all")).toHaveCount(2);
+    // All readings and the reader's answers; other proposals may stand in a third list.
+    for (const text of [/^All \d+ readings/, /^Your answers to the \d+ questions/]) await expect(page.locator(".next__all > summary", { hasText: text })).toHaveCount(1);
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(width);
     // The answers, with explanations, are there at the end and not before.
     await page.getByText("with explanations").click();
@@ -112,15 +113,20 @@ test("what was answered some time ago comes back, with a question not asked last
   await expect(back.locator("li")).toHaveCount(1);
 });
 
-test("an exercise answered in a reading is kept once, at the first try", async ({ page }) => {
+test("an exercise answered in a reading is kept once", async ({ page }) => {
   await page.goto("/read/dev.grp.homs.kernel.which-subgroups");
-  const check = page.locator("section.check").first();
-  await check.locator("input").first().click();
-  await check.getByRole("button", { name: "Check answer" }).click();
-  await check.getByRole("button", { name: "Check answer" }).click();
+  const drill = page.locator(".drill", { has: page.locator("input") }).first();
+  // The question is drawn a moment after its frame.
+  await expect(drill.locator("input").first()).toBeVisible();
+  for (const i of await drill.locator("input").all()) await i.fill("1");
+  await drill.getByRole("button", { name: "Check", exact: true }).click();
+  // The first try stands: there is nothing left to press.
+  await expect(drill.getByRole("button", { name: "Check", exact: true })).toHaveCount(0);
+  await page.reload();
   const l = await log(page);
   expect(l).toHaveLength(1);
-  expect(l[0].drill).toMatch(/^dev\.grp\.homs\.kernel\.which-subgroups\.check-/);
+  expect(l[0].drill).toMatch(/^dev\.grp\.homs\.kernel\.which-subgroups\//);
+  expect(l[0].by).toBeUndefined();
 });
 
 for (const width of [1280, 390])

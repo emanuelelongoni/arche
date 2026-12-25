@@ -1,0 +1,23 @@
+id: lin.bilinear.rank
+kind: statement
+cluster: lin-bilinear
+status: draft
+title: How many products a tensor needs
+gist: The least number of products is the rank of the matrix of coefficients.
+body: |-
+  Let $U$ and $V$ be vector spaces over a field $K$ with bases $u_1,\ldots,u_m$ and $v_1,\ldots,v_n$. Let $t=\sum_{i,j}c_{ij}\,u_i\otimes v_j$ with the matrix $C=(c_{ij})$.
+
+  (a) The least number $r$ for which $t$ is a sum of $r$ products $a\otimes b$ is the rank of $C$. It is called the *rank* of $t$. In particular the rank of $C$ is the same for all bases.
+
+  (b) Let $t=a_1\otimes b_1+\cdots+a_r\otimes b_r$. Then $r$ is the rank of $t$ if and only if $a_1,\ldots,a_r$ are independent and $b_1,\ldots,b_r$ are independent.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+requires:
+- atom: lin.multilinear.tensor-basis
+  capability: read
+  reason: Know that the products of basis vectors are a basis.
+- atom: lin.systems.rank
+  capability: read
+  reason: Know the rank of a matrix.

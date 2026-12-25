@@ -1,0 +1,70 @@
+id: ana.operators.dual-norm.proof
+kind: proof
+cluster: ana-operators
+status: draft
+title: Begin on a line and extend
+gist: On the line through a vector the right functional is obvious, and the theorem of Hahn and Banach extends it
+  to the whole space.
+body: |-
+  *The idea*
+
+  One wants a functional with $f(x)=\|x\|$ that nowhere exceeds the length. On the multiples of $x$ there is no choice. The question is whether it can be continued.
+
+  *The argument*
+
+  *Step 1.* For $x\ne0$ there is $f\in V^*$ with $\|f\|=1$ and $f(x)=\|x\|$. On the line $U=\{tx:t\in K\}$ let $g(tx)=t\|x\|$. This is linear, and $|g(tx)|=\|tx\|$. By [[ana.duality.extension]] there is a linear $f$ on $V$ with $f=g$ on $U$ and $|f(y)|\le\|y\|$ for all $y\in V$. So $\|f\|\le1$, and $|f(x)|=\|x\|$ shows $\|f\|=1$.
+
+  *Step 2.* Part (b) holds. If $\|f\|\le1$, then $|f(x)|\le\|x\|$. For $x\ne0$ the functional of Step 1 gives equality, and for $x=0$ all values are $0$. If $f(x)=f(y)$ for all $f\in V^*$, then $\|x-y\|=0$.
+
+  *Step 3.* Part (c) holds. For fixed $x$ the map $f\mapsto f(x)$ is linear on $V^*$ and bounded, since $|f(x)|\le\|x\|\|f\|$. Its norm is the least upper bound of $|f(x)|$ for $\|f\|\le1$, which is $\|x\|$ by (b). The map $J$ is linear, since $f(x+y)=f(x)+f(y)$ and $f(tx)=tf(x)$. So it preserves distances. The space $V^{**}$ is complete by [[ana.operators.space]], and the closure of $J(V)$ is a closed subset, so it is complete. The image $J(V)$ is dense in its closure. $\blacksquare$
+
+  *Remarks*
+
+  This is a third way to complete a normed space, beside Cauchy sequences and distance functions. Here a missing point is described by all its measurements.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+proves: ana.operators.dual-norm
+requires:
+- atom: ana.duality.extension
+  capability: apply
+  reason: Extend a functional from a subspace without increasing its bound.
+- atom: ana.operators.space
+  capability: apply
+  reason: The second dual is a Banach space.
+- atom: ana.near.closed
+  capability: apply
+  reason: A closed subset of a complete space is complete.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: For $x\ne0$ there is $f\in V^*$ with $\|f\|=1$ and $f(x)=\|x\|$.
+  title: A functional for one vector
+- id: s2
+  output: Part (b) holds.
+  title: The length as a maximum
+  after:
+  - s1
+- id: s3
+  output: Part (c) holds.
+  title: The second dual
+  after:
+  - s2
+hypotheses:
+- hypothesis: The scalars are $\mathbb R$ or $\mathbb C$
+  used_in:
+  - s1
+lean:
+  path: lean/Arche/Lessons/First/W5Operators/DualNorm.lean
+  declaration: Arche.Lessons.First.W5Operators.DualNorm.dual_norm
+  scope: 'All three parts over ℝ or ℂ, by the three steps of the prose: the functional t‖x‖ on the line, its extension
+    (the theorem of Hahn and Banach is taken from Mathlib), the maximum, and the map J with ‖J(x)‖ = ‖x‖. The closure
+    of J(V) in V** is shown to be a complete normed space with a linear map from V that preserves distances and
+    has a dense range. The remark at the end is not formalised.'

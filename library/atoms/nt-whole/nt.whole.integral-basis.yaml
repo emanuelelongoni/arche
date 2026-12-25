@@ -1,0 +1,28 @@
+id: nt.whole.integral-basis
+kind: statement
+cluster: nt-whole
+status: draft
+title: The whole numbers of a field have a basis
+gist: Finitely many whole numbers generate all others by integer combinations, in exactly one way each.
+body: |-
+  Let $K$ be a number field of degree $n$. There are $\omega_1,\ldots,\omega_n\in\mathcal O_K$ such that every element of $\mathcal O_K$ is $x_1\omega_1+\cdots+x_n\omega_n$ for exactly one list of integers $x_1,\ldots,x_n$. Such a list is called an *integral basis* of $K$.
+
+  All integral bases have the same discriminant. It is an integer different from $0$ and is called the *discriminant* $d_K$ of $K$.
+
+  An integral basis is also a basis of $K$ over $\mathbb Q$, because its discriminant is not $0$ [[nt.whole.trace-form]]. So $\mathcal O_K$, with addition alone, looks like the grid $\mathbb Z^n$. For $K=\mathbb Q$ the integral bases are $1$ and $-1$, and $d_{\mathbb Q}=1$. For a quadratic field $\mathbb Q(\sqrt d)$, with an integer $d\ne0,1$ that no square greater than $1$ divides, the bases in [[nt.ideals.integers]] give $d_K=d$ if $d\equiv1\pmod4$ and $d_K=4d$ otherwise. This is the number $D$ there.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+requires:
+- atom: nt.whole.trace-form
+  capability: read
+  reason: Know how the discriminant depends on the basis.
+- atom: nt.whole.number-field
+  capability: read
+  reason: Know the ring of integers of a number field.
+relations:
+- relation: same-idea-as
+  target: ring.valuations.extension
+  reason: There the ring of integral elements lies in a finitely generated module, which is a second reason for
+    the same fact.

@@ -1,0 +1,332 @@
+owner: dev.geo.affine.coordinates.nine-players
+piles:
+- name: timetable
+  title: Count pairs
+  show: 2
+  place: after the definition of an affine plane
+  note: '*Every pair once.* Do not try to write the timetable down. Count the pairs that one player forms with all the others,
+    and see how many of them one table can use up.'
+  items:
+  - id: dev.geo.affine.coordinates.nine-players/sixteen-players
+    marks: {purpose: planes-from-three-rules, capability: apply, about: [geo.coordinates.dilatation], needs: [], world: timetable,
+      load: 1, belief: The number of evenings is the number of tables.}
+    form: numbers
+    question: Sixteen people play cards. Each evening they sit at four tables for four. Any two of them are to sit at one
+      table exactly once.
+    rows:
+    - Number of evenings
+    - Number of tables, over all evenings
+    answer:
+    - 5
+    - 20
+    explanation: 'One player must meet $15$ others, and meets $3$ on each evening. So there are $5$ evenings, with $5 \cdot
+      4 = 20$ tables. The pairs agree: there are $\frac{16 \cdot 15}{2} = 120$ of them, and each table has $6$. This count
+      does not show that such a timetable exists, but it does.'
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/NinePlayers.lean
+      declaration: Arche.Drills.Items.NinePlayers.sixteen_players
+      scope: Every timetable for sixteen people, with four tables for four on each evening and every two people at one table
+        exactly once, has 5 evenings and 20 tables, which are 20 different sets of people. One player meets 15 others, 3
+        on each evening, and such a timetable exists.
+  - id: dev.geo.affine.coordinates.nine-players/is-it-a-plane
+    marks: {purpose: planes-from-three-rules, capability: recognise, about: [geo.coordinates.dilatation], needs: [remainders],
+      world: planes, load: 2, belief: Any set of points in which two points have one line is a plane.}
+    form: choice
+    many: true
+    question: Which of these are affine planes? (An *affine plane* is a set of points with certain subsets, called lines.
+      Two different points lie on exactly one line. Through every point outside a line there is exactly one line that has
+      no point in common with it. And there are three points that are not on one line.)
+    options:
+    - Four points, and as lines all sets of two points
+    - Five points $A, B, C, D, E$, and as lines all sets of two points
+    - Seven points and seven lines with three points each, where any two different lines have exactly one common point
+    - The pairs $(x, y)$ of remainders modulo $5$, and as lines the solutions of the equations $ax + by = c$ with $a, b$
+      not both $0$
+    notes:
+    - ''
+    - How many lines through $C$ miss $\{A, B\}$?
+    - Is there a parallel to a line through a point outside it?
+    - ''
+    answer:
+    - 0
+    - 3
+    explanation: With four points and all pairs as lines, the parallel to a pair through a third point is the other pair.
+      With five points and all pairs, there are two pairs through $C$ that miss $\{A, B\}$. In the seven-point plane any
+      two different lines meet, so no line has a parallel through a point outside it. And the pairs over a field with their
+      usual lines satisfy all three rules, also modulo $5$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/NinePlayers.lean
+      declaration: Arche.Drills.Items.NinePlayers.is_it_a_plane
+      scope: Any four points with all pairs as lines are an affine plane, and so are the pairs over any field with the lines
+        ax + by = c, also modulo 5. Any five points with all pairs as lines are not, and no seven points with seven lines
+        as described are. The reasons of the explanation are proved, and such a set of seven lines exists.
+- name: shifts
+  title: Shifts
+  show: 3
+  place: after the theorem that there are enough shifts
+  note: '*Two images decide.* A map that keeps the direction of every line is known from two points, and a shift even from
+    one. Before you calculate, ask how many choices are left.'
+  items:
+  - id: dev.geo.affine.coordinates.nine-players/where-does-b-go
+    marks: {purpose: shifts-from-parallels, capability: apply, about: [geo.coordinates.translations], needs: [], world: timetable,
+      load: 1, belief: The shift that takes A to E takes B to the next letter after B.}
+    form: choice
+    question: 'Nine players sit at three tables on four evenings.
+
+
+      | evening | tables |
+
+      |---|---|
+
+      | 1 | $ABC$, $DEF$, $GHI$ |
+
+      | 2 | $ADG$, $BEH$, $CFI$ |
+
+      | 3 | $AEI$, $BFG$, $CDH$ |
+
+      | 4 | $AFH$, $BDI$, $CEG$ |
+
+
+      Call tables of the same evening parallel. A *shift* is a bijection of the players that sends every table to a parallel
+      one and leaves no player in place, or all of them. A shift takes $A$ to $E$. So it takes $B$ to the corner opposite
+      to $A$ in the parallelogram with the sides $AB$ and $AE$. Who is this?'
+    options:
+    - $C$
+    - $D$
+    - $F$
+    - $G$
+    - $H$
+    notes:
+    - $E$ and $C$ do not meet on the evening of $A$ and $B$.
+    - $B$ and $D$ do not meet on the evening of $A$ and $E$.
+    - ''
+    - Look at the evening on which $A$ and $B$ meet.
+    - $B$ and $H$ do not meet on the evening of $A$ and $E$.
+    answer: 2
+    explanation: $A$ and $B$ meet on evening 1, and there $E$ sits at $DEF$. $A$ and $E$ meet on evening 3, and there $B$
+      sits at $BFG$. The two tables have $F$ in common.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/NinePlayers.lean
+      declaration: Arche.Drills.Items.NinePlayers.where_does_b_go
+      scope: The timetable is an affine plane, and tables are parallel exactly when they belong to the same evening. There
+        is a shift that takes A to E, and every such shift takes B to F, the only common player of DEF and BFG. The reasons
+        in the notes are proved. F is the corner opposite to A that the question asks for. It is also shown that D and G
+        are the fourth corners of the two other parallelograms with corners A, B and E.
+  - id: dev.geo.affine.coordinates.nine-players/two-fixed-points
+    marks: {purpose: two-images-decide, capability: apply, about: [geo.coordinates.rigid], needs: [], world: planes, load: 1,
+      belief: A map with two fixed points can still turn the plane over.}
+    form: choice
+    question: A dilatation of an affine plane leaves two different points $P$ and $Q$ where they are. Which maps can it
+      be? (An *affine plane* is a set of points with certain subsets, called lines. Two different points lie on exactly
+      one line. Through every point outside a line there is exactly one line that has no point in common with it. And there
+      are three points that are not on one line.) (A *dilatation* of an affine plane is a bijection of its points that sends
+      every line to a parallel line, and a line is also parallel to itself.)
+    options:
+    - In some plane there is such a map that moves other points of the line $PQ$.
+    - It leaves every point of the line $PQ$ where it is, but in some plane it can move points outside.
+    - It is the identity or a reflection in the line $PQ$, and both can happen.
+    - It can only be the identity.
+    notes:
+    - Take a third point outside the line and look at two lines through it.
+    - And the points outside the line?
+    - Does a reflection send every line to a parallel one?
+    - ''
+    answer: 3
+    explanation: Let $R$ be a point outside the line $PQ$. The line $PR$ goes to a parallel line through $P$, so to itself.
+      In the same way $QR$ goes to itself. The point $R$ is the only one on both lines, so it stays. A point of the line
+      $PQ$ stays by the same argument with $P$ and $R$ in place of $P$ and $Q$, or it is $P$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/NinePlayers.lean
+      declaration: Arche.Drills.Items.NinePlayers.two_fixed_points
+      scope: In every affine plane, a dilatation with two different fixed points is the identity. So in no plane does it
+        move a point, on the line PQ or outside, and it is never a map that keeps exactly the points of the line PQ, as
+        a reflection in this line would. A reflection of the real plane is shown not to be a dilatation, and the steps of
+        the explanation are proved.
+  - id: dev.geo.affine.coordinates.nine-players/count-the-maps
+    marks: {purpose: two-images-decide, capability: apply, about: [geo.coordinates.rigid, geo.coordinates.theorem], needs: [
+        remainders], world: planes, load: 2, belief: Every dilatation is a shift.}
+    form: numbers
+    question: Take the plane of all pairs $(x, y)$ of remainders modulo $5$. It has $25$ points, and its lines are the solutions
+      of the equations $ax + by = c$ with $a, b$ not both $0$. (A *dilatation* of an affine plane is a bijection of its
+      points that sends every line to a parallel line, and a line is also parallel to itself.) A *shift* is a dilatation
+      without a fixed point, or the identity.
+    rows:
+    - Number of shifts
+    - Number of dilatations
+    - How often must one do a shift, not the identity, until every point is back for the first time?
+    answer:
+    - 25
+    - 100
+    - 5
+    explanation: The dilatations are the maps $v \mapsto av + b$ with $a \neq 0$. This gives $4 \cdot 25 = 100$. For $a
+      = 1$ we have the shifts, one for each $b$. For $a \neq 1$ there is the fixed point $\frac{b}{1 - a}$. A shift by $b
+      \neq 0$, done $n$ times, is the shift by $nb$, and this is $0$ first for $n = 5$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/NinePlayers.lean
+      declaration: Arche.Drills.Items.NinePlayers.count_the_maps
+      scope: The plane of pairs modulo 5 has 25 shifts and 100 dilatations, and for every shift that is not the identity
+        all points are back for the first time after 5 times. Over every field, the dilatations are the maps v to av + b
+        with a not 0, the shifts are those with a = 1, one for each b, and for a not 1 the point b/(1 - a) is the only fixed
+        point. The lines are written as the sets p + Kv; that these are the lines ax + by = c is a separate theorem in the
+        same file, eqLines_eq.
+- name: numbers
+  title: Numbers that act
+  show: 2
+  place: after the proof that a number is known from one value
+  note: '*Ask what it does.* A number is a map of the shifts, and it must pass two tests. Try the map on a sum, and on several
+    directions.'
+  items:
+  - id: dev.geo.affine.coordinates.nine-players/which-are-numbers
+    marks: {purpose: numbers-as-maps, capability: recognise, about: [geo.coordinates.scalars], needs: [], world: arrows,
+      load: 1, belief: Any map that keeps directions is multiplication by a number.}
+    form: choice
+    many: true
+    question: A shift of the real plane is given by a pair $(x, y)$. Which of these maps respect sums and also send every
+      shift to a shift in the same or the opposite direction, or to $(0, 0)$?
+    options:
+    - $(x, y) \mapsto (2x, y)$
+    - $(x, y) \mapsto (-3x, -3y)$
+    - $(x, y) \mapsto (-y, x)$
+    - $(x, y) \mapsto (0, 0)$
+    - $(x, y) \mapsto \left(x\sqrt{x^2 + y^2},\ y\sqrt{x^2 + y^2}\right)$
+    notes:
+    - Try $(1, 1)$.
+    - ''
+    - Try $(1, 0)$.
+    - ''
+    - Try $(1, 0)$ and twice $(1, 0)$.
+    answer:
+    - 1
+    - 3
+    explanation: 'The first map respects sums, but sends $(1, 1)$ to $(2, 1)$. The third is a quarter turn and changes every
+      direction. The last keeps all directions, but it does not respect sums: it sends $(1, 0)$ to $(1, 0)$, and $(2, 0)$
+      to $(4, 0)$. The two others multiply by $-3$ and by $0$.'
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/NinePlayers.lean
+      declaration: Arche.Drills.Items.NinePlayers.which_are_numbers
+      scope: Exactly the second and the fourth map pass both tests, and they multiply by -3 and by 0. The first and the
+        third respect sums, but send (1, 1) and every shift except (0, 0), respectively, to something that is not a multiple.
+        The last keeps all directions and does not respect sums.
+  - id: dev.geo.affine.coordinates.nine-players/one-value
+    marks: {purpose: numbers-as-maps, capability: apply, about: [geo.coordinates.scalars], needs: [remainders], world: planes,
+      load: 1, belief: One value of the map says nothing about other directions.}
+    form: numbers
+    question: Let $\alpha$ be a map of the pairs $(x, y)$ of remainders modulo $5$ into themselves. It respects sums, and
+      it sends every pair to a multiple of itself. Suppose that $\alpha(1, 2) = (3, 1)$. Give $\alpha(2, 1)$ with numbers
+      from $0$ to $4$.
+    rows:
+    - First coordinate of $\alpha(2, 1)$
+    - Second coordinate of $\alpha(2, 1)$
+    answer:
+    - 1
+    - 3
+    explanation: $(3, 1) = 3 \cdot (1, 2)$, for $3 \cdot 2 = 6 = 1$. One value decides, so $\alpha$ multiplies every pair
+      by $3$. And $3 \cdot (2, 1) = (6, 3) = (1, 3)$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/NinePlayers.lean
+      declaration: Arche.Drills.Items.NinePlayers.one_value
+      scope: Every map of the pairs modulo 5 with the three given properties multiplies every pair by 3, so it sends (2,
+        1) to (1, 3), and there is such a map.
+- name: pictures
+  title: Pictures and rules
+  show: 3
+  place: after the dictionary
+  note: '*Translate before you decide.* Each figure stands for a rule of calculation, and a number of points stands for
+    a number of numbers. Ask which side of the dictionary makes the question easy.'
+  items:
+  - id: dev.geo.affine.coordinates.nine-players/what-follows
+    marks: {purpose: rules-in-pictures, capability: recognise, about: [geo.coordinates.finite], needs: [], world: planes,
+      load: 2, belief: Coordinates always come from a field.}
+    form: choice
+    many: true
+    question: 'Let $K$ be a division ring. (It obeys the rules of a field, except perhaps $ab = ba$.) Take the plane of
+      all pairs $(x, y)$ over $K$, with the sets $p + Kv$, $v \neq 0$, as lines. We say that *the figure of Pappus closes*
+      if the following holds for all points $A, B, C$ on one line through a point $O$ and $A'', B'', C''$ on another, all
+      different from $O$: if $AB'' \parallel BA''$ and $BC'' \parallel CB''$, then $AC'' \parallel CA''$. In which cases
+      can one be sure that $K$ is a field?'
+    options:
+    - The figure of Pappus closes.
+    - The plane has infinitely many points.
+    - The plane has finitely many points.
+    - In $K$ we have $1 + 1 \neq 0$.
+    notes:
+    - ''
+    - The quaternions are infinite.
+    - ''
+    - Is $1 + 1 = 0$ in the quaternions?
+    answer:
+    - 0
+    - 2
+    explanation: The figure of Pappus closes exactly when $ab = ba$ for all $a, b$ in $K$. A finite division ring is a field,
+      by a theorem of Wedderburn. If $1 + 1 \neq 0$, or if the plane is infinite, $K$ can be the ring of the quaternions,
+      in which $ij = -ji$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/NinePlayers.lean
+      declaration: Arche.Drills.Items.NinePlayers.what_follows
+      scope: The figure of Pappus in the plane of the pairs over a division ring K closes for all choices of its points
+        exactly when ab = ba in K, and K is a field if this plane is finite. Both are proved for every affine plane with
+        both figures of Desargues whose points are named by the pairs over K, and the plane of the question is the case
+        where every pair is its own name. The plane over the quaternions has infinitely many points, and there 1 + 1 is
+        not 0, ij = -ji, and the figure of Pappus does not always close.
+  - id: dev.geo.affine.coordinates.nine-players/how-many-points
+    marks: {purpose: rules-in-pictures, capability: apply, about: [geo.coordinates.finite], needs: [], world: planes, load: 1,
+      belief: Every square number is possible.}
+    form: choice
+    many: true
+    question: Take a finite field and all pairs $(x, y)$ of its elements. These are the points of a finite plane. Which
+      of these can be the number of its points?
+    options:
+    - $16$
+    - $36$
+    - $49$
+    - $100$
+    - $81$
+    - $27$
+    notes:
+    - ''
+    - Is there a field with $6$ elements?
+    - ''
+    - Is there a field with $10$ elements?
+    - ''
+    - How many pairs are there over a field with $q$ elements?
+    answer:
+    - 0
+    - 2
+    - 4
+    explanation: A finite field has $q$ elements, where $q$ is a power of a prime, and there is one for every such $q$.
+      So the numbers are $q^2$. Here $16 = 4^2$, $49 = 7^2$ and $81 = 9^2$. But $36 = 6^2$ and $100 = 10^2$, and $6$ and
+      $10$ are not powers of a prime. And $27$ is not a square.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/NinePlayers.lean
+      declaration: Arche.Drills.Items.NinePlayers.how_many_points
+      scope: The numbers of pairs over a finite field are exactly the squares of the powers of primes. So 16, 49 and 81
+        occur, and 36, 100 and 27 do not. A field with q elements exists exactly when q is a power of a prime. It is also
+        shown that these are the numbers of points of the finite affine planes in which both figures of Desargues always
+        close.
+  - id: dev.geo.affine.coordinates.nine-players/four-by-four
+    marks: {purpose: planes-from-three-rules, capability: apply, about: [geo.coordinates.theorem], needs: [remainders],
+      world: timetable, load: 2, belief: Any way of calculating with four numbers gives a plane.}
+    form: yesno
+    question: Sixteen players are named by the pairs $(x, y)$ of remainders modulo $4$. On the evening $m$, for $m = 0,
+      1, 2, 3$, the tables are the sets $y = mx + b$. On a fifth evening they are $x = c$. Does every pair of players meet
+      exactly once?
+    answer: false
+    explanation: The players $(0, 0)$ and $(2, 0)$ meet on the evening $0$, and also on the evening $2$, because $2 \cdot
+      2 = 0$ modulo $4$. Others do not meet at all, such as $(0, 0)$ and $(2, 1)$, for $2m$ is never $1$ modulo $4$. One
+      must be able to divide, and with the remainders modulo $4$ one cannot divide by $2$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/NinePlayers.lean
+      declaration: Arche.Drills.Items.NinePlayers.four_by_four
+      scope: Modulo 4 the players (0, 0) and (2, 0) meet on the evenings 0 and 2, and (0, 0) and (2, 1) never meet, so the
+        answer is no. For every commutative ring in place of the remainders, any two players meet exactly once if and only
+        if one can divide by every number except 0.

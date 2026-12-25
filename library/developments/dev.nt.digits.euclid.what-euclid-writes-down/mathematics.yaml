@@ -1,0 +1,125 @@
+# The mathematics that the reading states in its own prose and that no atom holds, with its certificates (R16).
+- id: m1
+  place: The opening, "From the numbers back to the shape" and the pause on A5
+  claim: The quotients of the algorithm of Euclid are 1, 2, 2, 2, 2, 2 for 297 and 210 (last divisor 3), 2, 3, 7 for 1071 and 462 and also for 51 and 22,
+    and 1, 2, 2, 1, 1, 2, 2 for 210 and 148. 297/210 = 99/70 = [1;2,2,2,2,2], 1071/462 = 51/22 = [2;3,7], 210/148 = [1;2,2,1,1,2,2]. If a sheet with sides
+    a > b > 0 has the ratio a/b = sqrt 2, then the ratio b/(a/2) is sqrt 2 too.
+  lean:
+    path: lean/Arche/Developments/EuclidWritesDown/Claim1.lean
+    declaration: Arche.Developments.EuclidWritesDown.Claim1.certificate
+    scope: The lists of quotients are calculated by Euclid's algorithm for 297 and 210 (with the last divisor 3), for 1071 and 462, for 51 and 22, and for
+      210 and 148, and the three continued fractions have the values of the claim. For all real numbers a > b > 0 with a/b = sqrt 2 one has b/(a/2) = sqrt
+      2. Nothing of the claim is left out.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m2
+  place: '"This also answers the question about the shape"'
+  claim: For positive integers a, b, c, d the lists of quotients in the algorithm of Euclid for a, b and for c, d are equal if and only if a/b = c/d.
+  lean:
+    path: lean/Arche/Developments/EuclidWritesDown/Claim2.lean
+    declaration: Arche.Developments.EuclidWritesDown.Claim2.certificate
+    scope: For all integers a, b, c, d that are at least 1, the lists of quotients in Euclid's algorithm for a, b and for c, d are equal if and only if
+      a/b = c/d. Nothing of the claim is left out.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m3
+  place: '"Beginning at the front"'
+  claim: For x = u/v with u, v not 0 and a number a one has a + 1/x = (a u + v)/u, and the matrix (a 1; 1 0) sends the column (u, v) to (a u + v, u). (2
+    1; 1 0)(3 1; 1 0) = (7 2; 3 1) and (7 2; 3 1)(7 1; 1 0) = (51 7; 22 3). With p and q as in the box, for the digits 1,2,2,2,2,2 the values of p are 1,1,3,7,17,41,99
+    and of q 0,1,2,5,12,29,70.
+  lean:
+    path: lean/Arche/Developments/EuclidWritesDown/Claim3.lean
+    declaration: Arche.Developments.EuclidWritesDown.Claim3.certificate
+    scope: For x = u/v with u and v not 0, a + 1/x = (a u + v)/u, and the matrix (a 1; 1 0) sends the column (u, v) to (a u + v, u); both are proved in
+      every field. The two products of matrices are calculated, and the rules of the box give the table of p and q for the digits 1, 2, 2, 2, 2, 2. Nothing
+      of the claim is left out.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m4
+  place: '"The last but one"'
+  claim: 462*7 - 1071*3 = 21 and 1071*19 - 462*44 = 21. [2;3,6] = 44/19, [2;3,6,1] = 51/22, 51*3 - 22*7 = -1, 51*19 - 22*44 = 1.
+  lean:
+    path: lean/Arche/Developments/EuclidWritesDown/Claim4.lean
+    declaration: Arche.Developments.EuclidWritesDown.Claim4.certificate
+    scope: The two combinations of 1071 and 462 that give 21, the values [2;3,6] = 44/19 and [2;3,6,1] = 51/22, and the two equations with -1 and 1 are
+      calculated. Nothing of the claim is left out.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m5
+  place: '"Backwards"'
+  claim: For integers a_0, ..., a_n the numerators p_n that belong to a_0, ..., a_n and to a_n, ..., a_0 are equal (p defined by the recursion of the box,
+    digits any integers, also 0 or negative), and the q_n that belongs to the reversed digits is p_{n-1} of the original ones (n >= 0). [7;3,2] = 51/7,
+    [1;2,4] = 13/9, [4;2,1] = 13/3. For three digits a, b, c the numerator is abc + a + c.
+  lean:
+    path: lean/Arche/Developments/EuclidWritesDown/Claim5.lean
+    declaration: Arche.Developments.EuclidWritesDown.Claim5.certificate
+    scope: For every n >= 0 and all integers as digits, also 0 and negative ones, the numerators p_n of the digits and of the reversed digits are equal,
+      and the q_n of the reversed digits is the p_{n-1} of the original ones. The three examples are calculated, and p_2 = abc + a + c for all integers
+      a, b, c. Nothing of the claim is left out.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m6
+  place: The second reason, a count
+  claim: Let a_0, ..., a_n be integers >= 1. The number of ways to cover a strip of the cells 0, ..., n by squares (one cell) and dominoes (two neighbouring
+    cells), where a square on the cell k has one of a_k colours and a domino one colour, is p_n.
+  lean:
+    path: lean/Arche/Developments/EuclidWritesDown/Claim6.lean
+    declaration: Arche.Developments.EuclidWritesDown.Claim6.certificate
+    scope: A covering is a finite set of squares with colours and dominoes that stay inside the strip of the cells 0, ..., n, such that every cell lies
+      under exactly one piece. For all digits that are at least 1 the number of coverings is p_n, for every n >= 0. Nothing of the claim is left out.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m7
+  place: The problem "A mirror in the middle"
+  claim: Let a_0, ..., a_n be integers >= 1 with a_k = a_{n-k} for all k and n + 1 even, and p/q = [a_0; ..., a_n] in lowest terms with q > 0. Then p divides
+    q^2 + 1, and p is a sum of two squares of positive integers. [2;1,1,2] = 13/5, 13 divides 5^2 + 1 and 13 = 3^2 + 2^2.
+  lean:
+    path: lean/Arche/Developments/EuclidWritesDown/Claim7.lean
+    declaration: Arche.Developments.EuclidWritesDown.Claim7.certificate
+    scope: For every even number of digits that are at least 1 and read the same from both ends, and for p/q in lowest terms with q > 0 equal to the continued
+      fraction, p divides q^2 + 1 and p = r^2 + s^2 with integers r, s >= 1. The example 13/5 is calculated. Nothing of the claim is left out.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m8
+  place: The problem "The smallest rectangle with squares of many sizes"
+  claim: Let a > b >= 1 be integers and let the algorithm of Euclid for a, b need N divisions. Then b >= F_{N+1} and a >= F_{N+2} (Fibonacci numbers, F_1
+    = F_2 = 1). For N >= 1 the pair a = F_{N+2}, b = F_{N+1} satisfies a > b >= 1 and needs exactly N divisions.
+  lean:
+    path: lean/Arche/Developments/EuclidWritesDown/Claim8.lean
+    declaration: Arche.Developments.EuclidWritesDown.Claim8.certificate
+    scope: If Euclid's algorithm for integers a > b >= 1 needs N divisions, then b >= F_{N+1} and a >= F_{N+2}. For every N >= 1 the pair F_{N+2}, F_{N+1}
+      satisfies a > b >= 1 and needs exactly N divisions. Nothing of the claim is left out.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer

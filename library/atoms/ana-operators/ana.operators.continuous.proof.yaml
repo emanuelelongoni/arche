@@ -1,0 +1,65 @@
+id: ana.operators.continuous.proof
+kind: proof
+cluster: ana-operators
+status: draft
+title: One small ball decides everything
+gist: Linearity carries what happens in one small ball around zero to all vectors by scaling, and to all points
+  by shifting.
+body: |-
+  *The idea*
+
+  A linear map cannot behave well near $0$ and badly elsewhere. Every vector is a multiple of a short one, and the difference of two values is the value at the difference.
+
+  *The argument*
+
+  *Step 1.* If $T$ is continuous at $0$, it is bounded. For $\varepsilon=1$ there is $\delta>0$ with $\|Tx\|<1$ for all $x$ with $\|x\|<\delta$. For $x\ne0$ the vector $\frac\delta{2\|x\|}x$ has the length $\frac\delta2$. So $\frac\delta{2\|x\|}\|Tx\|<1$, that is $\|Tx\|\le\frac2\delta\|x\|$.
+
+  *Step 2.* If $T$ is bounded, it is a Lipschitz map with the constant $\|T\|$, and no smaller constant serves. We have $\|Tx-Tx'\|=\|T(x-x')\|\le\|T\|\|x-x'\|$. If $L$ is a Lipschitz constant, take $x'=0$ to get $\|Tx\|\le L\|x\|$ for all $x$, so $\|T\|\le L$.
+
+  *Step 3.* The four statements are equivalent. A Lipschitz map is continuous by [[ana.near.sequences]], and a continuous map is continuous at $0$. The first two steps lead back. $\blacksquare$
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+proves: ana.operators.continuous
+requires:
+- atom: ana.operators.bounded
+  capability: apply
+  reason: Scale a vector to a prescribed length.
+- atom: ana.near.sequences
+  capability: apply
+  reason: Lipschitz maps are continuous.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: If $T$ is continuous at $0$, it is bounded.
+  title: Continuous at zero implies bounded
+- id: s2
+  output: If $T$ is bounded, it is a Lipschitz map with the constant $\|T\|$, and no smaller constant serves.
+  title: Bounded implies Lipschitz
+- id: s3
+  output: The four statements are equivalent.
+  title: The circle closes
+  after:
+  - s1
+  - s2
+hypotheses:
+- hypothesis: $T$ is linear
+  used_in:
+  - s1
+  - s2
+- hypothesis: $T$ is continuous at $0$, in the first direction
+  used_in:
+  - s1
+lean:
+  path: lean/Arche/Lessons/First/W5Operators/Continuous.lean
+  declaration: Arche.Lessons.First.W5Operators.Continuous.continuous_iff_bounded
+  scope: 'Continuous, continuous at 0, bounded and Lipschitz are equivalent for a linear map between normed spaces
+    over ℝ or ℂ, and for a bounded map the supremum of ‖Tx‖ over the unit ball is the least Lipschitz constant.
+    The three steps are those of the prose: ε = 1 and the scaling to the length δ/2, the Lipschitz bound with x''
+    = 0, and the certified ana.near.sequences for the way back to continuity. The norm is defined as the supremum,
+    shown to be the least bound, and shown separately to agree with Mathlib''s norm.'

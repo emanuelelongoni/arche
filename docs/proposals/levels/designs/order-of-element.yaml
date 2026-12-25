@@ -43,6 +43,7 @@ readings:
       grp.foundations.powers-of-a-power-gcd: Part of the statement on the powers of a power.
     leads:
       cyclic/integers: The integers $k$ with $g^k = e$ are the multiples of one number. That is a fact about the integers.
+      division/what-powers-do: Now multiply remainders instead of adding them. Some have no inverse, and no power of such a remainder with a positive exponent is $1$. For the others one can name an exponent at which they return.
 
   - id: divides
     question: Why does the order of an element divide the order of a finite group?
@@ -107,6 +108,7 @@ readings:
       grp.foundations.lcm-order-exists: The existence alone, without the recipe.
     leads:
       direct/cyclic: Two commuting elements of coprime orders give one element that generates both.
+      division/why-one-factorisation: Once the primes are fixed, the least common multiple takes the larger of two exponents and the greatest common divisor the smaller. This shows where an element of the full order is to be found.
 
   - id: pieces
     question: How is an element made from pieces of prime power order?
@@ -136,6 +138,7 @@ readings:
       grp.foundations.coprime-factorisation-exists-unique: The theorem for two factors in short form.
     leads:
       sylow/all-normal: When can a whole finite group be split like this, one prime at a time?
+      split-ring/idempotent: Let $g$ have order $mn$, with $m, n > 1$ coprime. One piece is $g^k$ with $k$ equal to $1$ modulo $m$ and to $0$ modulo $n$. In the ring of remainders modulo $mn$ this $k$ is its own square, and such an element cuts the whole ring in two.
 
   - id: pairs
     question: Why do elements of order two decide a parity?
@@ -172,6 +175,7 @@ readings:
       grp.foundations.involution-forces-even-order: The easy direction.
     leads:
       fixed-points/cauchy: For a prime $p$ in place of two, pairs become rings of $p$ elements that are turned.
+      division/what-powers-do: Here the invertible remainders modulo a prime were multiplied together. There each of them is first multiplied by one fixed invertible remainder. The product runs over the same elements, and this gives an exponent at which every power returns to $1$.
 
   - id: small-exponents
     question: Which rules for powers make a group abelian?
@@ -205,6 +209,7 @@ readings:
       examples: [grp.foundations.eg-power-laws-in-s3]
     leads:
       direct/from-inside: A finite group of exponent two is a product of groups of order two.
+      adding-scaling/laws-and-examples: A group in which every element is its own inverse can be scaled by $0$ and $1$. So it is a vector space over the field with two elements, and a finite one has $2^k$ elements because it has a basis.
     note: >-
       Give the group with $27$ elements as triples modulo three, with $(x,y,z)(x',y',z') = (x+x',\, y+y',\,
       z+z'+xy')$. No matrices are needed.

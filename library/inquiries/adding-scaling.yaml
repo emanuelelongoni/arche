@@ -1,0 +1,65 @@
+# What the reader works on alone at the end of the inquiry. The format is in README.md.
+- id: lamps
+  title: Every lamp has a button
+  question: |-
+    Some lamps are joined by wires, in any way you like. Each lamp has a button. The button switches the lamp itself and every lamp that is joined to it by a wire: what was dark is lit, and what was lit goes dark. At first all lamps are dark.
+
+    1. Take $2$, $3$, $4$ and $5$ lamps in a row, each joined to its neighbours. Which patterns of light can be reached? When do two different sets of buttons give the same pattern?
+    2. Say both questions in the words of a linear map over the field with two elements. If you know which sets of buttons change nothing, what do you know about all the others?
+    3. For which lengths of the row can every pattern be reached? Find a rule, and prove it.
+    4. Try other networks: a ring, a star, a square of $3 \times 3$ lamps, a network in which any two lamps are joined. Keep a table. Which changes of the network can you follow with your eyes, without calculating again?
+    5. In which networks can all lamps be lit at once? Make a conjecture and test it on the worst cases of your table. Go as far as you can.
+  good:
+    - "The space, the map, its kernel and its image are named, and the two questions of the first part are answered by two of them."
+    - "The rule for the row comes with a proof, and not only with a list of cases."
+    - "The conjecture is so precise that one network could refute it."
+    - "It says what was tried and did not work."
+  note: |-
+    For the first part: with $3$ and with $4$ lamps in a row every pattern can be reached, with $2$ and with $5$ not every one.
+
+    The last question has a history. Klaus Sutner answered it in 1989 for every network. We quote this and do not prove it. The article is called *Linear cellular automata and the Garden-of-Eden*, and it is better read after your own attempt.
+  why: |-
+    *A question about pictures becomes one about two subspaces.* Nothing in the rules speaks of adding. You have to see that pressing two buttons is a sum.
+- id: up-to
+  title: Up to what?
+  question: |-
+    Many answers in mathematics are given "up to something". Here are six.
+
+    - A function on the whole line whose derivative is known, up to a constant.
+    - The heights of the summits of a country, up to the level from which one counts.
+    - A polynomial whose values at $0$, $1$ and $2$ are known, up to a multiple of $x(x - 1)(x - 2)$ by any polynomial.
+    - An angle, up to full turns.
+    - A triangle in the plane, up to moving, turning and reflecting it.
+    - A sequence for which all the numbers $a_{n+1} - 2a_n$ are known, up to a multiple of $1, 2, 4, 8, \dots$ by a number.
+
+    1. For each, say what the objects are, and when two of them count as one. Is this a vector space with a subspace made zero? If it is, name the space, the subspace, and a linear map that has this subspace as its kernel. If it is not, say what fails.
+    2. For those that are: give one question that makes sense although the answer is only known up to something, and one that does not.
+    3. Find two more answers "up to something" that you have met, at least one of them outside algebra, and treat them in the same way.
+    4. Somebody decides for a vector space $V$ which vectors count as one, by some equivalence relation. What must hold so that the classes can be added and scaled, by adding and scaling vectors chosen in them? Find a condition, and describe all relations that satisfy it.
+  good:
+    - "It separates what cannot be added from what can be added and not scaled."
+    - "Where there is a linear map, it is shown that its kernel is exactly the subspace, and not only that the subspace is sent to zero."
+    - "The questions in the second part are real ones, which somebody might ask."
+    - "The fourth part ends with a statement and a proof."
+  note: |-
+    Two of the six are not quotients of a vector space by a subspace. For the fourth part: on the line of real numbers your condition must allow exactly two relations.
+  why: |-
+    *Three words that hide a construction.* "Up to" is used in every part of mathematics, mostly without saying what the things are that one then has in one's hands.
+- id: magic
+  title: Magic squares as a space
+  question: |-
+    Write a number in each cell of a square of $3 \times 3$ cells. The square is *magic* if the three rows, the three columns and the two diagonals all have the same sum. Any real numbers are allowed, also equal ones.
+
+    1. Magic squares can be added and scaled, cell by cell. Do they form a vector space? What about those with the sum $15$? How do these lie with respect to those with the sum $0$?
+    2. Find a few magic squares from which all others can be reached, and show that you need every one of them.
+    3. How many magic squares contain each of the numbers $1, 2, \dots, 9$ once? Do not try all possibilities. Use your second part to leave only a few cases.
+    4. Now change the rules, and go on with what interests you most: squares of $4 \times 4$ cells; no condition on the diagonals; another shape than a square; or numbers from a field with $2$ or $3$ elements. What stays, and what breaks?
+  good:
+    - "The sum of a square is treated as a linear map, and its kernel is used."
+    - "It is proved that all squares are reached, and not only that many are."
+    - "The count in the third part has an argument that a reader can check without a computer."
+    - "In the last part a claim is made that was not clear at the beginning."
+  note: |-
+    For the second part: you need three squares. For the third part: there are $8$.
+  why: |-
+    *Counting with the help of a space.* The third part speaks of nine whole numbers and of no vector. It becomes short when all magic squares are known at once, the ugly ones too.

@@ -1,0 +1,69 @@
+id: ana.linearise.first-properties.proof
+kind: proof
+cluster: ana-linearise
+status: draft
+title: Look along a line
+gist: On a line through the point the error disappears in the limit, and only the linear map is left.
+body: |-
+  *The idea*
+
+  A linear map has $A(tv)=tAv$. So its value at a vector $v$ of any length is decided by arbitrarily short vectors, and there $f$ decides it.
+
+  *The argument*
+
+  *Step 1.* If $A$ has the property in the definition, then $Av$ is the limit in (c) for each $v$. For $v=0$ this is clear. Let $v\ne0$ and $\varepsilon>0$, with $\delta$ as in the definition. For $0<|t|\|v\|<\delta$ and $a+tv\in U$ the property with $h=tv$, divided by $|t|$, gives $\bigl\|\frac{f(a+tv)-f(a)}t-Av\bigr\|\le\varepsilon\|v\|$.
+
+  *Step 2.* Parts (a), (b) and (c) hold. The limit in Step 1 does not mention $A$, so $A$ is unique. For $\varepsilon=1$ and small $h$ we get $\|f(a+h)-f(a)\|\le(\|A\|+1)\|h\|$, which tends to $0$ with $h$.
+
+  *Step 3.* Part (d) holds. Let $c\|x\|\le\|x\|'\le C\|x\|$ on $V$ and on $W$, with $0<c\le C$. Then the same maps are bounded and the same sets are open. If $\|r(h)\|\le\varepsilon\|h\|$, then $\|r(h)\|'\le C\varepsilon\|h\|\le\frac Cc\varepsilon\|h\|'$. As $\varepsilon$ is arbitrary, the property holds for the new norms with the same $A$. In finite dimension all norms are equivalent by [[ana.near.finite-dimension]].
+
+  *Step 4.* Part (e) holds. For a bounded linear $T$ we have $T(a+h)-Ta-Th=0$, and for a constant map $0-0=0$. For a sum the errors add up, and for a multiple the error is multiplied. $\blacksquare$
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+proves: ana.linearise.first-properties
+requires:
+- atom: ana.linearise.derivative
+  capability: apply
+  reason: Insert a small multiple of a fixed vector.
+- atom: ana.near.same-limits
+  capability: read
+  reason: Equivalent norms have the same convergent sequences.
+- atom: ana.near.finite-dimension
+  capability: apply
+  reason: In finite dimension all norms are equivalent.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: If $A$ has the property in the definition, then $Av$ is the limit in (c) for each $v$.
+  title: Along a line
+- id: s2
+  output: Parts (a), (b) and (c) hold.
+  title: Uniqueness and continuity
+  after:
+  - s1
+- id: s3
+  output: Part (d) holds.
+  title: Equivalent norms
+- id: s4
+  output: Part (e) holds.
+  title: Linear maps and sums
+hypotheses:
+- hypothesis: $f$ is differentiable at $a$
+  used_in:
+  - s1
+  - s2
+  - s3
+lean:
+  path: lean/Arche/Lessons/First/W5Linearise/Basic.lean
+  declaration: Arche.Lessons.First.W5Linearise.Basic.first_properties
+  scope: All five parts from the definition in ε and δ, by the four steps of the prose; the definition is also shown
+    equivalent to Mathlib's HasFDerivAt, which the proofs do not use. A map U → W is a map on V of which only the
+    values on U matter. In (d) the new norms are functions with the laws of a norm, equivalent to the old ones (the
+    constants for V and W may differ) or arbitrary in finite dimension, and openness, boundedness and the derivative
+    are written out for them.

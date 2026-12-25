@@ -27,7 +27,7 @@ A thing is made by imposing equations, and one map is forced through which every
 3. [When an equation is imposed on a ring, which universal solution does it have, and what survives of the old ring?](rings.md#kill) (Rings). An ideal is what may be set equal to zero in a ring, and more dies than was asked.
 4. [What does a list of relations know about its group?](groups.md#presentations) (Groups). A group is made by relations alone, and it is hard to know what is left.
 5. [What does it cost to give a polynomial a root?](fields.md#adjoin) (Fields). A root is made by setting its polynomial equal to zero.
-6. [What is a glued space, and what are the continuous maps out of it?](topology.md#gluing-spaces) (Topology). Points are set equal, and the open sets are forced.
+6. [How is a new space made from old ones?](topology.md#gluing-spaces) (Topology). Points are set equal, and the open sets are forced.
 7. [How is something made by setting things equal?](categories.md#gluing-cats) (Category theory). The pattern itself, with the coequaliser as its one form.
 8. [What is gained by treating every ring as a space of functions?](geometry.md#schemes) (Geometry). The equation and its solutions become one object.
 9. [Which objects become the same over a larger field?](fields.md#descent) (Fields). The pieces and the gluing rule are given, and the whole is recovered.
@@ -241,7 +241,7 @@ A turn asks one question of everything. The atlas is then read from another root
 
 ### By what is chosen
 
-*Which choice was made, and what would another have changed?* From [What does a choice of representatives leave behind when it is not a homomorphism?](groups.md#cocycle) through [What does a choice of basis let one say, and what does it hide?](linear.md#basis), [When does a subgroup map isomorphically onto the quotient?](groups.md#complements), [Why does a universal property leave nothing to choose?](categories.md#uniqueness), [What does it cost to choose?](logic.md#choice), [What is a glued space, and what are the continuous maps out of it?](topology.md#gluing-spaces), [In how many ways can two modules be stuck together?](algebra.md#extensions-modules), [What is a force, if it is a way of comparing directions?](physics.md#gauge).
+*Which choice was made, and what would another have changed?* From [What does a choice of representatives leave behind when it is not a homomorphism?](groups.md#cocycle) through [What does a choice of basis let one say, and what does it hide?](linear.md#basis), [When does a subgroup map isomorphically onto the quotient?](groups.md#complements), [Why does a universal property leave nothing to choose?](categories.md#uniqueness), [What does it cost to choose?](logic.md#choice), [How is a new space made from old ones?](topology.md#gluing-spaces), [In how many ways can two modules be stuck together?](algebra.md#extensions-modules), [What is a force, if it is a way of comparing directions?](physics.md#gauge).
 
 ### By what is averaged
 

@@ -1,0 +1,23 @@
+id: ana.exchange.double-sum
+kind: statement
+cluster: ana-exchange
+status: draft
+title: Adding a table by rows or by columns
+gist: If all finite parts of a table have bounded total length, then rows first, columns first and every other order
+  give the same sum.
+body: |-
+  Let $V$ be a Banach space, and let $a_{jk}\in V$ for $j,k\ge1$. Suppose that there is a number $M$ with $\sum_{(j,k)\in F}\|a_{jk}\|\le M$ for every finite set $F$ of pairs. Then the following series converge absolutely, and all have the same sum.
+
+  (a) $\sum_{i\ge1}a_{\sigma(i)}$ for every bijection $\sigma$ from the positive integers to the set of all pairs $(j,k)$.
+
+  (b) $\sum_{j\ge1}\Bigl(\sum_{k\ge1}a_{jk}\Bigr)$, where all inner series converge absolutely.
+
+  (c) $\sum_{k\ge1}\Bigl(\sum_{j\ge1}a_{jk}\Bigr)$, where all inner series converge absolutely.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+requires:
+- atom: ana.near.absolute-series
+  capability: read
+  reason: Absolutely convergent series in a Banach space.

@@ -2,6 +2,8 @@ id: top.limits.quoted-subspace
 kind: statement
 cluster: top-limits
 status: draft
+title: Maps into a part
+gist: A map into a subspace is continuous exactly if it is continuous as a map into the whole space.
 body: |-
   A function from W to a subspace is continuous exactly when its composite with
   the inclusion into the ambient space is continuous.
@@ -14,6 +16,9 @@ requires:
 - atom: top.limits.continuity
   capability: read
   reason: Distinguish a map from the result of composing it with the specified structure map.
+- atom: top.built.subspace-map
+  capability: apply
+  reason: This is part (b) there.
 annotations:
   quoted:
   - Assumed here. See pinned Mathlib declarations continuous_induced_rng, continuous_subtypeVal.

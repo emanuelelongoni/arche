@@ -1,0 +1,40 @@
+id: top.built.false-closed-patching.witness
+kind: witness
+cluster: top-built
+status: draft
+title: Cut the line into points
+gist: On a single point every function is continuous.
+body: |-
+  The real line is the union of the sets $\{x\}$ with $x\in\mathbb R$, and each of them is closed. The restriction of any function to a set with one point is continuous. But the function $f:\mathbb R\to\mathbb R$ with $f(x)=0$ for $x<0$ and $f(x)=1$ for $x\ge0$ is not continuous, since $f^{-1}\bigl((\frac12,2)\bigr)=[0,\infty)$ is not open.
+
+  *Where the argument breaks*
+
+  The inverse image of a closed set is a union of closed sets, one for each piece. A union of infinitely many closed sets need not be closed. Here $f^{-1}(\{0\})=(-\infty,0)$ is the union of the closed sets $\{x\}$ with $x<0$. It is not closed, because its complement $[0,\infty)$ is not open.
+
+  *What is true*
+
+  The claim holds for finitely many closed pieces, and for any number of open pieces, by [[top.built.patching]].
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+refutes: top.built.false-closed-patching
+requires:
+- atom: top.built.false-closed-patching
+  capability: read
+  reason: Find closed pieces on which nothing can go wrong.
+- atom: top.built.patching
+  capability: state
+  reason: Know what holds for finitely many closed pieces.
+parts:
+- id: where-the-argument-breaks
+  title: Where the argument breaks
+- id: what-is-true
+  title: What is true
+lean:
+  path: lean/Arche/Lessons/First/W4Topology/Patching.lean
+  declaration: Arche.Lessons.First.W4Topology.Patching.false_closed_patching
+  scope: The line as the union of its points, the continuity of every restriction to a point, the jump at 0 with
+    the inverse image [0,∞) of (1/2,2), and the refutation of the claim read with continuous restrictions. Also
+    the inverse image (−∞,0) of {0} as a union of points that is not closed, and the section "What is true" for
+    finitely many closed or any number of open pieces.

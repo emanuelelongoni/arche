@@ -1,0 +1,228 @@
+owner: dev.geo.infinity.frames.boat-in-the-painting
+piles:
+- name: weights
+  title: The fourth point
+  show: 3
+  place: after the boat
+  note: '*Write the fourth vector with the first three, before and after the map.* Divide the new coefficients by the old
+    ones. These are the factors, up to a common one. Then the map is linear, and you can send any point through it.'
+  items:
+  - id: dev.geo.infinity.frames.boat-in-the-painting/find-the-factors
+    marks: {purpose: four-points, capability: apply, about: [grp.linear.projective-frames], needs: [], world: coordinates,
+      load: 1, belief: 'All coefficients are 1 or -1, as for a parallelogram.'}
+    form: numbers
+    question: Points of the real plane are written as vectors with the height $1$ in front. Let $a = (1, 0, 0)$, $b = (1,
+      3, 0)$, $d = (1, 0, 3)$ and $c = (1, 2, 2)$. Find the numbers with $c = \alpha a + \beta b + \delta d$. Enter $3\alpha$,
+      $3\beta$ and $3\delta$.
+    rows:
+    - $3\alpha$
+    - $3\beta$
+    - $3\delta$
+    answer:
+    - -1
+    - 2
+    - 2
+    explanation: The second coordinate gives $3\beta = 2$, and the third gives $3\delta = 2$. The heights give $\alpha +
+      \beta + \delta = 1$, so $\alpha = -\frac13$. For the corners $A, B, C, D$ of a square, in this order around it, the
+      vectors of height $1$ satisfy $C = -A + B + D$. So a projective map that sends them to the points of $a, b, c, d$
+      sends the vectors of $A$, $B$, $D$ to $a$, $2b$, $2d$, up to a common factor.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/BoatInThePainting.lean
+      declaration: Arche.Drills.Items.BoatInThePainting.find_the_factors
+      scope: The equation c = αa + βb + δd holds exactly for 3α = -1, 3β = 2 and 3δ = 2. If a projective map sends the corners
+        of any square, in the order around it, to the points of a, b, c, d, its linear map sends the vectors of height 1
+        of the first, second and fourth corner to a, 2b and 2d, up to one common factor. For every square there is exactly
+        one such projective map.
+  - id: dev.geo.infinity.frames.boat-in-the-painting/where-is-the-middle
+    marks: {purpose: four-points, capability: apply, about: [grp.linear.projective-frames, geo.infinity.map], needs: [],
+      world: photograph, load: 1, belief: The centre of the square is seen in the middle between two opposite corners.}
+    form: numbers
+    question: A square picture is photographed. The point that lies the part $u$ of the width from the left and the part
+      $v$ of the height from below is seen at $\left( \dfrac{60u}{1 + u + v},\ \dfrac{60v}{1 + u + v} \right)$, in millimetres.
+      Where is the centre of the square seen, and where its upper right corner?
+    rows:
+    - first coordinate of the centre
+    - second coordinate of the centre
+    - first coordinate of the corner
+    - second coordinate of the corner
+    answer:
+    - 15
+    - 15
+    - 20
+    - 20
+    explanation: For $u = v = \frac12$ the denominator is $2$, so the centre is at $(15, 15)$. For $u = v = 1$ it is $3$,
+      so the corner is at $(20, 20)$. The lower left corner is at $(0, 0)$, and so the centre is not seen in the middle
+      between the two corners.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/BoatInThePainting.lean
+      declaration: Arche.Drills.Items.BoatInThePainting.where_is_the_middle
+      scope: With the formula of the question the centre is seen at (15, 15) and the upper right corner at (20, 20). The
+        lower left corner is seen at (0, 0), and the centre is not seen in the middle between the two. The formula belongs
+        to a projective map. That a photograph follows it is given in the question.
+  - id: dev.geo.infinity.frames.boat-in-the-painting/which-lists-suffice
+    marks: {purpose: four-points, capability: recognise, about: [grp.linear.projective-frames], needs: [], world: plane,
+      load: 1, belief: Any four different points are enough.}
+    form: choice
+    many: true
+    question: Somebody tells you the images of some points of the real projective plane under an unknown projective map.
+      In which cases do you know the whole map?
+    options:
+    - The four corners of a square
+    - Two corners of a square, the midpoint between them, and a third corner
+    - Three points that are not on one line
+    - The three corners of a triangle and its centroid
+    - Five different points of one line
+    notes:
+    - ''
+    - Are three of these points on one line?
+    - How many factors stay free?
+    - ''
+    - What happens to a point outside of the line?
+    answer:
+    - 0
+    - 3
+    explanation: Four points of which no three lie on one line are enough. The corners of a square and a triangle with its
+      centroid are such lists. If three of the four points are on one line, there are other maps with the same images. First
+      apply a map that is not the identity but fixes every point of this line and the fourth point, and then the unknown
+      map. Three points that are not on one line leave two factors free. And five points on one line do not tell where the
+      points outside go.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/BoatInThePainting.lean
+      declaration: Arche.Drills.Items.BoatInThePainting.which_lists_suffice
+      scope: 'For the projective maps from the real projective plane to any real projective plane: the images of the corners
+        of any square, and of the corners of any triangle with its centroid, determine the map. In the other three cases
+        they never do, because every map has another one with the same images. For three points not on one line exactly
+        two factors stay free, and if the images of all points of a line are known, a point outside it can still go to any
+        place outside the image of the line.'
+- name: count
+  title: Exactly one map
+  show: 2
+  place: after the thirteen card players
+  note: '*Do not count matrices.* Choose a good list of points. Each map sends it to a good list, and each good list comes
+    from exactly one map. So count the lists, point by point.'
+  items:
+  - id: dev.geo.infinity.frames.boat-in-the-painting/count-the-maps
+    marks: {purpose: one-map-for-each-list, capability: apply, about: [grp.linear.projective-frames], needs: [], world: finite
+        field, load: 2, belief: The number of points of the line is the number of elements of the field.}
+    form: numbers
+    question: A projective map of a projective line is determined by the images of three different points, and these can
+      be any three different points. In a projective plane the same is true for four points of which no three lie on one
+      line. How many projective maps are there?
+    rows:
+    - From the projective line over the field with $5$ elements to itself
+    - From the projective plane over the field with $2$ elements to itself
+    answer:
+    - 120
+    - 168
+    explanation: The line over the field with $5$ elements has $6$ points, with the one at infinity. There are $6 \cdot
+      5 \cdot 4 = 120$ lists of three different points. The plane over the field with $2$ elements has $7$ points, and $3$
+      on each line. The first two points can be chosen in $7 \cdot 6$ ways, the third in $7 - 3 = 4$ ways. The three lines
+      through two of them have $6$ points together, so $1$ point is left for the fourth. This gives $7 \cdot 6 \cdot 4 \cdot
+      1 = 168$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/BoatInThePainting.lean
+      declaration: Arche.Drills.Items.BoatInThePainting.count_the_maps
+      scope: 'For every projective line over any field with 5 elements there are 120 projective maps to itself, and for
+        every projective plane over any field with 2 elements there are 168. The two sentences of the question about three
+        and four points are proved for all fields, and so is each number of the explanation: 6 points on the line, 7 points
+        in the plane, 3 on each line, 4 choices for the third point and 1 for the fourth.'
+  - id: dev.geo.infinity.frames.boat-in-the-painting/when-the-identity
+    marks: {purpose: one-map-for-each-list, capability: recognise, about: [grp.linear.projective-frames], needs: [], world: plane,
+      load: 2, belief: A map that fixes a whole line is the identity.}
+    form: choice
+    many: true
+    question: A projective map of the real projective plane to itself has the given property. When must it be the identity?
+    options:
+    - It fixes every point of one line.
+    - It fixes every point of two different lines.
+    - It fixes three points that are not on one line.
+    - It fixes each of the four corners of a square.
+    - It sends the set of the four corners of a square to itself.
+    notes:
+    - What does a homothety do with the points at infinity?
+    - ''
+    - Think of a map that stretches the two axes.
+    - ''
+    - May the corners change places?
+    answer:
+    - 1
+    - 3
+    explanation: 'A projective map that fixes four points of which no three are on one line is the identity. Two lines contain
+      such points: take two on each, but not the common point. A map can fix all points of one line and still not be the
+      identity. For example, a homothety with a factor different from $0$ and $1$ fixes all points at infinity, and in the
+      plane only its centre. Three points not on one line are fixed by every map $(x, y) \mapsto (\lambda x, \mu y)$ with
+      $\lambda, \mu \neq 0$, if they are $(0, 0)$ and the points at infinity of the two axes. A turn by a right angle sends
+      each side of a square to a side of the same square.'
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/BoatInThePainting.lean
+      declaration: Arche.Drills.Items.BoatInThePainting.when_the_identity
+      scope: A projective map of the real projective plane that fixes every point of two different lines, or the four corners
+        of a square, is the identity. In the other three cases there is a map with the property that is not the identity,
+        for every line, every three points not on one line and every square. The homothety, the maps (λx, μy) with λ and
+        μ not 0, and the turn of the square by a right angle are checked; the homothety with a factor other than 1 also
+        fixes its centre, and a shift moves every point that is not at infinity.
+- name: lines
+  title: Only the lines are promised
+  show: 2
+  place: after the bijections of a line
+  note: '*Two questions before you use the theorem.* Is there more than one line? And does the field have automorphisms
+    other than the identity? If there is more than one line and no other automorphism, the lines tell everything.'
+  items:
+  - id: dev.geo.infinity.frames.boat-in-the-painting/must-it-be-projective
+    marks: {purpose: lines-to-lines, capability: recognise, about: [geo.infinity.lines], needs: [], world: fields, load: 1,
+      belief: A map that keeps lines is always projective.}
+    form: choice
+    many: true
+    question: A bijection of a projective space to itself sends every line to a line. In which cases must it be a projective
+      map?
+    options:
+    - The projective plane over $\mathbb R$
+    - The projective line over $\mathbb R$
+    - The projective plane over $\mathbb C$
+    - The projective space of dimension $3$ over $\mathbb Q$
+    - The projective plane over the field with $4$ elements
+    notes:
+    - ''
+    - How many lines are there?
+    - Think of $\overline{z}$.
+    - ''
+    - Think of $x^2$.
+    answer:
+    - 0
+    - 3
+    explanation: From dimension $2$ on the map comes from a linear map, up to an automorphism of the field. The fields $\mathbb
+      R$ and $\mathbb Q$ have no automorphism except the identity. The complex numbers have the conjugation, and the field
+      with $4$ elements has $x \mapsto x^2$. If one applies these to all coordinates, lines go to lines, but no matrix does
+      the same to all points. On a projective line every bijection fulfils the condition, also the one that exchanges two
+      points and leaves all others in their places. A projective map of a line that fixes three points is the identity.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/BoatInThePainting.lean
+      declaration: Arche.Drills.Items.BoatInThePainting.must_it_be_projective
+      scope: A bijection that sends every line to a line is projective for the plane over the real numbers and the space
+        of dimension 3 over the rational numbers. For the line over the real numbers, the plane over the complex numbers
+        and the plane over any field with 4 elements there are such bijections that are not projective. For every field
+        and from dimension 2 on, such a map comes from a map of vectors that is linear up to an automorphism of the field;
+        the automorphisms named in the explanation are checked.
+  - id: dev.geo.infinity.frames.boat-in-the-painting/fixed-corners
+    marks: {purpose: lines-to-lines, capability: apply, about: [geo.infinity.lines, grp.linear.projective-frames], needs: [],
+      world: plane, load: 1, belief: Points that are far from the corners can still be moved.}
+    form: yesno
+    question: A bijection of the real projective plane to itself sends every line to a line and fixes each of the four corners
+      of a square. Nothing else is known about it. Must it be the identity?
+    answer: true
+    explanation: Over the real numbers a bijection of a projective plane that sends lines to lines is a projective map.
+      The four corners are four points of which no three lie on one line. The identity is a projective map that fixes them,
+      and there is only one such map.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/BoatInThePainting.lean
+      declaration: Arche.Drills.Items.BoatInThePainting.fixed_corners
+      scope: 'A bijection of the real projective plane that sends every line to a line and fixes the four corners of any
+        square is the identity. The steps are proved too: such a bijection is a projective map, no three corners of a square
+        lie on one line, and the identity is the only projective map that fixes the four corners.'

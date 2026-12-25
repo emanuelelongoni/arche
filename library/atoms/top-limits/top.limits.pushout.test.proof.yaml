@@ -2,16 +2,18 @@ id: top.limits.pushout.test.proof
 kind: proof
 cluster: top-limits
 status: draft
+title: First the quotient, then the pieces
+gist: The pushout is a quotient of a disjoint union, and both have a test for maps out of them.
 body: |-
-  Check the two restrictions before removing the quotient map. Continuity of v
-  gives both restrictions by composition. Conversely, if they are continuous,
-  the composite of the quotient map with v is continuous by the disjoint union
-  test. The quotient test then gives continuity of v.
+  If $v$ is continuous, so are its composites with the continuous maps $i_X$ and $i_Y$.
+
+  Conversely, let both composites be continuous. Let $q:X\sqcup Y\to Q$ be the quotient map. The function $v\circ q$ is continuous on the two pieces $X$ and $Y$. By the test for maps out of a disjoint union it is continuous. By the test for maps out of a quotient $v$ is continuous. $\blacksquare$
 source:
   path: library/sources/B.p079-082.squares.json
   part: pushout.test.proof
 references:
 - arche.topology.proofs
+proves: top.limits.pushout.test
 requires:
 - atom: top.limits.pushout
   capability: apply
@@ -39,9 +41,7 @@ steps:
 lean:
   declaration: Arche.TopologyTests.pushTest
   path: lean/Arche/Lessons/TopologyTests.lean
-  scope: Both directions for all targets and functions. The defining functions need no continuity
-    for this test alone.
-proves: top.limits.pushout.test
+  scope: Both directions for all targets and functions. The defining functions need no continuity for this test alone.
 details:
   quoted:
   - continuous_sum_dom

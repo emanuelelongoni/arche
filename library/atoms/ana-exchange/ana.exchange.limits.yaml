@@ -1,0 +1,26 @@
+id: ana.exchange.limits
+kind: statement
+cluster: ana-exchange
+status: draft
+title: Exchanging two limits
+gist: If one of two limits is reached at one pace and the values lie in a complete space, it does not matter which
+  limit is taken first.
+body: |-
+  Let $X$ be a metric space, $D\subseteq X$ a subset, and $a\in X$ a point such that every ball around $a$ contains a point of $D$. For a map $f$ from $D$ to a metric space $Y$ and $L\in Y$ write $\lim_{x\to a}f(x)=L$ if for every $\varepsilon>0$ there is $\delta>0$ with $d(f(x),L)<\varepsilon$ for all $x\in D$ with $d(x,a)<\delta$. There is at most one such $L$.
+
+  (E. H. Moore) Let $Y$ be complete, let $f_1,f_2,\ldots:D\to Y$ converge uniformly on $D$ to $f$, and suppose that $L_n=\lim_{x\to a}f_n(x)$ exists for every $n$. Then the limits on both sides of
+  $$\lim_{n\to\infty}\ \lim_{x\to a}f_n(x)=\lim_{x\to a}\ \lim_{n\to\infty}f_n(x)$$
+  exist, and they are equal. In other words, the $L_n$ converge to some $L$, and $\lim_{x\to a}f(x)=L$.
+
+  For $D=\{1,\frac12,\frac13,\ldots\}$ and $a=0$ in $X=\mathbb R$ the maps $f_n$ are sequences $f_n(\frac1m)=a_{mn}$. Then the statement reads as follows. If $a_{mn}\to b_m$ for $n\to\infty$ at one pace for all $m$, and $a_{mn}\to L_n$ for $m\to\infty$ for each $n$, then $(L_n)$ and $(b_m)$ converge to the same limit.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+requires:
+- atom: ana.exchange.uniform
+  capability: read
+  reason: The first limit has to be uniform.
+- atom: top.baire.complete
+  capability: read
+  reason: The space of values is complete.

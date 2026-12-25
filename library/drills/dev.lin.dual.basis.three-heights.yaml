@@ -1,0 +1,212 @@
+owner: dev.lin.dual.basis.three-heights
+piles:
+- name: measure
+  title: Is it a measurement?
+  show: 1
+  place: before "One question for each coordinate"
+  note: '*Two tests.* What happens to the number if the vector is doubled? And what happens if two vectors are added? The
+    zero vector is a quick third test, since it leaves only one possible answer.'
+  items:
+  - id: dev.lin.dual.basis.three-heights/which-are-linear
+    marks: {purpose: functional, capability: recognise, about: [lin.maps.functional], needs: [], world: polynomials, load: 2,
+      belief: Every number that belongs to a vector depends on it linearly.}
+    form: choice
+    many: true
+    question: On the space of the polynomials $p$ of degree at most $2$ with real coefficients, which of these are linear
+      functionals?
+    options:
+    - $p(3)$
+    - $p(0) + 1$
+    - the slope of $p$ at $1$
+    - $p(0)\,p(1)$
+    - the area $\int_0^1 p(x)\,dx$
+    - the greatest value of $p(x)$ for $0 \le x \le 1$
+    answer:
+    - 0
+    - 2
+    - 4
+    explanation: The value at $3$, the slope at $1$ and the area respect sums and multiples. The number $p(0) + 1$ is $1$
+      for $p = 0$, and a linear map sends $0$ to $0$. The product $p(0)\,p(1)$ becomes four times as large if $p$ is doubled.
+      The greatest value is $1$ for $x$ and $1$ for $1 - x$, but also $1$ for their sum.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/ThreeHeights.lean
+      declaration: Arche.Drills.Items.ThreeHeights.which_are_linear
+      scope: 'On the space of the real polynomials of degree at most 2 the height at 3, the slope at 1 and the area from
+        0 to 1 are linear, and the other three are not. The reasons of the explanation are proved too: p(0) + 1 is 1 for
+        p = 0, the product becomes four times as large if p is doubled, and the greatest height, which every polynomial
+        attains between 0 and 1, is 1 for x, for 1 - x and for their sum.'
+- name: expand
+  title: Weights and coordinates
+  show: 1
+  place: before "Heights as a basis"
+  note: '*Do not solve more than you must.* The weights of a functional can be found by putting in the basis vectors. The
+    value of a dual vector is a coordinate, and for this one has to write the vector itself in the basis.'
+  items:
+  - id: dev.lin.dual.basis.three-heights/weights-of-a-functional
+    marks: {purpose: dual-basis, capability: apply, about: [lin.maps.dual, cat.bidual.finite], needs: [], world: two dimensions,
+      load: 2, belief: The weights are the coefficients $3$ and $1$ of $f$.}
+    form: numbers
+    question: In $\mathbb{Q}^2$ let $b_1 = (1, 1)$ and $b_2 = (1, -1)$. The functional $f(x, y) = 3x + y$ is a combination
+      $f = w_1 b_1^* + w_2 b_2^*$ of the dual vectors.
+    rows:
+    - What is $w_1$?
+    - What is $w_2$?
+    - What is $b_1^*(5, 1)$?
+    answer:
+    - 4
+    - 2
+    - 3
+    explanation: 'The weights are the values at the basis vectors: $f(1, 1) = 4$ and $f(1, -1) = 2$. And $(5, 1) = 3\,(1,
+      1) + 2\,(1, -1)$, so $b_1^*(5, 1) = 3$.'
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/ThreeHeights.lean
+      declaration: Arche.Drills.Items.ThreeHeights.weights_of_a_functional
+      scope: The two vectors are a basis of the plane over the rational numbers. The functional 3x + y has the weights 4
+        and 2 and no others, and the first dual vector has the value 3 at (5, 1). It is proved too that for every functional
+        the weights are its values at the two basis vectors, and that (5, 1) = 3(1, 1) + 2(1, -1).
+- name: samples
+  title: Weights for samples
+  show: 2
+  place: before "A dual vector looks at all the others"
+  note: '*Test with simple polynomials.* A rule that is linear on both sides is right for all of them if it is right for
+    a basis. How many values $p(a)$ at different places can be independent, if the space of the polynomials is small?'
+  items:
+  - id: dev.lin.dual.basis.three-heights/height-at-zero
+    marks: {purpose: samples, capability: apply, about: [lin.dual.eg-samples], needs: [], world: polynomials, load: 1}
+    form: numbers
+    question: There are numbers $w_1$ and $w_2$ such that $p(0) = w_1\,p(1) + w_2\,p(2)$ for all polynomials $p$ of degree
+      at most $1$ with rational coefficients.
+    rows:
+    - What is $w_1$?
+    - What is $w_2$?
+    answer:
+    - 2
+    - -1
+    explanation: 'Test with $1$ and with $x$: $w_1 + w_2 = 1$ and $w_1 + 2w_2 = 0$. So $w_2 = -1$ and $w_1 = 2$. A straight
+      line goes back by the same step by which it went forward.'
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/ThreeHeights.lean
+      declaration: Arche.Drills.Items.ThreeHeights.height_at_zero
+      scope: The rule holds for all polynomials of degree at most 1 with rational coefficients exactly for the weights 2
+        and -1. The two equations from the tests with 1 and with x, their only solution, and the equal steps of a straight
+        line are proved too.
+  - id: dev.lin.dual.basis.three-heights/four-samples
+    marks: {purpose: samples, capability: explain, about: [cat.bidual.finite, lin.dual.eg-samples], needs: [], world: polynomials,
+      load: 2, belief: Values at different places are always independent.}
+    form: yesno
+    question: Let $P$ be the space of the polynomials of degree at most $2$ with real coefficients. Are the four functionals
+      $p(0)$, $p(1)$, $p(2)$ and $p(3)$ on $P$ independent?
+    answer: false
+    explanation: The space $P$ has dimension $3$, so $P^*$ has dimension $3$ too, and four vectors in it are dependent.
+      The relation is $p(3) = 3p(2) - 3p(1) + p(0)$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/ThreeHeights.lean
+      declaration: Arche.Drills.Items.ThreeHeights.four_samples
+      scope: 'The four functionals on the space of the real polynomials of degree at most 2 are dependent. The explanation
+        is proved too: the space and its dual space have dimension 3, any four vectors of the dual space are dependent,
+        and p(3) = 3p(2) - 3p(1) + p(0) for all p in the space.'
+- name: others
+  title: Change one vector
+  show: 2
+  place: before "And if the basis is infinite?"
+  note: '*Write one vector in both bases.* Take a vector with its old coordinates and express it by the new basis. Then
+    compare the numbers in front, one after the other.'
+  items:
+  - id: dev.lin.dual.basis.three-heights/one-vector-changes
+    marks: {purpose: depends-on-basis, capability: apply, about: [lin.maps.dual], needs: [], world: any vector space, load: 2,
+      belief: Only the dual vector of the replaced vector changes.}
+    form: choice
+    many: true
+    question: Let $b_1, b_2, b_3$ be a basis of a vector space. Replace $b_2$ by $b_1 + b_2 + b_3$ and keep the other two.
+      Which dual vectors change?
+    options:
+    - the first
+    - the second
+    - the third
+    answer:
+    - 0
+    - 2
+    explanation: We have $xb_1 + yb_2 + zb_3 = (x - y)\,b_1 + y\,(b_1 + b_2 + b_3) + (z - y)\,b_3$. So the first coordinate
+      becomes $x - y$ and the third $z - y$. The second stays $y$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/ThreeHeights.lean
+      declaration: Arche.Drills.Items.ThreeHeights.one_vector_changes
+      scope: For every vector space over any field with a basis of three vectors the new family is again a basis, and exactly
+        the first and the third dual vector change. The equation of the explanation and the new coordinates x - y, y and
+        z - y are proved too.
+  - id: dev.lin.dual.basis.three-heights/half-as-large
+    marks: {purpose: depends-on-basis, capability: apply, about: [lin.maps.dual], needs: [], world: any vector space, load: 1,
+      belief: A longer vector has a larger dual vector.}
+    form: choice
+    question: Let $b_1, b_2$ be a basis of a real vector space. Replace $b_1$ by $2b_1$ and keep $b_2$. What happens to
+      the dual vectors?
+    options:
+    - The first one is doubled, the second stays.
+    - The first one is halved, the second stays.
+    - The first one stays, the second is halved.
+    - Both stay.
+    answer: 1
+    explanation: We have $xb_1 + yb_2 = \frac x2\,(2b_1) + yb_2$. So the first coordinate is halved, and the second stays.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/ThreeHeights.lean
+      declaration: Arche.Drills.Items.ThreeHeights.half_as_large
+      scope: For every real vector space with a basis of two vectors the new pair is again a basis, its first dual vector
+        is half of the old one and its second is the old one. Each of the other three options is false, always. The equation
+        of the explanation is proved too.
+- name: infinite
+  title: Finitely many, or all?
+  show: 2
+  place: before "What to take with you"
+  note: '*How far does it look?* For each functional ask how many of the basis vectors have a value other than zero. For
+    a single vector ask how many of its coordinates are not zero.'
+  items:
+  - id: dev.lin.dual.basis.three-heights/in-the-span
+    marks: {purpose: infinite-basis, capability: apply, about: [lin.maps.dual, cat.bidual.finite], needs: [], world: polynomials,
+      load: 2, belief: The dual vectors of every basis span the dual space.}
+    form: choice
+    many: true
+    question: Take the space of all polynomials $p$ with rational coefficients and its basis $1, x, x^2, \dots$. Which functionals
+      are combinations of the dual vectors of this basis?
+    options:
+    - $p(0)$
+    - the slope of $p$ at $0$
+    - $p(1)$
+    - the coefficient of $x^2$ plus that of $x^5$
+    - $p(\frac12)$
+    answer:
+    - 0
+    - 1
+    - 3
+    explanation: The number $p(0)$ is the coefficient of $1$, and the slope at $0$ is the coefficient of $x$. The fourth
+      is a sum of two dual vectors. The numbers $p(1)$ and $p(\frac12)$ are not $0$ if $p$ is a power of $x$, and a combination
+      of dual vectors has that at finitely many only.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/ThreeHeights.lean
+      declaration: Arche.Drills.Items.ThreeHeights.in_the_span
+      scope: 'On the space of all polynomials with rational coefficients the first, the second and the fourth functional
+        are combinations of the dual vectors of the basis 1, x, x², …, and the heights at 1 and at 1/2 are not. The explanation
+        is proved too: which dual vectors the three are, that the two heights are not 0 at any power of x, and that every
+        combination of dual vectors is other than 0 at finitely many powers only.'
+  - id: dev.lin.dual.basis.three-heights/enough-to-know-a-vector
+    marks: {purpose: infinite-basis, capability: explain, about: [lin.maps.dual], needs: [], world: any vector space, load: 2,
+      belief: 'Since the dual vectors do not span, they cannot tell all vectors apart.'}
+    form: yesno
+    question: Let $V$ be a vector space with an infinite basis $(b_i)$. Two vectors $v$ and $w$ of $V$ satisfy $b_i^*(v)
+      = b_i^*(w)$ for all $i$. Must $v = w$?
+    answer: true
+    explanation: The numbers $b_i^*(v)$ are the coordinates of $v$, and only finitely many of them are not $0$. So $v =
+      \sum b_i^*(v)\,b_i$, and the same sum gives $w$. The dual vectors do not span $V^*$, but they tell all vectors apart.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/ThreeHeights.lean
+      declaration: Arche.Drills.Items.ThreeHeights.enough_to_know_a_vector
+      scope: 'For every vector space over any field with an infinite basis, two vectors at which all dual vectors have the
+        same values are equal. The explanation is proved too: only finitely many coordinates of a vector are not 0, the
+        vector is the sum of its coordinates times the basis vectors, and the dual vectors do not span the dual space.'

@@ -1,0 +1,263 @@
+owner: dev.fld.extensions.algebraic-elements.sum-of-two-roots
+piles:
+- name: room
+  title: What stays algebraic?
+  show: 2
+  place: after the theorem on sums and products
+  note: '*Count what spans.* A field that contains the number and is spanned by a finite list is enough for an equation.
+    The length of the list only bounds the degree. For a number without an equation argue backwards: what would follow if
+    it had one?'
+  items:
+  - id: dev.fld.extensions.algebraic-elements.sum-of-two-roots/degrees-of-combinations
+    marks: {purpose: bound-is-not-the-degree, capability: apply, about: [fld.extensions.algebraic-elements], needs: [],
+      world: real numbers, load: 2, belief: The degree of a sum or a product is the product of the degrees.}
+    form: numbers
+    question: What is the degree over $\mathbb{Q}$ of each of these real numbers, that is, the degree of its minimal polynomial?
+    rows:
+    - $\sqrt2\cdot\sqrt3$
+    - $\sqrt2+\sqrt8$
+    - $(\sqrt2+1)(\sqrt2-1)$
+    - $\sqrt[4]2\cdot\sqrt[4]2$
+    answer:
+    - 2
+    - 2
+    - 1
+    - 2
+    explanation: $\sqrt2\,\sqrt3=\sqrt6$. Next, $\sqrt2+\sqrt8=3\sqrt2$. And $(\sqrt2+1)(\sqrt2-1)=1$. Finally $\sqrt[4]2\cdot\sqrt[4]2=\sqrt2$,
+      although $\sqrt[4]2$ has degree $4$. The product of the degrees is only an upper bound.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/SumOfTwoRoots.lean
+      declaration: Arche.Drills.Items.SumOfTwoRoots.degrees_of_combinations
+      scope: The degrees over ℚ of the four real numbers are 2, 2, 1 and 2. The calculations in the explanation are proved
+        too, and that the positive fourth root of 2 has degree 4. For all fields, the degrees of a sum and of a product
+        are at most the product of the degrees.
+  - id: dev.fld.extensions.algebraic-elements.sum-of-two-roots/mixed-sums
+    marks: {purpose: algebraic-and-transcendental-mixed, capability: apply, about: [fld.extensions.algebraic-elements],
+      needs: [], world: any fields, load: 2, belief: The transcendental elements are closed under sums as the algebraic
+        ones are.}
+    form: choice
+    many: true
+    question: Let $K$ be a field. Let $a\ne0$ be algebraic and $s,t$ transcendental over $K$, all in one extension field
+      of $K$. What is sure to be transcendental over $K$?
+    options:
+    - $a+t$
+    - $at$
+    - $s+t$
+    - $st$
+    - $t^2$
+    notes:
+    - ''
+    - ''
+    - What if $s=-t$?
+    - What if $s=\frac1t$?
+    - ''
+    answer:
+    - 0
+    - 1
+    - 4
+    explanation: 'If $a+t$ were algebraic, so would be $t=(a+t)-a$. If $at$ were, so would be $t=\frac{at}a$. And if $t^2$
+      were a root of $f\ne0$, then $t$ would be a root of $f(X^2)$. But two transcendental elements can cancel: take $s=-t$
+      for the sum and $s=\frac1t$ for the product.'
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/SumOfTwoRoots.lean
+      declaration: Arche.Drills.Items.SumOfTwoRoots.mixed_sums
+      scope: 'For every extension of every field K, the first, the second and the last element are transcendental. The two
+        others are not sure: over every K there are such a, s, t with s + t algebraic, and such with st algebraic. The steps
+        of the explanation are proved too, with the examples s = −t and s = 1/t for every transcendental t.'
+- name: divides
+  title: Which degrees can occur?
+  show: 2
+  place: after the degree of the sum at the beginning
+  note: '*Look at the field in the middle.* What an element generates is a field between the small one and the large one.
+    What does this say about its degree, before you calculate anything?'
+  items:
+  - id: dev.fld.extensions.algebraic-elements.sum-of-two-roots/degrees-in-an-extension
+    marks: {purpose: degree-divides, capability: apply, about: [fld.extensions.finite], needs: [], world: any fields, load: 1,
+      belief: Each number up to the degree can occur.}
+    form: choice
+    many: true
+    question: An extension of fields $L/K$ has degree $12$. Which numbers are certainly *not* the degree over $K$ of an
+      element of $L$?
+    options:
+    - $3$
+    - $4$
+    - $5$
+    - $6$
+    - $8$
+    notes:
+    - Does $3$ divide $12$?
+    - Does $4$ divide $12$?
+    - ''
+    - Does $6$ divide $12$?
+    - ''
+    answer:
+    - 2
+    - 4
+    explanation: The degree of $c$ is $[K(c):K]$, and it divides $[L:K]=12$. The numbers $5$ and $8$ do not divide $12$.
+      The others are divisors, and there are extensions of degree $12$ in which they occur.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/SumOfTwoRoots.lean
+      declaration: Arche.Drills.Items.SumOfTwoRoots.degrees_in_an_extension
+      scope: In no extension of degree 12, over any field, does an element have degree 5 or 8. The degrees 3, 4 and 6 all
+        occur in one extension of ℚ of degree 12. It is proved too that the degree of c is [K(c):K] and divides 12.
+  - id: dev.fld.extensions.algebraic-elements.sum-of-two-roots/is-the-root-in-the-field
+    marks: {purpose: degree-divides, capability: select, about: [fld.extensions.finite], needs: [], world: real numbers,
+      load: 2, belief: One has to square $p+qc+rc^2$ and compare.}
+    form: yesno
+    question: Let $c=\sqrt[3]2$. Is $\sqrt3$ equal to $p+qc+rc^2$ for some rational $p,q,r$?
+    answer: false
+    explanation: These numbers form the field $\mathbb{Q}(c)$, which has degree $3$ over $\mathbb{Q}$. The number $\sqrt3$
+      has degree $2$, and $2$ does not divide $3$. No calculation with $p,q,r$ is needed.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/SumOfTwoRoots.lean
+      declaration: Arche.Drills.Items.SumOfTwoRoots.is_the_root_in_the_field
+      scope: 'For the real cube root c of 2, no rational p, q, r give √3 = p + qc + rc². The explanation is proved too:
+        these numbers are exactly the elements of ℚ(c), which has degree 3 over ℚ, and √3 has degree 2.'
+- name: equation
+  title: From powers to an equation
+  show: 3
+  place: after the matrix of a number
+  note: '*Use only even powers if you can.* When the square of a sum of two square roots leaves one root, isolate it and
+    square once more. The table of coordinates does the same without any idea.'
+  items:
+  - id: dev.fld.extensions.algebraic-elements.sum-of-two-roots/equation-of-a-sum
+    marks: {purpose: find-an-equation-for-a-sum, capability: apply, about: [fld.extensions.algebraic-elements], needs: [],
+      world: real numbers, load: 2, belief: The equation of a sum is found by adding the equations.}
+    form: numbers
+    question: The number $c=\sqrt2+\sqrt5$ is a root of $X^4+pX^2+q$ for exactly one pair of rational numbers $p,q$. Find
+      them.
+    rows:
+    - $p$
+    - $q$
+    answer:
+    - -14
+    - 9
+    explanation: '$c^2=7+2\sqrt{10}$, so $(c^2-7)^2=40$, that is, $c^4-14c^2+9=0$. There is only one pair: for another one,
+      the difference of the two equations would be $(p-p'')c^2+(q-q'')=0$. As $c^2$ is not rational, $p=p''$, and then $q=q''$.'
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/SumOfTwoRoots.lean
+      declaration: Arche.Drills.Items.SumOfTwoRoots.equation_of_a_sum
+      scope: For rational p and q the number √2 + √5 is a root of X⁴ + pX² + q exactly for p = −14 and q = 9. The calculations
+        in the explanation are proved too, the difference of two such equations, and that c² is not rational.
+  - id: dev.fld.extensions.algebraic-elements.sum-of-two-roots/exponent-of-the-characteristic-polynomial
+    marks: {purpose: characteristic-and-minimal, capability: apply, about: [fld.extensions.multiplication], needs: [determinants],
+      world: real numbers, load: 2, belief: The characteristic polynomial of a number is its minimal polynomial.}
+    form: numbers
+    question: Let $L$ be the field of all $w+x\sqrt2+y\sqrt3+z\sqrt6$ with rational $w,x,y,z$. For $a$ in $L$ let $\chi$
+      be the characteristic polynomial of the linear map $v\mapsto av$ of the space $L$ over $\mathbb{Q}$. It is a power
+      of the minimal polynomial of $a$. What is the exponent?
+    rows:
+    - $a=\sqrt6$
+    - $a=5$
+    - $a=\sqrt2+\sqrt3$
+    answer:
+    - 2
+    - 4
+    - 1
+    explanation: $\chi$ has degree $[L:\mathbb{Q}]=4$. The minimal polynomials of $\sqrt6$, $5$ and $\sqrt2+\sqrt3$ have
+      the degrees $2$, $1$ and $4$. The exponent is $4$ divided by this degree.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/SumOfTwoRoots.lean
+      declaration: Arche.Drills.Items.SumOfTwoRoots.exponent_of_the_characteristic_polynomial
+      scope: 'The characteristic polynomial of v ↦ av is the power of the minimal polynomial of a with the exponents 2,
+        4 and 1, and no other power. The explanation is proved too: the degree of L is 4, the three degrees are 2, 1 and
+        4, and for every a in L the exponent is 4 divided by the degree of a.'
+  - id: dev.fld.extensions.algebraic-elements.sum-of-two-roots/how-many-copies
+    marks: {purpose: characteristic-and-minimal, capability: apply, about: [fld.extensions.product-basis], needs: [], world: real
+        numbers, load: 2, belief: A larger field of coefficients needs a larger basis.}
+    form: numbers
+    question: Let $L$ be the field of all $w+x\sqrt2+y\sqrt3+z\sqrt6$ with rational $w,x,y,z$. As a vector space over $\mathbb{Q}(a)$
+      it has a basis of how many elements?
+    rows:
+    - $a=\sqrt6$
+    - $a=5$
+    - $a=\sqrt2+\sqrt3$
+    answer:
+    - 2
+    - 4
+    - 1
+    explanation: 'The degrees multiply: $4=[L:\mathbb{Q}(a)]\cdot[\mathbb{Q}(a):\mathbb{Q}]$. The degrees of $\sqrt6$, $5$
+      and $\sqrt2+\sqrt3$ over $\mathbb{Q}$ are $2$, $1$ and $4$.'
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/SumOfTwoRoots.lean
+      declaration: Arche.Drills.Items.SumOfTwoRoots.how_many_copies
+      scope: 'Over ℚ(a) the space L has a basis of n elements exactly for n = 2, n = 4 and n = 1 in the three lines. The
+        explanation is proved too: the degrees multiply to 4, and the degrees of the three numbers over ℚ are 2, 1 and 4.'
+- name: closure
+  title: Each and all
+  show: 1
+  place: after the closure
+  note: '*Finitely many at a time.* One equation has finitely many coefficients, and one number is made with finitely many
+    steps. That is why an argument about one element goes through. But look at every step and ask whether it speaks of one
+    element or of all.'
+  items:
+  - id: dev.fld.extensions.algebraic-elements.sum-of-two-roots/which-are-algebraic
+    marks: {purpose: recognise-algebraic-numbers, capability: recognise, about: [fld.extensions.transitive], needs: [],
+      world: complex numbers, load: 2, belief: An equation with irrational coefficients does not count.}
+    form: choice
+    many: true
+    question: Let $t$ be a complex number that is transcendental over $\mathbb{Q}$. Which of these numbers are algebraic
+      over $\mathbb{Q}$?
+    options:
+    - $\sqrt{1+\sqrt2}$
+    - $\dfrac{i}{\sqrt[3]7-\sqrt3}$
+    - a complex root of $X^3-\sqrt5\,X+1$
+    - $t+\sqrt2$
+    notes:
+    - ''
+    - ''
+    - ''
+    - What would follow for $t$?
+    answer:
+    - 0
+    - 1
+    - 2
+    explanation: The first is a root of $(X^2-1)^2-2$. The second is a quotient of algebraic numbers, and they form a field.
+      (The denominator is not $0$, since $7^2\ne3^3$.) The third is algebraic over $\mathbb{Q}(\sqrt5)$, and so over $\mathbb{Q}$.
+      If the last were algebraic, then $t$ would be, as the difference of it and $\sqrt2$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/SumOfTwoRoots.lean
+      declaration: Arche.Drills.Items.SumOfTwoRoots.which_are_algebraic
+      scope: For every complex t that is transcendental over ℚ the first three numbers are algebraic over ℚ and the last
+        is not. The second is proved for each complex cube root of 7, the third for every root of the polynomial. The steps
+        of the explanation are proved too, and that the denominator is not 0. A transcendental complex number exists.
+- name: each
+  title: Each element, or all?
+  show: 1
+  place: after the tower without a top
+  note: '*Read what each line speaks of.* Some lines speak of one element, some of finitely many, some of all of them. A
+    step from one kind to another needs a reason of its own.'
+  items:
+  - id: dev.fld.extensions.algebraic-elements.sum-of-two-roots/each-and-all
+    marks: {purpose: each-is-not-all, capability: explain, about: [fld.extensions.false-finite], needs: [], world: any fields,
+      load: 2, belief: An algebraic extension is finite.}
+    form: fault
+    question: Every element of the field extension $L/K$ is algebraic over $K$. Here is a proof that $[L:K]$ is finite.
+      Which is the first line that does not follow?
+    lines:
+    - For each $a$ in $L$ the degree $[K(a):K]$ is finite.
+    - So for any finite number of elements $a_1,\dots,a_r$ of $L$ the degree $[K(a_1,\dots,a_r):K]$ is finite.
+    - $L$ is generated over $K$ by finitely many of its elements.
+    - So $[L:K]$ is finite.
+    answer: 2
+    explanation: 'The first two lines are correct: the first speaks of one element, the second of finitely many. But $L$
+      need not be generated by finitely many elements. Let $L$ be the field of all algebraic numbers and $K=\mathbb{Q}$.
+      Then $L$ contains a number of each degree $2^n$, for example the positive real number $c$ with $c^{2^n}=2$. If $[L:K]$
+      were finite, all these degrees would divide it. So it is not, and by the second line $L$ is not generated by finitely
+      many elements.'
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/SumOfTwoRoots.lean
+      declaration: Arche.Drills.Items.SumOfTwoRoots.each_and_all
+      scope: 'For every extension in which each element is algebraic, the first two lines hold, and the last line follows
+        from the third. The third does not follow: the field of all algebraic numbers is not generated over ℚ by finitely
+        many elements. It contains for every n the positive real number c with c^(2^n) = 2, of degree 2^n, and its degree
+        is not finite.'

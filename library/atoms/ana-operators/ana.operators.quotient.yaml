@@ -1,0 +1,26 @@
+id: ana.operators.quotient
+kind: statement
+cluster: ana-operators
+status: draft
+title: Dividing a normed space by a closed subspace
+gist: The distance from a closed subspace is a length on the quotient, and every bounded map that kills the subspace
+  passes through it with the same norm.
+body: |-
+  Let $V$ be a normed space over $K=\mathbb R$ or $\mathbb C$, and let $U$ be a subspace of $V$ that is a closed subset. Let $q:V\to V/U$, $q(x)=x+U$.
+
+  (a) The number $\|x+U\|=\inf_{u\in U}\|x-u\|$, the distance of $x$ from $U$, depends only on the class $x+U$, and it is a norm on $V/U$. The map $q$ is bounded with $\|q\|\le1$.
+
+  (b) Let $T:V\to W$ be a bounded linear map to a normed space with $T(u)=0$ for all $u\in U$. There is exactly one linear map $\bar T:V/U\to W$ with $\bar T\circ q=T$. It is bounded, and $\|\bar T\|=\|T\|$.
+
+  (c) If $V$ is a Banach space, then so is $V/U$.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+requires:
+- atom: lin.spaces.quotient
+  capability: read
+  reason: The quotient of a vector space by a subspace.
+- atom: ana.operators.bounded
+  capability: read
+  reason: Bounded linear maps and their norm.

@@ -2,7 +2,10 @@ id: top.net.recover
 kind: statement
 cluster: top-nets
 status: draft
-body: For every proper F, E(π) = F.
+title: Every proper filter comes from a net
+gist: The net of a proper filter has this filter as its record.
+body: Let $\mathcal F$ be a proper filter on $X$, and let $\pi:D\to X$ be the net of the pairs $(A,a)$ with $a\in A\in\mathcal
+  F$. Then $E(\pi)=\mathcal F$.
 source:
   path: library/sources/B.x3.5.json
   part: recover
@@ -18,3 +21,6 @@ requires:
 - atom: top.net.filter
   capability: read
   reason: Read equality of families.
+- atom: top.net.directed
+  capability: read
+  reason: The pairs of a proper filter form a directed set, so this is a net.

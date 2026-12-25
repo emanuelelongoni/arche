@@ -1,0 +1,188 @@
+title: Convergence without counting
+question: What replaces a sequence?
+answer: >-
+  A net, which is a family of points whose stages are compared and not counted, or a filter, for example the collection of all sets in which a net finally stays. With nets and filters, what sequences say in metric spaces about closure, continuity and compactness holds in every space, and nearly with the same proofs.
+  The proper filters that decide every set are the ultrafilters. A space is compact exactly if they all converge. If one also wants to say that a family settles down before one knows where, a topology is not enough, and one needs a uniform space.
+belongs: >-
+  A reading belongs if it says what convergence can see of a space. That sequences are not always enough, and how a filter is turned into a net, is told in *Open sets*. What compactness is good for has an inquiry of its own.
+readings:
+  - id: what-can-sequences-see
+    question: What can sequences see?
+    role: spine
+    exists: dev.top.filters.first-countable.a-lamp-for-every-number
+    answer: >-
+      The whole topology, if each point has a countable local base. Then sequences find the closure of a set and test the continuity of a map. In other spaces they can miss a point that lies in the closure, and a function can respect the limits of all sequences without being continuous.
+    opening: >-
+      Take all functions from the real numbers to $\{0,1\}$ that have the value $1$ at only countably many places. Name any finitely many places. One of our functions has the value $1$ at all of them, so there it cannot be told from the constant function $1$. But no sequence of our functions converges to the constant function $1$ at every place. A sequence can only collect countably many countable sets.
+    able:
+      - prove a statement on closures or continuity with sequences, and say where a countable local base is used
+      - show that sequences suffice in a given space, or find a set for which they do not
+      - show that a point of the closure is not the limit of a sequence
+    needs:
+      without-distance/what-a-set-touches: Closure, and closed sets.
+      gluing-spaces/how-many-coordinates-at-once: The example lies in a product, and sequences in a product converge in each coordinate.
+      opens/what-countable-lists-buy: Countable local bases.
+    atoms: [top.filters.first-countable]
+    shows:
+      terms: [top.infinity.tail, top.base.lists]
+      proofs: [top.filters.first-countable.proof]
+      examples: [top.filters.eg-many-coordinates]
+      refutes: [top.filters.false-sequences-suffice]
+    leads:
+      nearness/what-distances-say: In metric spaces sequences also test whether a map is uniformly continuous, [[ana.near.sequences]].
+      compact/what-can-added-space-make: There is an infinite compact Hausdorff space with a countable dense set in which only the sequences that finally stand still converge.
+    note: >-
+      The proof has one idea, to choose one point from each set of a decreasing local base. The next reading but one repeats it with other stages, so set it out in steps that can be reused. Say in the margin that a union of countably many countable sets is countable and that the real numbers are not, [[top.trace.interval-uncountable]]. The picture shows
+      the functions as rows of dots with finitely many places marked. Countable local bases are sufficient and not necessary, so say that a space without them may still be fine. The remark on filters and nets in the witness is a look ahead. The problem x.top.filters.two-topologies belongs after the reading on filters, because its first part needs them.
+
+  - id: what-a-filter-remembers
+    question: What does a limit remember of a family?
+    role: spine
+    exists: dev.top.filters.filters-suffice.close-enough
+    answer: >-
+      Only which sets contain all values from some moment on, or all values close enough to a point. These sets form a filter, and all limits of calculus with a finite value are limits along suitable filters. Filters see the whole topology. A point lies in the closure of a set exactly if a proper filter that contains the set converges to it, a map is continuous exactly if it carries convergent filters to convergent ones with the right limits, and every proper filter has at most one limit exactly if the space is a Hausdorff space.
+    opening: >-
+      In calculus one learns a new definition for each kind of limit, for $n\to\infty$, for $t\to\infty$, for $t\to x$, for $t\to x$ from the right. How many definitions are there? Only one. What changes is the family of sets that count as "close enough".
+    able:
+      - write a given notion of limit as the convergence of the image of a filter
+      - calculate with a base of a filter instead of the filter
+      - prove facts on closures, continuity and separation with filters
+      - decide whether a family of sets can be contained in a proper filter
+    needs:
+      convergence/what-can-sequences-see: What is missing if one has only sequences.
+      gluing-spaces/what-topology-construction-deserve: Convergence in an initial topology.
+      without-distance/what-surrounds-a-point: The neighbourhoods of a point.
+      opens/when-there-enough-opens-tell: Hausdorff spaces.
+    helps:
+      opens/what-replaces-sequences-when-sequences: Nets, and the way from a net to its filter and back.
+    atoms: [top.filters.bases, top.filters.filters-suffice]
+    shows:
+      terms: [top.net.filter, top.net.limits, top.filters.base]
+      proofs: [top.filters.bases.proof, top.filters.filters-suffice.proof]
+      refutes: [top.filters.false-image]
+    leads:
+      forcing/what-dense-sets-ask-filter: In logic a filter collects pieces of information that do not contradict each other. The definition is the same, for an order in place of the subsets of a set.
+      adjoint-order/what-any-relation-between-two: The smaller a set, the larger the filter of all sets that contain it.
+      kill/maps-out: A filter behaves like an ideal turned upside down. The complements of the sets of a filter are closed under finite unions and under smaller sets. In general this is only a likeness. In the Boolean ring of all subsets of a set it is a theorem that the complements of the sets of a filter form an ideal.
+    note: >-
+      The page begins with the four phrases of the definition of a filter base as a table, and asks the reader for a fifth. In parts (a) and (b) of [[top.filters.filters-suffice]] the filter of neighbourhoods is the key, since no point has to be chosen. Compare the proof with the one on sequences side by side. Of [[top.net.limits]] show only the first paragraph here, on filters. The second, on nets, belongs to the next reading.
+      The problem x.top.filters.two-topologies closes the page.
+
+  - id: how-does-one-converge-without-counting
+    question: How does one converge without counting?
+    role: spine
+    exists: dev.top.filters.nets-suffice.many-early-stages
+    answer: >-
+      By stages of which any two have a common later one. The open sets around a point are such stages, and with them the proofs on closure, continuity and unique limits become proofs with nets. A net comes back near a point again and again exactly if a subnet converges to it. But a net can have infinitely many early stages, so a convergent net of numbers need not be bounded.
+    opening: >-
+      Let the numbers $2^{-n}$ be given for all integers $n$, the negative ones included. If $n$ grows, they converge to $0$. But among them are $2,4,8,16,\dots$ So a convergent family of numbers need not be bounded. Which step of the usual proof fails?
+    able:
+      - check that a set of stages is directed
+      - turn a proof with sequences into a proof with nets
+      - find a subnet that converges to a given cluster point
+      - say which facts on sequences fail for nets, and why
+    needs:
+      convergence/what-can-sequences-see: The proofs that are translated here.
+      opens/what-replaces-sequences-when-sequences: Nets and their filters.
+    atoms: [top.filters.nets-suffice, top.filters.subnets]
+    shows:
+      terms: [top.net.stages, top.net.limits, top.net.record, top.net.subnet, top.filters.cluster]
+      proofs: [top.filters.nets-suffice.proof, top.filters.subnets.proof]
+      refutes: [top.filters.false-bounded-net]
+    leads:
+      matching/how-all-limits-built-from: A directed set is an order in which finite families have upper bounds. Along such an order a colimit of sets is easy to describe, since any two elements meet at a common later stage. A limit of a net and a limit in a category are different notions with the same name.
+      infinite-galois/why-topology-needed: The finite extensions inside an infinite one are the stages of a directed set.
+    note: >-
+      Show the proof of the first theorem next to the one for sequences, with the same step names, so that the reader sees that only the stages have changed. The problem x.top.filters.countable-stages closes the page. Its second part shows a directed set on which a net of real numbers converges only if it finally has the value of its limit. Recall how a filter gives a net, [[top.net.recover]], in one sentence.
+
+  - id: what-is-a-sum-without-order
+    question: What is a sum without an order?
+    role: tangent
+    exists: dev.top.filters.unordered-sums.no-first-term
+    answer: >-
+      The limit of the net of all finite sums. It exists for real numbers exactly if the absolute values have bounded finite sums, and then at most countably many terms are different from zero. The integral is a limit of the same kind, with tagged partitions as stages.
+    opening: >-
+      Can uncountably many positive numbers have a finite sum? Never. If numbers that are not negative have a finite sum, all but countably many of them are zero.
+    able:
+      - decide whether a family of real numbers has an unordered sum, and find it
+      - compare the unordered sum with the sum of a series
+      - describe the integral as a limit, with its set of stages
+    needs:
+      convergence/how-does-one-converge-without-counting: Nets.
+    helps:
+      riemann-integral/what-can-calculated: 'Lower and upper sums and the integral. The page recalls them in the margin and shows what it uses.'
+    atoms: [top.filters.unordered-sums, top.filters.riemann-sums]
+    shows:
+      terms: [ana.integral.riemann]
+      proofs: [top.filters.unordered-sums.proof, top.filters.riemann-sums.proof]
+      refutes: [top.filters.false-unordered-series]
+    leads:
+      limit-integral/what-three-theorems: An unordered sum of nonnegative numbers is an integral for the measure that counts points.
+      averages-settle/why-average-coins-converge: The probabilities of the single values of a random number have an unordered sum, so at most countably many of them are positive.
+    note: >-
+      The words series, absolutely convergent and rearrangement come from analysis and are recalled in the margin, with the facts that the harmonic series diverges and the alternating one converges. The picture shows the finite sets of indices as a branching order, with the path $\{1\},\{1,2\},\{1,2,3\},\dots$ that a series takes through it. For the integral the tags play no part in the order, so two different tagged partitions can each be later than the other. This is why antisymmetry is not demanded of stages.
+
+  - id: what-if-a-filter-decides-everything
+    question: What if a filter decides about every set?
+    role: spine
+    exists: dev.top.filters.compact-tests.every-set-decided
+    answer: >-
+      If it is a proper filter, then no larger proper filter exists, and it is called an ultrafilter. In a compact space every ultrafilter converges, and this is what compactness means. In a compact Hausdorff space each has exactly one limit, and a map between two such spaces is continuous exactly if it commutes with these limits. Instead of subsequences one has subnets, since a sequence in a compact space need not have a convergent subsequence.
+    opening: >-
+      Give every bounded sequence of real numbers a limit, also $0,1,0,1,\dots$ A sequence that converges must keep its usual limit, and limits must respect sums and products. Can this be done? It can. But the limit of $0,1,0,1,\dots$ is then $0$ or $1$, and the shifted sequence $1,0,1,0,\dots$ gets the other value.
+    able:
+      - prove that a filter is an ultrafilter by any of three tests
+      - extend a filter to an ultrafilter and use it to find a point
+      - pass between coverings, nets, filters and ultrafilters in questions on compactness
+      - say which statements on subsequences fail in a general compact space
+    needs:
+      convergence/what-a-filter-remembers: Filters, their images and their limits.
+      convergence/how-does-one-converge-without-counting: Nets, subnets and cluster points.
+      gluing-spaces/how-many-coordinates-at-once: The example is a product.
+    helps:
+      compact/why-products-compact-spaces-compact: Tychonoff's theorem, with one proof by ultrafilters.
+    atoms: [top.compact.ultrafilter, top.filters.ultra, top.filters.compact-tests, top.filters.limit-map]
+    shows:
+      terms: [top.compact.sequential]
+      proofs: [top.compact.ultrafilter.proof, top.filters.ultra.proof, top.filters.compact-tests.proof, top.filters.limit-map.proof]
+      refutes: [top.filters.false-subsequence]
+    leads:
+      compactness/how-ultraproduct-prove-again: An ultrafilter also decides which statements are true for most factors of a product of structures.
+      nonstandard/how-one-calculate-with-them: There a bounded sequence is itself a number, and its limit along the ultrafilter is the real number infinitely close to it.
+      compact/what-can-added-space-make: The ultrafilters on a set form a compact Hausdorff space themselves.
+    note: >-
+      Existence of ultrafilters uses Zorn's lemma, which is recalled in the margin with a link, [[grp.order.zorn]]. Tychonoff's theorem is quoted in the witness, and proved in the inquiry on compactness. The proof that a maximal filter splits unions is worth a comparison with the proof that a maximal ideal is prime. In [[top.filters.limit-map]] compactness and separation are existence and uniqueness of limits. Say in one sentence that
+      the topology is determined by the operation that gives each ultrafilter its limit, with a link to [[cat.monads.compact]]. The problem x.top.filters.ultralimit closes the page and answers the opening.
+
+  - id: what-does-equally-close-mean
+    question: What does "equally close everywhere" mean without a distance?
+    role: tangent
+    exists: dev.top.filters.extend.settling-down
+    answer: >-
+      It means that sets of pairs are given, one for each degree of closeness, with three rules in place of the rules for a distance. With such a uniformity one can speak of uniformly continuous maps and of Cauchy filters. Each topological group has one, because two elements $x$ and $y$ can be compared by $x^{-1}y$. On a compact space every continuous map is uniformly continuous. A uniformly continuous map into a complete Hausdorff space extends from a dense part to the whole.
+    opening: >-
+      Does the sum $1!+2!+3!+4!+\cdots$ settle down? For the usual distance certainly not. But call two integers the closer, the larger the $k$ for which their difference is divisible by all of $1,2,\dots,k$. Any given number divides all late terms, so the partial sums get closer and closer to each other. Still there is no integer to which they converge. Something is missing among the integers.
+    able:
+      - check the rules for a uniformity, and find its topology
+      - compare points of a topological group in the same way everywhere
+      - prove that a family settles down without knowing its limit
+      - extend a map from a dense part, and say what goes wrong without completeness
+    needs:
+      convergence/what-a-filter-remembers: Filters, on which both the definition and Cauchy filters rest.
+      convergence/what-if-a-filter-decides-everything: Compact spaces.
+      without-distance/how-few-sets-suffice: The topology of the progressions, in which the sum of factorials is studied.
+    helps:
+      nearness/what-distances-say: Uniformly continuous maps between metric spaces.
+    atoms: [top.filters.uniform-topology, top.filters.group-uniformity, top.filters.compact-uniform, top.filters.extend]
+    shows:
+      terms: [top.filters.uniformity, top.filters.complete, top.groups.definition]
+      proofs: [top.filters.uniform-topology.proof, top.filters.group-uniformity.proof, top.filters.compact-uniform.proof, top.filters.extend.proof]
+      refutes: [top.filters.false-cauchy-sequences]
+    leads:
+      hasse/what-p-adic-number: If closeness is measured with powers of one prime $p$ only, filling the gaps gives the $p$-adic integers.
+      fibres/origin: Whether $y$ lies near $x$ in a group is decided by the one element that takes $x$ to $y$. It is $x^{-1}y$ if one multiplies on the right and $yx^{-1}$ if one multiplies on the left. So a torsor under a topological group is a uniform space too.
+      completion/what-completion: The completion of a ring adds a limit for each family that settles down.
+      nearness/how-gaps-are-filled: The completion of a metric space, with the same description by maps out of it.
+    note: >-
+      Two spaces can be homeomorphic and only one of them complete, as the line and an open interval show, [[top.nearness.squeeze]]. So the words of this page do not belong to the topology. The picture shows the square $X\times X$ with a strip around the diagonal, for the line and for the group of the circle. In the witness the space from the first reading comes back, and the two pages should use the same letters.
+      Name the pattern of the last theorem, that a uniformly continuous map into a complete Hausdorff space is the same on the whole as on the dense part. The problem x.top.filters.factorials closes the page and answers the opening.

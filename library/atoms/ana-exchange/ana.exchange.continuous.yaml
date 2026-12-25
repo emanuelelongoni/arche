@@ -1,0 +1,23 @@
+id: ana.exchange.continuous
+kind: statement
+cluster: ana-exchange
+status: draft
+title: Uniform limits of continuous maps
+gist: A map that is reached at one pace inherits continuity, and also uniform continuity.
+body: |-
+  Let $X$ and $Y$ be metric spaces, and let $f_1,f_2,\ldots:X\to Y$ converge uniformly to $f:X\to Y$.
+
+  (a) If all $f_n$ are continuous at $a\in X$, then so is $f$.
+
+  (b) If all $f_n$ are uniformly continuous, then so is $f$.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+requires:
+- atom: ana.exchange.uniform
+  capability: read
+  reason: The convergence is uniform.
+- atom: ana.near.maps
+  capability: read
+  reason: Continuous and uniformly continuous maps.

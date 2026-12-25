@@ -1,0 +1,43 @@
+id: top.filters.filters-suffice
+kind: statement
+cluster: top-filters
+status: draft
+title: Filters see the whole topology
+gist: Closure, continuity, separation and the topology of a product can all be read from the filters that converge.
+body: |-
+  Let $X$ and $Y$ be topological spaces.
+
+  (a) A point $x\in X$ lies in the closure of $A\subseteq X$ if and only if some proper filter that contains $A$ converges to $x$.
+
+  (b) A function $f:X\to Y$ is continuous at $x$ if and only if $f_*\mathcal F$ converges to $f(x)$ for every proper filter $\mathcal F$ that converges to $x$.
+
+  (c) $X$ is a Hausdorff space if and only if no proper filter converges to two different points of $X$.
+
+  (d) Let $X$ carry the initial topology for functions $f_i:X\to Y_i$ to topological spaces, with $i$ in an index set. A filter $\mathcal F$ on $X$ converges to $x$ if and only if $(f_i)_*\mathcal F$ converges to $f_i(x)$ for every $i$. In particular a filter on a product converges to $x$ exactly if its image under each projection converges to the coordinate of $x$.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+requires:
+- atom: top.nearness.at-a-point
+  capability: read
+  reason: Part (b) is about continuity at a point.
+- atom: top.net.limits
+  capability: read
+  reason: Know convergent filters.
+- atom: top.filters.base
+  capability: read
+  reason: The filters of neighbourhoods and the images of filters occur.
+- atom: top.nearness.closure-interior
+  capability: read
+  reason: Closures are described by filters.
+- atom: top.sep.pairs
+  capability: read
+  reason: Uniqueness of limits characterises Hausdorff spaces.
+- atom: top.built.initial
+  capability: read
+  reason: Part (d) concerns the coarsest topology that makes given maps continuous.
+relations:
+- relation: generalises
+  target: top.filters.first-countable
+  reason: There sequences do the same in spaces with countable local bases.

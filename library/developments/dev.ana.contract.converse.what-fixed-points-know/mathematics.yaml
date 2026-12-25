@@ -1,0 +1,218 @@
+# The mathematics that the reading states in its own prose and that no atom holds, with its certificates (R16).
+- id: m1
+  place: 'The opening: chairs'
+  claim: >
+    Let X be a finite non-empty metric space and T a map X -> X with d(Tx,Ty) < d(x,y) for x != y. If p is a point for which
+    d(p,Tp) is least, then Tp = p; such a point exists. On {0,1,3,7} with the usual distance the map 7->3, 3->1, 1->0, 0->0
+    satisfies the hypothesis and fixes only 0.
+  lean:
+    path: lean/Arche/Developments/WhatFixedPointsKnow/Claim1.lean
+    declaration: Arche.Developments.WhatFixedPointsKnow.Claim1.certificate
+    scope: 'All parts of the claim, for every finite non-empty metric space and every such map: a point whose move is least
+      does not move, and there is one. The four chairs 0, 1, 3, 7 with the map 7 to 3, 3 to 1, 1 to 0, 0 to 0 are computed
+      as real numbers.'
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m2
+  place: 'The opening and ''Somebody moves least'': the map x + 1/x'
+  claim: >
+    T(x) = x + 1/x maps the real numbers x >= 1 into themselves, |Tx - Ty| < |x - y| for x != y, the move is 1/x, it has
+    the greatest lower bound 0 and no least value, and T has no fixed point.
+  lean:
+    path: lean/Arche/Developments/WhatFixedPointsKnow/Claim2.lean
+    declaration: Arche.Developments.WhatFixedPointsKnow.Claim2.certificate
+    scope: All parts of the claim, on the set of the real numbers x >= 1.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m3
+  place: '''Somebody moves least'': the two facts about the moves'
+  claim: >
+    Let T be a map of a metric space to itself with d(Tx,Ty) < d(x,y) for x != y, and f(x) = d(x,Tx). If Tx != x then f(Tx)
+    < f(x). For all x, y one has f(x) <= f(y) + 2 d(x,y), so |f(x) - f(y)| <= 2 d(x,y).
+  lean:
+    path: lean/Arche/Developments/WhatFixedPointsKnow/Claim3.lean
+    declaration: Arche.Developments.WhatFixedPointsKnow.Claim3.certificate
+    scope: All parts of the claim, for every metric space, with the way from x to Tx through y and Ty as in the text.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m4
+  place: Examples of compact spaces
+  claim: >
+    Every finite metric space, the interval [0,1], and every closed bounded subset of R^n are compact (each sequence has
+    a subsequence that converges to a point of the set). The set of real x >= 1 is not: no subsequence of 1,2,3,... converges.
+  lean:
+    path: lean/Arche/Developments/WhatFixedPointsKnow/Claim4.lean
+    declaration: Arche.Developments.WhatFixedPointsKnow.Claim4.certificate
+    scope: All parts of the claim, with compactness defined by sequences as in the text. The closed bounded sets are taken
+      in the line and in the space of n coordinates, for every n. No subsequence of 1, 2, 3, ... converges to any real number.
+      The halving of intervals in the margin note is not followed; the result is taken from Mathlib.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m5
+  place: '''Two proofs with one root'''
+  claim: >
+    Let T be a contraction with the factor q < 1 of a non-empty metric space and f(x) = d(x,Tx). Then f(Tx) <= q f(x), f(T^n
+    x) <= q^n f(x), so for every epsilon > 0 there is x with f(x) < epsilon, and d(x,y) <= (f(x)+f(y))/(1-q) for all x,
+    y. If the space is complete, points y_n with f(y_n) -> 0 form a Cauchy sequence, converge to some p and f(p) = 0. Every
+    compact metric space is complete; the real line is complete and not compact.
+  lean:
+    path: lean/Arche/Developments/WhatFixedPointsKnow/Claim5.lean
+    declaration: Arche.Developments.WhatFixedPointsKnow.Claim5.certificate
+    scope: All parts of the claim, for every non-empty metric space and every real factor q < 1. That points whose moves
+      tend to 0 form a Cauchy sequence is proved without completeness. Compactness is defined by sequences as in the text.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m6
+  place: '''The converse'''
+  claim: >
+    The map x/2 on (0,1] is a contraction without a fixed point. Let x_1, x_2, ... be a Cauchy sequence of different points
+    in a metric space that has no limit there. Its set A of terms is closed, for each n there is rho_n > 0 with d(x_n,x_m)
+    >= rho_n for all m != n, and there are k_1 < k_2 < ... with k_n > n such that all terms from the place k_n on are within
+    rho_n/2 of each other; T(x_n) = x_(k_n) satisfies d(Tx_n,Tx_m) <= d(x_n,x_m)/2 for all n, m and has no fixed point.
+  lean:
+    path: lean/Arche/Developments/WhatFixedPointsKnow/Claim6.lean
+    declaration: Arche.Developments.WhatFixedPointsKnow.Claim6.certificate
+    scope: 'All parts of the claim, for every metric space, with the terms numbered from 0. Also included: no subsequence
+      converges, and by leaving out terms one can make all terms different. The jump is shown to be a contraction without
+      a fixed point for every choice of places k_n as described, and such a choice exists.'
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m7
+  place: The integers with the halving distance
+  claim: >
+    For the halving distance on the integers, T(x) = 1 + 4x divides all distances by 4 and has no fixed point, and this
+    metric space is not complete.
+  lean:
+    path: lean/Arche/Developments/WhatFixedPointsKnow/Claim7.lean
+    declaration: Arche.Developments.WhatFixedPointsKnow.Claim7.certificate
+    scope: All parts of the claim. The halving distance is a distance, 1 + 4x divides it by exactly 4 and fixes no integer,
+      and the space is not complete, because in a complete space the contraction would have a fixed point.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m8
+  place: '''If the first step is not good'': the map of the plane'
+  claim: >
+    Let T(x,y) = (10y, x/20) on the plane. T(0,1) = (10,0), T is not a contraction for the usual distance, T(T(x,y)) = (x/2,
+    y/2), which is a contraction with the factor 1/2, and the origin is the only fixed point of T.
+  lean:
+    path: lean/Arche/Developments/WhatFixedPointsKnow/Claim8.lean
+    declaration: Arche.Developments.WhatFixedPointsKnow.Claim8.certificate
+    scope: All parts of the claim, in the plane with the usual distance. No factor below 1 serves for T, and T done twice
+      multiplies every distance by exactly 1/2.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m9
+  place: The sentence on symmetry
+  claim: >
+    Let S and U be maps of a set to itself with U(S(x)) = S(U(x)) for all x, and let S have exactly one fixed point p. Then
+    U(p) = p. If S has several fixed points, U maps the set of fixed points of S into itself.
+  lean:
+    path: lean/Arche/Developments/WhatFixedPointsKnow/Claim9.lean
+    declaration: Arche.Developments.WhatFixedPointsKnow.Claim9.certificate
+    scope: All parts of the claim, for maps of any set. An example with two points shows that a symmetry may exchange the
+      fixed points if there are several.
+    status: certified
+    axioms: []
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m10
+  place: Problem 'The walk arrives all the same'
+  claim: >
+    Let K be a non-empty compact metric space, T : K -> K with d(Tx,Ty) < d(x,y) for x != y, and p its fixed point. For
+    every x in K the sequence T^n x converges to p.
+  lean:
+    path: lean/Arche/Developments/WhatFixedPointsKnow/Claim10.lean
+    declaration: Arche.Developments.WhatFixedPointsKnow.Claim10.certificate
+    scope: All parts of the claim, for every non-empty compact metric space, with compactness defined by sequences as in
+      the text. That there is exactly one fixed point is included, and the proof of the convergence is that of the solution.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m11
+  place: Problem 'A solution that looks the same in the mirror'
+  claim: >
+    On the continuous real functions on [-1,1] with the distance max |f - g|, which form a complete metric space, (Sf)(t)
+    = f(-t)/2 + t^2 is a contraction with the factor 1/2, it commutes with (Uf)(t) = f(-t), its only fixed point is f(t)
+    = 2t^2, and this is even.
+  lean:
+    path: lean/Arche/Developments/WhatFixedPointsKnow/Claim11.lean
+    declaration: Arche.Developments.WhatFixedPointsKnow.Claim11.certificate
+    scope: All parts of the claim. The distance is the largest gap and is attained, and the space is complete. That there
+      is exactly one fixed point and that it is even is proved from the contraction and the symmetry, as in the solution,
+      and only then is it identified as 2t^2.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m12
+  place: Problem 'Which steps find a hole?'
+  claim: >
+    On the integers with the halving distance let T(x) = 1 + mx with an even integer m. Then d(Tx,Ty) <= d(x,y)/2 for all
+    x, y. T has a fixed point if and only if m = 0 or m = 2; for m = 0 it is 1 and for m = 2 it is -1.
+  lean:
+    path: lean/Arche/Developments/WhatFixedPointsKnow/Claim12.lean
+    declaration: Arche.Developments.WhatFixedPointsKnow.Claim12.certificate
+    scope: 'All parts of the claim, for every even integer m, zero and negative ones included. Also included: each such
+      step without a fixed point shows that the integers with the halving distance are not complete.'
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m13
+  place: The notes 'Enough, not necessary' and 'Why all closed subsets?'
+  claim: >
+    (a) If any two different points of a non-empty metric space have the distance 1, every map T of it to itself with d(Tx,Ty)
+    < d(x,y) for x != y is constant and has a fixed point; if the space is infinite it is not compact. (b) The set X = {(x,
+    sin(1/x)) : 0 < x <= 1} in the plane, with the usual distance, is not complete, and every contraction X -> X has a fixed
+    point.
+  lean:
+    path: lean/Arche/Developments/WhatFixedPointsKnow/Claim13.lean
+    declaration: Arche.Developments.WhatFixedPointsKnow.Claim13.certificate
+    scope: 'All parts of the claim. Part (a) is for every non-empty metric space of this kind, with compactness defined
+      by sequences as in the text. Part (b) is in the plane with the usual distance: if a contraction moved every point,
+      a walk would tend to a point over 0, and the image of the curve under n steps would contain the whole curve near 0,
+      with its heights 1 and -1, although it becomes as small as you like.'
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer

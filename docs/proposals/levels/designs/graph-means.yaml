@@ -11,6 +11,7 @@ readings:
   - id: when-same-graph
     question: What is a graph, and when are two graphs the same?
     role: spine
+    exists: dev.comb.graphs.maps.same-graph
     answer: >-
       A graph says of any two points whether they are neighbours. For every question that does not mention the names of the points, two graphs are the same if a matching of their points respects neighbours and
       non-neighbours. To show that two graphs differ, one looks for a property that every such matching preserves. The numbers of lines at the points are one, and they are not enough. A graph with $n$ points can look like its complement exactly if $n$ or $n-1$ is divisible by 4.
@@ -44,6 +45,7 @@ readings:
   - id: when-can-one-go
     question: When can one get from every point to every other?
     role: spine
+    exists: dev.comb.graphs.connected.every-point
     answer: >-
       When nothing separates them. A graph is connected if walks lead everywhere. Equivalently, every division of its points is crossed by a line, or, every function that does not change along lines is
       constant. The last form carries over to spaces: the space made of the lines is connected exactly if the graph is.
@@ -73,6 +75,7 @@ readings:
   - id: what-holds-together
     question: How few lines hold everything together?
     role: spine
+    exists: dev.comb.graphs.trees.hold-together
     answer: >-
       With $n$ points $n-1$ lines, and the graphs that achieve it are the trees. A line on a cycle is superfluous, and every other line is needed. So a tree is the least that connects, and
       at the same time the most that has no cycle. Between any two of its points there is exactly one path.
@@ -102,6 +105,7 @@ readings:
   - id: when-every-line-once
     question: When can one walk along every line exactly once?
     role: spine
+    exists: dev.comb.graphs.eulerian.every-line-once
     answer: >-
       A walk that passes through a point uses two of its lines. So only the ends can have an odd number of them. This condition is also enough in a connected graph: with no odd point there is a closed walk, and with $2k\ge2$ odd points
       one needs exactly $k$ walks. To visit every point once is a different question, and no such simple test is known.
@@ -129,6 +133,7 @@ readings:
   - id: how-few-colours
     question: How few colours keep neighbours apart?
     role: spine
+    exists: dev.comb.graphs.colouring.how-few-colours
     answer: >-
       A colouring is a map to a complete graph that respects neighbours. So a colouring of $H$ gives one of $G$ as soon as $G$ is mapped to $H$, and mutual neighbours need different colours. Two colours suffice exactly if there is no odd cycle. Coloured one after
       another, with at most $D$ neighbours each, the points need at most $D+1$ colours. But many colours may be needed although there is no large clique.

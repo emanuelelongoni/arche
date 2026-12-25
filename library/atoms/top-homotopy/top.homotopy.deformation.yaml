@@ -1,0 +1,27 @@
+id: top.homotopy.deformation
+kind: statement
+cluster: top-homotopy
+status: draft
+title: What a deformation gives
+gist: A space is homotopy equivalent to each of its deformation retracts, and deformations can be made one after
+  the other.
+body: |-
+  (a) Let $A$ be a deformation retract of $X$. Then the inclusion $A\to X$ is a homotopy equivalence.
+
+  (b) Let $B$ be a deformation retract of $X$ and $A\subseteq B$ a deformation retract of $B$. Then $A$ is a deformation retract of $X$.
+
+  (c) Let $X\subseteq\mathbb R^n$ and $c\in X$ be such that for each $x\in X$ the segment from $c$ to $x$ lies in $X$. Then $\{c\}$ is a deformation retract of $X$.
+
+  (d) The unit sphere $S^{n-1}=\{x\in\mathbb R^n:|x|=1\}$ is a deformation retract of $\mathbb R^n\setminus\{0\}$.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+requires:
+- atom: top.homotopy.deformation-retract
+  capability: read
+  reason: Read what a deformation retract is.
+relations:
+- relation: illuminates
+  target: top.morse.handle
+  reason: There the part of a manifold below a level is a deformation retract of the part below a higher level.

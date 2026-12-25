@@ -2,26 +2,40 @@ id: top.net.recover.proof
 kind: proof
 cluster: top-nets
 status: draft
-body: Compare membership one subset at a time. Mark a member to put it in the record. Test every
-  mark of a starting set to put a recorded set in F.
+title: Compare one set at a time
+gist: A set of the filter has a point, which gives a stage, and a stage has a set of the filter.
+body: |-
+  Let $U\in\mathcal F$. Since $\mathcal F$ is proper, there is a point $a\in U$. For all pairs $(B,b)\ge(U,a)$ we have $b\in B\subseteq U$. So $U\in E(\pi)$.
+
+  Conversely let $U\in E(\pi)$. There is a pair $(A,a)$ with $b\in U$ for all pairs $(B,b)\ge(A,a)$. For every $c\in A$ the pair $(A,c)$ satisfies $(A,c)\ge(A,a)$. So $c\in U$. Hence $A\subseteq U$, and $U\in\mathcal F$. $\blacksquare$
 source:
   path: library/sources/B.x3.5.json
   part: recover.proof
 references:
 - arche.net.recovery
-requires:
-- atom: top.net.inward.proof
-  capability: apply
-  reason: Keep each requested promise.
-- atom: top.net.outward.proof
-  capability: apply
-  reason: Rule out any extra promise.
 proves: top.net.recover
+requires:
+- atom: top.net.filter
+  capability: apply
+  reason: A set of a proper filter has a point, and a larger set belongs to the filter.
+- atom: top.net.record
+  capability: apply
+  reason: Membership in the record gives a stage.
+- atom: top.net.directed
+  capability: apply
+  reason: The pairs are the stages of a net.
+relations:
+- relation: uses
+  target: top.net.inward
+  reason: The first inclusion is stated there by itself.
+- relation: uses
+  target: top.net.outward
+  reason: The second inclusion is stated there by itself, for all filters.
 steps:
 - id: keep
-  output: F is included in E(π).
+  output: Every set of the filter belongs to the record.
 - id: exclude
-  output: E(π) is included in F.
+  output: Every set of the record belongs to the filter.
 lean:
   path: lean/Arche/Lessons/FilterNet.lean
   declaration: Arche.FilterNet.recover

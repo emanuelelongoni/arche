@@ -1,0 +1,51 @@
+# What the reading on the Gaussian integers uses for what. The body is grown from this list by web/lib/proofmap.ts.
+# Every strut is a true dependence: its lower room is used by its upper room.
+alt: >-
+  A map of the proofs. At the left the ground is a fact on the plane: every point has a Gaussian integer at a distance less than 1. It carries the statement that what cannot be split is prime,
+  and this carries unique factorisation. At the right the ground has two rooms: that minus 1 is a square modulo p, by Wilson's theorem, and that there are more pairs than remainders.
+  Together they carry the statement that a prime number 4k + 1 is a sum of two squares. At the top right stands the table of the Gaussian primes, which rests on this statement and on the left middle room.
+caption: 'Read it from the bottom: each strut rises from a fact to one that uses it. The rooms with roots are the facts from the plane and from remainders.'
+height: {wide: 700, narrow: 860}
+ground: {wide: 530, narrow: 500}
+rooms:
+  unique:
+    text: 'One factorisation,<br>up to units'
+    wide: [22, 62, 32, 90]
+    narrow: [24, 62, 44, 96]
+    tone: goal
+  table:
+    text: 'The table of the<br>Gaussian primes'
+    wide: [72, 62, 34, 90]
+    narrow: [76, 62, 44, 96]
+    tone: goal
+  share:
+    text: 'What cannot be<br>split is prime'
+    wide: [26, 300, 32, 90]
+    narrow: [24, 300, 44, 96]
+    tone: shared
+  squares:
+    text: 'A prime $4k+1$ is a<br>sum of two squares'
+    wide: [74, 300, 34, 90]
+    narrow: [75, 300, 46, 96]
+  nearest:
+    text: 'The nearest point of the<br>grid is closer than $1$'
+    wide: [19, 600, 35, 96]
+    narrow: [23, 570, 44, 116]
+    tone: ground
+  root:
+    text: 'Modulo $p = 4k+1$<br>there is an $i$'
+    wide: [57, 600, 30, 96]
+    narrow: [74, 570, 44, 104]
+    tone: ground
+  pairs:
+    text: 'More pairs<br>than remainders'
+    wide: [87, 600, 25, 96]
+    narrow: [50, 760, 48, 100]
+    tone: ground
+struts:
+  - [nearest, share, 15, -20]
+  - [share, unique, 14, -10]
+  - [share, table, 13, 10]
+  - [squares, table, 14, 16]
+  - [root, squares, 14, -10]
+  - [pairs, squares, 14, 16]

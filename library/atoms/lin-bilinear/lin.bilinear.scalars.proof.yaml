@@ -1,0 +1,63 @@
+id: lin.bilinear.scalars.proof
+kind: proof
+cluster: lin-bilinear
+status: draft
+title: Collect the numbers in front of each basis vector
+gist: Each element is one combination of basis vectors with coefficients in the larger field.
+body: |-
+  *The argument*
+
+  *Step 1.* The rule in (a) defines a vector space over $L$. For $b\in L$ the map $\mu_b\colon L\to L$, $a\mapsto ba$, is linear over $K$. Let $b$ act on $V_L$ as $\mu_b\otimes1$. This is additive. The laws $(bc)x=b(cx)$, $1x=x$ and $(b+c)x=bx+cx$ compare linear maps over $K$, and on the products $a\otimes v$ they hold. So they hold everywhere. For $b\in K$ this is the old multiple.
+
+  *Step 2.* The vectors $1\otimes v_i$ are a basis over $L$. Let $(l_k)$ be a basis of $L$ over $K$. Every $x\in V_L$ is in exactly one way a finite sum $\sum_{i,k}c_{ki}\,l_k\otimes v_i$ with $c_{ki}\in K$. Put $a_i=\sum_kc_{ki}l_k$. Then $x=\sum_ia_i\otimes v_i=\sum_ia_i(1\otimes v_i)$, with only finitely many $a_i\ne0$. The $a_i\in L$ and the coefficients $c_{ki}$ determine each other. So the $a_i$ are determined by $x$.
+
+  *Step 3.* There is exactly one $F$ as in (c). The map $(a,v)\mapsto af(v)$ is bilinear over $K$. So there is a map $F$, linear over $K$, with $F(a\otimes v)=af(v)$. We have $F(b(a\otimes v))=baf(v)=bF(a\otimes v)$, and both sides are additive, so $F$ is linear over $L$. It is the only one, because $a\otimes v=a(1\otimes v)$, and such products span $V_L$.
+
+  *Step 4.* The operator $T_L$ exists, and it has the matrix of $T$. Apply step 3 to the map $v\mapsto1\otimes Tv$ from $V$ to $V_L$. If $Tv_j=\sum_ia_{ij}v_i$ with $a_{ij}\in K$, then $T_L(1\otimes v_j)=\sum_i1\otimes a_{ij}v_i=\sum_ia_{ij}(1\otimes v_i)$. The determinant and the characteristic polynomial are computed from the entries of the matrix. So they are the same for $T$ and $T_L$. $\blacksquare$
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+proves: lin.bilinear.scalars
+requires:
+- atom: lin.bilinear.maps
+  capability: apply
+  reason: Let a multiplication act on the first factor.
+- atom: lin.multilinear.tensor-basis
+  capability: apply
+  reason: Expand in a basis of products.
+- atom: lin.bilinear.exists
+  capability: apply
+  reason: Define a map to a space over the larger field by its values on products.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The rule in (a) defines a vector space over $L$.
+  title: The multiples
+- id: s2
+  output: The vectors $1\otimes v_i$ are a basis over $L$.
+  title: The basis
+  after:
+  - s1
+- id: s3
+  output: There is exactly one $F$ as in (c).
+  title: Maps to a space over the larger field
+  after:
+  - s1
+- id: s4
+  output: The operator $T_L$ exists, and it has the matrix of $T$.
+  title: Operators
+  after:
+  - s2
+  - s3
+lean:
+  path: lean/Arche/Lessons/First/L2Tensors/Scalars.lean
+  declaration: Arche.Lessons.First.L2Tensors.Scalars.scalars
+  scope: 'Parts (a), (b), (c), (d) for Mathlib''s TensorProduct L ⊗[K] V, with K ⊆ L given as a homomorphism of
+    fields K → L, and V of any dimension; the equality of dimensions in (b) is proved for infinite dimensions too.
+    The proof follows the four steps: b acts as μ_b ⊗ 1 and the laws are compared on products (the result is shown
+    to be Mathlib''s structure over L), the coefficients c_{ki} are collected, F comes from (a, v) ↦ a f(v), and
+    the matrix of T_L gives the equal determinant and characteristic polynomial, read in L. The basis of products
+    over K and the universal property are taken from Mathlib, as the prose cites them.'

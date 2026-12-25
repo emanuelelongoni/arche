@@ -324,3 +324,15 @@ import Arche.Developments.CountableLists.Claim3
 import Arche.Developments.CountableLists.Claim4
 import Arche.Developments.CountableLists.Claim5
 import Arche.Developments.ProductsComplementHomomorphicSection.Claim1
+import Arche.Developments.EnoughOpens.Claim1
+import Arche.Developments.EnoughOpens.Claim2
+import Arche.Developments.EnoughOpens.Claim3
+import Arche.Developments.EnoughOpens.Claim4
+import Arche.Developments.EnoughOpens.Claim5
+import Arche.Developments.EnoughOpens.Claim6
+import Arche.Developments.Stages.Claim1
+import Arche.Developments.Stages.Claim2
+import Arche.Developments.Stages.Claim3
+import Arche.Developments.Stages.Claim4
+import Arche.Developments.Stages.Claim5
+import Arche.Developments.Stages.Claim6

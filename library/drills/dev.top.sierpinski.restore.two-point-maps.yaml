@@ -1,0 +1,193 @@
+owner: dev.top.sierpinski.restore.two-point-maps
+piles:
+- name: confirm
+  title: What can be confirmed?
+  show: 1
+  place: after "this is what open sets are about"
+  note: '*Suppose it is true.* For each property take a number that has it, perhaps one on the edge, and ask whether some
+    finite precision settles the matter. It does not count that the property could be refuted.'
+  items:
+  - id: dev.top.sierpinski.restore.two-point-maps/confirm-by-measuring
+    marks: {purpose: open-means-confirmable, capability: recognise, about: [top.sierpinski.classify], needs: [], world: real
+        line, load: 2, belief: What can be decided for most numbers can be confirmed.}
+    form: choice
+    many: true
+    question: A real number $x$ is measured. The result is an open interval in which $x$ lies, as short as one likes, but
+      one learns nothing else about $x$. Which properties are such that, whenever $x$ has the property, every sufficiently
+      short interval around $x$ confirms it?
+    options:
+    - $x < 1$
+    - $x \le 1$
+    - $x \ne \tfrac13$
+    - $x$ is a fraction
+    - $x$ is not a whole number
+    notes:
+    - ''
+    - What if $x = 1$?
+    - ''
+    - What lies in every interval?
+    - ''
+    answer:
+    - 0
+    - 2
+    - 4
+    explanation: A number that is less than $1$, different from $\tfrac13$, or not whole has a positive distance from all
+      numbers without the property. An interval shorter than this distance is enough. If $x = 1$, then every interval around
+      $x$ contains numbers greater than $1$, so $x \le 1$ is never confirmed. And every interval contains numbers that are
+      not fractions.
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/TwoPointMaps.lean
+      declaration: Arche.Drills.Items.TwoPointMaps.confirm_by_measuring
+      scope: To be written.
+- name: rows
+  title: Read the rows
+  show: 1
+  place: after the conditions on the rows
+  note: '*Use nothing but the rows.* An open set around a point is a row with a $1$ at its place. Everything that the topology
+    knows, limits included, can be read off from there.'
+  items:
+  - id: dev.top.sierpinski.restore.two-point-maps/read-the-rows
+    marks: {purpose: read-a-space-from-its-maps, capability: apply, about: [top.sierpinski.restore], needs: [], world: finite
+        space, load: 2, belief: A constant sequence has one limit.}
+    form: numbers
+    question: 'Let $S = \lbrace 0, 1 \rbrace$ have the open sets $\varnothing$, $\lbrace 1 \rbrace$ and $S$. A space with
+      the points $a, b, c$ has exactly these continuous maps to $S$, written as the values at $a, b, c$: $\;000, 010, 110,
+      011, 111$. A sequence converges to a point if every open set around the point contains all its terms from some place
+      on.'
+    rows:
+    - How many open sets are there?
+    - How many points has the smallest open set that contains $a$?
+    - To how many points does $b, b, b, \dots$ converge?
+    - To how many points does $a, a, a, \dots$ converge?
+    answer:
+    - 5
+    - 2
+    - 3
+    - 1
+    explanation: The open sets are $\varnothing$, $\lbrace b \rbrace$, $\lbrace a, b \rbrace$, $\lbrace b, c \rbrace$ and
+      the whole. The smallest around $a$ is $\lbrace a, b \rbrace$. Every open set that is not empty contains $b$, so $b,
+      b, b, \dots$ converges to all three points. The only open sets around $a$ are $\lbrace a, b \rbrace$ and the whole,
+      and both contain $a$. But $\lbrace b \rbrace$ and $\lbrace b, c \rbrace$ do not contain $a$. So $a, a, a, \dots$ converges
+      only to $a$.
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/TwoPointMaps.lean
+      declaration: Arche.Drills.Items.TwoPointMaps.read_the_rows
+      scope: To be written.
+- name: key
+  title: Which key?
+  show: 1
+  place: after the paragraph on what can be refuted
+  note: '*Ask what must be open.* A continuous map promises something about open sets of the space of values. Look which
+    one-point set is open there, and translate from it to the question.'
+  items:
+  - id: dev.top.sierpinski.restore.two-point-maps/ones-with-the-other-key
+    marks: {purpose: closed-sets-as-maps, capability: apply, about: [top.sierpinski.repair, top.sierpinski.switch], needs: [],
+      world: real line, load: 2, belief: Continuous maps to two points always mark an open set with 1.}
+    form: choice
+    many: true
+    question: Let the two points $0$ and $1$ form the space in which $\varnothing$, $\lbrace 0 \rbrace$ and $\lbrace 0,
+      1 \rbrace$ are the open sets. For which of these sets $F$ of real numbers is the map continuous that is $1$ on $F$
+      and $0$ at all other real numbers?
+    options:
+    - all $x > 0$
+    - all $x$ with $0 \le x \le 1$
+    - the whole numbers
+    - the fractions
+    - the empty set
+    notes:
+    - Is the set where the map is $0$ open?
+    - ''
+    - ''
+    - Is the set where the map is $0$ open?
+    - ''
+    answer:
+    - 1
+    - 2
+    - 4
+    explanation: The map is continuous exactly if the set where it is $0$ is open, so if $F$ is closed. That holds for the
+      interval with its ends, for the set of whole numbers and for the empty set. The set of all $x > 0$ is open, but its
+      complement is not, since it contains $0$ and no interval around it. The complement of the set of fractions contains
+      no interval at all.
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/TwoPointMaps.lean
+      declaration: Arche.Drills.Items.TwoPointMaps.ones_with_the_other_key
+      scope: To be written.
+- name: detector
+  title: Who notices?
+  show: 1
+  place: after the statement on catching a discontinuity
+  note: '*Not every detector responds.* Pull each set back along the map and look whether the result is open. A set that
+    lies far from the jump, or on one side of it, may notice nothing.'
+  items:
+  - id: dev.top.sierpinski.restore.two-point-maps/which-detects
+    marks: {purpose: detect-a-jump, capability: apply, about: [top.sierpinski.catch], needs: [], world: real line, load: 2,
+      belief: Every open set that separates the two values shows the jump.}
+    form: choice
+    many: true
+    question: Let $h(x) = 0$ for $x \le 0$ and $h(x) = 1$ for $x > 0$, as a map from the real line to itself. For which
+      of these open sets $U$ is the set of all $x$ with $h(x) \in U$ not open, so that $U$ shows that $h$ is not continuous?
+    options:
+    - all $y > \tfrac12$
+    - all $y < \tfrac12$
+    - all $y$ with $-1 < y < 1$
+    - all $y > 2$
+    - all $y$ with $-1 < y < 2$
+    notes:
+    - Which $x$ are sent into it?
+    - ''
+    - ''
+    - Which $x$ are sent into it?
+    - Which $x$ are sent into it?
+    answer:
+    - 1
+    - 2
+    explanation: If $U$ contains $0$ and not $1$, one gets all $x \le 0$, which is not open. This happens for the second
+      and the third set. If $U$ contains $1$ and not $0$, one gets all $x > 0$, which is open. If $U$ contains neither,
+      one gets the empty set, and if it contains both, the whole line.
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/TwoPointMaps.lean
+      declaration: Arche.Drills.Items.TwoPointMaps.which_detects
+      scope: To be written.
+- name: moving
+  title: Appear and disappear
+  show: 1
+  place: after the remark that continuity is one-sided
+  note: '*Hold a point fixed.* Choose one $x$ and mark on the line all parameters $z$ at which it belongs to the set. Do
+    this for a point where something happens.'
+  items:
+  - id: dev.top.sierpinski.restore.two-point-maps/appear-and-disappear
+    marks: {purpose: families-of-open-sets, capability: apply, about: [top.sierpinski.columns], needs: [], world: real line,
+      load: 3, belief: A sudden change is never allowed.}
+    form: choice
+    many: true
+    question: 'For every real number $z$ let $A_z$ be an open set of real numbers. Consider the condition: for each $x$
+      the set of all $z$ with $x \in A_z$ is open. Which families satisfy it?'
+    options:
+    - $A_z$ consists of all $x > z$
+    - $A_0$ is the whole line, and $A_z = \varnothing$ for $z \ne 0$
+    - $A_0 = \varnothing$, and $A_z$ is the whole line for $z \ne 0$
+    - $A_z$ consists of all $x$ with $|x| < |z|$
+    - $A_z$ consists of all $x < 1$ if $z \ge 0$, and of all $x < 0$ if $z < 0$
+    notes:
+    - ''
+    - For which $z$ is $x = 5$ in $A_z$?
+    - ''
+    - ''
+    - Take $x = \tfrac12$.
+    answer:
+    - 0
+    - 2
+    - 3
+    explanation: 'For a fixed $x$ the first family gives all $z < x$, the third all $z \ne 0$, and the fourth all $z$ with
+      $|z| > |x|$. These are open. The second gives only $z = 0$. In the last take $x = \tfrac12$: it belongs to $A_z$ for
+      $z \ge 0$, and this set is not open. A point may be absent at a single parameter. It may not be present at a single
+      parameter.'
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/TwoPointMaps.lean
+      declaration: Arche.Drills.Items.TwoPointMaps.appear_and_disappear
+      scope: To be written.

@@ -1,0 +1,73 @@
+# The mathematics that the reading states in its own prose and that no atom holds, with its certificates (R16).
+- id: m1
+  place: The opening, "A space with one voice" and its note
+  claim: 'Call a set U of real numbers confirmable if for each x in U there is r > 0 such that all y with |y - x| < r lie
+    in U. The set of all x > 0 is confirmable and {0} is not, while the complement of {0} is. U is confirmable if and only
+    if it is open for the usual topology. Every union and every intersection of two confirmable sets is confirmable; the
+    intersection of the sets {x : |x| < 1/n}, n = 1, 2, ..., is {0}.'
+  lean:
+    path: lean/Arche/Developments/TwoPointMaps/Claim1.lean
+    declaration: Arche.Developments.TwoPointMaps.Claim1.certificate
+    scope: To be written.
+    status: open
+- id: m2
+  place: '"The list that was lost"'
+  claim: On a set with three points a, b, c the sets {}, {b}, {a,b}, {b,c}, {a,b,c} are the open sets of a topology, whose
+    continuous maps to S (values at a, b, c) are 000, 010, 110, 011, 111. For any set X, a set L of maps X -> {0,1} is the
+    set of all continuous maps X -> S for some topology on X if and only if L contains the constant maps 0 and 1, with any
+    family of its members (the empty one gives the constant 0) their pointwise maximum, and with any two their pointwise
+    minimum. The topology is then unique.
+  lean:
+    path: lean/Arche/Developments/TwoPointMaps/Claim2.lean
+    declaration: Arche.Developments.TwoPointMaps.Claim2.certificate
+    scope: To be written.
+    status: open
+- id: m3
+  place: '"The other key"'
+  claim: 'Let R = {0,1} have the open sets {}, {0}, {0,1}. Exchanging 0 and 1 is a homeomorphism R -> S. For every space
+    X, g |-> {x : g(x) = 0} is a bijection from the continuous maps X -> R to the open sets of X, and g |-> {x : g(x) =
+    1} is a bijection from them to the closed sets. The map from the real line to R that is 1 only at 0 is continuous, and
+    {0} is not open.'
+  lean:
+    path: lean/Arche/Developments/TwoPointMaps/Claim3.lean
+    declaration: Arche.Developments.TwoPointMaps.Claim3.certificate
+    scope: To be written.
+    status: open
+- id: m4
+  place: '"A detector"'
+  claim: 'Let X and Y be spaces and h : X -> Y a map. Then h is continuous if and only if f o h is continuous for every
+    continuous f : Y -> S. For U in Y and f = 1 on U and 0 elsewhere, f o h is 1 exactly at the points that h sends into
+    U.'
+  lean:
+    path: lean/Arche/Developments/TwoPointMaps/Claim4.lean
+    declaration: Arche.Developments.TwoPointMaps.Claim4.certificate
+    scope: To be written.
+    status: open
+- id: m5
+  place: '"Sets that move", its margin note and its pause'
+  claim: 'Let X and Z be spaces and let A_z be an open set of X for each z in Z. For each x in X the map Z -> S with the
+    value 1 if x lies in A_z and 0 otherwise is continuous if and only if {z : x in A_z} is open. All these maps are continuous
+    if and only if z |-> (the characteristic map of A_z) is continuous from Z to the set of continuous maps X -> S with
+    the coarsest topology for which all evaluations f |-> f(x) are continuous. For X = Z = R and A_z = {x : x < z} the condition
+    holds. Let W be the plane without the points (1/n, 1/n), n = 1, 2, 3, ... Every vertical and every horizontal line contains
+    at most one of these points, so it meets W in a set that is open in the line. W contains (0,0) and is not open in the
+    plane.'
+  lean:
+    path: lean/Arche/Developments/TwoPointMaps/Claim5.lean
+    declaration: Arche.Developments.TwoPointMaps.Claim5.certificate
+    scope: To be written.
+    status: open
+- id: m6
+  place: The two problems
+  claim: '(1) With all four subsets of D = {0,1} open, f |-> {x : f(x) = 1} is a bijection from the continuous maps X ->
+    D to the subsets of X that are open and closed. On the real line these are only the empty set and the whole, and the
+    same two maps are the continuous ones for the topology on the real numbers in which only the empty set and the whole
+    are open. If all subsets of X are open, all maps X -> D are continuous, so the open sets can be read off. (2) For a
+    reflexive and transitive relation <= on X, x <= y if and only if f(x) <= f(y) for every rising map f : X -> {0,1}. The
+    sets where the rising maps are 1 are exactly the sets that contain with a point every larger one; these are the open
+    sets of a topology that is closed under arbitrary intersections.'
+  lean:
+    path: lean/Arche/Developments/TwoPointMaps/Claim6.lean
+    declaration: Arche.Developments.TwoPointMaps.Claim6.certificate
+    scope: To be written.
+    status: open

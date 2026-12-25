@@ -724,7 +724,7 @@ One rarely has to find the factors. A factor is a choice of roots that belong to
    - *Afterwards the reader can* say why infinitely many zeros are not enough in two variables
    - *Needs* [Do its values determine a polynomial?](#polynomial-choices): In one variable a polynomial has at most as many roots as its degree.
    - *Helped by* [Can the values at a few whole numbers decide?](#polynomials): Values that decide, in one variable.
-   - *Leads to* [How can one test with chance?](computation.md#coins-help): Is chance necessary here? For polynomials given by formulas nobody knows a fast method without it.
+   - *Leads to* [How can chance show that a number is not prime?](computation.md#coins-help): Is chance necessary here? For polynomials given by formulas nobody knows a fast method without it.
    - *For the writer:* The wrong turn is "infinitely many zeros are enough, as in one variable". $XY$ vanishes on two lines. What is needed is a grid. Over $\mathbb F_p$ even all points are not enough, as $X^p-X$ shows. The proof goes one variable at a time and is short. End with a use inside mathematics: $\det(AB)=\det A\det B$ holds over every commutative ring if it holds for matrices of whole numbers, because it is one identity between polynomials with whole coefficients.
 
 <a id="gaussian"></a>

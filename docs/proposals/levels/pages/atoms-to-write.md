@@ -2,7 +2,7 @@
 
 # Atoms still to be written
 
-131 atoms that the proposed readings need and the library does not hold: 113 statement, 8 definition, 1 example, 6 proof, 1 construction, 2 comparison.
+133 atoms that the proposed readings need and the library does not hold: 115 statement, 8 definition, 1 example, 6 proof, 1 construction, 2 comparison.
 
 They are grouped by the iteration that needs them first. Nobody has checked the wording but its author: check each statement before an atom is written from it.
 
@@ -48,7 +48,7 @@ They are grouped by the iteration that needs them first. Nobody has checked the 
 
 ## Later
 
-123 atoms.
+125 atoms.
 
 ### Groups
 
@@ -196,7 +196,9 @@ They are grouped by the iteration that needs them first. Nobody has checked the 
 |---|---|---|---|
 | statement | Multiplying integers with $n$ digits, with the carries counted, by three products of halves | Is there a faster way to multiply than the one from school? | The theorems count operations on coefficients. The question is about numbers, and the carries need a bound of their own. |
 | statement | Computing $a^n$ with at most $2\log_2n$ multiplications by repeated squaring | Is there a faster way to multiply than the one from school? | It is the fast method that is used most often when secrets are shared. |
-| statement | The class BPP has polynomial circuits (Adleman) and lies in the second level of the polynomial hierarchy (Sipser, Gács, Lautemann) | Can the coins be replaced? | The question of the title. |
+| statement | If a fast algorithm with coins is wrong with a probability of at most $\frac13$ at every input, then the majority of $t$ independent runs is wrong with a probability of at most $e^{-t/18}$. So the error can be made smaller than $2^{-\|x\|}$ for every input $x$ in polynomial time. | How can chance show that a number is not prime? | The definition of BPP takes the number $\frac13$, and the reader has to see that nothing depends on it. The proof is one line from prob.finite.hoeffding (b), with $t$ variables that take the values $0$ and $1$. |
+| statement | For every problem in BPP and every length $n$ there is one word of random bits, of polynomial length, that gives the right answer for all inputs of length $n$. So every problem in BPP has circuits of polynomial size (Adleman). | Can the coins be replaced? | One list of coins for all inputs is the first answer to the question of the title. The proof makes the error smaller than $2^{-n}$ by repetition and adds the errors over the $2^n$ inputs. |
+| statement | The class BPP lies in the second level of the polynomial hierarchy (Sipser, Gács, Lautemann) | Can the coins be replaced? | It says that coins are not stronger than two alternations of "there is" and "for all". The proof covers all words by few translates of the set of good words, which is possible if and only if the set is large. |
 | statement | A two-approximation for vertex cover, a logarithmic one for set cover, and the $0.878$ approximation of Goemans and Williamson for the largest cut | When does a simple rule come close? | The inquiry has no approximation algorithm at all. |
 | statement | If the travelling salesman problem without the triangle inequality has a polynomial-time approximation within a constant factor then P = NP | When does a simple rule come close? | The other half. |
 | statement | The group of an elliptic curve in key exchange, and why the generic square-root methods are the best generic ones (Shoup) | How hard is it to undo a power? | The library has the methods and the curve; the bound that gives trust is missing. |

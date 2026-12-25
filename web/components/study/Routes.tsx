@@ -3,7 +3,7 @@
 import { createContext, Fragment, useContext, useEffect, useRef, useState, type ReactNode } from "react";
 import { onDone } from "../../lib/study/drilled";
 import type { Belief } from "../../lib/study/known";
-import { answers, arrange, knows, said, type Placing, type Rests } from "../../lib/study/next";
+import { answers, arrange, asked, knows, said, type Placing, type Rests } from "../../lib/study/next";
 import { reader } from "../../lib/study/reader";
 
 const Fit = createContext<Set<string>>(new Set());
@@ -43,7 +43,7 @@ export function Routes({ proofs }: { proofs: { id: string; needs: Rests | null; 
     let gone = false;
     const list = JSON.parse(listed) as { id: string; needs: Rests | null }[];
     const look = async () => {
-      if (!reader || !list.some((p) => p.needs) || (!answers().length && said().from === null)) return;
+      if (!reader || !list.some((p) => p.needs) || (!answers().length && !asked(said()))) return;
       const d = await placing().catch(() => null);
       // Nothing moves under somebody who reads a proof, or who was sent to one.
       if (!d || gone || box.current?.querySelector("details.route[open]") || list.some((p) => location.hash === `#${p.id}`)) return;

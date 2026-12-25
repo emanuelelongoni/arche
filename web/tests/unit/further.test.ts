@@ -4,10 +4,10 @@ import { DAY, type Belief } from "../../lib/study/known.ts";
 import { arrange, further, knows, type Further, type NextData, type Said } from "../../lib/study/next.ts";
 
 const step = (id: string, from: number[], more: Partial<Further> = {}): Further => ({ id, kind: "deepen", href: `/atom/${id}`, title: id, why: "", from, needs: [], ...more });
-const reading = (id: string, needs: number[]) => ({ id, slug: id, title: id, href: "", inquiry: "q", written: true, needs, opens: 0, questions: [] });
-const d = (...steps: Further[]) => ({ readings: [reading("a", []), reading("b", [0]), reading("c", [])], owner: {}, devs: {}, inquiries: [], background: [], further: steps }) as unknown as NextData;
+const reading = (id: string, needs: number[]) => ({ id, slug: id, title: id, href: "", inquiry: "q", written: true, needs, tree: 0, minutes: 20, opens: 0, questions: [] });
+const d = (...steps: Further[]) => ({ subjects: [{ id: "groups", title: "Groups" }], readings: [reading("a", []), reading("b", [0]), reading("c", [])], owner: {}, devs: {}, inquiries: [], background: [], further: steps }) as unknown as NextData;
 const has = (...held: number[]) => ({ held }) as unknown as Belief;
-const said = (more: Partial<Said> = {}): Said => ({ v: 1, from: 0.5, lacks: [], began: null, ended: null, says: {}, later: {}, goal: null, set: {}, ...more });
+const said = (more: Partial<Said> = {}): Said => ({ v: 1, from: 0.5, far: null, focus: [], scope: null, lacks: [], began: null, ended: null, says: {}, later: {}, goal: null, set: {}, ...more });
 const now = Date.UTC(2026, 11, 24, 12);
 const chosen = (data: NextData, b: Belief, s: Said, at = now) => further(data, b, [], s, at, "deepen")?.id ?? null;
 
@@ -49,7 +49,7 @@ test("proofs stand in the order in which the reader can follow them", () => {
 });
 
 test("a page is arranged only for somebody of whom enough is known", () => {
-  const data = { readings: ["a", "b", "c", "e"].map((id) => reading(id, [])), owner: { a: 0, b: 1, c: 2, e: 3 }, devs: {} };
+  const data = { subjects: [{ id: "groups", title: "Groups" }], readings: ["a", "b", "c", "e"].map((id) => reading(id, [])), owner: { a: 0, b: 1, c: 2, e: 3 }, devs: {} };
   const answer = (drill: string, at: number, by?: "next") => ({ drill, at, by, case: String(at), result: "right" as const, given: null });
   const eight = ["a", "b", "c", "e", "a", "b", "c", "e"].map((x, i) => answer(x, i + 1));
   assert.equal(knows(data, [], said()), null);

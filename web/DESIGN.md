@@ -14,7 +14,7 @@ What `web/` looks like and why. Written before the code, and corrected where bui
 | `/inquiry/<name>` | One inquiry: its question, the answer it teaches, its spine and its side branches, what it takes from other inquiries. |
 | `/plan`, `/plan/<tree>` | The whole plan: every subject with its treatises and inquiries, designed or only outlined, the ideas that run through several subjects, and the seven questions. |
 | `/library/<subject>` | What the library has of a subject, in the order of chapters; a page for each chapter. Only ring theory has one. |
-| `/next` | How to go on, one step deeper, one into another subject, what to come back to, and where one is. At first, at most 16 questions that find it. |
+| `/next` | What to do now, for 15, 30 or 60 minutes: what comes back, how to go on, a step deeper or across. Assessments of each subject, and where one is. |
 | `/find` | The whole library: by name, by another name, by a formula or by a question. The crown holds what the plan has thought about; this and the next are the ways to the rest. |
 | `/library` | All subjects, each with its families, which are the clusters of the catalogue. |
 | `/family/<cluster>` | One family: its definitions and statements, each after what it needs, then its examples, false claims and exercises, folded. |
@@ -137,9 +137,11 @@ The description is a YAML file of rooms and struts; the body is computed when th
 
 ## What next
 
-- **One proposal, large, with its reason in words**, then two others. The reason names what the choice was made by: what the reading needs and whether the reader seems to have it, what stands on it, the aim if there is one. No percentage, no score, no time, no streak.
+- **A session, as a list or one thing at a time** (`study/Next.tsx`, `Session`). It stays as it was laid out while one works through it. The two forms are there to be compared; one of them will go.
+- **One reading, large, with its reason in words**, then two others behind a fold. The reason names what the choice was made by: what the reading needs and whether the reader seems to have it, what stands on it, the aim if there is one. No percentage, no score, no clock, no streak. The minutes a reading takes are a rough help for choosing.
 - **A question of the placement says nothing about the answer**: no verdict, no colour. All answers and explanations are at the end, folded. *Not sure* stands beside *Answer*, as large.
-- **The plant** (`study/Grown.tsx`) is the plan of the readings, the needed below. A full leaf is had, a pale one uncertain, a bright one proposed, an outline later. Every leaf is a link: nothing is locked, and nothing is greyed so that it looks locked.
+- **What comes back is a question, never the page again** (`study/Asked.tsx`). After a miss and its explanation the same is asked in other words.
+- **The plant** (`study/Grown.tsx`) is the plan of the readings of one subject, the needed below. A full leaf is had, a pale one uncertain, a bright one proposed, an outline later. Every leaf is a link: nothing is locked, and nothing is greyed so that it looks locked.
 - **The reader may contradict it** everywhere: *I know this*, *I do not*, *Not this week*.
 
 ## A theorem

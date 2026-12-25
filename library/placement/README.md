@@ -4,7 +4,7 @@ Which questions tell whether a reader already has what a reading gives, and whic
 
 ## The questions
 
-There is one file for each tree of the plan, `<tree>.yaml`, and one for its steps, `steps/<tree>.yaml`. The page `/next` uses the trees named in `web/lib/placed.ts`, today only groups; the others are kept ready and checked. [groups.yaml](groups.yaml) names readings of [the plan](../../docs/proposals/levels) as `inquiry/reading`, and for each a list of questions, the most telling first:
+There is one file for each tree of the plan, `<tree>.yaml`, and one for its steps, `steps/<tree>.yaml`. The page `/next` uses every tree that has a file here. [groups.yaml](groups.yaml) names readings of [the plan](../../docs/proposals/levels) as `inquiry/reading`, and for each a list of questions, the most telling first:
 
 - `drill: <id>`, a drill of [library/drills](../drills);
 - `check: <reading>.check-NN`, an older exercise of the reading. Only a choice, a table and a single number can be asked here.
@@ -21,7 +21,7 @@ What a reading needs is not repeated here. It comes from the plan, `docs/proposa
 4. **It asks for one reading.** If it can only be answered with a later reading, it belongs there.
 5. **Two for each reading**, so that one can be asked again on another day in another form.
 
-Whoever writes a reading names its two questions here. A reading without a question can still be proposed: then what is known about it comes from its neighbours only.
+Whoever writes a reading names its two questions here. When a reader comes back to a reading later, any of its other drills may be asked too, so those need words that stand alone as well. A reading without a question can still be proposed: then what is known about it comes from its neighbours only.
 
 ## Steps further
 

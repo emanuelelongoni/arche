@@ -1,28 +1,47 @@
-import { readFileSync } from "node:fs";
+import { readdirSync, readFileSync } from "node:fs";
 import path from "node:path";
 import { expect, test, type Page } from "@playwright/test";
 import { parse } from "yaml";
 
 const root = path.join(import.meta.dirname, "..", "..", "..");
-const placement = parse(readFileSync(path.join(root, "library/placement/groups.yaml"), "utf8")).readings as Record<string, { drill?: string; check?: string; needs?: string[] }[]>;
+const folder = path.join(root, "library/placement");
+const placement = Object.assign({}, ...readdirSync(folder).filter((f) => f.endsWith(".yaml")).map((f) => parse(readFileSync(path.join(folder, f), "utf8")).readings)) as Record<string, { drill?: string; check?: string; needs?: string[] }[]>;
 const log = (page: Page) => page.evaluate(() => (JSON.parse(localStorage.getItem("arche-drills") ?? '{"log":[]}') as { log: { drill: string; result: string; by?: string; p?: number; at: number }[] }).log);
-const begin = async (page: Page, step: number, without: string[] = []) => {
+/** Says how far one has come with groups, from 0 to 3, and which of the things that questions use one lacks. */
+const tell = async (page: Page, step: number, without: string[] = []) => {
   await page.goto("/next");
-  await page.locator('input[name="from"]').nth(step).check();
+  await page.getByLabel("How far in Groups").selectOption(String(step));
+  if (without.length) await page.getByText("What the questions may use").click();
   for (const w of without) await page.getByRole("checkbox", { name: w }).uncheck();
+};
+const begin = async (page: Page, step: number, without?: string[]) => {
+  await tell(page, step, without);
   await page.getByRole("button", { name: "Begin", exact: true }).click();
 };
-const heading = /^Question (\d+), of 16/;
-/** Says "Not sure" until the placement is over. */
+const session = (page: Page) => page.locator(".next__plan");
+/** Says "Not sure" until the questions are over, and tells how many there were. */
 async function unsure(page: Page) {
-  for (let i = 1; i <= 17; i++) {
-    const next = page.getByText(new RegExp(`^Question ${i}, of 16`));
-    await expect(next.or(page.locator(".next__offers").first())).toBeVisible();
+  for (let i = 1; i <= 25; i++) {
+    const next = page.getByText(new RegExp(`^Question ${i}, of \\d+`));
+    await expect(next.or(session(page))).toBeVisible();
     if (!(await next.isVisible())) return i - 1;
     await page.getByRole("button", { name: "Not sure", exact: true }).click();
   }
   throw new Error("The questions do not end.");
 }
+/** Somebody who answered long ago, and has written nothing else down. */
+const before = async (page: Page, log: { drill: string; result?: string; days: number; by?: "next" }[], said: object = {}) => {
+  await page.goto("/next");
+  await page.evaluate(
+    ([l, s]) => {
+      const at = (days: number, i: number) => Date.now() - days * 86_400_000 + i;
+      localStorage.setItem("arche-drills", JSON.stringify({ v: 1, piles: {}, met: {}, log: (l as { drill: string; result?: string; days: number; by?: string }[]).map(({ days, ...x }, i) => ({ result: "right", given: null, ...x, at: at(days, i) })) }));
+      localStorage.setItem("arche-next", JSON.stringify({ v: 1, from: 0.33, lacks: [], began: null, ended: null, says: {}, later: {}, goal: null, ...(s as object) }));
+    },
+    [log, said] as const,
+  );
+  await page.reload();
+};
 
 for (const width of [1280, 390])
   test(`somebody who is sure of nothing is sent to the beginning (${width})`, async ({ page }) => {
@@ -30,11 +49,12 @@ for (const width of [1280, 390])
     page.on("pageerror", (e) => errors.push(String(e)));
     await page.setViewportSize({ width, height: 900 });
     await begin(page, 0);
-    await expect(page.getByText(heading)).toBeVisible();
+    await expect(page.getByText(/^Question 1, of \d+/)).toBeVisible();
     const n = await unsure(page);
     expect(n).toBeGreaterThanOrEqual(6);
     expect((await log(page)).every((l) => l.by === "next" && l.result === "helped" && l.p! > 0 && l.p! < 1)).toBe(true);
-    await expect(page.locator("[data-first] .next__title")).toHaveAttribute("href", /group-laws|grp\.foundations/);
+    await expect(page.locator("[data-first] .next__title")).toHaveAttribute("href", /^\/read\//);
+    await expect(page.locator(".next__found")).toContainText("Nothing seems to be there for certain yet");
     // All readings and the reader's answers; other proposals may stand in a third list.
     for (const text of [/^All \d+ readings/, /^Your answers to the \d+ questions/]) await expect(page.locator(".next__all > summary", { hasText: text })).toHaveCount(1);
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(width);
@@ -60,7 +80,7 @@ test("nothing is said about an answer during the questions, and one may stop", a
   if (await drill.locator("input").count()) for (const i of await drill.locator("input").all()) await i.fill("1");
   else await drill.locator(".drill__opts button").first().click();
   await page.getByRole("button", { name: "Answer", exact: true }).click();
-  await expect(page.getByText(/^Question 2, of 16/)).toBeVisible();
+  await expect(page.getByText(/^Question 2, of \d+/)).toBeVisible();
   await expect(page.locator(".drill__after")).toHaveCount(0);
   await page.getByRole("button", { name: "Stop here" }).click();
   await expect(page.locator("[data-first] .next__title")).toBeVisible();
@@ -76,8 +96,7 @@ test("a question is not asked of somebody who lacks what it uses", async ({ page
 });
 
 test("what the reader says about themselves counts, and so does what they want to reach", async ({ page }) => {
-  await page.goto("/next");
-  await page.locator('input[name="from"]').nth(1).check();
+  await tell(page, 1);
   await page.getByRole("button", { name: "Propose something without questions" }).click();
   const first = page.locator("[data-first] .next__title");
   const before = await first.getAttribute("href");
@@ -86,31 +105,74 @@ test("what the reader says about themselves counts, and so does what they want t
   const second = await first.getAttribute("href");
   await page.locator("[data-first]").getByRole("button", { name: "Not this week" }).click();
   await expect(first).not.toHaveAttribute("href", second!);
-  await page.locator(".next__goal select").selectOption("sylow");
+  await page.getByLabel("Is there something you want to reach?").selectOption("sylow");
   await expect(page.locator("[data-first] .why")).toContainText("It is on the way to");
   // Each thing said carries its time.
   const said = await page.evaluate(() => JSON.parse(localStorage.getItem("arche-next")!) as { set: Record<string, number> });
-  expect(Object.keys(said.set).sort()).toEqual(["from", "goal", "later", "says"]);
+  expect(Object.keys(said.set).sort()).toEqual(["far", "goal", "later", "says", "scope"]);
 });
 
-test("what was answered some time ago comes back, with a question not asked last", async ({ page }) => {
-  await page.goto("/next");
-  await page.evaluate(() => {
-    const at = Date.now() - 4 * 86_400_000;
-    const log = ["placement/which-are-groups", "placement/what-always-holds"].map((drill, i) => ({ drill, result: "right", given: null, at: at + i, by: "next" }));
-    localStorage.setItem("arche-drills", JSON.stringify({ v: 1, piles: {}, met: {}, log }));
-    localStorage.setItem("arche-next", JSON.stringify({ v: 1, from: 0.33, lacks: [], began: null, ended: null, says: {}, later: {}, goal: null }));
-  });
-  await page.reload();
-  const back = page.locator("section", { has: page.getByRole("heading", { name: "Keep" }) });
+test("what was answered some time ago comes back with another question, and not as a page to read again", async ({ page }) => {
+  await before(page, ["placement/which-are-groups", "placement/what-always-holds"].map((drill) => ({ drill, days: 12, by: "next" })));
+  const back = page.locator('.next__plan [data-kind="back"]');
   await expect(back.locator("li")).toHaveCount(2);
   await back.getByRole("button", { name: "Ask me" }).first().click();
-  await back.getByRole("button", { name: "Show me" }).click();
+  await back.getByRole("button", { name: "Show me" }).or(back.getByRole("button", { name: "Not sure" })).first().click();
   await expect(back.locator(".drill__after")).toBeVisible();
-  const last = (await log(page)).at(-1)!;
-  expect(last.drill).toBe("placement/undo-in-the-right-order");
-  await back.getByRole("button", { name: "Close" }).click();
-  await expect(back.locator("li")).toHaveCount(1);
+  const first = (await log(page)).at(-1)!;
+  expect(["placement/which-are-groups", "placement/what-always-holds"]).not.toContain(first.drill);
+  expect(first.by).toBe("next");
+  // It was not there, so the same thing is asked in another way.
+  await back.getByRole("button", { name: "Ask me again, in another way" }).click();
+  await expect(back.locator(".drill__after")).toHaveCount(0);
+  await back.getByRole("button", { name: "Show me" }).or(back.getByRole("button", { name: "Not sure" })).first().click();
+  expect((await log(page)).at(-1)!.drill).not.toBe(first.drill);
+  await expect(back.locator("[data-done]")).toHaveCount(1);
+  // The other one is still where it was.
+  await expect(back.locator("li")).toHaveCount(2);
+});
+
+test("an hour also holds something to write from memory, which is compared and then judged by oneself", async ({ page }) => {
+  await before(page, ["fibres/equal-cosets", "fibres/uniform-fibres"].flatMap((r) => (placement[r] ?? []).map((q) => ({ drill: q.check ?? q.drill!, days: 5 }))), { from: 0.66 });
+  await expect(page.locator('[data-kind="write"]')).toHaveCount(0);
+  await page.getByRole("button", { name: "60 minutes" }).click();
+  const write = page.locator('.next__plan [data-kind="write"]');
+  await write.getByRole("button", { name: "Write it down" }).click();
+  await expect(write).toContainText("Without looking");
+  await expect(write.locator(".next__compare")).toHaveCount(0);
+  await write.getByRole("button", { name: "Compare it with the page" }).click();
+  await expect(write.locator(".next__compare").first()).toBeVisible();
+  await write.getByRole("button", { name: "Something was missing" }).click();
+  expect((await log(page)).at(-1)).toMatchObject({ result: "helped", drill: expect.stringMatching(/\/from-memory$/) });
+});
+
+for (const width of [1280, 390])
+  test(`one may ask about a subject at any time, and see one thing at a time (${width})`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 900 });
+    await tell(page, 1);
+    await page.getByRole("button", { name: "Propose something without questions" }).click();
+    await page.getByRole("button", { name: "Ask me about Topology" }).click();
+    const n = await unsure(page);
+    expect(n).toBeGreaterThanOrEqual(5);
+    expect(n).toBeLessThanOrEqual(12);
+    const topology = new Set(Object.values(parse(readFileSync(path.join(folder, "topology.yaml"), "utf8")).readings as typeof placement).flatMap((l) => l.map((q) => q.check ?? q.drill!)));
+    expect((await log(page)).filter((l) => topology.has(l.drill)).length).toBeGreaterThan(0);
+    await expect(page.locator("li", { hasText: /^Topology/ }).locator(".tag")).toHaveText("last asked today");
+    await page.getByRole("button", { name: "One at a time" }).click();
+    await expect(page.locator(".next__one")).toHaveCount(1);
+    await expect(session(page)).toHaveCount(0);
+    await page.reload();
+    await expect(page.locator(".next__one")).toHaveCount(1);
+    for (let i = 0; i < 12 && (await page.getByRole("button", { name: "Pass over this" }).isVisible()); i++) await page.getByRole("button", { name: "Pass over this" }).click();
+    await expect(page.getByText("That was all for now.")).toBeVisible();
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(width);
+  });
+
+test("what one wants to study now is proposed first", async ({ page }) => {
+  await page.goto("/next");
+  await page.getByRole("checkbox", { name: /Combinatorics/ }).check();
+  await page.getByRole("button", { name: "Propose something without questions" }).click();
+  await expect(page.locator("[data-first] .why")).toContainText("Combinatorics, about");
 });
 
 test("an exercise answered in a reading is kept once", async ({ page }) => {
@@ -132,14 +194,13 @@ test("an exercise answered in a reading is kept once", async ({ page }) => {
 for (const width of [1280, 390])
   test(`somebody who has come far is offered a step deeper and one into another subject (${width})`, async ({ page }) => {
     await page.setViewportSize({ width, height: 900 });
-    await page.goto("/next");
-    await page.locator('input[name="from"]').nth(0).check();
+    await tell(page, 0);
     await page.getByRole("button", { name: "Propose something without questions" }).click();
     await expect(page.locator("[data-first] .next__title")).toBeVisible();
     // A beginner is not sent away from the beginning.
     await expect(page.locator(".next__step")).toHaveCount(0);
-    await page.getByRole("button", { name: /^Ask me/ }).last().click();
-    await page.locator('input[name="from"]').nth(3).check();
+    await page.getByRole("button", { name: "Change what you said about yourself" }).click();
+    await page.getByLabel("How far in Groups").selectOption("3");
     await page.getByRole("button", { name: "Propose something without questions" }).click();
     for (const kind of ["deepen", "expand"]) {
       const step = page.locator(`.next__step[data-kind="${kind}"]`);

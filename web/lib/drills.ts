@@ -20,7 +20,7 @@ interface RawDrill {
   rows?: string[];
   make?: string;
   answer?: unknown;
-  marks?: { needs?: string[] };
+  marks?: { purpose?: string; load?: 1 | 2 | 3; needs?: string[] };
   lean?: LeanRecord;
 }
 interface RawPile {
@@ -107,8 +107,26 @@ export function askers(): Record<string, string> {
 }
 /** What a drill may ask for beyond what its owner assumes, by name. */
 export const background = () => parse(readFileSync(path.join(DIR, "background.yaml"), "utf8")) as Record<string, { title: string }>;
-/** What a drill asks for of that. */
-export const drillNeeds = (id: string) => read().drills.get(id)?.marks?.needs ?? [];
+/** What a drill asks for of that, and how hard its writer thinks it is. */
+export const drillMarks = (id: string) => {
+  const m = read().drills.get(id)?.marks;
+  return { purpose: m?.purpose ?? id, hard: m?.load ?? 2, needs: m?.needs ?? [] };
+};
+/** Words by which a question leans on its page, as in tools/placement.py. */
+const LEANS = /\b(above|earlier|in this section|this proof|the (first|second) proof|as stated|opening example)\b/i;
+/** The fixed drills that a reading or statement asks and that can be asked anywhere, and how many it shows. */
+export function drillsOf(owner: string): { ids: string[]; shown: number } {
+  const { piles, drills } = read();
+  const own = [...piles].filter(([at]) => at.startsWith(`${owner}#`)).map(([, p]) => p);
+  const ids = own.flatMap((p) => p.items.flatMap((i) => ("use" in i && i.use ? [i.use] : "form" in i && i.id ? [i.id] : [])));
+  return {
+    ids: [...new Set(ids)].filter((id) => {
+      const d = drills.get(id);
+      return d && d.form !== "make" && d.form !== "tool" && !LEANS.test(d.question);
+    }),
+    shown: own.reduce((n, p) => n + (p.show ?? p.items.length), 0),
+  };
+}
 
 /** A pile with its fixed drills set. `older` finds an exercise of the older kind; one drill or family that is missing is an error. */
 export function pileOf(owner: string, name: string, older: (id: string) => { item: PileItem; lean?: LeanRecord } | null): PileView | null {

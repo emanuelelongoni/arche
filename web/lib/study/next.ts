@@ -1,7 +1,8 @@
 // What this browser knows about the reader for the page `/next`, and what follows from it. The answers are in the
 // log of the drills (drilled.ts), so that everything a reader answers anywhere counts; here is only what they said.
 import { drilled, saidAt, toldKept, type Logged } from "./drilled.ts";
-import { believe, comeBack, DAY, FEWEST, proposals, type Answer, type Belief, type Evidence } from "./known.ts";
+import { believe, DAY, FEWEST, proposals, restOf, still, type Answer, type Asking, type Belief, type Evidence, type Rest } from "./known.ts";
+import type { DrillView } from "../drill";
 import type { Reader } from "./reader";
 
 export interface NextReading {
@@ -17,9 +18,15 @@ export interface NextReading {
   inquiry: string;
   role: "spine" | "tangent" | "bridge";
   needs: number[];
+  /** The place of its subject. */
+  tree: number;
   /** How many readings stand on it. */
   opens: number;
-  questions: { id: string; guess: number; needs: string[] }[];
+  /** How long it takes, roughly. */
+  minutes: number;
+  /** Whether it has a statement that can be asked for from memory. */
+  recall: boolean;
+  questions: { id: string; guess: number; needs: string[]; hard?: 1 | 2 | 3 }[];
   at: [number, number];
 }
 /** A step from what the reader has: deeper into it, or into another subject. */
@@ -37,6 +44,7 @@ export interface Further {
   idea?: string;
 }
 export interface NextData {
+  subjects: { id: string; title: string }[];
   readings: NextReading[];
   further: Further[];
   inquiries: { id: string; title: string }[];
@@ -49,15 +57,22 @@ export interface NextData {
 
 /** What the belief about a reader needs, without what `/next` shows: for other pages, at `/next/known`. */
 export interface Placing {
-  readings: Pick<NextReading, "id" | "needs" | "questions">[];
+  readings: Pick<NextReading, "id" | "needs" | "tree" | "questions">[];
+  subjects: NextData["subjects"];
   owner: Record<string, number>;
   devs: Record<string, number>;
 }
 
 export interface Said {
   v: 1;
-  /** How far they say they have come, from 0 to 1; null before they were asked. */
+  /** How far they say they have come, from 0 to 1; null before they were asked. Once it was asked about groups only. */
   from: number | null;
+  /** The same for each subject, by its name. What is missing here was not said. */
+  far: Record<string, number> | null;
+  /** The subjects they want to study now; all, if there are none. */
+  focus: string[];
+  /** What the assessment is about: see `scopeOf`. */
+  scope: string | null;
   /** What they say they do not know, of what a question may ask for. */
   lacks: string[];
   /** When the placement began and ended. */
@@ -73,7 +88,7 @@ export interface Said {
   set: Partial<Record<Field, number>>;
 }
 type Field = Exclude<keyof Said, "v" | "set">;
-const nothing = (): Said => ({ v: 1, from: null, lacks: [], began: null, ended: null, says: {}, later: {}, goal: null, set: {} });
+const nothing = (): Said => ({ v: 1, from: null, far: null, focus: [], scope: null, lacks: [], began: null, ended: null, says: {}, later: {}, goal: null, set: {} });
 
 export function said(r?: Reader | null): Said {
   try {
@@ -111,10 +126,31 @@ const ON_ITS_PAGE = 0.5;
 /** Of the answers about one reading only the latest count: what was not known a month ago may be known now. */
 const LATEST = 5;
 
-export function evidence(d: Placing, log: Logged[], s: Said): Evidence[] {
+/** The answers about each reading, in order of time. */
+export function byReading(d: Placing, log: Logged[]): Logged[][] {
+  const out: Logged[][] = d.readings.map(() => []);
+  for (const l of log) out[readingOf(d, l.drill)]?.push(l);
+  return out;
+}
+/** For each reading when to come back to it. What was answered well about the readings on it lets it rest longer. */
+export function rests(d: Placing, log: Logged[]): (Rest | null)[] {
+  const own = byReading(d, log);
+  const above: number[][] = d.readings.map(() => []);
+  d.readings.forEach((r, i) => {
+    const good = own[i].filter((l) => l.result === "right").map((l) => l.at);
+    if (good.length) r.needs.forEach((j) => above[j].push(...good));
+  });
+  return own.map((ls, i) => restOf(ls.map((l) => ({ answer: ANSWER[l.result], at: l.at })), above[i]));
+}
+
+export function evidence(d: Placing, log: Logged[], s: Said, now = Date.now()): Evidence[] {
   const out: Evidence[] = [];
+  const answers = byReading(d, log);
+  const rest = rests(d, log);
   d.readings.forEach((r, of) => {
-    const own = log.filter((l) => readingOf(d, l.drill) === of);
+    const own = answers[of];
+    // What was there may be forgotten, so an old answer says less than a new one, and the doubt comes back by itself.
+    const there = rest[of] ? still(rest[of], now) : 1;
     const last = new Map(own.map((l) => [`${l.drill}#${l.case ?? ""}`, l]));
     const kept = [...last.values()].sort((a, b) => b.at - a.at);
     const says = s.says[r.id];
@@ -122,25 +158,88 @@ export function evidence(d: Placing, log: Logged[], s: Said): Evidence[] {
       // What they say about themselves replaces the answers before it.
       if (says && l.at < says.at) continue;
       const q = r.questions.find((x) => x.id === l.drill);
-      out.push({ of, answer: ANSWER[l.result], guess: q?.guess ?? 0.25, weight: l.by === "next" ? 1 : ON_ITS_PAGE });
+      out.push({ of, answer: ANSWER[l.result], guess: q?.guess ?? 0.25, hard: q?.hard, weight: (l.by === "next" ? 1 : ON_ITS_PAGE) * there });
     }
     if (says) out.push({ of, answer: says.has ? "right" : "unsure", guess: 0.12 });
   });
   return out;
 }
 
-export const beliefOf = (d: Placing, log: Logged[], s: Said): Belief => believe(d.readings, s.from ?? 0, evidence(d, log, s));
+/** How far they said they have come in each subject. */
+export const farOf = (d: Placing, s: Said) => d.subjects.map(({ id }) => s.far?.[id] ?? (id === "groups" ? s.from : null));
+/** Whether they were asked anything yet. */
+export const asked = (s: Said) => s.far !== null || s.from !== null;
+export const beliefOf = (d: Placing, log: Logged[], s: Said, now = Date.now(), many?: number): Belief => believe(d.readings, farOf(d, s), evidence(d, log, s, now), many);
 
-/** The readings on the way to an inquiry, itself included. */
-export function wayTo(d: NextData, goal: string): Set<number> {
+/** The readings that some readings stand on, themselves included. */
+export function below(d: Placing, from: number[]): Set<number> {
   const way = new Set<number>();
   const add = (i: number) => {
     if (way.has(i)) return;
     way.add(i);
     d.readings[i].needs.forEach(add);
   };
-  d.readings.forEach((r, i) => r.inquiry === goal && add(i));
+  from.forEach(add);
   return way;
+}
+
+/** What an assessment is about, and how long it may be. */
+export interface Scope extends Asking {
+  among: boolean[];
+  /** The subjects it speaks of, by their places. */
+  trees: number[];
+}
+/**
+ * An assessment by its name.
+ *
+ * - `all`: every subject in which the reader says they have come somewhere, or that they want to study.
+ * - `tree:<subject>`: that subject, and what it needs of others.
+ * - `before:<subject>`: for somebody who has not begun there, only what its first readings need, and whether they are new. A few questions before one begins.
+ * - `inquiry:<id>`: an inquiry with all it stands on.
+ * - `check:<subject>`: what the reader once had there, and the readings next to it. A few questions, when the doubt has grown.
+ */
+export function scopeOf(d: NextData, name: string, s: Said, log: Logged[]): Scope {
+  const [kind, id] = name.split(":");
+  const tree = d.subjects.findIndex((t) => t.id === id);
+  const all = d.readings.map((_, i) => i);
+  const of = (l: Iterable<number>, fewest: number, most: number): Scope => {
+    const set = new Set(l);
+    return { among: all.map((i) => set.has(i)), trees: [...new Set([...set].map((i) => d.readings[i].tree))], fewest, most };
+  };
+  const inTree = all.filter((i) => d.readings[i].tree === tree);
+  if (kind === "tree") return of(below(d, inTree), 5, 12);
+  if (kind === "before") {
+    const first = inTree.filter((i) => d.readings[i].needs.every((j) => d.readings[j].tree !== tree));
+    return of(below(d, first), 2, 6);
+  }
+  if (kind === "inquiry") return of(below(d, all.filter((i) => d.readings[i].inquiry === id)), 3, 10);
+  if (kind === "check") {
+    const own = byReading(d, log);
+    const had = inTree.filter((i) => own[i].length || s.says[d.readings[i].id]);
+    return of([...had, ...inTree.filter((i) => d.readings[i].needs.some((j) => had.includes(j)))], 2, 6);
+  }
+  const some = d.subjects.flatMap(({ id }, k) => ((farOf(d, s)[k] ?? 0) > 0 || s.focus.includes(id) ? [k] : []));
+  return of(some.length ? below(d, all.filter((i) => some.includes(d.readings[i].tree))) : all, 6, Math.min(24, 8 + 4 * Math.max(1, some.length)));
+}
+
+/** The readings on the way to an inquiry, itself included. */
+export const wayTo = (d: NextData, goal: string): Set<number> => below(d, d.readings.flatMap((r, i) => (r.inquiry === goal ? [i] : [])));
+
+/** Of so many answers the subjects are counted to see what the reader is at. */
+const LATELY = 40;
+/** Below this it is hardly probable that the reader can follow a reading and that it is new. */
+const OPEN = 0.08;
+/**
+ * What each subject is worth to this reader now. What they chose counts most. Without a choice it is what they
+ * worked on lately, and a little less for each proposal there that they put off.
+ */
+function drawn(d: NextData, log: Logged[], s: Said, now: number): number[] {
+  const n = d.subjects.map(() => 0);
+  const lately = log.slice(-LATELY).map((l) => readingOf(d, l.drill)).filter((i) => i >= 0);
+  lately.forEach((i) => (n[d.readings[i].tree] += 1 / lately.length));
+  const off = d.subjects.map(() => 0);
+  d.readings.forEach((r) => (s.later[r.id] ?? 0) > now && off[r.tree]++);
+  return d.subjects.map(({ id }, k) => (s.focus.length ? (s.focus.includes(id) ? 4 : 1) : 1 + n[k]) * 0.9 ** off[k]);
 }
 
 /** What to read next: the first, and at most two others, from other inquiries where there are any. */
@@ -148,11 +247,23 @@ export function choose(d: NextData, b: Belief, log: Logged[], s: Said, now: numb
   const way = s.goal ? wayTo(d, s.goal) : null;
   const latest = log.length ? readingOf(d, log[log.length - 1].drill) : -1;
   const begun = latest < 0 ? null : d.readings[latest].inquiry;
-  const worth = d.readings.map((r, i) => (1 + 0.15 * Math.log2(1 + r.opens)) * (r.role === "spine" ? 1 : 0.75) * (r.inquiry === begun ? 1.15 : 1) * (way?.has(i) ? 6 : 1));
+  const subject = drawn(d, log, s, now);
+  const worth = d.readings.map((r, i) => subject[r.tree] * (1 + 0.15 * Math.log2(1 + r.opens)) * (r.role === "spine" ? 1 : 0.75) * (r.inquiry === begun ? 1.15 : 1) * (way?.has(i) ? 6 : 1));
   const not = new Set(d.readings.flatMap((r, i) => ((s.later[r.id] ?? 0) > now ? [i] : [])));
-  const [first, ...rest] = proposals(b, { worth, not });
+  const all = proposals(b, { worth, not });
+  // What the reader said they want comes first, as long as anything there is open, even if it is less certain to fit:
+  // the way to their aim, or a subject they chose, and only then what that subject needs of others.
+  const among = (set: Set<number>) => proposals(b, { worth, not: new Set([...not, ...d.readings.flatMap((_, i) => (set.has(i) ? [] : [i]))]) });
+  const chosen = d.readings.flatMap((r, i) => (s.focus.includes(d.subjects[r.tree].id) ? [i] : []));
+  // Within a subject they chose, the most probable is better than something elsewhere, even if they may have it already.
+  const own = chosen.filter((i) => !not.has(i) && b.edge[i] > OPEN).sort((x, y) => b.edge[y] * worth[y] - b.edge[x] * worth[x]);
+  const [first] = [...(way ? among(way) : [...own, ...among(below(d, chosen))]), ...all];
   if (first === undefined) return [];
+  const rest = [...new Set([...own, ...all])].filter((i) => i !== first);
   const out = [first];
+  // The second is from another subject, if one has as much to offer, and the third from another inquiry.
+  const other = rest.find((i) => d.readings[i].tree !== d.readings[first].tree && (!s.focus.length || s.focus.includes(d.subjects[d.readings[i].tree].id)));
+  if (other !== undefined && b.edge[other] > 0.4) out.push(other);
   for (const i of [...rest.filter((i) => d.readings[i].inquiry !== d.readings[first].inquiry), ...rest])
     if (out.length < 3 && !out.includes(i) && (out.length < 2 || d.readings[i].inquiry !== d.readings[out[1]].inquiry || rest.length < 3)) out.push(i);
   return out;
@@ -172,7 +283,7 @@ export interface Rests {
 export function knows(d: Placing, log: Logged[], s: Said, many?: number): Belief | null {
   const assessed = s.began !== null && s.ended !== null && log.filter((l) => l.by === "next" && l.at >= s.began! && l.at <= s.ended!).length >= FEWEST;
   const e = evidence(d, log, s);
-  return assessed || (e.length >= 8 && new Set(e.map((x) => x.of)).size >= 4) ? believe(d.readings, s.from ?? 0, e, many) : null;
+  return assessed || (e.length >= 8 && new Set(e.map((x) => x.of)).size >= 4) ? believe(d.readings, farOf(d, s), e, many) : null;
 }
 /**
  * Proofs in the order in which this reader can follow them. First those of which they firmly have everything, all
@@ -221,13 +332,16 @@ export function further(d: NextData, b: Belief, log: Logged[], s: Said, now: num
   return best;
 }
 
-/** Readings to be asked about again, the longest overdue first. */
-export function due(d: NextData, b: Belief, log: Logged[], now: number): number[] {
-  return d.readings
-    .map((_, i) => ({ i, at: comeBack(log.filter((l) => readingOf(d, l.drill) === i).map((l) => ({ answer: ANSWER[l.result], at: l.at }))) }))
-    // What was never there does not come back; it is read.
-    .filter((x) => x.at !== null && x.at <= now && b.held[x.i] >= 0.4)
-    .sort((x, y) => x.at! - y.at!)
+/** Readings to be asked about again, the most endangered first. What the next reading needs counts double. */
+export function due(d: NextData, b: Belief, log: Logged[], now: number, next?: number): number[] {
+  const needed = next === undefined ? null : below(d, [next]);
+  return rests(d, log)
+    .flatMap((r, i) => {
+      // What was never there does not come back; it is read.
+      if (!r || r.due > now || b.held[i] < 0.4) return [];
+      return [{ i, worth: (1 - still(r, now) + (r.good ? 0 : 0.3)) * (needed?.has(i) ? 2 : 1) * (1 + 0.15 * Math.log2(1 + d.readings[i].opens)) }];
+    })
+    .sort((x, y) => y.worth - x.worth)
     .map((x) => x.i);
 }
 
@@ -236,5 +350,119 @@ export function questionFor(d: NextData, of: number, log: Logged[], s: Said, sin
   const when = (id: string) => log.findLast((l) => l.drill === id)?.at ?? 0;
   const can = d.readings[of].questions.filter((q) => !q.needs.some((n) => s.lacks.includes(n)) && when(q.id) < since);
   return can.length ? can.reduce((a, q) => (when(q.id) < when(a.id) ? q : a)).id : null;
+}
+
+/** A question that a review may ask, with what its writer marked. */
+export interface Pooled {
+  id: string;
+  purpose: string;
+  hard: 1 | 2 | 3;
+  needs: string[];
+}
+/** Everything that may be asked about a reading, as `/next/questions/<reading>` gives it. */
+export interface Asks {
+  drills: DrillView[];
+  pool: Pooled[];
+  /** Statements to be written down from memory, as HTML, with a proof to compare. */
+  recall: { atom: string; plain: string; question: string; statement: string; proof: string }[];
+}
+/**
+ * The question for coming back to a reading. After one that went wrong it is another with the same purpose: the same
+ * thing asked in other words. After one that went well it is a purpose not asked before, and a harder one each time.
+ * The same question comes again only when there is no other.
+ */
+export function again(pool: Pooled[], log: Logged[], lacks: string[], now: number): Pooled | null {
+  const ids = new Set(pool.map((q) => q.id));
+  const own = log.filter((l) => ids.has(l.drill));
+  const last = own.at(-1);
+  const lastly = pool.find((q) => q.id === last?.drill);
+  const met = new Set(own.map((l) => pool.find((q) => q.id === l.drill)!.purpose));
+  const good = restOf(own.map((l) => ({ answer: ANSWER[l.result], at: l.at })))?.good ?? 0;
+  const worth = (q: Pooled) => {
+    const at = own.findLast((l) => l.drill === q.id)?.at;
+    const old = at === undefined ? 20 : Math.min(15, (now - at) / DAY / 10);
+    const fits = last && last.result !== "right" ? (q.purpose === lastly?.purpose ? 30 : 0) : met.has(q.purpose) ? 0 : 6;
+    return old + fits - 4 * Math.abs(q.hard - Math.min(3, 1 + good)) - (q.id === last?.drill ? 60 : 0);
+  };
+  const can = pool.filter((q) => !q.needs.some((n) => lacks.includes(n)));
+  return can.length ? can.reduce((a, q) => (worth(q) > worth(a) ? q : a)) : null;
+}
+
+/** A thing to do now. */
+export type Item =
+  | { kind: "back"; of: number }
+  | { kind: "assess"; scope: string; why: "begin" | "doubt" }
+  | { kind: "read"; of: number }
+  | { kind: "write"; of: number }
+  | { kind: "step"; step: Further };
+/** Minutes that each takes, but for a reading, which knows its own. */
+export const TAKES = { back: 2, assess: 6, write: 10, step: 10 };
+/** More than so many questions about old things in one go would be a chore. */
+const MOST_BACK = 6;
+/** After so many readings since the last assessment, or so many days with any, a few questions are worth their time. */
+const CHECK = { readings: 6, days: 14 };
+
+/** The subject about which most is doubtful: read since and answered only on its own page, or faded. Null if none is. */
+export function mostDoubt(d: NextData, b: Belief, log: Logged[]): number | null {
+  const own = byReading(d, log);
+  const n = d.subjects.map(() => 0);
+  d.readings.forEach((r, i) => {
+    if (own[i].length && (own[i].every((l) => l.by !== "next") || (b.held[i] > 0.25 && b.held[i] < 0.75))) n[r.tree]++;
+  });
+  const most = Math.max(...n);
+  return most > 0 ? n.indexOf(most) : null;
+}
+/**
+ * The subject in which a check is due, or null. Measured on invented learners (docs/proposals/next/evidence.md), when
+ * exactly it comes matters little; that it comes at all matters much. So it follows the work and not the calendar:
+ * after some readings, or after two weeks in which there was at least one. Who does not study is asked nothing.
+ */
+export function doubtful(d: NextData, b: Belief, log: Logged[], s: Said, now: number): number | null {
+  const since = s.ended ?? (log.length ? log[0].at - 1 : now);
+  const read = new Set(log.filter((l) => l.by !== "next" && l.at > since).map((l) => readingOf(d, l.drill)));
+  read.delete(-1);
+  return read.size >= CHECK.readings || (read.size > 0 && now - since > CHECK.days * DAY) ? mostDoubt(d, b, log) : null;
+}
+
+/**
+ * What to do now, in this order, for the minutes one has: first what is about to be lost, rather what the next
+ * reading needs, from changing subjects; then, if it is worth it, a few questions; then something new; and with an
+ * hour also something to write from memory, and a step off the way.
+ */
+export function today(d: NextData, b: Belief, log: Logged[], s: Said, now: number, minutes: number): Item[] {
+  const out: Item[] = [];
+  const [next] = choose(d, b, log, s, now);
+  const back = due(d, b, log, now, next).slice(0, Math.min(MOST_BACK, Math.max(2, Math.round((minutes * 0.3) / TAKES.back))));
+  // Neighbours from different subjects, or at least inquiries, as far as there are any.
+  while (back.length) {
+    const was = out.at(-1);
+    const r = was?.kind === "back" ? d.readings[was.of] : null;
+    let k = r ? back.findIndex((i) => d.readings[i].tree !== r.tree) : 0;
+    if (k < 0) k = Math.max(0, back.findIndex((i) => d.readings[i].inquiry !== r!.inquiry));
+    out.push({ kind: "back", of: back.splice(k, 1)[0] });
+  }
+  const own = byReading(d, log);
+  if (next !== undefined) {
+    const k = d.readings[next].tree;
+    const known = d.readings.some((r, i) => r.tree === k && (own[i].length || s.says[r.id]));
+    const doubt = doubtful(d, b, log, s, now);
+    // Nothing is asked before a subject that needs nothing and in which one says one has not begun.
+    const said = farOf(d, s)[k] ?? 0;
+    if (!known && (said > 0 || d.readings.some((r) => r.tree === k && r.needs.some((j) => d.readings[j].tree !== k && !own[j].length)))) out.push({ kind: "assess", scope: `${said > 0 ? "tree" : "before"}:${d.subjects[k].id}`, why: "begin" });
+    else if (doubt !== null) out.push({ kind: "assess", scope: `check:${d.subjects[doubt].id}`, why: "doubt" });
+    out.push({ kind: "read", of: next });
+  }
+  if (minutes >= 45) {
+    // Met some days ago, and never yet written down without the page.
+    const write = d.readings.flatMap((r, i) => {
+      const at = own[i].at(-1)?.at ?? 0;
+      return r.recall && at && now - at > 2 * DAY && b.held[i] >= 0.5 && !own[i].some((l) => l.drill.includes("/from-memory")) ? [{ i, at }] : [];
+    });
+    if (write.length) out.push({ kind: "write", of: write.sort((x, y) => y.at - x.at)[0].i });
+    const day = Math.floor(now / DAY);
+    const step = further(d, b, log, s, now, day % 2 ? "expand" : "deepen") ?? further(d, b, log, s, now, day % 2 ? "deepen" : "expand");
+    if (step) out.push({ kind: "step", step });
+  }
+  return out;
 }
 export const answers = () => drilled().log;

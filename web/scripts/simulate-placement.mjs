@@ -1,6 +1,8 @@
 // How well the placement does on invented learners. This compares ways of asking under stated
 // assumptions; it says nothing about how people learn. Results: docs/proposals/next/README.md.
 //
+// Each learner is asked about one subject, with all it needs of others, the subjects in turn.
+//
 //   node scripts/simulate-placement.mjs [learners of each kind]
 import { availableParallelism } from "node:os";
 import path from "node:path";
@@ -48,11 +50,12 @@ function run(way, kind, seed, nodes, stop) {
   const guess = nodes.map(() => 0.2);
   const left = nodes.map(() => 2);
   const evidence = [];
-  let b = believe(nodes, from / 3, evidence);
+  const far = [from / 3];
+  let b = believe(nodes, far, evidence);
   for (;;) {
     const open = left.map((l) => l > 0);
     let i;
-    if (stop) i = ask(b, open, guess, evidence.length);
+    if (stop) i = ask(b, open, guess, evidence.length, { fewest: 5, most: 12 });
     else if (way === "none" || evidence.length === FIXED) i = null;
     else if (way === "edge") { const g = gains(b, guess); i = open.reduce((m, o, j) => (o && (m < 0 || g[j] > g[m]) ? j : m), -1); }
     else if (way === "even") i = open.reduce((m, o, j) => (o && (m < 0 || Math.abs(b.held[j] - 0.5) < Math.abs(b.held[m] - 0.5)) ? j : m), -1);
@@ -63,7 +66,7 @@ function run(way, kind, seed, nodes, stop) {
     const x = random();
     const answer = who.has[i] ? (x < 1 - who.slip ? "right" : "wrong") : x < who.guess ? "right" : x < who.guess + who.unsure ? "unsure" : "wrong";
     evidence.push({ of: i, answer, guess: 0.2 });
-    b = believe(nodes, from / 3, evidence);
+    b = believe(nodes, far, evidence);
   }
   const best = proposals(b, { worth: nodes.map(() => 1) }).slice(0, 3);
   const fits = (i) => !who.has[i] && nodes[i].needs.every((j) => who.has[j]);
@@ -84,20 +87,27 @@ const mean = (l) => l.reduce((a, b) => a + b, 0) / l.length;
 if (isMainThread) {
   const each = Number(process.argv[2] ?? 200);
   const root = path.join(import.meta.dirname, "..", "..");
-  const nodes = placed(root, readPlan(root)).map(({ id, needs }) => ({ id, needs }));
+  const all = placed(root, readPlan(root));
+  const subjects = [...new Set(all.map((p) => p.tree))].map((tree) => {
+    const way = new Set();
+    const add = (i) => way.has(i) || (way.add(i), all[i].needs.forEach(add));
+    all.forEach((p, i) => p.tree === tree && add(i));
+    const own = [...way].sort((x, y) => x - y);
+    return own.map((i) => ({ id: all[i].id, needs: all[i].needs.map((j) => own.indexOf(j)) }));
+  });
   const jobs = KINDS.flatMap((_, kind) => [...WAYS.map((way) => ({ way, kind, stop: false })), { way: "edge", kind, stop: true }]);
   const seeds = Array.from({ length: each }, (_, i) => i + 1);
   const workers = Math.min(4, availableParallelism());
   const parts = await Promise.all(
-    Array.from({ length: workers }, (_, w) => new Promise((ok, no) => new Worker(import.meta.filename, { workerData: { nodes, jobs, seeds: seeds.filter((s) => s % workers === w) } }).on("message", ok).on("error", no))),
+    Array.from({ length: workers }, (_, w) => new Promise((ok, no) => new Worker(import.meta.filename, { workerData: { subjects, jobs, seeds: seeds.filter((s) => s % workers === w) } }).on("message", ok).on("error", no))),
   );
-  console.log(`${nodes.length} readings, ${each} invented learners of each kind`);
+  console.log(`${all.length} readings in ${subjects.length} subjects, ${each} invented learners of each kind`);
   jobs.forEach((j, k) => {
     const rows = parts.flatMap((p) => p[k]);
     const m = (key) => mean(rows.map((r) => r[key]).filter((x) => x !== null)).toFixed(3);
     console.log([KINDS[j.kind].padEnd(32), (j.stop ? "edge, with stop" : j.way).padEnd(16), `asked ${m("asked")}`, `right ${m("right")}`, `brier ${m("brier")}`, `first fits ${m("first")}`, `first ready ${m("ready")}`, `of three ${m("three")}`].join("  "));
   });
 } else {
-  const { nodes, jobs, seeds } = workerData;
-  parentPort.postMessage(jobs.map((j) => seeds.map((s) => run(j.way, j.kind, s, nodes, j.stop))));
+  const { subjects, jobs, seeds } = workerData;
+  parentPort.postMessage(jobs.map((j) => seeds.map((s) => run(j.way, j.kind, s, subjects[s % subjects.length], j.stop))));
 }

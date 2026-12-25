@@ -1324,3 +1324,44 @@ with Fig("flat", 116) as f:
     f.line(X(-3), Y(0), X(3), Y(0), "h"); f.line(X(-3), Y(1), X(3), Y(1), "h")
     curve(f, lambda x: math.exp(-1 / (x * x)) if abs(x) > 0.05 else 0.0, X, Y, -3, 3, "x")
     f.dot(X(0), Y(0)); f.text(X(0), 112, "0"); f.text(X(3) + 6, Y(1) + 4, "1", "start")
+
+
+# ---------------------------------------------------------------- How is a sum compared with an integral?
+reading("dev.ana.series.stirling.pack-of-cards")
+
+# The logarithm with its chords between whole numbers; the slivers are filled.
+with Fig("chords", 158) as f:
+    X, Y = (lambda x: -86 + 104 * x), (lambda y: 142 - 116 * y)
+    n = 3
+    f.path(f"M{n1(X(1))} {n1(Y(0))}" + "".join(f"L{n1(X(k))} {n1(Y(math.log(k)))}" for k in range(1, n + 1)) + f"L{n1(X(n))} {n1(Y(0))}Z", "wash")
+    for k in range(1, n):
+        f.line(X(k), Y(math.log(k)), X(k + 1), Y(math.log(k + 1)))
+        f.line(X(k + 1), Y(0), X(k + 1), Y(math.log(k + 1)), "h")
+    curve(f, math.log, X, Y, 1, n + 0.05, "x")
+    f.line(X(1) - 8, Y(0), X(n) + 12, Y(0), "h")
+    for k in range(1, n + 1):
+        f.dot(X(k), Y(math.log(k))); f.text(X(k), 156, str(k), size=12)
+
+# The saw, the function q with this slope and 0 at whole numbers, and the one with average 0 after it.
+with Fig("saw", 190) as f:
+    X = lambda x: 40 + 68 * x
+    rows = ((34, 48, lambda u: u - 0.5, "_s_"), (92, 200, lambda u: u * (u - 1) / 2, "_q_"), (156, 200, lambda u: u * (u - 1) / 2 + 1 / 12, ""))
+    for y0, k, g, name in rows:
+        f.line(X(0) - 6, y0, X(3) + 6, y0, "h")
+        for i in range(3):
+            curve(f, lambda x: g(x - i), X, lambda v: y0 - k * v, i, i + 1, "x")
+        if name:
+            f.text(22, y0 + 4, name)
+    for i in range(4):
+        f.line(X(i), 8, X(i), 176, "h"); f.text(X(i), 189, str(i), size=12)
+
+# Twenty throws of a coin: the chance of each number of heads.
+with Fig("throws", 136) as f:
+    N = 20
+    for k in range(3, 18):
+        p = math.comb(N, k) / 2 ** N
+        h = 108 * p / 0.1762
+        f.box(12 + 16 * (k - 3), 118 - h, 14, h, "m" if k == 10 else "wash", r=0)
+    f.line(6, 118, 256, 118, "h")
+    for k in (5, 10, 15):
+        f.text(19 + 16 * (k - 3), 133, str(k), size=12)

@@ -1,0 +1,96 @@
+# The mathematics that the reading states in its own prose and that no atom holds, with its certificates (R16).
+- id: m1
+  place: Opening, the cards
+  claim: >
+    52! has exactly 68 digits; 52! lies between 8.06e67 and 8.07e67, and sqrt(2 pi 52) (52/e)^52 lies between 8.05e67 and
+    8.06e67. (Prove the second as tightly as is reasonable and say so.)
+  lean:
+    path: lean/Arche/Developments/PackOfCards/Claim1.lean
+    declaration: Arche.Developments.PackOfCards.Claim1.certificate
+    scope: To be written.
+    status: open
+- id: m2
+  place: '''A sum with half ends'''
+  claim: >
+    For f with a continuous slope on [1, n], n >= 1 a whole number, s(x) = x - k - 1/2 for k <= x < k+1: f(1) + ... + f(n)
+    = integral of f from 1 to n + (f(1) + f(n))/2 + integral of s f' from 1 to n. On [0, 1], for every c: integral of f
+    = (1-c) f(1) + c f(0) - integral of (x-c) f'(x).
+  lean:
+    path: lean/Arche/Developments/PackOfCards/Claim2.lean
+    declaration: Arche.Developments.PackOfCards.Claim2.certificate
+    scope: To be written.
+    status: open
+- id: m3
+  place: '''Up to one number'' and the exercise ''The rest settles down'''
+  claim: >
+    With q(x) = (x-k)(x-k-1)/2 for k <= x <= k+1: q is continuous, -1/8 <= q <= 0; ln n! = n ln n - n + 1 + (ln n)/2 + integral
+    from 1 to n of s(x)/x, and this integral equals the integral of q(x)/x^2, which falls with n and has a limit L; it exceeds
+    L by at most 1/(8n). So n!/(sqrt(n) (n/e)^n) goes to C = e^(1+L), the quotient divided by C lies between 1 and e^(1/(8n)),
+    and e^(7/8) <= C <= e.
+  lean:
+    path: lean/Arche/Developments/PackOfCards/Claim3.lean
+    declaration: Arche.Developments.PackOfCards.Claim3.certificate
+    scope: To be written.
+    status: open
+- id: m4
+  place: '''Equally many heads'', the chance'
+  claim: >
+    If n!/(sqrt(n) (n/e)^n) goes to C > 0, then sqrt(n) (2n)!/(n! n! 4^n) goes to sqrt(2)/C. Among the 4^n rows of 2n throws
+    exactly (2n)!/(n! n!) have n heads. For n = 10 the chance is between 0.176 and 0.177.
+  lean:
+    path: lean/Arche/Developments/PackOfCards/Claim4.lean
+    declaration: Arche.Developments.PackOfCards.Claim4.certificate
+    scope: To be written.
+    status: open
+- id: m5
+  place: Exercise 'Powers of the sine'
+  claim: >
+    With I_m the integral of sin^m from 0 to pi/2: (m+2) I_(m+2) = (m+1) I_m; I_(2n) = (pi/2) (2n)!/(n! n! 4^n); (m+1) I_m
+    I_(m+1) = pi/2 for all m; pi/(2(m+1)) <= I_m^2 <= pi/(2m) for m >= 1; m I_m^2 goes to pi/2.
+  lean:
+    path: lean/Arche/Developments/PackOfCards/Claim5.lean
+    declaration: Arche.Developments.PackOfCards.Claim5.certificate
+    scope: To be written.
+    status: open
+- id: m6
+  place: '''Equally many heads'', the end'
+  claim: >
+    sqrt(n) (2n)!/(n! n! 4^n) goes to 1/sqrt(pi), so C = sqrt(2 pi) and n!/(sqrt(2 pi n) (n/e)^n) goes to 1. Follow the
+    page (from the claims before), and do not quote Mathlib's Stirling formula.
+  lean:
+    path: lean/Arche/Developments/PackOfCards/Claim6.lean
+    declaration: Arche.Developments.PackOfCards.Claim6.certificate
+    scope: To be written.
+    status: open
+- id: m7
+  place: '''A smoother and smoother saw'''
+  claim: >
+    b_1 = x - 1/2, b_2 = x^2/2 - x/2 + 1/12, b_3 = x^3/6 - x^2/4 + x/12: each has the one before as its slope and the integral
+    0 over [0, 1]; b_2(0) = b_2(1) = 1/12, b_3(0) = b_3(1) = 0. If a polynomial has a slope with integral 0 over [0, 1],
+    it has the same value at 0 and 1. 1^3 + ... + n^3 = n^4/4 + n^3/2 + 3n^2/12 = (1 + ... + n)^2.
+  lean:
+    path: lean/Arche/Developments/PackOfCards/Claim7.lean
+    declaration: Arche.Developments.PackOfCards.Claim7.certificate
+    scope: To be written.
+    status: open
+- id: m8
+  place: Problem 'Two averages'
+  claim: >
+    The n-th root of n!, divided by (n+1)/2, goes to 2/e < 1. The sum over n >= 1 of n! e^n / n^(n+r) converges if and only
+    if r > 3/2 (r real).
+  lean:
+    path: lean/Arche/Developments/PackOfCards/Claim8.lean
+    declaration: Arche.Developments.PackOfCards.Claim8.certificate
+    scope: To be written.
+    status: open
+- id: m9
+  place: Problem 'Ten terms are enough'
+  claim: >
+    The sum of 1/k^2 over k > 10 lies between 1/10 - 1/200 + 1/6000 - 1/1000000 and 1/10 - 1/200 + 1/6000; so the sum of
+    all 1/k^2 lies between 1.644932 and 1.644935. (Follow the page's formula with b_4 = x^2(1-x)^2/24 - 1/720 if possible;
+    if another proof is much shorter, say so in the scope.)
+  lean:
+    path: lean/Arche/Developments/PackOfCards/Claim9.lean
+    declaration: Arche.Developments.PackOfCards.Claim9.certificate
+    scope: To be written.
+    status: open

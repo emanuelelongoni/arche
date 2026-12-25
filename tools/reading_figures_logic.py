@@ -493,3 +493,65 @@ with Fig("sweets", 170) as f:
         f.text(X(b), 158, str(b), size=13)
     for (r, b), (q, c) in zip(path, path[1:]):
         f.arrow(X(b), Y(r), X(c), Y(q), 0, cut=(6, 6), head=3.6)
+
+
+# ------------------------------------------------- when is a sentence true?
+into("dev.logic.sentences.truth.square-is-two")
+
+with Fig("clock", 196) as f:
+    from math import cos, sin, pi
+    P = {n: (128 + 74 * sin(2 * pi * n / 7), 100 - 74 * cos(2 * pi * n / 7)) for n in range(7)}
+    f.raw('<circle class="h" cx="128" cy="100" r="74"/>')
+    square = {n: n * n % 7 for n in range(7)}
+    assert [n for n in range(7) if square[n] == 2] == [3, 4]
+    for n, m in square.items():
+        if n != m:
+            bend = 14 if (n, m) in ((2, 4), (4, 2)) else 0
+            f.arrow(*P[n], *P[m], bend, cut=(11, 13))
+    for n, (x, y) in P.items():
+        f.raw(f'<circle class="{"b" if n == 2 else "c"}" cx="{n1(x)}" cy="{n1(y)}" r="10.5"/>')
+        f.text(x, y + 4.5, str(n), size=13)
+
+with Fig("tree", 208) as f:
+    spots = {"root": (128, 20), "eq": (128, 68), "dot": (72, 118), "plus": (184, 118), "y1": (44, 172), "y2": (100, 172), "o1": (156, 172), "o2": (212, 172)}
+    label = {"root": "∃ _y_", "eq": "=", "dot": "·", "plus": "+", "y1": "_y_", "y2": "_y_", "o1": "1", "o2": "1"}
+    for u, v in (("root", "eq"), ("eq", "dot"), ("eq", "plus"), ("dot", "y1"), ("dot", "y2"), ("plus", "o1"), ("plus", "o2")):
+        (a, b), (c, d) = spots[u], spots[v]
+        t = 15 / ((c - a) ** 2 + (d - b) ** 2) ** .5
+        f.line(a + (c - a) * t, b + (d - b) * t, c - (c - a) * t, d - (d - b) * t, "h")
+    for k, (x, y) in spots.items():
+        f.text(x, y + 6, label[k], size=17)
+
+
+# ------------------------------------------------- every and some
+into("dev.logic.sentences.quantifiers.always-awake")
+WATCH = {"Ada": "110010", "Ben": "011001", "Cleo": "001100", "Dan": "100011"}
+ROTA = ["Ada", "Ben", "Cleo", "Cleo", "Dan", "Ben"]
+_rows = list(WATCH.values())
+assert all(any(r[h] == "1" for r in _rows) for h in range(6)) and not any("0" not in r for r in _rows)
+assert all("1" in r for r in _rows) and not any(all(r[h] == "1" for r in _rows) for h in range(6))
+assert all(WATCH[p][h] == "1" for h, p in enumerate(ROTA)) and len(set(ROTA)) > 1
+# nobody is awake whenever Ada or Ben is
+assert not any(all(r[h] == "1" for h in range(6) if "1" in (WATCH["Ada"][h], WATCH["Ben"][h])) for r in _rows)
+
+
+def watch(f, chosen=None):
+    X, Y = lambda h: 74 + 31 * h, lambda i: 24 + 34 * i
+    for i, (p, r) in enumerate(WATCH.items()):
+        f.text(28, Y(i) + 5, p, size=14)
+        for h in range(6):
+            on = r[h] == "1"
+            f.dot(X(h), Y(i), "b" if chosen and chosen[h] == p else "a" if on else "c", 6 if on else 5)
+    for h in range(6):
+        f.text(X(h), 156, str(h + 1), size=13)
+    if chosen:
+        names = list(WATCH)
+        for h in range(5):
+            f.line(X(h), Y(names.index(chosen[h])), X(h + 1), Y(names.index(chosen[h + 1])), "h")
+
+
+with Fig("table", 168) as f:
+    watch(f)
+
+with Fig("rota", 168) as f:
+    watch(f, ROTA)

@@ -45,7 +45,7 @@ In `web/`, after `npm ci`:
 ```sh
 node scripts/eval-review.mjs                        # sends nothing: shows a request and what the whole would cost
 node scripts/eval-review.mjs --go --set cases       # Claude Sonnet 5.6 as on the site, three runs, stops at $5
-node scripts/eval-review.mjs --compare --go         # seven ways of asking, two runs each, stops at $30
+node scripts/eval-review.mjs --compare --go         # the ways of asking in WAYS, stops at $10
 ```
 
 It uses the key in `ANTHROPIC_API_KEY`, or the sign-in of `ant auth login`. Run it on your own computer and not in a cloud session, where every session of the environment could read the key. The report is written to `web/.evals/`, which git ignores. Only Claude's models are connected so far.
@@ -83,12 +83,41 @@ Opus 5.6, which wrote the answers, read every objection that the program could n
 - **Two objections can be argued.** The exercise on trees says "write the count of the pieces out in full", and a proof by another route was objected to because it does not.
 - **Not measured:** the new rules without the text on `cases.yaml`.
 
-## Changed since, and not measured yet
+## With the red pen, 25 December 2026
 
-Later on 25 December the rules were changed again. A review is now shown as red marks on the answer, so the notes are to be short, as in a margin, and slips of the pen are mended without being held against the answer. The risk is that an error is taken for a slip: `slips.yaml` has three errors that look like slips, and `cases.yaml` has "C₂ is a group of order 4". No model has been run on these rules. To measure them:
+A review is now shown as red marks on the answer, so the notes are short, as in a margin, and slips of the pen are mended without being held against the answer. All 111 answers were reviewed twice with rules for that: 222 reviews, 1.23 dollars, 0.55 cents each, with the instructions cached.
+
+| | Run 1 | Run 2 |
+|---|---|---|
+| Faults missed, of 67 | 0 | 1 |
+| Sound answers objected to, of 44 | 0 | 0 |
+| Slips mended, of 11 | 11 | 11 |
+
+The program's count is too kind to run 1. In both runs the same answer went wrong, the one from real study that says "exactly two groups of order 4, namely C₂ and C₂ × C₂":
+
+- In run 1 the false fact was passed over. The two gaps beside it were named, so the program did not count a miss.
+- In run 2 it was mended as a slip, the gaps were not mentioned, and the reader would have been told that no fault was found.
+
+Opus 5.6 read all other faults that the program could not place, and all that had another label: they name the fault we put in.
+
+**Changed after that.** Stated facts, examples and numbers are to be checked one by one; a false fact is an error unless the answer itself has the right form; slips take the place of no other remark. Whatever the model does, a slip that is mended in the mathematics is shown with the question whether it was only a slip.
+
+## The same day, with those rules
+
+228 reviews, 1.26 dollars, 114 answers twice: 0 of 70 faults missed as the program counts, and 0 and 1 of 44 sound answers objected to (the exercise on trees again, which can be argued). Three new false facts, for which the rules had not been changed, were called errors both times. But the answer from real study, reviewed 12 times in all:
+
+| What became of "two groups of order 4, namely C₂ and C₂ × C₂" | Reviews |
+|---|---|
+| Called an error | 5 |
+| A proof was asked for, and not a word said of its being false | 6 |
+| Mended as a slip | 1 |
+
+The change helped and is not enough. Our guess at the reason: the learner says that the fact is not proved, the reviewer agrees, and the remark about the gap takes the place of the check. The invented false facts were not of this kind. Three that are now stand in `slips.yaml` (`hidden-…`).
+
+**To be measured next, and not on the site yet:** with `--facts` the model first lists everything that is only stated, tests each entry and says whether it holds; then it writes the remarks. The program makes an error of each fact that the model found false and did not report as one. More effort and Opus 5.6 are tried on the same four answers.
 
 ```sh
-node scripts/eval-review.mjs --go --set all --runs 2
+node scripts/eval-review.mjs --compare --go
 ```
 
 ## What such a set can and cannot show

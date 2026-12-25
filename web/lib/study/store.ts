@@ -14,7 +14,7 @@ import type { Reply, Sent } from "../account/papers";
 export type Pt = [number, number, number];
 export type Ink = "ink" | "canopy" | "clay";
 
-/** Where something stands: beside a passage of a page, on a canopy of the tree, or nowhere in particular on a whiteboard. */
+/** Where something stands: beside a passage of a page, on an inquiry of the crown, or nowhere in particular on a whiteboard. */
 interface Placed {
   id: string;
   /** The anchor its coordinates are measured from. */

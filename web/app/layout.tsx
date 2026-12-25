@@ -8,6 +8,7 @@ import "katex/dist/katex.min.css";
 import "./globals.css";
 import "./reading.css";
 import "./study.css";
+import "./days.css";
 import { Study } from "../components/study/Study";
 import { SEARCH_ENGINES_MAY_LIST } from "../lib/site";
 

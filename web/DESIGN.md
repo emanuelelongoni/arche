@@ -1,81 +1,97 @@
 # The reader: design
 
-What `web/` looks like and why. Written before the code, and corrected where building it taught better. It uses the Archē design system in [`design/`](../design/README.md), "air and canopy": light, foliage ink, Newsreader italic headings, hairlines, glass panes, the leaf mark. It is a first version and is expected to be replaced.
+What `web/` looks like and why. Written before the code, and corrected where building it taught better. It uses the Archē design system in [`design/`](../design/README.md), "air and canopy": light, foliage ink, Newsreader italic headings, hairlines, glass panes, a mark that is a labyrinth and a tree. It is a first version and is expected to be replaced.
 
 ## The pages
 
 | Page | What it is for |
 |---|---|
-| `/` | The garden: one tree for each subject, with every written or gathered development and every atom it shows, from far away to close. |
+| `/` | The page of the day, or the reader's own work, as they like. |
+| `/day/<date>` | The page of a day that has been. |
+| `/map` | The crown: all of mathematics in the plan as one plant seen from above, from the seven questions down to a single reading. |
 | `/read/<development>` | One development, to be read like a chapter; or, while it is only gathered, its question and the atoms it will be built from. |
 | `/atom/<atom>` | One atom of the catalogue, with what belongs to it. |
 | `/inquiry/<name>` | One inquiry: its question, the answer it teaches, its spine and its side branches, what it takes from other inquiries. |
 | `/plan`, `/plan/<tree>` | The whole plan: every subject with its treatises and inquiries, designed or only outlined, the ideas that run through several subjects, and the seven questions. |
 | `/library/<subject>` | What the library has of a subject, in the order of chapters; a page for each chapter. Only ring theory has one. |
 | `/next` | What to do now, for 15, 30 or 60 minutes: what comes back, how to go on, a step deeper or across. Assessments of each subject, and where one is. |
-| `/find` | The whole library: by name, by another name, by a formula or by a question. The garden holds three subjects so far, and the library many more; this and the next are the ways to the rest. |
+| `/find` | The whole library: by name, by another name, by a formula or by a question. The crown holds what the plan has thought about; this and the next are the ways to the rest. |
 | `/library` | All subjects, each with its families, which are the clusters of the catalogue. |
 | `/family/<cluster>` | One family: its definitions and statements, each after what it needs, then its examples, false claims and exercises, folded. |
 
-The home page is for finding one's place and the others are for reading. The home page has almost no words and no chrome; the reading pages have no graph.
+The front page is for beginning, the map for finding one's place, and the others are for reading. The reading pages have no graph. Every page has the same line at the top: home, where one is, **Go to…** (Command or Control with K, or a slash), the map opened at this place, and the desk.
 
-## The garden
+## The page of the day
 
-The trees stand on one ground line, in the order of the plan: groups, linear algebra and rings so far. A tree is a subject of the plan in `docs/proposals/levels`, and it stands here as soon as one of its inquiries is designed in full. Only designed inquiries have a canopy, because an outline has questions and statements but nobody has yet thought about the way through them. Where the canopies stand is in `data/garden.json`; without a place there they are put in tiers by what they need. The feet are on the same line, whatever the heights, and a small tree keeps enough ground for its name.
+One thing to do, large, that opens a reading. A new one comes at midnight where the reader is (`lib/days/days.ts`, `components/days/`).
 
-At the farthest distance there are the crowns, a short name in each canopy, and below the ground line the name of each tree, large, under its trunk, with what is written in it and what is only gathered. A canopy gives its question when it is wide enough on the screen to hold it, which is when one stands before a single tree. That view is what the first version opened with, and group theory looks in it as it did.
+- **Families say what the reader does**, not what subject it is: something to move, a game, a proof to look at, a wager, a trick, something to build, a riddle, something from the world. Neighbouring days are of different families, and the subjects take turns. A family for each subject would ask of every idea to which subject it belongs, and would give each subject one kind of post for ever.
+- **The subject shows in the look.** A post sets the roles by its `data-style` (`--ground`, `--paper`, `--ink`, `--quiet`, `--line`, `--accent`, `--on-accent`, `--display`, `--text`), may add a few rules, and names the real things that its look comes from. What stays the same everywhere: the way home, the date line, where the words stand, how a button behaves, the way to the reading.
+- **It must work before it is explained.** One thing to do in the first five seconds, a true picture, a title that states or asks something, and then the reading. Every sentence in it is mathematics and is checked as such.
+- **A special reading** (`components/days/stories/`), under the picture and in the colours of the day. It is for everybody: no knowledge is asked for, and it is not trivial. It has one idea, told through people, places and things that really happened, with the thought itself made plain once, and it ends where the picture began. Something to try may stand in the middle. Every fact has a source that was opened, named at the end. It keeps its address, `/day/<date>`, so it can be linked from readings and found again. The owner's word for the tone: like an article in Quanta Magazine.
+- **Three things from the library**, chosen by hand with a reason in words: one step further, what it stands on, alike somewhere else. They exist already and are not made for the day. Their pictures are figures of those readings in the colours of the day (`node scripts/day-art.mjs`, from `lib/days/cards.ts`). A past day keeps its three.
+- **Chosen in advance**: `PLAN` has one post for each day from `FIRST`. A day that is over is never changed. After the last planned day the posts come round again, and the page says when they were first shown. Days to come are not offered anywhere and have no page, though the pictures and texts of planned days lie on the server from the moment they are merged.
+- A new post needs an entry in `POSTS`, a component, its story, its rules in `app/days.css`, its pictures (`node scripts/day-art.mjs`, then `node scripts/day-posters.mjs <site> <id>`) and a line in `PLAN`. `tests/unit/days.test.ts` checks its links, titles and pictures.
+- **Midnight.** The server guesses the date from where a request comes from, and the browser puts it right. An open page turns by itself, unless somebody has touched it: then it offers to.
 
-**Roots.** What one subject takes from another runs below the ground, from trunk to trunk, one strand for each pair of inquiries. Below ground and not among the branches, because a branch from one crown to the other would pass behind canopies it has nothing to do with, and because the ground is where a tree takes from. A *need* is a solid root, thickest at the tree that takes; a *comparison*, which nobody has to read first, is a dotted line. Strands come from the plan only: what a reading needs from another tree, or else what helps it and where it leads. Pointed at, tapped or in focus, a strand darkens with the two canopies it joins, and a note says what it joins, which of the two kinds it is, and why. Nearer, on a wide screen, each strand carries the names of its two inquiries; on a phone the note alone names them. A strand stands for a pair of inquiries, and its note gives all the reasons. The short roots at each foot join nothing and only hold the tree up.
+**Focus.** A reader chooses what Archē opens with, at the foot of the front page: the page of the day, their own work first with the day's in one line below, or only their own work. The choice works without an account; with one it goes to all devices (`lib/study/door.ts`, the record `set:door`). With the first choice, one line under the picture leads back to where they were reading. The day never appears on a reading, nothing counts days seen or missed, and nobody is asked to sign in to see it. What was read last, and how far, is kept in this browser only (`lib/study/trail.ts`).
 
-Three dimensions, or a garden one walks through, are the direction and not this version.
+## The crown
 
-## A tree
+The first version was a garden: a tree for each subject on one ground line, with roots between them. It did not survive thirteen subjects. The trees became small and the sky above them empty, the roots lay on top of one another, and nothing said that there was anything above an inquiry. It also asked of every inquiry to which tree it belongs, while of the 1,363 needs between inquiries in the plan 602 go from one subject to another.
 
-It grows from a ground line at the bottom of the scene to the top. What is lower is needed by what is higher. Nothing in it is decoration that pretends to be data: **each leaf is one atom**, each frond one development, each canopy one inquiry, and each branch between canopies or fronds a need that the plan records. Only the twigs from a stem to its leaves are there to hold the leaf up.
+So there is **one plant, seen from above**. It grows from a seed in the middle, and all subjects share it.
 
-One idea carries the three levels: the same leaves are drawn at every distance and only their arrangement changes.
-
-| Level | The leaves | The branches | The words |
-|---|---|---|---|
-| 3, the garden | As in level 2. | The roots between the trees. | The name of each tree under its trunk; the names of the inquiries, smaller and without their questions. |
-| 2, far | Scattered as foliage through the canopy of their inquiry, thicker toward its edge, leaving a clearing for the title. | Tapering trunks, each rising from the inquiry most needed; slighter links between inquiries are thin vines. | The inquiry's name in display italic, its question below. |
-| 1, nearer | Gathered into fronds, one per development: leaflets in pairs along a curved midrib. A longer frond has more atoms. | The spine is the main stem, thick at the root. Tangents and bridges leave it as thinner, lighter side branches. | The development's title beside its frond. |
-| 0, near | Unfolded from the frond into a shrub of its own, each leaf above the leaves it needs. | One stem from the bottom centre, with a bough to either side on a wide screen. An atom's proofs, examples, false claims and problems grow on that atom's own sprig, and a witness from the tip of its false claim. The stems of the levels above are gone. | The atom's title beside its leaf, on the outer side, or its first words if it has none; the development's title below the sheet. |
-
-**What moves.** Zoom is the one parameter. Between level 2 and level 1 the leaves leave the foliage and gather along their midribs, the canopy's wash thins to a hairline outline, the trunks fade and the inner stems come up. Between level 1 and level 0 the frond turns upright, its foot moves to the middle of the sheet that swells around it, its midrib lengthens into a stem, the boughs and then the sprigs grow out, and the leaves take the shape of their kind. Leaves do not all start together: each has a small delay, from its place on the midrib, so that a transition reads as growth and can be stopped half way. Words cross-fade; they never scale, never fall below 12 px and never overlap: a label with no room is faded out, inquiries before developments before atoms, and within a level the spine first.
-
-**Shape.** No two leaves have the same angle, no two stems the same bend, no two canopies the same outline: each is varied by a hash of its id, so the picture is the same at every visit. Canopies are washes in three uneven layers, like watercolour, with a hairline. There are no circles joined by straight lines.
-
-**Words and lines at level 1.** The question of a development stands under its frond, on the frond's side. Where a stem or the words of another would be in it, the nearest free place is taken instead: a little further out or down, in longer or shorter lines, above the frond, or on the other side. The place is found once for each size of the screen, as seen when the whole canopy is in view, and kept, so that words do not wander while one zooms.
-
-**Words and lines at level 0** have separate ground: stems and twigs keep to the inner side of the leaves and words to the outer side, so no line crosses a word. That is why the shrub is laid out in the pixels of the opened sheet, and again when the window changes size. Where there is not room for every title, what hangs on an atom gives way before the atom: statements and definitions are named first, the rest when pointed at or nearer. What an atom needs is drawn as threads only while it is pointed at or in focus.
-
-What an atom hangs on is what it proves, refutes or solves; failing that, a recorded relation (example of, contrasts with, illuminates); failing that, the last statement or definition it needs. One with none of these stands on the stem. Whatever an atom needs stands lower than it does, also when the two hang on different things: an example, a false claim or a problem that needs something from further up leaves its place and grows higher on a sprig of its own. The one exception is a circle in the library itself, where the definition of a normal subgroup and its equivalent conditions each name the other; there the one read first stands lower.
-
-**Kinds of atom** (level 0) are told by shape first, then by fill, then by tone:
-
-| Kind | Leaf |
+| What one sees | What it is |
 |---|---|
-| Statement | Full leaf, solid `--canopy`, veins in light |
-| Definition | Broad leaf, `--canopy-tint`, outlined, veined |
-| Proof | Long narrow leaf, `--moss` |
-| Example | Small round leaf, `--mastery-learning` |
-| False claim | Outline only, with a piece bitten out |
-| Witness | Small bitten leaf, filled `--sage` |
-| Problem | A berry, `--vellum` with an evergreen outline |
-| Technique, comparison and the rest | Three-lobed leaf, `--sage` |
+| Distance from the middle | How much an inquiry rests on: the number of readings beneath its own, directly or not, on average. What rests on least is in the middle. It is a rank, so that the disc fills evenly. The rings are only there to compare distances by. |
+| A leaf | One reading. Deep green: written. Pale green: its atoms are gathered. An outline: planned. |
+| A shoot with its leaves | One inquiry. |
+| A branch | A need: the inquiry it comes from is one that this one needs, and of those the one that it leans on most, near by and further in. Its thickness is what it carries. Where the plan knows of no need, a thinner and lighter branch only holds the shoot near its own. In a turned crown a branch is any link. |
+| The name of a subject | Stands in a clearing among the inquiries of that subject. There is no border and no colour for a subject. |
+| The green | Turns slowly from olive to blue-green with the place, and says nothing by itself. A leaf keeps its green when the crown is turned, so one sees where it came from. |
 
-A small key names them when level 0 is reached.
+An outline for which no need is traced gets the median height of its subject: in the middle it would claim to rest on nothing.
 
-**States.** *Written*: a frond. *Gathered* (in a designed inquiry and not written, but the atoms it will be built from are in the library): a frond with its real leaves, in the pale green of young foliage, on a dashed midrib as thin as a hair, with the words "to come" by its question. It unfolds like the others; the stem stays dashed and the edge of its sheet too, and the leaves take the shapes and colours of their kinds, since the atoms are as real as any. *Planned* (not written, and its atoms not either): a bud, a closed outline on its stalk with its handle in italic and nothing to open. *Hovered*: the leaf or frond darkens and its branches come forward, others recede a little. *In focus* (keyboard): the same, with a hairline ring in `--canopy`. What only helps is dotted.
+**The levels** stand in one line at the foot, from the widest to the nearest: *Questions, Ideas, Subjects, Treatises, Inquiries, Readings*. The last four are distances: pressing one goes there, and zooming moves the mark along. The first two go through all subjects, are set in italic, and open a list.
 
-**Moving about.** Wheel or pinch zooms to the pointer; dragging pans with a little inertia; a click on a canopy or frond flies to it; a click on a leaf opens its page. The header says where one is, and holds the one button that opens the development or inquiry in view. Escape and the small control at the top step out one level, at the end to the garden. Among the trees the arrow keys also reach the roots, which lie below them. Tab enters the plant; arrow keys go to the nearest neighbour in that direction; Enter goes in, then opens. The view is in the URL (`?in=…&x=…&y=…&z=…`, `?in=<tree>`, or `?at=<development>`), so Back returns to the same place.
+- **An idea** (an arc of the plan) is a thread in `--sun` through the inquiries it visits, with its steps numbered on the crown and told in the panel.
+- **A question** (a turn of the plan) turns the crown: the inquiry at its root comes to the middle, and everything else finds its place by how long the way to it is along the links. Any inquiry can be put in the middle in the same way.
+- `--sun` is used for these two only.
 
-**Wind.** After a movement the leaves sway by a degree or two and come to rest in a few seconds, after which nothing is drawn. Under `prefers-reduced-motion` there is no wind, no inertia, and flights become a short cross-fade to the new place.
+**The panel** says what is chosen and leads on from there: a subject to its treatises and to the subjects it takes most from and gives most to; a treatise to its inquiries; an inquiry to its readings, the ideas that pass through it, what it rests on, what goes on from it and what to compare it with, with the plan's reason where somebody wrote one. This is what the roots were for. Threads are drawn on the crown at the same time, but nobody has to hit one with the pointer. On a phone the panel is a sheet over the lower half.
 
-**The list.** The inquiries and readings as nested lists of links, one keypress or click away ("As a list"), and always present for a screen reader.
+**Words.** A subject has its name at every distance; treatises, inquiries and readings get theirs when there is room (`TREATISES`, `INQUIRIES`, `READINGS` in `lib/crown/engine.ts` say from how many pixels an inquiry has). Words are never smaller than 13 px and never lie across one another: one without room waits. What is pointed at or chosen always has its name. Leaves grow more slowly than the picture, which makes room for words near by.
 
-**For now the tree stops at the readings.** The smallest thing on it is a reading, and a click on one opens it. The level inside a reading, described above as level 0, is switched off (`INTO_READINGS` in `lib/plant/layout.ts`; while it is off, the page does not carry that level either) and waits for higher levels: its shape is meant for a whole reading in a much larger plant, a leaf for an inquiry, a bubble for a group of inquiries, and a tree for the levels above. Nothing of it was removed.
+**Moving about.** Wheel or pinch zooms to the pointer, dragging pans. A click on a name or a shoot chooses it; near by, a click on a leaf opens its reading. Arrow keys go from inquiry to inquiry, Enter to the panel, plus and minus zoom, Escape closes, turns back and goes out, in this order. The address holds what is chosen and the view (`?in=<subject, treatise or inquiry>`, `?idea=`, `?ask=`, `?at=<reading>`, `?middle=`, `?view=`), so Back returns to the same place.
+
+**Growth.** On a first visit the crown grows from the seed in 1.7 seconds. After that nothing moves by itself, and nothing is drawn while nothing moves. Under `prefers-reduced-motion` there is no growth, no inertia and no flight.
+
+**How it is laid out** (`lib/crown/layout.ts`). Subjects that share many links are put side by side; then each inquiry is drawn to its own, along its links and back to its distance, and pushed out of the room of others and of the names. The result depends only on the plan, so it is the same at every visit, and it changes when the plan does. There are two arrangements, wide and tall. The site is built with both; a turned crown is laid out in the browser, in less than a fifth of a second.
+
+**Growing further.** A new subject is a new file in the plan and needs nothing here. Other disciplines can grow in the same crown or in one beside it; that is not decided.
+
+**The list.** The designed inquiries and their readings as nested lists of links, one press away ("As a list"), and always present for a screen reader.
+
+## The mark
+
+A labyrinth, drawn by its path instead of its walls: one line that never offers a choice and ends in the middle. Seen as a picture it is a tree with a trunk, a crown and one fruit. The owner chose it on 25 December 2026, after the two circles and the leaf (too near the signs of other firms) and a stonecutter's alpha (it recalls a lodge).
+
+**What it means.** The path is Ariadne's thread. What waits in the middle of the old labyrinth is half a bull, and the letter A began as the head of an ox, so that the beginning, *archē*, stands at the end of the way. The figure belongs to many peoples and to no single subject. And the ways in which such a line can cross a cut through its rounds are the meanders, for whose number [no formula is known to us](https://oeis.org/A005316).
+
+**How it is built.** Draw a cross and a dot in each corner, then join the ends two by two over the top. These are the walls, one distance apart, and the path keeps to the middle between them. With an angle in each corner between cross and dot, the same rule gives the seven rounds of the [tablet from Pylos](https://www.math.stonybrook.edu/~tony/whatsnew/oct15/labyrinths.html), baked about 1200 BC. So the sign can have more rounds where it is large: a cover, a poster, a wall. The line is 0.54 of the distance between two walls, the fruit has a radius of 0.42. `node design/brand/make.mjs` draws all of it and holds the numbers.
+
+**How to use it.**
+
+- Three rounds up to the size of a hand, seven above. Not under 16 px.
+- Around it stays free at least the width of one round.
+- On a light ground the line is `--sign` and the fruit `--fruit`. On a dark one, the pair of `mark-dark.svg`. A page of the day, or a subject with its own look, may colour it from its own palette, with the fruit in the brightest colour.
+- With one colour only, the fruit is left out (`mark-one-colour.svg`).
+- It is never mirrored, turned, filled between the lines, or shown as walls.
+
+The files are in `design/brand/`: `mark.svg`, `mark-dark.svg`, `mark-one-colour.svg`, `mark-seven.svg`, `tile.svg` for a square of colour, and `wordmark.svg` with the name in outlines of Newsreader italic. The tab has `web/app/icon.svg`, which follows a dark browser, and `favicon.ico`; the phone has `apple-icon.png`, made from `tile.svg`.
+
+The leaf stays what it was in the crown: one reading, with the proportion of 1 to √3 and a shaded half. It is not a sign of Archē and does not stand alone.
 
 ## Reading
 
@@ -83,7 +99,7 @@ A small key names them when level 0 is reached.
 - **Atoms** are set apart as a book sets a theorem: a hairline rule at the left in `--moss`, the kind in small capitals, the title in italic, then the body at the same size as the prose. False claims take the `--miss` rule. No boxes and no shadows round mathematics. An opening in bold that only repeats the title is left out, and conditions that run along one line are set one under the other.
 - **Exercises** are the one place where the page asks for an answer, so they are the one place with a pane: `--air-2`, hairline, `--r-lg`. The verdict is a chip, `.chip-ok` or `.chip-miss`, with the explanation under it.
 - Solutions are folded.
-- The way back to the plant is always at the top left, next to the mark, and lands on the node one came from.
+- The way back to the crown is always at the top left, next to the mark, and lands on the inquiry one came from.
 - The foot of a reading says where to go next and which side paths leave from here.
 
 ## A reading
@@ -140,7 +156,7 @@ Elsewhere the neighbours are drawn as a compass: stronger statements above, weak
 
 ## Writing
 
-One may write anywhere: on a reading, a statement, an inquiry and the tree.
+One may write anywhere: on a reading, a statement, an inquiry and the crown.
 
 - **A pencil just writes.** No mode has to be entered. A finger still scrolls, and a tap of the pencil is a click. With a mouse, or for the other tools, one opens the pencil case at the bottom right: pen, highlighter, eraser, three inks, a note, a whiteboard, a link, a live object, undo and redo.
 - **A mark belongs to the words it was made beside**, not to a place on the screen. It is kept with the nearest passage, so it stays there when the window narrows. If the passage is rewritten, the mark is still kept, but has lost its place.
@@ -168,13 +184,13 @@ The ring theory atoms that no development uses are most of them, and a plant wit
 
 ## Tokens
 
-Surfaces `--air`, `--air-2`, `--air-3`, `--vellum`; text `--ink`, `--ink-3`, `--ink-4`; the greens for the plant only; `--rule` and `--rule-strong` for hairlines; `--glass-*` for the header and the key; `--ok` and `--miss` for verdicts; `--ease-rail` and the durations for interface motion. `design/tokens.css` and `design/base.css` are imported, not copied. `--font-display`, `--font-body` and `--font-mono` are pointed at the families `next/font` loads. The ē of Archē has a small file of its own, so that no page fetches the whole extended alphabet for it.
+Surfaces `--air`, `--air-2`, `--air-3`, `--vellum`; text `--ink`, `--ink-3`, `--ink-4`; the greens for the plant only; `--rule` and `--rule-strong` for hairlines; `--glass-*` for the header; `--ok` and `--miss` for verdicts; `--ease-rail` and the durations for interface motion. `design/tokens.css` and `design/base.css` are imported, not copied. `--font-display`, `--font-body` and `--font-mono` are pointed at the families `next/font` loads. The ē of Archē has a small file of its own, so that no page fetches the whole extended alphabet for it.
 
-New tokens, in `app/globals.css`, because the system has none for them: `--measure` (34 rem), `--fs-read` (19 px) and `--lh-read` (1.62) for long reading.
+New tokens, in `app/globals.css`, because the system has none for them: `--measure` (34 rem), `--fs-read` (19 px) and `--lh-read` (1.62) for long reading; `--sun` and `--sun-soft` for ideas and questions; `--leaf-warm` and `--leaf-cool`, the ends of the green of the crown.
 
 ## Phone
 
-The garden has a second arrangement for a tall screen. The two trees still stand side by side, because one ground is what makes them a garden and the roots have to lie between them; so the first view shows crowns, trunks and the two names, and the inquiries are named when one goes to a tree. In each tree the canopies climb in a zigzag and each is narrow and tall, with the same rules and the same leaves. An opened sheet is as wide as the screen and has the one stem without boughs; a development with many atoms makes a sheet taller than the screen, entered at its foot. One finger pans, two zoom, a tap flies or opens. Reading pages lose their side margins and nothing else.
+The crown has a second arrangement for a window that is higher than wide, with more room for the names. One finger pans, two zoom, a tap chooses, and near by it opens a leaf. The panel is a sheet over the lower half. Reading pages lose their side margins and nothing else.
 
 ## Left out on purpose
 

@@ -31,7 +31,7 @@ const isText = (x: unknown): x is string => typeof x === "string";
 const isPts = (x: unknown): x is Pt[] => Array.isArray(x) && x.length > 0 && x.every((p) => Array.isArray(p) && p.length === 3 && p.every(isNumber));
 /** A place on this site, and nothing that a browser would take for another. */
 const isPlace = (x: unknown): x is string => isText(x) && /^\/(?![/\\])/.test(x);
-const isId = (x: unknown): x is string => isText(x) && (/^(board:[\w-]+|done:[\w-]+|answer:[\w.-]+(\/[\w.-]+)*)$/.test(x) || (/^(page|kept):/.test(x) && isPlace(x.slice(5))));
+const isId = (x: unknown): x is string => isText(x) && (/^(board:[\w-]+|done:[\w-]+|answer:[\w.-]+(\/[\w.-]+)*|set:[\w-]+)$/.test(x) || (/^(page|kept):/.test(x) && isPlace(x.slice(5))));
 const isHand = (x: unknown): x is Hand => isRaw(x) && isNumber(x.width) && isNumber(x.height) && Array.isArray(x.strokes) && x.strokes.every(isPts);
 const isReading = (x: unknown): x is Reading =>
   isRaw(x) && typeof x.checked === "boolean" && Array.isArray(x.lines) &&

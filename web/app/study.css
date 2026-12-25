@@ -507,10 +507,10 @@ body {
 [data-writing] :is(a, summary, label, p, h1, h2, h3) {
   cursor: inherit;
 }
-[data-writing] .plant__stage canvas {
+[data-writing] .crown__stage canvas {
   cursor: crosshair !important;
 }
-[data-writing="hand"] .plant__stage canvas {
+[data-writing="hand"] .crown__stage canvas {
   cursor: grab !important;
 }
 
@@ -610,6 +610,19 @@ body {
     justify-content: center;
     width: 344px;
     row-gap: 0;
+  }
+}
+
+/* Over the crown they give way to the levels and to the panel. */
+body:has(.crown) .case:not(.case--shut) {
+  bottom: 74px;
+}
+@media (max-width: 720px) {
+  body:has(.crown) .case {
+    bottom: 68px;
+  }
+  body:has(.side) .case {
+    bottom: calc(46dvh + 12px);
   }
 }
 
@@ -1759,8 +1772,22 @@ ul.finder {
     display: none;
   }
 }
-@media (max-width: 380px) {
-  body:has(.way) .top__home span {
+/* What is too long for its place in the header is cut, and in a narrow one the sign says enough without the name. */
+.top .crumbs {
+  flex: 1 1 0;
+}
+.top .crumbs a:last-of-type {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+@media (max-width: 720px) {
+  .top:has(.crumbs) .top__home svg + svg {
+    display: none;
+  }
+}
+/* Beside "Contents" a phone has no room for it at all. The map opens at the same place. */
+@media (max-width: 480px) {
+  body:has(.way) .top .crumbs {
     display: none;
   }
 }

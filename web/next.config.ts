@@ -28,7 +28,11 @@ const config: NextConfig = {
     "/api/find": SEARCH,
   },
   async redirects() {
-    return moved().map(([source, destination]) => ({ source, destination, permanent: false }));
+    return [
+      // The crown was the first page once.
+      ...["in", "at", "idea", "ask", "middle", "view"].map((key) => ({ source: "/", has: [{ type: "query" as const, key }], destination: "/map", permanent: false })),
+      ...moved().map(([source, destination]) => ({ source, destination, permanent: false })),
+    ];
   },
   async headers() {
     return [

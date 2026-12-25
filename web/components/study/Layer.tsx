@@ -18,7 +18,7 @@ type Marks = { strokes: Stroke[]; things: Thing[] };
 type Menu = { type: "link" | "object"; x: number; y: number } | null;
 
 /**
- * Where one writes: over a page, over the tree, or on a whiteboard. A pencil writes at once, and
+ * Where one writes: over a page, over the crown, or on a whiteboard. A pencil writes at once, and
  * its tap is still a click. A mouse or a finger writes when the pencil case is open.
  */
 export function Layer({ id, title, space, host, board }: { id: string; title: string; space: Space; host: HTMLElement; board?: boolean }) {
@@ -414,7 +414,7 @@ export function Layer({ id, title, space, host, board }: { id: string; title: st
   );
   return (
     <>
-      {/* Over the tree the writing lies in its stage; over a page, in the body, where it is already. */}
+      {/* Over the crown the writing lies in its stage; over a page, in the body, where it is already. */}
       {host === document.body || board ? written : createPortal(written, host)}
       {menu?.type === "link" && (
         <div className="popup" style={spot!}>

@@ -1,0 +1,74 @@
+# The mathematics that the reading states in its own prose and that no atom holds, with its certificates (R16).
+- id: m1
+  place: '"What do the steps not change?", the pause'
+  claim: >-
+    Over every field there are matrices with the same number of columns and different numbers of
+    rows that have the same row space: a row of zeros may be added, and a row may be repeated.
+  lean:
+    path: lean/Arche/Developments/SameForm/Claim1.lean
+    declaration: Arche.Developments.SameForm.Claim1.certificate
+    scope: >-
+      Over every field and for every finite shape: putting in a row of zeros at any place, or
+      repeating any row at any place, leaves the row space unchanged. As instances, the matrix (1)
+      has the same row space as the columns 1, 0 and 1, 1, which have two rows. Nothing is left out.
+    status: certified
+    axioms: [propext, Classical.choice, Quot.sound]
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m2
+  place: '"Find the rows in the space"'
+  claim: >-
+    Let R be a reduced matrix over a field with the pivots in the columns p_1 < ... < p_r. A
+    combination of its nonzero rows with the coefficients c_1, ..., c_r has the entry c_k in column
+    p_k. For each i the i-th row of R is the only vector of the row space with a 1 in column p_i and
+    a 0 in the other pivot columns.
+  lean:
+    path: lean/Arche/Developments/SameForm/Claim2.lean
+    declaration: Arche.Developments.SameForm.Claim2.certificate
+    scope: >-
+      For every reduced matrix over every field the pivot columns can be listed in increasing order
+      with the pivots in the first r rows, which are exactly the nonzero rows. For each such list a
+      combination of these rows has its k-th coefficient in the k-th pivot column, and the i-th row
+      is the only vector of the row space with a 1 in the i-th pivot column and a 0 in the others.
+      Nothing is left out.
+    status: certified
+    axioms: [propext, Classical.choice, Quot.sound]
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m3
+  place: '"One matrix for the whole road", the pause on three matrices and the last paragraph'
+  claim: >-
+    Over the rational numbers row operations can turn the matrix with the rows (1, 2, 3), (2, 4, 7)
+    into the one with the rows (1, 2, 0), (1, 2, 5), and neither of the two into the one with the
+    rows (1, 2, 3), (2, 5, 7). Over every field the matrices (1 0) and (0 1) have rank 1 and are
+    reduced, and row operations cannot turn one into the other.
+  lean:
+    path: lean/Arche/Developments/SameForm/Claim3.lean
+    declaration: Arche.Developments.SameForm.Claim3.certificate
+    scope: >-
+      For the three matrices with rational entries a finite sequence of row operations leads from
+      the first to the second, and none leads from the first or the second to the third. Over every
+      field (1 0) and (0 1) have rank 1 and are reduced, and no sequence of row operations leads
+      from either to the other. Nothing is left out.
+    status: certified
+    axioms: [propext, Classical.choice, Quot.sound]
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m4
+  place: '"Which conditions were needed?"'
+  claim: >-
+    Call a matrix over a field a staircase if its zero rows come last and each other row has its
+    first nonzero entry further to the right than the row above it. Two staircases of the same shape
+    with the same row space have their first nonzero entries in the same columns. But they can be
+    different: row operations over the rational numbers turn the matrix with the rows (1, 2, 3), (3,
+    4, 5) into the staircase with the rows (1, 2, 3), (0, -2, -4) and into the one with the rows (3,
+    4, 5), (0, 2/3, 4/3). Over the integers there is no invertible 1 by 1 matrix P with P(2) = (1).
+  lean:
+    path: lean/Arche/Developments/SameForm/Claim4.lean
+    declaration: Arche.Developments.SameForm.Claim4.certificate
+    scope: >-
+      Over every field two staircases of the same finite shape with the same row space have, row by
+      row, their first nonzero entries in the same columns, and the same zero rows. Over the
+      rational numbers row operations lead from the given matrix to both of the given matrices,
+      which are staircases and different. No invertible 1 by 1 integer matrix P has P(2) = (1).
+      Nothing is left out.
+    status: certified
+    axioms: [propext, Classical.choice, Quot.sound]
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer

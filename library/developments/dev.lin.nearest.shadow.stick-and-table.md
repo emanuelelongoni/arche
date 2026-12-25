@@ -85,7 +85,7 @@ The main parts of the statement grow from one fact: what is left is perpendicula
 
 ::proofs one-right-angle
 
-The rest is short. $P$ is linear by its formula. If $x$ lies in $(U^\perp)^\perp$, then $x - Px$ is perpendicular to $U^\perp$ and lies in $U^\perp$, so it is $0$, and $x$ lies in $U$. And (d) is (b) for $u = 0$, with Pythagoras for the parts of $Pv$.
+The rest is short. $P$ is linear by its formula. If $v = u + w$ with $u \in U$ and $w \in U^\perp$, then $v - u$ is perpendicular to $U$, so $u$ is the nearest point $Pv$. So there is only one such sum. For $v \in U$ it is $v + 0$, so $Pv = v$, and therefore $P^2 = P$. Each vector of $U$ is perpendicular to all of $U^\perp$, so it lies in $(U^\perp)^\perp$. Conversely, if $x$ lies in $(U^\perp)^\perp$, then $x - Px$ is perpendicular to $U^\perp$ and lies in $U^\perp$, so it is $0$, and $x$ lies in $U$. And (d) is (b) for $u = 0$, with Pythagoras for the parts of $Pv$.
 
 ::drills compute
 

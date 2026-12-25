@@ -19,7 +19,7 @@ One is enough. Read these lines slowly.
 It is the same sentence three times: *for every open set $V$ around $y$ there is a set $B$ in a certain family, such that $f$ sends all of $B$ into $V$.* What changes is only [the family][^families]. It says what "far enough" or "close enough" means.
 
 [^families]: ![families]
-  Four families, with three sets of each. In each of them the sets shrink. Hollow circles are left out, and the full dot is $0$.
+  Four families, with three sets of each. In each of them the sets shrink. In the first the dots are the natural numbers from some place on. In the others hollow circles are left out, and in the last two the full dot is $0$.
 
 :::pause
 Why does the last family in the picture belong to the ordinary limit $f(t) \to y$ for $t \to 0$? Then invent a family for a limit that you have never seen in a book.
@@ -74,7 +74,7 @@ So the first example gives all sets of natural numbers that miss only finitely m
 A filter lives on the set where $f$ is defined. The limit lives in the target. So we have to carry the filter over. Which sets $V$ of the target shall belong to the new filter? Those for which $f(t)$ lies in $V$ for all $t$ in some set of the old one.
 
 :::atom top.filters.base | The image of a filter
-Let $f : X \to Y$ be a function and $\mathcal F$ a filter on $X$. The *image* $f_* \mathcal F$ consists of all subsets $V$ of $Y$ for which the set $f^{-1}(V)$ belongs to $\mathcal F$. It is a filter on $Y$, since $f^{-1}(V \cap W) = f^{-1}(V) \cap f^{-1}(W)$.
+Let $f : X \to Y$ be a function and $\mathcal F$ a filter on $X$. The *image* $f_* \mathcal F$ consists of all subsets $V$ of $Y$ for which the set $f^{-1}(V)$ belongs to $\mathcal F$. It is a filter on $Y$. It contains $Y$, since $f^{-1}(Y) = X$. If $V \subseteq W$, then $f^{-1}(V) \subseteq f^{-1}(W)$. And $f^{-1}(V \cap W) = f^{-1}(V) \cap f^{-1}(W)$.
 :::
 
 :::atom top.net.limits | Convergence
@@ -101,7 +101,7 @@ The sets $f(S)$ alone need not form a filter. If $f$ does not reach all of $Y$, 
 
 On the last page a lamp stood for every real number. The picture $u$ with all lamps on touched the set $A$ of all pictures with countably many lamps on, but no sequence in $A$ [led to it][^lamps]. What does a filter say?
 
-[^lamps]: A sequence of pictures collects only countably many lamps. [What can sequences see?](/read/dev.top.filters.first-countable.a-lamp-for-every-number)
+[^lamps]: In each picture of $A$ only countably many lamps are on. So a sequence in $A$ collects only countably many lamps. [What can sequences see?](/read/dev.top.filters.first-countable.a-lamp-for-every-number)
 
 For every finite set $E$ of lamps let $B_E$ be the set of all pictures in $A$ in which the lamps of $E$ are on. No $B_E$ is empty, and $B_E \cap B_{E'}$ is $B_{E \cup E'}$. So we have a filter base on the set of all pictures, with one member for each finite set of lamps. The filter that it generates contains $A$. It converges to $u$, because an open set around $u$ contains, for some finite $E$, all pictures in which the lamps of $E$ are on, and so it contains $B_E$. Nobody had to choose a picture, and nothing had to be put on a list.
 
@@ -129,7 +129,7 @@ Put the proofs next to those for sequences. There one had to choose a point from
 The limits of a filter in a space with [instruments][^instruments] can be read off the instruments, as one would hope.
 
 :::atom top.filters.filters-suffice | Limits by coordinates
-Let $X$ have the coarsest topology, the one with the fewest open sets, for which given functions $f_i : X \to Y_i$ are continuous. A filter $\mathcal F$ on $X$ converges to $x$ if and only if $(f_i)_* \mathcal F$ converges to $f_i(x)$ for every $i$. In particular a filter on a product converges to $x$ if and only if its image in each factor converges to the coordinate of $x$.
+Let $X$ have the coarsest topology for which given functions $f_i : X \to Y_i$ are continuous. Its open sets are open in every other topology with this property. A filter $\mathcal F$ on $X$ converges to $x$ if and only if $(f_i)_* \mathcal F$ converges to $f_i(x)$ for every $i$. In particular a filter on a product converges to $x$ if and only if its image in each factor converges to the coordinate of $x$.
 :::
 
 [^instruments]: Functions out of a set that decide its topology, such as the coordinates of a product. [What topology does a construction deserve?](/read/dev.top.built.initial.every-open-set-has-a-price)
@@ -222,5 +222,5 @@ For the second part take the real numbers, and call a set open if it is empty or
 
 *Second part.* No. Let $\sigma$ be the topology of the hint, and for $\tau$ let every set be open. If $x_n \to x$ for $\sigma$, take away from the real numbers all $x_n$ that are different from $x$. What remains is an open set around $x$. So it contains $x_n$ from some place on, and then $x_n = x$. So the sequence is constant from some place on. Such a sequence converges to $x$ in every topology. For $\tau$ exactly the same sequences converge, since $\lbrace x \rbrace$ is open. But $\lbrace 0 \rbrace$ is open for $\tau$ only, since more than countably many numbers are missing from it.
 
-*Third part.* Yes. In a space with a distance the balls with the radii $1, \frac 12, \frac 13, \dots$ form a countable local base at each point. So a set is closed if and only if it contains all limits of sequences of its points. This is the same condition for $\sigma$ and for $\tau$. So both have the same closed sets, and the same open ones.
+*Third part.* Yes. In a space with a distance the balls with the radii $1, \frac 12, \frac 13, \dots$ form a countable local base at each point. So [sequences suffice](/atom/top.filters.first-countable): a set is closed if and only if it contains all limits of sequences of its points. This is the same condition for $\sigma$ and for $\tau$. So both have the same closed sets, and the same open ones.
 :::

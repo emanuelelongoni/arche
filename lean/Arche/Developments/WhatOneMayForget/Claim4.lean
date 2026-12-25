@@ -7,7 +7,7 @@ namespace Arche.Developments.WhatOneMayForget.Claim4
 
 /-!
 Certificate for the claim `m4` of `dev.alg.structures.quotient.what-one-may-forget`, stated in the
-section "Where no heap knows the others".
+section "Where the heap of zero knows too little".
 
 `count n` is the number of digits of `n` from the certificate of `m1`; 0 has one digit. A congruence
 `Cong` is an equivalence relation that respects every key.

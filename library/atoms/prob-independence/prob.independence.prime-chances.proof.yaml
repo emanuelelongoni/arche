@@ -18,9 +18,9 @@ body: |-
 
   *Step 3.* Part (b) holds. Let $c_p=\frac1p$ for all $p$. For every integer $m\ge1$
   $$\prod_{p\le m}\Bigl(1-\frac1p\Bigr)^{-1}=\prod_{p\le m}\Bigl(1+\frac1p+\frac1{p^2}+\cdots\Bigr)\ge1+\frac12+\cdots+\frac1m,$$
-  because the product of the finitely many series contains $\frac1k$ for each $k\le m$, all of whose prime factors are at most $m$. The right side grows without bound. So the product of the numbers $1-\frac1p$ over $p\le m$ tends to $0$ for $m\to\infty$. For a fixed $n$ the product over $n<p\le m$ differs from it by the positive factor $\prod_{p\le n}(1-\frac1p)^{-1}$, which does not depend on $m$. So it tends to $0$ too. By the first step $P(n)=0$ for every $n$, but the sum of all $P(n)$ is $1$.
+  because the product of the finitely many series contains $\frac1k$ for each $k\le m$, all of whose prime factors are at most $m$. The right side grows without bound, since the $2^j$ terms from $\frac1{2^j+1}$ to $\frac1{2^{j+1}}$ have at least the sum $\frac12$. So the product of the numbers $1-\frac1p$ over $p\le m$ tends to $0$ for $m\to\infty$. For a fixed $n$ the product over $n<p\le m$ differs from it by the positive factor $\prod_{p\le n}(1-\frac1p)^{-1}$, which does not depend on $m$. So it tends to $0$ too. By the first step $P(n)=0$ for every $n$, but the sum of all $P(n)$ is $1$.
 
-  *Step 4.* In (c) the numbers $P(n)=C\prod_{p\mid n}c_p^{\,v_p(n)}$ with $C=\prod_p(1-c_p)$ are weights with the sum $1$. For real numbers $a_1,\ldots,a_j$ between $0$ and $1$ we have $\prod(1-a_i)\ge1-\sum a_i$, by induction on $j$. For an integer $x$ let $R_x$ be the product of the numbers $1-c_p$ over all $p>x$, that is, the limit of the decreasing finite products. Then $1\ge R_x\ge1-\sum_{p>x}c_p$. So $R_x\to1$ for $x\to\infty$. In particular $R_x>0$ for some $x$, and $C=R_x\prod_{p\le x}(1-c_p)>0$. The numbers whose prime factors are all at most $x$ correspond to the lists of exponents for the primes $p\le x$. So the sum of their weights is
+  *Step 4.* In (c) the numbers $P(n)=C\prod_{p\mid n}c_p^{\,v_p(n)}$ with $C=\prod_p(1-c_p)$ are weights with the sum $1$. For real numbers $a_1,\ldots,a_j$ between $0$ and $1$ we have $\prod(1-a_i)\ge1-\sum a_i$, by induction on $j$, and this passes to limits of such products. For an integer $x$ let $R_x$ be the product of the numbers $1-c_p$ over all $p>x$, that is, the limit of the decreasing finite products. Then $1\ge R_x\ge1-\sum_{p>x}c_p$. So $R_x\to1$ for $x\to\infty$. In particular $R_x>0$ for some $x$, and $C=R_x\prod_{p\le x}(1-c_p)>0$. The numbers whose prime factors are all at most $x$ correspond to the lists of exponents for the primes $p\le x$. Since each $c_p$ is less than $1$, the geometric series have finite sums, and the sum of the weights of these numbers is
   $$C\prod_{p\le x}\sum_{k\ge0}c_p^{\,k}=C\prod_{p\le x}\frac1{1-c_p}=R_x.$$
   Each positive integer is among them if $x$ is large. For $x\to\infty$ the sum of all weights is therefore $\lim R_x=1$.
 
@@ -80,3 +80,14 @@ hypotheses:
 - hypothesis: Each chance is less than one in (c)
   used_in:
   - s4
+  - s5
+lean:
+  path: lean/Arche/Lessons/Next/N12Independence/PrimeChances.lean
+  declaration: Arche.Lessons.Next.N12Independence.PrimeChances.prime_chances
+  scope: 'All three parts, for weights in [0,∞] with the sum 1 on the positive integers; independence of the events
+    means that any finitely many of their indicator variables are independent, as in the definition. The proof follows
+    the five steps: the product bound for P(n), the bound 1-c ≤ e^(-c) for (a), Euler''s finite product against
+    the harmonic sum for (b), and for (c) the weights C∏c_p^(v_p(n)) with their sum over the numbers with prime
+    factors at most x and the limit R_x → 1. The sum of the weights in Step 4 and the joint law in Step 5 are one
+    lemma, for the empty and for a general finite set F of primes; the theorem in (c) asserts that a probability
+    exists, and the formula for its weights stands in the definition `law`.'

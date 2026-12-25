@@ -3,10 +3,10 @@ kind: statement
 cluster: prob-independence
 status: draft
 title: Which chances can the primes have?
-gist: A random whole number can be divisible by the primes independently exactly if the chances of the primes have
-  a finite sum, so the chance 1/p for every prime p is impossible.
+gist: Divisibility of a random positive integer by the different primes can be independent only if the chances have
+  a finite sum, so not with the chance 1/p for each p.
 body: |-
-  Let $P$ be a probability on the set of positive integers, that is, weights $P(n)\ge0$ with the sum $1$. For each prime number $p$ let $c_p$ be the chance that $p$ divides the number.
+  Let $P$ be a probability on the set of positive integers, that is, weights $P(n)\ge0$ with the sum $1$. For each prime number $p$ let $c_p$ be the chance that $p$ divides the number, and let $v_p$ be the exponent of $p$ in the number.
 
   (a) If the events "$p$ divides the number", for all prime numbers $p$, are independent, then $\sum_pc_p$ is finite.
 
@@ -25,6 +25,6 @@ requires:
   capability: read
   reason: A positive integer is known from the exponents of its prime factors.
 relations:
-- relation: generalises
+- relation: illuminates
   target: prob.independence.zeta
   reason: The weights $n^{-s}$ belong to the chances $c_p=p^{-s}$.

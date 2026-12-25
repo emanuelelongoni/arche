@@ -22,6 +22,7 @@ import Arche.Lessons.Next.N12Independence.Coprime
 import Arche.Lessons.Next.N12Independence.FalsePrimes
 import Arche.Lessons.Next.N12Independence.FirstGirl
 import Arche.Lessons.Next.N12Independence.OnlySums
+import Arche.Lessons.Next.N12Independence.PrimeChances
 import Arche.Lessons.Next.N12Independence.PrimeMany
 import Arche.Lessons.Next.N12Independence.Product
 import Arche.Lessons.Next.N12Independence.Records

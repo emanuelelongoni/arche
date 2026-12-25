@@ -1,0 +1,93 @@
+# The mathematics that the reading states in its own prose and that no atom holds, with its certificates (R16).
+- id: m1
+  place: Opening, 'A line about π' and the recalled guess
+  claim: >
+    x^4 (1-x)^4 / (1+x^2) = x^6 - 4x^5 + 5x^4 - 4x^2 + 4 - 4/(1+x^2) for all real x; its integral from 0 to 1 is 22/7 -
+    pi, it lies between 1/1260 and 1/630, and is positive. The greatest value of x(1-x) is at 1/2, and there the function
+    is 1/320.
+  lean:
+    path: lean/Arche/Developments/UnderTheBell/Claim1.lean
+    declaration: Arche.Developments.UnderTheBell.Claim1.certificate
+    scope: To be written.
+    status: open
+- id: m2
+  place: '''The rules, read backwards'', two integrals'
+  claim: >
+    The integral of x sin x from 0 to pi is pi; the integral of x e^(x^2) from 0 to 1 is (e - 1)/2.
+  lean:
+    path: lean/Arche/Developments/UnderTheBell/Claim2.lean
+    declaration: Arche.Developments.UnderTheBell.Claim2.certificate
+    scope: To be written.
+    status: open
+- id: m3
+  place: '''A loaf cut in two directions'''
+  claim: >
+    For f continuous on a closed rectangle and any cutting into boxes, both iterated integrals lie between the sum of (least
+    value) times area and the sum of (greatest value) times area over the boxes, and these two sums can be brought as close
+    as one likes; so the two iterated integrals agree.
+  lean:
+    path: lean/Arche/Developments/UnderTheBell/Claim3.lean
+    declaration: Arche.Developments.UnderTheBell.Claim3.certificate
+    scope: To be written.
+    status: open
+- id: m4
+  place: '''Under the bell'', there is a limit'
+  claim: >
+    The integral of e^(-x^2) from -R to R rises with R and stays below a bound; so it has a limit I. The integral of 2 pi
+    r e^(-r^2) from 0 to R is pi (1 - e^(-R^2)), with the limit pi, and I^2 = pi.
+  lean:
+    path: lean/Arche/Developments/UnderTheBell/Claim4.lean
+    declaration: Arche.Developments.UnderTheBell.Claim4.certificate
+    scope: To be written.
+    status: open
+- id: m5
+  place: Exercise 'A proof that stays on the line'
+  claim: >
+    With a(X) = integral of e^(-t^2) from 0 to X: a(X)^2 has the slope integral over s from 0 to 1 of 2X e^(-X^2 (1+s^2));
+    a(R)^2 = integral over s from 0 to 1 of (1 - e^(-R^2 (1+s^2)))/(1+s^2); it goes to arctan 1 = pi/4 as R grows, and a(R)
+    goes to sqrt(pi)/2. The proof uses the exchange of the two integrations.
+  lean:
+    path: lean/Arche/Developments/UnderTheBell/Claim5.lean
+    declaration: Arche.Developments.UnderTheBell.Claim5.certificate
+    scope: To be written.
+    status: open
+- id: m6
+  place: '''When adding is too much work'''
+  claim: >
+    If f >= 0 never rises on [1, infinity), then d_n = f(1) + ... + f(n) - integral of f from 1 to n has a limit between
+    0 and f(1). For f = 1/x the difference of the sum up to 1000 and ln 1000 + 0.5772 is less than 0.001 in absolute value.
+  lean:
+    path: lean/Arche/Developments/UnderTheBell/Claim6.lean
+    declaration: Arche.Developments.UnderTheBell.Claim6.certificate
+    scope: To be written.
+    status: open
+- id: m7
+  place: '''When adding is too much work'', the pile of books'
+  claim: >
+    The smallest n with (1/2)(1 + 1/2 + ... + 1/n) >= 10 is n = 272400600. (If a complete proof is out of reach, prove as
+    much as possible and say so.)
+  lean:
+    path: lean/Arche/Developments/UnderTheBell/Claim7.lean
+    declaration: Arche.Developments.UnderTheBell.Claim7.certificate
+    scope: To be written.
+    status: open
+- id: m8
+  place: Problem 'In the mirror'
+  claim: >
+    For every real s >= 0 (with every power 1 for s = 0) the integral of (sin x)^s / ((sin x)^s + (cos x)^s) from 0 to pi/2
+    is pi/4.
+  lean:
+    path: lean/Arche/Developments/UnderTheBell/Claim8.lean
+    declaration: Arche.Developments.UnderTheBell.Claim8.certificate
+    scope: To be written.
+    status: open
+- id: m9
+  place: Problem 'On the edge'
+  claim: >
+    (1) For p > 0 the sum over n >= 2 of 1/(n (ln n)^p) converges if and only if p > 1. (2) There is a continuous f >= 0
+    with f(n) = 1 for n = 1, 2, 3, ... whose integrals from 1 to n all stay below 1.
+  lean:
+    path: lean/Arche/Developments/UnderTheBell/Claim9.lean
+    declaration: Arche.Developments.UnderTheBell.Claim9.certificate
+    scope: To be written.
+    status: open

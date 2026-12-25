@@ -194,7 +194,7 @@ Neither lengths nor midpoints nor parallels. Under projective maps the cross rat
 
 *What belongs here.* A reading belongs if its statements are about points, lines and flats and stay true under every projective map. Curves of degree two have an inquiry of their own.
 
-1. **What is a point at infinity?** 4 atoms.
+1. **What is a point at infinity?** **Exists:** `dev.geo.infinity.height.two-rails`. 4 atoms.
    - *Answer:* A direction. Put a plane at the height 1 above the zero of a space. Every point of the plane is a line through zero, and the lines through zero that never reach the plane are its directions. So all lines through zero together are the plane with its points at infinity, one for each class of parallel lines. With them the formula for the dimension of an intersection has no exceptions.
    - *Opening:* Two parallel rails run straight towards the horizon. On a drawing they meet there. On the ground they never do. So of what is that point the picture?
    - *Afterwards the reader can* find the points at infinity of a flat

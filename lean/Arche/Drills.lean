@@ -397,3 +397,4 @@ import Arche.Drills.Items.NoBestClock
 import Arche.Drills.Items.WanderingCentre
 import Arche.Drills.Items.PackOfCards
 import Arche.Drills.Items.StairsAndDiagonal
+import Arche.Drills.Items.Carousel

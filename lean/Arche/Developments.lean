@@ -1805,3 +1805,12 @@ import Arche.Developments.StairsAndDiagonal.Claim7
 import Arche.Developments.StairsAndDiagonal.Claim8
 import Arche.Developments.StairsAndDiagonal.Claim9
 import Arche.Developments.StairsAndDiagonal.Claim10
+import Arche.Developments.Carousel.Claim1
+import Arche.Developments.Carousel.Claim2
+import Arche.Developments.Carousel.Claim3
+import Arche.Developments.Carousel.Claim4
+import Arche.Developments.Carousel.Claim5
+import Arche.Developments.Carousel.Claim6
+import Arche.Developments.Carousel.Claim7
+import Arche.Developments.Carousel.Claim8
+import Arche.Developments.Carousel.Claim9

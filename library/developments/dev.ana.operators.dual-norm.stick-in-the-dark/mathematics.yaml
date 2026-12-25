@@ -1,0 +1,107 @@
+# The mathematics that the reading states in its own prose and that no atom holds, with its certificates (R16).
+- id: m1
+  place: Opening, the shadows
+  claim: >
+    For a vector x of space with the usual length and a unit vector u (the direction of the wall), the shadow |<x, u>| is
+    at most |x|, with equality for u = x/|x| if x is not 0.
+  lean:
+    path: lean/Arche/Developments/StickInTheDark/Claim1.lean
+    declaration: Arche.Developments.StickInTheDark.Claim1.certificate
+    scope: To be written.
+    status: open
+- id: m2
+  place: '''Honest measurements'''
+  claim: >
+    For (3, -4): -b shows 4 and has norm at most 1 for the largest size of an entry; a - b shows 7 and has norm at most
+    1 for the sum of the sizes. For continuous h on [0,1], h not 0, there is x0 with |h(x0)| = max|h|, and plus or minus
+    the value at x0 is a functional of norm at most 1 that shows max|h|.
+  lean:
+    path: lean/Arche/Developments/StickInTheDark/Claim2.lean
+    declaration: Arche.Developments.StickInTheDark.Claim2.certificate
+    scope: To be written.
+    status: open
+- id: m3
+  place: '''Honest measurements'', the line that touches'
+  claim: >
+    For a nonzero functional f of a real normed space: norm f <= 1 iff no x with |x| < 1 has f(x) = 1. If norm f <= 1 and
+    x is not 0: f(x) = |x| iff f(x/|x|) = 1.
+  lean:
+    path: lean/Arche/Developments/StickInTheDark/Claim3.lean
+    declaration: Arche.Developments.StickInTheDark.Claim3.certificate
+    scope: To be written.
+    status: open
+- id: m4
+  place: Exercise 'One more direction'
+  claim: >
+    Real normed space V, U a subspace, g linear on U with g(u) <= |u|, y outside of U. For all u, v in U: g(u) - |u - y|
+    <= |v + y| - g(v). There is c between all of them, and for each such c the extension g(u + t y) = g(u) + t c is linear
+    on the sum of U and the line of y with |g| <= the length. So with a finite basis every such g extends to the whole space
+    (by finitely many steps, without the theorem of Hahn and Banach).
+  lean:
+    path: lean/Arche/Developments/StickInTheDark/Claim4.lean
+    declaration: Arche.Developments.StickInTheDark.Claim4.certificate
+    scope: To be written.
+    status: open
+- id: m5
+  place: '''The best vector may be missing'''
+  claim: >
+    On the space of null sequences with the largest size of an entry, which is complete, f(x) = sum of x_n/2^n has norm
+    1, shows 1 - 1/2^N for N ones followed by zeros, and |f(x)| < 1 for all x with |x| <= 1.
+  lean:
+    path: lean/Arche/Developments/StickInTheDark/Claim5.lean
+    declaration: Arche.Developments.StickInTheDark.Claim5.certificate
+    scope: To be written.
+    status: open
+- id: m6
+  place: '''Measuring the measurements'''
+  claim: >
+    Real normed space V: J(x)(f) = f(x) is linear in x with |J(x)| = |x|; V** is complete; the closure of J(V) in V** is
+    complete and J(V) is dense in it.
+  lean:
+    path: lean/Arche/Developments/StickInTheDark/Claim6.lean
+    declaration: Arche.Developments.StickInTheDark.Claim6.certificate
+    scope: To be written.
+    status: open
+- id: m7
+  place: Exercise 'The same norm'
+  claim: >
+    For bounded linear T: V -> W: T*g = g o T has norm at most |T| |g|, and |T*| = |T|, by the argument of the page with
+    an honest g that shows |Tx|.
+  lean:
+    path: lean/Arche/Developments/StickInTheDark/Claim7.lean
+    declaration: Arche.Developments.StickInTheDark.Claim7.certificate
+    scope: To be written.
+    status: open
+- id: m8
+  place: Note 'Rows and columns'
+  claim: >
+    On R^n: for the largest size of an entry the functional with the coefficients a_1, ..., a_n has the norm |a_1| + ...
+    + |a_n|; for the sum of the sizes it has the norm max|a_i|. The norm of a matrix from R^n to R^m for the largest size
+    of an entry (both sides) is the largest row sum of sizes, for the sum of the sizes the largest column sum.
+  lean:
+    path: lean/Arche/Developments/StickInTheDark/Claim8.lean
+    declaration: Arche.Developments.StickInTheDark.Claim8.certificate
+    scope: To be written.
+    status: open
+- id: m9
+  place: Problem 'How far away is a subspace?'
+  claim: >
+    H a closed subspace of a real normed space V, x outside of H, d the greatest lower bound of |x - h|, h in H. Every f
+    with |f| <= 1 that is 0 on H has |f(x)| <= d, some such f has f(x) = d. If |x - h| = |f(x)| for some h in H and some
+    such f, then |x - h| = d and |f(x)| is the largest value.
+  lean:
+    path: lean/Arche/Developments/StickInTheDark/Claim9.lean
+    declaration: Arche.Developments.StickInTheDark.Claim9.certificate
+    scope: To be written.
+    status: open
+- id: m10
+  place: Problem 'What all measurements agree on'
+  claim: >
+    On the null sequences: the sum of |f(e_n)|, n <= N, is at most the norm of f for every bounded functional f; so f(e_n)
+    -> 0; |e_n| = 1. For each n some f of norm at most 1 has f(e_n) = 1. In the plane with any norm: if f(x_n) -> 0 for
+    every functional f, then |x_n| -> 0.
+  lean:
+    path: lean/Arche/Developments/StickInTheDark/Claim10.lean
+    declaration: Arche.Developments.StickInTheDark.Claim10.certificate
+    scope: To be written.
+    status: open

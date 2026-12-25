@@ -1425,3 +1425,36 @@ with Fig("steps", 190) as f:
     f.line(ox, oy, ox + R * math.cos(t), oy - R * math.sin(t), "x")
     f.dot(ox, oy, "a", 2.6); f.dot(ox + R * math.cos(t), oy - R * math.sin(t), "x", 3.2)
     f.text(ox + R / 2, oy + 14, "1", "middle", 12); f.text(ox + R + 6, oy - R * t / 2, "_t_", "start", 12)
+
+
+# ---------------------------------------------------------------- Do measurements see all of a vector?
+reading("dev.ana.operators.dual-norm.stick-in-the-dark")
+
+# One stick and its shadows on three walls.
+with Fig("shadow", 118) as f:
+    a = math.radians(35); L = 46
+    for i, w in enumerate((90, 0, 35)):
+        w = math.radians(w)
+        cx, cy = 44 + 84 * i, 46
+        u = (math.cos(w), math.sin(w)); m = (-u[1], u[0])
+        if m[1] > 0 or (m[1] == 0 and m[0] < 0): m = (-m[0], -m[1])
+        if i == 0: m = (1, 0)
+        wall = (cx + 30 * m[0], cy - 38 * m[1])
+        P = lambda s: (cx + s * math.cos(a), cy - s * math.sin(a))
+        Q = lambda s: (wall[0] + s * u[0], wall[1] - s * u[1])
+        c = math.cos(w - a) * L / 2
+        f.line(*Q(-34), *Q(34), "h")
+        for s in (-1, 1):
+            f.line(*P(s * L / 2), *Q(s * c), "h")
+        f.line(*Q(-c), *Q(c), "x")
+        f.line(*P(-L / 2), *P(L / 2), "l")
+
+# The ball for the largest entry, a vector, and the line where an honest measurement shows 1.
+with Fig("touch", 170) as f:
+    cx, cy, r = 112, 100, 52
+    f.box(cx - r, cy - r, 2 * r, 2 * r, "l", r=0)
+    f.line(cx - 92, cy - r, cx + 116, cy - r, "x")
+    k = 1.7
+    f.arrow(cx, cy, cx + 0.45 * r * k, cy - r * k, cut=(0, 0))
+    f.dot(cx + 0.45 * r, cy - r, "x", 3.2); f.dot(cx, cy, "a", 2.6)
+    f.text(cx + 0.45 * r * k + 8, cy - r * k + 6, "_x_", "start"); f.text(cx + 118, cy - r + 16, "_f_ = 1", "end", 12)

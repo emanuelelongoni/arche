@@ -9,8 +9,16 @@
   lean:
     path: lean/Arche/Developments/Carousel/Claim1.lean
     declaration: Arche.Developments.Carousel.Claim1.certificate
-    scope: To be written.
-    status: open
+    scope: 'All parts of the claim. The turn by the angle t takes the point with the polar coordinates r, a to the one with
+      r, a + t. Also proved: e^(tJ) x_0 is the only function with x'' = Jx and x(0) = x_0, Jx is as long as x and at a right
+      angle to it, no point outside the centre is back before the time 2 pi, and each piece is t/(k+1) times the quarter
+      turn to the left of the piece before it.'
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
 - id: m2
   place: '''Maps with a length'''
   claim: >
@@ -20,10 +28,18 @@
   lean:
     path: lean/Arche/Developments/Carousel/Claim2.lean
     declaration: Arche.Developments.Carousel.Claim2.certificate
-    scope: To be written.
-    status: open
+    scope: All parts of the claim, for real or complex normed spaces; only W is assumed complete, and only for the limit.
+      The limit is found, as on the page, among the bounded functions on the unit ball; it is also the limit at every single
+      vector. The plane of N has the Euclidean length, and the norm of N^2 is proved to be less than the square of the norm
+      of N.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
 - id: m3
-  place: Exercise 'What did we exchange?', 1
+  place: Exercise 'Three tools', 1
   claim: >
     A, B bounded linear maps of a complete normed space with AB = BA: the table A^j B^k/(j! k!) has finite parts of total
     length at most e^|A| e^|B|; by rows it gives e^A e^B, by diagonals e^(A+B); so e^(-A) is the inverse of e^A. Also the
@@ -31,18 +47,32 @@
   lean:
     path: lean/Arche/Developments/Carousel/Claim3.lean
     declaration: Arche.Developments.Carousel.Claim3.certificate
-    scope: To be written.
-    status: open
+    scope: All parts of the claim, for a complete normed space over the real or the complex numbers. That the table has
+      the sum e^A e^B in every order and by rows is proved without AB = BA; this is used only for the diagonals.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
 - id: m4
-  place: Exercise 'What did we exchange?', 2 and 3
+  place: Exercise 'Three tools', 2 and 3
   claim: >
     The slope of e^(tA) is A e^(tA) = e^(tA) A (term by term on |t| <= R with the bounds of the page). If y' = Ay on the
     whole line and y(0) = p, then e^(-tA) y(t) has the slope 0, so y(t) = e^(tA) p.
   lean:
     path: lean/Arche/Developments/Carousel/Claim4.lean
     declaration: Arche.Developments.Carousel.Claim4.certificate
-    scope: To be written.
-    status: open
+    scope: 'All parts of the claim, for a complete normed space over the real or the complex numbers and a real time t.
+      It is proved that the slopes of the terms are bounded for |t| <= R by numbers with a finite sum, that they add up
+      to A e^(tA) = e^(tA) A, and that this is the slope of e^(tA). Also proved: e^(tA) p is a solution with the value p
+      at 0.'
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
 - id: m5
   place: Note 'Another way to the only solution'
   claim: >
@@ -51,8 +81,15 @@
   lean:
     path: lean/Arche/Developments/Carousel/Claim5.lean
     declaration: Arche.Developments.Carousel.Claim5.certificate
-    scope: To be written.
-    status: open
+    scope: 'All parts of the claim, for all real t, also negative ones, in a complete normed space over the real or the
+      complex numbers. Also proved: the first two corrected films are those that the note writes down, and the sums converge
+      to e^(tA) p at every t.'
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
 - id: m6
   place: '''First the one, then the other'''
   claim: >
@@ -61,8 +98,14 @@
   lean:
     path: lean/Arche/Developments/Carousel/Claim6.lean
     declaration: Arche.Developments.Carousel.Claim6.certificate
-    scope: To be written.
-    status: open
+    scope: 'All parts of the claim, for the exponential of a matrix as the sum of its series. Also proved: e^(A+B) differs
+      from both products, e^A e^B and e^B e^A.'
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
 - id: m7
   place: Problem 'Integrating again and again'
   claim: >
@@ -72,18 +115,32 @@
   lean:
     path: lean/Arche/Developments/Carousel/Claim7.lean
     declaration: Arche.Developments.Carousel.Claim7.certificate
-    scope: To be written.
-    status: open
+    scope: 'All parts of the claim, for real functions and real L, with n = 0 included in the norms. Also proved: the bound
+      x^n/n! at every x and that f = 1 reaches it, that the lengths of the terms L^n T^n have the sum e^|L|, and that the
+      solution is Sg with the sum S of the series.'
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
 - id: m8
   place: Problem 'A little of each', 1 and 2
   claim: >
-    If |S|, |T| <= e^(c/n), n >= 1, then |S^n - T^n| <= n e^c |S - T|. 0 <= e^s - 1 - s <= s^2 e^s for s >= 0. (1 + A/n)^n
-    -> e^A, with distance at most c^2 e^(2c)/n.
+    If c >= 0, n >= 1 and |S|, |T| <= e^(c/n), then |S^n - T^n| <= n e^c |S - T|. 0 <= e^s - 1 - s <= s^2 e^s for s >= 0.
+    (1 + A/n)^n -> e^A, with distance at most c^2 e^(2c)/n for c >= |A|.
   lean:
     path: lean/Arche/Developments/Carousel/Claim8.lean
     declaration: Arche.Developments.Carousel.Claim8.certificate
-    scope: To be written.
-    status: open
+    scope: All parts of the claim, for a complete normed space over the real or the complex numbers. The first estimate
+      is proved for every number c >= 0 and n >= 1 (for c < 0 it can fail; on the page c is a sum of norms). The distance
+      in the second part is proved for every c with |A| <= c, so for the c of the page too.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
 - id: m9
   place: Problem 'A little of each', 3
   claim: >
@@ -92,5 +149,11 @@
   lean:
     path: lean/Arche/Developments/Carousel/Claim9.lean
     declaration: Arche.Developments.Carousel.Claim9.certificate
-    scope: To be written.
-    status: open
+    scope: 'All parts of the claim, for a complete normed space over the real or the complex numbers and for all n >= 1,
+      without AB = BA. Also proved: e^(A/n) e^(B/n) and e^((A+B)/n) differ by at most 2 c^2 e^c/n^2, as on the page.'
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer

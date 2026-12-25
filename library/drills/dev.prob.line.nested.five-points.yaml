@@ -1,0 +1,142 @@
+owner: dev.prob.line.nested.five-points
+piles:
+- name: sides
+  title: Two sides, two dimensions
+  show: 2
+  place: before "Old data and new data"
+  note: '*Four numbers.* A comparison of two models needs both sums of squares and both dimensions. Do not forget to divide:
+    a larger model gains something in any case.'
+  items:
+  - id: dev.prob.line.nested.five-points/quotient-of-models
+    marks: {purpose: compare-models, capability: apply, about: [prob.line.nested], needs: [], world: sums of squares, load: 2,
+      belief: One compares the sums of squares without dividing by dimensions.}
+    form: numbers
+    question: Calculate $F$ for each pair of models. The numbers are invented.
+    rows:
+    - eight points; horizontal lines leave $20$, all lines leave $12$
+    - ten results; one common mean leaves $30$, four groups with their own means leave $12$
+    - 'two groups with the results $0, 1, 2$ and $2, 3, 4$: one common mean or two means'
+    answer:
+    - '4'
+    - '3'
+    - '6'
+    explanation: 'In the first case the gain is $20 - 12 = 8$ for one dimension, and the rest is $12$ for $8 - 2 = 6$ dimensions:
+      $8 : 2 = 4$. In the second case the gain is $30 - 12 = 18$ for $4 - 1 = 3$ dimensions, and the rest is $12$ for $10
+      - 4 = 6$ dimensions: $6 : 2 = 3$. In the third case the averages are $1$ and $3$, and the average of all is $2$. The
+      gain is $6 \cdot 1^2 = 6$ for one dimension, and the rest is $2 + 2 = 4$ for $6 - 2 = 4$ dimensions: $6 : 1 = 6$.'
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/FivePoints.lean
+      declaration: Arche.Drills.Items.FivePoints.quotient_of_models
+      scope: To be written.
+  - id: dev.prob.line.nested.five-points/what-a-gain-shows
+    marks: {purpose: read-a-gain, capability: explain, about: [prob.line.nested], needs: [], world: one more column, load: 2,
+      belief: A smaller sum of squares shows that the new term belongs to the model.}
+    form: choice
+    many: true
+    question: A model is fitted by least squares to twenty results. Then a further column is added to it, and the sum of
+      the squared errors falls from $50$ to $48$. The errors have the mean $0$ and the same variance $\sigma^2$, and any
+      two are uncorrelated. The old model has the dimension $5$. What follows?
+    options:
+    - The true coefficient of the new column is not $0$.
+    - The new column is not a combination of the old ones.
+    - With a column of random numbers the sum could have become larger.
+    - The gain is smaller than the estimate of $\sigma^2$ from the larger model.
+    notes:
+    - How much does a useless column gain on average?
+    - ''
+    - Where is the nearest point of a larger space?
+    - ''
+    answer:
+    - 1
+    - 3
+    explanation: 'The new space contains the old one, so its nearest point cannot be farther away: the sum never grows.
+      As it became smaller, the column does not lie in the old space. If the column is useless, the gain has the mean $\sigma^2$.
+      The larger model leaves $20 - 6 = 14$ dimensions, so it estimates $\sigma^2$ by $\frac{48}{14} \approx 3.4$, and a
+      gain of $2$ is less than what a useless column gains on average, by this estimate.'
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/FivePoints.lean
+      declaration: Arche.Drills.Items.FivePoints.what_a_gain_shows
+      scope: To be written.
+- name: predict
+  title: Which model predicts better?
+  show: 3
+  place: before "Without a normal law"
+  note: '*A price and a gain.* Each dimension costs $\sigma^2$ for new data at the same places. What it brings is the part
+    of the truth that the smaller model misses.'
+  items:
+  - id: dev.prob.line.nested.five-points/cost-of-terms
+    marks: {purpose: error-on-new-data, capability: apply, about: [prob.line.new-data], needs: [], world: three models of
+        ten results, load: 1, belief: A model that fits the old results perfectly has no error on new ones.}
+    form: numbers
+    question: Ten results are fitted by models of the dimensions below. All of these models contain the truth, and $\sigma^2
+      = 2$. The errors have the mean $0$ and the same variance $\sigma^2$, and any two are uncorrelated. Which mean has
+      the sum of the squared distances to ten *new* results at the same places? The new errors have the same variance and
+      are uncorrelated with the old ones and with each other.
+    rows:
+    - dimension $2$
+    - dimension $4$
+    - dimension $10$
+    answer:
+    - '24'
+    - '28'
+    - '40'
+    explanation: 'The mean is $(n + r)\sigma^2$ with $n = 10$: $12 \cdot 2$, $14 \cdot 2$ and $20 \cdot 2$. In the last
+      case the model goes through all the old results, and each new one differs from the old one by two errors, with the
+      variance $4$.'
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/FivePoints.lean
+      declaration: Arche.Drills.Items.FivePoints.cost_of_terms
+      scope: To be written.
+  - id: dev.prob.line.nested.five-points/leave-out-a-true-term
+    marks: {purpose: drop-a-small-term, capability: apply, about: [prob.line.new-data, prob.line.false-more-terms], needs: [],
+      world: horizontal or sloping, load: 2, belief: A term that is really there always improves the predictions.}
+    form: choice
+    question: At $n$ places, not all equal, the true heights are $c + dx_i$ with $d \ne 0$. For new results at the same
+      places we want the smallest mean of the summed squared errors, and we compare the best horizontal and the best sloping
+      line by least squares. The errors have the mean $0$ and the same variance $\sigma^2$, and any two are uncorrelated.
+      The same holds for the old and the new errors together. Here $S = \sum (x_i - \bar x)^2$. When is the horizontal line
+      better?
+    options:
+    - never, because $d \ne 0$
+    - if $d^2S < 2\sigma^2$
+    - if $d^2S < \sigma^2$
+    - if $d^2 < \sigma^2$
+    notes:
+    - Is a wrong model always worse than an estimated one?
+    - How many dimensions does the sloping line have more than the horizontal one?
+    - ''
+    - What do the places have to do with it?
+    answer: 2
+    explanation: 'The horizontal line misses the truth by $d^2S$ and has one dimension: $d^2S + (n + 1)\sigma^2$. The sloping
+      one has the mean $(n + 2)\sigma^2$. The first is smaller exactly if $d^2S < \sigma^2$.'
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/FivePoints.lean
+      declaration: Arche.Drills.Items.FivePoints.leave_out_a_true_term
+      scope: To be written.
+  - id: dev.prob.line.nested.five-points/repair-the-sum
+    marks: {purpose: repair-old-error, capability: apply, about: [prob.line.new-data], needs: [], world: three models, load: 1,
+      belief: The model with the smallest sum of squares is the best one.}
+    form: choice
+    question: Three models of the dimensions $2$, $3$ and $6$ leave the sums of squares $30$, $25$ and $21$ for the same
+      twenty results. It is known that $\sigma^2 = 1.5$. The errors have the mean $0$ and the same variance $\sigma^2$,
+      and any two are uncorrelated. The dimensions were fixed beforehand. For which model is the estimated error on new
+      data at the same places the smallest, if one estimates each mean by the repaired sum $\|Y - PY\|^2 + 2r\sigma^2$?
+    options:
+    - dimension $2$
+    - dimension $3$
+    - dimension $6$
+    notes:
+    - Calculate the repaired sum of the second model too.
+    - ''
+    - How much does each dimension add?
+    answer: 1
+    explanation: The repaired sums are $30 + 6 = 36$, $25 + 9 = 34$ and $21 + 18 = 39$.
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/FivePoints.lean
+      declaration: Arche.Drills.Items.FivePoints.repair_the_sum
+      scope: To be written.

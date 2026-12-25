@@ -9,6 +9,7 @@ readings:
   - id: why-least-squares
     question: Why squares?
     role: spine
+    exists: dev.prob.line.gauss-markov.two-stones
     answer: >-
       Because the uncertainty of a weighted sum is the length of its weights. All unbiased ways to estimate a quantity from the data lie on one plane, and the shortest is the foot of the perpendicular. This is the way of least squares. It is the best of all linear unbiased ways for errors of equal size that are uncorrelated. If the errors are normal, it is the best of all unbiased ways, and for other errors it need not be.
     opening: >-
@@ -40,6 +41,7 @@ readings:
   - id: how-noise-is-measured
     question: How does one measure the noise with the same data?
     role: spine
+    exists: dev.prob.line.residual.three-angles
     answer: >-
       Look at the part of the data that is perpendicular to the model. The unknown means do not reach it, so it contains only noise, and its squared length divided by its number of dimensions is right on average. If the errors are normal, a rotation shows that this part is independent of the estimate. So the quotient of the error of the estimate and its measured size has a law without any unknown. One can put it in a table.
     opening: >-
@@ -72,6 +74,7 @@ readings:
   - id: which-terms-needed
     question: Which terms of the model are needed?
     role: spine
+    exists: dev.prob.line.nested.five-points
     answer: >-
       Every further term brings the model closer to the data, whether it is needed or not. The gain is the side of a right-angled triangle, and for a useless term it is on average just the noise of one dimension. So one compares the gain for each dimension with the noise for each dimension. To ask whether a term is really there is one question. To ask whether predictions become better with it is another one, and the answers can differ.
     opening: >-

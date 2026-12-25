@@ -1,0 +1,202 @@
+#!/usr/bin/env python3
+"""Draw the figures of the readings on fields into library/developments/<id>/figures/.
+
+    python3 tools/reading_figures_fields.py [reading name ...]
+
+Every position that states something is computed. The classes are those of web/DESIGN.md: a, b, c for three kinds of dots, wash for a region,
+l for a line, h for a hairline, i for a letter that stands for something. All drawings are 256 wide.
+"""
+import math
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+
+
+def save(reading, name, height, parts):
+    f = ROOT / "library/developments" / reading / "figures" / f"{name}.svg"
+    f.parent.mkdir(parents=True, exist_ok=True)
+    f.write_text(f'<svg class="fig" viewBox="0 0 256 {height}" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">\n' + "\n".join(parts) + "\n</svg>\n", encoding="utf-8")
+
+
+def text(x, y, s, cls="", anchor="middle", size=0):
+    style = f' style="font-size:{size}px"' if size else ""
+    return "<text" + (f' class="{cls}"' if cls else "") + style + f' x="{x:.1f}" y="{y:.1f}" text-anchor="{anchor}">{s}</text>'
+
+
+def sup(e):
+    return f'<tspan dy="-6" font-size="11">{e}</tspan><tspan dy="6">&#8203;</tspan>'
+
+
+def dot(cls, x, y, r=5):
+    return f'<circle class="{cls}" cx="{x:.1f}" cy="{y:.1f}" r="{r}"/>'
+
+
+def path(cls, *points, dashed=False):
+    return f'<path class="{cls}" fill="none"' + (' stroke-dasharray="3 4"' if dashed else "") + ' d="M' + "L".join(f"{x:.1f} {y:.1f}" for x, y in points) + '"/>'
+
+
+def box(x, y, w, h, cls="h", r=8):
+    return f'<rect class="{cls}"' + ("" if cls == "wash" else ' fill="none"') + f' x="{x:.1f}" y="{y:.1f}" width="{w:.1f}" height="{h:.1f}" rx="{r}"/>'
+
+
+def circle(x, y, r, cls="h"):
+    return f'<circle class="{cls}" fill="none" cx="{x:.1f}" cy="{y:.1f}" r="{r:.1f}"/>'
+
+
+def head(u, v, ex, ey, cls="l"):
+    a, b = [(u - 7 * ex - s * 4 * ey, v - 7 * ey + s * 4 * ex) for s in (1, -1)]
+    return path(cls, a, (u, v), b)
+
+
+def arrow(x, y, u, v, gap=9, cls="l"):
+    d = math.hypot(u - x, v - y)
+    ex, ey = (u - x) / d, (v - y) / d
+    p, q = (x + ex * gap, y + ey * gap), (u - ex * gap, v - ey * gap)
+    return path(cls, p, q) + head(*q, ex, ey, cls)
+
+
+def bent(x, y, u, v, bend=20, gap=9, cls="l"):
+    """An arrow that leaves the straight line by about half of bend, to the left of its direction when bend is positive."""
+    d = math.hypot(u - x, v - y)
+    mx, my = (x + u) / 2 + bend * (v - y) / d, (y + v) / 2 - bend * (u - x) / d
+    a = math.hypot(mx - x, my - y)
+    x, y = x + (mx - x) / a * gap, y + (my - y) / a * gap
+    a = math.hypot(mx - u, my - v)
+    ex, ey = (u - mx) / a, (v - my) / a
+    u, v = u - ex * gap, v - ey * gap
+    return f'<path class="{cls}" fill="none" d="M{x:.1f} {y:.1f}Q{mx:.1f} {my:.1f} {u:.1f} {v:.1f}"/>' + head(u, v, ex, ey, cls)
+
+
+def room_to_divide():
+    me = "dev.fld.extensions.finite-domain.room-to-divide"
+    # Multiplication by 1 + i on the corners of a grid.
+    unit, cx, cy = 40, 128, 100
+    at = lambda z: (cx + unit * z.real, cy - unit * z.imag)
+    corners = [-1, 0, 1]
+    parts = []
+    for turn, cls in ((1, "h"), (1 + 1j, "l")):
+        for k in corners:
+            parts.append(path(cls, *(at(turn * complex(k, t)) for t in (-1, 1))))
+            parts.append(path(cls, *(at(turn * complex(t, k)) for t in (-1, 1))))
+    for z, name in ((1, "1"), (1j, "i")):
+        parts.append(dot("c", *at(z), 4))
+        parts.append(dot("a", *at(z * (1 + 1j)), 4.5))
+    parts += [dot("a", *at(0), 4.5), text(at(1)[0] + 9, at(1)[1] + 15, "1"), text(at(1j)[0] + 10, at(1j)[1] - 5, "i", "i"),
+              text(at(1 + 1j)[0] + 25, at(1 + 1j)[1] - 2, "1 + i"), text(at(-1 + 1j)[0] - 29, at(-1 + 1j)[1] - 2, "−1 + i"), text(cx - 13, cy + 5, "0")]
+    save(me, "turn", 192, parts)
+    # Multiplication by X on the powers of X.
+    xs, parts = [30 + 46 * k for k in range(5)], []
+    names = ["1", "X", "X" + sup(2), "X" + sup(3), "X" + sup(4)]
+    for k, x in enumerate(xs):
+        parts += [dot("b", x, 34), dot("c" if k == 0 else "a", x, 96), text(x, 20, names[k], "i" if k else ""), text(x, 118, names[k], "i" if k else "")]
+        if k < 4:
+            parts.append(arrow(x, 34, xs[k + 1], 96))
+    parts += [text(238, 39, "…"), text(238, 101, "…")]
+    save(me, "shift", 126, parts)
+    # Multiplication by (1, 0) on the pairs.
+    parts = [path("h", (40, 128), (216, 128))]
+    for k in range(4):
+        x = 56 + 48 * k
+        parts += [dot("b", x, 18 + 26 * j, 4.5) for j in range(3)]
+        parts += [path("h", (x, 24), (x, 64)), arrow(x, 70, x, 128, 8), dot("a", x, 128)]
+    save(me, "fold", 142, parts)
+    # The products of two bases.
+    parts = []
+    names = [["1", "√2"], ["√3", "√6"]]
+    for i in range(2):
+        parts += [text(116 + 76 * i, 20, ["1", "√2"][i]), text(52, 60 + 50 * i, ["1", "√3"][i])]
+        for j in range(2):
+            parts += [box(82 + 76 * i, 34 + 50 * j, 68, 42, "wash"), text(116 + 76 * i, 60 + 50 * j, names[j][i])]
+    parts += [path("h", (70, 28), (236, 28)), path("h", (70, 28), (70, 130))]
+    save(me, "grid", 136, parts)
+    # The two solutions of x^2 = x + 1 on the line.
+    at = lambda t: 98 + 62 * t
+    r = math.sqrt(5) / 2
+    parts = [path("h", (10, 62), (246, 62))]
+    for t in (-1, 0, 1, 2):
+        parts += [path("h", (at(t), 58), (at(t), 66)), text(at(t), 84, str(t).replace("-", "−"))]
+    parts += [path("l", (at(.5), 54), (at(.5), 70)), text(at(.5), 86, "½")]
+    parts += [bent(at(.5), 58, at(.5 + r), 62, 24, 7), bent(at(.5), 58, at(.5 - r), 62, -24, 7), dot("a", at(.5 + r), 62), dot("a", at(.5 - r), 62)]
+    parts += [text(at(.5 + r / 2), 34, "s", "i"), text(at(.5 - r / 2), 34, "−s", "i")]
+    save(me, "middle", 94, parts)
+    # The field with four elements: multiplication by w on the triangle.
+    cx, cy, R = 128, 92, 62
+    P = [(cx + R * math.sin(2 * math.pi * k / 3), cy - R * math.cos(2 * math.pi * k / 3)) for k in range(3)]
+    parts = [bent(*P[k], *P[(k + 1) % 3], 26, 10) for k in range(3)] + [dot("a", *p) for p in P] + [dot("c", cx, cy)]
+    parts += [text(P[0][0], P[0][1] - 12, "1"), text(P[1][0] + 16, P[1][1] + 14, "w", "i"), text(P[2][0] - 24, P[2][1] + 14, "w + 1", "i"), text(cx + 14, cy + 5, "0")]
+    parts += [text(P[0][0] + 62, cy - 26, "· w", "i")]
+    save(me, "four", 146, parts)
+
+
+def cube_roots(cx, cy, r):
+    """The three complex cube roots of 2 on a circle: the real one first, then turned by a third of a circle, once and twice."""
+    return [(cx + r * math.cos(2 * math.pi * k / 3), cy - r * math.sin(2 * math.pi * k / 3)) for k in range(3)]
+
+
+def one_equation_or_none():
+    me = "dev.fld.extensions.one-element.one-equation-or-none"
+    # Three numbers with one equation.
+    cx, cy, r = 118, 84, 60
+    P = cube_roots(cx, cy, r)
+    parts = [path("h", (20, cy), (232, cy)), path("h", (cx, 8), (cx, 160)), circle(cx, cy, r)] + [dot("a", *p) for p in P]
+    parts += [text(P[0][0] + 14, P[0][1] - 8, "c", "i"), text(cx + 9, cy + 16, "0")]
+    save(me, "three", 168, parts)
+    # Multiplication by a on 1, a, a^2 when a^3 = 2.
+    xs = [52, 128, 204]
+    parts = [arrow(xs[0], 78, xs[1], 78), arrow(xs[1], 78, xs[2], 78), bent(204, 78, 52, 78, -62, 10)]
+    parts += [dot("a", x, 78) for x in xs] + [text(52, 102, "1"), text(128, 102, "a", "i"), text(204, 102, "a" + sup(2), "i"), text(128, 24, "a" + sup(3) + " = 2 · 1", "i")]
+    save(me, "fold", 112, parts)
+    # One orbit, and the same three points seen from Q(c).
+    parts = []
+    for k, x in enumerate((64, 188)):
+        Q = cube_roots(x, 70, 38)
+        if k == 0:
+            parts.append(circle(x, 70, 54))
+        else:
+            parts += [circle(*Q[0], 14), box(Q[1][0] - 15, Q[1][1] - 15, 30, Q[2][1] - Q[1][1] + 30, "h", 15)]
+        parts += [dot("a", *q) for q in Q] + [text(Q[0][0], Q[0][1] - 18 if k else Q[0][1] - 9, "c", "i")]
+        parts.append(text(x, 146, "from ℚ" if k == 0 else "from ℚ(c)"))
+    save(me, "breaks", 154, parts)
+    # Two ways up.
+    q = {"top": (128, 22), "c": (62, 80), "b": (194, 80), "Q": (128, 138)}
+    parts = [path("l", q["Q"], q["c"]), path("l", q["Q"], q["b"]), path("l", q["c"], q["top"]), path("l", q["b"], q["top"])] + [dot("a", *p) for p in q.values()]
+    parts += [text(158, 20, "ℚ(c, b)"), text(38, 85, "ℚ(c)"), text(219, 85, "ℚ(b)"), text(146, 146, "ℚ"), text(84, 122, "3"), text(172, 122, "3"), text(84, 48, "2"), text(172, 48, "2")]
+    save(me, "diamond", 156, parts)
+    # Powers that never fold back.
+    xs = [24 + 48 * k for k in range(5)]
+    parts = [arrow(xs[k], 26, xs[k + 1], 26, 8) for k in range(4)] + [dot("a", x, 26) for x in xs] + [text(x, 50, n, "i" if n != "1" else "") for x, n in zip(xs, ["1", "a", "a" + sup(2), "a" + sup(3), "a" + sup(4)])]
+    parts.append(text(240, 31, "…"))
+    save(me, "never", 60, parts)
+
+
+def sum_of_two_roots():
+    me = "dev.fld.extensions.algebraic-elements.sum-of-two-roots"
+    # The products a^i b^j for a = sqrt 2 and b = the cube root of 3, and where a step out of the grid leads.
+    X, Y = [92, 172], [140, 86, 32]
+    names = [["1", "a"], ["b", "ab"], ["b" + sup(2), "ab" + sup(2)]]
+    parts = []
+    for j, y in enumerate(Y):
+        parts += [arrow(X[0], y, X[1], y), dot("a", X[0], y), dot("a", X[1], y)]
+        at = y - 11 if j == 2 else y + 17
+        parts += [text(X[0] - (0 if j == 2 else 15), at, names[j][0], "" if names[j][0] == "1" else "i"), text(X[1] + (0 if j == 2 else 17), at, names[j][1], "i")]
+        if j < 2:
+            parts += [arrow(X[0], y, X[0], Y[j + 1]), arrow(X[1], y, X[1], Y[j + 1])]
+    parts += [bent(X[1], Y[0], X[0], Y[0], 34, 9, "h"), text(132, 176, "· 2", size=13), bent(X[0], Y[2], X[0], Y[0], -84, 9, "h"), text(34, 90, "· 3", size=13)]
+    save(me, "grid", 194, parts)
+    # A tower without a top.
+    ys = [150, 112, 74, 36]
+    parts = [path("l", (100, ys[0]), (100, ys[-1])), path("l", (100, ys[-1]), (100, 10), dashed=True)]
+    for k, y in enumerate(ys):
+        parts.append(dot("a", 100, y))
+        parts.append(text(116, y + 5, ["ℚ", "ℚ(√2)", "ℚ(⁴√2)", "ℚ(⁸√2)"][k], anchor="start"))
+        if k:
+            parts.append(text(84, y + 24, "2", size=13))
+    save(me, "halving", 164, parts)
+
+
+FIGURES = {"room-to-divide": room_to_divide, "one-equation-or-none": one_equation_or_none, "sum-of-two-roots": sum_of_two_roots}
+
+if __name__ == "__main__":
+    for name in sys.argv[1:] or FIGURES:
+        FIGURES[name]()

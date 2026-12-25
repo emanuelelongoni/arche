@@ -1,0 +1,272 @@
+owner: dev.fld.extensions.one-element.one-equation-or-none
+piles:
+- name: recognise
+  title: Consequences of one equation
+  show: 2
+  place: after the riddle has been answered
+  note: '*Do not look for the number.* An equation for $a$ follows from the shortest one exactly when its polynomial is
+    a multiple. Reduce it with the shortest equation, and see whether anything is left.'
+  items:
+  - id: dev.fld.extensions.one-element.one-equation-or-none/true-for-every-cube-root
+    marks: {purpose: consequences-of-one-equation, capability: apply, about: [fld.extensions.one-element], needs: [], world: complex
+        numbers, load: 2, belief: One must know which root is meant.}
+    form: choice
+    many: true
+    question: Which of these are true for *every* complex number $a$ with $a^3=2$?
+    options:
+    - $a^6=4$
+    - $a^2+a+1=0$
+    - $a^4+a=3a$
+    - $(a+1)(a^2-a+1)=3$
+    - $a$ is a real number
+    notes:
+    - ''
+    - Could an equation of degree $2$ with rational coefficients hold for $a$?
+    - ''
+    - ''
+    - How many complex cube roots has $2$?
+    answer:
+    - 0
+    - 2
+    - 3
+    explanation: $a^6=(a^3)^2=4$. And $a^4+a=2a+a=3a$. And $(a+1)(a^2-a+1)=a^3+1=3$. But $a^2+a+1=0$ is not true for any
+      of the three numbers, because $X^3-2$ is irreducible over $\mathbb{Q}$, and so no polynomial of degree $2$ with rational
+      coefficients vanishes at $a$. The last line is true for only one of the three.
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/OneEquationOrNone.lean
+      declaration: Arche.Drills.Items.OneEquationOrNone.true_for_every_cube_root
+      scope: To be written.
+  - id: dev.fld.extensions.one-element.one-equation-or-none/possible-minimal-polynomials
+    marks: {purpose: recognise-minimal-polynomials, capability: recognise, about: [fld.extensions.minimal-polynomial], needs: [],
+      world: polynomials, load: 2, belief: Each polynomial is the minimal polynomial of its roots.}
+    form: choice
+    many: true
+    question: Which of these are the minimal polynomial over $\mathbb{Q}$ of some complex number?
+    options:
+    - $X-7$
+    - $X^2-4$
+    - $X^4-5X^2+6$
+    - $X^3-X+1$
+    - $X^2+4$
+    - $2X^2-4$
+    notes:
+    - ''
+    - It is $(X-2)(X+2)$.
+    - It is $(X^2-2)(X^2-3)$.
+    - ''
+    - ''
+    - What is its leading coefficient?
+    answer:
+    - 0
+    - 3
+    - 4
+    explanation: 'A minimal polynomial is monic and irreducible, and conversely each monic irreducible polynomial is the
+      minimal polynomial of each of its roots. $X-7$ is that of $7$. $X^2-4=(X-2)(X+2)$ and $X^4-5X^2+6=(X^2-2)(X^2-3)$
+      are products. $X^3-X+1$ has degree $3$ and no rational root, since only $1$ and $-1$ could be one. $X^2+4$ has no
+      rational root. And $2X^2-4$ is not monic: the numbers $\pm\sqrt2$ have the minimal polynomial $X^2-2$.'
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/OneEquationOrNone.lean
+      declaration: Arche.Drills.Items.OneEquationOrNone.possible_minimal_polynomials
+      scope: To be written.
+- name: fold
+  title: Calculate with three coordinates
+  show: 2
+  place: after the basis of powers
+  note: '*Fold back at once.* As soon as a power leaves the row, replace it. The exponents then stay below three, and you
+    never need to know what $a$ is.'
+  items:
+  - id: dev.fld.extensions.one-element.one-equation-or-none/fold-the-powers
+    marks: {purpose: calculate-with-one-root, capability: apply, about: [fld.extensions.one-element], needs: [], world: complex
+        numbers, load: 2, belief: To divide one has to know the value of the root.}
+    form: numbers
+    question: Let $a^3=2$ and $u=a^2+a+1$. Then each equation holds for exactly one rational number $k$. Find it.
+    rows:
+    - $a^7=k\,a$
+    - $(1+a)^3=k\,u$
+    - $\dfrac2u=k\,(a-1)$
+    answer:
+    - 4
+    - 3
+    - 2
+    explanation: $a^7=(a^3)^2a=4a$. Next, $(1+a)^3=1+3a+3a^2+a^3=3+3a+3a^2$. And $u(a-1)=a^3-1=1$, so $a-1$ is the inverse
+      of $u$, and $\frac2u=2a-2$.
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/OneEquationOrNone.lean
+      declaration: Arche.Drills.Items.OneEquationOrNone.fold_the_powers
+      scope: To be written.
+  - id: dev.fld.extensions.one-element.one-equation-or-none/inverse-from-the-equation
+    marks: {purpose: inverse-from-an-equation, capability: apply, about: [fld.extensions.finite-domain.proof-by-relation],
+      needs: [], world: any extension, load: 2, belief: The inverse of an algebraic number needs a new number.}
+    form: choice
+    question: An element $a$ of some extension of $\mathbb{Q}$ fulfils $a^3-a+1=0$. What is $\dfrac1a$?
+    options:
+    - $a^2-1$
+    - $a^2$
+    - $1-a^2$
+    - $1+a$
+    notes:
+    - Multiply by $a$. Which sign do you get?
+    - What is $a\cdot a^2$?
+    - ''
+    - What is $a(1+a)$?
+    answer: 2
+    explanation: 'Bring the constant to the other side: $a-a^3=1$, that is, $a(1-a^2)=1$. So $\frac1a=1-a^2$. The first
+      answer has the wrong sign. For the others, $a\cdot a^2=a^3=a-1$, and this is $1$ only for $a=2$, which is not a root;
+      and $a(1+a)=a+a^2$ would be $1$ only if a polynomial of degree $2$ vanished at $a$. This is impossible, because $X^3-X+1$
+      is irreducible.'
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/OneEquationOrNone.lean
+      declaration: Arche.Drills.Items.OneEquationOrNone.inverse_from_the_equation
+      scope: To be written.
+- name: tests
+  title: What is the degree?
+  show: 2
+  place: after the polynomial of degree four
+  note: '*Choose the test.* A polynomial that you can see is irreducible gives the degree. A field that you know gives it
+    too. Simplify the number before you look for an equation.'
+  items:
+  - id: dev.fld.extensions.one-element.one-equation-or-none/degrees-over-q
+    marks: {purpose: find-the-degree, capability: apply, about: [fld.extensions.minimal-polynomial], needs: [], world: real
+        numbers, load: 2, belief: The degree is the number of roots that one sees.}
+    form: numbers
+    question: What is the degree over $\mathbb{Q}$ of each of these numbers?
+    rows:
+    - $\sqrt2\cdot\sqrt8$
+    - $1+\sqrt5$
+    - $1+\sqrt[3]2$
+    - $\sqrt2+\sqrt5$
+    answer:
+    - 1
+    - 2
+    - 3
+    - 4
+    explanation: $\sqrt2\,\sqrt8=4$ is rational. $1+\sqrt5$ generates $\mathbb{Q}(\sqrt5)$. $1+\sqrt[3]2$ generates the
+      same field as $\sqrt[3]2$, whose minimal polynomial is $X^3-2$. For $s=\sqrt2+\sqrt5$ one has $s^3=17\sqrt2+11\sqrt5$.
+      So $\sqrt2$ and $\sqrt5$ lie in $\mathbb{Q}(s)$, and this field consists of all $w+x\sqrt2+y\sqrt5+z\sqrt{10}$ with
+      rational coefficients. It has degree $4$, because $\sqrt5$ is not in $\mathbb{Q}(\sqrt2)$.
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/OneEquationOrNone.lean
+      declaration: Arche.Drills.Items.OneEquationOrNone.degrees_over_q
+      scope: To be written.
+  - id: dev.fld.extensions.one-element.one-equation-or-none/shifted-cube-root
+    marks: {purpose: find-a-minimal-polynomial, capability: apply, about: [fld.extensions.minimal-polynomial], needs: [],
+      world: real numbers, load: 2, belief: Adding one to a root adds one to the polynomial.}
+    form: numbers
+    question: Let $X^3+pX^2+qX+r$ be the minimal polynomial of $1+\sqrt[3]2$ over $\mathbb{Q}$. Find $p$, $q$ and $r$.
+    rows:
+    - $p$
+    - $q$
+    - $r$
+    answer:
+    - -3
+    - 3
+    - -3
+    explanation: Let $a=1+\sqrt[3]2$. Then $(a-1)^3=2$, so $a^3-3a^2+3a-3=0$. The polynomial has the right degree, for $\mathbb{Q}(a)=\mathbb{Q}(\sqrt[3]2)$
+      has degree $3$. So it is the minimal polynomial.
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/OneEquationOrNone.lean
+      declaration: Arche.Drills.Items.OneEquationOrNone.shifted_cube_root
+      scope: To be written.
+- name: base
+  title: Seen from other fields
+  show: 2
+  place: after the degree of the field that contains two of the roots
+  note: '*Same number, other base.* Ask first whether the element lies in the base. If not, look for the irreducible factor
+    that has it as a root.'
+  items:
+  - id: dev.fld.extensions.one-element.one-equation-or-none/degree-over-other-bases
+    marks: {purpose: degree-over-a-larger-base, capability: apply, about: [fld.extensions.larger-base], needs: [], world: complex
+        numbers, load: 2, belief: The degree belongs to the number alone.}
+    form: numbers
+    question: Let $c=\sqrt[3]2$ be the real cube root, and $b$ one of the two other complex cube roots of $2$. What is each
+      of these degrees?
+    rows:
+    - of $b$ over $\mathbb{R}$
+    - of $b$ over $\mathbb{C}$
+    - of $c$ over $\mathbb{Q}(b)$
+    - of $c$ over $\mathbb{R}$
+    answer:
+    - 2
+    - 1
+    - 2
+    - 1
+    explanation: 'Over $\mathbb{R}$ the minimal polynomial of $b$ is $X^2+cX+c^2$: it has real coefficients, $b$ is a root
+      of it, and $b$ is not real. In $\mathbb{C}$ the number $b$ is already an element, and $X-b$ is its minimal polynomial.
+      Over $\mathbb{Q}(b)$ the polynomial $X^3-2$ has the factor $X-b$, and $c$ is a root of the other factor $X^2+bX+b^2$.
+      If $c$ were in $\mathbb{Q}(b)$, then $\mathbb{Q}(c)$ would be all of $\mathbb{Q}(b)$, for both have degree $3$. But
+      $b$ is not real. And $c$ itself is real.'
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/OneEquationOrNone.lean
+      declaration: Arche.Drills.Items.OneEquationOrNone.degree_over_other_bases
+      scope: To be written.
+  - id: dev.fld.extensions.one-element.one-equation-or-none/two-roots-in-degree-two
+    marks: {purpose: same-equation-same-field, capability: explain, about: [fld.extensions.false-same-polynomial], needs: [],
+      world: any fields, load: 2, belief: Different roots of one irreducible polynomial generate different fields.}
+    form: yesno
+    question: Let $a$ and $b$ in an extension $L$ of $K$ have the same minimal polynomial over $K$, and let its degree be
+      $2$. Must $K(a)=K(b)$?
+    answer: true
+    explanation: 'Let the polynomial be $X^2+pX+q$. If $a\ne b$, it is $(X-a)(X-b)$, and so $a+b=-p$. Hence $b=-p-a$ lies
+      in $K(a)$, and in the same way $a$ lies in $K(b)$. If $a=b$, there is nothing to show. In degree $3$ this fails: a
+      real cube root of $2$ and one that is not real generate different fields over $\mathbb{Q}$.'
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/OneEquationOrNone.lean
+      declaration: Arche.Drills.Items.OneEquationOrNone.two_roots_in_degree_two
+      scope: To be written.
+- name: cases
+  title: Algebraic or not?
+  show: 2
+  place: after the two cases
+  note: '*Three signs of one thing.* For one element $u$, an equation for $u$, division in the ring $K[u]$, and a finite
+    degree come together or not at all. Look for the one that is easiest to see.'
+  items:
+  - id: dev.fld.extensions.one-element.one-equation-or-none/which-rings-are-fields
+    marks: {purpose: algebraic-or-transcendental, capability: recognise, about: [fld.extensions.one-element], needs: [],
+      world: real numbers, load: 2, belief: Everything made from a transcendental number is transcendental.}
+    form: choice
+    many: true
+    question: Let $t$ be a real number that is transcendental over $\mathbb{Q}$. Which of these rings are fields? Here $\mathbb{Q}[u]$
+      is the ring of all $f(u)$, for polynomials $f$ with rational coefficients.
+    options:
+    - $\mathbb{Q}[t^2]$
+    - $\mathbb{Q}\bigl[\sqrt2+\sqrt[3]2\bigr]$
+    - $\mathbb{Q}\bigl[\tfrac1t\bigr]$
+    - $\mathbb{Q}\bigl[\tfrac t{2t}\bigr]$
+    notes:
+    - An equation for $t^2$ is an equation for $t$ too.
+    - ''
+    - Multiply an equation for $\frac1t$ by a power of $t$.
+    - ''
+    answer:
+    - 1
+    - 3
+    explanation: $\mathbb{Q}[u]$ is a field exactly when $u$ is algebraic. The number $\sqrt2+\sqrt[3]2$ is algebraic, because
+      it lies in an extension of degree at most $6$ in which its powers cannot all be independent. And $\frac{t}{2t}=\frac12$.
+      But if $t^2$ were a root of $f\ne0$, then $t$ would be one of $f(X^2)$. And if $\frac1t$ were a root of a polynomial
+      $f\ne0$ of degree $n$, then multiplying $f(\frac1t)=0$ by $t^n$ would give an equation for $t$.
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/OneEquationOrNone.lean
+      declaration: Arche.Drills.Items.OneEquationOrNone.which_rings_are_fields
+      scope: To be written.
+  - id: dev.fld.extensions.one-element.one-equation-or-none/algebraic-over-what
+    marks: {purpose: depends-on-the-base, capability: apply, about: [fld.indets.algebraic], needs: [], world: any fields,
+      load: 1, belief: A transcendental element is transcendental over every field.}
+    form: yesno
+    question: Let $t$ be transcendental over $K$. Is $t$ algebraic over the field $K(t^2)$?
+    answer: true
+    explanation: $t$ is a root of $X^2-t^2$, and the coefficients $1$ and $-t^2$ lie in $K(t^2)$. So its degree over $K(t^2)$
+      is at most $2$. Whether an element is algebraic depends on the field from which one looks.
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/OneEquationOrNone.lean
+      declaration: Arche.Drills.Items.OneEquationOrNone.algebraic_over_what
+      scope: To be written.

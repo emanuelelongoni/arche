@@ -317,3 +317,10 @@ import Arche.Developments.PointsWithoutOrigin.Claim4
 import Arche.Developments.PointsWithoutOrigin.Claim5
 import Arche.Developments.PointsWithoutOrigin.Claim6
 import Arche.Developments.PointsWithoutOrigin.Claim7
+import Arche.Developments.RoomToDivide.Claim1
+import Arche.Developments.RoomToDivide.Claim2
+import Arche.Developments.RoomToDivide.Claim3
+import Arche.Developments.RoomToDivide.Claim4
+import Arche.Developments.RoomToDivide.Claim5
+import Arche.Developments.RoomToDivide.Claim6
+import Arche.Developments.RoomToDivide.Claim7

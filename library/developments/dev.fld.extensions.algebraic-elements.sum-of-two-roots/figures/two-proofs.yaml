@@ -1,0 +1,34 @@
+alt: >-
+  Two proofs of one theorem, on one ground. The ground: a to the power m and b to the power n fold back, so the products a^i b^j span. The proof by room, on the left: K(a,b) has dimension at
+  most mn, and the mn + 1 powers of c = a + b are dependent. The proof by a matrix, on the right: multiplication by c sends the list of products to combinations of itself, by a matrix R, and
+  det(cI - R) = 0. Each of the two gives that a + b is a root of a polynomial of degree at most mn.
+caption: 'Two proofs. Both begin with folding back. The one on the left forgets how, the one on the right keeps the coefficients.'
+height: {wide: 540, narrow: 580}
+ground: {wide: 404, narrow: 444}
+rooms:
+  goal:
+    text: '$c = a + b$ is a root of a polynomial<br>of degree at most $mn$'
+    wide: [50, 54, 50, 82]
+    narrow: [50, 50, 84, 82]
+    tone: goal
+  room:
+    text: '$1, c, \dots, c^{mn}$ have<br>no room in dimension<br>at most $mn$'
+    wide: [24, 240, 34, 112]
+    narrow: [25, 246, 46, 112]
+  matrix:
+    text: '$cv = Rv$ with $v \ne 0$,<br>so $\det(cI - R) = 0$'
+    wide: [76, 240, 36, 100]
+    narrow: [76, 246, 46, 100]
+  fold:
+    text: '$a^m$ and $b^n$ fold back<br>onto the $mn$ products $a^ib^j$'
+    wide: [50, 460, 52, 96]
+    narrow: [50, 504, 80, 96]
+    tone: ground
+struts:
+  - [room, goal, 14, -20]
+  - [matrix, goal, 14, 20]
+  - [fold, room, 14, -20]
+  - [fold, matrix, 14, 20]
+routes:
+  - {text: by room, wide: [20, 136], narrow: [14, 140]}
+  - {text: by a matrix, wide: [80, 136], narrow: [84, 140]}

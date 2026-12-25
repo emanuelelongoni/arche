@@ -24,7 +24,7 @@ What does the ground look like around the tent? Go along the line $y = x$, and a
 
 The walks have measured two slopes. For a map $f$ from an open part of the plane to a normed space let
 
-$$\partial_xf(a, b) = \lim_{t \to 0}\frac{f(a + t, b) - f(a, b)}t, \qquad \partial_yf(a, b) = \lim_{t \to 0}\frac{f(a, b + t) - f(a, b)}t ,$$
+$$\begin{aligned}\partial_xf(a, b) &= \lim_{t \to 0}\frac{f(a + t, b) - f(a, b)}t ,\\ \partial_yf(a, b) &= \lim_{t \to 0}\frac{f(a, b + t) - f(a, b)}t ,\end{aligned}$$
 
 if these limits exist. They are called the *partial derivatives*. To find $\partial_xf$ one treats $y$ as a fixed number, and uses the rules of one variable.
 
@@ -43,9 +43,9 @@ Let $f$ be a function on the plane with numbers as values, and let both partial 
 :::
 
 :::pause
-Test the claim on the place of the tent. Which height has the ground on the [ray][^rays] in the direction $(\cos\varphi, \sin\varphi)$?
+Test the claim on the place of the tent. Which height has the ground on the ray in the direction $(\cos\varphi, \sin\varphi)$?
 +++
-At the distance $r$ the height is $\frac{r\cos\varphi \cdot r\sin\varphi}{r^2} = \cos\varphi\sin\varphi = \frac12\sin 2\varphi$. It does not depend on $r$. So on each ray the height is constant. Along the axes it is $0$. Along $y = x$ it is $\frac12$, and along $y = -x$ it is $-\frac12$, right up to the tent.
+At the distance $r$ the height is $\frac{r\cos\varphi \cdot r\sin\varphi}{r^2} = \cos\varphi\sin\varphi = \frac12\sin 2\varphi$. It does not depend on $r$. So on [each ray][^rays] the height is constant. Along the axes it is $0$. Along $y = x$ it is $\frac12$, and along $y = -x$ it is $-\frac12$, right up to the tent.
 
 So $f$ is not continuous at $(0, 0)$. Yet both partial derivatives exist everywhere: at $(0, 0)$ they are $0$, and elsewhere $f$ is a quotient of polynomials whose denominator is not $0$. The claim is false.
 :::

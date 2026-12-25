@@ -47,7 +47,7 @@ Hilbert space as a place where things happen.
 ### What can two distant particles share?
 
 1. **What is entanglement?** 3 atoms.
-   - *Needs, traced:* [What is the square root of a positive operator?](linear.md#spectral) · [Why has a symmetric matrix an orthonormal basis of eigenvectors?](linear.md#spectral) · [Which axes does a map prefer?](linear.md#svd)
+   - *Needs, traced:* [What is the square root of a positive operator?](linear.md#spectral) · [Which complex operators have an orthonormal basis of eigenvectors?](linear.md#spectral) · [Which axes does a map prefer?](linear.md#svd)
 2. **What does Bell's inequality exclude?** 2 atoms.
 3. **What can be done with a shared pair?** *(tangent)* 2 atoms.
 

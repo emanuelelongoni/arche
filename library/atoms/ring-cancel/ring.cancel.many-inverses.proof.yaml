@@ -1,0 +1,69 @@
+id: ring.cancel.many-inverses.proof
+kind: proof
+cluster: ring-cancel
+status: draft
+title: Shift the defect until it dies
+gist: Two equal right inverses would let the defect survive a multiplication that kills it.
+body: |-
+  *The idea*
+
+  In a group one would cancel in $(ba)(ba)=b(ab)a=ba$ and find $ba=1$. Here cancelling is not allowed, and $e=1-ba$ measures what is missing. It is killed by $a$ from the left and by $b$ from the right. So $e$ can be added to $b$ without changing $ab$, and so can $e$ times anything.
+
+  *The argument*
+
+  *Step 1.* The element $e=1-ba$ satisfies $e\ne0$, $ae=0$, $eb=0$ and $e^2=e$. The first holds because $ba\ne1$. Next, $ae=a-(ab)a=0$ and $eb=b-b(ab)=0$. Finally $e^2=e(1-ba)=e-(eb)a=e$.
+
+  *Step 2.* Each $b+ea^n$ with $n\ge0$ is a right inverse of $a$, since $a(b+ea^n)=ab+(ae)a^n=1$.
+
+  *Step 3.* If $0\le m<n$, then $b+ea^m\ne b+ea^n$. Suppose they are equal. Then $ea^m=ea^n$. From $ab=1$ we get $a^mb^m=1$, and so $a^nb^m=a^{n-m}$. Multiplying by $b^m$ on the right gives $e=ea^k$ with $k=n-m\ge1$. Multiplying this by $b^k$ on the right gives $eb^k=ea^kb^k=e$. But $eb^k=(eb)b^{k-1}=0$. So $e=0$, a contradiction.
+
+  *Step 4.* An element $a$ of a ring has no right inverse, exactly one, or infinitely many, and it is a unit in the second case. If $a$ has a right inverse $b$, then either $ba=1$, and $a$ is a unit, for which $ax=1$ gives $x=ba x=b$. Or $ba\ne1$, and there are infinitely many. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: ring.cancel.many-inverses
+requires:
+- atom: ring.divisors.laws
+  capability: apply
+  reason: Multiply out products with $1-ba$.
+- atom: ring.units.left-divisor
+  capability: apply
+  reason: An element with exactly one right inverse is a unit.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The element $e=1-ba$ satisfies $e\ne0$, $ae=0$, $eb=0$ and $e^2=e$.
+  title: The defect
+- id: s2
+  output: Each $b+ea^n$ with $n\ge0$ is a right inverse of $a$, since $a(b+ea^n)=ab+(ae)a^n=1$.
+  title: They are right inverses
+  after:
+  - s1
+- id: s3
+  output: If $0\le m<n$, then $b+ea^m\ne b+ea^n$.
+  title: They are different
+  after:
+  - s1
+- id: s4
+  output: An element $a$ of a ring has no right inverse, exactly one, or infinitely many, and it is a unit in the
+    second case.
+  title: None, one or infinitely many
+  after:
+  - s2
+  - s3
+hypotheses:
+- hypothesis: $ab=1$
+  used_in:
+  - s1
+  - s2
+  - s3
+- hypothesis: $ba\ne1$
+  used_in:
+  - s1
+  - s3
+  note: It says that $e\ne0$.

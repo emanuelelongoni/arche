@@ -1,0 +1,24 @@
+id: ring.cancel.multiples
+kind: statement
+cluster: ring-cancel
+status: draft
+title: When do the multiples of a number have a one?
+gist: Among the remainders modulo $n$ the multiples of a divisor have a one exactly if the divisor shares nothing
+  with its cofactor.
+body: |-
+  Let $n\ge1$, let $d\ge1$ be a divisor of $n$, and let $S=\{[dk]:k\in\mathbb Z\}$ be the set of multiples of $d$ in $\mathbb Z/n$. There is an $e\in S$ with $es=s$ for all $s\in S$ if and only if
+  $$\gcd\Bigl(d,\frac nd\Bigr)=1.$$
+  In this case $e$ is the only class of $\mathbb Z/n$ whose members are divisible by $d$ and leave the remainder of $1$ on division by $\frac nd$.
+
+  For example, $6$ is the one among the even remainders modulo $10$: the numbers $6\cdot2$, $6\cdot4$, $6\cdot6$ and $6\cdot8$ end in $2$, $4$, $6$ and $8$. The even remainders modulo $8$ have no one, since $\gcd(2,4)=2$.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: ring.residues.classes
+  capability: read
+  reason: The statement is about remainders modulo $n$.
+- atom: ring.cancel.corner
+  capability: recognise
+  reason: The one of the multiples is an idempotent of the ring of residues.

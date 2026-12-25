@@ -1,0 +1,37 @@
+id: ring.cancel.eg-hundred
+kind: example
+cluster: ring-cancel
+status: draft
+title: A matrix with a hundred rows, inverted in the head
+gist: The large matrix is one plus a column times a row, and the small one is a single number.
+body: |-
+  Let $n\ge1$, and let $M$ be the $n\times n$ matrix that has $2$ on the diagonal and $1$ everywhere else. So $M=1+J$, where $J$ has all entries $1$.
+
+  *The inverse*
+
+  Let $u$ be the column with $n$ entries $1$, and $v$ the row with $n$ entries $-1$. Then $uv=-J$, so $M=1-uv$, and $vu$ is the $1\times1$ matrix $-n$. The inverse of $1-vu=n+1$ is $\frac1{n+1}$ over the rational numbers. By [[ring.cancel.rectangular]]
+  $$M^{-1}=1+u\,\tfrac1{n+1}\,v=1-\tfrac1{n+1}J.$$
+  For $n=100$ the inverse has $\frac{100}{101}$ on the diagonal and $-\frac1{101}$ everywhere else.
+
+  *Test*
+
+  As $J^2=nJ$, we find $(1+J)\bigl(1-\tfrac1{n+1}J\bigr)=1+J-\tfrac1{n+1}J-\tfrac n{n+1}J=1$.
+
+  *Where the series goes*
+
+  The geometric series would be $1-J+J^2-J^3+\cdots=1-(1-n+n^2-\cdots)J$. For $n\ge2$ its partial sums grow beyond all bounds. But $\frac1{1+n}$, which the formula for the geometric series assigns to the bracket, is the right number.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: ring.cancel.rectangular
+  capability: apply
+  reason: Take one column and one row.
+parts:
+- id: the-inverse
+  title: The inverse
+- id: test
+  title: Test
+- id: where-the-series-goes
+  title: Where the series goes

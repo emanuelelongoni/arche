@@ -1,0 +1,16 @@
+id: ring.cancel.false-part-one
+kind: refuted-claim
+cluster: ring-cancel
+status: draft
+title: Can a part of a ring have another one?
+gist: The one of a ring is unique, and so one may think that a part which has a one has the same.
+body: Let $S\ne\{0\}$ be a subset of a ring $R$ with identity that is closed under sums, negatives and products.
+  If some $e\in S$ satisfies $es=s=se$ for all $s\in S$, then $e$ is the identity of $R$.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: ring.cancel.corner
+  capability: read
+  reason: The question is about parts that are closed under the operations.

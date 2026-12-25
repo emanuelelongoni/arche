@@ -1,0 +1,66 @@
+id: ring.cancel.square-roots.proof
+kind: proof
+cluster: ring-cancel
+status: draft
+title: Factor, or shift and halve
+gist: The factorisation holds in every ring, and only the last word of the school proof needs a domain.
+body: |-
+  *The idea*
+
+  At school one writes $x^2=1$ as $(x-1)(x+1)=0$. This is right in every ring, because $x$ commutes with $1$. It is the next sentence, one of the factors is zero, that needs a domain.
+
+  *The argument*
+
+  *Step 1.* In an integral domain $x^2=1$ holds exactly for $x=1$ and $x=-1$. In every ring $(x-1)(x+1)=x^2+x-x-1=x^2-1$. If $x^2=1$, this product is zero, and in a domain $x-1=0$ or $x+1=0$. Conversely $1^2=1$ and $(-1)^2=1$.
+
+  *Step 2.* If $2$ has an inverse and $e=\frac12(1+x)$, then $e^2-e=\frac14(x^2-1)$. The element $2$ commutes with every element, since $2r=r+r=r2$, and so does its inverse. Hence
+  $$e^2-e=\tfrac14(1+2x+x^2)-\tfrac14(2+2x)=\tfrac14(x^2-1).$$
+  So $e$ is idempotent if and only if $x^2=1$.
+
+  *Step 3.* The maps $x\mapsto\frac12(1+x)$ and $e\mapsto2e-1$ are inverse to each other, and carry the solutions of $x^2=1$ to the idempotents and back. On all of $R$ one map undoes the other, since $2\cdot\frac12(1+x)-1=x$ and $\frac12(1+(2e-1))=e$. By the second step $x$ solves $x^2=1$ exactly if its image is idempotent. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: ring.cancel.square-roots
+requires:
+- atom: ring.divisors.laws
+  capability: apply
+  reason: Multiply out brackets with differences.
+- atom: ring.forced.domain
+  capability: apply
+  reason: A product that is zero has a factor that is zero.
+- atom: ring.split.notation
+  capability: apply
+  reason: Test the equation $e^2=e$.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: In an integral domain $x^2=1$ holds exactly for $x=1$ and $x=-1$.
+  title: A domain has only two
+- id: s2
+  output: If $2$ has an inverse and $e=\frac12(1+x)$, then $e^2-e=\frac14(x^2-1)$.
+  title: The equation for the half sum
+- id: s3
+  output: The maps $x\mapsto\frac12(1+x)$ and $e\mapsto2e-1$ are inverse to each other, and carry the solutions
+    of $x^2=1$ to the idempotents and back.
+  title: The two maps undo each other
+  after:
+  - s2
+hypotheses:
+- hypothesis: $R$ is an integral domain.
+  used_in:
+  - s1
+  note: Only in (a).
+- hypothesis: $2$ has an inverse in $R$.
+  used_in:
+  - s2
+  - s3
+  note: Only in (b).
+- hypothesis: $R$ is commutative.
+  used_in: []
+  note: 'Not assumed in (b): only $1$, its multiples, their inverses and $x$ are multiplied.'

@@ -1,0 +1,17 @@
+id: ring.cancel.false-one-ring
+kind: refuted-claim
+cluster: ring-cancel
+status: draft
+title: Does one ring decide?
+gist: If the power of a sum is the sum of the powers for all elements of one ring, one may want to conclude that
+  the characteristic is a prime.
+body: Let $R$ be a commutative ring of characteristic $m\ge2$, and let $n\ge2$. If $(a+b)^n=a^n+b^n$ for all $a,b\in
+  R$, then $m$ is a prime and $n$ is a power of $m$.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: ring.cancel.power-additive
+  capability: read
+  reason: There the formula is asked for in all rings of the characteristic.

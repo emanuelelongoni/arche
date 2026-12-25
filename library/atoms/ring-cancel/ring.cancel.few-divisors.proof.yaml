@@ -1,0 +1,81 @@
+id: ring.cancel.few-divisors.proof
+kind: proof
+cluster: ring-cancel
+status: draft
+title: One accident spreads over the whole ring
+gist: Multiply everything by one factor of a product that is zero, and count both what dies and what is left.
+body: |-
+  *The idea*
+
+  One would like to spoil a large ring as little as possible, with one product $ab=0$. But then $(ya)b=0$ for every $y$. The accident spreads to all multiples of $a$. And if these are few, then many $y$ have the same product with $a$, and their differences are killed by $a$.
+
+  *The argument*
+
+  Let $a$ be a left zero divisor. So $a\ne0$, and there is a $b\ne0$ with $ab=0$. Let $\varphi(y)=ya$ for $y\in R$. This map from $R$ to $R$ is additive.
+
+  *Step 1.* The kernel $K=\{y:ya=0\}$ has at most $n+1$ elements. If $y\in K$ and $y\ne0$, then $y$ is a left zero divisor, because $a\ne0$.
+
+  *Step 2.* The image $Ra=\{ya:y\in R\}$ has at most $n+1$ elements. If $ya\ne0$, then $ya$ is a left zero divisor, because $(ya)b=y(ab)=0$ and $b\ne0$.
+
+  *Step 3.* The ring is finite and $|R|=|K|\,|Ra|\le(n+1)^2$. By [[grp.homs.fibres-of-homomorphism]] the set of all $y$ with a given value $\varphi(y)=\varphi(y_0)$ is $y_0+K$, which has as many elements as $K$. So $R$ is the union of $|Ra|$ disjoint sets, each with $|K|$ elements.
+
+  *Step 4.* The same bound holds for right zero divisors. Write all products in the other order.
+
+  *Step 5.* In $\mathbb Z/p^2$ there are exactly $p-1$ zero divisors, so the bound is reached. By [[ring.residues.annihilator]] the zero divisors are the classes $[k]$ with $0<k<p^2$ and $\gcd(k,p^2)>1$, that is, with $p\mid k$. These are $p,2p,\dots,(p-1)p$, and $((p-1)+1)^2=p^2$. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: ring.cancel.few-divisors
+requires:
+- atom: ring.divisors.roman
+  capability: apply
+  reason: Recognise the elements that die and the elements that are left as zero divisors.
+- atom: ring.divisors.laws
+  capability: apply
+  reason: Multiplication by one element respects differences.
+- atom: grp.homs.fibres-of-homomorphism
+  capability: apply
+  reason: All nonempty fibres of an additive map have the size of its kernel.
+- atom: ring.residues.annihilator
+  capability: apply
+  reason: Find the zero divisors modulo the square of a prime.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The kernel $K=\{y:ya=0\}$ has at most $n+1$ elements.
+  title: The kernel is small
+- id: s2
+  output: The image $Ra=\{ya:y\in R\}$ has at most $n+1$ elements.
+  title: The image is small
+- id: s3
+  output: The ring is finite and $|R|=|K|\,|Ra|\le(n+1)^2$.
+  title: Counting
+  after:
+  - s1
+  - s2
+- id: s4
+  output: The same bound holds for right zero divisors.
+  title: The right side
+  after:
+  - s3
+- id: s5
+  output: In $\mathbb Z/p^2$ there are exactly $p-1$ zero divisors, so the bound is reached.
+  title: The bound is reached
+hypotheses:
+- hypothesis: There is a left zero divisor.
+  used_in:
+  - s1
+  - s2
+  note: Without one the bound fails, as the integers show.
+- hypothesis: There are only $n$ of them.
+  used_in:
+  - s1
+  - s2
+- hypothesis: $R$ is finite.
+  used_in: []
+  note: This is a conclusion and not assumed.

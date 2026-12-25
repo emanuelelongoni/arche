@@ -1,0 +1,36 @@
+id: ring.cancel.eg-calculus
+kind: example
+cluster: ring-cancel
+status: draft
+title: The constant of integration
+gist: Differentiation undoes integration from one side only, and what is lost is an element of the ring of linear
+  maps.
+body: |-
+  Let $V$ be the real vector space of all polynomials in $x$ with real coefficients. In the ring of its linear maps to itself let $D$ be differentiation and $J$ integration from $0$, so that
+  $$(Jf)(x)=\int_0^xf(t)\,dt,\qquad D(x^k)=kx^{k-1},\quad J(x^k)=\frac{x^{k+1}}{k+1}.$$
+
+  *What is lost*
+
+  First integrating and then differentiating changes nothing, so $DJ=1$. In the other order $JDf=f-f(0)$. So $JD\ne1$, and $e=1-JD$ sends $f$ to the constant polynomial $f(0)$. For $f=3x^2+5$ we get $JDf=3x^2$ and $ef=5$.
+
+  *The other right inverses*
+
+  By [[ring.cancel.many-inverses]] the maps $J+eD^n$ for $n\ge0$ are different right inverses of $D$. They send $f$ to
+  $$\int_0^xf(t)\,dt+f^{(n)}(0).$$
+  Each is a rule that chooses an antiderivative of every polynomial, linearly, and they differ in the choice of the constant.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: ring.cancel.many-inverses
+  capability: apply
+  reason: Take differentiation and integration for the two elements.
+- atom: ring.seq.endomorphisms.linear
+  capability: read
+  reason: The linear maps of a space to itself form a ring.
+parts:
+- id: what-is-lost
+  title: What is lost
+- id: the-other-right-inverses
+  title: The other right inverses

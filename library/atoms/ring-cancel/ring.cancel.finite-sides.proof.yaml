@@ -1,0 +1,67 @@
+id: ring.cancel.finite-sides.proof
+kind: proof
+cluster: ring-cancel
+status: draft
+title: Reach one, twice
+gist: If an element can be cancelled, multiplication by it reaches one, and the same argument for its inverse closes
+  the circle.
+body: |-
+  *The argument*
+
+  *Step 1.* A unit is neither a left nor a right zero divisor. Let $ua=au=1$. If $ax=0$ then $x=uax=0$, and if $ya=0$ then $y=yau=0$.
+
+  *Step 2.* If $a\ne0$ is not a left zero divisor, then $a$ is a unit. The map $x\mapsto ax$ is injective by [[ring.divisors.left]]. As $R$ is finite, it takes every value, so there is a $b$ with $ab=1$. This $b$ can be cancelled too: if $bx=0$ then $x=abx=0$. So again there is a $c$ with $bc=1$. Now
+  $$c=(ab)c=a(bc)=a,$$
+  and therefore $ba=1$.
+
+  *Step 3.* If $a\ne0$ is not a right zero divisor, then $a$ is a unit. This is the second step with all products written in the other order.
+
+  *Step 4.* Each $a\ne0$ is either a unit or a zero divisor on both sides, and not both. By the first step the two cases exclude each other. If $a$ is not a unit, then by the second and the third step it is a left and a right zero divisor. Finally let $ab=1$. If $R$ has only one element, then $ba=1$ trivially. Otherwise $b\ne0$, and $b$ is not a left zero divisor, since $bx=0$ gives $x=abx=0$. So $b$ is a unit, and $a=ab\,b^{-1}=b^{-1}$, which gives $ba=1$. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: ring.cancel.finite-sides
+requires:
+- atom: ring.divisors.left
+  capability: apply
+  reason: An element that kills nothing but zero can be cancelled on the left.
+- atom: comb.ramsey.pigeonhole
+  capability: apply
+  reason: An injective map from a finite set to itself takes every value.
+- atom: ring.divisors.roman
+  capability: apply
+  reason: Negate the definition on each side.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: A unit is neither a left nor a right zero divisor.
+  title: A unit is no zero divisor on either side
+- id: s2
+  output: If $a\ne0$ is not a left zero divisor, then $a$ is a unit.
+  title: An element that is no left zero divisor is a unit
+- id: s3
+  output: If $a\ne0$ is not a right zero divisor, then $a$ is a unit.
+  title: The other side
+  after:
+  - s2
+- id: s4
+  output: Each $a\ne0$ is either a unit or a zero divisor on both sides, and not both.
+  title: The conclusion
+  after:
+  - s1
+  - s2
+  - s3
+hypotheses:
+- hypothesis: $R$ is finite.
+  used_in:
+  - s2
+  - s3
+  note: An injective map of $R$ to itself is then onto.
+- hypothesis: $a\ne0$
+  used_in:
+  - s2
+  - s3
+  note: So that not being a zero divisor means that $a$ kills only $0$.

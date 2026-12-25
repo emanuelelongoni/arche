@@ -1,0 +1,58 @@
+id: x.ring.cancel.fermat.solution
+kind: solution
+cluster: ring-cancel
+status: draft
+title: A sum of ones
+gist: A map that respects sums and sends one to one leaves every multiple of one alone.
+body: |-
+  *Answer*
+
+  (b) Exactly for the $p$ multiples of $1$. (c) For example the two matrices with a single $1$, at the place $(1,2)$ and at the place $(2,1)$. The two middle terms $AB$ and $BA$ are different, so they do not add up to $2AB$.
+
+  *The argument*
+
+  *Step 1.* For every $k\in\mathbb Z/p$ we have $k^p=k$. Write $k=1+1+\dots+1$ with as many ones as the representative $0\le k<p$ says. As $a\mapsto a^p$ respects sums [[ring.characteristic.additive-power]] and $1^p=1$ and $0^p=0$, the power is again $1+\dots+1=k$.
+
+  *Step 2.* In a finite field $F$ of characteristic $p$ the map $a\mapsto a^p$ is an isomorphism, and $a^p=a$ holds exactly for the $p$ multiples of $1$. It respects sums, products and $1$. If $a^p=b^p$, then $(a-b)^p+b^p=a^p$ gives $(a-b)^p=0$ and $a=b$, since $F$ has no zero divisors. So it is injective, and as $F$ is finite, it is onto. By the argument of the first step the $p$ multiples of $1$ satisfy $a^p=a$. They are roots of $X^p-X$, which has at most $p$ roots in $F$ by [[ring.free.roots]]. So there are no others.
+
+  *Step 3.* For $A=\begin{pmatrix}0&1\\0&0\end{pmatrix}$ and $B=\begin{pmatrix}0&0\\1&0\end{pmatrix}$ over $\mathbb Z/2$ we have $(A+B)^2=1$ and $A^2+B^2=0$. In general $(A+B)^2=A^2+AB+BA+B^2$, and the proof writes $AB+BA=2AB=0$, which needs $AB=BA$. Here $AB+BA=1$. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+solves: x.ring.cancel.fermat
+requires:
+- atom: ring.characteristic.additive-power
+  capability: apply
+  reason: In characteristic $p$ taking the $p$-th power respects sums.
+- atom: ring.free.roots
+  capability: apply
+  reason: A polynomial over a field has at most as many roots as its degree.
+parts:
+- id: answer
+  title: Answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: For every $k\in\mathbb Z/p$ we have $k^p=k$.
+  title: Every residue is its own power
+- id: s2
+  output: In a finite field $F$ of characteristic $p$ the map $a\mapsto a^p$ is an isomorphism, and $a^p=a$ holds
+    exactly for the $p$ multiples of $1$.
+  title: The map on a finite field
+  after:
+  - s1
+- id: s3
+  output: For $A=\begin{pmatrix}0&1\\0&0\end{pmatrix}$ and $B=\begin{pmatrix}0&0\\1&0\end{pmatrix}$ over $\mathbb
+    Z/2$ we have $(A+B)^2=1$ and $A^2+B^2=0$.
+  title: Matrices
+hypotheses:
+- hypothesis: $p$ is a prime.
+  used_in:
+  - s1
+  - s2
+- hypothesis: $F$ is a finite field.
+  used_in:
+  - s2
+  note: An injective map of a finite set to itself is onto.

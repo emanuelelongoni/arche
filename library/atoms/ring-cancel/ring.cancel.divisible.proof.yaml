@@ -1,0 +1,55 @@
+id: ring.cancel.divisible.proof
+kind: proof
+cluster: ring-cancel
+status: draft
+title: Move the factor from one side to the other
+gist: The one is a multiple of $n$, and this factor kills the element $t$ of finite order.
+body: |-
+  *The argument*
+
+  Suppose that a multiplication makes $A$ a ring with identity $1$.
+
+  *Step 1.* We have $ta=0$ for every $a\in A$. Write $a=na'$. By the distributive laws a whole number can be moved from one factor to the other, so
+  $$ta=t(na')=(nt)a'=0a'=0.$$
+
+  *Step 2.* This contradicts $t\ne0$. Take $a=1$ in the first step. Then $t=t1=0$.
+
+  *Step 3.* The group $\mathbb R/\mathbb Z$ satisfies the two conditions for $n=2$. The class of $x$ is twice the class of $x/2$. The class of $\frac12$ is not zero, and twice this class is the class of $1$, which is zero. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: ring.cancel.divisible
+requires:
+- atom: ring.product-of-multiples
+  capability: apply
+  reason: A whole number may be moved from one factor of a product to the other.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: We have $ta=0$ for every $a\in A$.
+  title: Every product with $t$ is zero
+- id: s2
+  output: This contradicts $t\ne0$.
+  title: The contradiction
+  after:
+  - s1
+- id: s3
+  output: The group $\mathbb R/\mathbb Z$ satisfies the two conditions for $n=2$.
+  title: The angles
+hypotheses:
+- hypothesis: Every element of $A$ is a multiple $na'$.
+  used_in:
+  - s1
+- hypothesis: $nt=0$
+  used_in:
+  - s1
+- hypothesis: $t\ne0$
+  used_in:
+  - s2
+- hypothesis: The multiplication has an identity.
+  used_in:
+  - s2
+  note: Without this demand the product that is always $0$ would do.

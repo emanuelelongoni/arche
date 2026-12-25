@@ -1,0 +1,25 @@
+id: ring.cancel.false-addition-decides.witness
+kind: witness
+cluster: ring-cancel
+status: draft
+title: Two products on pairs of bits
+gist: The same four elements with the same addition carry a ring in which every element is its own square, and one
+  in which some element has the square zero.
+body: |-
+  Let $R=\mathbb Z/2\times\mathbb Z/2$ with products taken in each coordinate. Let $S$ be the set of the four matrices
+  $$\begin{pmatrix}x&y\\0&x\end{pmatrix}\qquad(x,y\in\mathbb Z/2)$$
+  with the usual sums and products. It contains the identity matrix and is closed under sums, negatives and products, since the product of the matrices with the entries $x,y$ and $x',y'$ is the one with the entries $xx'$ and $xy'+yx'$. So $S$ is a ring.
+
+  The map $(x,y)\mapsto\begin{pmatrix}x&y\\0&x\end{pmatrix}$ is an isomorphism of the additive groups. But the rings are not isomorphic. In $R$ every element satisfies $r^2=r$. In $S$ the matrix with $x=0$ and $y=1$ is not zero, and its square is zero.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+refutes: ring.cancel.false-addition-decides
+requires:
+- atom: ring.divisors.pairs
+  capability: apply
+  reason: The first ring is a direct product.
+- atom: ring.divisors.matrices
+  capability: apply
+  reason: The second ring consists of matrices.

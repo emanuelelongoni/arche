@@ -1,0 +1,45 @@
+id: x.ring.cancel.binomial-gcd.solution
+kind: solution
+cluster: ring-cancel
+status: draft
+title: The prime, or one
+gist: A common divisor of the row is a characteristic in which the wrong formula is right.
+body: |-
+  *Answer*
+
+  If $n$ is a power $p^k$ of a prime $p$ with $k\ge1$, then $g_n=p$. Otherwise $g_n=1$.
+
+  *The argument*
+
+  *Step 1.* Let $m\ge2$. Then $m$ divides all $\binom ni$ with $0<i<n$ if and only if $m$ is a prime and $n$ is a power $m^k$ with $k\ge1$. If $m$ divides them, then in every commutative ring of characteristic $m$ the terms $\binom nia^ib^{n-i}$ with $0<i<n$ are zero, and $(a+b)^n=a^n+b^n$. By [[ring.cancel.power-additive]] $m$ is a prime and $n$ a power of it. Conversely, if $m$ is a prime and $n=m^k$, the formula holds in the polynomials over $\mathbb Z/m$ for $a=X$ and $b=1$, and comparing coefficients shows that $m$ divides all $\binom ni$ with $0<i<n$.
+
+  *Step 2.* So $g_n=p$ if $n=p^k$ with $k\ge1$, and $g_n=1$ otherwise. The number $g_n$ divides all $\binom ni$ with $0<i<n$. If $g_n\ge2$, then by the first step it is a prime and $n$ is a power of it. So $g_n=1$ if $n$ is not a power of a prime. If $n=p^k$, then $p$ divides $g_n$ by the first step, so $g_n\ge2$, and $g_n$ is a prime that is divisible by $p$. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+solves: x.ring.cancel.binomial-gcd
+requires:
+- atom: ring.cancel.power-additive
+  capability: apply
+  reason: Decide for which numbers the formula for the power of a sum holds.
+parts:
+- id: answer
+  title: Answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Let $m\ge2$.
+  title: Common divisors and the formula
+- id: s2
+  output: So $g_n=p$ if $n=p^k$ with $k\ge1$, and $g_n=1$ otherwise.
+  title: The value
+  after:
+  - s1
+hypotheses:
+- hypothesis: $n\ge2$
+  used_in:
+  - s1
+  - s2
+  note: For $n=1$ there are no numbers to compare.

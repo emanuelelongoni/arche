@@ -1,0 +1,49 @@
+id: ring.cancel.rectangular.proof
+kind: proof
+cluster: ring-cancel
+status: draft
+title: A series that nobody has to believe
+gist: The geometric series suggests the formula, and the laws of matrices prove it.
+body: |-
+  *The idea*
+
+  If the series had a meaning, one could write
+  $$1+uv+uvuv+\cdots=1+u(1+vu+vuvu+\cdots)v=1+u(1-vu)^{-1}v.$$
+  In general it has none. But the last expression makes sense, and one can test it.
+
+  *The argument*
+
+  *Step 1.* Both products of $1-uv$ and $1+uwv$ are $1$. From $(1-vu)w=1$ we get $vuw=w-1$. So
+  $$(1-uv)(1+uwv)=1-uv+uwv-u(vuw)v=1-uv+uwv-u(w-1)v=1.$$
+  From $w(1-vu)=1$ we get $wvu=w-1$. So
+  $$(1+uwv)(1-uv)=1-uv+uwv-u(wvu)v=1-uv+uwv-u(w-1)v=1.$$
+
+  *Step 2.* The matrix $1-uv$ is invertible if and only if $1-vu$ is. One direction is the first step. The other is the first step with $u$ and $v$, and $m$ and $n$, exchanged. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: ring.cancel.rectangular
+requires:
+- atom: ring.divisors.matrices
+  capability: apply
+  reason: Multiply out and use that products of matrices do not depend on brackets.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Both products of $1-uv$ and $1+uwv$ are $1$.
+  title: The two products
+- id: s2
+  output: The matrix $1-uv$ is invertible if and only if $1-vu$ is.
+  title: Both directions
+  after:
+  - s1
+hypotheses:
+- hypothesis: $w$ is an inverse of $1-vu$ on both sides.
+  used_in:
+  - s1
+  note: Each of the two products uses one side.

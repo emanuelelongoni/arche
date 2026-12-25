@@ -1,0 +1,30 @@
+id: ring.cancel.divisible
+kind: statement
+cluster: ring-cancel
+status: draft
+title: Why angles cannot be multiplied
+gist: If every element can be halved and some element doubles to zero, no multiplication with a one fits the addition.
+body: |-
+  Let $A$ be an abelian group, written additively, and $n\ge1$ a whole number such that
+
+  - every element of $A$ is $na'$ for some $a'\in A$, and
+  - there is a $t\in A$ with $t\ne0$ and $nt=0$.
+
+  Then there is no multiplication on $A$ that makes it a ring with identity.
+
+  An example with $n=2$ is the group $\mathbb R/\mathbb Z$ of angles, measured in full turns and added up to full turns. Every angle can be halved, and two half turns are no turn at all. So angles can be added, but there is no multiplication of angles that satisfies the distributive laws and has a $1$.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: grp.foundations.abelian-group
+  capability: read
+  reason: The statement starts from an addition only.
+- atom: ring.divisors.ring
+  capability: read
+  reason: It asks whether a multiplication can make the group a ring with identity.
+relations:
+- relation: contrasts-with
+  target: mod.first.numbers
+  reason: There the additive group decides that the fractions act in at most one way.

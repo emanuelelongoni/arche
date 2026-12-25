@@ -1,0 +1,74 @@
+id: ring.cancel.squarefree.proof
+kind: proof
+cluster: ring-cancel
+status: draft
+title: The one cannot be of smaller order than the rest
+gist: Each prime factor of the number of elements is the order of some element, and the one has to kill this element
+  too.
+body: |-
+  *The argument*
+
+  Let $R$ be a ring with $n$ elements, and let $c$ be its characteristic. As $R$ is finite, $c\ge1$.
+
+  *Step 1.* The number $c$ divides $n$. The additive group of $R$ has $n$ elements, so $n1=0$ by Lagrange's theorem [[grp.cosets.lagrange]], and [[ring.characteristic.divisibility]] gives $c\mid n$.
+
+  *Step 2.* Every prime $q$ that divides $n$ divides $c$. By Cauchy's theorem for abelian groups [[grp.actions.cauchy-abelian]] there is an element $t\in R$ of additive order $q$. Since $ct=(c1)t=0$, the order $q$ divides $c$.
+
+  *Step 3.* We have $c=n$, and $R=\{0,1,2\cdot1,\dots,(n-1)1\}$. As $n$ is a product of different primes and each of them divides $c$, also $n\mid c$. With the first step $c=n$. So the $n$ elements $k1$ with $0\le k<n$ are different, and $R$ has no others.
+
+  *Step 4.* The map $[k]\mapsto k1$ is an isomorphism of rings from $\mathbb Z/n$ to $R$. By [[ring.characteristic.divisibility]] the element $k1$ is $l1$ exactly if $n\mid k-l$, so the map is well defined and injective, and by the third step it is onto. It sends $[1]$ to $1$ and respects sums and products, since $(k1)(l1)=(kl)1$. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: ring.cancel.squarefree
+requires:
+- atom: ring.characteristic.divisibility
+  capability: apply
+  reason: Decide which multiples of the one are zero.
+- atom: ring.characteristic.multiples
+  capability: apply
+  reason: What kills the one kills every element.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: The number of elements, times any element, is zero.
+- atom: grp.actions.cauchy-abelian
+  capability: apply
+  reason: For each prime factor find an element of this order.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The number $c$ divides $n$.
+  title: The characteristic divides $n$
+- id: s2
+  output: Every prime $q$ that divides $n$ divides $c$.
+  title: Every prime factor of $n$ divides the characteristic
+- id: s3
+  output: We have $c=n$, and $R=\{0,1,2\cdot1,\dots,(n-1)1\}$.
+  title: The multiples of one are everything
+  after:
+  - s1
+  - s2
+- id: s4
+  output: The map $[k]\mapsto k1$ is an isomorphism of rings from $\mathbb Z/n$ to $R$.
+  title: The isomorphism
+  after:
+  - s3
+hypotheses:
+- hypothesis: $R$ has $n$ elements.
+  used_in:
+  - s1
+  - s2
+  - s3
+- hypothesis: No square of a prime divides $n$.
+  used_in:
+  - s3
+  note: It gives $n\mid c$ from the prime factors alone.
+- hypothesis: $R$ has an identity.
+  used_in:
+  - s1
+  - s2
+  - s3
+  note: Without it the group $\mathbb Z/n$ with all products $0$ would be another case.

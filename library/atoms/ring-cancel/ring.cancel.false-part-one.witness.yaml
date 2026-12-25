@@ -1,0 +1,21 @@
+id: ring.cancel.false-part-one.witness
+kind: witness
+cluster: ring-cancel
+status: draft
+title: Six times an even number
+gist: The last digit of six times an even number is the last digit of that number.
+body: |-
+  Let $R=\mathbb Z/10$ and $S=\{0,2,4,6,8\}$, the even remainders. Sums, negatives and products of even numbers are even, so $S$ is closed. Modulo $10$
+  $$6\cdot0=0,\quad6\cdot2=12=2,\quad6\cdot4=24=4,\quad6\cdot6=36=6,\quad6\cdot8=48=8.$$
+  So $6$ is an identity for $S$, and it is not the identity $1$ of $R$.
+
+  The tempting argument is that $e\cdot e=e=e\cdot1$ and that one may cancel $e$. But $6$ cannot be cancelled modulo $10$, since $6\cdot5=0=6\cdot0$.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+refutes: ring.cancel.false-part-one
+requires:
+- atom: ring.cancel.multiples
+  capability: apply
+  reason: Take the even remainders modulo ten.

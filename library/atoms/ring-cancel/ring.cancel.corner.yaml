@@ -1,0 +1,31 @@
+id: ring.cancel.corner
+kind: statement
+cluster: ring-cancel
+status: draft
+title: The parts that have a one of their own
+gist: Each idempotent is the one of a largest part, and there are no other parts with a one.
+body: |-
+  Let $R$ be a ring with identity, commutative or not.
+
+  (a) Let $e\in R$ with $e^2=e$. The set
+  $$eRe=\{ere:r\in R\}=\{s\in R:es=s=se\}$$
+  is closed under sums, negatives and products, and with the operations of $R$ it is a ring with the identity $e$.
+
+  (b) Let $S\subseteq R$ be a nonempty subset closed under sums, negatives and products, and suppose that some $e\in S$ satisfies $es=s=se$ for all $s\in S$. Then $e^2=e$, and $S\subseteq eRe$.
+
+  (c) If $R$ is an integral domain, then in (b) either $S=\{0\}$ or $e=1$.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: ring.split.notation
+  capability: read
+  reason: An idempotent is an element with $e^2=e$.
+- atom: ring.divisors.ring
+  capability: read
+  reason: The part is to be a ring for the same sums and products.
+relations:
+- relation: contrasts-with
+  target: ring.seq.roman
+  reason: A subring is required to contain the one of the whole ring.

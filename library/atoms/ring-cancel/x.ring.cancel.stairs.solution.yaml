@@ -1,0 +1,61 @@
+id: x.ring.cancel.stairs.solution
+kind: solution
+cluster: ring-cancel
+status: draft
+title: The series, cut off by a matrix
+gist: Putting a nilpotent matrix in place of the variable turns the infinite series into a finite sum.
+body: |-
+  *Answer*
+
+  (a) and (b) as stated, with $w_0,w_1,\dots=1,1,2,3,5,8,\dots$. (c) Put $N$ in place of $x$. All powers of $N$ from $N^{n+1}$ on are $0$.
+
+  *The argument*
+
+  *Step 1.* The entry of $(1-N-N^2)^{-1}$ at $(i,j)$ is the number of ways to climb from $i$ to $j$. The matrix $N^2$ has $1$ at each place $(i,i+2)$ and $0$ elsewhere. So $N+N^2$ is the matrix of the arrows $i\to i+1$ and $i\to i+2$. Every arrow goes up, so no path of positive length returns, and [[ring.cancel.paths]] applies. The number of ways depends only on $j-i$, since one can shift all levels of a way by the same number, and all levels of a way from $i$ to $j$ lie between $i$ and $j$. So it is $w_{j-i}$ for $j\ge i$. For $j<i$ there is no way.
+
+  *Step 2.* We have $w_1=1$ and $w_{k+2}=w_{k+1}+w_k$ for $k\ge0$. The last step to level $k+2$ comes from level $k+1$ or from level $k$, and to level $1$ only from level $0$.
+
+  *Step 3.* The series $W=\sum w_kx^k$ is the inverse of $1-x-x^2$. In $(1-x-x^2)W$ the coefficient of $x^0$ is $w_0=1$, that of $x^1$ is $w_1-w_0=0$, and that of $x^{k+2}$ is $w_{k+2}-w_{k+1}-w_k=0$.
+
+  *Step 4.* Putting $N$ in place of $x$ turns (b) into (a). Since $N^{k}$ has $1$ at each place $(i,i+k)$ and $0$ elsewhere, $N^{n+1}=0$. So for a power series $\sum c_kx^k$ the sum $\sum c_kN^k$ is finite. Sums and products of series go to sums and products of matrices, because each power $N^k$ meets the same finite sums of coefficients. Hence $W$ goes to the inverse of $1-N-N^2$, and this is $\sum w_kN^k$, which has $w_{j-i}$ at $(i,j)$ for $j\ge i$. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+solves: x.ring.cancel.stairs
+requires:
+- atom: ring.cancel.paths
+  capability: apply
+  reason: The inverse of one minus the matrix of arrows counts paths.
+- atom: ring.seq.series.unit
+  capability: apply
+  reason: The series $1-x-x^2$ has an inverse because its first coefficient is one.
+parts:
+- id: answer
+  title: Answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The entry of $(1-N-N^2)^{-1}$ at $(i,j)$ is the number of ways to climb from $i$ to $j$.
+  title: The matrix
+- id: s2
+  output: We have $w_1=1$ and $w_{k+2}=w_{k+1}+w_k$ for $k\ge0$.
+  title: The recurrence
+- id: s3
+  output: The series $W=\sum w_kx^k$ is the inverse of $1-x-x^2$.
+  title: The series
+  after:
+  - s2
+- id: s4
+  output: Putting $N$ in place of $x$ turns (b) into (a).
+  title: One calculation
+  after:
+  - s1
+  - s3
+hypotheses:
+- hypothesis: One may only go up, by one or two steps.
+  used_in:
+  - s1
+  - s2
+  note: So no path returns to its start.

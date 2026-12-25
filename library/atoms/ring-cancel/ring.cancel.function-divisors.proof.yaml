@@ -1,0 +1,74 @@
+id: ring.cancel.function-divisors.proof
+kind: proof
+cluster: ring-cancel
+status: draft
+title: A bump where the function is zero
+gist: Whatever is killed by a continuous function lives on an interval, because a continuous function that is not
+  zero somewhere is not zero nearby.
+body: |-
+  *The idea*
+
+  The product $fg$ is zero exactly if at each point one of the two is zero. So $g$ has to live where $f$ vanishes. A continuous $g$ needs room for this, and a single point is not enough.
+
+  *The argument*
+
+  *Step 1.* In $F^X$ a function $f\ne0$ without a zero is a unit, and one with a zero is a zero divisor. In the first case $x\mapsto f(x)^{-1}$ is the inverse. In the second let $f(p)=0$ and let $g$ be the function that is $1$ at $p$ and $0$ elsewhere. Then $g\ne0$ and $fg=0$.
+
+  *Step 2.* A function $f$ in $C([a,b])$ is a unit if and only if it has no zero. If it has none, then $1/f$ is continuous and is the inverse. If $f(p)=0$, then $(fg)(p)=0\ne1$ for every $g$, so there is no inverse.
+
+  *Step 3.* If $f$ is zero between $c$ and $d$, where $c<d$ lie in $[a,b]$, then $f$ is killed by a continuous function that is not zero. Let $g(x)=\max(0,(x-c)(d-x))$. It is continuous, positive for $c<x<d$ and zero elsewhere. So $g\ne0$ and $fg=0$. As $f\ne0$, it is a zero divisor.
+
+  *Step 4.* If $fg=0$ with $g\ne0$ in $C([a,b])$, then $f$ is zero between two points $c<d$ of $[a,b]$. There is a point $p$ with $g(p)\ne0$. By continuity there is a $\delta>0$ with $g(x)\ne0$ for all $x\in[a,b]$ with $|x-p|<\delta$. As $a<b$, these $x$ contain all points between some $c<d$ in $[a,b]$. There $f(x)g(x)=0$ and $g(x)\ne0$, so $f(x)=0$.
+
+  *Step 5.* The function $x\mapsto x-m$ with $m\in[a,b]$ is neither a unit nor a zero divisor. It has a zero, so it is no unit by the second step. It has only one, so it is no zero divisor by the fourth. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: ring.cancel.function-divisors
+requires:
+- atom: ring.divisors.regular
+  capability: apply
+  reason: Give a factor that is not zero, or show that there is none.
+- atom: grp.foundations.invertible-element
+  capability: apply
+  reason: Write down the inverse function, or evaluate at a zero.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: In $F^X$ a function $f\ne0$ without a zero is a unit, and one with a zero is a zero divisor.
+  title: All functions
+- id: s2
+  output: A function $f$ in $C([a,b])$ is a unit if and only if it has no zero.
+  title: Units among the continuous functions
+- id: s3
+  output: If $f$ is zero between $c$ and $d$, where $c<d$ lie in $[a,b]$, then $f$ is killed by a continuous function
+    that is not zero.
+  title: An interval of zeros gives a zero divisor
+- id: s4
+  output: If $fg=0$ with $g\ne0$ in $C([a,b])$, then $f$ is zero between two points $c<d$ of $[a,b]$.
+  title: A zero divisor has an interval of zeros
+- id: s5
+  output: The function $x\mapsto x-m$ with $m\in[a,b]$ is neither a unit nor a zero divisor.
+  title: The function x minus m
+  after:
+  - s2
+  - s4
+hypotheses:
+- hypothesis: The functions in (b) are continuous.
+  used_in:
+  - s2
+  - s4
+  note: In the second step so that $1/f$ is continuous, in the fourth to pass from a point to an interval.
+- hypothesis: $a<b$
+  used_in:
+  - s4
+  note: If $a=b$ there is no interval inside $[a,b]$.
+- hypothesis: $F$ is a field.
+  used_in:
+  - s1
+  note: Values that are not zero have inverses.

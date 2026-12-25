@@ -1,0 +1,80 @@
+id: ring.cancel.power-additive.proof
+kind: proof
+cluster: ring-cancel
+status: draft
+title: Test the formula on a letter
+gist: Instead of all rings it is enough to look at one polynomial, and its coefficients force the prime.
+body: |-
+  *The idea*
+
+  In one ring the formula can hold by accident, because there are only few elements. An accident is impossible if $a$ is a letter $X$. So test the formula in the ring $(\mathbb Z/m)[X]$, which has characteristic $m$.
+
+  *The argument*
+
+  *Step 1.* If $m$ is a prime and $n=m^k$, the formula holds. This is [[ring.characteristic.prime-power]].
+
+  *Step 2.* If (a) holds, then $m$ divides $\binom ni$ for all $0<i<n$. In $(\mathbb Z/m)[X]$ the formula for $a=X$ and $b=1$ reads $\sum_{i=0}^n\binom niX^i=X^n+1$. Compare the coefficients of $X^i$.
+
+  *Step 3.* If (a) holds and $q$ is a prime that divides $m$, then $n=q^j$ for some $j\ge1$. Write $n=q^js$ with $j\ge0$ and $s$ not divisible by $q$. By the second step $(X+1)^n=X^n+1$ also in $(\mathbb Z/q)[X]$. On the other hand, there $(X+1)^{q^j}=X^{q^j}+1$ by the first step, or trivially if $j=0$, and so
+  $$(X+1)^n=(X^{q^j}+1)^s.$$
+  If $s>1$, the coefficient of $X^{q^j}$ on the right is $s$, which is not zero modulo $q$, while $X^n+1$ has the coefficient $0$ there, because $0<q^j<n$. So $s=1$, and $j\ge1$ because $n\ge2$.
+
+  *Step 4.* If (a) holds, then $m$ is a prime and $n$ is a power of $m$. By the third step $n$ is a power of each prime factor of $m$. So $m$ has only one prime factor $q$, and $m=q^r$ with $r\ge1$. By the second step $m$ divides $\binom n{q^{j-1}}$ with $n=q^j$, and we show that $q^2$ does not divide it. We have
+  $$\binom{q^j}{q^{j-1}}=q\binom{q^j-1}{q^{j-1}-1}=q\prod_{t=1}^{q^{j-1}-1}\frac{q^j-t}t.$$
+  For $1\le t<q^{j-1}$ the numbers $t$ and $q^j-t$ are divisible by the same powers of $q$. So after cancelling the powers of $q$ in each fraction neither numerator nor denominator contains $q$, and the last binomial coefficient, which is this product, is not divisible by $q$. Hence $r=1$ and $m=q$.
+
+  *Step 5.* In characteristic $0$ the formula fails for $n\ge2$ with $a=b=1$. It would say $2^n1=2\cdot1$, so $(2^n-2)1=0$ with $2^n-2>0$. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: ring.cancel.power-additive
+requires:
+- atom: ring.characteristic.prime-power
+  capability: apply
+  reason: It gives the formula for a prime and its powers.
+- atom: ring.characteristic.values
+  capability: apply
+  reason: The integers modulo $m$ have characteristic $m$, and so have the polynomials over them.
+- atom: ring.poly.degree
+  capability: read
+  reason: Two polynomials are equal if all their coefficients are.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: If $m$ is a prime and $n=m^k$, the formula holds.
+  title: A prime and its powers
+- id: s2
+  output: If (a) holds, then $m$ divides $\binom ni$ for all $0<i<n$.
+  title: The binomial coefficients
+- id: s3
+  output: If (a) holds and $q$ is a prime that divides $m$, then $n=q^j$ for some $j\ge1$.
+  title: The exponent
+  after:
+  - s2
+- id: s4
+  output: If (a) holds, then $m$ is a prime and $n$ is a power of $m$.
+  title: The characteristic
+  after:
+  - s2
+  - s3
+- id: s5
+  output: In characteristic $0$ the formula fails for $n\ge2$ with $a=b=1$.
+  title: Characteristic zero
+hypotheses:
+- hypothesis: $n\ge2$
+  used_in:
+  - s3
+  note: For $n=1$ the formula always holds.
+- hypothesis: $m\ge2$
+  used_in:
+  - s3
+  note: It has a prime factor.
+- hypothesis: The rings are commutative.
+  used_in:
+  - s1
+  note: Only in the direction from (b) to (a).

@@ -1,0 +1,29 @@
+id: mod.pid.rational-form.comparison
+kind: comparison
+cluster: lin-canonical
+status: draft
+title: A theorem about modules, or a linear function and some ranks
+gist: One proof explains why operators and abelian groups have the same theory, and the other shows how to test
+  two given matrices.
+body: |-
+  The proof [[mod.pid.rational-form.proof]] reads the space as a module over the polynomials. Existence and uniqueness are then the structure theorem for modules over a principal ideal domain. The same theorem with the integers as the ring describes the finitely generated abelian groups.
+
+  The proof [[mod.pid.rational-form.proof-by-ranks]] stays with vectors. It needs one vector with the whole minimal polynomial, and one linear function that sees the end of its chain. Afterwards it asks only for ranks. A rank does not change when the field becomes larger, and a matrix has the same rank as its transpose. So parts (c) and (d) take one line each. In the first proof the transpose needs a diagonal form of the matrix $xI-A$.
+
+  *How far it reaches*
+
+  The proof with ranks gives a test for two matrices that does not ask for a change of basis: compare the ranks of $p(A)^e$ and $p(B)^e$ for the irreducible factors $p$ of the characteristic polynomial. It uses that the scalars form a field and that the dimension is finite. For integer matrices with an integer change of basis the statement of part (b) is false, and [[lin.canonical.false-integers]] gives an example.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+compares:
+- mod.pid.rational-form.proof
+- mod.pid.rational-form.proof-by-ranks
+requires:
+- atom: mod.pid.rational-form
+  capability: read
+  reason: Know the four parts that are proved.
+parts:
+- id: how-far-it-reaches
+  title: How far it reaches

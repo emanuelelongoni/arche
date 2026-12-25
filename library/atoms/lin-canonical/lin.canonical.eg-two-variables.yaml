@@ -1,0 +1,41 @@
+id: lin.canonical.eg-two-variables
+kind: example
+cluster: lin-canonical
+status: draft
+title: Partial derivatives of polynomials
+gist: The chains of a derivative in two variables have all lengths up to a largest one, and every direction gives
+  the same lengths.
+body: |-
+  Let $K$ be a field of characteristic $0$, let $n\ge0$, and let $V_n$ be the space of the polynomials in $x$ and $y$ over $K$ of degree at most $n$. Its dimension is $1+2+\cdots+(n+1)$. Let $D$ be the derivative with respect to $x$.
+
+  *The chains*
+
+  For $0\le k\le n$ the vectors
+  $$x^{n-k}y^k,\ Dx^{n-k}y^k,\ \ldots,\ D^{n-k}x^{n-k}y^k$$
+  are multiples of $x^{n-k}y^k,\ldots,xy^k,y^k$ by numbers that are not $0$, and $D$ sends the last one to $0$. Together these vectors form a basis of $V_n$. So $D$ has $n+1$ chains, one for each length from $1$ to $n+1$.
+
+  *The ranks*
+
+  $D$ maps $V_n$ onto $V_{n-1}$ for $n\ge1$. For $n=2$ the ranks of $1,D,D^2,D^3$ are $6,3,1,0$. They fall by $3,2,1$, so there are three chains, of lengths $3$, $2$ and $1$.
+
+  *Another direction*
+
+  Let $E$ be the sum of the derivatives with respect to $x$ and to $y$. It looks different, since $E(xy)=x+y$. But $E(x)=1$ and $E(y-x)=0$. Every polynomial in $x$ and $y$ of degree at most $n$ is one in $x$ and $z=y-x$ of degree at most $n$, and there $E$ is the derivative with respect to $x$ with $z$ held fixed. So $E$ has chains of the same lengths, and $E=PDP^{-1}$ for the invertible map $P$ of $V_n$ that replaces $y$ by $y-x$ in each polynomial.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: lin.operator.nilpotent-form
+  capability: read
+  reason: Know what a chain is.
+- atom: lin.operator.chain-lengths
+  capability: apply
+  reason: Compare the count of chains with the ranks.
+parts:
+- id: the-chains
+  title: The chains
+- id: the-ranks
+  title: The ranks
+- id: another-direction
+  title: Another direction

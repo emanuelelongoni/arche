@@ -1,0 +1,55 @@
+id: lin.canonical.rank-count.proof
+kind: proof
+cluster: lin-canonical
+status: draft
+title: One piece at a time
+gist: On a cyclic piece the rank of a polynomial is the part of the degree that is left after a greatest common
+  divisor is taken out.
+body: |-
+  *The argument*
+
+  *Step 1.* If $U$ is the cyclic subspace of $u$, with the polynomial $f$, and $h\in K[t]$, then the rank of $h(T)$ on $U$ is $\deg f-\deg\gcd(h,f)$. The image of $U$ under $h(T)$ consists of the vectors $g(T)h(T)u$ with $g\in K[t]$. So it is the cyclic subspace of $w=h(T)u$. Let $c=\gcd(h,f)$. We have $g(T)w=0$ exactly if $f$ divides $gh$, and this means that $f/c$ divides $g\cdot(h/c)$. As $f/c$ and $h/c$ are coprime, it means that $f/c$ divides $g$. So the polynomial of $w$ is $f/c$ up to a constant factor, and the dimension is $\deg f-\deg c$ by [[lin.annihilate.vector]].
+
+  *Step 2.* On $U$ the difference between the ranks of $p(T)^{e-1}$ and $p(T)^e$ is $\deg p$ if $p^e$ divides $f$, and $0$ otherwise. Let $a\ge0$ be the exponent of $p$ in $f$. As $p$ is irreducible, the greatest common divisor of $p^e$ and $f$ is $p^{\min(e,a)}$ up to a constant factor. By the first step the difference is $(\min(e,a)-\min(e-1,a))\deg p$. The bracket is $1$ for $e\le a$ and $0$ for $e>a$.
+
+  *Step 3.* The number of $i$ for which $p^e$ divides $f_i$ is the difference of the two ranks on $V$, divided by $\deg p$. Each $U_i$ is invariant under $T$, so for every polynomial $h$ the image $h(T)(V)$ is the direct sum of the $h(T)(U_i)$. The rank on $V$ is the sum of the ranks on the pieces. Now add up the second step over all $i$. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: lin.canonical.rank-count
+requires:
+- atom: lin.annihilate.vector
+  capability: apply
+  reason: Read the dimension of a cyclic subspace from the degree of a polynomial.
+- atom: ring.content.polynomials
+  capability: apply
+  reason: Use greatest common divisors and unique factorisation of polynomials over a field.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: If $U$ is the cyclic subspace of $u$, with the polynomial $f$, and $h\in K[t]$, then the rank of $h(T)$
+    on $U$ is $\deg f-\deg\gcd(h,f)$.
+  title: The rank on one piece
+- id: s2
+  output: On $U$ the difference between the ranks of $p(T)^{e-1}$ and $p(T)^e$ is $\deg p$ if $p^e$ divides $f$,
+    and $0$ otherwise.
+  title: The difference on one piece
+  after:
+  - s1
+- id: s3
+  output: The number of $i$ for which $p^e$ divides $f_i$ is the difference of the two ranks on $V$, divided by
+    $\deg p$.
+  title: The sum over the pieces
+  after:
+  - s2
+hypotheses:
+- hypothesis: $V$ has finite dimension
+  used_in:
+  - s1
+  - s3
+- hypothesis: $p$ is irreducible
+  used_in:
+  - s2

@@ -1,0 +1,37 @@
+id: lin.canonical.eg-fourth-derivative
+kind: example
+cluster: lin-canonical
+status: draft
+title: Functions that return after four derivatives
+gist: The equation with four derivatives falls apart into equations with fewer, without solving it first.
+body: |-
+  Let $U$ be the space of the functions $y\colon\mathbb R\to\mathbb R$ that can be differentiated four times and satisfy $y^{(4)}=y$. The derivative $D$ maps $U$ into itself.
+
+  *Two parts*
+
+  The polynomials $t^2-1$ and $t^2+1$ are coprime, since $\frac12(t^2+1)-\frac12(t^2-1)=1$, and their product is $t^4-1$. With $D$ in place of $t$ this gives for every $y\in U$
+  $$y=p+q,\qquad p=\tfrac12(y+y''),\qquad q=\tfrac12(y-y'').$$
+  Here $p''=\frac12(y''+y)=p$ and $q''=\frac12(y''-y)=-q$. There is no other way to write $y$ as a sum of a solution of $p''=p$ and a solution of $q''=-q$.
+
+  *One part again*
+
+  In the same way $p=r+s$ with $r=\frac12(p+p')$ and $s=\frac12(p-p')$, where $r'=r$ and $s'=-s$. So $r=ae^x$ and $s=be^{-x}$ with real numbers $a,b$. The polynomial $t^2+1$ has no real root, and no nonzero real function in $U$ with $q''=-q$ is an eigenvector of $D$.
+
+  *The dimension*
+
+  Let $q''=-q$ and put $g=q-q(0)\cos-q'(0)\sin$. Then $g''=-g$ and $g(0)=g'(0)=0$. The derivative of $g^2+(g')^2$ is $2gg'+2g'g''=0$, so this sum is constantly $0$, and $g=0$. Hence $q$ is a combination of $\cos$ and $\sin$. So $e^x,e^{-x},\cos x,\sin x$ form a basis of $U$, and $\dim U=4$.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: lin.operator.coprime-kernels
+  capability: apply
+  reason: Split the kernel of a product of coprime polynomials in the derivative.
+parts:
+- id: two-parts
+  title: Two parts
+- id: one-part-again
+  title: One part again
+- id: the-dimension
+  title: The dimension

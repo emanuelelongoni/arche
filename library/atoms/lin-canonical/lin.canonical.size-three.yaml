@@ -1,0 +1,23 @@
+id: lin.canonical.size-three
+kind: statement
+cluster: lin-canonical
+status: draft
+title: Up to size three two polynomials are enough
+gist: For small matrices the characteristic and the minimal polynomial leave no freedom, over any field.
+body: Let $K$ be a field and $1\le n\le3$. Two $n$ by $n$ matrices over $K$ are similar over $K$ if and only if
+  they have the same characteristic polynomial and the same minimal polynomial.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: lin.turn.similarity
+  capability: read
+  reason: Know what it means that two matrices are similar.
+- atom: lin.charpoly.polynomials
+  capability: read
+  reason: Know the two polynomials of a matrix.
+relations:
+- relation: contrasts-with
+  target: lin.second.false-similar
+  reason: From size four on the two polynomials are not enough.

@@ -1,0 +1,56 @@
+id: x.lin.canonical.real-similar.solution
+kind: solution
+cluster: lin-canonical
+status: draft
+title: A polynomial that is not zero at one place
+gist: The determinant of the family is a polynomial, and a nonzero polynomial over an infinite field has a value
+  that is not zero.
+body: |-
+  *The answer*
+
+  (a) The function $f(z)=\det(X+zY)$ is a polynomial in $z$, and $f(i)\ne0$. So $f(r)\ne0$ for some real $r$. (b) No. (c) A nonzero polynomial can vanish at all elements of a finite field. The theorem is still true, but it needs another proof.
+
+  *The argument*
+
+  *Step 1.* We have $AX=XB$ and $AY=YB$, so $A(X+rY)=(X+rY)B$ for every real $r$. Compare the real and the imaginary parts in $AX+iAY=XB+iYB$.
+
+  *Step 2.* There is a real number $r$ for which $X+rY$ is invertible. The determinant $f(z)=\det(X+zY)$ is a polynomial in $z$ with real coefficients. It is not the zero polynomial, because $f(i)=\det P\ne0$. So it has only finitely many roots, and some real number $r$ is not a root.
+
+  *Step 3.* In (b) no matrix $xX+yY$ with $x,y\in K$ is invertible. Since $\omega^2=1+\omega$, the matrix $X$ has the diagonal $1,0,1$ and $Y$ has the diagonal $0,1,1$. The determinant of $xX+yY$ is $xy(x+y)$. If $x$ and $y$ are both $1$, then $x+y=0$. Otherwise $xy=0$.
+
+  *Step 4.* The step from "not the zero polynomial" to "some value in the field is not $0$" fails for a finite field. Here $\det(X+zY)=z(1+z)$ is not the zero polynomial, but it vanishes at $0$ and at $1$. The theorem that similarity over $L$ implies similarity over $K$ is true for all fields [[mod.pid.rational-form]]. In the example $I$ is similar to $I$ over $K$, only not by a matrix of this family. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+solves: x.lin.canonical.real-similar
+requires:
+- atom: grp.linear.determinant-laws
+  capability: read
+  reason: Know that a matrix is invertible exactly if its determinant is not zero.
+- atom: mod.pid.rational-form
+  capability: apply
+  reason: Know that similarity over a larger field implies similarity over the smaller one.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: We have $AX=XB$ and $AY=YB$, so $A(X+rY)=(X+rY)B$ for every real $r$.
+  title: Both parts are intertwiners
+- id: s2
+  output: There is a real number $r$ for which $X+rY$ is invertible.
+  title: A real member of the family is invertible
+  after:
+  - s1
+- id: s3
+  output: In (b) no matrix $xX+yY$ with $x,y\in K$ is invertible.
+  title: Over two elements no member is invertible
+- id: s4
+  output: The step from "not the zero polynomial" to "some value in the field is not $0$" fails for a finite field.
+  title: What fails
+  after:
+  - s2
+  - s3

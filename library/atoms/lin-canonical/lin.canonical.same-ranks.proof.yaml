@@ -1,0 +1,59 @@
+id: lin.canonical.same-ranks.proof
+kind: proof
+cluster: lin-canonical
+status: draft
+title: The ranks give the list of polynomials
+gist: For each irreducible polynomial the ranks count the pieces, and divisibility leaves only one way to put the
+  powers together.
+body: |-
+  *The argument*
+
+  *Step 1.* If $B=P^{-1}AP$, then $\operatorname{rank}h(B)=\operatorname{rank}h(A)$ for every polynomial $h$. We have $h(B)=P^{-1}h(A)P$, and an invertible factor does not change the rank. So (a) implies (b), and (c) is a special case of (b).
+
+  *Step 2.* If (c) holds and $f_1\mid\cdots\mid f_k$ and $g_1\mid\cdots\mid g_l$ are the lists of polynomials that belong to $A$ and $B$ by [[lin.canonical.split-cyclic]], then the two lists are equal. The matrix of a piece with the polynomial $f$ is the companion matrix of $f$ in a suitable basis, and its characteristic polynomial is $f$ by [[lin.charpoly.companion]]. So $\chi_A=f_1\cdots f_k$ and $\chi_B=g_1\cdots g_l$, both of degree $n$. Let $p$ be a monic irreducible factor of $\chi_A$. By [[lin.canonical.rank-count]] and (c), $p^e$ divides as many of the $f_i$ as of the $g_i$, for $1\le e\le n$. For $e>n$ it divides none, because the degrees are at most $n$. So $p$ has the same exponent in $\chi_A$ as in $\chi_B$. This holds for every irreducible factor of $\chi_A$, and the degrees are equal, so $\chi_B$ has no others.
+
+  In the list of $A$ the exponents of $p$ do not become smaller from $f_1$ to $f_k$. So if $p^e$ divides exactly $m$ members, these are the last $m$. Hence the exponents of $p$ in $f_k,f_{k-1},\ldots$ are determined by the numbers that were counted, and they agree with those in $g_l,g_{l-1},\ldots$ This holds for every $p$. So $f_k=g_l$, $f_{k-1}=g_{l-1}$ and so on. No member is $1$, so neither list ends before the other.
+
+  *Step 3.* Condition (c) implies that $A$ and $B$ are similar over $K$. By the second step both are similar to the matrix with the companion matrices of $f_1,\ldots,f_k$ as diagonal blocks. $\blacksquare$
+
+  *Remarks*
+
+  The matrix $P$ is not found, but only its existence is shown. The test needs the irreducible factors of $\chi_A$. If all of them have degree one, it is the count of Jordan blocks [[lin.operator.jordan]].
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: lin.canonical.same-ranks
+requires:
+- atom: lin.canonical.split-cyclic
+  capability: apply
+  reason: Write the space as a direct sum of cyclic pieces whose polynomials divide each other.
+- atom: lin.canonical.rank-count
+  capability: apply
+  reason: Count the pieces that contain a given power of an irreducible polynomial.
+- atom: lin.charpoly.companion
+  capability: apply
+  reason: Write down the matrix of a cyclic piece and its characteristic polynomial.
+parts:
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: If $B=P^{-1}AP$, then $\operatorname{rank}h(B)=\operatorname{rank}h(A)$ for every polynomial $h$.
+  title: Similar matrices have equal ranks
+- id: s2
+  output: If (c) holds and $f_1\mid\cdots\mid f_k$ and $g_1\mid\cdots\mid g_l$ are the lists of polynomials that
+    belong to $A$ and $B$ by [[lin.canonical.split-cyclic]], then the two lists are equal.
+  title: The two lists agree
+- id: s3
+  output: Condition (c) implies that $A$ and $B$ are similar over $K$.
+  title: The matrices are similar
+  after:
+  - s2
+hypotheses:
+- hypothesis: $n\ge1$
+  used_in:
+  - s2
+  - s3

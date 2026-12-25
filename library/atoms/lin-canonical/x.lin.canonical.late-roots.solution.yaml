@@ -1,0 +1,51 @@
+id: x.lin.canonical.late-roots.solution
+kind: solution
+cluster: lin-canonical
+status: draft
+title: After as many steps as the dimension nothing falls any more
+gist: The ranks of the powers of the root have come to rest before the exponent is reached.
+body: |-
+  *The answer*
+
+  (a) The ranks of $S^m$ and $S^{2m}$ are equal, because the ranks of the powers of $S$ do not change after $S^n$. (b) If $N$ and $N^2$ have the same rank, then so have all higher powers, and one of them is $0$. (c) Take $N=S^{n-1}$ for an operator $S$ that moves the members of a basis along one chain of length $n$.
+
+  *The argument*
+
+  *Step 1.* For every operator $S$ on $V$ we have $\operatorname{rank}S^j=\operatorname{rank}S^n$ for all $j\ge n$. The subspaces $V\supseteq S(V)\supseteq S^2(V)\supseteq\cdots$ become smaller until two neighbours are equal. If $S^i(V)=S^{i+1}(V)$, then applying $S$ shows that all later ones are equal too. Before that the dimension falls by at least $1$ in each step, so it falls at most $n$ times.
+
+  *Step 2.* If $T=S^m$ with $m\ge n$, then $T$ and $T^2$ have the same rank. The ranks of $S^m$ and $S^{2m}$ are both equal to that of $S^n$.
+
+  *Step 3.* If $N\ne0$ is nilpotent, it is not an $m$-th power. Otherwise $N$ and $N^2$ would have the same rank, and as $N^2(V)\subseteq N(V)$, we would have $N^2(V)=N(V)$. Applying $N$ again and again gives $N^j(V)=N(V)\ne\{0\}$ for all $j\ge1$, but some power of $N$ is $0$.
+
+  *Step 4.* For $n\ge2$ let $e_1,\ldots,e_n$ be a basis, $Se_i=e_{i+1}$ for $i<n$ and $Se_n=0$. Then $N=S^{n-1}$ sends $e_1$ to $e_n$, so $N\ne0$, and $N^2=S^{2n-2}=0$ because $2n-2\ge n$. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+solves: x.lin.canonical.late-roots
+requires:
+- atom: grp.linear.rank-nullity
+  capability: apply
+  reason: Pass from equal ranks to a map that is one-to-one on the image.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: For every operator $S$ on $V$ we have $\operatorname{rank}S^j=\operatorname{rank}S^n$ for all $j\ge n$.
+  title: The ranks come to rest
+- id: s2
+  output: If $T=S^m$ with $m\ge n$, then $T$ and $T^2$ have the same rank.
+  title: The rank of the square
+  after:
+  - s1
+- id: s3
+  output: If $N\ne0$ is nilpotent, it is not an $m$-th power.
+  title: Nilpotent operators
+  after:
+  - s2
+- id: s4
+  output: For $n\ge2$ let $e_1,\ldots,e_n$ be a basis, $Se_i=e_{i+1}$ for $i<n$ and $Se_n=0$.
+  title: A chain of full length

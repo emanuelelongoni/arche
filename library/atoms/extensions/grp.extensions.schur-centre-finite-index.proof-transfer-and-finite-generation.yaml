@@ -29,28 +29,28 @@ source:
 cited_uses:
 - atom: grp.cosets.lagrange
   citation: '[[grp.extensions.commutators-depend-on-cosets]], [[grp.extensions.derived-exponent-divides-index]]
-    (and through it [[grp.extensions.transfer-into-central-subgroup]]), [[grp.homs.first-isomorphism]],
-    [[grp.free.schreier-lemma]], [[grp.cosets.lagrange]].'
+    (and through it [[grp.extensions.transfer-into-central-subgroup]]), [[grp.homs.first-isomorphism]], [[grp.free.schreier-lemma]],
+    [[grp.cosets.lagrange]].'
 - atom: grp.extensions.commutators-depend-on-cosets
   citation: '[[grp.extensions.commutators-depend-on-cosets]], [[grp.extensions.derived-exponent-divides-index]]
-    (and through it [[grp.extensions.transfer-into-central-subgroup]]), [[grp.homs.first-isomorphism]],
-    [[grp.free.schreier-lemma]], [[grp.cosets.lagrange]].'
+    (and through it [[grp.extensions.transfer-into-central-subgroup]]), [[grp.homs.first-isomorphism]], [[grp.free.schreier-lemma]],
+    [[grp.cosets.lagrange]].'
 - atom: grp.extensions.derived-exponent-divides-index
   citation: '[[grp.extensions.commutators-depend-on-cosets]], [[grp.extensions.derived-exponent-divides-index]]
-    (and through it [[grp.extensions.transfer-into-central-subgroup]]), [[grp.homs.first-isomorphism]],
-    [[grp.free.schreier-lemma]], [[grp.cosets.lagrange]].'
+    (and through it [[grp.extensions.transfer-into-central-subgroup]]), [[grp.homs.first-isomorphism]], [[grp.free.schreier-lemma]],
+    [[grp.cosets.lagrange]].'
 - atom: grp.extensions.transfer-into-central-subgroup
   citation: '[[grp.extensions.commutators-depend-on-cosets]], [[grp.extensions.derived-exponent-divides-index]]
-    (and through it [[grp.extensions.transfer-into-central-subgroup]]), [[grp.homs.first-isomorphism]],
-    [[grp.free.schreier-lemma]], [[grp.cosets.lagrange]].'
+    (and through it [[grp.extensions.transfer-into-central-subgroup]]), [[grp.homs.first-isomorphism]], [[grp.free.schreier-lemma]],
+    [[grp.cosets.lagrange]].'
 - atom: grp.free.schreier-lemma
   citation: '[[grp.extensions.commutators-depend-on-cosets]], [[grp.extensions.derived-exponent-divides-index]]
-    (and through it [[grp.extensions.transfer-into-central-subgroup]]), [[grp.homs.first-isomorphism]],
-    [[grp.free.schreier-lemma]], [[grp.cosets.lagrange]].'
+    (and through it [[grp.extensions.transfer-into-central-subgroup]]), [[grp.homs.first-isomorphism]], [[grp.free.schreier-lemma]],
+    [[grp.cosets.lagrange]].'
 - atom: grp.homs.first-isomorphism
   citation: '[[grp.extensions.commutators-depend-on-cosets]], [[grp.extensions.derived-exponent-divides-index]]
-    (and through it [[grp.extensions.transfer-into-central-subgroup]]), [[grp.homs.first-isomorphism]],
-    [[grp.free.schreier-lemma]], [[grp.cosets.lagrange]].'
+    (and through it [[grp.extensions.transfer-into-central-subgroup]]), [[grp.homs.first-isomorphism]], [[grp.free.schreier-lemma]],
+    [[grp.cosets.lagrange]].'
 proves: grp.extensions.schur-finite-derived-order-and-exponent
 scope_review: reconciled
 references:
@@ -62,9 +62,9 @@ references:
 - grp.homs.first-isomorphism
 annotations:
   uses_note:
-  - '[[grp.extensions.commutators-depend-on-cosets]], [[grp.extensions.derived-exponent-divides-index]]
-    (and through it [[grp.extensions.transfer-into-central-subgroup]]), [[grp.homs.first-isomorphism]],
-    [[grp.free.schreier-lemma]], [[grp.cosets.lagrange]].'
+  - '[[grp.extensions.commutators-depend-on-cosets]], [[grp.extensions.derived-exponent-divides-index]] (and through
+    it [[grp.extensions.transfer-into-central-subgroup]]), [[grp.homs.first-isomorphism]], [[grp.free.schreier-lemma]],
+    [[grp.cosets.lagrange]].'
   packaging:
   - Direct.
 requires:
@@ -73,12 +73,19 @@ requires:
   reason: Bound the size of the commutator generating set for the derived subgroup.
 - atom: grp.homs.first-isomorphism
   capability: apply
-  reason: Bound the index of the derived subgroup's intersection with the centre by embedding its quotient
-    in G/Z(G).
+  reason: Bound the index of the derived subgroup's intersection with the centre by embedding its quotient in G/Z(G).
 - atom: grp.free.schreier-lemma
   capability: apply
   reason: Bound the number of generators of that intersection by the index times the number of commutators.
 - atom: grp.extensions.derived-exponent-divides-index
   capability: apply
-  reason: Give each of those commuting generators exponent dividing n and reduce their exponents when counting
-    products.
+  reason: Give each of those commuting generators exponent dividing n and reduce their exponents when counting products.
+lean:
+  path: lean/Arche/Lessons/GroupProofs/ExtensionsTransfer2/SchurFiniteGeneration.lean
+  declaration: Arche.Lessons.GroupProofs.ExtensionsTransfer2.SchurFiniteGeneration.schur
+  scope: 'For any group G whose centre has finite index n: G'' is finite, its order is at most n^(2n³), and the
+    order of each of its elements divides n; clause 2 of Schur''s theorem, on commutator length, is not claimed.
+    The proof follows the text: at most n² commutators, index at most n for the intersection D of G'' with the centre,
+    at most n³ generators of D, and reduction of the exponents of commuting generators modulo n. Schreier''s lemma
+    is Mathlib''s; that a commutator depends only on two cosets, and that n-th powers of elements of G'' are trivial,
+    by the transfer into the centre, are proved in this folder.'

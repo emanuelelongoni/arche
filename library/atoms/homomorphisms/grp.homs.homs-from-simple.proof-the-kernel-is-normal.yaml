@@ -39,8 +39,7 @@ references:
 - grp.homs.kernel-normal
 annotations:
   uses_note:
-  - '[[grp.homs.kernel-normal]], [[grp.homs.injective-iff-trivial-kernel]], [[grp.homs.first-isomorphism]],
-    [[grp.homs.canonical-projection]].'
+  - '[[grp.homs.kernel-normal]], [[grp.homs.injective-iff-trivial-kernel]], [[grp.homs.first-isomorphism]], [[grp.homs.canonical-projection]].'
   packaging:
   - Direct, in both directions.
 requires:
@@ -59,3 +58,10 @@ requires:
 - atom: grp.homs.canonical-projection
   capability: apply
   reason: Realise any normal subgroup as the kernel of the quotient map for the converse.
+lean:
+  path: lean/Arche/Lessons/GroupProofs/Homomorphisms/SetRulesAndSimpleSources.lean
+  declaration: Arche.Lessons.GroupProofs.Homomorphisms.SetRulesAndSimpleSources.homs_from_simple
+  scope: Both parts, the clause that the image is trivial or isomorphic to the group, and the remark on the trivial
+    group. As in the prose, the kernel is normal, the image is the quotient by the kernel (first isomorphism theorem,
+    from Mathlib), and a normal subgroup is the kernel of the projection. In part 2 the hypothesis is asked only
+    for target groups in the same universe as G, which makes the result stronger.

@@ -24,11 +24,9 @@ source:
   last: 199
 cited_uses:
 - atom: grp.foundations.distinct-powers
-  citation: '`grp.foundations.laws-of-exponents`, Bézout''s identity, [[grp.foundations.distinct-powers]],
-    [[grp.foundations.order-of-power]].'
+  citation: '`grp.foundations.laws-of-exponents`, Bézout''s identity, [[grp.foundations.distinct-powers]], [[grp.foundations.order-of-power]].'
 - atom: grp.foundations.order-of-power
-  citation: '`grp.foundations.laws-of-exponents`, Bézout''s identity, [[grp.foundations.distinct-powers]],
-    [[grp.foundations.order-of-power]].'
+  citation: '`grp.foundations.laws-of-exponents`, Bézout''s identity, [[grp.foundations.distinct-powers]], [[grp.foundations.order-of-power]].'
 proves: grp.foundations.powers-of-a-power
 scope_review: reconciled
 references:
@@ -49,3 +47,10 @@ requires:
 - atom: grp.foundations.order-of-power-finite
   capability: apply
   reason: Compare the orders of the powers with their greatest common divisors.
+lean:
+  path: lean/Arche/Lessons/GroupProofs/Foundations/PowersAndPrimaryParts.lean
+  declaration: Arche.Lessons.GroupProofs.Foundations.PowersAndPrimaryParts.powers_of_a_power_by_bezout
+  scope: All four parts, for an element of finite order n in any group and for all integer exponents; part 4 for
+    elements of finite or infinite order. Part 1 uses the easy inclusion and Bézout's identity as in the prose,
+    and parts 2 and 3 follow by counting along the same implications. The order of a power, the size of a cyclic
+    subgroup and Bézout's identity, which the prose cites, come from Mathlib.

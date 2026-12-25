@@ -1,3 +1,12 @@
+import Arche.Lessons.Next.N2Letters.CentralElement
+import Arche.Lessons.Next.N2Letters.CountHomomorphisms
+import Arche.Lessons.Next.N2Letters.IndexBounds
+import Arche.Lessons.Next.N2Letters.Nails
+import Arche.Lessons.Next.N2Letters.OneRelation
+import Arche.Lessons.Next.N2Letters.OrderMatters
+import Arche.Lessons.Next.N2Letters.Rings
+import Arche.Lessons.Next.N2Letters.RowOfPoints
+import Arche.Lessons.Next.N2Letters.ShorterCord
 import Arche.Lessons.Next.N2Renaming.FiveUnknowns
 import Arche.Lessons.Next.N2Renaming.NinePoints
 import Arche.Lessons.Next.N2Renaming.NoSign

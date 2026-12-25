@@ -48,5 +48,11 @@ requires:
     conjugate.
 - atom: grp.actions.orbit-counting
   capability: apply
-  reason: Use the total fixing count of |G| and the identity’s contribution to bound how many elements
-    fix a coset.
+  reason: Use the total fixing count of |G| and the identity’s contribution to bound how many elements fix a coset.
+lean:
+  path: lean/Arche/Lessons/Catalogue/Actions/UnionOfConjugates.lean
+  declaration: Arche.Lessons.Catalogue.Actions.UnionOfConjugates.by_fixed_cosets
+  scope: For a proper subgroup H of a finite group G the union of the conjugates has at most n - [G:H] + 1 elements,
+    where n is the order of G, and some element lies in no conjugate. It follows the prose through the fixed points
+    on the left cosets; the orbit-counting lemma is taken from Mathlib. The remark that G must be finite is not
+    included.

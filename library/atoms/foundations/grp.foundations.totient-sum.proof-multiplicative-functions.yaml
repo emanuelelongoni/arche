@@ -26,11 +26,11 @@ source:
   last: 282
 cited_uses:
 - atom: grp.foundations.totient
-  citation: '[[grp.foundations.totient-multiplicative]] (whose proofs below do not use the totient identity),
-    [[grp.foundations.totient]], unique factorisation of integers.'
+  citation: '[[grp.foundations.totient-multiplicative]] (whose proofs below do not use the totient identity), [[grp.foundations.totient]],
+    unique factorisation of integers.'
 - atom: grp.foundations.totient-multiplicative
-  citation: '[[grp.foundations.totient-multiplicative]] (whose proofs below do not use the totient identity),
-    [[grp.foundations.totient]], unique factorisation of integers.'
+  citation: '[[grp.foundations.totient-multiplicative]] (whose proofs below do not use the totient identity), [[grp.foundations.totient]],
+    unique factorisation of integers.'
 proves: grp.foundations.totient-sum
 scope_review: reconciled
 references:
@@ -38,8 +38,8 @@ references:
 - grp.foundations.totient-multiplicative
 annotations:
   uses_note:
-  - '[[grp.foundations.totient-multiplicative]] (whose proofs below do not use the totient identity),
-    [[grp.foundations.totient]], unique factorisation of integers.'
+  - '[[grp.foundations.totient-multiplicative]] (whose proofs below do not use the totient identity), [[grp.foundations.totient]],
+    unique factorisation of integers.'
   packaging:
   - 'Direct: reduction to prime powers, then a telescoping sum.'
 requires:
@@ -49,3 +49,9 @@ requires:
 - atom: grp.foundations.totient
   capability: apply
   reason: Use the value of the totient at 1 for the empty product and the initial telescoping term.
+lean:
+  path: lean/Arche/Lessons/GroupProofs/Foundations/TotientIdentity.lean
+  declaration: Arche.Lessons.GroupProofs.Foundations.TotientIdentity.identity_by_multiplicativity
+  scope: The identity for every n at least 1, with the terms of the example n = 12. As in the prose, divisors are
+    named by their exponents, phi is multiplied out over the prime powers, the sum of products becomes a product
+    of sums, and each factor telescopes. The rules for phi come from the certificate of the proof by pairs of residues.

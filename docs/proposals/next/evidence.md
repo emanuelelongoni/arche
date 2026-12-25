@@ -67,6 +67,21 @@ Invented learners study for sixteen weeks, one reading on each of five days a we
 
 Choosing the questions helps. Asking about the edge, as the paper above advises, is no better here than asking about the reading that is most uncertain, and may be a little worse; the differences are within what 96 learners can show. We keep the edge until real answers decide. Real learners will do worse than these.
 
+## A path, or the best next step?
+
+Sixty invented readers of each kind walk to a goal, after an assessment of at most 12 questions (`web/scripts/simulate-paths.mjs`). They understand 90% of what they can follow and 35% of what they cannot. In the last column stands how much of what the goal asks for they have at the end. "Had from 0.8" means that a reading is passed over if the reader has it with a probability of 0.8; one that was read, from 0.4.
+
+| Way | Readings, knows little | Too early | Had at the end | Readings, knows more | Too early | Had at the end |
+|---|---|---|---|---|---|---|
+| Path, had from 0.6 | 16.6 | 9.0 | 64% | 14.7 | 7.6 | 65% |
+| Path, had from 0.7 | 17.1 | 8.5 | 69% | 15.2 | 7.0 | 74% |
+| **Path, had from 0.8** | 18.7 | 5.9 | 81% | 16.1 | 4.8 | 83% |
+| From the ground up, had from 0.85 | 29.7 | 10.5 | 79% | 28.1 | 8.3 | 80% |
+| Best next step towards the goal | 17.2 | 9.6 | 62% | 14.3 | 7.9 | 67% |
+| The whole way, nothing passed over | 17.6 | 3.4 | 74% | 17.1 | 3.1 | 78% |
+
+So the site uses 0.8. A best next step that knows only the subjects, and not the goal, took more than 70 readings and brought about 60%; it was not made for this. The readers are invented, the shares of understanding are assumptions, and with 60 readers differences of a few points mean nothing. The last way does nearly as well as a path here, because these readers know little on the way: 2 to 5 readings of 17.
+
 ## What is still a guess
 
 The chances of 93, 87 and 78% that somebody who has a reading answers an easy, a middling and a hard question rightly, the chance to guess, the loose links, the first interval of 3 days, how many minutes a reading takes, and that a self-judged answer from memory counts half. The page stores with each answer how probable a right one seemed, so real answers can correct all but the minutes.

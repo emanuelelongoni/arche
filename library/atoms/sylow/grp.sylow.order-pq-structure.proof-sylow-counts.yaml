@@ -64,8 +64,8 @@ annotations:
 requires:
 - atom: grp.sylow.counting
   capability: apply
-  reason: The count of Sylow q-subgroups satisfies divisibility by p and a congruence modulo q, and the
-    p-count satisfies the opposite conditions.
+  reason: The count of Sylow q-subgroups satisfies divisibility by p and a congruence modulo q, and the p-count
+    satisfies the opposite conditions.
 - atom: grp.sylow.existence
   capability: apply
   reason: Subgroups of the relevant prime orders exist.
@@ -81,3 +81,9 @@ requires:
 - atom: grp.foundations.commuting-coprime-orders
   capability: apply
   reason: If the two generators commute, their product has order pq.
+lean:
+  path: lean/Arche/Lessons/Catalogue/Sylow/OrderPQ.lean
+  declaration: Arche.Lessons.Catalogue.Sylow.OrderPQ.by_sylow_counts
+  scope: 'All four parts, with n_p the number of subgroups of order p, by the route of the prose: the two counting
+    conditions, Lagrange''s theorem for the trivial intersection, and the commutator argument for one subgroup of
+    order p implying cyclic. The remarks after the theorem that refer to other atoms are not part of it.'

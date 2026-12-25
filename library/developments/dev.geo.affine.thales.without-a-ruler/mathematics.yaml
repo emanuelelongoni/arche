@@ -1,0 +1,139 @@
+# The mathematics that the reading states in its own prose and that no atom holds, with its certificates (R16).
+- id: m1
+  place: The opening and "Pull the picture upwards"
+  claim: >-
+    In the real plane let the ground be the x-axis, and let (x, y) go to (x, 2y). This map is affine with an inverse, keeps every point of the ground, sends every
+    upright shift u to 2u and parallel lines to parallel lines, and keeps the ratio of any two shifts of which one is a multiple of the other. So: there are two scenes
+    (stick from (0,0) to (0,h) with h > 0, tree from (a,0) to (a,k), parallel rays through the tops, not parallel to the ground) with the same shadows 2 and 9 on
+    the ground and with k = 9/2 h in both, but with different heights k. More generally, no function that gives each non-zero vector u a number telling its length
+    relative to a fixed ground vector g, sends tu to |t| times the number of u, is non-zero on some vector that is not a multiple of g, is kept by all invertible
+    affine maps that fix g.
+  lean:
+    path: lean/Arche/Developments/WithoutARuler/Claim1.lean
+    declaration: Arche.Developments.WithoutARuler.Claim1.certificate
+    scope: 'All parts of the claim. For every height h > 0 of the stick there is a scene with the shadows 2 and 9, in every such scene k = 9/2 h, and stretching any
+      of them gives a scene with the same shadows and heights 2h and 2k. The last sentence is proved for every real vector space, in any dimension and for every g:
+      such a function is 0 at every vector that is not a multiple of g.'
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m2
+  place: '"Sunlight forgets one direction"'
+  claim: >-
+    Let V be a vector space, R a subspace (the shifts along the rays), G a subspace (the shifts along the ground) with R and G having only 0 in common. Being the
+    same up to R is an equivalence relation that respects sums and multiples. If s - u and s' - u' lie in R, s and s' lie in G, and u' = tu, then s' = ts.
+  lean:
+    path: lean/Arche/Developments/WithoutARuler/Claim2.lean
+    declaration: Arche.Developments.WithoutARuler.Claim2.certificate
+    scope: All parts of the claim, over every field and in every dimension.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m3
+  place: '"Three parallels", with space and the pause'
+  claim: >-
+    Let three parallel lines of a plane (or three parallel planes of a space of dimension 3) cross a line l in A, B, C, A different from B, and l' in A', B', C'.
+    Then A' and B' are different, and C - A = t(B - A) implies C' - A' = t(B' - A'). If the stick has the direction of the rays, its shadow is one point and s' =
+    ts holds for every t.
+  lean:
+    path: lean/Arche/Developments/WithoutARuler/Claim3.lean
+    declaration: Arche.Developments.WithoutARuler.Claim3.certificate
+    scope: All parts of the claim, over every field. That a line or plane crosses a line in a point means that this is their only common point. The ratio t is also
+      shown to exist. For the stick along the rays, every one of its points has its foot as the only shadow on the ground.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m4
+  place: '"Move the stick"'
+  claim: >-
+    The map h(P) = O + t(P - O) is affine with the linear part v to tv; for t not 0 it is bijective and sends every line to a parallel one, and lines through O to
+    themselves. Let O, A, A' be not on one line, B = O + t(A - O), t not 0. If B' is on the line OA' and BB' is parallel to AA', then B' = h(A'), and B' - B = t(A'
+    - A). If B' = h(A'), then BB' is parallel to AA'.
+  lean:
+    path: lean/Arche/Developments/WithoutARuler/Claim4.lean
+    declaration: Arche.Developments.WithoutARuler.Claim4.certificate
+    scope: All parts of the claim, over every field and in every dimension. Parallel means having the same direction, so that a line is parallel to itself. In the
+      converse B and B' are also shown to be different.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m5
+  place: '"Equal ratios, and no parallels"'
+  claim: >-
+    The points (0,0), (1,0), (2,0) and (0,1), (2,1), (4,1): in each row the second is the midpoint of the others, the two rows lie on parallel lines, and no two of
+    the strings (0,1), (1,1), (2,1) are parallel. In any affine space, if C = (1-t)A + tB and C' = (1-t)A' + tB', then C' - C = (1-t)(A' - A) + t(B' - B); if two
+    of the three strings are multiples of one vector d, so is the third, provided t is not 0 and not 1 (for the third string from the first two no condition is needed).
+  lean:
+    path: lean/Arche/Developments/WithoutARuler/Claim5.lean
+    declaration: Arche.Developments.WithoutARuler.Claim5.certificate
+    scope: All parts of the claim, the general part over every field. For the third string from the first two no condition on t is used, for the second from the other
+      two only that t is not 0, and for the first from the other two only that t is not 1.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m6
+  place: '"Among lengths, none is one"'
+  claim: >-
+    Let D be a vector space of dimension 1 over a field K. The nonzero vectors of D are a torsor under the group of nonzero elements of K with multiplication: for
+    v, w nonzero there is exactly one number r with w = rv, it is nonzero, and (w/v)(v/u) = w/u. If e and e' are units, the names of every v differ by the same factor,
+    v/e' = (e/e')(v/e), and the ratio of two names is the same for both.
+  lean:
+    path: lean/Arche/Developments/WithoutARuler/Claim6.lean
+    declaration: Arche.Developments.WithoutARuler.Claim6.certificate
+    scope: All parts of the claim, over every field. The ratio w/v is the number r with w = rv, for v not 0. The torsor is stated as a non-empty set on which the
+      group acts, with exactly one element of the group from any point to any other.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m7
+  place: '"The sun does join them"'
+  claim: >-
+    Let the plane be real with an upright direction U, a ground direction G and a ray direction R, three different lines. Sending each upright shift u to the only
+    s in G with s - u in R is a linear bijection from U to G. For another ray direction R' (also different from U and G) it is a different linear map.
+  lean:
+    path: lean/Arche/Developments/WithoutARuler/Claim7.lean
+    declaration: Arche.Developments.WithoutARuler.Claim7.certificate
+    scope: All parts of the claim, for every real vector space of dimension 2. For two different directions of the rays the two maps are shown to differ at every
+      shift that is not 0.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m8
+  place: Problem "What are sixty kilometres per hour?"
+  claim: >-
+    Let T and D be real vector spaces of dimension 1. For tau not 0 in T and d in D there is exactly one linear map d/tau from T to D that sends tau to d. (td)/(t
+    tau) = d/tau for t not 0, d/tau + d'/tau = (d + d')/tau. The linear maps from T to D form a space of dimension 1, so for speeds p, q with q not 0 there is exactly
+    one number r with p = rq. If hour = 60 min, km = 1000 m, the ratio of (60 km)/(1 hour) to (100 m)/(1 min) is 10. If u' = tu and s' = ts with t and u not 0, then
+    s'/u' = s/u.
+  lean:
+    path: lean/Arche/Developments/WithoutARuler/Claim8.lean
+    declaration: Arche.Developments.WithoutARuler.Claim8.certificate
+    scope: All parts of the claim. In the example the minute and the metre are any nonzero vectors of T and D. In the last sentence u and s lie in two spaces of dimension
+      1, which stand for the upright shifts and those of the ground.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer

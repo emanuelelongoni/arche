@@ -376,3 +376,11 @@ import Arche.Developments.DistancesAlone.Claim10
 import Arche.Developments.DistancesAlone.Claim11
 import Arche.Developments.DistancesAlone.Claim12
 import Arche.Developments.DistancesAlone.Claim13
+import Arche.Developments.WithoutARuler.Claim1
+import Arche.Developments.WithoutARuler.Claim2
+import Arche.Developments.WithoutARuler.Claim3
+import Arche.Developments.WithoutARuler.Claim4
+import Arche.Developments.WithoutARuler.Claim5
+import Arche.Developments.WithoutARuler.Claim6
+import Arche.Developments.WithoutARuler.Claim7
+import Arche.Developments.WithoutARuler.Claim8

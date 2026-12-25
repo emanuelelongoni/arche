@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { Mark } from "../Mark";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { boundsOf } from "../../lib/study/ink";
 import { boardSpace, type Matrix, type Space } from "../../lib/study/space";
@@ -62,6 +63,7 @@ export function Board({ id }: { id: string }) {
     <main className="board">
       <header className="top">
         <Link href="/desk" className="top__home" aria-label="To your desk">
+          <Mark />
           <span>Your desk</span>
         </Link>
         <nav className="crumbs" aria-label="Where you are">

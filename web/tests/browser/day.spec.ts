@@ -96,3 +96,17 @@ test("the days fit on a phone", async ({ page }) => {
     expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth), `${day}`).toBeLessThanOrEqual(0);
   }
 });
+
+test("nothing in the header lies on something else, on a phone and on a small tablet", async ({ page }) => {
+  for (const width of [360, 390, 600, 768, 1024])
+    for (const path of ["/", "/map", "/desk", "/library", "/find", "/read/dev.grp.actions.torsor.points-without-origin", "/plan/groups"]) {
+      await page.setViewportSize({ width, height: 700 });
+      await page.goto(path);
+      await expect(page.locator(".top").first()).toBeVisible();
+      const over = await page.locator(".top").first().evaluate((top) => {
+        const seen = [...top.querySelectorAll("a, button, input")].map((e) => ({ name: e.textContent || e.getAttribute("aria-label"), box: e.getBoundingClientRect() })).filter((e) => e.box.width > 0);
+        return seen.flatMap((a, i) => seen.slice(i + 1).filter((b) => a.box.right - b.box.left > 1 && b.box.right - a.box.left > 1 && a.box.bottom - b.box.top > 1 && b.box.bottom - a.box.top > 1).map((b) => `${a.name} / ${b.name}`));
+      });
+      expect(over, `${path} at ${width}`).toEqual([]);
+    }
+});

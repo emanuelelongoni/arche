@@ -1,6 +1,6 @@
 # The reader: design
 
-What `web/` looks like and why. Written before the code, and corrected where building it taught better. It uses the Archē design system in [`design/`](../design/README.md), "air and canopy": light, foliage ink, Newsreader italic headings, hairlines, glass panes, a mark made of a leaf. It is a first version and is expected to be replaced.
+What `web/` looks like and why. Written before the code, and corrected where building it taught better. It uses the Archē design system in [`design/`](../design/README.md), "air and canopy": light, foliage ink, Newsreader italic headings, hairlines, glass panes, a mark that is a labyrinth and a tree. It is a first version and is expected to be replaced.
 
 ## The pages
 
@@ -74,11 +74,23 @@ An outline for which no need is traced gets the median height of its subject: in
 
 ## The mark
 
-The owner ruled on 25 December 2026 that the two circles with a leaf go (they recall the signs of other firms), so the header has only the name. The new sign is being chosen. Until then the files below are the old ones.
+A labyrinth, drawn by its path instead of its walls: one line that never offers a choice and ends in the middle. Seen as a picture it is a tree with a trunk, a crown and one fruit. The owner chose it on 25 December 2026, after the two circles and the leaf (too near the signs of other firms) and a stonecutter's alpha (it recalls a lodge).
 
-The leaf stays what it was in the crown: one reading, with the proportion of 1 to √3 and a shaded half.
+**What it means.** The path is Ariadne's thread. What waits in the middle of the old labyrinth is half a bull, and the letter A began as the head of an ox, so that the beginning, *archē*, stands at the end of the way. The figure belongs to many peoples and to no single subject. And the ways in which such a line can cross a cut through its rounds are the meanders, for whose number [no formula is known to us](https://oeis.org/A005316).
 
-The files are in `design/brand/`: `mark.svg`, `mark-dark.svg` for a dark ground, and `wordmark.svg`. As small as a tab icon, the leaf stands alone. The name in the header is drawn in outlines of Newsreader italic.
+**How it is built.** Draw a cross and a dot in each corner, then join the ends two by two over the top. These are the walls, one distance apart, and the path keeps to the middle between them. With an angle in each corner between cross and dot, the same rule gives the seven rounds of the [tablet from Pylos](https://www.math.stonybrook.edu/~tony/whatsnew/oct15/labyrinths.html), baked about 1200 BC. So the sign can have more rounds where it is large: a cover, a poster, a wall. The line is 0.54 of the distance between two walls, the fruit has a radius of 0.42. `node design/brand/make.mjs` draws all of it and holds the numbers.
+
+**How to use it.**
+
+- Three rounds up to the size of a hand, seven above. Not under 16 px.
+- Around it stays free at least the width of one round.
+- On a light ground the line is `--sign` and the fruit `--fruit`. On a dark one, the pair of `mark-dark.svg`. A page of the day, or a subject with its own look, may colour it from its own palette, with the fruit in the brightest colour.
+- With one colour only, the fruit is left out (`mark-one-colour.svg`).
+- It is never mirrored, turned, filled between the lines, or shown as walls.
+
+The files are in `design/brand/`: `mark.svg`, `mark-dark.svg`, `mark-one-colour.svg`, `mark-seven.svg`, `tile.svg` for a square of colour, and `wordmark.svg` with the name in outlines of Newsreader italic. The tab has `web/app/icon.svg`, which follows a dark browser, and `favicon.ico`; the phone has `apple-icon.png`, made from `tile.svg`.
+
+The leaf stays what it was in the crown: one reading, with the proportion of 1 to √3 and a shaded half. It is not a sign of Archē and does not stand alone.
 
 ## Reading
 

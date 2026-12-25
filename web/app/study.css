@@ -1784,8 +1784,22 @@ ul.finder {
     display: none;
   }
 }
-@media (max-width: 380px) {
-  body:has(.way) .top__home span {
+/* What is too long for its place in the header is cut, and in a narrow one the sign says enough without the name. */
+.top .crumbs {
+  flex: 1 1 0;
+}
+.top .crumbs a:last-of-type {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+@media (max-width: 720px) {
+  .top:has(.crumbs) .top__home svg + svg {
+    display: none;
+  }
+}
+/* Beside "Contents" a phone has no room for it at all. The map opens at the same place. */
+@media (max-width: 480px) {
+  body:has(.way) .top .crumbs {
     display: none;
   }
 }

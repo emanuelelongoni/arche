@@ -1,0 +1,31 @@
+id: alg.structures.second
+kind: statement
+cluster: alg-structures
+status: draft
+title: A subalgebra and a congruence
+gist: Restricting a congruence to a subalgebra gives the same quotient as enlarging the subalgebra by all related
+  elements.
+body: |-
+  Let $A$ be an algebra, $B$ a subalgebra and $\alpha$ a congruence on $A$. Let
+  $$B^\alpha=\{a\in A:a\mathrel\alpha b\text{ for some }b\in B\}$$
+  be the union of all classes that meet $B$. For a subalgebra $C$ of $A$ let $\alpha|_C$ be the relation $\alpha$ between elements of $C$.
+
+  (a) $B^\alpha$ is a subalgebra of $A$ that contains $B$, and $\alpha|_B$ and $\alpha|_{B^\alpha}$ are congruences.
+
+  (b) Sending the class of $b$ in $B$ to its class in $B^\alpha$ is an isomorphism
+  $$B/\alpha|_B\cong B^\alpha/\alpha|_{B^\alpha}.$$
+
+  *For groups* let $B=H$ be a subgroup, and let $\alpha$ belong to the normal subgroup $N$. Then $a\mathrel\alpha h$ means $a\in hN$, so $B^\alpha$ is the set $HN$ of all products $hn$ with $h\in H$ and $n\in N$. The congruence $\alpha|_B$ belongs to $H\cap N$, and (b) reads $H/(H\cap N)\cong HN/N$.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+requires:
+- atom: alg.universal.variety
+  capability: read
+  reason: Use subalgebras, congruences and quotients.
+relations:
+- relation: generalises
+  target: grp.homs.second-isomorphism
+  reason: For a subgroup H and a normal subgroup N the enlarged subalgebra is HN, and the restricted congruence
+    belongs to the intersection of H and N.

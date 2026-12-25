@@ -1,0 +1,28 @@
+id: logic.sentences.isomorphism
+kind: statement
+cluster: logic-sentences
+status: draft
+title: Structures that differ in names have the same true sentences
+gist: A bijection that respects the symbols of the language carries true formulas to true formulas.
+body: |-
+  Let $M$ and $N$ be structures for one language. An *isomorphism* from $M$ to $N$ is a bijective map $h:M\to N$ such that for every function symbol $f$ and every relation symbol $R$, with $k$ places, and all $m_1,\ldots,m_k\in M$
+
+  - $h(f^M(m_1,\ldots,m_k))=f^N(h(m_1),\ldots,h(m_k))$, and $h(c^M)=c^N$ for constants $c$;
+  - $(m_1,\ldots,m_k)\in R^M$ if and only if $(h(m_1),\ldots,h(m_k))\in R^N$.
+
+  If $h$ is an isomorphism, then for every formula $\varphi(x_1,\ldots,x_k)$ and all $m_1,\ldots,m_k\in M$
+  $$M\models\varphi(m_1,\ldots,m_k)\quad\text{if and only if}\quad N\models\varphi(h(m_1),\ldots,h(m_k)).$$
+  In particular the same sentences are true in $M$ and in $N$.
+
+  *What it is for.* To show that two structures are not isomorphic it is enough to find one sentence that is true in only one of them. For example $\mathbb Z$ and $\mathbb Q$ are not isomorphic as ordered sets, because between any two different rational numbers there is a third, and between the integers $0$ and $1$ there is none.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+requires:
+- atom: logic.sentences.truth
+  capability: read
+  reason: Structures and truth are defined there.
+- atom: cat.quotients.bijection
+  capability: read
+  reason: An isomorphism is a bijective map.

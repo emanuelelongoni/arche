@@ -7,6 +7,7 @@ belongs: >-
   A reading belongs if it is about one operator on a space with an inner product and its adjoint. Maps between two spaces with different bases belong with svd, and estimates of eigenvalues with perturb. Spaces of infinite dimension belong with compact-operators.
 readings:
   - id: what-adjoint-operator
+    exists: dev.lin.spectral.adjoint.tests-for-an-equation
     question: What is the adjoint of an operator?
     role: spine
     answer: >-
@@ -38,6 +39,7 @@ readings:
       The picture shows a plane as the image of a map into space, with the line perpendicular to it that holds the tests. In the opening the system has three equations and two unknowns, so its matrix is not square. The page adds a column of zeros, or says that the same argument works for maps between two spaces. The second proof about linear maps to the numbers, lin.spectral.riesz.proof-by-the-kernel, looks at the line perpendicular to the kernel. The page mentions it in the margin, because in infinite dimension it still works for a linear map whose kernel has a nearest point to every vector. This is duality again: a vector is a measurement.
 
   - id: why-has-symmetric-matrix-orthonormal
+    exists: dev.lin.spectral.symmetric.tilted-ellipse
     question: Why has a real symmetric matrix an orthonormal basis of eigenvectors?
     role: spine
     answer: >-
@@ -69,6 +71,7 @@ readings:
       The picture is the ellipse of the opening with its two axes. The first proof uses that a continuous function on a closed and bounded set has a largest value, and the page says that this is a theorem of analysis. The second proof uses that a complex polynomial has a root. The page compares them. The page proves the decomposition for real self-adjoint operators. The complex case has the same proof, and the page says that its first step is proved on the next page. It says that $T^2$, $T^3$ and so on are computed by taking powers of the numbers, and that this is the pattern for functions of an operator.
 
   - id: which-complex-operators-have-orthonormal
+    exists: dev.lin.spectral.normal.row-and-column
     question: Which complex operators have an orthonormal basis of eigenvectors?
     role: spine
     answer: >-
@@ -104,6 +107,7 @@ readings:
       The picture shows a triangular matrix as a table, with the first column and the first row marked. For a normal operator both have the same length. Problem x.lin.spectral.squares belongs here. The word normal has nothing to do with normal subgroups, and the page says so.
 
   - id: what-orthogonal-map-look-like
+    exists: dev.lin.spectral.orthogonal.two-turns
     question: What does an orthogonal map look like?
     role: spine
     answer: >-
@@ -136,6 +140,7 @@ readings:
       The picture shows a ball with two axes and the axis of the composite. The page explains $O(n)$, $SO(n)$ and the trace. The proof shown for the theorem of Euler uses a determinant. The page adds that the normal form gives the axis as well: in dimension three with determinant $1$ there is a line on which the operator is $1$. The orthogonal operators form a group, and the page names it. Maps that keep distances and are not assumed to be linear are treated in geo.plane.isometry, which the page links. Problem x.lin.spectral.cayley belongs here. Its case of dimension two gives all rational points of a circle but one.
 
   - id: what-square-root-positive-operator
+    exists: dev.lin.spectral.root.the-preferred-root
     question: What is the square root of a positive operator?
     role: spine
     answer: >-
@@ -162,6 +167,7 @@ readings:
       The picture shows the unit circle and its images under an invertible positive matrix and under its square root, both ellipses with the same axes. The second proof about the root, lin.spectral.square-root.proof-by-eigenspaces, is named in the margin. Problem x.lin.spectral.product belongs here. The page asks which of the functions $t\mapsto t^2$ and $t\mapsto\sqrt t$ keeps the order of operators. For the square the answer is no: $A=\begin{pmatrix}1&0\\0&0\end{pmatrix}$ and $B=\begin{pmatrix}2&1\\1&1\end{pmatrix}$ have a positive difference $B-A$, and $B^2-A^2=\begin{pmatrix}4&3\\3&2\end{pmatrix}$ has the determinant $-1$. The page writes positive for what other authors call positive semidefinite.
 
   - id: what-remains-when-dimension-infinite
+    exists: dev.lin.spectral.infinite.one-entry-for-each-number
     question: What remains of all this when the dimension is infinite?
     role: bridge
     joins: [nearest, compact-operators, banach]

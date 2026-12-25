@@ -1,0 +1,190 @@
+# The mathematics that the reading states in its own prose and that no atom holds, with its certificates (R16).
+- id: m1
+  place: '''Steps that get shorter'''
+  claim: >
+    For real b_1 >= b_2 >= ... -> 0 and S_n = b_1 - b_2 + ... (n terms): S_1, S_3, S_5, ... do not rise, S_2, S_4, ... do
+    not fall, both converge to one number S, and S lies between S_n and S_(n+1) for every n, so |S - S_n| <= b_(n+1). For
+    b_n = 1/n: 1/2 < S < 1, and S = ln 2.
+  lean:
+    path: lean/Arche/Developments/TheHeadStart/Claim1.lean
+    declaration: Arche.Developments.TheHeadStart.Claim1.certificate
+    scope: 'All parts of the claim, for every sequence of real numbers that does not rise and goes to 0: the partial sums
+      with an odd number of terms do not rise, those with an even number do not fall, both converge to one number S, which
+      is the value of the sum, S lies between any two neighbours (the ends allowed), and |S - S_n| is at most b_(n+1), for
+      n = 0 too. For b_n = 1/n the value is ln 2, and it lies strictly between 1/2 and 1.'
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m2
+  place: '''The head start'', the bounds'
+  claim: >
+    In the order 1, 1/3, -1/2, 1/5, 1/7, -1/4, ... the sum of the first 3n terms minus S_(2n) of 1 - 1/2 + 1/3 - ... is
+    1/(2n+1) + 1/(2n+3) + ... + 1/(4n-1). These are n terms, and for n >= 1 their sum is more than 1/4 and less than 1/2.
+    The new order contains every term of the old one exactly once.
+  lean:
+    path: lean/Arche/Developments/TheHeadStart/Claim2.lean
+    declaration: Arche.Developments.TheHeadStart.Claim2.certificate
+    scope: All parts of the claim. The new order is given by a formula for the term at each place and by the number this
+      term has in the old order; this numbering is a bijection of the positive integers. For every n the head start is the
+      sum of the n terms 1/(2n+1), 1/(2n+3), ..., 1/(4n-1), and for n ≥ 1 it is more than 1/4 and less than 1/2, because
+      each term is more than 1/(4n) and at most 1/(2n+1).
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m3
+  place: '''The head start'', the exact value'
+  claim: >
+    With H_n = 1 + ... + 1/n: S_(2n) = H_(2n) - H_n = 1/(n+1) + ... + 1/(2n). The sum of the first 3n terms of the new order
+    is (H_(4n) - H_(2n)) + (H_(2n) - H_n)/2. The new order has the value (3/2) S.
+  lean:
+    path: lean/Arche/Developments/TheHeadStart/Claim3.lean
+    declaration: Arche.Developments.TheHeadStart.Claim3.certificate
+    scope: All parts of the claim, for every n, with what the friend was given and gave back computed separately as in the
+      prose. Both orders have a value for the whole sequence of partial sums, not only for full rounds, and that of the
+      new order is 3/2 of the old one. The old value is more than 1/2, so the two values differ. That the new order has
+      the same terms is the claim m2.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m4
+  place: '''When no head start counts'''
+  claim: >
+    Let a_n be real with sum |a_n| finite and let sigma be a bijection of the positive integers. For eps > 0 let N be such
+    that the sum of |a_k| over k > N is less than eps. If M is such that 1..N are among sigma(1..M), then for all m >= M
+    and l >= N the difference of the sum of a_sigma(1..m) and a_1 + ... + a_l is less than eps in size. So both have the
+    same value.
+  lean:
+    path: lean/Arche/Developments/TheHeadStart/Claim4.lean
+    declaration: Arche.Developments.TheHeadStart.Claim4.certificate
+    scope: All parts of the claim, for every sequence of real numbers whose sizes have a finite sum and every bijection
+      of the positive integers. Such an N exists for every ε > 0; for every such N there is an M as described, and for every
+      such M the estimate holds for all m ≥ M and l ≥ N. That both sums have a value, and the same one, is derived from
+      the estimate.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m5
+  place: '''Any amount you like'''
+  claim: >
+    If the sum of the real a_n has a value and that of the |a_n| has none, then the sums of the positive terms and of the
+    sizes of the negative terms both pass every bound. The rule 'if the sum so far is at most 2, take the next positive
+    term of 1, 1/3, 1/5, ..., otherwise the next of -1/2, -1/4, ...' uses every term exactly once and leads to the value
+    2; it begins with exactly eight positive terms, then one negative one. A sum of real numbers that has a value has either
+    one value in all orders, or every real number as value of some order.
+  lean:
+    path: lean/Arche/Developments/TheHeadStart/Claim5.lean
+    declaration: Arche.Developments.TheHeadStart.Claim5.certificate
+    scope: All parts of the claim. The supplies and the choice between one value and every value are proved for every sequence
+      of real numbers. The rule is written as a condition on the order; exactly one order satisfies it, and it takes eight
+      positive terms, one negative one and then a positive one again. The steering argument is taken from the certificate
+      of ana.second-proofs.rearrangement.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m6
+  place: The margin note on the plane
+  claim: >
+    Let vectors of the plane be (x_n, 0) for the terms x_n of 1 - 1/2 + 1/3 - ... and (0, 1/2^n) for n >= 1, all in one
+    sequence that takes them alternately. Its sum has a value, and the set of the values of all its orders that have one
+    is the line of all (t, 1).
+  lean:
+    path: lean/Arche/Developments/TheHeadStart/Claim6.lean
+    declaration: Arche.Developments.TheHeadStart.Claim6.certificate
+    scope: All parts of the claim, for the sequence that begins with (1, 0), (0, 1/2), (-1/2, 0), (0, 1/4). That the values
+      of all orders fill the point, line or plane orthogonal to the directions of absolute convergence is taken from the
+      certificate of ana.second-proofs.levy-steinitz. The general sentence of the note (one point, one line or the whole
+      plane) is not part of it.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m7
+  place: '''Two sums multiplied'''
+  claim: >
+    With B_n = b_0 + ... + b_n: c_0 + ... + c_n = a_0 B_n + a_1 B_(n-1) + ... + a_n B_0, for c_n = a_0 b_n + ... + a_n b_0.
+    If the sum of |a_n| is finite and b has the value B, this tends to AB. For |q| < 1, 1 + 2q + 3q^2 + ... = 1/(1-q)^2.
+    For a_n = b_n = (-1)^n/sqrt(n+1), n >= 0, |c_n| >= 2(n+1)/(n+2) >= 1, so the c_n have no sum.
+  lean:
+    path: lean/Arche/Developments/TheHeadStart/Claim7.lean
+    declaration: Arche.Developments.TheHeadStart.Claim7.certificate
+    scope: All parts of the claim, for real and for complex numbers; the example with the roots is real. That the triangle
+      tends to AB is taken from the certificate of ana.series.cauchy-product. The formula for the powers of q is derived
+      from it, and the bound for the c_n from the mean of the two factors, as in the text.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m8
+  place: Exercise 'Another rhythm'
+  claim: >
+    For real b_1 >= b_2 >= ... -> 0 and real s_n with |s_1 + ... + s_n| <= M for all n: the formula of part 2, and s_1 b_1
+    + s_2 b_2 + ... has a value, while the sum of T_k (b_k - b_(k+1)) converges absolutely. The signs + + - - repeated have
+    bounded sums; + + - repeated have T_(3m) = m.
+  lean:
+    path: lean/Arche/Developments/TheHeadStart/Claim8.lean
+    declaration: Arche.Developments.TheHeadStart.Claim8.certificate
+    scope: All parts of the claim, by the argument of the text, for every sequence of real numbers s_n with bounded sums,
+      so not only for signs. The sums of + + - - are shown to be 1, 2, 1, 0 again and again, and those of + + - to be unbounded.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m9
+  place: Problem 'One forward, four back'
+  claim: >
+    Take the terms 1, 1/3, 1/5, ... and -1/2, -1/4, ... in rounds of p positive and then q negative ones, each kind in its
+    order, p, q >= 1. After n rounds the sum is H_(2pn) - H_(pn)/2 - H_(qn)/2. If p = 2^m q with an integer m (negative
+    ones allowed), the value is (1 + m/2) S, S being the value of 1 - 1/2 + 1/3 - ...; so 0 for p = 1, q = 4, 2S for p =
+    4, q = 1, S/2 for p = 1, q = 2.
+  lean:
+    path: lean/Arche/Developments/TheHeadStart/Claim9.lean
+    declaration: Arche.Developments.TheHeadStart.Claim9.certificate
+    scope: All parts of the claim, with S = ln 2, and also the value ln 2 + (1/2) ln(p/q) for all p and q. The sum after
+      n rounds and the values are taken from the certificate of x.ana.second-proofs.p-and-q-signs, which finds the limit
+      with the logarithm; the regrouping into brackets H_(2k) - H_k in the text is another way and is not followed, but
+      that these brackets go to S is proved.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m10
+  place: Problem 'Everybody may move a little'
+  claim: >
+    Let the sum of the real a_n have the value A, and let sigma be a bijection of the positive integers with |sigma(n) -
+    n| <= 100 for all n. Then the sum of a_sigma(n) has the value A. In the order of claim 2 the term -1/(2n) has the place
+    3n. If in 1 - 1/2 + 1/3 - ... each block of the terms from 2^k to 2^(k+1) - 1 is reversed, the value stays the same.
+  lean:
+    path: lean/Arche/Developments/TheHeadStart/Claim10.lean
+    declaration: Arche.Developments.TheHeadStart.Claim10.certificate
+    scope: All parts of the claim. The first is proved by counting the new and the missing terms, as in the text. That reversing
+      the blocks keeps the value is proved for every sum of real numbers that has a value, by comparing three partial sums,
+      and not by the alternating signs that the text uses.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer

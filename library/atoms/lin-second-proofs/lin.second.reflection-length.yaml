@@ -1,0 +1,29 @@
+id: lin.second.reflection-length
+kind: statement
+cluster: lin-second-proofs
+status: draft
+title: How many reflections an isometry needs
+gist: An isometry needs as many reflections as the dimension of the space of all differences Tv-v, and two more in
+  one exceptional case.
+body: |-
+  (Scherk) Let $q$ be a nondegenerate quadratic form on a space $V$ of finite dimension $n$ over a field $K$ with $1+1\ne0$. Let $T$ be an isometry of $V$, let $W=\{Tv-v:v\in V\}$ and $d=\dim W$.
+
+  (a) $T$ is not a product of fewer than $d$ reflections.
+
+  (b) If $W=0$, or if $q(w)\ne0$ for some $w\in W$, then $T$ is a product of $d$ reflections.
+
+  (c) If $W\ne0$ and $q$ is $0$ on all of $W$, then $d$ is even, $d+2\le n$, and $T$ is a product of $d+2$ reflections, but not of fewer.
+
+  The space $W$ is the orthogonal complement of the space of the vectors that $T$ fixes. So $d$ says in how many dimensions $T$ really moves something. If $K=\mathbb R$ and $q$ is positive definite, (c) never occurs. A rotation of space that is not the identity has $d=2$, and it is a product of two reflections.
+source:
+  path: docs/proposals/illuminating-proofs/records/2026-12-25-queue-one.md
+  original: true
+references: []
+requires:
+- atom: lin.second.reflections
+  capability: read
+  reason: What a reflection and an isometry of a quadratic space are.
+relations:
+- relation: generalises
+  target: lin.second.reflections
+  reason: It gives the exact number of reflections for each isometry, and this number is at most n.

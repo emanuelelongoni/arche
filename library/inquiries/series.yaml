@@ -1,0 +1,68 @@
+# What the reader works on alone at the end of the inquiry. The format is in README.md.
+- id: small-sets
+  title: Which sets of numbers are small?
+  question: |-
+    Take a set $A$ of positive whole numbers and add up the reciprocals of its elements. If the sum has a value, call the set *small*, otherwise *large*. All whole numbers together are large. The squares are small.
+
+    1. Collect examples on both sides. Try the powers of $2$, the multiples of $100$, the numbers without the digit $9$, the numbers without the digits $1$ to $8$, the products of two neighbouring numbers. Try a set of your own.
+    2. Which rules hold for the words? What about parts of a small set, two small sets together, infinitely many small sets together, two large sets and what they have in common? Can one divide all whole numbers into two large sets? Into infinitely many?
+    3. Let $A(N)$ be the number of elements of $A$ up to $N$. Must a small set have $\frac{A(N)}N \to 0$? Is this enough to be small? Try to say as exactly as you can how thin a set must be.
+    4. Move every element of $A$ by at most $10$. Does a small set stay small? What if the element number $n$ may move by as much as $n$?
+    5. Is there a smallest large set? Give the question a sense first.
+  good:
+    - "Every set on the list has a proof that it is small or large, and not only a sum calculated by a machine."
+    - "Every rule in the second part has a proof or an example against it."
+    - "In the third part there is a set that is thin and still large."
+    - "The question of the fifth part is made precise, and the answer fits the sense that was chosen."
+  note: |-
+    How many numbers with at most $k$ digits have no digit $9$? Blocks from one power of $10$ to the next help here, as blocks from one power of $2$ to the next helped before.
+
+    For the third part write the sum of the reciprocals up to $N$ with the numbers $A(1), A(2), \dots, A(N)$. The primes are a famous case. You may look up what is known about them.
+  why: |-
+    *A sum as a measure of size.* All infinite sets of whole numbers have equally many elements. The sum of the reciprocals still tells some of them apart.
+- id: harmless-orders
+  title: Which orders are harmless?
+  question: |-
+    If a series has a value, but the sizes of its terms have no finite sum, some new order changes the value. But not every new order is dangerous. If no term moves by more than $100$ places, the value stays the same.
+
+    Let a *shuffling* be a rule that puts the terms of *every* series into a new order in the same way: the term that comes at place $n$ is the old term number $\sigma(n)$, and every number is used once. Call it *harmless* if every series of real numbers that has a value keeps this value.
+
+    1. Find harmless shufflings in which some terms move very far. Find a simple one that is not harmless, and a series that shows it.
+    2. After $n$ steps of the new order one has added a certain set of old terms. Draw this set on the line of the numbers $1, 2, 3, \dots$ for your examples, for several $n$. What do the pictures of the harmless ones have in common?
+    3. State a condition on these pictures that is enough, and prove it. Then try to prove that it is necessary.
+    4. If two shufflings are harmless, is the one after the other harmless too? And the way back? Do the harmless shufflings form a group?
+    5. Is there a shuffling that never changes a value to *another* value, but may destroy it? Look for what else can happen.
+  good:
+    - "There is a harmless shuffling with terms that move farther and farther."
+    - "The condition speaks of the shuffling alone and not of a series."
+    - "The proof that it is enough uses that late blocks of a series with a value are small."
+    - "For the necessary direction a series is built from the shuffling, step by step, or it is said clearly where the attempt stops."
+    - "The question about the way back is answered with a proof or an example, or left open in plain words."
+  note: |-
+    Into how many separate blocks of neighbouring numbers does the set of the first $n$ new terms fall?
+
+    If a series has a value, the sum over a late block of neighbours is small, however long the block is. So a set made of a few late blocks is harmless. And one made of very many?
+  why: |-
+    *From the series to the rule.* In the reading the question was which series can bear every order. Turned round, it asks which orders every series can bear.
+- id: own-method
+  title: Make your own method
+  question: |-
+    You are asked for a method that gives a number to sequences without a limit. (For a series, take its partial sums.) You decide what the method is for.
+
+    1. Write down what you demand: about sums and multiples, about old limits, about taking away the first term, about sequences that are never negative. For each demand say what would be lost without it.
+    2. Invent a method, for example with weights. Test your demands on it. Test it on $1, 0, 1, 0, \dots$, on $1, 0, 0, 1, 0, 0, \dots$, on a sequence of blocks of zeros and ones, each block twice as long as the one before, and on $\sin 1, \sin 2, \sin 3, \dots$
+    3. Compare it with the averages. Is there a sequence that yours reaches and they do not, or the other way round? Do the two ever disagree?
+    4. Look at bounded sequences only. Can a method that respects sums and multiples, old limits, and the taking away of the first term also respect *products* of sequences term by term? Try $1, 0, 1, 0, \dots$
+    5. Is there a method that gives a number to *every* bounded sequence and meets your demands? What would it say about the sequence with the long blocks? Say what you can prove, what you can only wish for, and what kind of argument would be needed.
+  good:
+    - "Every demand has a reason, and an example of what goes wrong without it."
+    - "The method is defined so exactly that another person would get the same numbers."
+    - "It is proved that the method keeps old limits."
+    - "The fourth part has a short proof."
+    - "In the fifth part it is said what a number for every bounded sequence would mean, and where a choice is made that nobody can write down."
+  note: |-
+    For the fourth part let $x$ be the sequence $1, 0, 1, 0, \dots$ and $y$ the same without its first term. What are $x + y$ and $x \cdot y$?
+
+    For the fifth part you may look up *Banach limits* after you have thought about it.
+  why: |-
+    *Demands first.* Much of mathematics begins with a list of what one would like to have. Then one finds out whether it exists, and whether there is more than one.

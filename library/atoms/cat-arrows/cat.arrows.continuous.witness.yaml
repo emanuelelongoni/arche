@@ -2,14 +2,14 @@ id: cat.arrows.continuous.witness
 kind: witness
 cluster: cat-arrows
 status: draft
+title: Two topologies on two points
+gist: The identity function on two points is continuous from the discrete to the indiscrete topology, and not back.
 body: |-
-  **Keep the labels.** The label map from the discrete pair D to the
-  indiscrete pair I has exactly one preimage per point. The empty set
-  and all of I pull back to the empty set and all of D, both open.
+  Let $D$ be the set $\{0,1\}$ with all four subsets open, and let $I$ be the same set with only $\varnothing$ and $\{0,1\}$ open.
 
-  **Force the way back.** Restoring the starting points forces 0 to
-  return to 0 and 1 to 1. The inverse image of the open singleton {0}
-  in D contains 0 and misses 1. This is not open in I.
+  *There.* The function $D\to I$ with $0\mapsto0$ and $1\mapsto1$ is bijective. The inverse images of the two open sets of $I$ are $\varnothing$ and $\{0,1\}$. Both are open in $D$, so the function is continuous.
+
+  *Back.* An arrow $I\to D$ that undoes it must also send $0$ to $0$ and $1$ to $1$. The set $\{0\}$ is open in $D$. Its inverse image is the subset $\{0\}$ of $I$, which is not open. So the way back is not continuous.
 source:
   path: library/sources/S.p029-032.arrows.json
   part: continuous.witness

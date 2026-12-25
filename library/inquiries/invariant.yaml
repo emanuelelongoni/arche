@@ -1,0 +1,37 @@
+# What the reader works on alone at the end of the inquiry. The format is in README.md.
+- id: until-it-repeats
+  title: Until it repeats
+  question: |-
+    Take a matrix $A$ of size two with whole numbers, and calculate its powers modulo a prime $p$. If $\det A$ is not divisible by $p$, one comes back to the identity after some time. How long does it take?
+
+    1. Begin with $A = \begin{pmatrix} 0 & 1 \\ 1 & 1 \end{pmatrix}$, and find the smallest $m \ge 1$ with $A^m = I$ modulo $2, 3, 5, 7, 11$ and some more primes. A computer helps. What does this say about the remainders of the Fibonacci numbers $0, 1, 1, 2, 3, 5, \dots$ modulo these primes?
+    2. Why does one always come back, for every $A$ whose determinant is not divisible by $p$?
+    3. Take other matrices too. The characteristic polynomial modulo $p$ may have two different roots, one double root, or none. Sort your examples in this way. In each of the three cases look for a number, made from $p$ alone, that $m$ always divides.
+    4. Prove your guess for two different roots and for a double root. For no root, look at the matrices $xI + yA$ with $x, y$ modulo $p$, not both $0$. How many are there, and which of them can be inverted? What does multiplication by $A$ do to them?
+    5. Which divisors of your three numbers occur as the smallest $m$? Try small primes. What happens for matrices of size three?
+  good:
+    - "The three cases are kept apart, and for each it is said what is proved and what was only calculated."
+    - "The double root is treated without assuming a basis of eigenvectors."
+    - "There is an example of a matrix for which $m$ is much smaller than the bound."
+  note: |-
+    Three checks for the matrix of part 1: the smallest $m$ is $20$ modulo $5$, $16$ modulo $7$ and $10$ modulo $11$.
+  why: |-
+    *The polynomial knows how long.* A question about time is answered by a question about roots. The same three cases, two roots, one or none, sort the matrices of size two in many other places too.
+- id: beads-on-a-string
+  title: Beads on a string
+  question: |-
+    A string is stretched between two walls, and $n$ equal beads sit on it at equal distances. If bead number $j$ is moved to the side by $x_j$, its neighbours pull it with a force proportional to $x_{j-1} - 2x_j + x_{j+1}$, where $x_0 = x_{n+1} = 0$ are the walls. (This is a good description for small movements.) In a *pure swing* not all $x_j$ are $0$, and the force on each bead is the same multiple of its $x_j$. Then all beads move with the same rhythm. If the force is $-c\,x_j$, the number of swings in a second is proportional to $\sqrt c$.
+
+    1. Write the pure swings as eigenvectors of a matrix. Find them for $n = 1, 2, 3$, and draw them.
+    2. In a pure swing $x_{j-1} + x_{j+1} = \mu x_j$ for one number $\mu$. Begin with $x_0 = 0$ and $x_1 = 1$, and find a formula for the list. For which $\mu$ is $x_{n+1} = 0$? (For which functions $f$ is $f(a - b) + f(a + b)$ a multiple of $f(a)$, with a factor that depends only on $b$?)
+    3. Show that you have found all pure swings. How many are there, up to multiples? Why is every position of the beads a sum of them?
+    4. Let $n \ge 3$. Take the walls away, and make the first and the last bead neighbours, so that the beads form a circle. Which pure swings are there now? Is there a position that feels no force at all?
+    5. Let $n$ become very large. Compare your drawings with a string without beads. Which numbers appear in the rhythms of the lowest swings, if one compares them with the lowest one?
+  good:
+    - "The swings for $n = 3$ are found by hand and drawn."
+    - "The argument that there are no others counts eigenvalues, or uses the list from part 2."
+    - "In part 5 it is said what is a proof and what is a comparison of pictures."
+  note: |-
+    Two checks. The matrix of the forces has $-2$ on the diagonal, and its eigenvalues are $\mu - 2$. For the matrix with $1$ beside the diagonal and $0$ elsewhere the eigenvalues are $\pm1$ for $n = 2$, and $0$ and $\pm\sqrt2$ for $n = 3$.
+  why: |-
+    *A basis that one can hear.* The eigenvectors of a very simple matrix are shapes that one can draw. With more and more beads they become the tones of a string, and linear algebra leads into analysis.

@@ -1,0 +1,102 @@
+# The mathematics that the reading states in its own prose and that no atom holds, with its certificates (R16).
+- id: m1
+  place: '"Three books" with its margin notes'
+  claim: >-
+    Sets of fractions as in the second book (not empty, not everything, with each member all smaller ones, no largest member): for a nonempty family of them with
+    an upper bound (by inclusion) the union is again such a set, and it is the least upper bound. For every n there are decimals x, x' that agree in the first n places,
+    and y (0.666...), such that x + y < 1 and x' + y >= 1 with x, x' between 0 and 1 (so finitely many places do not decide the first digit of a sum).
+  lean:
+    path: lean/Arche/Developments/ThreeBooks/Claim1.lean
+    declaration: Arche.Developments.ThreeBooks.Claim1.certificate
+    scope: 'All parts of the claim. The sets of fractions are compared by inclusion, and the upper bound is again such a set. Also proved: the set of the page for
+      the square root of 2 is such a set and consists of all fractions below it. The decimals are endless rows of digits: d and d'' begin with n digits 3, then comes
+      2 or 4, then zeros; the sums with 0.666... are at least 0.9 (for n at least 1) and below 1, and at least 1 and below 1.1.'
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m2
+  place: '"One line"'
+  claim: >-
+    In an ordered field in which every nonempty bounded set has a least upper bound: Archimedean, 1/n < eps, and unique square roots of all a >= 0 (reuse the certificates
+    of ana.line.archimedean and ana.line.square-root).
+  lean:
+    path: lean/Arche/Developments/ThreeBooks/Claim2.lean
+    declaration: Arche.Developments.ThreeBooks.Claim2.certificate
+    scope: All parts of the claim, for every ordered field in which every nonempty set with an upper bound has a least upper bound, by the arguments of the page.
+      The certificates of ana.line.archimedean and ana.line.square-root speak only of Mathlib's real numbers, so the proofs are given anew here.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m3
+  place: '"The dictionary" and "Nobody mentioned the order"'
+  claim: >-
+    For complete ordered fields K and L: r < x iff r < phi(x) for the supremum phi(x) in L of the rationals below x; phi is a bijection and respects order, sums and
+    products; every bijection that respects sums and products equals phi. A rational r is less than x + y iff r = s + t with rationals s < x and t < y. In a complete
+    ordered field x > 0 iff x = z^2 with z not 0. (Reuse ana.line.unique where possible.)
+  lean:
+    path: lean/Arche/Developments/ThreeBooks/Claim3.lean
+    declaration: Arche.Developments.ThreeBooks.Claim3.certificate
+    scope: 'All parts of the claim, for any two complete ordered fields. The supremum is shown to exist, and the statements hold for every map whose values are these
+      suprema. That a bijection respecting sums and products exists, is unique and keeps the order is taken from the certificate of ana.line.unique. Also proved:
+      there is a fraction between two elements, an element is known by the fractions below it, and the decomposition of positive fractions below a product.'
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m4
+  place: '"Can two numbers change places?"'
+  claim: >-
+    The numbers a + b sqrt 2 with rational a, b form a field; a + b sqrt 2 -> a - b sqrt 2 is well defined on them, a bijection, respects sums and products and exchanges
+    sqrt 2 and -sqrt 2; x < y iff tau x < tau y in the usual order defines a second order that satisfies the laws of an ordered field, in which sqrt 2 is negative.
+    In the real numbers sqrt 2 is a square and -sqrt 2 is not; the only bijection of the real numbers with itself that respects sums and products is the identity.
+  lean:
+    path: lean/Arche/Developments/ThreeBooks/Claim4.lean
+    declaration: Arche.Developments.ThreeBooks.Claim4.certificate
+    scope: 'All parts of the claim. The field is a subfield of Mathlib''s real numbers. That the exchange is well defined is stated as: exactly one map has the rule
+      a + b sqrt 2 -> a - b sqrt 2. The laws of an ordered field are stated for a relation as on the page, with the addition that no element is smaller than itself.'
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m5
+  place: '"Nothing moves"'
+  claim: >-
+    Every map f from the real numbers to themselves with f(1) = 1 that respects sums and products (not assumed bijective) is the identity.
+  lean:
+    path: lean/Arche/Developments/ThreeBooks/Claim5.lean
+    declaration: Arche.Developments.ThreeBooks.Claim5.certificate
+    scope: The whole claim, by the three steps of the solution, for Mathlib's real numbers. It is not assumed that the map is a bijection or keeps the order.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m6
+  place: The problem "How many ways to compare?"
+  claim: >-
+    In every ordered field nonzero squares are positive. Any order on the rational numbers that makes them an ordered field is the usual one. On the field of the
+    a + b sqrt 2 there are exactly two such orders (for every such order: either it is the usual one or the one by tau; and they are different). The complex numbers
+    have no such order.
+  lean:
+    path: lean/Arche/Developments/ThreeBooks/Claim6.lean
+    declaration: Arche.Developments.ThreeBooks.Claim6.certificate
+    scope: All parts of the claim. An order is any relation on the field that satisfies the laws listed on the page, with the addition that no element is smaller
+      than itself. On the rational numbers and on the field of the a + b sqrt 2 it is also shown that the orders named satisfy the laws, and that the set of orders
+      on the second field has exactly two elements.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer

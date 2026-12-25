@@ -1,0 +1,96 @@
+# The mathematics that the reading states in its own prose and that no atom holds, with its certificates (R16).
+- id: m1
+  place: The opening and the guess
+  claim: 'On C^2 with <v,w> = v1 conj(w1) + v2 conj(w2): the matrix J with the rows (0,-1), (1,0) sends (1,i) to -i(1,i) and (1,-i) to i(1,-i), and these
+    two vectors are perpendicular. The matrix with the rows (1,2), (-2,1) has the eigenvectors (1,i) and (1,-i), and the one with the rows (1,i), (i,1)
+    has the eigenvectors (1,1) and (1,-1). The one with the rows (1,2), (0,3) has the eigenvectors (1,0) and (1,1), every eigenvector is a multiple of one
+    of them, and it has no two perpendicular eigenvectors.'
+  lean:
+    path: lean/Arche/Developments/RowAndColumn/Claim1.lean
+    declaration: Arche.Developments.RowAndColumn.Claim1.certificate
+    scope: 'All parts of the claim, for the inner product v1 conj(w1) + v2 conj(w2) written out. Also proved: the eigenvalues of the three matrices of the
+      guess, and that (1,1) and (1,-1) are perpendicular.'
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m2
+  place: '"A row as long as its column", the operator S'
+  claim: Let S be a self-adjoint operator on an inner product space over R or C (of any dimension) with <Sv,v> = 0 for all v. Then S = 0. The quarter turn
+    of R^2 satisfies <Tv,v> = 0 for all v and is not 0.
+  lean:
+    path: lean/Arche/Developments/RowAndColumn/Claim2.lean
+    declaration: Arche.Developments.RowAndColumn.Claim2.certificate
+    scope: All parts of the claim, for real and complex inner product spaces of any dimension. Self-adjoint means <Sv,w> = <v,Sw> for all v and w.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m3
+  place: '"Nothing is left beside the diagonal", the remark on real numbers and numbers of length 1'
+  claim: Let T be a normal operator on a complex inner product space of finite dimension. T is self-adjoint exactly if all its eigenvalues are real, and
+    T*T = 1 exactly if all its eigenvalues have the absolute value 1.
+  lean:
+    path: lean/Arche/Developments/RowAndColumn/Claim3.lean
+    declaration: Arche.Developments.RowAndColumn.Claim3.certificate
+    scope: All parts of the claim, for every complex inner product space of finite dimension, the space {0} included. An eigenvalue counts as real if its
+      imaginary part is 0.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m4
+  place: '"Several at once"'
+  claim: Let T be a normal operator on a complex inner product space of finite dimension. There is a complex polynomial p with T* = p(T). Every operator
+    S with ST = TS satisfies ST* = T*S and TS* = S*T.
+  lean:
+    path: lean/Arche/Developments/RowAndColumn/Claim4.lean
+    declaration: Arche.Developments.RowAndColumn.Claim4.certificate
+    scope: All parts of the claim, for every complex inner product space of finite dimension, the space {0} included. S is any operator that commutes with
+      T; it need not be normal.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m5
+  place: The problem "Numbers in a ring"
+  claim: Let n be at least 3, S the operator on C^n with (Sx)_j = x_(j+1), indices modulo n, and M = (S + S*)/2, so that (Mx)_j is the average of x_(j-1)
+    and x_(j+1). Then S*S = SS* = 1. The vectors v_k with (v_k)_j = w^(jk), w = exp(2 pi i/n), k = 0,...,n-1, are perpendicular to each other, S v_k = w^k
+    v_k and M v_k = cos(2 pi k/n) v_k. If n is odd, M^m x tends for every x to the constant list with the average of x. If n is even, M^(2m) x tends to
+    the list whose entry at the place j is the average of the x_i over all i with the same parity as j, and M^(2m+1) x to the same with the other parity.
+  lean:
+    path: lean/Arche/Developments/RowAndColumn/Claim5.lean
+    declaration: Arche.Developments.RowAndColumn.Claim5.certificate
+    scope: All parts of the claim, for every n of at least 1, so also for n of at least 3. The places are the remainders modulo n, and even and odd refer
+      to their numbers 0, ..., n - 1. The powers of M tend to their limits in the usual distance on C^n.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m6
+  place: The problem "A space and the one perpendicular to it"
+  claim: An operator T on a complex inner product space of finite dimension is normal if and only if T maps U-perp into itself for every subspace U that
+    T maps into itself. On the space of lists indexed by all integers with finitely many entries other than 0 the push T by one place to the right has the
+    push to the left as adjoint, both products are 1, T maps the space U of the lists with x_i = 0 for i < 0 into itself, and it does not map U-perp into
+    itself.
+  lean:
+    path: lean/Arche/Developments/RowAndColumn/Claim6.lean
+    declaration: Arche.Developments.RowAndColumn.Claim6.certificate
+    scope: 'All parts of the claim. On the lists the inner product is the sum of x_i conj(y_i) over the places with x_i other than 0; that it satisfies
+      the laws of an inner product is not proved separately. Also proved: U-perp consists of the lists with x_i = 0 for all i of at least 0.'
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer

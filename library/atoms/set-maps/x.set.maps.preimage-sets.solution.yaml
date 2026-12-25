@@ -1,0 +1,57 @@
+id: x.set.maps.preimage-sets.solution
+kind: solution
+cluster: set-maps
+status: draft
+title: Whole fibres or nothing
+gist: A preimage contains each fibre completely or not at all, so it is given by a set of values.
+body: |-
+  *The answer*
+
+  (b) There are $2^k$.
+
+  *The argument*
+
+  *Step 1.* A subset $A$ is a preimage if and only if $f^{-1}(f(A))=A$. If the equation holds, then $A$ is the preimage of $f(A)$. Conversely, let $A=f^{-1}(B)$. The inclusion $A\subseteq f^{-1}(f(A))$ holds for every subset. Let $x\in f^{-1}(f(A))$. Then $f(x)=f(a)$ for some $a\in A$. Since $f(a)\in B$, also $f(x)\in B$, and so $x\in A$.
+
+  *Step 2.* Exactly $2^k$ subsets of $X$ are preimages. By Step 1 the map $C\mapsto f^{-1}(C)$ from the subsets of $f(X)$ to the preimages is surjective, since $A=f^{-1}(f(A))$ for a preimage $A$. It is injective, because $f(f^{-1}(C))=C$ for $C\subseteq f(X)$. The set $f(X)$ has $k$ elements and therefore $2^k$ subsets.
+
+  *Step 3.* Every subset of $X$ is a preimage if and only if $f$ is injective. By Step 1 every subset is a preimage exactly if $f^{-1}(f(A))=A$ for every $A\subseteq X$. By [[set.maps.there-and-back]] this holds exactly if $f$ is injective. $\blacksquare$
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+solves: x.set.maps.preimage-sets
+requires:
+- atom: set.maps.there-and-back
+  capability: apply
+  reason: Statement (b) gives both the inclusion and the case of equality for all subsets.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: A subset $A$ is a preimage if and only if $f^{-1}(f(A))=A$.
+  title: Preimages are the unchanged sets
+- id: s2
+  output: Exactly $2^k$ subsets of $X$ are preimages.
+  title: Counting
+- id: s3
+  output: Every subset of $X$ is a preimage if and only if $f$ is injective.
+  title: All subsets
+hypotheses:
+- hypothesis: $f:X\to Y$ is a map
+  used_in:
+  - s1
+  - s2
+  - s3
+- hypothesis: $X$ is finite
+  used_in:
+  - s2
+lean:
+  path: lean/Arche/Lessons/First/W1Maps/ProblemsMore.lean
+  declaration: Arche.Lessons.First.W1Maps.ProblemsMore.preimage_sets_solution
+  scope: 'Parts (a), (b) and (c) for a map between arbitrary sets, with X finite in (b): if f(X) has k elements,
+    the set of preimages has exactly 2^k elements. As in the prose, the subsets of f(X) correspond to the preimages
+    by a bijection, and (c) uses the certified part (b) of set.maps.there-and-back. Nothing is left out.'

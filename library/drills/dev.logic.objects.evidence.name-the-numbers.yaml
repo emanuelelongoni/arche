@@ -1,0 +1,196 @@
+owner: dev.logic.objects.evidence.name-the-numbers
+piles:
+- name: terms
+  title: Proofs one can hold
+  show: 3
+  place: after "had told it which"
+  note: '*Follow the types.* Give each variable its type, and look what each part of the term returns. The term does not
+    know what the types stand for, and you need not know it either.'
+  items:
+  - id: dev.logic.objects.evidence.name-the-numbers/which-type
+    marks: {purpose: read-term, capability: recognise, about: [logic.typed.types, logic.typed.proofs], needs: [], world: terms,
+      load: 2, belief: The first member always goes first.}
+    form: choice
+    question: $\lambda x. \, t$ is the function that sends $x$ to $t$, and $\pi_1$, $\pi_2$ give the first and the second
+      member of a pair. Here $A \to B \to C$ means $A \to (B \to C)$. And $f \, a \, b$ means $(f \, a) \, b$. Which of
+      these types does the term $\lambda f. \, \lambda p. \, f \, (\pi_2 p) \, (\pi_1 p)$ have, whatever types $A$, $B$,
+      $C$ are?
+    options:
+    - $(A \to B \to C) \to (A \times B \to C)$
+    - $(A \to B \to C) \to (B \times A \to C)$
+    - $(A \times B \to C) \to (A \to B \to C)$
+    - $(A \to B \to C) \to (C \to B \times A)$
+    notes:
+    - Which member of $p$ is given to $f$ first?
+    - ''
+    - Is $f$ applied to a pair?
+    - What does the inner function take, and what does it return?
+    answer: 1
+    explanation: 'Let $f : A \to B \to C$. It is applied first to $\pi_2 p$, so this must be in $A$, and then to $\pi_1
+      p$, which must be in $B$. So $p : B \times A$, and the result is in $C$. As a sentence: if $A$ gives that $B$ gives
+      $C$, then "$B$ and $A$" gives $C$.'
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/NameTheNumbers.lean
+      declaration: Arche.Drills.Items.NameTheNumbers.which_type
+      scope: 'For all types A, B, C made by the rules of the table: the term has the type of the second option, and every
+        type it has is of this form. It has the type of the first option exactly if A and B are the same type, that of the
+        third never, and that of the fourth exactly if C is B × A; so none of these is a type of the term for all A, B,
+        C. The reading as a sentence is left to judgement.'
+  - id: dev.logic.objects.evidence.name-the-numbers/compute
+    marks: {purpose: compute, capability: apply, about: [logic.typed.types], needs: [], world: terms with numbers, load: 1,
+      belief: case takes the first branch.}
+    form: numbers
+    question: $\lambda x. \, t$ is the function that sends $x$ to $t$, and $\pi_1$, $\pi_2$ give the first and the second
+      member of a pair. For $a$ in $A$ and $b$ in $B$, $\operatorname{inl} a$ and $\operatorname{inr} b$ are the elements
+      of $A + B$ that come from the left and from the right. And $\operatorname{case}(c, \, x. t, \, y. u)$ is $t$ with
+      $x = a$ if $c$ is $\operatorname{inl} a$, and $u$ with $y = b$ if $c$ is $\operatorname{inr} b$. All numbers here
+      are natural numbers. Compute.
+    rows:
+    - $\operatorname{case}(\operatorname{inr} 3, \; x. \, x + 1, \; y. \, 2 y)$
+    - $\pi_1 \bigl( (\lambda x. \, (x, x + 1)) \, 4 \bigr)$
+    - $(\lambda f. \, f (f \, 2)) \, (\lambda x. \, x \cdot x)$
+    answer:
+    - 6
+    - 4
+    - 16
+    explanation: 'The $3$ comes from the right, so the second branch is taken, with $y = 3$. The function in the second
+      line makes $(4, 5)$. In the third line $f$ is squaring, and it is applied twice: $2$, $4$, $16$.'
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/NameTheNumbers.lean
+      declaration: Arche.Drills.Items.NameTheNumbers.compute
+      scope: The three values 6, 4 and 16, the two rules for case for all types, and the steps of the explanation.
+  - id: dev.logic.objects.evidence.name-the-numbers/refute-both
+    marks: {purpose: refute, capability: explain, about: [logic.typed.types, logic.typed.proofs], needs: [], world: refutations,
+      load: 2, belief: Not known to be true means refuted.}
+    form: choice
+    many: true
+    question: A proof of "not $A$" is a function that makes an element of the empty type from every proof of $A$. A proof
+      of "$A$ and $B$" is a pair of proofs. Somebody wants to refute "$A$ and $B$" in this sense. What is enough?
+    options:
+    - A proof of "not $A$".
+    - A proof of "not $B$".
+    - That nobody has a proof of $A$ so far.
+    - A function that makes a proof of "not $B$" from each proof of $A$.
+    notes:
+    - ''
+    - ''
+    - Can one make a function from this?
+    - ''
+    answer:
+    - 0
+    - 1
+    - 3
+    explanation: 'From $n : \neg A$ one makes $\lambda p. \, n(\pi_1 p)$, and in the same way from a refutation of $B$.
+      Who has a function from $A$ to $\neg B$ applies it to the first member and the result to the second. This is even
+      the same as refuting the pair. But that a proof of $A$ is not known refutes nothing.'
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/NameTheNumbers.lean
+      declaration: Arche.Drills.Items.NameTheNumbers.refute_both
+      scope: 'For all types A and B the functions for the first, second and fourth options are written down, without any
+        axiom, and also as terms with their types; a function from A to not B is the same as a refutation of the pair. For
+        the third option: for a basic type P and every B that has a proof there is no proof of P without assumptions, and
+        none of not (P and B) either. That ''nobody has a proof so far'' means ''there is no term without assumptions''
+        is a reading of the words, left to judgement.'
+- name: values
+  title: More values than two
+  show: 3
+  place: after "true for both truth values"
+  note: '*Compute from the inside to the outside.* First the value of what is negated, then the rest. One algebra with a
+    value below $1$ shows that there is no proof without the excluded middle. That the value is $1$ in one algebra shows
+    nothing yet.'
+  items:
+  - id: dev.logic.objects.evidence.name-the-numbers/three-values
+    marks: {purpose: three-values, capability: apply, about: [logic.typed.heyting, logic.typed.heyting-complete], needs: [],
+      world: three values, load: 2, belief: What has the value 1 with three values has a proof.}
+    form: choice
+    many: true
+    question: Take the values $0 < \frac{1}{2} < 1$. Let $a \lor b$ be the larger of the two, let $a \to b$ be $1$ if $a
+      \le b$ and $b$ otherwise, and let $\neg a$ be $a \to 0$. Which formulas have the value $1$ for each of the three values
+      of $p$?
+    options:
+    - $p \lor \neg p$
+    - $p \to \neg\neg p$
+    - $\neg p \lor \neg\neg p$
+    - $\neg\neg p \to p$
+    - $\neg\neg(p \lor \neg p)$
+    notes:
+    - Try $p = \frac{1}{2}$.
+    - ''
+    - ''
+    - What is $1 \to \frac{1}{2}$?
+    - ''
+    answer:
+    - 1
+    - 2
+    - 4
+    explanation: 'Only $p = \frac{1}{2}$ is of interest. There $\neg p = 0$ and $\neg\neg p = 1$. So the five values are
+      $\frac{1}{2}$, $1$, $1$, $\frac{1}{2}$ and $1$. The third formula has the value $1$ here, and still it has no proof
+      without the excluded middle: with open sets of the line as values it fails.'
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/NameTheNumbers.lean
+      declaration: Arche.Drills.Items.NameTheNumbers.three_values
+      scope: 'Exactly the second, third and fifth formulas have the value 1 for all three values of p; for 0 and 1 all five
+        have it, and for 1/2 the values are those of the explanation. The third formula has no intuitionistic proof, and
+        its value is not 1 for the open set of all x > 0. Also proved: of the five formulas exactly the second and the fifth
+        have an intuitionistic proof.'
+  - id: dev.logic.objects.evidence.name-the-numbers/not-of-an-interval
+    marks: {purpose: open-negation, capability: apply, about: [logic.typed.heyting], needs: [], world: open sets of the
+        line, load: 1, belief: Not U is everything outside U.}
+    form: choice
+    question: A set of points of the line is *open* if with each of its points it contains a small interval around it. For
+      an open set $U$ let $\neg U$ be the largest open set that does not meet $U$. Let $U$ be the set of all $x$ with $0
+      < x < 1$. What are $\neg U$ and $U \cup \neg U$?
+    options:
+    - $\neg U$ is everything outside $U$, and the union is the whole line.
+    - $\neg U$ is empty, and the union is $U$.
+    - $\neg U$ is all $x < 0$ and all $x > 1$, and the union is the line without $0$ and $1$.
+    - $\neg U$ is all $x > 1$, and the union is all $x > 0$ without $1$.
+    notes:
+    - Is this set open at $0$?
+    - Is there a nonempty open set that misses $U$?
+    - ''
+    - Is there a larger one?
+    answer: 2
+    explanation: The points $x < 0$ and $x > 1$ have small intervals around them that miss $U$. The points $0$ and $1$ do
+      not lie in $U$, but every interval around them meets $U$. So they belong neither to $U$ nor to $\neg U$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/NameTheNumbers.lean
+      declaration: Arche.Drills.Items.NameTheNumbers.not_of_an_interval
+      scope: The largest open set that does not meet U exists and is all x < 0 and all x > 1, and the union is the line
+        without 0 and 1. In each other option both the set and the union are wrong. The claims of the notes and of the explanation
+        about intervals around 0, around 1 and around the other points are proved too.
+  - id: dev.logic.objects.evidence.name-the-numbers/what-is-known
+    marks: {purpose: what-it-gives, capability: explain, about: [logic.typed.proofs, logic.typed.heyting-complete], needs: [],
+      world: prime numbers, load: 2, belief: A proof of an alternative always tells the side.}
+    form: choice
+    question: There are infinitely many prime numbers, and every prime number except $2$ leaves the remainder $1$ or $3$
+      on division by $4$. "So there are infinitely many with the remainder $1$, or infinitely many with the remainder $3$."
+      What does this argument alone give?
+    options:
+    - That both kinds are infinite.
+    - That not both kinds are finite, without saying which is infinite.
+    - Nothing, since one must first know which kind is infinite.
+    - That the kind with the remainder $3$ is infinite, since $3$ is the first odd prime.
+    notes:
+    - Does the argument exclude that one kind is finite?
+    - ''
+    - What would follow if both kinds were finite?
+    - Is one prime number enough?
+    answer: 1
+    explanation: If both kinds were finite in number, there would be only finitely many primes. So they are not both finite.
+      The argument does not contain anything that would tell which kind is infinite. In fact both are, but that needs other
+      proofs.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/NameTheNumbers.lean
+      declaration: Arche.Drills.Items.NameTheNumbers.what_is_known
+      scope: 'The prime numbers satisfy the premises, and for all sets of numbers that satisfy them not both kinds are finite;
+        this argument uses no axiom, so not the excluded middle. Two other sets that satisfy the premises and contain 2
+        and 3 have only one infinite kind, once the remainder 1 and once the remainder 3, so the premises do not tell which.
+        Also proved: ''not p or not q'' has no intuitionistic proof from ''not both p and q'', and both kinds of prime numbers
+        are infinite. That ''this argument alone'' means what follows from the two premises is left to judgement.'

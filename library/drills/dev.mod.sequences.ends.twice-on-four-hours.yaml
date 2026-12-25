@@ -1,0 +1,178 @@
+owner: dev.mod.sequences.ends.twice-on-four-hours
+piles:
+- name: middle
+  title: Arrives and dies
+  show: 2
+  place: after the comparison with the guess
+  note: '*Two lists.* Write down what arrives, and what dies in the next step. If one list lies in the other and is shorter,
+    only half of exactness is true.'
+  items:
+  - id: dev.mod.sequences.ends.twice-on-four-hours/count-both
+    marks: {purpose: test-exactness, capability: apply, about: [mod.sequences.eg-multiplication], needs: [], world: remainders,
+      load: 1, belief: As many hours arrive as the number a says.}
+    form: numbers
+    question: On the clock $\mathbb{Z}/18$ with $18$ hours an arrow multiplies each hour by $a$. An hour *arrives* if it
+      is a value of this map. An hour *dies* if the map sends it to $0$.
+    rows:
+    - '$a = 4$: how many hours arrive?'
+    - '$a = 9$: how many hours die?'
+    - '$a = 6$: how many hours arrive?'
+    - '$a = 6$: how many hours die?'
+    answer:
+    - 9
+    - 9
+    - 3
+    - 6
+    explanation: The multiples of $4$ are $0, 4, 8, \dots, 16, 2, 6, \dots$, all nine even hours. $9x$ is a multiple of
+      $18$ exactly when $x$ is even. The multiples of $6$ are $0, 6, 12$. And $6x$ is a multiple of $18$ exactly when $3$
+      divides $x$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/TwiceOnFourHours.lean
+      declaration: Arche.Drills.Items.TwiceOnFourHours.count_both
+      scope: 'The numbers 9, 9, 3 and 6. Also proved: which hours arrive under 4 and under 6, that 9x is a multiple of 18
+        exactly when x is even, and that 6x is one exactly when 3 divides x.'
+  - id: dev.mod.sequences.ends.twice-on-four-hours/which-pairs-are-exact
+    marks: {purpose: test-exactness, capability: apply, about: [mod.exact.sequence], needs: [], world: remainders, load: 1,
+      belief: It is enough that the composite is zero.}
+    form: choice
+    many: true
+    question: On the clock $\mathbb{Z}/n$ with $n$ hours a first arrow multiplies by $a$ and a second one by $b$. In which
+      cases does the second arrow send exactly those hours to $0$ that are values of the first?
+    options:
+    - $n = 9$, $a = 3$, $b = 3$
+    - $n = 12$, $a = 2$, $b = 3$
+    - $n = 10$, $a = 2$, $b = 5$
+    - $n = 10$, $a = 4$, $b = 5$
+    - $n = 12$, $a = 6$, $b = 6$
+    notes:
+    - ''
+    - What becomes of the hour $2$?
+    - ''
+    - ''
+    - What becomes of the hour $2$?
+    answer:
+    - 0
+    - 2
+    - 3
+    explanation: For $n = 9$ the hours $0, 3, 6$ arrive and die. For $n = 10$ and $a = 2$ or $a = 4$ the even hours arrive,
+      and multiplication by $5$ kills exactly these. For $n = 12$ with $2$ and $3$ the hour $2$ arrives, and $3 \cdot 2
+      = 6$ is not $0$. With $6$ and $6$ only $0$ and $6$ arrive, but all even hours die.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/TwiceOnFourHours.lean
+      declaration: Arche.Drills.Items.TwiceOnFourHours.which_pairs_are_exact
+      scope: The first, third and fourth pairs have the property and the other two do not. For 2 and 3 on twelve hours the
+        hour 2 arrives and goes to 6; for 6 and 6 it goes to 0 and does not arrive. The sets of hours named in the explanation
+        are proved too.
+- name: ends
+  title: Zeros at the ends
+  show: 2
+  place: after the sequence of the derivative
+  note: '*Read it place by place.* At each place ask what arrives there and what dies in the next step. From $0$ only $0$
+    arrives, and before $0$ everything dies.'
+  items:
+  - id: dev.mod.sequences.ends.twice-on-four-hours/what-the-zeros-say
+    marks: {purpose: read-the-ends, capability: apply, about: [mod.sequences.ends], needs: [], world: any, load: 1, belief: In
+        an exact sequence all maps are injective.}
+    form: choice
+    many: true
+    question: Let $0 \to A \xrightarrow{f} B \xrightarrow{g} C \to 0$ be linear maps such that at $A$, at $B$ and at $C$
+      what arrives is exactly what the next map sends to $0$. What is always true?
+    options:
+    - $f$ is injective
+    - $g(f(a)) = 0$ for all $a$ in $A$
+    - $g$ is injective
+    - $f$ is surjective
+    - if $C = 0$, then $f$ is bijective
+    - if $A = 0$, then $g$ is bijective
+    notes:
+    - ''
+    - ''
+    - Take $\mathbb{Z} \xrightarrow{2} \mathbb{Z} \to \mathbb{Z}/2$.
+    - Take $\mathbb{Z} \xrightarrow{2} \mathbb{Z} \to \mathbb{Z}/2$.
+    - ''
+    - ''
+    answer:
+    - 0
+    - 1
+    - 4
+    - 5
+    explanation: $f$ is injective and $g$ is surjective, and everything in $f(A)$ is sent to $0$. If $C = 0$, then $g$ kills
+      all of $B$, so $f$ is surjective too. If $A = 0$, then $g$ kills only $0$. In $0 \to \mathbb{Z} \xrightarrow{2} \mathbb{Z}
+      \to \mathbb{Z}/2 \to 0$ the map $g$ is not injective and $f$ is not surjective.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/TwiceOnFourHours.lean
+      declaration: Arche.Drills.Items.TwiceOnFourHours.what_the_zeros_say
+      scope: For left modules over any ring the first, second, fifth and sixth options always hold, and g is surjective.
+        The third and the fourth fail for doubling on the whole numbers followed by the remainder modulo 2, a sequence that
+        is proved to be exact.
+  - id: dev.mod.sequences.ends.twice-on-four-hours/kernel-and-cokernel
+    marks: {purpose: read-the-ends, capability: apply, about: [mod.sequences.ends], needs: [], world: remainders, load: 2,
+      belief: The cokernel consists of the elements that do not arrive.}
+    form: numbers
+    question: 'For a linear map $f : A \to B$ the kernel consists of all $a$ with $f(a) = 0$, and the cokernel is $B / f(A)$.
+      How many elements has it?'
+    rows:
+    - the kernel of $\mathbb{Z}/20 \to \mathbb{Z}/20$, $x \mapsto 8x$
+    - the kernel of $\mathbb{Z}/4 \to \mathbb{Z}/6$, $1 \mapsto 3$
+    - the cokernel of $\mathbb{Z}/4 \to \mathbb{Z}/6$, $1 \mapsto 3$
+    answer:
+    - 4
+    - 2
+    - 3
+    explanation: '$8x$ is a multiple of $20$ exactly when $5$ divides $x$, so $0, 5, 10, 15$ die. In the second map $a$
+      goes to $3a$, which is $0$ in $\mathbb{Z}/6$ for $a = 0$ and $a = 2$. It has the values $0$ and $3$, so there are
+      $6 : 2 = 3$ classes.'
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/TwiceOnFourHours.lean
+      declaration: Arche.Drills.Items.TwiceOnFourHours.kernel_and_cokernel
+      scope: The numbers 4, 2 and 3. There is exactly one additive map from Z/4 to Z/6 with 1 going to 3; its kernel {0,
+        2} and its values {0, 3} are proved, and 8x is a multiple of 20 exactly when 5 divides x.
+- name: maps
+  title: Whole maps
+  show: 2
+  place: after the example of maps from the clock with four hours
+  note: '*Turn the search into a test.* To find the maps out of a quotient, look at the maps out of the module that was
+    divided, and take those that kill the right elements.'
+  items:
+  - id: dev.mod.sequences.ends.twice-on-four-hours/maps-between-clocks
+    marks: {purpose: maps-by-exactness, capability: apply, about: [mod.sequences.ends], needs: [], world: remainders, load: 1,
+      belief: The element to which $1$ goes can be chosen freely.}
+    form: numbers
+    question: How many maps between these groups respect addition?
+    rows:
+    - from $\mathbb{Z}/4$ to $\mathbb{Z}/6$
+    - from $\mathbb{Z}/4$ to $\mathbb{Z}/8$
+    - from $\mathbb{Z}/5$ to $\mathbb{Z}/7$
+    answer:
+    - 2
+    - 4
+    - 1
+    explanation: Such a map from $\mathbb{Z}/n$ is known from the element $m$ to which $1$ goes, and $m$ is allowed exactly
+      when $nm = 0$. In $\mathbb{Z}/6$ we have $4m = 0$ for $m = 0, 3$. In $\mathbb{Z}/8$ we have $4m = 0$ for $m = 0, 2,
+      4, 6$. In $\mathbb{Z}/7$ we have $5m = 0$ only for $m = 0$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/TwiceOnFourHours.lean
+      declaration: Arche.Drills.Items.TwiceOnFourHours.maps_between_clocks
+      scope: The numbers 2, 4 and 1. In general the additive maps from Z/n to any commutative group correspond to its elements
+        m with nm = 0, by the value at 1, and in the three cases these elements are listed.
+  - id: dev.mod.sequences.ends.twice-on-four-hours/without-injectivity
+    marks: {purpose: maps-by-exactness, capability: recognise, about: [mod.sequences.ends], needs: [], world: any, load: 2,
+      belief: What is possible for each element is possible for the whole map.}
+    form: yesno
+    question: 'Let $f : A \to B$ and $h : M \to B$ be linear maps such that every value of $h$ is also a value of $f$. Must
+      there be a linear map $k : M \to A$ with $f(k(m)) = h(m)$ for all $m$ in $M$?'
+    answer: false
+    explanation: 'Let $f : \mathbb{Z} \to \mathbb{Z}/2$ take the remainder, and let $h$ be the identity of $\mathbb{Z}/2$.
+      For each $m$ one finds a number over it. But a linear map $k$ from $\mathbb{Z}/2$ to $\mathbb{Z}$ is zero, since $2k(m)
+      = k(2m) = 0$. If $f$ is injective, the answer is yes.'
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/TwiceOnFourHours.lean
+      declaration: Arche.Drills.Items.TwiceOnFourHours.without_injectivity
+      scope: 'The answer is no, by the remainder from Z to Z/2 and the identity of Z/2: every linear map from Z/2 to Z is
+        zero. If f is injective, a linear k exists, for left modules over any ring.'

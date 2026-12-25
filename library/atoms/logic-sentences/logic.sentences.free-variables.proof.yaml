@@ -1,0 +1,70 @@
+id: logic.sentences.free-variables.proof
+kind: proof
+cluster: logic-sentences
+status: draft
+title: Follow the way in which the formula is built
+gist: The claim passes from the parts of a formula to the whole, and a quantifier overwrites the only variable that
+  could cause trouble.
+body: |-
+  *The idea*
+
+  Terms and formulas arise in finitely many steps. So a claim holds for all of them if it holds for the simplest ones and passes from the parts to the whole. This is called *induction on formulas*. It is strong induction on the number of steps.
+
+  *The argument*
+
+  *Step 1.* If $a$ and $b$ agree on all variables of a term $t$, then $t^M[a]=t^M[b]$. This is clear for variables and constants. If it holds for $t_1,\ldots,t_k$, then it holds for $f(t_1,\ldots,t_k)$, because the map $f^M$ is applied to the same elements.
+
+  *Step 2.* The claim holds for atomic formulas. All variables of an atomic formula are free. By Step 1 its terms have the same values for $a$ and for $b$.
+
+  *Step 3.* If the claim holds for $\varphi$ and $\psi$, then it holds for $\varphi\land\psi$, $\varphi\lor\psi$ and $\varphi\to\psi$. A variable that is free in one of the two parts is free in the whole. So $a$ and $b$ agree on the free variables of both parts, and the truth of the whole is computed from the truth of the parts.
+
+  *Step 4.* If the claim holds for $\varphi$, then it holds for $\forall x\,\varphi$ and $\exists x\,\varphi$. Let $a$ and $b$ agree on the free variables of $\forall x\,\varphi$. These are the free variables of $\varphi$ other than $x$. For every $m\in M$ the assignments $a[x\mapsto m]$ and $b[x\mapsto m]$ agree on them and at $x$, hence on all free variables of $\varphi$. So $\varphi$ is true for one exactly if it is true for the other. This holds for every $m$, which gives the claim for both quantifiers. $\blacksquare$
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+proves: logic.sentences.free-variables
+requires:
+- atom: logic.sentences.truth
+  capability: apply
+  reason: Each case of the definition is used once.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: If $a$ and $b$ agree on all variables of a term $t$, then $t^M[a]=t^M[b]$.
+  title: Terms
+- id: s2
+  output: The claim holds for atomic formulas.
+  title: Atomic formulas
+  after:
+  - s1
+- id: s3
+  output: If the claim holds for $\varphi$ and $\psi$, then it holds for $\varphi\land\psi$, $\varphi\lor\psi$ and
+    $\varphi\to\psi$.
+  title: Combined formulas
+  after:
+  - s2
+- id: s4
+  output: If the claim holds for $\varphi$, then it holds for $\forall x\,\varphi$ and $\exists x\,\varphi$.
+  title: Quantifiers
+  after:
+  - s2
+hypotheses:
+- hypothesis: $a$ and $b$ agree on the free variables of $\varphi$
+  used_in:
+  - s1
+  - s2
+  - s3
+  - s4
+lean:
+  path: lean/Arche/Lessons/First/W1Sentences/Semantics.lean
+  declaration: Arche.Lessons.First.W1Sentences.Semantics.free_variables_full
+  scope: 'The whole statement: the equivalence for two assignments that agree on the free variables; a sentence
+    is true for all assignments or false for all; and for φ(x₁, …, x_k) with different variables there is an assignment
+    with the values m₁, …, m_k, and each one gives the same answer. The induction on formulas is that of the prose
+    (value_congr is Step 1, free_variables Steps 2 to 4). Constants are function symbols with 0 places. Nothing
+    is left out.'

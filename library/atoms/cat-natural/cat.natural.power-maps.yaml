@@ -1,0 +1,29 @@
+id: cat.natural.power-maps
+kind: statement
+cluster: cat-natural
+status: draft
+title: The natural maps from groups to themselves
+gist: The only maps from groups to themselves that agree with all homomorphisms are the powers.
+body: |-
+  Let $U$ be the functor from groups to sets that sends a group to its set of elements. For an integer $n$ and a group $G$ let $p_n:G\to G$ be the map $x\mapsto x^n$.
+
+  (a) For every $n$ the maps $p_n$ form a natural transformation $U\Rightarrow U$. Every natural transformation $U\Rightarrow U$ is of this form for exactly one integer $n$.
+
+  (b) The natural transformations from the identity functor of the category of abelian groups to itself are the maps $p_n$, one for each integer $n$.
+
+  (c) The identity functor of the category of all groups has only two natural transformations to itself: the identity maps $p_1$ and the constant maps $p_0$.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+requires:
+- atom: cat.forget.laws
+  capability: read
+  reason: Know the functor that sends a group to its set of elements.
+- atom: cat.bidual.transformation
+  capability: read
+  reason: The theorem lists natural transformations.
+relations:
+- relation: illuminates
+  target: grp.abelian.false-power-map-homomorphism-nonabelian
+  reason: Powers respect all homomorphisms, but on a group that is not abelian they need not be homomorphisms.

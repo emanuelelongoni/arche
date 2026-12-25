@@ -1,0 +1,52 @@
+# What the reader works on alone at the end of the inquiry. The format is in README.md.
+# The certificates for what the questions and notes assert are in lean/Arche/Drills/Claims/Sentences.lean.
+- id: by-telephone
+  title: How many names are needed?
+  question: |-
+    You talk by telephone about a figure that both of you have before you. You can say which points are joined, and nothing else. How much can you point at, and how many points must have a name before you can point at all of them?
+
+    1. Take the eight corners of a cube, with "joined by an edge". Show that no corner can be told from another. Then give one corner a name. Which sets of corners can be defined now, and how many are there? What is the smallest number of names with which every corner can be pointed at?
+    2. Do the same for a board with three times three squares, with "side by side". Here something can be said without any name.
+    3. Choose a finite structure of your own that you find beautiful: a longer board with the moves of a knight, the notes of a scale, a family, the hours of a clock, a knot. Say which signs the language has. Find the symmetries, the sets that can be defined without a name, and the smallest number of names that is enough.
+    4. In your examples, what do the sets that can be defined have to do with the symmetries? Say a conjecture for finite structures, and prove what you can of it.
+  good:
+    - "Each \"cannot be defined\" is shown by a symmetry that is given explicitly, and each \"can be defined\" by a formula."
+    - "That fewer names are not enough is proved, and not only that nobody has found fewer."
+    - "The conjecture of the last part says exactly which sets are meant, and the reader learns which half is proved."
+  note: |-
+    To check your count: for the cube with one name there are $16$ definable sets, and for the board without a name there are $8$.
+  why: |-
+    *Symmetry measures what a language does not see.* The smallest number of names is studied for groups that act on a set, where it is called the size of a base. One does with it what coordinates do: a few marked points, and everything has an address.
+- id: sizes
+  title: Which sizes can a sentence have?
+  question: |-
+    A sentence can force each of its finite models to have an even number of elements. What else can it force? For a sentence $\varphi$ let $S(\varphi)$ be the set of all numbers $n \ge 1$ for which $\varphi$ has a model with exactly $n$ elements. You may choose the signs of the language as you like.
+
+    1. Find sentences for which $S(\varphi)$ is: only the number $5$; all numbers except $5$; all multiples of $4$.
+    2. Find a sentence for which $S(\varphi)$ is the set of the squares $1, 4, 9, \dots$
+    3. Show: if $S(\varphi)$ and $S(\psi)$ are given, there are sentences for their intersection and for their union. Watch out for signs that occur in both.
+    4. Now collect. Which sets of numbers that you know can you get: the powers of $2$, the numbers that are not prime, the primes? What do well-known kinds of structures give, such as groups with an additional property? Order what you have found, and say where you got stuck.
+  good:
+    - "For each sentence two things are shown: that every finite model has such a size, and that there is a model of each such size."
+    - "The third part says what is done if both sentences use the same sign in different ways."
+    - "The collection contains at least one set that the reader would not have expected."
+  note: |-
+    For the squares: a square with side $k$ has $k$ places on its edge, and each of its points has two shadows there. The sentence that denies $\varphi$ does *not* in general have the remaining numbers as its sizes.
+  why: |-
+    *An open question.* If $S(\varphi)$ is the set of sizes of a sentence, is the set of all other numbers one too? Heinrich Scholz and Günter Asser raised such questions in the 1950s, and as far as we know this one has not been answered. It is closely tied to the question how hard it is to compute something.
+- id: two-versions
+  title: The same proof twice
+  question: |-
+    Choose a proof of at most ten lines that you like, from any subject. Write it twice.
+
+    1. The first version is for somebody who believes nothing and understands nothing. Number the lines. Beside each write which assumptions are open and by which rule it was reached. Every "clearly", "without loss of generality", "similarly" and "and so on" has to go. What stood behind them?
+    2. The second version is for a friend who is to find the proof beautiful. Say first what the idea is. Leave out all that the friend can do alone.
+    3. Then change one line of the first version so that the proof becomes wrong, but still sounds right, and give it to somebody. Do they find the place? How long does it take?
+  good:
+    - "In the first version there is no line under which one cannot say what is assumed at the moment."
+    - "The second version has an idea that can be said in one sentence, and somebody who has read it can find the first version again."
+    - "The wrong line breaks one of the rules, and the writer can say which one and give a structure in which it goes wrong."
+  note: |-
+    Good hiding places are a letter that is no longer arbitrary, a case that is missing, an object that was never shown to exist, and "for every … there is" that turns into "there is … for every".
+  why: |-
+    *Right and good are two things.* A machine can check the first version, and only a reader can judge the second. Whoever has written both knows what is left out in books, and why.

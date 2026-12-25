@@ -1,0 +1,83 @@
+# The mathematics that the reading states in its own prose and that no atom holds, with its certificates (R16).
+- id: m1
+  place: The opening and "The axis"
+  claim: The maps Z(x,y,z) = (-y,x,z) and X(x,y,z) = (x,-z,y) of R^3 are orthogonal with determinant 1. X after Z is C(x,y,z) = (-y,-z,x). C applied three
+    times is the identity, C is not, its matrix has the trace 0, and the vectors with Cv = v are exactly the multiples of (1,-1,1).
+  lean:
+    path: lean/Arche/Developments/TwoTurns/Claim1.lean
+    declaration: Arche.Developments.TwoTurns.Claim1.certificate
+    scope: All parts of the claim, with the maps given by their matrices and their formulas. The certificate checks the numbers; that the two maps are quarter
+      turns about the vertical axis and the axis towards the reader is left to the reader.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m2
+  place: '"Lines and planes"'
+  claim: Let T be a linear operator with <Tv,Tw> = <v,w> for all v, w on a real inner product space of finite dimension. T is invertible. If Tv + T^(-1)v
+    = c v, then T maps the span of v and Tv into itself. If T maps a subspace U into itself, it maps U-perp into itself. For the turn of the plane by the
+    angle t, T + T^(-1) = 2 cos(t) times the identity.
+  lean:
+    path: lean/Arche/Developments/TwoTurns/Claim2.lean
+    declaration: Arche.Developments.TwoTurns.Claim2.certificate
+    scope: All parts of the claim, for every real inner product space of finite dimension, the zero space included, and every linear operator that keeps
+      the inner product. The turn of the plane is given by its matrix. The existence of the eigenvector of T + T^(-1) is not part of this claim.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m3
+  place: The margin note on reflections
+  claim: In the plane, the reflection in the line at the angle a (with the first axis) followed by the reflection in the line at the angle b is the turn
+    by 2(b-a). Every orthogonal operator on a real inner product space of dimension n is a product of at most n reflections (in subspaces of dimension n-1).
+  lean:
+    path: lean/Arche/Developments/TwoTurns/Claim3.lean
+    declaration: Arche.Developments.TwoTurns.Claim3.certificate
+    scope: All parts of the claim. In the plane both reflections are the reflections in lines through 0, and their product is compared with the matrix of
+      the turn by 2(b - a). In dimension n every operator that keeps the inner product is a product of at most n reflections in subspaces of dimension n
+      - 1, where the empty product is the identity; this uses Mathlib's theorem that reflections generate the orthogonal group.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m4
+  place: The problem "Two half turns"
+  claim: 'For a unit vector u of R^3 let H_u v = 2<v,u>u - v. H_u keeps u, sends each vector perpendicular to u to its negative, and is orthogonal with
+    determinant 1. For unit vectors u, w: H_w H_u fixes each vector perpendicular to both u and w, and its trace is 1 + 2 cos(2a), where cos a = <u,w>.
+    H_u and H_w commute exactly if w = u, w = -u or <u,w> = 0. Every orthogonal 3 by 3 matrix with determinant 1 is a product of two such maps. For the
+    three coordinate vectors, the product of any two different ones of the three half turns is the third.'
+  lean:
+    path: lean/Arche/Developments/TwoTurns/Claim4.lean
+    declaration: Arche.Developments.TwoTurns.Claim4.certificate
+    scope: All parts of the claim, for the matrices of the half turns; the product of two half turns about the coordinate axes is proved in either order.
+      The angle of H_w H_u is certified through the trace, so the direction of the turn (from u to w) is not stated. That every rotation has an axis is
+      taken from the certificate of Euler's theorem.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m5
+  place: The problem "Which turns fit a crystal?"
+  claim: Let b1, b2, b3 be a basis of R^3, L the set of their combinations with integer coefficients, and A an orthogonal 3 by 3 matrix with determinant
+    1 that maps L into itself. The trace of A is one of -1, 0, 1, 2, 3, and A^k = I for one of k = 1, 2, 3, 4, 6. There are examples in which the smallest
+    such k is 4 and in which it is 6. No such A has the trace 1 + 2 cos(2 pi/5).
+  lean:
+    path: lean/Arche/Developments/TwoTurns/Claim5.lean
+    declaration: Arche.Developments.TwoTurns.Claim5.certificate
+    scope: All parts of the claim, for every basis of R^3. The examples are the quarter turn about the third axis with the vectors with whole entries, and
+      the turn by 60 degrees about the third axis with two unit vectors at 60 degrees and a third one perpendicular to them; for both it is proved that
+      no smaller positive exponent gives the identity. The possible orders are taken from the certificate of the crystallographic restriction.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer

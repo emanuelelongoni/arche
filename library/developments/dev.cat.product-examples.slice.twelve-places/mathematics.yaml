@@ -1,0 +1,142 @@
+# The mathematics that the reading states in its own prose and that no atom holds, with its certificates (R16).
+- id: m1
+  place: '"Where there is at most one arrow"'
+  claim: Among the subsets of a set, with an arrow for each inclusion, the product of two is the intersection and the sum
+    is the union. Among the subgroups of a group, ordered by inclusion, the product is the intersection. Among the integers
+    >= 0 with divisibility the product is the greatest common divisor and the sum the least common multiple. Among the real
+    numbers with <= the product is the smaller and the sum the greater number.
+  lean:
+    path: lean/Arche/Developments/TwelvePlaces/Claim1.lean
+    declaration: Arche.Developments.TwelvePlaces.Claim1.certificate
+    scope: 'The whole claim: in each of the orders the object named is the only product, or the only sum. For subgroups
+      the product is also shown to be the largest subgroup that lies in both.'
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m2
+  place: The pause "Why is the order of the dictionary not the right one here?"
+  claim: In the lexicographic order on pairs of integers (0,1) <= (1,0), and the second projection does not keep the order.
+    In the entrywise order two pairs need not be comparable, for example (0,1) and (1,0).
+  lean:
+    path: lean/Arche/Developments/TwelvePlaces/Claim2.lean
+    declaration: Arche.Developments.TwelvePlaces.Claim2.certificate
+    scope: The whole claim. Also, the first projection does keep the order of the dictionary, and both projections keep
+      the entrywise order.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m3
+  place: The figure of I x I
+  claim: For the directed graph I with the points 0, 1 and one edge 0 -> 1, the product I x I in the category of directed
+    graphs has four points and exactly one edge, from (0,0) to (1,1).
+  lean:
+    path: lean/Arche/Developments/TwelvePlaces/Claim3.lean
+    declaration: Arche.Developments.TwelvePlaces.Claim3.certificate
+    scope: The whole claim, for every product of I with itself and not only for the graph of pairs, which is shown to be
+      one. The two other points are on no edge.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m4
+  place: '"there are 2 . 4 + 3 . 1 = 11 matching pairs"'
+  claim: With 2 red and 3 blue left gloves and 4 red and 1 blue right ones there are 11 pairs of one colour, out of 25.
+  lean:
+    path: lean/Arche/Developments/TwelvePlaces/Claim4.lean
+    declaration: Arche.Developments.TwelvePlaces.Claim4.certificate
+    scope: The whole claim, for all sets of gloves with these numbers. Also the 8 red and the 3 blue pairs, and an example
+      of such gloves.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m5
+  place: '"Groups the other way round" and its pause'
+  claim: 'For groups G, H, K and homomorphisms a : G -> K, b : H -> K there is a homomorphism f : G x H -> K with f(g,1)
+    = a(g) and f(1,h) = b(h) iff a(g) and b(h) commute for all g and h, and then f(g,h) = a(g)b(h) is the only one. So for
+    commutative groups G x H is a sum among the commutative groups. A sum of two groups with two elements each among all
+    groups (their free product) is infinite.'
+  lean:
+    path: lean/Arche/Developments/TwelvePlaces/Claim5.lean
+    declaration: Arche.Developments.TwelvePlaces.Claim5.certificate
+    scope: The whole claim. The first part holds for groups of any size. The free product is shown to be a sum among all
+      groups, and every sum of two groups with two elements each is infinite. That its elements are words in the two groups
+      in turn is not part of the certificate.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m6
+  place: The answer to "No room side by side"
+  claim: Among the sets with at most two elements, with all maps, {0,1} and {0,1} have no sum. Two objects X and Y have
+    a product there iff they do not both have two elements.
+  lean:
+    path: lean/Arche/Developments/TwelvePlaces/Claim6.lean
+    declaration: Arche.Developments.TwelvePlaces.Claim6.certificate
+    scope: The whole claim. Any two sets with two elements each have no sum. Where a product exists, the set of pairs belongs
+      to the category and is one.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m7
+  place: The answer to "A thirteenth place"
+  claim: In the category of the sets with a map to themselves, X x Y with (x,y) -> (s(x),t(y)) is a product, and the disjoint
+    union with both steps side by side is a sum. For a circle of 2 and a circle of 3 points the product is one circle of
+    6 points (every point is reached from every other); for circles of 2 and 2 points it is not one circle, every point
+    returns after exactly 2 steps.
+  lean:
+    path: lean/Arche/Developments/TwelvePlaces/Claim7.lean
+    declaration: Arche.Developments.TwelvePlaces.Claim7.certificate
+    scope: The whole claim, for all circles of 2, 3 and 2 points. Also that a pair is back exactly if 2 and 3 divide the
+      number of steps, that the sum has 5 points in two circles, and that for 2 and 2 points the pairs form two circles.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m8
+  place: '"For sets and for groups the sentence is true"'
+  claim: For any two groups and any sum of them among all groups, both maps into the sum are one-to-one. The same for sets.
+  lean:
+    path: lean/Arche/Developments/TwelvePlaces/Claim8.lean
+    declaration: Arche.Developments.TwelvePlaces.Claim8.certificate
+    scope: The whole claim, for every sum of two groups among all groups and every sum of two sets.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m9
+  place: The margin note about the elements
+  claim: For a set, an ordered set, a group, a ring and a topological space X the elements of X correspond to the arrows
+    to X from, in this order, a set with one element, an ordered set with one element, the group of integers, the ring Z[x]
+    and the space with one point.
+  lean:
+    path: lean/Arche/Developments/TwelvePlaces/Claim9.lean
+    declaration: Arche.Developments.TwelvePlaces.Claim9.certificate
+    scope: 'The whole claim: to an arrow belongs its value at the one element, at the integer 1, or at the letter x, and
+      this is a bijection. Rings need not be commutative. Also the two graphs of the note, one that sees the points and
+      one that sees the edges.'
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer

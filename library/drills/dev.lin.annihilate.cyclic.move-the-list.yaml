@@ -1,0 +1,219 @@
+owner: dev.lin.annihilate.cyclic.move-the-list
+piles:
+- name: recurrence
+  title: Lists with a rule
+  show: 2
+  place: before "What one vector reaches"
+  note: '*Two numbers decide everything.* Let a rule give each number from the two before it. Two lists that follow this
+    rule are equal as soon as their first two numbers agree. So compare only the places $0$ and $1$.'
+  items:
+  - id: dev.lin.annihilate.cyclic.move-the-list/solve-the-rule
+    marks: {purpose: solving-a-recurrence, capability: apply, about: [lin.annihilate.eg-recurrence], needs: [], world: a
+        rule of length two, load: 1}
+    form: numbers
+    question: 'A list of real numbers begins with $x_0 = 3$, $x_1 = 3$ and follows the rule $x_{m+2} = x_{m+1} + 2x_m$.
+      Then $x_m = a \cdot 2^m + b \cdot (-1)^m$ for all $m \ge 0$. Find:'
+    rows:
+    - $a$
+    - $b$
+    - $x_5$
+    answer:
+    - 2
+    - 1
+    - 63
+    explanation: For $t \ne 0$ the list $t^m$ follows the rule exactly if $t^2 = t + 2$, that is, $(t - 2)(t + 1) = 0$.
+      So $2^m$ and $(-1)^m$ follow it. The places $0$ and $1$ give $a + b = 3$ and $2a - b = 3$. So $a = 2$, $b = 1$ and
+      $x_5 = 64 - 1 = 63$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/MoveTheList.lean
+      declaration: Arche.Drills.Items.MoveTheList.solve_the_rule
+      scope: Every real list that begins with 3, 3 and follows the rule is a 2^m + b (-1)^m exactly for a = 2 and b = 1,
+        and x_5 = 63; exactly one such list exists. The lists 2^m and (-1)^m follow the rule, and t^2 - t - 2 = (t - 2)(t
+        + 1).
+  - id: dev.lin.annihilate.cyclic.move-the-list/from-the-shifts
+    marks: {purpose: solving-a-recurrence, capability: apply, about: [lin.annihilate.eg-recurrence], needs: [], world: a
+        rule of length two, load: 1}
+    form: numbers
+    question: 'Let the list of real numbers $e = (0, 1, 1, 3, 5, 11, \dots)$ follow the rule $x_{m+2} = x_{m+1} + 2x_m$,
+      and let $e^+ = (1, 1, 3, 5, 11, \dots)$ be the same list moved one place to the left. The list $y$ follows the rule
+      too and begins with $4, 5$. Then $y = a\,e + b\,e^+$ for two numbers $a$ and $b$. Find:'
+    rows:
+    - $a$
+    - $b$
+    answer:
+    - 1
+    - 4
+    explanation: Place $0$ gives $b = 4$, and place $1$ gives $a + b = 5$. Both sides follow the rule and agree in the first
+      two places, so they agree everywhere.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/MoveTheList.lean
+      declaration: Arche.Drills.Items.MoveTheList.from_the_shifts
+      scope: For all real lists e and y with the given beginnings that follow the rule, y = a e + b e^+ holds in all places
+        exactly for a = 1 and b = 4. The shift of e follows the rule too, and such lists exist.
+- name: reach
+  title: Does one vector reach everything?
+  show: 2
+  place: before "The matrix that belongs to one vector"
+  note: '*Write down $v, Tv, \dots, T^{n-1}v$ as columns, where $n$ is the dimension.* They must be independent. If you
+    look for an operator without such a vector, ask whether it satisfies an equation of degree less than $n$.'
+  items:
+  - id: dev.lin.annihilate.cyclic.move-the-list/which-vectors
+    marks: {purpose: finding-a-cyclic-vector, capability: apply, about: [lin.annihilate.vector], needs: [], world: a diagonal
+        operator, load: 1}
+    form: choice
+    many: true
+    question: Let $T$ be a linear map from a space of dimension $n$ to itself. A vector $v$ is called cyclic for $T$ if
+      $v, Tv, \dots, T^{n-1}v$ is a basis. Let $T(x, y, z) = (x, 2y, 3z)$ on $\mathbb{R}^3$. Which vectors are cyclic for
+      $T$?
+    options:
+    - $(1, 1, 1)$
+    - $(1, 0, 1)$
+    - $(2, -1, 5)$
+    - $(0, 0, 1)$
+    - $(1, 2, 0)$
+    answer:
+    - 0
+    - 2
+    explanation: If a coordinate of $v$ is $0$, it is $0$ in all of the vectors $v, Tv, T^2v$, and they do not span the
+      space. If all coordinates $a, b, c$ are different from $0$, the vectors $v, Tv, T^2v$ have the determinant $abc \cdot
+      2 \ne 0$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/MoveTheList.lean
+      declaration: Arche.Drills.Items.MoveTheList.which_vectors
+      scope: All five vectors are decided. For v = (a,b,c) the determinant of v, Tv, T^2v is 2abc, and v is cyclic exactly
+        if a, b and c are all different from 0.
+  - id: dev.lin.annihilate.cyclic.move-the-list/which-operators
+    marks: {purpose: existence-of-a-cyclic-vector, capability: apply, about: [lin.annihilate.vector], needs: [], world: small
+        real matrices, load: 2, belief: Every operator has a cyclic vector.}
+    form: choice
+    many: true
+    question: Let $T$ be a linear map from a space of dimension $n$ to itself. A vector $v$ is called cyclic for $T$ if
+      $v, Tv, \dots, T^{n-1}v$ is a basis. For which of these real matrices is there a cyclic vector for the map $v \mapsto
+      Av$?
+    options:
+    - $\begin{pmatrix} 1 & 0 \\ 0 & 1 \end{pmatrix}$
+    - $\begin{pmatrix} 1 & 1 \\ 0 & 1 \end{pmatrix}$
+    - $\begin{pmatrix} 1 & 0 & 0 \\ 0 & 1 & 0 \\ 0 & 0 & 2 \end{pmatrix}$
+    - $\begin{pmatrix} 0 & -1 \\ 1 & 0 \end{pmatrix}$
+    - $\begin{pmatrix} 2 & 1 & 0 \\ 0 & 2 & 0 \\ 0 & 0 & 2 \end{pmatrix}$
+    answer:
+    - 1
+    - 3
+    explanation: There is one exactly if no polynomial $f \ne 0$ of degree less than $n$ gives $f(A) = 0$. The first satisfies
+      $A - I = 0$, of degree one, and has size two. The third satisfies $(A - I)(A - 2I) = 0$, of degree two, and has size
+      three. The fifth satisfies $(A - 2I)^2 = 0$, of degree two, and has size three. For the second and the fourth take
+      $v = (0, 1)$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/MoveTheList.lean
+      declaration: Arche.Drills.Items.MoveTheList.which_operators
+      scope: All five matrices are decided, with the equations of the first, third and fifth and the cyclic vector (0,1)
+        of the second and fourth. The criterion of the explanation is proved for matrices of every size over every field.
+- name: companion
+  title: Reading the last column
+  show: 2
+  place: before "Who commutes with it?"
+  note: '*Follow the first basis vector.* Each step gives the next one, and the last column says where the last one goes.
+    Be careful with the order: which coefficient belongs to which power?'
+  items:
+  - id: dev.lin.annihilate.cyclic.move-the-list/read-the-equation
+    marks: {purpose: reading-a-companion-matrix, capability: apply, about: [lin.charpoly.companion], needs: [], world: size
+        three, load: 1}
+    form: numbers
+    question: 'Let $C = \begin{pmatrix} 0 & 0 & 8 \\ 1 & 0 & -14 \\ 0 & 1 & 7 \end{pmatrix}$ over the real numbers. Then
+      $C^3 = a\,C^2 + b\,C + c\,I$. Find:'
+    rows:
+    - $a$
+    - $b$
+    - $c$
+    answer:
+    - 7
+    - -14
+    - 8
+    explanation: $e_1$ goes to $e_2$, then to $e_3$, and then to $8e_1 - 14e_2 + 7e_3$. So $C^3e_1 = 8e_1 - 14\,Ce_1 + 7\,C^2e_1$.
+      The same equation holds at $e_2 = Ce_1$ and $e_3 = C^2e_1$, because $C$ commutes with its powers.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/MoveTheList.lean
+      declaration: Arche.Drills.Items.MoveTheList.read_the_equation
+      scope: C^3 = a C^2 + b C + c I holds exactly for a = 7, b = -14, c = 8. C sends e_1 to e_2, e_2 to e_3 and e_3 to
+        8e_1 - 14e_2 + 7e_3.
+  - id: dev.lin.annihilate.cyclic.move-the-list/trace-and-determinant
+    marks: {purpose: reading-a-companion-matrix, capability: apply, about: [lin.charpoly.companion], needs: [], world: dimension
+        two, load: 1}
+    form: numbers
+    question: Let $T$ be a linear map from a real space of dimension $2$ to itself, and let $v, Tv$ be a basis with $T^2v
+      = 3v - 2\,Tv$. Find the trace and the determinant of $T$.
+    rows:
+    - trace
+    - determinant
+    answer:
+    - -2
+    - -3
+    explanation: In the basis $v, Tv$ the matrix is $\begin{pmatrix} 0 & 3 \\ 1 & -2 \end{pmatrix}$. Its trace is $-2$ and
+      its determinant is $-3$. The characteristic polynomial is $t^2 + 2t - 3$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/MoveTheList.lean
+      declaration: Arche.Drills.Items.MoveTheList.trace_and_determinant
+      scope: 'For every real space and every T with a basis v, Tv and T^2v = 3v - 2Tv: the matrix in this basis, the trace
+        -2, the determinant -3 and the polynomial t^2 + 2t - 3. Such a T exists.'
+- name: commute
+  title: Only polynomials?
+  show: 2
+  place: before the proof from memory
+  note: '*Two questions.* What does $f(T)$ look like if $T$ is a diagonal matrix? And if a map commutes with $T$, on which
+    vectors must you know it, so that you know it everywhere?'
+  items:
+  - id: dev.lin.annihilate.cyclic.move-the-list/polynomials-in-a-matrix
+    marks: {purpose: polynomials-and-commuting, capability: apply, about: [lin.operator.false-commutant, lin.operator.commutant],
+      needs: [], world: diagonal matrices, load: 2, belief: Everything that commutes with an operator is a polynomial in
+        it.}
+    form: choice
+    many: true
+    question: Let $T$ be the diagonal matrix with the entries $1, 1, 2$ over the real numbers. Which of these matrices are
+      polynomials in $T$, that is, of the form $a_0I + a_1T + \dots + a_mT^m$?
+    options:
+    - the diagonal matrix with $3, 3, 0$
+    - the diagonal matrix with $1, 2, 3$
+    - the diagonal matrix with $0, 0, 1$
+    - $\begin{pmatrix} 0 & 1 & 0 \\ 0 & 0 & 0 \\ 0 & 0 & 0 \end{pmatrix}$
+    - the diagonal matrix with $5, 5, 5$
+    answer:
+    - 0
+    - 2
+    - 4
+    explanation: $f(T)$ is diagonal with the entries $f(1), f(1), f(2)$. The numbers $f(1)$ and $f(2)$ can be chosen freely,
+      already with $f = a_0 + a_1t$. All five matrices commute with $T$. So here not everything that commutes with $T$ is
+      a polynomial in $T$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/MoveTheList.lean
+      declaration: Arche.Drills.Items.MoveTheList.polynomials_in_a_matrix
+      scope: All five matrices are decided. f(T) is diagonal with f(1), f(1), f(2), and a_0 + a_1 t takes any two given
+        values at 1 and 2. All five commute with T, so not everything that commutes with T is a polynomial in T.
+  - id: dev.lin.annihilate.cyclic.move-the-list/how-many-commute
+    marks: {purpose: polynomials-and-commuting, capability: apply, about: [lin.operator.commutant, lin.operator.false-commutant],
+      needs: [], world: the field with two elements, load: 2}
+    form: numbers
+    question: All matrices have entries in the field with two elements. How many matrices of size $3$ commute with $C =
+      \begin{pmatrix} 0 & 0 & 1 \\ 1 & 0 & 1 \\ 0 & 1 & 0 \end{pmatrix}$? How many matrices of size $2$ commute with the
+      identity matrix of size $2$?
+    rows:
+    - commute with $C$
+    - commute with the identity
+    answer:
+    - 8
+    - 16
+    explanation: $e_1$, $Ce_1 = e_2$, $C^2e_1 = e_3$ is a basis. So a matrix that commutes with $C$ is a polynomial in $C$,
+      and it is $a + bC + cC^2$ with $a, b, c \in \{0, 1\}$. These $8$ matrices are different, because they send $e_1$ to
+      different columns. With the identity all $2^4 = 16$ matrices commute.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/MoveTheList.lean
+      declaration: Arche.Drills.Items.MoveTheList.how_many_commute
+      scope: Exactly 8 matrices commute with C and 16 with the identity. Those that commute with C are exactly the a + bC
+        + cC^2, and such a matrix sends e_1 to (a,b,c).

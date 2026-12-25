@@ -2,8 +2,23 @@ id: cat.quotients.sets
 kind: definition
 cluster: cat-quotients
 status: draft
-body: Use sets from an ambient universe large enough for the constructions in question. Membership determines
-  a set. Braces list members without regard for order or repetition. The symbol := introduces a definition.
+title: Sets and their elements
+gist: A set is known by its elements alone, and new sets are made by collecting, uniting, intersecting and taking
+  all subsets.
+body: |-
+  A *set* $X$ is made of *elements*. We write $x\in X$ if $x$ is an element of $X$, and $x\notin X$ if it is not. Membership determines a set: two sets are equal exactly when they have the same elements. So a set has no order and no repetitions, and $\{a,b\}=\{b,a\}=\{a,a,b\}$. Braces list the elements, or describe them by a condition: $\{x\in X:P(x)\}$ is the set of the elements of $X$ for which $P(x)$ is true. The symbol $:=$ introduces a definition.
+
+  *Subsets*
+
+  $A$ is a *subset* of $X$, written $A\subseteq X$, if every element of $A$ is an element of $X$. So $A=B$ means $A\subseteq B$ and $B\subseteq A$, and this is how most equalities of sets are proved. The *empty set* $\varnothing$ has no elements and is a subset of every set. The set of all subsets of $X$ is the *power set* $\mathcal P(X)$. For $X=\{a,b\}$ with $a\ne b$ it has the four elements $\varnothing,\{a\},\{b\},\{a,b\}$.
+
+  *New sets from old ones*
+
+  For sets $A$ and $B$ the *union* $A\cup B$ consists of all $x$ that lie in $A$ or in $B$ or in both, the *intersection* $A\cap B$ of all $x$ that lie in both, and the *difference* $A\setminus B$ of all $x$ that lie in $A$ and not in $B$. If $A$ is a subset of a fixed set $X$, then $X\setminus A$ is its *complement*. Two sets are *disjoint* if $A\cap B=\varnothing$. The number of elements of a finite set $X$ is written $|X|$. Unions and intersections of any number of subsets of $X$ are formed in the same way.
+
+  *Where the sets are taken from*
+
+  A set is described by a list, by a condition on the elements of a set that we have already, or by the constructions named here. A condition alone is not enough. If the sets that do not contain themselves formed a set $R$, then $R\in R$ would hold exactly if $R\notin R$. So nobody may speak of "the set of all sets", from which $R$ could be cut out.
 source:
   path: library/sources/A.p021-024.sets.json
   part: sets

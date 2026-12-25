@@ -1,0 +1,31 @@
+id: set.maps.pairs
+kind: definition
+cluster: set-maps
+status: draft
+title: Pairs
+gist: A pair is determined by its first entry and its second entry, in this order.
+body: |-
+  To any two objects $x$ and $y$ belongs the *pair* $(x,y)$ with the *first entry* $x$ and the *second entry* $y$. Two pairs $(x,y)$ and $(x',y')$ are equal exactly when $x=x'$ and $y=y'$. So $(1,2)\ne(2,1)$, while $\{1,2\}=\{2,1\}$.
+
+  For sets $X$ and $Y$ the *product* $X\times Y$ is the set of all pairs $(x,y)$ with $x\in X$ and $y\in Y$. Its *projections* are the maps $(x,y)\mapsto x$ to $X$ and $(x,y)\mapsto y$ to $Y$.
+
+  *Examples*
+
+  If $X$ has $m$ elements and $Y$ has $n$ elements, the pairs form a table with $m$ rows and $n$ columns, so $X\times Y$ has $mn$ elements. The plane with coordinates is $\mathbb R\times\mathbb R$. If one of the two sets is empty, there are no pairs, and $X\times Y$ is empty.
+
+  *What it is for*
+
+  A map of two variables is a map on a set of pairs, for instance $(x,y)\mapsto x+y$. A relation between $X$ and $Y$ is a set of pairs, the pairs for which it holds. How pairs can be built from sets does not matter for their use. Only the rule for equality matters.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+requires:
+- atom: cat.quotients.sets
+  capability: read
+  reason: The pairs with entries in two given sets form a set.
+parts:
+- id: examples
+  title: Examples
+- id: what-it-is-for
+  title: What it is for

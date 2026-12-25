@@ -1,0 +1,47 @@
+id: x.cat.universal.symmetries.solution
+kind: solution
+cluster: cat-universal
+status: draft
+title: Two generating elements and infinitely many generating pairs
+gist: One and minus one each generate the integers, and the pairs of integers have infinitely many generating pairs.
+body: |-
+  *Answer*
+
+  (a) There are two: $x\mapsto x$ and $x\mapsto x^{-1}$. (b) For every integer $n$ the maps $(b,c)\mapsto(bc^n,c)$ form one, and they are all different.
+
+  *The argument*
+
+  *Step 1.* In (a) the natural isomorphisms are $p_1$ and $p_{-1}$. By [[cat.natural.power-maps]] every natural transformation $U\Rightarrow U$ is $x\mapsto x^n$ for one integer $n$. In the group $\mathbb Z$ this is the map $k\mapsto nk$, and it is surjective only for $n=1$ and $n=-1$. For these $n$ the maps are bijective in every group.
+
+  *Step 2.* In (b) let $\alpha^n_B(b,c)=(bc^n,c)$. This is a natural isomorphism $F\Rightarrow F$. The elements $bc^n$ and $c$ commute if $b$ and $c$ do. A homomorphism $f$ satisfies $f(bc^n)=f(b)f(c)^n$, so the maps are natural. The maps $\alpha^n_B$ and $\alpha^{-n}_B$ undo each other. In $B=\mathbb Z$ we have $\alpha^n_B(0,1)=(n,1)$, so different $n$ give different transformations. $\blacksquare$
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+solves: x.cat.universal.symmetries
+requires:
+- atom: cat.universal.represented
+  capability: read
+  reason: Natural transformations out of a represented functor are known from one value.
+- atom: cat.natural.power-maps
+  capability: apply
+  reason: The natural transformations from $U$ to $U$ are the power maps.
+parts:
+- id: answer
+  title: Answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: In (a) the natural isomorphisms are $p_1$ and $p_{-1}$.
+  title: Elements
+- id: s2
+  output: In (b) let $\alpha^n_B(b,c)=(bc^n,c)$.
+  title: Commuting pairs
+lean:
+  path: lean/Arche/Lessons/First/W3Universal/Questions.lean
+  declaration: Arche.Lessons.First.W3Universal.Questions.symmetries
+  scope: (a) A natural transformation from U to U is an isomorphism exactly if it is x ↦ x or x ↦ x⁻¹, and these
+    two differ; the form x ↦ x^n is taken from the certified cat.natural.power-maps, which the prose cites. (b)
+    For every integer n the maps (b,c) ↦ (bc^n,c) form a natural isomorphism, different n give different ones by
+    the value at (0,1) in ℤ, and so there are infinitely many.

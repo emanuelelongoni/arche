@@ -1,0 +1,228 @@
+owner: dev.lin.spectral.normal.row-and-column
+piles:
+- name: triangles
+  title: Triangles with right angles
+  show: 2
+  place: before "A row as long as its column"
+  note: '*Column by column.* Apply the matrix to each vector of the new basis, and write the result with the same basis.
+    A common factor of both vectors, if it is not $0$, does not change these numbers.'
+  items:
+  - id: dev.lin.spectral.normal.row-and-column/entries-of-the-triangle
+    marks: {purpose: making-a-matrix-triangular, capability: apply, about: [lin.spectral.schur], needs: [], world: size
+        two, load: 1}
+    form: numbers
+    question: The matrix $\begin{pmatrix} 4 & -1 \\ 2 & 1 \end{pmatrix}$ has the eigenvector $(1, 1)$. In the orthonormal
+      basis $\frac{1}{\sqrt2}(1, 1), \frac{1}{\sqrt2}(-1, 1)$ of $\mathbb{R}^2$ the same map has the matrix $\begin{pmatrix}
+      a & b \\ 0 & c \end{pmatrix}$. Find $a$, $b$ and $c$.
+    rows:
+    - $a$
+    - $b$
+    - $c$
+    answer:
+    - 3
+    - -3
+    - 2
+    explanation: The matrix sends $(1, 1)$ to $(3, 3)$, so $a = 3$. It sends $(-1, 1)$ to $(-5, -1) = -3(1, 1) + 2(-1, 1)$.
+      So $b = -3$ and $c = 2$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/RowAndColumn.lean
+      declaration: Arche.Drills.Items.RowAndColumn.entries_of_the_triangle
+      scope: In every orthonormal basis of the real plane with the two vectors of the drill, and there is one, the matrix
+        of the map is upper triangular with the entries a, b, c exactly if a = 3, b = -3 and c = 2. The images of (1, 1)
+        and (-1, 1) are proved, and also that a common factor other than 0 of the basis vectors does not change the coefficients.
+  - id: dev.lin.spectral.normal.row-and-column/what-every-operator-has
+    marks: {purpose: making-a-matrix-triangular, capability: explain, about: [lin.spectral.schur], needs: [], world: all
+        sizes, load: 2, belief: 'If right angles are asked for, some operators have no triangular matrix.'}
+    form: choice
+    many: true
+    question: Let $T$ be any operator on $\mathbb{C}^n$ with the usual inner product, $n \ge 2$. What is always there?
+    options:
+    - An orthonormal basis in which the matrix is upper triangular
+    - An orthonormal basis in which the matrix is lower triangular
+    - An orthonormal basis in which the matrix is diagonal
+    - A basis, orthonormal or not, in which the matrix is diagonal
+    - For each $k$ from $0$ to $n$ a subspace of dimension $k$ that $T$ maps into itself
+    answer:
+    - 0
+    - 1
+    - 4
+    explanation: The first is a theorem. Take its basis in the opposite order, and the matrix becomes lower triangular.
+      For the last, take the span of the first $k$ vectors of the first basis. If $Te_1 = 0$, $Te_2 = e_1$ and $Te_i = 0$
+      for all other $i$, there is no basis of eigenvectors at all. So the other two can fail.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/RowAndColumn.lean
+      declaration: Arche.Drills.Items.RowAndColumn.what_every_operator_has
+      scope: 'For every n and every operator on n-tuples of complex numbers the first, second and fifth item are proved
+        to exist, by the steps of the explanation: the opposite order of the basis, and the span of its first k vectors.
+        For every n from 2 on the operator of the explanation has a diagonal matrix in no basis, orthonormal or not.'
+- name: lengths
+  title: Rows and columns
+  show: 2
+  place: before "Nothing is left beside the diagonal"
+  note: '*Squares of absolute values.* The length of $(z_1, \dots, z_n)$ is the root of $|z_1|^2 + \dots + |z_n|^2$. If
+    $T$ commutes with its adjoint, then so does $T - \lambda$ for each number $\lambda$.'
+  items:
+  - id: dev.lin.spectral.normal.row-and-column/missing-in-the-column
+    marks: {purpose: comparing-rows-and-columns, capability: apply, about: [lin.channels.equal-norms, lin.spectral.normal-criterion],
+      needs: [], world: size three, load: 1}
+    form: numbers
+    question: A real $3$ by $3$ matrix $A$ satisfies $A^{\mathsf T}A = AA^{\mathsf T}$. Its first row is $(2, 2, 1)$, and
+      its first column has the entries $2, 1, c$ with $c > 0$. Find $c$.
+    rows:
+    - $c$
+    answer:
+    - 2
+    explanation: The entry in the first row and first column of $A^{\mathsf T}A$ is the square of the length of the first
+      column, and the one of $AA^{\mathsf T}$ is that of the first row. So $4 + 1 + c^2 = 4 + 4 + 1$, and $c = 2$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/RowAndColumn.lean
+      declaration: Arche.Drills.Items.RowAndColumn.missing_in_the_column
+      scope: For every real matrix of size three with the stated properties c is 2, and such a matrix exists. The first
+        entries of the two products are proved to be the sums of the squares of the first column and of the first row.
+  - id: dev.lin.spectral.normal.row-and-column/what-equal-lengths-give
+    marks: {purpose: comparing-rows-and-columns, capability: explain, about: [lin.channels.equal-norms], needs: [], world: all
+        sizes, load: 2, belief: 'If $T^*T = TT^*$, then $T$ and its adjoint have the same eigenvalues.'}
+    form: choice
+    many: true
+    question: Let $n \ge 1$, and let $T$ be an operator on $\mathbb{C}^n$ with $T^*T = TT^*$, where $T^*$ is its adjoint
+      for the usual inner product. What follows, for every such $T$, every vector $v$ and every number $\lambda$?
+    options:
+    - If $Tv = 0$, then $T^*v = 0$.
+    - If $Tv = \lambda v$, then $T^*v = \overline\lambda v$.
+    - If $Tv = \lambda v$, then $T^*v = \lambda v$.
+    - If $T(Tv) = 0$, then $Tv = 0$.
+    - $T^* = T$
+    answer:
+    - 0
+    - 1
+    - 3
+    explanation: $\|Tv\| = \|T^*v\|$ gives the first. The same for $T - \lambda$, whose adjoint is $T^* - \overline\lambda$,
+      gives the second. For the fourth let $w = Tv$. Then $Tw = 0$, so $T^*w = 0$, and $\|w\|^2 = \langle Tv, w \rangle
+      = \langle v, T^*w \rangle = 0$. The operator $T = i$ is not its own adjoint. For it the third and the last statement
+      are false.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/RowAndColumn.lean
+      declaration: Arche.Drills.Items.RowAndColumn.what_equal_lengths_give
+      scope: For every n and every operator that commutes with its adjoint, the equal lengths and the first, second and
+        fourth statement are proved for all v and all numbers. For every n from 1 on the operator i refutes the third statement,
+        at every v other than 0, and the last. It is also proved that T minus a number commutes with its adjoint, which
+        is T* minus the conjugate number.
+- name: normal
+  title: Decide without an eigenvector
+  show: 2
+  place: before "Several at once"
+  note: '*First compare lengths, then products.* The entries on the diagonal of the two products are the squares of the
+    lengths of the columns and of the rows. If all these agree, still compare the other entries.'
+  items:
+  - id: dev.lin.spectral.normal.row-and-column/which-have-perpendicular-eigenvectors
+    marks: {purpose: recognising-normal-matrices, capability: apply, about: [lin.spectral.normal], needs: [complex-numbers],
+      world: sizes two and three, load: 2, belief: 'Each row is as long as the column with the same number, so the matrix
+        is normal.'}
+    form: choice
+    many: true
+    question: For which of these matrices is there an orthonormal basis of $\mathbb{C}^2$ or $\mathbb{C}^3$ (with the usual
+      inner product) that consists of eigenvectors?
+    options:
+    - $\begin{pmatrix} 3 & 1 \\ -1 & 3 \end{pmatrix}$
+    - $\begin{pmatrix} 0 & 1 \\ 2 & 0 \end{pmatrix}$
+    - $\begin{pmatrix} 2 & i \\ i & 2 \end{pmatrix}$
+    - $\begin{pmatrix} 1 & i \\ i & 2 \end{pmatrix}$
+    - $\begin{pmatrix} 0 & 1 & 0 \\ 0 & 0 & 1 \\ 1 & 0 & 0 \end{pmatrix}$
+    answer:
+    - 0
+    - 2
+    - 4
+    explanation: Compare $A^*A$ with $AA^*$. For the first both are $10I$, for the third both are $5I$, and for the last
+      both are $I$. In the second the first row has the length $1$ and the first column the length $2$. In the fourth each
+      row is as long as its column. But the first entry of the second row is $i$ in $A^*A$ and $-i$ in $AA^*$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/RowAndColumn.lean
+      declaration: Arche.Drills.Items.RowAndColumn.which_have_perpendicular_eigenvectors
+      scope: The first, third and last matrix have an orthonormal basis of eigenvectors, the second and fourth have none.
+        This rests on the proved criterion that a complex matrix of any size has such a basis exactly if it commutes with
+        its conjugate transpose. The products, lengths and entries named in the explanation are proved too.
+  - id: dev.lin.spectral.normal.row-and-column/complete-the-matrix
+    marks: {purpose: recognising-normal-matrices, capability: apply, about: [lin.spectral.normal, lin.channels.equal-norms],
+      needs: [], world: size two, load: 1}
+    form: numbers
+    question: The real matrix $A = \begin{pmatrix} 1 & 3 \\ c & d \end{pmatrix}$ satisfies $A^{\mathsf T}A = AA^{\mathsf
+      T}$, but it is not symmetric. Find $c$ and $d$.
+    rows:
+    - $c$
+    - $d$
+    answer:
+    - -3
+    - 1
+    explanation: 'The first row and the first column have the same length, so $c^2 = 9$. Since $A$ is not symmetric, $c
+      = -3$. The products of the two columns and of the two rows must agree too: $3 + cd = c + 3d$. So $3 - 3d = -3 + 3d$,
+      and $d = 1$.'
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/RowAndColumn.lean
+      declaration: Arche.Drills.Items.RowAndColumn.complete_the_matrix
+      scope: For real c and d the matrix satisfies the equation and is not symmetric exactly if c = -3 and d = 1. The equation
+        is proved to say exactly that c squared is 9 and 3 + cd = c + 3d, and the matrix is symmetric exactly if c = 3.
+- name: together
+  title: Common eigenvectors
+  show: 2
+  place: before the proof from memory
+  note: '*Use the eigenvectors of the other matrix.* If all its eigenvectors for some eigenvalue lie on one line, everything
+    that commutes with it keeps this line. If they fill a larger space, only this space is kept.'
+  items:
+  - id: dev.lin.spectral.normal.row-and-column/commuting-with-a-reflection
+    marks: {purpose: using-common-eigenvectors, capability: apply, about: [lin.spectral.normal-commuting], needs: [], world: size
+        two, load: 1}
+    form: numbers
+    question: The real matrix $B = \begin{pmatrix} 5 & x \\ y & z \end{pmatrix}$ commutes with $\begin{pmatrix} 1 & 2 \\
+      2 & 1 \end{pmatrix}$, and $B$ sends $(1, 1)$ to $(8, 8)$. Find $z$ and the eigenvalue of $B$ for the eigenvector $(1,
+      -1)$.
+    rows:
+    - $z$
+    - eigenvalue
+    answer:
+    - 5
+    - 2
+    explanation: $(1, 1)$ and $(1, -1)$ are eigenvectors of the second matrix, with the different eigenvalues $3$ and $-1$.
+      So they are eigenvectors of $B$. From $5 + x = 8$ we get $x = 3$. Then $B$ sends $(1, -1)$ to $(2, y - z)$, which
+      must be $(2, -2)$. With $y + z = 8$ this gives $y = 3$ and $z = 5$. The eigenvalue is $2$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/RowAndColumn.lean
+      declaration: Arche.Drills.Items.RowAndColumn.commuting_with_a_reflection
+      scope: For real x, y, z the two conditions hold exactly if x = 3, y = 3 and z = 5, and then the eigenvalue for (1,
+        -1) is 2. Every real matrix of size two that commutes with the second matrix has the eigenvectors (1, 1) and (1,
+        -1). The note is proved for an eigenvector whose multiples are the only eigenvectors for its eigenvalue.
+  - id: dev.lin.spectral.normal.row-and-column/two-that-commute
+    marks: {purpose: using-common-eigenvectors, capability: explain, about: [lin.spectral.normal-commuting], needs: [],
+      world: all sizes, load: 2, belief: 'If two such operators commute, each eigenvector of one is an eigenvector of the
+        other.'}
+    form: choice
+    many: true
+    question: Let $n \ge 2$. Let $S$ and $T$ be operators on $\mathbb{C}^n$, with the adjoints $S^*$ and $T^*$ for the usual
+      inner product, and with $S^*S = SS^*$, $T^*T = TT^*$ and $ST = TS$. What follows, for all such $S$ and $T$?
+    options:
+    - $S + T$ commutes with its adjoint.
+    - $ST$ commutes with its adjoint.
+    - Each eigenvector of $S$ is an eigenvector of $T$.
+    - $ST^* = T^*S$
+    - $S$ and $T$ have the same eigenvalues.
+    answer:
+    - 0
+    - 1
+    - 3
+    explanation: There is an orthonormal basis of vectors that are eigenvectors of both. In it $S$, $T$, their adjoints,
+      their sum and their product are diagonal. This gives the first, the second and the fourth. For $S = 1$ every vector
+      other than $0$ is an eigenvector of $S$. But if $T$ has two different eigenvalues, the sum of an eigenvector for one
+      and an eigenvector for the other is not an eigenvector of $T$. And then $S$ and $T$ have different eigenvalues too.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/RowAndColumn.lean
+      declaration: Arche.Drills.Items.RowAndColumn.two_that_commute
+      scope: For every n and all such S and T the first, second and fourth statement are proved, and so is the orthonormal
+        basis of common eigenvectors in which S, T, their adjoints, their sum and their product are diagonal. For every
+        n from 2 on, S = 1 and an operator T with the eigenvalues 0 and 1 refute the third and the last statement.

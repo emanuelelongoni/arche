@@ -1,0 +1,188 @@
+owner: dev.alg.laws.boolean-operations.box-of-gates
+piles:
+- name: respect
+  title: What do all machines respect?
+  show: 2
+  place: after the definition of a clone
+  note: '*To build, or to forbid.* Either write down a machine, or find something that every gate in the box respects, that
+    is not lost by connecting, and that the wish does not have.'
+  items:
+  - id: dev.alg.laws.boolean-operations.box-of-gates/and-and-or-only
+    marks: {purpose: find-what-is-respected, capability: apply, about: [alg.laws.clone], needs: [], world: switches, load: 1,
+      belief: With enough gates one can build everything.}
+    form: choice
+    many: true
+    question: A machine has three switches $x, y, z$ and a lamp. It is made of "and" gates and "or" gates, as many as you
+      like, and no wire leads back. A switch may also be left without use. For which wishes is there such a machine? The
+      lamp shall burn exactly when
+    options:
+    - $x$ is on, or $y$ and $z$ are both on
+    - exactly one of the three is on
+    - $x$ and $y$ are in the same position
+    - $x$ is on, whatever $y$ and $z$ do
+    - at most two of the three are on
+    notes:
+    - ''
+    - Turn on one more switch.
+    - Turn on one more switch.
+    - ''
+    - Turn on one more switch.
+    answer:
+    - 0
+    - 3
+    explanation: 'For the first take "or" of $x$ and of "$y$ and $z$". For the fourth connect $x$ with the lamp. Turning
+      on a switch can never turn off the lamp, and this forbids the other three: from only $x$ on, turn on $y$, and "exactly
+      one" is lost. From all off, turn on $x$, and "the same position" is lost. From two on, turn on the third, and "at
+      most two" is lost.'
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/BoxOfGates.lean
+      declaration: Arche.Drills.Items.BoxOfGates.and_and_or_only
+      scope: 'There is a machine from "and" and "or" gates for the first and the fourth wish, and none for the other three,
+        where a machine is a term in the three switches. Also proved: the two machines of the explanation, that turning
+        on one more switch never turns off the lamp of any such machine with any number of switches, and for each of the
+        three other wishes the switch that the explanation turns on.'
+  - id: dev.alg.laws.boolean-operations.box-of-gates/only-one-kind-of-gate
+    marks: {purpose: find-what-is-respected, capability: recognise, about: [alg.laws.clone], needs: [], world: switches,
+      load: 2, belief: More current at the beginning gives more current at the end.}
+    form: choice
+    many: true
+    question: A box has only gates with two wires leading in, which give current exactly when *one* of the two wires has
+      current and the other has none. No wire leads back. What is true for every machine with one lamp that can be built
+      from such gates?
+    options:
+    - If all switches are off, the lamp is off.
+    - If all switches are on, the lamp is on.
+    - Turning on a switch never turns off the lamp.
+    - Each switch either changes the lamp every time it is turned, or it never does.
+    notes:
+    - ''
+    - Try a single gate.
+    - Try a single gate.
+    - ''
+    answer:
+    - 0
+    - 3
+    explanation: With $1$ for current, the gate gives $x + y$ modulo $2$. So a machine gives a sum of some of the switches,
+      where a switch that occurs an even number of times has no effect. If all are $0$, the sum is $0$. A switch that occurs
+      an odd number of times changes the sum whenever it is turned, and any other one never does. One gate with both switches
+      on gives no current, though it gives current when only one is on. This refutes the second and the third.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/BoxOfGates.lean
+      declaration: Arche.Drills.Items.BoxOfGates.only_one_kind_of_gate
+      scope: 'For machines with any number of switches the first and the fourth sentence are true of all of them, and the
+        second and the third are not, already for a single gate. Also proved: the machine gives the sum modulo 2 of the
+        switches that occur an odd number of times; such a switch changes the lamp every time it is turned, and any other
+        never does.'
+- name: gates
+  title: How much can one gate do?
+  show: 2
+  place: after the pause on maps that respect the order
+  note: '*Look at two positions first.* What does the gate do if all wires have current, and what if none has? Then ask
+    for "not".'
+  items:
+  - id: dev.alg.laws.boolean-operations.box-of-gates/one-gate-for-everything
+    marks: {purpose: build-from-one, capability: recognise, about: [alg.laws.boolean-operations], needs: [], world: switches,
+      load: 2, belief: Any gate that uses both wires is enough.}
+    form: choice
+    question: You may choose one kind of gate with two wires $x$ and $y$ leading in, and take as many of them as you like.
+      No wire leads back, and every wire that leads into a gate or to the lamp comes from a switch or from a gate. With
+      which of these can one build every machine with switches and one lamp? The gate gives current exactly when
+    options:
+    - both $x$ and $y$ are off
+    - exactly one of $x$ and $y$ is on
+    - $x$ is off or $y$ is on
+    - $x$ is on and $y$ is off
+    notes:
+    - ''
+    - What if all switches are off?
+    - What if all switches are on?
+    - What if all switches are off?
+    answer: 0
+    explanation: Call the first gate $g$. Then $g(x, x)$ is "not $x$", and $g(\text{not } x, \text{not } y)$ is "$x$ and
+      $y$". From "not" and "and" one gets "or", and with these three everything can be built. With the second gate the lamp
+      stays off when all switches are off. So it does with the fourth. With the third gate the lamp is on when all switches
+      are on. So none of these three can build "not".
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/BoxOfGates.lean
+      declaration: Arche.Drills.Items.BoxOfGates.one_gate_for_everything
+      scope: 'With the first gate every map from the positions of n ≥ 1 switches to {0, 1} can be built, and with each of
+        the other three not. Also proved: how "not", "and" and "or" come from the first gate, what the other three give
+        when all switches are off or all are on, and that none of the three gives "not".'
+  - id: dev.alg.laws.boolean-operations.box-of-gates/how-many-with-two
+    marks: {purpose: build-from-one, capability: apply, about: [alg.laws.boolean-operations], needs: [], world: switches,
+      load: 2, belief: Every gate gives infinitely many machines.}
+    form: numbers
+    question: Let there be two switches and one kind of gate with two wires $x$ and $y$, taken as often as you like. No
+      wire leads back, and every wire that leads into a gate or to the lamp comes from a switch or from a gate. Two machines
+      count as the same if their lamps agree at all four positions of the switches. A lamp may also be connected with a
+      switch directly. How many different machines are there?
+    rows:
+    - the gate gives current unless both wires have it
+    - the gate gives current if both wires have it
+    - the gate gives current if exactly one wire has it
+    answer:
+    - 16
+    - 3
+    - 4
+    explanation: 'From "not both" everything can be built, and there are $2^4$ ways to give one of two values to each of
+      four positions. From "and" one gets three maps: $x$, $y$ and $x \wedge y$. Nothing new comes from these. From the
+      third gate one gets the sums modulo $2$: $x$, $y$, $x + y$, and $x + x = 0$.'
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/BoxOfGates.lean
+      declaration: Arche.Drills.Items.BoxOfGates.how_many_with_two
+      scope: 'The three numbers, where machines are counted as maps on the four positions. Also proved: in the first case
+        they are all 16 maps, in the second exactly x, y and "x and y", in the third exactly x, y, x + y and 0.'
+- name: count
+  title: How large can it be?
+  show: 2
+  place: after the remark on the unknown algebra
+  note: '*An operation is a list of values.* How many entries does the list have if there are $n$ places? And how many choices
+    are there for each entry? The two numbers do not play the same part.'
+  items:
+  - id: dev.alg.laws.boolean-operations.box-of-gates/at-most-so-many
+    marks: {purpose: bound-by-values, capability: apply, about: [alg.laws.term-operations], needs: [], world: finite algebras,
+      load: 1, belief: The bound is the product of the two numbers.}
+    form: numbers
+    question: The algebra $A$ is finite. The algebra $B$ has the same operations, satisfies every equation that holds for
+      all elements of $A$, and is generated by $n$ elements. Then $B$ has at most as many elements as there are maps from
+      the lists of $n$ elements of $A$ to $A$. How many is this?
+    rows:
+    - $A$ has $2$ elements, $n = 3$
+    - $A$ has $3$ elements, $n = 1$
+    - $A$ has $1$ element, $n = 5$
+    answer:
+    - 256
+    - 27
+    - 1
+    explanation: 'There are $c^n$ lists of $n$ elements, and for each of them one of $c$ values. So the number is $c^{(c^n)}$:
+      $2^8 = 256$, then $3^3 = 27$, and $1$. If $A$ has only one element, then $x = y$ is an equation that holds in $A$,
+      so $B$ has only one element too.'
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/BoxOfGates.lean
+      declaration: Arche.Drills.Items.BoxOfGates.at_most_so_many
+      scope: The three numbers of maps, and the general number for c elements and lists of length n. For algebras with any
+        operations it is proved that B is finite and has at most so many elements, and that B has exactly one element if
+        A has one and B is generated by five. It is not claimed that a B with so many elements exists for every A.
+  - id: dev.alg.laws.boolean-operations.box-of-gates/infinite-with-finite-laws
+    marks: {purpose: bound-by-values, capability: recognise, about: [alg.laws.term-operations], needs: [], world: any, load: 2,
+      belief: Laws say nothing about the size.}
+    form: yesno
+    question: An infinite algebra $B$ satisfies every equation that holds for all elements of a certain finite algebra $A$
+      with the same operations. Can $B$ be generated by finitely many elements?
+    answer: false
+    explanation: If $n$ elements generate $B$, then $B$ is an image of the algebra of those maps from lists of $n$ elements
+      of $A$ to $A$ that are composed from the operations of $A$. There are only finitely many such maps, so $B$ would be
+      finite. An example of such a $B$ is the set of all sequences of zeros and ones, added modulo $2$ entry by entry.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/BoxOfGates.lean
+      declaration: Arche.Drills.Items.BoxOfGates.infinite_with_finite_laws
+      scope: 'The answer is no, for algebras with any operations and any finite number of generators. Also proved: B would
+        be an image of the algebra of the composed maps, of which there are finitely many; and the sequences of zeros and
+        ones, added modulo 2, are infinitely many, satisfy the laws of {0, 1} with this addition and are not generated by
+        finitely many elements.'

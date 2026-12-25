@@ -1,0 +1,188 @@
+owner: dev.alg.laws.unique-reading.open-places
+piles:
+- name: open
+  title: Count the open places
+  show: 2
+  place: after the proof of unique reading
+  note: '*One place is open at the start.* A symbol with $n$ places closes one and opens $n$, and a variable closes one.
+    Write the number below each letter, and look where it becomes $0$.'
+  items:
+  - id: dev.alg.laws.unique-reading.open-places/which-words-are-terms
+    marks: {purpose: count-open-places, capability: apply, about: [alg.laws.unique-reading], needs: [], world: words, load: 1,
+      belief: A word with the right symbols is a formula in any order.}
+    form: choice
+    many: true
+    question: Each symbol is written before the things it is applied to, without brackets. Let $+$ have two places and let
+      $-$ have one (the change of sign), and let $x$ and $y$ be variables. Which of these words are complete formulas?
+    options:
+    - $+ - x\,y$
+    - $- + x$
+    - $+\,x - y$
+    - $x + y$
+    - $- - x$
+    - $+\,x\,y\,-$
+    notes:
+    - ''
+    - What is still missing at the end?
+    - ''
+    - Where is the first formula over?
+    - ''
+    - Where is the formula over?
+    answer:
+    - 0
+    - 2
+    - 4
+    explanation: Count the open places, beginning with $1$. For $+ - x\,y$ one gets $2, 2, 1, 0$, for $+\,x - y$ one gets
+      $2, 1, 1, 0$, and for $- - x$ one gets $1, 1, 0$. The word $- + x$ ends with one open place. In $x + y$ and in $+\,x\,y\,-$
+      no place is open any more before the end.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/OpenPlaces.lean
+      declaration: Arche.Drills.Items.OpenPlaces.which_words_are_terms
+      scope: The words 0, 2 and 4 are complete formulas and the words 1, 3 and 5 are not, for the symbols with the given
+        numbers of places. The numbers of open places in the explanation are proved, and that in the words 3 and 5 a formula
+        is over before the end.
+  - id: dev.alg.laws.unique-reading.open-places/cut-into-arguments
+    marks: {purpose: count-open-places, capability: apply, about: [alg.laws.unique-reading], needs: [], world: words, load: 2,
+      belief: An argument is a single letter.}
+    form: numbers
+    question: Each symbol is written before the things it is applied to, without brackets. The symbol $f$ has three places,
+      $g$ has one, $c$ has none, and $x$ and $y$ are variables. The word $f g x f c y x g g y$ is a formula. How many letters,
+      symbols and variables together, does each of the three arguments of the first $f$ have?
+    rows:
+    - first argument
+    - second argument
+    - third argument
+    answer:
+    - 2
+    - 4
+    - 3
+    explanation: After the first $f$ three places are open. Two are open for the first time after $g x$, so this is the
+      first argument. Then $f$ makes it four, and with $c$, $y$, $x$ one goes down to three, two and one. One is open for
+      the first time after $f c y x$. The rest, $g g y$, closes the last place.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/OpenPlaces.lean
+      declaration: Arche.Drills.Items.OpenPlaces.cut_into_arguments
+      scope: The word is a formula, and the only way to write it as f followed by three formulas is with g x, f c y x and
+        g g y, which have 2, 4 and 3 symbols. The open places after all ten symbols are listed, as the explanation counts
+        them.
+- name: value
+  title: Values in different algebras
+  show: 2
+  place: after the trick with length and height
+  note: '*Work up the tree.* At each symbol only the values of its arguments may be used, and not what the arguments look
+    like.'
+  items:
+  - id: dev.alg.laws.unique-reading.open-places/one-term-three-values
+    marks: {purpose: evaluate-by-recursion, capability: apply, about: [alg.universal.variety], needs: [], world: numbers,
+      load: 1, belief: A formula has its value by itself.}
+    form: numbers
+    question: Each symbol is written before its two arguments. So $\wedge\, x \vee y\, z$ means $x \wedge (y \vee z)$. Put
+      in $x = 12$, $y = 2$, $z = 9$ for the first two values.
+    rows:
+    - if $\wedge$ is the greatest common divisor and $\vee$ the least common multiple
+    - if $\wedge$ is the smaller and $\vee$ the larger of two numbers
+    - if every variable gets the value $1$ and both symbols mean $(a, b) \mapsto a + b + 1$
+    answer:
+    - 6
+    - 9
+    - 5
+    explanation: First, the least common multiple of $2$ and $9$ is $18$, and the greatest common divisor of $12$ and $18$
+      is $6$. Then the larger of $2$ and $9$ is $9$, and the smaller of $12$ and $9$ is $9$. At last $1 + 1 + 1 = 3$ for
+      $\vee y\,z$, and $1 + 3 + 1 = 5$ for the whole. This is the number of symbols.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/OpenPlaces.lean
+      declaration: Arche.Drills.Items.OpenPlaces.one_term_three_values
+      scope: The word belongs to the tree of x ∧ (y ∨ z) and to no other one, and its three values are 6, 9 and 5, with
+        the steps of the explanation. That 5 is the number of symbols is proved for this word; for all formulas it is claim
+        m3 of the reading.
+  - id: dev.alg.laws.unique-reading.open-places/found-from-the-parts
+    marks: {purpose: evaluate-by-recursion, capability: recognise, about: [alg.universal.variety], needs: [], world: words,
+      load: 2, belief: Everything about a formula is found from its parts.}
+    form: choice
+    many: true
+    question: A formula with the symbol $+$ is either a variable or consists of $+$ and two shorter formulas $s$ and $t$.
+      We draw it as a tree, with $+$ at the top and the trees of $s$ and $t$ below. Which of these can always be found for
+      the whole if one knows only what they are for $s$ and for $t$?
+    options:
+    - the number of symbols
+    - the height of the tree
+    - the number of places at which a variable stands
+    - the number of different variables
+    - whether the variable $x$ occurs
+    notes:
+    - ''
+    - ''
+    - ''
+    - Compare $x + x$ with $x + y$.
+    - ''
+    answer:
+    - 0
+    - 1
+    - 2
+    - 4
+    explanation: The numbers of symbols are added, and one is added for $+$. The height is the larger of the two heights,
+      plus one. The numbers of places at which a variable stands are added. And $x$ occurs in the whole exactly if it occurs
+      in at least one of the two. But two formulas with one variable each can use the same variable or two different ones.
+      The formulas $x + x$ and $x + y$ are different in this, though their parts agree in the number.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/OpenPlaces.lean
+      declaration: Arche.Drills.Items.OpenPlaces.found_from_the_parts
+      scope: 'For any set of variables with two different ones: the number of symbols, the height, the number of places
+        at which a variable stands, and whether x occurs are each given by a rule from the same information on the two parts,
+        with the rules of the explanation. For the number of different variables there is no such rule, by x + x and x +
+        y.'
+- name: reach
+  title: What can be reached
+  show: 2
+  place: after the remark on uncountably many real numbers
+  note: '*Press keys until nothing new comes.* If you stop, you have found the smallest subset that is closed under the
+    keys and contains the given elements.'
+  items:
+  - id: dev.alg.laws.unique-reading.open-places/closed-under-gcd-and-lcm
+    marks: {purpose: generate, capability: apply, about: [alg.laws.values], needs: [], world: whole numbers, load: 2, belief: From
+        three numbers one gets at most a few more.}
+    form: numbers
+    question: Begin with some whole numbers. Whenever two numbers have been written down, you may also write down their
+      greatest common divisor and their least common multiple. How many different numbers can be written down in all, those
+      from the beginning included?
+    rows:
+    - from $3, 6, 12$
+    - from $4, 6$
+    - from $4, 6, 9$
+    answer:
+    - 3
+    - 4
+    - 9
+    explanation: 'Of $3, 6, 12$ each divides the next, so nothing new comes. From $4$ and $6$ one gets $2$ and $12$, and
+      then nothing new. The numbers $4, 6, 9$ are $2^2$, $2 \cdot 3$ and $3^2$. For $2^i 3^j$ one takes the smaller or the
+      larger of the exponents, separately for $2$ and for $3$. In this way all nine numbers with $i, j \le 2$ arise: first
+      $2, 1, 3$ and $12, 36, 18$, and these are all that were missing.'
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/OpenPlaces.lean
+      declaration: Arche.Drills.Items.OpenPlaces.closed_under_gcd_and_lcm
+      scope: The three numbers, with a list of all numbers that can be written down in each case; they form the smallest
+        set that contains the given numbers and is closed under both operations. The rule for the exponents of 2 and 3 is
+        proved for all exponents, and for 4, 6, 9 the result is the set of all 2^i 3^j with i, j ≤ 2.
+  - id: dev.alg.laws.unique-reading.open-places/one-number-for-all
+    marks: {purpose: generate, capability: recognise, about: [alg.laws.values], needs: [], world: real numbers, load: 2,
+      belief: With enough keys one reaches everything.}
+    form: yesno
+    question: A calculator adds, multiplies, changes the sign, and has keys for $\sin$, for $x \mapsto e^x$ and for every
+      rational number. Is there a real number $r$ such that every real number can be reached from $r$ with finitely many
+      keys?
+    answer: false
+    explanation: Whatever is reached is described by a finite word in $r$ and the symbols of the keys. There are countably
+      many keys, so there are only countably many such words, and each gives at most one number. But there are more than
+      countably many real numbers. So whatever $r$ is, some number cannot be reached. This argument does not name one.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/OpenPlaces.lean
+      declaration: Arche.Drills.Items.OpenPlaces.one_number_for_all
+      scope: The answer is no. There are countably many keys and countably many formulas in one variable, so from each r
+        only countably many real numbers are reached, and some real number is not. That the argument names no such number
+        is a remark and is not certified.

@@ -1,0 +1,97 @@
+# The mathematics that the reading states in its own prose and that no atom holds, with its certificates (R16).
+- id: m1
+  place: The opening and "Places that are still open"
+  claim: >-
+    With two-place symbols + and * written before their arguments the numbers of open places (beginning with 1) are 2,3,2,1,0 for * + 2 3 4 and 2,1,2,1,0 for + 2
+    * 3 4, with the values 20 and 14. For + * 2 + 3 4 * 5 6 they are 2,3,2,3,2,1,2,1,0, and the value is 44.
+  lean:
+    path: lean/Arche/Developments/OpenPlaces/Claim1.lean
+    declaration: Arche.Developments.OpenPlaces.Claim1.certificate
+    scope: All parts of the claim. Each of the three words is the word of exactly one term, and the value of this term is the one shown. The numbers are symbols without
+      places.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m2
+  place: The proof from memory
+  claim: >-
+    Let t be a term in prefix form. Reading t while k >= 1 places are open there are at least k open places before each symbol of t and k - 1 after the last one.
+    No term is a proper beginning of another term.
+  lean:
+    path: lean/Arche/Developments/OpenPlaces/Claim2.lean
+    declaration: Arche.Developments.OpenPlaces.Claim2.certificate
+    scope: All parts of the claim, for every signature and every set of variables. The numbers of open places are counted letter by letter, as the page does it.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m3
+  place: '"You need not evaluate in numbers"'
+  claim: >-
+    In the algebra 1,2,3,... in which each two-place symbol is (a,b) -> a + b + 1 and each variable has the value 1, the value of a term built with two-place symbols
+    is its length as a word. With max(a,b) + 1 it is the height of the tree (a variable has height 1).
+  lean:
+    path: lean/Arche/Developments/OpenPlaces/Claim3.lean
+    declaration: Arche.Developments.OpenPlaces.Claim3.certificate
+    scope: All parts of the claim, for any set of symbols that all have two places. The height is the largest number of vertices on a way from the top of the tree
+      to a leaf.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m4
+  place: '"The last sentence of the theorem has an amusing consequence"'
+  claim: >-
+    For every algebra on the set of real numbers with countably many operations and every countable (in particular finite) set S of real numbers, the subalgebra generated
+    by S is countable, so it is not the set of all real numbers.
+  lean:
+    path: lean/Arche/Developments/OpenPlaces/Claim4.lean
+    declaration: Arche.Developments.OpenPlaces.Claim4.certificate
+    scope: 'All parts of the claim, for countably many operations with any numbers of places. Also proved: more than countably many real numbers are out of reach.'
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m5
+  place: Problem "Begin somewhere else"
+  claim: >-
+    For a word w with n letters + and n + 1 letters x, written round a circle, exactly one of the 2n + 1 starting places gives a term. The word xx++x gives ++xxx,
+    starting with the first +. The 2n + 1 rotations are different words. The number of terms with n letters + and n + 1 letters x is binom(2n+1,n)/(2n+1), which is
+    1,1,2,5,14 for n = 0,...,4 (the Catalan numbers).
+  lean:
+    path: lean/Arche/Developments/OpenPlaces/Claim5.lean
+    declaration: Arche.Developments.OpenPlaces.Claim5.certificate
+    scope: 'All parts of the claim, for every n. The starting place is found as in the solution, by a cut where the lowest height is reached for the first time, and
+      the terms are counted by turning them. Also proved: there are binom(2n+1,n) words in all.'
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m6
+  place: Problem "A calculator with pairs"
+  claim: >-
+    In the algebra of pairs with (a,a')+(b,b') = (a+b,a'+b'), (a,a')(b,b') = (ab,a'b+ab') and (c,0) for each real c, the value at (r,1) of a term t in one variable
+    with +, * and real constants is (f(r), f'(r)), where f is the function of t. For t = x(x+3) and r = 2 it is (10,7). For a differentiable function g with value
+    a and derivative a' at r the composite sin(g) has the value sin a and the derivative a' cos a at r.
+  lean:
+    path: lean/Arche/Developments/OpenPlaces/Claim6.lean
+    declaration: Arche.Developments.OpenPlaces.Claim6.certificate
+    scope: All parts of the claim, for every term in one variable and every real r; that the function of the term is differentiable is proved too. That no other key
+      would do for the sine is not stated.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer

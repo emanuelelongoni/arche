@@ -1,0 +1,52 @@
+# What the reader works on alone at the end of the inquiry. The format is in README.md.
+- id: what-fits-between
+  title: What fits between?
+  question: |-
+    Let $m$ and $n$ be positive integers. We look for all commutative groups $B$ that can stand in a short exact sequence $0 \to \mathbb{Z}/m \to B \to \mathbb{Z}/n \to 0$. Groups that are isomorphic count as one.
+
+    1. Find all $B$ for $m = n = 2$, for $m = 2$, $n = 3$, and for $m = 2$, $n = 4$. Prove that your lists are complete.
+    2. Let $b$ be an element of $B$ over $1$. Then $n b$ comes from an element $k$ of $\mathbb{Z}/m$. Show that $B$ is known up to isomorphism if $m$, $n$ and $k$ are known. What changes if one takes another $b$?
+    3. Find all $B$ for $m = n = 4$. Then find a rule for all $m$ and $n$.
+    4. What happens if one takes $\mathbb{Z}$ in place of $\mathbb{Z}/m$, or in place of $\mathbb{Z}/n$?
+  good:
+    - "For each group in a list the two maps are given, and not only the group."
+    - "It is shown that groups in a list are not isomorphic, for example by the number of steps after which their elements are back at zero."
+    - "The rule in the third part is tested in a case that was not used to find it."
+  note: |-
+    For $m = n = 4$ there are three: $\mathbb{Z}/16$, $\mathbb{Z}/2 \oplus \mathbb{Z}/8$ and $\mathbb{Z}/4 \oplus \mathbb{Z}/4$. In general there is one for each common divisor $d$ of $m$ and $n$, namely $\mathbb{Z}/d \oplus \mathbb{Z}/\frac{mn}{d}$.
+  why: |-
+    *Give the carry a name.* One element $k$ is enough to tell what the two ends leave open, though different $k$ can give the same group.
+- id: squared-paper-glued
+  title: Squared paper, glued
+  question: |-
+    Take a piece of squared paper with three rows of three squares. Glue the right side to the left side, so that the rows close up, and the upper side to the lower side, so that the columns close up. Count corners, edges and squares, each only once after the gluing. Let $C_0$, $C_1$, $C_2$ be the vector spaces over a field $F$ with the corners, edges and squares as bases. Give each edge a direction, and choose for each square a sense of going round it. An edge goes to its end minus its beginning. A square goes to the sum of its four edges, with a minus sign where one goes against the direction of the edge.
+
+    1. Show that this is a complex, and find the dimensions of $H_0$, $H_1$ and $H_2$. Describe walks whose classes are a basis of $H_1$.
+    2. Now glue the upper side to the lower one in the opposite order: its first, second and third edge from the left go to the third, second and first edge below, each with its ends exchanged. The left and right sides are glued as before. What do you get now? Try it with real numbers, and then with the field that has only $0$ and $1$.
+    3. Do the dimensions change if one takes a paper with more squares, say four rows of five? Look at both gluings. Find out, and prove what you can.
+    4. Which shapes can you tell apart with these three numbers? Choose some of your own.
+  good:
+    - "The numbers are found by an argument on what dies and what arrives, and not only by a computer."
+    - "It is shown that no combination of the chosen walks is a combination of walks round squares, except the one with all coefficients $0$."
+    - "The difference between the two fields in the second part is explained by one sum of squares or of edges."
+  note: |-
+    After the first gluing there are $9$ corners, $18$ edges and $9$ squares, and the dimensions are $1, 2, 1$ for every field. After the second one they are $1, 1, 0$ over the real numbers and $1, 2, 1$ over the field with two elements.
+  why: |-
+    *Two subjects in one calculation.* The question is about shapes, and the answer is found with kernels and images.
+- id: from-one-row-to-the-next
+  title: From one row to the next
+  question: |-
+    Let two short exact sequences $0 \to A \xrightarrow{f} B \xrightarrow{g} C \to 0$ and $0 \to A' \xrightarrow{f'} B' \xrightarrow{g'} C' \to 0$ be joined by linear maps $\alpha$, $\beta$, $\gamma$, and let both squares commute.
+
+    1. Take $0 \to \mathbb{Z}/2 \to \mathbb{Z}/4 \to \mathbb{Z}/2 \to 0$ twice, and let all three maps multiply by $2$. Find the three kernels and the three cokernels. Show that $f$ and $g$ give maps $\ker \alpha \to \ker \beta \to \ker \gamma$, and that $f'$ and $g'$ give maps between the cokernels. Where are these exact?
+    2. In general $\ker \beta \to \ker \gamma$ need not be surjective. Take $c$ in $\ker \gamma$, and try to find an element of $\ker \beta$ over it, by moving along the arrows. What stands in the way is an element of $A'$. How far does it depend on your choices?
+    3. Make a map $\ker \gamma \to A' / \alpha(A)$ from this, and show that it is linear and that you get an exact sequence with six terms.
+    4. Use the sequence. What does it say about the sizes if all modules are finite? What does it say if $\alpha$ and $\gamma$ are isomorphisms? Choose two exact sequences from a subject that you know, and see what the six terms mean there.
+  good:
+    - "At each step of the walk it is said which assumption is used."
+    - "It is shown that the new map does not depend on what was chosen."
+    - "Exactness is proved at each place in both directions."
+  note: |-
+    In the first part all six modules have two elements, and the map from $\ker \beta$ to $\ker \gamma$ is $0$. The new map sends $1$ to $1$. The sequence $0 \to \ker \alpha \to \ker \beta \to \ker \gamma \to \operatorname{coker} \alpha \to \operatorname{coker} \beta \to \operatorname{coker} \gamma \to 0$ is always exact. This is known as the snake lemma.
+  why: |-
+    *Look at what stands in the way.* A walk that fails can still leave something behind, and here it is a new map.

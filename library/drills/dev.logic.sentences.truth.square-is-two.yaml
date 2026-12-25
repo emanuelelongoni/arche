@@ -1,0 +1,227 @@
+owner: dev.logic.sentences.truth.square-is-two
+piles:
+- name: marks
+  title: Read the marks
+  show: 2
+  place: after "just as inconvenient"
+  note: '*Name or statement?* A term names a thing. A formula says something. If you can ask "is it so?", it is a formula,
+    and if you can ask "which one?", it is a term.'
+  items:
+  - id: dev.logic.sentences.truth.square-is-two/formula-or-not
+    marks: {purpose: read-formula, capability: recognise, about: [logic.sentences.language], needs: [], world: the language
+        of calculating, load: 1, belief: Whatever contains a quantifier is a formula.}
+    form: choice
+    many: true
+    question: A language has the constants $0$ and $1$ and the function symbols $+$ and $\cdot$ with two places, and no
+      other symbols besides variables, equality, the signs $\neg, \land, \lor, \to$ and the quantifiers. Brackets may be
+      set as usual. Which of these are formulas?
+    options:
+    - $x \cdot x + 1$
+    - $x \cdot x = 1 + 1$
+    - $\exists x \; x = x \cdot x$
+    - $\forall x \; (x + 1)$
+    - $(x = 0) + (y = 0)$
+    notes:
+    - Does this say something, or name something?
+    - ''
+    - ''
+    - What is said of every $x$ here?
+    - What is the sum of two statements?
+    answer:
+    - 1
+    - 2
+    explanation: 'The first is a term: it names a thing and says nothing. The second is an equation between two terms. The
+      third is an equation with a quantifier in front. In the fourth a quantifier stands in front of a term, and in the
+      fifth two equations are added. Neither can be formed by the rules.'
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/SquareIsTwo.lean
+      declaration: Arche.Drills.Items.SquareIsTwo.formula_or_not
+      scope: The second and the third row of signs can be formed by the rules for formulas, and the other three cannot,
+        however brackets are set or left out. The first row is a term, what stands behind the quantifier in the fourth is
+        a term, and the two bracketed parts of the fifth are formulas.
+  - id: dev.logic.sentences.truth.square-is-two/which-are-free
+    marks: {purpose: free-or-bound, capability: apply, about: [logic.sentences.language], needs: [], world: the language
+        of calculating, load: 2, belief: A variable that is bound somewhere is not free.}
+    form: choice
+    many: true
+    question: Which variables have a free occurrence in this formula? $$\exists y \, \bigl( y \cdot y = x \land \forall
+      w \; w \cdot z = z \cdot w \bigr) \land \neg \, x = y$$
+    options:
+    - $x$
+    - $y$
+    - $z$
+    - $w$
+    notes:
+    - ''
+    - ''
+    - ''
+    - Look for a $w$ outside the part with $\forall w$.
+    answer:
+    - 0
+    - 1
+    - 2
+    explanation: The variables $x$ and $z$ are bound by no quantifier. The $y$ inside the large brackets is bound by $\exists
+      y$, but the last $y$ stands outside of them, so it is free. The variable $w$ occurs only in the part with $\forall
+      w$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/SquareIsTwo.lean
+      declaration: Arche.Drills.Items.SquareIsTwo.which_are_free
+      scope: The variables with a free occurrence are exactly x, y and z. The formula has no quantifier for x or z, the
+        y is free in the last part and not in the part with ∃y, and w occurs only in the part with ∀w.
+- name: worlds
+  title: One sentence, many worlds
+  show: 3
+  place: after "but not Q"
+  note: '*Compute, do not guess.* Say what each mark means in the given world, and what is asked of the elements. In a finite
+    world one can try them one after the other. The marks may mean something other than usual.'
+  items:
+  - id: dev.logic.sentences.truth.square-is-two/square-is-two
+    marks: {purpose: truth-in-structure, capability: apply, about: [logic.sentences.truth], needs: [], world: numbers and
+        clocks, load: 2, belief: The truth of a sentence does not depend on the structure.}
+    form: choice
+    many: true
+    question: Clock arithmetic with $q$ hours means the numbers $0, \dots, q - 1$, where one adds or multiplies and takes
+      the remainder on division by $q$. In which of these structures is the sentence $\exists y \; y \cdot y = 1 + 1$ true?
+    options:
+    - The real numbers $\ge 0$
+    - Clock arithmetic with $q = 3$
+    - Clock arithmetic with $q = 4$
+    - Clock arithmetic with $q = 14$
+    - Clock arithmetic with $q = 17$
+    notes:
+    - ''
+    - Write down the three squares.
+    - Write down the four squares.
+    - ''
+    - ''
+    answer:
+    - 0
+    - 3
+    - 4
+    explanation: Among the real numbers $\ge 0$ take $\sqrt{2}$. With $q = 14$ take $4$, since $16$ leaves the remainder
+      $2$. With $q = 17$ take $6$, since $36$ leaves the remainder $2$. With $q = 3$ the squares are $0, 1, 1$, and with
+      $q = 4$ they are $0, 1, 0, 1$, and $2$ is not among them.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/SquareIsTwo.lean
+      declaration: Arche.Drills.Items.SquareIsTwo.square_is_two
+      scope: With truth in a structure defined as in the atom, the sentence is true in the real numbers that are at least
+        0 and with q = 14 and q = 17, and false with q = 3 and q = 4. The reasons of the explanation are proved too.
+  - id: dev.logic.sentences.truth.square-is-two/how-many-squares
+    marks: {purpose: truth-in-structure, capability: apply, about: [logic.sentences.truth], needs: [], world: clocks, load: 2,
+      belief: Half of all elements are squares.}
+    form: numbers
+    question: Clock arithmetic with $q$ hours means the numbers $0, \dots, q - 1$, where one adds or multiplies and takes
+      the remainder on division by $q$. For how many elements $x$ is the formula $\exists y \; y \cdot y = x$ true?
+    rows:
+    - $q = 7$
+    - $q = 5$
+    - $q = 8$
+    answer:
+    - 4
+    - 3
+    - 3
+    explanation: One has to count the squares. For $q = 7$ they are $0, 1, 2, 4$. For $q = 5$ they are $0, 1, 4$. For $q
+      = 8$ the squares of $0, \dots, 7$ are $0, 1, 4, 1, 0, 1, 4, 1$, so there are three, $0, 1, 4$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/SquareIsTwo.lean
+      declaration: Arche.Drills.Items.SquareIsTwo.how_many_squares
+      scope: The formula is true for 4 elements with q = 7, for 3 with q = 5 and for 3 with q = 8, and these elements are
+        the ones listed in the explanation.
+  - id: dev.logic.sentences.truth.square-is-two/something-to-cancel
+    marks: {purpose: truth-in-structure, capability: recognise, about: [logic.sentences.truth], needs: [], world: numbers
+        and clocks, load: 1, belief: A sentence that is true for a large set is true for its parts.}
+    form: choice
+    many: true
+    question: Clock arithmetic with $q$ hours means the numbers $0, \dots, q - 1$, where one adds or multiplies and takes
+      the remainder on division by $q$. In which structures is the sentence $\forall x \, \exists y \; x + y = 0$ true?
+    options:
+    - The natural numbers $0, 1, 2, \dots$
+    - The integers
+    - The real numbers $\ge 0$
+    - Clock arithmetic with $q = 5$
+    notes:
+    - Try $x = 1$.
+    - ''
+    - Try $x = 1$.
+    - ''
+    answer:
+    - 1
+    - 3
+    explanation: 'In the integers take $-x$ for $y$. On a clock with $5$ hours take $5 - x$, and $0$ for $x = 0$. For the
+      natural numbers and for the real numbers that are at least $0$ the element $x = 1$ shows that the sentence is false:
+      no sum $1 + y$ is $0$ there.'
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/SquareIsTwo.lean
+      declaration: Arche.Drills.Items.SquareIsTwo.something_to_cancel
+      scope: The sentence is false in the natural numbers, taken with 0, and in the real numbers that are at least 0, and
+        true in the integers and with q = 5. The elements and the reasons of the explanation are proved too.
+- name: insert
+  title: Will it be caught?
+  show: 2
+  place: after "This is just the condition"
+  note: '*First the place, then the term.* Go to each free occurrence of the letter that is replaced. Which quantifiers
+    stand over it? Their letters must not occur in what you insert.'
+  items:
+  - id: dev.logic.sentences.truth.square-is-two/safe-to-insert
+    marks: {purpose: catch, capability: apply, about: [logic.sentences.substitution, logic.sentences.false-substitution],
+      needs: [], world: the language of calculating, load: 2, belief: A term may be inserted wherever a variable stands.}
+    form: choice
+    many: true
+    question: In the language with the signs $0, 1, +, \cdot$ the formula $\exists y \; y + y = x$ says of $x$ that it is
+      twice something. Which terms $t$ may be put in place of $x$, so that in every structure the new formula says the same
+      of the value of $t$?
+    options:
+    - $z$
+    - $y$
+    - $z + z$
+    - $y + 1$
+    - $1$
+    notes:
+    - ''
+    - What does the new formula say?
+    - ''
+    - Which quantifier stands over the place?
+    - ''
+    answer:
+    - 0
+    - 2
+    - 4
+    explanation: In $z$, $z + z$ and $1$ no $y$ occurs, so they may be inserted. The terms $y$ and $y + 1$ are caught by
+      $\exists y$, and here this changes what is said. With $y$ one gets $\exists y \; y + y = y$. In the natural numbers
+      this is true, because of $0$, also if $y$ was given the value $1$, which is not twice something. With $y + 1$ one
+      gets $\exists y \; y + y = y + 1$, which is true there because of $1$, whatever $y$ was given. But if $y$ was given
+      $0$, the value of $y + 1$ is $1$, which is not twice something.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/SquareIsTwo.lean
+      declaration: Arche.Drills.Items.SquareIsTwo.safe_to_insert
+      scope: With z, z + z or 1 in place of x, the new formula is true in every structure and for every assignment exactly
+        if the old one is true of the value of the term. For y and y + 1 this fails in the natural numbers. The two formulas
+        of the explanation and what it says of them are proved, and that a term is caught exactly if y occurs in it.
+  - id: dev.logic.sentences.truth.square-is-two/letters-under-a-sum
+    marks: {purpose: catch, capability: apply, about: [logic.sentences.false-substitution], needs: [], world: sums, load: 2,
+      belief: To insert k one writes k for n everywhere.}
+    form: numbers
+    question: Let $S(n) = \sum_{k = 1}^{3} (n + k)$ for every number $n$.
+    rows:
+    - What is $S(2)$?
+    - Let $k$ have the value $5$. What is $S(k)$?
+    - What is $\sum_{k = 1}^{3} (k + k)$?
+    answer:
+    - 12
+    - 21
+    - 12
+    explanation: 'We have $S(n) = (n + 1) + (n + 2) + (n + 3) = 3n + 6$. So $S(2) = 12$ and $S(5) = 21$. The last sum is
+      $2 + 4 + 6 = 12$. It is not what $S(k)$ means, for the inserted $k$ was caught by the sum sign: $S(k) = 3k + 6$ depends
+      on the value of $k$, and the last sum does not. Only for the value $2$ the two happen to be equal.'
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/SquareIsTwo.lean
+      declaration: Arche.Drills.Items.SquareIsTwo.letters_under_a_sum
+      scope: The three numbers 12, 21 and 12, with n and k real numbers. Also S(n) = 3n + 6 for every n, and S(k) equals
+        the last sum exactly if k has the value 2.

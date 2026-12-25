@@ -1,0 +1,118 @@
+# The mathematics that the reading states in its own prose and that no atom holds, with its certificates (R16).
+- id: m1
+  place: '"Everything below" and "One theorem, three proofs"'
+  claim: >-
+    Strong induction from ordinary induction by the claim Q(n) "all m < n have P"; least element from strong induction; no endless descent from least element; strong
+    induction from no endless descent. In general: for a relation "below" on any set the three statements (induction over everything below; every non-empty subset
+    has an element with nothing of the subset below it; no endless descending sequence) are equivalent.
+  lean:
+    path: lean/Arche/Developments/NobodyInTheMiddle/Claim1.lean
+    declaration: Arche.Developments.NobodyInTheMiddle.Claim1.certificate
+    scope: All parts of the claim. Strong induction is derived from ordinary induction, by the claim Q(n), on every system with a zero and a step in which nothing
+      lies below zero, and below n + 1 lie exactly n and what lies below n. The equivalence of the three statements is proved for every relation on every set; the
+      way from "no endless descent" to strong induction uses the axiom of choice.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m2
+  place: '"The stamps, and the birthdays"'
+  claim: >-
+    3a+5b represents every n >= 8 and exactly 1, 2, 4, 7 are not representable. The step of the page (n-3 is among the numbers >= 8) is available exactly for n >=
+    11. The same step with 7 in place of 8 would give a false claim. For the birthdays: for n >= 2 the claim for all n-tuples implies the claim for all (n+1)-tuples
+    (in any set), for n = 1 it does not (a set with two elements); if any two elements of a set are equal, all n-tuples are constant.
+  lean:
+    path: lean/Arche/Developments/NobodyInTheMiddle/Claim2.lean
+    declaration: Arche.Developments.NobodyInTheMiddle.Claim2.certificate
+    scope: 'All parts of the claim. The part about the birthdays is proved for n-tuples in every set. Also proved: the first n and the last n of n + 1 places have
+      a common place exactly for n ≥ 2.'
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m3
+  place: '"One theorem, three proofs": a prime divisor'
+  claim: >-
+    For n > 1, prime meaning > 1 and not a product of two smaller numbers: this agrees with the usual definition; n is prime or n = ab with 1 < a, b < n; the least
+    divisor > 1 of n is prime; so every n > 1 has a prime divisor.
+  lean:
+    path: lean/Arche/Developments/NobodyInTheMiddle/Claim3.lean
+    declaration: Arche.Developments.NobodyInTheMiddle.Claim3.certificate
+    scope: All parts of the claim, for Lean's natural numbers. The existence of a prime divisor is proved in the file three times, with the three tools of the page.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m4
+  place: '"What does below mean?": the sweets'
+  claim: >-
+    Bags (r, b) of natural numbers; a move takes one blue, or one red and adds any number k >= 0 of blue. Every sequence of moves ends (no endless sequence). For
+    a start with at least one red sweet there are games of every length, more exactly: for every L there is a game with at least L moves; for r = 0 the game has exactly
+    b moves. Each move goes to a bag below in the order "red first, then blue"; below (3,0) and above (2,0) there are infinitely many bags; this order has no endless
+    descent, every non-empty set of bags has a least element.
+  lean:
+    path: lean/Arche/Developments/NobodyInTheMiddle/Claim4.lean
+    declaration: Arche.Developments.NobodyInTheMiddle.Claim4.certificate
+    scope: 'All parts of the claim. Also proved: with at least one red sweet the possible numbers of moves are exactly those from r + b on, a game stops only at the
+      empty bag, and strong induction works for bags.'
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m5
+  place: The problem "A bar of chocolate"
+  claim: >-
+    A rectangle of a x b squares (a, b >= 1) is broken along a line into a1 x b and a2 x b with a1 + a2 = a, or likewise in the other direction, until only 1 x 1
+    is left: every complete breaking has exactly ab - 1 breaks. Also: from a list of pieces each break makes one piece more.
+  lean:
+    path: lean/Arche/Developments/NobodyInTheMiddle/Claim5.lean
+    declaration: Arche.Developments.NobodyInTheMiddle.Claim5.certificate
+    scope: 'All parts of the claim, with the proof by counting pieces. The pieces are a multiset of pairs (a, b), and a break replaces one of them by its two parts.
+      Also proved: a complete breaking exists. The proof by strong induction in part 1 of the solution is not formalised.'
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m6
+  place: The problem "Twenty-one matches"
+  claim: >-
+    Game with n matches, a move takes 1, 2 or 3, whoever takes the last match wins: the player to move can force a win iff 4 does not divide n; with 21 the first
+    move 1 leaves 20. The game of the sweets, whoever eats the last sweet wins: with 0 red and b blue the player to move wins iff b is odd; with 1 red and any b the
+    player to move wins.
+  lean:
+    path: lean/Arche/Developments/NobodyInTheMiddle/Claim6.lean
+    declaration: Arche.Developments.NobodyInTheMiddle.Claim6.certificate
+    scope: 'All parts of the claim. "Can force a win" is defined inductively: there is a move after which one can force a win again, whatever the other player answers.
+      Also proved: where the player to move cannot force a win, the other player can, and with 21 matches the first move to 20 is the only one that wins.'
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m7
+  place: The problem "Fractions made of ones"
+  claim: >-
+    For natural numbers 0 < p < q let n be the least number with np >= q. Then (n-1)p < q, p/q - 1/n = (np-q)/(nq), 0 <= np-q < p and np - q < q, so what is left
+    is smaller than 1/n. Hence the procedure ends and p/q is a sum of different fractions 1/n. For 4/13: 1/4 + 1/18 + 1/468.
+  lean:
+    path: lean/Arche/Developments/NobodyInTheMiddle/Claim7.lean
+    declaration: Arche.Developments.NobodyInTheMiddle.Claim7.certificate
+    scope: 'All parts of the claim, for the procedure that takes away the largest fraction 1/n each time. Also proved: the procedure has at most p steps, its result
+      is unique, and the denominators n grow from step to step.'
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer

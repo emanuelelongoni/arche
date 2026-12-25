@@ -2,6 +2,14 @@ id: algebra
 title: Algebras
 shape: 'A row of young trees that share a root: linear algebra with extra structure.'
 treatises:
+  - id: first-algebras
+    title: First words
+    about: Operations, laws, closures and exact sequences, from the beginning.
+    inquiries:
+      - id: structures
+      - id: laws
+      - id: two-orders
+      - id: sequences
   - id: homological
     title: Exactness and its failure
     about: What a construction loses, and how to keep account of it.
@@ -10,7 +18,7 @@ treatises:
         question: What is lost when an exact sequence passes through a construction?
         readings:
           - id: what-exact-sequence-say
-            question: What does an exact sequence say?
+            question: What do maps and tensor products keep of an exact sequence?
             role: spine
             atoms:
               - mod.exact.euler
@@ -82,10 +90,10 @@ treatises:
               - grp.extensions.split-iff-class-zero
               - grp.extensions.finite-derived-finitely-generated
               - grp.extensions.equivalence-is-isomorphism
+              - grp.cohomology.baer-sum
             missing:
               - kind: comparison
-                what: 'The Baer sum of module extensions and the sum of cocycles for group extensions: the same diagonal and
-                  codiagonal, with the place where commutativity of the kernel is used'
+                what: 'The Baer sum of module extensions beside that of group extensions (grp.cohomology.baer-sum, which is held): one construction, with the place where commutativity of the kernel is used'
                 why: The bridge's whole content.
       - id: resolutions
         question: How long must a resolution be?
@@ -132,14 +140,11 @@ treatises:
           - id: what-remains-when-only-homology-counts
             question: What remains of complexes when only their homology counts?
             role: spine
-            atoms: []
-            missing:
-              - kind: definition
-                what: The derived category of an abelian category, with triangles from cones
-                why: The question's answer. The library has cones of two-term complexes and localisation at a Serre subcategory.
-              - kind: statement
-                what: Derived functors by acyclic resolutions agree
-                why: Lets sheaf cohomology and Ext be computed by whatever is at hand.
+            atoms:
+              - cat.derived.category
+              - cat.derived.roofs
+              - cat.derived.triangles
+              - mod.homological.acyclic
       - id: spectral-sequences
         question: What can be computed one page at a time?
         readings:
@@ -149,16 +154,14 @@ treatises:
             atoms:
               - mod.columns.total
               - mod.columns.pages
+              - mod.spectral.sequence
+              - mod.spectral.convergence
+              - mod.spectral.double
+              - grp.cohomology.five-term
             missing:
-              - kind: definition
-                what: The spectral sequence of a filtered complex, with its pages and convergence for bounded filtrations
-                why: The atlas inquiry has one worked example and no general atom.
               - kind: statement
-                what: The two spectral sequences of a double complex, and the balance of Tor from them
+                what: The balance of Tor read from the two spectral sequences of a double complex (mod.spectral.double, which is held)
                 why: First use, and a second proof of a theorem already held.
-              - kind: statement
-                what: The Lyndon–Hochschild–Serre spectral sequence in low degrees (inflation–restriction with five terms)
-                why: Joins it to group extensions.
   - id: quivers
     title: Algebras drawn as pictures
     about: Modules as diagrams of vector spaces.
@@ -196,11 +199,8 @@ treatises:
           - id: what-first-infinite-list
             question: What does the first infinite list of pictures look like?
             role: spine
-            atoms: []
-            missing:
-              - kind: example
-                what: 'The Kronecker quiver: a one-parameter family of indecomposable modules, listed'
-                why: What survives when the diagram is no longer of finite type.
+            atoms:
+              - ring.quivers.eg-kronecker
       - id: krull-schmidt
         question: Is the decomposition into indecomposable pieces unique?
         readings:
@@ -213,10 +213,7 @@ treatises:
               - grp.series.fitting-lemma
               - grp.series.krull-remak-schmidt
               - ring.quivers.krull-schmidt
-            missing:
-              - kind: refuted-claim
-                what: Decompositions into indecomposable modules are unique over every ring (witness over $\mathbb{Z}[\sqrt{-5}]$)
-                why: Shows what fails without finite length. ring-valuations/7 (Steinitz) contains the computation.
+              - mod.exact.false-unique-decomposition
       - id: morita
         question: When do two different rings have the same modules?
         readings:
@@ -227,13 +224,10 @@ treatises:
               - ring.ideals.matrix-lattice
               - ring.ideals.matrix-quotient
               - ring.ideals.simple-matrices
-            missing:
-              - kind: statement
-                what: 'Morita''s theorem: rings with equivalent module categories are exactly endomorphism rings of progenerators'
-                why: An inquiry of two trees with no atom.
-              - kind: statement
-                what: The centre is a Morita invariant, and commutative Morita equivalent rings are isomorphic
-                why: First thing one asks.
+              - ring.morita.progenerator
+              - ring.morita.theorem
+              - ring.morita.centre
+              - ring.morita.eg-matrices
   - id: lie
     title: The bracket
     about: 'Lie algebras: linear algebra of infinitesimal symmetry.'
@@ -294,17 +288,10 @@ treatises:
             atoms:
               - top.haar.su-two
               - ring.lie-representations.casimir
+              - ring.lie-structure.jacobson-morozov
+              - comb.order.lefschetz
             nearby:
               - top.haar.orthogonality
-            missing:
-              - kind: statement
-                what: 'The theorem of Jacobson and Morozov: every nilpotent element of a semisimple Lie algebra lies in a
-                  copy of $\mathfrak{sl}_2$'
-                why: The question "why so much?" is answered by this.
-              - kind: example
-                what: 'The hard Lefschetz pattern: $\mathfrak{sl}_2$ acting on the subsets of a finite set, and a proof of
-                  Sperner''s theorem from it'
-                why: Bridge to combinatorics with a new proof of a theorem already held.
       - id: lie-classification
         question: Why are there so few simple Lie algebras?
         readings:
@@ -336,15 +323,10 @@ treatises:
           - id: how-algebra-becomes-roots
             question: How does a Lie algebra become a set of roots, and come back?
             role: spine
-            atoms: []
-            missing:
-              - kind: statement
-                what: The root space decomposition of a semisimple Lie algebra over $\mathbb{C}$, and that its roots form
-                  a root system
-                why: The library has both ends (Cartan's criterion, root systems) and not the passage.
-              - kind: statement
-                what: 'Serre''s relations: a semisimple Lie algebra from its Cartan matrix'
-                why: The passage back.
+            atoms:
+              - ring.lie-structure.jordan
+              - ring.lie-structure.roots
+              - ring.lie-structure.serre
       - id: weights
         question: What labels the representations of a simple Lie algebra?
         readings:
@@ -354,13 +336,8 @@ treatises:
             atoms:
               - ring.lie-representations.highest
               - ring.lie-representations.sl-three
-            missing:
-              - kind: statement
-                what: The theorem of the highest weight for semisimple Lie algebras
-                why: The library proves it for $\mathfrak{sl}_3$.
-              - kind: statement
-                what: Weyl's character formula, with the case of $\mathfrak{sl}_n$ from Schur polynomials
-                why: Joins weights to tableaux.
+              - ring.lie-structure.highest-weight
+              - ring.lie-structure.weyl-character
   - id: hopf
     title: Multiplications with symmetry
     about: Clifford algebras, Hopf algebras and knots.
@@ -419,11 +396,7 @@ treatises:
             atoms:
               - ring.hopf.function-algebras
               - ring.hopf.taft
-            missing:
-              - kind: statement
-                what: 'The theorem of Tannaka for finite groups: a group is the group of tensor automorphisms of the forgetful
-                  functor on its representations'
-                why: The atlas question "can a group be recovered from its representations?" sits in two trees with no atom.
+              - grp.chars.tannaka
       - id: yang-baxter
         question: How does a solution of the Yang–Baxter equation tie a knot?
         readings:
@@ -448,10 +421,7 @@ treatises:
               - top.knots.bracket
               - top.knots.jones
               - cat.monoidal.traces
-            missing:
-              - kind: example
-                what: The quantum group $U_q(\mathfrak{sl}_2)$, its two-dimensional module and its $R$-matrix
-                why: The link between Hopf algebras and the bracket polynomial; both ends are held.
+              - ring.hopf.eg-quantum-sl-two
   - id: universal
     title: Laws and structures
     about: Algebra that does not say which algebra it is.
@@ -470,18 +440,15 @@ treatises:
               - cat.forks.image-scheme
               - cat.forks.scheme-group
               - grp.homs.first-isomorphism
+              - alg.universal.variety
+              - alg.universal.free
+              - alg.universal.birkhoff
+              - alg.universal.malcev
             nearby:
               - cat.forks.scheme-law
               - grp.order.classes-equal-or-disjoint
               - grp.order.equivalence-from-subset
               - grp.order.well-defined-operation
-            missing:
-              - kind: statement
-                what: 'Birkhoff''s theorem: varieties are the classes closed under homomorphic images, subalgebras and products'
-                why: The inquiry has no theorem.
-              - kind: statement
-                what: Mal'cev's condition for permuting congruences
-                why: The atlas asks what commuting congruences mean; groups are the example held.
       - id: lattices
         question: When is a lattice a lattice of sets?
         readings:
@@ -501,6 +468,24 @@ treatises:
             atoms:
               - logic.models.stone
               - logic.models.boolean-ultrafilter
+          - id: are-proofs-calculations
+            question: Is a proof with "and", "or" and "not" a calculation in an algebra?
+            role: bridge
+            joins:
+              - laws
+              - truth
+            atoms:
+              - logic.models.propositional
+              - logic.models.completeness
+              - logic.models.boolean-ultrafilter
+              - logic.models.stone
+              - alg.laws.derivation
+              - alg.laws.boolean-operations
+              - alg.structures.distributive
+            missing:
+              - kind: statement
+                what: 'The Lindenbaum–Tarski algebra: the propositional formulas up to provable equivalence form the free Boolean algebra on the variables, and a formula is provable exactly if it equals 1 there'
+                why: 'The bridge is on this theorem. Completeness then says that the algebra with two elements satisfies no law that is not derivable.'
           - id: which-lattices-have-dimension
             question: Which lattices have a dimension?
             role: tangent

@@ -1,0 +1,22 @@
+id: alg.closure.subalgebras
+kind: statement
+cluster: alg-closure
+status: draft
+title: The closures that come from operations
+gist: Generating by operations is a closure in which every element needs only finitely many others, and every closure
+  of this kind comes from operations.
+body: |-
+  (a) Let $A$ be an algebra. The subalgebras of $A$ form an intersection-closed family, and $S\mapsto\langle S\rangle$ is its closure operator on $A$. It is algebraic: each element of $\langle S\rangle$ lies in $\langle F\rangle$ for a finite $F\subseteq S$.
+
+  (b) (Birkhoff and Frink) Let $c$ be an algebraic closure operator on a set $X$. There is an algebra with the set $X$ such that $c(S)=\langle S\rangle$ for all $S\subseteq X$. So its subalgebras are exactly the closed sets of $c$.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+requires:
+- atom: alg.laws.values
+  capability: read
+  reason: Use the subalgebra that a subset generates.
+- atom: grp.order.algebraic-closure-operator
+  capability: read
+  reason: Use closure operators in which finitely many elements suffice for each new one.

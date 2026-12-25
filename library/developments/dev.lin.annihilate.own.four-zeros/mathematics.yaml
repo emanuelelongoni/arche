@@ -1,0 +1,77 @@
+# The mathematics that the reading states in its own prose and that no atom holds, with its certificates (R16).
+- id: m1
+  place: The opening and "What one can do with it"
+  claim: For A = (1 2; 3 4) over the rational numbers A^2 - 5A - 2I = 0, and (1/2)(A - 5I) is the inverse of A. For every 2 by 2 matrix over a commutative
+    ring A^2 - (tr A)A + (det A)I = 0.
+  lean:
+    path: lean/Arche/Developments/FourZeros/Claim1.lean
+    declaration: Arche.Developments.FourZeros.Claim1.certificate
+    scope: The whole claim. That (1/2)(A - 5I) is the inverse is shown on both sides. The general identity is for every commutative ring.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m2
+  place: '"What one can do with it", the powers'
+  claim: Let A be a real 2 by 2 matrix with characteristic polynomial (t-2)(t-3). Then A^m = (3^m - 2^m)A + (3*2^m - 2*3^m)I for every m at least 0.
+  lean:
+    path: lean/Arche/Developments/FourZeros/Claim2.lean
+    declaration: Arche.Developments.FourZeros.Claim2.certificate
+    scope: The whole claim, for every m at least 0. The proof takes the Cayley–Hamilton theorem from Mathlib and goes by induction on m; it does not use
+      the division with remainder of the page.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m3
+  place: '"How far from the smallest?", the example'
+  claim: Let A be a real 3 by 3 matrix with characteristic polynomial (t-2)^2(t-3). Its minimal polynomial is (t-2)(t-3) if (A-2I)(A-3I) = 0, and (t-2)^2(t-3)
+    otherwise. Both cases occur.
+  lean:
+    path: lean/Arche/Developments/FourZeros/Claim3.lean
+    declaration: Arche.Developments.FourZeros.Claim3.certificate
+    scope: The whole claim. The two cases occur for the matrices (2 0 0; 0 2 0; 0 0 3) and (2 1 0; 0 2 0; 0 0 3). That the two polynomials have the same
+      roots is taken from the certificate of lin.charpoly.minimal-divides.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m4
+  place: The problem "What commutes with the adjugate"
+  claim: Let A be an n by n matrix over a commutative ring, n at least 1, with characteristic polynomial t^n + c_(n-1)t^(n-1) + ... + c_0. Then adj(A) =
+    (-1)^(n-1)(A^(n-1) + c_(n-1)A^(n-2) + ... + c_1 I). So every matrix that commutes with A commutes with adj(A).
+  lean:
+    path: lean/Arche/Developments/FourZeros/Claim4.lean
+    declaration: Arche.Developments.FourZeros.Claim4.certificate
+    scope: The whole claim, for every commutative ring and every n at least 1. The formula is shown for the coefficients of the characteristic polynomial,
+      and it is shown that this polynomial has the form in the claim. The second part of (c), the short argument for an invertible A, is not part of this.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m5
+  place: The problem "Counting walks"
+  claim: Let A be the matrix of a finite graph with n points (1 if two points are joined, 0 otherwise). The entry (x,y) of A^m is the number of walks of
+    length m from x to y. There are integers c_0, ..., c_(n-1), the same for all x and y, with w_(m+n) = -(c_(n-1)w_(m+n-1) + ... + c_0 w_m). If n is at
+    least 2 and every two different points are joined, then A^2 = (n-2)A + (n-1)I, and the number of walks of length m from a point to itself is ((n-1)^m
+    + (n-1)(-1)^m)/n.
+  lean:
+    path: lean/Arche/Developments/FourZeros/Claim5.lean
+    declaration: Arche.Developments.FourZeros.Claim5.certificate
+    scope: The whole claim, for every finite graph in which no point is joined to itself and two points are joined by at most one line. The formula for
+      the walks from a point to itself is an equality of rational numbers, for every m at least 0. The recursion is shown for the coefficients of the characteristic
+      polynomial of A.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer

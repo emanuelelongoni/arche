@@ -1,0 +1,112 @@
+# The mathematics that the reading states in its own prose and that no atom holds, with its certificates (R16).
+- id: m1
+  place: '"The line and what lies beside it"'
+  claim: Over every field the shear T(x,y) = (x+y,y) keeps the line U of the vectors (x,0) and no other line through 0. It is the identity on U and on the
+    quotient by U, and it is not the identity. For every operator T on a vector space and every subspace U with T(U) in U there is exactly one operator
+    on the quotient V/U that sends the class of v to the class of Tv for all v.
+  lean:
+    path: lean/Arche/Developments/DeckOfCards/Claim1.lean
+    declaration: Arche.Developments.DeckOfCards.Claim1.certificate
+    scope: The whole claim, for every field; the plane is the space of pairs. A line through 0 is a subspace of dimension 1. The induced operator is shown
+      to exist and to be unique for vector spaces of any dimension.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m2
+  place: '"The matrix in a fitting basis", the example'
+  claim: The real matrix (4 1 7; 2 3 9; 0 0 6) has exactly the eigenvalues 2, 5 and 6, and the same holds with any real numbers in place of 7 and 9.
+  lean:
+    path: lean/Arche/Developments/DeckOfCards/Claim2.lean
+    declaration: Arche.Developments.DeckOfCards.Claim2.certificate
+    scope: 'The whole claim, for the operator of the matrix on real columns: a real number is an eigenvalue exactly if it is 2, 5 or 6, whatever real numbers
+      stand in place of 7 and 9.'
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m3
+  place: '"A whole ladder of kept spaces"'
+  claim: The derivative on the real polynomials keeps the space P_k of the polynomials of degree at most k, for each k. On P_3 its matrix in the basis 1,
+    x, x^2, x^3 has the rows (0,1,0,0), (0,0,2,0), (0,0,0,3), (0,0,0,0). The multiples of an exponential function e^(cx) are kept by the derivative, and
+    in the basis sin, cos of the span of sin and cos the derivative has the matrix (0 -1; 1 0).
+  lean:
+    path: lean/Arche/Developments/DeckOfCards/Claim3.lean
+    declaration: Arche.Developments.DeckOfCards.Claim3.certificate
+    scope: The whole claim. The polynomials are formal ones, and it is shown that their formal derivative is the derivative of the function. For the exponential
+      functions and for sin and cos the derivative is that of functions on the real line; it is also shown that it multiplies the multiples of e^(cx) by
+      c.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m4
+  place: The proof from memory
+  claim: Let T be an operator on a vector space over a field and U an invariant subspace. Each eigenvalue of T is an eigenvalue of T on U or of the operator
+    on V/U. If V has finite dimension, the converse holds. On the polynomials K[t] with T(f) = tf and U the multiples of t, 0 is an eigenvalue of the operator
+    on V/U and not of T.
+  lean:
+    path: lean/Arche/Developments/DeckOfCards/Claim4.lean
+    declaration: Arche.Developments.DeckOfCards.Claim4.certificate
+    scope: The whole claim, for every field. The first part holds in any dimension, the converse is proved for V of finite dimension, and the example is
+      the space of polynomials over the same field.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m5
+  place: The problem "A partner is a fixed point"
+  claim: Let A be an n by n matrix over a field, b a column, M = (A b; 0 1) and U the columns with last entry 0. The invariant subspaces W with V the direct
+    sum of U and W are exactly the lines spanned by (p,1) with Ap + b = p, and different p give different lines. If 1 is not an eigenvalue of A, there is
+    exactly one such p.
+  lean:
+    path: lean/Arche/Developments/DeckOfCards/Claim5.lean
+    declaration: Arche.Developments.DeckOfCards.Claim5.certificate
+    scope: The whole claim, for every field and every n, 0 included. It is also shown that M sends (x,1) to (Ax+b,1) and keeps U. The remark that the shear
+      is the case n = 1, A = (1), b = 1 is not stated separately.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m6
+  place: The problem "A partner by averaging"
+  claim: Let T be an operator on a vector space of finite dimension over a field K with T^m = 1, m at least 1, and m not 0 in K. Then each invariant subspace
+    U has an invariant subspace W with V the direct sum of U and W. Over the field with two elements the shear has T^2 = 1 and its line has no invariant
+    partner.
+  lean:
+    path: lean/Arche/Developments/DeckOfCards/Claim6.lean
+    declaration: Arche.Developments.DeckOfCards.Claim6.certificate
+    scope: The whole claim, and the first part without the assumption that the dimension is finite. That m is at least 1 is not assumed separately, because
+      it follows from m not being 0 in K. The field with two elements is the field of the remainders by 2.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m7
+  place: The problem "Two equal blocks"
+  claim: For n by n matrices A, B over any field the matrix (A B; B A) has the characteristic polynomial of A+B times that of A-B. It keeps the columns
+    (v,v) and the columns (v,-v); these two subspaces are complementary if 2 is not 0 in the field, and equal if 2 = 0. The 4 by 4 example has exactly the
+    real eigenvalues 0, 2 and 4.
+  lean:
+    path: lean/Arche/Developments/DeckOfCards/Claim7.lean
+    declaration: Arche.Developments.DeckOfCards.Claim7.certificate
+    scope: The whole claim, for every field and every n. The 4 by 4 matrix is shown to have the form (A B; B A), and a real number is an eigenvalue of it
+      exactly if it is 0, 2 or 4.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer

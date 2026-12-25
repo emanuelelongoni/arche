@@ -2,10 +2,14 @@ id: grp.order.false-injective-has-left-inverse
 kind: refuted-claim
 cluster: order
 status: draft
+title: Every injective map can be undone
+gist: The one exception is the map from the empty set to a set that is not empty.
 body: |-
-  **False: "every injective map has a left inverse" (the hypothesis that the domain is non-empty, dropped).**
+  Every injective map $f:X\to Y$ has a left inverse, that is, a map $g:Y\to X$ with $g\circ f=\mathrm{id}_X$.
 
-  *Why it is tempting.* The proof of [[grp.order.one-sided-inverses]] seems to use only injectivity.
+  *Why it is tempting*
+
+  The proof of [[grp.order.one-sided-inverses]] sends each value of $f$ back to where it came from, and injectivity is what makes this possible.
 source:
   path: lessons/groups/order/01-sets-families-multisets.md
   first: 407

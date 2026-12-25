@@ -1,0 +1,200 @@
+owner: dev.lin.nearest.shadow.stick-and-table
+piles:
+- name: test
+  title: Is it the nearest point?
+  show: 2
+  place: before "How does one find the point?"
+  note: '*Test the difference.* First, does the point $p$ lie in the subspace? Then multiply $v - p$ with vectors that span
+    the subspace. You need not calculate a distance.'
+  items:
+  - id: dev.lin.nearest.shadow.stick-and-table/which-point-is-nearest
+    marks: {purpose: testing-a-nearest-point, capability: apply, about: [lin.rail.distance, lin.nearest.projection], needs: [],
+      world: a plane in space, load: 1, belief: 'A point that shares a coordinate with $v$, or is $v$ itself, must be the
+        nearest one.'}
+    form: choice
+    question: Take $\mathbb{R}^3$ with $\langle x, y \rangle = x_1y_1 + x_2y_2 + x_3y_3$ and the usual distance. Let $U$
+      be the plane of all combinations of $(1, 1, 0)$ and $(0, 1, 1)$. Which point of $U$ is nearest to $v = (3, 0, 0)$?
+    options:
+    - $(1, 1, 0)$
+    - $(3, 3, 0)$
+    - $(2, 1, -1)$
+    - $(3, 0, 0)$
+    answer: 2
+    explanation: $v - (2, 1, -1) = (1, -1, 1)$ has the product $0$ with both vectors that span $U$, and $(2, 1, -1) = 2(1,
+      1, 0) - (0, 1, 1)$ lies in $U$. For $(1, 1, 0)$ the difference $(2, -1, 0)$ has the product $1$ with $(1, 1, 0)$.
+      For $(3, 3, 0)$ it is $(0, -3, 0)$, with the product $-3$. And $(3, 0, 0)$ does not lie in $U$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/StickAndTable.lean
+      declaration: Arche.Drills.Items.StickAndTable.which_point_is_nearest
+      scope: All four points are decided, and (2, 1, -1) is the only nearest point of the plane. Which of the four lie in
+        the plane, and the differences and products of the explanation, are proved too.
+  - id: dev.lin.nearest.shadow.stick-and-table/missing-coordinate
+    marks: {purpose: testing-a-nearest-point, capability: apply, about: [lin.rail.distance, lin.nearest.projection], needs: [],
+      world: a line in space, load: 1}
+    form: numbers
+    question: Take $\mathbb{R}^3$ with $\langle x, y \rangle = x_1y_1 + x_2y_2 + x_3y_3$ and the usual distance. The point
+      $p = (1, 2, 2)$ is the nearest point to $v = (a, 0, 5)$ on the line of all multiples of $(1, 2, 2)$. Find $a$, and
+      the square of the distance from $v$ to $p$.
+    rows:
+    - $a$
+    - square of the distance
+    answer:
+    - -1
+    - 17
+    explanation: '$v - p = (a - 1, -2, 3)$ must have the product $0$ with $(1, 2, 2)$: $a - 1 - 4 + 6 = 0$. So $a = -1$.
+      Then $v - p = (-2, -2, 3)$, and $4 + 4 + 9 = 17$.'
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/StickAndTable.lean
+      declaration: Arche.Drills.Items.StickAndTable.missing_coordinate
+      scope: The point (1, 2, 2) is nearest to (a, 0, 5) on its line exactly if a = -1, and then the square of the distance
+        is 17. The differences and the product of the explanation are proved too.
+- name: compute
+  title: Calculate the shadow
+  show: 2
+  place: before "Which operators are shadows?"
+  note: '*For a line divide by the square of the length of the vector that spans it.* For a plane with two perpendicular
+    vectors calculate the part along each of them, and add. Afterwards test the difference.'
+  items:
+  - id: dev.lin.nearest.shadow.stick-and-table/shadow-on-a-line
+    marks: {purpose: computing-a-shadow, capability: apply, about: [lin.nearest.projection], needs: [], world: a line in
+        the plane, load: 1}
+    form: numbers
+    question: On $\mathbb{R}^2$ take the usual product and distance. Which point of the line of all multiples of $(2, 1)$
+      is nearest to $(5, 0)$?
+    rows:
+    - first coordinate
+    - second coordinate
+    answer:
+    - 4
+    - 2
+    explanation: The factor is $\frac{5 \cdot 2 + 0 \cdot 1}{2^2 + 1^2} = 2$, so the point is $2 \cdot (2, 1) = (4, 2)$.
+      The difference $(1, -2)$ is perpendicular to $(2, 1)$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/StickAndTable.lean
+      declaration: Arche.Drills.Items.StickAndTable.shadow_on_a_line
+      scope: The point (4, 2) is nearest, and no other is. The rule with the factor is proved for the line of any vector
+        other than 0, in every real inner product space. The calculations of the explanation are proved too.
+  - id: dev.lin.nearest.shadow.stick-and-table/shadow-on-a-plane
+    marks: {purpose: computing-a-shadow, capability: apply, about: [lin.nearest.projection], needs: [], world: a plane in
+        space, load: 1}
+    form: numbers
+    question: Take $\mathbb{R}^3$ with $\langle x, y \rangle = x_1y_1 + x_2y_2 + x_3y_3$ and the usual distance. The vectors
+      $(1, 1, 0)$ and $(1, -1, 1)$ are perpendicular. Which point of the plane of their combinations is nearest to $(5,
+      1, -1)$?
+    rows:
+    - first coordinate
+    - second coordinate
+    - third coordinate
+    answer:
+    - 4
+    - 2
+    - 1
+    explanation: The factors are $\frac{5 + 1}{2} = 3$ and $\frac{5 - 1 - 1}{3} = 1$. So the point is $3(1, 1, 0) + (1,
+      -1, 1) = (4, 2, 1)$. The difference $(1, -1, -2)$ is perpendicular to both vectors.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/StickAndTable.lean
+      declaration: Arche.Drills.Items.StickAndTable.shadow_on_a_plane
+      scope: The point (4, 2, 1) is nearest, and no other is. The two factors are proved for every vector of the space,
+        and v does not lie in the plane.
+- name: operators
+  title: Projection, or shadow?
+  show: 2
+  place: before "Where the shadow is missing"
+  note: '*Two equations.* $P^2 = P$ says that a second step changes nothing. The other equation, $\langle Pv, w \rangle
+    = \langle v, Pw \rangle$, says for a real matrix and the standard product that the matrix is symmetric. For a trace
+    or a determinant choose a basis that fits.'
+  items:
+  - id: dev.lin.nearest.shadow.stick-and-table/which-are-shadows
+    marks: {purpose: recognising-orthogonal-projections, capability: apply, about: [lin.nearest.projection], needs: [],
+      world: size two, load: 1, belief: Every operator with $P^2 = P$ sends each vector to the nearest point of its image.}
+    form: choice
+    many: true
+    question: Take $\mathbb{R}^2$ with the usual product and distance. Which real matrices $P$ of size two send every $v
+      \in \mathbb{R}^2$ to the nearest point of some subspace? (The subspace may be $\{0\}$ or $\mathbb{R}^2$.)
+    options:
+    - $\frac{1}{2}\begin{pmatrix} 1 & 1 \\ 1 & 1 \end{pmatrix}$
+    - $\begin{pmatrix} 1 & 0 \\ 1 & 0 \end{pmatrix}$
+    - $\frac{1}{5}\begin{pmatrix} 4 & 2 \\ 2 & 1 \end{pmatrix}$
+    - $\begin{pmatrix} 0 & 1 \\ 1 & 0 \end{pmatrix}$
+    - $\begin{pmatrix} 1 & 0 \\ 0 & 1 \end{pmatrix}$
+    answer:
+    - 0
+    - 2
+    - 4
+    explanation: Necessary and sufficient are $P^2 = P$ and $P^{\mathsf T} = P$. The first projects onto the line of $(1,
+      1)$, the third onto that of $(2, 1)$, and the identity onto $\mathbb{R}^2$. The second satisfies $P^2 = P$ but is
+      not symmetric. The fourth is symmetric, but its square is $I$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/StickAndTable.lean
+      declaration: Arche.Drills.Items.StickAndTable.which_are_shadows
+      scope: All five matrices are decided, with the usual product and distance. A real matrix of size two sends every v
+        to the nearest point of some subspace exactly if its square is the matrix itself and it is symmetric. The lines
+        of the first and the third matrix are proved too. The second one is equal to its square and takes no shadows.
+  - id: dev.lin.nearest.shadow.stick-and-table/trace-of-a-shadow
+    marks: {purpose: recognising-orthogonal-projections, capability: apply, about: [lin.nearest.projection], needs: [determinants],
+      world: dimension five, load: 2}
+    form: numbers
+    question: Take $\mathbb{R}^5$ with the usual product and distance. Let $P$ send each $v$ to the nearest point of a subspace
+      $U$ of dimension $3$. Find the trace of $P$, the determinant of $P$, and the determinant of $I - 2P$.
+    rows:
+    - trace of $P$
+    - $\det P$
+    - $\det(I - 2P)$
+    answer:
+    - 3
+    - 0
+    - -1
+    explanation: Take a basis of $U$ and a basis of $U^\perp$. In this basis $P$ is diagonal with $1, 1, 1, 0, 0$, and $I
+      - 2P$ with $-1, -1, -1, 1, 1$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/StickAndTable.lean
+      declaration: Arche.Drills.Items.StickAndTable.trace_of_a_shadow
+      scope: The three numbers are proved for every subspace of dimension 3 in every real inner product space of dimension
+        5. That P is linear is proved, not assumed. The basis of the explanation and the two diagonal matrices are proved
+        too, and in dimension 5 there are such P.
+- name: existence
+  title: Is there a nearest point?
+  show: 1
+  place: before the proof from memory
+  note: '*Which dimension must be finite?* Ask it for the subspace and for the space around it separately. In the space
+    in which we live every subspace has finite dimension, so a picture does not show what can go wrong.'
+  items:
+  - id: dev.lin.nearest.shadow.stick-and-table/always-a-nearest-point
+    marks: {purpose: existence-of-nearest-points, capability: apply, about: [lin.nearest.projection, lin.nearest.false-nearest],
+      needs: [], world: real inner product spaces, load: 2, belief: Every subspace of an inner product space has a nearest
+        point to each vector.}
+    form: choice
+    many: true
+    question: Let $V$ be a real inner product space, $U$ a subspace and $v \in V$. In which cases is there always a point
+      of $U$ that is nearest to $v$?
+    options:
+    - $\dim U = 3$ and $V$ has infinite dimension
+    - $V$ has finite dimension
+    - $U$ and $V$ have infinite dimension
+    - $v \in U$
+    - $U$ consists of all vectors that are perpendicular to a subspace $W$ of finite dimension
+    answer:
+    - 0
+    - 1
+    - 3
+    - 4
+    explanation: If $U$ has finite dimension, there is one, whatever $V$ is. The second case is a special one of this. If
+      $v \in U$, it is $v$ itself. In the last case let $p$ be the nearest point of $W$ to $v$. Then $v - p$ lies in $U$,
+      and $v - (v - p) = p$ is perpendicular to $U$, so $v - p$ is nearest. In the third case there may be none. Let $U$
+      be the infinite lists with finitely many entries other than $0$, with the product $\sum x_iy_i$, and let $V$ consist
+      of all $u + cv$ with $v = (1, \frac12, \frac14, \dots)$. Points of $U$ come as near to $v$ as one likes, but $v$ is
+      not in $U$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/StickAndTable.lean
+      declaration: Arche.Drills.Items.StickAndTable.always_a_nearest_point
+      scope: 'The four cases of the key are proved for every real inner product space, with the nearest point that the explanation
+        names in the last two. For the third case one example without a nearest point is proved: the lists with finitely
+        many entries other than 0, and beside them the list 1, 1/2, 1/4 and so on. In this example only 0 is perpendicular
+        to U.'

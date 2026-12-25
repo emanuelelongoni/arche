@@ -1,0 +1,48 @@
+id: ana.cont.injective-monotone.comparison
+kind: comparison
+cluster: ana-continuity
+status: draft
+title: Three points at rest or two points in motion
+gist: One proof tests where the middle one of three values lies, and the other moves two points and needs no cases.
+body: |-
+  *What each proof does*
+
+  [[ana.cont.injective-monotone.proof]] takes three points $x<y<z$. The middle value could be the largest, the least, or neither. In the first two cases some value is taken twice. After that the argument passes from three points to the whole interval, and it treats the ends $a$ and $b$ separately.
+
+  [[ana.cont.injective-monotone.proof-by-moving-a-pair]] takes two points and lets them move. There are no cases, because every pair $x<y$ can be moved to every other pair $x'<y'$.
+
+  *What each proof needs*
+
+  The first proof uses of $f$ only that it is injective and takes all values in between. So it also holds for functions that are not known to be continuous, such as derivatives [[ana.deriv.darboux]]. A derivative that never repeats a value is monotone, and then it is continuous after all, because a monotone function that skips no value has no jumps. The second proof applies the intermediate value theorem to the difference $f(y_t)-f(x_t)$. For this it is not enough that $f$ takes all values in between, and continuity is really used.
+
+  *How far it reaches*
+
+  The first proof depends on the order of the line, so it stops there. The second one asks a question that makes sense in every space: can two points change places without meeting? If they can, no continuous function to the real line is injective [[ana.cont.changing-places]]. In the interval they cannot, because the function $x\mapsto x$ is continuous and injective there.
+source:
+  path: docs/proposals/illuminating-proofs/records/2026-12-25-injective-monotone.md
+  original: true
+references: []
+compares:
+- ana.cont.injective-monotone.proof
+- ana.cont.injective-monotone.proof-by-moving-a-pair
+parts:
+- id: what-each-proof-does
+  title: What each proof does
+- id: what-each-proof-needs
+  title: What each proof needs
+- id: reach
+  title: How far it reaches
+requires:
+- atom: ana.cont.injective-monotone.proof
+  capability: read
+  reason: One of the two proofs compared.
+- atom: ana.cont.injective-monotone.proof-by-moving-a-pair
+  capability: read
+  reason: The other proof.
+relations:
+- relation: illuminates
+  target: ana.cont.changing-places
+  reason: It is what the second proof becomes when the interval is replaced by another space.
+- relation: uses
+  target: ana.deriv.darboux
+  reason: Derivatives are the example of functions that take all values in between and need not be continuous.

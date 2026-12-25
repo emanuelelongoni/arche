@@ -1,0 +1,50 @@
+# The theorem on the least number of products. Every strut is a true dependence of the proof on the page.
+alt: >-
+  The ground has three rooms: the rules of bilinearity, the basis of products, and the least width of a factorisation, which is the rank. From the rules rises: if a list is dependent, there is a shorter sum. From the rules and the basis: a sum of r products is a factorisation C = PQ of width r. From this and from the least width rises (a): the least number of products is the rank of the table. From (a), from the factorisation and from the shorter sum rises (b): a sum is shortest exactly if both lists are independent.
+caption: 'Read from the bottom upwards. On the left one only calculates with the rules, without any basis. In the middle and on the right one needs a table and its rank. At the top the two arguments meet.'
+height: {wide: 580, narrow: 680}
+ground: {wide: 440, narrow: 520}
+rooms:
+  both:
+    text: '(b) shortest: both<br>lists independent'
+    wide: [36, 46, 40, 80]
+    narrow: [36, 50, 54, 88]
+    tone: goal
+  least:
+    text: '(a) least number<br>$= \operatorname{rank} C$'
+    wide: [74, 178, 34, 84]
+    narrow: [76, 200, 44, 96]
+    tone: goal
+  shorten:
+    text: 'dependent list:<br>shorter sum'
+    wide: [17, 316, 32, 88]
+    narrow: [17, 364, 33, 116]
+  factor:
+    text: 'sum of $r$ products:<br>$C = PQ$'
+    wide: [53, 316, 34, 88]
+    narrow: [53, 364, 34, 116]
+  rules:
+    text: 'rules for $\otimes$'
+    wide: [17, 512, 30, 72]
+    narrow: [17, 600, 32, 88]
+    tone: ground
+  basis:
+    text: 'basis of the<br>$u_i \otimes v_j$'
+    wide: [51, 512, 30, 72]
+    narrow: [51, 600, 31, 88]
+    tone: ground
+  width:
+    text: 'least width<br>is the rank'
+    wide: [84, 512, 30, 72]
+    narrow: [84, 600, 31, 88]
+    tone: ground
+struts:
+  - [shorten, both, 14, -20]
+  - [least, both, 14, 24]
+  - [factor, both, 12, 2]
+  - [rules, factor, 12, -12]
+  - [factor, least, 14, -10]
+  - [width, least, 14, 10]
+  - [rules, shorten, 14, 0]
+  - [basis, factor, 14, 0]
+routes: []

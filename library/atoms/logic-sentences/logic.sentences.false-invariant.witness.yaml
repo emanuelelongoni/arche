@@ -1,0 +1,40 @@
+id: logic.sentences.false-invariant.witness
+kind: witness
+cluster: logic-sentences
+status: draft
+title: More sets of numbers than formulas
+gist: The ordered natural numbers have no symmetry but the identity, and a diagonal set escapes every formula.
+body: |-
+  *The example*
+
+  Let $M=\mathbb N$ with the relation $<$. The only automorphism is the identity. Suppose that $h$ is another one, and let $n$ be the least number with $h(n)\ne n$. All smaller numbers are values of $h$ at themselves, so $h(n)>n$. Then $n=h(m)$ for some $m>n$. But $m>n$ implies $h(m)>h(n)>n$, a contradiction.
+
+  So every subset of $\mathbb N$ is carried to itself. The formulas with the free variable $x$ are finite strings of signs, and the signs can be written in a list. For each $n$ only finitely many strings consist of at most $n$ signs taken from the first $n$ of them. Taking these for $n=1,2,3,\ldots$ one after the other, one gets all formulas in a list $\varphi_0,\varphi_1,\varphi_2,\ldots$ Let
+  $$D=\{n\in\mathbb N:\varphi_n\text{ is not true in }\mathbb N\text{ for }n\}.$$
+  If $D$ were defined by $\varphi_k$, then $k\in D$ would hold exactly if $\varphi_k$ is true for $k$, and by the definition of $D$ exactly if it is not. So $D$ is not definable.
+
+  *Where the argument breaks*
+
+  A formula is a finite sign, so there are only countably many. A set that respects all symmetries need not have a finite description. In a finite structure this obstacle does not arise.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+refutes: logic.sentences.false-invariant
+requires:
+- atom: set.numbers.least
+  capability: apply
+  reason: An automorphism that moves some number moves a least one.
+parts:
+- id: the-example
+  title: The example
+- id: where-the-argument-breaks
+  title: Where the argument breaks
+lean:
+  path: lean/Arche/Lessons/First/W1Sentences/Symmetry.lean
+  declaration: Arche.Lessons.First.W1Sentences.Symmetry.false_invariant
+  scope: The identity is the only automorphism of ℕ with <, by the least moved number; the formulas are countable,
+    because each is written as a finite string of numbers that can be read in only one way; the diagonal set is
+    not definable; and the claim, for all structures, is false. The list contains all formulas and not only those
+    with the one free variable x, and φ_n is evaluated where every variable has the value n; for a formula in x
+    alone this is its truth for n. The remarks on finite structures are not formalised.

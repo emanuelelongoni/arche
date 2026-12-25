@@ -1,0 +1,235 @@
+owner: dev.ana.series.e.the-generous-bank
+piles:
+- name: bank
+  title: Paid more often
+  show: 2
+  place: after "nobody becomes as rich"
+  note: '*Make the factors equal.* Two products of positive numbers are easy to compare if they have equally many factors
+    and the same sum, and in one of them all factors are equal. If one factor too few is there, put in a $1$. The product
+    stays the same.'
+  items:
+  - id: dev.ana.series.e.the-generous-bank/largest-product
+    marks: {purpose: equal-factors, capability: apply, about: [ana.ineq.amgm], needs: [], world: numbers, load: 2, belief: The
+        product is larger if some of the numbers are very large.}
+    form: numbers
+    question: How large can the product be at most?
+    rows:
+    - ten positive numbers with the sum $20$
+    - three positive numbers with the sum $12$
+    answer:
+    - 1024
+    - 64
+    explanation: With a fixed sum the product is largest if all the numbers are equal. Ten numbers with the sum $20$ have
+      the mean $2$, so the product is at most $2^{10} = 1024$. Three numbers with the sum $12$ have the mean $4$, so it
+      is at most $4^3 = 64$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/TheGenerousBank.lean
+      declaration: Arche.Drills.Items.TheGenerousBank.largest_product
+      scope: For every n ≥ 1 and all positive numbers a_1, ..., a_n with the sum T the product is at most (T/n)^n, with
+        equality exactly if all are equal to T/n. For ten positive numbers with the sum 20 the largest product is 1024,
+        for three with the sum 12 it is 64, and both are attained.
+  - id: dev.ana.series.e.the-generous-bank/larger-than-e
+    marks: {purpose: smaller-or-larger, capability: recognise, about: [ana.series.compound-interest], needs: [], world: numbers,
+      load: 2, belief: 'If the factor is close to 1, the power is close to 1.'}
+    form: choice
+    many: true
+    question: Which of these numbers are larger than $e$?
+    options:
+    - $\left(1 + \frac1{1000}\right)^{1000}$
+    - $\left(1 + \frac1{1000}\right)^{1001}$
+    - $\left(\frac{101}{100}\right)^{100}$
+    - $\left(\frac{100}{99}\right)^{100}$
+    notes:
+    - How many factors would be needed?
+    - ''
+    - Write the factor as $1 + \frac1n$.
+    - ''
+    answer:
+    - 1
+    - 3
+    explanation: The numbers $\left(1 + \frac1n\right)^n$ rise to $e$ and stay smaller. The numbers $\left(1 + \frac1n\right)^{n
+      + 1}$ fall to $e$ and stay larger. The third is of the first kind, with $n = 100$. The last is of the second kind,
+      with $n = 99$, because $\frac{100}{99} = 1 + \frac1{99}$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/TheGenerousBank.lean
+      declaration: Arche.Drills.Items.TheGenerousBank.larger_than_e
+      scope: The second and the fourth number are larger than e, the first and the third are not. For all n ≥ 1 the powers
+        (1 + 1/n)^n rise strictly and stay below e, the powers (1 + 1/n)^(n+1) fall strictly and stay above e, and both
+        tend to e; 101/100 = 1 + 1/100 and 100/99 = 1 + 1/99.
+- name: heaps
+  title: A limit in every term
+  show: 2
+  place: after "inequality of Bernoulli"
+  note: '*Is there one ceiling for all $n$?* Look for numbers that do not depend on $n$, that are at least as large as the
+    sizes of the terms, and that have a finite sum. Then nothing can get lost far out.'
+  items:
+  - id: dev.ana.series.e.the-generous-bank/limit-of-a-heap
+    marks: {purpose: one-term-in-the-limit, capability: apply, about: [ana.series.e-limit], needs: [], world: numbers, load: 2,
+      belief: 'The binomial coefficient goes to infinity, so the expression does too.'}
+    form: numbers
+    question: If $n$ grows, the expression goes to $\frac1N$. What is $N$?
+    rows:
+    - $\binom n4\dfrac1{n^4}$
+    - $\binom n2\dfrac1{(2n)^2}$
+    answer:
+    - 24
+    - 8
+    explanation: $\binom n4 = \frac{n(n - 1)(n - 2)(n - 3)}{24}$, and the product at the top divided by $n^4$ goes to $1$.
+      So the first limit is $\frac1{24}$. The second expression is $\frac{n(n - 1)}{2 \cdot 4n^2}$ and goes to $\frac18$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/TheGenerousBank.lean
+      declaration: Arche.Drills.Items.TheGenerousBank.limit_of_a_heap
+      scope: The first expression tends to 1/N exactly for N = 24 and the second exactly for N = 8, among all real N. The
+        formula for the binomial coefficient, the limit 1 of the product divided by n^4, and the other form of the second
+        expression are proved as well.
+  - id: dev.ana.series.e.the-generous-bank/nothing-gets-lost
+    marks: {purpose: limit-in-every-term, capability: explain, about: [ana.series.e-limit], needs: [], world: numbers, load: 3,
+      belief: 'If every term goes to 0, the sum does too.'}
+    form: choice
+    many: true
+    question: For every $n$ and every $k = 1, \dots, n$ let $a_{n,k} \ge 0$ be a number. If $k$ stays the same and $n$ grows,
+      $a_{n,k}$ goes to $0$. Which further condition is enough for $a_{n,1} + a_{n,2} + \cdots + a_{n,n}$ to go to $0$ as
+      well?
+    options:
+    - $a_{n,k} \le \frac1k$ for all $n$ and $k$
+    - $a_{n,k} \le \frac1{2^k}$ for all $n$ and $k$
+    - $a_{n,k} \le 1$ for all $n$ and $k$
+    - $a_{n,k} = 0$ for all $k > 100$
+    notes:
+    - Try $a_{n,k} = \frac1n$.
+    - ''
+    - Try $a_{n,k} = \frac1n$.
+    - ''
+    answer:
+    - 1
+    - 3
+    explanation: If $a_{n,k} \le \frac1{2^k}$, all the terms after the place $m$ are together at most $\frac1{2^m}$, for
+      every $n$, and the first $m$ terms go to $0$ together. If all terms after the place $100$ are $0$, there are at most
+      $100$ terms that go to $0$. For the other two take $a_{n,k} = \frac1n$. This is at most $\frac1k$, because $k \le
+      n$, and it is at most $1$. But the sum is always $1$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/TheGenerousBank.lean
+      declaration: Arche.Drills.Items.TheGenerousBank.nothing_gets_lost
+      scope: 'For all numbers a_(n,k) ≥ 0 with k = 1, ..., n that tend to 0 for each fixed k, the second and the fourth
+        condition are each enough for the sums to tend to 0. The first and the third are not: a_(n,k) = 1/n satisfies both,
+        and its sums are always 1. Under the second condition the terms after the place m are together at most 1/2^m, for
+        every n.'
+- name: missing
+  title: What is missing
+  show: 2
+  place: after "Not a fraction"
+  note: '*Compare with the denominator.* Up to a certain term the sum is a fraction. How large is its denominator, and how
+    much is missing after this term? What counts is the product of the two.'
+  items:
+  - id: dev.ana.series.e.the-generous-bank/how-many-terms
+    marks: {purpose: bound-what-is-missing, capability: apply, about: [ana.series.e-limit], needs: [], world: numbers, load: 2,
+      belief: For a hundred times the precision one needs a hundred times as many terms.}
+    form: numbers
+    question: In $1 + \frac1{1!} + \frac1{2!} + \frac1{3!} + \cdots$ less than $\frac1{m! \cdot m}$ is missing after the
+      term $\frac1{m!}$, for every $m \ge 1$. What is the smallest $m$ for which this bound is at most the given number?
+    rows:
+    - $\frac1{1000}$
+    - $\frac1{100\,000}$
+    answer:
+    - 6
+    - 8
+    explanation: $5! \cdot 5 = 600$ and $6! \cdot 6 = 4320$, so for $\frac1{1000}$ one needs $m = 6$. $7! \cdot 7 = 35\,280$
+      and $8! \cdot 8 = 322\,560$, so for $\frac1{100\,000}$ one needs $m = 8$. From $m = 6$ to $m = 8$ there are only two
+      more terms, and the bound becomes more than seventy times smaller.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/TheGenerousBank.lean
+      declaration: Arche.Drills.Items.TheGenerousBank.how_many_terms
+      scope: For every m ≥ 1 what is missing after the term 1/m! is more than 0 and less than 1/(m! m). The smallest m ≥
+        1 for which this bound is at most 1/1000 is 6, and for 1/100000 it is 8. From m = 6 to m = 8 the bound, and also
+        what is really missing, becomes more than seventy times smaller.
+  - id: dev.ana.series.e.the-generous-bank/which-are-fractions
+    marks: {purpose: fraction-or-not, capability: recognise, about: [nt.approx.e], needs: [], world: numbers, load: 2, belief: 'If
+        factorials stand in the denominators, the value is not a fraction.'}
+    form: choice
+    many: true
+    question: In each of these sums $k$ runs through $1, 2, 3, \dots$ Which values are fractions of two whole numbers?
+    options:
+    - the sum of all $\dfrac3{k!}$
+    - the sum of all $\dfrac1{k(k + 1)}$
+    - the sum of all $\dfrac k{(k + 1)!}$
+    - the sum of all $\dfrac1{(k + 2)!}$
+    notes:
+    - Express it by $e$.
+    - ''
+    - ''
+    - Which terms of $e$ are missing?
+    answer:
+    - 1
+    - 2
+    explanation: The first is $3(e - 1)$ and the last is $e - 1 - 1 - \frac12$. If one of them were a fraction, $e$ would
+      be one too. In the second $\frac1{k(k + 1)} = \frac1k - \frac1{k + 1}$, in the third $\frac k{(k + 1)!} = \frac1{k!}
+      - \frac1{(k + 1)!}$. In both sums everything cancels but the first $1$, and the value is $1$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/TheGenerousBank.lean
+      declaration: Arche.Drills.Items.TheGenerousBank.which_are_fractions
+      scope: The first sum has the value 3(e - 1) and the last e - 1 - 1 - 1/2, and neither is a fraction of two whole numbers;
+        that e is none is proved in the file by the argument of the reading. The second and the third sum both have the
+        value 1, and the two splittings of their terms hold for every k ≥ 1.
+- name: rates
+  title: Other rates
+  show: 2
+  place: after "equality only for"
+  note: '*Count the payments.* In $\left(1 + \frac xn\right)^n$ the number of factors must fit the size of $\frac xn$. If
+    there are twice as many factors, two years have passed.'
+  items:
+  - id: dev.ana.series.e.the-generous-bank/which-power
+    marks: {purpose: other-rates, capability: apply, about: [ana.series.compound-interest], needs: [], world: numbers, load: 2,
+      belief: The limit is always e.}
+    form: numbers
+    question: If $n$ grows, the expression goes to $e^N$. What is $N$?
+    rows:
+    - $\left(1 + \dfrac1{2n}\right)^{6n}$
+    - $\left(1 + \dfrac3n\right)^{2n}$
+    answer:
+    - 3
+    - 6
+    explanation: The first is $\left(\left(1 + \frac1{2n}\right)^{2n}\right)^3$, and the inner power goes to $e$. In the
+      second $\left(1 + \frac3n\right)^n$ goes to $e^3$, and its square goes to $e^6$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/TheGenerousBank.lean
+      declaration: Arche.Drills.Items.TheGenerousBank.which_power
+      scope: The first expression tends to e^N exactly for N = 3 and the second exactly for N = 6, among all real N. The
+        first is the third power of (1 + 1/(2n))^(2n), which tends to e, and the second is the square of (1 + 3/n)^n, which
+        tends to e^3.
+  - id: dev.ana.series.e.the-generous-bank/for-every-number
+    marks: {purpose: one-payment-is-less, capability: apply, about: [ana.ineq.exponential-tangent], needs: [], world: numbers,
+      load: 2, belief: One may square both sides of an inequality.}
+    form: choice
+    many: true
+    question: Which inequalities hold for every real number $x$?
+    options:
+    - $1 - x \le e^{-x}$
+    - $(1 + x)^2 \le e^{2x}$
+    - $x < e^x$
+    - $1 + x^2 \le e^{x^2}$
+    notes:
+    - ''
+    - Try $x = -3$.
+    - ''
+    - ''
+    answer:
+    - 0
+    - 2
+    - 3
+    explanation: 'In $1 + t \le e^t$ put $t = -x$ for the first and $t = x^2$ for the last. The third holds because $x <
+      1 + x \le e^x$. The second fails for $x = -3$: on the left stands $4$, on the right $e^{-6}$. From $a \le b$ follows
+      $a^2 \le b^2$ if $a \ge 0$. If $a$ is negative, this can fail.'
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/TheGenerousBank.lean
+      declaration: Arche.Drills.Items.TheGenerousBank.for_every_number
+      scope: 'The first, the third and the fourth inequality hold for every real x. The second does not: for x = -3 the
+        left side is 4 and the right side e^(-6) is smaller. The inequality 1 + t ≤ e^t for every real t is proved, and
+        that a ≤ b may be squared if a ≥ 0, but not always.'

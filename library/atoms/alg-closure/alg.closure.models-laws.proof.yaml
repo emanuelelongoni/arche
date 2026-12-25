@@ -1,0 +1,88 @@
+id: alg.closure.models-laws.proof
+kind: proof
+cluster: alg-closure
+status: draft
+title: One relation and two completeness theorems
+gist: That the two sides answer each other is a matter of reading, and the closed sets on each side are found with
+  the algebra of terms.
+body: |-
+  *The argument*
+
+  *Step 1.* Both sides of (a) say that each identity of $E$ holds in each member of $\mathcal K$. In particular $E\subseteq\operatorname{Id}(\operatorname{Mod}(E))$ and $\mathcal K\subseteq\operatorname{Mod}(\operatorname{Id}(\mathcal K))$, and both $\operatorname{Mod}$ and $\operatorname{Id}$ reverse inclusion.
+
+  *Step 2.* The set $\operatorname{Id}(\operatorname{Mod}(E))$ consists of the identities derivable from $E$. An identity belongs to it if it holds in every algebra in which $E$ holds. By the completeness theorem [[alg.laws.derivation]] this is the case exactly if it is derivable. This proves (b).
+
+  *Step 3.* If $U$ is a subalgebra of a product of members of $\mathcal K$ and $U\to A$ is a surjective homomorphism, then $A$ belongs to $\operatorname{Mod}(\operatorname{Id}(\mathcal K))$. Identities that hold in all members of $\mathcal K$ hold in the product, in $U$ and in $A$.
+
+  *Step 4.* Let $A$ be in $\operatorname{Mod}(\operatorname{Id}(\mathcal K))$ and let $Z$ be the set $A$, used as a set of variables. Then every identity $t\approx t'$ over $Z$ that holds in all members of $\mathcal K$ holds in $A$. If $A$ is empty, there are no maps from a nonempty set to $A$, and for $Z=\varnothing$ there are no terms, because an empty algebra has no symbols with $0$ places. So let $A$ be nonempty. Only finitely many variables occur in $t$ and $t'$. As $X$ is infinite, there is a map $r:Z\to X$ that is injective on these. Let $r(t)$ be the term with $r(z)$ in the place of $z$. If $B$ is in $\mathcal K$ and $b:X\to B$, the value of $r(t)$ at $b$ is the value of $t$ at $br:Z\to B$. So $r(t)\approx r(t')$ holds in all members of $\mathcal K$, and hence in $A$. Given $a:Z\to A$, choose $a':X\to A$ with $a'(r(z))=a(z)$ for the variables $z$ that occur. Then $t(a)=r(t)(a')=r(t')(a')=t'(a)$.
+
+  *Step 5.* Each $A$ in $\operatorname{Mod}(\operatorname{Id}(\mathcal K))$ is a homomorphic image of a subalgebra of a product of members of $\mathcal K$. By Step 4 all identities over $Z=A$ that hold in $\mathcal K$ hold in $A$. Let $F_{\mathcal K}(A)$ be the algebra of the terms over $A$ modulo these identities. By [[alg.universal.free]] there is a homomorphism $F_{\mathcal K}(A)\to A$ that sends the generator $\bar a$ to $a$, for each $a\in A$. It is surjective. The algebra $F_{\mathcal K}(A)$ is isomorphic to a subalgebra of a product of members of $\mathcal K$. This proves (c).
+
+  *Step 6.* $\operatorname{Mod}$ and $\operatorname{Id}$ are inverse to each other between the sets and classes named in (d). If $E$ contains all that is derivable from it, $\operatorname{Id}(\operatorname{Mod}(E))=E$ by Step 2. A variety is $\mathcal V=\operatorname{Mod}(E)$ for a set $E$ of identities over some set of variables, and by the renaming of Step 4 one may take $X$ for this set. From $E\subseteq\operatorname{Id}(\mathcal V)$ we get $\operatorname{Mod}(\operatorname{Id}(\mathcal V))\subseteq\operatorname{Mod}(E)=\mathcal V$, and the other inclusion is in Step 1. A set of the form $\operatorname{Id}(\mathcal V)$ contains all that is derivable from it, since what is derivable from it holds in $\mathcal V$. $\blacksquare$
+
+  *Remarks*
+
+  The classes of algebras do not form a set, so this is a Galois connection only in the sense that (a) holds. All that was used is (a).
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+proves: alg.closure.models-laws
+requires:
+- atom: alg.laws.derivation
+  capability: apply
+  reason: What holds in all models of a set of identities is derivable from it.
+- atom: alg.universal.free
+  capability: apply
+  reason: The free algebra of a class lies in a product of members, and each algebra with the same identities is
+    an image of one.
+- atom: alg.laws.preserved
+  capability: apply
+  reason: Identities survive in products, subalgebras and images.
+parts:
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: Both sides of (a) say that each identity of $E$ holds in each member of $\mathcal K$.
+  title: The connection
+- id: s2
+  output: The set $\operatorname{Id}(\operatorname{Mod}(E))$ consists of the identities derivable from $E$.
+  title: Closed sets of identities
+- id: s3
+  output: If $U$ is a subalgebra of a product of members of $\mathcal K$ and $U\to A$ is a surjective homomorphism,
+    then $A$ belongs to $\operatorname{Mod}(\operatorname{Id}(\mathcal K))$.
+  title: Images of subalgebras of products satisfy the identities
+- id: s4
+  output: Let $A$ be in $\operatorname{Mod}(\operatorname{Id}(\mathcal K))$ and let $Z$ be the set $A$, used as
+    a set of variables.
+  title: Other sets of variables
+- id: s5
+  output: Each $A$ in $\operatorname{Mod}(\operatorname{Id}(\mathcal K))$ is a homomorphic image of a subalgebra
+    of a product of members of $\mathcal K$.
+  title: The converse
+  after:
+  - s4
+- id: s6
+  output: $\operatorname{Mod}$ and $\operatorname{Id}$ are inverse to each other between the sets and classes named
+    in (d).
+  title: The bijections
+  after:
+  - s1
+  - s2
+hypotheses:
+- hypothesis: X is infinite
+  used_in:
+  - s4
+lean:
+  path: lean/Arche/Lessons/First/W2Closure/Models.lean
+  declaration: Arche.Lessons.First.W2Closure.Models.models_laws
+  scope: 'All parts (a) to (d), for an arbitrary signature, an arbitrary infinite set X of variables and algebras
+    in any universe that contains the terms over X; algebras, classes and families of factors may be empty. The
+    six steps are those of the prose: the connection, derivability, preservation, the renaming of the finitely many
+    variables that occur, the free algebra on the set A, and the two inverse maps. Step 4 is proved for every set
+    Z of variables, not only for Z = A, and a variety may be defined by identities over any set of variables, finite
+    or infinite. (b), the free algebra and preservation are taken from the certified proofs that the prose cites.
+    The remark on Galois connections is not formalised.'

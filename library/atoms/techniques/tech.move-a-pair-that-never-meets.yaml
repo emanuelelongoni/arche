@@ -1,0 +1,78 @@
+id: tech.move-a-pair-that-never-meets
+kind: technique
+cluster: techniques
+status: draft
+title: Move a pair that never meets
+gist: A quantity that depends continuously on two different points and never vanishes cannot change its sign while
+  the points move.
+body: |-
+  *When to use it*
+
+  A statement compares two points of a space, for all pairs: which value is larger, which slope a chord has, in which direction it points. The usual argument lists the possible positions of the points. Look for this sign: the quantity is defined, or is not zero, exactly because the two points are different.
+
+  *The method*
+
+  (a) Regard a pair of different points as one moving object.
+
+  (b) Find a way from one pair to another on which the points never meet. In an interval, two pairs $x<y$ and $x'<y'$ are joined by moving both points steadily.
+
+  (c) The quantity changes continuously on the way and never takes the forbidden value. So it keeps its sign. If it is a slope, it takes all values in between, and if it is a direction, one can follow how far it turns.
+
+  (d) Suppose that the quantity changes its sign when the two points are exchanged, as a difference $f(y)-f(x)$ does. If the points can change places without meeting, the forbidden value does occur, and one has a proof that something is impossible.
+
+  *In use*
+
+  In [[ana.cont.injective-monotone.proof-by-moving-a-pair]] the quantity is $f(y)-f(x)$. It is never zero, so all pairs go up or all go down. In [[ana.cont.changing-places.proof]] the points change places, and the same difference must vanish. In [[ana.deriv.darboux.proof-by-chords]] the quantity is the slope of a chord. The pair begins at $a$, where the tangent takes the place of the chord, opens, and closes again at $b$. So the slopes of chords skip no value between $f'(a)$ and $f'(b)$, and by the mean value theorem each of them is a value of the derivative. In [[geo.curves.rotation-index.proof]] it is the direction of a chord of a closed curve. The pairs $s\le t$ form a triangle, and the total turning of the tangent, which is hard to see on one side of the triangle, is easy to see on the other two.
+source:
+  path: docs/proposals/illuminating-proofs/records/2026-12-25-injective-monotone.md
+  original: true
+references:
+- ana.cont.injective-monotone.proof-by-moving-a-pair
+- ana.cont.changing-places.proof
+- ana.deriv.darboux.proof-by-chords
+- geo.curves.rotation-index.proof
+grain: strategy
+parts:
+- id: cue
+  title: When to use it
+  reason: The sign is a quantity that needs two different points to make sense.
+- id: method
+  title: The method
+  reason: A path of pairs takes the place of a list of positions.
+- id: use
+  title: In use
+  reason: The same triangle of pairs serves for an order, a slope and a direction.
+steps:
+- id: move
+  output: A continuous quantity of two points that never vanishes has the same sign for two pairs joined by a motion
+    without meeting.
+details:
+  cue: A quantity of two points is defined, or is not zero, because the points are different.
+  instances:
+  - ana.cont.injective-monotone.proof-by-moving-a-pair
+  - ana.cont.changing-places.proof
+  - ana.deriv.darboux.proof-by-chords
+  - geo.curves.rotation-index.proof
+  near:
+  - tech.find-an-invariant-of-the-moves
+requires:
+- atom: ana.cont.intermediate
+  capability: apply
+  reason: A continuous function that never vanishes keeps its sign along a path.
+relations:
+- relation: catalogue-instance
+  target: ana.cont.injective-monotone.proof-by-moving-a-pair
+  reason: The difference of the values is the quantity, and every pair is moved to every other pair.
+- relation: catalogue-instance
+  target: ana.cont.changing-places.proof
+  reason: The two points change places, so the difference of the values must vanish.
+- relation: catalogue-instance
+  target: ana.deriv.darboux.proof-by-chords
+  reason: The quantity is the slope of a chord, and the pair moves from one end of the interval to the other.
+- relation: catalogue-instance
+  target: geo.curves.rotation-index.proof
+  reason: The quantity is the direction of a chord, on the triangle of all pairs of parameters.
+- relation: confusable-with
+  target: tech.find-an-invariant-of-the-moves
+  reason: There the moves are separate steps and the invariant is unchanged by each; here the motion is continuous,
+    the quantity may change, and only its sign is kept.

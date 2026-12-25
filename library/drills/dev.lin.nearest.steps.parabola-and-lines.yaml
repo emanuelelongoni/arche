@@ -1,0 +1,165 @@
+owner: dev.lin.nearest.steps.parabola-and-lines
+piles:
+- name: steps
+  title: Take the shadow away
+  show: 2
+  place: before "What we may now use"
+  note: '*Multiply with the earlier vector, and divide by its product with itself.* This gives the factor. Then test: what
+    is left must have the product $0$ with each earlier vector. For the integrals from $-1$ to $1$ odd powers give $0$.'
+  items:
+  - id: dev.lin.nearest.steps.parabola-and-lines/one-step
+    marks: {purpose: one-step-of-the-procedure, capability: apply, about: [lin.rail.next], needs: [], world: two vectors
+        in space, load: 1}
+    form: numbers
+    question: On $\mathbb{R}^3$ take $\langle x, y \rangle = x_1y_1 + x_2y_2 + x_3y_3$. Let $u = (1, 2, 2)$ and $v = (6,
+      0, 6)$. Find the vector $r = v - a\,u$, with a real number $a$, that is perpendicular to $u$.
+    rows:
+    - first coordinate
+    - second coordinate
+    - third coordinate
+    answer:
+    - 4
+    - -4
+    - 2
+    explanation: '$a = \frac{6 + 0 + 12}{1 + 4 + 4} = 2$, so $r = (6, 0, 6) - (2, 4, 4) = (4, -4, 2)$. The test: $4 - 8
+      + 4 = 0$.'
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/ParabolaAndLines.lean
+      declaration: Arche.Drills.Items.ParabolaAndLines.one_step
+      scope: The vector (4, -4, 2) is the only one of the form v - a u that is perpendicular to u, and the factor is a =
+        2. The rule for the factor is proved for every vector u other than 0, in every real inner product space. The calculations
+        of the explanation are proved too, and the same for v = (3, 0, 3), with the factor 1.
+  - id: dev.lin.nearest.steps.parabola-and-lines/a-cube-and-lines
+    marks: {purpose: best-polynomial, capability: apply, about: [lin.nearest.eg-polynomials, lin.rail.next], needs: [],
+      world: polynomials, load: 2, belief: The best line touches the curve at the middle of the interval.}
+    form: choice
+    question: For real polynomials let $\langle f, g \rangle = \int_{-1}^{1} f(x)g(x)\,dx$. Which polynomial $a + bx$, with
+      real $a$ and $b$, is nearest to $x^3$, that is, makes $\int_{-1}^{1}(x^3 - a - bx)^2\,dx$ least?
+    options:
+    - $0$
+    - $\frac{3}{5}x$
+    - $x$
+    - $\frac{1}{3}x$
+    - $\frac{1}{4}$
+    answer: 1
+    explanation: The nearest polynomial is the shadow of $x^3$ on the space of all $a + bx$. $1$ and $x$ are perpendicular,
+      and $x^3$ is perpendicular to $1$. So only the part along $x$ is left. Its factor is $\frac{\langle x^3, x \rangle}{\langle
+      x, x \rangle} = \frac{2/5}{2/3} = \frac{3}{5}$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/ParabolaAndLines.lean
+      declaration: Arche.Drills.Items.ParabolaAndLines.a_cube_and_lines
+      scope: All five polynomials are decided, and (3/5)x is the only nearest one among all a + bx with real a and b. The
+        integral is calculated for all a and b. The products of the explanation are proved too.
+- name: bases
+  title: Complete the list
+  show: 2
+  place: before "The lengths of what is left"
+  note: '*Perpendicular to everything so far.* In three dimensions two perpendicular vectors leave one line for the third,
+    and the length $1$ leaves two vectors on it. For each list ask two things: are all lengths $1$, and are any two of the
+    vectors perpendicular?'
+  items:
+  - id: dev.lin.nearest.steps.parabola-and-lines/the-third-vector
+    marks: {purpose: completing-an-orthonormal-list, capability: apply, about: [lin.spectral.orthonormal-basis], needs: [],
+      world: three vectors in space, load: 1}
+    form: numbers
+    question: On $\mathbb{R}^3$ take $\langle x, y \rangle = x_1y_1 + x_2y_2 + x_3y_3$. The vectors $\frac{1}{3}(1, 2, 2)$
+      and $\frac{1}{3}(2, 1, -2)$ have the length $1$ and are perpendicular. The vector $\frac{1}{3}(2, a, b)$ completes
+      them to an orthonormal basis. Find $a$ and $b$.
+    rows:
+    - $a$
+    - $b$
+    answer:
+    - -2
+    - 1
+    explanation: 'The products must be $0$: $2 + 2a + 2b = 0$ and $4 + a - 2b = 0$. The sum is $6 + 3a = 0$, so $a = -2$
+      and $b = 1$. And $4 + 4 + 1 = 9$, so the length is $1$.'
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/ParabolaAndLines.lean
+      declaration: Arche.Drills.Items.ParabolaAndLines.the_third_vector
+      scope: The three vectors are an orthonormal basis exactly if a = -2 and b = 1. The two equations and the length of
+        the explanation are proved too. If the first coordinate is left open as well, there are exactly two vectors that
+        complete the list, this one and its negative.
+  - id: dev.lin.nearest.steps.parabola-and-lines/which-lists-complete
+    marks: {purpose: completing-an-orthonormal-list, capability: explain, about: [lin.spectral.orthonormal-basis], needs: [],
+      world: dimension four, load: 2, belief: Every basis becomes orthonormal if each vector is divided by its length.}
+    form: choice
+    many: true
+    question: Let $V$ be a real inner product space of dimension $4$. Which statements hold for every such $V$? (Vectors
+      of length $1$ of which any two are perpendicular are called orthonormal.)
+    options:
+    - Every orthonormal list of four vectors is a basis of $V$.
+    - If each vector of a basis is divided by its length, one gets an orthonormal basis.
+    - Every vector of length $1$ belongs to some orthonormal basis.
+    - There are no five orthonormal vectors in $V$.
+    - For any two independent vectors of length $1$ there is one orthonormal basis that contains both.
+    answer:
+    - 0
+    - 2
+    - 3
+    explanation: An orthonormal list is independent, and what is missing can be added. So a list of four is a basis, and
+      five are impossible. Every vector of length $1$ is an orthonormal list with one member. But a basis need not contain
+      two perpendicular vectors, and vectors that are not perpendicular stay so, whatever is added.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/ParabolaAndLines.lean
+      declaration: Arche.Drills.Items.ParabolaAndLines.which_lists_complete
+      scope: The first, the third and the fourth statement are proved for every real inner product space of dimension 4,
+        and the other two are false in every such space. The fifth is read so that one orthonormal basis contains both vectors.
+        The reasons of the explanation are proved too, with a basis in which no two vectors are perpendicular.
+- name: volumes
+  title: Bounds and tables
+  show: 2
+  place: before the proof from memory
+  note: '*Lengths first.* They bound the determinant. The table of all products of some vectors has the determinant $0$
+    exactly if the vectors are dependent. So one can decide this without knowing the vectors themselves.'
+  items:
+  - id: dev.lin.nearest.steps.parabola-and-lines/largest-determinant
+    marks: {purpose: bounding-a-determinant, capability: apply, about: [lin.svd.hadamard], needs: [], world: size three,
+      load: 1}
+    form: numbers
+    question: The columns of a real matrix of size three have the lengths $2$, $3$ and $5$, for the usual length in $\mathbb{R}^3$.
+      What is the largest possible value of its determinant? And what is the smallest possible value of $|\det|$?
+    rows:
+    - largest determinant
+    - smallest $|\det|$
+    answer:
+    - 30
+    - 0
+    explanation: By Hadamard the determinant is at most $2 \cdot 3 \cdot 5 = 30$, and the diagonal matrix with $2, 3, 5$
+      reaches it. If the three columns are multiples of one vector, the determinant is $0$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/ParabolaAndLines.lean
+      declaration: Arche.Drills.Items.ParabolaAndLines.largest_determinant
+      scope: Among all real matrices of size three whose columns have the lengths 2, 3 and 5 the largest determinant is
+        30 and the smallest absolute value is 0, and both are reached by the matrices of the explanation. Hadamard's inequality
+        is proved for real matrices of size three.
+  - id: dev.lin.nearest.steps.parabola-and-lines/which-tables
+    marks: {purpose: deciding-independence-by-products, capability: apply, about: [lin.rail.next], needs: [], world: two
+        vectors, load: 2, belief: Vectors are independent only if they are perpendicular.}
+    form: choice
+    many: true
+    question: Two vectors $v, w$ of a real inner product space have the table $\begin{pmatrix} \langle v, v \rangle & \langle
+      v, w \rangle \\ \langle v, w \rangle & \langle w, w \rangle \end{pmatrix}$. For which of these tables must $v$ and
+      $w$ be independent?
+    options:
+    - $\begin{pmatrix} 2 & 3 \\ 3 & 5 \end{pmatrix}$
+    - $\begin{pmatrix} 1 & 2 \\ 2 & 4 \end{pmatrix}$
+    - $\begin{pmatrix} 3 & -3 \\ -3 & 3 \end{pmatrix}$
+    - $\begin{pmatrix} 1 & 0 \\ 0 & 4 \end{pmatrix}$
+    - $\begin{pmatrix} 5 & 0 \\ 0 & 0 \end{pmatrix}$
+    answer:
+    - 0
+    - 3
+    explanation: The vectors are independent exactly if the determinant is not $0$. The determinants are $1$, $0$, $0$,
+      $4$ and $0$. In the second case $w = 2v$, in the third $w = -v$, and in the fifth $w = 0$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/ParabolaAndLines.lean
+      declaration: Arche.Drills.Items.ParabolaAndLines.which_tables
+      scope: All five tables are decided, for every real inner product space. With the second, the third and the fifth table
+        the vectors are always dependent, with the relations of the explanation. The rule with the determinant is proved
+        for any two vectors, and each table belongs to two vectors of the plane.

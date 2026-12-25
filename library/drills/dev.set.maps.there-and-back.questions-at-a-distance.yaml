@@ -1,0 +1,245 @@
+owner: dev.set.maps.there-and-back.questions-at-a-distance
+piles:
+- name: carry
+  title: Carry sets both ways
+  show: 2
+  place: after "for the squares of integers"
+  note: '*Two different questions.* For an image ask of each element of the subset: where does it go? For a preimage ask
+    of each element of the source: do I like the place where it goes?'
+  items:
+  - id: dev.set.maps.there-and-back.questions-at-a-distance/digits-both-ways
+    marks: {purpose: compute-both-ways, capability: apply, about: [grp.homs.image-and-preimage], needs: [], world: remainders,
+      load: 1, belief: Image and preimage of a set have as many elements as the set.}
+    form: numbers
+    question: 'Let $X$ be the set of the numbers from $1$ to $12$, and let $f(n)$ be the remainder of $n$ on division by
+      $5$. So $f : X \to \lbrace 0, 1, 2, 3, 4 \rbrace$. How many elements have the following sets?'
+    rows:
+    - the image of $\lbrace 5, 10 \rbrace$
+    - the preimage of $\lbrace 0 \rbrace$
+    - the preimage of $\lbrace 1, 2 \rbrace$
+    - the image of $\lbrace 1, 2, 3, 4, 5, 6 \rbrace$
+    answer:
+    - 1
+    - 2
+    - 6
+    - 5
+    explanation: $5$ and $10$ both have the remainder $0$, so the image is $\lbrace 0 \rbrace$, and its preimage is $\lbrace
+      5, 10 \rbrace$. The remainder $1$ belongs to $1, 6, 11$, and $2$ belongs to $2, 7, 12$. The numbers from $1$ to $6$
+      have the remainders $1, 2, 3, 4, 0, 1$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/QuestionsAtADistance.lean
+      declaration: Arche.Drills.Items.QuestionsAtADistance.digits_both_ways
+      scope: 'All four numbers, for the remainder on division by 5 on the numbers from 1 to 12. Also what the explanation
+        lists: the image of 5 and 10, the numbers with the remainders 0, 1 and 2, and the remainders of 1 to 6.'
+  - id: dev.set.maps.there-and-back.questions-at-a-distance/empty-preimage
+    marks: {purpose: compute-both-ways, capability: recognise, about: [grp.homs.image-and-preimage], needs: [], world: any
+        sets, load: 1, belief: 'If a preimage is empty, something is not defined.'}
+    form: choice
+    question: 'Let $f : X \to Y$ be a map between sets, and let $B$ be a subset of $Y$. Suppose that $f^{-1}(B) = \varnothing$.
+      What follows?'
+    options:
+    - $B = \varnothing$
+    - $X = \varnothing$
+    - No element of $B$ is a value of $f$
+    - $f$ is not a map
+    notes:
+    - Square all integers, and take $B = \lbrace 2, 3 \rbrace$.
+    - Square all integers, and take $B = \lbrace 2, 3 \rbrace$.
+    - ''
+    - May a set of points be empty?
+    answer: 2
+    explanation: $f^{-1}(B)$ consists of the $x$ with $f(x) \in B$. That there are none means that no element of $B$ is
+      a value. If $f$ sends every integer to its square, the preimage of $\lbrace 2, 3 \rbrace$ is empty.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/QuestionsAtADistance.lean
+      declaration: Arche.Drills.Items.QuestionsAtADistance.empty_preimage
+      scope: 'For every map between any two sets, the preimage of B is empty exactly if no element of B is a value. That
+        B is empty and that X is empty do not follow: squaring the integers with B = {2, 3} refutes both. This example is
+        a map, so the last option does not follow either.'
+- name: questions
+  title: What can be asked at the other end?
+  show: 2
+  place: after "a space with two points"
+  note: '*Is it a question about the value?* If two elements have the same value, they give the same answer to every question
+    about the value. So look for two elements with one value and different answers.'
+  items:
+  - id: dev.set.maps.there-and-back.questions-at-a-distance/which-questions
+    marks: {purpose: which-are-preimages, capability: recognise, about: [set.maps.subsets-as-maps, set.maps.there-and-back],
+      needs: [], world: numbers, load: 2, belief: 'If the number itself is not known, no question about it can be answered.'}
+    form: choice
+    many: true
+    question: Somebody thinks of an integer $n$ and tells you only $n^2$. Which of these questions can you answer, whatever
+      $n$ is?
+    options:
+    - Is $n > 5$ or $n < -5$?
+    - Is $n > 0$?
+    - Is $n$ even?
+    - Is $n = 0$?
+    notes:
+    - ''
+    - Compare $3$ and $-3$.
+    - ''
+    - ''
+    answer:
+    - 0
+    - 2
+    - 3
+    explanation: 'A question about $n$ that depends on $n^2$ alone has the same answer for $n$ and $-n$. For the first:
+      $n^2 > 25$. For the third: $n$ is even exactly if $n^2$ is. For the last: $n^2 = 0$. But $3$ and $-3$ have the same
+      square, and only one of them is positive.'
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/QuestionsAtADistance.lean
+      declaration: Arche.Drills.Items.QuestionsAtADistance.which_questions
+      scope: The first, third and fourth question can be answered from the square by a rule that is right for every integer,
+        and the second cannot. Also that an answerable question has the same answer for n and -n, the three rules of the
+        explanation, and the pair 3 and -3.
+  - id: dev.set.maps.there-and-back.questions-at-a-distance/count-questions
+    marks: {purpose: which-are-preimages, capability: apply, about: [set.maps.subsets-as-maps, set.maps.there-and-back],
+      needs: [], world: finite sets, load: 2, belief: Every subset of the source is the preimage of something.}
+    form: numbers
+    question: 'A map $f : X \to Y$ is given, where $X$ has $6$ elements, and $f$ takes exactly $3$ different values.'
+    rows:
+    - How many subsets has $X$?
+    - How many of them have the form $f^{-1}(B)$ with $B \subseteq Y$?
+    answer:
+    - 64
+    - 8
+    explanation: For each element of $X$ there are two possibilities, in the subset or not, so there are $2^6 = 64$ subsets.
+      Whether $x$ lies in $f^{-1}(B)$ depends on $f(x)$ alone. So this subset is settled by which of the three values lie
+      in $B$, and $2^3 = 8$. All eight are different, because each of the three values is taken.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/QuestionsAtADistance.lean
+      declaration: Arche.Drills.Items.QuestionsAtADistance.count_questions
+      scope: For every map from a set with 6 elements that takes exactly 3 values, with any target, finite or infinite,
+        X has 64 subsets and 8 of them are preimages. For every map, two subsets of Y have the same preimage exactly if
+        they contain the same values. Such a map exists.
+- name: forwards
+  title: Safe or not?
+  show: 2
+  place: after "it is worth finding out when"
+  note: '*Follow one element.* For each statement take one element of the left side and say what you know about it. Then
+    try to bring it to the right side. For an equality do the same from right to left. If you get stuck, you are close to
+    a counterexample.'
+  items:
+  - id: dev.set.maps.there-and-back.questions-at-a-distance/which-laws
+    marks: {purpose: which-laws-hold, capability: recognise, about: [grp.order.image-and-preimage], needs: [], world: any
+        sets, load: 2, belief: Images respect everything that preimages respect.}
+    form: choice
+    many: true
+    question: 'Which of these statements hold for every map $f : X \to Y$, for all $A, A'' \subseteq X$ and all $B, B''
+      \subseteq Y$? Here $C \setminus D$ is the set of the elements of $C$ that do not lie in $D$.'
+    options:
+    - $f^{-1}(B \setminus B') = f^{-1}(B) \setminus f^{-1}(B')$
+    - $f(A) \setminus f(A') \subseteq f(A \setminus A')$
+    - $f(A \setminus A') = f(A) \setminus f(A')$
+    - If $f(A) \subseteq f(A')$, then $A \subseteq A'$
+    notes:
+    - ''
+    - ''
+    - Let two elements have the same value, and take one of them away.
+    - Let two elements have the same value.
+    answer:
+    - 0
+    - 1
+    explanation: In the first statement both sides ask the same of the one point $f(x)$. For the second let $y$ lie in $f(A)$
+      and not in $f(A')$. Then $y = f(a)$ with $a \in A$, and $a$ does not lie in $A'$. For the third let $f$ send $1$ and
+      $2$ to $0$, and let $A = \lbrace 1, 2 \rbrace$, $A' = \lbrace 2 \rbrace$. Then the left side is $\lbrace 0 \rbrace$
+      and the right side is empty. With $A = \lbrace 1 \rbrace$ and $A' = \lbrace 2 \rbrace$ the last statement fails as
+      well.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/QuestionsAtADistance.lean
+      declaration: Arche.Drills.Items.QuestionsAtADistance.which_laws
+      scope: The first two statements hold for all sets, maps and subsets, and the last two do not. The counterexamples
+        are those of the explanation, a map with one value on a set of two elements, with all sets computed.
+  - id: dev.set.maps.there-and-back.questions-at-a-distance/one-search-or-two
+    marks: {purpose: which-laws-hold, capability: explain, about: [grp.order.image-and-preimage], needs: [], world: any
+        sets, load: 1, belief: What is found in two sets lies in both.}
+    form: fault
+    question: 'Someone claims: *if $f : X \to Y$ is a map and $A, A'' \subseteq X$, then $f(A) \cap f(A'') \subseteq f(A
+      \cap A'')$.* Which is the first line that does not follow?'
+    lines:
+    - Let $y$ lie in $f(A)$ and in $f(A')$.
+    - Then $y = f(a)$ for some $a \in A$, and $y = f(a')$ for some $a' \in A'$.
+    - So $a$ lies in $A \cap A'$.
+    - Hence $y = f(a)$ lies in $f(A \cap A')$.
+    answer: 2
+    explanation: "The first two lines are right, and $a$ and $a'$ are what two different searches have found. Nothing says\
+      \ that they are the same. If $f$ takes no value twice, then $a = a'$ follows from $f(a) = f(a')$, and the third line\
+      \ is right. But let $f$ send $1$ and $2$ to $0$. Then $A = \\lbrace 1 \rbrace$ and $A' = \\lbrace 2 \rbrace$ refute\
+      \ the claim."
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/QuestionsAtADistance.lean
+      declaration: Arche.Drills.Items.QuestionsAtADistance.one_search_or_two
+      scope: For all sets and maps, the second line follows from the first and the last line from the third. The third line
+        does not follow from the second, and the claim is false. The step to the third line is right for all subsets and
+        all choices of a and a' exactly if f is injective. That the first line only introduces y is left to the reader.
+- name: round-trips
+  title: Round trips
+  show: 2
+  place: after "with all inclusions reversed"
+  note: '*Change sides.* Whenever an image stands on the left of an inclusion, you may put a preimage on the right instead.
+    In a proof try this first, before you look at any points.'
+  items:
+  - id: dev.set.maps.there-and-back.questions-at-a-distance/return-tickets
+    marks: {purpose: round-trip, capability: apply, about: [set.maps.there-and-back], needs: [], world: numbers, load: 1,
+      belief: Going there and back changes nothing.}
+    form: numbers
+    question: Let $f$ be the map from the integers to the integers with $f(n) = n^2$. How many elements have these sets?
+    rows:
+    - $f^{-1}\bigl(f(\lbrace 1, 2 \rbrace)\bigr)$
+    - $f^{-1}\bigl(f(\lbrace 0 \rbrace)\bigr)$
+    - $f\bigl(f^{-1}(\lbrace 0, 1, 2, 3, 4 \rbrace)\bigr)$
+    - $f\bigl(f^{-1}(\lbrace 2, 3 \rbrace)\bigr)$
+    answer:
+    - 4
+    - 1
+    - 3
+    - 0
+    explanation: The image of $\lbrace 1, 2 \rbrace$ is $\lbrace 1, 4 \rbrace$, and its preimage is $\lbrace -2, -1, 1,
+      2 \rbrace$. From $\lbrace 0 \rbrace$ one comes back to $\lbrace 0 \rbrace$, since $-0 = 0$. In the third row only
+      $0$, $1$ and $4$ are squares, and in the last no element is one.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/QuestionsAtADistance.lean
+      declaration: Arche.Drills.Items.QuestionsAtADistance.return_tickets
+      scope: 'All four numbers, for squaring on the integers, and the sets themselves: {-2, -1, 1, 2}, {0}, {0, 1, 4} and
+        the empty set.'
+  - id: dev.set.maps.there-and-back.questions-at-a-distance/change-sides
+    marks: {purpose: round-trip, capability: apply, about: [set.maps.there-and-back, grp.order.image-and-preimage], needs: [],
+      world: any sets, load: 2, belief: Statements about images can only be checked in the target.}
+    form: choice
+    many: true
+    question: 'Let $f : X \to Y$ be a map, $A \subseteq X$ and $B \subseteq Y$. Which statements say the same as "$f(A)$
+      and $B$ have no element in common", for every such $f$, $A$ and $B$?'
+    options:
+    - $A \cap f^{-1}(B) = \varnothing$
+    - $f^{-1}(B) = \varnothing$
+    - $A \subseteq f^{-1}(Y \setminus B)$
+    - $A \cap B = \varnothing$
+    notes:
+    - ''
+    - May a point outside $A$ have its value in $B$?
+    - ''
+    - Square the integers, and take $A = \lbrace 2 \rbrace$, $B = \lbrace 4 \rbrace$.
+    answer:
+    - 0
+    - 2
+    explanation: "The statement says $f(a) \\notin B$ for every $a \\in A$. So no $a \\in A$ lies in $f^{-1}(B)$, which\
+      \ is the first option, and every $a \\in A$ lies in $f^{-1}(Y \\setminus B)$, which is the third. The second option\
+      \ forbids values in $B$ also outside $A$, and this is more than was said. The last speaks of $A$ itself and not of\
+      \ its values. For the squares of integers, $\\lbrace 2 \rbrace$ and $\\lbrace 4 \rbrace$ have no element in common,\
+      \ but $f(\\lbrace 2 \rbrace) = \\lbrace 4 \rbrace$."
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/QuestionsAtADistance.lean
+      declaration: Arche.Drills.Items.QuestionsAtADistance.change_sides
+      scope: For all sets, maps and subsets, the first and the third option are equivalent to the statement, and all three
+        say that f(a) is not in B for every a in A. The second option implies the statement and does not follow from it.
+        For the last option, maps from a set to itself show that neither it nor the statement implies the other; that it
+        compares subsets of two different sets is left to the reader.

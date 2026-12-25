@@ -1,0 +1,50 @@
+id: comb.matroids.bases.comparison
+kind: comparison
+cluster: comb-matroids
+status: draft
+title: Two closest pairs, or one walk
+gist: One proof refutes a closest counterexample twice, and the other walks and finds the rank on the way.
+body: |-
+  *What each proof does*
+
+  [[comb.matroids.bases.proof]] supposes that a rule fails and takes a counterexample in which two sets are as close as possible. It does so once for the sizes and once for the third rule, with two different measures of closeness.
+
+  [[comb.matroids.bases.proof-by-walking]] makes the same exchanges as steps of a walk. It takes no closest counterexample. Only the end of a walk is settled by a short contradiction. The one claim about views is the heart of it.
+
+  *How they are related*
+
+  They follow the same plan with a different middle. A closest pair is a place where the walk can go no further. What the walk adds is a statement worth having: *all independent subsets of $X$ that cannot be enlarged inside $X$ have the same size*. This number is the rank of $X$. In the first proof it is hidden in the choice of the second closest pair.
+
+  *How far it reaches*
+
+  For linearly independent vectors the statement about views says that a space spanned by finitely many vectors has a dimension, and the walk is the exchange of Steinitz. For the forests of a graph it says that all forests that cannot be enlarged have equally many edges. It is also the reason why a greedy choice succeeds: a choice that cannot be continued inside $X$ is already as large as possible there [[comb.matroids.greedy]]. And it is the starting point for the description of matroids by their rank [[comb.matroids.rank]].
+
+  It stops where two sets that cannot be enlarged may have different sizes. For sets of vertices of a graph without edges between them this happens in the path with three vertices: the middle vertex alone, or the two ends.
+source:
+  path: docs/proposals/illuminating-proofs/records/2026-12-25-queue-one.md
+  original: true
+references: []
+compares:
+- comb.matroids.bases.proof
+- comb.matroids.bases.proof-by-walking
+parts:
+- id: what-each-proof-does
+  title: What each proof does
+- id: how-they-are-related
+  title: How they are related
+- id: reach
+  title: How far it reaches
+requires:
+- atom: comb.matroids.bases.proof
+  capability: read
+  reason: The proof in which two closest pairs are refuted.
+- atom: comb.matroids.bases.proof-by-walking
+  capability: read
+  reason: The proof “Walk from one basis towards another”, compared here.
+relations:
+- relation: illuminates
+  target: comb.matroids.greedy
+  reason: A choice that cannot be continued is as large as possible.
+- relation: illuminates
+  target: comb.matroids.rank
+  reason: The common size of the views that cannot be enlarged is the rank.

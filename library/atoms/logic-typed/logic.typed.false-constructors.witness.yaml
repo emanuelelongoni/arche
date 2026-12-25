@@ -1,0 +1,53 @@
+id: logic.typed.false-constructors.witness
+kind: witness
+cluster: logic-typed
+status: draft
+title: A type of things that refute everything
+gist: The constructor c takes a function from D to the empty type, and applying a term to itself gives an element
+  of the empty type.
+body: |-
+  *The example*
+
+  Let $D$ be a type with one constructor $c$ that takes an argument $f:D\to\bot$. By cases one defines a function $r:D\to(D\to\bot)$ with $r(c\,f)\equiv f$. Consider
+  $$w=\lambda x.\,r\,x\,x\ :\ D\to\bot.$$
+  Then $c\,w:D$, and so $w\,(c\,w):\bot$.
+
+  *What happens when one computes*
+
+  $w\,(c\,w)\equiv r\,(c\,w)\,(c\,w)\equiv w\,(c\,w)$. The computation never ends.
+
+  *Where the argument breaks*
+
+  An element of $D$ was to be built from things that are there already. But a function $f:D\to\bot$ has to answer for all elements of $D$, including those that are built with the help of $f$. In the definition of inductive types the new type may therefore occur in an argument only as $T$ or as the goal of a function $K\to T$, and never as its source.
+
+  *An old acquaintance*
+
+  In $r\,x\,x$ a thing is applied to itself. This is the pattern of Russell's paradox, where one asks which sets do not belong to themselves.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+refutes: logic.typed.false-constructors
+requires:
+- atom: logic.typed.types
+  capability: apply
+  reason: The contradiction is a term with the rules for functions.
+parts:
+- id: the-example
+  title: The example
+- id: what-happens-when-one-computes
+  title: What happens when one computes
+- id: where-the-argument-breaks
+  title: Where the argument breaks
+- id: an-old-acquaintance
+  title: An old acquaintance
+lean:
+  path: lean/Arche/Lessons/First/W1Types/Trees.lean
+  declaration: Arche.Lessons.First.W1Types.Trees.false_constructors
+  scope: 'Lean refuses this inductive type, so the claim is written with an assumed type: for a list of constructors
+    with arbitrary argument types, a type with these constructors and functions defined by cases that compute on
+    them, while ⊥ has no element. For the one constructor c from D → ⊥ to D the function r with r(c f) = f is defined
+    by cases, and w(c w) is an element of ⊥, so the claim is refuted; the equation for r is not needed for this.
+    The endless computation is proved for terms with one variable: from w(c w) the only step leads to r(c w)(c w),
+    and from there the only step leads back. The rule for permitted constructors and the comparison with Russell''s
+    paradox are prose.'

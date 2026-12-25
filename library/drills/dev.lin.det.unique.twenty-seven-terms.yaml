@@ -1,0 +1,181 @@
+owner: dev.lin.det.unique.twenty-seven-terms
+piles:
+- name: terms
+  title: What is left
+  show: 2
+  place: before "Is there a volume at all?"
+  note: '*Which picks survive?* From each vector one picks one basis vector. Ask when a pick is worth nothing, and how two
+    picks with the same basis vectors in another order are related.'
+  items:
+  - id: dev.lin.det.unique.twenty-seven-terms/terms-that-remain
+    marks: {purpose: expanding, capability: apply, about: [lin.volume.exchange], needs: [], world: dimension 4, load: 1}
+    form: numbers
+    question: A map of several vectors is called *alternating* if it is $0$ whenever two of the vectors are equal. Let $V$
+      be a real vector space with a basis of $4$ vectors, and let $f$ be linear in each of $k$ vectors of $V$ and alternating.
+      Write all $k$ vectors as combinations of the basis and multiply out. Count the terms that do not contain a repeated
+      basis vector.
+    rows:
+    - How many are there for $k = 4$?
+    - How many are there for $k = 3$?
+    - How many are there for $k = 5$?
+    answer:
+    - 24
+    - 24
+    - 0
+    explanation: For $k = 4$ there are $4 \cdot 3 \cdot 2 \cdot 1 = 24$ ways to pick different basis vectors, for $k = 3$
+      there are $4 \cdot 3 \cdot 2 = 24$. For $k = 5$ one of the $4$ basis vectors must occur twice, so nothing is left
+      and $f = 0$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/TwentySevenTerms.lean
+      declaration: Arche.Drills.Items.TwentySevenTerms.terms_that_remain
+      scope: For k = 4, 3 and 5 there are 24, 24 and 0 ways to pick a basis vector from each of the k vectors without a
+        repetition. For every real vector space with a basis of 4 vectors, every k and every f that is linear in each vector
+        and alternating, with values in any real vector space, f is the sum of the terms over all picks, and the terms with
+        a repeated basis vector are 0. It is proved too that for k = 5 each pick has a repetition and f = 0.
+  - id: dev.lin.det.unique.twenty-seven-terms/one-value-is-enough
+    marks: {purpose: expanding, capability: apply, about: [lin.volume.exchange], needs: [], world: dimension 3, load: 2}
+    form: numbers
+    question: A map of several vectors is called *alternating* if it is $0$ whenever two of the vectors are equal. Let $\omega$
+      be linear in each of three vectors and alternating, and let $\omega(b_1, b_2, b_3) = 5$.
+    rows:
+    - What is $\omega(b_2, b_3, b_1)$?
+    - What is $\omega(b_3, b_2, b_1)$?
+    - What is $\omega(b_1 + b_2,\, b_2 + b_3,\, b_3 + b_1)$?
+    answer:
+    - 5
+    - -5
+    - 10
+    explanation: 'Two exchanges bring $b_2, b_3, b_1$ into order, and one exchange brings $b_3, b_2, b_1$ into order. In
+      the third value only two of the eight terms have three different vectors: $\omega(b_1, b_2, b_3)$ and $\omega(b_2,
+      b_3, b_1)$. Both are $5$.'
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/TwentySevenTerms.lean
+      declaration: Arche.Drills.Items.TwentySevenTerms.one_value_is_enough
+      scope: For every module over a commutative ring, every such map and any three vectors with the value 5, basis or not,
+        the three values are 5, -5 and 10, and there is such a map on the real space of dimension 3. It is proved too that
+        an exchange changes the sign, that two exchanges and one exchange bring the first two lists into order, and that
+        the third value is a sum of eight terms, of which the six with a repeated vector are 0.
+- name: one
+  title: Volume or not
+  show: 1
+  place: before "Compare at one place"
+  note: '*Two questions for each function.* Is it linear in each column when the others are fixed? And what does it give
+    for two equal columns? A function has to pass both tests.'
+  items:
+  - id: dev.lin.det.unique.twenty-seven-terms/which-are-volumes
+    marks: {purpose: recognising-a-volume, capability: explain, about: [lin.exterior.characterised], needs: [], world: matrices
+        with 3 rows and 3 columns, load: 2, belief: A function that is linear in each column is a multiple of the determinant.}
+    form: choice
+    many: true
+    question: We look at functions of the three columns of a real matrix $A$ with 3 rows and 3 columns. Which of them are
+      linear in each column, and $0$ whenever two columns are equal?
+    options:
+    - $(\det A)^2$
+    - $\det A^{\mathsf T}$
+    - the product of the three diagonal entries
+    - $\det(BA)$, with a fixed matrix $B$ of the same size
+    - the function that is always $0$
+    answer:
+    - 1
+    - 3
+    - 4
+    explanation: A matrix and its transpose $A^{\mathsf T}$, with rows and columns exchanged, have the same determinant,
+      and the determinant passes both tests. The columns of $BA$ are $B$ times the columns of $A$, so $\det(BA)$ passes
+      both tests, and the zero function passes them trivially. If one column of the identity matrix is doubled, $(\det A)^2$
+      goes from $1$ to $4$, and not to $2$. The product of the diagonal is linear in each column, but if all entries are
+      $1$, all columns are equal and it is $1$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/TwentySevenTerms.lean
+      declaration: Arche.Drills.Items.TwentySevenTerms.which_are_volumes
+      scope: The second, the fourth (for every fixed matrix B) and the fifth function are linear in each column and 0 for
+        two equal columns, and the first and the third do not have both properties. It is proved too that the transpose
+        has the same determinant, that the columns of BA are B times the columns of A, that a doubled column makes the square
+        of the determinant four times as large and that this square is not linear in each column, and that the product of
+        the diagonal is linear in each column but is 1 if all entries are 1.
+- name: blocks
+  title: Blocks of zeros
+  show: 2
+  place: before "Slides are enough"
+  note: '*Look for zeros first.* A block of zeros in the right place cuts the work into two smaller pieces. But make sure
+    that the zeros are really there before you use the rule.'
+  items:
+  - id: dev.lin.det.unique.twenty-seven-terms/two-by-two-blocks
+    marks: {purpose: block-rule, capability: apply, about: [lin.exterior.block-triangular], needs: [], world: integer matrices,
+      load: 1}
+    form: numbers
+    question: Compute two determinants over the integers.
+    rows:
+    - $\det\begin{pmatrix} 1 & 2 & 7 & 9 \\ 3 & 4 & 8 & 6 \\ 0 & 0 & 2 & 5 \\ 0 & 0 & 1 & 4 \end{pmatrix} =$
+    - $\det\begin{pmatrix} 2 & 7 & 5 \\ 0 & 3 & 9 \\ 0 & 0 & 4 \end{pmatrix} =$
+    answer:
+    - -6
+    - 24
+    explanation: In the first matrix the lower left block is $0$. So the determinant is $(1 \cdot 4 - 2 \cdot 3)(2 \cdot
+      4 - 5 \cdot 1) = -2 \cdot 3 = -6$. In the second all entries below the diagonal are $0$, so it is $2 \cdot 3 \cdot
+      4 = 24$. The entries above do not matter.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/TwentySevenTerms.lean
+      declaration: Arche.Drills.Items.TwentySevenTerms.two_by_two_blocks
+      scope: The two determinants are -6 and 24. It is proved too, over every commutative ring, that a matrix with 4 rows
+        whose lower left block is 0 has the determinant (ad - bc)(eh - fg), and that a matrix with 3 rows and zeros below
+        the diagonal has the product of the diagonal as its determinant, whatever the entries above are.
+  - id: dev.lin.det.unique.twenty-seven-terms/four-blocks
+    marks: {purpose: block-rule, capability: explain, about: [lin.exterior.block-triangular], needs: [], world: real matrices,
+      load: 2, belief: Blocks can be treated like numbers in a determinant.}
+    form: yesno
+    question: Let $A, B, C, D$ be real matrices with 2 rows and 2 columns. Is always $\det\begin{pmatrix} A & B \\ C & D
+      \end{pmatrix} = \det A \cdot \det D - \det B \cdot \det C$?
+    answer: false
+    explanation: Exchange the second and the third row of the identity matrix with 4 rows. Its determinant is $-1$. But
+      each of the four blocks has at most one entry other than $0$, so all four determinants are $0$. If $C = 0$ or $B =
+      0$, the formula is right.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/TwentySevenTerms.lean
+      declaration: Arche.Drills.Items.TwentySevenTerms.four_blocks
+      scope: It is refuted that the formula holds for all real 2 by 2 matrices A, B, C, D. The identity matrix with 4 rows,
+        with its second and third row exchanged, has the determinant -1, and its four blocks are written out; a 2 by 2 matrix
+        with at most one entry other than 0 has the determinant 0. It is proved too that the formula is right if C = 0 or
+        B = 0.
+- name: size
+  title: Is there room?
+  show: 1
+  place: before "The whole house"
+  note: '*Linear or only a map?* Ask of each item what it demands: only a map between sets, or one that respects addition.
+    What does linearity forbid? Think of where the basis vectors would have to come from.'
+  items:
+  - id: dev.lin.det.unique.twenty-seven-terms/which-maps-exist
+    marks: {purpose: no-room, capability: explain, about: [lin.volume.size], needs: [], world: lists of integers, load: 2,
+      belief: Between sets of the same size there is also a surjective linear map.}
+    form: choice
+    many: true
+    question: The elements of $\mathbb{Z}^n$ are the lists of $n$ integers, and they are added place by place. Which of
+      these exist?
+    options:
+    - a surjective homomorphism from $\mathbb{Z}^3$ to $\mathbb{Z}^2$
+    - an injective homomorphism from $\mathbb{Z}^2$ to $\mathbb{Z}^3$
+    - a surjective homomorphism from $\mathbb{Z}^2$ to $\mathbb{Z}^3$
+    - a bijection between the sets $\mathbb{Z}^2$ and $\mathbb{Z}^3$
+    answer:
+    - 0
+    - 1
+    - 3
+    explanation: 'Forgetting the last entry is a surjective homomorphism from $\mathbb{Z}^3$ to $\mathbb{Z}^2$. Adding a
+      $0$ at the end is an injective one from $\mathbb{Z}^2$ to $\mathbb{Z}^3$. Both sets are countable and infinite, so
+      there is a bijection between the sets. Now let $S$ be a homomorphism from $\mathbb{Z}^2$ to $\mathbb{Z}^3$. Then $\det(Su_1,
+      Su_2, Su_3)$ is linear in each of $u_1, u_2, u_3$ and $0$ if two of them are equal. Multiply out: in each term one
+      of the two basis vectors of $\mathbb{Z}^2$ occurs twice, so the function is $0$. But if $S$ were surjective, it would
+      have the value $1$ somewhere.'
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/TwentySevenTerms.lean
+      declaration: Arche.Drills.Items.TwentySevenTerms.which_maps_exist
+      scope: Forgetting the last entry is a surjective homomorphism from Z^3 to Z^2, adding a 0 at the end is an injective
+        one from Z^2 to Z^3, no homomorphism from Z^2 to Z^3 is surjective, and there is a bijection between the two sets,
+        which are countable and infinite. It is proved too that for each homomorphism S from Z^2 to Z^3 the determinant
+        of Su1, Su2, Su3 is linear in each of the three elements and alternating, and that each such function of three elements
+        of Z^2 with integer values is 0.

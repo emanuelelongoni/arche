@@ -1,0 +1,83 @@
+# The mathematics that the reading states in its own prose and that no atom holds, with its certificates (R16).
+- id: m1
+  place: The opening and "The tests"
+  claim: For real b1, b2, b3 there are real x, y with x - y = b1, 2y = b2, x + y = b3 if and only if b1 + b2 = b3. The transpose of the matrix with the
+    rows (1,-1,0), (0,2,0), (1,1,0) sends exactly the multiples of (1,1,-1) to 0.
+  lean:
+    path: lean/Arche/Developments/TestsForAnEquation/Claim1.lean
+    declaration: Arche.Developments.TestsForAnEquation.Claim1.certificate
+    scope: The whole claim, over the real numbers.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m2
+  place: '"Every measurement is a vector" and "To the other side"'
+  claim: For real polynomials p = a + bx the value p(1) is the integral of p(x)(1/2 + (3/2)x) from -1 to 1. On the functions a + b cos x + c sin x with
+    the integral of the product from 0 to 2 pi, the derivative D satisfies <Df,g> = -<f,Dg>, and b is some Df in this space if and only if the integral
+    of b from 0 to 2 pi is 0.
+  lean:
+    path: lean/Arche/Developments/TestsForAnEquation/Claim2.lean
+    declaration: Arche.Developments.TestsForAnEquation.Claim2.certificate
+    scope: The whole claim. The space of the functions a + b cos x + c sin x is a subspace of all real functions, and it is also proved that the derivative
+      maps it into itself. The value at 1 is certified for the polynomials a + bx only, as claimed; that no other a + bx gives this value is neither claimed
+      nor proved.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m3
+  place: The problem "What stays the same in the long run"
+  claim: Let T be an operator on a real or complex inner product space of finite dimension. T maps a subspace U into itself if and only if T* maps the perpendicular
+    space of U into itself. A number is an eigenvalue of T if and only if its conjugate is an eigenvalue of T*. If P is a real n by n matrix, n at least
+    1, whose rows have the sum 1, there is w not 0 with P^T w = w. For P with the rows (1/2,1/2), (1/5,4/5) the only w with w1 + w2 = 1 and P^T w = w is
+    (2/7,5/7).
+  lean:
+    path: lean/Arche/Developments/TestsForAnEquation/Claim3.lean
+    declaration: Arche.Developments.TestsForAnEquation.Claim3.certificate
+    scope: 'The whole claim, for every real or complex inner product space of finite dimension. The entries of P need not be probabilities: only the sums
+      of the rows are used. That w can be chosen with entries at least 0 is neither claimed nor proved for general P.'
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m4
+  place: The problem "Heights and round trips"
+  claim: Take a finite set of vertices and a finite set of edges, each with a beginning s(e) and an end t(e). For real functions h on the vertices put (dh)(e)
+    = h(t(e)) - h(s(e)), and for g on the edges let (d*g)(p) be the sum of g(e) over the edges with t(e) = p minus the sum over those with s(e) = p. Then
+    the sum of dh g over the edges is the sum of h d*g over the vertices, and b is some dh if and only if the sum of b g is 0 for every g with d*g = 0.
+    For the triangle with three edges directed round it, b is some dh if and only if the sum of its three values is 0.
+  lean:
+    path: lean/Arche/Developments/TestsForAnEquation/Claim4.lean
+    declaration: Arche.Developments.TestsForAnEquation.Claim4.certificate
+    scope: The whole claim, for all finite sets of vertices and edges; several edges between two vertices and edges from a vertex to itself are allowed.
+      The triangle has the vertices 0, 1, 2 and the edges 0 to 1, 1 to 2, 2 to 0. That a closed path gives a test, part (c) of the problem, is not proved
+      here.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m5
+  place: The problem "Which matrices are commutators with a given one?"
+  claim: Let A, B be real n by n matrices. The adjoint of X -> AX - XA for <X,Y> = tr(X Y^T) is Y -> A^T Y - Y A^T. There is X with B = AX - XA if and only
+    if tr(BZ) = 0 for every Z with AZ = ZA. If A is diagonal with n different entries, these B are those with zeros on the diagonal. If n is at least 1,
+    the identity matrix is never AX - XA.
+  lean:
+    path: lean/Arche/Developments/TestsForAnEquation/Claim5.lean
+    declaration: Arche.Developments.TestsForAnEquation.Claim5.certificate
+    scope: The whole claim, for every n; the first three parts also for n = 0. It is also proved that Y -> A^T Y - Y A^T is the only map that satisfies
+      the equation of the adjoint.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer

@@ -1,0 +1,55 @@
+# What the reader works on alone at the end of the inquiry. The format is in README.md.
+- id: which-rule-makes-this-list
+  title: Which rule makes this list?
+  question: |-
+    A list of real numbers $x_0, x_1, x_2, \dots$ *follows a rule of length $k$* (for $k \ge 1$) if there are numbers $c_1, \dots, c_k$ with $x_{m+k} = c_1x_{m+k-1} + \dots + c_kx_m$ for all $m \ge 0$. Somebody shows you the beginning of a list. Can you find the rule?
+
+    1. Find a rule for the list of squares $0, 1, 4, 9, 16, \dots$ Is there one of length two? What about the cubes, and the list $m \cdot 2^m$?
+    2. You are told that a list follows some rule of length at most $k$. How many numbers from the beginning are enough, whatever the list is, so that you know all of the others? Show that fewer are not always enough.
+    3. The lists $x$ and $y$ follow rules. Does the list $x_m + y_m$ follow one? And the list $x_my_m$? Which length is always enough?
+    4. Which of these lists follow a rule, of any length: the factorials, the prime numbers, the last digits of the squares? Look for a test that works for every list. (Move the list to the left, again and again, and look at all these lists together.)
+    5. Now let the entries and the numbers $c_i$ be remainders modulo a prime. What can you say about the lists that follow a rule?
+  good:
+    - "For each of the first lists there is a rule, and a proof that no shorter one exists, or it is said that this was not decided."
+    - "Part 2 compares two lists that follow different rules."
+    - "It is said which lists in part 4 were decided by a proof."
+  note: |-
+    Three checks. The squares need length three. For $k = 2$ the first four numbers are always enough, and the first three are not. If $x$ and $y$ both follow rules of length two, the product list follows one of length four.
+  why: |-
+    *A finite description of something endless.* A list that follows a rule is known from finitely many numbers. The same question decides which power series are fractions of polynomials, and it is used to repair errors in transmitted data.
+- id: how-far-from-commuting
+  title: How far from commuting?
+  question: |-
+    For two operators $X$ and $Y$ on one space let $[X, Y] = XY - YX$. In finite dimension its trace is $0$. Is this the only condition? Can every matrix with the trace $0$ be written as $[X, Y]$?
+
+    1. Take a real matrix of size two that has zeros on the diagonal. Find $X$ and $Y$. (Let $X$ be diagonal.)
+    2. Now take any real matrix of size two with the trace $0$. Can one bring it to zeros on the diagonal by a change of basis? For which vectors $v$ is $v, Av$ a basis?
+    3. Go on to size three, and then to every size.
+    4. Calculate modulo a prime $p$. The identity matrix of size $p$ has the trace $0$. Which step of your proof fails for it? Is it still some $[X, Y]$?
+    5. Suppose that $[X, Y] = Y$ for complex matrices. What does $Y$ do with an eigenvector of $X$? Show that some power of $Y$ is $0$.
+  good:
+    - "Size two is proved completely, with the case in which every vector is an eigenvector treated on its own."
+    - "It is said where the proof uses that the numbers are real, and what one needs from another field."
+    - "Part 5 has an example with $Y \\ne 0$ of size three."
+  note: |-
+    Two checks. Modulo $2$ the matrices $X = \begin{pmatrix} 0 & 1 \\ 0 & 0 \end{pmatrix}$ and $Y = \begin{pmatrix} 0 & 0 \\ 1 & 0 \end{pmatrix}$ satisfy $[X, Y] = I$. And the real matrices $X = \begin{pmatrix} 1 & 0 \\ 0 & 0 \end{pmatrix}$ and $Y = \begin{pmatrix} 0 & 1 \\ 0 & 0 \end{pmatrix}$ satisfy $[X, Y] = Y$.
+  why: |-
+    *Is one obstacle the only one?* The trace forbids some matrices. To show that nothing else is forbidden one must build something. To show the opposite one must find another obstacle. Questions of this form, whether a necessary condition is enough, stand at the centre of many theories. The bracket $[X, Y]$ itself is the beginning of the theory of Lie algebras.
+- id: all-matrices-modulo-p
+  title: All matrices modulo p
+  question: |-
+    Modulo a prime $p$ there are only $p^4$ matrices of size two. So one can hope to know them all. Call $A$ and $B$ similar if $B = PAP^{-1}$ for an invertible $P$. Sort all matrices into families of similar ones.
+
+    1. For $p = 2$ write down all $16$ matrices, and sort them. Which families are there, and how large are they?
+    2. Take any $p$. Which matrices commute with a given $A$? Count them, and count the invertible ones among them. Three cases of the characteristic polynomial and one exception should appear.
+    3. How large is the family of $A$? (The invertible matrices act on all matrices by $A \mapsto PAP^{-1}$. What do you know about orbits?)
+    4. How many families are there of each kind? Add up the numbers of matrices in all families. You know what must come out.
+    5. How many matrices of size two are nilpotent? Count them for size three and $p = 2$ with a computer. Guess a formula for every size, and test it.
+  good:
+    - "The numbers of part 4 add up to $p^4$."
+    - "The matrices $cI$ are kept apart from the other matrices with a double root."
+    - "The formula of part 5 is called a guess where it is one."
+  note: |-
+    Three checks. The matrices of size two fall into $6$ families for $p = 2$, and into $12$ for $p = 3$. Modulo $2$ there are $64$ nilpotent matrices of size three.
+  why: |-
+    *A complete list, and a sum that checks it.* Equations of operators, orbits of a group and counting modulo $p$ meet in one table. The same work for size three, and for groups instead of matrices, leads into representation theory.

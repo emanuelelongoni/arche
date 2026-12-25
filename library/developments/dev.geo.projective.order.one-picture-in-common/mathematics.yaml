@@ -1,0 +1,123 @@
+# The mathematics that the reading states in its own prose and that no atom holds, with its certificates (R16).
+- id: m1
+  place: The opening and "How many cards?"
+  claim: >-
+    The seven cards {i, i+1, i+3} modulo 7 form a projective plane (the deck in the picture). In a projective plane with finitely many points (three rules as on the
+    page): if p is not on c, the number of lines through p is the number of points on c, by the two maps of the exercise; for any two lines there is a point on neither
+    (the point of the note: common point of aa' and bb'); for each point there is a line without it; all lines have n+1 points, n >= 2, each point is on n+1 lines,
+    n^2+n+1 points and as many lines. There is a structure with rules one and two but not three in which the same point is on all lines but one. No field has 6 elements.
+    (Reuse the certificate of geo.projective.order.)
+  lean:
+    path: lean/Arche/Developments/OnePicture/Claim1.lean
+    declaration: Arche.Developments.OnePicture.Claim1.certificate
+    scope: All parts of the claim, for every projective plane with finitely many points; that the number of cards is finite, and that two cards with the same pictures
+      are the same card, is proved and not assumed. The two maps of the exercise and the argument of the note on four pictures are stated and proved as on the page.
+      The silly deck is given with k + 1 pictures for every k, and it is also proved that the number of elements of a finite field is a power of a prime.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m2
+  place: '"Decks from tables" and the exercise "A recipe for 57 cards"'
+  claim: >-
+    Taking a line with its points out of a projective plane of order n leaves an affine plane with n^2 points, n on each line, n+1 parallel classes. For a prime p
+    the tables m x + y mod p, m = 1..p-1, are Latin squares and any two are orthogonal. For p = 7: the 49 places and 8 new points, with the 56 cards {(x,y): mx+y=c}
+    + new point of m, rows + new point, columns + new point, and the card of the 8 new points, satisfy the three rules, with 57 cards of 8 pictures. For n = 6 and
+    m = 2 the column y = 0 has the entries 0,2,4,0,2,4, so this is no Latin square. The two squares of the picture (x+y and 2x+y mod 3) are orthogonal. (Reuse the
+    certificate of comb.designs.latin, Lessons/Designs/Latin.)
+  lean:
+    path: lean/Arche/Developments/OnePicture/Claim2.lean
+    declaration: Arche.Developments.OnePicture.Claim2.certificate
+    scope: All parts of the claim. The deck of the recipe is proved to satisfy the three rules for every prime p, with p + 1 pictures on each card and p^2 + p + 1
+      cards, and then for p = 7. In addition, each parallel class of the affine plane has n cards, and there are n - 1 Latin squares of order n, any two of them orthogonal;
+      that the particular tables read off from the classes, as the page describes them, are such squares is not stated separately.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m3
+  place: '"Forty-three sums"'
+  claim: >-
+    For a projective plane of order n and any rational (or real) numbers x_j on its points: sum of L_i^2 = n * sum x_j^2 + w^2. The identity 6(x1^2+..+x4^2) = y1^2+..+y4^2
+    with the four expressions of the page, and the inverse formulas of the note. The choice of the signs: given linear forms L_1..L_43 in y_1..y_44 over Q there are
+    values with y_44 = 1 and L_i^2 = y_i^2 for all i <= 43. So a plane of order 6 would give rational x, w with 6x^2 = 1 + w^2.
+  lean:
+    path: lean/Arche/Developments/OnePicture/Claim3.lean
+    declaration: Arche.Developments.OnePicture.Claim3.certificate
+    scope: All parts of the claim. The equation for the sums is proved for numbers from any commutative ring. For a deck with 7 pictures on each card, numbered in
+      any way, the equation with x_44 and a choice of the numbers with y_44 = 1 and L_i^2 = y_i^2 for all i up to 43 are proved, which gives rational x and w with
+      6x^2 = 1 + w^2. That there are no such numbers belongs to the claim m4.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m4
+  place: The exercise "The end of the deck" and the paragraph after it
+  claim: >-
+    There are no rational x, w with 6x^2 = 1+w^2, by the descent with 3; 6r^2 = s^2+t^2 in integers only for r=s=t=0. So there is no projective plane of order 6 (43
+    lines). n^2+n+2 is divisible by 4 iff n leaves 1 or 2 modulo 4. No planes of order 14, 21, 22. The numbers 6 < n that are no prime power, leave the remainder
+    1 or 2 modulo 4 and are sums of two squares: the smallest is 10 = 3^2+1^2; the smallest n >= 2 that is no prime power and is not excluded by the theorem is 10
+    (6 is excluded).
+  lean:
+    path: lean/Arche/Developments/OnePicture/Claim4.lean
+    declaration: Arche.Developments.OnePicture.Claim4.certificate
+    scope: All parts of the claim. The decks are relations between pictures and cards with the three rules of the page, and the theorem of Bruck and Ryser is taken
+      from its lesson. That there is no deck with 43 cards is proved also from the 43 pictures alone, and for a finite deck from the 7 pictures on each card. That
+      the first number that passes the test is 10 is proved for the numbers from 2 on.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m5
+  place: '"Which decks have numbers?" with its pause and the table'
+  claim: >-
+    If an affine plane with n points on each line has coordinates in a division ring K (points = K^2, lines = p + Kv), then K has n elements, is a field, and n is
+    a power of a prime. The theorem of Desargues holds in K^2 for every division ring; and an affine plane has such coordinates iff the theorem of Desargues holds
+    in it (reuse the certificates of geo.coordinates.theorem and of the reading nine-players). There is an affine plane with 81 points in which the theorem of Desargues
+    fails, so it has no coordinates (reuse the plane in lean/Arche/Drills/Items/HalfOfGlass.lean). There are projective planes of the orders 2,3,4,5,7,8,9,11, with
+    7,13,21,31,57,73,91,133 lines. NOT to be proved, only cited: no plane of order 10 (computer, 1989), order 12 open.
+  lean:
+    path: lean/Arche/Developments/OnePicture/Claim5.lean
+    declaration: Arche.Developments.OnePicture.Claim5.certificate
+    scope: All parts of the claim that are to be proved. The theorem of Desargues is the pair of conditions of the lesson on coordinates, for three parallel lines
+      and for three lines through a point. The affine plane with 81 points is the one of the reading on the nine players; the plane with 91 cards in which a figure
+      of Desargues does not close is the one of the reading on the glass. That there is no plane of order 10, and that order 12 is open, is only cited on the page
+      and is not proved here.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m6
+  place: Problem "Two lost cards"
+  claim: >-
+    In a projective plane of order n (n = 7 on the page: 57 lines with 8 points) let S be a set of lost lines. A point lies on n+1 lines, so it occurs n+1 - (number
+    of lost lines through it) times on the others. For two lost lines: exactly one point P occurs n-1 times, 2n points n times, and n^2-n points n+1 times (6; 14;
+    42 for n=7). For two different points X, Y: there is no line outside S with both iff the line XY is in S. If S has two lines, the points that occur n times split
+    into two sets of n by the relation "no remaining line contains both", and these with P are the lost lines. If S has at most n+1 lines, then each lost line contains
+    a point X that is on no other lost line; such points are exactly those that occur n times; and for each such X the set of X and all points Y with no remaining
+    line through X and Y is the lost line through X. So two sets S, S' of at most n+1 lines each that leave the same remaining set of lines (as sets of points, in
+    the same plane) are recovered from the remaining lines and the list of all points. A point is on no remaining line only if S consists of all n+1 lines through
+    it.
+  lean:
+    path: lean/Arche/Developments/OnePicture/Claim6.lean
+    declaration: Arche.Developments.OnePicture.Claim6.certificate
+    scope: 'All parts of the claim, for every finite projective plane whose lines are given as sets of points. The recovery is proved in a stronger form: two decks
+      with the same set of pictures, whatever their lost cards, are equal if the same cards remain and at most n + 1 are lost in each. It is assumed that one knows
+      all pictures of the deck: if the lost cards are the n + 1 cards with one picture, this picture is on no remaining card, and it is proved that this is the only
+      case in which a picture disappears.'
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer

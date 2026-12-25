@@ -1,0 +1,195 @@
+owner: dev.lin.nearest.length.at-most-three
+piles:
+- name: products
+  title: Is it positive?
+  show: 2
+  place: before "What is left has a length too"
+  note: '*To test for positivity, put the same vector in both places.* Try to write the result as a sum of squares that
+    are all $0$ only for $0$, or look for a vector other than $0$ for which it is $0$ or negative. Over the complex numbers
+    conjugate the second list.'
+  items:
+  - id: dev.lin.nearest.length.at-most-three/which-are-inner
+    marks: {purpose: recognising-inner-products, capability: apply, about: [lin.rail.inner], needs: [], world: the real
+        plane, load: 1, belief: 'If all coefficients are positive, the form is positive.'}
+    form: choice
+    many: true
+    question: An inner product on $\mathbb{R}^2$ is a symmetric bilinear form $b$ with $b(x, x) > 0$ for every $x \ne 0$.
+      Which of these symmetric forms are inner products?
+    options:
+    - $x_1y_1 + 2x_2y_2$
+    - $x_1y_1 - x_2y_2$
+    - $2x_1y_1 + x_1y_2 + x_2y_1 + x_2y_2$
+    - $x_1y_1$
+    - $x_1y_1 + 2x_1y_2 + 2x_2y_1 + x_2y_2$
+    answer:
+    - 0
+    - 2
+    explanation: $b(x, x)$ is $x_1^2 + 2x_2^2$ in the first case and $2x_1^2 + 2x_1x_2 + x_2^2 = x_1^2 + (x_1 + x_2)^2$
+      in the third, positive for $x \ne 0$. The second gives $0$ for $(1, 1)$. The fourth gives $0$ for $(0, 1)$. The fifth
+      gives $1 - 4 + 1 = -2$ for $(1, -1)$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/AtMostThree.lean
+      declaration: Arche.Drills.Items.AtMostThree.which_are_inner
+      scope: All five forms are decided. They are symmetric and bilinear, so only positivity decides. The two sums of squares
+        and the three values 0, 0 and -2 of the explanation are proved too.
+  - id: dev.lin.nearest.length.at-most-three/complex-lists
+    marks: {purpose: calculating-complex-inner-products, capability: apply, about: [lin.rail.inner, lin.rail.length], needs: [],
+      world: pairs of complex numbers, load: 1}
+    form: numbers
+    question: 'On $\mathbb{C}^2$ let $\langle x, y \rangle = x_1\overline{y_1} + x_2\overline{y_2}$, where the bar changes
+      $a + bi$ into $a - bi$ for real $a, b$. Let $v = (1 + i, 2)$ and $w = (1, i)$. Find:'
+    rows:
+    - $\langle v, v \rangle$
+    - real part of $\langle v, w \rangle$
+    - imaginary part of $\langle v, w \rangle$
+    answer:
+    - 6
+    - 1
+    - -1
+    explanation: $\langle v, v \rangle = |1 + i|^2 + |2|^2 = 2 + 4$. And $\langle v, w \rangle = (1 + i) \cdot 1 + 2 \cdot
+      (-i) = 1 - i$, with the real part $1$ and the imaginary part $-1$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/AtMostThree.lean
+      declaration: Arche.Drills.Items.AtMostThree.complex_lists
+      scope: The three numbers are proved, with the bar as the drill describes it. The two calculations of the explanation
+        are proved too.
+- name: bounds
+  title: Read the sum as a product
+  show: 2
+  place: before "Do the lengths know the product?"
+  note: '*Which two lists?* Often one holds the variables and the other the numbers in front of them, but both may hold
+    variables. The bound is the product of the two lengths. It is reached if one list is a multiple of the other by a number
+    that is not negative.'
+  items:
+  - id: dev.lin.nearest.length.at-most-three/largest-value
+    marks: {purpose: bounding-a-sum, capability: apply, about: [lin.nearest.cauchy-schwarz], needs: [], world: a circle,
+      load: 1}
+    form: numbers
+    question: The real numbers $x, y$ satisfy $x^2 + y^2 = 25$. What is the largest value of $3x + 4y$, and for which $x$
+      and $y$ is it reached?
+    rows:
+    - largest value
+    - $x$
+    - $y$
+    answer:
+    - 25
+    - 3
+    - 4
+    explanation: $3x + 4y$ is the product of $(x, y)$ and $(3, 4)$, and both lists have the length $5$. So it is at most
+      $25$. For equality $(x, y)$ must be a multiple of $(3, 4)$, and $(3, 4)$ itself gives $9 + 16 = 25$. Its negative
+      gives $-25$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/AtMostThree.lean
+      declaration: Arche.Drills.Items.AtMostThree.largest_value
+      scope: The largest value of 3x + 4y on the circle is 25, and (3, 4) is the only point where it is reached. Both lists
+        have the length 5. The smallest value is -25, reached only at (-3, -4).
+  - id: dev.lin.nearest.length.at-most-three/which-always-hold
+    marks: {purpose: bounding-a-sum, capability: apply, about: [lin.nearest.cauchy-schwarz], needs: [], world: three real
+        numbers, load: 2, belief: The square of a sum is at most the sum of the squares.}
+    form: choice
+    many: true
+    question: Which of these inequalities hold for all real numbers $a, b, c$?
+    options:
+    - $(a + b + c)^2 \le 3(a^2 + b^2 + c^2)$
+    - $(a + b)^2 \le a^2 + b^2$
+    - $(a + 2b)^2 \le 5(a^2 + b^2)$
+    - $ab + bc + ca \le a^2 + b^2 + c^2$
+    - $(a + b + c)^2 \le 2(a^2 + b^2 + c^2)$
+    answer:
+    - 0
+    - 2
+    - 3
+    explanation: The first uses the lists $(a, b, c)$ and $(1, 1, 1)$, the third $(a, b)$ and $(1, 2)$, and the fourth $(a,
+      b, c)$ and $(b, c, a)$, which have the same length. For $a = b = 1$ the second says $4 \le 2$. For $a = b = c = 1$
+      the fifth says $9 \le 6$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/AtMostThree.lean
+      declaration: Arche.Drills.Items.AtMostThree.which_always_hold
+      scope: All five inequalities are decided, the three true ones for all real numbers. The inequality of Cauchy and Schwarz
+        is proved for lists of two and of three real numbers, with the lists of the explanation and their lengths, and the
+        two counterexamples are calculated.
+- name: lengths
+  title: Only lengths are measured
+  show: 2
+  place: before "Does every length come from a product?"
+  note: '*Expand the square of the length of a sum.* The product of the two vectors appears twice. For matrices look at
+    the images of $(1, 0)$ and $(0, 1)$: which lengths must they have, and what must their product be?'
+  items:
+  - id: dev.lin.nearest.length.at-most-three/product-from-lengths
+    marks: {purpose: product-from-lengths, capability: apply, about: [lin.nearest.polarisation], needs: [], world: a real
+        inner product space, load: 1}
+    form: numbers
+    question: 'Let $V$ be a real vector space with an inner product, and $\|v\| = \sqrt{\langle v, v \rangle}$. Suppose
+      that $\|v\| = 3$, $\|w\| = 5$ and $\|v + w\| = 6$. Find:'
+    rows:
+    - $\langle v, w \rangle$
+    - $\|v - w\|^2$
+    answer:
+    - 1
+    - 32
+    explanation: $36 = 9 + 2\langle v, w \rangle + 25$, so $\langle v, w \rangle = 1$. And $\|v - w\|^2 = 9 - 2 + 25 = 32$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/AtMostThree.lean
+      declaration: Arche.Drills.Items.AtMostThree.product_from_lengths
+      scope: Both numbers follow from the three lengths, in every real inner product space of any dimension. An example
+        in the plane shows that the three lengths can occur.
+  - id: dev.lin.nearest.length.at-most-three/which-keep-lengths
+    marks: {purpose: maps-that-keep-lengths, capability: apply, about: [lin.nearest.polarisation], needs: [], world: size
+        two, load: 2, belief: 'If a matrix has determinant $1$, it keeps lengths.'}
+    form: choice
+    many: true
+    question: For which of these real matrices $A$ has $Av$ the same length as $v$ for every $v \in \mathbb{R}^2$? (The
+      length of $(x, y)$ is $\sqrt{x^2 + y^2}$.)
+    options:
+    - $\begin{pmatrix} 0 & -1 \\ 1 & 0 \end{pmatrix}$
+    - $\begin{pmatrix} 1 & 1 \\ 0 & 1 \end{pmatrix}$
+    - $\begin{pmatrix} 0 & 1 \\ 1 & 0 \end{pmatrix}$
+    - $\begin{pmatrix} 2 & 0 \\ 0 & \frac{1}{2} \end{pmatrix}$
+    - $\frac{1}{5}\begin{pmatrix} 3 & -4 \\ 4 & 3 \end{pmatrix}$
+    answer:
+    - 0
+    - 2
+    - 4
+    explanation: 'Such a matrix keeps all inner products too, because the lengths determine them. So its columns, the images
+      of $(1, 0)$ and $(0, 1)$, have length $1$ and are perpendicular. Conversely this is enough: if the columns are $a$
+      and $b$, the square of the length of $xa + yb$ is then $x^2 + y^2$. The second and the fourth change the length of
+      $(0, 1)$: its images are $(1, 1)$ and $(0, \frac{1}{2})$. (Both have determinant $1$.)'
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/AtMostThree.lean
+      declaration: Arche.Drills.Items.AtMostThree.which_keep_lengths
+      scope: All five matrices are decided. Every real matrix of size two that keeps lengths keeps all products, and it
+        keeps lengths exactly if its columns have length 1 and are perpendicular. The determinants of the second and the
+        fourth matrix and the changed length of (0, 1) are proved too.
+- name: other-lengths
+  title: Test a parallelogram
+  show: 1
+  place: before the proof from memory
+  note: '*Compare the two diagonals with the four sides.* If a length comes from an inner product, the squares of the diagonals
+    together are the squares of all four sides. A single parallelogram can refute it.'
+  items:
+  - id: dev.lin.nearest.length.at-most-three/streets
+    marks: {purpose: testing-the-parallelogram, capability: apply, about: [lin.nearest.polarisation, lin.nearest.false-norm],
+      needs: [], world: the length of the streets, load: 1}
+    form: numbers
+    question: 'In a city whose streets run in two directions, parallel to the axes, the shortest way from $(0, 0)$ to $(x,
+      y)$ has the length $N(x, y) = |x| + |y|$. Take $v = (1, 0)$ and $w = (0, 1)$. Find:'
+    rows:
+    - $N(v + w)^2 + N(v - w)^2$
+    - $2N(v)^2 + 2N(w)^2$
+    answer:
+    - 8
+    - 4
+    explanation: $N(1, 1) = N(1, -1) = 2$, so the first number is $4 + 4 = 8$. The second is $2 + 2 = 4$. If $N$ came from
+      an inner product, they would be equal. So it does not.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/AtMostThree.lean
+      declaration: Arche.Drills.Items.AtMostThree.streets
+      scope: Both numbers are proved. For every inner product on a real space the two sums are equal for all v and w, so
+        no inner product on the plane gives the length N.

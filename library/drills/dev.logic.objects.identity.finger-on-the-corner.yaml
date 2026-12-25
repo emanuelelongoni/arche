@@ -1,0 +1,193 @@
+owner: dev.logic.objects.identity.finger-on-the-corner
+piles:
+- name: paths
+  title: Using one rule
+  show: 3
+  place: after "nothing to show"
+  note: '*Let both ends move.* Write down what you want for $a$, $a''$ and $q$. Then put letters $x$ and $y$ wherever the
+    two ends occur. For $y = x$ the result should be trivial.'
+  items:
+  - id: dev.logic.objects.identity.finger-on-the-corner/which-family
+    marks: {purpose: choose-c, capability: recognise, about: [logic.typed.equations, logic.typed.paths], needs: [], world: equations,
+      load: 2, belief: 'C is the statement that one wants, as it stands.'}
+    form: choice
+    question: '*Rule J.* Let $C(x, y, q)$ be a type for all $x, y$ and all proofs $q$ of $x = y$. To get an element of $C(a,
+      a'', q)$ for all $a$, $a''$ and $q$, it is enough to give one of $C(x, x, \operatorname{refl}_x)$ for every $x$, where
+      $\operatorname{refl}_x$ is the trivial proof of $x = x$. Let $c$ be a fixed element. One wants to join two proofs:
+      from a proof $q$ of $a = a''$ and a proof of $a'' = c$ one wants a proof of $a = c$. Which $C(x, y, q)$ does it?'
+    options:
+    - $(a' = c) \to (a = c)$, for all $x$ and $y$
+    - $x = y$
+    - $(y = c) \to (x = c)$
+    - $(x = c) \to (x = c)$
+    notes:
+    - What would you have to give for $C(x, x, \operatorname{refl}_x)$?
+    - What do you get for $a$ and $a'$?
+    - ''
+    - What do you get for $a$ and $a'$?
+    answer: 2
+    explanation: With $x$ for $y$ it is $(x = c) \to (x = c)$, and there the function that does nothing will do. For $a$
+      and $a'$ it is $(a' = c) \to (a = c)$, as wanted. The first type does not change with $x$ and $y$, so one would have
+      to prove the claim itself. The other two say too little about $a$ and $a'$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/FingerOnTheCorner.lean
+      declaration: Arche.Drills.Items.FingerOnTheCorner.which_family
+      scope: 'For all types and elements: only with the third family one has an element of every C(x, x, refl_x) and C(a,
+        a'', q) is the type (a'' = c) -> (a = c); with it the rule J joins the two proofs. For the first, an element of
+        every C(x, x, refl_x) is as good as the claim itself; the second and fourth are in general not the type that one
+        wants. The types are compared without using q, because with a given q the wanted function exists anyway; that this
+        is what ''does it'' means is left to judgement.'
+  - id: dev.logic.objects.identity.finger-on-the-corner/which-laws-of-paths
+    marks: {purpose: laws-of-paths, capability: apply, about: [logic.typed.paths, logic.typed.groupoids], needs: [], world: equations
+        between proofs, load: 2, belief: 'All proofs of a = a are trivial, or can at least be exchanged.'}
+    form: choice
+    many: true
+    question: 'For proofs $p : a = b$ and $q : b = c$ let $p \cdot q$ be the proof of $a = c$ that one gets by joining them,
+      and $p^{-1}$ the proof of $b = a$ that one gets by turning $p$ round. $\operatorname{refl}$ is the trivial proof.
+      Which equations hold in every type?'
+    options:
+    - $p \cdot p^{-1} = \operatorname{refl}_a$
+    - '$p \cdot q = q \cdot p$ for $p, q : a = a$'
+    - $(p \cdot q)^{-1} = q^{-1} \cdot p^{-1}$
+    - '$p = \operatorname{refl}_a$ for $p : a = a$'
+    - $(p^{-1})^{-1} = p$
+    notes:
+    - ''
+    - Think of a group in which the order matters.
+    - ''
+    - Think of a group with two elements.
+    - ''
+    answer:
+    - 0
+    - 2
+    - 4
+    explanation: The three laws that hold can be shown by pulling a path in, since one end of it is free. In the other two
+      both ends are tied to $a$. There the proofs can form any group, also one with $p \cdot q \ne q \cdot p$, and with
+      elements that are not neutral.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/FingerOnTheCorner.lean
+      declaration: Arche.Drills.Items.FingerOnTheCorner.which_laws_of_paths
+      scope: 'The three laws are proved for every type with the rule J alone, and for every groupoid. The other two fail
+        in groupoids with one thing, where J holds for families of sets: one has the permutations of three things as arrows,
+        the other the group with two elements. Every group occurs in this way. That all rules for types, and not only J,
+        can be read in groupoids is quoted in the atom and not proved.'
+  - id: dev.logic.objects.identity.finger-on-the-corner/quarters
+    marks: {purpose: calculate-turns, capability: apply, about: [logic.typed.groupoids, logic.typed.paths], needs: [], world: the
+        turns of a square, load: 1, belief: A turn back is not among the four.}
+    form: numbers
+    question: A square sheet of paper lies flat in its place. The proofs that the place is equal to itself are the turns
+      by $0$, $1$, $2$ and $3$ quarters. Let $p$ be the turn by $1$ quarter and $q$ the turn by $2$ quarters, both in the
+      same direction. $x \cdot y$ means first $x$ and then $y$, and $x^{-1}$ undoes $x$. Which turn is it, by $0$, $1$,
+      $2$ or $3$ quarters?
+    rows:
+    - $p \cdot q \cdot p$
+    - $(p \cdot q)^{-1}$
+    - $p \cdot p \cdot p$
+    answer:
+    - 0
+    - 1
+    - 3
+    explanation: $1 + 2 + 1 = 4$ quarters are a full turn, and the sheet is as if nothing had happened. To undo $3$ quarters
+      one goes $3$ back, and this is the same as $1$ forward. $1 + 1 + 1 = 3$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/FingerOnTheCorner.lean
+      declaration: Arche.Drills.Items.FingerOnTheCorner.quarters
+      scope: The three results are the turns by 0, 1 and 3 quarters, calculated in the group of the four turns, with the
+        turns as maps of the corners, and for any element g of a group with g^4 = 1. The four turns are different and are
+        all the proofs. That the proofs are the turns is taken from the question.
+- name: sheet
+  title: More than one proof
+  show: 3
+  place: after "it matters which one uses"
+  note: '*Carry something along.* Two proofs of the same equation are different as soon as they take one and the same thing
+    to different places. So look for something that hangs on the place and can move.'
+  items:
+  - id: dev.logic.objects.identity.finger-on-the-corner/what-stays
+    marks: {purpose: transport, capability: apply, about: [logic.typed.groupoids, logic.typed.paths], needs: [], world: the
+        turns of a square, load: 1, belief: What is carried round comes back to itself.}
+    form: numbers
+    question: A square sheet of paper lies flat in its place. The proofs that the place is equal to itself are the turns
+      by $0$, $1$, $2$ and $3$ quarters. Carrying something along a proof means to turn it with the sheet. Along how many
+      of the four proofs does it come back to where it was?
+    rows:
+    - A corner
+    - A diagonal, as a line
+    - The centre of the sheet
+    answer:
+    - 1
+    - 2
+    - 4
+    explanation: A corner stays only if nothing is turned. A diagonal, taken as a line, comes back after a half turn too,
+      though its two ends have changed places. The centre stays always. So with the centre alone one could not tell the
+      four proofs apart.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/FingerOnTheCorner.lean
+      declaration: Arche.Drills.Items.FingerOnTheCorner.what_stays
+      scope: The square lies in the real plane with its centre at (0, 0). For each corner exactly one of the four turns
+        leaves it in its place, for each diagonal as a line exactly two, for the centre all four. The half turn exchanges
+        the ends of a diagonal, and different turns never do the same with a corner. That the proofs are the turns is taken
+        from the question.
+  - id: dev.logic.objects.identity.finger-on-the-corner/where-it-breaks
+    marks: {purpose: where-j-stops, capability: explain, about: [logic.typed.equations, logic.typed.false-one-proof], needs: [],
+      world: the rule J, load: 2, belief: What holds for refl holds for every proof.}
+    form: choice
+    question: '*Rule J.* Let $C(x, y, q)$ be a type for all $x, y$ and all proofs $q$ of $x = y$. To get an element of $C(a,
+      a'', q)$ for all $a$, $a''$ and $q$, it is enough to give one of $C(x, x, \operatorname{refl}_x)$ for every $x$, where
+      $\operatorname{refl}_x$ is the trivial proof of $x = x$. Somebody wants to show with it that every proof $q$ of $a
+      = a$ is equal to $\operatorname{refl}_a$: "For $\operatorname{refl}_a$ itself it is clear." Why does this not work?'
+    options:
+    - The rule does not hold for proofs of $a = a$, only for $a = a'$ with different $a$ and $a'$.
+    - One cannot write down $C(x, y, q)$, for $q = \operatorname{refl}_x$ has a meaning only if $y$ is $x$.
+    - It is not clear that $\operatorname{refl}_a$ is equal to $\operatorname{refl}_a$.
+    - 'It works: there is only one proof of $a = a$.'
+    notes:
+    - Can one turn a proof of $a = a$ round with the rule?
+    - ''
+    - What is the trivial proof of this?
+    - How many turns bring a square to its place?
+    answer: 1
+    explanation: For a proof $q$ of $x = y$ the equation $q = \operatorname{refl}_x$ compares things of different types.
+      Only if $y$ is $x$ it has a meaning, and the rule wants a type for all $x$ and $y$. For a proof $q$ of $a = a$ the
+      rule can be used, but only with a $C$ that is written down for all $x$ and $y$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/FingerOnTheCorner.lean
+      declaration: Arche.Drills.Items.FingerOnTheCorner.where_it_breaks
+      scope: In a groupoid, if any family for all x, y and q has, for y = x, an element exactly if q is refl_x, then all
+        proofs of a = a are refl; so for the place of the sheet there is no such family. The rule does apply to proofs of
+        a = a, refl = refl has a proof, and for the sheet J holds with four proofs. That the equation q = refl_x cannot
+        be written down for different x and y is a matter of the rules for types and is left to judgement.
+  - id: dev.logic.objects.identity.finger-on-the-corner/if-one-can-decide
+    marks: {purpose: hedberg, capability: explain, about: [logic.typed.equations, logic.typed.paths, logic.typed.false-one-proof],
+      needs: [], world: decidable equality, load: 2, belief: Whether one can decide has nothing to do with the number of
+        proofs.}
+    form: choice
+    question: 'Let $A$ be a type for which a function returns, for any two elements $x$ and $y$, a proof of $x = y$ or a
+      proof that they are not equal. What is true of the proofs of $a = a$, for $a : A$?'
+    options:
+    - There is exactly one.
+    - For some $a$ there may be none.
+    - There can be any number, as for a sheet of paper.
+    - 'There are exactly two: equal and not equal.'
+    notes:
+    - ''
+    - What about the trivial proof?
+    - Can one turn be singled out that stays the same when only one end is turned?
+    - Can a proof that they are not equal exist here?
+    answer: 0
+    explanation: 'For equal $x$ and $y$ the function returns one proof of $x = y$ that depends only on $x$ and $y$, and
+      by the rule for equations each proof can be compared with it. So any two proofs of $a = a$ are equal, and the trivial
+      one is one of them. For the natural numbers there is such a function. For the place of a square sheet, with its four
+      turns, there is none: it would have to single out one turn that stays the same when only one end is turned.'
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/FingerOnTheCorner.lean
+      declaration: Arche.Drills.Items.FingerOnTheCorner.if_one_can_decide
+      scope: From a function that decides equality it is proved, with the rule J alone, that any two proofs of an equation
+        are equal, and refl is one. In the reading as a groupoid, where there can be many proofs, such a function leaves
+        exactly one proof of a = a; there a function has to agree with all arrows. For the natural numbers there is such
+        a function, for the place of the sheet with its four proofs there is none.

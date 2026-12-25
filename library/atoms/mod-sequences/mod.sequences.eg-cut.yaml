@@ -1,0 +1,47 @@
+id: mod.sequences.eg-cut
+kind: example
+cluster: mod-sequences
+status: draft
+title: One sequence with four terms, cut in two
+gist: Multiplication by eight on twelve hours is cut at its image into two short sequences, and the sizes cancel.
+body: |-
+  *The sequence*
+
+  Take
+  $$0\to\mathbb Z/4\xrightarrow{1\mapsto3}\mathbb Z/12\xrightarrow{8}\mathbb Z/12\xrightarrow{\bmod4}\mathbb Z/4\to0.$$
+
+  *The cut*
+
+  The image of multiplication by $8$ is $Z=\{0,4,8\}$, and it is the kernel of the last map. So there are two short exact sequences,
+  $$0\to\mathbb Z/4\to\mathbb Z/12\xrightarrow8Z\to0\qquad\text{and}\qquad0\to Z\to\mathbb Z/12\xrightarrow{\bmod4}\mathbb Z/4\to0.$$
+  In the first the four numbers $0,3,6,9$ go to $0$, the numbers $1,4,7,10$ to $8$, and $2,5,8,11$ to $4$. In the second three numbers go to each remainder.
+
+  *The sizes*
+
+  The two sequences say $12=4\cdot3$ and $12=3\cdot4$. The size $3$ of $Z$ occurs once in a place with an odd number and once in a place with an even one, and it cancels: $4\cdot12=12\cdot4$.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+requires:
+- atom: mod.sequences.splice
+  capability: apply
+  reason: Cut an exact sequence at the kernels.
+- atom: mod.sequences.eg-multiplication
+  capability: recognise
+  reason: The sequence with multiplication by 8 is found there.
+parts:
+- id: the-sequence
+  title: The sequence
+- id: the-cut
+  title: The cut
+- id: the-sizes
+  title: The sizes
+lean:
+  path: lean/Arche/Lessons/First/W2Sequences/Clocks.lean
+  declaration: Arche.Lessons.First.W2Sequences.Clocks.eg_cut
+  scope: 'All claims: exactness of the four-term sequence (taken from the certified page on multiplication), the
+    image Z = {0, 4, 8} of 8 as the kernel of the last map, the two short exact sequences, whose joined middle map
+    is multiplication by 8, the three fibres of the first and the fibres of three numbers of the second. The sizes
+    12 = 4*3 and 12 = 3*4 come from the certified counting theorem for short exact sequences, and 4*12 = 12*4 is
+    obtained by cancelling the size of Z; the cut is made directly, not by specialising the general theorem on splicing.'

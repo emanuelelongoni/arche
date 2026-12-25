@@ -1,0 +1,22 @@
+id: logic.typed.one-point
+kind: statement
+cluster: logic-typed
+status: draft
+title: Without a universe zero could be a successor
+gist: If every type has at most one element, all rules hold except those for a universe, and then 0 = 1 is true.
+body: |-
+  Consider the rules of [[logic.lambda.dependent-types]] for functions, pairs, equations, numbers and $\bot$, without the type $\mathsf U$. There is no term without free variables of the type
+  $$(0=_{\mathsf N}s\,0)\to\bot.$$
+
+  *What this means.* These rules allow to define addition and to prove $0+n=n$. But they cannot prove that there are two different numbers. For this one needs families of types that are defined by recursion, and a universe provides them.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+requires:
+- atom: logic.lambda.dependent-types
+  capability: read
+  reason: The rules in question are listed there.
+- atom: logic.lambda.set-model
+  capability: recognise
+  reason: It is another reading of the same rules, in which 0 = 1 is false.

@@ -1,0 +1,123 @@
+# The mathematics that the reading states in its own prose and that no atom holds, with its certificates (R16).
+- id: m1
+  place: The opening
+  claim: 'With D((a,b),(c,d)) = ad - bc on the plane and T(x,y) = (3x+2y, x+3y): D is 1, 2, -3 at the pairs ((1,0),(0,1)), ((1,1),(0,2)), ((2,1),(1,-1)),
+    and D(T.,T.) is 7, 14, -21 there. D(Tv,Tw) = 7 D(v,w) for all v, w.'
+  lean:
+    path: lean/Arche/Developments/SameFactor/Claim1.lean
+    declaration: Arche.Developments.SameFactor.Claim1.certificate
+    scope: The whole claim, over the real numbers, and also the sides after T as the table gives them.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m2
+  place: '"The map was a multiplication"'
+  claim: On the numbers x + y sqrt 2 with rational x, y, a vector space over Q with the basis 1, sqrt 2, multiplication by 3 + sqrt 2 sends (x,y) to (3x+2y,
+    x+3y). Multiplication by a + b sqrt 2 has the determinant a^2 - 2b^2, and (a^2-2b^2)(c^2-2d^2) = (ac+2bd)^2 - 2(ad+bc)^2.
+  lean:
+    path: lean/Arche/Developments/SameFactor/Claim2.lean
+    declaration: Arche.Developments.SameFactor.Claim2.certificate
+    scope: The whole claim. The numbers x + y sqrt 2 are taken as a set of real numbers. That this is a vector space over Q with the basis 1, sqrt 2, and
+      the determinant, come from the certificate of lin.volume.eg-norm.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m3
+  place: '"Two maps in a row"'
+  claim: If a linear map T of a module over a commutative ring R with a finite basis to itself is invertible, then det T is an invertible element of R with
+    the inverse det(T^-1).
+  lean:
+    path: lean/Arche/Developments/SameFactor/Claim3.lean
+    declaration: Arche.Developments.SameFactor.Claim3.certificate
+    scope: The whole claim, for every commutative ring and a basis indexed by any finite set. The determinant is Mathlib's, and it is shown to be the determinant
+      of the matrix in the given basis.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m4
+  place: '"One vector at a time", the growth'
+  claim: 'For a multilinear f of n vectors of a module V over a commutative ring and T : V -> V linear, there are elements r_2, ..., r_n of the target,
+    depending on the vectors and not on t, with f(v_1 + t T v_1, ..., v_n + t T v_n) = f(v_1,...,v_n) + t f''(v_1,...,v_n) + sum over k from 2 to n of t^k
+    r_k for every t in R, where f'' is the sum over i of f with T applied at the place i only. If f is alternating, so is f'', and f'' is multilinear.'
+  lean:
+    path: lean/Arche/Developments/SameFactor/Claim4.lean
+    declaration: Arche.Developments.SameFactor.Claim4.certificate
+    scope: The whole claim, for every commutative ring, all modules V and N, multilinear f with values in N, and every n >= 0. V need not have a basis.
+      That f' says how fast the volume grows is not stated as a limit, only as this expansion.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m5
+  place: '"One vector at a time", the last pause'
+  claim: There are no real n by n matrices S, T with n >= 1 and ST - TS = 1. On real polynomials, with S the derivative and T the multiplication by X, S
+    T p - T S p = p for every p.
+  lean:
+    path: lean/Arche/Developments/SameFactor/Claim5.lean
+    declaration: Arche.Developments.SameFactor.Claim5.certificate
+    scope: 'The whole claim: no two real square matrices with at least one row, and the derivative and the multiplication by X as linear maps on the real
+      polynomials.'
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m6
+  place: '"Two different spaces"'
+  claim: 'Let V and W be vector spaces of the same finite dimension n over a field and T : V -> W linear. If bases are changed, the determinant of the matrix
+    of T is multiplied by an element that is not 0. So whether it is 0 does not depend on the bases. For V = W = Q and T the identity, the bases 1 and 1
+    give the determinant 1, and the bases 1 of V and 2 of W give 1/2. For volumes f not 0 on V and g not 0 on W there is exactly one d with g(T v_1,...,T
+    v_n) = d f(v_1,...,v_n) for all vectors.'
+  lean:
+    path: lean/Arche/Developments/SameFactor/Claim6.lean
+    declaration: Arche.Developments.SameFactor.Claim6.certificate
+    scope: The whole claim, for every field and every finite dimension n >= 0. The factor for a change of bases is shown to depend on the bases only and
+      not on T.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m7
+  place: The problem "Near the root of two"
+  claim: 'With N(a,b) = a^2 - 2b^2 and (1 + sqrt 2)^k = a_k + b_k sqrt 2: a_k and b_k are positive integers for k >= 1, the next pair is (a_k + 2 b_k, a_k
+    + b_k), N(a_k,b_k) = (-1)^k, the pairs are all different, and the first five are (1,1), (3,2), (7,5), (17,12), (41,29). If a, b > 0 are integers with
+    a^2 - 2b^2 = 1 or -1, then |a/b - sqrt 2| = 1/(b(a + b sqrt 2)) < 1/b^2.'
+  lean:
+    path: lean/Arche/Developments/SameFactor/Claim7.lean
+    declaration: Arche.Developments.SameFactor.Claim7.certificate
+    scope: The whole claim. The pairs are defined by the step to the next pair, and it is proved that (a_k, b_k) is the only pair of integers with (1 +
+      sqrt 2)^k = a_k + b_k sqrt 2.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m8
+  place: The problem "When matrices are the vectors"
+  claim: On the space of n by n matrices over a field, X -> AX has the determinant (det A)^n and the trace n tr A, X -> P X P^-1 has the determinant 1 for
+    invertible P, and X -> X^T has the trace n and the determinant (-1)^(n(n-1)/2).
+  lean:
+    path: lean/Arche/Developments/SameFactor/Claim8.lean
+    declaration: Arche.Developments.SameFactor.Claim8.certificate
+    scope: The whole claim, for every field and every n >= 0. The factor n in the trace is the element n of the field.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer

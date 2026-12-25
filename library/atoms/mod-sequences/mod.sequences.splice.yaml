@@ -1,0 +1,28 @@
+id: mod.sequences.splice
+kind: statement
+cluster: mod-sequences
+status: draft
+title: Long sequences are made of short ones
+gist: An exact sequence can be cut at every module into short exact sequences, so the sizes in it cancel in turn.
+body: |-
+  Let
+  $$0\to M_1\xrightarrow{f_1}M_2\xrightarrow{f_2}\cdots\xrightarrow{f_{n-1}}M_n\to0$$
+  be a sequence of modules with $n\ge2$. Let $f_0$ be the map $0\to M_1$, let $f_n$ be the map $M_n\to0$, and let $Z_i=\ker f_i$ for $i=1,\ldots,n$.
+
+  (a) The sequence is exact if and only if $f_{i-1}(M_{i-1})=Z_i$ for $i=1,\ldots,n$, where $M_0=0$. Then $f_i$ gives a short exact sequence
+  $$0\to Z_i\to M_i\xrightarrow{f_i}Z_{i+1}\to0$$
+  for each $i<n$, and $Z_1=0$, $Z_n=M_n$.
+
+  (b) Conversely let $0\to K\xrightarrow uM\xrightarrow pZ\to0$ and $0\to Z\xrightarrow vM'\xrightarrow qL\to0$ be short exact sequences. Then
+  $$0\to K\xrightarrow uM\xrightarrow{vp}M'\xrightarrow qL\to0$$
+  is exact.
+
+  (c) If the sequence is exact and all $M_i$ are finite, the product of the $|M_i|$ with $i$ odd is equal to the product of the $|M_i|$ with $i$ even.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+requires:
+- atom: mod.exact.sequence
+  capability: read
+  reason: Use exactness at every place of a longer sequence.

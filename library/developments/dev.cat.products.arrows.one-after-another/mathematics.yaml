@@ -1,0 +1,92 @@
+# The mathematics that the reading states in its own prose and that no atom holds, with its certificates (R16).
+- id: m1
+  place: The pause on multiplying entry by entry
+  claim: On the set of all tables of real numbers with n rows and m columns, entrywise multiplication is associative and
+    the table with all entries 1 is a two-sided identity. For n = m = 2 this multiplication is not the matrix product, and
+    its identity is not the identity table I_2 (in the example of the opening the entry at the top left is 6 and not 7).
+  lean:
+    path: lean/Arche/Developments/OneAfterAnother/Claim1.lean
+    declaration: Arche.Developments.OneAfterAnother.Claim1.certificate
+    scope: For tables of real numbers of every shape entrywise multiplication is associative, and the table with all entries
+      1 is its only two-sided identity. For two rows and two columns there are tables whose entrywise product is not their
+      matrix product, and I_2 is not an identity; the entry at the top left in the opening is 6 with the one and 7 with
+      the other.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m2
+  place: '"Arrows that are not maps", the comparison of relations with tables'
+  claim: Let R be a relation from a finite set A to a finite set B and S a relation from B to a finite set C. Let M(R) be
+    the table with rows B and columns A whose entry at (b,a) is 1 if (a,b) is in R and 0 otherwise, and M(S) likewise. The
+    entry at (c,a) of the matrix product M(S)M(R) is the number of b in B with (a,b) in R and (b,c) in S. The pair (a,c)
+    lies in the composite S o R if and only if this entry is not 0.
+  lean:
+    path: lean/Arche/Developments/OneAfterAnother/Claim2.lean
+    declaration: Arche.Developments.OneAfterAnother.Claim2.certificate
+    scope: For any relations R from A to B and S from B to C between finite sets, the entry at (c,a) of M(S)M(R) is the
+      number of b with (a,b) in R and (b,c) in S, and (a,c) lies in the composite exactly when this entry is not 0. The
+      tables have real entries.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m3
+  place: The answers to "Trips of ten roads"
+  claim: 'Let A be the table whose entry a_ij is the number of arrows from vertex j to vertex i of a directed graph with
+    finitely many vertices and finitely many arrows from any vertex to any other (loops and parallel arrows allowed). For
+    every n >= 1 (and n = 0) the entry of A^n at (i,j) is the number of walks of n arrows from j to i. For the table with
+    rows (1,1),(1,0): A^2, A^4, A^5 are as stated and the top left entry of A^10 is 89.'
+  lean:
+    path: lean/Arche/Developments/OneAfterAnother/Claim3.lean
+    declaration: Arche.Developments.OneAfterAnother.Claim3.certificate
+    scope: For every directed graph with finitely many vertices and finitely many arrows from any vertex to any other, loops
+      and parallel arrows allowed, and every n from 0 on, the entry of A^n at (i,j) is the number of walks of n arrows from
+      j to i. For the three roads the table, A^2, A^4 and A^5 are as stated, A^10 = A^5A^5 has 89 at the top left, and there
+      are 89 trips of ten roads from X to X.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m4
+  place: The answer to "Tables of chances"
+  claim: Real tables with non-negative entries whose columns each add up to 1 contain the identity tables and are closed
+    under matrix product (for all sizes m, n, p >= 1). There is exactly one such table with m columns and 1 row.
+  lean:
+    path: lean/Arche/Developments/OneAfterAnother/Claim4.lean
+    declaration: Arche.Developments.OneAfterAnother.Claim4.certificate
+    scope: For all sizes the identity tables are tables of chances and so is the matrix product of two of them, and the
+      numbers 1, 2, 3, ... with these tables as arrows form a category. For every m there is exactly one table of chances
+      with m columns and one row, and all its entries are 1.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m5
+  place: '"Two checks are enough", the list, and the pause after it'
+  claim: 'The identity map and composites of: homomorphisms of groups, linear maps between vector spaces over a field, order-preserving
+    maps, continuous maps are of the same kind. For the maps between sets that are not injective: every identity map is
+    injective, and a set with one element has no non-injective map to itself, so that these maps do not form a category
+    with composition of maps.'
+  lean:
+    path: lean/Arche/Developments/OneAfterAnother/Claim5.lean
+    declaration: Arche.Developments.OneAfterAnother.Claim5.certificate
+    scope: For any choice of groups, vector spaces over a field, ordered sets or topological spaces, the homomorphisms,
+      linear, order-preserving and continuous maps contain the identity maps and with two maps their composite, and so they
+      form a category under composition of maps. Each identity map is injective, a set with at most one element has no other
+      maps to itself, and all sets (of one universe) with the non-injective maps do not form a category with composition
+      of maps.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer

@@ -1,0 +1,48 @@
+# What the reader works on alone at the end of the inquiry. The format is in README.md.
+- id: majority
+  title: An algebra with one key
+  question: |-
+    Give the set $\{0, 1\}$ a single operation $m$ with three places: $m(a, b, c)$ is the value that occurs at least twice among $a, b, c$. In a product of copies of this algebra $m$ works in each component.
+
+    1. Which subsets of $\{0, 1\}^2$ are closed under $m$? And which subsets of $\{0, 1\}^3$ with three elements?
+    2. Find homomorphisms between products of copies of $\{0, 1\}$. Which maps from $\{0, 1\}^2$ to $\{0, 1\}$ respect $m$?
+    3. Let $m(x, y, z)$ on the line of the real numbers be the one that lies between the other two. Compare: which of your results carry over? Show that the line is isomorphic to a part of a product of copies of $\{0, 1\}$.
+    4. Look for an operation "the one in the middle" in other places: for the points of a tree, for the crossings of a town in which every street of one direction crosses every street of the other, for the points of the plane. Where does it exist, and where does it fail?
+  good:
+    - "Each claim about all subsets or all maps comes with a reason, and not only with a list."
+    - "The homomorphisms are described by one sentence that also covers products of any finite number of copies."
+    - "In the last part it is said what the middle has to satisfy before one looks for it."
+  why: |-
+    *Take an operation for which you have no theorems.* The words part, map, quotient and product are ready for every operation.
+- id: two-ways-to-split
+  title: In how many ways does it come apart?
+  question: |-
+    Call two congruences on $A$ *partners* if each class of the first has exactly one element in common with each class of the second. Then $A$ is a product of the two quotients. Equality and the relation that always holds are such a pair.
+
+    1. Find all pairs of partners for the group $\mathbb{Z}/12$, for the group $\mathbb{Z}/2 \times \mathbb{Z}/2$, for the lattice of the divisors of $12$, and for a set with four elements and no operations.
+    2. Where does a congruence have two different partners? What do these examples have in common?
+    3. Decide for which $n \ge 1$ each congruence on the group $\mathbb{Z}/n$ has a partner.
+    4. Try to prove that on a lattice no congruence has two different partners. If a step of the proof is missing, say which. What does your proof use that a group does not offer?
+  good:
+    - "The lists are complete, and it says why."
+    - "The third part ends with a condition on $n$ that one can check by looking at its prime factors."
+    - "The last part names what lattices have and groups have not, and shows where it enters."
+  note: |-
+    On $\mathbb{Z}/2 \times \mathbb{Z}/2$ each of the three congruences with two classes has two partners. On a lattice a congruence has at most one. To prove it, let $\beta$ and $\gamma$ be partners of $\alpha$, and let $x \mathrel\beta y$ with $x \le y$. Choose $z$ with $x \mathrel\alpha z \mathrel\gamma y$ and look at $z' = (z \vee x) \wedge y$, which lies between $x$ and $y$.
+  why: |-
+    *Is the splitting part of the thing, or is it our choice?* A plane has many pairs of axes. A number has one factorisation into primes.
+- id: one-class-without-group
+  title: One class is enough, without a group
+  question: |-
+    With a group among the operations, one class of a congruence tells all others. In a lattice it need not. Look for what lies between.
+
+    1. Take all subsets of a set with $\cap$, $\cup$ and the complement. Show that a congruence is known from the class of the empty set. Which subsets of this algebra can be that class?
+    2. Let an algebra have an element $0$ and an operation $d(x, y)$ such that $d(x, x) = 0$ for all $x$, and one more operation $r$ with two places such that $r(d(x, y), y) = x$ for all $x$ and $y$. Show that a congruence is known from the class of $0$. Which two operations are $d$ and $r$ in a group?
+    3. Find an algebra with at least three congruences in which the class of $0$ knows the others, although no two operations as in the second part can be composed from the given ones.
+    4. In the second part, show that each class fits into the class of $0$, one to one. Show that in a finite algebra all classes are equally large. Harder: must this be so in an infinite one?
+  good:
+    - "The proofs in the first two parts use only what is named, and the places where it is used are marked."
+    - "The search in the third part is described, also where it did not succeed."
+    - "In the last part it is said where it was used that the algebra is finite."
+  why: |-
+    *What did the proof use?* Read the proof for groups once more, and keep only the two or three equations that it needs. Then these equations are all that the theorem assumes.

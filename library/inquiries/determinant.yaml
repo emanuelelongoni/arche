@@ -1,0 +1,56 @@
+# What the reader works on alone at the end of the inquiry. The format is in README.md.
+- id: squared-paper
+  title: Areas on squared paper
+  question: |-
+    Draw a polygon on squared paper with all its corners on crossings of the lines. We call these crossings *whole points*. The area of a triangle is half a determinant, up to the sign. What about the polygon?
+
+    1. Find a formula for the area of a polygon from the coordinates of its corners, as a sum of determinants of size two. Go around the border in one direction, and let the polygon not cross itself at first. Why does it work for polygons that are not convex? What does it give for a closed path that crosses itself?
+    2. Count the whole points inside your polygons and those on their borders. Compare them with the areas, and guess a formula. Begin with triangles that contain no whole points except their corners.
+    3. Prove your formula. What happens if two polygons are glued along a side? Where does one need that a determinant is $1$ or $-1$?
+    4. How must the formula with the whole points be changed for polygons with holes? Let the holes touch neither each other nor the outer border.
+    5. Go on to space. A solid with four corners at whole points and flat faces has a volume that is a sixth of a determinant, up to the sign. Can its volume be found by counting whole points? What could one count in addition?
+  good:
+    - "The formula for the area has a proof that covers polygons that are not convex, or it is said which case is missing."
+    - "It is proved, and not only seen, that a triangle without whole points except its corners has the area one half."
+    - "For space there is an example that shows what goes wrong."
+  note: |-
+    Two checks. The triangle with the corners $(0,0)$, $(4,0)$, $(0,4)$ has the area $8$, with $3$ whole points inside and $12$ on its border. And for every whole number $r \ge 1$ the solid with the corners $(0,0,0)$, $(1,0,0)$, $(0,1,0)$, $(1,1,r)$ contains no whole points except its corners. Its determinant is $r$.
+  why: |-
+    *An area that can be counted.* The determinant measures, and whole points are counted. In the plane, counting is enough to find the area. The question where this stops leads into geometry and number theory.
+- id: tables-with-a-rule
+  title: Tables with a rule
+  question: |-
+    Let the entry in row $i$ and column $j$ of a square table be given by a rule, such as $\min(i,j)$. Rows and columns are counted from $1$. For many rules the determinants for the sizes $1, 2, 3, \dots$ form a list that one can recognise.
+
+    1. Calculate the first determinants for these rules: the smaller one of $i$ and $j$; the greatest common divisor of $i$ and $j$; the distance $|i-j|$; the number of ways to choose $i$ things out of $i+j$. Take a computer if you like. What do you guess? What changes in the last table if one counts from $0$?
+    2. Prove one of your guesses. Look for a product of two triangular tables, for steps that make zeros, or for a matrix whose determinant you know and to which a column times a row was added.
+    3. The table with $\min(i,j)$ and the table of the greatest common divisors can both be made out of triangular tables, perhaps with a diagonal one between them. Find one argument for both. What do "smaller than or equal to" and "divides" have in common here?
+    4. Invent rules of your own, for example $i + j$ or $(i+j)^2$. Find a property of a rule that makes the determinant $0$ from some size on. Is it the only reason why this can happen?
+    5. Take a rule with a free number $t$ in it, for example $t^{|i-j|}$. For which $t$ is the determinant of size $n \ge 2$ equal to $0$? (Read $0^0$ as $1$.)
+  good:
+    - "At least one guess is proved for every size, and the proof shows why the numbers appear."
+    - "What was calculated and what was proved is kept apart."
+    - "Part 3 is answered by one argument that covers both tables."
+  note: |-
+    Two checks for size $6$: the table of the greatest common divisors has the determinant $32$, and the table of the distances has $-80$.
+  why: |-
+    *A determinant shows how a table is made.* If a table is a product of simpler ones, its determinant tells it. So a list of numbers can be a sign of a hidden structure.
+- id: how-large
+  title: How large can a determinant be?
+  question: |-
+    Write $1$ or $-1$ in each place of a square table of size $n$. How large can the determinant be?
+
+    1. Find the largest value for $n = 1, 2, 3$, and which tables have it. For $n = 4$ come back after part 3.
+    2. Show that all these determinants are divisible by $2^{n-1}$. Which values are left for $n = 3$, if you also use that the determinant is a sum of six terms $\pm1$?
+    3. Think of the rows as vectors of length $\sqrt n$. They span a box, in general a slanted one, and its volume is the determinant up to the sign. What bound does this suggest? Prove what you can. For $n = 2$ and $n = 3$ school geometry is enough. We say that a table *reaches the bound* if its determinant is $n^{n/2}$ or $-n^{n/2}$. Does this happen for $n = 3$?
+    4. Build tables that reach the bound for $n = 2, 4, 8, 16$. Can one table be built out of a smaller one?
+    5. Let $n \ge 3$, and suppose that a table reaches the bound. Show that $n$ is divisible by $4$. You may use that its rows are at right angles to each other. Try to find a table for $n = 12$.
+    6. What is the largest value if the entries may be all real numbers from $-1$ to $1$? And if they are $0$ and $1$? For the second question compare with the tables of signs of size $n + 1$.
+  good:
+    - "The values for small sizes are proved to be the largest ones."
+    - "It is said clearly which part of the bound is proved, and which is taken from geometry."
+    - "The construction for the powers of two is given with a reason."
+  note: |-
+    Two checks: for $n = 3$ the largest value is $4$, and for $n = 4$ it is $16$. Whether there is a table that reaches the bound for *every* $n$ divisible by $4$ is an old open question, named after Hadamard. (This is quoted from the literature.)
+  why: |-
+    *As square as possible.* A box whose edges have given lengths has the largest volume if its edges are at right angles. Signs alone can do this only for some sizes, and nobody knows exactly for which.

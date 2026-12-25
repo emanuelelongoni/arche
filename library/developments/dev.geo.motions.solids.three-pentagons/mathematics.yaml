@@ -1,0 +1,126 @@
+# The mathematics that the reading states in its own prose and that no atom holds, with its certificates (R16).
+- id: m1
+  place: The opening and "Room at a corner"
+  claim: >-
+    A regular p-gon has the angle 180 - 360/p degrees (108 for p = 5; three of them leave 36). For integers p, q >= 3: q(180 - 360/p) < 360 iff 1/p + 1/q > 1/2 iff
+    (p-2)(q-2) < 4 iff (p,q) is one of (3,3),(3,4),(4,3),(3,5),(5,3); equality iff (3,6),(4,4),(6,3). NOT proved: that the angles at a corner of a convex solid add
+    up to less than 360 degrees (Euclid XI, cited).
+  lean:
+    path: lean/Arche/Developments/ThreePentagons/Claim1.lean
+    declaration: Arche.Developments.ThreePentagons.Claim1.certificate
+    scope: All parts of the claim. The angle is proved for the regular polygon with p corners in the plane, given as p equally spaced points of a circle, for every
+      middle, every positive radius and every position. That the angles at a corner of a convex solid add up to less than 360 degrees is not proved; it is cited in
+      the text.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m2
+  place: '"All gaps together" with the exercise, the pause and the table'
+  claim: >-
+    For a closed surface put together from finitely many polygons (combinatorially: a finite family of faces with k_f >= 3 corners each, angles with the sum 180(k_f
+    - 2) in each face, each corner of a face at one of V points, sum of the k_f = 2E): the sum of the gaps 360 - (angles at the point) over all V points is 360(V
+    - E + F); so it is 720 if V - E + F = 2. For all faces with p corners, equal angles 180 - 360/p, and q at each point: V = 720/gap, F = qV/p, E = qV/2, and the
+    five rows of the table with V - E + F = 2. The square ring: eight outer corners with the gap 90, eight inner corners with the gap -90, sum 0 (and V - E + F =
+    0 for a division into triangles). Euler's formula itself is a hypothesis here (cited).
+  lean:
+    path: lean/Arche/Developments/ThreePentagons/Claim2.lean
+    declaration: Arche.Developments.ThreePentagons.Claim2.certificate
+    scope: 'All parts of the claim, for every closed surface given by finitely many faces whose sides are glued in pairs. That the angles of a face with k corners
+      add up to 180(k - 2) is part of the definition of such a surface, and V - E + F = 2 is an assumption where it is used. That the five solids of the table exist
+      is not proved here. The square ring is computed from the coordinates of its sixteen corners in space, for every size: its walls are rectangles, its top and
+      its bottom are cut into four trapezoids each, and for the triangles each of these pieces is cut by a diagonal.'
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m3
+  place: '"Without any angle" with the exercise and the pause'
+  claim: >-
+    For integers p, q >= 3 and V, E, F >= 1 with pF = 2E = qV and V - E + F = 2: 1/p + 1/q = 1/2 + 1/E, (p,q) is one of the five pairs, and E = 2pq/(2p + 2q - pq).
+    For p = 2 and every q >= 2 the numbers V = 2, E = F = q satisfy all equations. (Reuse the certificate of grp.reflections.platonic, Lessons/Reflections/Platonic.lean.)
+  lean:
+    path: lean/Arche/Developments/ThreePentagons/Claim3.lean
+    declaration: Arche.Developments.ThreePentagons.Claim3.certificate
+    scope: All parts of the claim, for whole numbers. The equations are used as they stand, and no surface occurs. For p = 2 the numbers V = 2 and E = F = q are shown
+      to satisfy them for every q >= 2.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m4
+  place: '"The five exist" with the exercise'
+  claim: >-
+    With phi = (1+sqrt5)/2: for phi > 1 the two distances of the exercise are equal iff phi^2 = phi + 1; the point (0,1,phi) has exactly five neighbours at the distance
+    2 among the other eleven, and the six others are farther; the five neighbours form a ring in which each has the distance 2 from the next. The twelve points: exactly
+    20 triangles with sides 2, five at each point, and for each of these triangles the plane through it has all other nine points strictly on one side (so they are
+    the faces of the convex hull). The cyclic exchange of coordinates and the changes of sign carry any of the twelve points to any other. The five centres of the
+    triangles around a point are the corners of a regular pentagon (equal sides, equal diagonals, in one plane), and all other centres lie strictly on one side of
+    its plane; three such pentagons at each of the 20 centres. Cube, tetrahedron (corners with the product 1, all distances sqrt8, edges are diagonals of the squares),
+    octahedron (centres of the faces, four triangles at each corner).
+  lean:
+    path: lean/Arche/Developments/ThreePentagons/Claim4.lean
+    declaration: Arche.Developments.ThreePentagons.Claim4.certificate
+    scope: 'Everything in the claim is proved in real three-dimensional space with the distances of Euclid: the exercise for every number greater than 1, the five
+      neighbours and six farther points at each of the twelve corners, the ring, the 20 triangles with five at each point and nine points strictly on one side of
+      each plane, the exchanges of coordinates with changes of sign, the 20 centres with their twelve regular pentagons, three at each centre, and the cube, the tetrahedron
+      and the octahedron with their faces and numbers. For the icosahedron, cube, tetrahedron and octahedron it is also proved that these are all the faces, where
+      a face is the set of the corners on a plane that has all corners on it or on one side and contains three corners that are not on a line. For the dodecahedron
+      it is proved that the twelve pentagons are faces, but not that there are no others.'
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m5
+  place: '"Five solids, three groups" with its pause'
+  claim: >-
+    The linear isometries of R^3 with determinant 1 that send the set of corners onto itself: 12 for the tetrahedron, 24 for the cube and 24 for the octahedron (the
+    same maps), 60 for the icosahedron and for the dodecahedron (the same maps); in each case they act simply transitively on the pairs of neighbouring corners in
+    order (the arrows), and their number is 2E. For the cube: 2, 3 and 4 turns leave the middle of an edge, a corner, the middle of a face alone, so 12, 8, 6 poles.
+    The equation: for a finite group G of turns with N >= 2 elements, 2 - 2/N = sum over classes of poles of (1 - 1/n_i) (reuse the certificate of grp.reflections.rotations,
+    Lessons/Reflections/RotationsOfSpace.lean); for three classes with numbers 2, p, q this is 1/p + 1/q = 1/2 + 2/N, and with N = 2E the equation of the claim before.
+  lean:
+    path: lean/Arche/Developments/ThreePentagons/Claim5.lean
+    declaration: Arche.Developments.ThreePentagons.Claim5.certificate
+    scope: 'For the sets of corners from the claim before, the linear isometries with determinant 1 that send the set onto itself are counted (12, 24, 24, 60, 60),
+      the groups of cube and octahedron and those of icosahedron and dodecahedron are proved equal, and exactly one turn carries any ordered pair of neighbouring
+      corners to any other; neighbours are the corners at the smallest distance, and the numbers of edges 6, 12, 12, 30, 30 are proved, too. For the cube all poles
+      are found: 12, 8 and 6, in three classes, left alone by 2, 3 and 4 turns (the turn by 0 degrees included). The equation is proved for every finite group of
+      such isometries with at least two elements, with one summand for each class of poles, and for three classes with the numbers 2, p, q it gives 1/p + 1/q = 1/2
+      + 2/N, which is 1/2 + 1/E if N = 2E.'
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m6
+  place: Problem "Seven triangles at a corner"
+  claim: >-
+    Positive integers with 3F = 2E = 7V and V - E + F = 2 - 2g, g >= 0: then V - E + F = -E/21, g >= 2 and E = 42(g-1); for g = 3: E = 84, F = 56, V = 24, 2E = 168.
+    For p, q >= 3 with pF = 2E = qV and V - E + F = 0: exactly (3,6), (4,4), (6,3), and each occurs on a ring: give a map in the sense of comb.graphs.maps (permutations
+    of darts) with p, q and V - E + F = 0 that belongs to a graph. There is a map with 168 darts, all vertices of degree 7, all faces triangles, V - E + F = -4, whose
+    group of symmetries has 168 elements and is transitive on the darts (for example from the matrices over F_7 with determinant 1 up to sign); if this is too dear
+    in Lean, say that it is cited.
+  lean:
+    path: lean/Arche/Developments/ThreePentagons/Claim6.lean
+    declaration: Arche.Developments.ThreePentagons.Claim6.certificate
+    scope: All parts of the claim. A division of a surface is a map in the sense of comb.graphs.maps, and it is even if every face has p sides and every vertex q
+      edges; that surfaces are described by such maps is not proved. The three divisions of the ring have five squares, fourteen triangles and seven hexagons, and
+      each belongs to a graph. The map with 168 darts has 24 vertices, 84 edges and 56 triangles, its symmetries form a group isomorphic to PSL(2, 7), and exactly
+      one of them sends a given dart to a given dart. Its construction is that of x.top.surfaces.klein-map with vertices and faces exchanged; it is not proved that
+      this map belongs to a graph.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer

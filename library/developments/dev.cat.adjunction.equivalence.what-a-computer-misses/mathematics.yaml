@@ -1,0 +1,94 @@
+# The mathematics that the reading states in its own prose and that no atom holds, with its certificates (R16).
+- id: m1
+  place: '"In M two different numbers are never isomorphic"'
+  claim: If A is an m x n and B an n x m matrix over the real numbers with AB = 1 and BA = 1, then m = n. Two real vector
+    spaces of the same finite dimension are isomorphic.
+  lean:
+    path: lean/Arche/Developments/ComputerMisses/Claim1.lean
+    declaration: Arche.Developments.ComputerMisses.Claim1.certificate
+    scope: The whole claim, for all m and n, 0 included, and for all real vector spaces of finite dimension.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m2
+  place: '"The smallest example is this"'
+  claim: A category with two objects and exactly one arrow from each object to each object is equivalent to the category
+    with one object and one arrow, and there is no functor between them that is bijective on objects.
+  lean:
+    path: lean/Arche/Developments/ComputerMisses/Claim2.lean
+    declaration: Arche.Developments.ComputerMisses.Claim2.certificate
+    scope: The whole claim, for every category with two objects and every category with one object that have exactly one
+      arrow from each object to each object. No functor in either direction is bijective on the objects. That there are
+      such categories is proved too.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m3
+  place: '"For the finite sets keep the empty set, {1}, {1,2} and so on"'
+  claim: The inclusion of the full subcategory of the sets {1,...,n} (n = 0, 1, 2, ...) in the category of finite sets is
+    an equivalence, and two of these sets are isomorphic only if they are equal.
+  lean:
+    path: lean/Arche/Developments/ComputerMisses/Claim3.lean
+    declaration: Arche.Developments.ComputerMisses.Claim3.certificate
+    scope: The whole claim, with all maps between the sets that are kept. It is also proved that the set {1, ..., n} has
+      n elements.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m4
+  place: '"For the tables the mirror shows nothing new"'
+  claim: Transposition is a functor from the category M (objects 0, 1, 2, ..., arrows n -> m the m x n real matrices) to
+    its opposite category, it is the identity on objects and bijective on arrows, so M is equivalent to its opposite. The
+    category of real vector spaces of finite dimension is equivalent to its opposite.
+  lean:
+    path: lean/Arche/Developments/ComputerMisses/Claim4.lean
+    declaration: Arche.Developments.ComputerMisses.Claim4.certificate
+    scope: The whole claim. The functor from the tables to the spaces is proved to be an equivalence too, and from it the
+      equivalence of the spaces with their opposite is composed.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m5
+  place: '"every arrow that ends at an initial object is an isomorphism"'
+  claim: 'The sentence is true in the category of sets and false in its opposite. It is carried over by equivalences: if
+    C and D are equivalent and it holds in C, it holds in D.'
+  lean:
+    path: lean/Arche/Developments/ComputerMisses/Claim5.lean
+    declaration: Arche.Developments.ComputerMisses.Claim5.certificate
+    scope: The whole claim, for all categories C and D, with the argument of the text. It follows that the category of sets
+      is not equivalent to its opposite, and this is proved too.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m6
+  place: The answer to "When are two homomorphisms the same?"
+  claim: 'For homomorphisms f, f'' : G -> H, read as functors between categories with one object, the natural isomorphisms
+    f => f'' are the elements c of H with f''(g) = c f(g) c^-1 for all g. If H is commutative and there is one, then f =
+    f''.'
+  lean:
+    path: lean/Arche/Developments/ComputerMisses/Claim6.lean
+    declaration: Arche.Developments.ComputerMisses.Claim6.certificate
+    scope: The whole claim, for all groups. A natural isomorphism is determined by its one component c, and each c with
+      f'(g) = c f(g) c^-1 for all g is the component of one. That every functor between the two categories comes from exactly
+      one homomorphism is proved too.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer

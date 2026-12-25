@@ -634,3 +634,691 @@ if reading("dev.lin.dual.annihilator.equations-of-a-subspace"):
                 f.line(*p, *q)
         for p in pos.values():
             f.dot(*p, "a", 5)
+
+if reading("dev.lin.dual.transpose.all-lamps-on"):
+    cells = [(i, j) for i in range(3) for j in range(3)]
+
+    def switched(p):
+        return {q for q in cells if abs(p[0] - q[0]) + abs(p[1] - q[1]) <= 1}
+
+    def lamps(f, lit, plan, u=58):
+        P = lambda i, j: (128 + u * (j - 1), 88 + u * (i - 1))
+        for p in cells:
+            for q in switched(p):
+                if p < q:
+                    f.line(*P(*p), *P(*q), "h")
+        for p in cells:
+            f.dot(*P(*p), "b" if p in lit else "c", 11)
+            if p in plan:
+                x, y = P(*p); f.raw(f'<circle class="l" cx="{x}" cy="{y}" r="17"/>')
+
+    with Fig("square", 176) as f:
+        assert len(switched((1, 1))) == 5
+        lamps(f, switched((1, 1)), [(1, 1)])
+
+    with Fig("five", 176) as f:
+        plan = [(0, 0), (0, 2), (2, 0), (2, 2), (1, 1)]
+        count = {q: sum(q in switched(p) for p in plan) for q in cells}
+        assert set(count.values()) == {1, 3}
+        lamps(f, {q for q in cells if count[q] % 2}, plan)
+
+    # V and Y as bars; what T loses and reaches, and the same for the dual map.
+    with Fig("arrows", 214) as f:
+        def bar(x, y, h, cut, part):
+            """A bar for a space; the part from the bottom to the cut, or above it, is shaded."""
+            a, b = (y + h - cut, cut) if part == "low" else (y, h - cut)
+            f.box(x, a, 46, b, "wash", r=0); f.box(x, y, 46, h, "l", r=0); f.line(x, y + h - cut, x + 46, y + h - cut)
+        h = 78
+        bar(42, 16, h, 30, "low"); bar(168, 16, h, 48, "low")
+        f.arrow(88, 40, 168, 74, cut=(5, 5)); f.text(128, 44, "_T_", size=14)
+        f.text(26, 60, "_V_"); f.text(230, 60, "_Y_")
+        f.text(65, 84, "ker _T_", size=13); f.text(191, 75, "im _T_", size=13)
+        bar(42, 122, h, 30, "up"); bar(168, 122, h, 48, "up")
+        f.arrow(168, 188, 88, 148, cut=(5, 5)); f.text(128, 156, "_T_*", size=14)
+        f.text(24, 166, "_V_*"); f.text(232, 166, "_Y_*")
+        f.text(65, 151, "im _T_*", size=13); f.text(191, 141, "ker _T_*", size=13)
+
+if reading("dev.lin.dual.second.baskets-and-prices"):
+    def corners(f, names):
+        for (x, y), n in zip(((56, 26), (200, 26), (56, 128), (200, 128)), names):
+            f.text(x, y + 5, n)
+
+    with Fig("square", 158) as f:
+        corners(f, ("_V_", "_W_", "_V_**", "_W_**"))
+        f.arrow(56, 26, 200, 26, cut=(18, 18)); f.arrow(56, 128, 200, 128, cut=(22, 22))
+        f.arrow(56, 26, 56, 128, cut=(16, 16)); f.arrow(200, 26, 200, 128, cut=(16, 16))
+        f.text(128, 17, "_f_", size=14); f.text(128, 119, "_f_**", size=14)
+        f.text(34, 81, '_E_<tspan class="i" dy="3" style="font-size:10px">V</tspan>', size=14); f.text(222, 81, '_E_<tspan class="i" dy="3" style="font-size:10px">W</tspan>', size=14)
+
+    with Fig("round", 158) as f:
+        corners(f, ("_V_", "_W_", "_V_*", "_W_*"))
+        f.arrow(56, 26, 200, 26, cut=(18, 18)); f.arrow(200, 128, 56, 128, cut=(20, 20))
+        f.arrow(56, 26, 56, 128, cut=(16, 16)); f.arrow(200, 26, 200, 128, cut=(16, 16))
+        f.text(128, 17, "_f_", size=14); f.text(128, 119, "_f_*", size=14)
+        f.text(34, 81, '_\u03c6_<tspan class="i" dy="3" style="font-size:10px">V</tspan>', size=14); f.text(222, 81, '_\u03c6_<tspan class="i" dy="3" style="font-size:10px">W</tspan>', size=14)
+
+if reading("dev.lin.rank.normal.sixteen-matrices"):
+    def rank2(M):
+        """The rank of a two by two matrix over the field with two elements."""
+        (a, b), (c, d) = M
+        return 2 if (a * d + b * c) % 2 else int(any((a, b, c, d)))
+
+    # A map of rank 2 from dimension 4 to dimension 3, in two pairs of bases.
+    with Fig("twice", 176) as f:
+        A = ((1, 2, 0, 5), (0, 0, 1, 3), (1, 2, 1, 8))
+        assert all(x + y == z for x, y, z in zip(*A))          # so the rank is 2
+        J = [[int(i == j < 2) for j in range(4)] for i in range(3)]
+        for ox, M in ((22, A), (152, J)):
+            s = [(ox, 28 + 38 * j) for j in range(4)]
+            t = [(ox + 82, 28 + 38 * i) for i in range(3)]
+            for j in range(4):
+                col = [i for i in range(3) if M[i][j]]
+                for i in col:
+                    f.arrow(*s[j], *t[i], cut=(8, 9))
+                if not col:
+                    f.arrow(*s[j], ox + 40, s[j][1], cut=(8, 0)); f.text(ox + 50, s[j][1] + 5, "0", size=13)
+            for p in s:
+                f.dot(*p, "a", 4.6)
+            for p in t:
+                f.dot(*p, "b", 4.6)
+
+    # All sixteen matrices, sorted by rank.
+    with Fig("sixteen", 206) as f:
+        allm = [((a, b), (c, d)) for a, b, c, d in it.product((0, 1), repeat=4)]
+        rows = [[M for M in allm if rank2(M) == r] for r in range(3)]
+        assert [len(r) for r in rows] == [1, 9, 6]
+        y = 14
+        for r, ms in enumerate(rows):
+            for k, M in enumerate(ms):
+                x0, y0 = 66 + 34 * (k % 5), y + 34 * (k // 5)
+                for i in range(2):
+                    for j in range(2):
+                        f.raw(f'<rect class="{"b" if M[i][j] else "h"}" {"" if M[i][j] else 'fill="none" '}x="{x0 + 12 * j}" y="{y0 + 12 * i}" width="12" height="12"/>')
+            h = 34 * ((len(ms) + 4) // 5)
+            f.text(30, y + h / 2, f"rank {r}", size=13)
+            y += h + 10
+
+if reading("dev.lin.rank.rows.thousand-rows"):
+    # A = B C with small width; in the second picture one row of each side is shaded.
+    def product(f, shade):
+        s, w, x, y, i = 90, 16, 10, 18, 34
+        if shade:
+            f.box(x, y + i, s, 9, "b", r=0)
+        f.box(x, y, s, s, "l", r=0); f.text(x + s / 2, y + 20, "_A_")
+        f.text(x + s + 13, y + s / 2 + 5, "=")
+        u = x + s + 26
+        if shade:
+            f.box(u, y + i, w, 9, "b", r=0)
+        f.box(u, y, w, s, "l", r=0); f.text(u + w / 2, y + s + 17, "_B_")
+        v = u + w + 8
+        if shade:
+            f.box(v, y, s, w, "b", r=0)
+        f.box(v, y, s, w, "l", r=0); f.text(v + 45, y + w + 18, "_C_")
+
+    for name in ("thin", "rows"):
+        with Fig(name, 132) as f:
+            product(f, name == "rows")
+
+    # Two rows and two columns of a table, and where they cross.
+    with Fig("cross", 168) as f:
+        rows, cols, n, c = (1, 4), (2, 5), 7, 20
+        x0, y0 = 58, 14
+        for a, b in it.product(range(n), repeat=2):
+            k = "b" if a in rows and b in cols else "wash" if a in rows or b in cols else None
+            if k:
+                f.box(x0 + c * b, y0 + c * a, c, c, k, r=0)
+        for a in range(n + 1):
+            f.line(x0, y0 + c * a, x0 + c * n, y0 + c * a, "h"); f.line(x0 + c * a, y0, x0 + c * a, y0 + c * n, "h")
+
+if reading("dev.lin.rank.products.falling-ranks"):
+    # The images of the powers as bars, and in each of them the part that is killed.
+    with Fig("drops", 158) as f:
+        ranks = (5, 3, 2, 1)
+        lost = [a - b for a, b in zip(ranks, ranks[1:])] + [1]
+        assert all(a >= b for a, b in zip(lost, lost[1:]))
+        base, u = 126, 21
+        for k, (r, d) in enumerate(zip(ranks, lost)):
+            x = 26 + 56 * k
+            f.box(x, base - u * r, 34, u * d, "wash", r=0); f.box(x, base - u * (r - d), 34, u * (r - d), "b", r=0)
+            f.box(x, base - u * r, 34, u * r, "l", r=0)
+            if k:
+                f.line(x - 22, base - u * r, x, base - u * r, "h"); f.line(x - 22, base, x, base, "h")
+            f.text(x + 17, base + 19, ("_I_", "_A_", "_A_\u00b2", "_A_\u00b3")[k])
+
+if reading("dev.lin.det.sign.two-squares"):
+    det = lambda p, q: p[0] * q[1] - p[1] * q[0]
+    plus = lambda *ps: tuple(map(sum, zip(*ps)))
+
+    def para(f, o, u, p, v, w, k="wash", names=("_v_", "_w_")):
+        """The parallelogram with the sides v and w at the point p; o is the origin on paper."""
+        Q = lambda q: (o[0] + u * q[0], o[1] - u * q[1])
+        c = [Q(p), Q(plus(p, v)), Q(plus(p, v, w)), Q(plus(p, w))]
+        f.path("M" + "L".join(f"{n1(x)} {n1(y)}" for x, y in c) + "Z", k)
+        f.arrow(*c[0], *c[3], cut=(0, 0)); f.arrow(*c[0], *c[1], cut=(0, 0))
+        n = max(math.dist(c[0], c[3]), 1); h = math.dist(c[0], c[1])
+        s = 1 if det(v, w) > 0 else -1
+        f.text((c[0][0] + c[1][0]) / 2, (c[0][1] + c[1][1]) / 2 + 4 + 12 * s, names[0], size=13)
+        f.text((c[0][0] + c[3][0]) / 2 - 11, (c[0][1] + c[3][1]) / 2 + 3, names[1], size=13)
+
+    # Two parallelograms over v on top of each other, and the one over v and w + w'.
+    with Fig("add", 168) as f:
+        v, w, w2 = (3, 0), (.9, 1.4), (-.5, 2.2)
+        assert abs(det(v, plus(w, w2)) - det(v, w) - det(v, w2)) < 1e-9
+        para(f, (22, 142), 30, (0, 0), v, w); para(f, (22, 142), 30, w, v, w2, names=("", "_w_\u2032"))
+        para(f, (152, 142), 30, (0, 0), v, plus(w, w2), names=("_v_", ""))
+        f.text(188, 88, "_w_ + _w_\u2032", size=13)
+
+    # (3,1), (1,2), and the two slides to a rectangle.
+    with Fig("slides", 236) as f:
+        v, w = (3, 1), (1, 2)
+        w1 = (w[0] - v[0] / 3, w[1] - v[1] / 3); v1 = (v[0] - .6 * w1[0], v[1] - .6 * w1[1])
+        assert abs(w1[0]) < 1e-9 and abs(v1[1]) < 1e-9 and all(abs(d - 5) < 1e-9 for d in (det(v, w), det(v, w1), det(v1, w1)))
+        para(f, (22, 100), 27, (0, 0), v, w); para(f, (150, 100), 27, (0, 0), v, w1, names=("_v_", "_w_\u2032")); para(f, (86, 212), 27, (0, 0), v1, w1, names=("_v_\u2032", "_w_\u2032"))
+
+    # The level lines of w -> D(v, w).
+    with Fig("sides", 186) as f:
+        v, u, o = (2, .6), 30, (104, 118)
+        Q = lambda q: (o[0] + u * q[0], o[1] - u * q[1])
+        step = (-.6 / det(v, (-.6, 2)) * 2.4, 2 / det(v, (-.6, 2)) * 2.4)
+        d = det(v, step)
+        for c in (-1, 0, 1, 2):
+            m = (c * step[0], c * step[1])
+            assert abs(det(v, m) - c * d) < 1e-9
+            a, b = -1.45, 1.75
+            p, q = Q((m[0] + a * v[0], m[1] + a * v[1])), Q((m[0] + b * v[0], m[1] + b * v[1]))
+            f.line(*p, *q, "l" if c == 0 else "h"); f.text(q[0] + 13, q[1] + 3, ("\u22121", "0", "1", "2")[c + 1], size=13)
+        f.arrow(*Q((0, 0)), *Q(v), cut=(0, 0)); f.dot(*Q((0, 0)), "a", 4); f.text(Q(v)[0] - 6, Q(v)[1] + 17, "_v_")
+
+if reading("dev.lin.det.unique.twenty-seven-terms"):
+    # The 27 triples (i, j, k) as three squares; the six with different entries carry the sign of the permutation.
+    with Fig("cube", 128) as f:
+        s, left = 19, 0
+        for i in (1, 2, 3):
+            x0 = 25 + (i - 1) * 78
+            f.text(x0 + 1.5 * s, 22, f"_i_ = {i}", size=13)
+            for j, k in it.product((1, 2, 3), repeat=2):
+                on = len({i, j, k}) == 3
+                x, y = x0 + (k - 1) * s, 38 + (j - 1) * s
+                f.box(x, y, s, s, "wash" if on else "h", r=0)
+                if on:
+                    p = (i, j, k)
+                    sign = (-1) ** sum(p[a] > p[b] for a, b in ((0, 1), (0, 2), (1, 2)))
+                    f.text(x + s / 2, y + s / 2 + 5, "+" if sign > 0 else "\u2212", size=15)
+                    left += 1
+            for a in (1, 2, 3):
+                f.text(x0 + (a - .5) * s, 38 + 3 * s + 15, str(a), size=11)
+                if i == 1:
+                    f.text(x0 - 9, 38 + (a - .5) * s + 4, str(a), size=11)
+        assert left == 6
+
+if reading("dev.lin.tensors.universal.place-for-pairs"):
+    # A rectangle a by b, the same with a doubled, and with both doubled, cut into copies of the first.
+    with Fig("double", 132) as f:
+        a, b, y0 = 34, 40, 104
+        for x0, m, n in ((14, 1, 1), (70, 2, 1), (164, 2, 2)):
+            for i, j in it.product(range(m), range(n)):
+                f.box(x0 + i * a, y0 - (j + 1) * b, a, b, "wash", r=0)
+            f.path(f"M{x0} {y0}h{m * a}v{-n * b}h{-m * a}Z", "l", ' fill="none"')
+            f.text(x0 + m * a / 2, y0 + 18, ("2" if m == 2 else "") + "_a_", size=14)
+            f.text(x0 + m * a + (13 if n == 2 else 9), y0 - n * b / 2 + 4, ("2" if n == 2 else "") + "_b_", size=14)
+
+    # The universal property: from the pairs to X and to W, and one straight arrow between.
+    with Fig("triangle", 168) as f:
+        A, B, C = (128, 24), (44, 136), (212, 136)
+        for (x, y), s in ((A, "_U_ \u00d7 _V_"), (B, "_X_"), (C, "_W_")):
+            f.text(x, y + 5, s)
+        for (x, y), side in ((B, -1), (C, 1)):
+            x0, y0, x1, y1 = 128 + 26 * side, 34, x + 2 * side, y - 16
+            cx, cy = (x0 + x1) / 2 + 26 * side, (y0 + y1) / 2 - 22
+            d = math.hypot(x1 - cx, y1 - cy); ux, uy = (x1 - cx) / d, (y1 - cy) / d
+            f.path(f"M{n1(x0)} {n1(y0)}Q{n1(cx)} {n1(cy)} {n1(x1)} {n1(y1)}", "l", ' fill="none"')
+            for s in (-1, 1):
+                f.line(x1, y1, x1 - 8 * ux + 4 * s * uy, y1 - 8 * uy - 4 * s * ux)
+        f.arrow(*B, *C, cut=(14, 14)); f.text(46, 66, "_s_"); f.text(210, 66, "_f_"); f.text(128, 156, "_\u03c3_")
+
+if reading("dev.lin.det.maps.same-factor"):
+    det = lambda p, q: p[0] * q[1] - p[1] * q[0]
+    T = lambda p: (3 * p[0] + 2 * p[1], p[0] + 3 * p[1])
+
+    def slab(f, cx, cy, u, v, w, k="wash"):
+        """The parallelogram with the sides v and w, its middle at (cx, cy)."""
+        o = (cx - u * (v[0] + w[0]) / 2, cy + u * (v[1] + w[1]) / 2)
+        Q = lambda q: (o[0] + u * q[0], o[1] - u * q[1])
+        c = [Q((0, 0)), Q(v), Q((v[0] + w[0], v[1] + w[1])), Q(w)]
+        f.path("M" + "L".join(f"{n1(x)} {n1(y)}" for x, y in c) + "Z", k)
+        f.path("M" + "L".join(f"{n1(x)} {n1(y)}" for x, y in c) + "Z", "h", ' fill="none"')
+        f.arrow(*c[0], *c[1], cut=(0, 0))
+
+    # The three pairs of sides of the table, before and after T.
+    with Fig("three", 176) as f:
+        for x, v, w, a in ((36, (1, 0), (0, 1), 1), (116, (1, 1), (0, 2), 2), (206, (2, 1), (1, -1), -3)):
+            assert det(v, w) == a and det(T(v), T(w)) == 7 * a
+            slab(f, x, 24, 9, v, w); slab(f, x, 112, 9, T(v), T(w))
+            m = lambda n: str(n).replace("-", "\u2212")
+            f.text(x, 57, m(a), size=13); f.text(x, 172, m(7 * a), size=13)
+
+    # Two sides v, w of a square, each moved by t times its image: the two strips and the corner.
+    with Fig("growth", 158) as f:
+        s, a, b, x0, y0 = 92, 26, 22, 52, 136
+        f.box(x0, y0 - s, s, s, "wash", r=0)
+        f.path(f"M{x0} {y0}h{s}v{-s}h{-s}Z", "l", ' fill="none"')
+        f.box(x0 + s, y0 - s, a, s, "h", r=0); f.box(x0, y0 - s - b, s, b, "h", r=0); f.box(x0 + s, y0 - s - b, a, b, "h", r=0)
+        f.text(x0 + s / 2, y0 + 17, "_v_"); f.text(x0 - 12, y0 - s / 2 + 4, "_w_")
+        f.text(x0 + s + a / 2, y0 + 17, "_tTv_", size=13); f.text(x0 - 19, y0 - s - b / 2 + 4, "_tTw_", size=13)
+
+if reading("dev.lin.det.division.one-in-five"):
+    # The integer points of the plane; dark are those that are x(3,1) + y(1,2) with integers x, y.
+    with Fig("grid", 196) as f:
+        u, ox, oy = 23, 64, 142
+        Q = lambda x, y: (ox + u * x, oy - u * y)
+        reached = {(3 * x + y, x + 2 * y) for x in range(-9, 10) for y in range(-9, 10)}
+        c = [Q(0, 0), Q(3, 1), Q(4, 3), Q(1, 2)]
+        f.path("M" + "L".join(f"{n1(x)} {n1(y)}" for x, y in c) + "Z", "wash")
+        for x in range(-2, 7):
+            for y in range(-2, 7):
+                assert ((x, y) in reached) == ((2 * x - y) % 5 == 0)
+                if y < 7 and (oy - u * y) > 4 and (oy - u * y) < 192:
+                    f.dot(*Q(x, y), "d" if (x, y) in reached else "o", r=3.6 if (x, y) in reached else 1.8)
+        f.arrow(*Q(0, 0), *Q(3, 1), cut=(4, 5)); f.arrow(*Q(0, 0), *Q(1, 2), cut=(4, 5))
+
+if reading("dev.lin.det.clever.seventy-seven-years"):
+    # The parabola through three points, computed from the three values.
+    with Fig("curve", 150) as f:
+        X, Y = (0.5, 2, 4.5), (1, 3, 1.5)
+        def p(x):
+            s = 0
+            for i in range(3):
+                q = Y[i]
+                for j in range(3):
+                    if j != i: q *= (x - X[j]) / (X[i] - X[j])
+                s += q
+            return s
+        Q = lambda x, y: (20 + 40 * x, 132 - 32 * y)
+        f.path("M" + "L".join(f"{n1(Q(x / 20, p(x / 20))[0])} {n1(Q(x / 20, p(x / 20))[1])}" for x in range(2, 101)), "l", ' fill="none"')
+        f.line(*Q(0, 0), *Q(5.2, 0), "h")
+        for i, x in enumerate(X):
+            f.line(*Q(x, 0), *Q(x, p(x)), "h"); f.dot(*Q(x, Y[i]))
+            f.text(Q(x, 0)[0], Q(x, 0)[1] + 15, "_x_" + "\u2081\u2082\u2083"[i])
+
+    # A has 2 rows and 5 columns, B 5 rows and 2 columns; the numbers 2 and 4 are chosen.
+    with Fig("choice", 142) as f:
+        u, x0, y0, x1, y1 = 21, 14, 50, 170, 18
+        for k in range(5):
+            on = k in (1, 3)
+            for i in range(2):
+                f.box(x0 + u * k, y0 + u * i, u - 3, u - 3, "wash" if on else "h", r=2)
+                f.box(x1 + u * i, y1 + u * k, u - 3, u - 3, "wash" if on else "h", r=2)
+            f.text(x0 + u * k + 9, y0 - 7, str(k + 1), size=12)
+            f.text(x1 - 11, y1 + u * k + 13, str(k + 1), size=12)
+        f.text(x0 + 2.5 * u - 2, y0 + 2 * u + 16, "_A_"); f.text(x1 + u - 2, y1 + 5 * u + 14, "_B_")
+
+if reading("dev.lin.det.permanent.all-signs-plus"):
+    # Three persons, three tasks, the seven allowed pairs; one matching drawn strongly.
+    with Fig("graph", 150) as f:
+        table = ((1, 1, 0), (1, 1, 1), (0, 1, 1)); way = {0: 1, 1: 0, 2: 2}
+        P = lambda i: (78, 28 + 46 * i)
+        Q = lambda j: (188, 28 + 46 * j)
+        assert sum(map(sum, table)) == 7 and all(table[i][j] for i, j in way.items())
+        for i in range(3):
+            for j in range(3):
+                if table[i][j]: f.line(*P(i), *Q(j), "l" if way[i] == j else "h")
+        for i, name in enumerate(("Ada", "Ben", "Cleo")):
+            f.dot(*P(i)); f.dot(*Q(i)); f.text(P(i)[0] - 34, P(i)[1] + 5, name, size=13); f.text(Q(i)[0] + 20, Q(i)[1] + 5, str(i + 1), size=13)
+
+    # All tilings of a board with two rows and three columns, found by trying.
+    with Fig("tilings", 78) as f:
+        def tile(free):
+            if not free: return [[]]
+            s = min(free); out = []
+            for t in ((s[0], s[1] + 1), (s[0] + 1, s[1])):
+                if t in free: out += [[(s, t)] + rest for rest in tile(free - {s, t})]
+            return out
+        ways = tile(frozenset((a, b) for a in range(2) for b in range(3)))
+        assert len(ways) == 3
+        u = 24
+        for k, w in enumerate(ways):
+            x, y = 4 + 83 * k, 14
+            for a in range(2):
+                for b in range(3):
+                    if (a + b) % 2 == 0: f.box(x + u * b, y + u * a, u, u, "wash", r=0)
+            for (a, b), (c, d) in w:
+                f.box(x + u * b + 2, y + u * a + 2, u * (d - b + 1) - 4, u * (c - a + 1) - 4, "l", r=5)
+
+if reading("dev.lin.rank.minors.root-in-the-answer"):
+    # Rows 1 and 3 and columns 2 and 5 of a matrix with four rows and six columns; the crossings form a part.
+    with Fig("part", 126) as f:
+        u, x0, y0 = 28, 38, 8
+        for i in range(4):
+            for j in range(6):
+                on = (i in (0, 2)) + (j in (1, 4))
+                if on: f.box(x0 + u * j, y0 + u * i, u, u, "wash", r=0)
+        for i in range(4):
+            for j in range(6):
+                both = i in (0, 2) and j in (1, 4)
+                f.dot(x0 + u * j + 14, y0 + u * i + 14, "d" if both else "o", r=5 if both else 1.8)
+
+if reading("dev.lin.invariant.lines.ten-times"):
+    # The vector (1, 0) and its image (4, 2), each as a sum along the lines of (1, 1) and (1, -2).
+    with Fig("parts", 230) as f:
+        u, ox, oy = 44, 34, 158
+        Q = lambda p: (ox + u * p[0], oy - u * p[1])
+        a, b = (2 / 3, 2 / 3), (1 / 3, -2 / 3)
+        A, B = (10 / 3, 10 / 3), (2 / 3, -4 / 3)
+        T = lambda p: (4 * p[0] + p[1], 2 * p[0] + 3 * p[1])
+        near = lambda p, q: abs(p[0] - q[0]) + abs(p[1] - q[1]) < 1e-9
+        assert near(T(a), A) and near(T(b), B) and near(T((1, 0)), (4, 2))
+        f.line(*Q((-0.5, -0.5)), *Q((3.55, 3.55)), "h"); f.line(*Q((-0.3, 0.6)), *Q((0.8, -1.6)), "h")
+        f.line(*Q(A), *Q((4, 2)), "h"); f.line(*Q(B), *Q((4, 2)), "h"); f.line(*Q(a), *Q((1, 0)), "h"); f.line(*Q(b), *Q((1, 0)), "h")
+        f.arrow(*Q((0, 0)), *Q((4, 2)), cut=(0, 3)); f.arrow(*Q((0, 0)), *Q((1, 0)), cut=(0, 3))
+        for p in (a, b, A, B): f.dot(*Q(p), r=3)
+        f.text(Q((1, 0))[0] + 22, Q((1, 0))[1] - 6, "(1, 0)", size=12); f.text(Q((4, 2))[0] + 12, Q((4, 2))[1] + 16, "(4, 2)", size=12)
+
+if reading("dev.lin.invariant.field.quarter-turn"):
+    # The plane over the field with five elements, and the four points that the quarter turn leads around.
+    with Fig("five", 214) as f:
+        P = lambda p: (40 + 38 * p[0], 188 - 38 * p[1])
+        turn = lambda p: (p[1] % 5, -p[0] % 5)
+        line = [(x, 2 * x % 5) for x in range(5)]
+        assert all(turn(p) in line for p in line)
+        for x in range(5):
+            for y in range(5):
+                f.dot(*P((x, y)), r=5 if (x, y) in line else 1.6)
+        p = (1, 2)
+        for _ in range(4):
+            q = turn(p)
+            f.arrow(*P(p), *P(q), cut=(9, 9))
+            p = q
+        assert p == (1, 2)
+    # The three axes, seen along (1, 1, 1), and P that sends each to the next.
+    with Fig("third", 200) as f:
+        import math
+        c = (116, 112)
+        S = lambda d, r: (c[0] + r * math.cos(math.radians(d)), c[1] - r * math.sin(math.radians(d)))
+        for d, n in ((210, "x"), (330, "y"), (90, "z")):
+            f.arrow(*c, *S(d, 76), cut=(3, 0)); f.text(*S(d, 90), n, size=13)
+            f.arrow(*S(d + 14, 60), *S(d + 106, 60), cut=(0, 0))
+        f.dot(*c, r=3)
+
+if reading("dev.lin.invariant.blocks.deck-of-cards"):
+    # A deck of cards from the side, before and after the shear (x, y) -> (x + y, y).
+    with Fig("cards", 128) as f:
+        w, n, step = 78, 9, 9
+        for i in range(n):
+            y = 112 - step * i
+            f.line(14, y, 14 + w, y, "h")
+            f.line(14 + step * i, y, 14 + step * i + w, y)
+            if i == n - 1: f.arrow(14, y - 10, 14 + step * i, y - 10, cut=(0, 0))
+    # The four blocks, and beside them the subspace U with its parallels.
+    with Fig("blocks", 132) as f:
+        x, y, s, k = 16, 18, 92, 40
+        f.line(x, y, x + s, y); f.line(x + s, y, x + s, y + s); f.line(x + s, y + s, x, y + s); f.line(x, y + s, x, y)
+        f.line(x + k, y, x + k, y + s, "h"); f.line(x, y + k, x + s, y + k, "h")
+        for tx, ty, l in ((x + k / 2, y + k / 2 + 5, "A"), (x + (k + s) / 2, y + k / 2 + 5, "C"), (x + k / 2, y + (k + s) / 2 + 5, "0"), (x + (k + s) / 2, y + (k + s) / 2 + 5, "D")):
+            f.text(tx, ty, l, size=14)
+        for i in range(-2, 3):
+            f.line(134, 64 - 18 * i, 212, 64 - 18 * i, None if i == 0 else "h") if i else f.line(134, 64, 212, 64)
+        f.text(222, 69, "U", size=13)
+        f.arrow(150, 64, 184, 64, cut=(0, 0)); f.text(167, 58, "A", size=12)
+        f.arrow(200, 46, 200, 28, cut=(0, 0)); f.text(210, 41, "D", size=12)
+
+if reading("dev.lin.invariant.diagonal.twice-is-nothing"):
+    # A table of three by three and its mirror image: which entries are exchanged.
+    with Fig("mirror", 168) as f:
+        P = lambda i, j: (56 + 58 * j, 26 + 56 * i)
+        f.line(P(0, 0)[0] - 18, P(0, 0)[1] - 17, P(2, 2)[0] + 18, P(2, 2)[1] + 17, "h")
+        for i in range(3):
+            for j in range(3):
+                f.dot(*P(i, j), r=4 if i != j else 2.5)
+                if i < j:
+                    f.arrow(*P(i, j), *P(j, i), cut=(8, 8)); f.arrow(*P(j, i), *P(i, j), cut=(8, 8))
+    # The three polynomials with the value 1 at one of 0, 1, 2 and 0 at the other two.
+    with Fig("parts", 176) as f:
+        L = [lambda t: (t - 1) * (t - 2) / 2, lambda t: -t * (t - 2), lambda t: t * (t - 1) / 2]
+        Q = lambda t, y: (48 + 66 * t, 128 - 84 * y)
+        ts = [-0.3 + 0.1 * k for k in range(27)]
+        assert all(abs(sum(l(t) for l in L) - 1) < 1e-9 for t in ts)
+        f.line(*Q(-0.45, 0), *Q(2.45, 0), "h"); f.line(*Q(-0.45, 1), *Q(2.45, 1), "h")
+        for l in L:
+            for s, t in zip(ts, ts[1:]):
+                if max(l(s), l(t)) < 1.45 and min(l(s), l(t)) > -0.5:
+                    f.line(*Q(s, l(s)), *Q(t, l(t)))
+        for k in range(3):
+            f.dot(*Q(k, 1), r=3.2); f.dot(*Q(k, 0), r=2.4); f.text(Q(k, 0)[0], Q(k, 0)[1] + 34, str(k), size=12)
+        f.text(Q(-0.45, 1)[0] - 9, Q(0, 1)[1] + 4, "1", size=12)
+
+if reading("dev.lin.invariant.flag.point-line-plane"):
+    # A point on a line on a plane, and one step out of the plane.
+    with Fig("flag", 150) as f:
+        a, b, c, d = (20, 126), (150, 126), (206, 66), (76, 66)
+        for p, q in ((a, b), (b, c), (c, d), (d, a)):
+            f.line(*p, *q, "h")
+        o = (113, 96)
+        f.line(48, 96 + 65 * 0.3, 178, 96 - 65 * 0.3)
+        f.dot(*o, r=4)
+        f.arrow(*o, 113, 20, cut=(4, 0))
+        f.text(104, 112, "0", size=12)
+
+if reading("dev.lin.annihilate.equation.one-more-than-itself"):
+    # A projection of the plane onto one line along another, with a vector and its two parts.
+    with Fig("projection", 176) as f:
+        o = (70, 126)
+        im, ke = (1.0, -0.18), (0.35, -1.0)          # directions of the image and of the kernel, on the screen
+        P = lambda a, b: (o[0] + a * im[0] + b * ke[0], o[1] + a * im[1] + b * ke[1])
+        f.line(*P(-50, 0), *P(142, 0)); f.line(*P(0, -36), *P(0, 104))
+        a, b = 88, 66
+        f.line(*P(a, 0), *P(a, b), "h"); f.line(*P(0, b), *P(a, b), "h")
+        f.arrow(*o, *P(a, b), cut=(0, 0)); f.arrow(*o, *P(a, 0), cut=(0, 0)); f.arrow(*o, *P(0, b), cut=(0, 0))
+        f.dot(*o, r=3)
+        x, y = P(a, b); f.text(x + 10, y - 2, "v", size=13)
+        x, y = P(a, 0); f.text(x + 4, y + 18, "Pv", size=13)
+        x, y = P(0, b); f.text(x - 26, y + 2, "v − Pv", size=13)
+        x, y = P(142, 0); f.text(x - 6, y + 20, "image", size=12)
+        x, y = P(0, 104); f.text(x + 28, y + 8, "kernel", size=12)
+
+if reading("dev.lin.annihilate.own.four-zeros"):
+    # The equations between coefficients for size three, after multiplying: equal terms with opposite signs are joined.
+    with Fig("cancel", 164) as f:
+        rows = [("A³B₂", "", "A³"), ("A²B₁", "− A³B₂", "c₂A²"), ("AB₀", "− A²B₁", "c₁A"), ("", "− AB₀", "c₀I")]
+        X, Y = (40, 100, 180), lambda i: 24 + 34 * i
+        for i in range(3):
+            f.line(X[0] + 22, Y(i) + 2, X[1] - 4, Y(i + 1) - 16)
+        for i, (a, b, c) in enumerate(rows):
+            for x, s in zip((X[0], X[1], 142, X[2]), (a, b, "=", c)):
+                if s:
+                    f.text(x, Y(i), s, size=15)
+
+if reading("dev.lin.annihilate.nilpotent.hundredth-power"):
+    # The places that can hold a nonzero number in the powers of a strictly upper triangular matrix of size four.
+    with Fig("diagonals", 196) as f:
+        n, A = 4, [[int(j > i) for j in range(4)] for i in range(4)]
+        M = A
+        for k in range(1, 5):
+            x, y = 22 + 104 * ((k - 1) % 2), 18 + 92 * ((k - 1) // 2)
+            assert all((M[i][j] > 0) == (j >= i + k) for i in range(n) for j in range(n))
+            for i in range(n):
+                for j in range(n):
+                    f.dot(x + 18 * j, y + 16 * i, r=3.6 if M[i][j] else 1.2)
+            f.text(x + 27, y + 72, "A" + "⁰¹²³⁴"[k] if k > 1 else "A", size=13)
+            M = [[sum(M[i][l] * A[l][j] for l in range(n)) for j in range(n)] for i in range(n)]
+
+if reading("dev.lin.annihilate.cyclic.move-the-list"):
+    # A cyclic vector in dimension three: two steps to new vectors, and the third back to a combination of all.
+    with Fig("chain", 150) as f:
+        X, y = (38, 100, 162), 52
+        f.line(14, 22, 190, 22, "h"); f.line(14, 84, 190, 84, "h"); f.line(14, 22, 14, 84, "h"); f.line(190, 22, 190, 84, "h")
+        for x, s in zip(X, ("v", "Tv", "T²v")):
+            f.dot(x, y, r=4); f.text(x, y - 14, s, size=14)
+        f.arrow(X[0], y, X[1], y, cut=(8, 8)); f.arrow(X[1], y, X[2], y, cut=(8, 8))
+        f.line(X[2] + 8, y, 222, y); f.line(222, y, 222, 74)
+        f.arrow(222, 74, 190, 74, cut=(0, 3))
+        f.text(222, y - 10, "T³v", size=14)
+
+if reading("dev.lin.annihilate.module.times-t"):
+    # The multiples of an element of order six, in a circle.
+    from math import cos, pi, sin
+    with Fig("six", 200) as f:
+        C = lambda k, r=62: (128 + r * sin(k * pi / 3), 100 - r * cos(k * pi / 3))
+        for k, s in enumerate(("0", "x", "2x", "3x", "4x", "5x")):
+            f.dot(*C(k), "a" if k == 0 else "d", 4); f.text(C(k, 82)[0], C(k, 82)[1] + 5, s, size=14)
+            f.arrow(*C(k), *C(k + 1), cut=(8, 8))
+
+if reading("dev.lin.nearest.form.perpendicular-to-itself"):
+    # The form x1 y2 + x2 y1: the curve xy = 1, both axes, and two lines that are mirror images in the first axis.
+    with Fig("mirror", 236) as f:
+        O, u = (128, 116), 34; Q = lambda x, y: (O[0] + u * x, O[1] - u * y)
+        f.line(*Q(-3.1, 0), *Q(3.1, 0)); f.line(*Q(0, -3.1), *Q(0, 3.1))
+        for s in (1, -1):
+            f.path("M" + "L".join("{:.1f} {:.1f}".format(*Q(s * x / 20, s * 20 / x)) for x in range(7, 61)), "h")
+            f.path("M{:.1f} {:.1f}L{:.1f} {:.1f}".format(*Q(-3, -s), *Q(3, s)), "l", ' stroke-dasharray="5 4"')
+        f.dot(*Q(0, 0), "a", 4); f.text(*Q(3.0, 1.25), "(3, 1)", size=13); f.text(*Q(3.0, -1.5), "(3, \u22121)", size=13)
+
+if reading("dev.lin.nearest.length.at-most-three"):
+    # v = aw + r with r perpendicular to w.
+    with Fig("rest", 160) as f:
+        O, W, A, V = (30, 128), (232, 128), (150, 128), (150, 34)
+        f.arrow(*O, *W, k="h", cut=(0, 0)); f.arrow(*O, *A, cut=(0, 0)); f.arrow(*O, *V, cut=(0, 0)); f.arrow(*A, *V, cut=(0, 0))
+        f.path(f"M{A[0] - 11} {A[1]}v-11h11", "h")
+        f.text(78, 72, "_v_"); f.text(164, 86, "_r_"); f.text(92, 148, "_aw_"); f.text(228, 148, "_w_")
+
+    # A slanted parallelogram with its diagonals.
+    with Fig("diagonals", 170) as f:
+        a, b, c, d = (34, 138), (166, 138), (222, 30), (90, 30)
+        for p, q in ((a, b), (b, c), (c, d), (d, a)):
+            f.line(*p, *q)
+        f.line(*a, *c, "h"); f.line(*b, *d, "h")
+        f.text(100, 158, "_v_"); f.text(48, 80, "_w_"); f.text(172, 48, "_v_ + _w_", size=14); f.text(118, 124, "_v_ \u2212 _w_", size=14)
+
+    # The unit square, measured by the larger coordinate.
+    with Fig("square", 150) as f:
+        x, y, u = 74, 124, 100
+        for p, q in (((x, y), (x + u, y)), ((x + u, y), (x + u, y - u)), ((x + u, y - u), (x, y - u)), ((x, y - u), (x, y))):
+            f.line(*p, *q)
+        f.line(x, y, x + u, y - u, "h"); f.line(x + u, y, x, y - u, "h")
+        f.text(x + u / 2, y + 18, "1", size=13); f.text(x + u + 11, y - u / 2 + 4, "1", size=13)
+        f.text(x + 36, y - 20, "1", size=13); f.text(x + 64, y - 20, "1", size=13)
+
+if reading("dev.lin.nearest.shadow.stick-and-table"):
+    # A line U, a vector v, its nearest point p and another point u of the line.
+    with Fig("triangle", 170) as f:
+        V, P, U, y = (92, 24), (92, 136), (216, 136), 136
+        f.line(14, y, 246, y, "h"); f.line(*V, *P); f.line(*V, *U); f.line(*P, *U)
+        f.path(f"M{P[0] + 11} {y}v-11h-11", "h")
+        for q in (V, P, U):
+            f.dot(*q, r=3.6)
+        f.text(78, 24, "_v_"); f.text(92, 158, "_p_"); f.text(216, 158, "_u_"); f.text(28, 158, "_U_")
+
+if reading("dev.lin.nearest.steps.parabola-and-lines"):
+    # y = x^2 between -1 and 1, its best line y = 1/3, and some of the differences.
+    with Fig("parabola", 176) as f:
+        Q = lambda x, y: (128 + 92 * x, 140 - 112 * y)
+        f.line(*Q(-1.2, 0), *Q(1.2, 0), "h"); f.line(*Q(0, -0.1), *Q(0, 1.1), "h")
+        for k in range(-4, 5):
+            f.line(*Q(k / 4, k * k / 16), *Q(k / 4, 1 / 3), "h")
+        f.path("M" + "L".join("{:.1f} {:.1f}".format(*Q(k / 20, k * k / 400)) for k in range(-20, 21)), "l")
+        f.line(*Q(-1, 1 / 3), *Q(1, 1 / 3))
+        f.text(*(a + b for a, b in zip(Q(-1, 0), (0, 18))), "\u22121", size=13); f.text(*(a + b for a, b in zip(Q(1, 0), (0, 18))), "1", size=13)
+        f.text(Q(1, 1 / 3)[0] + 14, Q(0, 1 / 3)[1] + 5, "\u2153", size=15)
+
+    # A slanted box and the straight one with the same base and the same height.
+    with Fig("box", 168) as f:
+        O, A, h, s = (30, 132), (150, 132), 88, 62
+        f.raw(f'<path class="wash" d="M{O[0]} {O[1]}H{A[0]}V{O[1] - h}H{O[0]}z"/>')
+        f.line(*O, O[0], O[1] - h); f.line(O[0], O[1] - h, A[0], O[1] - h, "h"); f.line(*A, A[0], O[1] - h, "h")
+        f.line(*O, *A); f.line(*O, O[0] + s, O[1] - h); f.line(O[0] + s, O[1] - h, A[0] + s, O[1] - h, "h"); f.line(*A, A[0] + s, O[1] - h, "h")
+        f.text(90, 154, "_a_\u2081"); f.text(82, 92, "_a_\u2082"); f.text(15, 92, "_b_\u2082")
+
+if reading("dev.lin.nearest.best.three-points"):
+    # The points (0, 0), (1, 1), (2, 1), the line y = 1/6 + x/2 and the three errors.
+    with Fig("line", 176) as f:
+        Q = lambda x, y: (52 + 76 * x, 138 - 76 * y); L = lambda x: 1 / 6 + x / 2
+        f.line(*Q(-0.4, 0), *Q(2.5, 0), "h"); f.line(*Q(0, -0.3), *Q(0, 1.6), "h")
+        f.line(*Q(-0.4, L(-0.4)), *Q(2.4, L(2.4)))
+        for x, y in ((0, 0), (1, 1), (2, 1)):
+            f.path("M{:.1f} {:.1f}L{:.1f} {:.1f}".format(*Q(x, y), *Q(x, L(x))), "l", ' stroke-dasharray="3 3"')
+            f.dot(*Q(x, y), "a", 4)
+        f.text(Q(1, 1)[0], Q(1, 1)[1] - 12, "(1, 1)", size=13); f.text(Q(2, 1)[0] + 10, Q(2, 1)[1] + 20, "(2, 1)", size=13); f.text(Q(0, 0)[0] + 24, 156, "(0, 0)", size=13)
+
+    # The image of A as a plane, b above it and Ax below b.
+    with Fig("errors", 172) as f:
+        f.path("M14 144L84 84H246L176 144z", "wash"); f.path("M14 144L84 84H246L176 144z", "h")
+        O, P, B = (70, 126), (156, 108), (156, 22)
+        f.arrow(*O, *P, cut=(0, 0)); f.arrow(*O, *B, k="h", cut=(0, 0)); f.arrow(*P, *B, cut=(0, 0))
+        f.path("M{} {}l-10 2v-10".format(P[0], P[1]), "h")
+        f.text(60, 124, "0", size=14); f.text(170, 116, "_Ax_"); f.text(144, 24, "_b_"); f.text(192, 66, "_b_ \u2212 _Ax_", size=15)
+
+if reading("dev.lin.spectral.adjoint.tests-for-an-equation"):
+    # The image of T as a plane through 0, the line of the tests perpendicular to it, and one b in the plane.
+    with Fig("tests", 206) as f:
+        f.path("M14 158L84 88H246L176 158z", "wash"); f.path("M14 158L84 88H246L176 158z", "h")
+        O, B = (130, 123), (190, 104)
+        f.line(130, 14, *O); f.path("M130 123V158", "h", ' stroke-dasharray="3 4"'); f.line(130, 158, 130, 196)
+        f.arrow(*O, *B, cut=(0, 0)); f.arrow(*O, 206, 46, k="h", cut=(0, 0)); f.dot(*O, r=3.4)
+        f.path("M130 111L141 107.6V119.6", "h"); f.text(216, 44, "_b_\u2032")
+        f.text(118, 136, "0", size=14); f.text(200, 112, "_b_"); f.text(98, 32, "tests", size=14); f.text(58, 148, "all _Tv_", size=14)
+
+if reading("dev.lin.spectral.symmetric.tilted-ellipse"):
+    # The curve 5x^2 + 8xy + 5y^2 = 9: half axes 1 along (1, 1) and 3 along (1, -1).
+    with Fig("ellipse", 196) as f:
+        O, u, r = (128, 98), 30, math.sqrt(0.5); Q = lambda x, y: (O[0] + u * x, O[1] - u * y)
+        f.line(*Q(-3.6, 0), *Q(3.6, 0), "h"); f.line(*Q(0, -3), *Q(0, 3), "h")
+        P = [(r * (math.cos(t) + 3 * math.sin(t)), r * (math.cos(t) - 3 * math.sin(t))) for t in (k * math.pi / 40 for k in range(80))]
+        assert all(abs(5 * x * x + 8 * x * y + 5 * y * y - 9) < 1e-9 for x, y in P)
+        f.path("M" + "L".join("{:.1f} {:.1f}".format(*Q(x, y)) for x, y in P) + "Z", "l")
+        f.arrow(*O, *Q(r, r), cut=(0, 0)); f.arrow(*O, *Q(3 * r, -3 * r), cut=(0, 0))
+        f.text(Q(r, r)[0] + 12, Q(r, r)[1] - 4, "1", size=14); f.text(Q(0.85, -1.6)[0], Q(0.85, -1.6)[1], "3", size=14)
+
+if reading("dev.lin.spectral.normal.row-and-column"):
+    # A triangular matrix of size four, with its first column and its first row marked.
+    with Fig("corner", 172) as f:
+        s, x0, y0 = 34, 60, 18
+        def square(x, y, w, h): return f"M{x} {y}H{x + w}V{y + h}H{x}Z"
+        f.path(square(x0 + 2, y0 + 2, s - 4, 4 * s - 4), "wash")
+        for i in range(4):
+            for j in range(4):
+                if i == 0 < j: f.path(square(x0 + s * j + 4, y0 + 4, s - 8, s - 8), "h")
+                f.text(x0 + s * (j + 0.5), y0 + s * (i + 0.5) + 5, "0" if i > j else "a" if i == j else "b", size=14)
+        for x, d in ((x0 - 8, 5), (x0 + 4 * s + 8, -5)): f.path(f"M{x + d} {y0}H{x}V{y0 + 4 * s}H{x + d}", "l")
+
+if reading("dev.lin.spectral.orthogonal.two-turns"):
+    # A ball with the axes z and x, and the axis (1, -1, 1) of the two quarter turns together. x points towards the reader.
+    with Fig("ball", 200) as f:
+        cx, cy, R = 128, 100, 66
+        def P(x, y, z): return cx + R * (y - 0.45 * x), cy - R * (z - 0.38 * x)
+        r = math.sqrt(1 / 3)
+        f.path(f"M{cx - R} {cy}A{R} {R} 0 1 0 {cx + R} {cy}A{R} {R} 0 1 0 {cx - R} {cy}Z", "l")
+        f.path(f"M{cx - R} {cy}A{R} {R * 0.38:.1f} 0 0 0 {cx + R} {cy}", "h")
+        for v, k in (((0, 0, 1), "h"), ((1.55, 0, 0), "h"), ((0, 1, 0), "h"), ((r, -r, r), "l")):
+            s = 1.32
+            f.line(*P(*(-s * c for c in v)), *P(*(s * c for c in v)), k)
+        f.dot(*P(r, -r, r), r=3.2); f.dot(*P(-r, r, -r), r=3.2); f.dot(cx, cy, r=2.4)
+        f.text(P(0, 0, 1.32)[0] + 12, P(0, 0, 1.32)[1] + 10, "_z_"); f.text(P(2.05, 0, 0)[0] - 10, P(2.05, 0, 0)[1] + 6, "_x_"); f.text(P(0, 1.32, 0)[0] + 10, cy + 4, "_y_")
+
+if reading("dev.lin.spectral.root.the-preferred-root"):
+    # The unit circle and its images under R = ((2, 1), (1, 2)) and R^2 = ((5, 4), (4, 5)).
+    with Fig("ellipses", 200) as f:
+        O, u = (128, 100), 11.5; C = [(math.cos(k * math.pi / 60), math.sin(k * math.pi / 60)) for k in range(120)]
+        for (a, b), k in (((1, 0), "l"), ((2, 1), "h"), ((5, 4), "h")):
+            f.path("M" + "L".join("{:.1f} {:.1f}".format(O[0] + u * (a * x + b * y), O[1] - u * (b * x + a * y)) for x, y in C) + "Z", k)
+        f.dot(*O, r=1.6)
+        for d, t in ((3, "_R_"), (9, "_T_")): f.text(O[0] + u * d * 0.71 + 9, O[1] - u * d * 0.71 + 2, t, size=14)
+
+if reading("dev.lin.spectral.infinite.one-entry-for-each-number"):
+    # Two almost nearest points y, z of a line M, their middle, and x above it.
+    with Fig("almost-nearest", 150) as f:
+        x, y, z, m = (128, 24), (84, 118), (148, 118), (116, 118)
+        f.line(16, 118, 240, 118); f.line(*x, *y, "h"); f.line(*x, *z, "h"); f.line(*x, *m, "h")
+        for p in (x, y, z): f.dot(*p, r=3)
+        f.dot(*m, r=2.2)
+        f.text(140, 24, "_x_"); f.text(84, 138, "_y_"); f.text(148, 138, "_z_"); f.text(228, 110, "_M_")
+
+if reading("dev.lin.tensors.rank.tables-for-adding"):
+    # The corner of the table for adding, as a sum of two tables that are products.
+    with Fig("adding", 92) as f:
+        for x0, sign, entry in ((8, "=", lambda i, j: i + j), (100, "+", lambda i, j: i), (192, "", lambda i, j: j)):
+            for i in range(1, 4):
+                for j in range(1, 4):
+                    f.text(x0 + 20 * j - 10, 20 * i + 6, str(entry(i, j)))
+            f.path(f"M{x0 + 3} 8Q{x0 - 6} 41 {x0 + 3} 74", "h")
+            f.path(f"M{x0 + 57} 8Q{x0 + 66} 41 {x0 + 57} 74", "h")
+            if sign:
+                f.text(x0 + 77, 46, sign)

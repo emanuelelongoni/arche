@@ -64,7 +64,7 @@ readings:
       lin.pivot.two: Where $-1=1$ an exchange changes nothing. A line in the text beside the refuted claim of the page before.
       lin.pivot.triangle: Follows from the rule for blocks, used once for each diagonal entry.
     leads:
-      uniqueness/product-by-its-arrows: Again something is described by a property that leaves one choice free, here a factor and there an isomorphism.
+      uniqueness/product-by-its-arrows: The rules for a volume decide it up to a factor. The rule for a product $P$ of $X$ and $Y$ with its two projections decides it up to isomorphism, and between two such products exactly one isomorphism respects the projections.
       affine/averages-need-no-origin: A unit of volume is chosen as an origin is chosen. The quotient of two volumes needs no choice.
     note: >-
       The picture shows the 27 terms as cells of a cube, with the six that survive. That the sum over permutations is itself alternating is step 2 of the proof and must not be skipped, since otherwise there might be no volume except zero.
@@ -93,7 +93,7 @@ readings:
       refutes: [lin.volume.false-two-spaces]
     leads:
       exponential/how-linear-law-change-solved: A theorem joins the two numbers. When a linear law moves space, the trace of the law is the rate at which volume grows, and the determinant of the movement is the factor reached.
-      zeta-fields/how-many-ideals-have-given: The determinant of multiplication by a number is its norm, and its size counts remainders.
+      zeta-fields/how-many-ideals-have-given: Let $z=a+b\sqrt2\ne0$ with integers $a,b$. The size of the determinant of multiplication by $z$, $|a^2-2b^2|$, is the number of remainders modulo $z$. This is the norm of the ideal of all multiples of $z$, and there one counts ideals by their norm.
       measure/what-determinant-volume: The factor for sets of real space is the absolute value of the determinant.
     note: >-
       The picture shows one map acting on three different parallelograms, each with its area before and after. The rule for matrices is the rule for maps, read in one basis. Say this in a line and do not prove both at length.
@@ -116,7 +116,7 @@ readings:
       determinant/why-there-only-one-alternating: Linearity in one column, zero for two equal columns, and blocks of zeros.
       determinant/what-map-do-to-volume: The determinant of a product.
     helps:
-      affine/averages-need-no-origin: Points without an origin are met there. The volumes that are not zero at bases are another case.
+      affine/averages-need-no-origin: Between two points without an origin there is exactly one shift. In the same way exactly one invertible factor leads from one volume to another, if both have invertible values at bases. Neither the points nor these volumes have a preferred member.
     atoms: [lin.exterior.adjugate, lin.volume.invertible, lin.volume.units, lin.volume.kernel, lin.exterior.surjective-injective]
     shows:
       proofs: [lin.exterior.adjugate.proof, lin.volume.invertible.proof, lin.volume.units.proof, lin.volume.kernel.proof, lin.exterior.surjective-injective.proof-by-the-determinant]
@@ -126,7 +126,7 @@ readings:
       lin.pivot.unit: The case of a field, contained in lin.volume.invertible.
       grp.linear.determinant-laws: The laws over a field, all proved here over commutative rings.
     leads:
-      fg-abelian/how-matrix-describe-abelian-group: If the determinant of an integer matrix is not zero, its size counts the classes of integer columns, where two columns are in one class when their difference is reached.
+      fg-abelian/how-matrix-describe-abelian-group: Let $A$ be a square integer matrix with $\det A\ne0$. Put two integer columns into one class if their difference is $Ax$ for some integer column $x$. The classes form a finite abelian group with $|\det A|$ elements.
       annihilate/why-operator-satisfy-own-polynomial: The adjugate of $t-A$ proves that a matrix satisfies its own polynomial.
     note: >-
       The picture is the grid of integer points with the points that are reached. The proof of lin.volume.kernel is the longest of the inquiry. Do it first for size two, where the row $(a,b)$ gives the column $(-b,a)$. Commutativity is used throughout. Say so, and do not claim anything about other rings.
@@ -158,7 +158,7 @@ readings:
       lin.pivot.fall: The same example at the value where the determinant is zero.
       lin.exterior.odd-alternating: Belongs with symplectic, where alternating matrices pair off the vectors.
     leads:
-      spectra/what-electricity-know-about-spanning: The formula of Cauchy and Binet turns a determinant into a count of spanning trees.
+      spectra/what-electricity-know-about-spanning: Let $B$ have a column with $1$ and $-1$ for the ends of each edge of a finite graph, and leave out one row. By Cauchy and Binet $\det(BB^{\mathsf T})$ is a sum with $1$ for each spanning tree and $0$ for other sets of edges.
       invariant/which-triangles-can-reached: A block of zeros below a square block on the diagonal is an invariant subspace, seen in a matrix.
     note: >-
       The picture shows an $m$ by $n$ matrix with one of its choices of $m$ columns marked. The formula of Cauchy and Binet for $m>n$ says that the determinant is zero, which is lin.volume.size once more. The proof of the determinant of Vandermonde by division needs unique factorisation of polynomials. The page takes the other proof and mentions this one.
@@ -188,6 +188,6 @@ readings:
     leaves:
       prob.entropy.permanent: A bound for permanents, proved with entropy. It belongs with entropy.
     leads:
-      spectra/what-electricity-know-about-spanning: Another count in a graph, where the signs do help.
+      spectra/what-electricity-know-about-spanning: Spanning trees are easier to count than perfect matchings. Put the degrees of a finite graph on the diagonal and $-1$ for each edge, and leave out one row and the same column. The determinant is the number of spanning trees.
     note: >-
       The page explains domino tilings of a board coloured in two colours, and what a bipartite graph is. It tells that no fast way to compute permanents is known. It quotes this and proves nothing about it.

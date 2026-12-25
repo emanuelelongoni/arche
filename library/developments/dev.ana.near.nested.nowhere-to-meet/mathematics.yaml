@@ -34,7 +34,7 @@
     - Quot.sound
     written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
 - id: m3
-  place: '''Four walls and no gap'': the height above the floor'
+  place: '''No gap in the wall'': the height above the floor'
   claim: >
     Let b_1, ..., b_n be a basis of a real normed space, H_i the span of the b_j with j != i, and delta_i the distance of
     b_i from H_i. The distance of v = t_1 b_1 + ... + t_n b_n from H_i is |t_i| delta_i, and it is at most ||v||.
@@ -51,7 +51,7 @@
     - Quot.sound
     written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
 - id: m4
-  place: '''Four walls and no gap'': the way up, with complete scalars only'
+  place: '''No gap in the wall'': the way up, with complete scalars only'
   claim: >
     Let K be a field with a nontrivial absolute value that is complete, and V a normed space over K with a finite basis
     b_1, ..., b_n. Then each b_i has a distance delta_i > 0 from the span of the others, |t_i| <= ||v||/delta_i for the
@@ -70,21 +70,24 @@
     - Quot.sound
     written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
 - id: m5
-  place: 'After the map: another ground'
-  claim: >
-    There is a field with a nontrivial absolute value that is complete and has a bounded sequence without a convergent subsequence.
-    (So the first proof fails there and the second holds.)
+  place: 'After the map: another ground, and the footnote on other systems of numbers'
+  claim: >-
+    Begin with the fractions and their 2-adic size, complete them to Q_2, take an algebraic closure of Q_2, with the size extended to it, and complete again.
+    In the field C_2 that results, 4^n/3 has the size (1/4)^n, which goes to 0. C_2 is complete, and it has a bounded sequence without a convergent subsequence.
+    So there is a field with a nontrivial absolute value that is complete and has such a sequence. (So the first proof fails there and the second holds.)
   lean:
     path: lean/Arche/Developments/NowhereToMeet/Claim5.lean
     declaration: Arche.Developments.NowhereToMeet.Claim5.certificate
-    scope: 'The claim, for the completion of the algebraic closure of the 3-adic numbers: square roots taken again and again,
-      beginning with -1, all have the size 1 and any two of them have a distance of at least 1. That the second proof holds
-      over this field is m4; that the first proof fails there is left to judgement.'
+    scope: 'The claim, for the field called C_[2] in Mathlib. Of its construction it is proved that Q_2 is complete, contains the fractions densely and
+      has their 2-adic size; that the second field is algebraic over Q_2, algebraically closed and has a size that extends the one of Q_2; and that it lies
+      densely in C_2, with the same size. The bounded sequence consists of roots of 1 of the orders 3, 9, 27, ...: all have the size 1, and any two of them
+      have a distance of at least 1. (The statement gives the sequence only as existing.) That the second proof holds over this field is m4; that the first
+      proof fails there is left to judgement.'
     status: certified
     axioms:
-    - propext
-    - Classical.choice
-    - Quot.sound
+      - propext
+      - Classical.choice
+      - Quot.sound
     written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
 - id: m6
   place: 'The recalled guess: the largest gap'
@@ -152,4 +155,21 @@
     - propext
     - Classical.choice
     - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m10
+  place: '''Same limits, other gaps'': which sequences settle only on the strip'
+  claim: >-
+    Let d'(x, y) = |h(x) - h(y)| on the real line, with h(x) = x/(1 + |x|). Every sequence that is a Cauchy sequence for the usual distance is one for d'.
+    A sequence is a Cauchy sequence for d' and not for the usual distance if and only if it goes to +infinity or to -infinity: for every number M all its
+    terms from some place on are larger than M, or for every M all its terms from some place on are smaller than M.
+  lean:
+    path: lean/Arche/Developments/NowhereToMeet/Claim10.lean
+    declaration: Arche.Developments.NowhereToMeet.Claim10.certificate
+    scope: All parts of the claim, for all sequences of real numbers. The map h and the two distances are those of the certificate of the atom ana.near.false-same-limits,
+      which also proves that the same sequences converge for both; this is not repeated here.
+    status: certified
+    axioms:
+      - propext
+      - Classical.choice
+      - Quot.sound
     written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer

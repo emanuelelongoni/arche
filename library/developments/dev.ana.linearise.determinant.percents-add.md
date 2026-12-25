@@ -178,5 +178,5 @@ $DP(A)H = \sum_{j = 0}^{m - 1}A^jHA^{m - 1 - j}$ and $\operatorname{tr}(ST) = \o
 +++
 1. $\ln|x|$ has the slope $\frac1x$ at $x \ne 0$. By the chain rule the derivative is $\frac1{\det A}\det(A)\operatorname{tr}(A^{-1}H) = \operatorname{tr}(A^{-1}H)$. For matrices with one entry, $A = (a)$ and $H = (h)$, this is $\frac ha$.
 2. $\operatorname{tr}(A^j \cdot HA^{m - 1 - j}) = \operatorname{tr}(HA^{m - 1 - j} \cdot A^j) = \operatorname{tr}(HA^{m - 1}) = \operatorname{tr}(A^{m - 1}H)$ for each $j$. There are $m$ terms. For $m = 2$ we have $DP(A)H = AH + HA$, and this is $2AH$ only if $A$ and $H$ commute.
-3. Matrices do not commute, but under the trace a product of two may be turned round. So after taking the trace the rules for numbers return: $\frac1x$ for the logarithm, and $m\,x^{m - 1}$ for the power.
+3. Matrices do not commute in general, but under the trace a product of two may be turned round. So in part 2 the rule for numbers returns after taking the trace: $m\,x^{m - 1}$. In part 1 nothing had to be turned round. There the trace comes from the derivative of the determinant, and $A^{-1}$ stands in the place of $\frac1x$.
 :::

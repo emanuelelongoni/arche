@@ -114,10 +114,90 @@ A chance is a share of one unit of weight that lies on the possible outcomes. Sy
 
 ### What does it mean that two events know nothing of each other?
 
-1. **What does new information do to a chance?** 3 atoms.
-   - *Needs, traced:* [What is the Gamma function?](analysis.md#continuation) · [May one integrate in either order?](analysis.md#limit-integral)
-2. **Why may expectations always be added?** 4 atoms.
-3. **When may a gambler stop?** *(tangent)* 2 atoms.
+Lay the unit of weight on a rectangle, with a column for each result of the first observation and a row for each result of the second. News about the first observation cuts out columns and enlarges what is left to one unit again. The two observations know nothing of each other if every column that carries weight is divided in the same proportions. Then the weight of a pair is the product of the weights of its two parts. This is a property of the weights, and not of causes. It holds for some pairs that come from one and the same throw. For more than two observations it has to be asked of all of them together.
+
+*What belongs here.* A reading belongs if it asks what one observation says about another, or what may be calculated when it says nothing. What a single variable knows belongs to chances and their weights. What happens to averages of more and more independent variables belongs to averages that settle, and games without a last round belong to fair games.
+
+1. **What does new information do to a chance?** 2 atoms.
+   - *Answer:* It removes the outcomes that would not have produced this news, and enlarges the weights of all others by the same factor. If it was partly chance which news one would hear, this chance belongs to the outcomes too. So two pieces of news can say the same about the world and still change chances differently, because they come about in different ways.
+   - *Opening:* A prize lies behind one of three doors, each with the same chance. You choose door 1. The host opens door 3, which is empty, and lets you change to door 2. Yesterday's host knew where the prize was and always opened an empty one of the two other doors, tossing a coin if both were empty. Today's host tossed a coin between the two other doors, wherever the prize was. The door that was opened happened to be empty. You see the same empty room on both days. Is the chance that the prize is behind your door the same on both days?
+   - *Afterwards the reader can* list the outcomes behind a piece of news, including the choices of the person who tells it, and calculate the new chances
+   - *Afterwards the reader can* calculate the chance of a cause from the chances of its effects
+   - *Afterwards the reader can* find out why a comparison turns round when groups are put together, and say which question each of the two tables answers
+   - *Needs* [When are cases equally likely?](#chance-means): Outcomes, their weights, and events.
+   - *Needs* [Whose average is it?](#chance-means): The expectation. The average over all children is an average of the averages in the buses, weighted by the numbers of children. Averages over cases are put together in the same way here.
+   - *Leads to* [What should one believe after seeing the data?](#statistics): There the causes are the possible laws of a sample, and the sample is the news. The formula is the same. If the possible laws form a continuous family, an integral takes the place of the sum over the causes.
+   - *Leads to* [When does one observation say nothing about another?](#independence): News can leave a chance as it was. When does this happen for every question that one can ask about a second observation?
+   - *For the writer:* The host leads the page. The wrong turn is to take "door 3 is empty" as the news on both days. This gives $\frac12$ for each door on both days. It breaks when the reader lists the outcomes as pairs, the place of the prize and the door that is opened. The news is "the host opened door 3, and it was empty". The first host opens door 3 with the chance $\frac12$ if the prize is behind door 1, and with the chance $1$ if it is behind door 2, so door 2 gets $\frac23$. For the second host both chances are $\frac12$, and the doors 1 and 2 stay equal. Work this out with x.prob.finite.three-doors after the theorem, and not before. The proof that teaches most is part (a) of prob.independence.conditioning.proof: the formula for conditional chances is not a convention, it is the only way to keep the proportions among the outcomes that are left. Of the definition only conditional chances and expectations belong here, and independence waits for the next page. The picture is a rectangle with a column for each place of the prize and a row for each door that is opened. The news keeps the cells of the row "door 3" in which that door is empty, and enlarges them to weight one together. For yesterday's host the third cell of this row has the weight zero. For today's host it has weight, and it is cut out. In the table of the two treatments use the weighted mean of part (b) and ask who chose the weights. Do not say that the total table is always the wrong one. Close with x.prob.independence.two-children, where three ways of learning about a girl give $\frac12$, $\frac13$ and $\frac12$.
+2. **When does one observation say nothing about another?** 2 atoms.
+   - *Answer:* When all columns of the rectangle that carry weight are divided in the same proportions. This is the same as saying that the weight of each pair is the product of two weights, and also that the average of a product is the product of the averages, for all bounded functions of the two observations. It does not mean that they have no common cause, and events that exclude each other are the opposite of independent, unless one of them has the chance zero.
+   - *Opening:* A red and a white die, both fair, are thrown independently of each other. A friend looks at both and tells you that the sum is $6$. Now you know something about the red die, since it does not show $6$. Next time the friend says that the sum is $7$. Which numbers of the red die have become more likely now, and which less?
+   - *Afterwards the reader can* decide from a table of weights whether two observations are independent, with each of the four tests
+   - *Afterwards the reader can* find independent events that come from the same throw, and dependent ones that have nothing to do with each other at first sight
+   - *Afterwards the reader can* explain why events that exclude each other are independent only if one of them has the chance zero
+   - *Afterwards the reader can* decide for two subgroups of a finite group whether membership in one says something about membership in the other
+   - *Needs* [What does new information do to a chance?](#independence): Conditional chances, as a column that is cut out and enlarged.
+   - *Needs* [What does a random variable forget?](#chance-means): The law of a variable, and why two laws do not determine the law of the pair.
+   - *Helped by* [Why can a number not be factored in two ways?](numbers.md#division): A prime that divides a product divides one of the factors. The closing problem uses this, and the page recalls it.
+   - *Helped by* [How large is a product of two subgroups?](groups.md#fibres): How many products $hk$ there are, for readers who know groups. The page recalls the formula in the margin where it uses it.
+   - *Leads to* [Why is the row rank the column rank?](linear.md#rank): If the two observations have finitely many values, their weights form a matrix, and the observations are independent exactly if this matrix has rank one. This is a theorem, since condition (c) says that all minors with two rows vanish.
+   - *Leads to* [How large is a product of two subgroups?](groups.md#fibres): For two subgroups $H$ and $K$ of a finite group, independence means that every element is a product $hk$. So a question about chances is a question about the size of $HK$.
+   - *Leads to* [What is a variety?](geometry.md#varieties-dict): The equations $W(s,t)W(s',t')=W(s,t')W(s',t)$ also describe the pairs of points of two projective spaces inside a larger one, by a theorem of Segre. The independent laws on a finite rectangle are the points of this variety over the complex numbers whose coordinates can be chosen real and not negative.
+   - *For the writer:* The wrong turn is that the red die helped to make the sum, so the sum must know something of it. It is right for the sum $6$ and breaks for the sum $7$, where each number on the red die is completed by exactly one number on the white one. The reader finds the reason by asking what happens if a die is loaded: it is enough that the white one is fair. The proof that teaches most is (c) to (a) in prob.independence.product.proof, one sum over a rectangle. The four conditions belong to four habits: weights, columns, corners of a small rectangle, averages. The picture is the rectangle itself, once with columns divided alike, so that horizontal lines go through, and once with steps. For false-disjoint draw two events that exclude each other in the rectangle and ask where the second one is in the columns of the first. The subgroups are the second example and not a new idea. Say in the margin what a subgroup is, and that readers without groups can take the numbers $0,\ldots,n-1$ with addition modulo $n$ and the multiples of two divisors $a$ and $b$ of $n$. They are independent exactly if $a$ and $b$ have no common divisor except $1$. Close with x.prob.independence.prime-many. On a fair die with a prime number of sides, two events are independent only if one of them is impossible or certain. Of the subgroups prove part (a) on the page. For part (b) work out the multiples of $a$ and $b$ and quote the general case, which needs a rule about indices of subgroups.
+3. **Why may expectations always be added?** 4 atoms.
+   - *Answer:* Because a sum is taken outcome by outcome. Each variable is averaged for itself, and nobody asks how the two are laid on the rectangle together. Among functions of two variables with finitely many values this holds only for those of the form $a(x)+b(y)$. For a product one needs to know more, and independence is enough.
+   - *Opening:* Ten guests leave their hats at the door, and at the end the hats are handed out at random, all orders being equally likely. Some may get their own. Now let there be ten million guests. How many of them get their own hat on average?
+   - *Afterwards the reader can* find an expected number by counting with variables that are $0$ or $1$, also if these depend on each other
+   - *Afterwards the reader can* decide whether an average can be calculated from the laws of the single variables alone, and give two joint laws that show that it cannot
+   - *Afterwards the reader can* calculate the variance of a sum from the single variances, and say which independence is enough for this
+   - *Needs* [Whose average is it?](#chance-means): The expectation on finitely many outcomes, as a sum over the outcomes.
+   - *Needs* [When does one observation say nothing about another?](#independence): Independence, and why the average of a product is then the product of the averages.
+   - *Helped by* [Can infinitely many fair bets make an unfair game?](#chance-means): The mean of a waiting time as a sum of chances, for collecting pictures. The page recalls it in a line.
+   - *Leads to* [How many cycles has a permutation on average?](groups.md#cycles): The number of cycles is also a sum over the points, each counted by one divided by the length of its cycle. Its average is $1+\frac12+\cdots+\frac1n$, as for the records in the closing problem.
+   - *Leads to* [How do you count orbits when the stabilisers differ?](groups.md#orbit-counting): Let a finite group act on a finite set, and draw one of its elements uniformly. The average number of points that it fixes is the number of orbits. This theorem explains the hats, because the permutations of the guests have one orbit.
+   - *Leads to* [What does an average guarantee?](combinatorics.md#chance-exists): If the average of a number is $m$, then some outcome gives at least $m$. So an average that was calculated by adding proves that an object exists, without showing it.
+   - *For the writer:* The wrong turn is that the chances $\frac1n$ may not be added, because the hats know of each other: if all guests but one have their own hat, the last one has it too. The observation is true. It breaks as an objection when the reader writes the table for three guests, with a row for each of the six orders and a column for each guest, and adds it once by rows and once by columns. This table is the picture, and the reader has met counting in two ways before. The proof that teaches most is the one of prob.independence.only-sums, where moving a little weight round the four corners of a small rectangle leaves both laws as they were. It says why the rule for sums is a rule for nothing else. The product of two variables is the first example that needs more. The variance of the number of right hats is $1$ too for $n\ge2$, although the hats are not independent; do it by the pairs. The coupons may be folded. Their proof adds up, for each number of kinds, how long one has this number on average. It is the same idea in time: a long wait is a sum of waits, and each is averaged for itself. Close with x.prob.independence.records. Records are independent and neighbouring peaks are not, and the averages do not care.
+4. **Is it enough to look at pairs?** 2 atoms.
+   - *Answer:* For variances it is, and for most other questions it is not. Two tosses of a fair coin and the question whether they agree are independent in pairs, but any two of them determine the third. Full independence of $n$ variables, none of which takes one value with the chance one, needs at least $2^n$ outcomes. Independence in pairs needs at least $n+1$, and this many are enough whenever $n+1$ is a power of two.
+   - *Opening:* Toss two fair coins. A lamp lights if they show the same side. The first coin tells you nothing about the lamp, and neither does the second. What do both together tell you? Now toss ten fair coins. How many questions with the answers yes and no can you ask about them, each with the chance one half for yes, so that no answer says anything about any other single answer? More than ten?
+   - *Afterwards the reader can* build many variables that are independent in pairs from a few tosses
+   - *Afterwards the reader can* show that a family is not independent although all its pairs are
+   - *Afterwards the reader can* prove independence step by step, by adding one variable at a time
+   - *Afterwards the reader can* recognise arguments that use pairs only, and those that need all variables together
+   - *Needs* [When does one observation say nothing about another?](#independence): The four tests for two variables.
+   - *Needs* [Why may expectations always be added?](#independence): The average of a product of independent variables, and the variance of a sum.
+   - *Helped by* [How is one basis exchanged for another?](linear.md#dimension): In a space spanned by $m$ vectors no more than $m$ are linearly independent. The page recalls this for lists of $m$ numbers, and says that the word independent has another meaning there.
+   - *Leads to* [What does an average guarantee?](combinatorics.md#chance-exists): To cut a graph with $n$ points so that at least half of its edges are cut, it is enough that each point takes either side with the chance one half, and that the sides are independent in pairs. So by the construction here one has to try at most $2n$ ways to cut, and one of them is good enough. This is a proof that turns chance into a list.
+   - *Leads to* [What does a variance promise?](#averages-settle): The variance of an average of $n$ variables with the same variance is divided by $n$, already if they are independent in pairs. What does this promise about the average itself?
+   - *For the writer:* The wrong turn is "no two of them say anything about each other, so none of them says anything". It breaks at the lamp of the opening. For ten coins the answer is $1023$, one question for each nonempty set of coins: is the number of heads in this set odd? For the independence of two such questions the page needs only one sentence. Turn over a coin that belongs to one of the two sets and not to the other. This pairs the outcomes, changes one answer and leaves the other alone. So many questions can be asked although ten tosses contain little, because pairs do not see it. The $1024$ outcomes are just enough for (b) and far too few for (a), which would need $2^{1023}$. The proof that teaches most is part (b) in prob.independence.room.proof, where variables that are independent in pairs become vectors at right angles after the mean is subtracted from each, and the constant one is at right angles to them too. Say what the inner product is, the average of the product, and recall in the margin why vectors at right angles, none of which has the length zero, are linearly independent. The picture is a cube for three variables. All its eight corners carry weight if the three are independent, and four corners, no two of them joined by an edge, are enough for the pairs. Beside it put the table with four rows and four columns of signs, for the constant and the three parities of two tosses, and let the reader check that its rows are at right angles. The test in prob.independence.blocks is shown as the safe way to full independence, one variable at a time. Its example is the parity of the first coin, of the first two, of the first three, and so on. Each contains a new coin, so all of them together are independent, in contrast to all $1023$. Fold the proof of its part (a). Part (b) is shown here, since the closing problem and the last page use it. For sorting arguments ask of each of three results whether pairs are enough: the variance of a sum, the chance that all variables are zero, the number of outcomes that are needed. Keep the letters $k$ for tosses, $n$ for variables and $m$ for outcomes, and rename those of the closing problem. Close with x.prob.independence.shared-birthdays, where all pairs are independent, three of them are not, and the average is $0.69$. For the bound in its last part it is enough that a count is at least $1$ wherever it is not zero.
+5. **Can all primes ignore each other?** 2 atoms.
+   - *Answer:* Yes, for a draw in which small numbers are more likely. Give $n$ a weight proportional to $n^{-s}$, with some $s>1$. Then the exponents of the different primes in $n$ are independent, and $p$ divides $n$ with the chance $p^{-s}$. That every number is a product of primes in exactly one way becomes a formula for the constant that makes the weights add up to one, which is Euler's product.
+   - *Opening:* Draw one of the numbers from $1$ to $30$, all equally likely. Whether it is divisible by $2$, by $3$ and by $5$ are three independent events. But from $1$ to $4$ the events for $2$ and $3$ are not independent, since each of them can happen, but not both. Now let the numbers have different chances. Is there a draw from all positive whole numbers, in which every number can come up, and in which divisibility by one prime never says anything about the others?
+   - *Afterwards the reader can* test independence of divisibility for the numbers from $1$ to $N$
+   - *Afterwards the reader can* calculate the chance of an event about divisors for the weights $n^{-s}$ by multiplying over primes
+   - *Afterwards the reader can* translate a statement about the zeta function for $s>1$ into one about a random number, and back
+   - *Needs* [Can one draw a whole number, all with the same chance?](#chance-means): Weights on all positive whole numbers, and why they cannot be equal.
+   - *Needs* [Is it enough to look at pairs?](#independence): Independence of many variables together. Infinitely many variables are independent if any finitely many of them are.
+   - *Needs* [Why can a number not be factored in two ways?](numbers.md#division): Each number is given by the exponents of its primes, and in only one way. Whether $d$ divides $n$ is seen from them.
+   - *Needs* [How can one see whether an infinite sum has a value?](analysis.md#series): The sum of $n^{-s}$ is finite for $s>1$ and infinite for $s=1$, and the sum of a geometric series. The page recalls both in a line.
+   - *Needs* [May one add infinitely many numbers in any order?](analysis.md#exchange): A limit may be taken term by term if all terms stay below the terms of one finite sum. The closing problem uses this for $s\to1$.
+   - *Helped by* [What can one still do when only remainders are kept?](numbers.md#division): For coprime $a$ and $b$, a number from $1$ to $ab$ is known from its remainders for $a$ and $b$, and each pair of remainders occurs once. So for a uniform draw the two remainders are independent.
+   - *Leads to* [What does the zeta function know?](numbers.md#pnt): The function given by this series is studied there for complex $s$, also beyond the region where the series converges. Its behaviour near $s=1$ and on the line with real part $1$ leads to the prime number theorem. For such $s$ the terms are no longer weights, so the picture of a random number stops here.
+   - *Leads to* [Which events of the far future are certain?](#averages-settle): Here infinitely many events are independent. Which statements about all of them at once have a chance strictly between zero and one?
+   - *For the writer:* The wrong turn is to want the chance $\frac1p$ for each prime $p$, as from $1$ to $N$ for every multiple $N$ of $p$. It breaks at the number $1$, by part (b) of prob.independence.prime-chances: the chance that none of the primes up to $x$ divides the number is the product of the numbers $1-\frac1p$, and this tends to zero. The same calculation shows that there are infinitely many primes, since a product of finitely many of these numbers is not zero, and the page needs this fact. The proof that teaches most is part (b) of prob.independence.zeta.proof, which uses (a): news that $d$ divides $n$ leaves for $\frac nd$ the law that $n$ had. The picture is the rectangle once more, with the powers of $2$ along one side and the odd numbers along the other. Each positive whole number has exactly one place in it, and all columns are divided alike. These weights are not the only ones that work. By prob.independence.prime-chances any chances $c_p$ with $0\le c_p<1$ and a finite sum can be had, and no others below one. The draw constructed there gives every number a positive weight exactly if all $c_p$ are positive. For $c_p=p^{-s}$ with $s>1$ it is the draw with weights proportional to $n^{-s}$. Other draws can have the same $c_p$, since these do not fix the laws of the exponents. Of the refuted claim show the numbers from $1$ to $4$, and let the reader test $1$ to $8$, where the two events are independent although $6$ does not divide $8$. That no $N\ge3$ works for all primes up to $N$ rests on a theorem of Bertrand and Chebyshev, which is quoted in the margin. Write $X$ for the number that is drawn and $n$ for its values. Draw the picture for $s=\frac32$, where the columns have about the weights $0.65$, $0.23$ and $0.08$, and put the rest into one strip. State that $s$ is real here. Close with x.prob.independence.coprime. It gives $\frac6{\pi^2}$ as a limit, and says carefully of what. The value $\zeta(2)=\frac{\pi^2}6$ is given there and not proved.
+6. **When may a gambler stop?** *(tangent)* 3 atoms.
+   - *Answer:* At any time, if the decision uses only what has happened so far. With a last round fixed in advance, and with rounds that all have the same mean and do not depend on the past, the average total is this mean times the average number of rounds. So a choice of when to stop changes how long one plays, and never what a round is worth on average.
+   - *Opening:* A gambler who leaves after the first win hopes to end ahead. Here is the same trick with children. In a country each child is a girl or a boy with the same chance, whatever came before. Each couple has children until the first girl, but at most ten. So no family has more than one girl, and some have nine boys. Are there more boys than girls on average?
+   - *Afterwards the reader can* decide whether a rule for stopping uses the future
+   - *Afterwards the reader can* calculate the average total of a game that is stopped at random, and the chance of reaching a goal before losing everything
+   - *Afterwards the reader can* explain why the average share in a family differs from the share in the country
+   - *Needs* [Why may expectations always be added?](#independence): A sum over the rounds, with a variable that says whether the round is played.
+   - *Needs* [Is it enough to look at pairs?](#independence): What is decided by the first rounds is independent of the next one, if the rounds are independent.
+   - *Needs* [Whose average is it?](#chance-means): An average over families and an average over children use different weights.
+   - *Helped by* [Can infinitely many fair bets make an unfair game?](#chance-means): The player who doubles the stake and has no last round. The page recalls the result in a line.
+   - *Leads to* [What is a martingale?](#fair-games): The rounds may depend on the past, as long as each is fair, given the past. This is a martingale, and the same proof works. What is left when there is no last round?
+   - *Leads to* [What does it look like backwards?](#chains): In a fair game the chance of reaching the goal $N$ from $a$ coins, for $0<a<N$, is the mean of the chances from $a-1$ and from $a+1$. A function with this property is called harmonic, and its values at the two ends determine it. On a network of wires the voltage has the same property at each point that is not joined to the battery, with a weighted mean.
+   - *For the writer:* The wrong turn is that the families with nine boys and one girl must tip the balance. It breaks when the reader counts by rounds in place of families: in the row of all first children there are as many girls as boys on average, and also in the row of all second children, and so on. This is the whole proof, and the picture is the table with a row for each round and a column for each family, in which a family leaves the table when it stops. Then the reader finds what was used: whether round $t$ is played is decided before round $t$. Of prob.finite.martingale take only the stopping time first, and name the martingale at the end, when the proof has been seen to need less than independence. The ruin takes three lines for a fair game. Stop after $n$ rounds at the latest. By the theorem of the page with $\mu=0$ the average fortune stays $a$. The chance that the game lasts longer than $n$ rounds tends to zero, by part (a) of prob.finite.ruin, and the fortune never exceeds $N$. So in the limit $N$ times the chance of reaching $N$ is $a$. Quote part (a) and the unfair case. State prob.finite.optional-stopping after this as the general theorem, and fold its proof, which is the same sum over rounds. The page says plainly that the share of boys in a family is less than a third on average, and why this is no contradiction. The numbers of the model are not data about real families. Close with x.prob.independence.before-the-six, where one rule stops with the six and another just before it.
 
 <a id="averages-settle"></a>
 
@@ -173,7 +253,7 @@ Chance in time.
 2. **What does it look like backwards?** 4 atoms.
    - *Needs, traced:* [What is a chain?](#chains) · [Why has a real symmetric matrix an orthonormal basis of eigenvectors?](linear.md#spectral)
 3. **How long does it take?** 7 atoms.
-   - *Needs, traced:* [What does it look like backwards?](#chains) · [Why may expectations always be added?](#independence)
+   - *Needs, traced:* [What does it look like backwards?](#chains)
 4. **How can one sample from what one cannot count?** 6 atoms.
    - *Needs, traced:* [How long does it take?](#chains) · [What does it look like backwards?](#chains)
 
@@ -232,17 +312,18 @@ Order from large numbers.
 ### Why is a function of many chances almost constant?
 
 1. **How are single changes bounded?** 4 atoms.
-   - *Needs, traced:* [What is a martingale?](#fair-games) · [Why may expectations always be added?](#independence) · [May one integrate in either order?](analysis.md#limit-integral)
+   - *Needs, traced:* [What does a variance promise?](#averages-settle) · [What is a martingale?](#fair-games) · [Why may expectations always be added?](#independence) · [May one integrate in either order?](analysis.md#limit-integral)
 2. **What is special about the Gaussian case?** 6 atoms.
    - *Needs, traced:* [What are the three theorems?](analysis.md#limit-integral)
 3. **What does a large random matrix look like?** 3 atoms.
-   - *Needs, traced:* [How are single changes bounded?](#concentration) · [When must a sequence of functions have a convergent subsequence?](topology.md#function-spaces) · [Why may expectations always be added?](#independence) · [How close is almost everywhere to everywhere?](analysis.md#limit-integral) · [Why do brackets, trees and polygons have the same numbers?](combinatorics.md#series-memory)
+   - *Needs, traced:* [What does a variance promise?](#averages-settle) · [How are single changes bounded?](#concentration) · [When must a sequence of functions have a convergent subsequence?](topology.md#function-spaces) · [How close is almost everywhere to everywhere?](analysis.md#limit-integral) · [Why do brackets, trees and polygons have the same numbers?](combinatorics.md#series-memory)
 
 <a id="thresholds"></a>
 
 ### When does a small local chance change the whole?
 
 1. **When does a random graph hold together?** 5 atoms.
+   - *Needs, traced:* [What does a variance promise?](#averages-settle)
 2. **When does water get through?** 6 atoms.
 3. **How is the critical point found?** 3 atoms.
    - *Needs, traced:* [When must it converge?](#fair-games) · [What is length for a complicated set?](analysis.md#measure)
@@ -279,7 +360,7 @@ What data can say.
 
 1. **What limits a code?** 6 atoms.
 2. **What does Shannon promise?** 3 atoms.
-   - *Needs, traced:* [How is uncertainty measured?](#entropy) · [Why may expectations always be added?](#independence) · [What limits a code?](#noisy)
+   - *Needs, traced:* [What does a variance promise?](#averages-settle) · [How is uncertainty measured?](#entropy) · [What limits a code?](#noisy)
 3. **When is a secret perfect?** *(tangent)* 1 atoms.
 
 <a id="statistics"></a>
@@ -291,7 +372,7 @@ What data can say.
 2. **When does evidence count against a hypothesis?** 4 atoms.
    - *Needs, traced:* [Why does the average of coins converge?](#averages-settle) · [What are the three theorems?](analysis.md#limit-integral) · [What is length for a complicated set?](analysis.md#measure)
 3. **What should one believe after seeing the data?** 3 atoms.
-   - *Needs, traced:* [What is the Gamma function?](analysis.md#continuation) · [Why may expectations always be added?](#independence) · [May one integrate in either order?](analysis.md#limit-integral) · [What are the three theorems?](analysis.md#limit-integral) · [When does evidence count against a hypothesis?](#statistics)
+   - *Needs, traced:* [What does a variance promise?](#averages-settle) · [What is the Gamma function?](analysis.md#continuation) · [May one integrate in either order?](analysis.md#limit-integral) · [What are the three theorems?](analysis.md#limit-integral) · [When does evidence count against a hypothesis?](#statistics)
 4. **Can three unrelated guesses help each other?** *(tangent)* 2 atoms.
    - *Needs, traced:* [May one integrate in either order?](analysis.md#limit-integral)
 
@@ -300,7 +381,7 @@ What data can say.
 ### When does an example teach a rule?
 
 1. **What does a class of finite dimension allow?** 6 atoms.
-   - *Needs, traced:* [Why may expectations always be added?](#independence) · [May one integrate in either order?](analysis.md#limit-integral)
+   - *Needs, traced:* [What does a variance promise?](#averages-settle) · [May one integrate in either order?](analysis.md#limit-integral)
 2. **How are weak rules made strong?** 4 atoms.
    - *Needs, traced:* [How are single changes bounded?](#concentration) · [What does the sign of a slope say?](analysis.md#derivative-first) · [Why may expectations always be added?](#independence) · [How is a product of sums bounded?](analysis.md#inequalities-ana) · [May one integrate in either order?](analysis.md#limit-integral) · [What is $e$?](analysis.md#series)
 
@@ -311,3 +392,54 @@ What data can say.
 1. **When is the sparse solution the only one?** 5 atoms.
 2. **Why do random measurements work?** 4 atoms.
    - *Needs, traced:* [What does a large random matrix look like?](#concentration) · [What is special about the Gaussian case?](#concentration) · [How is a product of sums bounded?](analysis.md#inequalities-ana) · [When is the sparse solution the only one?](#sparse) · [Why has a real symmetric matrix an orthonormal basis of eigenvectors?](linear.md#spectral)
+
+## Models drawn from data
+
+A line, a chance, a price and a noisy motion, each with the question how far it can be trusted.
+
+<a id="straight-line"></a>
+
+### How sure is a line through a cloud of points?
+
+1. **Why squares?** 1 atoms.
+   - *Needs, traced:* [What is the adjoint of an operator?](linear.md#spectral)
+   - *Missing, statement:* The theorem of Gauss and Markov: among the linear unbiased estimators, least squares has the least variance if the errors are uncorrelated with mean zero and equal variance. It says what the method of least squares is best at.
+2. **How does one measure the noise with the same data?** 1 atoms.
+   - *Needs, traced:* [What is the square root of a positive operator?](linear.md#spectral)
+   - *Missing, statement:* For independent normal errors, the fitted values and the residual sum of squares are independent, and the latter divided by the variance has a chi-squared law. The theorem behind Student's t and Fisher's F.
+3. **Which terms of the model are needed?** 0 atoms.
+   - *Missing, statement:* Under the smaller of two nested normal linear models the quotient of mean squares has an F law. Analysis of variance as the theorem of Pythagoras.
+
+<a id="chance-as-answer"></a>
+
+### What if the answer is a chance and not a number?
+
+1. **What have the common laws in common?** 2 atoms.
+   - *Needs, traced:* [When does evidence count against a hypothesis?](#statistics)
+   - *Missing, statement:* In a regular exponential family the derivatives of the logarithm of the normalising sum are the mean and the variance of the statistic, and the equation of maximum likelihood says that the observed mean equals the expected one. Exponential families unite the binomial, Poisson and normal laws.
+2. **How can a line predict a chance?** 1 atoms.
+   - *Missing, statement:* The logarithm of the likelihood of logistic regression is concave, and it has a maximum exactly if no linear predictor puts all the answers weakly on the right side and one of them strictly. It says when the most used model of all has an answer.
+
+<a id="fair-price"></a>
+
+### What is a promise worth today?
+
+1. **What does it force that nobody wins for nothing?** 1 atoms.
+   - *Needs, traced:* [What certifies that there is none?](linear.md#inequalities)
+   - *Missing, statement:* In a one-period market with finitely many states there is no arbitrage exactly if there is a law with positive weights under which discounted prices are fair. The separation of convex sets, read as a statement about prices.
+2. **Why does the growth of the share not matter?** 1 atoms.
+   - *Needs, traced:* [Does such a motion exist?](#brownian)
+   - *Missing, statement:* The price of a European call in the model of Black and Scholes, as the expectation under the fair law and as the solution of a heat equation. It needs the change of measure and shows what it is for.
+
+<a id="driven-by-noise"></a>
+
+### What does a law of motion mean if noise pushes at every moment?
+
+1. **How can one add up along a path without a slope?** 3 atoms.
+   - *Needs, traced:* [What is a martingale?](#fair-games) · [How close is almost everywhere to everywhere?](analysis.md#limit-integral) · [May one integrate in either order?](analysis.md#limit-integral) · [What are the three theorems?](analysis.md#limit-integral)
+2. **Does the noise fix the path?** 1 atoms.
+   - *Needs, traced:* [What is a martingale?](#fair-games) · [May one integrate in either order?](analysis.md#limit-integral) · [What are the three theorems?](analysis.md#limit-integral)
+   - *Missing, statement:* A stochastic differential equation with Lipschitz coefficients of at most linear growth has one strong solution, up to events of probability zero. The contraction theorem on a space of processes.
+3. **Why is a solution of an equation an average over paths?** 1 atoms.
+   - *Needs, traced:* [What happens when it starts again?](#brownian) · [What does the boundary know about the inside?](analysis.md#heat-wave) · [May one integrate in either order?](analysis.md#limit-integral) · [What are the three theorems?](analysis.md#limit-integral) · [What does the last zero know?](#walks)
+   - *Missing, statement:* The formula of Feynman and Kac for the heat equation with a bounded continuous potential. It lets chance solve equations and equations find chances.

@@ -388,3 +388,11 @@ def two_books(x, y, crossed):
 write("books", 116, [T(x, y, it(b), size=11) for y in (18, 48, 74, 104) for x, b in ((27, "A"),)], [T(71, y, it("B"), size=11) for y in (18, 48, 74, 104)], two_books(38, 14, False), two_books(38, 70, True), loop(76, 29, 0, 24, "x"), loop(76, 85, 0, 24, "x"),
       [[box(x, y, 24, 20, "h", 2), T(x + 12, y + 15, it(s), size=13)] for y, row in ((18, "AB"), (76, "BA")) for x, s in zip((178, 202), row)],
       bow((190, 38), (190, 76), 12, 5, "x"), bow((214, 76), (214, 38), 12, 5, "x"))
+
+# ------------------------------------------------ When are two categories the same?
+reading("dev.cat.adjunction.equivalence.what-a-computer-misses")
+
+ISLE = [(24, 30), (74, 30), (24, 80), (74, 80)]
+write("islands", 118, box(8, 12, 82, 36, "h", 18), box(8, 62, 82, 36, "h", 18), [dot("a" if x < 50 else "c", x, y) for x, y in ISLE],
+      bow(ISLE[0], ISLE[1], 7, 9), bow(ISLE[1], ISLE[0], 7, 9), bow(ISLE[2], ISLE[3], 7, 9), bow(ISLE[3], ISLE[2], 7, 9), arrow((49, 46), (49, 64), 1, "x"),
+      T(140, 60, "≃"), dot("a", 200, 30), dot("a", 200, 80), arrow((200, 30), (200, 80), 9, "x"))

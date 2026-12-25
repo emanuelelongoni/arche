@@ -1,0 +1,169 @@
+owner: dev.cat.adjunction.equivalence.what-a-computer-misses
+piles:
+- name: test
+  title: Which of them are equivalences?
+  show: 1
+  place: after "whatever one chooses, one gets an equivalence"
+  note: '*Go through the three properties.* Two of them are about the arrows between two fixed objects. The third asks if
+    every object on the other side is isomorphic to one that is reached.'
+  items:
+  - id: dev.cat.adjunction.equivalence.what-a-computer-misses/three-properties
+    marks: {purpose: equivalence-test, capability: apply, about: [cat.adjunction.equivalence], needs: [], world: categories,
+      load: 3, belief: An equivalence has to match the objects one to one.}
+    form: choice
+    many: true
+    question: A functor is an equivalence exactly if it matches the arrows $A \to A'$ one to one with the arrows $F(A) \to
+      F(A')$, for all $A$ and $A'$, and if every object of the second category is isomorphic to some $F(A)$. Which functors
+      are equivalences?
+    options:
+    - The inclusion of the commutative groups in all groups, with all homomorphisms
+    - The inclusion of the sets $\emptyset, \{1\}, \{1, 2\}, \dots$ in all finite sets, with all maps
+    - From the integers $\ne 0$ to the integers $\ge 1$, both with one arrow $a \to b$ if $a$ divides $b$ and none otherwise,
+      by $a \mapsto |a|$
+    - The inclusion of the finite sets with bijections in the finite sets with all maps
+    - From the ordered set $0 < 1$, with one arrow $a \to b$ if $a \le b$ and none otherwise, to the category with one object
+      and one arrow
+    notes:
+    - Is every object reached up to isomorphism?
+    - ''
+    - ''
+    - Does every arrow come from one?
+    - Does every arrow come from one?
+    answer:
+    - 1
+    - 2
+    explanation: Every finite set with $n$ elements is isomorphic to $\{1, \dots, n\}$, and all maps between these sets
+      are kept. For the divisors, $a$ divides $b$ exactly if $|a|$ divides $|b|$, there is at most one arrow on both sides,
+      and every $b \ge 1$ is reached, since $|b| = b$. A group that is not commutative is not isomorphic to a commutative
+      one. Between finite sets there are maps that are not bijections. And in the last case there is no arrow $1 \to 0$,
+      but there is one between the images.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/ComputerMisses.lean
+      declaration: Arche.Drills.Items.ComputerMisses.three_properties
+      scope: The whole key, with sets and groups of any size. The test of the question is proved to be the same as having
+        a functor back with natural isomorphisms. The second and the third functor pass it, the first, fourth and fifth
+        do not, and the reasons of the explanation are proved.
+- name: skeleton
+  title: How many are left?
+  show: 1
+  place: after "and many names for its one object"
+  note: '*Which objects are isomorphic?* First say what an isomorphism is in the category at hand. Then count the classes,
+    not the objects.'
+  items:
+  - id: dev.cat.adjunction.equivalence.what-a-computer-misses/one-of-each-kind
+    marks: {purpose: skeleton-count, capability: apply, about: [cat.adjunction.skeleton, cat.natural.connected-groupoid],
+      needs: [], world: categories, load: 2, belief: 'The smaller category has as many objects as the larger one, or fewer
+        arrows between two objects.'}
+    form: numbers
+    question: From each class of isomorphic objects one keeps exactly one object. How many objects are left?
+    rows:
+    - All sets with at most three elements, with all maps
+    - All groups with four elements, with all homomorphisms
+    - The integers $-3, -2, -1, 1, 2, 3$, with one arrow $a \to b$ if $a$ divides $b$ and none otherwise
+    - A category with $100$ objects and exactly one arrow from each object to each object
+    answer:
+    - 4
+    - 2
+    - 3
+    - 1
+    explanation: Two finite sets are isomorphic exactly if they have equally many elements, here $0$, $1$, $2$ or $3$. A
+      group with four elements is isomorphic to $\mathbb{Z}/4$ or to $\mathbb{Z}/2 \times \mathbb{Z}/2$, and not to both.
+      In the third line $a$ and $b$ are isomorphic if each divides the other, so if $a = b$ or $a = -b$. In the last line
+      there is an arrow from each object to each other one and back, and since there is only one arrow in each place, the
+      two undo each other.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/ComputerMisses.lean
+      declaration: Arche.Drills.Items.ComputerMisses.one_of_each_kind
+      scope: 'The four numbers, for every choice of one object from each class, and such a choice exists. The groups are
+        all groups with four elements, and the last line holds for every category of the kind described. The explanation
+        is proved too: when two objects are isomorphic, and that a group with four elements is isomorphic to exactly one
+        of Z/4 and Z/2 x Z/2.'
+- name: carried
+  title: Which sentences are carried over?
+  show: 1
+  place: after "one can do it as above"
+  note: '*Replace an object by a copy of itself.* Does the sentence stay true? Then put in a second copy of an object, and
+    ask the same.'
+  items:
+  - id: dev.cat.adjunction.equivalence.what-a-computer-misses/sentences-carried-over
+    marks: {purpose: invariant-sentences, capability: apply, about: [cat.natural.equivalence-keeps, cat.adjunction.false-isomorphic],
+      needs: [], world: categories, load: 3, belief: Whatever is true in one of two equivalent categories is true in the
+        other.}
+    form: choice
+    many: true
+    question: 'Two categories $\mathcal C$ and $\mathcal D$ are equivalent: there are functors in both directions, and both
+      ways there and back are naturally isomorphic to doing nothing. Suppose that the sentence is true in $\mathcal C$.
+      When must it be true in $\mathcal D$ too?'
+    options:
+    - Every arrow is an isomorphism
+    - There is exactly one object
+    - There is an object with exactly three arrows to itself
+    - Any two objects have a product
+    - There are two different objects that are isomorphic
+    notes:
+    - ''
+    - Can one put in a copy?
+    - ''
+    - ''
+    - Can one leave a copy out?
+    answer:
+    - 0
+    - 2
+    - 3
+    explanation: The first, the third and the fourth speak of arrows only. An equivalence matches the arrows between any
+      two objects, and every object of $\mathcal D$ is isomorphic to one that is reached. The second and the last speak
+      of the number of objects. A category with two objects and exactly one arrow from each object to each object is equivalent
+      to one with a single object and a single arrow. The last sentence is true in the first of them only, and the sentence
+      about exactly one object in the other one only.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/ComputerMisses.lean
+      declaration: Arche.Drills.Items.ComputerMisses.sentences_carried_over
+      scope: The whole key. The first, third and fourth sentence are carried over between any two equivalent categories.
+        The second and the last are refuted by the example of the explanation, with two objects and one object and exactly
+        one arrow from each object to each object.
+- name: mirror
+  title: Does it look the same in the mirror?
+  show: 1
+  place: after the proof about the sets
+  note: '*Are the two ends alike?* An equivalence with the mirror image has to exchange initial objects and terminal ones.
+    If nothing speaks against it, look for a way to turn everything round, and see what it does to the arrows.'
+  items:
+  - id: dev.cat.adjunction.equivalence.what-a-computer-misses/own-mirror-image
+    marks: {purpose: opposite-category, capability: apply, about: [cat.natural.false-opposite, cat.natural.equivalence-keeps],
+      needs: [], world: orders and groups, load: 2, belief: Every category is equivalent to its mirror image.}
+    form: choice
+    many: true
+    question: If one turns all arrows of a category round, one gets its mirror image. In an order there is one arrow $a
+      \to b$ if $a \le b$, and none otherwise. A group is a category with one object, whose arrows are its elements. Which
+      are equivalent to their mirror image?
+    options:
+    - The integers, with $\le$
+    - The numbers $0, 1, 2, \dots$, with $\le$
+    - The subsets of $\{1, 2, 3\}$, with $\subseteq$ in the place of $\le$
+    - Any group
+    - The numbers $0, 1, \dots, 9$, with $\le$
+    notes:
+    - ''
+    - Is there a least one? A greatest one?
+    - ''
+    - ''
+    - ''
+    answer:
+    - 0
+    - 2
+    - 3
+    - 4
+    explanation: By $a \mapsto -a$ the integers are turned round, by $A \mapsto \{1, 2, 3\} \setminus A$ the subsets, and
+      by $g \mapsto g^{-1}$ every group, since $(gh)^{-1} = h^{-1} g^{-1}$. For $0 < 1 < \dots < 9$ take $a \mapsto 9 -
+      a$. The numbers $0, 1, 2, \dots$ have a least one, so there is an initial object. An equivalence would carry it to
+      an initial object of the mirror image. This would be a greatest number, and there is none.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/ComputerMisses.lean
+      declaration: Arche.Drills.Items.ComputerMisses.own_mirror_image
+      scope: 'The whole key, for every group. The four equivalences are given by the maps of the explanation. For the numbers
+        0, 1, 2, ... it is proved that there is no equivalence: 0 is initial, and an initial object in the mirror would
+        be a greatest number.'

@@ -262,3 +262,45 @@ with Fig("table", 164) as f:
             f.text(X(b), Y(a), str(a * b))
     f.line(54, 10, 54, 156, "h"); f.line(24, 31, 222, 31, "h")
     f.text(30, 24, "_a_", size=13); f.text(46, 14, "_b_", size=13)
+
+
+# ------------------------------------------------- what does a choice function give?
+into("dev.set.maps.choice.hats-in-a-line")
+
+
+def hat(f, x, y, black):
+    f.path(f"M{n1(x - 8)} {n1(y)}H{n1(x + 8)}M{n1(x - 5)} {n1(y)}V{n1(y - 9)}H{n1(x + 5)}V{n1(y)}")
+    if black:
+        f.out.append(f'<rect class="a" x="{n1(x - 5)}" y="{n1(y - 9)}" width="10" height="9"/>')
+
+
+with Fig("line", 118) as f:
+    X = lambda n: 24 + 34 * n
+    hats = [1, 0, 0, 1, 1, 0]
+    for n, h in enumerate(hats):
+        hat(f, X(n), 52, h); f.dot(X(n), 64, "b", 7); f.text(X(n), 94, str(n), size=13)
+    f.text(X(6) + 4, 68, "…")
+    f.arrow(X(2), 32, X(6) + 8, 32, -22, cut=(0, 0))
+    f.text(X(4) + 4, 12, "sees", size=13)
+
+with Fig("one", 164) as f:
+    size, pick = [2, 4, 1, 3, 3], [1, 2, 0, 0, 1]
+    X, Y = lambda i: 44 + 42 * i, lambda k: 104 - 25 * k
+    assert all(0 <= p < s for p, s in zip(pick, size))
+    for i, n in enumerate(size):
+        f.box(X(i) - 12, Y(n - 1) - 12, 24, 25 * (n - 1) + 24, r=12)
+    for i, n in enumerate(size):
+        for k in range(n):
+            f.dot(X(i), Y(k), "a" if k == pick[i] else "c")
+        f.arrow(X(i), 118, X(i), 146, cut=(0, 5), head=3.6); f.dot(X(i), 150, "b")
+    f.line(28, 150, 228, 150, "h")
+
+with Fig("plan", 104) as f:
+    u, t = [1, 0, 0, 1, 1, 0, 1, 0], [0, 0, 1, 1, 1, 0, 1, 0]
+    X = lambda n: 36 + 26 * n
+    differ = [n for n in range(8) if u[n] != t[n]]; assert differ == [0, 2]
+    for n in differ:
+        f.box(X(n) - 12, 10, 24, 84, r=12)
+    for n in range(8):
+        hat(f, X(n), 40, u[n]); f.text(X(n), 82, str(t[n]))
+    f.text(8, 38, "_u_"); f.text(8, 82, "_t_"); f.text(248, 38, "…"); f.text(248, 82, "…")

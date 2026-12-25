@@ -1,0 +1,100 @@
+# The mathematics that the reading states in its own prose and that no atom holds, with its certificates (R16).
+- id: m1
+  place: '"Back to the hats": the plan'
+  claim: >-
+    Sequences are maps N -> {0,1}. The relation "u(n) != v(n) for only finitely many n" is an equivalence relation. Given a transversal T of it (a set containing
+    exactly one sequence of each class), there is a plan, that is, for every n a map g_n from sequences to {0,1} whose value depends only on the places m > n, such
+    that for every u the set of n with g_n(u) != u(n) is finite. With the axiom of choice such a T, and so such a plan, exists.
+  lean:
+    path: lean/Arche/Developments/HatsInALine/Claim1.lean
+    declaration: Arche.Developments.HatsInALine.Claim1.certificate
+    scope: 'All parts of the claim, with {0,1} as a type with the two elements 0 and 1. Also proved: for the plan from a transversal T, what person n says is t(n),
+      where t is the sequence of T in the class of u. The existence of T uses Lean''s axiom of choice; that it cannot be proved without the axiom is not covered.'
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m2
+  place: The pause "at most ten people"
+  claim: >-
+    For every plan (g_n), where g_n(u) depends only on the places m > n, and every natural number k there is a sequence u, equal to 0 from place k+1 on, for which
+    the persons 0 to k are all wrong. So no plan has at most ten wrong for every u, and no bound works.
+  lean:
+    path: lean/Arche/Developments/HatsInALine/Claim2.lean
+    declaration: Arche.Developments.HatsInALine.Claim2.certificate
+    scope: 'All parts of the claim, for every plan and every natural number k. Depending only on the places m > n means: the same value for any two sequences that
+      agree at these places.'
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m3
+  place: The pause "Why not go on?"
+  claim: >-
+    Every non-empty set {0,...,n} is finite and stays finite if n+1 is added, so {0,...,n} is finite for every n, and N is not finite.
+  lean:
+    path: lean/Arche/Developments/HatsInALine/Claim3.lean
+    declaration: Arche.Developments.HatsInALine.Claim3.certificate
+    scope: 'All parts of the claim, with {0,...,n} as the set of the natural numbers m with m <= n. Also proved: every finite set of natural numbers stays finite
+      if one adds one more number.'
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m4
+  place: The pause "Why did we put the sets side by side?"
+  claim: >-
+    There is a family of two non-empty subsets of a set covering it, such that "x and y lie in a common member" is not an equivalence relation on the union (for example
+    {1,2} and {2,3}).
+  lean:
+    path: lean/Arche/Developments/HatsInALine/Claim4.lean
+    declaration: Arche.Developments.HatsInALine.Claim4.certificate
+    scope: 'All parts of the claim, with the example {1,2} and {2,3}, where 1 and 2 lie in a common set, 2 and 3 do, and 1 and 3 do not. Also proved: on the pairs
+      (i,x) with x in A_i, having the same index is an equivalence relation, for every family of subsets of a set.'
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m5
+  place: The problem "If one may listen", first part
+  claim: >-
+    For ten people 0..9 with hats u(0..9) there is a plan with at most one person wrong: person 0 announces a value that depends only on u(1..9); person n (1 <= n
+    <= 9) says a value that depends only on the announcement, the values said by the persons 1..n-1, and u(m) for m > n; then persons 1 to 9 are all right for every
+    u.
+  lean:
+    path: lean/Arche/Developments/HatsInALine/Claim5.lean
+    declaration: Arche.Developments.HatsInALine.Claim5.certificate
+    scope: 'All parts of the claim, with the announcement of the page: person 0 says 1 exactly if the number of black hats ahead is odd. Also proved: for all hats
+      u the plan determines exactly one sequence of values said, and at most one person is wrong.'
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m6
+  place: The problem "If one may listen", second part
+  claim: >-
+    The same for all n in N, with a transversal of the relation "differ at only finitely many places": person 0 announces a value that depends only on u(m), m >=
+    1; person n >= 1 says a value that depends only on the announcement, the values said by the persons 1..n-1, and u(m) for m > n; and for every u all persons n
+    >= 1 are right.
+  lean:
+    path: lean/Arche/Developments/HatsInALine/Claim6.lean
+    declaration: Arche.Developments.HatsInALine.Claim6.certificate
+    scope: 'All parts of the claim, for every transversal, with the announcement of the page: person 0 says 1 exactly if the number of places m >= 1 with u(m) different
+      from t(m) is odd. Also proved: for all hats u the plan determines exactly one sequence of values said, at most one person is wrong, and a transversal exists,
+      by Lean''s axiom of choice.'
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer

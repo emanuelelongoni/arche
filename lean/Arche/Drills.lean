@@ -310,3 +310,5 @@ import Arche.Drills.Items.KnownInPieces
 import Arche.Drills.Items.OverTheEdge
 import Arche.Drills.Items.ThreePentagons
 import Arche.Drills.Items.TheHeadStart
+import Arche.Drills.Items.HatsInALine
+import Arche.Drills.Claims.Maps

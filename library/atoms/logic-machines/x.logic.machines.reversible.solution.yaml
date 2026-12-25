@@ -43,7 +43,7 @@ parts:
 steps:
 - id: s1
   output: No configuration occurs twice in the run from $c_0$.
-  title: No repetition ;
+  title: No repetition
 - id: s2
   output: The run from $c_0$ stops.
   title: The run stops
@@ -51,4 +51,15 @@ steps:
   - s1
 - id: s3
   output: In the house one never enters a room twice, and the walk ends in the garden or in a room with one door.
-  title: The house ;
+  title: The house
+lean:
+  path: lean/Arche/Lessons/Next/N13Machines/Reversible.lean
+  declaration: Arche.Lessons.Next.N13Machines.Reversible.reversible
+  scope: Part (a) for every finite system, by the smallest repeated time and then part (b) of the statement on bounded
+    runs. In part (b) a house assigns to each door an unordered pair of two different places, a place being a room
+    or the garden, with at most two doors at each room (two rooms may share two doors); the walk is a system on
+    pairs of the last door and the present place, which goes on exactly through another door of the present room
+    and never from the garden. It is proved, by the case distinction D or D' of the prose at the first second visit,
+    that no room is entered twice and that the walk stops in the garden or in a room whose only door is the one
+    by which one came in. Only the rooms must be finitely many. The remark that the house is an instance of (a)
+    is not formalised.

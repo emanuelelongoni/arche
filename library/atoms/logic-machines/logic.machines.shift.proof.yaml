@@ -38,7 +38,7 @@ steps:
 - id: s1
   output: If the run from $x$ stops after $t\le x$ steps, then for each $i\le t$ the run from $x+1$ is after $i$
     steps in the same line, with the same contents except that $R_1$ contains $1$ more.
-  title: The same lines ;
+  title: The same lines
 - id: s2
   output: A machine that finds out whether $x$ is even, in the way described in (b), makes more than $x$ steps.
   title: Parity
@@ -51,3 +51,10 @@ hypotheses:
 - hypothesis: The machine answers correctly for x and for x + 1
   used_in:
   - s2
+lean:
+  path: lean/Arche/Lessons/Next/N13Machines/Shift.lean
+  declaration: Arche.Lessons.Next.N13Machines.Shift.cert
+  scope: Both parts, for every program and every number of registers. Induction on the steps shows that a register
+    loses at most 1 in each step, so the run with one more unit goes through the same lines (sameLines gives this
+    for each i ≤ x); part (b) compares the answers for x and x + 1. The registers are numbered from 0. The remark
+    on numbers with thirty digits is not formalised.

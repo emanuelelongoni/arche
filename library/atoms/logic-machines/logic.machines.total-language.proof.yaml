@@ -17,7 +17,7 @@ body: |-
 
   *Remarks*
 
-  A language in which every program stops may still be useful. But a program that carries out all its programs cannot be written in it, provided that the language has composition and the addition of $1$. The list of all computable partial functions escapes by (c): in [[logic.diagonal.universal]] the function $d$ has a number $e$, and $\varphi_e(e)$ is not defined.
+  A language in which every program stops may still be useful. But a program that carries out all its programs cannot be written in it, provided that the language has composition and the addition of $1$ and may use an input twice. The list of all computable partial functions escapes by (c): in [[logic.diagonal.universal]] the function $d$ has a number $e$, and $\varphi_e(e)$ is not defined.
 source:
   path: docs/proposals/levels/units/15-computation.yaml
   original: true
@@ -37,7 +37,7 @@ parts:
 steps:
 - id: s1
   output: If $d=F_e$, then $F(e,e)$ is not defined.
-  title: A program for the changed diagonal ;
+  title: A program for the changed diagonal
 - id: s2
   output: If $F$ is total, then $d$ is total and is none of the $F_e$, and if $F$ is also computable, then $d$ is
     computable.
@@ -51,3 +51,9 @@ hypotheses:
 - hypothesis: The function F is computable
   used_in:
   - s2
+lean:
+  path: lean/Arche/Lessons/Next/N13Machines/TotalLanguage.lean
+  declaration: Arche.Lessons.Next.N13Machines.TotalLanguage.main
+  scope: Parts (a), (b), (c) for a partial function F of two natural numbers, with computable meaning partial recursive
+    in Mathlib. As in the prose, F(e,e) is first shown to be undefined if d = F_e, then d is total and new for total
+    F, and computable by composition. The remarks on programming languages are not formalised.

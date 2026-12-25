@@ -31,7 +31,13 @@ parts:
 steps:
 - id: s1
   output: A machine that doubles makes more than $x$ steps for every $x$.
-  title: Doubling ;
+  title: Doubling
 - id: s2
   output: A machine with $1000$ lines that add $1$ to $R_1$ and a last line stops with $x+1000$ after $1000$ steps.
-  title: Adding a constant ;
+  title: Adding a constant
+lean:
+  path: lean/Arche/Lessons/Next/N13Machines/Double.lean
+  declaration: Arche.Lessons.Next.N13Machines.Double.cert
+  scope: 'Both parts. (a) follows from the shift theorem as in the prose. (b) is the well-formed program with 1000
+    lines that add 1 and one register: it stops with x + 1000 after exactly 1000 steps, and the set of x with a
+    run of more than x steps is finite.'

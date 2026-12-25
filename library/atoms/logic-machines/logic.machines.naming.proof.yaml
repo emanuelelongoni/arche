@@ -13,7 +13,7 @@ body: |-
 
   *Remarks*
 
-  Nothing here depends on the fact that $\nu$ and $\mu$ name the same things. If $\nu^{-1}(A)=h^{-1}(B)$ for sets $A$ and $B$ of different things, one still decides $A$ by asking about $B$. This is called a reduction.
+  Nothing here depends on the fact that $\nu$ and $\mu$ name the same things. If $\mu$ names the elements of another set $Y$, and $\nu^{-1}(A)=h^{-1}(\mu^{-1}(B))$ for some $B\subseteq Y$ and a total computable function $h$, one still decides $A$ by asking about $B$. This is called a reduction.
 source:
   path: docs/proposals/levels/units/15-computation.yaml
   original: true
@@ -32,7 +32,7 @@ steps:
 - id: s1
   output: If $A$ is decidable for $\mu$ and $h$ is a total computable function with $\mu\circ h=\nu$, then $A$ is
     decidable for $\nu$.
-  title: Compose with the translation ;
+  title: Compose with the translation
 - id: s2
   output: With translations in both directions the sets that are decidable for $\nu$ are those that are decidable
     for $\mu$.
@@ -43,3 +43,8 @@ hypotheses:
 - hypothesis: The translation is total and computable
   used_in:
   - s1
+lean:
+  path: lean/Arche/Lessons/Next/N13Machines/Naming.lean
+  declaration: Arche.Lessons.Next.N13Machines.Naming.naming
+  scope: Parts (a) and (b) for surjective namings of any set X. Decidable means that the function with the values
+    1 and 0 is computable, and Step 1 composes it with the translation. The remark on reductions is not formalised.

@@ -34,10 +34,16 @@ steps:
 - id: s1
   output: The function $F'$ with $F'(0,n)=d(n)$ and $F'(e+1,n)=F(e,n)$ is total and computable, and it misses a
     total computable function.
-  title: One repair ;
+  title: One repair
 - id: s2
   output: The function $G$ with $G(\langle i,e\rangle,n)=F^{(i)}(e,n)$ is total and computable, where $\langle i,e\rangle$
     is the number of a pair, and it misses a total computable function.
   title: Infinitely many repairs
   after:
   - s1
+lean:
+  path: lean/Arche/Lessons/Next/N13Machines/TotalLanguage.lean
+  declaration: Arche.Lessons.Next.N13Machines.TotalLanguage.repaired
+  scope: F' and G are total and computable, their functions are exactly those asked for, and each list misses a
+    total computable function (for G it is G(n,n)+1). G is computed as in the prose, by applying the three rules
+    i times to a triple (e,n,a), where a counts the ones that were added.

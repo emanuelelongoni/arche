@@ -7,7 +7,7 @@ gist: The sum of the digits grows slowly in the cheap steps and is spent in the 
 body: |-
   *The idea*
 
-  A step is long if many digits $b-1$ stand at the end. Each of them was put there by earlier short steps. The sum of the digits keeps the account.
+  A step is long if many digits $b-1$ stand at the end. Each of them was put there by earlier steps that were shorter than this one. The sum of the digits keeps the account.
 
   *The argument*
 
@@ -35,7 +35,7 @@ parts:
 steps:
 - id: s1
   output: If $n-1$ ends with exactly $r$ digits $b-1$, then going to $n$ changes $r+1$ digits, $r=z(n)$, and $s(n)=s(n-1)+1-(b-1)r$.
-  title: One step ;
+  title: One step
 - id: s2
   output: From $0$ to $n$ the number of all changes is $n+\frac{n-s(n)}{b-1}$.
   title: All steps
@@ -49,3 +49,9 @@ hypotheses:
 - hypothesis: The counter begins at zero
   used_in:
   - s2
+lean:
+  path: lean/Arche/Lessons/Next/N13Machines/Counter.lean
+  declaration: Arche.Lessons.Next.N13Machines.Counter.cost
+  scope: Parts (a) and (b) for every base b >= 2. The number of changed digits is defined as the number of places
+    where the digits of n-1 and n differ, and proved equal to z(n)+1 from the explicit digits of both numbers; the
+    total follows by adding the equations for s, as in the prose. The remark on Legendre's formula is not formalised.

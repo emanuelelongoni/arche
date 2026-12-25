@@ -42,7 +42,7 @@ parts:
 steps:
 - id: s1
   output: Let the machine have the lines $1,\ldots,l$.
-  title: The code ;
+  title: The code
 - id: s2
   output: The list consists of the following fractions, line after line.
   title: The fractions
@@ -72,3 +72,13 @@ hypotheses:
   used_in:
   - s2
   - s3
+lean:
+  path: lean/Arche/Lessons/Next/N13Machines/Fractions.lean
+  declaration: Arche.Lessons.Next.N13Machines.Fractions.fractions
+  scope: 'For every register machine with k registers: a finite list of positive fractions, a prime p and k different
+    primes r_i, all different from p, such that for all contents x the machine halts from its first line exactly
+    if the list halts from p times the product of the r_i^x_i, and if the machine stops with y the list stops at
+    the product of the r_i^y_i. The fractions with two primes for each line, the simulation of one step by one step
+    and the last step are those of the prose; the lines are numbered from 0, fractions are pairs of positive numerator
+    and denominator, and instead of lowest terms the proof uses that each denominator contains a prime of its line
+    that is not in the numerator.'

@@ -7,7 +7,7 @@ gist: Follow the images of the configurations; each new one costs time.
 body: |-
   *The idea*
 
-  The run in $D$ passes through the images of the configurations of the run in $C$. If there are infinitely many of them, each of them later than the one before, then the run in $D$ cannot stop.
+  The run in $D$ passes through the images of the configurations of the run in $C$. If the run in $C$ never ends, these images are met one after the other, each at a later time than the one before, so the run in $D$ cannot stop.
 
   *The argument*
 
@@ -34,7 +34,7 @@ steps:
 - id: s1
   output: If $c_0,\ldots,c_t$ are the first configurations of the run from $c$, then the run from $r(c)$ reaches
     $r(c_t)$ after at least $t$ steps.
-  title: The images are visited in order ;
+  title: The images are visited in order
 - id: s2
   output: If the run from $c$ stops in $c^*$, then the run from $r(c)$ stops where the run from $r(c^*)$ stops.
   title: A run that stops
@@ -53,3 +53,9 @@ hypotheses:
 - hypothesis: Property (b)
   used_in:
   - s2
+lean:
+  path: lean/Arche/Lessons/Next/N13Machines/Simulation.lean
+  declaration: Arche.Lessons.Next.N13Machines.Simulation.simulation
+  scope: 'For arbitrary systems with (a) and (b): the run from c stops if and only if the run from r(c) stops, and
+    if the first stops in c*, then the runs from r(c) and from r(c*) stop in one and the same configuration. The
+    three steps are those of the prose, with the induction on t in Step 1.'

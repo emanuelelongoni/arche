@@ -3,7 +3,7 @@ kind: witness
 cluster: logic-machines
 status: draft
 title: Give the even numbers to the programs that stop
-gist: With a clever numbering, the hardest question becomes a question about the last digit.
+gist: With a clever numbering, an undecidable question becomes a question about the last digit.
 body: |-
   Let $K$ be the set of all $e$ for which $\varphi_e(e)$ is defined. It is not decidable by [[logic.diagonal.halting]]. Finite sets and sets with a finite complement are decidable. So $K$ and $\mathbb N\setminus K$ are both infinite. Let $X=\mathbb N$, let $\nu$ be the identity, and let $A$ be the set of the even numbers. Let $\mu$ be the bijection that sends the $i$-th element of $K$ to $2i$ and the $i$-th element of $\mathbb N\setminus K$ to $2i+1$, where one begins with $i=0$. Then $A$ is decidable for $\nu$, but $\mu^{-1}(A)=K$ is not decidable.
 
@@ -27,3 +27,10 @@ requires:
 parts:
 - id: what-is-true
   title: What is true
+lean:
+  path: lean/Arche/Lessons/Next/N13Machines/Naming.lean
+  declaration: Arche.Lessons.Next.N13Machines.Naming.witness
+  scope: K and its complement are infinite, the numbering with the values 2i and 2i+1 is bijective, the preimage
+    of the even numbers is K, and the even numbers are decidable for the identity but not for this numbering; also
+    the numbering is not computable. The undecidability of K is imported from the certificate of logic.diagonal.halting.
+    The theorem refuted in the same file states that the claim is false.

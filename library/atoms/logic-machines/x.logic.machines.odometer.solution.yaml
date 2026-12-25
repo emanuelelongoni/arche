@@ -32,7 +32,13 @@ parts:
 steps:
 - id: s1
   output: From $000000$ to $999999$ there are $1111104$ moves.
-  title: The way up ;
+  title: The way up
 - id: s2
   output: Between $2^k-1$ and $2^k$ all of the last $k+1$ digits change in each direction.
-  title: To and fro ;
+  title: To and fro
+lean:
+  path: lean/Arche/Lessons/Next/N13Machines/Counter.lean
+  declaration: Arche.Lessons.Next.N13Machines.Counter.odometer
+  scope: (a) The sum of the changed digits from 1 to 999999 is 1111104, by the formula of counter-cost; six places
+    suffice, and each changed wheel goes to its next digit. (b) For k >= 1 and even m >= 2 the walk to and fro between
+    2^k-1 and 2^k changes m(k+1) digits. The closing remark about sharing costs is not formalised.

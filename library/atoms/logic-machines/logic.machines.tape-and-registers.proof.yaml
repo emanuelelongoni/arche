@@ -41,16 +41,16 @@ parts:
 steps:
 - id: s1
   output: Part (a) holds.
-  title: Strokes on a tape ;
+  title: Strokes on a tape
 - id: s2
   output: A configuration of the machine with one tape is determined, up to the numbering of the cells, by its state
     $q$, the symbol $a$ under the head and two natural numbers $u$ and $v$, the numbers in base $b$ given by the
     cells to the left and to the right, with the last digit next to the head.
-  title: A tape as two numbers ;
+  title: A tape as two numbers
 - id: s3
   output: With one empty additional register a register machine can replace a content $u$ by $bu+c$ for a fixed
     digit $c$, and it can replace $v$ by the quotient of the division by $b$ and find out the remainder.
-  title: Multiply and divide by the base ;
+  title: Multiply and divide by the base
 - id: s4
   output: Part (b) holds.
   title: One step of the tape
@@ -68,3 +68,15 @@ hypotheses:
   used_in:
   - s2
   - s3
+lean:
+  path: lean/Arche/Lessons/Next/N13Machines/TapeAndRegisters.lean
+  declaration: Arche.Lessons.Next.N13Machines.TapeAndRegisters.cert
+  scope: Both parts, each as a simulation (each step becomes at least one step, and the run from the image of a
+    final configuration stops), for tapes with one cell for each integer of which all but finitely many are blank.
+    Part (a) takes any well-formed program with two registers and follows the walks of Step 1 over the strokes on
+    the two sides of a mark, with two extra steps at the mark to change the state; part (b) gives a well-formed
+    program with three registers, first with named lines, by the loops of Step 3, for every reading of the symbols
+    as different digits below b with b at least 2 and the blank as 0. That state, symbol and the two numbers determine
+    the tape up to a shift, and that shifted tapes go on alike (Step 2), are the separate theorems determined and
+    shift in RegistersFromTape.lean; lines are numbered from 0, and the registers of a configuration are a function
+    on all natural numbers, of which only the first two or three are used.

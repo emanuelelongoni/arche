@@ -35,9 +35,15 @@ steps:
 - id: s1
   output: If the machine stops for every $x$ after at most $T(x)$ steps with $T$ primitive recursive, then $f$ is
     primitive recursive.
-  title: No search ;
+  title: No search
 - id: s2
   output: No primitive recursive function of $(m,n)$ bounds the number of steps of a machine that computes $A$.
   title: Ackermann's function
   after:
   - s1
+lean:
+  path: lean/Arche/Lessons/Next/N13Machines/Clock.lean
+  declaration: Arche.Lessons.Next.N13Machines.Clock.cert
+  scope: Both parts. (a) reads the primitive recursive register content u at the time T(x), as in the prose. (b)
+    applies (a) to a machine for Mathlib's ack, whose defining equations are those of A, and uses Mathlib's theorem
+    that ack is not primitive recursive, the fact that the prose cites.

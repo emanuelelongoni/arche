@@ -39,7 +39,7 @@ parts:
 steps:
 - id: s1
   output: If $c_i=c_j$ with $i<j$, then the run never stops, and $c_{n+(j-i)}=c_n$ for all $n\ge i$.
-  title: A repeated configuration ;
+  title: A repeated configuration
 - id: s2
   output: If only $N$ different configurations occur in the run, then it stops after $N-1$ steps, or $c_0,\ldots,c_N$
     exist and two of them are equal.
@@ -70,3 +70,10 @@ techniques:
   span:
   - s2
   - s3
+lean:
+  path: lean/Arche/Lessons/Next/N13Machines/Runs.lean
+  declaration: Arche.Lessons.Next.N13Machines.Runs.boundedRun
+  scope: 'All three parts, by the steps of the prose: the loop from the repeated configuration and its iteration
+    for (a), distinct configurations or the pigeonhole principle on c_0,…,c_N for (b), the pigeonhole principle
+    on the (l-1)B^k pairs of a line and k contents for (c). (a) and (b) are proved for every system; in (c) the
+    lines are numbered from 0, so l is the length of the program plus 1, and the run may begin in any configuration.'

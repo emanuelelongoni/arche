@@ -33,7 +33,7 @@ parts:
 steps:
 - id: s1
   output: The list $\frac56,\frac52,\frac53$ stops at $5^{\max(a,b)}$.
-  title: The maximum ;
+  title: The maximum
 - id: s2
   output: The list $\frac16,\frac52,\frac53$ stops at $5^{|a-b|}$.
   title: The difference
@@ -42,4 +42,11 @@ steps:
 - id: s3
   output: The list $\frac56,\frac12$ stops at $3^{b-a}5^a$ if $a\le b$, and the list $\frac12,\frac56$ always stops
     at $3^b$.
-  title: The order ;
+  title: The order
+lean:
+  path: lean/Arche/Lessons/Next/N13Machines/FractionExamples.lean
+  declaration: Arche.Lessons.Next.N13Machines.FractionExamples.solution
+  scope: For all a, b the list 5/6, 5/2, 5/3 stops at 5^max(a,b) and 1/6, 5/2, 5/3 at 5^|a-b|; 5/6, 1/2 stops at
+    3^(b-a) 5^a if a <= b; 1/2, 5/6 always stops at 3^b, and so not at 3^(b-a) 5^a if 0 < a <= b. As in the prose
+    the pairs are removed first; Steps 1 and 2 are one induction for the first fraction 5^u/6 with u = 1 and u =
+    0.

@@ -13,7 +13,7 @@ body: |-
 
   *Step 1.* Let $a,b\ge1$ be integers. There is a piece of program for two registers which, started with $n\ge1$ and $0$, leaves at one exit with $\frac{an}b$ and $0$ if $b$ divides $n$, and at another exit with $n$ and $0$ if it does not. It repeats a *round*: subtract $1$ from $R_1$ in $b$ lines one after the other, then add $1$ to $R_2$ in $a$ lines. This ends when $R_1$ is found empty after $i$ units of a round, with $0\le i<b$. If $q$ rounds were complete, then $n=qb+i$ and $R_2$ contains $qa$. The number $i$ is known from the line. For $i=0$ move the content $qa=\frac{an}b$ of $R_2$ unit by unit to $R_1$ and leave at the first exit. For $i>0$ the division has failed. Then add $1$ to $R_1$ for $i$ times, and as long as $R_2$ is not empty subtract $a$ from it and add $b$ to $R_1$. This gives $qb+i=n$ again. Leave at the second exit.
 
-  *Step 2.* Part (a) holds. Put the pieces for the fractions $q_1=\frac{a_1}{b_1},\ldots,q_m=\frac{a_m}{b_m}$ one after the other. The first exit of each piece leads to the beginning of the program, and the second exit to the next piece, from the last piece to the line *stop*. Let $r(n)$ be the configuration at the beginning of the program with $n$ and $0$. If the step of the list leads from $n$ to $n'$, then the pieces before the fraction that is used fail and give back $n$, and the next piece leads to $r(n')$. This takes at least one step. If no fraction can be used, all pieces give back $n$ and the machine stops with $n$ and $0$. So [[logic.machines.simulation]] gives (a).
+  *Step 2.* Part (a) holds. Write the fractions in lowest terms as $q_1=\frac{a_1}{b_1},\ldots,q_m=\frac{a_m}{b_m}$. Then $q_in$ is an integer if and only if $b_i$ divides $n$. Put the pieces for the fractions one after the other. The first exit of each piece leads to the beginning of the program, and the second exit to the next piece, from the last piece to the line *stop*. Let $r(n)$ be the configuration at the beginning of the program with $n$ and $0$. If the step of the list leads from $n$ to $n'$, then the pieces before the fraction that is used fail and give back $n$, and the next piece leads to $r(n')$. This takes at least one step. If no fraction can be used, all pieces give back $n$ and the machine stops with $n$ and $0$. So [[logic.machines.simulation]] gives (a).
 
   *Step 3.* Part (b) holds. Take the list and the primes that [[logic.machines.fractions]] gives for the machine with $k$ registers, and apply (a) to this list. $\blacksquare$
 
@@ -45,7 +45,7 @@ parts:
 steps:
 - id: s1
   output: Let $a,b\ge1$ be integers.
-  title: Trying one fraction ;
+  title: Trying one fraction
 - id: s2
   output: Part (a) holds.
   title: Trying the whole list
@@ -63,3 +63,12 @@ hypotheses:
 - hypothesis: The list is finite
   used_in:
   - s2
+lean:
+  path: lean/Arche/Lessons/Next/N13Machines/TwoRegistersB.lean
+  declaration: Arche.Lessons.Next.N13Machines.TwoRegistersB.two_registers
+  scope: 'Both parts, for register machines given as lists of lines and asserted to be well formed with two registers;
+    the stopping configuration is the last line with the stated contents. (a) follows Steps 1 and 2: rounds of b
+    subtractions and a additions, the two exits, the pieces one after the other, and the simulation argument, which
+    is proved here again in a short form; the fractions are first brought to lowest terms, which the prose does
+    not say. (b) follows Step 3 from the certified theorem on fractions (Fractions.fractions). The remark on Schroeppel
+    and Barzdin is not formalised.'

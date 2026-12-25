@@ -1,0 +1,44 @@
+id: top.fixed.derivative-kept.proof
+kind: proof
+cluster: top-fixed
+status: draft
+title: Differentiate both sides
+gist: The chain rule turns the equation between the maps into an equation between their derivatives.
+body: |-
+  *The argument*
+
+  *Step 1.* $H\,DF(0)=DG(0)\,H$. Both sides of $h(F(x))=G(h(x))$ are differentiable at $0$ by the chain rule, since $F(0)=0$ and $h(0)=0$. As they agree near $0$, their derivatives at $0$ are equal.
+
+  *Step 2.* $DG(0)=H\,DF(0)\,H^{-1}$, and the eigenvalues are the same. Multiply by $H^{-1}$ from the right. Similar matrices have the same characteristic polynomial, and for $n=1$ numbers commute. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: top.fixed.derivative-kept
+requires:
+- atom: ana.linearise.chain
+  capability: apply
+  reason: The derivative of a composite is the composite of the derivatives.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: $H\,DF(0)=DG(0)\,H$.
+  title: Differentiate
+- id: s2
+  output: $DG(0)=H\,DF(0)\,H^{-1}$, and the eigenvalues are the same.
+  title: Compare
+  after:
+  - s1
+hypotheses:
+- hypothesis: $H$ is invertible
+  used_in:
+  - s2
+  note: For $h=0$ the equation is always true and says nothing.
+lean:
+  path: lean/Arche/Lessons/Next/N14Fixed/DerivativeKept.lean
+  declaration: Arche.Lessons.Next.N14Fixed.DerivativeKept.derivative_kept
+  scope: 'The whole statement on ℝⁿ with the derivatives as continuous linear maps: DG(0) = H DF(0) H⁻¹, equal characteristic
+    polynomials (this is how the same eigenvalues with the same multiplicities are said), and DG(0) = DF(0) for
+    n = 1. Step 1 is the chain rule on both sides, Step 2 the multiplication by the inverse of H.'

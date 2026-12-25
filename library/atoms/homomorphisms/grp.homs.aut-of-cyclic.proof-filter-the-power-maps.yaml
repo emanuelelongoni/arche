@@ -58,12 +58,12 @@ annotations:
 requires:
 - atom: grp.homs.homs-between-cyclic
   capability: apply
-  reason: Use the classification and composition rule of finite cyclic endomorphisms as the starting point
-    for selecting automorphisms.
+  reason: Use the classification and composition rule of finite cyclic endomorphisms as the starting point for selecting
+    automorphisms.
 - atom: grp.cosets.order-of-element-divides
   capability: apply
-  reason: Use that each element is killed by the group order so that power maps depend only on the exponent
-    modulo that order.
+  reason: Use that each element is killed by the group order so that power maps depend only on the exponent modulo
+    that order.
 - atom: grp.foundations.units-mod-n-form-a-group
   capability: apply
   reason: Use the classes coprime to n as the domain group and its multiplication in the isomorphism.
@@ -76,3 +76,11 @@ requires:
 - atom: grp.homs.inversion-automorphism
   capability: apply
   reason: Know inversion is an automorphism in the infinite cyclic case.
+lean:
+  path: lean/Arche/Lessons/GroupProofs/Homomorphisms/AutomorphismsOfCyclicGroups.lean
+  declaration: Arche.Lessons.GroupProofs.Homomorphisms.AutomorphismsOfCyclicGroups.aut_of_cyclic_by_power_maps
+  scope: 'All four parts for an abstract cyclic group with generator a, of order n at least 1 or infinite, with
+    integer exponents; the isomorphism from the units modulo n is given with its rule [k] to p_k. The proof follows
+    the prose: Bezout gives the inverse power map, the element a^(n/d) lies in the kernel when d = gcd(k, n) > 1,
+    the map from the units is checked to be an injective and surjective homomorphism, and in the infinite case surjectivity
+    gives km = 1. The order of the unit group modulo n is taken from Mathlib.'

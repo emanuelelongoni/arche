@@ -1,0 +1,115 @@
+id: comb.topological.linear-van-kampen-flores.proof
+kind: proof
+cluster: comb-topological
+status: draft
+title: Turn a dependency into its negative
+gist: >-
+  The affine relations between the points form a plane. Turn one of them by half a turn and count its positive coefficients.
+body: |-
+  *The idea*
+
+  An affine relation between the points divides them into those with a positive and those with a negative coefficient, and the hulls of the two sets meet. We want a relation in which one coefficient is $0$ and the signs of the others are balanced. The relations form a plane. Turn one of them in this plane until it has become its negative. On the way each coefficient changes its sign once, one after the other. At the end the numbers of plus and minus signs are exchanged, so somewhere they pass the balance.
+
+  *The argument*
+
+  Let $m=2k+3$. A relation is a vector $c\in\mathbb R^m$ with $\sum c_iv_i=0$ and $\sum c_i=0$. Let $L$ be the space of all relations.
+
+  *Step 1.* The space $L$ has dimension $2$, and a relation $c\ne0$ has at most one coefficient $0$. The vectors $(v_i,1)\in\mathbb R^{2k+1}$ satisfy the same relations. Any $2k+1$ of them are linearly independent, because the points do not lie in a hyperplane. So they span the space, and $L$ has dimension $m-(2k+1)=2$. A relation $c\ne0$ has at least $2k+2=m-1$ coefficients different from $0$.
+
+  *Step 2.* No coefficient is $0$ in all relations. Suppose that $c_i=0$ for all $c\in L$, and let $j\ne i$. As $L$ has dimension $2$, there is $c\ne0$ in $L$ with $c_j=0$. It has two coefficients $0$, against Step 1.
+
+  *Step 3.* There are linearly independent relations $a,b\in L$ such that no coefficient of $a$ is $0$. By Step 2 the relations with $c_i=0$ form a line in $L$, for each $i$. Choose $a$ outside these $m$ lines and $b$ outside the line of $a$.
+
+  *Step 4.* For $t\in[0,\pi]$ let $c(t)=\cos t\cdot a+\sin t\cdot b$; each coefficient $c_i(t)$ changes its sign at exactly one $t_i\in(0,\pi)$ and is $0$ nowhere else, and the $t_i$ are different. We have $c_i(t)=r_i\cos(t-\varphi_i)$ for some $r_i>0$ and $\varphi_i$, since $a_i\ne0$. This function has one zero in $(0,\pi)$, because its zeros have distance $\pi$ and it is not $0$ at the ends. It changes its sign there. As $c(t)\ne0$, the zeros are different by Step 1.
+
+  *Step 5.* The number of $i$ such that $c(t_i)$ has $k+1$ positive and $k+1$ negative coefficients is odd. Let $s(t)$ be the number of positive minus the number of negative coefficients of $c(t)$. If no coefficient is $0$, $s(t)$ is odd, because $m$ is odd. At each $t_i$ it changes by $2$ up or down. We have $c(\pi)=-c(0)$, so $s(\pi)=-s(0)$. So $s$ passes between $1$ and $-1$ an odd number of times. This happens at $t_i$ exactly if the coefficients other than the $i$-th are balanced.
+
+  *Step 6.* The pairs $\{A,B\}$ correspond to the $i$ in Step 5, and (b) holds. Let $c(t_i)$ be balanced, let $A$ be the set of the points with positive coefficients and $B$ the set of those with negative ones, and let $S$ be the sum of the positive coefficients. Then
+  $$\sum_{v_j\in A}\frac{c_j}Sv_j=\sum_{v_j\in B}\frac{-c_j}Sv_j$$
+  is a common point of the hulls with positive coefficients.
+
+  Conversely, let the hulls of $A$ and $B$ meet, and let $v_i$ be the remaining point. A common point gives a relation $c\ne0$ with $c_j\ge0$ on $A$, $c_j\le0$ on $B$ and $c_i=0$. By Step 1 no other coefficient is $0$. This gives (b). The relations with $c_i=0$ form a line, by Step 2. So $c$ is a multiple of $c(t_i)$, and $\{A,B\}$ is the pair that belongs to $i$.
+
+  *Step 7.* Part (a) holds. By Step 6 there are as many pairs as there are $i$ in Step 5, and this number is odd. $\blacksquare$
+
+  *Remarks*
+
+  The proof is due to I. Bogdanov and A. Matushkin (2015, arXiv 1508.03185). They show with the same half turn that six points in $\mathbb R^3$, no four in a plane, are the corners of two linked triangles.
+source:
+  path: docs/proposals/illuminating-proofs/records/2026-12-25-second-lane.md
+  original: true
+references: []
+proves: comb.topological.linear-van-kampen-flores
+requires:
+- atom: geo.convex.radon
+  capability: read
+  reason: In its proof too one reads a relation as a common point of two hulls.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: >-
+    The space $L$ has dimension $2$, and a relation $c\ne0$ has at most one coefficient $0$.
+  title: A plane of relations
+- id: s2
+  output: >-
+    No coefficient is $0$ in all relations.
+  title: Every coefficient occurs
+  after:
+  - s1
+- id: s3
+  output: >-
+    There are linearly independent relations $a,b\in L$ such that no coefficient of $a$ is $0$.
+  title: Where to begin
+  after:
+  - s1
+  - s2
+- id: s4
+  output: >-
+    For $t\in[0,\pi]$ let $c(t)=\cos t\cdot a+\sin t\cdot b$; each coefficient $c_i(t)$ changes its sign at exactly one $t_i\in(0,\pi)$ and is $0$ nowhere else, and the $t_i$ are different.
+  title: Half a turn
+  after:
+  - s1
+  - s3
+- id: s5
+  output: >-
+    The number of $i$ such that $c(t_i)$ has $k+1$ positive and $k+1$ negative coefficients is odd.
+  title: Passing the balance
+  after:
+  - s4
+- id: s6
+  output: >-
+    The pairs $\{A,B\}$ correspond to the $i$ in Step 5, and (b) holds.
+  title: Relations and pairs
+  after:
+  - s1
+  - s2
+  - s4
+  - s5
+- id: s7
+  output: >-
+    Part (a) holds.
+  title: The number is odd
+  after:
+  - s5
+  - s6
+hypotheses:
+- hypothesis: >-
+    No $2k+1$ of the points lie in a hyperplane
+  used_in:
+  - s1
+- hypothesis: >-
+    There are $2k+3$ points in dimension $2k$
+  used_in:
+  - s1
+  - s5
+lean:
+  path: lean/Arche/Lessons/Illuminations/HalfTurn.lean
+  declaration: Arche.Lessons.Illuminations.HalfTurn.linear_van_kampen_flores
+  scope: >-
+    Both parts, for 2k+3 points of any real vector space of dimension 2k. The pairs are counted as unordered pairs of disjoint sets of k+1 indices. The half turn is discrete: the signs are followed through the sorted zeros. The remark on linked triangles is not covered.

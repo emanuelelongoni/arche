@@ -41,3 +41,12 @@ requires:
 - atom: grp.order.family
   capability: apply
   reason: A finite tuple has a finite support, so ordering its values requires only a finite arrangement.
+lean:
+  path: lean/Arche/Lessons/GroupProofs/Order/MultisetsAsOrbits.lean
+  declaration: Arche.Lessons.GroupProofs.Order.MultisetsAsOrbits.multisets_by_sorting
+  scope: The same full claim as for the other proof. As in the prose, every tuple of an ordered finite set of values
+    is sorted, a sorted tuple is determined by its multiplicities, and sorted tuples are counted by the shift that
+    adds the position to the value, giving strictly increasing sequences; that each orbit contains exactly one sorted
+    tuple is a lemma in the file. The sorting permutation and the number of n-element subsets come from Mathlib;
+    the action laws, the invariance of multiplicities and the tuple with given multiplicities are lemmas shared
+    with the other proof.

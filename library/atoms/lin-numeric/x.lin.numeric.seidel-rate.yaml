@@ -1,0 +1,26 @@
+id: x.lin.numeric.seidel-rate
+kind: problem
+cluster: lin-numeric
+status: draft
+title: How many rounds for two nearly parallel lines?
+gist: Follow the error through one round of each method.
+body: |-
+  Let $A=\begin{pmatrix}1&a\\a&1\end{pmatrix}$ with a real number $a$, and let $(x_*,y_*)$ solve $Ax=b$, where $a^2\ne1$.
+
+  (a) Let $(d,e)$ be the error before a round. What is it after one round of Jacobi's method, and what after one round of the method of Gauss and Seidel?
+
+  (b) For which $a$ does each method converge from every start?
+
+  (c) Let $a=0.99$. How many rounds of each method are enough, whatever the start, to make the largest entry of the error at most a thousandth of what it was?
+source:
+  path: docs/proposals/levels/units/15-computation.yaml
+  original: true
+references: []
+exercises:
+- atom: lin.numeric.dominant
+  capability: apply
+- atom: lin.numeric.iteration
+  capability: apply
+cue: named
+difficulty:
+- length

@@ -36,11 +36,16 @@ annotations:
 requires:
 - atom: grp.foundations.generated-subgroup
   capability: apply
-  reason: Express any element as a word in the chosen generators and specialise to the words in the agreement
-    set.
+  reason: Express any element as a word in the chosen generators and specialise to the words in the agreement set.
 - atom: grp.homs.hom-preserves-structure
   capability: apply
   reason: Evaluate the empty word and transport inverses of generators when evaluating the other words.
 - atom: grp.homs.homomorphism
   capability: apply
   reason: Take the last letter out of the image of a word in the inductive step.
+lean:
+  path: lean/Arche/Lessons/GroupProofs/Homomorphisms/AgreementAndTwistedDifference.lean
+  declaration: Arche.Lessons.GroupProofs.Homomorphisms.AgreementAndTwistedDifference.determined_by_words
+  scope: The same two parts, by the value of a homomorphism on a word in S and inverses, computed by induction on
+    the length by taking off the last letter; part 1 follows by letting S be the agreement set. The comparison of
+    the two proofs and the remark on the need for the hypotheses are left out.

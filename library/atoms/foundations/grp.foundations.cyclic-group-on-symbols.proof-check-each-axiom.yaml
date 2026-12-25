@@ -50,3 +50,11 @@ requires:
 - atom: grp.foundations.integer-powers
   capability: apply
   reason: Use positive recursion and inverse powers to match actual group powers to symbol labels.
+lean:
+  path: lean/Arche/Lessons/GroupProofs/Foundations/CyclicModels.lean
+  declaration: Arche.Lessons.GroupProofs.Foundations.CyclicModels.checkEachAxiom
+  scope: 'All four parts for any set of symbols labelled bijectively by 0, ..., n - 1 or by the integers: the rule
+    defines exactly one operation, which is a group multiplication with the stated identity, inverses and powers
+    of a^1, and the group is cyclic of order n or infinite cyclic. The axioms are checked on labels modulo n and
+    powers are found by induction, with negative exponents through the inverse, as in the prose. The second names
+    a^k are expressed through the label k mod n.'

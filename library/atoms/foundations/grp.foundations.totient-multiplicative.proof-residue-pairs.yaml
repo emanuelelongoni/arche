@@ -40,13 +40,19 @@ annotations:
   uses_note:
   - '[[grp.foundations.totient]], Euclid''s lemma, unique factorisation; not the totient identity.'
   packaging:
-  - Part 1 direct, by an explicit bijection; part 2 a direct count; part 3 induction on the number of
-    prime divisors.
+  - Part 1 direct, by an explicit bijection; part 2 a direct count; part 3 induction on the number of prime divisors.
 requires:
 - atom: grp.foundations.totient
   capability: apply
   reason: Interpret the totient of each modulus as the size of its set of coprime residues.
 - atom: tech.compare-sizes-to-force-equality
   capability: apply
-  reason: Upgrade the injective map of residues to residue pairs to a bijection by comparing their finite
-    sizes.
+  reason: Upgrade the injective map of residues to residue pairs to a bijection by comparing their finite sizes.
+lean:
+  path: lean/Arche/Lessons/GroupProofs/Foundations/TotientRules.lean
+  declaration: Arche.Lessons.GroupProofs.Foundations.TotientRules.rules_by_residue_pairs
+  scope: All three parts for the count of integers in 1 to n prime to n, with both product forms for every factorisation,
+    that the value at 1 and parts 1 and 2 determine the function (values in any commutative ring), the example 2250,
+    the count of units, and one counterexample for each dropped hypothesis. As in the prose, the map to pairs of
+    residues is injective, hence bijective by size, and matches the residues prime to the moduli; multiples of p
+    are counted for prime powers, and part 3 is an induction on the number of primes.

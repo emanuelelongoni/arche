@@ -1,0 +1,168 @@
+owner: dev.nt.padic.hensel.what-will-last
+piles:
+- name: starts
+  title: Is the start good enough?
+  show: 1
+  place: after the proof of the theorem
+  note: '*Two numbers for each start.* Count how often the prime divides the value, and how often it divides the slope.
+    Then say in terms of these two counts what the condition demands.'
+  items:
+  - id: dev.nt.padic.hensel.what-will-last/good-starts
+    marks: {purpose: test-the-condition, capability: apply, about: [nt.padic.hensel], needs: [], world: p-adic numbers,
+      load: 1, belief: It is enough that the prime divides the value more often than the slope.}
+    form: choice
+    many: true
+    question: For a polynomial $f$ with integer coefficients, a prime $p$ and an integer $a$ consider the condition $|f(a)|_p
+      < |f^\prime(a)|_p^2$. For which of these does it hold?
+    options:
+    - $x^2 - 5$, $p = 2$, $a = 1$
+    - $x^2 - 2$, $p = 7$, $a = 3$
+    - $x^3 - 28$, $p = 3$, $a = 1$
+    - $x^3 - 10$, $p = 3$, $a = 1$
+    - $x^2 - 33$, $p = 2$, $a = 1$
+    answer:
+    - 1
+    - 2
+    - 4
+    explanation: For $x^2 - 5$ at $1$ the value $-4$ is divisible by $2$ twice and the slope $2$ once, and $2$ is not more
+      than twice $1$. For $x^2 - 2$ at $3$ the value is $7$ and the slope $6$. For $x^3 - 28$ at $1$ the value is $-27$
+      and the slope $3$. For $x^3 - 10$ at $1$ the value $-9$ is divisible by $3$ twice and the slope $3$ once, and again
+      $2$ is not more than twice $1$. For $x^2 - 33$ at $1$ the value is $-32$ and the slope $2$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/WhatWillLast.lean
+      declaration: Arche.Drills.Items.WhatWillLast.good_starts
+      scope: 'The condition holds for the second, third and fifth example and fails for the first and the fourth. The values,
+        the slopes and the number of times that the prime divides them are proved. For every polynomial with integer coefficients,
+        every prime p and every integer a: if p divides the value exactly m times and the slope exactly n times, the condition
+        says that m is more than 2n.'
+- name: trust
+  title: How many digits are right?
+  show: 1
+  place: after the explanation of the dead shoots
+  note: '*Test the start, then divide.* If the condition of Hensel''s lemma holds, the size of value divided by slope is
+    the distance from the root nearby. A distance of $2^{-k}$ means that the last $k$ digits agree, and the next one does
+    not.'
+  items:
+  - id: dev.nt.padic.hensel.what-will-last/digits-to-trust
+    marks: {purpose: read-the-distance, capability: apply, about: [nt.padic.hensel], needs: [], world: p-adic numbers, load: 2,
+      belief: 'If a number is a root modulo a power of two, all its digits are right.'}
+    form: numbers
+    question: There are exactly two numbers in the $2$-adic integers whose square is $17$. Compare each of these integers,
+      in base $2$, with the one of them that is nearer in the $2$-adic distance. How many digits agree, counted from the
+      right, before the first difference?
+    rows:
+    - $1$
+    - $7$
+    - $9$
+    - $23$
+    answer:
+    - 3
+    - 4
+    - 5
+    - 8
+    explanation: The value $a^2 - 17$ is $-16$, $32$, $64$ and $512$. So $2$ divides it $4$, $5$, $6$ and $9$ times, and
+      it divides the slope $2a$ once. In each case the size of the value is less than the square of the size of the slope.
+      So the distance is the size of the value divided by the slope. The distances from the nearer root are $2^{-3}$, $2^{-4}$,
+      $2^{-5}$ and $2^{-8}$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/WhatWillLast.lean
+      declaration: Arche.Drills.Items.WhatWillLast.digits_to_trust
+      scope: 'There are exactly two 2-adic integers whose square is 17. For each of 1, 7, 9 and 23 one of them is nearer
+        in the 2-adic distance, and the expansions in base 2 agree in exactly the last 3, 4, 5 and 8 digits: the next digit
+        is different. The distances, the values, the slopes and how often 2 divides them are proved too.'
+- name: squares
+  title: Square or not?
+  show: 2
+  place: after the remark on half of the remainders
+  note: '*First the power, then the unit.* Take out the prime as often as it goes. If the exponent is odd, the number is
+    not a square. If it is even, look at the last digits of what remains.'
+  items:
+  - id: dev.nt.padic.hensel.what-will-last/squares-at-two
+    marks: {purpose: recognise-squares, capability: apply, about: [nt.padic.squares], needs: [], world: p-adic numbers,
+      load: 2, belief: Negative numbers are never squares.}
+    form: choice
+    many: true
+    question: Which of these numbers are squares in the $2$-adic numbers?
+    options:
+    - $-15$
+    - $-1$
+    - $68$
+    - $\frac19$
+    - $34$
+    - $12$
+    answer:
+    - 0
+    - 2
+    - 3
+    explanation: We have $-15 = 1 - 16$, which is $1$ modulo $8$. In $68 = 4 \cdot 17$ the exponent of $2$ is even and $17$
+      is $1$ modulo $8$. The number $\frac19$ is the square of $\frac13$. But $-1$ is $7$ modulo $8$, and in $34 = 2 \cdot
+      17$ the exponent is odd. In $12 = 4 \cdot 3$ the unit $3$ is not $1$ modulo $8$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/WhatWillLast.lean
+      declaration: Arche.Drills.Items.WhatWillLast.squares_at_two
+      scope: 'In the 2-adic numbers -15, 68 and 1/9 are squares, and -1, 34 and 12 are not. The reasons in the explanation
+        are proved, and the rule behind them: for a unit u the number 2^n u is a square exactly if n is even and u is 1
+        modulo 8.'
+  - id: dev.nt.padic.hensel.what-will-last/where-is-six-a-square
+    marks: {purpose: six-a-square, capability: apply, about: [nt.padic.squares], needs: [], world: p-adic numbers, load: 2,
+      belief: 'If a number is a square at one prime, it is a square at all others.'}
+    form: choice
+    many: true
+    question: In which of these fields is $6$ a square?
+    options:
+    - $\mathbb{Q}_2$
+    - $\mathbb{Q}_5$
+    - $\mathbb{Q}_7$
+    - $\mathbb{Q}_{19}$
+    - $\mathbb{Q}_3$
+    answer:
+    - 1
+    - 3
+    explanation: In the field of the $2$-adic numbers and in that of the $3$-adic numbers $6$ has an odd exponent. Modulo
+      $5$ it is $1 = 1^2$, and modulo $19$ it is $25 = 5^2$. Modulo $7$ the squares other than $0$ are $1$, $2$ and $4$,
+      and $6$ is not among them.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/WhatWillLast.lean
+      declaration: Arche.Drills.Items.WhatWillLast.where_is_six_a_square
+      scope: 6 is a square in the 5-adic and in the 19-adic numbers, and not in the 2-adic, the 3-adic and the 7-adic numbers.
+        The remainders and exponents in the explanation are proved, and so are the rules for squares, for 2 and for every
+        odd prime.
+- name: forms
+  title: Only the solution zero?
+  show: 1
+  place: after the paragraph on one power and all powers
+  note: '*Two directions.* To exclude a solution, suppose that not all unknowns are divisible by the prime, and look modulo
+    a small power. To find one, fix all unknowns but one.'
+  items:
+  - id: dev.nt.padic.hensel.what-will-last/only-zero
+    marks: {purpose: only-the-zero-solution, capability: apply, about: [nt.places.primitive, nt.padic.squares], needs: [],
+      world: p-adic numbers, load: 2, belief: A sum of squares is zero only if all of them are.}
+    form: choice
+    many: true
+    question: Which of these equations have only the solution in which all unknowns are $0$, in the field that is named?
+    options:
+    - $x^2 + y^2 + z^2 = 0$ in $\mathbb{Q}_2$
+    - $x^2 + y^2 + z^2 = 0$ in $\mathbb{Q}_3$
+    - $x^2 + y^2 = 0$ in $\mathbb{Q}_5$
+    - $x^2 = 3y^2$ in $\mathbb{Q}_7$
+    - $x^2 = 2y^2$ in $\mathbb{Q}_7$
+    answer:
+    - 0
+    - 3
+    explanation: Modulo $4$ the squares are $0$ and $1$. So a sum of three squares of $2$-adic integers is divisible by
+      $4$ only if all three numbers are even. A solution other than zero could be multiplied by a power of $2$ so that all
+      three are $2$-adic integers and not all are even. So there is only the solution zero in $\mathbb{Q}_2$. In $\mathbb{Q}_3$
+      take $x = y = 1$, since $-2$ is $1$ modulo $3$ and so a square. In $\mathbb{Q}_5$ there is a square root of $-1$,
+      since $-1$ is $2^2$ modulo $5$. In $\mathbb{Q}_7$ no quotient $\frac xy$ has the square $3$, since $3$ is not a square
+      modulo $7$. In $\mathbb{Q}_7$ the number $2$ is a square, since it is $3^2$ modulo $7$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/WhatWillLast.lean
+      declaration: Arche.Drills.Items.WhatWillLast.only_zero
+      scope: The first and the fourth equation have only the solution in which all unknowns are 0, in the field that is
+        named, and each of the other three has another solution. The remainders and the squares that the explanation names
+        are proved, and that 4 divides a sum of three squares of integers only if all three integers are even.

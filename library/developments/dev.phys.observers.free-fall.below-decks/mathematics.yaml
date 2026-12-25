@@ -1,0 +1,96 @@
+# The mathematics that the reading states in its own prose and that no atom holds, with its certificates (R16).
+- id: m1
+  place: '"Two descriptions"'
+  claim: Let V be a real vector space. The maps (t, x) -> (t + a, x + t w + b) of R × V with a real and w, b in V are closed under composition, contain
+    the identity and the inverses, and so form a group. They map each line {(t, p + t v)} to a line of the same kind with the velocity v + w.
+  lean:
+    path: lean/Arche/Developments/BelowDecks/Claim1.lean
+    declaration: Arche.Developments.BelowDecks.Claim1.certificate
+    scope: 'The whole claim, in every real vector space: the maps are closed under composition, contain the identity and the inverses, are exactly the members
+      of a subgroup of the permutations of the events, and take each line of a uniform motion with the velocity v onto one with the velocity v + w.'
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m2
+  place: '"The fall begins again"'
+  claim: Let s and v be functions from [0, ∞) to a real normed space with s(t + h) = s(t) + h v(t) + s(h) for all t, h >= 0. Then h v(t) = t v(h) for all
+    t, h >= 0, and v(t) = t v(1). If moreover s(h)/h tends to 0 as h > 0 tends to 0, then s(t) = t² s(1) and v(1) = 2 s(1). Without this last condition
+    s(t) = t² c + t b is a solution with v(t) = 2 t c for every b, so the condition cannot be left out.
+  lean:
+    path: lean/Arche/Developments/BelowDecks/Claim2.lean
+    declaration: Arche.Developments.BelowDecks.Claim2.certificate
+    scope: The whole claim, in every real normed space. For every b other than 0 it is also proved that s(t) = t²c + tb violates the condition and both
+      conclusions.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m3
+  place: '"The hat in the river"'
+  claim: On a line let the water flow with the velocity r > 0 and let a rower have the velocity -q relative to the water for the time T > 0, with q > 0,
+    and then the velocity q relative to the water. If the hat is dropped at the place 0 at the time 0 and drifts with the water, the rower who starts there
+    at the time 0 is at the hat again for the first time after 0 at the time 2T, and the hat is then at the place 2 T r. For T = 1/6 hour and 2Tr = 1 kilometre,
+    r = 3 kilometres per hour.
+  lean:
+    path: lean/Arche/Developments/BelowDecks/Claim3.lean
+    declaration: Arche.Developments.BelowDecks.Claim3.certificate
+    scope: 'The whole claim, for all r, q, T > 0: 2T is the least time after 0 at which rower and hat are at the same place, and this place is 2Tr. The
+      numbers give 3 kilometres per hour.'
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m4
+  place: '"Two stones"'
+  claim: For real c and t the difference c t² - c (t-1)² is c (2t - 1), and it grows by 2c when t grows by 1. In a real vector space let a ball be at P
+    + t u + t² c and an apple at A + t² c, with T u = A - P for some T > 0. Then the ball minus the apple is P - A + t u, and at the time T both are at
+    the same place.
+  lean:
+    path: lean/Arche/Developments/BelowDecks/Claim4.lean
+    declaration: Arche.Developments.BelowDecks.Claim4.certificate
+    scope: 'The whole claim: the two stones for real c and t, the ball and the apple in every real vector space.'
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m5
+  place: '"Below decks in a train that brakes"'
+  claim: In a real vector space let the hand be at t w + (t²/2) q and the ball at t w + t² c. The difference is t² (c - q/2), and s(t) = t² c' with c' =
+    c - q/2 satisfies s(t + h) = s(t) + h v(t) + s(h) with v(t) = 2 t c'. If c and q are orthogonal in the plane with |c| = 4.9 and |q| = 1, then the tangent
+    of the angle between c and c' is 5/49, and |c'| > |c|; the angle lies between 5.8 and 5.9 degrees.
+  lean:
+    path: lean/Arche/Developments/BelowDecks/Claim5.lean
+    declaration: Arche.Developments.BelowDecks.Claim5.certificate
+    scope: 'The whole claim: the difference and the equation of the fall in every real vector space, the angle and the lengths in every real space with
+      a scalar product, so in the plane.'
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m6
+  place: Numbers of the page
+  claim: A fall of 1.2 metres with s = 4.9 t² takes between 0.49 and 0.50 seconds, and at 1.2 metres per second one walks between 0.58 and 0.60 metres in
+    this time. With a pull proportional to 1/r² and an Earth radius of 6371 kilometres the pull at the height of 400 kilometres is between 0.88 and 0.89
+    of that at the ground.
+  lean:
+    path: lean/Arche/Developments/BelowDecks/Claim6.lean
+    declaration: Arche.Developments.BelowDecks.Claim6.certificate
+    scope: 'The whole claim: the bounds for the time and the way, that such a time exists, and the bounds for the ratio of the pulls for every factor k
+      other than 0.'
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer

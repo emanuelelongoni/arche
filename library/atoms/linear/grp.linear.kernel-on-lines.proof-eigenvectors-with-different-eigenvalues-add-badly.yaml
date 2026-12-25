@@ -16,14 +16,14 @@ source:
   last: 233
 cited_uses:
 - atom: grp.actions.action
-  citation: '[[grp.actions.action]], [[grp.actions.permutation-representation]], and for the last paragraph
-    only [[grp.linear.centre-of-gl]].'
+  citation: '[[grp.actions.action]], [[grp.actions.permutation-representation]], and for the last paragraph only
+    [[grp.linear.centre-of-gl]].'
 - atom: grp.actions.permutation-representation
-  citation: '[[grp.actions.action]], [[grp.actions.permutation-representation]], and for the last paragraph
-    only [[grp.linear.centre-of-gl]].'
+  citation: '[[grp.actions.action]], [[grp.actions.permutation-representation]], and for the last paragraph only
+    [[grp.linear.centre-of-gl]].'
 - atom: grp.linear.centre-of-gl
-  citation: '[[grp.actions.action]], [[grp.actions.permutation-representation]], and for the last paragraph
-    only [[grp.linear.centre-of-gl]].'
+  citation: '[[grp.actions.action]], [[grp.actions.permutation-representation]], and for the last paragraph only
+    [[grp.linear.centre-of-gl]].'
 references:
 - grp.actions.action
 - grp.actions.permutation-representation
@@ -39,8 +39,7 @@ scope_review: reconciled
 requires:
 - atom: grp.actions.action
   capability: apply
-  reason: Check that the line action respects multiplication and is independent of the chosen representative
-    vector.
+  reason: Check that the line action respects multiplication and is independent of the chosen representative vector.
 - atom: grp.linear.line-fixing-matrices-are-scalars
   capability: apply
   reason: Identify the kernel on all lines as the nonzero scalar matrices.
@@ -50,3 +49,13 @@ requires:
 - atom: grp.actions.quotient-acts-faithfully
   capability: apply
   reason: Descend the action to the quotient by its kernel and obtain faithfulness.
+lean:
+  path: lean/Arche/Lessons/CertFour/LinBasics/KernelOnLines.lean
+  declaration: Arche.Lessons.CertFour.LinBasics.KernelOnLines.kernel
+  scope: 'For every field F and n >= 1, points being the one-dimensional subspaces of F^n: every point is <v> for
+    some non-zero v; there is an action of GL_n(F) on the points with g<v> = <gv>, for which g fixes every point
+    exactly when g = aI for some a, and whose kernel is the centre of GL_n(F); and there is an action of the quotient
+    of GL_n(F) by its centre with gZ<v> = <gv>, in which only the identity fixes every point. The scalar criterion
+    is the certificate of line-fixing-matrices-are-scalars, the centre that of centre-of-gl by elementary matrices, and the descent
+    to the quotient that of quotient-acts-faithfully. The independence of <gv> from the vector chosen is the lemma
+    well_defined in the file.'

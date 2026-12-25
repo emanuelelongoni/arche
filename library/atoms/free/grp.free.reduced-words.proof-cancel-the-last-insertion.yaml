@@ -47,16 +47,25 @@ annotations:
   uses_note:
   - '[[grp.free.elementary-reduction]], [[grp.free.free-equivalence]], [[grp.free.reduction-order]].'
   packaging:
-  - A stronger statement, proved by induction on the number of insertion steps in a list, with an inner
-    induction that tracks the two marked letters; then uniqueness as a corollary.
+  - A stronger statement, proved by induction on the number of insertion steps in a list, with an inner induction
+    that tracks the two marked letters; then uniqueness as a corollary.
 requires:
 - atom: grp.free.free-equivalence
   capability: apply
-  reason: Work with a chain of insertions and removals and remove the last insertion together with the
-    first deletion of a marked letter.
+  reason: Work with a chain of insertions and removals and remove the last insertion together with the first deletion
+    of a marked letter.
 - atom: grp.free.elementary-reduction
   capability: apply
   reason: Identify the three possibilities for the first deletion touching the marked letters.
 - atom: grp.free.reduction-order
   capability: apply
   reason: Use existence of a reduced word below every word and minimality of each reduced word.
+lean:
+  path: lean/Arche/Lessons/GroupProofs/FreeWords2/LastInsertion.lean
+  declaration: Arche.Lessons.GroupProofs.FreeWords2.LastInsertion.unique_by_cutting_insertions
+  scope: 'The full theorem for words over any set: exactly one reduced word lies below each word, any two removal
+    sequences to reduced words end at the same word, and the reduced form of w is w iff w is reduced; the stronger
+    claim of the text, that a reduced word freely equivalent to w is reached by removals alone, is part of the certificate.
+    The proof follows the text with the two marked letters and the three ways in which one of them can be deleted.
+    The induction on the number of insertions is organised as an induction along the list of moves, read from its
+    end.'

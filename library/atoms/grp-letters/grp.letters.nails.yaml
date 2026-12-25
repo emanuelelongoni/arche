@@ -1,0 +1,28 @@
+id: grp.letters.nails
+kind: statement
+cluster: grp-letters
+status: draft
+title: A picture on n nails that falls with every nail
+gist: There is a reduced word in n letters that is not the identity but becomes the identity as soon as any one
+  letter is replaced by the identity.
+body: |-
+  Let $F_n$ be the free group on the letters $x_1,\dots,x_n$. Put $w_1=x_1$ and
+  $$w_{n+1}=w_n\,x_{n+1}\,w_n^{-1}\,x_{n+1}^{-1} .$$
+
+  (a) Written out, $w_n$ is a reduced word of length $3\cdot2^{n-1}-2$. In particular $w_n\ne e$ in $F_n$.
+
+  (b) For each $i\le n$, the homomorphism $F_n\to F_n$ that sends $x_i$ to $e$ and every other letter to itself sends $w_n$ to $e$.
+
+  For example $w_3=aba^{-1}b^{-1}\,c\,bab^{-1}a^{-1}\,c^{-1}$ has length $10$.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: grp.free.homs-from-a-free-group
+  capability: read
+  reason: A homomorphism out of a free group may send the letters anywhere.
+relations:
+- relation: uses
+  target: grp.free.reduced-words-form-a-group
+  reason: A nonempty reduced word is not the identity.

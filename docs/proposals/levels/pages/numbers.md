@@ -331,7 +331,7 @@ One modulus can prove that an equation has no solution in integers, and the art 
 ### What do sums of roots of unity count?
 
 1. **What are Gauss and Jacobi sums?** 4 atoms.
-   - *Needs, traced:* [Why are the units modulo a prime cyclic?](groups.md#cyclic) · [Which contains which?](fields.md#finite-fields) · [What does the derivative detect?](fields.md#separable)
+   - *Needs, traced:* [Why are the units modulo a prime cyclic?](groups.md#cyclic) · [Which contains which?](fields.md#finite-fields) · [How often can a root of an irreducible polynomial be repeated?](fields.md#separable)
 2. **How many points has a curve modulo $p$?** 5 atoms.
    - *Needs, traced:* [What are Gauss and Jacobi sums?](#gauss-sums)
 
@@ -742,7 +742,7 @@ Ideals, units and the way primes behave.
 1. **What are all local fields?** 7 atoms.
    - *Needs, traced:* [Why are the units modulo a prime cyclic?](groups.md#cyclic) · [When is the power of a sum the sum of the powers?](rings.md#first-rings) · [What are the modules over a principal ideal domain?](rings.md#pid-modules)
 2. **Which extensions are tame?** 8 atoms.
-   - *Needs, traced:* [What are all local fields?](#local-global) · [What does the derivative detect?](fields.md#separable) · [When are there as many symmetries as the degree?](fields.md#symmetric-extension)
+   - *Needs, traced:* [What are all local fields?](#local-global) · [How often can a root of an irreducible polynomial be repeated?](fields.md#separable) · [When are there as many symmetries as the degree?](fields.md#symmetric-extension)
 3. **What does a formal group generate?** 6 atoms.
    - *Needs, traced:* [What are all local fields?](#local-global) · [Which extensions are tame?](#local-global)
 

@@ -674,7 +674,7 @@ completion/fractional-exponents-enough:
   completion/when-factorisation-lift: ring.completion.puiseux uses ring.completion.hensel
 completion/what-complete-ring-contain:
   completion/when-factorisation-lift: ring.completion.coefficient-field uses ring.completion.hensel
-  separable/what-derivative-detect: ring.completion.coefficient-field uses ring.multiple.characteristic-zero
+  separable/how-often-repeated: ring.completion.coefficient-field uses ring.multiple.characteristic-zero
 depth/what-regular-sequence:
   dimension-ring/what-one-equation: ring.depth.cohen-macaulay uses ring.dimension.height
   extensions-modules/what-tor-ext-continue: ring.depth.depth uses mod.homological.lifting, and 1 more
@@ -748,7 +748,7 @@ invariants/what-invariants-solids-matrices:
   invariants/which-polynomials-survive-every-permutation: ring.invariants.matrices uses fld.symm.cancel-one-term
   larger-specimens/what-icosahedron-show: ring.invariants.klein uses grp.zoo.a5-icosahedron
 real-roots/what-signs-coefficients-show:
-  adjoin/there-field-where-nothing-missing: ring.roots.sum-squares uses ana.complex.fundamental-algebra
+  adjoin/one-square-root-for-all: ring.roots.sum-squares uses ana.complex.fundamental-algebra
 pid-modules/which-matrices-equivalent-over-integers:
   infinite-abelian/which-abelian-groups-can-always: mod.pid.solve-integers uses grp.abelian.homomorphisms-into-divisible-extend
   pid-modules/what-modules-over-principal-ideal: mod.pid.smith uses mod.pid.submodule-free
@@ -768,23 +768,6 @@ ore/when-every-element-fraction:
   choice/how-many-forms-choice-appear: ring.ore.goldie uses grp.order.zorn
   complete-reducibility/what-group-algebra: ring.ore.goldie uses ring.noncomm.wedderburn
   semisimple/what-schur-s-lemma-say: ring.ore.goldie uses ring.noncomm.semisimple
-adjoin/how-degrees-multiply:
-  basis/when-family-give-every-vector: fld.tower.count uses lin.coords.test, and 1 more
-adjoin/what-one-algebraic-number-generate:
-  polynomial-choices/when-do-values-decide: ring.splitting.root uses ring.poly.product-degree
-  polynomials/x-itself: ring.splitting.root uses ring.content.units
-  ring-actions/how-many-basis-elements: ring.splitting.quotient uses ring.maximal.field
-adjoin/when-two-ways-adding-roots:
-  adjoin/what-one-algebraic-number-generate: fld.choices.count uses fld.choices.powers, and 3 more
-  polynomial-choices/when-do-values-decide: ring.splitting.determined uses ring.poly.evaluation, and 2 more
-adjoin/there-field-where-nothing-missing:
-  adjoin/what-one-algebraic-number-generate: ring.splitting.all-polynomials uses ring.splitting.root
-  adjoin/when-two-ways-adding-roots: ring.splitting.all-polynomials uses ring.splitting.least
-  choice/how-many-forms-choice-appear: fld.galois.closure uses grp.order.zorn
-  polynomial-choices/when-do-values-decide: ring.splitting.all-polynomials uses ring.poly.product-degree
-  polynomials/when-two-polynomials-share-root: ring.splitting.all-polynomials uses ring.splitting.irreducible
-  polynomials/x-itself: ring.splitting.all-polynomials uses ring.content.units, and 1 more
-  unique-factorisation/why-principal-ideal-domains-factorial: ring.splitting.all-polynomials uses ring.factors.pid-prime
 constructible/which-lengths-out-reach:
   seen-from-below/why-sums-stay-algebraic: fld.draw.block uses fld.tower.obstruction, and 1 more
 constructible/which-polygons-can-drawn:
@@ -796,17 +779,6 @@ constructible/which-polygons-can-drawn:
   p-groups/how-many-subgroups-each-order: fld.galois.polygons uses grp.pgroups.subgroups-of-every-order
 constructible/what-can-one-tool-alone:
   constructible/what-each-stroke-pencil-solve: geo.constructions.poncelet-steiner uses fld.draw.circles, and 1 more
-separable/what-derivative-detect:
-  first-rings/what-characteristic: ring.multiple.characteristic-zero uses ring.characteristic.divisibility, and 2 more
-  first-rings/wrong-formula: ring.multiple.finite uses ring.characteristic.prime-power, and 1 more
-  polynomials/how-repeated-factors-removed: ring.multiple.finite uses ring.multiple.descent, and 3 more
-  polynomials/x-itself: ring.multiple.characteristic-zero uses ring.content.units, and 3 more
-separable/what-replaces-symmetry-when-there:
-  dimension-ring/what-kahler-s-differential-measure: ring.differentials.separable uses ring.differentials.kaehler
-  seen-from-below/one-equation-or-none: fld.inseparable.derivations uses fld.choices.powers
-  separable/what-derivative-detect: ring.differentials.separable uses ring.multiple.irreducible
-  separable/when-one-element-enough-generate: ring.differentials.separable uses fld.galois.primitive
-  symmetric-extension/when-many-enough: ring.differentials.separable uses fld.galois.equivalent
 galois/why-nothing-lost-either-direction:
   galois/what-all-eighth-roots-unity: fld.fixing.bounds uses fld.fixing.rows, and 1 more
 galois/what-common-all-such-reversals:
@@ -910,7 +882,7 @@ transcendence/every-field-between-k-kt:
   polynomials/what-content-polynomial-carry: fld.transcendental.function-degree uses ring.content.descend, and 1 more
   seen-from-below/a-space-with-a-product: fld.transcendental.lueroth uses fld.tower.degree
 transcendence/what-derivations-see:
-  adjoin/when-two-ways-adding-roots: fld.transcendental.derivations uses fld.choices.count
+  adjoin/what-all-roots-cost: fld.transcendental.derivations uses fld.choices.count
   places-for-a-field/how-many-places: fld.transcendental.derivations uses fld.choices.split
   seen-from-below/a-space-with-a-product: fld.transcendental.derivations uses fld.tower.degree
   transcendence/what-algebraic-independence: fld.transcendental.derivations uses fld.transcendental.basis
@@ -927,7 +899,7 @@ ordered/what-special-about-real-numbers:
   real-algebra/which-statements-about-real-numbers: logic.real.closure uses logic.real.sturm
   separable/when-one-element-enough-generate: logic.real.closure uses fld.galois.primitive
 ordered/when-function-never-negative-sum:
-  adjoin/there-field-where-nothing-missing: ring.roots.sum-squares uses ana.complex.fundamental-algebra
+  adjoin/one-square-root-for-all: ring.roots.sum-squares uses ana.complex.fundamental-algebra
   choice/how-many-forms-choice-appear: logic.real.positivstellensatz uses grp.order.zorn
   definable/what-can-defined-with-addition: logic.real.positivstellensatz uses logic.real.transfer, and 1 more
   ordered/what-prevents-order: logic.real.seventeen uses logic.real.orders
@@ -2049,7 +2021,7 @@ reciprocity/how-far-least-nonsquare:
 gauss-sums/what-gauss-jacobi-sums:
   cyclic/units-prime: nt.finite-equations.diagonal uses grp.abelian.finite-subgroup-of-field-cyclic
   finite-fields/which-contains-which: nt.finite-equations.hasse-davenport uses fld.finite.fixed-field
-  separable/what-derivative-detect: nt.finite-equations.hasse-davenport uses ring.multiple.finite
+  separable/how-often-repeated: nt.finite-equations.hasse-davenport uses ring.multiple.finite
 gauss-sums/how-many-points-has-curve:
   gauss-sums/what-gauss-jacobi-sums: nt.finite-equations.cubic uses nt.finite-equations.diagonal, and 1 more
 diophantine/which-chains-solutions-grow-from:
@@ -2219,7 +2191,7 @@ local-global/what-all-local-fields:
   pid-modules/what-modules-over-principal-ideal: nt.local-fields.extension uses mod.pid.torsion-free, and 1 more
 local-global/which-extensions-tame:
   local-global/what-all-local-fields: nt.local-fields.finitely-many uses nt.local-fields.expansion, and 5 more
-  separable/what-derivative-detect: nt.local-fields.different uses ring.multiple.finite, and 1 more
+  separable/how-often-repeated: nt.local-fields.different uses ring.multiple.finite, and 1 more
   symmetric-extension/when-many-enough: nt.local-fields.krasner uses fld.galois.equivalent, and 1 more
 local-global/what-formal-group-generate:
   local-global/what-all-local-fields: nt.lcf.existence uses nt.local-fields.expansion, and 3 more
@@ -2571,7 +2543,7 @@ hyperbolic-dyn/what-horseshoe-contain:
   fixed/which-points-come-in: top.hyperbolic-dynamics.homoclinic uses top.hyperbolic-dynamics.stable
   implicit/what-invertible-derivative-give: top.hyperbolic-dynamics.homoclinic uses ana.contract.perturbation
 complex-dyn/what-julia-set:
-  adjoin/there-field-where-nothing-missing: ana.complex-dynamics.fatou-julia uses ana.complex.fundamental-algebra
+  adjoin/one-square-root-for-all: ana.complex-dynamics.fatou-julia uses ana.complex.fundamental-algebra
   conformal/what-can-function-omit: ana.complex-dynamics.blow-up uses ana.complex-dynamics.montel-two, and 1 more
   conformal/when-families-functions-have-limits: ana.complex-dynamics.fatou-julia uses ana.conformal.montel, and 1 more
   holomorphic/where-can-it-be-largest: ana.complex-dynamics.fatou-julia uses ana.complex.open-mapping

@@ -204,7 +204,7 @@ def no_preferred_root():
     for cx, _ in (A, B):
         parts += [path("h", (cx - 44, cy), (cx + 44, cy)), path("h", (cx, 20), (cx, 144)), text(cx + 32, cy + 16, "1"), dot("c", cx + r, cy, 3)]
     up, down = cy - r, cy + r
-    parts += [arrow(A[0], up, B[0], up), arrow(A[0], down, B[0], down), arrow(A[0], up, B[0], down, 9, "h"), arrow(A[0], down, B[0], up, 9, "h")]
+    parts += [arrow(A[0], up, B[0], up, 27), arrow(A[0], down, B[0], down, 27), arrow(A[0], up, B[0], down, 27, "h"), arrow(A[0], down, B[0], up, 27, "h")]
     parts += [dot("a", A[0], up), dot("b", A[0], down), dot("a", B[0], up), dot("a", B[0], down)]
     parts += [text(A[0] - 14, up + 2, "x", "i"), text(A[0] - 18, down + 8, "−x", "i")]
     y = (B[0] + r * math.cos(2 * math.pi / 3), cy - r * math.sin(2 * math.pi / 3))

@@ -742,3 +742,33 @@ with Fig("kernellines", 222) as f:
     f.arrow(ox - 96, 178, ox - 96, 198, 0, cut=(0, 0)); f.text(ox - 88, 194, "_T_", "start")
     x, y = at(2.3, 4.6); f.text(x, y - 5, "ker _T_")
     f.text(at(6.6, 0)[0] + 2, at(6.6, 6.6 * c[1] / c[0])[1] - 6, "_C_", "end"); f.text(236, 192, "im _T_", "end")
+
+# Baskets of apples (to the right, one is 14 wide) and loaves (upwards, one is 34 high). A loaf is exchanged for 4 apples,
+# so baskets with the same x + 4y are worth the same.
+with Fig("fairlines", 190) as f:
+    ox, oy = 66, 130
+    at = lambda x, y: (ox + 14 * x, oy - 34 * y)
+    f.path("M8 130H248", "h"); f.path("M66 14V178", "h")
+    for w in (0, 4, 8, 12):
+        a, b = (-4 if w < 12 else -1), (min(12.5, w + 5))
+        f.line(*at(a, (w - a) / 4), *at(b, (w - b) / 4), "x" if w == 8 else "l" if w == 0 else "h")
+    for p in ((8, 0), (4, 1), (0, 2)):
+        f.dot(*at(*p), "a")
+    f.dot(*at(0, 0), "c")
+    f.text(at(8, 0)[0] + 6, at(8, 0)[1] - 9, "8 apples", "start", 12)
+    f.text(at(4, 1)[0] + 8, at(4, 1)[1] - 6, "4 apples, 1 loaf", "start", 12)
+    f.text(at(0, 2)[0] + 8, at(0, 2)[1] - 6, "2 loaves", "start", 12)
+    f.text(at(5, -1.25)[0] + 6, at(5, -1.25)[1] + 6, "_W_", "start")
+
+# Two cosets L and M of W, and two choices of a vector from each. Both sums lie on L + M.
+with Fig("twopairs", 190) as f:
+    O = (36, 168)
+    at = lambda a, k: (O[0] + a, O[1] - .28 * a - 34 * k)
+    for k, n, c in ((0, "_W_", "l"), (1, "_L_", "h"), (2, "_M_", "h"), (3, "_L_ + _M_", "x")):
+        f.line(*at(-24, k), *at(170, k), c); f.text(at(170, k)[0] + 6, at(170, k)[1] + 4, n, "start", 13)
+    f.dot(*at(0, 0), "c"); f.text(O[0], O[1] + 18, "0", size=13)
+    for a, b, c in ((20, 0, "a"), (84, 56, "b")):
+        p, q, r = at(a, 1), at(b, 2), at(a + b, 3)
+        f.line(*at(0, 0), *p, "h"); f.line(*at(0, 0), *q, "h"); f.line(*p, *r, "h"); f.line(*q, *r, "h")
+        for z in (p, q, r):
+            f.dot(*z, c, 4.2)

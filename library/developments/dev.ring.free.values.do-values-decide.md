@@ -207,7 +207,7 @@ In (b), suppose that somebody has asked, and believes that the polynomial is kno
 +++
 (a) The coefficients are not negative and have the sum $s$, so each is at most $s$, and so less than $N$. Now $p(N) = c_0 + N(c_1 + c_2N + \cdots)$ with $0 \le c_0 < N$. So $c_0$ is the remainder on division by $N$. The quotient is $c_1 + c_2N + \cdots$, and its remainder is $c_1$, and so on. The numbers $c_i$ are the digits of $p(N)$ if one counts with the base $N$.
 
-The second question depends on the first answer. If one always asks at $1$ and $10$, then $X^2 + 10$ and $11X$ give the same answers, $11$ and $110$. In the same way $X^2 + ab$ and $(a + b)X$ agree at $a$ and at $b$, if $a, b \ge 0$, so no two such questions that are fixed beforehand will do.
+The second question depends on the first answer. If one always asks at $1$ and $10$, then $X^2 + 10$ and $11X$ give the same answers, $11$ and $110$. In the same way $X^2 + ab$ and $(a + b)X$ agree at $a$ and at $b$, and for $a, b \ge 0$ they have no negative coefficients, so no two such questions that are fixed beforehand will do.
 
 (b) Suppose that the questions were asked at $a_1, \dots, a_n$ and that $p$ was the polynomial. Then $p + (X - a_1) \cdots (X - a_n)$ would have given the same answers. So it would have led to the same questions. It is a different polynomial, because the product has $X^n$ with the coefficient $1$ and is not $0$.
 :::

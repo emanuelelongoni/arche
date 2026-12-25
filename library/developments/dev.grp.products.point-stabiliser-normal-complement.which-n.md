@@ -141,7 +141,7 @@ For $n = 3, 4, 5$ there are $3$, $6$ and $10$ complements, all conjugate. From $
 
 - To show that a subgroup does not exist, suppose that you have it, and ask what the rest of the group would do to it.
 - Conjugation gives automorphisms. If there would be too many of them, or one of an impossible kind, you have a contradiction.
-- Choose a point. If a normal subgroup has, for each place, exactly one element that sends the chosen point there, name the elements by these places. Then conjugation by a permutation of the whole group that leaves the chosen point alone moves the elements as the permutation moves the names.
+- Choose a point. If a normal subgroup has, for each place, exactly one element that sends the chosen point there, name the elements by these places. Then conjugation by any element of the whole group that leaves the chosen point alone moves the elements as this element moves the names.
 - When an argument begins at a certain number, look at the case just before it, and see what is missing there.
 
 :::write whole-proof proof | One proof from memory

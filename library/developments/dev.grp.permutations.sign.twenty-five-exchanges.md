@@ -31,7 +31,7 @@ $$(1\,2\,3) = (1\,3)(1\,2) .$$
 
 [^recall]: Every permutation of finitely many points is a [product of disjoint cycles](/read/dev.grp.permutations.cycle-decomposition.eight-shuffles), in one way only up to the order of the cycles. In a product the factor on the right acts first. When we count cycles, a point that stays where it is counts as a cycle of length $1$.
 
-Follow the points. $1$ goes to $2$, and the other factor leaves $2$ alone. $2$ goes to $1$ and then to $3$. And $3$ waits until the last step, which sends it to $1$. A longer cycle goes in the same way: in the first line below the points $a_2, \dots, a_{k-1}$ come to $a_1$ one after the other and go on, and $a_k$ comes last and stays, and in the second $a_k$ is handed down, step by step, to $a_1$.
+Follow the points. $1$ goes to $2$, and the other factor leaves $2$ alone. $2$ goes to $1$ and then to $3$. And $3$ waits until the last step, which sends it to $1$. A longer cycle goes in the same way: in the first product below the points $a_2, \dots, a_{k-1}$ come to $a_1$ one after the other and go on, and $a_k$ comes last and stays, and in the second product $a_k$ is handed down, step by step, to $a_1$.
 
 :::atom grp.permutations.cycle-as-transpositions | A cycle as a product of exchanges
 For different points $a_1, \dots, a_k$ with $k \ge 2$,

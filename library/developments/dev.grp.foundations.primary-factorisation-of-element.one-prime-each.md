@@ -120,13 +120,13 @@ Let $g$ have order $4$, and take $m = n = 2$. If $x$ and $y$ commute and have or
 
 To *cut* an element is to write it as a product of two commuting elements of smaller orders. So an element of order $4$ cannot be cut into pieces of orders $2$ and $2$. The same holds in general. If $x$ and $y$ commute and have the orders $m$ and $n$, the order of $xy$ divides $\operatorname{lcm}(m, n)$. If $m$ and $n$ have a common divisor greater than $1$, this is less than $mn$.
 
-So one can cut $g$ between different primes. But if $|g|$ is a power of one prime, one cannot cut $g$ at all. For if $g = xy$ with commuting $x$ and $y$ of orders $m$ and $n$, then $|g|$ divides $\operatorname{lcm}(m, n)$. As $|g|$ is a power of a prime, it divides $m$ or $n$. So one of the two orders is not smaller.
-
 :::pause no
 Can an element of order $8$ be a product of two commuting elements of orders $2$ and $4$?
 +++
 The order of such a product divides $\operatorname{lcm}(2, 4) = 4$.
 :::
+
+So one can cut $g$ between different primes. But if $|g|$ is a power of one prime, one cannot cut $g$ at all. For if $g = xy$ with commuting $x$ and $y$ of orders $m$ and $n$, then $|g|$ divides $\operatorname{lcm}(m, n)$. As $|g|$ is a power of a prime, it divides $m$ or $n$. So one of the two orders is not smaller.
 
 ::drills what-can-be-cut
 

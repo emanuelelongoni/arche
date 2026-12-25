@@ -137,7 +137,7 @@ And why can nobody be more clever, with fewer but longer walks? Look again at si
 [^other-groups]: Choose $a \ne 0$ in $A$. If $za \ne 0$ for every integer $z \ne 0$, solve the equations with integers $z_i$ that are not all $0$, and let $c_i = z_ia$. Otherwise some multiple $b$ of $a$ has a prime number $p$ as its order. Then find integers $z_i$, not all divisible by $p$, that solve the equations modulo $p$, and let $c_i = z_ib$. The [proof](/atom/comb.heights.tree) has the details.
 
 :::note
-*The same thing as equations.* To look for heights is to solve one linear equation for each edge. That [only a contradiction](/read/dev.lin.systems.obstruction.no-solution) can prevent a solution holds for all linear equations with real numbers. A contradiction is a combination of the equations that says $0 = 1$. Here one need not look at all combinations. If there is a contradiction, the equations along some cycle already add up to one: they say $0 = s$ with $s \ne 0$.
+*The same thing as equations.* To look for heights is to solve one linear equation for each edge. That [only a contradiction](/read/dev.lin.systems.obstruction.no-solution) can prevent a solution holds for all linear equations with real numbers. A contradiction is a combination of the equations that says $0 = 1$. Here one need not look at all combinations. If there is a contradiction, the equations along some cycle already add up to $0 = s$ with $s \ne 0$. Divide by $s$, and this says $0 = 1$.
 :::
 
 ::drills tests

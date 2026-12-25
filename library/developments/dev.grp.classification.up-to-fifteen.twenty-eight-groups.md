@@ -158,7 +158,7 @@ Now let there be only one subgroup $\langle c \rangle$ of order $3$. It is norma
 
 Let $K = C_4$. If its generator commutes with $c$, then $G = C_{12}$. If it inverts $c$, we get a group that is called the *dicyclic group* $\mathrm{Dic}_3$. Let $b$ generate $K$. Then $b^2$ commutes with $c$, so $a = cb^2$ has order $6$. And $a^3 = b^2$ and $bab^{-1} = a^{-1}$.
 
-Let $K = V_4$. If all its elements commute with $c$, then $G = C_6 \times C_2$. Otherwise one of the three elements of order $2$ commutes with $c$ and the two others invert it. For each of the three is the product of the two others. Such a product commutes with $c$ if both factors do or if both invert it, and inverts $c$ if only one of them does. It does not matter which one it is, since one can rename them. This group is $D_6$, the group of the symmetries of a regular hexagon. There the turn by a third of a circle is $c$, the half turn commutes with it, and the reflections invert it.
+Let $K = V_4$. If all its elements commute with $c$, then $G = C_6 \times C_2$. Otherwise one of the three elements of order $2$ commutes with $c$ and the two others invert it. For each of the three is the product of the two others. Such a product commutes with $c$ if both factors do or if both invert it, and inverts $c$ if only one of them does. It does not matter which of the three commutes with $c$, since one can rename them. This group is $D_6$, the group of the symmetries of a regular hexagon. There the turn by a third of a circle is $c$, the half turn commutes with it, and the reflections invert it.
 
 :::atom grp.classification.order-12 | Five groups
 A group with $12$ elements is isomorphic to exactly one of the following.

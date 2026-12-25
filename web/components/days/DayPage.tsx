@@ -21,6 +21,12 @@ const SHOWS: Record<PostId, ComponentType<PostProps>> = {
   midnight: dynamic(() => import("./Midnight")),
   names: dynamic(() => import("./Names")),
 };
+const STORY = "#story";
+/** Goes to the place of the story as soon as it is there. The text is fetched only then. */
+const goTo = (story: HTMLElement | null) => {
+  story?.scrollIntoView({ block: "start" });
+  story?.focus({ preventScroll: true });
+};
 /** The special readings. A day may do without one. */
 const STORIES: Partial<Record<PostId, ComponentType>> = {
   whole: dynamic(() => import("./stories/Whole")),
@@ -60,6 +66,20 @@ export function DayPage({ date, home = false }: { date: string; home?: boolean }
   }, [home]);
 
   const at = home ? today : date;
+  // The story is closed until somebody asks for it: by the button, or by an address that ends in #story. The way back closes it.
+  const [told, tell] = useState(false);
+  useEffect(() => {
+    const look = () => tell(location.hash === STORY);
+    look();
+    window.addEventListener("popstate", look);
+    return () => window.removeEventListener("popstate", look);
+  }, [at]);
+  const close = () => {
+    tell(false);
+    history.replaceState(history.state, "", location.pathname);
+    document.querySelector<HTMLElement>(".stage__read")?.focus();
+    scrollTo({ top: 0 });
+  };
   const shown = shownOn(at);
   const mine = home && door !== null && door !== "day";
   if (!shown || (!home && date > today))
@@ -99,7 +119,16 @@ export function DayPage({ date, home = false }: { date: string; home?: boolean }
       )}
       {!mine && (
         <div className="front__day">
-          <div ref={stage} onPointerDown={() => (touched.current = true)} onKeyDown={() => (touched.current = true)}>
+          <div
+            ref={stage}
+            onPointerDown={() => (touched.current = true)}
+            onKeyDown={() => (touched.current = true)}
+            onClick={(e) => {
+              if ((e.target as HTMLElement).closest("a")?.hash !== STORY) return;
+              if (told) goTo(e.currentTarget.parentElement!.querySelector(".told"));
+              tell(true);
+            }}
+          >
             <Show key={at} post={shown.post} />
           </div>
           <div className="dateline">
@@ -146,7 +175,16 @@ export function DayPage({ date, home = false }: { date: string; home?: boolean }
             </p>
           )}
           {home && <WhereYouWere />}
-          {Tells && <Tells />}
+          {Tells && told && (
+            <div className="told" ref={goTo} tabIndex={-1}>
+              <Tells />
+              <p data-style={shown.post.id}>
+                <button type="button" onClick={close}>
+                  Close the story
+                </button>
+              </p>
+            </div>
+          )}
           <section className="ways">
             <h2>From here into the library</h2>
             <ul>

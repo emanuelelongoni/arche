@@ -62,13 +62,12 @@ references:
 - tech.slide-across-the-diamond
 annotations:
   uses_note:
-  - '[[grp.linear.normal-subgroups-of-primitive-groups]], [[grp.linear.transitive-subgroup-factorisation]],
-    [[grp.cosets.product-is-subgroup]], [[grp.homs.second-isomorphism]], [[grp.solvable.abelian-quotient-criterion]],
-    [[grp.homs.correspondence]].'
+  - '[[grp.linear.normal-subgroups-of-primitive-groups]], [[grp.linear.transitive-subgroup-factorisation]], [[grp.cosets.product-is-subgroup]],
+    [[grp.homs.second-isomorphism]], [[grp.solvable.abelian-quotient-criterion]], [[grp.homs.correspondence]].'
   packaging:
   - 'Direct. Techniques: [[tech.multiply-by-a-normal-subgroup]] (the subgroup $NA$), [[tech.slide-across-the-diamond]]
-    (step 5), [[tech.catch-one-generator-and-conjugate]] in the form "a normal subgroup containing $A$
-    contains all its conjugates" (step 4).'
+    (step 5), [[tech.catch-one-generator-and-conjugate]] in the form "a normal subgroup containing $A$ contains
+    all its conjugates" (step 4).'
 requires:
 - atom: grp.linear.iwasawa-factorisation-for-normal-subgroups
   capability: apply
@@ -83,3 +82,14 @@ requires:
 - atom: grp.homs.correspondence
   capability: apply
   reason: Classify normal subgroups of the quotient by the action kernel.
+lean:
+  path: lean/Arche/Lessons/CertFour/LinIwasawa/Iwasawa.lean
+  declaration: Arche.Lessons.CertFour.LinIwasawa.Iwasawa.criterion
+  scope: 'Both statements of the criterion for a primitive action and a subgroup A with (i) A normal in G_x, (ii)
+    A abelian, (iii) conjugates generating G: each normal N lies in the kernel K, or G = NA and G'' ≤ N, with the
+    consequence that N ≤ K or G'' ≤ N; and if G = G'' then G/K is a simple group (IsSimpleGroup, which includes
+    non-trivial). Primitive (own structure in Shared.lean: at least two points, transitive, and the blocks are exactly
+    the singletons and the full set, a block being a nonempty B with each gB equal to B or disjoint from it). As
+    in the atom: the factorisation, the second isomorphism A/(A ∩ N) ≅ G/N built from the projection, G/N abelian,
+    and the correspondence for the quotient by K. The comments after the statement on why each hypothesis is needed
+    are left out. Mathlib''s Iwasawa structure is not used.'

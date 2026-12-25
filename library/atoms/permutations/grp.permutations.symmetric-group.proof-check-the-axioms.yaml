@@ -35,3 +35,11 @@ requires:
 - atom: grp.foundations.group
   capability: apply
   reason: Verify the group axioms for composing bijections.
+lean:
+  path: lean/Arche/Lessons/CertFour/PermSign/SymmetricGroup.lean
+  declaration: Arche.Lessons.CertFour.PermSign.SymmetricGroup.groupLaws
+  scope: 'Statement: for every set X the set of bijective maps from X to X carries a group structure whose product
+    is composition, whose identity is the identity map and whose inverse of f is a map that undoes f on both sides.
+    Proof as in the atom: the composite of two bijections is undone by the composite of the inverses in the other
+    order, associativity and identity pointwise, the inverse of a bijection. It is built on maps, not on Mathlib''s
+    group Equiv.Perm.'

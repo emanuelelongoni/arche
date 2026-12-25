@@ -679,7 +679,7 @@ Because a complex derivative forbids every distortion, and this makes walks roun
 
 *What belongs here.* A reading belongs if its theorems hold for every function with a complex derivative at each point of an open set of the plane and need nothing but discs and triangles. What a loop round a hole picks up is asked in *What does an integral round a loop pick up?* Continuation along paths, functions with given zeros, and maps of whole regions have inquiries of their own.
 
-1. **What does complex differentiability say about directions?** 3 atoms.
+1. **What does complex differentiability say about directions?** **Exists:** `dev.ana.complex.cauchy-riemann.square-every-point`. 3 atoms.
    - *Answer:* That they are all treated alike. Near a point a map of the plane with a derivative follows $h\mapsto ah+b\bar h$ with two complex numbers $a$ and $b$. The first part turns and stretches, the second reflects as well. Together they press a circle into an ellipse. A complex derivative exists when there is no second part, and then small circles stay nearly round and angles are kept wherever the derivative is not $0$. Sums of powers have it.
    - *Opening:* Square every point of the plane. The line of all $1+iy$ becomes a parabola, and so does the line of all $x+i$. The two lines cross at a right angle in $1+i$. So do the two parabolas in $2i$. But they cross a second time, in $-2i$, again at a right angle, and there the two lines were far apart. Is this luck?
    - *Afterwards the reader can* write any real linear map of the plane as $ah+b\bar h$ and read off whether it is complex linear

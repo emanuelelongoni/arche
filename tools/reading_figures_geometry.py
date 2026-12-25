@@ -915,6 +915,8 @@ with Fig("paper", 170) as f:
         f.dot(*p, "a", 2.8)
     f.dot(*G, "c"); f.dot(*X, "b"); label(f, X, "_X_", -14, 0)
     f.text(120, 38, "_l_"); f.text(84, 130, "_m_")
+    for n, x, y in (("b", 52, 110), ("c", 80, 93), ("a", 78, 64), ("a′", 203, 92), ("o", 104, 154), ("b′", 122, 95), ("c′", 149, 46)):
+        f.text(x, y, f"_{n[0]}_" + n[1:], size=13)
 
 L, M, x1, x2, TALL = (26, 62), (224, 108), (72, 190), (156, 10), (6, 6, 244, 194)
 with Fig("short", 200) as f:
@@ -922,16 +924,16 @@ with Fig("short", 200) as f:
     label(f, L, "_L_", 0, -9); label(f, M, "_M_", 0, -9); f.text(162, 34, "_x_")
 
 with Fig("solution", 200) as f:
-    B, C = [cross(x1, x2, (0, y), (9, y)) for y in (57.7, 28.9)]
-    A, A2 = cross(B, L, C, M), (98.3, 144.1)
-    O = cross(A, A2, (126.8, 0), (126.8, 9)); B2, C2 = cross(O, B, L, A2), cross(O, C, M, A2); P = cross(B2, C2, x1, x2)
+    B, C = [cross(x1, x2, (0, y), (9, y)) for y in (151, 125.3)]
+    A, A2 = cross(B, L, C, M), (92.5, 95.9)
+    O = cross(A, A2, (60.1, 0), (60.1, 9)); B2, C2 = cross(O, B, L, A2), cross(O, C, M, A2); P = cross(B2, C2, x1, x2)
     assert abs((M[0] - L[0]) * (P[1] - L[1]) - (M[1] - L[1]) * (P[0] - L[0])) < 1e-6
     f.path("M6 6H244V194H6Z", "h"); sheet(f, x1, x2, box=TALL)
     for ps in ((B, L, A), (C, M, A), (L, A2, B2), (M, A2, C2), (O, A, A2), (O, B, B2), (O, C, C2), (B2, C2, P)):
         ps = sorted(ps); f.line(*ps[0], *ps[-1], "h")
-    assert all(math.dist(p, q) < .75 * math.dist(L, M) for t in ((B, L, A), (C, M, A), (L, A2, B2), (M, A2, C2), (O, A, A2), (O, B, B2), (O, C, C2), (B2, C2, P)) for p in t for q in t)
+    assert all(math.dist(p, q) < 5 / 6 * math.dist(L, M) for t in ((B, L, A), (C, M, A), (L, A2, B2), (M, A2, C2), (O, A, A2), (O, B, B2), (O, C, C2), (B2, C2, P)) for p in t for q in t)
     f.path(f"M{L[0]} {L[1]}L{M[0]} {M[1]}", "h", ' stroke-dasharray="1 5"')
-    for q, n, d in ((B, "B", (-7, -7)), (C, "C", (-11, 3)), (A, "A", (11, -4)), (A2, "A′", (-6, 17)), (O, "O", (11, 0)), (B2, "B′", (4, 19)), (C2, "C′", (13, 5)), (L, "L", (0, -9)), (M, "M", (11, -5)), (P, "", (0, 0))):
+    for q, n, d in ((B, "B", (6, 18)), (C, "C", (13, 9)), (A, "A", (-12, 3)), (A2, "A′", (3, -9)), (O, "O", (-11, 9)), (B2, "B′", (11, 12)), (C2, "C′", (6, -8)), (L, "L", (0, -9)), (M, "M", (11, -5)), (P, "", (0, 0))):
         f.dot(*q, "b" if n in ("L", "M") else "a" if n else "c", 3.2)
         if n:
             label(f, q, f"_{n[0]}_" + n[1:], *d)

@@ -1089,3 +1089,9 @@ import Arche.Developments.SevenTrees.Claim4
 import Arche.Developments.SevenTrees.Claim5
 import Arche.Developments.SevenTrees.Claim6
 import Arche.Developments.SevenTrees.Claim7
+import Arche.Developments.OffThePaper.Claim1
+import Arche.Developments.OffThePaper.Claim2
+import Arche.Developments.OffThePaper.Claim3
+import Arche.Developments.OffThePaper.Claim4
+import Arche.Developments.OffThePaper.Claim5
+import Arche.Developments.OffThePaper.Claim6

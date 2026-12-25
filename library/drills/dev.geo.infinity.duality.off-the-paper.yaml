@@ -22,10 +22,12 @@ piles:
     explanation: 'The two points demand $a + b + 1 = 0$ and $a + 2b + 4 = 0$. The difference is $b + 3 = 0$. So $b = -3$
       and $a = 2$. Test: $2 - 3 + 1 = 0$ and $2 - 6 + 4 = 0$.'
     lean:
-      status: open
+      status: certified
       path: lean/Arche/Drills/Items/OffThePaper.lean
       declaration: Arche.Drills.Items.OffThePaper.line_through_two
-      scope: To be written.
+      scope: 'Over the rational numbers, ax + by + z = 0 is an equation of the line through [1 : 1 : 1] and [1 : 2 : 4]
+        exactly for a = 2 and b = -3. The two points demand the two equations of the explanation, and there is exactly one
+        line through them.'
   - id: dev.geo.infinity.duality.off-the-paper/common-point
     marks: {purpose: compute-incidence, capability: apply, about: [geo.infinity.space], needs: [], world: coordinates, load: 1,
       belief: The common point has the difference of the two equations as coordinates.}
@@ -41,10 +43,11 @@ piles:
     explanation: 'The sum of the two equations is $3x - 3z = 0$, so $z = x = 1$. Then $y = 2x + z = 3$. Test: $2 - 3 + 1
       = 0$ and $1 + 3 - 4 = 0$.'
     lean:
-      status: open
+      status: certified
       path: lean/Arche/Drills/Items/OffThePaper.lean
       declaration: Arche.Drills.Items.OffThePaper.common_point
-      scope: To be written.
+      scope: 'Over the rational numbers, the lines 2x - y + z = 0 and x + y - 4z = 0 have exactly one common point. It is
+        [1 : 3 : 1], and it has the form [1 : y : z] only for y = 3 and z = 1.'
 - name: translate
   title: Find the partner
   show: 3
@@ -56,9 +59,10 @@ piles:
     marks: {purpose: translate-by-duality, capability: recognise, about: [geo.infinity.duality], needs: [], world: plane,
       load: 1, belief: To dualise is to replace points by lines and leave the rest.}
     form: choice
-    question: In a projective plane over a field let $A, B, C, D$ be four points, no three on a line, and $l$ a line. What
-      is the partner of the sentence "the common point of the lines $AB$ and $CD$ lies on $l$"? Here $a, b, c, d$ are lines,
-      no three through one point, and $L$ is a point.
+    question: Duality exchanges the points and the lines of a projective plane, and "lies on" with "goes through". The sentence
+      that arises is called the partner. In a projective plane over a field let $A, B, C, D$ be four points, no three on
+      a line, and $l$ a line. What is the partner of the sentence "the common point of the lines $AB$ and $CD$ lies on $l$"?
+      Here $a, b, c, d$ are lines, no three through one point, and $L$ is a point.
     options:
     - The common point of the lines $a$ and $b$ lies on the line $c$, and $d$ goes through $L$
     - The line through the points $a \cap b$ and $c \cap d$ goes through $L$
@@ -73,23 +77,27 @@ piles:
     explanation: The points become lines, and the joining line $AB$ becomes the common point of $a$ and $b$. The common
       point of two lines becomes the line that joins two points. And "lies on $l$" becomes "goes through $L$".
     lean:
-      status: open
+      status: certified
       path: lean/Arche/Drills/Items/OffThePaper.lean
       declaration: Arche.Drills.Items.OffThePaper.partner_in_the_plane
-      scope: To be written.
+      scope: 'For every projective plane over any field: the sentence, read for the lines a, b, c, d and the point L in
+        the plane of lines, says exactly that the line through a ∩ b and c ∩ d goes through L. For lines of which no three
+        go through one point the other three options are always false, while the keyed one holds for some points L and fails
+        for others. That ''partner'' means this reading in the plane of lines is a definition and is not proved.'
   - id: dev.geo.infinity.duality.off-the-paper/partner-in-space
     marks: {purpose: translate-by-duality, capability: recognise, about: [geo.infinity.duality], needs: [], world: space,
       load: 2, belief: 'In space, too, points and lines are exchanged.'}
     form: choice
-    question: 'In every projective space of dimension $3$ over a field we have: a line and a point that is not on it lie
-      in exactly one common plane. What is the partner of this theorem?'
+    question: 'In dimension $3$ duality exchanges points and planes, turns lines into lines, and turns "is contained in"
+      round. The theorem that arises is called the partner. In every projective space of dimension $3$ over a field we have:
+      a line and a point that is not on it lie in exactly one common plane. What is the partner of this theorem?'
     options:
     - A line and a plane that does not contain it have no common point
     - Two different lines lie in exactly one common plane
     - A line and a plane that does not contain it have exactly one common point
     - Two different planes have exactly one common line
     notes:
-    - Try a line and a plane in a projective space.
+    - Can a line miss a plane in a projective space of dimension $3$?
     - What does a line become in dimension $3$?
     - ''
     - Which sentence on points is the partner of this one?
@@ -97,17 +105,21 @@ piles:
     explanation: In dimension $3$ a flat of dimension $d$ becomes one of dimension $2 - d$. So the point becomes a plane,
       the plane a point, and the line a line. "Lie in a common plane" becomes "go through a common point".
     lean:
-      status: open
+      status: certified
       path: lean/Arche/Drills/Items/OffThePaper.lean
       declaration: Arche.Drills.Items.OffThePaper.partner_in_space
-      scope: To be written.
+      scope: 'For every projective space of dimension 3 over any field: the theorem and the keyed option are true, and each
+        says in the space what the other says in the dual space. Option 0 is false, since a line and a plane always meet,
+        and option 1 is false, since some two different lines lie in no common plane. Option 3 is true, but it is the partner
+        of the theorem that two different points lie on exactly one line.'
   - id: dev.geo.infinity.duality.off-the-paper/partner-dimensions
     marks: {purpose: translate-by-duality, capability: apply, about: [geo.infinity.duality], needs: [], world: space, load: 2,
       belief: The partner of a flat of dimension d has the dimension n minus d.}
     form: numbers
-    question: In a projective space of dimension $5$ over a field two flats $F$ and $G$ have the dimensions $2$ and $3$,
-      and exactly one common point. What are the dimensions of the partner flats $F^\perp$ and $G^\perp$, and of the join
-      of $F^\perp$ and $G^\perp$?
+    question: For a flat $F = \mathbb P(U)$ of $\mathbb P(W)$ the partner $F^\perp$ is the flat of $\mathbb P(W^*)$ that
+      belongs to the linear functions that are $0$ on $U$. In a projective space of dimension $5$ over a field two flats
+      $F$ and $G$ have the dimensions $2$ and $3$, and exactly one common point. What are the dimensions of the partner
+      flats $F^\perp$ and $G^\perp$, and of the join of $F^\perp$ and $G^\perp$?
     rows:
     - dimension of $F^\perp$
     - dimension of $G^\perp$
@@ -121,10 +133,13 @@ piles:
       $0$, and its partner has the dimension $4$. Check: $2 + 1 = 4 + (-1)$. The two partners have no common point, and
       the join of $F$ and $G$ is the whole space.'
     lean:
-      status: open
+      status: certified
       path: lean/Arche/Drills/Items/OffThePaper.lean
       declaration: Arche.Drills.Items.OffThePaper.partner_dimensions
-      scope: To be written.
+      scope: 'For every projective space of dimension 5 over any field, and flats of dimensions 2 and 3 with exactly one
+        common point: the partners have the dimensions 2 and 1, and their join has the dimension 4 and is the partner of
+        the intersection. The partners have no common point, and the join of the two flats is the whole space. Such flats
+        exist.'
 - name: sums
   title: Choose the factors
   show: 2
@@ -134,31 +149,33 @@ piles:
   items:
   - id: dev.geo.infinity.duality.off-the-paper/which-common-point
     marks: {purpose: three-sums, capability: apply, about: [geo.infinity.desargues], needs: [], world: plane, load: 2, belief: The
-        common point of two lines is given by a sum.}
+        factors of the vectors do not matter.}
     form: choice
-    question: Let $O, A, B$ be points of a projective plane over $\mathbb R$ that are not on a line. Let $o = a + a' = b
-      + b'$ be a vector of $O$, where $a, a', b, b'$ are vectors of the points $A, A', B, B'$. All five points are different.
+    question: Let $O, A, B$ be points of a projective plane over $\mathbb R$ that are not on a line. Let $o = 2a + a' =
+      3b + b'$ be a vector of $O$, where $a, a', b, b'$ are vectors of the points $A, A', B, B'$. All five points are different.
       Which vector belongs to the common point of the lines $AB$ and $A'B'$?
     options:
+    - $2a - 3b$
     - $a - b$
-    - $a + b$
-    - $a - b'$
-    - $a + a'$
+    - $2a + 3b$
+    - $3a - 2b$
     notes:
     - ''
     - Is it a combination of $a'$ and $b'$?
-    - Is it a combination of $a$ and $b$?
-    - Which point does it belong to?
+    - Is it a combination of $a'$ and $b'$?
+    - Is it a combination of $a'$ and $b'$?
     answer: 0
-    explanation: We have $a - b = b' - a'$. So this vector is a combination of $a$ and $b$, and also of $a'$ and $b'$. It
-      is not $0$, since $A \neq B$. The vectors $o, a, b$ are independent. The vector $a + b = 2o - a' - b'$ is a combination
-      of $a'$ and $b'$ only if $2o$ is one. But a combination $s(o - a) + t(o - b)$ is $2o$ for no $s$ and $t$. The other
-      two vectors are not combinations of $a$ and $b$.
+    explanation: We have $2a - 3b = b' - a'$. So this vector is a combination of $a$ and $b$, and also of $a'$ and $b'$.
+      It is not $0$, since $A \neq B$. The two lines are different, so they have no other common point. The other three
+      vectors are combinations of $a$ and $b$ that are not multiples of $2a - 3b$, because $a$ and $b$ are independent.
     lean:
-      status: open
+      status: certified
       path: lean/Arche/Drills/Items/OffThePaper.lean
       declaration: Arche.Drills.Items.OffThePaper.which_common_point
-      scope: To be written.
+      scope: 'For every real projective plane and all points and vectors as in the drill: the lines AB and A''B'' are different
+        and have exactly one common point, and it is that of 2a - 3b = b'' - a'', which is not zero. The three other vectors
+        are combinations of a and b, but not multiples of 2a - 3b and not combinations of a'' and b'', so their points are
+        not on A''B''. Such points and vectors exist.'
   - id: dev.geo.infinity.duality.off-the-paper/find-the-axis
     marks: {purpose: three-sums, capability: apply, about: [geo.infinity.desargues], needs: [], world: coordinates, load: 2,
       belief: 'One may take any vectors for the points, without fitting the factors.'}
@@ -176,16 +193,18 @@ piles:
       those of $(2,-1,0)$, $(0,1,-1)$ and $(-2,0,1)$, whose sum is $0$. The first gives $2 - b = 0$, the second $b - c =
       0$. So the line is $x + 2y + 2z = 0$, and it contains the third point, too.
     lean:
-      status: open
+      status: certified
       path: lean/Arche/Drills/Items/OffThePaper.lean
       declaration: Arche.Drills.Items.OffThePaper.find_the_axis
-      scope: To be written.
+      scope: Over the rational numbers, the three pairs of sides have exactly one common point each, those of (2, -1, 0),
+        (0, 1, -1) and (-2, 0, 1), whose sum is zero. All three lie on x + by + cz = 0 exactly for b = 2 and c = 2, and
+        the first two points alone give this.
 - name: allowed
   title: May one exchange?
   show: 2
   place: after the pause on the names
-  note: '*Read the sentence for hidden words.* Lengths, midpoints, angles, parallels and circles need more than points and
-    lines. And ask where the sentence holds: in every plane of the kind, or only in one?'
+  note: '*Read the sentence for hidden words.* Lengths, midpoints, angles and circles need more than points, lines and "lies
+    on". And ask where the sentence holds. Some need a plane in which two lines may fail to meet.'
   items:
   - id: dev.geo.infinity.duality.off-the-paper/which-have-a-partner
     marks: {purpose: say-what-may-be-exchanged, capability: recognise, about: [geo.infinity.duality], needs: [], world: plane,
@@ -214,10 +233,14 @@ piles:
       three lines; there are four lines, no three through one point. The midpoints of sides, and parallel lines, belong
       to an affine plane: in a projective plane any two lines meet, and nothing says which point is halfway.'
     lean:
-      status: open
+      status: certified
       path: lean/Arche/Drills/Items/OffThePaper.lean
       declaration: Arche.Drills.Items.OffThePaper.which_have_a_partner
-      scope: To be written.
+      scope: 'For every projective plane over any field: the options 0, 3 and 4 and their three partners are true. Any two
+        lines meet, so no line through a point outside a line fails to meet it, and option 2 is false. For option 1 it is
+        proved that projective maps that keep the three corners of a triangle carry any point of a side that is no corner
+        to any other, so points and lines do not single out a midpoint. That a sentence speaks only of points, lines and
+        ''lies on'' is left to judgement.'
   - id: dev.geo.infinity.duality.off-the-paper/how-a-line-moves
     marks: {purpose: say-what-may-be-exchanged, capability: apply, about: [geo.infinity.space], needs: [], world: coordinates,
       load: 1, belief: The coordinates of a line move as those of a point do.}
@@ -239,7 +262,8 @@ piles:
       consists of the points with $\frac{x''}{2} + y'' + z'' = 0$, that is, $x'' + 2y'' + 2z'' = 0$. For example $[1 : -1
       : 0]$ goes to $[2 : -1 : 0]$, and this is on it.'
     lean:
-      status: open
+      status: certified
       path: lean/Arche/Drills/Items/OffThePaper.lean
       declaration: Arche.Drills.Items.OffThePaper.how_a_line_moves
-      scope: To be written.
+      scope: The map carries lines of the real projective plane to lines, and the image of x + y + z = 0 is x + 2y + 2z
+        = 0. It is none of the three other lines, as the points named in the notes show.

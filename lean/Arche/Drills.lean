@@ -490,6 +490,10 @@ import Arche.Drills.Claims.EigenvaluePageB
 import Arche.Drills.Claims.ShortestEquation
 import Arche.Drills.Claims.LeastUpperBounds
 import Arche.Drills.Items.LeastUpperBounds
+import Arche.Drills.Items.FirstIsomorphism
+import Arche.Drills.Claims.FirstIsomorphism
+import Arche.Drills.Items.SubgroupsOfCyclic
+import Arche.Drills.Claims.SubgroupsOfCyclic
 import Arche.Drills.Claims.DerivativeOfAFunction
 import Arche.Drills.Items.DerivativeOfAFunction
 import Arche.Drills.Claims.ConnectedSpaces

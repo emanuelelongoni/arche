@@ -1,0 +1,28 @@
+id: grp.foundations.exponents-of-power-homomorphisms
+kind: statement
+cluster: foundations
+status: draft
+title: The exponents for which powers respect products
+gist: >-
+  The integers n with (xy)^n = x^n y^n are closed under multiplication and under n -> 1 - n, and a sum of two of them belongs to them exactly if the powers commute.
+body: |-
+  Let $G$ be a group, and let $E(G)$ be the set of integers $n$ with $(xy)^n=x^ny^n$ for all $x,y\in G$. An $n$-th power is an element $x^n$ with $x\in G$.
+
+  (a) If $m,n\in E(G)$, then $mn\in E(G)$ and $1-n\in E(G)$.
+
+  (b) Let $m,n\in E(G)$. Then $m+n\in E(G)$ if and only if every $m$-th power commutes with every $n$-th power.
+
+  (c) Let $n\in E(G)$. Then every $n$-th power commutes with every $(n-1)$-th power, and every $n(n-1)$-th power lies in the centre of $G$.
+
+  (d) Let $n\in E(G)$, and suppose that $x^n=e$ only for $x=e$. Then every $(n-1)$-th power lies in the centre of $G$. If moreover $x^{n-1}=e$ only for $x=e$, then $G$ is abelian.
+source:
+  path: docs/proposals/illuminating-proofs/records/2026-12-25-second-lane.md
+  original: true
+references: []
+requires:
+- atom: grp.foundations.laws-of-exponents
+  capability: read
+  reason: Know powers with integer exponents.
+- atom: grp.cosets.centre
+  capability: read
+  reason: Know the centre of a group.

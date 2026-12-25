@@ -1,0 +1,40 @@
+id: lin.numeric.eg-bad-matrix
+kind: example
+cluster: lin-numeric
+status: draft
+title: A nearly singular matrix finds an eigenvector
+gist: The direction in which errors are enlarged is the direction one looks for.
+body: |-
+  Let $A=\begin{pmatrix}1&0.99\\0.99&1\end{pmatrix}$, with the eigenvalues $1.99$ and $0.01$. We look for the eigenvector that belongs to the eigenvalue nearest to $0$. It lies on the line of $(1,-1)$.
+
+  *One step*
+
+  Solve $Ax=(1,0)$. The answer is
+  $$x=\frac1{0.0199}\begin{pmatrix}1\\-0.99\end{pmatrix}\approx\begin{pmatrix}50.25\\-49.75\end{pmatrix}.$$
+  The quotient of its two entries is $-0.99$, and for the eigenvector it is $-1$.
+
+  *Why one step is enough*
+
+  We have $(1,0)=\frac12(1,1)+\frac12(1,-1)$. Dividing by the eigenvalues, the first part becomes about a quarter of $(1,1)$ and the second one $50$ times $(1,-1)$. The first part has become $199$ times smaller than the second one. The next step makes it $199$ times smaller again.
+source:
+  path: docs/proposals/levels/units/15-computation.yaml
+  original: true
+references: []
+requires:
+- atom: lin.numeric.inverse-iteration
+  capability: apply
+  reason: One step with the shift zero.
+- atom: lin.numeric.eg-two-lines
+  capability: read
+  reason: As a system of equations this matrix is difficult.
+parts:
+- id: one-step
+  title: One step
+- id: why-one-step-is-enough
+  title: Why one step is enough
+lean:
+  path: lean/Arche/Lessons/Next/C4Numeric/TwoLines.lean
+  declaration: Arche.Lessons.Next.C4Numeric.TwoLines.bad_matrix
+  scope: The two eigenvalues, the line of eigenvectors for 0.01, the only answer of the system with its rounded
+    entries and their quotient, and the division of the two parts by the eigenvalues. For every k, after k steps
+    the part along (1,-1) is 199ᵏ times the part along (1,1).

@@ -1,0 +1,94 @@
+id: lin.canonical.square-root.proof
+kind: proof
+cluster: lin-canonical
+status: draft
+title: Two falls of the root make one fall of the square
+gist: The ranks of the root fall in ever smaller steps, and the steps of the square are sums of two neighbours.
+body: |-
+  *The idea*
+
+  If $S^2=T$, then $T^j=S^{2j}$. So the ranks of the powers of $T$ are every second number in the list of the ranks of the powers of $S$.
+
+  *The argument*
+
+  *Step 1.* For every operator $S$ on $V$ the numbers $a_j=\operatorname{rank}S^{j-1}-\operatorname{rank}S^j$ satisfy $a_1\ge a_2\ge a_3\ge\cdots\ge0$. The number $a_j$ is the dimension of the quotient of $S^{j-1}(V)$ by $S^j(V)$, and $S$ induces a surjective map from this quotient onto the next one.
+
+  *Step 2.* If $T=S^2$, then (C) holds. We have $c_j=\operatorname{rank}S^{2j-2}-\operatorname{rank}S^{2j}=a_{2j-1}+a_{2j}$. Let $c_j=c_{j+1}$, that is, $a_{2j-1}+a_{2j}=a_{2j+1}+a_{2j+2}$. By the first step no number on the right is larger than a number on the left. So all four are equal, and $c_j=2a_{2j}$ is even.
+
+  *Step 3.* If (C) holds, then the numbers $a_{2j-1}=\lceil c_j/2\rceil$ and $a_{2j}=\lfloor c_j/2\rfloor$ satisfy $a_1\ge a_2\ge a_3\ge\cdots$. Only $a_{2j}\ge a_{2j+1}$ needs a reason. By the first step, for $T$, we have $c_j\ge c_{j+1}$. If $c_j=c_{j+1}$, this number is even, and $a_{2j}=a_{2j+1}$. If $c_j\ge c_{j+1}+1$, then $\lfloor c_j/2\rfloor\ge\lfloor(c_{j+1}+1)/2\rfloor=\lceil c_{j+1}/2\rceil$.
+
+  *Step 4.* If (C) holds and $T$ is nilpotent, then $T$ is a square. Take the numbers $a_j$ of the third step. Since $T$ is nilpotent, $c_j=0$ for large $j$, and the sum of all $c_j$ is $\operatorname{rank}T^0=\dim V$. So the sum of all $a_j$ is $\dim V$. Arrange the members of a basis of $V$ in rows, with $a_j-a_{j+1}$ rows of length $j$ for each $j\ge1$. This needs $\sum_jj(a_j-a_{j+1})=\sum_ja_j=\dim V$ vectors. Let $R$ be the operator that moves each vector one place along its row and sends the last one to $0$. It has $a_j$ chains of length at least $j$, so $\operatorname{rank}R^{j-1}-\operatorname{rank}R^j=a_j$ by [[lin.operator.chain-lengths]]. As in the second step the falls of $R^2$ are $a_{2j-1}+a_{2j}=c_j$. So $R^2$ and $T$ are nilpotent and have equally many chains of each length. Let $P$ map a basis of chains for $R^2$ to one for $T$ [[lin.operator.nilpotent-form]]. Then $T=PR^2P^{-1}=(PRP^{-1})^2$.
+
+  *Step 5.* If (C) holds and $K=\mathbb C$, then $T$ is a square. Write $\chi_T=t^mg$ with $g(0)\ne0$. By [[lin.charpoly.cayley-hamilton]] and [[lin.operator.coprime-kernels]], $V=V_0\oplus V_1$ with the invariant subspaces $V_0=\ker T^m$ and $V_1=\ker g(T)$. On $V_1$ the operator is invertible: if $Tx=0$ and $g(T)x=0$, then $g(0)x=0$, so $x=0$. So the rank of $T^j$ is the rank on $V_0$ plus $\dim V_1$, and the numbers $c_j$ are the same for $T$ and for its restriction to $V_0$. This restriction is nilpotent and has a root by the fourth step. The restriction to $V_1$ has a root by [[lin.operator.square-root]]. Together they give a root of $T$. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: lin.canonical.square-root
+requires:
+- atom: lin.operator.nilpotent-form
+  capability: apply
+  reason: Give a nilpotent operator a basis of chains.
+- atom: lin.operator.chain-lengths
+  capability: apply
+  reason: Read the lengths of the chains from the ranks.
+- atom: lin.operator.coprime-kernels
+  capability: apply
+  reason: Separate the part on which the operator is nilpotent from the part on which it is invertible.
+- atom: lin.operator.square-root
+  capability: apply
+  reason: Take a root on the invertible part.
+- atom: lin.charpoly.cayley-hamilton
+  capability: apply
+  reason: Obtain a polynomial that vanishes at the operator.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: For every operator $S$ on $V$ the numbers $a_j=\operatorname{rank}S^{j-1}-\operatorname{rank}S^j$ satisfy
+    $a_1\ge a_2\ge a_3\ge\cdots\ge0$.
+  title: The falls never grow
+- id: s2
+  output: If $T=S^2$, then (C) holds.
+  title: The condition is necessary
+  after:
+  - s1
+- id: s3
+  output: If (C) holds, then the numbers $a_{2j-1}=\lceil c_j/2\rceil$ and $a_{2j}=\lfloor c_j/2\rfloor$ satisfy
+    $a_1\ge a_2\ge a_3\ge\cdots$.
+  title: The halves fit together
+  after:
+  - s1
+- id: s4
+  output: If (C) holds and $T$ is nilpotent, then $T$ is a square.
+  title: A root of a nilpotent operator
+  after:
+  - s3
+- id: s5
+  output: If (C) holds and $K=\mathbb C$, then $T$ is a square.
+  title: The complex case
+  after:
+  - s4
+hypotheses:
+- hypothesis: $V$ has finite dimension
+  used_in:
+  - s1
+  - s2
+  - s3
+  - s4
+  - s5
+- hypothesis: $K=\mathbb C$ in (c)
+  used_in:
+  - s5
+lean:
+  path: lean/Arche/Lessons/Next/LinCanonical/Square.lean
+  declaration: Arche.Lessons.Next.LinCanonical.Square.squares
+  scope: 'All three parts are formalised for spaces of finite dimension, (a) and (b) over any field and (c) over
+    the complex numbers, by the five steps of the text: surjective maps between the quotients of neighbouring images,
+    sums of two neighbouring falls, the two halves of each fall, an operator built from rows of basis vectors, and
+    the splitting into a nilpotent and an invertible part. The basis of chains, the count of chains by ranks, the
+    splitting along coprime factors and the root of an invertible operator are imported from their certified proofs,
+    and the theorem of Cayley and Hamilton is Mathlib''s.'

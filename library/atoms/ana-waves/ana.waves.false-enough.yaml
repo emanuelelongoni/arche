@@ -1,0 +1,19 @@
+id: ana.waves.false-enough
+kind: refuted-claim
+cluster: ana-waves
+status: draft
+title: Are infinitely many perpendicular directions enough?
+gist: In finite dimension as many perpendicular directions as the dimension fill the space, so infinitely many should
+  fill any space of functions.
+body: For a continuous function $f$ with period $1$ let $\|f\|^2=\int_0^1|f(x)|^2dx$. Let $u_1,u_2,u_3,\ldots$ be
+  continuous functions with period $1$, with $\|u_j\|=1$ for all $j$ and $\int_0^1u_j(x)\overline{u_k(x)}\,dx=0$ for
+  $j\ne k$. Then for every continuous $f$ with period $1$ and every $\varepsilon>0$ there is a finite sum $u=c_1u_1+\cdots+c_mu_m$
+  with $\|f-u\|<\varepsilon$.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: ana.fourier.coefficients
+  capability: read
+  reason: The mean square of a periodic function.

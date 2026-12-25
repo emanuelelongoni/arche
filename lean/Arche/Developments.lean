@@ -86,6 +86,10 @@ import Arche.Developments.EquationsOfASubspace.Claim3
 import Arche.Developments.EquationsOfASubspace.Claim4
 import Arche.Developments.EquationsOfASubspace.Claim5
 import Arche.Developments.EquationsOfASubspace.Claim6
+import Arche.Developments.Factorisation.Claim1
+import Arche.Developments.Factorisation.Claim2
+import Arche.Developments.Factorisation.Claim3
+import Arche.Developments.Factorisation.Claim4
 import Arche.Developments.FallingRanks.Claim1
 import Arche.Developments.FallingRanks.Claim2
 import Arche.Developments.FallingRanks.Claim3
@@ -139,6 +143,7 @@ import Arche.Developments.HundredthPower.Claim3
 import Arche.Developments.HundredthPower.Claim4
 import Arche.Developments.HundredthPower.Claim5
 import Arche.Developments.HundredthPower.Claim6
+import Arche.Developments.HundredthPower.Claim7
 import Arche.Developments.InAndOut.Claim1
 import Arche.Developments.InAndOut.Claim2
 import Arche.Developments.InAndOut.Claim3
@@ -193,6 +198,11 @@ import Arche.Developments.NineAtMost.Claim5
 import Arche.Developments.NineAtMost.Claim6
 import Arche.Developments.NineAtMost.Claim7
 import Arche.Developments.NineAtMost.Claim8
+import Arche.Developments.NoSolution.Claim1
+import Arche.Developments.NoSolution.Claim2
+import Arche.Developments.NoSolution.Claim3
+import Arche.Developments.NoSolution.Claim4
+import Arche.Developments.NoSolution.Claim5
 import Arche.Developments.OneAndAll.Claim1
 import Arche.Developments.OneAndAll.Claim2
 import Arche.Developments.OneAndAll.Claim3
@@ -316,6 +326,7 @@ import Arche.Developments.RootsThatAdd.Claim1
 import Arche.Developments.RootsThatAdd.Claim2
 import Arche.Developments.RootsThatAdd.Claim3
 import Arche.Developments.RootsThatAdd.Claim4
+import Arche.Developments.RootsThatAdd.Claim5
 import Arche.Developments.RowAndColumn.Claim1
 import Arche.Developments.RowAndColumn.Claim2
 import Arche.Developments.RowAndColumn.Claim3
@@ -330,6 +341,10 @@ import Arche.Developments.SameFactor.Claim5
 import Arche.Developments.SameFactor.Claim6
 import Arche.Developments.SameFactor.Claim7
 import Arche.Developments.SameFactor.Claim8
+import Arche.Developments.SameForm.Claim1
+import Arche.Developments.SameForm.Claim2
+import Arche.Developments.SameForm.Claim3
+import Arche.Developments.SameForm.Claim4
 import Arche.Developments.SeventySevenYears.Claim1
 import Arche.Developments.SeventySevenYears.Claim2
 import Arche.Developments.SeventySevenYears.Claim3

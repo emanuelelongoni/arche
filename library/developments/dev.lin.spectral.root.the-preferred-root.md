@@ -104,7 +104,7 @@ If $S$ and $T$ are positive operators on an inner product space of finite dimens
 :::pause
 Take $S = \begin{pmatrix} 2 & 1 \\ 1 & 1 \end{pmatrix}$ and $T = \begin{pmatrix} 1 & 0 \\ 0 & 0 \end{pmatrix}$. What goes wrong? What if $ST = TS$?
 +++
-$ST = \begin{pmatrix} 2 & 0 \\ 1 & 0 \end{pmatrix}$ is not symmetric, so it is not a positive operator. In general $(ST)^* = T^*S^* = TS$. So the product is self-adjoint exactly if $S$ and $T$ commute. Then they have a common orthonormal basis of eigenvectors, and the eigenvalues of $ST$ are products of numbers that are at least $0$. So then $ST$ is positive.
+$ST = \begin{pmatrix} 2 & 0 \\ 1 & 0 \end{pmatrix}$ is not symmetric, so it is not a positive operator. In general $(ST)^* = T^*S^* = TS$. So the product is self-adjoint exactly if $S$ and $T$ commute. Then $T$ also commutes with $\sqrt S$, which is a polynomial in $S$. So $ST = \sqrt S\sqrt S\,T = \sqrt S\,T\sqrt S$, and $\langle STv, v \rangle = \langle T\sqrt Sv, \sqrt Sv \rangle \ge 0$. So then $ST$ is positive.
 :::
 
 For self-adjoint operators write $A \le B$ if $B - A$ is positive. This is an order, but [some pairs cannot be compared][^compare]. Is $A^2 \le B^2$ then true for $0 \le A \le B$, as for numbers? And $\sqrt A \le \sqrt B$?

@@ -6,8 +6,14 @@
   lean:
     path: lean/Arche/Developments/OrbitsApart/Claim1.lean
     declaration: Arche.Developments.OrbitsApart.Claim1.certificate
-    scope: To be written.
-    status: open
+    scope: The whole claim, for the quotient topology. It is also proved that each class can be listed, as the margin note
+      says.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
 - id: m2
   place: '"Orbits" and its pause'
   claim: Let a group G act on a space X so that each x -> gx is continuous. If U is open in X, the set of all gu is open
@@ -16,8 +22,15 @@
   lean:
     path: lean/Arche/Developments/OrbitsApart/Claim2.lean
     declaration: Arche.Developments.OrbitsApart.Claim2.certificate
-    scope: To be written.
-    status: open
+    scope: The whole claim, for every group and every space with an action by continuous maps; no topology on the group
+      is used. That the points in the orbits that meet U are the union of the sets gU is also proved, and that the gluing
+      of 0 and 1 does not come from any group that acts on [0,1] by continuous maps.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
 - id: m3
   place: '"Pairs without an order"'
   claim: The space of orbits of the plane under the exchange (x,y) -> (y,x) is homeomorphic to the half plane of all (x,y)
@@ -27,8 +40,14 @@
   lean:
     path: lean/Arche/Developments/OrbitsApart/Claim3.lean
     declaration: Arche.Developments.OrbitsApart.Claim3.certificate
-    scope: To be written.
-    status: open
+    scope: The whole claim. The orbits are those of the group with the two elements 1 and the exchange. The two homeomorphisms
+      are given by the formulas of the text, and the formula for the two roots and their continuity are also proved.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
 - id: m4
   place: '"When are orbits kept apart?" and its pause'
   claim: Let G act on X so that each x -> gx is continuous. X/G is a Hausdorff space if and only if E = {(x,gx)} is closed
@@ -37,8 +56,15 @@
   lean:
     path: lean/Arche/Developments/OrbitsApart/Claim4.lean
     declaration: Arche.Developments.OrbitsApart.Claim4.certificate
-    scope: To be written.
-    status: open
+    scope: The whole claim, for every group and every space with an action by continuous maps. The integers and the rational
+      numbers act on the line by shifts; E is shown to consist of the lines of the text. It is also proved that the first
+      space of orbits is a Hausdorff space and the second is not.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
 - id: m5
   place: '"What a bad space still says" and the proof on shifts by fractions'
   claim: A continuous real function f on the line with f(x+r) = f(x) for all x and all rational r is constant. Every continuous
@@ -47,8 +73,15 @@
   lean:
     path: lean/Arche/Developments/OrbitsApart/Claim5.lean
     declaration: Arche.Developments.OrbitsApart.Claim5.certificate
-    scope: To be written.
-    status: open
+    scope: 'The whole claim. The first part follows the text through the space of orbits, which is shown to have only two
+      open sets. The second proof of the text, with sequences, is not formalised. The converse of the second part is also
+      proved: h(x+y,xy) is continuous and does not change under the exchange.'
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
 - id: m6
   place: The three problems
   claim: '(1) The positive real numbers act on the line by multiplication. There are three orbits, m (negative), o = {0},
@@ -60,5 +93,12 @@
   lean:
     path: lean/Arche/Developments/OrbitsApart/Claim6.lean
     declaration: Arche.Developments.OrbitsApart.Claim6.certificate
-    scope: To be written.
-    status: open
+    scope: The whole claim, all three problems. That the numbers m + n sqrt 2 are dense is taken from Mathlib with the irrationality
+      of sqrt 2, and not proved by dividing [0,1) into k parts. The half turn acts on the plane of all (x,y), and the homeomorphism
+      sends the orbit of (x,y) to (x+iy)^2. That paper glued in this way gives a cone is not part of the theorem.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer

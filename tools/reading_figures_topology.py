@@ -796,7 +796,7 @@ with Fig("collar", 140) as f:
     t = 22 / 96
     p, q = arc(f, c, r, -t, t)
     f.dot(*p, "c", 4); f.dot(*q, "c", 4); f.dot(c[0] + r, c[1], "a", 4)
-    f.text(c[0] + r + 10, 58, "_e_", size=13)
+    f.text(c[0] + r + 10, 58, "_p_", size=13)
 
 # The line above the circle.
 with Fig("spiral", 220) as f:
@@ -839,7 +839,7 @@ with Fig("fold", 196) as f:
     for x, y in ((1, 3), (-2, 1)):
         dashed(f, X(x), Y(y), X(y), Y(x), "h")
         f.dot(X(x), Y(y), "a", 4); f.dot(X(y), Y(x), "c", 4)
-    f.dot(X(2), Y(2), "a", 4)
+    f.dot(X(-2.4), Y(-2.4), "a", 4)
 
 # Pairs in one orbit: whole numbers, and fractions with denominators up to 5.
 with Fig("stripes", 146) as f:

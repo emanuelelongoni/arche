@@ -662,3 +662,15 @@ import Arche.Developments.EuclidWritesDown.Claim5
 import Arche.Developments.EuclidWritesDown.Claim6
 import Arche.Developments.EuclidWritesDown.Claim7
 import Arche.Developments.EuclidWritesDown.Claim8
+import Arche.Developments.SuperfluousPoint.Claim1
+import Arche.Developments.SuperfluousPoint.Claim2
+import Arche.Developments.SuperfluousPoint.Claim3
+import Arche.Developments.SuperfluousPoint.Claim4
+import Arche.Developments.SuperfluousPoint.Claim5
+import Arche.Developments.SuperfluousPoint.Claim6
+import Arche.Developments.OrbitsApart.Claim1
+import Arche.Developments.OrbitsApart.Claim2
+import Arche.Developments.OrbitsApart.Claim3
+import Arche.Developments.OrbitsApart.Claim4
+import Arche.Developments.OrbitsApart.Claim5
+import Arche.Developments.OrbitsApart.Claim6

@@ -34,10 +34,12 @@ piles:
       which contains both ends. The three sets are open in $[0, 1]$. Behind the second lies also the number $1$, and no
       number just below it. Behind the last lies the set with the two elements $0$ and $1$, which is not open.
     lean:
-      status: open
+      status: certified
       path: lean/Arche/Drills/Items/SuperfluousPoint.lean
       declaration: Arche.Drills.Items.SuperfluousPoint.open_on_the_circle
-      scope: To be written.
+      scope: 'For each of the five sets it is proved whether the classes of its elements form an open set of the glued interval:
+        those of the first, the third and the fourth do, the others do not. The sets behind the classes that the explanation
+        names are proved as well.'
   - id: dev.top.built.quotient-map.the-superfluous-point/glue-three-points
     marks: {purpose: count-in-a-quotient, capability: apply, about: [top.built.quotient], needs: [], world: finite space,
       load: 2, belief: Gluing two points takes away exactly one open set.}
@@ -57,10 +59,12 @@ piles:
       $\lbrace 3 \rbrace$ and the whole. If $2$ and $3$ are glued, they are $\varnothing$, $\lbrace 2, 3 \rbrace$ and the
       whole. If $1$ and $3$ are glued, only $\varnothing$ and the whole remain.
     lean:
-      status: open
+      status: certified
       path: lean/Arche/Drills/Items/SuperfluousPoint.lean
       declaration: Arche.Drills.Items.SuperfluousPoint.glue_three_points
-      scope: To be written.
+      scope: 'The three numbers 3, 3, 2 are counted in the glued spaces themselves. Proved as well: for any two points the
+        open sets of the glued space are as many as the open sets that contain both points or neither, and these are the
+        ones that the explanation lists.'
 - name: maps-out
   title: Does it live on the circle?
   show: 1
@@ -73,8 +77,8 @@ piles:
         interval, load: 2, belief: A function on a glued space must be smooth where the points are glued.}
     form: choice
     many: true
-    question: In $[0, 1]$ glue $0$ to $1$, and nothing else. Which functions of $t$ on $[0, 1]$ give a continuous real function
-      on the glued space?
+    question: In $[0, 1]$ glue $0$ to $1$, and nothing else. A set of classes is open if the numbers in these classes form
+      an open set of $[0, 1]$. Which functions of $t$ on $[0, 1]$ give a continuous real function on the glued space?
     options:
     - $\sin 2 \pi t$
     - $t$
@@ -95,10 +99,13 @@ piles:
       and $0$ for the first, $0$ and $1$ for the second, $0$ and $0$ for the third, $\tfrac12$ and $\tfrac12$ for the fourth,
       and $1$ and $-1$ for the last.
     lean:
-      status: open
+      status: certified
       path: lean/Arche/Drills/Items/SuperfluousPoint.lean
       declaration: Arche.Drills.Items.SuperfluousPoint.functions_on_the_circle
-      scope: To be written.
+      scope: 'For each of the five functions it is proved whether there is a continuous function on the glued interval with
+        these values: for the first, the third and the fourth there is one, for the others not. Proved as well: all five
+        are continuous on [0, 1], a continuous function gives one exactly if its values at 0 and 1 are equal, and the values
+        are those of the explanation.'
 - name: recognise
   title: Is it a quotient map?
   show: 1
@@ -119,7 +126,7 @@ piles:
     - the same formula, from $[0, 1)$ to the circle
     - the same formula, from the line to the circle
     - $(x, y) \mapsto x$, from the plane to the line
-    - $x \mapsto x$, from the real numbers with every set open to the line
+    - $x \mapsto x$, from the real numbers, with every set open, to the line
     notes:
     - ''
     - What becomes of the numbers $t < \tfrac12$?
@@ -136,10 +143,12 @@ piles:
       $(x, y)$ with $x$ in $V$ form an open set, then so does $V$, as one sees along the line $y = 0$. In the last every
       set of the source is open, but not every set of the target.
     lean:
-      status: open
+      status: certified
       path: lean/Arche/Drills/Items/SuperfluousPoint.lean
       declaration: Arche.Drills.Items.SuperfluousPoint.which_are_quotient_maps
-      scope: To be written.
+      scope: All five maps are continuous and surjective; the first, the third and the fourth are quotient maps in the sense
+        of the question, the second and the fifth are not. The sets that refute these two, and the reasons of the explanation,
+        are proved as well.
 - name: square
   title: Follow the arrows
   show: 2
@@ -165,26 +174,28 @@ piles:
     explanation: The corner $(0, 0)$ is glued to $(1, 0)$ and to $(0, 1)$, and both are glued to $(1, 1)$. The point $(0,
       \tfrac13)$ is glued to $(1, \tfrac13)$ and to nothing else. A point inside the square lies on no side.
     lean:
-      status: open
+      status: certified
       path: lean/Arche/Drills/Items/SuperfluousPoint.lean
       declaration: Arche.Drills.Items.SuperfluousPoint.who_is_glued
-      scope: To be written.
+      scope: The three numbers 4, 2, 1 for the smallest equivalence relation with the two gluings, with the points of each
+        class. Every point inside the square is proved to be alone in its class.
   - id: dev.top.built.quotient-map.the-superfluous-point/functions-on-the-torus
     marks: {purpose: map-out-of-a-torus, capability: apply, about: [top.built.quotient-map, top.built.eg-torus], needs: [],
       world: square, load: 2, belief: It is enough to compare the values at the corners.}
     form: choice
     many: true
     question: In the square of all $(x, y)$ with $0 \le x \le 1$ and $0 \le y \le 1$ glue each $(0, y)$ to $(1, y)$ and
-      each $(x, 0)$ to $(x, 1)$. Which functions on the square give a continuous real function on the glued space?
+      each $(x, 0)$ to $(x, 1)$. A set of classes is open if the points in these classes form an open set of the square.
+      Which functions on the square give a continuous real function on the glued space?
     options:
     - $\sin (2 \pi x) \cos (2 \pi y)$
-    - $xy$
+    - $x\,y(1 - y)$
     - $x(1 - x) + y(1 - y)$
     - $\cos (2 \pi (x + y))$
     - $\sin (2 \pi x) + y$
     notes:
     - ''
-    - Compare $(0, 1)$ and $(1, 1)$.
+    - Compare $(0, \tfrac12)$ and $(1, \tfrac12)$.
     - ''
     - ''
     - Compare $(0, 0)$ and $(0, 1)$.
@@ -194,9 +205,12 @@ piles:
     - 3
     explanation: All of them are continuous on the square. The first and the third have the same values for $x = 0$ and
       $x = 1$, and for $y = 0$ and $y = 1$. So has the fourth, because $\cos 2 \pi (y + 1) = \cos 2 \pi y$. The second is
-      $0$ at $(0, 1)$ and $1$ at $(1, 1)$. The last is $0$ at $(0, 0)$ and $1$ at $(0, 1)$.
+      $0$ at $(0, \tfrac12)$ and $\tfrac14$ at $(1, \tfrac12)$, although it is $0$ at all four corners. The last is $0$
+      at $(0, 0)$ and $1$ at $(0, 1)$.
     lean:
-      status: open
+      status: certified
       path: lean/Arche/Drills/Items/SuperfluousPoint.lean
       declaration: Arche.Drills.Items.SuperfluousPoint.functions_on_the_torus
-      scope: To be written.
+      scope: 'For each of the five functions it is proved whether there is a continuous function on the glued square with
+        these values: for the first, the third and the fourth there is one, for the others not. Proved as well: all five
+        are continuous, and a continuous function gives one exactly if it takes the same values on opposite sides.'
